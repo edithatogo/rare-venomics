@@ -68,3 +68,19 @@ The [source-readiness receipt](pairing-readiness-2026-11-28.json) records a repl
 The original Sotos paper describes simultaneous whole-blood DNA/RNA extraction, strengthening the earlier six exact-title candidate links without certifying the corresponding individual specimens or family/time independence. The ADNP original paper explicitly names both GEO subseries, reports the study's consent and ethics arrangements, and distinguishes 24 affected methylation participants from 17 affected RNA participants within 43 affected individuals. Marginal counts alone permit 0–17 affected pairs; this is not an observed overlap. The earlier rights-register gap should be received by T01; no shared rights register or other owner's paths are changed. The supplemental PDF could not be read through the available source route, and the full catalogue file inventory was not replayed.
 
 Ponytail decision: reuse source-linked catalogue and the existing T01 admission mechanism. Do not add a pairing engine, runtime, model, or new dependency without an authoritative mapping and a named eligible consumer. No raw data, personal-level linkage, model inference, N1 freeze or scientific task closure. Keep T05.01–.05 open and all parent admission/device gates unchanged. This bounded metadata/source assessment has passed independent review, exact-current-base strict/native-hook checks and receiving-main verification. See the [bounded archive record](../../archive/t05_pairing_readiness_20261128/index.md) for the subsequent file-listing replay, source limits and exact acceptance receipts; the original receipt is retained unchanged. Archive integration is separately qualified.
+
+### 29 November — exact MethylGPT artifact boundary
+
+The [MethylGPT artifact readiness receipt](../../../research/qualification/methylgpt-artifact-readiness-2026-11-29.json) pins
+the v1.1.2 release assets, reproduces the pinned manifest checksum and the
+entire ordered vocabulary checksum from its annotation table, and inspects the
+actual loader and author-level licence. The default loader requires the full
+documented 7.67 GB bundle; the disease-stage checkpoint is not an independently
+loadable bundle through the unmodified public API. Release config/core/weight
+transfers, dependency/device qualification and independent references remain
+held. GSE228820 is a candidate technical reference only, not a qualified
+independent cohort; retain clinical replication and all T05.01–.05 tasks.
+Ponytail: prefer the upstream factor reconstruction comparison if justified,
+before introducing any embedding or regulatory model runtime. Use the existing
+official-device, source/admission and N0/N1 mechanisms; no new workflow,
+dependency, patient-data processing, model download claim or publication.
