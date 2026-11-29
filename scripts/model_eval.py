@@ -74,6 +74,28 @@ def coverage_audit(
     }
 
 
+def reconstruct_vocabulary(
+    annotation: bytes, annotation_sha256: str, vocabulary_sha256: str
+) -> bytes:
+    """Reconstruct the exact released axis from a pinned public annotation table."""
+    if hashlib.sha256(annotation).hexdigest() != annotation_sha256:
+        raise ValueError("vocabulary annotation checksum mismatch")
+    rows = csv.reader(io.StringIO(annotation.decode("utf-8"), newline=""))
+    if next(rows, None) != ["cpg", "chr", "pos_hg19", "island_relation", "enhancer"]:
+        raise ValueError("unexpected vocabulary annotation schema")
+    probes: list[str] = []
+    for row in rows:
+        if len(row) != 5 or not row[0] or row[0] != row[0].strip():
+            raise ValueError("invalid vocabulary annotation row")
+        probes.append(row[0])
+    if not probes or len(probes) != len(set(probes)):
+        raise ValueError("empty or duplicate vocabulary")
+    vocabulary = ("\n".join(probes) + "\n").encode("utf-8")
+    if hashlib.sha256(vocabulary).hexdigest() != vocabulary_sha256:
+        raise ValueError("reconstructed vocabulary checksum mismatch")
+    return vocabulary
+
+
 def pinned_reference_coverage(
     vocabulary_path: Path,
     coordinates_path: Path,
