@@ -11,11 +11,35 @@ from model_eval import (
     evaluate,
     masked_inputs,
     pinned_reference_coverage,
+    reconstruct_vocabulary,
     verify_artifact,
 )
 
 
 class ModelEvaluationTests(unittest.TestCase):
+    def test_vocabulary_reconstruction_checks_exact_source_and_order(self):
+        header = b"cpg,chr,pos_hg19,island_relation,enhancer\n"
+        rows = b"cg00000001,1,10,Island,True\nch.1,1,11,OpenSea,False\n"
+        source = header + rows
+        expected = b"cg00000001\nch.1\n"
+        pin = hashlib.sha256(source).hexdigest()
+        output_pin = hashlib.sha256(expected).hexdigest()
+        self.assertEqual(reconstruct_vocabulary(source, pin, output_pin), expected)
+        with self.assertRaises(ValueError):
+            reconstruct_vocabulary(source, "0" * 64, output_pin)
+        with self.assertRaises(ValueError):
+            reconstruct_vocabulary(source, pin, "0" * 64)
+        for bad in (
+            b"incorrect\n" + rows,
+            header,
+            header + rows + rows,
+            header + b"cg1,1\n",
+            header + b",1,10,Island,True\n",
+            header + b" cg1,1,10,Island,True\n",
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                reconstruct_vocabulary(bad, hashlib.sha256(bad).hexdigest(), output_pin)
+
     def test_coverage_exact_identity_and_region_denominator(self):
         reference = {
             "cg1": "r1",
