@@ -76,3 +76,45 @@ Next bounded synthetic N1 v0.2 receiver (T07.03g, pending native execution and r
 T07.03g is received in #27 with native, independent and merged-main checks passed; see the [receiving record](../../../research/qualification/t07-native-reference-candidate.md#27-november--pr-27-receiving-reconciliation-and-full-eligible-reference-candidate). The current reference-only candidate appends `annotation` to the existing four installed stages, after enrichment. It preserves all previous numeric inputs and tests, adds the already pinned historical hg38 coordinate asset and verifies the full 408,966-probe native hg38 coordinate/region mapping and the separate native hg19 CpG-to-Entrez background by ID. No current execution/acceptance claimed for the new stage. Regional scores on actual cohort features and replication common-membership, production ingestion, larger enrichment testing, institutional/device and N1 remain held.
 
 Actual bounded T07.03h reference results and independent receiving evidence are recorded in [the native receipt](../../../research/qualification/t07-native-reference-candidate.md#27-november--actual-full-reference-qualification-and-independent-receiving-review). Native all-eligible coordinate and mapping stages passed; historical-source export successor enables independent replay of the compared fields without a second network transfer. Production matrix exchange, cohort-scale pathway inference and exact cross-platform common membership remain separate. No change to previous selected native preprocessing, sample threshold or scientific admission.
+
+## Native named-file and common-region boundary — 29 November
+
+The [native consumer](../../../scripts/native_named_consumer.R) is restricted to
+synthetic processed-M inputs. Its [native test](../../../scripts/tests/test_native_named_consumer.R)
+runs in the same pinned container after the existing reference stages. The
+[receiving record](../../../research/qualification/t07-native-reference-candidate.md#29-november--native-named-file-and-common-region-receiving)
+preserves the original candidate and distinguishes preparation from observed acceptance.
+
+Each study supplies `features.tsv`, `samples.tsv`, `design.tsv` and `M.tsv` through
+a SHA-256-pinned manifest. The scope is exactly `synthetic_only`, the declared
+scale is `M_log2_ratio`, and IDs must use the synthetic prefix. The receiver checks
+file hashes before and after parsing, rejects malformed numeric/NA fields and
+duplicate or missing identities, and aligns matrix/design axes by exact IDs.
+Coordinates are hg38 autosomal/sex-chromosome CpG intervals; primary and
+sensitivity inference use the existing autosomal, rank and residual-df rules.
+The full family is passed once to native unweighted limma and nonrobust,
+nontrend eBayes, followed by complete-family BH. No chunk changes the family.
+
+Regional replication consumes a separately pinned frozen discovery membership.
+Each frozen bin retains its full eligible discovery membership. Both study
+scores use the identical common complete probes, with at least three distinct
+anchors. Duplicate anchors cannot supply extra support; absent/incomplete probes
+cannot be replaced by replication-only probes. A same-ID coordinate conflict
+holds the region, and fewer than three common probes produces an explicit
+coverage hold. Each study is fitted separately. These rules qualify a synthetic
+exchange, not biological independence or an inferential replication claim.
+
+Results use 17-digit numeric serialization and explicit identity columns.
+Publication is exclusive and atomic on filesystems supporting same-filesystem hard links; failure
+cleans only its temporary staging content. No fallback may overwrite an
+existing output. The native test retains synthetic source bundles, complete
+fits, region audits/members/scores, input/output hashes and a success receipt
+only after all assertions pass. Numerical comparisons retain the existing
+`1e-10` fit and `1e-12` identity/arithmetic tolerances. The four independent
+ordinary regional effect/SE/df rows are pinned separately; they do not
+independently estimate the empirical-Bayes prior.
+
+This boundary does not implement governed IDAT ingestion, admit real records,
+establish production-scale memory or cross-platform support, freeze N1 or close
+scientific, institutional or official-device gates. Native and hosted execution
+must be observed on the actual candidate before bounded acceptance.
