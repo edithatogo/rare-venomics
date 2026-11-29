@@ -99,3 +99,68 @@ All 408,966 IDs present in native hg19 annotation; 312,815 mapped (76.4892%), 96
 Historical comparison reported 408,966 same-anchor, zero missing, unavailable or different. Native run logs verify actual historical order file 4,583,258 bytes SHA256 `e659fe9983df66a20eacff97b98dd08e225963cead5d512d11d6c38a7e9136f6` and coordinate file 3,064,215 bytes SHA256 `bedd968a41a2f287e18d94c86f34d46fd640086bd3c43639bd0a878ea64f3a40`. Independent attempts to retrieve both original gzip files via web and local DNS were unsuccessful; classification counts can be verified but source comparison cannot be independently replayed from the original artifact because it omits compared historical fields. A focused receipt-completeness regression failed on the original artifact (both historical join and source receipt absent). The successor adds those two outputs only, preserving old source literals, original row index and old probe identity with exact source/input/output hashes; read back emitted row identity and disposition. No change to anchor, bins, existing mapping or method. Require fresh exact-head/base native and strict/hook/provider checks, independent reconstruction of all historical dispositions from these exported fields, and prior output preservation before acceptance. Original run remains a bounded passing technical receipt, not the successor's acceptance. Current local R/full trusted checkout unavailable.
 
 Receive #44's separate source-only handoff without editing its paths: published historical metadata bridge supports nine Brazilian pathogenic case source matches, not individual admission; workbook age is diagnosis age; historical GSE97362 units years but sampling semantics/source coding discrepancy still unresolved. Prospective row and row+column sensitivity and common-member region policy updated in N1; retain prior results and all holds. #42 stays separately owned; current main strict 45896927445 passed, V01 publication 45898336751 success with actual publisher steps skipped, **not upload**. Do not merge #43 ahead of that lane's verified receiving sequence. No clinical results, new dependencies, HF compute, N1 freeze, institutional or device acceptance.
+
+## 29 November — native named-file and common-region receiving
+
+The original unpublished candidate described in [issue #15](https://github.com/edithatogo/rare-venomics/issues/15#issuecomment-7204427496)
+was recovered: `rare-venomics-native-consumer-candidate.zip`, 19,287 bytes,
+SHA-256 `0b67dcd954bf6f4a110b02cd50b71e6d54f420194e8c32fcce482a593f32a8e6`.
+All 14 ZIP CRCs and 13 internal SHA-256 entries passed, with no unsafe paths or
+symlinks. The original remains preserved. Its previous absence from a workspace
+was an artifact-recovery limitation, now resolved, not a missing implementation.
+
+An independent fresh download of #27 native artifact 14959726445 yielded
+15,629,451 bytes, SHA-256 `c5e910f8053d41cc19a6c42d6abe86a6df840bf56796db70294b5ebf5da0c37d`,
+with all 48 ZIP CRCs passing. All seven recovered synthetic TSVs match that
+artifact byte-for-byte. The new consumer test numerically uses four of them:
+design, probe audit, primary fit and sensitivity fit. The original regional
+tables remain qualified by the existing reference generator; they are not
+claimed as new consumer replays. Reuse that generator's outputs in the native
+workflow instead of committing another copy of all seven tables.
+
+The independent four-row [common-region OLS table](../../scripts/tests/fixtures/native_named/expected-common-ols.tsv)
+has SHA-256 `027c4c98e33f00c1aa190702cf9935486f3e210ddd9e1f920014b488c9b04abb`.
+The original Python oracle actually reran with NumPy 2.3.5 and passed all four
+effect/ordinary-SE/df rows. It reproduces common counts 3, 3, 2, 2, 2 across five
+frozen bins: two tested, two insufficient-common holds and one coordinate
+conflict. This is independent ordinary least-squares evidence, not a native R
+pass or an independent empirical-Bayes estimator.
+
+Independent source review found the original output cleanup removed the proof
+tables, and its existence check preceded a potentially overwriting write.
+The received candidate preserves reviewable synthetic evidence and publishes
+completed result files exclusively; it retains the original numerical method
+and tolerances. Additional targeted checks cover stale file hashes, unchanged
+existing output, and exact common member and score conservation. No new
+runtime, numerical backend, package dependency or workflow is introduced.
+
+The existing native workflow mounts the new source, test and independent table
+read-only, invokes the test after the established reference stages, and records
+resource use and synthetic evidence in its existing artifact. It also executes
+on receiving-main changes to the native paths. This closes the previous manual
+dispatch dependency for actual native changes; it does not activate a personal
+runner or expand the authorised input scope.
+
+The combined #43/#44 main initially failed strict checks. Existing
+[#52](https://github.com/edithatogo/rare-venomics/pull/52) repaired that baseline;
+its first head fixed typing but failed formatting. Corrected head
+`03c2cbc86aa7f9307a6c9f91174905a160263bf6` passed actual installed-hook replay,
+all 34 strict checks, source replay, privacy, dependency and Codecov patch, then
+merged as `30c89af204c06a2f0b4543fbb5854673eb4e3ddd`, with the exact tested tree
+`c61a0c7f594e8f0a84974affdeff42ff57cea3c1`. Receiving-main
+[46238666091](https://github.com/edithatogo/rare-venomics/actions/runs/46238666091)
+passed all 34 strict checks with a clean working tree. Its actual artifact
+15301231136 is 249,123 bytes, SHA-256
+`a6f9bdab9ab549329a595d44a5157f4f7dc9a11d1aaedd432c1e7395ac8cd5b3`;
+all 50 ZIP CRCs passed independent review. SBOM and coverage upload succeeded;
+no separate project-regression result is inferred. Full receipts remain in #52.
+Preserve all earlier failures and review-order limitations.
+
+**Acceptance record:** the owning consumer PR records the exact source/base,
+merge tree, actual native/strict/hook/privacy/dependency/provider results,
+downloaded artifact hashes, independent output replay and receiving-main
+outcome. Until those results are observed, this is a prepared receiving
+candidate. No human cohort was processed; 257 held, 84 scope-excluded and zero
+admitted declarations remain the scientific disposition. Production-size input,
+governed preprocessing, participant/specimen independence, institution, official
+device, scientific QC and N1/E2/E3 remain separately held.

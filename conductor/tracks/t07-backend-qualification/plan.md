@@ -111,3 +111,30 @@ See the [native receiving and candidate receipt](../../../research/qualification
 ### 27 November — actual T07.03h output review and next receiving rule
 
 [Full native output review](../../../research/qualification/t07-native-reference-candidate.md#27-november--actual-full-reference-qualification-and-independent-receiving-review) records the passing initial full-reference candidate and independent 408966-row/344498-pair census. Keep T07.03h open pending historical-field audit successor and exact current-base merge/receiving evidence. N1 receives #44's source and position handoff prospectively; no scientific gate is closed. Next production boundary (within existing T07.02/.03, no new track): use the exact selected manifest, named sample/probe and design axes, explicit scale and strict numeric/NA schema; qualify actual file read/write, invalid-case rejection and common-region member freeze against the existing synthetic #27 and common-member preflight. Preserve complete study/contrast moderation and BH, no per-chunk inference. Require exact hashes, no identity-derived admission and actual native receipt. No current production implementation claimed; do not duplicate active #42/#44 work.
+
+### 29 November — recovered named-file and common-region consumer
+
+The original prepared consumer has been recovered with its exact recorded ZIP hash;
+see the [receiving record](../../../research/qualification/t07-native-reference-candidate.md#29-november--native-named-file-and-common-region-receiving).
+Receive it within T07.02/.03 on the repaired #52 baseline; its receiving-main
+run 46238666091 passed all 34 strict checks with a clean working tree.
+The code reads manifest-pinned synthetic M-value files, reconciles named axes,
+fits complete native limma families, and computes each study's regional scores
+from the same frozen common probes. It does not read IDATs or accept human data.
+
+Reuse decision: retain the existing native R/Bioconductor environment, reference
+generator, workflow and artifact store. The existing workflow now includes the
+consumer paths and checks the receiving main when those paths change. Preserve
+actual synthetic bundles, memberships, fits and hashes for independent review;
+the original candidate deleted that evidence. Publish result files atomically
+without replacing an existing destination. The unrelated Toxinology consumers
+have no current need for this methylation-specific operation.
+
+Acceptance requires the actual native test, independent replay of retained
+artifacts, current-base installed-hook/strict/privacy/dependency/provider checks,
+and receiving-main verification. Record those observed results in the owning PR;
+preparation and passing Python arithmetic do not establish native acceptance.
+Keep T07.03h open until its full-reference output and receiving evidence are
+received. The parent method, production-size qualification, governed cohort
+ingestion, scientific QC, biological independence, institution, official device,
+N1 and E2/E3 retain their existing gates.
