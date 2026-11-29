@@ -45,8 +45,8 @@ The existing real-Git regression was executed against the prepared workflow
 with the current repository-name fixture. One test with five guard scenarios
 passed: squash integration, an advanced head, open head-branch use, open
 base-branch use and an injected observation-to-deletion race. The race uses
-Git's actual remote-head lease, not a mocked successful deletion. No branch
-was deleted by these local tests.
+Git's actual remote-head lease, not a mocked successful deletion. No live repository branch
+was deleted by these local tests; the isolated local fixture exercises deletion.
 
 Actual cleanup acceptance requires the current-base installed hook and hosted
 gates, the observed trusted-main pruning run, its precise deletion/retention
@@ -55,3 +55,38 @@ a prepared workflow or successful test is not a deletion receipt. Main,
 other-owner work and unlisted branches are outside this allowlist. Every
 listed branch's recorded merge commit must remain an ancestor of receiving
 main; the committed code and merge history remain available after ref removal.
+
+## 29 November — incomplete open-PR metadata correction
+
+An [independent PR #60 counterexample](https://github.com/edithatogo/rare-venomics/pull/60#issuecomment-7253926074)
+showed that the original open-use guard validated page arrays but not the PR
+records inside them. Both `[[{}]]` and `[[{"state":"open","number":99}]]`
+returned `false` with jq exit zero. Replaying the actual workflow shell against
+an isolated local bare Git remote reproduced deletion of the fixture branch in
+both cases. That failure supersedes the earlier guard acceptance. No live
+repository branch was changed by the reproduction.
+
+The corrected guard requires at least one response page and validates every
+open PR before evaluating branch use: an object, open state, positive integer
+number, complete head/base objects, nonempty string refs and repository
+identities, and a base repository matching the current repository. Repository
+identities must contain nonempty owner/name components without whitespace.
+Missing, null, incorrectly typed or empty required fields fail before deletion.
+An outer `[]` is an incomplete response and fails; `[[]]` remains the valid
+empty first page. A malformed later page cannot be hidden by valid earlier
+records. Valid fork PRs remain distinguishable by their full repository identity.
+
+The focused command
+`tools/hf-release/.venv/bin/python scripts/tests/test_prune_workflow.py -v`
+passed two tests covering 40 actual-shell scenarios: eight squash, advanced-head,
+open-use, unrelated-fork, pagination and exact-lease cases, plus 32 malformed
+response/record cases. Each malformed case exits nonzero and independently
+re-lists the local remote to verify that its exact branch head is unchanged.
+The two original incomplete records are included as regressions. The existing
+trusted-main/path trigger, action pins, permissions, merge ancestry checks,
+exact #52/#55 allowlist, deletion lease and post-delete re-list are unchanged.
+
+These focused results do not establish a full local strict pass or an actual
+repository cleanup. The consolidated candidate still requires its current-base
+installed hook, hosted checks and independent review, followed by the actual
+trusted-main job and independent live remote-ref listings after integration.

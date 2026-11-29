@@ -67,7 +67,18 @@ jobs:
             active=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100")
             # A malformed or incomplete response must fail closed, not permit deletion.
             open_use=$(jq -r --arg branch "$branch" --arg repo "$GITHUB_REPOSITORY" '
-                if type != "array" or any(.[]; type != "array") then error("invalid page shape")
+                def endpoint:
+                  type == "object" and
+                  (.ref | type == "string" and length > 0) and
+                  (.repo | type == "object" and
+                    (.full_name | type == "string" and test("\\A[^/[:space:]]+/[^/[:space:]]+\\z")));
+                def open_pr:
+                  type == "object" and .state == "open" and
+                  (.number | type == "number" and . > 0 and . == floor) and
+                  (.head | endpoint) and (.base | endpoint) and
+                  .base.repo.full_name == $repo;
+                if type != "array" or length == 0 or any(.[]; type != "array") then error("invalid page shape")
+                elif any(.[][]; open_pr | not) then error("incomplete open pull-request record")
                 else any(.[][]; (.head.repo.full_name == $repo and .head.ref == $branch) or .base.ref == $branch)
                 end
               ' <<<"$active")
