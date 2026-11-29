@@ -4,6 +4,19 @@ on:
   pull_request:
     paths:
       - scripts/tests/qualify_reference.R
+      - scripts/native_named_consumer.R
+      - scripts/tests/test_native_named_consumer.R
+      - scripts/tests/fixtures/native_named/expected-common-ols.tsv
+      - .github/workflows/native-reference.yml
+      - research/qualification/t07-native-reference-candidate.md
+      - research/contracts/reactome-v98.json
+  push:
+    branches: [main]
+    paths:
+      - scripts/tests/qualify_reference.R
+      - scripts/native_named_consumer.R
+      - scripts/tests/test_native_named_consumer.R
+      - scripts/tests/fixtures/native_named/expected-common-ols.tsv
       - .github/workflows/native-reference.yml
       - research/qualification/t07-native-reference-candidate.md
       - research/contracts/reactome-v98.json
@@ -14,7 +27,7 @@ permissions:
 
 jobs:
   reference:
-    if: github.repository == 'edithatogo/rare-venomics' && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository)
+    if: github.repository == 'edithatogo/rare-venomics' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
@@ -78,6 +91,9 @@ jobs:
           docker run --name "$name" --cpus=2 --memory="${memory_mib}m" \
             -e MAKEFLAGS=-j2 -e OPENBLAS_NUM_THREADS=1 -e OMP_NUM_THREADS=1 \
             -v "$GITHUB_WORKSPACE/scripts/tests/qualify_reference.R:/qualification.R:ro" \
+            -v "$GITHUB_WORKSPACE/scripts/native_named_consumer.R:/native_named_consumer.R:ro" \
+            -v "$GITHUB_WORKSPACE/scripts/tests/test_native_named_consumer.R:/test_native_named_consumer.R:ro" \
+            -v "$GITHUB_WORKSPACE/scripts/tests/fixtures/native_named/expected-common-ols.tsv:/expected-common-ols.tsv:ro" \
             -v "$RUNNER_TEMP/atlas-reference-input:/input:ro" \
             -v "$GITHUB_WORKSPACE/artifacts/reference-qualification:/output" \
             "$REFERENCE_IMAGE" bash -euc '
@@ -92,6 +108,16 @@ jobs:
                 fi
                 echo "Passed stage: $stage"
               done
+              echo "Starting stage: named consumer"
+              if [ -x /usr/bin/time ]; then
+                /usr/bin/time -v -o /output/named-consumer-resource.txt \
+                  Rscript --vanilla /test_native_named_consumer.R \
+                    /native_named_consumer.R /output /expected-common-ols.tsv /output/native-named
+              else
+                Rscript --vanilla /test_native_named_consumer.R \
+                  /native_named_consumer.R /output /expected-common-ols.tsv /output/native-named
+              fi
+              echo "Passed stage: named consumer"
             ' || status=$?
           docker inspect "$name" --format '{{json .State}}' \
             > artifacts/reference-qualification/container-state.json
