@@ -20,6 +20,8 @@ The first proposed rare-disease paper tests whether a prespecified Kabuki methyl
 
 V02 has an [executed source-feasibility assessment](conductor/tracks/v02-comparative-venomics/feasibility.md), a nine-source availability/linkage register and an offline metadata replay. The inspected sources do not yet establish the independently identified comparator groups and compatible outcomes needed for the proposed Irukandji species/life-stage comparison. The decision is to narrow the source work and hold clinical inference. The bounded assessment and replay are [accepted and archived](conductor/archive/v02_source_feasibility_20261129/index.md). No V02 scientific dataset or analysis has been admitted.
 
+The [29 November provenance follow-up](research/qualification/v02-provenance-reconciliation-2026-11-29.md) corrects the Alatina specimen relationships and refines two Thai clinical reports already held by V01. It preserves genus-level identification and distinguishes reported cases from repeated pain descriptions. These details determine which animal and human observations can be compared. The original metadata projection and acquisition receipts retain their recorded identities.
+
 The [*Bothrops atrox* study of 14 matched snake-patient pairs](https://doi.org/10.1371/journal.pntd.0008299) is a possible benchmark, conditional on confirming the source records, pairing, access and scientific suitability. V02 will distinguish direct animal-patient links from population comparisons and species-level associations. Those distinctions determine what each analysis can claim.
 
 ## Start here

@@ -29,7 +29,7 @@ a second scientific project or permit patient-level processing here.
 | Milestone | Input and action | Acceptance and current state |
 |---|---|---|
 | `V02.source_feasibility` | Reuse the V01 source register and the cited candidate papers. Identify available taxa, specimens, modalities, clinical outcomes, overlap and access conditions. | Complete for the [accepted and archived bounded increment](../../archive/v02_source_feasibility_20261129/index.md): nine-source availability/linkage table, four actual metadata-response receipts, offline replay and a narrow/hold decision. No scientific artifact or clinical dataset admission is implied. |
-| `V02.animal_evidence` | Qualify the selected animal/venom inputs at their existing source owner. Preserve identifiers, source versions, assay context, pooling, repeat measurements and uncertainty. | Pending: actual source receipts and reuse terms, independent biological units, selected-method QC and a defensible link to the chosen clinical comparison. Record unresolved links rather than filling them from species averages. |
+| `V02.animal_evidence` | Qualify the selected animal/venom inputs at their existing source owner. Preserve identifiers, source versions, assay context, pooling, repeat measurements and uncertainty. | Pending. The [provenance follow-up](../../../research/qualification/v02-provenance-reconciliation-2026-11-29.md) corrects source interpretation; selected artifacts, reuse terms, independent biological units, method QC and a defensible clinical link remain to be qualified. |
 | `V02.results` | Contribute animal and venom interpretation to the admitted V01-owned comparison; preserve the full analysis family and assess incremental information and uncertainty. | Planned: requires `V02.animal_evidence` and `V01.results` for the same identified question and frozen inputs. Reference its single N1 contract, results receipt, approved aggregates, null findings, deviations and N2. An unrelated V01 result cannot satisfy this milestone. Recheck N3 before any separately authorised submission. |
 
 Statuses and prerequisites are maintained in
@@ -38,6 +38,24 @@ the rare-disease critical path are unchanged. V01 retains clinical access,
 record reconciliation and outcome ownership. A future nonclinical benchmark
 must name its own applicable requirements rather than inherit an irrelevant
 clinical or methylation gate.
+
+## Source-provenance follow-up
+
+The 29 November review corrects the Alatina adult/larval relationship and
+separates its additional morphological voucher from the sequenced material.
+It preserves the raw metadata literals, original hashes and documented
+cross-project reuse. A [dated V01 refinement](../../../research/literature/2026-11-29-v01-identification-refinement.json)
+records genus-level identification in the Thai Morbakka report and the repeated
+pain-description units in the later broad-group comparison. Neither source
+supports a new named-species join or changes the clinical hold.
+
+The [reconciliation receipt](../../../research/qualification/v02-provenance-reconciliation-2026-11-29.md)
+binds the amended register to its historical version and records the checks.
+This is a bounded source task within animal-evidence qualification. The broader
+milestone remains pending. Next, qualify a selected source's actual biological
+units and the event-linked identification needed for the chosen comparison.
+An assembly parser becomes useful only when an actual official response and a
+selected assembly consumer justify it; a catalogue-page join is not a byte receipt.
 
 ## Reuse decisions and review
 
