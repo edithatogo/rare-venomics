@@ -1,9 +1,10 @@
 # V02: Comparative Venomics
 
 The owner authorised this third scientific stream on 29 November 2026. The
-source-feasibility assessment and bounded metadata replay are implemented.
-Integration qualification remains pending; animal evidence, clinical
-associations and scientific analyses have not been admitted.
+source-feasibility assessment and bounded metadata replay are
+[accepted and archived](../../archive/v02_source_feasibility_20261129/index.md).
+The V02 scientific parent remains open. Animal evidence, clinical associations
+and scientific analyses have not been admitted.
 
 - [Scientific scope, evidence distinctions and candidate sources](spec.md)
 - [Execution plan and first-study decision](plan.md)

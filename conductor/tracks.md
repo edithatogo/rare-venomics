@@ -30,9 +30,9 @@ See [dependencies.json](dependencies.json) for task-level prerequisites and [set
 [V02: animal variation, venom evidence and clinical linkage](tracks/v02-comparative-venomics/index.md)
 is the third scientific stream authorised on 29 November 2026. Its
 [source-feasibility assessment](tracks/v02-comparative-venomics/feasibility.md)
-and bounded offline metadata replay are implemented. The nine-source register
-supports narrowing source work while holding the proposed Irukandji comparison;
-integration qualification remains pending. Animal source admission, clinical
+and bounded offline metadata replay are [accepted and archived](archive/v02_source_feasibility_20261129/index.md).
+The nine-source register supports narrowing source work while holding the proposed
+Irukandji comparison. Animal source admission, clinical
 N1 and results remain pending. V01 owns clinical
 records and outcomes; T06 owns the conditional host-susceptibility question.
 Public metadata work can proceed independently of the existing clinical and
