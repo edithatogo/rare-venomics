@@ -15,9 +15,7 @@ from typing import cast
 from model_eval import verify_artifact
 
 
-def _inspect_member(
-    archive: zipfile.ZipFile, name: str, shape: tuple[int, ...], descr: str
-) -> int:
+def _inspect_member(archive: zipfile.ZipFile, name: str, shape: tuple[int, ...], descr: str) -> int:
     info = archive.getinfo(name + ".npy")
     if info.compress_type != zipfile.ZIP_STORED or info.flag_bits & 1:
         raise ValueError("unexpected compressed or encrypted factor member")
