@@ -10,8 +10,7 @@ from replication_source_replay import review
 
 HEADER = "GEO_sample,Sample_name,Slide_ID,Array_ID,Gender,Gene,Pathogenic,Age_years\n"
 CURATED = HEADER + (
-    "GSM1,Case1,123,R01C01,Female,KMT2D,YES,4.5\n"
-    "GSM3,Other,123,R02C01,Male,KMT2D,NA,NA\n"
+    "GSM1,Case1,123,R01C01,Female,KMT2D,YES,4.5\nGSM3,Other,123,R02C01,Male,KMT2D,NA,NA\n"
 )
 
 
