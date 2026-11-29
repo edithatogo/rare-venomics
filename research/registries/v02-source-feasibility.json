@@ -1,0 +1,559 @@
+{
+  "schema_version": 1,
+  "assessed_on": "2026-11-29",
+  "scope": "Bounded public-source feasibility for V01 clinical question 4; not a systematic N0 review, dataset admission or analysis.",
+  "question": "Can independently documented species or life stage support a prespecified comparison of human Irukandji phenotypes?",
+  "clinical_analysis_owner": "V01",
+  "animal_evidence_owner": "V02",
+  "decision": "narrow_source_work_hold_clinical_inference",
+  "decision_basis": "The inspected sources do not establish adequate independent exposure groups, compatible outcomes and a qualified animal/venom/human linkage for the proposed comparison. This bounded finding does not establish global data absence.",
+  "sources": [
+    {
+      "id": "huynh-2003",
+      "source_owner": "V01",
+      "role": "clinical_candidate",
+      "identifiers": {
+        "pmid": "12492390",
+        "doi": "10.5694/j.1326-5377.2003.tb05041.x"
+      },
+      "existing_source_record": {
+        "path": "research/literature/2026-11-26-v01-reconciliation.json",
+        "pmid": "12492390"
+      },
+      "available_measurements": [
+        "clinical_observation",
+        "nematocyst_identification"
+      ],
+      "biological_unit": "Clinical series and selectively sampled skin scrapings from the same period.",
+      "primary_data_access": "publication_inspected_only",
+      "rights_and_reuse": "Source facts are paraphrased; article text and underlying patient records are not redistributed or admitted.",
+      "missing_for_first_irukandji_comparison": [
+        "Adequate independently identified species or life-stage comparators",
+        "Source-level event access, overlap and endpoint reconciliation",
+        "For molecular or venom-mediated interpretation only: animal genotype and measured venom linkage"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.mja.com.au/journal/2003/178/1/severity-irukandji-syndrome-and-nematocyst-identification-skin-scrapings",
+          "location": "Methods: prospective case series; Results: skin scrapings; Discussion",
+          "reviewed_on": "2026-11-29"
+        }
+      ],
+      "independent_clinical_comparator_count": null,
+      "analysis_admitted": false,
+      "relationships": [
+        {
+          "from": "skin_material_identification",
+          "to": "clinical_observation",
+          "level": "individual_specimen_event",
+          "basis": "Blinded cnidome findings were matched to the same patient event; identity uncertainty remains."
+        },
+        {
+          "from": "animal_genotype",
+          "to": "measured_venom",
+          "level": "not_established",
+          "basis": "No paired animal genomes or individual venom profiles were established."
+        },
+        {
+          "from": "measured_venom",
+          "to": "clinical_observation",
+          "level": "not_established",
+          "basis": "Skin material identification does not quantify the delivered venom."
+        }
+      ]
+    },
+    {
+      "id": "carrette-2013",
+      "source_owner": "V01",
+      "role": "clinical_candidate",
+      "identifiers": {
+        "pmid": "23508658"
+      },
+      "existing_source_record": {
+        "path": "research/literature/2026-11-26-v01-reconciliation.json",
+        "pmid": "23508658"
+      },
+      "available_measurements": [
+        "clinical_observation",
+        "location"
+      ],
+      "biological_unit": "Historical hospital and Barnes sources; hospital Methods reports 347 envenomations in 1995–2007.",
+      "primary_data_access": "publication_inspected_only",
+      "rights_and_reuse": "Published source facts only; full text and patient records are not redistributed.",
+      "missing_for_first_irukandji_comparison": [
+        "Independent species or life-stage labels",
+        "Overlap with earlier Cairns reports",
+        "Compatible endpoint and inclusion criteria"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.eubs.org/documents/DHM%20vol43%20no1.pdf",
+          "location": "Long-term analysis of Irukandji stings, printed pages 9–10: Patient records and Data collected",
+          "reviewed_on": "2026-11-29"
+        }
+      ],
+      "independent_clinical_comparator_count": null,
+      "analysis_admitted": false,
+      "relationships": [
+        {
+          "from": "animal_identity_or_life_stage",
+          "to": "clinical_observation",
+          "level": "not_established",
+          "basis": "Clinical geography is documented; independent species/life-stage labels were not established."
+        }
+      ]
+    },
+    {
+      "id": "eatlas-jellyfish-releases",
+      "source_owner": "V01",
+      "role": "clinical_candidate",
+      "identifiers": {
+        "original_record": "09311b48-e6f1-484f-945b-8a5b5bfba232",
+        "expanded_record": "16904861-53e6-4123-a7bb-781f2429629f",
+        "obis_projection": "a70a7d6c-3e01-4891-9530-1f2e3a283dab"
+      },
+      "existing_source_record": {
+        "path": "research/qualification/v01-source-metadata-qc-2026-11-27.md",
+        "source_ids": [
+          "eatlas-2017",
+          "eatlas-2018"
+        ]
+      },
+      "available_measurements": [
+        "catalogue_description"
+      ],
+      "biological_unit": "Mixed sting and specimen records; release membership unverified.",
+      "primary_data_access": "existing_v01_metadata_receipt_only",
+      "rights_and_reuse": "Reuse the V01 source-specific CC BY attribution and privacy assessment; no event-level transfer or redistribution admitted.",
+      "missing_for_first_irukandji_comparison": [
+        "Actual authorised release bytes and dictionary",
+        "Event/specimen separation and identification basis",
+        "Original/expanded release membership, duplicates and clinical completeness"
+      ],
+      "evidence": [
+        {
+          "url": "https://researchdata.edu.au/venomous-jellyfish-database-223-csiro/1356134",
+          "location": "Original catalogue; reused V01 receipt",
+          "reviewed_on": "2026-11-27"
+        },
+        {
+          "url": "https://eatlas.org.au/data/uuid/16904861-53e6-4123-a7bb-781f2429629f",
+          "location": "Expanded catalogue; reused V01 receipt",
+          "reviewed_on": "2026-11-27"
+        }
+      ],
+      "independent_clinical_comparator_count": null,
+      "analysis_admitted": false,
+      "relationships": [
+        {
+          "from": "animal_identity",
+          "to": "clinical_observation",
+          "level": "not_established",
+          "basis": "Catalogue fields are described but actual event/specimen records and identification evidence were not inspected."
+        }
+      ]
+    },
+    {
+      "id": "carukia-life-stage-2026",
+      "source_owner": "V02",
+      "role": "animal_context",
+      "identifiers": {
+        "pmid": "42731606",
+        "doi": "10.1016/j.toxicon.2026.109305"
+      },
+      "existing_source_record": {
+        "path": "conductor/tracks/v01-toxinology/sources.md",
+        "doi": "10.1016/j.toxicon.2026.109305"
+      },
+      "available_measurements": [
+        "venom_composition",
+        "life_stage",
+        "temperature"
+      ],
+      "biological_unit": "Polyps and newly detached medusae; independent sample counts and pool membership remain unresolved here.",
+      "primary_data_access": "data_on_request_not_acquired",
+      "rights_and_reuse": "Publisher-indexed availability statement reports data on request. Direct publisher access returned 403; underlying data terms remain unverified.",
+      "missing_for_first_irukandji_comparison": [
+        "Underlying files, sample units and reuse terms",
+        "Adult exposure relevance",
+        "Human-event linkage"
+      ],
+      "evidence": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42731606/",
+          "location": "Abstract and bibliographic record",
+          "reviewed_on": "2026-11-29"
+        },
+        {
+          "url": "https://www.sciencedirect.com/science/article/pii/S0041010126003235",
+          "location": "Publisher-indexed metadata; direct retrieval returned 403",
+          "reviewed_on": "2026-11-29"
+        }
+      ],
+      "independent_clinical_comparator_count": null,
+      "analysis_admitted": false,
+      "relationships": [
+        {
+          "from": "animal_life_stage_and_temperature",
+          "to": "venom_composition",
+          "level": "defined_group",
+          "basis": "Publication describes the experimental contrasts; pool membership and independent sample counts remain unverified here."
+        },
+        {
+          "from": "venom_composition",
+          "to": "clinical_observation",
+          "level": "not_established",
+          "basis": "Human outcomes were not measured in the inspected study description."
+        }
+      ]
+    },
+    {
+      "id": "uq-carukia-thesis",
+      "source_owner": "V02",
+      "role": "source_identity_correction",
+      "identifiers": {
+        "doi": "10.14264/89cc2ac",
+        "uq_record": "UQ:89cc2ac"
+      },
+      "existing_source_record": {
+        "path": "conductor/tracks/v01-toxinology/sources.md",
+        "doi": "10.14264/89cc2ac"
+      },
+      "available_measurements": [
+        "bibliographic_metadata"
+      ],
+      "biological_unit": "Biological units and underlying data artifacts are unverified.",
+      "primary_data_access": "bibliographic_metadata_acquired_only",
+      "rights_and_reuse": "No thesis or underlying-file licence was resolved. The UQ landing page returned 202 with an empty body.",
+      "missing_for_first_irukandji_comparison": [
+        "Actual molecular deposit identifiers and file listing",
+        "Specimen provenance and reuse terms"
+      ],
+      "evidence": [
+        {
+          "url": "https://api.crossref.org/works/10.14264/89cc2ac",
+          "location": "message.DOI, message.type, message.title, message.degree",
+          "reviewed_on": "2026-11-29"
+        },
+        {
+          "url": "https://espace.library.uq.edu.au/view/UQ:89cc2ac",
+          "location": "DOI target; contents not retrieved",
+          "reviewed_on": "2026-11-29"
+        }
+      ],
+      "independent_clinical_comparator_count": null,
+      "analysis_admitted": false,
+      "relationships": [
+        {
+          "from": "animal_genotype",
+          "to": "measured_venom",
+          "level": "not_established",
+          "basis": "Dissertation identity alone does not verify underlying artifacts or specimen joins."
+        },
+        {
+          "from": "animal_or_venom_evidence",
+          "to": "clinical_observation",
+          "level": "not_established",
+          "basis": "Underlying contents and clinical linkage remain unverified."
+        }
+      ]
+    },
+    {
+      "id": "morbakka-reference",
+      "source_owner": "V02",
+      "role": "animal_context",
+      "identifiers": {
+        "assembly": "GCA_003991215.1",
+        "bioproject": "PRJNA494059",
+        "wgs_master": "RDPX00000000",
+        "assembly_biosample": "SAMN10219777"
+      },
+      "existing_source_record": {
+        "path": "conductor/tracks/v01-toxinology/sources.md",
+        "assembly": "GCA_003991215.1"
+      },
+      "available_measurements": [
+        "genome_assembly_listing",
+        "genomic_transcriptomic_project_metadata",
+        "biosample_metadata"
+      ],
+      "biological_unit": "Assembly specimen: adult male testis. Other BioSamples contain 15 polyps and 7 juvenile jellyfish, respectively, as pools.",
+      "primary_data_access": "catalogue_and_biosample_metadata_only",
+      "rights_and_reuse": "Public metadata inspected; actual molecular files and file-specific redistribution conditions were not qualified.",
+      "missing_for_first_irukandji_comparison": [
+        "Independent biological units and pool relationships",
+        "Measured venom pairing",
+        "Human exposure linkage"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA494059",
+          "location": "Project accession and linked resources",
+          "reviewed_on": "2026-11-29"
+        },
+        {
+          "url": "https://www.ncbi.nlm.nih.gov/biosample/SAMN10219777",
+          "location": "Assembly specimen metadata",
+          "reviewed_on": "2026-11-29"
+        },
+        {
+          "url": "https://www.ncbi.nlm.nih.gov/biosample/SAMN10219778",
+          "location": "Polyp pool metadata",
+          "reviewed_on": "2026-11-29"
+        },
+        {
+          "url": "https://www.ncbi.nlm.nih.gov/biosample/SAMN10219779",
+          "location": "Juvenile pool metadata",
+          "reviewed_on": "2026-11-29"
+        }
+      ],
+      "independent_clinical_comparator_count": null,
+      "analysis_admitted": false,
+      "relationships": [
+        {
+          "from": "assembly",
+          "to": "animal_specimen",
+          "level": "individual_specimen",
+          "basis": "Official assembly and BioSample records identify SAMN10219777; this is a metadata join."
+        },
+        {
+          "from": "animal_genotype",
+          "to": "measured_venom",
+          "level": "not_established",
+          "basis": "No measured-venom pairing was established by the inspected metadata."
+        },
+        {
+          "from": "animal_or_venom_evidence",
+          "to": "clinical_observation",
+          "level": "not_established",
+          "basis": "No individual human exposure linkage was established."
+        }
+      ]
+    },
+    {
+      "id": "alatina-transcriptome",
+      "source_owner": "V02",
+      "role": "animal_context",
+      "identifiers": {
+        "bioproject": "PRJNA312373",
+        "tsa_master": "GEUJ00000000",
+        "doi": "10.1186/s12864-016-2944-3",
+        "erratum_doi": "10.1186/s12864-016-3305-y"
+      },
+      "existing_source_record": {
+        "path": "conductor/tracks/v01-toxinology/sources.md",
+        "bioproject": "PRJNA312373"
+      },
+      "available_measurements": [
+        "transcriptome",
+        "biosample_metadata",
+        "predicted_annotation"
+      ],
+      "biological_unit": "Four adult tissues from one female and a pooled larval cohort from her eggs. The paper reports no biological replication.",
+      "primary_data_access": "catalogue_and_biosample_metadata_only",
+      "rights_and_reuse": "Article CC BY 4.0 and stated data waiver retain their scope; separate repository/file terms still apply to actual artifacts.",
+      "missing_for_first_irukandji_comparison": [
+        "Independent replication",
+        "Measured venom linkage",
+        "Human exposure linkage",
+        "Artifact and method qualification"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA312373",
+          "location": "Transcriptome project and five BioSamples",
+          "reviewed_on": "2026-11-29"
+        },
+        {
+          "url": "https://link.springer.com/article/10.1186/s12864-016-2944-3",
+          "location": "Methods, specimen provenance, limitations and data availability",
+          "reviewed_on": "2026-11-29"
+        },
+        {
+          "url": "https://link.springer.com/article/10.1186/s12864-016-3305-y",
+          "location": "Annotation correction",
+          "reviewed_on": "2026-11-29"
+        }
+      ],
+      "independent_clinical_comparator_count": null,
+      "analysis_admitted": false,
+      "relationships": [
+        {
+          "from": "transcriptome",
+          "to": "animal_specimens",
+          "level": "source_reported_shared_individual_and_offspring",
+          "basis": "The paper reports four tissues from one female and a larval cohort derived from her eggs; shared vouchers do not create independent replicates."
+        },
+        {
+          "from": "transcriptome_or_predicted_annotation",
+          "to": "measured_venom",
+          "level": "not_established",
+          "basis": "Expression or predicted annotation is not measured venom composition."
+        },
+        {
+          "from": "animal_or_venom_evidence",
+          "to": "clinical_observation",
+          "level": "not_established",
+          "basis": "No paired human exposure or outcome was documented."
+        }
+      ]
+    },
+    {
+      "id": "bothrops-paired-benchmark",
+      "source_owner": "V02",
+      "role": "conditional_benchmark",
+      "identifiers": {
+        "pmid": "32511239",
+        "doi": "10.1371/journal.pntd.0008299"
+      },
+      "existing_source_record": null,
+      "available_measurements": [
+        "venom_proteomics",
+        "clinical_observation"
+      ],
+      "biological_unit": "Fourteen selected culprit-snake/patient pairs reported by the study.",
+      "primary_data_access": "supporting_files_listed_not_acquired",
+      "rights_and_reuse": "Article CC BY and stated manuscript/supporting-data availability. Actual artifact, pairing and applicable clinical reuse remain unqualified.",
+      "missing_for_first_irukandji_comparison": [
+        "Named benchmark consumer",
+        "Artifact-level identity and clinical-data admission",
+        "No Irukandji observations supplied by this source"
+      ],
+      "evidence": [
+        {
+          "url": "https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0008299",
+          "location": "Methods, data availability and supporting files s001–s004",
+          "reviewed_on": "2026-11-29"
+        }
+      ],
+      "independent_clinical_comparator_count": null,
+      "analysis_admitted": false,
+      "relationships": [
+        {
+          "from": "culprit_animal_venom",
+          "to": "clinical_observation",
+          "level": "source_reported_individual_animal_event",
+          "basis": "The paper reports culprit-snake/patient pairing; artifact identifiers and timing still require receiving qualification."
+        },
+        {
+          "from": "animal_genotype",
+          "to": "measured_venom",
+          "level": "not_established",
+          "basis": "No paired animal genome accession was established."
+        }
+      ]
+    },
+    {
+      "id": "venomseq-cell-response",
+      "source_owner": "V01",
+      "role": "conditional_cell_model",
+      "identifiers": {
+        "geo": "GSE126575",
+        "pmid": "37505720",
+        "doi": "10.3390/toxins15070451"
+      },
+      "existing_source_record": {
+        "path": "conductor/tracks/v01-toxinology/sources.md",
+        "geo": "GSE126575"
+      },
+      "available_measurements": [
+        "human_cell_line_transcriptome",
+        "venom_treatment_labels"
+      ],
+      "biological_unit": "IMR-32 cell-line experiment; sample, time, replicate and treatment labels require their own design review.",
+      "primary_data_access": "existing_source_listing_and_bibliography_only",
+      "rights_and_reuse": "Reuse the existing V01/T06 record. Public listing alone does not qualify selected artifacts or clinical extrapolation.",
+      "missing_for_first_irukandji_comparison": [
+        "A separate justified cell-model consumer",
+        "Replicate/plate structure",
+        "No Irukandji patient comparator"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE126575",
+          "location": "Existing V01 source listing",
+          "reviewed_on": "2026-11-29"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37505720/",
+          "location": "Current exact bibliographic metadata",
+          "reviewed_on": "2026-11-29"
+        }
+      ],
+      "independent_clinical_comparator_count": null,
+      "analysis_admitted": false,
+      "relationships": [
+        {
+          "from": "venom_treatment",
+          "to": "human_cell_response",
+          "level": "defined_group",
+          "basis": "Venom-labelled cell-line experiment; replicate and plate structure require separate qualification."
+        },
+        {
+          "from": "animal_identity",
+          "to": "venom_treatment",
+          "level": "species_only",
+          "basis": "Source taxa are described; individual-animal provenance was not qualified here."
+        },
+        {
+          "from": "venom_treatment",
+          "to": "clinical_observation",
+          "level": "not_established",
+          "basis": "Cell-line responses are not patient outcomes."
+        }
+      ]
+    }
+  ],
+  "overlap_and_dependence": [
+    {
+      "sources": [
+        "huynh-2003",
+        "carrette-2013"
+      ],
+      "status": "possible_overlap",
+      "basis": "Same Cairns hospital and nested recruitment periods; individual membership remains unresolved by V01."
+    },
+    {
+      "sources": [
+        "eatlas-jellyfish-releases"
+      ],
+      "status": "related_releases_and_projection",
+      "basis": "Original, expanded and OBIS records are related source representations; they are not independent cohorts."
+    },
+    {
+      "sources": [
+        "alatina-transcriptome"
+      ],
+      "status": "source_reported_reuse",
+      "related_accessions": [
+        "PRJNA263637",
+        "SAMN03418513"
+      ],
+      "basis": "The source paper reports reuse of the medusa/cohort. Distinct project accessions do not establish independence."
+    }
+  ],
+  "reported_refinements": [
+    {
+      "source": "huynh-2003",
+      "finding": "The original species-severity hypothesis could not support statistical inference: the single alternative cnidome was ambiguous. Unknown identification is not a second species."
+    },
+    {
+      "source": "carrette-2013",
+      "finding": "Full Methods reports 347 hospital envenomations; this refines the earlier abstract-only V01 count left unknown, without resolving overlap."
+    },
+    {
+      "source": "uq-carukia-thesis",
+      "finding": "Replace the unverified genome-deposit label with a verified dissertation identity; no underlying genomic artifact is thereby established."
+    }
+  ],
+  "downstream_requirements": [
+    "Event-linked identification independent of the outcome, with credible comparator groups",
+    "Compatible prespecified outcomes and collection/testing/treatment timing",
+    "Source rights, biological/event independence, overlap and selected-method qualification",
+    "The existing applicable institutional/device decisions and one V01-owned N0/N1 contract"
+  ],
+  "scientific_analysis_executed": false,
+  "analysis_admitted": false,
+  "independent_animal_count": null,
+  "independent_participant_count": null
+}

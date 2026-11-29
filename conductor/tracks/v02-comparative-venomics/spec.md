@@ -76,6 +76,11 @@ identity is certain.
 
 ## Initial source assessment
 
+The [executed feasibility assessment](feasibility.md) and its source register
+now provide the current decision and corrections, including the UQ thesis
+identity and the limits of the original species-severity comparison. The
+initial planning sources below remain context; they are not dataset admission.
+
 Targeted assessment dated 29 November 2026. The cited publications and official
 resource descriptions were checked for the planning decision. This is not a
 systematic review, a completed N0 search or an artifact-acquisition receipt.

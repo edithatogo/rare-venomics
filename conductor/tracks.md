@@ -28,11 +28,12 @@ See [dependencies.json](dependencies.json) for task-level prerequisites and [set
 ## Comparative Venomics
 
 [V02: animal variation, venom evidence and clinical linkage](tracks/v02-comparative-venomics/index.md)
-is the third scientific stream authorised on 29 November 2026. Its plan and
-initial literature assessment are recorded; source feasibility is in progress.
-The next deliverable is a bounded availability/linkage assessment for the
-Irukandji question, with an explicit proceed, narrow or hold decision. Animal
-source admission, clinical N1 and results remain pending. V01 owns clinical
+is the third scientific stream authorised on 29 November 2026. Its
+[source-feasibility assessment](tracks/v02-comparative-venomics/feasibility.md)
+and bounded offline metadata replay are implemented. The nine-source register
+supports narrowing source work while holding the proposed Irukandji comparison;
+integration qualification remains pending. Animal source admission, clinical
+N1 and results remain pending. V01 owns clinical
 records and outcomes; T06 owns the conditional host-susceptibility question.
 Public metadata work can proceed independently of the existing clinical and
 methylation gates. The initial clinical association still requires its named

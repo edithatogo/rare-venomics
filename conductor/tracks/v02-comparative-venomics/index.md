@@ -1,12 +1,15 @@
 # V02: Comparative Venomics
 
-The owner authorised this third scientific stream on 29 November 2026. The plan
-and initial literature assessment are recorded here. Source feasibility is in
-progress; animal evidence, clinical associations and scientific analyses have
-not been admitted.
+The owner authorised this third scientific stream on 29 November 2026. The
+source-feasibility assessment and bounded metadata replay are implemented.
+Integration qualification remains pending; animal evidence, clinical
+associations and scientific analyses have not been admitted.
 
 - [Scientific scope, evidence distinctions and candidate sources](spec.md)
 - [Execution plan and first-study decision](plan.md)
+- [Executed source-feasibility finding and replay](feasibility.md)
+- [Source availability and linkage register](../../../research/registries/v02-source-feasibility.json)
+- [Metadata and qualification receipt](../../../research/qualification/v02-source-feasibility-2026-11-29.json)
 - [Shared capabilities](../../capability-crosswalk.md)
 - [Milestone status and dependencies](../../dependencies.json)
 

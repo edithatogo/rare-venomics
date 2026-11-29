@@ -4,9 +4,11 @@
 
 Retain Irukandji as the first clinical application. The candidate comparison is
 human phenotype by independently documented animal identification or life stage.
-Proceed with public source and linkage feasibility; hold clinical analysis
-until actual eligible observations, a defensible estimand and the relevant
-method, institutional and device evidence are available.
+The [executed feasibility assessment](feasibility.md) narrows the next work to
+source and linkage qualification and holds this clinical comparison. The
+inspected sources do not establish adequate independent comparator groups and
+compatible outcomes. Actual eligible observations, a defensible estimand and
+the relevant method, institutional and device evidence remain prerequisites.
 
 This is V01's existing clinical source question 4. V01 remains the clinical
 analysis owner, with V02 responsible for the animal and venom contribution.
@@ -26,7 +28,7 @@ a second scientific project or permit patient-level processing here.
 
 | Milestone | Input and action | Acceptance and current state |
 |---|---|---|
-| `V02.source_feasibility` | Reuse the V01 source register and the cited candidate papers. Identify available taxa, specimens, modalities, clinical outcomes, overlap and access conditions. | In progress: initial literature assessment recorded. Complete a bounded availability/linkage table with source identifiers, measurement type, linkage level, missing inputs and an explicit proceed/narrow/hold decision for one question. A catalogue listing does not count as file acquisition. |
+| `V02.source_feasibility` | Reuse the V01 source register and the cited candidate papers. Identify available taxa, specimens, modalities, clinical outcomes, overlap and access conditions. | Assessment executed: nine-source availability/linkage table, four actual metadata-response receipts, bounded offline replay and a narrow/hold decision recorded. Integration qualification remains pending; no scientific artifact or clinical dataset admission is implied. |
 | `V02.animal_evidence` | Qualify the selected animal/venom inputs at their existing source owner. Preserve identifiers, source versions, assay context, pooling, repeat measurements and uncertainty. | Pending: actual source receipts and reuse terms, independent biological units, selected-method QC and a defensible link to the chosen clinical comparison. Record unresolved links rather than filling them from species averages. |
 | `V02.results` | Contribute animal and venom interpretation to the admitted V01-owned comparison; preserve the full analysis family and assess incremental information and uncertainty. | Planned: requires `V02.animal_evidence` and `V01.results` for the same identified question and frozen inputs. Reference its single N1 contract, results receipt, approved aggregates, null findings, deviations and N2. An unrelated V01 result cannot satisfy this milestone. Recheck N3 before any separately authorised submission. |
 
@@ -41,11 +43,13 @@ clinical or methylation gate.
 
 Ponytail full: use the existing catalogue, source receipts, identity conventions,
 rights decisions, N0/N1 process, method qualification and release tooling. The
-current consumer needs this scoped plan and a source table. It does not require
-a downloader, database, model adapter, schema package, new workflow or separate
-repository. Extend an existing capability only when selected source bytes show
-a specific gap. Code and cleared metadata belong in Git; original scientific
-data follow the existing storage and processing policy.
+current consumer needs a source table and repeatable checks on the four metadata
+responses actually retrieved. The small [offline replay](../../../scripts/venomics_metadata.py)
+checks exact identities and projects selected fields through the existing Python
+runtime and test discovery. The observed thesis/deposit distinction and shared
+specimens justify these checks. It adds no network acquisition, dependencies or
+workflow. Code and cleared metadata belong in Git; original scientific data
+follow the existing storage and processing policy.
 
 The README and new plan use Authentext's technical, academic and reasoning
 editing routes. Preserve citations, identifiers, scientific qualifications and
@@ -53,10 +57,10 @@ the distinction between available evidence and proposed work. Independent
 review must check source overlap, linkage versus measurement, ownership and
 unchanged admission criteria as well as unnecessary complexity.
 
-For this documentation increment, run the existing
-`python scripts/check_contracts.py` and `git diff --check`; compare the existing
-milestone objects with the base revision. Repository-required native-hook,
-hosted strict/privacy/dependency and provider checks still apply before merge.
+Run the targeted metadata replay tests, the replay against the actual responses,
+`python scripts/check_contracts.py` and `git diff --check`; compare existing
+milestone objects with the base revision. The full strict suite and repository-required
+native-hook, hosted privacy/dependency and provider checks still apply before merge.
 Record the observed revision and results in the integration PR. A passing
 documentation check does not close any scientific milestone. Keep V02 open
 until its scientific exit criteria pass; planning alone is not completion.
