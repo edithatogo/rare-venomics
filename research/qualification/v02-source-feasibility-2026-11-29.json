@@ -132,10 +132,14 @@
   },
   "review_and_integration": {
     "assessment": "executed",
-    "independent_review": "Required on the exact candidate tree; receipt recorded in integration PR #53.",
-    "integration": "pending_current_head_qualification",
-    "existing_main_hold": "PR #52; formatting/type repair owned separately",
-    "receipt_url": "https://github.com/edithatogo/rare-venomics/pull/53"
+    "independent_review": "Two independent reviews accepted implementation tree cfd96a85b6a1d8a6f1c5cf8cbc1674696052fa9d. An independent receiving-delta review accepted tree ce6bb27baf8c9c99b75f9fc941c390283051f221; V02 contents were unchanged. Receipts are recorded in PR #53.",
+    "integration": "accepted_on_main",
+    "existing_main_hold": "Historical formatting/type failures preserved in PR #53. The separate owner resolved them in PR #52, received at 30c89af204c06a2f0b4543fbb5854673eb4e3ddd; receiving Strict CI 46238666091 passed all 34 checks. PR #53 then passed its own exact-current-base gates and receiving run.",
+    "receipt_url": "https://github.com/edithatogo/rare-venomics/pull/53",
+    "accepted_main_revision": "e9c5d86ca9fa2862ea6818e02198dc86f776f5e0",
+    "accepted_tree": "ce6bb27baf8c9c99b75f9fc941c390283051f221",
+    "receiving_run": 46239576487,
+    "acceptance_receipt": "conductor/archive/v02_source_feasibility_20261129/index.md"
   },
   "clinical_rows_acquired": false,
   "raw_molecular_files_acquired": false,
@@ -177,6 +181,6 @@
     "pyright": "0 errors, 0 warnings",
     "branch_enabled_coverage_percent": 99,
     "coverage_limit": "Import-based tests leave only __main__ uncovered; actual CLI execution was checked separately. This is targeted coverage, not a Codecov provider result.",
-    "full_current_head_native_hook_and_hosted_checks": "pending"
+    "accepted_implementation_checks": "Implementation head 7417db99c28da3d92f4a212c0273727178e62220 and tree ce6bb27baf8c9c99b75f9fc941c390283051f221 passed the actual installed native hook, 34 strict checks, privacy/dependency, inventory, coverage publication and Codecov/patch. Receiving main e9c5d86ca9fa2862ea6818e02198dc86f776f5e0 passed Strict CI 46239576487. See the acceptance receipt; this statement does not qualify subsequent documentation edits."
   }
 }
