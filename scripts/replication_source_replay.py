@@ -86,7 +86,8 @@ def review(
         raise ValueError("source assay count differs")
 
     reader = csv.reader(io.StringIO(curated.decode()))
-    header = next(reader, [])
+    empty_header: list[str] = []
+    header = next(reader, empty_header)
     if len(set(header)) != len(header) or not set(CURATED_FIELDS).issubset(header):
         raise ValueError("invalid curated fields")
     cases: set[str] = set()
