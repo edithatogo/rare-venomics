@@ -1,5 +1,6 @@
 """Exercise the trusted-main cleanup against real squash history and Git leases."""
 
+import copy
 import json
 import os
 import shutil
@@ -13,7 +14,7 @@ from pathlib import Path
 
 @unittest.skipUnless(sys.platform == "linux", "Cleanup runs on the Ubuntu Actions runner")
 class PruneWorkflow(unittest.TestCase):
-    def test_squash_and_ref_guards(self):
+    def exercise(self, malformed_records=False):
         for tool in ("git", "bash", "jq"):
             self.assertIsNotNone(shutil.which(tool), f"Linux workflow test requires {tool}")
         real_git = shutil.which("git")
@@ -63,7 +64,7 @@ class PruneWorkflow(unittest.TestCase):
             git("remote", "add", "origin", str(remote))
             git("push", "origin", "main", "approved")
 
-            repo = "edithatogo/rare-omics-atlas"
+            repo = "edithatogo/rare-venomics"
             pr = {
                 "state": "closed",
                 "merged": True,
@@ -113,29 +114,89 @@ class PruneWorkflow(unittest.TestCase):
                 TEST_ADVANCED=advanced,
                 TEST_MARKER=str(root / "raced"),
             )
-            for case in ("squash", "advanced", "open_head", "open_base", "race"):
+            unrelated = {
+                "state": "open",
+                "number": 99,
+                "head": {"repo": {"full_name": "another/fixture"}, "ref": "approved"},
+                "base": pr["base"],
+            }
+            open_head = {**unrelated, "number": 100, "head": pr["head"]}
+            open_base = {**unrelated, "number": 101, "base": {**pr["base"], "ref": "approved"}}
+            cases = {
+                "squash": [[]],
+                "advanced": [[]],
+                "open_head": [[open_head]],
+                "open_base": [[open_base]],
+                "race": [[]],
+                "unrelated_open": [[unrelated]],
+                "paginated_open_head": [[unrelated], [open_head]],
+                "paginated_open_base": [[unrelated], [open_base]],
+            }
+            if malformed_records:
+                cases = {
+                    "no_response_page": [],
+                    "empty_record": [[{}]],
+                    "partial_record": [[{"state": "open", "number": 99}]],
+                    "invalid_second_page": [[unrelated], [{}]],
+                    "null_record": [[None]],
+                    "closed_record": [[{**unrelated, "state": "closed"}]],
+                    "missing_number": [[{**unrelated, "number": None}]],
+                    "wrong_base_repository": [
+                        [
+                            {
+                                **unrelated,
+                                "base": {"repo": {"full_name": "another/fixture"}, "ref": "main"},
+                            }
+                        ]
+                    ],
+                }
+                for side in ("head", "base"):
+                    for path, values in (
+                        ((), (None, [])),
+                        (("ref",), (None, 17, "")),
+                        (("repo",), (None, [])),
+                        (("repo", "full_name"), (None, 17, "", "missing-slash", "owner/repo\n")),
+                    ):
+                        for index, value in enumerate(values):
+                            record = copy.deepcopy(unrelated)
+                            target = record
+                            for key in (side, *path)[:-1]:
+                                target = target[key]
+                            target[(side, *path)[-1]] = value
+                            cases[f"{side}_{'_'.join(path)}_{index}"] = [[record]]
+            for case, pages in cases.items():
                 with self.subTest(case=case):
                     live = advanced if case == "advanced" else head
                     git("push", "--force", "origin", f"{live}:refs/heads/approved")
-                    active = []
-                    if case == "open_head":
-                        active = [{"head": pr["head"], "base": pr["base"]}]
-                    elif case == "open_base":
-                        active = [{"head": {"ref": "other"}, "base": {"ref": "approved"}}]
                     env.update(
-                        TEST_OPEN=json.dumps([active]), TEST_RACE="1" if case == "race" else "0"
+                        TEST_OPEN=json.dumps(pages), TEST_RACE="1" if case == "race" else "0"
                     )
                     result = subprocess.run(
                         ["bash", "-c", command], cwd=work, env=env, capture_output=True, text=True
                     )
                     actual = git("ls-remote", "--heads", "origin", "refs/heads/approved")
-                    expected = "" if case == "squash" else advanced if case == "race" else live
+                    expected = (
+                        ""
+                        if case in ("squash", "unrelated_open")
+                        else advanced
+                        if case == "race"
+                        else live
+                    )
                     self.assertEqual(actual.split()[0] if actual else "", expected, result.stderr)
                     if case == "race":
                         self.assertTrue((root / "raced").exists())
                         self.assertNotEqual(result.returncode, 0, result.stdout)
+                    elif malformed_records:
+                        self.assertNotEqual(result.returncode, 0, result.stdout)
+                        self.assertNotIn("Pruned:", result.stdout)
                     else:
                         self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_squash_and_ref_guards(self):
+        self.exercise()
+
+    def test_incomplete_open_pr_records_fail_closed(self):
+        self.exercise(malformed_records=True)
 
 
 if __name__ == "__main__":

@@ -13,3 +13,80 @@ PR #19 merged at `dc2433ddb9d5778ce2a1df37b1d001068209d19a`. [Run 45406048176](h
 The correction checks the recorded merge commit of a closed, merged, same-repository PR against receiving main. It retains the original exact head/ref and current remote-head checks, absence of open-PR usage, and the atomic deletion lease. This supports squash/rebase integration without permitting deletion of an advanced branch. Missing/malformed metadata and API failures still fail closed. The original allowlist is preserved; now-merged #17, #19, #20 and #21 are added at their exact unchanged heads. Main and unmerged #3 remain excluded. Real temporary Git repositories exercise squash integration, advanced heads, open usage and a deletion race against the actual workflow shell, using only mocked remote PR metadata.
 
 At review, all six recorded squash merge commits and all four newly listed merge commits are ancestors of receiving main; all ten live refs retain their recorded PR heads. A successor workflow definition is not deletion evidence. Receive its current-base checks, then its actual trusted-main run and remote re-list. The [native receiving receipt](t07-native-reference-candidate.md#receiving-history-reconciliation) preserves the earlier merge-order evidence gaps; later checks do not rewrite them.
+
+
+## 29 November — bounded cleanup after repository rename
+
+The existing one-shot workflow still names `edithatogo/rare-omics-atlas` in its
+job and shell guards. The same repository now uses `edithatogo/rare-venomics`;
+its repository ID is 1467227964. Update both guards to the current name and
+reuse the existing reviewed route. Keep the trusted-main-only trigger, exact
+workflow path, existing job permissions, full checkout and every deletion guard.
+No general write-enabled PR job or additional workflow is introduced.
+
+Replace the historical allowlist with the exact accepted heads from this
+receiving batch. PR #52 is merged and verified. PR #55 merged at
+`1a91b6568cdc63edfc27141c61b5e72d21571413` with the exact qualified tree;
+its receiving-main strict/native evidence has passed independent review in
+[Strict CI 46244370507](https://github.com/edithatogo/rare-venomics/actions/runs/46244370507)
+and [native 46244370477](https://github.com/edithatogo/rare-venomics/actions/runs/46244370477). Do not integrate this cleanup candidate until each
+listed PR has merged and its receiving-main evidence has passed. The runtime
+checks independently retain an unmerged, moved or actively used ref, and fail
+closed when required metadata or ancestry cannot be verified. Receiving CI and
+native evidence are separate prerequisites for integrating this candidate; the
+cleanup job does not itself verify those CI artifacts.
+
+| PR | Branch | Expected head |
+|---|---|---|
+| #52 | `codex/t01-receiving-strict-recovery-20261129` | `03c2cbc86aa7f9307a6c9f91174905a160263bf6` |
+| #55 | `codex/t07-native-named-consumer-20261129` | `8cea1bd9fe6b4a7faaff371f8bdeb02e6e952d15` |
+
+The existing real-Git regression was executed against the prepared workflow
+with the current repository-name fixture. One test with five guard scenarios
+passed: squash integration, an advanced head, open head-branch use, open
+base-branch use and an injected observation-to-deletion race. The race uses
+Git's actual remote-head lease, not a mocked successful deletion. No live repository branch
+was deleted by these local tests; the isolated local fixture exercises deletion.
+
+Actual cleanup acceptance requires the current-base installed hook and hosted
+gates, the observed trusted-main pruning run, its precise deletion/retention
+log and a fresh remote-ref listing. Record those outcomes in the owning PR;
+a prepared workflow or successful test is not a deletion receipt. Main,
+other-owner work and unlisted branches are outside this allowlist. Every
+listed branch's recorded merge commit must remain an ancestor of receiving
+main; the committed code and merge history remain available after ref removal.
+
+## 29 November — incomplete open-PR metadata correction
+
+An [independent PR #60 counterexample](https://github.com/edithatogo/rare-venomics/pull/60#issuecomment-7253926074)
+showed that the original open-use guard validated page arrays but not the PR
+records inside them. Both `[[{}]]` and `[[{"state":"open","number":99}]]`
+returned `false` with jq exit zero. Replaying the actual workflow shell against
+an isolated local bare Git remote reproduced deletion of the fixture branch in
+both cases. That failure supersedes the earlier guard acceptance. No live
+repository branch was changed by the reproduction.
+
+The corrected guard requires at least one response page and validates every
+open PR before evaluating branch use: an object, open state, positive integer
+number, complete head/base objects, nonempty string refs and repository
+identities, and a base repository matching the current repository. Repository
+identities must contain nonempty owner/name components without whitespace.
+Missing, null, incorrectly typed or empty required fields fail before deletion.
+An outer `[]` is an incomplete response and fails; `[[]]` remains the valid
+empty first page. A malformed later page cannot be hidden by valid earlier
+records. Valid fork PRs remain distinguishable by their full repository identity.
+
+The focused command
+`tools/hf-release/.venv/bin/python scripts/tests/test_prune_workflow.py -v`
+passed two tests covering 40 actual-shell scenarios: eight squash, advanced-head,
+open-use, unrelated-fork, pagination and exact-lease cases, plus 32 malformed
+response/record cases. Each malformed case exits nonzero and independently
+re-lists the local remote to verify that its exact branch head is unchanged.
+The two original incomplete records are included as regressions. The existing
+trusted-main/path trigger, action pins, permissions, merge ancestry checks,
+exact #52/#55 allowlist, deletion lease and post-delete re-list are unchanged.
+
+These focused results do not establish a full local strict pass or an actual
+repository cleanup. The consolidated candidate still requires its current-base
+installed hook, hosted checks and independent review, followed by the actual
+trusted-main job and independent live remote-ref listings after integration.

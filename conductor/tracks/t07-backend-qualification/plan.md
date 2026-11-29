@@ -14,7 +14,7 @@
 - [x] **T07.03e:** Received the bounded native Reactome v98 synthetic extension in [PR #23](https://github.com/edithatogo/rare-omics-atlas/pull/23), [run 45413616413](https://github.com/edithatogo/rare-omics-atlas/actions/runs/45413616413). All 2,178 eligible pathways, source/evidence coverage, raw/received IDs and counts, fractional/native-integer boundary and full-family BH passed independent artifact review after actual strict/hook/hosted gates. The bounded receiver corrected 1,394 tiny native integer-zero tails; 692 raw invalid probabilities remain recorded, with no positive-count or FDR changes. See the [exact receipt](../../../research/qualification/ontology-context-2026-11-24.md). No scientific pathway family, pathway activity or clinical prediction is accepted.
 - [x] **T07.03f:** Receive the bounded corrected canonical negative-control route on one unrelated HM450 technical fixture. [PR #24](https://github.com/edithatogo/rare-omics-atlas/pull/24) passed all premerge checks, artifact review, exact-head code review and receiving-main strict 45470728322. The 95% criterion still rejects the fixture; scientific QC remains open.
 - [x] **T07.03g:** Received bounded synthetic complete-case, per-arm missingness/rank and fixed regional scores in [PR #27](https://github.com/edithatogo/rare-venomics/pull/27). Native 45473804234, strict/hook 45473804184, independent artifact replay and receiving-main 45491124254 passed. 13 primary, 15 sensitivity and 3 regions; two undersized bins rejected. Preserve recorded exact-head review ordering gap. No scientific freeze or cohort acceptance.
-- [ ] **T07.03h:** Qualify the actual selected full HM450 reference coordinate and native gene-mapping universe (T01.09b), using the same native release and existing pins. Test exact start convention, ID alignment, regional partition and duplicate anchors, historical release differences, mapped/unmapped counts, bounded native mapping parity and full exported evidence. No clinical cohort, transcript or enrichment-scale acceptance.
+- [x] **T07.03h:** Qualify the actual selected full HM450 reference coordinate and native gene-mapping universe (T01.09b), using the same native release and existing pins. Test exact start convention, ID alignment, regional partition and duplicate anchors, historical release differences, mapped/unmapped counts, bounded native mapping parity and full exported evidence. No clinical cohort, transcript or enrichment-scale acceptance.
 - [ ] **T07.04:** Compare the chosen inference engine on identical admitted technical/discovery M matrices under that frozen protocol, preserving annotations, filtering, design and global moderation/FDR. Qualify preprocessing separately, including actual exported precision if SeSAMe2 is selected. A backend validation reserve must be distinct from the clinical replication claim, or handled under a prespecified blinded numerical check with no scientific retuning.
 - [ ] **T07.05:** Observe official local-runner checks on the relevant actual machine and record source/toolchain/input/job identity and resource evidence. A configured workflow or cloud test is insufficient.
 - [ ] **T07.06:** Record selected / held / rejected for the exact scientific contract and permit only accepted stages to feed T02/T03.
@@ -138,3 +138,30 @@ Keep T07.03h open until its full-reference output and receiving evidence are
 received. The parent method, production-size qualification, governed cohort
 ingestion, scientific QC, biological independence, institution, official device,
 N1 and E2/E3 retain their existing gates.
+
+### 29 November 2026 — bounded reference and named-consumer receiving
+
+The [durable receiving receipt](../../../research/qualification/t07-native-named-receiving-2026-11-29.json)
+and [bounded archive](../../archive/t07_native_reference_consumer_20261129/index.md)
+record PR #55 merged at `1a91b6568cdc63edfc27141c61b5e72d21571413`, with receiving-main strict
+[46244370507](https://github.com/edithatogo/rare-venomics/actions/runs/46244370507)
+and native [46244370477](https://github.com/edithatogo/rare-venomics/actions/runs/46244370477)
+passed and independently reviewed. These are the current receiving records;
+earlier dated pending and failed receipts remain historical.
+
+The full HM450 coordinate/native gene-mapping result and the historical-field
+successor satisfy the bounded T07.03h exit criteria. Independent review joined
+all 408,966 exported historical rows to the original pinned ordering and
+coordinate archives by the exact original row and probe ID, preserving raw
+literals, strand and comparison disposition. The receipt binds those outputs
+to the fresh candidate and receiving main; the earlier retained artifact alone
+does not establish that binding. These completed receipts close only T07.03h.
+
+The named-file consumer is received within existing T07.02/.03 for synthetic
+processed-M bundles: exact named axes and manifest hashes, supported missingness
+and rank/df, exclusive output, and identical frozen common complete probes in
+both studies. Native moderation and BH remain complete per study/contrast and
+family. This completes the bounded implementation, not its scientific parents.
+T07.02/.02b/.03/.04–.06, T01.09b's wider platform/gene/transcript work, governed
+cohort ingestion, production-scale qualification, actual QC/admission,
+biological independence, institution, official device, N1 and E2/E3 remain open.

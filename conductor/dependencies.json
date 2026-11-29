@@ -23,7 +23,7 @@
       "requires": [
         "T00.strict_code"
       ],
-      "scope": "Prior strict implementation merged as 6bd452abde7aff9fbf2969814dca39a0f182d18a; main run 45031759251 strict/privacy passed. Every follow-up receives its own applicable PR/provider checks; required server enforcement remains an administrator task."
+      "scope": "Prior strict implementation merged as 6bd452abde7aff9fbf2969814dca39a0f182d18a; main run 45031759251 strict/privacy passed. Every follow-up receives its own applicable PR/provider checks. Required merge checks are now enforced by active main ruleset 28329335, as received in PR #59 and research/qualification/strict-ci-2026-11-22.md; actual owner-device and scientific acceptance remain separate."
     },
     {
       "id": "T00.host_integration",
@@ -55,7 +55,7 @@
       "requires": [
         "T00.context"
       ],
-      "scope": "Initial MONDO/HPO/HPOA bytes and five disease mappings complete. Uberon/CL bytes and bounded catalogue consumer are accepted under T01.ontology_context; Reactome v98 source and bounded native synthetic receiver are accepted under T07.03e. Selected-platform, gene/transcript, SO and regulatory consumers remain open. Preserve source/version/hash, rights, mapping coverage and actual tests; protein/metabolite/cross-species references remain conditional rather than universal prerequisites."
+      "scope": "Initial MONDO/HPO/HPOA bytes and five disease mappings complete. Uberon/CL bytes and bounded catalogue consumer are accepted under T01.ontology_context; Reactome v98 source and bounded native synthetic receiver are accepted under T07.03e. PR55 receives the full 408,966-probe HM450 hg38 coordinate/historical-field boundary and separate native hg19 CpG-to-Entrez mapping by CpG ID, recorded in research/qualification/t07-native-named-receiving-2026-11-29.json. Broader selected-platform, gene/transcript, SO and regulatory consumers remain open. Preserve source/version/hash, rights, mapping coverage and actual tests; protein/metabolite/cross-species references remain conditional rather than universal prerequisites."
     },
     {
       "id": "T01.ontology_context",
@@ -99,7 +99,7 @@
       "requires": [
         "T00.context"
       ],
-      "scope": "Select the complete scientific/reference consumer contract; changed code requires T00.strict_code. Historical HM450 legacy-route execution and the independently accepted synthetic limma, corrected zero-integer-count GO and Reactome v98 operations remain recorded, with raw native probability failures preserved. PR23 supplies a fixed-denominator audit on one unrelated fixture; its later malformed control-label finding is resolved for the bounded technical fixture by merged PR24 and passing receiving-main strict 45470728322. The canonical route restored 614 finite negative controls; no clinical QC acceptance. Clinical QC/control rules, production ingestion and the wider method contract remain pending; N1 v0.2 stays explicitly unfrozen. See research/qualification/ontology-context-2026-11-24.md and the historical native receipt."
+      "scope": "Select the complete scientific/reference consumer contract; changed code requires T00.strict_code. Historical HM450 legacy-route execution and the independently accepted synthetic limma, corrected zero-integer-count GO and Reactome v98 operations remain recorded, with raw native probability failures preserved. PR23 supplies a fixed-denominator audit on one unrelated fixture; its later malformed control-label finding is resolved for the bounded technical fixture by merged PR24 and passing receiving-main strict 45470728322. The canonical route restored 614 finite negative controls; no clinical QC acceptance. PR27 receives bounded synthetic fixed-region inference; PR55 receives the full HM450 reference/historical fields and synthetic named processed-M/common-region file contract, with exact scope in research/qualification/t07-native-named-receiving-2026-11-29.json. Clinical QC/control rules, governed production ingestion, production-scale and cross-platform qualification and the wider method contract remain pending; N1 v0.2 stays explicitly unfrozen. See research/qualification/ontology-context-2026-11-24.md and the historical native receipt."
     },
     {
       "id": "T07.technical_preprocessing",
@@ -118,7 +118,7 @@
         "T07.selected_contract",
         "T00.strict_code"
       ],
-      "scope": "Bounded named-v1 synthetic producer/receiver passed under T07.synthetic_consumer. Native R accepted 13,817 GO terms and 2,178 eligible Reactome v98 pathways on 4,000 tested/200 selected synthetic CpGs; independent full-family BH and boundary checks passed, with raw native probability-domain failures retained. PR27 bounded native synthetic complete-case, per-arm missingness/rank and fixed-region score operation passed native, strict, hook and independent 31-row replay; merged exact tree; same-head automated review passed after merge. Receiving-main pending at receipt. Complete scientific/preprocessing selection, cohort-scale mapping/QC and production ingestion/consumer qualification remain open. Only a chosen Rust route depends on remaining LM02 evidence."
+      "scope": "Bounded named-v1 synthetic producer/receiver passed under T07.synthetic_consumer. Native R accepted 13,817 GO terms and 2,178 eligible Reactome v98 pathways on 4,000 tested/200 selected synthetic CpGs; independent full-family BH and boundary checks passed, with raw native probability-domain failures retained. PR27 bounded native complete-case, per-arm missingness/rank and fixed-region scores passed native, strict/hook, independent 31-row replay and receiving-main 45491124254; preserve its same-head automated review after merge. PR55 at 1a91b6568cdc63edfc27141c61b5e72d21571413 receives the full HM450 reference/historical-field boundary and synthetic named processed-M/common-region file consumer; exact evidence is in research/qualification/t07-native-named-receiving-2026-11-29.json and conductor/archive/t07_native_reference_consumer_20261129/index.md. Complete scientific/preprocessing selection, governed cohort ingestion, production-scale mapping/QC, actual platforms and device acceptance remain open. Only a chosen Rust route depends on remaining LM02 evidence."
     },
     {
       "id": "T07.protocol_freeze",
