@@ -197,6 +197,18 @@ run_tests <- function() {
         duplicate_common$audit$common_count[1L]==2L,
         !"synthetic-common-01" %in% duplicate_common$members$probe,
         duplicate_common$audit$status[2L]=="tested")
+    # When every region is held, retain the full audit and both sample axes.
+    held_replication <- r
+    held_replication$M[,] <- NA_real_
+    all_held <- atlas_common_regions(d,held_replication,
+        frozen_path,atlas_sha256(frozen_path))
+    stopifnot(nrow(all_held$audit)==nrow(common$audit),
+        all(all_held$audit$status %in% c("insufficient_common","coordinate_conflict")),
+        all(all_held$audit$common_count==0L),nrow(all_held$members)==0L,
+        identical(dim(all_held$discovery),c(0L,ncol(d$M))),
+        identical(dim(all_held$replication),c(0L,ncol(r$M))),
+        identical(colnames(all_held$discovery),colnames(d$M)),
+        identical(colnames(all_held$replication),colnames(r$M)))
     rejected(atlas_common_regions(d,r,frozen_path,paste(rep("0",64L),collapse="")))
     # Removing a discovery member from a still-large-enough frozen bin must reject.
     write_tsv(frozen[-1L,,drop=FALSE],frozen_path)
@@ -256,18 +268,18 @@ run_tests <- function() {
     summary <- data.frame(key=c("scope","status","clinical_inference","scientific_admission",
         "n1_frozen","R_version","limma_version","single_study_permutations",
         "original_invalid_file_cases","stale_file_hash_rejections","common_study_permutations",
-        "integrated_duplicate_anchor_cases","overwrite_cleanup_checks","primary_features",
+        "integrated_duplicate_anchor_cases","all_held_region_cases","overwrite_cleanup_checks","primary_features",
         "sensitivity_features","frozen_regions","tested_common_regions","common_member_probes",
         "accepted_manifest_sha256","discovery_manifest_sha256","replication_manifest_sha256",
         "frozen_membership_sha256","output_inventory_sha256"),
         value=c("synthetic_only","passed","false","false","false",as.character(getRversion()),
-            as.character(packageVersion("limma")),"20","18","1","1","1","2",
+            as.character(packageVersion("limma")),"20","18","1","1","1","1","2",
             length(accepted$primary),length(accepted$sensitivity),nrow(common$audit),
             nrow(common$discovery),nrow(common$members),original$manifest_sha256,
             d$manifest_sha256,r$manifest_sha256,common$frozen_sha256,inventory_hash))
     summary_hash <- atlas_write_result(summary,file.path(output,"summary.tsv"))
     cat("Synthetic named-file consumer: 20 original permutations, 18 original invalid-file cases;\n",
-        "stale-hash, two-study permutation, duplicate-anchor, exclusive-output cleanup,\n",
+        "stale-hash, two-study permutation, duplicate-anchor, all-held, exclusive-output cleanup,\n",
         "complete fit and exact common-member/score checks passed. Evidence summary SHA-256: ",
         summary_hash,"\n",sep="")
 }

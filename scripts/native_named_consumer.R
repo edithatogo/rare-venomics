@@ -207,7 +207,7 @@ atlas_common_regions <- function(discovery,replication,frozen_path,frozen_sha256
     tested <- audit$region[audit$status=="tested"]
     members <- frozen[common&frozen$region %in% tested,,drop=FALSE]
     scores <- function(study) {
-        Y <- matrix(numeric(length(tested)*ncol(study$M)),nrow=length(tested),
+        Y <- matrix(numeric(length(tested)*ncol(study$M)),nrow=length(tested),ncol=ncol(study$M),
             dimnames=list(tested,colnames(study$M)))
         for (i in seq_along(tested)) {
             probes <- members$probe[members$region==tested[i]]
