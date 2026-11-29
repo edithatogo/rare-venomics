@@ -1,6 +1,6 @@
 # V02 source feasibility: 29 November 2026
 
-Status: bounded assessment executed; integration qualification pending. V02 remains open. No clinical analysis or scientific data admission is recorded.
+Status: bounded assessment and replay [accepted and archived](../../archive/v02_source_feasibility_20261129/index.md). V02 remains open. No clinical analysis or scientific data admission is recorded.
 
 ## Decision
 
@@ -63,4 +63,4 @@ Release the hold only for a specified comparison with:
 - Resolved source/report overlap and appropriate handling of host characteristics, exposure context, treatment and access to care.
 - Qualified animal inputs where consumed, applicable reuse, institutional and device evidence, selected-method acceptance and the single V01-owned N1 freeze.
 
-Public metadata work can continue without inventing the missing links. The assessment required no new downloader, database, model adapter or analytical framework. Receiving review and repository integration checks remain pending; the animal-evidence and shared clinical-results milestones remain open.
+Public metadata work can continue without inventing the missing links. The assessment required no new downloader, database, model adapter or analytical framework. The archive records independent review and passing implementation and receiving-main checks. The animal-evidence and shared clinical-results milestones remain open.

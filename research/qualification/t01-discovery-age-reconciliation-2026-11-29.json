@@ -130,5 +130,54 @@
         "relative_se": 1.6908284135924976
       }
     }
+  },
+  "primary_age_field_review": {
+    "source": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5420353.1/mmc2.xlsx",
+      "bytes": 153288,
+      "sha256": "cf50f0b1c733aeed612dfc5756bdf6e2d712ebcb5cf4635746ddd398180204a1",
+      "official_manifest_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5420353.1/PMC5420353.1.json"
+    },
+    "discovery_case_table": {
+      "worksheet": "TS4.KMT2Dphenotype",
+      "table": "S4",
+      "section": "a",
+      "cohort_heading_cell": "A3",
+      "cohort_scope": "KMT2D loss-of-function cohort used to derive the DNAm signature",
+      "age_header_cell": "C4",
+      "age_header_literal": "Age at Blood Collection",
+      "source_label_cells": "A5:A15",
+      "case_rows": 11,
+      "unique_source_labels": 11,
+      "exact_label_joins_current": 11,
+      "exact_label_joins_historical": 11,
+      "join_rule": "Exact source label after whitespace normalization to current GEO Sample_description and historical description; no numeric-label inference.",
+      "primary_numeric_age_matches_current": 2,
+      "primary_numeric_age_matches_historical": 10,
+      "published_collection_age_field_explicit": true,
+      "all_current_ages_verified_as_collection_age": false,
+      "all_historical_ages_verified_as_collection_age": false,
+      "source_rounding_or_revision_reason_verified": false
+    },
+    "control_table": {
+      "worksheet": "TS6.Controls",
+      "table": "S6",
+      "age_header_cell": "C3",
+      "age_header_literal": "Age",
+      "collection_time_semantics_verified": false
+    },
+    "declared_update_provenance": {
+      "historical_selected_assays": 22,
+      "historical_sample_last_update_date": "2017-05-04",
+      "current_selected_assays": 22,
+      "current_sample_last_update_date": "2020-10-22",
+      "current_series_last_update_date": "2020-10-22",
+      "current_series_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE97362&targ=self&form=text&view=full",
+      "current_series_bytes": 10344,
+      "current_series_sha256": "5159bb5379cca45f702d49dcf65b2d1eeba94bc72936df3c28ed0b3bbce3e342",
+      "field_level_change_reason_verified": false
+    },
+    "individual_rows_or_age_values_published": false,
+    "source_values_replaced": false
   }
 }
