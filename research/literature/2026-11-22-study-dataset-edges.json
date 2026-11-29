@@ -285,6 +285,81 @@
       "source_url": "https://pubmed.ncbi.nlm.nih.gov/31409373/",
       "full_text_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6693144/",
       "checked_on": "2026-11-27"
+    },
+    {
+      "study_id": "PMID:26690673",
+      "pmid": "26690673",
+      "pmcid": "PMC4703864",
+      "doi": "10.1038/ncomms10207",
+      "title": "NSD1 mutations generate a genome-wide DNA methylation signature.",
+      "journal": "Nature Communications",
+      "pubmed_publication_date": "2015 Dec 22",
+      "canonical_publication_date": "2015-12-22",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/26690673/",
+      "full_text_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4703864/",
+      "checked_on": "2026-11-30",
+      "metadata_source": "PubMed, published article and OpenAlex DOI resolution",
+      "openalex_id": "https://openalex.org/W2267376195"
+    },
+    {
+      "study_id": "PMID:43088556",
+      "pmid": "43088556",
+      "pmcid": "PMC13801938",
+      "doi": "10.3390/cimb48111254",
+      "title": "Reduced Episignature Classifier for Sotos Syndrome as a Supporting Diagnostic and Research Tool",
+      "journal": "Current Issues in Molecular Biology",
+      "pubmed_publication_date": "2026 Nov 20",
+      "canonical_publication_date": "2026-11-20",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/43088556/",
+      "full_text_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13801938/",
+      "checked_on": "2026-11-30",
+      "metadata_source": "PubMed, published article and OpenAlex DOI resolution",
+      "openalex_id": "https://openalex.org/W7237254543"
+    },
+    {
+      "study_id": "PMID:30085201",
+      "pmid": "30085201",
+      "pmcid": "PMC6237738",
+      "doi": "10.1093/nar/gky691",
+      "title": "SeSAMe: reducing artifactual detection of DNA methylation by Infinium BeadChips in genomic deletions.",
+      "journal": "Nucleic Acids Research",
+      "pubmed_publication_date": "2018 Nov 16",
+      "canonical_publication_date": "2018-07-31",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/30085201/",
+      "full_text_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6237738/",
+      "checked_on": "2026-11-30",
+      "metadata_source": "PubMed, published article and OpenAlex DOI resolution",
+      "openalex_id": "https://openalex.org/W2887474968"
+    },
+    {
+      "study_id": "PMID:36064314",
+      "pmid": "36064314",
+      "pmcid": "PMC9447346",
+      "doi": "10.1186/s12859-022-04899-1",
+      "title": "DMRscaler: a scale-aware method to identify regions of differential DNA methylation spanning basepair to multi-megabase features.",
+      "journal": "BMC Bioinformatics",
+      "pubmed_publication_date": "2022 Sep 05",
+      "canonical_publication_date": "2022-09-05",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/36064314/",
+      "full_text_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9447346/",
+      "checked_on": "2026-11-30",
+      "metadata_source": "PubMed, published article and OpenAlex DOI resolution",
+      "openalex_id": "https://openalex.org/W4294647522"
+    },
+    {
+      "study_id": "PMID:43002795",
+      "pmid": "43002795",
+      "pmcid": "PMC13770574",
+      "doi": "10.1016/j.ebiom.2026.106550",
+      "title": "Epigenetic age acceleration in the brain and blood of people with epilepsy and in a mouse model of focal cortical dysplasia: a retrospective cross-sectional study.",
+      "journal": "EBioMedicine",
+      "pubmed_publication_date": "2026 Nov 09",
+      "canonical_publication_date": "2026-11-09",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/43002795/",
+      "full_text_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13770574/",
+      "checked_on": "2026-11-30",
+      "metadata_source": "PubMed, published article and OpenAlex DOI resolution",
+      "openalex_id": "https://openalex.org/W4414950750"
     }
   ],
   "edges": [
@@ -611,6 +686,78 @@
       "evidence_location": "Availability of data and materials; Methods; companion GitHub metadata preparation at 6fd592a4672a0281818a2a4c45ddf239b892097d",
       "checked_on": "2026-11-27",
       "notes": "Explicit accession reuse; historical metadata snapshot reconciled with current atlas catalogue. Exact analytical inclusion and biological independence not established. No methylation-derived eligibility imported."
+    },
+    {
+      "study_id": "PMID:26690673",
+      "doi": "10.1038/ncomms10207",
+      "dataset_id": "GSE74432",
+      "relation": "generated",
+      "analysis_type": "Sotos and Weaver methylation cohort",
+      "evidence_status": "verified_explicit",
+      "evidence_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4703864/",
+      "evidence_location": "Choufani 2015, Data availability",
+      "checked_on": "2026-11-30",
+      "notes": "Original study identifies GSE74432 as its deposited methylation data; accession is not an independent replication cohort."
+    },
+    {
+      "study_id": "PMID:43088556",
+      "doi": "10.3390/cimb48111254",
+      "dataset_id": "GSE74432",
+      "relation": "citation-only",
+      "analysis_type": "Published-summary-informed targeted classifier",
+      "evidence_status": "verified_explicit",
+      "evidence_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13801938/",
+      "evidence_location": "Efremova 2026, Sections 2.3 and 3.1, reference 5; Choufani 2015 Data availability (DOI 10.1038/ncomms10207)",
+      "checked_on": "2026-11-30",
+      "notes": "Indirect accession bridge through the explicitly cited original study. Published locus-level findings informed target selection; no download or analysis of GSE74432 assay records demonstrated. Internal small split, no external validation."
+    },
+    {
+      "study_id": "PMID:30085201",
+      "doi": "10.1093/nar/gky691",
+      "dataset_id": "GSE86833",
+      "relation": "reanalysed",
+      "analysis_type": "Array preprocessing and detection-p method",
+      "evidence_status": "verified_explicit",
+      "evidence_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6237738/",
+      "evidence_location": "Methods: Data and Detection P-value calculation using out-of-band signals",
+      "checked_on": "2026-11-30",
+      "notes": "Published methods identify and reprocess EPIC IDATs from the accession; technical method prior use, not clinical validation or new dependency qualification."
+    },
+    {
+      "study_id": "PMID:30678737",
+      "doi": "10.1186/s13148-019-0615-3",
+      "dataset_id": "GSE74432",
+      "relation": "reanalysed",
+      "analysis_type": "Detection-p-value QC evaluation",
+      "evidence_status": "verified_explicit",
+      "evidence_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6346546/",
+      "evidence_location": "Methods, source dataset table",
+      "checked_on": "2026-11-30",
+      "notes": "GSE74432 is explicitly listed as a whole-blood source in the multi-study filtering analysis. No independent Sotos disease replication inferred."
+    },
+    {
+      "study_id": "PMID:36064314",
+      "doi": "10.1186/s12859-022-04899-1",
+      "dataset_id": "GSE74432",
+      "relation": "reanalysed",
+      "analysis_type": "Multiscale DMR method and Sotos/Weaver case-control contrasts",
+      "evidence_status": "verified_explicit",
+      "evidence_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9447346/",
+      "evidence_location": "Methods: Data, Simulation, Sex analysis, Weaver analysis, Sotos syndrome analysis",
+      "checked_on": "2026-11-30",
+      "notes": "Explicit download and separate Sotos and Weaver contrasts; 53 controls reused across both; controls also underpin simulation. Not independent validation; region-scale prior art constrains E4."
+    },
+    {
+      "study_id": "PMID:43002795",
+      "doi": "10.1016/j.ebiom.2026.106550",
+      "dataset_id": "GSE191276",
+      "relation": "comparator",
+      "analysis_type": "Epilepsy blood epigenetic-age control comparison",
+      "evidence_status": "verified_explicit",
+      "evidence_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13770574/",
+      "evidence_location": "Methods: human blood cohort; cohort table",
+      "checked_on": "2026-11-30",
+      "notes": "Published methods identify GSE191276 among three sources of 15 previously published controls in a 45-control pool. Accession-specific count and individual linkage not established; not independent Sotos replication."
     }
   ],
   "dataset_relationships": [
@@ -700,5 +847,5 @@
     "A PubMed exact-accession hit without full-text context",
     "No exact-accession hits"
   ],
-  "last_verified_addendum_on": "2026-11-27"
+  "last_verified_addendum_on": "2026-11-30"
 }
