@@ -329,6 +329,45 @@ explicit eligible run. Record all failures, version changes and response hashes;
 never silently fall back to another model. Qualify numerical port/precision and
 actual device compatibility only when the selected implementation requires them.
 
+
+## 29 November — exact MethylGPT artifact readiness
+
+The [artifact qualification receipt](qualification/methylgpt-artifact-readiness-2026-11-29.json)
+pins release v1.1.2 at `7b137f593caa941ee5b12b803ff98759c1d5c90c` (release 442220987) and all eight release asset identities.
+The 557-byte source checksum manifest matches the released checksum digest and all
+seven advertised payload digests. More strongly, the pinned vocabulary-annotation
+CSV was actually read: its 49,156 unique ordered identifiers reconstruct the
+540,797-byte `vocab.txt` exactly (SHA-256 matches the release). This includes
+49,135 cg and 21 ch identifiers; preserve exact identifiers and qualify platform
+mapping rather than silently stripping or conflating probe IDs. Actual selected
+QC-pass coverage remains unknown.
+
+The unmodified upstream loader eagerly loads the main and configured age-ensemble
+networks, then lazily loads the disease-stage network. The documented complete
+bundle is 7,672,083,668 bytes; `weights_age_stage.pt` alone is not an official
+standalone bundle. First consider the factor-reconstruction sensitivity question,
+separate from disease-stage representation. Actual release config/core/weight bytes
+could not be transferred by the available text/HTTP routes. The root and model
+folder state Apache 2.0; this supports an author-level licence record, not an
+inspection of notices attached to downloaded binaries or automatic redistribution.
+The source uses weights-only torch loading; dependency minima are not a secured
+runtime lock. Reject invalid beta ranges, ambiguous axes and unsupported coverage
+before upstream clipping/ignoring/warnings. Do not alter the model or weaken
+validation to work around resource limits.
+
+For a technical development lead, [GSE228820](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE228820)
+describes EPICv1/v2 cell-line and methylation-reference material comparisons
+([primary study](https://doi.org/10.1186/s43682-023-00021-5)). It is not an
+independent clinical cohort; the record includes a nonhuman cell-line label and
+mixed DNA of unknown source. Use only separately qualified human reference
+materials and account for line/preparation dependence; checkpoint membership and
+aliases remain unknown. No molecular files were downloaded. GSE218186 is not
+a demonstrated independent model reference and is not a tuning set. The upstream
+tutorial is only an upstream reproducibility check. Retain all existing scientific
+admission, institution, actual-device and N1 gates. Next use the existing official
+runner to verify actual artifacts and a security-reviewed isolated runtime; no
+adapter, new dependency or inference in this source-only increment.
+
 ## Acceptance and next decision
 
 This increment is complete as a documented selection/evaluation decision only

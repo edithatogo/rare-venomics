@@ -1,0 +1,224 @@
+{
+  "assessment_date": "2026-11-29",
+  "timezone": "Australia/Brisbane",
+  "scope": "T05.03 optional human methylation model; artifact and source feasibility only, not scientific N0/N1, independent benchmark or inference",
+  "receiving_base": "ef195d46c47ad97fb5427a2de44298395028bfdb",
+  "upstream": {
+    "repository": "https://github.com/albert-ying/MethylGPT",
+    "tag": "v1.1.2",
+    "commit": "7b137f593caa941ee5b12b803ff98759c1d5c90c",
+    "release_id": 442220987,
+    "published_at": "2026-11-12T10:22:58Z",
+    "bundle": "methylgpt-1.1",
+    "release_url": "https://github.com/albert-ying/MethylGPT/releases/tag/v1.1.2",
+    "source_manifest": {
+      "path": "methylgpt/package/methylgpt-1.1.checksums.sha256",
+      "git_blob": "de49801b3223489ea645c39dc46e865951ab356d",
+      "bytes": 557,
+      "sha256": "5a63cdca3d50cd3d008ce0d3a371a4e2356d660c9e55254ef94afa1cbf80d339",
+      "observed_source_bytes": true,
+      "release_digest_match": true
+    },
+    "all_seven_payload_manifest_digests_match_release_metadata": true,
+    "total_bundle_bytes": 7672083668,
+    "assets": [
+      {
+        "name": "checksums.sha256",
+        "asset_id": 737683011,
+        "bytes": 557,
+        "sha256": "5a63cdca3d50cd3d008ce0d3a371a4e2356d660c9e55254ef94afa1cbf80d339",
+        "url": "https://github.com/albert-ying/MethylGPT/releases/download/v1.1.2/checksums.sha256",
+        "publisher_updated_at": "2026-11-12T02:02:21Z",
+        "release_payload_bytes_retrieved": false,
+        "verification": "pinned_source_manifest_bytes_match_release_digest"
+      },
+      {
+        "name": "config.json",
+        "asset_id": 737680582,
+        "bytes": 3508,
+        "sha256": "c29bebbb6961b7ca03d5213f6297d8140c19a1418e860fa758d295eccb5478a5",
+        "url": "https://github.com/albert-ying/MethylGPT/releases/download/v1.1.2/config.json",
+        "publisher_updated_at": "2026-11-12T02:01:29Z",
+        "release_payload_bytes_retrieved": false,
+        "verification": "publisher_digest_agreement_only"
+      },
+      {
+        "name": "core.npz",
+        "asset_id": 737680580,
+        "bytes": 302218214,
+        "sha256": "ed23dcb65b03a3f195f4ca4b1b82a7262e7cb0358f4e20291a3e5ef0560c48c1",
+        "url": "https://github.com/albert-ying/MethylGPT/releases/download/v1.1.2/core.npz",
+        "publisher_updated_at": "2026-11-12T02:02:20Z",
+        "release_payload_bytes_retrieved": false,
+        "verification": "publisher_digest_agreement_only"
+      },
+      {
+        "name": "vocab.txt",
+        "asset_id": 737680585,
+        "bytes": 540797,
+        "sha256": "bd5021bf778d6b143ecc8d131b1090075824edc97cae5c5202b4e66490e64ff6",
+        "url": "https://github.com/albert-ying/MethylGPT/releases/download/v1.1.2/vocab.txt",
+        "publisher_updated_at": "2026-11-12T02:01:29Z",
+        "release_payload_bytes_retrieved": false,
+        "verification": "exact_byte_reconstruction_from_pinned_source_table"
+      },
+      {
+        "name": "weights.pt",
+        "asset_id": 737680579,
+        "bytes": 1844981437,
+        "sha256": "c736397d2500fbc384df014643ed0bb7a00940c300d3f1e86c3a820d39c8a490",
+        "url": "https://github.com/albert-ying/MethylGPT/releases/download/v1.1.2/weights.pt",
+        "publisher_updated_at": "2026-11-12T02:03:31Z",
+        "release_payload_bytes_retrieved": false,
+        "verification": "publisher_digest_agreement_only"
+      },
+      {
+        "name": "weights_age_stage.pt",
+        "asset_id": 737680631,
+        "bytes": 1834372947,
+        "sha256": "95d361b852b420206c90cd28be2835f5e8d6aab1bddbc30f617d5ba06b625ba5",
+        "url": "https://github.com/albert-ying/MethylGPT/releases/download/v1.1.2/weights_age_stage.pt",
+        "publisher_updated_at": "2026-11-12T02:03:07Z",
+        "release_payload_bytes_retrieved": false,
+        "verification": "publisher_digest_agreement_only"
+      },
+      {
+        "name": "weights_run2.pt",
+        "asset_id": 737680583,
+        "bytes": 1844983104,
+        "sha256": "7591777d78edf5245268a482c6883a20f630a866aa653ba73b9bf9a99858b778",
+        "url": "https://github.com/albert-ying/MethylGPT/releases/download/v1.1.2/weights_run2.pt",
+        "publisher_updated_at": "2026-11-12T02:03:22Z",
+        "release_payload_bytes_retrieved": false,
+        "verification": "publisher_digest_agreement_only"
+      },
+      {
+        "name": "weights_run3.pt",
+        "asset_id": 737680621,
+        "bytes": 1844983104,
+        "sha256": "83385b44b8e992f572c43090957f3a25f0e1f47d6e114255ddf44e2c8699d206",
+        "url": "https://github.com/albert-ying/MethylGPT/releases/download/v1.1.2/weights_run3.pt",
+        "publisher_updated_at": "2026-11-12T02:03:30Z",
+        "release_payload_bytes_retrieved": false,
+        "verification": "publisher_digest_agreement_only"
+      }
+    ]
+  },
+  "vocabulary": {
+    "source_url": "https://raw.githubusercontent.com/albert-ying/MethylGPT/7b137f593caa941ee5b12b803ff98759c1d5c90c/methylgpt/release_tables/methylgpt_vocabulary_annotation_2026-11-11.csv",
+    "git_blob": "e2a14a97f98eb78241a4831bdfac1d32102c20ee",
+    "source_bytes": 1733605,
+    "source_sha256": "de21ac9a6cee14db35e0e013269119beff8e916c3afbdb94288f917d82a78991",
+    "ordered_identifiers": 49156,
+    "distinct_identifiers": 49156,
+    "cg_identifiers": 49135,
+    "ch_identifiers": 21,
+    "other_identifiers": 0,
+    "reconstructed_bytes": 540797,
+    "reconstructed_sha256": "bd5021bf778d6b143ecc8d131b1090075824edc97cae5c5202b4e66490e64ff6",
+    "release_digest_match": true,
+    "method": "Fetch exact pinned Git text blob. Check header and absence of quoted fields; preserve CSV row order; take first field after header, join with LF and add final LF. Hash ASCII bytes without normalising identifiers. SHA-256 implementation checked against standard empty-string and abc vectors and pinned manifest digest. Full published vocabulary payload not transferred; exact bytes reconstructed independently from another upstream source artifact.",
+    "platform_coverage_status": "publisher-reported only; actual selected QC-pass overlap unmeasured",
+    "publisher_platform_counts": {
+      "HM27": 22287,
+      "HM450": 49020,
+      "EPICv1": 47962,
+      "EPICv2": 45668
+    },
+    "notes": "Do not assume all identifiers begin with cg; do not silently strip EPICv2 suffixes or merge replicated probes. Coverage must be based on actual admitted, observed, QC-passing probes and qualified mapping, not raw array size."
+  },
+  "rights": {
+    "repository_license": "Apache-2.0",
+    "license_git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+    "evidence": [
+      "https://raw.githubusercontent.com/albert-ying/MethylGPT/7b137f593caa941ee5b12b803ff98759c1d5c90c/LICENSE",
+      "https://raw.githubusercontent.com/albert-ying/MethylGPT/7b137f593caa941ee5b12b803ff98759c1d5c90c/README.md",
+      "https://raw.githubusercontent.com/albert-ying/MethylGPT/7b137f593caa941ee5b12b803ff98759c1d5c90c/methylgpt/README.md"
+    ],
+    "finding": "Pinned root and model-folder READMEs describe the released weights and state Apache 2.0 for the repository/model folder. No separate checkpoint-specific licence or notice was found in the inspected tree or release description. This is affirmative author-level licence evidence, not a verified embedded licence of the unretrieved binary, not an independent determination of all third-party training-data or output rights.",
+    "research_use_review": "author_level_terms_documented; verify any notices associated with actual received artifact before execution",
+    "redistribution": "held; no checkpoint, embedding, individual predictions or human molecular data mirrored or published"
+  },
+  "loader": {
+    "source_files": [
+      {
+        "path": "methylgpt/package/src/methylgpt/api.py",
+        "git_blob": "94be7be4378696b770ae9c7bccbb7e477488d298"
+      },
+      {
+        "path": "methylgpt/package/src/methylgpt/model.py",
+        "git_blob": "1f77ef71655a4d48a5e150fed498354ec4270d70"
+      },
+      {
+        "path": "methylgpt/package/pyproject.toml",
+        "git_blob": "31521ef51d7c5e03b461ea63e648855f90c403aa"
+      }
+    ],
+    "version": "1.1.2",
+    "python_declared": ">=3.9",
+    "dependencies_declared": [
+      "numpy>=1.22",
+      "pandas>=1.4",
+      "torch>=2.0"
+    ],
+    "dependency_lock": "not selected or audited",
+    "initialization": "MethylGPT.__init__ eagerly loads core.npz, weights.pt and each additional configured age_ensemble member; embed(stage='age_stage') lazily loads the specified disease-stage weights. Documented unmodified bundle is 7.67 GB; actual configuration bytes and RAM/VRAM/peak RSS unverified. Do not claim a disease-only checkpoint is directly loadable via the public API or modify its config to skip members without a separately qualified route.",
+    "checkpoint_deserialization": "both run and stage load calls specify torch.load(..., weights_only=True); no unrestricted pickle fallback. np.load is called without allow_pickle=True; exact runtime security/version and actual tensor/archive layout must be checked.",
+    "first_comparison": "factor reconstruction/imputation against frozen conventional training-only probe mean and no-imputation observed-probe primary; representation stage separate, not age/sex/tissue scoring",
+    "factor_dimensions": 1536,
+    "disease_embedding_dimensions": 2048,
+    "embedding_call": "model.embed(betas, stage='age_stage')",
+    "reconstruction_call": "model.reconstruct(betas)",
+    "imputation_call": "model.impute(betas, method='factor')",
+    "preflight": "Enforce unique ordered axes, real beta values in [0,1] or explicit NaN and finite observed values, specimen provenance, selected reference/mapping, declared observed mask and prospectively qualified coverage; reject invalid/ambiguous data instead of relying on upstream clipping, ignored extra IDs or <5% warnings. Verify preserved observed values, missing masks and finite output dimensions. Separate reconstruction (can be out of range), clipped imputation and residual semantics. Use upstream maintained package in an isolated hash-locked environment; no additional mandatory runtime."
+  },
+  "reference_readiness": {
+    "previous_overlap_receipt": "research/qualification/model-source-overlap-2026-11-28.json",
+    "published_split_commit": "7b137f593caa941ee5b12b803ff98759c1d5c90c",
+    "known_upstream_test_assays": {
+      "GSE97362": 235,
+      "GSE116300": 44
+    },
+    "exact_ids_absent_not_independent": {
+      "GSE218186": 62
+    },
+    "clinical_replication": "GSE218186 is a candidate reserved clinical replication; IC1 open raw subset, IC2 not open, paper reuses GSE97362. No independent biological-unit/alias/earlier-checkpoint review complete. Do not consume for model tuning.",
+    "technical_reference_candidate": {
+      "accession": "GSE228820",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE228820",
+      "article": "https://doi.org/10.1186/s43682-023-00021-5",
+      "pmid": "38455390",
+      "public_since": "2023-07-04",
+      "series_assay_records": 56,
+      "platforms": [
+        "GPL21145",
+        "GPL33022"
+      ],
+      "source_payloads_retrieved": false,
+      "overlap_with_checkpoint": null,
+      "scope": "Unrelated cross-platform cell-line/reference-DNA measurement lead only. GEO lists control titration mixtures and cell-line repeats, including a nonhuman NIH3T3 label and unqualified mixed-DNA origin. Select only source-verified compatible human reference materials, preserve cell line and preparation dependence, and distinguish known titration fractions from observed array betas. No patient validation or independent donor count. Exact corpus/alias/lineage overlap, rights, selected source files, QC and device still required. Do not download whole archive solely for a speculative benchmark."
+    },
+    "upstream_tutorial": "GSE54848 six published tutorial profiles and upstream age agreement check are upstream reproducibility checks, not external validation and not a disease-stage test. Do not execute human profiles on hosted CI.",
+    "independent_reference_qualified": false
+  },
+  "observed_retrieval_failures": [
+    "Container DNS lookup for github.com failed (curl exit 6) when attempting release checksum URL.",
+    "GitHub text fetch for release checksums.sha256, config.json and vocab.txt returned HTTP 404 via connector route; not evidence of unavailable release assets.",
+    "Web release and small-asset opens returned cache miss; container download bridge did not establish a usable viewed URL. No release payload transfer."
+  ],
+  "gates": {
+    "release_identity": "qualified_metadata",
+    "manifest": "verified_pinned_source_bytes",
+    "vocabulary": "verified_exact_reconstruction",
+    "configuration_bytes": "held",
+    "core_bytes": "held",
+    "checkpoint_bytes": "held",
+    "runtime_security_and_lock": "held",
+    "actual_device": "held",
+    "independent_reference": "held",
+    "scientific_admission": "held",
+    "inference": "not_run",
+    "n1": "unfrozen"
+  },
+  "next_action": "On the approved official target device, retrieve and stream-hash the selected documented bundle against the exact pinned manifest, verify associated terms and archive/tensor headers without unsafe deserialization, lock/audit the isolated runtime, measure disk/RAM/VRAM and execute a bounded synthetic shape/mask/determinism check. Then decide if a minimal upstream factor-only consumer is justified by measured resource evidence; do not edit upstream config speculatively. Qualify a separate technical/development reference and independent disease validation after provenance and institution/QC gates. Preserve T02 as primary; no new dependency, checkpoint copy, hosted human-data execution, paid access, or third-party communication."
+}
