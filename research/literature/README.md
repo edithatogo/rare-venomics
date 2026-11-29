@@ -13,8 +13,8 @@
 | [Europe PMC receipts](2026-11-22-europepmc-receipts.json) | Eight actual XML request outcomes: two HTTP 200, five HTTP 500, one timeout. Successful accession mentions are retained; full-text passages are omitted |
 | [23 November watch receipt](2026-11-23-watch.json) | Overlapping entry-date queries and exact accession checks, BioStudies and GEO metadata source responses, three new primary publications with four verified historical reuse edges, OpenAlex identifier crosswalk, limitations, and E0–E7 disposition |
 | [Paired-array addendum API receipts](2026-11-22-paired-addendum-api-receipts.json) | Fresh exact-ID/DOI lookups for Kandaswamy, Sugden and Cheung through PubMed, OpenAlex and Europe PMC; failed full-text calls and successful documented PMC AWS retrievals, with hashes, version metadata and limits |
-
 | [26 November V01 clinical reconciliation](2026-11-26-v01-reconciliation.json) | Twelve exact PubMed IDs resolved; bounded publication-level source designs, candidate overlap and explicit source access/rights holds. Reuses the receipt and edge conventions without altering Rare Disease records. No clinical admission, full systematic search or patient-level joins. |
+| [29 November V01 identification refinement](2026-11-29-v01-identification-refinement.json) | Full-source clarification of the two existing Thai reports: taxonomic resolution, identification coverage, reported cases versus pain-description denominators and possible overlap. The 26 November receipt remains unchanged; no patient dataset or clinical inference is admitted. |
 
 ## How to extend the record
 
