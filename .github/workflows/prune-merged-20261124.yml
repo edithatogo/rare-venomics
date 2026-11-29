@@ -1,4 +1,4 @@
-name: Bounded merged branch cleanup 2026-11-24
+name: Bounded merged branch cleanup 2026-11-29
 
 # One-shot on receipt of this exact maintenance workflow into trusted main.
 # Deliberately no pull_request trigger and no general recurring write job.
@@ -12,7 +12,7 @@ permissions: {}
 
 jobs:
   prune:
-    if: github.repository == 'edithatogo/rare-omics-atlas' && github.ref == 'refs/heads/main'
+    if: github.repository == 'edithatogo/rare-venomics' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -34,7 +34,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$GITHUB_REPOSITORY" = edithatogo/rare-omics-atlas
+          test "$GITHUB_REPOSITORY" = edithatogo/rare-venomics
           test "$GITHUB_REF" = refs/heads/main
           count=0
           retained=0
@@ -97,22 +97,7 @@ jobs:
             echo "Pruned: $branch @ $expected (PR #$number)"
             count=$((count+1))
           done <<'APPROVED'
-          2 docs/ponytail-novelty-language-priority-20261122 564c2f72f3bd7ff1eac015658619eb39a759a0aa
-          4 docs/rust-first-candidate-audit-20261122 3cce0efabd98a000d5311bde5916fb0384ac6a16
-          5 docs/methylation-backend-publication-refinement-20261122 f37933888a62b06c24dbc18ed358c67258e5df03
-          6 conductor/initial-qualification-20261122 ec0d9dd9dd31afd5ed232633eeb1e6dc8b7076f7
-          7 atlas/api-catalogue-hf-medallion-20261122 628c9e0ee4f2350f9aa675f3760cbd2aa7fb7454
-          8 feat/verified-hf-metadata-3f1cb8e 057ac34ba955ec6a8cd83cc30014d8fb87e57e25
-          9 codex/strict-ci-conductor-20261122 9b06b16a6809a51e013dc89800b1b7bf59d57d72
-          10 codex/contracts-hooks-20261123 f4666ead0124333dcdd1eca8df0f3bf0038c30a1
-          11 codex/literature-watch-20261123 94aadeea9d77903c12389ff83f8cc4b898a93363
-          12 codex/preprocessing-qualification-20261123 03fa2edfb35acf1b16f860262ae00154db10526f
-          13 codex/qc-qualification-20261123 1de2f7b0a904e78148336438d5c1bcf76303a5b6
-          14 feat/native-qc-semantics-v2-20261123 e613a2ee4edf2326be66b8ebaf2a9905df08c73d
-          16 codex/t01-source-molecular-replay-20261124 7282dc56daed3f0e47057b531bdd61d703cb785d
-          17 codex/t07-native-reference-20261124 eaa0c496eeb2b51f6611990f031cbc6a3ed8c4a3
-          19 codex/merged-branch-cleanup-20261124 49809cd390b06e0ed15e64c301d5cc80177015e2
-          20 codex/scientific-gap-cohort-enrichment-20261124 61c538679b898e9a927eea53b63fdeece75bd627
-          21 codex/t07-fixed-denominator-qc-20261124 b75bd21b115ac5642ee6091d115c4ad14e376182
+          52 codex/t01-receiving-strict-recovery-20261129 03c2cbc86aa7f9307a6c9f91174905a160263bf6
+          55 codex/t07-native-named-consumer-20261129 8cea1bd9fe6b4a7faaff371f8bdeb02e6e952d15
           APPROVED
           echo "Deleted: $count; retained after checks: $retained"

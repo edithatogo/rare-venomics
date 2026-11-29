@@ -1,0 +1,633 @@
+{
+  "schema_version": 1,
+  "status": "accepted-bounded-native-receiving",
+  "date": "2026-11-29",
+  "repository": "edithatogo/rare-venomics",
+  "scope": "Bounded synthetic named-file and common-region consumer; complete public HM450 reference and historical-field reconciliation. No scientific cohort analysis.",
+  "pull_request": 55,
+  "head_sha": "8cea1bd9fe6b4a7faaff371f8bdeb02e6e952d15",
+  "base_sha": "9d8457554285c7a21a9b3227f40b3dadc826e98b",
+  "tested_merge_candidate": "739054c3cfb525656d127aee0dc95f868a328f4d",
+  "tested_tree": "d3f4a64532f455ba3e6f84f09c9ab9b43599bc83",
+  "merged_revision": "1a91b6568cdc63edfc27141c61b5e72d21571413",
+  "premerge": {
+    "strict_run": 46242164911,
+    "strict_artifact": {
+      "id": 15302109985,
+      "bytes": 251649,
+      "sha256": "472a91f8ac5858ab64c92f92394857afa376c8fab8c1c8919f1af414210e2d71",
+      "members": 52,
+      "all_zip_crcs_valid": true,
+      "matches_api_and_upload_log": true
+    },
+    "native_hook": {
+      "base": "9d8457554285c7a21a9b3227f40b3dadc826e98b",
+      "candidate": "739054c3cfb525656d127aee0dc95f868a328f4d",
+      "tree": "d3f4a64532f455ba3e6f84f09c9ab9b43599bc83",
+      "replay_commit": "41d0c742e024fe6334275b0fd733c16abc17e707",
+      "hook_passed": true
+    },
+    "source_tree_sha256": "789eb1cdfb781dc4790059de9ff915bbb82d631553c0bb29932d3f60ad535da1",
+    "source_blob_count": 333,
+    "checks_passed": 34,
+    "harness_tests": 132,
+    "publisher_tests": 47,
+    "contract_milestones": 44,
+    "privacy": {
+      "job": 141281189654,
+      "status": "success",
+      "files_scanned": 7,
+      "coverage_complete": true,
+      "findings": 0,
+      "staged_hook_privacy_also_passed": true,
+      "gitleaks": "clean"
+    },
+    "dependency_review": {
+      "job": 141281189703,
+      "status": "success",
+      "vulnerable_or_denied_packages_detected": false
+    },
+    "codecov": {
+      "upload_success": true,
+      "files": 2,
+      "compressed_bytes": 32567,
+      "commit": "8cea1bd9fe6b4a7faaff371f8bdeb02e6e952d15",
+      "provider_check_id": 141283374420,
+      "provider_check_status": "completed",
+      "provider_check_conclusion": "success",
+      "provider_title": "Coverage not affected when comparing 9d84575...8cea1bd",
+      "separate_project_regression_result": "not observed",
+      "commit_status_endpoint": "empty/pending; actual check-run is authoritative for observed patch result"
+    },
+    "native": {
+      "scope": "synthetic named-consumer and public reference qualification only",
+      "artifact_id": 15302777419,
+      "run_id": 46242164903,
+      "head": "8cea1bd9fe6b4a7faaff371f8bdeb02e6e952d15",
+      "base": "9d8457554285c7a21a9b3227f40b3dadc826e98b",
+      "source_revision": "739054c3cfb525656d127aee0dc95f868a328f4d",
+      "published_bytes": 39441568,
+      "actual_bytes": 39441568,
+      "published_sha256": "59890e6eb4b2bc531405b910fe6a3b024f6159454b9e32aef386537ba07dbdf2",
+      "actual_sha256": "59890e6eb4b2bc531405b910fe6a3b024f6159454b9e32aef386537ba07dbdf2",
+      "bounded_contract_assessment": "passed with explicit cross-run floating-output variation",
+      "blanket_byte_identity_assessment": "failed, retained as 74/85 against fc4bebf and 38/45 against original #27",
+      "selected_pins": {
+        "sesame": "1.28.1",
+        "sesameData": "1.28.0",
+        "limma": "3.66.0",
+        "missMethyl": "1.44.0",
+        "BiasedUrn": "2.0.12",
+        "GO.db": "3.22.0",
+        "org.Hs.eg.db": "3.22.0",
+        "IlluminaHumanMethylation450kanno.ilmn12.hg19": "0.6.1",
+        "minfi": "1.56.0"
+      },
+      "R_version": "4.5.2",
+      "numerical_fit_absolute_bound_unchanged": 1e-10,
+      "BH_arithmetic_absolute_bound_unchanged": 1e-12,
+      "fit_rows_independently_replayed": 63,
+      "named_fit_rows": 32,
+      "native_reference_fit_rows": 31,
+      "largest_cross_run_named_reported_fit_delta": 2.4103163909217074e-11,
+      "largest_cross_run_original_reported_fit_delta": 2.83799650446781e-11,
+      "diagnostic_prior_df_absolute_delta": 1.0304610498224065e-07,
+      "diagnostic_prior_df_disposition": "Native fitted hyperparameter retained as observed; no independent estimator or cross-run exact-prior gate is claimed. This delta is not within 1e-10.",
+      "floating_difference_cause": "not established",
+      "named_summary_sha256": "7b24cfd94089a030f91c892daf1d0b5196705f15210afd3d528a62a62cffec6e",
+      "named_inventory_sha256": "1cdec147abe7c803b36b56932f15723ab1add565be353b79f7129fd7c89cdab6",
+      "source_and_reference_sha256": {
+        "native-named/source-hashes.tsv": "129058f62bdbea033520992b4900acf96aae56c2f0d525b2c8fe69a5a2d35bd4",
+        "annotation-native-coordinates.tsv": "e467bbbcd75aed82a41a1de47a8e41f443f8d58ea7ff311b6244bc532faf556f",
+        "annotation-native-gene-pairs.tsv": "53f7f2715bbb34b6dee461c704b51b6e6654454513d5fe6121c37a7383323ac0",
+        "annotation-gene-coverage.tsv": "88d89e8003887d622fb5752d4f8aa316e01c15570cc4b38822b2422a3d06aabf",
+        "annotation-historical-coordinate-join.tsv": "74f80342be1f155c728aa1f5124b4d5e7cc016b6ec6f43b415a4cd29f81c226b",
+        "annotation-historical-source.tsv": "5c9159072ddfeebbcd93480ec6cdd09bd599a51381deaf65e0140cb4fa61498a"
+      },
+      "all_408966_historical_raw_joins_anchors_and_strands": "passed against original SHA/CRC verified public archives",
+      "container_elapsed_seconds": 1268.285793,
+      "exit_code": 0,
+      "OOMKilled": false,
+      "peak_RSS": "unknown; no per-stage resource measurement file",
+      "clinical_inference": false,
+      "scientific_admission": false,
+      "n1_frozen": false,
+      "cohort_scale_resource_qualified": false,
+      "report_files": {
+        "pr55-refreshed-native-assessment.json": {
+          "bytes": 41053,
+          "sha256": "0b405cc8b855f5e1cba3539c01213602e95ae7292db205a03d077fd63a15edaa"
+        },
+        "pr55-refreshed-byte-identity-failure.json": {
+          "bytes": 36218,
+          "sha256": "3c90cb121ad34ab5fd9f5e1ffb7a944999221b22e9eb7f2e600bfd5251978154"
+        },
+        "pr55-refreshed-fieldwise-deltas.json": {
+          "bytes": 10391,
+          "sha256": "81cf46b8110c997ca702172d396d734463335b6bbb3b2cda7e58c2102976f953"
+        },
+        "pr55-refreshed-numeric-errors.json": {
+          "bytes": 5050,
+          "sha256": "d0d84bb168321e4abf456e04598083daa5884816615ce0d87d7611b0dc77aa6b"
+        },
+        "pr55-refreshed-historical-comparison.json": {
+          "bytes": 587,
+          "sha256": "f13dc4749a3b5f7378b45038072a6aea69b4c62884d831f6b4aef4ca732c3d1b"
+        }
+      },
+      "resource_limits": [
+        "memory_limit_mib=12425",
+        "host_available_kib=14969124"
+      ],
+      "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/46242164903"
+    },
+    "strict_run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/46242164911"
+  },
+  "receiving_main": {
+    "strict": {
+      "repository": "edithatogo/rare-venomics",
+      "pr": 55,
+      "receiving_revision": "1a91b6568cdc63edfc27141c61b5e72d21571413",
+      "base": "9d8457554285c7a21a9b3227f40b3dadc826e98b",
+      "tree": "d3f4a64532f455ba3e6f84f09c9ab9b43599bc83",
+      "run": 46244370507,
+      "event": "push",
+      "status": "success",
+      "strict_job": 141288070210,
+      "artifact": {
+        "id": 15303577576,
+        "bytes": 249622,
+        "sha256": "4937958035770ede70615dd39d15031cf494e8cda56570ae79cd520b2591c981",
+        "members": 50,
+        "all_zip_crcs_valid": true,
+        "matches_api_and_upload_log": true
+      },
+      "receipt": {
+        "sha256": "91f24e35c1102062964c1e7324740fcc9aa3ea3b1b2a33b310ef7bc4d46bc19e",
+        "status": "passed",
+        "checks_passed": 34,
+        "failed_checks": [],
+        "dirty_paths": [],
+        "source_tree_sha256": "789eb1cdfb781dc4790059de9ff915bbb82d631553c0bb29932d3f60ad535da1",
+        "independently_hashed_immutable_tree_blobs": 333,
+        "elapsed_seconds": 182.987,
+        "completed_at": "2026-11-29T08:56:36.539535+00:00"
+      },
+      "tests": {
+        "harness": 132,
+        "publisher": 47
+      },
+      "contract_milestones": 44,
+      "patch_coverage": "Passed; no lines with coverage information in this R/docs/workflow diff.",
+      "privacy": {
+        "job": 141288069977,
+        "status": "success",
+        "files_scanned": 7,
+        "coverage_complete": true,
+        "blocking_findings": 0,
+        "advisory_findings": 0,
+        "gitleaks": "clean"
+      },
+      "dependency_review": "skipped on push, accepted exact-tree PR result remains separate",
+      "native_hook": "skipped on push; full verifier executed, prior exact current-base installed-hook receipt remains separate",
+      "codecov": {
+        "actual_upload_success": true,
+        "files": 2,
+        "compressed_bytes": 32567,
+        "commit": "1a91b6568cdc63edfc27141c61b5e72d21571413",
+        "provider_patch": {
+          "surface": "commit status",
+          "id": 60139122315,
+          "state": "success",
+          "description": "Coverage not affected when comparing 8cea1bd...1a91b65",
+          "created_at": "2026-11-29T08:57:53Z",
+          "target_url": "https://app.codecov.io/gh/edithatogo/rare-venomics/commit/1a91b6568cdc63edfc27141c61b5e72d21571413"
+        },
+        "project_regression": "not observed",
+        "provider_initial_observation": "not observed in initial post-run statuses/check-runs read; preserved separately"
+      },
+      "spdx": {
+        "version": "SPDX-2.3",
+        "packages": 291
+      },
+      "automated_review": "Completed after merge with no findings at exact PR head; see automatic_code_review in this receipt. No automated premerge completion or GitHub approval claimed.",
+      "official_owner_device_accepted": false,
+      "scientific_admission": false,
+      "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/46244370507"
+    },
+    "native": {
+      "scope": "synthetic named-consumer and public reference qualification only",
+      "artifact_id": 15303996739,
+      "run_id": 46244370477,
+      "workflow_event": "push",
+      "branch": "main",
+      "source_revision": "1a91b6568cdc63edfc27141c61b5e72d21571413",
+      "published_bytes": 39441568,
+      "actual_bytes": 39441568,
+      "published_sha256": "393dfe4d6574e3c15cc04600f24ba49edbf745ad58fd571c83b1bf9b6a0aaeaf",
+      "actual_sha256": "393dfe4d6574e3c15cc04600f24ba49edbf745ad58fd571c83b1bf9b6a0aaeaf",
+      "ZIP_CRC": "passed",
+      "safe_members": 88,
+      "bounded_contract_assessment": "passed with explicit cross-run floating-output variation",
+      "blanket_byte_identity_assessment": "failed against immediate premerge; retained as 74/85",
+      "historical_comparisons": {
+        "original_pr27": {
+          "artifact": "pr27-native-reference-original.zip",
+          "comparable_files": 45,
+          "byte_identical": 42,
+          "changed_files": [
+            "enrichment-session-info.txt",
+            "installed-packages.tsv",
+            "technical-session-info.txt"
+          ]
+        },
+        "prior_fc4bebf": {
+          "artifact": "pr55-native-reference-current.zip",
+          "comparable_files": 85,
+          "byte_identical": 85,
+          "changed_files": []
+        }
+      },
+      "selected_pins": {
+        "sesame": "1.28.1",
+        "sesameData": "1.28.0",
+        "limma": "3.66.0",
+        "missMethyl": "1.44.0",
+        "BiasedUrn": "2.0.12",
+        "GO.db": "3.22.0",
+        "org.Hs.eg.db": "3.22.0",
+        "IlluminaHumanMethylation450kanno.ilmn12.hg19": "0.6.1",
+        "minfi": "1.56.0"
+      },
+      "R_version": "4.5.2",
+      "transitive_versions": {
+        "RSQLite": "3.54.1",
+        "selectr": "0.8-1"
+      },
+      "numerical_fit_absolute_bound_unchanged": 1e-10,
+      "BH_arithmetic_absolute_bound_unchanged": 1e-12,
+      "fit_rows_independently_replayed": 63,
+      "named_fit_rows": 32,
+      "native_reference_fit_rows": 31,
+      "independent_max_errors": {
+        "OLS_effect": 5.10702591327572e-15,
+        "OLS_ordinary_se": 1.1102230246251565e-15,
+        "residual_df": 0.0,
+        "reported_p": 1.3322676295501878e-15,
+        "reported_CI": 7.993605777301127e-15,
+        "complete_family_BH": 9.43689570931383e-16
+      },
+      "largest_cross_run_named_reported_fit_delta": 2.4103163909217074e-11,
+      "largest_cross_run_original_reported_fit_delta": 2.83799650446781e-11,
+      "diagnostic_prior_df_absolute_delta": 1.0304610498224065e-07,
+      "diagnostic_prior_df_disposition": "Native fitted hyperparameter retained as observed; no independent estimator or cross-run exact-prior gate is claimed. This delta is not within 1e-10.",
+      "floating_difference_cause": "not established",
+      "named_summary_sha256": "c31c0b0dd87c193b58af009206c7aa43125746cee00e425521944f6235bf3665",
+      "named_inventory_sha256": "b9f56fdd7f4c289d729805fa9ecb3ccad28e13fa3edf0d61b7137f3b2eda4c69",
+      "source_hash_rows": [
+        {
+          "role": "consumer_source",
+          "file": "native_named_consumer.R",
+          "bytes": "12005",
+          "sha256": "4050464da965ddc05e5263390d99250b8c31f30f4e7c882c608fb60b7692f1bf"
+        },
+        {
+          "role": "test_source",
+          "file": "test_native_named_consumer.R",
+          "bytes": "16913",
+          "sha256": "03fe546956861f02fb8d33b4452ce1c2827c0feb0cd0ce4b5d7c6b4f29accf59"
+        },
+        {
+          "role": "native_reference",
+          "file": "synthetic-n1-design.tsv",
+          "bytes": "456",
+          "sha256": "a3e1a8ca692ace2d0cb167be49014a64b49216eb8ce272c115a390a69cfcc8e6"
+        },
+        {
+          "role": "native_reference",
+          "file": "synthetic-n1-probe-audit.tsv",
+          "bytes": "5599",
+          "sha256": "b508ea938c6d277f4a81177e04fe67a10deff63d3df81d01abd6a322e9e07e62"
+        },
+        {
+          "role": "native_reference",
+          "file": "synthetic-n1-primary.tsv",
+          "bytes": "3966",
+          "sha256": "3c34c28c856a3b09765051589ac4f1e69493138def0ca708e70f38d721582f10"
+        },
+        {
+          "role": "native_reference",
+          "file": "synthetic-n1-sensitivity.tsv",
+          "bytes": "4313",
+          "sha256": "be55ec8d98bc6f3fd23dc5c1390b3f229bec44bde735bc05677167f28e926d54"
+        },
+        {
+          "role": "independent_OLS_reference",
+          "file": "expected-common-ols.tsv",
+          "bytes": "302",
+          "sha256": "027c4c98e33f00c1aa190702cf9935486f3e210ddd9e1f920014b488c9b04abb"
+        }
+      ],
+      "source_and_reference_sha256": {
+        "native-named/source-hashes.tsv": "455a24905d6bcd01f4c979f2fd9dd7bd26d8a3734d16cd16029d6093fe77bac7",
+        "annotation-native-coordinates.tsv": "e467bbbcd75aed82a41a1de47a8e41f443f8d58ea7ff311b6244bc532faf556f",
+        "annotation-native-gene-pairs.tsv": "53f7f2715bbb34b6dee461c704b51b6e6654454513d5fe6121c37a7383323ac0",
+        "annotation-gene-coverage.tsv": "88d89e8003887d622fb5752d4f8aa316e01c15570cc4b38822b2422a3d06aabf",
+        "annotation-historical-coordinate-join.tsv": "74f80342be1f155c728aa1f5124b4d5e7cc016b6ec6f43b415a4cd29f81c226b",
+        "annotation-historical-source.tsv": "5c9159072ddfeebbcd93480ec6cdd09bd599a51381deaf65e0140cb4fa61498a"
+      },
+      "all_408966_historical_raw_joins_anchors_and_strands": "passed against original SHA/CRC verified public archives",
+      "primary_historical_archives": {
+        "status": "passed",
+        "archives": {
+          "HM450.ordering.tsv.gz": {
+            "bytes": 4583258,
+            "sha256": "e659fe9983df66a20eacff97b98dd08e225963cead5d512d11d6c38a7e9136f6",
+            "gzip_crc": "passed",
+            "uncompressed_bytes": 12994614,
+            "uncompressed_sha256": "11c2991dfd72b89af0cc0397209f8194408b71135c473e9813ea713dd4eae6fd"
+          },
+          "HM450.hg38.coord.tsv.gz": {
+            "bytes": 3064215,
+            "sha256": "bedd968a41a2f287e18d94c86f34d46fd640086bd3c43639bd0a878ea64f3a40",
+            "gzip_crc": "passed",
+            "uncompressed_bytes": 9519542,
+            "uncompressed_sha256": "fd2fed6536189b17bcfb9b1d64f59e5aa7b8c6337348989e436f61fa6f15f00b"
+          }
+        },
+        "ordering_rows": 486427,
+        "coordinate_rows": 486427,
+        "ordered_probe_ids_lf_sha256": "c209c3788843d3f08950806b8dd240aaa0e6646d697a67ba710c11c2903f49ad",
+        "exact_raw_literal_joins": 408966,
+        "same_anchor_and_strand_agreements": 408966,
+        "historical_join_sha256": "74f80342be1f155c728aa1f5124b4d5e7cc016b6ec6f43b415a4cd29f81c226b"
+      },
+      "native_summary_values": {
+        "scope": "synthetic_only",
+        "status": "passed",
+        "clinical_inference": "false",
+        "scientific_admission": "false",
+        "n1_frozen": "false",
+        "R_version": "4.5.2",
+        "limma_version": "3.66.0",
+        "single_study_permutations": "20",
+        "original_invalid_file_cases": "18",
+        "stale_file_hash_rejections": "1",
+        "common_study_permutations": "1",
+        "integrated_duplicate_anchor_cases": "1",
+        "all_held_region_cases": "1",
+        "overwrite_cleanup_checks": "2",
+        "primary_features": "13",
+        "sensitivity_features": "15",
+        "frozen_regions": "5",
+        "tested_common_regions": "2",
+        "common_member_probes": "6",
+        "accepted_manifest_sha256": "741527fbb8dcc0306e94567dcb84e94d8d436066cc73d19bc76bf1ef25dc0809",
+        "discovery_manifest_sha256": "3678b4bc8d58bddbc6cb6c9ae91f777e0639f290f5055a383354760187e09f6b",
+        "replication_manifest_sha256": "7807fa953f98bf33c18dd35d1d27cd1f6822590ca4683b1da644dfec05e2f225",
+        "frozen_membership_sha256": "cc9c483624cbbd2c703a529b6aeb89b7652d13b4191d37cbe79f6289e6f8d216",
+        "output_inventory_sha256": "b9f56fdd7f4c289d729805fa9ecb3ccad28e13fa3edf0d61b7137f3b2eda4c69"
+      },
+      "annotation_counts": {
+        "coordinates": 408966,
+        "historical_same_anchor": 408966,
+        "regions": 197039,
+        "reference_regions_ge3": 46274,
+        "distinct_anchors": 408965,
+        "gene_pairs": 344498,
+        "mapped_probes": 312815,
+        "native_entrez_genes": 18962
+      },
+      "container_elapsed_seconds": 1149.55276,
+      "container_state": {
+        "Status": "exited",
+        "Running": false,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 0,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-11-29T08:49:47.707275469Z",
+        "FinishedAt": "2026-11-29T09:08:57.260035083Z"
+      },
+      "resource_limits": [
+        "memory_limit_mib=12150",
+        "host_available_kib=14638072"
+      ],
+      "peak_RSS": "unknown; no per-stage resource measurement file",
+      "clinical_inference": false,
+      "scientific_admission": false,
+      "n1_frozen": false,
+      "cohort_scale_resource_qualified": false,
+      "report_files": {
+        "pr55-receiving-native-assessment.json": {
+          "bytes": 42126,
+          "sha256": "69777e7444ca32773998206d4bacc947a5104905ce9d3bcc527e68dd258f43e3"
+        },
+        "pr55-receiving-byte-identity-failure.json": {
+          "bytes": 36418,
+          "sha256": "1c9d7d27c287809debcb9f06a877fdfdac3383105ac9b0c488e91fff67bae0e9"
+        },
+        "pr55-receiving-fieldwise-deltas.json": {
+          "bytes": 10390,
+          "sha256": "838147f99a9241bd9b08ad053b19a44767c55fecc6b11090956d6027ae23c81d"
+        },
+        "pr55-receiving-numeric-errors.json": {
+          "bytes": 5048,
+          "sha256": "0d1157b00b943540e30cf83aed425b39d3610c482545d4db774c9a744e29901a"
+        },
+        "pr55-receiving-historical-comparison.json": {
+          "bytes": 427,
+          "sha256": "d38a56a9e95480196c2fe5641240c5cbef18b05f107a98e05d21ac07cedf4b78"
+        }
+      },
+      "premerge_sensitivity_prior_df": "95.5432260501891",
+      "receiving_sensitivity_prior_df": "95.543225947143",
+      "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/46244370477"
+    }
+  },
+  "original_historical_reference_receiving": {
+    "source_archives": [
+      {
+        "source": "assets/HM450/HM450.ordering.tsv.gz",
+        "url": "https://raw.githubusercontent.com/zhou-lab/InfiniumAnnotation/678acbeddfb746c1ddfa24c5c1ca9f5197a61ee2/HM450/HM450.ordering.tsv.gz",
+        "bytes": 4583258,
+        "sha256": "e659fe9983df66a20eacff97b98dd08e225963cead5d512d11d6c38a7e9136f6",
+        "gzip_crc_valid": true,
+        "uncompressed_bytes": 12994614,
+        "uncompressed_sha256": "11c2991dfd72b89af0cc0397209f8194408b71135c473e9813ea713dd4eae6fd",
+        "schema": [
+          "Probe_ID",
+          "M",
+          "U",
+          "col"
+        ],
+        "data_rows": 486427
+      },
+      {
+        "source": "assets/HM450/HM450.hg38.coord.tsv.gz",
+        "url": "https://raw.githubusercontent.com/zhou-lab/InfiniumAnnotation/678acbeddfb746c1ddfa24c5c1ca9f5197a61ee2/HM450/HM450.hg38.coord.tsv.gz",
+        "bytes": 3064215,
+        "sha256": "bedd968a41a2f287e18d94c86f34d46fd640086bd3c43639bd0a878ea64f3a40",
+        "gzip_crc_valid": true,
+        "uncompressed_bytes": 9519542,
+        "uncompressed_sha256": "fd2fed6536189b17bcfb9b1d64f59e5aa7b8c6337348989e436f61fa6f15f00b",
+        "schema": [
+          "CpG_chrm",
+          "CpG_beg",
+          "strand",
+          "mapQ"
+        ],
+        "data_rows": 486427
+      }
+    ],
+    "independent_export_review": {
+      "scope": "independent original public HM450 annotation archive receiving and exported-history reconciliation",
+      "artifact_source": "fc4bebf39c17e9bf9ee909bc53c9d222207ca0f1",
+      "ordering_rows": 486427,
+      "coordinate_rows": 486427,
+      "ordering_unique_ids": 486427,
+      "ordered_probe_ids_lf_sha256": "c209c3788843d3f08950806b8dd240aaa0e6646d697a67ba710c11c2903f49ad",
+      "eligible_historical_join_rows": 408966,
+      "exact_raw_literal_joins": 408966,
+      "same_anchor_dispositions": 408966,
+      "strand_agreements": 408966,
+      "all_exported_history_rows_accounted_for": true,
+      "passed": true,
+      "molecular_measurements_processed": false,
+      "scientific_admission": false
+    },
+    "review_sha256": "1b35f50a72fcec1b18793d9fb3abae03919f71a5b2eb8412b3dc30231afe0ba2",
+    "binding_to_current_and_receiving_artifacts": "Current candidate and actual receiving-main historical join and source summary are byte-identical to original-source-verified retained output. All 408966 raw literal joins, anchors and strands were also directly replayed for the receiving artifact."
+  },
+  "independent_numerical_review": {
+    "fit_rows": 63,
+    "named_fit_rows": 32,
+    "original_reference_fit_rows": 31,
+    "ordinary_effect_max_absolute_error": 5.10702591327572e-15,
+    "named_effect_max_absolute_error": 1.3322676295501878e-15,
+    "reported_ci_arithmetic_max_absolute_error": 8.43769498715119e-15,
+    "complete_family_bh_max_absolute_error": 1.2212453270876722e-15,
+    "bounds_unchanged": true,
+    "prior_hyperparameters_independently_reestimated": false,
+    "run_id": 46242164903,
+    "source_revision": "739054c3cfb525656d127aee0dc95f868a328f4d",
+    "scope": "Current premerge independent replay. Actual receiving-main numerical maxima are recorded separately under receiving_main.native."
+  },
+  "preserved_findings": [
+    {
+      "finding": "Recovered all-regions-held branch lost the sample-column dimension in its empty matrix.",
+      "disposition": "Corrected before acceptance with explicit ncol and an actual native zero-by-n shape/sample-axis regression. Original candidate was not accepted."
+    },
+    {
+      "finding": "Historical installed-package and session metadata differ from the original #27 artifact.",
+      "disposition": "RSQLite 3.53.3 to 3.54.1 and selectr 0.8-0 to 0.8-1; the selected contract explicitly does not promise a complete transitive lock. All nine exact selected package pins remained unchanged and the other 42 compared files were byte-identical. Retain the initial failed blanket 45-file comparison.",
+      "scope": "Prior native run 46240269844 at fc4bebf, compared with original #27. This is not a claim about the later refreshed run."
+    },
+    {
+      "finding": "Main advanced through V02 archive PR58 during prior-base qualification.",
+      "disposition": "Retained prior-base receipts and requalified exact new base 9d8457554285c7a21a9b3227f40b3dadc826e98b. No prior-base receipt is relabelled current."
+    },
+    {
+      "finding": "Refreshed current-base native output failed an additional blanket 85-file byte-identity comparison.",
+      "disposition": "Independent review accepted the existing bounded consumer contract; every inventory and source-hash chain passed. Observed 74/85 byte-identical files: seven numerical TSVs, one small summary value and three derived hash/summary files differ. All 63 independently replayed fits satisfy the existing 1e-10 reported-fit and 1e-12 BH/arithmetic checks. Diagnostic sensitivity prior_df changed by 1.0304610498224065e-7. That diagnostic difference is not within 1e-10, but the existing nine-column consumer contract neither returns it nor promises independent or cross-run prior-parameter identity. No tolerance or code changed. No hardware cause or bitwise reproducibility is claimed. Preserve the failed comparator and fieldwise diagnosis."
+    }
+  ],
+  "qualification_limits": {
+    "synthetic_file_consumer_only": true,
+    "public_reference_metadata_only": true,
+    "human_cohort_measurements_processed": false,
+    "admitted_assays": 0,
+    "held_assays": 257,
+    "scope_excluded_assays": 84,
+    "institutional_acceptance": false,
+    "official_owner_device_accepted": false,
+    "n1_frozen": false,
+    "clinical_precision_or_power_qualified": false,
+    "production_scale_qualified": false,
+    "measured_peak_rss_bytes": null,
+    "memory_note": "The native job records configured container memory, which is not measured peak usage. /usr/bin/time was unavailable.",
+    "independent_empirical_bayes_prior_reestimated": false,
+    "project_coverage_regression_result": "not observed separately; actual Codecov patch/provider evidence is recorded above",
+    "local_full_gate": "Actually attempted; missing local Rust tooling caused failure. Accepted execution requires the actual installed-hook hosted replay and actual receiving-main receipts.",
+    "cross_run_bitwise_numeric_identity": false,
+    "cross_run_prior_parameter_identity_qualified": false
+  },
+  "execution_inputs": "Previously authorised unrelated technical fixture, synthetic data and public reference metadata; no scientific cohort measurements.",
+  "automatic_code_review": {
+    "head_sha": "8cea1bd9fe6b4a7faaff371f8bdeb02e6e952d15",
+    "started_at_observed": "2026-11-29T08:48:21.341918Z",
+    "merged_at": "2026-11-29T08:48:49Z",
+    "completed_at": "2026-11-29T08:49:38.459883Z",
+    "findings": false,
+    "unresolved_findings": false,
+    "comment_id": 7253344162,
+    "chronology": "Completed after merge; independent exact-head code reviews preceded integration. This is not automated premerge completion or a submitted GitHub approval."
+  },
+  "implementation": {
+    "consumer_path": "scripts/native_named_consumer.R",
+    "consumer_sha256": "4050464da965ddc05e5263390d99250b8c31f30f4e7c882c608fb60b7692f1bf",
+    "test_path": "scripts/tests/test_native_named_consumer.R",
+    "test_sha256": "03fe546956861f02fb8d33b4452ce1c2827c0feb0cd0ce4b5d7c6b4f29accf59",
+    "workflow_path": ".github/workflows/native-reference.yml",
+    "workflow_sha256": "0f79fa7a5f7d19e350115520913920c34b19cb6ccb1231f50adf386f9a923cd6",
+    "container": "bioconductor/bioconductor_docker@sha256:67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f",
+    "installed_stages": [
+      "install",
+      "technical",
+      "limma",
+      "enrichment",
+      "annotation"
+    ],
+    "stage_command": "Rscript --vanilla /qualification.R /input /output STAGE /tmp/atlas-reference",
+    "named_command": "Rscript --vanilla /test_native_named_consumer.R /native_named_consumer.R /output /expected-common-ols.tsv /output/native-named"
+  },
+  "public_review_records": [
+    "https://github.com/edithatogo/rare-venomics/pull/55#issuecomment-7253341755",
+    "https://github.com/edithatogo/rare-venomics/pull/55#issuecomment-7253363663",
+    "https://github.com/edithatogo/rare-venomics/pull/55#issuecomment-7253599258"
+  ],
+  "closure": {
+    "completed_milestones": [
+      "T07.03h"
+    ],
+    "bounded_consumer_scope": "Synthetic named processed-M and common-region file operation accepted within existing T07.02/.03.",
+    "parent_milestones_remain_open": [
+      "T07.02",
+      "T07.02b",
+      "T07.03",
+      "T07.04",
+      "T07.05",
+      "T07.06",
+      "T01.09b"
+    ],
+    "scientific_admission": false,
+    "n1_frozen": false
+  },
+  "comparison_baselines": {
+    "original_pr27": {
+      "pull_request": 27,
+      "run_id": 45473804234,
+      "artifact_id": 14959726445,
+      "source_revision": "9f40ff06b00acfc71d00c5a7366f29cdd3cf2a37",
+      "bytes": 15629451,
+      "sha256": "c5e910f8053d41cc19a6c42d6abe86a6df840bf56796db70294b5ebf5da0c37d",
+      "zip_members": 48,
+      "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/45473804234"
+    },
+    "prior_pr55_base": {
+      "pull_request": 55,
+      "head": "579b2c459110d4667177b5b534deee8d66fbc73e",
+      "base": "e9c5d86ca9fa2862ea6818e02198dc86f776f5e0",
+      "source_revision": "fc4bebf39c17e9bf9ee909bc53c9d222207ca0f1",
+      "run_id": 46240269844,
+      "artifact_id": 15302044095,
+      "bytes": 39441569,
+      "sha256": "eae9752cf9c81adb0450df7fd0fed32ad6ddf8985f44b18d006508c241a65d99",
+      "zip_members": 88,
+      "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/46240269844"
+    }
+  }
+}

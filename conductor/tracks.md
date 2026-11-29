@@ -1,15 +1,15 @@
 # Dependency-ordered tracks
 
-Updated 25 November 2026. **Bounded executable work is recorded; complete scientific tracks are not claimed.** Stable track IDs are retained, but T07 selection/qualification moves ahead of every consuming analysis.
+Updated 29 November 2026. **Bounded executable work is recorded; complete scientific tracks are not claimed.** Stable track IDs are retained, but T07 selection/qualification moves ahead of every consuming analysis.
 
 | Execution stage | Track / milestone | Requires | Current state |
 |---|---|---|---|
 | 1 | T00 context and source installation | Repository identity | Complete for project context and pinned source; host auto-activation unobserved |
 | 2a | T00 strict code qualification and native hooks | T00 context; pinned tools | Prior strict implementation is merged with main CI passing; native hooks are installed and each new candidate must pass its own full local/hosted gates |
 | 2b | T01 source discovery, terms and initial transfers | T00 context | Initial three archive checks and 29-accession rights review complete; broader intake continues |
-| 2c | T07 selected-method baseline | T00 context; named method; strict code checks for changes | Fork corpus, native HM450/synthetic limma and bounded corrected GO/Reactome receivers passed; production consumer and disease-method qualification pending |
+| 2c | T07 selected-method baseline | T00 context; named method; strict code checks for changes | Fork corpus, bounded native HM450/limma/enrichment, full HM450 reference/historical fields and synthetic named/common-region consumer received; governed production and scientific-method qualification remain open |
 | 2d | T00 official local runner / institutional route | Actual target device / institutional process | External prerequisites recorded; no operational or ethics approval claim |
-| 2e | T07 technical preprocessing acceptance | Selected contract, required reference assets, independent technical fixtures and applicable device receipt | Raw/Q, native QC v2 and installed native QCDPB technical checks passed; exact scientific QC policies, annotation/consumer acceptance and actual-device evidence remain open; prior failures preserved |
+| 2e | T07 technical preprocessing acceptance | Selected contract, required reference assets, independent technical fixtures and applicable device receipt | Bounded Raw/Q, native QC v2/QCDPB and HM450 reference checks passed; scientific QC policies, governed cohort input, wider platform/gene/transcript qualification and actual-device evidence remain open; prior failures preserved |
 | 3 | T01 analysis admission | Exact cohort, controls, overlap, covariates, accepted technical preprocessing and applicable institutional determination | Pending; no dataset accepted for inference yet |
 | 4a | T07 protocol freeze | Data admission + selected method/independent reference contract | Pending; freeze N1 and protect clinical replication before numerical qualification |
 | 4b | T07 selected-method acceptance | Frozen protocol, independent consumer-contract evidence and official target runner | Pending; qualify reference or Rust route using technical/discovery evidence |
@@ -132,3 +132,17 @@ Every analysis requires N0/N1 before, N2 after and N3 at submission. The schedul
 
 Tracks are work packages, not paper allocations. The default clinical bundle is E0 + E2 + E3, with E1 and backend checks in support. E4–E6 extend that paper or form one later coherent study only when the evidence warrants it.
 
+### 29 November 2026 — current bounded T07 and T01 source receiving
+
+- [x] [T07 — full reference and synthetic named/common-region consumer](archive/t07_native_reference_consumer_20261129/index.md): PR #55 at `1a91b6568cdc63edfc27141c61b5e72d21571413`, actual native/strict/hook/provider checks, independent source/output review and receiving-main strict 46244370507 plus native 46244370477 received. Close T07.03h only; parent method, scientific and device milestones remain open.
+
+This current receipt supersedes the older dated T07.03g/03h pending execution
+notes at their bounded scope. PR #27 receiving-main 45491124254 is passed;
+its recorded after-merge automated-review ordering remains historical.
+The [canonical source-age handoff](../research/qualification/t01-discovery-age-reconciliation-2026-11-29.json)
+is received under PR #57 at `2ffa560104397a722e4ca9f5b4e657b64583fae1`; it locates the original
+case blood-collection-age field while preserving unresolved value/version and
+control-timing interpretation. It selects no age version or cohort for inference.
+The [N1 draft](tracks/t07-backend-qualification/n1.md) and all T01 admission,
+T01.09b full platform/gene/transcript, T07 parent, institutional, official-device
+and E2/E3 gates remain open. V01, V02 and T06 ownership/dependencies are unchanged.

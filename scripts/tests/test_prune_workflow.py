@@ -63,7 +63,7 @@ class PruneWorkflow(unittest.TestCase):
             git("remote", "add", "origin", str(remote))
             git("push", "origin", "main", "approved")
 
-            repo = "edithatogo/rare-omics-atlas"
+            repo = "edithatogo/rare-venomics"
             pr = {
                 "state": "closed",
                 "merged": True,

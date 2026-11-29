@@ -118,3 +118,20 @@ This boundary does not implement governed IDAT ingestion, admit real records,
 establish production-scale memory or cross-platform support, freeze N1 or close
 scientific, institutional or official-device gates. Native and hosted execution
 must be observed on the actual candidate before bounded acceptance.
+
+### 29 November 2026 — observed bounded acceptance
+
+The [durable PR #55 receiving receipt](../../../research/qualification/t07-native-named-receiving-2026-11-29.json)
+and [bounded archive](../../archive/t07_native_reference_consumer_20261129/index.md)
+record the actual native, independent, strict/hook/provider and receiving-main
+evidence at `1a91b6568cdc63edfc27141c61b5e72d21571413`. The named-file/common-region contract
+above and T07.03h's full HM450 reference/historical-field boundary are received
+at that exact scope. Source and output identities are retained separately from
+package-inventory or dependency-metadata differences; this is not a fully
+locked transitive runtime or arbitrary-input qualification.
+
+The consumer still requires `synthetic_only` inputs. Governed IDAT/cohort
+processing, production-scale memory/time, cross-platform operation, broader
+scientific method acceptance, institutional/device evidence and N1/E2/E3 remain
+outside this bounded acceptance. Earlier dated pending and failed records are
+preserved; the linked receiving receipt is the current execution authority.
