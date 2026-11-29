@@ -21,3 +21,5 @@
 - [V02 — Source feasibility and offline metadata replay](v02_source_feasibility_20261129/index.md): nine-source assessment, four actual metadata responses and exact-ID replay accepted on receiving main; the V02 scientific parent and clinical inference remain open.
 
 - [T07 — Full HM450 reference and synthetic named/common-region consumer](t07_native_reference_consumer_20261129/index.md): PR #55 full reference/historical-field receiving and bounded synthetic file/region operation accepted; closes T07.03h only. The T07 scientific parent, wider T01.09b, cohort/N1 and institution/device gates remain open.
+
+- [T05 — MethylGPT artifact and source readiness](t05_methylgpt_artifact_readiness_20261129/index.md): #61 exact receiving and synthetic PPCA diagnostics; actual pretrained core, independent reference, device and parent science remain held.

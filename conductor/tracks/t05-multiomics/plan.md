@@ -84,3 +84,18 @@ Ponytail: prefer the upstream factor reconstruction comparison if justified,
 before introducing any embedding or regulatory model runtime. Use the existing
 official-device, source/admission and N0/N1 mechanisms; no new workflow,
 dependency, patient-data processing, model download claim or publication.
+
+The bounded #61 artifact-readiness increment is received and [archived](../../archive/t05_methylgpt_artifact_readiness_20261129/index.md) by the successor candidate; no pretrained-model/device/scientific acceptance.
+
+### 29 November — bounded synthetic model evaluation
+
+[Candidate implementation and execution receipt](../../../research/qualification/t05-model-evaluation-candidate-2026-11-29.md).
+Exact-ID reference and region coverage, training-only mean reconstruction, matched
+target error, explicit abstentions, declared group separation, masks and file
+integrity are implemented and locally tested. The full HM450 reference was
+received with a seven-ID synthetic vocabulary challenge; the true released
+vocabulary intersection remains unrun. No EPIC or pathway coverage claim, no
+actual core file, PCA/embedding fit, clinical effect preservation or N1. Use
+the existing T01/T07 reference and biological provenance owners. The new
+candidate requires its own independent and exact current-base hosted/receiving
+gates before archiving. All five T05 parent tasks remain open.
