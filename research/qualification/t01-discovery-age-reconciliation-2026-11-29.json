@@ -1,0 +1,134 @@
+{
+  "input_sources": {
+    "historical": {
+      "url": "https://raw.githubusercontent.com/demh/epigenetic_ageing_clock/6fd592a4672a0281818a2a4c45ddf239b892097d/paper/syndromes_screen/metadata_files/GSE97362/metadata_GSE97362.tsv",
+      "bytes": 387416,
+      "sha256": "d03d8a167fd4915b8b61afc67a961deac162de8355e51503f999462f777064bc"
+    },
+    "current": {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE97362&targ=gsm&form=text&view=brief",
+      "bytes": 622682,
+      "sha256": "820228d67ecf030e9f6c5caef5ca0d7451c960c45eb8b770be5d7e68e12458cf"
+    }
+  },
+  "historical_git_blob": "3fd3b93c4fc4b3a7fe8663b9a985ca908c7fbe91",
+  "full_assay_sets_equal": true,
+  "full_assays": {
+    "historical": 235,
+    "current": 235
+  },
+  "selected_assay_sets_equal": true,
+  "selected_assays": 22,
+  "field_difference_counts": {
+    "group": 0,
+    "age": 9,
+    "sex": 0,
+    "chip": 0,
+    "position": 0
+  },
+  "historical_design": {
+    "n": 22,
+    "cases": 11,
+    "columns": 8,
+    "rank": 8,
+    "residual_df": 14,
+    "case_estimable": true,
+    "case_variance_factor_inverse": 0.4022553381291675,
+    "case_variance_factor_projection": 0.4022553381291673
+  },
+  "current_design": {
+    "n": 22,
+    "cases": 11,
+    "columns": 8,
+    "rank": 8,
+    "residual_df": 14,
+    "case_estimable": true,
+    "case_variance_factor_inverse": 0.3915115395397416,
+    "case_variance_factor_projection": 0.39151153953974155
+  },
+  "design_matrices_identical": false,
+  "numpy_version": "2.3.5",
+  "python_version": "3.12.14",
+  "historical_receipt_factor": 0.4022553381,
+  "historical_receipt_reproduced": true,
+  "outcome_data_used": false,
+  "analysis_admitted": false,
+  "age_changes_by_group": {
+    "cases": 9,
+    "controls": 0
+  },
+  "historical_with_current_ages_design_equals_current": true,
+  "historical_with_current_ages_factor": 0.3915115395397416,
+  "position_sensitivities": {
+    "historical": {
+      "primary": {
+        "n": 22,
+        "columns": 8,
+        "rank": 8,
+        "residual_df": 14,
+        "case_estimable": true,
+        "case_variance_factor": 0.4022553381291673,
+        "loo_estimable": 22,
+        "loo_min_residual_df": 13,
+        "relative_se": 1.0
+      },
+      "row": {
+        "n": 22,
+        "columns": 13,
+        "rank": 13,
+        "residual_df": 9,
+        "case_estimable": true,
+        "case_variance_factor": 1.1597263523918369,
+        "loo_estimable": 22,
+        "loo_min_residual_df": 8,
+        "relative_se": 1.697957653191082
+      },
+      "row_and_column": {
+        "n": 22,
+        "columns": 14,
+        "rank": 14,
+        "residual_df": 8,
+        "case_estimable": true,
+        "case_variance_factor": 1.1823988490675503,
+        "loo_estimable": 22,
+        "loo_min_residual_df": 7,
+        "relative_se": 1.7144747408907088
+      }
+    },
+    "current": {
+      "primary": {
+        "n": 22,
+        "columns": 8,
+        "rank": 8,
+        "residual_df": 14,
+        "case_estimable": true,
+        "case_variance_factor": 0.39151153953974155,
+        "loo_estimable": 22,
+        "loo_min_residual_df": 13,
+        "relative_se": 1.0
+      },
+      "row": {
+        "n": 22,
+        "columns": 13,
+        "rank": 13,
+        "residual_df": 9,
+        "case_estimable": true,
+        "case_variance_factor": 1.08951583016228,
+        "loo_estimable": 22,
+        "loo_min_residual_df": 8,
+        "relative_se": 1.6681860640691213
+      },
+      "row_and_column": {
+        "n": 22,
+        "columns": 14,
+        "rank": 14,
+        "residual_df": 8,
+        "case_estimable": true,
+        "case_variance_factor": 1.1192926239274132,
+        "loo_estimable": 22,
+        "loo_min_residual_df": 7,
+        "relative_se": 1.6908284135924976
+      }
+    }
+  }
+}

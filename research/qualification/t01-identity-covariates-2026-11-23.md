@@ -135,3 +135,59 @@ Correction to the discovery age-unit status: the accepted original-source workfl
 Extend the existing molecular-source workflow, not the data platform: `scripts/replication_source_replay.py` uses the previously pinned official GSE116300 source SHA-256 and exact companion curated CSV Git blob. The receiver checks all 44 assay records and 29 unique case joins, exact normalized label, chip, position, sex and source gene/classification concordance, nine source-pathogenic KMT2D cases, nine native controls and finite nonnegative diagnosis ages. It does not infer sampling age, participant/specimen or independent status, nor import outcome-based VUS classifications. Only an ignored/temporary local manifest and molecular-decision ledger contain selected source rows. Emit aggregate counts and digests only; no public row-level output or artifacts. Reuse the existing sample-contract CLI and require the expected 18 held / zero ready / zero admitted (exit 2) in the actual source run. The candidate preserves all historical inventory declarations, source rights, institution/device and scientific holds. No new dependencies or clinical arrays.
 
 Actual local red/green regression on isolated code: first test run failed before the module existed; eight subsequent fictional-source tests passed, including full branch coverage in the new receiver (86 statements, 40 branch opportunities; no missing lines/branches). Strict full-worktree and pinned current-source hosted checks remain required. Fresh official source retrieval in the local container failed DNS; the prior hash is not a new transfer receipt. Do not claim actual 18-assay validation until the hosted source replay runs and reports it. Prior exact PR #44 documentation-only [strict run 45898168062](https://github.com/edithatogo/rare-venomics/actions/runs/45898168062) passed all four checks and actual installed hook: artifact 15154862776, SHA-256 613eba9b83b1da1811a101b78a9824cec151329609918a4e89cfb7d4709626c3, ZIP CRC clean, base b178fc753d5ff1f662662ba6541ff88fad88d2a7, tested candidate e47c18a596174e2dab114336b1ee57d2eac397f5, tree 5b57655d77a853d349129b3a36d2f4966cb11016, replay commit 7be79be994fe9c36a49d13fb0fb2c8cb34c4785d. Require fresh exact-base strict/hook, source, privacy, dependency, Codecov and review after the code increment. T01/N1 plan ownership remains with #43, V01 #42 unaffected.
+
+## 29 November — discovery age snapshot reconciliation
+
+The historical/current discovery design variance discrepancy is now resolved numerically. The pinned historical companion metadata and current official GEO source contain different ages for nine selected cases. Exact assay joins and an age-only substitution reproduce both recorded designs. The reason for these source differences and their relationship to specimen-collection time remain unknown.
+
+This is a bounded T01 source-metadata and pre-QC design review under the existing [source-access rules](../source-access-ethics.md), for the selected GSE97362 11+11 discovery comparison. No methylation outcomes were retrieved or analysed. The historical 27 November source and design receipts above remain unchanged.
+
+### Actual source identities and field comparison
+
+| Input received on 29 November 2026 | Bytes | Exact identity |
+| --- | ---: | --- |
+| [Historical GSE97362 metadata](https://github.com/demh/epigenetic_ageing_clock/blob/6fd592a4672a0281818a2a4c45ddf239b892097d/paper/syndromes_screen/metadata_files/GSE97362/metadata_GSE97362.tsv), companion revision `6fd592a4672a0281818a2a4c45ddf239b892097d` | 387416 | Git blob `3fd3b93c4fc4b3a7fe8663b9a985ca908c7fbe91`; SHA-256 `d03d8a167fd4915b8b61afc67a961deac162de8355e51503f999462f777064bc` |
+| [Official GSE97362 brief SOFT](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE97362&targ=gsm&form=text&view=brief) | 622682 | SHA-256 `820228d67ecf030e9f6c5caef5ca0d7451c960c45eb8b770be5d7e68e12458cf` |
+
+The fresh official bytes match the accepted source replay, including [PR #52 source job 141267783482](https://github.com/edithatogo/rare-venomics/actions/runs/46237863324/job/141267783482). The companion snapshot is a historical secondary source; exact Git-object identity does not make it the current official record.
+
+All 235 assay accessions agree between sources. The exact selected discovery accession sets also agree: 11 cases and 11 native controls. Matching by assay accession, with both IDAT-channel references required to agree on each technical key, gave:
+
+| Field | Differences among 22 selected assays |
+| --- | ---: |
+| Case/control role | 0 |
+| Numeric age from the source `age (years)` field | 9 |
+| Sex | 0 |
+| Chip identifier | 0 |
+| Array position | 0 |
+
+All nine age differences are among cases; none is among controls. Replacing only the historical age values with current-source values produces a design matrix exactly equal to the current-source matrix. This resolves the numerical discrepancy without attributing it to a coding error or assuming why the age fields differ.
+
+### Reproduced design quantities
+
+The primary design uses an intercept, case indicator, centred source age, female indicator and categorical chip. Both snapshots give rank 8/8 and 14 residual degrees of freedom. The inverse of the normal matrix and independent residual projection of case status off nuisance columns give:
+
+| Source snapshot | Case variance factor, inverse | Case variance factor, residual projection |
+| --- | ---: | ---: |
+| Historical | 0.4022553381291675 | 0.4022553381291673 |
+| Current official GEO | 0.3915115395397416 | 0.39151153953974155 |
+
+Both original receipts therefore reproduce from their own source inputs. The affected discovery position sensitivities were also replayed:
+
+| Design | Historical variance factor | Current variance factor | Current relative SE | Rank/columns | Residual df | Current LOO estimable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Primary | 0.402255338129 | 0.391511539540 | 1.000000 | 8/8 | 14 | 22/22 |
+| Primary + categorical row | 1.159726352392 | 1.089515830162 | 1.668186 | 13/13 | 9 | 22/22 |
+| Primary + categorical row and column | 1.182398849068 | 1.119292623927 | 1.690828 | 14/14 | 8 | 22/22 |
+
+Relative SE is the square root of the variance-factor ratio to the same snapshot's primary design, assuming unchanged residual variance. These are metadata-only design quantities, not measured standard errors, disease effects or power. Minimum current leave-one-assay-out residual df is respectively 13, 8 and 7. Historical position factors also reproduce the preserved 27 November receipt. Brazilian source/design results are unchanged by this discovery-only review.
+
+### Execution, aggregate output and remaining limits
+
+Executed source hash/Git-blob checks, unique accession joins, selected-field comparison, rank/estimability checks, the two numerical calculations, age-only substitution and the existing position-sensitivity definitions using Python 3.12.14 and NumPy 2.3.5. A separate receiving replay produced identical aggregate bytes. The temporary analysis helper adds no repository runtime, workflow or dependency.
+
+The [public aggregate receipt](t01-discovery-age-reconciliation-2026-11-29.json) is 3751 bytes, SHA-256 `efdc04a8aa078964b80001508e55ca49dbefc95c024988e2ec3a5bb8d2c10bc3`. It contains input URLs/identities, counts and design results, with no individual assay labels, age values or covariate rows. The complete local aggregate was independently replayed at SHA-256 `7af4522f6a12998ba0578af87ad268e5a6a4fedc5a8f54bfc59f3612d68e9bcd`; the public projection omits only age-change direction counts and the maximum absolute age difference, which are unnecessary to establish the attribution.
+
+Use the named current official snapshot for subsequent metadata design preparation, while retaining the historical calculations with their historical source. Source age units are explicit, but the reason for the differences and age-at-collection semantics remain unresolved; this result does not establish which values represent sampling age. Resolve the required temporal meaning before freezing an age-adjusted scientific estimand.
+
+No declarations or admission decisions changed: discovery 22 held, Brazilian replication 18 held, global 257 held / 84 scope-excluded / zero admitted. Material participant/specimen/family and control-origin uncertainty, scientific cohort QC and post-QC estimability, the applicable institutional determination, actual official-device evidence and N1 freeze remain separate open gates. No disease inference, patient-level data release or E2/E3 acceptance follows.
