@@ -4,6 +4,25 @@
 
 What additional clinically useful information can be recovered from existing envenomation records and publications, and which differences in presentation, ascertainment, exposure and outcome are supported by independent evidence? Prioritise public-data secondary research, particularly Irukandji syndrome, within the Toxinology stream. Use animal taxonomy, documented ecology, developmental biology and published molecular observations only where they inform human exposure, diagnosis, prevention or clinical heterogeneity. Distinguish animal biological variation, exposure, human host variation and healthcare/reporting effects. Species-level evidence is not the exposure of an individual patient; neither geographic proxies nor molecular annotations establish patient identity, dose or causal clinical effects. No toxin optimisation, new perturbation experiments, or unrelated animal-genomics programme.
 
+## Interface with Comparative Venomics
+
+[V02](../v02-comparative-venomics/index.md) now owns animal identification,
+phenotype, genotype and measured venom evidence. V01 retains clinical source
+access, event reconciliation, outcomes and the clinical comparisons below.
+Reference the responsible source record in either direction, with explicit
+linkage level and measurement type; do not duplicate acquisition or upgrade
+species-level context into an individual exposure. T06 retains the conditional
+human-host susceptibility question. Existing V01 acceptance criteria continue
+to apply.
+
+Clinical source question 4 is the shared first candidate with V02. V01 remains
+the clinical analysis owner; V02 supplies the animal, venom and linkage evidence.
+Before execution, qualify the animal inputs and selected method, freeze one N1
+contract covering both contributions, and record one results receipt. These
+animal requirements apply when the selected question consumes V02 evidence.
+The two tracks reference that receipt rather than count
+the comparison as two studies. No analysis ownership transfers with this plan.
+
 ## Incremental information, not repeated publication
 
 Create a study–report–dataset–event/assay crosswalk. Distinguish confirmed overlap, possible overlap, independent sources and unknowns. Record original questions, endpoints, models, publication tables, time/region, source restrictions and available unused observations. Reproduce material historical comparisons as QC or justified independent replication; then assess new subgroups, source contrasts, missingness/ascertainment, clinical variables, temporal information, complementary data and previously unreported relationships. Freeze primary estimands and analysis families at N1, record all prespecified estimates, uncertainty, null findings, deviations and failures; exploratory findings remain labelled and require validation. Do not select statistically significant or apparently novel outcomes alone. Publication foregrounds distinct contribution without suppressing relevant negative results.
