@@ -1,0 +1,66 @@
+# V02 execution plan
+
+## First-study decision
+
+Retain Irukandji as the first clinical application. The candidate comparison is
+human phenotype by independently documented animal identification or life stage.
+The [executed feasibility assessment](feasibility.md) narrows the next work to
+source and linkage qualification and holds this clinical comparison. The
+inspected sources do not establish adequate independent comparator groups and
+compatible outcomes. Actual eligible observations, a defensible estimand and
+the relevant method, institutional and device evidence remain prerequisites.
+
+This is V01's existing clinical source question 4. V01 remains the clinical
+analysis owner, with V02 responsible for the animal and venom contribution.
+Qualify the animal inputs and selected method within one V01-owned N1 contract,
+then record one results receipt covering both streams. These animal requirements
+apply only to a question that consumes V02 evidence; V01's other questions keep
+their own applicable admission. Do not count the shared comparison as two studies.
+
+The [initial source assessment](spec.md#initial-source-assessment) establishes
+scientific precedents, not a ready combined dataset. No first outcome or cohort
+size has been selected, and N1 is not frozen. The fourteen-pair *Bothrops* study
+is a conditional method benchmark if it resolves a concrete question about
+representing or reproducing linked evidence. It does not automatically become
+a second scientific project or permit patient-level processing here.
+
+## Bounded sequence
+
+| Milestone | Input and action | Acceptance and current state |
+|---|---|---|
+| `V02.source_feasibility` | Reuse the V01 source register and the cited candidate papers. Identify available taxa, specimens, modalities, clinical outcomes, overlap and access conditions. | Assessment executed: nine-source availability/linkage table, four actual metadata-response receipts, bounded offline replay and a narrow/hold decision recorded. Integration qualification remains pending; no scientific artifact or clinical dataset admission is implied. |
+| `V02.animal_evidence` | Qualify the selected animal/venom inputs at their existing source owner. Preserve identifiers, source versions, assay context, pooling, repeat measurements and uncertainty. | Pending: actual source receipts and reuse terms, independent biological units, selected-method QC and a defensible link to the chosen clinical comparison. Record unresolved links rather than filling them from species averages. |
+| `V02.results` | Contribute animal and venom interpretation to the admitted V01-owned comparison; preserve the full analysis family and assess incremental information and uncertainty. | Planned: requires `V02.animal_evidence` and `V01.results` for the same identified question and frozen inputs. Reference its single N1 contract, results receipt, approved aggregates, null findings, deviations and N2. An unrelated V01 result cannot satisfy this milestone. Recheck N3 before any separately authorised submission. |
+
+Statuses and prerequisites are maintained in
+[dependencies.json](../../dependencies.json). Existing milestone objects and
+the rare-disease critical path are unchanged. V01 retains clinical access,
+record reconciliation and outcome ownership. A future nonclinical benchmark
+must name its own applicable requirements rather than inherit an irrelevant
+clinical or methylation gate.
+
+## Reuse decisions and review
+
+Ponytail full: use the existing catalogue, source receipts, identity conventions,
+rights decisions, N0/N1 process, method qualification and release tooling. The
+current consumer needs a source table and repeatable checks on the four metadata
+responses actually retrieved. The small [offline replay](../../../scripts/venomics_metadata.py)
+checks exact identities and projects selected fields through the existing Python
+runtime and test discovery. The observed thesis/deposit distinction and shared
+specimens justify these checks. It adds no network acquisition, dependencies or
+workflow. Code and cleared metadata belong in Git; original scientific data
+follow the existing storage and processing policy.
+
+The README and new plan use Authentext's technical, academic and reasoning
+editing routes. Preserve citations, identifiers, scientific qualifications and
+the distinction between available evidence and proposed work. Independent
+review must check source overlap, linkage versus measurement, ownership and
+unchanged admission criteria as well as unnecessary complexity.
+
+Run the targeted metadata replay tests, the replay against the actual responses,
+`python scripts/check_contracts.py` and `git diff --check`; compare existing
+milestone objects with the base revision. The full strict suite and repository-required
+native-hook, hosted privacy/dependency and provider checks still apply before merge.
+Record the observed revision and results in the integration PR. A passing
+documentation check does not close any scientific milestone. Keep V02 open
+until its scientific exit criteria pass; planning alone is not completion.

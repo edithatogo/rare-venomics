@@ -19,10 +19,33 @@ These are capabilities and findings, not five manuscripts. Default to the [bundl
 **Not yet demonstrated:** literature priority, publication acceptance, cohort independence, real-world prediction, numerical equivalence of any cross-language replacement.
 
 
-## Stream B — Toxinology
+## Stream B: Clinical Toxinology
 
-Study human envenomation and toxic responses through clinical epidemiology, existing venom and host-response omics, exposure ecology and evidence-graded comparative biology. Initial application: Irukandji syndrome; broader envenomations are conditional on useful public data and novel questions. Animal species, life stage, geography and documented molecular diversity are upstream explanatory context, analogous to an exposure-side genotype–phenotype relationship, not proof of patient-level causality. Do not undertake unrelated animal genomics, toxin engineering/optimisation or clinical deployment. See [V01](tracks/v01-toxinology/index.md).
+Study human envenomation through clinical epidemiology, exposure evidence,
+treatment and host responses. [V01](tracks/v01-toxinology/index.md) owns clinical
+source reconciliation, events and outcomes. Its first application is Irukandji
+syndrome. Broader questions depend on useful data and a distinct scientific
+contribution. Animal evidence from Stream C can inform a comparison only at the
+linkage level its provenance supports.
+
+## Stream C: Comparative Venomics
+
+Study how variation among venomous animals relates to measured venom composition,
+biological activity and human envenomation. [V02](tracks/v02-comparative-venomics/index.md)
+owns animal identity, phenotype, genotype and venom evidence. Its first task is
+a bounded source and linkage assessment for Irukandji, with the published paired
+*Bothrops* study retained as a possible method benchmark. The plan is recorded;
+source feasibility is in progress and scientific admission remains pending.
+
+Keep the animal, specimen, venom collection, exposure and person distinct.
+Record linkage level separately from measurement type: a species reference
+genome, a population proteome and a patient's clinical observation do not become
+an individual genomic association by sharing a taxon name. Measured venom is an
+intermediate phenotype, and exposure, human biology and treatment remain part
+of the research question. Scope remains clinically motivated comparative
+biology; unrelated animal genomics, toxin engineering/optimisation and clinical
+deployment are excluded.
 
 ## Shared and cross-stream
 
-The existing conditional T06 is the bridge for host molecular susceptibility, not a second parallel track. Share catalogue, manifests, ontology references, rights, evidence extraction, method contracts, reproducible files, N0–N3 and CI. Maintain independent scientific admission and ownership. The broader Cairns envenomation research programme can reuse code and approved aggregate outputs; prospective registry, biobank, clinical linkage, wet lab and institutional data stay separately governed. No new data service, graph database, or duplicate statistical engine unless an actual consumer justifies it.
+The existing conditional T06 owns human host molecular susceptibility and can use separately admitted exposure evidence from V02 and clinical observations from V01. Share catalogue, manifests, ontology references, rights, evidence extraction, method contracts, reproducible files, N0–N3 and CI. Maintain independent scientific admission and ownership. The broader Cairns envenomation research programme can reuse code and approved aggregate outputs; prospective registry, biobank, clinical linkage, wet lab and institutional data stay separately governed. No new data service, graph database, or duplicate statistical engine unless an actual consumer justifies it.

@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "assessed_on": "2026-11-29",
+  "assessment_base": "ccf9f11972edf381d3144feddff593448b423e19",
+  "scope": "Public source-level metadata and literature feasibility; original response hashes are not molecular-file or patient-linkage evidence.",
+  "source_responses": [
+    {
+      "id": "uq-crossref",
+      "requested_url": "https://api.crossref.org/works/10.14264/89cc2ac",
+      "retrieved_at_utc": "2026-11-29T06:57:38Z",
+      "scope": "Public source-level bibliographic metadata only",
+      "status": "retrieved",
+      "http_status": 200,
+      "effective_url": "https://api.crossref.org/works/10.14264/89cc2ac",
+      "bytes": 1711,
+      "sha256": "fb674ae34e0268ce80fbbea223931b3f390b46d4a2b3c08ccbabae9c43bbe030",
+      "content_type": "application/json"
+    },
+    {
+      "id": "pubmed-summary",
+      "requested_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=12492390,23508658,42731606,32511239,27641771,37505720&retmode=json",
+      "retrieved_at_utc": "2026-11-29T06:57:42Z",
+      "scope": "Public source-level bibliographic metadata only",
+      "status": "retrieved",
+      "http_status": 200,
+      "effective_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=12492390,23508658,42731606,32511239,27641771,37505720&retmode=json",
+      "bytes": 12609,
+      "sha256": "fbb08909cf0b3e6dae4bbadf99f21c5e709fac093fba4b2e434370b7429d50f0",
+      "content_type": "application/json; charset=UTF-8"
+    },
+    {
+      "id": "alatina-biosamples",
+      "requested_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=biosample&id=4569893%2C4569894%2C4569895%2C4569896%2C4569897&retmode=xml",
+      "effective_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=biosample&id=4569893%2C4569894%2C4569895%2C4569896%2C4569897&retmode=xml",
+      "retrieved_at_utc": "2026-11-29T06:58:42.803516+00:00",
+      "status": "retrieved",
+      "http_status": 200,
+      "bytes": 13111,
+      "sha256": "32612e7f824bcd7402fc1188a78c666a4b70063775a34c98e9c4c52294a84da4",
+      "scope": "Public animal BioSample metadata only"
+    },
+    {
+      "id": "morbakka-biosamples",
+      "requested_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=biosample&id=10219777%2C10219778%2C10219779&retmode=xml",
+      "effective_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=biosample&id=10219777%2C10219778%2C10219779&retmode=xml",
+      "retrieved_at_utc": "2026-11-29T06:58:42.804457+00:00",
+      "status": "retrieved",
+      "http_status": 200,
+      "bytes": 6250,
+      "sha256": "022d67bd68455d463599814f485c74d1a001e8a6ff2fc07a226a26d9f5feb74b",
+      "scope": "Public animal BioSample metadata only"
+    }
+  ],
+  "raw_response_retention": "Transient outside Git; source-linked references and safe projection are retained. Refetching may return updated bytes.",
+  "targeted_searches": {
+    "clinical_pubmed_request": {
+      "tool": "pubmed.get_articles",
+      "arguments": {
+        "pmids": [
+          "12492390",
+          "23508658",
+          "42731606"
+        ],
+        "max_abstract_chars": 8000,
+        "max_nested_results": 15
+      },
+      "outcome": "All three exact PMIDs returned; abstracts complete; one unused MeSH list truncated."
+    },
+    "clinical_web_queries": [
+      {
+        "q": "\"Severity of Irukandji syndrome and nematocyst identification from skin scrapings\" mja"
+      },
+      {
+        "q": "\"Long-term analysis of Irukandji stings in Far North Queensland\" full text"
+      },
+      {
+        "q": "\"10.1016/j.toxicon.2026.109305\" \"Available online\""
+      }
+    ],
+    "animal_web_queries": [
+      "\"10.14264/89cc2ac\"",
+      "\"GCA_003991215.1\"",
+      "\"PRJNA312373\"",
+      "\"10.1016/j.toxicon.2026.109305\"",
+      "\"Carukia barnesi\" \"89cc2ac\"",
+      "\"Carukia barnesi\" genome UQ data",
+      "site.ncbi.nlm.nih.gov/bioproject/ \"PRJNA312373\"",
+      "\"10.1371/journal.pntd.0008299\"",
+      "\"89cc2ac\"",
+      "\"Carukia barnesi\" \"genome\" site:espace.library.uq.edu.au",
+      "\"Carukia\" \"genome\" site:researchdata.edu.au",
+      "\"PRJNA312373\" site:ncbi.nlm.nih.gov/bioproject",
+      "\"S0041010126003235\" \"license\"",
+      "\"109305\" \"Carukia\" \"replicates\"",
+      "\"10.14264\" \"barnesi\"",
+      "\"Understanding the production, composition, and function\" \"Nolan\"",
+      "\"Cebrina Nolan\" \"Carukia\" \"genome\""
+    ],
+    "coverage": "Targeted selected-source check; no exhaustive search or completed N0 claim."
+  },
+  "access_limits": [
+    "UQ DOI registration is Crossref. DataCite 404 did not establish an invalid DOI; the DOI target returned an empty 202 response.",
+    "Direct O'Hara publisher access returned 403. The data-on-request statement is from publisher-indexed metadata; no underlying files or terms were acquired.",
+    "A negative BioSample text search was superseded by successful official ELink/EFetch identity mapping.",
+    "Existing eAtlas access and overlap holds were reused from V01; no clinical ZIP/CSV was acquired."
+  ],
+  "source_matrix": {
+    "path": "research/registries/v02-source-feasibility.json",
+    "bytes": 22202,
+    "sha256": "636f9d9016305b9579edf3ec9bf8887755481d966cae8df558298f4d607edd81"
+  },
+  "metadata_replay": {
+    "status": "passed",
+    "python_version": "3.15.2",
+    "source_directory_scope": "Four acquired responses named in metadata.source_files; originals remain outside Git.",
+    "script_path": "scripts/venomics_metadata.py",
+    "script_sha256": "3f2208df4c001432a7b037717f9eea39595d9a7438e12d71e7af37060e0b2f51",
+    "projection_path": "research/catalogue/v02/2026-11-29/metadata.json",
+    "projection_bytes": 6459,
+    "projection_sha256": "6b4b99816322f90523ddcf53356cdeff001b1e76828d02882965e1f5c2db1233",
+    "counts": {
+      "bibliographic_metadata_records": 6,
+      "biosample_metadata_records": 8,
+      "crossref_metadata_records": 1,
+      "independent_animal_count": null,
+      "independent_participant_count": null
+    },
+    "crossref_resource_type": "dissertation",
+    "source_hashes_match_http_receipts": true,
+    "analysis_admitted": false,
+    "command_template": "uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/venomics_metadata.py --source-dir SOURCE_RESPONSE_DIRECTORY --output NEW_PROJECTION_PATH"
+  },
+  "review_and_integration": {
+    "assessment": "executed",
+    "independent_review": "Required on the exact candidate tree; receipt recorded in integration PR #53.",
+    "integration": "pending_current_head_qualification",
+    "existing_main_hold": "PR #52; formatting/type repair owned separately",
+    "receipt_url": "https://github.com/edithatogo/rare-venomics/pull/53"
+  },
+  "clinical_rows_acquired": false,
+  "raw_molecular_files_acquired": false,
+  "scientific_analysis_executed": false,
+  "analysis_admitted": false,
+  "matrix_profile": {
+    "status": "passed",
+    "source_records": 9,
+    "source_ids_unique": true,
+    "roles": {
+      "animal_context": 3,
+      "clinical_candidate": 3,
+      "conditional_benchmark": 1,
+      "conditional_cell_model": 1,
+      "source_identity_correction": 1
+    },
+    "linkage_levels": {
+      "defined_group": 2,
+      "individual_specimen": 1,
+      "individual_specimen_event": 1,
+      "not_established": 13,
+      "source_reported_individual_animal_event": 1,
+      "source_reported_shared_individual_and_offspring": 1,
+      "species_only": 1
+    },
+    "scientifically_admitted_records": 0,
+    "overlap_references_resolve": true,
+    "existing_v01_references_resolve": true,
+    "original_milestones_preserved": 41,
+    "algorithm": "Check unique source IDs; local V01 reference paths/PMIDs; overlap endpoints; explicit gaps/evidence; false admission and null clinical comparator counts. Match replay input hashes and byte counts to HTTP receipts. These are structural checks, not verification of factual truth or permission. Linkage is recorded per named connection, separately from each source's measurement modalities; relationship counts are not study or biological-unit counts.",
+    "linkage_records": 20
+  },
+  "targeted_checks": {
+    "python": "3.15.2",
+    "unittest_methods_passed": 8,
+    "test_command": "uv run --project tools/hf-release --frozen --python 3.15.2 python -m unittest discover -s scripts/tests -p test_venomics_metadata.py -v",
+    "ruff_lint": "passed",
+    "ruff_format": "passed",
+    "pyright": "0 errors, 0 warnings",
+    "branch_enabled_coverage_percent": 99,
+    "coverage_limit": "Import-based tests leave only __main__ uncovered; actual CLI execution was checked separately. This is targeted coverage, not a Codecov provider result.",
+    "full_current_head_native_hook_and_hosted_checks": "pending"
+  }
+}
