@@ -9,9 +9,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from replication_source_replay import review
 
 HEADER = "GEO_sample,Sample_name,Slide_ID,Array_ID,Gender,Gene,Pathogenic,Age_years\n"
-CURATED = (
-    HEADER
-    + "GSM1,Case1,123,R01C01,Female,KMT2D,YES,4.5\n"
+CURATED = HEADER + (
+    "GSM1,Case1,123,R01C01,Female,KMT2D,YES,4.5\n"
     "GSM3,Other,123,R02C01,Male,KMT2D,NA,NA\n"
 )
 
@@ -144,6 +143,7 @@ class ReplicationSource(unittest.TestCase):
 
     def test_source_fields_and_curated_shape(self):
         for change in (
+            "",
             CURATED.replace("GEO_sample,Sample_name", "GEO_sample,GEO_sample"),
             CURATED.replace("YES,4.5", "YES"),
             CURATED.replace("YES,4.5", "YES,4.5,extra"),
