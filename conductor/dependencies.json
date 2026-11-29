@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-11-27",
+  "updated_on": "2026-11-29",
   "interpretation": "Prerequisites are milestone-specific, not an instruction to run every track. Re-run admission for each newly selected dataset/method. Optional extensions are not prerequisites of a qualified fallback.",
   "milestones": [
     {
@@ -353,6 +353,31 @@
         "T00.strict_code"
       ],
       "scope": "Four reviewed public metadata/aggregate objects plus generated manifest/provenance; pinned release bytes unchanged. PR #42 full-history correction merged at e32e8917aed52e72828cb6cb1fa505da67aef516; exact receiving Strict CI 45913236312 passed. Activated publication 45913968090 passed all 47 publisher tests and verified six local payloads, then exited before upload because HF_TOKEN was unavailable or empty to the job. Actual dry-run receipt preserved; no upload invocation, upload receipt or Hub revision. Configure scoped repository Actions credential, retry that activated run and verify all six remote objects. Bounded implementation/preflight archived; publication and clinical gates remain open."
+    },
+    {
+      "id": "V02.source_feasibility",
+      "status": "in_progress",
+      "requires": [
+        "T00.context"
+      ],
+      "scope": "Owner-approved Comparative Venomics plan and initial cited source assessment recorded on 29 November 2026. Reuse V01/T08 source records; complete a bounded modality/linkage/access matrix and a proceed/narrow/hold decision for one Irukandji question. No source-byte acquisition, scientific admission or clinical analysis is implied."
+    },
+    {
+      "id": "V02.animal_evidence",
+      "status": "pending",
+      "requires": [
+        "V02.source_feasibility"
+      ],
+      "scope": "Qualify actual selected animal/venom artifacts, research-use and redistribution terms, taxon/specimen identities, repeated and pooled units, measurement context, method QC and documented linkage. Predictions, species context and measured individual exposure remain distinct."
+    },
+    {
+      "id": "V02.results",
+      "status": "planned",
+      "requires": [
+        "V02.animal_evidence",
+        "V01.results"
+      ],
+      "scope": "Record the animal/venom contribution to the same identified V01-owned question, frozen inputs and single results receipt. Its V01 N1 contract must include applicable animal-input and method qualification; an unrelated V01 result does not satisfy this milestone. Retain full analysis family, uncertainty, nulls, incremental information and N2. No second study count, duplicate release, automatic model, prospective collection or submission."
     }
   ],
   "external_gate_resolution": {

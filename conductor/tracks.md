@@ -25,6 +25,20 @@ See [dependencies.json](dependencies.json) for task-level prerequisites and [set
 
 [V01 — source reconciliation and incremental clinical information](tracks/v01-toxinology/index.md) ([issue #30](https://github.com/edithatogo/rare-omics-atlas/issues/30)) is **in progress for metadata intake; clinical analysis not executed**. Next acquisition target is actual original/expanded eAtlas retrieval, followed by descriptive quality and overlap assessment. Method qualification, institutional determination as applicable, N0/N1 and appropriate device acceptance precede inference. T06 remains the existing cross-stream bridge, not a duplicate. T00/T08/T09 shared capabilities apply where relevant; no dependency on the rare-disease methylation-specific scientific gates. Keep existing execution priority for T01/T07/T02. Machine-readable V01 entries are appended without changing existing milestones or the three T01/T07 scope strings in draft PR #28. The [acquisition and release record](tracks/v01-toxinology/acquisition.md) records actual retrieval and explicit holds. V01 metadata publication is independent of clinical inference.
 
+## Comparative Venomics
+
+[V02: animal variation, venom evidence and clinical linkage](tracks/v02-comparative-venomics/index.md)
+is the third scientific stream authorised on 29 November 2026. Its plan and
+initial literature assessment are recorded; source feasibility is in progress.
+The next deliverable is a bounded availability/linkage assessment for the
+Irukandji question, with an explicit proceed, narrow or hold decision. Animal
+source admission, clinical N1 and results remain pending. V01 owns clinical
+records and outcomes; T06 owns the conditional host-susceptibility question.
+Public metadata work can proceed independently of the existing clinical and
+methylation gates. The initial clinical association still requires its named
+V01 prerequisites, animal evidence and appropriate device acceptance. See the
+[V02 plan](tracks/v02-comparative-venomics/plan.md) and `V02.*` milestones.
+
 ## Active implementation increment
 
 
@@ -102,6 +116,8 @@ Next bounded synthetic N1 v0.2 receiver (T07.03g, pending native execution and r
 - [T04 hierarchical inference](tracks/t04-hierarchical/index.md)
 - [T05 multi-omics](tracks/t05-multiomics/index.md)
 - [T06 toxin feasibility](tracks/t06-toxin/index.md)
+- [V01 clinical toxinology](tracks/v01-toxinology/index.md)
+- [V02 comparative venomics](tracks/v02-comparative-venomics/index.md)
 
 ## Fork dependency and fallback
 
