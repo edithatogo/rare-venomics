@@ -4,6 +4,9 @@ on:
   pull_request:
     paths:
       - scripts/tests/qualify_reference.R
+      - scripts/native_named_consumer.R
+      - scripts/tests/test_native_named_consumer.R
+      - scripts/tests/fixtures/native-named/**
       - .github/workflows/native-reference.yml
       - research/qualification/t07-native-reference-candidate.md
       - research/contracts/reactome-v98.json
@@ -78,17 +81,25 @@ jobs:
           docker run --name "$name" --cpus=2 --memory="${memory_mib}m" \
             -e MAKEFLAGS=-j2 -e OPENBLAS_NUM_THREADS=1 -e OMP_NUM_THREADS=1 \
             -v "$GITHUB_WORKSPACE/scripts/tests/qualify_reference.R:/qualification.R:ro" \
+            -v "$GITHUB_WORKSPACE/scripts/native_named_consumer.R:/native-consumer.R:ro" \
+            -v "$GITHUB_WORKSPACE/scripts/tests/test_native_named_consumer.R:/test-native-consumer.R:ro" \
+            -v "$GITHUB_WORKSPACE/scripts/tests/fixtures/native-named:/consumer-fixture:ro" \
             -v "$RUNNER_TEMP/atlas-reference-input:/input:ro" \
             -v "$GITHUB_WORKSPACE/artifacts/reference-qualification:/output" \
             "$REFERENCE_IMAGE" bash -euc '
               mkdir -p /tmp/atlas-reference
-              for stage in install technical limma enrichment annotation; do
+              for stage in install named-consumer technical limma enrichment annotation; do
                 echo "Starting stage: $stage"
+                if [ "$stage" = named-consumer ]; then
+                  set -- /test-native-consumer.R /native-consumer.R /consumer-fixture /output/named-consumer
+                else
+                  set -- /qualification.R /input /output "$stage" /tmp/atlas-reference
+                fi
                 if [ -x /usr/bin/time ]; then
                   /usr/bin/time -v -o "/output/${stage}-resource.txt" \
-                    Rscript --vanilla /qualification.R /input /output "$stage" /tmp/atlas-reference
+                    Rscript --vanilla "$@"
                 else
-                  Rscript --vanilla /qualification.R /input /output "$stage" /tmp/atlas-reference
+                  Rscript --vanilla "$@"
                 fi
                 echo "Passed stage: $stage"
               done

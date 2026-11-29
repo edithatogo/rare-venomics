@@ -1,5 +1,15 @@
 # T07 — selected method before consumer
 
+## Current receiving status — 29 November 2026 Australia/Brisbane
+
+The initial code baseline was `30c89af204c06a2f0b4543fbb5854673eb4e3ddd`, after [PR #52](https://github.com/edithatogo/rare-venomics/pull/52) restored the strict gates affected by the merged #44 source receiver. [Receiving-main run 46238666091](https://github.com/edithatogo/rare-venomics/actions/runs/46238666091) passed all 34 strict checks. #43 and #44 are merged; the dated pending/next-action passages below preserve their historical state. The [current native receipt](../../../research/qualification/t07-native-reference-candidate.md#current-receiving-status--29-november-2026-australiabrisbane) retains #43's passing prior-base artifact and its review-order gap. T07.03h still requires current-base native receiving; strict CI alone does not supply that result.
+
+The next bounded T07.02/.03 increment receives the recovered [native named-file consumer candidate](selected-contract.md#native-named-file-consumer-candidate--29-november-2026) through the existing pinned native workflow. Qualify actual hashed synthetic TSV ingestion, named axes, complete limma families, frozen common-region membership and full-precision output against the accepted #27 references and independent common-region oracle. Include all-held regional output with preserved sample dimensions and rejection of existing output destinations. Native execution, artifact review and candidate integration are pending; no passing result or completed parent task is asserted here.
+
+**Reuse/extend/defer:** extend the existing T07 consumer and tests, reuse its R/Bioconductor runtime and receiving workflow, and defer production-scale/cohort ingestion until its own contract and evidence. V01 has no present consumer for this methylation file format; share existing provenance/verification conventions without adding a cross-stream format or scheduler. Preserve T01 admission, institution, official-device, actual cohort QC and N1/E2/E3 holds.
+
+## Task status
+
 - [x] **T07.01a:** Confirm the actual owner fork and distinguish the previously audited sinmojito implementation.
 - [x] **T07.01b:** Run the existing committed corpus in the isolated Linux workspace; 104 passed, zero failed. Link [fork receipt](https://github.com/edithatogo/limma-rust/blob/main/conductor/evidence/cloud-corpus-replay-2026-11-22.json).
 - [x] **T07.01c:** Receive the completed LM01a independent synthetic R and LM02a fresh-fixture identity receipts; retain the distinct historical positional limitation. See the [backend audit](../../../research/methylation-backend-audit.md).

@@ -1,6 +1,29 @@
 # Selected method contracts and receiving limits
 
-Updated 25 November 2026 Australia/Brisbane. **Native R/Bioconductor is the first-science candidate; cohort use remains unaccepted.** This document consolidates its implemented qualification boundary and retains the separately accepted synthetic Rust contract. The [N1 draft](n1.md) is not frozen.
+Updated 29 November 2026 Australia/Brisbane. **Native R/Bioconductor is the first-science candidate; cohort use remains unaccepted.** This document consolidates its implemented qualification boundary and retains the separately accepted synthetic Rust contract. The [N1 draft](n1.md) is not frozen.
+
+## Native named-file consumer candidate — 29 November 2026
+
+The recovered candidate is being received at [scripts/native_named_consumer.R](../../../scripts/native_named_consumer.R), with [native tests](../../../scripts/tests/test_native_named_consumer.R) and eight retained synthetic reference TSVs under `scripts/tests/fixtures/native-named/`. The [current receipt](../../../research/qualification/t07-native-reference-candidate.md#current-receiving-status--29-november-2026-australiabrisbane) identifies its recovered source and current strict baseline. Local native RED/GREEN and independent numerical-output review have passed; execution in the pinned workflow and integration acceptance remain pending. Historical qualification below applies only to its stated bytes and operations.
+
+| Boundary | Candidate contract |
+|---|---|
+| Manifest | `atlas_read_study(root, manifest_sha256)` receives the caller-pinned SHA-256 of `manifest.tsv`. Its exact `key,value` schema declares `scope=synthetic_only`, `scale=M_log2_ratio` and SHA-256 pins for `features.tsv`, `samples.tsv`, `design.tsv` and `M.tsv`; verify inputs before and after reading. Only synthetic identifiers are supported. |
+| Features and samples | `features.tsv`: `probe,build,chr,start0,end0`, with named two-base hg38 intervals. `samples.tsv`: `sample,case`, with explicit binary case labels. `design.tsv` begins `sample,intercept,case`; `M.tsv` begins `probe`, followed by named sample columns. Require unique exact sets, then align by identifiers; never infer identity from position. |
+| Numeric and design semantics | Literal `NA` is permitted only in M values. Reject empty/malformed numeric cells, NaN, infinity, overflow, noninteger/invalid coordinates, nonfinite design, mismatched case coding, rank deficiency and fewer than five residual df. Primary features are complete eligible autosomal probes; sensitivity requires at least 80% finite observations in each arm, full rank and at least five residual df. |
+| Fits | Use native unweighted `limma::lmFit` and `eBayes(trend=FALSE, robust=FALSE)` separately for each complete declared family. Retain effects, ordinary/moderated uncertainty, df, intervals, raw probabilities and full-family BH. Storage subdivision must not split moderation or multiplicity families. |
+| Common regions | Require a hash-pinned frozen discovery `region,probe` table. Keep complete discovery membership and compatible same-ID hg38 coordinates; exclude duplicate anchors regionally, require at least three distinct common valid anchors and retain explicit absent/insufficient/conflicting dispositions. Both study scores use the identical fixed common members and each study's design. When every region is held, retain zero-row score matrices with the original sample axes and the full hold audit; do not fit an empty family. |
+| Outputs and scope | Export explicit identifiers, `NA` and 17-digit numeric text with SHA-256 receipts; reject existing destinations. Preserve original discovery estimates separately from common-member estimates. This boundary reads processed synthetic M files; it does not preprocess IDATs, admit participants, qualify production memory/scale or verify biological independence. |
+
+Qualification uses the existing pinned native container and package versions. The local equivalent, with a fresh output directory, is:
+
+```sh
+Rscript --vanilla scripts/tests/test_native_named_consumer.R \
+  scripts/native_named_consumer.R scripts/tests/fixtures/native-named \
+  artifacts/reference-qualification/named-consumer
+```
+
+The existing workflow mounts the same source, tests and fixtures and retains synthetic input bundles, results, membership/hold audits, hashes and session information beneath `named-consumer/` in its artifact. Require actual native execution, independent artifact replay, exact-current-base installed-hook/strict/privacy/dependency/provider checks, code review and receiving-main evidence before recording acceptance. This test invocation is the synthetic qualification command; governed cohort ingestion remains unimplemented and N1 remains unfrozen.
 
 ## Native reference candidate
 
