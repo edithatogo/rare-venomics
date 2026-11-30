@@ -236,9 +236,7 @@ def _reference_anchors(
                     anchors[probe] = (chrom, int(start), strand)
     for path, pin in inputs.items():
         checked_file(path, pin)
-    require(
-        type(pins.get("rows")) is int and len(seen) == pins["rows"], "reference count differs"
-    )
+    require(type(pins.get("rows")) is int and len(seen) == pins["rows"], "reference count differs")
     require(bool(anchors), "empty canonical CpG reference")
     return anchors
 
