@@ -1,0 +1,314 @@
+{
+  "schema_version": "1.0",
+  "checked_on": "2026-11-30",
+  "scope": "Rare Disease E0–E7; targeted metadata and published passage watch, not systematic review",
+  "base_commit": "f88514f990039f566a1586271d3b48e43f9249ed",
+  "repository": "edithatogo/rare-venomics",
+  "previous_receipt": "2026-11-23-watch.json; 27 November addendum in README and edge ledger",
+  "overlap": "2026-10-30 through 2026-11-30 PubMed entry date; delayed indexing",
+  "pubmed_queries": [
+    {
+      "topic": "Kabuki/KMT2D/KDM6A",
+      "query": "(Kabuki[tiab] OR KMT2D[tiab] OR KDM6A[tiab]) AND (methylation[tiab] OR episignature[tiab]) AND (\"2026/10/30\"[edat]:\"2026/11/30\"[edat])",
+      "total": 5,
+      "returned": 5,
+      "next_offset": null,
+      "warnings": []
+    },
+    {
+      "topic": "Sotos/Weaver/DNMT3A/ADNP/chromatinopathy",
+      "query": "(Sotos[tiab] OR Weaver[tiab] OR DNMT3A[tiab] OR ADNP[tiab] OR chromatinopathy[tiab]) AND (methylation[tiab] OR episignature[tiab]) AND (\"2026/10/30\"[edat]:\"2026/11/30\"[edat])",
+      "total": 12,
+      "returned": 12,
+      "next_offset": null,
+      "warnings": []
+    },
+    {
+      "topic": "paired platforms",
+      "query": "(EPICv2[tiab] OR MethylationEPIC[tiab] OR 450K[tiab]) AND (concordance[tiab] OR paired[tiab] OR reliability[tiab]) AND (\"2026/10/30\"[edat]:\"2026/11/30\"[edat])",
+      "total": 3,
+      "returned": 3,
+      "next_offset": null,
+      "warnings": []
+    },
+    {
+      "topic": "methods",
+      "query": "(limma[tiab] OR SeSAMe[tiab] OR missMethyl[tiab]) AND (methylation[tiab] OR bioinformatics[tiab]) AND (\"2026/10/30\"[edat]:\"2026/11/30\"[edat])",
+      "total": 15,
+      "returned": 15,
+      "next_offset": null,
+      "warnings": []
+    },
+    {
+      "topic": "episignatures",
+      "query": "(episignature[tiab] OR episignatures[tiab]) AND (\"2026/10/30\"[edat]:\"2026/11/30\"[edat])",
+      "total": 6,
+      "returned": 6,
+      "next_offset": null,
+      "warnings": []
+    },
+    {
+      "topic": "exact accessions",
+      "query": "GSE97362 OR GSE116300 OR GSE218186 OR GSE154566 OR GSE105018 OR GSE86833 OR GSE92580",
+      "total": 4,
+      "returned": 4,
+      "next_offset": null,
+      "warnings": [
+        "GSE116300 and GSE154566 omitted in PubMed translation; absence from indexed abstracts cannot establish absence of reuse"
+      ]
+    }
+  ],
+  "openalex": {
+    "request_template": "https://api.openalex.org/works/doi:<doi>?select=id,doi,publication_date,ids,primary_location,type",
+    "resolved": [
+      {
+        "doi": "10.1038/ncomms10207",
+        "pmid": "26690673",
+        "pmcid": "PMC4703864",
+        "openalex_id": "https://openalex.org/W2267376195",
+        "publication_date": "2015-12-22"
+      },
+      {
+        "doi": "10.3390/cimb48111254",
+        "pmid": "43088556",
+        "pmcid": "PMC13801938",
+        "openalex_id": "https://openalex.org/W7237254543",
+        "publication_date": "2026-11-20"
+      },
+      {
+        "doi": "10.1093/nar/gky691",
+        "pmid": "30085201",
+        "pmcid": "PMC6237738",
+        "openalex_id": "https://openalex.org/W2887474968",
+        "publication_date": "2018-07-31"
+      },
+      {
+        "doi": "10.1186/s12859-022-04899-1",
+        "pmid": "36064314",
+        "pmcid": "PMC9447346",
+        "openalex_id": "https://openalex.org/W4294647522",
+        "publication_date": "2022-09-05"
+      },
+      {
+        "doi": "10.1016/j.ebiom.2026.106550",
+        "pmid": "43002795",
+        "pmcid": "PMC13770574",
+        "openalex_id": "https://openalex.org/W4414950750",
+        "publication_date": "2026-11-09"
+      },
+      {
+        "doi": "10.3390/genes17111446",
+        "pmid": "43089442",
+        "pmcid": "PMC13805162",
+        "openalex_id": "https://openalex.org/W7225101569",
+        "publication_date": "2026-11-17"
+      },
+      {
+        "doi": "10.1016/j.gimo.2026.104489",
+        "pmid": "43032515",
+        "pmcid": "PMC13760479",
+        "openalex_id": "https://openalex.org/W7197033944",
+        "publication_date": "2026-01-01",
+        "conflict": "Published PMC record shows 2026-08-05; publisher direct request 403; OpenAlex date retained as provider value, not canonical."
+      }
+    ],
+    "completeness": "Seven exact DOI responses; not forward citation census."
+  },
+  "biostudies": {
+    "request_template": "https://www.ebi.ac.uk/biostudies/api/v1/search?query=<acc>&pageSize=100&page=1",
+    "results": [
+      {
+        "accession": "GSE97362",
+        "total": 22,
+        "returned": 22,
+        "page": 1
+      },
+      {
+        "accession": "GSE116300",
+        "total": 10,
+        "returned": 10,
+        "page": 1
+      },
+      {
+        "accession": "GSE218186",
+        "total": 0,
+        "returned": 0,
+        "page": 1
+      },
+      {
+        "accession": "GSE154566",
+        "total": 6,
+        "returned": 6,
+        "page": 1
+      },
+      {
+        "accession": "GSE105018",
+        "total": 9,
+        "returned": 9,
+        "page": 1
+      },
+      {
+        "accession": "GSE86833",
+        "total": 6,
+        "returned": 6,
+        "page": 1
+      },
+      {
+        "accession": "GSE92580",
+        "total": 4,
+        "returned": 4,
+        "page": 1
+      },
+      {
+        "accession": "GSE74432",
+        "total": 23,
+        "returned": 23,
+        "page": 1
+      },
+      {
+        "accession": "GSE191276",
+        "total": 1,
+        "returned": 1,
+        "page": 1
+      }
+    ],
+    "note": "Each bounded query fits one page; hits are leads not proven uses."
+  },
+  "api_limitations": [
+    "Direct network DNS failed; public OpenAlex and BioStudies APIs returned metadata via connected fetch.",
+    "Fresh GEO series-only endpoints GSE74432/GSE191276/GSE86833 target_unreachable; existing source/rights records retained. No files downloaded.",
+    "PMC full text for DMRscaler and epilepsy paper truncated after requested bounds; relevant methods explicit. Meffil inspected portion did not verify accession; no edge. Age-prediction paper explicitly excludes GSE154566/GSE105018 from correlation calculation; exact other-use role unresolved, no added edge.",
+    "No exhaustive full-text/citation census or negative claim."
+  ],
+  "date_conflicts": [
+    "SeSAMe online 2018-07-31 vs PubMed issue 2018-11-16.",
+    "Haghshenas OpenAlex 2026-01-01 vs PMC 2026-08-05; direct publisher access failed."
+  ],
+  "version_notes": [
+    "Goel preprint lead https://www.preprints.org/manuscript/202611.0003; published DOI is decision source; preprint identity/version not fully reconciled, no double count."
+  ],
+  "new_edges": [
+    {
+      "study_id": "PMID:26690673",
+      "doi": "10.1038/ncomms10207",
+      "dataset_id": "GSE74432",
+      "relation": "generated",
+      "analysis_type": "Sotos and Weaver methylation cohort",
+      "evidence_status": "verified_explicit",
+      "evidence_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4703864/",
+      "evidence_location": "Choufani 2015, Data availability",
+      "checked_on": "2026-11-30",
+      "notes": "Original study identifies GSE74432 as its deposited methylation data; accession is not an independent replication cohort."
+    },
+    {
+      "study_id": "PMID:43088556",
+      "doi": "10.3390/cimb48111254",
+      "dataset_id": "GSE74432",
+      "relation": "citation-only",
+      "analysis_type": "Published-summary-informed targeted classifier",
+      "evidence_status": "verified_explicit",
+      "evidence_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13801938/",
+      "evidence_location": "Efremova 2026, Sections 2.3 and 3.1, reference 5; Choufani 2015 Data availability (DOI 10.1038/ncomms10207)",
+      "checked_on": "2026-11-30",
+      "notes": "Indirect accession bridge through the explicitly cited original study. Published locus-level findings informed target selection; no download or analysis of GSE74432 assay records demonstrated. Internal small split, no external validation."
+    },
+    {
+      "study_id": "PMID:30085201",
+      "doi": "10.1093/nar/gky691",
+      "dataset_id": "GSE86833",
+      "relation": "reanalysed",
+      "analysis_type": "Array preprocessing and detection-p method",
+      "evidence_status": "verified_explicit",
+      "evidence_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6237738/",
+      "evidence_location": "Methods: Data and Detection P-value calculation using out-of-band signals",
+      "checked_on": "2026-11-30",
+      "notes": "Published methods identify and reprocess EPIC IDATs from the accession; technical method prior use, not clinical validation or new dependency qualification."
+    },
+    {
+      "study_id": "PMID:30678737",
+      "doi": "10.1186/s13148-019-0615-3",
+      "dataset_id": "GSE74432",
+      "relation": "reanalysed",
+      "analysis_type": "Detection-p-value QC evaluation",
+      "evidence_status": "verified_explicit",
+      "evidence_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6346546/",
+      "evidence_location": "Methods, source dataset table",
+      "checked_on": "2026-11-30",
+      "notes": "GSE74432 is explicitly listed as a whole-blood source in the multi-study filtering analysis. No independent Sotos disease replication inferred."
+    },
+    {
+      "study_id": "PMID:36064314",
+      "doi": "10.1186/s12859-022-04899-1",
+      "dataset_id": "GSE74432",
+      "relation": "reanalysed",
+      "analysis_type": "Multiscale DMR method and Sotos/Weaver case-control contrasts",
+      "evidence_status": "verified_explicit",
+      "evidence_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9447346/",
+      "evidence_location": "Methods: Data, Simulation, Sex analysis, Weaver analysis, Sotos syndrome analysis",
+      "checked_on": "2026-11-30",
+      "notes": "Explicit download and separate Sotos and Weaver contrasts; 53 controls reused across both; controls also underpin simulation. Not independent validation; region-scale prior art constrains E4."
+    },
+    {
+      "study_id": "PMID:43002795",
+      "doi": "10.1016/j.ebiom.2026.106550",
+      "dataset_id": "GSE191276",
+      "relation": "comparator",
+      "analysis_type": "Epilepsy blood epigenetic-age control comparison",
+      "evidence_status": "verified_explicit",
+      "evidence_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13770574/",
+      "evidence_location": "Methods: human blood cohort; cohort table",
+      "checked_on": "2026-11-30",
+      "notes": "Published methods identify GSE191276 among three sources of 15 previously published controls in a 45-control pool. Accession-specific count and individual linkage not established; not independent Sotos replication."
+    }
+  ],
+  "material_publications": [
+    {
+      "doi": "10.3390/genes17111446",
+      "pmid": "43089442",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13805162/",
+      "location": "Results and Discussion",
+      "decision": "Nine of 14 negative signatures support-equivalent under primary procedure, five below; no formal variant PS3/BS3 established; no accession edge or new admitted cohort. E2/E3/T02 and E5/T04 interpretation only."
+    },
+    {
+      "doi": "10.3390/cimb48111254",
+      "pmid": "43088556",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13801938/",
+      "location": "Methods 2.3–2.5, Results, Table 4",
+      "decision": "26 P/LP and 11 controls, small internal split; outcome-group original imputation rule; no independent validation. E4/T03 and E5/T04 prior art."
+    },
+    {
+      "doi": "10.1016/j.gimo.2026.104489",
+      "pmid": "43032515",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13760479/",
+      "location": "Methods and Data availability",
+      "decision": "13 discovery, four holdout and seven VUS; previously reported cases and EKD comparators; public/restricted data distinguishable, exact atlas accession and overlap not verified; E0/T01, E4/T03, E5/T04 only."
+    }
+  ],
+  "disposition": {
+    "E0": "T01 control provenance and nonindependence caveats; no admission",
+    "E1": "T07 optional technical qualification unchanged",
+    "E2": "T02 diagnosis versus variant evidence limits",
+    "E3": "T02 no independent cohort added; uncertainty and replication remain",
+    "E4": "T03 DMRscaler and targeted classifier prior art",
+    "E5": "T04 simple models, label-blind missingness and held-out studies",
+    "E6": "T05 no material change",
+    "E7": "T06 no material change",
+    "priority": "E0→E2→E3, optional E1; no change",
+    "paper_bundle": "P1 unchanged",
+    "provisional_journal": "unchanged",
+    "rights": "unchanged; no new source permission",
+    "protocol": "existing frozen protocol preserved",
+    "dependencies": "No relevant new implementation found; no direct dependency changes. Selected MassDynamics-derived limma-core fork retained; Rust > Julia > Python > R; no numerical claim."
+  },
+  "structural_checks": {
+    "study_count_before": 21,
+    "edge_count_before": 27,
+    "study_count_after": 26,
+    "edge_count_after": 33,
+    "unique_study_ids": true,
+    "unique_edge_keys": true,
+    "edge_referential_integrity": true,
+    "tsv_column_and_row_count": true,
+    "hosted_checks": "pending; must verify current-base native-hook replay and required checks before merge"
+  }
+}
