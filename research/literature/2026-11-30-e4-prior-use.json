@@ -1,0 +1,207 @@
+{
+  "schema_version": "1.0",
+  "checked_on": "2026-11-30",
+  "scope": "Targeted follow-up to E4/T03 PR70 and 30 November watch, not a new rolling or systematic search",
+  "base_commit": "07569bab0a2253fedd9b4945af39b064f99d1c6b",
+  "previous_receipt": "2026-11-30-watch.json",
+  "pubmed_exact_lookup": {
+    "pmids": [
+      "35094088",
+      "29304373",
+      "42633081",
+      "37889307"
+    ],
+    "returned": 4,
+    "missing": [],
+    "abstracts_complete": true,
+    "author_and_other_nested_lists_bounded": true
+  },
+  "full_text_attempts": [
+    {
+      "pmcid": "PMC9262396",
+      "result": "first 50,000 characters, truncated; publisher section checked instead"
+    },
+    {
+      "pmcid": "PMC5777983",
+      "result": "NCBI upstream unavailable; published PMC indexed passage checked"
+    }
+  ],
+  "search_queries": [
+    "Brennan NSD1 GSE74432 GSE191276 Sotos processing Choufani",
+    "Aref Eshghi GSE74432 GSE97362 2018 DNA methylation",
+    "GSE74432 GSE97362 PMC5777983",
+    "Comprehensive evaluation of the implementation of episignatures 10.1007/s00439-023-02609-2 PMID OpenAlex",
+    "Multiomic Investigation of Shared Genetic Pathways in Paediatric Congenital Heart Disease DOI",
+    "GSE191277 GSE191274 Sotos data availability"
+  ],
+  "coverage": "Ranked web search, no exhaustive hit count or pagination claimed; exact four-ID PubMed batch complete. Earlier dated watch retained. Additional leads such as 42-disorder and Fanconi studies not resolved in this bounded follow-up.",
+  "openalex": {
+    "api_attempts": [
+      "doi:10.1093/hmg/ddac026",
+      "doi:10.1016/j.ajhg.2017.12.008",
+      "doi:10.1155/humu/7869246"
+    ],
+    "errors": "Browser rejected API DOI URLs and filter URLs; direct container HTTPS failed DNS (temporary failure in name resolution). No API completeness claim.",
+    "work_page_matches": [
+      {
+        "pmid": "35094088",
+        "id": "https://openalex.org/W4206964157"
+      },
+      {
+        "pmid": "29304373",
+        "id": "https://openalex.org/W2782149093"
+      },
+      {
+        "pmid": "37889307",
+        "id": "https://openalex.org/W4387965250"
+      }
+    ],
+    "unresolved": [
+      "42633081"
+    ]
+  },
+  "geo": {
+    "series_records": [
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE191276",
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE191274",
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE191277"
+    ],
+    "scope": "Summary, series citation, overall design and parent-child relationships only; no assay transfer or sample-level information retained"
+  },
+  "publisher_limitations": "Thompson Wiley DOI redirect unavailable; published PMC text gives electronic publication date 21 August 2026, consistent with PubMed electronic date. Aref-Eshghi publisher issue date verified, earliest online date not resolved. No preprint relationship asserted; no fresh BioStudies/Europe PMC systematic search beyond prior watch.",
+  "new_studies": [
+    "PMID:35094088",
+    "PMID:29304373",
+    "PMID:42633081",
+    "PMID:37889307"
+  ],
+  "new_edges": [
+    {
+      "study_id": "PMID:35094088",
+      "dataset_id": "GSE74432",
+      "relation": "reanalysed",
+      "source": "https://academic.oup.com/hmg/article/31/13/2164/6517528",
+      "location": "Methods: Processing Choufani et al. SS DNAm array data",
+      "limitations": "Historical 450K raw arrays explicitly accessed and preprocessed: blood 38 Sotos cases and 53 controls; separate fibroblasts 3 cases and 4 controls. Not independent replication of the source cohort."
+    },
+    {
+      "study_id": "PMID:35094088",
+      "dataset_id": "GSE191276",
+      "relation": "generated",
+      "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE191276",
+      "location": "Series citation, summary and overall design; parent GSE191277",
+      "limitations": "Three Sotos cases and three individual age/sex-matched blood controls, plus one pooled parental DNA assay. Pooled assay is not an independent donor; cross-study independence and specimen linkage unverified."
+    },
+    {
+      "study_id": "PMID:35094088",
+      "dataset_id": "GSE191274",
+      "relation": "generated",
+      "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE191274",
+      "location": "Series citation, overall design; parent GSE191277",
+      "limitations": "Source reports ten probands and fifteen controls in the deposited assay set. Family/parent-control design matters; exact paired people and collection dates unverified."
+    },
+    {
+      "study_id": "PMID:29304373",
+      "dataset_id": "GSE74432",
+      "relation": "reanalysed",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5777983/",
+      "location": "Material and Methods: Source of Data",
+      "limitations": "Sotos and Weaver epigenomic data explicitly downloaded for the study. Exact included assays, control reuse and overlap with other studies remain unverified."
+    },
+    {
+      "study_id": "PMID:29304373",
+      "dataset_id": "GSE97362",
+      "relation": "reanalysed",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5777983/",
+      "location": "Material and Methods: Source of Data",
+      "limitations": "Kabuki and CHARGE cohorts supplemented by public array files. Mixed original/new material; exact included cases and controls not verified. Not a wholly independent validation cohort."
+    },
+    {
+      "study_id": "PMID:42633081",
+      "dataset_id": "GSE74432",
+      "relation": "comparator",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13498852/",
+      "location": "Methods 2.8: Cross-Cohort Differential DNA Methylation Analysis; Data Availability Statement",
+      "limitations": "53 source-reported reference controls; raw processing and cross-cohort batch correction described. Exact control IDs not verified; newly generated human cohort is request-only, not a new Atlas input."
+    },
+    {
+      "study_id": "PMID:42633081",
+      "dataset_id": "GSE97362",
+      "relation": "comparator",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13498852/",
+      "location": "Methods 2.8: Cross-Cohort Differential DNA Methylation Analysis; Data Availability Statement",
+      "limitations": "125 source-reported reference controls; raw processing and cross-cohort batch correction described. Exact control IDs not verified. Does not demonstrate independent Kabuki replication or authorize access to new human data."
+    },
+    {
+      "study_id": "PMID:37889307",
+      "dataset_id": "GSE97362",
+      "relation": "reanalysed",
+      "source": "https://link.springer.com/article/10.1007/s00439-023-02609-2",
+      "location": "Methods: Training and testing sets; Table 2",
+      "limitations": "Training from original accession (11 cases, 11 controls); remaining eligible source records also used for testing. Separate Erasme EPIC testing is described; exact IDs/independence and access are not established here. Atlas cannot claim its own analysis is the first regional comparison."
+    },
+    {
+      "study_id": "PMID:37889307",
+      "dataset_id": "GSE74432",
+      "relation": "reanalysed",
+      "source": "https://link.springer.com/article/10.1007/s00439-023-02609-2",
+      "location": "Methods: Training and testing sets; Table 2",
+      "limitations": "Training from original accession (19 cases, 19 controls); remaining eligible source records also used for testing. Separate Erasme EPIC testing is described; exact IDs/independence and access are not established here."
+    },
+    {
+      "study_id": "PMID:31409373",
+      "dataset_id": "GSE74432",
+      "relation": "reanalysed",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6693144/",
+      "location": "Availability of data and materials; source accession list",
+      "limitations": "Explicitly obtained GEO data; exact analytical subset, person/control linkage and independence not established. Existing two edges for the same study retained."
+    }
+  ],
+  "date_conflicts": [
+    {
+      "study_id": "PMID:35094088",
+      "pubmed_publication_date": "2022 Jul 07",
+      "openalex_publication_date": "2022-01-25",
+      "publisher_electronic_publication_date": "2022-01-31",
+      "issue": "2022,31(13); publisher issue 1 July",
+      "note": "Use OUP version-of-record publication date; corrected/typeset 25 February. Preserve provider dates.",
+      "publisher_source": "https://academic.oup.com/hmg/article/31/13/2164/6517528"
+    },
+    {
+      "study_id": "PMID:29304373",
+      "pubmed_publication_date": "2018 Jan 04",
+      "openalex_publication_date": "2018-01-01",
+      "publisher_electronic_publication_date": null,
+      "issue": "2018,102(1), 4 January",
+      "note": "Publisher issue date is verified, distinct from OpenAlex month-start date; earlier online date not independently resolved.",
+      "publisher_source": "https://www.sciencedirect.com/science/article/pii/S0002929717304974"
+    }
+  ],
+  "disposition": {
+    "E0": "Additional control reuse; exact membership and cross-study dependence remain unresolved. No cohort admitted.",
+    "E1": "Giuili reinforces preprocessing and regional missing-feature prior art; no new technical study.",
+    "E2_E3": "Aref-Eshghi and Giuili include GSE97362; cannot count prior-use studies as independent replication. Retain frozen-reference direction and source controls.",
+    "E4": "Brennan, Aref-Eshghi and Giuili directly constrain novelty; PR70 narrowed estimand retained. No new independent Weaver cohort.",
+    "E5": "Giuili already compares simple classifiers and regional features; no additional classifier or dependency justified.",
+    "E6": "Thompson multiomic prior art and restricted new source; Brennan generated subseries with unresolved actual pairing; no new admissible modality or shift of priority.",
+    "E7": "No change",
+    "priority": "E0 -> E2 -> E3 unchanged; E4 remains conditional after T02.",
+    "journal": "Existing P1/P2 bundling and provisional journals unchanged.",
+    "rights": "No rights changes. Thompson new data request-only; do not request or admit.",
+    "dependencies": "No new relevant implementation identified; no dependency update, numerical qualification, model or port.",
+    "scientific_protocol": "No freeze or scientific execution."
+  },
+  "structural_checks": {
+    "before": {
+      "studies": 26,
+      "edges": 33
+    },
+    "after": {
+      "studies": 30,
+      "edges": 43
+    },
+    "previous_rows_preserved": true,
+    "tsv_json_exact_row_parity": true,
+    "unique_study_doi_and_edge_keys": true
+  }
+}
