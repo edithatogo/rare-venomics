@@ -137,9 +137,13 @@ def matrix(path: Path) -> tuple[list[str], list[str], list[dict[str, float]]]:
     columns = records[0][1:]
     ids = [row[0] for row in records[1:] if row]
     require(
-        bool(ids) and len(ids) == len(records) - 1 and len(set(ids)) == len(ids),
+        bool(ids)
+        and len(ids) == len(records) - 1
+        and len(set(ids)) == len(ids)
+        and all(identity.strip() for identity in ids),
         f"invalid reference identities: {path.name}",
     )
+    require(all(column.strip() for column in columns), f"invalid reference columns: {path.name}")
     require(len(set(columns)) == len(columns), f"duplicate reference columns: {path.name}")
     require(
         all(len(row) == len(columns) + 1 for row in records[1:]),
