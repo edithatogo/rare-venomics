@@ -22,9 +22,12 @@ This develops V01's existing clinical source question 4. V01 retains clinical
 analysis ownership; V02 contributes animal, venom and linkage evidence. Use one
 joint N1 contract and one results receipt for the comparison, referenced by both
 tracks. Neither a second study nor a transfer of analysis ownership is implied.
-The current increment records a plan and public bibliographic metadata only.
-It does not acquire patient records, fit a model, start animal sampling or new
-experiments, or authorise clinical deployment or toxin optimisation.
+The implemented source increment includes bibliographic and animal BioSample
+metadata, an offline replay and a cited provenance review. The
+[follow-up reconciliation](../../../research/qualification/v02-provenance-reconciliation-2026-11-29.md)
+corrects specimen relationships and qualifies the identification and denominator
+limits of two existing clinical reports. Patient records, model fitting, animal
+sampling, new experiments and clinical deployment remain outside this increment.
 
 ## Biological model
 
