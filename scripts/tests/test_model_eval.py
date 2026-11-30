@@ -10,6 +10,7 @@ from model_eval import (
     coverage_audit,
     evaluate,
     masked_inputs,
+    pinned_gene_coverage,
     pinned_reference_coverage,
     reconstruct_vocabulary,
     verify_artifact,
@@ -39,6 +40,69 @@ class ModelEvaluationTests(unittest.TestCase):
         ):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 reconstruct_vocabulary(bad, hashlib.sha256(bad).hexdigest(), output_pin)
+
+    def test_gene_coverage_preserves_exact_pairs_and_gene_denominator(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            vocab = Path(tmp) / "vocab.txt"
+            pairs = Path(tmp) / "pairs.tsv"
+            vocab.write_bytes(b"cg1\ncg2\ncg3\ncg4_replicate\nch.1\n")
+            header = "cpg\tentrezid\tsymbol\talias\tgroup\n"
+            rows = (
+                "cg1\t1\tA\tA\tBody\n"
+                "cg1\t2\tB\tB\tBody\n"
+                "cg2\t1\tA\tA\tTSS1500\n"
+                "cg3\t1\tA\tA\tBody\n"
+                "cg4\t3\tC\tC\tBody\n"
+                "ch.1\t2\tB\tB\tBody\n"
+            )
+            vp = hashlib.sha256(vocab.read_bytes()).hexdigest()
+
+            def read(table):
+                pairs.write_text(table, encoding="utf-8")
+                return pinned_gene_coverage(
+                    vocab, pairs, vp, hashlib.sha256(pairs.read_bytes()).hexdigest()
+                )
+
+            self.assertEqual(
+                read(header + rows),
+                {
+                    "reference_mapped_probes": 5,
+                    "vocabulary_mapped_probes": 4,
+                    "reference_gene_pairs": 6,
+                    "vocabulary_gene_pairs": 5,
+                    "reference_genes": 3,
+                    "vocabulary_genes": 2,
+                    "reference_genes_ge3": 1,
+                    "vocabulary_genes_ge3": 1,
+                    "genes_with_all_reference_pairs_retained": 2,
+                },
+            )
+            pp = hashlib.sha256(pairs.read_bytes()).hexdigest()
+            for v, g in (("0" * 64, pp), (vp, "0" * 64)):
+                with self.assertRaises(ValueError):
+                    pinned_gene_coverage(vocab, pairs, v, g)
+            for bad in (
+                "bad\n" + rows,
+                header,
+                header + rows + rows.splitlines()[0] + "\n",
+                header + "cg1\t0\tA\tA\tBody\n",
+                header + "cg1\tA\tA\tA\tBody\n",
+                header + " cg1\t1\tA\tA\tBody\n",
+                header + "\t1\tA\tA\tBody\n",
+                header + "cg1\t1\n",
+            ):
+                with self.subTest(bad=bad), self.assertRaises(ValueError):
+                    read(bad)
+            for bad in (b"", b"cg1\ncg1\n", b" cg1\n", b"\n"):
+                vocab.write_bytes(bad)
+                pairs.write_text(header + rows, encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    pinned_gene_coverage(
+                        vocab,
+                        pairs,
+                        hashlib.sha256(bad).hexdigest(),
+                        hashlib.sha256(pairs.read_bytes()).hexdigest(),
+                    )
 
     def test_coverage_exact_identity_and_region_denominator(self):
         reference = {
