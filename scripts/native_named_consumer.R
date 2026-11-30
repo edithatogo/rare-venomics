@@ -104,8 +104,20 @@ atlas_feature_families <- function(study) {
     stopifnot(identical(study$scope,"synthetic_only"))
     M <- study$M
     X <- study$design
-    stopifnot(identical(rownames(M),study$features$probe),
-        identical(colnames(M),rownames(X)))
+    # Recheck identities and declared roles at the consuming boundary: a
+    # previously read list can be reordered or changed after file validation.
+    stopifnot(is.matrix(M),is.numeric(M),is.matrix(X),is.numeric(X),
+        identical(rownames(M),study$features$probe),
+        identical(colnames(M),study$samples$sample),
+        identical(colnames(M),rownames(X)),
+        all(c("intercept","case") %in% colnames(X)),
+        is.integer(study$samples$case),length(study$samples$case)==ncol(M),
+        all(study$samples$case %in% c(0L,1L)),
+        all(is.finite(X)),all(X[,"intercept"]==1),
+        all(X[,"case"]==study$samples$case),
+        all(is.finite(M)|is.na(M)),!any(is.nan(M)))
+    atlas_ids(rownames(M))
+    atlas_ids(colnames(M))
     valid <- is.finite(M)
     case <- study$samples$case==1L
     n0 <- rowSums(valid[,!case,drop=FALSE])
