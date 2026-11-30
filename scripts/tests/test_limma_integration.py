@@ -117,6 +117,29 @@ def exchange(root):
 
 
 class NumericTransport(unittest.TestCase):
+    def test_reference_matrix_rejects_blank_axis_ids(self):
+        for content in [
+            "row,s1\n,1\n",
+            'row,s1\n"  ",1\n',
+            "row,\nf,1\n",
+            'row," \t "\nf,1\n',
+        ]:
+            with self.subTest(content=content), tempfile.TemporaryDirectory() as folder:
+                path = Path(folder) / "matrix.csv"
+                path.write_text(content, encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "invalid reference (identities|columns)"):
+                    qualify_limma.matrix(path)
+
+    def test_reference_matrix_preserves_nonblank_opaque_ids(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "matrix.csv"
+            path.write_text('row," s,1 ",s2\n" f,1 ",2,NA\n', encoding="utf-8")
+            ids, columns, values = qualify_limma.matrix(path)
+            self.assertEqual(ids, [" f,1 "])
+            self.assertEqual(columns, [" s,1 ", "s2"])
+            self.assertEqual(values[0][" s,1 "], 2.0)
+            self.assertNotEqual(values[0]["s2"], values[0]["s2"])
+
     def test_nonfinite_values_are_compared_instead_of_skipped(self):
         self.assertTrue(qualify_limma.matches(float("nan"), float("nan"), "estimate"))
         self.assertTrue(qualify_limma.matches(float("inf"), float("inf"), "estimate"))
