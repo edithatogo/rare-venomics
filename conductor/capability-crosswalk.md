@@ -39,5 +39,9 @@ At the start of each ready batch, name its actual scientific consumer and any co
 linkage assessment. Reuse V01 source records and T08 catalogue conventions.
 V01 continues to own patient events and clinical QC; V02 owns the animal and
 venom evidence. Add an acquisition adapter, mapping or analytical method only
-when the selected input exposes a concrete gap. The present plan adds no code,
-runtime dependency, workflow or second catalogue.
+when the selected input exposes a concrete gap. The accepted
+[offline metadata replay](../scripts/venomics_metadata.py) checks the four acquired
+provider responses through the existing Python runtime and test discovery.
+The [provenance follow-up](../research/qualification/v02-provenance-reconciliation-2026-11-29.md)
+reuses that boundary and corrects the curated interpretation. No new runtime
+dependency, workflow or second catalogue is required.

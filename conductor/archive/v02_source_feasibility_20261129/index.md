@@ -20,7 +20,7 @@ adequate independently identified comparator groups with compatible linked
 outcomes. V01 retains the single clinical N1 contract and results receipt.
 
 The [assessment](../../tracks/v02-comparative-venomics/feasibility.md),
-[source register](../../../research/registries/v02-source-feasibility.json),
+[original source register](https://github.com/edithatogo/rare-venomics/blob/e9c5d86ca9fa2862ea6818e02198dc86f776f5e0/research/registries/v02-source-feasibility.json),
 [execution receipt](../../../research/qualification/v02-source-feasibility-2026-11-29.json)
 and [offline replay](../../../scripts/venomics_metadata.py) retain the source
 corrections, exact request identities, access failures, commands and limitations.
@@ -37,7 +37,14 @@ contains selected metadata; later responses require their own receipt.
 | Artifact | Bytes | SHA-256 |
 |---|---:|---|
 | [Metadata projection](../../../research/catalogue/v02/2026-11-29/metadata.json) | 6,459 | `6b4b99816322f90523ddcf53356cdeff001b1e76828d02882965e1f5c2db1233` |
-| Source register | 22,202 | `636f9d9016305b9579edf3ec9bf8887755481d966cae8df558298f4d607edd81` |
+| [Source register at PR #53](https://github.com/edithatogo/rare-venomics/blob/e9c5d86ca9fa2862ea6818e02198dc86f776f5e0/research/registries/v02-source-feasibility.json) | 22,202 | `636f9d9016305b9579edf3ec9bf8887755481d966cae8df558298f4d607edd81` |
+
+The source-register identity above describes the accepted PR #53 snapshot.
+The [later provenance correction](../../../research/qualification/v02-provenance-reconciliation-2026-11-29.md)
+applies to the [current register](../../../research/registries/v02-source-feasibility.json).
+It does not alter the original response hashes, metadata projection or recorded
+implementation checks. The historical structural profile did not verify every
+biological interpretation.
 
 The actual CLI and an independent replay reproduced the projection byte-for-byte.
 Eight targeted test methods, Ruff lint/format and strict Pyright passed on

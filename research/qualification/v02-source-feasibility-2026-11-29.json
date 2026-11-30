@@ -107,7 +107,10 @@
   "source_matrix": {
     "path": "research/registries/v02-source-feasibility.json",
     "bytes": 22202,
-    "sha256": "636f9d9016305b9579edf3ec9bf8887755481d966cae8df558298f4d607edd81"
+    "sha256": "636f9d9016305b9579edf3ec9bf8887755481d966cae8df558298f4d607edd81",
+    "accepted_revision": "e9c5d86ca9fa2862ea6818e02198dc86f776f5e0",
+    "immutable_url": "https://github.com/edithatogo/rare-venomics/blob/e9c5d86ca9fa2862ea6818e02198dc86f776f5e0/research/registries/v02-source-feasibility.json",
+    "subsequent_amendment": "research/qualification/v02-provenance-reconciliation-2026-11-29.md"
   },
   "metadata_replay": {
     "status": "passed",
@@ -170,7 +173,8 @@
     "existing_v01_references_resolve": true,
     "original_milestones_preserved": 41,
     "algorithm": "Check unique source IDs; local V01 reference paths/PMIDs; overlap endpoints; explicit gaps/evidence; false admission and null clinical comparator counts. Match replay input hashes and byte counts to HTTP receipts. These are structural checks, not verification of factual truth or permission. Linkage is recorded per named connection, separately from each source's measurement modalities; relationship counts are not study or biological-unit counts.",
-    "linkage_records": 20
+    "linkage_records": 20,
+    "scope": "Historical profile of the original source_matrix bytes at the accepted revision, including the later-corrected Alatina relationship label. The subsequent amendment records the corrected interpretation separately."
   },
   "targeted_checks": {
     "python": "3.15.2",

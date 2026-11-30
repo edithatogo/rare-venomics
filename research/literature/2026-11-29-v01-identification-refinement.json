@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-11-29",
+  "scope": "Public publication-level identification and denominator refinement for V01 question 4; underlying patient datasets were not acquired.",
+  "source_owner": "V01",
+  "consumer": "V02 animal-to-human source assessment, within the existing V01-owned comparison.",
+  "refines": {
+    "path": "research/literature/2026-11-26-v01-reconciliation.json",
+    "revision": "e088820af532323e63fcc16d3dae43d98256ee39",
+    "basis": "The earlier abstract-only curation is retained unchanged; this is a later full-source review."
+  },
+  "curated_studies": [
+    {
+      "pmid": "32604451",
+      "doi": "10.5603/IMH.2020.0017",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/32604451/",
+      "full_text_url": "https://pdfs.semanticscholar.org/01c2/341292ee6dc6c16a3bd5aea642987a213b20.pdf",
+      "evidence_location": "Printed p.92: Methods and Results; p.93: Table 2; p.95: Discussion and limitations.",
+      "period": "2007–2019",
+      "design": "Selected surveillance incident investigations involving collapse, hospital attendance or death.",
+      "reported_unit_and_count": "19 reported cases; independent person/event membership not verified.",
+      "reported_primary_count": 19,
+      "identification": {
+        "resolution": "genus",
+        "reported_taxon": "Morbakka spp.",
+        "reported_identified_cases": 6,
+        "method": "Jellyfish descriptions and optional tentacle/nematocyst sampling accompanied clinical investigation.",
+        "case_specific_method_coverage": null,
+        "independence_from_clinical_outcome": "not_established",
+        "animal_life_stage": null,
+        "named_species_or_molecular_specimen_join": "not_established"
+      },
+      "reported_aggregate_denominators": [
+        {
+          "endpoint": "pain",
+          "unit": "reported cases",
+          "recorded": 19
+        },
+        {
+          "endpoint": "blood_pressure",
+          "unit": "cases with a record",
+          "recorded": 14,
+          "missing": 5
+        },
+        {
+          "endpoint": "palpitations",
+          "unit": "cases with a record",
+          "recorded": 15,
+          "missing": 4
+        }
+      ],
+      "interpretation": "The Thai Morbakka species were unidentified. A genus-level report does not establish exposure to M. virulenta.",
+      "rights_and_retrieval": {
+        "route": "Original published article inspected through indexed PDF mirror; source-byte checksum not acquired.",
+        "article_notice": "Copyright 2020 PSMTTM; no underlying patient-data reuse permission inferred.",
+        "retained_material": "Citation metadata, paraphrased source limitations and published aggregate denominators."
+      },
+      "independent_participant_count": null,
+      "scientific_admission": false,
+      "raw_data_retrieved": false
+    },
+    {
+      "pmid": "37251904",
+      "doi": "10.1016/j.heliyon.2023.e16374",
+      "pmcid": "PMC10208881",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/37251904/",
+      "full_text_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10208881/",
+      "evidence_location": "Methods 2.1–2.3; Results 3.1 and 3.3; Tables 1–3.",
+      "period": "1999–2021",
+      "design": "Retrospective national surveillance comparison.",
+      "reported_unit_and_count": "124 reported cases; independent person/event membership not verified.",
+      "reported_primary_count": 124,
+      "identification": {
+        "resolution": "broad_tentacle_group",
+        "reported_case_counts": {
+          "single_tentacle": 29,
+          "multiple_tentacle": 92,
+          "indeterminate": 3
+        },
+        "method": "Surveillance investigation included lesion photographs; independent animal confirmation per case is not documented in the inspected Methods.",
+        "named_species_identification_coverage": null,
+        "independence_from_clinical_outcome": "not_established",
+        "animal_life_stage": null,
+        "named_species_or_molecular_specimen_join": "not_established"
+      },
+      "reported_aggregate_denominators": [
+        {
+          "endpoint": "pain_characteristics",
+          "unit": "reported pain types; a case could contribute several",
+          "single_tentacle": 76,
+          "multiple_tentacle": 140,
+          "indeterminate": 3
+        }
+      ],
+      "interpretation": "Table 3 pain comparisons use pain-expression totals. Other endpoints have their own case denominators and missingness. Broad jellyfish groups do not establish named-species or life-stage comparators.",
+      "rights_and_retrieval": {
+        "route": "pubmed.get_full_text_articles, PMC10208881, max_chars_per_article=40000",
+        "returned_body_characters": 27844,
+        "truncated": false,
+        "article_license": "CC BY-NC-ND 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "source_byte_sha256": null,
+        "retained_material": "Citation metadata, paraphrased source limitations and published aggregate denominators; article text is not republished.",
+        "patient_data_reuse": "not_established"
+      },
+      "independent_participant_count": null,
+      "scientific_admission": false,
+      "raw_data_retrieved": false
+    }
+  ],
+  "overlap_relationships": [
+    {
+      "from": "32604451",
+      "to": "37251904",
+      "status": "possible",
+      "basis": "Related Thai surveillance/network sources and nested recruitment periods; the later report cites the earlier report. Individual membership and overlap remain unverified."
+    }
+  ],
+  "clinical_inference_admitted": false,
+  "patient_rows_acquired": false,
+  "scientific_analysis_executed": false,
+  "n1": "not_frozen"
+}
