@@ -139,6 +139,62 @@ def pinned_reference_coverage(
     return coverage_audit(vocabulary, reference)
 
 
+def pinned_gene_coverage(
+    vocabulary_path: Path,
+    gene_pairs_path: Path,
+    vocabulary_sha256: str,
+    gene_pairs_sha256: str,
+) -> dict[str, int]:
+    """Count literal CpG–Entrez pairs from the accepted native hg19 gene mapping.
+
+    Descriptive pre-QC coverage, not pathway eligibility or a new coordinate join.
+    The separate T07 receipt owns the mapping's source and reference universe.
+    """
+    vocabulary_bytes = vocabulary_path.read_bytes()
+    gene_bytes = gene_pairs_path.read_bytes()
+    if (
+        hashlib.sha256(vocabulary_bytes).hexdigest() != vocabulary_sha256
+        or hashlib.sha256(gene_bytes).hexdigest() != gene_pairs_sha256
+    ):
+        raise ValueError("gene reference checksum mismatch")
+    vocabulary = vocabulary_bytes.decode("utf-8").splitlines()
+    ids = set(vocabulary)
+    if not ids or len(ids) != len(vocabulary) or any(not p or p != p.strip() for p in ids):
+        raise ValueError("invalid vocabulary axis")
+    rows = csv.reader(io.StringIO(gene_bytes.decode("utf-8")), delimiter="\t")
+    if next(rows, None) != ["cpg", "entrezid", "symbol", "alias", "group"]:
+        raise ValueError("unexpected native gene-pair schema")
+    pairs: set[tuple[str, str]] = set()
+    for row in rows:
+        if (
+            len(row) != 5
+            or not row[0]
+            or row[0] != row[0].strip()
+            or re.fullmatch(r"[1-9][0-9]*", row[1]) is None
+            or (row[0], row[1]) in pairs
+        ):
+            raise ValueError("invalid or duplicate native gene pair")
+        pairs.add((row[0], row[1]))
+    if not pairs:
+        raise ValueError("empty native gene mapping")
+    retained = {(p, g) for p, g in pairs if p in ids}
+    reference_genes = Counter(g for _, g in pairs)
+    vocabulary_genes = Counter(g for _, g in retained)
+    return {
+        "reference_mapped_probes": len({p for p, _ in pairs}),
+        "vocabulary_mapped_probes": len({p for p, _ in retained}),
+        "reference_gene_pairs": len(pairs),
+        "vocabulary_gene_pairs": len(retained),
+        "reference_genes": len(reference_genes),
+        "vocabulary_genes": len(vocabulary_genes),
+        "reference_genes_ge3": sum(n >= 3 for n in reference_genes.values()),
+        "vocabulary_genes_ge3": sum(n >= 3 for n in vocabulary_genes.values()),
+        "genes_with_all_reference_pairs_retained": sum(
+            vocabulary_genes[g] == n for g, n in reference_genes.items()
+        ),
+    }
+
+
 def _beta(value: float) -> bool:
     return not isinstance(value, bool) and math.isfinite(value) and 0 <= value <= 1
 

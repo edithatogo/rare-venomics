@@ -43,7 +43,7 @@ jobs:
             --header 'Accept: application/vnd.github+json' \
             --output "$RUNNER_TEMP/model-reference/native.zip" \
             'https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/15303996739/zip'
-      - name: Compute aggregate literal-ID and fixed-region coverage only
+      - name: Compute aggregate literal-ID, fixed-region and gene-pair coverage only
         env:
           PYTHONPATH: scripts
         run: |
@@ -56,7 +56,9 @@ jobs:
           import zipfile
           from pathlib import Path
 
-          from model_eval import pinned_reference_coverage, reconstruct_vocabulary, verify_artifact
+          from model_eval import (
+              pinned_gene_coverage, pinned_reference_coverage, reconstruct_vocabulary, verify_artifact,
+          )
 
           work, output = map(Path, sys.argv[1:])
           model = json.loads(Path("research/qualification/methylgpt-artifact-readiness-2026-11-29.json").read_text())
@@ -73,14 +75,23 @@ jobs:
           verify_artifact(archive, native["actual_bytes"], native["actual_sha256"])
           member = "annotation-native-coordinates.tsv"
           coordinates = work / member
+          gene_member = "annotation-native-gene-pairs.tsv"
+          gene_pairs = work / gene_member
           with zipfile.ZipFile(archive) as z:
               if z.namelist().count(member) != 1 or z.getinfo(member).file_size != 41674584:
                   raise ValueError("unexpected native reference member")
               coordinates.write_bytes(z.read(member))
+              if z.namelist().count(gene_member) != 1 or z.getinfo(gene_member).file_size != 12397886:
+                  raise ValueError("unexpected native gene reference member")
+              gene_pairs.write_bytes(z.read(gene_member))
           coordinate_hash = native["source_and_reference_sha256"][member]
           counts = pinned_reference_coverage(vocab, coordinates, vp["reconstructed_sha256"], coordinate_hash)
           if counts["reference_probes"] != 408966 or counts["vocabulary_probes"] != vp["ordered_identifiers"]:
               raise ValueError("unexpected coverage denominator")
+          gene_hash = native["source_and_reference_sha256"][gene_member]
+          gene_counts = pinned_gene_coverage(vocab, gene_pairs, vp["reconstructed_sha256"], gene_hash)
+          if (gene_counts["reference_mapped_probes"], gene_counts["reference_gene_pairs"], gene_counts["reference_genes"]) != (312815, 344498, 18962):
+              raise ValueError("unexpected native gene reference denominator")
           receipt = {
               "scope": "public reference metadata only; no scientific or device acceptance",
               "source_revision": os.environ["GITHUB_SHA"],
@@ -92,6 +103,8 @@ jobs:
               "native_source_revision": native["source_revision"],
               "coordinates_sha256": coordinate_hash,
               "counts": counts,
+              "gene_pairs_sha256": gene_hash,
+              "gene_counts": gene_counts,
               "scientific_admission": False,
               "official_owner_device_accepted": False,
           }
