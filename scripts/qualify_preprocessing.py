@@ -191,6 +191,92 @@ def annotation_rows(assets: Path, exported: Path) -> tuple[list[str], dict[str, 
     }
 
 
+def _reference_anchors(
+    root: Path, platform: str, pins: dict[str, object]
+) -> dict[str, tuple[str, int, str] | None]:
+    ordering = root / platform / f"{platform}.ordering.tsv.gz"
+    coordinates = root / platform / f"{platform}.hg38.coord.tsv.gz"
+    inputs = {
+        ordering: object_field(pins, "ordering"),
+        coordinates: object_field(pins, "coordinates"),
+    }
+    for path, pin in inputs.items():
+        checked_file(path, pin)
+    seen: set[str] = set()
+    anchors: dict[str, tuple[str, int, str] | None] = {}
+    autosomes = {f"chr{i}" for i in range(1, 23)}
+    with (
+        gzip.open(ordering, "rt", encoding="utf-8", newline="") as index,
+        gzip.open(coordinates, "rt", encoding="utf-8", newline="") as coord,
+    ):
+        order_rows = csv.reader(index, delimiter="\t")
+        coord_rows = csv.reader(coord, delimiter="\t")
+        require(
+            next(order_rows, None) == ["Probe_ID", "M", "U", "col"]
+            and next(coord_rows, None) == ["CpG_chrm", "CpG_beg", "strand", "mapQ"],
+            "reference companion schema differs",
+        )
+        # Positional binding is confined to these two pinned companion files.
+        for pair in zip_longest(order_rows, coord_rows):
+            require(all(row is not None for row in pair), "reference row counts differ")
+            order, location = cast(tuple[list[str], list[str]], pair)
+            require(len(order) == len(location) == 4, "malformed reference row")
+            probe = order[0]
+            require(bool(probe.strip()) and probe not in seen, "invalid reference probe identity")
+            seen.add(probe)
+            if re.fullmatch(r"cg[0-9]{8}", probe):
+                chrom, start, strand, _ = location
+                anchors[probe] = None
+                if (
+                    chrom in autosomes
+                    and re.fullmatch(r"[0-9]{1,10}", start)
+                    and int(start) < 2**31 - 2
+                    and strand in ("+", "-")
+                ):
+                    anchors[probe] = (chrom, int(start), strand)
+    for path, pin in inputs.items():
+        checked_file(path, pin)
+    require(
+        type(pins.get("rows")) is int and len(seen) == pins["rows"], "reference count differs"
+    )
+    require(bool(anchors), "empty canonical CpG reference")
+    return anchors
+
+
+def cross_platform_reference(root: Path, pins: dict[str, object]) -> dict[str, object]:
+    """Compare historical hg38 reference anchors only; never admit a probe or cohort."""
+    hm = _reference_anchors(root, "HM450", object_field(pins, "HM450"))
+    epic = _reference_anchors(root, "EPIC", object_field(pins, "EPIC"))
+    hm_counts = Counter(anchor[:2] for anchor in hm.values() if anchor is not None)
+    epic_counts = Counter(anchor[:2] for anchor in epic.values() if anchor is not None)
+    dispositions: Counter[str] = Counter()
+    common = hm.keys() & epic.keys()
+    for probe in common:
+        left, right = hm[probe], epic[probe]
+        if left is None or right is None:
+            status = "unavailable"
+        elif left[:2] != right[:2]:
+            status = "coordinate_conflict"
+        elif left[2] != right[2]:
+            status = "strand_conflict"
+        elif hm_counts[left[:2]] > 1 or epic_counts[right[:2]] > 1:
+            status = "duplicate_anchor"
+        else:
+            status = "same_unique_anchor"
+        dispositions[status] += 1
+    return {
+        "scope": "historical_reference_metadata_only",
+        "HM450_cpg": len(hm),
+        "EPIC_cpg": len(epic),
+        "common_cpg": len(common),
+        "HM450_only": len(hm) - len(common),
+        "EPIC_only": len(epic) - len(common),
+        "dispositions": dict(sorted(dispositions.items())),
+        "masks_applied": False,
+        "scientific_admitted": False,
+    }
+
+
 def beta_value(text: str) -> float | None:
     if text == "NA":
         return None
