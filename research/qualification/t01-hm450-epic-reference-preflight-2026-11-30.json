@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "base_commit": "99ea84a230122473386ba775bbdc6cb8bf1f4401",
+  "scope": "Historical HM450/EPIC v1 hg38 reference-only crosswalk preflight; candidate, not actual archive receipt",
+  "consumer": "T01.09b and T07.02/.03; prepares T02/T03 common-feature safeguards",
+  "source": {
+    "repository": "https://github.com/zhou-lab/InfiniumAnnotation",
+    "revision": "678acbeddfb746c1ddfa24c5c1ca9f5197a61ee2",
+    "tree": "9824016454a318835fca39ca612bace645e2f655",
+    "readme_blob": "b859a7ff3266fc490ad71a3a0d14db3639c9ba1b",
+    "readme_release_label": "v8.5; tag collection API unavailable, exact commit verified",
+    "coordinate_convention": "Provider documents positional companions and zero-based CpG_beg; compare exact ID, chromosome, start and strand, not row positions between platforms.",
+    "license": "GitHub repository metadata reports null licence; root LICENSE lookup returned 404. No redistribution clearance inferred. Retain only source identifiers/checksums and synthetic tests; review terms before obtaining or redistributing reference artifacts."
+  },
+  "platform_basis": [
+    {
+      "accession": "GSE218186",
+      "platform": "GPL21145",
+      "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE218186",
+      "note": "Series lists Infinium MethylationEPIC; EPIC v1 reference selected, exact cohort assay/manifest revision remains unqualified."
+    }
+  ],
+  "platforms": {
+    "HM450": {
+      "rows": 486427,
+      "manifest": "v1.2",
+      "checksum_manifest_url": "https://github.com/zhou-lab/InfiniumAnnotation/blob/678acbeddfb746c1ddfa24c5c1ca9f5197a61ee2/HM450/SHA256SUMS",
+      "checksum_manifest_blob": "a91a29aaf4502f0ceb945555e750a6a5f9069074",
+      "ordering": {
+        "url": "https://raw.githubusercontent.com/zhou-lab/InfiniumAnnotation/678acbeddfb746c1ddfa24c5c1ca9f5197a61ee2/HM450/HM450.ordering.tsv.gz",
+        "bytes": 4583258,
+        "sha256": "e659fe9983df66a20eacff97b98dd08e225963cead5d512d11d6c38a7e9136f6",
+        "git_blob": "109fe6fe82cb35d43974d1ad4cbd93a93fe57d06"
+      },
+      "coordinates": {
+        "url": "https://raw.githubusercontent.com/zhou-lab/InfiniumAnnotation/678acbeddfb746c1ddfa24c5c1ca9f5197a61ee2/HM450/HM450.hg38.coord.tsv.gz",
+        "bytes": 3064215,
+        "sha256": "bedd968a41a2f287e18d94c86f34d46fd640086bd3c43639bd0a878ea64f3a40",
+        "git_blob": "00c0f14c1f9c9cbc1be2dad46fd8f18ded002a86"
+      }
+    },
+    "EPIC": {
+      "rows": 866553,
+      "manifest": "B5",
+      "checksum_manifest_url": "https://github.com/zhou-lab/InfiniumAnnotation/blob/678acbeddfb746c1ddfa24c5c1ca9f5197a61ee2/EPIC/SHA256SUMS",
+      "checksum_manifest_blob": "6ab48b9ea17567d61a1d51ed98a4c5e729223637",
+      "ordering": {
+        "url": "https://raw.githubusercontent.com/zhou-lab/InfiniumAnnotation/678acbeddfb746c1ddfa24c5c1ca9f5197a61ee2/EPIC/EPIC.ordering.tsv.gz",
+        "bytes": 7756734,
+        "sha256": "e54769206e73cd5e7b320b0e0a1cbef946217ebb1e41ac9046ddf57ef140de7f",
+        "git_blob": "134a7c6c67720c8a03219e5df825286b12a149a9"
+      },
+      "coordinates": {
+        "url": "https://raw.githubusercontent.com/zhou-lab/InfiniumAnnotation/678acbeddfb746c1ddfa24c5c1ca9f5197a61ee2/EPIC/EPIC.hg38.coord.tsv.gz",
+        "bytes": 5505138,
+        "sha256": "08904e7dd06f0df739951eec6b672723021f2a25d704ead436145eff650703e7",
+        "git_blob": "7cd6c0fb9b3251dacb13fb59842a4a42e809deda"
+      }
+    }
+  },
+  "source_verification": "Read complete Git tree and both checksum manifests at exact source revision; publisher-declared bytes, digest and row counts, not newly downloaded bytes. HM450 pins agree with existing sesame-hm450-raw-q-v1 contract. No EPIC archive or assay download; actual byte receipt and full census pending.",
+  "execution": {
+    "source": "scripts/qualify_preprocessing.py:cross_platform_reference",
+    "tests": "scripts/tests/test_preprocessing.py:CrossPlatformReference",
+    "local_python": "3.13.5",
+    "red": "Missing function: two focused tests and all nine invalid-input subtests failed before implementation",
+    "green": "Two focused tests pass; five distinct common-ID dispositions with order permutation and nine malformed/pin mismatch cases rejected. Extracted local module plus existing copied helper excerpts, 71 statements / 20 branch opportunities 100%; not full module coverage or pinned full-suite run.",
+    "source_excerpt_sha256": "336b0fb65230fb9709d13e360309f6e2fda2aaf4f9d222ec570f8fa65343b68c",
+    "test_class_sha256": "a6e3e71699bc7383852dbbaa878c3dacd1c50fe5d4169a4d5405e5a02a92205c",
+    "limitations": "Local direct GitHub clone failed DNS. Actual repository hosted pinned strict, native-hook, coverage, independent review and receiving-main checks required. No full-size memory or real EPIC crosswalk claim."
+  },
+  "next": "After applicable reference-use determination, provide the four exact gz files in an ignored local directory with the platform subdirectories named here; run existing preflight callable with this platforms object. Compare actual source-reference results to the accepted native coordinate/mask universe before selecting any fixed common probe family.",
+  "masks_applied": false,
+  "actual_epic_bytes_verified": false,
+  "actual_cross_platform_census_executed": false,
+  "scientific_admitted": false,
+  "official_owner_device_accepted": false
+}
