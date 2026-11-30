@@ -57,6 +57,10 @@ units and the event-linked identification needed for the chosen comparison.
 An assembly parser becomes useful only when an actual official response and a
 selected assembly consumer justify it; a catalogue-page join is not a byte receipt.
 
+### Taxonomic-context correction — 30 November
+
+The [dated taxonomic receipt](../../../research/qualification/v02-taxonomic-reconciliation-2026-11-30.md) resolves the historical names *Alatina moseri* and *A. mordens* to accepted *A. alata* using published morphological/genetic systematics and WoRMS name records. Preserve original labels and locality; do not use synonym names as separate species groups. A taxonomic mapping does not establish clinical culprit identity, genomic specimen independence or equivalent venom across populations. The V01-owned clinical comparison stays held; no new catalogue service, sequence downloads or scientific method is required for this source correction.
+
 ## Reuse decisions and review
 
 Ponytail full: use the existing catalogue, source receipts, identity conventions,

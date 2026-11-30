@@ -361,7 +361,8 @@
         "Independent replication",
         "Measured venom linkage",
         "Human exposure linkage",
-        "Artifact and method qualification"
+        "Artifact and method qualification",
+        "Historical Alatina taxon aliases need a source-version-aware mapping; the accepted species name is not culprit identification or independent replication."
       ],
       "evidence": [
         {
@@ -378,6 +379,26 @@
           "url": "https://link.springer.com/article/10.1186/s12864-016-3305-y",
           "location": "Erratum: rhodopsin-family GPCR/opsin annotation and replacement Fig. 11; this is not a specimen-provenance correction",
           "reviewed_on": "2026-11-29"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5599302/",
+          "location": "Materials and Methods: Sampling and morphology; Discussion/Systematics; Concluding Remarks. Nominal Alatina moseri and A. mordens treated as junior synonyms of A. alata, not distinct comparator taxa.",
+          "reviewed_on": "2026-11-30"
+        },
+        {
+          "url": "https://www.marinespecies.org/aphia.php?id=289378&p=taxdetails",
+          "location": "WoRMS accepted Alatina alata, AphiaID 289378; synonymised names",
+          "reviewed_on": "2026-11-30"
+        },
+        {
+          "url": "https://www.marinespecies.org/aphia.php?id=289382&p=taxdetails",
+          "location": "WoRMS Alatina moseri, AphiaID 289382; unaccepted junior synonym of A. alata",
+          "reviewed_on": "2026-11-30"
+        },
+        {
+          "url": "https://www.marinespecies.org/aphia.php?id=289381&p=taxdetails",
+          "location": "WoRMS Alatina mordens, AphiaID 289381; unaccepted synonym via A. moseri to A. alata",
+          "reviewed_on": "2026-11-30"
         }
       ],
       "independent_clinical_comparator_count": null,
@@ -553,6 +574,10 @@
     {
       "source": "alatina-transcriptome",
       "finding": "Corrected the earlier maternal attribution: adult tissues came from one female, planulae from different females, and USNM 1248604 is an additional morphological voucher. Source literals and the original metadata receipt are preserved."
+    },
+    {
+      "source": "alatina-transcriptome",
+      "finding": "Lawley et al. 2016 and the retrieved WoRMS name pages support resolving A. mordens (289381) and A. moseri (289382) to accepted A. alata (289378). Preserve literal names, voucher/locality and uncertainty; do not count historical aliases as different species, infer uniform venom or link unobserved culprit animals."
     }
   ],
   "downstream_requirements": [
@@ -571,6 +596,12 @@
       "receipt": "research/qualification/v02-provenance-reconciliation-2026-11-29.md",
       "prior_accepted_revision": "e9c5d86ca9fa2862ea6818e02198dc86f776f5e0",
       "scope": "Corrected curated animal provenance and clarified the limit on genus-to-species clinical linkage. No new provider-response or molecular-file receipt."
+    },
+    {
+      "checked_on": "2026-11-30",
+      "receipt": "research/qualification/v02-taxonomic-reconciliation-2026-11-30.md",
+      "prior_accepted_revision": "f88514f990039f566a1586271d3b48e43f9249ed",
+      "scope": "Taxonomic-context amendment to existing Alatina source only, using published population-genetic/taxonomic evidence and indexed authoritative WoRMS pages; no molecular-file or provider-response bytes, clinical admission or decision change."
     }
   ]
 }
