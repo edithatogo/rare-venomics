@@ -368,6 +368,23 @@ admission, institution, actual-device and N1 gates. Next use the existing offici
 runner to verify actual artifacts and a security-reviewed isolated runtime; no
 adapter, new dependency or inference in this source-only increment.
 
+## 2 December follow-up: CellGemma and the T06 data gap
+
+The [CellGemma/T06 plan](cellgemma-t06-plan-2026-12-02.md) adds a conditional human
+expression-model candidate and a bounded source-decision sequence. Prioritise
+the published PXD041548 host-injury lead and separate existing RNA references;
+none is a verified joint host-genotype/exposure/response dataset. Keep the original
+T06 association and stronger mechanistic requirements explicit. Conventional
+baselines precede a frozen CellGemma comparison and, only if justified, one
+task-matched alternative. Newer models and generated atlases do not substitute
+for missing observations or override the existing methylation/variant consumers.
+
+The official CellGemma guide documents a 4-bit T4 demo with accuracy unbenchmarked.
+Retain a BF16 reference before optional quantised qualification on an appropriate
+trusted device. Standard hosted CI stays limited to small software/metadata
+checks. This follow-up adds no model download, inference, dependency, workflow,
+N1 freeze or scientific admission; its exact review/check receipt belongs to its PR.
+
 ## Acceptance and next decision
 
 This increment is complete as a documented selection/evaluation decision only
