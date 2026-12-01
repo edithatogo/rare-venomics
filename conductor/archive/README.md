@@ -23,3 +23,5 @@
 - [T07 — Full HM450 reference and synthetic named/common-region consumer](t07_native_reference_consumer_20261129/index.md): PR #55 full reference/historical-field receiving and bounded synthetic file/region operation accepted; closes T07.03h only. The T07 scientific parent, wider T01.09b, cohort/N1 and institution/device gates remain open.
 
 - [T05 — MethylGPT artifact and source readiness](t05_methylgpt_artifact_readiness_20261129/index.md): #61 exact receiving and synthetic PPCA diagnostics; actual pretrained core, independent reference, device and parent science remain held.
+
+- [CellGemma / T06 planning increment](cellgemma_plan_20261202/index.md): PR #78 received on the exact tested tree with passing receiving-main verification; task-matched evaluation, source-gap branches and optional quantisation are documented. Parent scientific tasks and actual model execution remain held.
