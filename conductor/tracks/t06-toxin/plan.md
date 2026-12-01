@@ -53,6 +53,26 @@ feasibility hold where inputs or identifiability are missing; do not create an
 animal-genomics programme or delay V01 source reconciliation. No model was run
 and no new model dependency or T06 scientific milestone was completed.
 
+### 2 December CellGemma and source-gap plan
+
+Use the [dated CellGemma/T06 plan](../../../research/cellgemma-t06-plan-2026-12-02.md)
+for the next bounded .01/.02 source decision. PXD041548 is a candidate for a
+narrower observed human host-injury question; existing VenomSeq and skin RNA
+studies are separate expression leads. Verify their actual records, independent
+units, file crosswalks and source-specific use before selecting a scientific
+consumer. No source examined here establishes the missing joint genotype,
+exposure and response reference; the original mechanistic question additionally
+needs active exposure, functional consequences, kinetics and independent evidence.
+
+CellGemma is conditional on eligible human expression inputs and a supported
+task. Freeze conventional baselines and a BF16 reference before any justified
+adaptation or quantised comparison. At most one task-matched alternative follows
+the same reference. Reuse existing source/IO/method owners and official-device
+requirements; standard hosted CI uses small software fixtures. The planning
+increment adds no runtime, workflow, scientific execution or completed milestone.
+Keep the original hold until evidence changes it, or record a distinct narrower
+N0/N1 question without relabelling it as genotype-by-venom validation.
+
 - Scientific execution owner: **unassigned**; bounded source assessment: current integrator
 - Quantitative branch / pinned head: **none**; source-assessment head bound in its PR/archive
 - Data rights and checksum receipts: public metadata/document hashes recorded in [feasibility](feasibility.md); molecular rights, clinical linkage and scientific admission **unqualified**
