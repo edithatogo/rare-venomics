@@ -1,0 +1,767 @@
+{
+  "record_version": 1,
+  "assessment_date": "2026-12-02",
+  "assessment_timezone": "Australia/Brisbane",
+  "repository_base": "e2e63531c89cbf5c7344703c12ea8cee85401f3b",
+  "scope": "Completed bounded public source/manifests decision for the three priority CellGemma/T06 candidates. This is source evidence for N0, not a completed scientific N0/N1, molecular acquisition, model benchmark or scientific admission.",
+  "source_plan_pr": 78,
+  "boundaries": {
+    "molecular_payloads_acquired": 0,
+    "molecular_payload_bytes_acquired": 0,
+    "individual_clinical_rows_acquired": 0,
+    "model_weights_acquired": 0,
+    "model_inference_executed": false,
+    "quantisation_executed": false,
+    "contacts_initiated": false,
+    "paid_compute_activated": false,
+    "scientific_analysis_admitted": false,
+    "official_owner_device_accepted": false,
+    "human_data_mirrored_or_published": false
+  },
+  "decision": {
+    "source_metadata_batch": "completed_with_explicit_limits",
+    "original_host_genotype_association": "hold_no_joint_reference_verified_in_these_sources",
+    "original_mechanistic_T06": "hold_functional_exposure_kinetic_and_independent_reference_requirements_remain",
+    "narrower_clinical_candidate": "PXD041548; V01 owns any clinical N0/N1 and analysis; no genotype or RNA",
+    "narrower_expression_candidate": "VenomSeq has the most complete metadata identity mapping among these RNA leads; actual count semantics, source discrepancies, independence and supported model task remain unqualified",
+    "skin_candidate": "existing tissue-response case study only; deposited donor/control/endpoint linkage unqualified",
+    "model_runtime": "defer_until_named_supported_consumer_and_eligible_reference",
+    "quantisation": "defer_until_accepted_BF16_reference_and_actual_resource_need"
+  },
+  "sources": [
+    {
+      "id": "PXD041548",
+      "accessions": {
+        "pride": "PXD041548",
+        "doi": "10.1371/journal.pntd.0012072"
+      },
+      "project": {
+        "submission_date": "2023-04-14",
+        "publication_date": "2024-03-18",
+        "submission_type": "PARTIAL",
+        "version": null,
+        "version_status": "No version field in inspected project response",
+        "organisms": [
+          {
+            "accession": "NEWT:9606",
+            "name": "Homo sapiens (human)"
+          }
+        ],
+        "organism_parts": [
+          {
+            "accession": "BTO:0001419",
+            "name": "Urine"
+          }
+        ],
+        "experiment_types": [
+          {
+            "accession": "PRIDE:0000429",
+            "name": "Shotgun proteomics"
+          }
+        ],
+        "instruments": [
+          {
+            "accession": "MS:1002732",
+            "name": "Orbitrap Fusion Lumos"
+          }
+        ],
+        "genotype_reported": false,
+        "rna_assay_reported": false
+      },
+      "inventory": {
+        "file_count": 61,
+        "unique_file_accession_count": 61,
+        "declared_total_bytes": 52750107582,
+        "by_category": {
+          "RAW": {
+            "file_count": 60,
+            "declared_bytes": 52728614568,
+            "nonempty_checksum_count": 0
+          },
+          "SEARCH": {
+            "file_count": 1,
+            "declared_bytes": 21493014,
+            "nonempty_checksum_count": 0
+          }
+        },
+        "extension_counts": {
+          ".raw": 60,
+          ".ctxt": 1
+        },
+        "api_checksum_nonempty_count": 0,
+        "directory_file_count_including_checksum_manifest": 62,
+        "directory_api_filename_set_exact_match_after_excluding_checksum_manifest": true,
+        "standalone_sample_dictionary_or_sdrf_file_listed": false,
+        "directory_checksum_manifest": {
+          "entry_count": 61,
+          "distinct_basename_count": 61,
+          "api_files_covered": 61,
+          "extra_files_count": 0,
+          "api_files_without_entry_count": 0,
+          "checksum_algorithm_declared": false,
+          "observed_digest_format": "40 lowercase hexadecimal characters; compatible with SHA-1, algorithm not established by the manifest",
+          "all_digest_formats_match": true,
+          "payload_checksum_verification_performed": false,
+          "matching_normalization": "Take each checksum entry path basename with pathlib.PureWindowsPath(source_path).name and compare with API fileName; independent source_path.replace(chr(92), \"/\").rsplit(\"/\", 1)[-1] check agrees.",
+          "full_source_paths_equal_api_filenames": false,
+          "normalized_basename_sets_exactly_match": true,
+          "normalized_basename_collision_count": 0,
+          "uniqueness_checked_before_matching": true,
+          "api_duplicate_filename_count": 0
+        },
+        "actual_payload_size_or_integrity_verified": false,
+        "complete_reproduction_inputs_qualified": false,
+        "reproduction_inputs_not_verified": "The inventory lists no separate sequence database, sample dictionary or parameter bundle; the one SEARCH object was not opened. The paper describes a human Swiss-Prot snapshot plus a collaborator-provided Bothrops atrox transcriptome and contaminants, but exact reproducibility of that reference/search environment is not established by this file listing.",
+        "checksum_name_matching": "Extract PureWindowsPath.name from checksum-manifest source paths and provider filenames; confirm 61 unique basenames on each side before set equality. Original paths and individual filenames are not exported."
+      },
+      "published_design": {
+        "aki_participants": 10,
+        "no_aki_participants": 10,
+        "healthy_control_participants": 10,
+        "technical_replicates_per_sample": 2,
+        "patient_sample_is_biological_replicate": true
+      },
+      "design_limits": {
+        "article_additional_design_evidence": {
+          "aki_group_selection": "AKIN stage 2 only",
+          "design": "Cross-sectional selected subset",
+          "sample_timing": "Hospital-admission urine collected before antivenom",
+          "outcome_ascertainment": "AKIN with baseline and at least 48-hour follow-up creatinine",
+          "control_origin": "Convenience healthy controls selected to match sex and age profiles",
+          "exposure_ascertainment": "Clinical assessment or herpetologist identification when possible; additional venom antigenemia ELISA",
+          "ethics_statement": "Institutional ethics approval and participant consent are reported in the original article; downstream institutional classification is not determined here"
+        },
+        "manifest_confirmation": "60 RAW files matches the aggregate 30 samples times two technical replicates count; this arithmetic does not establish the file-to-person/specimen/group/repeat crosswalk or independent biological units",
+        "stage_2_selection_confirmed_by_manifest": false,
+        "group_assignment_confirmed_by_manifest": false,
+        "technical_replicate_pairs_confirmed_by_manifest": false,
+        "person_specimen_file_crosswalk_qualified": false,
+        "genotype_exposure_response_linkage_qualified": false,
+        "linkage_dictionary_availability": "No standalone dictionary or SDRF is listed in the complete API inventory or HTTPS directory. Whether a usable crosswalk is embedded in uninspected search output or supplementary workbooks is unknown."
+      },
+      "rights": {
+        "project_declared_license": "Creative Commons Public Domain (CC0)",
+        "project_license_source": "pride:project",
+        "article_license": "CC BY 4.0",
+        "article_license_is_dataset_license_evidence": false,
+        "source_research_and_copyright_reuse": "Affirmative project-level CC0 declaration; original reference assets and other-party rights are separate. No extra author permission inferred as a blanket prerequisite.",
+        "file_specific_notices": "Molecular payloads uninspected",
+        "institutional_classification": "not_determined_for_a_selected_analysis",
+        "derivative_release": "not_performed_or_admitted",
+        "policy_urls": [
+          "https://www.ebi.ac.uk/about/terms-of-use/",
+          "https://creativecommons.org/publicdomain/zero/1.0/"
+        ]
+      },
+      "next_missing_input": "An authoritative deidentified crosswalk covering the 60 RAW filenames and the analysis output: person/biological specimen, clinical group including selected AKIN stage 2, collection timing, and technical-replicate identity, together with a data dictionary. Current metadata offers no stand-alone crosswalk. Do not infer mapping from filename fragments; do not initiate author contact under this batch.",
+      "raw_reproduction_limit": "The inventory lists no separate sequence database, sample dictionary or parameter bundle; the one SEARCH object was not opened. The paper describes a human Swiss-Prot snapshot plus a collaborator-provided Bothrops atrox transcriptome and contaminants, but exact reproducibility of that reference/search environment is not established by this file listing."
+    },
+    {
+      "id": "GSE126575",
+      "accessions": {
+        "geo": "GSE126575",
+        "bioproject": "PRJNA522424",
+        "sra_study": "SRP185906",
+        "pubmed": "37505720",
+        "doi": "10.3390/toxins15070451",
+        "relationship_evidence": [
+          "GEO Series_relation entries",
+          "ENA PROJECT primary/secondary/external identifiers",
+          "SRA RunInfo all 192 rows"
+        ]
+      },
+      "archive_dates": {
+        "geo_series_status": "Public on Feb 15 2019",
+        "geo_series_last_update": "Sep 14 2023",
+        "ena_status": "PUBLIC",
+        "ena_first_public": "2019-02-17",
+        "ena_last_update": "2026-12-01"
+      },
+      "observed_metadata": {
+        "assay_count": 192,
+        "biosample_count": 192,
+        "sra_experiment_count": 192,
+        "sra_run_count": 192,
+        "host_organism": "Homo sapiens",
+        "host_taxid": 9606,
+        "cell_context": "IMR-32 neuroblastoma cells in culture",
+        "cell_context_count": 1,
+        "assay": "bulk total-RNA expression profiling by PLATE-Seq",
+        "platform": "GPL20301 / ILLUMINA / Illumina HiSeq 4000",
+        "library_strategy": "RNA-Seq",
+        "library_source": "TRANSCRIPTOMIC",
+        "library_selection": "cDNA",
+        "library_layout": "SINGLE",
+        "venom_treatment_labels": 25,
+        "venom_treated_assays": 150,
+        "water_control_assays": 24,
+        "untreated_control_assays": 18,
+        "time_point_count": 3,
+        "assays_per_time_point": 64,
+        "venom_time_stratum_count": 75,
+        "assays_per_venom_time_stratum": 2,
+        "plate_prefixes": {
+          "V1": 96,
+          "V2": 96
+        },
+        "clinical_participant_count": null,
+        "independent_human_donor_count": null,
+        "independent_venom_animal_donor_count": null,
+        "unit_note": "192 are deposited cell-culture expression assays, with one archived run per assay. They are not independent people, genotypes, venom animals or 192 exposure conditions. All assays share one transformed cell-line context; paper describes per-venom stock sharing and individual incubation/processing. Biological-versus-technical replicate status beyond these observed records is not independently qualified.",
+        "species_note": "The article labels material from 25 taxa as 25 species. Table 8 maps the 25 numeric treatment labels, but Atractaspis sp. has genus-only identification. TaxID 9606 in GEO/SRA describes the assayed host cells, not venom-producing animals. The broader article includes other experiments; do not assign its nine purified teretoxins or drug validation to this 192-assay deposit."
+      },
+      "mapping_completeness": {
+        "gsm_to_biosample_to_srx_to_srr_matched_same_record": 192,
+        "run_count_per_geo_assay_distribution": {
+          "1": 192
+        },
+        "geo_assay_to_individual_counts_filename_matches": 192,
+        "metadata_identity_crosswalk": "complete for the 192 deposited assays at accession/filename level",
+        "full_biological_independence_crosswalk": "not qualified; no independent donors, genotype or animal specimen provenance established",
+        "count_matrix_column_identity": "not inspected; count matrix body not acquired",
+        "numeric_treatment_to_species": "paper Table 8 supplies label crosswalk, with one genus-only entry; biological source stock/animal provenance incomplete"
+      },
+      "inventory": {
+        "geo_top_level_molecular_objects": [
+          {
+            "name": "GSE126575_RAW.tar",
+            "type": "TAR container of processed count TXT files",
+            "declared_bytes": 22108160,
+            "source": "GEO supplementary filelist.txt",
+            "payload_read": false,
+            "declared_file_checksum": null
+          },
+          {
+            "name": "GSE126575_venomseq_25venoms-vs-imr32_counts.csv.gz",
+            "type": "aggregate processed count CSV gzip",
+            "declared_bytes": 3039015,
+            "source": "HTTP HEAD Content-Length",
+            "payload_read": false,
+            "declared_file_checksum": null
+          }
+        ],
+        "geo_top_level_molecular_object_count": 2,
+        "geo_top_level_declared_bytes_sum": 25147175,
+        "geo_archive_member_count": 192,
+        "geo_archive_member_declared_bytes_sum": 21954697,
+        "geo_archive_member_type": "counts.txt.gz",
+        "geo_archive_member_checksum_coverage": {
+          "numerator": 0,
+          "denominator": 192
+        },
+        "counting_note": "The 192 named count files are members of the TAR; do not add their sizes to the TAR when counting transfer bytes. The aggregate matrix may duplicate their measurement content; content identity was not tested. RAW is the submitted archive filename, not evidence that the TAR contains raw sequencing reads.",
+        "sra_run_download_paths": 192,
+        "sra_size_MB_sum_as_declared_rounded_values": 14667,
+        "sra_exact_declared_byte_total": null,
+        "sra_runhash_field_coverage": {
+          "numerator": 192,
+          "denominator": 192
+        },
+        "sra_readhash_field_coverage": {
+          "numerator": 192,
+          "denominator": 192
+        },
+        "sra_file_checksum_coverage": "not qualified; RunHash/ReadHash are retained as named metadata fields and not relabelled MD5/SHA256 payload checksums",
+        "ena_fastq_file_count": null,
+        "ena_fastq_declared_bytes": null,
+        "ena_fastq_md5_coverage": null,
+        "raw_file_manifest_status": "unavailable in this bounded attempt after extended request timeout and exact project-linked four-field fallback HTTP 500",
+        "payload_integrity_verified": false
+      },
+      "source_discrepancies": [
+        {
+          "field": "replication/control description",
+          "geo_and_ena_design": "2 assays per venom/time; 24 water and 18 untreated controls",
+          "article_table_2_and_section_4_5": "3 replicates per venom/time; 12 water and 9 untreated controls",
+          "disposition": "Deposited assay metadata substantiate GEO/ENA counts. Paper-to-deposit description remains unreconciled. No total count or missing-assay arithmetic inferred from the paper."
+        },
+        {
+          "field": "read layout",
+          "archive": "All 192 SRA RunInfo rows SINGLE and spots_with_mates 0",
+          "article_section_4_5": "describes demultiplexed paired-end reads",
+          "disposition": "Archived metadata support SINGLE; relationship to original sequencing/barcode layout is unqualified, not silently corrected."
+        }
+      ],
+      "rights": {
+        "article_license": "CC BY 4.0",
+        "dataset_specific_cc_license": null,
+        "source_policy": "Article and ENA/INSDC policies affirm public scientific reuse and redistribution with attribution; no separate accession-specific restriction identified in the inspected metadata. Article licence is not a licence assignment to every deposited object.",
+        "geo_disclaimer_retrieval": "HTTP 200 challenge, not a successful policy read",
+        "institutional_classification": "not_determined_for_a_selected_analysis",
+        "selected_model_training_or_release": "not_performed_or_admitted; source terms and selected artifacts remain separate",
+        "policy_urls": [
+          "https://www.mdpi.com/2072-6651/15/7/451",
+          "https://ena-browser-docs.readthedocs.io/en/latest/about/policies.html",
+          "https://www.insdc.org/policy/",
+          "https://www.ebi.ac.uk/about/terms-of-use/"
+        ]
+      },
+      "cellgemma_compatibility": {
+        "exact_cell_context": "documented consistently in all 192 assay metadata records",
+        "controls_and_time_labels": "documented at assay level; contrasts and handling of shared cell-line/stock/plate dependence remain to be frozen",
+        "expression_input_semantics": "Original methods describe raw uniquely mapped gene counts, STAR, human GRCh38/hg38. Numeric payload, gene identifier universe/version, HGNC mapping, duplicates/missingness, QC and count-column identity were not inspected.",
+        "normalization_or_decoder_compatibility": "unqualified; bulk total-RNA count profiles are not automatically interchangeable with a released single-cell or L1000 task decoder",
+        "supported_perturbation_input": "not established for arbitrary crude-venom label or mixture; do not invent an encoding",
+        "training_evaluation_overlap": "unqualified; original VenomSeq reused Connectivity Map and other resources, and CellGemma sources include LINCS. No claim of external independence from this metadata assessment.",
+        "consumer_disposition": "conditional narrower observed in-vitro expression/context benchmark; no source/model scientific admission or execution",
+        "original_genotype_susceptibility_question": "hold; no linked host genotype/clinical exposure-response reference"
+      },
+      "next_missing_inputs": [
+        "If raw-read reprocessing is the selected consumer, obtain a successful authoritative exact raw-file manifest with per-file bytes/checksums and reconcile archived SINGLE metadata against the paper wording; current failure is an access/service failure, not evidence raw files are absent.",
+        "For a processed-expression consumer, qualify actual count objects and their HGNC/gene universe, count-column identity, missingness/QC and control semantics within an authorised intake; this metadata pass did not read them.",
+        "Resolve paper/deposit replication and control-description differences before defining independent-unit splits or reproducibility claims; retain observed assay counts meanwhile.",
+        "At N0/N1 choose a supported human expression task and conventional control baseline, assess overlap and incremental value, and qualify source/institution/device route. Do not encode arbitrary venom names for response prediction."
+      ]
+    },
+    {
+      "id": "PRJNA855360",
+      "accessions": {
+        "bioproject": "PRJNA855360",
+        "sra_study": "SRP384752",
+        "paper_cited_and_archive_confirmed_biosample": "SAMN29490060",
+        "doi": "10.3390/toxins16060276"
+      },
+      "archive_status": "PUBLIC",
+      "archive_first_public": "2024-02-01",
+      "archive_last_update": "2024-02-01",
+      "published_design": {
+        "independent_donors": 2,
+        "biological_context": "Ex-vivo, non-perfused human skin from abdominoplasty material.",
+        "assay_modality": "Bulk RNA-seq",
+        "paper_assay_platform": "Illumina HiSeq 2500",
+        "paper_library_layout": "paired-end",
+        "condition_scope": "Four venom species, untreated controls and an antivenom intervention comparison.",
+        "endpoint_scope": "RNA, tissue morphology/cell-damage imaging, and inflammatory proteins; broader follow-up extends beyond RNA time points.",
+        "donor_allocation_to_assays": "not_verified",
+        "host_genotype": "not_reported_in_inspected_design",
+        "clinical_outcomes": "not_a_clinical_exposure_cohort",
+        "qualified_independent_donors_in_deposit": null
+      },
+      "inventory": {
+        "status": "SRA_RunInfo_retrieved_ENA_FASTQ_and_submitted_file_manifest_unretrieved",
+        "experiment_count": 25,
+        "run_count": 25,
+        "biosample_count": 1,
+        "file_count": null,
+        "declared_bytes": null,
+        "declared_checksum_coverage": {
+          "RunHash_32hex_nonempty": 25,
+          "ReadHash_32hex_nonempty": 25,
+          "run_records": 25,
+          "FASTQ_or_submitted_file_MD5_coverage": null,
+          "interpretation": "RunHash/ReadHash retained as source fields; not silently relabelled as transferable file-integrity checksums."
+        },
+        "fastq_file_report_url": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA855360&result=read_run&fields=run_accession,fastq_ftp,fastq_md5,fastq_bytes",
+        "submitted_file_report_url": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA855360&result=read_run&fields=run_accession,submitted_ftp,submitted_md5,submitted_bytes,submitted_format",
+        "run_download_object_references": 25,
+        "run_download_path_suffixes": [
+          ".lite.1"
+        ],
+        "declared_size_MB_sum": "100337",
+        "declared_size_MB_semantics": "Sum of integer SRA RunInfo size_MB values; not an exact byte count or a FASTQ-storage estimate",
+        "fastq_file_count": null,
+        "submitted_file_count": null,
+        "observed_assay_metadata": {
+          "LibraryStrategy": "RNA-Seq",
+          "LibrarySource": "TRANSCRIPTOMIC",
+          "LibrarySelection": "cDNA",
+          "LibraryLayout": "PAIRED",
+          "Platform": "ILLUMINA",
+          "Model": "Illumina HiSeq 2500",
+          "TaxID": "9606",
+          "ScientificName": "Homo sapiens"
+        }
+      },
+      "linkage": {
+        "project_identity": "verified_by_ENA_XML",
+        "sample_to_run": "25_experiments_25_runs_map_to_same_SAMN29490060_and_SRS13694290",
+        "donor_to_assay": "not_resolvable_from_inspected_RunInfo",
+        "time_condition_coverage": "Twenty libraries provide four source-labelled venom series at five source-labelled RNA time points; five additional labels cover a generic control and intervention/control libraries. Donor coverage and endpoint linkage remain unknown.",
+        "RNA_to_histology_protein_endpoint_crosswalk": "not_supplied_by_RunInfo",
+        "cross_donor_replication": "not_verified",
+        "subject_id_populated_rows": 0,
+        "sample_name_distinct_count": 1,
+        "other_label_times_explicit": false,
+        "replication_status": "One run per named library; shared BioSample does not establish donor identity, pooling, biological replication or assay independence."
+      },
+      "rights": {
+        "article_license": "CC BY 4.0",
+        "archive_consent_field": "public in all 25 runs",
+        "source_policy": "NCBI affirmatively imposes no restriction itself on use or distribution of molecular data, while preserving contributor intellectual-property claims. No project-specific licence or contrary term observed in inspected XML/RunInfo.",
+        "policy_url": "https://www.ncbi.nlm.nih.gov/home/about/policies/",
+        "source_research_reuse": "Affirmative repository-policy basis; no blanket new author permission requirement is inferred.",
+        "article_license_is_dataset_license_evidence": false,
+        "selected_payload_notices": "uninspected",
+        "institutional_classification": "not_determined_for_a_selected_analysis",
+        "selected_model_training_or_derivative_release": "not_performed_or_admitted"
+      },
+      "next_missing_input": "An existing donor-to-library crosswalk identifying the two published donors, tissue/biopsy and repeat structure, control/intervention timing, and RNA-to-histology/protein links; plus exact FASTQ/submitted-file byte and file-checksum inventory if molecular intake is later authorised."
+    }
+  ],
+  "source_responses": [
+    {
+      "id": "pride:project",
+      "url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD041548",
+      "method": "GET",
+      "retrieved_at_utc": "2026-12-01T22:28:45.934599+00:00",
+      "status": "retrieved",
+      "http_status": 200,
+      "scope": "public_project_metadata",
+      "response_bytes": 10300,
+      "sha256": "2885ef97ac77b4cddd8402a8aec168284d7b0715ee3266d7c6c8af33bfdbe006",
+      "identity": "mutable_response_snapshot"
+    },
+    {
+      "id": "pride:files",
+      "url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD041548/files",
+      "method": "GET",
+      "retrieved_at_utc": "2026-12-01T22:28:45.935178+00:00",
+      "status": "retrieved",
+      "http_status": 200,
+      "scope": "public_file_manifest_metadata",
+      "response_bytes": 69272,
+      "sha256": "db0c1abc8260a9c767580b6dddde0690e923f055b716515d8d4caef0c3237438",
+      "identity": "mutable_response_snapshot"
+    },
+    {
+      "id": "pride:directory",
+      "url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/03/PXD041548/",
+      "method": "GET",
+      "retrieved_at_utc": "2026-12-01T22:29:29.460262+00:00",
+      "status": "retrieved",
+      "http_status": 200,
+      "scope": "public_directory_manifest",
+      "response_bytes": 15876,
+      "sha256": "8f61399bc75db00050274d3a2bc594d3e2c32534287e1d969298d6ab0d3fcaff",
+      "identity": "mutable_response_snapshot"
+    },
+    {
+      "id": "pride:directory_checksums",
+      "url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/03/PXD041548/checksum.txt",
+      "method": "GET",
+      "retrieved_at_utc": "2026-12-01T22:29:56.489827+00:00",
+      "status": "retrieved",
+      "http_status": 200,
+      "scope": "public_checksum_manifest",
+      "response_bytes": 6529,
+      "sha256": "19f8aafe7119b9e337913a56337004025abc21b59a972ca80e313988c5a0d3fa",
+      "identity": "mutable_response_snapshot"
+    },
+    {
+      "id": "pride:article",
+      "url": "https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0012072",
+      "method": "GET",
+      "retrieved_at_utc": "2026-12-01T22:31:08.377325+00:00",
+      "status": "retrieved",
+      "http_status": 200,
+      "scope": "original_public_article_document_no_supplementary_or_patient_dataset_fetch",
+      "response_bytes": 317397,
+      "sha256": "6c508474024aa896b1090e1b83f73d891b3997212e4efd77aa83e5be8b22c007",
+      "identity": "mutable_response_snapshot"
+    },
+    {
+      "id": "pride:download_route_documentation",
+      "url": "https://github.com/orgs/PRIDE-Archive/discussions/33",
+      "method": "GET",
+      "retrieved_at_utc": "2026-12-01T22:29:29.461168+00:00",
+      "status": "retrieved",
+      "http_status": 200,
+      "scope": "public_policy_or_documentation",
+      "response_bytes": 205056,
+      "sha256": "3cb7af310b4fc9b5aec4c48be7b216c3f9fcc6ddeb2ceaf4064b60c6935116b5",
+      "identity": "mutable_response_snapshot"
+    },
+    {
+      "id": "pride:ebi_terms",
+      "url": "https://www.ebi.ac.uk/about/terms-of-use/",
+      "method": "GET",
+      "retrieved_at_utc": "2026-12-01T22:29:29.461786+00:00",
+      "status": "retrieved",
+      "http_status": 200,
+      "scope": "public_policy_or_documentation",
+      "response_bytes": 30260,
+      "sha256": "f0e32be0b599c81273f2197f5c2cf7a7d18ec2e8587e87ddd246b36b89100ab2",
+      "identity": "mutable_response_snapshot"
+    },
+    {
+      "id": "pride:cc0_terms",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "method": "GET",
+      "retrieved_at_utc": "2026-12-01T22:29:29.462134+00:00",
+      "status": "retrieved",
+      "http_status": 200,
+      "scope": "public_policy_or_documentation",
+      "response_bytes": 31123,
+      "sha256": "048017fffabf488cff15b902dbe9502a69dfeb663630ded7af921dbed478349f",
+      "identity": "mutable_response_snapshot"
+    },
+    {
+      "id": "venomseq:geo_series_metadata",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE126575&targ=self&form=text&view=brief",
+      "method": "GET",
+      "retrieved_at_utc": "2026-12-01T22:29:12.732161+00:00",
+      "status": "retrieved",
+      "http_status": 200,
+      "scope": "public_metadata_or_document",
+      "response_bytes": 8643,
+      "sha256": "5d05ed27721b20711adcd82571c00bb34b62890a9a3f0a26ffa66d836ba4bc69",
+      "identity": "mutable_response_snapshot"
+    },
+    {
+      "id": "venomseq:ena_study_metadata",
+      "url": "https://www.ebi.ac.uk/ena/browser/api/xml/PRJNA522424",
+      "method": "GET",
+      "retrieved_at_utc": "2026-12-01T22:29:12.732746+00:00",
+      "status": "retrieved",
+      "http_status": 200,
+      "scope": "public_metadata_or_document",
+      "response_bytes": 3332,
+      "sha256": "1ae1bc8366dc29513a3d21c00e609b505f04f2f867b8b96e4255f6e8212b9e89",
+      "identity": "mutable_response_snapshot"
+    },
+    {
+      "id": "venomseq:ena_run_manifest",
+      "url": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA522424&result=read_run&fields=run_accession%2Cstudy_accession%2Csecondary_study_accession%2Csample_accession%2Csecondary_sample_accession%2Cexperiment_accession%2Ctax_id%2Cscientific_name%2Cinstrument_platform%2Cinstrument_model%2Clibrary_name%2Clibrary_layout%2Clibrary_strategy%2Clibrary_source%2Clibrary_selection%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_md5%2Cfastq_bytes%2Csubmitted_ftp%2Csubmitted_md5%2Csubmitted_bytes%2Csra_ftp%2Csra_md5%2Csra_bytes&format=tsv&download=false&limit=0",
+      "method": "GET",
+      "retrieved_at_utc": "2026-12-01T22:29:12.733085+00:00",
+      "status": "failed",
+      "http_status": null,
+      "scope": "public_metadata_or_document",
+      "response_bytes": null,
+      "sha256": null,
+      "identity": "mutable_response_snapshot",
+      "error_type": "TimeoutError",
+      "error": "The read operation timed out"
+    },
+    {
+      "id": "venomseq:geo_supplement_listing",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE126nnn/GSE126575/suppl/",
+      "method": "GET",
+      "retrieved_at_utc": "2026-12-01T22:29:12.733515+00:00",
+      "status": "retrieved",
+      "http_status": 200,
+      "scope": "public_metadata_or_document",
+      "response_bytes": 886,
+      "sha256": "33176e5445a9e3185c5a56d38ed20574b5def9d2439e1fceaf2bda180b9d3d96",
+      "identity": "mutable_response_snapshot"
+    },
+    {
+      "id": "venomseq:ena_fastq_manifest_fallback",
+      "url": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA522424&result=read_run&fields=run_accession,fastq_ftp,fastq_md5,fastq_bytes",
+      "method": "GET",
+      "retrieved_at_utc": "2026-12-01T22:30:26.568432+00:00",
+      "status": "failed",
+      "http_status": 500,
+      "scope": "bounded_error_response_prefix",
+      "response_bytes": 4096,
+      "sha256": "0b5149cc84877225bc80109331f2b414b2871e92bf8e9a129d6a991139831dd7",
+      "identity": "mutable_response_snapshot",
+      "error_type": "HTTPError",
+      "error": "HTTP Error 500: Internal Server Error",
+      "maximum_error_bytes": 4096
+    },
+    {
+      "id": "venomseq:geo_sample_metadata_brief",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE126575&targ=gsm&form=text&view=brief",
+      "method": "GET",
+      "retrieved_at_utc": "2026-12-01T22:30:26.568989+00:00",
+      "status": "retrieved",
+      "http_status": 200,
+      "scope": "public_metadata_or_document",
+      "response_bytes": 588248,
+      "sha256": "5d7c6c616b85e765c545affeca1a2cf0dbd5ade5fb20c945e94843d4cf741bd2",
+      "identity": "mutable_response_snapshot"
+    },
+    {
+      "id": "venomseq:geo_supplement_filelist",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE126nnn/GSE126575/suppl/filelist.txt",
+      "method": "GET",
+      "retrieved_at_utc": "2026-12-01T22:30:26.569406+00:00",
+      "status": "retrieved",
+      "http_status": 200,
+      "scope": "public_metadata_or_document",
+      "response_bytes": 14685,
+      "sha256": "c15e21221597c274ab9007bfedfe815ea4067b667d83789c541511bb2d252c59",
+      "identity": "mutable_response_snapshot"
+    },
+    {
+      "id": "venomseq:geo_data_disclaimer",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+      "method": "GET",
+      "retrieved_at_utc": "2026-12-01T22:30:26.569773+00:00",
+      "status": "challenge_not_policy",
+      "http_status": 200,
+      "scope": "public_metadata_or_document",
+      "response_bytes": 21446,
+      "sha256": "7fccdf5b83220307d78e0198b9d4c4dd0a168513555f3cdcb13b878f1aab8893",
+      "identity": "mutable_response_snapshot",
+      "note": "CAPTCHA challenge, not source policy; HTTP 200 must not be counted as successful policy retrieval"
+    },
+    {
+      "id": "venomseq:sra_runinfo_primary",
+      "url": "https://trace.ncbi.nlm.nih.gov/Traces/sra-db-be/runinfo?acc=SRP185906",
+      "method": "GET",
+      "retrieved_at_utc": "2026-12-01T22:31:36.717521+00:00",
+      "status": "retrieved",
+      "http_status": 200,
+      "scope": "public_metadata_or_document",
+      "response_bytes": 86582,
+      "sha256": "e5ede20b19882bc63b133f999f3288dca8377e0efa9ed09ab03a4a289a8be07e",
+      "identity": "mutable_response_snapshot"
+    },
+    {
+      "id": "venomseq:ebi_terms_document",
+      "url": "https://www.ebi.ac.uk/about/terms-of-use/",
+      "method": "GET",
+      "retrieved_at_utc": "2026-12-01T22:31:36.718035+00:00",
+      "status": "retrieved",
+      "http_status": 200,
+      "scope": "public_metadata_or_document",
+      "response_bytes": 30260,
+      "sha256": "f0e32be0b599c81273f2197f5c2cf7a7d18ec2e8587e87ddd246b36b89100ab2",
+      "identity": "mutable_response_snapshot"
+    },
+    {
+      "id": "venomseq:geo_counts_matrix_head",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE126nnn/GSE126575/suppl/GSE126575_venomseq_25venoms-vs-imr32_counts.csv.gz",
+      "method": "HEAD",
+      "retrieved_at_utc": "2026-12-01T22:31:36.718379+00:00",
+      "status": "retrieved",
+      "http_status": 200,
+      "scope": "molecular_object_HEADERS_ONLY",
+      "response_bytes": 0,
+      "sha256": null,
+      "identity": "mutable_response_snapshot",
+      "header_bytes": 719,
+      "header_sha256": "af854e17d7c7d627283a3cee13abc6b1eb574ed9a2bada070a017e48c57d82ef",
+      "declared_payload_bytes": 3039015,
+      "payload_body_read": false
+    },
+    {
+      "id": "skin:ena_project",
+      "url": "https://www.ebi.ac.uk/ena/browser/api/xml/PRJNA855360",
+      "method": "GET",
+      "retrieval_started_utc": "2026-12-01T22:31:40.737191+00:00",
+      "retrieval_finished_utc": "2026-12-01T22:31:45.998870+00:00",
+      "status": "retrieved",
+      "http_status": 200,
+      "scope": "public_project_or_run_metadata",
+      "response_bytes": 2103,
+      "sha256": "3f4eda4ac7a0b6a42d1105c1f670f1979f900554e43c8d19265c8e2c1bb39fc7",
+      "identity": "mutable_response_snapshot"
+    },
+    {
+      "id": "skin:sra_runinfo",
+      "url": "https://trace.ncbi.nlm.nih.gov/Traces/sra-db-be/runinfo?acc=SRP384752",
+      "method": "GET",
+      "retrieval_started_utc": "2026-12-01T22:33:26.172619+00:00",
+      "retrieval_finished_utc": "2026-12-01T22:33:31.130802+00:00",
+      "status": "retrieved",
+      "http_status": 200,
+      "scope": "public_project_or_run_metadata",
+      "response_bytes": 13884,
+      "sha256": "1567362fc4e015f8dceff5c51d75ffaea4b597786750988ef4178c1d17c8b36f",
+      "identity": "mutable_response_snapshot"
+    }
+  ],
+  "other_public_document_sources": [
+    {
+      "doi": "10.1371/journal.pntd.0012072",
+      "evidence": "original methods/design; raw HTML hash retained above"
+    },
+    {
+      "doi": "10.3390/toxins15070451",
+      "url": "https://www.mdpi.com/2072-6651/15/7/451",
+      "evidence": "Table 2 and sections 4.5/data availability inspected through web extraction; raw article HTTP hash not claimed"
+    },
+    {
+      "doi": "10.3390/toxins16060276",
+      "url": "https://www.mdpi.com/2072-6651/16/6/276",
+      "evidence": "original methods/design and article licence inspected through web extraction; raw article HTTP hash not claimed"
+    }
+  ],
+  "retained_access_failures": {
+    "pride": "Web extraction failed for the project/API/directory; direct metadata HTTP succeeded. No source-level HTTP failure inferred from extractor failure.",
+    "venomseq": [
+      "GEO main landing and GEO disclaimer web view yielded CAPTCHA",
+      "ENA browser PRJNA522424/SRP185906 and BioProject web routes inaccessible",
+      "obsolete ENA data-availability-policy URL returned 404; current ENA Browser policy documentation retrieved"
+    ],
+    "skin": [
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA855360",
+        "route": "web_open",
+        "result": "inaccessible"
+      },
+      {
+        "url": "https://www.ebi.ac.uk/ena/browser/view/PRJNA855360",
+        "route": "web_open",
+        "result": "inaccessible"
+      },
+      {
+        "route": "direct_urllib_extended_ENA_report",
+        "result": "read_timeout",
+        "retrieval_started_utc": "2026-12-01T22:28:57.787436+00:00"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/sra/?term=PRJNA855360",
+        "route": "web_open",
+        "result": "inaccessible"
+      },
+      {
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=sra&term=PRJNA855360&retmode=json&retmax=200",
+        "route": "web_open_official_fallback",
+        "result": "inaccessible"
+      },
+      {
+        "route": "official_domain_index_search",
+        "result": "paper_reference_returned_no_usable_run_inventory"
+      },
+      {
+        "url": "https://www.ebi.ac.uk/ena/browser/about/terms",
+        "route": "web_open",
+        "result": "inaccessible"
+      }
+    ]
+  },
+  "independent_metadata_verification": {
+    "status": "passed",
+    "python": "3.15.2",
+    "source_response_or_header_hashes_recomputed": 20,
+    "verified_response_ids": [
+      "pride:project",
+      "pride:files",
+      "pride:directory",
+      "pride:directory_checksums",
+      "pride:article",
+      "pride:download_route_documentation",
+      "pride:ebi_terms",
+      "pride:cc0_terms",
+      "venomseq:geo_series_metadata",
+      "venomseq:ena_study_metadata",
+      "venomseq:geo_supplement_listing",
+      "venomseq:ena_fastq_manifest_fallback",
+      "venomseq:geo_sample_metadata_brief",
+      "venomseq:geo_supplement_filelist",
+      "venomseq:geo_data_disclaimer",
+      "venomseq:sra_runinfo_primary",
+      "venomseq:ebi_terms_document",
+      "venomseq:geo_counts_matrix_head",
+      "skin:ena_project",
+      "skin:sra_runinfo"
+    ],
+    "pride_file_count": 61,
+    "pride_checksum_basename_set_matches": 61,
+    "pride_basename_collisions": 0,
+    "venomseq_accession_links_rederived": 192,
+    "venomseq_count_filename_links_rederived": 192,
+    "venomseq_treatment_time_strata_rederived": 75,
+    "skin_run_experiment_links_rederived": 25,
+    "skin_shared_biosample_count": 1,
+    "molecular_payloads_read": 0,
+    "method": "Independent Python standard-library json/csv/regex parsing of retained public metadata; lengths/SHA-256, collision-checked basename equality, counts, field grouping and accession joins rederived without using source-agent aggregate projections as the numerical oracle.",
+    "reviewer_diagnostic": "The first independent check compared full checksum-manifest Windows paths with API basenames and failed. After explicitly extracting PureWindowsPath.name on both sides and verifying 61 unique basenames, the declared basename-level join passed. This does not verify payload integrity."
+  },
+  "storage_and_privacy": "Only this aggregate projection, source URLs/digests and bounded findings are committed. Public submitter contacts, library barcodes, original Windows source paths, assay-level rows, and molecular data are excluded. Retained metadata hashes identify the observed mutable snapshots; they do not make upstream records immutable or verify untransferred payloads.",
+  "receiving": "Exact diff review and current-base native-hook/strict/privacy/dependency/provider receipts belong to the receiving PR. No parent scientific milestone is completed by this metadata receipt."
+}

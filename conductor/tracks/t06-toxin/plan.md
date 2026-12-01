@@ -73,12 +73,22 @@ increment adds no runtime, workflow, scientific execution or completed milestone
 Keep the original hold until evidence changes it, or record a distinct narrower
 N0/N1 question without relabelling it as genotype-by-venom validation.
 
+The CellGemma planning increment is [received and archived](../../archive/cellgemma_plan_20261202/index.md)
+after PR #78 and its exact receiving-main verification. The
+[three-source metadata continuation](feasibility.md#2-december-continuation--three-priority-source-manifests)
+and [aggregate receipt](../../../research/qualification/t06-source-readiness-2026-12-02.json)
+complete the bounded source-decision batch: PXD041548 has an explicit CC0
+declaration and a 61-file inventory; VenomSeq has 192 matched assay/run metadata
+records with retained paper/deposit discrepancies; the skin deposit has 25 runs
+without donor allocation. Keep the parent scientific tasks and model runtime
+held for the exact source/consumer requirements in that source record.
+
 - Scientific execution owner: **unassigned**; bounded source assessment: current integrator
 - Quantitative branch / pinned head: **none**; source-assessment head bound in its PR/archive
-- Data rights and checksum receipts: public metadata/document hashes recorded in [feasibility](feasibility.md); molecular rights, clinical linkage and scientific admission **unqualified**
+- Data rights and checksum receipts: public metadata/document hashes and affirmative source-policy/licence evidence recorded in [feasibility](feasibility.md); molecular-payload integrity, clinical linkage and analysis-specific admission **unqualified**
 - Biological/numerical baselines: **not run**; metadata/code integration receipts belong in the PR/archive
 - Publication / institutional gate: **unqualified**; source-specific conditions described in feasibility
-- Conductor disposition: bounded source assessment **received and archived**; quantitative/scientific work **held**
+- Conductor disposition: the 28 November source assessment and PR #78 planning increment are **received and archived**; the 2 December source continuation requires its own exact receiving checks before acceptance; quantitative/scientific work **held**
 
 Before marking complete, link exact evidence and obtain the integrator's receiving acknowledgement. Never infer completion from a document or synthetic fixture alone.
 

@@ -134,3 +134,142 @@ or official-device requirements, delay T02/V01, or take ownership of T01/T07's
 active source and backend branches. Source verification and suitable existing
 methods are reused; a solver, port or model API is deferred until a real
 quantitative consumer warrants it.
+
+## 2 December continuation — three priority source manifests
+
+The [CellGemma plan](../../../research/cellgemma-t06-plan-2026-12-02.md) is received
+through [PR #78](https://github.com/edithatogo/rare-venomics/pull/78), with its
+[planning acceptance archived](../../archive/cellgemma_plan_20261202/index.md).
+The owner then authorised the remaining work. This continuation completes the
+bounded metadata source-decision batch on base
+`e2e63531c89cbf5c7344703c12ea8cee85401f3b`. Its
+[aggregate receipt](../../../research/qualification/t06-source-readiness-2026-12-02.json)
+records actual API/document response hashes, failed routes, independent metadata
+checks and the remaining consumer-specific requirements. No molecular payload,
+patient-level table, model weight or inference output was acquired.
+
+### What changed from the initial plan
+
+| Source | Actual metadata now verified | Decision and next missing input |
+|---|---|---|
+| **PXD041548** | PRIDE project, complete 61-file API inventory and matching public directory: 60 RAW and one SEARCH object, **52,750,107,582 declared bytes**. The project explicitly declares **CC0**. The linked checksum manifest covers all 61 file basenames. | Retain a narrower observed urinary host-injury candidate at V01. The authoritative person/specimen/group/technical-repeat crosswalk is not supplied by the inspected inventory; original T06 and CellGemma use stay held. |
+| **GSE126575 / PRJNA522424 / SRP185906** | GEO and SRA independently connect **192 assay/BioSample/experiment/run records** and 192 individual count filenames. The observed deposit has 150 venom-labelled assays, 24 water controls and 18 untreated controls, with two assays in each of 75 treatment/time strata. | Strongest metadata identity mapping of these RNA leads. Actual count semantics, biological repeat structure, source-description discrepancies, independent reference and a supported model task remain unqualified. A processed-count consumer need not wait for an unrelated raw-read workflow. |
+| **PRJNA855360 / SRP384752** | Public project XML and **25 bulk RNA experiments/runs**, all linked to the same BioSample. Twenty libraries have four condition series across five time labels; the other five have control/intervention labels. | A small tissue-response case-study lead. The two donors described in the paper cannot be assigned to the deposited RNA libraries from these records. An existing donor/biopsy/library/control/endpoint crosswalk is the next missing input. |
+
+Primary metadata: [PRIDE project](https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD041548)
+and [files](https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD041548/files);
+[VenomSeq GEO series](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE126575&targ=self&form=text&view=brief),
+[assays](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE126575&targ=gsm&form=text&view=brief)
+and [SRA RunInfo](https://trace.ncbi.nlm.nih.gov/Traces/sra-db-be/runinfo?acc=SRP185906);
+[skin project](https://www.ebi.ac.uk/ena/browser/api/xml/PRJNA855360) and
+[skin SRA RunInfo](https://trace.ncbi.nlm.nih.gov/Traces/sra-db-be/runinfo?acc=SRP384752).
+These are mutable source records; the receipt identifies the exact observed
+responses. Response hashes do not make the upstream record immutable or verify
+any untransferred molecular file.
+
+### PXD041548: affirmative licence and inventory, unresolved linkage
+
+The project and [original article](https://doi.org/10.1371/journal.pntd.0012072)
+describe 10 AKI, 10 non-AKI and 10 healthy-control participants with two technical
+replicates per sample. The paper supplies the stage-2 selection and clinical
+sampling/outcome context. Sixty RAW files agree with the aggregate arithmetic;
+they do not independently establish those group assignments or the mapping to
+people. No standalone sample dictionary or SDRF is listed. Whether a useful
+crosswalk is embedded in the uninspected search output or protein-result
+workbooks remains unknown. Full raw reprocessing also needs its exact reference
+database and parameter inputs, which this listing does not qualify.
+
+The API's checksum fields are empty, but the linked
+[checksum.txt](https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/03/PXD041548/checksum.txt)
+contains 61 entries. Its source names contain Windows directory prefixes.
+`PureWindowsPath.name`, independently checked by replacing backslashes and
+selecting the final path component, gives 61 unique basenames matching the API
+without collisions. No original paths or individual filenames are exported.
+The 40-character hexadecimal digests are compatible with SHA-1, but the file
+does not declare the algorithm. Coverage of a declared checksum list is not
+payload-integrity verification.
+
+PRIDE's own **CC0 declaration** is affirmative source-licence evidence, separate
+from the article's CC BY licence. Selected reference assets, scientific use,
+institutional classification and any future derivative release retain their
+own requirements; no blanket new author permission is inferred. The deposit is
+urinary proteomics, with no verified genotype or RNA input.
+
+### VenomSeq: complete metadata identity, two design discrepancies
+
+All 192 assay records map to BioSample and SRA experiment identifiers, and each
+experiment maps to one run. The GEO filelist names 192 compressed count files
+inside a 22,108,160-byte TAR; the members' declared sizes sum to 21,954,697 bytes.
+A separate count-matrix object's HEAD response declares 3,039,015 bytes. Neither
+object body was read. Do not add TAR-member sizes to the TAR's transfer size or
+treat the archive name `RAW.tar` as evidence that its contents are raw reads.
+
+The deposit describes one IMR-32 cell context, two plate prefixes with 96 assays
+each, and 25 numeric venom-material labels. These are not 192 independent people,
+genotypes or animal specimens. The article's taxon table includes a genus-only
+identification; retain material labels instead of asserting 25 fully resolved
+species. The broader paper's other experiments are not thereby part of this
+192-assay deposit.
+
+Preserve two differences from [the original paper](https://doi.org/10.3390/toxins15070451):
+
+- GEO/ENA and the actual assay grouping support two assays per treatment/time,
+  24 water controls and 18 untreated controls; the paper's Table 2 and section
+  4.5 describe three replicates, 12 water controls and nine untreated controls.
+  Do not infer a missing-assay total or silently correct either source.
+- All 192 archived runs declare `SINGLE`, with no spots with mates. The paper
+  describes demultiplexed paired-end reads. How the deposited representation
+  relates to the original sequencing/barcode arrangement remains unqualified.
+
+The extended ENA file report timed out and its project-linked minimal FASTQ
+report returned HTTP 500. The distinct SRA RunInfo route succeeded. SRA
+`size_MB` values sum to 14,667 provider units; this is not an exact byte count.
+`RunHash`/`ReadHash` are populated metadata fields, not qualified FASTQ checksums.
+Failed ENA retrieval does not mean raw files are absent. Raw-file manifest
+recovery is needed only if raw reprocessing is actually selected; a count-based
+consumer instead needs its selected count bytes, gene/column identity, QC,
+normalisation and control semantics qualified.
+
+The paper and ENA/INSDC policy affirm public scientific reuse. The GEO disclaimer
+request returned a challenge page despite HTTP 200 and is not recorded as a
+successful policy retrieval. Keep the source/owner terms separate from the
+article licence and from institutional or model-use admission. No supported
+whole-venom input representation or checkpoint independence is established.
+
+### Skin RNA: deposited runs do not resolve donor dependence
+
+The [skin study](https://doi.org/10.3390/toxins16060276) reports two skin donors.
+The 25 archive runs all have one shared BioSample, an identical generic sample
+name and empty subject identifiers. Neither pooling nor donor allocation follows
+from that shared identifier. The control/intervention library labels do not
+encode their times, and RunInfo provides no RNA-to-histology/protein crosswalk.
+The qualified independent-donor count for these RNA observations therefore
+remains **unknown**, not two or 25.
+
+All 25 runs declare paired-end bulk RNA on HiSeq 2500. Their 25 run-object URLs
+were not opened; those references are not a FASTQ file count. Rounded `size_MB`
+values sum to 100,337 provider units. Exact FASTQ/submitted-file bytes and checksum
+coverage remain unknown after the bounded ENA failure. NCBI policy supplies an
+affirmative public reuse basis without transferring contributor rights; the
+article licence and `Consent=public` field do not determine a secondary protocol's
+institutional classification or admit a particular model-training/release use.
+
+### Completed checks and precise next decision
+
+An independent Python 3.15.2 metadata check recomputed **20 response/header
+lengths and SHA-256 hashes**, the 61-file inventory/checksum basename join, the
+192-assay accession/count-filename joins and the 25-run shared-BioSample result.
+The first reviewer checksum comparison failed because it compared full Windows
+paths with API basenames; after explicit collision-checked basename extraction,
+the declared comparison passed. No source bytes or scientific claim were changed
+to obtain that result. The receipt preserves challenge/error/timeout outcomes
+and separates header hashes from molecular-body hashes.
+
+This batch resolves public record availability, several inventory/rights facts
+and the next missing inputs. It does **not** complete T06.01/.02's scientific
+qualification or supply the genotype, active-exposure, kinetic or independent
+functional observations required by .03/.04. Keep those holds and the conditional
+CellGemma runtime/quantisation decisions. V01 owns any resulting clinical
+host-injury N0/N1 and analysis; an expression benchmark needs its own compatible
+input and independent reference. No new owner, adapter, workflow, model runtime,
+patient upload, author contact or scientific milestone is introduced.
