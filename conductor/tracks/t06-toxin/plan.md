@@ -110,4 +110,35 @@ outcome analysis occurred; this input/N0 batch has its own receiving checks.
 
 Before marking complete, link exact evidence and obtain the integrator's receiving acknowledgement. Never infer completion from a document or synthetic fixture alone.
 
+### 2 December — N1 preparation and descriptive consumer
+
+The processed-input/N0 increment is [accepted and archived](../../archive/t06_input_n0_20261202/index.md)
+after PR #80. The owner's continuation authorises this bounded next preparation.
+The [prospective N1](n1.md) resolves the design and computational choices, with
+fresh metadata and [method/literature review](../../../research/literature/2026-12-02-t06-n1-review.json).
+It remains **NOT FROZEN** until the run-specific owner, applicable institutional
+disposition, official-device evidence and immediate pre-analysis search/freeze
+are recorded. Original T06.01–.04 remain open.
+
+Fresh source replay confirms six plate/time blocks, each with 25 venom, four
+Water and three Untreated assays. The primary baseline is Water from the same
+plate/time; untreated wells provide one fixed sensitivity. The implementation
+uses base-R descriptive log2(CPM+1) differences and rank/direction/magnitude
+agreement, with a fixed count-only feature filter. No DE significance, model
+runtime, normalization search or biological independence claim is introduced.
+
+The [preparation receipt](../../../research/qualification/t06-n1-preparation-2026-12-02.json)
+records actual fresh metadata, synthetic Python/R checks, failed local setup
+gates and independent review. The receiving PR owns the exact hosted hook,
+strict/privacy/provider and synthetic-container evidence. The small hosted R
+job uses only invented data; the existing trusted manual local workflow has
+an opt-in T06 native-R check. Neither workflow registration nor owner-device
+execution is claimed. Other stream owners and dependency milestones are unchanged.
+
+| Next batch | Entry / work | Exit |
+|---|---|---|
+| Preparation receiving | Review exact source/protocol/code and actual synthetic outputs; all unchanged required PR checks plus T06 synthetic qualification. | Protected merge and actual receiving-main receipts. Archive this preparation only after acceptance; preserve scientific parent. |
+| Run-specific N1 freeze | Accountable operator, applicable source/institutional disposition, actual official-device T06 synthetic receipt, pinned original counts/design and refreshed targeted review. | Immutable dated protocol/run identity, with the defined feature/QC/control/metric rules; no outcome-driven revision. |
+| Descriptive execution / N2 | Execute only the fixed admitted benchmark, retain complete primary/sensitivity rows and local diagnostics. | Honest reproducibility findings, unknown/negative outcomes and N2 benchmark/combine/stop decision. No clinical or genotype-mechanism milestone closure. |
+
 
