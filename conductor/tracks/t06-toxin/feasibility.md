@@ -5,6 +5,11 @@ Assessed **28 November 2026 (Australia/Brisbane)** against repository main
 specified in [plan Batch A](plan.md#feasibility-first-batches), an N0/dependency
 input. It is not a completed scientific N0/N1 review, model run or admission.
 
+The initial assessment below is historical. The latest
+[processed-input qualification](#2-december-continuation--processed-inputs-and-n0)
+and [dated N0](n0.md) record subsequently authorised bounded acquisition and a
+narrower benchmark decision; no N1 or outcome analysis is completed.
+
 ## Decision
 
 **Retain a descriptive complement-pathway consumer; hold quantitative
@@ -273,3 +278,71 @@ CellGemma runtime/quantisation decisions. V01 owns any resulting clinical
 host-injury N0/N1 and analysis; an expression benchmark needs its own compatible
 input and independent reference. No new owner, adapter, workflow, model runtime,
 patient upload, author contact or scientific milestone is introduced.
+
+## 2 December continuation — processed inputs and N0
+
+After the metadata batch was [received through PR #79](../../archive/t06_source_readiness_20261202/index.md),
+the owner explicitly authorised the recommended bounded processed-input and
+supplement inspection. This continuation on base
+`bc1ba19010e43d780f72f0b65bc62174b2327f8d` records actual molecular acquisitions
+and administrative structural qualification. Its [aggregate input receipt](../../../research/qualification/t06-input-readiness-2026-12-02.json)
+contains exact bytes/hashes, retrieval times, source selectors, tools, diagnostics
+and independent checks. Raw matrices, assay rows, peptide rows and source machine
+paths are excluded from this public projection.
+
+| Source | Observed input evidence | Current consumer and limit |
+|---|---|---|
+| VenomSeq processed counts | Gzip **3,039,015 bytes**, full CRC/UTF-8 pass; **25,132 × 192** rectangular nonnegative-integer matrix. All 192 columns join uniquely to GEO after explicit well-number zero-padding normalization. Author map resolves **25,000/25,040** numeric IDs; 40 unresolved and 92 ERCC separate. | Structure and recorded assay linkage qualified. Provisionally select conventional within-deposit reproducibility/robustness at [N0](n0.md). Biological repeat semantics, control/QC/design and N1 remain; no raw-read requirement for this consumer. |
+| PXD041548 published workbooks | Two official PLOS workbooks; S001 has **2,168** identification loci. S002's three Total sheets contain **740/616/532** loci with identical 30-column order; coherent union **863 × 30**, with **11,733** positive numeric strings and **14,157** empty strings. | Limited published-result audit feasible. Keep blanks missing. The **863 represented / 1,190 paper-reported quantified / 2,168 identified** scopes remain unexplained; do not claim a recovered complete quantified matrix. V01 owns any clinical analysis. |
+| PXD041548 selected SEARCH | One complete **21,493,014-byte** Comet text object, **134,023** PSM rows with 20 fields. Computed SHA-1 equals its unique named provider entry. No additional sample/group/repeat dictionary. | Only this acquired SEARCH object's integrity is verified; 60 RAW files remain unchecked. One RAW stem is linked, but study-wide person/technical-pair mapping and exact reference bytes are absent. It does not resolve the workbook scope. |
+| Skin supplement | Official ZIP contains one seven-page PDF. Figure S1's text and image describe histology/RNA biopsy allocation and culture-medium endpoints. | Design-level linkage only; no donor/biopsy/library/run/endpoint crosswalk. Hold donor-aware or linked-endpoint inference; no RNA payload acquired. |
+
+Proteomics group-code interpretation is **inferred from the author's labelled
+Venn-sheet membership**, with ten columns per group prefix. It is not an
+independently supplied person dictionary. New contrasts need selection, missingness
+and aggregation semantics; a RAW crosswalk is necessary for raw reprocessing or
+claims depending on it, not every audit of the existing result subset.
+
+### CellGemma consumer decision
+
+Pinned release `6212145e0131d3744171739ea5232afc6aaa7c76` describes residual
+perturbation-response prediction using ranked source genes and a baseline-prior
+regime, with assay-specific numeric reconstruction. Its **13 released decoders
+include L1000 but no PLATE-Seq**. L1000 calibration does not qualify bulk RNA-seq
+count decoding; the inspected release also does not establish a whole-venom
+mixture representation. Profile-only cell annotation appears in pretraining,
+without a qualified released task for this known IMR-32 bulk context.
+**Skip prediction, adaptation and quantisation for this consumer.**
+
+The complete added-token array was parsed from a **6,291,456-byte HTTP 206 prefix**
+of the tokenizer; the full tokenizer was not transferred or executed. It yields
+**19,881** native gene strings, including 160 with lower reused token IDs.
+Historical author symbols match **18,318** literally and **18,537** after only
+required uppercasing: **74.148% of 25,000 mapped symbols**, or **93.2398% of the
+native vocabulary**, with no case collisions. This is identifier coverage,
+not current annotation validation, expression coverage or model performance.
+
+The [prior-use receipt](../../../research/literature/2026-12-02-t06-prior-use.json)
+records a shared **GSE92742** resource between CellGemma LINCS training and
+original VenomSeq CMap/drug comparisons. It does not prove VenomSeq assays entered
+training, but prevents calling reference-derived labels independent validation
+without record/split exclusions. It also retains a published GSE126575 reuse
+claim with unresolved clinical-sample wording; no clinical validation is inferred.
+
+### Verification and next action
+
+Python 3.15.2 independently rederived count/column/map/vocabulary results,
+workbook union/cells through OOXML, selected SEARCH schema and named provider
+checksum equality, skin ZIP membership and **18** retained object/metadata
+size/SHA-256 comparisons. Initial CRLF-title and provider checksum-layout parser
+assumptions failed and were corrected to observed formats; source bytes and
+scientific criteria were unchanged. Source reviewers separately used the recorded
+existing Python 3.12.16 workbook/PDF/model-document tools. No dependency was added.
+
+The [N0 decision](n0.md) is narrow / benchmark-only. Prepare a conventional
+protocol with exact control/plate/time, feature/QC, method, agreement/uncertainty
+and applicable execution rules at N1. Original T06 genotype/mechanistic requirements
+remain held. Public-source reuse evidence supports this inspection; institutional
+status and actual-device acceptance remain separate, without a blanket new
+author-permission requirement. No scientific comparison, model run, new workflow,
+paid compute, author contact or parent milestone was completed.

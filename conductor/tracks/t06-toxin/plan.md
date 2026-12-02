@@ -83,12 +83,30 @@ records with retained paper/deposit discrepancies; the skin deposit has 25 runs
 without donor allocation. Keep the parent scientific tasks and model runtime
 held for the exact source/consumer requirements in that source record.
 
+The metadata increment is now [received and archived](../../archive/t06_source_readiness_20261202/index.md)
+after PR #79 and exact receiving-main checks. The owner subsequently authorised
+bounded processed-input inspection. The
+[input receipt](../../../research/qualification/t06-input-readiness-2026-12-02.json)
+and [N0 decision](n0.md) record actual count/supplement acquisition, independently
+verified structure and a **narrow / benchmark-only** disposition. VenomSeq's
+conventional within-deposit reproducibility question is provisionally selected;
+CellGemma prediction, adaptation and quantisation are **skipped for these inputs**
+because the inspected task/decoder contract does not qualify them. No alternative
+foundation model is selected. PXD041548 supports a limited published-result audit;
+the skin donor crosswalk and original T06 genotype/mechanistic gap persist.
+
+Next prepare the conventional N1 protocol: recorded control/plate/time and repeat
+handling, features/QC, qualified method and simplest baseline, agreement/uncertainty
+rules and applicable execution requirements. Other studies' crosswalks, raw-read
+recovery and a CellGemma BF16 reference are not prerequisites. No N1 freeze or
+outcome analysis occurred; this input/N0 batch has its own receiving checks.
+
 - Scientific execution owner: **unassigned**; bounded source assessment: current integrator
 - Quantitative branch / pinned head: **none**; source-assessment head bound in its PR/archive
-- Data rights and checksum receipts: public metadata/document hashes and affirmative source-policy/licence evidence recorded in [feasibility](feasibility.md); molecular-payload integrity, clinical linkage and analysis-specific admission **unqualified**
+- Data rights and checksum receipts: affirmative source-policy evidence and bounded processed-object hashes/structural checks recorded in [feasibility](feasibility.md); actual selected SEARCH SHA-1 matches its provider entry. Unacquired raw collections, clinical linkage and analysis-specific admission remain **unqualified**.
 - Biological/numerical baselines: **not run**; metadata/code integration receipts belong in the PR/archive
 - Publication / institutional gate: **unqualified**; source-specific conditions described in feasibility
-- Conductor disposition: the 28 November source assessment and PR #78 planning increment are **received and archived**; the 2 December source continuation requires its own exact receiving checks before acceptance; quantitative/scientific work **held**
+- Conductor disposition: the 28 November source assessment and PRs #78/#79 are **received and archived**. This processed-input/N0 increment has separate receiving checks; its decision is **narrow / benchmark-only**, with original quantitative T06 and scientific execution **held**.
 
 Before marking complete, link exact evidence and obtain the integrator's receiving acknowledgement. Never infer completion from a document or synthetic fixture alone.
 

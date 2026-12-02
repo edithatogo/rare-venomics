@@ -25,3 +25,5 @@
 - [T05 — MethylGPT artifact and source readiness](t05_methylgpt_artifact_readiness_20261129/index.md): #61 exact receiving and synthetic PPCA diagnostics; actual pretrained core, independent reference, device and parent science remain held.
 
 - [CellGemma / T06 planning increment](cellgemma_plan_20261202/index.md): PR #78 received on the exact tested tree with passing receiving-main verification; task-matched evaluation, source-gap branches and optional quantisation are documented. Parent scientific tasks and actual model execution remain held.
+
+- [T06 — Three-source metadata readiness](t06_source_readiness_20261202/index.md): PR #79 received with actual native-hook/strict artifacts and exact receiving-main checks; PXD041548, VenomSeq and skin archive inventories qualified. Later processed-input/N0 work has its own receipt; parent scientific work remains open.

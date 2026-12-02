@@ -12,6 +12,16 @@ now records actual inventories, source-policy evidence and unresolved linkage;
 its [response/hash receipt](qualification/t06-source-readiness-2026-12-02.json)
 updates the initial availability statements below without admitting an analysis.
 
+Latest continuation: the owner authorised bounded processed-input inspection.
+The [input qualification](qualification/t06-input-readiness-2026-12-02.json) and
+[T06 N0 decision](../conductor/tracks/t06-toxin/n0.md) now provisionally select a
+conventional VenomSeq reproducibility benchmark and **skip CellGemma prediction,
+adaptation and quantisation for that consumer**. No released PLATE-Seq decoder or
+qualified whole-venom representation was established. Counts and selected
+supplements were actually acquired for structural checks; the no-payload scope
+statements below describe the historical planning increment only. General model
+options below remain conditional for a different eligible future task.
+
 ## Recommended decision
 
 Add **CellGemma as a conditional human expression-model candidate**. First
