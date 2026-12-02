@@ -71,12 +71,12 @@
   },
   "python_design_checks": {
     "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python -m unittest discover -s scripts/tests -p test_venomseq_design.py",
-    "tests": 4,
+    "tests": 5,
     "exit_code": 0,
     "python": "3.15.2",
     "type_check": "Pyright: zero errors, warnings and information messages",
     "coverage": {
-      "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python -m coverage run --data-file artifacts/verification/t06-design.coverage --branch --source=venomseq_design -m unittest discover -s scripts/tests -p test_venomseq_design.py",
+      "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python -m coverage run --data-file artifacts/verification/t06-design-cleanup.coverage --branch --source=venomseq_design -m unittest discover -s scripts/tests -p test_venomseq_design.py",
       "status": "passed",
       "statement_count": 91,
       "statements_missing": 2,
@@ -84,6 +84,30 @@
       "partial_branches": 2,
       "coverage_percent_rounded": 97,
       "scope": "New source-design module only; separate from whole-project and provider coverage gates"
+    },
+    "interruption_regression": {
+      "failure_point": "Receipt writing after design.csv exists in a newly created output directory",
+      "exceptions": [
+        "OSError",
+        "RuntimeError",
+        "KeyboardInterrupt",
+        "MemoryError"
+      ],
+      "before_fix": {
+        "tests": 5,
+        "failed_subcases": [
+          "RuntimeError",
+          "KeyboardInterrupt",
+          "MemoryError"
+        ]
+      },
+      "after_fix": {
+        "tests": 5,
+        "exit_code": 0,
+        "elapsed_seconds": 0.033
+      },
+      "behavior": "Remove only newly created incomplete output and re-raise the original exception; existing-directory creation remains outside the cleanup scope.",
+      "independent_review": "Exact fix and regression reviewed; no blocker, no scientific/source decision changed."
     }
   },
   "local_r_synthetic": {
@@ -161,7 +185,8 @@
   "diagnostics_preserved": [
     "Initial Python test failed because the new module was not yet implemented; four tests subsequently passed.",
     "Initial layout formula assumed row-major within each block; actual-source replay failed before output. Original Table A1 and fresh source show column-major A-H then columns. Corrected implementation and independent anchor tests passed; source bytes and control-selection rules unchanged.",
-    "Initial R source passed 34 rejected cases; final source adds integer-total boundary and whitespace guards, passed 40. The final hash-bound evidence is the accepted local synthetic result."
+    "Initial R source passed 34 rejected cases; final source adds integer-total boundary and whitespace guards, passed 40. The final hash-bound evidence is the accepted local synthetic result.",
+    "Automated review found incomplete cleanup after a non-OSError during output writing. A focused regression reproduced three failing interruption cases; the reviewed cleanup-only fix passed all five Python tests and preserved no-overwrite behavior. The initial successful hosted tree is retained as superseded evidence, not final acceptance."
   ],
   "independent_review": {
     "source_design": "Fresh 192-record metadata and original Table A1 review completed; no biological-independence inference.",
@@ -286,5 +311,31 @@
       }
     ],
     "rest_of_workflow_byte_identical_to_HEAD": true
+  },
+  "initial_hosted_candidate": {
+    "status": "All initial hosted gates passed; this tree is superseded by the reviewed interruption-cleanup fix and requires fresh final-candidate gates.",
+    "pr": 81,
+    "head": "525a185db7b08f979ace840d0badb53a3b691ae3",
+    "candidate": "4ecf7ccccafd88b2d8954985c58b19cc7029f776",
+    "tree": "15c9e13725a0cf57a7ac427d3618899139a1011b",
+    "strict_run": 46823368287,
+    "strict_artifact": 15576706909,
+    "strict_artifact_bytes": 258881,
+    "strict_artifact_sha256": "170bfdd8c50c8c572aa9573ad89f6dc9d3018fdab6045b5ef4fff31e82b7f464",
+    "zip_crc_all_valid": true,
+    "strict_checks_passed": 34,
+    "strict_elapsed_seconds": 183.414,
+    "native_hook_passed": true,
+    "native_replay_commit": "13a33d0bbf03d1fa23894ee63a6af3e698ec321f",
+    "privacy_and_dependency_checks": "passed",
+    "provider_patch_coverage_percent": 95.6,
+    "synthetic_run": 46823368345,
+    "synthetic_artifact": 15576316737,
+    "synthetic_artifact_bytes": 1757,
+    "synthetic_artifact_sha256": "7d3536937a81ae681f1ed609420a50e86560c3649e45889b3b0226a9a2422e19",
+    "synthetic_r_version": "4.5.2",
+    "synthetic_rejected_cases": 40,
+    "scientific_acceptance": false,
+    "official_owner_device_accepted": false
   }
 }

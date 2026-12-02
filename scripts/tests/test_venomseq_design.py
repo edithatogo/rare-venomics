@@ -146,6 +146,21 @@ class VenomSeqDesignTests(unittest.TestCase):
             self.source.unlink()
             self.assertEqual(design.main(), 2)
 
+    def test_interrupted_receipt_write_removes_only_new_output(self):
+        for error_type in (OSError, RuntimeError, KeyboardInterrupt, MemoryError):
+            output = self.root / error_type.__name__
+            failure = error_type("simulated receipt interruption")
+            with (
+                self.subTest(error_type=error_type.__name__),
+                patch.object(design, "SOURCE_BYTES", len(self.raw)),
+                patch.object(design, "SOURCE_SHA256", hashlib.sha256(self.raw).hexdigest()),
+                patch.object(Path, "write_text", side_effect=failure),
+            ):
+                with self.assertRaises(error_type) as raised:
+                    design.prepare(self.source, output)
+                self.assertIs(raised.exception, failure)
+                self.assertFalse(output.exists())
+
 
 if __name__ == "__main__":
     unittest.main()

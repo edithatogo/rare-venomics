@@ -121,11 +121,12 @@ def prepare(metadata: Path, output: Path) -> dict[str, object]:
         "independent_biological_units": None,
         "scope": "Pinned public metadata and plate-layout checks; no counts or outcome analysis",
     }
+    # Create before the cleanup scope so an existing directory is never removed.
     output.mkdir()
     try:
         (output / "design.csv").write_bytes(payload)
         (output / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
-    except OSError:
+    except BaseException:
         shutil.rmtree(output)
         raise
     return receipt
