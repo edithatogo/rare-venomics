@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "date_local": "2026-12-02",
+  "timezone": "Australia/Brisbane",
+  "base_revision": "f05308f32238a592f2b9ba2bc7af7931c61f0862",
+  "scope": "Prospective N1, fresh public metadata and invented-data numerical implementation; no molecular outcome analysis",
+  "status": "prepared; exact candidate and receiving evidence belong to the integration PR",
+  "protocol": "conductor/tracks/t06-toxin/n1.md",
+  "source_design": {
+    "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE126575&targ=gsm&form=text&view=brief",
+    "bytes": 588248,
+    "sha256": "5d7c6c616b85e765c545affeca1a2cf0dbd5ade5fb20c945e94843d4cf741bd2",
+    "fresh_bytes_match_accepted_pin": true,
+    "python": "3.15.2",
+    "exit_code": 0,
+    "assays": 192,
+    "paired_comparisons": 75,
+    "blocks": [
+      {
+        "plate": "V1",
+        "time_h": 6,
+        "venom": 25,
+        "water": 4,
+        "untreated": 3
+      },
+      {
+        "plate": "V1",
+        "time_h": 24,
+        "venom": 25,
+        "water": 4,
+        "untreated": 3
+      },
+      {
+        "plate": "V1",
+        "time_h": 36,
+        "venom": 25,
+        "water": 4,
+        "untreated": 3
+      },
+      {
+        "plate": "V2",
+        "time_h": 6,
+        "venom": 25,
+        "water": 4,
+        "untreated": 3
+      },
+      {
+        "plate": "V2",
+        "time_h": 24,
+        "venom": 25,
+        "water": 4,
+        "untreated": 3
+      },
+      {
+        "plate": "V2",
+        "time_h": 36,
+        "venom": 25,
+        "water": 4,
+        "untreated": 3
+      }
+    ],
+    "local_design_sha256": "3562a526ebcadbf595286f4eb9858db1157ff051bb09f84b9bd31ea7b7fc6eaa",
+    "public_projection": "Aggregate counts and provenance only; original metadata and 192-row design remain outside Git.",
+    "original_method_code": {
+      "revision": "da33865a3642a1f646745f08a767d570439668f0",
+      "consumer_blob": "9ac6e6222242d67768e43c3955dfd842a57add61",
+      "readme_blob": "884b8df15c844ae5ee41e723582e941936d5bde3",
+      "example_blob": "eb7f8edd08182a5368c9ac31903bd67d2defca52",
+      "finding": "Inspected tree/code consumes precomputed signatures; exact count-to-DESeq2 implementation/design not recovered."
+    }
+  },
+  "python_design_checks": {
+    "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python -m unittest discover -s scripts/tests -p test_venomseq_design.py",
+    "tests": 4,
+    "exit_code": 0,
+    "python": "3.15.2",
+    "type_check": "Pyright: zero errors, warnings and information messages",
+    "coverage": {
+      "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python -m coverage run --data-file artifacts/verification/t06-design.coverage --branch --source=venomseq_design -m unittest discover -s scripts/tests -p test_venomseq_design.py",
+      "status": "passed",
+      "statement_count": 91,
+      "statements_missing": 2,
+      "branches": 28,
+      "partial_branches": 2,
+      "coverage_percent_rounded": 97,
+      "scope": "New source-design module only; separate from whole-project and provider coverage gates"
+    }
+  },
+  "local_r_synthetic": {
+    "command": "R --vanilla --slave --file=scripts/tests/test_venomseq_benchmark.R --args scripts/venomseq_benchmark.R",
+    "started_at_utc": "2026-12-02T06:01:59.636656+00:00",
+    "elapsed_seconds": 2.311685,
+    "exit_code": 0,
+    "invalid_cases_rejected": 40,
+    "input_hashes": {
+      "scripts/venomseq_benchmark.R": {
+        "bytes": 6993,
+        "sha256": "473e98b18b3db187c9f57332e987524b5edd54c1fe5d4c7b36e5d93f7c606f14"
+      },
+      "scripts/tests/test_venomseq_benchmark.R": {
+        "bytes": 8185,
+        "sha256": "09b0fc7cd600fe75d41d65371c08df8acb06c8c82a2a89c9b0f72cd777712708"
+      }
+    },
+    "inputs_unchanged": true,
+    "r_version": "4.5.0",
+    "platform": "Debian 13 x86-64",
+    "packages": "base R only; compiler_4.5.0 namespace",
+    "blas_lapack": "System BLAS/LAPACK 3.12.0 reported by sessionInfo",
+    "stdout_sha256": "daa28683b369210839a407a999b7245ea9236f0e07eb5223b7393f0183eca8f8",
+    "stderr_empty": true,
+    "runtime_package": {
+      "source": "https://deb.debian.org/debian/pool/main/r/r-base/r-base-core_4.5.0-3_amd64.deb",
+      "version": "4.5.0-3",
+      "bytes": 28626144,
+      "sha256": "6c529a906d2a26cf78e6c24eaa96e0bbd061b032e6c824f9a61e5f313353b155",
+      "package_index_sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412",
+      "release_sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
+      "release_signature_verified": true,
+      "architecture": "amd64"
+    },
+    "runtime_note": "Verified Debian signed release -> index -> package; scratch extraction with relocated extracted configuration symlinks, no system installation or package scripts.",
+    "limits": "Local synthetic diagnostic only; different from pinned hosted reference container and not an official owner-device run."
+  },
+  "local_strict_baseline": {
+    "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py --deep --output artifacts/verification/n1-baseline",
+    "status": "failed",
+    "source_revision": "f05308f32238a592f2b9ba2bc7af7931c61f0862",
+    "elapsed_seconds": 26.933,
+    "failed_checks": [
+      "rust-version",
+      "cargo-llvm-cov-version",
+      "cargo-audit-version",
+      "gitleaks-version",
+      "actionlint-version",
+      "workflow-lint",
+      "rust-format",
+      "rust-clippy",
+      "rust-test-debug",
+      "rust-test-release",
+      "rust-doctests",
+      "rust-docs",
+      "harness-tests",
+      "limma-consumer-contract",
+      "rust-coverage",
+      "rust-advisories",
+      "rust-coverage-xml",
+      "patch-coverage",
+      "rust-dependency-inventory",
+      "source-secrets",
+      "history-secrets",
+      "artifact-rust-lcov.info",
+      "artifact-rust-coverage.xml"
+    ],
+    "cause": "Fresh workspace lacked Rust/rustup, cargo audit/coverage, Gitleaks and actionlint; dependent harness/receiving/coverage checks consequently failed. Actual receipt retained; no full local strict pass claimed."
+  },
+  "local_hook_installation": {
+    "exit_code": 2,
+    "reason": "Pinned external privacy-root/privacy-python/Gitleaks paths unavailable; existing authorised hosted actual-native-hook replay is required before acceptance."
+  },
+  "diagnostics_preserved": [
+    "Initial Python test failed because the new module was not yet implemented; four tests subsequently passed.",
+    "Initial layout formula assumed row-major within each block; actual-source replay failed before output. Original Table A1 and fresh source show column-major A-H then columns. Corrected implementation and independent anchor tests passed; source bytes and control-selection rules unchanged.",
+    "Initial R source passed 34 rejected cases; final source adds integer-total boundary and whitespace guards, passed 40. The final hash-bound evidence is the accepted local synthetic result."
+  ],
+  "independent_review": {
+    "source_design": "Fresh 192-record metadata and original Table A1 review completed; no biological-independence inference.",
+    "method_and_code": "Independent method review found no blocking statistical issue; original-analysis comparison and diagnostic-retention clarifications applied.",
+    "runtime": "Separate runtime agent verified signed package source, exact before/after R hashes and actual synthetic execution.",
+    "manual_workflow": "Separate runtime agent executed the exact new inline Python step with native Rscript and missing-R cases. Source hashes, failure retention and default-false/main-only guards verified; simulated GitHub environment, not a hosted or official-device run."
+  },
+  "dependency_decision": {
+    "retain": [
+      "Existing Python standard-library source/IO checks",
+      "Base R vector/statistics functions and existing reference image"
+    ],
+    "defer": [
+      "DE inference packages",
+      "TMM comparison",
+      "macpie framework",
+      "Rust statistical port",
+      "CellGemma/model runtimes",
+      "GPU/quantisation"
+    ],
+    "new_python_dependencies": false,
+    "new_r_packages": false
+  },
+  "acceptance_boundaries": {
+    "n1_frozen": false,
+    "scientific_acceptance": false,
+    "official_owner_device_accepted": false,
+    "institutional_determination_obtained": false,
+    "real_count_matrix_processed_in_this_increment": false,
+    "model_executed": false
+  },
+  "next_execution_record": [
+    "Accountable operator and applicable institutional/source disposition",
+    "Actual native T06 synthetic test on selected official self-hosted device",
+    "Immediate targeted review, source/runtime checks and immutable dated N1 freeze",
+    "Fixed admitted expression analysis, complete outputs and N2 assessment"
+  ],
+  "manual_workflow_step_diagnostic": {
+    "scope": "Exact inline Python body diagnostic with simulated GitHub environment; not Actions or owner-device execution",
+    "python": "3.15.2 (main, Nov 11 2026, 00:19:20) [Clang 23.1.3 ]",
+    "workflow_sha256": "14b21d513a871c33a7780f4e230afd947defbfd3fe80b46fac2e91b9016b8299",
+    "inline_python_sha256": "f6e4b0ef5390561e271994e1c8f95010ed4a2b75df5ba61bc6d43afeaed5aeeb",
+    "rscript_sha256": "cb6ccb7e46660cd4fa01fed6795def022b56441bb83726f8ca2c59828b5b3b36",
+    "r_engine_sha256": "b2884f67c48931db99a731821742d11e7a9df9d94e693d3e9fab5b878ff778a1",
+    "rscript_relocation": "Unmodified native Rscript; RHOME/bin/R symlink targets verified native R engine, R_HOME supplies extracted libraries; no wrapper/stub",
+    "default_opt_in_false": true,
+    "main_only_guard_retained": true,
+    "always_retention_step_retained": true,
+    "repository_files_unchanged": true,
+    "official_owner_device_accepted": false,
+    "scientific_acceptance": false,
+    "cases": [
+      {
+        "case": "success",
+        "process_exit_code": 0,
+        "receipt": {
+          "status": "passed",
+          "exit_code": 0,
+          "sources_unchanged": true,
+          "source_sha256": {
+            "scripts/venomseq_benchmark.R": "473e98b18b3db187c9f57332e987524b5edd54c1fe5d4c7b36e5d93f7c606f14",
+            "scripts/tests/test_venomseq_benchmark.R": "09b0fc7cd600fe75d41d65371c08df8acb06c8c82a2a89c9b0f72cd777712708"
+          },
+          "source_revision": "f05308f32238a592f2b9ba2bc7af7931c61f0862",
+          "github_run_id": "local-diagnostic-t06-success",
+          "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+          "architecture": "x86_64",
+          "command": [
+            "Rscript",
+            "--vanilla",
+            "scripts/tests/test_venomseq_benchmark.R",
+            "scripts/venomseq_benchmark.R"
+          ],
+          "elapsed_seconds": 2.7141407889998845,
+          "log_sha256": "a4ed861e4c26e9e4159dad0a59a0585f851a94b3c8c9c43beb2703825413b557",
+          "peak_memory_bytes": null,
+          "scope": "T06 invented-data device check only",
+          "scientific_acceptance": false
+        },
+        "retained_files": [
+          "receipt.json",
+          "test.log"
+        ],
+        "receipt_sha256": "64ef05e29a44dce980a6b6b0d8221a469e7145c58ddae9f0dbd7d1099657122a",
+        "log_bytes": 873,
+        "stderr": ""
+      },
+      {
+        "case": "missing-r",
+        "process_exit_code": 1,
+        "receipt": {
+          "status": "failed",
+          "exit_code": 1,
+          "sources_unchanged": true,
+          "source_sha256": {
+            "scripts/venomseq_benchmark.R": "473e98b18b3db187c9f57332e987524b5edd54c1fe5d4c7b36e5d93f7c606f14",
+            "scripts/tests/test_venomseq_benchmark.R": "09b0fc7cd600fe75d41d65371c08df8acb06c8c82a2a89c9b0f72cd777712708"
+          },
+          "source_revision": "f05308f32238a592f2b9ba2bc7af7931c61f0862",
+          "github_run_id": "local-diagnostic-t06-missing-r",
+          "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+          "architecture": "x86_64",
+          "command": [
+            "Rscript",
+            "--vanilla",
+            "scripts/tests/test_venomseq_benchmark.R",
+            "scripts/venomseq_benchmark.R"
+          ],
+          "elapsed_seconds": 0.0007126629998310818,
+          "log_sha256": "f9115c28346e65f8d030fe3a24c76d85708cb1d4c9d02db32edc12fb9196c5c6",
+          "peak_memory_bytes": null,
+          "scope": "T06 invented-data device check only",
+          "scientific_acceptance": false
+        },
+        "retained_files": [
+          "receipt.json",
+          "test.log"
+        ],
+        "receipt_sha256": "e070e52593ace1ec70c52a2032e3ebff45bc5ee73853fe0afa54c113c1afc818",
+        "log_bytes": 52,
+        "stderr": ""
+      }
+    ],
+    "rest_of_workflow_byte_identical_to_HEAD": true
+  }
+}
