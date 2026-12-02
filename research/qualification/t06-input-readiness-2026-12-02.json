@@ -1,0 +1,667 @@
+{
+  "record_version": 1,
+  "assessment_date": "2026-12-02",
+  "assessment_timezone": "Australia/Brisbane",
+  "prepared_utc": "2026-12-02T00:20:34.067249+00:00",
+  "repository_base": "bc1ba19010e43d780f72f0b65bc62174b2327f8d",
+  "authorization": {
+    "user_direction": "I authorise you to proceed with your recommendations.",
+    "scope": "Bounded acquisition and structural qualification of the selected public processed counts, official article supplements, one identified PRIDE SEARCH object and necessary author/model metadata. This continues the accepted metadata batch; actual molecular objects were read.",
+    "scientific_inference_or_publication_authorization_inferred": false
+  },
+  "prior_source_receipt": "research/qualification/t06-source-readiness-2026-12-02.json",
+  "n0_receipt": "conductor/tracks/t06-toxin/n0.md",
+  "prior_use_receipt": "research/literature/2026-12-02-t06-prior-use.json",
+  "source_assets": [
+    {
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE126nnn/GSE126575/suppl/GSE126575_venomseq_25venoms-vs-imr32_counts.csv.gz",
+      "retrieval_started_utc": "2026-12-02T00:00:07.576704+00:00",
+      "retrieval_finished_utc": "2026-12-02T00:00:15.240738+00:00",
+      "http_status": 200,
+      "status": "acquired_and_format_probe_passed",
+      "compressed_bytes": 3039015,
+      "compressed_sha256": "1877765d38ca56f6e1fc1c18965647222f6e026eb6821ec7b9a3dcaaceb003d4",
+      "uncompressed_bytes": 11833609,
+      "uncompressed_sha256": "4720da8e2eebaf720b1b60a2ebc09a5723b3de08b24ab1f8f13d53470d4a3951",
+      "declared_content_length": "3039015",
+      "id": "GSE126575_processed_count_gzip"
+    },
+    {
+      "id": "VenomSeq_author_symbol_map",
+      "source_url": "https://raw.githubusercontent.com/jdromano2/venomseq/da33865a3642a1f646745f08a767d570439668f0/venomseq/data/symbol_map.csv",
+      "revision": "da33865a3642a1f646745f08a767d570439668f0",
+      "bytes": 1305977,
+      "sha256": "79a480312eec4616334b9dc802a4fbc79cbae1170e8f8e5fcfd4a0173ec31714",
+      "git_blob_sha1": "6036ff06d131bfbda1fc9e2d4973d9de8e9e970e",
+      "git_blob_matches_pinned_tree": true
+    },
+    {
+      "id": "pride_s001",
+      "source_url": "https://journals.plos.org/plosntds/article/file?type=supplementary&id=10.1371/journal.pntd.0012072.s001",
+      "request_started_at_utc": "2026-12-01T23:59:35.724706+00:00",
+      "request_finished_at_utc": "2026-12-01T23:59:45.778608+00:00",
+      "method": "GET",
+      "http_status": 200,
+      "status": "retrieved",
+      "response_bytes": 357982,
+      "sha256": "8c55fa053526e15ff34adf30576f9589832c00b42e60b82b228ad86b246bba17",
+      "declared_content_length": "357982"
+    },
+    {
+      "id": "pride_s002",
+      "source_url": "https://journals.plos.org/plosntds/article/file?type=supplementary&id=10.1371/journal.pntd.0012072.s002",
+      "request_started_at_utc": "2026-12-01T23:59:35.725337+00:00",
+      "request_finished_at_utc": "2026-12-01T23:59:45.747113+00:00",
+      "method": "GET",
+      "http_status": 200,
+      "status": "retrieved",
+      "response_bytes": 825630,
+      "sha256": "aa78293d8852809c6a77249908874e0d08ba97b34e6c017fd432d8b48ae820aa",
+      "declared_content_length": "825630"
+    },
+    {
+      "id": "skin_s1_landing",
+      "source_url": "https://www.mdpi.com/article/10.3390/toxins16060276/s1",
+      "request_started_at_utc": "2026-12-01T23:59:35.725822+00:00",
+      "request_finished_at_utc": "2026-12-01T23:59:45.711324+00:00",
+      "method": "GET",
+      "http_status": 200,
+      "status": "retrieved",
+      "response_bytes": 1280254,
+      "sha256": "e7f4db9bca5d6fba5538491c1c109245f5792ce91d69a075b36d242c596db1f2",
+      "declared_content_length": "1280254"
+    },
+    {
+      "id": "pride_search_prefix",
+      "request_started_at_utc": "2026-12-02T00:04:35.719936+00:00",
+      "request_finished_at_utc": "2026-12-02T00:04:45.310610+00:00",
+      "method": "GET",
+      "http_status": 206,
+      "status": "retrieved_prefix_only",
+      "response_bytes_read": 65536,
+      "sha256": "1af91a7849e4277225f72ea1f4ce3ef9a50b994e6f1be640a744406f2eb73c7e",
+      "content_range": "bytes 0-65535/21493014",
+      "requested_range": "bytes=0-65535",
+      "payload_complete": false,
+      "source_selector": {
+        "project": "PXD041548",
+        "manifest_url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD041548/files",
+        "rule": "unique fileCategory.value SEARCH entry and its publicFileLocations; basename deliberately omitted from public projection"
+      }
+    },
+    {
+      "id": "pride_search_complete",
+      "request_started_at_utc": "2026-12-02T00:05:44.271993+00:00",
+      "request_finished_at_utc": "2026-12-02T00:06:19.350862+00:00",
+      "method": "GET",
+      "http_status": 200,
+      "status": "retrieved",
+      "actual_bytes": 21493014,
+      "sha256": "d6a5ad7eaacb7efb3dec466fc387706cf366d47abb16c07dec889a6645d5a977",
+      "sha1": "8a0e0cc403326e7be2e15983053636eefcee0a24",
+      "content_range": null,
+      "payload_complete": true,
+      "source_selector": {
+        "project": "PXD041548",
+        "manifest_url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD041548/files",
+        "rule": "unique fileCategory.value SEARCH entry and its publicFileLocations; basename deliberately omitted from public projection"
+      }
+    },
+    {
+      "id": "skin_extracted_supplement_pdf",
+      "bytes": 1496581,
+      "sha256": "e02defc6cbc898ca5a11f7ee04088e739e9a66aa7a4c8bcc7a8cb4caa665de42",
+      "pages": 7,
+      "embedded_attachments": 0
+    },
+    {
+      "url": "https://huggingface.co/api/models/google/cellgemma-e4b",
+      "retrieval_started_utc": "2026-12-01T23:59:31.519146+00:00",
+      "retrieval_finished_utc": "2026-12-01T23:59:37.827824+00:00",
+      "http_status": 200,
+      "status": "retrieved",
+      "response_bytes": 4132,
+      "sha256": "58411399dd073ea3ae7d50612a1605e0c77b50c9dcce25ba3ab4f77071c55f31",
+      "id": "model-api-current.json"
+    },
+    {
+      "url": "https://huggingface.co/google/cellgemma-e4b/raw/6212145e0131d3744171739ea5232afc6aaa7c76/README.md",
+      "retrieval_started_utc": "2026-12-01T23:59:31.519938+00:00",
+      "retrieval_finished_utc": "2026-12-01T23:59:37.868238+00:00",
+      "http_status": 200,
+      "status": "retrieved",
+      "response_bytes": 28148,
+      "sha256": "e78ea820377cfb6546257212ff3fbdad346fdb17fe35ede575d5e2573e489663",
+      "id": "model-card-pinned.md"
+    },
+    {
+      "url": "https://huggingface.co/api/models/google/cellgemma-e4b/tree/6212145e0131d3744171739ea5232afc6aaa7c76?recursive=true&expand=false",
+      "retrieval_started_utc": "2026-12-02T00:00:25.256402+00:00",
+      "retrieval_finished_utc": "2026-12-02T00:00:30.680379+00:00",
+      "http_status": 200,
+      "status": "retrieved",
+      "response_bytes": 11034,
+      "sha256": "24e7398b3aecc347646b4bf3506cee2023b5cd742c1290ac92a1246c6d0dde61",
+      "id": "model-tree.json"
+    },
+    {
+      "url": "https://huggingface.co/google/cellgemma-e4b/raw/6212145e0131d3744171739ea5232afc6aaa7c76/decoders/l1000/config.json",
+      "retrieval_started_utc": "2026-12-02T00:00:25.257019+00:00",
+      "retrieval_finished_utc": "2026-12-02T00:00:30.642569+00:00",
+      "http_status": 200,
+      "status": "retrieved",
+      "response_bytes": 68,
+      "sha256": "d424d3f4e6637258a8dc82788c0d508d5cda845ce1c8eb2e77f368205a9714ce",
+      "id": "decoder-l1000-config.json"
+    },
+    {
+      "url": "https://gemma.ai/models/cellgemma/model-card/",
+      "retrieval_started_utc": "2026-12-02T00:00:25.257397+00:00",
+      "retrieval_finished_utc": "2026-12-02T00:00:30.956853+00:00",
+      "http_status": 200,
+      "status": "retrieved",
+      "response_bytes": 200958,
+      "sha256": "bbcd007de961e43be2d81199a6fd0db05cb3d874631b621076a57940127153af",
+      "id": "official-model-card.html"
+    },
+    {
+      "url": "https://huggingface.co/google/cellgemma-e4b/resolve/6212145e0131d3744171739ea5232afc6aaa7c76/tokenizer.json",
+      "retrieval_started_utc": "2026-12-02T00:01:14.053068+00:00",
+      "retrieval_finished_utc": "2026-12-02T00:01:26.492129+00:00",
+      "http_status": 206,
+      "status": "retrieved",
+      "response_bytes": 6291456,
+      "sha256": "e5be1a54aee77ea7635983b48313ce47af526d7cf701197258833d2b2548cfc5",
+      "content_range": "bytes 0-6291455/40629537",
+      "id": "tokenizer-prefix.json.part"
+    },
+    {
+      "url": "https://huggingface.co/google/cellgemma-e4b/raw/6212145e0131d3744171739ea5232afc6aaa7c76/tokenizer_config.json",
+      "retrieval_started_utc": "2026-12-02T00:01:14.053914+00:00",
+      "retrieval_finished_utc": "2026-12-02T00:01:19.514484+00:00",
+      "http_status": 200,
+      "status": "retrieved",
+      "response_bytes": 822,
+      "sha256": "089594a3924fcfd4cb1c596a7906fbf476193519e5198f780912eed02b177e42",
+      "content_range": null,
+      "id": "tokenizer_config.json"
+    },
+    {
+      "url": "https://huggingface.co/google/cellgemma-e4b/raw/6212145e0131d3744171739ea5232afc6aaa7c76/config.json",
+      "retrieval_started_utc": "2026-12-02T00:01:14.054370+00:00",
+      "retrieval_finished_utc": "2026-12-02T00:01:19.528795+00:00",
+      "http_status": 200,
+      "status": "retrieved",
+      "response_bytes": 2754,
+      "sha256": "5a5168fb3b261feb3af004084ee1f9335a113bbb3eaa065ba6abc6fdb73f595d",
+      "content_range": null,
+      "id": "config.json"
+    },
+    {
+      "url": "https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf",
+      "retrieval_started_utc": "2026-12-02T00:01:35.884753+00:00",
+      "retrieval_finished_utc": "2026-12-02T00:01:42.634890+00:00",
+      "http_status": 200,
+      "status": "retrieved",
+      "response_bytes": 18031541,
+      "sha256": "2bc6a2c2274f14bbab0afdad8dfdecb010e6844645d7f0885d92acf4bac69df8",
+      "id": "cellgemma-report.pdf"
+    }
+  ],
+  "venomseq": {
+    "accessions": {
+      "GEO": "GSE126575",
+      "BioProject": "PRJNA522424",
+      "SRA": "SRP185906"
+    },
+    "format": {
+      "compression": "gzip",
+      "full_crc_check": true,
+      "encoding": "UTF-8",
+      "delimiter": "comma",
+      "rows": 25132,
+      "sample_columns": 192,
+      "fields_per_row": 193,
+      "identifier_header": "empty",
+      "missing_or_duplicate_identifiers": 0
+    },
+    "numeric_structure": {
+      "total_matrix_count_cells": 4825344,
+      "missing_cells": 0,
+      "non_numeric_cells": 0,
+      "nonfinite_cells": 0,
+      "noninteger_cells": 0,
+      "negative_cells": 0,
+      "all_zero_feature_rows": 5432,
+      "all_zero_sample_columns": 0,
+      "per_column_total_counts_aggregate": {
+        "n": 192,
+        "minimum": 45461,
+        "median": 1323967.5,
+        "maximum": 2348351,
+        "sum": 235049101
+      },
+      "per_column_zero_feature_counts_aggregate": {
+        "n": 192,
+        "minimum": 12131,
+        "median": 12895.0,
+        "maximum": 18568,
+        "sum": 2551362
+      },
+      "per_column_nonzero_feature_counts_aggregate": {
+        "n": 192,
+        "minimum": 6564,
+        "median": 12237.0,
+        "maximum": 13001,
+        "sum": 2273982
+      },
+      "by_identifier_class": {
+        "numeric_identifiers": {
+          "feature_rows": 25040,
+          "all_zero_rows": 5402,
+          "per_column_count_total_aggregate": {
+            "n": 192,
+            "minimum": 44666,
+            "median": 1323963.0,
+            "maximum": 2348344,
+            "sum": 234970778
+          }
+        },
+        "ERCC_spike_in_like": {
+          "feature_rows": 92,
+          "all_zero_rows": 30,
+          "per_column_count_total_aggregate": {
+            "n": 192,
+            "minimum": 0,
+            "median": 174.5,
+            "maximum": 1367,
+            "sum": 78323
+          }
+        }
+      },
+      "identical_count_column_groups": 0,
+      "no_filtering_normalisation_or_outcome_comparison": true
+    },
+    "column_mapping": {
+      "literal_matches": 48,
+      "leading_zero_spelling_differences": 144,
+      "unique_bijective_matches": 192,
+      "missing_or_extra_or_collision_count": 0,
+      "rule": "Parse plate V1/V2, row A-H and well-column 1-12 in matrix headers and GEO sample titles; normalize leading-zero spelling of the numeric well-column only. No column-order or expression-similarity join.",
+      "source_metadata_sha256": "5d7c6c616b85e765c545affeca1a2cf0dbd5ade5fb20c945e94843d4cf741bd2",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE126575&targ=gsm&form=text&view=brief"
+    },
+    "observed_design": {
+      "cell_context": "IMR-32",
+      "venom_material_labels": 25,
+      "venom_labelled_assays": 150,
+      "water_control_assays": 24,
+      "untreated_assays": 18,
+      "venom_time_strata": 75,
+      "assays_per_venom_time_stratum": 2,
+      "plate_prefixes": 2,
+      "assays_per_plate_prefix": 96,
+      "biological_vs_technical_repeat_independence": "unqualified",
+      "paper_deposit_discrepancies": "Original paper describes three replicates, 12 water and nine untreated controls and paired-end reads; retained deposit has the observed two-assay strata, 24/18 controls and SINGLE archived runs. No missing-assay total or correction inferred."
+    },
+    "identifiers": {
+      "numeric_ids": 25040,
+      "ERCC_rows": 92,
+      "author_map_records": 61119,
+      "numeric_ids_exactly_mapped": 25000,
+      "unmapped_numeric_ids": 40,
+      "mapped_symbol_collisions": 0,
+      "namespace": "NCBI/Entrez according to pinned author code",
+      "author_revision": "da33865a3642a1f646745f08a767d570439668f0",
+      "source_declared_reference": "All 192 retained GEO records describe GRCh38/hg38 with ERCC92 spike-ins and STAR uniquely mapped read counts; reference bytes were not acquired.",
+      "annotation_GTF_release_and_author_map_creation_date": "not stated in inspected sources",
+      "limit": "Historical author mapping, not a current HGNC validation. No counts renamed, dropped, collapsed or imputed."
+    },
+    "integrity_limit": "Locally computed SHA-256 and full gzip CRC/length checks pass. No separate provider-published payload checksum was obtained.",
+    "consumer": "Structure and recorded assay linkage qualified; conventional within-deposit reproducibility/robustness question provisionally selected at N0. Structural validity does not establish biological QC, independent replication or an N1 freeze."
+  },
+  "pride": {
+    "accession": "PXD041548",
+    "original_doi": "10.1371/journal.pntd.0012072",
+    "s001": {
+      "sheets": 2,
+      "identification_loci": 2168,
+      "other_sheet": "existing TFold result/parameter export",
+      "sample_dictionary_found": false
+    },
+    "s002": {
+      "sheets": 13,
+      "total_sheet_loci": {
+        "Control": 740,
+        "AKI": 616,
+        "NO-AKI": 532
+      },
+      "same_sample_columns_in_all_three": 30,
+      "column_order_identical": true,
+      "union_loci": 863,
+      "union_cells": 25890,
+      "positive_numeric_string_cells": 11733,
+      "empty_string_cells": 14157,
+      "explicit_zero_negative_nonfinite_or_invalid_nonempty_cells": 0,
+      "duplicate_headers_or_conflicting_repeated_vectors": 0,
+      "protein_index_locus_one_to_one": true,
+      "union_contained_in_s001_identifications": true,
+      "group_evidence": "Ten coded columns per prefix; Control/AKI/NO-AKI interpretation is inferred from the author-labelled exclusive and paired Venn sheets, not a standalone participant legend or RAW filename numbers.",
+      "missingness_policy": "Keep empty strings missing; undetected, filtered and otherwise-missing meanings unqualified. No zero substitution.",
+      "coverage_limit": "863 represented result loci, 2168 identification loci and 1190 quantified proteins reported in the paper are distinct scopes. The inspected exports do not resolve the difference."
+    },
+    "independent_unit_limit": "Thirty biological samples and two technical replicates are paper-reported. The workbooks do not independently establish person, RAW-file or technical-pair identities/aggregation.",
+    "selected_SEARCH": {
+      "bytes": 21493014,
+      "sha256": "d6a5ad7eaacb7efb3dec466fc387706cf366d47abb16c07dec889a6645d5a977",
+      "computed_sha1": "8a0e0cc403326e7be2e15983053636eefcee0a24",
+      "provider_entry_match": {
+        "receipt_kind": "selected_search_object_provider_digest_comparison",
+        "verified_at_utc": "2026-12-02T00:17:01.830850+00:00",
+        "no_new_acquisition": true,
+        "selection_rule": "Unique PRIDE fileCategory.value SEARCH entry; compare its literal fileName with PureWindowsPath(checksum-list entry path).name. Only directory prefixes are removed; basename is not otherwise rewritten.",
+        "files_manifest": {
+          "artifact": "files.response.json",
+          "bytes": 69272,
+          "sha256": "db0c1abc8260a9c767580b6dddde0690e923f055b716515d8d4caef0c3237438",
+          "source_url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD041548/files"
+        },
+        "provider_checksum_list": {
+          "artifact": "directory_checksums.response.txt",
+          "bytes": 6529,
+          "sha256": "19f8aafe7119b9e337913a56337004025abc21b59a972ca80e313988c5a0d3fa",
+          "source_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/03/PXD041548/checksum.txt"
+        },
+        "unique_search_manifest_entries": 1,
+        "matched_provider_checksum_entries": 1,
+        "expected_digest_obtained_from_source_bytes": "8a0e0cc403326e7be2e15983053636eefcee0a24",
+        "computed_sha1": "8a0e0cc403326e7be2e15983053636eefcee0a24",
+        "computed_sha1_equals_named_provider_entry": true,
+        "actual_object_bytes": 21493014,
+        "manifest_declared_object_bytes": 21493014,
+        "actual_bytes_equal_named_manifest_entry": true,
+        "object_sha256": "d6a5ad7eaacb7efb3dec466fc387706cf366d47abb16c07dec889a6645d5a977",
+        "source_algorithm_explicitly_named": false,
+        "interpretation": "The selected actual file matches the named provider digest under computed SHA-1. The list itself does not name its algorithm; this comparison verifies only the selected SEARCH object, not the 60 RAW files.",
+        "original_machine_paths_or_peptide_rows_in_receipt": false
+      },
+      "format": "ASCII Comet 2021.01 rev. 0; one run header plus a 20-field PSM table",
+      "PSM_data_rows": 134023,
+      "all_row_widths_20": true,
+      "noninteger_scan_keys": 0,
+      "additional_dictionary_or_sample_group_repeat_columns": false,
+      "run_header_matches_RAW_stems": 1,
+      "reference_limit": "Header references a database path; its reference bytes and exact version are not qualified. Original paths and peptide rows are omitted.",
+      "resolves_matrix_scope_or_study_crosswalk": false
+    },
+    "integrity_boundary": "Actual selected SEARCH payload matches one provider entry under computed SHA-1. The provider list does not name the algorithm. Previous 61/61 was inventory/checksum coverage; all 60 RAW objects remain unacquired and unchecked.",
+    "consumer": "A limited published-workbook/result audit is feasible. Expanded contrasts need represented-protein selection, blank/aggregation semantics and a frozen question. A RAW/person/technical-pair dictionary is necessary for raw reprocessing or claims depending on it, not a blanket prerequisite for every processed-workbook audit."
+  },
+  "skin": {
+    "accessions": [
+      "PRJNA855360",
+      "SRP384752"
+    ],
+    "original_doi": "10.3390/toxins16060276",
+    "supplement": {
+      "zip_members": 1,
+      "pdf_pages": 7,
+      "embedded_attachments": 0,
+      "matrix_sample_sheet_or_code_found": false,
+      "diagram_inspected": "Figure S1; text extraction and visual review",
+      "design_only": "Biopsy halves allocated to histology/RNA with culture-medium inflammatory endpoints; no identifier-level linkage."
+    },
+    "retained_archive_facts": {
+      "RNA_runs": 25,
+      "shared_BioSamples": 1,
+      "donors_reported_in_paper": 2,
+      "qualified_independent_RNA_donors": "unknown"
+    },
+    "missing": "Donor/biopsy/library/run allocation, pooling/repeat structure, RNA control/intervention timing and RNA-histology-medium endpoint crosswalk.",
+    "consumer": "Hold donor-aware expression or linked-endpoint inference. Generic histology untreated baseline cannot be mapped to an RNA control without identifiers.",
+    "RNA_payloads_acquired": 0
+  },
+  "cellgemma": {
+    "model": {
+      "repository": "google/cellgemma-e4b",
+      "pinned_revision": "6212145e0131d3744171739ea5232afc6aaa7c76",
+      "current_default_revision_matches_pin": true,
+      "last_modified_utc": "2026-12-01T13:21:17.000Z",
+      "license": "Apache-2.0 per official card",
+      "base_model": "google/gemma-4-E4B-it",
+      "release_file_count": 51,
+      "tree_file_count": 51,
+      "tree_file_set_matches_current_api_siblings": true
+    },
+    "supported_contract": {
+      "released_task": "Non-conversational perturbation-response residual gene-sequence prediction, conditional on baseline expression, perturbation metadata and specified baseline-prior regime.",
+      "official_example_input_order": [
+        "fixed_preamble",
+        "perturbation_description",
+        "Source:",
+        "Mean Global prediction:",
+        "Target:"
+      ],
+      "source_expression": "Top 1,000 positive-expression genes in descending order using the source-qualified uppercase gene-symbol vocabulary; a gene sentence encodes relative order rather than numeric expression values.",
+      "global_mean_reference": "The released example constructs max(0,control_expression + decoder-associated mean_delta_global) in matching gene order/scale, and ranks the positive genes for the second sentence.",
+      "report_other_prior_regimes": "The report also describes perturbation-specific, cell-line, additive, global and zero-shift regimes. Those regimes do not establish an unseen crude-venom representation or a calibrated new-assay decoder.",
+      "documented_perturbation_modalities": [
+        "small_molecule_with_chemical_structure_and_units",
+        "genetic_target_with_knowledge_graph_context",
+        "cytokine_gene_with_knowledge_graph_context",
+        "clinical_treatment_name_in_training_task_context",
+        "combinations_of_supported_perturbation_descriptions"
+      ],
+      "whole_venom_contract": "not_established;free-text clinical-treatment syntax is not evidence of whole-venom or envenoming coverage",
+      "output": "Signed ranked residual genes relative to the supplied baseline; optional assay-specific decoder predicts numerical residuals. Unlisted genes retain baseline, not zero expression.",
+      "reported_lfc_scale": "Published example returns predicted_expr minus ctrl_expr on the supplied transformed scale; do not label this as an independently verified raw-count or log2 fold-change estimate.",
+      "evidence": [
+        "https://huggingface.co/google/cellgemma-e4b/blob/6212145e0131d3744171739ea5232afc6aaa7c76/README.md#inputs-and-outputs",
+        "https://huggingface.co/google/cellgemma-e4b/blob/6212145e0131d3744171739ea5232afc6aaa7c76/README.md#2-run-cellgemma-generation-and-expressiondecoder-reconstruction",
+        "https://huggingface.co/google/cellgemma-e4b/blob/6212145e0131d3744171739ea5232afc6aaa7c76/README.md#best-practices",
+        "https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf (M.1.1, M.1.3, M.2.2)"
+      ]
+    },
+    "decoder_calibration": {
+      "available_count": 13,
+      "PLATE_Seq_or_IMR_32_specific_decoder_observed": false,
+      "all_declared_config_oids": [
+        "14203de919e10f1c2886d95d91777a5e62ac13cd"
+      ],
+      "config_verified_by_git_blob_oid": true,
+      "configuration": {
+        "input_dim": 12,
+        "hidden_dims": [
+          32,
+          32,
+          32
+        ]
+      },
+      "calibration_limit": "Identical architecture configuration does not mean shared calibration. Card explicitly says new assays require a newly trained decoder; no such calibration is admitted here. Report Table M.4 is documentary preprocessing evidence, not executed numerical validation.",
+      "source": "https://huggingface.co/google/cellgemma-e4b/blob/6212145e0131d3744171739ea5232afc6aaa7c76/README.md#5-choosing-an-expressiondecoder"
+    },
+    "vocabulary": {
+      "source": "pinned tokenizer.json HTTP Range prefix",
+      "prefix_bytes": 6291456,
+      "complete_added_token_array": true,
+      "array_end_utf8_byte_offset": 3705561,
+      "all_added_tokens_count": 20279,
+      "special_token_count": 23,
+      "explicit_unused_extra_placeholder_count": 375,
+      "gene_token_count": 19881,
+      "gene_ids_below_base_boundary": 160,
+      "gene_ids_at_or_above_base_boundary": 19721,
+      "minimum_gene_token_id": 1425,
+      "maximum_gene_token_id": 281864,
+      "all_gene_strings_uppercase": true,
+      "all_gene_tokens_non_special": true,
+      "selection_rule": "All items in the completely parsed added_tokens array, excluding special=true and explicit <unused_extra_N> placeholders. Do not use ID>=262144 alone: 160 gene tokens reuse lower IDs. This leaves 19,881 distinct gene strings matching the author-documented vocabulary count.",
+      "source_literal_suffix_tokens": [
+        "GTF2H2C_2",
+        "C4B_2"
+      ],
+      "suffix_token_policy": "Preserve GTF2H2C_2 and C4B_2 literally; do not silently collapse to a canonical symbol or assert an HGNC mapping.",
+      "gene_vocabulary_bytes": 129303,
+      "gene_vocabulary_sha256": "1b19693641114e8f64978493e1c6ed01929c2c977684ca51628ec8874f6a145d",
+      "gene_token_map_bytes": 3270409,
+      "gene_token_map_content_id": "sha256:1836f80ddc0ad5c545afa442d5d56f4e3700e0f37f9d2c34b5f687af842c38ca",
+      "partial_file_caveat": "Complete added-token array parsed from bounded prefix; complete tokenizer file was not fetched, whole-file hash not verified, tokenizer not executed.",
+      "diagnostics": "An initial ID-threshold projection included padding and omitted lower-ID genes. A subsequent restrictive character-format assertion failed on two literal suffix tokens; source tokens were retained unchanged and the assertion was replaced by explicit classification."
+    },
+    "author_map_intersection": {
+      "mapped_author_symbols": 25000,
+      "literal_matches": 18318,
+      "uppercase_only_matches": 18537,
+      "uppercasing_changed_symbols": 354,
+      "uppercase_collisions": 0,
+      "unmatched_mapped_symbols": 6463,
+      "unmatched_native_strings": 1344,
+      "native_gene_strings": 19881,
+      "literal_fraction_of_mapped_symbols": 0.73272,
+      "uppercase_fraction_of_mapped_symbols": 0.74148,
+      "uppercase_fraction_of_native_vocabulary": 0.932397766711936,
+      "unmapped_numeric_ids": 40,
+      "ERCC_separate": 92,
+      "limit": "Historical identifier overlap only; not expression-weighted coverage, current-HGNC validation or model accuracy. No aliases guessed or literal suffixes removed."
+    },
+    "overlap": {
+      "CellGemma_declared_LINCS_sources": [
+        "GSE92742",
+        "GSE70138"
+      ],
+      "CellGemma_source": "technical report Data availability and M.2.1",
+      "VenomSeq_CMap_reference": "GSE92742",
+      "VenomSeq_CMap_usage": "Original paper sections 4.7.1 and 4.8 use this CMap reference, including its drug-validation analysis.",
+      "VenomSeq_source": "https://www.mdpi.com/2072-6651/15/7/451",
+      "shared_reference_accession": true,
+      "exact_shared_signature_membership": null,
+      "CMap_derived_labels_or_comparisons": "Do not label independent validation against a model trained on the same source resource without split/record-level exclusion evidence.",
+      "GSE126575_named_among_ten_SFT_datasets": false,
+      "GSE126575_excluded_from_all_training_corpora": null,
+      "IMR_32_seen_in_checkpoint_training": null,
+      "training_split_or_cellline_manifest_in_observed_release_files": false,
+      "independence_status": "not_established;absence_from_one_named_source_list_is_not_proof_of_exclusion"
+    },
+    "current_consumer_decision": "Skip frozen prediction, numeric reconstruction, profile-only model branch, fine-tuning, decoder adaptation and quantization for this VenomSeq consumer. Whole-venom perturbation representation and PLATE-Seq calibration are not supported by the inspected release.",
+    "profile_only_limit": "Pretraining mentions cell-type annotation, but the inspected released checkpoint has no qualified bulk PLATE-Seq annotation/embedding consumer; all current assays share an already known cell context.",
+    "alternative_frontier_model_selected": null,
+    "weight_or_decoder_tensor_downloads": 0,
+    "inference_or_tokenizer_execution": false
+  },
+  "rights_and_execution": {
+    "source_basis": "Accepted source-policy/licence evidence remains affirmative for bounded public inspection; no blanket new author permission is required.",
+    "pride_project": "Explicit CC0 declaration; distinct from article/supplement CC BY 4.0.",
+    "article_supplements": "PLOS and MDPI articles declare CC BY 4.0 and identify these as supplements; no contrary file-specific notice found in inspected bytes.",
+    "author_map": "Pinned historical table inspected; repository MIT software licence is not silently extended to upstream annotation rights. No map redistribution proposed.",
+    "institutional_protocol": "No institutional determination obtained. Determine applicable secondary-analysis route for the concrete protocol; no blanket full-HREC or new-author-consent requirement is inferred.",
+    "owner_device_accepted": false,
+    "standard_hosted_CI": "Existing small software/document checks only; no scientific molecular matrix/model inference or new paid runner.",
+    "scientific_n1_frozen": false,
+    "clinical_or_population_claim": false
+  },
+  "verification": {
+    "independent_integrator_result": {
+      "python": "3.15.2 (main, Nov 11 2026, 00:19:20) [Clang 23.1.3 ]",
+      "scope": "independent administrative structure and provenance verification; no outcome model or hypothesis test",
+      "independent_asset_sha256_checks": 7,
+      "independent_model_source_sha256_checks": 9,
+      "venomseq": {
+        "matrix": [
+          25132,
+          192
+        ],
+        "numeric_count_cells": 4825344,
+        "all_zero_features": 5432,
+        "literal_header_matches": 48,
+        "normalized_bijective_matches": 192,
+        "author_map_records": 61119,
+        "mapped_numeric_ids": 25000,
+        "unmapped_numeric_ids": 40,
+        "ercc_rows": 92
+      },
+      "cellgemma": {
+        "complete_added_token_array_in_partial_file": true,
+        "native_gene_strings": 19881,
+        "lower_id_gene_tokens": 160,
+        "literal_symbol_matches": 18318,
+        "uppercase_symbol_matches": 18537,
+        "uppercase_collisions": 0
+      },
+      "independent_provider_metadata_sha256_checks": 2,
+      "supplements": {
+        "s001_identification_loci": 2168,
+        "s002_sheets": 13,
+        "s002_union_dimensions": [
+          863,
+          30
+        ],
+        "positive_cells": 11733,
+        "empty_string_cells": 14157,
+        "conflicting_repeated_vectors": 0,
+        "search_bytes": 21493014,
+        "search_rows": 134023,
+        "search_fields": 20,
+        "selected_search_sha1_matches_recorded_manifest": true,
+        "skin_zip_pdf_members": 1,
+        "unique_provider_search_and_checksum_entries": 1
+      },
+      "status": "passed",
+      "verifier_diagnostics": [
+        "Initial raw multiline-regex title extraction retained CR from CRLF records; splitlines() now removes record terminators before exact coordinate parsing. Source bytes and sample labels were not changed.",
+        "Initial source-checksum parser assumed digest-first whitespace layout. Actual provider records are path<TAB>digest with comment headers; explicit observed format parsing now supplies the expected digest. Source bytes and matching criteria were unchanged."
+      ]
+    },
+    "independent_verifier_sha256": "4a043a22704ac92c7ce0148d7cdd279264fd8726cdfab17aa31b1264437c47af",
+    "independent_report_sha256": "3b4bec439699cfc90675ef01873f8733422b5d65bd934f0054413988c0d49913",
+    "independent_command": "uv run --project tools/hf-release --frozen --python 3.15.2 python <retained administrative verifier>",
+    "algorithm": "SHA-256/size and gzip/ZIP CRC; CSV dimensions/integer tokens/column uniqueness; exact well-coordinate join; exact author-ID lookup; complete tokenizer added-token JSON array classification; independent zipfile/ElementTree workbook union; ASCII table widths; provider SEARCH selection and path<TAB>digest basename join.",
+    "source_toolchains": {
+      "counts_and_author_map": "Python 3.15.2 standard library through existing frozen uv project",
+      "model_metadata": "Python 3.12.16 standard library; document/static-code review only",
+      "supplements": {
+        "python_stdlib": [
+          "zipfile",
+          "csv",
+          "json",
+          "hashlib",
+          "decimal",
+          "re",
+          "pathlib"
+        ],
+        "openpyxl": "3.1.5",
+        "pypdf": "6.21.4",
+        "pdftoppm": "26.05.0; existing installed executable; PDF page 5 rendered successfully",
+        "python": "3.12.16 (Clang 23.1.3)"
+      },
+      "independent_integrator": "Python 3.15.2 standard library; XLSX parsed as OOXML independently of openpyxl"
+    },
+    "new_dependencies_introduced": false,
+    "environment_note": "uv created the existing frozen project environment and installed its locked dependencies; hardlinking fell back to full copy. No dependency or lockfile change was introduced.",
+    "diagnostics": "MDPI s1 returned application/octet-stream with ZIP signature and ZIP Content-Disposition. Initial local .html label was corrected to .zip before parsing; original response bytes/hash did not change.",
+    "source_review_receipt_hashes": [
+      {
+        "name": "venomseq/venomseq-input-safe-receipt.json",
+        "bytes": 25431,
+        "sha256": "9bb1d3eb5fbaa5b611741c0cade0fee0d23a0837b8ea533949517a999989d5ff"
+      },
+      {
+        "name": "supplements/supplement-qualification.safe.json",
+        "bytes": 31000,
+        "sha256": "84d07393d4c572b3f297bbaa60c19f279f3e6625b81437bb142418c5ac1714ab"
+      },
+      {
+        "name": "cellgemma/cellgemma-compatibility-receipt.json",
+        "bytes": 23253,
+        "sha256": "93edf349bb49891e71f36e93b7282d65a80012c78d3eb366c8255aaa428b7f6b"
+      }
+    ],
+    "code_integration_status": "Candidate receipt; exact native-hook/strict/privacy/provider and receiving-main acceptance is recorded in the integration PR, not inferred from these administrative checks."
+  },
+  "public_projection": {
+    "included": "Aggregate structures, decisions, source selectors, revisions and hashes.",
+    "excluded": "Raw matrices, assay-level headers/mappings/QC/values, peptide rows, original machine paths, incidental contacts, upstream full text and signed download URLs.",
+    "raw_sequence_or_spectra_collections_acquired": false,
+    "outcome_analysis_model_fitting_or_clinical_join_performed": false,
+    "author_or_institution_contact_sent": false
+  }
+}
