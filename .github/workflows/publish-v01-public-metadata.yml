@@ -29,7 +29,7 @@ jobs:
       HF_HUB_DISABLE_TELEMETRY: '1'
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -55,10 +55,10 @@ jobs:
             '4e0fcc255351e5b557d731916413d55e8dd5bb61789733c1c1cb99ecb97db7b6' \
             'research/releases/2026-11-25-v01/manifest.json' | sha256sum -c -
           echo 'publish=true' >> "$GITHUB_OUTPUT"
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         if: steps.activation.outputs.publish == 'true'
         with:
-          version: '0.13.9'
+          version: '0.13.12'
           enable-cache: false
       - name: Verify the existing locked publisher and exact release without credentials
         if: steps.activation.outputs.publish == 'true'
