@@ -52,6 +52,43 @@ run_tests <- function() {
     accepted <- atlas_feature_families(original)
     stopifnot(identical(accepted$primary,features$probe[audit$primary]),
         identical(accepted$sensitivity,features$probe[audit$sensitivity]))
+    # A parsed study is mutable: reject subsequent axis/role drift rather
+    # than calculating case/control missingness against a different sample order.
+    bad <- original
+    bad$samples <- bad$samples[rev(seq_len(nrow(bad$samples))),,drop=FALSE]
+    rejected(atlas_feature_families(bad))
+    bad <- original
+    bad$samples$case[1L] <- 1L-bad$samples$case[1L]
+    rejected(atlas_feature_families(bad))
+    bad <- original
+    bad$samples$case[1L] <- NA_integer_
+    rejected(atlas_feature_families(bad))
+    bad <- original
+    bad$samples$case[1L] <- 2L
+    rejected(atlas_feature_families(bad))
+    bad <- original
+    bad$samples$sample[1L] <- "not-synthetic"
+    colnames(bad$M)[1L] <- "not-synthetic"
+    rownames(bad$design)[1L] <- "not-synthetic"
+    rejected(atlas_feature_families(bad))
+    for (value in c(Inf,-Inf,NaN)) {
+        bad <- original
+        bad$M[1L,1L] <- value
+        rejected(atlas_feature_families(bad))
+    }
+    bad <- original
+    bad$design[1L,"case"] <- 1-bad$design[1L,"case"]
+    rejected(atlas_feature_families(bad))
+    bad <- original
+    bad$design[1L,"intercept"] <- 0
+    rejected(atlas_feature_families(bad))
+    # Literal missing measurements remain allowed, not converted to zero.
+    missing <- original
+    missing$M[1L,1L] <- NA_real_
+    checked_missing <- atlas_feature_families(missing)
+    stopifnot(!checked_missing$audit$primary[1L],
+        checked_missing$audit$control_valid[1L]+checked_missing$audit$case_valid[1L]
+        ==sum(is.finite(missing$M[1L,])))
     # Test actual full native fit of the accepted file fixture, not just parsing.
     accepted_fits <- list()
     for (family in c("primary","sensitivity")) {
@@ -268,19 +305,20 @@ run_tests <- function() {
     summary <- data.frame(key=c("scope","status","clinical_inference","scientific_admission",
         "n1_frozen","R_version","limma_version","single_study_permutations",
         "original_invalid_file_cases","stale_file_hash_rejections","common_study_permutations",
-        "integrated_duplicate_anchor_cases","all_held_region_cases","overwrite_cleanup_checks","primary_features",
+        "integrated_duplicate_anchor_cases","all_held_region_cases","overwrite_cleanup_checks",
+        "mutated_study_rejections","missing_measurement_recheck","primary_features",
         "sensitivity_features","frozen_regions","tested_common_regions","common_member_probes",
         "accepted_manifest_sha256","discovery_manifest_sha256","replication_manifest_sha256",
         "frozen_membership_sha256","output_inventory_sha256"),
         value=c("synthetic_only","passed","false","false","false",as.character(getRversion()),
-            as.character(packageVersion("limma")),"20","18","1","1","1","1","2",
+            as.character(packageVersion("limma")),"20","18","1","1","1","1","2","10","1",
             length(accepted$primary),length(accepted$sensitivity),nrow(common$audit),
             nrow(common$discovery),nrow(common$members),original$manifest_sha256,
             d$manifest_sha256,r$manifest_sha256,common$frozen_sha256,inventory_hash))
     summary_hash <- atlas_write_result(summary,file.path(output,"summary.tsv"))
     cat("Synthetic named-file consumer: 20 original permutations, 18 original invalid-file cases;\n",
         "stale-hash, two-study permutation, duplicate-anchor, all-held, exclusive-output cleanup,\n",
-        "complete fit and exact common-member/score checks passed. Evidence summary SHA-256: ",
+        "10 mutated-study rejections, explicit NA recheck, complete fit and exact common-member/score checks passed. Evidence summary SHA-256: ",
         summary_hash,"\n",sep="")
 }
 run_tests()
