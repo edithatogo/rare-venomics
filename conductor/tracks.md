@@ -1,6 +1,6 @@
 # Dependency-ordered tracks
 
-Updated 29 November 2026. **Bounded executable work is recorded; complete scientific tracks are not claimed.** Stable track IDs are retained, but T07 selection/qualification moves ahead of every consuming analysis.
+Updated 4 December 2026. **Bounded executable work is recorded; complete scientific tracks are not claimed.** Stable track IDs are retained, but T07 selection/qualification moves ahead of every consuming analysis.
 
 | Execution stage | Track / milestone | Requires | Current state |
 |---|---|---|---|
@@ -146,3 +146,15 @@ control-timing interpretation. It selects no age version or cohort for inference
 The [N1 draft](tracks/t07-backend-qualification/n1.md) and all T01 admission,
 T01.09b full platform/gene/transcript, T07 parent, institutional, official-device
 and E2/E3 gates remain open. V01, V02 and T06 ownership/dependencies are unchanged.
+
+### 4 December — sequential foundation-model comparisons (conditional)
+
+The [dated portfolio and benchmark contract](../research/model-portfolio-2026-12-04.md)
+reconciles MedGemma 1 → 1.5 → 2 and subsequent TxGemma evidence evaluation
+with V01.03/.06, and explicitly represents the existing T05 AlphaGenome
+comparison and conditional benign human-protein structural interpretation.
+See the appended milestones in [dependencies.json](dependencies.json).
+Existing milestones, source holds, T02 priority and T06 N1 preparation are
+unchanged. Optional model comparisons do not gate the structured-only clinical
+route. No model weights, benchmark outputs, new runtime or clinical acceptance
+have been received.

@@ -86,3 +86,14 @@ native-hook, hosted privacy/dependency and provider checks still apply before me
 Record the observed revision and results in the integration PR. A passing
 documentation check does not close any scientific milestone. Keep V02 open
 until its scientific exit criteria pass; planning alone is not completion.
+
+### 4 December — shared evidence extraction
+
+If an admitted V02 source needs document extraction, reuse the V01.03
+[comparison contract](../../../research/model-portfolio-2026-12-04.md) after
+its reference is qualified. Validate the new source domain independently;
+record source-reported taxonomy and clinical evidence only, with uncertain
+identity retained. Do not duplicate the model benchmark or treat a model
+assertion as measured animal evidence. No new structural, sequence-function,
+toxin-design or activity-prediction workflow is introduced; the clinical
+comparison remains held on the existing V02/V01 requirements.

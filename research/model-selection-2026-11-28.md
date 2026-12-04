@@ -84,18 +84,19 @@ do not justify additional runtimes without a specific advantage over the chosen
 baseline and shortlisted consumer. This assessment starts no standalone animal
 genomics, toxin-design or new perturbation programme.
 
-Protein-structure prediction is a possible later T06 interpretation task, once
-PXD003403 protein identities, sequence mappings and a specific structural question
-are qualified. [AlphaFold 3](https://github.com/google-deepmind/alphafold3) or
-[Boltz-2](https://github.com/jwohlwend/boltz) could supply structural hypotheses
-for specified proteins or complexes. Structures and interface-confidence scores
-do not establish toxin activity, clinical severity or antivenom neutralisation.
-The [Boltz affinity module](https://github.com/jwohlwend/boltz/blob/main/docs/prediction.md)
-supports small-molecule–protein binding; do not describe it as a toxin–antibody
-affinity predictor. A selected consumer needs exact inputs, artifact-specific
-terms and an independent structural or functional reference. Current source
-reconciliation remains the priority; no structure-model dependency or protein
-design work is introduced.
+### 4 December structural scope clarification
+
+[AlphaFold 3](https://github.com/google-deepmind/alphafold3) remains a
+conditional candidate for benign human rare-disease protein structural
+context under T05. Prefer experimentally determined reference structures;
+a justified model comparison requires a suitable independent reference,
+separate rights and device qualification, and uncertainty reporting.
+Predicted structure is not measured function or clinical variant evidence.
+Do not use this portfolio for toxin structures, toxin interactions,
+activity prediction, design or optimisation. No new structure-model
+dependency or inference is introduced. See the
+[dated portfolio contract](model-portfolio-2026-12-04.md).
+
 
 ## MethylGPT release and executed public metadata overlap audit
 

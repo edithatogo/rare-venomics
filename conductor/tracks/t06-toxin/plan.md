@@ -148,3 +148,15 @@ Preparation is received, not a scientific freeze. A read-only check of the repos
 **Draft institutional classification request — not submitted.** Proposed scope: secondary methodological review of already-public, established cell-line assay records; no recruitment, intervention, new specimens, individual-level clinical records, reidentification, clinical deployment or new linkage. Use the existing source provenance record and prospective protocol. Keep local source material and diagnostic outputs outside Git and Hub; separately review any proposed release. NCBI's [GEO disclaimer](https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html) provides affirmative repository-level reuse support without waiving submitter rights. The [NHMRC National Statement](https://www.nhmrc.gov.au/research-policy/ethics/national-statement-ethical-conduct-human-research) 2025 is operative from 23 June 2026. If Flinders is the responsible institution, its [ResearchNow guidance](https://staff.flinders.edu.au/research/integrity/human-ethics/apply) includes an HREC Exempt Form; obtain the applicable institutional classification (outside scope, exemption, or required review), not an assumed exemption. Confirm responsible institution, investigator/operator, storage and retention arrangements, decision reference and conditions. No institutional determination, approval or external communication is claimed.
 
 Defer the immediate pre-analysis literature refresh and immutable freeze until actual device and institutional dispositions are available. No data analysis, model execution, source download, publication, or alteration of the existing protocol or acceptance gates in this handoff.
+
+### 4 December — model portfolio reconciliation
+
+The [dated portfolio contract](../../../research/model-portfolio-2026-12-04.md)
+preserves the existing CellGemma skip for the inspected inputs and the
+conventional descriptive N1 preparation. AlphaGenome is retained for
+human rare-disease regulatory interpretation under T05, not as a substitute
+for measured exposure or host-response evidence. AlphaFold 3 is limited to
+a separate benign human disease structural-context candidate under T05.
+No new toxin or toxin-interaction structural modelling, sequence-function
+workflow or model dependency is added to T06. Existing N1 preparation,
+institutional/device gates and scientific holds remain unchanged.
