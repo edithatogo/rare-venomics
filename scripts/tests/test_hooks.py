@@ -323,7 +323,8 @@ class NativeHookContracts(unittest.TestCase):
         self.assertEqual(
             (self.root / ".git/scope").read_text(encoding="utf-8"), "1|pull_request|main"
         )
-        self.assertEqual((self.root / ".git/order").read_text(encoding="utf-8"), "privacy\nverify\n")
+        order = (self.root / ".git/order").read_text(encoding="utf-8")
+        self.assertEqual(order, "privacy\nverify\n")
 
     def test_alternate_index_blocking_canary_aborts_real_commit_without_head_change(self) -> None:
         hooks.install(self.tooling)

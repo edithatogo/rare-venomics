@@ -277,17 +277,13 @@ class VerificationContracts(unittest.TestCase):
                         )
                     return subprocess.CompletedProcess(command, 0)
 
+                scope_environment = {
+                    "VERIFY_PLANNING_PR": "1" if scenario.startswith("planning_") else "0",
+                    "GITHUB_EVENT_NAME": "push" if scenario == "planning_push" else "pull_request",
+                    "GITHUB_BASE_REF": "parent" if scenario == "planning_stacked" else "main",
+                }
                 with (
-                    patch.dict(
-                        os.environ,
-                        {
-                            "VERIFY_PLANNING_PR": "1" if scenario.startswith("planning_") else "0",
-                            "GITHUB_EVENT_NAME": (
-                                "push" if scenario == "planning_push" else "pull_request"
-                            ),
-                            "GITHUB_BASE_REF": "parent" if scenario == "planning_stacked" else "main",
-                        },
-                    ),
+                    patch.dict(os.environ, scope_environment),
                     patch.object(
                         verify, "planning_docs_only", return_value=scenario != "planning_mixed"
                     ),
@@ -312,18 +308,16 @@ class VerificationContracts(unittest.TestCase):
                 self.assertFalse(receipt["official_owner_device_accepted"])
                 self.assertFalse((output / "old.log").exists())
                 names = {item["name"] for item in receipt["checks"]}
-                self.assertTrue(
-                    {
-                        "rust-coverage",
-                        "rust-clippy",
-                        "rust-advisories",
-                        "history-secrets",
-                        "patch-coverage",
-                        "python-advisories",
-                        "limma-consumer-contract",
-                    }
-                    <= names
-                )
+                required = {
+                    "rust-coverage",
+                    "rust-clippy",
+                    "rust-advisories",
+                    "history-secrets",
+                    "patch-coverage",
+                    "python-advisories",
+                    "limma-consumer-contract",
+                }
+                self.assertTrue(required <= names)
                 extra = {"rust-test-debug", "rust-test-release"}
                 if scenario == "planning_docs":
                     self.assertFalse(extra & names)

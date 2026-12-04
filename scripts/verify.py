@@ -181,9 +181,8 @@ def main() -> int:
         and planning_docs_only(ROOT, str(receipt["coverage_base_revision"]))
     )
     receipt["verification_scope"] = "planning-docs-pr" if scoped else "full"
-    receipt["not_applicable_checks"] = (
-        ["rust-test-debug", "rust-test-release"] if scoped else []
-    )
+    excluded = ["rust-test-debug", "rust-test-release"] if scoped else []
+    receipt["not_applicable_checks"] = excluded
     checks: list[dict[str, object]] = []
     receipt["checks"] = checks
 

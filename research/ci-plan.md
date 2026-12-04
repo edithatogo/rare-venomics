@@ -170,3 +170,11 @@ selector tests now pass, 20/20 statements and 10/10 branches. Exact selector
 and test Git blobs `60e775d27f4b856fb72ac33b5bbbebbc88d19fff` and
 `f85fb216daffc70e9a67048c074da540ff6d4139`. The full verifier/hook suite and
 actual planning-only hosted timing remain pending; no scope promotion yet.
+
+Latest full-scope candidate (run 47295810940, artifact 15823052764,
+SHA-256 `9b27641360e2ca12d1a74176dc0077a4a85e5533b3718de055c5ee27c4550ff1`):
+160 harness tests passed; changed-code coverage 100% (28/28); the only failed
+strict check was `python-format` on three files. The native-hook receipt was
+not successful. This successor fixes the reported formatting; retain the
+historical failure and require fresh full checks before integration. A real
+planning-only direct-main canary is not yet executed.
