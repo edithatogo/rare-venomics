@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+import sys
 import unittest
 from dataclasses import replace
+from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from clinical_extraction_eval import Document, Evidence, benchmark_digest, score
 
 
