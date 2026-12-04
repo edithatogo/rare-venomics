@@ -1,6 +1,6 @@
 # Dependency-ordered tracks
 
-Updated 29 November 2026. **Bounded executable work is recorded; complete scientific tracks are not claimed.** Stable track IDs are retained, but T07 selection/qualification moves ahead of every consuming analysis.
+Updated 4 December 2026. **Bounded executable work is recorded; complete scientific tracks are not claimed.** Stable track IDs are retained, but T07 selection/qualification moves ahead of every consuming analysis.
 
 | Execution stage | Track / milestone | Requires | Current state |
 |---|---|---|---|
