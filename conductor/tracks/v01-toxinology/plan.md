@@ -21,3 +21,140 @@ One owner per path; retain the existing rare-disease critical path. Do not add r
 ## Receiving and rename
 
 Issue #30 tracks V01. The owner completed the GitHub rename; repository ID 1467227964 verified. Preserve the existing Hub identifier and original release bytes. Machine-readable milestones, crosswalk and original metadata release are integrated; draft #28 has been received separately. See [actual acquisition, receiving evidence and release](acquisition.md) and [bounded clinical reconciliation](../../../research/literature/2026-11-26-v01-reconciliation.json). The next ready work is actual authorised source transfer and independent public metadata reconciliation; release publication is externally blocked because the reviewed workflow received no HF_TOKEN; see the [accepted implementation/preflight increment](../../archive/v01_publication_preflight_20261127/index.md) and its exact dry-run receipt. Retry the same activated publication run after secure credential configuration, then require immutable six-object remote verification. No clinical data admission, institutional determination or scientific result implied. Preserve all gates for each new increment. Historical one-time prune workflow remains disabled after the rename; do not reactivate its historical deletion operation. Reconcile central estate and local remotes only against actual current state.
+
+### 4 December — conditional MedGemma and therapeutic evidence comparison
+
+Use the [dated benchmark contract](../../../research/model-portfolio-2026-12-04.md)
+under V01.03. Reconcile and finish the original MedGemma 1 implementation and
+freeze independently adjudicated reference results before evaluating MedGemma 1.5
+and 2 E4B. Consider larger checkpoints, retrieval and lower precision only as
+separate incremental comparisons. V01.06 owns the subsequent TxGemma clinical
+treatment/safety evidence evaluation; a separate N0/N1 and eligible reference
+are required. The new conditional milestones do not gate a defensible structured
+or deterministic route. Event access, institutional determination, annotation
+reference and trusted-device receipts remain outstanding. No runtime or
+scientific results claimed.
+
+### 4 December — bounded V01.03a offline evaluator candidate
+
+This is a technical preparation increment for the V01.model_reference
+milestone, not the scientific or model benchmark. A stdlib-only evaluator in
+`scripts/clinical_extraction_eval.py` binds the reference units, literal
+source text and grouped partitions to one versioned SHA-256 digest. It
+rejects unregistered units, partition leakage, invalid offsets and invalid
+assertion/time/subject categories. It reports exact-match precision, recall
+and F1 by field, false positives/negatives, missing outputs, explicit
+abstentions and exact span/attribute errors. Undefined denominators remain
+null. A mismatched assertion with a valid span is not a true positive.
+
+Scope is one nominated fact per document-field, with the annotation units
+explicitly enumerated in the reference. This is not a multi-mention
+annotation engine, proof of semantic entailment, calibrated model evaluation
+or clinical validation. Input objects are in-memory and typed; no patient
+file loader, model, external service or new dependency is introduced.
+Only invented benign clinical fixtures were used. Do not treat self-match
+of invented gold labels as model performance.
+
+Focused development-container test: Python 3.13.5, three tests passed
+after an initial missing-module failure. Coverage.py 7.13.3 measured 95/95
+statements and 44/44 branches on the new module. The first coverage invocation
+used an incorrect source selector and collected no data; the corrected
+invocation was `PYTHONPATH=scripts python -m coverage run --branch --include='*/clinical_extraction_eval.py' -m unittest discover -s scripts/tests -v`
+in an isolated checkout of these two new files. Local-tested SHA-256:
+module `536336dbae1d1b546cd1198bab37143fe65aaa9625e7e0717d1343a38b70ec70`,
+tests `42c8e8450acdc500cbbf6223c6308e3da9df97aa2be7e96dd4bac9aee81db2ff`.
+This is not the pinned full verifier or official device receipt. Exact
+GitHub strict/hook, dependency/privacy, coverage-provider and review checks
+remain pending. Retain existing scientific/source/device gates and do not
+mark V01.model_reference complete.
+
+Next: resolve the original model checkpoint, source and annotation access,
+then develop the smallest independently qualified structured/deterministic
+comparison before any actual model runtime. A branch-name and PR search on
+4 December found no earlier named MedGemma implementation. Do not infer
+that one does not exist elsewhere.
+
+### 4 December — V01.03b structured and literal comparator candidate
+
+Receive V01.03a and this tightly dependent V01.03b increment together in
+main-targeted PR #90, which was already due for a fresh-base check after #76.
+The baseline module projects existing structured observations only over
+predeclared evaluation units, retaining missing versus explicit null. The
+literal comparator matches prespecified case-sensitive, escaped phrases with
+word boundaries; no unique match, repeated or conflicting matches abstain.
+Neither accepts the reference labels as prediction input. Use the existing
+exact-span scorer, not a new metric framework. The five invented generic
+clinical evaluation documents and independent fixed labels test abstention,
+negation, uncertainty, repeated phrases, partial-word rejection and scoring.
+Three focused tests passed (development-container Python 3.13.5), 27/27
+statements and 10/10 branches on the new comparator; initial missing-module
+failure preserved. Tested module/test Git blobs `4772dd6765b29d105ac7d70a14df5a09457c32f9`
+and `7779b1bba5db9db56b4d750e4ad7687c057737a7`; evaluator blob matches #87.
+These are technical fixtures, not clinical performance estimates or an N1
+freeze. Real structured source mapping, independent annotation and model
+admission remain held. No new model, dependency, external service or source
+processing. Pending exact-current-base full strict/hook and independent
+review. Next: qualify model identity and an immutable run manifest before
+any admitted MedGemma 1 reference execution.
+
+### 4 December — V01.03c model metadata and offline output identity candidate
+
+The latest #90 strict artifact 15822661951 (run 47295217348, SHA-256
+`f8c1a7f35f7cdacfcd15ece326c9a6f8ec33029209c5b7b2963d76b351b7f3a4`)
+records the two new clinical test modules failing import in full repository
+test discovery, hence no coverage of either new production module. Both
+tests now explicitly establish the scripts import path using the repository's
+existing test convention. Preserve the failed receipt; do not waive coverage.
+
+Provider metadata inspected on 4 December 2026 through Hugging Face model
+repository metadata (not checkpoint contents):
+
+| Candidate | Observed immutable provider revision |
+|---|---|
+| [MedGemma 1 4B](https://huggingface.co/google/medgemma-4b-it) | `290cda5eeccbee130f987c4ad74a59ae6f196408` |
+| [MedGemma 1 27B text](https://huggingface.co/google/medgemma-27b-text-it) | `5b667cf2ddcf064085bc90952edb35a0edbfb79c` |
+| [MedGemma 1.5 4B](https://huggingface.co/google/medgemma-1.5-4b-it) | `91850547d9f0b2fdd21aa7c5f4f3d1a8a52c243b` |
+| [MedGemma 2 E4B](https://huggingface.co/google/medgemma-2-E4B-it) | `394ee9f08c07a240872abc64a7b63e0bb8cbc13b` |
+| [MedGemma 2 26B MoE](https://huggingface.co/google/medgemma-2-26B-A4B-it) | `7b3cfd24a9016d61812993108993b225c840f38e` |
+| [TxGemma 9B Chat](https://huggingface.co/google/txgemma-9b-chat) | `bc45665ceb345eea6acfc44d82706e8d8b689209` |
+| [TxGemma 2B Predict](https://huggingface.co/google/txgemma-2b-predict) | `6b0eb81135ad9e73c9c18409c03e315a5a23a18f` |
+
+All seven report automatic gating and provider license field "other".
+Review actual terms, eligible use and access before retrieving any files.
+The original [MedGemma 1 card](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card-v1)
+describes the 4B and 27B variants. Provisionally choose the 4B instruction-tuned
+candidate for a new ordinary clinical extraction reference; retain the
+unresolved original implementation/checkpoint identity and do not overwrite
+historical results. Reconfirm model revision before N1. This is metadata
+qualification only, not model-artifact verification, training-overlap review
+or scientific admission. No weights, gated files or clinical records acquired.
+
+The new stdlib-only `scripts/clinical_extraction_run.py` adds a typed frozen
+run specification and SHA-256 identity, requiring immutable model and
+evaluation code revisions plus hashes for the locked benchmark, prompt,
+complete checkpoint/tokenizer/config asset manifest, runtime lock and
+generation settings (including seed, token limit and decoding strategy).
+Device and precision labels are mandatory. This binds declared inputs, not
+proof that the declarations are accurate; actual file, device, terms and N1
+receipts remain mandatory. The output adapter accepts exact JSON for one
+evidence object or null, rejects duplicate keys, malformed and unexpected
+fields, boolean/floating offsets and non-text attributes, and passes decoded
+facts through the existing locked-reference scorer for source-span/category
+validation. Missing and explicit null remain distinct; invalid output
+fails the run rather than disappearing. The receipt binds raw response
+strings and spec separately and emits aggregate exact-match scores. Real
+responses and receipts remain in the approved local environment.
+
+Local isolated synthetic development check (Python 3.13.5, no PYTHONPATH):
+initial import failed because the run module did not exist; then 3/3 tests
+passed, 67/67 statements and 26/26 branches on the new module. Exact tested
+module/test Git blobs `30ea52389418dc46febf086cb49af72ce21dc741` and
+`35a296dda45ffea49df0f30eff929c6d3bd2a08a`; evaluator blob matches #87.
+These fixtures do not establish MedGemma performance. No new dependency,
+model runtime, external service, patient processing or clinical inference.
+Fresh full strict and independent review remain pending. This partial
+V01.03c increment is included with the already-required #90 successor to
+avoid a separate CI cycle. Actual local runtime adapter and inference await
+eligible inputs, verified gated artifact access and official-device
+qualification. Do not advance to MedGemma 1.5, 2 or TxGemma actual inference
+before the original reference is frozen.

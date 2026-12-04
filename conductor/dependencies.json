@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-11-29",
+  "updated_on": "2026-12-04",
   "interpretation": "Prerequisites are milestone-specific, not an instruction to run every track. Re-run admission for each newly selected dataset/method. Optional extensions are not prerequisites of a qualified fallback.",
   "milestones": [
     {
@@ -378,6 +378,62 @@
         "V01.results"
       ],
       "scope": "Record the animal/venom contribution to the same identified V01-owned question, frozen inputs and single results receipt. Its V01 N1 contract must include applicable animal-input and method qualification; an unrelated V01 result does not satisfy this milestone. Retain full analysis family, uncertainty, nulls, incremental information and N2. No second study count, duplicate release, automatic model, prospective collection or submission."
+    },
+    {
+      "id": "V01.model_reference",
+      "status": "conditional",
+      "requires": [
+        "V01.clinical_source_qc",
+        "V01.institutional",
+        "T00.strict_code",
+        "T00.local_runner"
+      ],
+      "scope": "V01.03 optional MedGemma 1 reference: reconcile original implementation/checkpoint, independently adjudicated extraction labels, structured/rule baseline, dated N0/N1, model/data rights and observed trusted-device execution. Freeze versioned outputs before successor; see research/model-portfolio-2026-12-04.md. No clinical inference."
+    },
+    {
+      "id": "V01.model_successor",
+      "status": "conditional",
+      "requires": [
+        "V01.model_reference"
+      ],
+      "scope": "V01.03 matched MedGemma 1.5 and 2 E4B comparison; optional 26B, matched general Gemma, separately evaluated read-only retrieval and quantisation. Use locked benchmark, paired uncertainty, complete errors and resource receipts. Model run and acceptance unobserved."
+    },
+    {
+      "id": "V01.therapeutic_evidence_model",
+      "status": "conditional",
+      "requires": [
+        "V01.model_successor",
+        "V01.institutional",
+        "T00.local_runner"
+      ],
+      "scope": "V01.06 separately admitted TxGemma evaluation of published clinical treatment and safety evidence and, if useful, ordinary non-hazardous therapeutic safety benchmark. No molecular design, toxin activity or binding modelling, or clinical treatment recommendation. Compare task-matched references; do not require for extraction or V01.results."
+    },
+    {
+      "id": "V01.model_synthesis",
+      "status": "conditional",
+      "requires": [
+        "V01.model_successor"
+      ],
+      "scope": "V01.03 N2 paired model-generation comparison and incremental information/reviewer workload report. Include TxGemma only if separately qualified; record skip/hold/null rather than force the therapeutic arm. No changes to frozen original reference."
+    },
+    {
+      "id": "T05.regulatory_model_eval",
+      "status": "conditional",
+      "requires": [
+        "T01.analysis_admission",
+        "T00.strict_code",
+        "T00.local_runner"
+      ],
+      "scope": "Existing T05 human rare-disease regulatory model evaluation made explicit: AlphaGenome 1/2 only for an eligible human non-toxin clinical genetics question; fixed external interpretation against independently measured evidence and applicable rights, N0/N1 and no private upload. Preserve existing model-selection protocol; not required for T05.results."
+    },
+    {
+      "id": "T05.structure_context",
+      "status": "conditional",
+      "requires": [
+        "T00.context",
+        "T00.strict_code"
+      ],
+      "scope": "Conditional T05 human rare-disease structural interpretation: prefer existing experimentally resolved reference structures; consider AlphaFold 3 only for benign human disease proteins with separate task-specific admission, rights, independent structural reference, N0/N1 and appropriate trusted device before execution. No toxin or toxin-interaction modelling; no clinical validation from predictions."
     }
   ],
   "external_gate_resolution": {
