@@ -35,3 +35,34 @@ The [setup](../research/qualification/setup-receipt.md), [source checks](../rese
 ### Track completion and archiving
 
 The owner has chosen implement → review → archive. Once a bounded track passes its declared exit criteria, record the source/input hashes, commands and outcomes, independent Ponytail review and limitations, then move it to `conductor/archive/<track_id>/`. Remove it from the active track list and link it from `conductor/archive/README.md`. Do not archive a parent with unresolved scientific/device tasks. A completed infrastructure track may explicitly leave owner-device qualification in the existing device milestone. Timing estimates use agent batches; actual execution duration is recorded separately.
+
+### PR delivery and test scope (4 December)
+
+Default to one complete, bounded, main-targeted PR from current main. Combine
+small tightly dependent changes into one reviewable receiving candidate when
+that avoids redundant setup and CI. Separate unrelated paths and ownership;
+only use a true stacked PR when a dependency requires an unmerged parent.
+Do not merge a child into an intermediate parent and report it as delivered.
+Record the intended receiving branch and base/head identities. For an active
+native stack, receive its root into main first using GitHub's stack-aware
+interface, observe automatic retargeting, then verify each child against the
+new base. A connector that cannot operate an active stack must not bypass
+branch protections or force-push a competing owner's branch. Preserve branch
+ancestry and historical receipts; if a reviewed child was stranded in an
+intermediate branch, recover only its exact changed paths on current main
+and require fresh checks. Before closing a milestone confirm the changed
+blobs exist on main and its receiving check passed, not merely PR merged status.
+
+Prefer one atomic candidate commit, one merge-ready PR, and one current-base
+native-hook qualification; do not reopen drafts or rerun successful exact-head
+checks merely to repeat review. Where native auto-merge is available and all
+required checks/reviews pass, use it for eligible independent PRs, otherwise
+use the ordinary protected merge. Do not change repository approval policy,
+force a merge or assume an unobserved stack-aware API. Existing specialised
+scientific source and publication lanes remain separately scoped.
+
+The [CI contract](../research/ci-plan.md#4-december--conservative-change-aware-pr-verification-candidate)
+adds a narrow planning-only PR mode; ordinary full verification remains the
+default. Required checks and real coverage reports remain present on every PR.
+Unknown, stacked or code changes receive the full suite. Record scope and
+not-applicable checks and measure actual savings before broadening selection.
