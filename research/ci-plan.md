@@ -178,3 +178,49 @@ strict check was `python-format` on three files. The native-hook receipt was
 not successful. This successor fixes the reported formatting; retain the
 historical failure and require fresh full checks before integration. A real
 planning-only direct-main canary is not yet executed.
+
+### 4 December — accepted full-scope implementation and first planning-only canary
+
+[PR #91](https://github.com/edithatogo/rare-venomics/pull/91) merged into
+main at `5079d5fa1bb81e1482a0954d567089231f6d8ef4`, exact tree
+`62d988a092daaf0f9445cd39acdab0caa39af518`. The actual PR hook
+receipt in artifact 15831018090 and receiving-main artifact 15831649980
+were downloaded and checked against the provider SHA-256 digests, with
+unique ZIP members and passing CRC checks. The PR and receiving main each
+passed 34/34 strict checks, 160 harness tests and 29/29 changed executable
+lines; required PR privacy, dependency and Codecov checks passed. The
+[receiving-main run](https://github.com/edithatogo/rare-venomics/actions/runs/47315815136)
+passed. The exact PR tree equals the receiving tree. The independent
+review covered final head `5fe1c7c7daa7748d912c07cb1b9602b9767555ed`.
+Retain the earlier formatting failure; it is superseded, not erased.
+
+| Verified artifact | SHA-256 | Strict command elapsed |
+|---|---|---:|
+| 15831018090 (PR #91) | `4b76aa70cf29de4d2ca78331547b6cb418a6059ba46b4042865c05f1fa1312b1` | 191.172 s |
+| 15831649980 (receiving #91) | `084c727c20c60cf1b5ca1fd216388deac3155e84794f21f911f0359ada1df84f` | 216.669 s |
+| 15832912100 (PR #90) | `5d52c836d14e49af6485b5492d179207378416998f06bcf7d1dfdfad88e0a43a` | 176.533 s |
+| 15834172209 (receiving #90) | `0b2fd628725f22a91e9d9eede444dfcf2400d104a53f136d71c712a9cd69edc6` | 192.244 s |
+
+All four artifacts were actually read and record full scope, no
+not-applicable checks, no failed checks. The current main receipt
+`9048aa3e18d2bd662e609c3f8cb589f78955919b` passes 169 harness
+tests and 189/189 changed executable lines for the model evaluator.
+See the [bounded model-evaluation archive](../conductor/archive/v01_model_eval_20261204/index.md).
+
+The present receiving-record PR is deliberately the first real
+planning-only canary: direct to main, regular Markdown changes in
+conductor/ and research/ only, no release documentation or executable
+changes. It records actual accepted work, not an empty test PR.
+Acceptance requires actual native-hook replay, exact base/tree identity,
+`verification_scope=planning-docs-pr`, precisely the two supplemental
+Rust modes reported not applicable, all 32 remaining strict checks
+successful, real coverage reports and unchanged required privacy,
+dependency and Codecov checks. Preserve actual measured duration and
+compare to the previous documentation-only full run (184.245 s); also
+report variation across the four full runs above. Report strict-command
+and end-to-end job durations separately. Do not infer a speedup by
+subtracting durations from a different run, or mark the canary complete
+before observing its receipt. Any unexpected scope, check count, failure
+or provider gap holds scope expansion. A later Python-only or cache
+optimisation must have its own dependency/measurement evidence; no
+additional test omission is introduced here.

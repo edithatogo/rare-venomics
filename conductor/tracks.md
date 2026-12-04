@@ -158,3 +158,16 @@ Existing milestones, source holds, T02 priority and T06 N1 preparation are
 unchanged. Optional model comparisons do not gate the structured-only clinical
 route. No model weights, benchmark outputs, new runtime or clinical acceptance
 have been received.
+
+### 4 December — receiving model evaluation and CI discipline
+
+- [x] [V01 bounded model-evaluation preparation](archive/v01_model_eval_20261204/index.md):
+  #90 received on main `9048aa3e18d2bd662e609c3f8cb589f78955919b`
+  with exact tested tree, native-hook receipt, full strict and receiving-main
+  verification, 169 harness tests and 100% changed-code coverage.
+  V01.03a/b and offline V01.03c only; V01.model_reference and all
+  scientific/device gates remain held.
+- [~] T00.10: #91's full-scope implementation and receiving main passed.
+  [Planning-only canary](../research/ci-plan.md#4-december--accepted-full-scope-implementation-and-first-planning-only-canary)
+  is pending actual hosted execution and timing. Keep full verification
+  for code and unknown changes. No new scientific milestone closed.
