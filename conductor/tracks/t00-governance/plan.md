@@ -45,3 +45,27 @@ At 18:30 Australia/Brisbane, the authorised administrator created [main-required
 Reuse decision: this existing T00 merge gate serves Rare Disease, Clinical Toxinology and Comparative Venomics once at their shared repository boundary. T00.08 and each stream's scientific admission remain open; this setting does not complete the T00 parent.
 
 The later 18:34 Australia/Brisbane settings observation confirmed an empty repository runner roster. The [dated receiving record](../../../research/qualification/strict-ci-2026-11-22.md#29-november--required-merge-check-enforcement) also retains the separate absence of Actions secrets and V01 publication credential hold. No runner was registered and no workflow was dispatched.
+
+### 4 December — separate side-effectful Renovate updates (candidate)
+
+Failed grouped PR #67 is closed as superseded; #84 and #85 passed the
+native-hook and all 34 strict checks but protected stack integration is
+separate. The shared Renovate preset groups GitHub Actions and allows
+selected patch/pin/digest updates to automerge. This is unsuitable for the
+two specific workflow paths whose PR/main callbacks can process source
+material or activate a previously reviewed one-shot publication. The local
+exception in `renovate.json` groups these paths separately, requests
+Dependency Dashboard approval before creating their update PRs, and disables
+automerge for these two path groups only. Security and ordinary dependency
+updates remain enabled; no CI, scanner, coverage or required-check policy
+is weakened. Approval of a dependency update is not approval of scientific
+processing or publication. Do not approve an update until its execution
+side effects and scope have been separately resolved.
+
+Configuration was checked for JSON syntax, distinct group names, exact
+file paths, retained inherited preset and the documented option names in
+[Renovate's configuration source](https://github.com/renovatebot/renovate/blob/main/lib/config/options/index.ts).
+Actual Renovate config-validator and observed bot behavior remain unqualified;
+no bot has been dispatched. This is a proposed bounded recurrence guard,
+not evidence of integration or an activation change. The actual coupled
+uv-version and Rust dependency repairs remain owned by #84/#85.
