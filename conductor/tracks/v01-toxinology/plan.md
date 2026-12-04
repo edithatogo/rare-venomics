@@ -21,3 +21,16 @@ One owner per path; retain the existing rare-disease critical path. Do not add r
 ## Receiving and rename
 
 Issue #30 tracks V01. The owner completed the GitHub rename; repository ID 1467227964 verified. Preserve the existing Hub identifier and original release bytes. Machine-readable milestones, crosswalk and original metadata release are integrated; draft #28 has been received separately. See [actual acquisition, receiving evidence and release](acquisition.md) and [bounded clinical reconciliation](../../../research/literature/2026-11-26-v01-reconciliation.json). The next ready work is actual authorised source transfer and independent public metadata reconciliation; release publication is externally blocked because the reviewed workflow received no HF_TOKEN; see the [accepted implementation/preflight increment](../../archive/v01_publication_preflight_20261127/index.md) and its exact dry-run receipt. Retry the same activated publication run after secure credential configuration, then require immutable six-object remote verification. No clinical data admission, institutional determination or scientific result implied. Preserve all gates for each new increment. Historical one-time prune workflow remains disabled after the rename; do not reactivate its historical deletion operation. Reconcile central estate and local remotes only against actual current state.
+
+### 4 December — conditional MedGemma and therapeutic evidence comparison
+
+Use the [dated benchmark contract](../../../research/model-portfolio-2026-12-04.md)
+under V01.03. Reconcile and finish the original MedGemma 1 implementation and
+freeze independently adjudicated reference results before evaluating MedGemma 1.5
+and 2 E4B. Consider larger checkpoints, retrieval and lower precision only as
+separate incremental comparisons. V01.06 owns the subsequent TxGemma clinical
+treatment/safety evidence evaluation; a separate N0/N1 and eligible reference
+are required. The new conditional milestones do not gate a defensible structured
+or deterministic route. Event access, institutional determination, annotation
+reference and trusted-device receipts remain outstanding. No runtime or
+scientific results claimed.
