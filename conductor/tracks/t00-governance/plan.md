@@ -69,3 +69,18 @@ Actual Renovate config-validator and observed bot behavior remain unqualified;
 no bot has been dispatched. This is a proposed bounded recurrence guard,
 not evidence of integration or an activation change. The actual coupled
 uv-version and Rust dependency repairs remain owned by #84/#85.
+
+### T00.10 — change-aware verification and receiving discipline (candidate)
+
+Owner direction 4 December: optimise unnecessary testing and PR delivery.
+The [CI contract](../../../research/ci-plan.md#4-december--conservative-change-aware-pr-verification-candidate)
+records the measured prior timing and narrowly scoped supplementary Rust-mode
+selection; the [workflow](../../workflow.md#pr-delivery-and-test-scope-4-december)
+records the main-first receiving strategy. No required check, coverage,
+security, scientific or device gate is removed. The current candidate must
+pass full strict checks and independent review; a subsequent planning-only
+canary must demonstrate actual selection, all remaining required checks,
+provider acceptance and timing. Until then no realised hosted speedup or
+completed optimisation claim. Main-first reception and verified receiving-main
+runs remain mandatory. The separate model portfolio/evaluator receiving
+increment is PR #90; it does not depend on this optimisation.
