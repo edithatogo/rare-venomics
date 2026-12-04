@@ -2,5 +2,25 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "local>edithatogo/renovate-config"
+  ],
+  "packageRules": [
+    {
+      "description": "Review molecular-source workflow dependency changes before creating a PR that can execute source processing",
+      "matchFileNames": [
+        ".github/workflows/molecular-source.yml"
+      ],
+      "groupName": "reviewed molecular source workflow",
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    },
+    {
+      "description": "Review one-shot publication workflow dependency changes separately from routine action updates",
+      "matchFileNames": [
+        ".github/workflows/publish-v01-public-metadata.yml"
+      ],
+      "groupName": "reviewed V01 publication workflow",
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    }
   ]
 }
