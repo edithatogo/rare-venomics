@@ -157,3 +157,16 @@ The focused real-Git selector tests passed in the development container
 (Python 3.13.5, 17/17 statements and 8/8 branches); pinned strict integration,
 review and an actual planning-only hosted canary are still required. This
 candidate itself changes executable/CI files and must run the full suite.
+
+Follow-up scope review: the installed wrapper calls scripts/hooks.py, whose
+VERIFY_COMMAND invokes verify.py with a Git-isolated environment retaining
+VERIFY_PLANNING_PR and GITHUB_* values. The separate non-PR step is correctly
+skipped to avoid a duplicate strict run. Added a real-commit hook-fixture
+regression for that forwarding path; it awaits full hosted qualification.
+A new local real-Git red case showed that a staged, absent submodule could be
+missed by a working-tree-only comparison. The successor checks unstaged and
+staged index diffs separately and explicitly includes submodules. Four local
+selector tests now pass, 20/20 statements and 10/10 branches. Exact selector
+and test Git blobs `60e775d27f4b856fb72ac33b5bbbebbc88d19fff` and
+`f85fb216daffc70e9a67048c074da540ff6d4139`. The full verifier/hook suite and
+actual planning-only hosted timing remain pending; no scope promotion yet.

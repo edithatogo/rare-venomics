@@ -65,6 +65,13 @@ class ScopeTests(unittest.TestCase):
             (self.root / "conductor/plan.md").chmod(0o755)
         self.assertFalse(planning_docs_only(self.root, self.base))
 
+    def test_submodule_changes_cannot_be_hidden_by_git_configuration(self):
+        self.write("conductor/plan.md", "changed")
+        self.git("add", ".")
+        self.git("update-index", "--add", "--cacheinfo", f"160000,{self.base},vendor")
+        self.git("config", "diff.ignoreSubmodules", "all")
+        self.assertFalse(planning_docs_only(self.root, self.base))
+
     def test_missing_base_is_not_success(self):
         with self.assertRaises(subprocess.CalledProcessError):
             planning_docs_only(self.root, "0" * 40)

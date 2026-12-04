@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-11-30",
+  "base_commit": "b73d9bacde7a93fab76589674e26916ed750ffcc",
+  "scope": "Published data dictionary and release identity only; not a verified workbook header, data ingestion or clinical analysis",
+  "owner": "V01",
+  "prior_handoff": "https://github.com/edithatogo/rare-venomics/issues/30#issuecomment-7267424964",
+  "source": {
+    "url": "https://nesptropical.edu.au/wp-content/uploads/2019/01/NESP-TWQ-Project-2.2.3-Final-Report.pdf",
+    "title": "Condie et al. (2018), Early warning systems to minimize the risk of box jellyfish stings by empowering stakeholders",
+    "locations": [
+      "Printed p. 41: format and original filename",
+      "Printed p. 42: original data dictionary",
+      "Printed p. 43: temporal extent and dataset declaration"
+    ],
+    "report_license": "CC BY 4.0 as stated in report front matter; separate source dataset conditions apply",
+    "retrieval": "Publisher-hosted PDF text; screenshots for zero-based pages 51 and 52 returned cache miss. No PDF byte/hash receipt or visual verification claimed."
+  },
+  "original": {
+    "workbook": "eAtlas_extract_event_20171018.xlsx",
+    "catalogue_uuid": "09311b48-e6f1-484f-945b-8a5b5bfba232",
+    "catalogue_url": "https://researchdata.edu.au/venomous-jellyfish-database-223-csiro/1356134",
+    "declared_csv_records": 265,
+    "declared_record_grain": "mixed reported stings and specimens; count by event type and independent people unknown",
+    "original_format": "Excel; ARDC describes subsequent CSV conversion",
+    "reported_period": "1998-12-26 through 2017-03-16 per report p. 43",
+    "actual_bytes_verified": false,
+    "actual_header_verified": false,
+    "actual_record_count_verified": false
+  },
+  "expanded": {
+    "catalogue_uuid": "16904861-53e6-4123-a7bb-781f2429629f",
+    "catalogue_url": "https://eatlas.org.au/data/uuid/16904861-53e6-4123-a7bb-781f2429629f",
+    "publication_date": "2019-01-18",
+    "archive_alias": "https://nextcloud.eatlas.org.au/apps/sharealias/a/au-nesp-twq-2-2-3-venomous-jellyfish-db-20181130",
+    "note": "Original ARDC link advertised as October 2017 points to this later archive alias; no verified original or expanded bytes. Do not treat redirect as original-version recovery."
+  },
+  "report_dictionary": [
+    {
+      "name": "CSIRO_ID",
+      "reported_database_type": "number"
+    },
+    {
+      "name": "EVENT_TYPE",
+      "reported_database_type": "varchar2"
+    },
+    {
+      "name": "STATE",
+      "reported_database_type": "varchar2"
+    },
+    {
+      "name": "REGION",
+      "reported_database_type": "varchar2"
+    },
+    {
+      "name": "LOCAL_GOV_AREA",
+      "reported_database_type": "varchar"
+    },
+    {
+      "name": "MAIN_LOCALITY",
+      "reported_database_type": "varchar"
+    },
+    {
+      "name": "SITE_INFO",
+      "reported_database_type": "varchar2"
+    },
+    {
+      "name": "YEAR",
+      "reported_database_type": "date"
+    },
+    {
+      "name": "MONTH",
+      "reported_database_type": "date"
+    },
+    {
+      "name": "DAY",
+      "reported_database_type": "date"
+    },
+    {
+      "name": "EVENT_TIME",
+      "reported_database_type": "date"
+    },
+    {
+      "name": "EVENT_RECORDED",
+      "reported_database_type": "varchar2"
+    },
+    {
+      "name": "EVENT_COMMENTS",
+      "reported_database_type": "varchar2"
+    },
+    {
+      "name": "LAT",
+      "reported_database_type": "number (8,6)"
+    },
+    {
+      "name": "LON",
+      "reported_database_type": "number (8,6)"
+    },
+    {
+      "name": "LOCATION_PRECISION",
+      "reported_database_type": "varchar2"
+    },
+    {
+      "name": "EVENT_OFFSHORE_ONSHORE",
+      "reported_database_type": "varchar2"
+    },
+    {
+      "name": "LOCATION_COMMENTS",
+      "reported_database_type": "varchar2"
+    },
+    {
+      "name": "WATER_DEPTH_M",
+      "reported_database_type": "number"
+    },
+    {
+      "name": "AGE",
+      "reported_database_type": "number"
+    },
+    {
+      "name": "SEX",
+      "reported_database_type": "varchar2"
+    },
+    {
+      "name": "HOME",
+      "reported_database_type": "varchar2"
+    },
+    {
+      "name": "HOSPITAL",
+      "reported_database_type": "varchar2"
+    },
+    {
+      "name": "STING_SITE_REPORTED",
+      "reported_database_type": "varchar2"
+    },
+    {
+      "name": "STING_SITE_BODY",
+      "reported_database_type": "varchar2"
+    },
+    {
+      "name": "NUMBER_STINGS",
+      "reported_database_type": "number"
+    },
+    {
+      "name": "VISIBLE_STING",
+      "reported_database_type": "varchar2"
+    },
+    {
+      "name": "PPE_WORN",
+      "reported_database_type": "varchar2"
+    },
+    {
+      "name": "PATIENT_COMMENTS",
+      "reported_database_type": "varchar2"
+    },
+    {
+      "name": "TIME_TO_ONSET",
+      "reported_database_type": "varchar2"
+    },
+    {
+      "name": "PATIENT_CONDITION",
+      "reported_database_type": "varchar2"
+    },
+    {
+      "name": "BLOOD_PRESSURE",
+      "reported_database_type": "varchar2"
+    },
+    {
+      "name": "NAUSEA",
+      "reported_database_type": "varchar2"
+    },
+    {
+      "name": "PAIN",
+      "reported_database_type": "varchar2"
+    },
+    {
+      "name": "SWEATING",
+      "reported_database_type": "varchar2"
+    },
+    {
+      "name": "TREATMENT",
+      "reported_database_type": "varchar2"
+    },
+    {
+      "name": "DISCHARGED",
+      "reported_database_type": "varchar2"
+    },
+    {
+      "name": "ONGOING_SYMPTOMS",
+      "reported_database_type": "varchar2"
+    },
+    {
+      "name": "NEMATO_SAMPLES",
+      "reported_database_type": "varchar2"
+    },
+    {
+      "name": "SPECIES_NAME",
+      "reported_database_type": "varchar2"
+    },
+    {
+      "name": "PATROL",
+      "reported_database_type": "varchar2"
+    },
+    {
+      "name": "CURATOR",
+      "reported_database_type": "varchar2"
+    },
+    {
+      "name": "DATA_CODE",
+      "reported_database_type": "varchar2"
+    },
+    {
+      "name": "REFERENCE",
+      "reported_database_type": "varchar2"
+    },
+    {
+      "name": "ENTERED_BY",
+      "reported_database_type": "varchar2"
+    },
+    {
+      "name": "ENTERED_DATE",
+      "reported_database_type": "date"
+    }
+  ],
+  "metadata_name_discrepancies": [
+    {
+      "report": "LOCATION_PRECISION",
+      "ardc": "LOCATION_ACCURACY",
+      "status": "published dictionary discrepancy; not an actual observed rename; verify original and expanded headers"
+    },
+    {
+      "report": "NAUSEA",
+      "ardc": "NAUSEA_VOMITING",
+      "status": "published dictionary discrepancy; not an actual observed rename or equivalent clinical definition; verify original and expanded headers"
+    }
+  ],
+  "semantic_qc_requirements": [
+    {
+      "fields": [
+        "CSIRO_ID",
+        "EVENT_TYPE",
+        "NUMBER_STINGS"
+      ],
+      "rule": "Record identifiers and sting count are not people; distinguish sting/specimen/unknown and multiple reports. No inferred independent participants."
+    },
+    {
+      "fields": [
+        "YEAR",
+        "MONTH",
+        "DAY",
+        "EVENT_TIME",
+        "EVENT_RECORDED",
+        "ENTERED_DATE"
+      ],
+      "rule": "Exposure time, report time and entry time are distinct. Database type labels do not establish spreadsheet cell types, precision or chronology."
+    },
+    {
+      "fields": [
+        "LAT",
+        "LON",
+        "LOCATION_PRECISION",
+        "SITE_INFO",
+        "LOCATION_COMMENTS",
+        "AGE",
+        "SEX",
+        "HOME",
+        "HOSPITAL",
+        "EVENT_COMMENTS",
+        "PATIENT_COMMENTS",
+        "REFERENCE",
+        "ENTERED_BY"
+      ],
+      "rule": "Potentially identifying combinations and free text; retain in approved environment only; no raw public projection."
+    },
+    {
+      "fields": [
+        "DATA_CODE",
+        "CURATOR",
+        "REFERENCE"
+      ],
+      "rule": "Resolve access restriction and provenance; never assume release membership or clear an unknown access code."
+    },
+    {
+      "fields": [
+        "NEMATO_SAMPLES",
+        "SPECIES_NAME"
+      ],
+      "rule": "V01 event source can contribute to V02 only with independently documented identification and event-linked animal/specimen evidence; field presence or name alone does not identify a culprit."
+    },
+    {
+      "fields": [
+        "HOSPITAL",
+        "TREATMENT",
+        "DISCHARGED"
+      ],
+      "rule": "Do not infer first clinical contact, transfer sequence, severity or treatment effectiveness from field names."
+    }
+  ],
+  "rights": "ARDC describes CC BY 3.0 AU with specific acknowledgement, accompanying metadata and privacy conditions; exact artifact terms and applicable institutional processing remain separate. No event data, release bytes, or rights expansion.",
+  "validation": {
+    "report_dictionary_field_count": 46,
+    "distinct_field_names": 46,
+    "source_metadata_conflicts": 2,
+    "actual_header_replayed": false,
+    "clinical_qc_executed": false,
+    "scientific_admitted": false
+  },
+  "disposition": "Keep V01.event_source_bytes blocked. Reuse published dictionary as metadata checklist, not schema validator until actual approved file inspection. No new extraction engine, no clinical admission, no data request, no contact or upload. Preserve original release manifest, prior source receipts and V02 ownership."
+}

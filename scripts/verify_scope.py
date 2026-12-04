@@ -14,7 +14,10 @@ def planning_docs_only(root: Path, base: str) -> bool:
 
     if git("ls-files", "--others", "--exclude-standard", "-z"):
         return False
-    raw = git("diff", "--raw", "-z", "--no-renames", "--no-ext-diff", base, "--")
+    flags = ("diff", "--raw", "-z", "--no-renames", "--no-ext-diff", "--ignore-submodules=none")
+    if git(*flags, "--"):
+        return False
+    raw = git(*flags, "--cached", base, "--")
     if not raw:
         return False
     records = raw.rstrip(b"\0").split(b"\0")

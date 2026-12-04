@@ -64,6 +64,9 @@ class NativeHookContracts(unittest.TestCase):
             "import os, subprocess\nfrom pathlib import Path\n"
             "assert not any(k.startswith('GIT_') for k in os.environ)\n"
             "root=Path(__file__).resolve().parents[1]\n"
+            "scope=('VERIFY_PLANNING_PR','GITHUB_EVENT_NAME','GITHUB_BASE_REF')\n"
+            "if os.environ.get(scope[0])=='1':\n"
+            "    (root/'.git/scope').write_text('|'.join(os.environ.get(k,'') for k in scope))\n"
             "with (root/'.git/order').open('a',encoding='utf-8') as f:f.write('verify\\n')\n"
             "m=root/'.git/verify-mode';mode=m.read_text() if m.exists() else ''\n"
             "if mode=='index':subprocess.run(['git','rm','--cached','candidate.txt'],check=True,stdout=subprocess.DEVNULL)\n"
@@ -304,6 +307,23 @@ class NativeHookContracts(unittest.TestCase):
         self.assertNotEqual(
             after, self.command("git", "-C", str(self.root), "rev-parse", "HEAD").stdout
         )
+
+    def test_real_commit_forwards_planning_scope_to_strict_verifier(self) -> None:
+        hooks.install(self.tooling)
+        self.stage("planning scope fixture\n")
+        environment = dict(
+            self.environment,
+            VERIFY_PLANNING_PR="1",
+            GITHUB_EVENT_NAME="pull_request",
+            GITHUB_BASE_REF="main",
+        )
+        self.command(
+            "git", "-C", str(self.root), "commit", "--quiet", "-m", "scope fixture", env=environment
+        )
+        self.assertEqual(
+            (self.root / ".git/scope").read_text(encoding="utf-8"), "1|pull_request|main"
+        )
+        self.assertEqual((self.root / ".git/order").read_text(encoding="utf-8"), "privacy\nverify\n")
 
     def test_alternate_index_blocking_canary_aborts_real_commit_without_head_change(self) -> None:
         hooks.install(self.tooling)
