@@ -209,6 +209,7 @@ class VerificationContracts(unittest.TestCase):
     def test_complete_harness_passes_only_with_fresh_successful_outputs(self):
         for scenario in (
             "success",
+            "stale_uv",
             "command_failure",
             "missing_tool",
             "missing_artifact",
@@ -232,7 +233,9 @@ class VerificationContracts(unittest.TestCase):
                 versions = {
                     "rustc": f"rustc {bootstrap.RUST} (fixture)",
                     sys.executable: "Python 3.15.2",
-                    "uv": "uv 0.13.9 (fixture)",
+                    "uv": (
+                        "uv 0.13.9 (fixture)" if scenario == "stale_uv" else "uv 0.13.12 (fixture)"
+                    ),
                     **{
                         name: f"{name} {version}" for name, version in bootstrap.CARGO_TOOLS.items()
                     },
@@ -295,7 +298,9 @@ class VerificationContracts(unittest.TestCase):
                     {"rust-test-debug", "rust-test-release", "rust-advisories", "history-secrets"}
                     <= names
                 )
-                if scenario == "missing_artifact":
+                if scenario == "stale_uv":
+                    self.assertIn("uv-version", receipt["failed_checks"])
+                elif scenario == "missing_artifact":
                     self.assertFalse((output / "python-coverage.xml").exists())
                     self.assertIn("artifact-python-coverage.xml", receipt["failed_checks"])
                 elif scenario == "source_changed":

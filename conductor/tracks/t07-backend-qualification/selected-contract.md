@@ -146,3 +146,19 @@ processing, production-scale memory/time, cross-platform operation, broader
 scientific method acceptance, institutional/device evidence and N1/E2/E3 remain
 outside this bounded acceptance. Earlier dated pending and failed records are
 preserved; the linked receiving receipt is the current execution authority.
+
+### 30 November — synthetic feature-family boundary guard (candidate)
+
+The existing `atlas_feature_families` consumer now rechecks exact feature and
+sample axes, case roles against design, the intercept and finite/NA domains
+before calculating per-arm coverage and rank. The original reader's output is a
+mutable R list, so agreement between only the matrix and design was insufficient
+if the sample table changed after parsing. The existing native harness adds ten
+mutated-study rejection cases and an explicit valid-NA recheck. No accepted
+statistical rule, fit tolerance, moderation/FDR family, membership contract or
+synthetic-only scope changed. This is a staged implementation, not a passing
+native qualification. Local Rscript is unavailable; the existing pinned hosted
+native test, strict/hook/provider checks, independent review and receiving-main
+artifacts must actually pass. Do not claim local red/green execution. All
+governed human-data, production-scale, institution, device and N1 gates remain
+open.
