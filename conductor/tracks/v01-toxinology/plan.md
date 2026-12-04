@@ -73,3 +73,26 @@ then develop the smallest independently qualified structured/deterministic
 comparison before any actual model runtime. A branch-name and PR search on
 4 December found no earlier named MedGemma implementation. Do not infer
 that one does not exist elsewhere.
+
+### 4 December — V01.03b structured and literal comparator candidate
+
+Receive V01.03a and this tightly dependent V01.03b increment together in
+main-targeted PR #90, which was already due for a fresh-base check after #76.
+The baseline module projects existing structured observations only over
+predeclared evaluation units, retaining missing versus explicit null. The
+literal comparator matches prespecified case-sensitive, escaped phrases with
+word boundaries; no unique match, repeated or conflicting matches abstain.
+Neither accepts the reference labels as prediction input. Use the existing
+exact-span scorer, not a new metric framework. The five invented generic
+clinical evaluation documents and independent fixed labels test abstention,
+negation, uncertainty, repeated phrases, partial-word rejection and scoring.
+Three focused tests passed (development-container Python 3.13.5), 27/27
+statements and 10/10 branches on the new comparator; initial missing-module
+failure preserved. Tested module/test Git blobs `4772dd6765b29d105ac7d70a14df5a09457c32f9`
+and `7779b1bba5db9db56b4d750e4ad7687c057737a7`; evaluator blob matches #87.
+These are technical fixtures, not clinical performance estimates or an N1
+freeze. Real structured source mapping, independent annotation and model
+admission remain held. No new model, dependency, external service or source
+processing. Pending exact-current-base full strict/hook and independent
+review. Next: qualify model identity and an immutable run manifest before
+any admitted MedGemma 1 reference execution.
