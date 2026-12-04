@@ -18,6 +18,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from bootstrap import CARGO_TOOLS, NATIVE_TOOLS, RUST
+from verify_scope import planning_docs_only
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = "tools/catalogue/Cargo.toml"
@@ -136,6 +137,8 @@ def main() -> int:
         (output / name).unlink(missing_ok=True)
     started = time.monotonic()
     environment = dict(os.environ)
+    # Never propagate a PR scope request into the verifier regression fixtures.
+    environment.pop("VERIFY_PLANNING_PR", None)
     for key in ("GITLEAKS_CONFIG", "GITLEAKS_CONFIG_TOML"):
         environment.pop(key, None)
     tool_paths = [str(ROOT / "artifacts/tools/bin")]
@@ -171,6 +174,16 @@ def main() -> int:
             "Atlas code licence is unresolved; this receipt is not Community Standards acceptance.",
         ],
     }
+    scoped = (
+        os.environ.get("VERIFY_PLANNING_PR") == "1"
+        and os.environ.get("GITHUB_EVENT_NAME") == "pull_request"
+        and os.environ.get("GITHUB_BASE_REF") == "main"
+        and planning_docs_only(ROOT, str(receipt["coverage_base_revision"]))
+    )
+    receipt["verification_scope"] = "planning-docs-pr" if scoped else "full"
+    receipt["not_applicable_checks"] = (
+        ["rust-test-debug", "rust-test-release"] if scoped else []
+    )
     checks: list[dict[str, object]] = []
     receipt["checks"] = checks
 
@@ -201,8 +214,9 @@ def main() -> int:
     check("workflow-lint", ["actionlint", "-shellcheck="])
     check("rust-format", [*cargo, "fmt", "--manifest-path", MANIFEST, "--all", "--", "--check"])
     check("rust-clippy", [*cargo, "clippy", *common, "--all-targets", "--", "-D", "warnings"])
-    check("rust-test-debug", [*cargo, "test", *common, "--all-targets"])
-    check("rust-test-release", [*cargo, "test", *common, "--all-targets", "--release"])
+    if not scoped:
+        check("rust-test-debug", [*cargo, "test", *common, "--all-targets"])
+        check("rust-test-release", [*cargo, "test", *common, "--all-targets", "--release"])
     check("rust-doctests", [*cargo, "test", *common, "--doc"])
     check("rust-docs", [*cargo, "doc", *common, "--no-deps"])
     check("python-lint", [python, "-m", "ruff", "check", "."])

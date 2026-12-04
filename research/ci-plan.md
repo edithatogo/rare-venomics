@@ -130,3 +130,30 @@ Keep T00/T01/T07 scientific parents open. Ready source-contract and synthetic me
 ### 4 December toolchain reconciliation
 
 The strict verifier and the hosted and official-device installation pins advance together. Retain the exact version check and failure propagation test. The independent molecular-source and one-shot publication workflows retain their previous reviewed pins: do not change their activation paths as incidental maintenance. See [PR #67 failure](https://github.com/edithatogo/rare-venomics/actions/runs/47180922153/job/144519644027) and [lockfile prerequisite #84](https://github.com/edithatogo/rare-venomics/pull/84). The upgrade requires actual current-base hook, full Strict CI and provider acceptance; no owner-device acceptance is implied.
+
+### 4 December — conservative change-aware PR verification (candidate)
+
+Measured the actual prior model-portfolio receipt (artifact 15811052847,
+run 47271184294): 184.245 s in the strict command, including 30.257 s
+for the standalone Rust debug tests and 67.301 s for release tests. This
+suggests approximately 98 s less strict-command work for eligible changes;
+actual elapsed and total runner savings remain unmeasured.
+
+The same installed native hook and strict verifier retain all mandatory
+security, dependency, coverage, contract, Python, Clippy, doctest, rustdoc
+and numerical checks. Only direct-to-main hosted PR replay may select
+planning-only scope. Git must show a nonempty diff comprising solely added
+or modified regular Markdown files under conductor/ or research/, excluding
+research/releases/. Untracked files, deletion/rename, file-mode/type changes,
+JSON, scripts, workflows, dependencies, code or unknown paths are not eligible.
+The Rust tests still run under instrumented debug coverage with all targets
+and features; the separate ordinary debug and release runs are supplemental
+for this scope and recorded as not applicable, never as executed passes.
+All stacked PRs, main/merge-group/schedule/manual runs and local hooks keep
+full verification. A Git error fails closed. No cached test result, fabricated
+coverage, rule change, publication trigger or gate waiver is introduced.
+
+The focused real-Git selector tests passed in the development container
+(Python 3.13.5, 17/17 statements and 8/8 branches); pinned strict integration,
+review and an actual planning-only hosted canary are still required. This
+candidate itself changes executable/CI files and must run the full suite.

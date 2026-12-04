@@ -209,6 +209,10 @@ class VerificationContracts(unittest.TestCase):
     def test_complete_harness_passes_only_with_fresh_successful_outputs(self):
         for scenario in (
             "success",
+            "planning_docs",
+            "planning_mixed",
+            "planning_stacked",
+            "planning_push",
             "stale_uv",
             "command_failure",
             "missing_tool",
@@ -274,6 +278,19 @@ class VerificationContracts(unittest.TestCase):
                     return subprocess.CompletedProcess(command, 0)
 
                 with (
+                    patch.dict(
+                        os.environ,
+                        {
+                            "VERIFY_PLANNING_PR": "1" if scenario.startswith("planning_") else "0",
+                            "GITHUB_EVENT_NAME": (
+                                "push" if scenario == "planning_push" else "pull_request"
+                            ),
+                            "GITHUB_BASE_REF": "parent" if scenario == "planning_stacked" else "main",
+                        },
+                    ),
+                    patch.object(
+                        verify, "planning_docs_only", return_value=scenario != "planning_mixed"
+                    ),
                     patch.object(verify, "ROOT", root),
                     patch.object(verify, "git", side_effect=git_info),
                     patch.object(
@@ -288,16 +305,34 @@ class VerificationContracts(unittest.TestCase):
                 ):
                     code = verify.main()
                 receipt = json.loads((output / "receipt.json").read_text())
-                self.assertEqual(code, int(scenario != "success"))
-                self.assertEqual(receipt["status"], "passed" if scenario == "success" else "failed")
+                passed = scenario == "success" or scenario.startswith("planning_")
+                self.assertEqual(code, int(not passed))
+                self.assertEqual(receipt["status"], "passed" if passed else "failed")
                 self.assertEqual(receipt["source_revision"], "a" * 40)
                 self.assertFalse(receipt["official_owner_device_accepted"])
                 self.assertFalse((output / "old.log").exists())
                 names = {item["name"] for item in receipt["checks"]}
                 self.assertTrue(
-                    {"rust-test-debug", "rust-test-release", "rust-advisories", "history-secrets"}
+                    {
+                        "rust-coverage",
+                        "rust-clippy",
+                        "rust-advisories",
+                        "history-secrets",
+                        "patch-coverage",
+                        "python-advisories",
+                        "limma-consumer-contract",
+                    }
                     <= names
                 )
+                extra = {"rust-test-debug", "rust-test-release"}
+                if scenario == "planning_docs":
+                    self.assertFalse(extra & names)
+                    self.assertEqual(set(receipt["not_applicable_checks"]), extra)
+                    self.assertEqual(receipt["verification_scope"], "planning-docs-pr")
+                else:
+                    self.assertTrue(extra <= names)
+                    self.assertEqual(receipt["not_applicable_checks"], [])
+                    self.assertEqual(receipt["verification_scope"], "full")
                 if scenario == "stale_uv":
                     self.assertIn("uv-version", receipt["failed_checks"])
                 elif scenario == "missing_artifact":

@@ -67,6 +67,8 @@ jobs:
         run: uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/bootstrap.py
       - name: Replay actual staged native hook on the current PR merge tree
         if: github.event_name == 'pull_request'
+        env:
+          VERIFY_PLANNING_PR: ${{ github.base_ref == 'main' && '1' || '0' }}
         shell: bash
         run: |
           set -euo pipefail
