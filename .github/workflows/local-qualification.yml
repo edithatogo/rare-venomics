@@ -9,6 +9,11 @@ on:
         type: choice
         default: macos-arm64
         options: [macos-arm64, windows-x64, linux-x64]
+      t06_benchmark:
+        description: Also qualify the T06 invented-data contract using installed native Rscript
+        required: false
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -35,9 +40,9 @@ jobs:
           persist-credentials: false
           submodules: false
           fetch-depth: 0
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: '0.13.9'
+          version: '0.13.12'
           enable-cache: false
       - name: Install locked Python tooling
         run: uv sync --project tools/hf-release --frozen --python 3.15.2
@@ -51,6 +56,47 @@ jobs:
           CARGO_HOME: ${{ runner.temp }}/atlas-cargo-${{ github.run_id }}
           RUSTUP_HOME: ${{ runner.temp }}/atlas-rustup-${{ github.run_id }}
         run: uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py --deep --output artifacts/verification/local
+      - name: Qualify T06 on the selected native device with invented data
+        if: inputs.t06_benchmark
+        shell: bash
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          uv run --project tools/hf-release --frozen --python 3.15.2 python - <<'PY'
+          import hashlib
+          import json
+          import os
+          import platform
+          import subprocess
+          import time
+          from pathlib import Path
+          paths = ("scripts/venomseq_benchmark.R", "scripts/tests/test_venomseq_benchmark.R")
+          before = {p: hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in paths}
+          output = Path("artifacts/verification/local/t06-synthetic")
+          output.mkdir()
+          started = time.monotonic()
+          command = ["Rscript", "--vanilla", paths[1], paths[0]]
+          with (output / "test.log").open("w") as log:
+              try:
+                  status = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT,
+                      timeout=900, check=False).returncode
+              except (OSError, subprocess.TimeoutExpired) as error:
+                  log.write(type(error).__name__ + ": native R test could not complete\n")
+                  status = 1
+          unchanged = before == {p: hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in paths}
+          result = {"status": "passed" if status == 0 and unchanged else "failed",
+              "exit_code": status, "sources_unchanged": unchanged, "source_sha256": before,
+              "source_revision": os.environ["GITHUB_SHA"], "github_run_id": os.environ["GITHUB_RUN_ID"],
+              "platform": platform.platform(), "architecture": platform.machine(),
+              "command": command, "elapsed_seconds": time.monotonic() - started,
+              "log_sha256": hashlib.sha256((output / "test.log").read_bytes()).hexdigest(),
+              "peak_memory_bytes": None, "scope": "T06 invented-data device check only",
+              "scientific_acceptance": False}
+          (output / "receipt.json").write_text(json.dumps(result, indent=2) + "\n")
+          print((output / "test.log").read_text())
+          raise SystemExit(0 if result["status"] == "passed" else 1)
+          PY
       - name: Preserve observed device qualification
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

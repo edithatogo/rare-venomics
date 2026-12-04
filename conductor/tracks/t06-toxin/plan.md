@@ -53,13 +53,98 @@ feasibility hold where inputs or identifiability are missing; do not create an
 animal-genomics programme or delay V01 source reconciliation. No model was run
 and no new model dependency or T06 scientific milestone was completed.
 
+### 2 December CellGemma and source-gap plan
+
+Use the [dated CellGemma/T06 plan](../../../research/cellgemma-t06-plan-2026-12-02.md)
+for the next bounded .01/.02 source decision. PXD041548 is a candidate for a
+narrower observed human host-injury question; existing VenomSeq and skin RNA
+studies are separate expression leads. Verify their actual records, independent
+units, file crosswalks and source-specific use before selecting a scientific
+consumer. No source examined here establishes the missing joint genotype,
+exposure and response reference; the original mechanistic question additionally
+needs active exposure, functional consequences, kinetics and independent evidence.
+
+CellGemma is conditional on eligible human expression inputs and a supported
+task. Freeze conventional baselines and a BF16 reference before any justified
+adaptation or quantised comparison. At most one task-matched alternative follows
+the same reference. Reuse existing source/IO/method owners and official-device
+requirements; standard hosted CI uses small software fixtures. The planning
+increment adds no runtime, workflow, scientific execution or completed milestone.
+Keep the original hold until evidence changes it, or record a distinct narrower
+N0/N1 question without relabelling it as genotype-by-venom validation.
+
+The CellGemma planning increment is [received and archived](../../archive/cellgemma_plan_20261202/index.md)
+after PR #78 and its exact receiving-main verification. The
+[three-source metadata continuation](feasibility.md#2-december-continuation--three-priority-source-manifests)
+and [aggregate receipt](../../../research/qualification/t06-source-readiness-2026-12-02.json)
+complete the bounded source-decision batch: PXD041548 has an explicit CC0
+declaration and a 61-file inventory; VenomSeq has 192 matched assay/run metadata
+records with retained paper/deposit discrepancies; the skin deposit has 25 runs
+without donor allocation. Keep the parent scientific tasks and model runtime
+held for the exact source/consumer requirements in that source record.
+
+The metadata increment is now [received and archived](../../archive/t06_source_readiness_20261202/index.md)
+after PR #79 and exact receiving-main checks. The owner subsequently authorised
+bounded processed-input inspection. The
+[input receipt](../../../research/qualification/t06-input-readiness-2026-12-02.json)
+and [N0 decision](n0.md) record actual count/supplement acquisition, independently
+verified structure and a **narrow / benchmark-only** disposition. VenomSeq's
+conventional within-deposit reproducibility question is provisionally selected;
+CellGemma prediction, adaptation and quantisation are **skipped for these inputs**
+because the inspected task/decoder contract does not qualify them. No alternative
+foundation model is selected. PXD041548 supports a limited published-result audit;
+the skin donor crosswalk and original T06 genotype/mechanistic gap persist.
+
+Next prepare the conventional N1 protocol: recorded control/plate/time and repeat
+handling, features/QC, qualified method and simplest baseline, agreement/uncertainty
+rules and applicable execution requirements. Other studies' crosswalks, raw-read
+recovery and a CellGemma BF16 reference are not prerequisites. No N1 freeze or
+outcome analysis occurred; this input/N0 batch has its own receiving checks.
+
 - Scientific execution owner: **unassigned**; bounded source assessment: current integrator
 - Quantitative branch / pinned head: **none**; source-assessment head bound in its PR/archive
-- Data rights and checksum receipts: public metadata/document hashes recorded in [feasibility](feasibility.md); molecular rights, clinical linkage and scientific admission **unqualified**
+- Data rights and checksum receipts: affirmative source-policy evidence and bounded processed-object hashes/structural checks recorded in [feasibility](feasibility.md); actual selected SEARCH SHA-1 matches its provider entry. Unacquired raw collections, clinical linkage and analysis-specific admission remain **unqualified**.
 - Biological/numerical baselines: **not run**; metadata/code integration receipts belong in the PR/archive
 - Publication / institutional gate: **unqualified**; source-specific conditions described in feasibility
-- Conductor disposition: bounded source assessment **received and archived**; quantitative/scientific work **held**
+- Conductor disposition: the 28 November source assessment and PRs #78/#79 are **received and archived**. This processed-input/N0 increment has separate receiving checks; its decision is **narrow / benchmark-only**, with original quantitative T06 and scientific execution **held**.
 
 Before marking complete, link exact evidence and obtain the integrator's receiving acknowledgement. Never infer completion from a document or synthetic fixture alone.
 
+### 2 December — N1 preparation and descriptive consumer
 
+The processed-input/N0 increment is [accepted and archived](../../archive/t06_input_n0_20261202/index.md)
+after PR #80. The owner's continuation authorises this bounded next preparation.
+The [prospective N1](n1.md) resolves the design and computational choices, with
+fresh metadata and [method/literature review](../../../research/literature/2026-12-02-t06-n1-review.json).
+It remains **NOT FROZEN** until the run-specific owner, applicable institutional
+disposition, official-device evidence and immediate pre-analysis search/freeze
+are recorded. Original T06.01–.04 remain open.
+
+Fresh source replay confirms six plate/time blocks, each with 25 venom, four
+Water and three Untreated assays. The primary baseline is Water from the same
+plate/time; untreated wells provide one fixed sensitivity. The implementation
+uses base-R descriptive log2(CPM+1) differences and rank/direction/magnitude
+agreement, with a fixed count-only feature filter. No DE significance, model
+runtime, normalization search or biological independence claim is introduced.
+
+The [preparation receipt](../../../research/qualification/t06-n1-preparation-2026-12-02.json)
+records actual fresh metadata, synthetic Python/R checks, failed local setup
+gates and independent review. The receiving PR owns the exact hosted hook,
+strict/privacy/provider and synthetic-container evidence. The small hosted R
+job uses only invented data; the existing trusted manual local workflow has
+an opt-in T06 native-R check. Neither workflow registration nor owner-device
+execution is claimed. Other stream owners and dependency milestones are unchanged.
+
+| Next batch | Entry / work | Exit |
+|---|---|---|
+| Preparation receiving | Completed: [PR #81](https://github.com/edithatogo/rare-venomics/pull/81), exact receiving-main strict and synthetic evidence. | [Accepted preparation archive](../../archive/t06_n1_preparation_20261202/index.md); preserve scientific parent. |
+| Run-specific N1 freeze | Accountable operator, applicable source/institutional disposition, actual official-device T06 synthetic receipt, pinned original counts/design and refreshed targeted review. | Immutable dated protocol/run identity, with the defined feature/QC/control/metric rules; no outcome-driven revision. |
+| Descriptive execution / N2 | Execute only the fixed admitted benchmark, retain complete primary/sensitivity rows and local diagnostics. | Honest reproducibility findings, unknown/negative outcomes and N2 benchmark/combine/stop decision. No clinical or genotype-mechanism milestone closure. |
+
+### 2 December — remaining admission handoff (Ponytail)
+
+Preparation is received, not a scientific freeze. A read-only check of the repository's manual-dispatch run listing returned zero runs; the runner inventory endpoint was unavailable through the connected interface. Registration, availability and actual device qualification are therefore unverified. No dispatch or registration was attempted. Reuse the existing main-only [official local qualification workflow](../../../.github/workflows/local-qualification.yml) for the invented-data check on an already registered trusted device; retain the observed receipt. No new workflow or hosted substitute.
+
+**Draft institutional classification request — not submitted.** Proposed scope: secondary methodological review of already-public, established cell-line assay records; no recruitment, intervention, new specimens, individual-level clinical records, reidentification, clinical deployment or new linkage. Use the existing source provenance record and prospective protocol. Keep local source material and diagnostic outputs outside Git and Hub; separately review any proposed release. NCBI's [GEO disclaimer](https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html) provides affirmative repository-level reuse support without waiving submitter rights. The [NHMRC National Statement](https://www.nhmrc.gov.au/research-policy/ethics/national-statement-ethical-conduct-human-research) 2025 is operative from 23 June 2026. If Flinders is the responsible institution, its [ResearchNow guidance](https://staff.flinders.edu.au/research/integrity/human-ethics/apply) includes an HREC Exempt Form; obtain the applicable institutional classification (outside scope, exemption, or required review), not an assumed exemption. Confirm responsible institution, investigator/operator, storage and retention arrangements, decision reference and conditions. No institutional determination, approval or external communication is claimed.
+
+Defer the immediate pre-analysis literature refresh and immutable freeze until actual device and institutional dispositions are available. No data analysis, model execution, source download, publication, or alteration of the existing protocol or acceptance gates in this handoff.

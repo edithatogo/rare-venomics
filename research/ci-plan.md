@@ -4,7 +4,7 @@ Updated 23 November 2026. This is the repository's implementation of the applica
 
 ## One command from the outset
 
-Prerequisites are Git, the official rustup installation and uv **0.13.9**. From a complete checkout:
+Prerequisites are Git, the official rustup installation and uv **0.13.12**. From a complete checkout:
 
 ```sh
 uv sync --project tools/hf-release --frozen --python 3.15.2
@@ -126,3 +126,7 @@ actual red/green regression, native installation and full candidate checks.
 | Published scientific releases | Remain behind existing source/data/method/N1/device gates; add release provenance/checksums for a real release, not speculative packaging. |
 
 Keep T00/T01/T07 scientific parents open. Ready source-contract and synthetic method work can continue while external prerequisites remain unavailable. No blanket coverage waivers, statistical tolerance changes, package ports, GPU framework, managed lakehouse or alternative orchestrator is introduced by this CI increment.
+
+### 4 December toolchain reconciliation
+
+The strict verifier and the hosted and official-device installation pins advance together. Retain the exact version check and failure propagation test. The independent molecular-source and one-shot publication workflows retain their previous reviewed pins: do not change their activation paths as incidental maintenance. See [PR #67 failure](https://github.com/edithatogo/rare-venomics/actions/runs/47180922153/job/144519644027) and [lockfile prerequisite #84](https://github.com/edithatogo/rare-venomics/pull/84). The upgrade requires actual current-base hook, full Strict CI and provider acceptance; no owner-device acceptance is implied.

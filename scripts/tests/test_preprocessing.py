@@ -39,6 +39,104 @@ def pin(path):
     return {"bytes": len(payload), "sha256": hashlib.sha256(payload).hexdigest()}
 
 
+class CrossPlatformReference(unittest.TestCase):
+    @staticmethod
+    def write_reference(root, platform, probes, coordinates):
+        ordering = root / platform / f"{platform}.ordering.tsv.gz"
+        coord = root / platform / f"{platform}.hg38.coord.tsv.gz"
+        ordering.parent.mkdir(parents=True, exist_ok=True)
+        write_table(
+            ordering, [["Probe_ID", "M", "U", "col"], *[[p, "NA", "1", "2"] for p in probes]]
+        )
+        write_table(coord, [["CpG_chrm", "CpG_beg", "strand", "mapQ"], *coordinates])
+        return {"rows": len(probes), "ordering": pin(ordering), "coordinates": pin(coord)}
+
+    def test_exact_id_match_is_not_coordinate_or_anchor_equivalence(self):
+        ids = [f"cg{i:08d}" for i in range(1, 8)]
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            hm = self.write_reference(
+                root,
+                "HM450",
+                [*ids[:6], "ch00000001"],
+                [["chr1", str(n), "+", "60"] for n in [0, 10, 20, 30, 40, 40]]
+                + [["NA", "NA", "NA", "NA"]],
+            )
+            epic = self.write_reference(
+                root,
+                "EPIC",
+                [ids[6], ids[4], ids[3], ids[2], ids[1], ids[0]],
+                [
+                    ["chr1", "70", "+", "60"],
+                    ["chr1", "40", "+", "60"],
+                    ["NA", "NA", "NA", "NA"],
+                    ["chr1", "20", "-", "60"],
+                    ["chr1", "11", "+", "60"],
+                    ["chr1", "0", "+", "60"],
+                ],
+            )
+            result = qualifier.cross_platform_reference(root, {"HM450": hm, "EPIC": epic})
+            self.assertEqual(result["HM450_cpg"], 6)
+            self.assertEqual(result["EPIC_cpg"], 6)
+            self.assertEqual(result["common_cpg"], 5)
+            self.assertEqual(result["HM450_only"], 1)
+            self.assertEqual(result["EPIC_only"], 1)
+            self.assertEqual(
+                result["dispositions"],
+                {
+                    "same_unique_anchor": 1,
+                    "coordinate_conflict": 1,
+                    "strand_conflict": 1,
+                    "unavailable": 1,
+                    "duplicate_anchor": 1,
+                },
+            )
+            self.assertFalse(result["scientific_admitted"])
+
+    def test_malformed_companion_and_wrong_pins_fail(self):
+        for scenario in (
+            "duplicate",
+            "blank",
+            "row_count",
+            "schema",
+            "short",
+            "hash",
+            "length",
+            "expected_rows",
+            "empty",
+        ):
+            with self.subTest(scenario=scenario), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                probes = ["cg00000001"]
+                coordinates = [["chr1", "0", "+", "60"]]
+                hm = self.write_reference(root, "HM450", probes, coordinates)
+                ep = self.write_reference(root, "EPIC", probes, coordinates)
+                order = root / "EPIC/EPIC.ordering.tsv.gz"
+                coord = root / "EPIC/EPIC.hg38.coord.tsv.gz"
+                if scenario == "duplicate":
+                    ep = self.write_reference(root, "EPIC", probes * 2, coordinates * 2)
+                elif scenario == "blank":
+                    ep = self.write_reference(root, "EPIC", [" "], coordinates)
+                elif scenario == "row_count":
+                    ep = self.write_reference(root, "EPIC", probes, [])
+                elif scenario == "schema":
+                    write_table(coord, [["wrong", "CpG_beg", "strand", "mapQ"], *coordinates])
+                    ep["coordinates"] = pin(coord)
+                elif scenario == "short":
+                    write_table(order, [["Probe_ID", "M", "U", "col"], [probes[0]]])
+                    ep["ordering"] = pin(order)
+                elif scenario == "hash":
+                    ep["coordinates"]["sha256"] = "0" * 64
+                elif scenario == "length":
+                    ep["coordinates"]["bytes"] += 1
+                elif scenario == "expected_rows":
+                    ep["rows"] = 2
+                elif scenario == "empty":
+                    ep = self.write_reference(root, "EPIC", ["ch00000001"], coordinates)
+                with self.assertRaises(ValueError):
+                    qualifier.cross_platform_reference(root, {"HM450": hm, "EPIC": ep})
+
+
 class Fixture:
     """A complete small data space, with only external command execution replaced."""
 

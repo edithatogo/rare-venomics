@@ -1,0 +1,730 @@
+{
+  "searched_at_utc": "2026-12-02T05:51:07.827648+00:00",
+  "timezone": "Australia/Brisbane",
+  "provider": "Europe PMC REST",
+  "queries": [
+    {
+      "query": "GSE126575 OR VenomSeq",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=GSE126575+OR+VenomSeq&format=json&pageSize=100&resultType=core",
+      "bytes": 31490,
+      "sha256": "a61bce8500ae7feb2e05cd4f4ad3dfdc3c14be288b76c5f2bcd84775d78cb05f",
+      "hit_count": 4,
+      "returned_count": 4,
+      "next_cursor": null,
+      "complete_first_page": true,
+      "records": [
+        {
+          "id": "37505720",
+          "source": "MED",
+          "title": "Discovering Venom-Derived Drug Candidates Using Differential Gene Expression.",
+          "doi": "10.3390/toxins15070451",
+          "pub_year": "2023",
+          "pmcid": "PMC10467105"
+        },
+        {
+          "id": "PPR85581",
+          "source": "PPR",
+          "title": "Discovering venom-derived drug candidates using differential gene expression",
+          "doi": "10.1101/699280",
+          "pub_year": "2019",
+          "pmcid": null
+        },
+        {
+          "id": "39591213",
+          "source": "MED",
+          "title": "Current Technologies in Snake Venom Analysis and Applications.",
+          "doi": "10.3390/toxins16110458",
+          "pub_year": "2024",
+          "pmcid": "PMC11598588"
+        },
+        {
+          "id": "35303940",
+          "source": "MED",
+          "title": "BRD4 inhibitor GNE987 exerts anti-cancer effects by targeting super-enhancers in neuroblastoma.",
+          "doi": "10.1186/s13578-022-00769-8",
+          "pub_year": "2022",
+          "pmcid": "PMC8932231"
+        }
+      ]
+    },
+    {
+      "query": "(GSE126575 OR VenomSeq) AND (reproducib* OR robust* OR \"control choice\" OR \"plate effect\")",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28GSE126575+OR+VenomSeq%29+AND+%28reproducib%2A+OR+robust%2A+OR+%22control+choice%22+OR+%22plate+effect%22%29&format=json&pageSize=100&resultType=core",
+      "bytes": 14816,
+      "sha256": "dab02fb260886a9add138741cf5c9c08fb7835f930bb7fbf2c1309ee972f2531",
+      "hit_count": 2,
+      "returned_count": 2,
+      "next_cursor": null,
+      "complete_first_page": true,
+      "records": [
+        {
+          "id": "37505720",
+          "source": "MED",
+          "title": "Discovering Venom-Derived Drug Candidates Using Differential Gene Expression.",
+          "doi": "10.3390/toxins15070451",
+          "pub_year": "2023",
+          "pmcid": "PMC10467105"
+        },
+        {
+          "id": "39591213",
+          "source": "MED",
+          "title": "Current Technologies in Snake Venom Analysis and Applications.",
+          "doi": "10.3390/toxins16110458",
+          "pub_year": "2024",
+          "pmcid": "PMC11598588"
+        }
+      ]
+    },
+    {
+      "query": "\"PLATE-Seq\" AND (reproducib* OR normaliz* OR \"batch effect\")",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22PLATE-Seq%22+AND+%28reproducib%2A+OR+normaliz%2A+OR+%22batch+effect%22%29&format=json&pageSize=100&resultType=core",
+      "bytes": 804511,
+      "sha256": "1ffd2e223e67edfa701d2635003c69020e78da82b483a7d53d5d501e8b6ba58d",
+      "hit_count": 70,
+      "returned_count": 70,
+      "next_cursor": null,
+      "complete_first_page": true,
+      "records": [
+        {
+          "id": "42020604",
+          "source": "MED",
+          "title": "Systematic design of combination therapy by targeting master regulators of coexisting diffuse midline glioma cell states.",
+          "doi": "10.1038/s41588-026-02550-w",
+          "pub_year": "2026",
+          "pmcid": "PMC13175895"
+        },
+        {
+          "id": "41321990",
+          "source": "MED",
+          "title": "macpie: Scalable workflow for high-throughput transcriptomic profiling.",
+          "doi": "10.1016/j.csbj.2025.11.002",
+          "pub_year": "2025",
+          "pmcid": "PMC12664655"
+        },
+        {
+          "id": "42649389",
+          "source": "MED",
+          "title": "Developmental and MAPK-responsive transcription factors regulate distinct malignant cell states and associated genetic dependencies in pancreatic cancer.",
+          "doi": "10.1038/s41588-026-02714-8",
+          "pub_year": "2026",
+          "pmcid": "PMC13553295"
+        },
+        {
+          "id": "41673304",
+          "source": "MED",
+          "title": "Pan-cancer inference and validation of hypermorphic, hypomorphic and neomorphic mutations.",
+          "doi": "10.1038/s41588-025-02482-x",
+          "pub_year": "2026",
+          "pmcid": "PMC12900636"
+        },
+        {
+          "id": "40378209",
+          "source": "MED",
+          "title": "Identification and targeting of regulators of SARS-CoV-2-host interactions in the airway epithelium.",
+          "doi": "10.1126/sciadv.adu2079",
+          "pub_year": "2025",
+          "pmcid": "PMC12083520"
+        },
+        {
+          "id": "40204698",
+          "source": "MED",
+          "title": "The regulatory architecture of the primed pluripotent cell state.",
+          "doi": "10.1038/s41467-025-57894-4",
+          "pub_year": "2025",
+          "pmcid": "PMC11982361"
+        },
+        {
+          "id": "PPR1064359",
+          "source": "PPR",
+          "title": "macpie: scalable workflow for high-throughput transcriptomic profiling",
+          "doi": "10.1101/2025.08.06.669002",
+          "pub_year": "2025",
+          "pmcid": null
+        },
+        {
+          "id": "42121927",
+          "source": "MED",
+          "title": "Dpep, a Cell-Penetrating Peptide Targeting ATF5, CEBPB and CEBPD, Synergistically Combines with ABT-263 and Decitabine to Inhibit Cancer Cell Growth and Overcome Dpep Resistance.",
+          "doi": "10.3390/cells15090826",
+          "pub_year": "2026",
+          "pmcid": "PMC13162579"
+        },
+        {
+          "id": "38920655",
+          "source": "MED",
+          "title": "DPEP Inhibits Cancer Cell Glucose Uptake, Glycolysis and Survival by Upregulating Tumor Suppressor TXNIP.",
+          "doi": "10.3390/cells13121025",
+          "pub_year": "2024",
+          "pmcid": "PMC11201471"
+        },
+        {
+          "id": "PMC10669862",
+          "source": "PMC",
+          "title": "Dpep Inhibits Cancer Cell Growth and Survival via Shared and Context-Dependent Transcriptome Perturbations",
+          "doi": null,
+          "pub_year": "2023",
+          "pmcid": "PMC10669862"
+        },
+        {
+          "id": "35383235",
+          "source": "MED",
+          "title": "High-throughput translational profiling with riboPLATE-seq.",
+          "doi": "10.1038/s41598-022-09638-3",
+          "pub_year": "2022",
+          "pmcid": "PMC8983706"
+        },
+        {
+          "id": "40358191",
+          "source": "MED",
+          "title": "Targeting ATF5, CEBPB, and CEBPD with Cell-Penetrating Dpep Sensitizes Tumor Cells to NK-92MI Cell Cytotoxicity.",
+          "doi": "10.3390/cells14090667",
+          "pub_year": "2025",
+          "pmcid": "PMC12071554"
+        },
+        {
+          "id": "37505720",
+          "source": "MED",
+          "title": "Discovering Venom-Derived Drug Candidates Using Differential Gene Expression.",
+          "doi": "10.3390/toxins15070451",
+          "pub_year": "2023",
+          "pmcid": "PMC10467105"
+        },
+        {
+          "id": "41053866",
+          "source": "MED",
+          "title": "MicroRNA gene dynamics in immune cell subpopulations during aging and atherosclerosis disease development at single-cell resolution.",
+          "doi": "10.1186/s13073-025-01530-9",
+          "pub_year": "2025",
+          "pmcid": "PMC12502174"
+        },
+        {
+          "id": "41953641",
+          "source": "MED",
+          "title": "Single-Cell and Spatial Omics: Methods and Applications.",
+          "doi": "10.1002/mco2.70713",
+          "pub_year": "2026",
+          "pmcid": "PMC13053676"
+        },
+        {
+          "id": "40316593",
+          "source": "MED",
+          "title": "TIRE-seq simplifies transcriptomics via integrated RNA capture and library preparation.",
+          "doi": "10.1038/s41598-025-98282-8",
+          "pub_year": "2025",
+          "pmcid": "PMC12048512"
+        },
+        {
+          "id": "38061356",
+          "source": "MED",
+          "title": "Subtype-selective prenylated isoflavonoids disrupt regulatory drivers of MYCN-amplified cancers.",
+          "doi": "10.1016/j.chembiol.2023.11.007",
+          "pub_year": "2024",
+          "pmcid": "PMC11031350"
+        },
+        {
+          "id": "35837268",
+          "source": "MED",
+          "title": "Benchmarking Single-Cell mRNA-Sequencing Technologies Uncovers Differences in Sensitivity and Reproducibility in Cell Types With Low RNA Content.",
+          "doi": "10.7171/3fc1f5fe.dbeabb2a",
+          "pub_year": "2021",
+          "pmcid": "PMC9258451"
+        },
+        {
+          "id": "40945847",
+          "source": "MED",
+          "title": "Advances in high-throughput drug screening based on pharmacotranscriptomics.",
+          "doi": "10.1016/j.jare.2025.09.006",
+          "pub_year": "2026",
+          "pmcid": "PMC13227165"
+        },
+        {
+          "id": "39427044",
+          "source": "MED",
+          "title": "Biologically informed deep neural networks provide quantitative assessment of intratumoral heterogeneity in post treatment glioblastoma.",
+          "doi": "10.1038/s41746-024-01277-4",
+          "pub_year": "2024",
+          "pmcid": "PMC11490546"
+        },
+        {
+          "id": "38588697",
+          "source": "MED",
+          "title": "Tumour-selective activity of RAS-GTP inhibition in pancreatic cancer.",
+          "doi": "10.1038/s41586-024-07379-z",
+          "pub_year": "2024",
+          "pmcid": "PMC11111406"
+        },
+        {
+          "id": "37142563",
+          "source": "MED",
+          "title": "Re-convolving the compositional landscape of primary and recurrent glioblastoma reveals prognostic and targetable tissue states.",
+          "doi": "10.1038/s41467-023-38186-1",
+          "pub_year": "2023",
+          "pmcid": "PMC10160047"
+        },
+        {
+          "id": "32398372",
+          "source": "MED",
+          "title": "A massively parallel barcoded sequencing pipeline enables generation of the first ORFeome and interactome map for rice.",
+          "doi": "10.1073/pnas.1918068117",
+          "pub_year": "2020",
+          "pmcid": "PMC7260977"
+        },
+        {
+          "id": "37116491",
+          "source": "MED",
+          "title": "Systematic elucidation and pharmacological targeting of tumor-infiltrating regulatory T cell master regulators.",
+          "doi": "10.1016/j.ccell.2023.04.003",
+          "pub_year": "2023",
+          "pmcid": "PMC10193511"
+        },
+        {
+          "id": "42092150",
+          "source": "MED",
+          "title": "Non-invasive profiling of the tumour microenvironment with spatial ecotypes.",
+          "doi": "10.1038/s41586-026-10452-4",
+          "pub_year": "2026",
+          "pmcid": "PMC13293879"
+        },
+        {
+          "id": "36217030",
+          "source": "MED",
+          "title": "A comprehensive SARS-CoV-2-human protein-protein interactome reveals COVID-19 pathobiology and potential host therapeutic targets.",
+          "doi": "10.1038/s41587-022-01474-0",
+          "pub_year": "2023",
+          "pmcid": "PMC9851973"
+        },
+        {
+          "id": "35854100",
+          "source": "MED",
+          "title": "A model for network-based identification and pharmacological targeting of aberrant, replication-permissive transcriptional programs induced by viral infection.",
+          "doi": "10.1038/s42003-022-03663-8",
+          "pub_year": "2022",
+          "pmcid": "PMC9296638"
+        },
+        {
+          "id": "40307992",
+          "source": "MED",
+          "title": "Identifying Age-Modulating Compounds Using a Novel Computational Framework for Evaluating Transcriptional Age.",
+          "doi": "10.1111/acel.70075",
+          "pub_year": "2025",
+          "pmcid": "PMC12266757"
+        },
+        {
+          "id": "PMC13815166",
+          "source": "PMC",
+          "title": "Gene essentiality signatures for exploring cancer-relevant targets and mechanisms in large-scale drug sensitivity screens",
+          "doi": null,
+          "pub_year": "2026",
+          "pmcid": "PMC13815166"
+        },
+        {
+          "id": "39559817",
+          "source": "MED",
+          "title": "Spatial Transcriptomics in Inflammatory Skin Diseases Using GeoMx Digital Spatial Profiling: A Practical Guide for Applications in Dermatology.",
+          "doi": "10.1016/j.xjidi.2024.100317",
+          "pub_year": "2025",
+          "pmcid": "PMC11570843"
+        },
+        {
+          "id": "28740083",
+          "source": "MED",
+          "title": "PLATE-Seq for genome-wide regulatory network analysis of high-throughput screens.",
+          "doi": "10.1038/s41467-017-00136-z",
+          "pub_year": "2017",
+          "pmcid": "PMC5524642"
+        },
+        {
+          "id": "38959321",
+          "source": "MED",
+          "title": "Identification of intracellular bacteria from multiple single-cell RNA-seq platforms using CSI-Microbes.",
+          "doi": "10.1126/sciadv.adj7402",
+          "pub_year": "2024",
+          "pmcid": "PMC11221508"
+        },
+        {
+          "id": "39394920",
+          "source": "MED",
+          "title": "Targeted delivery of napabucasin with radiotherapy improves outcomes in diffuse midline glioma.",
+          "doi": "10.1093/neuonc/noae215",
+          "pub_year": "2025",
+          "pmcid": "PMC11889722"
+        },
+        {
+          "id": "PPR503462",
+          "source": "PPR",
+          "title": "A comprehensive SARS-CoV-2-human protein-protein interactome network identifies pathobiology and host-targeting therapies for COVID-19",
+          "doi": "10.21203/rs.3.rs-1354127/v2",
+          "pub_year": "2022",
+          "pmcid": null
+        },
+        {
+          "id": "36374194",
+          "source": "MED",
+          "title": "OncoLoop: A Network-Based Precision Cancer Medicine Framework.",
+          "doi": "10.1158/2159-8290.cd-22-0342",
+          "pub_year": "2023",
+          "pmcid": "PMC9905319"
+        },
+        {
+          "id": "PPR450043",
+          "source": "PPR",
+          "title": "A Model for Network-Based Identification and Pharmacological Targeting of Aberrant, Replication-Permissive Transcriptional Programs Induced by Viral Infection",
+          "doi": "10.21203/rs.3.rs-1287631/v1",
+          "pub_year": "2022",
+          "pmcid": null
+        },
+        {
+          "id": "31915375",
+          "source": "MED",
+          "title": "Clonally expanded CD8 T cells patrol the cerebrospinal fluid in Alzheimer's disease.",
+          "doi": "10.1038/s41586-019-1895-7",
+          "pub_year": "2020",
+          "pmcid": "PMC7445078"
+        },
+        {
+          "id": "31959126",
+          "source": "MED",
+          "title": "3'Pool-seq: an optimized cost-efficient and scalable method of whole-transcriptome gene expression profiling.",
+          "doi": "10.1186/s12864-020-6478-3",
+          "pub_year": "2020",
+          "pmcid": "PMC6971924"
+        },
+        {
+          "id": "PPR384711",
+          "source": "PPR",
+          "title": "Network-Based Identification and Pharmacological Targeting of Host Cell Master Regulators Induced by SARS-CoV-2 Infection",
+          "doi": "10.2139/ssrn.3904344",
+          "pub_year": "2021",
+          "pmcid": null
+        },
+        {
+          "id": "36063034",
+          "source": "MED",
+          "title": "Systematic replication enables normalization of high-throughput imaging assays.",
+          "doi": "10.1093/bioinformatics/btac606",
+          "pub_year": "2022",
+          "pmcid": "PMC9620822"
+        },
+        {
+          "id": "37061969",
+          "source": "MED",
+          "title": "A Transcriptome-Based Precision Oncology Platform for Patient-Therapy Alignment in a Diverse Set of Treatment-Resistant Malignancies.",
+          "doi": "10.1158/2159-8290.cd-22-1020",
+          "pub_year": "2023",
+          "pmcid": "PMC10239356"
+        },
+        {
+          "id": "PPR365513",
+          "source": "PPR",
+          "title": "Network-based identification and pharmacological targeting of host cell master regulators induced by SARS-CoV-2 infection",
+          "doi": "10.1101/2021.07.03.451001",
+          "pub_year": "2021",
+          "pmcid": null
+        },
+        {
+          "id": "37264282",
+          "source": "MED",
+          "title": "PHDs-seq: a large-scale phenotypic screening method for drug discovery through parallel multi-readout quantification.",
+          "doi": "10.1186/s13619-023-00164-9",
+          "pub_year": "2023",
+          "pmcid": "PMC10235360"
+        },
+        {
+          "id": "38301646",
+          "source": "MED",
+          "title": "SMARCAL1 is a dual regulator of innate immune signaling and PD-L1 expression that promotes tumor immune evasion.",
+          "doi": "10.1016/j.cell.2024.01.008",
+          "pub_year": "2024",
+          "pmcid": "PMC10980358"
+        },
+        {
+          "id": "34852222",
+          "source": "MED",
+          "title": "Heterogeneity of human anti-viral immunity shaped by virus, tissue, age, and sex.",
+          "doi": "10.1016/j.celrep.2021.110071",
+          "pub_year": "2021",
+          "pmcid": "PMC8719595"
+        },
+        {
+          "id": "39840553",
+          "source": "MED",
+          "title": "Global Protein Interactome Mapping in Rice Using Barcode-Indexed PCR Coupled with HiFi Long-Read Sequencing.",
+          "doi": "10.1002/advs.202416243",
+          "pub_year": "2025",
+          "pmcid": "PMC11923860"
+        },
+        {
+          "id": "36550321",
+          "source": "MED",
+          "title": "Staphylococcal phosphatidylglycerol antigens activate human T cells via CD1a.",
+          "doi": "10.1038/s41590-022-01375-z",
+          "pub_year": "2023",
+          "pmcid": "PMC10389259"
+        },
+        {
+          "id": "38416278",
+          "source": "MED",
+          "title": "Multi-well plate lid for single-step pooling of 96 samples for high-throughput barcode-based sequencing.",
+          "doi": "10.1007/s10544-024-00702-5",
+          "pub_year": "2024",
+          "pmcid": "PMC10902082"
+        },
+        {
+          "id": "PPR164040",
+          "source": "PPR",
+          "title": "The Host Cell ViroCheckpoint: Identification and Pharmacologic Targeting of Novel Mechanistic Determinants of Coronavirus-Mediated Hijacked Cell States",
+          "doi": "10.1101/2020.05.12.091256",
+          "pub_year": "2020",
+          "pmcid": null
+        },
+        {
+          "id": "PMC6845963",
+          "source": "PMC",
+          "title": "TMOD-15. IDENTIFYING THE SPATIAL AND TEMPORAL DYNAMICS OF GLIOBLASTOMA SUBPOPULATIONS WITHIN INDIVIDUAL PATIENTS",
+          "doi": null,
+          "pub_year": "2019",
+          "pmcid": "PMC6845963"
+        },
+        {
+          "id": "PMC6846141",
+          "source": "PMC",
+          "title": "TMOD-11. CHARACTERISATION OF THE POST-SURGICAL INVASIVE TUMOUR NICHE USING ASTROCYTE-GLIOBLASTOMA ORGANOIDS AND DECELLULARISED HUMAN BRAIN",
+          "doi": null,
+          "pub_year": "2019",
+          "pmcid": "PMC6846141"
+        },
+        {
+          "id": "39401694",
+          "source": "MED",
+          "title": "Applications of single-cell analysis in immunotherapy for lung cancer: Current progress, new challenges and expectations.",
+          "doi": "10.1016/j.jare.2024.10.008",
+          "pub_year": "2025",
+          "pmcid": "PMC12302520"
+        },
+        {
+          "id": "39939719",
+          "source": "MED",
+          "title": "Scalable co-sequencing of RNA and DNA from individual nuclei.",
+          "doi": "10.1038/s41592-024-02579-x",
+          "pub_year": "2025",
+          "pmcid": "PMC12272635"
+        },
+        {
+          "id": "33811059",
+          "source": "MED",
+          "title": "Human plasmacytoid dendritic cells mount a distinct antiviral response to virus-infected cells.",
+          "doi": "10.1126/sciimmunol.abc7302",
+          "pub_year": "2021",
+          "pmcid": "PMC8221820"
+        },
+        {
+          "id": "39138277",
+          "source": "MED",
+          "title": "Integrated transcriptomics- and structure-based drug repositioning identifies drugs with proteasome inhibitor properties.",
+          "doi": "10.1038/s41598-024-69465-6",
+          "pub_year": "2024",
+          "pmcid": "PMC11322189"
+        },
+        {
+          "id": "30333485",
+          "source": "MED",
+          "title": "DRUG-seq for miniaturized high-throughput transcriptome profiling in drug discovery.",
+          "doi": "10.1038/s41467-018-06500-x",
+          "pub_year": "2018",
+          "pmcid": "PMC6192987"
+        },
+        {
+          "id": "33452133",
+          "source": "MED",
+          "title": "The harsh microenvironment in early breast cancer selects for a Warburg phenotype.",
+          "doi": "10.1073/pnas.2011342118",
+          "pub_year": "2021",
+          "pmcid": "PMC7826394"
+        },
+        {
+          "id": "34893868",
+          "source": "MED",
+          "title": "Grouped-seq for integrated phenotypic and transcriptomic screening of patient-derived tumor organoids.",
+          "doi": "10.1093/nar/gkab1201",
+          "pub_year": "2022",
+          "pmcid": "PMC8934649"
+        },
+        {
+          "id": "25608936",
+          "source": "MED",
+          "title": "A systems approach to drug discovery in Alzheimer's disease.",
+          "doi": "10.1007/s13311-014-0335-5",
+          "pub_year": "2015",
+          "pmcid": "PMC4322083"
+        },
+        {
+          "id": "34593905",
+          "source": "MED",
+          "title": "Performance of a scalable RNA extraction-free transcriptome profiling method for adherent cultured human cells.",
+          "doi": "10.1038/s41598-021-98912-x",
+          "pub_year": "2021",
+          "pmcid": "PMC8484438"
+        },
+        {
+          "id": "32824125",
+          "source": "MED",
+          "title": "Advances in Genomics for Drug Development.",
+          "doi": "10.3390/genes11080942",
+          "pub_year": "2020",
+          "pmcid": "PMC7465049"
+        },
+        {
+          "id": "31379928",
+          "source": "MED",
+          "title": "Pan-Cancer and Single-Cell Modeling of Genomic Alterations Through Gene Expression.",
+          "doi": "10.3389/fgene.2019.00671",
+          "pub_year": "2019",
+          "pmcid": "PMC6657420"
+        },
+        {
+          "id": "35945222",
+          "source": "MED",
+          "title": "Connecting omics signatures and revealing biological mechanisms with iLINCS.",
+          "doi": "10.1038/s41467-022-32205-3",
+          "pub_year": "2022",
+          "pmcid": "PMC9362980"
+        },
+        {
+          "id": "33649316",
+          "source": "MED",
+          "title": "Molecular correlates of muscle spindle and Golgi tendon organ afferents.",
+          "doi": "10.1038/s41467-021-21880-3",
+          "pub_year": "2021",
+          "pmcid": "PMC7977083"
+        },
+        {
+          "id": "32541899",
+          "source": "MED",
+          "title": "Gene-signature-derived IC<sub>50</sub>s/EC<sub>50</sub>s reflect the potency of causative upstream targets and downstream phenotypes.",
+          "doi": "10.1038/s41598-020-66533-5",
+          "pub_year": "2020",
+          "pmcid": "PMC7295968"
+        },
+        {
+          "id": "34240574",
+          "source": "MED",
+          "title": "Multiplexing Methods for Simultaneous Large-Scale Transcriptomic Profiling of Samples at Single-Cell Resolution.",
+          "doi": "10.1002/advs.202101229",
+          "pub_year": "2021",
+          "pmcid": "PMC8425911"
+        },
+        {
+          "id": "30018738",
+          "source": "MED",
+          "title": "InDePTH: detection of hub genes for developing gene expression networks under anticancer drug treatment.",
+          "doi": "10.18632/oncotarget.25624",
+          "pub_year": "2018",
+          "pmcid": "PMC6044382"
+        },
+        {
+          "id": "30917156",
+          "source": "MED",
+          "title": "A geographically matched control population efficiently limits the number of candidate disease-causing variants in an unbiased whole-genome analysis.",
+          "doi": "10.1371/journal.pone.0213350",
+          "pub_year": "2019",
+          "pmcid": "PMC6436687"
+        },
+        {
+          "id": "29915428",
+          "source": "MED",
+          "title": "A precision oncology approach to the pharmacological targeting of mechanistic dependencies in neuroendocrine tumors.",
+          "doi": "10.1038/s41588-018-0138-4",
+          "pub_year": "2018",
+          "pmcid": "PMC6421579"
+        },
+        {
+          "id": "32231331",
+          "source": "MED",
+          "title": "Single-cell RNA sequencing in cardiovascular development, disease and medicine.",
+          "doi": "10.1038/s41569-020-0359-y",
+          "pub_year": "2020",
+          "pmcid": "PMC7528042"
+        }
+      ]
+    },
+    {
+      "query": "DOI:10.1186/gb-2010-11-3-r25 OR DOI:10.1186/s13059-014-0550-8",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A10.1186%2Fgb-2010-11-3-r25+OR+DOI%3A10.1186%2Fs13059-014-0550-8&format=json&pageSize=100&resultType=core",
+      "bytes": 10775,
+      "sha256": "4783643f955e585ba7583d2592e74eebf95f0faf584a3976781995de3d84abab",
+      "hit_count": 2,
+      "returned_count": 2,
+      "next_cursor": null,
+      "complete_first_page": true,
+      "records": [
+        {
+          "id": "25516281",
+          "source": "MED",
+          "title": "Moderated estimation of fold change and  dispersion for RNA-seq data with DESeq2.",
+          "doi": "10.1186/s13059-014-0550-8",
+          "pub_year": "2014",
+          "pmcid": "PMC4302049"
+        },
+        {
+          "id": "20196867",
+          "source": "MED",
+          "title": "A scaling normalization method for differential expression analysis of RNA-seq data.",
+          "doi": "10.1186/gb-2010-11-3-r25",
+          "pub_year": "2010",
+          "pmcid": "PMC2864565"
+        }
+      ]
+    }
+  ],
+  "limit": "Bounded exact queries; not a systematic review or absence-of-reuse claim.",
+  "scope": "Prospective N1 preparation; repeat targeted review immediately before the actual analysis freeze.",
+  "screening": "All returned metadata retained. Selected closest sources below were reviewed; not all 70 PLATE-Seq results were full-text screened.",
+  "selected_primary_sources": [
+    {
+      "doi": "10.3390/toxins15070451",
+      "role": "Original VenomSeq study; Appendix B Table A1 and method/data/code sections",
+      "decision": "Exact six-block design supported; original DESeq2 design/contrast not fully reconstructed."
+    },
+    {
+      "doi": "10.1038/s41467-017-00136-z",
+      "role": "Original PLATE-Seq reproducibility work",
+      "decision": "Limits any claim of a new general assay-reproducibility approach."
+    },
+    {
+      "doi": "10.1016/j.csbj.2025.11.002",
+      "pmid": "41321990",
+      "role": "macpie plate-transcriptomics workflow",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12664655/",
+      "decision": "Existing broader QC/normalization/method comparison; defer stack for this fixed descriptive consumer."
+    },
+    {
+      "doi": "10.1186/s13059-014-0550-8",
+      "role": "DESeq2 method",
+      "decision": "Defer inferential fitting; biological repeat independence remains unqualified."
+    },
+    {
+      "doi": "10.1186/gb-2010-11-3-r25",
+      "role": "TMM method",
+      "decision": "Defer normalization-method comparison; explicit library-relative descriptive transform only."
+    },
+    {
+      "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.html",
+      "role": "Canonical Spearman and missingness semantics",
+      "decision": "Reuse base R; exact ties use average ranks, constant/singleton output remains undefined."
+    },
+    {
+      "url": "https://stat.ethz.ch/R-manual/R-devel/library/base/html/rank.html",
+      "role": "Canonical rank tie semantics"
+    },
+    {
+      "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/quantile.html",
+      "role": "Optional descriptive quartiles, type 7; no confidence intervals."
+    }
+  ],
+  "overlap_notes": [
+    "Original VenomSeq paper and 2019 preprint describe the same project.",
+    "2022 reported GSE126575 reuse retains the unresolved clinical-sample wording discrepancy from the accepted N0 review.",
+    "Shared GSE92742 provenance with CellGemma does not establish that VenomSeq assays entered training; no model validation is performed.",
+    "No absence-of-reuse claim, new cohort, standalone manuscript or clinical result is established."
+  ]
+}
