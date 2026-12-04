@@ -23,3 +23,11 @@
 - [T07 — Full HM450 reference and synthetic named/common-region consumer](t07_native_reference_consumer_20261129/index.md): PR #55 full reference/historical-field receiving and bounded synthetic file/region operation accepted; closes T07.03h only. The T07 scientific parent, wider T01.09b, cohort/N1 and institution/device gates remain open.
 
 - [T05 — MethylGPT artifact and source readiness](t05_methylgpt_artifact_readiness_20261129/index.md): #61 exact receiving and synthetic PPCA diagnostics; actual pretrained core, independent reference, device and parent science remain held.
+
+- [CellGemma / T06 planning increment](cellgemma_plan_20261202/index.md): PR #78 received on the exact tested tree with passing receiving-main verification; task-matched evaluation, source-gap branches and optional quantisation are documented. Parent scientific tasks and actual model execution remain held.
+
+- [T06 — Three-source metadata readiness](t06_source_readiness_20261202/index.md): PR #79 received with actual native-hook/strict artifacts and exact receiving-main checks; PXD041548, VenomSeq and skin archive inventories qualified. Later processed-input/N0 work has its own receipt; parent scientific work remains open.
+
+- [T06 — Processed-input qualification and N0 decision](t06_input_n0_20261202/index.md): PR #80 accepted on the tested tree with actual PR and receiving-main artifacts verified. A within-deposit VenomSeq benchmark is selected; CellGemma is skipped for that consumer. Later N1 preparation and scientific/device acceptance remain separate.
+
+- [T06 — N1 preparation and synthetic qualification](t06_n1_preparation_20261202/index.md): PR #81 accepted on the exact tested tree; preparation only. Run-specific N1, institutional and owner-device gates remain open.

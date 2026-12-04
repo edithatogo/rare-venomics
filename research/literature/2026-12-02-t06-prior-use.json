@@ -1,0 +1,263 @@
+{
+  "assessment_date": "2026-12-02",
+  "timezone": "Australia/Brisbane",
+  "source": "Europe PMC REST",
+  "queries": [
+    {
+      "id": "venomseq",
+      "query": "GSE126575 OR VenomSeq",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=GSE126575+OR+VenomSeq&format=json&resultType=core&pageSize=100",
+      "retrieval_started_utc": "2026-12-02T00:00:54.337703+00:00",
+      "method": "GET",
+      "purpose": "bounded N0 indexed-literature search; no absence-of-reuse conclusion",
+      "http_status": 200,
+      "status": "retrieved",
+      "bytes": 31490,
+      "sha256": "a61bce8500ae7feb2e05cd4f4ad3dfdc3c14be288b76c5f2bcd84775d78cb05f",
+      "hit_count": 4,
+      "returned_count": 4,
+      "next_cursor_mark": null,
+      "complete_first_page": true,
+      "retrieval_finished_utc": "2026-12-02T00:01:04.483621+00:00",
+      "returned_studies": [
+        {
+          "id": "37505720",
+          "source": "MED",
+          "pmid": "37505720",
+          "pmcid": "PMC10467105",
+          "doi": "10.3390/toxins15070451",
+          "title": "Discovering Venom-Derived Drug Candidates Using Differential Gene Expression.",
+          "pubYear": "2023",
+          "firstPublicationDate": "2023-07-09"
+        },
+        {
+          "id": "PPR85581",
+          "source": "PPR",
+          "doi": "10.1101/699280",
+          "title": "Discovering venom-derived drug candidates using differential gene expression",
+          "pubYear": "2019",
+          "firstPublicationDate": "2019-07-15"
+        },
+        {
+          "id": "39591213",
+          "source": "MED",
+          "pmid": "39591213",
+          "pmcid": "PMC11598588",
+          "doi": "10.3390/toxins16110458",
+          "title": "Current Technologies in Snake Venom Analysis and Applications.",
+          "pubYear": "2024",
+          "firstPublicationDate": "2024-10-25"
+        },
+        {
+          "id": "35303940",
+          "source": "MED",
+          "pmid": "35303940",
+          "pmcid": "PMC8932231",
+          "doi": "10.1186/s13578-022-00769-8",
+          "title": "BRD4 inhibitor GNE987 exerts anti-cancer effects by targeting super-enhancers in neuroblastoma.",
+          "pubYear": "2022",
+          "firstPublicationDate": "2022-03-18"
+        }
+      ]
+    },
+    {
+      "id": "skin",
+      "query": "PRJNA855360 OR \"Investigating Snake-Venom-Induced Dermonecrosis\"",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PRJNA855360+OR+%22Investigating+Snake-Venom-Induced+Dermonecrosis%22&format=json&resultType=core&pageSize=100",
+      "retrieval_started_utc": "2026-12-02T00:00:54.338394+00:00",
+      "method": "GET",
+      "purpose": "bounded N0 indexed-literature search; no absence-of-reuse conclusion",
+      "http_status": 200,
+      "status": "retrieved",
+      "bytes": 10333,
+      "sha256": "6cb0146ceab380f4777f2312e607899d7bd4c8568ba9dd3cecc85d3adda4658e",
+      "hit_count": 1,
+      "returned_count": 1,
+      "next_cursor_mark": null,
+      "complete_first_page": true,
+      "retrieval_finished_utc": "2026-12-02T00:01:04.256944+00:00",
+      "returned_studies": [
+        {
+          "id": "38922170",
+          "source": "MED",
+          "pmid": "38922170",
+          "pmcid": "PMC11209077",
+          "doi": "10.3390/toxins16060276",
+          "title": "Investigating Snake-Venom-Induced Dermonecrosis and Inflammation Using an Ex Vivo Human Skin Model.",
+          "pubYear": "2024",
+          "firstPublicationDate": "2024-06-17"
+        }
+      ]
+    },
+    {
+      "id": "pride",
+      "query": "PXD041548",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PXD041548&format=json&resultType=core&pageSize=100",
+      "retrieval_started_utc": "2026-12-02T00:00:54.338920+00:00",
+      "method": "GET",
+      "purpose": "bounded N0 indexed-literature search; no absence-of-reuse conclusion",
+      "http_status": 200,
+      "status": "retrieved",
+      "bytes": 11799,
+      "sha256": "a7917f60a5089f04ee5106fd094111927e723df5928754d71b3f812c3d405c8f",
+      "hit_count": 1,
+      "returned_count": 1,
+      "next_cursor_mark": null,
+      "complete_first_page": true,
+      "retrieval_finished_utc": "2026-12-02T00:01:04.748784+00:00",
+      "returned_studies": [
+        {
+          "id": "38536893",
+          "source": "MED",
+          "pmid": "38536893",
+          "pmcid": "PMC11020875",
+          "doi": "10.1371/journal.pntd.0012072",
+          "title": "Urinary proteomics reveals biological processes related to acute kidney injury in Bothrops atrox envenomings.",
+          "pubYear": "2024",
+          "firstPublicationDate": "2024-03-27"
+        }
+      ]
+    },
+    {
+      "id": "cellgemma",
+      "query": "CellGemma",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=CellGemma&format=json&resultType=core&pageSize=100",
+      "retrieval_started_utc": "2026-12-02T00:00:54.339438+00:00",
+      "method": "GET",
+      "purpose": "bounded N0 indexed-literature search; no absence-of-reuse conclusion",
+      "http_status": 200,
+      "status": "retrieved",
+      "bytes": 173,
+      "sha256": "04c50f90b5ee2e9a2c12d16551cd3d3d0e1407f57905ce5c07866c833e3d6653",
+      "hit_count": 0,
+      "returned_count": 0,
+      "next_cursor_mark": null,
+      "complete_first_page": true,
+      "retrieval_finished_utc": "2026-12-02T00:01:04.664639+00:00",
+      "returned_studies": []
+    }
+  ],
+  "limits": "Exact accession/title keyword retrieval, first 100 per query. Index omissions and unindexed reuse remain possible. No false zero-hit interpretation or systematic-review completeness claimed.",
+  "record_version": 1,
+  "gate": "T06 N0 source-led narrow/benchmark-only decision; not N1 or a systematic review",
+  "repository_base": "bc1ba19010e43d780f72f0b65bc62174b2327f8d",
+  "checked_primary_sources": [
+    {
+      "url": "https://www.mdpi.com/2072-6651/15/7/451",
+      "doi": "10.3390/toxins15070451",
+      "locations": [
+        "Methods 4.5",
+        "Methods 4.7.1",
+        "Methods 4.8",
+        "data availability"
+      ],
+      "facts": "Original deposited IMR-32 study and expression analysis; GSE92742 used as CMap reference and drug-validation source."
+    },
+    {
+      "url": "https://link.springer.com/article/10.1186/s13578-022-00769-8",
+      "doi": "10.1186/s13578-022-00769-8",
+      "locations": [
+        "Results: High BRD4 expression is associated with poor prognosis in NB patients",
+        "Figure 1B context"
+      ],
+      "facts": "Reports BRD4-MYCN correlation using 192 GSE126575 observations while describing them as clinical neuroblastoma samples. This conflicts with GEO/original VenomSeq cell-culture description; actual reuse/sample identity not reproduced or resolved."
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE126575",
+      "facts": "Deposited venom exposure in IMR-32 cell culture; not 192 clinical participants."
+    },
+    {
+      "url": "https://github.com/jdromano2/venomseq/tree/da33865a3642a1f646745f08a767d570439668f0",
+      "facts": "Pinned original analysis code and historical identifier map; not independently reproduced in this intake."
+    },
+    {
+      "url": "https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf",
+      "sha256": "2bc6a2c2274f14bbab0afdad8dfdecb010e6844645d7f0885d92acf4bac69df8",
+      "locations": [
+        "LINCS source data",
+        "M.1.3",
+        "Table M.4"
+      ],
+      "facts": "GSE92742 and GSE70138 named; assay-specific decoder/preprocessing requirements."
+    }
+  ],
+  "relationships": [
+    {
+      "work": "10.3390/toxins15070451",
+      "dataset": "GSE126575",
+      "relation": "generated",
+      "scope": "Original deposited observations; all secondary comparisons reuse these measurements."
+    },
+    {
+      "work": "10.1101/699280",
+      "dataset": "GSE126575",
+      "relation": "same_project_preprint_precursor",
+      "scope": "2019 VenomSeq preprint; not an independent cohort or new replication."
+    },
+    {
+      "work": "10.1186/s13578-022-00769-8",
+      "dataset": "GSE126575",
+      "relation": "reported_reuse_with_unresolved_sample_type_or_accession_discrepancy",
+      "scope": "Primary article claims a correlation analysis of 192 observations. Clinical-sample wording conflicts with the archive; do not count as independent clinical validation or claim exact reproduction."
+    },
+    {
+      "work": "10.3390/toxins16110458",
+      "dataset": "GSE126575",
+      "relation": "indexed_review_hit_only",
+      "scope": "Review retrieved by exact-accession/name query; no new cohort or verified data reanalysis inferred from the hit."
+    },
+    {
+      "work": "10.1371/journal.pntd.0012072",
+      "dataset": "PXD041548",
+      "relation": "generated",
+      "scope": "Original urine proteomics cohort and published results; selected secondary workbook audit does not create new participants."
+    },
+    {
+      "work": "10.3390/toxins16060276",
+      "dataset": "PRJNA855360",
+      "relation": "generated",
+      "scope": "Original ex-vivo skin study; donor-to-deposit linkage unresolved."
+    },
+    {
+      "work": "10.3390/toxins15070451",
+      "dataset": "GSE92742",
+      "relation": "reference_and_drug_validation_used",
+      "scope": "CMap resource in sections 4.7.1/4.8, not a new exposed participant cohort."
+    },
+    {
+      "work": "CellGemma official technical report",
+      "dataset": "GSE92742",
+      "relation": "declared_LINCS_training_source",
+      "scope": "Resource-level overlap with VenomSeq references; exact signature/split overlap unknown."
+    },
+    {
+      "work": "CellGemma official technical report",
+      "dataset": "GSE70138",
+      "relation": "declared_LINCS_training_source",
+      "scope": "Does not establish GSE126575 assay training membership."
+    }
+  ],
+  "overlap_decision": "CMap-derived targets/reference agreement cannot be claimed independent CellGemma validation without record/split exclusions. No proof that the 192 VenomSeq assays themselves entered training; IMR-32 membership unknown.",
+  "contribution_check": {
+    "original_measurements": "Existing cell-culture RNA, human urine proteomics and ex-vivo skin measurements remain separate studies.",
+    "original_derived_analyses": "VenomSeq expression/CMap analyses and published protein comparisons already exist.",
+    "proposed_secondary_analysis": "Conventional within-deposit expression robustness/reproducibility only, if N1 qualifies; limited published-protein-result audit is a separate V01 option.",
+    "additional_evidence": "Pinned historical author ID map and model vocabulary/documentation; no new participant measurements or matched multiomics."
+  },
+  "novelty_impact_feasibility": {
+    "novelty": "Modest and unresolved; using a new model or rerunning existing results is insufficient.",
+    "impact": "Technical reliability and transparent interpretation may support the wider project; no direct clinical endpoint or new mechanism established.",
+    "feasibility": "Processed counts structurally qualified; exact design/control/QC/method rules and applicable execution route remain for N1."
+  },
+  "journal_screen": {
+    "date": "2026-12-02",
+    "sources": [
+      "https://www.mdpi.com/journal/toxins/about",
+      "https://www.mdpi.com/journal/toxins/instructions"
+    ],
+    "provisional_fit": "Toxinology methods/reproducibility contribution if substantive results emerge; no current clinical journal or standalone manuscript selected.",
+    "decision": "Benchmark artifact or combination with the existing programme is acceptable. Fees, indexing, ethics/data/AI policies and article type need N3 refresh before any eventual submission.",
+    "publication_or_submission_claimed": false
+  },
+  "further_search_limit": "The four complete indexed query result sets are bounded accession/name retrieval, supplemented by direct primary/model/repository review. They do not cover all unindexed, preprint, citation-chain or method-specific reuse. Refresh the precise method/estimand literature immediately before any N1 analysis."
+}
