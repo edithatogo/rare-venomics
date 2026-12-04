@@ -99,3 +99,15 @@ actual core file, PCA/embedding fit, clinical effect preservation or N1. Use
 the existing T01/T07 reference and biological provenance owners. The new
 candidate requires its own independent and exact current-base hosted/receiving
 gates before archiving. All five T05 parent tasks remain open.
+
+### 4 December — conditional regulatory and structural interpretation
+
+The [portfolio contract](../../../research/model-portfolio-2026-12-04.md)
+makes the existing AlphaGenome 1/2 evaluation explicit in
+`T05.regulatory_model_eval`, retaining the prior selection and rights rules.
+`T05.structure_context` is a separate optional human rare-disease task:
+prefer existing experimental structures; consider AlphaFold 3 only for
+an eligible benign human disease protein and a justified independent
+structural reference. Neither is a prerequisite of conventional T05
+analyses or the original Kabuki study. No model execution, new dependency,
+clinical validation or T05 admission is implied.
