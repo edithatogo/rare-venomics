@@ -42,3 +42,53 @@ Actual hosted native jobs, full current-base strict/hook/privacy/
 dependency/provider, independent review and receiving main required.
 Preserve failures, change only an observed defect. No clinical
 admission, sample policy, N1 or E2/E3 acceptance follows.
+
+## 5 December — actual native scale qualification and receiving
+
+[PR #104](https://github.com/edithatogo/rare-venomics/pull/104) at
+head `c4b9941b29a3a1d89a9568acf6b4db73e2b22908`, base
+`f275332226d85166a696ba4b3316353183d5f45a`, passed installed
+native-hook/34 strict checks, 186 harness tests, privacy, dependency,
+Codecov and exact-head independent review. No coverage-reportable
+executable lines in this R/docs/workflow diff. Artifact 15925987329
+(260433 bytes, SHA-256
+`e9855301f0ed1a27c38189c1883ee8e7992f48b6c749f227bc9bc1a58fe30607`)
+has 52 unique CRC-valid members, hook candidate
+`fda089998e3870cdf80fe557d5c94906ee6b7593`, tested tree
+`3e04b6ddb7e45d48b7b2ebce72a93f59d32e0be0`. Received main
+`63f68bbb962b73e79804ce9b70263aeeb65dfc86` has that exact tree.
+Receiving [strict run 47513036333](https://github.com/edithatogo/rare-venomics/actions/runs/47513036333)
+artifact 15930420695 (258518 bytes, SHA-256
+`8119cd7c30af8281d0af477c02a29798e04d4924d02fbe4a774de171e544c138`):
+50 unique CRC-valid members, 34/34 full checks, 186 harness tests,
+clean main, same source-content hash
+`4fa3b62a2de0400e52f65c14ccc8065198829c8f1dd173d35cbbb9edb982a229`
+as the tested hook. All six actual ZIPs (including PR and main
+QC/strict and scale receipts in their separate entries) were checked
+when receiving their corresponding increments; the scale artifacts
+below were independently downloaded, with nine unique members
+and all ZIP CRCs passing in each.
+
+| Run / dimension | Artifact | SHA-256 | Test elapsed s | Peak process RSS bytes |
+|---|---:|---|---:|---:|
+| PR 47503529471 / 22 | 15926116830 | ba5f3d671e862f5bc21c738165a807f7f47a8f4ea184a647cf223230f85fab62 | 83.971 | 1167654912 |
+| PR 47503529471 / 36 | 15926081737 | d3446da46ab1ee82b3d082b169fbaa420356c673d9a9c29a7a8dd45823f0836a | 61.672 | 1723854848 |
+| main 47513036331 / 22 | 15930335124 | a4600657d9b897fd5b7dac8a4df63a3b53d4205a5b158cb1aeca7acfb30cfdfe | 55.601 | 1167847424 |
+| main 47513036331 / 36 | 15929456852 | ddf0561003ec4027d645ca6a642e89edb93cfc8919314f6ba555a554124c1ec7 | 59.733 | 1723957248 |
+
+Every container exited zero with no OOM. Both dimension-specific
+input-hashes.tsv files, manifest hashes, consumer/test source hashes,
+R 4.5.2/limma 3.66.0 and 388717/396817 feature family counts
+reproduce exactly. M.tsv bytes were 85528019 and 135201052
+respectively. Across all eight complete native family fits, maximum
+independent OLS effect error 1.77635683940025e-15, ordinary SE error
+2.22044604925031e-16, reported moderated p arithmetic error
+4.9960036108132e-16; residual df, BH and CI errors zero. Do not
+claim byte-identical fitted outputs or an independent eBayes prior
+oracle; only aggregate error receipts retained. The actual eligible
+synthetic workload fits free hosted runner resources. Runtime
+differences are separate observations, not a controlled speed
+comparison. [Main scale runs](https://github.com/edithatogo/rare-venomics/actions/runs/47513036331)
+qualify this bounded full-size M/design exchange and full-family
+inference contract, not actual governed data ingestion, control/QC
+policy or biological effects. [Archive](../../conductor/archive/t07_qc_named_scale_20261205/index.md).

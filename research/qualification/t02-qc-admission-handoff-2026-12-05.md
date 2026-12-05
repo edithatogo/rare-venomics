@@ -111,3 +111,123 @@ or inspecting held-out effects. This targeted evidence check is not
 a final systematic novelty search. E2/E3 remain planned; without
 independent eligible E3 retain a bounded benchmark or hold that
 claim rather than report independent replication.
+
+## 5 December — measured QC decomposition and remaining decisions
+
+Using only the already qualified unrelated technical artifact 15303996739,
+independently rechecked its exact SHA-256, all 88 unique ZIP members/CRCs,
+and directly streamed the 486427-row corrected export against the fixed
+408966-ID denominator. All IDs were unique and the eligible inventory
+was complete. The result reproduced all earlier counts without accessing
+a cohort or re-estimating preprocessing. Exact counts:
+
+| Diagnostic at fixed denominator 408966 | Count | Percent |
+|---|---:|---:|
+| Finite detection p <=0.05 | 366645 | 89.6517 |
+| Detection p >0.05 | 42321 | 10.3483 |
+| Missing detection p | 0 | 0 |
+| Processing mask true | 42569 | 10.4089 |
+| Mask true despite detection pass | 248 | 0.0606 |
+| Valid finite interior M | 366397 | 89.5911 |
+
+The accepted native exclusive reasons are 292 bead/missing address
+and 42277 subsequent detection failures; no further exclusive mask,
+missing/nonfinite or endpoint reason. All 42321 detection failures
+are masked, and 44 overlap the bead/address reason. 42277/42569
+(99.3141%) of rejected probes are assigned the exclusive detection
+reason. A 95% valid rule on this fixed denominator requires at least
+388518 measurements; shortfall 22121. Distinguish the 89.6517%
+detection-only call fraction from the 89.5911% combined fraction.
+Separating the two does not make the failing fixture pass. These
+are diagnostics on an existing technical artifact, not an independent
+population reference or threshold calibration.
+
+**Prospective policy decision:** keep the measurement-level rules and
+primary/sensitivity feature families in the existing draft, maintain
+the original sample-threshold rejection and scientific hold. Do not
+substitute a 90% or other cutoff because of this fixture. The next
+sample-policy qualification requires a justified assay-specific
+acceptance rule for detection call rate, native control/intensity/
+channel/dye/GCT, independently eligible technical reference
+material and documented pre-outcome adjudication; report combined
+usable-M coverage separately. If there is not sufficient
+independent reference evidence, record the uncertainty and ask the
+responsible investigator/method reviewer to select a prospective
+research criterion with a defensible rationale or hold processing.
+A new criterion would be a dated, prospectively requalified
+protocol, not retrospective validation of this one fixture. Native
+QC summary fields are diagnostics; they are not clinical reference
+ranges. No silent missingness imputation or denominator change.
+Actual threshold/control range acceptance remains unresolved.
+
+### Source disposition and novelty refresh
+
+Rechecked the original [Sobreira patient-sample and array methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC5865196/):
+same-centre age/sex/ethnicity matched controls, original IRB/consent,
+four synthetic standards and a separate 27/9 array comparison.
+These are group-level evidence, not permission for every proposed
+secondary use or individual cross-study independence. Preserve the
+existing nine-case molecular description/secondary-source bridge;
+source-supported exact classification and study-unit evidence still
+needed. No new subject rows, ages, variants or personal linkage
+retrieved. The primary case blood-collection-age field is a better
+semantic anchor than a generic diagnosis-age field, but do not
+choose numerical values until the approved source/version review
+and control timing are resolved. If an essential covariate cannot be
+verified, retain the current hold; an age-unadjusted analysis would
+be a separately justified prospective estimand, not a silent
+fallback.
+
+[Aref-Eshghi 2017, PMID 28933623](https://pubmed.ncbi.nlm.nih.gov/28933623/)
+reports an additional molecularly classified cohort and evaluates
+the existing GSE97362 cases/controls as external data. No distinct
+open raw deposit for its own cases was verified in this targeted
+search. [Aref-Eshghi 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7058829/)
+explicitly lists the existing GSE97362/GSE116300 sources among its
+available inputs and describes restrictions on other data. No
+new independent sample count inferred.
+
+[Wang 2026, PMID 42134323](https://pubmed.ncbi.nlm.nih.gov/42134323/)
+remains major classifier/cross-technology prior art. The PubMed
+record identifies PMC13277684 and a reported release date of
+4 December 2026, but the full-text endpoint could not be accessed
+in this check; no new dataset rights or cohort overlap decision.
+[Zabudskaya and Ryzhkova 2026, PMID 43027742](https://pubmed.ncbi.nlm.nih.gov/43027742/)
+is a new review of Kabuki episignatures and interpretation limits,
+not a new independent measured cohort. Keep the P1 focus on
+adjusted effects, independently frozen transfer, uncertainty and
+failure boundaries rather than another classifier.
+
+The [EpiSignaLR 23 October 2026 preprint](https://www.medrxiv.org/content/10.64898/2026.10.21.26366070v1)
+declares deidentified sequencing study inputs and a public repository
+with training data. The GitHub public tree at
+[`6615cce4b48ecf1fe4bbaf3fca369a23eb263e7f`](https://github.com/millerlaboratory/EpiSignaLR/tree/6615cce4b48ecf1fe4bbaf3fca369a23eb263e7f)
+was actually listed: tree 77b4dedd3463d05fb00d6dab0afc84acb0b02961,
+34 files, repository licence metadata MIT, README blob
+5e356774ea0c16ba851b9a7fa479210b61c65faf. Kabuki model directory
+lists a 24917-byte DMR panel, 3706-byte metadata, 5165-byte model,
+6912-byte training CSV and 1055-byte LOO-prediction file. File
+metadata only; do not retrieve individual training rows, deserialize
+models or infer per-file data reuse permission from the code licence.
+Indexed preprint results describe a mixed KMT2D/KDM6A Kabuki
+cohort and compare with reused GSE97362. Full preprint PDF retrieval
+failed (only indexed passages and landing page were accessible);
+this is a conditional cross-technology/prior-art lead, not an
+admitted KMT2D-only E3 cohort. Reconcile rights, assay coverage,
+molecular subset, biological overlap and actual fit only if a
+selected later estimand requires it. No change to the HM450
+critical path or T06 deferral.
+
+### Required decisions, not a software backlog
+
+| Gate | Exact evidence/decision required |
+|---|---|
+| Molecular source eligibility | Existing versioned source/assay ledger; approved reviewer confirms original independent KMT2D classification/LOF scope and control role, excludes unsupported or technical records. |
+| Material biological independence | Source-supported distinct person/family/specimen grouping and cross-study/control-reuse disposition, or a defensible restricted/dependence-aware design. No reidentification, private linkage, count-based matching or inferred unrelatedness. |
+| Covariates | Resolve source blood-collection age binding and control timing or explicitly re-specify the estimand prospectively; confirm actual native-control covariates, full rank and df after QC. |
+| Sample QC | Independent justification and prospective assay-level rule/control ranges, preserve actual failures and distinct feature rules; approve environment and actual source QC before analysis. |
+| Institutional determination | Use the revised existing written-decision packet, actual responsible institution, ethics/consent route, secure approved environment and release conditions. |
+| N1/E2/E3 | After the above: refresh analysis-specific searches, freeze exact eligible study roles, QC/missingness, contrasts, families, negative controls, commands and uncertainty; do not inspect held-out outcomes. E2 then independently admitted E3; if none qualifies retain benchmark/hold. |
+
+No new patient data, clinical analysis, scientific status or N1
+freeze. The completed technical scale increment is [archived](../../conductor/archive/t07_qc_named_scale_20261205/index.md).
