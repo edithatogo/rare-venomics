@@ -206,3 +206,7 @@ one fixture. Independent assay-specific justification, actual
 approved cohort ingestion/QC, source independence, institutional
 decision, N1 and E2/E3 remain required. No new backend or scientific
 status change.
+
+### 5 December — established independent sample QC comparator
+
+The [MethylAid candidate](../../../research/qualification/t07-methylaid-comparator-2026-12-05.md) reuses published HM450-specific control and detection criteria and the exact previously qualified technical fixture. Native MethylAid diagnostics are separate from pOOBAH and the existing combined usable-M rule; preserve the failed 95% candidate, no threshold relaxation or sample admission. Only the narrow technical comparator job runs on free hosted infrastructure; no new production dependency or repeat of accepted scale workloads. Actual native and strict/review/receiving evidence pending. Qualify before selecting a prospective study-level sample policy.
