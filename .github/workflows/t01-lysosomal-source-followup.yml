@@ -1,0 +1,368 @@
+name: T01 lysosomal candidate review and licensed model intake
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/t01-lysosomal-source-followup.yml
+      - research/registries/lysosomal-methylation-review-packet-2026-12-05.json
+      - research/registries/lysosomal-engineered-workbook-intake-2026-12-05.json
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  review-packet:
+    if: >-
+      github.repository == 'edithatogo/rare-venomics' &&
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' ||
+      github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Audit outbound connections
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Receive study-level bibliographic review fields and diagnostic search outcomes
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 - "$RUNNER_TEMP/lysosomal-review-packet.json" <<'PY'
+          import hashlib
+          import json
+          import re
+          import subprocess
+          import sys
+          import time
+          from pathlib import Path
+          from urllib.parse import urlencode
+
+          raw = Path("research/registries/lysosomal-methylation-review-packet-2026-12-05.json").read_bytes()
+          manifest = json.loads(raw)
+          ids = manifest["geo_accessions"]
+          if len(ids) != 85 or len(set(ids)) != len(ids) or not all(re.fullmatch(r"GSE[0-9]+", v) for v in ids):
+              raise SystemExit("invalid review cohort")
+          if manifest["scientific_admission"] is not False:
+              raise SystemExit("review must not establish scientific admission")
+          report = {
+              "source_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+              "manifest_sha256": hashlib.sha256(raw).hexdigest(),
+              "scope": "study-level public title and classification fields only; no sample rows, assay matrices, contacts or full-text export",
+              "scientific_admission": False,
+              "geo": [], "non_geo": [], "morquio_probes": [], "requests": [],
+          }
+          out = Path(sys.argv[1])
+          def save():
+              out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+
+          def get(url):
+              time.sleep(0.45)
+              request = {"url": url}
+              report["requests"].append(request)
+              result = subprocess.run(["curl", "--silent", "--fail", "--noproxy", "*", "--proto", "=https", "--connect-timeout", "8", "--max-time", "30", "--max-filesize", "16777216", url], capture_output=True, check=False)
+              request["curl_exit"] = result.returncode
+              if result.returncode or len(result.stdout) >= 16777216:
+                  raise ValueError("metadata retrieval failure")
+              request.update(bytes=len(result.stdout), sha256=hashlib.sha256(result.stdout).hexdigest())
+              return json.loads(result.stdout)
+
+          def ncbi(db, endpoint, **params):
+              return get("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/" + endpoint + "?" + urlencode({"db": db, "retmode": "json", "tool": "rare_omics_atlas_catalogue", **params}))
+
+          def field(value, limit=1024):
+              if not isinstance(value, str) or len(value) > limit:
+                  return None
+              return " ".join(value.split())
+
+          def summary_record(row, accession):
+              if row.get("accession") != accession or row.get("entrytype") != "GSE":
+                  raise ValueError("primary GEO identity mismatch")
+              return {
+                  "accession": accession,
+                  "status": "review_metadata_received",
+                  "title": field(row.get("title")),
+                  "assay": field(row.get("gdstype")),
+                  "taxon": field(row.get("taxon")),
+                  "pmids": [str(v) for v in row.get("pubmedids", []) if re.fullmatch(r"[0-9]+", str(v))],
+                  "scientific_admission": False,
+              }
+
+          fixture = summary_record({"accession": "GSE1", "entrytype": "GSE", "title": "Synthetic review", "summary": "not exported", "taxon": "Homo sapiens"}, "GSE1")
+          if "summary" in fixture or fixture["scientific_admission"] is not False:
+              raise SystemExit("synthetic metadata boundary failed")
+          try:
+              summary_record({"accession": "GSE2", "entrytype": "GSE"}, "GSE1")
+          except ValueError:
+              pass
+          else:
+              raise SystemExit("synthetic identity boundary failed")
+
+          for start in range(0, len(ids), 20):
+              batch = ids[start:start+20]
+              matched = {}
+              try:
+                  term = "(" + " OR ".join(x + "[ACCN]" for x in batch) + ") AND gse[ETYP]"
+                  search = ncbi("gds", "esearch.fcgi", term=term, retmax="100")["esearchresult"]
+                  uids = search["idlist"]
+                  if "errorlist" in search or "error" in search or len(set(uids)) != len(uids) or int(search["count"]) != len(uids):
+                      raise ValueError("incomplete search")
+                  if uids:
+                      rows = ncbi("gds", "esummary.fcgi", id=",".join(uids))["result"]
+                      if set(rows["uids"]) != set(uids):
+                          raise ValueError("summary set mismatch")
+                      for uid in uids:
+                          row = rows[uid]
+                          accession = row["accession"]
+                          if accession not in batch or accession in matched:
+                              raise ValueError("unexpected primary accession")
+                          matched[accession] = summary_record(row, accession)
+              except (ValueError, KeyError, TypeError, AttributeError):
+                  matched = {}
+              report["geo"].extend(matched.get(a, {"accession": a, "status": "held", "scientific_admission": False}) for a in batch)
+              save()
+
+          # BioStudies literature identifiers are article mirrors, not dataset cohorts.
+          # Receive the original PMC article title, never full text or supplements.
+          source = manifest["non_geo_source_identities"]
+          articles = source["biostudies_literature"]
+          pmcids = [x.removeprefix("S-EPMC") for x in articles]
+          if len(articles) != 16 or not all(re.fullmatch(r"[0-9]+", v) for v in pmcids):
+              raise SystemExit("invalid PMC list")
+          try:
+              rows = ncbi("pmc", "esummary.fcgi", id=",".join(pmcids))["result"]
+              if set(rows["uids"]) != set(pmcids):
+                  raise ValueError("PMC identity set mismatch")
+          except (ValueError, KeyError, TypeError, AttributeError):
+              rows = {}
+          for accession, uid in zip(articles, pmcids, strict=True):
+              row = rows.get(uid, {})
+              title = field(row.get("title"))
+              report["non_geo"].append({"accession": accession, "source_id": "PMC" + uid,
+                  "type": "literature", "title": title,
+                  "status": "review_metadata_received" if title and str(row.get("uid")) == uid else "held",
+                  "scientific_admission": False})
+          save()
+
+          for accession in source["biostudies_arrayexpress"]:
+              row = {"accession": accession, "type": "arrayexpress", "status": "held", "scientific_admission": False}
+              try:
+                  if not re.fullmatch(r"E-MTAB-[0-9]+", accession):
+                      raise ValueError("invalid study identifier")
+                  obj = get("https://www.ebi.ac.uk/biostudies/api/v1/studies/" + accession)
+                  if obj.get("accno") != accession:
+                      raise ValueError("BioStudies identity mismatch")
+                  attrs = obj.get("attributes", []) + obj.get("section", {}).get("attributes", [])
+                  title = next((field(a.get("value")) for a in attrs if str(a.get("name", "")).casefold() == "title"), None)
+                  if title:
+                      row.update(title=title, status="review_metadata_received")
+              except (ValueError, KeyError, TypeError, AttributeError):
+                  pass
+              report["non_geo"].append(row)
+              save()
+
+          for accession in source["ega"]:
+              row = {"accession": accession, "type": "controlled_access_study_metadata", "status": "held", "scientific_admission": False}
+              try:
+                  if not re.fullmatch(r"EGAS[0-9]+", accession):
+                      raise ValueError("invalid study identifier")
+                  obj = get("https://metadata.ega-archive.org/studies/" + accession)
+                  values = obj if isinstance(obj, list) else [obj]
+                  exact = [v for v in values if accession in (v.get("accession_id"), v.get("accession"), v.get("study_id"))]
+                  if len(exact) == 1:
+                      title = field(exact[0].get("title") or exact[0].get("study_title"))
+                      if title:
+                          row.update(title=title, status="review_metadata_received")
+              except (ValueError, KeyError, TypeError, AttributeError):
+                  pass
+              report["non_geo"].append(row)
+              save()
+
+          for accession in source["pride"]:
+              row = {"accession": accession, "type": "proteomics_project", "status": "held", "scientific_admission": False}
+              try:
+                  if not re.fullmatch(r"PXD[0-9]+", accession):
+                      raise ValueError("invalid study identifier")
+                  obj = get("https://www.ebi.ac.uk/pride/ws/archive/v3/projects/" + accession)
+                  if obj.get("accession") == accession and field(obj.get("title")):
+                      row.update(title=field(obj["title"]), status="review_metadata_received")
+              except (ValueError, KeyError, TypeError, AttributeError):
+                  pass
+              report["non_geo"].append(row)
+              save()
+
+          for key in ("metabolights_dataset", "project"):
+              for accession in source[key]:
+                  report["non_geo"].append({"accession": accession, "type": key,
+                      "status": "manual_publication_linkage_required", "scientific_admission": False})
+          save()
+
+          # Reproduce R3 and isolate each field/term issue. Never turn provider
+          # errors into zero results, and do not print arbitrary response text.
+          prior = json.loads(Path("research/registries/lysosomal-methylation-query-manifest-2026-12-05-r3.json").read_text())
+          exact = next(q["query"] for q in prior["queries"] if q["id"] == "geo-MPS-morquio")
+          terms = [
+              ("r3_exact", exact),
+              ("morquio_any", "Morquio[All Fields] AND gse[ETYP]"),
+              ("morquio_human", "Morquio[All Fields] AND Homo sapiens[ORGN] AND gse[ETYP]"),
+              ("mps_iva_methylation", '"mucopolysaccharidosis IVA"[All Fields] AND Homo sapiens[ORGN] AND gse[ETYP] AND methylation[All Fields]'),
+              ("galns_methylation", "GALNS[All Fields] AND Homo sapiens[ORGN] AND gse[ETYP] AND methylation[All Fields]"),
+              ("glb1_methylation", "GLB1[All Fields] AND Homo sapiens[ORGN] AND gse[ETYP] AND methylation[All Fields]"),
+          ]
+          for label, term in terms:
+              result = {"id": label, "query": term, "status": "held"}
+              try:
+                  obj = ncbi("gds", "esearch.fcgi", term=term, retmax="100")
+                  search = obj["esearchresult"]
+                  errorlist = search.get("errorlist")
+                  if "error" in obj or "error" in search or errorlist:
+                      known = ("phrasesnotfound", "fieldsnotfound")
+                      result["provider_error_categories"] = [k for k in known if isinstance(errorlist, dict) and k in errorlist]
+                      result["provider_error_present"] = True
+                  elif re.fullmatch(r"[0-9]+", search["count"]) and len(search["idlist"]) == min(100, int(search["count"])):
+                      result.update(status="query_verified", count=int(search["count"]), truncated=int(search["count"]) > 100)
+              except (ValueError, KeyError, TypeError, AttributeError):
+                  pass
+              report["morquio_probes"].append(result)
+              save()
+          report["geo_verified"] = sum(row["status"] == "review_metadata_received" for row in report["geo"])
+          report["non_geo_verified"] = sum(row["status"] == "review_metadata_received" for row in report["non_geo"])
+          save()
+          print(json.dumps({"geo_verified": report["geo_verified"], "non_geo_verified": report["non_geo_verified"],
+              "morquio_probes": [{"id": p["id"], "status": p["status"], "count": p.get("count"), "error_categories": p.get("provider_error_categories")} for p in report["morquio_probes"]]}))
+          if report["geo_verified"] != len(ids):
+              raise SystemExit(2)
+          PY
+      - name: Preserve study-level review packet and unresolved diagnostics
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: lysosomal-review-packet-${{ github.sha }}
+          path: ${{ runner.temp }}/lysosomal-review-packet.json
+          if-no-files-found: error
+          retention-days: 14
+
+  licensed-workbooks:
+    if: >-
+      github.repository == 'edithatogo/rare-venomics' &&
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' ||
+      github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Audit outbound connections
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Check explicitly licensed model workbook bytes
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 - "$RUNNER_TEMP/lysosomal-workbook-intake.json" <<'PY'
+          import hashlib
+          import json
+          import re
+          import subprocess
+          import sys
+          import tempfile
+          import zipfile
+          from pathlib import Path
+          from urllib.parse import quote
+
+          raw = Path("research/registries/lysosomal-engineered-workbook-intake-2026-12-05.json").read_bytes()
+          manifest = json.loads(raw)
+          files = manifest["files"]
+          if manifest["scientific_admission"] is not False or manifest["redistribute"] is not False:
+              raise SystemExit("unsafe acquisition authority")
+          if len(files) != 12 or len({(f["record"], f["name"]) for f in files}) != len(files):
+              raise SystemExit("unexpected selection")
+          out = Path(sys.argv[1])
+          report = {"source_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+              "manifest_sha256": hashlib.sha256(raw).hexdigest(), "records": [], "files": [],
+              "scientific_admission": False, "redistributed": False, "observed_bytes": 0}
+          def save():
+              out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+          def get(url, destination, maximum):
+              response = subprocess.run(["curl", "--silent", "--fail", "--noproxy", "*", "--proto", "=https", "--connect-timeout", "12", "--max-time", "120", "--max-filesize", str(maximum), "--output", str(destination), "--write-out", "%{http_code}", url], capture_output=True, text=True, check=False)
+              if response.returncode or response.stdout.strip() != "200":
+                  raise ValueError("source unavailable without redirect")
+              if not 0 < destination.stat().st_size <= maximum:
+                  raise ValueError("source byte limit")
+          save()
+          with tempfile.TemporaryDirectory() as directory:
+              root = Path(directory)
+              declarations = {}
+              for record in sorted({f["record"] for f in files}):
+                  if record not in ("13905094", "17296003"):
+                      raise SystemExit("unexpected source record")
+                  path = root / ("record-" + record + ".json")
+                  row = {"record": record, "status": "held"}
+                  report["records"].append(row)
+                  try:
+                      get("https://zenodo.org/api/records/" + record, path, 4194304)
+                      data = path.read_bytes()
+                      obj = json.loads(data)
+                      if str(obj["id"]) != record or obj["metadata"]["license"]["id"].lower() != "cc-by-4.0":
+                          raise ValueError("exact identity or licence mismatch")
+                      declarations[record] = obj["files"]
+                      row.update(status="licence_and_identity_verified", licence="CC-BY-4.0",
+                          metadata_sha256=hashlib.sha256(data).hexdigest(), source_declared_files=len(obj["files"]))
+                  except (ValueError, OSError, KeyError, TypeError, AttributeError):
+                      pass
+                  save()
+
+              for item in files:
+                  record, name, expected_md5 = item["record"], item["name"], item["md5"]
+                  row = {"record": record, "name": name, "role": item["role"], "status": "held", "file_bytes_verified": False}
+                  report["files"].append(row)
+                  path = root / "workbook.xlsx"
+                  try:
+                      if not re.fullmatch(r"[A-Za-z0-9_ .-]+\.xlsx", name) or not re.fullmatch(r"[a-f0-9]{32}", expected_md5):
+                          raise ValueError("invalid exact file declaration")
+                      entries = [entry for entry in declarations[record] if entry["key"] == name]
+                      if len(entries) != 1 or entries[0]["checksum"] != "md5:" + expected_md5:
+                          raise ValueError("source declaration mismatch")
+                      size = entries[0]["size"]
+                      if type(size) is not int or not 0 < size <= manifest["max_file_bytes"] or report["observed_bytes"] + size > manifest["max_total_bytes"]:
+                          raise ValueError("byte budget exceeded")
+                      url = "https://zenodo.org/records/" + record + "/files/" + quote(name, safe="") + "?download=1"
+                      row.update(expected_bytes=size, source_md5=expected_md5, source_url=url)
+                      get(url, path, size)
+                      data = path.read_bytes()
+                      report["observed_bytes"] += len(data)
+                      if len(data) != size or hashlib.md5(data, usedforsecurity=False).hexdigest() != expected_md5:
+                          raise ValueError("byte identity mismatch")
+                      with zipfile.ZipFile(path) as book:
+                          names = book.namelist()
+                          if "[Content_Types].xml" not in names or "xl/workbook.xml" not in names or sum(entry.file_size for entry in book.infolist()) > 536870912:
+                              raise ValueError("unexpected XLSX container")
+                      row.update(status="file_bytes_verified", observed_bytes=size,
+                          observed_sha256=hashlib.sha256(data).hexdigest(), file_bytes_verified=True,
+                          source_md5_matches=True, xlsx_container_verified=True)
+                  except (ValueError, OSError, KeyError, TypeError, zipfile.BadZipFile):
+                      pass
+                  finally:
+                      path.unlink(missing_ok=True)
+                  save()
+          report["verified_files"] = sum(row["file_bytes_verified"] for row in report["files"])
+          save()
+          print(json.dumps({"requested": len(files), "verified": report["verified_files"], "observed_bytes": report["observed_bytes"], "scientific_admission": False}))
+          if report["verified_files"] != len(files):
+              raise SystemExit(2)
+          PY
+      - name: Preserve only source and checksum receipt
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: lysosomal-workbook-intake-${{ github.sha }}
+          path: ${{ runner.temp }}/lysosomal-workbook-intake.json
+          if-no-files-found: error
+          retention-days: 14
