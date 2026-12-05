@@ -1,0 +1,430 @@
+{
+  "schema_version": 1,
+  "version": "2026-12-05.4",
+  "scope": "bounded exploratory systematic search of public study metadata; not exhaustive and not scientific admission",
+  "species_strategy": "GEO Homo sapiens filter plus broad OmicsDI without taxonomy to screen missing/misclassified organisms; separate model and comparator classes",
+  "groups": [
+    {
+      "id": "general",
+      "terms": [
+        "lysosomal storage",
+        "lysosomal disease",
+        "sphingolipidosis",
+        "mucopolysaccharidosis"
+      ]
+    },
+    {
+      "id": "Fabry",
+      "terms": [
+        "Fabry",
+        "GLA",
+        "alpha galactosidase A"
+      ]
+    },
+    {
+      "id": "Gaucher",
+      "terms": [
+        "Gaucher",
+        "GBA1",
+        "glucocerebrosidase"
+      ]
+    },
+    {
+      "id": "NPC",
+      "terms": [
+        "Niemann Pick",
+        "NPC1",
+        "NPC2",
+        "SMPD1",
+        "acid sphingomyelinase"
+      ]
+    },
+    {
+      "id": "Pompe",
+      "terms": [
+        "Pompe",
+        "GAA",
+        "acid alpha glucosidase"
+      ]
+    },
+    {
+      "id": "MPS",
+      "terms": [
+        "mucopolysaccharidosis",
+        "Hurler",
+        "Hunter syndrome",
+        "Sanfilippo",
+        "Morquio",
+        "Maroteaux Lamy",
+        "Sly syndrome",
+        "IDUA",
+        "IDS",
+        "SGSH",
+        "NAGLU",
+        "HGSNAT",
+        "GNS",
+        "GALNS",
+        "GLB1",
+        "ARSB",
+        "GUSB",
+        "HYAL1"
+      ]
+    },
+    {
+      "id": "NCL",
+      "terms": [
+        "Batten",
+        "neuronal ceroid lipofuscinosis",
+        "CLN3",
+        "CLN5",
+        "CLN6",
+        "CLN8",
+        "PPT1",
+        "TPP1",
+        "CTSD",
+        "CTSF",
+        "MFSD8",
+        "DNAJC5",
+        "GRN",
+        "KCTD7",
+        "ATP13A2"
+      ]
+    },
+    {
+      "id": "other_sphingolipidoses",
+      "terms": [
+        "Tay Sachs",
+        "Sandhoff",
+        "GM1 gangliosidosis",
+        "Krabbe",
+        "metachromatic leukodystrophy",
+        "Farber disease",
+        "HEXA",
+        "HEXB",
+        "GALC",
+        "ARSA",
+        "ASAH1",
+        "PSAP",
+        "GM2A"
+      ]
+    },
+    {
+      "id": "glycoproteinoses",
+      "terms": [
+        "alpha mannosidosis",
+        "beta mannosidosis",
+        "fucosidosis",
+        "aspartylglucosaminuria",
+        "sialidosis",
+        "galactosialidosis",
+        "MAN2B1",
+        "MANBA",
+        "FUCA1",
+        "AGA",
+        "NEU1",
+        "CTSA",
+        "NAGA"
+      ]
+    },
+    {
+      "id": "transport_trafficking",
+      "terms": [
+        "cystinosis",
+        "Danon",
+        "mucolipidosis",
+        "I cell disease",
+        "Salla disease",
+        "Schindler disease",
+        "Wolman",
+        "lysosomal acid lipase deficiency",
+        "multiple sulfatase deficiency",
+        "CTNS",
+        "LAMP2",
+        "MCOLN1",
+        "GNPTAB",
+        "GNPTG",
+        "SLC17A5",
+        "LIPA",
+        "SUMF1",
+        "VPS33A",
+        "SCARB2",
+        "CLCN7",
+        "OSTM1",
+        "SLC29A3"
+      ]
+    }
+  ],
+  "methylation_terms": [
+    "DNA methylation",
+    "methylome",
+    "bisulfite",
+    "MethylationEPIC",
+    "450K",
+    "EPIC array",
+    "IDAT",
+    "5-methylcytosine",
+    "5-hydroxymethylcytosine"
+  ],
+  "queries": [
+    {
+      "id": "geo-general",
+      "source": "ncbi-gds",
+      "query": "(\"lysosomal storage\" OR \"lysosomal disease\" OR \"sphingolipidosis\" OR \"mucopolysaccharidosis\") AND (Homo sapiens[ORGN]) AND (gse[ETYP]) AND (\"DNA methylation\" OR \"methylome\" OR \"bisulfite\" OR \"MethylationEPIC\" OR \"450K\" OR \"EPIC array\" OR \"IDAT\" OR \"5-methylcytosine\" OR \"5-hydroxymethylcytosine\" OR \"methylation profiling by array\"[DataSet Type] OR \"methylation profiling by high throughput sequencing\"[DataSet Type])",
+      "max_records": 100
+    },
+    {
+      "id": "geo-Fabry",
+      "source": "ncbi-gds",
+      "query": "(\"Fabry\" OR \"GLA\" OR \"alpha galactosidase A\") AND (Homo sapiens[ORGN]) AND (gse[ETYP]) AND (\"DNA methylation\" OR \"methylome\" OR \"bisulfite\" OR \"MethylationEPIC\" OR \"450K\" OR \"EPIC array\" OR \"IDAT\" OR \"5-methylcytosine\" OR \"5-hydroxymethylcytosine\" OR \"methylation profiling by array\"[DataSet Type] OR \"methylation profiling by high throughput sequencing\"[DataSet Type])",
+      "max_records": 100
+    },
+    {
+      "id": "geo-Gaucher",
+      "source": "ncbi-gds",
+      "query": "(\"Gaucher\" OR \"GBA1\" OR \"glucocerebrosidase\") AND (Homo sapiens[ORGN]) AND (gse[ETYP]) AND (\"DNA methylation\" OR \"methylome\" OR \"bisulfite\" OR \"MethylationEPIC\" OR \"450K\" OR \"EPIC array\" OR \"IDAT\" OR \"5-methylcytosine\" OR \"5-hydroxymethylcytosine\" OR \"methylation profiling by array\"[DataSet Type] OR \"methylation profiling by high throughput sequencing\"[DataSet Type])",
+      "max_records": 100
+    },
+    {
+      "id": "geo-NPC",
+      "source": "ncbi-gds",
+      "query": "(\"Niemann Pick\" OR \"NPC1\" OR \"NPC2\" OR \"SMPD1\" OR \"acid sphingomyelinase\") AND (Homo sapiens[ORGN]) AND (gse[ETYP]) AND (\"DNA methylation\" OR \"methylome\" OR \"bisulfite\" OR \"MethylationEPIC\" OR \"450K\" OR \"EPIC array\" OR \"IDAT\" OR \"5-methylcytosine\" OR \"5-hydroxymethylcytosine\" OR \"methylation profiling by array\"[DataSet Type] OR \"methylation profiling by high throughput sequencing\"[DataSet Type])",
+      "max_records": 100
+    },
+    {
+      "id": "geo-Pompe",
+      "source": "ncbi-gds",
+      "query": "(\"Pompe\" OR \"GAA\" OR \"acid alpha glucosidase\") AND (Homo sapiens[ORGN]) AND (gse[ETYP]) AND (\"DNA methylation\" OR \"methylome\" OR \"bisulfite\" OR \"MethylationEPIC\" OR \"450K\" OR \"EPIC array\" OR \"IDAT\" OR \"5-methylcytosine\" OR \"5-hydroxymethylcytosine\" OR \"methylation profiling by array\"[DataSet Type] OR \"methylation profiling by high throughput sequencing\"[DataSet Type])",
+      "max_records": 100
+    },
+    {
+      "id": "geo-MPS-disease-family",
+      "source": "ncbi-gds",
+      "query": "(mucopolysaccharidosis[All Fields] OR mucopolysaccharidoses[All Fields]) AND (Homo sapiens[ORGN]) AND (gse[ETYP]) AND (\"DNA methylation\" OR \"methylome\" OR \"bisulfite\" OR \"MethylationEPIC\" OR \"450K\" OR \"EPIC array\" OR \"IDAT\" OR \"5-methylcytosine\" OR \"5-hydroxymethylcytosine\" OR \"methylation profiling by array\"[DataSet Type] OR \"methylation profiling by high throughput sequencing\"[DataSet Type])",
+      "max_records": 100
+    },
+    {
+      "id": "geo-MPS-clinical-I-II",
+      "source": "ncbi-gds",
+      "query": "(Hurler[All Fields] OR Scheie[All Fields] OR Hunter[All Fields]) AND (Homo sapiens[ORGN]) AND (gse[ETYP]) AND (\"DNA methylation\" OR \"methylome\" OR \"bisulfite\" OR \"MethylationEPIC\" OR \"450K\" OR \"EPIC array\" OR \"IDAT\" OR \"5-methylcytosine\" OR \"5-hydroxymethylcytosine\" OR \"methylation profiling by array\"[DataSet Type] OR \"methylation profiling by high throughput sequencing\"[DataSet Type])",
+      "max_records": 100
+    },
+    {
+      "id": "geo-MPS-sanfilippo",
+      "source": "ncbi-gds",
+      "query": "(Sanfilippo[All Fields]) AND (Homo sapiens[ORGN]) AND (gse[ETYP]) AND (\"DNA methylation\" OR \"methylome\" OR \"bisulfite\" OR \"MethylationEPIC\" OR \"450K\" OR \"EPIC array\" OR \"IDAT\" OR \"5-methylcytosine\" OR \"5-hydroxymethylcytosine\" OR \"methylation profiling by array\"[DataSet Type] OR \"methylation profiling by high throughput sequencing\"[DataSet Type])",
+      "max_records": 100
+    },
+    {
+      "id": "geo-MPS-iva-methylation",
+      "source": "ncbi-gds",
+      "query": "\"mucopolysaccharidosis IVA\"[All Fields] AND Homo sapiens[ORGN] AND gse[ETYP] AND methylation[All Fields]",
+      "max_records": 100
+    },
+    {
+      "id": "geo-MPS-galns-methylation",
+      "source": "ncbi-gds",
+      "query": "GALNS[All Fields] AND Homo sapiens[ORGN] AND gse[ETYP] AND methylation[All Fields]",
+      "max_records": 100
+    },
+    {
+      "id": "geo-MPS-glb1-methylation",
+      "source": "ncbi-gds",
+      "query": "GLB1[All Fields] AND Homo sapiens[ORGN] AND gse[ETYP] AND methylation[All Fields]",
+      "max_records": 100
+    },
+    {
+      "id": "geo-MPS-clinical-VI-VII-IX",
+      "source": "ncbi-gds",
+      "query": "(Maroteaux[All Fields] OR Lamy[All Fields] OR Sly[All Fields]) AND (Homo sapiens[ORGN]) AND (gse[ETYP]) AND (\"DNA methylation\" OR \"methylome\" OR \"bisulfite\" OR \"MethylationEPIC\" OR \"450K\" OR \"EPIC array\" OR \"IDAT\" OR \"5-methylcytosine\" OR \"5-hydroxymethylcytosine\" OR \"methylation profiling by array\"[DataSet Type] OR \"methylation profiling by high throughput sequencing\"[DataSet Type])",
+      "max_records": 100
+    },
+    {
+      "id": "geo-MPS-genes-I-III",
+      "source": "ncbi-gds",
+      "query": "(IDUA[All Fields] OR IDS[All Fields] OR SGSH[All Fields] OR NAGLU[All Fields] OR HGSNAT[All Fields] OR GNS[All Fields]) AND (Homo sapiens[ORGN]) AND (gse[ETYP]) AND (\"DNA methylation\" OR \"methylome\" OR \"bisulfite\" OR \"MethylationEPIC\" OR \"450K\" OR \"EPIC array\" OR \"IDAT\" OR \"5-methylcytosine\" OR \"5-hydroxymethylcytosine\" OR \"methylation profiling by array\"[DataSet Type] OR \"methylation profiling by high throughput sequencing\"[DataSet Type])",
+      "max_records": 100
+    },
+    {
+      "id": "geo-MPS-genes-IV-IX",
+      "source": "ncbi-gds",
+      "query": "(GALNS[All Fields] OR GLB1[All Fields] OR ARSB[All Fields] OR GUSB[All Fields] OR HYAL1[All Fields]) AND (Homo sapiens[ORGN]) AND (gse[ETYP]) AND (\"DNA methylation\" OR \"methylome\" OR \"bisulfite\" OR \"MethylationEPIC\" OR \"450K\" OR \"EPIC array\" OR \"IDAT\" OR \"5-methylcytosine\" OR \"5-hydroxymethylcytosine\" OR \"methylation profiling by array\"[DataSet Type] OR \"methylation profiling by high throughput sequencing\"[DataSet Type])",
+      "max_records": 100
+    },
+    {
+      "id": "geo-NCL",
+      "source": "ncbi-gds",
+      "query": "(\"Batten\" OR \"neuronal ceroid lipofuscinosis\" OR \"CLN3\" OR \"CLN5\" OR \"CLN6\" OR \"CLN8\" OR \"PPT1\" OR \"TPP1\" OR \"CTSD\" OR \"CTSF\" OR \"MFSD8\" OR \"DNAJC5\" OR \"GRN\" OR \"KCTD7\" OR \"ATP13A2\") AND (Homo sapiens[ORGN]) AND (gse[ETYP]) AND (\"DNA methylation\" OR \"methylome\" OR \"bisulfite\" OR \"MethylationEPIC\" OR \"450K\" OR \"EPIC array\" OR \"IDAT\" OR \"5-methylcytosine\" OR \"5-hydroxymethylcytosine\" OR \"methylation profiling by array\"[DataSet Type] OR \"methylation profiling by high throughput sequencing\"[DataSet Type])",
+      "max_records": 100
+    },
+    {
+      "id": "geo-other_sphingolipidoses",
+      "source": "ncbi-gds",
+      "query": "(\"Tay Sachs\" OR \"Sandhoff\" OR \"GM1 gangliosidosis\" OR \"Krabbe\" OR \"metachromatic leukodystrophy\" OR \"Farber disease\" OR \"HEXA\" OR \"HEXB\" OR \"GALC\" OR \"ARSA\" OR \"ASAH1\" OR \"PSAP\" OR \"GM2A\") AND (Homo sapiens[ORGN]) AND (gse[ETYP]) AND (\"DNA methylation\" OR \"methylome\" OR \"bisulfite\" OR \"MethylationEPIC\" OR \"450K\" OR \"EPIC array\" OR \"IDAT\" OR \"5-methylcytosine\" OR \"5-hydroxymethylcytosine\" OR \"methylation profiling by array\"[DataSet Type] OR \"methylation profiling by high throughput sequencing\"[DataSet Type])",
+      "max_records": 100
+    },
+    {
+      "id": "geo-glycoproteinoses",
+      "source": "ncbi-gds",
+      "query": "(\"alpha mannosidosis\" OR \"beta mannosidosis\" OR \"fucosidosis\" OR \"aspartylglucosaminuria\" OR \"sialidosis\" OR \"galactosialidosis\" OR \"MAN2B1\" OR \"MANBA\" OR \"FUCA1\" OR \"AGA\" OR \"NEU1\" OR \"CTSA\" OR \"NAGA\") AND (Homo sapiens[ORGN]) AND (gse[ETYP]) AND (\"DNA methylation\" OR \"methylome\" OR \"bisulfite\" OR \"MethylationEPIC\" OR \"450K\" OR \"EPIC array\" OR \"IDAT\" OR \"5-methylcytosine\" OR \"5-hydroxymethylcytosine\" OR \"methylation profiling by array\"[DataSet Type] OR \"methylation profiling by high throughput sequencing\"[DataSet Type])",
+      "max_records": 100
+    },
+    {
+      "id": "geo-transport_trafficking",
+      "source": "ncbi-gds",
+      "query": "(\"cystinosis\" OR \"Danon\" OR \"mucolipidosis\" OR \"I cell disease\" OR \"Salla disease\" OR \"Schindler disease\" OR \"Wolman\" OR \"lysosomal acid lipase deficiency\" OR \"multiple sulfatase deficiency\" OR \"CTNS\" OR \"LAMP2\" OR \"MCOLN1\" OR \"GNPTAB\" OR \"GNPTG\" OR \"SLC17A5\" OR \"LIPA\" OR \"SUMF1\" OR \"VPS33A\" OR \"SCARB2\" OR \"CLCN7\" OR \"OSTM1\" OR \"SLC29A3\") AND (Homo sapiens[ORGN]) AND (gse[ETYP]) AND (\"DNA methylation\" OR \"methylome\" OR \"bisulfite\" OR \"MethylationEPIC\" OR \"450K\" OR \"EPIC array\" OR \"IDAT\" OR \"5-methylcytosine\" OR \"5-hydroxymethylcytosine\" OR \"methylation profiling by array\"[DataSet Type] OR \"methylation profiling by high throughput sequencing\"[DataSet Type])",
+      "max_records": 100
+    },
+    {
+      "id": "omicsdi-general-lysosomal-storage-methylation",
+      "source": "omicsdi",
+      "query": "\"lysosomal storage\" AND methylation",
+      "max_records": 100
+    },
+    {
+      "id": "omicsdi-general-lysosomal-storage-methylome",
+      "source": "omicsdi",
+      "query": "\"lysosomal storage\" AND methylome",
+      "max_records": 100
+    },
+    {
+      "id": "omicsdi-general-lysosomal-disease-methylation",
+      "source": "omicsdi",
+      "query": "\"lysosomal disease\" AND methylation",
+      "max_records": 100
+    },
+    {
+      "id": "omicsdi-general-lysosomal-disease-methylome",
+      "source": "omicsdi",
+      "query": "\"lysosomal disease\" AND methylome",
+      "max_records": 100
+    },
+    {
+      "id": "omicsdi-Fabry-Fabry-methylation",
+      "source": "omicsdi",
+      "query": "\"Fabry\" AND methylation",
+      "max_records": 100
+    },
+    {
+      "id": "omicsdi-Fabry-Fabry-methylome",
+      "source": "omicsdi",
+      "query": "\"Fabry\" AND methylome",
+      "max_records": 100
+    },
+    {
+      "id": "omicsdi-Gaucher-Gaucher-methylation",
+      "source": "omicsdi",
+      "query": "\"Gaucher\" AND methylation",
+      "max_records": 100
+    },
+    {
+      "id": "omicsdi-Gaucher-Gaucher-methylome",
+      "source": "omicsdi",
+      "query": "\"Gaucher\" AND methylome",
+      "max_records": 100
+    },
+    {
+      "id": "omicsdi-NPC-Niemann-Pick-methylation",
+      "source": "omicsdi",
+      "query": "\"Niemann Pick\" AND methylation",
+      "max_records": 100
+    },
+    {
+      "id": "omicsdi-NPC-Niemann-Pick-methylome",
+      "source": "omicsdi",
+      "query": "\"Niemann Pick\" AND methylome",
+      "max_records": 100
+    },
+    {
+      "id": "omicsdi-Pompe-Pompe-methylation",
+      "source": "omicsdi",
+      "query": "\"Pompe\" AND methylation",
+      "max_records": 100
+    },
+    {
+      "id": "omicsdi-Pompe-Pompe-methylome",
+      "source": "omicsdi",
+      "query": "\"Pompe\" AND methylome",
+      "max_records": 100
+    },
+    {
+      "id": "omicsdi-MPS-mucopolysaccharidosis-methylation",
+      "source": "omicsdi",
+      "query": "\"mucopolysaccharidosis\" AND methylation",
+      "max_records": 100
+    },
+    {
+      "id": "omicsdi-MPS-mucopolysaccharidosis-methylome",
+      "source": "omicsdi",
+      "query": "\"mucopolysaccharidosis\" AND methylome",
+      "max_records": 100
+    },
+    {
+      "id": "omicsdi-NCL-Batten-methylation",
+      "source": "omicsdi",
+      "query": "\"Batten\" AND methylation",
+      "max_records": 100
+    },
+    {
+      "id": "omicsdi-NCL-Batten-methylome",
+      "source": "omicsdi",
+      "query": "\"Batten\" AND methylome",
+      "max_records": 100
+    },
+    {
+      "id": "omicsdi-other_sphingolipidoses-Tay-Sachs-methylation",
+      "source": "omicsdi",
+      "query": "\"Tay Sachs\" AND methylation",
+      "max_records": 100
+    },
+    {
+      "id": "omicsdi-other_sphingolipidoses-Tay-Sachs-methylome",
+      "source": "omicsdi",
+      "query": "\"Tay Sachs\" AND methylome",
+      "max_records": 100
+    },
+    {
+      "id": "omicsdi-glycoproteinoses-alpha-mannosidosis-methylation",
+      "source": "omicsdi",
+      "query": "\"alpha mannosidosis\" AND methylation",
+      "max_records": 100
+    },
+    {
+      "id": "omicsdi-glycoproteinoses-alpha-mannosidosis-methylome",
+      "source": "omicsdi",
+      "query": "\"alpha mannosidosis\" AND methylome",
+      "max_records": 100
+    },
+    {
+      "id": "omicsdi-transport_trafficking-cystinosis-methylation",
+      "source": "omicsdi",
+      "query": "\"cystinosis\" AND methylation",
+      "max_records": 100
+    },
+    {
+      "id": "omicsdi-transport_trafficking-cystinosis-methylome",
+      "source": "omicsdi",
+      "query": "\"cystinosis\" AND methylome",
+      "max_records": 100
+    }
+  ],
+  "limits": "100 candidates per query; truncation explicitly reported; no participant-level data or raw files; source-specific query syntax is not asserted equivalent",
+  "negative_controls": [
+    "GSE293586 (mouse)",
+    "GSE273511 (ATAC, not DNAm)"
+  ],
+  "comparator_lead": "GSE330325 (GSD1a, non-LSD; EPIC v2)",
+  "author_request": [
+    "10.3390/ijms232012110",
+    "10.1016/j.ymgmr.2022.100919"
+  ],
+  "next": "Add ontology-versioned complete LSD enumeration, SRA/ENA, DataCite/Zenodo and literature search, independent screening and capture-recapture/seed recall before any exhaustive claim.",
+  "previous_manifest": "research/registries/lysosomal-methylation-query-manifest-2026-12-05-r3.json",
+  "amendment": {
+    "reason": "Exact R3 and simplified Morquio source probes returned phrasesnotfound and fieldsnotfound; do not infer zero or equivalence. Replace failed query in active bounded protocol with three individually verified disease/gene methylation alternatives. Historical query, response failure and residual synonym coverage uncertainty retained; broader R3 MPS gene groups unchanged.",
+    "prior_run": "https://github.com/edithatogo/rare-venomics/actions/runs/47503142643",
+    "diagnostic_run": "https://github.com/edithatogo/rare-venomics/actions/runs/47513592249",
+    "diagnostic_artifact": 15929902158,
+    "diagnostic_receipt_sha256": "5afca6922f24e466dd03ecb76d28c0f734f21a66014a80af33f5ef90943a43c7",
+    "superseded_query": "geo-MPS-morquio"
+  }
+}
