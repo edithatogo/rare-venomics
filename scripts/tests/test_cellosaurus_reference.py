@@ -76,7 +76,8 @@ class ReferenceContract(unittest.TestCase):
     def test_gene_discordance_and_control_label_not_inferred(self):
         result = parse_record(record(), "CVCL_AAAA", ["NPC1"])
         self.assertEqual(result["gene_signal_relation"], "discordant_or_incomplete")
-        data = record(name="Fixture parent").replace("Method=CRISPR/Cas9; HGNC; HGNC:735; ASAH1.", "")
+        data = record(name="Fixture parent")
+        data = data.replace("Method=CRISPR/Cas9; HGNC; HGNC:735; ASAH1.", "")
         result = parse_record(data, "CVCL_AAAA", ["ASAH1"])
         self.assertEqual(result["perturbation_name_signal"], "unreported")
         self.assertEqual(result["gene_signal_relation"], "registry_gene_unreported")
