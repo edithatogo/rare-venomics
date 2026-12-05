@@ -6,7 +6,7 @@ on:
       - .github/workflows/t01-lysosomal-metadata-search.yml
       - scripts/lysosomal_metadata_preflight.py
       - scripts/tests/test_lysosomal_metadata_preflight.py
-      - research/registries/lysosomal-methylation-query-manifest-2026-12-05.json
+      - 'research/registries/lysosomal-methylation-query-manifest-*.json'
   workflow_dispatch:
 
 permissions:
@@ -29,6 +29,19 @@ jobs:
         with:
           persist-credentials: false
           submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.12'
+          enable-cache: false
+      - name: Receive exact formatter delta in disposable checkout
+        run: |
+          set -euo pipefail
+          uv sync --project tools/hf-release --frozen --python 3.15.2
+          uv run --project tools/hf-release --frozen --python 3.15.2 python -m ruff format scripts/lysosomal_metadata_preflight.py scripts/tests/test_lysosomal_metadata_preflight.py
+          echo BEGIN_FORMATTER_DIFF
+          git diff -- scripts/lysosomal_metadata_preflight.py scripts/tests/test_lysosomal_metadata_preflight.py
+          echo END_FORMATTER_DIFF
+          git restore -- scripts/lysosomal_metadata_preflight.py scripts/tests/test_lysosomal_metadata_preflight.py
       - name: Run bounded metadata-only source preflight
         run: |
           set -euo pipefail
