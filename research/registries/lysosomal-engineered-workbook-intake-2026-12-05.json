@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "scope": "Explicitly allowlisted additional processed workbooks only, on two pinned source versions; model data, no clinical cohort or raw human molecular specimen acquisition. Each record API must independently confirm exact version identity, explicit CC BY 4.0, expected filename, size and MD5 before transfer.",
+  "reviewed_on": "2026-12-05",
+  "source_records": {
+    "13905094": {
+      "version": "v0.1",
+      "url": "https://zenodo.org/records/13905094",
+      "material": "Engineered HeLa lysosomal disease mutants; neuronal differentiation model experiments."
+    },
+    "17296003": {
+      "version": "v2",
+      "url": "https://zenodo.org/records/17296003",
+      "material": "Human embryonic stem cell knockout toolkit; induced cortical-like and dopaminergic-like neurons."
+    }
+  },
+  "previous_verified_file": {
+    "record": "13905094",
+    "name": "Table S2_nMOST-LSD_proteome-lipidome.xlsx",
+    "sha256": "30fc089247f8c03004e0b2ac1f07e2790b6f92f1ba127ae3800a15451ef606de",
+    "receipt": "https://github.com/edithatogo/rare-venomics/actions/runs/47503142641"
+  },
+  "max_file_bytes": 33554432,
+  "max_total_bytes": 134217728,
+  "files": [
+    {
+      "record": "13905094",
+      "name": "Table S1 - KO_MiSeq.xlsx",
+      "md5": "fc25cb84edc37acc43f8d728141da813",
+      "role": "engineered_model_genotype_validation"
+    },
+    {
+      "record": "13905094",
+      "name": "Table S3_CrossOme_Cluster_Signatures.xlsx",
+      "md5": "9a823c6e1052591ce9e2b08ab3f065a3",
+      "role": "processed_cross_omic_cluster_signatures"
+    },
+    {
+      "record": "13905094",
+      "name": "Table S4_nMOST-4KO.xlsx",
+      "md5": "7f674d632ac998e1f179ed6bcaee07f1",
+      "role": "processed_engineered_cell_omics"
+    },
+    {
+      "record": "13905094",
+      "name": "Table S5_TMTproteomics_Ctrl-NPC2_GluGalFAC.xlsx",
+      "md5": "1eac93941dbea77f00df912e34cc1b26",
+      "role": "processed_engineered_NPC2_proteomics"
+    },
+    {
+      "record": "13905094",
+      "name": "Table S6 - iN_neurogenesis_nDIA_LFQ.xlsx",
+      "md5": "040e86cfa5523f6bf322ecbc20380bb5",
+      "role": "processed_neuronal_model_proteomics"
+    },
+    {
+      "record": "17296003",
+      "name": "Dataset S1.xlsx",
+      "md5": "dcf9c36f4f8b88d9de83ea1a9e61f136",
+      "role": "processed_model_dataset"
+    },
+    {
+      "record": "17296003",
+      "name": "Dataset S2.xlsx",
+      "md5": "9b0b26f412308d79f611768272911ac5",
+      "role": "processed_model_dataset"
+    },
+    {
+      "record": "17296003",
+      "name": "Dataset S3.xlsx",
+      "md5": "a03c68d73276d95179bae31d897a7c2c",
+      "role": "processed_model_dataset"
+    },
+    {
+      "record": "17296003",
+      "name": "Dataset S4.xlsx",
+      "md5": "4096b96b198abe04d4d88caec436f2d3",
+      "role": "processed_model_dataset"
+    },
+    {
+      "record": "17296003",
+      "name": "Dataset S5.xlsx",
+      "md5": "2435885cda58437a8992250e85d551f6",
+      "role": "processed_model_dataset"
+    },
+    {
+      "record": "17296003",
+      "name": "Dataset S6.xlsx",
+      "md5": "56e55229ef188a8680ac4f5eae7ba0fb",
+      "role": "processed_model_dataset"
+    },
+    {
+      "record": "17296003",
+      "name": "Key Resource Table.xlsx",
+      "md5": "d7125bbfe6b91a34c2ea9688080bc434",
+      "role": "model_resource_reference"
+    }
+  ],
+  "scientific_admission": false,
+  "redistribute": false
+}
