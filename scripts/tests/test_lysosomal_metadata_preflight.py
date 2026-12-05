@@ -16,7 +16,7 @@ import lysosomal_metadata_preflight as preflight
 class MetadataPreflight(unittest.TestCase):
     def test_nonnegative_counts_and_strict_uid_identity(self):
         self.assertEqual(preflight.esearch({"esearchresult": {"count": "1", "idlist": ["7"]}}), (1, ["7"]))
-        for count, ids in [("-1", []), ("0", ["1"]), ("2", ["1", "1"]), ("1", [1]), ("1", ["a"])]:
+        for count, ids in [("-1", []), ("0", ["1"]), ("2", ["1", "1"]), ("1", [1]), ("1", ["a"]), (1.5, ["1"]), ("1", "7")]:
             with self.subTest(count=count, ids=ids), self.assertRaises(ValueError):
                 preflight.esearch({"esearchresult": {"count": count, "idlist": ids}})
         with self.assertRaises(ValueError):
