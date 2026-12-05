@@ -1,6 +1,6 @@
 # Conductor project context
 
-The owner authorises continued bounded implementation, API catalogue and GitHub–Hugging Face integration, following implement → review → archive for each completed track. Source, numerical, scientific and actual-device acceptance remain distinct. See [AGENTS.md](../AGENTS.md) for the current scope.
+The owner authorises continued bounded implementation, API catalogue and GitHub–Hugging Face integration, following implement → review → archive for each completed track. Source, numerical, scientific and actual-device acceptance remain distinct. The 5 December owner direction establishes free standard public GitHub-hosted runners as the default; local qualification is a documented exception, not a blanket prerequisite. See [AGENTS.md](../AGENTS.md) for the current scope.
 
 - [Product](product.md)
 - [Product guidelines](product-guidelines.md)
@@ -23,7 +23,7 @@ The owner authorises continued bounded implementation, API catalogue and GitHub�
 - [Ontology context implementation and source receipt](../research/qualification/ontology-context-2026-11-24.md)
 - [Ontology and annotation priorities](../research/resources-hosting-reuse.md#ontology-and-annotation-priorities)
 - [Genomic and cell-response model selection, alternatives and overlap audit](../research/model-selection-2026-11-28.md)
-- [Official local runners](../research/local-development.md)
+- [Free hosted-first execution and conditional local runners](../research/local-development.md)
 - [Strict development and CI contract](../research/ci-plan.md)
 - [Repository ownership, native hooks and pinned receiving integration](../research/repository-integration.md)
 - [Accepted source/receiving increment and actual strict evidence](../research/qualification/contracts-hooks-2026-11-23.md)

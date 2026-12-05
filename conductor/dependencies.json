@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-04",
-  "interpretation": "Prerequisites are milestone-specific, not an instruction to run every track. Re-run admission for each newly selected dataset/method. Optional extensions are not prerequisites of a qualified fallback.",
+  "updated_on": "2026-12-05",
+  "interpretation": "Prerequisites are milestone-specific, not an instruction to run every track. Re-run admission for each newly selected dataset/method. Optional extensions are not prerequisites of a qualified fallback. Owner direction 5 December: eligible workloads use free standard public GitHub-hosted runners first. T00.hosted_ci is infrastructure evidence only; every consuming milestone still requires its actual workload-specific execution receipt and applicable source, rights, institutional, N0/N1 and scientific admission. T00.local_runner is an exceptional route only; retain it where inputs actually require local-only transport. Restricted clinical or human-level data are not authorised for hosted processing by this routing change. See research/local-development.md.",
   "milestones": [
     {
       "id": "T00.context",
@@ -39,7 +39,7 @@
       "requires": [
         "T00.context"
       ],
-      "scope": "Official selected-device runner registration and trusted observed run"
+      "scope": "Conditional fallback only for a documented workload-specific need: official selected-device runner registration and trusted observed run. Not observed; not a prerequisite of eligible hosted work."
     },
     {
       "id": "T01.initial_intake",
@@ -107,9 +107,9 @@
       "requires": [
         "T07.selected_contract",
         "T01.reference_assets",
-        "T00.local_runner"
+        "T00.hosted_ci"
       ],
-      "scope": "Archived T07c retains failed native QC v1; T07d passed its distinct native QC v2/GCT/raw-Q boundary. PR23 records historical legacy-route execution and native-hg38 fixed-denominator/exclusion audit on the unrelated fixture. All 848 exported control Type values are malformed and numeric; historically intended pOOBAH/noob negative-control backgrounds were absent; the exact corrected route passed bounded technical qualification under merged PR24. Historical artifacts do not separately export the negControls(raw3) row count. The recorded 366,308/408,966 fraction fails the prospective 95% rule; that rule and clinical control ranges remain unvalidated. Full selected scientific policies, production QC ingestion, required platforms and actual-device evidence remain open. A qualified established R/Bioconductor route is valid; no mandatory C/Rust replacement. Merged PR24 corrected 366397/408966 with 614 finite negative controls and the same fixed denominator; exact current-base and receiving-main checks passed. The 95% rule still rejects the fixture."
+      "scope": "Archived T07c retains failed native QC v1; T07d passed its distinct native QC v2/GCT/raw-Q boundary. PR23 records historical legacy-route execution and native-hg38 fixed-denominator/exclusion audit on the unrelated fixture. All 848 exported control Type values are malformed and numeric; historically intended pOOBAH/noob negative-control backgrounds were absent; the exact corrected route passed bounded technical qualification under merged PR24. Historical artifacts do not separately export the negControls(raw3) row count. The recorded 366,308/408,966 fraction fails the prospective 95% rule; that rule and clinical control ranges remain unvalidated. Full selected scientific policies, production QC ingestion, required platforms and actual-device evidence remain open. A qualified established R/Bioconductor route is valid; no mandatory C/Rust replacement. Merged PR24 corrected 366397/408966 with 614 finite negative controls and the same fixed denominator; exact current-base and receiving-main checks passed. The 95% rule still rejects the fixture. Route: actual workload-specific execution qualification on free standard hosted runner where eligible, otherwise documented approved fallback. Existing admission and scientific evidence requirements unchanged."
     },
     {
       "id": "T07.consumer_contract",
@@ -134,10 +134,10 @@
       "status": "pending",
       "requires": [
         "T07.protocol_freeze",
-        "T00.local_runner",
+        "T00.hosted_ci",
         "T07.consumer_contract"
       ],
-      "scope": "Accept selected reference or Rust method using technical/discovery qualification evidence; reserved clinical replication effects remain concealed."
+      "scope": "Accept selected reference or Rust method using technical/discovery qualification evidence; reserved clinical replication effects remain concealed. Route: actual workload-specific execution qualification on free standard hosted runner where eligible, otherwise documented approved fallback. Existing admission and scientific evidence requirements unchanged."
     },
     {
       "id": "T02.ready",
@@ -231,7 +231,7 @@
         "T09.metadata_publication",
         "T00.local_runner"
       ],
-      "scope": "Three raw archives remain local. Available remote compute returned HTTP 402; browser download transport failed. Existing official-runner workflow can publish once an authenticated runner is available."
+      "scope": "Three raw archives remain local. Available remote compute returned HTTP 402; browser download transport failed. Existing official-runner workflow can publish once an authenticated runner is available. Retain this local fallback because the exact archives currently reside locally and transfer/hosting has its own unresolved conditions; reconsider only with an eligible source-bound transport decision, not a blanket hosted upload."
     },
     {
       "id": "T00.native_hooks",
@@ -333,9 +333,9 @@
       "requires": [
         "V01.clinical_source_qc",
         "V01.institutional",
-        "T00.local_runner"
+        "T00.hosted_ci"
       ],
-      "scope": "Admit exact event data and selected scientific method; require extraction qualification if used; N0/N1, independent units, estimability and appropriate device acceptance before clinical inference. No methylation-specific dependency."
+      "scope": "Admit exact event data and selected scientific method; require extraction qualification if used; N0/N1, independent units, estimability and appropriate device acceptance before clinical inference. No methylation-specific dependency. Route: actual workload-specific execution qualification on free standard hosted runner where eligible, otherwise documented approved fallback. Existing admission and scientific evidence requirements unchanged."
     },
     {
       "id": "V01.results",
@@ -386,9 +386,9 @@
         "V01.clinical_source_qc",
         "V01.institutional",
         "T00.strict_code",
-        "T00.local_runner"
+        "T00.hosted_ci"
       ],
-      "scope": "V01.03 optional MedGemma 1 reference: reconcile original implementation/checkpoint, independently adjudicated extraction labels, structured/rule baseline, dated N0/N1, model/data rights and observed trusted-device execution. Freeze versioned outputs before successor; see research/model-portfolio-2026-12-04.md. No clinical inference."
+      "scope": "V01.03 optional MedGemma 1 reference: reconcile original implementation/checkpoint, independently adjudicated extraction labels, structured/rule baseline, dated N0/N1, model/data rights and observed trusted-device execution. Freeze versioned outputs before successor; see research/model-portfolio-2026-12-04.md. No clinical inference. Route: actual workload-specific execution qualification on free standard hosted runner where eligible, otherwise documented approved fallback. Existing admission and scientific evidence requirements unchanged."
     },
     {
       "id": "V01.model_successor",
@@ -404,9 +404,9 @@
       "requires": [
         "V01.model_successor",
         "V01.institutional",
-        "T00.local_runner"
+        "T00.hosted_ci"
       ],
-      "scope": "V01.06 separately admitted TxGemma evaluation of published clinical treatment and safety evidence and, if useful, ordinary non-hazardous therapeutic safety benchmark. No molecular design, toxin activity or binding modelling, or clinical treatment recommendation. Compare task-matched references; do not require for extraction or V01.results."
+      "scope": "V01.06 separately admitted TxGemma evaluation of published clinical treatment and safety evidence and, if useful, ordinary non-hazardous therapeutic safety benchmark. No molecular design, toxin activity or binding modelling, or clinical treatment recommendation. Compare task-matched references; do not require for extraction or V01.results. Route: actual workload-specific execution qualification on free standard hosted runner where eligible, otherwise documented approved fallback. Existing admission and scientific evidence requirements unchanged."
     },
     {
       "id": "V01.model_synthesis",
@@ -422,9 +422,9 @@
       "requires": [
         "T01.analysis_admission",
         "T00.strict_code",
-        "T00.local_runner"
+        "T00.hosted_ci"
       ],
-      "scope": "Existing T05 human rare-disease regulatory model evaluation made explicit: AlphaGenome 1/2 only for an eligible human non-toxin clinical genetics question; fixed external interpretation against independently measured evidence and applicable rights, N0/N1 and no private upload. Preserve existing model-selection protocol; not required for T05.results."
+      "scope": "Existing T05 human rare-disease regulatory model evaluation made explicit: AlphaGenome 1/2 only for an eligible human non-toxin clinical genetics question; fixed external interpretation against independently measured evidence and applicable rights, N0/N1 and no private upload. Preserve existing model-selection protocol; not required for T05.results. Route: actual workload-specific execution qualification on free standard hosted runner where eligible, otherwise documented approved fallback. Existing admission and scientific evidence requirements unchanged."
     },
     {
       "id": "T05.structure_context",
@@ -437,7 +437,7 @@
     }
   ],
   "external_gate_resolution": {
-    "T00.local_runner": "Owner device access plus official runner registration and observed workflow; no current session can supply this.",
+    "T00.local_runner": "Only when needed: approved owner/device access, official runner registration and actual observed workload. Free standard public hosted runners are the default for eligible workloads; no blanket owner-device dependency. No restricted data or paid runner authorised.",
     "T01.institutional_classification": "Applicable institutional decision; source policy is not a substituted institutional decision.",
     "T09.raw_mirror": "Use the configured manual workflow on a trusted official owner runner with scoped HF_TOKEN; verify full immutable release and reconcile notices/estate. Do not require a paid remote-compute subscription. Source-linked Bronze permits independent local technical work.",
     "V01.hf_metadata": "Repository credential operator must securely make the scoped HF_TOKEN Actions secret available to the reviewed publication job for edithatogo/rare-omics-atlas, then rerun failed publication run 45913968090 at its original source revision. Preserve no-overwrite, exact manifest and six-object immutable remote read-back; do not put credentials in chat or repository files. No authentication attempt or upload occurred in the observed failed run."
