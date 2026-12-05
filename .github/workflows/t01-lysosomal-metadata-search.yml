@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/t01-lysosomal-metadata-search.yml
       - scripts/lysosomal_metadata_preflight.py
+      - scripts/tests/test_lysosomal_metadata_preflight.py
       - research/registries/lysosomal-methylation-query-manifest-2026-12-05.json
   workflow_dispatch:
 
@@ -32,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          python3 scripts/lysosomal_metadata_preflight.py --self-test
+          python3 -m unittest discover -s scripts/tests -p test_lysosomal_metadata_preflight.py -v
           python3 scripts/lysosomal_metadata_preflight.py --output "$RUNNER_TEMP/lysosomal-metadata-receipt.json"
       - name: Preserve minimal receipt including failures
         if: always()
