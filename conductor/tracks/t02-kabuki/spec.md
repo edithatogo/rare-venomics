@@ -33,4 +33,6 @@ Reassess overlapping publications through N0/N2; continue only with a documented
 
 ## Execution prerequisites
 
-Use the task-level [dependency registry](../../dependencies.json) and [tracks order](../../tracks.md). Admit this experiment's specific datasets and selected method before execution, with actual local-runner acceptance and a current N1 freeze. Optional ports do not block a qualified reference route. The molecular, pairing and identifiability requirements in this specification remain independent gates.
+Use the task-level [dependency registry](../../dependencies.json) and [tracks order](../../tracks.md). Admit this experiment's specific datasets and selected method before execution, with actual workload-specific execution qualification on the eligible free hosted or required approved fallback route, and a current N1 freeze. Optional ports do not block a qualified reference route. The molecular, pairing and identifiability requirements in this specification remain independent gates.
+
+**Selected-consumer rule (5 December):** prefer an eligible independent same-platform replication when feasible, without excluding an otherwise appropriate cross-platform study. Do not require optional EPIC/reference, transcript, foundation-model or paired technical work to finish before an admitted HM450-only contrast. If no distinct-participant native-control cohort is supported, retain a bounded reproducibility benchmark, not a claim of independent replication. See [dated route decision](../../../research/qualification/t02-replication-route-2026-12-05.md).

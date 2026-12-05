@@ -26,7 +26,7 @@ The MassDynamics fork has neither faer nor statrs installed. Introducing one req
 
 ## Acceptance and stop rules
 
-Record exact source/reference/input versions, prespecified numerical and consumer thresholds, actual target-device official runner evidence and deployment/resource limits. If a method differs, label it a method comparison rather than exact parity. Choose only a supported contract; retain a qualified reference route while a candidate is held.
+Record exact source/reference/input versions, prespecified numerical and consumer thresholds, actual revision-bound execution evidence for the selected workload and deployment/resource limits. Use free standard GitHub-hosted runners for eligible workloads under the [execution route policy](../../../research/local-development.md); require an official owner-device runner only when a documented device/access/privacy/resource constraint requires that route. Generic code CI does not qualify the intended workload, and restricted human-level data remain excluded from public hosted jobs. If a method differs, label it a method comparison rather than exact parity. Choose only a supported contract; retain a qualified reference route while a candidate is held.
 
 This specification does not itself qualify scientific use. Bounded implementation/receiving receipts identify which numerical and file-contract operations have actually passed; clinical analysis and scientific backend admission remain pending.
 
