@@ -185,3 +185,7 @@ The 95% candidate still fails and is not scientifically validated.
 This is the file receiver only, not production cohort or full-sized
 multi-sample M/design ingestion, scientific QC, source/institutional
 admission, N1 or E2/E3. Continue those named gates before inference.
+
+### 5 December — full-size named scale qualification candidate
+
+[#102](https://github.com/edithatogo/rare-venomics/pull/102) merged with exact current-base hook, 34 strict checks, 186 harness tests and 44/44 patch lines; independent native QC replay reproduced all six counts. Receiving-main remains required. The [new full-size synthetic exchange](../../../research/qualification/t07-native-named-scale-2026-12-05.md) reuses the unchanged native consumer, 408966 invented rows and 22/36 samples, separate complete/sensitivity whole-family fits and independent OLS/uncertainty checks. Actual free hosted execution and receiving evidence pending; no local R available. Preserve all source, scientific QC and N1 holds; no new engine or raw-cohort qualification.
