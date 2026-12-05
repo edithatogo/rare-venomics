@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "source_run": 47524767532,
+  "source_job": 145688786856,
+  "source_artifact": 15935041978,
+  "archive_sha256": "b35efc4dca716771a68b27010fb5de78d99219fc0892e5cb4315d7c6e0d59298",
+  "receipt_json_sha256": "8dcc3dd26e51c053b9c649993f4b752040f3d180ac93c63d588862755e4b54f1",
+  "source_revision": "a7fdaeaccd64b49cc4adeb44100969f0652213de",
+  "input_sha256": "69c9765900e3053e489de7cb7df0f2001ce42f2e9311e2ad19c2ee4f585635b9",
+  "record": "13905094",
+  "license": "CC-BY-4.0",
+  "files": [
+    {
+      "name": "Table S2_nMOST-LSD_proteome-lipidome.xlsx",
+      "bytes": 17159382,
+      "sha256": "30fc089247f8c03004e0b2ac1f07e2790b6f92f1ba127ae3800a15451ef606de"
+    },
+    {
+      "name": "Table S5_nMOST-LSD_proteome-lipidome.xlsx",
+      "bytes": 17159297,
+      "sha256": "981d3b99a951602a8420848fe3efd8a80904279b3ee3a5cc7decb3a3a8e3fff3"
+    }
+  ],
+  "comparison": {
+    "same_sheet_names": true,
+    "same_logical_cells": false,
+    "left_only_sheets": [],
+    "right_only_sheets": [],
+    "sheets": [
+      {
+        "sheet": "Index",
+        "equal_cells": 14,
+        "different_cells": 5,
+        "left_only_cells": 0,
+        "right_only_cells": 0
+      },
+      {
+        "sheet": "LSD Lipidome",
+        "equal_cells": 452115,
+        "different_cells": 0,
+        "left_only_cells": 0,
+        "right_only_cells": 0
+      },
+      {
+        "sheet": "LSD Proteome",
+        "equal_cells": 1376732,
+        "different_cells": 0,
+        "left_only_cells": 0,
+        "right_only_cells": 0
+      },
+      {
+        "sheet": "PhenoData",
+        "equal_cells": 772,
+        "different_cells": 0,
+        "left_only_cells": 0,
+        "right_only_cells": 0
+      }
+    ]
+  },
+  "both_files_design": {
+    "phenotype": {
+      "populated_data_rows": 192,
+      "unique_keys": 192,
+      "duplicate_key_rows": 0,
+      "missing_key_rows": 0,
+      "unique_key_axis": true,
+      "genotype_present_rows": 192,
+      "distinct_declared_genotype_labels": 34
+    },
+    "axes": {
+      "LSD Proteome": {
+        "status": "unique_best_header",
+        "header_row": 1,
+        "distinct_matched_keys": 192,
+        "duplicate_match_columns": 0,
+        "nonmatching_populated_columns": 4,
+        "phenotype_keys_absent_from_header": 0
+      },
+      "LSD Lipidome": {
+        "status": "unique_best_header",
+        "header_row": 1,
+        "distinct_matched_keys": 192,
+        "duplicate_match_columns": 0,
+        "nonmatching_populated_columns": 5,
+        "phenotype_keys_absent_from_header": 0
+      }
+    },
+    "cross_modality_key_overlap": 192
+  },
+  "analytical_source_family": {
+    "preferred_candidate": "Table S2_nMOST-LSD_proteome-lipidome.xlsx",
+    "alternate_index_variant": "Table S5_nMOST-LSD_proteome-lipidome.xlsx",
+    "relationship": "coordinate-level typed stored-cell equality for all three measurement/phenotype sheets; distinct Index sheet; do not count as separate source observations",
+    "reason": "Published paper identifies Table S2 as main deposited proteome/lipidome table; preserve both immutable source identities; preference is not scientific admission."
+  },
+  "independent_culture_count": null,
+  "independent_participant_count": null,
+  "scientific_admission": false,
+  "raw_bytes_retained": false,
+  "redistributed": false
+}
