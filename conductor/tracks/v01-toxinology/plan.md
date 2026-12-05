@@ -207,3 +207,7 @@ separate. The next comparison remains MedGemma 1.5 and 2 only after
 the selected original reference is frozen. No weights were acquired,
 no runtime was installed and no actual device, model output or
 scientific acceptance was observed in this receiving increment.
+
+### 5 December — hospital utilisation and economic burden source qualification
+
+Receive the [dated published-aggregate evidence and feasibility review](../../../research/literature/2026-12-05-v01-utilisation.md) under V01.01/04. It records three bounded PubMed searches, source-specific utilisation definitions, documented report reuse, AIHW published-report corroboration and the unresolved provenance of cited economic amounts. Select a narrow hospital-perspective cost-of-illness feasibility question. Do not pool observation/inpatient/retrieval counts, extrapolate incompatible historical costs or infer local hospital burden. Obtain the underlying public aggregate/cost evidence through authorised routes before deciding a distinct N1. No new clinical data, runtime, model, release or acceptance requirements. T06 remains deferred without waiving its holds.
