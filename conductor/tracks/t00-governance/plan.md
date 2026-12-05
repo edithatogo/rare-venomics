@@ -99,3 +99,25 @@ Do not add additional test exclusions or tool caches until the actual
 receipt establishes the intended scope and observed duration. T00.08
 and all existing device, governance and scientific requirements remain
 unchanged.
+
+### 5 December — T00.10 canary and T00.11 trusted tool provisioning
+
+The #92 planning-only PR is merged with exact tested tree and the actual
+32/32 applicable native-hook checks, two documented omissions and
+all provider/security gates passed. See the
+[dated CI evidence](../../../research/ci-plan.md#5-december--observed-planning-only-qualification-and-hosted-bootstrap-candidate).
+Full receiving-main verification remains required. The observed strict
+command improvement was 12.8% in a single historical comparison, while
+the end-to-end runner log span increased. Native tool installation is
+the larger remaining cost; do not broaden selective testing on these
+measurements alone.
+
+T00.11 candidate: use the two official, checksum-pinned prebuilt
+Cargo tool archives only in the existing hosted Ubuntu x86_64 lane.
+Reuse the existing bootstrap/verifier and archive reader. Retain default
+locked source compilation for owner devices; all existing checks and
+pins unchanged. Actual downloads, exact executable version and full
+strict/native-hook/provider checks, review, receiving main and
+comparative timings are the exit criteria. No unverified executable
+cache or new scientific/owner-device acceptance. Next V01.03c runtime
+remains gated on actual approved device and model access.

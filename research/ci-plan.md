@@ -224,3 +224,75 @@ before observing its receipt. Any unexpected scope, check count, failure
 or provider gap holds scope expansion. A later Python-only or cache
 optimisation must have its own dependency/measurement evidence; no
 additional test omission is introduced here.
+
+### 5 December — observed planning-only qualification and hosted bootstrap candidate
+
+[PR #92](https://github.com/edithatogo/rare-venomics/pull/92) passed its
+first actual planning-only canary and merged into main
+`6fcb3d3fb89d38043128268eb20344af29679759`. Independently inspected
+[run 47345245905](https://github.com/edithatogo/rare-venomics/actions/runs/47345245905)
+artifact 15848052259, SHA-256
+`5268dbfde971ee1f66e12b2ffd0764b00f6d0f5317226e44f5731774996061a8`:
+50 unique members, CRC clean, exact hook base
+`9048aa3e18d2bd662e609c3f8cb589f78955919b` and tested/received tree
+`9cd28708b0fe33831602bfd811e5f40062bc9e37`, actual native hook passed.
+Receipt records planning-docs-pr, only rust-test-debug and
+rust-test-release not applicable, all 32 applicable checks passed,
+privacy/dependency and Codecov successful. No changed executable lines
+in the canary; genuine coverage reports were produced. Exact-head
+independent review completed without findings. No scientific acceptance.
+
+Strict command 160.650 s versus earlier full documentation-only
+184.245 s (23.595 s or 12.8% lower in this comparison; not a controlled
+benchmark). Actual runner-log span 537.328 s and native bootstrap step
+340.989 s, versus #90 435.865/229.748 s and #91 483.895/263.667 s.
+Tool provisioning represented 63.5% of the canary job-log span; overall
+runner time was not reduced by the scope change. Do not claim the
+earlier projected 98 s saving was realised. Preserve full main-push
+verification; receiving-main run 47460939108 was still running at
+inspection.
+
+T00.11: avoid repeatedly compiling the two pinned Cargo tools in the
+existing hosted Ubuntu x86_64 job by opting into the reviewed official
+release archives. No cache service, new dependency, tool version change,
+scanner bypass or additional test exclusions. Default bootstrap and
+official-device workflows retain the previous locked source build.
+The existing Rust toolchain/components and native scanner installation
+continue unchanged. The verifier still checks each required tool version
+and runs the actual Rust audit, coverage, contract and security checks.
+
+Provider metadata inspected 5 December:
+
+| Tool | Exact publisher archive | Bytes | Archive SHA-256 |
+|---|---|---:|---|
+| cargo-llvm-cov 0.8.7 | [GNU Linux x86_64 release](https://github.com/taiki-e/cargo-llvm-cov/releases/tag/v0.8.7) | 1758106 | `9a75fe29538d3800b3da57f6f6efb64cba5c720a257bf0cb8b51f39d495a9168` |
+| cargo-audit 0.23.0 | [RustSec release](https://github.com/rustsec/rustsec/releases/tag/cargo-audit/v0.23.0) | 6407948 | `b77993532b253fcbf550996d7716465ec3d734d4e74e7f87bfb65a19add0fb59` |
+
+The llvm-cov release is immutable, with an upstream attestation route;
+RustSec release metadata reports immutable=false. Pin exact bytes in
+reviewed source in both cases. No independent signature/attestation
+verification of these downloads is claimed. The RustSec release workflow
+and package binstall metadata specify the named nested archive member.
+Use existing SHA-256 verification and exact regular tar member reader;
+reject wrong size, digest, missing/nonregular members and stale version
+pins; stage the single executable and atomically replace its Cargo bin
+destination. No archive path extraction or cache restore. Unavailable
+or changed release bytes fail the job rather than silently changing route.
+Downloaded archive size is checked after reading, consistent with the
+existing downloader. Other architectures do not opt into this lane.
+
+Focused isolated development tests on Python 3.13.5: initial missing
+implementation failed; then six tests passed, 27/27 changed executable
+statements and 12/12 changed branch outcomes covered. Actual tested blobs
+`1d97b1e36dc73293df4ff9fc798e6461a39f88fb` and
+`4694c86497c1ebd50ba4f5ee23dac549ce126b03`. Whole bootstrap module
+coverage in this isolated run was 73%, not full suite coverage. The
+existing native and harness tests remain part of full qualification.
+The local container could not download the release asset, lacks the
+pinned Rust/Python/lint toolchain, and did not run the actual binaries.
+This is a candidate, not measured hosted speedup or a verified
+official-device install. Require actual new-head full native hook,
+34/34 strict checks, both successful archive installations, real
+coverage and dependency/privacy/provider acceptance and independent
+review. Compare the actual new bootstrap duration and complete runner
+log span to the recorded baselines before further optimisation.
