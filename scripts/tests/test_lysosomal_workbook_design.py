@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from lysosomal_workbook_design import audit_design, compare_workbooks
-from test_lysosomal_workbook_structure import NS, REL, relationships, workbook, worksheet
+from test_lysosomal_workbook_structure import REL, relationships, rewrite_members, workbook, worksheet
 
 
 def cell(address, value):
@@ -74,7 +74,8 @@ class WorkbookDesign(unittest.TestCase):
             self.assertFalse(receipt["same_logical_cells"])
             self.assertTrue(compare_workbooks(left, left)["same_logical_cells"])
             self.assertEqual(
-                compare_workbooks(right, left)["sheets"][2]["left_only_cells"], 1
+                next(s for s in compare_workbooks(right, left)["sheets"] if s["sheet"] == "LSD Proteome")["left_only_cells"],
+                1
             )
             self.assertNotIn("synthetic-A", repr(receipt))
 
@@ -103,6 +104,66 @@ class WorkbookDesign(unittest.TestCase):
             model_workbook(path, bad_header=True)
             with self.assertRaisesRegex(ValueError, "phenotype header"):
                 audit_design(path)
+
+
+    def test_missing_sheets_and_unmatched_or_ambiguous_header(self):
+        with tempfile.TemporaryDirectory() as directory:
+            a, b = Path(directory) / "a.xlsx", Path(directory) / "b.xlsx"
+            model_workbook(a)
+            model_workbook(b)
+            rewrite_members(b, {"xl/workbook.xml": workbook(
+                '<sheet name="PhenoData" sheetId="1" r:id="rId1"/>'
+            )})
+            result = compare_workbooks(a, b)
+            self.assertFalse(result["same_sheet_names"])
+            self.assertEqual(result["left_only_sheets"], ["LSD Lipidome", "LSD Proteome"])
+            with self.assertRaisesRegex(ValueError, "required source sheets"):
+                audit_design(b)
+            rewrite_members(a, {"xl/worksheets/sheet2.xml": worksheet(
+                row(1, cell("A1", "protein"), cell("B1", "synthetic-A"))
+                + row(2, cell("A2", "protein"), cell("B2", "synthetic-B"))
+            ), "xl/worksheets/sheet3.xml": worksheet(row(1, cell("A1", "lipid")))})
+            result = audit_design(a)
+            self.assertEqual(result["axes"]["LSD Proteome"]["status"], "ambiguous_header")
+            self.assertEqual(result["axes"]["LSD Lipidome"]["status"], "no_matching_header")
+            self.assertIsNone(result["cross_modality_key_overlap"])
+
+    def test_duplicate_or_wrong_coordinates_and_formula_cache_changes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            a, b = Path(directory) / "a.xlsx", Path(directory) / "b.xlsx"
+            model_workbook(a)
+            for bad in (
+                row(1, cell("A1", "x"), cell("A1", "y")),
+                row(1, cell("A2", "x")),
+                row(2, cell("A2", "x")) + row(1, cell("A1", "y")),
+            ):
+                model_workbook(b)
+                rewrite_members(b, {"xl/worksheets/sheet2.xml": worksheet(bad)})
+                with self.assertRaisesRegex(ValueError, "coordinate"):
+                    compare_workbooks(a, b)
+            model_workbook(b)
+            rewrite_members(b, {"xl/worksheets/sheet3.xml": worksheet(
+                row(1, cell("A1", "lipid"), cell("B1", "synthetic-B"), cell("C1", "synthetic-C"))
+                + row(2, cell("A2", "lipid-1"), '<c r="B2"><f>2+0</f><v>2</v></c>')
+            )})
+            by_name = {s["sheet"]: s for s in compare_workbooks(a, b)["sheets"]}
+            self.assertEqual(by_name["LSD Lipidome"]["different_cells"], 1)
+
+    def test_shared_string_and_inline_string_reconcile_without_raw_values(self):
+        with tempfile.TemporaryDirectory() as directory:
+            a, b = Path(directory) / "a.xlsx", Path(directory) / "b.xlsx"
+            model_workbook(a)
+            model_workbook(b)
+            rewrite_members(b, {
+                "xl/sharedStrings.xml": '<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><si><t>sample</t></si></sst>',
+                "xl/worksheets/sheet1.xml": worksheet(
+                    row(1, '<c r="A1" t="s"><v>0</v></c>', cell("C1", "genotype"))
+                    + row(2, cell("A2", "synthetic-A"), cell("C2", "ASAH1"))
+                    + row(3, cell("A3", "synthetic-B"), cell("C3", "control"))
+                    + row(4, cell("A4", "synthetic-C"))
+                ),
+            })
+            self.assertTrue(compare_workbooks(a, b)["same_logical_cells"])
 
 
 if __name__ == "__main__":

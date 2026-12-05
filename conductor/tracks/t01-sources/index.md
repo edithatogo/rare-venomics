@@ -13,6 +13,9 @@
 - [Primary GEO screen and first verified model workbook](../../../research/qualification/lysosomal-primary-screen-2026-12-05.md) — 218 lookup records and one verified engineered-cell file; methylation review and source-specific rights pending.
 - [R4 amended source query manifest](../../../research/registries/lysosomal-methylation-query-manifest-2026-12-05-r4.json) — retains prior failed searches via revision provenance; alternative MPS IV queries do not prove absence.
 
+- [Merged worksheet-structure and model-reference evidence (#108)](../../../research/qualification/lysosomal-workbook-structure-receipt-2026-12-05.md) — 18 exact workbooks, 123 sheets; five shared model references; independence held.
+- [nMOST design-reconciliation input](../../../research/registries/lysosomal-nmost-design-input-2026-12-05.json) — exact S2/S5 byte identities for coordinate and sample-axis qualification. See [#109](https://github.com/edithatogo/rare-venomics/pull/109).
+
 **Status: in progress.** Initial public archive checks, rights review and literature mapping are complete. Initial MONDO/HPO mappings and reference bytes are also complete. Molecular subsets, independence, array annotations/consumer semantics, analysis-specific N1 and institutional classification remain before scientific admission.
 
 Updated 23 November 2026 Australia/Brisbane: completed T01a reconciles 235 + 44 + 62 public GEO assay records and supplies the tested local declaration-review command. All 341 actual assays remain held, with no independent-participant count inferred. All 34 combined strict checks and independent review passed before archive; the parent admission tasks remain open.
