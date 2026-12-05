@@ -8,6 +8,10 @@
 - [Project tracks](../../tracks.md)
 - [Human lysosomal omics discovery and methylation gap (T01.01b, 5 December 2026)](../../../research/lysosomal-omics-discovery-2026-12-05.md) — bounded source leads; Searchright discovery and scientific admission pending.
 
+- [R1/R2 bounded source qualification](../../../research/qualification/lysosomal-metadata-search-2026-12-05.md) — verified declarations, not scientific admission.
+- [Primary GEO screen and first verified model workbook](../../../research/qualification/lysosomal-primary-screen-2026-12-05.md) — 218 lookup records and one verified engineered-cell file; methylation review and source-specific rights pending.
+- [R4 amended source query manifest](../../../research/registries/lysosomal-methylation-query-manifest-2026-12-05-r4.json) — retains prior failed searches via revision provenance; alternative MPS IV queries do not prove absence.
+
 **Status: in progress.** Initial public archive checks, rights review and literature mapping are complete. Initial MONDO/HPO mappings and reference bytes are also complete. Molecular subsets, independence, array annotations/consumer semantics, analysis-specific N1 and institutional classification remain before scientific admission.
 
 Updated 23 November 2026 Australia/Brisbane: completed T01a reconciles 235 + 44 + 62 public GEO assay records and supplies the tested local declaration-review command. All 341 actual assays remain held, with no independent-participant count inferred. All 34 combined strict checks and independent review passed before archive; the parent admission tasks remain open.
