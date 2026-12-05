@@ -296,3 +296,54 @@ official-device install. Require actual new-head full native hook,
 coverage and dependency/privacy/provider acceptance and independent
 review. Compare the actual new bootstrap duration and complete runner
 log span to the recorded baselines before further optimisation.
+
+### 5 December — observed bootstrap qualification
+
+#92 receiving-main run [47460939108](https://github.com/edithatogo/rare-venomics/actions/runs/47460939108)
+passed 34/34 full checks and 169 harness tests on clean main
+`6fcb3d3fb89d38043128268eb20344af29679759`. Artifact 15906833785,
+SHA-256 `2b527b73777df32777a64c4a6f72c80deb6c130bd521086d589a41fc69648a1b`,
+50 unique CRC-valid members, source-content hash matches its accepted
+planning-only candidate. Full command 180.924 s. T00.10 bounded
+qualification is received.
+
+#93 [actual PR run](https://github.com/edithatogo/rare-venomics/actions/runs/47461614593)
+artifact 15908225627, 260046 bytes, SHA-256
+`d67aae8d37b6b1ab7458725ea919f5fe2c0bb9d4eca43ce2a323088f29254aef`,
+52 unique CRC-valid members, actual hook on base 6fcb3d3f and
+candidate 469d17d764ea017299c6241c679f1b56b12723f0. Tested tree
+`b5647ae560cb3ba6b1365bb2073792b71c731c04` exactly matches
+received main `82783853e2fa97c79efe06300aa17f5a523093ae`.
+34/34 full strict checks, 175 harness tests and 27/27 patch lines
+passed, both verified upstream archives installed and exact tool
+versions observed. Privacy/dependency, independent review and actual
+Codecov patch passed before merging; upload success alone was not
+treated as provider acceptance. All required gates retained.
+
+Observed provisioning log span 12.114 s (prior 229.748, 263.667
+and 340.989 s; 94.7–96.4% lower in these historical comparisons).
+Full strict command 240.806 s and total runner log span 286.280 s;
+previous full PR log spans 435.865 and 483.895 s. These are not
+controlled benchmarks and the full strict command was slower than
+the prior runs. Do not infer queue/billing duration or additional
+test-reduction benefit. #93 receiving-main strict run
+[47462734670](https://github.com/edithatogo/rare-venomics/actions/runs/47462734670)
+was still in progress when preparing this candidate; receive its
+actual receipt before archiving T00.11. No new test exclusions,
+security waiver or device acceptance.
+
+### 5 December — T00.11 receiving-main qualification
+
+[Receiving-main run 47462734670](https://github.com/edithatogo/rare-venomics/actions/runs/47462734670)
+at `82783853e2fa97c79efe06300aa17f5a523093ae` passed 34/34 strict
+checks, full scope, 175 harness tests and 27/27 changed executable
+lines with no dirty paths. Downloaded artifact 15908481705, 258094 bytes,
+SHA-256 `8a45be2e9f5155ff1abd5fb439a9e81264b54f26a455c2e4928194dcc08a9fe3`,
+50 unique CRC-valid members. Source-content hash
+`caa674066ebabae62273b497d20c858e306a9310523a7dc9899d4b454b12a9ed`
+matches the earlier actual #93 hook receipt. Full strict command
+273.058 s, privacy passed. T00.11 bounded hosted optimisation is
+received; default local compilation unchanged and official-device
+and scientific gates remain separate. No further test reduction or
+cache work justified without measured consumer need. Return to the
+research critical path.

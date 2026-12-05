@@ -1,0 +1,145 @@
+name: Historical platform reference qualification
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/historical-platform-reference.yml
+      - research/qualification/t01-hm450-epic-reference-preflight-2026-11-30.json
+      - scripts/qualify_preprocessing.py
+      # qualify_preprocessing imports checksum/validation helpers from qualify_limma.
+      - scripts/qualify_limma.py
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/historical-platform-reference.yml
+      - research/qualification/t01-hm450-epic-reference-preflight-2026-11-30.json
+      - scripts/qualify_preprocessing.py
+      # qualify_preprocessing imports checksum/validation helpers from qualify_limma.
+      - scripts/qualify_limma.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: platform-reference-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  reference-census:
+    if: github.repository == 'edithatogo/rare-venomics' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name != 'pull_request' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.12'
+          enable-cache: false
+      - name: Verify and compare the four historical reference tables only
+        env:
+          PYTHONPATH: scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/platform-reference
+          uv run --no-project --python 3.15.2 python - <<'PY'
+          import hashlib
+          import json
+          import os
+          import platform
+          import resource
+          import shutil
+          import sys
+          import tempfile
+          import time
+          import urllib.request
+          from pathlib import Path
+
+          from qualify_preprocessing import checked_file, cross_platform_reference
+
+          output = Path("artifacts/platform-reference/receipt.json")
+          contract_path = Path("research/qualification/t01-hm450-epic-reference-preflight-2026-11-30.json")
+          revision = "678acbeddfb746c1ddfa24c5c1ca9f5197a61ee2"
+          source = f"https://raw.githubusercontent.com/zhou-lab/InfiniumAnnotation/{revision}/"
+          started = time.monotonic()
+          receipt = {
+              "scope": "historical_reference_metadata_only",
+              "status": "failed",
+              "source_revision": os.environ["GITHUB_SHA"],
+              "github_run_id": os.environ["GITHUB_RUN_ID"],
+              "reference_revision": revision,
+              "platform": platform.platform(),
+              "python": sys.version,
+              "scientific_admitted": False,
+              "official_owner_device_accepted": False,
+              "masks_applied": False,
+              "files": [],
+          }
+          try:
+              contract_bytes = contract_path.read_bytes()
+              contract = json.loads(contract_bytes)
+              receipt["contract_sha256"] = hashlib.sha256(contract_bytes).hexdigest()
+              if contract["source"]["revision"] != revision or set(contract["platforms"]) != {"HM450", "EPIC"}:
+                  raise ValueError("unexpected reference contract identity")
+              receipt["disk_free_before_bytes"] = shutil.disk_usage(os.environ["RUNNER_TEMP"]).free
+              receipt["cpu_affinity_count"] = len(os.sched_getaffinity(0))
+              available = next(
+                  (line.split()[1] for line in Path("/proc/meminfo").read_text().splitlines()
+                   if line.startswith("MemAvailable:")),
+                  None,
+              )
+              receipt["mem_available_kib"] = int(available) if available is not None else None
+              with tempfile.TemporaryDirectory(dir=os.environ["RUNNER_TEMP"]) as directory:
+                  root = Path(directory)
+                  for name in ("HM450", "EPIC"):
+                      (root / name).mkdir()
+                      for key, suffix in (("ordering", "ordering.tsv.gz"), ("coordinates", "hg38.coord.tsv.gz")):
+                          pin = contract["platforms"][name][key]
+                          filename = f"{name}.{suffix}"
+                          url = f"{source}{name}/{filename}"
+                          size = pin["bytes"]
+                          if pin["url"] != url or type(size) is not int or not 0 < size <= 8_000_000:
+                              raise ValueError("unexpected reference URL or size pin")
+                          with urllib.request.urlopen(url, timeout=120) as response:
+                              if response.geturl() != url:
+                                  raise ValueError("unexpected reference redirect")
+                              payload = response.read(size + 1)
+                          if len(payload) != size:
+                              raise ValueError("reference byte count mismatch")
+                          path = root / name / filename
+                          path.write_bytes(payload)
+                          sha = checked_file(path, pin)
+                          receipt["files"].append({"path": f"{name}/{filename}", "bytes": size, "sha256": sha})
+                          del payload
+                  result = cross_platform_reference(root, contract["platforms"])
+                  if (result["common_cpg"] != sum(result["dispositions"].values())
+                          or result["HM450_cpg"] != result["HM450_only"] + result["common_cpg"]
+                          or result["EPIC_cpg"] != result["EPIC_only"] + result["common_cpg"]):
+                      raise ValueError("reference counts do not conserve the declared denominators")
+                  receipt["counts"] = result
+              receipt["status"] = "passed"
+          except Exception as error:
+              receipt["error_type"] = type(error).__name__
+              raise
+          finally:
+              receipt["elapsed_seconds"] = round(time.monotonic() - started, 3)
+              receipt["peak_rss_bytes"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024
+              output.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+          print(json.dumps(receipt, indent=2, sort_keys=True))
+          PY
+      - name: Preserve only aggregate reference evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: historical-platform-reference-${{ github.sha }}
+          path: artifacts/platform-reference/receipt.json
+          if-no-files-found: error
+          retention-days: 14
