@@ -92,3 +92,63 @@ The operative [NHMRC National Statement 2025](https://www.nhmrc.gov.au/research-
 **Safeguards proposed for institutional approval:** named authorized research personnel, access-controlled encrypted institutional storage and approved processing environment, no attempt to identify individuals, no human cohort arrays on cloud runners, no raw individual-level data or pseudonym crosswalks in public Git, no additional raw-data mirror or Hugging Face upload by this packet. Keep analytic tables restricted; release only disclosure-reviewed aggregate findings and permitted code/metadata. Document secure backup/retention/destruction using approved institutional policy; no invented storage approval or retention period. Incident handling through responsible institution. Study-level provenance and validation on unrelated technical/synthetic data may continue without accessing cohort outcomes.
 
 **Request:** written classification of whether the precise protocol qualifies for exemption or requires low-risk/full HREC review and, where applicable, consent waiver; determine relevant child-data access requirements, any HHS governance or site authorization, permissible computing/storage and dissemination conditions. Attach the source rights ledger, [source/overlap receipt](qualification/t01-identity-covariates-2026-11-23.md), and unfrozen [N1 draft](../conductor/tracks/t07-backend-qualification/n1.md). Record the actual decision, scope, date, reference, conditions and responsible authority before disease inference. If exemption is not appropriate, follow the authorized review route. No application lodged, no exemption, governance, consent waiver, hosting or device approval claimed.
+
+### 5 December — current written determination routing (still draft)
+
+The operative [NHMRC National Statement 2025](https://www.nhmrc.gov.au/about-us/publications/national-statement-ethical-conduct-human-research-2025)
+has applied since 23 June 2026. Read the official PDF pages 8, 37,
+104–105 including page images: published/consented public data and
+aggregate-only research can fall outside human research; secondary
+use still needs consideration of consent, risk and use scope
+(3.1.50–51). The institution determines the route. Lower-risk,
+pre-receipt identifier removal and explicit non-reidentification/
+safeguard commitments can support 5.1.17(a); 5.1.16 excludes
+exemption where personal information is used without consent and
+requires a consent waiver. No assumption that generic GEO deposit
+satisfies 5.1.17(d). Retain the actual institutional decision record.
+The [current Flinders application page](https://staff.flinders.edu.au/research/integrity/human-ethics/apply)
+lists ResearchNow Ethics & Biosafety HREC Exempt Form for a
+determination, HREC Application Form for lower/higher risk, and
+cross-institutional application for existing approved projects.
+This is a candidate route if Flinders is the responsible institution;
+no appointment, governance or form access inferred. If another
+institution is responsible, use its actual process.
+
+**Ready-to-review request text (not submitted):**
+
+Request a written classification for P1, a retrospective secondary
+analysis of previously deposited blood DNA methylation research in
+molecularly defined KMT2D-associated Kabuki syndrome. The intended
+first comparison uses a source-defined GSE97362 discovery subset
+and conditional GSE116300 same-platform replication; GSE218186 is
+a separately conditional EPIC arm. No new participant recruitment,
+biospecimen collection, clinical record access, identification,
+treatment, genetic reclassification or individual return of results.
+Use only the minimum source data and covariates needed for the
+approved contrast; retain original reported molecular decisions.
+Confirm whether the stated public source/consent scope and
+proposed safeguards permit this study, or whether a lower-risk or
+HREC review and consent waiver is required. Confirm the permitted
+secure environment, authorised personnel, storage/retention,
+approved outputs and whether any other site/governance authorisation
+is needed. Rare-disease and paediatric molecular information can
+remain identifiable; no attempt to reidentify, no unapproved
+cross-source linkage, no individual files/rows or unreviewed small
+strata in public repositories, no restricted cohort files in public
+GitHub jobs, and only disclosure-reviewed aggregate outputs.
+The investigator will verify source/consent conditions, complete
+actual applicable review and record all conditions before governed
+cohort QC or disease inference. Existing public technical and
+invented-data verification does not use a clinical cohort and
+does not imply project approval.
+
+**Attach:** [source rights register](dataset-rights.md),
+[existing source/admission decisions](qualification/t02-qc-admission-handoff-2026-12-05.md),
+[unfrozen N1](../conductor/tracks/t07-backend-qualification/n1.md).
+**Investigator/institution to complete:** responsible institution
+and investigator; permitted datasets/use and consent/waiver disposition;
+actual processing/storage/access, retention and release policy;
+classification, authority, reference/date and conditions; other
+site obligations. These are deliberately not pre-attested. The
+draft does not request automatic exemption or automatic public
+data release. No application, email or third-party contact made.

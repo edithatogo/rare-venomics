@@ -42,3 +42,20 @@ The [dated route decision](../../../research/qualification/t02-replication-route
 ### 5 December — full-sized exchange and pre-N1 handoff
 
 The [native scale candidate](../../../research/qualification/t07-native-named-scale-2026-12-05.md) qualifies existing file and whole-family operations using invented 22/36-sample data only, pending actual hosted results. The [QC/admission handoff](../../../research/qualification/t02-qc-admission-handoff-2026-12-05.md) retains the original sample criterion, source, independence, approved environment, institutional and N1 gates. No E2/E3, new model, clinical transfer, frozen protocol or optional EPIC blocker.
+
+### 5 December — actual technical readiness, remaining admission
+
+[#102 and #104 bounded technical reception](../../archive/t07_qc_named_scale_20261205/index.md)
+passed exact-tree and receiving-main verification, including full
+408966-feature invented 22/36-sample matrices and both complete
+statistical families. This removes the named exchange/scale
+uncertainty for the tested scope; it does not admit any subjects.
+The [updated handoff](../../../research/qualification/t02-qc-admission-handoff-2026-12-05.md)
+records actual QC failure decomposition, the required source and
+policy decisions, current prior art and the existing revised
+[determination packet](../../../research/source-access-ethics.md#5-december--current-written-determination-routing-still-draft).
+Proceed only after source/independence, appropriate approved
+environment and institutional, sample/QC and post-QC design
+receipts, then N1. No outcome-derived cohort or covariate selection;
+hold E3 if distinct participants/native controls cannot be supported.
+No actual disease analysis or new external contact.

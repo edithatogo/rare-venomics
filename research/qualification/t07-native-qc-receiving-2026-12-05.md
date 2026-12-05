@@ -121,3 +121,24 @@ or N1. Next reuse the native method and the existing named consumer
 only for a concrete justified technical input/output contract, with
 approved inputs and independent evidence. No clinical source admission
 and no scientific status change. T06 remains deferred.
+
+## 5 December — bounded receiving completed
+
+[PR #102](https://github.com/edithatogo/rare-venomics/pull/102) merged at
+`f275332226d85166a696ba4b3316353183d5f45a`, exact tree
+`5f96ecb0a77b6a92ee9156611fb775ae8332ceac`. The actual
+[main strict run 47503269695](https://github.com/edithatogo/rare-venomics/actions/runs/47503269695)
+artifact 15925742879 (258516 bytes, SHA-256
+`bd5a6a34368ce99954fed1691d77a8cfed2698f395f022a39a8e4509162250b8`)
+was downloaded and independently verified: 50 unique CRC-valid members,
+34/34 full strict checks, 186 harness tests, 44/44 changed executable
+lines and clean main. The [receiving workload run 47503269685](https://github.com/edithatogo/rare-venomics/actions/runs/47503269685)
+artifact 15925591475 (704 bytes, SHA-256
+`7fbd6c26f03e5bf833b094bf4d374892f15c75a83b30869c5b7fc0a8c64bd8d1`)
+has one CRC-valid JSON member at the exact receiving revision;
+all six counts and original archive/member hashes reproduced,
+1.921 s, 149626880-byte peak process RSS, Python 3.15.2.
+Close the bounded independent technical QC file-receiving increment,
+not raw-cohort preprocessing or the sample policy. The original
+95% candidate remains unmet. The finite-life archive replay is not
+an evergreen CI prerequisite. See the [accepted combined archive](../../conductor/archive/t07_qc_named_scale_20261205/index.md).

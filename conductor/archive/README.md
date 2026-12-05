@@ -33,3 +33,5 @@
 - [T06 — N1 preparation and synthetic qualification](t06_n1_preparation_20261202/index.md): PR #81 accepted on the exact tested tree; preparation only. Run-specific N1, institutional and owner-device gates remain open.
 
 - [V01 — Published utilisation, costing and statewide funding feasibility](v01_utilisation_20261205/index.md): PR #94 received with exact-tree native-hook and full receiving-main evidence; report-level preparation only, actual data and scientific gates remain open.
+
+- [T07 — Full-sized independent native QC and invented M/design exchange](t07_qc_named_scale_20261205/index.md): #102 and #104 accepted on exact receiving main, including 486427-row technical QC receipt and 408966-feature 22/36-sample synthetic native fits. Scientific QC policy, production cohort input, source independence, institution, N1 and E2/E3 remain open.

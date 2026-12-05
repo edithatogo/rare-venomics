@@ -189,3 +189,20 @@ admission, N1 or E2/E3. Continue those named gates before inference.
 ### 5 December — full-size named scale qualification candidate
 
 [#102](https://github.com/edithatogo/rare-venomics/pull/102) merged with exact current-base hook, 34 strict checks, 186 harness tests and 44/44 patch lines; independent native QC replay reproduced all six counts. Receiving-main remains required. The [new full-size synthetic exchange](../../../research/qualification/t07-native-named-scale-2026-12-05.md) reuses the unchanged native consumer, 408966 invented rows and 22/36 samples, separate complete/sensitivity whole-family fits and independent OLS/uncertainty checks. Actual free hosted execution and receiving evidence pending; no local R available. Preserve all source, scientific QC and N1 holds; no new engine or raw-cohort qualification.
+
+### 5 December — independent QC and full-size named scale received
+
+The [bounded archive](../../archive/t07_qc_named_scale_20261205/index.md)
+records actual #102 and #104 exact-tree PR and receiving-main
+evidence. Independent QC receiving and the full-sized invented
+408966-row, 22/36-sample M/design and whole-family native fit
+qualifications are complete at that scope. Do not repeat those
+unchanged workloads or treat them as production cohort ingestion.
+The [QC/admission handoff](../../../research/qualification/t02-qc-admission-handoff-2026-12-05.md)
+now distinguishes the actual 89.6517% detection-only and 89.5911%
+combined valid rates. The sample-policy hold cannot be resolved
+by relabelling the denominator or lowering the threshold to pass
+one fixture. Independent assay-specific justification, actual
+approved cohort ingestion/QC, source independence, institutional
+decision, N1 and E2/E3 remain required. No new backend or scientific
+status change.
