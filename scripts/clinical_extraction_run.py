@@ -5,10 +5,13 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections.abc import Iterator
 from dataclasses import asdict, dataclass
+from pathlib import Path
 from typing import TypedDict, cast
 
 from clinical_extraction_eval import Document, Evidence, Facts, Metrics, score
+from model_eval import verify_artifact
 
 
 @dataclass(frozen=True)
@@ -55,6 +58,70 @@ def spec_digest(spec: RunSpec) -> str:
     if not spec.device.strip() or not spec.precision.strip():
         raise ValueError("device and precision required")
     return _digest({"schema": "clinical-extraction-run-v1", "spec": asdict(spec)})
+
+
+# Each materialized checkpoint asset has a relative POSIX path, positive size and digest.
+AssetPins = dict[str, tuple[int, str]]
+
+
+def asset_manifest_digest(pins: AssetPins) -> str:
+    """Bind an exact, order-independent local file inventory to RunSpec.assets_sha256."""
+    if not pins:
+        raise ValueError("empty asset manifest")
+    for name, (size, digest) in pins.items():
+        if any(part in {"", ".", ".."} for part in name.split("/")) or re.search(
+            r"[\\:\x00-\x1f\x7f]", name
+        ):
+            raise ValueError("invalid asset path")
+        if type(size) is not int or size <= 0 or re.fullmatch(r"[0-9a-f]{64}", digest) is None:
+            raise ValueError("invalid asset pin")
+    return _digest({"schema": "clinical-extraction-assets-v1", "files": pins})
+
+
+def verify_run_inputs(
+    spec: RunSpec,
+    root: Path,
+    pins: AssetPins,
+    *,
+    prompt: Path,
+    runtime: Path,
+    generation: Path,
+) -> str:
+    """Check local bytes before loading; no admission, authenticity or runtime claim.
+
+    The operator must supply a stable, dedicated materialized snapshot, not a shared
+    cache or a directory with concurrent writers. No file is loaded as code or weights.
+    """
+    run_id = spec_digest(spec)
+    if asset_manifest_digest(pins) != spec.assets_sha256:
+        raise ValueError("asset manifest digest mismatch")
+    if root.is_symlink() or not root.is_dir():
+        raise ValueError("expected materialized snapshot directory")
+    root = root.resolve(strict=True)
+
+    def files(directory: Path) -> Iterator[Path]:
+        for entry in directory.iterdir():
+            if entry.resolve(strict=True) != entry:
+                raise ValueError("linked snapshot entry")
+            if entry.is_dir():
+                yield from files(entry)
+            else:
+                yield entry
+
+    observed = {path.relative_to(root).as_posix(): path for path in files(root)}
+    if observed.keys() != pins.keys():
+        raise ValueError("snapshot inventory mismatch")
+    for name, (size, digest) in pins.items():
+        verify_artifact(observed[name], size, digest)
+    for path, digest in (
+        (prompt, spec.prompt_sha256),
+        (runtime, spec.runtime_sha256),
+        (generation, spec.generation_sha256),
+    ):
+        if path.is_symlink() or not path.is_file():
+            raise ValueError("expected regular run input")
+        verify_artifact(path, path.stat().st_size, digest)
+    return run_id
 
 
 def _unique_pairs(pairs: list[tuple[str, object]]) -> dict[str, object]:
