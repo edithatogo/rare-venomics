@@ -5,8 +5,10 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import lysosomal_workbook_design as design
 from lysosomal_workbook_design import audit_design, compare_workbooks
 from test_lysosomal_workbook_structure import REL, relationships, rewrite_members, workbook, worksheet
 
@@ -164,6 +166,58 @@ class WorkbookDesign(unittest.TestCase):
                 ),
             })
             self.assertTrue(compare_workbooks(a, b)["same_logical_cells"])
+
+
+    def test_duplicate_zip_sheet_names_and_cell_limits(self):
+        with tempfile.TemporaryDirectory() as directory:
+            a, b = Path(directory) / "a.xlsx", Path(directory) / "b.xlsx"
+            model_workbook(a)
+            model_workbook(b)
+            with patch.object(design, "MAX_EXPANDED", 1):
+                with self.assertRaisesRegex(ValueError, "expanded-size budget"):
+                    compare_workbooks(a, b)
+            with patch.object(design, "MAX_CELLS", 1):
+                with self.assertRaisesRegex(ValueError, "populated-cell budget"):
+                    compare_workbooks(a, b)
+            rewrite_members(b, {"xl/workbook.xml": workbook(
+                '<sheet name="PhenoData" sheetId="1" r:id="rId1"/>'
+                '<sheet name="PhenoData" sheetId="2" r:id="rId2"/>'
+            )})
+            with self.assertRaisesRegex(ValueError, "duplicate worksheet name"):
+                compare_workbooks(a, b)
+            model_workbook(b)
+            with self.assertWarns(UserWarning), zipfile.ZipFile(b, "a") as book:
+                book.writestr("xl/workbook.xml", "<invalid/>")
+            with self.assertRaisesRegex(ValueError, "duplicate ZIP"):
+                compare_workbooks(a, b)
+
+    def test_blank_cells_and_header_row_boundary(self):
+        with tempfile.TemporaryDirectory() as directory:
+            a, b = Path(directory) / "a.xlsx", Path(directory) / "b.xlsx"
+            model_workbook(a)
+            model_workbook(b)
+            rewrite_members(b, {"xl/worksheets/sheet2.xml": worksheet(
+                row(1, cell("A1", "protein"), cell("B1", "synthetic-A"), cell("C1", "synthetic-B"))
+                + row(2, cell("A2", "protein-1"), '<c r="B2"><v>1.0</v></c>', '<c r="C2"><v>2</v></c>')
+                + row(3, '<c r="B3" t="e"><v>#N/A</v></c>')
+                + row(4, '<c r="A4"/>')
+                + row(9, cell("A9", "synthetic-A"))
+            )})
+            result = compare_workbooks(a, b)
+            proteome = next(s for s in result["sheets"] if s["sheet"] == "LSD Proteome")
+            self.assertEqual(proteome["right_only_cells"], 1)
+            self.assertEqual(proteome["different_cells"], 0)
+            self.assertEqual(audit_design(b)["axes"]["LSD Proteome"]["header_row"], 1)
+
+    def test_phenotype_row_budget_is_enforced(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "fixture.xlsx"
+            model_workbook(path)
+            rows = row(1, cell("A1", "sample"), cell("C1", "genotype"))
+            rows += "".join(row(i, cell(f"A{i}", f"synthetic-{i}")) for i in range(2, 10_002))
+            rewrite_members(path, {"xl/worksheets/sheet1.xml": worksheet(rows)})
+            with self.assertRaisesRegex(ValueError, "phenotype row budget"):
+                audit_design(path)
 
 
 if __name__ == "__main__":
