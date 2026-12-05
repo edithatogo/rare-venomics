@@ -121,3 +121,25 @@ strict/native-hook/provider checks, review, receiving main and
 comparative timings are the exit criteria. No unverified executable
 cache or new scientific/owner-device acceptance. Next V01.03c runtime
 remains gated on actual approved device and model access.
+
+### 5 December — T00.10 received; T00.11 implementation merged
+
+The [observed bootstrap qualification](../../../research/ci-plan.md#5-december--observed-bootstrap-qualification)
+records #92 receiving-main full verification and #93's actual
+native-hook, exact-tree, review and provider acceptance. T00.10
+bounded scope canary and receiving are complete. #93 is merged
+with its verified release-binary provisioning: 12.114 s versus
+229.748–340.989 s historical bootstrap durations. Receiving-main
+strict run 47462734670 is pending at preparation; do not close
+T00.11 until actual receiving verification. No additional test
+omissions or executable-cache service. Keep T00 parent and
+official-device/scientific gates open.
+
+### 5 December — T00.11 receiving complete
+
+The [receiving-main qualification](../../../research/ci-plan.md#5-december--t0011-receiving-main-qualification)
+records actual 34/34 strict checks, 175 harness tests, full patch
+coverage, matching source-content hash and clean main after #93.
+T00.10 and T00.11 bounded engineering increments are accepted;
+do not close the parent T00 or official-device gate. Further CI
+optimisation is deferred in favour of the actual research consumers.
