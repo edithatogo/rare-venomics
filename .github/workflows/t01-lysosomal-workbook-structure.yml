@@ -1,0 +1,147 @@
+name: T01 engineered workbook structural qualification
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/t01-lysosomal-workbook-structure.yml
+      - research/registries/lysosomal-additional-workbook-allowlist-2026-12-05.json
+      - scripts/lysosomal_workbook_structure.py
+      - scripts/tests/test_lysosomal_workbook_structure.py
+      - research/qualification/lysosomal-engineered-workbook-byte-receipt-2026-12-05.json
+
+permissions:
+  contents: read
+
+jobs:
+  structural-qualification:
+    if: github.repository == 'edithatogo/rare-venomics' && github.event.pull_request.head.repo.id == 1467227964
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Restrict source egress
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c
+        with:
+          egress-policy: block
+          allowed-endpoints: >
+            zenodo.org:443
+            github.com:443
+            api.github.com:443
+            results-receiver.actions.githubusercontent.com:443
+            prod.app-api.stepsecurity.io:443
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Network-free structural regression
+        run: python3 -m unittest discover -s scripts/tests -p test_lysosomal_workbook_structure.py -v
+      - name: Compare version declarations and inspect exact licensed model workbooks
+        run: |
+          set -euo pipefail
+          umask 077
+          PYTHONPATH=scripts python3 - "$RUNNER_TEMP/lysosomal-workbook-structure.json" <<'PY'
+          import hashlib
+          import json
+          import subprocess
+          import sys
+          import tempfile
+          import zipfile
+          from pathlib import Path
+          from urllib.parse import quote
+          from lysosomal_workbook_structure import inspect_workbook
+
+          receipt_path = Path("research/qualification/lysosomal-engineered-workbook-byte-receipt-2026-12-05.json")
+          raw = receipt_path.read_bytes()
+          receipt = json.loads(raw)
+          files = receipt["files"]
+          if len(files) != 13 or receipt["scientific_admission"] is not False:
+              raise SystemExit("unexpected prior verified input")
+          extra_path = Path("research/registries/lysosomal-additional-workbook-allowlist-2026-12-05.json")
+          extra_raw = extra_path.read_bytes()
+          extra = json.loads(extra_raw)
+          if extra["scientific_admission"] is not False or len(extra["files"]) != 5:
+              raise ValueError("unexpected additional-file authority")
+          files = files + extra["files"]
+          if len({(row["record"], row["name"]) for row in files}) != 18:
+              raise SystemExit("duplicate workbook selection")
+          report = {
+              "source_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+              "prior_receipt_sha256": hashlib.sha256(raw).hexdigest(),
+              "additional_allowlist_sha256": hashlib.sha256(extra_raw).hexdigest(),
+              "scope": "licensed engineered model workbook structure; no raw cells, formula execution, clinical donor data, or analytical admission",
+              "scientific_admission": False, "redistributed": False,
+              "records": [], "files": [], "version_comparison": [],
+          }
+          out = Path(sys.argv[1])
+          def save():
+              out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+          def get(url, path, maximum):
+              result = subprocess.run(["curl", "--silent", "--fail", "--noproxy", "*", "--proto", "=https", "--connect-timeout", "12", "--max-time", "120", "--max-filesize", str(maximum), "--output", str(path), "--write-out", "%{http_code}", url], capture_output=True, text=True, check=False)
+              if result.returncode or result.stdout.strip() != "200" or not 0 < path.stat().st_size <= maximum:
+                  raise ValueError("source unavailable or byte budget exceeded")
+          save()
+          with tempfile.TemporaryDirectory() as directory:
+              root = Path(directory)
+              declarations = {}
+              for rid in ("13905094", "17296003", "19193703"):
+                  path = root / ("metadata-" + rid + ".json")
+                  get("https://zenodo.org/api/records/" + rid, path, 4 * 1024 * 1024)
+                  data = path.read_bytes()
+                  obj = json.loads(data)
+                  if str(obj["id"]) != rid or obj["metadata"]["license"]["id"].lower() != "cc-by-4.0":
+                      raise ValueError("source identity or licence mismatch")
+                  declarations[rid] = {entry["key"]: entry for entry in obj["files"]}
+                  if len(declarations[rid]) != len(obj["files"]):
+                      raise ValueError("duplicate source declarations")
+                  report["records"].append({"record": rid, "version": obj["metadata"].get("version"), "licence": "CC-BY-4.0",
+                      "source_declared_files": len(obj["files"]), "metadata_sha256": hashlib.sha256(data).hexdigest()})
+              for name in sorted(declarations["17296003"].keys() | declarations["19193703"].keys()):
+                  old = declarations["17296003"].get(name)
+                  new = declarations["19193703"].get(name)
+                  status = ("added" if old is None else "removed" if new is None else
+                      "same_declared_bytes" if (old["size"], old["checksum"]) == (new["size"], new["checksum"]) else "changed")
+                  report["version_comparison"].append({"name": name, "status": status})
+              save()
+              total = 0
+              for item in files:
+                  rid, name = item["record"], item["name"]
+                  row = {"record": rid, "name": name, "status": "held", "file_bytes_verified": False}
+                  report["files"].append(row)
+                  path = root / "workbook.xlsx"
+                  try:
+                      entry = declarations[rid][name]
+                      size = entry["size"]
+                      if entry["checksum"] != "md5:" + item["source_md5"] or type(size) is not int or not 0 < size <= 32 * 1024 * 1024 or total + size > 160 * 1024 * 1024:
+                          raise ValueError("declaration or acquisition budget mismatch")
+                      if "expected_bytes" in item and size != item["expected_bytes"]:
+                          raise ValueError("prior byte declaration changed")
+                      get("https://zenodo.org/records/" + rid + "/files/" + quote(name, safe="") + "?download=1", path, size)
+                      data = path.read_bytes()
+                      total += len(data)
+                      actual = hashlib.sha256(data).hexdigest()
+                      if len(data) != size or hashlib.md5(data, usedforsecurity=False).hexdigest() != item["source_md5"] or ("observed_sha256" in item and actual != item["observed_sha256"]):
+                          raise ValueError("source byte identity mismatch")
+                      row.update(file_bytes_verified=True, observed_bytes=size, observed_sha256=actual, source_md5=item["source_md5"])
+                      del data
+                      row["structure"] = inspect_workbook(path, model_identity_scan=("Key Resource Table" in name or "KO_MiSeq" in name))
+                      row["status"] = "structure_verified"
+                  except (ValueError, KeyError, TypeError, OSError, zipfile.BadZipFile, SyntaxError) as exc:
+                      row["hold_reason"] = type(exc).__name__
+                  finally:
+                      path.unlink(missing_ok=True)
+                  save()
+          report["files_byte_verified"] = sum(row["file_bytes_verified"] for row in report["files"])
+          report["files_structure_verified"] = sum(row["status"] == "structure_verified" for row in report["files"])
+          report["observed_bytes"] = total
+          save()
+          print(json.dumps({key: report[key] for key in ("files_byte_verified", "files_structure_verified", "observed_bytes", "scientific_admission")}))
+          if report["files_structure_verified"] != len(files):
+              raise SystemExit(2)
+          PY
+      - name: Preserve only structural receipt
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: lysosomal-workbook-structure-${{ github.sha }}
+          path: ${{ runner.temp }}/lysosomal-workbook-structure.json
+          if-no-files-found: error
+          retention-days: 14
