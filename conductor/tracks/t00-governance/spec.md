@@ -15,7 +15,7 @@ Complete repository inspection, pinned Conductor source installation, context, a
 - Source licence, dataset rights and institutional determination route recorded without asserting an institution's decision.
 - Dependency ordering names each prerequisite and viable qualified fallback.
 - If a host application's automatic plugin activation is used, observe it; source installation and successful setup-helper checks alone do not prove that integration.
-- Before local development acceptance, register the official GitHub Actions runner on the actual selected device and record a trusted run. This remains an explicit external milestone, not erased to close the setup track.
+- Use free standard public GitHub-hosted runners for eligible workloads and record actual workload-specific execution evidence. Where the selected work genuinely requires an owner device or another approved non-hosted environment, retain the explicit conditional fallback milestone: register the official runner and observe a trusted run. No hosted receipt substitutes for a required actual-device, source-rights, institutional or scientific determination.
 
 The Conductor pin currently supplies an agent plugin and skills; no compatible Gemini CLI extension manifest was found at that revision. Do not claim a Gemini CLI extension was activated. The owner requested pinned source plus project context, which can be completed independently of a specific host UI.
 

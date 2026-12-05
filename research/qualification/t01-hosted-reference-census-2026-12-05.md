@@ -83,3 +83,67 @@ freeze or human-data analysis. After receiving the actual census,
 compare with the qualified native HM450 reference and separately
 qualify the necessary native EPIC annotation/masks before any
 common-feature family is admitted. No new statistical or model runtime.
+
+## 5 December — actual first free-hosted reference census
+
+[Run 47468162200](https://github.com/edithatogo/rare-venomics/actions/runs/47468162200)
+passed on PR candidate `b3b29623f7cb3ff0be48f634531e2262af175ba9`,
+tree `0d95f63b3ad9df4a2e370d9ff98d7af413212ad7`, base
+`05d0c58c8ebabe56051e5ede3cef690876df7d02`.
+Independently downloaded artifact 15910890129, 1023 bytes,
+SHA-256 `5ca9a13e3b915cece614201666e3ad17ff9efc590e18d30c36d89310935b20a3`;
+one receipt.json member, ZIP CRC passed. Source contract SHA-256
+`3d1ae6d93e089afa8aebb336c9d59c1349df08352547980e752620b381731277`.
+All four actual input sizes and SHA-256 values equal the existing pinned
+contract (20,909,345 total compressed bytes). No input bytes uploaded.
+
+| Canonical CpG identifier inventory | Count |
+|---|---:|
+| HM450 | 482421 |
+| EPIC v1 | 862927 |
+| Shared | 449521 |
+| HM450 only | 32900 |
+| EPIC only | 413406 |
+
+| Shared-probe disposition | Count |
+|---|---:|
+| Same unique historical autosomal coordinate and strand | 438061 |
+| Coordinate conflict | 742 |
+| Strand conflict | 0 (absent from nonzero receipt counts) |
+| Duplicate anchor | 56 |
+| Coordinate unavailable or outside selected autosomal universe | 10662 |
+
+All denominators conserve; 438061/449521 (97.45%) share a unique
+historical anchor. This is not proof of identical measurement
+properties, mask eligibility, biological comparability, clinical QC,
+or an admitted common feature family. Preserve all dispositions.
+Compare with the independently accepted 408966-coordinate native
+HM450 denominator and qualify EPIC's native reference/masks next;
+do not replace the smaller native denominator with these historical
+counts.
+
+The actual reference command (including source transfer and parsing)
+took 7.179 s, four CPU affinities, peak process RSS 567898112 bytes,
+MemAvailable 14980308 KiB, available temporary disk 94121189376 bytes.
+This is workload-specific technical execution on the standard free
+Ubuntu runner. The observed free disk (~94.1 GB) is much higher than
+the published generic 14 GB SSD specification previously used for
+planning; do not treat this one observation as a guaranteed capacity
+or proof of full-size model/runtime fit. Memory and disk must be
+measured at execution. No weights, no human data, no paid runner.
+
+The successor reconciles #96's accepted policy on main and responds
+to independent review. Keep qualify_limma.py in the path filter:
+qualify_preprocessing.py imports its digest, require and other
+helpers directly; changing these can alter validation in the
+reference job. Missing MemAvailable is now reported as null, not
+zero and not a reason to fail an otherwise valid reference census.
+The actual original run had a valid measurement. Local YAML and
+inline Python compilation plus eight synthetic orchestration
+scenarios (including unavailable memory telemetry, one ordinary
+success and six rejection cases) passed using mocked network and
+comparator, exact successor workflow Git blob
+`e11240bf933ac3041c377298bc7b9bfd2ba87a0a`.
+Actual refreshed reference/strict/native-hook/provider/review and
+receiving-main acceptance remain pending. Original technical result
+retained; no scientific status or N1 change.

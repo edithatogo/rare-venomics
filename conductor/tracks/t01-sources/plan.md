@@ -129,3 +129,11 @@ leave the temporary workspace; no raw reference redistribution,
 cohort input, scientific admission or N1 freeze. Actual hosted result,
 review and receiving checks remain required. The native EPIC comparison
 and masks/transcript mapping remain separate open T01.09b work.
+
+The actual first hosted job passed on the previous base: 449521 shared
+canonical CpGs, 438061 same unique historical autosomal anchors,
+742 coordinate conflicts, 56 duplicate anchors, 10662 unavailable
+anchors; all four source hashes matched. Observed 7.179 s and
+567898112-byte process peak RSS. See the dated receipt above.
+Current-base reception, native EPIC and mask/transcript qualification
+remain open; this is not selection of a scientific probe set.

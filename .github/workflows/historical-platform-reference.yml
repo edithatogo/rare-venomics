@@ -6,6 +6,7 @@ on:
       - .github/workflows/historical-platform-reference.yml
       - research/qualification/t01-hm450-epic-reference-preflight-2026-11-30.json
       - scripts/qualify_preprocessing.py
+      # qualify_preprocessing imports checksum/validation helpers from qualify_limma.
       - scripts/qualify_limma.py
   push:
     branches: [main]
@@ -13,6 +14,7 @@ on:
       - .github/workflows/historical-platform-reference.yml
       - research/qualification/t01-hm450-epic-reference-preflight-2026-11-30.json
       - scripts/qualify_preprocessing.py
+      # qualify_preprocessing imports checksum/validation helpers from qualify_limma.
       - scripts/qualify_limma.py
   workflow_dispatch:
 
@@ -89,10 +91,12 @@ jobs:
                   raise ValueError("unexpected reference contract identity")
               receipt["disk_free_before_bytes"] = shutil.disk_usage(os.environ["RUNNER_TEMP"]).free
               receipt["cpu_affinity_count"] = len(os.sched_getaffinity(0))
-              receipt["mem_available_kib"] = int(next(
-                  line.split()[1] for line in Path("/proc/meminfo").read_text().splitlines()
-                  if line.startswith("MemAvailable:")
-              ))
+              available = next(
+                  (line.split()[1] for line in Path("/proc/meminfo").read_text().splitlines()
+                   if line.startswith("MemAvailable:")),
+                  None,
+              )
+              receipt["mem_available_kib"] = int(available) if available is not None else None
               with tempfile.TemporaryDirectory(dir=os.environ["RUNNER_TEMP"]) as directory:
                   root = Path(directory)
                   for name in ("HM450", "EPIC"):
