@@ -230,7 +230,9 @@ def inspect_workbook(path: Path, *, model_identity_scan: bool = False) -> Record
             else []
         )
         sheets = [
-            inspect_sheet(book, name, state, target, strings, model_identity_scan=model_identity_scan)
+            inspect_sheet(
+                book, name, state, target, strings, model_identity_scan=model_identity_scan
+            )
             for name, state, target in targets
         ]
     return {"sheet_count": len(sheets), "expanded_bytes": expanded, "sheets": sheets}

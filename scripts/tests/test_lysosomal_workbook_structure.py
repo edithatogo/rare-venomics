@@ -34,7 +34,7 @@ def fixture(path, *, target="worksheets/sheet1.xml", mode="", strings=True, dupl
             book.writestr(
                 "xl/sharedStrings.xml",
                 f'<sst xmlns="{NS}"><si><t>Gene symbol</t></si><si><t>ASAH1</t></si>'
-                '<si><t>CVCL_AAAA</t></si><si><t>unexported shaped text</t></si></sst>',
+                "<si><t>CVCL_AAAA</t></si><si><t>unexported shaped text</t></si></sst>",
             )
         book.writestr(
             "xl/worksheets/sheet1.xml",
@@ -135,13 +135,12 @@ class WorkbookStructure(unittest.TestCase):
             with self.assertRaises(ValueError):
                 inspect_workbook(path)
 
-
     def test_missing_xml_and_unsupported_declarations(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "fixture.xlsx"
             for replacement, message in (
                 (None, "missing workbook XML member"),
-                ('<!DOCTYPE workbook []><workbook/>', "unsupported XML document"),
+                ("<!DOCTYPE workbook []><workbook/>", "unsupported XML document"),
                 ('<!ENTITY x "synthetic"><workbook/>', "unsupported XML document"),
             ):
                 with self.subTest(message=message):
@@ -247,8 +246,7 @@ class WorkbookStructure(unittest.TestCase):
             ):
                 inspect_workbook(path)
             rows = "".join(
-                f'<row r="{i}"><c r="A{i}" t="str"><v>ASAH1</v></c></row>'
-                for i in range(1, 10_002)
+                f'<row r="{i}"><c r="A{i}" t="str"><v>ASAH1</v></c></row>' for i in range(1, 10_002)
             )
             rewrite_members(path, {"xl/worksheets/sheet1.xml": worksheet(rows)})
             with self.assertRaisesRegex(ValueError, "model-reference row budget"):
