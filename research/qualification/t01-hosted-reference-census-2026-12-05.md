@@ -147,3 +147,9 @@ comparator, exact successor workflow Git blob
 Actual refreshed reference/strict/native-hook/provider/review and
 receiving-main acceptance remain pending. Original technical result
 retained; no scientific status or N1 change.
+
+## 5 December — exact-tree receipt and bounded stopping decision
+
+#98 merged into main `0e68d158af1f8fc424fb774d7990ac2cbbdedeea`, exact tree
+`e917c676ad76563e9c460c9417f9e39efe994e1a` after actual native-hook
+artifact 15910851354 (SHA-256 `2c6e4d70285fc438c16601e2793fe4288b971147bd07d23aad79c3b450c5a755`, 52 unique CRC-valid entries, 34/34 strict checks), reference artifact 15910407624 (SHA-256 `68f41bb141c31e2c2f890453d4287dd48cb2d4a56615461d53160c1112b799ff`), all required statuses and exact-head review. Independently downloaded receiving-main [reference run 47470359473](https://github.com/edithatogo/rare-venomics/actions/runs/47470359473), artifact 15911641564, 1022 bytes, SHA-256 `8f4c5f11870ed91ed9b4086a1cd18cf132620748e89458e4b28e021e1b2c3d36`, one CRC-valid JSON receipt. The source revision, reference revision, contract hash, four input byte lengths/hashes and every aggregate count match the intended receiving evidence (source revision is the actual receiving-main commit rather than PR merge candidate). 6.349 s, peak RSS 564572160 bytes, four CPUs, available memory 14912328 KiB and free temporary disk 94121308160 bytes. Main full strict run [47470359494](https://github.com/edithatogo/rare-venomics/actions/runs/47470359494) was still in progress at receipt inspection. Do not claim complete receiving qualification until that result is observed. See the [selected-consumer decision](t02-replication-route-2026-12-05.md) for the B2/B5 discrepancy arithmetic and the owner's direction to stop further generic harmonisation development. No probe equivalence, masks, cohort admission or model/clinical execution.

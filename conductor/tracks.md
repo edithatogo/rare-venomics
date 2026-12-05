@@ -1,6 +1,6 @@
 # Dependency-ordered tracks
 
-Updated 4 December 2026. **Bounded executable work is recorded; complete scientific tracks are not claimed.** Stable track IDs are retained, but T07 selection/qualification moves ahead of every consuming analysis.
+Updated 5 December 2026. **Bounded executable work is recorded; complete scientific tracks are not claimed.** Stable track IDs are retained, but T07 selection/qualification moves ahead of every consuming analysis.
 
 | Execution stage | Track / milestone | Requires | Current state |
 |---|---|---|---|
@@ -12,7 +12,7 @@ Updated 4 December 2026. **Bounded executable work is recorded; complete scienti
 | 2e | T07 technical preprocessing acceptance | Selected contract, required reference assets, independent technical fixtures and applicable device receipt | Bounded Raw/Q, native QC v2/QCDPB and HM450 reference checks passed; scientific QC policies, governed cohort input, wider platform/gene/transcript qualification and actual-device evidence remain open; prior failures preserved |
 | 3 | T01 analysis admission | Exact cohort, controls, overlap, covariates, accepted technical preprocessing and applicable institutional determination | Pending; no dataset accepted for inference yet |
 | 4a | T07 protocol freeze | Data admission + selected method/independent reference contract | Pending; freeze N1 and protect clinical replication before numerical qualification |
-| 4b | T07 selected-method acceptance | Frozen protocol, independent consumer-contract evidence and official target runner | Pending; qualify reference or Rust route using technical/discovery evidence |
+| 4b | T07 selected-method acceptance | Frozen protocol, independent consumer-contract evidence and actual selected-route workload qualification | Pending; qualify reference or Rust route using technical/discovery evidence |
 | 5 | T02 Kabuki E2/E3 | T01 admission + T07 accepted route + confirmation of frozen N1 | Planned |
 | 6 | T03 focused cross-disease comparison | T02 reference + separately admitted disease cohorts + selected method + N1 | Planned |
 | 7 | T04 hierarchical model | Qualified independent disease effects/uncertainty from T03 + simplest baseline | Planned, conditional on adequate data |
@@ -185,3 +185,7 @@ has changed. Restricted clinical or human-level data remain excluded
 from public hosted processing. T09.raw_mirror retains its specific
 local-only transport hold. T06 remains deferred. Do not reinterpret
 earlier technical receipts as actual model or scientific results.
+
+### 5 December — selected-consumer-first Kabuki replication
+
+The [dated route and prior-art decision](../research/qualification/t02-replication-route-2026-12-05.md) reconciles #98's supplementary historical census against the B2/B5 revision counts and prioritises potential HM450-to-HM450 E2/E3 (GSE97362 and GSE116300). Source, biological independence, approved processing, institutional, QC and N1 gates remain open. GSE218186 EPIC reference/mask qualification is conditional on its actual consumer, not a universal prerequisite. Reuse established SeSAMe/minfi and native limma; no new harmonisation/transcript framework. The dependency graph keeps all 50 statuses and edges, scopes acceptance to the selected experiment and repeats gates for later arms. Optional model and T06 work does not block this priority. No disease effects computed.
