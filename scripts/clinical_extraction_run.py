@@ -68,7 +68,11 @@ def asset_manifest_digest(pins: AssetPins) -> str:
     """Bind an exact, order-independent local file inventory to RunSpec.assets_sha256."""
     if not pins:
         raise ValueError("empty asset manifest")
-    for size, digest in pins.values():
+    for name, (size, digest) in pins.items():
+        if any(part in {"", ".", ".."} for part in name.split("/")) or re.search(
+            r"[\\:\x00-\x1f\x7f]", name
+        ):
+            raise ValueError("invalid asset path")
         if type(size) is not int or size <= 0 or re.fullmatch(r"[0-9a-f]{64}", digest) is None:
             raise ValueError("invalid asset pin")
     return _digest({"schema": "clinical-extraction-assets-v1", "files": pins})

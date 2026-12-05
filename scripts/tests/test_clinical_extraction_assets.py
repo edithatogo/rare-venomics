@@ -26,8 +26,7 @@ class RunInputsTests(unittest.TestCase):
         for name, data in self.files.items():
             (self.assets / name).write_bytes(data)
         self.pins = {
-            name: (len(data), hashlib.sha256(data).hexdigest())
-            for name, data in self.files.items()
+            name: (len(data), hashlib.sha256(data).hexdigest()) for name, data in self.files.items()
         }
         self.prompt = self.root / "prompt.txt"
         self.runtime = self.root / "runtime.lock"
@@ -73,12 +72,24 @@ class RunInputsTests(unittest.TestCase):
             self.verify(root=self.root / "missing")
         with self.assertRaises(ValueError):
             self.verify(root=self.prompt)
-        for bad in ("../config.json", "/config.json", "./config.json"):
+        for bad in (
+            "",
+            "../config.json",
+            "/config.json",
+            "./config.json",
+            "tokenizer/../config.json",
+            "tokenizer//config.json",
+            "config.json/",
+            "C:/config.json",
+            "config.json:stream",
+            "tokenizer\\config.json",
+            "bad\x00name",
+            "bad\nname",
+        ):
             pins = dict(self.pins)
             pins[bad] = pins.pop("config.json")
-            with self.subTest(name=bad), self.assertRaises(ValueError):
-                spec = replace(self.spec, assets_sha256=asset_manifest_digest(pins))
-                self.verify(spec=spec, pins=pins)
+            with self.subTest(name=bad), self.assertRaisesRegex(ValueError, "invalid asset path"):
+                asset_manifest_digest(pins)
         for bad_size in (True, 2.0, 0):
             pins = {**self.pins, "config.json": (bad_size, self.pins["config.json"][1])}
             with self.subTest(size=bad_size), self.assertRaises(ValueError):

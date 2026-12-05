@@ -331,3 +331,19 @@ test-reduction benefit. #93 receiving-main strict run
 was still in progress when preparing this candidate; receive its
 actual receipt before archiving T00.11. No new test exclusions,
 security waiver or device acceptance.
+
+### 5 December — T00.11 receiving-main qualification
+
+[Receiving-main run 47462734670](https://github.com/edithatogo/rare-venomics/actions/runs/47462734670)
+at `82783853e2fa97c79efe06300aa17f5a523093ae` passed 34/34 strict
+checks, full scope, 175 harness tests and 27/27 changed executable
+lines with no dirty paths. Downloaded artifact 15908481705, 258094 bytes,
+SHA-256 `8a45be2e9f5155ff1abd5fb439a9e81264b54f26a455c2e4928194dcc08a9fe3`,
+50 unique CRC-valid members. Source-content hash
+`caa674066ebabae62273b497d20c858e306a9310523a7dc9899d4b454b12a9ed`
+matches the earlier actual #93 hook receipt. Full strict command
+273.058 s, privacy passed. T00.11 bounded hosted optimisation is
+received; default local compilation unchanged and official-device
+and scientific gates remain separate. No further test reduction or
+cache work justified without measured consumer need. Return to the
+research critical path.

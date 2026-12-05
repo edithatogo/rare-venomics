@@ -68,3 +68,38 @@ original checkpoint reconciliation, approved device and independent
 clinical benchmark/N0/N1 admission are not established. Do not execute
 a real clinical benchmark or advance model generations before those
 gates. No scientific milestone closed or graph change.
+
+## 5 December — actual hosted failure and direct manifest validation
+
+The original #95 hosted receipt, artifact 15908192246 from run
+[47463064755](https://github.com/edithatogo/rare-venomics/actions/runs/47463064755),
+187527 bytes, SHA-256
+`e4cc853f35bc3e744a27b64592f4eae512c77791ae2e78b1b4f0b5fb3b7601a1`,
+50 unique CRC-valid entries, passed 33/34 strict checks, 180 harness
+tests and 35/35 patch lines. Only `python-format` failed for
+test_clinical_extraction_assets.py. No successful native-hook receipt
+or Codecov upload followed; preserve this failure.
+
+[Review comment](https://github.com/edithatogo/rare-venomics/pull/95#discussion_r4808236353)
+identified that a malformed manifest could receive a digest before
+subsequent inventory verification rejected it. No traversal was
+performed; nevertheless the digest boundary must reject malformed keys.
+The successor validates canonical relative slash-separated paths
+before hashing, rejecting empty/dot/dot-dot components, absolute and
+noncanonical separators, backslashes, colons and ASCII control
+characters. This is an explicit portable path subset for checkpoint
+assets, not a complete filesystem sandbox. Actual inventory equality
+and byte checks remain unchanged; stable materialized directory
+assumption and admission limitations retained.
+
+Actual development-container red/green at verified original blobs:
+12 negative subtests failed before the production change; afterward
+all eight run-contract tests passed (Python 3.13.5, no PYTHONPATH).
+Coverage.py 7.13.3: 104/104 statements and 52/52 branch outcomes in the
+complete run module. Candidate tested Git blobs
+`560083b44b9801929a5ab4907324adca3c177947` and
+`53f36f4090bfc90b35360b2c450ad789acb34cb3`.
+The test comprehension was reformatted to address the reported Ruff
+failure; pinned Ruff unavailable locally, require actual hosted format
+and full gates again. No real checkpoint, model runtime, data or
+scientific acceptance. No change to concurrent #94 V01 plan ownership.
