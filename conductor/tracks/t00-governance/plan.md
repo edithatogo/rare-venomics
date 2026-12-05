@@ -84,3 +84,18 @@ provider acceptance and timing. Until then no realised hosted speedup or
 completed optimisation claim. Main-first reception and verified receiving-main
 runs remain mandatory. The separate model portfolio/evaluator receiving
 increment is PR #90; it does not depend on this optimisation.
+
+### 4 December — T00.10 receiving and scope canary
+
+The full-scope implementation is integrated and qualified by PR #91 and
+its passing receiving-main run. The [receiving record and canary
+criteria](../../../research/ci-plan.md#4-december--accepted-full-scope-implementation-and-first-planning-only-canary)
+bind the verified artifacts and tested trees. Main-first receiving now
+has an actual successful example: #90 was received directly to main
+after #91, not into an intermediate branch. T00.10's implementation
+is received; its measured planning-only acceptance remains open.
+Use this documentation-only receiving increment as the first canary.
+Do not add additional test exclusions or tool caches until the actual
+receipt establishes the intended scope and observed duration. T00.08
+and all existing device, governance and scientific requirements remain
+unchanged.

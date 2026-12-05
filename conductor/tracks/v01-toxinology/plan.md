@@ -158,3 +158,52 @@ avoid a separate CI cycle. Actual local runtime adapter and inference await
 eligible inputs, verified gated artifact access and official-device
 qualification. Do not advance to MedGemma 1.5, 2 or TxGemma actual inference
 before the original reference is frozen.
+
+### 4 December — V01.03a–c bounded receiving and next runtime decision
+
+The [bounded evaluator and run-contract archive](../../archive/v01_model_eval_20261204/index.md)
+records #90's exact-main reception with successful hook, strict checks,
+provider checks and receiving-main verification. V01.03a/b and the
+offline output/declared identity portion of V01.03c are implemented and
+received. The parent V01.model_reference milestone remains conditional;
+the archive does not establish an actual model run or an admitted
+clinical benchmark.
+
+Provider documentation reviewed 4 December: [MedGemma 1 model card](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card-v1),
+[MedGemma 2 model card](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card),
+[HAI-DEF terms](https://developers.google.com/health-ai-developer-foundations/terms)
+and [prohibited use policy](https://developers.google.com/health-ai-developer-foundations/prohibited-use-policy).
+Google identifies Transformers 4.50.0 as the minimum Gemma 3 support
+for the original model; the current Gemma 4 card states 5.10.1 minimum
+and recommends 5.15.0 or later for newer response parsing. These are
+provider compatibility statements, not qualified runtime locks. The
+provider's [hardware FAQ](https://developers.google.com/health-ai-developer-foundations/faqs)
+lists approximate static memory for MedGemma 1/1.5 4B of 6.4 GB in BF16;
+actual runtime and context overhead must be measured. Do not promise
+hardware fit from the static number or choose quantisation before a
+full-precision reference is assessed.
+
+HAI-DEF weights have their own terms, distinct from Apache-2.0 recipe
+code. The terms require authority to bind an entity where applicable
+and impose conditions on model distribution; the prohibited-use policy
+restricts harmful activity, unauthorised sensitive-information processing
+and automated decisions affecting individual rights. This dated review
+does not accept terms or authorise an institutional deployment. Retain
+the existing generic, retrospective clinical evidence scope. No clinical
+decision automation, molecular or toxin prediction, experimental
+intervention, model publication or transfer.
+
+Before selecting an execution adapter, the trusted operator must establish
+the actual approved device and source/use/access disposition, reconcile
+the original reference model identity, obtain the selected checkpoint
+under applicable terms, and verify the local asset and runtime manifests.
+Use the provider's existing supported runtime rather than creating a
+general inference service. First qualify an ordinary invented clinical
+documentation fixture in the approved environment with the same
+output contract; record observed command, pinned versions, model
+revision, real artifact digests, generation settings and resource
+measurement. Keep N0/N1, independent annotation and clinical admission
+separate. The next comparison remains MedGemma 1.5 and 2 only after
+the selected original reference is frozen. No weights were acquired,
+no runtime was installed and no actual device, model output or
+scientific acceptance was observed in this receiving increment.
