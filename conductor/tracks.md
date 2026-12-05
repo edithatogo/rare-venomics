@@ -8,7 +8,7 @@ Updated 4 December 2026. **Bounded executable work is recorded; complete scienti
 | 2a | T00 strict code qualification and native hooks | T00 context; pinned tools | Prior strict implementation is merged with main CI passing; native hooks are installed and each new candidate must pass its own full local/hosted gates |
 | 2b | T01 source discovery, terms and initial transfers | T00 context | Initial three archive checks and 29-accession rights review complete; broader intake continues |
 | 2c | T07 selected-method baseline | T00 context; named method; strict code checks for changes | Fork corpus, bounded native HM450/limma/enrichment, full HM450 reference/historical fields and synthetic named/common-region consumer received; governed production and scientific-method qualification remain open |
-| 2d | T00 official local runner / institutional route | Actual target device / institutional process | External prerequisites recorded; no operational or ethics approval claim |
+| 2d | T00 hosted-first execution route / institutional route | Eligible free hosted workload; actual approved fallback only if necessary / institutional process | Workload-specific receipts and external prerequisites remain separate; no operational or ethics approval claim |
 | 2e | T07 technical preprocessing acceptance | Selected contract, required reference assets, independent technical fixtures and applicable device receipt | Bounded Raw/Q, native QC v2/QCDPB and HM450 reference checks passed; scientific QC policies, governed cohort input, wider platform/gene/transcript qualification and actual-device evidence remain open; prior failures preserved |
 | 3 | T01 analysis admission | Exact cohort, controls, overlap, covariates, accepted technical preprocessing and applicable institutional determination | Pending; no dataset accepted for inference yet |
 | 4a | T07 protocol freeze | Data admission + selected method/independent reference contract | Pending; freeze N1 and protect clinical replication before numerical qualification |
@@ -103,7 +103,7 @@ Next bounded synthetic N1 v0.2 receiver (T07.03g, pending native execution and r
 | T01.09a public catalogue ontology context | Complete for the accepted bounded metadata consumer; PR #23 merged | T01 retains patient/selected-reference qualification; T03/T04/T05 separately test scientific benefit. Unneeded resources do not block admission |
 | T07 selected preprocessing/QC method | Named synthetic/raw-Q and explicit native QC v2 technical boundaries pass; original v1 failure preserved | T07 owner qualifies selected native R/Bioconductor preprocessing and scientific rules, then receives applicable actual-device evidence; alternate C/Rust precision work only for a demonstrated consumer need |
 | T01 analysis admission / T07 protocol freeze | Only after cohort and applicable governance requirements pass | T01 owner records the institutional determination; T07 owner freezes the selected method and N1 |
-| T00 actual-device acceptance / T09 original raw mirror | External runner and authenticated transport remain unavailable | Owner's trusted runner operator; revisit when registered-device access and a source-bound job are available |
+| T00 conditional owner-device fallback / T09 original raw mirror | Local-only archives and authenticated transport remain unavailable | Retain the trusted local fallback for this actual transport need; eligible hosted tasks do not wait for owner-device access |
 | T02, then a justified T03 or T05 | Blocked until their named data, method, device and N1 receipts pass | Receiving scientific track owner; do not substitute a code test or metadata publication |
 | T04 / T06 / optional ports | Conditional, outside the initial clinical critical path | Selected track owner; activate only for the adequate data or concrete capability need in its specification |
 
@@ -124,7 +124,7 @@ Next bounded synthetic N1 v0.2 receiver (T07.03g, pending native execution and r
 
 The [MassDynamics-derived fork](https://github.com/edithatogo/limma-rust/blob/main/conductor/tracks.md) follows LM00 → LM01 → LM02 → LM03 for Rust methylation admission. Conditional LM04 dependency substitutions and LM05 method additions are selected only for a demonstrated need. A required extension can be scheduled before an LM03 retry; LM03 success is not its prerequisite.
 
-The atlas can select a qualified R/Bioconductor reference route while Rust admission continues. That route still needs method, data and local-runner evidence; a named fallback is not automatically accepted. Neither a full SeSAMe-rust port nor every candidate library is on the initial critical path.
+The atlas can select a qualified R/Bioconductor reference route while Rust admission continues. That route still needs method, data and actual workload-specific execution evidence on an eligible hosted or approved fallback runner; a named fallback is not automatically accepted. Neither a full SeSAMe-rust port nor every candidate library is on the initial critical path.
 
 ## Reprioritisation
 
@@ -171,3 +171,17 @@ have been received.
   [Planning-only canary](../research/ci-plan.md#4-december--accepted-full-scope-implementation-and-first-planning-only-canary)
   is pending actual hosted execution and timing. Keep full verification
   for code and unknown changes. No new scientific milestone closed.
+
+### 5 December — hosted-first execution routing
+
+The owner directs use of free standard public GitHub-hosted runners
+wherever feasible. The [execution policy](../research/local-development.md)
+and [dependency graph](dependencies.json) supersede historical blanket
+local-runner prerequisites. Six direct dependency edges now point to
+the existing hosted CI infrastructure milestone, retaining the actual
+workload-specific route/qualification gate. No scientific milestone
+status, data admission, N1 freeze, or original numerical requirement
+has changed. Restricted clinical or human-level data remain excluded
+from public hosted processing. T09.raw_mirror retains its specific
+local-only transport hold. T06 remains deferred. Do not reinterpret
+earlier technical receipts as actual model or scientific results.
