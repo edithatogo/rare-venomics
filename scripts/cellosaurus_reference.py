@@ -1,4 +1,5 @@
 """Bounded Cellosaurus reference projection; never a molecular admission."""
+
 from __future__ import annotations
 
 import csv
