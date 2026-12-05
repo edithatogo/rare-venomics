@@ -169,3 +169,19 @@ biological independence, institution, official device, N1 and E2/E3 remain open.
 ### 5 December — reuse established preprocessing/harmonisation
 
 The [route decision](../../../research/qualification/t02-replication-route-2026-12-05.md) prioritises the selected HM450 discovery and possible same-platform replication. Do not rerun or reimplement accepted HM450 census, named limma or enrichment fixtures without a real changed contract. Use the existing native R route and exact selected production input/QC/output contract. The 95% candidate remains unfrozen and the unrelated fixture still fails it; independent method-specific QC justification is mandatory before cohort processing, not a threshold relaxation. Preserve independent post-QC estimability, full feature families and leakage prevention. For the later eligible EPIC arm, reuse native sesameData ranges and masks, SeSAMe mLiftOver/convertProbeID (no imputation) or qualified minfi conversion only at the actual consumer. No custom harmonisation/transcript engine. If required, separately qualify measured-probe equivalence and manufacturing flags. Preserve hosted-first policy, institution/source admission and reserved replication effects. No scientific processing in this increment.
+
+### 5 December — bounded native technical export receiving
+
+The [native QC receiving receipt](../../../research/qualification/t07-native-qc-receiving-2026-12-05.md)
+reuses the accepted #55 artifact and existing QC/verification helpers.
+The actual local full-sized technical replay reconciled 486427 rows,
+408966 fixed eligible, 366308 legacy and 366397 corrected valid, 89
+gains and zero losses; no new native preprocessing. Six synthetic
+tests passed and exact inline replay was exercised on the retained
+archive. Use the narrow free-hosted qualification, not a full
+native R rerun; retain the archive expiry and no evergreen gate.
+Full hosted candidate and receiving qualification remain pending.
+The 95% candidate still fails and is not scientifically validated.
+This is the file receiver only, not production cohort or full-sized
+multi-sample M/design ingestion, scientific QC, source/institutional
+admission, N1 or E2/E3. Continue those named gates before inference.
