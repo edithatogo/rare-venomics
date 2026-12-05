@@ -34,8 +34,10 @@ def prepare(book: zipfile.ZipFile) -> tuple[dict[str, str], list[str]]:
     if len(sheets) != len(targets):
         raise ValueError("duplicate worksheet name")
     strings = (
-        ["".join(t.text or "" for t in si.iter(NS + "t"))
-         for si in xml(book, "xl/sharedStrings.xml").findall(NS + "si")]
+        [
+            "".join(t.text or "" for t in si.iter(NS + "t"))
+            for si in xml(book, "xl/sharedStrings.xml").findall(NS + "si")
+        ]
         if "xl/sharedStrings.xml" in names
         else []
     )
@@ -76,7 +78,9 @@ def iter_rows(book: zipfile.ZipFile, target: str, strings: list[str]) -> Iterato
                 if kind in {"s", "str", "inlineStr"}:
                     value = cell_text(item, strings)
                     kind = "text"
-                formula: Formula = (tuple(sorted(f.attrib.items())), f.text) if f is not None else None
+                formula: Formula = (
+                    (tuple(sorted(f.attrib.items())), f.text) if f is not None else None
+                )
                 values[column] = (kind, value, formula)
                 total += 1
                 if total > MAX_CELLS:
@@ -141,7 +145,8 @@ def matrix_axis(rows: Iterator[Row], keys: set[str]) -> tuple[dict[str, object],
         if number > 8:
             break
         matched = [
-            value for token in values.values()
+            value
+            for token in values.values()
             if (value := literal(token)) is not None and value in keys
         ]
         candidates.append((number, matched, len(values)))
@@ -179,14 +184,10 @@ def audit_design(path: Path) -> dict[str, object]:
             literal(header.get(3)) or ""
         ).casefold() != "genotype":
             raise ValueError("unexpected phenotype header")
-        keys = [
-            key for values in pheno.values()
-            if (key := literal(values.get(1))) is not None
-        ]
+        keys = [key for values in pheno.values() if (key := literal(values.get(1))) is not None]
         key_set = set(keys)
         genotype = Counter(
-            label for values in pheno.values()
-            if (label := literal(values.get(3))) is not None
+            label for values in pheno.values() if (label := literal(values.get(3))) is not None
         )
         axes: dict[str, dict[str, object]] = {}
         matched: list[set[str] | None] = []
