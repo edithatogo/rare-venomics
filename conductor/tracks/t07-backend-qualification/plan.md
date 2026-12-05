@@ -169,3 +169,40 @@ biological independence, institution, official device, N1 and E2/E3 remain open.
 ### 5 December — reuse established preprocessing/harmonisation
 
 The [route decision](../../../research/qualification/t02-replication-route-2026-12-05.md) prioritises the selected HM450 discovery and possible same-platform replication. Do not rerun or reimplement accepted HM450 census, named limma or enrichment fixtures without a real changed contract. Use the existing native R route and exact selected production input/QC/output contract. The 95% candidate remains unfrozen and the unrelated fixture still fails it; independent method-specific QC justification is mandatory before cohort processing, not a threshold relaxation. Preserve independent post-QC estimability, full feature families and leakage prevention. For the later eligible EPIC arm, reuse native sesameData ranges and masks, SeSAMe mLiftOver/convertProbeID (no imputation) or qualified minfi conversion only at the actual consumer. No custom harmonisation/transcript engine. If required, separately qualify measured-probe equivalence and manufacturing flags. Preserve hosted-first policy, institution/source admission and reserved replication effects. No scientific processing in this increment.
+
+### 5 December — bounded native technical export receiving
+
+The [native QC receiving receipt](../../../research/qualification/t07-native-qc-receiving-2026-12-05.md)
+reuses the accepted #55 artifact and existing QC/verification helpers.
+The actual local full-sized technical replay reconciled 486427 rows,
+408966 fixed eligible, 366308 legacy and 366397 corrected valid, 89
+gains and zero losses; no new native preprocessing. Six synthetic
+tests passed and exact inline replay was exercised on the retained
+archive. Use the narrow free-hosted qualification, not a full
+native R rerun; retain the archive expiry and no evergreen gate.
+Full hosted candidate and receiving qualification remain pending.
+The 95% candidate still fails and is not scientifically validated.
+This is the file receiver only, not production cohort or full-sized
+multi-sample M/design ingestion, scientific QC, source/institutional
+admission, N1 or E2/E3. Continue those named gates before inference.
+
+### 5 December — full-size named scale qualification candidate
+
+[#102](https://github.com/edithatogo/rare-venomics/pull/102) merged with exact current-base hook, 34 strict checks, 186 harness tests and 44/44 patch lines; independent native QC replay reproduced all six counts. Receiving-main remains required. The [new full-size synthetic exchange](../../../research/qualification/t07-native-named-scale-2026-12-05.md) reuses the unchanged native consumer, 408966 invented rows and 22/36 samples, separate complete/sensitivity whole-family fits and independent OLS/uncertainty checks. Actual free hosted execution and receiving evidence pending; no local R available. Preserve all source, scientific QC and N1 holds; no new engine or raw-cohort qualification.
+
+### 5 December — independent QC and full-size named scale received
+
+The [bounded archive](../../archive/t07_qc_named_scale_20261205/index.md)
+records actual #102 and #104 exact-tree PR and receiving-main
+evidence. Independent QC receiving and the full-sized invented
+408966-row, 22/36-sample M/design and whole-family native fit
+qualifications are complete at that scope. Do not repeat those
+unchanged workloads or treat them as production cohort ingestion.
+The [QC/admission handoff](../../../research/qualification/t02-qc-admission-handoff-2026-12-05.md)
+now distinguishes the actual 89.6517% detection-only and 89.5911%
+combined valid rates. The sample-policy hold cannot be resolved
+by relabelling the denominator or lowering the threshold to pass
+one fixture. Independent assay-specific justification, actual
+approved cohort ingestion/QC, source independence, institutional
+decision, N1 and E2/E3 remain required. No new backend or scientific
+status change.

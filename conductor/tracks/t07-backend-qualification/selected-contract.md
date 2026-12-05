@@ -162,3 +162,19 @@ native test, strict/hook/provider checks, independent review and receiving-main
 artifacts must actually pass. Do not claim local red/green execution. All
 governed human-data, production-scale, institution, device and N1 gates remain
 open.
+
+### 5 December — independent technical export receiver candidate
+
+The [bounded receiver](../../../scripts/native_qc_receive.py) and
+[actual replay receipt](../../../research/qualification/t07-native-qc-receiving-2026-12-05.md)
+check the existing named full-size native correction export, fixed
+denominator, stable file pins, numeric and mask syntax and exact
+independent aggregate counts. They do not implement a new raw
+normalization algorithm. Actual local counts equal the original
+native export; the original candidate 95% threshold still fails.
+No separate sample-level source or cohort output is published.
+The [free hosted replay](../../../.github/workflows/native-qc-export-replay.yml)
+is scoped to the temporary retained artifact, pending actual
+candidate and receiving verification. Production raw/QC, named
+multi-sample exchange, justified sample/feature policies and
+scientific acceptance stay open.

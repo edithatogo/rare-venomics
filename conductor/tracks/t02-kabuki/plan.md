@@ -38,3 +38,24 @@ Use [the dated prior-analysis and gap review](../../../research/experiment-publi
 ### 5 December — next bounded receiving sequence
 
 The [dated route decision](../../../research/qualification/t02-replication-route-2026-12-05.md) reconciles the manifest counts, established native package options and published classifier prior art. E2/E3 remains the research objective, not rebuilding a harmonisation engine or comparing models without a scientific consumer. Start with T01's age/control/molecular/biological-independence reconciliation and T07's exact HM450 production QC contract; the institutional determination and post-QC admission remain unresolved. Keep prospective N1 unfrozen until actual applicable gates pass. Native EPIC mask/build and paired technical work activate only if the selected arm needs them; use established mapping with no imputation, not new infrastructure. If independent replication is not defensible, stop the affected E3 claim. No clinical inference, frozen feature selection or new code in this preparation.
+
+### 5 December — full-sized exchange and pre-N1 handoff
+
+The [native scale candidate](../../../research/qualification/t07-native-named-scale-2026-12-05.md) qualifies existing file and whole-family operations using invented 22/36-sample data only, pending actual hosted results. The [QC/admission handoff](../../../research/qualification/t02-qc-admission-handoff-2026-12-05.md) retains the original sample criterion, source, independence, approved environment, institutional and N1 gates. No E2/E3, new model, clinical transfer, frozen protocol or optional EPIC blocker.
+
+### 5 December — actual technical readiness, remaining admission
+
+[#102 and #104 bounded technical reception](../../archive/t07_qc_named_scale_20261205/index.md)
+passed exact-tree and receiving-main verification, including full
+408966-feature invented 22/36-sample matrices and both complete
+statistical families. This removes the named exchange/scale
+uncertainty for the tested scope; it does not admit any subjects.
+The [updated handoff](../../../research/qualification/t02-qc-admission-handoff-2026-12-05.md)
+records actual QC failure decomposition, the required source and
+policy decisions, current prior art and the existing revised
+[determination packet](../../../research/source-access-ethics.md#5-december--current-written-determination-routing-still-draft).
+Proceed only after source/independence, appropriate approved
+environment and institutional, sample/QC and post-QC design
+receipts, then N1. No outcome-derived cohort or covariate selection;
+hold E3 if distinct participants/native controls cannot be supported.
+No actual disease analysis or new external contact.
