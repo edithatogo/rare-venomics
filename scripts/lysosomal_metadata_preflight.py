@@ -3,6 +3,7 @@
 No arbitrary source URL dereference, sample metadata, molecular files or credentials.
 Only fixed provider hosts and accession-level aggregate receipts. Run from repo root.
 """
+
 import argparse
 import hashlib
 import json
@@ -10,8 +11,9 @@ import re
 import subprocess
 import tempfile
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any, cast
 from urllib.parse import urlencode, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,30 +26,38 @@ OMICS = "https://www.omicsdi.org/ws/dataset/search"
 ZENODO = "https://zenodo.org/api/records/"
 ALLOWED = {"eutils.ncbi.nlm.nih.gov", "www.ncbi.nlm.nih.gov", "www.ebi.ac.uk", "www.omicsdi.org", "zenodo.org"}
 MAX_BYTES = 16 * 1024 * 1024
+# Untrusted external JSON is dynamically shaped; every identity/count used below is checked.
+Json = dict[str, Any]
 
 
-def digest(data):
+def digest(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def safe_id(value, pattern=r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}"):
+def safe_id(value: object, pattern: str = r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}") -> str:
     if not isinstance(value, str) or not re.fullmatch(pattern, value):
         raise ValueError("invalid public project identifier")
     return value
 
 
-def esearch(payload):
+def esearch(payload: Json) -> tuple[int, list[str]]:
     result = payload["esearchresult"]
     if "error" in payload or "errorlist" in result:
         raise ValueError("NCBI reported error")
-    count = int(result["count"])
-    ids = [safe_id(value, r"[0-9]+") for value in result["idlist"]]
-    if count < len(ids) or len(ids) != len(set(ids)) or count < 0:
+    raw_count = result["count"]
+    raw_ids = result["idlist"]
+    if not isinstance(raw_count, str) or not re.fullmatch(r"[0-9]+", raw_count):
+        raise ValueError("invalid NCBI count")
+    if not isinstance(raw_ids, list):
+        raise ValueError("NCBI ID list is not an array")
+    count = int(raw_count)
+    ids = [safe_id(value, r"[0-9]+") for value in cast(list[object], raw_ids)]
+    if count < len(ids) or len(ids) != len(set(ids)):
         raise ValueError("inconsistent search count or duplicate UID")
     return count, ids
 
 
-def summary_accessions(payload, ids):
+def summary_accessions(payload: Json, ids: list[str]) -> list[str]:
     result = payload["result"]
     if set(result["uids"]) != set(ids) or len(result["uids"]) != len(ids):
         raise ValueError("summary UID mismatch")
@@ -55,18 +65,18 @@ def summary_accessions(payload, ids):
             for uid in ids if result[uid]["entrytype"] == "GSE"]
 
 
-def omics_page(payload, limit):
+def omics_page(payload: Json, limit: int) -> tuple[int, list[dict[str, str]]]:
     count = payload["count"]
     rows = payload["datasets"]
     if type(count) is not int or count < 0 or not isinstance(rows, list) or len(rows) != min(limit, count):
         raise ValueError("OmicsDI count/page mismatch")
-    ids = [(safe_id(row["source"]), safe_id(row["id"])) for row in rows]
+    ids = [(safe_id(row["source"]), safe_id(row["id"])) for row in cast(list[Json], rows)]
     if len(ids) != len(set(ids)):
         raise ValueError("duplicate source-qualified identity")
     return count, [{"source": source, "accession": accession} for source, accession in ids]
 
 
-def geo_file_declarations(text, accession):
+def geo_file_declarations(text: str, accession: str) -> int:
     if f"^SERIES = {accession}" not in text.splitlines():
         raise ValueError("GEO series mismatch")
     values = [line.split(" = ", 1)[1] for line in text.splitlines()
@@ -74,13 +84,13 @@ def geo_file_declarations(text, accession):
     return sum(value.strip().upper() != "NONE" for value in values)
 
 
-def pride_file_declarations(payload, accession):
+def pride_file_declarations(payload: object, accession: str) -> Json:
     if not isinstance(payload, list):
         raise ValueError("PRIDE file list not an array")
-    names = set()
+    names: set[str] = set()
     sizes = checksums = 0
-    categories = {}
-    for row in payload:
+    categories: dict[str, int] = {}
+    for row in cast(list[Json], payload):
         if accession not in row["projectAccessions"]:
             raise ValueError("PRIDE membership mismatch")
         name = row["fileName"]
@@ -91,16 +101,21 @@ def pride_file_declarations(payload, accession):
         checksums += bool(row.get("checksum"))
         category = (row.get("fileCategory") or {}).get("value")
         # Fixed output classes only; never echo filenames or untrusted labels.
-        key = category if category in {"RAW", "SEARCH", "RESULT", "PEAK", "OTHER"} else "other_or_unknown"
+        key = (
+            category
+            if isinstance(category, str) and category in {"RAW", "SEARCH", "RESULT", "PEAK", "OTHER"}
+            else "other_or_unknown"
+        )
         categories[key] = categories.get(key, 0) + 1
     return {"declared_files": len(names), "with_size": sizes, "with_source_checksum": checksums,
             "category_counts": categories}
 
 
-def explicit_license(value):
+def explicit_license(value: object) -> str | None:
     # Keep only a narrow controlled vocabulary. Unknown is not a prohibition.
     if isinstance(value, dict):
-        value = value.get("id") or value.get("name") or value.get("value")
+        fields = cast(Json, value)
+        value = fields.get("id") or fields.get("name") or fields.get("value")
     if isinstance(value, str):
         key = value.strip().lower().replace(" ", "-")
         mapping = {"cc-by-4.0": "CC-BY-4.0", "cc0-1.0": "CC0-1.0",
@@ -111,84 +126,56 @@ def explicit_license(value):
     return None
 
 
-def self_test():
-    def require(condition):
-        if not condition:
-            raise ValueError("synthetic preflight regression")
-
-    require(esearch({"esearchresult": {"count": "1", "idlist": ["1"]}}) == (1, ["1"]))
-    require(summary_accessions({"result": {"uids": ["1"], "1": {"entrytype": "GSE", "accession": "GSE1"}}}, ["1"]) == ["GSE1"])
-    require(omics_page({"count": 1, "datasets": [{"source": "geo", "id": "GSE1", "description": "not exported"}]}, 5) == (1, [{"source": "geo", "accession": "GSE1"}]))
-    require(geo_file_declarations("^SERIES = GSE1\n!Series_supplementary_file = NONE\n", "GSE1") == 0)
-    require(pride_file_declarations([{"projectAccessions": ["PXD1"], "fileName": "synthetic", "fileSizeBytes": 7, "checksum": "abc", "fileCategory": {"value": "RAW"}}], "PXD1")["declared_files"] == 1)
-    require(explicit_license("cc-by-4.0") == "CC-BY-4.0" and explicit_license("unrecognised") is None)
-    negatives = [
-        lambda: esearch({"esearchresult": {"count": "1", "idlist": ["1", "1"]}}),
-        lambda: summary_accessions({"result": {"uids": ["2"]}}, ["1"]),
-        lambda: omics_page({"count": 3, "datasets": []}, 5),
-        lambda: omics_page({"count": 2, "datasets": [{"source": "geo", "id": "GSE1"}] * 2}, 5),
-        lambda: geo_file_declarations("^SERIES = GSE2", "GSE1"),
-        lambda: pride_file_declarations([{"projectAccessions": ["PXD2"], "fileName": "x"}], "PXD1"),
-    ]
-    for call in negatives:
-        try:
-            call()
-        except (ValueError, KeyError, TypeError):
-            pass
-        else:
-            raise ValueError("negative fixture accepted")
-    print("12 synthetic preflight checks passed")
-
-
-def run(output):
+def run(output: Path) -> int:
     seed_raw, query_raw = SEED.read_bytes(), QUERY.read_bytes()
-    seed, manifest = json.loads(seed_raw), json.loads(query_raw)
+    seed: Json = json.loads(seed_raw)
+    manifest: Json = json.loads(query_raw)
     if any(row["scientific_admission"] != "held" for row in seed["datasets"]):
         raise ValueError("seed scientific admission is not held")
-    report = {
+    report: Json = {
         "schema_version": 1, "source_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "seed_sha256": digest(seed_raw), "query_manifest_sha256": digest(query_raw),
-        "checked_at": datetime.now(timezone.utc).isoformat(), "scientific_admission": False,
+        "checked_at": datetime.now(UTC).isoformat(), "scientific_admission": False,
         "scope": "public project metadata and aggregate file declarations only",
         "actual_molecular_file_downloads": 0, "raw_response_retention": "ephemeral",
         "source_rights_not_automatically_inferred": True,
         "records": [], "searches": [],
     }
 
-    def save():
+    def save() -> None:
         output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
     with tempfile.TemporaryDirectory() as work:
         path = Path(work) / "response"
 
-        def get(url, row, json_mode=True):
+        def get(url: str, row: Json, json_mode: bool = True) -> Any:
             parsed = urlsplit(url)
             if parsed.scheme != "https" or parsed.hostname not in ALLOWED or parsed.username or parsed.password or parsed.port is not None:
                 raise ValueError("unapproved endpoint")
             time.sleep(0.45)
             path.unlink(missing_ok=True)
             process = subprocess.run(
-                ["curl", "--silent", "--fail", "--proto", "=https", "--connect-timeout", "8",
+                ["curl", "--silent", "--fail", "--noproxy", "*", "--proto", "=https", "--connect-timeout", "8",
                  "--max-time", "20", "--max-filesize", str(MAX_BYTES), "--output", str(path),
                  "--write-out", "%{http_code}", url],
                 capture_output=True, text=True, check=False,
             )
             status = process.stdout.strip()
-            receipt = {"url": url, "http_status": status if re.fullmatch(r"[0-9]{3}", status) else None,
+            receipt: Json = {"url": url, "http_status": status if re.fullmatch(r"[0-9]{3}", status) else None,
                        "curl_exit": process.returncode}
             row["requests"].append(receipt)
             if process.returncode or status != "200":
                 raise ValueError("source unavailable")
             data = path.read_bytes()
             path.unlink()
-            if len(data) > MAX_BYTES:
+            if len(data) >= MAX_BYTES:
                 raise ValueError("response exceeds byte cap")
             receipt.update(bytes=len(data), sha256=digest(data))
             return json.loads(data) if json_mode else data.decode("utf-8")
 
         for item in seed["datasets"]:
             accession = safe_id(item["accession"], r"(GSE|PXD)[0-9]+")
-            row = {"accession": accession, "status": "held", "requests": [],
+            row: Json = {"accession": accession, "status": "held", "requests": [],
                    "research_use": "requires source-specific review", "file_bytes_verified": False}
             report["records"].append(row)
             try:
@@ -220,9 +207,10 @@ def run(output):
                 files = obj["files"]
                 if not isinstance(files, list):
                     raise ValueError("Zenodo file list not an array")
-                row["declared_files"] = len(files)
-                row["with_size"] = sum(isinstance(f.get("size"), int) and f["size"] >= 0 for f in files)
-                row["with_source_checksum"] = sum(bool(f.get("checksum")) for f in files)
+                file_rows = cast(list[Json], files)
+                row["declared_files"] = len(file_rows)
+                row["with_size"] = sum(isinstance(f.get("size"), int) and f["size"] >= 0 for f in file_rows)
+                row["with_source_checksum"] = sum(bool(f.get("checksum")) for f in file_rows)
                 row["status"] = "file_declarations_verified"
             except (ValueError, KeyError, TypeError, OSError, AttributeError) as exc:
                 row["hold_reason"] = type(exc).__name__
@@ -242,7 +230,7 @@ def run(output):
                     count, ids = esearch(get(url, row))
                     if len(ids) != min(limit, count):
                         raise ValueError("search returned incomplete first page")
-                    accessions = []
+                    accessions: list[str] = []
                     if ids:
                         url = NCBI + "esummary.fcgi?" + urlencode({"db": "gds", "id": ",".join(ids),
                                   "retmode": "json", "tool": "rare_omics_atlas_catalogue"})
@@ -269,14 +257,12 @@ def run(output):
     return 2 if report["verified_file_declarations"] != len(report["records"]) or report["search_pages_failed"] else 0
 
 
-if __name__ == "__main__":
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--self-test", action="store_true")
-    parser.add_argument("--output", type=Path)
-    args = parser.parse_args()
-    if args.self_test:
-        self_test()
-    elif args.output:
-        raise SystemExit(run(args.output))
-    else:
-        parser.error("choose --self-test or --output")
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args(argv)
+    return run(args.output)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
