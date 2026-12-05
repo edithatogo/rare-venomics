@@ -1,0 +1,24 @@
+name: T01 Cellosaurus reference qualification
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/t01-cellosaurus-reference.yml
+      - scripts/cellosaurus_reference.py
+      - scripts/tests/test_cellosaurus_reference.py
+      - research/registries/lysosomal-cellosaurus-source-signals-2026-12-05.json
+
+permissions:
+  contents: read
+
+jobs:
+  reference-regression:
+    if: github.repository == 'edithatogo/rare-venomics' && github.event.pull_request.head.repo.id == 1467227964
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: false
+      - run: python3 -m unittest discover -s scripts/tests -p test_cellosaurus_reference.py -v
