@@ -6,6 +6,7 @@
 - [T01a source/sample contract receipt](../../../research/qualification/t01-sample-contract-2026-11-22.md)
 - [Completed T01a increment](../../archive/t01a_sample_contract_20261123/index.md)
 - [Project tracks](../../tracks.md)
+- [Human lysosomal omics discovery and methylation gap (T01.01b, 5 December 2026)](../../../research/lysosomal-omics-discovery-2026-12-05.md) — bounded source leads; Searchright discovery and scientific admission pending.
 
 **Status: in progress.** Initial public archive checks, rights review and literature mapping are complete. Initial MONDO/HPO mappings and reference bytes are also complete. Molecular subsets, independence, array annotations/consumer semantics, analysis-specific N1 and institutional classification remain before scientific admission.
 
