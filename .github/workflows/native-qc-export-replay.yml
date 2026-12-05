@@ -1,0 +1,129 @@
+name: Bounded native QC export replay
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/native-qc-export-replay.yml
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/native-qc-export-replay.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  native-qc-receive:
+    if: github.repository == 'edithatogo/rare-venomics' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name != 'pull_request' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.12'
+          enable-cache: false
+      # This retained artifact expires on 13 December. Do not trigger this
+      # bounded replay from routine source changes or make it a required check.
+      - name: Receive the accepted native technical fixture archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/native-qc-receive" artifacts/native-qc-receive
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+            --max-time 120 --max-filesize 39441568 \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            --header 'Accept: application/vnd.github+json' \
+            --output "$RUNNER_TEMP/native-qc-receive/native.zip" \
+            'https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/15303996739/zip'
+      - name: Reconcile the original native QC counts without new preprocessing
+        env:
+          PYTHONPATH: scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv run --no-project --python 3.15.2 python - <<'PY'
+          import json
+          import os
+          import platform
+          import resource
+          import tempfile
+          import time
+          import zipfile
+          from pathlib import Path
+
+          from native_qc_receive import reconcile_technical_qc
+          from qualify_preprocessing import checked_file
+
+          started = time.monotonic()
+          work = Path(os.environ["RUNNER_TEMP"]) / "native-qc-receive"
+          output = Path("artifacts/native-qc-receive/receipt.json")
+          receipt = {
+              "scope": "native_technical_export_only",
+              "status": "failed",
+              "source_revision": os.environ["GITHUB_SHA"],
+              "github_run_id": os.environ["GITHUB_RUN_ID"],
+              "python": platform.python_version(),
+              "platform": platform.platform(),
+              "scientific_admitted": False,
+              "sample_policy_accepted": False,
+              "official_owner_device_accepted": False,
+          }
+          try:
+              native = json.loads(Path("research/qualification/t07-native-named-receiving-2026-11-29.json").read_text())["receiving_main"]["native"]
+              if (native["artifact_id"] != 15303996739 or native["source_revision"] != "1a91b6568cdc63edfc27141c61b5e72d21571413"):
+                  raise ValueError("unexpected native reference artifact identity")
+              archive = work / "native.zip"
+              receipt["native_artifact_id"] = native["artifact_id"]
+              receipt["native_artifact_sha256"] = checked_file(archive, {
+                  "bytes": native["actual_bytes"], "sha256": native["actual_sha256"],
+              })
+              denominator = "technical-cohort-qc-denominator.txt"
+              export = "technical-control-correction-probes.tsv.gz"
+              pins = {
+                  denominator: {"bytes": 4498626, "sha256": "1d413041ee2bee0666b42ccb0a50c5180a305a4684f1327559796ec67e5f2366"},
+                  export: {"bytes": 14101677, "sha256": "44d41359cfe6fceecb017348938e9e184987ace798b8dd9b59a2756d5aa5b728"},
+              }
+              expected = {
+                  "manifest_probes": 486427, "fixed_denominator": 408966,
+                  "legacy_valid": 366308, "corrected_valid": 366397,
+                  "eligible_gained": 89, "eligible_lost": 0,
+              }
+              with tempfile.TemporaryDirectory(dir=work) as folder, zipfile.ZipFile(archive) as z:
+                  root = Path(folder)
+                  if len(z.namelist()) != 88 or len(set(z.namelist())) != 88:
+                      raise ValueError("unexpected archive inventory")
+                  for name, pin in pins.items():
+                      if z.getinfo(name).file_size != pin["bytes"]:
+                          raise ValueError("unexpected QC export member size")
+                      (root / name).write_bytes(z.read(name))
+                  result = reconcile_technical_qc(root / denominator, root / export,
+                                                  pins[denominator], pins[export], expected)
+                  receipt.update(result)
+              receipt["status"] = "passed"
+          except Exception as error:
+              receipt["error_type"] = type(error).__name__
+              raise
+          finally:
+              receipt["elapsed_seconds"] = round(time.monotonic() - started, 3)
+              receipt["peak_rss_bytes"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024
+              output.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+          print(json.dumps(receipt, indent=2, sort_keys=True))
+          PY
+      - name: Preserve aggregate technical receipt only
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: native-qc-receive-${{ github.sha }}
+          path: artifacts/native-qc-receive/receipt.json
+          if-no-files-found: error
+          retention-days: 14
