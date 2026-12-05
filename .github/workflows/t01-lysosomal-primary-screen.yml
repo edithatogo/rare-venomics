@@ -1,0 +1,244 @@
+name: T01 primary GEO screening and engineered-model file qualification
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/t01-lysosomal-primary-screen.yml
+      - research/registries/lysosomal-methylation-screening-cohort-r2-2026-12-05.json
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  primary-source-screen:
+    if: >-
+      github.repository == 'edithatogo/rare-venomics' &&
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' ||
+      github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Audit outbound connections
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Screen fixed primary GEO lookup cohort without sample retrieval
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 - "$RUNNER_TEMP/primary-geo-screen.json" <<'PY'
+          import collections
+          import hashlib
+          import json
+          import re
+          import subprocess
+          import sys
+          import time
+          from pathlib import Path
+          from urllib.parse import urlencode
+
+          manifest_path = Path("research/registries/lysosomal-methylation-screening-cohort-r2-2026-12-05.json")
+          raw = manifest_path.read_bytes()
+          manifest = json.loads(raw)
+          ids = manifest["geo_lookup_accessions"]
+          if len(ids) != 218 or len(set(ids)) != len(ids) or not all(re.fullmatch(r"GSE[0-9]+", value) for value in ids):
+              raise SystemExit("invalid fixed lookup cohort")
+          if manifest["scientific_admission"] is not False:
+              raise SystemExit("scientific admission must remain held")
+          out = Path(sys.argv[1])
+          base = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
+          disease_terms = {
+              "Fabry": r"\bfabry\b",
+              "Gaucher": r"\bgaucher\b",
+              "NPC_ASMD": r"\bniemann[- ]pick\b|\bnpc[12] deficiency\b|acid sphingomyelinase deficiency",
+              "Pompe": r"\bpompe\b|glycogen storage disease type ii\b",
+              "MPS": r"\bmucopolysaccharidos(?:is|es)\b|\bsanfilippo\b|\bmorquio\b|\bhurler\b|\bhunter syndrome\b|\bmaroteaux[- ]lamy\b",
+              "NCL": r"\bbatten\b|neuronal ceroid lipofuscinos",
+              "other_LSD": r"\btay[- ]sachs\b|\bsandhoff\b|\bkrabbe\b|metachromatic leukodystrophy|\bgangliosidosis\b|\bcystinosis\b|\bmucolipidosis\b|\bmannosidosis\b|\bfucosidosis\b|\bsialidosis\b|\bfarber disease\b|lysosomal acid lipase deficiency|multiple sulfatase deficiency|\bdanon disease\b",
+              "general_LSD": r"lysosomal storage (?:disease|disorder)",
+          }
+
+          def screen(row):
+              # Restrict output to project accessions and a controlled vocabulary.
+              # The public title/summary are inspected in memory, never copied to receipts.
+              kind = str(row.get("gdstype") or "").casefold()
+              taxon = str(row.get("taxon") or "").casefold().strip()
+              title = str(row.get("title") or "").casefold()
+              summary = str(row.get("summary") or "").casefold()
+              assay = "declared_methylation" if "methylation profiling" in kind else (
+                  "declared_other_assay" if kind else "assay_unknown")
+              species = "human_only_label" if taxon == "homo sapiens" else (
+                  "human_in_mixed_label" if "homo sapiens" in taxon else (
+                      "nonhuman_label" if taxon else "species_unknown"))
+              title_hits = [label for label, pattern in disease_terms.items() if re.search(pattern, title)]
+              summary_hits = [label for label, pattern in disease_terms.items() if re.search(pattern, summary)]
+              if assay == "declared_methylation" and species.startswith("human") and (title_hits or summary_hits):
+                  priority = "manual_primary_LSD_methylation_review"
+              elif assay == "declared_methylation" and species.startswith("human"):
+                  priority = "manual_methylation_context_review"
+              else:
+                  priority = "manual_other_or_unknown_review"
+              return dict(assay=assay, species=species, disease_title_signals=title_hits,
+                          disease_summary_signals=summary_hits, priority=priority,
+                          scientific_admission=False)
+
+          positive = screen({"gdstype": "Methylation profiling by array", "taxon": "Homo sapiens", "title": "Fabry disease"})
+          if positive["priority"] != "manual_primary_LSD_methylation_review":
+              raise SystemExit("positive screening fixture failed")
+          negative = screen({"gdstype": "Expression profiling by array", "taxon": "Homo sapiens", "title": "Fabry"})
+          if negative["priority"] != "manual_other_or_unknown_review":
+              raise SystemExit("expression fixture misclassified")
+          negative = screen({"gdstype": "Methylation profiling by array", "taxon": "Mus musculus", "title": "Fabry"})
+          if negative["priority"] != "manual_other_or_unknown_review":
+              raise SystemExit("nonhuman fixture misclassified")
+          report = {"source_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+                    "manifest_sha256": hashlib.sha256(raw).hexdigest(),
+                    "requested": len(ids), "records": [], "requests": [],
+                    "scientific_admission": False, "scope": "heuristic triage only; no exclusion or biological independence decision"}
+
+          def get(endpoint, params):
+              time.sleep(0.45)
+              url = base + endpoint + "?" + urlencode({"db": "gds", "retmode": "json", "tool": "rare_omics_atlas_catalogue", **params})
+              result = subprocess.run(["curl", "--silent", "--fail", "--noproxy", "*", "--proto", "=https", "--connect-timeout", "8", "--max-time", "20", "--max-filesize", "16777216", url], capture_output=True, check=False)
+              request = {"endpoint": endpoint, "url": url, "curl_exit": result.returncode}
+              report["requests"].append(request)
+              if result.returncode or len(result.stdout) >= 16777216:
+                  raise ValueError("unavailable or oversized metadata")
+              request.update(bytes=len(result.stdout), sha256=hashlib.sha256(result.stdout).hexdigest())
+              return json.loads(result.stdout)
+
+          for start in range(0, len(ids), 20):
+              batch = ids[start:start+20]
+              matched = {}
+              try:
+                  native = "(" + " OR ".join(x + "[ACCN]" for x in batch) + ") AND gse[ETYP]"
+                  search = get("esearch.fcgi", {"term": native, "retmax": "100"})["esearchresult"]
+                  if "errorlist" in search or "error" in search:
+                      raise ValueError("search error")
+                  uids = search["idlist"]
+                  if len(set(uids)) != len(uids) or int(search["count"]) != len(uids) or not all(re.fullmatch(r"[0-9]+", uid) for uid in uids):
+                      raise ValueError("search identity mismatch")
+                  if uids:
+                      summaries = get("esummary.fcgi", {"id": ",".join(uids)})["result"]
+                      if set(summaries["uids"]) != set(uids):
+                          raise ValueError("summary UID mismatch")
+                      for uid in uids:
+                          row = summaries[uid]
+                          accession = row.get("accession")
+                          if accession not in batch or row.get("entrytype") != "GSE" or accession in matched:
+                              raise ValueError("unexpected primary accession")
+                          matched[accession] = screen(row)
+              except (ValueError, KeyError, TypeError, AttributeError):
+                  matched = {}
+              report["records"].extend({"accession": accession, **matched.get(accession, {"priority": "held_primary_metadata_unresolved", "scientific_admission": False})} for accession in batch)
+              out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+          counts = collections.Counter(row["priority"] for row in report["records"])
+          report["counts"] = dict(counts)
+          report["verified"] = len(ids) - counts["held_primary_metadata_unresolved"]
+          out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps({"requested": len(ids), "verified": report["verified"], "counts": report["counts"]}))
+          if report["verified"] != len(ids):
+              raise SystemExit(2)
+          PY
+      - name: Preserve screening receipt
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: primary-geo-screen-${{ github.sha }}
+          path: ${{ runner.temp }}/primary-geo-screen.json
+          if-no-files-found: error
+          retention-days: 14
+  engineered-model-bytes:
+    if: >-
+      github.repository == 'edithatogo/rare-venomics' &&
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' ||
+      github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Audit outbound connections
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Verify exact licensed engineered-cell proteo-lipidomic workbook bytes
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 - "$RUNNER_TEMP/engineered-model-byte-receipt.json" <<'PY'
+          import hashlib
+          import json
+          import subprocess
+          import sys
+          import tempfile
+          import zipfile
+          from pathlib import Path
+          from urllib.parse import quote
+
+          # Reviewed explicit dataset licence and engineered HeLa mutant study design.
+          # Only this version-specific processed workbook; never CLN3 patient data.
+          record = "13905094"
+          filename = "Table S2_nMOST-LSD_proteome-lipidome.xlsx"
+          expected_md5 = "5447ee5c1a453eb9943d6711e8dacb36"
+          api = "https://zenodo.org/api/records/" + record
+          url = "https://zenodo.org/records/" + record + "/files/" + quote(filename, safe="") + "?download=1"
+          result = {"source_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+                    "record": record, "filename": filename, "source_url": url,
+                    "declared_license": None, "file_bytes_verified": False,
+                    "scientific_admission": False, "redistributed": False,
+                    "data_class": "processed engineered HeLa cell model; not clinical donor cohort"}
+          out = Path(sys.argv[1])
+          out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+          with tempfile.TemporaryDirectory() as directory:
+              root = Path(directory)
+              meta, file = root / "metadata.json", root / "source.xlsx"
+              for endpoint, destination, limit in [(api, meta, 4194304), (url, file, 33554432)]:
+                  if destination == file:
+                      raw = meta.read_bytes()
+                      obj = json.loads(raw)
+                      if str(obj["id"]) != record:
+                          raise ValueError("record identity mismatch")
+                      license_id = obj["metadata"]["license"]["id"]
+                      if license_id.lower() != "cc-by-4.0":
+                          raise ValueError("expected explicit CC BY 4.0")
+                      entries = [f for f in obj["files"] if f["key"] == filename]
+                      if len(entries) != 1 or entries[0]["checksum"] != "md5:" + expected_md5:
+                          raise ValueError("source file declaration mismatch")
+                      size = entries[0]["size"]
+                      if not isinstance(size, int) or not 0 < size < limit:
+                          raise ValueError("file outside approved byte cap")
+                      result.update(declared_license="CC-BY-4.0", source_metadata_sha256=hashlib.sha256(raw).hexdigest(), expected_bytes=size, expected_md5=expected_md5)
+                      out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+                  response = subprocess.run(["curl", "--silent", "--fail", "--noproxy", "*", "--proto", "=https", "--connect-timeout", "12", "--max-time", "120", "--max-filesize", str(limit), "--output", str(destination), "--write-out", "%{http_code}", endpoint], capture_output=True, text=True, check=False)
+                  if response.returncode or response.stdout.strip() != "200":
+                      raise ValueError("source unavailable without redirects")
+              data = file.read_bytes()
+              if len(data) != result["expected_bytes"] or hashlib.md5(data, usedforsecurity=False).hexdigest() != expected_md5:
+                  raise ValueError("byte identity mismatch")
+              with zipfile.ZipFile(file) as book:
+                  names = book.namelist()
+                  if "[Content_Types].xml" not in names or "xl/workbook.xml" not in names:
+                      raise ValueError("not an expected XLSX container")
+                  if sum(entry.file_size for entry in book.infolist()) > 536870912:
+                      raise ValueError("unexpected expanded workbook size")
+              result.update(observed_bytes=len(data), observed_sha256=hashlib.sha256(data).hexdigest(),
+                            source_md5_matches=True, xlsx_container_verified=True, file_bytes_verified=True)
+              out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+              print(json.dumps(result))
+          PY
+      - name: Preserve receipt only, never molecular file
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: engineered-model-byte-receipt-${{ github.sha }}
+          path: ${{ runner.temp }}/engineered-model-byte-receipt.json
+          if-no-files-found: error
+          retention-days: 14
