@@ -116,3 +116,16 @@ PYTHONPATH=scripts uv run --project tools/hf-release --frozen --python 3.15.2 py
 ```
 
 Synthetic red/green tests only; actual source-scale census, native EPIC annotations/masks, transcript mappings, full pinned verification and applicable device/scientific admission remain open. No changed milestones or new workflow/dependencies. T01.09b remains open. This prepares T02/T03 without touching their frozen-protocol decisions.
+
+### 5 December — hosted historical reference census candidate
+
+The owner has directed free standard GitHub-hosted execution where eligible.
+The [bounded reference execution candidate](../../../research/qualification/t01-hosted-reference-census-2026-12-05.md)
+reuses the existing historical HM450/EPIC v1 checksum-pinned comparator
+and four explicitly published reference tables. Use the focused free
+hosted workflow rather than waiting for an owner device or rerunning
+unrelated native R tests. Only aggregate counts and resource receipts
+leave the temporary workspace; no raw reference redistribution,
+cohort input, scientific admission or N1 freeze. Actual hosted result,
+review and receiving checks remain required. The native EPIC comparison
+and masks/transcript mapping remain separate open T01.09b work.
