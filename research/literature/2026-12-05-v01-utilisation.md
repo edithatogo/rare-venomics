@@ -72,3 +72,36 @@ Prefer actual allocated acute-care costs to national DRG averages. Request confi
 - Start with aggregate tables and metadata under custodian-set disclosure controls; no patient records, identifying combinations, local confidential costs or clinical text in Git/HF. Any subsequent event-level study requires the applicable institutional, ethics, source, method and execution acceptance.
 
 N0 continuation: **narrow / feasibility**. Public sources support activity and benchmarking context; no verified contemporary syndrome-specific total cost is established. The existing plan already links this receipt. Reuse existing cost and activity systems rather than adding an estimator, model, database or pipeline. T06 remains deferred and all parent scientific gates remain open.
+
+## Report-level numerical benchmark and activity-definition correction — 5 December continuation
+
+Actual primary-report tables were inspected in the browser (not downloaded workbook payloads). This is a source-transcription and arithmetic QC increment, not a disease-specific estimate or N1 analysis.
+
+Source: IHACPA, [NHCDC Public Sector Report 2023–24, June 2026](https://www.ihacpa.gov.au/sites/default/files/2026-05/nhcdc_public_sector_report_2023-24.pdf), CC BY 4.0 subject to stated exclusions. Read extracted text and actual rendered pp. 12, 16, 17, 29, 30, 31 (page indices 11,15,16,28,29,30). Table 9 (p. 17), Table 19 (p. 29), nominal reported AUD and in-scope activity.
+
+| Financial year | Acute separations | Acute total cost (AUD) | Acute mean | Same-day mean | Overnight mean | ED presentations | ED total cost (AUD) | ED mean |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2021–22 | 6224642 | 36146820513 | 5807 | 1611 | 11926 | 8270175 | 7364697013 | 891 |
+| 2022–23 | 6506233 | 40586906814 | 6238 | 1744 | 12825 | 8574940 | 8400444207 | 980 |
+| 2023–24 | 6964697 | 44681494799 | 6415 | 1840 | 13126 | 9056784 | 9557416686 | 1055 |
+
+Six independent arithmetic checks: each total divided by the matching stream count, rounded to the nearest dollar, reproduces the published overall mean (6/6). Same-day and overnight denominators were not obtained; those means are reported, not independently recomputed. The national casemix is not a proxy for Irukandji. No inflation adjustment or additive episode-cost assumption. Report preparation used AR-DRG v11.0 and AECC v1.2 (pp. 16, 29); do not substitute the current pricing classification. Table 9's admitted GWAU average cost differs from Table 6 for 2023–24; exclude that metric from this benchmark pending clarification.
+
+Queensland, 2023–24 (Tables 10 and 20, pp. 17 and 30):
+
+| Stream | In-scope NHCDC records | In-scope ABF activity | Reported costed activity | Recomputed percentage |
+|---|---:|---:|---:|---:|
+| Admitted acute | 1719193 | 1744346 | 99% | 98.56% |
+| ED | 2345430 | 2429414 | 97% | 96.54% |
+
+Both ratios reproduce the published whole-percent figures (2/2). Queensland mean ED cost is AUD 946 (p. 31 text and Figure 18). This is jurisdiction-wide, not Irukandji/CHHHS-specific coverage or cost. The landing page lists the appendix XLSM; following its ordinary download link through the browser returned inaccessible binary, and a direct development-container HEAD attempt failed DNS resolution (curl exit 6). No actual workbook bytes, PDF download hash or syndrome-level cost rows obtained. Do not execute macros.
+
+### AIHW count definition and historical anchor
+
+The earlier description of the 2021–22 counts as coded episodes with transfer deduplication unverified is superseded at report-definition level. The official [2024 Contact with animals technical notes](https://www.aihw.gov.au/reports/injury/contact-with-animals/contents/technical-notes), sections Injury case identification, Estimating index cases and Table 17, specify principal injury diagnosis, nominal external cause and exclusions of transfers from another hospital and specified repeat-care records to approximate incident counts. The report's 91 Irukandji-coded cases within 121 jellyfish cases are **estimated index injury hospitalisations**, not raw separations, unique people or complete linked care spells. They cannot be multiplied by a mean cost per separation as if units matched. Confirmed from [Figure 16](https://www.aihw.gov.au/reports/injury/contact-with-animals/contents/types-of-animals/wildlife-and-venomous-animals). ICD-10-AM 11th edition applies to 2021–22.
+
+Additional primary-report anchor: AIHW and Flinders University, Pointer S (2021), [Venomous bites and stings, 2017–18](https://www.aihw.gov.au/getmedia/78b416bf-0250-4368-89d6-81e2d9f32528/aihw-injcat-215.pdf.aspx), INJCAT 215, published March 2021, CC BY 3.0 AU subject to stated exclusions. Table 13, printed p. 24: 41 Irukandji-coded hospitalised injuries among 73 jellyfish-related cases. Text extraction verified; p. 24 image retrieval failed, p. 25 image was inspected and corroborates the denominator of 41. Methods p. 27 describe first relevant external cause in the X20–X29 range anywhere in the record, principal injury diagnosis, exclusion of interhospital transfer admissions and rehabilitation procedures. 2017–18 uses the 10th edition, and the nominal-cause selection and exclusion rules differ from the later report. This anchor is not a validated comparable time series or evidence of an incidence trend. Do not recover suppressed cells from other totals.
+
+The [latest injury report technical notes](https://www.aihw.gov.au/reports/injury/injury-in-australia/contents/technical-notes/injury-hospitalisations) (updated 27 November 2026) retain index-case estimation and document ICD-10-AM 12th edition for 2022–23 through 2024–25. The later H16 cause series and coding appendix workbook still need actual access and definition reconciliation. No current syndrome-specific count inferred from absence in headline figures.
+
+**Decision:** public aggregate contextual benchmark is populated and checked at report level. Eight arithmetic checks passed; no new software/tests or clinical inference. Keep the underlying workbook and syndrome-specific cost study held. For any later approved aggregate request, explicitly distinguish (a) estimated index incidents for epidemiology, (b) costed separations/presentations for costing and (c) complete linked care spells where available. Preserve the previous receipts, no data or release mutation, and no new infrastructure.
