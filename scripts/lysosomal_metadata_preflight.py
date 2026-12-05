@@ -68,9 +68,12 @@ def summary_accessions(payload: Json, ids: list[str]) -> list[str]:
 def omics_page(payload: Json, limit: int) -> tuple[int, list[dict[str, str]]]:
     count = payload["count"]
     rows = payload["datasets"]
-    if type(count) is not int or count < 0 or not isinstance(rows, list) or len(rows) != min(limit, count):
+    if type(count) is not int or count < 0 or not isinstance(rows, list):
         raise ValueError("OmicsDI count/page mismatch")
-    ids = [(safe_id(row["source"]), safe_id(row["id"])) for row in cast(list[Json], rows)]
+    items = cast(list[Json], rows)
+    if len(items) != min(limit, count):
+        raise ValueError("OmicsDI count/page mismatch")
+    ids = [(safe_id(row["source"]), safe_id(row["id"])) for row in items]
     if len(ids) != len(set(ids)):
         raise ValueError("duplicate source-qualified identity")
     return count, [{"source": source, "accession": accession} for source, accession in ids]
@@ -99,7 +102,8 @@ def pride_file_declarations(payload: object, accession: str) -> Json:
         names.add(name)
         sizes += isinstance(row.get("fileSizeBytes"), int) and row["fileSizeBytes"] >= 0
         checksums += bool(row.get("checksum"))
-        category = (row.get("fileCategory") or {}).get("value")
+        category_fields = cast(Json, row.get("fileCategory") or {})
+        category: object = category_fields.get("value")
         # Fixed output classes only; never echo filenames or untrusted labels.
         key = (
             category
