@@ -1,0 +1,168 @@
+name: T01 lysosomal project metadata preflight
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/t01-lysosomal-project-preflight.yml
+      - research/registries/lysosomal-discovery-seeds-2026-12-05.json
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  project-identity:
+    if: >-
+      github.repository == 'edithatogo/rare-venomics' &&
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' ||
+      github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Resolve project identities without acquiring assay or patient data
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          python3 - "$work" "$RUNNER_TEMP/t01-lysosomal-project-receipt.json" <<'PY'
+          import hashlib
+          import json
+          import re
+          import subprocess
+          import sys
+          import time
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from urllib.parse import urlencode
+
+          work, output = map(Path, sys.argv[1:])
+          seed = Path("research/registries/lysosomal-discovery-seeds-2026-12-05.json")
+          raw = seed.read_bytes()
+          records = json.loads(raw)["datasets"]
+          ids = [row["accession"] for row in records]
+          assert len(ids) == 22 and len(set(ids)) == len(ids)
+          assert all(re.fullmatch(r"(GSE|PXD)[0-9]+", item) for item in ids)
+          assert all(row["scientific_admission"] == "held" for row in records)
+          receipt = {
+              "schema_version": 1,
+              "scope": "Public project/series identity only; no sample metadata, file lists or molecular files",
+              "source_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+              "source_tree": subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip(),
+              "seed_sha256": hashlib.sha256(raw).hexdigest(),
+              "checked_at": datetime.now(timezone.utc).isoformat(),
+              "requested": len(ids),
+              "scientific_admission": False,
+              "independent_participant_count": None,
+              "raw_response_retention": "ephemeral; receipt only",
+              "records": [],
+          }
+
+          def exact_uid(payload):
+              result = payload["esearchresult"]
+              if "error" in payload or "errorlist" in result:
+                  raise ValueError("search error")
+              values = result["idlist"]
+              if result["count"] != "1" or not isinstance(values, list) or len(values) != 1:
+                  raise ValueError("not exactly one UID")
+              if not isinstance(values[0], str) or not re.fullmatch(r"[0-9]+", values[0]):
+                  raise ValueError("invalid UID")
+              return values[0]
+
+          def geo_matches(payload, uid, accession):
+              result = payload["result"]
+              return (result["uids"] == [uid] and result[uid]["accession"] == accession
+                      and result[uid]["entrytype"] == "GSE")
+
+          def pride_matches(payload, accession):
+              return payload["accession"] == accession
+
+          # Synthetic positive and negative preflight; fail closed before network.
+          assert exact_uid({"esearchresult": {"count": "1", "idlist": ["7"]}}) == "7"
+          for fixture in [
+              {"esearchresult": {"count": "0", "idlist": []}},
+              {"esearchresult": {"count": "2", "idlist": ["7"]}},
+              {"esearchresult": {"count": "1", "idlist": ["x"]}},
+          ]:
+              try:
+                  exact_uid(fixture)
+              except ValueError:
+                  pass
+              else:
+                  raise AssertionError("invalid search fixture accepted")
+          fixture = {"result": {"uids": ["7"], "7": {"accession": "GSE1", "entrytype": "GSE"}}}
+          assert geo_matches(fixture, "7", "GSE1")
+          assert not geo_matches(fixture, "7", "GSE2")
+          assert pride_matches({"accession": "PXD1"}, "PXD1")
+          assert not pride_matches({"accession": "PXD1"}, "PXD2")
+
+          eu = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
+          pride = "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/"
+          def get(url, observation):
+              # No redirects, credentials, source text logging, or automatic file retrieval.
+              time.sleep(0.4)
+              path = work / "response.json"
+              path.unlink(missing_ok=True)
+              result = subprocess.run(
+                  ["curl", "--silent", "--fail", "--proto", "=https",
+                   "--connect-timeout", "15", "--max-time", "45", "--max-filesize", "4194304",
+                   "--output", str(path), "--write-out", "%{http_code}", url],
+                  capture_output=True, text=True, check=False,
+              )
+              status = result.stdout.strip()
+              step = {"url": url, "http_status": status if re.fullmatch(r"[0-9]{3}", status) else None,
+                      "curl_exit": result.returncode}
+              observation["requests"].append(step)
+              if result.returncode or status != "200":
+                  raise ValueError("source unavailable or unexpected HTTP status")
+              data = path.read_bytes()
+              step.update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+              try:
+                  return json.loads(data)
+              finally:
+                  path.unlink(missing_ok=True)
+
+          for accession in ids:
+              observation = {"accession": accession, "status": "held", "requests": []}
+              receipt["records"].append(observation)
+              try:
+                  if accession.startswith("GSE"):
+                      query = urlencode({"db": "gds", "term": f"{accession}[ACCN] AND gse[ETYP]",
+                                         "retmode": "json", "retmax": "5", "tool": "rare_omics_atlas_catalogue"})
+                      uid = exact_uid(get(eu + "esearch.fcgi?" + query, observation))
+                      query = urlencode({"db": "gds", "id": uid, "retmode": "json",
+                                         "tool": "rare_omics_atlas_catalogue"})
+                      matches = geo_matches(get(eu + "esummary.fcgi?" + query, observation), uid, accession)
+                  else:
+                      matches = pride_matches(get(pride + accession, observation), accession)
+                  if not matches:
+                      raise ValueError("project accession mismatch")
+                  observation["status"] = "project_identity_verified"
+              except (ValueError, KeyError, TypeError, OSError, AttributeError) as exc:
+                  observation["hold_reason"] = type(exc).__name__
+              # Checkpoint safe evidence only; no raw source text or clinical fields.
+              output.write_text(json.dumps(receipt, indent=2) + "\n")
+          receipt["verified"] = sum(row["status"] == "project_identity_verified" for row in receipt["records"])
+          receipt["held"] = len(ids) - receipt["verified"]
+          output.write_text(json.dumps(receipt, indent=2) + "\n")
+          print(json.dumps({key: receipt[key] for key in ("requested", "verified", "held", "scientific_admission")}))
+          if receipt["held"]:
+              raise SystemExit(2)
+          PY
+      - name: Preserve aggregate project-identity receipt including holds
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: t01-lysosomal-project-receipt-${{ github.sha }}
+          path: ${{ runner.temp }}/t01-lysosomal-project-receipt.json
+          if-no-files-found: error
+          retention-days: 14
