@@ -49,7 +49,7 @@ Evidence codes: R = repository record or file listing inspected this turn; P = p
 
 | Disease | Evidence | Decision |
 |---|---|---|
-| Fabry (clinical) | [Di Risi et al., Methylome Profiling in Fabry Disease in Clinical Practice: A Proof of Concept](https://doi.org/10.3390/ijms232012110), 11 October 2022, PMID 36292965. Whole blood EPIC array: five male cases with GLA c.901C>G (p.Arg301Gly) and four unaffected male relatives, RnBeads on IDATs; global profile did not separate cases from unaffected. | P; [full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC9602470/), data available from corresponding author Lorenzo Chiariotti (published address chiariot@unina.it; affiliation University of Naples Federico II / CEINGE; [ORCID](https://orcid.org/0000-0001-6097-4171)). Not open IDATs or beta matrix; no contact made. |
+| Fabry (clinical) | [Di Risi et al., Methylome Profiling in Fabry Disease in Clinical Practice: A Proof of Concept](https://doi.org/10.3390/ijms232012110), 11 October 2022, PMID 36292965. Whole blood EPIC array: five male cases with GLA c.901C>G (p.Arg301Gly) and four unaffected male relatives, RnBeads on IDATs; global profile did not separate cases from unaffected. | P; [full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC9602470/), data available from corresponding author Lorenzo Chiariotti (published correspondence address in article; affiliation University of Naples Federico II / CEINGE; [ORCID](https://orcid.org/0000-0001-6097-4171)). Not open IDATs or beta matrix; no contact made. |
 | Fabry (mechanistic cell model) | [Shen et al., Dysregulated DNA methylation in the pathogenesis of Fabry disease](https://doi.org/10.1016/j.ymgmr.2022.100919), 26 September 2022, PMID 36186841. Isogenic patient-derived endothelial models, EPIC 865,859 probes (793,793 after study QC), RNA-seq, targeted bisulfite pyrosequencing, targeted Gb3/methionine-cycle metabolite measurements, genetic rescue and chemical perturbations. | P; [full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC9519376/), article's data availability is on request. Not an independent patient cohort; distinguish cultured-cell replicate, perturbation, line and donor. No open raw accession established. No contact made. |
 | MPS IIIB/IVA | [Evidence of epigenetic landscape shifts](https://doi.org/10.1038/s41598-024-54626-4), 2024. Global 5mC and histone marks measured by immunofluorescence in patient fibroblasts. | P; not a genome-wide CpG-resolution methylome; not a limma/SeSAMe intake. |
 | Cystinosis | [GSE293586](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE293586), 2025 kidney methylation array | R; Mus musculus, exclude from primary human analysis; comparative hypothesis only. |
@@ -79,6 +79,21 @@ Potential request to Shen study investigators: IDATs, RNA-seq counts/raw access 
 - Literature edges: PubMed, Europe PMC, Crossref, OpenAlex; search article supplements and data-availability statements. The 65-IEM plasma/fibroblast metabolomics resource is a lead requiring study identity and LSD subset verification.
 
 Use the existing shared [Searchright](https://github.com/edithatogo/searchright) evidence-search kernel for systematic discovery once qualified. The proposed companion provider and downstream contract is staged in [Searchright PR #852](https://github.com/edithatogo/searchright/pull/852); no consumer pin or runtime support is yet claimed. Retain local Rust catalogue as source verification and ingestion owner, not a competing search runtime. Phase 1: metadata-only OmicsDI, GEO/SRA/BioProject, PRIDE and DataCite, then Zenodo and Workbench; extend one provider only when its incremental recall warrants it. Record native queries, synonyms (MONDO/ORPHA/OMIM, gene/enzyme, obsolete eponyms, variants where justified), human taxonomy, modalities (including DNA methylation, methylome, 5mC, 5hmC, bisulfite, EPIC, HM450, IDAT, ATAC, ChIP, spatial), dates, pagination, coverage, exact response hashes and failures. Screen broad hits before filtering: human models, nonhuman comparators and primary disease remain separate; miRNA and histone modifications are not DNA methylation. Do not count aggregator aliases, superseries, articles, assay replicates or shared donors as new datasets/patients.
+
+## Existing metadata catalogue first run input
+
+The [scoped 22-accession input](registries/lysosomal-discovery-seeds-2026-12-05.json) is separate from the canonical reviewed rights register. It uses the existing `--registry` contract: `datasets[].accession` only; additional hints are screening context, not accepted rights or assay metadata. In-chat structural check verified 22 unique GSE/PXD-format IDs, 17 primary leads and 5 comparators; all held. Unsupported BioProject, Zenodo, Workbench and Figshare IDs are separated from the current CLI input. The actual metadata receipt remains pending.
+
+Use the existing Rust tool, no new adapter or raw downloads:
+
+```sh
+cargo +1.95.0 run --locked --manifest-path tools/catalogue/Cargo.toml -- \
+  --registry research/registries/lysosomal-discovery-seeds-2026-12-05.json \
+  --out data/bronze/lysosomal-catalogue-2026-12-05 \
+  --cache data/bronze/catalogue-responses
+```
+
+This is a proposed invocation checked against current source, not an execution claim. Preserve the existing cache and inspect safe output allowlists before any public metadata projection. The input includes public leads only and no original samples; exact source records and terms remain unqualified.
 
 ## Next bounded increments (T01.01b / T08; not yet executed)
 
