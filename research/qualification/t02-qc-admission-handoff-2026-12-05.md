@@ -231,3 +231,9 @@ critical path or T06 deferral.
 
 No new patient data, clinical analysis, scientific status or N1
 freeze. The completed technical scale increment is [archived](../../conductor/archive/t07_qc_named_scale_20261205/index.md).
+
+### 5 December — independent QC comparator and additional relevant prior art
+
+[Published HM450 MethylAid method and bounded execution candidate](t07-methylaid-comparator-2026-12-05.md) provide a concrete independent sample-quality check rather than a new arbitrary cutoff. Its native minfi-derived detection fraction uses P<0.01, not pOOBAH. Keep source defaults, exact metric semantics, independent observation validity, original 95% combined-fraction failure, and prospective policy selection separate. Actual technical qualification remains pending; no new cohort.
+
+[Giuili et al. 2023](https://doi.org/10.1007/s00439-023-02609-2) reuses GSE97362 and describes an additional single Kabuki case among an external EPIC testing set. It has already compared six normalizations and CpG/DMR classifiers, including missing-feature robustness. Its aggregate description labels ages for the Kabuki training groups as sample-collection age; that is secondary-source semantic corroboration, not resolution of the exact original label/value discrepancy or control timing. No individual rows or additional raw cohort files retrieved, independent case count or new open E3 arm established. A targeted prior-art lead only; retain the HM450-first effect/uncertainty and frozen transfer objective rather than claim generic DMR classifier novelty. All source and institutional gates remain.

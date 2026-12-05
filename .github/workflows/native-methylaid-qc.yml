@@ -1,0 +1,103 @@
+name: Independent HM450 sample QC comparator
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/native-methylaid-qc.yml
+      - scripts/tests/test_native_methylaid_qc.R
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/native-methylaid-qc.yml
+      - scripts/tests/test_native_methylaid_qc.R
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-methylaid-qc-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  native-methylaid-qc:
+    if: github.repository == 'edithatogo/rare-venomics' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name != 'pull_request' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      REFERENCE_IMAGE: bioconductor/bioconductor_docker@sha256:67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Receive only the previously qualified unrelated HM450 technical pair
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/atlas-methylaid" artifacts/native-methylaid
+          python3 - "$RUNNER_TEMP/atlas-methylaid" <<'PY'
+          import hashlib
+          import json
+          import sys
+          import urllib.request
+          from pathlib import Path
+
+          root = Path(sys.argv[1])
+          pins = json.loads(Path("research/contracts/sesame-hm450-raw-q-v1.json").read_text())["inputs"]
+          source = "https://raw.githubusercontent.com/zhou-lab/InfiniumAnnotationData/6d176d6e7e56465403d4478a09fe11b983eeb721/Test/"
+          expected = {
+              "3999492009_R01C01_Grn.idat": "80ebef9ba5dcacdd1d0c70da9e06ee3d4c914552240858811704638fcfdfe6bd",
+              "3999492009_R01C01_Red.idat": "0c12f9867f6e8c22056192185a810d2d1436362a67a607e395c66357844612be",
+          }
+          for name, digest in expected.items():
+              url = source + name
+              pin = pins["idats/HM450/" + name]
+              if pin != {"url": url, "sha256": digest, "bytes": 8095289}:
+                  raise ValueError("unexpected technical fixture pin")
+              with urllib.request.urlopen(url, timeout=120) as response:
+                  if response.geturl() != url:
+                      raise ValueError("unexpected technical source redirect")
+                  payload = response.read(8095290)
+              if len(payload) != 8095289 or hashlib.sha256(payload).hexdigest() != digest:
+                  raise ValueError("technical fixture integrity failure")
+              (root / name).write_bytes(payload)
+          Path("artifacts/native-methylaid/fixture-pins.json").write_text(
+              json.dumps(expected, indent=2) + "\n", encoding="utf-8")
+          PY
+          printf '%s\n' "$GITHUB_SHA" > artifacts/native-methylaid/source-revision.txt
+      - name: Run the native MethylAid comparator without clinical inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          output="$GITHUB_WORKSPACE/artifacts/native-methylaid"
+          docker pull "$REFERENCE_IMAGE"
+          docker image inspect "$REFERENCE_IMAGE" --format '{{.Id}} {{json .RepoDigests}}' > "$output/container.txt"
+          available_kib=$(awk '/MemAvailable:/ { print $2 }' /proc/meminfo)
+          memory_mib=$((available_kib * 85 / 100 / 1024))
+          test "$memory_mib" -ge 6144
+          printf 'memory_limit_mib=%s\nhost_available_kib=%s\n' "$memory_mib" "$available_kib" > "$output/resource-limit.txt"
+          name=atlas-native-methylaid
+          trap 'docker rm -f "$name" >/dev/null 2>&1 || true' EXIT
+          status=0
+          docker run --name "$name" --cpus=2 --memory="$memory_mib"m \
+            -e MAKEFLAGS=-j2 -e OPENBLAS_NUM_THREADS=1 -e OMP_NUM_THREADS=1 \
+            -v "$RUNNER_TEMP/atlas-methylaid:/input:ro" \
+            -v "$GITHUB_WORKSPACE/scripts/tests/test_native_methylaid_qc.R:/qualification.R:ro" \
+            -v "$output:/output" "$REFERENCE_IMAGE" bash -euc '
+              Rscript --vanilla -e "BiocManager::install(c(\"MethylAid\",\"minfi\",\"IlluminaHumanMethylation450kmanifest\"),version=\"3.22\",ask=FALSE,update=FALSE,Ncpus=2L)"
+              Rscript --vanilla /qualification.R /input /output
+            ' || status=$?
+          docker inspect "$name" --format '{{json .State}}' > "$output/container-state.json"
+          exit "$status"
+      - name: Preserve aggregate technical diagnostics only
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: native-methylaid-qc-${{ github.sha }}
+          path: artifacts/native-methylaid
+          if-no-files-found: error
+          retention-days: 14
