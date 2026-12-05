@@ -31,3 +31,5 @@
 - [T06 — Processed-input qualification and N0 decision](t06_input_n0_20261202/index.md): PR #80 accepted on the tested tree with actual PR and receiving-main artifacts verified. A within-deposit VenomSeq benchmark is selected; CellGemma is skipped for that consumer. Later N1 preparation and scientific/device acceptance remain separate.
 
 - [T06 — N1 preparation and synthetic qualification](t06_n1_preparation_20261202/index.md): PR #81 accepted on the exact tested tree; preparation only. Run-specific N1, institutional and owner-device gates remain open.
+
+- [V01 — Published utilisation, costing and statewide funding feasibility](v01_utilisation_20261205/index.md): PR #94 received with exact-tree native-hook and full receiving-main evidence; report-level preparation only, actual data and scientific gates remain open.
