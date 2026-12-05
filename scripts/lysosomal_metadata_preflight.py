@@ -18,7 +18,7 @@ from urllib.parse import urlencode, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SEED = ROOT / "research/registries/lysosomal-discovery-seeds-2026-12-05.json"
-QUERY = ROOT / "research/registries/lysosomal-methylation-query-manifest-2026-12-05-r3.json"
+QUERY = ROOT / "research/registries/lysosomal-methylation-query-manifest-2026-12-05-r4.json"
 NCBI = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 GEO = "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi"
 PRIDE = "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/"
