@@ -50,9 +50,12 @@ jobs:
           raw = seed.read_bytes()
           records = json.loads(raw)["datasets"]
           ids = [row["accession"] for row in records]
-          assert len(ids) == 22 and len(set(ids)) == len(ids)
-          assert all(re.fullmatch(r"(GSE|PXD)[0-9]+", item) for item in ids)
-          assert all(row["scientific_admission"] == "held" for row in records)
+          if len(ids) != 22 or len(set(ids)) != len(ids):
+              raise ValueError("seed must contain exactly 22 unique accessions")
+          if not all(re.fullmatch(r"(GSE|PXD)[0-9]+", item) for item in ids):
+              raise ValueError("invalid seed accession format")
+          if not all(row["scientific_admission"] == "held" for row in records):
+              raise ValueError("all scientific admission states must be held")
           receipt = {
               "schema_version": 1,
               "scope": "Public project/series identity only; no sample metadata, file lists or molecular files",
@@ -87,7 +90,8 @@ jobs:
               return payload["accession"] == accession
 
           # Synthetic positive and negative preflight; fail closed before network.
-          assert exact_uid({"esearchresult": {"count": "1", "idlist": ["7"]}}) == "7"
+          if exact_uid({"esearchresult": {"count": "1", "idlist": ["7"]}}) != "7":
+              raise ValueError("positive UID fixture failed")
           for fixture in [
               {"esearchresult": {"count": "0", "idlist": []}},
               {"esearchresult": {"count": "2", "idlist": ["7"]}},
@@ -100,10 +104,10 @@ jobs:
               else:
                   raise AssertionError("invalid search fixture accepted")
           fixture = {"result": {"uids": ["7"], "7": {"accession": "GSE1", "entrytype": "GSE"}}}
-          assert geo_matches(fixture, "7", "GSE1")
-          assert not geo_matches(fixture, "7", "GSE2")
-          assert pride_matches({"accession": "PXD1"}, "PXD1")
-          assert not pride_matches({"accession": "PXD1"}, "PXD2")
+          if not geo_matches(fixture, "7", "GSE1") or geo_matches(fixture, "7", "GSE2"):
+              raise ValueError("GEO identity fixtures failed")
+          if not pride_matches({"accession": "PXD1"}, "PXD1") or pride_matches({"accession": "PXD1"}, "PXD2"):
+              raise ValueError("PRIDE identity fixtures failed")
 
           eu = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
           pride = "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/"
