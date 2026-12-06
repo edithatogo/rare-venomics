@@ -7,6 +7,8 @@ on:
       - '.github/workflows/t06-cpic-source.yml'
       - 'tools/catalogue/src/bin/pgx-reference.rs'
       - 'tools/catalogue/tests/pgx_reference.rs'
+      - 'scripts/pgx_reference_compare.jq'
+      - 'scripts/tests/test_pgx_reference_compare.sh'
   workflow_dispatch:
 
 permissions:
@@ -144,7 +146,12 @@ jobs:
         uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         with:
           egress-policy: audit
-      - name: Inspect bounded primary public CPIC reference response
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Exercise the invented-input source comparison contract
+        run: bash scripts/tests/test_pgx_reference_compare.sh
+      - name: Reconcile the primary and bundled CYP3A5 source tables
         shell: bash
         run: |
           set -euo pipefail
@@ -153,23 +160,45 @@ jobs:
           trap 'rm -rf "$work"' EXIT
           receipt="$RUNNER_TEMP/t06-primary-cpic-probe.json"
           url='https://api.cpicpgx.org/v1/diplotype'
+          source_url='https://raw.githubusercontent.com/PharmGKB/PharmCAT/41f21b71886b961b24a00344ef2dad2387aaa0c9/src/main/resources/org/pharmgkb/pharmcat/phenotype/CYP3A5.json'
+          source_hash='3de2ece47c53cbd8923d35e233312b9bedfa6ffffdb27667e6ea441f60088a13'
           jq -n --arg revision "$GITHUB_SHA" --arg url "$url" --arg date "$(date -u +%FT%TZ)" \
-            '{schema_version:1,status:"held_until_verified",source_revision:$revision,url:$url,retrieved_at:$date,query:{genesymbol:"CYP3A5",select:["genesymbol","diplotype","diplotypekey","generesult"],limit:1000},live_api_release_unverified:true,publication:false,scientific_acceptance:false}' > "$receipt"
+            --arg source "$source_url" --arg hash "$source_hash" \
+            '{schema_version:2,status:"held_until_verified",source_revision:$revision,url:$url,retrieved_at:$date,query:{genesymbol:"CYP3A5",select:["genesymbol","diplotype","diplotypekey","generesult"],order:"diplotype.asc",limit:1000},bundled_source_url:$source,bundled_sha256:$hash,live_api_release_unverified:true,publication:false,scientific_acceptance:false}' > "$receipt"
           status=0
           curl --fail --silent --show-error --proto '=https' --connect-timeout 15 --max-time 60 --max-filesize 2097152 \
             --get --data-urlencode 'genesymbol=eq.CYP3A5' --data-urlencode 'select=genesymbol,diplotype,diplotypekey,generesult' \
-            --data-urlencode 'limit=1000' --header 'Prefer: count=exact' --dump-header "$work/headers" --output "$work/primary.json" "$url" || status=$?
-          if test "$status" -eq 0 && jq -e 'type == "array" and length > 0 and length < 1000 and all(.[]; .genesymbol == "CYP3A5" and (.diplotype | type == "string") and (.diplotypekey | type == "object") and (.generesult | type == "string"))' "$work/primary.json" > /dev/null; then
-            jq --arg hash "$(sha256sum "$work/primary.json" | cut -d ' ' -f 1)" \
-              --argjson bytes "$(wc -c < "$work/primary.json")" --argjson rows "$(jq 'length' "$work/primary.json")" \
-              --argjson keys "$(jq '[.[].diplotypekey] | unique | length' "$work/primary.json")" \
-              '.status="bounded_response_observed_not_admitted" | .sha256=$hash | .bytes=$bytes | .rows=$rows | .unique_keys=$keys | .completeness_not_verified=true' "$receipt" > "$work/receipt.json"
-          else
+            --data-urlencode 'order=diplotype.asc' --data-urlencode 'limit=1000' --header 'Prefer: count=exact' \
+            --dump-header "$work/headers" --output "$work/primary.json" "$url" || status=$?
+          if test "$status" -ne 0 || ! jq -e 'type == "array" and length > 0 and length < 1000' "$work/primary.json" > /dev/null; then
             jq --argjson status "$status" '.status="held_access_or_schema" | .curl_exit=$status' "$receipt" > "$work/receipt.json"
+            mv "$work/receipt.json" "$receipt"
+            cat "$receipt"
+            exit 0
+          fi
+          rows=$(jq 'length' "$work/primary.json")
+          range=$(awk 'tolower($1)=="content-range:" {sub(/\r$/, "", $NF); value=$NF} END {print value}' "$work/headers")
+          jq --arg hash "$(sha256sum "$work/primary.json" | cut -d ' ' -f 1)" \
+            --argjson bytes "$(wc -c < "$work/primary.json")" --argjson rows "$rows" --arg range "$range" \
+            '.sha256=$hash | .bytes=$bytes | .rows=$rows | .content_range=$range | .status="held_incomplete_range"' "$receipt" > "$work/receipt.json"
+          mv "$work/receipt.json" "$receipt"
+          if test "$range" != "0-$((rows - 1))/$rows"; then
+            cat "$receipt"
+            exit 0
+          fi
+          curl --fail --silent --show-error --proto '=https' --connect-timeout 15 --max-time 60 --max-filesize 131072 --output "$work/bundled.json" "$source_url"
+          test "$(wc -c < "$work/bundled.json")" -eq 7014
+          test "$(sha256sum "$work/bundled.json" | cut -d ' ' -f 1)" = "$source_hash"
+          test "$(git hash-object "$work/bundled.json")" = 'ba8c52e155d7c214e236aba316eaf1dcb06496db'
+          if jq -e --slurpfile primary "$work/primary.json" -f scripts/pgx_reference_compare.jq "$work/bundled.json" > "$work/comparison.json"; then
+            jq --slurpfile comparison "$work/comparison.json" \
+              '.status=$comparison[0].status | .query_complete_at_retrieval=true | .comparison=$comparison[0]' "$receipt" > "$work/receipt.json"
+          else
+            jq '.status="held_invalid_reference_keys" | .query_complete_at_retrieval=true' "$receipt" > "$work/receipt.json"
           fi
           mv "$work/receipt.json" "$receipt"
           cat "$receipt"
-      - name: Preserve source-probe disposition only
+      - name: Preserve source comparison disposition only
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
