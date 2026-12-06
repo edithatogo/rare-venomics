@@ -5,7 +5,9 @@ use sha2::{Digest, Sha256};
 use std::{collections::BTreeMap, fs::File, io::Read, path::PathBuf, process::ExitCode};
 
 #[derive(Parser)]
-#[command(about = "Read-only reference replay and bounded CYP3A5 lookup; not clinical interpretation")]
+#[command(
+    about = "Read-only reference replay and bounded CYP3A5 lookup; not clinical interpretation"
+)]
 struct Args {
     #[arg(long)]
     reference: PathBuf,
