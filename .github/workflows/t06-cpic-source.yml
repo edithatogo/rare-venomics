@@ -8,6 +8,10 @@ on:
       - 'tools/catalogue/src/bin/pgx-reference.rs'
       - 'tools/catalogue/tests/pgx_reference.rs'
       - 'scripts/pgx_reference_compare.jq'
+      - 'scripts/pgx_cpic_catalogue.jq'
+      - 'scripts/pgx_cpic_corpus.sh'
+      - 'scripts/tests/test_pgx_cpic_catalogue.sh'
+      - 'scripts/tests/test_pgx_cpic_corpus.sh'
       - 'scripts/tests/test_pgx_reference_compare.sh'
       - 'scripts/pgx_workbook_reference.py'
       - 'scripts/tests/test_pgx_workbook_reference.py'
@@ -446,5 +450,34 @@ jobs:
         with:
           name: t06-primary-cpic-workbook-${{ matrix.gene }}-${{ github.sha }}
           path: ${{ runner.temp }}/t06-primary-cpic-workbook.json
+          if-no-files-found: error
+          retention-days: 14
+
+  primary-cpic-corpus:
+    if: >-
+      github.repository == 'edithatogo/rare-venomics' &&
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' ||
+      github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Test catalogue and transport boundaries without network
+        run: |
+          bash scripts/tests/test_pgx_cpic_catalogue.sh
+          bash scripts/tests/test_pgx_cpic_corpus.sh
+      - name: Enumerate CPIC catalogue and qualify eligible reference workbooks in bulk
+        run: bash scripts/pgx_cpic_corpus.sh "$RUNNER_TEMP/t06-cpic-corpus.json"
+      - name: Preserve catalogue and per-object qualification receipts only
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: t06-cpic-corpus-${{ github.sha }}
+          path: ${{ runner.temp }}/t06-cpic-corpus.json
           if-no-files-found: error
           retention-days: 14
