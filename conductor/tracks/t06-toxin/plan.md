@@ -215,3 +215,11 @@ Initial #122 comparison observed complete primary CYP3A5 query (21 rows; Content
 ### 6 December — semantic agreement received; selected primary workbook panel
 
 #124 merged: [actual receipt](../../../research/qualification/t06-primary-pgx-replay-2026-12-06.md) records exact agreement across 21 CYP3A5 keys and labels from the dated workbook, primary API and bundled source. Reuse the existing read-only workbook job for CYP3A5 plus TPMT, NUDT15 and DPYD, with independent dated artifact identity/hash/structural receipts and per-source holds. Source acquisition only; qualify each actual representation before extending native lookup, especially non-simple call and activity-score semantics. Keep both T06 source/reference milestones in progress and clinical tasks conditional. No data publication or independent clinical validation; HF permission hold remains.
+
+### 6 December — four primary sources received; literal shape qualification
+
+#125 merged: [actual per-gene acquisition receipt and profile candidate](../../../research/qualification/t06-primary-pgx-replay-2026-12-06.md) records four dated workbooks, exact source hashes and valid containers. Reuse the fixed matrix and existing workbook reader to profile only exact pinned files, counting format/label presence, duplicates and score-column occupancy. Aggregate receipt only; hold unsupported or invalid formats, do not generalise native clinical interpretation. Parent source/reference milestones remain in progress; all clinical tasks remain conditional, no dependency-edge change or HF publication.
+
+### 6 December — observed panel shape results and formatting correction
+
+#126 actual profiles: CYP3A5 21/21 and NUDT15 276/276 simple pairs; TPMT 1081/1225 and DPYD 0/3570. Exact source hashes verified, no duplicate simple keys or invalid labels. [Receipt and formatting hold](../../../research/qualification/t06-primary-pgx-replay-2026-12-06.md) records the sole failed strict check and formatting-only correction; fresh verification required. Select NUDT15 for the next bounded primary reference comparison after receiving the repaired PR. Keep mixed/unsupported representations held and all broader scientific gates unchanged.

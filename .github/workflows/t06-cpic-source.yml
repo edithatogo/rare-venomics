@@ -11,6 +11,7 @@ on:
       - 'scripts/tests/test_pgx_reference_compare.sh'
       - 'scripts/pgx_workbook_reference.py'
       - 'scripts/tests/test_pgx_workbook_reference.py'
+      - 'scripts/tests/test_pgx_panel_profile.py'
       - 'scripts/lysosomal_workbook_design.py'
       - 'scripts/lysosomal_workbook_structure.py'
   workflow_dispatch:
@@ -156,7 +157,7 @@ jobs:
       - name: Exercise the invented-input source comparison contract
         run: |
           bash scripts/tests/test_pgx_reference_compare.sh
-          python3 -m unittest discover -s scripts/tests -p test_pgx_workbook_reference.py -v
+          python3 -m unittest discover -s scripts/tests -p 'test_pgx*.py' -v
       - name: Reconcile the primary and bundled CYP3A5 source tables
         shell: bash
         run: |
@@ -288,6 +289,9 @@ jobs:
         uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         with:
           egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
       - name: Discover and qualify one dated primary pharmacogene workbook
         shell: bash
         env:
@@ -372,6 +376,68 @@ jobs:
           except (zipfile.BadZipFile, RuntimeError, ValueError, OSError) as exc:
               receipt["structure_hold"] = type(exc).__name__
           receipt_path.write_text(json.dumps(receipt, indent=2) + "\n")
+          PY
+          # Reuse the existing literal reader, only after exact prior source identity.
+          PYTHONPATH=scripts python3 - "$work/source.xlsx" "$receipt" "$GENE" <<'PY'
+          import json
+          import sys
+          import xml.etree.ElementTree as ET
+          import zipfile
+          from itertools import islice
+          from pathlib import Path
+
+          from lysosomal_workbook_design import iter_rows, literal, prepare
+          from lysosomal_workbook_structure import sheet_targets, xml
+          from pgx_workbook_reference import profile_diplotypes
+
+          source, receipt_path = map(Path, sys.argv[1:3])
+          gene = sys.argv[3]
+          receipt = json.loads(receipt_path.read_text())
+          pins = {
+              "CYP3A5": (1405719, 5335, "c3ed80d15a2def3b4cfdba635437f8e52ab436a920bbf6712288e4f904498ae1"),
+              "TPMT": (1405731, 29239, "d4940877c682e7a30ff3e180710b23b64f34418018536a758dd5eeccc491211a"),
+              "NUDT15": (1405725, 10516, "a32bb38898006838544f21c209b2889f6acac6ecb1ed3c17a7b9c91614078399"),
+              "DPYD": (1405721, 79493, "3634bd0ad1f92d2ac7a3acc081a840c6f72b02027bb78b3cc556e9e9401fbfa8"),
+          }
+          artifact_id, size, digest = pins[gene]
+          expected_url = (
+              "https://files.cpicpgx.org/data/report/2026-10-26/diplotype_phenotype/"
+              f"{gene}_Diplotype_Phenotype_Table.xlsx"
+          )
+          profile = {"status": "held_pinned_source_identity", "native_support_admitted": False,
+                     "scientific_acceptance": False}
+          if (receipt.get("status") == "dated_workbook_bytes_observed_not_admitted" and
+              receipt["artifact"]["id"] == artifact_id and receipt["artifact"]["url"] == expected_url and
+              receipt["workbook_bytes"] == size and receipt["workbook_sha256"] == digest):
+              try:
+                  with zipfile.ZipFile(source) as book:
+                      sheets, strings = prepare(book)
+                      selected = [target for name, state, target in sheet_targets(book)
+                                  if name == "Diplotypes" and state == "visible"]
+                      if len(selected) != 1 or sheets.get("Diplotypes") != selected[0]:
+                          raise ValueError("unexpected visible worksheet")
+                      target = selected[0]
+                      xml(book, target)
+                      rows = list(islice(iter_rows(book, target, strings), 10001))
+                      if len(rows) > 10000 or any(token[2] is not None or token[0] == "e"
+                                                  for _, cells in rows for token in cells.values()):
+                          raise ValueError("worksheet budget, formula or error-cell hold")
+                      # Score occupancy only, not the value or an activity-score interpretation.
+                      projected = []
+                      for number, cells in rows:
+                          row = {column: literal(token) for column, token in cells.items()}
+                          score = cells.get(2)
+                          if number > 1 and score is not None and score[1] not in (None, ""):
+                              row[2] = "present"
+                          projected.append((number, row))
+                      profile = profile_diplotypes(projected, gene)
+                      profile["pinned_source_verified"] = True
+              except (ValueError, KeyError, ET.ParseError, zipfile.BadZipFile, RuntimeError, OSError) as exc:
+                  profile = {"status": "held_workbook_profile", "error_type": type(exc).__name__,
+                             "pinned_source_verified": True, "native_support_admitted": False,
+                             "scientific_acceptance": False}
+          receipt["source_profile"] = profile
+          receipt_path.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
           PY
           cat "$receipt"
       - name: Preserve dated source identity and integrity receipt only

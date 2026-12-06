@@ -51,3 +51,69 @@ def project_diplotypes(
     if not records:
         raise ValueError("empty diplotype worksheet")
     return {"gene": "CYP3A5", "version": "2026-10-26", "diplotypes": records}
+
+
+def profile_diplotypes(
+    rows: Iterable[tuple[int, Mapping[int, str | None]]], gene: str
+) -> dict[str, object]:
+    """Count literal source shapes, without emitting reference keys or labels."""
+    if gene not in {"CYP3A5", "TPMT", "NUDT15", "DPYD"}:
+        raise ValueError("unselected reference gene")
+    iterator = iter(rows)
+    header = {**HEADER, 1: f"{gene} Diplotype"}
+    if next(iterator, None) != (1, header):
+        raise ValueError("unexpected diplotype worksheet header")
+    counts = dict.fromkeys(
+        (
+            "rows",
+            "simple_pairs",
+            "non_simple_or_missing_pairs",
+            "duplicate_simple_pairs",
+            "invalid_label_rows",
+            "unexpected_column_rows",
+            "noncontiguous_rows",
+            "activity_score_present_rows",
+        ),
+        0,
+    )
+    seen: set[str] = set()
+    prefix = f"{gene} "
+    previous = 1
+    for number, row in iterator:
+        counts["rows"] += 1
+        counts["noncontiguous_rows"] += int(number != previous + 1)
+        previous = number
+        counts["unexpected_column_rows"] += int(not row.keys() <= HEADER.keys())
+        counts["activity_score_present_rows"] += int(row.get(2) not in (None, ""))
+        pair, label = row.get(1), row.get(3)
+        counts["invalid_label_rows"] += int(
+            label is None or not label.startswith(prefix) or not label.removeprefix(prefix).strip()
+        )
+        if pair is None or re.fullmatch(r"\*[0-9]+/\*[0-9]+", pair) is None:
+            counts["non_simple_or_missing_pairs"] += 1
+            continue
+        counts["simple_pairs"] += 1
+        key = "/".join(sorted(pair.split("/")))
+        counts["duplicate_simple_pairs"] += int(key in seen)
+        seen.add(key)
+    if not counts["rows"]:
+        raise ValueError("empty diplotype worksheet")
+    invalid = any(
+        counts[field]
+        for field in (
+            "non_simple_or_missing_pairs",
+            "duplicate_simple_pairs",
+            "invalid_label_rows",
+            "unexpected_column_rows",
+            "noncontiguous_rows",
+        )
+    )
+    return {
+        "gene": gene,
+        **counts,
+        "status": (
+            "held_non_simple_or_invalid_shape" if invalid else "simple_literal_shape_observed"
+        ),
+        "native_support_admitted": False,
+        "scientific_acceptance": False,
+    }
