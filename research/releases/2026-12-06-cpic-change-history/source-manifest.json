@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "kind": "external_reference_preservation_candidate",
+  "repo_id": "edithatogo/rare-omics-atlas",
+  "release_id": "2026-12-06-cpic-change-history",
+  "source_repository": "https://github.com/cpicpgx/cpic-data",
+  "source_tag": "v1.61.0",
+  "source_revision": "bb3fe1ff0513e1bd3aac396ef273ccfeb1601137",
+  "license": "CC0-1.0",
+  "license_url": "https://github.com/cpicpgx/cpic-data/blob/bb3fe1ff0513e1bd3aac396ef273ccfeb1601137/LICENSE.md",
+  "attribution": "Clinical Pharmacogenetics Implementation Consortium (CPIC), ClinPGx; v1.61.0, accessed 2026-12-06. Retain exact upstream notice and update disclaimer; no endorsement.",
+  "scope": "Original public CPIC data change history and licensing notice only. No full database, patient data, clinical decisions, scientific analysis or clinical validation.",
+  "publication_status": "candidate_requires_reviewed_receiving_main_and_actual_source_hash_replay",
+  "observed_hub_parent": "3f1cb8e64d8e31e7e40773441ba6266714569d05",
+  "objects": [
+    {
+      "source_file": "data.tsv",
+      "path_in_repo": "bronze/reference/cpic/v1.61.0/data.tsv",
+      "size_bytes": 96885,
+      "sha256": "bc55df6a89545c424569b6a10b48718546561921cbacd4f713583d4b67a98d16",
+      "git_blob": "18f05f995c61e1c9f73aa9decf18b4f829ceffd3"
+    },
+    {
+      "source_file": "LICENSE.md",
+      "path_in_repo": "bronze/reference/cpic/v1.61.0/LICENSE.md",
+      "size_bytes": 3234,
+      "sha256": "7d578cb313faefacd8e506dd49ed646af6c2f3743f1218f35adddcdb9025e5a3",
+      "git_blob": "81c504256332202d6527205483ab3de8789a82cc"
+    }
+  ],
+  "generated_paths": [
+    "releases/2026-12-06-cpic-change-history/manifest.json",
+    "releases/2026-12-06-cpic-change-history/provenance.json"
+  ],
+  "observed_source_structure": {
+    "physical_lines_excluding_header": 933,
+    "dated_four_field_lines": 907,
+    "continuation_lines": 26,
+    "patient_or_contact_pattern_review_candidates": 0,
+    "limitations": "Physical-line review, not a count of parsed change events or an exhaustive disclosure scan."
+  },
+  "excluded": [
+    {
+      "source": "https://files.cpicpgx.org/data/database/cpic_db_dump-v1.61.0.sql.gz",
+      "reason": "Local DNS failure; no bytes/rights/scope/integrity verification. Separate source decision; never execute SQL as an acquisition test."
+    }
+  ]
+}
