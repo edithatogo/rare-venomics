@@ -29,4 +29,18 @@ if compare "$work/primary.json" "$work/changed-bundled.json" > /dev/null 2>&1; t
   printf '%s\n' 'Unexpected acceptance of nested bundled key' >&2
   exit 1
 fi
-printf '%s\n' '14 invented-input comparison checks passed'
+# A dated primary workbook is not the bundled source edition.
+jq '.version = "2026-10-26"' "$work/bundled.json" > "$work/dated.json"
+jq -e --arg reference_version '2026-10-26' --slurpfile primary "$work/primary.json" \
+  -f "$root/scripts/pgx_reference_compare.jq" "$work/dated.json" \
+  | jq -e '.status == "exact_source_agreement" and .matching_labels == 2' > /dev/null
+if compare "$work/primary.json" "$work/dated.json" > /dev/null 2>&1; then
+  printf '%s\n' 'Unexpected acceptance of changed reference version' >&2
+  exit 1
+fi
+if jq -e --arg reference_version '2026-10-25' --slurpfile primary "$work/primary.json" \
+  -f "$root/scripts/pgx_reference_compare.jq" "$work/dated.json" > /dev/null 2>&1; then
+  printf '%s\n' 'Unexpected acceptance of wrong dated reference version' >&2
+  exit 1
+fi
+printf '%s\n' '17 invented-input comparison checks passed'

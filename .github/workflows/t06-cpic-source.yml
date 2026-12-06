@@ -9,6 +9,10 @@ on:
       - 'tools/catalogue/tests/pgx_reference.rs'
       - 'scripts/pgx_reference_compare.jq'
       - 'scripts/tests/test_pgx_reference_compare.sh'
+      - 'scripts/pgx_workbook_reference.py'
+      - 'scripts/tests/test_pgx_workbook_reference.py'
+      - 'scripts/lysosomal_workbook_design.py'
+      - 'scripts/lysosomal_workbook_structure.py'
   workflow_dispatch:
 
 permissions:
@@ -150,7 +154,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Exercise the invented-input source comparison contract
-        run: bash scripts/tests/test_pgx_reference_compare.sh
+        run: |
+          bash scripts/tests/test_pgx_reference_compare.sh
+          python3 -m unittest discover -s scripts/tests -p test_pgx_workbook_reference.py -v
       - name: Reconcile the primary and bundled CYP3A5 source tables
         shell: bash
         run: |
@@ -197,6 +203,65 @@ jobs:
             jq '.status="held_invalid_reference_keys" | .query_complete_at_retrieval=true' "$receipt" > "$work/receipt.json"
           fi
           mv "$work/receipt.json" "$receipt"
+          # Compare the separately qualified dated workbook to the same complete primary response.
+          workbook_url='https://files.cpicpgx.org/data/report/2026-10-26/diplotype_phenotype/CYP3A5_Diplotype_Phenotype_Table.xlsx'
+          workbook_hash='c3ed80d15a2def3b4cfdba635437f8e52ab436a920bbf6712288e4f904498ae1'
+          jq --arg url "$workbook_url" --arg hash "$workbook_hash" \
+            '.workbook_semantics={status:"held_primary_schema",reference_role:"dated_primary_workbook",source_url:$url,expected_sha256:$hash,expected_bytes:5335,edition:"2026-10-26",artifact_id:1405719,publication:false,scientific_acceptance:false}' "$receipt" > "$work/receipt.json"
+          mv "$work/receipt.json" "$receipt"
+          if jq -e '.status == "exact_source_agreement" or .status == "source_disagreement"' "$receipt" > /dev/null; then
+            state='held_workbook_transfer_or_identity'
+            if curl --fail --silent --show-error --proto '=https' --connect-timeout 15 --max-time 60 --max-filesize 5335 --output "$work/dated.xlsx" "$workbook_url" &&
+              test "$(wc -c < "$work/dated.xlsx")" -eq 5335 &&
+              test "$(sha256sum "$work/dated.xlsx" | cut -d ' ' -f 1)" = "$workbook_hash"; then
+              state='held_workbook_projection'
+              if PYTHONPATH=scripts python3 - "$work/dated.xlsx" "$work/dated.json" <<'PY'
+          import json
+          import sys
+          import zipfile
+          from itertools import islice
+          from pathlib import Path
+
+          from lysosomal_workbook_design import iter_rows, literal, prepare
+          from lysosomal_workbook_structure import sheet_targets, xml
+          from pgx_workbook_reference import project_diplotypes
+
+          source, output = map(Path, sys.argv[1:])
+          with zipfile.ZipFile(source) as book:
+              # Exact hash checked against the prior CRC-valid, bounded archive receipt.
+              sheets, strings = prepare(book)
+              selected = [target for name, state, target in sheet_targets(book)
+                          if name == "Diplotypes" and state == "visible"]
+              if len(selected) != 1 or sheets.get("Diplotypes") != selected[0]:
+                  raise ValueError("unexpected visible diplotype worksheet identity")
+              target = selected[0]
+              xml(book, target)  # Reject unsupported XML declarations before streaming.
+              rows = list(islice(iter_rows(book, target, strings), 1001))
+              if len(rows) > 1000 or any(token[2] is not None or token[0] == "e"
+                                         for _, cells in rows for token in cells.values()):
+                  raise ValueError("worksheet size, formula or error-cell hold")
+              projected = project_diplotypes(
+                  (number, {column: literal(token) for column, token in cells.items()})
+                  for number, cells in rows
+              )
+          output.write_text(json.dumps(projected), encoding="utf-8")
+          PY
+              then
+                state='held_workbook_comparison'
+                if jq -e --arg reference_version '2026-10-26' --slurpfile primary "$work/primary.json" \
+                  -f scripts/pgx_reference_compare.jq "$work/dated.json" > "$work/dated-comparison.json"; then
+                  jq --slurpfile comparison "$work/dated-comparison.json" \
+                    '.workbook_semantics.status=$comparison[0].status | .workbook_semantics.source_bytes_verified=true | .workbook_semantics.comparison=$comparison[0]' "$receipt" > "$work/receipt.json"
+                  mv "$work/receipt.json" "$receipt"
+                  state=''
+                fi
+              fi
+            fi
+            if test -n "$state"; then
+              jq --arg state "$state" '.workbook_semantics.status=$state' "$receipt" > "$work/receipt.json"
+              mv "$work/receipt.json" "$receipt"
+            fi
+          fi
           cat "$receipt"
       - name: Preserve source comparison disposition only
         if: always()
