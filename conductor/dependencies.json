@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-05",
+  "updated_on": "2026-12-06",
   "interpretation": "Prerequisites are milestone-specific, not an instruction to run every track. Re-run admission for each newly selected dataset/method. Optional extensions are not prerequisites of a qualified fallback. Owner direction 5 December: eligible workloads use free standard public GitHub-hosted runners first. T00.hosted_ci is infrastructure evidence only; every consuming milestone still requires its actual workload-specific execution receipt and applicable source, rights, institutional, N0/N1 and scientific admission. T00.local_runner is an exceptional route only; retain it where inputs actually require local-only transport. Restricted clinical or human-level data are not authorised for hosted processing by this routing change. See research/local-development.md.",
   "milestones": [
     {
@@ -434,6 +434,41 @@
         "T00.strict_code"
       ],
       "scope": "Conditional T05 human rare-disease structural interpretation: prefer existing experimentally resolved reference structures; consider AlphaFold 3 only for benign human disease proteins with separate task-specific admission, rights, independent structural reference, N0/N1 and appropriate trusted device before execution. No toxin or toxin-interaction modelling; no clinical validation from predictions."
+    },
+    {
+      "id": "T06.pgx_reference",
+      "status": "planned",
+      "requires": [
+        "T00.context",
+        "T00.strict_code"
+      ],
+      "scope": "Issue #117: qualify pinned unmodified PharmCAT on invented human pharmacogenomic fixtures; independent expected calls, missing/ambiguous and external-call provenance, release/runtime checksums and applicable CI. No fork or clinical inference."
+    },
+    {
+      "id": "T06.toxicology_sources",
+      "status": "planned",
+      "requires": [
+        "T00.context",
+        "T08.api_catalogue"
+      ],
+      "scope": "Issue #117: assess all sources in conductor/tracks/t06-toxin/reference-resources.md, including wider ClinPGx ecosystem, CTD, T3DB, Tox-Prot, VenomZone, ConoServer, ArachnoServer, VenomsBase, IUPHAR, ClinVar, gnomAD and Open TG-GATEs. T08 source conventions, V01/V02/T01 ownership, source-specific clinical/reference-only dispositions; no resource implementation in planning increment, toxin molecular data integration or clinical admission. Unavailable or held sources do not block unrelated qualified consumers."
+    },
+    {
+      "id": "T06.pgx_benchmark",
+      "status": "conditional",
+      "requires": [
+        "T06.pgx_reference",
+        "T06.toxicology_sources"
+      ],
+      "scope": "Issue #117: independent established human adverse-drug annotation benchmark, N0/N1 and N2, error/abstention and provenance, eligible actual workload receipt; no clinical outcome validation or advice."
+    },
+    {
+      "id": "T06.clinical_susceptibility_feasibility",
+      "status": "conditional",
+      "requires": [
+        "T06.pgx_benchmark"
+      ],
+      "scope": "Issue #117: rare adverse-reaction study metadata and conditional linked human envenomation susceptibility feasibility; separate V01/V02 admission, identifiable linked genotype/exposure/outcomes, rights, institutional and N0/N1/method gates before inference. No toxin activity/binding/sequence-function modelling; hold when absent."
     }
   ],
   "external_gate_resolution": {
