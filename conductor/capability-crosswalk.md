@@ -45,3 +45,7 @@ provider responses through the existing Python runtime and test discovery.
 The [provenance follow-up](../research/qualification/v02-provenance-reconciliation-2026-11-29.md)
 reuses that boundary and corrects the curated interpretation. No new runtime
 dependency, workflow or second catalogue is required.
+
+## Conditional T06 pharmacogenomic reference (6 December 2026)
+
+[Issue #117 and T06 plan](tracks/t06-toxin/plan.md#6-december--upstream-pharmacogenomics-and-clinical-toxicogenomics-issue-117): T06 owns the bounded human PGx reference/receiving benchmark and clinical susceptibility feasibility; use the existing T08 source receipt, V02 reference identity and V01 clinical outcome ownership. Qualify unmodified PharmCAT plus documented external inputs only; defer any custom receiver until an observed gap. CTD and curated venom reference metadata must retain direct/inferred evidence and distinct scientific admission. No new catalogue, service, fork, or scientific stream; no toxin activity/interaction prediction. Keep the existing T02 priority and VenomSeq scope.
