@@ -235,3 +235,7 @@ Initial #122 comparison observed complete primary CYP3A5 query (21 rows; Content
 ### 6 December — corpus representation receipt and shared export fidelity
 
 #128 merged; [observed profile and next fidelity candidate](../../../research/qualification/t06-primary-pgx-replay-2026-12-06.md) records all 15 pinned sources, 107328 rows (20237 simple), seven fully simple tables. Run one corpus-wide export comparison with exact paginated primary source receipts, simple pair key validation and literal-only non-simple representation comparison. Preserve row-group holds and aggregate differences; no source-only normalisation, activity-score inference, clinical admission or new native consumer until actual evidence. No per-gene adapters or new dependency. Integrate bounded PR against receiving main, then decide shared reference consumer from actual source dispositions; retain scientific gates and HF publication hold.
+
+### 6 December — corpus fidelity received; aggregate native replay
+
+#129 merged: [actual receipt and shared replay candidate](../../../research/qualification/t06-primary-pgx-replay-2026-12-06.md). All 15 pinned reference exports matched 107328 rows. Reuse the existing Rust resolver for one-load aggregate replay of qualified simple rows, explicit source identity and literal-only holds; existing single-call scope remains unchanged. Actual replay and receiving gates required; all parent milestones and clinical prerequisites remain open, HF publication held.

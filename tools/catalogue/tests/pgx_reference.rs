@@ -116,3 +116,64 @@ fn lookup_retains_unknowns_and_rejects_invalid_tables() {
     rejected(call(&digest, "*1/*1", "invented-test-v1"));
     fs::remove_dir_all(root).unwrap();
 }
+
+#[test]
+fn replay_checks_complete_simple_tables_without_extending_single_call_scope() {
+    let root = std::env::temp_dir().join(format!(
+        "pgx-replay-{}-{}",
+        std::process::id(),
+        SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos()
+    ));
+    fs::create_dir(&root).unwrap();
+    let path = root.join("reference.json");
+    let call = |gene: &str, mode: &[&str], table: &Value| -> Output {
+        let data = serde_json::to_vec(table).unwrap();
+        fs::write(&path, &data).unwrap();
+        let digest = hash(&data);
+        Command::new(env!("CARGO_BIN_EXE_pgx-reference"))
+            .arg("--reference")
+            .arg(&path)
+            .args(["--sha256", &digest, "--source-version", "invented-test-v1"])
+            .args(["--gene", gene])
+            .args(mode)
+            .output()
+            .unwrap()
+    };
+    let mut table = fixture();
+    for gene in ["CYP3A5", "SYNTHETIC", "SYNTHETIC2"] {
+        table["gene"] = json!(gene);
+        let output = call(gene, &["--replay"], &table);
+        assert!(output.status.success());
+        let receipt: Value = serde_json::from_slice(&output.stdout).unwrap();
+        assert_eq!(receipt["status"], "reference_replay_observed");
+        assert_eq!(receipt["gene"], gene);
+        assert_eq!(receipt["reference_rows"], 2);
+        assert_eq!(receipt["expected_lookups"], 4);
+        assert_eq!(receipt["matching_lookups"], 4);
+        assert_eq!(receipt["mismatches"], 0);
+        assert_eq!(receipt["analysis_admitted"], false);
+        assert_eq!(receipt["source_claims_verified"], false);
+        assert!(receipt.get("phenotype").is_none());
+        assert!(receipt.get("query_diplotype").is_none());
+    }
+    table["gene"] = json!("SYNTHETIC");
+    for (gene, mode) in [
+        ("SYNTHETIC", &["--diplotype", "*1/*1"][..]),
+        ("OTHER", &["--replay"][..]),
+        ("SYNTHETIC", &["--replay", "--diplotype", "*1/*1"][..]),
+        ("SYNTHETIC", &[][..]),
+    ] {
+        assert!(!call(gene, mode, &table).status.success());
+    }
+    for gene in ["", "lowercase", "2BAD", "A-B", "ABCDEFGHIJKLMNOPQRSTU"] {
+        table["gene"] = json!(gene);
+        assert!(!call(gene, &["--replay"], &table).status.success());
+    }
+    table["gene"] = json!("SYNTHETIC");
+    table["diplotypes"][0]["diplotype"] = json!("other/literal");
+    assert!(!call("SYNTHETIC", &["--replay"], &table).status.success());
+    fs::remove_dir_all(root).unwrap();
+}

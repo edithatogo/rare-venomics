@@ -199,3 +199,12 @@ qualification and scientific admission remain separate; unknown/complex calls
 must not become reference calls. No Java/PharmCAT execution required for the
 native lookup. Upstream PharmCAT remains an optional independently qualified
 comparison for complex calling, not a production dependency.
+
+### Shared aggregate reference replay
+
+`--replay --gene <expected-symbol>` checks every supplied simple reference row
+in both allele orders after a single validated table load. It emits aggregate
+counts, identity and input hash only. Additional genes are qualification-only;
+single-call lookup remains CYP3A5. The corpus workflow supplies an ephemeral
+simple-row projection only after exact primary/dated-workbook agreement and
+records non-simple rows as held. Replay is not clinical or scientific admission.
