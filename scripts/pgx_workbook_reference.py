@@ -111,7 +111,9 @@ def profile_diplotypes(
     return {
         "gene": gene,
         **counts,
-        "status": "held_non_simple_or_invalid_shape" if invalid else "simple_literal_shape_observed",
+        "status": (
+            "held_non_simple_or_invalid_shape" if invalid else "simple_literal_shape_observed"
+        ),
         "native_support_admitted": False,
         "scientific_acceptance": False,
     }
