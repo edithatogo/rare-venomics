@@ -50,3 +50,16 @@ def literal_baseline(
                 )
         predictions[name, field] = matches[0] if len(matches) == 1 else None
     return predictions
+
+
+def supplemented_baseline(
+    documents: dict[str, Document],
+    units: set[tuple[str, str]],
+    observations: Facts,
+    rules: dict[str, tuple[LiteralRule, ...]],
+) -> Facts:
+    """Supplement omitted units only; preserve structured facts and explicit nulls."""
+    if any(documents[name].partition != "evaluation" for name, _ in units):
+        raise ValueError("baseline units must be in the evaluation partition")
+    structured = structured_only(units, observations)
+    return structured | literal_baseline(documents, units - structured.keys(), rules)
