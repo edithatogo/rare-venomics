@@ -50,7 +50,7 @@ while IFS= read -r item; do
   fi
   attempted=$((attempted + 1))
   path="$work/source.xlsx"
-  rm -f "$path"
+  rm -f "$path" "$work/literal-reference.json" "$work/fidelity.json"
   if ! http=$(curl --fail --silent --show-error --proto '=https' --connect-timeout 15 --max-time 60 --max-filesize 2097152 --output "$path" --write-out '%{http_code}' "$url") || [[ $http != 200 ]]; then
     update --argjson id "$id" '(.files[]|select(.id==$id)).status="held_transfer"'
     continue
@@ -92,7 +92,7 @@ PY
         .latest_change == $item.latest_change and .size_bytes == $result[0].size_bytes and
         .sha256 == $result[0].sha256)
     ' "$pins" >/dev/null; then
-      PYTHONPATH="$root/scripts" python3 - "$path" "$work/file.json" "$(jq -er '.gene' <<< "$item")" <<'PYPROFILE'
+      PYTHONPATH="$root/scripts" python3 - "$path" "$work/file.json" "$(jq -er '.gene' <<< "$item")" "$work/literal-reference.json" <<'PYPROFILE'
 import json
 import sys
 import xml.etree.ElementTree as ET
@@ -106,6 +106,7 @@ from pgx_workbook_reference import profile_diplotypes
 
 source, output = map(Path, sys.argv[1:3])
 gene = sys.argv[3]
+literal_reference = Path(sys.argv[4])
 result = json.loads(output.read_text())
 try:
     with zipfile.ZipFile(source) as book:
@@ -128,6 +129,16 @@ try:
                 row[2] = "present"
             projected.append((number, row))
         profile = profile_diplotypes(projected, gene)
+        # Ephemeral literal projection only; no genotype inference or score calculation.
+        if not any(profile[field] for field in (
+            "missing_pairs", "invalid_label_rows", "unexpected_column_rows", "noncontiguous_rows"
+        )):
+            edition = "2026-10-26"  # fixed observed pin-register edition
+            literal_reference.write_text(json.dumps({
+                "gene": gene, "version": edition,
+                "rows": [{"diplotype": row.get(1), "source_label": row.get(3)}
+                         for _, row in projected[1:]],
+            }), encoding="utf-8")
 except (ValueError, KeyError, ET.ParseError, zipfile.BadZipFile, RuntimeError, OSError) as exc:
     profile = {"status": "held_workbook_profile", "error_type": type(exc).__name__,
                "native_support_admitted": False, "scientific_acceptance": False}
@@ -135,6 +146,27 @@ profile["pinned_source_verified"] = True
 result["source_profile"] = profile
 output.write_text(json.dumps(result), encoding="utf-8")
 PYPROFILE
+      if [[ -f "$work/literal-reference.json" ]] && jq -e '
+        .source_profile.status == "simple_literal_shape_observed" or
+        .source_profile.status == "held_non_simple_or_invalid_shape"
+      ' "$work/file.json" >/dev/null; then
+        # A failed primary request or comparison leaves a scoped disposition, not a successful result.
+        if ! bash "$root/scripts/pgx_cpic_fidelity.sh" "$(jq -er '.gene' <<< "$item")" '2026-10-26' \
+          "$work/literal-reference.json" "$work/fidelity.json"; then
+          echo "Primary comparison held for artifact $id" >&2
+        fi
+        if ! jq -e 'type == "object" and (.status | type == "string")' "$work/fidelity.json" >/dev/null 2>&1; then
+          printf '%s\n' '{"status":"held_fidelity_execution","scientific_acceptance":false,"native_support_admitted":false}' > "$work/fidelity.json"
+        fi
+        jq --slurpfile fidelity "$work/fidelity.json" '.reference_fidelity=$fidelity[0]' \
+          "$work/file.json" > "$work/profile.json"
+        mv "$work/profile.json" "$work/file.json"
+        rm -f "$work/literal-reference.json"
+      else
+        jq '.reference_fidelity={status:"held_projection",scientific_acceptance:false,native_support_admitted:false}' \
+          "$work/file.json" > "$work/profile.json"
+        mv "$work/profile.json" "$work/file.json"
+      fi
     else
       jq '.source_profile={status:"held_unpinned_source",native_support_admitted:false,scientific_acceptance:false}' "$work/file.json" > "$work/profile.json"
       mv "$work/profile.json" "$work/file.json"
@@ -142,5 +174,5 @@ PYPROFILE
   fi
   update --argjson id "$id" --slurpfile result "$work/file.json" '(.files[]|select(.id==$id)) += $result[0]'
 done < <(jq -c '.[] | select(.status=="eligible_reference_workbook")' "$work/selection.json")
-update --argjson attempted "$attempted" --argjson bytes "$bytes" '.status="corpus_acquisition_observed" | .attempted=$attempted | .downloaded_bytes=$bytes | .status_counts=(.files|group_by(.status)|map({key:.[0].status,value:length})|from_entries) | .profile_counts=([.files[]|.source_profile.status // empty]|group_by(.)|map({key:.[0],value:length})|from_entries)'
-jq '{status,catalogue_count,attempted,downloaded_bytes,status_counts,profile_counts}' "$receipt"
+update --argjson attempted "$attempted" --argjson bytes "$bytes" '.status="corpus_acquisition_observed" | .attempted=$attempted | .downloaded_bytes=$bytes | .status_counts=(.files|group_by(.status)|map({key:.[0].status,value:length})|from_entries) | .profile_counts=([.files[]|.source_profile.status // empty]|group_by(.)|map({key:.[0],value:length})|from_entries) | .fidelity_counts=([.files[]|.reference_fidelity.status // empty]|group_by(.)|map({key:.[0],value:length})|from_entries)'
+jq '{status,catalogue_count,attempted,downloaded_bytes,status_counts,profile_counts,fidelity_counts}' "$receipt"

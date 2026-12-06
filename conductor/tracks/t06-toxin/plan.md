@@ -231,3 +231,7 @@ Initial #122 comparison observed complete primary CYP3A5 query (21 rows; Content
 ### 6 December — actual bulk census and dependent profile
 
 #127 actual source run enumerated 785 catalogue entries and acquired all 15 eligible dated reference workbooks, one identity hold. [Corpus receipt and pinned profile contract](../../../research/qualification/t06-primary-pgx-replay-2026-12-06.md). Profile entire selected corpus by representation class, using exact observed pin register and existing reader; no fixed gene list or new clinical inference. Child depends on #127; receive into main only after serial exact-base checks. Both parent milestones remain active, all conditional research gates retained.
+
+### 6 December — corpus representation receipt and shared export fidelity
+
+#128 merged; [observed profile and next fidelity candidate](../../../research/qualification/t06-primary-pgx-replay-2026-12-06.md) records all 15 pinned sources, 107328 rows (20237 simple), seven fully simple tables. Run one corpus-wide export comparison with exact paginated primary source receipts, simple pair key validation and literal-only non-simple representation comparison. Preserve row-group holds and aggregate differences; no source-only normalisation, activity-score inference, clinical admission or new native consumer until actual evidence. No per-gene adapters or new dependency. Integrate bounded PR against receiving main, then decide shared reference consumer from actual source dispositions; retain scientific gates and HF publication hold.

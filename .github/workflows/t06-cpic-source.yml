@@ -11,6 +11,10 @@ on:
       - 'research/registries/t06-cpic-corpus-pins-2026-12-06.json'
       - 'scripts/pgx_cpic_catalogue.jq'
       - 'scripts/pgx_cpic_corpus.sh'
+      - 'scripts/pgx_cpic_fidelity.sh'
+      - 'scripts/pgx_cpic_literal_compare.jq'
+      - 'scripts/tests/test_pgx_cpic_fidelity.sh'
+      - 'scripts/tests/test_pgx_cpic_literal_compare.sh'
       - 'scripts/tests/test_pgx_cpic_catalogue.sh'
       - 'scripts/tests/test_pgx_cpic_corpus.sh'
       - 'scripts/tests/test_pgx_reference_compare.sh'
@@ -472,8 +476,10 @@ jobs:
         run: |
           bash scripts/tests/test_pgx_cpic_catalogue.sh
           bash scripts/tests/test_pgx_cpic_corpus.sh
+          bash scripts/tests/test_pgx_cpic_literal_compare.sh
+          bash scripts/tests/test_pgx_cpic_fidelity.sh
           python3 -m unittest discover -s scripts/tests -p 'test_pgx*.py' -v
-      - name: Enumerate CPIC catalogue and qualify eligible reference workbooks in bulk
+      - name: Enumerate, profile and compare pinned clinical reference exports in bulk
         run: bash scripts/pgx_cpic_corpus.sh "$RUNNER_TEMP/t06-cpic-corpus.json"
       - name: Preserve catalogue and per-object qualification receipts only
         if: always()
