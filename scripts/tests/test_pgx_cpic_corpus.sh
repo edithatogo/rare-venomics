@@ -45,7 +45,7 @@ with zipfile.ZipFile(sys.argv[1], "w") as book:
         book.writestr(name, "<fixture/>")
 PY
 bash "$root/scripts/pgx_cpic_corpus.sh" "$work/receipt.json" >/dev/null
-jq -e '.status=="corpus_acquisition_observed" and .catalogue_count==201 and (.pages|length)==2 and .attempted==2 and .status_counts.reference_bytes_observed_not_admitted==1 and .status_counts.held_workbook_structure==1 and .status_counts.metadata_only_other_type==199 and .publication==false' "$work/receipt.json" >/dev/null
+jq -e '.status=="corpus_acquisition_observed" and .catalogue_count==201 and (.pages|length)==2 and .attempted==2 and .status_counts.reference_bytes_observed_not_admitted==1 and .status_counts.held_workbook_structure==1 and .status_counts.metadata_only_other_type==199 and .profile_counts.held_unpinned_source==1 and .publication==false' "$work/receipt.json" >/dev/null
 for range in '200-200/202' '199-199/201' '200-200/*' '0200-200/201'; do
   if RANGE_OVERRIDE="$range" bash "$root/scripts/pgx_cpic_corpus.sh" "$work/receipt.json" >/dev/null 2>&1; then
     printf 'Unexpected range acceptance: %s\n' "$range" >&2; exit 1

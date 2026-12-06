@@ -19,7 +19,7 @@ def header(gene):
 
 class PanelProfile(unittest.TestCase):
     def test_supported_shapes_return_counts_not_values(self):
-        for gene in ("CYP3A5", "TPMT", "NUDT15", "DPYD"):
+        for gene in ("CYP3A5", "TPMT", "NUDT15", "DPYD", "CYP2C19"):
             with self.subTest(gene=gene):
                 receipt = profile_diplotypes(
                     [
@@ -45,13 +45,18 @@ class PanelProfile(unittest.TestCase):
                 (3, {1: "*3/*1", 3: "OTHER invented", 5: "extra"}),
                 (5, {1: "*1/.", 3: "TPMT "}),
                 (6, {1: None, 3: None}),
+                (7, {1: "other literal", 3: "TPMT invented"}),
+                (8, {1: " ", 3: "TPMT invented"}),
             ],
             "TPMT",
         )
         self.assertEqual(receipt["status"], "held_non_simple_or_invalid_shape")
-        self.assertEqual(receipt["rows"], 4)
+        self.assertEqual(receipt["rows"], 6)
         self.assertEqual(receipt["simple_pairs"], 2)
-        self.assertEqual(receipt["non_simple_or_missing_pairs"], 2)
+        self.assertEqual(receipt["non_simple_or_missing_pairs"], 4)
+        self.assertEqual(receipt["missing_pairs"], 2)
+        self.assertEqual(receipt["non_simple_two_token_pairs"], 1)
+        self.assertEqual(receipt["non_simple_other_pairs"], 1)
         self.assertEqual(receipt["duplicate_simple_pairs"], 1)
         self.assertEqual(receipt["invalid_label_rows"], 3)
         self.assertEqual(receipt["unexpected_column_rows"], 1)
@@ -59,7 +64,10 @@ class PanelProfile(unittest.TestCase):
 
     def test_unselected_gene_bad_header_and_empty_table_rejected(self):
         for gene, rows in (
-            ("OTHER", [(1, header("OTHER"))]),
+            (
+                "bad/gene",
+                [(1, header("bad/gene")), (2, {1: "*1/*1", 3: "bad/gene invented"})],
+            ),
             ("TPMT", []),
             ("TPMT", [(1, header("NUDT15"))]),
             ("TPMT", [(1, header("TPMT"))]),
