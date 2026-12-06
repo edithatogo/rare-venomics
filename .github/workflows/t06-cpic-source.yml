@@ -206,3 +206,106 @@ jobs:
           path: ${{ runner.temp }}/t06-primary-cpic-probe.json
           if-no-files-found: error
           retention-days: 14
+
+  primary-cpic-workbook:
+    if: >-
+      github.repository == 'edithatogo/rare-venomics' &&
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' ||
+      github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+      - name: Discover and qualify a dated primary CYP3A5 workbook
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          receipt="$RUNNER_TEMP/t06-primary-cpic-workbook.json"
+          api='https://api.cpicpgx.org/v1/file_status'
+          jq -n --arg revision "$GITHUB_SHA" --arg api "$api" --arg date "$(date -u +%FT%TZ)" \
+            '{schema_version:1,status:"held_until_verified",source_revision:$revision,api:$api,retrieved_at:$date,query:{entityids:"CYP3A5",type:"DIPLOTYPE_PHENOTYPE",filename:"CYP3A5_Diplotype_Phenotype_Table.xlsx",limit:10},publication:false,scientific_acceptance:false,live_database_version_unverified:true}' > "$receipt"
+          status=0
+          curl --fail --silent --show-error --proto '=https' --connect-timeout 15 --max-time 60 --max-filesize 131072 \
+            --get --data-urlencode 'entityids=cs.{CYP3A5}' --data-urlencode 'type=eq.DIPLOTYPE_PHENOTYPE' \
+            --data-urlencode 'filename=eq.CYP3A5_Diplotype_Phenotype_Table.xlsx' \
+            --data-urlencode 'select=id,entityids,type,filename,url,latest_change' --data-urlencode 'limit=10' \
+            --header 'Prefer: count=exact' --dump-header "$work/headers" --output "$work/files.json" "$api" || status=$?
+          if test "$status" -ne 0; then
+            jq --argjson status "$status" '.status="held_metadata_access" | .curl_exit=$status' "$receipt" > "$work/receipt.json"
+            mv "$work/receipt.json" "$receipt"
+            cat "$receipt"
+            exit 0
+          fi
+          range=$(awk 'tolower($1)=="content-range:" {sub(/\r$/, "", $NF); value=$NF} END {print value}' "$work/headers")
+          jq --arg range "$range" --arg hash "$(sha256sum "$work/files.json" | cut -d ' ' -f 1)" \
+            '.metadata_sha256=$hash | .metadata_range=$range | .status="held_metadata_identity"' "$receipt" > "$work/receipt.json"
+          mv "$work/receipt.json" "$receipt"
+          if test "$range" != '0-0/1' || ! jq -e '
+            type == "array" and length == 1 and
+            all(.[]; (.id | type) == "number" and .entityids == ["CYP3A5"] and
+            .type == "DIPLOTYPE_PHENOTYPE" and .filename == "CYP3A5_Diplotype_Phenotype_Table.xlsx" and
+            (.latest_change | type) == "string" and (.latest_change | length) > 0 and
+            (.url | type) == "string" and (.url | test("^https://files\\.cpicpgx\\.org/data/report/[0-9]{4}-[0-9]{2}-[0-9]{2}/diplotype_phenotype/CYP3A5_Diplotype_Phenotype_Table\\.xlsx$")))
+          ' "$work/files.json" > /dev/null; then
+            cat "$receipt"
+            exit 0
+          fi
+          url=$(jq -er '.[0].url' "$work/files.json")
+          jq --slurpfile file "$work/files.json" '.artifact=$file[0][0] | .status="held_workbook_transfer"' "$receipt" > "$work/receipt.json"
+          mv "$work/receipt.json" "$receipt"
+          status=0
+          curl --fail --silent --show-error --proto '=https' --connect-timeout 15 --max-time 60 --max-filesize 2097152 --output "$work/source.xlsx" "$url" || status=$?
+          if test "$status" -ne 0; then
+            jq --argjson status "$status" '.curl_exit=$status' "$receipt" > "$work/receipt.json"
+            mv "$work/receipt.json" "$receipt"
+            cat "$receipt"
+            exit 0
+          fi
+          # Inspect the container only; never execute workbook content, formulas, or links.
+          python3 - "$work/source.xlsx" "$receipt" <<'PY'
+          import hashlib
+          import json
+          import sys
+          import zipfile
+          from pathlib import Path, PurePosixPath
+
+          source, receipt_path = map(Path, sys.argv[1:])
+          receipt = json.loads(receipt_path.read_text())
+          data = source.read_bytes()
+          receipt.update(workbook_bytes=len(data), workbook_sha256=hashlib.sha256(data).hexdigest(),
+                         status="held_workbook_structure")
+          try:
+              with zipfile.ZipFile(source) as archive:
+                  entries = archive.infolist()
+                  names = [entry.filename for entry in entries]
+                  if not (0 < len(data) <= 2 * 1024 * 1024 and
+                          0 < len(entries) <= 512 and len(set(names)) == len(names) and
+                          sum(entry.file_size for entry in entries) <= 16 * 1024 * 1024 and
+                          all(not PurePosixPath(name).is_absolute() and ".." not in PurePosixPath(name).parts
+                              and "\\" not in name and not name.lower().endswith("vbaproject.bin")
+                              and not name.lower().startswith("xl/externallinks/") for name in names) and
+                          {"[Content_Types].xml", "xl/workbook.xml"}.issubset(names) and
+                          any(name.startswith("xl/worksheets/sheet") and name.endswith(".xml") for name in names) and
+                          archive.testzip() is None):
+                      raise ValueError("workbook archive contract")
+                  receipt.update(status="dated_workbook_bytes_observed_not_admitted",
+                                 zip_members=len(entries), uncompressed_bytes=sum(entry.file_size for entry in entries))
+          except (zipfile.BadZipFile, RuntimeError, ValueError, OSError) as exc:
+              receipt["structure_hold"] = type(exc).__name__
+          receipt_path.write_text(json.dumps(receipt, indent=2) + "\n")
+          PY
+          cat "$receipt"
+      - name: Preserve dated source identity and integrity receipt only
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: t06-primary-cpic-workbook-${{ github.sha }}
+          path: ${{ runner.temp }}/t06-primary-cpic-workbook.json
+          if-no-files-found: error
+          retention-days: 14

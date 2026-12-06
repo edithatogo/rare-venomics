@@ -203,3 +203,7 @@ PR #121 merged as `0d3c0b42c790af3be101c8eff885644a28cc2575`: [observed receipt 
 ### 6 December — primary key schema reconciliation
 
 Initial #122 comparison observed complete primary CYP3A5 query (21 rows; Content-Range `0-20/21`) but held on key mismatch. See the [actual hold and repair receipt](../../../research/qualification/t06-primary-pgx-replay-2026-12-06.md). Pinned CPIC importer documents gene-nested counts; PharmCAT uses flat counts. Fix only source-specific key validation; fourteen local invented-input checks passed, fresh actual-source and strict verification pending. Do not claim agreement, versioned acquisition, clinical acceptance or publication until applicable gates pass. No changes to milestones or edges beyond the proposed active-status reconciliation in #122.
+
+### 6 December — exact primary agreement and dated workbook acquisition
+
+#122 merged; [actual-source receipt and dated workbook qualification](../../../research/qualification/t06-primary-pgx-replay-2026-12-06.md) records 21/21 shared primary/bundled keys and labels, complete query and no disagreement. Use existing CPIC source workflow to discover one primary dated CYP3A5 diplotype workbook through the provider file-status view; verify exact selected identity and bounded container bytes before any workbook interpretation or publication. Live API global release still unverified. Keep source/reference milestones in progress and all clinical milestones conditional; no new runtime/dependency or dataset publication. Hub token write hold unchanged.
