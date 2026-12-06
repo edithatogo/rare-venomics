@@ -50,7 +50,7 @@ while IFS= read -r item; do
   fi
   attempted=$((attempted + 1))
   path="$work/source.xlsx"
-  rm -f "$path" "$work/literal-reference.json" "$work/fidelity.json"
+  rm -f "$path" "$work/literal-reference.json" "$work/fidelity.json" "$work/native-replay.json"
   if ! http=$(curl --fail --silent --show-error --proto '=https' --connect-timeout 15 --max-time 60 --max-filesize 2097152 --output "$path" --write-out '%{http_code}' "$url") || [[ $http != 200 ]]; then
     update --argjson id "$id" '(.files[]|select(.id==$id)).status="held_transfer"'
     continue
@@ -161,6 +161,16 @@ PYPROFILE
         jq --slurpfile fidelity "$work/fidelity.json" '.reference_fidelity=$fidelity[0]' \
           "$work/file.json" > "$work/profile.json"
         mv "$work/profile.json" "$work/file.json"
+        if ! bash "$root/scripts/pgx_cpic_native_replay.sh" "$(jq -er '.gene' <<< "$item")" '2026-10-26' \
+          "$work/literal-reference.json" "$work/fidelity.json" "${PGX_REFERENCE_BINARY:-}" "$work/native-replay.json"; then
+          echo "Native reference replay held for artifact $id" >&2
+        fi
+        if ! jq -e 'type == "object" and (.status | type == "string")' "$work/native-replay.json" >/dev/null 2>&1; then
+          printf '%s\n' '{"status":"held_native_execution","scientific_acceptance":false,"native_support_admitted":false}' > "$work/native-replay.json"
+        fi
+        jq --slurpfile replay "$work/native-replay.json" '.native_reference_replay=$replay[0]' \
+          "$work/file.json" > "$work/profile.json"
+        mv "$work/profile.json" "$work/file.json"
         rm -f "$work/literal-reference.json"
       else
         jq '.reference_fidelity={status:"held_projection",scientific_acceptance:false,native_support_admitted:false}' \
@@ -174,5 +184,5 @@ PYPROFILE
   fi
   update --argjson id "$id" --slurpfile result "$work/file.json" '(.files[]|select(.id==$id)) += $result[0]'
 done < <(jq -c '.[] | select(.status=="eligible_reference_workbook")' "$work/selection.json")
-update --argjson attempted "$attempted" --argjson bytes "$bytes" '.status="corpus_acquisition_observed" | .attempted=$attempted | .downloaded_bytes=$bytes | .status_counts=(.files|group_by(.status)|map({key:.[0].status,value:length})|from_entries) | .profile_counts=([.files[]|.source_profile.status // empty]|group_by(.)|map({key:.[0],value:length})|from_entries) | .fidelity_counts=([.files[]|.reference_fidelity.status // empty]|group_by(.)|map({key:.[0],value:length})|from_entries)'
-jq '{status,catalogue_count,attempted,downloaded_bytes,status_counts,profile_counts,fidelity_counts}' "$receipt"
+update --argjson attempted "$attempted" --argjson bytes "$bytes" '.status="corpus_acquisition_observed" | .attempted=$attempted | .downloaded_bytes=$bytes | .status_counts=(.files|group_by(.status)|map({key:.[0].status,value:length})|from_entries) | .profile_counts=([.files[]|.source_profile.status // empty]|group_by(.)|map({key:.[0],value:length})|from_entries) | .fidelity_counts=([.files[]|.reference_fidelity.status // empty]|group_by(.)|map({key:.[0],value:length})|from_entries) | .native_replay_counts=([.files[]|.native_reference_replay.status // empty]|group_by(.)|map({key:.[0],value:length})|from_entries)'
+jq '{status,catalogue_count,attempted,downloaded_bytes,status_counts,profile_counts,fidelity_counts,native_replay_counts}' "$receipt"

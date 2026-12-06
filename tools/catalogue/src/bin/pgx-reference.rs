@@ -5,7 +5,7 @@ use sha2::{Digest, Sha256};
 use std::{collections::BTreeMap, fs::File, io::Read, path::PathBuf, process::ExitCode};
 
 #[derive(Parser)]
-#[command(about = "Read-only CYP3A5 reference-table lookup; not a clinical interpretation")]
+#[command(about = "Read-only reference replay and bounded CYP3A5 lookup; not clinical interpretation")]
 struct Args {
     #[arg(long)]
     reference: PathBuf,
@@ -13,8 +13,12 @@ struct Args {
     sha256: String,
     #[arg(long)]
     source_version: String,
+    #[arg(long, default_value = "CYP3A5")]
+    gene: String,
+    #[arg(long, required_unless_present = "replay", conflicts_with = "replay")]
+    diplotype: Option<String>,
     #[arg(long)]
-    diplotype: String,
+    replay: bool,
 }
 
 #[derive(Deserialize)]
@@ -46,6 +50,17 @@ fn simple_pair(value: &str) -> Option<[&str; 2]> {
     Some(pair)
 }
 
+fn resolve<'a>(rows: &'a BTreeMap<String, Row>, query: &str) -> (&'static str, Option<&'a Row>) {
+    let pair = simple_pair(query);
+    let row = pair.and_then(|alleles| rows.get(&alleles.join("/")));
+    let status = match (pair, row) {
+        (None, _) => "unsupported",
+        (Some(_), None) => "unmapped",
+        (Some(_), Some(_)) => "reference_match",
+    };
+    (status, row)
+}
+
 fn lookup(args: Args) -> Result<Value, Box<dyn std::error::Error>> {
     const LIMIT: u64 = 16 * 1024 * 1024;
     let mut bytes = Vec::new();
@@ -63,7 +78,14 @@ fn lookup(args: Args) -> Result<Value, Box<dyn std::error::Error>> {
         return Err("reference SHA-256 mismatch".into());
     }
     let table: Table = serde_json::from_slice(&bytes)?;
-    if table.gene != "CYP3A5"
+    let gene = args.gene.as_bytes();
+    if gene.len() > 20
+        || !gene.first().is_some_and(u8::is_ascii_uppercase)
+        || !gene
+            .iter()
+            .all(|byte| byte.is_ascii_uppercase() || byte.is_ascii_digit())
+        || table.gene != args.gene
+        || (!args.replay && table.gene != "CYP3A5")
         || args.source_version.is_empty()
         || table.version != args.source_version
     {
@@ -86,20 +108,45 @@ fn lookup(args: Args) -> Result<Value, Box<dyn std::error::Error>> {
             return Err("duplicate reference diplotype".into());
         }
     }
-    let pair = simple_pair(&args.diplotype);
-    let row = pair.and_then(|alleles| rows.get(&alleles.join("/")));
-    let status = match (pair, row) {
-        (None, _) => "unsupported",
-        (Some(_), None) => "unmapped",
-        (Some(_), Some(_)) => "reference_match",
-    };
+    if args.replay {
+        let matching_lookups: usize = rows
+            .values()
+            .map(|row| {
+                let reversed = row.diplotype.split('/').rev().collect::<Vec<_>>().join("/");
+                [row.diplotype.as_str(), reversed.as_str()]
+                    .into_iter()
+                    .filter(|query| {
+                        resolve(&rows, query)
+                            .1
+                            .is_some_and(|found| std::ptr::eq(found, row))
+                    })
+                    .count()
+            })
+            .sum();
+        let expected_lookups = rows.len() * 2;
+        return Ok(json!({
+            "schema_version": 1,
+            "gene": table.gene,
+            "source_version": table.version,
+            "input_sha256": digest,
+            "reference_rows": rows.len(),
+            "status": "reference_replay_observed",
+            "expected_lookups": expected_lookups,
+            "matching_lookups": matching_lookups,
+            "mismatches": expected_lookups - matching_lookups,
+            "source_claims_verified": false,
+            "analysis_admitted": false
+        }));
+    }
+    let query = args.diplotype.as_deref().unwrap_or_default();
+    let (status, row) = resolve(&rows, query);
     Ok(json!({
         "schema_version": 1,
         "gene": table.gene,
         "source_version": table.version,
         "input_sha256": digest,
         "reference_rows": rows.len(),
-        "query_diplotype": args.diplotype,
+        "query_diplotype": query,
         "status": status,
         "source_diplotype": row.map(|r| &r.diplotype),
         "phenotype": row.map(|r| &r.phenotype),
