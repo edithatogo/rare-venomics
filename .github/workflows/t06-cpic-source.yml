@@ -1,0 +1,62 @@
+name: T06 CPIC change history source qualification
+
+on:
+  pull_request:
+    paths:
+      - 'research/releases/2026-12-06-cpic-change-history/source-manifest.json'
+      - '.github/workflows/t06-cpic-source.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-reference-replay:
+    if: >-
+      github.repository == 'edithatogo/rare-venomics' &&
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' ||
+      github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify the two pinned CPIC source objects (no publication)
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          manifest='research/releases/2026-12-06-cpic-change-history/source-manifest.json'
+          receipt="$RUNNER_TEMP/t06-cpic-source-receipt.json"
+          jq -n --arg revision "$GITHUB_SHA" --arg manifest_hash "$(sha256sum "$manifest" | cut -d ' ' -f 1)" \
+            '{schema_version:1, status:"held_until_verified", source_revision:$revision, manifest_sha256:$manifest_hash, publication:false, scientific_acceptance:false}' > "$receipt"
+          jq -e '.source_revision == "bb3fe1ff0513e1bd3aac396ef273ccfeb1601137" and .source_repository == "https://github.com/cpicpgx/cpic-data" and .license == "CC0-1.0" and (.objects | length == 2) and ([.objects[].source_file] | sort == ["LICENSE.md","data.tsv"])' "$manifest" > /dev/null
+          for file in data.tsv LICENSE.md; do
+            url="https://raw.githubusercontent.com/cpicpgx/cpic-data/bb3fe1ff0513e1bd3aac396ef273ccfeb1601137/$file"
+            curl --fail --silent --show-error --proto '=https' --connect-timeout 15 --max-time 60 --max-filesize 131072 --output "$work/$file" "$url"
+            expected_size=$(jq -er --arg file "$file" '.objects[] | select(.source_file == $file) | .size_bytes' "$manifest")
+            expected_hash=$(jq -er --arg file "$file" '.objects[] | select(.source_file == $file) | .sha256' "$manifest")
+            expected_blob=$(jq -er --arg file "$file" '.objects[] | select(.source_file == $file) | .git_blob' "$manifest")
+            test "$(wc -c < "$work/$file")" -eq "$expected_size"
+            test "$(sha256sum "$work/$file" | cut -d ' ' -f 1)" = "$expected_hash"
+            test "$(git hash-object "$work/$file")" = "$expected_blob"
+          done
+          grep -Fq 'CC0 1.0 Universal' "$work/LICENSE.md"
+          jq --argjson objects "$(jq '.objects' "$manifest")" '.status="source_bytes_verified" | .objects=$objects' "$receipt" > "$work/receipt.json"
+          mv "$work/receipt.json" "$receipt"
+          cat "$receipt"
+      - name: Preserve qualification receipt (not source payload)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: t06-cpic-source-receipt-${{ github.sha }}
+          path: ${{ runner.temp }}/t06-cpic-source-receipt.json
+          if-no-files-found: error
+          retention-days: 14
