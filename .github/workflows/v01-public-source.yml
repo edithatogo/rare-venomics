@@ -99,3 +99,134 @@ jobs:
           path: ${{ runner.temp }}/v01-public-source-receipt.json
           if-no-files-found: error
           retention-days: 14
+
+  public-aggregate-document-replay:
+    if: >-
+      github.repository == 'edithatogo/rare-venomics' &&
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' ||
+      github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Reuse existing network-free workbook structure tests
+        run: python3 -m unittest discover -s scripts/tests -p test_lysosomal_workbook_structure.py -v
+      - name: Qualify exact public aggregate and policy document bytes
+        shell: bash
+        env:
+          SOURCE_REVISION: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          umask 077
+          PYTHONPATH=scripts python3 - "$RUNNER_TEMP/v01-public-documents.json" <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          import shutil
+          import subprocess
+          import sys
+          import tempfile
+          import zipfile
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          from lysosomal_workbook_structure import inspect_workbook, MAX_EXPANDED
+
+          # Exact ordinary public links; no private endpoints, credentials or source discovery crawler.
+          sources = (
+              ("nhcdc-appendix-2023-24", "https://www.ihacpa.gov.au/sites/default/files/2026-05/nhcdc_public_appendix_tables_2023-24.xlsm", "workbook"),
+              ("queensland-general-guidelines-2026-07", "https://www.publications.qld.gov.au/dataset/e1c2648f-eb8e-4e7f-a0d7-42604cd9212f/resource/c8b19f98-6a34-4db7-a660-1e60391e4325/download/hhs-funding-and-purchasing-guidelines.pdf", "pdf"),
+              ("aihw-injury-report", "https://www.aihw.gov.au/getmedia/5ec57d60-5ad7-4fba-9162-67ddec2dec73/injury-in-australia.pdf", "pdf"),
+          )
+          maximum = 16 * 1024 * 1024
+          receipt = {
+              "source_revision": os.environ["SOURCE_REVISION"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "scope": "exact public aggregate/policy document acquisition and structural checks only",
+              "scientific_admission": False, "raw_sources_redistributed": False,
+              "sources": [],
+          }
+          output = Path(sys.argv[1])
+          def save():
+              output.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+
+          save()
+          with tempfile.TemporaryDirectory() as directory:
+              for name, url, kind in sources:
+                  row = {"source": name, "url": url, "status": "held", "bytes_verified": False}
+                  receipt["sources"].append(row)
+                  path = Path(directory) / name
+                  try:
+                      completed = subprocess.run(
+                          ["curl", "--fail", "--silent", "--show-error", "--proto", "=https",
+                           "--connect-timeout", "15", "--max-time", "90", "--max-filesize",
+                           str(maximum), "--output", str(path), "--write-out", "%{http_code}", url],
+                          capture_output=True, text=True, check=False,
+                      )
+                      row.update(curl_exit=completed.returncode, http_status=completed.stdout.strip())
+                      # Deliberately no redirects or retries: unavailable/changed endpoints remain holds.
+                      if completed.returncode or completed.stdout.strip() != "200":
+                          row["hold_reason"] = "ordinary source request unsuccessful"
+                          continue
+                      if not 0 < path.stat().st_size <= maximum:
+                          raise ValueError("source byte budget exceeded")
+                      data = path.read_bytes()
+                      row.update(size_bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+                      if kind == "workbook":
+                          with zipfile.ZipFile(path) as book:
+                              names = book.namelist()
+                              if len(names) != len(set(names)) or sum(x.file_size for x in book.infolist()) > MAX_EXPANDED or "xl/workbook.xml" not in names or book.testzip() is not None:
+                                  raise ValueError("invalid workbook package")
+                              row["macro_part_present"] = "xl/vbaProject.bin" in names
+                          row["bytes_verified"] = True
+                          structure = inspect_workbook(path)
+                          row["sheet_count"] = structure["sheet_count"]
+                          row["sheets"] = [
+                              {k: sheet[k] for k in ("name", "state", "declared_dimension", "observed_nonempty_rows", "observed_nonempty_cells", "formula_cells", "error_cells")}
+                              for sheet in structure["sheets"]
+                          ]
+                      else:
+                          if not data.startswith(b"%PDF-") or b"%%EOF" not in data[-4096:]:
+                              raise ValueError("invalid PDF framing")
+                          row["bytes_verified"] = True
+                          if shutil.which("pdfinfo") is None:
+                              row["hold_reason"] = "PDF parser unavailable"
+                              continue
+                          info = subprocess.run(["pdfinfo", str(path)], capture_output=True, text=True, check=True, timeout=30)
+                          pages = re.search(r"(?m)^Pages:\s+(\d+)\s*$", info.stdout)
+                          if pages is None or not 0 < int(pages.group(1)) <= 250:
+                              raise ValueError("unexpected PDF page count")
+                          row["pages"] = int(pages.group(1))
+                          if name == "aihw-injury-report":
+                              # List only actual public AIHW workbook URI annotations, never fetch guessed links.
+                              links = subprocess.run(["pdfinfo", "-url", str(path)], capture_output=True, text=True, check=True, timeout=30)
+                              row["public_workbook_link_candidates"] = sorted({
+                                  link for link in re.findall(r"https://[^\s<>]+", links.stdout)
+                                  if urlsplit(link).hostname == "www.aihw.gov.au"
+                                  and urlsplit(link).path.lower().endswith((".xlsx", ".xls"))
+                              })[:100]
+                      row["status"] = "structure_verified"
+                  except (OSError, ValueError, KeyError, TypeError, RuntimeError, SyntaxError,
+                          zipfile.BadZipFile, subprocess.SubprocessError) as error:
+                      row["hold_reason"] = type(error).__name__
+                  finally:
+                      path.unlink(missing_ok=True)
+                      save()
+          if any(row["status"] != "structure_verified" for row in receipt["sources"]):
+              raise SystemExit(2)
+          PY
+      - name: Preserve receipt including partial failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: v01-public-documents-${{ github.sha }}
+          path: ${{ runner.temp }}/v01-public-documents.json
+          if-no-files-found: error
+          retention-days: 14
