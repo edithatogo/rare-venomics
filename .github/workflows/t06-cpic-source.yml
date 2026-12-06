@@ -1,10 +1,12 @@
-name: T06 CPIC change history source qualification
+name: T06 pharmacogenomic reference qualification
 
 on:
   pull_request:
     paths:
       - 'research/releases/2026-12-06-cpic-change-history/source-manifest.json'
       - '.github/workflows/t06-cpic-source.yml'
+      - 'tools/catalogue/src/bin/pgx-reference.rs'
+      - 'tools/catalogue/tests/pgx_reference.rs'
   workflow_dispatch:
 
 permissions:
@@ -58,5 +60,120 @@ jobs:
         with:
           name: t06-cpic-source-receipt-${{ github.sha }}
           path: ${{ runner.temp }}/t06-cpic-source-receipt.json
+          if-no-files-found: error
+          retention-days: 14
+
+  native-known-call-replay:
+    if: >-
+      github.repository == 'edithatogo/rare-venomics' &&
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' ||
+      github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Replay the pinned human PGx reference through the native consumer
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          receipt="$RUNNER_TEMP/t06-native-pgx-replay.json"
+          source_url='https://raw.githubusercontent.com/PharmGKB/PharmCAT/41f21b71886b961b24a00344ef2dad2387aaa0c9/src/main/resources/org/pharmgkb/pharmcat/phenotype/CYP3A5.json'
+          source_hash='3de2ece47c53cbd8923d35e233312b9bedfa6ffffdb27667e6ea441f60088a13'
+          source_version='2026-07-13-11-40'
+          jq -n --arg revision "$GITHUB_SHA" --arg url "$source_url" --arg hash "$source_hash" --arg version "$source_version" \
+            '{schema_version:1,status:"held_until_verified",source_revision:$revision,source_url:$url,expected_sha256:$hash,table_version:$version,scientific_acceptance:false,publication:false}' > "$receipt"
+          curl --fail --silent --show-error --proto '=https' --connect-timeout 15 --max-time 60 --max-filesize 131072 --output "$work/source.json" "$source_url"
+          test "$(wc -c < "$work/source.json")" -eq 7014
+          test "$(sha256sum "$work/source.json" | cut -d ' ' -f 1)" = "$source_hash"
+          test "$(git hash-object "$work/source.json")" = 'ba8c52e155d7c214e236aba316eaf1dcb06496db'
+          jq -e --arg version "$source_version" '.gene == "CYP3A5" and .version == $version and (.diplotypes | length == 21) and ([.diplotypes[].phenotype] | unique | length == 5)' "$work/source.json" > /dev/null
+          rustup toolchain install 1.95.0 --profile minimal
+          export CARGO_TARGET_DIR="$work/target"
+          cargo +1.95.0 build --locked --manifest-path tools/catalogue/Cargo.toml --bin pgx-reference
+          binary="$CARGO_TARGET_DIR/debug/pgx-reference"
+          mapfile -t rows < <(jq -c '.diplotypes[]' "$work/source.json")
+          test "${#rows[@]}" -eq 21
+          cases=0
+          for row in "${rows[@]}"; do
+            pair=$(jq -er '.diplotype' <<< "$row")
+            label=$(jq -er '.phenotype' <<< "$row")
+            IFS=/ read -r left right <<< "$pair"
+            for query in "$pair" "$right/$left"; do
+              "$binary" --reference "$work/source.json" --sha256 "$source_hash" --source-version "$source_version" --diplotype "$query" > "$work/result.json"
+              jq -e --arg query "$query" --arg pair "$pair" --arg label "$label" --arg hash "$source_hash" --arg version "$source_version" \
+                '.status == "reference_match" and .gene == "CYP3A5" and .query_diplotype == $query and .source_diplotype == $pair and .phenotype == $label and .input_sha256 == $hash and .source_version == $version and .reference_rows == 21 and .analysis_admitted == false and .source_claims_verified == false' "$work/result.json" > /dev/null
+              cases=$((cases + 1))
+            done
+          done
+          test "$cases" -eq 42
+          "$binary" --reference "$work/source.json" --sha256 "$source_hash" --source-version "$source_version" --diplotype '*999999/*999999' > "$work/result.json"
+          jq -e '.status == "unmapped" and .phenotype == null and .source_diplotype == null and .analysis_admitted == false' "$work/result.json" > /dev/null
+          "$binary" --reference "$work/source.json" --sha256 "$source_hash" --source-version "$source_version" --diplotype '*1/.' > "$work/result.json"
+          jq -e '.status == "unsupported" and .phenotype == null and .source_diplotype == null and .analysis_admitted == false' "$work/result.json" > /dev/null
+          jq --argjson cases "$cases" --arg compiler "$(rustc +1.95.0 --version)" --arg binary_hash "$(sha256sum "$binary" | cut -d ' ' -f 1)" \
+            '.status="source_table_replay_passed" | .source_rows=21 | .exact_lookup_invocations=$cases | .unknown_checks=2 | .compiler=$compiler | .binary_sha256=$binary_hash | .independent_clinical_validation=false' "$receipt" > "$work/receipt.json"
+          mv "$work/receipt.json" "$receipt"
+          cat "$receipt"
+      - name: Preserve aggregate replay receipt (not source rows)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: t06-native-pgx-replay-${{ github.sha }}
+          path: ${{ runner.temp }}/t06-native-pgx-replay.json
+          if-no-files-found: error
+          retention-days: 14
+
+  primary-cpic-source-probe:
+    if: >-
+      github.repository == 'edithatogo/rare-venomics' &&
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' ||
+      github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+      - name: Inspect bounded primary public CPIC reference response
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          receipt="$RUNNER_TEMP/t06-primary-cpic-probe.json"
+          url='https://api.cpicpgx.org/v1/diplotype'
+          jq -n --arg revision "$GITHUB_SHA" --arg url "$url" --arg date "$(date -u +%FT%TZ)" \
+            '{schema_version:1,status:"held_until_verified",source_revision:$revision,url:$url,retrieved_at:$date,query:{genesymbol:"CYP3A5",select:["genesymbol","diplotype","diplotypekey","generesult"],limit:1000},live_api_release_unverified:true,publication:false,scientific_acceptance:false}' > "$receipt"
+          status=0
+          curl --fail --silent --show-error --proto '=https' --connect-timeout 15 --max-time 60 --max-filesize 2097152 \
+            --get --data-urlencode 'genesymbol=eq.CYP3A5' --data-urlencode 'select=genesymbol,diplotype,diplotypekey,generesult' \
+            --data-urlencode 'limit=1000' --header 'Prefer: count=exact' --dump-header "$work/headers" --output "$work/primary.json" "$url" || status=$?
+          if test "$status" -eq 0 && jq -e 'type == "array" and length > 0 and length < 1000 and all(.[]; .genesymbol == "CYP3A5" and (.diplotype | type == "string") and (.diplotypekey | type == "object") and (.generesult | type == "string"))' "$work/primary.json" > /dev/null; then
+            jq --arg hash "$(sha256sum "$work/primary.json" | cut -d ' ' -f 1)" \
+              --argjson bytes "$(wc -c < "$work/primary.json")" --argjson rows "$(jq 'length' "$work/primary.json")" \
+              --argjson keys "$(jq '[.[].diplotypekey] | unique | length' "$work/primary.json")" \
+              '.status="bounded_response_observed_not_admitted" | .sha256=$hash | .bytes=$bytes | .rows=$rows | .unique_keys=$keys | .completeness_not_verified=true' "$receipt" > "$work/receipt.json"
+          else
+            jq --argjson status "$status" '.status="held_access_or_schema" | .curl_exit=$status' "$receipt" > "$work/receipt.json"
+          fi
+          mv "$work/receipt.json" "$receipt"
+          cat "$receipt"
+      - name: Preserve source-probe disposition only
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: t06-primary-cpic-probe-${{ github.sha }}
+          path: ${{ runner.temp }}/t06-primary-cpic-probe.json
           if-no-files-found: error
           retention-days: 14
