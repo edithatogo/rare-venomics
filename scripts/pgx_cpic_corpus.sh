@@ -7,6 +7,7 @@ receipt=$1
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 api='https://api.cpicpgx.org/v1/file_status'
+pins="$root/research/registries/t06-cpic-corpus-pins-2026-12-06.json"
 jq -n --arg revision "$GITHUB_SHA" --arg date "$(date -u +%FT%TZ)" --arg api "$api" \
   '{schema_version:1,status:"held_catalogue",source_revision:$revision,retrieved_at:$date,api:$api,publication:false,scientific_acceptance:false,live_database_version_unverified:true,pages:[],files:[]}' > "$receipt"
 update() {
@@ -85,7 +86,61 @@ except (zipfile.BadZipFile, ValueError, RuntimeError, OSError) as exc:
     result["structure_hold"] = type(exc).__name__
 output.write_text(json.dumps(result), encoding="utf-8")
 PY
+  if jq -e '.status == "reference_bytes_observed_not_admitted"' "$work/file.json" >/dev/null; then
+    if jq -e --argjson item "$item" --slurpfile result "$work/file.json" '
+      any(.files[]; .id == $item.id and .gene == $item.gene and .url == $item.url and
+        .latest_change == $item.latest_change and .size_bytes == $result[0].size_bytes and
+        .sha256 == $result[0].sha256)
+    ' "$pins" >/dev/null; then
+      PYTHONPATH="$root/scripts" python3 - "$path" "$work/file.json" "$(jq -er '.gene' <<< "$item")" <<'PYPROFILE'
+import json
+import sys
+import xml.etree.ElementTree as ET
+import zipfile
+from itertools import islice
+from pathlib import Path
+
+from lysosomal_workbook_design import iter_rows, literal, prepare
+from lysosomal_workbook_structure import sheet_targets, xml
+from pgx_workbook_reference import profile_diplotypes
+
+source, output = map(Path, sys.argv[1:3])
+gene = sys.argv[3]
+result = json.loads(output.read_text())
+try:
+    with zipfile.ZipFile(source) as book:
+        sheets, strings = prepare(book)
+        selected = [target for name, state, target in sheet_targets(book)
+                    if name == "Diplotypes" and state == "visible"]
+        if len(selected) != 1 or sheets.get("Diplotypes") != selected[0]:
+            raise ValueError("unexpected visible worksheet")
+        target = selected[0]
+        xml(book, target)
+        rows = list(islice(iter_rows(book, target, strings), 100001))
+        if len(rows) > 100000 or any(token[2] is not None or token[0] == "e"
+                                     for _, cells in rows for token in cells.values()):
+            raise ValueError("worksheet budget, formula or error-cell hold")
+        projected = []
+        for number, cells in rows:
+            row = {column: literal(token) for column, token in cells.items()}
+            score = cells.get(2)
+            if number > 1 and score is not None and score[1] not in (None, ""):
+                row[2] = "present"
+            projected.append((number, row))
+        profile = profile_diplotypes(projected, gene)
+except (ValueError, KeyError, ET.ParseError, zipfile.BadZipFile, RuntimeError, OSError) as exc:
+    profile = {"status": "held_workbook_profile", "error_type": type(exc).__name__,
+               "native_support_admitted": False, "scientific_acceptance": False}
+profile["pinned_source_verified"] = True
+result["source_profile"] = profile
+output.write_text(json.dumps(result), encoding="utf-8")
+PYPROFILE
+    else
+      jq '.source_profile={status:"held_unpinned_source",native_support_admitted:false,scientific_acceptance:false}' "$work/file.json" > "$work/profile.json"
+      mv "$work/profile.json" "$work/file.json"
+    fi
+  fi
   update --argjson id "$id" --slurpfile result "$work/file.json" '(.files[]|select(.id==$id)) += $result[0]'
 done < <(jq -c '.[] | select(.status=="eligible_reference_workbook")' "$work/selection.json")
-update --argjson attempted "$attempted" --argjson bytes "$bytes" '.status="corpus_acquisition_observed" | .attempted=$attempted | .downloaded_bytes=$bytes | .status_counts=(.files|group_by(.status)|map({key:.[0].status,value:length})|from_entries)'
-jq '{status,catalogue_count,attempted,downloaded_bytes,status_counts}' "$receipt"
+update --argjson attempted "$attempted" --argjson bytes "$bytes" '.status="corpus_acquisition_observed" | .attempted=$attempted | .downloaded_bytes=$bytes | .status_counts=(.files|group_by(.status)|map({key:.[0].status,value:length})|from_entries) | .profile_counts=([.files[]|.source_profile.status // empty]|group_by(.)|map({key:.[0],value:length})|from_entries)'
+jq '{status,catalogue_count,attempted,downloaded_bytes,status_counts,profile_counts}' "$receipt"

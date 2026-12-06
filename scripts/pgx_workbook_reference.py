@@ -57,8 +57,8 @@ def profile_diplotypes(
     rows: Iterable[tuple[int, Mapping[int, str | None]]], gene: str
 ) -> dict[str, object]:
     """Count literal source shapes, without emitting reference keys or labels."""
-    if gene not in {"CYP3A5", "TPMT", "NUDT15", "DPYD"}:
-        raise ValueError("unselected reference gene")
+    if re.fullmatch(r"[A-Z][A-Z0-9]{0,19}", gene) is None:
+        raise ValueError("invalid reference gene symbol")
     iterator = iter(rows)
     header = {**HEADER, 1: f"{gene} Diplotype"}
     if next(iterator, None) != (1, header):
@@ -68,6 +68,9 @@ def profile_diplotypes(
             "rows",
             "simple_pairs",
             "non_simple_or_missing_pairs",
+            "missing_pairs",
+            "non_simple_two_token_pairs",
+            "non_simple_other_pairs",
             "duplicate_simple_pairs",
             "invalid_label_rows",
             "unexpected_column_rows",
@@ -91,6 +94,12 @@ def profile_diplotypes(
         )
         if pair is None or re.fullmatch(r"\*[0-9]+/\*[0-9]+", pair) is None:
             counts["non_simple_or_missing_pairs"] += 1
+            if pair is None or not pair.strip():
+                counts["missing_pairs"] += 1
+            elif len(pair.split("/")) == 2:
+                counts["non_simple_two_token_pairs"] += 1
+            else:
+                counts["non_simple_other_pairs"] += 1
             continue
         counts["simple_pairs"] += 1
         key = "/".join(sorted(pair.split("/")))
