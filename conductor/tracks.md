@@ -193,3 +193,7 @@ The [dated route and prior-art decision](../research/qualification/t02-replicati
 ### T06 — conditional clinical toxicogenomics extension (6 December 2026)
 
 [Issue #117 and bounded T06 plan](tracks/t06-toxin/plan.md#6-december--upstream-pharmacogenomics-and-clinical-toxicogenomics-issue-117) add planned `T06.pgx_reference` and `T06.toxicology_sources` in parallel, then conditional `T06.pgx_benchmark` and `T06.clinical_susceptibility_feasibility`. Extend upstream PharmCAT through documented file inputs/outputs rather than fork. Include every previously proposed resource and the wider ClinPGx ecosystem in the [cross-condition resource assessment](tracks/t06-toxin/reference-resources.md); actual integration is deferred until separately authorised and justified by a qualified consumer. V02 owns venom reference identity, V01 clinical event/outcome records, T08 shared source conventions. No fourth stream, new dependency yet, clinical prediction, scientific admission or change to VenomSeq/original T06 and Kabuki priorities. Existing gates remain. This planning candidate is not a passed implementation receipt.
+
+### T06 native PGx reference refinement
+
+Issue #117: native data-first selected known-call lookup in existing catalogue; [candidate receipt](../research/qualification/t06-native-pgx-reference-2026-12-06.md). PharmCAT remains an isolated optional reference, not mandatory Java infrastructure. All milestone IDs, statuses and edges unchanged; no scientific acceptance, new source mirror or complex caller.
