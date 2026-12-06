@@ -279,13 +279,19 @@ jobs:
       github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964)
     runs-on: ubuntu-24.04
     timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        gene: [CYP3A5, TPMT, NUDT15, DPYD]
     steps:
       - name: Harden the runner (Audit all outbound calls)
         uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         with:
           egress-policy: audit
-      - name: Discover and qualify a dated primary CYP3A5 workbook
+      - name: Discover and qualify one dated primary pharmacogene workbook
         shell: bash
+        env:
+          GENE: ${{ matrix.gene }}
         run: |
           set -euo pipefail
           umask 077
@@ -293,12 +299,14 @@ jobs:
           trap 'rm -rf "$work"' EXIT
           receipt="$RUNNER_TEMP/t06-primary-cpic-workbook.json"
           api='https://api.cpicpgx.org/v1/file_status'
-          jq -n --arg revision "$GITHUB_SHA" --arg api "$api" --arg date "$(date -u +%FT%TZ)" \
-            '{schema_version:1,status:"held_until_verified",source_revision:$revision,api:$api,retrieved_at:$date,query:{entityids:"CYP3A5",type:"DIPLOTYPE_PHENOTYPE",filename:"CYP3A5_Diplotype_Phenotype_Table.xlsx",limit:10},publication:false,scientific_acceptance:false,live_database_version_unverified:true}' > "$receipt"
+          case "$GENE" in CYP3A5|TPMT|NUDT15|DPYD) ;; *) exit 2 ;; esac
+          filename="${GENE}_Diplotype_Phenotype_Table.xlsx"
+          jq -n --arg revision "$GITHUB_SHA" --arg api "$api" --arg date "$(date -u +%FT%TZ)" --arg gene "$GENE" --arg filename "$filename" \
+            '{schema_version:1,status:"held_until_verified",source_revision:$revision,api:$api,retrieved_at:$date,query:{entityids:$gene,type:"DIPLOTYPE_PHENOTYPE",filename:$filename,limit:10},publication:false,scientific_acceptance:false,live_database_version_unverified:true}' > "$receipt"
           status=0
           curl --fail --silent --show-error --proto '=https' --connect-timeout 15 --max-time 60 --max-filesize 131072 \
-            --get --data-urlencode 'entityids=cs.{CYP3A5}' --data-urlencode 'type=eq.DIPLOTYPE_PHENOTYPE' \
-            --data-urlencode 'filename=eq.CYP3A5_Diplotype_Phenotype_Table.xlsx' \
+            --get --data-urlencode "entityids=cs.{$GENE}" --data-urlencode 'type=eq.DIPLOTYPE_PHENOTYPE' \
+            --data-urlencode "filename=eq.$filename" \
             --data-urlencode 'select=id,entityids,type,filename,url,latest_change' --data-urlencode 'limit=10' \
             --header 'Prefer: count=exact' --dump-header "$work/headers" --output "$work/files.json" "$api" || status=$?
           if test "$status" -ne 0; then
@@ -311,12 +319,12 @@ jobs:
           jq --arg range "$range" --arg hash "$(sha256sum "$work/files.json" | cut -d ' ' -f 1)" \
             '.metadata_sha256=$hash | .metadata_range=$range | .status="held_metadata_identity"' "$receipt" > "$work/receipt.json"
           mv "$work/receipt.json" "$receipt"
-          if test "$range" != '0-0/1' || ! jq -e '
-            type == "array" and length == 1 and
-            all(.[]; (.id | type) == "number" and .entityids == ["CYP3A5"] and
-            .type == "DIPLOTYPE_PHENOTYPE" and .filename == "CYP3A5_Diplotype_Phenotype_Table.xlsx" and
-            (.latest_change | type) == "string" and (.latest_change | length) > 0 and
-            (.url | type) == "string" and (.url | test("^https://files\\.cpicpgx\\.org/data/report/[0-9]{4}-[0-9]{2}-[0-9]{2}/diplotype_phenotype/CYP3A5_Diplotype_Phenotype_Table\\.xlsx$")))
+          if test "$range" != '0-0/1' || ! jq -e --arg gene "$GENE" --arg filename "$filename" '
+          type == "array" and length == 1 and
+          all(.[]; (.id | type) == "number" and .entityids == [$gene] and
+          .type == "DIPLOTYPE_PHENOTYPE" and .filename == $filename and
+          (.latest_change | type) == "string" and (.latest_change | length) > 0 and
+          (.url | type) == "string" and (.url | test("^https://files\\.cpicpgx\\.org/data/report/[0-9]{4}-[0-9]{2}-[0-9]{2}/diplotype_phenotype/" + $gene + "_Diplotype_Phenotype_Table\\.xlsx$")))
           ' "$work/files.json" > /dev/null; then
             cat "$receipt"
             exit 0
@@ -370,7 +378,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: t06-primary-cpic-workbook-${{ github.sha }}
+          name: t06-primary-cpic-workbook-${{ matrix.gene }}-${{ github.sha }}
           path: ${{ runner.temp }}/t06-primary-cpic-workbook.json
           if-no-files-found: error
           retention-days: 14
