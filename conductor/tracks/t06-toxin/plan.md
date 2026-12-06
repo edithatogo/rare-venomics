@@ -199,3 +199,7 @@ PRs #119 and #120 received; #120 main strict verification and independent source
 ### 6 December — actual reference receiving and primary reconciliation
 
 PR #121 merged as `0d3c0b42c790af3be101c8eff885644a28cc2575`: [observed receipt and next bounded comparator](../../../research/qualification/t06-primary-pgx-replay-2026-12-06.md). Actual native CYP3A5 replay passed 42 lookup invocations plus two unknown checks; primary API returned 21 unique keys but version and completeness remain held. Compare exact primary and bundled labels and unordered reference keys only after validating the primary Content-Range, retain discrepancies rather than infer equivalence. Source/reference milestones in progress; clinical benchmark and linked-data scientific inference remain conditional. No new runtime or source publication; Hub write access still held.
+
+### 6 December — primary key schema reconciliation
+
+Initial #122 comparison observed complete primary CYP3A5 query (21 rows; Content-Range `0-20/21`) but held on key mismatch. See the [actual hold and repair receipt](../../../research/qualification/t06-primary-pgx-replay-2026-12-06.md). Pinned CPIC importer documents gene-nested counts; PharmCAT uses flat counts. Fix only source-specific key validation; fourteen local invented-input checks passed, fresh actual-source and strict verification pending. Do not claim agreement, versioned acquisition, clinical acceptance or publication until applicable gates pass. No changes to milestones or edges beyond the proposed active-status reconciliation in #122.

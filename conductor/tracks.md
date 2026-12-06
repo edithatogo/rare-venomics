@@ -201,3 +201,5 @@ Issue #117: native data-first selected known-call lookup in existing catalogue; 
 ### T06 — actual reference replay received
 
 Issue #117: [actual source and receiving receipt](../research/qualification/t06-primary-pgx-replay-2026-12-06.md) records #121 merged, native pinned CYP3A5 table fidelity passed and primary CPIC API access observed. `T06.pgx_reference` and `T06.toxicology_sources` are in progress, not completed; exact primary key/label reconciliation, versioned acquisition and Hub transfer remain open. All prerequisites and scientific conditional statuses unchanged. No Java runtime, clinical admission, source publication or change to original scientific priorities.
+
+T06 #122 source comparison: initial complete primary response held on schema mismatch; [observed hold and source-specific correction](../research/qualification/t06-primary-pgx-replay-2026-12-06.md) records the fourteen local regression checks. Keep both source/reference milestones in progress pending actual replay and receiving verification; clinical milestones remain conditional.
