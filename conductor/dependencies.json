@@ -437,21 +437,21 @@
     },
     {
       "id": "T06.pgx_reference",
-      "status": "planned",
+      "status": "in_progress",
       "requires": [
         "T00.context",
         "T00.strict_code"
       ],
-      "scope": "Issue #117: native data-first qualified known-call reference lookup; initial CYP3A5 source/receiving candidate and invented-input contract, source version/hash and missing/ambiguous calls retained. Prefer primary ClinPGx/CPIC/PharmVar tables. PharmCAT v3.4.0 independent upstream oracle only when needed; no Java runtime, fork, clinical inference or unqualified source redistribution."
+      "scope": "Issue #117: native known-call lookup merged (#119); actual pinned CYP3A5 table replay passed (#121, 42 lookups and two unknown checks). Primary CPIC API access observed; exact count/key/label reconciliation and versioned reference acquisition remain open. Prefer primary ClinPGx/CPIC/PharmVar tables. PharmCAT optional reference; no Java runtime, fork, clinical inference or unqualified redistribution."
     },
     {
       "id": "T06.toxicology_sources",
-      "status": "planned",
+      "status": "in_progress",
       "requires": [
         "T00.context",
         "T08.api_catalogue"
       ],
-      "scope": "Issue #117: assess all sources in conductor/tracks/t06-toxin/reference-resources.md, including wider ClinPGx ecosystem, CTD, T3DB, Tox-Prot, VenomZone, ConoServer, ArachnoServer, VenomsBase, IUPHAR, ClinVar, gnomAD and Open TG-GATEs. T08 source conventions, V01/V02/T01 ownership, source-specific clinical/reference-only dispositions; no resource implementation in planning increment, toxin molecular data integration or clinical admission. Unavailable or held sources do not block unrelated qualified consumers."
+      "scope": "Issue #117: assess all sources in conductor/tracks/t06-toxin/reference-resources.md, including wider ClinPGx ecosystem, CTD, T3DB, Tox-Prot, VenomZone, ConoServer, ArachnoServer, VenomsBase, IUPHAR, ClinVar, gnomAD and Open TG-GATEs. T08 source conventions, V01/V02/T01 ownership, source-specific clinical/reference-only dispositions; CPIC history source verified and release plan received (#120); Hub transfer denied by token, other per-source dispositions remain open; no toxin molecular data integration or clinical admission. Unavailable or held sources do not block unrelated qualified consumers."
     },
     {
       "id": "T06.pgx_benchmark",

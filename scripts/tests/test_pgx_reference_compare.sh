@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+cat > "$work/bundled.json" <<'JSON'
+{"gene":"CYP3A5","version":"2026-07-13-11-40","diplotypes":[{"diplotype":"*1/*1","diplotypekey":{"*1":2},"phenotype":"Invented A"},{"diplotype":"*1/*3","diplotypekey":{"*1":1,"*3":1},"phenotype":"Indeterminate"}]}
+JSON
+cat > "$work/primary.json" <<'JSON'
+[{"genesymbol":"CYP3A5","diplotype":"*3/*1","diplotypekey":{"*3":1,"*1":1},"generesult":"Indeterminate"},{"genesymbol":"CYP3A5","diplotype":"*1/*1","diplotypekey":{"*1":2},"generesult":"Invented A"}]
+JSON
+compare() {
+  jq -e --slurpfile primary "$1" -f "$root/scripts/pgx_reference_compare.jq" "$work/bundled.json"
+}
+compare "$work/primary.json" | jq -e '.status == "exact_source_agreement" and .shared_keys == 2 and .matching_labels == 2 and .different_labels == 0 and .primary_only == 0 and .bundled_only == 0 and .scientific_acceptance == false' > /dev/null
+jq '.[0].generesult = "Invented B"' "$work/primary.json" > "$work/changed.json"
+compare "$work/changed.json" | jq -e '.status == "source_disagreement" and .matching_labels == 1 and .different_labels == 1' > /dev/null
+jq '.[0] = {genesymbol:"CYP3A5",diplotype:"*1/*7",diplotypekey:{"*1":1,"*7":1},generesult:"Invented B"}' "$work/primary.json" > "$work/changed.json"
+compare "$work/changed.json" | jq -e '.status == "source_disagreement" and .shared_keys == 1 and .primary_only == 1 and .bundled_only == 1' > /dev/null
+for mutation in '. + [.[0]]' '.[0].diplotypekey = {"*1":2}' '.[0].genesymbol = "OTHER"' '.[0].diplotype = "*1/."' '.[0].generesult = " "' '[]'; do
+  jq "$mutation" "$work/primary.json" > "$work/changed.json"
+  if compare "$work/changed.json" > /dev/null 2>&1; then
+    printf 'Unexpected acceptance: %s\n' "$mutation" >&2
+    exit 1
+  fi
+done
+printf '%s\n' '9 invented-input comparison checks passed'
