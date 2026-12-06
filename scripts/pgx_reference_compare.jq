@@ -17,7 +17,8 @@ def index_table($label; $key_gene):
     )
   | if (map(.key) | unique | length) != length then error("duplicate reference key") else from_entries end;
 
-if .gene != "CYP3A5" or .version != "2026-07-13-11-40" then error("unexpected bundled reference") else . end
+if .gene != "CYP3A5" or .version != ($ARGS.named.reference_version // "2026-07-13-11-40")
+then error("unexpected reference identity or version") else . end
 | (.diplotypes | index_table("phenotype"; null)) as $bundled
 | ($primary | if length != 1 then error("expected one primary response") else .[0] end
    | if type != "array" or any(.[]; .genesymbol != "CYP3A5") then error("unexpected primary gene or shape") else . end
