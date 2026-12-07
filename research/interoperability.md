@@ -136,3 +136,5 @@ acd60609c28ae62deb63bd46f848df689913f873 (fact contract),
 No new runtime dependency. Local Ruff and full pinned toolchain unavailable;
 require current-base native-hook/strict/privacy/provider checks, exact-head
 review and receiving-main verification. No changes to V01's scientific gates.
+
+**Measurement formatting successor, 7 December.** [Strict CI 47805953134](https://github.com/edithatogo/rare-venomics/actions/runs/47805953134) failed solely python-format; actual downloaded artifact 16052064879 (193,061 bytes, SHA-256 182e68cb4c78d325537d35ac2a174809622455f0fc32ea8c7b711ff314f74556; ZIP CRC pass) identifies only test_omop_measurement.py. Explicit multiline fixture arguments and named mapping pairs; no production code or fixture value change. Re-executed all 20 OMOP tests with Python 3.13.5 and branch coverage: 167/167 statements and 72/72 branches. Exact tested test blob 48130813f9d5934fce0e4159b7e230e48dbfbe01. Pinned Ruff still unavailable locally; fresh hosted formatting and all other checks/review required. Preserve prior failure.

@@ -17,19 +17,43 @@ END = date(2099, 12, 31)
 KEY = ("synthetic-document", "measurement")
 FACT = Evidence(0, 7, "example", "present", "current", "patient")
 SOURCE = Concept(
-    101, "invented-source", "mass-concentration", "Measurement", None, START, END, None
+    101,
+    "invented-source",
+    "mass-concentration",
+    "Measurement",
+    None,
+    START,
+    END,
+    None,
 )
-TARGET = Concept(102, "invented-target", "mass-concentration", "Measurement", "S", START, END, None)
+TARGET = Concept(
+    102,
+    "invented-target",
+    "mass-concentration",
+    "Measurement",
+    "S",
+    START,
+    END,
+    None,
+)
 MG = Concept(103, "UCUM", "mg/L", "Unit", "S", START, END, None)
 G = Concept(104, "UCUM", "g/L", "Unit", "S", START, END, None)
 TYPE = Concept(105, "invented-type", "source-type", "Type Concept", "S", START, END, None)
 CONCEPTS = (SOURCE, TARGET, MG, G, TYPE)
-LINKS = tuple(
-    Relationship(a, b, "Maps to", START, END, None)
-    for a, b in ((101, 102), (103, 103), (104, 104))
-)
+MAPPING_PAIRS = ((101, 102), (103, 103), (104, 104))
+LINKS = tuple(Relationship(a, b, "Maps to", START, END, None) for a, b in MAPPING_PAIRS)
 ROW = Measurement(
-    KEY, 1, 11, 21, DAY, 105, "invented-source", "mass-concentration", "250", "mg/L", True
+    KEY,
+    1,
+    11,
+    21,
+    DAY,
+    105,
+    "invented-source",
+    "mass-concentration",
+    "250",
+    "mg/L",
+    True,
 )
 VISIT = Visit(11, DAY, DAY)
 

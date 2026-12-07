@@ -1,0 +1,14 @@
+flowchart LR
+    Start([Start])
+    Archive["Verify archive SHA256 and ZIP integrity"]
+    Extract["Extract only allowlisted synthetic payloads"]
+    Bind["Check external summary and output inventory pins"]
+    Verify["Verify 26 payloads and three manifests and frozen membership"]
+    Record["Record technical receipt and scientific holds"]
+    Finish([Finish])
+    Start --> Archive
+    Archive --> Extract
+    Extract --> Bind
+    Bind --> Verify
+    Verify --> Record
+    Record --> Finish
