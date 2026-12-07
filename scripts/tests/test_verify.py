@@ -242,7 +242,7 @@ class VerificationContracts(unittest.TestCase):
                     "rustc": f"rustc {bootstrap.RUST} (fixture)",
                     sys.executable: "Python 3.15.2",
                     "uv": (
-                        "uv 0.13.9 (fixture)" if scenario == "stale_uv" else "uv 0.13.12 (fixture)"
+                        "uv 0.13.12 (fixture)" if scenario == "stale_uv" else "uv 0.13.13 (fixture)"
                     ),
                     **{
                         name: f"{name} {version}" for name, version in bootstrap.CARGO_TOOLS.items()
