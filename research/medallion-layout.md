@@ -35,3 +35,33 @@ Use one atlas metadata/results dataset if a release is made and register it in t
 The [local qualification](../.github/workflows/local-qualification.yml) and [publication](../.github/workflows/publish-hf.yml) workflows use the official self-hosted runner, trusted main and manual dispatch. A single appropriately scoped HF credential is needed for the publication workflow; no environment approval, CODEOWNERS gate or service-backed lakehouse is introduced. Configuration is not evidence of a registered owner device or an executed Actions job.
 
 The owner-authorised [V01 public metadata activation](../.github/workflows/publish-v01-public-metadata.yml) is a separate one-shot publication-only exception on GitHub-hosted infrastructure: exact approved manifest SHA-256, successful Strict CI on the same trusted main revision, no source fetch, no overwrite, no patient-level or raw molecular data. A new activation is required for another release; ordinary main updates do not republish. Use the existing official client, scoped `HF_TOKEN` secret and immutable read-back. If the activation revision's Strict CI is cancelled, rerun that exact main run or use the existing trusted manual route; a failed publication can be retried at the same revision. No scientific execution or actual-device qualification on this lane.
+
+
+## 7 December — engineering-complete, science-pending sequence
+
+Owner direction: prepare independent implementation work together but keep
+one writer per path and bounded review/receiving increments. Reuse T08/T09
+and the [existing interoperability contract](interoperability.md), not a new
+lakehouse. Logical transformations and actual hosting acceptance are separate.
+Keep T09's three-archive mirror open until its exact read-back passes; it
+does not block local synthetic preparation.
+
+| Batch / existing owner | Ready engineering work and acceptance target | Scientific execution gate |
+|---|---|---|
+| A T00 | Reconcile current main, competing PRs, exact hook/strict/provider receipts. Review dependency updates independently. | No scientific promotion. |
+| B T08/T09 | Reuse catalogue/source rights and release publisher; validate domain-specific Bronze-to-Silver and Silver-to-Gold manifests, exact hashes/versions, explicit no-overwrite, local-only data paths; test with invented fixtures. | Source rights, approved environment, actual transfer/read-back for a release. No new public release. |
+| C T01/T07 | Receive selected HM450 source/sample/design/QC contracts and existing full-scale qualification; use the simplest established production reference, with separate failure receipts; no duplicate preprocessing engine. | Real linkage, source, QC and post-QC rank plus applicable institutional decision. |
+| D T02/T07 | Wire existing named synthetic study reader, complete family fits, frozen common-region consumer and writer into an end-to-end invented discovery/replication harness; preserve native sample axes, masks, region member IDs, full-family moderation/FDR and immutable discovery definition. Add only missing orchestration and tests after inspecting existing harness. | T01 admission, accepted exact production method/workload, current N0/N1 and frozen blinded replication. |
+| E T00/T02/T09 | Reuse existing run/verification receipts and central standards for immutable input/command/toolchain/output identity, logs, exclusions, units, result family, workflow/ER and BPMN/Mermaid documentation; map manuscript claim to cleared artifact, not sensitive data. | Actual results and approved disclosure; N2/N3. |
+| F T03 | Prepare effect alignment and shared-control covariance checks using invented tables; retain difference versus equivalence. | E2/E3 and separately admitted comparison cohorts and N1. |
+| G V01 | Receive existing extraction comparator and annotation PRs; prepare conservative clinical CDM routing, then source-specific ETL and explicit mapping/loss audit when event data are accessible. | V01 clinical source access, source QC, applicable institutional approval, method and N1. |
+| H V02 | Extend only the existing source/animal/specimen linkage replay for verified taxon, pool and measurement metadata; standards-based export only at real consumer. | Eligible animal evidence and linked clinical units for the selected clinical question. |
+| I T05/T06 | Preserve separate paired/unpaired multiomics contracts and current PGx work; add bounded missing consumer after actual source/reference evidence. | Actual pairing, eligibility, reference and N1. |
+| J T04 / limma fork | Qualify selected existing producer/receiver in parallel; prepare simple pooling baselines only for a justified consumer. No forced Rust port, model framework or prerequisite of a qualified reference. | Adequate independent effect/SE tables and frozen validation design; LM03 gates remain. |
+
+No new scientific track, statuses or milestone dependencies; use the existing
+Conductor graph and issue ownership. B–E prioritise the Kabuki critical path,
+G/H may proceed independently on nonoverlapping paths. Preserve all previous
+receipts and failure evidence, and never mark a scientific track completed from
+a synthetic check. Each batch's acceptance is an actual revision-bound
+workload plus required code gates, not this plan.

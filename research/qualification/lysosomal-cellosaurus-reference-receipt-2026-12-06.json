@@ -1,0 +1,1757 @@
+{
+  "schema_version": 1,
+  "source_run": 47553536904,
+  "source_job": 145778508013,
+  "source_revision": "a362716c7816993d4d47cc378de85c83c4598164",
+  "source_artifact": 15946379106,
+  "archive_sha256": "07bb8e48f78fcb45884c4dc98a7a81e4c0f85408763d07d43ec80dd9226394a6",
+  "receipt_json_sha256": "a07e9d58b69a2f5f0cfa72495bcf7337657ed4df1e9e297cbeead35b010781b5",
+  "source_signals_sha256": "7b0a6e80030d4a9f8c8a8739e69ab87679ecf941e9c58d4b6a6d9a75a5a35953",
+  "provider": "Cellosaurus, SIB Swiss Institute of Bioinformatics",
+  "source_url": "https://api.cellosaurus.org/",
+  "source_fields": "id,ac,acas,ox,hi,ca,ko,dt,prob,caution",
+  "license": "CC-BY-4.0",
+  "terms": "https://www.cellosaurus.org/faq",
+  "attribution": "Bairoch A. The Cellosaurus, a Cell-Line Knowledge Resource. J Biomol Tech. 2018;29:25-38.",
+  "release": {
+    "version": "57.0",
+    "updated": "2026-10-22",
+    "before_after_sha256": "58e3dbc989a6b7c24c65d30c9324b6a9ddde7931eafe1f1ec74934c9484c7398",
+    "unchanged": true
+  },
+  "scope": "Minimised projected curated reference fields from exact observed receipt; not raw response, molecular validation, biological culture independence, or analytical admission.",
+  "verified": 59,
+  "category_counts": {
+    "Transformed cell line": 1,
+    "Cancer cell line": 34,
+    "Embryonic stem cell": 24
+  },
+  "perturbation_signals": {
+    "unreported": 3,
+    "KO_name": 23,
+    "partial_KO": 10,
+    "biallelic_name_signal": 23
+  },
+  "gene_signal_relations": {
+    "workbook_gene_unreported": 10,
+    "concordant": 49
+  },
+  "records": [
+    {
+      "requested_accession": "CVCL_0045",
+      "primary_accession": "CVCL_0045",
+      "identity_relation": "primary",
+      "recommended_name": "HEK293",
+      "category": "Transformed cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [],
+      "entry_version": 50,
+      "knockout_gene_labels": [],
+      "workbook_gene_labels": [],
+      "perturbation_name_signal": "unreported",
+      "gene_signal_relation": "workbook_gene_unreported",
+      "source_resource_records": [
+        "13905094"
+      ],
+      "source_sha256": "949016efa772da8e52b1db4ecc1d953bcd0534b7aa9d3cee8718feedb1230119",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D1KR",
+      "primary_accession": "CVCL_D1KR",
+      "identity_relation": "primary",
+      "recommended_name": "HeLa::TMEM192-3xHA",
+      "category": "Cancer cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_0030"
+      ],
+      "entry_version": 3,
+      "knockout_gene_labels": [],
+      "workbook_gene_labels": [],
+      "perturbation_name_signal": "unreported",
+      "gene_signal_relation": "workbook_gene_unreported",
+      "source_resource_records": [
+        "13905094",
+        "17296003",
+        "19193703"
+      ],
+      "source_sha256": "d2ed65b2b18982dde680a907616da8bb12cb38948ccdf1d4e7394149ab0ed6fd",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D1KT",
+      "primary_accession": "CVCL_D1KT",
+      "identity_relation": "primary",
+      "recommended_name": "H9 AAVS1-TRE3G-NGN2 TMEM192-3xHA",
+      "category": "Embryonic stem cell",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_C4EK"
+      ],
+      "entry_version": 3,
+      "knockout_gene_labels": [],
+      "workbook_gene_labels": [],
+      "perturbation_name_signal": "unreported",
+      "gene_signal_relation": "workbook_gene_unreported",
+      "source_resource_records": [
+        "13905094",
+        "17296003",
+        "19193703"
+      ],
+      "source_sha256": "80cd34e0fdf5a470ba3bec6c8762edc431bcfce490fcf888fe671ad5d95db738",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D5EJ",
+      "primary_accession": "CVCL_D5EJ",
+      "identity_relation": "primary",
+      "recommended_name": "HeLa::TMEM192-3xHA ARSB KO",
+      "category": "Cancer cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KR"
+      ],
+      "entry_version": 4,
+      "knockout_gene_labels": [
+        "ARSB"
+      ],
+      "workbook_gene_labels": [
+        "ARSB"
+      ],
+      "perturbation_name_signal": "KO_name",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "13905094"
+      ],
+      "source_sha256": "e5f2cb68f885e59aca33b50dad2228372c251dc45ee01d62670ab105be952a2f",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D5EK",
+      "primary_accession": "CVCL_D5EK",
+      "identity_relation": "primary",
+      "recommended_name": "HeLa::TMEM192-3xHA ASAH1 KO",
+      "category": "Cancer cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KR"
+      ],
+      "entry_version": 4,
+      "knockout_gene_labels": [
+        "ASAH1"
+      ],
+      "workbook_gene_labels": [
+        "ASAH1"
+      ],
+      "perturbation_name_signal": "KO_name",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "13905094",
+        "17296003",
+        "19193703"
+      ],
+      "source_sha256": "b9599b7d41cc36f36473ecb2d6f8790f8a1f9dba4898d219b9238b1aaf8830cb",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D5EL",
+      "primary_accession": "CVCL_D5EL",
+      "identity_relation": "primary",
+      "recommended_name": "HeLa::TMEM192-3xHA CLN3 KO",
+      "category": "Cancer cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KR"
+      ],
+      "entry_version": 4,
+      "knockout_gene_labels": [
+        "CLN3"
+      ],
+      "workbook_gene_labels": [
+        "CLN3"
+      ],
+      "perturbation_name_signal": "KO_name",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "13905094"
+      ],
+      "source_sha256": "47a9391557c5b298db2f1ee70dd712f34e625e80ba485eb42f06eb0e87cfd361",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D5EM",
+      "primary_accession": "CVCL_D5EM",
+      "identity_relation": "primary",
+      "recommended_name": "HeLa::TMEM192-3xHA CTSD KO",
+      "category": "Cancer cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KR"
+      ],
+      "entry_version": 4,
+      "knockout_gene_labels": [
+        "CTSD"
+      ],
+      "workbook_gene_labels": [
+        "CTSD"
+      ],
+      "perturbation_name_signal": "KO_name",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "13905094"
+      ],
+      "source_sha256": "82d90211ecf48fc8ef16ce2d6bed37d713c45fd5a09750a44070b45d99310aab",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D5EN",
+      "primary_accession": "CVCL_D5EN",
+      "identity_relation": "primary",
+      "recommended_name": "HeLa::TMEM192-3xHA GAA KO",
+      "category": "Cancer cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KR"
+      ],
+      "entry_version": 4,
+      "knockout_gene_labels": [
+        "GAA"
+      ],
+      "workbook_gene_labels": [
+        "GAA"
+      ],
+      "perturbation_name_signal": "KO_name",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "13905094"
+      ],
+      "source_sha256": "d70fd8fa3e6e552e25ad76a4d2589b6a82aaaa76db9823b4489841badc6e84bf",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D5EP",
+      "primary_accession": "CVCL_D5EP",
+      "identity_relation": "primary",
+      "recommended_name": "HeLa::TMEM192-3xHA GALNS KO",
+      "category": "Cancer cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KR"
+      ],
+      "entry_version": 4,
+      "knockout_gene_labels": [
+        "GALNS"
+      ],
+      "workbook_gene_labels": [
+        "GALNS"
+      ],
+      "perturbation_name_signal": "KO_name",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "13905094"
+      ],
+      "source_sha256": "e9d54938172798204888c302ec6e747a6db4c2c43b7ba0bb3cc5ff1f244b4f0b",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D5EQ",
+      "primary_accession": "CVCL_D5EQ",
+      "identity_relation": "primary",
+      "recommended_name": "HeLa::TMEM192-3xHA GLB1 KO",
+      "category": "Cancer cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KR"
+      ],
+      "entry_version": 4,
+      "knockout_gene_labels": [
+        "GLB1"
+      ],
+      "workbook_gene_labels": [
+        "GLB1"
+      ],
+      "perturbation_name_signal": "KO_name",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "13905094"
+      ],
+      "source_sha256": "47ed1fcddc931c8ef1d9b4066f9e16c7c9d30d6095d07354b4b39face4fbfa80",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D5ER",
+      "primary_accession": "CVCL_D5ER",
+      "identity_relation": "primary",
+      "recommended_name": "HeLa::TMEM192-3xHA GNS KO",
+      "category": "Cancer cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KR"
+      ],
+      "entry_version": 4,
+      "knockout_gene_labels": [
+        "GNS"
+      ],
+      "workbook_gene_labels": [
+        "GNS"
+      ],
+      "perturbation_name_signal": "KO_name",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "13905094"
+      ],
+      "source_sha256": "3142bb5ace00c257283390b791960b341c09378554ec22081f287fc7fd59024b",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D5ES",
+      "primary_accession": "CVCL_D5ES",
+      "identity_relation": "primary",
+      "recommended_name": "HeLa::TMEM192-3xHA GRN KO",
+      "category": "Cancer cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KR"
+      ],
+      "entry_version": 4,
+      "knockout_gene_labels": [
+        "GRN"
+      ],
+      "workbook_gene_labels": [
+        "GRN"
+      ],
+      "perturbation_name_signal": "KO_name",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "13905094"
+      ],
+      "source_sha256": "f5d5bfaa1bc7d29c9d5ea896e959a61fbaf024412c1482cab20b61ca9688f53c",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D5ET",
+      "primary_accession": "CVCL_D5ET",
+      "identity_relation": "primary",
+      "recommended_name": "HeLa::TMEM192-3xHA GUSB KO",
+      "category": "Cancer cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KR"
+      ],
+      "entry_version": 4,
+      "knockout_gene_labels": [
+        "GUSB"
+      ],
+      "workbook_gene_labels": [
+        "GUSB"
+      ],
+      "perturbation_name_signal": "KO_name",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "13905094"
+      ],
+      "source_sha256": "6b1653213df73afac1d2bc4cfd6391a4eb261d974b03b512df0f59c7b1dce421",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D5EU",
+      "primary_accession": "CVCL_D5EU",
+      "identity_relation": "primary",
+      "recommended_name": "HeLa::TMEM192-3xHA HEXA KO",
+      "category": "Cancer cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KR"
+      ],
+      "entry_version": 4,
+      "knockout_gene_labels": [
+        "HEXA"
+      ],
+      "workbook_gene_labels": [
+        "HEXA"
+      ],
+      "perturbation_name_signal": "KO_name",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "13905094"
+      ],
+      "source_sha256": "fa3f8fb669138be1581ade02afd99c6bc3908891cca10cdd370505787a7fce31",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D5EV",
+      "primary_accession": "CVCL_D5EV",
+      "identity_relation": "primary",
+      "recommended_name": "HeLa::TMEM192-3xHA HEXB KO",
+      "category": "Cancer cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KR"
+      ],
+      "entry_version": 4,
+      "knockout_gene_labels": [
+        "HEXB"
+      ],
+      "workbook_gene_labels": [
+        "HEXB"
+      ],
+      "perturbation_name_signal": "KO_name",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "13905094"
+      ],
+      "source_sha256": "f185a37b61aad6c64d4064197034252ad4fe541d7561c0fa1f233e4c4ef6fefa",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D5EW",
+      "primary_accession": "CVCL_D5EW",
+      "identity_relation": "primary",
+      "recommended_name": "HeLa::TMEM192-3xHA IDUA KO",
+      "category": "Cancer cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KR"
+      ],
+      "entry_version": 4,
+      "knockout_gene_labels": [
+        "IDUA"
+      ],
+      "workbook_gene_labels": [
+        "IDUA"
+      ],
+      "perturbation_name_signal": "KO_name",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "13905094"
+      ],
+      "source_sha256": "827d3f2a20c2b1328f841c2a8abd8f21a3054ae7e959aa2adcbc72ef34d75910",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D5EX",
+      "primary_accession": "CVCL_D5EX",
+      "identity_relation": "primary",
+      "recommended_name": "HeLa::TMEM192-3xHA KCTD7 KO",
+      "category": "Cancer cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KR"
+      ],
+      "entry_version": 4,
+      "knockout_gene_labels": [
+        "KCTD7"
+      ],
+      "workbook_gene_labels": [],
+      "perturbation_name_signal": "KO_name",
+      "gene_signal_relation": "workbook_gene_unreported",
+      "source_resource_records": [
+        "13905094"
+      ],
+      "source_sha256": "c07c8d9bebf564cd319405470944dc54e109f89e5d28ce87aa214e2e4627e9fb",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D5EY",
+      "primary_accession": "CVCL_D5EY",
+      "identity_relation": "primary",
+      "recommended_name": "HeLa::TMEM192-3xHA LAMP2 KO",
+      "category": "Cancer cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KR"
+      ],
+      "entry_version": 4,
+      "knockout_gene_labels": [
+        "LAMP2"
+      ],
+      "workbook_gene_labels": [
+        "LAMP2"
+      ],
+      "perturbation_name_signal": "KO_name",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "13905094"
+      ],
+      "source_sha256": "62e1f2283cfc367dcac822cdbc0b9fbacd6bcd761040381803969995b721d84c",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D5EZ",
+      "primary_accession": "CVCL_D5EZ",
+      "identity_relation": "primary",
+      "recommended_name": "HeLa::TMEM192-3xHA LIPA KO",
+      "category": "Cancer cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KR"
+      ],
+      "entry_version": 4,
+      "knockout_gene_labels": [
+        "LIPA"
+      ],
+      "workbook_gene_labels": [
+        "LIPA"
+      ],
+      "perturbation_name_signal": "KO_name",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "13905094"
+      ],
+      "source_sha256": "fe0f05c4e1b42d008dab0a560f87711be9ddb083d552c8c97ce83d3169564bbf",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D5F0",
+      "primary_accession": "CVCL_D5F0",
+      "identity_relation": "primary",
+      "recommended_name": "HeLa::TMEM192-3xHA MAN2B1 KO",
+      "category": "Cancer cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KR"
+      ],
+      "entry_version": 4,
+      "knockout_gene_labels": [
+        "MAN2B1"
+      ],
+      "workbook_gene_labels": [
+        "MAN2B1"
+      ],
+      "perturbation_name_signal": "KO_name",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "13905094"
+      ],
+      "source_sha256": "196c2ee1df5b2d6c28af2ab28e31bcf0de721b3201a4d279ee3d5724d4a17e9c",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D5F1",
+      "primary_accession": "CVCL_D5F1",
+      "identity_relation": "primary",
+      "recommended_name": "HeLa::TMEM192-3xHA MFSD8 KO",
+      "category": "Cancer cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KR"
+      ],
+      "entry_version": 4,
+      "knockout_gene_labels": [
+        "MFSD8"
+      ],
+      "workbook_gene_labels": [
+        "MFSD8"
+      ],
+      "perturbation_name_signal": "KO_name",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "13905094"
+      ],
+      "source_sha256": "fa38fca0f3bb5e362abccbeb2d7ec64e78c94e1ea00951dc937fee32708eb437",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D5F2",
+      "primary_accession": "CVCL_D5F2",
+      "identity_relation": "primary",
+      "recommended_name": "HeLa::TMEM192-3xHA NAGLU KO",
+      "category": "Cancer cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KR"
+      ],
+      "entry_version": 4,
+      "knockout_gene_labels": [
+        "NAGLU"
+      ],
+      "workbook_gene_labels": [
+        "NAGLU"
+      ],
+      "perturbation_name_signal": "KO_name",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "13905094"
+      ],
+      "source_sha256": "7070011503001dc78f015e726bc391f8e634a4ebfc104afe4db852eecd811c51",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D5F3",
+      "primary_accession": "CVCL_D5F3",
+      "identity_relation": "primary",
+      "recommended_name": "HeLa::TMEM192-3xHA NPC1 KO",
+      "category": "Cancer cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KR"
+      ],
+      "entry_version": 4,
+      "knockout_gene_labels": [
+        "NPC1"
+      ],
+      "workbook_gene_labels": [
+        "NPC1"
+      ],
+      "perturbation_name_signal": "KO_name",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "13905094"
+      ],
+      "source_sha256": "fdd12c8d1a98b8a7ff29f79f3ad52d8390947aa5d82f8679a3598677e33d16fd",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D5F4",
+      "primary_accession": "CVCL_D5F4",
+      "identity_relation": "primary",
+      "recommended_name": "HeLa::TMEM192-3xHA NPC2 KO",
+      "category": "Cancer cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KR"
+      ],
+      "entry_version": 4,
+      "knockout_gene_labels": [
+        "NPC2"
+      ],
+      "workbook_gene_labels": [
+        "NPC2"
+      ],
+      "perturbation_name_signal": "KO_name",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "13905094"
+      ],
+      "source_sha256": "aab9b8d0d83b301c7eb814d6492626730de1db1cd98c6a8e99a6f674d59d0e99",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D5F5",
+      "primary_accession": "CVCL_D5F5",
+      "identity_relation": "primary",
+      "recommended_name": "HeLa::TMEM192-3xHA PPT1 KO",
+      "category": "Cancer cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KR"
+      ],
+      "entry_version": 4,
+      "knockout_gene_labels": [
+        "PPT1"
+      ],
+      "workbook_gene_labels": [
+        "PPT1"
+      ],
+      "perturbation_name_signal": "KO_name",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "13905094"
+      ],
+      "source_sha256": "5e9383d2b27ecdb3de71aad1cf9ed5ef9710ed7bfacba3133663f398008db7a5",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D5F6",
+      "primary_accession": "CVCL_D5F6",
+      "identity_relation": "primary",
+      "recommended_name": "HeLa::TMEM192-3xHA PSAP KO",
+      "category": "Cancer cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KR"
+      ],
+      "entry_version": 4,
+      "knockout_gene_labels": [
+        "PSAP"
+      ],
+      "workbook_gene_labels": [
+        "PSAP"
+      ],
+      "perturbation_name_signal": "KO_name",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "13905094"
+      ],
+      "source_sha256": "6fac9ae16780318d791f77751b5aa02cdfbac080b0541b76f4b7ca0151614507",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D5FC",
+      "primary_accession": "CVCL_D5FC",
+      "identity_relation": "primary",
+      "recommended_name": "HeLa::TMEM192-3xHA CLN6 partial KO",
+      "category": "Cancer cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KR"
+      ],
+      "entry_version": 4,
+      "knockout_gene_labels": [
+        "CLN6"
+      ],
+      "workbook_gene_labels": [
+        "CLN6"
+      ],
+      "perturbation_name_signal": "partial_KO",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "13905094"
+      ],
+      "source_sha256": "0b809f6b5560103395270bd8ab41f5864231946ce3bc498143ac61dec35cbb8c",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D5FD",
+      "primary_accession": "CVCL_D5FD",
+      "identity_relation": "primary",
+      "recommended_name": "HeLa::TMEM192-3xHA CTSA partial KO",
+      "category": "Cancer cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KR"
+      ],
+      "entry_version": 4,
+      "knockout_gene_labels": [
+        "CTSA"
+      ],
+      "workbook_gene_labels": [],
+      "perturbation_name_signal": "partial_KO",
+      "gene_signal_relation": "workbook_gene_unreported",
+      "source_resource_records": [
+        "13905094"
+      ],
+      "source_sha256": "a378f17adc102f439be0ff417865d81388e0217967d8489a04d161c8cac8303c",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D5FE",
+      "primary_accession": "CVCL_D5FE",
+      "identity_relation": "primary",
+      "recommended_name": "HeLa::TMEM192-3xHA GBA1 partial KO",
+      "category": "Cancer cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KR"
+      ],
+      "entry_version": 4,
+      "knockout_gene_labels": [
+        "GBA1"
+      ],
+      "workbook_gene_labels": [],
+      "perturbation_name_signal": "partial_KO",
+      "gene_signal_relation": "workbook_gene_unreported",
+      "source_resource_records": [
+        "13905094"
+      ],
+      "source_sha256": "0e04e9d5d3d44a44b5c7fc33f475b30956e813b85e7938bf854c24ead8ed9b34",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D5FF",
+      "primary_accession": "CVCL_D5FF",
+      "identity_relation": "primary",
+      "recommended_name": "HeLa::TMEM192-3xHA GLA partial KO",
+      "category": "Cancer cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KR"
+      ],
+      "entry_version": 4,
+      "knockout_gene_labels": [
+        "GLA"
+      ],
+      "workbook_gene_labels": [],
+      "perturbation_name_signal": "partial_KO",
+      "gene_signal_relation": "workbook_gene_unreported",
+      "source_resource_records": [
+        "13905094"
+      ],
+      "source_sha256": "c3a2fc213db5fe38aaa8c6594e0cb96d6e33ae007fa4cf6dc7a62ae2f5e89612",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D5FG",
+      "primary_accession": "CVCL_D5FG",
+      "identity_relation": "primary",
+      "recommended_name": "HeLa::TMEM192-3xHA GM2A partial KO",
+      "category": "Cancer cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KR"
+      ],
+      "entry_version": 4,
+      "knockout_gene_labels": [
+        "GM2A"
+      ],
+      "workbook_gene_labels": [],
+      "perturbation_name_signal": "partial_KO",
+      "gene_signal_relation": "workbook_gene_unreported",
+      "source_resource_records": [
+        "13905094"
+      ],
+      "source_sha256": "e617008463492dcafaa02e98541ee0f3296097f39e1d78aadcb18f51d0e5e1dd",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D5FH",
+      "primary_accession": "CVCL_D5FH",
+      "identity_relation": "primary",
+      "recommended_name": "HeLa::TMEM192-3xHA GNPTG partial KO",
+      "category": "Cancer cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KR"
+      ],
+      "entry_version": 4,
+      "knockout_gene_labels": [
+        "GNPTG"
+      ],
+      "workbook_gene_labels": [
+        "GNPTG"
+      ],
+      "perturbation_name_signal": "partial_KO",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "13905094"
+      ],
+      "source_sha256": "99855100ec03fa4df8a2603c88bc7a52e82b3259ddb358085eb0105fc33c0bcb",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D5FI",
+      "primary_accession": "CVCL_D5FI",
+      "identity_relation": "primary",
+      "recommended_name": "HeLa::TMEM192-3xHA SCARB2 partial KO",
+      "category": "Cancer cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KR"
+      ],
+      "entry_version": 4,
+      "knockout_gene_labels": [
+        "SCARB2"
+      ],
+      "workbook_gene_labels": [],
+      "perturbation_name_signal": "partial_KO",
+      "gene_signal_relation": "workbook_gene_unreported",
+      "source_resource_records": [
+        "13905094"
+      ],
+      "source_sha256": "c85c5cc7b60ea9ff4c5c7afe242df14f05ec251b50917eed1f17f145b3b5d108",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D5FJ",
+      "primary_accession": "CVCL_D5FJ",
+      "identity_relation": "primary",
+      "recommended_name": "HeLa::TMEM192-3xHA SGSH partial KO",
+      "category": "Cancer cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KR"
+      ],
+      "entry_version": 4,
+      "knockout_gene_labels": [
+        "SGSH"
+      ],
+      "workbook_gene_labels": [
+        "SGSH"
+      ],
+      "perturbation_name_signal": "partial_KO",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "13905094"
+      ],
+      "source_sha256": "4f14faed6614f91ee84261c922cfa056d4dddd8c25655f8f1d3c3dd76c2dc11c",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D5FK",
+      "primary_accession": "CVCL_D5FK",
+      "identity_relation": "primary",
+      "recommended_name": "HeLa::TMEM192-3xHA SMPD1 partial KO",
+      "category": "Cancer cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KR"
+      ],
+      "entry_version": 4,
+      "knockout_gene_labels": [
+        "SMPD1"
+      ],
+      "workbook_gene_labels": [
+        "SMPD1"
+      ],
+      "perturbation_name_signal": "partial_KO",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "13905094"
+      ],
+      "source_sha256": "3af40d5ee132c6ebd86934403cbab2f6452db68ea1dbdabb6cffcad900a2c600",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_D5FL",
+      "primary_accession": "CVCL_D5FL",
+      "identity_relation": "primary",
+      "recommended_name": "HeLa::TMEM192-3xHA TPP1 partial KO",
+      "category": "Cancer cell line",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KR"
+      ],
+      "entry_version": 4,
+      "knockout_gene_labels": [
+        "TPP1"
+      ],
+      "workbook_gene_labels": [
+        "TPP1"
+      ],
+      "perturbation_name_signal": "partial_KO",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "13905094"
+      ],
+      "source_sha256": "1a94b7aae571266f817b16f7feb926cbccd7e1ea0c5e379e0640e7be9e963df6",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_E3BP",
+      "primary_accession": "CVCL_E3BP",
+      "identity_relation": "primary",
+      "recommended_name": "H9 AAVS1-TRE3G-NGN2 TMEM192-3xHA NPC1-/-",
+      "category": "Embryonic stem cell",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KT"
+      ],
+      "entry_version": 2,
+      "knockout_gene_labels": [
+        "NPC1"
+      ],
+      "workbook_gene_labels": [
+        "NPC1"
+      ],
+      "perturbation_name_signal": "biallelic_name_signal",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "13905094",
+        "17296003",
+        "19193703"
+      ],
+      "source_sha256": "70baffd56855b9c072ed6e492811222ec96dbf5ebc0f3ddbfbdd66a2f9318770",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_E3BQ",
+      "primary_accession": "CVCL_E3BQ",
+      "identity_relation": "primary",
+      "recommended_name": "H9 AAVS1-TRE3G-NGN2 TMEM192-3xHA NPC2-/-",
+      "category": "Embryonic stem cell",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_D1KT"
+      ],
+      "entry_version": 2,
+      "knockout_gene_labels": [
+        "NPC2"
+      ],
+      "workbook_gene_labels": [
+        "NPC2"
+      ],
+      "perturbation_name_signal": "biallelic_name_signal",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "13905094",
+        "17296003",
+        "19193703"
+      ],
+      "source_sha256": "37cbea9ea97ede62117eb50a92434ef6131ec356483841e5386b26df45379740",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_F0PK",
+      "primary_accession": "CVCL_F0PK",
+      "identity_relation": "primary",
+      "recommended_name": "H9 AAVS1-TRE3G-NGN2 TMEM192-3xHA (heterozygous) ASAH1-/-",
+      "category": "Embryonic stem cell",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_E3KT"
+      ],
+      "entry_version": 1,
+      "knockout_gene_labels": [
+        "ASAH1"
+      ],
+      "workbook_gene_labels": [
+        "ASAH1"
+      ],
+      "perturbation_name_signal": "biallelic_name_signal",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "17296003",
+        "19193703"
+      ],
+      "source_sha256": "c0fa0b70e63a961c500dcf2e742037d64f95cf714ef1102625a337c59809e6b4",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_F0PL",
+      "primary_accession": "CVCL_F0PL",
+      "identity_relation": "primary",
+      "recommended_name": "H9 AAVS1-TRE3G-NGN2 TMEM192-3xHA (heterozygous) ATP13A2-/-",
+      "category": "Embryonic stem cell",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_E3KT"
+      ],
+      "entry_version": 1,
+      "knockout_gene_labels": [
+        "ATP13A2"
+      ],
+      "workbook_gene_labels": [
+        "ATP13A2"
+      ],
+      "perturbation_name_signal": "biallelic_name_signal",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "17296003",
+        "19193703"
+      ],
+      "source_sha256": "26b3ee53acae183eaca86c177ca5b745d2fbd79a945b4c43b75d31ce0cf16ba8",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_F0PM",
+      "primary_accession": "CVCL_F0PM",
+      "identity_relation": "primary",
+      "recommended_name": "H9 AAVS1-TRE3G-NGN2 TMEM192-3xHA (heterozygous) CLN3-/-",
+      "category": "Embryonic stem cell",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_E3KT"
+      ],
+      "entry_version": 1,
+      "knockout_gene_labels": [
+        "CLN3"
+      ],
+      "workbook_gene_labels": [
+        "CLN3"
+      ],
+      "perturbation_name_signal": "biallelic_name_signal",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "17296003",
+        "19193703"
+      ],
+      "source_sha256": "9dc3a293efc44b8749ab6b5b07c2b9f6adfb1da90a130c10d7bac1524b7cc303",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_F0PN",
+      "primary_accession": "CVCL_F0PN",
+      "identity_relation": "primary",
+      "recommended_name": "H9 AAVS1-TRE3G-NGN2 TMEM192-3xHA (heterozygous) CLN5-/-",
+      "category": "Embryonic stem cell",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_E3KT"
+      ],
+      "entry_version": 1,
+      "knockout_gene_labels": [
+        "CLN5"
+      ],
+      "workbook_gene_labels": [
+        "CLN5"
+      ],
+      "perturbation_name_signal": "biallelic_name_signal",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "17296003",
+        "19193703"
+      ],
+      "source_sha256": "af7451bbbafe773d57ab7dc12ea3aa98bd1cc74c8ee0228657d11d06b7fa1d05",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_F0PP",
+      "primary_accession": "CVCL_F0PP",
+      "identity_relation": "primary",
+      "recommended_name": "H9 AAVS1-TRE3G-NGN2 TMEM192-3xHA (heterozygous) CLN6-/-",
+      "category": "Embryonic stem cell",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_E3KT"
+      ],
+      "entry_version": 1,
+      "knockout_gene_labels": [
+        "CLN6"
+      ],
+      "workbook_gene_labels": [
+        "CLN6"
+      ],
+      "perturbation_name_signal": "biallelic_name_signal",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "17296003",
+        "19193703"
+      ],
+      "source_sha256": "e0a61589d6927df6d025cd23363588fe0e5a2ca9890e5327b777844f4e7199dc",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_F0PQ",
+      "primary_accession": "CVCL_F0PQ",
+      "identity_relation": "primary",
+      "recommended_name": "H9 AAVS1-TRE3G-NGN2 TMEM192-3xHA (heterozygous) CLN8-/-",
+      "category": "Embryonic stem cell",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_E3KT"
+      ],
+      "entry_version": 1,
+      "knockout_gene_labels": [
+        "CLN8"
+      ],
+      "workbook_gene_labels": [
+        "CLN8"
+      ],
+      "perturbation_name_signal": "biallelic_name_signal",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "17296003",
+        "19193703"
+      ],
+      "source_sha256": "10c72f5444fe297d3926308edc08391bbdbb3f61fb328c283eb1139903f8bdfc",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_F0PR",
+      "primary_accession": "CVCL_F0PR",
+      "identity_relation": "primary",
+      "recommended_name": "H9 AAVS1-TRE3G-NGN2 TMEM192-3xHA (heterozygous) CTSD-/-",
+      "category": "Embryonic stem cell",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_E3KT"
+      ],
+      "entry_version": 1,
+      "knockout_gene_labels": [
+        "CTSD"
+      ],
+      "workbook_gene_labels": [
+        "CTSD"
+      ],
+      "perturbation_name_signal": "biallelic_name_signal",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "17296003",
+        "19193703"
+      ],
+      "source_sha256": "e9a9dacc7986967de98a40d9dbff5c24992ccf82970fb8cd51f2668e9d0c3441",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_F0PS",
+      "primary_accession": "CVCL_F0PS",
+      "identity_relation": "primary",
+      "recommended_name": "H9 AAVS1-TRE3G-NGN2 TMEM192-3xHA (heterozygous) CTSF-/-",
+      "category": "Embryonic stem cell",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_E3KT"
+      ],
+      "entry_version": 1,
+      "knockout_gene_labels": [
+        "CTSF"
+      ],
+      "workbook_gene_labels": [
+        "CTSF"
+      ],
+      "perturbation_name_signal": "biallelic_name_signal",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "17296003",
+        "19193703"
+      ],
+      "source_sha256": "72628e3cbbf99b3dddc02409c60b43d56d9738923e11aab92d989b50d403dc53",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_F0PT",
+      "primary_accession": "CVCL_F0PT",
+      "identity_relation": "primary",
+      "recommended_name": "H9 AAVS1-TRE3G-NGN2 TMEM192-3xHA (heterozygous) DNAJC5-/-",
+      "category": "Embryonic stem cell",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_E3KT"
+      ],
+      "entry_version": 1,
+      "knockout_gene_labels": [
+        "DNAJC5"
+      ],
+      "workbook_gene_labels": [
+        "DNAJC5"
+      ],
+      "perturbation_name_signal": "biallelic_name_signal",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "17296003",
+        "19193703"
+      ],
+      "source_sha256": "963ba3a3bfcb9844488752275620c036138f6b911cd05898e2b6695dd50dec1e",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_F0PU",
+      "primary_accession": "CVCL_F0PU",
+      "identity_relation": "primary",
+      "recommended_name": "H9 AAVS1-TRE3G-NGN2 TMEM192-3xHA (heterozygous) GAA-/-",
+      "category": "Embryonic stem cell",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_E3KT"
+      ],
+      "entry_version": 1,
+      "knockout_gene_labels": [
+        "GAA"
+      ],
+      "workbook_gene_labels": [
+        "GAA"
+      ],
+      "perturbation_name_signal": "biallelic_name_signal",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "17296003",
+        "19193703"
+      ],
+      "source_sha256": "7df28468f12c007729f6ab0944fb7f7762152de68ecf77b336c833c23c5e3e1f",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_F0PV",
+      "primary_accession": "CVCL_F0PV",
+      "identity_relation": "primary",
+      "recommended_name": "H9 AAVS1-TRE3G-NGN2 TMEM192-3xHA (heterozygous) GBA1-/-",
+      "category": "Embryonic stem cell",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_E3KT"
+      ],
+      "entry_version": 1,
+      "knockout_gene_labels": [
+        "GBA1"
+      ],
+      "workbook_gene_labels": [
+        "GBA1"
+      ],
+      "perturbation_name_signal": "biallelic_name_signal",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "17296003",
+        "19193703"
+      ],
+      "source_sha256": "ccaab056a1e7706feb49991302188f60a95bce6ab36bb60c2e8d3dfaf9cbf003",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_F0PW",
+      "primary_accession": "CVCL_F0PW",
+      "identity_relation": "primary",
+      "recommended_name": "H9 AAVS1-TRE3G-NGN2 TMEM192-3xHA (heterozygous) GRN-/-",
+      "category": "Embryonic stem cell",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_E3KT"
+      ],
+      "entry_version": 1,
+      "knockout_gene_labels": [
+        "GRN"
+      ],
+      "workbook_gene_labels": [
+        "GRN"
+      ],
+      "perturbation_name_signal": "biallelic_name_signal",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "17296003",
+        "19193703"
+      ],
+      "source_sha256": "936d6ed16a6c87c29f8fc983eda8cd46f913865e4d8799debc991233ffb10d1f",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_F0PX",
+      "primary_accession": "CVCL_F0PX",
+      "identity_relation": "primary",
+      "recommended_name": "H9 AAVS1-TRE3G-NGN2 TMEM192-3xHA (heterozygous) HEXA-/-",
+      "category": "Embryonic stem cell",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_E3KT"
+      ],
+      "entry_version": 1,
+      "knockout_gene_labels": [
+        "HEXA"
+      ],
+      "workbook_gene_labels": [
+        "HEXA"
+      ],
+      "perturbation_name_signal": "biallelic_name_signal",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "17296003",
+        "19193703"
+      ],
+      "source_sha256": "be9920d6f8291aba39a85e5ce37d7a701732e5f9cccb122b313ae18437f5512e",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_F0PY",
+      "primary_accession": "CVCL_F0PY",
+      "identity_relation": "primary",
+      "recommended_name": "H9 AAVS1-TRE3G-NGN2 TMEM192-3xHA (heterozygous) HEXB-/-",
+      "category": "Embryonic stem cell",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_E3KT"
+      ],
+      "entry_version": 1,
+      "knockout_gene_labels": [
+        "HEXB"
+      ],
+      "workbook_gene_labels": [
+        "HEXB"
+      ],
+      "perturbation_name_signal": "biallelic_name_signal",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "17296003",
+        "19193703"
+      ],
+      "source_sha256": "59350ae8b0c10b7f7d49da596656da918ab130304e9bfa04630fffd6b8cff1de",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_F0PZ",
+      "primary_accession": "CVCL_F0PZ",
+      "identity_relation": "primary",
+      "recommended_name": "H9 AAVS1-TRE3G-NGN2 TMEM192-3xHA (heterozygous) LIPA-/-",
+      "category": "Embryonic stem cell",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_E3KT"
+      ],
+      "entry_version": 1,
+      "knockout_gene_labels": [
+        "LIPA"
+      ],
+      "workbook_gene_labels": [
+        "LIPA"
+      ],
+      "perturbation_name_signal": "biallelic_name_signal",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "17296003",
+        "19193703"
+      ],
+      "source_sha256": "b5b5e3078a63fc6852175e490cfe436c539cc3ee582e299044aa4f2a832aab01",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_F0Q0",
+      "primary_accession": "CVCL_F0Q0",
+      "identity_relation": "primary",
+      "recommended_name": "H9 AAVS1-TRE3G-NGN2 TMEM192-3xHA (heterozygous) MCOLN1-/-",
+      "category": "Embryonic stem cell",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_E3KT"
+      ],
+      "entry_version": 1,
+      "knockout_gene_labels": [
+        "MCOLN1"
+      ],
+      "workbook_gene_labels": [
+        "MCOLN1"
+      ],
+      "perturbation_name_signal": "biallelic_name_signal",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "17296003",
+        "19193703"
+      ],
+      "source_sha256": "51eda6a4371fdf414f578256dc08f847b6a6e43115415747818b8f3b5641fe49",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_F0Q1",
+      "primary_accession": "CVCL_F0Q1",
+      "identity_relation": "primary",
+      "recommended_name": "H9 AAVS1-TRE3G-NGN2 TMEM192-3xHA (heterozygous) MFSD8-/-",
+      "category": "Embryonic stem cell",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_E3KT"
+      ],
+      "entry_version": 1,
+      "knockout_gene_labels": [
+        "MFSD8"
+      ],
+      "workbook_gene_labels": [
+        "MFSD8"
+      ],
+      "perturbation_name_signal": "biallelic_name_signal",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "17296003",
+        "19193703"
+      ],
+      "source_sha256": "39e9c34b086dcf31823c809b29dd69d454c8ac0904f45fe072d4beb3c10a7138",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_F0Q2",
+      "primary_accession": "CVCL_F0Q2",
+      "identity_relation": "primary",
+      "recommended_name": "H9 AAVS1-TRE3G-NGN2 TMEM192-3xHA (heterozygous) PSAP-/-",
+      "category": "Embryonic stem cell",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_E3KT"
+      ],
+      "entry_version": 1,
+      "knockout_gene_labels": [
+        "PSAP"
+      ],
+      "workbook_gene_labels": [
+        "PSAP"
+      ],
+      "perturbation_name_signal": "biallelic_name_signal",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "17296003",
+        "19193703"
+      ],
+      "source_sha256": "ab872aed9f6a491d4f2394a25f422102eabddf10fad1babca3e4be5c08100068",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_F0Q3",
+      "primary_accession": "CVCL_F0Q3",
+      "identity_relation": "primary",
+      "recommended_name": "H9 AAVS1-TRE3G-NGN2 TMEM192-3xHA (heterozygous) PPT1-/-",
+      "category": "Embryonic stem cell",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_E3KT"
+      ],
+      "entry_version": 1,
+      "knockout_gene_labels": [
+        "PPT1"
+      ],
+      "workbook_gene_labels": [],
+      "perturbation_name_signal": "biallelic_name_signal",
+      "gene_signal_relation": "workbook_gene_unreported",
+      "source_resource_records": [
+        "17296003",
+        "19193703"
+      ],
+      "source_sha256": "8bb0b811585eef30145dc42165ddd882e06a1798c531429c0b221fc18014e744",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_F0Q4",
+      "primary_accession": "CVCL_F0Q4",
+      "identity_relation": "primary",
+      "recommended_name": "H9 AAVS1-TRE3G-NGN2 TMEM192-3xHA (heterozygous) SMPD1-/-",
+      "category": "Embryonic stem cell",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_E3KT"
+      ],
+      "entry_version": 1,
+      "knockout_gene_labels": [
+        "SMPD1"
+      ],
+      "workbook_gene_labels": [
+        "SMPD1"
+      ],
+      "perturbation_name_signal": "biallelic_name_signal",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "17296003",
+        "19193703"
+      ],
+      "source_sha256": "e0f2c237cca931ce90bda986f73b46bb2e27d0647a9d9501e6b862117bb551aa",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    },
+    {
+      "requested_accession": "CVCL_F0Q5",
+      "primary_accession": "CVCL_F0Q5",
+      "identity_relation": "primary",
+      "recommended_name": "H9 AAVS1-TRE3G-NGN2 TMEM192-3xHA (heterozygous) TPP1-/-",
+      "category": "Embryonic stem cell",
+      "taxon_ids": [
+        "9606"
+      ],
+      "parent_accessions": [
+        "CVCL_E3KT"
+      ],
+      "entry_version": 1,
+      "knockout_gene_labels": [
+        "TPP1"
+      ],
+      "workbook_gene_labels": [
+        "TPP1"
+      ],
+      "perturbation_name_signal": "biallelic_name_signal",
+      "gene_signal_relation": "concordant",
+      "source_resource_records": [
+        "17296003",
+        "19193703"
+      ],
+      "source_sha256": "ae285acc41ba77be835e16293e18c8d159cf65deb8b6be9ab12da5e562be76de",
+      "problematic_annotation_present": false,
+      "caution_annotation_present": false,
+      "scientific_admission": false
+    }
+  ],
+  "scientific_admission": false,
+  "independent_participant_count": null
+}

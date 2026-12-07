@@ -45,3 +45,34 @@ provider responses through the existing Python runtime and test discovery.
 The [provenance follow-up](../research/qualification/v02-provenance-reconciliation-2026-11-29.md)
 reuses that boundary and corrects the curated interpretation. No new runtime
 dependency, workflow or second catalogue is required.
+
+## Conditional T06 pharmacogenomic reference (6 December 2026)
+
+[Issue #117 and T06 plan](tracks/t06-toxin/plan.md#6-december--upstream-pharmacogenomics-and-clinical-toxicogenomics-issue-117): T06 owns the bounded human PGx reference/receiving benchmark and clinical susceptibility feasibility; use the existing T08 source receipt, V02 reference identity and V01 clinical outcome ownership. Qualify unmodified PharmCAT plus documented external inputs only; defer any custom receiver until an observed gap. The [complete clinical reference resource assessment](tracks/t06-toxin/reference-resources.md) includes all previously proposed sources and the wider ClinPGx ecosystem, with individual dispositions, shared ownership and no blanket implementation requirement. CTD and curated venom reference metadata must retain direct/inferred evidence and distinct scientific admission; no new resource integration yet. No new catalogue, service, fork, or scientific stream; no toxin activity/interaction prediction. Keep the existing T02 priority and VenomSeq scope.
+
+For the T06 known-call reference consumer, prefer the existing Rust catalogue and versioned ClinPGx/CPIC/PharmVar data; use a small source-specific exact lookup only as needed. PharmCAT is a pinned comparator rather than a required runtime. See the [bounded receiving candidate](../research/qualification/t06-native-pgx-reference-2026-12-06.md); source rights, native verification and scientific admission remain separate.
+
+
+## 7 December — consolidated engineering preparation
+
+The [medallion engineering sequence](../research/medallion-layout.md#7-december--engineering-complete-science-pending-sequence)
+is the owner-directed batching order within existing tracks. The
+[domain standards and export boundaries](../research/interoperability.md#7-december-2026--standards-selection-and-receiving-boundaries)
+identify OMOP CDM 5.5 for admitted clinical events, Phenopackets for rare
+disease phenotype/genotype, MIAME/MINSEQE and native matrices for assays,
+and Darwin Core/OBIS for animal evidence. Shared provenance and exact file
+contracts remain T00/T08/T09-owned. V01 owns clinical event and CDM projection;
+T01 owns cohort identity, T07 assay/method, V02 animal identity and linkage.
+No shared patient/animal identity namespace, invented longitudinal records,
+universal OMOP store, or new scientific gate for unrelated streams.
+
+Current bounded pre-CDM routing candidate uses the existing V01 extraction
+fact type in a separate file, without touching competing extraction PR #113.
+It is a routing check, not a complete ETL, concept mapping or admission.
+Local focused tests on Python 3.13.5: missing-module failure before
+implementation; then five tests passed, 21/21 statements and 14/14 branch
+outcomes in the new module. Existing extraction dependency blob
+acd60609c28ae62deb63bd46f848df689913f873 matched the pinned base.
+Full repository strict validation and actual native hook replay remain
+required on the exact receiving tree; no hosted or scientific acceptance
+claimed by these local checks.
