@@ -1,0 +1,829 @@
+#!/usr/bin/env python3
+"""Transport only registered inputs and source-bound experiment evidence."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import subprocess
+import sys
+import tempfile
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, cast
+
+import publisher as pub
+from huggingface_hub import HfApi
+from huggingface_hub.hf_api import RepoFile
+
+Record = dict[str, Any]
+MAX_RECORD = 2 * 1024 * 1024
+MAX_BUNDLE = 64 * 1024 * 1024
+TOP_OUTPUTS = {
+    "config.json",
+    "plan.json",
+    "graph.json",
+    "gates.json",
+    "environment.json",
+    "arrivals.json",
+    "parameters.json",
+    "result.json",
+    "receipt.json",
+    "interpretation.json",
+    "report.md",
+    "run.json",
+    "central-validation.json",
+    "pipeline.bpmn",
+    "pipeline.mmd",
+    "lineage.mmd",
+}
+
+
+class InputUnavailable(pub.ReleaseError):
+    """A registered input has not arrived; unrelated consumers can continue."""
+
+
+def digest(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def load_json(data: bytes) -> Record:
+    def unique(pairs: list[tuple[str, Any]]) -> Record:
+        result: Record = {}
+        for key, value in pairs:
+            if key in result:
+                raise pub.ReleaseError("duplicate JSON key")
+            result[key] = value
+        return result
+
+    value: object = json.loads(data, object_pairs_hook=unique)
+    if not isinstance(value, dict) or any(
+        not isinstance(k, str) for k in cast(dict[object, object], value)
+    ):
+        raise pub.ReleaseError("expected a JSON object")
+    return cast(Record, value)
+
+
+def hex_value(value: object, length: int = 64) -> str:
+    if not isinstance(value, str) or not re.fullmatch(rf"[0-9a-f]{{{length}}}", value):
+        raise pub.ReleaseError("invalid immutable digest or revision")
+    return value
+
+
+def records(value: object) -> list[Record]:
+    if not isinstance(value, list) or any(
+        not isinstance(v, dict) for v in cast(list[object], value)
+    ):
+        raise pub.ReleaseError("expected a record list")
+    return cast(list[Record], value)
+
+
+@dataclass(frozen=True)
+class Release:
+    id: str
+    path: str
+    content: bytes
+    manifest: pub.Manifest
+    mode: str
+    revision: str | None
+    consumers: list[str]
+    legacy: bool
+
+
+@dataclass(frozen=True)
+class Plan:
+    root: Path
+    path: str
+    content: bytes
+    value: Record
+    releases: list[Release]
+
+    @property
+    def sha256(self) -> str:
+        return digest(self.content)
+
+
+def read_plan(root: Path, config: str) -> Plan:
+    content = pub.local_path(root, config).read_bytes()
+    value = load_json(content)
+    if type(value.get("schema_version")) is not int or value["schema_version"] != 1:
+        raise pub.ReleaseError("unsupported pipeline plan")
+    if value.get("dataset_repo_id") != pub.HUB_REPOSITORY:
+        raise pub.ReleaseError("pipeline targets another dataset")
+    experiment = value.get("experiment_id")
+    if not isinstance(experiment, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", experiment):
+        raise pub.ReleaseError("invalid experiment identity")
+    releases: list[Release] = []
+    seen: set[str] = set()
+    for entry in records(value.get("input_releases")):
+        path = str(pub.relative_path(entry.get("manifest")))
+        raw = pub.local_path(root, path).read_bytes()
+        if digest(raw) != hex_value(entry.get("manifest_sha256")):
+            raise pub.ReleaseError("registered input manifest changed")
+        manifest: Record = load_json(raw)
+        mode = entry.get("mode", "publish")
+        if mode not in ("publish", "reuse"):
+            raise pub.ReleaseError("unknown input release mode")
+        legacy = "stage_id" in manifest and "release_id" not in manifest
+        if legacy:
+            if mode != "reuse" or manifest["stage_id"] != "2026-11-22-metadata-subset":
+                raise pub.ReleaseError("legacy inventory is read-only")
+            manifest = {**manifest, "release_id": manifest["stage_id"]}
+        pub.validate_manifest(manifest)
+        identity = manifest["release_id"]
+        if entry.get("id") != identity or identity in seen:
+            raise pub.ReleaseError("duplicate or mismatched registered release identity")
+        seen.add(identity)
+        consumers = entry.get("consumer_stages", [])
+        if not isinstance(consumers, list) or any(
+            not isinstance(c, str) for c in cast(list[object], consumers)
+        ):
+            raise pub.ReleaseError("invalid consumer selection")
+        revision = hex_value(entry.get("revision"), 40) if mode == "reuse" else None
+        consumers = cast(list[str], consumers)
+        typed_manifest = cast(pub.Manifest, manifest)
+        local_names = [
+            str(pub.relative_path(o.get("local_path", o["path_in_repo"])))
+            for o in typed_manifest["objects"]
+        ]
+        if len(set(local_names)) != len(local_names):
+            raise pub.ReleaseError("duplicate local input destinations")
+        releases.append(
+            Release(
+                identity, path, raw, cast(pub.Manifest, manifest), mode, revision, consumers, legacy
+            )
+        )
+    return Plan(root.resolve(), config, content, value, releases)
+
+
+def assert_checkout(plan: Plan, revision: str) -> None:
+    hex_value(revision, 40)
+    if Path(__file__).resolve() != plan.root / "tools/hf-release/pipeline.py":
+        raise pub.ReleaseError("pipeline must execute from its source checkout")
+    paths = [
+        plan.path,
+        "tools/hf-release/pipeline.py",
+        "tools/hf-release/publisher.py",
+        "tools/hf-release/pyproject.toml",
+        "tools/hf-release/uv.lock",
+        "scripts/experiment_pipeline.py",
+        "scripts/named_artifact_receiving.py",
+        "scripts/model_eval.py",
+        "conductor/dependencies.json",
+        "research/experiments/source-dispositions.json",
+    ]
+    paths += [release.path for release in plan.releases]
+
+    def git(*args: str) -> str:
+        result = subprocess.run(
+            ["git", "-C", str(plan.root), *args], capture_output=True, text=True
+        )
+        if result.returncode:
+            raise pub.ReleaseError("pipeline source checkout verification failed")
+        return result.stdout.strip()
+
+    if git("rev-parse", "HEAD") != revision:
+        raise pub.ReleaseError("pipeline source revision differs from checkout")
+    git("ls-files", "--error-unmatch", "--", *paths)
+    if git("status", "--porcelain", "--", *paths):
+        raise pub.ReleaseError("pipeline source inputs are not clean")
+
+
+def expectations(plan: Plan, release: Release, data_root: Path) -> list[pub.Payload]:
+    result: list[pub.Payload] = []
+    for obj in release.manifest["objects"]:
+        if obj["kind"] == "metadata" or obj["kind"] == "retained_artifact":
+            result.append(pub.verify_file(pub.local_path(plan.root, obj["source_path"]), obj))
+        else:
+            result.append(
+                pub.Payload(
+                    obj["path_in_repo"],
+                    pub.local_path(data_root, obj["cache_path"]),
+                    obj["size_bytes"],
+                    obj["sha256"],
+                    obj.get("git_blob"),
+                )
+            )
+    if not release.legacy:
+        result.append(pub.bytes_payload(pub.generated_paths(release.manifest)[0], release.content))
+    return result
+
+
+def remote_bytes(api: HfApi, revision: str, path: str, maximum: int = MAX_RECORD) -> bytes:
+    hex_value(revision, 40)
+    pub.relative_path(path)
+    infos = api.get_paths_info(pub.HUB_REPOSITORY, [path], repo_type="dataset", revision=revision)
+    if len(infos) != 1 or not isinstance(infos[0], RepoFile) or infos[0].size > maximum:
+        raise pub.ReleaseError("missing or oversized remote record")
+    cached = pub.public_download(pub.HUB_REPOSITORY, path, revision)
+    if cached.stat().st_size > maximum:
+        raise pub.ReleaseError("remote record exceeded declared bound")
+    with cached.open("rb") as stream:
+        data = stream.read(maximum + 1)
+    if len(data) > maximum:
+        raise pub.ReleaseError("remote record changed during read")
+    pub.verify_remote(api, pub.HUB_REPOSITORY, revision, [pub.bytes_payload(path, data)])
+    return data
+
+
+def existing_provenance(
+    api: HfApi, release: Release, revision: str, expected: list[pub.Payload]
+) -> pub.Payload:
+    path = pub.generated_paths(release.manifest)[1]
+    data = remote_bytes(api, revision, path)
+    record = load_json(data)
+    wanted = [
+        {"path_in_repo": p.path_in_repo, "size_bytes": p.size_bytes, "sha256": p.sha256}
+        for p in expected
+    ]
+    if (
+        type(record.get("schema_version")) is not int
+        or record["schema_version"] != 1
+        or record.get("release_id") != release.id
+        or record.get("source_repository") != pub.REPOSITORY
+        or record.get("manifest_sha256") != digest(release.content)
+        or record.get("objects") != wanted
+    ):
+        raise pub.ReleaseError("existing provenance differs from the registered input")
+    old_revision = hex_value(record.get("source_revision"), 40)
+    hex_value(record.get("publisher_sha256"))
+    if record.get("source_commit_url") != f"{pub.REPOSITORY}/commit/{old_revision}":
+        raise pub.ReleaseError("existing provenance source identity mismatch")
+    return pub.bytes_payload(path, data)
+
+
+def input_receipt(plan: Plan, release: Release, revision: str, source: str) -> Record:
+    return {
+        "schema_version": 1,
+        "record_type": "verified_pipeline_input",
+        "role": "input",
+        "status": "remote_verified",
+        "dataset_repo_id": pub.HUB_REPOSITORY,
+        "release_id": release.id,
+        "consumer_stages": release.consumers,
+        "source_revision": source,
+        "plan_sha256": plan.sha256,
+        "manifest_sha256": digest(release.content),
+        "manifest_path": release.path,
+        "source_manifest": {"path": release.path, "sha256": digest(release.content)},
+        "hub_revision": revision,
+        "objects": [
+            {
+                "path_in_repo": obj["path_in_repo"],
+                "relative_path": obj.get("local_path", obj["path_in_repo"]),
+                "size_bytes": obj["size_bytes"],
+                "sha256": obj["sha256"],
+            }
+            for obj in release.manifest["objects"]
+        ],
+    }
+
+
+def inspect_input(api: HfApi, plan: Plan, release: Release, revision: str, source: str) -> Record:
+    expected = expectations(plan, release, plan.root / "unused-source-cache")
+    paths = [p.path_in_repo for p in expected]
+    if not release.legacy:
+        paths.append(pub.generated_paths(release.manifest)[1])
+    infos = api.get_paths_info(pub.HUB_REPOSITORY, paths, repo_type="dataset", revision=revision)
+    occupied = {info.path for info in infos if isinstance(info, RepoFile)}
+    if len(occupied) != len(infos):
+        raise pub.ReleaseError("duplicate or invalid remote input objects")
+    present = [p for p in expected if p.path_in_repo in occupied]
+    verified = pub.verify_remote(api, pub.HUB_REPOSITORY, revision, present) if present else []
+    if occupied != set(paths):
+        raise InputUnavailable("registered input is not completely present")
+    if not release.legacy:
+        expected.append(existing_provenance(api, release, revision, expected))
+    result = input_receipt(plan, release, revision, source)
+    result["remote_objects"] = verified
+    return result
+
+
+def publish_input(
+    read_api: HfApi,
+    write_api: HfApi,
+    plan: Plan,
+    release: Release,
+    revision: str,
+    data_root: Path,
+    fetch: bool,
+    upload: bool,
+    receipt: Record | None = None,
+) -> Record:
+    result: Record = receipt if receipt is not None else {}
+    result.update(release_id=release.id, role="input", status="started")
+    if release.mode == "reuse":
+        return inspect_input(read_api, plan, release, cast(str, release.revision), revision)
+    pub.assert_source_checkout(plan.root, plan.root / release.path, release.manifest, revision)
+    info = read_api.repo_info(pub.HUB_REPOSITORY, repo_type="dataset")
+    parent = hex_value(info.sha, 40)
+    if info.private is not False:
+        raise pub.ReleaseError("publication target must remain public")
+    result["hub_parent_commit"] = parent
+    expected = expectations(plan, release, data_root)
+    provenance_path = pub.generated_paths(release.manifest)[1]
+    infos = read_api.get_paths_info(
+        pub.HUB_REPOSITORY,
+        [p.path_in_repo for p in expected] + [provenance_path],
+        repo_type="dataset",
+        revision=parent,
+    )
+    occupied = {item.path for item in infos if isinstance(item, RepoFile)}
+    if len(occupied) != len(infos):
+        raise pub.ReleaseError("remote release contains an unexpected object")
+    existing = [p for p in expected if p.path_in_repo in occupied]
+    replacements: set[str] = set()
+    by_path = {obj["path_in_repo"]: obj for obj in release.manifest["objects"]}
+    for payload in existing:
+        try:
+            pub.verify_remote(read_api, pub.HUB_REPOSITORY, parent, [payload])
+        except pub.ReleaseError:
+            obj = by_path.get(payload.path_in_repo)
+            if obj is None or "replace_if_sha256" not in obj:
+                raise
+            previous = remote_bytes(read_api, parent, payload.path_in_repo, pub.SMALL_FILE)
+            if digest(previous) != obj["replace_if_sha256"] or len(previous) != obj.get(
+                "replace_if_size_bytes"
+            ):
+                raise pub.ReleaseError(
+                    "notice replacement preimage differs from the reviewed bytes"
+                ) from None
+            replacements.add(payload.path_in_repo)
+    provenance = (
+        existing_provenance(read_api, release, parent, expected)
+        if provenance_path in occupied
+        else None
+    )
+    if len(occupied) == len(expected) + 1 and not replacements:
+        result.update(
+            status="already_published_verified",
+            hub_verified_revision=parent,
+            manifest_sha256=digest(release.content),
+        )
+        return result
+    payloads: list[pub.Payload] = []
+    for obj, expected_object in zip(release.manifest["objects"], expected, strict=False):
+        if expected_object.path_in_repo not in occupied and (
+            obj["kind"] == "source_archive" or obj["kind"] == "external_source"
+        ):
+            path = pub.local_path(data_root, obj["cache_path"])
+            if fetch:
+                pub.fetch_archive(path, obj)
+            expected_object = pub.verify_file(path, obj)
+        payloads.append(expected_object)
+    payloads = pub.release_payloads(release.manifest, release.content, payloads, revision)
+    if provenance is not None:
+        payloads[-1] = provenance
+    additions = [
+        p for p in payloads if p.path_in_repo not in occupied or p.path_in_repo in replacements
+    ]
+    result.update(
+        status="dry_run_verified",
+        manifest_sha256=digest(release.content),
+        missing_paths=[p.path_in_repo for p in additions],
+    )
+    if upload:
+        pub.commit_verified_payloads(
+            write_api, pub.HUB_REPOSITORY, release.id, parent, additions, payloads, result
+        )
+    return result
+
+
+def output_rows(manifest: Record) -> list[Record]:
+    if (
+        type(manifest.get("schema_version")) is not int
+        or manifest["schema_version"] != 1
+        or manifest.get("role") != "output"
+    ):
+        raise pub.ReleaseError("invalid output bundle schema or role")
+    hex_value(manifest.get("analysis_id"))
+    hex_value(manifest.get("source_revision"), 40)
+    for name in ("plan_sha256", "input_receipts_sha256", "run_sha256"):
+        hex_value(manifest.get(name))
+    if not isinstance(manifest.get("run_id"), str) or not re.fullmatch(
+        r"sha256:[0-9a-f]{64}", manifest["run_id"]
+    ):
+        raise pub.ReleaseError("invalid canonical run identity")
+    rows = records(manifest.get("objects"))
+    if len(rows) > 600:
+        raise pub.ReleaseError("output file inventory exceeds the bounded bundle")
+    seen: set[str] = set()
+    total = 0
+    for row in rows:
+        path = str(pub.relative_path(row.get("relative_path")))
+        if path in seen or (
+            path not in TOP_OUTPUTS
+            and not re.fullmatch(r"cells/[0-9a-f]{64}/(?:result|gold)\.json", path)
+        ):
+            raise pub.ReleaseError("unregistered or duplicate output path")
+        seen.add(path)
+        hex_value(row.get("sha256"))
+        size = row.get("size_bytes")
+        if type(size) is not int or not 0 <= size <= pub.SMALL_FILE:
+            raise pub.ReleaseError("invalid or oversized output file")
+        total += size
+    if total > MAX_BUNDLE or not TOP_OUTPUTS.issubset(seen):
+        raise pub.ReleaseError("incomplete or oversized output bundle")
+    return rows
+
+
+def output_prefix(plan: Plan, manifest: Record, manifest_data: bytes, result: Record) -> str:
+    failed = result.get("counts", {}).get("failed")
+    if type(failed) is not int or failed < 0:
+        raise pub.ReleaseError("output has no verified failure count")
+    identity = f"{plan.value['experiment_id']}/{manifest['analysis_id']}"
+    if failed:
+        return f"gold/experiment-attempts/{identity}/{digest(manifest_data)}"
+    return f"gold/experiments/{identity}"
+
+
+def inspect_output(api: HfApi, plan: Plan, revision: str, prefix: str) -> Record:
+    manifest_data = remote_bytes(api, revision, prefix + "/output-manifest.json")
+    manifest = load_json(manifest_data)
+    rows = output_rows(manifest)
+    remote_names = {
+        item.path
+        for item in api.list_repo_tree(
+            pub.HUB_REPOSITORY,
+            path_in_repo=prefix,
+            recursive=True,
+            repo_type="dataset",
+            revision=revision,
+        )
+        if isinstance(item, RepoFile)
+    }
+    if remote_names != {prefix + "/" + row["relative_path"] for row in rows} | {
+        prefix + "/output-manifest.json"
+    }:
+        raise pub.ReleaseError("published output inventory has missing or extra files")
+    with tempfile.TemporaryDirectory(prefix="pipeline-evidence-") as temporary:
+        bundle = Path(temporary)
+        (bundle / "output-manifest.json").write_bytes(manifest_data)
+        for row in rows:
+            data = remote_bytes(api, revision, prefix + "/" + row["relative_path"], pub.SMALL_FILE)
+            if len(data) != row["size_bytes"] or digest(data) != row["sha256"]:
+                raise pub.ReleaseError("published output hash mismatch")
+            target = pub.local_path(bundle, row["relative_path"])
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+        validate_semantics(plan.root, bundle, [])
+        result = load_json((bundle / "result.json").read_bytes())
+        if prefix != output_prefix(plan, manifest, manifest_data, result):
+            raise pub.ReleaseError("output identity differs from immutable destination")
+        completed = result["counts"]["failed"] == 0
+    return {
+        "analysis_id": manifest["analysis_id"],
+        "hub_revision": revision,
+        "manifest_sha256": digest(manifest_data),
+        "source_revision": manifest["source_revision"],
+        "run_id": manifest["run_id"],
+        "status": "published_verified",
+        "prefix": prefix,
+        "plan_sha256": manifest["plan_sha256"],
+        "input_receipts_sha256": manifest["input_receipts_sha256"],
+        "completion_eligible": completed,
+        "outcome": "complete" if completed else "failed",
+    }
+
+
+def known_outputs(api: HfApi, plan: Plan, revision: str) -> list[Record]:
+    prefix = f"gold/experiments/{plan.value['experiment_id']}"
+    if not api.get_paths_info(pub.HUB_REPOSITORY, [prefix], repo_type="dataset", revision=revision):
+        return []
+    paths: set[str] = set()
+    for item in api.list_repo_tree(
+        pub.HUB_REPOSITORY,
+        path_in_repo=prefix,
+        recursive=True,
+        repo_type="dataset",
+        revision=revision,
+    ):
+        if isinstance(item, RepoFile):
+            suffix = item.path.removeprefix(prefix + "/")
+            identity, separator, _name = suffix.partition("/")
+            if not separator or not re.fullmatch(r"[0-9a-f]{64}", identity):
+                raise pub.ReleaseError("unregistered output inventory path")
+            paths.add(prefix + "/" + identity)
+            if len(paths) > 100:
+                raise pub.ReleaseError("output inventory exceeds the bounded reconciliation batch")
+    return [inspect_output(api, plan, revision, path) for path in sorted(paths)]
+
+
+def download_input(
+    api: HfApi, plan: Plan, inventory: Record, release: Release, destination: Path, source: str
+) -> Record:
+    if inventory.get("plan_sha256") != plan.sha256:
+        raise pub.ReleaseError("inventory plan mismatch")
+    candidates = [
+        r
+        for r in records(inventory.get("releases"))
+        if r.get("release_id") == release.id and r.get("status") == "remote_verified"
+    ]
+    if len(candidates) != 1:
+        raise pub.ReleaseError("selected input is not remotely verified")
+    revision = hex_value(candidates[0].get("hub_revision"), 40)
+    if release.revision is not None and revision != release.revision:
+        raise pub.ReleaseError("reuse revision changed")
+    consumers = {
+        stage.get("adapter")
+        for stage in records(plan.value.get("stages"))
+        if stage.get("id") in release.consumers and stage.get("input_release") == release.id
+    }
+    if len(consumers) != 1 or not all(isinstance(c, str) for c in consumers):
+        raise pub.ReleaseError("download requires a unique registered consumer adapter")
+    result = inspect_input(api, plan, release, revision, source)
+    for row in result["objects"]:
+        target = pub.local_path(destination, row["relative_path"])
+        obj: pub.ObjectFields = {
+            "path_in_repo": row["path_in_repo"],
+            "size_bytes": row["size_bytes"],
+            "sha256": row["sha256"],
+            "redistribution_basis": "Registered source release",
+        }
+        if target.exists() or target.is_symlink():
+            pub.verify_file(target, obj)
+            continue
+        # These are selected consumer inputs, not raw archives without a consumer.
+        if row["size_bytes"] > MAX_BUNDLE:
+            raise pub.ReleaseError("consumer download exceeds the bounded input size")
+        data = remote_bytes(api, revision, row["path_in_repo"], MAX_BUNDLE)
+        if digest(data) != row["sha256"] or len(data) != row["size_bytes"]:
+            raise pub.ReleaseError("downloaded input hash mismatch")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with target.open("xb") as stream:
+            stream.write(data)
+    result.update(
+        status="downloaded_verified",
+        input_root=str(destination.resolve()),
+        consumer=next(iter(consumers)),
+    )
+    return result
+
+
+def validate_semantics(
+    root: Path, bundle: Path, arrivals: list[Path], *, require_current: bool = False
+) -> None:
+    # Only this clean repository module is imported; remote evidence is data.
+    sys.path.insert(0, str(root / "scripts"))
+    import experiment_pipeline
+
+    experiment_pipeline.validate_transport_bundle(
+        root, bundle, arrivals, require_current=require_current
+    )
+
+
+def validate_bundle(
+    plan: Plan, bundle: Path, arrivals: list[Path], source: str
+) -> tuple[Record, list[pub.Payload]]:
+    manifest_data = pub.local_path(bundle, "output-manifest.json").read_bytes()
+    manifest = load_json(manifest_data)
+    rows = output_rows(manifest)
+    if manifest["source_revision"] != source or manifest["plan_sha256"] != plan.sha256:
+        raise pub.ReleaseError("runtime output is not bound to this clean source and plan")
+    names = {row["relative_path"] for row in rows} | {"output-manifest.json"}
+    actual = {
+        p.relative_to(bundle).as_posix() for p in bundle.rglob("*") if p.is_file() or p.is_symlink()
+    }
+    if names != actual:
+        raise pub.ReleaseError("runtime output inventory contains missing or extra files")
+    result = load_json(pub.local_path(bundle, "result.json").read_bytes())
+    prefix = output_prefix(plan, manifest, manifest_data, result)
+    payloads: list[pub.Payload] = []
+    for row in rows:
+        obj: pub.ObjectFields = {
+            "path_in_repo": prefix + "/" + row["relative_path"],
+            "size_bytes": row["size_bytes"],
+            "sha256": row["sha256"],
+            "redistribution_basis": "Original bounded experiment evidence; registered source terms retained",
+        }
+        path = pub.local_path(bundle, row["relative_path"])
+        pub.verify_file(path, obj)
+        snapshot = pub.bytes_payload(obj["path_in_repo"], path.read_bytes())
+        if snapshot.size_bytes != obj["size_bytes"] or snapshot.sha256 != obj["sha256"]:
+            raise pub.ReleaseError("output changed after validation")
+        payloads.append(snapshot)
+    if (
+        pub.local_path(bundle, "config.json").read_bytes() != plan.content
+        or digest(pub.local_path(bundle, "arrivals.json").read_bytes())
+        != manifest["input_receipts_sha256"]
+        or digest(pub.local_path(bundle, "run.json").read_bytes()) != manifest["run_sha256"]
+    ):
+        raise pub.ReleaseError("runtime evidence hash binding mismatch")
+    run = load_json(pub.local_path(bundle, "run.json").read_bytes())
+    if run.get("run_id") != manifest["run_id"]:
+        raise pub.ReleaseError("canonical run identity mismatch")
+    validate_semantics(plan.root, bundle, arrivals, require_current=True)
+    payloads.append(pub.bytes_payload(prefix + "/output-manifest.json", manifest_data))
+    return manifest, payloads
+
+
+def publish_bundle(
+    read_api: HfApi,
+    write_api: HfApi,
+    plan: Plan,
+    bundle: Path,
+    arrivals: list[Path],
+    source: str,
+    upload: bool,
+    receipt: Record | None = None,
+) -> Record:
+    manifest, payloads = validate_bundle(plan, bundle, arrivals, source)
+    info = read_api.repo_info(pub.HUB_REPOSITORY, repo_type="dataset")
+    parent = hex_value(info.sha, 40)
+    if info.private is not False:
+        raise pub.ReleaseError("publication target must remain public")
+    prefix = payloads[-1].path_in_repo.removesuffix("/output-manifest.json")
+    result_payload = next(p for p in payloads if p.path_in_repo == prefix + "/result.json")
+    counts = load_json(cast(bytes, result_payload.content))["counts"]
+    occupied = read_api.get_paths_info(
+        pub.HUB_REPOSITORY, [prefix], repo_type="dataset", revision=parent
+    )
+    result: Record = receipt if receipt is not None else {}
+    result.update(
+        schema_version=1,
+        role="output",
+        analysis_id=manifest["analysis_id"],
+        status="dry_run_verified",
+        hub_parent_commit=parent,
+        source_revision=source,
+        prefix=prefix,
+        completion_eligible=prefix.startswith("gold/experiments/"),
+        outcome="complete" if counts["failed"] == 0 else "failed",
+        result_counts=counts,
+    )
+    if occupied:
+        previous = inspect_output(read_api, plan, parent, prefix)
+        if previous["plan_sha256"] != plan.sha256:
+            raise pub.ReleaseError("occupied output identity has different input or plan claims")
+        result.update(
+            status="already_published_verified",
+            existing_output=previous,
+            hub_verified_revision=parent,
+        )
+    elif upload:
+        pub.commit_verified_payloads(
+            write_api,
+            pub.HUB_REPOSITORY,
+            manifest["analysis_id"],
+            parent,
+            payloads,
+            payloads,
+            result,
+        )
+    return result
+
+
+class Arguments(argparse.Namespace):
+    command: str
+    config: str
+    root: Path
+    source_revision: str
+    receipt: Path
+    data_root: Path
+    fetch_sources: bool
+    upload: bool
+    release: list[str]
+    revision: str | None
+    inventory: Path | None
+    destination: Path | None
+    bundle: Path | None
+    input_receipt: list[Path]
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "command",
+        choices=("publish-inputs", "inventory-inputs", "download-input", "publish-bundle"),
+    )
+    parser.add_argument("--config", required=True)
+    parser.add_argument("--root", type=Path, required=True)
+    parser.add_argument("--source-revision", required=True)
+    parser.add_argument("--receipt", type=Path, required=True)
+    parser.add_argument("--data-root", type=Path, default=Path("unused-source-cache"))
+    parser.add_argument("--fetch-sources", action="store_true")
+    parser.add_argument("--upload", action="store_true")
+    parser.add_argument("--release", action="append", default=[])
+    parser.add_argument("--revision")
+    parser.add_argument("--inventory", type=Path)
+    parser.add_argument("--destination", type=Path)
+    parser.add_argument("--bundle", type=Path)
+    parser.add_argument("--input-receipt", type=Path, action="append", default=[])
+    args = parser.parse_args(namespace=Arguments())
+    result: Record = {"schema_version": 1, "status": "failed", "command": args.command}
+    safe = False
+    try:
+        receipt = pub.local_path(args.receipt.absolute().parent, args.receipt.name)
+        for protected in (args.root, args.data_root, args.destination, args.bundle):
+            if protected is not None and receipt.resolve().is_relative_to(protected.resolve()):
+                raise pub.ReleaseError("receipt overlaps source, inputs or outputs")
+        if receipt.resolve() in {
+            p.resolve() for p in args.input_receipt + ([args.inventory] if args.inventory else [])
+        }:
+            raise pub.ReleaseError("receipt would overwrite input evidence")
+        safe = True
+        plan = read_plan(args.root, args.config)
+        assert_checkout(plan, args.source_revision)
+        read_api, write_api = HfApi(token=False), HfApi()
+        selected = [r for r in plan.releases if not args.release or r.id in args.release]
+        if args.release and set(args.release) != {r.id for r in selected}:
+            raise pub.ReleaseError("unregistered release selection")
+        if args.command in ("publish-inputs", "inventory-inputs"):
+            result.update(
+                record_type="pipeline_publication"
+                if args.command == "publish-inputs"
+                else "pipeline_inventory",
+                plan_sha256=plan.sha256,
+                source_revision=args.source_revision,
+                releases=[],
+            )
+            revision = (
+                hex_value(args.revision, 40)
+                if args.revision
+                else hex_value(read_api.repo_info(pub.HUB_REPOSITORY, repo_type="dataset").sha, 40)
+            )
+            result["hub_revision"] = revision
+            failures = False
+            for release in selected:
+                item: Record = {"release_id": release.id}
+                try:
+                    if args.command == "publish-inputs":
+                        item = publish_input(
+                            read_api,
+                            write_api,
+                            plan,
+                            release,
+                            args.source_revision,
+                            args.data_root,
+                            args.fetch_sources,
+                            args.upload,
+                            item,
+                        )
+                    else:
+                        item = inspect_input(
+                            read_api,
+                            plan,
+                            release,
+                            release.revision or revision,
+                            args.source_revision,
+                        )
+                except InputUnavailable:
+                    item.update(status="unavailable", failure_type="InputUnavailable")
+                    failures = failures or args.command == "publish-inputs"
+                except Exception as exc:
+                    failures = True
+                    item.update(status="failed", failure_type=type(exc).__name__)
+                result["releases"].append(item)
+            if args.command == "inventory-inputs":
+                result["known_outputs"] = known_outputs(read_api, plan, revision)
+            result["status"] = "failed" if failures else "complete"
+        elif args.command == "download-input":
+            if (
+                len(selected) != 1
+                or not args.release
+                or args.inventory is None
+                or args.destination is None
+            ):
+                raise pub.ReleaseError(
+                    "download needs one registered release, inventory and destination"
+                )
+            if not selected[0].consumers:
+                raise pub.ReleaseError("no registered consumer for this download")
+            result = download_input(
+                read_api,
+                plan,
+                load_json(args.inventory.read_bytes()),
+                selected[0],
+                args.destination,
+                args.source_revision,
+            )
+        else:
+            if args.bundle is None:
+                raise pub.ReleaseError("output publication requires a bundle")
+            result = publish_bundle(
+                read_api,
+                write_api,
+                plan,
+                args.bundle,
+                args.input_receipt,
+                args.source_revision,
+                args.upload,
+                result,
+            )
+    except Exception as exc:
+        result.update(
+            status="failed",
+            failure_type=type(exc).__name__,
+            failure_message=str(exc)
+            if isinstance(exc, pub.ReleaseError)
+            else "Operation failed; exception details withheld",
+        )
+    if safe:
+        pub.write_receipt(args.receipt, result)
+    return 1 if result["status"] == "failed" else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

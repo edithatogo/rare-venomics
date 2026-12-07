@@ -1,0 +1,29 @@
+# Source-specific reuse and attribution
+
+This Hub repository publishes selected original public datasets, factual metadata and explicitly scoped engineering/reference evidence through reviewed release manifests. Availability is recorded per immutable release. PRIDE proteomics source files and controlled EGA companion files are not selected. This notice does not assign one new licence to third-party source artifacts.
+
+## Published metadata
+
+The Silver catalogue is a factual, allowlisted transformation of official NCBI E-utilities/GEO SOFT and PRIDE REST metadata. Cite the original repositories, accession identifiers and linked studies. Source API URLs, retrieval timestamps, byte counts and response SHA-256 values are recorded in `silver/catalogue/2026-11-22/requests.jsonl`. Full raw API response bodies, contacts, unrestricted clinical text and individual twin phenotypes are not republished.
+
+PRIDE PXD003403 currently declares **EBI terms of use** through its API. Its factual metadata entry is included; a retrospective CC0 licence is not asserted. `metadata/dataset-rights.json` retains source-specific evidence and unresolved questions. Catalogue inclusion does not expand rights to an upstream file.
+
+## Selected GEO originals and source receipts
+
+GEO's stated public-data use/distribution policy supports reuse while preserving source-owner claims: [disclaimer](https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html) and [FAQ](https://www.ncbi.nlm.nih.gov/geo/info/faq.html), reviewed 22 November 2026. The local checks found no source-specific distribution prohibition in the inspected metadata/archive scope. This is not a public-domain declaration or an assertion of an exclusive licence.
+
+- GSE97362: [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE97362); Butcher et al., [DOI 10.1016/j.ajhg.2017.04.004](https://doi.org/10.1016/j.ajhg.2017.04.004).
+- GSE116300: [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE116300); [DOI 10.1038/s41431-017-0023-0](https://doi.org/10.1038/s41431-017-0023-0).
+- GSE218186: [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE218186); publication identifiers are retained in the catalogue and rights register.
+
+The original archives include source-supplied Illumina platform/manifest files. Their names, headers and attribution are preserved in the unmodified originals; they are not relicensed by this project. A separate journal-article licence does not automatically describe its GEO files. No article full text is included in this metadata publication.
+
+Original project documentation and source manifests may be reused with attribution to Rare Omics Atlas and their cited sources. That permission does not broaden third-party dataset terms or imply clinical validation. Byte-level publication checks and local source checks are distinct from a later study's scientific and institutional admission.
+
+## Additional registered source releases
+
+The `2026-12-08-cpic-change-history` release selects only CPIC v1.61.0's pinned `data.tsv` and `LICENSE.md`, at source revision `bb3fe1ff0513e1bd3aac396ef273ccfeb1601137`, under its CC0-1.0 notice. Retain that original licence and source attribution. This decision does not assign rights to every CPIC-related workbook or a different source.
+
+The `2026-12-08-lysosomal-engineered` release identifies thirteen exact Zenodo workbook objects with their original CC BY 4.0 source notices, creators, record identifiers and hashes. Preserve the release attribution and the source terms on every original. A source file's availability and reuse permission do not establish biological independence, method acceptance or clinical relevance.
+
+The `2026-12-08-t07-synthetic` release contains project-generated invented engineering fixtures; it does not contain human records. Generated result bundles retain their originating input manifests and separate engineering/scientific/publication status. Original project code is Apache-2.0 at the corresponding GitHub revision. That code licence does not relicense third-party data, ontology assets or scientific articles.

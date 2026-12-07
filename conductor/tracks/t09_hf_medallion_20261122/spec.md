@@ -18,3 +18,18 @@ Source distribution follows GEO's affirmative public-data policy and exact sourc
 ## Agent batches
 
 One manifest/publisher batch, one review/fix batch, one source-bound upload/read-back batch, then archive. Record actual durations, queue/error outcomes and any external credential/device limit.
+
+## 8 December — source-bound supplement and current notices
+
+The original full-release manifest remains immutable historical planning evidence.
+Its three raw archive URLs, sizes and SHA-256 values are copied unchanged into
+`research/releases/2026-12-08-geo-originals/manifest.json`. The previously published
+13-object metadata subset remains verifiable at its original Hub revision. Its
+root notices intentionally differ from the old full-manifest draft, so current
+acceptance uses the original three byte-identical archives plus the preserved
+catalogue and the separately reviewed current-notice release. Notice replacement
+requires its exact declared preimage and an unchanged Hub parent; arbitrary
+overwrite remains prohibited. Require actual whole-release read-back, current
+notices and canonical estate reconciliation before archiving full T09. The
+manifest-driven engineering loop extends the shared publication responsibility
+without admitting the scientific cohorts.

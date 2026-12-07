@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-06",
-  "interpretation": "Prerequisites are milestone-specific, not an instruction to run every track. Re-run admission for each newly selected dataset/method. Optional extensions are not prerequisites of a qualified fallback. Owner direction 5 December: eligible workloads use free standard public GitHub-hosted runners first. T00.hosted_ci is infrastructure evidence only; every consuming milestone still requires its actual workload-specific execution receipt and applicable source, rights, institutional, N0/N1 and scientific admission. T00.local_runner is an exceptional route only; retain it where inputs actually require local-only transport. Restricted clinical or human-level data are not authorised for hosted processing by this routing change. See research/local-development.md.",
+  "updated_on": "2026-12-08",
+  "interpretation": "Prerequisites are milestone-specific, not an instruction to run every track. Re-run admission for each newly selected dataset/method. Optional extensions are not prerequisites of a qualified fallback. Owner direction 5 December: eligible workloads use free standard public GitHub-hosted runners first. T00.hosted_ci is infrastructure evidence only; every consuming milestone still requires its actual workload-specific execution receipt and applicable source, rights, institutional, N0/N1 and scientific admission. T00.local_runner is an exceptional route only; retain it where inputs actually require local-only transport. Restricted clinical or human-level data are not authorised for hosted processing by this routing change. See research/local-development.md. Owner direction 8 December authorises the reviewed manifest-driven HF input/analysis/output pipeline; registered source distribution and scientific admission remain separate. T09 original GEO mirroring now has a source-bound hosted OIDC route; its actual full-byte qualification is still required.",
   "milestones": [
     {
       "id": "T00.context",
@@ -205,7 +205,7 @@
         "T09.metadata_publication",
         "T09.raw_mirror"
       ],
-      "scope": "Full source-bound three-archive mirror remains open. Reviewed publisher, 14-object metadata publication and canonical estate entry are complete; raw Hub transfer externally blocked."
+      "scope": "Full source-bound three-archive mirror and notices/estate reconciliation remain open. Existing metadata publication and V01 OIDC publication are verified; the owner-authorised manifest-driven arrival/analysis/output pipeline is being qualified under the same trusted workflow. Original raw transfer must pass its own immutable byte/read-back acceptance before completion. Scientific and broader-source gates remain separate."
     },
     {
       "id": "T07.fresh_reference",
@@ -225,13 +225,13 @@
     },
     {
       "id": "T09.raw_mirror",
-      "status": "blocked_external",
+      "status": "in_progress",
       "requires": [
         "T01.initial_intake",
         "T09.metadata_publication",
-        "T00.local_runner"
+        "T00.hosted_ci"
       ],
-      "scope": "Three raw archives remain local. Available remote compute returned HTTP 402; browser download transport failed. Existing official-runner workflow can publish once an authenticated runner is available. Retain this local fallback because the exact archives currently reside locally and transfer/hosting has its own unresolved conditions; reconsider only with an eligible source-bound transport decision, not a blanket hosted upload."
+      "scope": "The owner-authorised exact three public GEO originals can be acquired from their manifest-pinned source URLs and mirrored on free standard hosted infrastructure through the now-observed native OIDC publisher. New source-bound supplement preserves existing published metadata/notices instead of overwriting their differing historical variants. Source SHA-256/size, complete remote read-back and actual workload receipt are required before completion; they are not yet claimed. Earlier HTTP 402/browser failures and conditional local fallback remain historical. This is a distribution/transport decision for these three original public archives only; patient-level research admission remains separate."
     },
     {
       "id": "T00.native_hooks",
@@ -347,12 +347,12 @@
     },
     {
       "id": "V01.hf_metadata",
-      "status": "blocked_external",
+      "status": "complete",
       "requires": [
         "V01.source_metadata",
         "T00.strict_code"
       ],
-      "scope": "Four reviewed public metadata/aggregate objects plus generated manifest/provenance; pinned release bytes unchanged. PR #42 full-history correction merged at e32e8917aed52e72828cb6cb1fa505da67aef516; exact receiving Strict CI 45913236312 passed. Activated publication 45913968090 passed all 47 publisher tests and verified six local payloads, then exited before upload because HF_TOKEN was unavailable or empty to the job. Actual dry-run receipt preserved; no upload invocation, upload receipt or Hub revision. Configure scoped repository Actions credential, retry that activated run and verify all six remote objects. Bounded implementation/preflight archived; publication and clinical gates remain open."
+      "scope": "Four reviewed public metadata/aggregate objects plus manifest/provenance published through native Hugging Face Trusted Publisher OIDC by main 3a5da8abf8f0086d30fee682d31c1d4d8c8d62b3, after receiving Strict CI 47844483363. Actual hosted publication 47845259340 succeeded and all six remote objects verified at immutable HF f1d26042e9b1c4d087b84ef709ba5bbab3811e94. Durable receipt: research/qualification/hf-trusted-publisher-2026-12-08/. Historical HF_TOKEN failure is preserved; it is no longer a current credential blocker. No clinical events, source access, institutional determination or scientific admission follows."
     },
     {
       "id": "V02.source_feasibility",
@@ -442,7 +442,7 @@
         "T00.context",
         "T00.strict_code"
       ],
-      "scope": "Issue #117: bulk acquisition/profile (#127–128) and exact corpus fidelity (#129) received, 15 pinned tables and 107328 matched rows. Qualify shared aggregate native replay across simple reference rows with explicit source identity; existing CYP3A5 single-call scope unchanged, literal-only records held. ClinPGx/PharmVar rights and version qualification open; no clinical inference or unqualified redistribution."
+      "scope": "Issue #117: bulk acquisition/profile (#127\u2013128) and exact corpus fidelity (#129) received, 15 pinned tables and 107328 matched rows. Qualify shared aggregate native replay across simple reference rows with explicit source identity; existing CYP3A5 single-call scope unchanged, literal-only records held. ClinPGx/PharmVar rights and version qualification open; no clinical inference or unqualified redistribution."
     },
     {
       "id": "T06.toxicology_sources",

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "repo_id": "edithatogo/rare-omics-atlas",
+  "release_id": "2026-12-08-cpic-change-history",
+  "source_repository": "https://github.com/edithatogo/rare-omics-atlas",
+  "purpose": "Preserve exact CPIC public change-history and upstream licence only; reference storage without patient data or clinical decisions",
+  "upstream_repository": "https://github.com/cpicpgx/cpic-data",
+  "upstream_revision": "bb3fe1ff0513e1bd3aac396ef273ccfeb1601137",
+  "upstream_tag": "v1.61.0",
+  "upstream_license": "CC0-1.0",
+  "upstream_license_url": "https://github.com/cpicpgx/cpic-data/blob/bb3fe1ff0513e1bd3aac396ef273ccfeb1601137/LICENSE.md",
+  "source_receipt": "research/releases/2026-12-06-cpic-change-history/source-manifest.json",
+  "objects": [
+    {
+      "kind": "external_source",
+      "cache_path": "cpic/v1.61.0/data.tsv",
+      "source_url": "https://raw.githubusercontent.com/cpicpgx/cpic-data/bb3fe1ff0513e1bd3aac396ef273ccfeb1601137/data.tsv",
+      "path_in_repo": "bronze/reference/cpic/v1.61.0/data.tsv",
+      "local_path": "cpic/data.tsv",
+      "size_bytes": 96885,
+      "sha256": "bc55df6a89545c424569b6a10b48718546561921cbacd4f713583d4b67a98d16",
+      "git_blob": "18f05f995c61e1c9f73aa9decf18b4f829ceffd3",
+      "redistribution_basis": "CPIC CC0-1.0 at the pinned upstream revision; exact LICENSE.md and source attribution retained; no endorsement or clinical validation"
+    },
+    {
+      "kind": "external_source",
+      "cache_path": "cpic/v1.61.0/LICENSE.md",
+      "source_url": "https://raw.githubusercontent.com/cpicpgx/cpic-data/bb3fe1ff0513e1bd3aac396ef273ccfeb1601137/LICENSE.md",
+      "path_in_repo": "bronze/reference/cpic/v1.61.0/LICENSE.md",
+      "local_path": "cpic/LICENSE.md",
+      "size_bytes": 3234,
+      "sha256": "7d578cb313faefacd8e506dd49ed646af6c2f3743f1218f35adddcdb9025e5a3",
+      "git_blob": "81c504256332202d6527205483ab3de8789a82cc",
+      "redistribution_basis": "CPIC CC0-1.0 at the pinned upstream revision; exact LICENSE.md and source attribution retained; no endorsement or clinical validation"
+    },
+    {
+      "kind": "metadata",
+      "source_path": "research/releases/2026-12-08-cpic-change-history/NOTICE.md",
+      "path_in_repo": "releases/2026-12-08-cpic-change-history/NOTICE.md",
+      "local_path": "NOTICE.md",
+      "size_bytes": 1220,
+      "sha256": "4c4271de46807e1c936b90fddfd160046c30a59d66801a76a14943040daaec6a",
+      "redistribution_basis": "Original project release notice and source-bound engineering contract; upstream attribution and separate rights retained"
+    }
+  ]
+}

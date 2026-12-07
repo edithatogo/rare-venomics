@@ -1,0 +1,4 @@
+.github/workflows/publish-hf.yml:100:26: context "runner" is not allowed here. available contexts are "github", "inputs", "matrix", "needs", "secrets", "strategy", "vars". see https://docs.github.com/en/actions/learn-github-actions/contexts#context-availability for more details [expression]
+    |
+100 |       PIPELINE_WORK: ${{ runner.temp }}/atlas-pipeline
+    |                          ^~~~~~~~~~~

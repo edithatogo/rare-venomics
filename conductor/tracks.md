@@ -44,7 +44,7 @@ V01 prerequisites, animal evidence and appropriate device acceptance. See the
 
 
 
-- [x] [V01 publication implementation/preflight correction](archive/v01_publication_preflight_20261127/index.md): exact-base native hook, receiving-main CI, all 47 publisher tests and six-object local dry-run passed. Bounded correction archived; actual V01 publication remains externally blocked on the scoped Actions credential, and the parent/source/scientific gates remain open.
+- [x] [V01 publication implementation/preflight correction](archive/v01_publication_preflight_20261127/index.md): exact-base native hook, receiving-main CI, all 47 publisher tests and six-object local dry-run passed. Bounded correction archived; the later [Trusted Publisher receipt](../research/qualification/hf-trusted-publisher-2026-12-08/README.md) now closes actual V01 publication. Parent/source/scientific gates remain open.
 - [x] [T01a — source/sample declaration boundary](archive/t01a_sample_contract_20261123/index.md): public 341-assay reconciliation and strict local CLI passed independent review and combined verification. Archived; actual identities/independence and scientific admission remain held.
 - [x] [T07a — pinned synthetic numerical exchange](archive/t07a_named_exchange_20261123/index.md): actual immutable producer/receiver exchanges and all 34 strict gates passed. Archived for the bounded synthetic contract; preprocessing and scientific/device acceptance remain separate.
 - [x] [T07b — HM450 raw/Q and annotation qualification](archive/t07b_preprocessing_20261123/index.md): actual full-universe production exports, independent mathematical/R references, review and all 34 combined strict gates passed. Archived for the bounded raw/Q contract; [PR #12](https://github.com/edithatogo/rare-omics-atlas/pull/12) merged with actual hook, PR and main checks passed.
@@ -54,13 +54,13 @@ V01 prerequisites, animal evidence and appropriate device acceptance. See the
 
 - [x] [T07d — native QC and curated GCT successor](archive/t07d_native_qc_20261123/index.md): predeclared semantics, one functional producer correction, real C regressions and all complete-universe v2 comparisons passed. Independent review and all 34 strict candidate gates passed; archived for this bounded technical contract. Actual committing-hook and hosted outcomes are recorded in the integration PR. Original v1 failure preserved.
 
-- [~] [T09 — Minimal GitHub–Hugging Face medallion](tracks/t09_hf_medallion_20261122/index.md): reviewed publisher/workflows and 14-object metadata publication complete; estate registered; raw transfer externally blocked. Full T09 remains open.
+- [~] [T09 — Minimal GitHub–Hugging Face medallion](tracks/t09_hf_medallion_20261122/index.md): reviewed publisher/workflows, 14-object catalogue publication and six-object V01 OIDC publication complete; estate registered. The source-bound three-archive hosted mirror and manifest-driven input/analysis/output pipeline are being qualified. Full T09 remains open.
 - [x] [T01.09a — ontology context in the existing catalogue](tracks/t01-sources/plan.md): accepted source-bound MONDO reference dictionary and Uberon/CL metadata consumer over 2,532 memberships; 17 mappings/eight active terms, provenance, unknowns and original literals preserved. Strict/hook/hosted checks and independent review passed in PR #23. [Exact receiving evidence](../research/qualification/ontology-context-2026-11-24.md); patient semantic qualification, scientific benefit and parent admission remain open. Broader resources stay assigned to existing T01/T03/T04/T05 tasks.
 - [x] [T07.03e — bounded native Reactome v98 receiver](tracks/t07-backend-qualification/plan.md): actual 2,178-pathway synthetic operation and independent artifact/BH review passed in PR #23. Raw native probability-domain failure is preserved; clinical pathway selection and the parent method remain open.
 - Completed: [T08 API catalogue](archive/t08_catalogue_20261122/index.md), independently reviewed and archived before T09.
 - Next: first receive native GSE97362 11+11 discovery cases/controls, using the original study’s molecular diagnoses, exact source joins and established pre-QC design; resolve only material dependence and control provenance. Use the established R/Bioconductor reference route and preserve actual QC, institutional and applicable device gates. E2/E3 are the first scientific priority, not a variant-reclassification project or optional C/Rust port. GSE116300 and GSE218186 are separate candidate replication studies. See [receiving issue #15](https://github.com/edithatogo/rare-omics-atlas/issues/15) and [24 November first-science receipt](../research/qualification/t01-first-science-2026-11-24.md). Retain the 257 held, 84 review-scope exclusions and zero ready/admitted declarations until actual structural replay. The [molecular decision replay](../research/qualification/t01-molecular-decision.md) supplies an auditable source-specific policy and unchanged structural manifest; actual source/CI receipts required.
 
-The published metadata and source-linked Bronze are usable independently of the optional mirror. A raw-upload transport failure does not block eligible local technical work; it also does not close the mirror's acceptance criterion. The configured official-runner workflow is the concrete remaining route. [Observed publication and blocker](../research/qualification/hf-metadata-publication-2026-11-22.md).
+The published metadata and source-linked Bronze are usable independently of the optional mirror. A raw-upload transport failure does not block eligible local technical work; it also does not close the mirror's acceptance criterion. The [trusted hosted publication workflow](../.github/workflows/publish-hf.yml) now supplies a source-bound route; the official-runner workflow remains an optional fallback for a demonstrated need. [Observed publication and blocker](../research/qualification/hf-metadata-publication-2026-11-22.md).
 
 ### 24 November receiving status
 
@@ -244,3 +244,18 @@ publisher fixes before further source or ontology expansion. The original #113
 premerge chronology remains unverified; present-day assurance is retrospective.
 Final repository integration is evidenced by its exact-source PR and receiving
 receipts. All 54 milestone statuses/edges and scientific parents remain unchanged.
+
+
+## 8 December — authorised dataset and experiment pipeline
+
+The owner authorises reviewed dataset acquisition and HF publication, analysis
+on verified input arrival, the intended graph and bounded factor plans, and
+retained human/machine experiment outputs. The [executable plan](../research/experiments/README.md)
+reuses existing T08/T09 publication and T07 receiving responsibilities. Conductor
+remains the readiness authority. Explicit input manifests and complete cell
+dispositions preserve held sources and analyses. Source publication does not
+admit cohort analysis or freeze a scientific N1. The [V01 publication receipt](../research/qualification/hf-trusted-publisher-2026-12-08/README.md)
+closes its historical credential hold; the first complete automated analysis
+loop is the selected synthetic T07 receiving/Gold projection. Exact pipeline
+acceptance is recorded after its actual hosted execution and immutable output
+read-back.

@@ -1,0 +1,498 @@
+{
+  "schema_version": 1,
+  "experiment_id": "reviewed-inputs-engineering-loop-20261208",
+  "repository": "edithatogo/rare-venomics",
+  "dataset_repo_id": "edithatogo/rare-omics-atlas",
+  "evidence_standard": {
+    "repository": "edithatogo/repository-standards",
+    "revision": "2806127b19b0f0d50a457586a553cf1b18c72351",
+    "script_sha256": "2a086f3c33eb236a1fdcc402aa6b51d3fc0eccabd106b3edcbb8ea34ccf409cb",
+    "schema_sha256": "f731085fe2c57238276938f5ff61f25b0d0ed732d589683deb21f56dc507085e"
+  },
+  "input_releases": [
+    {
+      "id": "2026-12-08-t07-synthetic",
+      "manifest": "research/releases/2026-12-08-t07-synthetic/manifest.json",
+      "manifest_sha256": "71c35365b0701a9cd837d648fd7fb73444b1b4eaeb477fd038bd7cfe458808aa",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [
+        "T07Receiving"
+      ],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-11-22-metadata-subset",
+      "manifest": "research/releases/2026-11-22/hub-staging/staging-publication-manifest.json",
+      "manifest_sha256": "3b5ab3a3dee81a48f42c10844d6b87f8ef75613e034f0d10b96e7026292f51c4",
+      "owner_milestone": "T09.metadata_publication",
+      "consumer_stages": [
+        "CatalogueAudit"
+      ],
+      "mode": "reuse",
+      "revision": "3f1cb8e64d8e31e7e40773441ba6266714569d05"
+    },
+    {
+      "id": "2026-12-08-geo-originals",
+      "manifest": "research/releases/2026-12-08-geo-originals/manifest.json",
+      "manifest_sha256": "d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731",
+      "owner_milestone": "T09.raw_mirror",
+      "consumer_stages": [
+        "E0"
+      ],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-cpic-change-history",
+      "manifest": "research/releases/2026-12-08-cpic-change-history/manifest.json",
+      "manifest_sha256": "0df8f9c829dbed21fd103e58706979aacad07178855eb645156a52d2e000bb8a",
+      "owner_milestone": "T06.pgx_reference",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-lysosomal-engineered",
+      "manifest": "research/releases/2026-12-08-lysosomal-engineered/manifest.json",
+      "manifest_sha256": "171b5ec0191e1bdd2447b48d5c615126454a00a5a9c5ee4de553104e0cb952b7",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-11-25-v01",
+      "manifest": "research/releases/2026-11-25-v01/manifest.json",
+      "manifest_sha256": "4e0fcc255351e5b557d731916413d55e8dd5bb61789733c1c1cb99ecb97db7b6",
+      "owner_milestone": "V01.hf_metadata",
+      "consumer_stages": [],
+      "mode": "reuse",
+      "revision": "f1d26042e9b1c4d087b84ef709ba5bbab3811e94"
+    },
+    {
+      "id": "2026-12-08-pipeline-notices",
+      "manifest": "research/releases/2026-12-08-pipeline-notices/manifest.json",
+      "manifest_sha256": "a57f78e97965d232a6aa526a3e8e1c60c280928c78131d8e84b25363c0f14fc9",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [],
+      "mode": "publish"
+    }
+  ],
+  "stages": [
+    {
+      "id": "T07Receiving",
+      "label": "Synthetic named input receiving and Gold projection",
+      "requires": [],
+      "requires_milestones": [
+        "T00.strict_code",
+        "T07.synthetic_consumer"
+      ],
+      "input_release": "2026-12-08-t07-synthetic",
+      "adapter": "t07-synthetic-native-receiving",
+      "scope": "engineering",
+      "axes": {},
+      "parameters": {
+        "relative_root": "native-named",
+        "summary_sha256": "c31c0b0dd87c193b58af009206c7aa43125746cee00e425521944f6235bf3665"
+      },
+      "hold_reason": ""
+    },
+    {
+      "id": "CatalogueAudit",
+      "label": "Published catalogue metadata integrity audit",
+      "requires": [],
+      "requires_milestones": [
+        "T08.api_catalogue",
+        "T09.metadata_publication"
+      ],
+      "input_release": "2026-11-22-metadata-subset",
+      "adapter": "catalogue-metadata-audit",
+      "scope": "reference",
+      "axes": {},
+      "parameters": {
+        "tables": [
+          "silver/catalogue/2026-11-22/datasets.jsonl",
+          "silver/catalogue/2026-11-22/assays.jsonl",
+          "silver/catalogue/2026-11-22/files.jsonl",
+          "silver/catalogue/2026-11-22/requests.jsonl"
+        ]
+      },
+      "hold_reason": ""
+    },
+    {
+      "id": "E0",
+      "label": "Source identity and cohort admission",
+      "requires": [],
+      "requires_milestones": [
+        "T01.initial_intake",
+        "T01.reference_assets",
+        "T01.institutional_classification",
+        "T07.technical_preprocessing"
+      ],
+      "input_release": "2026-12-08-geo-originals",
+      "adapter": "planned-science",
+      "scope": "scientific",
+      "axes": {},
+      "parameters": {
+        "protocol": "conductor/tracks/t07-backend-qualification/n1.md",
+        "candidate_accessions": [
+          "GSE97362",
+          "GSE116300",
+          "GSE218186"
+        ],
+        "requirements": [
+          "molecular eligibility",
+          "specimen and participant independence",
+          "native control provenance",
+          "age semantics and source version",
+          "prospective assay and probe QC",
+          "applicable institutional classification"
+        ],
+        "unit_rule": "An assay or accession is not an independent person; no missing identity is inferred."
+      },
+      "hold_reason": "Exact archive mirroring is authorised separately. Cohort/source/QC and institutional admission are unresolved; the scientific N1 draft is not frozen."
+    },
+    {
+      "id": "E2",
+      "label": "Within-study Kabuki discovery effects",
+      "requires": [
+        "E0"
+      ],
+      "requires_milestones": [
+        "T02.ready",
+        "T07.protocol_freeze"
+      ],
+      "input_release": null,
+      "adapter": "planned-science",
+      "scope": "scientific",
+      "axes": {},
+      "parameters": {
+        "protocol": "conductor/tracks/t07-backend-qualification/n1.md",
+        "cohort": "GSE97362",
+        "scale": "M = log2(beta / (1 - beta))",
+        "estimand": "Within-study case-minus-native-control coefficient conditional on declared covariates",
+        "primary_design": [
+          "intercept",
+          "case",
+          "age_centered_years",
+          "sex",
+          "chip"
+        ],
+        "primary_family": "Finite complete-case M values after admitted prospective QC",
+        "sensitivity_family": "At least 80 percent valid observations per arm; full rank and residual df >= 5",
+        "prospective_design_sensitivities": [
+          "no-chip",
+          "mixed-chip",
+          "categorical array row",
+          "categorical row plus column"
+        ],
+        "design_rule": "Study-specific primary and sensitivity models are separate estimands, not a Cartesian factor search.",
+        "reference_method": "Native R limma lmFit and eBayes with trend=false and robust=false",
+        "definitions_before_E3": [
+          "discovery testing family",
+          "region membership",
+          "pathway family",
+          "effect and uncertainty rules"
+        ]
+      },
+      "hold_reason": "Scientific admission, age/source-value choice, independent QC justification and final N0/N1 freeze remain required. No discovery effects have been authorised by this plan."
+    },
+    {
+      "id": "E3",
+      "label": "Independent study transfer of frozen effects",
+      "requires": [
+        "E2"
+      ],
+      "requires_milestones": [
+        "T02.ready",
+        "T07.selected_backend"
+      ],
+      "input_release": null,
+      "adapter": "planned-science",
+      "scope": "scientific",
+      "axes": {
+        "candidate_cohort": [
+          "GSE116300",
+          "GSE218186"
+        ]
+      },
+      "parameters": {
+        "protocol": "conductor/tracks/t07-backend-qualification/n1.md",
+        "sequence": "Qualify same-platform GSE116300 first; GSE218186 is a conditional EPIC candidate, not an automatic replicate.",
+        "study_designs": {
+          "GSE116300": [
+            "intercept",
+            "case",
+            "sex",
+            "chip"
+          ],
+          "GSE218186": [
+            "intercept",
+            "case",
+            "chip"
+          ]
+        },
+        "age_rule": "No diagnosis-age substitution or age imputation; source timing remains distinct.",
+        "region_rule": "Fixed 1 kb autosomal hg38 bins; at least three distinct anchors; equal-weight means over exact shared, valid CpG IDs.",
+        "common_member_rule": "Recompute both study scores on the same frozen common members; retain original discovery effects separately; no replication-only probe substitution.",
+        "complete_family": "Keep all discovery-defined regions and every null/held reason; unresolved same-ID coordinate conflict holds the affected region.",
+        "outputs": [
+          "direction",
+          "effect magnitude",
+          "confidence interval",
+          "coverage",
+          "full testing-family BH adjustment"
+        ],
+        "discovery_selection": "Prospective BH <= 0.05 definition must be frozen before replication effects are accessed."
+      },
+      "hold_reason": "Each candidate needs independent molecular, control, specimen, platform, covariate and QC admission. Frozen discovery definitions and current analysis-specific N0/N1 are not yet accepted."
+    },
+    {
+      "id": "E4",
+      "label": "Shared and distinct overgrowth methylation effects",
+      "requires": [
+        "E3"
+      ],
+      "requires_milestones": [
+        "T02.results"
+      ],
+      "input_release": null,
+      "adapter": "planned-science",
+      "scope": "scientific",
+      "axes": {},
+      "parameters": {
+        "protocol": "conductor/tracks/t03-comparison/spec.md",
+        "primary_source": "GSE74432",
+        "comparison": "Direct within-study Sotos versus Weaver joint model, preserving the covariance from shared controls; compare frozen Kabuki-region effects.",
+        "corroboration_candidate": "GSE191276",
+        "restrictions": [
+          "blood context only for the proposed contrast",
+          "verify cross-study independence",
+          "freeze equivalence/difference margins",
+          "no significance-only overlap or classifier claim"
+        ]
+      },
+      "hold_reason": "Source and disease-specific admission, shared-control method acceptance, practical margins and N1 remain unresolved; small corroboration is not presumed independent replication."
+    },
+    {
+      "id": "E5",
+      "label": "Transfer and uncertainty across admitted disorders",
+      "requires": [
+        "E4"
+      ],
+      "requires_milestones": [
+        "T03.results"
+      ],
+      "input_release": null,
+      "adapter": "planned-science",
+      "scope": "scientific",
+      "axes": {
+        "model": [
+          "independent",
+          "complete_pooling",
+          "simple_partial_pooling",
+          "conditional_network_prior"
+        ]
+      },
+      "parameters": {
+        "protocol": "conductor/tracks/t04-hierarchical/spec.md",
+        "evaluation": [
+          "whole-study holdout",
+          "whole-disease holdout",
+          "train-only feature and prior construction",
+          "ontology ablation",
+          "negative transfer",
+          "abstention and uncertainty"
+        ],
+        "network_condition": "Only after simpler baselines and a concrete defensible network prior; not an obligatory model or independent paper.",
+        "unit_rule": "Hold related participants, families and repeated specimens together; no leakage through ontology-selected outcomes."
+      },
+      "hold_reason": "The conditional model comparison needs admitted independent studies, frozen train/test boundaries and current N0/N1; no network/model execution is selected yet."
+    },
+    {
+      "id": "E6",
+      "label": "Conditional methylation and expression integration",
+      "requires": [
+        "E3"
+      ],
+      "requires_milestones": [
+        "T01.analysis_admission",
+        "T07.selected_backend"
+      ],
+      "input_release": null,
+      "adapter": "planned-science",
+      "scope": "scientific",
+      "axes": {},
+      "parameters": {
+        "protocol": "conductor/tracks/t05-multiomics/spec.md",
+        "candidate_pairs": [
+          [
+            "GSE191276",
+            "GSE191274"
+          ],
+          [
+            "GSE152427",
+            "GSE152421"
+          ]
+        ],
+        "baseline_comparisons": [
+          "methylation_only",
+          "expression_only",
+          "combined"
+        ],
+        "pairing_rule": "Participant-level integration requires verified participant/specimen pairing and family-aware holdout; otherwise restrict to disease-level comparison.",
+        "small_source_rule": "Tiny Sotos source is not a network-training cohort.",
+        "design_rule": "Candidate studies and modalities are conditional comparisons, not a universally eligible Cartesian grid."
+      },
+      "hold_reason": "Paired identities, disease-specific admission and useful incremental question remain unresolved. Prospective N1 and leakage-safe evaluation are required before model selection."
+    },
+    {
+      "id": "T06Design",
+      "label": "Deposited VenomSeq plate and control robustness",
+      "requires": [],
+      "requires_milestones": [
+        "T00.hosted_ci"
+      ],
+      "input_release": null,
+      "adapter": "planned-science",
+      "scope": "scientific",
+      "axes": {
+        "venom": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "23",
+          "24",
+          "25"
+        ],
+        "time_h": [
+          6,
+          24,
+          36
+        ],
+        "control": [
+          "Water",
+          "Untreated"
+        ]
+      },
+      "parameters": {
+        "protocol": "conductor/tracks/t06-toxin/n1.md",
+        "source": "GSE126575",
+        "plates": [
+          "V1",
+          "V2"
+        ],
+        "cell_context": "IMR-32",
+        "deposited_assays": 192,
+        "per_plate_time": {
+          "treated": 25,
+          "Water": 4,
+          "Untreated": 3
+        },
+        "primary": "75 venom/time comparisons using same-plate/time Water means",
+        "sensitivity": "The same 75 comparisons using same-plate/time Untreated means",
+        "transform": "log2(1 + CPM); endogenous library from all 25040 numeric rows; exclude 92 ERCC rows",
+        "feature_filter": "CPM >= 1 in at least two of 192 assays; same fixed eligible universe for every contrast",
+        "endpoints": [
+          "Spearman rank agreement with average ties",
+          "all nine negative/zero/positive direction cells",
+          "MAE",
+          "RMSE",
+          "zero-change reference"
+        ],
+        "zero_tolerance": "1e-12",
+        "undefined_rule": "Keep NA with its reason for constant or insufficient-feature rank vectors and empty direction denominators.",
+        "unit_rule": "150 output contrasts share controls; plates and wells do not establish independent biological replicates.",
+        "inference": "Finite-deposit descriptive robustness; no clinical endpoint, dose-response, toxin ranking, p-values, FDR or biological confidence intervals."
+      },
+      "hold_reason": "The existing protocol remains NOT FROZEN. Refresh exact-question N0/N1, record applicable institutional and source/output dispositions and actual eligible workload receipt before real counts execution; no blanket owner-device prerequisite is added."
+    },
+    {
+      "id": "V01Extraction",
+      "label": "Clinical source extraction incremental information",
+      "requires": [],
+      "requires_milestones": [
+        "V01.clinical_source_qc",
+        "V01.institutional",
+        "V01.n1_admission"
+      ],
+      "input_release": null,
+      "adapter": "planned-science",
+      "scope": "scientific",
+      "axes": {
+        "method": [
+          "structured_source",
+          "deterministic_extraction",
+          "conditional_established_model"
+        ]
+      },
+      "parameters": {
+        "protocol": "conductor/tracks/v01-toxinology/spec.md",
+        "sequence": "Use available structured observations first, deterministic extraction next, and an established model only if admissible narrative adds information.",
+        "reference": "Independent double annotation with adjudication",
+        "split": "Locked source and event partitions; repeated reports of one event stay together",
+        "evaluation": [
+          "precision",
+          "recall",
+          "F1",
+          "uncertainty",
+          "negation",
+          "temporality",
+          "missing source fields",
+          "paired event/source bootstrap",
+          "review burden"
+        ],
+        "model_rule": "No model weights, patients or runtime are selected by these draft baseline labels."
+      },
+      "hold_reason": "Event/source bytes, clinical QC, institutional disposition, independent annotation and analysis-specific N1 are required. Published V01 aggregates are not event-level extraction inputs."
+    },
+    {
+      "id": "V02Linkage",
+      "label": "Animal evidence and clinical linkage",
+      "requires": [
+        "V01Extraction"
+      ],
+      "requires_milestones": [
+        "V02.animal_evidence",
+        "V01.results"
+      ],
+      "input_release": null,
+      "adapter": "planned-science",
+      "scope": "scientific",
+      "axes": {},
+      "parameters": {
+        "protocol": "conductor/tracks/v02-comparative-venomics/spec.md",
+        "proposed_graph": [
+          "animal genotype and life stage -> venom composition",
+          "venom composition -> exposure",
+          "exposure -> human outcome",
+          "circumstances and host biology and treatment -> human outcome"
+        ],
+        "starting_context": [
+          "documented species",
+          "location",
+          "clinical circumstances"
+        ],
+        "linkage_rule": "Add measured venom or animal genotype only through proven source linkage; no shared patient/animal identity namespace.",
+        "design_rule": "This is a causal hypothesis graph, not a factorial population grid or observed causal identification."
+      },
+      "hold_reason": "Animal/specimen/venom identity, patient/exposure linkage, admissible source data and an identifiable prospective question remain required; no toxin optimisation or experimental perturbation."
+    }
+  ]
+}

@@ -16,6 +16,8 @@ The owner authorises continued bounded implementation, API catalogue and GitHubâ
 - [Dataset rights](../research/dataset-rights.md)
 - [Literature map](../research/literature/README.md)
 - [Experiments and publication bundles](../research/experiment-publication-plan.md)
+- [Executable Hub arrival graph, factor plans and source dispositions](../research/experiments/README.md)
+- [Observed Trusted Publisher acceptance](../research/qualification/hf-trusted-publisher-2026-12-08/README.md)
 - [Backend audit](../research/methylation-backend-audit.md)
 - [Rust additions and SeSAMe-rust assessment](../research/rust-port-roadmap.md)
 - [Medallion layout](../research/medallion-layout.md)
@@ -44,7 +46,7 @@ The owner authorises continued bounded implementation, API catalogue and GitHubâ
 - **Cross-stream:** existing [T06](tracks/t06-toxin/index.md) retains human-host susceptibility, conditional on separately admissible host, exposure and response data. All three streams use the same repository and shared tooling.
 - **Shared:** T00 governance, T08 catalogue, T09 data releases, existing ontology, literature, method and publication controls. Shared infrastructure is not shared biological replication. No new Conductor installation or separate ticketing system.
 
-The [machine-readable V01 milestones](dependencies.json) are independent of methylation-specific prerequisites. PRs #28, #36 and #37 are now received; the rare-disease scientific scope is unchanged. V01's initial source metadata release is integrated, not published to the Hub. The [publication implementation/preflight correction](archive/v01_publication_preflight_20261127/index.md) is accepted and archived; the actual upload is externally blocked because HF_TOKEN was unavailable to the reviewed job. Original clinical data access and inference are held. See the [acquisition and release record](tracks/v01-toxinology/acquisition.md).
+The [machine-readable V01 milestones](dependencies.json) are independent of methylation-specific prerequisites. PRs #28, #36 and #37 are now received; the rare-disease scientific scope is unchanged. V01's initial four-object metadata release and its generated manifest/provenance are published and immutable-read-back verified at HF `f1d26042e9b1c4d087b84ef709ba5bbab3811e94` by the actual Trusted Publisher job; see the [8 December receipt](../research/qualification/hf-trusted-publisher-2026-12-08/README.md). The earlier credential failure remains historical evidence in the [accepted implementation/preflight correction](archive/v01_publication_preflight_20261127/index.md). Original clinical data access and inference are held. See the [acquisition and release record](tracks/v01-toxinology/acquisition.md).
 
 ## Execution rule
 
@@ -53,4 +55,5 @@ Schedule ready milestones, not numeric track labels. T00 context enables T01 dis
 A source manifest, completed code test, statistical acceptance and an institutional decision are different receipts. Never satisfy a missing criterion by renaming it. When an external prerequisite is unavailable, record its owner, resolution and affected downstream milestones; continue independent authorised work.
 
 The owner's 24 November ontology extension is implemented within existing T01/T03/T04/T05 responsibilities. T01 qualifies selected source bytes and catalogue context; the consuming scientific track evaluates any predictive or interpretive benefit. Optional ontologies and knowledgebases do not become universal prerequisites, and disease annotations do not become observed participant phenotypes.
+
 

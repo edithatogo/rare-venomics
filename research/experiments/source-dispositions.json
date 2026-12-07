@@ -1,0 +1,958 @@
+{
+  "schema_version": 1,
+  "record_type": "source_artifact_dispositions",
+  "source_revision": "3a5da8abf8f0086d30fee682d31c1d4d8c8d62b3",
+  "purpose": "Finite object/publication decisions for the reviewed engineering pipeline, not a second scientific readiness or licence registry.",
+  "rights_registry": {
+    "path": "research/registries/dataset-rights.json",
+    "git_blob": "3833dd5cc0068735a5143fd7eed30f3553134385",
+    "sha256": "d07604c04b5f027c1be78642b13cf15c444166828410815972a0b6e7226d0aff"
+  },
+  "readiness_source": "conductor/dependencies.json",
+  "execution_plan": "research/experiments/pipeline.json",
+  "interpretation": [
+    "Publication selection, actual byte receipt, immutable Hub read-back and scientific admission are separate evidence.",
+    "Registered publish is an authorised planned action, not an assertion that upload already succeeded. Runtime receipts record the observed outcome.",
+    "Registered reuse binds a known immutable public snapshot; generated analysis outputs have role output and cannot create an input-release registration.",
+    "Eligible manifest preparation identifies autonomous bounded administrative work after this first accepted loop, not a claim that source science is admitted or a new human approval requirement.",
+    "The owner-authorised hosted route supersedes historical blanket local-runner or task-scope no-redistribution statements; actual source-specific restrictions remain.",
+    "Do not duplicate Conductor statuses here. Resolve readiness using the canonical milestone IDs at execution."
+  ],
+  "registered_releases": [
+    {
+      "id": "2026-12-08-t07-synthetic",
+      "manifest": "research/releases/2026-12-08-t07-synthetic/manifest.json",
+      "manifest_sha256": "71c35365b0701a9cd837d648fd7fb73444b1b4eaeb477fd038bd7cfe458808aa",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-11-22-metadata-subset",
+      "manifest": "research/releases/2026-11-22/hub-staging/staging-publication-manifest.json",
+      "manifest_sha256": "3b5ab3a3dee81a48f42c10844d6b87f8ef75613e034f0d10b96e7026292f51c4",
+      "mode": "reuse"
+    },
+    {
+      "id": "2026-12-08-geo-originals",
+      "manifest": "research/releases/2026-12-08-geo-originals/manifest.json",
+      "manifest_sha256": "d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-cpic-change-history",
+      "manifest": "research/releases/2026-12-08-cpic-change-history/manifest.json",
+      "manifest_sha256": "0df8f9c829dbed21fd103e58706979aacad07178855eb645156a52d2e000bb8a",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-lysosomal-engineered",
+      "manifest": "research/releases/2026-12-08-lysosomal-engineered/manifest.json",
+      "manifest_sha256": "171b5ec0191e1bdd2447b48d5c615126454a00a5a9c5ee4de553104e0cb952b7",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-11-25-v01",
+      "manifest": "research/releases/2026-11-25-v01/manifest.json",
+      "manifest_sha256": "4e0fcc255351e5b557d731916413d55e8dd5bb61789733c1c1cb99ecb97db7b6",
+      "mode": "reuse"
+    },
+    {
+      "id": "2026-12-08-pipeline-notices",
+      "manifest": "research/releases/2026-12-08-pipeline-notices/manifest.json",
+      "manifest_sha256": "a57f78e97965d232a6aa526a3e8e1c60c280928c78131d8e84b25363c0f14fc9",
+      "mode": "publish"
+    }
+  ],
+  "registered_dataset_count": 29,
+  "datasets": [
+    {
+      "accession": "GSE97362",
+      "source_context": "Kabuki/CHARGE 450K",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE97362",
+      "rights_registry_pointer": "/datasets/0",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "registered_publish",
+        "release_id": "2026-12-08-geo-originals",
+        "reason": "The original exact archive already has full byte qualification, source-specific distribution support and owner-authorised mirroring. The eligible hosted storage route supersedes the old blanket local-runner transfer hold."
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE116300",
+      "source_context": "Kabuki phenotypic cohort 450K",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE116300",
+      "rights_registry_pointer": "/datasets/1",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "registered_publish",
+        "release_id": "2026-12-08-geo-originals",
+        "reason": "The original exact archive already has full byte qualification, source-specific distribution support and owner-authorised mirroring. The eligible hosted storage route supersedes the old blanket local-runner transfer hold."
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE218186",
+      "source_context": "Kabuki IC1 EPIC",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE218186",
+      "rights_registry_pointer": "/datasets/2",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "registered_publish",
+        "release_id": "2026-12-08-geo-originals",
+        "reason": "The original exact archive already has full byte qualification, source-specific distribution support and owner-authorised mirroring. The eligible hosted storage route supersedes the old blanket local-runner transfer hold."
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE74432",
+      "source_context": "Sotos/Weaver 450K",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE74432",
+      "rights_registry_pointer": "/datasets/3",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "conditional_source_linked",
+        "release_id": null,
+        "reason": "GEO public-data policy supports a source-bound release with actual file notices. The bounded current plan retains source links; a new mirror needs exact required objects, full hashes and the applicable object-specific disclosure decision, not a new blanket author-consent requirement."
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE191276",
+      "source_context": "Sotos EPIC",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE191276",
+      "rights_registry_pointer": "/datasets/4",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "conditional_source_linked",
+        "release_id": null,
+        "reason": "GEO public-data policy supports a source-bound release with actual file notices. The bounded current plan retains source links; a new mirror needs exact required objects, full hashes and the applicable object-specific disclosure decision, not a new blanket author-consent requirement."
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE191274",
+      "source_context": "Sotos RNA-seq",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE191274",
+      "rights_registry_pointer": "/datasets/5",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "conditional_source_linked",
+        "release_id": null,
+        "reason": "GEO public-data policy supports a source-bound release with actual file notices. The bounded current plan retains source links; a new mirror needs exact required objects, full hashes and the applicable object-specific disclosure decision, not a new blanket author-consent requirement."
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE167230",
+      "source_context": "ICF/TBRS/SETD2 mixed 450K/EPIC",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE167230",
+      "rights_registry_pointer": "/datasets/6",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "conditional_source_linked",
+        "release_id": null,
+        "reason": "GEO public-data policy supports a source-bound release with actual file notices. The bounded current plan retains source links; a new mirror needs exact required objects, full hashes and the applicable object-specific disclosure decision, not a new blanket author-consent requirement."
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE66552",
+      "source_context": "7q11.23 deletion/duplication 450K",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE66552",
+      "rights_registry_pointer": "/datasets/7",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "conditional_source_linked",
+        "release_id": null,
+        "reason": "GEO public-data policy supports a source-bound release with actual file notices. The bounded current plan retains source links; a new mirror needs exact required objects, full hashes and the applicable object-specific disclosure decision, not a new blanket author-consent requirement."
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE125367",
+      "source_context": "SMARCA2/Nicolaides-Baraitser EPIC",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE125367",
+      "rights_registry_pointer": "/datasets/8",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "conditional_source_linked",
+        "release_id": null,
+        "reason": "GEO public-data policy supports a source-bound release with actual file notices. The bounded current plan retains source links; a new mirror needs exact required objects, full hashes and the applicable object-specific disclosure decision, not a new blanket author-consent requirement."
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE152427",
+      "source_context": "ADNP methylation",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE152427",
+      "rights_registry_pointer": "/datasets/9",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "conditional_source_linked",
+        "release_id": null,
+        "reason": "GEO public-data policy supports a source-bound release with actual file notices. The bounded current plan retains source links; a new mirror needs exact required objects, full hashes and the applicable object-specific disclosure decision, not a new blanket author-consent requirement."
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE152421",
+      "source_context": "ADNP RNA-seq",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE152421",
+      "rights_registry_pointer": "/datasets/10",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "conditional_source_linked",
+        "release_id": null,
+        "reason": "GEO public-data policy supports a source-bound release with actual file notices. The bounded current plan retains source links; a new mirror needs exact required objects, full hashes and the applicable object-specific disclosure decision, not a new blanket author-consent requirement."
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE221644",
+      "source_context": "Aicardi-Gouti\u00e8res PBMC EPIC",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE221644",
+      "rights_registry_pointer": "/datasets/11",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "conditional_source_linked",
+        "release_id": null,
+        "reason": "GEO public-data policy supports a source-bound release with actual file notices. The bounded current plan retains source links; a new mirror needs exact required objects, full hashes and the applicable object-specific disclosure decision, not a new blanket author-consent requirement."
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE269416",
+      "source_context": "Mixed DEE/CHD2 EPIC",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE269416",
+      "rights_registry_pointer": "/datasets/12",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "conditional_source_linked",
+        "release_id": null,
+        "reason": "GEO public-data policy supports a source-bound release with actual file notices. The bounded current plan retains source links; a new mirror needs exact required objects, full hashes and the applicable object-specific disclosure decision, not a new blanket author-consent requirement."
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE261305",
+      "source_context": "C3 glomerulopathy kidney NanoString panel",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE261305",
+      "rights_registry_pointer": "/datasets/13",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "conditional_source_linked",
+        "release_id": null,
+        "reason": "GEO public-data policy supports a source-bound release with actual file notices. The bounded current plan retains source links; a new mirror needs exact required objects, full hashes and the applicable object-specific disclosure decision, not a new blanket author-consent requirement."
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "PXD003403",
+      "source_context": "King cobra venom proteomics",
+      "source_url": "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD003403",
+      "rights_registry_pointer": "/datasets/14",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "held_exact_source_rights",
+        "release_id": null,
+        "reason": "The 2016 legacy project/file licence remains unresolved. Do not apply the prospective post-2020 PRIDE CC0 policy retrospectively."
+      },
+      "scientific_readiness_milestones": [
+        "V02.animal_evidence",
+        "V02.results"
+      ]
+    },
+    {
+      "accession": "GSE86829",
+      "source_context": "Paired technical 450K",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE86829",
+      "rights_registry_pointer": "/datasets/15",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "conditional_source_linked",
+        "release_id": null,
+        "reason": "GEO public-data policy supports a source-bound release with actual file notices. The bounded current plan retains source links; a new mirror needs exact required objects, full hashes and the applicable object-specific disclosure decision, not a new blanket author-consent requirement."
+      },
+      "scientific_readiness_milestones": [
+        "T07.selected_contract",
+        "T07.technical_preprocessing"
+      ]
+    },
+    {
+      "accession": "GSE86831",
+      "source_context": "Paired technical EPIC",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE86831",
+      "rights_registry_pointer": "/datasets/16",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "conditional_source_linked",
+        "release_id": null,
+        "reason": "GEO public-data policy supports a source-bound release with actual file notices. The bounded current plan retains source links; a new mirror needs exact required objects, full hashes and the applicable object-specific disclosure decision, not a new blanket author-consent requirement."
+      },
+      "scientific_readiness_milestones": [
+        "T07.selected_contract",
+        "T07.technical_preprocessing"
+      ]
+    },
+    {
+      "accession": "GSE86833",
+      "source_context": "Paired technical SuperSeries; not additional independent cohort",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE86833",
+      "rights_registry_pointer": "/datasets/17",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "conditional_source_linked",
+        "release_id": null,
+        "reason": "GEO public-data policy supports a source-bound release with actual file notices. The bounded current plan retains source links; a new mirror needs exact required objects, full hashes and the applicable object-specific disclosure decision, not a new blanket author-consent requirement."
+      },
+      "scientific_readiness_milestones": [
+        "T07.selected_contract",
+        "T07.technical_preprocessing"
+      ],
+      "independence_boundary": "SuperSeries organisation is not another independent cohort."
+    },
+    {
+      "accession": "GSE92580",
+      "source_context": "Paediatric tumour technical SuperSeries",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE92580",
+      "rights_registry_pointer": "/datasets/18",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "conditional_source_linked",
+        "release_id": null,
+        "reason": "GEO public-data policy supports a source-bound release with actual file notices. The bounded current plan retains source links; a new mirror needs exact required objects, full hashes and the applicable object-specific disclosure decision, not a new blanket author-consent requirement."
+      },
+      "scientific_readiness_milestones": [
+        "T07.selected_contract",
+        "T07.technical_preprocessing"
+      ],
+      "independence_boundary": "SuperSeries organisation is not another independent cohort."
+    },
+    {
+      "accession": "GSE92577",
+      "source_context": "Paediatric tumour technical 450K",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE92577",
+      "rights_registry_pointer": "/datasets/19",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "conditional_source_linked",
+        "release_id": null,
+        "reason": "GEO public-data policy supports a source-bound release with actual file notices. The bounded current plan retains source links; a new mirror needs exact required objects, full hashes and the applicable object-specific disclosure decision, not a new blanket author-consent requirement."
+      },
+      "scientific_readiness_milestones": [
+        "T07.selected_contract",
+        "T07.technical_preprocessing"
+      ]
+    },
+    {
+      "accession": "GSE92579",
+      "source_context": "Paediatric tumour technical EPIC",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE92579",
+      "rights_registry_pointer": "/datasets/20",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "conditional_source_linked",
+        "release_id": null,
+        "reason": "GEO public-data policy supports a source-bound release with actual file notices. The bounded current plan retains source links; a new mirror needs exact required objects, full hashes and the applicable object-specific disclosure decision, not a new blanket author-consent requirement."
+      },
+      "scientific_readiness_milestones": [
+        "T07.selected_contract",
+        "T07.technical_preprocessing"
+      ]
+    },
+    {
+      "accession": "GSE289159",
+      "source_context": "Kabuki neural iPSC/NP/CN RNA",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE289159",
+      "rights_registry_pointer": "/datasets/21",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "conditional_source_linked",
+        "release_id": null,
+        "reason": "GEO public-data policy supports a source-bound release with actual file notices. The bounded current plan retains source links; a new mirror needs exact required objects, full hashes and the applicable object-specific disclosure decision, not a new blanket author-consent requirement."
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ],
+      "independence_boundary": "Keep donor, engineered-cell context and technical/biological replicate relationships distinct."
+    },
+    {
+      "accession": "GSE289158",
+      "source_context": "Kabuki neural H3K4me1 ChIP companion lead",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE289158",
+      "rights_registry_pointer": "/datasets/22",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "pending_direct_file_qualification",
+        "release_id": null,
+        "reason": "Direct accession/file release, complete byte identities and source-specific notices need qualification; article CC BY alone does not establish separate file rights."
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE299394",
+      "source_context": "NSD1/DNMT3A engineered-cell discovery lead",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE299394",
+      "rights_registry_pointer": "/datasets/23",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "pending_direct_file_qualification",
+        "release_id": null,
+        "reason": "Direct accession/file release, complete byte identities and source-specific notices need qualification; article CC BY alone does not establish separate file rights."
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE309381",
+      "source_context": "NSD1/DNMT3A engineered-cell RNA-seq discovery lead",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE309381",
+      "rights_registry_pointer": "/datasets/24",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "pending_direct_file_qualification",
+        "release_id": null,
+        "reason": "Direct accession/file release, complete byte identities and source-specific notices need qualification; article CC BY alone does not establish separate file rights."
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE128801",
+      "source_context": "TBRS related-family blood 450K",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE128801",
+      "rights_registry_pointer": "/datasets/25",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "conditional_source_linked",
+        "release_id": null,
+        "reason": "GEO public-data policy supports a source-bound release with actual file notices. The bounded current plan retains source links; a new mirror needs exact required objects, full hashes and the applicable object-specific disclosure decision, not a new blanket author-consent requirement."
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ],
+      "independence_boundary": "Preserve related-family and specimen structure; assays are not independent people."
+    },
+    {
+      "accession": "GSE120428",
+      "source_context": "HESJAS/DNMT3A gain-of-function human blood/fibroblast EPIC",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE120428",
+      "rights_registry_pointer": "/datasets/26",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "conditional_public_geo_files",
+        "release_id": null,
+        "reason": "Public GEO arrays can be selected after exact-file/notices/disclosure checks. Controlled EGA companion sequencing is excluded and is not released by association with the public arrays."
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE301386",
+      "source_context": "Wild-type H1 hESC CUT&RUN chromatin reference",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE301386",
+      "rights_registry_pointer": "/datasets/27",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "conditional_source_linked",
+        "release_id": null,
+        "reason": "GEO public-data policy supports a source-bound release with actual file notices. The bounded current plan retains source links; a new mirror needs exact required objects, full hashes and the applicable object-specific disclosure decision, not a new blanket author-consent requirement."
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE154566",
+      "source_context": "E-Risk adolescent blood paired 450K/EPIC technical calibration",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE154566",
+      "rights_registry_pointer": "/datasets/28",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "metadata_only_selected",
+        "release_id": null,
+        "reason": "Public allowlisted catalogue facts are selected. Raw or individual-phenotype mirroring is not selected; any later source file needs its own notices, disclosure scope and named technical consumer."
+      },
+      "scientific_readiness_milestones": [
+        "T07.selected_contract",
+        "T07.technical_preprocessing"
+      ]
+    }
+  ],
+  "additional_sources": [
+    {
+      "source_id": "T07_retained_native_synthetic",
+      "artifact_scope": "28 invented original TSV exports plus receiving contract and attribution notice",
+      "release_selection": "registered_publish",
+      "reason": "The owner explicitly authorised these source-reviewed synthetic regression inputs. Every selected file matches the retained producer receipt and current Git blob. The full mixed CI archive is a different object.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/t07-synthetic-native-acceptance-2026-12-07/retained-inputs.json",
+          "git_blob": "e9363149d192c12d534f5de27d71c7773c6fd396"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T07.synthetic_consumer"
+      ],
+      "registered_release": "2026-12-08-t07-synthetic",
+      "original_files": 28,
+      "original_bytes": 30833
+    },
+    {
+      "source_id": "T07_complete_native_artifact",
+      "artifact_scope": "Original 88-member native-reference CI ZIP",
+      "release_selection": "not_selected_member_specific_review",
+      "reason": "Only the 28 synthetic members are selected. The full artifact includes other technical/reference payloads whose source notices and preservation decisions are not interchangeable with synthetic-fixture authority.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/t07-synthetic-native-acceptance-2026-12-07/retained-inputs.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T07.consumer_contract"
+      ],
+      "registered_release": null,
+      "artifact_id": 15303996739,
+      "bytes": 39441568,
+      "sha256": "393dfe4d6574e3c15cc04600f24ba49edbf745ad58fd571c83b1bf9b6a0aaeaf",
+      "expires_at": "2026-12-13T09:08:57Z"
+    },
+    {
+      "source_id": "CPIC_change_history_v1_61_0",
+      "artifact_scope": "Original data.tsv and upstream LICENSE.md at bb3fe1ff0513e1bd3aac396ef273ccfeb1601137",
+      "release_selection": "registered_publish",
+      "reason": "The exact two public files have explicit upstream CC0-1.0, full size/SHA-256/Git-blob pins and an attribution notice. This is change-history/reference preservation, not a complete CPIC database or clinical validation.",
+      "source_evidence": [
+        {
+          "path": "research/releases/2026-12-06-cpic-change-history/source-manifest.json",
+          "git_blob": "a7bb84692ec8e1262815aeb520cb8d66d26271f7"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T06.pgx_reference"
+      ],
+      "registered_release": "2026-12-08-cpic-change-history",
+      "original_files": 2,
+      "original_bytes": 100119
+    },
+    {
+      "source_id": "CPIC_diplotype_workbooks",
+      "artifact_scope": "15 exact received reference workbooks; one additional reference identity held; other 769 catalogue entries metadata-only",
+      "release_selection": "pending_source_specific_release_decision",
+      "reason": "Full byte pins and reference parsing are available, but the corpus receipt does not establish the exact files' redistribution licence. Do not inherit the two-file GitHub change-history CC0 declaration or treat known-call replay as clinical admission.",
+      "source_evidence": [
+        {
+          "path": "research/registries/t06-cpic-corpus-pins-2026-12-06.json",
+          "git_blob": "8fd175f12dc369f81a2e847a0e032421cc67b76f",
+          "sha256": "849a9f953f2ff4d17e9772bfcff4bcf65ebfe0d2d56e4dc5447a5801dbf4e777"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T06.pgx_reference",
+        "T06.pgx_benchmark"
+      ],
+      "registered_release": null,
+      "original_files": 15,
+      "original_bytes": 2209435,
+      "genes": [
+        "CACNA1S",
+        "CYP2B6",
+        "CYP2C19",
+        "CYP2C9",
+        "CYP2D6",
+        "CYP3A5",
+        "DPYD",
+        "NUDT15",
+        "RYR1",
+        "SLCO1B1",
+        "TPMT",
+        "UGT1A1",
+        "ABCG2",
+        "G6PD",
+        "NAT2"
+      ],
+      "unresolved_reference_ids": [
+        1405723
+      ],
+      "next_action": "Use the existing T06 source owner to resolve the exact file/notice scope, retain attribution and select a bounded release; no patient or prescribing inference."
+    },
+    {
+      "source_id": "CPIC_SQL_database_dump",
+      "artifact_scope": "Unacquired complete CPIC SQL dump",
+      "release_selection": "not_selected_unverified_bytes",
+      "reason": "The source receipt records a failed acquisition and no full byte/scope verification. No database object is selected or executed by this pipeline.",
+      "source_evidence": [
+        {
+          "path": "research/releases/2026-12-06-cpic-change-history/source-manifest.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T06.pgx_reference"
+      ],
+      "registered_release": null
+    },
+    {
+      "source_id": "Lysosomal_engineered_original_13",
+      "artifact_scope": "Six nMOST-v0.1 and seven neuronal-v2 public processed engineered-model workbooks",
+      "release_selection": "registered_publish",
+      "reason": "All 13 original bytes and structures were inspected; explicit CC BY 4.0 and original per-file size/SHA-256/MD5 are retained. The current owner-authorised mirror supersedes the historical task-scope redistribute:false. No patient admission is required merely to preserve these public model tables.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/lysosomal-engineered-workbook-byte-receipt-2026-12-05.json",
+          "git_blob": "dde8d9b575ed443c003f08a26f5677a15580bed1",
+          "sha256": "d7aff89dfcfe9e3bbb8da0ce64e7624d0092993c2839d524e321fe33a1cfc6cb"
+        },
+        {
+          "path": "research/qualification/lysosomal-workbook-structure-receipt-2026-12-05.md",
+          "git_blob": "31ead583b9b27c0d14e2021a0ebfaa847854eb6e"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission"
+      ],
+      "registered_release": "2026-12-08-lysosomal-engineered",
+      "original_files": 13,
+      "original_bytes": 77212783,
+      "scientific_boundary": "Resolve genotype, line, clone, culture, assay, shared measurement/version, missing/error semantics and N0/N1 before a scientific contrast. Storage does not resolve these joins."
+    },
+    {
+      "source_id": "Lysosomal_five_additional_workbooks",
+      "artifact_scope": "Five further CC BY 4.0 workbooks from Zenodo 13905094 and 19193703",
+      "release_selection": "eligible_manifest_preparation",
+      "reason": "Their structural inspection and explicit source licences support bounded original-file preservation. This first release selects the original 13; the five additional objects need a separate complete size/SHA-256/MD5 manifest assembled from the retained inspection receipt before activation. No new blanket ethics or author-permission gate is inferred.",
+      "source_evidence": [
+        {
+          "path": "research/registries/lysosomal-additional-workbook-allowlist-2026-12-05.json",
+          "git_blob": "1ef352a5b663a6d1a5a60749f394704af2213943",
+          "sha256": "89991a4bdf4031e1fe74e0322f83fd749cffa97e01cdeec81ec00e9723320c16"
+        },
+        {
+          "path": "research/qualification/lysosomal-workbook-structure-receipt-2026-12-05.md"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission"
+      ],
+      "registered_release": null,
+      "original_files": 5,
+      "scientific_boundary": "nMOST S2 and S5 have the same measured cells despite different workbook bytes; preserve the one source family rather than claim independent replication."
+    },
+    {
+      "source_id": "Cellosaurus_lysosomal_reference_projection",
+      "artifact_scope": "Minimised version-57.0 public reference records for 59 primary model IDs",
+      "release_selection": "eligible_manifest_preparation",
+      "reason": "The received reference projection has source identity, CC BY 4.0 terms and attribution. A selected retained-artifact manifest can preserve it; original full responses are not assumed retained. The reference projection does not create a workbook-sample-to-cell-line join.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/lysosomal-cellosaurus-reference-receipt-2026-12-06.json",
+          "git_blob": "20ce901eed248fc19643fd8d2ee0c9a0a3b72ac3",
+          "sha256": "c9220c359ca99100b275c76268d3bad542808cb338e9392c0486bd4f4a6ff9cb"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T01.reference_assets"
+      ],
+      "registered_release": null,
+      "scientific_boundary": "59 public model IDs and 192 matched workbook keys are different denominators; source-reference agreement does not establish cultures or genotype for every measurement."
+    },
+    {
+      "source_id": "GSE126575_VenomSeq",
+      "artifact_scope": "Pinned processed counts and 192-assay public metadata in an IMR-32 cell-line deposit",
+      "release_selection": "eligible_manifest_preparation",
+      "reason": "Affirmative GEO source policy and actual source pins support bounded source-bound preservation. The current plan keeps the exact existing source receipt; prepare a dedicated original-file manifest and notices before adding transport. The real descriptive 150-contrast analysis remains a separate unfrozen T06 protocol.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/t06-input-readiness-2026-12-02.json",
+          "git_blob": "85bc4d2842f6dc5ff64dd75ed5280ce91617cfa3",
+          "sha256": "ba04466b947118da25594edb529b7a25f3299e661d5f80ce3d8a5e27f3cf992b"
+        },
+        {
+          "path": "conductor/tracks/t06-toxin/n1.md"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T06.results"
+      ],
+      "registered_release": null,
+      "count_bytes": 3039015,
+      "count_sha256": "1877765d38ca56f6e1fc1c18965647222f6e026eb6821ec7b9a3dcaaceb003d4",
+      "metadata_bytes": 588248,
+      "metadata_sha256": "5d7c6c616b85e765c545affeca1a2cf0dbd5ade5fb20c945e94843d4cf741bd2"
+    },
+    {
+      "source_id": "PXD041548_and_article_supplements",
+      "artifact_scope": "One received complete proteomics SEARCH file and two PLOS supplements",
+      "release_selection": "eligible_manifest_preparation",
+      "reason": "The project explicitly declares CC0; article/supplement scope is CC BY 4.0. The received whole-file pins are concrete, but the public receipt intentionally omits the SEARCH basename. Reconcile its exact approved destination/source selector and notices before transport. This distinct project does not resolve PXD003403.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/t06-input-readiness-2026-12-02.json",
+          "git_blob": "85bc4d2842f6dc5ff64dd75ed5280ce91617cfa3",
+          "sha256": "ba04466b947118da25594edb529b7a25f3299e661d5f80ce3d8a5e27f3cf992b"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T06.toxicology_sources"
+      ],
+      "registered_release": null,
+      "search_file_bytes": 21493014,
+      "search_file_sha256": "d6a5ad7eaacb7efb3dec466fc387706cf366d47abb16c07dec889a6645d5a977"
+    },
+    {
+      "source_id": "Skin_article_supplement",
+      "artifact_scope": "Original MDPI supplementary ZIP with verified member CRC and PDF structure",
+      "release_selection": "eligible_manifest_preparation",
+      "reason": "The article/supplement CC BY 4.0 and exact original-byte pin support a source-bound attributed release. No numerical skin response study or human clinical validity is admitted by preserving the supplement.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/t06-input-readiness-2026-12-02.json",
+          "git_blob": "85bc4d2842f6dc5ff64dd75ed5280ce91617cfa3",
+          "sha256": "ba04466b947118da25594edb529b7a25f3299e661d5f80ce3d8a5e27f3cf992b"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T06.toxicology_sources"
+      ],
+      "registered_release": null,
+      "original_bytes": 1280254,
+      "sha256": "e7f4db9bca5d6fba5538491c1c109245f5792ce91d69a075b36d242c596db1f2"
+    },
+    {
+      "source_id": "V01_public_metadata_aggregates",
+      "artifact_scope": "Four reviewed public metadata and AIHW aggregate objects",
+      "release_selection": "registered_reuse",
+      "reason": "The actual trusted publisher completed immutable read-back at the configured Hub revision. These are reference/aggregate files, not source narratives or event-level observations.",
+      "source_evidence": [
+        {
+          "path": "research/releases/2026-11-25-v01/manifest.json",
+          "git_blob": "26d38b81432942cb1894af560ae7bd207ed8165b"
+        },
+        {
+          "path": "research/qualification/hf-trusted-publisher-2026-12-08/publication.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "V01.event_source_bytes",
+        "V01.clinical_source_qc",
+        "V01.n1_admission"
+      ],
+      "registered_release": "2026-11-25-v01",
+      "observed_hub_revision": "f1d26042e9b1c4d087b84ef709ba5bbab3811e94"
+    },
+    {
+      "source_id": "V01_clinical_event_or_narrative_sources",
+      "artifact_scope": "Human event-level data or patient narratives",
+      "release_selection": "held_source_access_and_admission",
+      "reason": "Public metadata/aggregate publication does not provide these bytes or their processing/disclosure permission. Source access, clinical QC, institutional disposition and independently annotated method/N1 must be satisfied for the concrete workload.",
+      "source_evidence": [
+        {
+          "path": "conductor/tracks/v01-toxinology/acquisition.md"
+        },
+        {
+          "path": "conductor/tracks/v01-toxinology/spec.md"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "V01.event_source_bytes",
+        "V01.clinical_source_qc",
+        "V01.institutional",
+        "V01.n1_admission"
+      ],
+      "registered_release": null
+    },
+    {
+      "source_id": "V02_public_source_feasibility",
+      "artifact_scope": "Already received public provider feasibility metadata and source interpretation",
+      "release_selection": "source_linked_reference",
+      "reason": "Reuse the accepted metadata and source provenance at their existing owner. No joined animal-genotype, venom and patient-outcome dataset is selected by this pipeline.",
+      "source_evidence": [
+        {
+          "path": "conductor/archive/v02_source_feasibility_20261129/index.md"
+        },
+        {
+          "path": "research/qualification/v02-provenance-reconciliation-2026-11-29.md"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "V02.animal_evidence",
+        "V02.results"
+      ],
+      "registered_release": null
+    },
+    {
+      "source_id": "Catalogue_published_projection",
+      "artifact_scope": "Thirteen reviewed published objects including four JSONL tables and summary.json",
+      "release_selection": "registered_reuse",
+      "reason": "Reuse the original metadata snapshot at its actual immutable Hub commit. The bounded adapter audits the four JSONL tables; the other registered objects remain hash-bound input context.",
+      "source_evidence": [
+        {
+          "path": "research/releases/2026-11-22/hub-staging/staging-publication-manifest.json",
+          "git_blob": "ce4440a7993f1e50b245796fc6512269473d357e"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T08.api_catalogue"
+      ],
+      "registered_release": "2026-11-22-metadata-subset",
+      "observed_hub_revision": "3f1cb8e64d8e31e7e40773441ba6266714569d05"
+    },
+    {
+      "source_id": "Catalogue_future_allowlisted_projection",
+      "artifact_scope": "New normalised factual catalogue tables and acquisition interpretation",
+      "release_selection": "eligible_bounded_generated_output",
+      "reason": "The owner authorises retention/publication of the existing allowlisted projection. An actual future acquisition must retain its output bytes and failure/result receipt; the historical 7 December smoke-run hashes alone are not retained data. The present adapter audits the published snapshot without claiming a new source fetch.",
+      "source_evidence": [
+        {
+          "path": "research/acquisition-orchestration-2026-12-07.md"
+        },
+        {
+          "path": "tools/catalogue/README.md"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T08.api_catalogue"
+      ],
+      "registered_release": null
+    },
+    {
+      "source_id": "Catalogue_raw_API_cache",
+      "artifact_scope": "Unfiltered upstream API responses and richer contact/source fields",
+      "release_selection": "excluded_from_public_release",
+      "reason": "Only the allowlisted factual projection is authorised for public release. Raw cache content is not selected by the catalogue input manifest or generated output uploader.",
+      "source_evidence": [
+        {
+          "path": "research/acquisition-orchestration-2026-12-07.md"
+        },
+        {
+          "path": "tools/catalogue/README.md"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T08.api_catalogue"
+      ],
+      "registered_release": null
+    },
+    {
+      "source_id": "Existing_ontology_and_annotation_assets",
+      "artifact_scope": "Selected MONDO, HPO/HPOA, Uberon/CL, HGNC, Reactome and other existing versioned references",
+      "release_selection": "reuse_existing_source_bound_assets",
+      "reason": "Use the existing resource/estate and per-source qualification records. Do not duplicate already preserved snapshots or extend a code licence to annotation data. Additional resources need a named actual consumer.",
+      "source_evidence": [
+        {
+          "path": "research/resources-hosting-reuse.md"
+        },
+        {
+          "path": "research/qualification/ontology-context-2026-11-24.md"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T01.reference_assets"
+      ],
+      "registered_release": null
+    },
+    {
+      "source_id": "Model_weights_and_candidate_annotations",
+      "artifact_scope": "Conditional model weights, author maps and optional model/reference assets",
+      "release_selection": "not_selected",
+      "reason": "Metadata inspection, an article or a software licence does not establish complete weight/data rights or scientific suitability. No new model runtime, gated source acquisition or weight mirror is selected by this finite engineering plan.",
+      "source_evidence": [
+        {
+          "path": "research/model-selection-2026-11-28.md"
+        },
+        {
+          "path": "research/qualification/t06-input-readiness-2026-12-02.json",
+          "git_blob": "85bc4d2842f6dc5ff64dd75ed5280ce91617cfa3",
+          "sha256": "ba04466b947118da25594edb529b7a25f3299e661d5f80ce3d8a5e27f3cf992b"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "V01.model_reference",
+        "T05.regulatory_model_eval"
+      ],
+      "registered_release": null
+    }
+  ]
+}
