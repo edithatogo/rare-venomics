@@ -226,3 +226,12 @@ This is evidence packaging for the observed synthetic receiver, not a new
 numerical fit or method qualification. The original artifact remains
 ephemeral. T07 scientific QC, production ingestion, selected-method/workload,
 source/institutional and N1 requirements remain open at their existing scope.
+
+### 7 December — retained synthetic outputs and bounded acceptance
+
+The [retained-output successor](../../../research/qualification/t07-synthetic-native-acceptance-2026-12-07/README.md)
+and [dated review](../../../research/qualification/engineering-acceptance-2026-12-07.md)
+preserve the selected 28 original synthetic files and complete Gold projection,
+including all held regions. This is an observed receiving replay, not a new R
+fit, production cohort or scientific admission. The earlier bundle remains
+unchanged; selected QC, source/schema, workload and N1 gates keep their scope.

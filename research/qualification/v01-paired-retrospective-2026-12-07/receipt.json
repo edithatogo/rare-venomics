@@ -1,0 +1,42 @@
+{
+  "command": [
+    "/workspace/scratch/2ed99f3a086b/acceptance-tools/bin/python",
+    "scripts/tests/test_clinical_extraction_paired_oracle.py",
+    "--source-root",
+    "/workspace/scratch/2ed99f3a086b/acceptance-baseline",
+    "--output",
+    "/workspace/scratch/2ed99f3a086b/acceptance-attempts/pr113-20261207-02"
+  ],
+  "elapsed_seconds": 1.027104,
+  "error_type": null,
+  "execution_status": "passed",
+  "historical_head": "b3e6f0d7970f5d46f37f378ad3e9485ddf1f72a1",
+  "historical_premerge_review_status": "not_verified",
+  "historical_receiving_commit": "de4ba1d1b104d223f503ebe4d650d081e81f4cf1",
+  "observed_end_utc": "2026-12-07T13:12:37.325213+00:00",
+  "observed_start_utc": "2026-12-07T13:12:36.298529+00:00",
+  "oracle_source_sha256": "5b6436b37799c77b66113061948bc861bb7bd6e8c75099779b5368aba80988b4",
+  "pinned_full_strict_qualification": false,
+  "record_mode": "retrospective",
+  "schema_version": 1,
+  "scientific_admission": false,
+  "source_binding": "exact file blobs, not a full checkout",
+  "source_revision": "11ce72351bfba6db344231129c95a7a182cfd4cc",
+  "sources": {
+    "scripts/clinical_extraction_eval.py": {
+      "bytes": 7723,
+      "git_blob": "792310ada38f039abe10dfcca004b770b17aa12c",
+      "sha256": "2218e80b783b9453f16e727be7514464b39490c4bb0dac7b37f81221d2a470bb"
+    },
+    "scripts/tests/test_clinical_extraction_eval.py": {
+      "bytes": 5694,
+      "git_blob": "233a558cf13e6c2086a1e8430d4f80c3df8f34df",
+      "sha256": "487095a161bbd2f3992136d1c986760dc09b9f8b5f986b9f9ec89d6697b10c5e"
+    },
+    "scripts/tests/test_clinical_extraction_paired.py": {
+      "bytes": 4781,
+      "git_blob": "4f9aad184046660b102696d71212a6f291e61d7a",
+      "sha256": "f50d2e785fde8934dee6707433cb6028838093c8b76e459ad4b9cd34086f6052"
+    }
+  }
+}

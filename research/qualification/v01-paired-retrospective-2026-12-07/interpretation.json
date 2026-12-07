@@ -1,0 +1,237 @@
+{
+  "attempt_id": "retrospective-pr113-20261207-02",
+  "claims": [
+    {
+      "evidence_fields": [
+        {
+          "pointer": "/scope",
+          "value": "invented_software_acceptance_only"
+        },
+        {
+          "pointer": "/original_tests_passed",
+          "value": 6
+        },
+        {
+          "pointer": "/oracle/cases_checked",
+          "value": 12288
+        },
+        {
+          "pointer": "/oracle/mismatches",
+          "value": 0
+        }
+      ],
+      "id": "bounded_software_pass",
+      "limitations": [
+        "Invented software acceptance only; no clinical performance, scientific admission, publication or N1 freeze.",
+        "The finite oracle checks three units and three selected group assignments; it is not an arbitrary-input proof."
+      ],
+      "result_role": "paired_acceptance_result",
+      "result_sha256": "1ba8e2b2f3f19fd7c36d06e875f1892760862cd0e08f29b1d131c97a24c847a4",
+      "statement": "The exact retained evaluator passed all six original tests and matched the independent finite oracle on 12,288 invented cases."
+    },
+    {
+      "evidence_fields": [
+        {
+          "pointer": "/fixture_metrics/disposition/units",
+          "value": 5
+        },
+        {
+          "pointer": "/fixture_metrics/disposition/declared_groups",
+          "value": 3
+        },
+        {
+          "pointer": "/fixture_metrics/disposition/exact_agreement_delta",
+          "value": 0.2
+        },
+        {
+          "pointer": "/fixture_metrics/disposition/leave_one_group_out_delta_range",
+          "value": [
+            0.0,
+            0.5
+          ]
+        },
+        {
+          "pointer": "/fixture_metrics/disposition/baseline/f1",
+          "value": 0.5714285714285714
+        },
+        {
+          "pointer": "/fixture_metrics/disposition/candidate/f1",
+          "value": 0.5714285714285714
+        }
+      ],
+      "id": "invented_fixture_sensitivity",
+      "limitations": [
+        "Invented software acceptance only; no clinical performance, scientific admission, publication or N1 freeze.",
+        "The deletion range is a sensitivity diagnostic, not a confidence interval.",
+        "A change in exact agreement does not imply a change in positive-fact F1."
+      ],
+      "result_role": "paired_acceptance_result",
+      "result_sha256": "1ba8e2b2f3f19fd7c36d06e875f1892760862cd0e08f29b1d131c97a24c847a4",
+      "statement": "The five-unit invented disposition fixture has one net additional exact match and the observed whole-group deletion range; these values describe this fixture only."
+    },
+    {
+      "evidence_fields": [
+        {
+          "pointer": "/fixture_metrics/transport/declared_groups",
+          "value": 1
+        },
+        {
+          "pointer": "/fixture_metrics/transport/leave_one_group_out_delta_range",
+          "value": null
+        },
+        {
+          "pointer": "/fixture_metrics/transport/candidate/f1",
+          "value": null
+        }
+      ],
+      "id": "unavailable_range_remains_null",
+      "limitations": [
+        "Invented software acceptance only; no clinical performance, scientific admission, publication or N1 freeze.",
+        "Null is unavailable evidence and must not be interpreted as zero uncertainty."
+      ],
+      "result_role": "paired_acceptance_result",
+      "result_sha256": "1ba8e2b2f3f19fd7c36d06e875f1892760862cd0e08f29b1d131c97a24c847a4",
+      "statement": "Deleting the single group in the invented transport fixture leaves no evaluable units; the range and positive-fact F1 remain null."
+    },
+    {
+      "evidence_fields": [
+        {
+          "pointer": "/record_mode",
+          "value": "retrospective"
+        },
+        {
+          "pointer": "/execution_status",
+          "value": "passed"
+        },
+        {
+          "pointer": "/historical_premerge_review_status",
+          "value": "not_verified"
+        },
+        {
+          "pointer": "/pinned_full_strict_qualification",
+          "value": false
+        }
+      ],
+      "id": "history_is_not_rewritten",
+      "limitations": [
+        "This record cannot establish review that occurred before the historical merge.",
+        "The source binding covers the three exact files, not a complete local checkout."
+      ],
+      "result_role": "replay_receipt",
+      "result_sha256": "9172e2407be2b123ffc5c750b7a89be26a58cfe64dc26e0af208215a0678fa6a",
+      "statement": "This is a passed retrospective local attempt; final-consolidation premerge review remains not verified and full pinned qualification is not claimed."
+    },
+    {
+      "evidence_fields": [
+        {
+          "pointer": "/repeat_result_matches",
+          "value": true
+        },
+        {
+          "pointer": "/deterministic_result_sha256",
+          "value": "1ba8e2b2f3f19fd7c36d06e875f1892760862cd0e08f29b1d131c97a24c847a4"
+        },
+        {
+          "pointer": "/existing_output_rejected",
+          "value": true
+        },
+        {
+          "pointer": "/existing_output_unchanged",
+          "value": true
+        },
+        {
+          "pointer": "/altered_source_rejected",
+          "value": true
+        }
+      ],
+      "id": "repeat_and_fail_closed_outputs",
+      "limitations": [
+        "These are observed focused software controls; they do not substitute for full repository CI."
+      ],
+      "result_role": "replay_validation",
+      "result_sha256": "943c42ddf03420d072458289257c6163cfd4e9eb1cc68055bbf7b923f05bbdb1",
+      "statement": "A second invocation produced byte-identical deterministic results, an existing attempt was left unchanged, and altered source bytes were rejected."
+    },
+    {
+      "evidence_fields": [
+        {
+          "pointer": "/exit_code",
+          "value": 0
+        },
+        {
+          "pointer": "/scientific_status",
+          "value": "not_assessed"
+        },
+        {
+          "pointer": "/publication_status",
+          "value": "not_published"
+        }
+      ],
+      "id": "oracle_regression_checks",
+      "limitations": [
+        "The associated log records two test methods; the driver source defines the three changed-output classes.",
+        "Local CPython 3.12.16 is separate from hosted pinned qualification."
+      ],
+      "result_role": "oracle_test_receipt",
+      "result_sha256": "6228d830ca9a20e072753b442a177426fced20162c3e012e4d6ea1297ac455a2",
+      "statement": "The normally discovered oracle tests, including changed-output negative controls, completed successfully on the observed local runtime."
+    },
+    {
+      "evidence_fields": [
+        {
+          "pointer": "/scientific_admission",
+          "value": false
+        },
+        {
+          "pointer": "/n1_frozen",
+          "value": false
+        }
+      ],
+      "id": "scientific_gates_remain_unperformed",
+      "limitations": [
+        "Invented software acceptance only; no clinical performance, scientific admission, publication or N1 freeze."
+      ],
+      "result_role": "paired_acceptance_result",
+      "result_sha256": "1ba8e2b2f3f19fd7c36d06e875f1892760862cd0e08f29b1d131c97a24c847a4",
+      "statement": "This attempt does not admit a scientific result or freeze N1."
+    }
+  ],
+  "decision": {
+    "engineering": "accepted_bounded",
+    "publication": "not_published",
+    "scientific": "not_assessed"
+  },
+  "limitations": [
+    "Invented software acceptance only; no clinical performance, scientific admission, publication or N1 freeze.",
+    "Historical exact-final-head premerge independent review remains not verified.",
+    "The original in-memory retrospective oracle had no retained standalone driver or machine result; this bundle records a new attempt.",
+    "Observed runtime CPython 3.12.16 is not the pinned full native hook or official owner-device gate.",
+    "The oracle exhausts its declared finite invented cases; general input behavior and clinical correctness are outside this result."
+  ],
+  "record_mode": "retrospective",
+  "results": [
+    {
+      "locator": "research/qualification/v01-paired-retrospective-2026-12-07/result.json",
+      "role": "paired_acceptance_result",
+      "sha256": "1ba8e2b2f3f19fd7c36d06e875f1892760862cd0e08f29b1d131c97a24c847a4"
+    },
+    {
+      "locator": "research/qualification/v01-paired-retrospective-2026-12-07/receipt.json",
+      "role": "replay_receipt",
+      "sha256": "9172e2407be2b123ffc5c750b7a89be26a58cfe64dc26e0af208215a0678fa6a"
+    },
+    {
+      "locator": "research/qualification/v01-paired-retrospective-2026-12-07/validation.json",
+      "role": "replay_validation",
+      "sha256": "943c42ddf03420d072458289257c6163cfd4e9eb1cc68055bbf7b923f05bbdb1"
+    },
+    {
+      "locator": "research/qualification/v01-paired-retrospective-2026-12-07/oracle-tests-receipt.json",
+      "role": "oracle_test_receipt",
+      "sha256": "6228d830ca9a20e072753b442a177426fced20162c3e012e4d6ea1297ac455a2"
+    }
+  ],
+  "run_id": "sha256:f4e2199ae77f37082a6719734c54ae65cbc9df383f20c51e5022432f768e2b92",
+  "schema_version": 1,
+  "source_revision": "11ce72351bfba6db344231129c95a7a182cfd4cc"
+}

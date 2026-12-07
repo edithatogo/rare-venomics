@@ -1,0 +1,175 @@
+{
+  "source_commit": "11ce72351bfba6db344231129c95a7a182cfd4cc",
+  "baseline_regression": {
+    "methods": 3,
+    "failing_subcases": 8,
+    "log": "publisher-baseline-regressions.txt"
+  },
+  "tests": {
+    "passed": 35,
+    "failed": 0,
+    "files": [
+      "test_publisher.py",
+      "test_publisher_receipt.py",
+      "test_verifier_pins.py"
+    ],
+    "not_run": "test_metadata_verification.py requires historical Git objects and release inputs; full frozen hosted suite remains required",
+    "network_calls": 0
+  },
+  "manifest_compatibility": [
+    {
+      "input": "full-manifest.json",
+      "sha256": "6954bacc70ec1adb19e2104def524b837c3abcb84bfceb24426cda9815744a52",
+      "objects": 16,
+      "result": "accepted"
+    },
+    {
+      "input": "v01-manifest.json",
+      "sha256": "4e0fcc255351e5b557d731916413d55e8dd5bb61789733c1c1cb99ecb97db7b6",
+      "objects": 4,
+      "result": "accepted"
+    }
+  ],
+  "files": [
+    {
+      "path": "tools/hf-release/publisher.py",
+      "baseline_git_blob": "e66dad3adfc6f337fadb74dd349f9e5c42bd7815",
+      "baseline_sha256": "961afe3f18932d5e8965df9f9226314590d5798c04fa59f765a82fed3e607258",
+      "candidate_git_blob": "de061b63a41a1de1a3bb5ecec24fd64835bd5d28",
+      "candidate_sha256": "69a677d56e5379a9ada4c4276e483800a710352552af63a5bc260acb050a85d3",
+      "candidate_bytes": 23049,
+      "coverage": {
+        "changed_executable_lines": [
+          141,
+          142,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          196,
+          269,
+          270,
+          271,
+          272
+        ],
+        "changed_executable_lines_hit": [
+          141,
+          142,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          196,
+          269,
+          270,
+          271,
+          272
+        ],
+        "changed_executable_lines_missed": [],
+        "whole_file_summary": {
+          "covered_lines": 321,
+          "num_statements": 347,
+          "percent_covered": 89.3223819301848,
+          "percent_covered_display": "89",
+          "missing_lines": 26,
+          "excluded_lines": 3,
+          "percent_statements_covered": 92.507204610951,
+          "percent_statements_covered_display": "93",
+          "num_branches": 140,
+          "num_partial_branches": 26,
+          "covered_branches": 114,
+          "missing_branches": 26,
+          "percent_branches_covered": 81.42857142857143,
+          "percent_branches_covered_display": "81"
+        }
+      }
+    },
+    {
+      "path": "tools/hf-release/tests/test_publisher.py",
+      "baseline_git_blob": "2c147969fca7443590a4912b162c1b53c875ce17",
+      "baseline_sha256": "e66a6ceeb807966a7aa9db23f41b1ad52d7b93880b5f19997b70f72c1f0e269a",
+      "candidate_git_blob": "c8ca0762c0d8a9ded1f05a2a238872fdebf55c44",
+      "candidate_sha256": "afb38428d6c262d66c5a17037d5380777f04f8fc5ceae3c555896c25d1908be6",
+      "candidate_bytes": 28228,
+      "coverage": null
+    },
+    {
+      "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+      "baseline_git_blob": "de0b7cbd9ec56ed70caa2ec6f256e038a1a1ab57",
+      "baseline_sha256": "a43fed73e51a340c89c0d05088dc049ece3e84395b98fc578e52656cee6cce00",
+      "candidate_git_blob": "e0873f2786abe8c3be8640055720167d6732a729",
+      "candidate_sha256": "ebcf40a11aaf2dcdbe16abb3ea1d251fd68e68b11c5f5d50458dbcad4781af29",
+      "candidate_bytes": 12085,
+      "coverage": {
+        "changed_executable_lines": [
+          28
+        ],
+        "changed_executable_lines_hit": [
+          28
+        ],
+        "changed_executable_lines_missed": [],
+        "whole_file_summary": {
+          "covered_lines": 44,
+          "num_statements": 154,
+          "percent_covered": 24.761904761904763,
+          "percent_covered_display": "25",
+          "missing_lines": 110,
+          "excluded_lines": 3,
+          "percent_statements_covered": 28.571428571428573,
+          "percent_statements_covered_display": "29",
+          "num_branches": 56,
+          "num_partial_branches": 2,
+          "covered_branches": 8,
+          "missing_branches": 48,
+          "percent_branches_covered": 14.285714285714286,
+          "percent_branches_covered_display": "14"
+        }
+      }
+    }
+  ],
+  "historical_publisher_sha256_unchanged": "1641709238710f6496b3fed1d8983aa9fa3f867cc50cd68753df69a85a447aea",
+  "raw_archive_download_or_upload": false,
+  "scientific_or_clinical_admission": false,
+  "local_environment": {
+    "python": "3.12.16",
+    "huggingface-hub": "2.4.0",
+    "httpx2": "2.16.2",
+    "coverage": "7.18.0",
+    "ruff": "0.15.13",
+    "pyright": "1.1.414"
+  },
+  "static_checks": {
+    "ruff_check": {
+      "status": "passed",
+      "files": 3,
+      "config": "publisher-config/pyproject.toml"
+    },
+    "ruff_format_check": {
+      "status": "passed",
+      "files": 3,
+      "config": "publisher-config/pyproject.toml"
+    },
+    "pyright": {
+      "status": "passed",
+      "mode": "strict",
+      "python_target": "3.11",
+      "files_analyzed": 2,
+      "errors": 0,
+      "warnings": 0,
+      "config": "publisher-config/pyrightconfig.json"
+    }
+  },
+  "operational_pin_provenance": {
+    "full_release_manifest_git_blob": "be8472293d92f2a05558a8b991257fe9d700eef7",
+    "staging_manifest_git_blob": "ce4440a7993f1e50b245796fc6512269473d357e",
+    "helper_is_manifest_member": false,
+    "historical_receipts_modified": false,
+    "current_operational_pin_updated": true
+  }
+}

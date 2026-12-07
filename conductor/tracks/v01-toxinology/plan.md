@@ -252,3 +252,12 @@ actual reviewer-time estimate, clinical model performance or scientific
 admission follows. Keep V01 source/access, QC, institutional, N0/N1 and
 scientific milestones open, with statewide-only economic scope and the
 existing T06 disposition unchanged.
+
+### 7 December — persisted paired-evaluator retrospective assurance
+
+The [new exact-source replay](../../../research/qualification/v01-paired-retrospective-2026-12-07/README.md)
+retains six original passing tests, an independent 12,288-case oracle, actual
+attempts and output-bound interpretation. The [dated engineering review](../../../research/qualification/engineering-acceptance-2026-12-07.md)
+records this present-day assurance while preserving the unverified original
+premerge chronology. It admits no clinical source, annotation, schema, model,
+scientific result or N1; those remain with V01's existing owners and gates.

@@ -1,0 +1,26 @@
+{
+  "edges": [
+    {
+      "from": "Bind",
+      "to": "Replay"
+    },
+    {
+      "from": "Replay",
+      "to": "Record"
+    }
+  ],
+  "steps": [
+    {
+      "id": "Bind",
+      "label": "Verify retained source identities"
+    },
+    {
+      "id": "Replay",
+      "label": "Replay six tests and independent oracle"
+    },
+    {
+      "id": "Record",
+      "label": "Record bounded evidence and scientific holds"
+    }
+  ]
+}

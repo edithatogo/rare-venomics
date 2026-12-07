@@ -76,9 +76,9 @@ Consult [exact prerequisites and native hook installation](research/ci-plan.md) 
 
 For contributions, follow [AGENTS.md](AGENTS.md), the [research operating procedure](conductor/workflow.md) and central [repository-standards](https://github.com/edithatogo/repository-standards). Keep related code, tests, documentation and Conductor changes together; retain evidence of failed and superseded attempts.
 
-## Data rights, safety and research use
+## Licensing, data rights and research use
 
-The repository is public, but **a code licence has not yet been selected**. Source data, terminology and externally sourced code have their own licences and restrictions; see [dataset rights](research/dataset-rights.md) and [source access and ethics](research/source-access-ethics.md). Public availability does not itself establish a right to redistribute or a determination of research ethics.
+Original project code in this repository is licensed under the [Apache License, Version 2.0](LICENSE) (`Apache-2.0`). Source data, terminology, third-party code and imported artifacts retain their own licences, notices and restrictions; this code licence does not relicense them. See [dataset rights](research/dataset-rights.md) and [source access and ethics](research/source-access-ethics.md). Public availability does not itself establish a right to redistribute or a determination of research ethics.
 
 Do not commit patient files, identifying clinical narratives, restricted source payloads or credentials. The project is not a clinical decision-support system. Scientific admission, independent validation, clinical interpretation and institutional approval remain separate requirements.
 

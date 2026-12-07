@@ -235,3 +235,12 @@ scientific parents. All 54 milestone identifiers, statuses and dependency
 edges remain unchanged. T01/T07/T02 source, independence, QC, institutional,
 workload and N1 requirements, and the separate V01/V02/T06 requirements,
 retain their existing scope.
+
+### 7 December — persisted acceptance before expansion
+
+The [dated engineering review](../research/qualification/engineering-acceptance-2026-12-07.md)
+links actual V01/T07 replays, output-bound interpretations and demonstrated
+publisher fixes before further source or ontology expansion. The original #113
+premerge chronology remains unverified; present-day assurance is retrospective.
+Final repository integration is evidenced by its exact-source PR and receiving
+receipts. All 54 milestone statuses/edges and scientific parents remain unchanged.

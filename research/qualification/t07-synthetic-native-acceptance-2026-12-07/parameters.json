@@ -1,0 +1,30 @@
+{
+  "clinical_inference": false,
+  "expected_gold_sha256": "eb05d43f10ad76be387c20b72380ade93c62659d1c01c45537c31a156546192d",
+  "input_directory": "native-named",
+  "n1_frozen": false,
+  "operations": [
+    "named_artifact_receiving.verify_named_artifacts",
+    "named_artifact_receiving.project_common_regions"
+  ],
+  "receiver_sources": {
+    "scripts/model_eval.py": {
+      "bytes": 12102,
+      "git_blob": "f660c653455f68bfc2e6ee4e68145be0df24b666",
+      "locator": "https://github.com/edithatogo/rare-venomics/blob/11ce72351bfba6db344231129c95a7a182cfd4cc/scripts/model_eval.py",
+      "sha256": "5ade926156da3480bce98d0817802f65d63327912eb3916b683c036c662bb607"
+    },
+    "scripts/named_artifact_receiving.py": {
+      "bytes": 9586,
+      "git_blob": "d2da5cb326e74c8be29f1c04889f938589dde982",
+      "locator": "https://github.com/edithatogo/rare-venomics/blob/11ce72351bfba6db344231129c95a7a182cfd4cc/scripts/named_artifact_receiving.py",
+      "sha256": "c3cb14ca26a8afd080c3b511f9f7e61e64a147630660001a73bbde0b34b832e1"
+    }
+  },
+  "retained_input_manifest": "retained-inputs.json",
+  "schema_version": 1,
+  "scientific_admission": false,
+  "scope": "synthetic_only",
+  "source_revision": "11ce72351bfba6db344231129c95a7a182cfd4cc",
+  "summary_sha256": "c31c0b0dd87c193b58af009206c7aa43125746cee00e425521944f6235bf3665"
+}

@@ -44,7 +44,10 @@ class Contracts(unittest.TestCase):
             publisher.validate_manifest(self.manifest)
 
     def test_rejects_untyped_manifest_and_invalid_object_contracts(self):
-        invalid_manifests = [None, [], {**self.manifest, "schema_version": 2}]
+        invalid_manifests = [None, []]
+        invalid_manifests.extend(
+            {**self.manifest, "schema_version": version} for version in (2, True, 1.0)
+        )
         for fields in ({"objects": []}, {"repo_id": "other/repository"}):
             invalid_manifests.append({**self.manifest, **fields})
         for fields in (
@@ -61,6 +64,18 @@ class Contracts(unittest.TestCase):
         for manifest in invalid_manifests:
             with self.subTest(manifest=manifest), self.assertRaises(publisher.ReleaseError):
                 publisher.validate_manifest(manifest)
+
+    def test_rejects_duplicate_json_keys_at_every_object_depth(self):
+        body = json.dumps(self.manifest)
+        self.assertEqual(publisher.read_manifest(body.encode()), self.manifest)
+        for original, duplicate in (
+            ('"schema_version": 1', '"schema_version": 1, "schema_version": 1'),
+            ('"schema_version": 1', '"schema_version": 2, "schema_version": 1'),
+            ('"size_bytes": 9', '"size_bytes": 9, "size_bytes": 9'),
+            ('"size_bytes": 9', '"size_bytes": 1, "size_bytes": 9'),
+        ):
+            with self.subTest(duplicate=duplicate), self.assertRaises(publisher.ReleaseError):
+                publisher.read_manifest(body.replace(original, duplicate).encode())
 
     def test_rejects_auto_generated_path_collision(self):
         self.row["path_in_repo"] = "releases/2026-11-22/provenance.json"
@@ -381,6 +396,58 @@ class HubContracts(unittest.TestCase):
             publisher.fetch_archive(destination, obj)
         opener.assert_not_called()
         self.assertEqual(destination.read_bytes(), b"badbytes\n")
+
+    def test_destination_created_after_final_check_is_not_overwritten(self):
+        from io import BytesIO
+        from types import SimpleNamespace
+        from unittest.mock import patch
+
+        obj = {
+            **self.row,
+            "kind": "source_archive",
+            "accession": "GSE97362",
+            "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE97nnn/GSE97362/suppl/GSE97362_RAW.tar",
+        }
+        existing = self.root / "competing-writer.txt"
+        existing.write_bytes(b"competing writer bytes\n")
+        original_is_symlink = Path.is_symlink
+        for collision in ("file", "symlink"):
+            with self.subTest(collision=collision):
+                destination = self.root / (collision + "-GSE97362_RAW.tar")
+                destination_checks = 0
+
+                def appear_after_check(path, destination=destination, collision=collision):
+                    nonlocal destination_checks
+                    result = original_is_symlink(path)
+                    if path == destination:
+                        destination_checks += 1
+                        if destination_checks == 2:
+                            # The final observation is already stale when publication starts.
+                            if collision == "file":
+                                destination.write_bytes(existing.read_bytes())
+                            else:
+                                destination.symlink_to(existing)
+                    return result
+
+                response = BytesIO(b"metadata\n")
+                response.status = 200
+                with (
+                    patch.object(
+                        publisher,
+                        "build_opener",
+                        return_value=SimpleNamespace(
+                            open=lambda *a, response=response, **k: response
+                        ),
+                    ),
+                    patch.object(Path, "is_symlink", appear_after_check),
+                    self.assertRaisesRegex(publisher.ReleaseError, "destination appeared"),
+                ):
+                    publisher.fetch_archive(destination, obj)
+                self.assertEqual(destination_checks, 2)
+                self.assertEqual(destination.read_bytes(), b"competing writer bytes\n")
+                self.assertEqual(destination.is_symlink(), collision == "symlink")
+                self.assertEqual(existing.read_bytes(), b"competing writer bytes\n")
+                self.assertFalse(destination.with_name(destination.name + ".part").exists())
 
     def test_source_archive_preparation_preserves_bytes_and_uses_explicit_cache(self):
         from io import BytesIO

@@ -1,0 +1,144 @@
+{
+  "clinical_inference": false,
+  "contrast": "case_minus_control",
+  "independence": "not_assessed",
+  "n1_frozen": false,
+  "output_inventory_sha256": "b9f56fdd7f4c289d729805fa9ecb3ccad28e13fa3edf0d61b7137f3b2eda4c69",
+  "regions": [
+    {
+      "absent_count": 1,
+      "common_count": 3,
+      "common_probes": [
+        "synthetic-common-01",
+        "synthetic-common-02",
+        "synthetic-common-03"
+      ],
+      "conflicting_count": 0,
+      "discovery": {
+        "bh": 0.33382488673203536,
+        "ci_lower": -0.45095819639246937,
+        "ci_upper": 0.180002376632621,
+        "effect": -0.13547790987992417,
+        "moderated_df": 6.0,
+        "moderated_se": 0.12892997611046936,
+        "ordinary_se": 0.12892997611046936,
+        "p": 0.33382488673203536,
+        "residual_df": 6.0
+      },
+      "discovery_count": 4,
+      "frozen_probes": [
+        "synthetic-common-01",
+        "synthetic-common-02",
+        "synthetic-common-03",
+        "synthetic-common-04"
+      ],
+      "region": "chr1:0:1000",
+      "replication": {
+        "bh": 0.05262542042836888,
+        "ci_lower": -0.6162586825279776,
+        "ci_upper": -0.05255862175359416,
+        "effect": -0.33440865214078586,
+        "moderated_df": 7.0,
+        "moderated_se": 0.11919442600545972,
+        "ordinary_se": 0.11919442600545972,
+        "p": 0.02631271021418444,
+        "residual_df": 7.0
+      },
+      "status": "tested"
+    },
+    {
+      "absent_count": 0,
+      "common_count": 3,
+      "common_probes": [
+        "synthetic-common-05",
+        "synthetic-common-06",
+        "synthetic-common-07"
+      ],
+      "conflicting_count": 0,
+      "discovery": {
+        "bh": 0.1735308674062238,
+        "ci_lower": -0.14095126880845876,
+        "ci_upper": 1.5780150339489212,
+        "effect": 0.7185318825702313,
+        "moderated_df": 6.0,
+        "moderated_se": 0.3512521920135853,
+        "ordinary_se": 0.3512521920135853,
+        "p": 0.0867654337031119,
+        "residual_df": 6.0
+      },
+      "discovery_count": 3,
+      "frozen_probes": [
+        "synthetic-common-05",
+        "synthetic-common-06",
+        "synthetic-common-07"
+      ],
+      "region": "chr1:1000:2000",
+      "replication": {
+        "bh": 0.1902860168919268,
+        "ci_lower": -0.3262396018905164,
+        "ci_upper": 1.3610231677536904,
+        "effect": 0.517391782931587,
+        "moderated_df": 7.0,
+        "moderated_se": 0.35677185677760126,
+        "ordinary_se": 0.35677185677760126,
+        "p": 0.1902860168919268,
+        "residual_df": 7.0
+      },
+      "status": "tested"
+    },
+    {
+      "absent_count": 1,
+      "common_count": 2,
+      "common_probes": null,
+      "conflicting_count": 0,
+      "discovery": null,
+      "discovery_count": 3,
+      "frozen_probes": [
+        "synthetic-common-08",
+        "synthetic-common-09",
+        "synthetic-common-10"
+      ],
+      "region": "chr1:2000:3000",
+      "replication": null,
+      "status": "insufficient_common"
+    },
+    {
+      "absent_count": 0,
+      "common_count": 2,
+      "common_probes": null,
+      "conflicting_count": 0,
+      "discovery": null,
+      "discovery_count": 3,
+      "frozen_probes": [
+        "synthetic-common-11",
+        "synthetic-common-12",
+        "synthetic-common-13"
+      ],
+      "region": "chr1:3000:4000",
+      "replication": null,
+      "status": "insufficient_common"
+    },
+    {
+      "absent_count": 0,
+      "common_count": 2,
+      "common_probes": null,
+      "conflicting_count": 1,
+      "discovery": null,
+      "discovery_count": 3,
+      "frozen_probes": [
+        "synthetic-common-14",
+        "synthetic-common-15",
+        "synthetic-common-16"
+      ],
+      "region": "chr1:4000:5000",
+      "replication": null,
+      "status": "coordinate_conflict"
+    }
+  ],
+  "scale": "M_log2_ratio",
+  "schema_version": 1,
+  "scientific_admission": false,
+  "scope": "synthetic_only",
+  "summary_sha256": "c31c0b0dd87c193b58af009206c7aa43125746cee00e425521944f6235bf3665",
+  "verified_files": 26
+}
