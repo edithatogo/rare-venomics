@@ -90,3 +90,27 @@ These focused results do not establish a full local strict pass or an actual
 repository cleanup. The consolidated candidate still requires its current-base
 installed hook, hosted checks and independent review, followed by the actual
 trusted-main job and independent live remote-ref listings after integration.
+
+
+## 7 December — homepage reconciliation and bounded old-branch cleanup
+
+The owner requested a mature project homepage and pruning of merged refs.
+At observed main `de4ba1d1b104d223f503ebe4d650d081e81f4cf1`, the complete API inventory contained 54 branches,
+134 closed PRs, three open PRs and 321 commits reachable from main (paginated
+until exhausted). Exactly 44 unchanged unprotected refs matched closed merged
+same-repository PR heads, their recorded main merge commits were in the main
+ancestry, and no open PR used any of the refs as head or base. The refreshed
+one-shot workflow contains only these explicit PR/ref/SHA triples. It retains
+all runtime identity, main ancestry, open-PR validation and Git deletion-lease
+guards; no recurring writer, broader permission or new deletion logic.
+
+Main, all open-PR branches, and refs without exact merged-PR ancestry proof
+remain outside the allowlist (including superseded PR branches). Automatic
+branch deletion on merge was already enabled. Preserve all historic receipts.
+The homepage links the current scientific tracks and actual bounded receipts,
+corrects the superseded blanket local-runner rule, and makes the unresolved
+code licence explicit. Current-base strict/required checks and independent
+review must pass before this candidate is merged. The exact main receiving
+check for the preceding merge must be green. Actual branch deletion requires
+observed trusted-main job output and fresh remote re-list; this plan does not
+claim that any ref has already been deleted.
