@@ -171,3 +171,61 @@ bodies, headers and URL details remain excluded. The extended existing
 regression failed before the fix and passed after it; 85 publisher tests pass,
 and all five added executable lines and four condition outcomes are covered.
 This changes future error receipts; it does not relabel the historical status.
+
+## PR #151 integration and further ready preservation
+
+[PR #151](https://github.com/edithatogo/rare-venomics/pull/151) merged as
+`741b773b6de7b0410789f598b6a31629e555406c`, retaining the exact independently
+reviewed tree. Its [integration receipt](pr151-integration.json) and
+[installed native-hook receipt](pr151-native-hook.json) record all 34 hosted
+checks, 302 harness tests, 85 publisher tests, 30 Rust debug and 30 release
+tests, and 100% changed-line coverage. All protected checks and exact-head
+Codex review passed. Receiving-main and actual source publication outcomes
+are separate receipts; this integration record does not assert their outcome.
+
+The additional inventory review found two ready source workbooks and the fresh
+metadata projection. The [PLOS acquisition receipt](plos-supplements-acquisition.json)
+records both original XLSX files, totalling 1,183,612 bytes, acquired through
+the existing downloader from official PMC objects with unchanged prior SHA256
+and size, matching provider MD5 and ZIP integrity checks. The original PLOS
+redirect attempts remain recorded; no redirect policy or source-byte pin was
+weakened. The [catalogue preparation receipt](catalogue-refresh-preparation.json)
+retains all five already acquired factual outputs (2,191,208 bytes) and their
+original receipt unchanged. The fixed catalogue adapter now selects the
+December snapshot; the original November registration/result is preserved.
+
+These source registrations and the new current-notice release bring the plan
+to 16 input registrations. The additional original/reference selection is
+26 payloads, 32,569,524 bytes, with the five metadata tables counted separately.
+Preparation/acquisition is not immutable publication; each release requires
+its actual hosted transfer and read-back. The same two bounded adapters and
+164 held scientific cells remain. Historical current-notice releases are
+verified at their immutable revisions so updated notices cannot invalidate
+repeat checks.
+
+The [SEARCH selector review](pride-search-selector-review.json) reproduces
+the exact original PRIDE file-list digest and recovers its unique SEARCH
+entry. The existing public receipt deliberately withholds a basename
+containing personal-name and run/sample tokens. The source is identified;
+a public source-selection and provenance route preserving that omission
+still needs qualification. No new SEARCH payload was downloaded or published,
+and this is not missing institutional permission or unresolved PXD041548
+licensing. The two PLOS supplements remain independently eligible.
+
+## Next concrete scientific admission work
+
+The highest-value next admission increment remains GSE97362 discovery and the
+same-platform GSE116300 candidate replication. Reuse the existing
+[molecular decision](../t01-molecular-decision.md),
+[identity/covariate receipt](../t01-identity-covariates-2026-11-23.md),
+[collection-age reconciliation](../t01-discovery-age-reconciliation-2026-11-29.json)
+and [QC admission handoff](../t02-qc-admission-handoff-2026-12-05.md).
+Resolve the material blood-collection-age and control-age definitions,
+participant/specimen/family and control-overlap evidence, then justify the
+prospective HM450 sample policy using the already received technical
+comparators. Run actual selected-cohort QC and post-QC rank/estimability
+checks on its qualified workload route before receiving admission and freezing
+the exact N1 question, covariates, feature families and replication boundary.
+The institutional prerequisite is received. Source evidence, scientific
+choices and their actual execution cannot be supplied by another permission
+request or by repeating unchanged synthetic tests.
