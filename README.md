@@ -26,14 +26,14 @@ The following are bounded engineering or metadata milestones, not completed scie
 
 | Capability | Evidence and remaining limitation |
 |---|---|
-| API catalogue and publication | [Rust catalogue](tools/catalogue/README.md) and [source-bound publisher](tools/hf-release/README.md); initial reviewed metadata release verified, original archive mirror remains held. |
+| API catalogue and publication | [Rust catalogue](tools/catalogue/README.md) and [source-bound publisher](tools/hf-release/README.md); the three original GEO archives and received source/reference releases have immutable Hub verification. [Current acquisition and admission evidence](research/qualification/acquisition-admission-2026-12-08/README.md) distinguishes completed transfers, selected sources and remaining scientific gates. |
 | Molecular preprocessing and inference | [Full-sized native QC and named exchange](conductor/archive/t07_qc_named_scale_20261205/index.md) qualified 408,966 invented features at 22 and 36 samples. The separate 95% combined usable-M technical sample criterion remains unmet; no scientific admission. |
 | Analytical Gold receiving | [Named-artifact verifier and complete regional results](scripts/named_artifact_receiving.py), including held regions and separate ordinary and moderated uncertainty. [Actual receiving evidence and diagrams](research/qualification/t07-synthetic-native-receiving-2026-12-07/README.md) document the synthetic replay. |
 | Clinical normalisation | [OMOP vocabulary](scripts/omop_vocabulary.py) and [numeric measurement projection](scripts/omop_measurement.py) on invented fixtures. Production CDM loading, real terminology mappings and institutional acceptance remain separate. |
 | Comparative evidence | [V02 feasibility](conductor/tracks/v02-comparative-venomics/feasibility.md) and [provenance corrections](research/qualification/v02-provenance-reconciliation-2026-11-29.md) establish source context, not an eligible species comparison. |
 | Literature and publication | [Dated literature map](research/literature/README.md), evidence-linked prior use, and N0–N3 novelty and publication gates. |
 
-**Next scientific gate:** the [Kabuki source and QC handoff](research/qualification/t02-qc-admission-handoff-2026-12-05.md) requires verified biological independence, molecular eligibility, sample and design QC, the selected method and execution route, applicable institutional determination and a frozen N1 protocol. GSE97362 and GSE116300 are candidate discovery/replication sources; GSE218186 is a conditional additional platform arm. The analogous clinical and animal evidence gates remain independent.
+**Next scientific gate:** the [Kabuki source and QC handoff](research/qualification/t02-qc-admission-handoff-2026-12-05.md) requires verified biological independence, molecular eligibility, sample and design QC, the selected method and execution route, and a frozen N1 protocol. The owner confirmed the institutional determination for current use on 8 December 2026; see the [current-use record](research/qualification/acquisition-admission-2026-12-08/institutional-current-use.json). GSE97362 and GSE116300 are candidate discovery/replication sources; GSE218186 is a conditional additional platform arm. The analogous clinical and animal evidence gates remain independent.
 
 ## Data and analytical architecture
 

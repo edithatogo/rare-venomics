@@ -124,6 +124,7 @@ REVIEWED_DATA_SOURCES = (
     "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE126nnn/GSE126575/suppl/GSE126575_venomseq_25venoms-vs-imr32_counts.csv.gz",
     "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE126575&targ=gsm&form=text&view=brief",
     "https://www.mdpi.com/article/10.3390/toxins16060276/s1",
+    "https://pmc-oa-opendata.s3.amazonaws.com/PMC11209077.1/toxins-16-00276-s001.zip",
 )
 
 

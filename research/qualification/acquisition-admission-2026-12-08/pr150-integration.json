@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "record_type": "independent_pr_ci_receipt_verification",
+  "checked_at": "2026-12-07T20:58:02.748242+00:00",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 150,
+  "run_id": 47916346024,
+  "expected_base": "652f78bdec2781545a9acdba6526ce3ab169d34e",
+  "expected_head": "f74f987dbd43d108a949a351273df7f478ec9143",
+  "expected_tree": "99b5f32d5d62d0b21e8d17786599795eef7a362a",
+  "merge_commit": {
+    "sha": "e7a6a8f6e69b277307ce35574e827829f436c34e",
+    "parents": [
+      "652f78bdec2781545a9acdba6526ce3ab169d34e",
+      "f74f987dbd43d108a949a351273df7f478ec9143"
+    ],
+    "tree": "99b5f32d5d62d0b21e8d17786599795eef7a362a"
+  },
+  "native_hook": {
+    "base": "652f78bdec2781545a9acdba6526ce3ab169d34e",
+    "candidate": "e7a6a8f6e69b277307ce35574e827829f436c34e",
+    "tree": "99b5f32d5d62d0b21e8d17786599795eef7a362a",
+    "replay_commit": "c2dc8593a83d3d7ceabbdee77fc10992d79405dd",
+    "hook_passed": true
+  },
+  "artifact": {
+    "id": 16102842247,
+    "name": "strict-verification-e7a6a8f6e69b277307ce35574e827829f436c34e",
+    "size_in_bytes": 273001,
+    "digest": "sha256:e4d5016036bc60a0b4213969e3e6eef7a137393195caf5408a8a938809ab67aa",
+    "created_at": "2026-12-07T20:56:37Z",
+    "expires_at": "2026-12-21T20:56:36Z"
+  },
+  "artifact_digest_verified": true,
+  "zip_crc_verified": true,
+  "strict": {
+    "status": "passed",
+    "scope": "full",
+    "checks_passed": 34,
+    "failed_checks": [],
+    "source_revision": "652f78bdec2781545a9acdba6526ce3ab169d34e",
+    "source_tree_sha256": "41148443cd350e1f64db79b09480e0da63cdbeabbddd55d70f9ebd90c7a186d6",
+    "local_source_tree_sha256_matches": true,
+    "dirty_paths_count": 34,
+    "elapsed_seconds": 208.843,
+    "suite_counts": {
+      "harness-tests.log": {
+        "passed": 302
+      },
+      "publisher-tests.log": {
+        "passed": 85
+      },
+      "rust-test-debug.log": {
+        "passed": 30,
+        "failed": 0
+      },
+      "rust-test-release.log": {
+        "passed": 30,
+        "failed": 0
+      }
+    },
+    "coverage": {
+      "python-coverage.xml": {
+        "lines-valid": "4680",
+        "lines-covered": "4608",
+        "line-rate": "0.9846",
+        "branches-valid": "1628",
+        "branches-covered": "1550",
+        "branch-rate": "0.9521"
+      },
+      "rust-coverage.xml": {
+        "branch-rate": "0",
+        "branches-covered": "0",
+        "branches-valid": "0",
+        "line-rate": "0.7908777969018933",
+        "lines-covered": "919",
+        "lines-valid": "1162"
+      }
+    },
+    "patch_coverage": {
+      "covered_lines": 5,
+      "total_lines": 5,
+      "percent": 100
+    },
+    "receipt_sha256": "a39923041f89e578bab4868c5c31628fd44cc6e7cb7d44c7c2287b74c921eb7a",
+    "native_hook_receipt_sha256": "ba2818613965ac9f600ee3472d6b80add27d259cf0f8a7a2034372eca1248711",
+    "official_owner_device_accepted": false
+  },
+  "jobs": [
+    {
+      "id": 146967165642,
+      "name": "strict-verification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 146967166285,
+      "name": "privacy-and-secrets",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 146967166393,
+      "name": "dependency-review",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "verdict": "passed_exact_base_head_tree_native_hook_and_full_strict",
+  "blocking_findings": [],
+  "interpretation": "The hook resets HEAD to the exact base and commits the staged candidate tree. The strict receipt correctly reports the base source_revision and34 staged dirty paths; native-hook.json and the GitHub merge commit bind this to the exact PR head/tree. This is not an unclean unqualified execution.",
+  "limits": [
+    "This receipt establishes the reviewed PR qualification and exact receiving tree. Receiving-main checks and actual source publication are recorded separately.",
+    "No scientific admission, institutional determination or owner-device qualification is inferred."
+  ],
+  "codecov_upload": {
+    "action_step_status": "success",
+    "oidc_step_status": "success",
+    "commit_sha": "f74f987dbd43d108a949a351273df7f478ec9143",
+    "uploaded_files": [
+      "artifacts/verification/ci/rust-lcov.info",
+      "artifacts/verification/ci/python-coverage.xml"
+    ],
+    "disable_search": true,
+    "fail_on_error": true,
+    "provider_response": "Your upload is now queued for processing.",
+    "report_url": "https://app.codecov.io/github/edithatogo/rare-venomics/commit/f74f987dbd43d108a949a351273df7f478ec9143",
+    "required_provider_status_passed": true,
+    "status_limitation": "Initial upload response was queued. The separate protected Codecov/patch result below subsequently passed before merge; upload success alone was not used for acceptance.",
+    "evidence_log": "https://github.com/edithatogo/rare-venomics/actions/runs/47916346024/job/146967165642",
+    "inspected_step_log_sha256": "37257ad770ad769ee54cfd28c6295a43f6ebb8d63fa39c507388a9a828d16328"
+  },
+  "provider_check": {
+    "name": "codecov/patch",
+    "integration_id": 254,
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "f74f987dbd43d108a949a351273df7f478ec9143",
+    "url": "https://app.codecov.io/gh/edithatogo/rare-venomics/pull/150"
+  },
+  "codex_review": {
+    "head_sha": "f74f987dbd43d108a949a351273df7f478ec9143",
+    "status": "completed",
+    "has_unresolved_findings": false,
+    "url": "https://github.com/edithatogo/rare-venomics/pull/150#issuecomment-7495773729"
+  },
+  "receiving_merge": {
+    "sha": "5ac224c0987388c6ce1d71807b1deba6973771b8",
+    "tree": "99b5f32d5d62d0b21e8d17786599795eef7a362a",
+    "tree_matches_tested": true,
+    "protected_merge": true
+  }
+}

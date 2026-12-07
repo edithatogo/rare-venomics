@@ -68,11 +68,11 @@
     },
     {
       "id": "T01.institutional_classification",
-      "status": "blocked_external",
+      "status": "complete",
       "requires": [
         "T00.context"
       ],
-      "scope": "Written applicable institutional exemption/review, consent and governance determination; P1 packet drafted in research/source-access-ethics.md, not submitted or approved."
+      "scope": "8 December owner confirmation: an institutional determination exists and current use may continue. Received for the existing project use; no new institutional permission is missing for that scope. Evidence: research/qualification/acquisition-admission-2026-12-08/institutional-current-use.json and research/source-access-ethics.md. No institution/reference details or document inspection are invented. Source access/rights, exact scientific evidence, QC, selected method and unfrozen N1 remain separate requirements; materially changed uses require their applicable scope assessment."
     },
     {
       "id": "T01.analysis_admission",
@@ -83,7 +83,7 @@
         "T01.institutional_classification",
         "T07.technical_preprocessing"
       ],
-      "scope": "Molecular subset via versioned original-source decision replay; source-reported versus new classification distinguished; native controls, material participant/specimen independence, overlap/covariates, selected QC and source eligibility; PR #16 merged and main verified, 22 held and zero admitted, control-origin and biological independence unresolved. Primary-study review established Brazilian same-center control provenance and Danish seven-case publication reuse; exact assay and control overlap, age semantics and biological independence not resolved. 257 held / 84 scope exclusions / zero admitted unchanged. Prioritise GSE97362 discovery and GSE116300 same-platform candidate E3; GSE218186 separately conditional. Resolve actual source age/control/molecular/biological-unit/overlap/QC issues and institutional determination; repeat applicable admission for any new arm. No admission granted by sequencing decision."
+      "scope": "Molecular subset via versioned original-source decision replay; source-reported versus new classification distinguished; native controls, material participant/specimen independence, overlap/covariates, selected QC and source eligibility; PR #16 merged and main verified, 22 held and zero admitted, control-origin and biological independence unresolved. Primary-study review established Brazilian same-center control provenance and Danish seven-case publication reuse; exact assay and control overlap, age semantics and biological independence not resolved. 257 held / 84 scope exclusions / zero admitted unchanged. Prioritise GSE97362 discovery and GSE116300 same-platform candidate E3; GSE218186 separately conditional. Resolve actual source age/control/molecular/biological-unit/overlap/QC issues; institutional current-use scope is owner-confirmed on 8 December 2026; repeat applicable admission for any new arm. No admission granted by sequencing decision."
     },
     {
       "id": "T07.fork_baseline",
@@ -205,7 +205,7 @@
         "T09.metadata_publication",
         "T09.raw_mirror"
       ],
-      "scope": "Seven registered input releases and current notices verified; two engineering/reference cells passed, 164 scientific cells held, and 20 output objects verified at ae04195dbe4dd5c8cb8c751a98a3d88fd5b2c37b. Same-analysis repeat was already_published_verified; exact-source scheduled activation not observed. Full T09 estate acceptance remains open: direct connector commit and createPr denied, browser fallback signed out. Prepared schema-valid correction changes only atlas row, preserves 78 others. New exact source manifests are selections until their own execution/read-back. See research/qualification/acquisition-admission-2026-12-08/."
+      "scope": "Original seven-release loop received. PR #150 receiving run 47918835046 preserved 23 of 24 additional source/reference payloads (30,105,658 bytes), current notices and a 20-object engineering bundle at fcf0d57612c7ccace7d49e684cf672ad06d5ff01; two checks passed and 164 scientific cells held. The run correctly failed for the skin ZIP HTTPError, with no skin release commit. Exact-byte official NCBI source recovery is prepared; corrected hosted publication/read-back remains required. The separate canonical estate correction remains write-denied and unpublished. Owner-confirmed institutional current use is received; scientific source/QC/N1 requirements remain. See research/qualification/acquisition-admission-2026-12-08/."
     },
     {
       "id": "T07.fresh_reference",
@@ -321,11 +321,11 @@
     },
     {
       "id": "V01.institutional",
-      "status": "pending",
+      "status": "complete",
       "requires": [
         "T00.context"
       ],
-      "scope": "Obtain applicable toxinology-specific institutional and source/hosting determinations; separate from rare-disease T01. No new contact or patient data access inferred."
+      "scope": "8 December owner confirmation: an institutional determination exists and current use may continue. Received for the existing project use; no new institutional permission is missing for that scope. Evidence: research/qualification/acquisition-admission-2026-12-08/institutional-current-use.json and research/source-access-ethics.md. No institution/reference details or document inspection are invented. Source access/rights, exact scientific evidence, QC, selected method and unfrozen N1 remain separate requirements; materially changed uses require their applicable scope assessment."
     },
     {
       "id": "V01.n1_admission",
@@ -442,7 +442,7 @@
         "T00.context",
         "T00.strict_code"
       ],
-      "scope": "Issue #117: bulk acquisition/profile (#127\u2013128) and exact corpus fidelity (#129) received, 15 pinned tables and 107328 matched rows. Qualify shared aggregate native replay across simple reference rows with explicit source identity; existing CYP3A5 single-call scope unchanged, literal-only records held. 8 December primary CPIC-specific licensing review establishes CC0 for the 15 exactly identified CPIC-curated workbooks; id 1405723 remains excluded for unresolved source identity. Registered source preservation still requires its actual publication receipt. Broader ClinPGx/PharmVar rights/version qualification remains source-specific and open. No clinical inference or expanded mapping claim."
+      "scope": "Issue #117: bulk acquisition/profile (#127\u2013128) and exact corpus fidelity (#129) received, 15 pinned tables and 107328 matched rows. Qualify shared aggregate native replay across simple reference rows with explicit source identity; existing CYP3A5 single-call scope unchanged, literal-only records held. 8 December primary CPIC-specific licensing review establishes CC0 for the 15 exactly identified CPIC-curated workbooks; id 1405723 remains excluded for unresolved source identity. All 15 selected originals have now been published and verified at 8b5a7171c01bce155bcdcdfb62f2c034dd55fd6e by run 47918835046; source-preservation success does not close reference/method qualification. Broader ClinPGx/PharmVar rights/version qualification remains source-specific and open. No clinical inference or expanded mapping claim."
     },
     {
       "id": "T06.toxicology_sources",
@@ -473,7 +473,7 @@
   ],
   "external_gate_resolution": {
     "T00.local_runner": "Only when needed: approved owner/device access, official runner registration and actual observed workload. Free standard public hosted runners are the default for eligible workloads; no blanket owner-device dependency. No restricted data or paid runner authorised.",
-    "T01.institutional_classification": "Applicable institutional decision; source policy is not a substituted institutional decision.",
+    "T01.institutional_classification": "Resolved for current use by explicit owner confirmation on 8 December 2026: an institutional determination exists; continue with current use. The prior draft/unconfirmed blocker is superseded. No copy or new permission request is required to continue that scope. Source/scientific evidence, QC and N1 remain separate; see research/qualification/acquisition-admission-2026-12-08/institutional-current-use.json.",
     "T09.raw_mirror": "Resolved for the three registered public GEO originals: observed native OIDC publication and immutable verification in run 47860380862. No new HF_TOKEN or blanket owner-device gate. The separate canonical estate update still needs an authenticated write route to datasets/edithatogo/dataset-estate-registry; exact denied attempts and prepared one-row correction are retained in research/qualification/acquisition-admission-2026-12-08/.",
     "V01.hf_metadata": "Resolved: native Trusted Publisher OIDC run 47845259340 published and verified six objects at f1d26042e9b1c4d087b84ef709ba5bbab3811e94. Keep failed run 45913968090 as historical evidence; do not require a new HF_TOKEN or rerun that obsolete secret-based job. Clinical event access and admission remain separate."
   },

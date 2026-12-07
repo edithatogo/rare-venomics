@@ -76,11 +76,13 @@ There are still **257 held declarations, 84 review-scope exclusions and zero
 scientifically admitted cohorts** across the 341-assay declaration ledger.
 Actual assay/person/specimen/family mappings, native-control eligibility,
 material overlap and age semantics, justified prospective sample policy,
-approved cohort processing/QC and post-QC estimability remain unresolved.
+cohort processing/QC and post-QC estimability remain unresolved. The owner has
+confirmed the institutional determination for current use; that permission is
+received in the [current-use record](institutional-current-use.json).
 N1 is not frozen. The fixture's 89.5911% combined usable-M result still fails
 the proposed 95% criterion; successful technical comparison does not validate
-or lower that threshold. V01 event access/clinical QC/institutional decisions
-and V02 animal/specimen/exposure linkage remain separate.
+or lower that threshold. V01 event access/clinical QC and V02 animal/specimen/exposure linkage remain
+separate; current-use institutional permission is owner-confirmed.
 
 ## Permissions and ownership
 
@@ -89,7 +91,7 @@ and V02 animal/specimen/exposure linkage remain separate.
 | Reviewed GitHub changes | Repository access exists; protected merge checks apply | Integrator stages a PR and receives actual installed native-hook replay, strict, privacy, dependency and coverage checks on the current-base tree |
 | Selected public-source publication to the atlas | Trusted Publisher OIDC has actually succeeded | Existing T09 workflow; no new static HF token, blanket owner-device or blanket author-consent requirement |
 | Correct the canonical estate entry | Connector direct commit and PR creation both denied; supported browser fallback has no signed-in session | Credential operator supplies a route with write access to `datasets/edithatogo/dataset-estate-registry`, or applies the [validated single-row correction](estate-row-correction.json); other 78 entries stay unchanged |
-| Admit scientific human-data analysis | Actual institutional classification and applicable conditions absent | Responsible institution/authorised investigator receives the [existing determination packet](../../source-access-ethics.md); do not self-issue an exemption |
+| Continue institutionally determined current use | Owner explicitly confirmed on 8 December 2026 that a determination exists and current use may continue | Received for current scope in the [owner confirmation](institutional-current-use.json) and [governance record](../../source-access-ethics.md); no new institutional permission request. Scientific admission still requires its exact source/QC/N1 evidence |
 | Resolve assay/control/age/independence holds | Missing source and scientific evidence, not API permission | T01 and T07 curate the exact selected cohorts and prospective policy; retain unresolved rows |
 | Expand additional sources | Exact file identity, byte pins and applicable source terms required | Existing source owners; PXD003403 legacy terms, controlled/gated sources and unknown file identities remain held only where relevant |
 
@@ -116,3 +118,56 @@ novelty follows. The complete held family and original failures are retained.
 The new source-preservation batch extends the input inventory only; scientific
 cells remain held. Full T09 archival waits for its actual estate acceptance;
 T01/T07/V01/V02 scientific parents remain open.
+
+## Owner confirmation of institutional determination
+
+On 8 December 2026, the repository owner confirmed that an institutional
+determination exists and instructed continuation with the current use.
+The [attestation record](institutional-current-use.json) supersedes the earlier
+unconfirmed institutional blocker for this scope. T01 and V01 institutional
+prerequisites are received for current use. No decision identifier, institution
+or inspection of a document is invented. Remaining source/identity, scientific
+QC, estimability and N1 work continues independently.
+
+## PR #150 receiving and source-publication attempt
+
+[PR #150](https://github.com/edithatogo/rare-venomics/pull/150) merged as
+`5ac224c0987388c6ce1d71807b1deba6973771b8` after the actual installed hook,
+all 34 strict checks, privacy/dependency checks, Codecov patch and independent
+review passed on the exact current-base tree. The [integration receipt](pr150-integration.json) and [primary hook receipt](pr150-native-hook.json) retain those identities. Exact receiving-main [Strict CI 47917959550](https://github.com/edithatogo/rare-venomics/actions/runs/47917959550) also passed all 34 checks, 302 harness tests and 85 publisher tests.
+
+The subsequent [publication 47918835046](https://github.com/edithatogo/rare-venomics/actions/runs/47918835046) honestly ended in failure: four of the five new source releases verified, while the MDPI-hosted supplement download raised HTTPError. Its [unaltered attempt summary](source-publication-attempt-1.json) records 23 of 24 source/reference payloads and 30,105,658 of 31,385,912 bytes preserved.
+
+| Source release | Actual first publication result | Immutable Hub revision |
+|---|---|---|
+| Five additional lysosomal workbooks | Published and all eight release objects verified | `fbecec742ea103178a1bda566abd8ce4b357a4c2` |
+| Cellosaurus reference projection | Published and all four release objects verified | `9c81180159a93a42dc0749e2fcbf900627a8de46` |
+| Fifteen CPIC workbooks | Published and all 18 release objects verified | `8b5a7171c01bce155bcdcdfb62f2c034dd55fd6e` |
+| Two VenomSeq sources | Published and all five release objects verified | `937a6e71a15171dfdda8f566bb8d8222b68649d8` |
+| Original skin-study supplement ZIP | HTTPError; no source payload or release commit | None |
+| Current acquisition notices | Published and all five objects verified | `13aff0eae005a01fecae14c74e51c922e16a2ed7` |
+
+The 20-object engineering bundle was separately verified at
+`fcf0d57612c7ccace7d49e684cf672ad06d5ff01`: two passed checks, 164 held scientific
+cells, zero failed cells. Successful output publication does not make the
+source-acquisition run successful. Its original inventory status complete
+means traversal completed: it contained 12 verified releases and one unavailable
+release. Actual immutable read-back corroborated 60 new/output objects.
+
+The workflow preserved only the HTTPError class; a separate bounded diagnostic
+observed HTTP 403 at the exact publisher source. The [source-recovery record](skin-source-recovery.json)
+identifies the official NCBI archive copy and verifies the same original ZIP
+size/SHA256 and extracted-PDF checksum. No byte pin is loosened. The corrected
+locator must still pass its own hosted publication and immutable read-back;
+retain this first failed attempt after any later recovery.
+
+## Safe source-failure diagnostics
+
+The actual failed release exposed a diagnostic gap: the pipeline retained the
+HTTPError class but omitted its integer status. The bounded follow-up records
+that status for future per-release and top-level HTTP failures, while preserving
+failed outcomes and independent-release continuation. Exception text, response
+bodies, headers and URL details remain excluded. The extended existing
+regression failed before the fix and passed after it; 85 publisher tests pass,
+and all five added executable lines and four condition outcomes are covered.
+This changes future error receipts; it does not relabel the historical status.

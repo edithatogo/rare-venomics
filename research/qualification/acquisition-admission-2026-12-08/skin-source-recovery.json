@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "record_type": "official_source_mirror_recovery",
+  "observation_date": "2026-12-08",
+  "observation_timezone": "Australia/Brisbane",
+  "scope": "Same-byte public supplementary ZIP preservation; no new dataset selection, scientific analysis or admission decision",
+  "prior_source_receipt": "research/qualification/t06-input-readiness-2026-12-02.json",
+  "failed_workflow": {
+    "url": "https://github.com/edithatogo/rare-venomics/actions/runs/47918835046",
+    "failure_type": "HTTPError",
+    "http_status_recorded": null,
+    "skin_release_committed": false
+  },
+  "independent_publisher_probe": {
+    "url": "https://www.mdpi.com/article/10.3390/toxins16060276/s1",
+    "method": "GET",
+    "http_status": 403,
+    "redirects_allowed": false,
+    "location": null,
+    "content_type": "text/html",
+    "declared_content_length": 415,
+    "error_response_body_retained": false,
+    "workflow_http_status_inferred": false
+  },
+  "source_identity": {
+    "doi": "10.3390/toxins16060276",
+    "pmid": 38922170,
+    "pmcid": "PMC11209077",
+    "pmc_version": 1,
+    "id_converter_url": "https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/?ids=10.3390/toxins16060276&format=json",
+    "id_converter_response_sha256": "3631e290f609cbca16433e615fb2e8ffbaeb6cc44b3b304f35ac9e32581dc331",
+    "official_cloud_documentation": "https://pmc.ncbi.nlm.nih.gov/tools/pmcaws/",
+    "official_cloud_readme": "https://pmc-oa-opendata.s3.amazonaws.com/README.txt",
+    "article_version_listing_url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC11209077.1/",
+    "article_version_listing_sha256": "05775259f0e92d7ec33f0ce4f1c3d668d4eecbaad723d7e0cdbf8b22d94daeaf",
+    "metadata_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11209077.1/PMC11209077.1.json",
+    "metadata_size_bytes": 1551,
+    "metadata_sha256": "6a35af21bb3cc98ae29c4b5259d01972dbd9e9d8d41f4f5dd8fc989f7facabd3",
+    "metadata_doi_matches": true,
+    "is_pmc_openaccess": true,
+    "is_manuscript": false,
+    "is_retracted": false,
+    "license_code": "CC BY",
+    "original_publisher_license": "CC-BY-4.0"
+  },
+  "recovered_object": {
+    "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11209077.1/toxins-16-00276-s001.zip",
+    "publisher_original_url": "https://www.mdpi.com/article/10.3390/toxins16060276/s1",
+    "started_utc": "2026-12-07T21:13:21.479308+00:00",
+    "finished_utc": "2026-12-07T21:13:27.872146+00:00",
+    "http": {
+      "status": 200,
+      "content_type": "binary/octet-stream",
+      "content_length": "1280254",
+      "etag": "\"677b7d4c3691be0ef24d76b25542be18\"",
+      "last_modified": "Mon, 23 Feb 2026 06:40:40 GMT"
+    },
+    "size_bytes": 1280254,
+    "sha256": "e7f4db9bca5d6fba5538491c1c109245f5792ce91d69a075b36d242c596db1f2",
+    "provider_md5": "677b7d4c3691be0ef24d76b25542be18",
+    "computed_md5": "677b7d4c3691be0ef24d76b25542be18",
+    "matches_original_zip_pin": true,
+    "zip_crc_verified": true,
+    "members": [
+      {
+        "name": "toxins-2967190-supplementary.pdf",
+        "size_bytes": 1496581,
+        "sha256": "e02defc6cbc898ca5a11f7ee04088e739e9a66aa7a4c8bcc7a8cb4caa665de42",
+        "matches_prior_pdf_member_pin": true
+      }
+    ],
+    "credentials_used": false,
+    "redirects_allowed": false
+  },
+  "attribution": "Jaffer Alsolaiss and colleagues, Toxins 2024, 16(6), 276; NIH NLM NCBI PubMed Central Article Datasets is the official mirror source. A dated frozen snapshot, not a claim of latest NLM content; no endorsement or logos.",
+  "disposition": "Original ZIP bytes recovered from an explicitly listed official mirror; update only reviewed source route and preserve original failed attempt and byte pins. Hub publication and immutable read-back remain separately required.",
+  "access_control_bypassed": false,
+  "scientific_analysis_performed": false,
+  "original_byte_pin_changed": false
+}

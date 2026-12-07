@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "record_type": "preserved_source_publication_attempt_1",
+  "checked_at": "2026-12-07T21:10:44.362704+00:00",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 150,
+  "source_revision": "5ac224c0987388c6ce1d71807b1deba6973771b8",
+  "source_tree": "99b5f32d5d62d0b21e8d17786599795eef7a362a",
+  "plan_sha256": "ea24c137048e8267c09c46f98778c5f157155d22dd723cddb5f384ea8e8a44c4",
+  "dataset_repo_id": "edithatogo/rare-omics-atlas",
+  "receiving_strict": {
+    "run_id": 47917959550,
+    "status": "passed",
+    "scope": "full",
+    "checks_passed": 34,
+    "dirty_paths": [],
+    "source_tree_sha256": "41148443cd350e1f64db79b09480e0da63cdbeabbddd55d70f9ebd90c7a186d6",
+    "harness_tests": 302,
+    "publisher_tests": 85,
+    "rust_debug_tests": 30,
+    "rust_release_tests": 30,
+    "receipt_sha256": "a5d5acd2b237d77eaa7b0ae08e880c4ba6ed31ab9f8ee19f3cc853cf2226aa46"
+  },
+  "publication_run_id": 47918835046,
+  "workflow_conclusion": "failure",
+  "workflow_failure_step": "Preserve partial-release failure as the workflow outcome",
+  "input_publication_status": "failed",
+  "inventory": {
+    "status": "complete",
+    "status_meaning": "Inventory traversal completed; not a claim that all releases are available.",
+    "hub_revision": "13aff0eae005a01fecae14c74e51c922e16a2ed7",
+    "registered": 13,
+    "remote_verified": 12,
+    "unavailable": 1
+  },
+  "new_releases": [
+    {
+      "release_id": "2026-12-08-lysosomal-additional",
+      "status": "published_verified",
+      "hub_commit": "fbecec742ea103178a1bda566abd8ce4b357a4c2",
+      "hub_parent_commit": "ae04195dbe4dd5c8cb8c751a98a3d88fd5b2c37b",
+      "manifest_sha256": "8f700d71f436ea1bad6d8421a1d60f06d63c08ab9a5f2df83e063216da06109f",
+      "verified_objects": 8,
+      "verified_bytes": 24229652,
+      "source_payload_objects": 5,
+      "source_payload_bytes": 24216309,
+      "verification_methods": {
+        "lfs_sha256": 2,
+        "git_blob_sha1": 6
+      },
+      "all_reported_objects_verified": true,
+      "failure_type": null,
+      "failure_http_status": null
+    },
+    {
+      "release_id": "2026-12-08-cellosaurus-reference",
+      "status": "published_verified",
+      "hub_commit": "9c81180159a93a42dc0749e2fcbf900627a8de46",
+      "hub_parent_commit": "fbecec742ea103178a1bda566abd8ce4b357a4c2",
+      "manifest_sha256": "40546d1c69eaf868983b4b1d6da0c835fc4e5398dd0ccbab9dccae6af9f5dcdf",
+      "verified_objects": 4,
+      "verified_bytes": 59070,
+      "source_payload_objects": 1,
+      "source_payload_bytes": 52651,
+      "verification_methods": {
+        "git_blob_sha1": 4
+      },
+      "all_reported_objects_verified": true,
+      "failure_type": null,
+      "failure_http_status": null
+    },
+    {
+      "release_id": "2026-12-08-cpic-diplotypes",
+      "status": "published_verified",
+      "hub_commit": "8b5a7171c01bce155bcdcdfb62f2c034dd55fd6e",
+      "hub_parent_commit": "9c81180159a93a42dc0749e2fcbf900627a8de46",
+      "manifest_sha256": "5d2c6394c514557f0c3e2a00dd9d48b4fbb73f3a5d99d86f63c022fe96eab956",
+      "verified_objects": 18,
+      "verified_bytes": 2235192,
+      "source_payload_objects": 15,
+      "source_payload_bytes": 2209435,
+      "verification_methods": {
+        "git_blob_sha1": 15,
+        "lfs_sha256": 3
+      },
+      "all_reported_objects_verified": true,
+      "failure_type": null,
+      "failure_http_status": null
+    },
+    {
+      "release_id": "2026-12-08-venomseq-originals",
+      "status": "published_verified",
+      "hub_commit": "937a6e71a15171dfdda8f566bb8d8222b68649d8",
+      "hub_parent_commit": "8b5a7171c01bce155bcdcdfb62f2c034dd55fd6e",
+      "manifest_sha256": "fface523674a2acff02b09c3679725990cf674f91bc681f26657ccab07c50eda",
+      "verified_objects": 5,
+      "verified_bytes": 3634459,
+      "source_payload_objects": 2,
+      "source_payload_bytes": 3627263,
+      "verification_methods": {
+        "lfs_sha256": 1,
+        "git_blob_sha1": 4
+      },
+      "all_reported_objects_verified": true,
+      "failure_type": null,
+      "failure_http_status": null
+    },
+    {
+      "release_id": "2026-12-08-skin-supplement",
+      "status": "failed",
+      "hub_commit": null,
+      "hub_parent_commit": "937a6e71a15171dfdda8f566bb8d8222b68649d8",
+      "manifest_sha256": "9feee4b501e6ed3a66af06395886930c8438a539cafea0198b4ff6f6bc92e7f6",
+      "verified_objects": 0,
+      "verified_bytes": 0,
+      "source_payload_objects": 1,
+      "source_payload_bytes": 1280254,
+      "verification_methods": {},
+      "all_reported_objects_verified": null,
+      "failure_type": "HTTPError",
+      "failure_http_status": null
+    },
+    {
+      "release_id": "2026-12-08-acquisition-notices",
+      "status": "published_verified",
+      "hub_commit": "13aff0eae005a01fecae14c74e51c922e16a2ed7",
+      "hub_parent_commit": "937a6e71a15171dfdda8f566bb8d8222b68649d8",
+      "manifest_sha256": "b8c258305297aabaa1554a1bfddd3d395f3f7c9b224259f5b7576f0a3d1de47b",
+      "verified_objects": 5,
+      "verified_bytes": 16796,
+      "source_payload_objects": 0,
+      "source_payload_bytes": 0,
+      "verification_methods": {
+        "git_blob_sha1": 5
+      },
+      "all_reported_objects_verified": true,
+      "failure_type": null,
+      "failure_http_status": null
+    }
+  ],
+  "new_source_totals": {
+    "registered_source_groups": 5,
+    "published_source_groups": 4,
+    "source_payload_objects_registered": 24,
+    "source_payload_objects_published": 23,
+    "source_payload_bytes_registered": 31385912,
+    "source_payload_bytes_published": 30105658,
+    "missing_source_group": "2026-12-08-skin-supplement",
+    "missing_source_payload_bytes": 1280254,
+    "notices_publication_verified": true
+  },
+  "output": {
+    "analysis_id": "7ad67fe7058211953e7bff19f5cabb2b065ecc7edb29e5bacfb8f2f882349f96",
+    "run_id": "sha256:af05ca3ec31af656161f14b5dcb1e00dba722fbde72ced1ac886e97f7822f58e",
+    "status": "published_verified",
+    "hub_commit": "fcf0d57612c7ccace7d49e684cf672ad06d5ff01",
+    "prefix": "gold/experiments/reviewed-inputs-engineering-loop-20261208/7ad67fe7058211953e7bff19f5cabb2b065ecc7edb29e5bacfb8f2f882349f96",
+    "verified_objects": 20,
+    "verified_bytes": 454493,
+    "result_counts": {
+      "failed": 0,
+      "held": 164,
+      "passed": 2
+    },
+    "execution_status": "partial",
+    "scientific_admission": false,
+    "scientific_status": "not_assessed",
+    "publication_interpretation": "Original attempt interpretation was written before transfer; separate output-publication receipt establishes verified transfer."
+  },
+  "independent_live_readback": {
+    "hub_revision": "fcf0d57612c7ccace7d49e684cf672ad06d5ff01",
+    "repository_files": 159,
+    "tree_complete": true,
+    "checked_objects": 60,
+    "all_paths_sizes_match": true,
+    "git_blob_checks": 54,
+    "all_git_blob_matches": true,
+    "lfs_objects": 6,
+    "all_lfs_flags_and_sizes_match": true,
+    "skin_release_or_payload_present": false,
+    "lfs_limitation": "Original publisher verified full acquired bytes and LFS SHA256. Independent audit checks live immutable object metadata; it did not download all payloads again."
+  },
+  "artifacts": [
+    {
+      "artifact_id": 16102079683,
+      "run_id": 47917959550,
+      "size_bytes": 270443,
+      "sha256": "3ff26c5d9aade4f41c98164f3ffbfb203028e73b29f901822a6c86b8bb25c55f",
+      "github_digest_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "artifact_id": 16105375286,
+      "run_id": 47918835046,
+      "size_bytes": 74438,
+      "sha256": "80b96a0e85ae3c7e373b1037fa86b02ff8f8946f3ef1c80059c9438521b7f760",
+      "github_digest_verified": true,
+      "zip_crc_verified": true
+    }
+  ],
+  "receipts": {
+    "receipts/input-publication.json": "94216ba722c7c65fbcff514eb79b936e25d315ab63a0cf68015e095c86a46ef6",
+    "receipts/inventory.json": "1c230aa22fa0d8e89bf570555eb06d5f5a6e6e96bb0be2e227886cb6c333839c",
+    "receipts/output-publication.json": "69e6849e8e95cf19a423dfa5cda0b925cc747392954740f976686671f5905dbc",
+    "output/receipt.json": "05c9b0956105b288ca7dd12c5c2182666394943fcb03c47717f94374cda6136b",
+    "output/result.json": "9385fa720e0406ced90e72eed4825982f9889b9f6f21621a00fe3b48716807fe",
+    "output/interpretation.json": "c9fc0d008c7f8317a8eac3df0da1e93e35093f4643b06786c40a312bb333a73f"
+  },
+  "current_owner_authorization": {
+    "statement": "There is an institutional determination. Continue with the current use.",
+    "source": "User confirmation relayed by parent root during this audit",
+    "current_scope_institutional_permission_missing": false,
+    "boundary": "Do not retroactively rewrite the5ac224c execution graph/receipts. Other source/QC/N1 and frozen scientific-stage requirements remain; no analysis expansion inferred."
+  },
+  "limits": [
+    "The source acquisition run is partially failed. Successful engineering output is not full acquisition or scientific admission.",
+    "Pipeline and completed job log expose HTTPError only for skin; actual workflow HTTP status and redirect target were not retained.",
+    "No retries, dispatches, source-pin changes or external mutations performed by this auditor."
+  ],
+  "source_failure_followup": "skin-source-recovery.json"
+}

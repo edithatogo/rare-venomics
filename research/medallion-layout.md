@@ -10,11 +10,11 @@
 
 ## Simple physical arrangement
 
-Use one local data root with bronze, silver and gold directories when each layer first exists. A reference-cache directory holds pinned public annotations. These paths are ignored by Git. The current scratch intake is a Bronze cache; its durable evidence is the [source receipt](qualification/initial-source-receipt.md), not a claim that transient raw bytes are permanent storage.
+Use one local data root with bronze, silver and gold directories when each layer first exists. A reference-cache directory holds pinned public annotations. These paths are ignored by Git. The ignored local data root is a working cache. Permanently preserved selected objects are identified by immutable Hub revisions in the [current receiving record](qualification/acquisition-admission-2026-12-08/README.md); unreceived objects remain transient or source-linked.
 
 Keep small factual registries and receipts in research/registries and research/qualification. Use Arrow/Parquet for tabular records, annotations and results when an actual consumer exists. Keep IDATs in their original format and dense methylation matrices in an appropriate labelled/chunked format. Do not turn every probe-by-sample value into a long Parquet row merely to use a preferred library.
 
-The Rust API catalogue now produces normalized Silver **metadata**, with a reviewed source/identity contract. No biological Silver beta/M matrix, Gold result or cross-language Arrow/Parquet round-trip has yet been produced. Those require their own actual consumers.
+The Rust API catalogue produces normalized Silver **metadata** with a reviewed source/identity contract. Synthetic engineering Gold has been received through the existing named-artifact consumer and publication pipeline. No admitted-cohort Silver beta/M matrix or scientific Gold result has been produced. A cross-language Arrow/Parquet round-trip still requires its own actual consumer and qualification.
 
 ## A versioned result
 

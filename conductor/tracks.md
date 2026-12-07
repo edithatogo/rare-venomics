@@ -8,7 +8,7 @@ Updated 8 December 2026. **Bounded executable work is recorded; complete scienti
 | 2a | T00 strict code qualification and native hooks | T00 context; pinned tools | Prior strict implementation is merged with main CI passing; native hooks are installed and each new candidate must pass its own full local/hosted gates |
 | 2b | T01 source discovery, terms and initial transfers | T00 context | Initial three archive checks and 29-accession rights review complete; broader intake continues |
 | 2c | T07 selected-method baseline | T00 context; named method; strict code checks for changes | Fork corpus, bounded native HM450/limma/enrichment, full HM450 reference/historical fields and synthetic named/common-region consumer received; governed production and scientific-method qualification remain open |
-| 2d | T00 hosted-first execution route / institutional route | Eligible free hosted workload; actual approved fallback only if necessary / institutional process | Workload-specific receipts and external prerequisites remain separate; no operational or ethics approval claim |
+| 2d | T00 hosted-first execution route / institutional route | Eligible free hosted workload; actual approved fallback only if necessary / institutional process | Current-use institutional determination is owner-confirmed on 8 December 2026; workload-specific source, method and route receipts remain separate |
 | 2e | T07 technical preprocessing acceptance | Selected contract, required reference assets, independent technical fixtures and applicable device receipt | Bounded Raw/Q, native QC v2/QCDPB and HM450 reference checks passed; scientific QC policies, governed cohort input, wider platform/gene/transcript qualification and actual-device evidence remain open; prior failures preserved |
 | 3 | T01 analysis admission | Exact cohort, controls, overlap, covariates, accepted technical preprocessing and applicable institutional determination | Pending; no dataset accepted for inference yet |
 | 4a | T07 protocol freeze | Data admission + selected method/independent reference contract | Pending; freeze N1 and protect clinical replication before numerical qualification |
@@ -263,3 +263,9 @@ read-back.
 ### 8 December — acquisition and admission reconciled
 
 The [independent reconciliation](../research/qualification/acquisition-admission-2026-12-08/README.md) receives the actual three-archive mirror, seven registered releases, engineering output and repeated no-op, and the already successful PR #107 MethylAid comparator. Fresh catalogue acquisition completed 29/29 accessions and 114/114 requests; file listings are not full original-file acquisition. The 341-assay declaration ledger still has 257 held, 84 review-scope exclusions and zero scientifically admitted cohorts. N1 remains unfrozen. Current HF estate write denial is distinct from the working atlas OIDC publisher; broad original-source selection and actual scientific evidence remain with the existing owners.
+
+### 8 December — institutional current-use confirmation
+
+The owner confirmed that an institutional determination exists and directed
+continuation with the current use. T01.institutional_classification and
+V01.institutional are received for that scope. The [exact owner confirmation](../research/qualification/acquisition-admission-2026-12-08/institutional-current-use.json) supersedes the earlier unconfirmed institutional blocker without inventing a decision document or reference. Scientific admission, source identity/rights, QC and unfrozen N1 remain distinct.

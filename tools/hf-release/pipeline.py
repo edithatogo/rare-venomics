@@ -13,6 +13,7 @@ import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, cast
+from urllib.error import HTTPError
 
 import publisher as pub
 from huggingface_hub import HfApi
@@ -775,6 +776,8 @@ def main() -> int:
                 except Exception as exc:
                     failures = True
                     item.update(status="failed", failure_type=type(exc).__name__)
+                    if isinstance(exc, HTTPError):
+                        item["http_status"] = exc.code
                 result["releases"].append(item)
             if args.command == "inventory-inputs":
                 result["known_outputs"] = known_outputs(read_api, plan, revision)
@@ -820,6 +823,8 @@ def main() -> int:
             if isinstance(exc, pub.ReleaseError)
             else "Operation failed; exception details withheld",
         )
+        if isinstance(exc, HTTPError):
+            result["http_status"] = exc.code
     if safe:
         pub.write_receipt(args.receipt, result)
     return 1 if result["status"] == "failed" else 0

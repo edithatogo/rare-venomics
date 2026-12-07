@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "record_type": "source_artifact_dispositions",
-  "source_revision": "652f78bdec2781545a9acdba6526ce3ab169d34e",
+  "source_revision": "5ac224c0987388c6ce1d71807b1deba6973771b8",
   "purpose": "Finite object/publication decisions for the reviewed engineering pipeline, not a second scientific readiness or licence registry.",
   "rights_registry": {
     "path": "research/registries/dataset-rights.json",
@@ -91,7 +91,7 @@
     {
       "id": "2026-12-08-skin-supplement",
       "manifest": "research/releases/2026-12-08-skin-supplement/manifest.json",
-      "manifest_sha256": "9feee4b501e6ed3a66af06395886930c8438a539cafea0198b4ff6f6bc92e7f6",
+      "manifest_sha256": "a5860a6acd5ad64ee0572cd6c917cc6e787412eb07046af19f9a9c0a4df7a535",
       "mode": "publish"
     },
     {
@@ -700,7 +700,8 @@
       "unresolved_reference_ids": [
         1405723
       ],
-      "next_action": "Execute the registered source-bound release and retain immutable whole-object read-back; source scientific readiness stays with the existing milestones."
+      "next_action": "Receive the verified source-bound publication and continue T06 reference and method qualification; source scientific readiness stays with the existing milestones.",
+      "publication_evidence": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-1.json"
     },
     {
       "source_id": "CPIC_SQL_database_dump",
@@ -765,7 +766,8 @@
       ],
       "registered_release": "2026-12-08-lysosomal-additional",
       "original_files": 5,
-      "scientific_boundary": "nMOST S2 and S5 have the same measured cells despite different workbook bytes; preserve the one source family rather than claim independent replication."
+      "scientific_boundary": "nMOST S2 and S5 have the same measured cells despite different workbook bytes; preserve the one source family rather than claim independent replication.",
+      "publication_evidence": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-1.json"
     },
     {
       "source_id": "Cellosaurus_lysosomal_reference_projection",
@@ -787,7 +789,8 @@
         "T01.reference_assets"
       ],
       "registered_release": "2026-12-08-cellosaurus-reference",
-      "scientific_boundary": "59 public model IDs and 192 matched workbook keys are different denominators; source-reference agreement does not establish cultures or genotype for every measurement."
+      "scientific_boundary": "59 public model IDs and 192 matched workbook keys are different denominators; source-reference agreement does not establish cultures or genotype for every measurement.",
+      "publication_evidence": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-1.json"
     },
     {
       "source_id": "GSE126575_VenomSeq",
@@ -815,7 +818,8 @@
       "count_bytes": 3039015,
       "count_sha256": "1877765d38ca56f6e1fc1c18965647222f6e026eb6821ec7b9a3dcaaceb003d4",
       "metadata_bytes": 588248,
-      "metadata_sha256": "5d7c6c616b85e765c545affeca1a2cf0dbd5ade5fb20c945e94843d4cf741bd2"
+      "metadata_sha256": "5d7c6c616b85e765c545affeca1a2cf0dbd5ade5fb20c945e94843d4cf741bd2",
+      "publication_evidence": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-1.json"
     },
     {
       "source_id": "PXD041548_and_article_supplements",
@@ -840,7 +844,7 @@
       "source_id": "Skin_article_supplement",
       "artifact_scope": "Original MDPI supplementary ZIP with verified member CRC and PDF structure",
       "release_selection": "registered_publish",
-      "reason": "The exact original supplementary ZIP and source attribution are selected under the documented CC BY 4.0 article/supplement scope. Preserve all original bytes; no numerical response study, human linkage or clinical validity inferred.",
+      "reason": "Original publisher acquisition failed with HTTPError; a separate normal request observed HTTP 403. Official NLM cloud metadata explicitly lists the same licensed supplementary ZIP. Complete normal download matches the original 1,280,254-byte SHA256, provider MD5 and extracted-PDF checksum. The registered locator now uses that exact public NCBI mirror; original byte pins and destination remain unchanged. Corrected hosted publication still requires its actual receipt; no scientific admission follows.",
       "source_evidence": [
         {
           "path": "research/qualification/t06-input-readiness-2026-12-02.json",
@@ -849,7 +853,11 @@
         },
         {
           "path": "research/releases/2026-12-08-skin-supplement/NOTICE.md",
-          "sha256": "913e2c84caedc9dcd03c51668c7b3a60a6b39b2b7cfa5971d9de28ec8256aa16"
+          "sha256": "ab51fbea9a79ff9e9576616cf6a636374dc614e5e470f57baedebc25972a5e9f"
+        },
+        {
+          "path": "research/qualification/acquisition-admission-2026-12-08/skin-source-recovery.json",
+          "sha256": "b92974e2aec16e82f7b09e4a8a6c7f26bf8253263601c80ed0b589fd54efe532"
         }
       ],
       "scientific_readiness_milestones": [
@@ -1017,5 +1025,6 @@
       "registered_release": null
     }
   ],
-  "publication_receipt": "research/qualification/acquisition-admission-2026-12-08/receipt.json"
+  "publication_receipt": "research/qualification/acquisition-admission-2026-12-08/receipt.json",
+  "subsequent_publication_receipt": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-1.json"
 }
