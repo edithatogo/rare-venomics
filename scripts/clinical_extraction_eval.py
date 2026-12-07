@@ -144,3 +144,67 @@ def score(
         }
         for field, c in sorted(counts.items())
     }
+
+
+class PairedMetrics(TypedDict):
+    baseline: Metrics
+    candidate: Metrics
+    units: int
+    declared_groups: int
+    both_correct: int
+    baseline_only_correct: int
+    candidate_only_correct: int
+    neither_correct: int
+    exact_agreement_delta: float
+    leave_one_group_out_delta_range: tuple[float, float] | None
+
+
+def paired_score(
+    documents: dict[str, Document],
+    reference: Facts,
+    baseline: Facts,
+    candidate: Facts,
+    expected_digest: str,
+) -> dict[str, PairedMetrics]:
+    """Compare locked units; group deletion is sensitivity, not a confidence interval."""
+    before = score(documents, reference, baseline, expected_digest)
+    after = score(documents, reference, candidate, expected_digest)
+    pairs: dict[str, list[tuple[str, bool, bool]]] = {}
+    for (name, field), truth in sorted(reference.items()):
+        unit = (name, field)
+        pairs.setdefault(field, []).append(
+            (
+                documents[name].group,
+                unit in baseline and baseline[unit] == truth,
+                unit in candidate and candidate[unit] == truth,
+            )
+        )
+    result: dict[str, PairedMetrics] = {}
+    for field, rows in pairs.items():
+        total = len(rows)
+        both = sum(a and b for _, a, b in rows)
+        gains = sum(not a and b for _, a, b in rows)
+        losses = sum(a and not b for _, a, b in rows)
+        group_counts = Counter(group for group, _, _ in rows)
+        group_deltas: Counter[str] = Counter()
+        for group, a, b in rows:
+            group_deltas[group] += int(b) - int(a)
+        delta = gains - losses
+        omitted = [
+            (delta - group_deltas[group]) / (total - count)
+            for group, count in group_counts.items()
+            if count < total
+        ]
+        result[field] = {
+            "baseline": before[field],
+            "candidate": after[field],
+            "units": total,
+            "declared_groups": len(group_counts),
+            "both_correct": both,
+            "baseline_only_correct": losses,
+            "candidate_only_correct": gains,
+            "neither_correct": total - both - gains - losses,
+            "exact_agreement_delta": delta / total,
+            "leave_one_group_out_delta_range": (min(omitted), max(omitted)) if omitted else None,
+        }
+    return result
