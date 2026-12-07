@@ -137,3 +137,8 @@ the patch. Reuse the existing receiver/helpers and require every complete ordere
 row; no tolerance changes or metric exemptions are introduced.
 
 24 November scope reset: the original P1 study is E0+E2+E3, within-study adjusted methylation effects and independent biological transfer. Accept source-established molecular diagnoses without fresh variant adjudication. Use only material independence, control provenance, rank and QC checks; no variant study or private identity search. Proceed with the native 11+11 GSE97362 reference subset and a qualified R route, treating optional C/Rust replacement as conditional on a real consumer need. Use GitHub-hosted Actions for source/synthetic/technical CPU work; keep official owner-device qualification and institutionally approved human-data execution separate. Hugging Face is storage only. See [receiving issue #15](https://github.com/edithatogo/rare-omics-atlas/issues/15) and [aggregate source/design receipt](qualification/t01-first-science-2026-11-24.md). Existing 257 holds, 84 scope exclusions and zero admitted remain until actual evidence changes them.
+
+
+## 7 December — acquisition/orchestration review
+
+Retain native Actions, frozen uv, current CLIs and the existing logical medallion. See [friction, options, measured adoption trigger and bounded plan](acquisition-orchestration-2026-12-07.md). Evidence retention is the immediate concern; an orchestrator does not repair an expired artifact or a denied credential. Pilot Snakemake only at the recorded threshold; defer Dagster until a persistent asset-state need is observed. No new framework or scientific admission.

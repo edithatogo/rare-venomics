@@ -175,3 +175,8 @@ preserves the qualification artifact and original failures. The one-off
 unmerged fixture correction is historical, not an instruction to rewrite
 history again. No scanner rule, version gate, approval policy or scientific
 requirement is weakened; the T00 parent remains open.
+
+
+### 7 December — acquisition, evidence retention and orchestration
+
+- [ ] T00/T08 bounded catalogue refresh, evidence preservation and native orchestration decision: [observed friction, options and execution plan](../../../research/acquisition-orchestration-2026-12-07.md). No new scientific dependency or completion; receive actual workload and exact current-base/main receipts.

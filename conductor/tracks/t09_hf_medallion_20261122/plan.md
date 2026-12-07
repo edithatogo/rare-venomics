@@ -24,3 +24,8 @@ Evidence: [publication and remaining task](../../../research/qualification/hf-me
 6. Review the complete release against `spec.md`; only then mark the remaining boxes complete and archive T09 using `conductor/workflow.md`. Leave T00 device/scientific milestones open unless their own evidence independently passes.
 
 The values in angle brackets are environment-specific paths chosen by the operator, not literal runnable arguments. The exact full publisher command is already documented in `tools/hf-release/README.md`; this plan does not introduce a second publication interface.
+
+
+### 7 December — acquisition and preservation follow-up
+
+- [ ] Reconcile the expiring native reference artifact and eligible source-specific Hub releases using [the acquisition and retention plan](../../../research/acquisition-orchestration-2026-12-07.md). Preserve source-linked Bronze and credential/rights holds until exact remote read-back; do not treat this as full raw mirror acceptance.
