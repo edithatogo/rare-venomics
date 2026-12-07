@@ -47,9 +47,9 @@ def project_context(raw: bytes, expected_sha256: str) -> Record:
     for row in sorted(rows, key=lambda row: text(row["biosample"])):
         accession = text(row["biosample"])
         taxid, name, project = expected[accession]
+        identity = (row.get("taxid"), row.get("organism"), row.get("bioproject"))
         if (
-            (row.get("taxid"), row.get("organism"), row.get("bioproject"))
-            != (taxid, name, project)
+            identity != (taxid, name, project)
             or row.get("access") != "public"
             or row.get("record_status") != "live"
         ):
@@ -60,6 +60,7 @@ def project_context(raw: bytes, expected_sha256: str) -> Record:
                 raise ValueError("Missing source literal field")
             value = row[field]
             literals[field] = None if value is None else text(value)
+        taxon_id = f"https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id={taxid}"
         result.append(
             {
                 "biosample": accession,
@@ -67,9 +68,7 @@ def project_context(raw: bytes, expected_sha256: str) -> Record:
                 "source_record": f"https://www.ncbi.nlm.nih.gov/biosample/{accession}",
                 "taxon_context": {
                     "scientificName": name,
-                    "taxonID": (
-                        f"https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id={taxid}"
-                    ),
+                    "taxonID": taxon_id,
                 },
                 "source_literals": literals,
             }

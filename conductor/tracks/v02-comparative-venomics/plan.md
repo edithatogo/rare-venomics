@@ -137,3 +137,5 @@ indent-two JSON with one trailing newline: 4,446 bytes, SHA-256
 No output payload was committed. No new dependencies. Full hosted strict,
 native-hook, independent review and receiving-main verification remain
 required. This increment does not change the scientific milestones.
+
+**Formatting-only successor, 7 December.** Hosted run [47797719956](https://github.com/edithatogo/rare-venomics/actions/runs/47797719956) failed solely at python-format. Retrieved artifact 16049727190 (191,813 bytes; SHA-256 50e49e161d2d9e358658089ac0c4835e182524ba3b146c127c15b04dfcbd665d, ZIP CRC pass), and its python-format.log identifies only the new context module. Split the compared identity and URI into named locals; no changed projection meaning. Actual local eight-test replay passed, 30/30 statements and 14/14 branches; exact output remains 4,446 bytes and SHA-256 3c0b2c720b381ed71983b696656657a000d983f2b8fea6d7760f6f358a528293. Local Ruff executable unavailable; hosted format acceptance remains required. Preserve the failed prior run.
