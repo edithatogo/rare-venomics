@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "record_type": "prepared_estate_row_correction",
+  "repository": "edithatogo/dataset-estate-registry",
+  "base_revision": "bc551011281caabca9cc2d6e37a72459d8367242",
+  "path": "catalog.json",
+  "status": "write_denied_unpublished",
+  "generated_at": "2026-12-07T20:40:18.262044Z",
+  "original_row": {
+    "repo_id": "edithatogo/rare-omics-atlas",
+    "family": "rare-omics",
+    "role": "canonical_dataset",
+    "canonical_repo_id": "edithatogo/rare-omics-atlas",
+    "origin_repository": "https://github.com/edithatogo/rare-omics-atlas",
+    "upstream_source": "Official NCBI/GEO/PRIDE catalogue metadata; GEO archives GSE97362/GSE116300/GSE218186 are linked and verified locally, not mirrored on the Hub",
+    "status": "metadata_catalogue_published_raw_pending",
+    "access": "public",
+    "rights_status": "Allowlisted factual metadata and original project notices; source-specific terms retained; no raw-source redistribution in this publication",
+    "viewer_status": "intentionally_disabled_metadata_release"
+  },
+  "replacement_row": {
+    "repo_id": "edithatogo/rare-omics-atlas",
+    "family": "rare-omics",
+    "role": "canonical_dataset",
+    "canonical_repo_id": "edithatogo/rare-omics-atlas",
+    "origin_repository": "https://github.com/edithatogo/rare-venomics",
+    "upstream_source": "Official NCBI/GEO/PRIDE catalogue metadata; original public GEO archives GSE97362/GSE116300/GSE218186; source-bound CPIC history, engineered-model Zenodo workbooks, public V01 aggregates and synthetic T07 artifacts. Seven registered input releases and the engineering output bundle are verified through immutable atlas revision ae04195dbe4dd5c8cb8c751a98a3d88fd5b2c37b.",
+    "status": "registered_source_releases_and_engineering_outputs_published_scientific_admission_held",
+    "access": "public",
+    "rights_status": "Source-specific public distribution terms and attribution retained in versioned notices; no blanket relicensing. Three GEO originals preserved; zero scientifically admitted human cohorts. Engineering bundle: two passed checks, 164 held scientific cells.",
+    "viewer_status": "intentionally_disabled_source_and_engineering_release"
+  },
+  "candidate_catalog_sha256": "3efb7820fefaba28730741f2e7cba1cc2edfff425d4283d5cefba5288641940d",
+  "candidate_bytes": 43470,
+  "schema_valid": true,
+  "rows": 79,
+  "unchanged_other_rows": 78,
+  "schema_owner_policy_preserved": true,
+  "write_attempts": [
+    {
+      "route": "hf_repo_write_files direct commit",
+      "result": "commit: access denied for this token."
+    },
+    {
+      "route": "hf_repo_write_files createPr",
+      "result": "commit: access denied for this token."
+    }
+  ],
+  "browser_fallback": "Connected extension requires originating context; cloud estate page confirms unchanged base and shows Log In / Sign Up. No authenticated write route available.",
+  "replay_rule": "Re-read the canonical head. Apply this single-row replacement and generated_at only if the reviewed base is unchanged; otherwise reconcile against the new head and revalidate all other rows. This file is a candidate patch, not a second registry."
+}

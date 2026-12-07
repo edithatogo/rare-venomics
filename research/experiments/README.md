@@ -9,7 +9,7 @@ at execution. [source-dispositions.json](source-dispositions.json) maps all 29
 registered datasets and the additional retained sources to their actual object
 selection, source evidence and separate scientific requirements.
 
-The first loop is an engineering acceptance exercise: preserve reviewed inputs
+The first loop is a received engineering acceptance exercise (actual [8 December receipt](../qualification/acquisition-admission-2026-12-08/README.md)): preserve reviewed inputs
 on Hugging Face, verify and retrieve their immutable bytes, run existing
 receivers, preserve the actual outputs and interpretation, and verify the
 result release. It introduces no statistical method, clinical analysis or
@@ -26,7 +26,13 @@ reviewed GitHub workflow and existing modules.
 | `2026-12-08-cpic-change-history` | Publish the two exact CC0 CPIC change-history/licence files and a notice | Reference preservation only |
 | `2026-12-08-lysosomal-engineered` | Publish 13 previously byte- and structure-inspected CC BY 4.0 engineered-model workbooks and attribution | Original-file preservation only |
 | `2026-11-25-v01` | Reuse the four metadata/aggregate objects actually published at `f1d26042e9b1c4d087b84ef709ba5bbab3811e94` | Public reference context; these are not event records |
-| `2026-12-08-pipeline-notices` | Update only the three registered current notices against their exact old preimages; run last | Storage descriptions and source attribution |
+| `2026-12-08-pipeline-notices` | Reuse the received notice snapshot at `d942d13b421aa25b50903229aee1a19f8ecf4926` | Immutable historical notices |
+| `2026-12-08-lysosomal-additional` | Preserve five further exact CC BY 4.0 workbooks | Storage only |
+| `2026-12-08-cellosaurus-reference` | Preserve the exact minimised version-57.0 reference projection | Reference preservation only |
+| `2026-12-08-cpic-diplotypes` | Preserve 15 exactly identified CPIC-curated workbooks with current CPIC-specific CC0 evidence | Reference preservation only; unresolved ID 1405723 excluded |
+| `2026-12-08-venomseq-originals` | Preserve exact processed counts and the pinned public GEO metadata response | Storage only; descriptive protocol remains unfrozen |
+| `2026-12-08-skin-supplement` | Preserve the attributed original CC BY 4.0 article supplement ZIP | Source document only |
+| `2026-12-08-acquisition-notices` | Replace three current notices only against the received notice hashes; run last | Current source descriptions and attribution |
 
 Each registration pins its manifest SHA-256. A publication-mode registration
 is an authorised selection, not an upload receipt. The publisher records the
@@ -51,7 +57,7 @@ verifiable preservation loop? These components already exist. The useful
 increment is immutable input arrival, complete retained outputs and a
 result-bound interpretation, including rejected and held outcomes.
 
-**N1 for this engineering loop:** use the seven reviewed registrations and the
+**N1 for the original received engineering loop:** use the seven reviewed registrations and the
 two named adapters in the plan. T07 uses the independent summary SHA-256
 `c31c0b0dd87c193b58af009206c7aa43125746cee00e425521944f6235bf3665`.
 The native input contains 28 files and 30,833 bytes, including 26 rows in the
@@ -88,7 +94,13 @@ both script and schema digests are in the plan. It remains the canonical
 evidence contract. The original qualification bundles, original native run and
 earlier failures remain unchanged. The source native artifact expires on
 13 December 2026 at 09:08:57 UTC; the reviewed subset's permanent preservation
-is established only by its actual Hub receipt.
+is now established by its actual Hub receipt. The original seven-release loop
+and repeat are received; the six additional registrations comprise 24 source/reference
+objects (31,385,912 bytes), five source notices and one current-notice release.
+They retain the same two adapters and 164 held scientific cells. The older notice
+registration now reuses its immutable revision so a later current-notice update
+cannot invalidate repeat verification of history. Each new source release still
+requires actual transfer/read-back; registration alone is not completion.
 
 ## Intended scientific graph and factors
 

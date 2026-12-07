@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "repo_id": "edithatogo/rare-omics-atlas",
+  "release_id": "2026-12-08-cellosaurus-reference",
+  "source_repository": "https://github.com/edithatogo/rare-omics-atlas",
+  "purpose": "Preserve the existing minimized Cellosaurus model-reference projection as a source-bound reference artifact; no raw response mirror or scientific analysis",
+  "provider": "Cellosaurus, SIB Swiss Institute of Bioinformatics",
+  "upstream_license": "CC-BY-4.0",
+  "upstream_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "upstream_terms": "https://www.cellosaurus.org/faq",
+  "upstream_release": {
+    "version": "57.0",
+    "updated": "2026-10-22",
+    "before_after_sha256": "58e3dbc989a6b7c24c65d30c9324b6a9ddde7931eafe1f1ec74934c9484c7398",
+    "unchanged": true
+  },
+  "source_fields": "id,ac,acas,ox,hi,ca,ko,dt,prob,caution",
+  "source_receipt": {
+    "source_run": 47553536904,
+    "source_job": 145778508013,
+    "source_revision": "a362716c7816993d4d47cc378de85c83c4598164",
+    "source_artifact": 15946379106,
+    "archive_sha256": "07bb8e48f78fcb45884c4dc98a7a81e4c0f85408763d07d43ec80dd9226394a6",
+    "member": "cellosaurus-reference-receipt.json",
+    "member_size_bytes": 77513,
+    "member_sha256": "a07e9d58b69a2f5f0cfa72495bcf7337657ed4df1e9e297cbeead35b010781b5"
+  },
+  "scientific_admission": false,
+  "objects": [
+    {
+      "kind": "retained_artifact",
+      "source_path": "research/qualification/lysosomal-cellosaurus-reference-receipt-2026-12-06.json",
+      "path_in_repo": "bronze/reference/cellosaurus/57.0/lysosomal-reference-projection.json",
+      "local_path": "lysosomal-reference-projection.json",
+      "size_bytes": 52651,
+      "sha256": "c9220c359ca99100b275c76268d3bad542808cb338e9392c0486bd4f4a6ff9cb",
+      "git_blob": "20ce901eed248fc19643fd8d2ee0c9a0a3b72ac3",
+      "redistribution_basis": "Cellosaurus curated reference content under CC-BY-4.0; original project minimized projection and comparison labels; SIB Swiss Institute of Bioinformatics and Bairoch (2018) credited with source, licence and adaptation notice; exact existing receipt bytes unchanged"
+    },
+    {
+      "kind": "metadata",
+      "source_path": "research/releases/2026-12-08-cellosaurus-reference/NOTICE.md",
+      "path_in_repo": "releases/2026-12-08-cellosaurus-reference/NOTICE.md",
+      "local_path": "NOTICE.md",
+      "size_bytes": 2452,
+      "sha256": "81ca8e3cd2f7f5993dc2db4c5fd11d20a6e5e031c315f78914de3b048dfa956e",
+      "redistribution_basis": "Original release notice preserving Cellosaurus CC-BY-4.0 attribution, projection changes and scientific limits"
+    }
+  ]
+}

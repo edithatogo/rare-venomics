@@ -6,13 +6,14 @@
 - [x] Independent Ponytail review and GitHub source publication (PR #7); subsequently correct the two card metadata fields rejected by the live Hub validator and rehash/recheck the prospective release.
 - [x] Publish and verify the 13-object metadata subset plus its manifest through the Hub editor and official read-only API, at `3f1cb8e64d8e31e7e40773441ba6266714569d05`.
 - [x] Register the canonical metadata-only estate entry at `bc551011281caabca9cc2d6e37a72459d8367242`, preserving all 78 existing entries.
-- [ ] Transfer the three original archives and verify the complete release. The owner-authorised source-bound hosted OIDC route is now configured for qualification through the existing publication workflow. Require actual complete byte verification and immutable read-back. Historical HTTP 402 and browser transport failures remain recorded; an official owner runner is a conditional fallback.
-- [ ] Reconcile notices to the actual full release, verify immutable Hub paths/hashes and update the estate status.
+- [x] Transfer the three original archives and verify the complete six-object supplement. Actual trusted hosted run 47860380862 verified all original source bytes and immutable HF revision 3e9eba78afc01860a424dda8032aa61b0c0c14f7. Historical HTTP 402/browser transport failures remain recorded; they are no longer current transfer blockers.
+- [x] Receive current pipeline notices and immutable read-back at d942d13b421aa25b50903229aee1a19f8ecf4926.
+- [ ] Update the existing canonical estate row: connector direct and PR writes are denied; supported browser fallback is signed out. The [schema-valid prepared correction](../../../research/qualification/acquisition-admission-2026-12-08/estate-row-correction.json) preserves the other 78 rows. Full T09 stays open for this actual external permission.
 - [ ] Archive full T09 only after its original full-publication acceptance passes. Metadata-only publication does not satisfy raw mirroring.
 
 Evidence: [publication and remaining task](../../../research/qualification/hf-metadata-publication-2026-11-22.md), [14-object read-back](../../../research/qualification/hf-metadata-publication-2026-11-22.json), [estate read-back](../../../research/qualification/hf-estate-publication-2026-11-22.json). No scientific or official owner-device admission follows from this infrastructure work.
 
-## Remaining executable batch
+## Original batch procedure and remaining estate acceptance
 
 **Owner:** the T09 implementer owns the registered-manifest source acquisition, native Trusted Publisher execution, immutable read-back and estate receipt. The actual V01 OIDC canary has passed. Use the free standard hosted route for the exact approved GEO originals; retain the official-device route only for a demonstrated fallback need. Do not buy remote compute.
 
@@ -38,12 +39,17 @@ source-rights/dataset-licence and notice/estate criteria above remain required.
 
 ### 7 December — acquisition and preservation follow-up
 
-- [ ] Reconcile the expiring native reference artifact and eligible source-specific Hub releases using [the acquisition and retention plan](../../../research/acquisition-orchestration-2026-12-07.md). Preserve source-linked Bronze and credential/rights holds until exact remote read-back; do not treat this as full raw mirror acceptance.
+- [x] Preserve the selected 28 synthetic reference files and original seven registered releases before source artifact expiry. Actual immutable receipts are in the [8 December reconciliation](../../../research/qualification/acquisition-admission-2026-12-08/README.md). This does not select the full 88-member mixed artifact or every wider source.
+- [ ] Execute the next five exact source releases (24 payloads) and new current-notice release; retain each transfer/failure and immutable read-back before claiming completion.
 
 ## 8 December — arrival and experiment lifecycle
 
 - [x] Receive [actual V01 OIDC publication and six-object read-back](../../../research/qualification/hf-trusted-publisher-2026-12-08/README.md).
-- [ ] Qualify [registered input release acquisition, bounded DAG/factor planning and generated output publication](../../../research/experiments/README.md) with actual trusted-main execution and immutable HF read-back.
-- [ ] Replay the complete retained T07 synthetic input from HF through the existing receiver/projector, retaining run/attempt identity, complete Gold, report and output-bound interpretation in both requested forms.
-- [ ] Confirm scheduled reconciliation is idempotent, preserves failed/held cells and cannot trigger from its own Gold outputs.
-- [ ] Reconcile current notices/estate and source dispositions against the actual accepted releases. Scientific admission remains with the consuming tracks.
+- [x] Qualify the original seven [registered input releases, bounded DAG/factor planning and output publication](../../../research/experiments/README.md): actual trusted-main 47860380862 and immutable HF read-back received; two engineering/reference cells passed, 164 scientific cells held, zero failed.
+- [x] Replay the complete selected T07 synthetic input from HF through the existing receiver/projector; 20 output objects verified at ae04195dbe4dd5c8cb8c751a98a3d88fd5b2c37b, with source-bound result interpretation and all five regional outcomes retained.
+- [x] Observe identical-analysis repeat as already_published_verified; preserve held cells and output/input role separation.
+- [ ] Observe an actual schedule-triggered run for the newly reviewed source revision; configuration and successful repeat alone do not establish scheduled activation.
+- [x] Reconcile source dispositions and actual original publication receipts; new source selections remain distinct from transfer outcomes.
+- [ ] Complete the denied estate correction and receive the new notice release after its actual execution. Scientific admission remains with the consuming tracks.
+
+The [bounded original-arrival archive](../../archive/t09_registered_arrival_20261208/index.md) accepts only the executed seven-release engineering loop. It does not archive full T09, complete the newly registered source batch or admit science.

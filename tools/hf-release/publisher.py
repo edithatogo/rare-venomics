@@ -93,9 +93,37 @@ ZENODO_SOURCES = (
     "https://zenodo.org/records/17296003/files/Dataset%20S5.xlsx?download=1",
     "https://zenodo.org/records/17296003/files/Dataset%20S6.xlsx?download=1",
     "https://zenodo.org/records/17296003/files/Key%20Resource%20Table.xlsx?download=1",
+    "https://zenodo.org/records/13905094/files/Table%20S5_nMOST-LSD_proteome-lipidome.xlsx?download=1",
+    "https://zenodo.org/records/13905094/files/Table%20S7_Source%20Data%20File.xlsx?download=1",
+    "https://zenodo.org/records/13905094/files/Key%20Resource%20Table.xlsx?download=1",
+    "https://zenodo.org/records/19193703/files/Key%20Resource%20Table_20260409.xlsx?download=1",
+    "https://zenodo.org/records/19193703/files/SourceDataFile_20260503.xlsx?download=1",
 )
 CPIC_PREFIX = (
     "https://raw.githubusercontent.com/cpicpgx/cpic-data/bb3fe1ff0513e1bd3aac396ef273ccfeb1601137/"
+)
+CPIC_TABLE_PREFIX = "https://files.cpicpgx.org/data/report/2026-10-26/diplotype_phenotype/"
+CPIC_WORKBOOK_SOURCES = (
+    CPIC_TABLE_PREFIX + "CACNA1S_Diplotype_Phenotype_Table.xlsx",
+    CPIC_TABLE_PREFIX + "CYP2B6_Diplotype_Phenotype_Table.xlsx",
+    CPIC_TABLE_PREFIX + "CYP2C19_Diplotype_Phenotype_Table.xlsx",
+    CPIC_TABLE_PREFIX + "CYP2C9_Diplotype_Phenotype_Table.xlsx",
+    CPIC_TABLE_PREFIX + "CYP2D6_Diplotype_Phenotype_Table.xlsx",
+    CPIC_TABLE_PREFIX + "CYP3A5_Diplotype_Phenotype_Table.xlsx",
+    CPIC_TABLE_PREFIX + "DPYD_Diplotype_Phenotype_Table.xlsx",
+    CPIC_TABLE_PREFIX + "NUDT15_Diplotype_Phenotype_Table.xlsx",
+    CPIC_TABLE_PREFIX + "RYR1_Diplotype_Phenotype_Table.xlsx",
+    CPIC_TABLE_PREFIX + "SLCO1B1_Diplotype_Phenotype_Table.xlsx",
+    CPIC_TABLE_PREFIX + "TPMT_Diplotype_Phenotype_Table.xlsx",
+    CPIC_TABLE_PREFIX + "UGT1A1_Diplotype_Phenotype_Table.xlsx",
+    CPIC_TABLE_PREFIX + "ABCG2_Diplotype_Phenotype_Table.xlsx",
+    CPIC_TABLE_PREFIX + "G6PD_Diplotype_Phenotype_Table.xlsx",
+    CPIC_TABLE_PREFIX + "NAT2_Diplotype_Phenotype_Table.xlsx",
+)
+REVIEWED_DATA_SOURCES = (
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE126nnn/GSE126575/suppl/GSE126575_venomseq_25venoms-vs-imr32_counts.csv.gz",
+    "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE126575&targ=gsm&form=text&view=brief",
+    "https://www.mdpi.com/article/10.3390/toxins16060276/s1",
 )
 
 
@@ -172,9 +200,11 @@ def validate_external_source(url: object) -> None:
     if (
         url not in (CPIC_PREFIX + "data.tsv", CPIC_PREFIX + "LICENSE.md")
         and url not in ZENODO_SOURCES
+        and url not in CPIC_WORKBOOK_SOURCES
+        and url not in REVIEWED_DATA_SOURCES
     ):
         raise ReleaseError(
-            "unsupported external source; only the pinned CPIC and workbook files are accepted"
+            "unsupported external source; only exact reviewed source URLs are accepted"
         )
 
 
@@ -248,8 +278,15 @@ def validate_manifest(value: object) -> None:
         elif obj.get("kind") == "external_source":
             relative_path(obj.get("cache_path"))
             validate_external_source(obj.get("source_url"))
-            checksum = "md5" if obj["source_url"] in ZENODO_SOURCES else "git_blob"
-            if "source_path" in obj or "accession" in obj or checksum not in obj:
+            if (
+                "source_path" in obj
+                or "accession" in obj
+                or (obj["source_url"] in ZENODO_SOURCES and "md5" not in obj)
+                or (
+                    obj["source_url"] in (CPIC_PREFIX + "data.tsv", CPIC_PREFIX + "LICENSE.md")
+                    and "git_blob" not in obj
+                )
+            ):
                 raise ReleaseError(
                     "external source requires its pinned provider checksum and cache path"
                 )

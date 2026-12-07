@@ -400,7 +400,33 @@ class TransportTests(unittest.TestCase):
             with self.subTest(candidate=candidate), self.assertRaises(pub.ReleaseError):
                 pub.validate_manifest(candidate)
         self.external(zenodo=True)
-        self.assertEqual(len(pub.ZENODO_SOURCES), 13)
+        self.assertEqual(len(pub.ZENODO_SOURCES), 18)
+
+    def test_reviewed_source_files_require_exact_url_size_and_sha256(self):
+        row = self.external()
+        del row["git_blob"]
+        with self.assertRaises(pub.ReleaseError):
+            pub.validate_manifest(self.manifest)
+        for url in (*pub.CPIC_WORKBOOK_SOURCES, *pub.REVIEWED_DATA_SOURCES):
+            row["source_url"] = url
+            pub.validate_manifest(self.manifest)
+            for changed in (url.replace("https://", "http://"), url + "#other", url + "&token=x"):
+                with self.subTest(url=changed), self.assertRaises(pub.ReleaseError):
+                    pub.validate_external_source(changed)
+            for field in ("sha256", "size_bytes"):
+                candidate = copy.deepcopy(self.manifest)
+                del candidate["objects"][0][field]
+                with self.subTest(field=field), self.assertRaises(pub.ReleaseError):
+                    pub.validate_manifest(candidate)
+        for url in (
+            pub.CPIC_TABLE_PREFIX + "CYP4F2_Diplotype_Phenotype_Table.xlsx",
+            pub.CPIC_WORKBOOK_SOURCES[0].replace("2026-10-26", "2026-10-27"),
+            pub.REVIEWED_DATA_SOURCES[0].replace("GSE126575", "GSE126576"),
+            pub.REVIEWED_DATA_SOURCES[1].replace("view=brief", "view=full"),
+            pub.REVIEWED_DATA_SOURCES[2] + "/other",
+        ):
+            with self.subTest(url=url), self.assertRaises(pub.ReleaseError):
+                pub.validate_external_source(url)
 
     def test_missing_external_source_is_fetched_once_and_regular_blob_is_reverified(self):
         row = self.external(zenodo=True)

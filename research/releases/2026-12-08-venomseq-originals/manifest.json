@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "repo_id": "edithatogo/rare-omics-atlas",
+  "release_id": "2026-12-08-venomseq-originals",
+  "source_repository": "https://github.com/edithatogo/rare-omics-atlas",
+  "purpose": "Preserve exact previously acquired GSE126575 processed counts and public assay metadata; no scientific analysis",
+  "source_receipts": [
+    "research/qualification/t06-input-readiness-2026-12-02.json",
+    "research/qualification/t06-source-readiness-2026-12-02.json"
+  ],
+  "source_policy_review_date": "2026-12-08",
+  "upstream_policy_urls": [
+    "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+    "https://www.ncbi.nlm.nih.gov/home/about/policies/"
+  ],
+  "source_article": "https://doi.org/10.3390/toxins15070451",
+  "objects": [
+    {
+      "kind": "external_source",
+      "cache_path": "venomseq/GSE126575/GSE126575_venomseq_25venoms-vs-imr32_counts.csv.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE126nnn/GSE126575/suppl/GSE126575_venomseq_25venoms-vs-imr32_counts.csv.gz",
+      "path_in_repo": "bronze/geo/GSE126575/GSE126575_venomseq_25venoms-vs-imr32_counts.csv.gz",
+      "local_path": "venomseq/GSE126575/GSE126575_venomseq_25venoms-vs-imr32_counts.csv.gz",
+      "size_bytes": 3039015,
+      "sha256": "1877765d38ca56f6e1fc1c18965647222f6e026eb6821ec7b9a3dcaaceb003d4",
+      "redistribution_basis": "Public GEO/NCBI use and distribution policy plus inspected source-specific scope; contributor rights and source attribution retained; no accession-specific Creative Commons licence invented",
+      "hash_origin": "Computed on the prior complete download recorded in the source receipt; not a provider-supplied checksum",
+      "source_record": "GSE126575"
+    },
+    {
+      "kind": "external_source",
+      "cache_path": "venomseq/GSE126575/GSE126575_gsm_brief_2026-12-01.txt",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE126575&targ=gsm&form=text&view=brief",
+      "path_in_repo": "bronze/geo/GSE126575/GSE126575_gsm_brief_2026-12-01.txt",
+      "local_path": "venomseq/GSE126575/GSE126575_gsm_brief_2026-12-01.txt",
+      "size_bytes": 588248,
+      "sha256": "5d7c6c616b85e765c545affeca1a2cf0dbd5ade5fb20c945e94843d4cf741bd2",
+      "redistribution_basis": "Public GEO/NCBI use and distribution policy plus inspected source-specific scope; contributor rights and source attribution retained; no accession-specific Creative Commons licence invented",
+      "hash_origin": "Computed on the prior complete download recorded in the source receipt; not a provider-supplied checksum",
+      "source_record": "GSE126575",
+      "source_retrieved_at_utc": "2026-12-01T22:30:26.568989+00:00",
+      "source_identity": "Exact mutable-response snapshot; a changed response requires separately reviewed pins"
+    },
+    {
+      "kind": "metadata",
+      "source_path": "research/releases/2026-12-08-venomseq-originals/NOTICE.md",
+      "path_in_repo": "releases/2026-12-08-venomseq-originals/NOTICE.md",
+      "local_path": "NOTICE.md",
+      "size_bytes": 2373,
+      "sha256": "33b7f96feecb3b762509564faf62131c60f717e0c59cb09e1064b2e3a098d240",
+      "redistribution_basis": "Original source-bound release notice preserving upstream attribution, source rights and scientific boundaries"
+    }
+  ]
+}
