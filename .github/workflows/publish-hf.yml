@@ -1,6 +1,10 @@
 name: Publish reviewed medallion release
 
 on:
+  workflow_run:
+    workflows: ['Strict CI']
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       release:
@@ -10,19 +14,19 @@ on:
         default: '2026-11-22'
         options: ['2026-11-22', '2026-11-25-v01']
       target:
-        description: Registered owner device and native OS
+        description: Hosted V01 metadata or registered owner device and native OS
         required: true
         type: choice
         default: macos-arm64
-        options: [macos-arm64, windows-x64, linux-x64]
+        options: [hosted-v01, macos-arm64, windows-x64, linux-x64]
 permissions:
   contents: read
 concurrency:
-  group: hf-publication-${{ inputs.target }}
+  group: hf-publication-rare-omics-atlas
   cancel-in-progress: false
 jobs:
   publish:
-    if: github.repository == 'edithatogo/rare-venomics' && github.ref == 'refs/heads/main' && (inputs.release == '2026-11-22' || inputs.release == '2026-11-25-v01')
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'edithatogo/rare-venomics' && github.ref == 'refs/heads/main' && (inputs.target == 'macos-arm64' || inputs.target == 'windows-x64' || inputs.target == 'linux-x64') && (inputs.release == '2026-11-22' || inputs.release == '2026-11-25-v01')
     runs-on: ${{ fromJSON(inputs.target == 'macos-arm64' && '["self-hosted","macOS","ARM64","rare-omics-local"]' || inputs.target == 'windows-x64' && '["self-hosted","Windows","X64","rare-omics-local"]' || '["self-hosted","Linux","X64","rare-omics-local"]') }}
     timeout-minutes: 60
     steps:
@@ -64,4 +68,105 @@ jobs:
           name: atlas-hf-receipt-${{ github.run_id }}
           path: ${{ runner.temp }}/atlas-hf-receipt-${{ github.run_id }}.json
           if-no-files-found: warn
+          retention-days: 14
+
+  # oidc-v01-initial-activation-2026-12
+  # This credential lane covers only the already-reviewed public V01 release.
+  hosted-v01:
+    if: >-
+      github.repository_id == '1467227964' &&
+      github.repository == 'edithatogo/rare-venomics' &&
+      github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'workflow_dispatch' && inputs.target == 'hosted-v01') ||
+      (github.event_name == 'workflow_run' &&
+      github.event.workflow_run.head_repository.id == 1467227964 &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.path == '.github/workflows/ci.yml' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_sha == github.sha))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    env:
+      SOURCE_REVISION: ${{ github.sha }}
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+      - name: Select only the reviewed V01 metadata activation
+        id: activation
+        env:
+          SELECTED_RELEASE: ${{ inputs.release }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_REVISION"
+          test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$SOURCE_REVISION"
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_run" ]]; then
+            # Automatic once, on introduction of the marker, not every future edit.
+            git show HEAD^:.github/workflows/publish-hf.yml > "$RUNNER_TEMP/previous-publish.yml"
+            if grep -Fq '  # oidc-v01-initial-activation-2026-12' "$RUNNER_TEMP/previous-publish.yml"; then
+              echo 'publish=false' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          else
+            test "$GITHUB_EVENT_NAME" = workflow_dispatch
+            test "$SELECTED_RELEASE" = 2026-11-25-v01
+            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$SOURCE_REVISION&event=push&status=success&per_page=20" \
+              | jq -e --arg sha "$SOURCE_REVISION" 'any(.workflow_runs[]; .head_sha == $sha and .head_branch == "main" and .event == "push" and .conclusion == "success" and .head_repository.id == 1467227964)' >/dev/null
+          fi
+          printf '%s  %s\n' \
+            '4e0fcc255351e5b557d731916413d55e8dd5bb61789733c1c1cb99ecb97db7b6' \
+            'research/releases/2026-11-25-v01/manifest.json' | sha256sum -c -
+          echo 'publish=true' >> "$GITHUB_OUTPUT"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        if: steps.activation.outputs.publish == 'true'
+        with:
+          version: '0.13.13'
+          enable-cache: false
+      - name: Qualify the locked publisher and exact release without Hub credentials
+        if: steps.activation.outputs.publish == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv sync --project tools/hf-release --frozen --python 3.15.2
+          uv run --project tools/hf-release --frozen python -m unittest discover -s tools/hf-release/tests -v
+          uv run --project tools/hf-release --frozen python tools/hf-release/publisher.py \
+            --manifest research/releases/2026-11-25-v01/manifest.json --root . \
+            --data-root "$RUNNER_TEMP/v01-unused-cache" --source-revision "$SOURCE_REVISION" \
+            --receipt "$RUNNER_TEMP/v01-oidc-dry-run.json"
+      - name: Publish reviewed V01 metadata through repository-scoped OIDC
+        if: steps.activation.outputs.publish == 'true'
+        env:
+          HF_OIDC_RESOURCE: datasets/edithatogo/rare-omics-atlas
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$SOURCE_REVISION"
+          uv run --project tools/hf-release --frozen python tools/hf-release/publisher.py \
+            --manifest research/releases/2026-11-25-v01/manifest.json --root . \
+            --data-root "$RUNNER_TEMP/v01-unused-cache" --source-revision "$SOURCE_REVISION" \
+            --receipt "$RUNNER_TEMP/v01-oidc-upload.json" --upload --no-overwrite
+      - name: Preserve publication or failure receipts
+        if: always() && steps.activation.outputs.publish == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: v01-oidc-public-metadata-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/v01-oidc-dry-run.json
+            ${{ runner.temp }}/v01-oidc-upload.json
+          if-no-files-found: error
           retention-days: 14
