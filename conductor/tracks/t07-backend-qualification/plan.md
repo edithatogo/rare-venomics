@@ -209,7 +209,7 @@ status change.
 
 ### 5 December — established independent sample QC comparator
 
-The [MethylAid candidate](../../../research/qualification/t07-methylaid-comparator-2026-12-05.md) reuses published HM450-specific control and detection criteria and the exact previously qualified technical fixture. Native MethylAid diagnostics are separate from pOOBAH and the existing combined usable-M rule; preserve the failed 95% candidate, no threshold relaxation or sample admission. Only the narrow technical comparator job runs on free hosted infrastructure; no new production dependency or repeat of accepted scale workloads. Actual native and strict/review/receiving evidence pending. Qualify before selecting a prospective study-level sample policy.
+The [received MethylAid technical comparator](../../../research/qualification/t07-methylaid-comparator-2026-12-05.md) reuses published HM450-specific control and detection criteria and the exact previously qualified technical fixture. Native MethylAid diagnostics are separate from pOOBAH and the existing combined usable-M rule; preserve the failed 95% candidate, no threshold relaxation or sample admission. Only the narrow technical comparator job runs on free hosted infrastructure; no new production dependency or repeat of accepted scale workloads. PR #107 actual native and strict runs passed on the candidate and receiving main (native 47523134598; strict 47523134590); the 8 December receipt reconciles this already executed scope. Prospective scientific sample-policy selection remains open.
 
 ### 7 December — shared research evidence envelope for the synthetic receiving replay
 

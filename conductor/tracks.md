@@ -1,6 +1,6 @@
 # Dependency-ordered tracks
 
-Updated 5 December 2026. **Bounded executable work is recorded; complete scientific tracks are not claimed.** Stable track IDs are retained, but T07 selection/qualification moves ahead of every consuming analysis.
+Updated 8 December 2026. **Bounded executable work is recorded; complete scientific tracks are not claimed.** Stable track IDs are retained, but T07 selection/qualification moves ahead of every consuming analysis.
 
 | Execution stage | Track / milestone | Requires | Current state |
 |---|---|---|---|
@@ -23,7 +23,7 @@ See [dependencies.json](dependencies.json) for task-level prerequisites and [set
 
 ## Parallel scientific stream — Toxinology
 
-[V01 — source reconciliation and incremental clinical information](tracks/v01-toxinology/index.md) ([issue #30](https://github.com/edithatogo/rare-omics-atlas/issues/30)) is **in progress for metadata intake; clinical analysis not executed**. Next acquisition target is actual original/expanded eAtlas retrieval, followed by descriptive quality and overlap assessment. Method qualification, institutional determination as applicable, N0/N1 and appropriate device acceptance precede inference. T06 remains the existing cross-stream bridge, not a duplicate. T00/T08/T09 shared capabilities apply where relevant; no dependency on the rare-disease methylation-specific scientific gates. Keep existing execution priority for T01/T07/T02. Machine-readable V01 entries are appended without changing existing milestones or the three T01/T07 scope strings in draft PR #28. The [acquisition and release record](tracks/v01-toxinology/acquisition.md) records actual retrieval and explicit holds. V01 metadata publication is independent of clinical inference.
+[V01 — source reconciliation and incremental clinical information](tracks/v01-toxinology/index.md) ([issue #30](https://github.com/edithatogo/rare-omics-atlas/issues/30)) is **in progress for metadata intake; clinical analysis not executed**. Next acquisition target is actual original/expanded eAtlas retrieval, followed by descriptive quality and overlap assessment. Method qualification, institutional determination as applicable, N0/N1 and appropriate device acceptance precede inference. T06 remains the existing cross-stream bridge, not a duplicate. T00/T08/T09 shared capabilities apply where relevant; no dependency on the rare-disease methylation-specific scientific gates. Keep existing execution priority for T01/T07/T02. Machine-readable V01 entries retain their independent source and scientific prerequisites; PR #28 is historical received work. The [acquisition and release record](tracks/v01-toxinology/acquisition.md) records actual retrieval and explicit holds. V01 metadata publication is independent of clinical inference.
 
 ## Comparative Venomics
 
@@ -54,7 +54,7 @@ V01 prerequisites, animal evidence and appropriate device acceptance. See the
 
 - [x] [T07d — native QC and curated GCT successor](archive/t07d_native_qc_20261123/index.md): predeclared semantics, one functional producer correction, real C regressions and all complete-universe v2 comparisons passed. Independent review and all 34 strict candidate gates passed; archived for this bounded technical contract. Actual committing-hook and hosted outcomes are recorded in the integration PR. Original v1 failure preserved.
 
-- [~] [T09 — Minimal GitHub–Hugging Face medallion](tracks/t09_hf_medallion_20261122/index.md): reviewed publisher/workflows, 14-object catalogue publication and six-object V01 OIDC publication complete; estate registered. The source-bound three-archive hosted mirror and manifest-driven input/analysis/output pipeline are being qualified. Full T09 remains open.
+- [~] [T09 — Minimal GitHub–Hugging Face medallion](tracks/t09_hf_medallion_20261122/index.md): all three original GEO archives, seven registered release envelopes, notices, T07 synthetic replay and 20-object engineering output publication are verified; repeat reuse is observed. Two engineering/reference cells passed and 164 scientific cells remain held. Full T09 stays open for the denied canonical estate correction and newly selected source publications. [Actual receipts and permission dispositions](../research/qualification/acquisition-admission-2026-12-08/README.md).
 - [x] [T01.09a — ontology context in the existing catalogue](tracks/t01-sources/plan.md): accepted source-bound MONDO reference dictionary and Uberon/CL metadata consumer over 2,532 memberships; 17 mappings/eight active terms, provenance, unknowns and original literals preserved. Strict/hook/hosted checks and independent review passed in PR #23. [Exact receiving evidence](../research/qualification/ontology-context-2026-11-24.md); patient semantic qualification, scientific benefit and parent admission remain open. Broader resources stay assigned to existing T01/T03/T04/T05 tasks.
 - [x] [T07.03e — bounded native Reactome v98 receiver](tracks/t07-backend-qualification/plan.md): actual 2,178-pathway synthetic operation and independent artifact/BH review passed in PR #23. Raw native probability-domain failure is preserved; clinical pathway selection and the parent method remain open.
 - Completed: [T08 API catalogue](archive/t08_catalogue_20261122/index.md), independently reviewed and archived before T09.
@@ -103,7 +103,7 @@ Next bounded synthetic N1 v0.2 receiver (T07.03g, pending native execution and r
 | T01.09a public catalogue ontology context | Complete for the accepted bounded metadata consumer; PR #23 merged | T01 retains patient/selected-reference qualification; T03/T04/T05 separately test scientific benefit. Unneeded resources do not block admission |
 | T07 selected preprocessing/QC method | Named synthetic/raw-Q and explicit native QC v2 technical boundaries pass; original v1 failure preserved | T07 owner qualifies selected native R/Bioconductor preprocessing and scientific rules, then receives applicable actual-device evidence; alternate C/Rust precision work only for a demonstrated consumer need |
 | T01 analysis admission / T07 protocol freeze | Only after cohort and applicable governance requirements pass | T01 owner records the institutional determination; T07 owner freezes the selected method and N1 |
-| T00 conditional owner-device fallback / T09 original raw mirror | Local-only archives and authenticated transport remain unavailable | Retain the trusted local fallback for this actual transport need; eligible hosted tasks do not wait for owner-device access |
+| T09 original raw mirror / canonical estate | Three exact original archives and current notices verified through hosted OIDC; estate connector direct/PR writes denied | Preserve completed transport. Only the existing estate row needs an authenticated write route; optional owner-device fallback is not a blocker of eligible hosted work |
 | T02, then a justified T03 or T05 | Blocked until their named data, method, device and N1 receipts pass | Receiving scientific track owner; do not substitute a code test or metadata publication |
 | T04 / T06 / optional ports | Conditional, outside the initial clinical critical path | Selected track owner; activate only for the adequate data or concrete capability need in its specification |
 
@@ -259,3 +259,7 @@ closes its historical credential hold; the first complete automated analysis
 loop is the selected synthetic T07 receiving/Gold projection. Exact pipeline
 acceptance is recorded after its actual hosted execution and immutable output
 read-back.
+
+### 8 December — acquisition and admission reconciled
+
+The [independent reconciliation](../research/qualification/acquisition-admission-2026-12-08/README.md) receives the actual three-archive mirror, seven registered releases, engineering output and repeated no-op, and the already successful PR #107 MethylAid comparator. Fresh catalogue acquisition completed 29/29 accessions and 114/114 requests; file listings are not full original-file acquisition. The 341-assay declaration ledger still has 257 held, 84 review-scope exclusions and zero scientifically admitted cohorts. N1 remains unfrozen. Current HF estate write denial is distinct from the working atlas OIDC publisher; broad original-source selection and actual scientific evidence remain with the existing owners.

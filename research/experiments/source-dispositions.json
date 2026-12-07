@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "record_type": "source_artifact_dispositions",
-  "source_revision": "3a5da8abf8f0086d30fee682d31c1d4d8c8d62b3",
+  "source_revision": "652f78bdec2781545a9acdba6526ce3ab169d34e",
   "purpose": "Finite object/publication decisions for the reviewed engineering pipeline, not a second scientific readiness or licence registry.",
   "rights_registry": {
     "path": "research/registries/dataset-rights.json",
@@ -29,7 +29,8 @@
       "id": "2026-11-22-metadata-subset",
       "manifest": "research/releases/2026-11-22/hub-staging/staging-publication-manifest.json",
       "manifest_sha256": "3b5ab3a3dee81a48f42c10844d6b87f8ef75613e034f0d10b96e7026292f51c4",
-      "mode": "reuse"
+      "mode": "reuse",
+      "revision": "3f1cb8e64d8e31e7e40773441ba6266714569d05"
     },
     {
       "id": "2026-12-08-geo-originals",
@@ -53,12 +54,50 @@
       "id": "2026-11-25-v01",
       "manifest": "research/releases/2026-11-25-v01/manifest.json",
       "manifest_sha256": "4e0fcc255351e5b557d731916413d55e8dd5bb61789733c1c1cb99ecb97db7b6",
-      "mode": "reuse"
+      "mode": "reuse",
+      "revision": "f1d26042e9b1c4d087b84ef709ba5bbab3811e94"
     },
     {
       "id": "2026-12-08-pipeline-notices",
       "manifest": "research/releases/2026-12-08-pipeline-notices/manifest.json",
       "manifest_sha256": "a57f78e97965d232a6aa526a3e8e1c60c280928c78131d8e84b25363c0f14fc9",
+      "mode": "reuse",
+      "revision": "d942d13b421aa25b50903229aee1a19f8ecf4926"
+    },
+    {
+      "id": "2026-12-08-lysosomal-additional",
+      "manifest": "research/releases/2026-12-08-lysosomal-additional/manifest.json",
+      "manifest_sha256": "8f700d71f436ea1bad6d8421a1d60f06d63c08ab9a5f2df83e063216da06109f",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-cellosaurus-reference",
+      "manifest": "research/releases/2026-12-08-cellosaurus-reference/manifest.json",
+      "manifest_sha256": "40546d1c69eaf868983b4b1d6da0c835fc4e5398dd0ccbab9dccae6af9f5dcdf",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-cpic-diplotypes",
+      "manifest": "research/releases/2026-12-08-cpic-diplotypes/manifest.json",
+      "manifest_sha256": "5d2c6394c514557f0c3e2a00dd9d48b4fbb73f3a5d99d86f63c022fe96eab956",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-venomseq-originals",
+      "manifest": "research/releases/2026-12-08-venomseq-originals/manifest.json",
+      "manifest_sha256": "fface523674a2acff02b09c3679725990cf674f91bc681f26657ccab07c50eda",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-skin-supplement",
+      "manifest": "research/releases/2026-12-08-skin-supplement/manifest.json",
+      "manifest_sha256": "9feee4b501e6ed3a66af06395886930c8438a539cafea0198b4ff6f6bc92e7f6",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-acquisition-notices",
+      "manifest": "research/releases/2026-12-08-acquisition-notices/manifest.json",
+      "manifest_sha256": "b8c258305297aabaa1554a1bfddd3d395f3f7c9b224259f5b7576f0a3d1de47b",
       "mode": "publish"
     }
   ],
@@ -621,20 +660,24 @@
     {
       "source_id": "CPIC_diplotype_workbooks",
       "artifact_scope": "15 exact received reference workbooks; one additional reference identity held; other 769 catalogue entries metadata-only",
-      "release_selection": "pending_source_specific_release_decision",
-      "reason": "Full byte pins and reference parsing are available, but the corpus receipt does not establish the exact files' redistribution licence. Do not inherit the two-file GitHub change-history CC0 declaration or treat known-call replay as clinical admission.",
+      "release_selection": "registered_publish",
+      "reason": "Official CPIC-specific licensing and pharmacogene-table pages checked 8 December 2026 establish CC0 for CPIC-curated content including the 15 exactly identified workbooks. This basis is independent of the change-history GitHub licence. Preserve attribution and exact editions; unresolved source identity 1405723 stays excluded, and broader ClinPGx/PharmGKB/PharmVar rights are not inferred.",
       "source_evidence": [
         {
           "path": "research/registries/t06-cpic-corpus-pins-2026-12-06.json",
           "git_blob": "8fd175f12dc369f81a2e847a0e032421cc67b76f",
           "sha256": "849a9f953f2ff4d17e9772bfcff4bcf65ebfe0d2d56e4dc5447a5801dbf4e777"
+        },
+        {
+          "path": "research/releases/2026-12-08-cpic-diplotypes/NOTICE.md",
+          "sha256": "6579c49c878bea6b1fdf18421ea235838af3c74268b39b47cc18e3ee72b616d2"
         }
       ],
       "scientific_readiness_milestones": [
         "T06.pgx_reference",
         "T06.pgx_benchmark"
       ],
-      "registered_release": null,
+      "registered_release": "2026-12-08-cpic-diplotypes",
       "original_files": 15,
       "original_bytes": 2209435,
       "genes": [
@@ -657,7 +700,7 @@
       "unresolved_reference_ids": [
         1405723
       ],
-      "next_action": "Use the existing T06 source owner to resolve the exact file/notice scope, retain attribution and select a bounded release; no patient or prescribing inference."
+      "next_action": "Execute the registered source-bound release and retain immutable whole-object read-back; source scientific readiness stays with the existing milestones."
     },
     {
       "source_id": "CPIC_SQL_database_dump",
@@ -701,8 +744,8 @@
     {
       "source_id": "Lysosomal_five_additional_workbooks",
       "artifact_scope": "Five further CC BY 4.0 workbooks from Zenodo 13905094 and 19193703",
-      "release_selection": "eligible_manifest_preparation",
-      "reason": "Their structural inspection and explicit source licences support bounded original-file preservation. This first release selects the original 13; the five additional objects need a separate complete size/SHA-256/MD5 manifest assembled from the retained inspection receipt before activation. No new blanket ethics or author-permission gate is inferred.",
+      "release_selection": "registered_publish",
+      "reason": "Five exact size/SHA256/MD5 pins recovered from the retained structure receipt and matched to current official CC BY 4.0 record metadata. A separate manifest now selects the originals with source attribution; publication needs actual immutable read-back.",
       "source_evidence": [
         {
           "path": "research/registries/lysosomal-additional-workbook-allowlist-2026-12-05.json",
@@ -711,38 +754,46 @@
         },
         {
           "path": "research/qualification/lysosomal-workbook-structure-receipt-2026-12-05.md"
+        },
+        {
+          "path": "research/releases/2026-12-08-lysosomal-additional/NOTICE.md",
+          "sha256": "0ef46162d028e4f131e508366c33f5f1a89eb18a670fd9272bf7a461e30167a6"
         }
       ],
       "scientific_readiness_milestones": [
         "T01.analysis_admission"
       ],
-      "registered_release": null,
+      "registered_release": "2026-12-08-lysosomal-additional",
       "original_files": 5,
       "scientific_boundary": "nMOST S2 and S5 have the same measured cells despite different workbook bytes; preserve the one source family rather than claim independent replication."
     },
     {
       "source_id": "Cellosaurus_lysosomal_reference_projection",
       "artifact_scope": "Minimised version-57.0 public reference records for 59 primary model IDs",
-      "release_selection": "eligible_manifest_preparation",
-      "reason": "The received reference projection has source identity, CC BY 4.0 terms and attribution. A selected retained-artifact manifest can preserve it; original full responses are not assumed retained. The reference projection does not create a workbook-sample-to-cell-line join.",
+      "release_selection": "registered_publish",
+      "reason": "The exact existing minimised reference receipt is selected with CC BY 4.0 attribution and full byte pins. Original API responses are not selected, and no workbook-sample-to-cell-line join is inferred.",
       "source_evidence": [
         {
           "path": "research/qualification/lysosomal-cellosaurus-reference-receipt-2026-12-06.json",
           "git_blob": "20ce901eed248fc19643fd8d2ee0c9a0a3b72ac3",
           "sha256": "c9220c359ca99100b275c76268d3bad542808cb338e9392c0486bd4f4a6ff9cb"
+        },
+        {
+          "path": "research/releases/2026-12-08-cellosaurus-reference/NOTICE.md",
+          "sha256": "81ca8e3cd2f7f5993dc2db4c5fd11d20a6e5e031c315f78914de3b048dfa956e"
         }
       ],
       "scientific_readiness_milestones": [
         "T01.reference_assets"
       ],
-      "registered_release": null,
+      "registered_release": "2026-12-08-cellosaurus-reference",
       "scientific_boundary": "59 public model IDs and 192 matched workbook keys are different denominators; source-reference agreement does not establish cultures or genotype for every measurement."
     },
     {
       "source_id": "GSE126575_VenomSeq",
       "artifact_scope": "Pinned processed counts and 192-assay public metadata in an IMR-32 cell-line deposit",
-      "release_selection": "eligible_manifest_preparation",
-      "reason": "Affirmative GEO source policy and actual source pins support bounded source-bound preservation. The current plan keeps the exact existing source receipt; prepare a dedicated original-file manifest and notices before adding transport. The real descriptive 150-contrast analysis remains a separate unfrozen T06 protocol.",
+      "release_selection": "registered_publish",
+      "reason": "Exact previously acquired counts and 192-assay GEO metadata pins are selected under the documented source-specific public GEO policy. Mutable metadata responses must match the historical whole-byte pin or receive a separately reviewed revision. The descriptive 150-contrast protocol remains unfrozen.",
       "source_evidence": [
         {
           "path": "research/qualification/t06-input-readiness-2026-12-02.json",
@@ -751,12 +802,16 @@
         },
         {
           "path": "conductor/tracks/t06-toxin/n1.md"
+        },
+        {
+          "path": "research/releases/2026-12-08-venomseq-originals/NOTICE.md",
+          "sha256": "33b7f96feecb3b762509564faf62131c60f717e0c59cb09e1064b2e3a098d240"
         }
       ],
       "scientific_readiness_milestones": [
         "T06.results"
       ],
-      "registered_release": null,
+      "registered_release": "2026-12-08-venomseq-originals",
       "count_bytes": 3039015,
       "count_sha256": "1877765d38ca56f6e1fc1c18965647222f6e026eb6821ec7b9a3dcaaceb003d4",
       "metadata_bytes": 588248,
@@ -784,19 +839,23 @@
     {
       "source_id": "Skin_article_supplement",
       "artifact_scope": "Original MDPI supplementary ZIP with verified member CRC and PDF structure",
-      "release_selection": "eligible_manifest_preparation",
-      "reason": "The article/supplement CC BY 4.0 and exact original-byte pin support a source-bound attributed release. No numerical skin response study or human clinical validity is admitted by preserving the supplement.",
+      "release_selection": "registered_publish",
+      "reason": "The exact original supplementary ZIP and source attribution are selected under the documented CC BY 4.0 article/supplement scope. Preserve all original bytes; no numerical response study, human linkage or clinical validity inferred.",
       "source_evidence": [
         {
           "path": "research/qualification/t06-input-readiness-2026-12-02.json",
           "git_blob": "85bc4d2842f6dc5ff64dd75ed5280ce91617cfa3",
           "sha256": "ba04466b947118da25594edb529b7a25f3299e661d5f80ce3d8a5e27f3cf992b"
+        },
+        {
+          "path": "research/releases/2026-12-08-skin-supplement/NOTICE.md",
+          "sha256": "913e2c84caedc9dcd03c51668c7b3a60a6b39b2b7cfa5971d9de28ec8256aa16"
         }
       ],
       "scientific_readiness_milestones": [
         "T06.toxicology_sources"
       ],
-      "registered_release": null,
+      "registered_release": "2026-12-08-skin-supplement",
       "original_bytes": 1280254,
       "sha256": "e7f4db9bca5d6fba5538491c1c109245f5792ce91d69a075b36d242c596db1f2"
     },
@@ -883,13 +942,16 @@
       "source_id": "Catalogue_future_allowlisted_projection",
       "artifact_scope": "New normalised factual catalogue tables and acquisition interpretation",
       "release_selection": "eligible_bounded_generated_output",
-      "reason": "The owner authorises retention/publication of the existing allowlisted projection. An actual future acquisition must retain its output bytes and failure/result receipt; the historical 7 December smoke-run hashes alone are not retained data. The present adapter audits the published snapshot without claiming a new source fetch.",
+      "reason": "Fresh exact-main acquisition 47859547649 retained five allowlisted output tables in artifact 16077767183, with verified SHA256/size pins. The 29 accessions/114 requests passed; this is metadata acquisition, not full source-file acquisition. Current HF adapter still audits the immutable November snapshot. The December projection has not yet been published.",
       "source_evidence": [
         {
           "path": "research/acquisition-orchestration-2026-12-07.md"
         },
         {
           "path": "tools/catalogue/README.md"
+        },
+        {
+          "path": "research/qualification/acquisition-admission-2026-12-08/receipt.json"
         }
       ],
       "scientific_readiness_milestones": [
@@ -954,5 +1016,6 @@
       ],
       "registered_release": null
     }
-  ]
+  ],
+  "publication_receipt": "research/qualification/acquisition-admission-2026-12-08/receipt.json"
 }

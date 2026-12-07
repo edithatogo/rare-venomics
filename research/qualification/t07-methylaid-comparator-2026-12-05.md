@@ -1,4 +1,4 @@
-# T07 — independent HM450 sample QC comparator (candidate)
+# T07 — independent HM450 sample QC comparator (technical execution received)
 
 5 December 2026. Base `f2c91d3fee7a6f4227f5ae883bf2e19f4927b7a3`. Following the owner's
 direction to resolve the actual remaining scientific gates,
@@ -82,3 +82,23 @@ current-base strict/native-hook/privacy/dependency/provider/review
 plus actual comparator and receiving-main results before closure.
 This is a comparator test, not a validated clinical sample policy.
 No scientific milestone, N1 or actual cohort admission changed.
+
+## 8 December — receive previously completed execution
+
+The preparation-time pending status above is superseded by actual
+[PR #107](https://github.com/edithatogo/rare-venomics/pull/107) results. Candidate
+`901bb6161dcf14b05554d731f60c67740cf4ae14` passed
+[native 47521590742](https://github.com/edithatogo/rare-venomics/actions/runs/47521590742)
+and [Strict CI 47521590712](https://github.com/edithatogo/rare-venomics/actions/runs/47521590712).
+Receiving main `c6ec7e1fdc84516726e743ab4bcd0c428a3bedd0` passed
+[native 47523134598](https://github.com/edithatogo/rare-venomics/actions/runs/47523134598)
+and [Strict CI 47523134590](https://github.com/edithatogo/rare-venomics/actions/runs/47523134590).
+Receiving job `145683651760` records successful exact technical-pair reception,
+native comparator execution and aggregate diagnostic preservation. The current
+test is byte-identical (Git blob `eceb5941cdc3904b199efe0239daaaea5086d1f2`);
+only the workflow harden-runner pin subsequently advanced. This is receipt of
+already executed work, not a fresh comparator run.
+
+The bounded technical comparator is received. The failed 95% combined criterion,
+prospective scientific sample-policy selection, actual cohort QC, institutional
+decision and unfrozen N1 remain unchanged. No human cohort is admitted.

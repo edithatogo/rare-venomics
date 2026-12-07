@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "repo_id": "edithatogo/rare-omics-atlas",
+  "release_id": "2026-12-08-skin-supplement",
+  "source_repository": "https://github.com/edithatogo/rare-omics-atlas",
+  "purpose": "Preserve the exact previously acquired published skin-study supplementary ZIP under CC BY 4.0; no donor-aware or numerical analysis",
+  "source_receipt": "research/qualification/t06-input-readiness-2026-12-02.json",
+  "source_policy_review_date": "2026-12-08",
+  "source_article": "https://www.mdpi.com/2072-6651/16/6/276",
+  "upstream_license": "CC-BY-4.0",
+  "upstream_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "objects": [
+    {
+      "kind": "external_source",
+      "cache_path": "toxinology/mdpi/toxins16060276/toxins16060276_s1.zip",
+      "source_url": "https://www.mdpi.com/article/10.3390/toxins16060276/s1",
+      "path_in_repo": "bronze/toxinology/mdpi/toxins16060276/toxins16060276_s1.zip",
+      "local_path": "toxinology/mdpi/toxins16060276/toxins16060276_s1.zip",
+      "size_bytes": 1280254,
+      "sha256": "e7f4db9bca5d6fba5538491c1c109245f5792ce91d69a075b36d242c596db1f2",
+      "redistribution_basis": "Publisher article declares CC-BY-4.0 and identifies this exact s1 supplement; prior byte inspection found no contrary file-specific notice; original content unchanged and author attribution retained",
+      "hash_origin": "Computed on the prior complete download recorded in the source receipt; not a provider-supplied checksum"
+    },
+    {
+      "kind": "metadata",
+      "source_path": "research/releases/2026-12-08-skin-supplement/NOTICE.md",
+      "path_in_repo": "releases/2026-12-08-skin-supplement/NOTICE.md",
+      "local_path": "NOTICE.md",
+      "size_bytes": 1975,
+      "sha256": "913e2c84caedc9dcd03c51668c7b3a60a6b39b2b7cfa5971d9de28ec8256aa16",
+      "redistribution_basis": "Original source-bound release notice preserving upstream attribution, source rights and scientific boundaries"
+    }
+  ]
+}

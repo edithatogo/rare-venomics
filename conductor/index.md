@@ -17,6 +17,7 @@ The owner authorises continued bounded implementation, API catalogue and GitHubâ
 - [Literature map](../research/literature/README.md)
 - [Experiments and publication bundles](../research/experiment-publication-plan.md)
 - [Executable Hub arrival graph, factor plans and source dispositions](../research/experiments/README.md)
+- [Acquisition, publication and scientific admission reconciliation](../research/qualification/acquisition-admission-2026-12-08/README.md)
 - [Observed Trusted Publisher acceptance](../research/qualification/hf-trusted-publisher-2026-12-08/README.md)
 - [Backend audit](../research/methylation-backend-audit.md)
 - [Rust additions and SeSAMe-rust assessment](../research/rust-port-roadmap.md)
