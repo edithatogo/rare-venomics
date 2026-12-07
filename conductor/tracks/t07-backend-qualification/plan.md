@@ -214,3 +214,15 @@ The [MethylAid candidate](../../../research/qualification/t07-methylaid-comparat
 ### 7 December — shared research evidence envelope for the synthetic receiving replay
 
 Use the [retrospective T07 receiving evidence bundle](../../../research/qualification/t07-synthetic-native-receiving-2026-12-07/README.md) as the first actual consumer of the central research evidence standard. It preserves an observed repeat of the accepted #136 exact-byte receiving check, its versioned input/parameter/environment references, the observed aggregate output and separately identified attempt, plus the exact shared renderer's BPMN/Mermaid/lineage ER sources. Both central verification and deterministic diagram regeneration were actually performed. The original source artifact is still ephemeral; no durable mirror, N1 freeze, numerical requalification or scientific admission. No new verifier, consumer dependency or automatic publication. Apply this envelope to later material runs at their existing receiving boundaries, and preserve separate source and publication gates.
+
+### 7 December — research evidence envelope received through #140
+
+The [engineering receiving archive](../../archive/engineering_receiving_20261207/index.md)
+records the unchanged #141 envelope delivered through #140 and actual
+passing receiving-main verification. The existing run definition, attempt,
+result, parameters, environment and BPMN/Mermaid/lineage sources retain
+their original identities; later integration does not rewrite that replay.
+This is evidence packaging for the observed synthetic receiver, not a new
+numerical fit or method qualification. The original artifact remains
+ephemeral. T07 scientific QC, production ingestion, selected-method/workload,
+source/institutional and N1 requirements remain open at their existing scope.

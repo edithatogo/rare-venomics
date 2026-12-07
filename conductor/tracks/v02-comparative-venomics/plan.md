@@ -139,3 +139,16 @@ native-hook, independent review and receiving-main verification remain
 required. This increment does not change the scientific milestones.
 
 **Formatting-only successor, 7 December.** Hosted run [47797719956](https://github.com/edithatogo/rare-venomics/actions/runs/47797719956) failed solely at python-format. Retrieved artifact 16049727190 (191,813 bytes; SHA-256 50e49e161d2d9e358658089ac0c4835e182524ba3b146c127c15b04dfcbd665d, ZIP CRC pass), and its python-format.log identifies only the new context module. Split the compared identity and URI into named locals; no changed projection meaning. Actual local eight-test replay passed, 30/30 statements and 14/14 branches; exact output remains 4,446 bytes and SHA-256 3c0b2c720b381ed71983b696656657a000d983f2b8fea6d7760f6f358a528293. Local Ruff executable unavailable; hosted format acceptance remains required. Preserve the failed prior run.
+
+### 7 December — Darwin Core context receiving record
+
+The [bounded engineering archive](../../archive/engineering_receiving_20261207/index.md)
+records the final #142 receiving outcome for the unchanged #139 context
+payload; #139 is superseded for delivery, not independently merged.
+Original source bytes, formatting failure and deterministic replay remain
+recorded above. The output contains eight source metadata records and two
+source taxon identifiers, with independent-animal count null and scientific
+admission false. Final-main checks passed for this bounded engineering
+reception. V02.animal_evidence and the V01-owned clinical comparison remain
+held on source-supported units/linkage, rights, method and their scientific
+requirements; no physical specimen or human-exposure identity is inferred.

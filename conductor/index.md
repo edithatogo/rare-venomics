@@ -47,7 +47,7 @@ The [machine-readable V01 milestones](dependencies.json) are independent of meth
 
 ## Execution rule
 
-Schedule ready milestones, not numeric track labels. T00 context enables T01 discovery and a synthetic/committed-corpus backend baseline. Patient-data inference requires T01 analysis admission, the selected T07 backend, actual target-device qualification and an analysis-specific N1 freeze. Optional Rust ports and unneeded model layers remain separate branches.
+Schedule ready milestones, not numeric track labels. T00 context enables T01 discovery and a synthetic/committed-corpus backend baseline. Patient-data inference requires T01 analysis admission, the selected T07 backend, actual revision-bound qualification on the eligible hosted route or documented approved fallback and an analysis-specific N1 freeze. Optional Rust ports and unneeded model layers remain separate branches.
 
 A source manifest, completed code test, statistical acceptance and an institutional decision are different receipts. Never satisfy a missing criterion by renaming it. When an external prerequisite is unavailable, record its owner, resolution and affected downstream milestones; continue independent authorised work.
 
