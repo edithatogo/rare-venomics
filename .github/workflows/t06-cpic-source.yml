@@ -1,0 +1,515 @@
+name: T06 pharmacogenomic reference qualification
+
+on:
+  pull_request:
+    paths:
+      - 'research/releases/2026-12-06-cpic-change-history/source-manifest.json'
+      - '.github/workflows/t06-cpic-source.yml'
+      - 'tools/catalogue/src/bin/pgx-reference.rs'
+      - 'tools/catalogue/tests/pgx_reference.rs'
+      - 'scripts/pgx_reference_compare.jq'
+      - 'research/registries/t06-cpic-corpus-pins-2026-12-06.json'
+      - 'scripts/pgx_cpic_catalogue.jq'
+      - 'scripts/pgx_cpic_corpus.sh'
+      - 'scripts/pgx_cpic_fidelity.sh'
+      - 'scripts/pgx_cpic_native_replay.sh'
+      - 'scripts/tests/test_pgx_cpic_native_replay.sh'
+      - 'scripts/pgx_cpic_literal_compare.jq'
+      - 'scripts/tests/test_pgx_cpic_fidelity.sh'
+      - 'scripts/tests/test_pgx_cpic_literal_compare.sh'
+      - 'scripts/tests/test_pgx_cpic_catalogue.sh'
+      - 'scripts/tests/test_pgx_cpic_corpus.sh'
+      - 'scripts/tests/test_pgx_reference_compare.sh'
+      - 'scripts/pgx_workbook_reference.py'
+      - 'scripts/tests/test_pgx_workbook_reference.py'
+      - 'scripts/tests/test_pgx_panel_profile.py'
+      - 'scripts/lysosomal_workbook_design.py'
+      - 'scripts/lysosomal_workbook_structure.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-reference-replay:
+    if: >-
+      github.repository == 'edithatogo/rare-venomics' &&
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' ||
+      github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify the two pinned CPIC source objects (no publication)
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          manifest='research/releases/2026-12-06-cpic-change-history/source-manifest.json'
+          receipt="$RUNNER_TEMP/t06-cpic-source-receipt.json"
+          jq -n --arg revision "$GITHUB_SHA" --arg manifest_hash "$(sha256sum "$manifest" | cut -d ' ' -f 1)" \
+            '{schema_version:1, status:"held_until_verified", source_revision:$revision, manifest_sha256:$manifest_hash, publication:false, scientific_acceptance:false}' > "$receipt"
+          jq -e '.source_revision == "bb3fe1ff0513e1bd3aac396ef273ccfeb1601137" and .source_repository == "https://github.com/cpicpgx/cpic-data" and .license == "CC0-1.0" and (.objects | length == 2) and ([.objects[].source_file] | sort == ["LICENSE.md","data.tsv"])' "$manifest" > /dev/null
+          for file in data.tsv LICENSE.md; do
+            url="https://raw.githubusercontent.com/cpicpgx/cpic-data/bb3fe1ff0513e1bd3aac396ef273ccfeb1601137/$file"
+            curl --fail --silent --show-error --proto '=https' --connect-timeout 15 --max-time 60 --max-filesize 131072 --output "$work/$file" "$url"
+            expected_size=$(jq -er --arg file "$file" '.objects[] | select(.source_file == $file) | .size_bytes' "$manifest")
+            expected_hash=$(jq -er --arg file "$file" '.objects[] | select(.source_file == $file) | .sha256' "$manifest")
+            expected_blob=$(jq -er --arg file "$file" '.objects[] | select(.source_file == $file) | .git_blob' "$manifest")
+            test "$(wc -c < "$work/$file")" -eq "$expected_size"
+            test "$(sha256sum "$work/$file" | cut -d ' ' -f 1)" = "$expected_hash"
+            test "$(git hash-object "$work/$file")" = "$expected_blob"
+          done
+          grep -Fq 'CC0 1.0 Universal' "$work/LICENSE.md"
+          jq --argjson objects "$(jq '.objects' "$manifest")" '.status="source_bytes_verified" | .objects=$objects' "$receipt" > "$work/receipt.json"
+          mv "$work/receipt.json" "$receipt"
+          cat "$receipt"
+      - name: Preserve qualification receipt (not source payload)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: t06-cpic-source-receipt-${{ github.sha }}
+          path: ${{ runner.temp }}/t06-cpic-source-receipt.json
+          if-no-files-found: error
+          retention-days: 14
+
+  native-known-call-replay:
+    if: >-
+      github.repository == 'edithatogo/rare-venomics' &&
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' ||
+      github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Replay the pinned human PGx reference through the native consumer
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          receipt="$RUNNER_TEMP/t06-native-pgx-replay.json"
+          source_url='https://raw.githubusercontent.com/PharmGKB/PharmCAT/41f21b71886b961b24a00344ef2dad2387aaa0c9/src/main/resources/org/pharmgkb/pharmcat/phenotype/CYP3A5.json'
+          source_hash='3de2ece47c53cbd8923d35e233312b9bedfa6ffffdb27667e6ea441f60088a13'
+          source_version='2026-07-13-11-40'
+          jq -n --arg revision "$GITHUB_SHA" --arg url "$source_url" --arg hash "$source_hash" --arg version "$source_version" \
+            '{schema_version:1,status:"held_until_verified",source_revision:$revision,source_url:$url,expected_sha256:$hash,table_version:$version,scientific_acceptance:false,publication:false}' > "$receipt"
+          curl --fail --silent --show-error --proto '=https' --connect-timeout 15 --max-time 60 --max-filesize 131072 --output "$work/source.json" "$source_url"
+          test "$(wc -c < "$work/source.json")" -eq 7014
+          test "$(sha256sum "$work/source.json" | cut -d ' ' -f 1)" = "$source_hash"
+          test "$(git hash-object "$work/source.json")" = 'ba8c52e155d7c214e236aba316eaf1dcb06496db'
+          jq -e --arg version "$source_version" '.gene == "CYP3A5" and .version == $version and (.diplotypes | length == 21) and ([.diplotypes[].phenotype] | unique | length == 5)' "$work/source.json" > /dev/null
+          rustup toolchain install 1.95.0 --profile minimal
+          export CARGO_TARGET_DIR="$work/target"
+          cargo +1.95.0 build --locked --manifest-path tools/catalogue/Cargo.toml --bin pgx-reference
+          binary="$CARGO_TARGET_DIR/debug/pgx-reference"
+          mapfile -t rows < <(jq -c '.diplotypes[]' "$work/source.json")
+          test "${#rows[@]}" -eq 21
+          cases=0
+          for row in "${rows[@]}"; do
+            pair=$(jq -er '.diplotype' <<< "$row")
+            label=$(jq -er '.phenotype' <<< "$row")
+            IFS=/ read -r left right <<< "$pair"
+            for query in "$pair" "$right/$left"; do
+              "$binary" --reference "$work/source.json" --sha256 "$source_hash" --source-version "$source_version" --diplotype "$query" > "$work/result.json"
+              jq -e --arg query "$query" --arg pair "$pair" --arg label "$label" --arg hash "$source_hash" --arg version "$source_version" \
+                '.status == "reference_match" and .gene == "CYP3A5" and .query_diplotype == $query and .source_diplotype == $pair and .phenotype == $label and .input_sha256 == $hash and .source_version == $version and .reference_rows == 21 and .analysis_admitted == false and .source_claims_verified == false' "$work/result.json" > /dev/null
+              cases=$((cases + 1))
+            done
+          done
+          test "$cases" -eq 42
+          "$binary" --reference "$work/source.json" --sha256 "$source_hash" --source-version "$source_version" --diplotype '*999999/*999999' > "$work/result.json"
+          jq -e '.status == "unmapped" and .phenotype == null and .source_diplotype == null and .analysis_admitted == false' "$work/result.json" > /dev/null
+          "$binary" --reference "$work/source.json" --sha256 "$source_hash" --source-version "$source_version" --diplotype '*1/.' > "$work/result.json"
+          jq -e '.status == "unsupported" and .phenotype == null and .source_diplotype == null and .analysis_admitted == false' "$work/result.json" > /dev/null
+          jq --argjson cases "$cases" --arg compiler "$(rustc +1.95.0 --version)" --arg binary_hash "$(sha256sum "$binary" | cut -d ' ' -f 1)" \
+            '.status="source_table_replay_passed" | .source_rows=21 | .exact_lookup_invocations=$cases | .unknown_checks=2 | .compiler=$compiler | .binary_sha256=$binary_hash | .independent_clinical_validation=false' "$receipt" > "$work/receipt.json"
+          mv "$work/receipt.json" "$receipt"
+          cat "$receipt"
+      - name: Preserve aggregate replay receipt (not source rows)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: t06-native-pgx-replay-${{ github.sha }}
+          path: ${{ runner.temp }}/t06-native-pgx-replay.json
+          if-no-files-found: error
+          retention-days: 14
+
+  primary-cpic-source-probe:
+    if: >-
+      github.repository == 'edithatogo/rare-venomics' &&
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' ||
+      github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Exercise the invented-input source comparison contract
+        run: |
+          bash scripts/tests/test_pgx_reference_compare.sh
+          python3 -m unittest discover -s scripts/tests -p 'test_pgx*.py' -v
+      - name: Reconcile the primary and bundled CYP3A5 source tables
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          receipt="$RUNNER_TEMP/t06-primary-cpic-probe.json"
+          url='https://api.cpicpgx.org/v1/diplotype'
+          source_url='https://raw.githubusercontent.com/PharmGKB/PharmCAT/41f21b71886b961b24a00344ef2dad2387aaa0c9/src/main/resources/org/pharmgkb/pharmcat/phenotype/CYP3A5.json'
+          source_hash='3de2ece47c53cbd8923d35e233312b9bedfa6ffffdb27667e6ea441f60088a13'
+          jq -n --arg revision "$GITHUB_SHA" --arg url "$url" --arg date "$(date -u +%FT%TZ)" \
+            --arg source "$source_url" --arg hash "$source_hash" \
+            '{schema_version:2,status:"held_until_verified",source_revision:$revision,url:$url,retrieved_at:$date,query:{genesymbol:"CYP3A5",select:["genesymbol","diplotype","diplotypekey","generesult"],order:"diplotype.asc",limit:1000},bundled_source_url:$source,bundled_sha256:$hash,live_api_release_unverified:true,publication:false,scientific_acceptance:false}' > "$receipt"
+          status=0
+          curl --fail --silent --show-error --proto '=https' --connect-timeout 15 --max-time 60 --max-filesize 2097152 \
+            --get --data-urlencode 'genesymbol=eq.CYP3A5' --data-urlencode 'select=genesymbol,diplotype,diplotypekey,generesult' \
+            --data-urlencode 'order=diplotype.asc' --data-urlencode 'limit=1000' --header 'Prefer: count=exact' \
+            --dump-header "$work/headers" --output "$work/primary.json" "$url" || status=$?
+          if test "$status" -ne 0 || ! jq -e 'type == "array" and length > 0 and length < 1000' "$work/primary.json" > /dev/null; then
+            jq --argjson status "$status" '.status="held_access_or_schema" | .curl_exit=$status' "$receipt" > "$work/receipt.json"
+            mv "$work/receipt.json" "$receipt"
+            cat "$receipt"
+            exit 0
+          fi
+          rows=$(jq 'length' "$work/primary.json")
+          range=$(awk 'tolower($1)=="content-range:" {sub(/\r$/, "", $NF); value=$NF} END {print value}' "$work/headers")
+          jq --arg hash "$(sha256sum "$work/primary.json" | cut -d ' ' -f 1)" \
+            --argjson bytes "$(wc -c < "$work/primary.json")" --argjson rows "$rows" --arg range "$range" \
+            '.sha256=$hash | .bytes=$bytes | .rows=$rows | .content_range=$range | .status="held_incomplete_range"' "$receipt" > "$work/receipt.json"
+          mv "$work/receipt.json" "$receipt"
+          if test "$range" != "0-$((rows - 1))/$rows"; then
+            cat "$receipt"
+            exit 0
+          fi
+          curl --fail --silent --show-error --proto '=https' --connect-timeout 15 --max-time 60 --max-filesize 131072 --output "$work/bundled.json" "$source_url"
+          test "$(wc -c < "$work/bundled.json")" -eq 7014
+          test "$(sha256sum "$work/bundled.json" | cut -d ' ' -f 1)" = "$source_hash"
+          test "$(git hash-object "$work/bundled.json")" = 'ba8c52e155d7c214e236aba316eaf1dcb06496db'
+          if jq -e --slurpfile primary "$work/primary.json" -f scripts/pgx_reference_compare.jq "$work/bundled.json" > "$work/comparison.json"; then
+            jq --slurpfile comparison "$work/comparison.json" \
+              '.status=$comparison[0].status | .query_complete_at_retrieval=true | .comparison=$comparison[0]' "$receipt" > "$work/receipt.json"
+          else
+            jq '.status="held_invalid_reference_keys" | .query_complete_at_retrieval=true' "$receipt" > "$work/receipt.json"
+          fi
+          mv "$work/receipt.json" "$receipt"
+          # Compare the separately qualified dated workbook to the same complete primary response.
+          workbook_url='https://files.cpicpgx.org/data/report/2026-10-26/diplotype_phenotype/CYP3A5_Diplotype_Phenotype_Table.xlsx'
+          workbook_hash='c3ed80d15a2def3b4cfdba635437f8e52ab436a920bbf6712288e4f904498ae1'
+          jq --arg url "$workbook_url" --arg hash "$workbook_hash" \
+            '.workbook_semantics={status:"held_primary_schema",reference_role:"dated_primary_workbook",source_url:$url,expected_sha256:$hash,expected_bytes:5335,edition:"2026-10-26",artifact_id:1405719,publication:false,scientific_acceptance:false}' "$receipt" > "$work/receipt.json"
+          mv "$work/receipt.json" "$receipt"
+          if jq -e '.status == "exact_source_agreement" or .status == "source_disagreement"' "$receipt" > /dev/null; then
+            state='held_workbook_transfer_or_identity'
+            if curl --fail --silent --show-error --proto '=https' --connect-timeout 15 --max-time 60 --max-filesize 5335 --output "$work/dated.xlsx" "$workbook_url" &&
+              test "$(wc -c < "$work/dated.xlsx")" -eq 5335 &&
+              test "$(sha256sum "$work/dated.xlsx" | cut -d ' ' -f 1)" = "$workbook_hash"; then
+              state='held_workbook_projection'
+              if PYTHONPATH=scripts python3 - "$work/dated.xlsx" "$work/dated.json" <<'PY'
+          import json
+          import sys
+          import zipfile
+          from itertools import islice
+          from pathlib import Path
+
+          from lysosomal_workbook_design import iter_rows, literal, prepare
+          from lysosomal_workbook_structure import sheet_targets, xml
+          from pgx_workbook_reference import project_diplotypes
+
+          source, output = map(Path, sys.argv[1:])
+          with zipfile.ZipFile(source) as book:
+              # Exact hash checked against the prior CRC-valid, bounded archive receipt.
+              sheets, strings = prepare(book)
+              selected = [target for name, state, target in sheet_targets(book)
+                          if name == "Diplotypes" and state == "visible"]
+              if len(selected) != 1 or sheets.get("Diplotypes") != selected[0]:
+                  raise ValueError("unexpected visible diplotype worksheet identity")
+              target = selected[0]
+              xml(book, target)  # Reject unsupported XML declarations before streaming.
+              rows = list(islice(iter_rows(book, target, strings), 1001))
+              if len(rows) > 1000 or any(token[2] is not None or token[0] == "e"
+                                         for _, cells in rows for token in cells.values()):
+                  raise ValueError("worksheet size, formula or error-cell hold")
+              projected = project_diplotypes(
+                  (number, {column: literal(token) for column, token in cells.items()})
+                  for number, cells in rows
+              )
+          output.write_text(json.dumps(projected), encoding="utf-8")
+          PY
+              then
+                state='held_workbook_comparison'
+                if jq -e --arg reference_version '2026-10-26' --slurpfile primary "$work/primary.json" \
+                  -f scripts/pgx_reference_compare.jq "$work/dated.json" > "$work/dated-comparison.json"; then
+                  jq --slurpfile comparison "$work/dated-comparison.json" \
+                    '.workbook_semantics.status=$comparison[0].status | .workbook_semantics.source_bytes_verified=true | .workbook_semantics.comparison=$comparison[0]' "$receipt" > "$work/receipt.json"
+                  mv "$work/receipt.json" "$receipt"
+                  state=''
+                fi
+              fi
+            fi
+            if test -n "$state"; then
+              jq --arg state "$state" '.workbook_semantics.status=$state' "$receipt" > "$work/receipt.json"
+              mv "$work/receipt.json" "$receipt"
+            fi
+          fi
+          cat "$receipt"
+      - name: Preserve source comparison disposition only
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: t06-primary-cpic-probe-${{ github.sha }}
+          path: ${{ runner.temp }}/t06-primary-cpic-probe.json
+          if-no-files-found: error
+          retention-days: 14
+
+  primary-cpic-workbook:
+    if: >-
+      github.repository == 'edithatogo/rare-venomics' &&
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' ||
+      github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        gene: [CYP3A5, TPMT, NUDT15, DPYD]
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Discover and qualify one dated primary pharmacogene workbook
+        shell: bash
+        env:
+          GENE: ${{ matrix.gene }}
+        run: |
+          set -euo pipefail
+          umask 077
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          receipt="$RUNNER_TEMP/t06-primary-cpic-workbook.json"
+          api='https://api.cpicpgx.org/v1/file_status'
+          case "$GENE" in CYP3A5|TPMT|NUDT15|DPYD) ;; *) exit 2 ;; esac
+          filename="${GENE}_Diplotype_Phenotype_Table.xlsx"
+          jq -n --arg revision "$GITHUB_SHA" --arg api "$api" --arg date "$(date -u +%FT%TZ)" --arg gene "$GENE" --arg filename "$filename" \
+            '{schema_version:1,status:"held_until_verified",source_revision:$revision,api:$api,retrieved_at:$date,query:{entityids:$gene,type:"DIPLOTYPE_PHENOTYPE",filename:$filename,limit:10},publication:false,scientific_acceptance:false,live_database_version_unverified:true}' > "$receipt"
+          status=0
+          curl --fail --silent --show-error --proto '=https' --connect-timeout 15 --max-time 60 --max-filesize 131072 \
+            --get --data-urlencode "entityids=cs.{$GENE}" --data-urlencode 'type=eq.DIPLOTYPE_PHENOTYPE' \
+            --data-urlencode "filename=eq.$filename" \
+            --data-urlencode 'select=id,entityids,type,filename,url,latest_change' --data-urlencode 'limit=10' \
+            --header 'Prefer: count=exact' --dump-header "$work/headers" --output "$work/files.json" "$api" || status=$?
+          if test "$status" -ne 0; then
+            jq --argjson status "$status" '.status="held_metadata_access" | .curl_exit=$status' "$receipt" > "$work/receipt.json"
+            mv "$work/receipt.json" "$receipt"
+            cat "$receipt"
+            exit 0
+          fi
+          range=$(awk 'tolower($1)=="content-range:" {sub(/\r$/, "", $NF); value=$NF} END {print value}' "$work/headers")
+          jq --arg range "$range" --arg hash "$(sha256sum "$work/files.json" | cut -d ' ' -f 1)" \
+            '.metadata_sha256=$hash | .metadata_range=$range | .status="held_metadata_identity"' "$receipt" > "$work/receipt.json"
+          mv "$work/receipt.json" "$receipt"
+          if test "$range" != '0-0/1' || ! jq -e --arg gene "$GENE" --arg filename "$filename" '
+          type == "array" and length == 1 and
+          all(.[]; (.id | type) == "number" and .entityids == [$gene] and
+          .type == "DIPLOTYPE_PHENOTYPE" and .filename == $filename and
+          (.latest_change | type) == "string" and (.latest_change | length) > 0 and
+          (.url | type) == "string" and (.url | test("^https://files\\.cpicpgx\\.org/data/report/[0-9]{4}-[0-9]{2}-[0-9]{2}/diplotype_phenotype/" + $gene + "_Diplotype_Phenotype_Table\\.xlsx$")))
+          ' "$work/files.json" > /dev/null; then
+            cat "$receipt"
+            exit 0
+          fi
+          url=$(jq -er '.[0].url' "$work/files.json")
+          jq --slurpfile file "$work/files.json" '.artifact=$file[0][0] | .status="held_workbook_transfer"' "$receipt" > "$work/receipt.json"
+          mv "$work/receipt.json" "$receipt"
+          status=0
+          curl --fail --silent --show-error --proto '=https' --connect-timeout 15 --max-time 60 --max-filesize 2097152 --output "$work/source.xlsx" "$url" || status=$?
+          if test "$status" -ne 0; then
+            jq --argjson status "$status" '.curl_exit=$status' "$receipt" > "$work/receipt.json"
+            mv "$work/receipt.json" "$receipt"
+            cat "$receipt"
+            exit 0
+          fi
+          # Inspect the container only; never execute workbook content, formulas, or links.
+          python3 - "$work/source.xlsx" "$receipt" <<'PY'
+          import hashlib
+          import json
+          import sys
+          import zipfile
+          from pathlib import Path, PurePosixPath
+
+          source, receipt_path = map(Path, sys.argv[1:])
+          receipt = json.loads(receipt_path.read_text())
+          data = source.read_bytes()
+          receipt.update(workbook_bytes=len(data), workbook_sha256=hashlib.sha256(data).hexdigest(),
+                         status="held_workbook_structure")
+          try:
+              with zipfile.ZipFile(source) as archive:
+                  entries = archive.infolist()
+                  names = [entry.filename for entry in entries]
+                  if not (0 < len(data) <= 2 * 1024 * 1024 and
+                          0 < len(entries) <= 512 and len(set(names)) == len(names) and
+                          sum(entry.file_size for entry in entries) <= 16 * 1024 * 1024 and
+                          all(not PurePosixPath(name).is_absolute() and ".." not in PurePosixPath(name).parts
+                              and "\\" not in name and not name.lower().endswith("vbaproject.bin")
+                              and not name.lower().startswith("xl/externallinks/") for name in names) and
+                          {"[Content_Types].xml", "xl/workbook.xml"}.issubset(names) and
+                          any(name.startswith("xl/worksheets/sheet") and name.endswith(".xml") for name in names) and
+                          archive.testzip() is None):
+                      raise ValueError("workbook archive contract")
+                  receipt.update(status="dated_workbook_bytes_observed_not_admitted",
+                                 zip_members=len(entries), uncompressed_bytes=sum(entry.file_size for entry in entries))
+          except (zipfile.BadZipFile, RuntimeError, ValueError, OSError) as exc:
+              receipt["structure_hold"] = type(exc).__name__
+          receipt_path.write_text(json.dumps(receipt, indent=2) + "\n")
+          PY
+          # Reuse the existing literal reader, only after exact prior source identity.
+          PYTHONPATH=scripts python3 - "$work/source.xlsx" "$receipt" "$GENE" <<'PY'
+          import json
+          import sys
+          import xml.etree.ElementTree as ET
+          import zipfile
+          from itertools import islice
+          from pathlib import Path
+
+          from lysosomal_workbook_design import iter_rows, literal, prepare
+          from lysosomal_workbook_structure import sheet_targets, xml
+          from pgx_workbook_reference import profile_diplotypes
+
+          source, receipt_path = map(Path, sys.argv[1:3])
+          gene = sys.argv[3]
+          receipt = json.loads(receipt_path.read_text())
+          pins = {
+              "CYP3A5": (1405719, 5335, "c3ed80d15a2def3b4cfdba635437f8e52ab436a920bbf6712288e4f904498ae1"),
+              "TPMT": (1405731, 29239, "d4940877c682e7a30ff3e180710b23b64f34418018536a758dd5eeccc491211a"),
+              "NUDT15": (1405725, 10516, "a32bb38898006838544f21c209b2889f6acac6ecb1ed3c17a7b9c91614078399"),
+              "DPYD": (1405721, 79493, "3634bd0ad1f92d2ac7a3acc081a840c6f72b02027bb78b3cc556e9e9401fbfa8"),
+          }
+          artifact_id, size, digest = pins[gene]
+          expected_url = (
+              "https://files.cpicpgx.org/data/report/2026-10-26/diplotype_phenotype/"
+              f"{gene}_Diplotype_Phenotype_Table.xlsx"
+          )
+          profile = {"status": "held_pinned_source_identity", "native_support_admitted": False,
+                     "scientific_acceptance": False}
+          if (receipt.get("status") == "dated_workbook_bytes_observed_not_admitted" and
+              receipt["artifact"]["id"] == artifact_id and receipt["artifact"]["url"] == expected_url and
+              receipt["workbook_bytes"] == size and receipt["workbook_sha256"] == digest):
+              try:
+                  with zipfile.ZipFile(source) as book:
+                      sheets, strings = prepare(book)
+                      selected = [target for name, state, target in sheet_targets(book)
+                                  if name == "Diplotypes" and state == "visible"]
+                      if len(selected) != 1 or sheets.get("Diplotypes") != selected[0]:
+                          raise ValueError("unexpected visible worksheet")
+                      target = selected[0]
+                      xml(book, target)
+                      rows = list(islice(iter_rows(book, target, strings), 10001))
+                      if len(rows) > 10000 or any(token[2] is not None or token[0] == "e"
+                                                  for _, cells in rows for token in cells.values()):
+                          raise ValueError("worksheet budget, formula or error-cell hold")
+                      # Score occupancy only, not the value or an activity-score interpretation.
+                      projected = []
+                      for number, cells in rows:
+                          row = {column: literal(token) for column, token in cells.items()}
+                          score = cells.get(2)
+                          if number > 1 and score is not None and score[1] not in (None, ""):
+                              row[2] = "present"
+                          projected.append((number, row))
+                      profile = profile_diplotypes(projected, gene)
+                      profile["pinned_source_verified"] = True
+              except (ValueError, KeyError, ET.ParseError, zipfile.BadZipFile, RuntimeError, OSError) as exc:
+                  profile = {"status": "held_workbook_profile", "error_type": type(exc).__name__,
+                             "pinned_source_verified": True, "native_support_admitted": False,
+                             "scientific_acceptance": False}
+          receipt["source_profile"] = profile
+          receipt_path.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+          PY
+          cat "$receipt"
+      - name: Preserve dated source identity and integrity receipt only
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: t06-primary-cpic-workbook-${{ matrix.gene }}-${{ github.sha }}
+          path: ${{ runner.temp }}/t06-primary-cpic-workbook.json
+          if-no-files-found: error
+          retention-days: 14
+
+  primary-cpic-corpus:
+    if: >-
+      github.repository == 'edithatogo/rare-venomics' &&
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' ||
+      github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Test catalogue and transport boundaries without network
+        run: |
+          bash scripts/tests/test_pgx_cpic_catalogue.sh
+          bash scripts/tests/test_pgx_cpic_corpus.sh
+          bash scripts/tests/test_pgx_cpic_literal_compare.sh
+          bash scripts/tests/test_pgx_cpic_fidelity.sh
+          bash scripts/tests/test_pgx_cpic_native_replay.sh
+          python3 -m unittest discover -s scripts/tests -p 'test_pgx*.py' -v
+      - name: Build shared native reference replay and verify pinned corpus
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/t06-corpus-target"
+          cargo +1.95.0 test --locked --manifest-path tools/catalogue/Cargo.toml --test pgx_reference
+          cargo +1.95.0 build --locked --manifest-path tools/catalogue/Cargo.toml --bin pgx-reference
+          PGX_REFERENCE_BINARY="$CARGO_TARGET_DIR/debug/pgx-reference" bash scripts/pgx_cpic_corpus.sh "$RUNNER_TEMP/t06-cpic-corpus.json"
+          jq -e --slurpfile pins research/registries/t06-cpic-corpus-pins-2026-12-06.json '
+            ([.files[]|select(.status=="reference_bytes_observed_not_admitted")|.id]|sort)
+              == ([$pins[0].files[]|select(.status=="reference_bytes_observed_not_admitted")|.id]|sort)
+            and all(.files[]|select(.status=="reference_bytes_observed_not_admitted");
+              .reference_fidelity.status=="exact_reference_agreement"
+              and .native_reference_replay.native_support_admitted==false
+              and (if .source_profile.simple_pairs==0 then
+                .native_reference_replay.status=="held_no_simple_rows"
+              else
+                .native_reference_replay.status=="native_reference_replay_passed"
+                and .native_reference_replay.replay.mismatches==0
+                and .native_reference_replay.replay.matching_lookups==(.source_profile.simple_pairs*2)
+              end))
+          ' "$RUNNER_TEMP/t06-cpic-corpus.json" >/dev/null
+      - name: Preserve catalogue and per-object qualification receipts only
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: t06-cpic-corpus-${{ github.sha }}
+          path: ${{ runner.temp }}/t06-cpic-corpus.json
+          if-no-files-found: error
+          retention-days: 14
