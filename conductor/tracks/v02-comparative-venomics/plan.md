@@ -97,3 +97,43 @@ identity retained. Do not duplicate the model benchmark or treat a model
 assertion as measured animal evidence. No new structural, sequence-function,
 toxin-design or activity-prediction workflow is introduced; the clinical
 comparison remains held on the existing V02/V01 requirements.
+
+
+### 7 December — bounded Darwin Core source-context preparation
+
+Use the [official Darwin Core terms](https://dwc.tdwg.org/list/) and the
+[MaterialEntityID term definition](http://rs.tdwg.org/dwc/terms/materialEntityID).
+The current terms list records the 13 October 2026 recommendation to use
+MaterialEntity / materialEntityID instead of MaterialSample / materialSampleID.
+A material entity is a physical object, not the digital record describing it;
+an occurrence and an organism are distinct entities. The NCBI taxon identifier
+and reported name are source taxonomic context, not an independently revised
+taxonomy or proof of specimen identification. The selected taxonID definition
+is versioned 2026-05-26.
+
+The bounded [source-context function](../../../scripts/venomics_dwc_context.py)
+reuses the exact existing V02 public metadata projection and parser. It
+preserves source BioSample/BioProject identity, source taxon context and
+the tissue, stage, sex and voucher literals without inferring materialEntityID,
+organismID, eventID, occurrenceID, individual count, pool members, parentage
+or human exposure linkage. Preserve the earlier Alatina source correction.
+No DwC archive, raw source download, taxonomic reassignment or scientific
+admission. The original metadata bytes remain unchanged. The first useful
+DwC/OBIS package must wait for admitted source-supported physical and
+event identities, the selected consumer's versioned schema, appropriate
+measurement semantics, rights and validation.
+
+Actual local receiving replay (Python 3.13.5, coverage 7.13.3):
+the prior source [metadata projection](../../../research/catalogue/v02/2026-11-29/metadata.json)
+SHA-256 6b4b99816322f90523ddcf53356cdeff001b1e76828d02882965e1f5c2db1233
+and Git blob 2e9f4cec236f89b42f99469a5fe864daa1c1f0de matched. The
+existing parser blob 3545cf5d4e22d4eaaaddc463014e82461a67e67d matched.
+After a missing-module RED, eight tests passed, 28/28 statements and 14/14
+branches in the new function module. The real public source-metadata replay
+returned eight metadata records and two source taxon identifiers, with null
+independent-animal count and false admission. Deterministic sorted-key,
+indent-two JSON with one trailing newline: 4,446 bytes, SHA-256
+3c0b2c720b381ed71983b696656657a000d983f2b8fea6d7760f6f358a528293.
+No output payload was committed. No new dependencies. Full hosted strict,
+native-hook, independent review and receiving-main verification remain
+required. This increment does not change the scientific milestones.
