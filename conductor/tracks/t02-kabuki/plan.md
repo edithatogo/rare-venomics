@@ -59,3 +59,31 @@ environment and institutional, sample/QC and post-QC design
 receipts, then N1. No outcome-derived cohort or covariate selection;
 hold E3 if distinct participants/native controls cannot be supported.
 No actual disease analysis or new external contact.
+
+### 7 December — bounded synthetic named-artifact receiving candidate
+
+Reuse the existing T07 native named producer, manifests and output inventory;
+do not rebuild inference or invent another artifact format. The
+[receiving verifier](../../../scripts/named_artifact_receiving.py)
+checks the 26 named payloads, all three study input manifests, the frozen
+synthetic membership and the output inventory against a summary SHA-256
+obtained from the observed workload log. It rejects extra or missing payloads,
+symlinks, inconsistent cross-links, tampering and non-synthetic declarations.
+
+For a dedicated, stable, already safely extracted **synthetic** export, with
+`SYNTHETIC_EXPORT_ROOT` and `OBSERVED_SUMMARY_SHA256` supplied independently:
+
+```sh
+PYTHONPATH=scripts python -c 'from pathlib import Path; import sys; from named_artifact_receiving import verify_named_artifacts; print(verify_named_artifacts(Path(sys.argv[1]), sys.argv[2]))' "$SYNTHETIC_EXPORT_ROOT" "$OBSERVED_SUMMARY_SHA256"
+```
+
+The candidate reuses the existing model_eval.verify_artifact implementation
+at base 8a0d944282d26d3021e37019c04aafa970c1f1f3. Eight local synthetic
+regression tests passed on Python 3.13.5 (57/57 statements and 32/32 branches
+in the new receiving module); these fixtures contain invented bytes, not
+historical native exports or real biological data. Actual native artifact
+reception, strict exact-tree hosted checks, independent review and
+receiving-main qualification are separate. This is neither source
+authentication nor numerical replay, safe archive extraction, QC acceptance,
+scientific admission or an N1 freeze. All T01/T07 and T02 scientific gates
+remain unchanged.

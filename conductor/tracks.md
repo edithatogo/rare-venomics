@@ -189,3 +189,35 @@ earlier technical receipts as actual model or scientific results.
 ### 5 December — selected-consumer-first Kabuki replication
 
 The [dated route and prior-art decision](../research/qualification/t02-replication-route-2026-12-05.md) reconciles #98's supplementary historical census against the B2/B5 revision counts and prioritises potential HM450-to-HM450 E2/E3 (GSE97362 and GSE116300). Source, biological independence, approved processing, institutional, QC and N1 gates remain open. GSE218186 EPIC reference/mask qualification is conditional on its actual consumer, not a universal prerequisite. Reuse established SeSAMe/minfi and native limma; no new harmonisation/transcript framework. The dependency graph keeps all 50 statuses and edges, scopes acceptance to the selected experiment and repeats gates for later arms. Optional model and T06 work does not block this priority. No disease effects computed.
+
+### T06 — conditional clinical toxicogenomics extension (6 December 2026)
+
+[Issue #117 and bounded T06 plan](tracks/t06-toxin/plan.md#6-december--upstream-pharmacogenomics-and-clinical-toxicogenomics-issue-117) add planned `T06.pgx_reference` and `T06.toxicology_sources` in parallel, then conditional `T06.pgx_benchmark` and `T06.clinical_susceptibility_feasibility`. Extend upstream PharmCAT through documented file inputs/outputs rather than fork. Include every previously proposed resource and the wider ClinPGx ecosystem in the [cross-condition resource assessment](tracks/t06-toxin/reference-resources.md); actual integration is deferred until separately authorised and justified by a qualified consumer. V02 owns venom reference identity, V01 clinical event/outcome records, T08 shared source conventions. No fourth stream, new dependency yet, clinical prediction, scientific admission or change to VenomSeq/original T06 and Kabuki priorities. Existing gates remain. This planning candidate is not a passed implementation receipt.
+
+### T06 native PGx reference refinement
+
+Issue #117: native data-first selected known-call lookup in existing catalogue; [candidate receipt](../research/qualification/t06-native-pgx-reference-2026-12-06.md). PharmCAT remains an isolated optional reference, not mandatory Java infrastructure. All milestone IDs, statuses and edges unchanged; no scientific acceptance, new source mirror or complex caller.
+
+### T06 — actual reference replay received
+
+Issue #117: [actual source and receiving receipt](../research/qualification/t06-primary-pgx-replay-2026-12-06.md) records #121 merged, native pinned CYP3A5 table fidelity passed and primary CPIC API access observed. `T06.pgx_reference` and `T06.toxicology_sources` are in progress, not completed; exact primary key/label reconciliation, versioned acquisition and Hub transfer remain open. All prerequisites and scientific conditional statuses unchanged. No Java runtime, clinical admission, source publication or change to original scientific priorities.
+
+T06 #122 source comparison: initial complete primary response held on schema mismatch; [observed hold and source-specific correction](../research/qualification/t06-primary-pgx-replay-2026-12-06.md) records the fourteen local regression checks. Keep both source/reference milestones in progress pending actual replay and receiving verification; clinical milestones remain conditional.
+
+T06 #122 received: [actual primary agreement and dated artifact candidate](../research/qualification/t06-primary-pgx-replay-2026-12-06.md); 21/21 keys and labels equal in complete CYP3A5 query. Native reference/source milestones remain in progress; versioned source acquisition, wider reference qualification and authorised Hub transfer still open. No scientific milestone closure or dependency-edge change.
+
+T06 #123 received: [dated primary workbook receipt and semantic replay](../research/qualification/t06-primary-pgx-replay-2026-12-06.md). Byte and archive structure qualified, actual literal-content comparison pending. Keep source/reference milestones in progress and all clinical milestones conditional; broader source acquisition and HF permission hold remain.
+
+T06 #124 received: [actual dated workbook agreement and primary panel candidate](../research/qualification/t06-primary-pgx-replay-2026-12-06.md). Three-source CYP3A5 fidelity established (21/21); bounded primary artifact qualification extended to TPMT, NUDT15 and DPYD through the existing workflow. All 54 milestone IDs/statuses/edges retained; no scientific milestone closure or Hub publication.
+
+T06 #125 received: [actual four-workbook acquisition receipt and bounded source-shape profile](../research/qualification/t06-primary-pgx-replay-2026-12-06.md). All four source bytes qualified; only CYP3A5 has full table fidelity. Three further genes require observed semantic/consumer qualification. Both active milestones remain in progress, no clinical milestone closure or Hub publication.
+
+T06 #126 actual profiles observed: [four exact-source profile receipts and formatting hold](../research/qualification/t06-primary-pgx-replay-2026-12-06.md). NUDT15 has a fully simple literal shape; TPMT and DPYD remain held for non-simple representations. Strict CI initially failed only on Python formatting; corrected candidate awaits fresh verification. No new native support or scientific milestone completion.
+
+T06 #126 merged; [corpus-first owner direction and receiving receipt](../research/qualification/t06-primary-pgx-replay-2026-12-06.md). Supersede gene-by-gene adapters with paginated catalogue census, eligible workbook acquisition, corpus-level representation profile and later shared native reference contract. Stack dependent increments; integrate serially into main with exact-base receipts. Both source/reference milestones remain in progress, all scientific holds and dependency edges retained.
+
+T06 corpus-first stack: #127 observed 785 catalogue records, 15 eligible reference workbooks acquired, one identity hold; [pinned profile candidate](../research/qualification/t06-primary-pgx-replay-2026-12-06.md). Generalised source-shape qualification is a dependent increment, not additional admitted native genes. Keep existing clinical holds and source rights, integrate serially after receiving checks.
+
+T06 #128 received: [corpus profile and shared export-fidelity candidate](../research/qualification/t06-primary-pgx-replay-2026-12-06.md). 15 pinned workbooks profiled, 107328 source rows, seven wholly simple tables; mixed/other representations remain unadmitted. Compare all selected therapeutic references with one bounded exact-range source job and aggregate class-specific dispositions. Both active milestones stay in progress, all existing clinical dependencies preserved; no per-gene adapters or publication.
+
+T06 #129 received: [corpus fidelity and shared native replay candidate](../research/qualification/t06-primary-pgx-replay-2026-12-06.md). All 15 pinned exports agreed; qualify simple reference rows in bulk with literal-only holds. No new single-call support, scientific acceptance or dependency-edge changes.

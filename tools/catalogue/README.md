@@ -170,3 +170,41 @@ absence from the withdrawn file. The runtime validates supplied declarations and
 exact joins; `source_claims_verified` and `analysis_admitted` remain false,
 participant counts remain unknown, and the assay contexts remain unchanged.
 Without `--hgnc`, the existing three-input report is unchanged.
+
+## Bounded native pharmacogenomic reference candidate
+
+`pgx-reference` is a read-only, exact known-call lookup for a qualified CYP3A5 JSON
+reference in the PharmCAT phenotype-table format. No new crate or Java runtime.
+It checks the supplied SHA-256, gene/version, row structure and unique simple
+unordered diploid allele pairs; preserves source labels and explicit unknowns.
+It does not call genotypes, infer function, generate dosing guidance, or admit
+clinical analysis. A caller-supplied digest is an integrity check, not proof
+of authenticity. No source redistribution or other genes are implied.
+
+For an approved local copy of the pinned upstream reference (see the
+[qualification receipt](../../research/qualification/t06-native-pgx-reference-2026-12-06.md)):
+
+```sh
+cargo +1.95.0 run --locked --manifest-path tools/catalogue/Cargo.toml \
+  --bin pgx-reference -- \
+  --reference /path/to/qualified/CYP3A5.json \
+  --sha256 3de2ece47c53cbd8923d35e233312b9bedfa6ffffdb27667e6ea441f60088a13 \
+  --source-version 2026-07-13-11-40 \
+  --diplotype '*1/*1'
+```
+
+Run `cargo +1.95.0 test --locked --manifest-path tools/catalogue/Cargo.toml --test pgx_reference`
+for invented-input contract tests. Actual source replay, clinical source
+qualification and scientific admission remain separate; unknown/complex calls
+must not become reference calls. No Java/PharmCAT execution required for the
+native lookup. Upstream PharmCAT remains an optional independently qualified
+comparison for complex calling, not a production dependency.
+
+### Shared aggregate reference replay
+
+`--replay --gene <expected-symbol>` checks every supplied simple reference row
+in both allele orders after a single validated table load. It emits aggregate
+counts, identity and input hash only. Additional genes are qualification-only;
+single-call lookup remains CYP3A5. The corpus workflow supplies an ephemeral
+simple-row projection only after exact primary/dated-workbook agreement and
+records non-simple rows as held. Replay is not clinical or scientific admission.
