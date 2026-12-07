@@ -9,20 +9,19 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from named_artifact_receiving import INPUTS, OUTPUTS, STUDIES, project_common_regions
 
-FIT = "\t".join(
-    [
-        "id",
-        "effect",
-        "ordinary_se",
-        "moderated_se",
-        "residual_df",
-        "moderated_df",
-        "p",
-        "bh",
-        "ci_lower",
-        "ci_upper",
-    ]
-) + "\n"
+FIT_COLUMNS = [
+    "id",
+    "effect",
+    "ordinary_se",
+    "moderated_se",
+    "residual_df",
+    "moderated_df",
+    "p",
+    "bh",
+    "ci_lower",
+    "ci_upper",
+]
+FIT = "\t".join(FIT_COLUMNS) + "\n"
 AUDIT = "region\tdiscovery_count\tcommon_count\tabsent_count\tconflicting_count\tstatus\n"
 MEMBERS = "region\tprobe\n"
 
@@ -67,9 +66,8 @@ class CommonRegionGold(unittest.TestCase):
     def pin(self):
         for name, payload in self.tables.items():
             (self.root / name).write_text(payload)
-        files = sorted(
-            [f"{s}/{n}" for s in STUDIES for n in (*INPUTS, "manifest.tsv")] + list(OUTPUTS)
-        )
+        study_files = [f"{s}/{n}" for s in STUDIES for n in (*INPUTS, "manifest.tsv")]
+        files = sorted(study_files + list(OUTPUTS))
         (self.root / "output-hashes.tsv").write_text(
             "path\tbytes\tsha256\n"
             + "".join(
