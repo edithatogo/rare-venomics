@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "record_type": "observed_historical_hosted_qualification",
+  "observed_on": "2026-12-07",
+  "source_revision": "ff19ed89b07fa700873b9d9b2e66ee89549cc8a1",
+  "pr_head": "cbd91c64f4ba34f9899e9d1ea2ab54f223998c29",
+  "prior_base": "11ce72351bfba6db344231129c95a7a182cfd4cc",
+  "refreshed_base": "b666d390ab016c023e1d9fcec8b14d9b07c22c53",
+  "run_id": 47834809743,
+  "artifact": {
+    "id": 16067055821,
+    "bytes": 1287,
+    "sha256": "99bbafc1be5151eef97e23fd7108bcba63e40ad6bfa2ceece7ef107e1c6c3ed2",
+    "members": 1,
+    "crc_passed": true
+  },
+  "status": "metadata_refresh_passed",
+  "registry_sha256": "d07604c04b5f027c1be78642b13cf15c444166828410815972a0b6e7226d0aff",
+  "cargo_lock_sha256": "ab4acfcf88a5d536ff45bf3848c2da1bcba0dcf6923a48430641061483336842",
+  "command_exit": 0,
+  "counts": {
+    "requested_accessions": 29,
+    "catalogued_accessions": 29,
+    "failed_accessions": 0,
+    "request_receipts": 114,
+    "series_assay_memberships": 2532,
+    "distinct_assay_accessions": 2465,
+    "file_metadata_rows": 4514,
+    "independent_cohorts": null
+  },
+  "elapsed_seconds": 140.817478146,
+  "outputs": [
+    {
+      "path": "datasets.jsonl",
+      "size_bytes": 37716,
+      "sha256": "0c996f2774db79b68f757aa7c4bf94be393e65d9b292728f4d1b3ae92c1c4ef2",
+      "retention": "not_retained"
+    },
+    {
+      "path": "assays.jsonl",
+      "size_bytes": 992318,
+      "sha256": "6e7680a5a66fd35380b3cf7a976e8aefb365fd69102779fb5ddf07b4289152fb",
+      "retention": "not_retained"
+    },
+    {
+      "path": "files.jsonl",
+      "size_bytes": 1089982,
+      "sha256": "6a16069b68e6759244f0005813e13cd5a5a8e964c45718c509208aa311f1b0bf",
+      "retention": "not_retained"
+    },
+    {
+      "path": "requests.jsonl",
+      "size_bytes": 70151,
+      "sha256": "85cc6019b24b77cd6252d81e4b2a6f00adff603a2f84e9a5ee6235ab251f04fd",
+      "retention": "not_retained"
+    },
+    {
+      "path": "summary.json",
+      "size_bytes": 1041,
+      "sha256": "88377a53e226f12cc36d2f3d1f2a69680b2cfa1ef29f8086b6b30035b919a92b",
+      "retention": "not_retained"
+    }
+  ],
+  "prior_strict": {
+    "run_id": 47834809483,
+    "artifact_id": 16067340470,
+    "bytes": 267332,
+    "sha256": "3a375f91a009ce8e1a30b35238c159d91e8c89273c70f28d17b3ccdf96cade7f",
+    "members": 52,
+    "crc_passed": true,
+    "status": "passed",
+    "native_hook_passed": true,
+    "merge_tree": "7250bde08b8b5f242a807cbe9d64f4c2161a5378",
+    "privacy": "success",
+    "dependency": "success",
+    "codecov_patch": "success"
+  },
+  "native_archive": {
+    "artifact_id": 15303996739,
+    "bytes": 39441568,
+    "sha256": "393dfe4d6574e3c15cc04600f24ba49edbf745ad58fd571c83b1bf9b6a0aaeaf",
+    "members": 88,
+    "crc_passed": true,
+    "expires_at": "2026-12-13T09:08:57Z",
+    "approved_durable_storage_verified": false
+  },
+  "hub": {
+    "revision": "3f1cb8e64d8e31e7e40773441ba6266714569d05",
+    "file_count": 15,
+    "recursive_entries": 23,
+    "v01_dry_run_artifact_id": 15302819606,
+    "v01_objects_verified": 6,
+    "direct_commit": "denied",
+    "pr_transfer": "denied",
+    "main_unchanged": true,
+    "open_pr_observed": false
+  },
+  "raw_cache_retained": false,
+  "scientific_admission": false,
+  "publication": false,
+  "current_head_acceptance": "pending",
+  "limitations": [
+    "Normalized observation of verified receipt, not a byte-identical reproduction of its ZIP.",
+    "File records are source-declared metadata; memberships do not identify independent biological units.",
+    "Candidate table bytes and raw cache not retained.",
+    "Earlier successful checks apply only to the earlier base and merge tree."
+  ]
+}

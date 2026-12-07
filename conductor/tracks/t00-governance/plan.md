@@ -185,3 +185,8 @@ full current-head/hook and receiving checks. The repository owner selected
 data and third-party terms remain separate. Hosted-first execution and
 workload-specific fallback rules remain in force; T00 parent/device and
 scientific acceptance are not closed by these local software results.
+
+
+### 7 December — acquisition, evidence retention and orchestration
+
+- [ ] T00/T08 bounded catalogue refresh, evidence preservation and native orchestration decision: [observed friction, options and execution plan](../../../research/acquisition-orchestration-2026-12-07.md). No new scientific dependency or completion; receive actual workload and exact current-base/main receipts.
