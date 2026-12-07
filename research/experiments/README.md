@@ -21,7 +21,7 @@ reviewed GitHub workflow and existing modules.
 | Registered release | Action and exact scope | Consumer |
 | --- | --- | --- |
 | `2026-12-08-t07-synthetic` | Publish 28 original synthetic TSVs, independent receiving contract and notice | T07 receiving and common-region Gold projection |
-| `2026-11-22-metadata-subset` | Reuse the 13-object published snapshot at `3f1cb8e64d8e31e7e40773441ba6266714569d05` | Audit the four JSONL catalogue tables |
+| `2026-11-22-metadata-subset` | Reuse the 13-object published snapshot at `3f1cb8e64d8e31e7e40773441ba6266714569d05` | Preserve the original catalogue snapshot and its accepted result |
 | `2026-12-08-geo-originals` | Publish the three previously qualified, byte-identical GEO archives and a versioned notice | Storage now; scientific E0 remains held |
 | `2026-12-08-cpic-change-history` | Publish the two exact CC0 CPIC change-history/licence files and a notice | Reference preservation only |
 | `2026-12-08-lysosomal-engineered` | Publish 13 previously byte- and structure-inspected CC BY 4.0 engineered-model workbooks and attribution | Original-file preservation only |
@@ -32,7 +32,10 @@ reviewed GitHub workflow and existing modules.
 | `2026-12-08-cpic-diplotypes` | Preserve 15 exactly identified CPIC-curated workbooks with current CPIC-specific CC0 evidence | Reference preservation only; unresolved ID 1405723 excluded |
 | `2026-12-08-venomseq-originals` | Preserve exact processed counts and the pinned public GEO metadata response | Storage only; descriptive protocol remains unfrozen |
 | `2026-12-08-skin-supplement` | Preserve the attributed original CC BY 4.0 article supplement ZIP | Source document only |
-| `2026-12-08-acquisition-notices` | Replace three current notices only against the received notice hashes; run last | Current source descriptions and attribution |
+| `2026-12-08-acquisition-notices` | Reuse the received notice snapshot at `13aff0eae005a01fecae14c74e51c922e16a2ed7` | Immutable historical source descriptions and attribution |
+| `2026-12-08-plos-supplements` | Preserve two exact CC BY 4.0 supporting workbooks for DOI 10.1371/journal.pntd.0012072 | Source preservation only; separate SEARCH/RAW files remain unselected |
+| `2026-12-08-catalogue-refresh` | Preserve the five exact reviewed December metadata outputs and original acquisition receipt | Existing catalogue audit on the four fresh JSONL tables |
+| `2026-12-08-reconciliation-notices` | Replace three current notices against the exact received acquisition-notice hashes; run last | Current source descriptions, attribution and governance scope |
 
 Each registration pins its manifest SHA-256. A publication-mode registration
 is an authorised selection, not an upload receipt. The publisher records the
@@ -102,6 +105,22 @@ registration now reuses its immutable revision so a later current-notice update
 cannot invalidate repeat verification of history. Each new source release still
 requires actual transfer/read-back; registration alone is not completion.
 
+**Bounded engineering refinement:** preserve two additional, already identified
+PLOS supporting workbooks separately from the held proteomics SEARCH
+publication. Its exact selector has been recovered; public source-path handling
+needs a separately qualified transport. Preserve the five exact December catalogue outputs already acquired
+by run `47859547649`, and direct the unchanged catalogue adapter to their four
+JSONL tables. This refresh tests integrity on the actual newer metadata; it does
+not infer new biological units or acquire the listed original files. The two
+workbooks total 1,183,612 bytes and the five tables total 2,191,208 bytes. The
+additional source/reference selection is now 26 payloads totalling 32,569,524
+bytes, with the five metadata projections counted separately. Source acquisition
+and later hosted publication/read-back retain separate receipts. The original
+November result, all previous releases and the failed first supplement attempt
+remain preserved. Scientific stage definitions and their complete held family
+remain unchanged; the E0 explanation now receives the owner's current-use
+institutional confirmation.
+
 ## Intended scientific graph and factors
 
 The plan currently contains 11 stages and 166 cells: two engineering/reference
@@ -112,7 +131,7 @@ scientific promotion follows from successful storage or a code check.
 
 | Stage | Intended structure preserved in the plan | Scientific condition |
 | --- | --- | --- |
-| E0 | Source, biological identity, native controls, age semantics and prospective QC | Actual cohort/institutional admission |
+| E0 | Source, biological identity, native controls, age semantics and prospective QC | Actual source, biological-unit and QC admission; current-use institutional determination received |
 | E2 | GSE97362 discovery; declared primary design and separate prospective sensitivities | Final estimand, age-source choice, assay/probe criteria and N1 |
 | E3 | Two candidate study cells; GSE116300 first, GSE218186 conditional | Independent admission, study-specific designs and frozen common-feature families |
 | E4 | Direct Sotos/Weaver joint contrast and frozen Kabuki effects | Shared-control covariance, independence and prospective practical margins |

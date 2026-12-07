@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "record_type": "public_safe_pride_search_selector_review",
+  "observation_date": "2026-12-08",
+  "observation_timezone": "Australia/Brisbane",
+  "project": "PXD041548",
+  "prior_source_receipt": "research/qualification/t06-input-readiness-2026-12-02.json",
+  "prior_source_receipt_sha256": "ba04466b947118da25594edb529b7a25f3299e661d5f80ce3d8a5e27f3cf992b",
+  "original_complete_source_pin": {
+    "size_bytes": 21493014,
+    "sha256": "d6a5ad7eaacb7efb3dec466fc387706cf366d47abb16c07dec889a6645d5a977",
+    "scope": "The prior receipt establishes complete acquisition of the selected SEARCH object; this review does not fetch or reverify the payload."
+  },
+  "official_file_list": {
+    "source_url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD041548/files",
+    "method": "GET",
+    "http_status": 200,
+    "redirects_allowed": false,
+    "credentials_used": false,
+    "size_bytes": 69272,
+    "sha256": "db0c1abc8260a9c767580b6dddde0690e923f055b716515d8d4caef0c3237438",
+    "matches_prior_file_list_size_and_sha256": true,
+    "inventory_entries": 61,
+    "search_entries": 1,
+    "selected_search_size_bytes": 21493014,
+    "selected_search_project_matches": true,
+    "selection_rule": "Exactly one fileCategory.value SEARCH entry; require projectAccessions to equal PXD041548 and fileSizeBytes to equal the original complete source pin.",
+    "source_selector_recovered": true,
+    "literal_filename_and_locations_retained_only_in_private_working_evidence": true,
+    "lookup_note": "The web lookup tool could not expose this JSON endpoint. One ordinary bounded no-redirect HTTPS request to that same official endpoint returned the metadata above."
+  },
+  "disclosure_boundary": {
+    "public_filename_omitted": true,
+    "public_ftp_aspera_locations_omitted": true,
+    "reason": "The literal filename and locations contain a personal-name token and run/sample-like identifiers. Preserve the original public receipt's deliberate omission; this record includes no personal token, complete FTP/Aspera URL, unique sample identifier or original machine path.",
+    "identity_role_inferred": false,
+    "interpretation": "The metadata does not establish whose name occurs in the filename or that it identifies a participant."
+  },
+  "transport_disposition": {
+    "status": "source_selector_recovered_literal_route_not_qualified_for_public_release",
+    "existing_publisher": "tools/hf-release/publisher.py",
+    "constraint": "The current publisher records literal source URLs and supports exact reviewed HTTPS sources. It does not yet qualify a metadata-selector-only transport that preserves the existing filename/path disclosure boundary.",
+    "remaining_work": "Resolve the specific source-path disclosure scope or qualify a narrowly bound selector transport before registering preservation of this object; a generic Hub destination name alone does not redact its source URL.",
+    "new_institutional_permission_required_for_this_review": false,
+    "institutional_interpretation": "Current-use institutional confirmation remains received; this remaining work is source-path disclosure and transport qualification, not a missing institutional determination."
+  },
+  "actions_and_limits": {
+    "new_search_payload_downloaded": false,
+    "raw_files_downloaded": false,
+    "scientific_analysis_performed": false,
+    "scientific_admission_granted": false,
+    "n1_frozen": false,
+    "hub_publication_performed": false,
+    "publisher_policy_changed": false,
+    "source_rights_expanded": false
+  }
+}

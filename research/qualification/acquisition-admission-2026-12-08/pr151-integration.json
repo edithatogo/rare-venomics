@@ -1,0 +1,92 @@
+{
+  "verdict": "passed_exact_base_head_tree_installed_native_hook_and_full_34_checks",
+  "run_id": 47921672557,
+  "artifact_id": 16106215640,
+  "artifact_size": 272724,
+  "artifact_sha256": "f126dde182cef0fddf1add247e53fa457a154b1e72dbed8820e3514d9fb61c12",
+  "zip_crc_verified": true,
+  "head": "8dbcf23cc49a826f19393ef3ed676bc35117f68d",
+  "native_hook": {
+    "base": "5ac224c0987388c6ce1d71807b1deba6973771b8",
+    "candidate": "90ee6e91a9076153ce61e8cd94011c48dff76492",
+    "tree": "5e37aa0a004e2a2ccfb893b0d49b6ef6be554be0",
+    "replay_commit": "0f095856e4c36b59965717115ea219d151a6534a",
+    "hook_passed": true
+  },
+  "source_tree_sha256": "121bb91ce153f406f9bc5f362eecf4a3a35f52abdab519ad1c3368c69302b1e8",
+  "immutable_source_hash_matches": true,
+  "scope": "full",
+  "checks_passed": 34,
+  "counts": {
+    "harness-tests.log": 302,
+    "publisher-tests.log": 85,
+    "rust-test-debug.log": {
+      "passed": 30,
+      "failed": 0,
+      "test_binaries": 8
+    },
+    "rust-test-release.log": {
+      "passed": 30,
+      "failed": 0,
+      "test_binaries": 8
+    }
+  },
+  "patch_coverage": {
+    "covered_lines": 6,
+    "total_lines": 6,
+    "percent": 100
+  },
+  "receipt_sha256": "6c73ca2bba18474f158cc290735a57f4742805668b33c2d79778e93094c3529e",
+  "native_hook_receipt_sha256": "073bfbe17d643f741c71977fcda274d20dad420a8549ded787b9e9a884ffffba",
+  "dirty_paths_count": 28,
+  "elapsed_seconds": 237.459,
+  "blocking_findings": [],
+  "schema_version": 1,
+  "record_type": "protected_pr_integration",
+  "pr": 151,
+  "pr_url": "https://github.com/edithatogo/rare-venomics/pull/151",
+  "receiving_commit": "741b773b6de7b0410789f598b6a31629e555406c",
+  "receiving_tree": "5e37aa0a004e2a2ccfb893b0d49b6ef6be554be0",
+  "receiving_tree_matches_candidate": true,
+  "protected_merge_observed": true,
+  "required_checks": [
+    {
+      "name": "strict-verification",
+      "integration_id": 15368,
+      "conclusion": "success",
+      "head": "8dbcf23cc49a826f19393ef3ed676bc35117f68d"
+    },
+    {
+      "name": "privacy-and-secrets",
+      "integration_id": 15368,
+      "conclusion": "success",
+      "head": "8dbcf23cc49a826f19393ef3ed676bc35117f68d"
+    },
+    {
+      "name": "dependency-review",
+      "integration_id": 15368,
+      "conclusion": "success",
+      "head": "8dbcf23cc49a826f19393ef3ed676bc35117f68d"
+    },
+    {
+      "name": "codecov/patch",
+      "integration_id": 254,
+      "conclusion": "success",
+      "head": "8dbcf23cc49a826f19393ef3ed676bc35117f68d"
+    }
+  ],
+  "automated_review": {
+    "provider": "Codex",
+    "commit": "8dbcf23cc49a826f19393ef3ed676bc35117f68d",
+    "status": "completed",
+    "has_any_findings": false,
+    "url": "https://github.com/edithatogo/rare-venomics/pull/151#issuecomment-7496479397"
+  },
+  "independent_review": {
+    "status": "passed_no_material_defect",
+    "review_sha256": "80f8ac108f6afe6014c6c4f99091d5eaa380e734568de5d9dce19b46940933c0",
+    "institutional_scope": "Current-use owner confirmation accepted; source/scientific/N1 requirements unchanged"
+  },
+  "scientific_admission": false,
+  "n1_frozen": false
+}

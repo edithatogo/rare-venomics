@@ -125,6 +125,8 @@ REVIEWED_DATA_SOURCES = (
     "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE126575&targ=gsm&form=text&view=brief",
     "https://www.mdpi.com/article/10.3390/toxins16060276/s1",
     "https://pmc-oa-opendata.s3.amazonaws.com/PMC11209077.1/toxins-16-00276-s001.zip",
+    "https://pmc-oa-opendata.s3.amazonaws.com/PMC11020875.1/pntd.0012072.s001.xlsx",
+    "https://pmc-oa-opendata.s3.amazonaws.com/PMC11020875.1/pntd.0012072.s002.xlsx",
 )
 
 

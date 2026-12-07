@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "scope": "reviewed_public_metadata_only",
+  "status": "metadata_refresh_passed",
+  "source_revision": "652f78bdec2781545a9acdba6526ce3ab169d34e",
+  "github_run_id": "47859547649",
+  "registry_sha256": "d07604c04b5f027c1be78642b13cf15c444166828410815972a0b6e7226d0aff",
+  "cargo_lock_sha256": "ab4acfcf88a5d536ff45bf3848c2da1bcba0dcf6923a48430641061483336842",
+  "scientific_admission": false,
+  "publication": false,
+  "raw_cache_retained": false,
+  "command_exit": 0,
+  "outputs": [
+    {
+      "path": "datasets.jsonl",
+      "sha256": "0c996f2774db79b68f757aa7c4bf94be393e65d9b292728f4d1b3ae92c1c4ef2",
+      "size_bytes": 37716,
+      "retention": "actions_artifact",
+      "artifact_relative_path": "catalogue-refresh-tables/datasets.jsonl"
+    },
+    {
+      "path": "assays.jsonl",
+      "sha256": "6e7680a5a66fd35380b3cf7a976e8aefb365fd69102779fb5ddf07b4289152fb",
+      "size_bytes": 992318,
+      "retention": "actions_artifact",
+      "artifact_relative_path": "catalogue-refresh-tables/assays.jsonl"
+    },
+    {
+      "path": "files.jsonl",
+      "sha256": "6a16069b68e6759244f0005813e13cd5a5a8e964c45718c509208aa311f1b0bf",
+      "size_bytes": 1089982,
+      "retention": "actions_artifact",
+      "artifact_relative_path": "catalogue-refresh-tables/files.jsonl"
+    },
+    {
+      "path": "requests.jsonl",
+      "sha256": "b1737d22aa40c62c3e5d55513c30528297701db561148bd8a1bd9b87e52824e7",
+      "size_bytes": 70151,
+      "retention": "actions_artifact",
+      "artifact_relative_path": "catalogue-refresh-tables/requests.jsonl"
+    },
+    {
+      "path": "summary.json",
+      "sha256": "bf823b418057f3166b734ff2979d2258f92dd04fcadd99f03f561f62effa9efb",
+      "size_bytes": 1041,
+      "retention": "actions_artifact",
+      "artifact_relative_path": "catalogue-refresh-tables/summary.json"
+    }
+  ],
+  "summary": {
+    "catalogued_accession_count": 29,
+    "completed_at_unix_ms": 1796659006199,
+    "distinct_assay_accessions": 2465,
+    "elapsed_seconds": 141.450397981,
+    "extra_accessions": [],
+    "failed_accession_count": 0,
+    "file_metadata_rows": 4514,
+    "independent_cohort_count": null,
+    "limitations": [
+      "Seed inventory, not an exhaustive rare-disease survey",
+      "GEO assay identifiers are not independent participants",
+      "SuperSeries/subseries memberships can repeat assays",
+      "File URLs are source-declared listings, not fresh download checks",
+      "Scientific admission and sample phenotypes require separate curation",
+      "Raw API/SOFT cache is excluded from public catalogue; contacts and personal traits are not exported"
+    ],
+    "registry_sha256": "d07604c04b5f027c1be78642b13cf15c444166828410815972a0b6e7226d0aff",
+    "request_receipts": 114,
+    "requested_accession_count": 29,
+    "schema_version": 1,
+    "series_assay_membership_rows": 2532,
+    "started_at_unix_ms": 1796658864749,
+    "status": "complete",
+    "tool_version": "0.1.0"
+  }
+}

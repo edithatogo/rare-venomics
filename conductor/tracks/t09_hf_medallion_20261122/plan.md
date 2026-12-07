@@ -61,3 +61,11 @@ verified the five additional lysosomal workbooks, Cellosaurus projection, 15 CPI
 workbooks and two VenomSeq sources: 23 payloads, 30,105,658 bytes. Current notices
 and 20 engineering output objects also verified. The workflow retained failure
 for the unacquired MDPI supplement ZIP; its complete [attempt receipt](../../../research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-1.json) remains historical evidence. The exact ZIP was subsequently recovered from the official NCBI archive with unchanged size/SHA256; the corrected locator requires actual reviewed hosted publication before the remaining transfer is complete. Canonical estate write remains separately denied.
+
+## Further source and metadata preservation
+
+- [x] Acquire and verify the two exact PLOS supporting workbooks independently of the held SEARCH publication; [source receipt](../../../research/qualification/acquisition-admission-2026-12-08/plos-supplements-acquisition.json) retains prior pins and the ordinary source-route failures.
+- [x] Prepare the five exact December catalogue outputs and original acquisition receipt for durable preservation, using the existing publisher and catalogue adapter; preserve the November snapshot/result.
+- [ ] Receive actual hosted publication and immutable read-back of the PLOS, December catalogue and current-notice refinement before closing this selected preservation increment.
+
+The [SEARCH selector receipt](../../../research/qualification/acquisition-admission-2026-12-08/pride-search-selector-review.json) resolves source identity but retains the existing public path omission. Exact transport/disclosure qualification is separate from the confirmed institutional current use. No scientific stage or full T09 archive follows from this preparation.

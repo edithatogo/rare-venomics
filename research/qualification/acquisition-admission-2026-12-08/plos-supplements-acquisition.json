@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "record_type": "bounded_original_article_supplement_acquisition",
+  "observation_date": "2026-12-08",
+  "observation_timezone": "Australia/Brisbane",
+  "release_id": "2026-12-08-plos-supplements",
+  "scope": "Two already selected original public PLOS XLSX supplements only; source preservation without scientific analysis or admission",
+  "prior_source_receipt": "research/qualification/t06-input-readiness-2026-12-02.json",
+  "prior_source_receipt_sha256": "ba04466b947118da25594edb529b7a25f3299e661d5f80ce3d8a5e27f3cf992b",
+  "original_article": {
+    "source_url": "https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0012072",
+    "started_utc": "2026-12-07T21:22:48.408631+00:00",
+    "method": "GET",
+    "redirects_allowed": false,
+    "credentials_used": false,
+    "http_status": 200,
+    "size_bytes": 317397,
+    "sha256": "6c508474024aa896b1090e1b83f73d891b3997212e4efd77aa83e5be8b22c007",
+    "doi": [
+      "10.1371/journal.pntd.0012072"
+    ],
+    "title": [
+      "Urinary proteomics reveals biological processes related to acute kidney injury in Bothrops atrox envenomings"
+    ],
+    "publication_date": [
+      "Mar 27, 2024"
+    ],
+    "license_urls": [
+      "http://creativecommons.org/licenses/by/4.0/"
+    ],
+    "selected_supplement_links": [
+      "https://journals.plos.org/plosntds/article/file?type=supplementary&id=10.1371/journal.pntd.0012072.s001",
+      "https://journals.plos.org/plosntds/article/file?type=supplementary&id=10.1371/journal.pntd.0012072.s002"
+    ],
+    "finished_utc": "2026-12-07T21:22:54.681682+00:00"
+  },
+  "rights": {
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "publisher_policy_url": "https://journals.plos.org/plosntds/s/licenses-and-copyright",
+    "copyright_holder": "Brasileiro-Martins and colleagues, 2024",
+    "attribution": "Brasileiro-Martins LM et al. PLOS Neglected Tropical Diseases 18(3): e0012072 (2024). DOI 10.1371/journal.pntd.0012072. NIH NLM NCBI PubMed Central Article Datasets provides the official mirror.",
+    "source_content_changed": false,
+    "frozen_snapshot": true
+  },
+  "original_source_attempts": [
+    {
+      "source_id": "pride_s001",
+      "source_url": "https://journals.plos.org/plosntds/article/file?type=supplementary&id=10.1371/journal.pntd.0012072.s001",
+      "started_utc": "2026-12-07T21:22:48.409103+00:00",
+      "finished_utc": "2026-12-07T21:22:54.122277+00:00",
+      "status": "failed",
+      "failure_type": "HTTPError",
+      "http_status": 302,
+      "redirect_followed": false,
+      "payload_retained": false,
+      "redirect_location_host": "corpus-prod.f505aadad1e46610c8f8563037eb3c4b.r2.cloudflarestorage.com",
+      "redirect_location_path": "/10.1371/journal.pntd.0012072/2/pntd.0012072.s001.xlsx",
+      "redirect_query_parameter_names": [
+        "X-Amz-Algorithm",
+        "X-Amz-Date",
+        "X-Amz-SignedHeaders",
+        "X-Amz-Credential",
+        "X-Amz-Expires",
+        "X-Amz-Signature"
+      ],
+      "redirect_signature_or_credential_values_retained": false
+    },
+    {
+      "source_id": "pride_s002",
+      "source_url": "https://journals.plos.org/plosntds/article/file?type=supplementary&id=10.1371/journal.pntd.0012072.s002",
+      "started_utc": "2026-12-07T21:22:48.409557+00:00",
+      "finished_utc": "2026-12-07T21:22:54.122075+00:00",
+      "status": "failed",
+      "failure_type": "HTTPError",
+      "http_status": 302,
+      "redirect_followed": false,
+      "payload_retained": false,
+      "redirect_location_host": "corpus-prod.f505aadad1e46610c8f8563037eb3c4b.r2.cloudflarestorage.com",
+      "redirect_location_path": "/10.1371/journal.pntd.0012072/2/pntd.0012072.s002.xlsx",
+      "redirect_query_parameter_names": [
+        "X-Amz-Algorithm",
+        "X-Amz-Date",
+        "X-Amz-SignedHeaders",
+        "X-Amz-Credential",
+        "X-Amz-Expires",
+        "X-Amz-Signature"
+      ],
+      "redirect_signature_or_credential_values_retained": false
+    }
+  ],
+  "official_mirror_identity": {
+    "doi": "10.1371/journal.pntd.0012072",
+    "pmid": 38536893,
+    "pmcid": "PMC11020875",
+    "version": 1,
+    "is_pmc_openaccess": true,
+    "is_manuscript": false,
+    "is_retracted": false,
+    "license_code": "CC BY"
+  },
+  "official_cloud_documentation": "https://pmc.ncbi.nlm.nih.gov/tools/pmcaws/",
+  "official_cloud_readme": "https://pmc-oa-opendata.s3.amazonaws.com/README.txt",
+  "official_source_evidence": [
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/?ids=10.1371/journal.pntd.0012072&format=json",
+      "http_status": 200,
+      "bytes": 438,
+      "sha256": "0384b1572c20440279d58594369fe30ab171364b05cf115ac8dfa2f72397cc51",
+      "started_utc": "2026-12-07T21:23:40.224734+00:00",
+      "finished_utc": "2026-12-07T21:23:44.920985+00:00"
+    },
+    {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC11020875.&delimiter=%2F",
+      "http_status": 200,
+      "bytes": 346,
+      "sha256": "f2ff007006cea42c0e6387a282ab60522903edee3fc8e3f1c25fe4a272e16b42",
+      "started_utc": "2026-12-07T21:23:44.922316+00:00",
+      "finished_utc": "2026-12-07T21:23:48.950091+00:00"
+    },
+    {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC11020875.1%2F",
+      "http_status": 200,
+      "bytes": 4995,
+      "sha256": "5a4383c7bc2a1219c39d918eb0f47697f30fffea30ba7981ff19f284be51bdca",
+      "started_utc": "2026-12-07T21:23:48.950657+00:00",
+      "finished_utc": "2026-12-07T21:23:52.350397+00:00"
+    },
+    {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11020875.1/PMC11020875.1.json",
+      "http_status": 200,
+      "bytes": 1852,
+      "sha256": "90809c068348dd380ba284fb3640235bea4a4efd1c2986f892e7c1c89691e1ba",
+      "started_utc": "2026-12-07T21:23:52.350994+00:00",
+      "finished_utc": "2026-12-07T21:23:55.769963+00:00"
+    }
+  ],
+  "recovered_objects": [
+    {
+      "id": "pride_s001",
+      "started_utc": "2026-12-07T21:24:26.317491+00:00",
+      "source_was_cached": false,
+      "status": "complete_byte_verified",
+      "acquisition_method": "publisher.fetch_archive; existing NoRedirect HTTPS and exclusive byte-pinned fetch",
+      "http_status": 200,
+      "http_status_basis": "production fetch_archive returns only after HTTP 200 and complete pinned-byte verification",
+      "size_bytes": 357982,
+      "sha256": "8c55fa053526e15ff34adf30576f9589832c00b42e60b82b228ad86b246bba17",
+      "md5": "a91bbaa9afd74bd433c8f36a34901855",
+      "provider_md5_matches": true,
+      "zip_crc_verified": true,
+      "xlsx_container_verified": true,
+      "redirects_allowed": false,
+      "credentials_used": false,
+      "finished_utc": "2026-12-07T21:24:31.025818+00:00",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11020875.1/pntd.0012072.s001.xlsx",
+      "original_publisher_url": "https://journals.plos.org/plosntds/article/file?type=supplementary&id=10.1371/journal.pntd.0012072.s001",
+      "path_in_repo": "bronze/toxinology/plos/pntd0012072/journal.pntd.0012072.s001.xlsx",
+      "original_size_sha256_unchanged": true
+    },
+    {
+      "id": "pride_s002",
+      "started_utc": "2026-12-07T21:24:26.317763+00:00",
+      "source_was_cached": false,
+      "status": "complete_byte_verified",
+      "acquisition_method": "publisher.fetch_archive; existing NoRedirect HTTPS and exclusive byte-pinned fetch",
+      "http_status": 200,
+      "http_status_basis": "production fetch_archive returns only after HTTP 200 and complete pinned-byte verification",
+      "size_bytes": 825630,
+      "sha256": "aa78293d8852809c6a77249908874e0d08ba97b34e6c017fd432d8b48ae820aa",
+      "md5": "8b297bfd4b476add75c08f6a4e42b232",
+      "provider_md5_matches": true,
+      "zip_crc_verified": true,
+      "xlsx_container_verified": true,
+      "redirects_allowed": false,
+      "credentials_used": false,
+      "finished_utc": "2026-12-07T21:24:31.190018+00:00",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11020875.1/pntd.0012072.s002.xlsx",
+      "original_publisher_url": "https://journals.plos.org/plosntds/article/file?type=supplementary&id=10.1371/journal.pntd.0012072.s002",
+      "path_in_repo": "bronze/toxinology/plos/pntd0012072/journal.pntd.0012072.s002.xlsx",
+      "original_size_sha256_unchanged": true
+    }
+  ],
+  "verification": {
+    "implementation": "tools/hf-release/publisher.py:fetch_archive and verify_file; Python standard-library ZIP CRC and XLSX container presence only",
+    "publisher_sha256": "42fc72662fedea2f4d6ff95f392aed4e1d2a0cd85cbc7536fa7456e6dc546ad3",
+    "source_object_count": 2,
+    "total_source_bytes": 1183612,
+    "all_original_size_sha256_pins_match": true,
+    "all_provider_md5_match": true,
+    "all_zip_crc_pass": true,
+    "credentials_used": false,
+    "redirect_policy_changed": false,
+    "source_allowlist_scope": "Two literal official PMC supplementary-object URLs; no prefix, wildcard or signed-URL allowance"
+  },
+  "preserved_limits": {
+    "scientific_analysis_performed": false,
+    "new_scientific_consumer": false,
+    "scientific_admission_granted": false,
+    "search_or_raw_objects_acquired": false,
+    "third_supplement_acquired": false,
+    "hub_publication_performed": false,
+    "hub_publication_status": "Pending separate revision-bound hosted publication and immutable read-back"
+  }
+}

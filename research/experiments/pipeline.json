@@ -25,9 +25,7 @@
       "manifest": "research/releases/2026-11-22/hub-staging/staging-publication-manifest.json",
       "manifest_sha256": "3b5ab3a3dee81a48f42c10844d6b87f8ef75613e034f0d10b96e7026292f51c4",
       "owner_milestone": "T09.metadata_publication",
-      "consumer_stages": [
-        "CatalogueAudit"
-      ],
+      "consumer_stages": [],
       "mode": "reuse",
       "revision": "3f1cb8e64d8e31e7e40773441ba6266714569d05"
     },
@@ -121,6 +119,33 @@
       "manifest_sha256": "b8c258305297aabaa1554a1bfddd3d395f3f7c9b224259f5b7576f0a3d1de47b",
       "owner_milestone": "T09.hf_publication",
       "consumer_stages": [],
+      "mode": "reuse",
+      "revision": "13aff0eae005a01fecae14c74e51c922e16a2ed7"
+    },
+    {
+      "id": "2026-12-08-plos-supplements",
+      "manifest": "research/releases/2026-12-08-plos-supplements/manifest.json",
+      "manifest_sha256": "b80a8aad5fbadb055c50194838d4b0e94022236cc9ce7fb2b05a3feb7d4cbbcc",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-catalogue-refresh",
+      "manifest": "research/releases/2026-12-08-catalogue-refresh/manifest.json",
+      "manifest_sha256": "6c09eee1f8275469832b7340117cca6dbc0448d8841418ade0af7c801e723428",
+      "owner_milestone": "T09.metadata_publication",
+      "consumer_stages": [
+        "CatalogueAudit"
+      ],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-reconciliation-notices",
+      "manifest": "research/releases/2026-12-08-reconciliation-notices/manifest.json",
+      "manifest_sha256": "65394ba3aee0ee854b1d033b0da0c0e525fa704c97e7f760715abe2fcd3e6500",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [],
       "mode": "publish"
     }
   ],
@@ -145,22 +170,22 @@
     },
     {
       "id": "CatalogueAudit",
-      "label": "Published catalogue metadata integrity audit",
+      "label": "Refreshed catalogue metadata integrity audit",
       "requires": [],
       "requires_milestones": [
         "T08.api_catalogue",
         "T09.metadata_publication"
       ],
-      "input_release": "2026-11-22-metadata-subset",
+      "input_release": "2026-12-08-catalogue-refresh",
       "adapter": "catalogue-metadata-audit",
       "scope": "reference",
       "axes": {},
       "parameters": {
         "tables": [
-          "silver/catalogue/2026-11-22/datasets.jsonl",
-          "silver/catalogue/2026-11-22/assays.jsonl",
-          "silver/catalogue/2026-11-22/files.jsonl",
-          "silver/catalogue/2026-11-22/requests.jsonl"
+          "silver/catalogue/2026-12-08/datasets.jsonl",
+          "silver/catalogue/2026-12-08/assays.jsonl",
+          "silver/catalogue/2026-12-08/files.jsonl",
+          "silver/catalogue/2026-12-08/requests.jsonl"
         ]
       },
       "hold_reason": ""
@@ -196,7 +221,7 @@
         ],
         "unit_rule": "An assay or accession is not an independent person; no missing identity is inferred."
       },
-      "hold_reason": "Exact archive mirroring is authorised separately. Cohort/source/QC and institutional admission are unresolved; the scientific N1 draft is not frozen."
+      "hold_reason": "Exact archive mirroring is authorised separately. Current-use institutional determination is owner-confirmed; exact source/biological-unit/QC admission remains unresolved and the scientific N1 draft is not frozen."
     },
     {
       "id": "E2",

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "record_type": "catalogue_refresh_preservation_preparation",
+  "recorded_on": "2026-12-08",
+  "timezone": "Australia/Brisbane",
+  "source_run": 47859547649,
+  "source_revision": "652f78bdec2781545a9acdba6526ce3ab169d34e",
+  "source_artifact": 16077767183,
+  "artifact_size_bytes": 74683,
+  "artifact_sha256": "18e3964365240439b6a6508f73190bedc6e63e778e36a4144bb4b410e7303d03",
+  "artifact_crc_verified": true,
+  "source_receipt": "research/releases/2026-12-08-catalogue-refresh/source-receipt.json",
+  "source_receipt_sha256": "eb590770c9573af38c053422b9bc58fd24a2f31cf732ced2e3e0b6107f45f839",
+  "source_receipt_preserved_byte_for_byte": true,
+  "manifest": "research/releases/2026-12-08-catalogue-refresh/manifest.json",
+  "manifest_sha256": "6c09eee1f8275469832b7340117cca6dbc0448d8841418ade0af7c801e723428",
+  "selected_table_count": 5,
+  "selected_table_bytes": 2191208,
+  "all_table_sizes_and_sha256_match_original_receipt": true,
+  "raw_api_cache_selected": false,
+  "source_acquisition_already_executed": true,
+  "new_source_retrieval_performed": false,
+  "hub_publication_executed": false,
+  "scientific_admission": false,
+  "n1_frozen": false,
+  "publisher_support": "Existing retained_artifact/source_path and metadata objects; no source allowlist, workflow or publisher implementation change required for this release",
+  "consumer_recommendation": {
+    "stage_id": "CatalogueAudit",
+    "adapter": "catalogue-metadata-audit",
+    "input_release": "2026-12-08-catalogue-refresh",
+    "scope": "reference",
+    "axes": {},
+    "parameters": {
+      "tables": [
+        "silver/catalogue/2026-12-08/datasets.jsonl",
+        "silver/catalogue/2026-12-08/assays.jsonl",
+        "silver/catalogue/2026-12-08/files.jsonl",
+        "silver/catalogue/2026-12-08/requests.jsonl"
+      ]
+    },
+    "retain_november_release": {
+      "id": "2026-11-22-metadata-subset",
+      "mode": "reuse",
+      "revision": "3f1cb8e64d8e31e7e40773441ba6266714569d05"
+    },
+    "summary_and_receipt": "Hash-bound context, not extra adapter tables; the adapter accepts JSONL only",
+    "scientific_stage_behavior_changed": false
+  },
+  "limits": [
+    "Preparation is not a publication receipt; actual current-main qualification, immutable publication and whole-inventory read-back remain required.",
+    "The recorded source requests and catalogue file listings do not establish acquisition of all listed original datasets.",
+    "Scientific admission remains zero; source eligibility, biological independence, prospective QC and N1 remain separate."
+  ],
+  "local_validation": {
+    "existing_publisher_manifest_and_all_source_objects": "passed",
+    "selected_objects": 7,
+    "prepared_payloads_with_generated_manifest_and_provenance": 9,
+    "existing_catalogue_adapter": "passed_on_local_exact_byte_copy",
+    "rows_by_table": {
+      "silver/catalogue/2026-12-08/datasets.jsonl": 29,
+      "silver/catalogue/2026-12-08/assays.jsonl": 2532,
+      "silver/catalogue/2026-12-08/files.jsonl": 4514,
+      "silver/catalogue/2026-12-08/requests.jsonl": 114
+    },
+    "scientific_admission": false,
+    "limitation": "Offline byte and consumer-compatibility verification only; no Hub arrival, publication, new source acquisition or full hosted candidate qualification is claimed."
+  }
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "record_type": "source_artifact_dispositions",
-  "source_revision": "5ac224c0987388c6ce1d71807b1deba6973771b8",
+  "source_revision": "741b773b6de7b0410789f598b6a31629e555406c",
   "purpose": "Finite object/publication decisions for the reviewed engineering pipeline, not a second scientific readiness or licence registry.",
   "rights_registry": {
     "path": "research/registries/dataset-rights.json",
@@ -98,6 +98,25 @@
       "id": "2026-12-08-acquisition-notices",
       "manifest": "research/releases/2026-12-08-acquisition-notices/manifest.json",
       "manifest_sha256": "b8c258305297aabaa1554a1bfddd3d395f3f7c9b224259f5b7576f0a3d1de47b",
+      "mode": "reuse",
+      "revision": "13aff0eae005a01fecae14c74e51c922e16a2ed7"
+    },
+    {
+      "id": "2026-12-08-plos-supplements",
+      "manifest": "research/releases/2026-12-08-plos-supplements/manifest.json",
+      "manifest_sha256": "b80a8aad5fbadb055c50194838d4b0e94022236cc9ce7fb2b05a3feb7d4cbbcc",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-catalogue-refresh",
+      "manifest": "research/releases/2026-12-08-catalogue-refresh/manifest.json",
+      "manifest_sha256": "6c09eee1f8275469832b7340117cca6dbc0448d8841418ade0af7c801e723428",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-reconciliation-notices",
+      "manifest": "research/releases/2026-12-08-reconciliation-notices/manifest.json",
+      "manifest_sha256": "65394ba3aee0ee854b1d033b0da0c0e525fa704c97e7f760715abe2fcd3e6500",
       "mode": "publish"
     }
   ],
@@ -823,22 +842,37 @@
     },
     {
       "source_id": "PXD041548_and_article_supplements",
-      "artifact_scope": "One received complete proteomics SEARCH file and two PLOS supplements",
-      "release_selection": "eligible_manifest_preparation",
-      "reason": "The project explicitly declares CC0; article/supplement scope is CC BY 4.0. The received whole-file pins are concrete, but the public receipt intentionally omits the SEARCH basename. Reconcile its exact approved destination/source selector and notices before transport. This distinct project does not resolve PXD003403.",
+      "artifact_scope": "Two exact PLOS supporting workbooks only; separate PXD041548 SEARCH publication retains a source-path disclosure and transport hold",
+      "release_selection": "registered_publish",
+      "reason": "PLOS supporting workbooks S1 and S2 for DOI 10.1371/journal.pntd.0012072 have exact original byte identities and CC BY 4.0 article/supplement evidence. The official PMC mirror returns the same complete files with matching provider MD5s. Register these independently of the separate CC0 PXD041548 SEARCH file. Its unique source selector is now reverified against the original official file-list digest, but the existing public record deliberately omits a basename containing personal-name and run/sample tokens. The current literal-URL publisher does not yet provide the reviewed source-selection route that preserves that omission. This is a transport/disclosure hold, not missing institutional permission; no PXD003403 legacy rights are inferred.",
       "source_evidence": [
         {
           "path": "research/qualification/t06-input-readiness-2026-12-02.json",
           "git_blob": "85bc4d2842f6dc5ff64dd75ed5280ce91617cfa3",
           "sha256": "ba04466b947118da25594edb529b7a25f3299e661d5f80ce3d8a5e27f3cf992b"
+        },
+        {
+          "path": "research/qualification/acquisition-admission-2026-12-08/plos-supplements-acquisition.json",
+          "sha256": "3e65edb6cebdd8a9c1d4a48724e958cddb5260feee900ea1dd4f428dd41c3e25"
+        },
+        {
+          "path": "research/releases/2026-12-08-plos-supplements/NOTICE.md",
+          "sha256": "03b1b661b60f83696e5a641bf26831fc247045fecaebe39dd56cb36e4ebfe16e"
+        },
+        {
+          "path": "research/qualification/acquisition-admission-2026-12-08/pride-search-selector-review.json",
+          "sha256": "a69afa91429a5a437f56ff935d855b9540059e89addd2ea530ab611cc4bd97c3"
         }
       ],
       "scientific_readiness_milestones": [
         "T06.toxicology_sources"
       ],
-      "registered_release": null,
+      "registered_release": "2026-12-08-plos-supplements",
       "search_file_bytes": 21493014,
-      "search_file_sha256": "d6a5ad7eaacb7efb3dec466fc387706cf366d47abb16c07dec889a6645d5a977"
+      "search_file_sha256": "d6a5ad7eaacb7efb3dec466fc387706cf366d47abb16c07dec889a6645d5a977",
+      "original_files": 2,
+      "original_bytes": 1183612,
+      "next_action": "Receive actual immutable publication of the two workbooks; separately qualify a source-selection and provenance route for the exact SEARCH bytes that preserves the existing withheld basename. T06 scientific admission remains held."
     },
     {
       "source_id": "Skin_article_supplement",
@@ -933,7 +967,7 @@
       "source_id": "Catalogue_published_projection",
       "artifact_scope": "Thirteen reviewed published objects including four JSONL tables and summary.json",
       "release_selection": "registered_reuse",
-      "reason": "Reuse the original metadata snapshot at its actual immutable Hub commit. The bounded adapter audits the four JSONL tables; the other registered objects remain hash-bound input context.",
+      "reason": "Reuse the original metadata snapshot at its actual immutable Hub commit as historical context. The fixed catalogue adapter now receives the separate exact December refresh; original metadata and publication evidence are preserved.",
       "source_evidence": [
         {
           "path": "research/releases/2026-11-22/hub-staging/staging-publication-manifest.json",
@@ -947,10 +981,10 @@
       "observed_hub_revision": "3f1cb8e64d8e31e7e40773441ba6266714569d05"
     },
     {
-      "source_id": "Catalogue_future_allowlisted_projection",
-      "artifact_scope": "New normalised factual catalogue tables and acquisition interpretation",
-      "release_selection": "eligible_bounded_generated_output",
-      "reason": "Fresh exact-main acquisition 47859547649 retained five allowlisted output tables in artifact 16077767183, with verified SHA256/size pins. The 29 accessions/114 requests passed; this is metadata acquisition, not full source-file acquisition. Current HF adapter still audits the immutable November snapshot. The December projection has not yet been published.",
+      "source_id": "Catalogue_December_allowlisted_projection",
+      "artifact_scope": "Five exact reviewed factual catalogue outputs and original acquisition receipt",
+      "release_selection": "registered_publish",
+      "reason": "Exact-main acquisition 47859547649 already acquired all 29 accessions through 114 successful requests. The five allowlisted outputs in artifact16077767183 are retained byte-for-byte in the dated release; the existing catalogue adapter receives this December snapshot while November is preserved. Registration is not yet an immutable Hub publication receipt and does not acquire original molecular files.",
       "source_evidence": [
         {
           "path": "research/acquisition-orchestration-2026-12-07.md"
@@ -960,12 +994,18 @@
         },
         {
           "path": "research/qualification/acquisition-admission-2026-12-08/receipt.json"
+        },
+        {
+          "path": "research/qualification/acquisition-admission-2026-12-08/catalogue-refresh-preparation.json",
+          "sha256": "67c5f26225d398191bea8cf25030c3843c656e76020776f888f1d27c907cc39c"
         }
       ],
       "scientific_readiness_milestones": [
         "T08.api_catalogue"
       ],
-      "registered_release": null
+      "registered_release": "2026-12-08-catalogue-refresh",
+      "original_files": 5,
+      "original_bytes": 2191208
     },
     {
       "source_id": "Catalogue_raw_API_cache",
