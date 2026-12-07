@@ -34,3 +34,8 @@ passing focused tests. Historical release bytes and the published metadata
 subset are preserved. Small Git regression fixtures do not satisfy default HF
 preservation or full transfer; the existing authenticated release/read-back,
 source-rights/dataset-licence and notice/estate criteria above remain required.
+
+
+### 7 December — acquisition and preservation follow-up
+
+- [ ] Reconcile the expiring native reference artifact and eligible source-specific Hub releases using [the acquisition and retention plan](../../../research/acquisition-orchestration-2026-12-07.md). Preserve source-linked Bronze and credential/rights holds until exact remote read-back; do not treat this as full raw mirror acceptance.
