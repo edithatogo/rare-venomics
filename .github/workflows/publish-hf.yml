@@ -5,20 +5,22 @@ on:
     workflows: ['Strict CI']
     types: [completed]
     branches: [main]
+  schedule:
+    - cron: '17 */6 * * *'
   workflow_dispatch:
     inputs:
       release:
-        description: Reviewed source-bound release manifest
+        description: Single-release routes only; pipeline uses its reviewed registry
         required: true
         type: choice
         default: '2026-11-22'
         options: ['2026-11-22', '2026-11-25-v01']
       target:
-        description: Hosted V01 metadata or registered owner device and native OS
+        description: Reviewed hosted pipeline, V01 metadata, or registered device
         required: true
         type: choice
-        default: macos-arm64
-        options: [hosted-v01, macos-arm64, windows-x64, linux-x64]
+        default: hosted-pipeline
+        options: [hosted-pipeline, hosted-v01, macos-arm64, windows-x64, linux-x64]
 permissions:
   contents: read
 concurrency:
@@ -69,6 +71,164 @@ jobs:
           path: ${{ runner.temp }}/atlas-hf-receipt-${{ github.run_id }}.json
           if-no-files-found: warn
           retention-days: 14
+
+  # Registered inputs only. Output releases cannot select a consumer or trigger themselves.
+  hosted-pipeline:
+    if: >-
+      github.repository_id == '1467227964' &&
+      github.repository == 'edithatogo/rare-venomics' &&
+      github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'workflow_dispatch' && inputs.target == 'hosted-pipeline') ||
+      github.event_name == 'schedule' ||
+      (github.event_name == 'workflow_run' &&
+      github.event.workflow_run.head_repository.id == 1467227964 &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.path == '.github/workflows/ci.yml' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_sha == github.sha))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    env:
+      SOURCE_REVISION: ${{ github.sha }}
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PIPELINE_CONFIG: research/experiments/pipeline.json
+      PIPELINE_WORK: ${{ runner.temp }}/atlas-pipeline
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+      - name: Require successful Strict CI on the exact current main
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_REVISION"
+          test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$SOURCE_REVISION"
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$SOURCE_REVISION&event=push&status=success&per_page=20" \
+            | jq -e --arg sha "$SOURCE_REVISION" 'any(.workflow_runs[]; .head_sha == $sha and .head_branch == "main" and .event == "push" and .conclusion == "success" and .head_repository.id == 1467227964)' >/dev/null
+          umask 077
+          mkdir -p "$PIPELINE_WORK/receipts" "$PIPELINE_WORK/inputs"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.13'
+          enable-cache: false
+      - name: Prepare the locked client and pinned evidence validator
+        id: environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv sync --project tools/hf-release --frozen --python 3.15.2
+          git clone --quiet --no-checkout https://github.com/edithatogo/repository-standards.git "$PIPELINE_WORK/standards"
+          git -C "$PIPELINE_WORK/standards" checkout --quiet --detach 2806127b19b0f0d50a457586a553cf1b18c72351
+          uv venv --python 3.15.2 "$PIPELINE_WORK/evidence-env"
+          uv pip install --python "$PIPELINE_WORK/evidence-env/bin/python" --only-binary=:all: fastjsonschema==2.21.2
+          uv run --project tools/hf-release --frozen python -m unittest discover -s tools/hf-release/tests -v
+      - name: Acquire and publish registered eligible input releases
+        id: inputs
+        continue-on-error: true
+        env:
+          HF_OIDC_RESOURCE: datasets/edithatogo/rare-omics-atlas
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$SOURCE_REVISION"
+          uv run --project tools/hf-release --frozen python tools/hf-release/pipeline.py publish-inputs \
+            --config "$PIPELINE_CONFIG" --root . --source-revision "$SOURCE_REVISION" \
+            --data-root "$PIPELINE_WORK/source-cache" --fetch-sources --upload \
+            --receipt "$PIPELINE_WORK/receipts/input-publication.json"
+      - name: Inventory approved releases at immutable Hub revisions
+        id: inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv run --project tools/hf-release --frozen python tools/hf-release/pipeline.py inventory-inputs \
+            --config "$PIPELINE_CONFIG" --root . --source-revision "$SOURCE_REVISION" \
+            --receipt "$PIPELINE_WORK/receipts/inventory.json"
+      - name: Receive only inputs for the fixed executable adapters
+        id: receive
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          failed=0
+          while IFS= read -r release; do
+            if jq -e --arg release "$release" 'any(.releases[]; .release_id == $release and .status == "remote_verified")' "$PIPELINE_WORK/receipts/inventory.json" >/dev/null; then
+              uv run --project tools/hf-release --frozen python tools/hf-release/pipeline.py download-input \
+                --config "$PIPELINE_CONFIG" --root . --source-revision "$SOURCE_REVISION" \
+                --inventory "$PIPELINE_WORK/receipts/inventory.json" --release "$release" \
+                --destination "$PIPELINE_WORK/inputs/$release" \
+                --receipt "$PIPELINE_WORK/receipts/arrival-$release.json" || failed=1
+            fi
+          done < <(jq -r '[.stages[] | select(.adapter == "t07-synthetic-native-receiving" or .adapter == "catalogue-metadata-audit") | .input_release] | unique[]' "$PIPELINE_CONFIG")
+          exit "$failed"
+      - name: Execute ready cells and retain all factorial dispositions
+        id: analysis
+        shell: bash
+        run: |
+          set -euo pipefail
+          arrivals=()
+          for receipt in "$PIPELINE_WORK"/receipts/arrival-*.json; do
+            if test -f "$receipt" && jq -e '.status == "downloaded_verified"' "$receipt" >/dev/null; then
+              arrivals+=(--arrivals "$receipt")
+            fi
+          done
+          uv run --project tools/hf-release --frozen python scripts/experiment_pipeline.py run \
+            --config "$PIPELINE_CONFIG" --source-revision "$SOURCE_REVISION" \
+            --input-root "$PIPELINE_WORK/inputs" "${arrivals[@]}" \
+            --known-outputs "$PIPELINE_WORK/receipts/inventory.json" \
+            --output-dir "$PIPELINE_WORK/output" --standards-root "$PIPELINE_WORK/standards" \
+            --evidence-python "$PIPELINE_WORK/evidence-env/bin/python"
+      - name: Publish the validated result and interpretation bundle
+        id: outputs
+        if: always() && steps.environment.outcome == 'success' && steps.inventory.outcome == 'success'
+        env:
+          HF_OIDC_RESOURCE: datasets/edithatogo/rare-omics-atlas
+        shell: bash
+        run: |
+          set -euo pipefail
+          if test -f "$PIPELINE_WORK/output/skip.json"; then
+            cat "$PIPELINE_WORK/output/skip.json"
+            exit 0
+          fi
+          test -f "$PIPELINE_WORK/output/output-manifest.json"
+          test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$SOURCE_REVISION"
+          arrivals=()
+          for receipt in "$PIPELINE_WORK"/receipts/arrival-*.json; do
+            if test -f "$receipt" && jq -e '.status == "downloaded_verified"' "$receipt" >/dev/null; then
+              arrivals+=(--input-receipt "$receipt")
+            fi
+          done
+          uv run --project tools/hf-release --frozen python tools/hf-release/pipeline.py publish-bundle \
+            --config "$PIPELINE_CONFIG" --root . --source-revision "$SOURCE_REVISION" \
+            --bundle "$PIPELINE_WORK/output" "${arrivals[@]}" --upload \
+            --receipt "$PIPELINE_WORK/receipts/output-publication.json"
+      - name: Preserve pipeline evidence and allowlisted outputs
+        if: always() && steps.gate.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hf-experiment-pipeline-${{ github.sha }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/atlas-pipeline/receipts/*.json
+            ${{ runner.temp }}/atlas-pipeline/output
+          if-no-files-found: error
+          retention-days: 14
+      - name: Preserve partial-release failure as the workflow outcome
+        if: always() && (steps.inputs.outcome == 'failure' || steps.receive.outcome == 'failure')
+        run: exit 1
 
   # oidc-v01-initial-activation-2026-12
   # This credential lane covers only the already-reviewed public V01 release.

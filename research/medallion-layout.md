@@ -32,9 +32,9 @@ Use one atlas metadata/results dataset if a release is made and register it in t
 
 [The official Hub publisher](../tools/hf-release/README.md) verifies a fixed allowlist, then delegates authentication, uploads and commits to `huggingface_hub`. It binds publication to a clean reviewed GitHub revision and reads back exact Hub object hashes/sizes. GitHub stores code, source/rights manifests and receipts; Hugging Face stores the eligible large objects. Raw arrays do not pass through Git history. An authenticated cloud publication from a pinned GitHub checkout is recorded separately from an Actions job.
 
-The [local qualification](../.github/workflows/local-qualification.yml) and [publication](../.github/workflows/publish-hf.yml) workflows use the official self-hosted runner, trusted main and manual dispatch. A single appropriately scoped HF credential is needed for the publication workflow; no environment approval, CODEOWNERS gate or service-backed lakehouse is introduced. Configuration is not evidence of a registered owner device or an executed Actions job.
+The [publication workflow](../.github/workflows/publish-hf.yml) uses the existing native Hugging Face Trusted Publisher binding on trusted main. Its V01 canary has [actual six-object publication/read-back evidence](qualification/hf-trusted-publisher-2026-12-08/README.md). The owner-authorised pipeline extends the same workflow to registered input manifests and bounded generated outputs. The [local qualification](../.github/workflows/local-qualification.yml) and manual device route remain available for a demonstrated fallback need. Configuration and executed workload acceptance remain separate.
 
-The owner-authorised [V01 public metadata activation](../.github/workflows/publish-v01-public-metadata.yml) is a separate one-shot publication-only exception on GitHub-hosted infrastructure: exact approved manifest SHA-256, successful Strict CI on the same trusted main revision, no source fetch, no overwrite, no patient-level or raw molecular data. A new activation is required for another release; ordinary main updates do not republish. Use the existing official client, scoped `HF_TOKEN` secret and immutable read-back. If the activation revision's Strict CI is cancelled, rerun that exact main run or use the existing trusted manual route; a failed publication can be retried at the same revision. No scientific execution or actual-device qualification on this lane.
+The earlier owner-authorised [V01 public metadata activation](../.github/workflows/publish-v01-public-metadata.yml) remains a historical one-shot publication-only route on GitHub-hosted infrastructure: exact approved manifest SHA-256, successful Strict CI on the same trusted main revision, no source fetch, no overwrite, no patient-level or raw molecular data. A new activation is required for another release; ordinary main updates do not republish. Use the existing official client, scoped `HF_TOKEN` secret and immutable read-back. If the activation revision's Strict CI is cancelled, rerun that exact main run or use the existing trusted manual route; a failed publication can be retried at the same revision. No scientific execution or actual-device qualification on this lane.
 
 
 ## 7 December — engineering-complete, science-pending sequence
@@ -74,3 +74,22 @@ publisher hardening. The existing native harness and separate receiver are the
 implemented modular route; no generic lakehouse is added. Small invented Git
 fixtures preserve local replay, while HF preservation, selected production
 schemas, source rights and scientific admission retain their separate gates.
+
+## 8 December — executable modular pipeline
+
+The [reviewed pipeline configuration](experiments/pipeline.json) registers exact
+input manifests and fixed consumer IDs. Adding a source consists of its rights
+and immutable byte contract plus a reviewed registration; adding an analysis
+consists of a tested local adapter and prespecified finite plan with existing
+Conductor gates. The [source dispositions](experiments/source-dispositions.json)
+make eligible, source-linked and held data visible without silently discarding
+them. See [the operator and extension guide](experiments/README.md).
+
+Bronze preserves original bytes; Silver inputs retain named axes, provenance
+and scope; Gold keeps complete results, failures/holds and interpretations.
+Synthetic Gold is labelled as engineering evidence. Runtime outputs use their
+own validated publication contract, including the source revision, immutable
+HF arrivals, plan and per-file digests. They are not represented as tracked
+source metadata. Input and output roles are explicit to prevent a publication
+feedback loop. The first scientific factor plans remain held until their own
+source, independence, method and N0/N1 requirements pass.

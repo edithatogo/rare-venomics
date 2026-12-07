@@ -36,7 +36,7 @@ jobs:
         with:
           persist-credentials: false
           submodules: false
-      - name: Run the existing bounded catalogue and retain aggregate evidence only
+      - name: Run the existing bounded catalogue and retain allowlisted projections
         shell: bash
         run: |
           set -euo pipefail
@@ -44,6 +44,8 @@ jobs:
           work=$(mktemp -d)
           trap 'rm -rf "$work"' EXIT
           receipt="$RUNNER_TEMP/catalogue-refresh-receipt.json"
+          retained="$RUNNER_TEMP/catalogue-refresh-tables"
+          mkdir -p "$retained"
           registry=research/registries/dataset-rights.json
           jq -n --arg revision "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" \
             --arg registry_hash "$(sha256sum "$registry" | cut -d ' ' -f 1)" \
@@ -58,28 +60,40 @@ jobs:
             --registry "$registry" --out "$work/catalogue" --cache "$work/cache" --refresh || status=$?
           jq --argjson status "$status" '.command_exit=$status' "$receipt" > "$work/receipt.json"
           mv "$work/receipt.json" "$receipt"
+          for name in datasets.jsonl assays.jsonl files.jsonl requests.jsonl summary.json; do
+            file="$work/catalogue/$name"
+            if ! test -s "$file"; then
+              jq --arg name "$name" '.outputs += [{path:$name,status:"not_produced",retention:"none"}]' "$receipt" > "$work/receipt.json"
+              mv "$work/receipt.json" "$receipt"
+              continue
+            fi
+            cp -- "$file" "$retained/$name"
+            jq --arg name "$name" --arg sha "$(sha256sum "$file" | cut -d ' ' -f 1)" \
+              --argjson bytes "$(wc -c < "$file")" \
+              '.outputs += [{path:$name,sha256:$sha,size_bytes:$bytes,retention:"actions_artifact",artifact_relative_path:("catalogue-refresh-tables/"+$name)}]' "$receipt" > "$work/receipt.json"
+            mv "$work/receipt.json" "$receipt"
+          done
           if test -f "$work/catalogue/summary.json"; then
             jq --slurpfile summary "$work/catalogue/summary.json" '.summary=$summary[0]' "$receipt" > "$work/receipt.json"
             mv "$work/receipt.json" "$receipt"
           fi
           test "$status" -eq 0
           jq -e '.summary.status == "complete" and .summary.requested_accession_count == 29 and .summary.catalogued_accession_count == 29 and .summary.failed_accession_count == 0 and .summary.registry_sha256 == .registry_sha256' "$receipt" >/dev/null
-          for name in datasets.jsonl assays.jsonl files.jsonl requests.jsonl summary.json; do
-            file="$work/catalogue/$name"
-            test -s "$file"
-            jq --arg name "$name" --arg sha "$(sha256sum "$file" | cut -d ' ' -f 1)" \
-              --argjson bytes "$(wc -c < "$file")" \
-              '.outputs += [{path:$name,sha256:$sha,size_bytes:$bytes,retention:"not_retained"}]' "$receipt" > "$work/receipt.json"
-            mv "$work/receipt.json" "$receipt"
-          done
+          jq -e '(.outputs | length == 5) and all(.outputs[]; .retention == "actions_artifact")' "$receipt" >/dev/null
           jq '.status="metadata_refresh_passed"' "$receipt" > "$work/receipt.json"
           mv "$work/receipt.json" "$receipt"
           cat "$receipt"
-      - name: Preserve aggregate receipt (never the raw cache or candidate tables)
+      - name: Preserve receipt and the five allowlisted public projections
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: catalogue-refresh-${{ github.sha }}
-          path: ${{ runner.temp }}/catalogue-refresh-receipt.json
+          path: |
+            ${{ runner.temp }}/catalogue-refresh-receipt.json
+            ${{ runner.temp }}/catalogue-refresh-tables/datasets.jsonl
+            ${{ runner.temp }}/catalogue-refresh-tables/assays.jsonl
+            ${{ runner.temp }}/catalogue-refresh-tables/files.jsonl
+            ${{ runner.temp }}/catalogue-refresh-tables/requests.jsonl
+            ${{ runner.temp }}/catalogue-refresh-tables/summary.json
           if-no-files-found: error
           retention-days: 14

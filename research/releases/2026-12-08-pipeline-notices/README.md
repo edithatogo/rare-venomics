@@ -1,0 +1,93 @@
+---
+pretty_name: Rare Omics Atlas — source datasets and experiment evidence
+license: other
+license_name: rare-omics-source-specific
+license_link: https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/main/LICENSES.md
+tags:
+- methylation
+- rare-disease
+- genomics
+- metadata
+- provenance
+language:
+- en
+viewer: false
+---
+
+# Rare Omics Atlas
+
+This dataset holds source-bound public data and research engineering evidence
+for [Rare Venomics](https://github.com/edithatogo/rare-venomics). Exact release
+manifests, source provenance and immutable Hub revisions identify each retained
+snapshot. Original project code is Apache-2.0; dataset and third-party rights
+remain source-specific in [LICENSES.md](LICENSES.md).
+
+## Release inventory
+
+The initial 29-accession catalogue was published at
+`3f1cb8e64d8e31e7e40773441ba6266714569d05`. The four reviewed V01 public
+metadata/aggregate objects plus manifest and provenance were published through
+the native Trusted Publisher at `f1d26042e9b1c4d087b84ef709ba5bbab3811e94`.
+Their original manifests and receipts remain unchanged.
+
+The reviewed pipeline registers the following additional releases. A
+registration describes the selected files; actual availability requires their
+manifest, provenance and objects at the immutable revision being consumed.
+Failed or partial acquisition is retained in execution receipts.
+
+| Release | Registered artifacts | Layer and scope |
+| --- | --- | --- |
+| `2026-12-08-geo-originals` | Exact GSE97362, GSE116300 and GSE218186 original archives | Bronze, original public source bytes |
+| `2026-12-08-t07-synthetic` | 28 invented TSVs, receiving contract and notice | Bronze, synthetic engineering inputs |
+| `2026-12-08-cpic-change-history` | Pinned CPIC v1.61.0 change history, licence and notice | Bronze, public reference |
+| `2026-12-08-lysosomal-engineered` | Thirteen pinned engineered-cell-line workbooks and attribution | Bronze, original public source bytes |
+| `gold/experiments/` | Complete cell outcomes, run evidence, typed interpretation and human report | Gold, explicitly scoped engineering/reference evidence |
+
+Input release records live under `releases/<release_id>/`. Generated evidence
+uses `gold/experiments/<experiment_id>/<analysis_id>/output-manifest.json` and
+includes every allowed output's size and SHA-256. Input content, code, plan and
+applicable gates determine analysis identity. Output publication does not
+trigger another analysis of itself. Scientific Silver matrices and scientific
+Gold acceptance remain governed by the consuming protocol.
+
+## Public catalogue
+
+`silver/catalogue/2026-11-22/` contains `datasets.jsonl`, `assays.jsonl`,
+`files.jsonl`, `requests.jsonl` and `summary.json`. The catalogue covers
+28 GEO series and one PRIDE project: 2,532 series–GSM memberships,
+2,465 distinct GEO assay accessions and 4,514 source-declared file records.
+SuperSeries/subseries repeat assays; these are not independent participant or
+cohort counts. Catalogue inclusion and source URLs do not establish a mirrored
+file or an admitted scientific sample.
+
+## Original GEO sources
+
+| Accession | Source archive | Manifest bytes |
+| --- | --- | ---: |
+| GSE97362 | [GEO original](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE97nnn/GSE97362/suppl/GSE97362_RAW.tar) | 2,181,539,840 |
+| GSE116300 | [GEO original](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE116nnn/GSE116300/suppl/GSE116300_RAW.tar) | 565,248,000 |
+| GSE218186 | [GEO original](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE218nnn/GSE218186/suppl/GSE218186_RAW.tar) | 1,082,193,920 |
+
+These originals contain 341 red/green IDAT pairs, including controls and other
+diagnoses, plus source annotations. They do not represent 341 independent
+affected participants. Historical local receipts remain under `metadata/`;
+the new source-bound release supplies separate publication evidence. Preserve
+the complete original archives and their embedded notices.
+
+## Use and interpretation
+
+Use the official Hub client with an immutable `revision`, then verify the
+selected release manifest and object hashes. Source metadata, byte integrity,
+method qualification and scientific admission are separate observations.
+The synthetic receiver preserves tested regions, insufficient coverage and
+coordinate-conflict holds; a null result is not a negative biological result.
+
+Raw API responses with contacts or unrestricted text, controlled EGA companion
+data and PRIDE proteomics source files are outside these registered releases.
+Clinical events and patient narratives are not admitted by this pipeline.
+Disease annotations and reference knowledge are not observed patient features.
+
+The [reviewed configuration and extension guide](https://github.com/edithatogo/rare-venomics/tree/main/research/experiments)
+record the intended graph, finite factor plans, source dispositions and existing
+Conductor prerequisites. Later refinements retain earlier results and use new
+definitions rather than changing a frozen result in place.

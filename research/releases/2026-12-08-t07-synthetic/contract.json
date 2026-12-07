@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "scope": "synthetic_only",
+  "source_revision": "3a5da8abf8f0086d30fee682d31c1d4d8c8d62b3",
+  "producer_revision": "1a91b6568cdc63edfc27141c61b5e72d21571413",
+  "original_receipt": "research/qualification/t07-synthetic-native-acceptance-2026-12-07/retained-inputs.json",
+  "input_directory": "native-named",
+  "selected_native_files": 28,
+  "selected_native_bytes": 30833,
+  "independent_summary_sha256": "c31c0b0dd87c193b58af009206c7aa43125746cee00e425521944f6235bf3665",
+  "output_inventory_sha256": "b9f56fdd7f4c289d729805fa9ecb3ccad28e13fa3edf0d61b7137f3b2eda4c69",
+  "operations": [
+    "named_artifact_receiving.verify_named_artifacts",
+    "named_artifact_receiving.project_common_regions"
+  ],
+  "baseline": {
+    "directory": "research/qualification/t07-synthetic-native-acceptance-2026-12-07/attempts/local-retained-receiving-20261207-03",
+    "verification_result_sha256": "f63f531055d45488384fd676691ed7bb660a2c33ec728c109cfff734f42dedc5",
+    "gold_sha256": "eb05d43f10ad76be387c20b72380ade93c62659d1c01c45537c31a156546192d",
+    "verified_inventory_rows": 26,
+    "frozen_regions": 5,
+    "region_dispositions": {
+      "tested": 2,
+      "insufficient_common": 2,
+      "coordinate_conflict": 1
+    }
+  },
+  "interpretation": "Engineering replay and provenance only. Preserve all five frozen regions, missing values and holds. No cohort, scientific method, clinical inference or publication novelty is admitted.",
+  "scientific_admission": false,
+  "n1_scientific_freeze": false,
+  "clinical_inference": false,
+  "producer_artifact": {
+    "run_id": 46244370477,
+    "artifact_id": 15303996739,
+    "archive_sha256": "393dfe4d6574e3c15cc04600f24ba49edbf745ad58fd571c83b1bf9b6a0aaeaf",
+    "archive_expires_at": "2026-12-13T09:08:57Z",
+    "selection": "Only these 28 original synthetic members. The full mixed artifact is not this release."
+  }
+}

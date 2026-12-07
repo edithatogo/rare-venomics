@@ -1,0 +1,913 @@
+"""Offline transport regressions; Hub commits and HTTP are explicit test doubles."""
+
+from __future__ import annotations
+
+import copy
+import hashlib
+import importlib.util
+import io
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from huggingface_hub.hf_api import RepoFile
+
+TOOL_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(TOOL_ROOT))
+spec = importlib.util.spec_from_file_location("pipeline_transport", TOOL_ROOT / "pipeline.py")
+transport = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = transport
+spec.loader.exec_module(transport)
+pub = transport.pub
+SOURCE = "a" * 40
+
+
+def encoded(value):
+    return (json.dumps(value, indent=2, sort_keys=True) + "\n").encode()
+
+
+class Hub:
+    """Immutable fake revisions with the same parent guard and blob identities."""
+
+    def __init__(self, cache):
+        self.cache = cache
+        self.head = "1" * 40
+        self.snapshots = {self.head: {}}
+        self.calls = []
+        self.reads = []
+        self.downloads = []
+        self.lfs = set()
+        self.private = False
+        self.corrupt_readback = False
+        self.conflict = False
+
+    def seed(self, values):
+        self.snapshots[self.head].update(values)
+
+    def seed_payloads(self, payloads):
+        self.seed(
+            {
+                p.path_in_repo: p.content
+                if isinstance(p.content, bytes)
+                else p.content.read_bytes()
+                for p in payloads
+            }
+        )
+
+    def repo_info(self, *_args, **_kwargs):
+        return SimpleNamespace(private=self.private, sha=self.head)
+
+    def get_paths_info(self, repo_id, paths, *, revision, repo_type):
+        assert repo_id == pub.HUB_REPOSITORY and repo_type == "dataset"
+        self.reads.append(revision)
+        files = self.snapshots[revision]
+        result = []
+        for name in paths:
+            if name in files:
+                data = files[name]
+                row = {
+                    "path": name,
+                    "size": len(data),
+                    "oid": pub.bytes_payload(name, data).git_blob_sha1,
+                }
+                if self.corrupt_readback and self.calls and revision == self.head:
+                    row["oid"] = "0" * 40
+                if name in self.lfs:
+                    row["lfs"] = {
+                        "oid": transport.digest(data),
+                        "size": len(data),
+                        "pointerSize": 132,
+                    }
+                result.append(RepoFile(**row))
+            elif any(path.startswith(name + "/") for path in files):
+                result.append(SimpleNamespace(path=name))
+        return result
+
+    def list_repo_tree(self, repo_id, *, path_in_repo, revision, repo_type, recursive):
+        assert recursive
+        return self.get_paths_info(
+            repo_id,
+            [p for p in self.snapshots[revision] if p.startswith(path_in_repo + "/")],
+            revision=revision,
+            repo_type=repo_type,
+        )
+
+    def create_commit(self, **kwargs):
+        if self.conflict or kwargs["parent_commit"] != self.head:
+            raise pub.ReleaseError("parent changed")
+        assert kwargs["revision"] == "main" and kwargs["repo_type"] == "dataset"
+        values = dict(self.snapshots[self.head])
+        for operation in kwargs["operations"]:
+            value = operation.path_or_fileobj
+            values[operation.path_in_repo] = (
+                value if isinstance(value, bytes) else Path(value).read_bytes()
+            )
+        self.calls.append(kwargs)
+        self.head = f"{len(self.calls) + 1:040x}"
+        self.snapshots[self.head] = values
+        return SimpleNamespace(oid=self.head, commit_url="https://example.invalid/" + self.head)
+
+    def download(self, repo_id, path, revision):
+        assert repo_id == pub.HUB_REPOSITORY
+        self.downloads.append((revision, path))
+        target = self.cache / transport.digest((revision + path).encode())
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(self.snapshots[revision][path])
+        return target
+
+
+class TransportTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.work = Path(self.temp.name)
+        self.root = self.work / "source"
+        self.root.mkdir()
+        self.cache = self.work / "sources"
+        self.hub = Hub(self.work / "hub-cache")
+        self.data = b"id\tvalue\na\t1\n"
+        (self.root / "input.tsv").write_bytes(self.data)
+        self.row = {
+            "kind": "retained_artifact",
+            "source_path": "input.tsv",
+            "local_path": "native-named/summary.tsv",
+            "path_in_repo": "bronze/test/input.tsv",
+            "size_bytes": len(self.data),
+            "sha256": transport.digest(self.data),
+            "redistribution_basis": "Synthetic regression fixture",
+        }
+        self.manifest = {
+            "schema_version": 1,
+            "repo_id": pub.HUB_REPOSITORY,
+            "release_id": "test",
+            "objects": [self.row],
+        }
+        self.config = {
+            "schema_version": 1,
+            "dataset_repo_id": pub.HUB_REPOSITORY,
+            "experiment_id": "test-experiment",
+            "input_releases": [
+                {
+                    "id": "test",
+                    "manifest": "manifest.json",
+                    "manifest_sha256": "0" * 64,
+                    "mode": "publish",
+                    "consumer_stages": ["Receiving"],
+                }
+            ],
+            "stages": [
+                {"id": "Receiving", "input_release": "test", "adapter": "synthetic-receiving"}
+            ],
+        }
+        self.sync()
+        self.addCleanup(patch.stopall)
+        patch.object(pub, "public_download", side_effect=self.hub.download).start()
+
+    def sync(self):
+        raw = encoded(self.manifest)
+        (self.root / "manifest.json").write_bytes(raw)
+        self.config["input_releases"][0]["manifest_sha256"] = transport.digest(raw)
+        (self.root / "plan.json").write_bytes(encoded(self.config))
+        self.plan = transport.read_plan(self.root, "plan.json")
+        self.release = self.plan.releases[0]
+
+    def payloads(self, source=SOURCE):
+        return pub.prepare(
+            self.release.manifest, self.release.content, self.root, self.cache, False, source
+        )
+
+    def publish(self, *, source=SOURCE, fetch=False, upload=True, receipt=None):
+        with patch.object(pub, "assert_source_checkout"):
+            return transport.publish_input(
+                self.hub,
+                self.hub,
+                self.plan,
+                self.release,
+                source,
+                self.cache,
+                fetch,
+                upload,
+                receipt,
+            )
+
+    def inventory(self):
+        return {
+            "plan_sha256": self.plan.sha256,
+            "releases": [
+                transport.inspect_input(self.hub, self.plan, self.release, self.hub.head, SOURCE)
+            ],
+        }
+
+    def external(self, *, zenodo=False):
+        row = {k: v for k, v in self.row.items() if k not in {"kind", "source_path"}}
+        row.update(kind="external_source", cache_path="external/input.tsv")
+        if zenodo:
+            row.update(
+                source_url=pub.ZENODO_SOURCES[0],
+                md5=hashlib.md5(self.data, usedforsecurity=False).hexdigest(),
+            )
+        else:
+            row.update(
+                source_url=pub.CPIC_PREFIX + "data.tsv",
+                git_blob=pub.bytes_payload("input", self.data).git_blob_sha1,
+            )
+        self.manifest["objects"] = [row]
+        self.sync()
+        return row
+
+    def test_registered_plan_rejects_bad_identity_paths_pins_and_consumers(self):
+        for change in (
+            {"schema_version": True},
+            {"dataset_repo_id": "other/repo"},
+            {"experiment_id": "../escape"},
+            {"input_releases": [dict(self.config["input_releases"][0], mode="arbitrary")]},
+            {"input_releases": [dict(self.config["input_releases"][0], id="wrong")]},
+            {"input_releases": [dict(self.config["input_releases"][0], consumer_stages=[1])]},
+            {"input_releases": [dict(self.config["input_releases"][0], manifest_sha256="0" * 64)]},
+            {"input_releases": self.config["input_releases"] * 2},
+        ):
+            (self.root / "plan.json").write_bytes(encoded({**self.config, **change}))
+            with self.subTest(change=change), self.assertRaises(pub.ReleaseError):
+                transport.read_plan(self.root, "plan.json")
+        self.manifest["objects"].append({**self.row, "path_in_repo": "bronze/test/second.tsv"})
+        with self.assertRaisesRegex(pub.ReleaseError, "duplicate local"):
+            self.sync()
+
+    def test_legacy_catalogue_can_only_be_reused_at_a_pinned_revision(self):
+        self.manifest["stage_id"] = "2026-11-22-metadata-subset"
+        del self.manifest["release_id"]
+        self.config["input_releases"][0].update(
+            id="2026-11-22-metadata-subset", mode="reuse", revision=self.hub.head
+        )
+        self.sync()
+        self.assertTrue(self.release.legacy)
+        self.hub.seed({self.row["path_in_repo"]: self.data})
+        result = self.publish()
+        self.assertEqual(result["status"], "remote_verified")
+        self.assertEqual(self.hub.calls, [])
+        self.config["input_releases"][0]["mode"] = "publish"
+        with self.assertRaisesRegex(pub.ReleaseError, "read-only"):
+            self.sync()
+
+    def test_strict_json_and_digests_fail_closed(self):
+        for raw in (b"[]", b'{"a":1,"a":2}', b'{"outer":{"a":1,"a":1}}'):
+            with self.subTest(raw=raw), self.assertRaises(pub.ReleaseError):
+                transport.load_json(raw)
+        for value in (None, "A" * 64, "../unsafe"):
+            with self.assertRaises(pub.ReleaseError):
+                transport.hex_value(value)
+        for value in (None, {}, [1]):
+            with self.assertRaises(pub.ReleaseError):
+                transport.records(value)
+
+    def test_source_checkout_requires_exact_identity_and_clean_tracked_sources(self):
+        with self.assertRaisesRegex(pub.ReleaseError, "source checkout"):
+            transport.assert_checkout(self.plan, SOURCE)
+        real = transport.Plan(TOOL_ROOT.parents[1], self.plan.path, b"{}", {}, [])
+        for answer in (
+            [SimpleNamespace(returncode=1, stdout="")],
+            [SimpleNamespace(returncode=0, stdout="b" * 40)],
+            [
+                SimpleNamespace(returncode=0, stdout=SOURCE),
+                SimpleNamespace(returncode=0, stdout=""),
+                SimpleNamespace(returncode=0, stdout=" M pipeline.py"),
+            ],
+        ):
+            with patch.object(transport.subprocess, "run", side_effect=answer):
+                with self.assertRaises(pub.ReleaseError):
+                    transport.assert_checkout(real, SOURCE)
+        with patch.object(
+            transport.subprocess,
+            "run",
+            side_effect=[
+                SimpleNamespace(returncode=0, stdout=SOURCE),
+                SimpleNamespace(returncode=0, stdout=""),
+                SimpleNamespace(returncode=0, stdout=""),
+            ],
+        ):
+            transport.assert_checkout(real, SOURCE)
+
+    def test_new_release_then_new_source_head_preserves_original_provenance(self):
+        result = self.publish()
+        self.assertEqual(result["status"], "published_verified")
+        self.assertEqual(self.hub.calls[0]["parent_commit"], "1" * 40)
+        previous = self.hub.snapshots[self.hub.head]["releases/test/provenance.json"]
+        result = self.publish(source="b" * 40)
+        self.assertEqual(result["status"], "already_published_verified")
+        self.assertEqual(len(self.hub.calls), 1)
+        self.assertEqual(
+            self.hub.snapshots[self.hub.head]["releases/test/provenance.json"], previous
+        )
+        self.assertEqual(json.loads(previous)["source_revision"], SOURCE)
+
+    def test_partial_exact_release_adds_only_missing_paths(self):
+        self.hub.seed({self.row["path_in_repo"]: self.data})
+        result = self.publish()
+        self.assertEqual(result["status"], "published_verified")
+        added = {operation.path_in_repo for operation in self.hub.calls[0]["operations"]}
+        self.assertEqual(added, {"releases/test/manifest.json", "releases/test/provenance.json"})
+        self.assertEqual(self.hub.snapshots[self.hub.head][self.row["path_in_repo"]], self.data)
+
+    def test_partial_conflict_and_unavailable_input_are_distinct(self):
+        with self.assertRaises(transport.InputUnavailable):
+            transport.inspect_input(self.hub, self.plan, self.release, self.hub.head, SOURCE)
+        self.hub.seed({self.row["path_in_repo"]: b"different"})
+        with self.assertRaises(pub.ReleaseError):
+            self.publish()
+        with self.assertRaises(pub.ReleaseError) as error:
+            transport.inspect_input(self.hub, self.plan, self.release, self.hub.head, SOURCE)
+        self.assertNotIsInstance(error.exception, transport.InputUnavailable)
+        self.assertEqual(self.hub.calls, [])
+
+    def test_provenance_and_manifest_conflicts_never_get_rewritten(self):
+        payloads = self.payloads()
+        for field, value in (
+            ("release_id", "other"),
+            ("schema_version", True),
+            ("manifest_sha256", "0" * 64),
+            ("objects", []),
+            ("publisher_sha256", None),
+            ("source_commit_url", "https://example.invalid/other"),
+        ):
+            self.hub.seed_payloads(payloads)
+            provenance = json.loads(payloads[-1].content)
+            provenance[field] = value
+            self.hub.seed({payloads[-1].path_in_repo: encoded(provenance)})
+            with self.subTest(field=field), self.assertRaises(pub.ReleaseError):
+                self.publish()
+        self.hub.seed_payloads(payloads)
+        self.hub.seed({payloads[-2].path_in_repo: b"{}"})
+        with self.assertRaises(pub.ReleaseError):
+            self.publish()
+        self.assertEqual(self.hub.calls, [])
+
+    def test_parent_conflict_private_repo_and_postcommit_failure_are_retained(self):
+        self.hub.private = True
+        with self.assertRaisesRegex(pub.ReleaseError, "public"):
+            self.publish()
+        self.hub.private = False
+        self.hub.conflict = True
+        with self.assertRaisesRegex(pub.ReleaseError, "parent"):
+            self.publish()
+        self.hub.conflict = False
+        self.hub.corrupt_readback = True
+        receipt = {}
+        with self.assertRaisesRegex(pub.ReleaseError, "hash mismatch"):
+            self.publish(receipt=receipt)
+        self.assertEqual(receipt["hub_commit"], self.hub.head)
+        self.assertNotEqual(receipt["status"], "published_verified")
+
+    def test_dry_run_does_not_commit_and_input_mutation_fails_before_commit(self):
+        self.assertEqual(self.publish(upload=False)["status"], "dry_run_verified")
+        self.assertEqual(self.hub.calls, [])
+        original = pub.release_payloads
+
+        def mutate(*args):
+            (self.root / "input.tsv").write_bytes(b"x" * len(self.data))
+            return original(*args)
+
+        with patch.object(pub, "release_payloads", side_effect=mutate):
+            with self.assertRaisesRegex(pub.ReleaseError, "changed after validation"):
+                self.publish()
+        self.assertEqual(self.hub.calls, [])
+
+    def test_external_sources_accept_only_fixed_urls_and_provider_checksums(self):
+        row = self.external()
+        path = self.cache / row["cache_path"]
+        path.parent.mkdir(parents=True)
+        path.write_bytes(self.data)
+        self.assertEqual(pub.verify_file(path, row).sha256, row["sha256"])
+        for field, value in (("git_blob", "0" * 40), ("md5", "0" * 32)):
+            with self.subTest(field=field), self.assertRaises(pub.ReleaseError):
+                pub.verify_file(path, {**row, field: value})
+        candidates = []
+        for changes in (
+            {"source_url": "https://example.invalid/input"},
+            {"source_url": pub.CPIC_PREFIX + "another.tsv"},
+            {"source_url": pub.ZENODO_SOURCES[0]},
+            {"local_path": "../escape"},
+            {"git_blob": "invalid"},
+            {"md5": True},
+            {"accession": "GSE1"},
+            {"source_path": "input.tsv"},
+        ):
+            candidates.append({**self.manifest, "objects": [{**row, **changes}]})
+        for candidate in candidates:
+            with self.subTest(candidate=candidate), self.assertRaises(pub.ReleaseError):
+                pub.validate_manifest(candidate)
+        self.external(zenodo=True)
+        self.assertEqual(len(pub.ZENODO_SOURCES), 13)
+
+    def test_missing_external_source_is_fetched_once_and_regular_blob_is_reverified(self):
+        row = self.external(zenodo=True)
+
+        def fetch(path, obj):
+            self.assertEqual(obj, row)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(self.data)
+
+        with patch.object(pub, "fetch_archive", side_effect=fetch) as download:
+            self.assertEqual(self.publish(fetch=True)["status"], "published_verified")
+            self.assertEqual(
+                self.publish(source="b" * 40, fetch=True)["status"], "already_published_verified"
+            )
+        self.assertEqual(download.call_count, 1)
+        self.assertIn((self.hub.head, row["path_in_repo"]), self.hub.downloads)
+        (self.cache / row["cache_path"]).unlink()
+        self.assertEqual(self.inventory()["releases"][0]["status"], "remote_verified")
+
+    def test_lfs_inventory_uses_declared_hash_without_refetching_archives(self):
+        row = self.external(zenodo=True)
+        path = self.cache / row["cache_path"]
+        path.parent.mkdir(parents=True)
+        path.write_bytes(self.data)
+        self.hub.seed_payloads(self.payloads())
+        self.hub.lfs.add(row["path_in_repo"])
+        path.unlink()
+        self.assertEqual(self.inventory()["releases"][0]["status"], "remote_verified")
+        self.assertNotIn((self.hub.head, row["path_in_repo"]), self.hub.downloads)
+
+    def test_external_fetch_uses_the_same_exclusive_bounded_downloader(self):
+        row = self.external()
+        response = io.BytesIO(self.data)
+        response.status = 200
+        with patch.object(pub, "build_opener") as opener:
+            opener.return_value.open.return_value = response
+            path = self.cache / row["cache_path"]
+            pub.fetch_archive(path, row)
+            self.assertEqual(path.read_bytes(), self.data)
+            request = opener.return_value.open.call_args.args[0]
+            self.assertEqual(request.full_url, row["source_url"])
+            self.assertEqual(opener.return_value.open.call_args.kwargs["timeout"], 90)
+
+    def test_notice_replacement_requires_exact_reviewed_preimage(self):
+        old = b"previous availability notice\n"
+        self.row.update(
+            kind="metadata",
+            path_in_repo="README.md",
+            replace_if_size_bytes=len(old),
+            replace_if_sha256=transport.digest(old),
+        )
+        self.sync()
+        with self.assertRaisesRegex(pub.ReleaseError, "guarded notice route"):
+            pub.publish(self.hub, self.release.manifest, self.payloads(), {})
+        self.assertEqual(self.hub.calls, [])
+        self.hub.seed({"README.md": b"unexpected notice"})
+        with self.assertRaisesRegex(pub.ReleaseError, "preimage"):
+            self.publish()
+        self.assertEqual(self.hub.calls, [])
+        self.hub.seed({"README.md": old})
+        self.assertEqual(self.publish()["status"], "published_verified")
+        self.assertEqual(self.hub.snapshots[self.hub.head]["README.md"], self.data)
+        self.assertEqual(self.publish()["status"], "already_published_verified")
+        self.assertEqual(len(self.hub.calls), 1)
+        for changes in (
+            {"kind": "retained_artifact"},
+            {"path_in_repo": "bronze/test/other.md"},
+            {"replace_if_size_bytes": True},
+            {"replace_if_sha256": "bad"},
+        ):
+            with self.subTest(changes=changes), self.assertRaises(pub.ReleaseError):
+                pub.validate_manifest({**self.manifest, "objects": [{**self.row, **changes}]})
+
+    def test_small_non_lfs_download_checks_expected_size_hash_and_blob(self):
+        row = self.external(zenodo=True)
+        self.hub.seed({row["path_in_repo"]: self.data})
+        payload = transport.expectations(self.plan, self.release, self.cache)[0]
+        verified = pub.verify_remote(self.hub, pub.HUB_REPOSITORY, self.hub.head, [payload])
+        self.assertEqual(verified[0]["verification_method"], "download_sha256")
+        with patch.object(pub, "public_download", return_value=self.root / "input.tsv"):
+            for data in (b"bad", b"x" * len(self.data)):
+                (self.root / "input.tsv").write_bytes(data)
+                with self.assertRaises(pub.ReleaseError):
+                    pub.verify_remote(self.hub, pub.HUB_REPOSITORY, self.hub.head, [payload])
+
+    def test_remote_record_bounds_are_checked_before_and_after_download(self):
+        with self.assertRaisesRegex(pub.ReleaseError, "missing or oversized"):
+            transport.remote_bytes(self.hub, self.hub.head, "missing.json")
+        self.hub.seed({"record.json": b"{}"})
+        with self.assertRaisesRegex(pub.ReleaseError, "missing or oversized"):
+            transport.remote_bytes(self.hub, self.hub.head, "record.json", 1)
+        large = self.root / "input.tsv"
+        with patch.object(pub, "public_download", return_value=large):
+            with self.assertRaisesRegex(pub.ReleaseError, "declared bound"):
+                transport.remote_bytes(self.hub, self.hub.head, "record.json", 2)
+
+    def test_selected_download_rechecks_remote_and_preserves_existing_exact_files(self):
+        self.hub.seed_payloads(self.payloads())
+        inventory = self.inventory()
+        inventory["releases"][0]["objects"] = []
+        destination = self.work / "inputs" / "test"
+        result = transport.download_input(
+            self.hub, self.plan, inventory, self.release, destination, SOURCE
+        )
+        self.assertEqual(result["consumer"], "synthetic-receiving")
+        self.assertEqual(result["objects"][0]["sha256"], self.row["sha256"])
+        self.assertEqual(result["status"], "downloaded_verified")
+        self.assertEqual((destination / self.row["local_path"]).read_bytes(), self.data)
+        self.assertEqual(
+            transport.download_input(
+                self.hub, self.plan, inventory, self.release, destination, SOURCE
+            ),
+            result,
+        )
+        (destination / self.row["local_path"]).write_bytes(b"do not overwrite")
+        with self.assertRaises(pub.ReleaseError):
+            transport.download_input(
+                self.hub, self.plan, inventory, self.release, destination, SOURCE
+            )
+
+    def test_download_rejects_unverified_selection_revision_and_consumer(self):
+        self.hub.seed_payloads(self.payloads())
+        inventory = self.inventory()
+        destination = self.work / "inputs"
+        for altered in (
+            {**inventory, "plan_sha256": "0" * 64},
+            {**inventory, "releases": []},
+            {**inventory, "releases": inventory["releases"] * 2},
+        ):
+            with self.assertRaises(pub.ReleaseError):
+                transport.download_input(
+                    self.hub, self.plan, altered, self.release, destination, SOURCE
+                )
+        self.plan.value["stages"] = []
+        with self.assertRaisesRegex(pub.ReleaseError, "consumer"):
+            transport.download_input(
+                self.hub, self.plan, inventory, self.release, destination, SOURCE
+            )
+        self.assertFalse(destination.exists())
+
+    def invoke(self, command, *extra):
+        receipt = self.work / "receipt.json"
+        args = [
+            "pipeline.py",
+            command,
+            "--root",
+            str(self.root),
+            "--config",
+            "plan.json",
+            "--source-revision",
+            SOURCE,
+            "--receipt",
+            str(receipt),
+            "--data-root",
+            str(self.cache),
+            *extra,
+        ]
+        with (
+            patch.object(sys, "argv", args),
+            patch.object(transport, "assert_checkout"),
+            patch.object(transport, "HfApi", return_value=self.hub),
+            patch.object(pub, "assert_source_checkout"),
+        ):
+            code = transport.main()
+        return code, json.loads(receipt.read_bytes()) if receipt.exists() else None
+
+    def test_inventory_marks_absent_without_hiding_a_conflict(self):
+        code, receipt = self.invoke("inventory-inputs")
+        self.assertEqual(code, 0)
+        self.assertEqual(receipt["releases"][0]["status"], "unavailable")
+        self.assertEqual(receipt["known_outputs"], [])
+        self.hub.seed({self.row["path_in_repo"]: b"conflict"})
+        code, receipt = self.invoke("inventory-inputs")
+        self.assertEqual(code, 1)
+        self.assertEqual(receipt["releases"][0]["status"], "failed")
+
+    def test_publication_continues_independent_releases_after_one_fails(self):
+        second = {
+            **self.manifest,
+            "release_id": "second",
+            "objects": [{**self.row, "path_in_repo": "bronze/second/input.tsv"}],
+        }
+        (self.root / "second.json").write_bytes(encoded(second))
+        self.config["input_releases"].append(
+            {
+                "id": "second",
+                "manifest": "second.json",
+                "manifest_sha256": transport.digest(encoded(second)),
+                "mode": "publish",
+                "consumer_stages": [],
+            }
+        )
+        self.sync()
+        self.hub.seed({self.row["path_in_repo"]: b"conflict"})
+        code, receipt = self.invoke("publish-inputs", "--upload")
+        self.assertEqual(code, 1)
+        self.assertEqual(
+            [r["status"] for r in receipt["releases"]], ["failed", "published_verified"]
+        )
+        self.assertIn("releases/second/provenance.json", self.hub.snapshots[self.hub.head])
+
+    def test_cli_reports_selection_errors_and_does_not_overwrite_sources(self):
+        code, receipt = self.invoke("publish-inputs", "--release", "unregistered")
+        self.assertEqual(code, 1)
+        self.assertEqual(receipt["failure_type"], "ReleaseError")
+        code, _ = self.invoke("download-input")
+        self.assertEqual(code, 1)
+        code, _ = self.invoke("publish-bundle")
+        self.assertEqual(code, 1)
+        previous = (self.root / "plan.json").read_bytes()
+        code, _ = self.invoke("publish-inputs", "--receipt", str(self.root / "plan.json"))
+        self.assertEqual(code, 1)
+        self.assertEqual((self.root / "plan.json").read_bytes(), previous)
+
+
+class PublicReadTests(unittest.TestCase):
+    def test_official_download_is_explicitly_public_and_pinned(self):
+        with patch("huggingface_hub.hf_hub_download", return_value="/tmp/pinned-cache") as fetch:
+            self.assertEqual(
+                pub.public_download(pub.HUB_REPOSITORY, "input.tsv", SOURCE),
+                Path("/tmp/pinned-cache"),
+            )
+        self.assertEqual(
+            fetch.call_args.kwargs, {"repo_type": "dataset", "revision": SOURCE, "token": False}
+        )
+
+
+class OutputTransportTests(unittest.TestCase):
+    setUp = TransportTests.setUp
+    sync = TransportTests.sync
+    invoke = TransportTests.invoke
+
+    def bundle(self, *, name="bundle", source=SOURCE, failed=0, provenance="first"):
+        root = self.work / name
+        root.mkdir()
+        for filename in transport.TOP_OUTPUTS:
+            (root / filename).write_bytes(encoded({"fixture": filename}))
+        (root / "config.json").write_bytes(self.plan.content)
+        (root / "arrivals.json").write_bytes(encoded({"inputs": [], "provenance": provenance}))
+        (root / "run.json").write_bytes(encoded({"run_id": "sha256:" + "b" * 64}))
+        (root / "result.json").write_bytes(encoded({"counts": {"failed": failed}}))
+        manifest = {
+            "schema_version": 1,
+            "role": "output",
+            "analysis_id": "c" * 64,
+            "source_revision": source,
+            "plan_sha256": self.plan.sha256,
+            "input_receipts_sha256": transport.digest((root / "arrivals.json").read_bytes()),
+            "run_id": "sha256:" + "b" * 64,
+            "run_sha256": transport.digest((root / "run.json").read_bytes()),
+            "execution_code_sha256": {},
+            "objects": [
+                {
+                    "relative_path": path.name,
+                    "size_bytes": path.stat().st_size,
+                    "sha256": transport.digest(path.read_bytes()),
+                }
+                for path in sorted(root.iterdir())
+            ],
+        }
+        (root / "output-manifest.json").write_bytes(encoded(manifest))
+        return root, manifest
+
+    def publish(self, bundle, *, source=SOURCE, upload=True, receipt=None):
+        with patch.object(transport, "validate_semantics"):
+            return transport.publish_bundle(
+                self.hub, self.hub, self.plan, bundle, [], source, upload, receipt
+            )
+
+    def test_output_allowlist_rejects_invalid_types_duplicates_paths_and_limits(self):
+        _, manifest = self.bundle()
+        transport.output_rows(manifest)
+        for changes in (
+            {"schema_version": True},
+            {"role": "input"},
+            {"run_id": "unbound"},
+            {"objects": manifest["objects"][:-1]},
+            {"objects": manifest["objects"] + [manifest["objects"][0]]},
+            {"objects": [{**row, "size_bytes": pub.SMALL_FILE} for row in manifest["objects"]]},
+            {"objects": [manifest["objects"][0]] * 601},
+        ):
+            with self.subTest(changes=changes), self.assertRaises(pub.ReleaseError):
+                transport.output_rows({**manifest, **changes})
+        for field, value in (
+            ("relative_path", "uploaded.py"),
+            ("relative_path", "../outside"),
+            ("size_bytes", True),
+            ("sha256", "invalid"),
+        ):
+            rows = copy.deepcopy(manifest["objects"])
+            rows[0][field] = value
+            with self.subTest(field=field, value=value), self.assertRaises(pub.ReleaseError):
+                transport.output_rows({**manifest, "objects": rows})
+
+    def test_bundle_snapshots_are_bytes_and_require_current_semantic_validation(self):
+        bundle, manifest = self.bundle()
+        with patch.object(transport, "validate_semantics") as validate:
+            observed, payloads = transport.validate_bundle(self.plan, bundle, [], SOURCE)
+        self.assertEqual(observed, manifest)
+        validate.assert_called_once_with(self.plan.root, bundle, [], require_current=True)
+        self.assertTrue(all(isinstance(p.content, bytes) for p in payloads))
+        preserved = {p.path_in_repo: p.content for p in payloads}
+        (bundle / "report.md").write_bytes(b"changed after snapshot")
+        self.assertEqual({p.path_in_repo: p.content for p in payloads}, preserved)
+
+    def test_bundle_rejects_extra_missing_or_mutated_files_and_source_bindings(self):
+        bundle, manifest = self.bundle()
+        with self.assertRaisesRegex(pub.ReleaseError, "clean source"):
+            transport.validate_bundle(self.plan, bundle, [], "d" * 40)
+        (bundle / "unexpected.txt").write_bytes(b"extra")
+        with self.assertRaisesRegex(pub.ReleaseError, "inventory"):
+            transport.validate_bundle(self.plan, bundle, [], SOURCE)
+        (bundle / "unexpected.txt").unlink()
+        (bundle / "report.md").write_bytes(b"mutated")
+        with self.assertRaises(pub.ReleaseError):
+            transport.validate_bundle(self.plan, bundle, [], SOURCE)
+        # Rehashing a changed arrival file cannot bypass the explicit receipt binding.
+        for name in ("report.md", "arrivals.json"):
+            (bundle / name).write_bytes(encoded({"changed": name}))
+        for row in manifest["objects"]:
+            data = (bundle / row["relative_path"]).read_bytes()
+            row.update(size_bytes=len(data), sha256=transport.digest(data))
+        (bundle / "output-manifest.json").write_bytes(encoded(manifest))
+        with self.assertRaisesRegex(pub.ReleaseError, "hash binding"):
+            transport.validate_bundle(self.plan, bundle, [], SOURCE)
+
+    def test_immutable_output_publication_and_new_source_retry_preserve_original_run(self):
+        bundle, _ = self.bundle()
+        first = self.publish(bundle)
+        self.assertEqual(first["status"], "published_verified")
+        self.assertTrue(first["completion_eligible"])
+        original = dict(self.hub.snapshots[self.hub.head])
+        second, _ = self.bundle(
+            name="new-source", source="d" * 40, provenance="different Git and Hub snapshot"
+        )
+        again = self.publish(second, source="d" * 40)
+        self.assertEqual(again["status"], "already_published_verified")
+        self.assertEqual(self.hub.snapshots[self.hub.head], original)
+        self.assertEqual(len(self.hub.calls), 1)
+        with patch.object(transport, "validate_semantics"):
+            known = transport.known_outputs(self.hub, self.plan, self.hub.head)
+        self.assertEqual(len(known), 1)
+        self.assertEqual(known[0]["source_revision"], SOURCE)
+        self.assertTrue(known[0]["completion_eligible"])
+
+    def test_failed_attempts_are_retained_separately_without_blocking_retry(self):
+        failed, _ = self.bundle(failed=1)
+        receipt = self.publish(failed)
+        self.assertFalse(receipt["completion_eligible"])
+        self.assertTrue(receipt["prefix"].startswith("gold/experiment-attempts/"))
+        self.assertEqual(transport.known_outputs(self.hub, self.plan, self.hub.head), [])
+        passed, _ = self.bundle(name="retry", provenance="later retry")
+        good = self.publish(passed)
+        self.assertTrue(good["completion_eligible"])
+        self.assertEqual(len(self.hub.calls), 2)
+        self.assertEqual(self.publish(failed)["status"], "already_published_verified")
+
+    def test_output_orphans_extra_files_and_partial_commits_fail_closed(self):
+        bundle, manifest = self.bundle()
+        prefix = f"gold/experiments/test-experiment/{manifest['analysis_id']}"
+        self.hub.seed({prefix + "/orphan.txt": b"do not overwrite"})
+        with self.assertRaises(pub.ReleaseError):
+            self.publish(bundle)
+        with self.assertRaises(pub.ReleaseError):
+            transport.known_outputs(self.hub, self.plan, self.hub.head)
+        self.assertEqual(self.hub.calls, [])
+        self.hub.snapshots[self.hub.head].clear()
+        self.publish(bundle)
+        self.hub.seed({prefix + "/unregistered.py": b"never executable"})
+        with patch.object(transport, "validate_semantics"):
+            with self.assertRaisesRegex(pub.ReleaseError, "inventory"):
+                transport.inspect_output(self.hub, self.plan, self.hub.head, prefix)
+        self.assertEqual(len(self.hub.calls), 1)
+
+    def test_output_inventory_rejects_unregistered_paths_and_excessive_batches(self):
+        self.hub.seed({"gold/experiments/test-experiment/foreign.txt": b"x"})
+        with self.assertRaisesRegex(pub.ReleaseError, "unregistered"):
+            transport.known_outputs(self.hub, self.plan, self.hub.head)
+        self.hub.snapshots[self.hub.head].clear()
+        self.hub.seed(
+            {
+                f"gold/experiments/test-experiment/{i:064x}/output-manifest.json": b"{}"
+                for i in range(101)
+            }
+        )
+        with self.assertRaisesRegex(pub.ReleaseError, "bounded"):
+            transport.known_outputs(self.hub, self.plan, self.hub.head)
+
+    def test_output_remote_hash_identity_and_semantics_are_verified_before_dedup(self):
+        bundle, manifest = self.bundle()
+        result = self.publish(bundle)
+        prefix = result["prefix"]
+        self.hub.seed({prefix + "/report.md": b"forged report"})
+        with self.assertRaisesRegex(pub.ReleaseError, "output hash"):
+            transport.inspect_output(self.hub, self.plan, self.hub.head, prefix)
+        self.hub.seed({prefix + "/report.md": (bundle / "report.md").read_bytes()})
+        with patch.object(transport, "validate_semantics", side_effect=ValueError("forged claim")):
+            with self.assertRaisesRegex(ValueError, "forged claim"):
+                transport.inspect_output(self.hub, self.plan, self.hub.head, prefix)
+        altered = dict(manifest, analysis_id="e" * 64)
+        self.hub.seed({prefix + "/output-manifest.json": encoded(altered)})
+        with patch.object(transport, "validate_semantics"):
+            with self.assertRaisesRegex(pub.ReleaseError, "immutable destination"):
+                transport.inspect_output(self.hub, self.plan, self.hub.head, prefix)
+
+    def test_output_dry_run_private_repo_and_failed_readback_receipt(self):
+        bundle, _ = self.bundle()
+        self.assertEqual(self.publish(bundle, upload=False)["status"], "dry_run_verified")
+        self.assertEqual(self.hub.calls, [])
+        self.hub.private = True
+        with self.assertRaisesRegex(pub.ReleaseError, "public"):
+            self.publish(bundle)
+        self.hub.private = False
+        self.hub.corrupt_readback = True
+        receipt = {}
+        with self.assertRaises(pub.ReleaseError):
+            self.publish(bundle, receipt=receipt)
+        self.assertEqual(receipt["hub_commit"], self.hub.head)
+
+    def test_cli_can_publish_all_held_bundle_with_no_input_receipts(self):
+        bundle, _ = self.bundle()
+        with patch.object(transport, "validate_semantics") as validator:
+            code, receipt = self.invoke("publish-bundle", "--bundle", str(bundle), "--upload")
+        self.assertEqual(code, 0)
+        self.assertEqual(receipt["status"], "published_verified")
+        validator.assert_called_once_with(self.plan.root, bundle, [], require_current=True)
+
+
+class RealValidatorTransportTests(unittest.TestCase):
+    """Use the real all-held planner; only the isolated central rendering boundary is faked."""
+
+    def test_committed_plan_pins_all_source_manifests_and_tracked_payloads(self):
+        source_root = TOOL_ROOT.parents[1]
+        sys.path.insert(0, str(source_root / "scripts"))
+        import experiment_pipeline as ep
+
+        config_path = "research/experiments/pipeline.json"
+        plan = transport.read_plan(source_root, config_path)
+        self.assertTrue(plan.releases)
+        with tempfile.TemporaryDirectory() as temporary:
+            unused_cache = Path(temporary) / "no-source-downloads"
+            with patch.object(pub, "fetch_archive", side_effect=AssertionError("unexpected fetch")):
+                for release in plan.releases:
+                    with self.subTest(release=release.id):
+                        # expectations verifies tracked metadata and retained artifacts;
+                        # large external payloads stay as reviewed size/hash declarations.
+                        payloads = transport.expectations(plan, release, unused_cache)
+                        wanted = [obj["path_in_repo"] for obj in release.manifest["objects"]]
+                        if not release.legacy:
+                            wanted.append(pub.generated_paths(release.manifest)[0])
+                        self.assertEqual([payload.path_in_repo for payload in payloads], wanted)
+            self.assertFalse(unused_cache.exists())
+        config = ep.read_config(source_root / config_path)
+        gates = ep.milestone_snapshot(source_root, config)
+        code = {name: transport.digest((source_root / name).read_bytes()) for name in ep.CODE_PATHS}
+        expanded = ep.expand(config, {}, gates, code)
+        self.assertTrue(expanded["cells"])
+        self.assertTrue(all(cell["status"] == "held" for cell in expanded["cells"]))
+
+    def test_current_and_historical_validation_bind_real_all_held_bundle(self):
+        source_root = TOOL_ROOT.parents[1]
+        sys.path.insert(0, str(source_root / "scripts"))
+        import experiment_pipeline as ep
+
+        with tempfile.TemporaryDirectory() as temporary:
+            work = Path(temporary)
+            inputs = work / "inputs"
+            inputs.mkdir()
+
+            def central(_config, _root, _python, command):
+                if command[0] == "render":
+                    for name in ("pipeline.bpmn", "pipeline.mmd", "lineage.mmd"):
+                        (Path(command[2]) / name).write_bytes(b"offline central test double\n")
+
+            config = "research/experiments/pipeline.json"
+            plan = transport.read_plan(source_root, config)
+            bundle = work / "bundle"
+            with patch.object(ep, "central", side_effect=central):
+                ep.pipeline(
+                    source_root / config,
+                    [],
+                    source_root,
+                    inputs,
+                    bundle,
+                    SOURCE,
+                    standards_root=work,
+                )
+            manifest, payloads = transport.validate_bundle(plan, bundle, [], SOURCE)
+            self.assertTrue(payloads)
+            result = json.loads((bundle / "result.json").read_bytes())
+            self.assertEqual(result["counts"]["passed"], 0)
+            self.assertEqual(result["counts"]["failed"], 0)
+            self.assertEqual(result["counts"]["held"], result["registered_cells"])
+            hub = Hub(work / "cache")
+            hub.seed_payloads(payloads)
+            prefix = payloads[-1].path_in_repo.removesuffix("/output-manifest.json")
+            with patch.object(pub, "public_download", side_effect=hub.download):
+                known = transport.inspect_output(hub, plan, hub.head, prefix)
+            self.assertEqual(known["analysis_id"], manifest["analysis_id"])
+            self.assertTrue(known["completion_eligible"])
+            # Rehashing an invented analysis identity does not make a forged plan valid.
+            forged = json.loads((bundle / "output-manifest.json").read_bytes())
+            forged["analysis_id"] = "0" * 64
+            (bundle / "output-manifest.json").write_bytes(encoded(forged))
+            with self.assertRaisesRegex(ValueError, "analysis identity"):
+                transport.validate_bundle(plan, bundle, [], SOURCE)
+
+
+if __name__ == "__main__":
+    unittest.main()

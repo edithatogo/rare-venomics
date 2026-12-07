@@ -10,11 +10,11 @@ select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
 [tool.pyright]
 typeCheckingMode = "strict"
 pythonVersion = "3.11"
-include = ["scripts", "tools/hf-release/publisher.py", "research/releases/2026-11-22/hub-staging/verify-metadata.py"]
+include = ["scripts", "tools/hf-release/publisher.py", "tools/hf-release/pipeline.py", "research/releases/2026-11-22/hub-staging/verify-metadata.py"]
 exclude = ["scripts/tests"]
 venvPath = "tools/hf-release"
 venv = ".venv"
-extraPaths = ["tools/hf-release"]
+extraPaths = ["tools/hf-release", "scripts"]
 
 [tool.coverage.run]
 branch = true

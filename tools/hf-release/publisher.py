@@ -13,7 +13,7 @@ import time
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath
-from typing import TYPE_CHECKING, Literal, NotRequired, TypedDict, cast
+from typing import TYPE_CHECKING, Literal, NotRequired, Protocol, TypedDict, cast
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -26,10 +26,20 @@ class ObjectFields(TypedDict):
     size_bytes: int
     sha256: str
     redistribution_basis: str
+    local_path: NotRequired[str]
+    git_blob: NotRequired[str]
+    md5: NotRequired[str]
+    replace_if_sha256: NotRequired[str]
+    replace_if_size_bytes: NotRequired[int]
 
 
 class MetadataObject(ObjectFields):
     kind: Literal["metadata"]
+    source_path: str
+
+
+class RetainedObject(ObjectFields):
+    kind: Literal["retained_artifact"]
     source_path: str
 
 
@@ -40,12 +50,18 @@ class ArchiveObject(ObjectFields):
     accession: str
 
 
+class ExternalObject(ObjectFields):
+    kind: Literal["external_source"]
+    cache_path: str
+    source_url: str
+
+
 class Manifest(TypedDict):
     schema_version: int
     repo_id: str
     source_repository: NotRequired[str]
     release_id: str
-    objects: list[MetadataObject | ArchiveObject]
+    objects: list[MetadataObject | RetainedObject | ArchiveObject | ExternalObject]
 
 
 class Arguments(argparse.Namespace):
@@ -63,6 +79,24 @@ REPOSITORY = "https://github.com/edithatogo/rare-omics-atlas"
 HUB_REPOSITORY = "edithatogo/rare-omics-atlas"
 CHUNK = 8 * 1024 * 1024
 SMALL_FILE = 10 * 1024 * 1024
+ZENODO_SOURCES = (
+    "https://zenodo.org/records/13905094/files/Table%20S2_nMOST-LSD_proteome-lipidome.xlsx?download=1",
+    "https://zenodo.org/records/13905094/files/Table%20S1%20-%20KO_MiSeq.xlsx?download=1",
+    "https://zenodo.org/records/13905094/files/Table%20S3_CrossOme_Cluster_Signatures.xlsx?download=1",
+    "https://zenodo.org/records/13905094/files/Table%20S4_nMOST-4KO.xlsx?download=1",
+    "https://zenodo.org/records/13905094/files/Table%20S5_TMTproteomics_Ctrl-NPC2_GluGalFAC.xlsx?download=1",
+    "https://zenodo.org/records/13905094/files/Table%20S6%20-%20iN_neurogenesis_nDIA_LFQ.xlsx?download=1",
+    "https://zenodo.org/records/17296003/files/Dataset%20S1.xlsx?download=1",
+    "https://zenodo.org/records/17296003/files/Dataset%20S2.xlsx?download=1",
+    "https://zenodo.org/records/17296003/files/Dataset%20S3.xlsx?download=1",
+    "https://zenodo.org/records/17296003/files/Dataset%20S4.xlsx?download=1",
+    "https://zenodo.org/records/17296003/files/Dataset%20S5.xlsx?download=1",
+    "https://zenodo.org/records/17296003/files/Dataset%20S6.xlsx?download=1",
+    "https://zenodo.org/records/17296003/files/Key%20Resource%20Table.xlsx?download=1",
+)
+CPIC_PREFIX = (
+    "https://raw.githubusercontent.com/cpicpgx/cpic-data/bb3fe1ff0513e1bd3aac396ef273ccfeb1601137/"
+)
 
 
 class ReleaseError(ValueError):
@@ -134,6 +168,16 @@ def generated_paths(manifest: Manifest) -> tuple[str, str]:
     return f"{prefix}/manifest.json", f"{prefix}/provenance.json"
 
 
+def validate_external_source(url: object) -> None:
+    if (
+        url not in (CPIC_PREFIX + "data.tsv", CPIC_PREFIX + "LICENSE.md")
+        and url not in ZENODO_SOURCES
+    ):
+        raise ReleaseError(
+            "unsupported external source; only the pinned CPIC and workbook files are accepted"
+        )
+
+
 def validate_manifest(value: object) -> None:
     if not isinstance(value, dict):
         raise ReleaseError("unsupported manifest schema")
@@ -171,7 +215,28 @@ def validate_manifest(value: object) -> None:
         basis = obj.get("redistribution_basis")
         if not isinstance(basis, str) or not basis.strip():
             raise ReleaseError("object redistribution basis missing")
-        if obj.get("kind") == "metadata":
+        if "local_path" in obj:
+            relative_path(obj["local_path"])
+        if "git_blob" in obj and (
+            not isinstance(obj["git_blob"], str)
+            or not re.fullmatch(r"[0-9a-f]{40}", obj["git_blob"])
+        ):
+            raise ReleaseError("invalid source Git blob")
+        if "md5" in obj and (
+            not isinstance(obj["md5"], str) or not re.fullmatch(r"[0-9a-f]{32}", obj["md5"])
+        ):
+            raise ReleaseError("invalid source MD5")
+        if "replace_if_sha256" in obj or "replace_if_size_bytes" in obj:
+            if (
+                obj.get("kind") != "metadata"
+                or destination not in ("README.md", "LICENSES.md", "bronze/README.md")
+                or not isinstance(obj.get("replace_if_sha256"), str)
+                or not re.fullmatch(r"[0-9a-f]{64}", str(obj.get("replace_if_sha256")))
+                or type(obj.get("replace_if_size_bytes")) is not int
+                or not 0 <= cast(int, obj["replace_if_size_bytes"]) <= SMALL_FILE
+            ):
+                raise ReleaseError("invalid bounded notice replacement")
+        if obj.get("kind") in ("metadata", "retained_artifact"):
             relative_path(obj.get("source_path"))
             if "source_url" in obj or "cache_path" in obj:
                 raise ReleaseError("metadata object has raw-source fields")
@@ -180,6 +245,14 @@ def validate_manifest(value: object) -> None:
             validate_source_url(obj.get("source_url"), obj.get("accession"))
             if "source_path" in obj:
                 raise ReleaseError("source archive has a metadata source path")
+        elif obj.get("kind") == "external_source":
+            relative_path(obj.get("cache_path"))
+            validate_external_source(obj.get("source_url"))
+            checksum = "md5" if obj["source_url"] in ZENODO_SOURCES else "git_blob"
+            if "source_path" in obj or "accession" in obj or checksum not in obj:
+                raise ReleaseError(
+                    "external source requires its pinned provider checksum and cache path"
+                )
         else:
             raise ReleaseError("unsupported object kind")
 
@@ -206,6 +279,7 @@ def verify_file(path: Path, obj: ObjectFields) -> Payload:
     if size != obj["size_bytes"]:
         raise ReleaseError(f"size mismatch for {obj['path_in_repo']}")
     digest = hashlib.sha256()
+    source_md5 = hashlib.md5(usedforsecurity=False) if "md5" in obj else None
     git_digest = (
         hashlib.sha1(f"blob {size}\0".encode(), usedforsecurity=False)
         if size <= SMALL_FILE
@@ -216,10 +290,16 @@ def verify_file(path: Path, obj: ObjectFields) -> Payload:
         for block in iter(lambda: stream.read(CHUNK), b""):
             observed_size += len(block)
             digest.update(block)
+            if source_md5 is not None:
+                source_md5.update(block)
             if git_digest is not None:
                 git_digest.update(block)
     if observed_size != size or digest.hexdigest() != obj["sha256"]:
         raise ReleaseError(f"hash/size mismatch for {obj['path_in_repo']}")
+    if "git_blob" in obj and (git_digest is None or git_digest.hexdigest() != obj["git_blob"]):
+        raise ReleaseError("source Git blob mismatch")
+    if source_md5 is not None and source_md5.hexdigest() != obj.get("md5"):
+        raise ReleaseError("source MD5 mismatch")
     return Payload(
         obj["path_in_repo"],
         path,
@@ -237,8 +317,11 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def fetch_archive(path: Path, obj: ArchiveObject) -> None:
-    validate_source_url(obj["source_url"], obj["accession"])
+def fetch_archive(path: Path, obj: ArchiveObject | ExternalObject) -> None:
+    if obj["kind"] == "source_archive":
+        validate_source_url(obj["source_url"], obj["accession"])
+    else:
+        validate_external_source(obj["source_url"])
     if path.exists() or path.is_symlink():
         # Even with --fetch-sources, an existing mismatch is never silently replaced.
         verify_file(path, obj)
@@ -301,13 +384,23 @@ def prepare(
         raise ReleaseError("source revision must be a full lowercase Git SHA")
     payloads: list[Payload] = []
     for obj in manifest["objects"]:
-        if obj["kind"] == "source_archive":
+        if obj["kind"] == "source_archive" or obj["kind"] == "external_source":
             path = local_path(data_root, obj["cache_path"])
             if fetch_sources:
                 fetch_archive(path, obj)
         else:
             path = local_path(root, obj["source_path"])
         payloads.append(verify_file(path, obj))
+    return release_payloads(manifest, manifest_bytes, payloads, source_revision)
+
+
+def release_payloads(
+    manifest: Manifest,
+    manifest_bytes: bytes,
+    payloads: list[Payload],
+    source_revision: str | None,
+) -> list[Payload]:
+    payloads = list(payloads)
     manifest_path, provenance_path = generated_paths(manifest)
     payloads.append(bytes_payload(manifest_path, manifest_bytes))
     provenance = {
@@ -342,7 +435,11 @@ def assert_source_checkout(
     if not publisher_dir.is_relative_to(root) or not manifest_path.resolve().is_relative_to(root):
         raise ReleaseError("publisher and manifest must belong to the source checkout")
     paths = [manifest_path.resolve().relative_to(root).as_posix()]
-    paths += [obj["source_path"] for obj in manifest["objects"] if obj["kind"] == "metadata"]
+    paths += [
+        obj["source_path"]
+        for obj in manifest["objects"]
+        if (obj["kind"] == "metadata" or obj["kind"] == "retained_artifact")
+    ]
     paths += [
         (publisher_dir / name).relative_to(root).as_posix()
         for name in ("publisher.py", "pyproject.toml", "uv.lock")
@@ -361,6 +458,28 @@ def assert_source_checkout(
     git("ls-files", "--error-unmatch", "--", *paths)
     if git("status", "--porcelain", "--", *paths):
         raise ReleaseError("selected publication inputs or publisher are not clean")
+
+
+class PublicHubDownload(Protocol):
+    def hf_hub_download(
+        self,
+        repo_id: str,
+        filename: str,
+        *,
+        repo_type: Literal["dataset"],
+        revision: str,
+        token: Literal[False],
+    ) -> str: ...
+
+
+def public_download(repo_id: str, path: str, revision: str) -> Path:
+    import huggingface_hub
+
+    # The pinned SDK exposes overloads with unrelated untyped progress options.
+    client = cast(PublicHubDownload, huggingface_hub)
+    return Path(
+        client.hf_hub_download(repo_id, path, repo_type="dataset", revision=revision, token=False)
+    )
 
 
 def verify_remote(
@@ -390,6 +509,22 @@ def verify_remote(
             if info.blob_id != payload.git_blob_sha1:
                 raise ReleaseError("Hub Git blob hash mismatch")
             method, observed = "git_blob_sha1", info.blob_id
+        elif payload.size_bytes <= SMALL_FILE:
+            # External sources may declare SHA-256 but have no source Git object.
+            # A small regular Hub blob still needs an actual bounded public read.
+            cached = public_download(repo_id, payload.path_in_repo, revision)
+            if cached.stat().st_size != payload.size_bytes:
+                raise ReleaseError("Hub public read-back size mismatch")
+            with cached.open("rb") as stream:
+                data = stream.read(payload.size_bytes + 1)
+            observed_payload = bytes_payload(payload.path_in_repo, data)
+            if (
+                observed_payload.size_bytes != payload.size_bytes
+                or observed_payload.sha256 != payload.sha256
+                or observed_payload.git_blob_sha1 != info.blob_id
+            ):
+                raise ReleaseError("Hub public read-back hash mismatch")
+            method, observed = "download_sha256", observed_payload.sha256
         else:
             raise ReleaseError("large Hub object lacks verifiable LFS SHA-256 metadata")
         results.append(
@@ -413,9 +548,12 @@ def publish(
     *,
     no_overwrite: bool = False,
 ) -> None:
-    from huggingface_hub import CommitOperationAdd
     from huggingface_hub.errors import RepositoryNotFoundError
 
+    if any(
+        "replace_if_sha256" in obj or "replace_if_size_bytes" in obj for obj in manifest["objects"]
+    ):
+        raise ReleaseError("use the pipeline guarded notice route for declared replacements")
     repo_id = manifest["repo_id"]
     try:
         info = api.repo_info(repo_id, repo_type="dataset")
@@ -441,11 +579,28 @@ def publish(
         receipt["hub_verified_revision"] = info.sha
         receipt["status"] = "already_published_verified"
         return
+    commit_verified_payloads(
+        api, repo_id, manifest["release_id"], info.sha, payloads, payloads, receipt
+    )
+
+
+def commit_verified_payloads(
+    api: HfApi,
+    repo_id: str,
+    release_id: str,
+    parent: str,
+    additions: list[Payload],
+    all_payloads: list[Payload],
+    receipt: dict[str, object],
+) -> None:
+    from huggingface_hub import CommitOperationAdd
+
     operations = [
-        CommitOperationAdd(path_in_repo=p.path_in_repo, path_or_fileobj=p.content) for p in payloads
+        CommitOperationAdd(path_in_repo=p.path_in_repo, path_or_fileobj=p.content)
+        for p in additions
     ]
     # The official client rehashes file inputs before upload. Check its view too.
-    for payload, operation in zip(payloads, operations, strict=True):
+    for payload, operation in zip(additions, operations, strict=True):
         if (
             operation.upload_info.size != payload.size_bytes
             or operation.upload_info.sha256.hex() != payload.sha256
@@ -456,13 +611,13 @@ def publish(
         repo_type="dataset",
         revision="main",
         operations=operations,
-        parent_commit=info.sha,
-        commit_message=f"Publish source-bound atlas release {manifest['release_id']}",
+        parent_commit=parent,
+        commit_message=f"Publish source-bound atlas release {release_id}",
         num_threads=2,
     )
     receipt["hub_commit"] = commit.oid
     receipt["hub_commit_url"] = commit.commit_url
-    receipt["remote_objects"] = verify_remote(api, repo_id, commit.oid, payloads)
+    receipt["remote_objects"] = verify_remote(api, repo_id, commit.oid, all_payloads)
     receipt["status"] = "published_verified"
 
 
@@ -508,13 +663,11 @@ def main() -> int:
             raise ReleaseError("receipt would overwrite a publication input")
         manifest_bytes = manifest_path.read_bytes()
         manifest = read_manifest(manifest_bytes)
-        protected.update(
-            local_path(
-                args.root if obj["kind"] == "metadata" else args.data_root,
-                obj["source_path"] if obj["kind"] == "metadata" else obj["cache_path"],
-            ).resolve()
-            for obj in manifest["objects"]
-        )
+        for obj in manifest["objects"]:
+            if obj["kind"] == "metadata" or obj["kind"] == "retained_artifact":
+                protected.add(local_path(args.root, obj["source_path"]).resolve())
+            else:
+                protected.add(local_path(args.data_root, obj["cache_path"]).resolve())
         if receipt_path.resolve() in protected:
             raise ReleaseError("receipt would overwrite a publication input")
         # Validation must identify every selected input before a failure receipt is safe.

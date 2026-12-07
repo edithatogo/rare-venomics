@@ -1,0 +1,156 @@
+# Reviewed inputs and reproducible experiment loops
+
+[pipeline.json](pipeline.json) is the finite, source-bound execution plan for
+the existing T08/T09 acquisition and publication route. It registers exact
+input manifests, fixed compatible adapters and the intended conditional
+scientific designs. [Conductor dependencies](../../conductor/dependencies.json)
+remain the sole mutable readiness record; the runner reads those milestones
+at execution. [source-dispositions.json](source-dispositions.json) maps all 29
+registered datasets and the additional retained sources to their actual object
+selection, source evidence and separate scientific requirements.
+
+The first loop is an engineering acceptance exercise: preserve reviewed inputs
+on Hugging Face, verify and retrieve their immutable bytes, run existing
+receivers, preserve the actual outputs and interpretation, and verify the
+result release. It introduces no statistical method, clinical analysis or
+journal novelty claim. Hugging Face remains storage; execution uses the
+reviewed GitHub workflow and existing modules.
+
+## Selected input releases
+
+| Registered release | Action and exact scope | Consumer |
+| --- | --- | --- |
+| `2026-12-08-t07-synthetic` | Publish 28 original synthetic TSVs, independent receiving contract and notice | T07 receiving and common-region Gold projection |
+| `2026-11-22-metadata-subset` | Reuse the 13-object published snapshot at `3f1cb8e64d8e31e7e40773441ba6266714569d05` | Audit the four JSONL catalogue tables |
+| `2026-12-08-geo-originals` | Publish the three previously qualified, byte-identical GEO archives and a versioned notice | Storage now; scientific E0 remains held |
+| `2026-12-08-cpic-change-history` | Publish the two exact CC0 CPIC change-history/licence files and a notice | Reference preservation only |
+| `2026-12-08-lysosomal-engineered` | Publish 13 previously byte- and structure-inspected CC BY 4.0 engineered-model workbooks and attribution | Original-file preservation only |
+| `2026-11-25-v01` | Reuse the four metadata/aggregate objects actually published at `f1d26042e9b1c4d087b84ef709ba5bbab3811e94` | Public reference context; these are not event records |
+| `2026-12-08-pipeline-notices` | Update only the three registered current notices against their exact old preimages; run last | Storage descriptions and source attribution |
+
+Each registration pins its manifest SHA-256. A publication-mode registration
+is an authorised selection, not an upload receipt. The publisher records the
+actual immutable Hub revision and verifies the entire selected inventory.
+Existing catalogue and V01 snapshots remain bound to their original commits.
+The original full 22 November manifest is preserved; the GEO supplement avoids
+overwriting its intentionally different published metadata variants.
+
+The selected molecular/engineered-source mirrors are storage operations. The
+workflow downloads only the two input releases needed by executable adapters;
+it does not send GEO molecular measurements or engineered-model tables into a
+scientific consumer. CPIC, lysosomal and notice registrations have no invented
+analysis stages. The source-disposition file records the remaining exact
+rights, bytes, selection and scientific gaps without a blanket local-runner,
+author-consent or institutional gate for eligible public storage.
+
+## Engineering N0/N1 and acceptance
+
+**N0 question:** can the existing manifest publisher, named-artifact receiver,
+common-region projector and central evidence contract form one independently
+verifiable preservation loop? These components already exist. The useful
+increment is immutable input arrival, complete retained outputs and a
+result-bound interpretation, including rejected and held outcomes.
+
+**N1 for this engineering loop:** use the seven reviewed registrations and the
+two named adapters in the plan. T07 uses the independent summary SHA-256
+`c31c0b0dd87c193b58af009206c7aa43125746cee00e425521944f6235bf3665`.
+The native input contains 28 files and 30,833 bytes, including 26 rows in the
+producer's inner output inventory and two outer receipts. Its five frozen
+regions retain two tested, two insufficient-common and one coordinate-conflict
+disposition. The original saved result and Gold hashes are in the release's
+[contract](../releases/2026-12-08-t07-synthetic/contract.json).
+
+Acceptance requires:
+
+1. Exact source identity, whole-object size/hash validation, approved source
+   notices, immutable Hub read-back and verified arrival before consumption.
+2. Existing receiving behavior on the same bytes, preserving the complete
+   region family, nulls and held reasons. The catalogue adapter checks JSONL
+   object structure and reports rows per table; it does not infer independent
+   participants or claim a fresh API acquisition.
+3. Actual results, Gold projection, execution/failure logs, parameters,
+   environment, input receipts and interpretation retained as one attempt.
+   Interpretation claims bind to result digests and literal JSON Pointer
+   values, rather than a free-standing success narrative.
+4. The pinned central schema and renderer validate the run envelope and produce
+   canonical graph, BPMN and Mermaid files. Repository checks additionally
+   verify retained bytes and claim/result bindings; schema validation alone
+   does not read the artifacts.
+5. The bounded output publisher verifies the complete generated bundle and
+   immutable remote objects. Output-role releases cannot register themselves
+   as inputs. Identical completed work is reused; conflicting bytes are
+   rejected. Only the three expressly registered notice paths use exact
+   preimage comparison before replacement.
+
+The central standard is
+`edithatogo/repository-standards@2806127b19b0f0d50a457586a553cf1b18c72351`;
+both script and schema digests are in the plan. It remains the canonical
+evidence contract. The original qualification bundles, original native run and
+earlier failures remain unchanged. The source native artifact expires on
+13 December 2026 at 09:08:57 UTC; the reviewed subset's permanent preservation
+is established only by its actual Hub receipt.
+
+## Intended scientific graph and factors
+
+The plan currently contains 11 stages and 166 cells: two engineering/reference
+cells and 164 scientific draft cells. Arrival and live milestone checks still
+apply to the two executable designs. Every scientific cell is explicitly held;
+the existing N1 drafts are not frozen. No automatic milestone change or
+scientific promotion follows from successful storage or a code check.
+
+| Stage | Intended structure preserved in the plan | Scientific condition |
+| --- | --- | --- |
+| E0 | Source, biological identity, native controls, age semantics and prospective QC | Actual cohort/institutional admission |
+| E2 | GSE97362 discovery; declared primary design and separate prospective sensitivities | Final estimand, age-source choice, assay/probe criteria and N1 |
+| E3 | Two candidate study cells; GSE116300 first, GSE218186 conditional | Independent admission, study-specific designs and frozen common-feature families |
+| E4 | Direct Sotos/Weaver joint contrast and frozen Kabuki effects | Shared-control covariance, independence and prospective practical margins |
+| E5 | Independent, complete pooling, simple partial pooling, conditional network prior | Whole-study/disease holdouts, train-only construction, ablation and negative transfer |
+| E6 | Methylation-only, expression-only and combined comparisons where pairing is proven | Exact participant/specimen/family linkage; no universal modality grid |
+| T06 | 25 source venom labels × 3 times × 2 control choices = 150 descriptive contrasts | Current source/output disposition and prospective scientific N0/N1; no independent-biological-replicate claim |
+| V01 | Structured source, deterministic extraction, conditional established-model baselines | Actual event sources, clinical QC, independent double annotation, event/source split and N1 |
+| V02 | Animal/venom evidence linked to the clinical outcome stream | Proven animal/specimen/exposure linkage and an identifiable prospective question |
+
+E0 → E2 → E3 is the initial rare-disease route; E3 enables E4 → E5 and the
+conditional E6 branch. T06 remains independent of irrelevant methylation
+milestones. V01 and V02 retain their separate event and animal evidence owners.
+The runtime-generated diagram is derived from the plan, with held factors
+retained in machine-readable dispositions. There is no Cartesian expansion of
+study-specific sensitivities, no invented patient/animal identity join and no
+new scientific factorial grid for the lysosomal workbooks.
+
+## Execution and iterative review
+
+Use the existing [publication workflow](../../.github/workflows/publish-hf.yml)
+with target `hosted-pipeline`. It gates the exact current main on successful
+Strict CI, runs the locked tools, publishes registered eligible inputs,
+inventories immutable releases, downloads only compatible inputs, executes the
+ready cells and publishes the validated output bundle. Repository-scoped OIDC
+is confined to publication steps. The native workflow runs immediately after successful exact-main Strict CI and
+reconciles registered external arrivals every six hours (17 minutes past hours
+0, 6, 12 and 18 UTC); manual `hosted-pipeline` dispatch is also available.
+GitHub may delay scheduled starts. The inventory and successful-main trigger
+do not execute arbitrary newly arrived Hub content.
+
+The transport entry points are `publish-inputs`, `inventory-inputs`,
+`download-input` and `publish-bundle` in `tools/hf-release/pipeline.py`;
+`scripts/experiment_pipeline.py` provides `plan` and `run`. Both consume this
+same config. A registered release selector is not a free URL or command.
+Publication/failure receipts are retained even when another source fails, and
+partial transfer remains a failed workflow outcome. Failed analysis bundles
+are retained under `gold/experiment-attempts/<experiment>/<analysis_id>/<manifest_sha256>/`;
+they do not occupy a completed analysis identity or suppress a later retry.
+Successful and all-held definition records use `gold/experiments/`; changed
+input content, reviewed plan/code or applicable gate status creates a new
+analysis identity. CI retention is temporary;
+completed preservation additionally requires the observed Hub read-back.
+
+After the first actual loop, record an engineering **N2** interpretation:
+which inputs and outputs were preserved, what failed, what remains held, and
+whether the unchanged receivers reproduced their accepted behavior. Compare
+nulls and failures as well as successful values. For a justified refinement,
+version the reviewed parameters/source selection, retain the previous attempt
+and its evidence, rerun the relevant comparison, and keep the complete planned
+denominator. Do not revise a scientific N1 after seeing held outcomes. A new
+scientific adapter requires its existing track's source, method and N0/N1
+acceptance; successful transport cannot supply them. No journal submission or
+N3 claim is selected by this engineering plan.

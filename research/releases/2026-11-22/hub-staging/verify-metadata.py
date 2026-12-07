@@ -25,7 +25,7 @@ if TYPE_CHECKING:
 
 
 # The operational implementation and historical publication source have separate identities.
-REVIEWED_PUBLISHER_SHA256 = "69a677d56e5379a9ada4c4276e483800a710352552af63a5bc260acb050a85d3"
+REVIEWED_PUBLISHER_SHA256 = "f177990ab93f008e016bbca7efc411c6862aba91e9014f2d7c886886cee1df5c"
 BASELINE_PUBLISHER_SHA256 = "1641709238710f6496b3fed1d8983aa9fa3f867cc50cd68753df69a85a447aea"
 
 
