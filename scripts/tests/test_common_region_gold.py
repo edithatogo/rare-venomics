@@ -9,10 +9,20 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from named_artifact_receiving import INPUTS, OUTPUTS, STUDIES, project_common_regions
 
-FIT = (
-    "id\teffect\tordinary_se\tmoderated_se\tresidual_df\tmoderated_df\t"
-    "p\tbh\tci_lower\tci_upper\n"
-)
+FIT = "\t".join(
+    [
+        "id",
+        "effect",
+        "ordinary_se",
+        "moderated_se",
+        "residual_df",
+        "moderated_df",
+        "p",
+        "bh",
+        "ci_lower",
+        "ci_upper",
+    ]
+) + "\n"
 AUDIT = "region\tdiscovery_count\tcommon_count\tabsent_count\tconflicting_count\tstatus\n"
 MEMBERS = "region\tprobe\n"
 
@@ -45,12 +55,11 @@ class CommonRegionGold(unittest.TestCase):
             )
         for name in OUTPUTS:
             (self.root / name).write_text("invented-only\n")
+        audit_rows = "r1\t3\t3\t0\t0\ttested\nr2\t3\t0\t3\t0\tinsufficient_common\n"
         self.tables = {
             "frozen-membership.tsv": MEMBERS + "r1\tp1\nr1\tp2\nr1\tp3\nr2\tp4\nr2\tp5\nr2\tp6\n",
             "common-region-members.tsv": MEMBERS + "r1\tp1\nr1\tp2\nr1\tp3\n",
-            "common-region-audit.tsv": (
-                AUDIT + "r1\t3\t3\t0\t0\ttested\nr2\t3\t0\t3\t0\tinsufficient_common\n"
-            ),
+            "common-region-audit.tsv": AUDIT + audit_rows,
             "common-discovery-fit.tsv": FIT + "r1\t1\t0.2\t0.3\t6\t7\t0.1\t0.1\t0.1\t1.9\n",
             "common-replication-fit.tsv": FIT + "r1\t-1\t0.4\t0.5\t6\t8\t0.2\t0.2\t-2\t0\n",
         }
@@ -174,15 +183,13 @@ class CommonRegionGold(unittest.TestCase):
 
     def test_all_held_and_coordinate_conflict(self):
         self.tables["common-region-members.tsv"] = MEMBERS
-        self.tables["common-region-audit.tsv"] = (
-            AUDIT + "r1\t3\t2\t0\t1\tcoordinate_conflict\nr2\t3\t0\t3\t0\tinsufficient_common\n"
-        )
+        audit_rows = "r1\t3\t2\t0\t1\tcoordinate_conflict\nr2\t3\t0\t3\t0\tinsufficient_common\n"
+        self.tables["common-region-audit.tsv"] = AUDIT + audit_rows
         self.tables["common-discovery-fit.tsv"] = FIT
         self.tables["common-replication-fit.tsv"] = FIT
         result = self.receive()
-        self.assertEqual(
-            [r["status"] for r in result["regions"]], ["coordinate_conflict", "insufficient_common"]
-        )
-        self.assertTrue(
-            all(r["discovery"] is None and r["replication"] is None for r in result["regions"])
-        )
+        statuses = [r["status"] for r in result["regions"]]
+        self.assertEqual(statuses, ["coordinate_conflict", "insufficient_common"])
+        regions = result["regions"]
+        all_held = all(r["discovery"] is None and r["replication"] is None for r in regions)
+        self.assertTrue(all_held)

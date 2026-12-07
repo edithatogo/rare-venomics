@@ -81,3 +81,5 @@ For evidence packaging, reuse the revision-pinned
 [central research evidence standard](https://github.com/edithatogo/repository-standards/blob/2806127b19b0f0d50a457586a553cf1b18c72351/docs/research-experiment-evidence-standard.md)
 and its existing schema/renderer; do not add another envelope or diagram
 generator. No publication or scientific admission gate changes.
+
+**Formatting successor, 7 December.** Initial hosted run [47801197564](https://github.com/edithatogo/rare-venomics/actions/runs/47801197564) failed only python-format. Artifact 16052040818 (192,291 bytes, SHA-256 26d3f764eaed07533ab0af550c351a1343aea037ed3cb5dc08947801c1d2d2bc, actual ZIP CRC pass) identifies only the test file. Revised test layout, unchanged receiver blob and fixtures/meaning; six focused tests passed again. Local Ruff remains unavailable. Refresh onto independently advanced main after #116, whose Strict CI 47801853154 passed; require the new exact-tree hosted checks and review.
