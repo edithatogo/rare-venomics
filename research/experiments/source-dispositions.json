@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "record_type": "source_artifact_dispositions",
-  "source_revision": "741b773b6de7b0410789f598b6a31629e555406c",
+  "source_revision": "5c06148becc0e27fd0c9b197b2c9d9045afef865",
   "purpose": "Finite object/publication decisions for the reviewed engineering pipeline, not a second scientific readiness or licence registry.",
   "rights_registry": {
     "path": "research/registries/dataset-rights.json",
@@ -637,7 +637,8 @@
       ],
       "registered_release": "2026-12-08-t07-synthetic",
       "original_files": 28,
-      "original_bytes": 30833
+      "original_bytes": 30833,
+      "publication_evidence": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json"
     },
     {
       "source_id": "T07_complete_native_artifact",
@@ -674,7 +675,8 @@
       ],
       "registered_release": "2026-12-08-cpic-change-history",
       "original_files": 2,
-      "original_bytes": 100119
+      "original_bytes": 100119,
+      "publication_evidence": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json"
     },
     {
       "source_id": "CPIC_diplotype_workbooks",
@@ -719,8 +721,8 @@
       "unresolved_reference_ids": [
         1405723
       ],
-      "next_action": "Receive the verified source-bound publication and continue T06 reference and method qualification; source scientific readiness stays with the existing milestones.",
-      "publication_evidence": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-1.json"
+      "next_action": "Continue T06 reference and method qualification using the verified publication; scientific readiness stays with the existing milestones.",
+      "publication_evidence": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json"
     },
     {
       "source_id": "CPIC_SQL_database_dump",
@@ -759,13 +761,14 @@
       "registered_release": "2026-12-08-lysosomal-engineered",
       "original_files": 13,
       "original_bytes": 77212783,
-      "scientific_boundary": "Resolve genotype, line, clone, culture, assay, shared measurement/version, missing/error semantics and N0/N1 before a scientific contrast. Storage does not resolve these joins."
+      "scientific_boundary": "Resolve genotype, line, clone, culture, assay, shared measurement/version, missing/error semantics and N0/N1 before a scientific contrast. Storage does not resolve these joins.",
+      "publication_evidence": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json"
     },
     {
       "source_id": "Lysosomal_five_additional_workbooks",
       "artifact_scope": "Five further CC BY 4.0 workbooks from Zenodo 13905094 and 19193703",
       "release_selection": "registered_publish",
-      "reason": "Five exact size/SHA256/MD5 pins recovered from the retained structure receipt and matched to current official CC BY 4.0 record metadata. A separate manifest now selects the originals with source attribution; publication needs actual immutable read-back.",
+      "reason": "Five exact size/SHA256/MD5 pins recovered from the retained structure receipt and matched to current official CC BY 4.0 record metadata. A separate manifest now selects the originals with source attribution; actual publication and immutable read-back are received in the final publication receipt.",
       "source_evidence": [
         {
           "path": "research/registries/lysosomal-additional-workbook-allowlist-2026-12-05.json",
@@ -786,7 +789,7 @@
       "registered_release": "2026-12-08-lysosomal-additional",
       "original_files": 5,
       "scientific_boundary": "nMOST S2 and S5 have the same measured cells despite different workbook bytes; preserve the one source family rather than claim independent replication.",
-      "publication_evidence": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-1.json"
+      "publication_evidence": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json"
     },
     {
       "source_id": "Cellosaurus_lysosomal_reference_projection",
@@ -809,7 +812,7 @@
       ],
       "registered_release": "2026-12-08-cellosaurus-reference",
       "scientific_boundary": "59 public model IDs and 192 matched workbook keys are different denominators; source-reference agreement does not establish cultures or genotype for every measurement.",
-      "publication_evidence": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-1.json"
+      "publication_evidence": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json"
     },
     {
       "source_id": "GSE126575_VenomSeq",
@@ -838,7 +841,7 @@
       "count_sha256": "1877765d38ca56f6e1fc1c18965647222f6e026eb6821ec7b9a3dcaaceb003d4",
       "metadata_bytes": 588248,
       "metadata_sha256": "5d7c6c616b85e765c545affeca1a2cf0dbd5ade5fb20c945e94843d4cf741bd2",
-      "publication_evidence": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-1.json"
+      "publication_evidence": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json"
     },
     {
       "source_id": "PXD041548_and_article_supplements",
@@ -872,13 +875,14 @@
       "search_file_sha256": "d6a5ad7eaacb7efb3dec466fc387706cf366d47abb16c07dec889a6645d5a977",
       "original_files": 2,
       "original_bytes": 1183612,
-      "next_action": "Receive actual immutable publication of the two workbooks; separately qualify a source-selection and provenance route for the exact SEARCH bytes that preserves the existing withheld basename. T06 scientific admission remains held."
+      "next_action": "The two workbooks are published and verified. Separately qualify a source-selection and provenance route for the exact SEARCH bytes that preserves the existing withheld basename. T06 scientific admission remains held.",
+      "publication_evidence": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json"
     },
     {
       "source_id": "Skin_article_supplement",
       "artifact_scope": "Original MDPI supplementary ZIP with verified member CRC and PDF structure",
       "release_selection": "registered_publish",
-      "reason": "Original publisher acquisition failed with HTTPError; a separate normal request observed HTTP 403. Official NLM cloud metadata explicitly lists the same licensed supplementary ZIP. Complete normal download matches the original 1,280,254-byte SHA256, provider MD5 and extracted-PDF checksum. The registered locator now uses that exact public NCBI mirror; original byte pins and destination remain unchanged. Corrected hosted publication still requires its actual receipt; no scientific admission follows.",
+      "reason": "Original publisher acquisition failed with HTTPError; a separate normal request observed HTTP 403. Official NLM cloud metadata explicitly lists the same licensed supplementary ZIP. Complete normal download matches the original 1,280,254-byte SHA256, provider MD5 and extracted-PDF checksum. The registered locator now uses that exact public NCBI mirror; original byte pins and destination remain unchanged. Corrected hosted publication and immutable read-back succeeded in run 47924139249 and were verified again in run 47926345010; no scientific admission follows.",
       "source_evidence": [
         {
           "path": "research/qualification/t06-input-readiness-2026-12-02.json",
@@ -899,7 +903,8 @@
       ],
       "registered_release": "2026-12-08-skin-supplement",
       "original_bytes": 1280254,
-      "sha256": "e7f4db9bca5d6fba5538491c1c109245f5792ce91d69a075b36d242c596db1f2"
+      "sha256": "e7f4db9bca5d6fba5538491c1c109245f5792ce91d69a075b36d242c596db1f2",
+      "publication_evidence": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json"
     },
     {
       "source_id": "V01_public_metadata_aggregates",
@@ -921,7 +926,8 @@
         "V01.n1_admission"
       ],
       "registered_release": "2026-11-25-v01",
-      "observed_hub_revision": "f1d26042e9b1c4d087b84ef709ba5bbab3811e94"
+      "observed_hub_revision": "f1d26042e9b1c4d087b84ef709ba5bbab3811e94",
+      "publication_evidence": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json"
     },
     {
       "source_id": "V01_clinical_event_or_narrative_sources",
@@ -978,13 +984,14 @@
         "T08.api_catalogue"
       ],
       "registered_release": "2026-11-22-metadata-subset",
-      "observed_hub_revision": "3f1cb8e64d8e31e7e40773441ba6266714569d05"
+      "observed_hub_revision": "3f1cb8e64d8e31e7e40773441ba6266714569d05",
+      "publication_evidence": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json"
     },
     {
       "source_id": "Catalogue_December_allowlisted_projection",
       "artifact_scope": "Five exact reviewed factual catalogue outputs and original acquisition receipt",
       "release_selection": "registered_publish",
-      "reason": "Exact-main acquisition 47859547649 already acquired all 29 accessions through 114 successful requests. The five allowlisted outputs in artifact16077767183 are retained byte-for-byte in the dated release; the existing catalogue adapter receives this December snapshot while November is preserved. Registration is not yet an immutable Hub publication receipt and does not acquire original molecular files.",
+      "reason": "Exact-main metadata acquisition 47859547649 completed all 29 accessions through 114 successful requests. Its five allowlisted artifact 16077767183 outputs are retained byte-for-byte in the dated release. Publication 47926345010 verified all nine release objects at 6e3e8d4b8cb9cfe1e1b0ea52f36db51bcdb36a8d, and the existing catalogue adapter actually consumed the four December JSONL tables. November remains preserved. The metadata lists original files; it does not acquire or scientifically admit them.",
       "source_evidence": [
         {
           "path": "research/acquisition-orchestration-2026-12-07.md"
@@ -1005,7 +1012,8 @@
       ],
       "registered_release": "2026-12-08-catalogue-refresh",
       "original_files": 5,
-      "original_bytes": 2191208
+      "original_bytes": 2191208,
+      "publication_evidence": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json"
     },
     {
       "source_id": "Catalogue_raw_API_cache",
@@ -1066,5 +1074,10 @@
     }
   ],
   "publication_receipt": "research/qualification/acquisition-admission-2026-12-08/receipt.json",
-  "subsequent_publication_receipt": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-1.json"
+  "subsequent_publication_receipt": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json",
+  "publication_history": [
+    "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-1.json",
+    "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-2.json",
+    "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json"
+  ]
 }

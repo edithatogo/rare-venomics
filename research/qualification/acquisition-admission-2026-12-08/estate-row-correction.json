@@ -4,8 +4,8 @@
   "repository": "edithatogo/dataset-estate-registry",
   "base_revision": "bc551011281caabca9cc2d6e37a72459d8367242",
   "path": "catalog.json",
-  "status": "write_denied_unpublished",
-  "generated_at": "2026-12-07T20:40:18.262044Z",
+  "status": "updated_candidate_prepared_unpublished_after_observed_write_denials",
+  "generated_at": "2026-12-07T21:49:22.843306Z",
   "original_row": {
     "repo_id": "edithatogo/rare-omics-atlas",
     "family": "rare-omics",
@@ -24,14 +24,14 @@
     "role": "canonical_dataset",
     "canonical_repo_id": "edithatogo/rare-omics-atlas",
     "origin_repository": "https://github.com/edithatogo/rare-venomics",
-    "upstream_source": "Official NCBI/GEO/PRIDE catalogue metadata; original public GEO archives GSE97362/GSE116300/GSE218186; source-bound CPIC history, engineered-model Zenodo workbooks, public V01 aggregates and synthetic T07 artifacts. Seven registered input releases and the engineering output bundle are verified through immutable atlas revision ae04195dbe4dd5c8cb8c751a98a3d88fd5b2c37b.",
+    "upstream_source": "Official NCBI/GEO/PRIDE factual catalogue snapshots (November and December); original GEO archives GSE97362/GSE116300/GSE218186; source-bound CPIC history and workbooks, engineered-model Zenodo workbooks, Cellosaurus reference, VenomSeq sources, article supplements, public V01 aggregates and synthetic T07 inputs. All 16 registered input releases are verified at their declared immutable revisions; the 20-object engineering output is verified at immutable atlas revision a01119a876ea86f4158726eabb7b85abea93fc13. The additional source/reference batch preserves 26 payloads (32,569,524 bytes), plus five factual metadata tables (2,191,208 bytes).",
     "status": "registered_source_releases_and_engineering_outputs_published_scientific_admission_held",
     "access": "public",
-    "rights_status": "Source-specific public distribution terms and attribution retained in versioned notices; no blanket relicensing. Three GEO originals preserved; zero scientifically admitted human cohorts. Engineering bundle: two passed checks, 164 held scientific cells.",
+    "rights_status": "Source-specific distribution terms and attribution remain in versioned notices; no blanket relicensing. Three GEO originals are preserved; full 29-accession original-file acquisition is incomplete and zero human cohorts are scientifically admitted. The output retains two passed engineering/reference checks and 164 held scientific cells.",
     "viewer_status": "intentionally_disabled_source_and_engineering_release"
   },
-  "candidate_catalog_sha256": "3efb7820fefaba28730741f2e7cba1cc2edfff425d4283d5cefba5288641940d",
-  "candidate_bytes": 43470,
+  "candidate_catalog_sha256": "ce587f57566a6d3e8342e7fdb64eea8a06f3c4c044f3e2706ad0f5b79925b88f",
+  "candidate_bytes": 43833,
   "schema_valid": true,
   "rows": 79,
   "unchanged_other_rows": 78,
@@ -39,13 +39,34 @@
   "write_attempts": [
     {
       "route": "hf_repo_write_files direct commit",
-      "result": "commit: access denied for this token."
+      "result": "commit: access denied for this token.",
+      "attempted_candidate_catalog_sha256": "3efb7820fefaba28730741f2e7cba1cc2edfff425d4283d5cefba5288641940d"
     },
     {
       "route": "hf_repo_write_files createPr",
-      "result": "commit: access denied for this token."
+      "result": "commit: access denied for this token.",
+      "attempted_candidate_catalog_sha256": "3efb7820fefaba28730741f2e7cba1cc2edfff425d4283d5cefba5288641940d"
     }
   ],
   "browser_fallback": "Connected extension requires originating context; cloud estate page confirms unchanged base and shows Log In / Sign Up. No authenticated write route available.",
-  "replay_rule": "Re-read the canonical head. Apply this single-row replacement and generated_at only if the reviewed base is unchanged; otherwise reconcile against the new head and revalidate all other rows. This file is a candidate patch, not a second registry."
+  "replay_rule": "Re-read the canonical head. Apply this single-row replacement and generated_at only if the reviewed base is unchanged; otherwise reconcile against the new head and revalidate all other rows. This file is a candidate patch, not a second registry.",
+  "previous_candidate_catalog_sha256": "3efb7820fefaba28730741f2e7cba1cc2edfff425d4283d5cefba5288641940d",
+  "first_write_denial_recorded_at": "2026-12-07T20:40:18.262044Z",
+  "write_attempted_for_this_candidate": false,
+  "actual_latest_publication": {
+    "source_revision": "5c06148becc0e27fd0c9b197b2c9d9045afef865",
+    "run_id": 47926345010,
+    "hub_revision": "a01119a876ea86f4158726eabb7b85abea93fc13",
+    "registered_inputs_verified": 16,
+    "scientific_admission": false,
+    "receipt": "source-publication-attempt-3.json"
+  },
+  "validation": {
+    "schema_valid": true,
+    "canonical_references_valid": true,
+    "duplicate_role_policy_valid": true,
+    "other_78_rows_equal_to_original": true,
+    "full_estate_inventory_reaudit": false,
+    "scope": "Only the existing atlas row and generated_at; unrelated estate state is preserved, not reclassified."
+  }
 }

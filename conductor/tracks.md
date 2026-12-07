@@ -23,7 +23,7 @@ See [dependencies.json](dependencies.json) for task-level prerequisites and [set
 
 ## Parallel scientific stream — Toxinology
 
-[V01 — source reconciliation and incremental clinical information](tracks/v01-toxinology/index.md) ([issue #30](https://github.com/edithatogo/rare-omics-atlas/issues/30)) is **in progress for metadata intake; clinical analysis not executed**. Next acquisition target is actual original/expanded eAtlas retrieval, followed by descriptive quality and overlap assessment. Method qualification, institutional determination as applicable, N0/N1 and appropriate device acceptance precede inference. T06 remains the existing cross-stream bridge, not a duplicate. T00/T08/T09 shared capabilities apply where relevant; no dependency on the rare-disease methylation-specific scientific gates. Keep existing execution priority for T01/T07/T02. Machine-readable V01 entries retain their independent source and scientific prerequisites; PR #28 is historical received work. The [acquisition and release record](tracks/v01-toxinology/acquisition.md) records actual retrieval and explicit holds. V01 metadata publication is independent of clinical inference.
+[V01 — source reconciliation and incremental clinical information](tracks/v01-toxinology/index.md) ([issue #30](https://github.com/edithatogo/rare-omics-atlas/issues/30)) is **in progress for metadata intake; clinical analysis not executed**. Next acquisition target is actual original/expanded eAtlas retrieval, followed by descriptive quality and overlap assessment. The current-use institutional determination is received; method qualification, source/clinical QC, N0/N1 and the qualified workload route still precede inference. T06 remains the existing cross-stream bridge, not a duplicate. T00/T08/T09 shared capabilities apply where relevant; no dependency on the rare-disease methylation-specific scientific gates. Keep existing execution priority for T01/T07/T02. Machine-readable V01 entries retain their independent source and scientific prerequisites; PR #28 is historical received work. The [acquisition and release record](tracks/v01-toxinology/acquisition.md) records actual retrieval and explicit holds. V01 metadata publication is independent of clinical inference.
 
 ## Comparative Venomics
 
@@ -54,7 +54,8 @@ V01 prerequisites, animal evidence and appropriate device acceptance. See the
 
 - [x] [T07d — native QC and curated GCT successor](archive/t07d_native_qc_20261123/index.md): predeclared semantics, one functional producer correction, real C regressions and all complete-universe v2 comparisons passed. Independent review and all 34 strict candidate gates passed; archived for this bounded technical contract. Actual committing-hook and hosted outcomes are recorded in the integration PR. Original v1 failure preserved.
 
-- [~] [T09 — Minimal GitHub–Hugging Face medallion](tracks/t09_hf_medallion_20261122/index.md): all three original GEO archives, seven registered release envelopes, notices, T07 synthetic replay and 20-object engineering output publication are verified; repeat reuse is observed. Two engineering/reference cells passed and 164 scientific cells remain held. Full T09 stays open for the denied canonical estate correction and newly selected source publications. [Actual receipts and permission dispositions](../research/qualification/acquisition-admission-2026-12-08/README.md).
+- [~] [T09 — Minimal GitHub–Hugging Face medallion](tracks/t09_hf_medallion_20261122/index.md): all 16 registered input releases and the latest 20-object engineering output are verified. The completed addition preserves 26 source/reference payloads and five December metadata tables; the existing catalogue adapter actually receives the refreshed snapshot. Two checks pass and 164 scientific cells remain held. Full T09 stays open for the denied canonical estate correction and observation of the scheduled trigger. [Actual receipts and permissions](../research/qualification/acquisition-admission-2026-12-08/README.md).
+- [x] [T09 ready source preservation](archive/t09_ready_source_preservation_20261208/index.md): actual source acquisitions, exact supplement recovery, immutable publication, refreshed catalogue consumer and received engineering output accepted; original failures and all scientific holds retained.
 - [x] [T01.09a — ontology context in the existing catalogue](tracks/t01-sources/plan.md): accepted source-bound MONDO reference dictionary and Uberon/CL metadata consumer over 2,532 memberships; 17 mappings/eight active terms, provenance, unknowns and original literals preserved. Strict/hook/hosted checks and independent review passed in PR #23. [Exact receiving evidence](../research/qualification/ontology-context-2026-11-24.md); patient semantic qualification, scientific benefit and parent admission remain open. Broader resources stay assigned to existing T01/T03/T04/T05 tasks.
 - [x] [T07.03e — bounded native Reactome v98 receiver](tracks/t07-backend-qualification/plan.md): actual 2,178-pathway synthetic operation and independent artifact/BH review passed in PR #23. Raw native probability-domain failure is preserved; clinical pathway selection and the parent method remain open.
 - Completed: [T08 API catalogue](archive/t08_catalogue_20261122/index.md), independently reviewed and archived before T09.
@@ -98,13 +99,13 @@ Next bounded synthetic N1 v0.2 receiver (T07.03g, pending native execution and r
 
 | Next task | Can proceed on current evidence? | Owner and resolution of the remaining dependency |
 |---|---|---|
-| T00 strict command and hosted PR workflow | Complete for the accepted bounded code increment; run again for every code change | Current CI integrator; preserve failed attempts and exact source/provider receipts; required merge settings remain a separate administrator task |
+| T00 strict command and hosted PR workflow | Accepted code increments have exact hosted/native-hook receipts; all four protected main checks are active | Current CI integrator preserves failed attempts and exact source/provider receipts; required merge settings are verified, with no bypass or new administrator permission needed for these changes |
 | T01 public source reconciliation / synthetic cohort contract | Initial 341-assay reconciliation and structural contract archived; remaining participant/admission evidence open | T01 implementation owner; source evidence resolves identity, unknowns remain excluded from inference |
 | T01.09a public catalogue ontology context | Complete for the accepted bounded metadata consumer; PR #23 merged | T01 retains patient/selected-reference qualification; T03/T04/T05 separately test scientific benefit. Unneeded resources do not block admission |
-| T07 selected preprocessing/QC method | Named synthetic/raw-Q and explicit native QC v2 technical boundaries pass; original v1 failure preserved | T07 owner qualifies selected native R/Bioconductor preprocessing and scientific rules, then receives applicable actual-device evidence; alternate C/Rust precision work only for a demonstrated consumer need |
-| T01 analysis admission / T07 protocol freeze | Only after cohort and applicable governance requirements pass | T01 owner records the institutional determination; T07 owner freezes the selected method and N1 |
+| T07 selected preprocessing/QC method | Named synthetic/raw-Q and explicit native QC v2 technical boundaries pass; original v1 failure preserved | T07 owner qualifies selected native R/Bioconductor preprocessing and scientific rules, then records exact-workload evidence on the eligible hosted route or justified fallback; alternate C/Rust precision work only for a demonstrated consumer need |
+| T01 analysis admission / T07 protocol freeze | Current-use institutional determination received; exact source/cohort/QC admission and N1 remain open | T01 resolves source and biological-unit evidence; T07 qualifies the selected cohort/method and freezes N1 |
 | T09 original raw mirror / canonical estate | Three exact original archives and current notices verified through hosted OIDC; estate connector direct/PR writes denied | Preserve completed transport. Only the existing estate row needs an authenticated write route; optional owner-device fallback is not a blocker of eligible hosted work |
-| T02, then a justified T03 or T05 | Blocked until their named data, method, device and N1 receipts pass | Receiving scientific track owner; do not substitute a code test or metadata publication |
+| T02, then a justified T03 or T05 | Blocked until their named data, method, qualified-workload and N1 receipts pass | Receiving scientific track owner; do not substitute a code test or metadata publication |
 | T04 / T06 / optional ports | Conditional, outside the initial clinical critical path | Selected track owner; activate only for the adequate data or concrete capability need in its specification |
 
 ## Linked plans
@@ -185,6 +186,12 @@ has changed. Restricted clinical or human-level data remain excluded
 from public hosted processing. T09.raw_mirror retains its specific
 local-only transport hold. T06 remains deferred. Do not reinterpret
 earlier technical receipts as actual model or scientific results.
+
+The specific raw-mirror transport hold in this historical 5 December record is
+superseded by the [8 December executed publication](../research/qualification/acquisition-admission-2026-12-08/README.md).
+The three original archives are mirrored and verified. Current-use
+institutional confirmation is received separately; original scientific
+limitations remain.
 
 ### 5 December — selected-consumer-first Kabuki replication
 

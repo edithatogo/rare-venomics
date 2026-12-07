@@ -2,15 +2,21 @@
 
 ## Decision
 
-The initial three-archive acquisition and the seven registered publication
-releases have executed. Full acquisition of the 29-accession catalogue and
-scientific admission have not. The source catalogue, byte preservation,
-technical qualification and scientific gates have different acceptance criteria.
+The reviewed preservation plan has executed **all 16 registered input releases**.
+The original three GEO archives remain verified; the completed addition contains
+**26 source/reference payloads (32,569,524 bytes)** and **five fresh catalogue
+tables (2,191,208 bytes)**. The existing catalogue adapter actually consumed the
+December snapshot. The [latest publication receipt](source-publication-attempt-3.json)
+and [completed bounded archive](../../../conductor/archive/t09_ready_source_preservation_20261208/index.md)
+record the result. Full original-file acquisition across all 29 catalogue
+accessions and scientific admission remain incomplete. Current-use
+institutional determination is owner-confirmed and received; source evidence,
+scientific QC, method implementation and N1 remain separate work.
 The [machine receipt](receipt.json) binds the observations below to exact
 artifacts and revisions; [Conductor](../../../conductor/dependencies.json)
 remains the sole mutable milestone record.
 
-## Observed acquisition and publication
+## Initial observed acquisition and publication
 
 Audited GitHub main: `652f78bdec2781545a9acdba6526ce3ab169d34e`,
 [PR #149](https://github.com/edithatogo/rare-venomics/pull/149).
@@ -49,9 +55,13 @@ completed 29/29 accessions and 114/114 requests with zero failed requests. Its
 retained, hash-verified tables contain 2,532 series-assay membership rows,
 2,465 distinct assay accessions and 4,514 file metadata rows. These are source
 listings, not downloaded file counts or independent participant counts. This
-December projection is retained in Actions; the published engineering audit
-consumed the immutable November snapshot. The new receipt explicitly reports
-publication and scientific admission false.
+December projection is now preserved at immutable Hub revision
+`6e3e8d4b8cb9cfe1e1b0ea52f36db51bcdb36a8d`. Publication 47926345010 actually
+received its four JSONL tables through the unchanged catalogue adapter; the
+November snapshot/result is preserved. The original acquisition receipt still
+reports publication and scientific admission false for its original attempt,
+while the [later transfer receipt](source-publication-attempt-3.json) independently
+establishes publication. Scientific admission remains false.
 
 The 29 accession dispositions are three registered original mirrors, 20
 conditional source-linked selections, one unresolved legacy rights selection
@@ -98,8 +108,8 @@ separate; current-use institutional permission is owner-confirmed.
 The estate's current main remains `bc551011281caabca9cc2d6e37a72459d8367242`.
 The prepared correction fixes the stale metadata-only status and old GitHub
 origin. It passes the existing schema, preserves all 78 other rows and is
-**unpublished**. This is the remaining external publication permission; it is
-not evidence that the working atlas OIDC publisher lacks access.
+**unpublished**. This is the confirmed remaining write-access problem for the selected work.
+The atlas publisher's separate OIDC route continues to work.
 
 ## Verification and engineering N2
 
@@ -157,9 +167,10 @@ release. Actual immutable read-back corroborated 60 new/output objects.
 The workflow preserved only the HTTPError class; a separate bounded diagnostic
 observed HTTP 403 at the exact publisher source. The [source-recovery record](skin-source-recovery.json)
 identifies the official NCBI archive copy and verifies the same original ZIP
-size/SHA256 and extracted-PDF checksum. No byte pin is loosened. The corrected
-locator must still pass its own hosted publication and immutable read-back;
-retain this first failed attempt after any later recovery.
+size/SHA256 and extracted-PDF checksum. No byte pin is loosened. At this first
+attempt, the corrected locator still required hosted publication and immutable
+read-back. Both subsequently passed in [attempt 2](source-publication-attempt-2.json);
+the first failed attempt remains unchanged.
 
 ## Safe source-failure diagnostics
 
@@ -180,8 +191,9 @@ reviewed tree. Its [integration receipt](pr151-integration.json) and
 [installed native-hook receipt](pr151-native-hook.json) record all 34 hosted
 checks, 302 harness tests, 85 publisher tests, 30 Rust debug and 30 release
 tests, and 100% changed-line coverage. All protected checks and exact-head
-Codex review passed. Receiving-main and actual source publication outcomes
-are separate receipts; this integration record does not assert their outcome.
+Codex review passed. The integration receipt also records successful exact
+receiving-main verification. Actual source publication is retained separately
+in [attempt 2](source-publication-attempt-2.json).
 
 The additional inventory review found two ready source workbooks and the fresh
 metadata projection. The [PLOS acquisition receipt](plos-supplements-acquisition.json)
@@ -229,3 +241,65 @@ the exact N1 question, covariates, feature families and replication boundary.
 The institutional prerequisite is received. Source evidence, scientific
 choices and their actual execution cannot be supplied by another permission
 request or by repeating unchanged synthetic tests.
+
+## PR #151 actual receiving publication — 24 of 24 complete
+
+Receiving main `741b773` passed all 34 strict checks in run 47923076251.
+The subsequent [publication 47924139249](https://github.com/edithatogo/rare-venomics/actions/runs/47924139249)
+succeeded. The [verified receipt](source-publication-attempt-2.json) records
+all 13 registered releases as remote-verified, zero unavailable, and the full
+selected five-source batch: **24 payloads, 31,385,912 bytes**.
+
+The skin ZIP and three release records are verified at
+`9346f07e4de0d10c47dbc644dcb8d06325a7eb35`. Its original 1,280,254-byte identity
+and SHA256 remain unchanged. The 20-object output at
+`8da041ad8c5b701b00dd355f164f8efdd2c2ac44` records two passed cells, 164 held
+and zero failed, with scientific admission false. Independent live read-back
+checked all 24 new/output paths and sizes, 23 Git object identities and the
+ZIP's LFS metadata against the publisher receipt. The original failed
+23/24 attempt remains unchanged. The further PLOS/catalogue refinement was
+pending at this point and subsequently passed its own publication and immutable
+read-back in [attempt 3](source-publication-attempt-3.json).
+
+## Final receiving — all 16 registered releases verified
+
+[PR #152](https://github.com/edithatogo/rare-venomics/pull/152) merged as
+`5c06148becc0e27fd0c9b197b2c9d9045afef865`. Its
+[integration and receiving-main receipt](pr152-integration.json) and
+[installed native-hook receipt](pr152-native-hook.json) retain the exact
+current-base qualification and protected merge. All34 receiving-main checks
+passed in run 47925521343 before publication.
+
+[Publication 47926345010](https://github.com/edithatogo/rare-venomics/actions/runs/47926345010)
+succeeded with **16 remote-verified input releases, zero unavailable and zero
+failed**. Historical reuse inputs verify at their declared earlier revisions.
+The [complete receiving receipt](source-publication-attempt-3.json) retains
+primary artifact SHA256, per-release hashes and actual consumer results.
+
+| Newly completed release | Immutable Hub revision | Verified envelope objects | Source payload scope |
+|---|---|---:|---|
+| PLOS supporting workbooks | `13a5cdc3876e59ce73ab02e351d333fdcad2cdcd` | 5 | 2 workbooks, 1,183,612 bytes |
+| December catalogue refresh | `6e3e8d4b8cb9cfe1e1b0ea52f36db51bcdb36a8d` | 9 | 5 factual tables, 2,191,208 bytes |
+| Current reconciliation notices | `0eaf8414cd5a21ae54c6e8a647c97a68b9867195` | 5 | 3 exact-preimage notice replacements plus generated records |
+| Engineering/reference output | `a01119a876ea86f4158726eabb7b85abea93fc13` | 20 | 2 passed checks, 164 held scientific cells, 0 failed |
+
+The actual catalogue consumer used the December snapshot and reported 29
+datasets, 2,532 assay memberships, 4,514 file metadata rows and 114 request
+records. The output's execution_status remains partial and scientific_admission
+false. Its complete analysis identity is
+`05922df43caae998aed6c1db9c0c4c79000d65d595247b5c13df19b37cbf16a5`.
+
+Independent immutable read-back verified 39 new or updated objects: 37 Git
+object identities and 2 LFS flags/sizes, with the publisher's acquired-byte
+SHA256 checks retained. The complete latest Hub tree has 219 files. Earlier
+source/output objects are preserved; existing changes are the three reviewed
+notices and exact LFS tracking entries for the two new PLOS workbooks.
+
+Engineering N2: the existing source publisher and two fixed adapters now
+receive the completed ready source selection and refreshed factual metadata.
+This closes the selected storage/receiving work, while preserving source
+failures, the complete held scientific family and earlier results. It does
+not supply a new statistical method, clinical finding, independent cohort or
+journal novelty. The [bounded increment is archived](../../../conductor/archive/t09_ready_source_preservation_20261208/index.md).
+Full T09 remains open for the denied estate correction and actual observation
+of the configured scheduled trigger; scientific parent tracks and N1 remain open.

@@ -1,6 +1,6 @@
 # Repository boundaries and executable integration
 
-Updated 23 November 2026. Ponytail full review retains the two existing project repositories and the central standards repository. Their responsibilities differ, and the immediate integration need is a small, versioned file exchange. The numerical implementation has an existing independent oracle and its own downstream users; atlas has separate source rights, cohort, preprocessing and publication responsibilities.
+Boundary established 23 November 2026; repository identity and code licence reconciled 8 December 2026. Ponytail full review retains the two existing project repositories and the central standards repository. Their responsibilities differ, and the immediate integration need is a small, versioned file exchange. The numerical implementation has an existing independent oracle and its own downstream users; atlas has separate source rights, cohort, preprocessing and publication responsibilities.
 
 ## Ownership and documentation
 
@@ -8,11 +8,11 @@ Updated 23 November 2026. Ponytail full review retains the two existing project 
 |---|---|---|
 | `edithatogo/repository-standards` | Shared policy and the pinned privacy scanner | The inspected central revisions in [CI reconciliation](ci-plan.md#central-standards-and-template-reconciliation) |
 | `edithatogo/limma-rust` | Numerical core, named numerical API, synthetic exporter, independent numerical references and supported-method limits | `docs/named-consumer-v1.md` at the exact revision in [the integration pin](contracts/limma-named-v1.json) |
-| `edithatogo/rare-omics-atlas` | Source catalogue, sample declarations, eligibility, preprocessing qualification, received-file checks, provenance, downstream analysis and publication | This boundary document, [T01](../conductor/tracks/t01-sources/index.md) and [T07](../conductor/tracks/t07-backend-qualification/index.md) |
+| `edithatogo/rare-venomics` | Source catalogue, sample declarations, eligibility, preprocessing qualification, received-file checks, provenance, downstream analysis and publication | This boundary document, [T01](../conductor/tracks/t01-sources/index.md) and [T07](../conductor/tracks/t07-backend-qualification/index.md) |
 
 Keep the numerical specification in limma and link it from atlas. Keep the receiving evidence and source-admission decisions in atlas. The integration pin supplies the source identity; the generated receipt supplies the actual execution outcome. Neither README should maintain a competing numerical contract or a mutable count of “current” tests.
 
-No new repository, submodule, shared hook package, workflow service or general plugin framework is needed for this increment. Atlas invokes a separately checked-out executable. Its catalogue does not gain a dependency on the GPL numerical crate or a copy of its numerical routines. This boundary does not itself settle distribution licensing: limma retains its existing licence and the atlas code licence remains unresolved.
+No new repository, submodule, shared hook package, workflow service or general plugin framework is needed for this increment. Atlas invokes a separately checked-out executable. Its catalogue does not gain a dependency on the GPL numerical crate or a copy of its numerical routines. Original project code is covered by the existing [Apache-2.0 licence](../LICENSE). Limma, source data and other imported artifacts retain their own licences and distribution conditions. The canonical code repository is `edithatogo/rare-venomics`; the Hub dataset retains `edithatogo/rare-omics-atlas`.
 
 The [preprocessing contract](preprocessing-qualification.md) follows the same
 boundary: SeSAMe2 remains an external pinned C engine, while Atlas owns exact

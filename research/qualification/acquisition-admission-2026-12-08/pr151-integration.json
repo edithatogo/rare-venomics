@@ -88,5 +88,47 @@
     "institutional_scope": "Current-use owner confirmation accepted; source/scientific/N1 requirements unchanged"
   },
   "scientific_admission": false,
-  "n1_frozen": false
+  "n1_frozen": false,
+  "receiving_main_verification": {
+    "schema_version": 1,
+    "record_type": "independent_receiving_main_strict_verification",
+    "checked_at": "2026-12-07T21:33:21.238537+00:00",
+    "repository": "edithatogo/rare-venomics",
+    "pull_request": 151,
+    "source_revision": "741b773b6de7b0410789f598b6a31629e555406c",
+    "tree": "5e37aa0a004e2a2ccfb893b0d49b6ef6be554be0",
+    "run_id": 47923076251,
+    "artifact": {
+      "id": 16107095956,
+      "size_bytes": 270454,
+      "sha256": "e4e0b7661515fc2e8028e170cc334f6ed12ae656f9929d86bbca3f52d01cd2d2",
+      "github_digest_verified": true,
+      "zip_crc_verified": true
+    },
+    "strict": {
+      "status": "passed",
+      "scope": "full",
+      "checks_passed": 34,
+      "dirty_paths": [],
+      "source_tree_sha256": "121bb91ce153f406f9bc5f362eecf4a3a35f52abdab519ad1c3368c69302b1e8",
+      "immutable_source_hash_matches": true,
+      "counts": {
+        "harness-tests.log": 302,
+        "publisher-tests.log": 85,
+        "rust-test-debug.log": {
+          "passed": 30,
+          "failed": 0
+        },
+        "rust-test-release.log": {
+          "passed": 30,
+          "failed": 0
+        }
+      },
+      "elapsed_seconds": 287.776,
+      "receipt_sha256": "cefeced410847948198b3e347e8d8c87924c90532bf8cdaae1b94bd4d30b52af",
+      "completed_at": "2026-12-07T21:32:37.688309+00:00"
+    },
+    "blocking_findings": [],
+    "publication_status": "Await actual subsequent hosted publication artifact."
+  }
 }

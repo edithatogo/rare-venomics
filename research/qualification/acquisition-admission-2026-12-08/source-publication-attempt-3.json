@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "record_type": "verified_registered_publication_and_current_catalogue_receiving",
+  "checked_at": "2026-12-07T21:50:50.971314+00:00",
+  "source_revision": "5c06148becc0e27fd0c9b197b2c9d9045afef865",
+  "source_tree": "95c1f9aac491559de2971329fdf88b94b5aee39f",
+  "plan_sha256": "1b76ed174aa1d281498d0f3384bd79ffa1697e37897a83b1e9cd9162fee86cda",
+  "publication_run_id": 47926345010,
+  "workflow_conclusion": "success",
+  "input_publication_status": "complete",
+  "artifact": {
+    "id": 16106817654,
+    "size_bytes": 73956,
+    "sha256": "20a13e264a7f1531bc1212d217f6f3163870ad6495d5bea3175c8834cc6323a7",
+    "github_digest_verified": true,
+    "zip_crc_verified": true
+  },
+  "new_releases": [
+    {
+      "release_id": "2026-12-08-plos-supplements",
+      "status": "published_verified",
+      "hub_commit": "13a5cdc3876e59ce73ab02e351d333fdcad2cdcd",
+      "hub_parent_commit": "8da041ad8c5b701b00dd355f164f8efdd2c2ac44",
+      "manifest_sha256": "b80a8aad5fbadb055c50194838d4b0e94022236cc9ce7fb2b05a3feb7d4cbbcc",
+      "verified_objects": 5,
+      "verified_bytes": 1192336,
+      "verification_methods": {
+        "lfs_sha256": 2,
+        "git_blob_sha1": 3
+      },
+      "source_payload_objects": 2,
+      "source_payload_bytes": 1183612,
+      "source_objects": [
+        {
+          "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11020875.1/pntd.0012072.s001.xlsx",
+          "path_in_repo": "bronze/toxinology/plos/pntd0012072/journal.pntd.0012072.s001.xlsx",
+          "size_bytes": 357982,
+          "sha256": "8c55fa053526e15ff34adf30576f9589832c00b42e60b82b228ad86b246bba17",
+          "md5": "a91bbaa9afd74bd433c8f36a34901855"
+        },
+        {
+          "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11020875.1/pntd.0012072.s002.xlsx",
+          "path_in_repo": "bronze/toxinology/plos/pntd0012072/journal.pntd.0012072.s002.xlsx",
+          "size_bytes": 825630,
+          "sha256": "aa78293d8852809c6a77249908874e0d08ba97b34e6c017fd432d8b48ae820aa",
+          "md5": "8b297bfd4b476add75c08f6a4e42b232"
+        }
+      ]
+    },
+    {
+      "release_id": "2026-12-08-catalogue-refresh",
+      "status": "published_verified",
+      "hub_commit": "6e3e8d4b8cb9cfe1e1b0ea52f36db51bcdb36a8d",
+      "hub_parent_commit": "13a5cdc3876e59ce73ab02e351d333fdcad2cdcd",
+      "manifest_sha256": "6c09eee1f8275469832b7340117cca6dbc0448d8841418ade0af7c801e723428",
+      "verified_objects": 9,
+      "verified_bytes": 2205396,
+      "verification_methods": {
+        "git_blob_sha1": 9
+      },
+      "catalogue_payload_objects": 5,
+      "catalogue_payload_bytes": 2191208,
+      "counts_scope": "Factual source listing metadata; no original raw arrays or scientific sample admission."
+    },
+    {
+      "release_id": "2026-12-08-reconciliation-notices",
+      "status": "published_verified",
+      "hub_commit": "0eaf8414cd5a21ae54c6e8a647c97a68b9867195",
+      "hub_parent_commit": "6e3e8d4b8cb9cfe1e1b0ea52f36db51bcdb36a8d",
+      "manifest_sha256": "65394ba3aee0ee854b1d033b0da0c0e525fa704c97e7f760715abe2fcd3e6500",
+      "verified_objects": 5,
+      "verified_bytes": 19855,
+      "verification_methods": {
+        "git_blob_sha1": 5
+      }
+    }
+  ],
+  "inventory": {
+    "status": "complete",
+    "hub_revision": "0eaf8414cd5a21ae54c6e8a647c97a68b9867195",
+    "registered": 16,
+    "remote_verified": 16,
+    "unavailable": 0,
+    "failed": 0
+  },
+  "output": {
+    "status": "published_verified",
+    "hub_commit": "a01119a876ea86f4158726eabb7b85abea93fc13",
+    "analysis_id": "05922df43caae998aed6c1db9c0c4c79000d65d595247b5c13df19b37cbf16a5",
+    "run_id": "sha256:e4147da55cfafbe937078a024aa327deac7d0fd2e20f5174180fcaddf18592f3",
+    "prefix": "gold/experiments/reviewed-inputs-engineering-loop-20261208/05922df43caae998aed6c1db9c0c4c79000d65d595247b5c13df19b37cbf16a5",
+    "verified_objects": 20,
+    "verified_bytes": 450438,
+    "result_counts": {
+      "failed": 0,
+      "held": 164,
+      "passed": 2
+    },
+    "scientific_admission": false,
+    "scientific_status": "not_assessed",
+    "execution_status": "partial"
+  },
+  "catalogue_consumer_results": [
+    {
+      "independent_biological_units": null,
+      "rows_by_table": {
+        "silver/catalogue/2026-12-08/assays.jsonl": 2532,
+        "silver/catalogue/2026-12-08/datasets.jsonl": 29,
+        "silver/catalogue/2026-12-08/files.jsonl": 4514,
+        "silver/catalogue/2026-12-08/requests.jsonl": 114
+      },
+      "scientific_admission": false,
+      "scope": "public_metadata_only"
+    }
+  ],
+  "receipt_hashes": {
+    "receipts/input-publication.json": "1554c9b6970fdd31594bc15ff653f92bd4f594f7a600b2a3380133ef16c29055",
+    "receipts/inventory.json": "10385d1fa068539ebe0cccbd6e6eb35c1689ec3575bb64cdaceb1c104acda321",
+    "receipts/output-publication.json": "72fceccbf2479781dcf2a2fd01694b730f257d214ffc03199f6fd43c9d1d683d",
+    "output/result.json": "7430087648d563e46db1447b49463bdb7ce78d66d63587a1ffba44fb641065b2",
+    "output/interpretation.json": "e4b0c9389ec0a3f2b22620947b0e3303c33f5ee7916192537f511b8eb1692529",
+    "output/receipt.json": "648cda5dffc8c897f09a433323571210e9dff90ca6fbbac9a6a12dd093c6384a"
+  },
+  "blocking_findings": [],
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 152,
+  "registered_releases": [
+    {
+      "release_id": "2026-12-08-t07-synthetic",
+      "inventory_status": "remote_verified",
+      "verified_revision": "0eaf8414cd5a21ae54c6e8a647c97a68b9867195",
+      "manifest_sha256": "71c35365b0701a9cd837d648fd7fb73444b1b4eaeb477fd038bd7cfe458808aa",
+      "publication_status": "already_published_verified"
+    },
+    {
+      "release_id": "2026-11-22-metadata-subset",
+      "inventory_status": "remote_verified",
+      "verified_revision": "3f1cb8e64d8e31e7e40773441ba6266714569d05",
+      "manifest_sha256": "3b5ab3a3dee81a48f42c10844d6b87f8ef75613e034f0d10b96e7026292f51c4",
+      "publication_status": "remote_verified"
+    },
+    {
+      "release_id": "2026-12-08-geo-originals",
+      "inventory_status": "remote_verified",
+      "verified_revision": "0eaf8414cd5a21ae54c6e8a647c97a68b9867195",
+      "manifest_sha256": "d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731",
+      "publication_status": "already_published_verified"
+    },
+    {
+      "release_id": "2026-12-08-cpic-change-history",
+      "inventory_status": "remote_verified",
+      "verified_revision": "0eaf8414cd5a21ae54c6e8a647c97a68b9867195",
+      "manifest_sha256": "0df8f9c829dbed21fd103e58706979aacad07178855eb645156a52d2e000bb8a",
+      "publication_status": "already_published_verified"
+    },
+    {
+      "release_id": "2026-12-08-lysosomal-engineered",
+      "inventory_status": "remote_verified",
+      "verified_revision": "0eaf8414cd5a21ae54c6e8a647c97a68b9867195",
+      "manifest_sha256": "171b5ec0191e1bdd2447b48d5c615126454a00a5a9c5ee4de553104e0cb952b7",
+      "publication_status": "already_published_verified"
+    },
+    {
+      "release_id": "2026-11-25-v01",
+      "inventory_status": "remote_verified",
+      "verified_revision": "f1d26042e9b1c4d087b84ef709ba5bbab3811e94",
+      "manifest_sha256": "4e0fcc255351e5b557d731916413d55e8dd5bb61789733c1c1cb99ecb97db7b6",
+      "publication_status": "remote_verified"
+    },
+    {
+      "release_id": "2026-12-08-pipeline-notices",
+      "inventory_status": "remote_verified",
+      "verified_revision": "d942d13b421aa25b50903229aee1a19f8ecf4926",
+      "manifest_sha256": "a57f78e97965d232a6aa526a3e8e1c60c280928c78131d8e84b25363c0f14fc9",
+      "publication_status": "remote_verified"
+    },
+    {
+      "release_id": "2026-12-08-lysosomal-additional",
+      "inventory_status": "remote_verified",
+      "verified_revision": "0eaf8414cd5a21ae54c6e8a647c97a68b9867195",
+      "manifest_sha256": "8f700d71f436ea1bad6d8421a1d60f06d63c08ab9a5f2df83e063216da06109f",
+      "publication_status": "already_published_verified"
+    },
+    {
+      "release_id": "2026-12-08-cellosaurus-reference",
+      "inventory_status": "remote_verified",
+      "verified_revision": "0eaf8414cd5a21ae54c6e8a647c97a68b9867195",
+      "manifest_sha256": "40546d1c69eaf868983b4b1d6da0c835fc4e5398dd0ccbab9dccae6af9f5dcdf",
+      "publication_status": "already_published_verified"
+    },
+    {
+      "release_id": "2026-12-08-cpic-diplotypes",
+      "inventory_status": "remote_verified",
+      "verified_revision": "0eaf8414cd5a21ae54c6e8a647c97a68b9867195",
+      "manifest_sha256": "5d2c6394c514557f0c3e2a00dd9d48b4fbb73f3a5d99d86f63c022fe96eab956",
+      "publication_status": "already_published_verified"
+    },
+    {
+      "release_id": "2026-12-08-venomseq-originals",
+      "inventory_status": "remote_verified",
+      "verified_revision": "0eaf8414cd5a21ae54c6e8a647c97a68b9867195",
+      "manifest_sha256": "fface523674a2acff02b09c3679725990cf674f91bc681f26657ccab07c50eda",
+      "publication_status": "already_published_verified"
+    },
+    {
+      "release_id": "2026-12-08-skin-supplement",
+      "inventory_status": "remote_verified",
+      "verified_revision": "0eaf8414cd5a21ae54c6e8a647c97a68b9867195",
+      "manifest_sha256": "a5860a6acd5ad64ee0572cd6c917cc6e787412eb07046af19f9a9c0a4df7a535",
+      "publication_status": "already_published_verified"
+    },
+    {
+      "release_id": "2026-12-08-acquisition-notices",
+      "inventory_status": "remote_verified",
+      "verified_revision": "13aff0eae005a01fecae14c74e51c922e16a2ed7",
+      "manifest_sha256": "b8c258305297aabaa1554a1bfddd3d395f3f7c9b224259f5b7576f0a3d1de47b",
+      "publication_status": "remote_verified"
+    },
+    {
+      "release_id": "2026-12-08-plos-supplements",
+      "inventory_status": "remote_verified",
+      "verified_revision": "0eaf8414cd5a21ae54c6e8a647c97a68b9867195",
+      "manifest_sha256": "b80a8aad5fbadb055c50194838d4b0e94022236cc9ce7fb2b05a3feb7d4cbbcc",
+      "publication_status": "published_verified"
+    },
+    {
+      "release_id": "2026-12-08-catalogue-refresh",
+      "inventory_status": "remote_verified",
+      "verified_revision": "0eaf8414cd5a21ae54c6e8a647c97a68b9867195",
+      "manifest_sha256": "6c09eee1f8275469832b7340117cca6dbc0448d8841418ade0af7c801e723428",
+      "publication_status": "published_verified"
+    },
+    {
+      "release_id": "2026-12-08-reconciliation-notices",
+      "inventory_status": "remote_verified",
+      "verified_revision": "0eaf8414cd5a21ae54c6e8a647c97a68b9867195",
+      "manifest_sha256": "65394ba3aee0ee854b1d033b0da0c0e525fa704c97e7f760715abe2fcd3e6500",
+      "publication_status": "published_verified"
+    }
+  ],
+  "independent_live_readback": {
+    "hub_revision": "a01119a876ea86f4158726eabb7b85abea93fc13",
+    "repository_files": 219,
+    "tree_complete": true,
+    "checked_new_objects": 39,
+    "all_paths_sizes_match": true,
+    "git_blob_checks": 37,
+    "all_git_blob_oids_match": true,
+    "lfs_objects": 2,
+    "all_lfs_flags_sizes_match": true,
+    "prior_revision": "8da041ad8c5b701b00dd355f164f8efdd2c2ac44",
+    "prior_repository_files": 183,
+    "removed_paths": [],
+    "changed_existing_paths": [
+      ".gitattributes",
+      "LICENSES.md",
+      "README.md",
+      "bronze/README.md"
+    ],
+    "new_paths": 36,
+    "prior_source_and_output_objects_preserved": true,
+    "provider_lfs_tracking": {
+      "path": ".gitattributes",
+      "entire_prior_content_preserved": true,
+      "added_exact_new_source_paths": [
+        "bronze/toxinology/plos/pntd0012072/journal.pntd.0012072.s001.xlsx filter=lfs diff=lfs merge=lfs -text",
+        "bronze/toxinology/plos/pntd0012072/journal.pntd.0012072.s002.xlsx filter=lfs diff=lfs merge=lfs -text"
+      ],
+      "no_wildcard_expansion": true,
+      "readback": "hub-lfs-attributes-readback.json"
+    },
+    "lfs_boundary": "Trusted publisher verifies acquired payload bytes against remote LFS SHA256; independent live audit checks LFS flags/sizes without downloading binary source objects again."
+  },
+  "historical_notice_reuse": [
+    {
+      "release_id": "2026-12-08-pipeline-notices",
+      "verified_revision": "d942d13b421aa25b50903229aee1a19f8ecf4926",
+      "status": "remote_verified"
+    },
+    {
+      "release_id": "2026-12-08-acquisition-notices",
+      "verified_revision": "13aff0eae005a01fecae14c74e51c922e16a2ed7",
+      "status": "remote_verified"
+    }
+  ],
+  "remaining_boundaries": [
+    "All 16 explicitly registered releases are available and verified. This is not complete raw acquisition of all 29 catalogue accessions.",
+    "Scientific admission remains false: source identity, biological/event independence, prospective QC, estimability and N1 remain separate requirements.",
+    "The owner-confirmed institutional determination is received for current use and is not a missing current permission.",
+    "The canonical estate correction still has its separate denied write route; successful atlas publication does not establish estate-write capability.",
+    "The original failed MDPI attempt remains preserved; later source recovery does not rewrite it.",
+    "Public source files, source metadata, synthetic engineering evidence and scientific claims retain their distinct scope."
+  ]
+}
