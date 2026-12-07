@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "scope": "premerge engineering failures; no live publication or scientific analysis",
+  "repository": "edithatogo/rare-venomics",
+  "pr": 149,
+  "head": "be70d2223bf6b74b7c68f5c0c27479079f6e2dc2",
+  "base": "3a5da8abf8f0086d30fee682d31c1d4d8c8d62b3",
+  "candidate_tree": "46f98b68bbb3f4291616909d877ea29a6c89fed8",
+  "observed_merge_commit": "f448c9c94f8a08439204e1fccc64f6662790c44a",
+  "strict_run": 47856487359,
+  "status": "failed",
+  "passed_checks": 33,
+  "total_checks": 34,
+  "harness_tests_passed": 300,
+  "artifact": {
+    "id": 16077251517,
+    "size_bytes": 199615,
+    "sha256": "0542a5f133ab2c564adf77de4a16e58d7e200f113d58906a9ad0527e1d887a13",
+    "unique_crc_valid_members": 50
+  },
+  "retained": [
+    {
+      "path": "initial-decision-binding-probe.json",
+      "size_bytes": 911,
+      "sha256": "c8ddfb416673dad11dea8cfe1b371ca8e5764fdd0df382f6fd2db40b7e87c070"
+    },
+    {
+      "path": "initial-strict-receipt.json",
+      "size_bytes": 16129,
+      "sha256": "a81a4fa1804e5ded7ab881b52b36837981ffc9aa3c9a8646b38d795fcc8bb8ae"
+    },
+    {
+      "path": "initial-workflow-lint.log",
+      "size_bytes": 402,
+      "sha256": "422f4a74348b8ff9ed9c59804c9df217649477102d4fd1cfaeb5c137e95b9cfd"
+    }
+  ],
+  "acceptance": "This initial candidate was not merged. Corrected source requires fresh exact-head review and actual native-hook/Strict/provider acceptance."
+}

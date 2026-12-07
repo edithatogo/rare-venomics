@@ -643,6 +643,22 @@ def execute(config: Config, plan: Record, arrivals: dict[str, Arrival], output: 
     }
 
 
+def engineering_outcome(counts: Record) -> tuple[str, str]:
+    status = (
+        "failed"
+        if counts["failed"]
+        else (
+            "partial"
+            if counts["held"] and counts["passed"]
+            else "held"
+            if counts["held"]
+            else "passed"
+        )
+    )
+    decision = "accepted_bounded" if counts["passed"] and not counts["failed"] else "held"
+    return status, decision
+
+
 def retain_run(
     config: Config,
     plan: Record,
@@ -656,18 +672,7 @@ def retain_run(
     dispositions: Record,
 ) -> Record:
     counts = mapping(result["counts"])
-    status = (
-        "failed"
-        if counts["failed"]
-        else (
-            "partial"
-            if counts["held"] and counts["passed"]
-            else "held"
-            if counts["held"]
-            else "passed"
-        )
-    )
-    decision = "accepted_bounded" if counts["passed"] and not counts["failed"] else "held"
+    status, decision = engineering_outcome(counts)
     receipt = {
         "attempt_id": attempt_id,
         "source_revision": source_revision,
@@ -1071,6 +1076,20 @@ def validate_transport_bundle(
     )
     sha(manifest["source_revision"], 40)
     attempt = mapping(run["attempt"])
+    expected_status, expected_decision = engineering_outcome(mapping(result["counts"]))
+    require(
+        attempt["execution_status"] == expected_status,
+        "execution status disagrees with result counts",
+    )
+    receipt, _ = load(bundle / "receipt.json")
+    require(
+        receipt["source_revision"] == manifest["source_revision"]
+        and receipt["attempt_id"] == attempt["id"]
+        and receipt["analysis_id"] == manifest["analysis_id"]
+        and receipt["execution_status"] == expected_status
+        and receipt["observed_at"] == attempt["observed_at"],
+        "execution receipt identity or outcome mismatch",
+    )
     require(
         attempt["scientific_status"] == "not_assessed"
         and attempt["publication_status"] == "not_published",
@@ -1122,6 +1141,10 @@ def validate_transport_bundle(
                 "claim value or JSON type mismatch",
             )
     decision = mapping(interpretation["decision"])
+    require(
+        decision["engineering"] == expected_decision,
+        "engineering decision disagrees with result counts",
+    )
     require(
         decision["scientific"] == "not_assessed" and decision["publication"] == "not_published",
         "interpretation exceeds acceptance scope",

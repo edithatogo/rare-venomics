@@ -362,6 +362,10 @@ class ExperimentPipelineTests(unittest.TestCase):
         self.assertEqual(
             ep.load(self.work / "output/interpretation.json")[0]["decision"]["engineering"], "held"
         )
+        ep.validate_transport_bundle(
+            self.root, self.work / "output", [self.arrival_path], require_current=True
+        )
+        ep.validate_transport_bundle(self.root, self.work / "output", [])
 
     def test_no_arrival_holds_every_cell_without_adapter_execution(self):
         with patch.object(ep, "run_adapter", side_effect=AssertionError("must not execute")):
@@ -635,6 +639,71 @@ class ExperimentPipelineTests(unittest.TestCase):
         self.rebind(output)
         with self.assertRaisesRegex(ValueError, "denominator"):
             ep.validate_transport_bundle(self.root, output, [])
+
+    def test_transport_binds_receipt_and_decisions_after_coherent_rehash(self):
+        self.invoke(arrivals=[])
+        original = self.work / "output"
+        cases = [
+            ([("receipt.json", ("source_revision",), "b" * 40)], "execution receipt"),
+            ([("receipt.json", ("attempt_id",), "other-attempt")], "execution receipt"),
+            ([("receipt.json", ("analysis_id",), "f" * 64)], "execution receipt"),
+            ([("receipt.json", ("execution_status",), "passed")], "execution receipt"),
+            (
+                [("receipt.json", ("observed_at",), "2020-01-01T00:00:00+00:00")],
+                "execution receipt",
+            ),
+            ([("run.json", ("attempt", "execution_status"), "passed")], "execution status"),
+            (
+                [("interpretation.json", ("decision", "engineering"), "accepted_bounded")],
+                "engineering decision",
+            ),
+            (
+                [
+                    ("receipt.json", ("execution_status",), "passed"),
+                    ("run.json", ("attempt", "execution_status"), "passed"),
+                    ("interpretation.json", ("decision", "engineering"), "accepted_bounded"),
+                ],
+                "execution status",
+            ),
+        ]
+        for index, (changes, message) in enumerate(cases):
+            output = self.work / f"mutated-{index}"
+            shutil.copytree(original, output)
+            for filename, keys, value in changes:
+                payload = ep.load(output / filename)[0]
+                target = payload
+                for key in keys[:-1]:
+                    target = target[key]
+                target[keys[-1]] = value
+                self.save(output / filename, payload)
+            self.rebind(output)
+            self.assertEqual(
+                ep.load(output / "result.json")[0]["counts"],
+                {"passed": 0, "failed": 0, "held": 151},
+            )
+            for current in (False, True):
+                with (
+                    self.subTest(mutation=index, require_current=current),
+                    self.assertRaisesRegex(ValueError, message),
+                ):
+                    ep.validate_transport_bundle(self.root, output, [], require_current=current)
+
+    def test_transport_accepts_completed_engineering_run_without_held_cells(self):
+        self.config["stages"] = self.config["stages"][:1]
+        self.sync_config()
+        self.invoke()
+        output = self.work / "output"
+        self.assertEqual(
+            ep.load(output / "result.json")[0]["counts"],
+            {"passed": 1, "failed": 0, "held": 0},
+        )
+        self.assertEqual(ep.load(output / "run.json")[0]["attempt"]["execution_status"], "passed")
+        self.assertEqual(
+            ep.load(output / "interpretation.json")[0]["decision"]["engineering"],
+            "accepted_bounded",
+        )
+        ep.validate_transport_bundle(self.root, output, [self.arrival_path], require_current=True)
+        ep.validate_transport_bundle(self.root, output, [])
 
     def test_pointer_requires_literal_types_and_unambiguous_indices(self):
         value = {"a/b": [{"~": False}]}

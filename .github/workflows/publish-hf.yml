@@ -97,7 +97,6 @@ jobs:
       SOURCE_REVISION: ${{ github.sha }}
       HF_HUB_DISABLE_TELEMETRY: '1'
       PIPELINE_CONFIG: research/experiments/pipeline.json
-      PIPELINE_WORK: ${{ runner.temp }}/atlas-pipeline
     steps:
       - name: Harden the runner (Audit all outbound calls)
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
@@ -121,6 +120,8 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$SOURCE_REVISION&event=push&status=success&per_page=20" \
             | jq -e --arg sha "$SOURCE_REVISION" 'any(.workflow_runs[]; .head_sha == $sha and .head_branch == "main" and .event == "push" and .conclusion == "success" and .head_repository.id == 1467227964)' >/dev/null
           umask 077
+          export PIPELINE_WORK="$RUNNER_TEMP/atlas-pipeline"
+          printf 'PIPELINE_WORK=%s\n' "$PIPELINE_WORK" >> "$GITHUB_ENV"
           mkdir -p "$PIPELINE_WORK/receipts" "$PIPELINE_WORK/inputs"
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
