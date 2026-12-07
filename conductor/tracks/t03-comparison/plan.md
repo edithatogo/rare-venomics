@@ -33,3 +33,55 @@ For descriptive enrichment, freeze the measured eligible universe and annotation
 
 Before marking complete, link exact evidence and obtain the integrator's receiving acknowledgement. Never infer completion from a document or synthetic fixture alone.
 
+
+
+### 7 December — bounded Gold common-region receiving preparation
+
+After T02's named-artifact receiving increment, reuse its pinned verifier
+and the existing native result family. The synthetic-only
+[common-region projection](../../../scripts/named_artifact_receiving.py)
+preserves the entire frozen region denominator, per-region audit counts,
+exact frozen/tested common probe memberships and separate discovery and
+replication effect/ordinary SE/moderated SE/df/p/BH/CI fields. Reject
+duplicate/missing regions, inconsistent counts or membership, held-region
+fits, incomplete result families and invalid numerical representations.
+Held regions retain their observed counts but have null member lists and
+null effects when those values were not exported. No refit, difference
+test, equivalence decision, cross-study independence or scientific N1 is
+performed. This is a technical receiving view for T02/E3 and a later E4
+consumer; E4 additionally requires the admitted direct joint contrast
+and shared-control covariance, compatible estimands and frozen margins.
+
+Development replay: exact accepted #136 verifier and existing model_eval
+blobs 35759f9ce1689b3826dc598a60efa9dfc163f85a and
+f660c653455f68bfc2e6ee4e68145be0df24b666. On Python 3.13.5
+the first test invocation failed on the missing projection function;
+six focused tests subsequently passed. Coverage 7.13.3 measured all
+new statement and branch lines exercised; the original module's
+failure branches are covered by its separate existing suite, not this
+focused replay. No claim of local full strict acceptance or Ruff check.
+
+Actual-format replay used the retained public native qualification ZIP
+artifact 15303996739 (run
+[46244370477](https://github.com/edithatogo/rare-venomics/actions/runs/46244370477),
+39,441,568 bytes, SHA-256
+393dfe4d6574e3c15cc04600f24ba49edbf745ad58fd571c83b1bf9b6a0aaeaf;
+all 88 distinct entries CRC-valid). Only the 28 allowlisted synthetic
+native-named files were extracted. External summary pin from the
+[accepted T07 receipt](../../../research/qualification/t07-native-named-receiving-2026-11-29.json)
+c31c0b0dd87c193b58af009206c7aa43125746cee00e425521944f6235bf3665.
+The Gold view has five frozen regions: two tested, two insufficient
+common and one coordinate conflict; held-region effects are null and
+scientific_admission is false. Sorted-key indent-two JSON plus one final
+newline (allow_nan=False) is 4,014 bytes, SHA-256
+eb05d43f10ad76be387c20b72380ade93c62659d1c01c45537c31a156546192d.
+No new result payload is committed or uploaded. The durable existing
+receipt and artifact hashes do not imply permanent retention of the ZIP.
+For evidence packaging, reuse the revision-pinned
+[central research evidence standard](https://github.com/edithatogo/repository-standards/blob/2806127b19b0f0d50a457586a553cf1b18c72351/docs/research-experiment-evidence-standard.md)
+and its existing schema/renderer; do not add another envelope or diagram
+generator. No publication or scientific admission gate changes.
+
+**Formatting successor, 7 December.** Initial hosted run [47801197564](https://github.com/edithatogo/rare-venomics/actions/runs/47801197564) failed only python-format. Artifact 16052040818 (192,291 bytes, SHA-256 26d3f764eaed07533ab0af550c351a1343aea037ed3cb5dc08947801c1d2d2bc, actual ZIP CRC pass) identifies only the test file. Revised test layout, unchanged receiver blob and fixtures/meaning; six focused tests passed again. Local Ruff remains unavailable. Refresh onto independently advanced main after #116, whose Strict CI 47801853154 passed; require the new exact-tree hosted checks and review.
+
+**Combined receiving candidate, 7 December.** Owner requested consolidated PR delivery. The 11-path evidence payload of #141 is retained unchanged in the receiving #140 history; #141 is superseded rather than independently merged. Original combined head 1604457b3f04f8957e11a9c4eb9c5d05be784baf, tree 299a1f599be9e7f3cd5a9cfdf1890298ffaa06fc, against main de1ad9b4ca1564d49d5072b878008efd4c6356f4. Fresh [Strict CI 47804188305](https://github.com/edithatogo/rare-venomics/actions/runs/47804188305) failed only python-format; artifact 16052748525, 192,676 bytes, actual SHA-256 f8877ab239d67ba2b36a5b768cd5bc85868c909221d89275c7c736a80dbd299f and ZIP CRC pass. The log identifies the Gold test file only. Split the header columns and file list into explicit named variables; six focused tests passed again, exact receiver and evidence blobs unchanged. Pinned Ruff unavailable locally (offline cache miss); hosted format and all other exact-current-base gates remain required. No changes to scientific or publication status.

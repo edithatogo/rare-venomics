@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import math
 from pathlib import Path
 
 from model_eval import verify_artifact
@@ -103,4 +104,142 @@ def verify_named_artifacts(root: Path, summary_sha256: str) -> dict[str, str | i
         "verified_files": len(inventory),
         "summary_sha256": summary_sha256,
         "output_inventory_sha256": inventory_pin,
+    }
+
+
+FIT_FIELDS = [
+    "effect",
+    "ordinary_se",
+    "moderated_se",
+    "residual_df",
+    "moderated_df",
+    "p",
+    "bh",
+    "ci_lower",
+    "ci_upper",
+]
+
+
+def _members(rows: list[list[str]]) -> dict[str, list[str]]:
+    result: dict[str, list[str]] = {}
+    seen: set[str] = set()
+    for region, probe in rows:
+        if not region.strip() or not probe.strip() or probe in seen:
+            raise ValueError("invalid or duplicate region membership")
+        seen.add(probe)
+        result.setdefault(region, []).append(probe)
+    return result
+
+
+def _fit_rows(rows: list[list[str]], expected: set[str]) -> dict[str, dict[str, float]]:
+    result: dict[str, dict[str, float]] = {}
+    for region, *values in rows:
+        if region in result or region not in expected:
+            raise ValueError("unexpected or duplicate fitted region")
+        fit = dict(zip(FIT_FIELDS, map(float, values), strict=True))
+        if not all(math.isfinite(v) for v in fit.values()):
+            raise ValueError("nonfinite fitted value")
+        if not (
+            fit["ordinary_se"] >= 0
+            and fit["moderated_se"] > 0
+            and 5 <= fit["residual_df"] <= fit["moderated_df"]
+            and 0 <= fit["p"] <= fit["bh"] <= 1
+            and fit["ci_lower"] <= fit["effect"] <= fit["ci_upper"]
+        ):
+            raise ValueError("invalid fitted effect or uncertainty")
+        result[region] = fit
+    if result.keys() != expected:
+        raise ValueError("incomplete fitted family")
+    return result
+
+
+def project_common_regions(root: Path, summary_sha256: str) -> dict[str, object]:
+    """Project a verified synthetic native bundle to a complete Gold-region view.
+
+    Reuse exact native output fields and audited region membership. Do not
+    refit, calculate a new test, infer independence, or decide equivalence.
+    The caller supplies the independently pinned summary and stable snapshot.
+    A held region has unknown common membership and null effects, not zeros.
+    """
+    receipt = verify_named_artifacts(root, summary_sha256)
+    inventory = _table(
+        root / "output-hashes.tsv",
+        str(receipt["output_inventory_sha256"]),
+        ["path", "bytes", "sha256"],
+    )
+    pins = {name: digest for name, _, digest in inventory}
+
+    def read(name: str, header: list[str]) -> list[list[str]]:
+        return _table(root / name, pins[name], header)
+
+    frozen = _members(read("frozen-membership.tsv", ["region", "probe"]))
+    common = _members(read("common-region-members.tsv", ["region", "probe"]))
+    rows = read(
+        "common-region-audit.tsv",
+        [
+            "region",
+            "discovery_count",
+            "common_count",
+            "absent_count",
+            "conflicting_count",
+            "status",
+        ],
+    )
+    audit: dict[str, dict[str, object]] = {}
+    tested: set[str] = set()
+    for region, d, c, a, x, status in rows:
+        if region not in frozen or region in audit:
+            raise ValueError("unexpected or duplicate audited region")
+        discovery, count, absent, conflict = map(int, (d, c, a, x))
+        if (
+            discovery < 3
+            or discovery != len(frozen[region])
+            or min(count, absent, conflict) < 0
+            or count + absent + conflict > discovery
+        ):
+            raise ValueError("inconsistent audit counts")
+        expected_status = "tested"
+        if conflict:
+            expected_status = "coordinate_conflict"
+        elif count < 3:
+            expected_status = "insufficient_common"
+        if status != expected_status:
+            raise ValueError("inconsistent region status")
+        if status == "tested":
+            probes = common.get(region, [])
+            if len(probes) != count or not set(probes) <= set(frozen[region]):
+                raise ValueError("inconsistent common region membership")
+            tested.add(region)
+        audit[region] = {
+            "region": region,
+            "status": status,
+            "discovery_count": discovery,
+            "common_count": count,
+            "absent_count": absent,
+            "conflicting_count": conflict,
+            "frozen_probes": frozen[region],
+            "common_probes": common.get(region),
+        }
+    if not frozen or audit.keys() != frozen.keys() or common.keys() != tested:
+        raise ValueError("incomplete or unexpected regional family")
+    discovery_fits = _fit_rows(read("common-discovery-fit.tsv", ["id", *FIT_FIELDS]), tested)
+    replication_fits = _fit_rows(read("common-replication-fit.tsv", ["id", *FIT_FIELDS]), tested)
+    regions = [
+        {
+            **row,
+            "discovery": discovery_fits.get(region),
+            "replication": replication_fits.get(region),
+        }
+        for region, row in sorted(audit.items())
+    ]
+    return {
+        **receipt,
+        "schema_version": 1,
+        "scale": "M_log2_ratio",
+        "contrast": "case_minus_control",
+        "independence": "not_assessed",
+        "scientific_admission": False,
+        "clinical_inference": False,
+        "n1_frozen": False,
+        "regions": regions,
     }

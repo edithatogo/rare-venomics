@@ -79,3 +79,62 @@ document v5.5 support (5 October 2026); do not assume every OHDSI tool supports
 all new features. Synthetic routing does not establish CDM conformance.
 No patient-level source, vocabulary archive, clinical text or CDM table is
 downloaded, published or processed by this change.
+
+
+### V01 — bounded vocabulary receiving preflight (2026-12-07)
+
+The [OMOP vocabulary conventions](https://ohdsi.github.io/CommonDataModel/dataModelConventions.html) and [CDM 5.5 field definitions](https://ohdsi.github.io/CommonDataModel/cdm55.html) govern the selected mapping rows. The local `scripts/omop_vocabulary.py` preflight checks exact source vocabulary/code, release-date validity, explicit active Maps to relationships, target standard status and target domain. Multiple targets, Maps to value, inactive or missing concepts, inconsistent standard self-maps, and duplicate relationships remain explicitly held. An inactive source is conservatively held; historical replacement requires a separate reviewed rule. No implicit punctuation/case normalisation, fabricated concept ID, equivalence claim or one-to-many expansion is permitted. A release date is not a clinical event date.
+
+For the existing `clinical_cdm_route.py` boundary, a candidate mapping's target domain may be supplied to the receiving rule only after source-code evidence and the complete, lawful vocabulary slice (including all matching concepts and outgoing mappings) are checked. A held mapping is not an invitation to use the source domain or invent an unknown code. The caller owns snapshot provenance and slice completeness. No actual Athena release, patient data, terminology service, CDM records or scientific inference is included. Composite mappings, units, numeric conversions, referential constraints and data quality checks against an admitted source remain distinct receiving work.
+
+Development-container receipt: Python 3.13.5 / coverage 7.13.3; invented vocabulary fixtures only. Missing module and then malformed relationship IDs reproduced failures before implementation/fix. Final command: `PYTHONPATH=scripts python -m coverage run --branch --source=omop_vocabulary -m unittest discover -s scripts/tests -p test_omop_vocabulary.py -q`, then `python -m coverage report -m`. Nine tests passed; 67/67 statements and 26/26 branches in the selected module. Full exact-tree hosted checks, independent review and receiving-main verification remain required. No admission or qualification gate changes.
+
+
+### V01 — synthetic numeric measurement receiving slice (7 December 2026)
+
+Consolidate this dependent slice into the existing OMOP vocabulary PR #137
+rather than open an additional PR. Reuse the existing fact router and
+vocabulary resolution. The [OMOP v5.5 MEASUREMENT definition](https://ohdsi.github.io/CommonDataModel/cdm55.html#measurement)
+requires the person, measurement concept, date and provenance type; native
+unit and numeric source value remain separate from any analysis conversion.
+The [UCUM 2.2 specification](https://ucum.org/ucum) defines case-sensitive
+unit expressions and permits limited literal/conversion-table conformance.
+The narrow candidate uses exact UCUM source literals and verified standard
+Unit concepts only, and supports an explicitly reviewer-selected mg/L-to-g/L
+(or same g/L) analysis conversion. It does not implement full UCUM, molar/mass
+conversion, specimen-specific clinical reference ranges or arbitrary synonyms.
+
+The [synthetic projection](../scripts/omop_measurement.py) receives an already
+reviewed source fact and explicit source code, value, unit, day and declared
+person/visit references. Reject duplicate measurement IDs/source fact keys,
+invalid registry identifiers, missing or inconsistent patient/visit links,
+invalid dates, nonpositive or unconfirmed facts, unresolved terminology,
+nonstandard type concepts, unsupported conversions, malformed or nonfinite
+numeric literals, and conversion underflow. Missing datetime and absent
+visit remain null, never fabricated. The MEASUREMENT candidate retains the
+native mapped unit/value and source codes/literal; optional normalized
+quantity is a separate analysis field. Held inputs remain in the receiving
+denominator with a status and null candidate. This is deliberately more
+conservative than production CDM rules and holds the selected row when a
+required conversion is unsupported. No CDM database, real Athena slice,
+clinical ETL, data loader, actual patient records or source admission.
+The caller owns actual source review, lawful release pin/completeness,
+type and analyte-specific unit selection, temporal precision and independent
+person/visit linkage. Production DDL, load and DQD validation remain held.
+
+Actual local TDD: missing-module failure; ten focused tests then passed.
+Added adversarial cases for empty source identities, boolean registry keys,
+datetime/date mixing and extreme exponents: observed failures before the
+fix, then eleven measurement tests and nine existing vocabulary tests passed.
+Python 3.13.5, coverage 7.13.3:
+`PYTHONPATH=scripts python -m coverage run --branch --source=omop_measurement,omop_vocabulary -m unittest discover -s scripts/tests -p 'test_omop*.py' -q`.
+New module 100/100 statements and 46/46 branch outcomes; combined 167/167
+statements and 72/72 branch outcomes. Verified existing source blobs
+c6e9dde9ab0448b05690e6165a25ceaf2afaeb91 (router),
+acd60609c28ae62deb63bd46f848df689913f873 (fact contract),
+4799b9427c6817652d8252c03025ba1aa7d3712b (mapping).
+No new runtime dependency. Local Ruff and full pinned toolchain unavailable;
+require current-base native-hook/strict/privacy/provider checks, exact-head
+review and receiving-main verification. No changes to V01's scientific gates.
+
+**Measurement formatting successor, 7 December.** [Strict CI 47805953134](https://github.com/edithatogo/rare-venomics/actions/runs/47805953134) failed solely python-format; actual downloaded artifact 16052064879 (193,061 bytes, SHA-256 182e68cb4c78d325537d35ac2a174809622455f0fc32ea8c7b711ff314f74556; ZIP CRC pass) identifies only test_omop_measurement.py. Explicit multiline fixture arguments and named mapping pairs; no production code or fixture value change. Re-executed all 20 OMOP tests with Python 3.13.5 and branch coverage: 167/167 statements and 72/72 branches. Exact tested test blob 48130813f9d5934fce0e4159b7e230e48dbfbe01. Pinned Ruff still unavailable locally; fresh hosted formatting and all other checks/review required. Preserve prior failure.

@@ -1,0 +1,155 @@
+name: T01 Cellosaurus reference qualification
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/t01-cellosaurus-reference.yml
+      - scripts/cellosaurus_reference.py
+      - scripts/tests/test_cellosaurus_reference.py
+      - research/registries/lysosomal-cellosaurus-source-signals-2026-12-05.json
+
+permissions:
+  contents: read
+
+jobs:
+  reference-regression:
+    if: github.repository == 'edithatogo/rare-venomics' && github.event.pull_request.head.repo.id == 1467227964
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: false
+      - run: python3 -m unittest discover -s scripts/tests -p test_cellosaurus_reference.py -v
+  reference-intake:
+    if: github.repository == 'edithatogo/rare-venomics' && github.event.pull_request.head.repo.id == 1467227964
+    needs: reference-regression
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Restrict source egress
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c
+        with:
+          egress-policy: block
+          allowed-endpoints: >
+            api.cellosaurus.org:443
+            github.com:443
+            api.github.com:443
+            results-receiver.actions.githubusercontent.com:443
+            prod.app-api.stepsecurity.io:443
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Qualify fixed public cell-line reference fields
+        run: |
+          set -euo pipefail
+          umask 077
+          PYTHONPATH=scripts python3 - "$RUNNER_TEMP/cellosaurus-reference-receipt.json" <<'PY'
+          import collections
+          import hashlib
+          import json
+          import re
+          import subprocess
+          import sys
+          import time
+          from pathlib import Path
+          from urllib.parse import urlencode
+
+          from cellosaurus_reference import parse_record
+
+          manifest = Path("research/registries/lysosomal-cellosaurus-source-signals-2026-12-05.json")
+          raw = manifest.read_bytes()
+          source = json.loads(raw)
+          genes = collections.defaultdict(set)
+          memberships = collections.defaultdict(set)
+          for table in source["tables"]:
+              for item in table["observations"]:
+                  accession = item["cellosaurus_id"]
+                  if not re.fullmatch(r"CVCL_[A-Z0-9]{4}", accession) or item["scientific_admission"] is not False:
+                      raise ValueError("invalid fixed model source signal")
+                  genes[accession].update(item["gene_label_signals"])
+                  memberships[accession].add(table["record"])
+          if len(genes) != 59 or source["scientific_admission"] is not False:
+              raise ValueError("unexpected reference input cohort")
+          out = Path(sys.argv[1])
+          report = {
+              "schema_version": 1,
+              "source_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+              "source_signals_sha256": hashlib.sha256(raw).hexdigest(),
+              "provider": "Cellosaurus, SIB Swiss Institute of Bioinformatics",
+              "source_terms": "https://www.cellosaurus.org/faq",
+              "licence": "CC-BY-4.0",
+              "attribution": "Bairoch A. The Cellosaurus, a Cell-Line Knowledge Resource. J Biomol Tech. 2018;29:25-38.",
+              "scope": "Projected public model-reference identity and curated gene-label evidence only, not source specimen or assay linkage.",
+              "scientific_admission": False,
+              "independent_participant_count": None,
+              "records": [],
+              "requests": [],
+          }
+          def save():
+              out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+
+          def get(path, params):
+              url = "https://api.cellosaurus.org/" + path + "?" + urlencode(params)
+              time.sleep(0.45)
+              proc = subprocess.run(
+                  ["curl", "--silent", "--fail", "--noproxy", "*", "--proto", "=https",
+                   "--connect-timeout", "8", "--max-time", "20", "--max-filesize", "131072", url],
+                  capture_output=True, check=False,
+              )
+              req = {"url": url, "curl_exit": proc.returncode}
+              report["requests"].append(req)
+              if proc.returncode or not 0 < len(proc.stdout) < 131072:
+                  raise ValueError("source metadata retrieval failed")
+              req.update(bytes=len(proc.stdout), sha256=hashlib.sha256(proc.stdout).hexdigest())
+              return proc.stdout
+
+          save()
+          before = get("release-info", {"format": "json"})
+          release = json.loads(before)
+          report["release_info"] = release
+          report["release_before_sha256"] = hashlib.sha256(before).hexdigest()
+          save()
+          fields = "id,ac,acas,ox,hi,ca,ko,dt,prob,caution"
+          for accession, labels in sorted(genes.items()):
+              row = {"requested_accession": accession, "status": "held", "scientific_admission": False}
+              report["records"].append(row)
+              try:
+                  data = get("cell-line/" + accession, {"fields": fields, "format": "tsv"})
+                  row["source_sha256"] = hashlib.sha256(data).hexdigest()
+                  row.update(parse_record(data.decode("utf-8"), accession, sorted(labels)))
+                  row.update(status="reference_identity_verified", source_resource_records=sorted(memberships[accession]))
+              except (ValueError, KeyError, TypeError, UnicodeError) as exc:
+                  row["hold_reason"] = type(exc).__name__
+                  # Only controlled schema diagnostics; never print unexpected cells.
+                  if isinstance(exc, ValueError):
+                      row["hold_category"] = str(exc) if str(exc) in {
+                          "unexpected projected TSV schema", "expected one projected TSV record",
+                          "unparseable parent relation", "missing or oversized reference identity",
+                          "unrelated returned accession", "source metadata retrieval failed"
+                      } else "invalid_reference_response"
+              save()
+          after = get("release-info", {"format": "json"})
+          report["release_after_sha256"] = hashlib.sha256(after).hexdigest()
+          report["release_unchanged"] = json.loads(after) == release
+          verified = [row for row in report["records"] if row["status"] == "reference_identity_verified"]
+          report["verified"] = len(verified)
+          report["unique_primary_accessions"] = len({row["primary_accession"] for row in verified})
+          report["gene_signal_relations"] = dict(collections.Counter(row["gene_signal_relation"] for row in verified))
+          report["perturbation_signals"] = dict(collections.Counter(row["perturbation_name_signal"] for row in verified))
+          report["category_counts"] = dict(collections.Counter(row["category"] for row in verified))
+          save()
+          print(json.dumps({key: report[key] for key in ("verified", "unique_primary_accessions", "gene_signal_relations", "perturbation_signals", "category_counts", "release_unchanged")}))
+          if len(verified) != 59 or not report["release_unchanged"]:
+              raise SystemExit(2)
+          PY
+      - name: Preserve projected reference evidence only
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: cellosaurus-reference-${{ github.sha }}
+          path: ${{ runner.temp }}/cellosaurus-reference-receipt.json
+          if-no-files-found: error
+          retention-days: 14

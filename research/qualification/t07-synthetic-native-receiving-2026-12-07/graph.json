@@ -1,0 +1,42 @@
+{
+  "edges": [
+    {
+      "from": "Archive",
+      "to": "Extract"
+    },
+    {
+      "from": "Extract",
+      "to": "Bind"
+    },
+    {
+      "from": "Bind",
+      "to": "Verify"
+    },
+    {
+      "from": "Verify",
+      "to": "Record"
+    }
+  ],
+  "steps": [
+    {
+      "id": "Archive",
+      "label": "Verify archive SHA256 and ZIP integrity"
+    },
+    {
+      "id": "Extract",
+      "label": "Extract only allowlisted synthetic payloads"
+    },
+    {
+      "id": "Bind",
+      "label": "Check external summary and output inventory pins"
+    },
+    {
+      "id": "Verify",
+      "label": "Verify 26 payloads and three manifests and frozen membership"
+    },
+    {
+      "id": "Record",
+      "label": "Record technical receipt and scientific holds"
+    }
+  ]
+}
