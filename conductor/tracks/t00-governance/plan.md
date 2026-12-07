@@ -143,3 +143,22 @@ coverage, matching source-content hash and clean main after #93.
 T00.10 and T00.11 bounded engineering increments are accepted;
 do not close the parent T00 or official-device gate. Further CI
 optimisation is deferred in favour of the actual research consumers.
+
+
+### 7 December — homepage and historical branch maintenance received
+
+The [observed completion receipt](../../../research/qualification/merged-branch-maintenance-2026-11-24.md#7-december--observed-homepage-and-branch-cleanup-completion)
+records #144's exact tested/received tree, successful receiving-main CI,
+and actual trusted-main deletion of all 44 approved historical branches.
+A fresh complete remote listing confirmed all 44 absent and ten other
+refs retained at that checkpoint. The README's 45 relative links resolve
+against the receiving tree. This bounded maintenance increment is complete;
+the T00 parent and conditional official-device milestone remain open.
+
+The separate [coordinated verifier/toolchain repair](../../../research/ci-plan.md#7-december--coordinated-strict-verifier-and-runner-repair)
+in #143 retains the original diagnostic and version-mismatch failures.
+The refresh onto this green main preserves the eight prior payload blobs;
+only this completion record and the linked maintenance receipt are added.
+Fresh actual current-base hook, strict/privacy/dependency/provider checks,
+applicable specialised jobs and independent exact-head review are required
+before receiving that repair. Prior-base passes are historical evidence.

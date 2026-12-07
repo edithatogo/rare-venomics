@@ -4,7 +4,7 @@ Updated 23 November 2026. This is the repository's implementation of the applica
 
 ## One command from the outset
 
-Prerequisites are Git, the official rustup installation and uv **0.13.12**. From a complete checkout:
+Prerequisites are Git, the official rustup installation and uv **0.13.13**. From a complete checkout:
 
 ```sh
 uv sync --project tools/hf-release --frozen --python 3.15.2
@@ -347,3 +347,19 @@ received; default local compilation unchanged and official-device
 and scientific gates remain separate. No further test reduction or
 cache work justified without measured consumer need. Return to the
 research critical path.
+
+### 7 December — coordinated strict-verifier and runner repair
+
+The history-secrets failure on main 47809738270 and #114 run 47809791695
+was traced by the metadata-only Gitleaks diagnostic in #143 to the original
+unmerged molecular Silver test fixture. Preserve all failed runs. Re-author
+that fixture with a distinct existing synthetic observation identifier;
+no credential was present, and no scanner rule, ignore configuration or scan
+range changed. The diagnostic emits only rule, commit, line and hashed path.
+
+Renovate #131's Strict CI 47809843641 also failed the uv-version gate because
+four workflows installed 0.13.13 while verify.py required 0.13.12. Receive its
+exact five workflow changes together with the verifier, positive and old-version
+negative fixtures, and current prerequisite documentation. Retain the strict
+exact-version check. Original specialised jobs passed; fresh current-base
+specialised and strict checks are required on the combined candidate.

@@ -114,3 +114,28 @@ review must pass before this candidate is merged. The exact main receiving
 check for the preceding merge must be green. Actual branch deletion requires
 observed trusted-main job output and fresh remote re-list; this plan does not
 claim that any ref has already been deleted.
+
+
+## 7 December — observed homepage and branch-cleanup completion
+
+PR [#144](https://github.com/edithatogo/rare-venomics/pull/144)
+merged as `5a10b8b3df8ab0d41df51f0fb2beea47e5033008` with the
+qualified tree `df749de2a980d63c4e26294940e5a4d4bd2978aa`.
+The [receiving-main Strict CI](https://github.com/edithatogo/rare-venomics/actions/runs/47815568240)
+completed successfully on that exact receiving commit.
+
+The [trusted-main cleanup](https://github.com/edithatogo/rare-venomics/actions/runs/47815568412),
+job `146616779140`, completed successfully. Its actual log records
+44 deletions, zero retained allowlisted refs and zero already-absent refs.
+Each deletion record matches the received exact PR/ref/head allowlist.
+The final output was `Deleted: 44; retained after checks: 0` at
+22:02:05 Australia/Brisbane. A subsequent complete remote branch
+listing contained ten refs, including main, and none of the 44
+allowlisted branches. This is the inventory before receiving #142/#143.
+
+The README's 45 relative links were checked against the exact
+nontruncated receiving tree; none were missing. This completes
+the bounded homepage and historical merged-ref maintenance increment.
+Unlisted and superseded refs remain retained. T00's conditional
+official-device milestone and each stream's scientific admission
+remain open.
