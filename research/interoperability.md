@@ -79,3 +79,12 @@ document v5.5 support (5 October 2026); do not assume every OHDSI tool supports
 all new features. Synthetic routing does not establish CDM conformance.
 No patient-level source, vocabulary archive, clinical text or CDM table is
 downloaded, published or processed by this change.
+
+
+### V01 — bounded vocabulary receiving preflight (2026-12-07)
+
+The [OMOP vocabulary conventions](https://ohdsi.github.io/CommonDataModel/dataModelConventions.html) and [CDM 5.5 field definitions](https://ohdsi.github.io/CommonDataModel/cdm55.html) govern the selected mapping rows. The local `scripts/omop_vocabulary.py` preflight checks exact source vocabulary/code, release-date validity, explicit active Maps to relationships, target standard status and target domain. Multiple targets, Maps to value, inactive or missing concepts, inconsistent standard self-maps, and duplicate relationships remain explicitly held. An inactive source is conservatively held; historical replacement requires a separate reviewed rule. No implicit punctuation/case normalisation, fabricated concept ID, equivalence claim or one-to-many expansion is permitted. A release date is not a clinical event date.
+
+For the existing `clinical_cdm_route.py` boundary, a candidate mapping's target domain may be supplied to the receiving rule only after source-code evidence and the complete, lawful vocabulary slice (including all matching concepts and outgoing mappings) are checked. A held mapping is not an invitation to use the source domain or invent an unknown code. The caller owns snapshot provenance and slice completeness. No actual Athena release, patient data, terminology service, CDM records or scientific inference is included. Composite mappings, units, numeric conversions, referential constraints and data quality checks against an admitted source remain distinct receiving work.
+
+Development-container receipt: Python 3.13.5 / coverage 7.13.3; invented vocabulary fixtures only. Missing module and then malformed relationship IDs reproduced failures before implementation/fix. Final command: `PYTHONPATH=scripts python -m coverage run --branch --source=omop_vocabulary -m unittest discover -s scripts/tests -p test_omop_vocabulary.py -q`, then `python -m coverage report -m`. Nine tests passed; 67/67 statements and 26/26 branches in the selected module. Full exact-tree hosted checks, independent review and receiving-main verification remain required. No admission or qualification gate changes.
