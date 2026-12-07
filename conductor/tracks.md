@@ -221,3 +221,17 @@ T06 corpus-first stack: #127 observed 785 catalogue records, 15 eligible referen
 T06 #128 received: [corpus profile and shared export-fidelity candidate](../research/qualification/t06-primary-pgx-replay-2026-12-06.md). 15 pinned workbooks profiled, 107328 source rows, seven wholly simple tables; mixed/other representations remain unadmitted. Compare all selected therapeutic references with one bounded exact-range source job and aggregate class-specific dispositions. Both active milestones stay in progress, all existing clinical dependencies preserved; no per-gene adapters or publication.
 
 T06 #129 received: [corpus fidelity and shared native replay candidate](../research/qualification/t06-primary-pgx-replay-2026-12-06.md). All 15 pinned exports agreed; qualify simple reference rows in bulk with literal-only holds. No new single-call support, scientific acceptance or dependency-edge changes.
+
+### 7 December — bounded engineering receiving and retained scientific gates
+
+The [receiving archive](archive/engineering_receiving_20261207/index.md)
+reconciles the actual extraction, clinical routing, vocabulary/measurement,
+named-artifact/Gold and research-evidence deliveries. It also records the
+separate molecular/V02 and T00 integration outcomes with passing actual
+receiving-main checks. Superseded PRs remain identified as such;
+the archive preserves original failures and the #113 review chronology.
+These are receiving increments within existing tracks, not completed
+scientific parents. All 54 milestone identifiers, statuses and dependency
+edges remain unchanged. T01/T07/T02 source, independence, QC, institutional,
+workload and N1 requirements, and the separate V01/V02/T06 requirements,
+retain their existing scope.

@@ -363,3 +363,32 @@ exact five workflow changes together with the verifier, positive and old-version
 negative fixtures, and current prerequisite documentation. Retain the strict
 exact-version check. Original specialised jobs passed; fresh current-base
 specialised and strict checks are required on the combined candidate.
+
+### 7 December — actual coordinated repair integration
+
+#143 merged at `3e3d37ef7c7ba8347c86306da9dff06d97730472`; actual
+receiving tree `16ca526e7f88d6becfcaf7f9341b260fee65e784` equals the
+tested tree. The final candidate passed all 14 applicable required and
+specialised checks and independent exact-head review with no findings.
+Downloaded premerge artifact 16058818278 contained 52 unique CRC-valid
+members, 266890 bytes, SHA-256
+`2b38daded34bec6d5474bcbdc34573c65b3f88959469bd95f388e63a4b806e1a`.
+Its actual installed-hook replay binds the same tree; full strict
+qualification passed 34 checks, 264 harness tests and 3/3 changed
+executable lines, with a recorded strict-command duration of 177.053 s.
+This is observed qualification, not a controlled performance benchmark.
+
+The [engineering receiving archive](../conductor/archive/engineering_receiving_20261207/index.md)
+links the separate successful [receiving-main run](https://github.com/edithatogo/rare-venomics/actions/runs/47820334000)
+and retains earlier diagnostic/version failures. Downloaded receiving artifact
+16059204211: 264919 bytes, SHA-256
+`9c87b27b6c1aa1e0c71caa540041afe56529ed1a360f587a0770d78944f93d6f`,
+50 unique CRC-valid members. Clean exact main passed all 34 checks and
+264 harness tests, with no failed or omitted checks. Its source-content
+digest matches the qualified hook candidate. Strict command 254.476 s.
+The triggered historical-reference and native-QC main workflows also passed. The fixture correction
+above was a completed one-off action on an unmerged branch; do not repeat
+it or reinterpret it as a general history-rewrite permission. Full history
+scanning, redaction, exact uv 0.13.13 verification and source/provider
+requirements remain intact. No scientific, institutional or owner-device
+acceptance follows from this repair.

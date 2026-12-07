@@ -221,3 +221,15 @@ replace only the unmerged PR ref using an expected-head guarded update.
 No rewrite of main, other branches, secret rule, ignore list or scan scope.
 Require actual clean history and staged privacy gates on the replacement
 and receiving main; no scientific or schema-conformance claim.
+
+### 7 December — molecular Silver receiving record
+
+The [bounded engineering archive](../../archive/engineering_receiving_20261207/index.md)
+is the receiving record for #142's synthetic molecular projection and its
+consolidated V02 context payload. The final main tree matches the qualified
+candidate and receiving CI passed; the earlier source, fixture correction
+and failed-run records remain intact. The projection preserves
+the fixture HPO-subset identity and individual-versus-disease-reference
+boundary. T01.02b, source/specimen independence, actual reference/schema
+qualification, institutional determination, QC, cohort admission and N1
+remain open; no patient or production Phenopacket acceptance is implied.

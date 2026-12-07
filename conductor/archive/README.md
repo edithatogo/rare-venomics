@@ -35,3 +35,10 @@
 - [V01 — Published utilisation, costing and statewide funding feasibility](v01_utilisation_20261205/index.md): PR #94 received with exact-tree native-hook and full receiving-main evidence; report-level preparation only, actual data and scientific gates remain open.
 
 - [T07 — Full-sized independent native QC and invented M/design exchange](t07_qc_named_scale_20261205/index.md): #102 and #104 accepted on exact receiving main, including 486427-row technical QC receipt and 408966-feature 22/36-sample synthetic native fits. Scientific QC policy, production cohort input, source independence, institution, N1 and E2/E3 remain open.
+
+- [7 December engineering receiving](engineering_receiving_20261207/index.md):
+  bounded extraction, clinical routing, vocabulary/measurement, synthetic
+  artifact/Gold and evidence-envelope receipts, plus molecular/V02 and
+  T00 integration records with their observed receiving status. Original failures and review
+  chronology remain explicit; scientific parents and all 54 milestone
+  statuses/dependencies remain unchanged.

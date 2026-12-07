@@ -231,3 +231,24 @@ Extend the existing [evaluator](../../../scripts/clinical_extraction_eval.py) wi
 Actual isolated test result on Python 3.13.5: original evaluator and existing test Git blobs `acd60609c28ae62deb63bd46f848df689913f873` and `233a558cf13e6c2086a1e8430d4f80c3df8f34df` verified. Red: new test import failed for missing `paired_score`. Green: six existing/new evaluator tests passed using `python -m coverage run --branch --include='*/clinical_extraction_eval.py' -m unittest discover -s scripts/tests -p 'test_clinical_extraction_*.py' -v` in the isolated checkout. Coverage.py 7.13.3 measured 127/127 statements and 50/50 branch outcomes. Tested candidate module and test blobs `792310ada38f039abe10dfcca004b770b17aa12c`, `4f9aad184046660b102696d71212a6f291e61d7a`. Fixture: five invented disposition units in three declared groups; paired counts 1/1/2/1, exact agreement delta +0.20, group-deletion range [0, 0.50]; separate one-group field returns null range. Tests also cover persistent false subject attribution, correct empty versus missing, identity/order invariance and existing validation failures. These are designed regression assertions, not sampled effect estimates. Full pinned toolchain unavailable locally (including Ruff); current hosted full verification and review required.
 
 Keep inferential intervals, source-stratified estimates and reviewer time conditional on a frozen, eligible benchmark with real independently justified group/source labels and observed reviewer effort. No fabricated uncertainty or workload measurements; do not add a bootstrap engine or clinical model before scientific admission. No change to funding-source restrictions, data-access holds, T06 or other track ownership.
+
+### 7 December — extraction and clinical receiving reconciliation
+
+The [bounded engineering archive](../../archive/engineering_receiving_20261207/index.md)
+records #112's completed receiving-main verification and #113's paired
+agreement/source-reference delivery, including the unchanged #114 payload.
+The historical final combined-head review timing was not verified in the
+retained discussion; the new independent review is explicitly postmerge.
+The same archive records #135's original security failure and unchanged
+router reception through #138, then #137's vocabulary/measurement receiving
+success after its recorded history-scan retry. Earlier failed and pending
+entries above remain dated history.
+
+Only invented clinical fixtures and source-reference feasibility were
+qualified. The group-deletion range is descriptive sensitivity, not an
+inferential interval; PriMock57 and ACI-BENCH remain candidate sources.
+No patient ETL, real vocabulary/CDM acceptance, independent annotation,
+actual reviewer-time estimate, clinical model performance or scientific
+admission follows. Keep V01 source/access, QC, institutional, N0/N1 and
+scientific milestones open, with statewide-only economic scope and the
+existing T06 disposition unchanged.

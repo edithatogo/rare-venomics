@@ -162,3 +162,16 @@ only this completion record and the linked maintenance receipt are added.
 Fresh actual current-base hook, strict/privacy/dependency/provider checks,
 applicable specialised jobs and independent exact-head review are required
 before receiving that repair. Prior-base passes are historical evidence.
+
+### 7 December — coordinated verifier and toolchain integration
+
+#143 is integrated at `3e3d37ef7c7ba8347c86306da9dff06d97730472`,
+with exact tested tree `16ca526e7f88d6becfcaf7f9341b260fee65e784`.
+The [engineering archive](../../archive/engineering_receiving_20261207/index.md)
+records its actual native-hook, required and specialised PR checks,
+independent review and separate receiving-main outcome. The
+[CI receipt](../../../research/ci-plan.md#7-december--actual-coordinated-repair-integration)
+preserves the qualification artifact and original failures. The one-off
+unmerged fixture correction is historical, not an instruction to rewrite
+history again. No scanner rule, version gate, approval policy or scientific
+requirement is weakened; the T00 parent remains open.

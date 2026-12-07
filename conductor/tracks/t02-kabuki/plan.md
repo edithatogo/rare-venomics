@@ -87,3 +87,15 @@ receiving-main qualification are separate. This is neither source
 authentication nor numerical replay, safe archive extraction, QC acceptance,
 scientific admission or an N1 freeze. All T01/T07 and T02 scientific gates
 remain unchanged.
+
+### 7 December — bounded named-artifact receiver received
+
+The [engineering receiving archive](../../archive/engineering_receiving_20261207/index.md)
+records #136 at main `c86ddda6755d2441bd7bfe986a4b912f88e352b8`,
+passing receiving run 47800698893 and the separately observed exact-byte
+replay of all 26 synthetic payloads. #140 subsequently extends the same
+receiver with the bounded Gold view; it does not refit a scientific result.
+This supersedes only the earlier artifact-reception/current-base pending
+status at that technical scope. T02.01–.06, T01 admission, source/control
+independence, selected-method/workload qualification and N1 remain unchanged;
+E2/E3 have not been executed.
