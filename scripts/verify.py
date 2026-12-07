@@ -365,6 +365,13 @@ def main() -> int:
                 ],
             )
             if checks[-1]["exit_code"] == 0:
+                # Emit only finding location metadata; never the match, secret, or path.
+                template = scan_root / "history-report.tmpl"
+                template.write_text(
+                    "{{range .}}rule={{.RuleID}} commit={{.Commit}} line={{.StartLine}} "
+                    "path_sha256={{sha256sum .File}}\n{{end}}",
+                    encoding="utf-8",
+                )
                 check(
                     "history-secrets",
                     [
@@ -374,6 +381,10 @@ def main() -> int:
                         "--log-opts=--all --full-history --diff-merges=first-parent "
                         "--no-ext-diff --no-textconv",
                         *secret_flags,
+                        "--report-format=template",
+                        "--report-template",
+                        str(template),
+                        "--report-path=-",
                     ],
                 )
     if source_hash(ROOT) != receipt["source_tree_sha256"]:

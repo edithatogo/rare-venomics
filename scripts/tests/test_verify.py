@@ -64,6 +64,7 @@ class VerificationContracts(unittest.TestCase):
             (root / "merge-only.txt").write_text(canary + "\n", encoding="utf-8")
             git("add", ".")
             git("commit", "-m", "Merge with a synthetic canary")
+            merge_commit = git("rev-parse", "HEAD")
             git("rm", "merge-only.txt")
             git("commit", "-m", "Remove the synthetic canary")
             artifacts = {
@@ -119,7 +120,10 @@ class VerificationContracts(unittest.TestCase):
             self.assertEqual(code, 1, log)
             self.assertEqual(receipt["failed_checks"], ["history-secrets"])
             self.assertIn("leaks found: 1", log)
+            self.assertIn(f"rule=github-pat commit={merge_commit} line=1", log)
+            self.assertRegex(log, r"path_sha256=[0-9a-f]{64}")
             self.assertNotIn(canary, log)
+            self.assertNotIn("merge-only.txt", log)
 
     def test_missing_and_failing_commands_cannot_report_success(self):
         with tempfile.TemporaryDirectory() as folder:
