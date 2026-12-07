@@ -1,0 +1,110 @@
+{
+  "attempt": {
+    "evidence": [
+      {
+        "locator": "research/qualification/t07-synthetic-native-receiving-2026-12-07/receipt.json",
+        "retention": "retained",
+        "revision": "t07-synthetic-native-receiving-v1",
+        "role": "actual_receiving_receipt",
+        "sha256": "50fd041b0e0d5cd0f0d6ee1272c2953c1c393ee25b81164c838367ce7ed1142b"
+      }
+    ],
+    "execution_status": "passed",
+    "id": "local-byte-receiving-20261207-01",
+    "limitations": [
+      "Retrospective technical replay of already produced synthetic named artifacts; no new fit, numerical qualification or scientific inference.",
+      "External summary pin obtained from the 29 November qualification receipt; authenticity and participant independence not assessed.",
+      "The original ZIP is ephemeral and its durable preservation remains held.",
+      "Local Python identity is observed, but the complete environment lock and owner-device qualification are not established.",
+      "The central renderer produces a descriptive successful-path graph. Failure is fail-closed; BPMN XML is non-executable and full visual/XSD certification was not performed."
+    ],
+    "observed_at": "2026-12-07T10:36:57.941312+00:00",
+    "outputs": [
+      {
+        "locator": "research/qualification/t07-synthetic-native-receiving-2026-12-07/result.json",
+        "retention": "retained",
+        "revision": "t07-synthetic-native-receiving-v1",
+        "role": "verified_result",
+        "sha256": "f63f531055d45488384fd676691ed7bb660a2c33ec728c109cfff734f42dedc5"
+      }
+    ],
+    "publication_status": "not_published",
+    "scientific_status": "not_assessed"
+  },
+  "definition": {
+    "environment": {
+      "locator": "research/qualification/t07-synthetic-native-receiving-2026-12-07/environment.json",
+      "retention": "retained",
+      "revision": "t07-synthetic-native-receiving-v1",
+      "role": "environment",
+      "sha256": "661cb458f099fc6b6821243c659e66a2a728893e0b23679fca30bbcce91758a3"
+    },
+    "inputs": [
+      {
+        "expires_at": "2026-12-13T09:08:57Z",
+        "locator": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/15303996739",
+        "retention": "ephemeral",
+        "revision": "artifact-15303996739",
+        "role": "native_archive",
+        "sha256": "393dfe4d6574e3c15cc04600f24ba49edbf745ad58fd571c83b1bf9b6a0aaeaf"
+      },
+      {
+        "locator": "https://github.com/edithatogo/rare-venomics/blob/c86ddda6755d2441bd7bfe986a4b912f88e352b8/scripts/model_eval.py",
+        "retention": "external",
+        "revision": "c86ddda6755d2441bd7bfe986a4b912f88e352b8",
+        "role": "artifact_verifier",
+        "sha256": "5ade926156da3480bce98d0817802f65d63327912eb3916b683c036c662bb607"
+      }
+    ],
+    "parameters": {
+      "locator": "research/qualification/t07-synthetic-native-receiving-2026-12-07/parameters.json",
+      "retention": "retained",
+      "revision": "t07-synthetic-native-receiving-v1",
+      "role": "parameters",
+      "sha256": "f5c9016f6d71f79d1fc21dfae8f25f27c43d814013304271f4bf11c071ab86b0"
+    },
+    "pipeline": {
+      "locator": "research/qualification/t07-synthetic-native-receiving-2026-12-07/graph.json",
+      "retention": "retained",
+      "revision": "t07-synthetic-native-receiving-v1",
+      "role": "pipeline",
+      "sha256": "6ebc451a74c04409a7dfe4f6d60f565d6feceaa4a0c43b8803f1fa48518671d6"
+    },
+    "protocol": {
+      "locator": "https://github.com/edithatogo/rare-venomics/blob/c86ddda6755d2441bd7bfe986a4b912f88e352b8/scripts/named_artifact_receiving.py",
+      "retention": "external",
+      "revision": "c86ddda6755d2441bd7bfe986a4b912f88e352b8",
+      "role": "protocol",
+      "sha256": "7e9a1c8868ff5f31fb1c776c033bb58090a4914aaca9b330c234ec0dafca7e18"
+    },
+    "repository": "edithatogo/rare-venomics",
+    "source_revision": "c86ddda6755d2441bd7bfe986a4b912f88e352b8"
+  },
+  "diagrams": {
+    "bpmn": {
+      "locator": "research/qualification/t07-synthetic-native-receiving-2026-12-07/pipeline.bpmn",
+      "retention": "retained",
+      "revision": "t07-synthetic-native-receiving-v1",
+      "role": "bpmn",
+      "sha256": "faddb4c7cea844eb183439505d4c1d0c0d1ad77f707f304ab0d39a3e0751c4b3"
+    },
+    "erd": {
+      "locator": "research/qualification/t07-synthetic-native-receiving-2026-12-07/lineage.mmd",
+      "retention": "retained",
+      "revision": "t07-synthetic-native-receiving-v1",
+      "role": "erd",
+      "sha256": "908d5ef1dae2a8bc9b0bdcf5b5fa2fc1dddba2b5ef73cf22253fbb36888ab836"
+    },
+    "mermaid": {
+      "locator": "research/qualification/t07-synthetic-native-receiving-2026-12-07/pipeline.mmd",
+      "retention": "retained",
+      "revision": "t07-synthetic-native-receiving-v1",
+      "role": "mermaid",
+      "sha256": "1123b1ef38c05c72e505b3d4b9e9f1f00e360458eb94eb570df7b5a71a7a2c0a"
+    }
+  },
+  "experiment_id": "T07-synthetic-native-receiving",
+  "record_mode": "retrospective",
+  "run_id": "sha256:c4d1f8730acc369cf3e92c17d91f4a1f8e15e701e8e7efc4cb0aaec40a66a483",
+  "schema_version": 1
+}

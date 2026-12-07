@@ -18,6 +18,8 @@
 
 - [Observed nMOST duplicate-workbook and paired-axis receipt](../../../research/qualification/lysosomal-nmost-design-receipt-2026-12-05.md) — three identical scientific/phenotype worksheets across S2/S5, 192 matched keys in both modalities, culture independence remains held.
 
+- [Cellosaurus 57.0 model-reference reconciliation](../../../research/qualification/lysosomal-cellosaurus-reference-receipt-2026-12-06.md) — 59 exact public model identities; genotype, culture and analytical admission remain held.
+
 **Status: in progress.** Initial public archive checks, rights review and literature mapping are complete. Initial MONDO/HPO mappings and reference bytes are also complete. Molecular subsets, independence, array annotations/consumer semantics, analysis-specific N1 and institutional classification remain before scientific admission.
 
 Updated 23 November 2026 Australia/Brisbane: completed T01a reconciles 235 + 44 + 62 public GEO assay records and supplies the tested local declaration-review command. All 341 actual assays remain held, with no independent-participant count inferred. All 34 combined strict checks and independent review passed before archive; the parent admission tasks remain open.
