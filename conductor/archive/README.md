@@ -1,5 +1,10 @@
 # Completed implementation tracks
 
+Entries retain the limitations observed when each increment was accepted.
+The [current acquisition and admission reconciliation](../../research/qualification/acquisition-admission-2026-12-08/README.md)
+records later publication recovery and the owner-confirmed institutional
+determination for current use; historical holds below do not supersede it.
+
 - [T01a — Source/sample declaration boundary](t01a_sample_contract_20261123/index.md): exact 341-assay reconciliation, strict local declaration validation, independent review and 34-check combined run; all actual assays remain held.
 - [T07a — Pinned synthetic numerical exchange](t07a_named_exchange_20261123/index.md): actual named file exchange at an immutable limma commit, 6,912 comparisons and 34 strict checks; scientific/preprocessing/device gates remain open.
 
@@ -42,3 +47,7 @@
   T00 integration records with their observed receiving status. Original failures and review
   chronology remain explicit; scientific parents and all 54 milestone
   statuses/dependencies remain unchanged.
+
+- [T09 — Registered arrival and engineering loop](t09_registered_arrival_20261208/index.md): the original seven-release publication and idempotent repeat were executed and verified; scientific admission remained separate.
+
+- [T09 — Ready source preservation](t09_ready_source_preservation_20261208/index.md): all 16 registered inputs verified, including 26 additional source/reference payloads and five December catalogue tables; the current catalogue adapter executed and its 20-object output is preserved. Full T09 remains open for the estate write and scheduled-trigger observation; scientific admission remains zero.

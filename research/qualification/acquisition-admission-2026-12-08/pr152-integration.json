@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "record_type": "protected_pr_integration",
+  "checked_at": "2026-12-07T21:39:41.437109+00:00",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 152,
+  "verdict": "passed_exact_base_head_tree_installed_native_hook_and_full_34_checks",
+  "run_id": 47924369849,
+  "artifact_id": 16107121627,
+  "artifact_size": 273068,
+  "artifact_sha256": "339063b6a579d69d3a4f04591dfa5579007f81f289ba033d5402db74498791ce",
+  "artifact_digest_verified": true,
+  "zip_crc_verified": true,
+  "head": "210fd6c610afdc78bfd1cee7aa875fde177aa074",
+  "native_hook": {
+    "base": "741b773b6de7b0410789f598b6a31629e555406c",
+    "candidate": "ca8899e3ed091363c820452a01c6fe07f3ce78f9",
+    "tree": "95c1f9aac491559de2971329fdf88b94b5aee39f",
+    "replay_commit": "096b630ec67ab80e5bcb2df8025b5272842448cf",
+    "hook_passed": true
+  },
+  "source_tree_sha256": "6bf60941e2218001ac1fe3b9b4cd8bdb9ee94e91601efc0b813840eb0bc2d858",
+  "immutable_source_hash_matches": true,
+  "scope": "full",
+  "checks_passed": 34,
+  "counts": {
+    "harness-tests.log": 302,
+    "publisher-tests.log": 85,
+    "rust-test-debug.log": {
+      "passed": 30,
+      "failed": 0
+    },
+    "rust-test-release.log": {
+      "passed": 30,
+      "failed": 0
+    }
+  },
+  "patch_coverage": {
+    "covered_lines": 1,
+    "total_lines": 1,
+    "percent": 100.0
+  },
+  "receipt_sha256": "75484d8bf924005da024a231db6ea7979083aa9456ed86c102c2a1feb67b78c3",
+  "native_hook_receipt_sha256": "3a62cd208df55694202b4e87b6b318d43c65989e4105107ed2c014fddfd346c0",
+  "dirty_paths_count": 27,
+  "elapsed_seconds": 200.705,
+  "blocking_findings": [],
+  "pr": 152,
+  "pr_url": "https://github.com/edithatogo/rare-venomics/pull/152",
+  "receiving_commit": "5c06148becc0e27fd0c9b197b2c9d9045afef865",
+  "receiving_tree": "95c1f9aac491559de2971329fdf88b94b5aee39f",
+  "receiving_tree_matches_candidate": true,
+  "protected_merge_observed": true,
+  "required_checks": [
+    {
+      "name": "strict-verification",
+      "integration_id": 15368,
+      "conclusion": "success",
+      "head": "210fd6c610afdc78bfd1cee7aa875fde177aa074"
+    },
+    {
+      "name": "privacy-and-secrets",
+      "integration_id": 15368,
+      "conclusion": "success",
+      "head": "210fd6c610afdc78bfd1cee7aa875fde177aa074"
+    },
+    {
+      "name": "dependency-review",
+      "integration_id": 15368,
+      "conclusion": "success",
+      "head": "210fd6c610afdc78bfd1cee7aa875fde177aa074"
+    },
+    {
+      "name": "codecov/patch",
+      "integration_id": 254,
+      "conclusion": "success",
+      "head": "210fd6c610afdc78bfd1cee7aa875fde177aa074"
+    }
+  ],
+  "automated_review": {
+    "provider": "Codex",
+    "commit": "210fd6c610afdc78bfd1cee7aa875fde177aa074",
+    "status": "completed",
+    "has_any_findings": false,
+    "url": "https://github.com/edithatogo/rare-venomics/pull/152#issuecomment-7496834485"
+  },
+  "independent_review": {
+    "status": "passed_no_material_defect",
+    "scope": "Exact source/member pins, complete metadata projection, current catalogue consumer, notice preimages and repeat safety; source-specific holds preserved"
+  },
+  "scientific_admission": false,
+  "n1_frozen": false,
+  "receiving_main_verification": {
+    "schema_version": 1,
+    "record_type": "independent_receiving_main_strict_verification",
+    "checked_at": "2026-12-07T21:45:20.305346+00:00",
+    "repository": "edithatogo/rare-venomics",
+    "pull_request": 152,
+    "source_revision": "5c06148becc0e27fd0c9b197b2c9d9045afef865",
+    "tree": "95c1f9aac491559de2971329fdf88b94b5aee39f",
+    "run_id": 47925521343,
+    "artifact": {
+      "id": 16107832580,
+      "size_bytes": 270408,
+      "sha256": "0f522be780e7cf1b835f28fabb9ba896d5ee9a21cc789b922f8c418297ec0a41",
+      "github_digest_verified": true,
+      "zip_crc_verified": true
+    },
+    "strict": {
+      "status": "passed",
+      "scope": "full",
+      "checks_passed": 34,
+      "dirty_paths": [],
+      "source_tree_sha256": "6bf60941e2218001ac1fe3b9b4cd8bdb9ee94e91601efc0b813840eb0bc2d858",
+      "immutable_source_hash_matches": true,
+      "counts": {
+        "harness-tests.log": 302,
+        "publisher-tests.log": 85,
+        "rust-test-debug.log": {
+          "passed": 30,
+          "failed": 0
+        },
+        "rust-test-release.log": {
+          "passed": 30,
+          "failed": 0
+        }
+      },
+      "elapsed_seconds": 215.369,
+      "receipt_sha256": "22a0c9afbf05ead4d449a7dd422f9e5eb7cfdd8fa2101c3279b1310c6a7241fa",
+      "completed_at": "2026-12-07T21:44:29.867809+00:00"
+    },
+    "blocking_findings": [],
+    "publication_status": "Actual subsequent hosted publication run 47926345010 is in progress."
+  }
+}

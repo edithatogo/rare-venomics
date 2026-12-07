@@ -1,13 +1,22 @@
 # Acquisition, retention and orchestration decision — 7 December 2026
 
 The observations and failures below describe the 7 December decision point.
-The [8 December receiving record](qualification/acquisition-admission-2026-12-08/README.md)
-supersedes its live publication status: the original three-archive mirror,
-V01 metadata, selected CPIC history and engineering loop have executed.
-Fresh catalogue tables are retained separately from the published November
-snapshot. Further source releases are complete only where their own actual
-transfer and immutable read-back are recorded. The full mixed native artifact
-and scientific admission remain separate.
+The [completed 8 December preservation increment](../conductor/archive/t09_ready_source_preservation_20261208/index.md)
+supersedes its live publication status. The [actual final receipt](qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json)
+records all 16 registered input releases remotely verified, with none unavailable
+or failed. Beyond the earlier received inputs, 26 source/reference payloads
+(32,569,524 bytes) and five December catalogue tables (2,191,208 bytes) are now
+preserved. The existing catalogue adapter actually consumed the December
+snapshot, while the November snapshot remains immutable. The 20-object output
+bundle retains two passed engineering/reference checks and 164 held scientific
+cells.
+
+The institutional determination for current use is owner-confirmed. Full T09
+still requires the canonical estate correction and observation of the scheduled
+trigger. Full original-file acquisition across the 29-accession inventory
+remains incomplete; scientific admission remains zero and N1 remains unfrozen.
+The full mixed native artifact retains its separate member-specific review
+boundary. The dated failures below remain historical evidence.
 
 Status: owner-directed bounded implementation plan; Ponytail full. Baseline main `11ce72351bfba6db344231129c95a7a182cfd4cc` (PR #145). Existing owners T00/T01/T08/T09/V01/V02/T06; no new scientific track or change to the 54 existing milestone edges/statuses. Related issues [#15](https://github.com/edithatogo/rare-venomics/issues/15), [#30](https://github.com/edithatogo/rare-venomics/issues/30), [#117](https://github.com/edithatogo/rare-venomics/issues/117). Source rights, privacy, independent biological units, scientific QC and N0/N1 remain distinct from code and transfer.
 

@@ -383,5 +383,37 @@
   "subsequent_publication_attempts": [
     "source-publication-attempt-1.json"
   ],
-  "integration_receipt": "pr150-integration.json"
+  "integration_receipt": "pr150-integration.json",
+  "receiving_publication_receipts": [
+    "source-publication-attempt-1.json",
+    "source-publication-attempt-2.json",
+    "source-publication-attempt-3.json"
+  ],
+  "latest_publication_receipt": "source-publication-attempt-3.json",
+  "pr151_integration_receipt": "pr151-integration.json",
+  "pr152_integration_receipt": "pr152-integration.json",
+  "current_observed_summary": {
+    "source_revision": "5c06148becc0e27fd0c9b197b2c9d9045afef865",
+    "publication_run_id": 47926345010,
+    "registered_input_releases_verified": 16,
+    "additional_source_reference_payloads": 26,
+    "additional_source_reference_bytes": 32569524,
+    "fresh_catalogue_tables": 5,
+    "fresh_catalogue_table_bytes": 2191208,
+    "catalogue_consumer_snapshot": "2026-12-08",
+    "full_29_accession_original_file_acquisition_complete": false,
+    "assay_declarations": 341,
+    "held_declarations": 257,
+    "scope_exclusions": 84,
+    "scientifically_admitted": 0,
+    "n1_frozen": false,
+    "institutional_current_use": "owner_confirmed_received",
+    "engineering_output_counts": {
+      "passed": 2,
+      "held": 164,
+      "failed": 0
+    },
+    "confirmed_missing_write_permission": "datasets/edithatogo/dataset-estate-registry",
+    "schedule_trigger_observed_for_current_definition": false
+  }
 }

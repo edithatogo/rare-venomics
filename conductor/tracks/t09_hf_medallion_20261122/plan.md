@@ -40,7 +40,7 @@ source-rights/dataset-licence and notice/estate criteria above remain required.
 ### 7 December — acquisition and preservation follow-up
 
 - [x] Preserve the selected 28 synthetic reference files and original seven registered releases before source artifact expiry. Actual immutable receipts are in the [8 December reconciliation](../../../research/qualification/acquisition-admission-2026-12-08/README.md). This does not select the full 88-member mixed artifact or every wider source.
-- [ ] Execute the next five exact source releases (24 payloads) and new current-notice release; retain each transfer/failure and immutable read-back before claiming completion.
+- [x] Execute the five exact source releases (24 payloads) and current-notice release. Original partial run 47918835046 remains failed; corrected run 47924139249 verifies all 24 payloads/31,385,912 bytes, all 13 registered releases and the new output. See the [recovery publication receipt](../../../research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-2.json).
 
 ## 8 December — arrival and experiment lifecycle
 
@@ -50,22 +50,49 @@ source-rights/dataset-licence and notice/estate criteria above remain required.
 - [x] Observe identical-analysis repeat as already_published_verified; preserve held cells and output/input role separation.
 - [ ] Observe an actual schedule-triggered run for the newly reviewed source revision; configuration and successful repeat alone do not establish scheduled activation.
 - [x] Reconcile source dispositions and actual original publication receipts; new source selections remain distinct from transfer outcomes.
-- [ ] Complete the denied estate correction and receive the new notice release after its actual execution. Scientific admission remains with the consuming tracks.
+- [x] Receive actual current-notice publication and immutable verification; historical notices remain pinned for reuse.
+- [ ] Complete the denied estate correction. Scientific admission remains with the consuming tracks.
 
 The [bounded original-arrival archive](../../archive/t09_registered_arrival_20261208/index.md) accepts only the executed seven-release engineering loop. It does not archive full T09, complete the newly registered source batch or admit science.
 
-## PR #150 receiving — four source groups verified; one recovery pending
+## Historical PR #150 attempt — four source groups verified; one then pending
 
 Actual main 5ac224c passed receiving Strict CI 47917959550. Publication 47918835046
 verified the five additional lysosomal workbooks, Cellosaurus projection, 15 CPIC
 workbooks and two VenomSeq sources: 23 payloads, 30,105,658 bytes. Current notices
 and 20 engineering output objects also verified. The workflow retained failure
-for the unacquired MDPI supplement ZIP; its complete [attempt receipt](../../../research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-1.json) remains historical evidence. The exact ZIP was subsequently recovered from the official NCBI archive with unchanged size/SHA256; the corrected locator requires actual reviewed hosted publication before the remaining transfer is complete. Canonical estate write remains separately denied.
+for the unacquired MDPI supplement ZIP; its complete [attempt receipt](../../../research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-1.json) remains historical evidence. The exact ZIP was subsequently recovered from the official NCBI archive with unchanged size/SHA256. Its reviewed hosted publication and immutable read-back completed in [attempt 2](../../../research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-2.json). Canonical estate write remains separately denied.
 
 ## Further source and metadata preservation
 
 - [x] Acquire and verify the two exact PLOS supporting workbooks independently of the held SEARCH publication; [source receipt](../../../research/qualification/acquisition-admission-2026-12-08/plos-supplements-acquisition.json) retains prior pins and the ordinary source-route failures.
 - [x] Prepare the five exact December catalogue outputs and original acquisition receipt for durable preservation, using the existing publisher and catalogue adapter; preserve the November snapshot/result.
-- [ ] Receive actual hosted publication and immutable read-back of the PLOS, December catalogue and current-notice refinement before closing this selected preservation increment.
+- [x] Receive actual hosted publication 47926345010 and immutable read-back of the PLOS, December catalogue and current-notice refinement; all 16 registered inputs and 20 output objects verified. [Final receipt](../../../research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json).
 
 The [SEARCH selector receipt](../../../research/qualification/acquisition-admission-2026-12-08/pride-search-selector-review.json) resolves source identity but retains the existing public path omission. Exact transport/disclosure qualification is separate from the confirmed institutional current use. No scientific stage or full T09 archive follows from this preparation.
+
+## PR #151 receiving — selected 24-object batch complete
+
+Actual main 741b773 passed all 34 receiving Strict CI checks in run 47923076251.
+Publisher 47924139249 succeeded: the unchanged skin ZIP is verified at
+`9346f07e4de0d10c47dbc644dcb8d06325a7eb35`; all 13 registered releases are
+remote-verified with zero unavailable. This completes the five-source
+24-payload batch (31,385,912 bytes). The separately published 20-object output
+at `8da041ad8c5b701b00dd355f164f8efdd2c2ac44` retains 2 passed / 164 held / 0 failed
+and no scientific admission. [Complete receipt](../../../research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-2.json).
+
+The further PLOS/December-catalogue refinement completed its own publication
+acceptance in attempt 3 below. Estate write and actual schedule-trigger
+observation remain open.
+
+## Final selected preservation receiving
+
+Publication 47926345010 on main 5c06148 succeeded with all 16 input releases
+verified at their declared immutable revisions. The source/reference addition
+is 26 payloads (32,569,524 bytes), plus five factual catalogue tables
+(2,191,208 bytes). The current catalogue audit actually consumed the December
+snapshot. The 20-object output retains two passed checks, 164 held scientific
+cells and zero failed, with execution_status partial and no scientific admission.
+The [bounded increment is archived](../../archive/t09_ready_source_preservation_20261208/index.md).
+Full T09 remains open for the estate correction and actual scheduled-trigger
+observation; the source/scientific parents and unfrozen N1 remain open.
