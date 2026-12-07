@@ -13,6 +13,7 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 from huggingface_hub.hf_api import RepoFile
 
@@ -603,7 +604,7 @@ class TransportTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertEqual(receipt["releases"][0]["status"], "failed")
 
-    def test_publication_continues_independent_releases_after_one_fails(self):
+    def test_source_http_failure_is_safe_and_independent_releases_continue(self):
         second = {
             **self.manifest,
             "release_id": "second",
@@ -619,14 +620,36 @@ class TransportTests(unittest.TestCase):
                 "consumer_stages": [],
             }
         )
-        self.sync()
-        self.hub.seed({self.row["path_in_repo"]: b"conflict"})
-        code, receipt = self.invoke("publish-inputs", "--upload")
+        self.external()
+        failure = HTTPError(
+            "https://example.invalid/private?credential=unsafe-url-detail",
+            403,
+            "unsafe-exception-detail",
+            {"Authorization": "unsafe-header-detail"},
+            io.BytesIO(b"unsafe-response-body"),
+        )
+        self.addCleanup(failure.close)
+        with patch.object(pub, "build_opener") as opener:
+            opener.return_value.open.side_effect = failure
+            code, receipt = self.invoke("publish-inputs", "--fetch-sources", "--upload")
         self.assertEqual(code, 1)
+        self.assertEqual(receipt["status"], "failed")
         self.assertEqual(
             [r["status"] for r in receipt["releases"]], ["failed", "published_verified"]
         )
+        self.assertEqual(receipt["releases"][0]["failure_type"], "HTTPError")
+        self.assertEqual(receipt["releases"][0]["http_status"], 403)
+        self.assertIs(type(receipt["releases"][0]["http_status"]), int)
+        self.assertNotIn("unsafe-", json.dumps(receipt))
+        self.assertFalse((self.cache / "external/input.tsv").exists())
         self.assertIn("releases/second/provenance.json", self.hub.snapshots[self.hub.head])
+        with patch.object(self.hub, "repo_info", side_effect=failure):
+            code, receipt = self.invoke("inventory-inputs")
+        self.assertEqual(code, 1)
+        self.assertEqual(receipt["status"], "failed")
+        self.assertEqual(receipt["failure_type"], "HTTPError")
+        self.assertEqual(receipt["http_status"], 403)
+        self.assertNotIn("unsafe-", json.dumps(receipt))
 
     def test_cli_reports_selection_errors_and_does_not_overwrite_sources(self):
         code, receipt = self.invoke("publish-inputs", "--release", "unregistered")

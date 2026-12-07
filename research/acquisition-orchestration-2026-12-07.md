@@ -1,5 +1,14 @@
 # Acquisition, retention and orchestration decision — 7 December 2026
 
+The observations and failures below describe the 7 December decision point.
+The [8 December receiving record](qualification/acquisition-admission-2026-12-08/README.md)
+supersedes its live publication status: the original three-archive mirror,
+V01 metadata, selected CPIC history and engineering loop have executed.
+Fresh catalogue tables are retained separately from the published November
+snapshot. Further source releases are complete only where their own actual
+transfer and immutable read-back are recorded. The full mixed native artifact
+and scientific admission remain separate.
+
 Status: owner-directed bounded implementation plan; Ponytail full. Baseline main `11ce72351bfba6db344231129c95a7a182cfd4cc` (PR #145). Existing owners T00/T01/T08/T09/V01/V02/T06; no new scientific track or change to the 54 existing milestone edges/statuses. Related issues [#15](https://github.com/edithatogo/rare-venomics/issues/15), [#30](https://github.com/edithatogo/rare-venomics/issues/30), [#117](https://github.com/edithatogo/rare-venomics/issues/117). Source rights, privacy, independent biological units, scientific QC and N0/N1 remain distinct from code and transfer.
 
 ## Observed friction and options

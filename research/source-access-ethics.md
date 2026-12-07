@@ -1,6 +1,28 @@
 # Public-data accessibility, terms and ethics triage
 
-Status: **22 November 2026 public-source and bounded rights qualification**. Source pages below list public material. The [dataset rights assessment](dataset-rights.md) and [per-accession JSON register](registries/dataset-rights.json) record positive reuse/distribution evidence, article licences, published ethics statements and remaining facts for the seeds and technical/cell-model leads. File retrieval and integrity checks are recorded separately in the [initial source receipt](qualification/initial-source-receipt.md) and [structured receipt](qualification/initial-source-receipt.json); a listing does not prove a transfer, and a selected-file check does not verify an entire archive. No institutional ethics determination or public patient-data upload is established by this source review.
+Current institutional status: **owner-confirmed determination for current use, 8 December 2026**. The confirmation below supersedes earlier missing-determination and draft-routing statements for that scope.
+
+Historical source-review baseline: **22 November 2026 public-source and bounded rights qualification**. Source pages below list public material. The [dataset rights assessment](dataset-rights.md) and [per-accession JSON register](registries/dataset-rights.json) record positive reuse/distribution evidence, article licences, published ethics statements and remaining facts for the seeds and technical/cell-model leads. File retrieval and integrity checks are recorded separately in the [initial source receipt](qualification/initial-source-receipt.md) and [structured receipt](qualification/initial-source-receipt.json); a listing does not prove a transfer, and a selected-file check does not verify an entire archive. That source review itself established neither an institutional determination nor a public patient-data upload.
+
+## 8 December — owner confirmation for current use
+
+The owner stated: “There is an institutional determination. Continue with the current use.”
+Record this as the institutional basis and authorisation to continue the existing
+current use in T01 and V01. Lack of an institutional determination is no longer
+a blocker for that scope; no further confirmation, document copy or reference
+number is required to continue it.
+
+The evidence recorded here is the owner's direct confirmation. No institutional
+document was inspected, and no institution, decision reference, classification
+wording or additional conditions are invented. The earlier 22/25 November and
+5 December routing and draft-packet records below remain historical preparation,
+not outstanding permission requests for current use.
+
+Source-specific access and redistribution terms, exact file identity, scientific
+eligibility, biological/event units, QC, post-QC estimability and N0/N1 remain
+separate. This confirmation does not itself admit a cohort or freeze a protocol.
+New or unselected datasets, changed uses, clinical deployment and new disclosure
+or processing arrangements are not automatically added to the current scope.
 
 ## Six separate questions
 
@@ -8,7 +30,7 @@ Status: **22 November 2026 public-source and bounded rights qualification**. Sou
 2. **Download verification:** Has the specific file actually been fetched and its hash/format checked? Record the file, bytes checked, result and limitations in the intake receipt. Keep untested files unverified.
 3. **Source research reuse:** What affirmative repository policy, source-specific terms and published consent/release evidence support the intended analysis? Public GEO release provides positive support. No contrary notice was identified for the proposed secondary research within the reviewed scope; uninspected file notices remain unknown.
 4. **Source redistribution:** Do the applicable terms support distributing the exact original or derivative? GEO itself imposes no use/distribution restriction, but source-owner claims and any actual file-specific conditions remain relevant. An article licence is a separate field, not an inferred licence for every repository input.
-5. **Institutional research admission:** What exemption/review/governance pathway applies to the actual protocol at the responsible institution? No determination has been issued here. Public GEO status is not an institutional exemption, and it does not automatically imply that a full new HREC application is required.
+5. **Institutional research admission:** The owner has confirmed an institutional determination for current use, as recorded above. Continue that scope without treating the earlier missing determination as a blocker. Public GEO status itself is not an institutional decision; materially changed uses retain their applicable institutional scope assessment.
 6. **Artifact and hosting admission:** May the specific raw file, Silver matrix, aggregate result or model be released to Hugging Face under its source terms, disclosure assessment and applicable institutional hosting conditions? Decide this per artifact. Private visibility, Parquet conversion and aggregation do not create rights.
 
 NCBI states that anybody can access public GEO without login and that files can be downloaded and reused. Its FAQ requires submitters, including non-NIH submitters, to have appropriate permission for fully public release. NCBI imposes no restriction itself on GEO data use/distribution **but cannot waive source submitters' intellectual-property claims**. Sources: https://www.ncbi.nlm.nih.gov/geo/info/faq.html ; https://www.ncbi.nlm.nih.gov/geo/info/download.html ; https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html . These are affirmative source-use/release evidence, not a review of each original participant consent form. Do not require unpublished consent forms or new author permission by default for publicly deposited data.
@@ -71,11 +93,11 @@ A protocol limited to public open-access, previously deposited data; source acce
 
 A dataset can be **discovered_public** on repository evidence and **source_reuse_supported** / **source_redistribution_supported** on the documented source policies and notices. These findings need not await a private consent form or an institutional determination. A finding that no contrary notice was identified is bounded by the inspected sources and files; it is not a universal warranty.
 
-Record **download_verified** only for an actually retrieved file with hash and format checks, including the scope of any header-only check. Record **research_reuse_eligible** after the intended protocol's source conditions and applicable institutional ethics/governance pathway are documented. Record **model_eligible** only after diagnosis, controls, participant/specimen independence and QC are established. Record **artifact_release_eligible** separately for each proposed public object and destination, preserving notices and any qualifications.
+Record **download_verified** only for an actually retrieved file with hash and format checks, including the scope of any header-only check. Record **research_reuse_eligible** after the intended protocol's source conditions and applicable institutional basis are recorded; the owner confirmation above supplies that institutional basis for current use. Record **model_eligible** only after diagnosis, controls, participant/specimen independence and QC are established. Record **artifact_release_eligible** separately for each proposed public object and destination, preserving notices and any qualifications.
 
-The bounded source review and administrative integrity checks can be completed while institutional analysis or hosting admission remains pending. A missing fact is *unknown*, not approved and not automatically prohibited. Carry concrete unresolved facts forward with their affected action; do not make every stage wait for a blanket “all rights cleared” label.
+Continue the authorised current source review and administrative integrity work under the recorded owner confirmation. Missing source or scientific facts remain *unknown*, not approved and not automatically prohibited. Carry concrete unresolved facts forward with their affected action; do not make every stage wait for a blanket “all rights cleared” label.
 
-## Current institutional route rechecked
+## 22 November — institutional routing review (historical)
 
 The [Flinders application guidance](https://staff.flinders.edu.au/research/integrity/human-ethics/apply) and [ResearchNow forms page](https://researchnow-ethics-forms.flinders.edu.au/) were rechecked on 22 November 2026. They provide an **HREC Exempt Form** for determining whether a project can be exempt and, where applicable, receiving an exemption letter. This is a reason to resolve the project's applicable institutional route once, not to impose a new full HREC review or author-consent request on each public accession. No application or external communication has been sent.
 
@@ -93,7 +115,7 @@ The operative [NHMRC National Statement 2025](https://www.nhmrc.gov.au/research-
 
 **Request:** written classification of whether the precise protocol qualifies for exemption or requires low-risk/full HREC review and, where applicable, consent waiver; determine relevant child-data access requirements, any HHS governance or site authorization, permissible computing/storage and dissemination conditions. Attach the source rights ledger, [source/overlap receipt](qualification/t01-identity-covariates-2026-11-23.md), and unfrozen [N1 draft](../conductor/tracks/t07-backend-qualification/n1.md). Record the actual decision, scope, date, reference, conditions and responsible authority before disease inference. If exemption is not appropriate, follow the authorized review route. No application lodged, no exemption, governance, consent waiver, hosting or device approval claimed.
 
-### 5 December — current written determination routing (still draft)
+### 5 December — written determination routing (historical draft)
 
 The operative [NHMRC National Statement 2025](https://www.nhmrc.gov.au/about-us/publications/national-statement-ethical-conduct-human-research-2025)
 has applied since 23 June 2026. Read the official PDF pages 8, 37,

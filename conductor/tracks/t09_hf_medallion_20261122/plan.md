@@ -53,3 +53,11 @@ source-rights/dataset-licence and notice/estate criteria above remain required.
 - [ ] Complete the denied estate correction and receive the new notice release after its actual execution. Scientific admission remains with the consuming tracks.
 
 The [bounded original-arrival archive](../../archive/t09_registered_arrival_20261208/index.md) accepts only the executed seven-release engineering loop. It does not archive full T09, complete the newly registered source batch or admit science.
+
+## PR #150 receiving — four source groups verified; one recovery pending
+
+Actual main 5ac224c passed receiving Strict CI 47917959550. Publication 47918835046
+verified the five additional lysosomal workbooks, Cellosaurus projection, 15 CPIC
+workbooks and two VenomSeq sources: 23 payloads, 30,105,658 bytes. Current notices
+and 20 engineering output objects also verified. The workflow retained failure
+for the unacquired MDPI supplement ZIP; its complete [attempt receipt](../../../research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-1.json) remains historical evidence. The exact ZIP was subsequently recovered from the official NCBI archive with unchanged size/SHA256; the corrected locator requires actual reviewed hosted publication before the remaining transfer is complete. Canonical estate write remains separately denied.
