@@ -176,6 +176,16 @@ unmerged fixture correction is historical, not an instruction to rewrite
 history again. No scanner rule, version gate, approval policy or scientific
 requirement is weakened; the T00 parent remains open.
 
+### 7 December — dated acceptance and remaining ownership
+
+The [engineering review](../../../research/qualification/engineering-acceptance-2026-12-07.md)
+retains local results and failure evidence separately from the integrating PR's
+full current-head/hook and receiving checks. The repository owner selected
+[Apache 2.0](../../../LICENSE) for original project code on 7 December; source
+data and third-party terms remain separate. Hosted-first execution and
+workload-specific fallback rules remain in force; T00 parent/device and
+scientific acceptance are not closed by these local software results.
+
 
 ### 7 December — acquisition, evidence retention and orchestration
 

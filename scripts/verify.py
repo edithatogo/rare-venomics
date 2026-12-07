@@ -171,7 +171,7 @@ def main() -> int:
         "limitations": [
             "Code gates do not establish scientific or owner-device acceptance.",
             "Local secret scan covers the source snapshot; the central privacy guard is a separate gate.",
-            "Atlas code licence is unresolved; this receipt is not Community Standards acceptance.",
+            "Apache-2.0 code does not grant dataset rights or Community Standards acceptance.",
         ],
     }
     scoped = (

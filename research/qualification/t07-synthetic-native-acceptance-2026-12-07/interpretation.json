@@ -1,0 +1,253 @@
+{
+  "attempt_id": "local-retained-receiving-20261207-03",
+  "claims": [
+    {
+      "evidence_fields": [
+        {
+          "pointer": "/scope",
+          "value": "synthetic_only"
+        },
+        {
+          "pointer": "/verified_files",
+          "value": 26
+        },
+        {
+          "pointer": "/summary_sha256",
+          "value": "c31c0b0dd87c193b58af009206c7aa43125746cee00e425521944f6235bf3665"
+        },
+        {
+          "pointer": "/output_inventory_sha256",
+          "value": "b9f56fdd7f4c289d729805fa9ecb3ccad28e13fa3edf0d61b7137f3b2eda4c69"
+        }
+      ],
+      "id": "native_inventory",
+      "limitations": [
+        "The two outer receipt TSVs account for the difference between 26 inventory rows and 28 retained files.",
+        "Digest binding does not itself authenticate the producer or establish scientific fitness."
+      ],
+      "result_role": "byte_receiving",
+      "result_sha256": "f63f531055d45488384fd676691ed7bb660a2c33ec728c109cfff734f42dedc5",
+      "statement": "The pinned native summary and inventory verify all 26 listed payload files."
+    },
+    {
+      "evidence_fields": [
+        {
+          "pointer": "/execution_status",
+          "value": "passed"
+        },
+        {
+          "pointer": "/observations/retained_files",
+          "value": 28
+        },
+        {
+          "pointer": "/observations/retained_bytes",
+          "value": 30833
+        }
+      ],
+      "id": "retained_fixture",
+      "limitations": [
+        "Only the reviewed native-named allowlist is retained. The original mixed artifact remains ephemeral.",
+        "Git regression-fixture retention does not fulfill the central default Hugging Face dataset-preservation route."
+      ],
+      "result_role": "execution_receipt",
+      "result_sha256": "3f62de54c81f7288a763bca05239aab453bd8b0087eed2589433e55db3821add",
+      "statement": "The bounded attempt consumes 28 retained original synthetic export files totalling 30,833 bytes."
+    },
+    {
+      "evidence_fields": [
+        {
+          "pointer": "/observations/frozen_regions",
+          "value": 5
+        },
+        {
+          "pointer": "/observations/region_dispositions/tested",
+          "value": 2
+        },
+        {
+          "pointer": "/observations/region_dispositions/insufficient_common",
+          "value": 2
+        },
+        {
+          "pointer": "/observations/region_dispositions/coordinate_conflict",
+          "value": 1
+        },
+        {
+          "pointer": "/observations/gold_matches_prior_digest",
+          "value": true
+        }
+      ],
+      "id": "complete_region_family",
+      "limitations": [
+        "This is a projection of already emitted native fields; no model was refitted and no new statistical test was calculated."
+      ],
+      "result_role": "execution_receipt",
+      "result_sha256": "3f62de54c81f7288a763bca05239aab453bd8b0087eed2589433e55db3821add",
+      "statement": "All five frozen regions remain in the projection: two tested, two held for insufficient common probes and one held for coordinate conflict."
+    },
+    {
+      "evidence_fields": [
+        {
+          "pointer": "/regions/2/status",
+          "value": "insufficient_common"
+        },
+        {
+          "pointer": "/regions/2/common_probes",
+          "value": null
+        },
+        {
+          "pointer": "/regions/2/discovery",
+          "value": null
+        },
+        {
+          "pointer": "/regions/2/replication",
+          "value": null
+        },
+        {
+          "pointer": "/regions/3/status",
+          "value": "insufficient_common"
+        },
+        {
+          "pointer": "/regions/3/common_probes",
+          "value": null
+        },
+        {
+          "pointer": "/regions/3/discovery",
+          "value": null
+        },
+        {
+          "pointer": "/regions/3/replication",
+          "value": null
+        },
+        {
+          "pointer": "/regions/4/status",
+          "value": "coordinate_conflict"
+        },
+        {
+          "pointer": "/regions/4/common_probes",
+          "value": null
+        },
+        {
+          "pointer": "/regions/4/discovery",
+          "value": null
+        },
+        {
+          "pointer": "/regions/4/replication",
+          "value": null
+        }
+      ],
+      "id": "held_values",
+      "limitations": [
+        "Nulls represent an unaccepted regional comparison, not a zero effect or a negative scientific result."
+      ],
+      "result_role": "common_region_gold",
+      "result_sha256": "eb05d43f10ad76be387c20b72380ade93c62659d1c01c45537c31a156546192d",
+      "statement": "Every held region retains null common membership and null discovery and replication effects."
+    },
+    {
+      "evidence_fields": [
+        {
+          "pointer": "/scope",
+          "value": "synthetic_only"
+        },
+        {
+          "pointer": "/independence",
+          "value": "not_assessed"
+        },
+        {
+          "pointer": "/scientific_admission",
+          "value": false
+        },
+        {
+          "pointer": "/clinical_inference",
+          "value": false
+        },
+        {
+          "pointer": "/n1_frozen",
+          "value": false
+        }
+      ],
+      "id": "scope_preserved",
+      "limitations": [
+        "The fixture does not establish real cohort interoperability, external validity, clinical utility or current production-schema certification."
+      ],
+      "result_role": "common_region_gold",
+      "result_sha256": "eb05d43f10ad76be387c20b72380ade93c62659d1c01c45537c31a156546192d",
+      "statement": "The output preserves synthetic-only scope and leaves participant independence, scientific admission, clinical inference and N1 freeze unapproved."
+    },
+    {
+      "evidence_fields": [
+        {
+          "pointer": "/deterministic_outputs/result.json",
+          "value": "f63f531055d45488384fd676691ed7bb660a2c33ec728c109cfff734f42dedc5"
+        },
+        {
+          "pointer": "/deterministic_outputs/gold.json",
+          "value": "eb05d43f10ad76be387c20b72380ade93c62659d1c01c45537c31a156546192d"
+        },
+        {
+          "pointer": "/existing_attempt_refusal/existing_bytes_unchanged",
+          "value": true
+        },
+        {
+          "pointer": "/source_pin_rejection/exit_code",
+          "value": 1
+        },
+        {
+          "pointer": "/source_pin_rejection/failure_receipt_and_log_retained",
+          "value": true
+        },
+        {
+          "pointer": "/source_pin_rejection/success_outputs_emitted",
+          "value": false
+        }
+      ],
+      "id": "repeat_and_failure_retention",
+      "limitations": [
+        "The rejected attempt is an intentional engineering negative control, not an observed scientific failure."
+      ],
+      "result_role": "replay_checks",
+      "result_sha256": "20be137db5a7e2546712585ae95186c9275773d1b9ea49dea07a774d7d745df5",
+      "statement": "A second observed replay is byte-identical for both outputs; an existing attempt is preserved and a changed receiver source is rejected with its failure receipt and log retained."
+    }
+  ],
+  "decision": {
+    "engineering": "accepted_bounded",
+    "publication": "not_published",
+    "scientific": "not_assessed"
+  },
+  "limitations": [
+    "This is a new retrospective engineering acceptance of existing invented fixtures; it does not backdate a scientific freeze or change the original receiving record.",
+    "No R/limma fit, real dataset, participant independence assessment, clinical claim, production-schema certification or N1 freeze was performed.",
+    "The retained 28-file Git fixture is reproducible after CI expiry, but the whole source archive is not retained and the central Hugging Face dataset-preservation route remains held and not published.",
+    "Source authenticity relies on the observed producer revision, workflow and exported hashes. Hash agreement alone is not independent producer attestation.",
+    "Python 3.12.16 and exact receiver sources were observed; a complete environment lock and owner-device qualification were not established.",
+    "The canonical diagrams are non-executable descriptive views of success and rejection outcomes. No BPMN XSD certification or visual-conformance acceptance is claimed.",
+    "Local byte acceptance does not replace repository review, current-head CI or receiving-main gates; parent scientific tracks stay open."
+  ],
+  "record_mode": "retrospective",
+  "results": [
+    {
+      "locator": "research/qualification/t07-synthetic-native-acceptance-2026-12-07/attempts/local-retained-receiving-20261207-03/result.json",
+      "role": "byte_receiving",
+      "sha256": "f63f531055d45488384fd676691ed7bb660a2c33ec728c109cfff734f42dedc5"
+    },
+    {
+      "locator": "research/qualification/t07-synthetic-native-acceptance-2026-12-07/attempts/local-retained-receiving-20261207-03/gold.json",
+      "role": "common_region_gold",
+      "sha256": "eb05d43f10ad76be387c20b72380ade93c62659d1c01c45537c31a156546192d"
+    },
+    {
+      "locator": "research/qualification/t07-synthetic-native-acceptance-2026-12-07/attempts/local-retained-receiving-20261207-03/receipt.json",
+      "role": "execution_receipt",
+      "sha256": "3f62de54c81f7288a763bca05239aab453bd8b0087eed2589433e55db3821add"
+    },
+    {
+      "locator": "research/qualification/t07-synthetic-native-acceptance-2026-12-07/checks-final.json",
+      "role": "replay_checks",
+      "sha256": "20be137db5a7e2546712585ae95186c9275773d1b9ea49dea07a774d7d745df5"
+    }
+  ],
+  "run_id": "sha256:258c63ac672991cf3074cdc26cedd6e24667ec3c8e52d1620db1094fd84cfc39",
+  "schema_version": 1,
+  "source_revision": "11ce72351bfba6db344231129c95a7a182cfd4cc"
+}

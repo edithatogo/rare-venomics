@@ -1,0 +1,17 @@
+{
+  "changes_for_final_protocol": [
+    "datetime.UTC alias",
+    "repository 100-column formatter"
+  ],
+  "checks": "history/checks-before-formatting.json",
+  "driver": "history/replay-before-formatting.py.txt",
+  "original_v1_receiving_record": "unchanged",
+  "provisional_definition_id": "sha256:0e4dc9dcf8fa0403d396e1f8b2817a62ef4311bfb74cf0fece198475e720b62e",
+  "purpose": "Retain the already observed local attempts and exact driver before applying the repository Ruff formatting policy; final acceptance uses new observed attempts.",
+  "rejected_attempt": "attempts/source-pin-rejection-20261207-01",
+  "schema_version": 1,
+  "successful_attempts": [
+    "attempts/local-retained-receiving-20261207-01",
+    "attempts/local-retained-receiving-20261207-02"
+  ]
+}

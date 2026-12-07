@@ -25,6 +25,16 @@ Evidence: [publication and remaining task](../../../research/qualification/hf-me
 
 The values in angle brackets are environment-specific paths chosen by the operator, not literal runnable arguments. The exact full publisher command is already documented in `tools/hf-release/README.md`; this plan does not introduce a second publication interface.
 
+## 7 December — publisher hardening and retained publication hold
+
+The [dated engineering review](../../../research/qualification/engineering-acceptance-2026-12-07.md)
+and [actual publisher receipt](../../../research/qualification/publisher-hardening-2026-12-07/publisher-hardening.json)
+record strict manifest parsing, exclusive local archive finalisation and 35
+passing focused tests. Historical release bytes and the published metadata
+subset are preserved. Small Git regression fixtures do not satisfy default HF
+preservation or full transfer; the existing authenticated release/read-back,
+source-rights/dataset-licence and notice/estate criteria above remain required.
+
 
 ### 7 December — acquisition and preservation follow-up
 

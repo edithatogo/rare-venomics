@@ -1,0 +1,26 @@
+{
+  "steps": [
+    {
+      "id": "Receive",
+      "label": "Verify source, inputs and Gold projection"
+    },
+    {
+      "id": "Accepted",
+      "label": "Retain passed outputs and interpretation"
+    },
+    {
+      "id": "Rejected",
+      "label": "Retain failure and hold acceptance"
+    }
+  ],
+  "edges": [
+    {
+      "from": "Receive",
+      "to": "Accepted"
+    },
+    {
+      "from": "Receive",
+      "to": "Rejected"
+    }
+  ]
+}

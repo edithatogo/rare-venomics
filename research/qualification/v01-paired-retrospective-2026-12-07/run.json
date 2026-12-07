@@ -1,0 +1,186 @@
+{
+  "attempt": {
+    "evidence": [
+      {
+        "locator": "research/qualification/v01-paired-retrospective-2026-12-07/interpretation.json",
+        "retention": "retained",
+        "revision": "retrospective-pr113-20261207-02",
+        "role": "machine_interpretation",
+        "sha256": "3254188c694638f0115f453f8cd76287a2b42dd2bf9ebc5553548fc92480499a"
+      },
+      {
+        "locator": "research/qualification/v01-paired-retrospective-2026-12-07/README.md",
+        "retention": "retained",
+        "revision": "v01-paired-retrospective-v1",
+        "role": "human_interpretation",
+        "sha256": "48630fbc3f36db45e1e3ce6ad4ba1a18a6b07d29c461ba03aece7c6c0d24cf68"
+      },
+      {
+        "locator": "research/qualification/v01-paired-retrospective-2026-12-07/stdout.log",
+        "retention": "retained",
+        "revision": "retrospective-pr113-20261207-02",
+        "role": "original_tests_and_oracle_log",
+        "sha256": "162f55ff63921662b797baeba36e47af820bf220345224783cb5459edf43c489"
+      },
+      {
+        "locator": "research/qualification/v01-paired-retrospective-2026-12-07/oracle-tests.log",
+        "retention": "retained",
+        "revision": "retrospective-pr113-20261207-02",
+        "role": "oracle_regression_log",
+        "sha256": "1c6addd53d5c78326fa1a187088f9b61adf22431bde5134482516f6de9762142"
+      },
+      {
+        "locator": "research/qualification/v01-paired-retrospective-2026-12-07/repeat-receipt.json",
+        "retention": "retained",
+        "revision": "retrospective-pr113-20261207-03",
+        "role": "repeat_attempt_receipt",
+        "sha256": "5bab8210fd307d7339c8ff1eddc4ed4c77f2dcb8bb347b0aba6247cc37665eca"
+      },
+      {
+        "locator": "research/qualification/v01-paired-retrospective-2026-12-07/negative-control/receipt.json",
+        "retention": "retained",
+        "revision": "retrospective-pr113-rejected-source",
+        "role": "altered_source_rejection_receipt",
+        "sha256": "e14261427c49329add796ff0281aad96c81cb3db06292addd28f1c66494b72e7"
+      },
+      {
+        "locator": "research/qualification/v01-paired-retrospective-2026-12-07/negative-control/stdout.log",
+        "retention": "retained",
+        "revision": "retrospective-pr113-rejected-source",
+        "role": "altered_source_rejection_log",
+        "sha256": "108ed0f55410930d56da5ea7e8d8a803a09d6e06cc6e16aa7eb8af19a4195150"
+      },
+      {
+        "locator": "research/qualification/v01-paired-retrospective-2026-12-07/negative-control/environment.json",
+        "retention": "retained",
+        "revision": "retrospective-pr113-rejected-source",
+        "role": "altered_source_rejection_environment",
+        "sha256": "ced61a3d02c43feb68f545b5cfc83fe7946ea608144c5ef619e384047b1c1351"
+      }
+    ],
+    "execution_status": "passed",
+    "id": "retrospective-pr113-20261207-02",
+    "limitations": [
+      "Invented software acceptance only; no clinical performance, scientific admission, publication or N1 freeze.",
+      "Historical exact-final-head premerge independent review remains not verified.",
+      "The original in-memory retrospective oracle had no retained standalone driver or machine result; this bundle records a new attempt.",
+      "Observed runtime CPython 3.12.16 is not the pinned full native hook or official owner-device gate.",
+      "The oracle exhausts its declared finite invented cases; general input behavior and clinical correctness are outside this result."
+    ],
+    "observed_at": "2026-12-07T13:12:37.325213+00:00",
+    "outputs": [
+      {
+        "locator": "research/qualification/v01-paired-retrospective-2026-12-07/result.json",
+        "retention": "retained",
+        "revision": "retrospective-pr113-20261207-02",
+        "role": "paired_acceptance_result",
+        "sha256": "1ba8e2b2f3f19fd7c36d06e875f1892760862cd0e08f29b1d131c97a24c847a4"
+      },
+      {
+        "locator": "research/qualification/v01-paired-retrospective-2026-12-07/receipt.json",
+        "retention": "retained",
+        "revision": "retrospective-pr113-20261207-02",
+        "role": "replay_receipt",
+        "sha256": "9172e2407be2b123ffc5c750b7a89be26a58cfe64dc26e0af208215a0678fa6a"
+      },
+      {
+        "locator": "research/qualification/v01-paired-retrospective-2026-12-07/validation.json",
+        "retention": "retained",
+        "revision": "retrospective-pr113-20261207-02",
+        "role": "replay_validation",
+        "sha256": "943c42ddf03420d072458289257c6163cfd4e9eb1cc68055bbf7b923f05bbdb1"
+      },
+      {
+        "locator": "research/qualification/v01-paired-retrospective-2026-12-07/oracle-tests-receipt.json",
+        "retention": "retained",
+        "revision": "retrospective-pr113-20261207-02",
+        "role": "oracle_test_receipt",
+        "sha256": "6228d830ca9a20e072753b442a177426fced20162c3e012e4d6ea1297ac455a2"
+      }
+    ],
+    "publication_status": "not_published",
+    "scientific_status": "not_assessed"
+  },
+  "definition": {
+    "environment": {
+      "locator": "research/qualification/v01-paired-retrospective-2026-12-07/environment.json",
+      "retention": "retained",
+      "revision": "retrospective-pr113-20261207-02",
+      "role": "observed_local_environment",
+      "sha256": "ced61a3d02c43feb68f545b5cfc83fe7946ea608144c5ef619e384047b1c1351"
+    },
+    "inputs": [
+      {
+        "locator": "https://github.com/edithatogo/rare-venomics/blob/11ce72351bfba6db344231129c95a7a182cfd4cc/scripts/clinical_extraction_eval.py",
+        "retention": "external",
+        "revision": "11ce72351bfba6db344231129c95a7a182cfd4cc",
+        "role": "evaluator",
+        "sha256": "2218e80b783b9453f16e727be7514464b39490c4bb0dac7b37f81221d2a470bb"
+      },
+      {
+        "locator": "https://github.com/edithatogo/rare-venomics/blob/11ce72351bfba6db344231129c95a7a182cfd4cc/scripts/tests/test_clinical_extraction_eval.py",
+        "retention": "external",
+        "revision": "11ce72351bfba6db344231129c95a7a182cfd4cc",
+        "role": "original_validation_tests",
+        "sha256": "487095a161bbd2f3992136d1c986760dc09b9f8b5f986b9f9ec89d6697b10c5e"
+      },
+      {
+        "locator": "https://github.com/edithatogo/rare-venomics/blob/11ce72351bfba6db344231129c95a7a182cfd4cc/scripts/tests/test_clinical_extraction_paired.py",
+        "retention": "external",
+        "revision": "11ce72351bfba6db344231129c95a7a182cfd4cc",
+        "role": "original_paired_tests",
+        "sha256": "f50d2e785fde8934dee6707433cb6028838093c8b76e459ad4b9cd34086f6052"
+      }
+    ],
+    "parameters": {
+      "locator": "research/qualification/v01-paired-retrospective-2026-12-07/parameters.json",
+      "retention": "retained",
+      "revision": "v01-paired-retrospective-v1",
+      "role": "acceptance_parameters",
+      "sha256": "e9f23a99f85bd6746f74660886b2ef03dbc7aa57f4fa3d666cf0c155fce576fd"
+    },
+    "pipeline": {
+      "locator": "research/qualification/v01-paired-retrospective-2026-12-07/graph.json",
+      "retention": "retained",
+      "revision": "v01-paired-retrospective-v1",
+      "role": "descriptive_pipeline",
+      "sha256": "1068a31b11f1caa4de0a61e95954b2dc807426e87d24d119e57d7446cd19ec07"
+    },
+    "protocol": {
+      "locator": "research/qualification/v01-paired-retrospective-2026-12-07/protocol/paired-oracle.py",
+      "retention": "retained",
+      "revision": "v01-paired-oracle-v1",
+      "role": "replay_protocol",
+      "sha256": "5b6436b37799c77b66113061948bc861bb7bd6e8c75099779b5368aba80988b4"
+    },
+    "repository": "edithatogo/rare-venomics",
+    "source_revision": "11ce72351bfba6db344231129c95a7a182cfd4cc"
+  },
+  "diagrams": {
+    "bpmn": {
+      "locator": "research/qualification/v01-paired-retrospective-2026-12-07/pipeline.bpmn",
+      "retention": "retained",
+      "revision": "v01-paired-retrospective-v1",
+      "role": "non_executable_bpmn",
+      "sha256": "c595410e229b797cfca44cb1ad1eee9ec9ae9a627e3ec66708d287930ba2db0a"
+    },
+    "erd": {
+      "locator": "research/qualification/v01-paired-retrospective-2026-12-07/lineage.mmd",
+      "retention": "retained",
+      "revision": "v01-paired-retrospective-v1",
+      "role": "generic_evidence_lineage",
+      "sha256": "908d5ef1dae2a8bc9b0bdcf5b5fa2fc1dddba2b5ef73cf22253fbb36888ab836"
+    },
+    "mermaid": {
+      "locator": "research/qualification/v01-paired-retrospective-2026-12-07/pipeline.mmd",
+      "retention": "retained",
+      "revision": "v01-paired-retrospective-v1",
+      "role": "pipeline_mermaid",
+      "sha256": "59a47d08b6b83b8e3b468d5764a86f4ec3e9b52aeb37d21e2584846e5b9a99e2"
+    }
+  },
+  "experiment_id": "v01-paired-retrospective-2026-12-07",
+  "record_mode": "retrospective",
+  "run_id": "sha256:f4e2199ae77f37082a6719734c54ae65cbc9df383f20c51e5022432f768e2b92",
+  "schema_version": 1
+}
