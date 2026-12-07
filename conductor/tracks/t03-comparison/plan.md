@@ -33,3 +33,51 @@ For descriptive enrichment, freeze the measured eligible universe and annotation
 
 Before marking complete, link exact evidence and obtain the integrator's receiving acknowledgement. Never infer completion from a document or synthetic fixture alone.
 
+
+
+### 7 December — bounded Gold common-region receiving preparation
+
+After T02's named-artifact receiving increment, reuse its pinned verifier
+and the existing native result family. The synthetic-only
+[common-region projection](../../../scripts/named_artifact_receiving.py)
+preserves the entire frozen region denominator, per-region audit counts,
+exact frozen/tested common probe memberships and separate discovery and
+replication effect/ordinary SE/moderated SE/df/p/BH/CI fields. Reject
+duplicate/missing regions, inconsistent counts or membership, held-region
+fits, incomplete result families and invalid numerical representations.
+Held regions retain their observed counts but have null member lists and
+null effects when those values were not exported. No refit, difference
+test, equivalence decision, cross-study independence or scientific N1 is
+performed. This is a technical receiving view for T02/E3 and a later E4
+consumer; E4 additionally requires the admitted direct joint contrast
+and shared-control covariance, compatible estimands and frozen margins.
+
+Development replay: exact accepted #136 verifier and existing model_eval
+blobs 35759f9ce1689b3826dc598a60efa9dfc163f85a and
+f660c653455f68bfc2e6ee4e68145be0df24b666. On Python 3.13.5
+the first test invocation failed on the missing projection function;
+six focused tests subsequently passed. Coverage 7.13.3 measured all
+new statement and branch lines exercised; the original module's
+failure branches are covered by its separate existing suite, not this
+focused replay. No claim of local full strict acceptance or Ruff check.
+
+Actual-format replay used the retained public native qualification ZIP
+artifact 15303996739 (run
+[46244370477](https://github.com/edithatogo/rare-venomics/actions/runs/46244370477),
+39,441,568 bytes, SHA-256
+393dfe4d6574e3c15cc04600f24ba49edbf745ad58fd571c83b1bf9b6a0aaeaf;
+all 88 distinct entries CRC-valid). Only the 28 allowlisted synthetic
+native-named files were extracted. External summary pin from the
+[accepted T07 receipt](../../../research/qualification/t07-native-named-receiving-2026-11-29.json)
+c31c0b0dd87c193b58af009206c7aa43125746cee00e425521944f6235bf3665.
+The Gold view has five frozen regions: two tested, two insufficient
+common and one coordinate conflict; held-region effects are null and
+scientific_admission is false. Sorted-key indent-two JSON plus one final
+newline (allow_nan=False) is 4,014 bytes, SHA-256
+eb05d43f10ad76be387c20b72380ade93c62659d1c01c45537c31a156546192d.
+No new result payload is committed or uploaded. The durable existing
+receipt and artifact hashes do not imply permanent retention of the ZIP.
+For evidence packaging, reuse the revision-pinned
+[central research evidence standard](https://github.com/edithatogo/repository-standards/blob/2806127b19b0f0d50a457586a553cf1b18c72351/docs/research-experiment-evidence-standard.md)
+and its existing schema/renderer; do not add another envelope or diagram
+generator. No publication or scientific admission gate changes.
