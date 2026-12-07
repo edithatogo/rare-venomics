@@ -199,7 +199,7 @@ def main() -> int:
     common = ["--manifest-path", MANIFEST, "--locked", "--all-features"]
     check("rust-version", ["rustc", f"+{RUST}", "--version", "--verbose"], f"rustc {RUST} ")
     check("python-version", [python, "--version"], "Python 3.15.2")
-    check("uv-version", ["uv", "--version"], "uv 0.13.12 ")
+    check("uv-version", ["uv", "--version"], "uv 0.13.13 ")
     for tool, version in CARGO_TOOLS.items():
         command = (
             [*cargo, "llvm-cov", "--version"] if tool == "cargo-llvm-cov" else [tool, "--version"]
@@ -365,6 +365,13 @@ def main() -> int:
                 ],
             )
             if checks[-1]["exit_code"] == 0:
+                # Emit only finding location metadata; never the match, secret, or path.
+                template = scan_root / "history-report.tmpl"
+                template.write_text(
+                    "{{range .}}rule={{.RuleID}} commit={{.Commit}} line={{.StartLine}} "
+                    "path_sha256={{sha256sum .File}}\n{{end}}",
+                    encoding="utf-8",
+                )
                 check(
                     "history-secrets",
                     [
@@ -374,6 +381,10 @@ def main() -> int:
                         "--log-opts=--all --full-history --diff-merges=first-parent "
                         "--no-ext-diff --no-textconv",
                         *secret_flags,
+                        "--report-format=template",
+                        "--report-template",
+                        str(template),
+                        "--report-path=-",
                     ],
                 )
     if source_hash(ROOT) != receipt["source_tree_sha256"]:

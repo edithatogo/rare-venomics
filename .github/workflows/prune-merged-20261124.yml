@@ -1,4 +1,4 @@
-name: Bounded merged branch cleanup 2026-11-29
+name: Bounded merged branch cleanup 2026-12-07
 
 # One-shot on receipt of this exact maintenance workflow into trusted main.
 # Deliberately no pull_request trigger and no general recurring write job.
@@ -108,7 +108,49 @@ jobs:
             echo "Pruned: $branch @ $expected (PR #$number)"
             count=$((count+1))
           done <<'APPROVED'
-          52 codex/t01-receiving-strict-recovery-20261129 03c2cbc86aa7f9307a6c9f91174905a160263bf6
-          55 codex/t07-native-named-consumer-20261129 8cea1bd9fe6b4a7faaff371f8bdeb02e6e952d15
+          29 chore/GHA-250417-stepsecurity-remediation bba57d2cab14c71e4130657afe6d8ee28e586022
+          49 codex/archive-model-input-readiness-20261128 182b1cbfa4d264670dd78961fe0781827e6e65de
+          59 codex/t00-required-checks-receipt-20261129 7032f51a7c61ebac4e80cb21a389cc156fcf26d6
+          57 codex/t01-discovery-age-reconciliation-20261129 7da777b2b1176a8ca8dc8dc970312abf238f94ed
+          44 codex/t01-published-metadata-bridge-20261127 586a3b58135d0c7c30129ba989bfbe11743af253
+          28 codex/t01-scientific-prerequisites-20261125 8782b50df37fb9a4846475c90b2cb9112027be6a
+          61 codex/t05-methylgpt-artifact-readiness-20261129 9dceb6a81f2d874b0b9c635e151d30056907d6e8
+          46 codex/t05-model-assessment-20261128 5b11a3ed89b59589cf23814300e887b8fd2739f2
+          47 codex/t05-model-assessment-archive-20261128 99a1b2a3733c1477a399b367def114ba93c98cc7
+          64 codex/t05-model-core-preflight-20261129 3491581135a19aadddfb0c5d14882eda18106def
+          62 codex/t05-model-evaluation-boundary-20261129 32f5b6f6609e19134da75cf61c33c595b4f477b9
+          65 codex/t05-model-gene-coverage-20261129 e4915c093a0045afa444e90a4128c4858bad0734
+          63 codex/t05-model-reference-replay-20261129 834f0f6d23aaea3782c9821e8e079e4c6da4d643
+          50 codex/t05-pairing-readiness-20261128 636980b92af587f1f3cef080d6f72b9fcfd5dfbd
+          51 codex/t05-pairing-readiness-archive-20261128 22962325d429cbdc0479a88d6b8d2808398d8d3c
+          48 codex/t06-model-input-readiness-20261128 538a2e8750958c8ed0cbdd6fdda2114a1776a884
+          43 codex/t07-hm450-reference-annotation-20261127 beb0cea141a320269281f7edc1f27214479cb99c
+          24 codex/t07-native-control-semantics-20261125 2e23cf9e28cda26a07deadac8cd24a4320f19a37
+          60 codex/t07-native-receiving-closeout-20261129 470c41aa9217090c66792264f7685e3994b029b6
+          27 codex/t07-synthetic-regions-missingness-20261125 8b34fea30ee132fbfd0392ae55968fdcdf75baee
+          41 data/v01-public-source-replay-20261126 2bbadb0222ced47f4c559d9b4106616ab39ccbc8
+          78 docs/cellgemma-t06-plan-2026-12-02 709a0d563aef25531597fd1b48695be83e73d299
+          38 docs/codecov-canonical-rare-venomics-20261126 ed19bb6af84cefb1e20337469086edfbd4da5ce4
+          53 docs/comparative-venomics-20261129 7417db99c28da3d92f4a212c0273727178e62220
+          37 docs/cross-stream-capability-crosswalk-20261125 e9643a04508a6056e85bcf17dce5a2ac06eb8b95
+          31 docs/rare-venomics-streams-20261125 10dc00c27b568f426b59a6485839d51efc5c054d
+          82 docs/t06-preparation-receiving-2026-12-02 a945d3b3def8c1f3193a9321b65cb95ef8e141b6
+          36 docs/v01-acquisition-release-20261125 0730752ad77d28ed4d883b9633f67781a01e5f6e
+          39 docs/v01-clinical-source-reconciliation-20261126 dcc2da1e3b206ca2047f7c15185f49fbe24f61a2
+          45 docs/v01-preflight-closeout-20261127 1c02048fa161aa504d7efeafcd7e4d3431e14bed
+          58 docs/v02-source-feasibility-closeout-20261129 2c9a075b858de932541c594a0db6f1eac9140324
+          40 feat/v01-reviewed-public-metadata-20261126 3e0833c2a3a48850bbdbb4052cad71f55d0405e0
+          42 fix/v01-publication-history-20261127 f940893176cbca7ff2f6b8cd668c4c51447ede2d
+          71 literature/e4-prior-use-2026-11-30 91d2d95520139caa2b867771431d53dff6b176f5
+          70 literature/e4-transfer-refinement-2026-11-30 4c61109a352267a99dd10c27fb4df53864960f40
+          73 literature/t01-external-control-provenance-2026-11-30 d8d05a0239a953e217efe80a314b035eda0ab373
+          72 literature/v02-alatina-taxonomy-2026-11-30 3cb065bdbc67adb8cf78855c70ae07bd5a04c230
+          69 literature/watch-2026-11-30 91df04f220abbd746f103e529619289596f22470
+          80 research/t06-input-qualification-2026-12-02 4c755a4e12b5b74628745ff0cc1abf6728d007fd
+          81 research/t06-n1-benchmark-2026-12-02 6a3678e62602f193db39a172fe276cd757030035
+          79 research/t06-source-readiness-2026-12-02 0ca812aaad89e158b2af4d0c0b6b9fddac65ddb6
+          75 t01/hm450-epic-reference-preflight-2026-11-30 7ad9028772ec64cfeef3ddfd8a6b72993c0526b4
+          74 t07/limma-reference-axis-validation-2026-11-30 47bba22a0c05d67a0fcef3fe03be8dcf5a9e0117
+          66 v02/provenance-reconciliation-20261129 d957233d5001e7b542ff7fd36ac98526f96766f7
           APPROVED
           echo "Deleted: $count; retained after checks: $retained"
