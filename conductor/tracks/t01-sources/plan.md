@@ -145,3 +145,79 @@ Use the [bounded route and prior-art decision](../../../research/qualification/t
 ### 5 December — selected molecular and independence handoff
 
 The [dated QC/admission handoff](../../../research/qualification/t02-qc-admission-handoff-2026-12-05.md) consolidates existing evidence and outstanding collection-age, source-case/assay, participant/specimen/family, native-control and cross-study independence decisions. No row-level data acquired, declarations changed or independent replication inferred. The existing written-determination packet remains unsubmitted; require the actual authorised institutional decision. No clinical processing or outcome-derived labels.
+
+
+### 7 December — bounded molecular Silver projection (Phenopackets v2)
+
+Reuse the existing sample-contract and ontology-context consumers, not a new
+identity service. The [Phenopackets v2 documentation](https://phenopacket-schema.readthedocs.io/en/stable/phenopacket.html),
+[phenotypic features](https://phenopacket-schema.readthedocs.io/en/stable/phenotype.html),
+[biosample](https://phenopacket-schema.readthedocs.io/en/stable/biosample.html)
+and [metadata/resource definitions](https://phenopacket-schema.readthedocs.io/en/stable/metadata.html)
+distinguish individual observations, explicitly excluded features, physical
+biosamples and ontology versions. The [bounded synthetic receiving function](../../../scripts/molecular_silver.py)
+projects only declared synthetic individual observations with exact reviewed
+HPO mappings and explicitly present/excluded assertions. Disease-reference
+annotations are not individual observations. Uncertain, unmatched,
+unlinked or contradictory assertions remain held in a per-source audit;
+repeated concordant assertions produce one feature while preserving source
+evidence keys. A Biosample is a declared linked physical specimen, not a
+GEO assay/accession. A known absence is not inferred from missing features.
+The caller owns actual source and term evidence, active reference version,
+specimen linkage and source rights. The exact provided HPO subset is hash
+bound; that hash is not the full ontology release hash. No age, genomic
+interpretation, variants, diagnosis, clinical identities, input data loader
+or scientific admission is generated.
+
+This increment prepares T01.02b and a future T05 consumer without changing
+their existing milestones. The existing [ontology-source receipt](../../../research/qualification/ontology-source-receipt.md)
+continues to own the actual HPO/MONDO/HPOA reference pins. A production
+Phenopacket export will require actual admitted observations, the official
+v2 protobuf/schema validation route and exact source/reference acceptance.
+VRS normalisation must use the selected qualified reference and established
+GA4GH implementation; do not derive VRS IDs from HGVS string manipulation
+or assume the synthetic projection validates variant representation.
+
+Actual local TDD: missing-module RED, then six focused regression tests
+passed, including contradictory assertions, disease-reference separation,
+unknown mappings, mismatched subject, duplicate evidence/specimens and
+bad pins. Python 3.13.5, coverage 7.13.3, command
+`PYTHONPATH=scripts python -m coverage run --branch --source=molecular_silver -m unittest discover -s scripts/tests -p test_molecular_silver.py -q`
+followed by `python -m coverage report -m`: 66/66 statements and 28/28
+branch outcomes. Only invented individual/specimen fixtures and a fixture
+term subset were processed, not the actual HPO release or patient data.
+Exact tested blobs b05eaa0ce75f95155deb8032fd41733e0611b3f6 and
+16fd93fcdf87d3b52abe2194d9b97f274832c957. No new dependency; Python is the
+existing small receiving-script route, not a second Rust catalogue.
+Pinned local Ruff/full toolchain unavailable; require current-base hosted
+native hook, strict/privacy/dependency/provider checks, independent review
+and receiving-main verification. No change to scientific eligibility,
+cohort count, source rights, N1 or publication status.
+
+
+### 7 December — synthetic fixture history correction
+
+The current-base [Strict CI failure for #142](https://github.com/edithatogo/rare-venomics/actions/runs/47810552731)
+reported generic-api-key at test_molecular_silver.py line 93. The
+[shared history diagnostic](https://github.com/edithatogo/rare-venomics/actions/runs/47811350309)
+identified exactly one finding, rule generic-api-key, commit
+`062456ec3c64ca9c25827e7c88c33bd8eb7acfaf`, line 93; path SHA-256
+f2f8f72da099c9b2174bfa49a23387b58c295634b03c8d8fb63464eda27a6269
+matches the test path. Diagnostic ZIP 16056411284 was independently verified
+SHA-256 a56162b079fd45c78620f1d99d0e7e3adc180af936f6facdc7b651935ceec66a,
+CRC valid; all 261 harness tests passed. Inspection establishes an invented
+observation identifier, not a credential. Reuse the existing distinct
+ABSENT.source_key fixture; no production-code change. Local six tests passed
+again, 66/66 statements and 28/28 branch outcomes, Python 3.13.5. The
+current-source finding is addressed without suppressing the scanner.
+
+Because full-history scanning includes unmerged remote branches, a simple
+follow-up commit would retain the flagged ancestor. The initial offending
+commit is not an ancestor of main and no other open PR uses this owned branch.
+Re-author the exact current three-path #142 candidate on observed main
+`a5c9426b3f347f12f4e146195fe3eb4e8c48c869`, with this one fixture correction and receipt. Preserve the
+original head `b63e6530869fc496aad00f005b6c8e3149f31ae0` and original CI records in the PR history;
+replace only the unmerged PR ref using an expected-head guarded update.
+No rewrite of main, other branches, secret rule, ignore list or scan scope.
+Require actual clean history and staged privacy gates on the replacement
+and receiving main; no scientific or schema-conformance claim.
