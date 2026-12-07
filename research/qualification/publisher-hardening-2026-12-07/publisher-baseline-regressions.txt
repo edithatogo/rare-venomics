@@ -1,0 +1,88 @@
+test_rejects_untyped_manifest_and_invalid_object_contracts (test_publisher.Contracts.test_rejects_untyped_manifest_and_invalid_object_contracts) ... 
+  test_rejects_untyped_manifest_and_invalid_object_contracts (test_publisher.Contracts.test_rejects_untyped_manifest_and_invalid_object_contracts) (manifest={'schema_version': True, 'repo_id': 'edithatogo/rare-omics-atlas', 'release_id': '2026-11-22', 'objects': [{'path_in_repo': 'silver/metadata/note.txt', 'kind': 'metadata', 'source_path': 'note.txt', 'size_bytes': 9, 'sha256': 'd99f5c6a7787cafbdb79e10d5eeca9777b43042cb0fcfa6c6be4f567f288913e', 'redistribution_basis': 'Original project metadata'}]}) ... FAIL
+  test_rejects_untyped_manifest_and_invalid_object_contracts (test_publisher.Contracts.test_rejects_untyped_manifest_and_invalid_object_contracts) (manifest={'schema_version': 1.0, 'repo_id': 'edithatogo/rare-omics-atlas', 'release_id': '2026-11-22', 'objects': [{'path_in_repo': 'silver/metadata/note.txt', 'kind': 'metadata', 'source_path': 'note.txt', 'size_bytes': 9, 'sha256': 'd99f5c6a7787cafbdb79e10d5eeca9777b43042cb0fcfa6c6be4f567f288913e', 'redistribution_basis': 'Original project metadata'}]}) ... FAIL
+test_rejects_duplicate_json_keys_at_every_object_depth (test_publisher.Contracts.test_rejects_duplicate_json_keys_at_every_object_depth) ... 
+  test_rejects_duplicate_json_keys_at_every_object_depth (test_publisher.Contracts.test_rejects_duplicate_json_keys_at_every_object_depth) (duplicate='"schema_version": 1, "schema_version": 1') ... FAIL
+  test_rejects_duplicate_json_keys_at_every_object_depth (test_publisher.Contracts.test_rejects_duplicate_json_keys_at_every_object_depth) (duplicate='"schema_version": 2, "schema_version": 1') ... FAIL
+  test_rejects_duplicate_json_keys_at_every_object_depth (test_publisher.Contracts.test_rejects_duplicate_json_keys_at_every_object_depth) (duplicate='"size_bytes": 9, "size_bytes": 9') ... FAIL
+  test_rejects_duplicate_json_keys_at_every_object_depth (test_publisher.Contracts.test_rejects_duplicate_json_keys_at_every_object_depth) (duplicate='"size_bytes": 1, "size_bytes": 9') ... FAIL
+test_destination_created_after_final_check_is_not_overwritten (test_publisher.HubContracts.test_destination_created_after_final_check_is_not_overwritten) ... 
+  test_destination_created_after_final_check_is_not_overwritten (test_publisher.HubContracts.test_destination_created_after_final_check_is_not_overwritten) (collision='file') ... FAIL
+  test_destination_created_after_final_check_is_not_overwritten (test_publisher.HubContracts.test_destination_created_after_final_check_is_not_overwritten) (collision='symlink') ... FAIL
+
+======================================================================
+FAIL: test_rejects_untyped_manifest_and_invalid_object_contracts (test_publisher.Contracts.test_rejects_untyped_manifest_and_invalid_object_contracts) (manifest={'schema_version': True, 'repo_id': 'edithatogo/rare-omics-atlas', 'release_id': '2026-11-22', 'objects': [{'path_in_repo': 'silver/metadata/note.txt', 'kind': 'metadata', 'source_path': 'note.txt', 'size_bytes': 9, 'sha256': 'd99f5c6a7787cafbdb79e10d5eeca9777b43042cb0fcfa6c6be4f567f288913e', 'redistribution_basis': 'Original project metadata'}]})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2ed99f3a086b/acceptance-candidate/tools/hf-release/tests/test_publisher.py", line 65, in test_rejects_untyped_manifest_and_invalid_object_contracts
+    with self.subTest(manifest=manifest), self.assertRaises(publisher.ReleaseError):
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ReleaseError not raised
+
+======================================================================
+FAIL: test_rejects_untyped_manifest_and_invalid_object_contracts (test_publisher.Contracts.test_rejects_untyped_manifest_and_invalid_object_contracts) (manifest={'schema_version': 1.0, 'repo_id': 'edithatogo/rare-omics-atlas', 'release_id': '2026-11-22', 'objects': [{'path_in_repo': 'silver/metadata/note.txt', 'kind': 'metadata', 'source_path': 'note.txt', 'size_bytes': 9, 'sha256': 'd99f5c6a7787cafbdb79e10d5eeca9777b43042cb0fcfa6c6be4f567f288913e', 'redistribution_basis': 'Original project metadata'}]})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2ed99f3a086b/acceptance-candidate/tools/hf-release/tests/test_publisher.py", line 65, in test_rejects_untyped_manifest_and_invalid_object_contracts
+    with self.subTest(manifest=manifest), self.assertRaises(publisher.ReleaseError):
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ReleaseError not raised
+
+======================================================================
+FAIL: test_rejects_duplicate_json_keys_at_every_object_depth (test_publisher.Contracts.test_rejects_duplicate_json_keys_at_every_object_depth) (duplicate='"schema_version": 1, "schema_version": 1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2ed99f3a086b/acceptance-candidate/tools/hf-release/tests/test_publisher.py", line 77, in test_rejects_duplicate_json_keys_at_every_object_depth
+    with self.subTest(duplicate=duplicate), self.assertRaises(publisher.ReleaseError):
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ReleaseError not raised
+
+======================================================================
+FAIL: test_rejects_duplicate_json_keys_at_every_object_depth (test_publisher.Contracts.test_rejects_duplicate_json_keys_at_every_object_depth) (duplicate='"schema_version": 2, "schema_version": 1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2ed99f3a086b/acceptance-candidate/tools/hf-release/tests/test_publisher.py", line 77, in test_rejects_duplicate_json_keys_at_every_object_depth
+    with self.subTest(duplicate=duplicate), self.assertRaises(publisher.ReleaseError):
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ReleaseError not raised
+
+======================================================================
+FAIL: test_rejects_duplicate_json_keys_at_every_object_depth (test_publisher.Contracts.test_rejects_duplicate_json_keys_at_every_object_depth) (duplicate='"size_bytes": 9, "size_bytes": 9')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2ed99f3a086b/acceptance-candidate/tools/hf-release/tests/test_publisher.py", line 77, in test_rejects_duplicate_json_keys_at_every_object_depth
+    with self.subTest(duplicate=duplicate), self.assertRaises(publisher.ReleaseError):
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ReleaseError not raised
+
+======================================================================
+FAIL: test_rejects_duplicate_json_keys_at_every_object_depth (test_publisher.Contracts.test_rejects_duplicate_json_keys_at_every_object_depth) (duplicate='"size_bytes": 1, "size_bytes": 9')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2ed99f3a086b/acceptance-candidate/tools/hf-release/tests/test_publisher.py", line 77, in test_rejects_duplicate_json_keys_at_every_object_depth
+    with self.subTest(duplicate=duplicate), self.assertRaises(publisher.ReleaseError):
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ReleaseError not raised
+
+======================================================================
+FAIL: test_destination_created_after_final_check_is_not_overwritten (test_publisher.HubContracts.test_destination_created_after_final_check_is_not_overwritten) (collision='file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2ed99f3a086b/acceptance-candidate/tools/hf-release/tests/test_publisher.py", line 441, in test_destination_created_after_final_check_is_not_overwritten
+    self.assertRaisesRegex(publisher.ReleaseError, "destination appeared"),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ReleaseError not raised
+
+======================================================================
+FAIL: test_destination_created_after_final_check_is_not_overwritten (test_publisher.HubContracts.test_destination_created_after_final_check_is_not_overwritten) (collision='symlink')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2ed99f3a086b/acceptance-candidate/tools/hf-release/tests/test_publisher.py", line 441, in test_destination_created_after_final_check_is_not_overwritten
+    self.assertRaisesRegex(publisher.ReleaseError, "destination appeared"),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ReleaseError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.044s
+
+FAILED (failures=8)

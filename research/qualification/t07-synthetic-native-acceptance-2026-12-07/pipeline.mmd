@@ -1,0 +1,11 @@
+flowchart LR
+    Start([Start])
+    Receive["Verify source, inputs and Gold projection"]
+    Accepted["Retain passed outputs and interpretation"]
+    Rejected["Retain failure and hold acceptance"]
+    Finish([Finish])
+    Start --> Receive
+    Receive --> Accepted
+    Receive --> Rejected
+    Accepted --> Finish
+    Rejected --> Finish

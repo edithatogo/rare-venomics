@@ -1,0 +1,28 @@
+{
+  "fastjsonschema": "2.21.2",
+  "files": [
+    {
+      "git_blob": "efe0cfc1990950a715b7ca9648366fa2424ab0fa",
+      "path": "docs/research-experiment-evidence-standard.md",
+      "role": "standard",
+      "sha256": "a54951fc8a5c5f87b65fd9344617e3c38c4740356c1763aa7061bf7fca1f9e94"
+    },
+    {
+      "git_blob": "2ff1768199004e1eed3ec912cf796f32fe82ea83",
+      "path": "schemas/research-evidence-run.schema.json",
+      "role": "schema",
+      "sha256": "f731085fe2c57238276938f5ff61f25b0d0ed732d589683deb21f56dc507085e"
+    },
+    {
+      "git_blob": "30895c12141120b407f42a925e98475a9b8499d8",
+      "path": "scripts/research_evidence.py",
+      "role": "verifier_renderer",
+      "sha256": "2a086f3c33eb236a1fdcc402aa6b51d3fc0eccabd106b3edcbb8ea34ccf409cb"
+    }
+  ],
+  "python": "3.12.16",
+  "repository": "edithatogo/repository-standards",
+  "revision": "2806127b19b0f0d50a457586a553cf1b18c72351",
+  "schema_version": 1,
+  "scope": "Canonical envelope structure, definition fingerprint and deterministic diagram rendering; the central verifier does not open or authenticate artifact contents."
+}

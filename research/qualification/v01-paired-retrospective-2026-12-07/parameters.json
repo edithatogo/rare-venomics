@@ -1,0 +1,93 @@
+{
+  "acceptance_scope": "invented_software_acceptance_only",
+  "historical_evidence": {
+    "premerge_exact_consolidated_head_review_status": "not_verified",
+    "prior_retrospective_comment": "https://github.com/edithatogo/rare-venomics/pull/113#issuecomment-7481985936",
+    "prior_in_memory_oracle_driver_retained": false,
+    "prior_in_memory_oracle_machine_result_retained": false,
+    "receiving_strict_run": "https://github.com/edithatogo/rare-venomics/actions/runs/47813513728"
+  },
+  "historical_head": "b3e6f0d7970f5d46f37f378ad3e9485ddf1f72a1",
+  "historical_receiving_commit": "de4ba1d1b104d223f503ebe4d650d081e81f4cf1",
+  "oracle": {
+    "expectation_method": "Count exact correctness independently on selected reference keys; physically remove every unit in each group and recompute both correct totals.",
+    "expected_case_count": 12288,
+    "group_assignments": [
+      [
+        "g1",
+        "g1",
+        "g2"
+      ],
+      [
+        "g1",
+        "g2",
+        "g3"
+      ],
+      [
+        "g1",
+        "g1",
+        "g1"
+      ]
+    ],
+    "method_count": 2,
+    "negative_output_classes": [
+      "exact_agreement_delta",
+      "leave_one_group_out_delta_range",
+      "both_correct"
+    ],
+    "not_claimed": [
+      "complete arbitrary-input proof",
+      "independent parser validation",
+      "clinical performance",
+      "confidence interval"
+    ],
+    "prediction_combinations_per_group_assignment": 4096,
+    "prediction_states": [
+      "missing",
+      "explicit_null",
+      "correct_fact",
+      "wrong_subject"
+    ],
+    "properties": [
+      "exact_agreement_delta",
+      "whole_group_deletion_range",
+      "exact_paired_category_counts"
+    ],
+    "reference_states": [
+      "fact",
+      "explicit_null",
+      "fact"
+    ],
+    "units_per_case": 3
+  },
+  "original_test_count": 6,
+  "publication": "Small software fixtures, source and evidence remain in Git; no dataset publication or scientific admission is performed.",
+  "retained_source_revision": "11ce72351bfba6db344231129c95a7a182cfd4cc",
+  "schema_version": 1,
+  "source_lineage": {
+    "scripts/clinical_extraction_eval.py": {
+      "bytes": 7723,
+      "git_blob": "792310ada38f039abe10dfcca004b770b17aa12c",
+      "sha256": "2218e80b783b9453f16e727be7514464b39490c4bb0dac7b37f81221d2a470bb"
+    },
+    "scripts/tests/test_clinical_extraction_eval.py": {
+      "bytes": 5694,
+      "git_blob": "233a558cf13e6c2086a1e8430d4f80c3df8f34df",
+      "sha256": "487095a161bbd2f3992136d1c986760dc09b9f8b5f986b9f9ec89d6697b10c5e"
+    },
+    "scripts/tests/test_clinical_extraction_paired.py": {
+      "bytes": 4781,
+      "git_blob": "4f9aad184046660b102696d71212a6f291e61d7a",
+      "sha256": "f50d2e785fde8934dee6707433cb6028838093c8b76e459ad4b9cd34086f6052"
+    }
+  },
+  "standards": {
+    "dependency": "fastjsonschema==2.21.2",
+    "repository": "edithatogo/repository-standards",
+    "revision": "2806127b19b0f0d50a457586a553cf1b18c72351",
+    "schema_git_blob": "2ff1768199004e1eed3ec912cf796f32fe82ea83",
+    "schema_path": "schemas/research-evidence-run.schema.json",
+    "verifier_git_blob": "30895c12141120b407f42a925e98475a9b8499d8",
+    "verifier_path": "scripts/research_evidence.py"
+  }
+}

@@ -1,0 +1,10 @@
+flowchart LR
+    Start([Start])
+    Bind["Verify retained source identities"]
+    Replay["Replay six tests and independent oracle"]
+    Record["Record bounded evidence and scientific holds"]
+    Finish([Finish])
+    Start --> Bind
+    Bind --> Replay
+    Replay --> Record
+    Record --> Finish

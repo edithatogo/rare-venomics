@@ -65,3 +65,12 @@ G/H may proceed independently on nonoverlapping paths. Preserve all previous
 receipts and failure evidence, and never mark a scientific track completed from
 a synthetic check. Each batch's acceptance is an actual revision-bound
 workload plus required code gates, not this plan.
+
+## 7 December — observed acceptance before expansion
+
+The [dated engineering review](qualification/engineering-acceptance-2026-12-07.md)
+maps the sequence above to actual retained V01/T07 results, domain contracts and
+publisher hardening. The existing native harness and separate receiver are the
+implemented modular route; no generic lakehouse is added. Small invented Git
+fixtures preserve local replay, while HF preservation, selected production
+schemas, source rights and scientific admission retain their separate gates.

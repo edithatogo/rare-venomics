@@ -1,0 +1,69 @@
+{
+  "attempt_id": "local-retained-receiving-20261207-01",
+  "driver": {
+    "bytes": 7095,
+    "sha256": "2b7087ff4a36e4c9bfaf0e36d9fcaf9c8aec0c3408dff94187f4ed70d2f990c0"
+  },
+  "elapsed_seconds": 0.02974454200011678,
+  "execution_status": "passed",
+  "finished_at": "2026-12-07T13:18:47.800472+00:00",
+  "hf_preservation": "held",
+  "observations": {
+    "clinical_inference": false,
+    "frozen_regions": 5,
+    "gold_matches_prior_digest": true,
+    "independence": "not_assessed",
+    "n1_frozen": false,
+    "region_dispositions": {
+      "coordinate_conflict": 1,
+      "insufficient_common": 2,
+      "tested": 2
+    },
+    "retained_bytes": 30833,
+    "retained_files": 28,
+    "scientific_admission": false,
+    "verified_files": 26
+  },
+  "outputs": [
+    {
+      "bytes": 241,
+      "file": "result.json",
+      "role": "byte_receiving",
+      "sha256": "f63f531055d45488384fd676691ed7bb660a2c33ec728c109cfff734f42dedc5"
+    },
+    {
+      "bytes": 4014,
+      "file": "gold.json",
+      "role": "common_region_gold",
+      "sha256": "eb05d43f10ad76be387c20b72380ade93c62659d1c01c45537c31a156546192d"
+    }
+  ],
+  "parameters": {
+    "bytes": 1339,
+    "sha256": "f4aa6f66b5352e74f3b911d6a79bdd3b5f58a06b6592fcdaf9609888c1135262"
+  },
+  "publication_status": "not_published",
+  "receiver_sources": [
+    {
+      "bytes": 12102,
+      "git_blob": "f660c653455f68bfc2e6ee4e68145be0df24b666",
+      "path": "scripts/model_eval.py",
+      "sha256": "5ade926156da3480bce98d0817802f65d63327912eb3916b683c036c662bb607"
+    },
+    {
+      "bytes": 9586,
+      "git_blob": "d2da5cb326e74c8be29f1c04889f938589dde982",
+      "path": "scripts/named_artifact_receiving.py",
+      "sha256": "c3cb14ca26a8afd080c3b511f9f7e61e64a147630660001a73bbde0b34b832e1"
+    }
+  ],
+  "retained_input_manifest": {
+    "bytes": 15566,
+    "sha256": "f3d2a84b88448e3fef2a70ef1759e953791ccc5ca5d5fec2d14e1871b8ad428d"
+  },
+  "schema_version": 1,
+  "scientific_status": "not_assessed",
+  "scope": "synthetic_only",
+  "source_revision": "11ce72351bfba6db344231129c95a7a182cfd4cc",
+  "started_at": "2026-12-07T13:18:47.770721+00:00"
+}

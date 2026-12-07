@@ -138,7 +138,8 @@ def validate_manifest(value: object) -> None:
     if not isinstance(value, dict):
         raise ReleaseError("unsupported manifest schema")
     manifest = cast(dict[object, object], value)
-    if manifest.get("schema_version") != 1:
+    version = manifest.get("schema_version")
+    if type(version) is not int or version != 1:
         raise ReleaseError("unsupported manifest schema")
     if manifest.get("repo_id") != HUB_REPOSITORY:
         raise ReleaseError("manifest targets a different Hub repository")
@@ -184,7 +185,15 @@ def validate_manifest(value: object) -> None:
 
 
 def read_manifest(content: bytes) -> Manifest:
-    value: object = json.loads(content)
+    def unique_object(pairs: list[tuple[str, object]]) -> dict[str, object]:
+        result: dict[str, object] = {}
+        for key, value in pairs:
+            if key in result:
+                raise ReleaseError("manifest contains a duplicate object key")
+            result[key] = value
+        return result
+
+    value: object = json.loads(content, object_pairs_hook=unique_object)
     validate_manifest(value)
     # The validator above checks every field consumed by the publication path.
     return cast(Manifest, value)
@@ -255,7 +264,12 @@ def fetch_archive(path: Path, obj: ArchiveObject) -> None:
         verify_file(part, obj)
         if path.exists() or path.is_symlink():
             raise ReleaseError("source destination appeared during download")
-        part.rename(path)
+        # Publish exclusively even if the destination appears after the check.
+        # A rename could replace that object; no overwrite fallback is allowed.
+        try:
+            path.hardlink_to(part)
+        except FileExistsError as exc:
+            raise ReleaseError("source destination appeared during download") from exc
     finally:
         # Only remove the partial created by this invocation, never a pre-existing object.
         if created and part.exists():

@@ -1,0 +1,34 @@
+{
+  "clinical_inference": false,
+  "deterministic_outputs": {
+    "gold.json": "eb05d43f10ad76be387c20b72380ade93c62659d1c01c45537c31a156546192d",
+    "result.json": "f63f531055d45488384fd676691ed7bb660a2c33ec728c109cfff734f42dedc5"
+  },
+  "existing_attempt_refusal": {
+    "error_type": "FileExistsError",
+    "existing_bytes_unchanged": true,
+    "exit_code": 1
+  },
+  "n1_frozen": false,
+  "observed_at": "2026-12-07T13:27:30.319636+00:00",
+  "pre_formatting_output_bytes_unchanged": true,
+  "primary_and_repeat": [
+    {
+      "attempt_id": "local-retained-receiving-20261207-03",
+      "exit_code": 0
+    },
+    {
+      "attempt_id": "local-retained-receiving-20261207-04",
+      "exit_code": 0
+    }
+  ],
+  "schema_version": 1,
+  "scientific_admission": false,
+  "source_pin_rejection": {
+    "attempt_id": "source-pin-rejection-20261207-02",
+    "exit_code": 1,
+    "failure_receipt_and_log_retained": true,
+    "mutation": "one newline appended to scratch copy of pinned named_artifact_receiving.py",
+    "success_outputs_emitted": false
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "architecture": {
+    "bronze": [
+      "tools/hf-release/publisher.py",
+      "research/releases/2026-11-22/manifest.json"
+    ],
+    "extension_rule": "Select a real consumer and qualify its necessary source, representation, identity, unit, mapping-loss and output contracts; reuse existing modules where semantics fit.",
+    "gold_receiving_projection": "scripts/named_artifact_receiving.py",
+    "logical_medallion": true,
+    "named_numerical_consumer": "scripts/native_named_consumer.R",
+    "service_backed_lakehouse_or_universal_promotion_manager_implemented": false,
+    "silver_metadata_and_domain_contracts": [
+      "tools/catalogue",
+      "scripts/molecular_silver.py",
+      "scripts/venomics_dwc_context.py",
+      "scripts/clinical_cdm_route.py"
+    ]
+  },
+  "boundaries": {
+    "clinical_inference": false,
+    "code_licence_selected": true,
+    "dataset_licence_selected": false,
+    "domain_production_schema_certification_claimed": false,
+    "n1_frozen": false,
+    "new_dataset_or_ontology_admitted": false,
+    "new_dependency": false,
+    "new_model_service_or_workflow": false,
+    "official_owner_device_acceptance_claimed": false,
+    "parent_milestone_completed": false,
+    "scientific_admission": false
+  },
+  "code_licence": {
+    "canonical_text_copied_byte_identically": true,
+    "copyright_owner_invented": false,
+    "license_file": {
+      "bytes": 11358,
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "notice_file_added": false,
+    "official_text_provenance": {
+      "bytes": 11358,
+      "content_type": "text/plain",
+      "http_status": 200,
+      "observed_at_utc": "2026-12-07T13:40:31.822104+00:00",
+      "requested_url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+      "resolved_url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "package_metadata": [
+      {
+        "field": "package.license",
+        "path": "tools/catalogue/Cargo.toml",
+        "value": "Apache-2.0"
+      },
+      {
+        "field": "project.license",
+        "path": "tools/hf-release/pyproject.toml",
+        "value": "Apache-2.0"
+      }
+    ],
+    "scope": "Original project code only; source data, terminology, third-party code and imported artifacts retain their own licences, notices and restrictions.",
+    "selection": "Explicit repository-owner direction on 2026-12-07",
+    "spdx_id": "Apache-2.0",
+    "third_party_and_dataset_terms_modified": false
+  },
+  "date_timezone": "Australia/Brisbane",
+  "dependency_snapshot": {
+    "git_blob": "4b0c9c2b2746fa4917b924ef2bdc06b44e669051",
+    "milestone_count": 54,
+    "milestones_statuses_and_edges_modified": false
+  },
+  "evidence_bundles": [
+    {
+      "interpretation": {
+        "path": "research/qualification/v01-paired-retrospective-2026-12-07/interpretation.json",
+        "sha256": "3254188c694638f0115f453f8cd76287a2b42dd2bf9ebc5553548fc92480499a"
+      },
+      "name": "v01-paired-retrospective-2026-12-07",
+      "primary_result_digests": {
+        "paired_acceptance_result": "1ba8e2b2f3f19fd7c36d06e875f1892760862cd0e08f29b1d131c97a24c847a4"
+      },
+      "publication_status": "not_published",
+      "readme": "research/qualification/v01-paired-retrospective-2026-12-07/README.md",
+      "run": {
+        "path": "research/qualification/v01-paired-retrospective-2026-12-07/run.json",
+        "run_id": "sha256:f4e2199ae77f37082a6719734c54ae65cbc9df383f20c51e5022432f768e2b92",
+        "sha256": "2eb3cd188fe99b10608b4b9c02b57385d4d57423bdb4cf9e8b7f39a5c63d8662"
+      },
+      "scientific_status": "not_assessed"
+    },
+    {
+      "interpretation": {
+        "path": "research/qualification/t07-synthetic-native-acceptance-2026-12-07/interpretation.json",
+        "sha256": "49762cea38a43fbeab8f4916f14961d65b17b3a7851b667f7cd22522efd7d9ea"
+      },
+      "name": "t07-synthetic-native-acceptance-2026-12-07",
+      "primary_result_digests": {
+        "byte_receiving": "f63f531055d45488384fd676691ed7bb660a2c33ec728c109cfff734f42dedc5",
+        "common_region_gold": "eb05d43f10ad76be387c20b72380ade93c62659d1c01c45537c31a156546192d"
+      },
+      "publication_status": "not_published",
+      "readme": "research/qualification/t07-synthetic-native-acceptance-2026-12-07/README.md",
+      "run": {
+        "path": "research/qualification/t07-synthetic-native-acceptance-2026-12-07/run.json",
+        "run_id": "sha256:258c63ac672991cf3074cdc26cedd6e24667ec3c8e52d1620db1094fd84cfc39",
+        "sha256": "f50366c2210d8731cb583220f787b37821a09312f966a3ce519f480d266199a0"
+      },
+      "scientific_status": "not_assessed"
+    }
+  ],
+  "existing_remaining_acceptance": [
+    {
+      "exit": "Final exact-source hook/full/provider checks, independent review and receiving-main evidence; device evidence only for a workload requiring the documented fallback.",
+      "owner": "T00 CI integrator",
+      "plan": "conductor/tracks/t00-governance/plan.md"
+    },
+    {
+      "exit": "Selected source versions, access and source-specific rights, identity/independence, exclusions and applicable institutional decisions.",
+      "owner": "T01 and selected V01/V02/T06 source owners",
+      "plan": "conductor/tracks/t01-sources/plan.md"
+    },
+    {
+      "exit": "Scientifically justified QC, actual cohort ingestion, post-QC estimability, selected method/workload and analysis-specific N0/N1 with blinded replication; preserve failed QC evidence.",
+      "owner": "T07 method owner and T02 analysis owner",
+      "plan": "conductor/tracks/t07-backend-qualification/plan.md"
+    },
+    {
+      "exit": "Exact production schema/vocabulary release, semantic identity/unit mapping and loss/round-trip checks before production conformance or clinical evaluation claims.",
+      "owner": "Selected domain consumer",
+      "plan": "research/interoperability.md"
+    },
+    {
+      "exit": "Actual authorised source-bound transfer, immutable full-object read-back, accurate notices and estate reconciliation; preserve the existing metadata subset.",
+      "owner": "T09 implementer and authenticated route operator",
+      "plan": "conductor/tracks/t09_hf_medallion_20261122/plan.md"
+    }
+  ],
+  "hf_preservation": {
+    "default_preservation_route_retained": true,
+    "full_t09_three_archive_mirror_completed": false,
+    "new_bundles_publication": "held_not_published",
+    "observed_remote_inventory": {
+      "contents": "Metadata, catalogue records and documentation; no raw archive or V01 release paths in the complete listing.",
+      "dataset_licence_metadata": "other",
+      "entry_count": 23,
+      "file_count": 15,
+      "last_modified": "2026-11-22T12:07:47.000Z",
+      "observed_at_utc": "2026-12-07 13:39:06 UTC",
+      "path": "research/qualification/engineering-acceptance-2026-12-07/hf-inventory.json",
+      "recursive_listing_complete": true,
+      "repository": "edithatogo/rare-omics-atlas",
+      "revision": "3f1cb8e64d8e31e7e40773441ba6266714569d05",
+      "scope": "Metadata/path inventory only; not payload download, hash verification or immutable full-object read-back.",
+      "sha256": "e4ec902a0e3989ac304310af09d4f02fe5949ac1fe8829e92b9f2799ad9853fb"
+    },
+    "small_git_regression_fixtures_are_full_hf_transfer": false,
+    "source_linked_bronze_remains_usable_for_separately_eligible_technical_work": true,
+    "v01_six_object_release_published_by_this_work": false
+  },
+  "historical_review": {
+    "current_assurance": "persisted_retrospective_exact_source_replay_and_independent_finite_oracle",
+    "final_combined_head": "b3e6f0d7970f5d46f37f378ad3e9485ddf1f72a1",
+    "historical_chronology_rewritten": false,
+    "pr": 113,
+    "premerge_exact_final_head_independent_review": "not_verified",
+    "receiving_commit": "de4ba1d1b104d223f503ebe4d650d081e81f4cf1"
+  },
+  "human_review": {
+    "path": "research/qualification/engineering-acceptance-2026-12-07.md",
+    "sha256": "5c9ef8c7db62e79cb9a832922456fde065195a23413fa18ec7b4182cc45b31f6"
+  },
+  "live_status_authority": "conductor/dependencies.json",
+  "local_verification": {
+    "final_integration_evidence": "The integrating PR owns exact-current-head native-hook/full/provider/specialised checks, independent review and separate receiving-main receipt.",
+    "full_frozen_repository_qualification_claimed": false,
+    "merge_claimed": false,
+    "publisher": {
+      "baseline_failing_subcases": 8,
+      "baseline_regression_methods": 3,
+      "changed_production_executable_lines_covered": 15,
+      "changed_production_executable_lines_total": 15,
+      "evidence": "research/qualification/publisher-hardening-2026-12-07/publisher-hardening.json",
+      "failed": 0,
+      "passed": 35
+    },
+    "stable_integration": {
+      "binding_and_current_receiver_tests": 2,
+      "concurrent_draft_hash_failure_preserved_in_receipt": true,
+      "evidence": "research/qualification/engineering-acceptance-2026-12-07/integration-tests-stable.json",
+      "failed": 0,
+      "oracle_tests": 2,
+      "original_v01_tests": 6,
+      "passed": 10,
+      "python": "3.12.16"
+    }
+  },
+  "publisher_repairs": [
+    "Exact integer schema version 1; reject boolean and floating-point equivalents.",
+    "Reject duplicate JSON object keys recursively before manifest validation.",
+    "Publish verified local archive bytes with an exclusive hard link; preserve a competing destination and remove only the owned partial; no overwrite rename fallback.",
+    "Update only the operational reviewed-publisher pin; preserve the historical baseline pin and original publication records."
+  ],
+  "record_mode": "retrospective",
+  "record_type": "dated_engineering_acceptance_review",
+  "review_date": "2026-12-07",
+  "schema_version": 1,
+  "scope": "existing_consumers_and_invented_software_acceptance_only",
+  "source_baseline": "11ce72351bfba6db344231129c95a7a182cfd4cc",
+  "supporting_files": [
+    {
+      "bytes": 5507,
+      "path": "research/qualification/publisher-hardening-2026-12-07/publisher-hardening.json",
+      "sha256": "693a6ba74c4e8237d70d5e8fed12aabafee26ad25930eb8cf703a8644102e781"
+    },
+    {
+      "bytes": 9390,
+      "path": "research/qualification/publisher-hardening-2026-12-07/publisher-baseline-regressions.txt",
+      "sha256": "2b9de3fd0bd8823606985d39544792e4bb9589609b7033c3de3f98e3a12afb03"
+    },
+    {
+      "bytes": 5145,
+      "path": "research/qualification/publisher-hardening-2026-12-07/publisher-tests.txt",
+      "sha256": "81b13a8f99c6ebf9d5d5f5643c94b47a91166d6baac3fa291c20c9a007c447de"
+    },
+    {
+      "bytes": 1596,
+      "path": "research/qualification/engineering-acceptance-2026-12-07/integration-tests-stable.json",
+      "sha256": "31ea04d8ed32809eaa76c343c4d3a1c86182877a340a45db8743c0c590aa8c26"
+    },
+    {
+      "bytes": 1627,
+      "path": "research/qualification/engineering-acceptance-2026-12-07/integration-tests-stable.log",
+      "sha256": "acfed0d8df8393a058408e18acb4e046005d2f42d150dbee0dd440fe48d690c5"
+    },
+    {
+      "bytes": 12164,
+      "path": "research/qualification/engineering-acceptance-2026-12-07/hf-inventory.json",
+      "sha256": "e4ec902a0e3989ac304310af09d4f02fe5949ac1fe8829e92b9f2799ad9853fb"
+    }
+  ]
+}

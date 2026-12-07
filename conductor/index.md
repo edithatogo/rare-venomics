@@ -34,6 +34,7 @@ The owner authorises continued bounded implementation, API catalogue and GitHubâ
 - [Current identity and covariate source evidence](../research/qualification/t01-identity-covariates-2026-11-23.md)
 - [Clinical journal routing](../research/journals.md)
 - [Actual Hub metadata publication and remaining raw transfer](../research/qualification/hf-metadata-publication-2026-11-22.md)
+- [7 December engineering acceptance review](../research/qualification/engineering-acceptance-2026-12-07.md)
 
 ## Scientific streams
 

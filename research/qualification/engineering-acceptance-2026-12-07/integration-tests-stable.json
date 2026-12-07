@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "scope": "focused_local_software_acceptance",
+  "source_baseline": "11ce72351bfba6db344231129c95a7a182cfd4cc",
+  "command": [
+    "/workspace/scratch/2ed99f3a086b/acceptance-tools/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "scripts/tests",
+    "-v"
+  ],
+  "cwd": "/workspace/scratch/2ed99f3a086b/acceptance-candidate",
+  "started_at": "2026-12-07T13:28:47.695586+00:00",
+  "completed_at": "2026-12-07T13:28:48.636043+00:00",
+  "elapsed_seconds": 0.940463,
+  "exit_code": 0,
+  "test_count": 10,
+  "log_sha256": "acfed0d8df8393a058408e18acb4e046005d2f42d150dbee0dd440fe48d690c5",
+  "source_sha256": {
+    "scripts/tests/test_acceptance_evidence.py": "e0f9a45dd243609f3ca2ef355d482be56560eee444b35a654906346597e1f80a",
+    "scripts/tests/test_clinical_extraction_paired_oracle.py": "5b6436b37799c77b66113061948bc861bb7bd6e8c75099779b5368aba80988b4",
+    "scripts/clinical_extraction_eval.py": "2218e80b783b9453f16e727be7514464b39490c4bb0dac7b37f81221d2a470bb",
+    "scripts/named_artifact_receiving.py": "c3cb14ca26a8afd080c3b511f9f7e61e64a147630660001a73bbde0b34b832e1",
+    "scripts/model_eval.py": "5ade926156da3480bce98d0817802f65d63327912eb3916b683c036c662bb607"
+  },
+  "full_frozen_strict_run": false,
+  "scientific_acceptance": false,
+  "limitations": [
+    "Partial exact-source working snapshot; pinned full native-hook and receiving-main checks remain separate.",
+    "Initial concurrent snapshot check observed a stale T07 protocol hash while its author updated the draft; this result checks the final declared-stable snapshot."
+  ]
+}
