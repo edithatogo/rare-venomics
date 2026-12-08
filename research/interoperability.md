@@ -155,3 +155,7 @@ Athena-slice completeness, production DDL/ETL/DQD conformance, official
 schema acceptance for other domains, source-supported patient/visit
 identity or scientific admission. Keep domain-specific qualification at
 each existing consumer and all source/use, institutional and N1 gates.
+
+## 9 December — assay-aware and borrowed numerical interfaces
+
+The [system architecture](methylation-system-architecture.md) defines one identity/status/provenance envelope with separate array, short-read count and long-read modification payloads. The [workspace proposal](contracts/sesame-rs-workspace.md) provides requested meth-* crates and checked faer borrowed views. Use exact compatible FP64 contiguous slice for existing named limma v1, integer count-aware inference for sequencing; do not flatten counts to M-values. Arrow validity, IEEE NaN, masked/no-call/unmeasured/structural status and original observations remain distinct. R SigDF/RGChannelSet, SummarizedExperiment/BSseq, Python AnnData/H5AD, Arrow/Parquet and optional Zarr require actual axis/roundtrip/copy qualification. Keep file-based exchange until direct link is qualified. Per-observation precision weights are separately calibrated M-scale data, not detection p or arbitrary posterior variance; current named v1 cannot consume them. No implicit FFI, mandatory heavy dependency or scientific contract change.
