@@ -133,6 +133,10 @@ jobs:
           git -C "$work/source" submodule update --init --recursive
           test "$(git -C "$work/source/YAME" rev-parse HEAD)" = e1e7b38e9f3b67981a78b1116e7312864677d69d
           make -C "$work/source" CURL=0 -j2 sesame > artifacts/sesame-full/build.log 2>&1
+          curl --fail --silent --show-error --proto '=https' --max-time 120 --max-filesize 4583258 \
+            https://raw.githubusercontent.com/zhou-lab/InfiniumAnnotation/678acbeddfb746c1ddfa24c5c1ca9f5197a61ee2/HM450/HM450.ordering.tsv.gz \
+            -o "$work/C_ordering.tsv.gz"
+          printf '%s  %s\n' 'e659fe9983df66a20eacff97b98dd08e225963cead5d512d11d6c38a7e9136f6' "$work/C_ordering.tsv.gz" | sha256sum -c -
           # Generate complete R annotation mask vectors independently, not by
           # selecting any of the observed discordant probes.
           docker pull bioconductor/bioconductor_docker@sha256:67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f
