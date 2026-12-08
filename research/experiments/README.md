@@ -192,3 +192,7 @@ denominator. Do not revise a scientific N1 after seeing held outcomes. A new
 scientific adapter requires its existing track's source, method and N0/N1
 acceptance; successful transport cannot supply them. No journal submission or
 N3 claim is selected by this engineering plan.
+
+## 8 December — maximalist Bronze increment
+
+[Source queue](../qualification/bronze-methylation-acquisition-2026-12-08.json) selects six extra catalogue accessions and fourteen prior comparators for bounded actual source qualification. New storage-only registered release `2026-12-08-methylation-reference-leads` preserves source queue, three original nonindividual EpiSignaLR BED software reference files, MIT licence and notice; no patient/training data, raw arrays or sequence files. Exact byte pins and source-specific rights/hosting before further original-file transfers. No new scientific cell or automatic admission. Existing 16 historical releases unchanged. [Cross-measurement plan](../qualification/cross-measurement-integration-2026-12-08.md).

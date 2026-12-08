@@ -118,6 +118,12 @@
       "manifest": "research/releases/2026-12-08-reconciliation-notices/manifest.json",
       "manifest_sha256": "65394ba3aee0ee854b1d033b0da0c0e525fa704c97e7f760715abe2fcd3e6500",
       "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-methylation-reference-leads",
+      "manifest": "research/releases/2026-12-08-methylation-reference-leads/manifest.json",
+      "manifest_sha256": "0100147b84b30c7e1568145529ce4037fcfbf54b38f6055213577ace1b54fc89",
+      "mode": "publish"
     }
   ],
   "registered_dataset_count": 29,
@@ -311,7 +317,7 @@
     },
     {
       "accession": "GSE221644",
-      "source_context": "Aicardi-Gouti\u00e8res PBMC EPIC",
+      "source_context": "Aicardi-Goutières PBMC EPIC",
       "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE221644",
       "rights_registry_pointer": "/datasets/11",
       "metadata_release": "2026-11-22-metadata-subset",
@@ -1071,6 +1077,26 @@
         "T05.regulatory_model_eval"
       ],
       "registered_release": null
+    },
+    {
+      "source_id": "Methylation_source_discovery_and_frozen_reference_regions",
+      "artifact_scope": "Project-authored candidate inventory, three nonindividual EpiSignaLR BED software assets and original MIT notice",
+      "release_selection": "registered_publish",
+      "reason": "Storage-only exact source pin; no training data/raw human measurements; publication and readback pending",
+      "source_evidence": [
+        {
+          "path": "research/qualification/bronze-methylation-acquisition-2026-12-08.json"
+        },
+        {
+          "path": "research/releases/2026-12-08-methylation-reference-leads/manifest.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T01.reference_assets"
+      ],
+      "registered_release": "2026-12-08-methylation-reference-leads",
+      "original_files": 4,
+      "original_bytes": 159846
     }
   ],
   "publication_receipt": "research/qualification/acquisition-admission-2026-12-08/receipt.json",
