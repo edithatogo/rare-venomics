@@ -554,7 +554,7 @@ class TransportTests(unittest.TestCase):
         received = transport.inspect_input(self.hub, self.plan, self.release, self.hub.head, SOURCE)
         with (
             patch.object(transport, "inspect_input", return_value=received),
-            patch.object(self.hub, "get_paths_info", side_effect=AssertionError("redundant metadata")),
+            patch.object(self.hub, "get_paths_info", side_effect=AssertionError),
         ):
             result = transport.download_input(
                 self.hub, self.plan, inventory, self.release, self.work / "new", SOURCE
