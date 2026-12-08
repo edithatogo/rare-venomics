@@ -1,0 +1,26 @@
+# SRS-01 — first executable invented IDAT conformance corpus
+
+9 December 2026. First bounded implementation/qualification increment under [SeSAMe.rs](../sesame-rs-roadmap.md) and the [direct comparator plan](sesame-rs-comparators-2026-12-09.json). This is a test-only fixture generator and independent byte-level known-answer tests, not a new parser, Rust crate, native comparator run, or scientific acceptance. Use existing Strict harness discovery. No new runtime or test dependency, real arrays, source redistribution, or new scientific milestone.
+
+## Exact scope
+
+- 24 deliberately tiny invented IDAT v3 objects, 11 numeric-accept cases (three ordered addresses per file), 13 defensive-policy reject cases; 3270 total generated payload bytes including one gzip member.
+- Integer edge values (including 0 and uint16 max), directory permutation while physical count-field order stays first, plain/gzip equality, metadata lengths 127/128/255/256 and two five-field RunInfo records.
+- Actual wire mutations: malformed magic/header/version, missing SD, duplicate mean field, negative/past-end/header offsets, overlapping fields, truncated beads, zero or implausibly large count, duplicate address. These are prospective SeSAMe.rs validation requirements, not assertions that every predecessor rejects them.
+- Three explicit paired-file cases (correct pair, same addresses in different order, wrong addresses). Individual numeric-file validity does not confer paired identity. Never silently re-order the proposed default contract.
+- A new output directory only, deterministic case manifest, SHA-256 and byte counts, no overwrite, no fabricated measured rows for malformed inputs. All identifiers and measurements invented.
+
+The generator uses independently selected integer known answers and documented binary layout from [C reader at f6713747](https://github.com/zhou-lab/sesame/blob/f6713747181764e0b7a97b64c3c0d52ab9d82703/src/idat.c) and [illuminaio reference at ee4950a9](https://github.com/HenrikBengtsson/illuminaio/blob/ee4950a9d30d6687f394eae61c3c552554678404/R/readIDAT_nonenc.R). No source copied. C public API intentionally skips metadata; numeric agreement and full metadata agreement are different tests. The prior [Cyanea source audit](rust-backend-search-2026-11-22.md) pin 5d39b14357064efcfb918b1192e2f26d28b81ece remains a reuse candidate: directory order, invalid offsets, mandatory arrays, variable-length strings and RunInfo findings are not yet executed failures. Reuse it before writing a new reader. Use actual C idat-dump and R readIDAT known-answer comparison next, then unmodified pinned Cyanea with a minimal test-only Rust adapter. Run malformed cases with bounded process resource/time limits; do not expose an unbounded allocation challenge to R. Report native error, crash, timeout, unsupported metadata, accepted incomplete output, wrong result, and unexpected acceptance separately; preserve exact full rows and no implicit fallback. No raw-array GPU/TPU.
+
+## Actual development evidence
+
+Test-first: written independent byte-level test file before generator. Actual first local unittest discovery exited nonzero with ModuleNotFoundError (module absent). Implemented fixture generator; five focused tests passed. Added independent negative wire-mutation assertions and deterministic fixed-mtime, stored-compression gzip fixture; final six tests passed in 0.007 s using Python 3.13.5. Actual local commands from an isolated directory:
+
+```sh
+python -m unittest discover -s scripts/tests -p test_idat_conformance_cases.py -v
+python scripts/tests/idat_conformance_cases.py /path/to/new-corpus
+```
+
+The final local generated manifest SHA-256 is 08822ce72111b455886b2f4885e705a669e8350cd881f7e4e6c7a21ce0095f45 (local Python/gzip environment; do not assume compressed bytes across arbitrary library versions). Generator exact Git blob 23b97e414fd7fe826531434a20c580a7b8fa3e6e / SHA-256 09c2ac08b201a9d0ec33e734f433dfe8c409751acfec9f7ae5e3c723095d9235; test exact Git blob 5cd44c4ef63a763016de64558259cf46b69ae0a4 / SHA-256 6360ff4393db78bd392e8bccb19c7deb277c26db2325d4cf00068a8158651abc. Six tests cover numeric rows, metadata boundaries, explicit rejection dispositions, independently checked malformed wire bytes, pair identity differences, deterministic manifest and no-overwrite. Reuse these immutable inputs for later direct native comparisons.
+
+Local pinned full checkout/toolchain, Ruff, Rust, and R are unavailable; registry DNS unresolved and no connected Desktop Commander device. No actual Rust/FFI/faer/Arrow build, native C or R reader comparison, real IDAT, weighted fit, accelerator, clinical QC, or scientific admission is claimed. Hosted exact-head Strict/native-hook/privacy/dependency/Codecov and independent review required before receiving this bounded fixture increment; actual reader conformance separate. First native contract and storage/workspace work remain open, no new dependency or new solver. T07 retains the existing comparator sequence, T01/T09 source/rights and preservation, limma LM02 producer. No changes to other writers' branches, existing graph, workflow or publisher. Retain future cleared outputs via existing trusted publication route only after exact manifest review.
