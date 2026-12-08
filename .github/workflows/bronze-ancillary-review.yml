@@ -1,0 +1,133 @@
+name: Remaining original archive ancillary review
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/bronze-ancillary-review.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ancillary-review:
+    if: github.repository_id == '1467227964' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964 && github.base_ref == 'main') || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        accession: [GSE104812, GSE120428, GSE125367, GSE128801, GSE132181, GSE152427, GSE167230, GSE221644, GSE269416, GSE27097, GSE62219, GSE66552, GSE74432, GSE83334, GSE86829, GSE86831, GSE92577, GSE92579]
+    env:
+      ACCESSION: ${{ matrix.accession }}
+      PYTHONPATH: tools/hf-release
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Inspect only ancillary members of the exact previously received public archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p artifacts/ancillary-review
+          python3 - <<'PY'
+          import collections
+          import gzip
+          import hashlib
+          import json
+          import os
+          import re
+          import tarfile
+          import tempfile
+          import time
+          from pathlib import Path, PurePosixPath
+          import publisher as pub
+
+          accession=os.environ["ACCESSION"]
+          if not re.fullmatch(r"GSE[0-9]+",accession):
+              raise ValueError("invalid fixed accession")
+          started=time.monotonic()
+          receipt={"schema_version":1,"scope":"public source archive ancillary type and notice triage only",
+              "accession":accession,"source_revision":os.environ["GITHUB_SHA"],"run_id":os.environ["GITHUB_RUN_ID"],
+              "status":"failed","scientific_admission":False,"publication":False,"ancillary":[]}
+          try:
+              pins=json.loads(Path("research/qualification/bronze-methylation-receiving-2026-12-08.json").read_text())
+              pin,=[x for x in pins["files"] if x["accession"]==accession and x["file"]==accession+"_RAW.tar"
+                   and x["publication_selection"]!="selected_original_exact_bytes_only"]
+              obj={"kind":"source_archive","accession":accession,"source_url":pin["source_url"],
+                   "cache_path":pin["file"],"path_in_repo":"bronze/geo/"+accession+"/"+pin["file"],
+                   "size_bytes":pin["size_bytes"],"sha256":pin["sha256"],
+                   "redistribution_basis":"Read-only exact public source review; not publication approval"}
+              receipt["archive_sha256"]=obj["sha256"]
+              receipt["archive_bytes"]=obj["size_bytes"]
+              with tempfile.TemporaryDirectory(dir=os.environ["RUNNER_TEMP"]) as tmp:
+                  archive=Path(tmp)/obj["cache_path"]
+                  pub.fetch_archive(archive,obj)
+                  counts=collections.Counter()
+                  seen=set()
+                  with tarfile.open(archive,"r:") as tar:
+                      for member in tar:
+                          name=PurePosixPath(member.name)
+                          if name.is_absolute() or ".." in name.parts or str(name) in seen or not (member.isfile() or member.isdir()):
+                              raise ValueError("unsafe or duplicate member")
+                          seen.add(str(name))
+                          if not member.isfile():
+                              continue
+                          counts["files"]+=1
+                          lower=name.name.lower()
+                          if lower.endswith((".idat",".idat.gz")):
+                              counts["idat"]+=1
+                              continue
+                          stream=tar.extractfile(member)
+                          if stream is None:
+                              raise ValueError("unreadable ancillary member")
+                          with stream:
+                              digest=hashlib.sha256()
+                              while chunk:=stream.read(1024*1024):
+                                  digest.update(chunk)
+                          # Do not emit arbitrary member names, header labels,
+                          # measurement rows or notice text in public logs.
+                          with tar.extractfile(member) as stream:
+                              if lower.endswith(".gz"):
+                                  with gzip.GzipFile(fileobj=stream) as gz:
+                                      head=gz.read(65536)
+                              else:
+                                  head=stream.read(65536)
+                          known_ext=next((e for e in (".txt.gz",".csv.gz",".tsv.gz",".xlsx",".xls",".pdf",".txt",".csv",".tsv",".xml",".json",".gz",".md") if lower.endswith(e)),"other")
+                          text=head.decode("utf-8",errors="ignore")
+                          notice_named=bool(re.search(r"(readme|licen[cs]e|copying|terms|notice|disclaimer)",lower))
+                          technical_table=bool(re.search(r"(probe.?id|ilmnid|detection.?p|methylated|unmethylated|signal|beta.?value|intensity)",text[:4096],re.I))
+                          possible_metadata=bool(re.search(r"(patient|participant|diagnosis|phenotype|birth.?date|ethnicity|address|email|consent)",text[:4096],re.I))
+                          possible_terms=bool(re.search(r"(redistribut|copyright|licen[cs]e|permission|noncommercial|non-commercial|restricted|controlled access)",text[:4096],re.I))
+                          receipt["ancillary"].append({"member_name_sha256":hashlib.sha256(member.name.encode()).hexdigest(),
+                              "member_bytes":member.size,"member_sha256":digest.hexdigest(),"extension_class":known_ext,
+                              "prefix_bytes_examined":len(head),"notice_named":notice_named,
+                              "technical_table_markers":technical_table,"possible_metadata_markers":possible_metadata,
+                              "possible_terms_markers":possible_terms,
+                              "disposition":"review_required_no_automatic_release"})
+                  expected=pin["format"]
+                  if counts["files"]!=expected["files"] or counts["idat"]!=expected["idat"] or len(receipt["ancillary"])!=counts["files"]-counts["idat"]:
+                      raise ValueError("archive inventory differs from prior actual receipt")
+                  receipt["counts"]=dict(counts)
+              receipt["status"]="ancillary_triage_observed"
+              receipt["limitations"]="Exact archive and all ancillary member byte hashes; only bounded decoded prefix inspected for type/notice hints. No row-level disclosure review or licence inference. Any actual restriction or ambiguous ancillary content remains held."
+          except Exception as exc:
+              receipt["failure_type"]=type(exc).__name__
+              raise SystemExit(1) from None
+          finally:
+              receipt["elapsed_seconds"]=time.monotonic()-started
+              Path("artifacts/ancillary-review/receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
+          PY
+      - name: Retain only aggregate ancillary review receipt
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ancillary-review-${{ matrix.accession }}-${{ github.sha }}
+          path: artifacts/ancillary-review/receipt.json
+          if-no-files-found: error
+          retention-days: 14
