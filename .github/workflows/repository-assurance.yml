@@ -42,13 +42,14 @@ jobs:
         with:
           persist-credentials: false
       - name: Audit tracked workflow definitions without elevated SARIF privileges
-        uses: zizmorcore/zizmor-action@dc57e305f08a25141d9b9f7c4ce7e4d72208d732 # central reviewed action
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
         with:
           version: '1.33.1'
           advanced-security: 'false'
           annotations: 'true'
           online-audits: 'false'
           collect: 'workflows'
+          strict-collection: 'true'
   opengrep-python:
     name: Python SAST qualification
     # Existing central provisional gate; not yet a branch-required context.
