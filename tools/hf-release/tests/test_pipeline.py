@@ -548,6 +548,30 @@ class TransportTests(unittest.TestCase):
                 self.hub, self.plan, inventory, self.release, destination, SOURCE
             )
 
+    def test_selected_download_uses_verified_release_pin_not_repeated_remote_metadata(self):
+        self.hub.seed_payloads(self.payloads())
+        inventory = self.inventory()
+        received = transport.inspect_input(self.hub, self.plan, self.release, self.hub.head, SOURCE)
+        with (
+            patch.object(transport, "inspect_input", return_value=received),
+            patch.object(self.hub, "get_paths_info", side_effect=AssertionError("redundant metadata")),
+        ):
+            result = transport.download_input(
+                self.hub, self.plan, inventory, self.release, self.work / "new", SOURCE
+            )
+        self.assertEqual(result["status"], "downloaded_verified")
+        self.assertEqual((self.work / "new/native-named/summary.tsv").read_bytes(), self.data)
+        corrupt = self.work / "corrupt"
+        corrupt.write_bytes(self.data + b"extra")
+        with (
+            patch.object(transport, "inspect_input", return_value=received),
+            patch.object(pub, "public_download", return_value=corrupt),
+            self.assertRaisesRegex(pub.ReleaseError, "downloaded input hash mismatch"),
+        ):
+            transport.download_input(
+                self.hub, self.plan, inventory, self.release, self.work / "bad", SOURCE
+            )
+
     def test_download_rejects_unverified_selection_revision_and_consumer(self):
         self.hub.seed_payloads(self.payloads())
         inventory = self.inventory()
