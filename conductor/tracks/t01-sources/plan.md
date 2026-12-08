@@ -261,3 +261,7 @@ public storage. Exact-head hosted acceptance is still required for the new code.
 ## 8 December — receive exact 33-file acquisition
 
 [Normalized receiving](../../../research/qualification/bronze-methylation-receiving-2026-12-08.json) verifies 20 source series and 33 files, 27.825 GB of ephemeral source transfer; actual output publication separate. [Ponytail receiving](../../../research/qualification/ponytail-bronze-receiving-2026-12-08.md) and [first-wave exact notice](../../../research/releases/2026-12-08-methylation-originals-wave1/NOTICE.md) register only two source-specific unchanged original archives; other 31 pending exact release review. No N1 or production QC change. Do not refetch the complete portfolio merely to regenerate hashes.
+
+## 9 December — received platform ancillary identity and next bounded archive wave
+
+[Source-specific receiving and release review](../../../research/qualification/bronze-platform-source-release-review-2026-12-09.json): all 6 independent official GEO platform objects match all 45 ancillary occurrences in 18 TARs. Select four exact original source archives (3.347 GB) using [wave 3 notice](../../../research/releases/2026-12-09-methylation-originals-wave3/NOTICE.md), stacked after actual wave 2 receipt. No separate manufacturer-only rehosting, inferred linkage, scientific admission or N1 change. Remaining source files have explicit dispositions and serial resource bounds.
