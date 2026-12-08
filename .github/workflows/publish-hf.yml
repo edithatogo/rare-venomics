@@ -16,11 +16,11 @@ on:
         default: '2026-11-22'
         options: ['2026-11-22', '2026-11-25-v01']
       target:
-        description: Reviewed hosted pipeline, V01 metadata, or registered device
+        description: Reviewed hosted pipeline, estate correction, V01 metadata, or registered device
         required: true
         type: choice
         default: hosted-pipeline
-        options: [hosted-pipeline, hosted-v01, macos-arm64, windows-x64, linux-x64]
+        options: [hosted-pipeline, hosted-estate, hosted-v01, macos-arm64, windows-x64, linux-x64]
 permissions:
   contents: read
 concurrency:
@@ -329,5 +329,180 @@ jobs:
           path: |
             ${{ runner.temp }}/v01-oidc-dry-run.json
             ${{ runner.temp }}/v01-oidc-upload.json
+          if-no-files-found: error
+          retention-days: 14
+
+  # oidc-estate-row-initial-activation-2026-12
+  # One reviewed atlas-row correction, in a different resource-scoped credential.
+  hosted-estate:
+    if: >-
+      github.repository_id == '1467227964' &&
+      github.repository == 'edithatogo/rare-venomics' &&
+      github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'workflow_dispatch' && inputs.target == 'hosted-estate') ||
+      (github.event_name == 'workflow_run' &&
+      github.event.workflow_run.head_repository.id == 1467227964 &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.path == '.github/workflows/ci.yml' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_sha == github.sha))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    env:
+      SOURCE_REVISION: ${{ github.sha }}
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONPATH: tools/hf-release
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+      - name: Require exact trusted main and select this one reviewed activation
+        id: estate-gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_REVISION"
+          test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$SOURCE_REVISION"
+          if [[ "$GITHUB_EVENT_NAME" == workflow_run ]]; then
+            git show HEAD^:.github/workflows/publish-hf.yml > "$RUNNER_TEMP/previous-estate.yml"
+            if grep -Fq '  # oidc-estate-row-initial-activation-2026-12' "$RUNNER_TEMP/previous-estate.yml"; then
+              echo 'publish=false' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$SOURCE_REVISION&event=push&status=success&per_page=20" \
+            | jq -e --arg sha "$SOURCE_REVISION" 'any(.workflow_runs[]; .head_sha == $sha and .head_branch == "main" and .event == "push" and .conclusion == "success" and .head_repository.id == 1467227964)' >/dev/null
+          printf '%s  %s\n' \
+            'd123d28f1ca8369ad929fa853bded376b739263d29b412d0d369ae6c03f06ac3' \
+            'research/qualification/acquisition-admission-2026-12-08/estate-row-correction.json' | sha256sum -c -
+          echo 'publish=true' >> "$GITHUB_OUTPUT"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        if: steps.estate-gate.outputs.publish == 'true'
+        with:
+          version: '0.13.13'
+          enable-cache: false
+      - name: Prepare the exact previously reviewed single-row change without credentials
+        if: steps.estate-gate.outputs.publish == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          uv sync --project tools/hf-release --frozen --python 3.15.2
+          uv run --project tools/hf-release --frozen python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          import publisher as pub
+          from huggingface_hub import HfApi
+          from pipeline import load_json
+
+          work = Path(os.environ["RUNNER_TEMP"])
+          patch = load_json(Path("research/qualification/acquisition-admission-2026-12-08/estate-row-correction.json").read_bytes())
+          repo = "edithatogo/dataset-estate-registry"
+          base = "bc551011281caabca9cc2d6e37a72459d8367242"
+          original = pub.public_download(repo, "catalog.json", base).read_bytes()
+          preimage = pub.bytes_payload("catalog.json", original)
+          if (preimage.size_bytes, preimage.sha256) != (43072, "54a72ce6185f861eceeca0a2d5d6a9de44fc202363488a79d0b99c8795357c64"):
+              raise pub.ReleaseError("estate preimage does not match reviewed bytes")
+          catalog = load_json(original)
+          rows = catalog["datasets"]
+          matches = [i for i, row in enumerate(rows) if row["repo_id"] == "edithatogo/rare-omics-atlas"]
+          if len(rows) != 79 or len(matches) != 1 or rows[matches[0]] != patch["original_row"]:
+              raise pub.ReleaseError("reviewed atlas row or estate denominator differs")
+          rows[matches[0]] = patch["replacement_row"]
+          catalog["generated_at"] = patch["generated_at"]
+          candidate = (json.dumps(catalog, indent=2, ensure_ascii=False) + "\n").encode()
+          payload = pub.bytes_payload("catalog.json", candidate)
+          if (payload.size_bytes, payload.sha256) != (43833, "ce587f57566a6d3e8342e7fdb64eea8a06f3c4c044f3e2706ad0f5b79925b88f"):
+              raise pub.ReleaseError("estate correction differs from exact reviewed candidate")
+          read_api = HfApi(token=False)
+          atlas = read_api.repo_info("edithatogo/rare-omics-atlas", repo_type="dataset", revision="a01119a876ea86f4158726eabb7b85abea93fc13")
+          if atlas.private is not False or atlas.sha != "a01119a876ea86f4158726eabb7b85abea93fc13":
+              raise pub.ReleaseError("reviewed atlas publication revision unavailable")
+          (work / "estate-candidate.json").write_bytes(candidate)
+          pub.write_receipt(work / "estate-publication.json", {
+              "schema_version": 1, "status": "dry_run_verified",
+              "source_revision": os.environ["SOURCE_REVISION"], "repo_id": repo,
+              "reviewed_base": base, "atlas_revision": atlas.sha,
+              "candidate_sha256": payload.sha256, "candidate_bytes": payload.size_bytes,
+              "rows": 79, "unchanged_other_rows": 78, "scientific_admission": False,
+          })
+          PY
+      - name: Apply only the reviewed estate correction through separate OIDC
+        if: steps.estate-gate.outputs.publish == 'true'
+        env:
+          HF_OIDC_RESOURCE: datasets/edithatogo/dataset-estate-registry
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$SOURCE_REVISION"
+          uv run --project tools/hf-release --frozen python - <<'PY'
+          import os
+          from pathlib import Path
+
+          import publisher as pub
+          from huggingface_hub import HfApi
+          from pipeline import hex_value, load_json
+
+          work = Path(os.environ["RUNNER_TEMP"])
+          receipt_path = work / "estate-publication.json"
+          receipt = load_json(receipt_path.read_bytes())
+          repo = "edithatogo/dataset-estate-registry"
+          try:
+              payload = pub.bytes_payload("catalog.json", (work / "estate-candidate.json").read_bytes())
+              if (payload.size_bytes, payload.sha256) != (43833, "ce587f57566a6d3e8342e7fdb64eea8a06f3c4c044f3e2706ad0f5b79925b88f"):
+                  raise pub.ReleaseError("candidate changed after dry-run")
+              read_api = HfApi(token=False)
+              info = read_api.repo_info(repo, repo_type="dataset")
+              if info.private is not False:
+                  raise pub.ReleaseError("registry visibility changed")
+              parent = hex_value(info.sha, 40)
+              receipt["hub_parent_commit"] = parent
+              current = pub.public_download(repo, "catalog.json", parent).read_bytes()
+              if current == payload.content:
+                  receipt["remote_objects"] = pub.verify_remote(read_api, repo, parent, [payload])
+                  receipt["status"] = "already_published_verified"
+                  revision = parent
+              else:
+                  if parent != "bc551011281caabca9cc2d6e37a72459d8367242" or pub.bytes_payload("catalog.json", current).sha256 != "54a72ce6185f861eceeca0a2d5d6a9de44fc202363488a79d0b99c8795357c64":
+                      raise pub.ReleaseError("registry advanced or preimage differs; reconcile before any write")
+                  pub.commit_verified_payloads(HfApi(), repo, "estate-atlas-row-2026-12-08", parent, [payload], [payload], receipt)
+                  revision = hex_value(receipt["hub_commit"], 40)
+              if pub.public_download(repo, "catalog.json", revision).read_bytes() != payload.content:
+                  raise pub.ReleaseError("immutable content read-back differs")
+              receipt["hub_verified_revision"] = revision
+          except Exception as exc:
+              receipt["status"] = "failed"
+              receipt["failure_type"] = type(exc).__name__
+              if isinstance(exc, pub.ReleaseError):
+                  receipt["failure"] = str(exc)
+              status = getattr(getattr(exc, "response", None), "status_code", None)
+              if type(status) is int:
+                  receipt["http_status"] = status
+              raise SystemExit(1) from None
+          finally:
+              pub.write_receipt(receipt_path, receipt)
+          PY
+      - name: Preserve only the estate publication receipt
+        if: always() && steps.estate-gate.outputs.publish == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: estate-reconciliation-${{ github.sha }}
+          path: ${{ runner.temp }}/estate-publication.json
           if-no-files-found: error
           retention-days: 14
