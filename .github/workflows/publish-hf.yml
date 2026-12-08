@@ -217,6 +217,95 @@ jobs:
             --config "$PIPELINE_CONFIG" --root . --source-revision "$SOURCE_REVISION" \
             --bundle "$PIPELINE_WORK/output" "${arrivals[@]}" --upload \
             --receipt "$PIPELINE_WORK/receipts/output-publication.json"
+      - name: Preserve exact expanded catalogue artifact using existing publisher
+        if: success()
+        env:
+          HF_OIDC_RESOURCE: datasets/edithatogo/rare-omics-atlas
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: tools/hf-release
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$SOURCE_REVISION"
+          git diff --quiet HEAD --
+          uv run --project tools/hf-release --frozen python - <<'PY'
+          import hashlib
+          import os
+          import subprocess
+          import zipfile
+          from pathlib import Path
+
+          import pipeline
+          import publisher as pub
+          from huggingface_hub import HfApi
+
+          work = Path(os.environ["PIPELINE_WORK"])
+          root = work / "catalogue-35"
+          receipt_path = work / "receipts/catalogue-35-publication.json"
+          path = Path("research/releases/2026-12-08-catalogue-35/manifest.json")
+          raw = path.read_bytes()
+          manifest = pub.read_manifest(raw)
+          source = pipeline.load_json(raw)["source_artifact"]
+          receipt = {"schema_version": 1, "status": "failed", "release_id": manifest["release_id"],
+              "source_artifact": source, "source_revision": os.environ["SOURCE_REVISION"]}
+          try:
+              expected = [pub.Payload(o["path_in_repo"], root / o["source_path"],
+                  o["size_bytes"], o["sha256"], o["git_blob"]) for o in manifest["objects"]]
+              expected.append(pub.bytes_payload(pub.generated_paths(manifest)[0], raw))
+              provenance_path = pub.generated_paths(manifest)[1]
+              api = HfApi(token=False)
+              info = api.repo_info(pub.HUB_REPOSITORY, repo_type="dataset")
+              if info.private is not False:
+                  raise pub.ReleaseError("unexpected catalogue target visibility")
+              parent = pipeline.hex_value(info.sha, 40)
+              receipt["hub_parent_commit"] = parent
+              paths = [p.path_in_repo for p in expected] + [provenance_path]
+              occupied = api.get_paths_info(pub.HUB_REPOSITORY, paths,
+                  repo_type="dataset", revision=parent)
+              if occupied:
+                  receipt["remote_objects"] = pub.verify_remote(api, pub.HUB_REPOSITORY, parent, expected)
+                  release = pipeline.Release(manifest["release_id"], str(path), raw, manifest,
+                      "publish", None, [], False)
+                  prior = pipeline.existing_provenance(api, release, parent, expected)
+                  receipt["remote_objects"] += pub.verify_remote(api, pub.HUB_REPOSITORY, parent, [prior])
+                  receipt.update(status="already_published_verified", hub_verified_revision=parent)
+              else:
+                  root.mkdir(mode=0o700, exist_ok=False)
+                  archive = root / "source.zip"
+                  with archive.open("xb") as output:
+                      subprocess.run(["gh", "api",
+                          "repos/edithatogo/rare-venomics/actions/artifacts/16154491100/zip"],
+                          stdout=output, check=True, timeout=180)
+                  if (archive.stat().st_size != source["size_bytes"] or
+                          hashlib.sha256(archive.read_bytes()).hexdigest() != source["sha256"]):
+                      raise pub.ReleaseError("catalogue artifact pin differs")
+                  with zipfile.ZipFile(archive) as z:
+                      names = [o["source_path"] for o in manifest["objects"]]
+                      if sorted(z.namelist()) != sorted(names) or z.testzip() is not None:
+                          raise pub.ReleaseError("catalogue member set or CRC differs")
+                      for obj in manifest["objects"]:
+                          name = obj["source_path"]
+                          if z.getinfo(name).file_size != obj["size_bytes"]:
+                              raise pub.ReleaseError("catalogue member size differs")
+                          target = pub.local_path(root, name)
+                          target.parent.mkdir(parents=True, exist_ok=True)
+                          with target.open("xb") as output:
+                              output.write(z.read(name))
+                          pub.verify_file(target, obj)
+                  payloads = pub.prepare(manifest, raw, root, root, False, os.environ["SOURCE_REVISION"])
+                  pub.commit_verified_payloads(HfApi(), pub.HUB_REPOSITORY,
+                      manifest["release_id"], parent, payloads, payloads, receipt)
+              receipt["scientific_admission"] = False
+          except Exception as exc:
+              receipt["status"] = "failed"
+              receipt["failure_type"] = type(exc).__name__
+              status = getattr(getattr(exc, "response", None), "status_code", None)
+              if type(status) is int:
+                  receipt["http_status"] = status
+              raise SystemExit(1) from None
+          finally:
+              pub.write_receipt(receipt_path, receipt)
+          PY
       - name: Preserve pipeline evidence and allowlisted outputs
         if: always() && steps.gate.outcome == 'success'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

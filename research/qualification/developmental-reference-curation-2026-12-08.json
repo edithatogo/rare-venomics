@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-08",
+  "scope": "Source-level curation from exact expanded factual catalogue and original public study/series descriptions; no person-level linkage inferred",
+  "catalogue_artifact": {
+    "id": 16154491100,
+    "sha256": "9f8db36a7d2277ce27769e10ef9ffa5fe3a0a31486d9d53ddb55fc9cb3ebbeab",
+    "assays_sha256": "162433e24a60e749fc15a1e768193758575fb15b00a81f1d1c1aa713c468607c"
+  },
+  "source_roles": [
+    {
+      "accession": "GSE199836",
+      "platform": "GPL20301",
+      "assay_count": 49,
+      "role": "KMT2D/KMT2B targeted capture counts and healthy reference; independent transfer candidate",
+      "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE199836",
+      "article": "https://doi.org/10.2217/epi-2021-0521",
+      "study_groups": {
+        "KMT2D": 10,
+        "KMT2B": 10,
+        "healthy": 29
+      },
+      "verified_collection_ages": null,
+      "participant_links_verified": false,
+      "holds": [
+        "Exact molecular labels, sample-to-coverage join, source build/strand, measured count/coverage and specimen independence",
+        "One KMT2D excluded in source comparative subset; no selection from significant lists"
+      ]
+    },
+    {
+      "accession": "GSE104812",
+      "platform": "GPL13534",
+      "assay_count": 48,
+      "role": "Cross-sectional healthy whole-blood age reference",
+      "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE104812",
+      "article": "https://pubmed.ncbi.nlm.nih.gov/29172065/",
+      "study_context": "48 selected children from 124 aged 6–15; deposited 29 boys/19 girls; individual ages and selection require receiving",
+      "verified_collection_ages": null,
+      "participant_links_verified": false,
+      "holds": [
+        "Source age units and actual overlap; population transport; compare only observed support",
+        "Four ancillary TAR members unreviewed"
+      ]
+    },
+    {
+      "accession": "GSE62219",
+      "platform": "GPL13534",
+      "assay_count": 60,
+      "role": "Source-declared repeated healthy peripheral-blood leukocyte collections",
+      "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE62219",
+      "article": "https://pubmed.ncbi.nlm.nih.gov/25874017/",
+      "reported_subject_count": 10,
+      "reported_timepoints_months": [
+        3,
+        6,
+        12,
+        24,
+        36,
+        48,
+        60
+      ],
+      "study_context": "Female-only Finnish DIPP group. Seven planned times × ten subjects would be 70; 60 observed, not balanced. Source sample labels encode subject/time; exact per-record replay pending.",
+      "participant_links_verified": false,
+      "holds": [
+        "Reconcile incomplete repeated schedule without treating 60 arrays as independent people",
+        "Source recruitment and age coverage, cell context, ancillary and processed-table disclosure"
+      ]
+    },
+    {
+      "accession": "GSE132181",
+      "platform": "GPL21145",
+      "assay_count": 392,
+      "role": "Source-declared paired developmental EPIC reference",
+      "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE132181",
+      "article": "https://doi.org/10.1080/15592294.2020.1817290",
+      "reported_subject_count": 196,
+      "reported_timepoints_years": [
+        0,
+        7
+      ],
+      "study_context": "Cord-blood mononuclear cells at birth versus peripheral mononuclear cells at seven; age confounded with compartment. Sample-processing notes report three QC exclusions; re-receive source rather than assume all 392 admitted. Source M-value sign convention in sample descriptions differs from planned log2(M/U); never silently merge.",
+      "participant_links_verified": false,
+      "holds": [
+        "Actual donor pair completeness, excluded samples, ancestry/cell context, platform mapping and exact metadata/ancillary review"
+      ]
+    },
+    {
+      "accession": "GSE83334",
+      "platform": "GPL13534",
+      "assay_count": 30,
+      "role": "Paired birth versus age-five blood, source-processed measures",
+      "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE83334",
+      "article": "https://pubmed.ncbi.nlm.nih.gov/27259700/",
+      "reported_subject_count": 15,
+      "reported_timepoints_years": [
+        0,
+        5
+      ],
+      "study_context": "All 15 source-labelled cord/year-five pairs have matching published suffix sets in the series listing. Source-level coded-pair evidence, not independently verified person identity. TAR has four regular files, zero IDAT; non-normalized table described as M/U intensities.",
+      "source_label_pair_count": 15,
+      "participant_links_verified": false,
+      "holds": [
+        "Exact machine-readable pairing and file axis; verify overlap with E-MTAB-7069; cord versus later peripheral blood; do not infer longitudinal Kabuki progression"
+      ]
+    },
+    {
+      "accession": "GSE27097",
+      "platform": "GPL8490",
+      "assay_count": 494,
+      "role": "Restricted common-HM27 age reference; male-only",
+      "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE27097",
+      "article": "https://pubmed.ncbi.nlm.nih.gov/22300631/",
+      "reported_study_boys": 398,
+      "reported_age_range_years": [
+        3,
+        17
+      ],
+      "study_context": "Deposited inventory includes repeated-labelled and technical-control records. 494 assay declarations not 494 independent boys; no IDAT in RAW-labelled TAR. Four processed matrices distinguish detection, signal, non-normalized and normalized beta.",
+      "participant_links_verified": false,
+      "holds": [
+        "Exact age and sample role reconciliation, technical replicate grouping, common HM27 support and sex limitations"
+      ]
+    }
+  ],
+  "limitations": [
+    "All six extra catalogue rows use a generic additional paired-array technical reference label. This curation overrides role interpretation, not the original preserved source bytes or actual rights register.",
+    "Source-reported repeated collections not newly verified participant identity; no new cohort admitted.",
+    "No human-level covariates, labels, source contacts or sequence data in this receipt; original source statements are separate from computed QC."
+  ],
+  "scientific_admission": false
+}
