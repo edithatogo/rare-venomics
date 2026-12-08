@@ -333,5 +333,201 @@
   "source_licence_review": "required_before_copy_or_distribution",
   "live_colab_enabled": false,
   "new_dependencies": 0,
-  "scientific_admission": false
+  "scientific_admission": false,
+  "workspace_design": {
+    "status": "proposal_not_compiled",
+    "document": "research/contracts/sesame-rs-workspace.md",
+    "system_document": "research/methylation-system-architecture.md",
+    "shared_math": "faer CPU borrowed views; current limma solver unchanged",
+    "members": [
+      "meth-types",
+      "meth-io",
+      "meth-preprocess",
+      "meth-bayes",
+      "meth-limma",
+      "meth-ml",
+      "meth-ffi",
+      "meth-cli"
+    ],
+    "default_member": "meth-cli",
+    "resolver": "3",
+    "static_direct_feature_routes": [
+      {
+        "cli_features": [],
+        "members": [
+          "meth-cli",
+          "meth-io",
+          "meth-limma",
+          "meth-preprocess",
+          "meth-types"
+        ],
+        "direct_external_candidates": [
+          "faer",
+          "flate2",
+          "rayon"
+        ]
+      },
+      {
+        "cli_features": [
+          "arrow"
+        ],
+        "members": [
+          "meth-cli",
+          "meth-io",
+          "meth-limma",
+          "meth-preprocess",
+          "meth-types"
+        ],
+        "direct_external_candidates": [
+          "arrow-array",
+          "arrow-buffer",
+          "arrow-ipc",
+          "arrow-schema",
+          "faer",
+          "flate2",
+          "rayon"
+        ]
+      },
+      {
+        "cli_features": [
+          "parquet"
+        ],
+        "members": [
+          "meth-cli",
+          "meth-io",
+          "meth-limma",
+          "meth-preprocess",
+          "meth-types"
+        ],
+        "direct_external_candidates": [
+          "arrow-array",
+          "arrow-buffer",
+          "arrow-ipc",
+          "arrow-schema",
+          "faer",
+          "flate2",
+          "parquet",
+          "rayon"
+        ]
+      },
+      {
+        "cli_features": [
+          "zarr"
+        ],
+        "members": [
+          "meth-cli",
+          "meth-io",
+          "meth-limma",
+          "meth-preprocess",
+          "meth-types"
+        ],
+        "direct_external_candidates": [
+          "faer",
+          "flate2",
+          "rayon",
+          "zarrs"
+        ]
+      },
+      {
+        "cli_features": [
+          "bayes"
+        ],
+        "members": [
+          "meth-bayes",
+          "meth-cli",
+          "meth-io",
+          "meth-limma",
+          "meth-preprocess",
+          "meth-types"
+        ],
+        "direct_external_candidates": [
+          "faer",
+          "flate2",
+          "rayon"
+        ]
+      },
+      {
+        "cli_features": [
+          "direct-limma"
+        ],
+        "members": [
+          "meth-cli",
+          "meth-io",
+          "meth-limma",
+          "meth-preprocess",
+          "meth-types"
+        ],
+        "direct_external_candidates": [
+          "faer",
+          "flate2",
+          "limma-core",
+          "rayon"
+        ]
+      },
+      {
+        "cli_features": [
+          "gpu"
+        ],
+        "members": [
+          "meth-cli",
+          "meth-io",
+          "meth-limma",
+          "meth-ml",
+          "meth-preprocess",
+          "meth-types"
+        ],
+        "direct_external_candidates": [
+          "candle-core",
+          "faer",
+          "flate2",
+          "rayon"
+        ]
+      },
+      {
+        "cli_features": [
+          "python"
+        ],
+        "members": [
+          "meth-cli",
+          "meth-io",
+          "meth-limma",
+          "meth-ml",
+          "meth-preprocess",
+          "meth-types"
+        ],
+        "direct_external_candidates": [
+          "faer",
+          "flate2",
+          "pyo3",
+          "rayon"
+        ]
+      },
+      {
+        "cli_features": [
+          "bayes",
+          "gpu"
+        ],
+        "members": [
+          "meth-bayes",
+          "meth-cli",
+          "meth-io",
+          "meth-limma",
+          "meth-ml",
+          "meth-preprocess",
+          "meth-types"
+        ],
+        "direct_external_candidates": [
+          "candle-core",
+          "faer",
+          "flate2",
+          "rayon"
+        ]
+      }
+    ],
+    "static_check_scope": "authored direct feature graph only; no Cargo resolution or native/build closure",
+    "cpu_only_preprocessing": true,
+    "weighted_contract": "separate producer not implemented",
+    "count_inference": "separate integer count-aware route",
+    "new_dependencies_installed": 0
+  }
 }

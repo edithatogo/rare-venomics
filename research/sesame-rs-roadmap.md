@@ -79,48 +79,7 @@ MethylGPT/CpGPT and other existing eligible foundation-model portfolio arms: ret
 
 ## Proposed Cargo workspace and dependency boundaries
 
-Start with modules and only the first useful crates; names below describe eventual boundaries, not mandatory empty crates or installed dependencies. Keep Atlas catalogue/publisher and limma-core separate repositories. Do not add a cyclic dependency, a second limma implementation or an Arrow dependency to limma-core. Licensing and repository creation/release decision precedes an actual public workspace. Reuse existing test harness and artifact contract.
-
-```text
-sesame-rs/
-  Cargo.toml                 # workspace, CPU-first default
-  crates/
-    sesame-types/           # stable axes, flags, views, typed errors
-    sesame-io/              # checked IDAT/gzip + annotation readers, import/export
-    sesame-core/            # QCDPB, per-stage numerical/QC CPU modules
-    sesame-ffi/             # optional versioned C ABI; minimal audited unsafe
-    sesame-exchange/        # Arrow/IPC and Parquet; Zarr optional
-    sesame-harmonize/       # mapping, BMIQ, ComBat, funnorm alternatives
-    sesame-limma/           # exact named-matrix/weights adapter; producer separately
-    sesame-uncertainty/     # optional experimental model and uncertainty view
-    sesame-accelerated/     # optional downstream CUDA/PJRT; no raw/prep dependency
-    sesame-cli/             # explicit method/backend selection; C-compatible mode
-  qualification/
-    comparators/            # direct C, R recipes and common-input contracts
-    fixtures/               # invented tiny fixtures; external eligible hash manifests
-    benchmarks/             # reproducible profiles, resource and numerical receipts
-```
-
-Initial useful unit is types/core plus reader and reference harness (combine modules until real crate boundary). Reuse Cyanea/idat-rs if qualified, Rayon and standard/library-supported SIMD where actually beneficial; add Arrow/Parquet only at exchange, zarrs on demand, one selected linalg view adapter if needed. Hardware and ML dependencies isolated behind optional downstream crate/feature/locked environments; mandatory publisher/catalogue and CPU test lock remain narrow. Bindings do not expose unstable Rust ABI. Respect GPL and source-specific terms at deployment.
-
-```mermaid
-flowchart TD
-    B[Immutable eligible IDAT and manifests] --> R[CPU reader and ordered raw observations]
-    R --> P[CPU QCDPB and per-stage QC]
-    P --> O[Observed-only immutable view]
-    R --> A[Original anomaly and control evidence]
-    O --> H[Optional versioned normalization and mapping]
-    O --> L[Named limma CPU reference]
-    H --> L
-    A --> U[Optional calibrated uncertainty and protected-locus policy]
-    O --> U
-    U --> W[Separately qualified weighted or integrated inference]
-    U --> M[Optional model-derived view with abstention]
-    M --> V[Compare separate sensitivity arms]
-    L --> V
-    W --> V
-    V --> E[Existing immutable evidence envelope and reviewed publisher]
-```
+The owner's meth-* naming and faer shared CPU mathematical backbone replace the earlier illustrative sesame-* crate names. Use the [Cargo workspace and borrowed interface design](contracts/sesame-rs-workspace.md) for root/member manifests, optional feature routing, typed assay views, direct named v1 adapter and separate weighted producer qualification. See [five-stage methylation system](methylation-system-architecture.md) for shared medallion and sequencing/count branches. Keep CPU-only QCDPB, existing limma numerical semantics and separately qualified count inference. No mandatory Arrow/GPU/Python/Bayes or direct GPL link; no new active workspace yet. Implement only real required crates and direct comparators incrementally.
 
 ## Benchmark and validation ladder
 
