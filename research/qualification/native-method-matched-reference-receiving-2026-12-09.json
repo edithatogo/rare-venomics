@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "run_id": 48081017992,
+  "source_revision": "8921577f67390dc239e70170721c22dc965bfc54",
+  "pr_head": "2b66bb7eb7067624d8cb994d8743b4b9591463d9",
+  "scope": "Observed unrelated technical fixture and invented full-family qualification; no real signal QC or disease outcomes",
+  "artifacts": [
+    {
+      "role": "sesame",
+      "id": 16175843739,
+      "bytes": 37680,
+      "sha256": "6bb0c860a1b1e51957c09cd64e80136f8f5ffb8a8f90f153b437fb872cc4d3f3",
+      "members": 19
+    },
+    {
+      "role": "rust_22",
+      "id": 16175164406,
+      "bytes": 30261,
+      "sha256": "0b2c6ee2316cce5115f7a9f4770b7a463986ae72051c6fc4291b0fb845011caa",
+      "members": 8
+    },
+    {
+      "role": "rust_18",
+      "id": 16176492893,
+      "bytes": 5237,
+      "sha256": "055d9da15fbc2d873e1283dd5df448c58495d309fb0457878d07e5e4ad4135f8",
+      "members": 8
+    },
+    {
+      "role": "radmeth",
+      "id": 16176422064,
+      "bytes": 2104,
+      "sha256": "027a126af150769c4ea05faf321a2a464f30410efb44667b916eafe2795f1d8f",
+      "members": 7
+    },
+    {
+      "role": "integrity",
+      "id": 16175388861,
+      "bytes": 689,
+      "sha256": "360b6ae459806436a80381804b0ce97c1c63a845ba588b053987dab466bd3180",
+      "members": 1
+    }
+  ],
+  "verification": "Independently downloaded all five artifacts and checked exact provider SHA-256, unique ZIP member names and all CRCs. Inspect actual JSON receipts; no locally recreated scientific data.",
+  "sesame": {
+    "fixed_denominator": 408966,
+    "source_revision": "f6713747181764e0b7a97b64c3c0d52ab9d82703",
+    "control_alias_count": 850,
+    "control_alias_sha256": "8a45f3268ffabf02156fc30c31312b25bb4e790eeca3c900a021e93b0b64148b",
+    "negative_class_difference": {
+      "address": "41636384",
+      "C": "RESTORATION",
+      "R": "NEGATIVE",
+      "C_negative_count": 613,
+      "R_negative_count": 614
+    },
+    "Q_mask_sha256": "fb0b1aecda6d3e66ed242e454f34ed0188e23788a3bb31d896880c242a17b805",
+    "background_mask_sha256": "f844fbd99a4280712df48f0f70e0b4e2aa9fd15e2d5ef3c8a6993c57750a4c6f",
+    "original": {
+      "valid_C": 366363,
+      "valid_R": 366397,
+      "valid_disagreements": 34,
+      "detection_disagreements": 22,
+      "p_serialized_mismatches": 364139,
+      "beta_serialized_mismatches": 365281,
+      "p_max_abs_error": 0.0006047310513447313,
+      "beta_max_abs_error": 0.0008619894370909265
+    },
+    "matched_masks": {
+      "valid_C": 366397,
+      "valid_R": 366397,
+      "valid_disagreements": 0,
+      "detection_disagreements": 0,
+      "p_serialized_mismatches": 361623,
+      "beta_serialized_mismatches": 352941,
+      "p_max_abs_error": 0.000029968437430527572,
+      "beta_max_abs_error": 0.00035711002027227767
+    },
+    "matched_masks_and_controls": {
+      "valid_C": 366397,
+      "valid_R": 366397,
+      "valid_disagreements": 0,
+      "detection_disagreements": 0,
+      "p_serialized_mismatches": 362112,
+      "beta_serialized_mismatches": 349949,
+      "p_max_abs_error": 0.00003315358968664084,
+      "beta_max_abs_error": 0.00035811002027230643
+    },
+    "exact_equivalence": false,
+    "production_accepted": false
+  },
+  "rust": [
+    {
+      "samples": 22,
+      "features": 408966,
+      "numeric_comparisons": 4907592,
+      "t_failures": 762,
+      "exact_zero_failures": 762,
+      "other_field_failures": 0,
+      "maximum_t_delta_all_rows": 2.843592028511921e-11
+    },
+    {
+      "samples": 18,
+      "features": 408966,
+      "numeric_comparisons": 4907592,
+      "t_failures": 18,
+      "exact_zero_failures": 18,
+      "other_field_failures": 0,
+      "maximum_t_delta_all_rows": 6.975398036956904e-11
+    }
+  ],
+  "radmeth": {
+    "default": [
+      "0.999484",
+      "3.92515e-08",
+      "NA_LOW_COV",
+      "NA_EXTREME_CNT"
+    ],
+    "tight": [
+      "1",
+      "3.92052e-08",
+      "NA_LOW_COV",
+      "NA_EXTREME_CNT"
+    ],
+    "tight_exit": 0,
+    "likelihood_fixture_only": true,
+    "native_uncertainty_accepted": false
+  },
+  "integrity": {
+    "pairs": 279,
+    "channels": 558,
+    "duplicate_channel_groups": 0,
+    "duplicate_pair_groups": 0
+  },
+  "review": {
+    "mode": "single_model_role_simulation_of_actual_receipts; independent code review separate",
+    "adversarial_findings": [
+      {
+        "role": "assay science",
+        "observation": "Matched masks eliminate all decision disagreement on this fixture; control reclassification does not improve exact parity materially.",
+        "strongest_alternative_explanation": "Remaining raw signal, background, dye and annotation implementation differences; not only serialization.",
+        "attempted_falsification": "Two matched full-family scenarios with fixed denominator and original unchanged C comparison.",
+        "decision_impact": "Decision parity received for unrelated fixture only; exact numeric and production gates held."
+      },
+      {
+        "role": "biostatistics",
+        "observation": "Every actual relative-t failure corresponds to exactly zero rational OLS coefficient; counts vary across repeat runs.",
+        "strongest_alternative_explanation": "Floating cancellation at exact zero, not proven on arbitrary nonzero production cases.",
+        "attempted_falsification": "Exact rational comparison of each actual failure; all other fields met existing tolerances.",
+        "decision_impact": "Keep original failed comparison; prospective independently justified precision contract and actual production receiving still required."
+      },
+      {
+        "role": "sequencing",
+        "observation": "Tighter native optimization matches independent likelihood fixture p-values; native standard output lacks effect uncertainty.",
+        "strongest_alternative_explanation": "Boundary overdispersion, nonidentifiable parameters or optimizer failure outside this simple contrast.",
+        "attempted_falsification": "Default/tight paired runs and independent profile likelihood on exact prior invented data.",
+        "decision_impact": "Smoke/likelihood fixture evidence only; no native uncertainty or scientific acceptance."
+      }
+    ]
+  },
+  "scientific_admission": false,
+  "N1_frozen": false,
+  "production_accepted": false
+}
