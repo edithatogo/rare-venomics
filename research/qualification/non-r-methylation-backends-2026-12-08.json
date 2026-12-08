@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-08",
+  "candidates": [
+    {
+      "name": "SeSAMe2",
+      "engine": "C",
+      "version": "2.3.2",
+      "revision": "f6713747181764e0b7a97b64c3c0d52ab9d82703",
+      "source": "https://github.com/zhou-lab/sesame",
+      "decision": "Retain preferred array candidate; QCDPB, QC, DML/CNV, YAME. Academic/nonprofit terms and matched annotation versions remain separate.",
+      "qualification": "source_review_only; existing technical evidence unchanged"
+    },
+    {
+      "name": "limma-core",
+      "engine": "Rust",
+      "version": "0.1.0",
+      "revision": "1526c2722b4fa43adb7d263f9b56a3b65a01c2b1",
+      "source": "https://github.com/edithatogo/limma-rust",
+      "decision": "Retain owner fork; named-v1 synthetic exchange accepted, actual production ingestion and scientific contract remain open.",
+      "qualification": "source_review_only; existing technical evidence unchanged"
+    },
+    {
+      "name": "Pylluminator",
+      "engine": "Python",
+      "version": "2.2",
+      "revision": "7f542be99260ca3ead4a287af6e4dc669ef0bb1d",
+      "source": "https://github.com/eliopato/pylluminator",
+      "decision": "New prioritized independent array comparator: IDAT, pOOBAH, NOOB, dye bias, masks, QC, lift-over. OLS/LMM DMP and distance-based DMR differ from empirical Bayes and frozen regions.",
+      "qualification": "source_review_only; existing technical evidence unchanged"
+    },
+    {
+      "name": "Bismark",
+      "engine": "Rust with external aligner",
+      "version": "3.6.0",
+      "revision": "5e831234894684bb9361a73040e5ff3101059146",
+      "source": "https://github.com/FelixKrueger/Bismark",
+      "decision": "Rust GA 7 July; 3.6.0 released 29 November. Upstream default-path legacy parity claim. Processed COV first; raw reprocess only for actual consumer, with pinned aligner/build and flags.",
+      "qualification": "source_review_only; existing technical evidence unchanged"
+    },
+    {
+      "name": "Modkit",
+      "engine": "Rust",
+      "version": "0.6.4",
+      "revision": "5cecc3fb3a9336068d9e3c68d5c08d678153dd2c",
+      "source": "https://github.com/nanoporetech/modkit",
+      "decision": "Long-read modified-base tags, pileup/bedMethyl and summaries; pair/multi DMR not automatically a covariate-adjusted population estimator.",
+      "qualification": "source_review_only; existing technical evidence unchanged"
+    },
+    {
+      "name": "Mepylome",
+      "engine": "Python",
+      "version": "0.13.2",
+      "revision": null,
+      "source": "https://pypi.org/project/mepylome/0.13.2/",
+      "decision": "October release; useful array/CNV/reference comparator; not entire required pipeline.",
+      "qualification": "source_review_only; existing technical evidence unchanged"
+    },
+    {
+      "name": "python-limma",
+      "engine": "Python",
+      "version": "November 2026 release",
+      "revision": null,
+      "source": "https://pypi.org/project/python-limma/",
+      "decision": "NumPy/SciPy alternative comparator if needed, no reason to abandon existing Rust fork.",
+      "qualification": "source_review_only; existing technical evidence unchanged"
+    },
+    {
+      "name": "methylprep/methylcheck/methylize",
+      "engine": "Python",
+      "version": "historical",
+      "revision": null,
+      "source": "https://github.com/FoxoTech/methylprep",
+      "decision": "Conditional legacy alternative; maintenance concerns, no new default.",
+      "qualification": "source_review_only; existing technical evidence unchanged"
+    },
+    {
+      "name": "MethylAid / missMethyl",
+      "engine": "R",
+      "version": "existing pinned oracle",
+      "revision": null,
+      "source": "https://bioconductor.org/packages/missMethyl/",
+      "decision": "Isolated fallback/reference for sample-control and probe-bias-aware enrichment. Generic GSEA or QC plots are not equivalent.",
+      "qualification": "source_review_only; existing technical evidence unchanged"
+    }
+  ],
+  "production_preference": "SeSAMe2 C + existing limma-core Rust; qualify selected contract; isolate R oracle/fallback",
+  "new_runtime_dependencies": 0,
+  "scientific_admission": false
+}

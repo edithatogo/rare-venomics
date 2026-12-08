@@ -52,12 +52,15 @@ jobs:
             --arg lock_hash "$(sha256sum tools/catalogue/Cargo.lock | cut -d ' ' -f 1)" \
             '{schema_version:1,scope:"reviewed_public_metadata_only",status:"not_completed",source_revision:$revision,github_run_id:$run,registry_sha256:$registry_hash,cargo_lock_sha256:$lock_hash,scientific_admission:false,publication:false,raw_cache_retained:false}' > "$receipt"
           test "$(git hash-object "$registry")" = 3833dd5cc0068735a5143fd7eed30f3553134385
+          extra=()
+          while IFS= read -r accession; do extra+=(--extra "$accession"); done < <(jq -r '.catalogue_extra[]' research/qualification/bronze-methylation-acquisition-2026-12-08.json)
+          test "${#extra[@]}" -eq 12
           jq -e '.datasets | length == 29' "$registry" >/dev/null
           rustup toolchain install 1.95.0 --profile minimal
           cargo +1.95.0 test --locked --manifest-path tools/catalogue/Cargo.toml
           status=0
           cargo +1.95.0 run --locked --manifest-path tools/catalogue/Cargo.toml -- \
-            --registry "$registry" --out "$work/catalogue" --cache "$work/cache" --refresh || status=$?
+            --registry "$registry" --out "$work/catalogue" --cache "$work/cache" --refresh "${extra[@]}" || status=$?
           jq --argjson status "$status" '.command_exit=$status' "$receipt" > "$work/receipt.json"
           mv "$work/receipt.json" "$receipt"
           for name in datasets.jsonl assays.jsonl files.jsonl requests.jsonl summary.json; do
@@ -78,7 +81,7 @@ jobs:
             mv "$work/receipt.json" "$receipt"
           fi
           test "$status" -eq 0
-          jq -e '.summary.status == "complete" and .summary.requested_accession_count == 29 and .summary.catalogued_accession_count == 29 and .summary.failed_accession_count == 0 and .summary.registry_sha256 == .registry_sha256' "$receipt" >/dev/null
+          jq -e '.summary.status == "complete" and .summary.requested_accession_count == 35 and .summary.catalogued_accession_count == 35 and .summary.failed_accession_count == 0 and .summary.registry_sha256 == .registry_sha256' "$receipt" >/dev/null
           jq -e '(.outputs | length == 5) and all(.outputs[]; .retention == "actions_artifact")' "$receipt" >/dev/null
           jq '.status="metadata_refresh_passed"' "$receipt" > "$work/receipt.json"
           mv "$work/receipt.json" "$receipt"

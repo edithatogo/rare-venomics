@@ -549,7 +549,11 @@ def download_input(
         # These are selected consumer inputs, not raw archives without a consumer.
         if row["size_bytes"] > MAX_BUNDLE:
             raise pub.ReleaseError("consumer download exceeds the bounded input size")
-        data = remote_bytes(api, revision, row["path_in_repo"], MAX_BUNDLE)
+        # inspect_input already verified the exact immutable release inventory.
+        # Check the downloaded bytes directly against its manifest pin.
+        cached = pub.public_download(pub.HUB_REPOSITORY, cast(str, row["path_in_repo"]), revision)
+        with cached.open("rb") as stream:
+            data = stream.read(cast(int, row["size_bytes"]) + 1)
         if digest(data) != row["sha256"] or len(data) != row["size_bytes"]:
             raise pub.ReleaseError("downloaded input hash mismatch")
         target.parent.mkdir(parents=True, exist_ok=True)

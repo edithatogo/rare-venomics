@@ -239,3 +239,7 @@ unchanged; selected QC, source/schema, workload and N1 gates keep their scope.
 ## 8 December — prospective sample screening and production receiving
 
 [Age/QC panel decision](../../../research/qualification/t02-age-qc-panel-2026-12-08.md) selects the existing native MethylAid defaults for conservative assay-only research screening and independent flag adjudication, separate from native SeSAMe observation rules. No retrospective threshold changes. Raw integrity candidate requires actual private two-archive execution; then qualify selected native runtime and actual QC with complete exclusion and post-QC design receipts before N1. No actual raw or R run in current environment; all scientific holds remain.
+
+## 8 December — non-R-first qualification
+
+[Updated non-R review](../../../research/qualification/non-r-methylation-backends-2026-12-08.md) prioritises existing SeSAMe2 C and limma-core Rust, Pylluminator 2.2 as independent comparator, Bismark Rust 3.6.0 and Modkit for actual sequencing consumers. R isolated oracle/fallback for required sample-control and probe-bias-aware pathway methods until equivalent replacement qualified. Actual full QC-to-named-M and admitted inference, exact assets and runtime, unchanged numerical gates. Hosted eligible work first, official isolated runner where required. No scientific admission or N1 freeze. Apply adversarial panel v2.

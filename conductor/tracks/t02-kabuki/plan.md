@@ -134,3 +134,7 @@ is needed for this step.
 ### 8 December — expanded sequencing and panel work
 
 Receive [additional sources](../../../research/qualification/t02-kabuki-additional-methylation-sources-2026-12-08.md) and [granular agentic review](../../../research/qualification/agentic-panel-2026-12-08.json). Existing GSE199836 lead is prioritized for direct GEO/SRA/ENA listing and processed-count source qualification; EpiSignaLR exact public training/region file identities are recorded, not independently admitted. Keep Hamaguchi/Wang/Niceta data-access limits explicit; no automatic raw transfer or expanded scientific grid. Use the preserved conceptual figures, formulae, reference roles and conditional secondary questions in the age/QC review. Primary 40 still held pending actual approved-route QC and final N1.
+
+## 8 December — multimodality and native-first extension
+
+[Cross-measurement plan](../../../research/qualification/cross-measurement-integration-2026-12-08.md) governs GSE199836 and developmental/technical/other-disease candidates. Preserve biological units, sequencing count uncertainty, array beta/M scale and chemistry. Compare within-study effects on compatible frozen measured feature families, not naive pooling. N1 and E0–E3 remain held pending actual QC, design and consumer acceptance.
