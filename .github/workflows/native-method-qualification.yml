@@ -152,6 +152,7 @@ jobs:
           "$work/source/YAME/yame" index -s "$work/compat-track-names.txt" "$work/R_compat.cm"
           cp "$work/mask-oracle-receipt.tsv" artifacts/sesame-full/
           cp "$work/mask-oracle-session.txt" artifacts/sesame-full/
+          cp "$work/control-aliases.tsv" artifacts/sesame-full/
           sha256sum "$work"/R_Q.txt "$work"/R_BG.txt "$work"/R_compat.cm "$work"/R_compat.cm.idx > artifacts/sesame-full/compat-mask-hashes.txt
           python3 - <<'PY'
           import csv
