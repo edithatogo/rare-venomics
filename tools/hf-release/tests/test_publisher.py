@@ -118,6 +118,28 @@ class Contracts(unittest.TestCase):
                 "GSE116300",
             )
 
+    def test_exact_reviewed_geo_matrix_urls(self):
+        for url in (
+            "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE199nnn/GSE199836/suppl/GSE199836_significant_diffmethsite_betavalue_KMT2B.tsv.gz",
+            "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE199nnn/GSE199836/suppl/GSE199836_significant_diffmethsite_betavalue_KMT2D+KMT2B_withoutKMT2D5.tsv.gz",
+            "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE199nnn/GSE199836/suppl/GSE199836_significant_diffmethsite_betavalue_KMT2D.tsv.gz",
+            "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE199nnn/GSE199836/suppl/GSE199836_significant_diffmethsite_betavalue_KMT2D_withoutKMT2D5.tsv.gz",
+            "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE27nnn/GSE27097/suppl/GSE27097_Matrix_AllSampleDetection.txt.gz",
+            "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE27nnn/GSE27097/suppl/GSE27097_Matrix_AllSampleSignal.txt.gz",
+            "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE27nnn/GSE27097/suppl/GSE27097_Matrix_Non-Normalized_AllSampleBeta.txt.gz",
+            "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE27nnn/GSE27097/suppl/GSE27097_Matrix_Normalized_AllSampleBetaPrime.txt.gz",
+            "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE62nnn/GSE62219/suppl/GSE62219_processed_DIPP.txt.gz",
+            "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE62nnn/GSE62219/suppl/GSE62219_signal_intenstities_DIPP.txt.gz",
+            "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE83nnn/GSE83334/suppl/GSE83334_non_normalized.txt.gz",
+        ):
+            publisher.validate_external_source(url)
+            with self.assertRaises(publisher.ReleaseError):
+                publisher.validate_external_source(url + "?unexpected=1")
+        with self.assertRaises(publisher.ReleaseError):
+            publisher.validate_external_source(
+                "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132181/suppl/GSE132181_metadata.txt.gz"
+            )
+
     def test_dry_run_generates_exact_manifest_and_deterministic_provenance(self):
         body = json.dumps(self.manifest).encode()
         payloads = publisher.prepare(self.manifest, body, self.root, self.root, False, None)

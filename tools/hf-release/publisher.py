@@ -121,6 +121,17 @@ CPIC_WORKBOOK_SOURCES = (
     CPIC_TABLE_PREFIX + "NAT2_Diplotype_Phenotype_Table.xlsx",
 )
 REVIEWED_DATA_SOURCES = (
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE199nnn/GSE199836/suppl/GSE199836_significant_diffmethsite_betavalue_KMT2B.tsv.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE199nnn/GSE199836/suppl/GSE199836_significant_diffmethsite_betavalue_KMT2D+KMT2B_withoutKMT2D5.tsv.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE199nnn/GSE199836/suppl/GSE199836_significant_diffmethsite_betavalue_KMT2D.tsv.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE199nnn/GSE199836/suppl/GSE199836_significant_diffmethsite_betavalue_KMT2D_withoutKMT2D5.tsv.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE27nnn/GSE27097/suppl/GSE27097_Matrix_AllSampleDetection.txt.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE27nnn/GSE27097/suppl/GSE27097_Matrix_AllSampleSignal.txt.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE27nnn/GSE27097/suppl/GSE27097_Matrix_Non-Normalized_AllSampleBeta.txt.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE27nnn/GSE27097/suppl/GSE27097_Matrix_Normalized_AllSampleBetaPrime.txt.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE62nnn/GSE62219/suppl/GSE62219_processed_DIPP.txt.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE62nnn/GSE62219/suppl/GSE62219_signal_intenstities_DIPP.txt.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE83nnn/GSE83334/suppl/GSE83334_non_normalized.txt.gz",
     "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE126nnn/GSE126575/suppl/GSE126575_venomseq_25venoms-vs-imr32_counts.csv.gz",
     "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE126575&targ=gsm&form=text&view=brief",
     "https://www.mdpi.com/article/10.3390/toxins16060276/s1",
