@@ -253,3 +253,7 @@ public storage. Exact-head hosted acceptance is still required for the new code.
 ## 8 December — source identity and developmental evidence follow-up
 
 [Age/QC panel and actual source preflight](../../../research/qualification/t02-age-qc-panel-2026-12-08.md): five source hashes and 80 channel references verified; no verified longitudinal participant/timepoint linkage. Private full gzip/IDAT integrity preflight candidate, exact byte duplicates flagged for adjudication, no inference of identity. Preserve source-reported age matching and uncertainty; additional cohorts require source access and separate role/independence decisions. No admission.
+
+## 8 December — maximalist Bronze source wave
+
+[Twenty candidate source series and 33 exact proposed files](../../../research/qualification/bronze-methylation-acquisition-2026-12-08.json) (six extra catalogue accessions, fourteen earlier sources), existing three original archives retained. Run existing Rust catalogue with explicit extras; bounded hosted read-only exact public-source byte qualification, then separate reviewed rights/hosting decision and exact manifests. [Cross-measurement integration](../../../research/qualification/cross-measurement-integration-2026-12-08.md) preserves original counts and coordinate/chemistry provenance. No scientific admission or unreviewed raw publication. All 40 primary candidates remain held.
