@@ -2,16 +2,18 @@ import gzip
 import hashlib
 import io
 import json
+import runpy
 import struct
 import sys
 import tarfile
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from cohort_archive_preflight import duplicate_counts, inspect_archive, run
+from cohort_archive_preflight import duplicate_counts, inspect_archive, main, run
 
 
 class ArchivePreflight(unittest.TestCase):
@@ -146,3 +148,61 @@ class ArchivePreflight(unittest.TestCase):
             with self.assertRaises(ValueError):
                 run(self.root, manifest, self.root, new)
             self.assertFalse(new.exists())
+
+    def test_member_type_and_unreadable_stream_fail_closed(self):
+        valid = [(n, gzip.compress(self.raw)) for n in sorted(self.names)]
+        pin = self.archive(valid)
+        with patch.object(tarfile.TarFile, "extractfile", return_value=None):
+            with self.assertRaisesRegex(ValueError, "unreadable"):
+                inspect_archive(self.path, pin, self.names)
+        with tarfile.open(self.path, "w") as tar:
+            member = tarfile.TarInfo(sorted(self.names)[0])
+            member.type = tarfile.DIRTYPE
+            tar.addfile(member)
+        pin = {
+            "bytes": self.path.stat().st_size,
+            "sha256": hashlib.sha256(self.path.read_bytes()).hexdigest(),
+        }
+        with self.assertRaisesRegex(ValueError, "nonregular"):
+            inspect_archive(self.path, pin, self.names)
+
+    def test_full_header_validation_and_changed_archive(self):
+        names = sorted(self.names)
+        for raw in (b"NOPE" + self.raw[4:], b"IDAT" + struct.pack("<qI", 4, 19)):
+            pin = self.archive(
+                [(names[0], gzip.compress(raw)), (names[1], gzip.compress(self.raw))]
+            )
+            with self.assertRaisesRegex(ValueError, "invalid IDAT header"):
+                inspect_archive(self.path, pin, self.names)
+        pin = self.archive([(n, gzip.compress(self.raw)) for n in names])
+        before = hashlib.sha256(self.path.read_bytes())
+        after = hashlib.sha256(b"changed")
+        with patch("cohort_archive_preflight.hashlib.file_digest", side_effect=[before, after]):
+            with self.assertRaisesRegex(ValueError, "changed during review"):
+                inspect_archive(self.path, pin, self.names)
+
+    def test_cli_dispatch_and_entrypoint(self):
+        args = [
+            "cohort_archive_preflight",
+            "--manifest",
+            "manifest.json",
+            "--archive-dir",
+            "archives",
+            "--out",
+            "data/silver/review",
+        ]
+        with patch.object(sys, "argv", args), patch("cohort_archive_preflight.run") as receiver:
+            main()
+        receiver.assert_called_once()
+        self.assertEqual(
+            receiver.call_args.args[1:],
+            (Path("manifest.json"), Path("archives"), Path("data/silver/review")),
+        )
+        # Execute the actual __main__ guard without requiring private inputs.
+        with patch.object(sys, "argv", [args[0], "--help"]), redirect_stdout(io.StringIO()):
+            with self.assertRaises(SystemExit) as caught:
+                runpy.run_path(
+                    str(Path(__file__).resolve().parents[1] / "cohort_archive_preflight.py"),
+                    run_name="__main__",
+                )
+        self.assertEqual(caught.exception.code, 0)

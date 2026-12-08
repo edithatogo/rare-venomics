@@ -13,7 +13,7 @@ import struct
 import tarfile
 from collections import Counter
 from pathlib import Path, PurePosixPath
-from typing import Any
+from typing import Any, cast
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -108,7 +108,8 @@ def run(root: Path, manifest_path: Path, archive_dir: Path, out: Path) -> None:
         names: dict[str, tuple[str, str]] = {}
         for row in selected:
             assay = row["assay_accession"]
-            channels = sorted(PurePosixPath(urlsplit(u).path).name for u in row["idat_urls"])
+            urls = cast(list[str], row["idat_urls"])
+            channels = sorted(PurePosixPath(urlsplit(u).path).name for u in urls)
             if (
                 assay in names
                 or len(channels) != 2

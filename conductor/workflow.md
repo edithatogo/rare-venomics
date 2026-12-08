@@ -70,3 +70,7 @@ adds a narrow planning-only PR mode; ordinary full verification remains the
 default. Required checks and real coverage reports remain present on every PR.
 Unknown, stacked or code changes receive the full suite. Record scope and
 not-applicable checks and measure actual savings before broadening selection.
+
+### Agentic panel review (8 December)
+
+Apply the [agentic panel review procedure](../research/agentic-panel-review.md) to future evaluations, including N0/N1, admission and N2/N3, using its role-specific granular receipts and exact evidence. No mandatory second-maintainer review, no claim of independent agents when only a role simulation ran, and no weakening of required gates or responsible investigator/ethics/clinical oversight. Preserve findings and verification on the exact candidate.

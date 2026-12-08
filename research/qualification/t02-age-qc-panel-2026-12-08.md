@@ -54,3 +54,47 @@ Reference comparison is evidence of a contrast, not causality. Native matched he
 Freeze finite, nonredundant candidate grids only at actual consumer readiness; note held/inapplicable combinations. N0/N1/N2/N3 and existing tracks govern. The first scientific deliverable remains E0/QC then frozen E2/E3, not completion of every conditional secondary question.
 
 Ponytail full: existing native methods, evidence envelope and GitHub Actions remain sufficient. Do not introduce a temporal model, matching library, classifier, workflow engine or broad acquisition before actual qualified inputs and named scientific consumer.
+
+## Preserved formulae and conceptual figures (owner follow-up)
+
+The following are explanatory figures reconstructed from the previously shown vector paths, not measured data, not a model fit, and not evidence of disease progression. SVG sources are kept for exact inspectability; captions identify the hypothetical nature.
+
+![Four conceptual developmental patterns](figures/kabuki-developmental-hypotheses.svg)
+
+![Conceptual normal developmental trajectory and uncertainty](figures/kabuki-normative-reference.svg)
+
+Let (M) denote the M-value for subject i, feature j and age at collection A, observed covariates X and disease indicator D. The proposed developmental question is represented by the following formula (not a frozen fitted model):
+
+```latex
+M_{ij} = f_j(A_i,X_i) + D_i g_j(A_i) + \epsilon_{ij}
+M_{ij}=\log_2\{\beta_{ij}/(1-\beta_{ij})\}
+M_{ij}=\alpha_j+\beta_j D_i+\gamma_j S_i+\boldsymbol\theta_j^\top B_i+\epsilon_{ij}
+\Delta_{ij}=M_{ij}-\hat f_j(A_i,X_i)
+\hat\delta_j(a)=\hat g_j(a)
+```
+
+The first equation separates a healthy age-dependent reference from a potential disease-associated departure; the last two illustrate deviations and age-conditional contrast. The third is the proposed primary sex/chip conditional association with no age adjustment. Reference uncertainty must be propagated; a methylation-predicted age cannot become observed collection age, no extrapolation beyond common support. Normal developmental patterns are not necessarily linear. Genuine repeated collections, if verified, justify subject-grouped intercept/slope models with enough independent subjects; cross-sectional variation cannot estimate individual progression. Distinguish birth cohort, cell mixture, technical batch and survival/ascertainment. Distinguish stable offset, divergence, convergence and altered timing; the images show illustrative patterns only.
+
+Illustrative factor grid: disease 4 (Kabuki/CHARGE/Sotos/Weaver) × feature level 4 (CpG/region/pathway/signature) × reference 3 (native healthy/developmental/other disease) × age model 4 (none/linear/interaction/normative deviation) × measurement 3 (HM450/EPIC/sequencing) = 576 unconstrained configurations. This is a conceptual Cartesian count, not an approved experiment count. Every cell needs valid units, relevant measurements, common support, estimability, defensible estimand and predeclared error-control/validation. Repeated specifications are dependent, not new replications. Preserve all outcomes and no cherry-picking. Do not treat within-cell BH as correction for choosing a favourable specification.
+
+The [additional-source review](t02-kabuki-additional-methylation-sources-2026-12-08.md) retains sequencing, array, published-reference and developmental leads. The reusable [agentic panel workflow](../agentic-panel-review.md) and [granular machine-readable review](agentic-panel-2026-12-08.json) retain the evaluation method and each challenge. No mandatory human routine review is added; clinical/institutional and responsible investigator obligations remain.
+
+### Actual integration failure and execution route check
+
+PR156 first Strict run [48018804833](https://github.com/edithatogo/rare-venomics/actions/runs/48018804833) failed strict Pyright (two errors at untyped URL input) and patch-coverage (87%, minimum 90%). The downloaded artifact 16148907516 SHA256 b8133c9705f0a9da9de4e568953f5157da1b78ce6460ba2acd4125af19fe63a2 contains 50 CRC-valid members. Privacy and dependency checks passed, but that is not strict acceptance. The successor corrects the typed pinned-manifest URL boundary and adds negative/entrypoint tests for the uncovered cases; fresh actual hosted verification required. No new gate waiver.
+
+Reverified the private source archive f395fad78b887d568a8baadb1a3883c4d23694106af9eb8573730111bafe4f41 (18 CRC-valid members) and execution archive c324bb02c59f38f3b94a70a420d62e4945d1b89cbcbec3db7ec65f7fcf2a5043 (26 CRC-valid members). Local DNS to Hugging Face, GEO, and GitHub fails; Rscript and Docker unavailable; no Desktop Commander devices connected; GitHub runner inventory endpoint not available through connector. Actual raw cohort QC/admission cannot be claimed. Do not switch governed cohort processing into public PR runners. Use the existing official trusted main/approved environment path when reachable, with private output receipt only. Current use determination received; no new blanket ethics request.
+
+
+## Granular role feedback (follow-up)
+
+| ID | Role | Severity | Observation / interpretation | Corrective action | Disposition |
+|---|---|---|---|---|---|
+| F01 | R06 | observation | Engineering trace exists; only 2 engineering cells passed, 164 scientific held Do not infer biological evidence from engineering pass | resolved | undefined |
+| F02 | R01 | blocking | 40 source-selected assays, no verified participant/specimen/family/time-point linkage Source-reported distinct recruitment sufficient for proposed restricted contrast, not proven genetic independence; retain QC and dependence checks | held | undefined |
+| F03 | R02 | major | No verified longitudinal linkage; control timing uncertain Do not substitute diagnosis age or infer trajectory; qualify common support, independent healthy age reference and source-linked repeated collections | held | undefined |
+| F04 | R04 | blocking | E2 configuration corrected in #156 to intercept/case/sex/chip; N1 remains draft Receive corrected candidate and freeze only after actual QC and complete families | open | undefined |
+| F05 | R03 | blocking | No full raw integrity or native cohort QC executed in approved route Run private archive checker, native MethylAid sample-screen and SeSAMe probe checks, record flags/exclusions and post-QC estimability | held | undefined |
+| F06 | R05 | major | 2 Pyright errors, 87% branch-aware patch coverage; privacy/dependency pass Fix type boundary and add targeted negative/CLI tests; require new exact-head full strict/provider checks | open | undefined |
+| F07 | R03 | major | Sequence-based candidate and fixed regional reference; no new biological independence or whole-genome coverage inferred Prioritize processed-coverage receiving, source notices, unit/age links and build/coverage contract; no automatic release | open | undefined |
+| F08 | R04 | major | Age matching not independently established; controls have distinct estimands Require independent molecular positive controls, native healthy negatives, non-Kabuki disease specificity controls, technical standards and matched statistical nulls where applicable | open | undefined |
