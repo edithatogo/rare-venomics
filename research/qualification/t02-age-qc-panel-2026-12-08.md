@@ -63,7 +63,7 @@ The following are explanatory figures reconstructed from the previously shown ve
 
 ![Conceptual normal developmental trajectory and uncertainty](figures/kabuki-normative-reference.svg)
 
-Let (M) denote the M-value for subject i, feature j and age at collection A, observed covariates X and disease indicator D. The proposed developmental question is represented by the following formula (not a frozen fitted model):
+Let `M` denote the M-value for subject i, feature j and age at collection A, observed covariates X and disease indicator D. The proposed developmental question is represented by the following formula (not a frozen fitted model):
 
 ```latex
 M_{ij} = f_j(A_i,X_i) + D_i g_j(A_i) + \epsilon_{ij}
@@ -88,13 +88,13 @@ Reverified the private source archive f395fad78b887d568a8baadb1a3883c4d23694106a
 
 ## Granular role feedback (follow-up)
 
-| ID | Role | Severity | Observation / interpretation | Corrective action | Disposition |
-|---|---|---|---|---|---|
-| F01 | R06 | observation | Engineering trace exists; only 2 engineering cells passed, 164 scientific held Do not infer biological evidence from engineering pass | resolved | undefined |
-| F02 | R01 | blocking | 40 source-selected assays, no verified participant/specimen/family/time-point linkage Source-reported distinct recruitment sufficient for proposed restricted contrast, not proven genetic independence; retain QC and dependence checks | held | undefined |
-| F03 | R02 | major | No verified longitudinal linkage; control timing uncertain Do not substitute diagnosis age or infer trajectory; qualify common support, independent healthy age reference and source-linked repeated collections | held | undefined |
-| F04 | R04 | blocking | E2 configuration corrected in #156 to intercept/case/sex/chip; N1 remains draft Receive corrected candidate and freeze only after actual QC and complete families | open | undefined |
-| F05 | R03 | blocking | No full raw integrity or native cohort QC executed in approved route Run private archive checker, native MethylAid sample-screen and SeSAMe probe checks, record flags/exclusions and post-QC estimability | held | undefined |
-| F06 | R05 | major | 2 Pyright errors, 87% branch-aware patch coverage; privacy/dependency pass Fix type boundary and add targeted negative/CLI tests; require new exact-head full strict/provider checks | open | undefined |
-| F07 | R03 | major | Sequence-based candidate and fixed regional reference; no new biological independence or whole-genome coverage inferred Prioritize processed-coverage receiving, source notices, unit/age links and build/coverage contract; no automatic release | open | undefined |
-| F08 | R04 | major | Age matching not independently established; controls have distinct estimands Require independent molecular positive controls, native healthy negatives, non-Kabuki disease specificity controls, technical standards and matched statistical nulls where applicable | open | undefined |
+| ID | Role | Severity | Observation | Interpretation | Corrective action | Disposition |
+|---|---|---|---|---|---|---|
+| F01 | R06 | observation | Engineering trace exists; only 2 engineering cells passed, 164 scientific held | Bounded engineering trace, not scientific reproducibility. | Do not infer biological evidence from engineering pass | resolved |
+| F02 | R01 | blocking | 40 source-selected assays, no verified participant/specimen/family/time-point linkage | Source-reported study constitution is not verified person-level independence. | Source-reported distinct recruitment sufficient for proposed restricted contrast, not proven genetic independence; retain QC and dependence checks | held |
+| F03 | R02 | major | No verified longitudinal linkage; control timing uncertain | Cross-sectional age association is not within-person developmental change; the primary association remains potentially age confounded. | Do not substitute diagnosis age or infer trajectory; qualify common support, independent healthy age reference and source-linked repeated collections | held |
+| F04 | R04 | blocking | E2 configuration corrected in #156 to intercept/case/sex/chip; N1 remains draft | Protocol drift could silently fit a different estimand. | Receive corrected candidate and freeze only after actual QC and complete families | open |
+| F05 | R03 | blocking | No full raw integrity or native cohort QC executed in approved route | Source identity and array integrity are separate from assay performance and scientific admission. | Run private archive checker, native MethylAid sample-screen and SeSAMe probe checks, record flags/exclusions and post-QC estimability | held |
+| F06 | R05 | major | 2 Pyright errors, 87% branch-aware patch coverage; privacy/dependency pass | The failed integration must be repaired and independently retested; do not lower the threshold. | Fix type boundary and add targeted negative/CLI tests; require new exact-head full strict/provider checks | open |
+| F07 | R03 | major | Sequence-based candidate and fixed regional reference; no new biological independence or whole-genome coverage inferred | Evidence supports source feasibility but not admitted or independent validation samples. | Prioritize processed-coverage receiving, source notices, unit/age links and build/coverage contract; no automatic release | open |
+| F08 | R04 | major | Age matching not independently established; controls have distinct estimands | Biological, technical and statistical controls support distinct comparisons, not interchangeability. | Require independent molecular positive controls, native healthy negatives, non-Kabuki disease specificity controls, technical standards and matched statistical nulls where applicable | open |
