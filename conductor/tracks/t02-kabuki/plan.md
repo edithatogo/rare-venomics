@@ -126,3 +126,11 @@ identity is being strengthened in the same receiving increment; changing
 its gate flags does not implement the scientific adapters. No orchestrator,
 new diagnostic classifier, optional model layer or generic data platform
 is needed for this step.
+
+## 8 December — age-aware and secondary questions
+
+[Simulated panel, reference controls, age-support evidence and conditional design plan](../../../research/qualification/t02-age-qc-panel-2026-12-08.md). Proceed with E0 then the shared sex/chip HM450 E2/E3; age-sensitive signature, disease-control, variant/phenotype, paired-platform and frozen published structures are conditional, not an automatic expanded grid. The 40 candidates remain held until actual raw integrity, assay QC, design and selected scientific acceptance. No within-person progression asserted.
+
+### 8 December — expanded sequencing and panel work
+
+Receive [additional sources](../../../research/qualification/t02-kabuki-additional-methylation-sources-2026-12-08.md) and [granular agentic review](../../../research/qualification/agentic-panel-2026-12-08.json). Existing GSE199836 lead is prioritized for direct GEO/SRA/ENA listing and processed-count source qualification; EpiSignaLR exact public training/region file identities are recorded, not independently admitted. Keep Hamaguchi/Wang/Niceta data-access limits explicit; no automatic raw transfer or expanded scientific grid. Use the preserved conceptual figures, formulae, reference roles and conditional secondary questions in the age/QC review. Primary 40 still held pending actual approved-route QC and final N1.

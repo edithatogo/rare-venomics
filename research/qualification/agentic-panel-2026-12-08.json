@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "review_id": "rare-venomics-2026-12-08-age-qc-followup",
+  "candidate_revision": "742c16a4132d616eee4c4fbe35626ac34c4c3409",
+  "scope": "Actual retained engineering/source evidence, prospective scientific plans and failing PR156; no disease effect or native cohort signal inspected",
+  "execution_mode": "single_model_role_simulation; no separate independent agent sessions available in this turn",
+  "reviewers": [
+    {
+      "role_id": "R01",
+      "role": "clinical_genetics",
+      "mode": "simulated",
+      "model": "not independently provisioned"
+    },
+    {
+      "role_id": "R02",
+      "role": "longitudinal_epidemiology",
+      "mode": "simulated",
+      "model": "not independently provisioned"
+    },
+    {
+      "role_id": "R03",
+      "role": "assay_science",
+      "mode": "simulated",
+      "model": "not independently provisioned"
+    },
+    {
+      "role_id": "R04",
+      "role": "biostatistics",
+      "mode": "simulated",
+      "model": "not independently provisioned"
+    },
+    {
+      "role_id": "R05",
+      "role": "bioinformatics",
+      "mode": "simulated",
+      "model": "not independently provisioned"
+    },
+    {
+      "role_id": "R06",
+      "role": "reproducibility_governance",
+      "mode": "simulated",
+      "model": "not independently provisioned"
+    }
+  ],
+  "evidence": [
+    "https://github.com/edithatogo/rare-venomics/pull/155",
+    "https://github.com/edithatogo/rare-venomics/pull/156",
+    "https://github.com/edithatogo/rare-venomics/actions/runs/48018804833",
+    "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/commit/d3d692f197d87d6c598fdfa5aa20b00a67f601b2",
+    "retained private source and execution archives reverified locally"
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Retained engineering trace",
+      "evidence": "Original execution archive c324bb02c59f38f3b94a70a420d62e4945d1b89cbcbec3db7ec65f7fcf2a5043, 26 CRC-valid members; PR155 main and publication receipts",
+      "observation": "Engineering trace exists; only 2 engineering cells passed, 164 scientific held",
+      "interpretation": "Bounded engineering trace, not scientific reproducibility.",
+      "recommended_action": "Do not infer biological evidence from engineering pass",
+      "status": "resolved"
+    },
+    {
+      "id": "F02",
+      "role_id": "R01",
+      "severity": "blocking",
+      "claim_or_check": "Biological identity and admission",
+      "evidence": "Private source archive f395fad78b887d568a8baadb1a3883c4d23694106af9eb8573730111bafe4f41, 18 CRC-valid members; manifest c620c6da1ababa074154a38e7a7bef02400aab2e82a9155830d44624f4aca826",
+      "observation": "40 source-selected assays, no verified participant/specimen/family/time-point linkage",
+      "interpretation": "Source-reported study constitution is not verified person-level independence.",
+      "recommended_action": "Source-reported distinct recruitment sufficient for proposed restricted contrast, not proven genetic independence; retain QC and dependence checks",
+      "status": "held"
+    },
+    {
+      "id": "F03",
+      "role_id": "R02",
+      "severity": "major",
+      "claim_or_check": "Collection age and longitudinal evidence",
+      "evidence": "Prior cohort source and age review; 11 published Canadian case collection ages, 9 disagreements with GEO; 7/11 within control recorded-age range; Brazil diagnosis ages only",
+      "observation": "No verified longitudinal linkage; control timing uncertain",
+      "interpretation": "Cross-sectional age association is not within-person developmental change; the primary association remains potentially age confounded.",
+      "recommended_action": "Do not substitute diagnosis age or infer trajectory; qualify common support, independent healthy age reference and source-linked repeated collections",
+      "status": "held"
+    },
+    {
+      "id": "F04",
+      "role_id": "R04",
+      "severity": "blocking",
+      "claim_or_check": "Protocol versus executable design",
+      "evidence": "N1 v0.3 and E2 planned primary previously disagreed",
+      "observation": "E2 configuration corrected in #156 to intercept/case/sex/chip; N1 remains draft",
+      "interpretation": "Protocol drift could silently fit a different estimand.",
+      "recommended_action": "Receive corrected candidate and freeze only after actual QC and complete families",
+      "status": "open"
+    },
+    {
+      "id": "F05",
+      "role_id": "R03",
+      "severity": "blocking",
+      "claim_or_check": "Actual raw-cohort QC",
+      "evidence": "Hub immutable d3d692f197d87d6c598fdfa5aa20b00a67f601b2; original TAR receipt, header-only checks; current device inventory empty; local DNS and R unavailable",
+      "observation": "No full raw integrity or native cohort QC executed in approved route",
+      "interpretation": "Source identity and array integrity are separate from assay performance and scientific admission.",
+      "recommended_action": "Run private archive checker, native MethylAid sample-screen and SeSAMe probe checks, record flags/exclusions and post-QC estimability",
+      "status": "held"
+    },
+    {
+      "id": "F06",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Candidate integration check failures",
+      "evidence": "PR156 Strict run 48018804833 artifact 16148907516 sha256 b8133c9705f0a9da9de4e568953f5157da1b78ce6460ba2acd4125af19fe63a2, 50 CRC-valid members; python-types and patch-coverage logs",
+      "observation": "2 Pyright errors, 87% branch-aware patch coverage; privacy/dependency pass",
+      "interpretation": "The failed integration must be repaired and independently retested; do not lower the threshold.",
+      "recommended_action": "Fix type boundary and add targeted negative/CLI tests; require new exact-head full strict/provider checks",
+      "status": "open"
+    },
+    {
+      "id": "F07",
+      "role_id": "R03",
+      "severity": "major",
+      "claim_or_check": "Cross-measurement sources",
+      "evidence": "Lee 2022 DOI 10.2217/epi-2021-0521; GSE199836 paper states raw FASTQ and coverage; EpiSignaLR 6615cce4 public 19-row training table and metadata",
+      "observation": "Sequence-based candidate and fixed regional reference; no new biological independence or whole-genome coverage inferred",
+      "interpretation": "Evidence supports source feasibility but not admitted or independent validation samples.",
+      "recommended_action": "Prioritize processed-coverage receiving, source notices, unit/age links and build/coverage contract; no automatic release",
+      "status": "open"
+    },
+    {
+      "id": "F08",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Reference and specificity",
+      "evidence": "Prior matched-control review; additional known disease and technical reference candidates",
+      "observation": "Age matching not independently established; controls have distinct estimands",
+      "interpretation": "Biological, technical and statistical controls support distinct comparisons, not interchangeability.",
+      "recommended_action": "Require independent molecular positive controls, native healthy negatives, non-Kabuki disease specificity controls, technical standards and matched statistical nulls where applicable",
+      "status": "open"
+    }
+  ],
+  "decision": "engineering evidence supported within original scope; scientific admission and N1 held; candidate repair requires actual qualification",
+  "limitations": [
+    "Not actual independent multi-agent review",
+    "No native cohort QC, methylation outcomes, final N1 or new dataset admission",
+    "No connected Desktop Commander device; runner inventory API denied; local DNS/R unavailable",
+    "No publication permission for additional files inferred"
+  ]
+}

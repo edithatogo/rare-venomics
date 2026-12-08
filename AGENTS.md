@@ -36,3 +36,5 @@ Before each batch, consult the [cross-stream capability crosswalk](conductor/cap
 
 Implement one ready, bounded track; review its actual outputs; archive it when its stated acceptance criteria pass, then start the next dependent track. The owner has already selected archiving, so do not ask again. Keep incomplete parent scientific tracks open. Independent source/literature review may run in parallel under separate path ownership. Estimate work in agent execution batches with input/exit criteria; record observed wall-clock duration when available. Do not use person-weeks/months or invent agent delivery times.
 
+
+**Owner direction, 8 December 2026 — agentic scientific evaluation:** apply the [agentic panel review workflow](research/agentic-panel-review.md) for all future research evaluations, using independently scoped agents when available, exact evidence and granular human/machine-readable findings. Explicitly label simulations, preserve dissent, and retain unresolved required gates. This replaces routine additional human internal review, not accountable investigator, clinical, institutional or journal obligations.

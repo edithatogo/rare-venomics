@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-08",
+  "scope": "additional_source_qualification_leads_not_registry_or_admission",
+  "search_scope": "targeted array, WGBS, targeted bisulfite and enzymatic, long-read, five-base, developmental and model context",
+  "candidates": [
+    {
+      "id": "GSE199836",
+      "modality": "targeted_bisulfite_capture_sequencing",
+      "doi": "10.2217/epi-2021-0521",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/35506254",
+      "source_reported": {
+        "KMT2D": 10,
+        "KMT2B": 10,
+        "healthy": 29
+      },
+      "comparative_subset_KMT2D": 9,
+      "availability": "source_reported_public_fastq_and_processed_counts; direct_GEO_unverified",
+      "priority": 1,
+      "role": "independent_cohort_and_disease_specificity",
+      "status": "held_source_qualification"
+    },
+    {
+      "id": "EpiSignaLR-Kabuki",
+      "modality": "ONT_regional_training_features",
+      "source": "https://github.com/millerlaboratory/EpiSignaLR/tree/6615cce4b48ecf1fe4bbaf3fca369a23eb263e7f",
+      "revision": "6615cce4b48ecf1fe4bbaf3fca369a23eb263e7f",
+      "training": {
+        "n": 19,
+        "cases": 9,
+        "controls": 10,
+        "fields": 22
+      },
+      "files": [
+        {
+          "name": "enet_svm_training_data.csv",
+          "bytes": 6912,
+          "git_blob": "d64bacba93b75fd8f2f164a676a8083b41df65d0"
+        },
+        {
+          "name": "enet_svm_metadata.json",
+          "bytes": 3706,
+          "git_blob": "e549f7c0385d776e891b656b9dd13872775dab2f"
+        },
+        {
+          "name": "Kabuki_enet_svm_full_panel_DMPs.bed",
+          "bytes": 24917,
+          "git_blob": "259d75b471f0224a011332d21ff498a783196a00"
+        }
+      ],
+      "availability": "public_training_and_region_files_inspected; raw_not_verified",
+      "priority": 2,
+      "role": "frozen_regional_reference_and_training_only; not_independent_validation",
+      "status": "held_source_specific_rights_and_overlap"
+    },
+    {
+      "id": "GSE218186",
+      "modality": "EPIC_array",
+      "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE218186",
+      "counts": {
+        "cases": 7,
+        "controls": 55
+      },
+      "availability": "already_preserved_raw",
+      "priority": 1,
+      "role": "conditional_independent_platform_replication",
+      "status": "held_scientific_admission"
+    },
+    {
+      "id": "Hamaguchi2022",
+      "modality": "WGBS_and_targeted_EM_seq",
+      "source": "https://doi.org/10.1038/s10038-022-01083-4",
+      "study_total": {
+        "cases": 31,
+        "controls": 34
+      },
+      "availability": "published_supplements; datasets_on_request",
+      "role": "frozen_target_regions_and_conditional_cross_technology",
+      "status": "held_access"
+    },
+    {
+      "id": "Wang2026",
+      "modality": "arrays_and_long_read",
+      "source": "https://doi.org/10.1016/j.ajhg.2026.04.010",
+      "study_total": {
+        "KMT2D_variant_individuals": 110,
+        "controls": 854
+      },
+      "availability": "not_public_due_to_ethics_restrictions",
+      "role": "published_reference_and_possible_collaboration",
+      "status": "held_access"
+    },
+    {
+      "id": "ArefEshghi2017",
+      "modality": "HM450",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5788422/",
+      "study_discovery": {
+        "cases": 24,
+        "controls": 216
+      },
+      "availability": "published_signature; no_new_raw_accession_verified",
+      "role": "frozen_signature_and_age_reference",
+      "status": "held_access_and_overlap"
+    },
+    {
+      "id": "Niceta2024",
+      "modality": "arrays",
+      "source": "https://doi.org/10.1038/s41431-024-01597-9",
+      "availability": "on_request_due_to_privacy_ethics",
+      "role": "mosaicism_and_variant_boundaries",
+      "status": "held_access"
+    },
+    {
+      "id": "Mulder2021-EpiDelta",
+      "modality": "HM450_healthy_longitudinal",
+      "source": "https://doi.org/10.1093/hmg/ddaa280",
+      "samples": 5019,
+      "participants": 2348,
+      "availability": "published_full_per_CpG_results_visualization; raw_not_verified",
+      "role": "normative_developmental_reference",
+      "status": "held_reference_compatibility"
+    },
+    {
+      "id": "E-MTAB-7069",
+      "modality": "EPIC_healthy_longitudinal",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/30626398/",
+      "samples": 33,
+      "participants": 11,
+      "availability": "article_source_lead; exact_deposit_inventory_not_verified",
+      "role": "normative_and_paired_timepoint_reference",
+      "status": "held_source_qualification"
+    },
+    {
+      "id": "GSE289158/GSE289159",
+      "modality": "H3K4me1_ChIP_seq_and_RNA_seq",
+      "source": "https://doi.org/10.1371/journal.pgen.1011608",
+      "availability": "article_declares_public; existing_registry_leads",
+      "role": "mechanistic_context_not_DNA_methylation",
+      "status": "held_context_specific_admission"
+    }
+  ],
+  "all_new_scientific_admissions": 0,
+  "additional_raw_bytes_downloaded": false
+}

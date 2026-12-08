@@ -215,7 +215,7 @@
           "molecular eligibility",
           "specimen and participant independence",
           "native control provenance",
-          "age semantics and source version",
+          "record age semantics and source versions; collection age is required for age-sensitive arms, not the shared sex/chip primary",
           "prospective assay and probe QC",
           "applicable institutional classification"
         ],
@@ -245,7 +245,6 @@
         "primary_design": [
           "intercept",
           "case",
-          "age_centered_years",
           "sex",
           "chip"
         ],
@@ -255,7 +254,8 @@
           "no-chip",
           "mixed-chip",
           "categorical array row",
-          "categorical row plus column"
+          "categorical row plus column",
+          "conditional discovery-only age adjustment with explicit source timing assumption and common support"
         ],
         "design_rule": "Study-specific primary and sensitivity models are separate estimands, not a Cartesian factor search.",
         "reference_method": "Native R limma lmFit and eBayes with trend=false and robust=false",
@@ -266,7 +266,7 @@
           "effect and uncertainty rules"
         ]
       },
-      "hold_reason": "Scientific admission, age/source-value choice, independent QC justification and final N0/N1 freeze remain required. No discovery effects have been authorised by this plan."
+      "hold_reason": "Scientific admission, prospective assay QC, actual production route and final N0/N1 freeze remain required. Age-sensitive arms need separately verified collection-age semantics and support. No discovery effects have been authorised by this plan."
     },
     {
       "id": "E3",
