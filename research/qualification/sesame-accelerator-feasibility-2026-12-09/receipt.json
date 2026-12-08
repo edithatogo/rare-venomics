@@ -1,0 +1,94 @@
+{
+  "scope": "Synthetic exact integer empirical CDF count and precision-boundary diagnostic; no native SeSAMe/TPU/GPU run, no array or participant data, no changed acceptance.",
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "architecture": "x86_64",
+  "features_per_batch": 408966,
+  "batches": 8,
+  "background_per_batch": 100000,
+  "queries": 3271728,
+  "input_seed": 90261209,
+  "background_sha256_le_i32": "5d17d1475e5185a1869a987682b1b6b2a7ee7fcb2758332b2b3a470610b5d8b7",
+  "queries_sha256_le_i32": "ba2c2e04b008ce89d36a54711f55bb928eddc8da400b6c32c31418cf39d4ceee",
+  "counts_sha256_le_i32": "cd4fd7e9b065c3b78829732158b926b6ad24b8ad798669870ca15c8c6c7b8ca0",
+  "exact_count_agreement": true,
+  "boundary_audit": [
+    {
+      "background_count": 20,
+      "rank_count": 21,
+      "f64_vs_exact_rational": 1,
+      "f32_vs_f64": 0,
+      "f64_disagreement_ranks": [
+        19
+      ],
+      "f32_disagreement_ranks": [],
+      "f64_boundary_value": 0.050000000000000044
+    },
+    {
+      "background_count": 613,
+      "rank_count": 614,
+      "f64_vs_exact_rational": 0,
+      "f32_vs_f64": 0,
+      "f64_disagreement_ranks": [],
+      "f32_disagreement_ranks": [],
+      "f64_boundary_value": null
+    },
+    {
+      "background_count": 614,
+      "rank_count": 615,
+      "f64_vs_exact_rational": 0,
+      "f32_vs_f64": 0,
+      "f64_disagreement_ranks": [],
+      "f32_disagreement_ranks": [],
+      "f64_boundary_value": null
+    },
+    {
+      "background_count": 1000,
+      "rank_count": 1001,
+      "f64_vs_exact_rational": 1,
+      "f32_vs_f64": 0,
+      "f64_disagreement_ranks": [
+        950
+      ],
+      "f32_disagreement_ranks": [],
+      "f64_boundary_value": 0.050000000000000044
+    },
+    {
+      "background_count": 10000,
+      "rank_count": 10001,
+      "f64_vs_exact_rational": 1,
+      "f32_vs_f64": 0,
+      "f64_disagreement_ranks": [
+        9500
+      ],
+      "f32_disagreement_ranks": [],
+      "f64_boundary_value": 0.050000000000000044
+    },
+    {
+      "background_count": 100000,
+      "rank_count": 100001,
+      "f64_vs_exact_rational": 1,
+      "f32_vs_f64": 0,
+      "f64_disagreement_ranks": [
+        95000
+      ],
+      "f32_disagreement_ranks": [],
+      "f64_boundary_value": 0.050000000000000044
+    }
+  ],
+  "warm_elapsed_seconds": {
+    "sorted_search": [
+      0.4125691999997798,
+      0.40339966700048535,
+      0.40063291000024037
+    ],
+    "histogram_prefix": [
+      0.02922178399967379,
+      0.022807676999946125,
+      0.02274209100050939
+    ]
+  },
+  "peak_rss_process_bytes": 196382720,
+  "timing_scope": "Includes sort/histogram, count lookups and stacked output allocation; excludes input generation, assertions/hash, and transfer. Local CPU only; timings not C/Rust/device performance claims.",
+  "source_sha256": "f90fc53d88d36fd7bb9604d66605b094e99a54682ba2dd991981a7865b7071e3"
+}

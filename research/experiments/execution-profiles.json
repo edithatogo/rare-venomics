@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-09",
+  "record_type": "optional_execution_profile_candidates",
+  "source_policy": "research/local-development.md",
+  "central_policy": "https://github.com/edithatogo/repository-standards/blob/main/docs/optional-colab-qualification.md",
+  "cli_source": "https://github.com/googlecolab/google-colab-cli/blob/main/docs/01_session_management.md",
+  "scope": "Declarative experiment-planning sidecar. Not consumed by current runner; no activation, dispatch, allocation or dependency installation.",
+  "default_profile": "cpu",
+  "activation": false,
+  "automatic_fallback": false,
+  "automatic_retry": false,
+  "profiles": [
+    {
+      "id": "cpu",
+      "provider": "github_actions",
+      "accelerator": "none",
+      "machine_shape": "standard",
+      "precision": "method_contract",
+      "status": "existing_eligible_route",
+      "limits": "Free standard runner, exact source, eligible public/reference/synthetic only as applicable."
+    },
+    {
+      "id": "cpu-highmem",
+      "provider": "colab",
+      "accelerator": "none",
+      "machine_shape": "high_ram",
+      "precision": "method_contract",
+      "status": "held_live_qualification",
+      "cli_flags": [
+        "--high-mem"
+      ],
+      "limits": "Actual entitled high-RAM shape and enforceable approved cost policy required."
+    },
+    {
+      "id": "cuda",
+      "provider": "colab",
+      "accelerator": "gpu",
+      "device_candidates": [
+        "T4",
+        "L4",
+        "G4",
+        "A100",
+        "H100"
+      ],
+      "machine_shape_candidates": [
+        "standard",
+        "high_ram_when_supported"
+      ],
+      "precision": "method_and_device_contract",
+      "status": "held_live_qualification",
+      "cli_flag": "--gpu",
+      "limits": "Select one explicit device; actual RAM/VRAM and FP64 capability measured. High-memory request must not silently become standard or be ignored."
+    },
+    {
+      "id": "tpu",
+      "provider": "colab",
+      "accelerator": "tpu",
+      "device_candidates": [
+        "v5e1",
+        "v6e1"
+      ],
+      "machine_shape": "provider_fixed",
+      "precision": "method_and_device_contract",
+      "status": "held_live_qualification",
+      "cli_flag": "--tpu",
+      "limits": "High-memory flag ignored on these devices. Verify actual XLA backend, dtype, operations and no CPU fallback; no reduced precision replacement of FP64 reference."
+    }
+  ],
+  "required_live_evidence": [
+    "exact reviewed consumer revision and locked CLI/backend closure",
+    "eligible source input and output rights; no restricted cohort or clinical data on Colab",
+    "actual entitled requested device and machine shape",
+    "explicit independently enforceable spend boundary and approved use",
+    "protected source and least-privilege credential policy",
+    "serialized bounded allocation, exact owned runtime and verified teardown",
+    "actual workload-specific numerical and scientific contract",
+    "immutable artifact manifest and receiving publication/readback"
+  ],
+  "comparison_receipt_fields": [
+    "experiment_and_attempt_identity",
+    "input_manifest_sha256",
+    "source_revision",
+    "profile_sha256",
+    "backend_and_lock_sha256",
+    "actual_device_and_machine_shape",
+    "actual_precision_and_numeric_policy",
+    "compile_seconds",
+    "input_transfer_seconds",
+    "cold_and_warm_end_to_end_seconds",
+    "peak_host_ram_bytes",
+    "peak_accelerator_memory_bytes",
+    "peak_disk_bytes",
+    "output_transfer_seconds",
+    "actual_billed_cost_or_unknown",
+    "numerical_error_and_dispositions",
+    "source_rights_and_scientific_status",
+    "owned_runtime_release_verified"
+  ],
+  "unknown_measurement": "null_not_zero",
+  "publication": "Use existing reviewed source-bound publish-hf.yml identity and existing central experiment evidence contract. Register only exact eligible aggregate/synthetic artifacts after publisher-owner review; keep failed/held attempts. No autonomous result uploads or output-triggered runs.",
+  "dependencies_added": 0,
+  "scientific_admission": false
+}
