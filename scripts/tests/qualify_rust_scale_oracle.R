@@ -15,7 +15,7 @@ samples <- sprintf("synthetic-s%02d",j)
 case <- (j-1L)%%2L
 sex <- (j%/%3L)%%2L
 chips <- if (n==22L) 5L else 4L
-chip <- (j-1L)%%chips+1L
+chip <- ((j-1L)%/%2L)%%chips+1L
 batch <- outer(chip,seq.int(2L,chips),"==")
 colnames(batch) <- paste0("chip",seq.int(2L,chips))
 design <- cbind(intercept=rep(1,n),case=case,sex=sex,batch)
