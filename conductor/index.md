@@ -34,6 +34,8 @@ The owner authorises continued bounded implementation, API catalogue and GitHubâ
 - [HM450 QC/p-value v1 history and executable recipe](../research/qc-qualification.md)
 - [Native QC v2 semantics, curated GCT and executable qualification](../research/native-qc-qualification.md)
 - [Cohort-source curation and actual held declarations](../research/qualification/t01-cohort-curation-2026-11-23.md)
+- [8 December cohort/covariate replay](../research/qualification/t01-cohort-resolution-2026-12-08.md)
+- [8 December programme readiness and remaining production work](../research/qualification/research-program-readiness-2026-12-08.md)
 - [Current identity and covariate source evidence](../research/qualification/t01-identity-covariates-2026-11-23.md)
 - [Clinical journal routing](../research/journals.md)
 - [Actual Hub metadata publication and remaining raw transfer](../research/qualification/hf-metadata-publication-2026-11-22.md)

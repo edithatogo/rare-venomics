@@ -233,3 +233,19 @@ the fixture HPO-subset identity and individual-versus-disease-reference
 boundary. T01.02b, source/specimen independence, actual reference/schema
 qualification, institutional determination, QC, cohort admission and N1
 remain open; no patient or production Phenopacket acceptance is implied.
+
+## 8 December — actual selected cohort/covariate receiving candidate
+
+[Fresh five-source replay and prospective source policy](../../../research/qualification/t01-cohort-resolution-2026-12-08.md)
+receives all 279 HM450 source-assay dispositions, 40 selected held candidates,
+20 molecular-source case joins, 20 native control roles and 11 explicit
+case blood-collection age joins. Nine discovery GEO ages disagree; nine
+Brazilian diagnosis ages are retained separately and excluded from sampling
+age adjustment. The new private candidate manifest reuses the existing
+source receivers and bounded workbook reader. No raw IDAT outcomes are read.
+Source-reported distinct recruitment is a bounded scientific judgement with
+known limits; unavailable private person IDs are not a universal hold.
+Actual duplicate/QC checks, post-QC design, production-method qualification
+and N1 remain open. The current-use institutional decision is already received.
+Only aggregate receipts enter Git; private covariate/source rows remain outside
+public storage. Exact-head hosted acceptance is still required for the new code.

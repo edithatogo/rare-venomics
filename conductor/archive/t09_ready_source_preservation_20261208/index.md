@@ -54,7 +54,7 @@ QC, post-QC estimability and scientific method implementation retain their
 existing owners and evidence requirements. The separately reviewed SEARCH
 source-path omission remains intact.
 
-Full [T09](../../tracks/t09_hf_medallion_20261122/index.md) remains open for the
+Full [T09](../../archive/t09_hf_medallion_20261122/index.md) remains open for the
 canonical estate write correction and an observed scheduled-trigger run.
 The schema-valid one-row estate correction is prepared but unpublished after
 two observed access denials; the other 78 rows remain unchanged. No other

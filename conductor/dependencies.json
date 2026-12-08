@@ -200,12 +200,12 @@
     },
     {
       "id": "T09.hf_publication",
-      "status": "in_progress",
+      "status": "complete",
       "requires": [
         "T09.metadata_publication",
         "T09.raw_mirror"
       ],
-      "scope": "Registered source preservation and engineering outputs received through main 5c06148becc0e27fd0c9b197b2c9d9045afef865 and publication 47926345010: all 16 declared input releases verified at their immutable revisions, including 26 additional original/reference payloads (32,569,524 bytes) and five fresh catalogue tables (2,191,208 bytes). Output a01119a876ea86f4158726eabb7b85abea93fc13 contains 20 verified objects, 2 passed engineering/reference cells, 164 held scientific cells and 0 failed. The original 23/24 failed source attempt remains retained; later exact skin recovery and final all 16 publication are verified. The unchanged catalogue adapter actually consumes the December snapshot. Bounded preservation archive: conductor/archive/t09_ready_source_preservation_20261208/index.md. Full T09 remains in progress for denied canonical estate-row write access and observation of the configured scheduled trigger. Current-use institutional confirmation is received; full 29-accession original-file acquisition, scientific admission and N1 remain open."
+      "scope": "Registered source preservation and engineering outputs received through main 5c06148becc0e27fd0c9b197b2c9d9045afef865 and publication 47926345010: all 16 declared input releases verified at their immutable revisions, including 26 additional original/reference payloads (32,569,524 bytes) and five fresh catalogue tables (2,191,208 bytes). Output a01119a876ea86f4158726eabb7b85abea93fc13 contains 20 verified objects, 2 passed engineering/reference cells, 164 held scientific cells and 0 failed. The original 23/24 failed source attempt remains retained; later exact skin recovery and final all 16 publication are verified. The unchanged catalogue adapter actually consumes the December snapshot. Bounded preservation archive: conductor/archive/t09_ready_source_preservation_20261208/index.md. Current-use institutional confirmation is received; full 29-accession original-file acquisition, scientific admission and N1 remain open. Original T09 acceptance completed 8 December: actual scheduled run 47999648850, scoped estate publication 48007317108, independently verified registry 2747e50cdb910bd8d4b22e0eaba1426cfd51e0e5 and receiving Strict CI 48006740635. Current receipt research/qualification/t09-estate-schedule-2026-12-08.json supersedes the earlier estate/schedule hold. Original track archived conductor/archive/t09_hf_medallion_20261122/index.md. Scientific production is not admitted."
     },
     {
       "id": "T07.fresh_reference",
@@ -474,7 +474,7 @@
   "external_gate_resolution": {
     "T00.local_runner": "Only when needed: approved owner/device access, official runner registration and actual observed workload. Free standard public hosted runners are the default for eligible workloads; no blanket owner-device dependency. No restricted data or paid runner authorised.",
     "T01.institutional_classification": "Resolved for current use by explicit owner confirmation on 8 December 2026: an institutional determination exists; continue with current use. The prior draft/unconfirmed blocker is superseded. No copy or new permission request is required to continue that scope. Source/scientific evidence, QC and N1 remain separate; see research/qualification/acquisition-admission-2026-12-08/institutional-current-use.json.",
-    "T09.raw_mirror": "Resolved for the three registered public GEO originals: observed native OIDC publication and immutable verification in run 47860380862. No new HF_TOKEN or blanket owner-device gate. The separate canonical estate update still needs an authenticated write route to datasets/edithatogo/dataset-estate-registry; exact denied attempts and prepared one-row correction are retained in research/qualification/acquisition-admission-2026-12-08/.",
+    "T09.raw_mirror": "Resolved for the three registered GEO originals; canonical estate correction now verified at 2747e50cdb910bd8d4b22e0eaba1426cfd51e0e5 through publication 48007317108. See research/qualification/t09-estate-schedule-2026-12-08.json. No blanket device/credential gate remains for original T09 scope.",
     "V01.hf_metadata": "Resolved: native Trusted Publisher OIDC run 47845259340 published and verified six objects at f1d26042e9b1c4d087b84ef709ba5bbab3811e94. Keep failed run 45913968090 as historical evidence; do not require a new HF_TOKEN or rerun that obsolete secret-based job. Clinical event access and admission remain separate."
   },
   "conditional_rust_route": [

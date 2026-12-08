@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import itertools
 import json
+import platform
 import re
 import subprocess
 import sys
@@ -32,6 +33,11 @@ CODE_PATHS = (
     "scripts/experiment_pipeline.py",
     "scripts/named_artifact_receiving.py",
     "scripts/model_eval.py",
+)
+ENVIRONMENT_PATHS = (
+    "tools/hf-release/pyproject.toml",
+    "tools/hf-release/uv.lock",
+    ".github/workflows/publish-hf.yml",
 )
 T07 = "t07-synthetic-native-receiving"
 CATALOGUE = "catalogue-metadata-audit"
@@ -417,28 +423,55 @@ def read_arrivals(
     return result
 
 
-def compute_analysis_id(code: Record, plan_sha256: str, inputs: list[Record], gates: Record) -> str:
+def execution_environment(root: Path) -> Record:
+    """Bind the actual receiving runtime and reviewed setup, without host-specific paths."""
+    return {
+        "schema_version": 1,
+        "python": platform.python_version(),
+        "implementation": sys.implementation.name,
+        "system": platform.system(),
+        "machine": platform.machine(),
+        "contracts": {
+            name: digest(regular(root / Path(name).parent, Path(name).name).read_bytes())
+            for name in ENVIRONMENT_PATHS
+        },
+    }
+
+
+def compute_analysis_id(
+    code: Record,
+    plan_sha256: str,
+    inputs: list[Record],
+    gates: Record,
+    environment: Record | None = None,
+) -> str:
     # Repo head and the Hub snapshot are retained as provenance, but incidental
     # commits do not schedule an identical code/plan/input-content experiment again.
     content_inputs = [
         {k: v for k, v in row.items() if k not in {"hub_revision", "source_revision"}}
         for row in inputs
     ]
-    return digest(
-        canonical(
-            {
-                "code": code,
-                "plan_sha256": plan_sha256,
-                "inputs": content_inputs,
-                "gates": gates["milestones"],
-            }
-        )
-    )
+    definition: Record = {
+        "code": code,
+        "plan_sha256": plan_sha256,
+        "inputs": content_inputs,
+        "gates": gates["milestones"],
+    }
+    # Preserve already-published identities; all new invocations bind the environment.
+    if environment is not None:
+        definition["environment"] = environment
+    return digest(canonical(definition))
 
 
-def expand(config: Config, arrivals: dict[str, Arrival], gates: Record, code: Record) -> Record:
+def expand(
+    config: Config,
+    arrivals: dict[str, Arrival],
+    gates: Record,
+    code: Record,
+    environment: Record | None = None,
+) -> Record:
     identities = [arrivals[key].identity for key in sorted(arrivals)]
-    analysis_id = compute_analysis_id(code, digest(config.raw), identities, gates)
+    analysis_id = compute_analysis_id(code, digest(config.raw), identities, gates, environment)
     milestones = mapping(gates["milestones"])
     cells: list[Record] = []
     for stage in config.stages:
@@ -479,13 +512,16 @@ def expand(config: Config, arrivals: dict[str, Arrival], gates: Record, code: Re
                 }
             )
             require(len(cells) <= MAX_CELLS, "factorial cell limit")
-    return {
+    plan: Record = {
         "analysis_id": analysis_id,
         "plan_sha256": digest(config.raw),
         "code": code,
         "cells": cells,
         "input_releases": identities,
     }
+    if environment is not None:
+        plan["environment"] = environment
+    return plan
 
 
 def graph(config: Config) -> Record:
@@ -1000,6 +1036,25 @@ def validate_transport_bundle(
     code = mapping(plan["code"], set(CODE_PATHS))
     for value in code.values():
         sha(value)
+    environment = None
+    if "environment" in plan:
+        environment = mapping(
+            plan["environment"],
+            {"schema_version", "python", "implementation", "system", "machine", "contracts"},
+        )
+        require(
+            type(environment["schema_version"]) is int and environment["schema_version"] == 1,
+            "invalid execution environment version",
+        )
+        for key in ("python", "implementation", "system", "machine"):
+            require(bool(text(environment[key])), "missing execution environment field")
+        for value in mapping(environment["contracts"], set(ENVIRONMENT_PATHS)).values():
+            sha(value)
+        retained_environment, _ = load(bundle / "environment.json")
+        require(
+            retained_environment == {**environment, "code": code},
+            "execution environment binding mismatch",
+        )
     require(
         manifest["execution_code_sha256"] == code and manifest["plan_sha256"] == digest(config.raw),
         "execution definition binding mismatch",
@@ -1007,7 +1062,7 @@ def validate_transport_bundle(
     inputs = [mapping(item) for item in sequence(received["inputs"])]
     arrivals = {identifier(row["release_id"]): Arrival(bundle, row) for row in inputs}
     require(len(arrivals) == len(inputs), "duplicate retained arrival")
-    expected_plan = expand(config, arrivals, gates, code)
+    expected_plan = expand(config, arrivals, gates, code, environment)
     require(
         plan == expected_plan and manifest["analysis_id"] == plan["analysis_id"],
         "analysis identity mismatch",
@@ -1028,7 +1083,13 @@ def validate_transport_bundle(
         current_code: Record = {
             name: digest(regular(repository_root, name).read_bytes()) for name in CODE_PATHS
         }
-        current = expand(config, actual, milestone_snapshot(repository_root, config), current_code)
+        current = expand(
+            config,
+            actual,
+            milestone_snapshot(repository_root, config),
+            current_code,
+            execution_environment(repository_root),
+        )
         require(
             current["analysis_id"] == plan["analysis_id"], "current receiving definition mismatch"
         )
@@ -1185,7 +1246,8 @@ def pipeline(
             and digest(Path(module.__file__).read_bytes()) == code[name],
             "imported adapter source mismatch",
         )
-    plan = expand(config, arrivals, gates, code)
+    environment = execution_environment(source_root)
+    plan = expand(config, arrivals, gates, code, environment)
     disposition_path = "research/experiments/source-dispositions.json"
     disposition_sha = digest(regular(source_root, disposition_path).read_bytes())
     dispositions: Record = {
@@ -1223,7 +1285,7 @@ def pipeline(
         ("graph.json", graph(config)),
         ("gates.json", gates),
         ("arrivals.json", {"inputs": plan["input_releases"]}),
-        ("environment.json", {"python": sys.version.split()[0], "code": code}),
+        ("environment.json", {**environment, "code": code}),
         (
             "parameters.json",
             {"analysis_id": plan["analysis_id"], "plan_sha256": plan["plan_sha256"]},

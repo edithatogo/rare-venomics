@@ -172,7 +172,14 @@ are retained under `gold/experiment-attempts/<experiment>/<analysis_id>/<manifes
 they do not occupy a completed analysis identity or suppress a later retry.
 Successful and all-held definition records use `gold/experiments/`; changed
 input content, reviewed plan/code or applicable gate status creates a new
-analysis identity. CI retention is temporary;
+analysis identity. New invocations also bind the actual Python implementation/version,
+operating-system family/architecture, locked publisher project/uv environment
+and trusted workflow bytes. Their retained environment must match the plan;
+changed runtime or environment contracts cannot reuse an older output.
+Historical bundles retain their original identity for read-only validation,
+and cannot satisfy the current definition after this change. These bindings
+cover the two existing engineering adapters; an actual scientific R/Bioconductor
+environment and production commands require their own qualification. CI retention is temporary;
 completed preservation additionally requires the observed Hub read-back.
 
 After the first actual loop, record an engineering **N2** interpretation:

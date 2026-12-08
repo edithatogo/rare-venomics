@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "record_type": "t09_estate_and_scheduled_activation_acceptance",
+  "observed_at": "2026-12-08T07:06:20.836919+00:00",
+  "repository": "edithatogo/rare-venomics",
+  "source_revision": "8d027963783f057a821f49928baac388baae4b36",
+  "source_tree": "2d0fadce4e7829745c2d1678def20cb7671a10f3",
+  "scope": "Original T09 source-bound publication and registered engineering pipeline activation; not scientific or owner-device admission.",
+  "pull_request": {
+    "number": 154,
+    "head": "3bf1e4cbd1f8e0466c879fead443242261e3497c",
+    "base": "550dfe374ede145d47ea7ca8c01efbd86ba22c12",
+    "merge_candidate": "f092db42f81a881d76fcf2689d5b5d19694584af",
+    "merge_tree": "2d0fadce4e7829745c2d1678def20cb7671a10f3",
+    "native_hook": {
+      "base": "550dfe374ede145d47ea7ca8c01efbd86ba22c12",
+      "candidate": "f092db42f81a881d76fcf2689d5b5d19694584af",
+      "tree": "2d0fadce4e7829745c2d1678def20cb7671a10f3",
+      "replay_commit": "80d48eec2711b40dfa59f0070edc7b35397cec29",
+      "hook_passed": true
+    },
+    "artifact": {
+      "id": 16138045752,
+      "size_bytes": 272218,
+      "sha256": "15ceee2ca099116c798012c1e7fc1a73ffa95981cf17e884db607db7f8f98dc9",
+      "github_digest_verified": true,
+      "zip_crc_verified": true,
+      "members": 52
+    },
+    "full_strict_checks_passed": 34,
+    "full_strict_elapsed_seconds": 195.481,
+    "required_checks": {
+      "strict-verification": "success",
+      "privacy-and-secrets": "success",
+      "dependency-review": "success",
+      "codecov/patch": "success"
+    },
+    "independent_review": "Exact diff, guarded mutation path, native-hook artifact and current-base identities reviewed without a blocking finding; Codex exact-head review completed without findings and no inline threads returned.",
+    "ruleset_id": 28329335,
+    "ruleset_enforcement": "active",
+    "bypass_actors": []
+  },
+  "receiving_main": {
+    "run_id": 48006740635,
+    "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48006740635",
+    "event": "push",
+    "conclusion": "success",
+    "source_revision": "8d027963783f057a821f49928baac388baae4b36",
+    "source_tree_sha256": "2a363673979017d0f2dd8ffaa79eb41d72e2a158eedee0d4147c02cc4dcfb958",
+    "dirty_paths": [],
+    "verification_scope": "full",
+    "checks_passed": 34,
+    "failed_checks": [],
+    "elapsed_seconds": 199.715,
+    "completed_at": "2026-12-08T07:03:03.401994+00:00",
+    "artifact": {
+      "id": 16144720027,
+      "size_bytes": 270409,
+      "sha256": "44e53a91980837556f4bad8f2e25c6c2fc569597412f70e658f2d116e525946f",
+      "github_digest_verified": true,
+      "zip_crc_verified": true,
+      "members": 50
+    }
+  },
+  "estate_publication": {
+    "run_id": 48007317108,
+    "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48007317108",
+    "job_id": 147276551689,
+    "workflow_conclusion": "success",
+    "event": "workflow_run",
+    "workflow_created_at": "2026-12-08T07:03:16Z",
+    "workflow_completed_at": "2026-12-08T07:04:01Z",
+    "credential_scope": "datasets/edithatogo/dataset-estate-registry",
+    "artifact": {
+      "id": 16144135916,
+      "size_bytes": 687,
+      "sha256": "b9df15744475367b3bc152c1a4012ba4a4965a449dfeb590f02511b60dac10ba",
+      "github_digest_verified": true,
+      "zip_crc_verified": true,
+      "members": 1
+    },
+    "receipt_sha256": "8d41e796551a50b3e04e1e3998055ef53d802cded78588668a03ff95ac386aab",
+    "receipt": {
+      "atlas_revision": "a01119a876ea86f4158726eabb7b85abea93fc13",
+      "candidate_bytes": 43833,
+      "candidate_sha256": "ce587f57566a6d3e8342e7fdb64eea8a06f3c4c044f3e2706ad0f5b79925b88f",
+      "hub_commit": "2747e50cdb910bd8d4b22e0eaba1426cfd51e0e5",
+      "hub_commit_url": "https://huggingface.co/datasets/edithatogo/dataset-estate-registry/commit/2747e50cdb910bd8d4b22e0eaba1426cfd51e0e5",
+      "hub_parent_commit": "bc551011281caabca9cc2d6e37a72459d8367242",
+      "hub_verified_revision": "2747e50cdb910bd8d4b22e0eaba1426cfd51e0e5",
+      "remote_objects": [
+        {
+          "local_sha256": "ce587f57566a6d3e8342e7fdb64eea8a06f3c4c044f3e2706ad0f5b79925b88f",
+          "observed_hash": "1e30a6d3bbc42091fa611b529a03ace870979738",
+          "path_in_repo": "catalog.json",
+          "size_bytes": 43833,
+          "status": "verified",
+          "verification_method": "git_blob_sha1"
+        }
+      ],
+      "repo_id": "edithatogo/dataset-estate-registry",
+      "reviewed_base": "bc551011281caabca9cc2d6e37a72459d8367242",
+      "rows": 79,
+      "schema_version": 1,
+      "scientific_admission": false,
+      "source_revision": "8d027963783f057a821f49928baac388baae4b36",
+      "status": "published_verified",
+      "unchanged_other_rows": 78
+    },
+    "independent_readback": {
+      "method": "Full UTF-8 content of catalog.json at the returned immutable Hub revision, verified by local byte/hash and row comparison",
+      "revision": "2747e50cdb910bd8d4b22e0eaba1426cfd51e0e5",
+      "visibility": "public",
+      "size_bytes": 43833,
+      "sha256": "ce587f57566a6d3e8342e7fdb64eea8a06f3c4c044f3e2706ad0f5b79925b88f",
+      "git_blob_sha1": "1e30a6d3bbc42091fa611b529a03ace870979738",
+      "preimage_size_bytes": 43072,
+      "preimage_sha256": "54a72ce6185f861eceeca0a2d5d6a9de44fc202363488a79d0b99c8795357c64",
+      "exact_reviewed_candidate": true,
+      "rows": 79,
+      "unchanged_other_rows": 78,
+      "changed_rows": [
+        "edithatogo/rare-omics-atlas"
+      ],
+      "other_top_level_change": [
+        "generated_at"
+      ],
+      "full_estate_reaudit": false
+    },
+    "historical_failures_preserved": "research/qualification/acquisition-admission-2026-12-08/estate-row-correction.json retains the earlier direct/PR credential denials; no historical receipt is rewritten."
+  },
+  "scheduled_activation": {
+    "run_id": 47999648850,
+    "url": "https://github.com/edithatogo/rare-venomics/actions/runs/47999648850",
+    "source_revision": "550dfe374ede145d47ea7ca8c01efbd86ba22c12",
+    "event": "schedule",
+    "workflow_conclusion": "success",
+    "artifact": {
+      "id": 16139474956,
+      "size_bytes": 24306,
+      "sha256": "8086e30d4528d1ebe8c05c2626c0a66f51f54bd1a7c27d4187e93ace2b1d6efa",
+      "github_digest_verified": true,
+      "zip_crc_verified": true,
+      "members": 5
+    },
+    "input_publication_status": "complete",
+    "publication_status_counts": {
+      "already_published_verified": 12,
+      "remote_verified": 4
+    },
+    "inventory": {
+      "status": "complete",
+      "registered": 16,
+      "remote_verified": 16,
+      "unavailable": 0,
+      "failed": 0
+    },
+    "receipt_hashes": {
+      "receipts/arrival-2026-12-08-catalogue-refresh.json": "5153f1fde66dae71f3bb7cefda8c3b49687b67eed6123786bda2c458699a8db4",
+      "receipts/input-publication.json": "0891554a6726b3593a1aaacf4171aaf28087838e0b968cdcf6630dd218854c8e",
+      "receipts/inventory.json": "d66e54336687cb6d4f62260eced853982b308a6ab0e7863914fb3f86dab53bc8",
+      "receipts/arrival-2026-12-08-t07-synthetic.json": "f7ec8f6895a70231e11db4881c770b7b2c3125ebe7883ddd01cda8028adc40ff",
+      "output/skip.json": "8aef2d60a2c65c347a70f05538c2cb543213c5157869ea42942fd498437be28b"
+    },
+    "output": {
+      "analysis_id": "05922df43caae998aed6c1db9c0c4c79000d65d595247b5c13df19b37cbf16a5",
+      "inventory_sha256": "d66e54336687cb6d4f62260eced853982b308a6ab0e7863914fb3f86dab53bc8",
+      "known_output": {
+        "analysis_id": "05922df43caae998aed6c1db9c0c4c79000d65d595247b5c13df19b37cbf16a5",
+        "completion_eligible": true,
+        "hub_revision": "a01119a876ea86f4158726eabb7b85abea93fc13",
+        "input_receipts_sha256": "cc86bf2b54b83b077012f3e51905f061126caf1c99ab264e65adc429bdf64266",
+        "manifest_sha256": "e36b623bfdad8da5412f0267ce5e3c0eb610f1d37ea6cd8c57d1ba06f3ec0653",
+        "outcome": "complete",
+        "plan_sha256": "1b76ed174aa1d281498d0f3384bd79ffa1697e37897a83b1e9cd9162fee86cda",
+        "prefix": "gold/experiments/reviewed-inputs-engineering-loop-20261208/05922df43caae998aed6c1db9c0c4c79000d65d595247b5c13df19b37cbf16a5",
+        "run_id": "sha256:e4147da55cfafbe937078a024aa327deac7d0fd2e20f5174180fcaddf18592f3",
+        "source_revision": "5c06148becc0e27fd0c9b197b2c9d9045afef865",
+        "status": "published_verified"
+      },
+      "observed_at": "2026-12-08T06:09:11.103048+00:00",
+      "plan_sha256": "1b76ed174aa1d281498d0f3384bd79ffa1697e37897a83b1e9cd9162fee86cda",
+      "record_type": "pipeline_skip",
+      "schema_version": 1,
+      "source_revision": "550dfe374ede145d47ea7ca8c01efbd86ba22c12",
+      "status": "already_published_verified"
+    },
+    "meaning": "Observed input reconciliation and verified reuse of an existing result; no fresh scientific run or result publication."
+  },
+  "receiving_pipeline": {
+    "run_id": 48007317108,
+    "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48007317108",
+    "source_revision": "8d027963783f057a821f49928baac388baae4b36",
+    "event": "workflow_run",
+    "workflow_conclusion": "success",
+    "artifact": {
+      "id": 16144365677,
+      "size_bytes": 24309,
+      "sha256": "e39c55f4f9edd716b1d5fb3260e8fbd18c8703f75f29ca2ba1b98f3954f0c08d",
+      "github_digest_verified": true,
+      "zip_crc_verified": true,
+      "members": 5
+    },
+    "input_publication_status": "complete",
+    "publication_status_counts": {
+      "already_published_verified": 12,
+      "remote_verified": 4
+    },
+    "inventory": {
+      "status": "complete",
+      "registered": 16,
+      "remote_verified": 16,
+      "unavailable": 0,
+      "failed": 0
+    },
+    "receipt_hashes": {
+      "receipts/arrival-2026-12-08-t07-synthetic.json": "11659e113790e76b39b8e5590bae9a9a9fa1563b4c77cd92130fc3119671b9fe",
+      "receipts/input-publication.json": "07fefcc8c71e646c0b35befc89dc9ea44e8cf75f07831fa14d7f02fe0c7f96b9",
+      "receipts/inventory.json": "1dcb414f1cc2df3a02947d4861106a34b8683c79d0f7d29ecf20fb61a5cf783a",
+      "receipts/arrival-2026-12-08-catalogue-refresh.json": "ab2b9d2d4f69d1f0694cc7e2b2a382dfb6af314a9ce59cf6312bdbdb4e42ec36",
+      "output/skip.json": "3b52da4dff357fdc74c7db005b20be0acb8ed679faed4518aa24e2ca4c274aed"
+    },
+    "output": {
+      "analysis_id": "05922df43caae998aed6c1db9c0c4c79000d65d595247b5c13df19b37cbf16a5",
+      "inventory_sha256": "1dcb414f1cc2df3a02947d4861106a34b8683c79d0f7d29ecf20fb61a5cf783a",
+      "known_output": {
+        "analysis_id": "05922df43caae998aed6c1db9c0c4c79000d65d595247b5c13df19b37cbf16a5",
+        "completion_eligible": true,
+        "hub_revision": "a01119a876ea86f4158726eabb7b85abea93fc13",
+        "input_receipts_sha256": "cc86bf2b54b83b077012f3e51905f061126caf1c99ab264e65adc429bdf64266",
+        "manifest_sha256": "e36b623bfdad8da5412f0267ce5e3c0eb610f1d37ea6cd8c57d1ba06f3ec0653",
+        "outcome": "complete",
+        "plan_sha256": "1b76ed174aa1d281498d0f3384bd79ffa1697e37897a83b1e9cd9162fee86cda",
+        "prefix": "gold/experiments/reviewed-inputs-engineering-loop-20261208/05922df43caae998aed6c1db9c0c4c79000d65d595247b5c13df19b37cbf16a5",
+        "run_id": "sha256:e4147da55cfafbe937078a024aa327deac7d0fd2e20f5174180fcaddf18592f3",
+        "source_revision": "5c06148becc0e27fd0c9b197b2c9d9045afef865",
+        "status": "published_verified"
+      },
+      "observed_at": "2026-12-08T07:03:57.234890+00:00",
+      "plan_sha256": "1b76ed174aa1d281498d0f3384bd79ffa1697e37897a83b1e9cd9162fee86cda",
+      "record_type": "pipeline_skip",
+      "schema_version": 1,
+      "source_revision": "8d027963783f057a821f49928baac388baae4b36",
+      "status": "already_published_verified"
+    },
+    "meaning": "Observed input reconciliation and verified reuse of an existing result; no fresh scientific run or result publication."
+  },
+  "residual_native_reference": {
+    "artifact_id": 15303996739,
+    "source_revision": "1a91b6568cdc63edfc27141c61b5e72d21571413",
+    "size_bytes": 39441568,
+    "sha256": "393dfe4d6574e3c15cc04600f24ba49edbf745ad58fd571c83b1bf9b6a0aaeaf",
+    "members": 88,
+    "unique_member_names": true,
+    "zip_crc_verified": true,
+    "actions_expiry": "2026-12-13T09:08:57Z",
+    "retention": "Exact owner-supplied saved-file copy recovered and byte-verified; this is an owner-controlled preservation alternative, not a public Hub release or a CI-accessible replacement locator.",
+    "public_full_archive_release": false,
+    "affected_workflows": [
+      ".github/workflows/model-reference-replay.yml",
+      ".github/workflows/native-qc-export-replay.yml"
+    ],
+    "missing_from_synthetic_subset": [
+      "annotation-native-coordinates.tsv",
+      "annotation-native-gene-pairs.tsv",
+      "technical-cohort-qc-denominator.txt",
+      "technical-control-correction-probes.tsv.gz"
+    ],
+    "remaining_action": "Qualify member-specific source/distribution conditions and a durable authorised consumer locator before replacing the two expiring URLs; preserve the existing exact-byte checks. This optional replay limitation is not a universal scientific admission prerequisite."
+  },
+  "acceptance": {
+    "original_t09_source_publication_and_estate": "passed",
+    "scheduled_registered_pipeline_activation": "passed",
+    "scientific_admission": false,
+    "official_owner_device_accepted": false,
+    "production_scientific_adapters": "not_implemented_by_this_increment",
+    "new_orchestrator": "not_added"
+  },
+  "limitations": [
+    "The verified existing output still contains two passed engineering/reference cells and 164 held scientific cells, with no new scientific effect estimates.",
+    "Pipeline, source, cohort, protocol, scientific method and output-disclosure acceptance remain separate.",
+    "This review verifies the single canonical estate row and preserves 78 others; it does not certify every other estate entry.",
+    "The owner-supplied full native archive does not grant public redistribution rights or enable unattended CI recovery."
+  ]
+}

@@ -1,4 +1,4 @@
-# T02 — task-level execution plan (future, not started)
+# T02 — task-level execution plan (preparation active, inference not started)
 
 - [ ] **T02.01:** After T01/E0, select molecularly appropriate KMT2D cases and same-study controls initially from native GSE97362 (11+11). Prioritise qualifying GSE116300 (same GPL13534 HM450) as the first candidate replication; GSE218186 (GPL21145 EPIC v1) is a separately conditional next arm or alternative. These are candidates, not selected or admitted cohorts. Use the original source diagnoses; no variant reclassification or genotype–phenotype analysis. See [24 November first-science receipt](../../../research/qualification/t01-first-science-2026-11-24.md). Resolve participant reuse, specimen/platform identity and estimable covariates; count biological participants separately from assays.
 - [ ] **T02.02:** Confirm the N1 protocol already frozen during selected-method qualification: E2/E3 discovery/replication groups, features, region effects, bias-aware pathways, multiplicity and covariates. Refresh novelty without changing frozen outcomes. Changes to method or scientific choices require an explicitly new protocol and requalification before execution. Keep reserved replication effects concealed and fit feature/module choices within training only.
@@ -99,3 +99,30 @@ This supersedes only the earlier artifact-reception/current-base pending
 status at that technical scope. T02.01–.06, T01 admission, source/control
 independence, selected-method/workload qualification and N1 remain unchanged;
 E2/E3 have not been executed.
+
+## 8 December — selected transportability study and executed source preparation
+
+The owner selects the question and the [N0 direction review](n0-2026-12-08.md)
+records proceed/narrow. The [T01 source replay](../../../research/qualification/t01-cohort-resolution-2026-12-08.md)
+resolves the 20 source-molecular case joins, 20 native control roles, array
+keys and distinct age semantics; 40 candidates remain held for actual QC,
+post-QC design, production-method acceptance and N1. Use the current
+[N1 v0.3](../t07-backend-qualification/n1.md) prospective sex/chip primary
+model and explicitly source-qualified age sensitivities. Source-reported
+distinct recruitment is the comparison's evidence tier; no known overlap
+was found in the bounded source review, while raw-assay duplicate checks
+remain required. Private IDs are not manufactured or universally demanded.
+
+Next bounded batch: justify and freeze outcome-independent sample/control
+QC, invoke the existing native route on the selected raw pairs, retain every
+exclusion and post-QC design result, then implement/qualify the production
+M-value exchange and E2/E3 consumer. Keep all replication-effect outputs
+concealed from exploratory method choice. Preserve the first failed/held
+receipts and the complete families. Refresh/freeze actual N1 before disease
+comparisons; no final N1 or scientific result is claimed by this preparation.
+
+The existing fixed input pipeline remains engineering-only. Its environment
+identity is being strengthened in the same receiving increment; changing
+its gate flags does not implement the scientific adapters. No orchestrator,
+new diagnostic classifier, optional model layer or generic data platform
+is needed for this step.

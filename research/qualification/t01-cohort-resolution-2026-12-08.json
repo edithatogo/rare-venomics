@@ -1,0 +1,212 @@
+{
+  "analysis_admitted": false,
+  "base_revision": "8d027963783f057a821f49928baac388baae4b36",
+  "candidate-cohort.local.json_sha256": "c620c6da1ababa074154a38e7a7bef02400aab2e82a9155830d44624f4aca826",
+  "code_sha256": {
+    "cohort_source_manifest.py": "f91a03b6aea7e5ba6de0643fb20d3c43be14bfebfb8df4f814a56b843fb35816",
+    "lysosomal_workbook_design.py": "8b293d18b1a255bb9094bdcafc12cea9081d16945188878d602a3a3db53ea283",
+    "lysosomal_workbook_structure.py": "60ac73dc82996aa21ed2e9db371d116760d01cd2792170deddfcab4b43df63da",
+    "molecular_replay.py": "1476ad77bebaee2504a1911d847b4300b80414ee2605357dac02fd7bcb940781",
+    "replication_source_replay.py": "a9c3433746b6ad7a3826e6a7626a94e4b3906723eaab6c4bfbc04c391ccd1ec7"
+  },
+  "command": "python scripts/cohort_source_manifest.py --discovery-geo GSE97362.soft --discovery-supplement mmc1.pdf --discovery-workbook mmc2.xlsx --replication-geo GSE116300.soft --replication-curated metadata_GSE116300_curated.csv --out data/silver/t01-cohort-source-2026-12-08-r4",
+  "duplicate_selected_array_keys": 0,
+  "execution_completed_at_utc": "2026-12-08T07:15:17.275107+00:00",
+  "execution_route": "local source metadata only; no production workload qualification",
+  "execution_started_at_utc": "2026-12-08T07:15:17.081878+00:00",
+  "held_candidates": 40,
+  "independent_participant_count": null,
+  "input_archive_sha256": "8a930643c514b2ce3512d1f9fa64cabf5095317191d3b950b1a3e83b7fc2f690",
+  "input_replay": "Exact previously retrieved source bytes from privately retained archive; every source hash rechecked; no new HTTP claim",
+  "institutional_current_use": "previously_received; no new determination in this replay",
+  "native_control_collection_ages_verified": 0,
+  "not_selected_for_this_comparison": 239,
+  "outcome_data_used": false,
+  "pdftotext": "pdftotext version 25.03.0",
+  "policy": "kabuki-source-cohort-sex-chip-v2",
+  "pre_qc_shared_covariate_design": {
+    "cohorts": {
+      "GSE116300": {
+        "case_estimable": true,
+        "columns": 6,
+        "full_rank": true,
+        "loo_estimable": 18,
+        "loo_full_rank": 18,
+        "loo_min_residual_df": 11,
+        "n": 18,
+        "rank": 6,
+        "residual_df": 12
+      },
+      "GSE97362": {
+        "case_estimable": true,
+        "columns": 7,
+        "full_rank": true,
+        "loo_estimable": 22,
+        "loo_full_rank": 22,
+        "loo_min_residual_df": 14,
+        "n": 22,
+        "rank": 7,
+        "residual_df": 15
+      }
+    },
+    "formula": "intercept + case + categorical sex + categorical chip",
+    "method": "NumPy SVD rank; case estimability checked by adding case to nuisance-only design",
+    "numpy": "2.3.5",
+    "observed_at_utc": "2026-12-08T07:15:17.413712+00:00",
+    "outcome_data_used": false,
+    "python": "3.12.16",
+    "rank_tolerance": 1e-10,
+    "scope": "metadata only, source-assay units; not post-QC acceptance or a disease-effect estimate",
+    "unused_factor_levels": "drop and rebuild levels for every post-subset design, including leave-one-assay-out"
+  },
+  "primary_covariates": [
+    "sex",
+    "chip"
+  ],
+  "prior_successful_attempts": [
+    {
+      "aggregate_sha256": "81b8d5b15f06de80bb382cfc9830f26d9712eee98fae4bbab0cdd47ffd360485",
+      "code_sha256": "b77c813d2201b2d1f1a01ab4b71a1aba94129802340f373eb354786eb5ab6b95",
+      "execution_completed_at_utc": "2026-12-08T07:04:48.477681+00:00",
+      "execution_started_at_utc": "2026-12-08T07:04:34.028908+00:00",
+      "output_identities_unchanged": true,
+      "reason_for_receiving_revision": "Snapshot each source once before verification/projection/hash; no scientific or output policy change"
+    },
+    {
+      "aggregate_sha256": "0af64a191167b27ace90ea3c1d24d3afc4a6c26b7fcc2a6a1a9635497b95dd68",
+      "candidate_manifest_sha256": "fdb7316dae8f95a7ba01501a8556cc72635242a2bf935d7306c973272f9f3b09",
+      "code_sha256": "2a77058bb6f2d37f74fba8d57a195947930a8e2cc02bec46147620bf86e0cac3",
+      "execution_completed_at_utc": "2026-12-08T07:08:12.509547+00:00",
+      "execution_started_at_utc": "2026-12-08T07:07:57.902255+00:00",
+      "policy": "kabuki-source-cohort-sex-chip-v1",
+      "reason_for_receiving_revision": "Record completed source-reported distinct recruitment review; retain unknown person/family/genetic relatedness and all scientific holds",
+      "selected_declarations_unchanged": true
+    },
+    {
+      "aggregate_sha256": "f5457e82692a3e1366f7d9bde86ebe06146ca4b4c2c3466e6a31f316e42d16f6",
+      "candidate_manifest_sha256": "a237a0ebc4c18310456d7936de226d09f98f94e8b51ab841146d02cd6a07892a",
+      "code_sha256": "7d80d0c9b8ee029edff412d1de1a50437d57c346a09c40d263b017ffd8d05560",
+      "execution_completed_at_utc": "2026-12-08T07:13:28.001006+00:00",
+      "execution_started_at_utc": "2026-12-08T07:13:27.796356+00:00",
+      "policy": "kabuki-source-cohort-sex-chip-v2",
+      "reason_for_receiving_revision": "Qualify inferred workbook age unit and correct exact primary Methods control-section title; primary age remains null and all scientific holds retained",
+      "selected_declarations_unchanged": true
+    }
+  ],
+  "published_case_collection_age_disagreements_with_geo": 9,
+  "published_case_collection_age_joins": 11,
+  "published_collection_age_unit_basis": "years_inferred_from_study_context_not_explicit_workbook_unit",
+  "python": "3.15.2",
+  "replication_diagnosis_ages_not_used_as_collection_age": 9,
+  "replication_source_replay": {
+    "analysis_admitted": false,
+    "atlas_acmg_reclassifications": 0,
+    "curated_case_joins": 29,
+    "curated_selected_diagnosis_ages": 9,
+    "independent_participant_count": null,
+    "molecular_source_eligible": 9,
+    "rule": "GSE116300-source-pathogenic-KMT2D-v1",
+    "sampling_age_verified": false,
+    "selected_control_assays": 9,
+    "source_assays": 44,
+    "source_curated_blob": "c696ef1982eb70591e451832eeee4aa3518e0897",
+    "source_curated_sha256": "3a0d037da114a851ddf5bb6e6e080da3595c6531779e58ba34034f42f152b38e",
+    "source_geo_sha256": "9a8722a365f07c83e6f663d0ab0bb8b7723bd736aad16696d099ee9d2b12c7e1"
+  },
+  "scope": "Fresh source-metadata replay and private candidate projection; no methylation outcomes",
+  "selected-declarations.local.json_sha256": "0bacad3d700f6567424a132acfa574375604d51584c712d96393377da460e525",
+  "selected_assays": 40,
+  "source_acquisition": {
+    "discovery-geo": {
+      "bytes": 622682,
+      "http_status": 200,
+      "resolved_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE97362&targ=gsm&form=text&view=brief",
+      "retrieved_at_utc": "2026-12-08T07:08:12.330516+00:00",
+      "sha256": "820228d67ecf030e9f6c5caef5ca0d7451c960c45eb8b770be5d7e68e12458cf",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE97362&targ=gsm&form=text&view=brief"
+    },
+    "discovery-supplement": {
+      "bytes": 602011,
+      "http_status": 200,
+      "resolved_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5420353.1/mmc1.pdf",
+      "retrieved_at_utc": "2026-12-08T07:08:03.772973+00:00",
+      "sha256": "78d97d58e0aefc13eba4f680317d5fa94494a4ea752a687ef41f5a3193870dc2",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5420353.1/mmc1.pdf"
+    },
+    "discovery-workbook": {
+      "bytes": 153288,
+      "http_status": 200,
+      "resolved_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5420353.1/mmc2.xlsx",
+      "retrieved_at_utc": "2026-12-08T07:08:03.757117+00:00",
+      "sha256": "cf50f0b1c733aeed612dfc5756bdf6e2d712ebcb5cf4635746ddd398180204a1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5420353.1/mmc2.xlsx"
+    },
+    "replication-curated": {
+      "bytes": 4064,
+      "http_status": 200,
+      "resolved_url": "https://raw.githubusercontent.com/demh/epigenetic_ageing_clock/6fd592a4672a0281818a2a4c45ddf239b892097d/paper/syndromes_screen/metadata_files/GSE116300/metadata_GSE116300_curated.csv",
+      "retrieved_at_utc": "2026-12-08T07:08:02.773760+00:00",
+      "sha256": "3a0d037da114a851ddf5bb6e6e080da3595c6531779e58ba34034f42f152b38e",
+      "url": "https://raw.githubusercontent.com/demh/epigenetic_ageing_clock/6fd592a4672a0281818a2a4c45ddf239b892097d/paper/syndromes_screen/metadata_files/GSE116300/metadata_GSE116300_curated.csv"
+    },
+    "replication-geo": {
+      "bytes": 97399,
+      "http_status": 200,
+      "resolved_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE116300&targ=gsm&form=text&view=brief",
+      "retrieved_at_utc": "2026-12-08T07:08:05.394472+00:00",
+      "sha256": "9a8722a365f07c83e6f663d0ab0bb8b7723bd736aad16696d099ee9d2b12c7e1",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE116300&targ=gsm&form=text&view=brief"
+    }
+  },
+  "source_counts": {
+    "GSE116300": {
+      "selected_cases": 9,
+      "selected_native_controls": 9,
+      "source_assays": 44
+    },
+    "GSE97362": {
+      "selected_cases": 11,
+      "selected_native_controls": 11,
+      "source_assays": 235
+    }
+  },
+  "source_raw_rows_published": false,
+  "source_recruitment_assessment": {
+    "genetic_relatedness": "unknown",
+    "limits": [
+      "Study-reported separate recruitment does not prove genetic unrelatedness.",
+      "Participant, specimen and family identifiers are not inferred from assay labels.",
+      "Raw-assay duplicate review is part of prospective QC; no independent person count is asserted."
+    ],
+    "person_level_overlap_directly_verified": false,
+    "review_date": "2026-12-08",
+    "scope": "selected GSE97362 and GSE116300 source cohorts only",
+    "sources": {
+      "GSE116300": {
+        "case_recruitment": "Escola Paulista de Medicina and Universidade de Sao Paulo",
+        "control_recruitment": "unaffected age/sex/ethnicity-matched controls from the same Brazilian centres",
+        "locators": [
+          "Materials and methods / Patient samples"
+        ],
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5865196/"
+      },
+      "GSE97362": {
+        "case_recruitment": "SickKids and Center for Human Genetics",
+        "control_recruitment": "Simons Simplex Collection, SickKids and Michigan",
+        "locators": [
+          "Material and Methods / Research Participants / Discovery Cohort (JATS sec2.1.1)",
+          "Material and Methods / Research Participants / Control DNA Samples (JATS sec2.1.4)"
+        ],
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5420353/"
+      }
+    },
+    "status": "source_reported_distinct_recruitment_no_known_overlap"
+  },
+  "source_sha256": {
+    "discovery_geo": "820228d67ecf030e9f6c5caef5ca0d7451c960c45eb8b770be5d7e68e12458cf",
+    "discovery_supplement": "78d97d58e0aefc13eba4f680317d5fa94494a4ea752a687ef41f5a3193870dc2",
+    "discovery_workbook": "cf50f0b1c733aeed612dfc5756bdf6e2d712ebcb5cf4635746ddd398180204a1",
+    "replication_curated": "3a0d037da114a851ddf5bb6e6e080da3595c6531779e58ba34034f42f152b38e",
+    "replication_geo": "9a8722a365f07c83e6f663d0ab0bb8b7723bd736aad16696d099ee9d2b12c7e1"
+  }
+}
