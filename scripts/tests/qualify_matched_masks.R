@@ -44,15 +44,16 @@ align_controls <- function(r_ids, c_order, controls) {
         !anyNA(c_order$U[c_only]),!anyDuplicated(c_order$U[c_only]),
         setequal(as.character(c_order$U[c_only]),as.character(controls$Address)))
     join <- match(as.character(c_order$U[c_only]),as.character(controls$Address))
-    stopifnot(!anyNA(join),
-        identical(grepl("negative",c_order$Probe_ID[c_only],ignore.case=TRUE),
-            grepl("negative",controls$Type[join],ignore.case=TRUE)))
+    stopifnot(!anyNA(join))
+    c_negative <- grepl("negative",c_order$Probe_ID[c_only],ignore.case=TRUE)
+    r_negative <- grepl("negative",controls$Type[join],ignore.case=TRUE)
     mapped <- c_order$Probe_ID
     mapped[c_only] <- native_control_ids[join]
     stopifnot(!anyDuplicated(mapped),setequal(mapped,r_ids))
     list(mapped=mapped,aliases=data.frame(C_ID=c_order$Probe_ID[c_only],
         R_ID=mapped[c_only],Address=as.character(c_order$U[c_only]),
-        Type=as.character(controls$Type[join]),stringsAsFactors=FALSE))
+        Type=as.character(controls$Type[join]),C_negative=c_negative,
+        R_negative=r_negative,stringsAsFactors=FALSE))
 }
 toy_c <- data.frame(Probe_ID=c("cg1","negative_a","staining_b"),M=c(4L,NA,NA),
     U=c(3L,11L,12L),col=c("G","2","2"),stringsAsFactors=FALSE)
@@ -60,10 +61,15 @@ toy_r <- c("ctl_12","cg1","ctl_11")
 toy_ctl <- data.frame(Address=c(12L,11L),Type=c("STAINING","NEGATIVE"))
 stopifnot(identical(align_controls(toy_r,toy_c,toy_ctl)$mapped,c("cg1","ctl_11","ctl_12")))
 for (bad in list(transform(toy_c,Probe_ID=c("cg2","negative_a","staining_b")),
-                 transform(toy_c,U=c(3L,11L,11L)),
-                 transform(toy_c,Probe_ID=c("cg1","staining_a","staining_b")))) {
+                 transform(toy_c,U=c(3L,11L,11L)))) {
     stopifnot(inherits(try(align_controls(toy_r,bad,toy_ctl),silent=TRUE),"try-error"))
 }
+# Distinct classification is not an accepted equivalence; it is an
+# explicitly measured discrepancy used in a separate controlled diagnostic.
+toy_diff <- align_controls(toy_r,transform(toy_c,
+    Probe_ID=c("cg1","staining_a","staining_b")),toy_ctl)$aliases
+stopifnot(sum(toy_diff$C_negative!=toy_diff$R_negative)==1L,
+    toy_diff$Address[toy_diff$C_negative!=toy_diff$R_negative]=="11")
 c_order <- read.delim(gzfile(ordering_path),stringsAsFactors=FALSE,check.names=FALSE)
 controls <- sesameDataGet("HM450.address")$controls
 stopifnot(nrow(controls)==850L)
@@ -82,9 +88,13 @@ stopifnot(!anyNA(q),!anyNA(bg),any(q),any(bg))
 writeLines(as.character(as.integer(q)),file.path(root,"R_Q.txt"))
 writeLines(as.character(as.integer(bg)),file.path(root,"R_BG.txt"))
 write.table(data.frame(key=c("scope","address_rds_sha256","mask_rds_sha256","ordered_ids_sha256","original_R_order_sha256",
-    "Q_count","background_count","Q_vector_sha256","background_vector_sha256","control_alias_count","control_alias_sha256"),
+    "Q_count","background_count","Q_vector_sha256","background_vector_sha256","control_alias_count","control_alias_sha256",
+    "negative_class_disagreements","C_negative_count","R_negative_count","control_semantics_equal"),
     value=c("complete_independent_reference_mask_diagnostic",pins,sha(file.path(root,"R_ids.txt")),original_order_hash,
     sum(q),sum(bg),sha(file.path(root,"R_Q.txt")),sha(file.path(root,"R_BG.txt")),
-    nrow(bridge$aliases),sha(file.path(root,"control-aliases.tsv")))),
+    nrow(bridge$aliases),sha(file.path(root,"control-aliases.tsv")),
+    sum(bridge$aliases$C_negative!=bridge$aliases$R_negative),
+    sum(bridge$aliases$C_negative),sum(bridge$aliases$R_negative),
+    all(bridge$aliases$C_negative==bridge$aliases$R_negative))),
     file.path(root,"mask-oracle-receipt.tsv"),sep="\t",quote=FALSE,row.names=FALSE)
 capture.output(sessionInfo(),file=file.path(root,"mask-oracle-session.txt"))

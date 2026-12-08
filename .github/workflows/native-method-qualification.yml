@@ -345,68 +345,112 @@ jobs:
                   raise ValueError("R recommended mask intersects fixed eligible universe")
               if hashlib.sha256(("\n".join(ordered_ids)+"\n").encode()).hexdigest()!=contract["ordered_probe_ids_sha256"]:
                   raise ValueError("mask/export order differs")
-              compat=work/"compat-processed"
-              cmd=[str(binary),"preprocess","--platform","HM450","--prep","QCDPB",
-                  "--mask",str(work/"R_compat.cm"),"--min-beads","3","--threads","2",
-                  "--output","beta,pval,qc","--out",str(compat),"--tmp",str(work),
-                  str(work/"idats/HM450"/sample)]
-              receipt["commands"].append(cmd)
-              with (out/"compat-preprocess.log").open("w") as log:
-                  subprocess.run(cmd,env=env,check=True,stdout=log,stderr=subprocess.STDOUT,timeout=600)
-              aligned={}
-              for key in ("beta","pval"):
-                  cmd=[str(binary),"describe-probe","--platform","HM450","--all",str(compat/(key+".cg"))]
+              # Canonical control-address mapping was independently received.
+              # Compare first with native C control labels and R masks; then
+              # use a separate reference copy with only differing negative
+              # classifications changed to the pinned R labels.
+              import shutil
+              with (work/"control-aliases.tsv").open() as stream:
+                  aliases=list(csv.DictReader(stream,delimiter="\t"))
+              changed={}
+              for row in aliases:
+                  if row["C_negative"] not in ("TRUE","FALSE") or row["R_negative"] not in ("TRUE","FALSE"):
+                      raise ValueError("invalid control classification")
+                  if row["C_negative"]!=row["R_negative"]:
+                      tag="negative" if row["R_negative"]=="TRUE" else "other"
+                      changed[row["C_ID"]]=f"{tag}_Rcompat_{row['Address']}"
+              receipt["control_alias_count"]=len(aliases)
+              receipt["control_classification_disagreements"]=len(changed)
+              receipt["original_control_semantics_equal"]=not changed
+              receipt["control_alias_sha256"]=hashlib.sha256((work/"control-aliases.tsv").read_bytes()).hexdigest()
+              receipt["control_classification_changes"]=[row for row in aliases if row["C_ID"] in changed]
+              alternate=work/"R-class-assets"
+              shutil.copytree(work/"assets",alternate)
+              new_order=alternate/"HM450/HM450.ordering.tsv.gz"
+              original_order=assets/"HM450.ordering.tsv.gz"
+              renamed=[]
+              with gzip.open(original_order,"rt") as source:
+                  with new_order.open("wb") as dest:
+                      with gzip.GzipFile(fileobj=dest,mode="wb",mtime=0) as gz:
+                          reader=csv.reader(source,delimiter="\t")
+                          header=next(reader)
+                          if header!=["Probe_ID","M","U","col"]:
+                              raise ValueError("ordering schema differs")
+                          gz.write(("\t".join(header)+"\n").encode())
+                          for row in reader:
+                              row[0]=changed.get(row[0],row[0])
+                              renamed.append(row[0])
+                              gz.write(("\t".join(row)+"\n").encode())
+              if renamed!=[changed.get(probe,probe) for probe in ordered_ids] or len(set(renamed))!=len(ordered_ids):
+                  raise ValueError("controlled reference rename changed identity/order")
+              if set(eligible)&set(changed):
+                  raise ValueError("biological denominator changed")
+              receipt["R_class_ordering_sha256"]=hashlib.sha256(new_order.read_bytes()).hexdigest()
+              scenarios=[("matched_R_mask",env,ordered_ids),
+                  ("matched_R_mask_and_controls",dict(env,YAME_DATA_HOME=str(alternate)),renamed)]
+              for scenario,scenario_env,scenario_ids in scenarios:
+                  compat=work/(scenario+"-processed")
+                  cmd=[str(binary),"preprocess","--platform","HM450","--prep","QCDPB",
+                      "--mask",str(work/"R_compat.cm"),"--min-beads","3","--threads","2",
+                      "--output","beta,pval","--out",str(compat),"--tmp",str(work),
+                      str(work/"idats/HM450"/sample)]
                   receipt["commands"].append(cmd)
-                  export=work/("compat-"+key+".tsv")
-                  with export.open("w") as stream:
-                      subprocess.run(cmd,env=env,check=True,stdout=stream,timeout=180)
-                  with export.open() as stream:
-                      reader=csv.reader(stream,delimiter="\t")
-                      if next(reader)!=["Probe_ID",sample]:
-                          raise ValueError("compat export schema differs")
-                      rows=list(reader)
-                  if [row[0] for row in rows]!=ordered_ids or any(len(row)!=2 for row in rows):
-                      raise ValueError("compat named universe differs")
-                  aligned[key]={row[0]:beta_value(row[1]) for row in rows}
-                  receipt["compat_"+key+"_sha256"]=hashlib.sha256(export.read_bytes()).hexdigest()
-              summary={"compared":0,"valid_C":0,"valid_R":0,"valid_disagreements":0,
-                  "detection_disagreements":0,"p_serialized_mismatches":0,"beta_serialized_mismatches":0,
-                  "p_max_abs_error":0.0,"beta_max_abs_error":0.0,"previous_disagreements_resolved":0,
-                  "new_disagreements":0}
-              details=[]
-              with gzip.open(work/"technical-control-correction-probes.tsv.gz","rt") as stream:
-                  for row in csv.DictReader(stream,delimiter="\t"):
-                      probe=row["Probe_ID"]
-                      if probe not in fixed:
-                          continue
-                      p,b=aligned["pval"][probe],aligned["beta"][probe]
-                      rp,rb=beta_value(row["corrected_p"]),beta_value(row["corrected_beta"])
-                      cdet=p is not None and p<=.05
-                      rdet=rp is not None and rp<=.05
-                      cv=cdet and b is not None and 0<b<1
-                      rv=rdet and rb is not None and 0<rb<1 and row["corrected_mask"]=="FALSE"
-                      summary["compared"]+=1
-                      summary["valid_C"]+=int(cv)
-                      summary["valid_R"]+=int(rv)
-                      summary["valid_disagreements"]+=int(cv!=rv)
-                      summary["detection_disagreements"]+=int(cdet!=rdet)
-                      if probe in selected and cv==rv:
-                          summary["previous_disagreements_resolved"]+=1
-                      if probe not in selected and cv!=rv:
-                          summary["new_disagreements"]+=1
-                      for key,x,y in (("p",p,rp),("beta",b,rb)):
-                          summary[key+"_serialized_mismatches"]+=int((x is None)!=(y is None) or
-                              (x is not None and y is not None and x!=serialized_beta(y)))
-                          if x is not None and y is not None:
-                              summary[key+"_max_abs_error"]=max(summary[key+"_max_abs_error"],abs(x-y))
-                      if cv!=rv or cdet!=rdet:
-                          details.append({"probe":probe,"C_p":p,"R_p":rp,"C_beta":b,"R_beta":rb,
-                              "C_valid":cv,"R_valid":rv,"C_detection":cdet,"R_detection":rdet})
-              if summary["compared"]!=408966 or summary["valid_R"]!=366397:
-                  raise ValueError("compat reference denominator differs")
-              receipt["matched_R_mask_comparison"]=summary
-              receipt["matched_R_mask_scope"]="Diagnostic only: exact full independently pinned R Q/nonuniq mask union, no production acceptance or changed tolerance."
-              (out/"matched-mask-disagreements.json").write_text(json.dumps(details,indent=2,allow_nan=False)+"\n")
+                  with (out/(scenario+"-preprocess.log")).open("w") as log:
+                      subprocess.run(cmd,env=scenario_env,check=True,stdout=log,stderr=subprocess.STDOUT,timeout=600)
+                  aligned={}
+                  for key in ("beta","pval"):
+                      cmd=[str(binary),"describe-probe","--platform","HM450","--all",str(compat/(key+".cg"))]
+                      receipt["commands"].append(cmd)
+                      export=work/(scenario+"-"+key+".tsv")
+                      with export.open("w") as stream:
+                          subprocess.run(cmd,env=scenario_env,check=True,stdout=stream,timeout=180)
+                      with export.open() as stream:
+                          reader=csv.reader(stream,delimiter="\t")
+                          if next(reader)!=["Probe_ID",sample]:
+                              raise ValueError("compat export schema differs")
+                          rows=list(reader)
+                      if [row[0] for row in rows]!=scenario_ids or any(len(row)!=2 for row in rows):
+                          raise ValueError("compat named universe differs")
+                      aligned[key]={row[0]:beta_value(row[1]) for row in rows}
+                      receipt[scenario+"_"+key+"_sha256"]=hashlib.sha256(export.read_bytes()).hexdigest()
+                  summary={"compared":0,"valid_C":0,"valid_R":0,"valid_disagreements":0,
+                      "detection_disagreements":0,"p_serialized_mismatches":0,"beta_serialized_mismatches":0,
+                      "p_max_abs_error":0.0,"beta_max_abs_error":0.0,"previous_disagreements_resolved":0,
+                      "new_disagreements":0}
+                  details=[]
+                  with gzip.open(work/"technical-control-correction-probes.tsv.gz","rt") as stream:
+                      for row in csv.DictReader(stream,delimiter="\t"):
+                          probe=row["Probe_ID"]
+                          if probe not in fixed:
+                              continue
+                          p,b=aligned["pval"][probe],aligned["beta"][probe]
+                          rp,rb=beta_value(row["corrected_p"]),beta_value(row["corrected_beta"])
+                          cdet=p is not None and p<=.05
+                          rdet=rp is not None and rp<=.05
+                          cv=cdet and b is not None and 0<b<1
+                          rv=rdet and rb is not None and 0<rb<1 and row["corrected_mask"]=="FALSE"
+                          summary["compared"]+=1
+                          summary["valid_C"]+=int(cv)
+                          summary["valid_R"]+=int(rv)
+                          summary["valid_disagreements"]+=int(cv!=rv)
+                          summary["detection_disagreements"]+=int(cdet!=rdet)
+                          if probe in selected and cv==rv:
+                              summary["previous_disagreements_resolved"]+=1
+                          if probe not in selected and cv!=rv:
+                              summary["new_disagreements"]+=1
+                          for key,x,y in (("p",p,rp),("beta",b,rb)):
+                              summary[key+"_serialized_mismatches"]+=int((x is None)!=(y is None) or
+                                  (x is not None and y is not None and x!=serialized_beta(y)))
+                              if x is not None and y is not None:
+                                  summary[key+"_max_abs_error"]=max(summary[key+"_max_abs_error"],abs(x-y))
+                          if cv!=rv or cdet!=rdet:
+                              details.append({"probe":probe,"C_p":p,"R_p":rp,"C_beta":b,"R_beta":rb,
+                                  "C_valid":cv,"R_valid":rv,"C_detection":cdet,"R_detection":rdet})
+                  if summary["compared"]!=408966 or summary["valid_R"]!=366397:
+                      raise ValueError("compat reference denominator differs")
+                  receipt[scenario+"_comparison"]=summary
+                  receipt[scenario+"_scope"]="Diagnostic only: complete fixed biological family; no production acceptance or changed tolerance."
+                  (out/(scenario+"-disagreements.json")).write_text(json.dumps(details,indent=2,allow_nan=False)+"\n")
           except Exception as exc:
               receipt["failure_type"]=type(exc).__name__
               raise
