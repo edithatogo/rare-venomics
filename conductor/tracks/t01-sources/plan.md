@@ -257,3 +257,7 @@ public storage. Exact-head hosted acceptance is still required for the new code.
 ## 8 December — maximalist Bronze source wave
 
 [Twenty candidate source series and 33 exact proposed files](../../../research/qualification/bronze-methylation-acquisition-2026-12-08.json) (six extra catalogue accessions, fourteen earlier sources), existing three original archives retained. Run existing Rust catalogue with explicit extras; bounded hosted read-only exact public-source byte qualification, then separate reviewed rights/hosting decision and exact manifests. [Cross-measurement integration](../../../research/qualification/cross-measurement-integration-2026-12-08.md) preserves original counts and coordinate/chemistry provenance. No scientific admission or unreviewed raw publication. All 40 primary candidates remain held.
+
+## 8 December — receive exact 33-file acquisition
+
+[Normalized receiving](../../../research/qualification/bronze-methylation-receiving-2026-12-08.json) verifies 20 source series and 33 files, 27.825 GB of ephemeral source transfer; actual output publication separate. [Ponytail receiving](../../../research/qualification/ponytail-bronze-receiving-2026-12-08.md) and [first-wave exact notice](../../../research/releases/2026-12-08-methylation-originals-wave1/NOTICE.md) register only two source-specific unchanged original archives; other 31 pending exact release review. No N1 or production QC change. Do not refetch the complete portfolio merely to regenerate hashes.

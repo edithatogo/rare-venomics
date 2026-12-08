@@ -124,6 +124,12 @@
       "manifest": "research/releases/2026-12-08-methylation-reference-leads/manifest.json",
       "manifest_sha256": "0100147b84b30c7e1568145529ce4037fcfbf54b38f6055213577ace1b54fc89",
       "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-methylation-originals-wave1",
+      "manifest": "research/releases/2026-12-08-methylation-originals-wave1/manifest.json",
+      "manifest_sha256": "ae782b4863ebead696337aa44aff5979b593d18ededb450aed7bc5d95cc791ab",
+      "mode": "publish"
     }
   ],
   "registered_dataset_count": 29,
@@ -204,9 +210,9 @@
       "metadata_release": "2026-11-22-metadata-subset",
       "metadata_scope": "Allowlisted public factual catalogue projection only",
       "originals": {
-        "selection": "conditional_source_linked",
-        "release_id": null,
-        "reason": "GEO public-data policy supports a source-bound release with actual file notices. The bounded current plan retains source links; a new mirror needs exact required objects, full hashes and the applicable object-specific disclosure decision, not a new blanket author-consent requirement."
+        "selection": "registered_publish",
+        "release_id": "2026-12-08-methylation-originals-wave1",
+        "reason": "Exact public original byte selection received: 14 IDAT-only TAR, source rights and scoped hosting notice; publication pending"
       },
       "scientific_readiness_milestones": [
         "T01.analysis_admission",
@@ -1097,6 +1103,26 @@
       "registered_release": "2026-12-08-methylation-reference-leads",
       "original_files": 4,
       "original_bytes": 159846
+    },
+    {
+      "source_id": "Methylation_exact_originals_wave1",
+      "artifact_scope": "GSE199836 complete public COV TAR; GSE191276 complete public IDAT TAR; normalized 33-file qualification receipt and notice",
+      "release_selection": "registered_publish",
+      "reason": "Exact object-specific original-byte review; 49 coverage-only and 14 IDAT-only regular member receipts; original distribution and attribution, no new linkage; next 31 held",
+      "source_evidence": [
+        {
+          "path": "research/qualification/bronze-methylation-receiving-2026-12-08.json"
+        },
+        {
+          "path": "research/releases/2026-12-08-methylation-originals-wave1/NOTICE.md"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission"
+      ],
+      "registered_release": "2026-12-08-methylation-originals-wave1",
+      "original_files": 2,
+      "original_bytes": 3880468480
     }
   ],
   "publication_receipt": "research/qualification/acquisition-admission-2026-12-08/receipt.json",
