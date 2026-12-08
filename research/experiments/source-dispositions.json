@@ -136,6 +136,12 @@
       "manifest": "research/releases/2026-12-08-methylation-matrices-wave2/manifest.json",
       "manifest_sha256": "c48bcb1e87af8e8aef4767e328002dae5af498fcee344a69e7bf929441375c8e",
       "mode": "publish"
+    },
+    {
+      "id": "2026-12-09-methylation-originals-wave3",
+      "manifest": "research/releases/2026-12-09-methylation-originals-wave3/manifest.json",
+      "manifest_sha256": "92befff11d622ec4f86ca7870c4d248d0a1ca6afe6b3a17648fc1e2c371ec4e6",
+      "mode": "publish"
     }
   ],
   "registered_dataset_count": 29,
@@ -1149,6 +1155,26 @@
       "registered_release": "2026-12-08-methylation-matrices-wave2",
       "original_files": 11,
       "original_bytes": 544892902
+    },
+    {
+      "source_id": "Methylation_originals_wave3",
+      "artifact_scope": "Four original public HM450/EPIC arrays with exact platform ancillary identity and source-specific attribution",
+      "release_selection": "registered_publish",
+      "reason": "Exact public source releases, reviewed notice and full ancillary comparison, no additional participant linkage; serial receiving after wave2; publication pending",
+      "source_evidence": [
+        {
+          "path": "research/qualification/bronze-platform-source-release-review-2026-12-09.json"
+        },
+        {
+          "path": "research/releases/2026-12-09-methylation-originals-wave3/NOTICE.md"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission"
+      ],
+      "registered_release": "2026-12-09-methylation-originals-wave3",
+      "original_files": 4,
+      "original_bytes": 3346933760
     }
   ],
   "publication_receipt": "research/qualification/acquisition-admission-2026-12-08/receipt.json",
