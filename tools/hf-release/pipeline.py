@@ -17,6 +17,7 @@ from urllib.error import HTTPError
 
 import publisher as pub
 from huggingface_hub import HfApi
+from huggingface_hub.errors import HfHubHTTPError
 from huggingface_hub.hf_api import RepoFile
 
 Record = dict[str, Any]
@@ -44,6 +45,16 @@ TOP_OUTPUTS = {
 
 class InputUnavailable(pub.ReleaseError):
     """A registered input has not arrived; unrelated consumers can continue."""
+
+
+def record_http_status(receipt: Record, exc: Exception) -> None:
+    status: int | None = None
+    if isinstance(exc, HTTPError):
+        status = exc.code
+    elif isinstance(exc, HfHubHTTPError):
+        status = exc.response.status_code
+    if type(status) is int and 100 <= status <= 599:
+        receipt["http_status"] = status
 
 
 def digest(data: bytes) -> str:
@@ -362,7 +373,8 @@ def publish_input(
     ordinary = [
         payload
         for payload in existing
-        if "replace_if_sha256" not in by_path.get(payload.path_in_repo, {})
+        if payload.path_in_repo not in by_path
+        or "replace_if_sha256" not in by_path[payload.path_in_repo]
     ]
     if ordinary:
         pub.verify_remote(read_api, pub.HUB_REPOSITORY, parent, ordinary)
@@ -490,9 +502,7 @@ def inspect_output(api: HfApi, plan: Plan, revision: str, prefix: str) -> Record
     manifest_data = remote_bytes(api, revision, manifest_path, info=by_path[manifest_path])
     manifest = load_json(manifest_data)
     rows = output_rows(manifest)
-    if set(by_path) != {prefix + "/" + row["relative_path"] for row in rows} | {
-        manifest_path
-    }:
+    if set(by_path) != {prefix + "/" + row["relative_path"] for row in rows} | {manifest_path}:
         raise pub.ReleaseError("published output inventory has missing or extra files")
     with tempfile.TemporaryDirectory(prefix="pipeline-evidence-") as temporary:
         bundle = Path(temporary)
@@ -816,8 +826,7 @@ def main() -> int:
                 except Exception as exc:
                     failures = True
                     item.update(status="failed", failure_type=type(exc).__name__)
-                    if isinstance(exc, HTTPError):
-                        item["http_status"] = exc.code
+                    record_http_status(item, exc)
                 result["releases"].append(item)
             if args.command == "inventory-inputs":
                 result["known_outputs"] = known_outputs(read_api, plan, revision)
@@ -863,8 +872,7 @@ def main() -> int:
             if isinstance(exc, pub.ReleaseError)
             else "Operation failed; exception details withheld",
         )
-        if isinstance(exc, HTTPError):
-            result["http_status"] = exc.code
+        record_http_status(result, exc)
     if safe:
         pub.write_receipt(args.receipt, result)
     return 1 if result["status"] == "failed" else 0

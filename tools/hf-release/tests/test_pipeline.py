@@ -15,6 +15,8 @@ from types import SimpleNamespace
 from unittest.mock import patch
 from urllib.error import HTTPError
 
+from httpx2 import Request, Response
+from huggingface_hub.errors import HfHubHTTPError
 from huggingface_hub.hf_api import RepoFile
 
 TOOL_ROOT = Path(__file__).resolve().parents[1]
@@ -628,9 +630,7 @@ class TransportTests(unittest.TestCase):
             pub.HUB_REPOSITORY, [path], revision=self.hub.head, repo_type="dataset"
         )[0]
         self.hub.reads.clear()
-        self.assertEqual(
-            transport.remote_bytes(self.hub, self.hub.head, path, info=info), b"{}"
-        )
+        self.assertEqual(transport.remote_bytes(self.hub, self.hub.head, path, info=info), b"{}")
         self.assertEqual(self.hub.reads, [])
         self.hub.seed({path: b"[]"})
         with self.assertRaises(pub.ReleaseError):
@@ -639,9 +639,7 @@ class TransportTests(unittest.TestCase):
         info = self.hub.get_paths_info(
             pub.HUB_REPOSITORY, [path], revision=self.hub.head, repo_type="dataset"
         )[0]
-        self.assertEqual(
-            transport.remote_bytes(self.hub, self.hub.head, path, info=info), b"[]"
-        )
+        self.assertEqual(transport.remote_bytes(self.hub, self.hub.head, path, info=info), b"[]")
         self.hub.seed({path: b"{}"})
         with self.assertRaises(pub.ReleaseError):
             transport.remote_bytes(self.hub, self.hub.head, path, info=info)
@@ -657,6 +655,37 @@ class TransportTests(unittest.TestCase):
         code, receipt = self.invoke("inventory-inputs")
         self.assertEqual(code, 1)
         self.assertEqual(receipt["releases"][0]["status"], "failed")
+
+    def test_hub_throttle_status_is_preserved_at_both_inventory_boundaries(self):
+        failure = HfHubHTTPError(
+            "unsafe-message",
+            response=Response(
+                429,
+                request=Request("GET", "https://example.invalid/unsafe-path"),
+                headers={"X-Error-Message": "unsafe-header"},
+                content=b"unsafe-body",
+            ),
+        )
+        with patch.object(transport, "inspect_input", side_effect=failure):
+            code, receipt = self.invoke("inventory-inputs")
+        self.assertEqual(code, 1)
+        self.assertEqual(receipt["status"], "failed")
+        item = receipt["releases"][0]
+        self.assertEqual(item["status"], "failed")
+        self.assertEqual(item["failure_type"], "HfHubHTTPError")
+        self.assertEqual(item["http_status"], 429)
+        self.assertIs(type(item["http_status"]), int)
+        self.assertNotIn("unsafe-", json.dumps(receipt))
+        self.hub.seed_payloads(self.payloads())
+        with patch.object(transport, "known_outputs", side_effect=failure):
+            code, receipt = self.invoke("inventory-inputs")
+        self.assertEqual(code, 1)
+        self.assertEqual(receipt["status"], "failed")
+        self.assertEqual(receipt["releases"][0]["status"], "remote_verified")
+        self.assertEqual(receipt["failure_type"], "HfHubHTTPError")
+        self.assertEqual(receipt["http_status"], 429)
+        self.assertIs(type(receipt["http_status"]), int)
+        self.assertNotIn("unsafe-", json.dumps(receipt))
 
     def test_source_http_failure_is_safe_and_independent_releases_continue(self):
         second = {
@@ -891,6 +920,28 @@ class OutputTransportTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(pub.ReleaseError, "bounded"):
             transport.known_outputs(self.hub, self.plan, self.hub.head)
+
+    def test_output_readback_reuses_single_immutable_inventory(self):
+        bundle, manifest = self.bundle()
+        published = self.publish(bundle)
+        self.hub.reads.clear()
+        self.hub.downloads.clear()
+        with patch.object(transport, "validate_semantics") as validator:
+            receipt = transport.inspect_output(
+                self.hub, self.plan, self.hub.head, published["prefix"]
+            )
+        self.assertEqual(receipt["status"], "published_verified")
+        self.assertEqual(self.hub.reads, [self.hub.head])
+        self.assertEqual(len(self.hub.downloads), len(manifest["objects"]) + 1)
+        self.assertEqual(
+            set(self.hub.downloads),
+            {
+                (self.hub.head, published["prefix"] + "/" + name)
+                for name in ["output-manifest.json"]
+                + [row["relative_path"] for row in manifest["objects"]]
+            },
+        )
+        validator.assert_called_once()
 
     def test_output_remote_hash_identity_and_semantics_are_verified_before_dedup(self):
         bundle, manifest = self.bundle()
