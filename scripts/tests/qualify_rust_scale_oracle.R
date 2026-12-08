@@ -33,9 +33,10 @@ stopifnot(qr(design[-1L,,drop=FALSE])$rank==ncol(design))
 contrast <- matrix(0,nrow=ncol(design),ncol=1L,
     dimnames=list(colnames(design),"case"))
 contrast["case",1] <- 1
-write.csv(M,file.path(root,"input_log2.csv"),na="NA")
-write.csv(design,file.path(root,"design.csv"))
-write.csv(contrast,file.path(root,"contrasts.csv"))
+options(digits=17)
+write.csv(data.frame(row=rownames(M),M,check.names=FALSE),file.path(root,"input_log2.csv"),row.names=FALSE,na="NA")
+write.csv(data.frame(row=rownames(design),design,check.names=FALSE),file.path(root,"design.csv"),row.names=FALSE)
+write.csv(data.frame(row=rownames(contrast),contrast,check.names=FALSE),file.path(root,"contrasts.csv"),row.names=FALSE)
 fit <- eBayes(contrasts.fit(lmFit(M,design),contrast),trend=FALSE,robust=FALSE)
 effect <- as.numeric(fit$coefficients[,1L])
 unscaled <- as.numeric(fit$stdev.unscaled[,1L])

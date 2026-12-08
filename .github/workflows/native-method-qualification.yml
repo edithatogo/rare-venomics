@@ -131,7 +131,7 @@ jobs:
           git -C "$work/source" checkout --quiet --detach f6713747181764e0b7a97b64c3c0d52ab9d82703
           git -C "$work/source" submodule update --init --recursive
           test "$(git -C "$work/source/YAME" rev-parse HEAD)" = e1e7b38e9f3b67981a78b1116e7312864677d69d
-          make -C "$work/source" -j2 sesame > artifacts/sesame-full/build.log 2>&1
+          make -C "$work/source" CURL=0 -j2 sesame > artifacts/sesame-full/build.log 2>&1
           python3 - <<'PY'
           import csv
           import gzip
@@ -427,7 +427,7 @@ jobs:
               "dnmtools_release":"v1.5.1","release_sha256":"d016c273da789c3552980c51f46906f44619ad095399254f77917d0233a73cde",
               "scientific_admission":False,"production_accepted":False,"status":"failed"}
           try:
-              with tarfile.open(work/"dnmtools.tar.gz","r:gz") as tar:
+              with tarfile.open(work/"dnmtools.tar.gz","r:*") as tar:
                   member,=[m for m in tar if m.isfile() and PurePosixPath(m.name).name=="dnmtools"]
                   if member.size>64*1024*1024:
                       raise ValueError("binary exceeds bound")
