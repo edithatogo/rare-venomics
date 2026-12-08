@@ -1,0 +1,59 @@
+name: Repository assurance qualification
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '31 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: assurance-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  universal-health:
+    name: Universal repository health qualification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: edithatogo/repository-standards/.github/actions/universal-health@32e2544bd6097713662168dd97ba19c784e5bde0
+  zizmor:
+    name: Workflow security qualification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Audit tracked workflow definitions without elevated SARIF privileges
+        uses: zizmorcore/zizmor-action@dc57e305f08a25141d9b9f7c4ce7e4d72208d732 # central reviewed action
+        with:
+          version: '1.33.1'
+          advanced-security: 'false'
+          annotations: 'true'
+          online-audits: 'false'
+          collect: 'workflows'
+  opengrep-python:
+    name: Python SAST qualification
+    # Existing central provisional gate; not yet a branch-required context.
+    uses: edithatogo/repository-standards/.github/workflows/reusable-opengrep-sast.yml@32e2544bd6097713662168dd97ba19c784e5bde0
+    with:
+      source_path: tools/hf-release
+    permissions:
+      contents: read

@@ -21,6 +21,10 @@ Updated 8 December 2026. **Bounded executable work is recorded; complete scienti
 
 See [dependencies.json](dependencies.json) for task-level prerequisites and [setup receipt](../research/qualification/setup-receipt.md) for what was actually performed. A partially complete parent track does not prevent work depending only on its completed context milestone.
 
+## Shared assurance and maturity — A01–A08
+
+[Assurance programme](tracks/t00-assurance/index.md) (owner direction 9 December 2026) is a bounded T00 governance increment for all three streams. It does not supersede existing scientific or publishing ownership, reopen archived T09, or add a prerequisite to unrelated admissible scientific work. A01–A03 and A08 begin with the observed baseline and reusable qualification candidates; A04–A07 remain separately gated. See the machine-readable dependency entries and plan.
+
 ## Parallel scientific stream — Toxinology
 
 [V01 — source reconciliation and incremental clinical information](tracks/v01-toxinology/index.md) ([issue #30](https://github.com/edithatogo/rare-omics-atlas/issues/30)) is **in progress for metadata intake; clinical analysis not executed**. Next acquisition target is actual original/expanded eAtlas retrieval, followed by descriptive quality and overlap assessment. The current-use institutional determination is received; method qualification, source/clinical QC, N0/N1 and the qualified workload route still precede inference. T06 remains the existing cross-stream bridge, not a duplicate. T00/T08/T09 shared capabilities apply where relevant; no dependency on the rare-disease methylation-specific scientific gates. Keep existing execution priority for T01/T07/T02. Machine-readable V01 entries retain their independent source and scientific prerequisites; PR #28 is historical received work. The [acquisition and release record](tracks/v01-toxinology/acquisition.md) records actual retrieval and explicit holds. V01 metadata publication is independent of clinical inference.

@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-09",
+  "scope": "Read-only public repository and dataset assurance baseline; candidate controls not executed",
+  "github": {
+    "repository": "edithatogo/rare-venomics",
+    "repository_id": 1467227964,
+    "revision": "86a7d71d249248b64411e62ab713aa3b294b4543",
+    "workflow_count": 26,
+    "visibility": "public",
+    "ruleset": {
+      "id": 28329335,
+      "enforcement": "active",
+      "required_checks": [
+        "strict-verification",
+        "privacy-and-secrets",
+        "dependency-review",
+        "codecov/patch"
+      ],
+      "required_human_approvals": 0,
+      "current_base": true,
+      "block_deletion": true,
+      "block_non_fast_forward": true,
+      "review_thread_resolution": false,
+      "bypass_actors": []
+    },
+    "receiving": {
+      "strict_run_id": 48094139223,
+      "status": "success",
+      "publication_run_id": 48095027722,
+      "publication_status": "failure",
+      "failure": "HTTP 429 in catalogue re-verification; historical inventory error status not recorded"
+    }
+  },
+  "central": {
+    "repository": "edithatogo/repository-standards",
+    "revision": "32e2544bd6097713662168dd97ba19c784e5bde0",
+    "profile": "python",
+    "supply_chain_profile": "high_risk",
+    "codecov_registry_status": "public_unverified",
+    "fair_enabled": false
+  },
+  "hub": {
+    "repositories": [
+      {
+        "id": "edithatogo/rare-omics-atlas",
+        "revision": "515fb18b81f2c73783d6bf4f90108a20c00d1ba5",
+        "visibility": "public",
+        "gated": false,
+        "license": "other",
+        "source_specific_rights": true,
+        "card": {
+          "path": "README.md",
+          "bytes": 7098,
+          "oid": "32b228fbf9a88519176ba26c42afdd9f74b6ec9e"
+        },
+        "license_notice": {
+          "path": "LICENSES.md",
+          "bytes": 6884,
+          "oid": "96670eda988207cffcc3a4a3bc500710afed219c"
+        },
+        "root_dirs": [
+          "bronze",
+          "gold",
+          "metadata",
+          "releases",
+          "silver"
+        ],
+        "viewer": "disabled_by_card",
+        "viewer_query": "unsupported_disabled_viewer",
+        "expanded_catalogue": {
+          "accessions": 35,
+          "immutable_revision": "515fb18b81f2c73783d6bf4f90108a20c00d1ba5",
+          "path": "silver/catalogue/2026-12-08-expanded",
+          "card_reconciled": false
+        },
+        "malware_scan": {
+          "provider_documented_max_file_bytes_description": "files smaller than 2 GB",
+          "individual_scan_status": "unknown",
+          "coverage_gap": "original archives exceed limit"
+        }
+      },
+      {
+        "id": "edithatogo/dataset-estate-registry",
+        "revision": "2747e50cdb910bd8d4b22e0eaba1426cfd51e0e5",
+        "visibility": "public",
+        "gated": false,
+        "license": "cc0-1.0"
+      }
+    ],
+    "changes": "none",
+    "assessment_state": "observed_baseline_only"
+  },
+  "disposition": {
+    "scorecard": "candidate_workflow",
+    "zizmor": "candidate_workflow",
+    "opengrep_python": "candidate_pilot",
+    "universal_health": "candidate_workflow",
+    "codeql": "unknown_provider_configuration",
+    "osps": "pending_versioned_assessment",
+    "alint": "pending_central_qualification",
+    "repohealth": "pending_advisory_evaluation",
+    "fair": "owner_requested_not_accepted",
+    "pyopensci": "pending_applicability_review",
+    "slsa": "pending_real_subject_verification",
+    "hub_croissant": "pending_safe_projection",
+    "hub_fair": "pending_advisory_assessment"
+  },
+  "scientific_admission": false,
+  "policy_changed": false
+}

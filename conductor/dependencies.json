@@ -469,6 +469,73 @@
         "T06.pgx_benchmark"
       ],
       "scope": "Issue #117: rare adverse-reaction study metadata and conditional linked human envenomation susceptibility feasibility; separate V01/V02 admission, identifiable linked genotype/exposure/outcomes, rights, institutional and N0/N1/method gates before inference. No toxin activity/binding/sequence-function modelling; hold when absent."
+    },
+    {
+      "id": "A01.registry_policy",
+      "status": "in_progress",
+      "requires": [
+        "T00.context",
+        "T00.hosted_ci"
+      ],
+      "scope": "Reconcile canonical GitHub ID, actual current main and app-bound ruleset, central data-pipeline/high-risk classification, real Codecov and Renovate migration. Owner-approved FAIR request; no automatic policy writer or settings change."
+    },
+    {
+      "id": "A02.security_supply_chain",
+      "status": "in_progress",
+      "requires": [
+        "A01.registry_policy"
+      ],
+      "scope": "Adopt existing central Scorecard and qualify read-only Zizmor/OpenGrep, then versioned OSPS Level 1 gap map, CodeQL applicability, Security Insights, Grype/SBOM and review-thread enforcement. Scores advisory; deterministic security controls require actual first-run evidence before promotion."
+    },
+    {
+      "id": "A03.universal_health",
+      "status": "in_progress",
+      "requires": [
+        "A01.registry_policy"
+      ],
+      "scope": "Qualify central universal-health action on this public source. Reconcile actual actionlint/ShellCheck scopes; assess and pin alint with negative structural cross-file canary, avoiding duplicated lint rules. No broad waivers."
+    },
+    {
+      "id": "A04.fair_research_software",
+      "status": "pending",
+      "requires": [
+        "A01.registry_policy"
+      ],
+      "scope": "Explicit central FAIR opt-in; howfairis advisory, repository-specific citation, CodeMeta and ARDC evidence review, pyOpenSci readiness for reusable components. No invented DOI, software release or peer-review badge."
+    },
+    {
+      "id": "A05.advanced_verification",
+      "status": "pending",
+      "requires": [
+        "A03.universal_health",
+        "T00.strict_code"
+      ],
+      "scope": "Risk-led property/metamorphic/mutation and fault-injection checks for parser, archive, manifest, publication and numerical boundary contracts; reuse existing tests; no unqualified dependencies or modified scientific tolerances."
+    },
+    {
+      "id": "A06.release_assurance",
+      "status": "pending",
+      "requires": [
+        "A02.security_supply_chain"
+      ],
+      "scope": "Qualify central SBOM/provenance/attestation and consumer verification on real selected release objects; ensure manifest, builder/source/revision, rights, immutable readback and recovery. #167 and its receiving publication are the existing publisher owner's operational prerequisite, not a new parallel publisher."
+    },
+    {
+      "id": "A07.operational_maturity",
+      "status": "pending",
+      "requires": [
+        "A01.registry_policy"
+      ],
+      "scope": "Read-only longitudinal workflow and provider reliability, RepoHealth applicability, dependency freshness, resource and repair latency, typed 429 receipts, bounded retry and event filtering. Do not add another controller or paid service."
+    },
+    {
+      "id": "A08.hub_assurance",
+      "status": "in_progress",
+      "requires": [
+        "A01.registry_policy",
+        "T00.strict_code"
+      ],
+      "scope": "Hugging Face public-card/rights/access/revision health, release object inventory and readback reuse, safe metadata projection/Croissant/BioCroissant, F-UJI advisory, archive malware coverage and model security/lineage evaluation. No new Hub writer, data admission, Viewer activation, blanket licence, DOI, restricted disclosure or compute. Preserve original manifests."
     }
   ],
   "external_gate_resolution": {

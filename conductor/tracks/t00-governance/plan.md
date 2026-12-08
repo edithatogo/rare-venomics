@@ -190,3 +190,7 @@ scientific acceptance are not closed by these local software results.
 ### 7 December — acquisition, evidence retention and orchestration
 
 - [ ] T00/T08 bounded catalogue refresh, evidence preservation and native orchestration decision: [observed friction, options and execution plan](../../../research/acquisition-orchestration-2026-12-07.md). No new scientific dependency or completion; receive actual workload and exact current-base/main receipts.
+
+## 9 December — bounded repository/Hub maturity programme
+
+The owner authorised [A01–A08](../t00-assurance/index.md). Keep T00 strict, current-base and privacy enforcement unchanged. Security, repository-health, open-science and Hub assurance results are distinct from scientific admission, device acceptance and actual release. Use the existing central standards and T09 publisher; do not create a second scheduler or write path.
