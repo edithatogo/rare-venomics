@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/native-method-qualification.yml
       - scripts/tests/qualify_rust_scale_oracle.R
+      - scripts/tests/qualify_matched_masks.R
   workflow_dispatch:
 
 permissions:
@@ -132,6 +133,22 @@ jobs:
           git -C "$work/source" submodule update --init --recursive
           test "$(git -C "$work/source/YAME" rev-parse HEAD)" = e1e7b38e9f3b67981a78b1116e7312864677d69d
           make -C "$work/source" CURL=0 -j2 sesame > artifacts/sesame-full/build.log 2>&1
+          # Generate complete R annotation mask vectors independently, not by
+          # selecting any of the observed discordant probes.
+          docker pull bioconductor/bioconductor_docker@sha256:67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f
+          docker run --rm --cpus=2 --memory=8g -v "$work:/work" \
+            -v "$GITHUB_WORKSPACE/scripts/tests/qualify_matched_masks.R:/oracle.R:ro" \
+            bioconductor/bioconductor_docker@sha256:67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f \
+            bash -euc 'Rscript --vanilla -e "BiocManager::install(c(\"sesame\",\"sesameData\"),version=\"3.22\",ask=FALSE,update=FALSE,Ncpus=2L)"; Rscript --vanilla /oracle.R /work' \
+            > artifacts/sesame-full/mask-oracle.log 2>&1
+          "$work/source/YAME/yame" pack -f b "$work/R_Q.txt" > "$work/R_Q.cg"
+          "$work/source/YAME/yame" pack -f b "$work/R_BG.txt" > "$work/R_BG.cg"
+          cat "$work/R_Q.cg" "$work/R_BG.cg" > "$work/R_compat.cm"
+          printf 'M_mapping\nM_1baseSwitchSNPcommon_1pt\n' > "$work/compat-track-names.txt"
+          "$work/source/YAME/yame" index -s "$work/compat-track-names.txt" "$work/R_compat.cm"
+          cp "$work/mask-oracle-receipt.tsv" artifacts/sesame-full/
+          cp "$work/mask-oracle-session.txt" artifacts/sesame-full/
+          sha256sum "$work"/R_Q.txt "$work"/R_BG.txt "$work"/R_compat.cm "$work"/R_compat.cm.idx > artifacts/sesame-full/compat-mask-hashes.txt
           python3 - <<'PY'
           import csv
           import gzip
@@ -311,6 +328,80 @@ jobs:
               receipt["disagreement_rows"]=len(discordant)
               receipt["disagreement_sha256"]=hashlib.sha256((out/"technical-disagreements.json").read_bytes()).hexdigest()
               receipt["stage_interpretation"]="First missing beta stage is a diagnostic, not proof of mask cause or precision equivalence."
+              # Re-run identical C engine with complete independently pinned R
+              # Q/background masks. Track names are API routing encodings only,
+              # not a newly licensed or biologically labelled annotation.
+              ordered_ids=list(values["beta"])
+              q=[int(s) for s in (work/"R_Q.txt").read_text().splitlines()]
+              bg=[int(s) for s in (work/"R_BG.txt").read_text().splitlines()]
+              if len(q)!=len(ordered_ids) or len(bg)!=len(q) or set(q+bg)-{0,1}:
+                  raise ValueError("matched mask vector universe differs")
+              if set(eligible)&{probe for probe,flag in zip(ordered_ids,q,strict=True) if flag}:
+                  raise ValueError("R recommended mask intersects fixed eligible universe")
+              if hashlib.sha256(("\n".join(ordered_ids)+"\n").encode()).hexdigest()!=contract["ordered_probe_ids_sha256"]:
+                  raise ValueError("mask/export order differs")
+              compat=work/"compat-processed"
+              cmd=[str(binary),"preprocess","--platform","HM450","--prep","QCDPB",
+                  "--mask",str(work/"R_compat.cm"),"--min-beads","3","--threads","2",
+                  "--output","beta,pval,qc","--out",str(compat),"--tmp",str(work),
+                  str(work/"idats/HM450"/sample)]
+              receipt["commands"].append(cmd)
+              with (out/"compat-preprocess.log").open("w") as log:
+                  subprocess.run(cmd,env=env,check=True,stdout=log,stderr=subprocess.STDOUT,timeout=600)
+              aligned={}
+              for key in ("beta","pval"):
+                  cmd=[str(binary),"describe-probe","--platform","HM450","--all",str(compat/(key+".cg"))]
+                  receipt["commands"].append(cmd)
+                  export=work/("compat-"+key+".tsv")
+                  with export.open("w") as stream:
+                      subprocess.run(cmd,env=env,check=True,stdout=stream,timeout=180)
+                  with export.open() as stream:
+                      reader=csv.reader(stream,delimiter="\t")
+                      if next(reader)!=["Probe_ID",sample]:
+                          raise ValueError("compat export schema differs")
+                      rows=list(reader)
+                  if [row[0] for row in rows]!=ordered_ids or any(len(row)!=2 for row in rows):
+                      raise ValueError("compat named universe differs")
+                  aligned[key]={row[0]:beta_value(row[1]) for row in rows}
+                  receipt["compat_"+key+"_sha256"]=hashlib.sha256(export.read_bytes()).hexdigest()
+              summary={"compared":0,"valid_C":0,"valid_R":0,"valid_disagreements":0,
+                  "detection_disagreements":0,"p_serialized_mismatches":0,"beta_serialized_mismatches":0,
+                  "p_max_abs_error":0.0,"beta_max_abs_error":0.0,"previous_disagreements_resolved":0,
+                  "new_disagreements":0}
+              details=[]
+              with gzip.open(work/"technical-control-correction-probes.tsv.gz","rt") as stream:
+                  for row in csv.DictReader(stream,delimiter="\t"):
+                      probe=row["Probe_ID"]
+                      if probe not in fixed:
+                          continue
+                      p,b=aligned["pval"][probe],aligned["beta"][probe]
+                      rp,rb=beta_value(row["corrected_p"]),beta_value(row["corrected_beta"])
+                      cdet=p is not None and p<=.05
+                      rdet=rp is not None and rp<=.05
+                      cv=cdet and b is not None and 0<b<1
+                      rv=rdet and rb is not None and 0<rb<1 and row["corrected_mask"]=="FALSE"
+                      summary["compared"]+=1
+                      summary["valid_C"]+=int(cv)
+                      summary["valid_R"]+=int(rv)
+                      summary["valid_disagreements"]+=int(cv!=rv)
+                      summary["detection_disagreements"]+=int(cdet!=rdet)
+                      if probe in selected and cv==rv:
+                          summary["previous_disagreements_resolved"]+=1
+                      if probe not in selected and cv!=rv:
+                          summary["new_disagreements"]+=1
+                      for key,x,y in (("p",p,rp),("beta",b,rb)):
+                          summary[key+"_serialized_mismatches"]+=int((x is None)!=(y is None) or
+                              (x is not None and y is not None and x!=serialized_beta(y)))
+                          if x is not None and y is not None:
+                              summary[key+"_max_abs_error"]=max(summary[key+"_max_abs_error"],abs(x-y))
+                      if cv!=rv or cdet!=rdet:
+                          details.append({"probe":probe,"C_p":p,"R_p":rp,"C_beta":b,"R_beta":rb,
+                              "C_valid":cv,"R_valid":rv,"C_detection":cdet,"R_detection":rdet})
+              if summary["compared"]!=408966 or summary["valid_R"]!=366397:
+                  raise ValueError("compat reference denominator differs")
+              receipt["matched_R_mask_comparison"]=summary
+              receipt["matched_R_mask_scope"]="Diagnostic only: exact full independently pinned R Q/nonuniq mask union, no production acceptance or changed tolerance."
+              (out/"matched-mask-disagreements.json").write_text(json.dumps(details,indent=2,allow_nan=False)+"\n")
           except Exception as exc:
               receipt["failure_type"]=type(exc).__name__
               raise
@@ -559,12 +650,14 @@ jobs:
               # Tighten the optimiser, not the acceptance tolerance. Preserve
               # the original default result and explicitly report convergence.
               refined=out/"regression-tight.tsv"
-              tighter=[str(binary),"radmeth","--tolerance","1e-8","--max-iter","10000",
+              tighter=[str(binary),"radmeth","-tolerance","1e-8","-max-iter","10000",
                        "-f","case","-n","-o",str(refined),str(design),str(table)]
               receipt["tight_command"]=tighter
               with (out/"radmeth-tight.log").open("w") as log:
                   p=subprocess.run(tighter,stdout=log,stderr=subprocess.STDOUT,timeout=180,check=False)
               receipt["tight_exit"]=p.returncode
+              if p.returncode==0 and not refined.is_file():
+                  raise ValueError("optimizer reported success without a regression output")
               if p.returncode==0:
                   rows=[line.split() for line in refined.read_text().splitlines()]
                   if len(rows)!=4 or [row[:4] for row in rows]!=[s.split(":") for s,_,_ in sites]:
