@@ -212,20 +212,41 @@ def expectations(plan: Plan, release: Release, data_root: Path) -> list[pub.Payl
     return result
 
 
-def remote_bytes(api: HfApi, revision: str, path: str, maximum: int = MAX_RECORD) -> bytes:
+def remote_bytes(
+    api: HfApi,
+    revision: str,
+    path: str,
+    maximum: int = MAX_RECORD,
+    *,
+    info: RepoFile | None = None,
+) -> bytes:
     hex_value(revision, 40)
     pub.relative_path(path)
-    infos = api.get_paths_info(pub.HUB_REPOSITORY, [path], repo_type="dataset", revision=revision)
-    if len(infos) != 1 or not isinstance(infos[0], RepoFile) or infos[0].size > maximum:
+    # Reuse metadata obtained at this immutable revision, not a second lookup.
+    if info is None:
+        infos = api.get_paths_info(
+            pub.HUB_REPOSITORY, [path], repo_type="dataset", revision=revision
+        )
+        if len(infos) != 1 or not isinstance(infos[0], RepoFile):
+            raise pub.ReleaseError("missing or oversized remote record")
+        info = infos[0]
+    if info.path != path or not 0 <= info.size <= maximum:
         raise pub.ReleaseError("missing or oversized remote record")
     cached = pub.public_download(pub.HUB_REPOSITORY, path, revision)
-    if cached.stat().st_size > maximum:
-        raise pub.ReleaseError("remote record exceeded declared bound")
+    if cached.stat().st_size != info.size:
+        raise pub.ReleaseError("remote record exceeded declared bound or differs from inventory")
     with cached.open("rb") as stream:
         data = stream.read(maximum + 1)
-    if len(data) > maximum:
+    payload = pub.bytes_payload(path, data)
+    if (
+        payload.size_bytes != info.size
+        or (
+            info.lfs is not None
+            and (info.lfs.size != payload.size_bytes or info.lfs.sha256 != payload.sha256)
+        )
+        or (info.lfs is None and info.blob_id != payload.git_blob_sha1)
+    ):
         raise pub.ReleaseError("remote record changed during read")
-    pub.verify_remote(api, pub.HUB_REPOSITORY, revision, [pub.bytes_payload(path, data)])
     return data
 
 
@@ -337,7 +358,17 @@ def publish_input(
     existing = [p for p in expected if p.path_in_repo in occupied]
     replacements: set[str] = set()
     by_path = {obj["path_in_repo"]: obj for obj in release.manifest["objects"]}
+    # Ordinary existing objects can be verified in a single immutable batch.
+    ordinary = [
+        payload
+        for payload in existing
+        if "replace_if_sha256" not in by_path.get(payload.path_in_repo, {})
+    ]
+    if ordinary:
+        pub.verify_remote(read_api, pub.HUB_REPOSITORY, parent, ordinary)
     for payload in existing:
+        if payload in ordinary:
+            continue
         try:
             pub.verify_remote(read_api, pub.HUB_REPOSITORY, parent, [payload])
         except pub.ReleaseError:
@@ -441,11 +472,8 @@ def output_prefix(plan: Plan, manifest: Record, manifest_data: bytes, result: Re
 
 
 def inspect_output(api: HfApi, plan: Plan, revision: str, prefix: str) -> Record:
-    manifest_data = remote_bytes(api, revision, prefix + "/output-manifest.json")
-    manifest = load_json(manifest_data)
-    rows = output_rows(manifest)
-    remote_names = {
-        item.path
+    files = [
+        item
         for item in api.list_repo_tree(
             pub.HUB_REPOSITORY,
             path_in_repo=prefix,
@@ -454,16 +482,24 @@ def inspect_output(api: HfApi, plan: Plan, revision: str, prefix: str) -> Record
             revision=revision,
         )
         if isinstance(item, RepoFile)
-    }
-    if remote_names != {prefix + "/" + row["relative_path"] for row in rows} | {
-        prefix + "/output-manifest.json"
+    ]
+    by_path = {item.path: item for item in files}
+    manifest_path = prefix + "/output-manifest.json"
+    if len(by_path) != len(files) or manifest_path not in by_path:
+        raise pub.ReleaseError("published output inventory has missing or duplicate files")
+    manifest_data = remote_bytes(api, revision, manifest_path, info=by_path[manifest_path])
+    manifest = load_json(manifest_data)
+    rows = output_rows(manifest)
+    if set(by_path) != {prefix + "/" + row["relative_path"] for row in rows} | {
+        manifest_path
     }:
         raise pub.ReleaseError("published output inventory has missing or extra files")
     with tempfile.TemporaryDirectory(prefix="pipeline-evidence-") as temporary:
         bundle = Path(temporary)
         (bundle / "output-manifest.json").write_bytes(manifest_data)
         for row in rows:
-            data = remote_bytes(api, revision, prefix + "/" + row["relative_path"], pub.SMALL_FILE)
+            path = prefix + "/" + row["relative_path"]
+            data = remote_bytes(api, revision, path, pub.SMALL_FILE, info=by_path[path])
             if len(data) != row["size_bytes"] or digest(data) != row["sha256"]:
                 raise pub.ReleaseError("published output hash mismatch")
             target = pub.local_path(bundle, row["relative_path"])

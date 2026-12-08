@@ -618,6 +618,36 @@ class TransportTests(unittest.TestCase):
             code = transport.main()
         return code, json.loads(receipt.read_bytes()) if receipt.exists() else None
 
+    def test_remote_record_reuses_immutable_metadata_and_checks_bytes(self):
+        path = "record.json"
+        self.hub.seed({path: b"{}"})
+        self.hub.reads.clear()
+        self.assertEqual(transport.remote_bytes(self.hub, self.hub.head, path), b"{}")
+        self.assertEqual(len(self.hub.reads), 1)
+        info = self.hub.get_paths_info(
+            pub.HUB_REPOSITORY, [path], revision=self.hub.head, repo_type="dataset"
+        )[0]
+        self.hub.reads.clear()
+        self.assertEqual(
+            transport.remote_bytes(self.hub, self.hub.head, path, info=info), b"{}"
+        )
+        self.assertEqual(self.hub.reads, [])
+        self.hub.seed({path: b"[]"})
+        with self.assertRaises(pub.ReleaseError):
+            transport.remote_bytes(self.hub, self.hub.head, path, info=info)
+        self.hub.lfs.add(path)
+        info = self.hub.get_paths_info(
+            pub.HUB_REPOSITORY, [path], revision=self.hub.head, repo_type="dataset"
+        )[0]
+        self.assertEqual(
+            transport.remote_bytes(self.hub, self.hub.head, path, info=info), b"[]"
+        )
+        self.hub.seed({path: b"{}"})
+        with self.assertRaises(pub.ReleaseError):
+            transport.remote_bytes(self.hub, self.hub.head, path, info=info)
+        with self.assertRaises(pub.ReleaseError):
+            transport.remote_bytes(self.hub, self.hub.head, "wrong.json", info=info)
+
     def test_inventory_marks_absent_without_hiding_a_conflict(self):
         code, receipt = self.invoke("inventory-inputs")
         self.assertEqual(code, 0)
