@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "record_type": "normalized_actual_local_reader_diagnostic",
+  "date": "2026-12-09",
+  "scope": "Invented inputs, exact pinned C reader and error translation units compiled locally against minimal public numeric ABI declarations; not full upstream header or application qualification.",
+  "source_revision": "f6713747181764e0b7a97b64c3c0d52ab9d82703",
+  "source_blobs": {
+    "src/idat.c": "69306913901b1241b77e7c6cab12855a7ea9ca72",
+    "src/util.c": "8712ec197c426beb7042047da108344d266d0fdc"
+  },
+  "local_header_sha256": {
+    "numeric_declarations": "f688b67aab31e26030d4c6f24356bb162f699e9f8c573ff897777ecf1a0caeda",
+    "internal_declaration": "b2f98cde18137d4b1d1303bf1180aa21875526e6102e1b9ec99dcebfcbfc9f78"
+  },
+  "compiler": "GCC 14.2.0 Debian 14.2.0-19, C11 O2 -Wall -Wextra -Werror, system zlib 1.3.1",
+  "python": "3.13.5",
+  "adapter_blob": "e64c36126222bca3844abab1959110430482c593",
+  "driver_blob": "5c993a2c18a435acef8e0c1ae07ce19e938e544e",
+  "test_blob": "4a354a96b6bff34277c40d32732f023b2f06da30",
+  "compiled_binary_sha256": "9c82ad20b6277e7522667828fabceb1c004d3ae4f27f33444c134197f1b62f8e",
+  "fixture_manifest_sha256": "08822ce72111b455886b2f4885e705a669e8350cd881f7e4e6c7a21ce0095f45",
+  "full_local_receipt_sha256": "01ee10f9af732a1be2d0d62a8c656e4f4fb276d683f1ffc56fc0bdcca752d6e5",
+  "sum_process_wall_seconds": 0.1045614520004392,
+  "timing_limitation": "24 tiny process invocations; not a performance benchmark",
+  "observed": {
+    "numeric_match": [
+      "numeric.idat",
+      "directory_permuted.idat",
+      "numeric.idat.gz",
+      "metadata_127.idat",
+      "metadata_128.idat",
+      "metadata_255.idat",
+      "metadata_256.idat",
+      "pair_green.idat",
+      "pair_red.idat",
+      "pair_red_reordered.idat",
+      "pair_red_wrong.idat"
+    ],
+    "rejected": [
+      "bad_magic.idat",
+      "short_header.idat",
+      "version2.idat",
+      "missing_sd.idat",
+      "offset_negative.idat",
+      "offset_past_eof.idat",
+      "truncated_beads.idat",
+      "zero_count.idat",
+      "implausible_count.idat"
+    ],
+    "unexpected_accept": [
+      "duplicate_mean.idat",
+      "offset_into_header.idat",
+      "overlap_fields.idat",
+      "duplicate_address.idat"
+    ],
+    "valid_numeric_rows": 33,
+    "diagnostic_completed": true,
+    "reader_qualified": false
+  },
+  "actual_test_execution": {
+    "missing_module_red": true,
+    "incomplete_output_red": true,
+    "final_tests": 6,
+    "passed": 6,
+    "elapsed_seconds": 0.733
+  },
+  "resource_limits": {
+    "address_space_bytes": 4294967296,
+    "output_file_bytes": 1048576,
+    "cpu_seconds": 40,
+    "wall_seconds_per_case": 45
+  },
+  "metadata": "not_compared",
+  "pairing": "not_executed",
+  "r": "not_executed",
+  "cyanea": "not_executed",
+  "scientific_admission": false
+}
