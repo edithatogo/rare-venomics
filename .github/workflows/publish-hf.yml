@@ -218,7 +218,8 @@ jobs:
             --bundle "$PIPELINE_WORK/output" "${arrivals[@]}" --upload \
             --receipt "$PIPELINE_WORK/receipts/output-publication.json"
       - name: Preserve exact expanded catalogue artifact using existing publisher
-        if: success()
+        # Independent reviewed preservation; analysis inventory failure must not block it.
+        if: always() && steps.environment.outcome == 'success' && steps.inputs.outcome == 'success'
         env:
           HF_OIDC_RESOURCE: datasets/edithatogo/rare-omics-atlas
           GH_TOKEN: ${{ github.token }}
