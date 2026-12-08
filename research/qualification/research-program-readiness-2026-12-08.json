@@ -1,0 +1,83 @@
+{
+  "base_revision": "8d027963783f057a821f49928baac388baae4b36",
+  "blockers": [],
+  "cohort_receipt_code_bindings_match": {
+    "cohort_source_manifest.py": true,
+    "lysosomal_workbook_design.py": true,
+    "lysosomal_workbook_structure.py": true,
+    "molecular_replay.py": true,
+    "replication_source_replay.py": true
+  },
+  "current_receiving": "Pending actual exact-tree hosted native-hook, required checks and receiving-main evidence",
+  "historical_bundle": {
+    "bytes": 450438,
+    "every_object_size_and_sha256": "matched exact immutable-revision readback",
+    "files": 20,
+    "manifest_sha256": "e36b623bfdad8da5412f0267ce5e3c0eb610f1d37ea6cd8c57d1ba06f3ec0653",
+    "prefix": "gold/experiments/reviewed-inputs-engineering-loop-20261208/05922df43caae998aed6c1db9c0c4c79000d65d595247b5c13df19b37cbf16a5",
+    "repository": "edithatogo/rare-omics-atlas",
+    "require_current_true": "rejected: current receiving definition mismatch",
+    "revision": "a01119a876ea86f4158726eabb7b85abea93fc13",
+    "validate_transport_bundle_empty_arrival_receipts": "passed"
+  },
+  "limits": [
+    "Exact final PR merge tree and hosted native hook/provider/privacy gates must be received independently; this is a worktree review.",
+    "Historical verification authenticates retained bytes and definition; it is not new scientific analysis or a production workload qualification.",
+    "Cohort raw IDAT contents, person-level independence, final scientific admission and N1 were not executed.",
+    "Runtime binding records actual Python version/implementation and system/architecture plus reviewed workflow/project/lock bytes; it is not a complete future scientific package/numerical environment attestation."
+  ],
+  "local_full_verification": {
+    "elapsed_seconds": 28.03,
+    "failed_checks": [
+      "rust-version",
+      "uv-version",
+      "cargo-llvm-cov-version",
+      "cargo-audit-version",
+      "gitleaks-version",
+      "actionlint-version",
+      "workflow-lint",
+      "rust-format",
+      "rust-clippy",
+      "rust-test-debug",
+      "rust-test-release",
+      "rust-doctests",
+      "rust-docs",
+      "harness-tests",
+      "limma-consumer-contract",
+      "rust-coverage",
+      "rust-advisories",
+      "rust-coverage-xml",
+      "patch-coverage",
+      "rust-dependency-inventory",
+      "source-secrets",
+      "history-secrets",
+      "artifact-rust-lcov.info",
+      "artifact-rust-coverage.xml"
+    ],
+    "scope": "Actual local current worktree; missing pinned full native toolchain, not a passed gate",
+    "status": "failed"
+  },
+  "local_harness_tests_after_tool_path_setup": {
+    "gitleaks": "8.30.1",
+    "limits": "Full native Rust/toolchain gate still requires hosted qualification.",
+    "python": "3.15.2",
+    "result": "passed",
+    "tests": 309
+  },
+  "local_publisher_tests": {
+    "result": "passed",
+    "tests": 85
+  },
+  "reviewed_files_sha256": {
+    "scripts/cohort_source_manifest.py": "f91a03b6aea7e5ba6de0643fb20d3c43be14bfebfb8df4f814a56b843fb35816",
+    "scripts/experiment_pipeline.py": "a3cf46b92f2eb941d94c31d01ea7fe56d4801df93561acf2b49a016a78ed9801",
+    "scripts/tests/test_cohort_source_manifest.py": "68139085660638a9281b9a3d5f574ce640563c6f70536e0008ea36e0d6daeda0",
+    "scripts/tests/test_experiment_pipeline.py": "4d61aa8c890db6621ba1a85a4e265b7f735a193b93b9970da5ccd2fd39ad8c2c"
+  },
+  "scope": "Independent read-only worktree review; no code or remote changes",
+  "targeted_validation": {
+    "command": "PYTHONPATH=scripts tools/hf-release/.venv/bin/python -m unittest scripts.tests.test_experiment_pipeline scripts.tests.test_cohort_source_manifest",
+    "result": "passed",
+    "tests": 27
+  }
+}

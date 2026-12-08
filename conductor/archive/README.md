@@ -51,3 +51,5 @@ determination for current use; historical holds below do not supersede it.
 - [T09 — Registered arrival and engineering loop](t09_registered_arrival_20261208/index.md): the original seven-release publication and idempotent repeat were executed and verified; scientific admission remained separate.
 
 - [T09 — Ready source preservation](t09_ready_source_preservation_20261208/index.md): all 16 registered inputs verified, including 26 additional source/reference payloads and five December catalogue tables; the current catalogue adapter executed and its 20-object output is preserved. Full T09 remains open for the estate write and scheduled-trigger observation; scientific admission remains zero.
+
+- [T09 — source-bound storage/publication](t09_hf_medallion_20261122/index.md): original archives and all 16 registered inputs, current notices, actual scheduled activation and separately scoped estate correction verified; 78 unrelated registry rows unchanged. Scientific admission and production remain separate.

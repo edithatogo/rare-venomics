@@ -39,6 +39,10 @@ class ExperimentPipelineTests(unittest.TestCase):
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, target)
         original = Path(ep.named_artifact_receiving.__file__).resolve().parents[1]
+        for name in ep.ENVIRONMENT_PATHS:
+            target = self.root / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(original / name, target)
         fixture = (
             original
             / "research/qualification/t07-synthetic-native-acceptance-2026-12-07/native-named"
@@ -208,6 +212,7 @@ class ExperimentPipelineTests(unittest.TestCase):
             self.read_arrivals(),
             ep.milestone_snapshot(self.root, config),
             {name: ep.digest((self.root / name).read_bytes()) for name in ep.CODE_PATHS},
+            ep.execution_environment(self.root),
         )
 
     def rebind(self, directory):
@@ -349,6 +354,43 @@ class ExperimentPipelineTests(unittest.TestCase):
         self.save(path, inventory)
         with self.assertRaises(ValueError):
             ep.known_output(path, plan)
+
+    def test_runtime_and_lock_changes_cannot_reuse_a_result(self):
+        baseline = self.invoke("baseline", mode="plan")
+        lock = self.root / "tools/hf-release/uv.lock"
+        lock.write_bytes(lock.read_bytes() + b"\n# changed reviewed environment\n")
+        changed = self.invoke("lock-change", mode="plan")
+        self.assertNotEqual(baseline["analysis_id"], changed["analysis_id"])
+        with patch.object(ep.platform, "python_version", return_value="3.15.99"):
+            runtime = self.invoke("runtime-change", mode="plan")
+        self.assertNotEqual(changed["analysis_id"], runtime["analysis_id"])
+        lock.unlink()
+        with self.assertRaises(FileNotFoundError):
+            self.invoke("missing-lock", mode="plan")
+
+    def test_environment_binding_and_historical_identity(self):
+        self.invoke()
+        output = self.work / "output"
+        retained = json.loads((output / "environment.json").read_text())
+        retained["python"] = "3.15.99"
+        self.save(output / "environment.json", retained)
+        self.rebind(output)
+        with self.assertRaisesRegex(ValueError, "environment binding"):
+            ep.validate_transport_bundle(self.root, output, [])
+        # Historical records retain their original hash algorithm and have no new field.
+        plan = self.plan()
+        gates = ep.milestone_snapshot(self.root, ep.read_config(self.config_path))
+        legacy = ep.expand(
+            ep.read_config(self.config_path), self.read_arrivals(), gates, plan["code"]
+        )
+        self.assertNotIn("environment", legacy)
+        self.assertEqual(
+            legacy["analysis_id"],
+            ep.compute_analysis_id(
+                plan["code"], plan["plan_sha256"], plan["input_releases"], gates
+            ),
+        )
+        self.assertNotEqual(legacy["analysis_id"], plan["analysis_id"])
 
     def test_failure_and_held_cells_are_retained(self):
         with patch.object(ep, "run_adapter", side_effect=ValueError("injected input failure")):

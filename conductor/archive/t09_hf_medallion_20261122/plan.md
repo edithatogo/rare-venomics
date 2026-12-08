@@ -1,4 +1,6 @@
-# T09 plan
+# T09 plan — original scope complete and archived
+
+Current acceptance: [8 December actual estate and schedule receipt](../../../research/qualification/t09-estate-schedule-2026-12-08.md). Earlier dated failures and blocked statements below are historical; the final receiving record supersedes them at this scope.
 
 - [x] Consume reviewed T08 catalogue and original three-archive receipts.
 - [x] Prepare minimal medallion release manifest, exact source notices and official Hub publisher.
@@ -8,8 +10,8 @@
 - [x] Register the canonical metadata-only estate entry at `bc551011281caabca9cc2d6e37a72459d8367242`, preserving all 78 existing entries.
 - [x] Transfer the three original archives and verify the complete six-object supplement. Actual trusted hosted run 47860380862 verified all original source bytes and immutable HF revision 3e9eba78afc01860a424dda8032aa61b0c0c14f7. Historical HTTP 402/browser transport failures remain recorded; they are no longer current transfer blockers.
 - [x] Receive current pipeline notices and immutable read-back at d942d13b421aa25b50903229aee1a19f8ecf4926.
-- [ ] Update the existing canonical estate row: connector direct and PR writes are denied; supported browser fallback is signed out. The [schema-valid prepared correction](../../../research/qualification/acquisition-admission-2026-12-08/estate-row-correction.json) preserves the other 78 rows. Full T09 stays open for this actual external permission.
-- [ ] Archive full T09 only after its original full-publication acceptance passes. Metadata-only publication does not satisfy raw mirroring.
+- [x] Update the existing canonical estate row (received 8 December; historical blocked record follows): connector direct and PR writes are denied; supported browser fallback is signed out. The [schema-valid prepared correction](../../../research/qualification/acquisition-admission-2026-12-08/estate-row-correction.json) preserves the other 78 rows. Full T09 stays open for this actual external permission.
+- [x] Archive the original T09 scope after exact original publication, current notices, estate read-back and scheduled activation passed. See the current receiving record below.
 
 Evidence: [publication and remaining task](../../../research/qualification/hf-metadata-publication-2026-11-22.md), [14-object read-back](../../../research/qualification/hf-metadata-publication-2026-11-22.json), [estate read-back](../../../research/qualification/hf-estate-publication-2026-11-22.json). No scientific or official owner-device admission follows from this infrastructure work.
 
@@ -48,10 +50,10 @@ source-rights/dataset-licence and notice/estate criteria above remain required.
 - [x] Qualify the original seven [registered input releases, bounded DAG/factor planning and output publication](../../../research/experiments/README.md): actual trusted-main 47860380862 and immutable HF read-back received; two engineering/reference cells passed, 164 scientific cells held, zero failed.
 - [x] Replay the complete selected T07 synthetic input from HF through the existing receiver/projector; 20 output objects verified at ae04195dbe4dd5c8cb8c751a98a3d88fd5b2c37b, with source-bound result interpretation and all five regional outcomes retained.
 - [x] Observe identical-analysis repeat as already_published_verified; preserve held cells and output/input role separation.
-- [ ] Observe an actual schedule-triggered run for the newly reviewed source revision; configuration and successful repeat alone do not establish scheduled activation.
+- [x] Observe actual schedule-triggered run 47999648850; downloaded receipt verifies 16 inputs and an explicit existing-output no-op.
 - [x] Reconcile source dispositions and actual original publication receipts; new source selections remain distinct from transfer outcomes.
 - [x] Receive actual current-notice publication and immutable verification; historical notices remain pinned for reuse.
-- [ ] Complete the denied estate correction. Scientific admission remains with the consuming tracks.
+- [x] Complete the estate correction through separately scoped OIDC in run 48007317108; immutable registry 2747e50cdb910bd8d4b22e0eaba1426cfd51e0e5 independently verified. Scientific admission remains with the consuming tracks.
 
 The [bounded original-arrival archive](../../archive/t09_registered_arrival_20261208/index.md) accepts only the executed seven-release engineering loop. It does not archive full T09, complete the newly registered source batch or admit science.
 
@@ -102,3 +104,23 @@ observation; the source/scientific parents and unfrozen N1 remain open.
 The owner reports configuring Trusted Publisher access for the relevant Hugging Face repositories from GitHub. The atlas route is already proven; the separate registry scope requires its own live write/read-back. Re-read the current registry at bc551011281caabca9cc2d6e37a72459d8367242 and independently reconstructed the exact previously validated [one-row correction](../../../research/qualification/acquisition-admission-2026-12-08/estate-row-correction.json): 43,833 bytes, SHA-256 ce587f57566a6d3e8342e7fdb64eea8a06f3c4c044f3e2706ad0f5b79925b88f; original 43,072 bytes, SHA-256 54a72ce6185f861eceeca0a2d5d6a9de44fc202363488a79d0b99c8795357c64. Exact candidate identity preserves all 78 unrelated rows and the previously verified schema, canonical references and role policy. No second catalog in Git.
 
 Reuse the registered [publish-hf.yml](../../../.github/workflows/publish-hf.yml) identity, existing locked client and common parent-guarded commit/read-back helper. The separate hosted-estate job verifies exact successful main Strict CI, pins the reviewed patch and the original registry and replacement byte identities, and verifies the referenced immutable atlas revision. It writes only catalog.json to the existing public registry, using `HF_OIDC_RESOURCE=datasets/edithatogo/dataset-estate-registry` only in the upload step. An already identical catalog is an immutable-read-back no-op; changed registry parent or preimage holds for review, not a broad overwrite. No static token, new dependency, source publication, registry-wide reclassification or visibility change. The initial merge activates this once, with explicit manual hosted-estate retry and no recurring stale-patch writes. Require actual write/read-back and current-base native-hook/protected review before marking estate acceptance; separately observe the configured scheduled pipeline. Keep T09 open and all scientific gates unchanged until their own receipts pass.
+
+## 8 December — final original-scope acceptance and archive
+
+The [actual estate/schedule receipt](../../../research/qualification/t09-estate-schedule-2026-12-08.md)
+receives PR #154 at main 8d027963783f057a821f49928baac388baae4b36,
+its successful receiving Strict CI and the actual scoped OIDC correction.
+Registry revision 2747e50cdb910bd8d4b22e0eaba1426cfd51e0e5 has the
+exact reviewed 79-row catalogue, with all 78 other entries unchanged.
+The actual scheduled run verifies all 16 registered inputs and reuses the
+existing result; it does not refit scientific effects. Original archives,
+current notices, source preservation, read-back, estate and scheduled
+activation are complete. Earlier failures and dated pending statements
+above remain historical evidence.
+
+Archive the original T09 storage/publication scope. Future scientific
+consumers retain their own T01/T07/T02 method, source, QC, disclosure and
+N1 gates. The full owner-retained native ZIP is verified, but two optional
+legacy replay workflows still need an authorised durable machine-readable
+locator before their Actions artifact expires. Do not redistribute their
+mixed non-synthetic payloads under the synthetic release notice.

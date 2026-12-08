@@ -2,11 +2,11 @@
 
 ## Objective
 
-Test whether KMT2D-associated methylation effects and biological interpretation replicate across independent source studies.
+Answer the owner's selected question: **How reproducible are the magnitude, direction and biological interpretation of disease-associated methylation effects across independently constituted rare-disease cohorts, and what determines the limits of their transportability?** Start with KMT2D-associated blood methylation in separately constituted Kabuki source cohorts. The [8 December N0 direction review](n0-2026-12-08.md) narrows the first study; two or three cohorts cannot identify every cause of between-study heterogeneity or establish a universal rare-disease result.
 
 ## Scientific / governance boundary
 
-This scientific experiment has not started. Initial public-source intake elsewhere is authorised and separately recorded; this track does not authorise disease inference or a new scientific implementation. Any source-dependent assertion requires independently verifiable evidence. Follow `conductor/workflow.md` and Ponytail decisions.
+The owner authorises scientific preparation, cohort resolution and the required implementation. Disease-conditioned inference has not started and still requires the admitted cohort, selected production method and frozen N1. Any source-dependent assertion requires independently verifiable evidence. Follow `conductor/workflow.md` and Ponytail decisions. Record exploratory biological findings as exploratory; predeclare the selection/validation process rather than every future gene-level hypothesis.
 
 ## Inputs and dependencies
 
@@ -20,7 +20,7 @@ Primary Molecular Syndromology (article type checked at N3); backup European Jou
 
 ## Exit criteria
 
-- No overlapping participant across discovery and replication cohorts.
+- Source-supported distinct study constitution, no known participant/control overlap, and available duplicate checks across discovery and replication. Record source-reported versus directly verified evidence; restrict or hold a materially unresolved overlap claim. Do not infer unrelated people solely from unique assay labels.
 - Discovery features, regions/pathways and evaluation metrics frozen before test effects are inspected; replication uses the held-out cohort's own controls.
 - Effect sizes, multiple-testing rules and caveats preserved; nonsignificance not misreported as absence.
 - A distinct clinically interpretable result, useful failure boundary or independently valuable replication beyond merely repeating known lists; otherwise retain the benchmark without a manuscript.

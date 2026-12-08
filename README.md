@@ -56,7 +56,7 @@ GitHub contains code, reviewed metadata, contracts and reproducibility evidence;
 | Scientific questions, analyses and publication strategy | [Experiments and paper bundles](research/experiment-publication-plan.md) · [Analyses](research/analyses.md) · [Journal routing](research/journals.md) |
 | Source inventory, provenance and access | [Dataset register](research/datasets.md) · [Rights](research/dataset-rights.md) · [Original source receipt](research/qualification/initial-source-receipt.md) |
 | Engineering and governance | [Conductor tracks](conductor/tracks.md) · [Capability crosswalk](conductor/capability-crosswalk.md) · [CI contract](research/ci-plan.md) |
-| Dataset and release tools | [Catalogue CLI](tools/catalogue/README.md) · [Publisher](tools/hf-release/README.md) · [T09 release status](conductor/tracks/t09_hf_medallion_20261122/index.md) |
+| Dataset and release tools | [Catalogue CLI](tools/catalogue/README.md) · [Publisher](tools/hf-release/README.md) · [T09 release status](conductor/archive/t09_hf_medallion_20261122/index.md) |
 | Reproducible research | [Evidence standard](https://github.com/edithatogo/repository-standards/blob/2806127b19b0f0d50a457586a553cf1b18c72351/docs/research-experiment-evidence-standard.md) · [Actual example](research/qualification/t07-synthetic-native-receiving-2026-12-07/README.md) |
 | Historical milestones | [Initial setup](research/qualification/setup-receipt.md) · [Source and numerical receiving](research/qualification/contracts-hooks-2026-11-23.md) · [Initial Hub release receipt](research/qualification/hf-metadata-publication-2026-11-22.md) |
 
