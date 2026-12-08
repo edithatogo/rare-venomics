@@ -235,3 +235,7 @@ preserve the selected 28 original synthetic files and complete Gold projection,
 including all held regions. This is an observed receiving replay, not a new R
 fit, production cohort or scientific admission. The earlier bundle remains
 unchanged; selected QC, source/schema, workload and N1 gates keep their scope.
+
+## 8 December — prospective sample screening and production receiving
+
+[Age/QC panel decision](../../../research/qualification/t02-age-qc-panel-2026-12-08.md) selects the existing native MethylAid defaults for conservative assay-only research screening and independent flag adjudication, separate from native SeSAMe observation rules. No retrospective threshold changes. Raw integrity candidate requires actual private two-archive execution; then qualify selected native runtime and actual QC with complete exclusion and post-QC design receipts before N1. No actual raw or R run in current environment; all scientific holds remain.

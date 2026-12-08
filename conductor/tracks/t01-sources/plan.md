@@ -249,3 +249,7 @@ Actual duplicate/QC checks, post-QC design, production-method qualification
 and N1 remain open. The current-use institutional decision is already received.
 Only aggregate receipts enter Git; private covariate/source rows remain outside
 public storage. Exact-head hosted acceptance is still required for the new code.
+
+## 8 December — source identity and developmental evidence follow-up
+
+[Age/QC panel and actual source preflight](../../../research/qualification/t02-age-qc-panel-2026-12-08.md): five source hashes and 80 channel references verified; no verified longitudinal participant/timepoint linkage. Private full gzip/IDAT integrity preflight candidate, exact byte duplicates flagged for adjudication, no inference of identity. Preserve source-reported age matching and uncertainty; additional cohorts require source access and separate role/independence decisions. No admission.
