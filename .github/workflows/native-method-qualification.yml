@@ -232,6 +232,7 @@ jobs:
                   "valid_M_disagreements":0,"C_valid_M":0,"R_valid_M":0,
                   "C_missing_beta":0,"R_missing_beta":0}
               max_error={"p":0.0,"beta":0.0}
+              discordant=[]
               with gzip.open(work/"technical-control-correction-probes.tsv.gz","rt") as stream:
                   reader=csv.DictReader(stream,delimiter="\t")
                   for row in reader:
@@ -259,6 +260,12 @@ jobs:
                       counts["R_valid_M"]+=int(rv)
                       counts["C_missing_beta"]+=int(b is None)
                       counts["R_missing_beta"]+=int(rb is None)
+                      if valid!=rv or det!=rdet:
+                          discordant.append({"probe":probe,"C_p":p,"R_p":rp,
+                              "C_beta":b,"R_beta":rb,"R_mask":row["corrected_mask"],
+                              "C_valid":valid,"R_valid":rv,"C_detection":det,"R_detection":rdet,
+                              "R_legacy_p":beta_value(row["legacy_p"]),
+                              "R_legacy_beta":beta_value(row["legacy_beta"])})
               if seen!=fixed or counts["R_valid_M"]!=366397:
                   raise ValueError("corrected native oracle denominator differs")
               receipt.update(counts=counts,maximum_absolute_error=max_error,
@@ -266,6 +273,44 @@ jobs:
                   ("p_serialized_mismatches","beta_serialized_mismatches","detection_disagreements","valid_M_disagreements")),
                   note="Historical C annotation vs native corrected oracle; even exact common-ID agreement is technical only. Differences are not accepted by a tolerance invented after inspection.")
               receipt["qc_sha256"]=hashlib.sha256((target/"qc.tsv").read_bytes()).hexdigest()
+              # Technical fixture only. Identify first observed missing beta stage;
+              # an NA export alone is not a direct mask-reason measurement.
+              selected={row["probe"]:row for row in discordant}
+              for stage,beads,label in (("",0,"raw0"),("",3,"raw3"),("Q",3,"Q"),
+                                      ("QCD",3,"QCD"),("QCDP",3,"QCDP")):
+                  stage_dir=work/label
+                  cmd=[str(binary),"preprocess","--platform","HM450","--prep",stage,
+                      "--mask",str(assets/"HM450.hg38.mask.cm"),"--min-beads",str(beads),
+                      "--threads","2","--output","beta","--out",str(stage_dir),"--tmp",str(work),
+                      str(work/"idats/HM450"/sample)]
+                  receipt["commands"].append(cmd)
+                  with (out/(label+".log")).open("w") as log:
+                      subprocess.run(cmd,env=env,check=True,stdout=log,stderr=subprocess.STDOUT,timeout=600)
+                  export=work/(label+".tsv")
+                  with export.open("w") as stream:
+                      subprocess.run([str(binary),"describe-probe","--platform","HM450","--all",
+                                      str(stage_dir/"beta.cg")],env=env,check=True,stdout=stream,timeout=180)
+                  with export.open() as stream:
+                      reader=csv.reader(stream,delimiter="\t")
+                      if next(reader)!=["Probe_ID",sample]:
+                          raise ValueError("stage schema differs")
+                      found=set()
+                      for row in reader:
+                          if row[0] in selected:
+                              if row[0] in found:
+                                  raise ValueError("duplicate diagnostic feature")
+                              selected[row[0]][label+"_beta"]=beta_value(row[1])
+                              found.add(row[0])
+                      if found!=selected.keys():
+                          raise ValueError("diagnostic feature family differs")
+                  receipt[label+"_export_sha256"]=hashlib.sha256(export.read_bytes()).hexdigest()
+              for row in discordant:
+                  row["first_missing_C_stage"]=next((s for s in
+                      ("raw0","raw3","Q","QCD","QCDP") if row[s+"_beta"] is None),None)
+              (out/"technical-disagreements.json").write_text(json.dumps(discordant,indent=2,allow_nan=False)+"\n")
+              receipt["disagreement_rows"]=len(discordant)
+              receipt["disagreement_sha256"]=hashlib.sha256((out/"technical-disagreements.json").read_bytes()).hexdigest()
+              receipt["stage_interpretation"]="First missing beta stage is a diagnostic, not proof of mask cause or precision equivalence."
           except Exception as exc:
               receipt["failure_type"]=type(exc).__name__
               raise
@@ -334,6 +379,7 @@ jobs:
           import math
           import os
           from itertools import zip_longest
+          from fractions import Fraction
           from pathlib import Path
           from qualify_limma import matches
 
@@ -354,6 +400,7 @@ jobs:
               errors={f:0 for f in fields}
               max_abs={f:0.0 for f in fields}
               rows=0
+              t_failures={}
               with (work/"fixture/oracle.csv").open() as oracle,(work/"received/estimates.csv").open() as got:
                   for a,b in zip_longest(csv.DictReader(oracle),csv.DictReader(got)):
                       if a is None or b is None or a["feature_id"]!=b["feature_id"] or b["contrast_id"]!="case":
@@ -364,7 +411,11 @@ jobs:
                           raise ValueError("unexpected non-estimability")
                       for key in fields:
                           x,y=float(b[key]),float(a[key])
-                          errors[key]+=int(not matches(x,y,key))
+                          failed=not matches(x,y,key)
+                          errors[key]+=int(failed)
+                          if key=="t" and failed:
+                              t_failures[a["feature_id"]]={"feature_id":a["feature_id"],"rust_t":x,"R_t":y,
+                                  "rust_estimate":float(b["estimate"]),"R_estimate":float(a["estimate"])}
                           if math.isfinite(x) and math.isfinite(y):
                               max_abs[key]=max(max_abs[key],abs(x-y))
                       rows+=1
@@ -375,7 +426,48 @@ jobs:
                   all_existing_tolerances_met=not any(errors.values()),
                   output_sha256={p.name:hashlib.file_digest(p.open("rb"),"sha256").hexdigest()
                       for p in (work/"received").iterdir()})
-              # Retain complete-family comparison even if numerical acceptance fails.
+              # Exact-rational OLS contrast on observed mismatch rows. Synthetic
+              # dyadic input and binary design permit exact arithmetic, not a
+              # numerical threshold change or a production rounding heuristic.
+              with (work/"fixture/design.csv").open() as stream:
+                  design=list(csv.reader(stream))
+              with (work/"fixture/input_log2.csv").open() as stream:
+                  matrix=csv.reader(stream)
+                  header=next(matrix)
+                  if header[1:]!=[row[0] for row in design[1:]] or design[0][2]!="case":
+                      raise ValueError("diagnostic design axes differ")
+                  X=[[Fraction(v) for v in row[1:]] for row in design[1:]]
+                  weights={}
+                  def case_weights(keep):
+                      z=[X[i] for i in keep]
+                      d=len(z[0])
+                      a=[[sum(row[i]*row[j] for row in z) for j in range(d)]+[Fraction(i==1)]
+                         for i in range(d)]
+                      for i in range(d):
+                          p=next(j for j in range(i,d) if a[j][i])
+                          a[i],a[p]=a[p],a[i]
+                          pivot=a[i][i]
+                          a[i]=[v/pivot for v in a[i]]
+                          for j in range(d):
+                              if i!=j:
+                                  v=a[j][i]
+                                  a[j]=[x-v*y for x,y in zip(a[j],a[i],strict=True)]
+                      return [sum(v*b[-1] for v,b in zip(row,a,strict=True)) for row in z]
+                  for row in matrix:
+                      if row[0] not in t_failures:
+                          continue
+                      keep=tuple(i for i,v in enumerate(row[1:]) if v not in ("NA","NaN",""))
+                      if keep not in weights:
+                          weights[keep]=case_weights(keep)
+                      effect=sum(v*Fraction(row[i+1]) for i,v in zip(keep,weights[keep],strict=True))
+                      t_failures[row[0]]["exact_case_effect"]=str(effect)
+                      t_failures[row[0]]["mathematically_zero"]=effect==0
+              if any("mathematically_zero" not in row for row in t_failures.values()):
+                  raise ValueError("missing exact diagnostic rows")
+              (out/"t-failures.json").write_text(json.dumps(list(t_failures.values()),indent=2)+"\n")
+              receipt["t_failure_exact_zero_count"]=sum(row["mathematically_zero"] for row in t_failures.values())
+              receipt["t_failure_diagnostic_sha256"]=hashlib.sha256((out/"t-failures.json").read_bytes()).hexdigest()
+              # Original matches() and acceptance flags remain unchanged.
           except Exception as exc:
               receipt["failure_type"]=type(exc).__name__
               raise
@@ -464,6 +556,22 @@ jobs:
                   note="No independent likelihood oracle, covariate inference, uncertainty or real count ingestion acceptance.")
               receipt["input_output_sha256"]={p.name:hashlib.sha256(p.read_bytes()).hexdigest()
                   for p in (design,table,output)}
+              # Tighten the optimiser, not the acceptance tolerance. Preserve
+              # the original default result and explicitly report convergence.
+              refined=out/"regression-tight.tsv"
+              tighter=[str(binary),"radmeth","--tolerance","1e-8","--max-iter","10000",
+                       "-f","case","-n","-o",str(refined),str(design),str(table)]
+              receipt["tight_command"]=tighter
+              with (out/"radmeth-tight.log").open("w") as log:
+                  p=subprocess.run(tighter,stdout=log,stderr=subprocess.STDOUT,timeout=180,check=False)
+              receipt["tight_exit"]=p.returncode
+              if p.returncode==0:
+                  rows=[line.split() for line in refined.read_text().splitlines()]
+                  if len(rows)!=4 or [row[:4] for row in rows]!=[s.split(":") for s,_,_ in sites]:
+                      raise ValueError("tight regression family differs")
+                  receipt["tight_pvalue_tokens"]=[row[4] for row in rows]
+                  receipt["tight_output_sha256"]=hashlib.sha256(refined.read_bytes()).hexdigest()
+              # No retrospective numerical acceptance threshold or CI claim.
           except Exception as exc:
               receipt["failure_type"]=type(exc).__name__
               raise
