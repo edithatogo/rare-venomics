@@ -1,6 +1,6 @@
-# Agentic scientific evaluation workflow (v1)
+# Agentic scientific evaluation workflow (v2)
 
-**Owner-directed, 8 December 2026.** Apply this as the default internal review procedure for all future evaluations in this repository, including prospective N0/N1, cohort and method admission, results/N2, N3 submission-readiness and material engineering changes. Read the [machine-readable workflow contract](contracts/agentic-panel-review-v1.json). The existing Conductor and central evidence standard remain authoritative; this is the repository's execution procedure, not a second scheduler or a substitute for governance.
+**Owner-directed, 8 December 2026.** Apply this as the default internal review procedure for all future evaluations in this repository, including prospective N0/N1, cohort and method admission, results/N2, N3 submission-readiness and material engineering changes. Read the [machine-readable workflow contract](contracts/agentic-panel-review-v2.json). The existing Conductor and central evidence standard remain authoritative; this is the repository's execution procedure, not a second scheduler or a substitute for governance.
 
 ## Roles and review tasks
 
@@ -36,3 +36,7 @@ flowchart TD
 
 A proportional engineering-only review can mark irrelevant scientific checks not applicable, with reasons, but never count them as passes. This procedure is invoked by agents from AGENTS.md and Conductor, not a newly installed autonomous model service. Actual independent model orchestration must be observed when available. The first [structured review](qualification/agentic-panel-2026-12-08.json) is a transparent single-model simulation based on retained bytes, not an independent multi-agent run.
 
+
+## Adversarial, red-team and devil's-advocate review
+
+Before synthesis, each specialist returns the strongest plausible disconfirming evidence and a concrete attempted falsification. Assign an independent cross-disciplinary red team to attack claims, not authors, and a devil's advocate to state the strongest competing scientific explanation. Challenge source overlap, age/selection/batch/composition, coordinate and chemistry, label/axis swaps, missingness, reference versions, multiple testing and holdout leakage. Use authorized null/known-effect and malformed-input fixtures, not reidentification or unauthorized access. Retain dissent, actual versus simulated tests, outcome, strongest alternative, claim impact and repair/recheck. No vote around mandatory gates. v1 receipts remain unchanged; v2 requires adversarial_findings, strongest_alternative_explanation, attempted_falsification and decision_impact. Investigator and legally required oversight remain accountable.

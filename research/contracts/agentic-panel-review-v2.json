@@ -1,0 +1,126 @@
+{
+  "schema_version": 2,
+  "workflow_id": "rare-venomics-agentic-panel-v2",
+  "scope": "All future repository research evaluations, including N0/N1, admission, N2/N3, material methods or results changes; proportional review for engineering-only increments",
+  "execution": "Separate read-only agent contexts per relevant discipline when available; independently inspect evidence, return role-specific structured findings before synthesis. If only a single model is available, explicitly label simulated review and preserve limitation; never label it independent multi-agent review.",
+  "roles": [
+    {
+      "id": "R01",
+      "role": "clinical_genetics",
+      "checks": "Molecular eligibility, phenotype ascertainment, variant labels, source recruitment, participant/specimen/family relationships, control reuse",
+      "evidence": "Original Methods and source-to-assay records, exclusions; distinguish observations from inference"
+    },
+    {
+      "id": "R02",
+      "role": "longitudinal_epidemiology",
+      "checks": "Age semantics/units, repeat collection versus repeat assay, age support, selection, confounding, reference comparability",
+      "evidence": "Source-literal timing and verified linkage; no invented ages/trajectories or reidentification"
+    },
+    {
+      "id": "R03",
+      "role": "assay_science",
+      "checks": "Raw bytes/IDAT checks, technical controls, array/sequence platform, mask/coverage, independent assay QC, measurement error",
+      "evidence": "Original archive and native assay receipts, method-specific thresholds and actual QC results"
+    },
+    {
+      "id": "R04",
+      "role": "biostatistics",
+      "checks": "Estimand, full family, post-QC rank and df, multiplicity, dependence, uncertainty, winner's curse, frozen replication and robustness",
+      "evidence": "Versioned protocol, design and full results including null/failed/held cells"
+    },
+    {
+      "id": "R05",
+      "role": "bioinformatics",
+      "checks": "Code and dependency contracts, reference build, exact axes and measured features, complete result/missingness provenance",
+      "evidence": "Actual commands, pinned references, numerical oracle, tested inputs/outputs and coverage"
+    },
+    {
+      "id": "R06",
+      "role": "reproducibility_governance",
+      "checks": "Reverse trace from claim to original bytes, frozen protocol, actual admission, environment, retained run; rights/disclosure",
+      "evidence": "Read original evidence, compare hashes and actual exit outcomes, respect approved route"
+    }
+  ],
+  "stages": [
+    "bind_candidate_and_claim_scope",
+    "assemble_immutable_evidence_index",
+    "independent_role_reviews",
+    "adversarial_red_team_and_devils_advocate",
+    "adversarial_cross_review",
+    "reconcile_findings_and_conflicts",
+    "verify_repairs_on_exact_candidate",
+    "record_acceptance_or_hold"
+  ],
+  "required_trace": [
+    "claim_or_actual_result",
+    "complete_tested_family_and_all_dispositions",
+    "frozen_protocol_and_selection_rules",
+    "admitted_cohort_and_exclusions",
+    "original_input_bytes_or_governed_locator_with_hash",
+    "exact_commands_and_runtime_dependency_reference_identity",
+    "retained_run_and_outputs"
+  ],
+  "required_receipt_fields": [
+    "schema_version",
+    "review_id",
+    "candidate_revision",
+    "scope",
+    "execution_mode",
+    "reviewers",
+    "findings",
+    "decision",
+    "limitations",
+    "evidence"
+  ],
+  "required_finding_fields": [
+    "id",
+    "role_id",
+    "severity",
+    "claim_or_check",
+    "evidence",
+    "observation",
+    "interpretation",
+    "recommended_action",
+    "status"
+  ],
+  "severity": [
+    "blocking",
+    "major",
+    "minor",
+    "observation"
+  ],
+  "status": [
+    "open",
+    "resolved",
+    "held",
+    "not_applicable"
+  ],
+  "acceptance_rules": [
+    "No majority vote can override a failed or unknown mandatory gate.",
+    "Resolve findings at affected claim level; no blanket admission from engineering success.",
+    "Each resolved finding links actual repair and re-verification; preserve prior failed and dissenting reports.",
+    "No mandatory second-maintainer or routine human code approval added. Agentic review cannot replace accountable investigator decisions or legally/institutionally required approvals, human clinical oversight or journal peer review.",
+    "No patient-level payloads, unapproved data exports or credentials in public review receipts; use governed locator and aggregate only."
+  ],
+  "storage": "Human-readable Markdown plus machine-readable JSON in owning qualification/experiment bundle; original role outputs privately retained if sensitive. Existing evidence manifest binds both. No new review service or runtime dependency.",
+  "adversarial_review": {
+    "roles": [
+      "Evidence challenger/red team",
+      "Devil's advocate/strongest plausible alternative",
+      "Reproducibility and governance challenger"
+    ],
+    "required_new_receipt_fields": [
+      "adversarial_findings",
+      "strongest_alternative_explanation",
+      "attempted_falsification",
+      "decision_impact"
+    ],
+    "checks": [
+      "Try to falsify claim with alternative explanation, source overlap, age/batch/composition, measurement mismatch and selection",
+      "Challenge coordinate/build, swapped labels/axes, missingness, incomplete family, holdout leakage, multiplicity, exact runtime and source/receipt identity",
+      "Use authorized synthetic/null/known-effect and malformed-input tests, never reidentify or alter retained real data, bypass permissions or expose private inputs",
+      "Record dissent, evidence, impact, disposition, repairs and exact re-verification. No consensus override of mandatory gates."
+    ],
+    "prior_receipts": "v1 retained under v1; new evaluations use v2. Record actual, simulated and unexecuted challenges separately."
+  }
+}

@@ -74,3 +74,7 @@ not-applicable checks and measure actual savings before broadening selection.
 ### Agentic panel review (8 December)
 
 Apply the [agentic panel review procedure](../research/agentic-panel-review.md) to future evaluations, including N0/N1, admission and N2/N3, using its role-specific granular receipts and exact evidence. No mandatory second-maintainer review, no claim of independent agents when only a role simulation ran, and no weakening of required gates or responsible investigator/ethics/clinical oversight. Preserve findings and verification on the exact candidate.
+
+### 8 December — adversarial panel v2
+
+Use [agentic panel v2](../research/agentic-panel-review.md) for new evaluations, including explicit red-team, devil's-advocate and attempted falsification fields. Preserve v1 history, distinguish actual and simulated reviews, retain dissent and unresolved gates. Broad source acquisition is not scientific admission. Prefer existing eligible hosted and native execution.
