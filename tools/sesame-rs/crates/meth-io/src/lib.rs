@@ -131,7 +131,9 @@ fn directory(data: &[u8], limits: Limits) -> Result<BTreeMap<u16, &[u8]>, IdatEr
     entries.sort_unstable_by_key(|&(_, offset)| offset);
     let mut fields = BTreeMap::new();
     for (index, &(code, start)) in entries.iter().enumerate() {
-        let stop = entries.get(index + 1).map_or(data.len(), |&(_, offset)| offset);
+        let stop = entries
+            .get(index + 1)
+            .map_or(data.len(), |&(_, offset)| offset);
         if start >= stop {
             return Err(IdatError::Bounds);
         }

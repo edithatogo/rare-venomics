@@ -57,7 +57,11 @@ fn exact_archived_cases() {
         if *state == "accept_numeric" {
             let parsed = parsed.unwrap_or_else(|error| panic!("{name}: {error:?}"));
             assert!(!parsed.is_empty());
-            assert_eq!(parsed.rows().collect::<Vec<_>>(), expected_rows(name), "{name}");
+            assert_eq!(
+                parsed.rows().collect::<Vec<_>>(),
+                expected_rows(name),
+                "{name}"
+            );
             if let Some(length) = name.strip_prefix("metadata_") {
                 let length: usize = length.trim_end_matches(".idat").parse().unwrap();
                 let expected: [[&[u8]; 5]; 2] = [
@@ -82,7 +86,11 @@ fn exact_archived_cases() {
         ("pair_red_wrong.idat", false),
     ] {
         let red = Idat::parse(&cases[name].1, Limits::default()).unwrap();
-        assert_eq!(green.require_same_addresses(&red).is_ok(), expected, "{name}");
+        assert_eq!(
+            green.require_same_addresses(&red).is_ok(),
+            expected,
+            "{name}"
+        );
     }
 }
 

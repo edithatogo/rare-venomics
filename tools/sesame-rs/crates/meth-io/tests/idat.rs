@@ -7,9 +7,27 @@ use std::io::Write;
 fn fields() -> Vec<(u16, Vec<u8>)> {
     vec![
         (1000, 3_u32.to_le_bytes().to_vec()),
-        (102, [11_u32, 23, 41].into_iter().flat_map(u32::to_le_bytes).collect()),
-        (103, [1_u16, 256, 65535].into_iter().flat_map(u16::to_le_bytes).collect()),
-        (104, [0_u16, 32768, 65535].into_iter().flat_map(u16::to_le_bytes).collect()),
+        (
+            102,
+            [11_u32, 23, 41]
+                .into_iter()
+                .flat_map(u32::to_le_bytes)
+                .collect(),
+        ),
+        (
+            103,
+            [1_u16, 256, 65535]
+                .into_iter()
+                .flat_map(u16::to_le_bytes)
+                .collect(),
+        ),
+        (
+            104,
+            [0_u16, 32768, 65535]
+                .into_iter()
+                .flat_map(u16::to_le_bytes)
+                .collect(),
+        ),
         (107, vec![0, 3, 255]),
     ]
 }
@@ -59,9 +77,24 @@ fn exact_rows_and_unmodified_raw_fields() {
         assert_eq!(
             idat.rows().collect::<Vec<_>>(),
             [
-                RawRow { address: 11, mean: 0, sd: 1, beads: 0 },
-                RawRow { address: 23, mean: 32768, sd: 256, beads: 3 },
-                RawRow { address: 41, mean: 65535, sd: 65535, beads: 255 },
+                RawRow {
+                    address: 11,
+                    mean: 0,
+                    sd: 1,
+                    beads: 0
+                },
+                RawRow {
+                    address: 23,
+                    mean: 32768,
+                    sd: 256,
+                    beads: 3
+                },
+                RawRow {
+                    address: 41,
+                    mean: 65535,
+                    sd: 65535,
+                    beads: 255
+                },
             ]
         );
         assert_eq!(idat.field(900), Some(&[0, 255, 1][..]));
@@ -100,7 +133,10 @@ fn preserves_all_five_metadata_fields_and_non_utf8_bytes() {
     let mut fields = fields();
     fields.push((300, 0_u32.to_le_bytes().to_vec()));
     let data = encode(&fields, false);
-    assert_eq!(Idat::parse(&data, Limits::default()).unwrap().run_info(), Some(&[][..]));
+    assert_eq!(
+        Idat::parse(&data, Limits::default()).unwrap().run_info(),
+        Some(&[][..])
+    );
 }
 
 #[test]
@@ -132,10 +168,16 @@ fn invalid_directory_and_numeric_shapes_are_held() {
     }
     let mut entries = fields();
     entries.push(entries[3].clone());
-    assert!(matches!(Idat::parse(&encode(&entries, false), limits), Err(IdatError::DuplicateField)));
+    assert!(matches!(
+        Idat::parse(&encode(&entries, false), limits),
+        Err(IdatError::DuplicateField)
+    ));
     let mut entries = fields();
     entries[1].1[..4].copy_from_slice(&23_u32.to_le_bytes());
-    assert!(matches!(Idat::parse(&encode(&entries, false), limits), Err(IdatError::DuplicateAddress)));
+    assert!(matches!(
+        Idat::parse(&encode(&entries, false), limits),
+        Err(IdatError::DuplicateAddress)
+    ));
     for count in [0_u32, u32::MAX, 2, 4] {
         let mut entries = fields();
         entries[0].1 = count.to_le_bytes().to_vec();
@@ -146,10 +188,18 @@ fn invalid_directory_and_numeric_shapes_are_held() {
 #[test]
 fn incomplete_or_unbounded_metadata_is_held() {
     let limits = Limits::default();
-    for value in [vec![0x80], vec![0x80; 20], vec![4, b'A'], vec![1, b'A', b'B']] {
+    for value in [
+        vec![0x80],
+        vec![0x80; 20],
+        vec![4, b'A'],
+        vec![1, b'A', b'B'],
+    ] {
         let mut entries = fields();
         entries.push((402, value));
-        assert!(matches!(Idat::parse(&encode(&entries, false), limits), Err(IdatError::Metadata)));
+        assert!(matches!(
+            Idat::parse(&encode(&entries, false), limits),
+            Err(IdatError::Metadata)
+        ));
     }
     for value in [
         1_u32.to_le_bytes().to_vec(),
@@ -163,7 +213,10 @@ fn incomplete_or_unbounded_metadata_is_held() {
     let mut entries = fields();
     entries.push((300, [1_u32.to_le_bytes().as_slice(), &[0; 5]].concat()));
     let data = encode(&entries, false);
-    let limits = Limits { max_run_records: 0, ..limits };
+    let limits = Limits {
+        max_run_records: 0,
+        ..limits
+    };
     assert!(matches!(Idat::parse(&data, limits), Err(IdatError::Limit)));
 }
 
@@ -177,14 +230,26 @@ fn address_pairing_does_not_reorder_or_infer_biological_identity() {
     let red_bytes = encode(&red_fields, true);
     let red = Idat::parse(&red_bytes, limits).unwrap();
     assert_eq!(green.require_same_addresses(&red), Ok(()));
-    red_fields[1].1 = [41_u32, 23, 11].into_iter().flat_map(u32::to_le_bytes).collect();
+    red_fields[1].1 = [41_u32, 23, 11]
+        .into_iter()
+        .flat_map(u32::to_le_bytes)
+        .collect();
     let reordered_bytes = encode(&red_fields, false);
     let reordered = Idat::parse(&reordered_bytes, limits).unwrap();
-    assert_eq!(green.require_same_addresses(&reordered), Err(IdatError::PairMismatch));
-    red_fields[1].1 = [11_u32, 23, 42].into_iter().flat_map(u32::to_le_bytes).collect();
+    assert_eq!(
+        green.require_same_addresses(&reordered),
+        Err(IdatError::PairMismatch)
+    );
+    red_fields[1].1 = [11_u32, 23, 42]
+        .into_iter()
+        .flat_map(u32::to_le_bytes)
+        .collect();
     let wrong_bytes = encode(&red_fields, false);
     let wrong = Idat::parse(&wrong_bytes, limits).unwrap();
-    assert_eq!(green.require_same_addresses(&wrong), Err(IdatError::PairMismatch));
+    assert_eq!(
+        green.require_same_addresses(&wrong),
+        Err(IdatError::PairMismatch)
+    );
 }
 
 #[test]
@@ -204,18 +269,33 @@ fn gzip_crc_truncation_and_expanded_byte_limit() {
     let mut corrupt = compressed.clone();
     let crc = corrupt.len() - 8;
     corrupt[crc] ^= 1;
-    assert!(matches!(decode_input(&corrupt, limits), Err(IdatError::Compression)));
+    assert!(matches!(
+        decode_input(&corrupt, limits),
+        Err(IdatError::Compression)
+    ));
     assert!(decode_input(&compressed[..compressed.len() - 1], limits).is_err());
     let mut trailing = compressed.clone();
     trailing.extend(b"trailing");
     assert!(decode_input(&trailing, limits).is_err());
-    let limited = Limits { max_bytes: raw.len() - 1, ..limits };
+    let limited = Limits {
+        max_bytes: raw.len() - 1,
+        ..limits
+    };
     assert!(matches!(decode_input(&raw, limited), Err(IdatError::Limit)));
-    assert!(matches!(decode_input(&compressed, limited), Err(IdatError::Limit)));
+    assert!(matches!(
+        decode_input(&compressed, limited),
+        Err(IdatError::Limit)
+    ));
     assert!(matches!(Idat::parse(&raw, limited), Err(IdatError::Limit)));
     for limited in [
-        Limits { max_fields: 4, ..limits },
-        Limits { max_entries: 2, ..limits },
+        Limits {
+            max_fields: 4,
+            ..limits
+        },
+        Limits {
+            max_entries: 2,
+            ..limits
+        },
     ] {
         assert!(matches!(Idat::parse(&raw, limited), Err(IdatError::Limit)));
     }
