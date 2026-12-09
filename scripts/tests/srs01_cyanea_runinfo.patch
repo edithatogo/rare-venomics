@@ -24,7 +24,7 @@ diff --git a/cyanea-io/src/microarray.rs b/cyanea-io/src/microarray.rs
  
      for &(code, offset) in &field_offsets {
          let off = offset as usize;
-@@ -619,8 +622,9 @@
+@@ -619,11 +622,60 @@
          barcode,
          chip_type,
          manifest,
@@ -33,11 +33,6 @@ diff --git a/cyanea-io/src/microarray.rs b/cyanea-io/src/microarray.rs
 +        run_info,
 +        run_info_records,
 +    })
- }
- 
- /// Read a length-prefixed string from IDAT data at the given offset.
-@@ -623,7 +627,55 @@
-     })
  }
  
 -/// Read a length-prefixed string from IDAT data at the given offset.
