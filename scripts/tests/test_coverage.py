@@ -48,6 +48,7 @@ class PatchCoverageContracts(unittest.TestCase):
                 )
                 (root / "example.py").write_text("if enabled:\n    value = 1\n", encoding="utf-8")
                 (root / "example.rs").write_text("fn ready() -> bool { true }\n", encoding="utf-8")
+                (root / "sesame.rs").write_text("fn ready() -> bool { true }\n", encoding="utf-8")
                 python_report = (
                     "<coverage><sources><source>.</source></sources><packages><package>"
                     '<classes><class filename="example.py"><lines>'
@@ -61,10 +62,13 @@ class PatchCoverageContracts(unittest.TestCase):
                     '<classes><class filename="example.rs"><lines><line number="1" hits="1"/>'
                     "</lines></class></classes></package></packages></coverage>"
                 )
+                sesame_report = rust_report.replace("example.rs", "sesame.rs")
                 artifacts = {
                     "python-coverage": ("python-coverage.xml", python_report),
                     "rust-coverage-xml": ("rust-coverage.xml", rust_report),
                     "rust-coverage": ("rust-lcov.info", "TN:fixture\n"),
+                    "sesame-rust-coverage-xml": ("sesame-rust-coverage.xml", sesame_report),
+                    "sesame-rust-coverage": ("sesame-rust-lcov.info", "TN:fixture\n"),
                     "python-advisories": ("python-sbom.json", '{"components":[]}'),
                     "limma-consumer-contract": ("limma-contract.json", '{"status":"passed"}'),
                 }
@@ -104,6 +108,7 @@ class PatchCoverageContracts(unittest.TestCase):
                 self.assertEqual(code, expected_code, log)
                 self.assertIn("example.py", log)
                 self.assertIn("example.rs", log)
+                self.assertIn("sesame.rs", log)
                 self.assertEqual(
                     receipt["failed_checks"], ["patch-coverage"] if expected_code else []
                 )
