@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "record_type": "observed_meth_types_premerge",
+  "head": "53a2b2f44b028f685a983210244d5cca40d174ac",
+  "base": "a656defe94b2e6f5958cddcff12fddd4c1e14f91",
+  "candidate": "a88be9ba103262c9185e97c3244dfcf2fdac8dd7",
+  "tree": "adbc1aacce2957cc5221661a4d188f80bce22ba0",
+  "receiving_merge": "01986c69b4f44104b74bdb4195fc332ff6cd5b6a",
+  "initial_failure": {
+    "run_id": 48219150190,
+    "artifact_id": 16245027481,
+    "bytes": 208041,
+    "sha256": "f23dbc19c6f6798bacba45f0ced9454b09d04004ebc01741d9e666e137f58ef9",
+    "members": 62,
+    "checks": 44,
+    "passed": 41,
+    "failed_checks": [
+      "sesame-rust-format",
+      "python-format",
+      "harness-tests"
+    ],
+    "native_tests_passed": 6,
+    "patch_covered_lines": 72,
+    "patch_total_lines": 72
+  },
+  "qualified_candidate": {
+    "run_id": 48222326586,
+    "artifact_id": 16246096882,
+    "bytes": 281352,
+    "sha256": "904e2293b2c2fc98882f935544032e8c3d58ae8c4d5b69429ae6d2f8b7d16ce1",
+    "members": 64,
+    "checks": 44,
+    "passed": 44,
+    "native_debug_tests": 6,
+    "native_release_tests": 6,
+    "harness_tests": 330,
+    "publisher_tests": 90,
+    "actual_rust_covered_lines": 60,
+    "actual_rust_valid_lines": 60,
+    "actual_patch_covered_lines": 72,
+    "actual_patch_total_lines": 72,
+    "hook_replay": "5860a48bae5c51b80734f0068f75b46a1891090b",
+    "source_tree_sha256": "d37b36a81c3fc2670cf007892ad404f24d8bb0b5977239f17fa59f1fd53da8fc"
+  },
+  "scope": "Actual premerge locked CPU member and mandatory shared verifier, no faer/Arrow/reader/scientific qualification. Native branch coverage not reported by this Cobertura.",
+  "receiving_status": "actual_receiving_pending",
+  "reader_qualified": false,
+  "scientific_admission": false
+}

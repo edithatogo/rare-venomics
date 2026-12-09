@@ -142,6 +142,12 @@
       "manifest": "research/releases/2026-12-09-methylation-originals-wave3/manifest.json",
       "manifest_sha256": "1f52f5906145571b67fc2576e12bc89bb27a0ebed00b9dd44d8a9604278c51ea",
       "mode": "publish"
+    },
+    {
+      "id": "2026-12-09-methylation-originals-wave4",
+      "manifest": "research/releases/2026-12-09-methylation-originals-wave4/manifest.json",
+      "manifest_sha256": "107634c1797d06085b57c0394b6e03f85e8d01f9e50141c1ae96a665839e0c39",
+      "mode": "publish"
     }
   ],
   "registered_dataset_count": 29,
@@ -1175,6 +1181,26 @@
       "registered_release": "2026-12-09-methylation-originals-wave3",
       "original_files": 4,
       "original_bytes": 3346933760
+    },
+    {
+      "source_id": "Methylation_originals_wave4",
+      "artifact_scope": "Nine exact original public HM450/EPIC measurement-bearing archives",
+      "release_selection": "registered_publish",
+      "reason": "Official public archive listings, prior rights and exact original/ancillary receipts reconciled; serial receiving after wave3; no new linkage or vendor-only mirror; publication pending.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/bronze-originals-wave4-review-2026-12-09.json"
+        },
+        {
+          "path": "research/releases/2026-12-09-methylation-originals-wave4/NOTICE.md"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission"
+      ],
+      "registered_release": "2026-12-09-methylation-originals-wave4",
+      "original_files": 9,
+      "original_bytes": 3471267840
     }
   ],
   "publication_receipt": "research/qualification/acquisition-admission-2026-12-08/receipt.json",

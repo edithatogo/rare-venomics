@@ -259,6 +259,120 @@ jobs:
           assert result["summary"] == {"numeric_match": 10, "not_run_scope": 14}
           assert result["reader_qualified"] is False
           PY
+      - name: Compare complete RunInfo with independent invented records
+        if: matrix.engine == 'cyanea'
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/srs01-cyanea"
+          out="$GITHUB_WORKSPACE/artifacts/srs01"
+          python="$(uv python find --managed-python 3.15.2)"
+          test "$(git -C "$work/source" hash-object cyanea-io/src/microarray.rs)" = e3c9223c9e02b1471119591311c4b5db0fc1e637
+          # Retain observed legacy pairs before the new representation is added.
+          "$python" - "$out" <<'PY'
+          import csv
+          import hashlib
+          import json
+          import struct
+          import sys
+          from pathlib import Path
+
+          root = Path(sys.argv[1])
+          corpus = root / "observations/corpus"
+          manifest = json.loads((corpus / "manifest.json").read_bytes())
+          cases = {c["name"]: c for c in manifest["cases"]}
+          with (root / "metadata-after.tsv").open(encoding="utf-8", newline="") as stream:
+              rows = list(csv.DictReader(stream, delimiter="\t"))
+          assert len(rows) == 4
+          for row in rows:
+              known = cases[row["fixture"]]["run_info"]
+              observed = [[bytes.fromhex(x).decode("utf-8") for x in pair.split(",")]
+                          for pair in row["runinfo_hex"].split(";")]
+              assert observed == [["t1", "scan"], ["p1", "c1"]]
+              assert observed != known
+          # Additional invented case: field present with zero records.
+          # Keep the historical corpus unchanged.
+          fixtures = root / "runinfo-inputs"
+          fixtures.mkdir()
+          for name in ("numeric.idat", "metadata_127.idat", "metadata_128.idat",
+                       "metadata_255.idat", "metadata_256.idat"):
+              raw = (corpus / name).read_bytes()
+              assert hashlib.sha256(raw).hexdigest() == cases[name]["sha256"]
+              (fixtures / name).write_bytes(raw)
+          raw = (fixtures / "metadata_127.idat").read_bytes()
+          nfields = struct.unpack_from("<i", raw, 12)[0]
+          directory = dict(struct.unpack_from("<Hq", raw, 16 + 10*i)
+                           for i in range(nfields))
+          start = directory[300]
+          assert start == max(directory.values())
+          assert struct.unpack_from("<i", raw, start)[0] == 2
+          (fixtures / "runinfo_empty.idat").write_bytes(raw[:start] + struct.pack("<i", 0))
+          PY
+          patch="$GITHUB_WORKSPACE/scripts/tests/srs01_cyanea_runinfo.patch"
+          git -C "$work/source" apply --check "$patch"
+          git -C "$work/source" apply "$patch"
+          git -C "$work/source" diff --check
+          test "$(git -C "$work/source" diff --name-only)" = cyanea-io/src/microarray.rs
+          git -C "$work/source" diff -- cyanea-io/src/microarray.rs > "$out/runinfo-repair.diff"
+          git -C "$work/source" hash-object cyanea-io/src/microarray.rs > "$out/runinfo-source-blob.txt"
+          sha256sum "$patch" "$out/runinfo-repair.diff" > "$out/runinfo-patch-hashes.txt"
+          cp scripts/tests/srs01_cyanea_runinfo.rs "$work/source/cyanea-io/examples/srs01_runinfo.rs"
+          export CARGO_TARGET_DIR="$work/target"
+          cargo +1.95.0 build --manifest-path "$work/source/Cargo.toml" --locked \
+            -p cyanea-io --no-default-features --example srs01_runinfo --example srs01_dump \
+            --example srs01_metadata > "$out/runinfo-build.log" 2>&1
+          test "$(git -C "$work/source" hash-object Cargo.lock)" = a13522416a4fbab88fb4626aaa49cf4b2fa4cd93
+          test "$(git -C "$work/source" diff --name-only)" = cyanea-io/src/microarray.rs
+          binary="$work/target/debug/examples/srs01_runinfo"
+          sha256sum "$binary" > "$out/runinfo-binary.txt"
+          timeout --kill-after=2s 30s "$binary" "$out/runinfo-inputs" > "$out/runinfo-after.tsv" 2> "$out/runinfo-after.log"
+          "$python" - "$out" <<'PY'
+          import csv
+          import hashlib
+          import json
+          import sys
+          from pathlib import Path
+
+          root = Path(sys.argv[1])
+          manifest = json.loads((root / "observations/corpus/manifest.json").read_bytes())
+          expected = {c["name"]: c["run_info"] for c in manifest["cases"]
+                      if c["run_info"] is not None}
+          with (root / "runinfo-after.tsv").open(encoding="utf-8", newline="") as stream:
+              rows = list(csv.DictReader(stream, delimiter="\t"))
+          assert len(rows) == len(expected) == 4
+          assert len({row["fixture"] for row in rows}) == 4
+          for row in rows:
+              records = [[bytes.fromhex(v).decode("utf-8") for v in record.split(",")]
+                         for record in row["full_records_hex"].split(";")]
+              assert records == expected[row["fixture"]]
+              assert row["legacy_pairs_hex"] == "7431,7363616e;7031,6331"
+          inputs = [{"name": path.name, "bytes": path.stat().st_size,
+                     "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+                    for path in sorted((root / "runinfo-inputs").iterdir())]
+          receipt = {"schema_version": 1, "scope": "invented ASCII RunInfo records",
+                     "before_full_records_exact": 0, "after_full_records_exact": 4,
+                     "full_records_per_fixture": 2, "fields_per_record": 5,
+                     "absent_and_empty_distinct": True, "legacy_pairs_retained": True,
+                     "inputs": inputs, "observed": rows, "reader_qualified": False,
+                     "scientific_admission": False}
+          (root / "runinfo-receipt.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+          PY
+          "$python" scripts/tests/idat_reader_compare.py --engine cyanea \
+            --output "$out/runinfo-repaired-numeric" -- "$work/target/debug/examples/srs01_dump"
+          "$python" scripts/tests/idat_directory_matrix.py --stage after \
+            --output "$out/runinfo-repaired-directory" "$work/target/debug/examples/srs01_dump"
+          timeout --kill-after=2s 30s "$work/target/debug/examples/srs01_metadata" \
+            "$out/observations/corpus" > "$out/runinfo-repaired-barcode.tsv" 2> "$out/runinfo-repaired-barcode.log"
+          cmp "$out/metadata-after.tsv" "$out/runinfo-repaired-barcode.tsv"
+          "$python" - "$out/runinfo-repaired-numeric/receipt.json" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          result = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert result["summary"] == {"numeric_match": 10, "not_run_scope": 14}
+          assert result["reader_qualified"] is False
+          PY
       - name: Preserve invented fixture inputs and actual diagnostic outcomes
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
