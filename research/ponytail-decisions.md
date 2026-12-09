@@ -1,11 +1,14 @@
 # Ponytail review and decision register
 
-Updated 22 November 2026. Ponytail was applied to source selection, dependency reduction, sequencing, implementation scope and publication bundling. These are engineering/research planning decisions, not an independent scientific certification, institutional approval or journal acceptance prediction.
+Updated 22 November 2026. Ponytail was applied to source selection, dependency
+reduction, sequencing, implementation scope and publication bundling. These are
+engineering/research planning decisions, not an independent scientific
+certification, institutional approval or journal acceptance prediction.
 
 This current register supersedes earlier ambiguous references to two different limma-rust projects. Historical source findings remain explicitly scoped in the [backend audit](methylation-backend-audit.md).
 
 | Aspect | Decision | Reason and evidence |
-|---|---|---|
+| --- | --- | --- |
 | Dependency-ordered execution | Adopt | Complete prerequisites before their consumers; T07 selected-method acceptance precedes T02, with task-level dependencies in Conductor |
 | Initial track completion | Record actual bounded results | All 29 registered accessions catalogued through source APIs; fork LM01a/LM02a complete and archived; scientific, historical-identity and device gates remain visible |
 | Multiple languages | Rust > Julia > Python > R among suitable choices | Prefer established capabilities and preserve independent oracles; no mandatory multi-language runtime bundle |
@@ -37,35 +40,80 @@ This current register supersedes earlier ambiguous references to two different l
 
 ## Review procedure
 
-At N0/N1 and N2/N3 ask which existing tool or dependency removes a real requirement, what source revision and licence apply, and which small test accepts the change. Record retain / replace / remove / defer. A new Rust stage does not require a speed claim, but an asserted speed benefit needs a comparison.
+At N0/N1 and N2/N3 ask which existing tool or dependency removes a real
+requirement, what source revision and licence apply, and which small test
+accepts the change. Record retain / replace / remove / defer. A new Rust stage
+does not require a speed claim, but an asserted speed benefit needs a
+comparison.
 
 Prefer a bounded upstream-compatible addition over a private reimplementation when the method is already available. Do not send upstream messages or PRs without authorisation. Owned-repository context changes and the existing-corpus check are recorded in [setup evidence](qualification/setup-receipt.md).
 
-A failed or redundant experiment can remain useful supporting validation. Preserve frozen analyses, report negative transfer and uncertainty, and do not manufacture a paper from every library, ontology, model or port.
+A failed or redundant experiment can remain useful supporting validation.
+Preserve frozen analyses, report negative transfer and uncertainty, and do not
+manufacture a paper from every library, ontology, model or port.
 
 ## Continued implementation — 22 November 2026
 
 - API catalogue: the small Rust client completed metadata retrieval for all **29 registered accessions** through official E-utilities/GEO and PRIDE interfaces, with JSONL boundaries and response receipts. These are source metadata records, not 29 independent rare-disease cohorts or 29 raw-data transfers; see the [qualification receipt](qualification/api-catalogue-2026-11-22.md). No dataframe engine is needed for source JSON.
-- Minimal medallion: one Hugging Face dataset, GitHub-owned code/manifests and source-specific object records. A reviewed metadata subset is published through the Hub UI; the three locally verified archives remain unmirrored. The publisher's source-bound checks pass, but neither those checks nor this UI publication establishes an executed GitHub publication workflow or owner-device runner. The official Hub client remains a justified Python operational boundary; do not reimplement authentication, chunking, resumable upload or Hub commits in Rust.
+- Minimal medallion: one Hugging Face dataset, GitHub-owned code/manifests and
+  source-specific object records. A reviewed metadata subset is published
+  through the Hub UI; the three locally verified archives remain unmirrored. The
+  publisher's source-bound checks pass, but neither those checks nor this UI
+  publication establishes an executed GitHub publication workflow or
+  owner-device runner. The official Hub client remains a justified Python
+  operational boundary; do not reimplement authentication, chunking, resumable
+  upload or Hub commits in Rust.
 - Numerical backend: retain the MassDynamics-derived owner core first. [LM01a](https://github.com/edithatogo/limma-rust/blob/bc167f3bc25c4a927e468b0c0f6b24d68bdc156a/conductor/archive/lm01a_reference_20261122/index.md) completed independent public synthetic R generation: 117 byte-identical reference files, 30,840 comparisons and full 110-test debug/release suites. [LM02a](https://github.com/edithatogo/limma-rust/blob/bc167f3bc25c4a927e468b0c0f6b24d68bdc156a/conductor/archive/lm02a_fixture_identity_20261122/index.md), merged in [PR #4](https://github.com/edithatogo/limma-rust/pull/4), adds shared identifier hygiene and strict fresh named alignment, with 113-test debug/release suites and all 563 input/reference files unchanged. The seven historical positional cases are not fully sample-identity qualified; the production consumer, owner-device and methylation gates remain open. Evaluate sinmojito only for a concrete extra method; agreement between two ports is not an independent reference.
-- SeSAMe Rust: use the expanded existing-reader search; prefer a bounded Cyanea conformance/fix experiment over a second generic parser. Native QCDPB stages follow independent references, not a complete ecosystem rewrite.
-- Decision support: eligibility precedes subjective score/rank sensitivity. Reuse Voiage's Rust EVPI only when coherent uncertainty draws and utilities exist. Do not add a decision framework for a small options table.
-- Paired cohorts: GSE154566 adds 233 verifiable paired blood specimens, with family clustering and possible prior-publication overlap. Ordinary pooled concordance is mature; assess whether a frozen policy improves held-out disease effects.
-- Execution: implement, review and archive each completed bounded track. Preserve incomplete parent scientific/device milestones. Use agent batches and measured durations; no human-effort estimates or fabricated delivery times.
+- SeSAMe Rust: use the expanded existing-reader search; prefer a bounded Cyanea
+  conformance/fix experiment over a second generic parser. Native QCDPB stages
+  follow independent references, not a complete ecosystem rewrite.
+- Decision support: eligibility precedes subjective score/rank sensitivity.
+  Reuse Voiage's Rust EVPI only when coherent uncertainty draws and utilities
+  exist. Do not add a decision framework for a small options table.
+- Paired cohorts: GSE154566 adds 233 verifiable paired blood specimens, with
+  family clustering and possible prior-publication overlap. Ordinary pooled
+  concordance is mature; assess whether a frozen policy improves held-out
+  disease effects.
+- Execution: implement, review and archive each completed bounded track.
+  Preserve incomplete parent scientific/device milestones. Use agent batches and
+  measured durations; no human-effort estimates or fabricated delivery times.
 
 See the [new Rust search](qualification/rust-backend-search-2026-11-22.md) and [paired/decision review](qualification/paired-calibration-review-2026-11-22.md). These are source reviews; implementation-specific receipts govern what actually ran.
 
 ## Repository and integration refinement — 23 November 2026
 
-Retain the two projects and the central policy source. Limma owns the numerical API, independent oracle and canonical contract; atlas owns source/admission, preprocessing and the receiving adapter. The [repository integration contract](repository-integration.md) records the exact ownership and producer-first update sequence. Independent source work and producer CI can run alongside the receiving work once a real immutable producer commit exists.
+Retain the two projects and the central policy source. Limma owns the numerical
+API, independent oracle and canonical contract; atlas owns source/admission,
+preprocessing and the receiving adapter. The
+[repository integration contract](repository-integration.md) records the exact
+ownership and producer-first update sequence. Independent source work and
+producer CI can run alongside the receiving work once a real immutable producer
+commit exists.
 
-Use native Git hooks and the existing strict verifiers, with the exact central privacy scanner. No hook framework or shared package is justified for these two small wrappers. The actual committing index must be scanned, including alternate indexes, and the tested working tree must match it. Clone-local installation and server-side required checks remain distinct.
+Use native Git hooks and the existing strict verifiers, with the exact central
+privacy scanner. No hook framework or shared package is justified for these two
+small wrappers. The actual committing index must be scanned, including alternate
+indexes, and the tested working tree must match it. Clone-local installation and
+server-side required checks remain distinct.
 
-Use the existing Rust numerical operations through one thin named boundary. Reuse the already-present development CSV/Serde support for a synthetic exporter and the existing atlas Python environment's standard library for its receiver. This avoids a new numerical dependency, a language bridge and a second implementation of inference. The numerical contract does not include production raw-data parsing.
+Use the existing Rust numerical operations through one thin named boundary.
+Reuse the already-present development CSV/Serde support for a synthetic exporter
+and the existing atlas Python environment's standard library for its receiver.
+This avoids a new numerical dependency, a language bridge and a second
+implementation of inference. The numerical contract does not include production
+raw-data parsing.
 
-Keep real exporter round-trip tests in Cargo's ordinary target selection. The pinned cargo-llvm-cov native defaults exclude example files from coverage reporting; its unsupported all-default override would require duplicating toolchain/vendor/test filtering. Preserve those defaults and disclose that scope while requiring the executable tests, rather than transform reports or claim coverage that was not measured.
+Keep real exporter round-trip tests in Cargo's ordinary target selection. The
+pinned cargo-llvm-cov native defaults exclude example files from coverage
+reporting; its unsupported all-default override would require duplicating
+toolchain/vendor/test filtering. Preserve those defaults and disclose that scope
+while requiring the executable tests, rather than transform reports or claim
+coverage that was not measured.
 
-The source/sample boundary validates declarations and keeps unresolved evidence held. Reusing already-locked Serde for strict duplicate-field rejection is justified by an independently reproduced parser ambiguity. No new scientific admission rule or identity inference is introduced.
+The source/sample boundary validates declarations and keeps unresolved evidence
+held. Reusing already-locked Serde for strict duplicate-field rejection is
+justified by an independently reproduced parser ambiguity. No new scientific
+admission rule or identity inference is introduced.
 
 ## Preprocessing and cohort curation — 23 November 2026
 
@@ -137,7 +185,6 @@ the patch. Reuse the existing receiver/helpers and require every complete ordere
 row; no tolerance changes or metric exemptions are introduced.
 
 24 November scope reset: the original P1 study is E0+E2+E3, within-study adjusted methylation effects and independent biological transfer. Accept source-established molecular diagnoses without fresh variant adjudication. Use only material independence, control provenance, rank and QC checks; no variant study or private identity search. Proceed with the native 11+11 GSE97362 reference subset and a qualified R route, treating optional C/Rust replacement as conditional on a real consumer need. Use GitHub-hosted Actions for source/synthetic/technical CPU work; keep official owner-device qualification and institutionally approved human-data execution separate. Hugging Face is storage only. See [receiving issue #15](https://github.com/edithatogo/rare-omics-atlas/issues/15) and [aggregate source/design receipt](qualification/t01-first-science-2026-11-24.md). Existing 257 holds, 84 scope exclusions and zero admitted remain until actual evidence changes them.
-
 
 ## 7 December — acquisition/orchestration review
 

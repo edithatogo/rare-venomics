@@ -4,36 +4,89 @@
 
 ## Keep the medallion structure small
 
-Bronze, Silver and Gold describe the state of a file. They do not grant new rights or require three services, databases or Hugging Face repositories.
+Bronze, Silver and Gold describe the state of a file. They do not grant new
+rights or require three services, databases or Hugging Face repositories.
 
 | Layer | What belongs here | Initial storage/publication decision |
-|---|---|---|
+| --- | --- | --- |
 | Bronze | Unmodified source files, retrieval URL, accession/revision, checksum, source terms and consent/use notices | Authorised local integrity/header checks may proceed where source terms support download. Keep bytes outside Git; record the actual retrieval and check scope. A first public release can contain accession/URL/hash manifests. A raw-file mirror is optional and requires source distribution support plus an artifact-specific disclosure/hosting decision |
 | Silver | QC-qualified matrices, participant–specimen–assay map, masks, harmonised feature and ontology tables | Patient-level beta/M values and rare phenotype/variant combinations remain human molecular information. Parquet conversion or pseudonyms do not make them anonymous. Publish only approved, appropriately minimised projections |
 | Gold | Frozen contrasts, effect/uncertainty tables, benchmark receipts, aggregate findings and manuscript figures | Preferred first public output after disclosure and rights review. A tiny stratum or identifying combination can remain sensitive even in a results table; synthetic fixtures are a useful openly reproducible alternative |
 
 **Hugging Face is technically suitable** for versioned Parquet tables and other dataset files. It is not automatically an approved custodian for every human-data source, and a private or gated repository is not a substitute for permission, consent scope or institutional cloud approval. Keep raw files in their original formats; use Parquet for metadata and results and a labelled matrix format where appropriate. Retain the [interchange contract](interoperability.md).
 
-The [Hub Terms](https://huggingface.co/terms-of-service) require the uploader to have the rights to post the content and grant hosting/service rights; public repositories allow broad access and reuse subject to accompanying licences. The [content policy](https://huggingface.co/content-policy) also applies. A repository-level licence tag cannot relicense its third-party inputs. Preserve source notices, attribution and restrictions per object; use mixed-licence metadata when necessary. Do not redistribute restricted OMIM/KEGG/HMDB content by calling it a derived Silver table.
+The [Hub Terms](https://huggingface.co/terms-of-service) require the uploader to
+have the rights to post the content and grant hosting/service rights; public
+repositories allow broad access and reuse subject to accompanying licences. The
+[content policy](https://huggingface.co/content-policy) also applies. A
+repository-level licence tag cannot relicense its third-party inputs. Preserve
+source notices, attribution and restrictions per object; use mixed-licence
+metadata when necessary. Do not redistribute restricted OMIM/KEGG/HMDB content
+by calling it a derived Silver table.
 
-The [GEO disclaimer](https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html) states that NCBI places no restrictions on use or distribution of GEO data and preserves possible source-owner rights. Its [FAQ](https://www.ncbi.nlm.nih.gov/geo/info/faq.html) requires appropriate permission for fully public deposition. The bounded rights review found no contrary source notice for the proposed secondary research in the inspected GEO seed material. Record this positive finding; do not leave every source “permission unknown” or demand unpublished consent forms by default. Inspect actual file notices and proposed outputs without treating an unseen notice as a known restriction. The institution's pathway remains separate, without assuming every public-data project needs a new full HREC application.
+The [GEO disclaimer](https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html)
+states that NCBI places no restrictions on use or distribution of GEO data and
+preserves possible source-owner rights. Its
+[FAQ](https://www.ncbi.nlm.nih.gov/geo/info/faq.html) requires appropriate
+permission for fully public deposition. The bounded rights review found no
+contrary source notice for the proposed secondary research in the inspected GEO
+seed material. Record this positive finding; do not leave every source
+“permission unknown” or demand unpublished consent forms by default. Inspect
+actual file notices and proposed outputs without treating an unseen notice as a
+known restriction. The institution's pathway remains separate, without assuming
+every public-data project needs a new full HREC application.
 
 ### Per-artifact release decision
 
-The [29-accession rights register](registries/dataset-rights.json) distinguishes research reuse, raw/Bronze distribution, Silver distribution, aggregate Gold candidates and institutional status. It includes parent/subseries records and does not count 29 independent cohorts. Public GEO raw and Silver data are **conditional distribution candidates**, rather than universally prohibited. Exact file notices, required attribution, disclosure implications and the destination must be recorded before an actual upload. PXD003403 retains a specific legacy-licence question; unverified cell-model leads retain source-file qualification tasks. The newly checked GSE128801/GSE120428 arrays and GSE301386 chromatin-reference listings are source-qualified leads, not completed file or scientific qualifications. Human sequencing associated with GSE120428 remains controlled EGA material and is excluded from this public-source path.
+The [29-accession rights register](registries/dataset-rights.json) distinguishes
+research reuse, raw/Bronze distribution, Silver distribution, aggregate Gold
+candidates and institutional status. It includes parent/subseries records and
+does not count 29 independent cohorts. Public GEO raw and Silver data are
+**conditional distribution candidates**, rather than universally prohibited.
+Exact file notices, required attribution, disclosure implications and the
+destination must be recorded before an actual upload. PXD003403 retains a
+specific legacy-licence question; unverified cell-model leads retain source-file
+qualification tasks. The newly checked GSE128801/GSE120428 arrays and GSE301386
+chromatin-reference listings are source-qualified leads, not completed file or
+scientific qualifications. Human sequencing associated with GSE120428 remains
+controlled EGA material and is excluded from this public-source path.
 
-Keep the article licence, data licence/notice and repository policy in distinct fields. An article's NC/ND restriction is not automatically imposed on independent numerical analysis of separate GEO data. A permissive article licence likewise does not relicense third-party datasets. The explicit CC0 data waivers found in some papers apply within their stated scope; retained notices and exceptions still matter.
+Keep the article licence, data licence/notice and repository policy in distinct
+fields. An article's NC/ND restriction is not automatically imposed on
+independent numerical analysis of separate GEO data. A permissive article
+licence likewise does not relicense third-party datasets. The explicit CC0 data
+waivers found in some papers apply within their stated scope; retained notices
+and exceptions still matter.
 
-For each intended HF object, record its accession inputs, source URLs/revisions, exact file or derivation hash, applicable notices, intended public/private visibility, disclosure assessment and institutional hosting disposition where applicable. Original aggregate results, benchmark summaries, analysis specifications and the atlas's own factual provenance catalogue are the preferred first outputs. Model weights, embeddings and individual prediction scores are separate output classes; a Gold label does not settle their rights or disclosure characteristics. A licence tag should describe rights actually held, never broaden source permissions.
+For each intended HF object, record its accession inputs, source URLs/revisions,
+exact file or derivation hash, applicable notices, intended public/private
+visibility, disclosure assessment and institutional hosting disposition where
+applicable. Original aggregate results, benchmark summaries, analysis
+specifications and the atlas's own factual provenance catalogue are the
+preferred first outputs. Model weights, embeddings and individual prediction
+scores are separate output classes; a Gold label does not settle their rights or
+disclosure characteristics. A licence tag should describe rights actually held,
+never broaden source permissions.
 
-For the first release, prefer **one public atlas metadata/results dataset**, registered in the existing account catalogue, with logical paths for eligible artefacts. Keep differently restricted data in separately controlled storage only if permitted. Do not create one repository per disease or per medallion layer. Hugging Face visibility applies to the repository, not independently to a Bronze folder. Use pinned commit revisions, file hashes and a dataset card that states sample/assay counts, limits, exclusions, provenance and intended use. Check [current storage limits](https://huggingface.co/docs/hub/storage-limits) and [dataset-upload guidance](https://huggingface.co/docs/hub/datasets-adding) before a real release; no quota/cost promise is made.
+For the first release, prefer **one public atlas metadata/results dataset**,
+registered in the existing account catalogue, with logical paths for eligible
+artefacts. Keep differently restricted data in separately controlled storage
+only if permitted. Do not create one repository per disease or per medallion
+layer. Hugging Face visibility applies to the repository, not independently to a
+Bronze folder. Use pinned commit revisions, file hashes and a dataset card that
+states sample/assay counts, limits, exclusions, provenance and intended use.
+Check [current storage limits](https://huggingface.co/docs/hub/storage-limits)
+and [dataset-upload guidance](https://huggingface.co/docs/hub/datasets-adding)
+before a real release; no quota/cost promise is made.
 
 ## Reuse already available in the account
 
-The authenticated account and relevant repository cards were inspected on 22 November 2026. Read-only inspection is not a checksum validation or evidence that every advertised source is present.
+The authenticated account and relevant repository cards were inspected on 22
+November 2026. Read-only inspection is not a checksum validation or evidence
+that every advertised source is present.
 
 | Existing asset | Reuse decision | Boundary |
-|---|---|---|
+| --- | --- | --- |
 | [dataset-estate-registry](https://huggingface.co/datasets/edithatogo/dataset-estate-registry) | Reuse its authoritative catalogue, schema and lifecycle when an atlas release actually exists | Do not build a competing estate registry. No new entry was published in this review |
 | [rareburden-commons-open-source-snapshots](https://huggingface.co/datasets/edithatogo/rareburden-commons-open-source-snapshots) | Candidate source for already preserved MONDO and Orphadata releases, notices and hashes | Card records a bounded release history. Match the selected edition and verify exact bytes before use; do not treat the archive as the current full ontology by default |
 | [rareburden-open-sources](https://huggingface.co/datasets/edithatogo/rareburden-open-sources) | Candidate MONDO rare subset and Orphadata source assets | The rare-only subset may omit bridging ancestors/relations needed for a graph. Select the appropriate product; do not import unrelated burden/population material |
@@ -43,20 +96,45 @@ The authenticated account and relevant repository cards were inspected on 22 Nov
 | [Sourceright](https://github.com/edithatogo/sourceright), [CiteWeft](https://github.com/edithatogo/citeweft) | Consider existing reference verification or extraction only if needed | Do not replace direct primary-source checking with an unqualified integration; do not recreate these capabilities here |
 | [repository-standards](https://github.com/edithatogo/repository-standards), [template-solo-rust](https://github.com/edithatogo/template-solo-rust) | Retain central scientific/native and dependency-selection policy; use starter only when a real crate is needed | No estate-wide change, copied policy engine, additional Conductor submodule or mandatory template scaffold |
 
-Public cards and inventories identify reusable **reference resources**, not an existing qualified rare-disease methylation cohort. No account-wide completeness claim is made. Private account evidence and mail contents are excluded from public project artefacts. Existing unrelated Spaces are not required for this project.
+Public cards and inventories identify reusable **reference resources**, not an
+existing qualified rare-disease methylation cohort. No account-wide completeness
+claim is made. Private account evidence and mail contents are excluded from
+public project artefacts. Existing unrelated Spaces are not required for this
+project.
 
 ## Ontology and annotation priorities
 
-**Owner-directed extension, 24 November 2026:** use a broad range of relevant ontologies and reference resources through the existing T01/T03/T04/T05 work. MONDO remains the disease identity anchor. The first additional consumer is explicit tissue/cell context for the existing public catalogue; gene/region, pathway and regulatory references follow the selected analysis. Additional resources are selected for a named consumer, with a source-bound acceptance result, rather than added as universal admission prerequisites.
+**Owner-directed extension, 24 November 2026:** use a broad range of relevant
+ontologies and reference resources through the existing T01/T03/T04/T05 work.
+MONDO remains the disease identity anchor. The first additional consumer is
+explicit tissue/cell context for the existing public catalogue; gene/region,
+pathway and regulatory references follow the selected analysis. Additional
+resources are selected for a named consumer, with a source-bound acceptance
+result, rather than added as universal admission prerequisites.
 
-Formal ontologies, annotation sets, identifier authorities and knowledgebases serve different roles. Count each resource's **verified source**, **tested consumer** and **scientific benefit** separately. The [existing ontology receipt](qualification/ontology-source-receipt.md) verifies MONDO/HPO/HPOA bytes and five disease-level mappings; it does not qualify every resource below or establish participant-level phenotypes. The [native reference receipt](qualification/t07-native-reference-candidate.md) separately records bounded synthetic GO operation. The [24 November ontology-context receipt](qualification/ontology-context-2026-11-24.md) records new Uberon/CL/Reactome byte verification, actual catalogue consumption and separate native pathway qualification status. A source listed below without its own execution receipt remains a candidate.
+Formal ontologies, annotation sets, identifier authorities and knowledgebases
+serve different roles. Count each resource's **verified source**, **tested
+consumer** and **scientific benefit** separately. The
+[existing ontology receipt](qualification/ontology-source-receipt.md) verifies
+MONDO/HPO/HPOA bytes and five disease-level mappings; it does not qualify every
+resource below or establish participant-level phenotypes. The
+[native reference receipt](qualification/t07-native-reference-candidate.md)
+separately records bounded synthetic GO operation. The
+[24 November ontology-context receipt](qualification/ontology-context-2026-11-24.md)
+records new Uberon/CL/Reactome byte verification, actual catalogue consumption
+and separate native pathway qualification status. A source listed below without
+its own execution receipt remains a candidate.
 
-More annotations do not create more independent observations. Sample identity, molecular diagnosis, age, tissue, sex, control selection and blood-cell composition remain essential. A blood ontology term cannot estimate cell proportions, and an annotated regulatory target is not a measured expression change.
+More annotations do not create more independent observations. Sample identity,
+molecular diagnosis, age, tissue, sex, control selection and blood-cell
+composition remain essential. A blood ontology term cannot estimate cell
+proportions, and an annotated regulatory target is not a measured expression
+change.
 
 **Bounded continuation, 25 November:** T01.09b now implements and tests optional `--hgnc` input to the existing [`ontology-context` consumer](../tools/catalogue/README.md) for the five disease-reference genes. The official [2026-10-06 complete and withdrawn archives](https://www.genenames.org/download/archive/) are byte-qualified under [HGNC CC0 terms](https://www.genenames.org/about/license/); the [source and consumer receipt](qualification/hgnc-context-2026-11-25.md) records passed focused tests and actual five-gene replay, with strict/hook/hosted receiving status kept separate. Exact Approved ID/current-symbol joins avoid alias ambiguity. HGNC-declared Entrez/Ensembl crossrefs remain source assertions, without transcript/build, gene-mechanism or patient-phenotype qualification. The historical three-input mode and wider T01.09b admission requirements remain unchanged.
 
 | Resource / kind | Consumer and priority | Source, rights and semantic boundary |
-|---|---|---|
+| --- | --- | --- |
 | **MONDO; OMIM identifiers** — disease ontology; external identifiers | Core disease catalogue and explicit crosswalks; preserve original diagnosis and gene/variant mechanism | [MONDO](https://mondo.monarchinitiative.org/pages/download/) is CC BY 4.0. Preserve exact/narrow/broad predicates and release. OMIM prose, bulk tables and API have separate [terms](https://www.omim.org/help/agreement). The verified Kabuki Orphanet parent mapping is not exact subtype equivalence |
 | **HPO; HPOA** — phenotype ontology; disease annotation set | Core disease context; observed participant phenotypes only when the source reports them | Preserve positive/negative/unknown, evidence, onset/frequency, annotation date and ontology date. Disease annotations are not imputed observations. Retain [HPO terms](https://human-phenotype-ontology.github.io/license.html), acknowledgement, version and integrity |
 | **Orphadata** — disease nomenclature and annotation products | Selected-consumer disease reconciliation where the existing MONDO assertions are insufficient | Reuse eligible existing snapshots, selecting the actual [Orphadata product](https://www.orphadata.com/) and version with its notices. Existing Orphanet crossrefs do not constitute an independently downloaded/qualified Orphadata release; subtype/parent and disease/group relationships stay distinct |
@@ -79,16 +157,57 @@ More annotations do not create more independent observations. Sample identity, m
 
 ### Mapping and model safeguards
 
-Keep a small provenance table: subject ID, mapping predicate, object ID, mapping set/version, evidence/source and confidence/disposition. Distinguish exact equivalence from relatedness or broader/narrower concepts. Do not merge conditions through arbitrary transitive xrefs, especially different allelic mechanisms in the same gene. Keep LoF/GoF, tissue and age strata where scientifically necessary.
+Keep a small provenance table: subject ID, mapping predicate, object ID, mapping
+set/version, evidence/source and confidence/disposition. Distinguish exact
+equivalence from relatedness or broader/narrower concepts. Do not merge
+conditions through arbitrary transitive xrefs, especially different allelic
+mechanisms in the same gene. Keep LoF/GoF, tissue and age strata where
+scientifically necessary.
 
-For each selected resource, retain its official product URL, immutable release/revision, actual byte hash, notices/attribution and original evidence. Qualify active/obsolete identifiers and replacement policies; report exact, broader, narrower, related, ambiguous and unmapped coverage rather than treating every xref as exact. Tests must exercise rejected/conflicting mappings and preserve source labels. A curated source-label match, ontology term integrity, clinical meaning and statistical benefit are separate checks. Keep unresolved context visible; do not manufacture a match to improve coverage.
+For each selected resource, retain its official product URL, immutable
+release/revision, actual byte hash, notices/attribution and original evidence.
+Qualify active/obsolete identifiers and replacement policies; report exact,
+broader, narrower, related, ambiguous and unmapped coverage rather than treating
+every xref as exact. Tests must exercise rejected/conflicting mappings and
+preserve source labels. A curated source-label match, ontology term integrity,
+clinical meaning and statistical benefit are separate checks. Keep unresolved
+context visible; do not manufacture a match to improve coverage.
 
-Use immutable reference releases for one frozen analysis; refresh at a new N0/N1 with a documented mapping diff. Freeze knowledge used to construct predictions, hold out relevant outcome-derived edges, and compare molecular-only, ontology-only and combined baselines. A phenotype–methylation concordance test must not define both sides from the same disease label. Every additional source needs a consumer and an ablation or interpretive purpose; a universal biomedical knowledge graph is unnecessary initially.
+Use immutable reference releases for one frozen analysis; refresh at a new N0/N1
+with a documented mapping diff. Freeze knowledge used to construct predictions,
+hold out relevant outcome-derived edges, and compare molecular-only,
+ontology-only and combined baselines. A phenotype–methylation concordance test
+must not define both sides from the same disease label. Every additional source
+needs a consumer and an ablation or interpretive purpose; a universal biomedical
+knowledge graph is unnecessary initially.
 
-At N1 name the independently measured outcome, eligible feature universe, split unit and data available at prediction time. Freeze annotation releases, mapping rules, graph edges and any ontology priors before the held-out outcome is inspected; fit learned mappings, embeddings and tuning inside training folds. At N2 report incremental performance, interval calibration, coverage, source-removal ablations and negative transfer with uncertainty over independent people/families/studies. Where the available cohorts cannot support such evaluation, retain ontology context as descriptive annotation and say that scientific benefit is untested. Multiple sources repeating the same primary assertion count once for evidence, even when their identifiers differ.
+At N1 name the independently measured outcome, eligible feature universe, split
+unit and data available at prediction time. Freeze annotation releases, mapping
+rules, graph edges and any ontology priors before the held-out outcome is
+inspected; fit learned mappings, embeddings and tuning inside training folds. At
+N2 report incremental performance, interval calibration, coverage,
+source-removal ablations and negative transfer with uncertainty over independent
+people/families/studies. Where the available cohorts cannot support such
+evaluation, retain ontology context as descriptive annotation and say that
+scientific benefit is untested. Multiple sources repeating the same primary
+assertion count once for evidence, even when their identifiers differ.
 
 ## URL and evidence status
 
-Primary landing pages/terms and the named public account cards were checked during this review. Some dynamic endpoints are not fully readable in this environment: OMIM's agreement was robots-blocked; the newer HPO app licence endpoint returned 404; HMDB's main citation page failed while its publisher-controlled test mirror supplied the use statement. These limitations do not become licence clearance. Preserve the earlier public HPO licence source and confirm exact current asset terms at intake.
+Primary landing pages/terms and the named public account cards were checked
+during this review. Some dynamic endpoints are not fully readable in this
+environment: OMIM's agreement was robots-blocked; the newer HPO app licence
+endpoint returned 404; HMDB's main citation page failed while its
+publisher-controlled test mirror supplied the use statement. These limitations
+do not become licence clearance. Preserve the earlier public HPO licence source
+and confirm exact current asset terms at intake.
 
-The OxO landing page returned a JavaScript application shell. Third-party claims that all OxO endpoints are retired were not accepted as a verified provider-wide fact. OxO2's primary publication establishes the newer design; service deployment/API compatibility remains untested. No OxO API compatibility requests, assay downloads or checksum verification were performed merely by opening a URL. HGNC's current download documentation points to its Google Cloud Storage bucket; the Ensembl data page redirected to its June 2026 archive. Select an explicit release rather than assuming a landing URL always provides the latest edition.
+The OxO landing page returned a JavaScript application shell. Third-party claims
+that all OxO endpoints are retired were not accepted as a verified provider-wide
+fact. OxO2's primary publication establishes the newer design; service
+deployment/API compatibility remains untested. No OxO API compatibility
+requests, assay downloads or checksum verification were performed merely by
+opening a URL. HGNC's current download documentation points to its Google Cloud
+Storage bucket; the Ensembl data page redirected to its June 2026 archive.
+Select an explicit release rather than assuming a landing URL always provides
+the latest edition.

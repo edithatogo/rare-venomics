@@ -1,25 +1,58 @@
 # Language preference and dependency selection
 
-**Owner preference, 22 November 2026: Rust > Julia > Python > R.** Apply this order among implementations that meet the actual scientific, reproducibility, platform and licence requirements. The authorised initial increment includes context setup and the existing fork baseline, not new statistical implementation or clinical analysis.
+**Owner preference, 22 November 2026: Rust > Julia > Python > R.** Apply this
+order among implementations that meet the actual scientific, reproducibility,
+platform and licence requirements. The authorised initial increment includes
+context setup and the existing fork baseline, not new statistical implementation
+or clinical analysis.
 
 The [dated candidate audit](rust-candidate-audit.md) records primary sources, observed limitations and the work needed for promising replacements. The active CpG-model candidate is the owner's **MassDynamics-derived [limma-core fork](https://github.com/edithatogo/limma-rust)** at audited base `ba41fb6bbf6e3f2524bd44f5be017c827d5c4aaa`, not the historically reviewed sinmojito implementation. See [the current source audit](https://github.com/edithatogo/limma-rust/blob/main/conductor/evidence/source-audit-2026-11-22.md).
 
-Its initial cloud debug replay passed **104 tests** against committed mixed synthetic/proteomics references ([receipt](https://github.com/edithatogo/limma-rust/blob/main/conductor/evidence/cloud-corpus-replay-2026-11-22.json)). Fresh independent R generation, methylation consumer acceptance and actual official local-runner evidence remain pending. Candidates are admitted only for the named contract that has passed; this initial result is not blanket scientific qualification.
+Its initial cloud debug replay passed **104 tests** against committed mixed
+synthetic/proteomics references
+([receipt](https://github.com/edithatogo/limma-rust/blob/main/conductor/evidence/cloud-corpus-replay-2026-11-22.json)).
+Fresh independent R generation, methylation consumer acceptance and actual
+official local-runner evidence remain pending. Candidates are admitted only for
+the named contract that has passed; this initial result is not blanket
+scientific qualification.
 
-[T07](../conductor/tracks/t07-backend-qualification/spec.md) qualifies the selected method **before the consuming analysis**, including a selected reference method. Optional ports remain independent branches. The [Rust additions roadmap](rust-port-roadmap.md) prioritises validation and small extensions rather than a new ecosystem.
+[T07](../conductor/tracks/t07-backend-qualification/spec.md) qualifies the
+selected method **before the consuming analysis**, including a selected
+reference method. Optional ports remain independent branches. The
+[Rust additions roadmap](rust-port-roadmap.md) prioritises validation and small
+extensions rather than a new ecosystem.
 
 ## How the hierarchy changes decisions
 
-1. **A new stage:** choose an existing suitable Rust implementation first. A Rust choice does not require a speed claim or a pre-existing bottleneck. Reuse a CLI or narrow library; do not create an engine to satisfy a language preference.
-2. **An existing qualified stage:** compare its replacement on identical inputs and scientific contracts. Correctness is mandatory; portability, simpler deployment, maintainability or reduced runtime/memory can justify the move. With otherwise suitable choices and comparable cost, prefer Rust. Do not require a performance win as the only legitimate reason, and do not accept a material regression without a reason.
-3. **A missing Rust capability:** first consider a small upstream contribution or existing supported interface. If that becomes a new statistical-method development programme, use the next suitable language. New scientific-method implementation remains outside the initial increment.
-4. **The reference is separate from routine execution:** R/Bioconductor can remain an isolated scientific oracle after a Rust stage is selected. Retaining an oracle does not make R the preferred production language. Replace and remove obsolete routine dependencies only after consumer acceptance.
-5. **Record interface and engine separately:** Python Polars uses a Rust engine; BridgeStan uses Stan/C++; SeSAMe2 is C. A wrapper does not change the numerical implementation's language. Established C/C++/Fortran engines and a justified specialist language are permitted exceptions when they reduce work or provide needed science.
+1. **A new stage:** choose an existing suitable Rust implementation first. A
+   Rust choice does not require a speed claim or a pre-existing bottleneck.
+   Reuse a CLI or narrow library; do not create an engine to satisfy a language
+   preference.
+2. **An existing qualified stage:** compare its replacement on identical inputs
+   and scientific contracts. Correctness is mandatory; portability, simpler
+   deployment, maintainability or reduced runtime/memory can justify the move.
+   With otherwise suitable choices and comparable cost, prefer Rust. Do not
+   require a performance win as the only legitimate reason, and do not accept a
+   material regression without a reason.
+3. **A missing Rust capability:** first consider a small upstream contribution
+   or existing supported interface. If that becomes a new statistical-method
+   development programme, use the next suitable language. New scientific-method
+   implementation remains outside the initial increment.
+4. **The reference is separate from routine execution:** R/Bioconductor can
+   remain an isolated scientific oracle after a Rust stage is selected.
+   Retaining an oracle does not make R the preferred production language.
+   Replace and remove obsolete routine dependencies only after consumer
+   acceptance.
+5. **Record interface and engine separately:** Python Polars uses a Rust engine;
+   BridgeStan uses Stan/C++; SeSAMe2 is C. A wrapper does not change the
+   numerical implementation's language. Established C/C++/Fortran engines and a
+   justified specialist language are permitted exceptions when they reduce work
+   or provide needed science.
 
 ## Proposed choices, conditional on a real consumer
 
 | Stage | Preferred candidate / route | Fallback and unresolved work |
-|---|---|---|
+| --- | --- | --- |
 | Typed tables and joins | Rust Polars with Arrow/Parquet | DataFusion CLI for a SQL-only consumer; retain a simple existing DuckDB query when replacement adds needless work. Choose one engine for a stage |
 | HPO similarity and disease associations | Rust `hpo`; Semsimian only for a needed richer score | Preserve source annotations. Semsimian supports weighted/negated terms, but its current nonoptional PyO3 needs native-build qualification |
 | General ontology graph loading | Rust `ontolius` if needed | Qualify the exact MONDO release; its documented tested list does not establish MONDO support. Do not add alongside `hpo` without a separate need |
@@ -38,22 +71,57 @@ Its initial cloud debug replay passed **104 tests** against committed mixed synt
 
 Primary sources and version-specific limitations are in the [audit](rust-candidate-audit.md). Arrow IPC/Parquet [file contracts](interoperability.md) and [backend qualification](backend-replacement-policy.md) remain the integration mechanism. Do not add all candidates or a universal plugin framework.
 
-Read the [focused methylation audit](methylation-backend-audit.md) before accepting the actual fork or SeSAMe2: interface correctness and production exports matter as much as kernels. The current fork has neither faer nor statrs; the earlier existing-dependency recommendations apply only to the historical sinmojito implementation. A new numerical dependency needs a concrete benefit, all-caller/reference checks, MSRV/features/build-cost review and rollback. Preserve R LINPACK rank/pivot semantics and specialised stable tails until an equivalent is demonstrated.
+Read the [focused methylation audit](methylation-backend-audit.md) before
+accepting the actual fork or SeSAMe2: interface correctness and production
+exports matter as much as kernels. The current fork has neither faer nor statrs;
+the earlier existing-dependency recommendations apply only to the historical
+sinmojito implementation. A new numerical dependency needs a concrete benefit,
+all-caller/reference checks, MSRV/features/build-cost review and rollback.
+Preserve R LINPACK rank/pivot semantics and specialised stable tails until an
+equivalent is demonstrated.
 
-**No mandatory Python runtime:** retain an isolated optional route for mofapy2, a genuinely needed PyMC/nutpie model, or methylprep/methylcheck capabilities. Methylprep already provides Parquet output; don't recreate its exporter. Existing native CLIs take precedence when scientifically equivalent. R remains an isolated oracle and narrow fallback for missing validated domain methods, not an all-purpose orchestrator. Data/Python policy tooling from other repositories is not a reason to embed those runtimes into the atlas core.
+**No mandatory Python runtime:** retain an isolated optional route for mofapy2,
+a genuinely needed PyMC/nutpie model, or methylprep/methylcheck capabilities.
+Methylprep already provides Parquet output; don't recreate its exporter.
+Existing native CLIs take precedence when scientifically equivalent. R remains
+an isolated oracle and narrow fallback for missing validated domain methods, not
+an all-purpose orchestrator. Data/Python policy tooling from other repositories
+is not a reason to embed those runtimes into the atlas core.
 
 ## Review and upstream work
 
-At N0/N1 and N2/N3, record retain / replace / remove / defer against the current method, source revision, required capability and total cost. Distinguish **integration/validation**, **a bounded missing feature**, and **a new method or major rewrite**. Prefer submitting a reproducible fixture or narrow fix upstream when later authorised; do not silently maintain a fork. Document provenance and licence obligations before copying or translating source.
+At N0/N1 and N2/N3, record retain / replace / remove / defer against the current
+method, source revision, required capability and total cost. Distinguish
+**integration/validation**, **a bounded missing feature**, and **a new method or
+major rewrite**. Prefer submitting a reproducible fixture or narrow fix upstream
+when later authorised; do not silently maintain a fork. Document provenance and
+licence obligations before copying or translating source.
 
-The [central scientific-native standard](https://github.com/edithatogo/repository-standards/blob/main/docs/scientific-native.md) already requires exact-source, security, numerical, consumer and resource evidence. Its [FAIR guidance](https://github.com/edithatogo/repository-standards/blob/main/docs/fair-research-software-standard.md) already supports Ponytail reuse. No estate-wide plugin installation, template replacement or compulsory language migration is warranted. Research-specific candidate decisions belong here; reusable evidence may later justify an opt-in central proposal.
+The
+[central scientific-native standard](https://github.com/edithatogo/repository-standards/blob/main/docs/scientific-native.md)
+already requires exact-source, security, numerical, consumer and resource
+evidence. Its
+[FAIR guidance](https://github.com/edithatogo/repository-standards/blob/main/docs/fair-research-software-standard.md)
+already supports Ponytail reuse. No estate-wide plugin installation, template
+replacement or compulsory language migration is warranted. Research-specific
+candidate decisions belong here; reusable evidence may later justify an opt-in
+central proposal.
 
 ## 9 December 2026 — optional accelerator capability and execution decisions
 
-Source capability is not an installed dependency, observed device, numerical acceptance, or scientific admission. Preserve the existing CPU reference, Rust > Julia > Python > R preference among suitable methods, source rights and the selected scientific contract. The [observed CPU baseline](qualification/accelerator-cpu-baseline-2026-12-09.json) profiles actual hosted steps and records missing memory/kernel measurements as null. The [optional execution profiles](experiments/execution-profiles.json) are declarative candidates only, not scheduler or activation configuration. Central [Colab preflight](https://github.com/edithatogo/repository-standards/blob/main/docs/optional-colab-qualification.md) and the existing #160 adoption remain authoritative for the operational route.
+Source capability is not an installed dependency, observed device, numerical
+acceptance, or scientific admission. Preserve the existing CPU reference, Rust >
+Julia > Python > R preference among suitable methods, source rights and the
+selected scientific contract. The
+[observed CPU baseline](qualification/accelerator-cpu-baseline-2026-12-09.json)
+profiles actual hosted steps and records missing memory/kernel measurements as
+null. The [optional execution profiles](experiments/execution-profiles.json) are
+declarative candidates only, not scheduler or activation configuration. Central
+[Colab preflight](https://github.com/edithatogo/repository-standards/blob/main/docs/optional-colab-qualification.md)
+and the existing #160 adoption remain authoritative for the operational route.
 
 | Existing dependency or reviewed candidate | Accelerator classification | Decision and consuming condition |
-|---|---|---|
+| --- | --- | --- |
 | Actual catalogue / HF publisher | CPU / network / storage; no useful tensor acceleration | Retain exact dependencies and integrity; reduce redundant requests in existing T09 owner lane. |
 | limma-core at `1526c2722b4fa43adb7d263f9b56a3b65a01c2b1` | CPU only in pinned core; optional batched FP64 extension candidate | T07: profile fit, parsing, R oracle, moderation/BH separately; group identical design/missingness factorizations first. Consider [cuSOLVERDx](https://docs.nvidia.com/cuda/cusolverdx/0.5.0/index.html) or another qualified batched QR/BLAS kernel only if an actual bottleneck; preserve rank, named output, near-zero, nonfinite and full-family contracts. No TPU precision substitution. |
 | SeSAMe2 / Pylluminator / Mepylome / methylprep family | CPU-first; targeted vector/tensor extension only a candidate | Profile per-sample decode, masks, detection and correction separately. Prefer independent sample concurrency or high RAM if measured. Never infer pOOBAH, NOOB, QCDPB or masking equivalence from GPU arithmetic. |
@@ -70,7 +138,13 @@ Source capability is not an installed dependency, observed device, numerical acc
 | MethylGPT, CpGPT, scVI, Borzoi and eligible MedGemma comparators | Existing model GPU candidates; actual TPU support model/runtime-specific | Retain exact checkpoint, provenance, overlap, splits, output rights and data eligibility; CPU baseline where practical, CUDA then TPU only when supported. No training/clinical claims or arbitrary new models. |
 | Released local AlphaGenome research implementation | Documented JAX accelerator candidate, not proof of local AG2 availability | Existing benign human rare-disease regulatory comparator only, separate source/output terms and actual device. [Source](https://github.com/google-deepmind/alphagenome_research). |
 
-No new dependency selected or installed. Profile real consumer first, prefer CPU reuse or high-RAM only when justified, qualify optional alternatives in isolated locked environments. Preserve numerical failures and all applicable source, ethics, independent-reference, N1 and receiving gates. Record hardware/precision as an experiment factor only when an actual scientifically unchanged comparison is ready. Do not add an accelerator dependency to the mandatory publisher, catalogue or Strict CI environment.
+No new dependency selected or installed. Profile real consumer first, prefer CPU
+reuse or high-RAM only when justified, qualify optional alternatives in isolated
+locked environments. Preserve numerical failures and all applicable source,
+ethics, independent-reference, N1 and receiving gates. Record hardware/precision
+as an experiment factor only when an actual scientifically unchanged comparison
+is ready. Do not add an accelerator dependency to the mandatory publisher,
+catalogue or Strict CI environment.
 
 ## 9 December — SeSAMe.rs shared numerical backbone
 
