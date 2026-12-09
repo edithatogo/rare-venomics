@@ -28,7 +28,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: edithatogo/repository-standards/.github/actions/universal-health@32e2544bd6097713662168dd97ba19c784e5bde0
+      # Qualification only; receive the central correction before adopting its final pin.
+      - uses: edithatogo/repository-standards/.github/actions/universal-health@e07e486553a6f42d4a5a80b6152484db29c7566d
+        with:
+          reviewed-gitlink: '.agents/plugins/conductor@6e8f9a860bcdd6a2c423473c12e745200688c633'
   zizmor:
     name: Workflow security qualification
     runs-on: ubuntu-24.04
