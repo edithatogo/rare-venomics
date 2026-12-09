@@ -1,0 +1,84 @@
+{
+  "acceptance": {
+    "exact_serialized_agreement": false,
+    "production_accepted": false,
+    "sample_policy_accepted": false,
+    "scientific_admission": false,
+    "scientific_precision_budget_accepted": false
+  },
+  "aggregate": {
+    "control_alias_count": 850,
+    "control_classification_disagreements": 1,
+    "counts": {
+      "C_missing_beta": 42603,
+      "C_valid_M": 366363,
+      "R_missing_beta": 42569,
+      "R_valid_M": 366397,
+      "beta_serialized_mismatches": 365281,
+      "compared": 408966,
+      "detection_disagreements": 22,
+      "fixed_denominator": 408966,
+      "p_serialized_mismatches": 364139,
+      "valid_M_disagreements": 34
+    },
+    "matched_R_mask_and_controls_comparison": {
+      "beta_max_abs_error": 0.00035811002027230643,
+      "beta_serialized_mismatches": 349949,
+      "compared": 408966,
+      "detection_disagreements": 0,
+      "new_disagreements": 0,
+      "p_max_abs_error": 3.315358968664084e-05,
+      "p_serialized_mismatches": 362112,
+      "previous_disagreements_resolved": 34,
+      "valid_C": 366397,
+      "valid_R": 366397,
+      "valid_disagreements": 0
+    },
+    "matched_R_mask_comparison": {
+      "beta_max_abs_error": 0.00035711002027227767,
+      "beta_serialized_mismatches": 352941,
+      "compared": 408966,
+      "detection_disagreements": 0,
+      "new_disagreements": 0,
+      "p_max_abs_error": 2.9968437430527572e-05,
+      "p_serialized_mismatches": 361623,
+      "previous_disagreements_resolved": 34,
+      "valid_C": 366397,
+      "valid_R": 366397,
+      "valid_disagreements": 0
+    },
+    "maximum_absolute_error": {
+      "beta": 0.0008619894370909265,
+      "p": 0.0006047310513447313
+    },
+    "original_control_semantics_equal": false
+  },
+  "record_type": "aggregate_technical_diagnostic_projection",
+  "schema_version": 1,
+  "scope": "Aggregate comparison of an unrelated technical fixture; no sample, probe or control identifiers and no scientific or production acceptance",
+  "source": {
+    "artifact_id": 16180320398,
+    "artifact_zip_sha256": "e8adfcd5ff0efb5dc64fe98e38403c9d4042e4163232c658e98e72560bab3113",
+    "artifact_zip_size_bytes": 37698,
+    "candidate_revision": "d081b292e983dfc49c5508dacc6c4b7c8dfe74a6",
+    "member": "receipt.json",
+    "member_sha256": "7feccbf4111e7f9c8961659f9a1fcbdbf10a087a4bfb76b1c54d33302719bf1a",
+    "member_size_bytes": 10281,
+    "repository": "edithatogo/rare-venomics",
+    "workflow_run_id": 48084628095
+  },
+  "source_field_allowlist": [
+    "counts",
+    "maximum_absolute_error",
+    "control_alias_count",
+    "control_classification_disagreements",
+    "original_control_semantics_equal",
+    "matched_R_mask_comparison",
+    "matched_R_mask_and_controls_comparison",
+    "scientific_admission",
+    "sample_policy_accepted",
+    "scientific_precision_budget_accepted",
+    "production_accepted",
+    "exact_serialized_agreement"
+  ]
+}

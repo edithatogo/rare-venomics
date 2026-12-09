@@ -1,0 +1,222 @@
+{
+  "scope": "Independent fresh candidate diagnostic artifact review; no numerical/scientific acceptance",
+  "workflow_run_id": 48284863007,
+  "workflow_conclusion": "success",
+  "candidate": "8ef78926ef2363f8d3a3009ea87235e66e197d27",
+  "tree": "a9debee12d6c75311b8a94f26ad05661b73ce010",
+  "ordered_parents": [
+    "f17ff1df49ae85b544d2fd6f16a4ba563155aa4d",
+    "9fcdd0e13cc20e682a26b4b5182468a47174bd64"
+  ],
+  "artifacts": [
+    {
+      "id": 16273796500,
+      "name": "radmeth-invented-8ef78926ef2363f8d3a3009ea87235e66e197d27",
+      "bytes": 2104,
+      "sha256": "2064df38865ceaa156b8dd89cc07245e42a0107be0a5a8cd72d9fcad84da3a41",
+      "unique_crc_valid_members": 7,
+      "receipt_sha256": "72d9b850931c9cecf4eba29d768357f7d6b105c5e1c1040388b91da542668e19"
+    },
+    {
+      "id": 16273677606,
+      "name": "sesame-full-8ef78926ef2363f8d3a3009ea87235e66e197d27",
+      "bytes": 37680,
+      "sha256": "dcdc1a0977b0c980d3fd2feabf1227d603e3e556e91bc2d42204c6f07d6ddf78",
+      "unique_crc_valid_members": 19,
+      "receipt_sha256": "d4c02a4b69ea9479a231f4b54b5e76d85b706cf0daa909fb73146785367d0af5"
+    },
+    {
+      "id": 16272983446,
+      "name": "rust-named-scale-22-8ef78926ef2363f8d3a3009ea87235e66e197d27",
+      "bytes": 30260,
+      "sha256": "7d13b784a877aeca9debde6110eb785fa5073606bd54af7d306941b7426c9c62",
+      "unique_crc_valid_members": 8,
+      "receipt_sha256": "e22c99281452b53a8e177d2f07488ecd6212530ab510fa3ae8b2ab39710ffb35"
+    },
+    {
+      "id": 16272484283,
+      "name": "rust-named-scale-18-8ef78926ef2363f8d3a3009ea87235e66e197d27",
+      "bytes": 5215,
+      "sha256": "05fd3bbfb39e667a2dd9b30c2a19ade9a12f6bc88fb313d7ed2245dd69029958",
+      "unique_crc_valid_members": 8,
+      "receipt_sha256": "0e38630eebd53c776770e620dc3147aa1fe31eadc49dfd2a3c8fcd8235861af8"
+    },
+    {
+      "id": 16272239422,
+      "name": "hm450-integrity-8ef78926ef2363f8d3a3009ea87235e66e197d27",
+      "bytes": 690,
+      "sha256": "b5f376b39ef6f070863710aaf0fae63f4d39602cdffb901fe4a119010ec6413e",
+      "unique_crc_valid_members": 1,
+      "receipt_sha256": "a96be346b24009b939a26ad1853a8af9ba1926f55a6c955eecf302503026f7c9"
+    }
+  ],
+  "artifact_bytes": 75949,
+  "artifact_members": 43,
+  "outcomes": {
+    "integrity": {
+      "pairs": 279,
+      "channels": 558,
+      "duplicate_channel_groups": 0,
+      "duplicate_pair_groups": 0
+    },
+    "radmeth": {
+      "four_input_output_tsvs_byte_identical_to_prior": true,
+      "smoke_checks_pass": true,
+      "native_uncertainty_accepted": false
+    },
+    "sesame": {
+      "artifact_id": 16273677606,
+      "size_bytes": 37680,
+      "sha256": "dcdc1a0977b0c980d3fd2feabf1227d603e3e556e91bc2d42204c6f07d6ddf78",
+      "members": 19,
+      "source_candidate": "8ef78926ef2363f8d3a3009ea87235e66e197d27",
+      "run_id": "48284863007",
+      "all_seven_aggregate_fields_equal_previous_attempt": true,
+      "all_five_acceptance_flags_false": true,
+      "receipt_changes_excluding_run_and_time": {},
+      "byte_identical_members": [
+        "Q.log",
+        "QCDP.log",
+        "QCD.log",
+        "compat-mask-hashes.txt",
+        "control-aliases.tsv",
+        "mask-oracle-receipt.tsv",
+        "mask-oracle-session.txt",
+        "matched_R_mask-disagreements.json",
+        "matched_R_mask-preprocess.log",
+        "matched_R_mask_and_controls-disagreements.json",
+        "matched_R_mask_and_controls-preprocess.log",
+        "preprocess.log",
+        "raw0.log",
+        "raw3.log",
+        "technical-disagreements.json",
+        "version.txt"
+      ],
+      "fresh_receipt_sha256": "d4c02a4b69ea9479a231f4b54b5e76d85b706cf0daa909fb73146785367d0af5"
+    },
+    "rust22": {
+      "features": 408966,
+      "numeric_comparisons": 4907592,
+      "t_failures": 762,
+      "t_failure_file_byte_identical_to_prior": true,
+      "non_t_mismatches": 0,
+      "all_existing_tolerances_met": false
+    },
+    "rust18": {
+      "features": 408966,
+      "numeric_comparisons": 4907592,
+      "t_failures": 18,
+      "non_t_mismatches": 0,
+      "all_existing_tolerances_met": false,
+      "old_t_failure_sha256": "0493e0e82b2478232b41ac28aaeef38fd8404b791bfe928144dbcd1d1345279f",
+      "new_t_failure_sha256": "5e82cb8aeb4b01396f34eb5ef387941ca7982c2a5bfbffad42bd63d836134079",
+      "reported_native_output_hashes_unchanged": true,
+      "reported_native_output_sha256": {
+        "estimates.csv": "c492a685e2c6b550bb52a7c9be8b0bcc6083966ad53e3f08ba0d4b6e3247febe",
+        "metadata.json": "af32e011cb6a9d9ac77a7346e1637c03cb2671389ff605c4b13654565a53806d"
+      },
+      "fresh_attempt_differences": {
+        "new_failure_rows": [
+          {
+            "feature_id": "synthetic-f359645",
+            "rust_t": -7.436259638487188e-17,
+            "R_t": 2.23087789154642e-16,
+            "rust_estimate": -1.3084103822364794e-17,
+            "R_estimate": 3.92523114670944e-17,
+            "exact_case_effect": "0",
+            "mathematically_zero": true
+          },
+          {
+            "feature_id": "synthetic-f396535",
+            "rust_t": -7.436259638487188e-17,
+            "R_t": 2.23087789154642e-16,
+            "rust_estimate": -1.3084103822364794e-17,
+            "R_estimate": 3.92523114670944e-17,
+            "exact_case_effect": "0",
+            "mathematically_zero": true
+          }
+        ],
+        "previous_failure_rows_no_longer_flagged": [
+          {
+            "feature_id": "synthetic-f001812",
+            "rust_t": -7.436259638487188e-17,
+            "R_t": 1.48725192769762e-16,
+            "rust_estimate": -1.3084103822364794e-17,
+            "R_estimate": 2.61682076447296e-17,
+            "exact_case_effect": "0",
+            "mathematically_zero": true
+          },
+          {
+            "feature_id": "synthetic-f049769",
+            "rust_t": 1.4872519276974377e-16,
+            "R_t": -7.43625963848808e-17,
+            "rust_estimate": 2.6168207644729587e-17,
+            "R_estimate": -1.30841038223648e-17,
+            "exact_case_effect": "0",
+            "mathematically_zero": true
+          }
+        ],
+        "common_rows": 16,
+        "common_failure_field_differences": {
+          "feature_id": 0,
+          "rust_t": 0,
+          "R_t": 15,
+          "rust_estimate": 0,
+          "R_estimate": 15,
+          "exact_case_effect": 0,
+          "mathematically_zero": 0
+        },
+        "input_oracle_pin_changes": {
+          "/home/runner/work/_temp/limma-scale/fixture/oracle.csv": {
+            "old": "5f043cbea310ec6e8b3a374ef1bc38d3809331d315a8696dd80a60a75081042a",
+            "new": "54a0fb2ddabf0dc41da09b646e0037a12bda495a99268d1279cbd494d563f11a"
+          }
+        }
+      },
+      "focused_exact_zero_check": {
+        "scope": "Only changed fresh Rust18 failure memberships; no full-scale rerun or changed tolerance",
+        "source_generator_git_blob": "abdda9f3ccb65166a336fb4c6c92de38c46faf1d",
+        "method": "Independent exact-rational Frisch-Waugh-Lovell case projection after nuisance regression",
+        "input_design_contrast_hashes_unchanged": true,
+        "rows": [
+          {
+            "feature_id": "synthetic-f359645",
+            "observed_sample_count": 18,
+            "exact_effect": "0",
+            "binary64_exact_representation_checked": true
+          },
+          {
+            "feature_id": "synthetic-f396535",
+            "observed_sample_count": 18,
+            "exact_effect": "0",
+            "binary64_exact_representation_checked": true
+          },
+          {
+            "feature_id": "synthetic-f001812",
+            "observed_sample_count": 18,
+            "exact_effect": "0",
+            "binary64_exact_representation_checked": true
+          },
+          {
+            "feature_id": "synthetic-f049769",
+            "observed_sample_count": 18,
+            "exact_effect": "0",
+            "binary64_exact_representation_checked": true
+          }
+        ],
+        "production_accepted": false,
+        "scientific_admission": false
+      }
+    }
+  },
+  "limitations": [
+    "Historical retention remains the original18 exact selected members; fresh outputs do not replace them.",
+    "Rust native estimates.csv/metadata.json and full R oracle.csv bytes are not retained in these artifacts; their recorded hashes were compared, not independently redownloaded full matrices.",
+    "R18 oracle bytes and last-bit failure values changed; no runtime cause is inferred.",
+    "Native receipt exact-zero flags are preserved; independent arithmetic was repeated only for changed failure membership IDs.",
+    "Strict/native-hook/provider and receiving checks are monitored separately by root."
+  ],
+  "production_accepted": false,
+  "scientific_admission": false,
+  "N1_frozen": false
+}
