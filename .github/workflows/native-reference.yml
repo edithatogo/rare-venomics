@@ -146,6 +146,16 @@ jobs:
           docker inspect "$name" --format '{{json .State}}' \
             > artifacts/reference-qualification/container-state.json
           exit "$status"
+      - name: Hand technical evidence ownership to the runner
+        if: always()
+        run: |
+          set -euo pipefail
+          technical_evidence=artifacts/reference-qualification
+          if [ -d "$technical_evidence" ]; then
+            test ! -L artifacts
+            test ! -L "$technical_evidence"
+            sudo chown --recursive --no-dereference -P -- "$(id -u):$(id -g)" "$technical_evidence"
+          fi
       - name: Preserve aggregate technical evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
