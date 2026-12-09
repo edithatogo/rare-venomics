@@ -73,3 +73,217 @@ admission. The initial live discrepancy is missing card release
 e17e9e8bf80e4bca39ac1d7a4b465a089ce27c13. Preserve valid historical 29-accession
 documentation. A08 remains the consumer owner; central F03/F06 owns the reusable
 trigger contract.
+
+## 10 December — publication trigger remediation
+
+The bounded work-directory correction in
+[PR #182](https://github.com/edithatogo/rare-venomics/pull/182) is received at
+`8c4a6b338c9861b1db55ae00c1523e64ba61d465`. Its actual current-base [Zizmor
+job](https://github.com/edithatogo/rare-venomics/actions/runs/48314641906/job/148340661865)
+removed the environment-file finding and retained two `workflow_run` trigger
+findings. Those failed attempts remain evidence; this increment changes the two
+trigger designs without scanner suppression or required-context changes.
+
+Keep [publish-hf.yml](../../../.github/workflows/publish-hf.yml) as the
+top-level Trusted Publisher. Main pushes start a read-only prerequisite job that
+waits at most 45 minutes for a completed successful push run of the existing
+Strict CI workflow, ID `426826710`, on the exact current main. The gate checks
+repository name and immutable ID, workflow name/path/ID, event, branch, source
+and run attempt. It rechecks local and remote main before each API read and
+after a successful response. Failed, cancelled, timed-out, unknown or incomplete
+results remain failures; a previous successful run cannot conceal a newer failed
+or unfinished run. Each process read is bounded, and a minimised source-bound
+receipt is retained. This job has only contents/actions read access; existing
+hosted jobs with publisher credentials depend on its success.
+
+The pipeline's six-hour schedule and all existing manual targets remain
+unchanged. Hosted V01 and estate marker-introduction selectors now recognise the
+main-push event after that prerequisite, with the same fixed manifest hashes,
+clean source checks, permissions and upload commands. The self-hosted manual job
+is unchanged. If Strict fails, repair it and rerun the publisher or use its
+existing manual route after verification; the existing six-hour pipeline
+schedule also retains its normal reconciliation role. No new scheduler or write
+token is introduced.
+
+The duplicate legacy static-token workflow is retired to a manual
+information-only entry. It no longer triggers automatically, reads a Hub secret
+or executes publication code. Its historical file URL and prior failed receipts
+remain available. The existing `publish-hf.yml` `hosted-v01` route already
+completed the [six-object Trusted Publisher
+acceptance](../../../research/qualification/hf-trusted-publisher-2026-12-08/README.md)
+at source `3a5da8abf8f0086d30fee682d31c1d4d8c8d62b3`, Hub revision
+`f1d26042e9b1c4d087b84ef709ba5bbab3811e94`. It retains manifest SHA-256
+`4e0fcc255351e5b557d731916413d55e8dd5bb61789733c1c1cb99ecb97db7b6`, the same
+four reviewed public objects plus manifest/provenance, no source fetch and no
+overwrite. Manual use remains target `hosted-v01`, release `2026-11-25-v01`;
+later ordinary pushes do not reintroduce the existing activation marker. This is
+consolidation of a completed technical transfer, not a new source, credential,
+publication or scientific admission.
+
+Preparation uses an isolated source snapshot under the existing
+API-staging/native-hook route. Local Python 3.15.2 checks exercise identity and
+result rejection, source advancement, bounded waiting, failure receipts and
+workflow credential ordering. Source comparison preserves every existing hosted
+step except the automatic event-name substitution and leaves the self-hosted
+job, manual inputs, schedule, existing job permissions and concurrency
+unchanged. Require current-base installed-hook/full Strict and the four existing
+provider contexts, independent review, actual Zizmor execution, and
+receiving-main prerequisite/publication read-back before claiming the increment
+complete. New assurance contexts remain additive; the separate health and SAST
+findings retain their own dispositions. No selected-cohort execution or
+scientific result follows from this change.
+
+Primary trigger/identity references: [GitHub push and workflow
+events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows),
+[GitHub OIDC workflow
+claims](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-with-reusable-workflows),
+and [Hugging Face Trusted Publisher claim
+matching](https://huggingface.co/docs/hub/trusted-publishers). Keeping the
+publisher top-level preserves its configured workflow identity; the publisher is
+not moved into a reusable caller under another workflow name.
+
+## 10 December — publisher readback hardening preparation
+
+The bounded publisher candidate extends the existing public download and
+SHA-256 check to every ordinary Git object of at most 10 MiB. It binds metadata
+and downloads to a full immutable Hub revision, preserves canonical Git object
+ID comparisons, and rejects larger ordinary objects without LFS SHA-256
+metadata. LFS size and SHA-256 checks remain unchanged. The cached-file size
+check and size-plus-one-byte read bound local processing after the SDK download;
+they do not establish a separate network-transfer byte limit. Historical
+publication receipts and the historical publisher pin remain unchanged; only
+the operational reviewed-publisher pin follows the new implementation.
+
+Preparation used publisher SHA-256
+`3c6ead8b459305f58615b2c6921c986d7a873e49e265ae281ca701a0af79b3dc`.
+Eight new regression-test methods reproduced 13 failing subcases against the
+previous implementation and then passed with the candidate. The complete
+publisher suite passed all 98 tests on Python 3.15.2. The cases cover public
+content hash and size mismatches, metadata rejection before download, oversized
+ordinary objects, unchanged LFS verification, immutable revisions, bounded reads
+and download or local I/O failures. Ruff and Pyright passed; the changed
+verification function covered all 31 statements and 20 branches.
+
+Actual public read-back used the original 20 payloads from the retained
+[PR #182](https://github.com/edithatogo/rare-venomics/pull/182) publication artifact
+at source `8c4a6b338c9861b1db55ae00c1523e64ba61d465`: 19 manifest-listed objects
+plus `output-manifest.json`, totalling 453,946 bytes. Every original payload
+matched its retained size, SHA-256 and Git object ID before network access.
+The unchanged candidate then verified **20/20** objects with `download_sha256`
+at [Hub revision `1cc1cf1a96ab8d69c63703c704a223a6648ff105`](https://huggingface.co/datasets/edithatogo/rare-omics-atlas/commit/1cc1cf1a96ab8d69c63703c704a223a6648ff105),
+using the pinned official SDK 2.4.0, `HfApi(token=False)` and an initially empty
+public download cache. The read-only run completed in 12.564 seconds with no
+verification failures, uploads, credentials or historical receipt changes.
+
+The original raw OpenGrep result remains **failed: two findings, zero analysis
+errors**. The frozen candidate scan retained those counts; no suppression or
+rule exclusion was added. Raw findings and registry rule bytes remain private.
+This content-verification change does not establish a green SAST gate or any
+scientific admission. Existing held scientific configurations retain their
+dispositions.
+
+Hosted qualification on the exact receiving base remains pending. Retain the
+local tool and memory/disk failures as failures, and use the documented hosted
+route to invoke the installed native hook on the exact candidate merge tree.
+Require the observed hook receipt, full current-base Strict/privacy/dependency/
+Codecov checks, independent final-head review and receiving verification before
+claiming this increment complete. No gate waiver or successful local full-suite
+claim follows from the focused tests or public read-back.
+
+## 10 December — accepted health applicability and retained decisions
+
+The health qualification candidate pins accepted central revision
+`b1f868fb7cefa8021c1fa53a067e66be30df5288`. Central PRs #394 and #404
+qualified the exact external gitlink and data-only immutable Markdown input.
+The final current-base policy ran 2,072 tests with 42 capability skips; the
+actual six-tool canary exercised both accepted scope and rejection controls.
+Receiving main preserved the tested tree and passed the seven-file privacy
+range. The broader full audit retains its 34 advisory findings.
+
+The consumer declaration is
+[the exact path/hash list](../../../.github/health-immutable-markdown.json).
+Its first 22 retained release objects have 24 size/hash bindings across 13
+existing manifests. Independent provenance review also identified
+`research/native-qc-semantics.md` as a fixed pre-execution method decision:
+its original 4,721 bytes are bound by the retained
+[T07 receipt](../../../research/qualification/t07-native-qc-2026-11-23.json).
+Keep that original and its receipt unchanged. Its proposed table-spacing
+formatting was rejected after this binding was found.
+
+Four further reports retain existing exact SHA-256 bindings: the T07 synthetic
+and V01 paired human-interpretation READMEs, the 22 November paired-literature
+addendum, and the 23 November T01 cohort-curation review. Their run, output or
+independent-review receipts bind their original bytes. The existing acceptance
+tests also enforce both human-interpretation READMEs. Markdown style checks
+exclude these 27 exact objects; spelling and offline-link checks include them.
+No directory-wide exclusion, rule override or scientific admission follows.
+
+Current prose and table-spacing changes preserve rendered text, links and code.
+Separately reviewed heading levels, list nesting and literal-code markup fix
+structural style while preserving labels, numbering and executable examples.
+Independent token and two-engine HTML comparisons distinguish those edits
+from factual updates and reject changes that alter visible numbering or
+content. Retained qualification and archive bytes keep their provenance
+review; a directory name alone does not establish immutable applicability.
+The actual consumer health result, including all remaining findings and any
+later tool failures, must be recorded on its exact candidate. Formatting or
+an applicability declaration alone is not a six-tool health pass.
+
+Publication-trigger PR #186 is received on main: all 44 Strict checks,
+374 harness tests and 90 publisher tests passed, and the actual gate bound
+the successful Strict run to the exact main revision. Its publication at
+Hub revision `6c44105715df65be0069a5ac9ec5ee83071e2143` added 20 objects
+without modifying the existing 499. Independent public readback verified
+the 20 new outputs, eight reused catalogue objects and 19 small input objects.
+The result remains two passed, 164 held and zero failed, with scientific
+admission false; ordinary pushes did not activate V01 or estate publication.
+
+Publisher PR #187 is also received on main with all 44 Strict checks,
+374 harness tests and 98 publisher tests passing. Its actual input inventory
+records 149 ordinary-object checks using downloaded SHA-256 and 48 unchanged
+LFS metadata checks. The existing output bundle was verified and reused;
+no duplicate output publication is claimed. Exact full-audit advisories and
+unscanned binary/gitlink scope remain separate from clean changed-file checks.
+Raw SAST remains failed with two findings; no rule suppression, tolerance
+change or new branch-required context is introduced by this reconciliation.
+
+## 10 December — further consumer health corrections
+
+The qualification candidate also corrects YAML comment spacing in 26
+workflows and sequence indentation in the pre-commit configuration. An
+independent review preserved all 2,907 decoded scalar values and ordered
+keys, including commands, triggers, permissions and pins. Actual pinned
+yamllint findings changed from 123 to zero over all 35 YAML files;
+actionlint with ShellCheck integration passed all 32 workflows.
+
+Three PGx scripts now call jq directly in place of the forwarding helper.
+All 15 filters, argument order and temporary-receipt replacement steps are
+unchanged. Actual ShellCheck findings changed from 12 to zero, with all
+nine selected shell files passing. The 21 existing offline cases pass
+before and after the change. Separate actual-jq fault injection covers
+every update: each failed command preserves the original receipt and
+stops before replacement. These are invented offline cases, not new
+source acquisition or scientific admission.
+
+Nine individually reviewed historical narratives received whitespace
+maintenance. Their actual Markdown findings changed from 587 to 123;
+complete content, code, table cells and both rendered interpretations are
+preserved. The 27 fixed objects, companion machine evidence and original
+Git snapshots remain unchanged. The paired-calibration narrative stays
+unchanged while its earlier pathless report hash remains unresolved.
+
+The finite [_typos.toml](../../../_typos.toml) dictionary recognizes 17
+exact, case-sensitive technical identifiers. It contains no ignore
+patterns, file exclusions, rule switches or text replacements. Actual
+positive and nearby-negative controls preserve that boundary. The
+unchanged central spelling invocation now reports 26 findings: five in
+preserved source literals and 21 in JPEG bytes. It still fails. Native
+configuration-file and lock-content coverage gaps remain explicit; a
+file-selection count is not proof that every file body was checked.
+
+An earlier offline link component run passed: 3,348 total links,
+1,464 accepted and 1,884 excluded, with no errors. It does not verify
+external links. The six-tool entrypoint and full hosted native-hook and
+Strict checks must run on the integrated candidate. Keep this PR a
+qualification draft while actual consumer health fails; these component
+repairs do not establish policy adoption or clear the separate SAST hold.

@@ -1,41 +1,125 @@
 # Minimal medallion storage
 
-**Ponytail decision: use logical Bronze/Silver/Gold boundaries now; defer a service-backed lakehouse.** The useful feature is traceable promotion from originals to qualified data to analysis outputs. Current cohort scale and a single researcher do not justify Delta/Iceberg, a distributed catalogue or a new orchestration service.
+**Ponytail decision: use logical Bronze/Silver/Gold boundaries now; defer a
+service-backed lakehouse.** The useful feature is traceable promotion from
+originals to qualified data to analysis outputs. Current cohort scale and a
+single researcher do not justify Delta/Iceberg, a distributed catalogue or a new
+orchestration service.
 
 | Layer | Contents | Promotion rule | Initial status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Bronze | Unmodified source archives; source URL/revision, local SHA-256, source notices and retrieval receipt | Complete transfer and format checks; preserve originals and restrictions | Three Kabuki raw archives and source metadata retrieved outside Git |
 | Silver | Admitted assay/sample manifest, QC and labelled beta/M matrices; pinned disease/gene/ontology mappings | Qualified preprocessing, explicit inclusion/exclusion, identity/covariates, institutional analysis admission | No scientific Silver matrix produced |
 | Gold | Prespecified contrasts, effects/SE, pathway/module results, validation and figures | Reproducible selected method, complete provenance, uncertainty and held-out evaluation | No scientific Gold result produced |
 
 ## Simple physical arrangement
 
-Use one local data root with bronze, silver and gold directories when each layer first exists. A reference-cache directory holds pinned public annotations. These paths are ignored by Git. The ignored local data root is a working cache. Permanently preserved selected objects are identified by immutable Hub revisions in the [current receiving record](qualification/acquisition-admission-2026-12-08/README.md); unreceived objects remain transient or source-linked.
+Use one local data root with bronze, silver and gold directories when each layer
+first exists. A reference-cache directory holds pinned public annotations. These
+paths are ignored by Git. The ignored local data root is a working cache.
+Permanently preserved selected objects are identified by immutable Hub revisions
+in the [current receiving
+record](qualification/acquisition-admission-2026-12-08/README.md); unreceived
+objects remain transient or source-linked.
 
-Keep small factual registries and receipts in research/registries and research/qualification. Use Arrow/Parquet for tabular records, annotations and results when an actual consumer exists. Keep IDATs in their original format and dense methylation matrices in an appropriate labelled/chunked format. Do not turn every probe-by-sample value into a long Parquet row merely to use a preferred library.
+Keep small factual registries and receipts in research/registries and
+research/qualification. Use Arrow/Parquet for tabular records, annotations and
+results when an actual consumer exists. Keep IDATs in their original format and
+dense methylation matrices in an appropriate labelled/chunked format. Do not
+turn every probe-by-sample value into a long Parquet row merely to use a
+preferred library.
 
-The Rust API catalogue produces normalized Silver **metadata** with a reviewed source/identity contract. The five December catalogue tables are now preserved, and the existing catalogue adapter has executed on their verified arrival. Synthetic engineering Gold and the metadata audit result are preserved through the existing publication pipeline. The [actual receiving receipt](qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json) verifies all 16 registered input releases and the 20-object output bundle, with two engineering/reference checks passed and 164 scientific cells held. No admitted-cohort Silver beta/M matrix or scientific Gold result has been produced. A cross-language Arrow/Parquet round-trip still requires its own actual consumer and qualification.
+The Rust API catalogue produces normalized Silver **metadata** with a reviewed
+source/identity contract. The five December catalogue tables are now preserved,
+and the existing catalogue adapter has executed on their verified arrival.
+Synthetic engineering Gold and the metadata audit result are preserved through
+the existing publication pipeline. The [actual receiving
+receipt](qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json)
+verifies all 16 registered input releases and the 20-object output bundle, with
+two engineering/reference checks passed and 164 scientific cells held. No
+admitted-cohort Silver beta/M matrix or scientific Gold result has been
+produced. A cross-language Arrow/Parquet round-trip still requires its own
+actual consumer and qualification.
 
 ## A versioned result
 
-Each promoted artifact needs its input hashes, source/annotation revisions, assay/sample axes, preprocessing or model version/flags, exclusion reasons, units, feature universe, rights classification and the current experiment freeze. Preserve derivation links rather than copying inputs indiscriminately. Cohort-wide moderation/FDR must not change merely because files are split into partitions.
+Each promoted artifact needs its input hashes, source/annotation revisions,
+assay/sample axes, preprocessing or model version/flags, exclusion reasons,
+units, feature universe, rights classification and the current experiment
+freeze. Preserve derivation links rather than copying inputs indiscriminately.
+Cohort-wide moderation/FDR must not change merely because files are split into
+partitions.
 
-Disease effects should first be estimated with each study's own controls. A later joint model consumes qualified estimates and their uncertainty; it does not concatenate all unrelated controls into an assumed universal healthy group. Adding diseases should trigger joint refitting of the defined model, with order-invariance checks where appropriate.
+Disease effects should first be estimated with each study's own controls. A
+later joint model consumes qualified estimates and their uncertainty; it does
+not concatenate all unrelated controls into an assumed universal healthy group.
+Adding diseases should trigger joint refitting of the defined model, with
+order-invariance checks where appropriate.
 
 ## GitHub–Hugging Face integration
 
-The original [T09 release manifest](releases/2026-11-22/manifest.json) and subsequent [registered input manifests](experiments/pipeline.json) preserve reviewed sources in one public Hugging Face dataset. Each object has its own source/reuse basis, byte count and SHA-256. One source-bound artifact decision is reused for identical bytes; there is no additional mandatory human sign-off. The [received preservation increment](../conductor/archive/t09_ready_source_preservation_20261208/index.md) completes all 16 registered inputs, including 26 additional source/reference payloads and five December catalogue tables. It does not complete original-file acquisition for all 29 catalogue accessions. The owner-confirmed institutional determination covers current use; scientific source eligibility, QC and N1 remain separate. Full T09 remains open for the estate correction and observation of the scheduled trigger.
+The original [T09 release manifest](releases/2026-11-22/manifest.json) and
+subsequent [registered input manifests](experiments/pipeline.json) preserve
+reviewed sources in one public Hugging Face dataset. Each object has its own
+source/reuse basis, byte count and SHA-256. One source-bound artifact decision
+is reused for identical bytes; there is no additional mandatory human sign-off.
+The [received preservation
+increment](../conductor/archive/t09_ready_source_preservation_20261208/index.md)
+completes all 16 registered inputs, including 26 additional source/reference
+payloads and five December catalogue tables. It does not complete original-file
+acquisition for all 29 catalogue accessions. The owner-confirmed institutional
+determination covers current use; scientific source eligibility, QC and N1
+remain separate. Full T09 remains open for the estate correction and observation
+of the scheduled trigger.
 
-Use one atlas metadata/results dataset if a release is made and register it in the existing account catalogue. Repository visibility is not a folder-level permission system. Do not create three public HF repositories merely to match the three layer names. [Rights register](dataset-rights.md) and [hosting/resource policy](resources-hosting-reuse.md) govern individual objects.
+Use one atlas metadata/results dataset if a release is made and register it in
+the existing account catalogue. Repository visibility is not a folder-level
+permission system. Do not create three public HF repositories merely to match
+the three layer names. [Rights register](dataset-rights.md) and
+[hosting/resource policy](resources-hosting-reuse.md) govern individual objects.
 
 ## Actual operational boundary
 
-[The official Hub publisher](../tools/hf-release/README.md) verifies a fixed allowlist, then delegates authentication, uploads and commits to `huggingface_hub`. It binds publication to a clean reviewed GitHub revision and reads back exact Hub object hashes/sizes. GitHub stores code, source/rights manifests and receipts; Hugging Face stores the eligible large objects. Raw arrays do not pass through Git history. An authenticated cloud publication from a pinned GitHub checkout is recorded separately from an Actions job.
+[The official Hub publisher](../tools/hf-release/README.md) verifies a fixed
+allowlist, then delegates authentication, uploads and commits to
+`huggingface_hub`. It binds publication to a clean reviewed GitHub revision and
+reads back exact Hub object hashes/sizes. GitHub stores code, source/rights
+manifests and receipts; Hugging Face stores the eligible large objects. Raw
+arrays do not pass through Git history. An authenticated cloud publication from
+a pinned GitHub checkout is recorded separately from an Actions job.
 
-The [publication workflow](../.github/workflows/publish-hf.yml) uses the existing native Hugging Face Trusted Publisher binding on trusted main. Its V01 canary has [actual six-object publication/read-back evidence](qualification/hf-trusted-publisher-2026-12-08/README.md). The owner-authorised pipeline extends the same workflow to registered input manifests and bounded generated outputs. The [local qualification](../.github/workflows/local-qualification.yml) and manual device route remain available for a demonstrated fallback need. Configuration and executed workload acceptance remain separate.
+The [publication workflow](../.github/workflows/publish-hf.yml) uses the
+existing native Hugging Face Trusted Publisher binding on trusted main. Its V01
+canary has [actual six-object publication/read-back
+evidence](qualification/hf-trusted-publisher-2026-12-08/README.md). The
+owner-authorised pipeline extends the same workflow to registered input
+manifests and bounded generated outputs. The [local
+qualification](../.github/workflows/local-qualification.yml) and manual device
+route remain available for a demonstrated fallback need. Configuration and
+executed workload acceptance remain separate.
 
-The earlier owner-authorised [V01 public metadata activation](../.github/workflows/publish-v01-public-metadata.yml) remains a historical one-shot publication-only route on GitHub-hosted infrastructure: exact approved manifest SHA-256, successful Strict CI on the same trusted main revision, no source fetch, no overwrite, no patient-level or raw molecular data. A new activation is required for another release; ordinary main updates do not republish. Use the existing official client, scoped `HF_TOKEN` secret and immutable read-back. If the activation revision's Strict CI is cancelled, rerun that exact main run or use the existing trusted manual route; a failed publication can be retried at the same revision. No scientific execution or actual-device qualification on this lane.
+The earlier owner-authorised [V01 public metadata
+activation](../.github/workflows/publish-v01-public-metadata.yml) remains a
+historical one-shot publication-only route on GitHub-hosted infrastructure:
+exact approved manifest SHA-256, successful Strict CI on the same trusted main
+revision, no source fetch, no overwrite, no patient-level or raw molecular data.
+A new activation is required for another release; ordinary main updates do not
+republish. Use the existing official client, scoped `HF_TOKEN` secret and
+immutable read-back. If the activation revision's Strict CI is cancelled, rerun
+that exact main run or use the existing trusted manual route; a failed
+publication can be retried at the same revision. No scientific execution or
+actual-device qualification on this lane.
 
+**10 December technical consolidation:** the preceding static-token route is
+historical and its workflow now provides manual route information only. V01's
+six-object release was [received through the Trusted
+Publisher](qualification/hf-trusted-publisher-2026-12-08/README.md). Use the
+existing `publish-hf.yml` target `hosted-v01`, release `2026-11-25-v01`, for a
+manual attempt under its unchanged manifest and no-overwrite contract. Its
+automatic marker selector remains unchanged apart from the main-push event
+following the new read-only Strict prerequisite; no new marker or source release
+is introduced. See the [owning assurance
+record](../conductor/tracks/t00-assurance/plan.md#10-december--publication-trigger-remediation).
 
 ## 7 December — engineering-complete, science-pending sequence
 
@@ -47,7 +131,7 @@ Keep T09's three-archive mirror open until its exact read-back passes; it
 does not block local synthetic preparation.
 
 | Batch / existing owner | Ready engineering work and acceptance target | Scientific execution gate |
-|---|---|---|
+| --- | --- | --- |
 | A T00 | Reconcile current main, competing PRs, exact hook/strict/provider receipts. Review dependency updates independently. | No scientific promotion. |
 | B T08/T09 | Reuse catalogue/source rights and release publisher; validate domain-specific Bronze-to-Silver and Silver-to-Gold manifests, exact hashes/versions, explicit no-overwrite, local-only data paths; test with invented fixtures. | Source rights, approved environment, actual transfer/read-back for a release. No new public release. |
 | C T01/T07 | Receive selected HM450 source/sample/design/QC contracts and existing full-scale qualification; use the simplest established production reference, with separate failure receipts; no duplicate preprocessing engine. | Real linkage, source, QC and post-QC rank plus applicable institutional decision. |
@@ -96,4 +180,19 @@ source, independence, method and N0/N1 requirements pass.
 
 ## 9 December — shared assay and columnar storage enhancements
 
-Adopt the [five-stage methylation architecture](methylation-system-architecture.md) and [SeSAMe.rs workspace design](contracts/sesame-rs-workspace.md) within existing Bronze/Silver/Gold. Computational stages are not new storage tiers. Original supplied matrices remain Bronze; generated signals/calls/counts and QC are Silver with explicit admission state. Observed Silver is immutable; separately version normalized, posterior, calibrated-weight and imputed views, retaining protected-locus and structural/no-call status. Use Arrow IPC and compatible buffers, Parquet for typed metadata/mapping/status/result tables and optional dense chunked Zarr only for actual need. Distinguish array FP64 beta/M from exact integer sequencing counts and modification classes; faer borrowed views are a CPU numerical contract, not a universal assay estimator. Preserve exact axes/status/hash per block and full analysis family, measure actual layout/decode/transfer copies. Existing trusted publisher, source-specific rights and immutable release decisions apply. No new lakehouse, dataset, migration, runtime dependency or scientific admission.
+Adopt the [five-stage methylation
+architecture](methylation-system-architecture.md) and [SeSAMe.rs workspace
+design](contracts/sesame-rs-workspace.md) within existing Bronze/Silver/Gold.
+Computational stages are not new storage tiers. Original supplied matrices
+remain Bronze; generated signals/calls/counts and QC are Silver with explicit
+admission state. Observed Silver is immutable; separately version normalized,
+posterior, calibrated-weight and imputed views, retaining protected-locus and
+structural/no-call status. Use Arrow IPC and compatible buffers, Parquet for
+typed metadata/mapping/status/result tables and optional dense chunked Zarr only
+for actual need. Distinguish array FP64 beta/M from exact integer sequencing
+counts and modification classes; faer borrowed views are a CPU numerical
+contract, not a universal assay estimator. Preserve exact axes/status/hash per
+block and full analysis family, measure actual layout/decode/transfer copies.
+Existing trusted publisher, source-specific rights and immutable release
+decisions apply. No new lakehouse, dataset, migration, runtime dependency or
+scientific admission.

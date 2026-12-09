@@ -1,6 +1,10 @@
 # V01 — bounded implementation sequence
 
-One owner per path; retain the existing rare-disease critical path. Do not add runtime dependencies before an actual consumer. Use the existing strict command, installed pre-commit hook or authorised exact-current-base hosted replay, independent review and actual applicable device qualification. Use the existing repository-wide N0–N3 and archive conventions.
+One owner per path; retain the existing rare-disease critical path. Do not add
+runtime dependencies before an actual consumer. Use the existing strict command,
+installed pre-commit hook or authorised exact-current-base hosted replay,
+independent review and actual applicable device qualification. Use the existing
+repository-wide N0–N3 and archive conventions.
 
 **8 December current-use institutional status:** the owner confirms that an
 institutional determination exists and directs continuation of current use;
@@ -13,7 +17,7 @@ separate; no new dataset, clinical deployment or changed use is admitted by
 the confirmation.
 
 | Batch | Input and action | Acceptance / output |
-|---|---|---|
+| --- | --- | --- |
 | V01.01 source intake | Official original 265 and expanded 1,081 record releases; data dictionary, terms, public analysis code, OBIS representation; check redirects/download paths and reconcile date discrepancies. | Actual byte/hash/format receipts, release mapping and source rights under the recorded current-use institutional basis; unresolved access remains a source-specific hold and custodian route. No raw narratives in Git. |
 | V01.02 record and publication reconciliation | Profile actual CSV, identify event type, duplicate candidates, source literals, date precision, first contact/transfer/outcome, narrative coverage; map Cairns publications and prior ecological analysis to releases. | Source-stratified counts and completeness, overlap uncertainty, comparison feasibility, structured-only baseline and N0 opportunity matrix. No claim of exact linkage if keys absent. |
 | V01.03 extraction qualification | If meaningful narrative exists, stratified independent annotation, deterministic baseline, then optional existing NLP/model route only if needed. | Source-span/negation/temporal/subject test fixtures, held-out field/source metrics, review cost, error/abstention report, privacy approval; incremental yield over structured-only. No superiority claim without comparison. |
@@ -23,14 +27,60 @@ the confirmation.
 
 ## Force multipliers and reuse
 
-- Reuse current Rust API catalogue and stable metadata/identity/hash contracts; extend source-specific adapters only after actual data inspection. Use source-linked Bronze, versioned Silver mappings and approved Gold aggregate outputs, not a second platform. Raw formats unchanged; Polars/Arrow/Parquet only where an actual consumer benefits. Rust > Julia > Python > R among scientifically appropriate choices; specialist reference engines retained. No new GPU/graph/lakehouse service, automatic ontology collection, or custom statistical engine.
-- Reuse Searchright for versioned search/review receipts, Sourceright for citation integrity, CiteWeft for source-span document extraction, CiteLattice for qualified evidence-network analysis if needed, StandardFlow for reporting assurance (CINEX/STROBE/RECORD), and the existing central repository-standards/Conductor. Treat technical-preview tools as candidates; verify actual interface and performance, otherwise use simple established alternatives. Existing limma-rust may be evaluated only for supported expression/proteomic models against appropriate references; methylation-specific acceptance does not transfer automatically.
-- Expand ontology references selectively: MONDO/HPO, Uberon/CL, GO/Reactome, OBI/ECO, ExO/ENVO, NCBI Taxonomy/WoRMS, Darwin Core, CDAO and specialist insect anatomy where needed. Tox-Prot/VenomZone, CTD, AOP-Wiki, IPCS INTOX/PSS and licensed clinical vocabularies are candidates, not universal dependencies. Preserve source literals and exact/broader/ambiguous/unknown mappings; no phenotype fabrication. Use versioned mapping tables before considering a graph database.
-- Cairns envenomation programme: reuse approved schema definitions and findings to inform registry/biobanking questions; operational patient records and data linkage remain in institution-approved environments. Future Dapane microcosting, Voiage value-of-information, Kairos pathway simulation or process mining only after an actual decision and qualified inputs exist. Do not contact custodians, start new experiments or upload human data without applicable authorisation.
+- Reuse current Rust API catalogue and stable metadata/identity/hash contracts;
+  extend source-specific adapters only after actual data inspection. Use
+  source-linked Bronze, versioned Silver mappings and approved Gold aggregate
+  outputs, not a second platform. Raw formats unchanged; Polars/Arrow/Parquet
+  only where an actual consumer benefits. Rust > Julia > Python > R among
+  scientifically appropriate choices; specialist reference engines retained. No
+  new GPU/graph/lakehouse service, automatic ontology collection, or custom
+  statistical engine.
+- Reuse Searchright for versioned search/review receipts, Sourceright for
+  citation integrity, CiteWeft for source-span document extraction, CiteLattice
+  for qualified evidence-network analysis if needed, StandardFlow for reporting
+  assurance (CINEX/STROBE/RECORD), and the existing central
+  repository-standards/Conductor. Treat technical-preview tools as candidates;
+  verify actual interface and performance, otherwise use simple established
+  alternatives. Existing limma-rust may be evaluated only for supported
+  expression/proteomic models against appropriate references;
+  methylation-specific acceptance does not transfer automatically.
+- Expand ontology references selectively: MONDO/HPO, Uberon/CL, GO/Reactome,
+  OBI/ECO, ExO/ENVO, NCBI Taxonomy/WoRMS, Darwin Core, CDAO and specialist
+  insect anatomy where needed. Tox-Prot/VenomZone, CTD, AOP-Wiki, IPCS INTOX/PSS
+  and licensed clinical vocabularies are candidates, not universal dependencies.
+  Preserve source literals and exact/broader/ambiguous/unknown mappings; no
+  phenotype fabrication. Use versioned mapping tables before considering a graph
+  database.
+- Cairns envenomation programme: reuse approved schema definitions and findings
+  to inform registry/biobanking questions; operational patient records and data
+  linkage remain in institution-approved environments. Future Dapane
+  microcosting, Voiage value-of-information, Kairos pathway simulation or
+  process mining only after an actual decision and qualified inputs exist. Do
+  not contact custodians, start new experiments or upload human data without
+  applicable authorisation.
 
 ## Receiving and rename
 
-Issue #30 tracks V01. The owner completed the GitHub rename; repository ID 1467227964 verified. Preserve the existing Hub identifier and original release bytes. Machine-readable milestones, crosswalk and original metadata release are integrated; draft #28 has been received separately. See [actual acquisition, receiving evidence and release](acquisition.md) and [bounded clinical reconciliation](../../../research/literature/2026-11-26-v01-reconciliation.json). The next ready work is actual authorised source transfer and independent public metadata reconciliation; the fixed release is now published through native OIDC and all six remote objects verified at HF `f1d26042e9b1c4d087b84ef709ba5bbab3811e94`; see the [8 December receipt](../../../research/qualification/hf-trusted-publisher-2026-12-08/README.md). The earlier static-token failure remains in the [accepted implementation/preflight increment](../../archive/v01_publication_preflight_20261127/index.md). Publication supplies no clinical data admission or scientific result; the separate owner confirmation above records the institutional basis for current use. Apply the remaining source and scientific gates to each selected increment. Historical one-time prune workflow remains disabled after the rename; do not reactivate its historical deletion operation. Reconcile central estate and local remotes only against actual current state.
+Issue #30 tracks V01. The owner completed the GitHub rename; repository ID
+1467227964 verified. Preserve the existing Hub identifier and original release
+bytes. Machine-readable milestones, crosswalk and original metadata release are
+integrated; draft #28 has been received separately. See [actual acquisition,
+receiving evidence and release](acquisition.md) and [bounded clinical
+reconciliation](../../../research/literature/2026-11-26-v01-reconciliation.json).
+The next ready work is actual authorised source transfer and independent public
+metadata reconciliation; the fixed release is now published through native OIDC
+and all six remote objects verified at HF
+`f1d26042e9b1c4d087b84ef709ba5bbab3811e94`; see the [8 December
+receipt](../../../research/qualification/hf-trusted-publisher-2026-12-08/README.md).
+The earlier static-token failure remains in the [accepted
+implementation/preflight
+increment](../../archive/v01_publication_preflight_20261127/index.md).
+Publication supplies no clinical data admission or scientific result; the
+separate owner confirmation above records the institutional basis for current
+use. Apply the remaining source and scientific gates to each selected increment.
+Historical one-time prune workflow remains disabled after the rename; do not
+reactivate its historical deletion operation. Reconcile central estate and local
+remotes only against actual current state.
 
 ### 4 December — conditional MedGemma and therapeutic evidence comparison
 
@@ -69,7 +119,8 @@ Focused development-container test: Python 3.13.5, three tests passed
 after an initial missing-module failure. Coverage.py 7.13.3 measured 95/95
 statements and 44/44 branches on the new module. The first coverage invocation
 used an incorrect source selector and collected no data; the corrected
-invocation was `PYTHONPATH=scripts python -m coverage run --branch --include='*/clinical_extraction_eval.py' -m unittest discover -s scripts/tests -v`
+invocation was
+`PYTHONPATH=scripts python -m coverage run --branch --include='*/clinical_extraction_eval.py' -m unittest discover -s scripts/tests -v`
 in an isolated checkout of these two new files. Local-tested SHA-256:
 module `536336dbae1d1b546cd1198bab37143fe65aaa9625e7e0717d1343a38b70ec70`,
 tests `42c8e8450acdc500cbbf6223c6308e3da9df97aa2be7e96dd4bac9aee81db2ff`.
@@ -120,7 +171,7 @@ Provider metadata inspected on 4 December 2026 through Hugging Face model
 repository metadata (not checkpoint contents):
 
 | Candidate | Observed immutable provider revision |
-|---|---|
+| --- | --- |
 | [MedGemma 1 4B](https://huggingface.co/google/medgemma-4b-it) | `290cda5eeccbee130f987c4ad74a59ae6f196408` |
 | [MedGemma 1 27B text](https://huggingface.co/google/medgemma-27b-text-it) | `5b667cf2ddcf064085bc90952edb35a0edbfb79c` |
 | [MedGemma 1.5 4B](https://huggingface.co/google/medgemma-1.5-4b-it) | `91850547d9f0b2fdd21aa7c5f4f3d1a8a52c243b` |
@@ -220,27 +271,115 @@ scientific acceptance was observed in this receiving increment.
 
 ### 5 December — hospital utilisation and economic burden source qualification
 
-Receive the [dated published-aggregate evidence and feasibility review](../../../research/literature/2026-12-05-v01-utilisation.md) under V01.01/04. It records three bounded PubMed searches, source-specific utilisation definitions, documented report reuse, AIHW published-report corroboration and the unresolved provenance of cited economic amounts. Select a narrow hospital-perspective cost-of-illness feasibility question with a separately labelled Queensland GENWAU (QWAU/QEP and phase) funding comparison for eligible matched activity; national NWAU/NEP remains contextual. Use statewide Queensland funding policy and applicable statewide pricing specifications only; exclude individual HHS service agreements and deeds. Do not pool observation/inpatient/retrieval counts, extrapolate incompatible historical costs or infer local hospital burden. Obtain the underlying public aggregate/cost evidence through authorised routes before deciding a distinct N1. No new clinical data, runtime, model, release or acceptance requirements. T06 remains deferred without waiving its holds.
+Receive the [dated published-aggregate evidence and feasibility
+review](../../../research/literature/2026-12-05-v01-utilisation.md) under
+V01.01/04. It records three bounded PubMed searches, source-specific utilisation
+definitions, documented report reuse, AIHW published-report corroboration and
+the unresolved provenance of cited economic amounts. Select a narrow
+hospital-perspective cost-of-illness feasibility question with a separately
+labelled Queensland GENWAU (QWAU/QEP and phase) funding comparison for eligible
+matched activity; national NWAU/NEP remains contextual. Use statewide Queensland
+funding policy and applicable statewide pricing specifications only; exclude
+individual HHS service agreements and deeds. Do not pool
+observation/inpatient/retrieval counts, extrapolate incompatible historical
+costs or infer local hospital burden. Obtain the underlying public
+aggregate/cost evidence through authorised routes before deciding a distinct N1.
+No new clinical data, runtime, model, release or acceptance requirements. T06
+remains deferred without waiving its holds.
 
 ### 6 December — missing-only structured/narrative comparison (V01.03 technical increment)
 
-[PR #111](https://github.com/edithatogo/rare-venomics/pull/111) received the public-source failure and publication-overlap evidence without the failed acquisition workflow. [PR #95](https://github.com/edithatogo/rare-venomics/pull/95) has merged the separate local input-verification contract; see its [receipt](../../../research/qualification/v01-local-run-inputs-2026-12-05.md). Neither is a model or clinical-data admission.
+[PR #111](https://github.com/edithatogo/rare-venomics/pull/111) received the
+public-source failure and publication-overlap evidence without the failed
+acquisition workflow.
+[PR #95](https://github.com/edithatogo/rare-venomics/pull/95) has merged the
+separate local input-verification contract; see its
+[receipt](../../../research/qualification/v01-local-run-inputs-2026-12-05.md).
+Neither is a model or clinical-data admission.
 
-Reuse `structured_only`, `literal_baseline` and the locked-reference scorer. The existing [baseline module](../../../scripts/clinical_extraction_baselines.py) adds a missing-only comparator: reject non-evaluation units, preserve present structured evidence and explicit nulls, and run the literal rules only for omitted units. An ambiguous or absent literal remains an explicit abstention. Do not treat null as clinical absence, reinterpret existing facts, or use gold labels as prediction input. Compare exact-match counts on the same pinned reference. No new library, inference runtime or separate framework; ordinary retrospective documentation only. This deliberately conservative policy can miss useful information in explicit-null units and cannot reliably recognise assertion/subject context from a literal alone; preserve those limitations.
+Reuse `structured_only`, `literal_baseline` and the locked-reference scorer. The
+existing [baseline module](../../../scripts/clinical_extraction_baselines.py)
+adds a missing-only comparator: reject non-evaluation units, preserve present
+structured evidence and explicit nulls, and run the literal rules only for
+omitted units. An ambiguous or absent literal remains an explicit abstention. Do
+not treat null as clinical absence, reinterpret existing facts, or use gold
+labels as prediction input. Compare exact-match counts on the same pinned
+reference. No new library, inference runtime or separate framework; ordinary
+retrospective documentation only. This deliberately conservative policy can miss
+useful information in explicit-null units and cannot reliably recognise
+assertion/subject context from a literal alone; preserve those limitations.
 
-Actual focused red/green: isolated Python 3.13.5 environment, original source blobs 4772dd6765b29d105ac7d70a14df5a09457c32f9 and acd60609c28ae62deb63bd46f848df689913f873 verified, existing baseline test blob 5ba7cf0e7d5802a0a1a25e78db74974a25fc66ba verified. Initial new test import failed for the missing comparator; after implementation and formatting, five existing/new baseline tests passed with `python -m coverage run --branch --include='*/clinical_extraction_baselines.py' -m unittest discover -s scripts/tests -p 'test_clinical_extraction_*.py' -v` on the isolated checkout. Coverage.py 7.13.3 reported 32/32 statements and 12/12 branches. Tested production and new test blobs `f08c5f8aee9332ac389ae4e8f63a4e70e8a9c38d` and `e6f8bcd2d30a167be3ad1f91dbd4c4c63295c391`. Pinned Ruff/full strict toolchain unavailable locally; current hosted full hook, strict, dependency, privacy, provider and review gates required.
+Actual focused red/green: isolated Python 3.13.5 environment, original source
+blobs 4772dd6765b29d105ac7d70a14df5a09457c32f9 and
+acd60609c28ae62deb63bd46f848df689913f873 verified, existing baseline test blob
+5ba7cf0e7d5802a0a1a25e78db74974a25fc66ba verified. Initial new test import
+failed for the missing comparator; after implementation and formatting, five
+existing/new baseline tests passed with
+`python -m coverage run --branch --include='*/clinical_extraction_baselines.py' -m unittest discover -s scripts/tests -p 'test_clinical_extraction_*.py' -v`
+on the isolated checkout. Coverage.py 7.13.3 reported 32/32 statements and 12/12
+branches. Tested production and new test blobs
+`f08c5f8aee9332ac389ae4e8f63a4e70e8a9c38d` and
+`e6f8bcd2d30a167be3ad1f91dbd4c4c63295c391`. Pinned Ruff/full strict toolchain
+unavailable locally; current hosted full hook, strict, dependency, privacy,
+provider and review gates required.
 
-Invented administrative fixture, five locked units: structured-only TP/FP/FN = 1/0/3; supplemented = 2/1/2. Missing units 3 to 0, two explicit abstentions retained/produced. One correct additional fact and one false subject attribution demonstrate that increasing completion is not proof of accuracy. These are designed regression assertions, not observed clinical performance estimates. Actual source admission, independent annotations, N0/N1, method/workload acceptance and any real model evaluation remain held. Statewide-only economic evidence and T06 hold unchanged.
+Invented administrative fixture, five locked units: structured-only TP/FP/FN =
+1/0/3; supplemented = 2/1/2. Missing units 3 to 0, two explicit abstentions
+retained/produced. One correct additional fact and one false subject attribution
+demonstrate that increasing completion is not proof of accuracy. These are
+designed regression assertions, not observed clinical performance estimates.
+Actual source admission, independent annotations, N0/N1, method/workload
+acceptance and any real model evaluation remain held. Statewide-only economic
+evidence and T06 hold unchanged.
 
 ### 6 December — paired extraction agreement and group sensitivity
 
-[PR #111](https://github.com/edithatogo/rare-venomics/pull/111) received full main verification (34 checks, 207 harness tests, downloaded artifact 15964690576). [PR #112](https://github.com/edithatogo/rare-venomics/pull/112) merged at `7138047db7ed86bd41392f351a44ae3ba8a7c2c4`, exact tested tree `862ee5d37925b4247faa00c92e5a33b35ef1c1d9`, after actual full strict/hook artifact 15963984392, all 209 harness tests, 100% changed-line coverage and completed Codex review with no findings. Its own receiving-main result is still required.
+[PR #111](https://github.com/edithatogo/rare-venomics/pull/111) received full
+main verification (34 checks, 207 harness tests, downloaded artifact
+15964690576). [PR #112](https://github.com/edithatogo/rare-venomics/pull/112)
+merged at `7138047db7ed86bd41392f351a44ae3ba8a7c2c4`, exact tested tree
+`862ee5d37925b4247faa00c92e5a33b35ef1c1d9`, after actual full strict/hook
+artifact 15963984392, all 209 harness tests, 100% changed-line coverage and
+completed Codex review with no findings. Its own receiving-main result is still
+required.
 
-Extend the existing [evaluator](../../../scripts/clinical_extraction_eval.py) with `paired_score`, reusing the locked-reference scorer for both methods. Exact agreement means an emitted evidence object identical to the reference, or an explicitly emitted null for a reference null; omitted predictions are incorrect even when the reference is null. For each field, preserve both original metric sets and four mutually exclusive paired counts (both correct, baseline only, candidate only, neither). The unit-weighted exact agreement difference is (candidate-only minus baseline-only) divided by all locked units. Delete each entire declared group in turn and report the minimum/maximum recalculated difference; return null when there is only one group. This is a deterministic descriptive influence diagnostic, not a confidence interval, independent-group certification, source-stratified estimator or clinical performance claim. No new dependency or model execution.
+Extend the existing [evaluator](../../../scripts/clinical_extraction_eval.py)
+with `paired_score`, reusing the locked-reference scorer for both methods. Exact
+agreement means an emitted evidence object identical to the reference, or an
+explicitly emitted null for a reference null; omitted predictions are incorrect
+even when the reference is null. For each field, preserve both original metric
+sets and four mutually exclusive paired counts (both correct, baseline only,
+candidate only, neither). The unit-weighted exact agreement difference is
+(candidate-only minus baseline-only) divided by all locked units. Delete each
+entire declared group in turn and report the minimum/maximum recalculated
+difference; return null when there is only one group. This is a deterministic
+descriptive influence diagnostic, not a confidence interval, independent-group
+certification, source-stratified estimator or clinical performance claim. No new
+dependency or model execution.
 
-Actual isolated test result on Python 3.13.5: original evaluator and existing test Git blobs `acd60609c28ae62deb63bd46f848df689913f873` and `233a558cf13e6c2086a1e8430d4f80c3df8f34df` verified. Red: new test import failed for missing `paired_score`. Green: six existing/new evaluator tests passed using `python -m coverage run --branch --include='*/clinical_extraction_eval.py' -m unittest discover -s scripts/tests -p 'test_clinical_extraction_*.py' -v` in the isolated checkout. Coverage.py 7.13.3 measured 127/127 statements and 50/50 branch outcomes. Tested candidate module and test blobs `792310ada38f039abe10dfcca004b770b17aa12c`, `4f9aad184046660b102696d71212a6f291e61d7a`. Fixture: five invented disposition units in three declared groups; paired counts 1/1/2/1, exact agreement delta +0.20, group-deletion range [0, 0.50]; separate one-group field returns null range. Tests also cover persistent false subject attribution, correct empty versus missing, identity/order invariance and existing validation failures. These are designed regression assertions, not sampled effect estimates. Full pinned toolchain unavailable locally (including Ruff); current hosted full verification and review required.
+Actual isolated test result on Python 3.13.5: original evaluator and existing
+test Git blobs `acd60609c28ae62deb63bd46f848df689913f873` and
+`233a558cf13e6c2086a1e8430d4f80c3df8f34df` verified. Red: new test import failed
+for missing `paired_score`. Green: six existing/new evaluator tests passed using
+`python -m coverage run --branch --include='*/clinical_extraction_eval.py' -m unittest discover -s scripts/tests -p 'test_clinical_extraction_*.py' -v`
+in the isolated checkout. Coverage.py 7.13.3 measured 127/127 statements and
+50/50 branch outcomes. Tested candidate module and test blobs
+`792310ada38f039abe10dfcca004b770b17aa12c`,
+`4f9aad184046660b102696d71212a6f291e61d7a`. Fixture: five invented disposition
+units in three declared groups; paired counts 1/1/2/1, exact agreement delta
++0.20, group-deletion range [0, 0.50]; separate one-group field returns null
+range. Tests also cover persistent false subject attribution, correct empty
+versus missing, identity/order invariance and existing validation failures.
+These are designed regression assertions, not sampled effect estimates. Full
+pinned toolchain unavailable locally (including Ruff); current hosted full
+verification and review required.
 
-Keep inferential intervals, source-stratified estimates and reviewer time conditional on a frozen, eligible benchmark with real independently justified group/source labels and observed reviewer effort. No fabricated uncertainty or workload measurements; do not add a bootstrap engine or clinical model before scientific admission. No change to funding-source restrictions, data-access holds, T06 or other track ownership.
+Keep inferential intervals, source-stratified estimates and reviewer time
+conditional on a frozen, eligible benchmark with real independently justified
+group/source labels and observed reviewer effort. No fabricated uncertainty or
+workload measurements; do not add a bootstrap engine or clinical model before
+scientific admission. No change to funding-source restrictions, data-access
+holds, T06 or other track ownership.
 
 ### 7 December — extraction and clinical receiving reconciliation
 

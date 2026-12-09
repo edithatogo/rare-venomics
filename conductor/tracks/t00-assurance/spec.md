@@ -2,7 +2,15 @@
 
 ## Scope and non-goals
 
-The owner approved the gap assessment and requested equivalents for Hugging Face. The public canonical code repository is Rare Venomics, ID 1467227964; the public data repository is [Rare Omics Atlas](https://huggingface.co/datasets/edithatogo/rare-omics-atlas). The [central registry at inspected revision](https://github.com/edithatogo/repository-standards/blob/32e2544bd6097713662168dd97ba19c784e5bde0/registry/repositories.json) classifies code as high risk. The new programme is additive, not a substitute for actual strict/native-hook, source rights, privacy, independent method/scientific review, current-main receiving or immutable publication.
+The owner approved the gap assessment and requested equivalents for Hugging
+Face. The public canonical code repository is Rare Venomics, ID 1467227964; the
+public data repository is [Rare Omics
+Atlas](https://huggingface.co/datasets/edithatogo/rare-omics-atlas). The
+[central registry at inspected
+revision](https://github.com/edithatogo/repository-standards/blob/32e2544bd6097713662168dd97ba19c784e5bde0/registry/repositories.json)
+classifies code as high risk. The new programme is additive, not a substitute
+for actual strict/native-hook, source rights, privacy, independent
+method/scientific review, current-main receiving or immutable publication.
 
 Distinguish configured, executed, passed, independently reviewed, required by
 active provider settings and received. Unknown, not run, blocked and not
@@ -41,4 +49,5 @@ reason to suppress a scanner.
   or producer-triggered consumer. Preserve historical manifests and failed
   attempts.
 
-Acceptance is documented per milestone in [plan](plan.md). Archive only bounded actual accepted increments.
+Acceptance is documented per milestone in [plan](plan.md). Archive only bounded
+actual accepted increments.

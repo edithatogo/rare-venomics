@@ -62,7 +62,7 @@ for the first consumer; define a machine-readable extension only when actual
 records require it.
 
 | Dimension | Required distinctions |
-|---|---|
+| --- | --- |
 | Biological unit | Taxon, individual animal, specimen, venom collection or pool, assay, person, exposure episode, study and report have separate identifiers. Repeated collections and technical replicates do not create independent animals. |
 | Linkage | Record direct individual, defined population, species-only or unlinked evidence for each connection. Preserve the basis, uncertainty, time and geographical resolution. A common accession, species name or locality is insufficient for individual linkage. |
 | Measurement | Distinguish genome, transcriptome, measured venom composition, functional assay, nonhuman model, human-cell response, clinical observation and computational prediction. This is independent of linkage level. |
@@ -92,7 +92,7 @@ this increment. Existing V01 source identities and rights records remain
 authoritative.
 
 | Source | What it supports | Missing connection or access decision |
-|---|---|---|
+| --- | --- | --- |
 | [Huynh et al. 2003, PMID 12492390](https://pubmed.ncbi.nlm.nih.gov/12492390/) | Cairns clinical observations and skin-scraping identification: 39 of 50 sampled patients had nematocysts consistent with *Carukia barnesi*. | Identification and clinical observations are linked in the study; animal genomes and individual venom composition are not. V01 owns access, event overlap and clinical QC. |
 | [Moura-da-Silva et al. 2020, DOI 10.1371/journal.pntd.0008299](https://doi.org/10.1371/journal.pntd.0008299) | Fourteen paired culprit *Bothrops atrox* venom proteomes and patient presentations provide a possible reproducibility benchmark. | Exploratory, small and selected series; no paired animal genomes or usable delivered-dose measure. Article and supporting data are listed under CC BY, but actual files, clinical-data reuse and applicable institutional/device conditions still need review before reanalysis. |
 | [O'Hara et al. 2026, DOI 10.1016/j.toxicon.2026.109305](https://doi.org/10.1016/j.toxicon.2026.109305) | *C. barnesi* venom composition was compared in polyps and newly detached medusae across sampled temperatures. Published online 12 September 2026. | Human severity and adult sting outcomes were not measured. Data are available on request; no underlying files or reuse permission have been obtained here. |
@@ -102,7 +102,8 @@ authoritative.
 Use [ALA](https://www.ala.org.au/how-to-use-ala/) for Australian taxonomy and
 occurrence context, [NCBI BioProject/BioSample](https://www.ncbi.nlm.nih.gov/sra/docs/submitbio/)
 for sequence/specimen provenance, and [Tox-Prot](https://www.uniprot.org/help/Toxins)
-or [VenomZone](https://venomzone.expasy.org/) for curated protein evidence when a
+or [VenomZone](https://venomzone.expasy.org/) for curated protein evidence when
+a
 selected comparison needs them. Occurrence records do not identify a culprit
 animal, and a curated protein entry is not a measured individual venom profile.
 Extend the existing catalogue only for a demonstrated source gap.

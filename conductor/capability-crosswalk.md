@@ -1,6 +1,13 @@
 # Cross-stream capability crosswalk
 
-Owner directions 25 and 29 November 2026. Read this with [milestones](dependencies.json), [execution order](tracks.md) and [workflow](workflow.md). One Rare-Venomics repository, three scientific streams sharing the existing engineering work. This crosswalk identifies reuse and the next real consumer, not an additional milestone/status register. The existing plans, dependency graph and issue/PR receipts remain authoritative for readiness and acceptance. T02 Kabuki remains the Rare Disease critical path; V01 is independently scheduled. Existing T06 is the conditional scientific bridge.
+Owner directions 25 and 29 November 2026. Read this with
+[milestones](dependencies.json), [execution order](tracks.md) and
+[workflow](workflow.md). One Rare-Venomics repository, three scientific streams
+sharing the existing engineering work. This crosswalk identifies reuse and the
+next real consumer, not an additional milestone/status register. The existing
+plans, dependency graph and issue/PR receipts remain authoritative for readiness
+and acceptance. T02 Kabuki remains the Rare Disease critical path; V01 is
+independently scheduled. Existing T06 is the conditional scientific bridge.
 
 ## Capability ownership and just-in-time triggers
 
@@ -50,7 +57,15 @@ receiving evidence in the owning existing plan/PR; do not copy status here.
 
 ## Immediate sequence
 
-1. Reuse the [received T09 preservation increment](archive/t09_ready_source_preservation_20261208/index.md): all 16 registered input releases have immutable verification, including V01 metadata/aggregates and the December catalogue consumed by the existing audit adapter. Follow the [actual publication receipt](../research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json) and [V01 acquisition record](tracks/v01-toxinology/acquisition.md). The institutional determination for current use is received; remaining source access, scientific QC and N1 retain their own evidence requirements.
+1. Reuse the [received T09 preservation
+   increment](archive/t09_ready_source_preservation_20261208/index.md): all 16
+   registered input releases have immutable verification, including V01
+   metadata/aggregates and the December catalogue consumed by the existing audit
+   adapter. Follow the [actual publication
+   receipt](../research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json)
+   and [V01 acquisition record](tracks/v01-toxinology/acquisition.md). The
+   institutional determination for current use is received; remaining source
+   access, scientific QC and N1 retain their own evidence requirements.
 2. Use the existing official sources and acquisition code for a bounded data
    intake with receipt. Prioritise resolving event-level access and public
    aggregate/source metadata, not an ontology or NLP platform. Do not transfer
@@ -82,9 +97,27 @@ dependency, workflow or second catalogue is required.
 
 ## Conditional T06 pharmacogenomic reference (6 December 2026)
 
-[Issue #117 and T06 plan](tracks/t06-toxin/plan.md#6-december--upstream-pharmacogenomics-and-clinical-toxicogenomics-issue-117): T06 owns the bounded human PGx reference/receiving benchmark and clinical susceptibility feasibility; use the existing T08 source receipt, V02 reference identity and V01 clinical outcome ownership. Qualify unmodified PharmCAT plus documented external inputs only; defer any custom receiver until an observed gap. The [complete clinical reference resource assessment](tracks/t06-toxin/reference-resources.md) includes all previously proposed sources and the wider ClinPGx ecosystem, with individual dispositions, shared ownership and no blanket implementation requirement. CTD and curated venom reference metadata must retain direct/inferred evidence and distinct scientific admission; no new resource integration yet. No new catalogue, service, fork, or scientific stream; no toxin activity/interaction prediction. Keep the existing T02 priority and VenomSeq scope.
+[Issue #117 and T06
+plan](tracks/t06-toxin/plan.md#6-december--upstream-pharmacogenomics-and-clinical-toxicogenomics-issue-117):
+T06 owns the bounded human PGx reference/receiving benchmark and clinical
+susceptibility feasibility; use the existing T08 source receipt, V02 reference
+identity and V01 clinical outcome ownership. Qualify unmodified PharmCAT plus
+documented external inputs only; defer any custom receiver until an observed
+gap. The [complete clinical reference resource
+assessment](tracks/t06-toxin/reference-resources.md) includes all previously
+proposed sources and the wider ClinPGx ecosystem, with individual dispositions,
+shared ownership and no blanket implementation requirement. CTD and curated
+venom reference metadata must retain direct/inferred evidence and distinct
+scientific admission; no new resource integration yet. No new catalogue,
+service, fork, or scientific stream; no toxin activity/interaction prediction.
+Keep the existing T02 priority and VenomSeq scope.
 
-For the T06 known-call reference consumer, prefer the existing Rust catalogue and versioned ClinPGx/CPIC/PharmVar data; use a small source-specific exact lookup only as needed. PharmCAT is a pinned comparator rather than a required runtime. See the [bounded receiving candidate](../research/qualification/t06-native-pgx-reference-2026-12-06.md); source rights, native verification and scientific admission remain separate.
+For the T06 known-call reference consumer, prefer the existing Rust catalogue
+and versioned ClinPGx/CPIC/PharmVar data; use a small source-specific exact
+lookup only as needed. PharmCAT is a pinned comparator rather than a required
+runtime. See the [bounded receiving
+candidate](../research/qualification/t06-native-pgx-reference-2026-12-06.md);
+source rights, native verification and scientific admission remain separate.
 
 ## 7 December — consolidated engineering preparation
 

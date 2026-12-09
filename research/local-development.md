@@ -1,10 +1,27 @@
 # Local development and hardware
 
-**Updated 5 December 2026 — owner direction: hosted first.** Use free standard GitHub-hosted runners in this public repository unless the intended workload genuinely requires another route. The earlier 22 November blanket owner-device requirement is superseded. A local-device exception uses the official runner from [actions/runner](https://github.com/actions/runner), not an emulator. An actual run of the intended workload and revision is always required; code, infrastructure, owner-device and scientific acceptance remain distinct.
+**Updated 5 December 2026 — owner direction: hosted first.** Use free standard
+GitHub-hosted runners in this public repository unless the intended workload
+genuinely requires another route. The earlier 22 November blanket owner-device
+requirement is superseded. A local-device exception uses the official runner
+from [actions/runner](https://github.com/actions/runner), not an emulator. An
+actual run of the intended workload and revision is always required; code,
+infrastructure, owner-device and scientific acceptance remain distinct.
 
 ## Default free hosted route
 
-The [GitHub-hosted runner reference](https://docs.github.com/en/actions/reference/runners/github-hosted-runners), [Actions limits](https://docs.github.com/en/actions/reference/limits) and [billing policy](https://docs.github.com/en/billing/concepts/product-billing/github-actions) checked 5 December list standard public Ubuntu x64/ARM64 and Windows x64/ARM64 at 4 CPUs, 16 GB RAM and 14 GB SSD; standard ARM64 macOS at 3 CPUs and 7 GB RAM, and Intel macOS at 4 CPUs and 14 GB RAM. Standard jobs have a six-hour execution limit. Larger/GPU runners are billed even for public repositories; do not use them without separate authorisation. These are provider specifications, not measured usable resources. Check actual disk, peak memory and elapsed time; account for environment installation and input/output overhead.
+The [GitHub-hosted runner
+reference](https://docs.github.com/en/actions/reference/runners/github-hosted-runners),
+[Actions limits](https://docs.github.com/en/actions/reference/limits) and
+[billing
+policy](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
+checked 5 December list standard public Ubuntu x64/ARM64 and Windows x64/ARM64
+at 4 CPUs, 16 GB RAM and 14 GB SSD; standard ARM64 macOS at 3 CPUs and 7 GB RAM,
+and Intel macOS at 4 CPUs and 14 GB RAM. Standard jobs have a six-hour execution
+limit. Larger/GPU runners are billed even for public repositories; do not use
+them without separate authorisation. These are provider specifications, not
+measured usable resources. Check actual disk, peak memory and elapsed time;
+account for environment installation and input/output overhead.
 
 | Workload | Default disposition |
 | --- | --- |
@@ -28,11 +45,27 @@ blocker and keep only the affected milestone held.
 
 ### Model reference feasibility (metadata only)
 
-The pinned original MedGemma 4B repository listing totals approximately 8.64 GB, including 8.60 GB of Safetensors files; MedGemma 1.5 4B is similar, and the MedGemma 2 E4B listing totals approximately 16.02 GB. See [issue #30 metadata receipt](https://github.com/edithatogo/rare-venomics/issues/30#issuecomment-7429998965). A standard Ubuntu CPU runner is a candidate for the original model's eligible benign synthetic smoke test, not proof of full-precision fit. Disk, runtime installation, CPU operator support, peak memory and duration must actually pass; standard runners lack a dedicated GPU. The uncompressed MedGemma 2 E4B listing alone exceeds the stated 14 GB disk budget; do not assume it can run unchanged on that lane. Quantisation, offload or another representation is a separate comparison, not the frozen reference. Existing gated model access and use terms, source/benchmark eligibility and N0/N1 requirements remain in force. No weights or model execution are authorised or observed by this policy change.
+The pinned original MedGemma 4B repository listing totals approximately 8.64 GB,
+including 8.60 GB of Safetensors files; MedGemma 1.5 4B is similar, and the
+MedGemma 2 E4B listing totals approximately 16.02 GB. See [issue #30 metadata
+receipt](https://github.com/edithatogo/rare-venomics/issues/30#issuecomment-7429998965).
+A standard Ubuntu CPU runner is a candidate for the original model's eligible
+benign synthetic smoke test, not proof of full-precision fit. Disk, runtime
+installation, CPU operator support, peak memory and duration must actually pass;
+standard runners lack a dedicated GPU. The uncompressed MedGemma 2 E4B listing
+alone exceeds the stated 14 GB disk budget; do not assume it can run unchanged
+on that lane. Quantisation, offload or another representation is a separate
+comparison, not the frozen reference. Existing gated model access and use terms,
+source/benchmark eligibility and N0/N1 requirements remain in force. No weights
+or model execution are authorised or observed by this policy change.
 
 ## Hardware record
 
-Purchase/configuration correspondence was privately inspected on 22 November 2026. Only relevant machine specifications are recorded here; no invoices, email identifiers, personal addresses, order identifiers or payment details are published. These are historical configuration records, not live hardware detection or benchmark results.
+Purchase/configuration correspondence was privately inspected on 22 November
+2026. Only relevant machine specifications are recorded here; no invoices, email
+identifiers, personal addresses, order identifiers or payment details are
+published. These are historical configuration records, not live hardware
+detection or benchmark results.
 
 | Machine | Evidence-supported configuration | Proposed role |
 | --- | --- | --- |
@@ -61,7 +94,13 @@ benchmarked on either device in this review.
 
 ## Conditional official local runner policy
 
-Use the official [self-hosted runner reference](https://docs.github.com/en/actions/reference/runners/self-hosted-runners), [installation guidance](https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/add-runners) and [security guidance](https://docs.github.com/en/actions/reference/security/secure-use). These are fallback lanes, not prerequisites of eligible hosted work:
+Use the official [self-hosted runner
+reference](https://docs.github.com/en/actions/reference/runners/self-hosted-runners),
+[installation
+guidance](https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/add-runners)
+and [security
+guidance](https://docs.github.com/en/actions/reference/security/secure-use).
+These are fallback lanes, not prerequisites of eligible hosted work:
 
 | Lane | Required host identity / intended labels | Acceptance |
 | --- | --- | --- |
@@ -111,7 +150,15 @@ future owner-device runs. Neither requires untrusted public-PR execution.
 
 ## Optional credential-free Colab preflight (8 December 2026)
 
-Owner-directed adoption of the central [optional Colab preflight](https://github.com/edithatogo/repository-standards/blob/e741eac136357241582eb059de755d9da7ea64b4/.github/workflows/colab-qualification-preflight.yml) from [PR #389](https://github.com/edithatogo/repository-standards/pull/389). The central workflow is manual, not reusable via workflow_call; the [local consumer copy](../.github/workflows/colab-qualification-preflight.yml) changes only the repository guard (stable repository ID and current slug) and uses the already-pinned repository-local harden-runner action. Retain the central exact Liquid qualification source and three fixed credential-free fake-boundary suites; no fork edits or new client implementation.
+Owner-directed adoption of the central [optional Colab
+preflight](https://github.com/edithatogo/repository-standards/blob/e741eac136357241582eb059de755d9da7ea64b4/.github/workflows/colab-qualification-preflight.yml)
+from [PR #389](https://github.com/edithatogo/repository-standards/pull/389). The
+central workflow is manual, not reusable via workflow_call; the [local consumer
+copy](../.github/workflows/colab-qualification-preflight.yml) changes only the
+repository guard (stable repository ID and current slug) and uses the
+already-pinned repository-local harden-runner action. Retain the central exact
+Liquid qualification source and three fixed credential-free fake-boundary
+suites; no fork edits or new client implementation.
 
 Disabled by default. After exact-head hosted source checks, independent review
 and receiving-main acceptance, an owner may explicitly set the Actions
@@ -124,4 +171,13 @@ inherited workflow. Successful execution qualifies only this credential-free
 contract replay; it does not install or qualify the live google-colab-cli,
 actual accelerator, cohort preprocessing or any scientific result.
 
-A real Colab consumer requires separate review of the maintained client/API and hash-locked dependencies, exact protected source, least-privilege credentials, an independently enforceable no-expenditure or explicitly authorized spend policy, serial allocation and exact owned-runtime teardown/read-back. Do not invoke the Liquid fork's live campaign from this repository, pass private cohort manifests or patient data to Colab, alter publication workflows, or replace eligible hosted/local scientific execution on the basis of this preflight. Follow the central [adoption and live hold contract](https://github.com/edithatogo/repository-standards/blob/e741eac136357241582eb059de755d9da7ea64b4/docs/optional-colab-qualification.md). No live preflight execution or consumer admission is claimed at source staging.
+A real Colab consumer requires separate review of the maintained client/API and
+hash-locked dependencies, exact protected source, least-privilege credentials,
+an independently enforceable no-expenditure or explicitly authorized spend
+policy, serial allocation and exact owned-runtime teardown/read-back. Do not
+invoke the Liquid fork's live campaign from this repository, pass private cohort
+manifests or patient data to Colab, alter publication workflows, or replace
+eligible hosted/local scientific execution on the basis of this preflight.
+Follow the central [adoption and live hold
+contract](https://github.com/edithatogo/repository-standards/blob/e741eac136357241582eb059de755d9da7ea64b4/docs/optional-colab-qualification.md).
+No live preflight execution or consumer admission is claimed at source staging.

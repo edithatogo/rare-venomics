@@ -1,6 +1,15 @@
 # Reference data, hosting and reuse
 
-**Decision review: 22 November 2026.** These are source, bounded public-source qualification and architecture decisions; no patient files, ontology snapshots or derived results were uploaded. Public access, source research reuse, source redistribution, institutional analysis admission and artifact-specific cloud hosting are separate questions. Use the [source/intake policy](source-access-ethics.md), [rights synthesis](dataset-rights.md) and [per-accession rights register](registries/dataset-rights.json) together; none substitutes for the separate [file-integrity receipt](qualification/initial-source-receipt.md) or the applicable institutional determination.
+**Decision review: 22 November 2026.** These are source, bounded public-source
+qualification and architecture decisions; no patient files, ontology snapshots
+or derived results were uploaded. Public access, source research reuse, source
+redistribution, institutional analysis admission and artifact-specific cloud
+hosting are separate questions. Use the [source/intake
+policy](source-access-ethics.md), [rights synthesis](dataset-rights.md) and
+[per-accession rights register](registries/dataset-rights.json) together; none
+substitutes for the separate [file-integrity
+receipt](qualification/initial-source-receipt.md) or the applicable
+institutional determination.
 
 ## Keep the medallion structure small
 
@@ -13,7 +22,13 @@ rights or require three services, databases or Hugging Face repositories.
 | Silver | QC-qualified matrices, participant–specimen–assay map, masks, harmonised feature and ontology tables | Patient-level beta/M values and rare phenotype/variant combinations remain human molecular information. Parquet conversion or pseudonyms do not make them anonymous. Publish only approved, appropriately minimised projections |
 | Gold | Frozen contrasts, effect/uncertainty tables, benchmark receipts, aggregate findings and manuscript figures | Preferred first public output after disclosure and rights review. A tiny stratum or identifying combination can remain sensitive even in a results table; synthetic fixtures are a useful openly reproducible alternative |
 
-**Hugging Face is technically suitable** for versioned Parquet tables and other dataset files. It is not automatically an approved custodian for every human-data source, and a private or gated repository is not a substitute for permission, consent scope or institutional cloud approval. Keep raw files in their original formats; use Parquet for metadata and results and a labelled matrix format where appropriate. Retain the [interchange contract](interoperability.md).
+**Hugging Face is technically suitable** for versioned Parquet tables and other
+dataset files. It is not automatically an approved custodian for every
+human-data source, and a private or gated repository is not a substitute for
+permission, consent scope or institutional cloud approval. Keep raw files in
+their original formats; use Parquet for metadata and results and a labelled
+matrix format where appropriate. Retain the [interchange
+contract](interoperability.md).
 
 The [Hub Terms](https://huggingface.co/terms-of-service) require the uploader to
 have the rights to post the content and grant hosting/service rights; public
@@ -131,7 +146,19 @@ composition remain essential. A blood ontology term cannot estimate cell
 proportions, and an annotated regulatory target is not a measured expression
 change.
 
-**Bounded continuation, 25 November:** T01.09b now implements and tests optional `--hgnc` input to the existing [`ontology-context` consumer](../tools/catalogue/README.md) for the five disease-reference genes. The official [2026-10-06 complete and withdrawn archives](https://www.genenames.org/download/archive/) are byte-qualified under [HGNC CC0 terms](https://www.genenames.org/about/license/); the [source and consumer receipt](qualification/hgnc-context-2026-11-25.md) records passed focused tests and actual five-gene replay, with strict/hook/hosted receiving status kept separate. Exact Approved ID/current-symbol joins avoid alias ambiguity. HGNC-declared Entrez/Ensembl crossrefs remain source assertions, without transcript/build, gene-mechanism or patient-phenotype qualification. The historical three-input mode and wider T01.09b admission requirements remain unchanged.
+**Bounded continuation, 25 November:** T01.09b now implements and tests optional
+`--hgnc` input to the existing [`ontology-context`
+consumer](../tools/catalogue/README.md) for the five disease-reference genes.
+The official [2026-10-06 complete and withdrawn
+archives](https://www.genenames.org/download/archive/) are byte-qualified under
+[HGNC CC0 terms](https://www.genenames.org/about/license/); the [source and
+consumer receipt](qualification/hgnc-context-2026-11-25.md) records passed
+focused tests and actual five-gene replay, with strict/hook/hosted receiving
+status kept separate. Exact Approved ID/current-symbol joins avoid alias
+ambiguity. HGNC-declared Entrez/Ensembl crossrefs remain source assertions,
+without transcript/build, gene-mechanism or patient-phenotype qualification. The
+historical three-input mode and wider T01.09b admission requirements remain
+unchanged.
 
 | Resource / kind | Consumer and priority | Source, rights and semantic boundary |
 | --- | --- | --- |

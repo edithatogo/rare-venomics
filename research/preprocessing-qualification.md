@@ -16,7 +16,7 @@ reference independently selects/unions them and never reads C pipeline values.
 ## Exact boundary
 
 | Item | Contract |
-|---|---|
+| --- | --- |
 | C engine | SeSAMe2 2.3.2 at `f6713747181764e0b7a97b64c3c0d52ab9d82703` |
 | Decoder/library | Its YAME gitlink `e1e7b38e9f3b67981a78b1116e7312864677d69d` |
 | Array assets | InfiniumAnnotation v8.5 at `678acbeddfb746c1ddfa24c5c1ca9f5197a61ee2`, HM450, hg38 |

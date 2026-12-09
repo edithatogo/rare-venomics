@@ -22,30 +22,31 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
         with:
           egress-policy: audit
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-      # Qualification only; receive the central correction before adopting its final pin.
-      - uses: edithatogo/repository-standards/.github/actions/universal-health@e07e486553a6f42d4a5a80b6152484db29c7566d
+      # Accepted central gitlink and exact immutable-Markdown applicability.
+      - uses: edithatogo/repository-standards/.github/actions/universal-health@b1f868fb7cefa8021c1fa53a067e66be30df5288
         with:
           reviewed-gitlink: '.agents/plugins/conductor@6e8f9a860bcdd6a2c423473c12e745200688c633'
+          reviewed-immutable-markdown: '.github/health-immutable-markdown.json'
   zizmor:
     name: Workflow security qualification
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
         with:
           egress-policy: audit
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
       - name: Audit tracked workflow definitions without elevated SARIF privileges
-        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1  # v0.9.2
         with:
           version: '1.33.1'
           advanced-security: 'false'

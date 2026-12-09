@@ -1,24 +1,68 @@
 # Minimal cross-language interoperability contract
 
-**Ponytail decision: approve** file-based Arrow/Parquet interchange for tabular metadata, provenance and results. Follow **Rust > Julia > Python > R** among suitable implementations; no language permanently owns a scientific stage. Julia/Bioconductor can remain reference or fallback methods while an existing Rust candidate is qualified. See [selection policy](language-dependency-triage.md).
+**Ponytail decision: approve** file-based Arrow/Parquet interchange for tabular
+metadata, provenance and results. Follow **Rust > Julia > Python > R** among
+suitable implementations; no language permanently owns a scientific stage.
+Julia/Bioconductor can remain reference or fallback methods while an existing
+Rust candidate is qualified. See [selection
+policy](language-dependency-triage.md).
 
-1. When an admitted source is downloaded, preserve original GEO data files without conversion in local Bronze, with SHA256 and licence/access state. Public Bronze can contain source links/checksum manifests; it does not require mirroring participant files. Apply the separate [hosting and redistribution decision](resources-hosting-reuse.md) before any Hugging Face release.
-2. Store sample, assay, ontology and feature annotations as typed Parquet. Use the chosen Polars/DataFusion/DuckDB route for local joins; do not maintain duplicate engines for the same stage. Record exact `study_id`, `sample_id`, `feature_id` and reference genome.
-3. Keep methylation beta/M matrices as labelled dense or chunked matrices when appropriate; do not melt all CpGs to a gigantic long table simply to use Parquet.
-4. Emit analytical effects and uncertainty as small stable Parquet outputs, with units and finite/missing semantics documented. Distinguish beta differences, M-value contrasts, ordinary coefficient SEs, moderated SEs and unscaled design factors. A field called `lfcSE` is not sufficient evidence of its meaning; see the [source audit](methylation-backend-audit.md).
-5. Before using new language backends, **later** run one cross-language synthetic round trip, asserting same identifiers, order mapping, nulls, types, numbers and hashes. A file's read success alone is not numerical equivalence.
-6. Prefer file-based process boundaries. Defer custom `extendr`/`jlrs`/`PyO3` bindings, in-process embedding and service APIs until profiling or failure isolation justify them.
+1. When an admitted source is downloaded, preserve original GEO data files
+   without conversion in local Bronze, with SHA256 and licence/access state.
+   Public Bronze can contain source links/checksum manifests; it does not
+   require mirroring participant files. Apply the separate [hosting and
+   redistribution decision](resources-hosting-reuse.md) before any Hugging Face
+   release.
+2. Store sample, assay, ontology and feature annotations as typed Parquet. Use
+   the chosen Polars/DataFusion/DuckDB route for local joins; do not maintain
+   duplicate engines for the same stage. Record exact `study_id`, `sample_id`,
+   `feature_id` and reference genome.
+3. Keep methylation beta/M matrices as labelled dense or chunked matrices when
+   appropriate; do not melt all CpGs to a gigantic long table simply to use
+   Parquet.
+4. Emit analytical effects and uncertainty as small stable Parquet outputs, with
+   units and finite/missing semantics documented. Distinguish beta differences,
+   M-value contrasts, ordinary coefficient SEs, moderated SEs and unscaled
+   design factors. A field called `lfcSE` is not sufficient evidence of its
+   meaning; see the [source audit](methylation-backend-audit.md).
+5. Before using new language backends, **later** run one cross-language
+   synthetic round trip, asserting same identifiers, order mapping, nulls,
+   types, numbers and hashes. A file's read success alone is not numerical
+   equivalence.
+6. Prefer file-based process boundaries. Defer custom `extendr`/`jlrs`/`PyO3`
+   bindings, in-process embedding and service APIs until profiling or failure
+   isolation justify them.
 
-**Practical metadata contract (proposal, not implemented):** study/accession, participant identity confidence, sample/assay IDs, tissue, batch, disease OMIM/MONDO ID, HPO evidence source, raw rights, provenance pointer, array version, reference genome, feature ID, M-value vs beta-value flag, adjusted effect estimates, uncertainty, originating model version.
+**Practical metadata contract (proposal, not implemented):** study/accession,
+participant identity confidence, sample/assay IDs, tissue, batch, disease
+OMIM/MONDO ID, HPO evidence source, raw rights, provenance pointer, array
+version, reference genome, feature ID, M-value vs beta-value flag, adjusted
+effect estimates, uncertainty, originating model version.
 
-**Lakehouse decision:** local Bronze / Silver / Gold logical folders and typed outputs are enough. No Delta, Iceberg, Fabric, Spark, Databricks, catalog service or streaming until actual collaboration, scale or lineage demands them.
+**Lakehouse decision:** local Bronze / Silver / Gold logical folders and typed
+outputs are enough. No Delta, Iceberg, Fabric, Spark, Databricks, catalog
+service or streaming until actual collaboration, scale or lineage demands them.
 
-**Precision decision:** qualify the actual production export and import path, not only an internal float64 test helper. SeSAMe2's compact beta and text exports have different precision from its R-comparison helper. Beta values near 0/1 can magnify rounding on conversion to M values; record clipping/offset rules and test effects, SEs and inferential tails after the full round trip. Arrow preserves a declared number type; it cannot restore information already rounded upstream.
+**Precision decision:** qualify the actual production export and import path,
+not only an internal float64 test helper. SeSAMe2's compact beta and text
+exports have different precision from its R-comparison helper. Beta values near
+0/1 can magnify rounding on conversion to M values; record clipping/offset rules
+and test effects, SEs and inferential tails after the full round trip. Arrow
+preserves a declared number type; it cannot restore information already rounded
+upstream.
 
 ## Replaceable backend decision
 
-See [language-agnostic scientific backend qualification](backend-replacement-policy.md). Portability requires a **scientific contract** (estimand, controls, QC, numeric semantics, FDR, provenance), not a generic runtime plugin interface. The default orchestration is a small number of isolated command-line stages writing typed artifacts. Replacement from R or Julia by Rust is permitted only after exact-input numerical comparison, public cohort and simulation-based statistical qualification, and acceptable measured resource/deployment/maintenance costs. A speed advantage is not the only valid reason to select Rust. No such benchmark has yet been run.
-
+See [language-agnostic scientific backend
+qualification](backend-replacement-policy.md). Portability requires a
+**scientific contract** (estimand, controls, QC, numeric semantics, FDR,
+provenance), not a generic runtime plugin interface. The default orchestration
+is a small number of isolated command-line stages writing typed artifacts.
+Replacement from R or Julia by Rust is permitted only after exact-input
+numerical comparison, public cohort and simulation-based statistical
+qualification, and acceptable measured resource/deployment/maintenance costs. A
+speed advantage is not the only valid reason to select Rust. No such benchmark
+has yet been run.
 
 ## 7 December 2026 — standards selection and receiving boundaries
 
@@ -29,7 +73,7 @@ No new dependency, vocabulary download, external service or clinical row is
 required for the current engineering increment.
 
 | Boundary / owner | Selected direction and official source | Receiving rule |
-|---|---|---|
+| --- | --- | --- |
 | Clinical events, encounters, treatment and observations (V01) | [OMOP CDM 5.5](https://ohdsi.github.io/CommonDataModel/cdm55.html), [release announcement](https://forums.ohdsi.org/t/omop-cdm-v5-5-release/25881), [conventions](https://ohdsi.github.io/CommonDataModel/dataModelConventions.html) | A clinical export is a projection of an admitted, source-reconciled local event ledger; not the authoritative narrative or evidence store. Use released v5.5 DDL when an actual consumer exists; retain compatibility with supported v5.4 fields when needed. |
 | Clinical terminology (V01/T01) | [OHDSI vocabularies](https://ohdsi.github.io/BookOfOhdsi-2ndEdition/representation/vocabularies.html); SNOMED CT, LOINC, RxNorm and standard units where supported | Retain original code/system/version and literal, exact mapping evidence, target domain, mapping date and uncertainty; require active Standard Concept and valid relationships from pinned, lawfully obtained Athena release. Do not invent IDs, equate local codes to US codes, or redistribute licensed vocabularies. Preserve Australian ICD-10-AM/ACHI and AR-DRG versions as source fields where actually recorded; no fabricated billing/diagnosis codes. |
 | Rare disease phenotype and genotype (T01/T05/T06) | [GA4GH Phenopackets v2](https://phenopacket-schema.readthedocs.io/en/latest/schema.html), [VRS](https://vrs.ga4gh.org/en/latest/), source HGVS, MONDO/HPO/HGNC and original molecular classification | Export observed phenotypes, excluded findings, biosamples, interpretations and age/time precision only when supported. Never instantiate an individual phenotype from a disease annotation. Preserve assembly, accession/version, alleles, transcript and source classification; use validated variant normalisation, not ad hoc string matching. |
@@ -80,15 +124,40 @@ all new features. Synthetic routing does not establish CDM conformance.
 No patient-level source, vocabulary archive, clinical text or CDM table is
 downloaded, published or processed by this change.
 
-
 ### V01 — bounded vocabulary receiving preflight (2026-12-07)
 
-The [OMOP vocabulary conventions](https://ohdsi.github.io/CommonDataModel/dataModelConventions.html) and [CDM 5.5 field definitions](https://ohdsi.github.io/CommonDataModel/cdm55.html) govern the selected mapping rows. The local `scripts/omop_vocabulary.py` preflight checks exact source vocabulary/code, release-date validity, explicit active Maps to relationships, target standard status and target domain. Multiple targets, Maps to value, inactive or missing concepts, inconsistent standard self-maps, and duplicate relationships remain explicitly held. An inactive source is conservatively held; historical replacement requires a separate reviewed rule. No implicit punctuation/case normalisation, fabricated concept ID, equivalence claim or one-to-many expansion is permitted. A release date is not a clinical event date.
+The [OMOP vocabulary
+conventions](https://ohdsi.github.io/CommonDataModel/dataModelConventions.html)
+and [CDM 5.5 field
+definitions](https://ohdsi.github.io/CommonDataModel/cdm55.html) govern the
+selected mapping rows. The local `scripts/omop_vocabulary.py` preflight checks
+exact source vocabulary/code, release-date validity, explicit active Maps to
+relationships, target standard status and target domain. Multiple targets, Maps
+to value, inactive or missing concepts, inconsistent standard self-maps, and
+duplicate relationships remain explicitly held. An inactive source is
+conservatively held; historical replacement requires a separate reviewed rule.
+No implicit punctuation/case normalisation, fabricated concept ID, equivalence
+claim or one-to-many expansion is permitted. A release date is not a clinical
+event date.
 
-For the existing `clinical_cdm_route.py` boundary, a candidate mapping's target domain may be supplied to the receiving rule only after source-code evidence and the complete, lawful vocabulary slice (including all matching concepts and outgoing mappings) are checked. A held mapping is not an invitation to use the source domain or invent an unknown code. The caller owns snapshot provenance and slice completeness. No actual Athena release, patient data, terminology service, CDM records or scientific inference is included. Composite mappings, units, numeric conversions, referential constraints and data quality checks against an admitted source remain distinct receiving work.
+For the existing `clinical_cdm_route.py` boundary, a candidate mapping's target
+domain may be supplied to the receiving rule only after source-code evidence and
+the complete, lawful vocabulary slice (including all matching concepts and
+outgoing mappings) are checked. A held mapping is not an invitation to use the
+source domain or invent an unknown code. The caller owns snapshot provenance and
+slice completeness. No actual Athena release, patient data, terminology service,
+CDM records or scientific inference is included. Composite mappings, units,
+numeric conversions, referential constraints and data quality checks against an
+admitted source remain distinct receiving work.
 
-Development-container receipt: Python 3.13.5 / coverage 7.13.3; invented vocabulary fixtures only. Missing module and then malformed relationship IDs reproduced failures before implementation/fix. Final command: `PYTHONPATH=scripts python -m coverage run --branch --source=omop_vocabulary -m unittest discover -s scripts/tests -p test_omop_vocabulary.py -q`, then `python -m coverage report -m`. Nine tests passed; 67/67 statements and 26/26 branches in the selected module. Full exact-tree hosted checks, independent review and receiving-main verification remain required. No admission or qualification gate changes.
-
+Development-container receipt: Python 3.13.5 / coverage 7.13.3; invented
+vocabulary fixtures only. Missing module and then malformed relationship IDs
+reproduced failures before implementation/fix. Final command:
+`PYTHONPATH=scripts python -m coverage run --branch --source=omop_vocabulary -m unittest discover -s scripts/tests -p test_omop_vocabulary.py -q`,
+then `python -m coverage report -m`. Nine tests passed; 67/67 statements and
+26/26 branches in the selected module. Full exact-tree hosted checks,
+independent review and receiving-main verification remain required. No admission
+or qualification gate changes.
 
 ### V01 — synthetic numeric measurement receiving slice (7 December 2026)
 
@@ -137,7 +206,17 @@ No new runtime dependency. Local Ruff and full pinned toolchain unavailable;
 require current-base native-hook/strict/privacy/provider checks, exact-head
 review and receiving-main verification. No changes to V01's scientific gates.
 
-**Measurement formatting successor, 7 December.** [Strict CI 47805953134](https://github.com/edithatogo/rare-venomics/actions/runs/47805953134) failed solely python-format; actual downloaded artifact 16052064879 (193,061 bytes, SHA-256 182e68cb4c78d325537d35ac2a174809622455f0fc32ea8c7b711ff314f74556; ZIP CRC pass) identifies only test_omop_measurement.py. Explicit multiline fixture arguments and named mapping pairs; no production code or fixture value change. Re-executed all 20 OMOP tests with Python 3.13.5 and branch coverage: 167/167 statements and 72/72 branches. Exact tested test blob 48130813f9d5934fce0e4159b7e230e48dbfbe01. Pinned Ruff still unavailable locally; fresh hosted formatting and all other checks/review required. Preserve prior failure.
+**Measurement formatting successor, 7 December.** [Strict CI
+47805953134](https://github.com/edithatogo/rare-venomics/actions/runs/47805953134)
+failed solely python-format; actual downloaded artifact 16052064879 (193,061
+bytes, SHA-256 182e68cb4c78d325537d35ac2a174809622455f0fc32ea8c7b711ff314f74556;
+ZIP CRC pass) identifies only test_omop_measurement.py. Explicit multiline
+fixture arguments and named mapping pairs; no production code or fixture value
+change. Re-executed all 20 OMOP tests with Python 3.13.5 and branch coverage:
+167/167 statements and 72/72 branches. Exact tested test blob
+48130813f9d5934fce0e4159b7e230e48dbfbe01. Pinned Ruff still unavailable locally;
+fresh hosted formatting and all other checks/review required. Preserve prior
+failure.
 
 ### 7 December — bounded routing and OMOP receiving reconciliation
 
@@ -145,7 +224,7 @@ The [engineering receiving archive](../conductor/archive/engineering_receiving_2
 binds the actual code/test objects and receiving outcomes. #135's original
 main run 47793251817 failed rust-advisories; #138's narrowly scoped security
 repair passed main run 47797316048 with both router/test blobs unchanged.
-#137's vocabulary/measurement main run 47809738270 passed on attempt 2;
+\#137's vocabulary/measurement main run 47809738270 passed on attempt 2;
 the original history-scan failure and fixture-correction evidence remain
 preserved. Earlier candidate and formatting notes are historical.
 
@@ -158,4 +237,17 @@ each existing consumer and all source/use, institutional and N1 gates.
 
 ## 9 December — assay-aware and borrowed numerical interfaces
 
-The [system architecture](methylation-system-architecture.md) defines one identity/status/provenance envelope with separate array, short-read count and long-read modification payloads. The [workspace proposal](contracts/sesame-rs-workspace.md) provides requested meth-* crates and checked faer borrowed views. Use exact compatible FP64 contiguous slice for existing named limma v1, integer count-aware inference for sequencing; do not flatten counts to M-values. Arrow validity, IEEE NaN, masked/no-call/unmeasured/structural status and original observations remain distinct. R SigDF/RGChannelSet, SummarizedExperiment/BSseq, Python AnnData/H5AD, Arrow/Parquet and optional Zarr require actual axis/roundtrip/copy qualification. Keep file-based exchange until direct link is qualified. Per-observation precision weights are separately calibrated M-scale data, not detection p or arbitrary posterior variance; current named v1 cannot consume them. No implicit FFI, mandatory heavy dependency or scientific contract change.
+The [system architecture](methylation-system-architecture.md) defines one
+identity/status/provenance envelope with separate array, short-read count and
+long-read modification payloads. The [workspace
+proposal](contracts/sesame-rs-workspace.md) provides requested meth-* crates and
+checked faer borrowed views. Use exact compatible FP64 contiguous slice for
+existing named limma v1, integer count-aware inference for sequencing; do not
+flatten counts to M-values. Arrow validity, IEEE NaN,
+masked/no-call/unmeasured/structural status and original observations remain
+distinct. R SigDF/RGChannelSet, SummarizedExperiment/BSseq, Python AnnData/H5AD,
+Arrow/Parquet and optional Zarr require actual axis/roundtrip/copy
+qualification. Keep file-based exchange until direct link is qualified.
+Per-observation precision weights are separately calibrated M-scale data, not
+detection p or arbitrary posterior variance; current named v1 cannot consume
+them. No implicit FFI, mandatory heavy dependency or scientific contract change.

@@ -35,7 +35,10 @@ phenotype.
 
 ## Current readiness
 
-The following are bounded engineering or metadata milestones, not completed scientific studies. For the authoritative dependencies and newest evidence, follow [Conductor](conductor/index.md) and the [archive](conductor/archive/README.md).
+The following are bounded engineering or metadata milestones, not completed
+scientific studies. For the authoritative dependencies and newest evidence,
+follow [Conductor](conductor/index.md) and the
+[archive](conductor/archive/README.md).
 
 | Capability | Evidence and remaining limitation |
 | --- | --- |
@@ -55,7 +58,16 @@ passed and 164 scientific cells held. Full original-file acquisition across the
 29-accession inventory remains incomplete. Full T09 stays open for the canonical
 estate correction and observation of the scheduled trigger.
 
-**Next scientific gate:** the [Kabuki source and QC handoff](research/qualification/t02-qc-admission-handoff-2026-12-05.md) requires verified biological independence, molecular eligibility, sample and design QC, the selected method and execution route, and a frozen N1 protocol. The owner confirmed the institutional determination for current use on 8 December 2026; see the [current-use record](research/qualification/acquisition-admission-2026-12-08/institutional-current-use.json). GSE97362 and GSE116300 are candidate discovery/replication sources; GSE218186 is a conditional additional platform arm. The analogous clinical and animal evidence gates remain independent.
+**Next scientific gate:** the [Kabuki source and QC
+handoff](research/qualification/t02-qc-admission-handoff-2026-12-05.md) requires
+verified biological independence, molecular eligibility, sample and design QC,
+the selected method and execution route, and a frozen N1 protocol. The owner
+confirmed the institutional determination for current use on 8 December 2026;
+see the [current-use
+record](research/qualification/acquisition-admission-2026-12-08/institutional-current-use.json).
+GSE97362 and GSE116300 are candidate discovery/replication sources; GSE218186 is
+a conditional additional platform arm. The analogous clinical and animal
+evidence gates remain independent.
 
 ## Data and analytical architecture
 
@@ -70,7 +82,13 @@ standard boundaries, not universal production conformance.
 | **Silver** | Normalised identities, ontology mappings, clinical observations, specimen/assay relationships, eligibility and QC | Domain-specific contracts: OMOP CDM, GA4GH Phenopackets/VRS, native molecular matrices and Darwin Core as appropriate |
 | **Gold** | Versioned analytical outputs, effect estimates and uncertainty, evaluation and publication evidence | Named result families, explicit holds, manifests, figures and tables |
 
-GitHub contains code, reviewed metadata, contracts and reproducibility evidence; [Hugging Face](https://huggingface.co/datasets/edithatogo/rare-omics-atlas) stores only separately cleared data releases. Native molecular matrices stay in suitable formats rather than being forced into a clinical CDM. The existing [limma-rust](https://github.com/edithatogo/limma-rust) fork owns its numerical implementation; this repository owns exact input and receiving qualification. See the [integration contract](research/repository-integration.md).
+GitHub contains code, reviewed metadata, contracts and reproducibility evidence;
+[Hugging Face](https://huggingface.co/datasets/edithatogo/rare-omics-atlas)
+stores only separately cleared data releases. Native molecular matrices stay in
+suitable formats rather than being forced into a clinical CDM. The existing
+[limma-rust](https://github.com/edithatogo/limma-rust) fork owns its numerical
+implementation; this repository owns exact input and receiving qualification.
+See the [integration contract](research/repository-integration.md).
 
 ## Explore the project
 
@@ -85,7 +103,12 @@ GitHub contains code, reviewed metadata, contracts and reproducibility evidence;
 
 ## Development and reproducibility
 
-Use **Rust > Julia > Python > R** among scientifically appropriate implementations; retain established specialist engines and independent numerical oracles. Development uses the pinned toolchain and [hosted-first execution policy](research/local-development.md). Standard free GitHub-hosted runners are the default for eligible workloads; use an approved secure or official local fallback only where the workload genuinely requires it.
+Use **Rust > Julia > Python > R** among scientifically appropriate
+implementations; retain established specialist engines and independent numerical
+oracles. Development uses the pinned toolchain and [hosted-first execution
+policy](research/local-development.md). Standard free GitHub-hosted runners are
+the default for eligible workloads; use an approved secure or official local
+fallback only where the workload genuinely requires it.
 
 From a complete checkout:
 
@@ -103,11 +126,21 @@ checks, dependency advisories, coverage and actual pinned numerical exchange.
 Protected integration requires current-base checks, review and receiving-main
 verification.
 
-For contributions, follow [AGENTS.md](AGENTS.md), the [research operating procedure](conductor/workflow.md) and central [repository-standards](https://github.com/edithatogo/repository-standards). Keep related code, tests, documentation and Conductor changes together; retain evidence of failed and superseded attempts.
+For contributions, follow [AGENTS.md](AGENTS.md), the [research operating
+procedure](conductor/workflow.md) and central
+[repository-standards](https://github.com/edithatogo/repository-standards). Keep
+related code, tests, documentation and Conductor changes together; retain
+evidence of failed and superseded attempts.
 
 ## Licensing, data rights and research use
 
-Original project code in this repository is licensed under the [Apache License, Version 2.0](LICENSE) (`Apache-2.0`). Source data, terminology, third-party code and imported artifacts retain their own licences, notices and restrictions; this code licence does not relicense them. See [dataset rights](research/dataset-rights.md) and [source access and ethics](research/source-access-ethics.md). Public availability does not itself establish a right to redistribute or a determination of research ethics.
+Original project code in this repository is licensed under the [Apache License,
+Version 2.0](LICENSE) (`Apache-2.0`). Source data, terminology, third-party code
+and imported artifacts retain their own licences, notices and restrictions; this
+code licence does not relicense them. See [dataset
+rights](research/dataset-rights.md) and [source access and
+ethics](research/source-access-ethics.md). Public availability does not itself
+establish a right to redistribute or a determination of research ethics.
 
 Do not commit patient files, identifying clinical narratives, restricted source
 payloads or credentials. The project is not a clinical decision-support system.

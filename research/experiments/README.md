@@ -9,7 +9,9 @@ at execution. [source-dispositions.json](source-dispositions.json) maps all 29
 registered datasets and the additional retained sources to their actual object
 selection, source evidence and separate scientific requirements.
 
-The first loop is a received engineering acceptance exercise (actual [8 December receipt](../qualification/acquisition-admission-2026-12-08/README.md)): preserve reviewed inputs
+The first loop is a received engineering acceptance exercise (actual [8 December
+receipt](../qualification/acquisition-admission-2026-12-08/README.md)): preserve
+reviewed inputs
 on Hugging Face, verify and retrieve their immutable bytes, run existing
 receivers, preserve the actual outputs and interpretation, and verify the
 result release. It introduces no statistical method, clinical analysis or
@@ -60,7 +62,8 @@ verifiable preservation loop? These components already exist. The useful
 increment is immutable input arrival, complete retained outputs and a
 result-bound interpretation, including rejected and held outcomes.
 
-**N1 for the original received engineering loop:** use the seven reviewed registrations and the
+**N1 for the original received engineering loop:** use the seven reviewed
+registrations and the
 two named adapters in the plan. T07 uses the independent summary SHA-256
 `c31c0b0dd87c193b58af009206c7aa43125746cee00e425521944f6235bf3665`.
 The native input contains 28 files and 30,833 bytes, including 26 rows in the
@@ -108,7 +111,8 @@ requires actual transfer/read-back; registration alone is not completion.
 **Bounded engineering refinement:** preserve two additional, already identified
 PLOS supporting workbooks separately from the held proteomics SEARCH
 publication. Its exact selector has been recovered; public source-path handling
-needs a separately qualified transport. Preserve the five exact December catalogue outputs already acquired
+needs a separately qualified transport. Preserve the five exact December
+catalogue outputs already acquired
 by run `47859547649`, and direct the unchanged catalogue adapter to their four
 JSONL tables. This refresh tests integrity on the actual newer metadata; it does
 not infer new biological units or acquire the listed original files. The two
@@ -156,11 +160,15 @@ with target `hosted-pipeline`. It gates the exact current main on successful
 Strict CI, runs the locked tools, publishes registered eligible inputs,
 inventories immutable releases, downloads only compatible inputs, executes the
 ready cells and publishes the validated output bundle. Repository-scoped OIDC
-is confined to publication steps. The native workflow runs immediately after successful exact-main Strict CI and
-reconciles registered external arrivals every six hours (17 minutes past hours
-0, 6, 12 and 18 UTC); manual `hosted-pipeline` dispatch is also available.
-GitHub may delay scheduled starts. The inventory and successful-main trigger
-do not execute arbitrary newly arrived Hub content.
+is confined to publication steps. A main push starts a read-only wait for completed,
+successful exact-main Strict CI before the hosted publisher jobs can start.
+The same workflow reconciles registered external arrivals every six hours
+(17 minutes past hours 0, 6, 12 and 18 UTC); manual `hosted-pipeline` dispatch
+is also available. Failed, cancelled, unknown or timed-out prerequisites and
+source advancement block publication; rerun the existing publisher after
+verification or use its existing manual route. GitHub may delay scheduled
+starts. The inventory and main-push trigger do not execute arbitrary newly
+arrived Hub content.
 
 The transport entry points are `publish-inputs`, `inventory-inputs`,
 `download-input` and `publish-bundle` in `tools/hf-release/pipeline.py`;
@@ -179,7 +187,8 @@ changed runtime or environment contracts cannot reuse an older output.
 Historical bundles retain their original identity for read-only validation,
 and cannot satisfy the current definition after this change. These bindings
 cover the two existing engineering adapters; an actual scientific R/Bioconductor
-environment and production commands require their own qualification. CI retention is temporary;
+environment and production commands require their own qualification. CI
+retention is temporary;
 completed preservation additionally requires the observed Hub read-back.
 
 After the first actual loop, record an engineering **N2** interpretation:
@@ -195,10 +204,41 @@ N3 claim is selected by this engineering plan.
 
 ## 8 December — maximalist Bronze increment
 
-[Source queue](../qualification/bronze-methylation-acquisition-2026-12-08.json) selects six extra catalogue accessions and fourteen prior comparators for bounded actual source qualification. New storage-only registered release `2026-12-08-methylation-reference-leads` preserves source queue, three original nonindividual EpiSignaLR BED software reference files, MIT licence and notice; no patient/training data, raw arrays or sequence files. Exact byte pins and source-specific rights/hosting before further original-file transfers. No new scientific cell or automatic admission. Existing 16 historical releases unchanged. [Cross-measurement plan](../qualification/cross-measurement-integration-2026-12-08.md).
+[Source queue](../qualification/bronze-methylation-acquisition-2026-12-08.json)
+selects six extra catalogue accessions and fourteen prior comparators for
+bounded actual source qualification. New storage-only registered release
+`2026-12-08-methylation-reference-leads` preserves source queue, three original
+nonindividual EpiSignaLR BED software reference files, MIT licence and notice;
+no patient/training data, raw arrays or sequence files. Exact byte pins and
+source-specific rights/hosting before further original-file transfers. No new
+scientific cell or automatic admission. Existing 16 historical releases
+unchanged. [Cross-measurement
+plan](../qualification/cross-measurement-integration-2026-12-08.md).
 
 ## Optional accelerator experiments (9 December)
 
-[Execution profiles](execution-profiles.json) define CPU (existing default), high-RAM CPU, CUDA and TPU **planning candidates**, with live Colab routes held. They are intentionally not yet executable by `pipeline.json` or its current consumers. Use the [dependency capability decisions](../language-dependency-triage.md#9-december-2026--optional-accelerator-capability-and-execution-decisions) and [actual CPU baseline](../qualification/accelerator-cpu-baseline-2026-12-09.json). Reuse the central optional preflight and separate protected live-consumer contract; no default accelerator, uncontrolled fallback/retry, paid allocation or cohort transfer.
+[Execution profiles](execution-profiles.json) define CPU (existing default),
+high-RAM CPU, CUDA and TPU **planning candidates**, with live Colab routes held.
+They are intentionally not yet executable by `pipeline.json` or its current
+consumers. Use the [dependency capability
+decisions](../language-dependency-triage.md#9-december-2026--optional-accelerator-capability-and-execution-decisions)
+and [actual CPU
+baseline](../qualification/accelerator-cpu-baseline-2026-12-09.json). Reuse the
+central optional preflight and separate protected live-consumer contract; no
+default accelerator, uncontrolled fallback/retry, paid allocation or cohort
+transfer.
 
-A future eligible comparison binds the profile bytes, workload code, exact source/fixture/model/lock hashes, actual backend/device/precision and resource measurements into the existing versioned experiment definition and attempt. Freeze a CPU reference and scientific method before comparison. Separate compilation, I/O, cold/warm compute, peak host/device/disk and attributable cost (unknown is null). Record numerical discrepancies, negative/held results, actual owned-runtime release, and source/disclosure limits. Reuse the existing evidence envelope/diagram renderer and trusted publisher; only selected manifest-bound aggregate/synthetic output artifacts may be published and read back. Do not expand the existing input graph, add arbitrary executable inputs, or let accelerator outputs trigger themselves. A new optional consumer or release requires its existing owner's bounded implementation/review. The normalized retrospective CPU receipt is a proposed retention object, not an observed new Hub release.
+A future eligible comparison binds the profile bytes, workload code, exact
+source/fixture/model/lock hashes, actual backend/device/precision and resource
+measurements into the existing versioned experiment definition and attempt.
+Freeze a CPU reference and scientific method before comparison. Separate
+compilation, I/O, cold/warm compute, peak host/device/disk and attributable cost
+(unknown is null). Record numerical discrepancies, negative/held results, actual
+owned-runtime release, and source/disclosure limits. Reuse the existing evidence
+envelope/diagram renderer and trusted publisher; only selected manifest-bound
+aggregate/synthetic output artifacts may be published and read back. Do not
+expand the existing input graph, add arbitrary executable inputs, or let
+accelerator outputs trigger themselves. A new optional consumer or release
+requires its existing owner's bounded implementation/review. The normalized
+retrospective CPU receipt is a proposed retention object, not an observed new
+Hub release.

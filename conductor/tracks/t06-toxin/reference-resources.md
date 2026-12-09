@@ -1,13 +1,37 @@
 # T06 cross-condition clinical reference resources — planning assessment
 
-Reviewed 6 December 2026 for [issue #117](https://github.com/edithatogo/rare-venomics/issues/117). Owner requests inclusion of **every previously proposed resource** in the assessment, including taxon-specific sources and the full ClinPGx ecosystem, not implementation of the resources now. This is a literature/landing-page and documentation review, not a systematic source census, actual data acquisition, clinical admission, software installation or verified licensing of data files. Use existing T08 source receipts, T01 human annotation conventions, V01 clinical records/outcomes and V02 taxonomy/reference ownership. Do not fork, mirror or create a second source catalogue. Assess each source independently; retain unavailable/rights-held/overlapping sources in the inventory with an explicit disposition. Only implement a receiver for a named admitted consumer after separate approval to proceed with implementation. This document is the source plan for `T06.toxicology_sources`; the existing milestone graph remains the scheduler.
+Reviewed 6 December 2026 for
+[issue #117](https://github.com/edithatogo/rare-venomics/issues/117). Owner
+requests inclusion of **every previously proposed resource** in the assessment,
+including taxon-specific sources and the full ClinPGx ecosystem, not
+implementation of the resources now. This is a literature/landing-page and
+documentation review, not a systematic source census, actual data acquisition,
+clinical admission, software installation or verified licensing of data files.
+Use existing T08 source receipts, T01 human annotation conventions, V01 clinical
+records/outcomes and V02 taxonomy/reference ownership. Do not fork, mirror or
+create a second source catalogue. Assess each source independently; retain
+unavailable/rights-held/overlapping sources in the inventory with an explicit
+disposition. Only implement a receiver for a named admitted consumer after
+separate approval to proceed with implementation. This document is the source
+plan for `T06.toxicology_sources`; the existing milestone graph remains the
+scheduler.
 
 ## A. ClinPGx/PharmGKB ecosystem
 
-The [ClinPGx overview](https://www.clinpgx.org/page/overview) and [29 July 2025 launch announcement](https://blog.clinpgx.org/pharmgkb-is-now-clinpgx/) identify PharmGKB, CPIC and PharmCAT as the founding projects. ClinPGx replaced the PharmGKB website; retain legacy PharmGKB IDs as provenance, not a second independent data source. PharmVar, ClinGen, ClinVar, CIViC, DPWG and regulatory agencies are related/interoperable sources, not all the same organisation. [PharmCAT documentation](https://pharmcat.clinpgx.org/) confirms legacy code/distribution names remain. The [4 March 2026 CPIC API notice](https://blog.clinpgx.org/updates-to-the-cpic-database-and-api/) says CPIC's database releases and API remain distinct technical surfaces despite the portal integration; schema naming changes may affect consumers.
+The [ClinPGx overview](https://www.clinpgx.org/page/overview) and [29 July 2025
+launch announcement](https://blog.clinpgx.org/pharmgkb-is-now-clinpgx/) identify
+PharmGKB, CPIC and PharmCAT as the founding projects. ClinPGx replaced the
+PharmGKB website; retain legacy PharmGKB IDs as provenance, not a second
+independent data source. PharmVar, ClinGen, ClinVar, CIViC, DPWG and regulatory
+agencies are related/interoperable sources, not all the same organisation.
+[PharmCAT documentation](https://pharmcat.clinpgx.org/) confirms legacy
+code/distribution names remain. The [4 March 2026 CPIC API
+notice](https://blog.clinpgx.org/updates-to-the-cpic-database-and-api/) says
+CPIC's database releases and API remain distinct technical surfaces despite the
+portal integration; schema naming changes may affect consumers.
 
 | Resource / primary documentation | Actual contribution | Planned use and insight | Key boundary |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | [ClinPGx curated evidence](https://www.clinpgx.org/page/pgkbOverview) | Individual study variant annotations; summary annotations (formerly clinical annotations); clinical guidelines; regulatory labels; VIP gene summaries; drug-centred pathways. | Separate individual study evidence from aggregated assertions; compare reported human adverse reactions and evidence strength across clinical conditions. | Preserve study, phenotype, allele, evidence level and uncertainty. Summary and its underlying papers are dependent, not replicate observations. |
 | [ClinPGx pharmacogene tables](https://www.clinpgx.org/page/pgxGeneRef) | Allele definitions, functional assignments, phenotype and diplotype–phenotype tables, frequency tables, identifiers, example CDS tables and workflow diagrams. | Human reference nomenclature, genotype–phenotype reproducibility, population coverage and reporting conventions; compare with rare-disease functional classifications. | Predicted function differs from observed phenotype. CDS examples are not approved local clinical rules. Population grouping is not personal ancestry or a disease risk estimate. |
 | [ClinPGx API](https://api-beta.clinpgx.org/), [downloads](https://www.clinpgx.org/downloads), [data usage policy](https://www.clinpgx.org/page/dataUsagePolicy) | REST JSON for annotations and reference entities; bulk release archives reported by [KG-Registry](https://kghub.org/kg-registry/resource/clinpgx/clinpgx.html). The beta API documents changing contracts and rate limits. | Prefer a versioned, rights-cleared small release or existing source metadata references to a live integration. Use a dated source manifest and reconcile legacy IDs; later test actual schema/coverage for named human PGx consumer. | Direct downloads/terms pages were JavaScript-only in this review; registry reports CC BY-SA 4.0 for certain archives, not verified here for exact bytes. Verify data usage and share-alike obligations before retrieval/redistribution; no calls, notification to provider or automated collection now. |
@@ -22,10 +46,21 @@ The [ClinPGx overview](https://www.clinpgx.org/page/overview) and [29 July 2025 
 
 ## B. All previously proposed toxicology, venom and cross-condition references
 
-The [CTD 2027 update](https://doi.org/10.1093/nar/gkag1041) was published 23 October 2026. The [VenomZone resource survey](https://venomzone.expasy.org/10897) and [2025 VenomsBase vision paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC12259279/) document multiple complementary and overlapping reference sources with differing curation standards. Include each source, but restrict contemplated use to clinical/public-health evidence review, source citations, taxonomic identification, observed clinical outcomes and human medical genetics. No toxin sequence/structure acquisition, target linkage dataset, toxic potency ranking, mechanistic prediction, design/optimisation, or novel exposure experiments. A documented resource can remain in the plan even when its available content is outside this use boundary.
+The [CTD 2027 update](https://doi.org/10.1093/nar/gkag1041) was published 23
+October 2026. The [VenomZone resource
+survey](https://venomzone.expasy.org/10897) and [2025 VenomsBase vision
+paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC12259279/) document multiple
+complementary and overlapping reference sources with differing curation
+standards. Include each source, but restrict contemplated use to
+clinical/public-health evidence review, source citations, taxonomic
+identification, observed clinical outcomes and human medical genetics. No toxin
+sequence/structure acquisition, target linkage dataset, toxic potency ranking,
+mechanistic prediction, design/optimisation, or novel exposure experiments. A
+documented resource can remain in the plan even when its available content is
+outside this use boundary.
 
 | Resource / evidence | What it provides | Planned incorporation and question | Limit or disposition |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | [Comparative Toxicogenomics Database (CTD)](https://doi.org/10.1093/nar/gkag1041), [NIEHS catalogue](https://catalog.data.gov/dataset/comparative-toxicogenomics-database-ctd) | Curated and integrated environmental exposure, genetic/biological, phenotype and disease literature associations; includes inferred relationships. | T06/T08 source-linked clinical exposure/disease evidence and literature metadata; assess which human conditions and clinical endpoints have published evidence, with separate curation/inference status. | Direct CTD terms could not be retrieved in this review; hold acquisition/redistribution. Exposure-responsive expression is not inherited susceptibility; no mechanistic/target network integration. |
 | [T3DB](https://www.t3db.org/), [terms](https://www.t3db.ca/downloads) | Toxicological reference cards with chemical identifiers, synonyms, clinical information and citations, among other biological annotations. | Include all planned source assessment: V01/T08 compare clinical naming, exposure category and cited clinical literature with CTD and existing references. | Limit to clinical reference metadata; exclude target/mechanism/structure/sequence datasets and toxicity rankings. Commercial reuse/redistribution requires explicit permission according to its downloads page. |
 | [UniProt Tox-Prot](https://www.uniprot.org/help/Toxins) | Reviewed animal venom-protein annotations within Swiss-Prot, covering multiple taxa. | V02-owned source/reference identity, taxonomy and publication reconciliation; distinguish literature claims from observed patient exposure. Reuse existing UniProt convention, not a new data owner. | No sequence payload, molecular interaction or activity data integration. Annotation is not a clinical outcome or proof of species identification. Verify version and licence for any permitted metadata. |
@@ -41,18 +76,48 @@ The [CTD 2027 update](https://doi.org/10.1093/nar/gkag1041) was published 23 Oct
 
 ## C. Cross-condition research design and future incorporation
 
-The first useful comparison is **quality and coverage of clinical evidence**, not a pooled predictor. Preserve separate evidence levels for (1) clinically established pharmacogenomic assertions, (2) reported genetic associations, (3) clinical exposure/outcome observations, (4) expression/experimental study metadata, and (5) reference/taxonomy or literature-only records. Do not count shared citations, summary annotations or duplicated source records as independent observations. Clinical outcome terms use the existing qualified HPO/MONDO conventions where suitable; record source literal, mapping version, exact/broader/ambiguous/unmapped relationship. Consider drug and diagnostic nomenclature only after a real mapping gap. No generic knowledge-graph service.
+The first useful comparison is **quality and coverage of clinical evidence**,
+not a pooled predictor. Preserve separate evidence levels for (1) clinically
+established pharmacogenomic assertions, (2) reported genetic associations, (3)
+clinical exposure/outcome observations, (4) expression/experimental study
+metadata, and (5) reference/taxonomy or literature-only records. Do not count
+shared citations, summary annotations or duplicated source records as
+independent observations. Clinical outcome terms use the existing qualified
+HPO/MONDO conventions where suitable; record source literal, mapping version,
+exact/broader/ambiguous/unmapped relationship. Consider drug and diagnostic
+nomenclature only after a real mapping gap. No generic knowledge-graph service.
 
 | Future question | Existing owner and proposed comparison | Minimum evidence / decision |
-|---|---|---|
+| --- | --- | --- |
 | Which established human adverse-drug relationships have reproducible annotation, consistent guideline interpretation and population coverage? | T06 PGx benchmark; ClinPGx, CPIC, PharmCAT, PharmVar, ClinVar and gnomAD; compare source versions and independent reference labels. | Prespecified agreement, missing/ambiguous/no-call handling, source overlap, evidence-level disagreement; no patient recommendations. |
 | Which rare adverse reaction studies justify a new clinical genetics question? | T06 clinical susceptibility feasibility; ClinPGx literature, CTD clinical exposure/disease references and original clinical studies. | Ascertainment, linked genotype and clinical outcomes, controls, ancestry/confounding and independent validation; do not turn case reports into incidence estimates. |
 | Across clinical toxinology conditions, how much variability is attributable to differences in published phenotyping and exposure identification? | V01/V02 source work using all clinical and taxonomic reference resources in B. | Compare observed clinical endpoint definitions, attribution resolution, study populations and missingness; retain denominator and original citation. No pooled hazard or individual susceptibility score. |
 | Can evidence frameworks transfer across rare disease and medication-related phenotypes? | T01/T05/T06; ClinGen, ClinVar and ClinPGx. | Distinct clinical context, inheritance and assertion scope; do not equate disease pathogenicity and drug response. |
 | What study designs are missing for a valid human clinical response analysis? | T06 source feasibility; publication-level metadata and independently admitted clinical datasets. | Require joint human genotype, documented exposure and observed outcomes, method/rights/institutional/N0/N1 qualification and independent replication. Hold if unidentifiable. No new exposure or molecular experiments. |
 
-For each source at subsequent qualification: record dated source URL, resource type, exact release, stable reference IDs, source ownership, observed response/hash if acquired, rights/redistribution, data granularity, scope and excluded fields, provenance/overlap, intended clinical question, admission outcome and limitations. Reuse T08 and existing file-level exchange; do not pre-build a schema or adapter for every source. Review all rows even if the result is unavailable, excluded-content-only, overlapping, no real consumer or rights-held. Such dispositions are legitimate and do not make all sources mandatory dependencies of the narrow PGx benchmark. This planning review has not downloaded payloads, called data APIs, run software, changed data rights or executed any biological or clinical analysis.
+For each source at subsequent qualification: record dated source URL, resource
+type, exact release, stable reference IDs, source ownership, observed
+response/hash if acquired, rights/redistribution, data granularity, scope and
+excluded fields, provenance/overlap, intended clinical question, admission
+outcome and limitations. Reuse T08 and existing file-level exchange; do not
+pre-build a schema or adapter for every source. Review all rows even if the
+result is unavailable, excluded-content-only, overlapping, no real consumer or
+rights-held. Such dispositions are legitimate and do not make all sources
+mandatory dependencies of the narrow PGx benchmark. This planning review has not
+downloaded payloads, called data APIs, run software, changed data rights or
+executed any biological or clinical analysis.
 
 ## D. Owner continuation: preserve eligible reference snapshots on Hugging Face
 
-[Executed account and CPIC source receipt](../../../research/qualification/t06-hf-reuse-2026-12-06.md) reconciles the visible 112 Hub repositories, existing atlas/rare-disease/pharmacovigilance assets and first exact CPIC change-log/licence bytes. Prefer rights-cleared exact snapshots on the existing canonical dataset rather than new repositories or redundant copies. Retain source-linked Bronze when rights, data sensitivity, clinical-only scope, duplication, availability or storage justify it. Source decisions remain per object, and actual publication requires a reviewed release with verified transfer and read-back. The full CPIC SQL gzip download failed at DNS; no full database, PharmCAT execution or upload observed. The owner's later direction supersedes the previous planning-only restriction for eligible bounded increments, not the qualification, safety, rights or institutional gates.
+[Executed account and CPIC source
+receipt](../../../research/qualification/t06-hf-reuse-2026-12-06.md) reconciles
+the visible 112 Hub repositories, existing atlas/rare-disease/pharmacovigilance
+assets and first exact CPIC change-log/licence bytes. Prefer rights-cleared
+exact snapshots on the existing canonical dataset rather than new repositories
+or redundant copies. Retain source-linked Bronze when rights, data sensitivity,
+clinical-only scope, duplication, availability or storage justify it. Source
+decisions remain per object, and actual publication requires a reviewed release
+with verified transfer and read-back. The full CPIC SQL gzip download failed at
+DNS; no full database, PharmCAT execution or upload observed. The owner's later
+direction supersedes the previous planning-only restriction for eligible bounded
+increments, not the qualification, safety, rights or institutional gates.

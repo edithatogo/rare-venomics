@@ -28,7 +28,10 @@ cross-disease methylation/pathway comparisons; (4) disease-conditioned
 hierarchical model; (5) selected regulatory and genotype–toxin perturbation
 hypotheses.
 
-These are capabilities and findings, not five manuscripts. Default to the [bundled clinical experiment plan](../research/experiment-publication-plan.md); metadata, backend parity and platform checks support the main clinical claim unless independently substantial evidence justifies another paper.
+These are capabilities and findings, not five manuscripts. Default to the
+[bundled clinical experiment plan](../research/experiment-publication-plan.md);
+metadata, backend parity and platform checks support the main clinical claim
+unless independently substantial evidence justifies another paper.
 
 **Out of scope until evidence:** new methylation normalisation algorithm,
 bespoke R-to-Rust or Julia-to-Rust ports, universal biomedical knowledge graph,

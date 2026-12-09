@@ -22,7 +22,14 @@ supplies the source identity; the generated receipt supplies the actual
 execution outcome. Neither README should maintain a competing numerical contract
 or a mutable count of “current” tests.
 
-No new repository, submodule, shared hook package, workflow service or general plugin framework is needed for this increment. Atlas invokes a separately checked-out executable. Its catalogue does not gain a dependency on the GPL numerical crate or a copy of its numerical routines. Original project code is covered by the existing [Apache-2.0 licence](../LICENSE). Limma, source data and other imported artifacts retain their own licences and distribution conditions. The canonical code repository is `edithatogo/rare-venomics`; the Hub dataset retains `edithatogo/rare-omics-atlas`.
+No new repository, submodule, shared hook package, workflow service or general
+plugin framework is needed for this increment. Atlas invokes a separately
+checked-out executable. Its catalogue does not gain a dependency on the GPL
+numerical crate or a copy of its numerical routines. Original project code is
+covered by the existing [Apache-2.0 licence](../LICENSE). Limma, source data and
+other imported artifacts retain their own licences and distribution conditions.
+The canonical code repository is `edithatogo/rare-venomics`; the Hub dataset
+retains `edithatogo/rare-omics-atlas`.
 
 The [preprocessing contract](preprocessing-qualification.md) follows the same
 boundary: SeSAMe2 remains an external pinned C engine, while Atlas owns exact
@@ -34,7 +41,11 @@ only and does not require changing Atlas's already qualified numerical pin.
 
 ## Bounded numerical exchange
 
-The selected synthetic contract is `limma-named-contrasts-v1`: named float64 matrices, unweighted least squares, default nonrobust/nontrend eBayes, complete per-contrast BH families, ordinary and moderated SE and 95% intervals. Per-feature non-estimability is preserved. Unsupported domains must reject. The canonical limma document specifies the exact fields, ordering and tolerances.
+The selected synthetic contract is `limma-named-contrasts-v1`: named float64
+matrices, unweighted least squares, default nonrobust/nontrend eBayes, complete
+per-contrast BH families, ordinary and moderated SE and 95% intervals.
+Per-feature non-estimability is preserved. Unsupported domains must reject. The
+canonical limma document specifies the exact fields, ordering and tolerances.
 
 Atlas's [receiver](../scripts/qualify_limma.py) uses the existing Python
 development environment and standard library. It does not fit a model, implement
@@ -58,7 +69,9 @@ The mandatory gate:
    malformed CSV fail.
 5. Compares every received numerical field, including NaNs/infinities, against
    the existing independent reference with unchanged field-specific tolerances.
-6. Records source and file hashes, actual commands, exit status, comparison counts and retained limits under `artifacts/verification/`. A failed or interrupted invocation cannot reuse a prior success.
+6. Records source and file hashes, actual commands, exit status, comparison
+   counts and retained limits under `artifacts/verification/`. A failed or
+   interrupted invocation cannot reuse a prior success.
 
 The R generator's missing-case eBayes scalar table uses exact one-based row
 numbers because those vectors lack row names. The receiving adapter maps only
@@ -81,7 +94,12 @@ uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/qualif
   --output artifacts/verification/limma-receiving
 ```
 
-An existing checkout can be supplied with `--checkout /absolute/path/to/limma-rust`; it must match the pin exactly and be clean. Otherwise a revision-specific checkout is created in ignored `artifacts/integration/`. Export directories are new for each invocation, while previous evidence remains available. The strict CI runner needs normal public GitHub/Cargo registry access, with no write token or patient data.
+An existing checkout can be supplied with
+`--checkout /absolute/path/to/limma-rust`; it must match the pin exactly and be
+clean. Otherwise a revision-specific checkout is created in ignored
+`artifacts/integration/`. Export directories are new for each invocation, while
+previous evidence remains available. The strict CI runner needs normal public
+GitHub/Cargo registry access, with no write token or patient data.
 
 ## Change and integration order
 
@@ -119,14 +137,39 @@ strict verifier. The helper checks the central scanner checkout at
 It refuses an existing conflicting hook path or executable legacy hook instead
 of overwriting it.
 
-The guard captures the actual Git candidate tree, including the alternate index used by `git commit -a` and `git commit --only`. Because the central scanner removes inherited Git environment variables, the helper gives it a disposable Git index containing that exact candidate. It rejects unstaged tracked changes, untracked candidate files and hidden source changes, then runs strict verification with Git-local variables isolated. It checks the candidate, HEAD and working tree again before allowing the commit.
+The guard captures the actual Git candidate tree, including the alternate index
+used by `git commit -a` and `git commit --only`. Because the central scanner
+removes inherited Git environment variables, the helper gives it a disposable
+Git index containing that exact candidate. It rejects unstaged tracked changes,
+untracked candidate files and hidden source changes, then runs strict
+verification with Git-local variables isolated. It checks the candidate, HEAD
+and working tree again before allowing the commit.
 
-Follow the installation command in [the CI contract](ci-plan.md#install-the-native-pre-commit-hook). The three machine-specific paths are local Git configuration, never committed. Native hooks enforce this clone's normal commit path; hosted checks remain necessary for API/web changes and other clones. Required server-side checks are a separate administrator setting and are not implied by installing a local hook.
+Follow the installation command in [the CI
+contract](ci-plan.md#install-the-native-pre-commit-hook). The three
+machine-specific paths are local Git configuration, never committed. Native
+hooks enforce this clone's normal commit path; hosted checks remain necessary
+for API/web changes and other clones. Required server-side checks are a separate
+administrator setting and are not implied by installing a local hook.
 
 ## Evidence boundary
 
-Synthetic receiving success establishes this file/API contract at the pinned source. It does not establish production ingestion, array preprocessing, molecular diagnosis, independent participants, scientific findings, raw-data mirroring or official owner-device execution. Source/sample validation always reports `analysis_admitted: false`; a complete declaration can be ready for review without being accepted for inference.
+Synthetic receiving success establishes this file/API contract at the pinned
+source. It does not establish production ingestion, array preprocessing,
+molecular diagnosis, independent participants, scientific findings, raw-data
+mirroring or official owner-device execution. Source/sample validation always
+reports `analysis_admitted: false`; a complete declaration can be ready for
+review without being accepted for inference.
 
 ## 9 December — direct borrowed exchange proposal within the wider system
 
-See [SeSAMe.rs Cargo and interface design](contracts/sesame-rs-workspace.md). Atlas retains medallion, scientific admission and receiving; limma owns the numerical API, current near-zero work and future separate weighted producer contract. Optional direct-limma may borrow compatible contiguous FP64 data and exact axes after source/licence and actual receiving tests; existing file/CLI reference remains. No automatic direct GPL linkage, Arrow/ML/GPU dependency in limma-core, solver replacement or silent weight discard. [Wider methylation architecture](methylation-system-architecture.md) keeps source-specific extraction and count-aware inference distinct from array models. No new repository, actual workspace or linked distribution from this proposal.
+See [SeSAMe.rs Cargo and interface design](contracts/sesame-rs-workspace.md).
+Atlas retains medallion, scientific admission and receiving; limma owns the
+numerical API, current near-zero work and future separate weighted producer
+contract. Optional direct-limma may borrow compatible contiguous FP64 data and
+exact axes after source/licence and actual receiving tests; existing file/CLI
+reference remains. No automatic direct GPL linkage, Arrow/ML/GPU dependency in
+limma-core, solver replacement or silent weight discard. [Wider methylation
+architecture](methylation-system-architecture.md) keeps source-specific
+extraction and count-aware inference distinct from array models. No new
+repository, actual workspace or linked distribution from this proposal.

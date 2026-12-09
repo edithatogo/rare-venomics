@@ -9,13 +9,10 @@ trap 'rm -rf "$work"' EXIT
 api='https://api.cpicpgx.org/v1/diplotype'
 jq -n --arg gene "$gene" --arg edition "$edition" --arg url "$api" --arg date "$(date -u +%FT%TZ)" \
   '{schema_version:1,status:"held_reference_identity",gene:$gene,edition:$edition,primary_url:$url,retrieved_at:$date,pages:[],query_complete_at_retrieval:false,live_database_version_unverified:true,native_support_admitted:false,scientific_acceptance:false,publication:false}' > "$receipt"
-update() {
-  jq "$@" "$receipt" > "$work/receipt.json"
-  mv "$work/receipt.json" "$receipt"
-}
 [[ $gene =~ ^[A-Z][A-Z0-9]{0,19}$ && $edition =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || exit 2
 jq -e --arg gene "$gene" --arg edition "$edition" '.gene==$gene and .version==$edition and (.rows | type=="array" and length>0 and length<=100000)' "$workbook" >/dev/null
-update '.status="held_primary_pagination"'
+jq '.status="held_primary_pagination"' "$receipt" > "$work/receipt.json"
+mv "$work/receipt.json" "$receipt"
 offset=0 total=0 pages=0 bytes=0
 while :; do
   page=$(printf '%s/page-%04d.json' "$work" "$pages")
@@ -31,14 +28,17 @@ while :; do
   if (( offset == 0 )); then total=$reported; fi
   size=$(wc -c < "$page"); bytes=$((bytes + size))
   if (( total < 1 || total > 100000 || reported != total || start != offset || end != offset + rows - 1 || end >= total || bytes > 33554432 || pages >= 128 )); then exit 2; fi
-  update --arg range "$range" --arg hash "$(sha256sum "$page" | cut -d ' ' -f 1)" --argjson size "$size" '.pages += [{content_range:$range,sha256:$hash,bytes:$size}]'
+  jq --arg range "$range" --arg hash "$(sha256sum "$page" | cut -d ' ' -f 1)" --argjson size "$size" '.pages += [{content_range:$range,sha256:$hash,bytes:$size}]' "$receipt" > "$work/receipt.json"
+  mv "$work/receipt.json" "$receipt"
   offset=$((end + 1)); pages=$((pages + 1))
   if (( offset == total )); then break; fi
 done
 jq -s 'add' "$work"/page-*.json > "$work/primary.json"
 test "$(jq 'length' "$work/primary.json")" -eq "$total"
-update --argjson total "$total" --argjson bytes "$bytes" --arg hash "$(sha256sum "$work/primary.json" | cut -d ' ' -f 1)" \
-  '.status="held_primary_comparison" | .query_complete_at_retrieval=true | .primary_rows=$total | .primary_bytes=$bytes | .primary_assembled_sha256=$hash'
+jq --argjson total "$total" --argjson bytes "$bytes" --arg hash "$(sha256sum "$work/primary.json" | cut -d ' ' -f 1)" \
+  '.status="held_primary_comparison" | .query_complete_at_retrieval=true | .primary_rows=$total | .primary_bytes=$bytes | .primary_assembled_sha256=$hash' "$receipt" > "$work/receipt.json"
+mv "$work/receipt.json" "$receipt"
 jq -e --arg gene "$gene" --arg edition "$edition" --slurpfile primary "$work/primary.json" \
   -f "$root/scripts/pgx_cpic_literal_compare.jq" "$workbook" > "$work/comparison.json" || exit 2
-update --slurpfile comparison "$work/comparison.json" '.status=$comparison[0].status | .comparison=$comparison[0]'
+jq --slurpfile comparison "$work/comparison.json" '.status=$comparison[0].status | .comparison=$comparison[0]' "$receipt" > "$work/receipt.json"
+mv "$work/receipt.json" "$receipt"

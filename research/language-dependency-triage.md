@@ -6,7 +6,13 @@ platform and licence requirements. The authorised initial increment includes
 context setup and the existing fork baseline, not new statistical implementation
 or clinical analysis.
 
-The [dated candidate audit](rust-candidate-audit.md) records primary sources, observed limitations and the work needed for promising replacements. The active CpG-model candidate is the owner's **MassDynamics-derived [limma-core fork](https://github.com/edithatogo/limma-rust)** at audited base `ba41fb6bbf6e3f2524bd44f5be017c827d5c4aaa`, not the historically reviewed sinmojito implementation. See [the current source audit](https://github.com/edithatogo/limma-rust/blob/main/conductor/evidence/source-audit-2026-11-22.md).
+The [dated candidate audit](rust-candidate-audit.md) records primary sources,
+observed limitations and the work needed for promising replacements. The active
+CpG-model candidate is the owner's **MassDynamics-derived [limma-core
+fork](https://github.com/edithatogo/limma-rust)** at audited base
+`ba41fb6bbf6e3f2524bd44f5be017c827d5c4aaa`, not the historically reviewed
+sinmojito implementation. See [the current source
+audit](https://github.com/edithatogo/limma-rust/blob/main/conductor/evidence/source-audit-2026-11-22.md).
 
 Its initial cloud debug replay passed **104 tests** against committed mixed
 synthetic/proteomics references
@@ -69,7 +75,11 @@ extensions rather than a new ecosystem.
 | Specialist multi-omics | Prefer a qualified Rust/Julia method if it implements the required model | Python `mofapy2` is a legitimate direct interface to MOFA's Python core when that model is needed; generic Rust PCA/NMF is not a MOFA replacement |
 | Ranked gene expression GSEA | Native `rsfgsea` CPU classic mode, if required | Qualify against fgsea; decor is a different scoring/null choice. Neither replaces array probe-bias correction |
 
-Primary sources and version-specific limitations are in the [audit](rust-candidate-audit.md). Arrow IPC/Parquet [file contracts](interoperability.md) and [backend qualification](backend-replacement-policy.md) remain the integration mechanism. Do not add all candidates or a universal plugin framework.
+Primary sources and version-specific limitations are in the
+[audit](rust-candidate-audit.md). Arrow IPC/Parquet [file
+contracts](interoperability.md) and [backend
+qualification](backend-replacement-policy.md) remain the integration mechanism.
+Do not add all candidates or a universal plugin framework.
 
 Read the [focused methylation audit](methylation-backend-audit.md) before
 accepting the actual fork or SeSAMe2: interface correctness and production
@@ -148,4 +158,15 @@ catalogue or Strict CI environment.
 
 ## 9 December — SeSAMe.rs shared numerical backbone
 
-Owner selects faer CPU mathematical views and meth-* crate boundaries. See [workspace design](contracts/sesame-rs-workspace.md) and [five-stage architecture](methylation-system-architecture.md). This replaces earlier illustrative array-view choices, not limma's pinned LINPACK/rank semantics. Arrow/Parquet at I/O boundary; optional Zarr when demonstrated. Pure-Rust CPU closure requires resolved build/link/feature review, not default-features=false alone. Isolate optional meth-bayes, meth-ml CUDA/Python/PJRT, lightweight C ABI and separately licensed direct limma link; default CLI excludes those optional routes. CPU-only array preprocessing supersedes earlier raw-stage accelerator proposals; a separately needed long-read basecaller is an external specialist runtime. Profile before numerical/kernel changes. Version lines in proposed manifests are not locked/qualified dependencies.
+Owner selects faer CPU mathematical views and meth-* crate boundaries. See
+[workspace design](contracts/sesame-rs-workspace.md) and [five-stage
+architecture](methylation-system-architecture.md). This replaces earlier
+illustrative array-view choices, not limma's pinned LINPACK/rank semantics.
+Arrow/Parquet at I/O boundary; optional Zarr when demonstrated. Pure-Rust CPU
+closure requires resolved build/link/feature review, not default-features=false
+alone. Isolate optional meth-bayes, meth-ml CUDA/Python/PJRT, lightweight C ABI
+and separately licensed direct limma link; default CLI excludes those optional
+routes. CPU-only array preprocessing supersedes earlier raw-stage accelerator
+proposals; a separately needed long-read basecaller is an external specialist
+runtime. Profile before numerical/kernel changes. Version lines in proposed
+manifests are not locked/qualified dependencies.
