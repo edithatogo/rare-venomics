@@ -93,3 +93,7 @@ HF arrivals, plan and per-file digests. They are not represented as tracked
 source metadata. Input and output roles are explicit to prevent a publication
 feedback loop. The first scientific factor plans remain held until their own
 source, independence, method and N0/N1 requirements pass.
+
+## 9 December — shared assay and columnar storage enhancements
+
+Adopt the [five-stage methylation architecture](methylation-system-architecture.md) and [SeSAMe.rs workspace design](contracts/sesame-rs-workspace.md) within existing Bronze/Silver/Gold. Computational stages are not new storage tiers. Original supplied matrices remain Bronze; generated signals/calls/counts and QC are Silver with explicit admission state. Observed Silver is immutable; separately version normalized, posterior, calibrated-weight and imputed views, retaining protected-locus and structural/no-call status. Use Arrow IPC and compatible buffers, Parquet for typed metadata/mapping/status/result tables and optional dense chunked Zarr only for actual need. Distinguish array FP64 beta/M from exact integer sequencing counts and modification classes; faer borrowed views are a CPU numerical contract, not a universal assay estimator. Preserve exact axes/status/hash per block and full analysis family, measure actual layout/decode/transfer copies. Existing trusted publisher, source-specific rights and immutable release decisions apply. No new lakehouse, dataset, migration, runtime dependency or scientific admission.

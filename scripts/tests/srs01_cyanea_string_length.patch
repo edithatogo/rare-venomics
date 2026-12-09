@@ -1,0 +1,33 @@
+diff --git a/cyanea-io/src/microarray.rs b/cyanea-io/src/microarray.rs
+--- a/cyanea-io/src/microarray.rs
++++ b/cyanea-io/src/microarray.rs
+@@ -632,13 +632,19 @@
+ fn read_idat_string_at(data: &[u8], off: usize) -> Option<(String, usize)> {
+-    if off + 1 > data.len() {
+-        return None;
++    let mut len = 0usize;
++    let mut start = off;
++    for shift in (0..usize::BITS).step_by(7) {
++        let byte = *data.get(start)?;
++        start = start.checked_add(1)?;
++        let part = usize::from(byte & 0x7f);
++        if part > (usize::MAX >> shift) {
++            return None;
++        }
++        len |= part << shift;
++        if byte & 0x80 == 0 {
++            let end = start.checked_add(len)?;
++            let s = String::from_utf8_lossy(data.get(start..end)?).to_string();
++            return Some((s, end));
++        }
+     }
+-    // IDAT strings: first byte is length (or u16 LE for longer strings)
+-    let len = data[off] as usize;
+-    let start = off + 1;
+-    if start + len > data.len() {
+-        return None;
+-    }
+-    let s = String::from_utf8_lossy(&data[start..start + len]).to_string();
+-    Some((s, start + len))
++    None
+ }

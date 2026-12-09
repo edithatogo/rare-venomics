@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-09",
+  "record_type": "observed_cpu_workload_profile",
+  "reviewed_main": "56549a6066ccbd9bfe2295e2d2f30c2c9aa3b0aa",
+  "method": "Reconciled actual GitHub Actions job/step start/end timestamps and independently downloaded ZIP SHA-256/CRC/unique members. Job/step time includes setup and I/O. No new native workloads or provider allocations executed for this profile.",
+  "native": {
+    "run_id": 48084628095,
+    "candidate_revision": "d081b292e983dfc49c5508dacc6c4b7c8dfe74a6",
+    "producer_revision": "1526c2722b4fa43adb7d263f9b56a3b65a01c2b1",
+    "jobs": [
+      {
+        "name": "array-integrity",
+        "job_id": 147541668469,
+        "job_started_at": "2026-12-08T14:42:38Z",
+        "job_completed_at": "2026-12-08T14:44:15Z",
+        "job_wall_seconds": 97,
+        "workload_step_started_at": "2026-12-08T14:42:51Z",
+        "workload_step_completed_at": "2026-12-08T14:44:10Z",
+        "workload_step_seconds": 79,
+        "artifact_id": 16179050697,
+        "artifact_sha256": "f3f12b39800a1c1287705dff08c4618f3914e73ea4f1b8e48d73058a630f678a",
+        "scope": "279 pairs, 558 channel CRC checks; no cohort QC"
+      },
+      {
+        "name": "rust-named-scale-18",
+        "job_id": 147541669308,
+        "job_started_at": "2026-12-08T14:42:37Z",
+        "job_completed_at": "2026-12-08T14:44:30Z",
+        "job_wall_seconds": 113,
+        "workload_step_started_at": "2026-12-08T14:42:50Z",
+        "workload_step_completed_at": "2026-12-08T14:44:26Z",
+        "workload_step_seconds": 96,
+        "artifact_id": 16177909809,
+        "artifact_sha256": "51f92e4e6082157a04b1b317126399fac04e8ae1fdd8e0ac18df4a9ea050b411",
+        "features": 408966,
+        "samples": 18,
+        "raw_one_matrix_float64_bytes": 58891104,
+        "numeric_comparisons": 4907592,
+        "t_mismatches": 18,
+        "numerical_gate_passed": false
+      },
+      {
+        "name": "rust-named-scale-22",
+        "job_id": 147541668886,
+        "job_started_at": "2026-12-08T14:42:37Z",
+        "job_completed_at": "2026-12-08T14:46:03Z",
+        "job_wall_seconds": 206,
+        "workload_step_started_at": "2026-12-08T14:42:47Z",
+        "workload_step_completed_at": "2026-12-08T14:45:59Z",
+        "workload_step_seconds": 192,
+        "artifact_id": 16178397027,
+        "artifact_sha256": "377045142e06a3c58f22e4affcfd5bb89243bfdffe5f7f84614bec045d681025",
+        "features": 408966,
+        "samples": 22,
+        "raw_one_matrix_float64_bytes": 71978016,
+        "numeric_comparisons": 4907592,
+        "t_mismatches": 762,
+        "numerical_gate_passed": false
+      },
+      {
+        "name": "sesame-full",
+        "job_id": 147541668971,
+        "job_started_at": "2026-12-08T14:42:37Z",
+        "job_completed_at": "2026-12-08T14:49:00Z",
+        "job_wall_seconds": 383,
+        "workload_step_started_at": "2026-12-08T14:42:47Z",
+        "workload_step_completed_at": "2026-12-08T14:48:55Z",
+        "workload_step_seconds": 368,
+        "artifact_id": 16180320398,
+        "artifact_sha256": "e8adfcd5ff0efb5dc64fe98e38403c9d4042e4163232c658e98e72560bab3113",
+        "scope": "Unrelated author fixture; matched masks resolve decisions; continuous numerical gate remains held"
+      },
+      {
+        "name": "sequencing-smoke",
+        "job_id": 147541669467,
+        "job_started_at": "2026-12-08T14:42:37Z",
+        "job_completed_at": "2026-12-08T14:42:53Z",
+        "job_wall_seconds": 16,
+        "workload_step_started_at": "2026-12-08T14:42:48Z",
+        "workload_step_completed_at": "2026-12-08T14:42:49Z",
+        "workload_step_seconds": 1,
+        "artifact_id": 16177014940,
+        "artifact_sha256": "1da19af4a0dd359502005ee7bacf56db20b13e5d163364a2cd0d4e3cc846a5b3",
+        "scope": "Invented count smoke, not uncertainty acceptance"
+      }
+    ]
+  },
+  "strict": {
+    "run_id": 48083311000,
+    "job_id": 147536902749,
+    "source_revision": "56549a6066ccbd9bfe2295e2d2f30c2c9aa3b0aa",
+    "artifact_id": 16178745742,
+    "artifact_sha256": "9427e3a8d7f982abcf70156d0ff9d210b2768ee38da022cdccfea2f394009f19",
+    "job_wall_seconds": 297,
+    "strict_step_seconds": 255,
+    "receipt_elapsed_seconds": 254.522,
+    "full_checks_passed": 34,
+    "selected_check_seconds": {
+      "rust-clippy": 36.904,
+      "rust-test-debug": 40.871,
+      "rust-test-release": 77.617,
+      "rust-coverage": 49.322,
+      "limma-consumer-contract": 8.399,
+      "harness-tests": 19.186,
+      "publisher-tests": 4.104
+    }
+  },
+  "publisher": {
+    "run_id": 48082280892,
+    "job_id": 147533265609,
+    "source_revision": "5f537e240ca820da1c3ee0167c4ec31019277931",
+    "artifact_id": 16177966896,
+    "artifact_sha256": "67269eca1dd8a4203aa33f8b382eec06126f7c6a062208f7f82a6ca9a086086f",
+    "job_wall_seconds": 123,
+    "step_seconds": {
+      "locked_preparation": 5,
+      "registered_input_publication": 20,
+      "immutable_inventory": 55,
+      "consumer_input_read": 11,
+      "engineering_cells": 0,
+      "output_publication": 3,
+      "catalogue_publication": 3
+    },
+    "engineering_cell_receipt_elapsed_seconds": 0.031765,
+    "engineering_passes": 2,
+    "scientific_held": 164,
+    "analysis_hf_revision": "ffe9ecbb31b4f8bed1f57af3f97e39206107c0e3",
+    "catalogue_hf_revision": "515fb18b81f2c73783d6bf4f90108a20c00d1ba5"
+  },
+  "measurements": {
+    "peak_host_ram_bytes": null,
+    "peak_accelerator_memory_bytes": null,
+    "peak_disk_bytes": null,
+    "isolated_fit_seconds": null,
+    "isolated_compile_seconds": null,
+    "actual_billed_cost": null,
+    "currency": null,
+    "gpu_executed": false,
+    "tpu_executed": false,
+    "highmem_executed": false
+  },
+  "decision": "Retain existing dependencies. Separate setup/transfer/parse/fit/global moderation/validation/resource peaks on actual workload before GPU kernel decision. Network-bound publisher repair separate. Do not infer acceleration from job duration or raw matrix size.",
+  "t04_analytic_reference": {
+    "scope": "Invented normal-normal model with known observation variances; optional compiler/AD oracle, not admitted E5 data or a fit on human data",
+    "executed_environment": "Isolated Linux CPU, Python 3.13.5 stdlib fractions; no Julia runtime",
+    "observed_status": "Exact rational analytic and central-difference checks passed",
+    "effects": [
+      "-1/4",
+      "1/2",
+      "3/4",
+      "0"
+    ],
+    "standard_errors": [
+      "1/2",
+      "1/4",
+      "1/2",
+      "1/4"
+    ],
+    "prior_mean": "0",
+    "prior_variance": "1",
+    "log_kernel": "-1/2*(mu^2 + sum((y_i-mu)^2/se_i^2)); constants omitted",
+    "gradient": "10-41*mu",
+    "hessian": "-41",
+    "posterior_mean": "10/41",
+    "posterior_variance": "1/41",
+    "central_difference_step": "1/1048576",
+    "checks": [
+      {
+        "mu": "-1/2",
+        "log_kernel": "-107/8",
+        "gradient": "61/2",
+        "central_difference": "61/2",
+        "hessian": "-41"
+      },
+      {
+        "mu": "0",
+        "log_kernel": "-13/4",
+        "gradient": "10",
+        "central_difference": "10",
+        "hessian": "-41"
+      },
+      {
+        "mu": "1/2",
+        "log_kernel": "-27/8",
+        "gradient": "-21/2",
+        "central_difference": "-21/2",
+        "hessian": "-41"
+      }
+    ],
+    "reproduction": "Use exact Fraction arithmetic; weights=1/se^2, a=1+sum(weights), b=sum(weights*y), posterior=b/a, variance=1/a; at each mu compute (f(mu+h)-f(mu-h))/(2*h) and (f(mu+h)-2*f(mu)+f(mu-h))/h^2 and assert analytic equality.",
+    "reactant_executed": false,
+    "lux_executed": false,
+    "scientific_admission": false
+  },
+  "limitations": [
+    "Retrospective observed CPU step profiling, not controlled same-device timing experiment or accelerator benchmark.",
+    "No new model binaries, human observations, GPU/TPU sessions, paid allocations or dependency changes.",
+    "Zero-second provider step is below its timestamp resolution, not zero computational cost.",
+    "All numerical/scientific acceptance and actual-device gates remain separate.",
+    "This new normalized baseline is not yet registered or published to the Hub."
+  ],
+  "publication_status": "not_registered_pending_existing_publisher_owner",
+  "scientific_admission": false
+}
