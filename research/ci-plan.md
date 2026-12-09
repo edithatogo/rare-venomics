@@ -392,3 +392,7 @@ it or reinterpret it as a general history-rewrite permission. Full history
 scanning, redaction, exact uv 0.13.13 verification and source/provider
 requirements remain intact. No scientific, institutional or owner-device
 acceptance follows from this repair.
+
+## 9 December — first SeSAMe.rs workspace receiving candidate
+
+The new independent tools/sesame-rs workspace currently contains only dependency-free meth-types. The same strict command and installed hook run mandatory locked CPU-only workspace format, Clippy, debug/release tests, doctests/docs, cargo-audit and dependency inventory. Catalogue checks and existing planning scope are unchanged; the new small workspace is tested even on planning-only candidates. Separate genuine sesame-rust-lcov.info and sesame-rust-coverage.xml are generated, cleared on initialization, required nonempty, included in provider and unchanged 90% patch-coverage checks. No conditional skip if manifest or reports are missing; verify regression fixtures check both failure propagation and stale-report removal. Future optional feature routes require separate exact qualification, not blanket all-features builds. Native build/coverage not yet observed for this candidate.
