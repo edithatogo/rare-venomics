@@ -265,3 +265,7 @@ public storage. Exact-head hosted acceptance is still required for the new code.
 ## 9 December — received platform ancillary identity and next bounded archive wave
 
 [Source-specific receiving and release review](../../../research/qualification/bronze-platform-source-release-review-2026-12-09.json): all 6 independent official GEO platform objects match all 45 ancillary occurrences in 18 TARs. Select four exact original source archives (3.347 GB) using [wave 3 notice](../../../research/releases/2026-12-09-methylation-originals-wave3/NOTICE.md), stacked after actual wave 2 receipt. No separate manufacturer-only rehosting, inferred linkage, scientific admission or N1 change. Remaining source files have explicit dispositions and serial resource bounds.
+
+## 9 December - next bounded original source release
+
+[Wave-four exact source review](../../../research/qualification/bronze-originals-wave4-review-2026-12-09.json) rechecks nine individual public GEO listings, prior source rights and original byte/ancillary receipts. Register the nine unchanged archives (3.471 GB) through the existing publisher and [notice](../../../research/releases/2026-12-09-methylation-originals-wave4/NOTICE.md), after actual wave-three receiving publication. Two larger archives, two GSE132181 matrices and three vendor-only archives retain separate dispositions. No new linkage, consumer, scientific admission or N1 change.
