@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "record_type": "observed_independently_verified_directory_order_diagnostic",
+  "run_id": 48194683007,
+  "candidate": "b0846b8c2c968e2f5196003e710a877866157faa",
+  "head": "9a800c58886dd8e01f07000451f78983618dfe9f",
+  "receiving_merge": "50493d8623cda444fa9c1f483592c3167c8c7cc5",
+  "corpus_manifest_sha256": "08822ce72111b455886b2f4885e705a669e8350cd881f7e4e6c7a21ce0095f45",
+  "independent_verification": "ZIP size, digest, unique CRC-valid members, all 24 fixture bytes, all executed output hashes, ordered successful integer rows and independent enumeration of every before/after directory order",
+  "artifacts": [
+    {
+      "id": 16233657017,
+      "bytes": 22048,
+      "sha256": "9cafd3d9fd535a8eea502db95e7637ced3e0bfaf611d22bef3d893e62828fdfc",
+      "members": 82,
+      "receipt_sha256": "a7703ed10c512d14b45cc8c7812830cf9f6a00b8094aa0e6f42ea1d65482be4a",
+      "engine": "C",
+      "numeric_matches": 11,
+      "malformed_rejected": 9,
+      "malformed_accepted": 4
+    },
+    {
+      "id": 16233751833,
+      "bytes": 32176,
+      "sha256": "733ca86ef4d0cb461693677f83221d76b09318a90d1f57b9089f0181f10d62b8",
+      "members": 54,
+      "receipt_sha256": "1ffcda44ebaa847333a37bd1d1841c7c98b23796369fbae5ca0312cf9b07e1d1",
+      "engine": "R 4.5.2 sesame 1.28.1",
+      "numeric_matches": 11,
+      "not_run": 13
+    },
+    {
+      "id": 16233331503,
+      "bytes": 209072,
+      "sha256": "eae265af6d4e16756c239134d56d7ebef41691d64d93e6b1103d1ccefc4bcd16",
+      "members": 829,
+      "engine": "Cyanea",
+      "source": "5d39b14357064efcfb918b1192e2f26d28b81ece",
+      "original_numeric_receipt_sha256": "eba22da664175d49c50e4bfcd219a7a24acfec7e7fbe679d71e6b44ca7c83095",
+      "original_numeric_matches": 9,
+      "repaired_numeric_receipt_sha256": "7809977fc8d769e56623b592b11639d07070cdd50b96babf4547095d78db0fd9",
+      "repaired_numeric_matches": 10,
+      "original_directory_receipt_sha256": "6b148df3ae5709f7dea123bea7a893093199c9db169915fd8b6bbb3454d80b49",
+      "original_directory": {
+        "numeric_match": 24,
+        "incomplete_output": 36,
+        "unexpected_reject": 60
+      },
+      "repaired_directory_receipt_sha256": "48e6a7effeb6630c44613877ffef3bb0fcd31579d063b54aa30387fc112e3b90",
+      "repaired_directory": {
+        "numeric_match": 120
+      },
+      "repaired_source_blob": "c0dbdb72510443383279dbb10d99912bf8519d6d",
+      "patch_sha256": "2abee0428c15af752d69670bba7b2440b9586d070446f2e111d39eebfe5559f5",
+      "repaired_binary_sha256": "8143ff5bc618ffa5bb96f81207cd770204aa57dae6640a2d4d9e55e6315fdfeb"
+    }
+  ],
+  "strict": {
+    "run_id": 48194683042,
+    "artifact_id": 16232802170,
+    "artifact_sha256": "4eeaadf55ff6c88335f2f089fc02c06a6f95716d215d2c1643d52fb21a494db8",
+    "checks": 34,
+    "harness_tests": 330,
+    "publisher_tests": 90,
+    "source_digest": "5dff2c6a2c8ca5af6063a622c3628198819479eabedad54c33a7aff64be7a76b"
+  },
+  "directory_order_increment_passed": true,
+  "reader_qualified": false,
+  "metadata_qualified": false,
+  "pairing_qualified": false,
+  "scientific_admission": false,
+  "receiving_workload_status": "pending_actual_receiving_receipts"
+}

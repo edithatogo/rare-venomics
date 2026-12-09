@@ -71,6 +71,8 @@ class VerificationContracts(unittest.TestCase):
                 "python-coverage": ("python-coverage.xml", "<coverage/>"),
                 "rust-coverage-xml": ("rust-coverage.xml", "<coverage/>"),
                 "rust-coverage": ("rust-lcov.info", "TN:fixture\n"),
+                "sesame-rust-coverage": ("sesame-rust-lcov.info", "TN:fixture\n"),
+                "sesame-rust-coverage-xml": ("sesame-rust-coverage.xml", "<coverage/>"),
                 "python-advisories": ("python-sbom.json", '{"components":[]}'),
                 "limma-consumer-contract": ("limma-contract.json", '{"status":"passed"}'),
             }
@@ -221,6 +223,8 @@ class VerificationContracts(unittest.TestCase):
             "command_failure",
             "missing_tool",
             "missing_artifact",
+            "missing_sesame_coverage",
+            "sesame_test_failure",
             "source_changed",
         ):
             with self.subTest(scenario=scenario), tempfile.TemporaryDirectory() as folder:
@@ -231,6 +235,7 @@ class VerificationContracts(unittest.TestCase):
                 output.mkdir(parents=True)
                 (output / "receipt.json").write_text('{"status":"passed"}')
                 (output / "python-coverage.xml").write_text("stale coverage")
+                (output / "sesame-rust-coverage.xml").write_text("stale coverage")
                 (output / "old.log").write_text("stale log")
 
                 def git_info(*args, **kwargs):
@@ -271,8 +276,17 @@ class VerificationContracts(unittest.TestCase):
                         and scenario != "missing_artifact"
                     ):
                         Path(command[command.index("-o") + 1]).write_text("<coverage />")
+                    if scenario == "sesame_test_failure" and (
+                        "test" in command and verify.SESAME_MANIFEST in command
+                    ):
+                        return subprocess.CompletedProcess(command, 7)
                     if "--output-path" in command:
-                        Path(command[command.index("--output-path") + 1]).write_text("TN:fresh\n")
+                        target = Path(command[command.index("--output-path") + 1])
+                        if not (
+                            scenario == "missing_sesame_coverage"
+                            and target.name == "sesame-rust-coverage.xml"
+                        ):
+                            target.write_text("TN:fresh\n")
                     if "pip_audit" in command:
                         Path(command[command.index("--output") + 1]).write_text('{"components":[]}')
                     if "scripts/qualify_limma.py" in command:
@@ -320,8 +334,23 @@ class VerificationContracts(unittest.TestCase):
                     "patch-coverage",
                     "python-advisories",
                     "limma-consumer-contract",
+                    "sesame-rust-format",
+                    "sesame-rust-clippy",
+                    "sesame-rust-test-debug",
+                    "sesame-rust-test-release",
+                    "sesame-rust-doctests",
+                    "sesame-rust-docs",
+                    "sesame-rust-coverage",
+                    "sesame-rust-coverage-xml",
+                    "sesame-rust-advisories",
+                    "sesame-rust-dependency-inventory",
                 }
                 self.assertTrue(required <= names)
+                patch_check = next(
+                    item for item in receipt["checks"] if item["name"] == "patch-coverage"
+                )
+                self.assertIn(str(output / "rust-coverage.xml"), patch_check["command"])
+                self.assertIn(str(output / "sesame-rust-coverage.xml"), patch_check["command"])
                 extra = {"rust-test-debug", "rust-test-release"}
                 if scenario == "planning_docs":
                     self.assertFalse(extra & names)
@@ -336,6 +365,11 @@ class VerificationContracts(unittest.TestCase):
                 elif scenario == "missing_artifact":
                     self.assertFalse((output / "python-coverage.xml").exists())
                     self.assertIn("artifact-python-coverage.xml", receipt["failed_checks"])
+                elif scenario == "missing_sesame_coverage":
+                    self.assertFalse((output / "sesame-rust-coverage.xml").exists())
+                    self.assertIn("artifact-sesame-rust-coverage.xml", receipt["failed_checks"])
+                elif scenario == "sesame_test_failure":
+                    self.assertIn("sesame-rust-test-debug", receipt["failed_checks"])
                 elif scenario == "source_changed":
                     self.assertIn("source-unchanged", receipt["failed_checks"])
 

@@ -127,6 +127,17 @@ REVIEWED_DATA_SOURCES = (
     "https://pmc-oa-opendata.s3.amazonaws.com/PMC11209077.1/toxins-16-00276-s001.zip",
     "https://pmc-oa-opendata.s3.amazonaws.com/PMC11020875.1/pntd.0012072.s001.xlsx",
     "https://pmc-oa-opendata.s3.amazonaws.com/PMC11020875.1/pntd.0012072.s002.xlsx",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE199nnn/GSE199836/suppl/GSE199836_significant_diffmethsite_betavalue_KMT2B.tsv.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE199nnn/GSE199836/suppl/GSE199836_significant_diffmethsite_betavalue_KMT2D+KMT2B_withoutKMT2D5.tsv.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE199nnn/GSE199836/suppl/GSE199836_significant_diffmethsite_betavalue_KMT2D.tsv.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE199nnn/GSE199836/suppl/GSE199836_significant_diffmethsite_betavalue_KMT2D_withoutKMT2D5.tsv.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE27nnn/GSE27097/suppl/GSE27097_Matrix_AllSampleDetection.txt.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE27nnn/GSE27097/suppl/GSE27097_Matrix_AllSampleSignal.txt.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE27nnn/GSE27097/suppl/GSE27097_Matrix_Non-Normalized_AllSampleBeta.txt.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE27nnn/GSE27097/suppl/GSE27097_Matrix_Normalized_AllSampleBetaPrime.txt.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE62nnn/GSE62219/suppl/GSE62219_processed_DIPP.txt.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE62nnn/GSE62219/suppl/GSE62219_signal_intenstities_DIPP.txt.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE83nnn/GSE83334/suppl/GSE83334_non_normalized.txt.gz",
 )
 
 

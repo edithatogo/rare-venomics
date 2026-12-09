@@ -1,0 +1,90 @@
+diff --git a/cyanea-io/src/microarray.rs b/cyanea-io/src/microarray.rs
+--- a/cyanea-io/src/microarray.rs
++++ b/cyanea-io/src/microarray.rs
+@@ -427,8 +427,10 @@
+     pub chip_type: Option<String>,
+     /// Manifest (if available).
+     pub manifest: Option<String>,
+-    /// Run info entries.
+-    pub run_info: Vec<(String, String)>,
++    /// Legacy pair readout; not a complete RunInfo record representation.
++    pub run_info: Vec<(String, String)>,
++    /// Complete five-field records; None means the field is absent.
++    pub run_info_records: Option<Vec<[String; 5]>>,
+ }
+ 
+ /// Parse an Illumina IDAT file from binary data.
+@@ -511,7 +513,8 @@
+     let mut barcode = None;
+     let mut chip_type = None;
+     let mut manifest = None;
+-    let mut run_info = Vec::new();
++    let mut run_info = Vec::new();
++    let run_info_records = read_idat_run_info(data, &field_offsets)?;
+ 
+     for &(code, offset) in &field_offsets {
+         let off = offset as usize;
+@@ -619,11 +622,60 @@
+         barcode,
+         chip_type,
+         manifest,
+-        run_info,
+-    })
++        run_info,
++        run_info_records,
++    })
+ }
+ 
+-/// Read a length-prefixed string from IDAT data at the given offset.
++// Keep the complete record representation independent of the legacy pair readout.
++fn read_idat_run_info(
++    data: &[u8],
++    fields: &[(u16, u64)],
++) -> Result<Option<Vec<[String; 5]>>> {
++    let mut entries = fields.iter().filter(|&&(code, _)| code == 300);
++    let Some(&(_, offset)) = entries.next() else {
++        return Ok(None);
++    };
++    let invalid = || CyaneaError::Parse("incomplete or ambiguous IDAT RunInfo".into());
++    if entries.next().is_some() {
++        return Err(invalid());
++    }
++    let start = usize::try_from(offset).map_err(|_| invalid())?;
++    let end = fields
++        .iter()
++        .filter_map(|&(_, next)| (next > offset).then_some(next))
++        .min()
++        .map(usize::try_from)
++        .transpose()
++        .map_err(|_| invalid())?
++        .unwrap_or(data.len());
++    let field = data.get(start..end).ok_or_else(invalid)?;
++    let count_bytes: [u8; 4] = field
++        .get(..4)
++        .ok_or_else(invalid)?
++        .try_into()
++        .map_err(|_| invalid())?;
++    let count = u32::from_le_bytes(count_bytes) as usize;
++    // Each of the five strings requires at least its one-byte prefix.
++    if count > (field.len() - 4) / 5 {
++        return Err(invalid());
++    }
++    let mut pos = 4;
++    let mut records = Vec::new();
++    for _ in 0..count {
++        let mut record: [String; 5] = std::array::from_fn(|_| String::new());
++        for value in &mut record {
++            let (decoded, next) = read_idat_string_at(field, pos).ok_or_else(invalid)?;
++            *value = decoded;
++            pos = next;
++        }
++        records.push(record);
++    }
++    // Record count defines the logical content; no claim about trailing padding.
++    Ok(Some(records))
++}
++
++/// Read a length-prefixed string from IDAT data at the given offset.
+ fn read_idat_string(data: &[u8], off: usize) -> Option<String> {
+     read_idat_string_at(data, off).map(|(s, _)| s)
+ }

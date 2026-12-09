@@ -1,0 +1,83 @@
+"""Invented integer ECDF workload; not a SeSAMe pOOBAH implementation."""
+import hashlib
+import json
+import platform
+import resource
+import time
+from fractions import Fraction
+from pathlib import Path
+
+import numpy as np
+
+
+def count(background, queries):
+    """Pure empirical CDF count, right-inclusive; no biological mask policy."""
+    return np.searchsorted(np.sort(background), queries, side="right")
+
+
+# Exact independent definition, ties, lower/upper range; no NaN or empty-input contract claimed.
+for bg, qs in [([2, 2, 4, 9], [-1, 2, 3, 4, 9, 10]), ([7], [6, 7, 8])]:
+    assert count(np.array(bg), np.array(qs)).tolist() == [sum(v <= q for v in bg) for q in qs]
+
+# Enumerate every possible rank, including exact 5% boundaries; distinguish
+# mathematical rational comparison from the existing C expression's semantics.
+boundaries = []
+for n in (20, 613, 614, 1000, 10000, 100000):
+    k = np.arange(n + 1, dtype=np.int64)
+    truth = 20 * (n - k) > n
+    p64 = 1.0 - k.astype(np.float64) / n
+    p32 = np.float32(1) - k.astype(np.float32) / np.float32(n)
+    mask64 = p64 > np.float64(.05)
+    mask32 = p32 > np.float32(.05)
+    ix = np.flatnonzero(mask64 != truth)
+    jx = np.flatnonzero(mask32 != mask64)
+    boundaries.append({"background_count": n, "rank_count": n + 1,
+                       "f64_vs_exact_rational": int(ix.size),
+                       "f32_vs_f64": int(jx.size),
+                       "f64_disagreement_ranks": k[ix].tolist(),
+                       "f32_disagreement_ranks": k[jx].tolist(),
+                       "f64_boundary_value": float(p64[ix[0]]) if ix.size else None})
+
+# Deterministic invented intensity-like integer input, eight independent batches.
+# Exact result check against independent histogram + prefix-count formulation.
+# The domain is bounded 0..65535 here; do not assume real corrected intensities are integers.
+rng = np.random.default_rng(90261209)
+features, samples, bg_count = 408966, 8, 100000
+bg = rng.integers(0, 65536, size=(samples, bg_count), dtype=np.int32)
+queries = rng.integers(0, 65536, size=(samples, features), dtype=np.int32)
+
+def digest(a):
+    return hashlib.sha256(np.ascontiguousarray(a, dtype='<i4').tobytes()).hexdigest()
+
+def sorted_route():
+    return np.stack([count(b, q) for b, q in zip(bg, queries, strict=True)]).astype(np.int32)
+
+def histogram_route():
+    return np.stack([np.cumsum(np.bincount(b, minlength=65536))[q] for b, q in zip(bg, queries, strict=True)]).astype(np.int32)
+
+# Verify outputs first; then measure repeat calls, alternating order to reduce bias.
+x, y = sorted_route(), histogram_route()
+assert np.array_equal(x, y)
+assert np.all(x >= 0) and np.all(x <= bg_count)
+result_digest = digest(x)
+record = {"sorted_search": [], "histogram_prefix": []}
+for i in range(3):
+    routes = [("sorted_search", sorted_route), ("histogram_prefix", histogram_route)]
+    if i % 2: routes.reverse()
+    for name, fn in routes:
+        start = time.perf_counter()
+        out = fn()
+        elapsed = time.perf_counter() - start
+        assert digest(out) == result_digest
+        record[name].append(elapsed)
+        del out
+receipt = {"scope": "Synthetic exact integer empirical CDF count and precision-boundary diagnostic; no native SeSAMe/TPU/GPU run, no array or participant data, no changed acceptance.",
+           "python": platform.python_version(), "numpy": np.__version__, "architecture": platform.machine(),
+           "features_per_batch": features, "batches": samples, "background_per_batch": bg_count,
+           "queries": features*samples, "input_seed": 90261209,
+           "background_sha256_le_i32": digest(bg), "queries_sha256_le_i32": digest(queries), "counts_sha256_le_i32": result_digest,
+           "exact_count_agreement": True, "boundary_audit": boundaries,
+           "warm_elapsed_seconds": record, "peak_rss_process_bytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024,
+           "timing_scope": "Includes sort/histogram, count lookups and stacked output allocation; excludes input generation, assertions/hash, and transfer. Local CPU only; timings not C/Rust/device performance claims.",
+           "source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+print(json.dumps(receipt, indent=2))

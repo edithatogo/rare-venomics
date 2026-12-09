@@ -88,3 +88,7 @@ Follow the installation command in [the CI contract](ci-plan.md#install-the-nati
 ## Evidence boundary
 
 Synthetic receiving success establishes this file/API contract at the pinned source. It does not establish production ingestion, array preprocessing, molecular diagnosis, independent participants, scientific findings, raw-data mirroring or official owner-device execution. Source/sample validation always reports `analysis_admitted: false`; a complete declaration can be ready for review without being accepted for inference.
+
+## 9 December — direct borrowed exchange proposal within the wider system
+
+See [SeSAMe.rs Cargo and interface design](contracts/sesame-rs-workspace.md). Atlas retains medallion, scientific admission and receiving; limma owns the numerical API, current near-zero work and future separate weighted producer contract. Optional direct-limma may borrow compatible contiguous FP64 data and exact axes after source/licence and actual receiving tests; existing file/CLI reference remains. No automatic direct GPL linkage, Arrow/ML/GPU dependency in limma-core, solver replacement or silent weight discard. [Wider methylation architecture](methylation-system-architecture.md) keeps source-specific extraction and count-aware inference distinct from array models. No new repository, actual workspace or linked distribution from this proposal.

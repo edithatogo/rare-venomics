@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "record_type": "observed_metadata_qualification_premerge",
+  "head": "f6aaa94d67687d7e50b27b949160d4d9f6aef8b9",
+  "candidate": "77c43bb1b1041d0d75d6e41a443c5b456c953ffa",
+  "receiving_merge": "a656defe94b2e6f5958cddcff12fddd4c1e14f91",
+  "strict": {
+    "run_id": 48196752289,
+    "artifact_id": 16234512401,
+    "sha256": "5ab421c46f54333b4f5f5761f78e3288fe793529c273d8a112b41555e750cd7d",
+    "bytes": 274111,
+    "members": 52,
+    "checks": 34,
+    "source_tree_sha256": "fbb4a74549085b83ff68e1597eff8c8a271e3261e59ae227af599522e839970c",
+    "installed_hook_replay": "792a427f234d71b4d47415e20bd8b706328520b1"
+  },
+  "native": {
+    "run_id": 48196752439,
+    "artifacts": [
+      {
+        "engine": "C",
+        "id": 16233494796,
+        "bytes": 22053,
+        "sha256": "00e4b85d39b7384c871658c28594857ae67abaa28b452a6e4e295e9905c1fd24",
+        "members": 82,
+        "numeric_matches": 11,
+        "malformed_rejected": 9,
+        "malformed_accepted": 4
+      },
+      {
+        "engine": "R",
+        "id": 16234257962,
+        "bytes": 32664,
+        "sha256": "9acd78fabb738ee551acd5d9f6f27f4653e89903afd0321dafa10d8c05dbe85c",
+        "members": 56,
+        "numeric_matches": 11,
+        "barcode": "not_exposed",
+        "runinfo": "not_exposed",
+        "metadata_reference_sha256": "ac3015dd51424264a2340dd0835d93322afbd63fba1d7f908ad67553320753f1",
+        "metadata_log_sha256": "f4a189477773ee29efa00186e0f8df352e1fa81c4d34104416ae9e59e6ad57da",
+        "warning": "stack imbalance in 'for', 2 then 4"
+      },
+      {
+        "engine": "Cyanea",
+        "id": 16233448389,
+        "bytes": 323488,
+        "sha256": "0ff7ef5be4f101e76de34cb41acc9d056b29dcd4d12f332651b5484287126250",
+        "members": 1248,
+        "metadata_receipt_sha256": "1a863abb0684b68a4b813f1d2add31a5a44ab93479c6e45f5d4a48b2716a7462",
+        "patched_source_blob": "e3c9223c9e02b1471119591311c4b5db0fc1e637",
+        "patch_sha256": "8d1f6d9f3cef80ad73cae7a9fa31014b62c1f4d610d8bd1b39d2e0d34e5be6fe",
+        "lengths": [
+          127,
+          128,
+          255,
+          256
+        ],
+        "barcode_before_exact": 1,
+        "barcode_after_exact": 4,
+        "runinfo_full": "unsupported",
+        "repaired_plain_numeric_matches": 10,
+        "repaired_directory_matches": 120
+      }
+    ],
+    "independent_check": "Actual ZIP digests, unique members and CRC; independently decoded all four invented barcode and RunInfo payloads, compared actual metadata bytes, checked 250 archived numeric/directory input and output hashes in the three post-repair scopes."
+  },
+  "receiving_status": "pending_actual_receiving_receipt",
+  "reader_qualified": false,
+  "full_metadata_qualified": false,
+  "scientific_admission": false
+}

@@ -22,6 +22,7 @@ from verify_scope import planning_docs_only
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = "tools/catalogue/Cargo.toml"
+SESAME_MANIFEST = "tools/sesame-rs/Cargo.toml"
 
 
 def git(*args: str, root: Path = ROOT) -> str:
@@ -131,6 +132,8 @@ def main() -> int:
         "python-coverage.xml",
         "rust-lcov.info",
         "rust-coverage.xml",
+        "sesame-rust-lcov.info",
+        "sesame-rust-coverage.xml",
         "python-sbom.json",
         "limma-contract.json",
     ):
@@ -218,6 +221,29 @@ def main() -> int:
         check("rust-test-release", [*cargo, "test", *common, "--all-targets", "--release"])
     check("rust-doctests", [*cargo, "test", *common, "--doc"])
     check("rust-docs", [*cargo, "doc", *common, "--no-deps"])
+    # Keep the second CPU-only workspace in the same mandatory verification.
+    # The catalogue commands and its coverage/advisory contract remain unchanged.
+    sesame_common = [
+        "--manifest-path",
+        SESAME_MANIFEST,
+        "--locked",
+        "--workspace",
+        "--no-default-features",
+    ]
+    check(
+        "sesame-rust-format",
+        [*cargo, "fmt", "--manifest-path", SESAME_MANIFEST, "--all", "--", "--check"],
+    )
+    check(
+        "sesame-rust-clippy",
+        [*cargo, "clippy", *sesame_common, "--all-targets", "--", "-D", "warnings"],
+    )
+    check("sesame-rust-test-debug", [*cargo, "test", *sesame_common, "--all-targets"])
+    check(
+        "sesame-rust-test-release", [*cargo, "test", *sesame_common, "--all-targets", "--release"]
+    )
+    check("sesame-rust-doctests", [*cargo, "test", *sesame_common, "--doc"])
+    check("sesame-rust-docs", [*cargo, "doc", *sesame_common, "--no-deps"])
     check("python-lint", [python, "-m", "ruff", "check", "."])
     check("python-format", [python, "-m", "ruff", "format", "--check", "."])
     check("python-types", [python, "-m", "pyright"])
@@ -300,11 +326,54 @@ def main() -> int:
         ],
     )
     check(
+        "sesame-rust-coverage",
+        [
+            *cargo,
+            "llvm-cov",
+            *sesame_common,
+            "--all-targets",
+            "--lcov",
+            "--output-path",
+            str(output / "sesame-rust-lcov.info"),
+        ],
+    )
+    check(
+        "sesame-rust-advisories",
+        [*cargo, "audit", "--file", "tools/sesame-rs/Cargo.lock", "--deny", "warnings"],
+    )
+    check(
+        "sesame-rust-coverage-xml",
+        [
+            *cargo,
+            "llvm-cov",
+            "report",
+            "--manifest-path",
+            SESAME_MANIFEST,
+            "--cobertura",
+            "--output-path",
+            str(output / "sesame-rust-coverage.xml"),
+        ],
+    )
+    check(
+        "sesame-rust-dependency-inventory",
+        [
+            *cargo,
+            "metadata",
+            "--manifest-path",
+            SESAME_MANIFEST,
+            "--locked",
+            "--no-default-features",
+            "--format-version",
+            "1",
+        ],
+    )
+    check(
         "patch-coverage",
         [
             "diff-cover",
             str(output / "python-coverage.xml"),
             str(output / "rust-coverage.xml"),
+            str(output / "sesame-rust-coverage.xml"),
             "--compare-branch",
             str(receipt["coverage_base_revision"]),
             "--include-untracked",
@@ -393,6 +462,8 @@ def main() -> int:
         "python-coverage.xml",
         "rust-lcov.info",
         "rust-coverage.xml",
+        "sesame-rust-lcov.info",
+        "sesame-rust-coverage.xml",
         "python-sbom.json",
         "limma-contract.json",
     ):
