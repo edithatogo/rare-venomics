@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "scope": "invented full-sized named exchange, not production ingestion",
+  "samples": 18,
+  "source_revision": "d081b292e983dfc49c5508dacc6c4b7c8dfe74a6",
+  "limma_rust_revision": "1526c2722b4fa43adb7d263f9b56a3b65a01c2b1",
+  "scientific_admission": false,
+  "production_accepted": false,
+  "status": "comparison_observed",
+  "rows": 408966,
+  "numeric_fields": 4907592,
+  "mismatches": {
+    "estimate": 0,
+    "stdev_unscaled": 0,
+    "s2_post": 0,
+    "ordinary_se": 0,
+    "moderated_se": 0,
+    "df_residual": 0,
+    "df_total": 0,
+    "t": 18,
+    "p_value": 0,
+    "adj_p_value": 0,
+    "ci_lower": 0,
+    "ci_upper": 0
+  },
+  "max_absolute_deltas": {
+    "estimate": 6.217248937900877e-15,
+    "stdev_unscaled": 3.3306690738754696e-16,
+    "s2_post": 3.2085445411667024e-14,
+    "ordinary_se": 7.771561172376096e-16,
+    "moderated_se": 1.1493583862431933e-13,
+    "df_residual": 0.0,
+    "df_total": 1.4210854715202004e-14,
+    "t": 6.975398036956904e-11,
+    "p_value": 1.2456147224781944e-12,
+    "adj_p_value": 1.4206968934615816e-12,
+    "ci_lower": 2.4868995751603507e-13,
+    "ci_upper": 2.487177130916507e-13
+  },
+  "all_existing_tolerances_met": false,
+  "output_sha256": {
+    "estimates.csv": "c492a685e2c6b550bb52a7c9be8b0bcc6083966ad53e3f08ba0d4b6e3247febe",
+    "metadata.json": "af32e011cb6a9d9ac77a7346e1637c03cb2671389ff605c4b13654565a53806d"
+  },
+  "t_failure_exact_zero_count": 18,
+  "t_failure_diagnostic_sha256": "0493e0e82b2478232b41ac28aaeef38fd8404b791bfe928144dbcd1d1345279f"
+}

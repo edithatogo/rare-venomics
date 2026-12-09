@@ -1,0 +1,58 @@
+# Bounded source and native diagnostic receiving — 9 December 2026
+
+This archive closes the five bounded implementation/diagnostic increments below after current-base review, actual native-hook qualification and receiving checks. It does not archive T01, T02 or T07 scientific parents. All 54 milestone identifiers, statuses and dependency edges remain unchanged; dependency-registry Git blob `a74cea9332d87a226f6352a7a576b42744f57e54` is preserved. Earlier failures and superseded attempts retain their original outcomes.
+
+## Integrated identities and receiving evidence
+
+| Delivery | Protected main commit | Receiving tree | Receiving Strict |
+|---|---|---|---|
+| #177, checked synthetic IDAT reader | `4934623322f4e9b47edd318327e9549ac541bdb2` | `aa565a5b0dc848c3f0b58b67b99653fc682f7b63` | [48246046141](https://github.com/edithatogo/rare-venomics/actions/runs/48246046141), passed |
+| #176, full RunInfo with legacy preservation | `6c1da8a7b7b8b30ed25db3cc2f79d4d160f41764` | `7d9a754506d89eb66844869203797b8596a88e07` | [48280746291](https://github.com/edithatogo/rare-venomics/actions/runs/48280746291), passed |
+| #172, nine wave-four original archives | `7e59d25516d726c3c3fb40a2170168b1682ba0fc` | `76b3733fc58a8b0998c09a8096129c54d51bbb46` | [48282107213](https://github.com/edithatogo/rare-venomics/actions/runs/48282107213), passed |
+| #165, six platform-reference identities | `f17ff1df49ae85b544d2fd6f16a4ba563155aa4d` | `36702570e4211f47067a514f16ec69e25ddb47dc` | [48284599120](https://github.com/edithatogo/rare-venomics/actions/runs/48284599120), passed |
+| #161, five native diagnostic lanes | `850b83b14642ad17167d74f5f7d1262b2736d6ce` | `a9debee12d6c75311b8a94f26ad05661b73ce010` | [48286465453](https://github.com/edithatogo/rare-venomics/actions/runs/48286465453), passed |
+
+For every row, the protected merge tree and ordered parents were checked against the current-base qualified candidate. Exact-head independent Codex reviews were clear and the required app-bound checks passed. The reviewed workflow requires an actual installed native-hook commit replay before integration; API staging alone is not that receipt. No ruleset bypass or numerical/scientific gate change was used.
+
+All five receiving Strict artifacts were downloaded and checked for exact size, SHA-256, unique names and complete ZIP CRCs. Each clean exact-main full verification passed 44 checks, 338 harness tests and 90 publisher tests, using the repository's pinned command `uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py --deep`. The receiving source-content digest matched its qualified premerge receipt.
+
+| Delivery | Receiving artifact and bytes | SHA-256 |
+|---|---|---|
+| #177 | 16256686655; 288397 | `62d33dfbe706a8ce4ac2227a06a893ce429dc17483d87a653c399669e1715f12` |
+| #176 | 16271163818; 288465 | `da3dc68a339bc791e50263e0dcc63f7232b5cf6cfee3d6bee34bede56d3d2c7a` |
+| #172 | 16271198929; 288474 | `bd052ad5deb836e2f1b55cef0021a801fcb25e8c48f7572590a33d68508b64c0` |
+| #165 | 16272988704; 288478 | `7ace16435ff962be253e547050f934399b84a4ba898bb7070a8f8d9a91cc33e5` |
+| #161 | 16274309398; 288424 | `53f42cea397b7053b210d4e2e026ea94e80f8603b0c39bb1524733489c3faf61` |
+
+The full native-hook identities, source digests, review chronology and applicable publication callbacks are in the final receipts for [#177](https://github.com/edithatogo/rare-venomics/pull/177#issuecomment-7544187047), [#176](https://github.com/edithatogo/rare-venomics/pull/176#issuecomment-7548102938), [#172](https://github.com/edithatogo/rare-venomics/pull/172#issuecomment-7548428964), [#165](https://github.com/edithatogo/rare-venomics/pull/165#issuecomment-7548747094), and [#161](https://github.com/edithatogo/rare-venomics/pull/161#issuecomment-7548930885).
+
+## Source publication and reference identity
+
+The [#166 wave-three receipt](https://github.com/edithatogo/rare-venomics/pull/166#issuecomment-7532893971) and [#167 publisher receipt](https://github.com/edithatogo/rare-venomics/pull/167#issuecomment-7530754541) were independently rechecked as completed predecessors. #172 preserves nine original TARs, 3,471,267,840 bytes, with source-specific dispositions unchanged. Actual publisher run [48283077426](https://github.com/edithatogo/rare-venomics/actions/runs/48283077426) produced artifact 16271244261: 82019 bytes, SHA-256 `81bc073ef8345d6a23c52a21ada1e1970dafaa09db2b4215c690a3dcf83fe1f3`, 26 unique CRC-valid members. All 21 registered inputs are remote-verified.
+
+The wave-four immutable Hub revision is [394b1313d1b3195da5df742bd852919ef8a2b1a0](https://huggingface.co/datasets/edithatogo/rare-omics-atlas/commit/394b1313d1b3195da5df742bd852919ef8a2b1a0). All 13 published paths and sizes were independently checked. The canonical LFS pointer reconstructed from each of the nine expected SHA-256/size pairs matches the live Git blob OID; all four metadata blob OIDs also match. This verifies publication identity without a second array-body download. The [manifest](../../../research/releases/2026-12-09-methylation-originals-wave4/manifest.json) and [notice](../../../research/releases/2026-12-09-methylation-originals-wave4/NOTICE.md) preserve each source's exact hashes and limitations. The 20-object engineering output is separately published at HF `f3507b7faa67e52c81684a890fd78f7824e26aa6`, with two passed, zero failed and 164 held engineering outcomes. It is not a scientific result.
+
+#165's [specialized current-base run](https://github.com/edithatogo/rare-venomics/actions/runs/48282255798) verified six distinct official platform objects, 367,044,575 compressed bytes, corresponding to 45 ancillary occurrences in 18 archives. Artifact 16272221865 has 1063 bytes, SHA-256 `382223c07c5c648c9a22b54cd789eec12198092972fec366cd39fbf4368314bf`, one CRC-valid member, all exact matches. Its ledger SHA-256 is `77119a04b09e5a0c7606f8a0c7d7c85f94a7e0c0dca925acf56222be0fb9be42`. Manufacturer redistribution rights remain distinct; the three platform-only TARs do not become cohort arrays. This specialized workflow is PR/manual only, so receiving uses the verified identical tree and actual main Strict; no postmerge specialized rerun is claimed.
+
+## Reader scope and preserved failure history
+
+#177 qualifies the checked wire reader against the committed invented corpus. Its original formatting failure remains in the review history. #176 repairs the overlapping patch hunks and preserves the legacy two-field RunInfo projection while adding a separately tested five-field view. Four fixtures with two records each match every expected field, with absent and present-empty distinguished. Barcode and legacy pairs remain byte-identical. The ten valid numeric fixtures and 120 directory permutations pass; 14 unsupported numeric cases are explicitly unrun.
+
+#176's premerge and receiving native runs are [48279401902](https://github.com/edithatogo/rare-venomics/actions/runs/48279401902) and [48280746543](https://github.com/edithatogo/rare-venomics/actions/runs/48280746543). The received Cyanea artifact 16271449510 has 439223 bytes, SHA-256 `4318bf4f366dcbf49c7920609c4e99171ce5bb283b2df036a5d2bf84dcae7aa1`, 1671 unique CRC-valid members. Original P1 and failed attempts remain recorded. These outcomes do not establish general reader compatibility, real-array admission, biological linkage or a production backend.
+
+## Current-base native diagnostics
+
+#161 was refreshed without changing any of its five original blobs. Actual [native run 48284863007](https://github.com/edithatogo/rare-venomics/actions/runs/48284863007) passed all five diagnostic jobs on candidate `8ef78926ef2363f8d3a3009ea87235e66e197d27`. The [independent artifact review](../../../research/qualification/native-method-current-base-review-2026-12-09.json) retains every fresh ZIP/member-receipt identity, candidate/parent/tree binding, observed outcome and limitation. Five ZIPs total 75949 bytes and 43 unique CRC-valid members across their respective archives. The specialized workflow is PR/manual only; the identical receiving tree does not imply a second native execution after merge.
+
+- Integrity: 279 pairs, 558 complete channels and zero exact duplicate groups. No private selected manifest, assay/probe QC or person-identity inference was performed.
+- SeSAMe: matched-mask/control decisions agree on the unrelated technical fixture; continuous serialized differences and all five acceptance flags remain held. The substantive aggregate fields and retained disagreement/control files reproduce the prior attempt.
+- Rust: each 408966-feature invented 22/18-sample family makes 4,907,592 comparisons. Relative-t failures remain 762 and 18, respectively; no other-field failures in these particular families. The broader canonical producer failures in limma-rust #9 remain independently held.
+- RADMeth: invented counts preserve the default and tightened-optimizer results, including held low-coverage/extreme-count tokens. Smoke completion is not uncertainty or scientific acceptance.
+
+Rust 22's full retained failure file is byte-identical to the prior attempt. Rust 18 retains 18 failures but two exact-zero memberships change: fresh `synthetic-f359645`/`synthetic-f396535` replace `synthetic-f001812`/`synthetic-f049769`. Among the 16 shared failure IDs, R t/estimate values differ on 15 rows while Rust t/estimate values are unchanged. The recorded R oracle digest changes from `5f043cbea310ec6e8b3a374ef1bc38d3809331d315a8696dd80a60a75081042a` to `54a0fb2ddabf0dc41da09b646e0037a12bda495a99268d1279cbd494d563f11a`; input/design/contrast and recorded native output hashes are unchanged. Only the four changed memberships were independently rechecked with exact-rational Frisch–Waugh–Lovell arithmetic; all four effects are exactly zero. The runtime cause is unassigned. Full oracle/native matrices are absent from the ZIPs, so their recorded hashes were compared rather than independently reacquiring those matrices. No tolerance was changed.
+
+## Finite retention registration and continuing work
+
+The [retention manifest](../../../research/releases/2026-12-09-native-method-diagnostics/manifest.json) and [notice](../../../research/releases/2026-12-09-native-method-diagnostics/NOTICE.md) register the reviewed historical selection through the existing T09 publisher. They preserve 18 exact original aggregate/synthetic members, 217592 bytes, plus a new explicitly identified aggregate-only SeSAMe projection, 2894 bytes. The earlier unavailable 1867-byte projection remains a historical identity; no equivalence claim is made. The 25 unselected original members, including probe-level values and vendor/control maps, remain outside this release. No consumer stage is attached. This registration's actual publication is established by its own receiving receipt and immutable read-back; this archive closes only the preceding completed increments above.
+
+The next scientific work remains the existing manifest-bound T07 production QC invocation, actual selected-cohort assay/probe screening, complete exclusion and post-QC design receipts, production named exchange/selected method, and final analysis-specific N1. The received current-use institutional determination and the 20 molecular-source case joins/20 native-control roles are preserved. Age limitations retain their source-specific sensitivity scope. No new generic identity, device or accelerator prerequisite is added. Optional #178 full-route dependency qualification and #170 assurance remain separate held work. No new engine, workflow, runtime dependency, numerical policy, cohort admission or scientific milestone change is introduced by this archive.
