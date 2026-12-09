@@ -1,0 +1,162 @@
+{
+  "scope": "local_invented_binding_and_static_qualification_only",
+  "date_Australia_Brisbane": "2026-12-09",
+  "implementation_baseline": "850b83b14642ad17167d74f5f7d1262b2736d6ce",
+  "latest_checked_main": "87b91911958a786c49e220156046eacd79121b6b",
+  "patch_sha256": "a98869b534e7d723c6ae7d34a8be585ce242d4e49e7d5024383779e8e4233f6c",
+  "files": [
+    {
+      "path": ".github/workflows/native-reference.yml",
+      "bytes": 8085,
+      "sha256": "734a897f36dbdab86dbfde798e6903bc2a84c6bfbd8f947f98b1ced29788caed"
+    },
+    {
+      "path": "scripts/cohort_native_qc.py",
+      "bytes": 14463,
+      "sha256": "fd7f146967831aa0a79e8c6719f24908ca54fcb48b05bf8020a310d16a91f732"
+    },
+    {
+      "path": "scripts/native_cohort_qc.R",
+      "bytes": 13496,
+      "sha256": "5763599870037ef98146a552efc4132ae3e4fe2a961f4b4b9bbbc574aaeb07c4"
+    },
+    {
+      "path": "scripts/tests/test_cohort_native_qc.py",
+      "bytes": 19488,
+      "sha256": "a3439ce141ef94c99eeeb18c8180c510d18405a258312229f174b64b9ebbebcd"
+    },
+    {
+      "path": "scripts/tests/test_native_cohort_qc.R",
+      "bytes": 6479,
+      "sha256": "d04cf152e397830cace0b0416f6714d5a5dce7670dd184644d114da2e00f1e55"
+    }
+  ],
+  "python_version": "3.15.2",
+  "tools": {
+    "ruff": "0.15.13",
+    "pyright": "1.1.414",
+    "coverage": "7.18.0"
+  },
+  "checks": {
+    "unittest": {
+      "command": "python -m coverage run --branch --source=cohort_native_qc,cohort_archive_preflight -m unittest discover -s scripts/tests -p test_cohort*.py",
+      "tests": 20,
+      "exit_code": 0,
+      "observed_seconds": 6.694,
+      "inputs": "invented 40-record archive inputs and explicitly declared native-process double"
+    },
+    "coverage": {
+      "scripts/cohort_archive_preflight.py": {
+        "covered_lines": 108,
+        "num_statements": 109,
+        "percent_covered": 98.67549668874172,
+        "percent_covered_display": "99",
+        "missing_lines": 1,
+        "excluded_lines": 0,
+        "percent_statements_covered": 99.08256880733946,
+        "percent_statements_covered_display": "99",
+        "num_branches": 42,
+        "num_partial_branches": 1,
+        "covered_branches": 41,
+        "missing_branches": 1,
+        "percent_branches_covered": 97.61904761904762,
+        "percent_branches_covered_display": "98"
+      },
+      "scripts/cohort_native_qc.py": {
+        "covered_lines": 203,
+        "num_statements": 210,
+        "percent_covered": 95.27027027027027,
+        "percent_covered_display": "95",
+        "missing_lines": 7,
+        "excluded_lines": 0,
+        "percent_statements_covered": 96.66666666666667,
+        "percent_statements_covered_display": "97",
+        "num_branches": 86,
+        "num_partial_branches": 7,
+        "covered_branches": 79,
+        "missing_branches": 7,
+        "percent_branches_covered": 91.86046511627907,
+        "percent_branches_covered_display": "92"
+      }
+    },
+    "ruff_check": {
+      "exit_code": 0,
+      "paths": [
+        "scripts/cohort_native_qc.py",
+        "scripts/tests/test_cohort_native_qc.py"
+      ]
+    },
+    "ruff_format": {
+      "result": "two files left unchanged",
+      "paths": [
+        "scripts/cohort_native_qc.py",
+        "scripts/tests/test_cohort_native_qc.py"
+      ]
+    },
+    "strict_pyright": {
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "information": 0,
+      "path": "scripts/cohort_native_qc.py",
+      "configuration_notice": "candidate venv path absent; tooling executed from same locked base-snapshot venv"
+    },
+    "workflow_bash_syntax": {
+      "exit_code": 0,
+      "blocks": [
+        "fixture download block",
+        "outer Docker execution block",
+        "inner Docker command"
+      ]
+    },
+    "source_blobs": {
+      "matched": 11,
+      "all_scoped_sources_unchanged_through_latest_main": true
+    },
+    "git_apply_check": {
+      "exit_code": 0,
+      "scope": "pinned partial base snapshot"
+    }
+  },
+  "available_native_executables": {
+    "R": null,
+    "Rscript": null,
+    "docker": null,
+    "podman": null
+  },
+  "not_claimed": [
+    "full repository Strict",
+    "actual current-base native-hook replay",
+    "R parsing or native execution",
+    "selected human manifest ingestion or QC",
+    "production M consumer qualification",
+    "sample admission",
+    "scientific admission",
+    "N1 freeze",
+    "disease effects"
+  ],
+  "full_verifier_attempt": {
+    "status": "failed",
+    "reason": "deliberately partial source snapshot lacks bootstrap.py; not a baseline repository pass"
+  },
+  "qualification_route": "existing native-reference.yml unrelated technical fixture on exact candidate head",
+  "private_runner_inventory": "GitHub connector endpoint unsupported; no inference that a runner is absent",
+  "independent_review": {
+    "agent": "/root/numerical_dependencies",
+    "status": "no unresolved implementation findings",
+    "exact_five_candidate_hashes_unchanged_before_after": true,
+    "python": "3.12.16",
+    "focused_tests_passed": 5,
+    "checks": [
+      "exact 40 dispatch and private mapping",
+      "nonzero and timeout partial retention",
+      "source, input and archive mutation",
+      "malformed native receipt",
+      "interruption retains partial hashes and propagates"
+    ],
+    "shell_syntax": "outer workflow blocks and inner Docker command passed bash -n",
+    "baseline_blobs": "11/11 match",
+    "native_review": "static API, named axes, fixed denominator, reason ordering, precision and scope inspection",
+    "native_execution": "not observed; exact-head existing hosted qualification remains required"
+  }
+}
