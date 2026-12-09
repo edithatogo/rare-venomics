@@ -130,13 +130,14 @@ def main() -> int:
     summary = Counter(item["status"] for item in results)
     failed = sum(summary[k] for k in ("launch_error", "timeout", "signal", "adapter_error"))
     completed = failed == 0 and sum(summary.values()) == len(cases())
+    manifest_bytes = (corpus / "manifest.json").read_bytes()
     receipt = {
         "schema_version": 1,
         "diagnostic_completed": completed,
         "engine": args.engine,
         "python": platform.python_version(),
         "command": command,
-        "corpus_manifest_sha256": hashlib.sha256((corpus / "manifest.json").read_bytes()).hexdigest(),
+        "corpus_manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
         "summary": dict(summary),
         "results": results,
         "scope": "numeric reader diagnostic only; pair, metadata, real arrays not qualified",
