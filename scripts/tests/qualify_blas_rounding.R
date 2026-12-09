@@ -14,17 +14,37 @@ stopifnot(getRversion()>="4.5.0",getRversion()<"4.6.0",
     Sys.getenv("OPENBLAS_CORETYPE")==requested,
     Sys.getenv("OPENBLAS_NUM_THREADS")=="1",Sys.getenv("OMP_NUM_THREADS")=="1")
 suppressPackageStartupMessages(library(limma))
+capture.output(sessionInfo(),file=file.path(out,"session-info.txt"))
 dyn.load(args[4L])
-state <- .Call("blas_state",PACKAGE="blas_rounding_state")
+observe_state <- function(suffix="") {
+    state <- .Call("blas_state",PACKAGE="blas_rounding_state")
+    # Retain raw resolution before checking invariants, including failed runs.
+    write.table(data.frame(key=names(state),value=as.character(state)),
+        file.path(out,paste0("blas-state",suffix,".tsv")),
+        sep="\t",quote=FALSE,row.names=FALSE)
+    symbols <- c("openblas_get_config","openblas_get_corename",
+        "openblas_get_num_threads","ddot_","dnrm2_","daxpy_")
+    reported <- vapply(state[4:9],identity,character(1))
+    paths <- vapply(reported,normalizePath,character(1),mustWork=TRUE)
+    hashes <- vapply(paths,function(path) {
+        hash <- system2("sha256sum",shQuote(path),stdout=TRUE)
+        stopifnot(length(hash)==1L,is.null(attr(hash,"status")),
+            grepl("^[0-9a-f]{64}  ",hash))
+        substr(hash,1L,64L)
+    },character(1))
+    libraries <- data.frame(state_key=names(reported),symbol=symbols,
+        reported_path=unname(reported),path=unname(paths),sha256=unname(hashes))
+    write.table(libraries,file.path(out,paste0("symbol-libraries",suffix,".tsv")),
+        sep="\t",quote=FALSE,row.names=FALSE)
+    list(state=state,libraries=libraries)
+}
+before <- observe_state()
+state <- before$state
 stopifnot(identical(state$core,requested),identical(state$threads,1L),
-    startsWith(state$configuration,"OpenBLAS 0.3.26 "))
-paths <- vapply(state[4:7],normalizePath,character(1),mustWork=TRUE)
-stopifnot(length(unique(paths))==1L)
-write.table(data.frame(key=names(state),value=as.character(state)),
-    file.path(out,"blas-state.tsv"),sep="\t",quote=FALSE,row.names=FALSE)
-hash <- system2("sha256sum",shQuote(paths[1L]),stdout=TRUE)
-stopifnot(length(hash)==1L,is.null(attr(hash,"status")))
-writeLines(hash,file.path(out,"blas-sha256.txt"))
+    startsWith(state$configuration,"OpenBLAS 0.3.26 "),
+    length(unique(before$libraries$path[1:3]))==1L)
+# Packaged libblas entry points may be separate from the OpenBLAS query library.
+# These are RTLD_DEFAULT symbol origins, not a trace of internal kernel calls.
 
 read_matrix <- function(name) {
     data <- read.csv(file.path(root,"fixture",name),check.names=FALSE)
@@ -65,8 +85,9 @@ stopifnot(identical(M,input),identical(dimnames(design),dimnames(given_design)),
 fit <- contrasts.fit(lmFit(M,design),contrast)
 effect <- as.numeric(fit$coefficients[,1L])
 unscaled <- as.numeric(fit$stdev.unscaled[,1L])
+after <- observe_state("-after")
 stopifnot(all(is.finite(effect)),all(is.finite(unscaled)),
-    identical(state,.Call("blas_state",PACKAGE="blas_rounding_state")))
+    identical(before,after))
 hex <- vapply(effect,function(x)
     paste(format(writeBin(x,raw(),size=8L,endian="big")),collapse=""),character(1))
 result <- data.frame(feature_id=rownames(M),estimate=sprintf("%.17g",effect),
@@ -75,5 +96,5 @@ result <- data.frame(feature_id=rownames(M),estimate=sprintf("%.17g",effect),
     ordinary_se=sprintf("%.17g",fit$sigma*unscaled),df_residual=fit$df.residual)
 write.csv(result,file.path(out,"coefficients.csv"),row.names=FALSE)
 writeLines(c("input_binary64_identical=true","design_identical=true",
-    "contrast_identical=true","blas_state_unchanged=true"),file.path(out,"verification.txt"))
-capture.output(sessionInfo(),file=file.path(out,"session-info.txt"))
+    "contrast_identical=true","blas_state_unchanged=true",
+    "symbol_library_map_unchanged=true"),file.path(out,"verification.txt"))

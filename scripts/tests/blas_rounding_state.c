@@ -26,16 +26,17 @@ static SEXP blas_state(void) {
     text_function core = (text_function) required_symbol("openblas_get_corename");
     integer_function threads = (integer_function) required_symbol("openblas_get_num_threads");
     const char *keys[] = {"configuration", "core", "threads", "configuration_library",
-        "ddot_library", "dnrm2_library", "daxpy_library"};
-    const char *symbols[] = {"openblas_get_config", "ddot_", "dnrm2_", "daxpy_"};
-    SEXP result = PROTECT(Rf_allocVector(VECSXP, 7));
-    SEXP names = PROTECT(Rf_allocVector(STRSXP, 7));
+        "core_library", "threads_library", "ddot_library", "dnrm2_library", "daxpy_library"};
+    const char *symbols[] = {"openblas_get_config", "openblas_get_corename",
+        "openblas_get_num_threads", "ddot_", "dnrm2_", "daxpy_"};
+    SEXP result = PROTECT(Rf_allocVector(VECSXP, 9));
+    SEXP names = PROTECT(Rf_allocVector(STRSXP, 9));
     SET_VECTOR_ELT(result, 0, Rf_mkString(config()));
     SET_VECTOR_ELT(result, 1, Rf_mkString(core()));
     SET_VECTOR_ELT(result, 2, Rf_ScalarInteger(threads()));
-    for (int i = 0; i < 4; ++i)
+    for (int i = 0; i < 6; ++i)
         SET_VECTOR_ELT(result, i + 3, Rf_mkString(symbol_library(symbols[i])));
-    for (int i = 0; i < 7; ++i) SET_STRING_ELT(names, i, Rf_mkChar(keys[i]));
+    for (int i = 0; i < 9; ++i) SET_STRING_ELT(names, i, Rf_mkChar(keys[i]));
     Rf_setAttrib(result, R_NamesSymbol, names);
     UNPROTECT(2);
     return result;

@@ -12,7 +12,7 @@ import os
 import struct
 import subprocess
 from fractions import Fraction
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[2]
 RETAINED = ROOT / "research/releases/2026-12-09-native-method-diagnostics/payloads"
@@ -57,6 +57,14 @@ CORE_FLAGS = {
         "avx512_bf16",
     },
 }
+SYMBOLS = {
+    "configuration_library": "openblas_get_config",
+    "core_library": "openblas_get_corename",
+    "threads_library": "openblas_get_num_threads",
+    "ddot_library": "ddot_",
+    "dnrm2_library": "dnrm2_",
+    "daxpy_library": "daxpy_",
+}
 
 
 def sha(path: Path) -> str:
@@ -65,6 +73,55 @@ def sha(path: Path) -> str:
 
 def write_json(path: Path, value: object) -> None:
     path.write_text(json.dumps(value, indent=2) + "\n")
+
+
+def read_observation(profile: Path, suffix: str = "") -> tuple[dict, dict]:
+    with (profile / f"blas-state{suffix}.tsv").open() as stream:
+        reader = csv.DictReader(stream, delimiter="\t")
+        rows = list(reader)
+        if any(set(row) != {"key", "value"} or None in row.values() for row in rows):
+            raise ValueError("Actual BLAS state row is malformed")
+        if reader.fieldnames != ["key", "value"] or [row["key"] for row in rows] != [
+            "configuration",
+            "core",
+            "threads",
+            *SYMBOLS,
+        ]:
+            raise ValueError("Actual BLAS state schema differs")
+    state = {row["key"]: row["value"] for row in rows}
+    with (profile / f"symbol-libraries{suffix}.tsv").open() as stream:
+        reader = csv.DictReader(stream, delimiter="\t")
+        rows = list(reader)
+        if any(
+            set(row) != {"state_key", "symbol", "reported_path", "path", "sha256"}
+            or None in row.values()
+            for row in rows
+        ):
+            raise ValueError("Actual symbol-library row is malformed")
+        if reader.fieldnames != ["state_key", "symbol", "reported_path", "path", "sha256"] or [
+            row["state_key"] for row in rows
+        ] != list(SYMBOLS):
+            raise ValueError("Actual symbol-library schema differs")
+    libraries = {}
+    for row in rows:
+        path = PurePosixPath(row["path"])
+        digest = row["sha256"]
+        if (
+            row["symbol"] != SYMBOLS[row["state_key"]]
+            or row["reported_path"] != state[row["state_key"]]
+            or not path.is_absolute()
+            or str(path) != row["path"]
+            or ".." in path.parts
+            or len(digest) != 64
+            or any(c not in "0123456789abcdef" for c in digest)
+        ):
+            raise ValueError("Actual symbol-library identity is invalid")
+        if any(p["path"] == row["path"] and p["sha256"] != digest for p in libraries.values()):
+            raise ValueError("One actual library path has inconsistent SHA256 values")
+        libraries[row["symbol"]] = row
+    if len({libraries[symbol]["path"] for symbol in list(SYMBOLS.values())[:3]}) != 1:
+        raise ValueError("Actual OpenBLAS query APIs use different libraries")
+    return state, libraries
 
 
 def prepare(n: int, out: Path) -> None:
@@ -161,6 +218,7 @@ def prepare(n: int, out: Path) -> None:
 def receive(n: int, out: Path) -> int:
     out.mkdir(parents=True, exist_ok=True)
     receipt = {
+        "observation_schema": "blas-symbol-map-v1",
         "samples": n,
         "source_revision": os.environ.get("GITHUB_SHA")
         or subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
@@ -169,6 +227,7 @@ def receive(n: int, out: Path) -> int:
         "scientific_admission": False,
         "production_accepted": False,
         "original_scale_acceptance_changed": False,
+        "symbol_resolution_scope": "RTLD_DEFAULT public symbol origins; internal kernels not traced",
         "profiles": {name: {"status": "unverified"} for name in CORE_FLAGS},
     }
     try:
@@ -193,19 +252,34 @@ def receive(n: int, out: Path) -> int:
             try:
                 profile = out / core
                 exit_code = int((profile / "exit.txt").read_text().strip())
+                details = {"actual_exit_code": exit_code}
+                receipt["profiles"][core] = details
+                # Failed actual R runs retain any complete early observation too.
+                if (profile / "symbol-libraries.tsv").exists():
+                    state, libraries = read_observation(profile)
+                    details.update(actual_state=state, symbol_libraries=libraries)
                 if exit_code != 0:
                     raise ValueError(f"Actual R exited {exit_code} for {core}; log retained")
-                with (profile / "blas-state.tsv").open() as stream:
-                    state = {
-                        row["key"]: row["value"] for row in csv.DictReader(stream, delimiter="\t")
-                    }
-                if state["core"] != core or state["threads"] != "1":
-                    raise ValueError("Actual BLAS core/thread state differs")
+                state, libraries = read_observation(profile)
+                details.update(actual_state=state, symbol_libraries=libraries)
+                after_state, after_libraries = read_observation(profile, "-after")
+                details.update(after_state=after_state, after_symbol_libraries=after_libraries)
+                if state != after_state or libraries != after_libraries:
+                    raise ValueError(
+                        "Actual BLAS state or symbol-library map changed during fitting"
+                    )
+                if (
+                    state["core"] != core
+                    or state["threads"] != "1"
+                    or not state["configuration"].startswith("OpenBLAS 0.3.26 ")
+                ):
+                    raise ValueError("Actual BLAS version/core/thread state differs")
                 if (profile / "verification.txt").read_text().splitlines() != [
                     "input_binary64_identical=true",
                     "design_identical=true",
                     "contrast_identical=true",
                     "blas_state_unchanged=true",
+                    "symbol_library_map_unchanged=true",
                 ]:
                     raise ValueError("Actual R input verification incomplete")
                 with (profile / "coefficients.csv").open() as stream:
@@ -224,29 +298,21 @@ def receive(n: int, out: Path) -> int:
                         for field in ("stdev_unscaled", "sigma", "ordinary_se", "df_residual")
                     ):
                         raise ValueError("Actual ordinary uncertainty is nonfinite")
-                library_sha = (profile / "blas-sha256.txt").read_text().split()[0]
-                if len(library_sha) != 64 or any(c not in "0123456789abcdef" for c in library_sha):
-                    raise ValueError("Actual library SHA256 is invalid")
                 observed[core] = rows
-                receipt["profiles"][core] = {
-                    "status": "observed",
-                    "rows": len(rows),
-                    "actual_state": state,
-                    "library_sha256": library_sha,
-                }
+                details.update(status="observed", rows=len(rows))
             except (OSError, ValueError, KeyError, TypeError, IndexError) as error:
-                receipt["profiles"][core] = {
-                    "status": "failed",
-                    "error_type": type(error).__name__,
-                    "error": str(error),
-                    "log": f"{core}/run.log",
-                }
+                receipt["profiles"][core].update(
+                    status="failed",
+                    error_type=type(error).__name__,
+                    error=str(error),
+                    log=f"{core}/run.log",
+                )
         if len(observed) == 2:
             if (
-                receipt["profiles"]["Haswell"]["library_sha256"]
-                != receipt["profiles"]["Cooperlake"]["library_sha256"]
+                receipt["profiles"]["Haswell"]["symbol_libraries"]
+                != receipt["profiles"]["Cooperlake"]["symbol_libraries"]
             ):
-                raise ValueError("The two actual processes used different BLAS binaries")
+                raise ValueError("The two actual processes used different symbol-library maps")
             differences = [
                 {"feature_id": a["feature_id"], "Haswell": a, "Cooperlake": b}
                 for a, b in zip(observed["Haswell"], observed["Cooperlake"], strict=True)
