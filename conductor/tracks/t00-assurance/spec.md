@@ -4,13 +4,41 @@
 
 The owner approved the gap assessment and requested equivalents for Hugging Face. The public canonical code repository is Rare Venomics, ID 1467227964; the public data repository is [Rare Omics Atlas](https://huggingface.co/datasets/edithatogo/rare-omics-atlas). The [central registry at inspected revision](https://github.com/edithatogo/repository-standards/blob/32e2544bd6097713662168dd97ba19c784e5bde0/registry/repositories.json) classifies code as high risk. The new programme is additive, not a substitute for actual strict/native-hook, source rights, privacy, independent method/scientific review, current-main receiving or immutable publication.
 
-Distinguish configured, executed, passed, independently reviewed, required by active provider settings and received. Unknown, not run, blocked and not applicable are not pass. Scores are diagnostic; no arbitrary thresholds or mandatory second maintainer. Do not create new tokens, paid services, settings writers, workflows that execute arbitrary untrusted source with credentials, or automatic uploads. Keep read-only default jobs and immutable pins; use source and report disclosure minimisation. A finding is a real disposition, not a reason to suppress a scanner.
+Distinguish configured, executed, passed, independently reviewed, required by
+active provider settings and received. Unknown, not run, blocked and not
+applicable are not pass. Scores are diagnostic; no arbitrary thresholds or
+mandatory second maintainer. Do not create new tokens, paid services, settings
+writers, workflows that execute arbitrary untrusted source with credentials, or
+automatic uploads. Keep read-only default jobs and immutable pins; use source
+and report disclosure minimisation. A finding is a real disposition, not a
+reason to suppress a scanner.
 
 ## Control and evidence boundary
 
-- A01–A03: central classification, ruleset and provider verification; OSPS baseline, applicable Scorecard, Zizmor, CodeQL/OpenGrep, Security Insights, dependency/release scanning and universal health. Review exact source, actual covered paths, missing rules, findings, non-applicability and independent results. Add stable required contexts only after owner-authorised review and real receiving. Existing four required contexts remain unchanged.
-- A04–A05: owner-requested advisory FAIR opt-in, ARDC evidence, pyOpenSci applicability to real Python components, citations and machine-readable project metadata; test risk-derived invariants and preserve existing scientific tolerance and full family tests. Assess alint and RepoHealth against actual central needs, do not invent equivalence or replace existing tools.
-- A06–A07: real release subject checksums, verifiable attestation/builder/source identity, verified consumer read-back, recovery and operational metrics. Do not attest arbitrary unbuilt path or use signed SBOM as proof of scientific accuracy. Keep current publisher ownership, #167 and remaining releases in their existing PRs.
-- A08: separate public Hub access, card/rights and citation, immutable exact-release files and schema/lineage, archive/model security, clinical privacy and reproducibility. Prefer existing pinned manifest validator and publication receipts, not a full new download/inventory on each code change. Qualify only source-cleared public or invented data. Store vetted aggregate assurance evidence via the existing Trusted Publisher, not a second credential or producer-triggered consumer. Preserve historical manifests and failed attempts.
+- A01–A03: central classification, ruleset and provider verification; OSPS
+  baseline, applicable Scorecard, Zizmor, CodeQL/OpenGrep, Security Insights,
+  dependency/release scanning and universal health. Review exact source, actual
+  covered paths, missing rules, findings, non-applicability and independent
+  results. Add stable required contexts only after owner-authorised review and
+  real receiving. Existing four required contexts remain unchanged.
+- A04–A05: owner-requested advisory FAIR opt-in, ARDC evidence, pyOpenSci
+  applicability to real Python components, citations and machine-readable
+  project metadata; test risk-derived invariants and preserve existing
+  scientific tolerance and full family tests. Assess alint and RepoHealth
+  against actual central needs, do not invent equivalence or replace existing
+  tools.
+- A06–A07: real release subject checksums, verifiable attestation/builder/source
+  identity, verified consumer read-back, recovery and operational metrics. Do
+  not attest arbitrary unbuilt path or use signed SBOM as proof of scientific
+  accuracy. Keep current publisher ownership, #167 and remaining releases in
+  their existing PRs.
+- A08: separate public Hub access, card/rights and citation, immutable
+  exact-release files and schema/lineage, archive/model security, clinical
+  privacy and reproducibility. Prefer existing pinned manifest validator and
+  publication receipts, not a full new download/inventory on each code change.
+  Qualify only source-cleared public or invented data. Store vetted aggregate
+  assurance evidence via the existing Trusted Publisher, not a second credential
+  or producer-triggered consumer. Preserve historical manifests and failed
+  attempts.
 
 Acceptance is documented per milestone in [plan](plan.md). Archive only bounded actual accepted increments.
