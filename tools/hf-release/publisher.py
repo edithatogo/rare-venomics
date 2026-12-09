@@ -538,6 +538,8 @@ def verify_remote(
 ) -> list[dict[str, object]]:
     from huggingface_hub.hf_api import RepoFile
 
+    if not re.fullmatch(r"[0-9a-f]{40}", revision):
+        raise ReleaseError("Hub read-back requires a full immutable revision")
     infos = api.get_paths_info(
         repo_id=repo_id,
         paths=[p.path_in_repo for p in payloads],
@@ -556,13 +558,11 @@ def verify_remote(
             if info.lfs.size != payload.size_bytes or info.lfs.sha256 != payload.sha256:
                 raise ReleaseError("Hub LFS SHA-256 mismatch")
             method, observed = "lfs_sha256", info.lfs.sha256
-        elif payload.git_blob_sha1 is not None:
-            if info.blob_id != payload.git_blob_sha1:
+        elif 0 <= payload.size_bytes <= SMALL_FILE:
+            if payload.git_blob_sha1 is not None and info.blob_id != payload.git_blob_sha1:
                 raise ReleaseError("Hub Git blob hash mismatch")
-            method, observed = "git_blob_sha1", info.blob_id
-        elif payload.size_bytes <= SMALL_FILE:
-            # External sources may declare SHA-256 but have no source Git object.
-            # A small regular Hub blob still needs an actual bounded public read.
+            # Git object identity supplements the expected SHA-256; every small
+            # ordinary blob needs a bounded read from this immutable revision.
             cached = public_download(repo_id, payload.path_in_repo, revision)
             if cached.stat().st_size != payload.size_bytes:
                 raise ReleaseError("Hub public read-back size mismatch")
