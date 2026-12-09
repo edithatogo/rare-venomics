@@ -87,7 +87,7 @@ jobs:
               default) ;;
               faer-view) flags=(--features meth-types/faer-view) ;;
               arrow|parquet) flags=(--features "meth-io/$route") ;;
-              combined) flags=(--features meth-types/faer-view,meth-io/parquet) ;;
+              combined) flags=(--features "meth-types/faer-view,meth-io/parquet") ;;
             esac
             cargo +1.95.0 metadata --manifest-path "$manifest" --locked --no-default-features \
               "${flags[@]}" --filter-platform x86_64-unknown-linux-gnu --format-version 1 > "$out/$route-metadata.json"
