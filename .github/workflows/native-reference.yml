@@ -156,6 +156,53 @@ jobs:
             test ! -L "$technical_evidence"
             sudo chown --recursive --no-dereference -P -- "$(id -u):$(id -g)" "$technical_evidence"
           fi
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.13'
+          enable-cache: false
+      - name: Receive serialized unrelated technical outputs
+        run: |
+          uv run --project tools/hf-release --frozen --python 3.15.2 python - <<'PY'
+          import json
+          import os
+          import platform
+          import sys
+          from pathlib import Path
+          sys.path.insert(0, "scripts")
+          from cohort_native_qc import digest, native_outputs
+          output = Path("artifacts/reference-qualification")
+          receipt = {
+              "schema_version": 1,
+              "scope": "unrelated_technical_fixture_serialization_only",
+              "status": "failed",
+              "source_revision": os.environ["GITHUB_SHA"],
+              "receiver_source_sha256": digest(Path("scripts/cohort_native_qc.py")),
+              "native_source_sha256": digest(Path("scripts/native_cohort_qc.R")),
+              "python_lock_sha256": digest(Path("tools/hf-release/uv.lock")),
+              "runtime": {
+                  "python": platform.python_version(),
+                  "implementation": platform.python_implementation(),
+                  "platform": platform.platform(),
+                  "machine": platform.machine(),
+                  "executable_sha256": digest(Path(sys.executable).resolve()),
+              },
+              "sample_admission": False,
+              "scientific_admission": False,
+              "production_acceptance": False,
+              "n1_frozen": False,
+              "disease_effects_fitted": False,
+          }
+          try:
+              receipt.update(native_outputs(output / "cohort-native/native"),
+                             status="serialized_outputs_received")
+          except BaseException as error:
+              receipt["error_type"] = type(error).__name__
+              raise
+          finally:
+              text = json.dumps(receipt, indent=2, sort_keys=True, allow_nan=False) + "\n"
+              (output / "cohort-native-receiving.json").write_text(text, encoding="utf-8")
+              print(text)
+          PY
       - name: Preserve aggregate technical evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
