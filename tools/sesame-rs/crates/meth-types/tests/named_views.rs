@@ -4,7 +4,11 @@ use meth_types::{AxesRef, ContractError, DenseRef};
 #[test]
 fn preserves_original_order_and_borrowed_values() {
     let features = ["cg-a".to_string(), "cg-b".to_string()];
-    let assays = ["sample-z".to_string(), "sample-a".to_string(), "sample-b".to_string()];
+    let assays = [
+        "sample-z".to_string(),
+        "sample-a".to_string(),
+        "sample-b".to_string(),
+    ];
     let axes = AxesRef::try_new(&features, &assays).unwrap();
     let data = [1.0, 2.0, 3.0, f64::NAN, 5.0, 6.0];
     let matrix = DenseRef::try_new(&data, axes).unwrap();

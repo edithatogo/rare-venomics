@@ -239,7 +239,9 @@ def main() -> int:
         [*cargo, "clippy", *sesame_common, "--all-targets", "--", "-D", "warnings"],
     )
     check("sesame-rust-test-debug", [*cargo, "test", *sesame_common, "--all-targets"])
-    check("sesame-rust-test-release", [*cargo, "test", *sesame_common, "--all-targets", "--release"])
+    check(
+        "sesame-rust-test-release", [*cargo, "test", *sesame_common, "--all-targets", "--release"]
+    )
     check("sesame-rust-doctests", [*cargo, "test", *sesame_common, "--doc"])
     check("sesame-rust-docs", [*cargo, "doc", *sesame_common, "--no-deps"])
     check("python-lint", [python, "-m", "ruff", "check", "."])
