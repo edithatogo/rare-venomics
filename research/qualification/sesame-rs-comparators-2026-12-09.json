@@ -1,0 +1,533 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-09",
+  "project_name": "SeSAMe.rs",
+  "record_type": "prospective_comparator_plan_not_executable",
+  "source_policy": "research/sesame-rs-roadmap.md",
+  "primary_owner": "T07",
+  "method_readiness_authority": "conductor/dependencies.json",
+  "default_preprocessing": {
+    "device": "cpu",
+    "chain": "QCDPB",
+    "precision": "float64",
+    "gpu": false,
+    "tpu": false,
+    "imputation": false,
+    "retain_observations": true,
+    "retain_status": true
+  },
+  "references": {
+    "c": {
+      "repository": "https://github.com/zhou-lab/sesame",
+      "revision": "f6713747181764e0b7a97b64c3c0d52ab9d82703",
+      "yame_gitlink": "e1e7b38e9f3b67981a78b1116e7312864677d69d",
+      "licence_status": "exact use and redistribution review required",
+      "adapters": [
+        "tests/run_golden.sh",
+        "tests/pipeline_dump.c",
+        "tests/compare_qcdpb.R"
+      ]
+    },
+    "r_historical": {
+      "package": "sesame",
+      "version": "1.28.1",
+      "sesameData": "1.28.0",
+      "scope": "historical exact mask-oracle reference; retain failures",
+      "matched_current_candidate": null,
+      "licence_status": "exact source and dependencies to reconcile"
+    },
+    "limma": {
+      "repository": "https://github.com/edithatogo/limma-rust",
+      "revision": "1526c2722b4fa43adb7d263f9b56a3b65a01c2b1",
+      "contract": "limma-named-contrasts-v1",
+      "weighted": false,
+      "near_zero_gate_passed": false
+    }
+  },
+  "comparison_modes": [
+    "same_frozen_inputs_individual_stage",
+    "same_frozen_inputs_chain_prefix",
+    "native_annotation_end_to_end",
+    "matched_annotation_end_to_end",
+    "actual_storage_export_readback",
+    "fixed_downstream_consumer"
+  ],
+  "fixtures": [
+    {
+      "id": "invented_edge_cases",
+      "scope": "exact known answers, malformed/truncated input, ties, mask, prior and missingness, .05 boundary, beta tails, rare anomalies",
+      "source": null,
+      "bytes_and_sha256": null,
+      "state": "planned"
+    },
+    {
+      "id": "existing_t07_unrelated_fixture",
+      "scope": "reuse actual prior exact fixture, source and masks; not a disease cohort",
+      "source": "https://github.com/edithatogo/rare-venomics/pull/161",
+      "bytes_and_sha256": null,
+      "state": "reuse_existing_exact_receipts_required"
+    },
+    {
+      "id": "minfiData",
+      "scope": "six HM450 examples, technical comparator",
+      "source": "https://bioconductor.org/packages/minfiData/",
+      "bytes_and_sha256": null,
+      "state": "source_reviewed_not_acquired"
+    },
+    {
+      "id": "minfiDataEPIC",
+      "scope": "three EPIC technical replicates of GM12878, not independent donors",
+      "source": "https://bioconductor.org/packages/minfiDataEPIC/",
+      "bytes_and_sha256": null,
+      "state": "source_reviewed_not_acquired"
+    },
+    {
+      "id": "GSE86833",
+      "scope": "paired array subseries GSE86829/GSE86831; GSE86832 orthogonal sequencing separately",
+      "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE86833",
+      "bytes_and_sha256": null,
+      "state": "existing_source_lane_reuse_and_admission_required"
+    },
+    {
+      "id": "GSE154566",
+      "scope": "larger paired HM450/EPIC benchmark after eligible admission and actual resource route",
+      "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE154566",
+      "bytes_and_sha256": null,
+      "state": "held"
+    },
+    {
+      "id": "admitted_independent_clinical_cohorts",
+      "scope": "existing T01/T02 independently recruited comparison, no new admission",
+      "source": null,
+      "bytes_and_sha256": null,
+      "state": "held"
+    }
+  ],
+  "stages": [
+    {
+      "id": "SRS-01",
+      "phase": "phase_1",
+      "work": "IDAT decode and pairing",
+      "c_reference": "sesame_idat_read / run_golden.sh",
+      "r_reference": "readIDATpair and decoded field oracle",
+      "acceptance": "exact integer fields, addresses, channel, compression and malformed dispositions",
+      "dependencies": [],
+      "execution_status": "not_run",
+      "scientific_admission": false
+    },
+    {
+      "id": "SRS-02",
+      "phase": "phase_1",
+      "work": "ordered signal and raw beta",
+      "c_reference": "sesame_sigdf_from_idats / sesame_get_betas / mask",
+      "r_reference": "raw SigDF / getBetas",
+      "acceptance": "complete named axes, control/type/mask and raw beta; reference-specific values",
+      "dependencies": [
+        "SRS-01"
+      ],
+      "execution_status": "not_run",
+      "scientific_admission": false
+    },
+    {
+      "id": "SRS-03",
+      "phase": "phase_1",
+      "work": "Q and C",
+      "c_reference": "sesame_prep_quality_mask / sesame_prep_infer_channel",
+      "r_reference": "qualityMask / inferInfiniumIChannel",
+      "acceptance": "exact masks/channel/status, ties and missingness",
+      "dependencies": [
+        "SRS-02"
+      ],
+      "execution_status": "not_run",
+      "scientific_admission": false
+    },
+    {
+      "id": "SRS-04",
+      "phase": "phase_1",
+      "work": "D",
+      "c_reference": "sesame_prep_dye_bias_nl",
+      "r_reference": "dyeBiasNL",
+      "acceptance": "full numeric vector and tie/quantile/fallback decisions",
+      "dependencies": [
+        "SRS-03"
+      ],
+      "execution_status": "not_run",
+      "scientific_admission": false
+    },
+    {
+      "id": "SRS-05",
+      "phase": "phase_1",
+      "work": "P",
+      "c_reference": "sesame_poobah_pvals / sesame_prep_poobah",
+      "r_reference": "pOOBAH",
+      "acceptance": "background membership and count, p-value lineage at P, masks and threshold/prior",
+      "dependencies": [
+        "SRS-04"
+      ],
+      "execution_status": "not_run",
+      "scientific_admission": false
+    },
+    {
+      "id": "SRS-06",
+      "phase": "phase_1",
+      "work": "B and beta/M",
+      "c_reference": "sesame_prep_noob / sesame_get_betas",
+      "r_reference": "noob / getBetas",
+      "acceptance": "robust fit/tails, corrected signals, fallback and beta/log2 odds",
+      "dependencies": [
+        "SRS-05"
+      ],
+      "execution_status": "not_run",
+      "scientific_admission": false
+    },
+    {
+      "id": "SRS-07",
+      "phase": "phase_1",
+      "work": "full QCDPB and QC/export",
+      "c_reference": "sesame_pipeline / sesame_qc_calc / CLI .cg and .idx",
+      "r_reference": "prepSesame / openSesame / sesameQC",
+      "acceptance": "all raw,Q,QC,QCD,QCDP,QCDPB prefix states, exact QC axes/flags, actual export and precision",
+      "dependencies": [
+        "SRS-06"
+      ],
+      "execution_status": "not_run",
+      "scientific_admission": false
+    },
+    {
+      "id": "SRS-08",
+      "phase": "phase_1",
+      "work": "EPIC and EPICv2",
+      "c_reference": "platform-specific C drivers",
+      "r_reference": "platform-specific R recipe",
+      "acceptance": "platform-specific full probe identity and end-to-end export",
+      "dependencies": [
+        "SRS-07"
+      ],
+      "execution_status": "not_run",
+      "scientific_admission": false
+    },
+    {
+      "id": "SRS-09",
+      "phase": "phase_2",
+      "work": "named unweighted inference",
+      "c_reference": "not the same method: C DML excluded",
+      "r_reference": "limma lmFit / contrasts.fit / eBayes / BH",
+      "acceptance": "existing named-v1 complete family, estimates and uncertainty; pinned Rust producer",
+      "dependencies": [
+        "SRS-07"
+      ],
+      "execution_status": "not_run",
+      "scientific_admission": false
+    },
+    {
+      "id": "SRS-10",
+      "phase": "phase_2",
+      "work": "mapping/collapse",
+      "c_reference": "sesame mliftover and collapse, exact options",
+      "r_reference": "mLiftOver / betasCollapseToPfx",
+      "acceptance": "exact versioned probe mapping and matching collapse rule, no imputed rows",
+      "dependencies": [
+        "SRS-08"
+      ],
+      "execution_status": "not_run",
+      "scientific_admission": false
+    },
+    {
+      "id": "SRS-11",
+      "phase": "phase_2",
+      "work": "BMIQ",
+      "c_reference": "not_supported_in_review",
+      "r_reference": "wateRmelon BMIQ",
+      "acceptance": "same fit/parameters, preserve rare-effect and source values",
+      "dependencies": [
+        "SRS-07",
+        "SRS-09"
+      ],
+      "execution_status": "not_run",
+      "scientific_admission": false
+    },
+    {
+      "id": "SRS-12",
+      "phase": "phase_2",
+      "work": "funnorm",
+      "c_reference": "not_supported_in_review",
+      "r_reference": "minfi preprocessFunnorm",
+      "acceptance": "raw/control-defined separate pipeline, no automatic chaining",
+      "dependencies": [
+        "SRS-07",
+        "SRS-09"
+      ],
+      "execution_status": "not_run",
+      "scientific_admission": false
+    },
+    {
+      "id": "SRS-13",
+      "phase": "phase_2",
+      "work": "ComBat",
+      "c_reference": "not_supported_in_review",
+      "r_reference": "sva ComBat",
+      "acceptance": "identifiable design, same priors/parameters, no leakage",
+      "dependencies": [
+        "SRS-07",
+        "SRS-09"
+      ],
+      "execution_status": "not_run",
+      "scientific_admission": false
+    },
+    {
+      "id": "SRS-14",
+      "phase": "phase_3",
+      "work": "Bayesian measurement model",
+      "c_reference": "QCDPB observed-only comparator, not same latent model",
+      "r_reference": "independent analytic and suitable posterior reference, version to select",
+      "acceptance": "known truth, calibration, uncertainty, protected rare loci and abstention",
+      "dependencies": [
+        "SRS-07",
+        "SRS-09"
+      ],
+      "execution_status": "not_run",
+      "scientific_admission": false
+    },
+    {
+      "id": "SRS-15",
+      "phase": "phase_3",
+      "work": "weighted limma",
+      "c_reference": "not_supported_as_same_estimand",
+      "r_reference": "limma lmFit(weights=...) with same weights and global family",
+      "acceptance": "separate producer version, calibrated precision and weighted model parity",
+      "dependencies": [
+        "SRS-14",
+        "SRS-09"
+      ],
+      "execution_status": "not_run",
+      "scientific_admission": false
+    },
+    {
+      "id": "SRS-16",
+      "phase": "phase_3",
+      "work": "downstream accelerator/ML",
+      "c_reference": "same-method CPU where implemented; otherwise unsupported",
+      "r_reference": "CPU method or independent reference as appropriate",
+      "acceptance": "explicit GPU/TPU/dtype, no fallback, complete output parity and rare signal evaluation",
+      "dependencies": [
+        "SRS-09"
+      ],
+      "execution_status": "not_run",
+      "scientific_admission": false
+    }
+  ],
+  "required_receipt_fields": [
+    "attempt_source_and_tree",
+    "reference_versions_and_input_hashes",
+    "annotation_and_ordering_hashes",
+    "actual_selected_method_and_backend",
+    "options_precision_and_threads",
+    "complete_named_output_and_mask_status",
+    "error_counts_deltas_and_failure_dispositions",
+    "resource_timing_io_copy_peak_memory_and_cost_or_null",
+    "actual_independent_review",
+    "source_rights_and_disclosure",
+    "receiving_and_publication_status"
+  ],
+  "baseline_publication": "existing_T09_trusted_publisher_after_review",
+  "source_licence_review": "required_before_copy_or_distribution",
+  "live_colab_enabled": false,
+  "new_dependencies": 0,
+  "scientific_admission": false,
+  "workspace_design": {
+    "status": "proposal_not_compiled",
+    "document": "research/contracts/sesame-rs-workspace.md",
+    "system_document": "research/methylation-system-architecture.md",
+    "shared_math": "faer CPU borrowed views; current limma solver unchanged",
+    "members": [
+      "meth-types",
+      "meth-io",
+      "meth-preprocess",
+      "meth-bayes",
+      "meth-limma",
+      "meth-ml",
+      "meth-ffi",
+      "meth-cli"
+    ],
+    "default_member": "meth-cli",
+    "resolver": "3",
+    "static_direct_feature_routes": [
+      {
+        "cli_features": [],
+        "members": [
+          "meth-cli",
+          "meth-io",
+          "meth-limma",
+          "meth-preprocess",
+          "meth-types"
+        ],
+        "direct_external_candidates": [
+          "faer",
+          "flate2",
+          "rayon"
+        ]
+      },
+      {
+        "cli_features": [
+          "arrow"
+        ],
+        "members": [
+          "meth-cli",
+          "meth-io",
+          "meth-limma",
+          "meth-preprocess",
+          "meth-types"
+        ],
+        "direct_external_candidates": [
+          "arrow-array",
+          "arrow-buffer",
+          "arrow-ipc",
+          "arrow-schema",
+          "faer",
+          "flate2",
+          "rayon"
+        ]
+      },
+      {
+        "cli_features": [
+          "parquet"
+        ],
+        "members": [
+          "meth-cli",
+          "meth-io",
+          "meth-limma",
+          "meth-preprocess",
+          "meth-types"
+        ],
+        "direct_external_candidates": [
+          "arrow-array",
+          "arrow-buffer",
+          "arrow-ipc",
+          "arrow-schema",
+          "faer",
+          "flate2",
+          "parquet",
+          "rayon"
+        ]
+      },
+      {
+        "cli_features": [
+          "zarr"
+        ],
+        "members": [
+          "meth-cli",
+          "meth-io",
+          "meth-limma",
+          "meth-preprocess",
+          "meth-types"
+        ],
+        "direct_external_candidates": [
+          "faer",
+          "flate2",
+          "rayon",
+          "zarrs"
+        ]
+      },
+      {
+        "cli_features": [
+          "bayes"
+        ],
+        "members": [
+          "meth-bayes",
+          "meth-cli",
+          "meth-io",
+          "meth-limma",
+          "meth-preprocess",
+          "meth-types"
+        ],
+        "direct_external_candidates": [
+          "faer",
+          "flate2",
+          "rayon"
+        ]
+      },
+      {
+        "cli_features": [
+          "direct-limma"
+        ],
+        "members": [
+          "meth-cli",
+          "meth-io",
+          "meth-limma",
+          "meth-preprocess",
+          "meth-types"
+        ],
+        "direct_external_candidates": [
+          "faer",
+          "flate2",
+          "limma-core",
+          "rayon"
+        ]
+      },
+      {
+        "cli_features": [
+          "gpu"
+        ],
+        "members": [
+          "meth-cli",
+          "meth-io",
+          "meth-limma",
+          "meth-ml",
+          "meth-preprocess",
+          "meth-types"
+        ],
+        "direct_external_candidates": [
+          "candle-core",
+          "faer",
+          "flate2",
+          "rayon"
+        ]
+      },
+      {
+        "cli_features": [
+          "python"
+        ],
+        "members": [
+          "meth-cli",
+          "meth-io",
+          "meth-limma",
+          "meth-ml",
+          "meth-preprocess",
+          "meth-types"
+        ],
+        "direct_external_candidates": [
+          "faer",
+          "flate2",
+          "pyo3",
+          "rayon"
+        ]
+      },
+      {
+        "cli_features": [
+          "bayes",
+          "gpu"
+        ],
+        "members": [
+          "meth-bayes",
+          "meth-cli",
+          "meth-io",
+          "meth-limma",
+          "meth-ml",
+          "meth-preprocess",
+          "meth-types"
+        ],
+        "direct_external_candidates": [
+          "candle-core",
+          "faer",
+          "flate2",
+          "rayon"
+        ]
+      }
+    ],
+    "static_check_scope": "authored direct feature graph only; no Cargo resolution or native/build closure",
+    "cpu_only_preprocessing": true,
+    "weighted_contract": "separate producer not implemented",
+    "count_inference": "separate integer count-aware route",
+    "new_dependencies_installed": 0
+  }
+}
