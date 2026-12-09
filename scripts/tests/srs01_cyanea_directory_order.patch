@@ -1,0 +1,13 @@
+diff --git a/cyanea-io/src/microarray.rs b/cyanea-io/src/microarray.rs
+--- a/cyanea-io/src/microarray.rs
++++ b/cyanea-io/src/microarray.rs
+@@ -490,6 +490,9 @@
+         field_offsets.push((code, offset));
+     }
+ 
++    // Decode the entry count before any dependent numeric field.
++    field_offsets.sort_by_key(|&(code, _)| code != 1000);
++
+     // Field codes:
+     // 1000 = nSNPsRead (n_entries)
+     // 102  = IlluminaID (probe addresses)

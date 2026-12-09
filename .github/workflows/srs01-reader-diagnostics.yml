@@ -1,0 +1,181 @@
+name: SRS-01 native reader diagnostics
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/tests/idat_*.py'
+      - 'scripts/tests/test_idat_*.py'
+      - 'scripts/tests/srs01_*'
+      - '.github/workflows/srs01-reader-diagnostics.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/tests/idat_*.py'
+      - 'scripts/tests/test_idat_*.py'
+      - 'scripts/tests/srs01_*'
+      - '.github/workflows/srs01-reader-diagnostics.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: srs01-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  reader:
+    if: github.repository_id == '1467227964' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964 && github.base_ref == 'main') || ((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [c, r, cyanea]
+    env:
+      CARGO_BUILD_JOBS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+      REFERENCE_IMAGE: bioconductor/bioconductor_docker@sha256:67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.13'
+          enable-cache: false
+      - name: Prepare exact candidate and isolated interpreter
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/srs01
+          git rev-parse HEAD > artifacts/srs01/source-revision.txt
+          uv python install 3.15.2
+          "$(uv python find --managed-python 3.15.2)" --version > artifacts/srs01/python-version.txt
+          "$(uv python find --managed-python 3.15.2)" -m unittest discover -s scripts/tests -p 'test_idat_*.py' -v > artifacts/srs01/tests.log 2>&1
+      - name: Exact C numeric reader translation units and public headers
+        if: matrix.engine == 'c'
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/srs01-c"
+          mkdir -p "$work"
+          git clone --quiet --no-checkout https://github.com/zhou-lab/sesame.git "$work/source"
+          git -C "$work/source" checkout --quiet --detach f6713747181764e0b7a97b64c3c0d52ab9d82703
+          test "$(git -C "$work/source" rev-parse HEAD)" = f6713747181764e0b7a97b64c3c0d52ab9d82703
+          test -z "$(git -C "$work/source" status --porcelain)"
+          test "$(git -C "$work/source" hash-object src/idat.c)" = 69306913901b1241b77e7c6cab12855a7ea9ca72
+          test "$(git -C "$work/source" hash-object src/util.c)" = 8712ec197c426beb7042047da108344d266d0fdc
+          test "$(git -C "$work/source" hash-object src/internal.h)" = 257a1feaf8941419bec277aeefcbb78b8c4797bc
+          test "$(git -C "$work/source" hash-object include/sesame.h)" = aea35bf1ed00d38af899cd0e0505d5d01e853d3e
+          git -C "$work/source" rev-parse HEAD > artifacts/srs01/engine-revision.txt
+          git -C "$work/source" ls-tree HEAD src/idat.c src/util.c src/internal.h include/sesame.h > artifacts/srs01/source-blobs.txt
+          cc --version > artifacts/srs01/compiler-version.txt
+          cc -std=c11 -D_GNU_SOURCE -O2 -Wall -Wextra -Werror \
+            -I"$work/source/include" -I"$work/source/src" \
+            scripts/tests/srs01_c_dump.c "$work/source/src/idat.c" \
+            "$work/source/src/util.c" -lz -o "$work/dump" > artifacts/srs01/build.log 2>&1
+          sha256sum "$work/dump" > artifacts/srs01/binary-hash.txt
+          "$(uv python find --managed-python 3.15.2)" scripts/tests/idat_reader_compare.py \
+            --engine c --output artifacts/srs01/observations -- "$work/dump"
+      - name: Pinned R SeSAMe numeric reference on valid invented files only
+        if: matrix.engine == 'r'
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/artifacts/srs01"
+          docker pull "$REFERENCE_IMAGE" > "$out/image.log" 2>&1
+          cid=$(docker run --detach --rm --cpus=2 --memory=6g --pids-limit=128 \
+            --mount "type=bind,source=$GITHUB_WORKSPACE/scripts/tests,target=/tests,readonly" \
+            --mount "type=bind,source=$out,target=$out,readonly" \
+            "$REFERENCE_IMAGE" sleep infinity)
+          trap 'docker rm -f "$cid" >/dev/null 2>&1 || true' EXIT
+          docker exec "$cid" Rscript --vanilla -e \
+            'BiocManager::install(c("sesame","sesameData"),version="3.22",ask=FALSE,update=FALSE,Ncpus=2L); stopifnot(as.character(packageVersion("sesame"))=="1.28.1",as.character(packageVersion("sesameData"))=="1.28.0")' \
+            > "$out/build.log" 2>&1
+          docker exec "$cid" Rscript --vanilla -e 'sessionInfo(); print(packageVersion("sesame")); print(packageVersion("sesameData"))' > "$out/session.txt"
+          docker network disconnect bridge "$cid"
+          "$(uv python find --managed-python 3.15.2)" scripts/tests/idat_reader_compare.py \
+            --engine r --output "$out/observations" -- docker exec "$cid" \
+            timeout --kill-after=2s 40s Rscript --vanilla /tests/srs01_r_dump.R
+      - name: Unmodified pinned Cyanea numeric parser on valid plain fixtures
+        if: matrix.engine == 'cyanea'
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/srs01-cyanea"
+          mkdir -p "$work"
+          git clone --quiet --no-checkout https://github.com/cyanea-bio/labs.git "$work/source"
+          git -C "$work/source" checkout --quiet --detach 5d39b14357064efcfb918b1192e2f26d28b81ece
+          test "$(git -C "$work/source" rev-parse HEAD)" = 5d39b14357064efcfb918b1192e2f26d28b81ece
+          test -z "$(git -C "$work/source" status --porcelain)"
+          test "$(git -C "$work/source" hash-object Cargo.lock)" = a13522416a4fbab88fb4626aaa49cf4b2fa4cd93
+          test "$(git -C "$work/source" hash-object cyanea-io/src/microarray.rs)" = 735d5b5c1d3bc23cd2205a4b329c4183e73931bb
+          git -C "$work/source" rev-parse HEAD > artifacts/srs01/engine-revision.txt
+          git -C "$work/source" ls-tree HEAD Cargo.lock cyanea-io/src/microarray.rs > artifacts/srs01/source-blobs.txt
+          mkdir -p "$work/source/cyanea-io/examples"
+          cp scripts/tests/srs01_cyanea_dump.rs "$work/source/cyanea-io/examples/srs01_dump.rs"
+          rustup toolchain install 1.95.0 --profile minimal > artifacts/srs01/toolchain.log 2>&1
+          rustc +1.95.0 --version --verbose > artifacts/srs01/compiler-version.txt
+          export CARGO_TARGET_DIR="$work/target"
+          cargo +1.95.0 build --manifest-path "$work/source/Cargo.toml" --locked \
+            -p cyanea-io --no-default-features --example srs01_dump > artifacts/srs01/build.log 2>&1
+          git -C "$work/source" diff --exit-code
+          sha256sum "$work/target/debug/examples/srs01_dump" > artifacts/srs01/binary-hash.txt
+          "$(uv python find --managed-python 3.15.2)" scripts/tests/idat_reader_compare.py \
+            --engine cyanea --output artifacts/srs01/observations -- "$work/target/debug/examples/srs01_dump"
+      - name: Reproduce all directory permutations and test one isolated Cyanea repair
+        if: matrix.engine == 'cyanea'
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/srs01-cyanea"
+          out="$GITHUB_WORKSPACE/artifacts/srs01"
+          python="$(uv python find --managed-python 3.15.2)"
+          binary="$work/target/debug/examples/srs01_dump"
+          "$python" scripts/tests/idat_directory_matrix.py --stage before \
+            --output "$out/directory-before" "$binary"
+          test "$(git -C "$work/source" hash-object cyanea-io/src/microarray.rs)" = 735d5b5c1d3bc23cd2205a4b329c4183e73931bb
+          patch="$GITHUB_WORKSPACE/scripts/tests/srs01_cyanea_directory_order.patch"
+          git -C "$work/source" apply --check "$patch"
+          git -C "$work/source" apply "$patch"
+          git -C "$work/source" diff --check
+          test "$(git -C "$work/source" diff --name-only)" = cyanea-io/src/microarray.rs
+          git -C "$work/source" diff --numstat > "$out/repair-numstat.txt"
+          test "$(cut -f1,2 "$out/repair-numstat.txt")" = "$(printf '3\t0')"
+          git -C "$work/source" diff -- cyanea-io/src/microarray.rs > "$out/directory-repair.diff"
+          git -C "$work/source" hash-object cyanea-io/src/microarray.rs > "$out/repaired-source-blob.txt"
+          sha256sum "$patch" "$out/directory-repair.diff" > "$out/patch-hashes.txt"
+          export CARGO_TARGET_DIR="$work/target"
+          cargo +1.95.0 build --manifest-path "$work/source/Cargo.toml" --locked \
+            -p cyanea-io --no-default-features --example srs01_dump > "$out/repaired-build.log" 2>&1
+          test "$(git -C "$work/source" hash-object Cargo.lock)" = a13522416a4fbab88fb4626aaa49cf4b2fa4cd93
+          test "$(git -C "$work/source" diff --name-only)" = cyanea-io/src/microarray.rs
+          sha256sum "$binary" > "$out/repaired-binary-hash.txt"
+          "$python" scripts/tests/idat_reader_compare.py --engine cyanea \
+            --output "$out/repaired-observations" -- "$binary"
+          "$python" - "$out/repaired-observations/receipt.json" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          result = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert result["diagnostic_completed"] is True
+          assert result["summary"] == {"numeric_match": 10, "not_run_scope": 14}
+          assert result["reader_qualified"] is False
+          assert result["scientific_admission"] is False
+          PY
+          "$python" scripts/tests/idat_directory_matrix.py --stage after \
+            --output "$out/directory-after" "$binary"
+      - name: Preserve invented fixture inputs and actual diagnostic outcomes
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: srs01-${{ matrix.engine }}-${{ github.sha }}
+          path: artifacts/srs01
+          if-no-files-found: error
+          retention-days: 14
