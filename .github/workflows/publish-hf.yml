@@ -111,6 +111,7 @@ jobs:
       - name: Require successful Strict CI on the exact current main
         id: gate
         env:
+          PIPELINE_WORK: ${{ runner.temp }}/atlas-pipeline
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
@@ -120,8 +121,6 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$SOURCE_REVISION&event=push&status=success&per_page=20" \
             | jq -e --arg sha "$SOURCE_REVISION" 'any(.workflow_runs[]; .head_sha == $sha and .head_branch == "main" and .event == "push" and .conclusion == "success" and .head_repository.id == 1467227964)' >/dev/null
           umask 077
-          export PIPELINE_WORK="$RUNNER_TEMP/atlas-pipeline"
-          printf 'PIPELINE_WORK=%s\n' "$PIPELINE_WORK" >> "$GITHUB_ENV"
           mkdir -p "$PIPELINE_WORK/receipts" "$PIPELINE_WORK/inputs"
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
@@ -129,6 +128,8 @@ jobs:
           enable-cache: false
       - name: Prepare the locked client and pinned evidence validator
         id: environment
+        env:
+          PIPELINE_WORK: ${{ runner.temp }}/atlas-pipeline
         shell: bash
         run: |
           set -euo pipefail
@@ -142,6 +143,7 @@ jobs:
         id: inputs
         continue-on-error: true
         env:
+          PIPELINE_WORK: ${{ runner.temp }}/atlas-pipeline
           HF_OIDC_RESOURCE: datasets/edithatogo/rare-omics-atlas
         shell: bash
         run: |
@@ -153,6 +155,8 @@ jobs:
             --receipt "$PIPELINE_WORK/receipts/input-publication.json"
       - name: Inventory approved releases at immutable Hub revisions
         id: inventory
+        env:
+          PIPELINE_WORK: ${{ runner.temp }}/atlas-pipeline
         shell: bash
         run: |
           set -euo pipefail
@@ -162,6 +166,8 @@ jobs:
       - name: Receive only inputs for the fixed executable adapters
         id: receive
         continue-on-error: true
+        env:
+          PIPELINE_WORK: ${{ runner.temp }}/atlas-pipeline
         shell: bash
         run: |
           set -euo pipefail
@@ -178,6 +184,8 @@ jobs:
           exit "$failed"
       - name: Execute ready cells and retain all factorial dispositions
         id: analysis
+        env:
+          PIPELINE_WORK: ${{ runner.temp }}/atlas-pipeline
         shell: bash
         run: |
           set -euo pipefail
@@ -197,6 +205,7 @@ jobs:
         id: outputs
         if: always() && steps.environment.outcome == 'success' && steps.inventory.outcome == 'success'
         env:
+          PIPELINE_WORK: ${{ runner.temp }}/atlas-pipeline
           HF_OIDC_RESOURCE: datasets/edithatogo/rare-omics-atlas
         shell: bash
         run: |
@@ -221,6 +230,7 @@ jobs:
         # Independent reviewed preservation; analysis inventory failure must not block it.
         if: always() && steps.environment.outcome == 'success' && steps.inputs.outcome == 'success'
         env:
+          PIPELINE_WORK: ${{ runner.temp }}/atlas-pipeline
           HF_OIDC_RESOURCE: datasets/edithatogo/rare-omics-atlas
           GH_TOKEN: ${{ github.token }}
           PYTHONPATH: tools/hf-release
