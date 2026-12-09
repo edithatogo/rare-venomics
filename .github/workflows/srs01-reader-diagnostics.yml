@@ -102,6 +102,9 @@ jobs:
           "$(uv python find --managed-python 3.15.2)" scripts/tests/idat_reader_compare.py \
             --engine r --output "$out/observations" -- docker exec "$cid" \
             timeout --kill-after=2s 40s Rscript --vanilla /tests/srs01_r_dump.R
+          docker exec "$cid" timeout --kill-after=2s 60s Rscript --vanilla \
+            /tests/srs01_r_metadata.R "$out/observations/corpus" \
+            > "$out/metadata-reference.tsv" 2> "$out/metadata-reference.log"
       - name: Unmodified pinned Cyanea numeric parser on valid plain fixtures
         if: matrix.engine == 'cyanea'
         shell: bash
@@ -171,6 +174,91 @@ jobs:
           PY
           "$python" scripts/tests/idat_directory_matrix.py --stage after \
             --output "$out/directory-after" "$binary"
+      - name: Test metadata length correction against independent known answers
+        if: matrix.engine == 'cyanea'
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/srs01-cyanea"
+          out="$GITHUB_WORKSPACE/artifacts/srs01"
+          test "$(git -C "$work/source" hash-object cyanea-io/src/microarray.rs)" = c0dbdb72510443383279dbb10d99912bf8519d6d
+          cp scripts/tests/srs01_cyanea_metadata.rs "$work/source/cyanea-io/examples/srs01_metadata.rs"
+          export CARGO_TARGET_DIR="$work/target"
+          cargo +1.95.0 build --manifest-path "$work/source/Cargo.toml" --locked \
+            -p cyanea-io --no-default-features --example srs01_metadata > "$out/metadata-build.log" 2>&1
+          binary="$work/target/debug/examples/srs01_metadata"
+          sha256sum "$binary" > "$out/metadata-before-binary.txt"
+          # First run exactly the same assertion on the directory-only correction.
+          if timeout --kill-after=2s 30s "$binary" "$out/observations/corpus" > "$out/metadata-before.tsv" 2> "$out/metadata-before.log"; then
+            echo "Expected length-prefix regression did not reproduce" >&2
+            exit 1
+          else
+            test "$?" = 1
+          fi
+          patch="$GITHUB_WORKSPACE/scripts/tests/srs01_cyanea_string_length.patch"
+          git -C "$work/source" apply --check "$patch"
+          git -C "$work/source" apply "$patch"
+          git -C "$work/source" diff --check
+          test "$(git -C "$work/source" diff --name-only)" = cyanea-io/src/microarray.rs
+          git -C "$work/source" diff -- cyanea-io/src/microarray.rs > "$out/metadata-repair.diff"
+          git -C "$work/source" hash-object cyanea-io/src/microarray.rs > "$out/metadata-repaired-source.txt"
+          sha256sum "$patch" "$out/metadata-repair.diff" > "$out/metadata-patch-hashes.txt"
+          cargo +1.95.0 build --manifest-path "$work/source/Cargo.toml" --locked \
+            -p cyanea-io --no-default-features --example srs01_metadata --example srs01_dump > "$out/metadata-repaired-build.log" 2>&1
+          test "$(git -C "$work/source" hash-object Cargo.lock)" = a13522416a4fbab88fb4626aaa49cf4b2fa4cd93
+          test "$(git -C "$work/source" diff --name-only)" = cyanea-io/src/microarray.rs
+          sha256sum "$binary" > "$out/metadata-after-binary.txt"
+          timeout --kill-after=2s 30s "$binary" "$out/observations/corpus" > "$out/metadata-after.tsv" 2> "$out/metadata-after.log"
+          python="$(uv python find --managed-python 3.15.2)"
+          "$python" - "$out" <<'PY'
+          import csv
+          import json
+          import sys
+          from pathlib import Path
+
+          root = Path(sys.argv[1])
+          manifest = json.loads((root / "observations/corpus/manifest.json").read_bytes())
+          expected = {c["name"]: c for c in manifest["cases"] if c["barcode"] is not None}
+          stages = {}
+          for stage in ("before", "after"):
+              with (root / f"metadata-{stage}.tsv").open(encoding="utf-8", newline="") as stream:
+                  rows = list(csv.DictReader(stream, delimiter="\t"))
+              assert len(rows) == len(expected) == 4
+              assert len({r["fixture"] for r in rows}) == 4
+              matches = []
+              for row in rows:
+                  case = expected[row["fixture"]]
+                  assert row["barcode_state"] == "present"
+                  actual = bytes.fromhex(row["barcode_hex"]).decode("utf-8")
+                  matched = actual == case["barcode"]
+                  assert row["barcode_match"] == str(matched).lower()
+                  assert row["runinfo_state"] == "legacy_pairs"
+                  assert row["full_records_match"] == "unsupported"
+                  pairs = [[bytes.fromhex(field).decode("utf-8") for field in pair.split(",")]
+                           for pair in row["runinfo_hex"].split(";")]
+                  assert all(len(pair) == 2 for pair in pairs)
+                  matches.append(matched)
+              stages[stage] = {"exact_barcodes": sum(matches), "cases": rows}
+          assert stages["before"]["exact_barcodes"] == 1
+          assert stages["after"]["exact_barcodes"] == 4
+          receipt = {"schema_version": 1, "scope": "invented ASCII metadata length boundaries only",
+                     "stages": stages, "full_runinfo_qualified": False,
+                     "reader_qualified": False, "scientific_admission": False}
+          (root / "metadata-receipt.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+          PY
+          "$python" scripts/tests/idat_reader_compare.py --engine cyanea \
+            --output "$out/metadata-repaired-numeric" -- "$work/target/debug/examples/srs01_dump"
+          "$python" scripts/tests/idat_directory_matrix.py --stage after \
+            --output "$out/metadata-repaired-directory" "$work/target/debug/examples/srs01_dump"
+          "$python" - "$out/metadata-repaired-numeric/receipt.json" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          result = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert result["summary"] == {"numeric_match": 10, "not_run_scope": 14}
+          assert result["reader_qualified"] is False
+          PY
       - name: Preserve invented fixture inputs and actual diagnostic outcomes
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
