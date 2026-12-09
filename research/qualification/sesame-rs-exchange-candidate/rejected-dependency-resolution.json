@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "record_type": "actual_rejected_dependency_resolution",
+  "head": "4e39720d415670ba49c521bb9fb5067c580b0dcd",
+  "candidate": "48044dd3fd9f64d84270ea9140699abbc70c429b",
+  "run_id": 48225011120,
+  "artifact_id": 16246009799,
+  "artifact_bytes": 18291,
+  "artifact_sha256": "9f1c8beeaacd0c1074c6e85105d6a612af6e270b73eb8db3eef27a5d7ded5dc9",
+  "zip_members": 18,
+  "independent_verification": "Actual byte count, digest, unique member names, CRC; inspect generated Cargo.lock and audit log.",
+  "lock_packages": 133,
+  "rust": "1.95.0",
+  "cargo": "1.95.0",
+  "failed_gate": "cargo-audit --deny warnings",
+  "warnings": [
+    {
+      "package": "chrono",
+      "version": "0.4.45",
+      "advisory": "RUSTSEC-2026-0543",
+      "type": "unmaintained",
+      "required_by": [
+        "arrow-array 57.3.3",
+        "arrow-cast 57.3.3",
+        "parquet 57.3.3"
+      ]
+    },
+    {
+      "package": "paste",
+      "version": "1.0.15",
+      "advisory": "RUSTSEC-2024-0436",
+      "type": "unmaintained",
+      "required_by": [
+        "gemm 0.18.2",
+        "gemm-c32 0.18.2",
+        "gemm-c64 0.18.2",
+        "gemm-common 0.18.2",
+        "gemm-f16 0.18.2",
+        "gemm-f32 0.18.2",
+        "gemm-f64 0.18.2",
+        "parquet 57.3.3"
+      ]
+    }
+  ],
+  "candidate_native_tests": "not_run_audit_failed_first",
+  "latest_direct_registry_review": {
+    "faer": "0.24.4 depends on gemm ^0.19.0; gemm 0.19.0 still requires paste ^1.0",
+    "arrow": "arrow-array/arrow-cast/parquet 60.2.0 still require chrono ^0.4.40",
+    "decision": "No speculative upgrade or audit exemption. Preserve full rejection. Qualify arrow-buffer-only exact 57.3.3 independent scratch route; its declared normal dependencies are bytes,half,num-bigint,num-traits, not proof of clean transitive closure."
+  },
+  "workspace_adopted": false,
+  "scientific_admission": false
+}
