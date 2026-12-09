@@ -45,7 +45,25 @@ One official `create_commit` call receives exactly the allowlisted additions plu
 
 For the new one-shot public metadata lane, `--no-overwrite` additionally refuses to create a missing repository and checks the six selected paths against the same immutable parent used for the guarded commit. If any exists, only exact verification of all selected objects, including the generated provenance, succeeds without a write (`already_published_verified`, `hub_verified_revision`); partial or differing releases fail closed. A replay at a different source revision may legitimately hold because provenance differs. This option leaves the historical/manual release behavior unchanged. The [Trusted Publisher V01 job](../../.github/workflows/publish-hf.yml) pins the reviewed manifest SHA-256, requires successful exact-main Strict CI, excludes `--fetch-sources`, and does not repeat on ordinary main updates. Its repository-scoped OIDC resource is selected only for the upload step.
 
-After commit, the script queries the returned immutable Hub revision. Every selected object's size must match, along with its LFS SHA-256 or, for small ordinary Git files, the Git blob SHA-1 computed with the standard blob header. SHA-1 is used solely for matching Git object identifiers; local content integrity and the release manifest use SHA-256. A verification failure retains the observed Hub commit in the failure receipt so publication cannot be mistaken for an operation that never occurred.
+After commit, the script requires a full immutable Hub revision and queries
+every selected object's metadata at that revision. Every ordinary Git file of
+at most **10 MiB** also requires a public SDK download at the same revision,
+an exact size match and a SHA-256 match against the expected payload. The
+downloaded bytes must also reproduce the provider's canonical Git blob object
+ID; any known expected Git object ID is checked before downloading. The
+receipt records `download_sha256` and the observed SHA-256. SHA-1 remains solely
+the Git object-identifier comparison; it does not replace content SHA-256.
+
+LFS objects retain the existing size and LFS SHA-256 metadata checks. Ordinary
+Git objects larger than 10 MiB are rejected, including those with a known Git
+object ID. For eligible ordinary files, the cached file must have the expected
+size and the reader requests at most that size plus one byte. This bounds the
+local read after the SDK download; it does not separately cap network-transfer
+bytes. The SDK may reuse its immutable-revision cache, and the returned bytes
+are rehashed on each verification. A verification failure retains the observed
+Hub commit in the failure receipt so publication cannot be mistaken for an
+operation that never occurred. The [assurance preparation record](../../conductor/tracks/t00-assurance/plan.md#10-december--publisher-readback-hardening-preparation)
+separates the observed read-back checks from pending hosted receiving gates.
 
 ## Manifest contract
 

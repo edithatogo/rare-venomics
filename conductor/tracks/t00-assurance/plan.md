@@ -43,3 +43,51 @@ The duplicate legacy static-token workflow is retired to a manual information-on
 Preparation uses an isolated source snapshot under the existing API-staging/native-hook route. Local Python 3.15.2 checks exercise identity and result rejection, source advancement, bounded waiting, failure receipts and workflow credential ordering. Source comparison preserves every existing hosted step except the automatic event-name substitution and leaves the self-hosted job, manual inputs, schedule, existing job permissions and concurrency unchanged. Require current-base installed-hook/full Strict and the four existing provider contexts, independent review, actual Zizmor execution, and receiving-main prerequisite/publication read-back before claiming the increment complete. New assurance contexts remain additive; the separate health and SAST findings retain their own dispositions. No selected-cohort execution or scientific result follows from this change.
 
 Primary trigger/identity references: [GitHub push and workflow events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows), [GitHub OIDC workflow claims](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-with-reusable-workflows), and [Hugging Face Trusted Publisher claim matching](https://huggingface.co/docs/hub/trusted-publishers). Keeping the publisher top-level preserves its configured workflow identity; the publisher is not moved into a reusable caller under another workflow name.
+
+## 10 December — publisher readback hardening preparation
+
+The bounded publisher candidate extends the existing public download and
+SHA-256 check to every ordinary Git object of at most 10 MiB. It binds metadata
+and downloads to a full immutable Hub revision, preserves canonical Git object
+ID comparisons, and rejects larger ordinary objects without LFS SHA-256
+metadata. LFS size and SHA-256 checks remain unchanged. The cached-file size
+check and size-plus-one-byte read bound local processing after the SDK download;
+they do not establish a separate network-transfer byte limit. Historical
+publication receipts and the historical publisher pin remain unchanged; only
+the operational reviewed-publisher pin follows the new implementation.
+
+Preparation used publisher SHA-256
+`3c6ead8b459305f58615b2c6921c986d7a873e49e265ae281ca701a0af79b3dc`.
+Eight new regression-test methods reproduced 13 failing subcases against the
+previous implementation and then passed with the candidate. The complete
+publisher suite passed all 98 tests on Python 3.15.2. The cases cover public
+content hash and size mismatches, metadata rejection before download, oversized
+ordinary objects, unchanged LFS verification, immutable revisions, bounded reads
+and download or local I/O failures. Ruff and Pyright passed; the changed
+verification function covered all 31 statements and 20 branches.
+
+Actual public read-back used the original 20 payloads from the retained
+[PR #182](https://github.com/edithatogo/rare-venomics/pull/182) publication artifact
+at source `8c4a6b338c9861b1db55ae00c1523e64ba61d465`: 19 manifest-listed objects
+plus `output-manifest.json`, totalling 453,946 bytes. Every original payload
+matched its retained size, SHA-256 and Git object ID before network access.
+The unchanged candidate then verified **20/20** objects with `download_sha256`
+at [Hub revision `1cc1cf1a96ab8d69c63703c704a223a6648ff105`](https://huggingface.co/datasets/edithatogo/rare-omics-atlas/commit/1cc1cf1a96ab8d69c63703c704a223a6648ff105),
+using the pinned official SDK 2.4.0, `HfApi(token=False)` and an initially empty
+public download cache. The read-only run completed in 12.564 seconds with no
+verification failures, uploads, credentials or historical receipt changes.
+
+The original raw OpenGrep result remains **failed: two findings, zero analysis
+errors**. The frozen candidate scan retained those counts; no suppression or
+rule exclusion was added. Raw findings and registry rule bytes remain private.
+This content-verification change does not establish a green SAST gate or any
+scientific admission. Existing held scientific configurations retain their
+dispositions.
+
+Hosted qualification on the exact receiving base remains pending. Retain the
+local tool and memory/disk failures as failures, and use the documented hosted
+route to invoke the installed native hook on the exact candidate merge tree.
+Require the observed hook receipt, full current-base Strict/privacy/dependency/
+Codecov checks, independent final-head review and receiving verification before
+claiming this increment complete. No gate waiver or successful local full-suite
+claim follows from the focused tests or public read-back.

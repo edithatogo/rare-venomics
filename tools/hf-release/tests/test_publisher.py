@@ -155,6 +155,132 @@ class Contracts(unittest.TestCase):
         )
 
 
+class RemoteReadbackContracts(unittest.TestCase):
+    def setUp(self):
+        from unittest.mock import Mock, patch
+
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        self.data = b"metadata\n"
+        self.payload = publisher.bytes_payload("silver/metadata/note.txt", self.data)
+        self.cached = self.root / "download.bin"
+        self.cached.write_bytes(self.data)
+        self.revision = "2" * 40
+        self.api = Mock()
+        self.api.get_paths_info.return_value = [self.info()]
+        self.download = self.enterContext(
+            patch.object(publisher, "public_download", return_value=self.cached)
+        )
+
+    def info(self, *, size=None, oid=None, lfs=None):
+        from huggingface_hub.hf_api import RepoFile
+
+        return RepoFile(
+            path=self.payload.path_in_repo,
+            size=self.payload.size_bytes if size is None else size,
+            oid=self.payload.git_blob_sha1 if oid is None else oid,
+            lfs=lfs,
+        )
+
+    def verify(self):
+        return publisher.verify_remote(
+            self.api, publisher.HUB_REPOSITORY, self.revision, [self.payload]
+        )
+
+    def test_regular_git_objects_require_pinned_download_and_sha256(self):
+        for content in (self.data, b""):
+            with self.subTest(size=len(content)):
+                self.payload = publisher.bytes_payload(self.payload.path_in_repo, content)
+                self.cached.write_bytes(content)
+                self.api.get_paths_info.return_value = [self.info()]
+                self.download.reset_mock()
+                result = self.verify()
+                self.download.assert_called_once_with(
+                    publisher.HUB_REPOSITORY, self.payload.path_in_repo, self.revision
+                )
+                self.api.get_paths_info.assert_called_with(
+                    repo_id=publisher.HUB_REPOSITORY,
+                    paths=[self.payload.path_in_repo],
+                    revision=self.revision,
+                    repo_type="dataset",
+                )
+                self.assertEqual(result[0]["verification_method"], "download_sha256")
+                self.assertEqual(result[0]["observed_hash"], self.payload.sha256)
+
+    def test_matching_metadata_does_not_replace_download_hash_or_size_checks(self):
+        for content in (b"x" * len(self.data), b"short", self.data + b"extra"):
+            with self.subTest(size=len(content)):
+                self.cached.write_bytes(content)
+                with self.assertRaises(publisher.ReleaseError):
+                    self.verify()
+
+    def test_wrong_metadata_is_rejected_before_download(self):
+        for info in (self.info(size=len(self.data) + 1), self.info(oid="0" * 40)):
+            with self.subTest(info=info):
+                self.api.get_paths_info.return_value = [info]
+                with self.assertRaises(publisher.ReleaseError):
+                    self.verify()
+                self.download.assert_not_called()
+
+    def test_large_non_lfs_object_is_rejected_even_with_a_known_git_oid(self):
+        from dataclasses import replace
+
+        for oid in (self.payload.git_blob_sha1, None):
+            with self.subTest(oid=oid):
+                self.payload = replace(
+                    self.payload, size_bytes=publisher.SMALL_FILE + 1, git_blob_sha1=oid
+                )
+                self.api.get_paths_info.return_value = [self.info()]
+                with self.assertRaises(publisher.ReleaseError):
+                    self.verify()
+                self.download.assert_not_called()
+
+    def test_lfs_still_requires_sha256_without_an_ordinary_blob_download(self):
+        correct = {"size": len(self.data), "oid": self.payload.sha256, "pointerSize": 132}
+        self.api.get_paths_info.return_value = [self.info(lfs=correct)]
+        self.assertEqual(self.verify()[0]["verification_method"], "lfs_sha256")
+        for changes in ({"oid": "0" * 64}, {"size": len(self.data) + 1}):
+            with self.subTest(changes=changes):
+                self.api.get_paths_info.return_value = [self.info(lfs={**correct, **changes})]
+                with self.assertRaises(publisher.ReleaseError):
+                    self.verify()
+        self.download.assert_not_called()
+
+    def test_mutable_or_malformed_revision_is_rejected_before_remote_access(self):
+        for revision in ("main", "", "a" * 39, "a" * 41, "A" * 40):
+            with self.subTest(revision=revision):
+                self.revision = revision
+                self.api.get_paths_info.reset_mock()
+                with self.assertRaises(publisher.ReleaseError):
+                    self.verify()
+                self.api.get_paths_info.assert_not_called()
+                self.download.assert_not_called()
+
+    def test_download_read_has_a_hard_bound_even_if_cached_size_changes(self):
+        from io import BytesIO
+        from unittest.mock import MagicMock, Mock
+
+        cached = MagicMock(spec=Path)
+        cached.stat.return_value.st_size = len(self.data)
+        stream = Mock(wraps=BytesIO(self.data + b"extra"))
+        cached.open.return_value.__enter__.return_value = stream
+        self.download.return_value = cached
+        with self.assertRaises(publisher.ReleaseError):
+            self.verify()
+        cached.open.assert_called_once_with("rb")
+        stream.read.assert_called_once_with(len(self.data) + 1)
+
+    def test_download_or_local_io_failure_cannot_produce_a_verified_result(self):
+        self.download.side_effect = OSError("synthetic download failure")
+        with self.assertRaises(OSError):
+            self.verify()
+        self.download.side_effect = None
+        self.cached.unlink()
+        with self.assertRaises(OSError):
+            self.verify()
+
+
 class HubContracts(unittest.TestCase):
     setUp = Contracts.setUp
     tearDown = Contracts.tearDown
@@ -166,8 +292,23 @@ class HubContracts(unittest.TestCase):
 
     def fake_api(self, payloads, private=False, corrupt=False):
         from types import SimpleNamespace
+        from unittest.mock import patch
 
         from huggingface_hub.hf_api import RepoFile
+
+        remote_bytes = {
+            p.path_in_repo: p.content if isinstance(p.content, bytes) else p.content.read_bytes()
+            for p in payloads
+        }
+
+        def download(repo_id, path, revision):
+            self.assertEqual(repo_id, publisher.HUB_REPOSITORY)
+            self.assertIn(revision, ("1" * 40, "2" * 40))
+            cached = self.root / hashlib.sha256((revision + path).encode()).hexdigest()
+            cached.write_bytes(remote_bytes[path])
+            return cached
+
+        self.enterContext(patch.object(publisher, "public_download", side_effect=download))
 
         class Api:
             calls = []

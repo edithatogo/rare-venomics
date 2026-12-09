@@ -47,12 +47,17 @@ class MetadataReadbackContracts(unittest.TestCase):
             )
             for obj in self.manifest["objects"]
         }
+        self.remote_bytes = {
+            obj["path_in_repo"]: (self.root / obj["source_path"]).read_bytes()
+            for obj in self.manifest["objects"]
+        }
         manifest_bytes = self.manifest_path.read_bytes()
         self.remote["releases/2026-11-22/staging-publication-manifest.json"] = RepoFile(
             path="releases/2026-11-22/staging-publication-manifest.json",
             size=len(manifest_bytes),
             oid=self.git_blob(manifest_bytes),
         )
+        self.remote_bytes["releases/2026-11-22/staging-publication-manifest.json"] = manifest_bytes
         self.private = False
         self.observed_sha = HUB_SHA
         self.raw_objects = []
@@ -96,6 +101,15 @@ class MetadataReadbackContracts(unittest.TestCase):
             self.assertTrue(recursive)
             return [*self.remote.values(), *self.raw_objects]
 
+        def download(repo_id, filename, *, repo_type, revision, token):
+            self.assertEqual(
+                (repo_id, repo_type, revision, token),
+                (self.manifest["repo_id"], "dataset", HUB_SHA, False),
+            )
+            cache = Path(self.temporary.name) / hashlib.sha256(filename.encode()).hexdigest()
+            cache.write_bytes(self.remote_bytes[filename])
+            return str(cache)
+
         api = SimpleNamespace(
             repo_info=repo_info, get_paths_info=get_paths_info, list_repo_tree=list_repo_tree
         )
@@ -113,6 +127,7 @@ class MetadataReadbackContracts(unittest.TestCase):
         with (
             patch.dict(sys.modules),
             patch.object(HELPER, "HfApi", return_value=api) as client,
+            patch("huggingface_hub.hf_hub_download", side_effect=download),
             patch.object(sys, "argv", argv),
             redirect_stdout(StringIO()),
         ):
