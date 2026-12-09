@@ -1,0 +1,730 @@
+name: Native methylation next qualification
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/native-method-qualification.yml
+      - scripts/tests/qualify_rust_scale_oracle.R
+      - scripts/tests/qualify_matched_masks.R
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  array-integrity:
+    if: github.repository_id == '1467227964' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964 && github.base_ref == 'main') || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify every channel in the two previously public HM450 archives, no cohort data joins
+        env:
+          PYTHONPATH: scripts:tools/hf-release
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p artifacts/hm450-integrity
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import platform
+          import re
+          import tarfile
+          import tempfile
+          import time
+          from pathlib import Path, PurePosixPath
+
+          import publisher as pub
+          from cohort_archive_preflight import inspect_archive, duplicate_counts
+
+          started = time.monotonic()
+          receipt = {"schema_version": 1, "scope": "public_original_byte_integrity_only",
+              "source_revision": os.environ["GITHUB_SHA"], "run_id": os.environ["GITHUB_RUN_ID"],
+              "python": platform.python_version(), "status": "failed", "archives": [],
+              "scientific_admission": False, "cohort_manifest_used": False,
+              "sample_or_probe_qc_performed": False, "person_identity_inferred": False}
+          try:
+              manifest_path = Path("research/releases/2026-12-08-geo-originals/manifest.json")
+              raw = manifest_path.read_bytes()
+              receipt["manifest_sha256"] = hashlib.sha256(raw).hexdigest()
+              manifest = pub.read_manifest(raw)
+              all_pairs = []
+              with tempfile.TemporaryDirectory(dir=os.environ["RUNNER_TEMP"]) as tmp:
+                  root = Path(tmp)
+                  for series, expected_pairs in (("GSE97362", 235), ("GSE116300", 44)):
+                      obj, = [o for o in manifest["objects"] if o.get("accession") == series]
+                      path = pub.local_path(root, obj["cache_path"])
+                      pub.fetch_archive(path, obj)
+                      pairs = {}
+                      with tarfile.open(path, "r:") as archive:
+                          for member in archive:
+                              name = PurePosixPath(member.name).name
+                              if not name.endswith(".idat.gz"):
+                                  continue
+                              match = re.fullmatch(r"(.+)_(Grn|Red)\.idat\.gz", name)
+                              if match is None or not member.isfile():
+                                  raise ValueError("unexpected channel member")
+                              channels = pairs.setdefault(match.group(1), {})
+                              if match.group(2) in channels:
+                                  raise ValueError("duplicate channel name")
+                              channels[match.group(2)] = name
+                      if len(pairs) != expected_pairs or any(set(p) != {"Grn","Red"} for p in pairs.values()):
+                          raise ValueError("source paired channel inventory differs")
+                      hashes = inspect_archive(path, {"bytes": obj["size_bytes"], "sha256": obj["sha256"]},
+                          {name for channels in pairs.values() for name in channels.values()})
+                      observed = [(hashes[x["Grn"]], hashes[x["Red"]]) for x in pairs.values()]
+                      receipt["archives"].append({"accession": series, "archive_sha256": obj["sha256"],
+                          "archive_bytes": obj["size_bytes"], "pairs": len(observed),
+                          "fully_crc_checked_channels": len(hashes), **duplicate_counts(observed)})
+                      all_pairs.extend(observed)
+                      path.unlink()
+              receipt.update(duplicate_counts(all_pairs), status="raw_integrity_observed",
+                  total_pairs=len(all_pairs), total_channels=2*len(all_pairs))
+          except Exception as exc:
+              receipt["failure_type"] = type(exc).__name__
+              raise SystemExit(1) from None
+          finally:
+              receipt["elapsed_seconds"] = time.monotonic() - started
+              Path("artifacts/hm450-integrity/receipt.json").write_text(json.dumps(receipt, indent=2)+"\n")
+          PY
+      - name: Preserve aggregate integrity result only
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hm450-integrity-${{ github.sha }}
+          path: artifacts/hm450-integrity/receipt.json
+          if-no-files-found: error
+          retention-days: 14
+
+  sesame-full:
+    if: github.repository_id == '1467227964' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964 && github.base_ref == 'main') || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run pinned C CLI on the unrelated author fixture and compare to retained corrected oracle
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          work="$RUNNER_TEMP/sesame-full"
+          mkdir -p "$work" artifacts/sesame-full
+          gh api repos/edithatogo/rare-venomics/actions/artifacts/15303996739/zip > "$work/native.zip"
+          printf '%s  %s\n' '393dfe4d6574e3c15cc04600f24ba49edbf745ad58fd571c83b1bf9b6a0aaeaf' "$work/native.zip" | sha256sum -c -
+          git clone --quiet --no-checkout https://github.com/zhou-lab/sesame.git "$work/source"
+          git -C "$work/source" checkout --quiet --detach f6713747181764e0b7a97b64c3c0d52ab9d82703
+          git -C "$work/source" submodule update --init --recursive
+          test "$(git -C "$work/source/YAME" rev-parse HEAD)" = e1e7b38e9f3b67981a78b1116e7312864677d69d
+          make -C "$work/source" CURL=0 -j2 sesame > artifacts/sesame-full/build.log 2>&1
+          curl --fail --silent --show-error --proto '=https' --max-time 120 --max-filesize 4583258 \
+            https://raw.githubusercontent.com/zhou-lab/InfiniumAnnotation/678acbeddfb746c1ddfa24c5c1ca9f5197a61ee2/HM450/HM450.ordering.tsv.gz \
+            -o "$work/C_ordering.tsv.gz"
+          printf '%s  %s\n' 'e659fe9983df66a20eacff97b98dd08e225963cead5d512d11d6c38a7e9136f6' "$work/C_ordering.tsv.gz" | sha256sum -c -
+          # Generate complete R annotation mask vectors independently, not by
+          # selecting any of the observed discordant probes.
+          docker pull bioconductor/bioconductor_docker@sha256:67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f
+          docker run --rm --cpus=2 --memory=8g -v "$work:/work" \
+            -v "$GITHUB_WORKSPACE/scripts/tests/qualify_matched_masks.R:/oracle.R:ro" \
+            bioconductor/bioconductor_docker@sha256:67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f \
+            bash -euc 'Rscript --vanilla -e "BiocManager::install(c(\"sesame\",\"sesameData\"),version=\"3.22\",ask=FALSE,update=FALSE,Ncpus=2L)"; Rscript --vanilla /oracle.R /work' \
+            > artifacts/sesame-full/mask-oracle.log 2>&1
+          "$work/source/YAME/yame" pack -f b "$work/R_Q.txt" > "$work/R_Q.cg"
+          "$work/source/YAME/yame" pack -f b "$work/R_BG.txt" > "$work/R_BG.cg"
+          cat "$work/R_Q.cg" "$work/R_BG.cg" > "$work/R_compat.cm"
+          printf 'M_mapping\nM_1baseSwitchSNPcommon_1pt\n' > "$work/compat-track-names.txt"
+          "$work/source/YAME/yame" index -s "$work/compat-track-names.txt" "$work/R_compat.cm"
+          cp "$work/mask-oracle-receipt.tsv" artifacts/sesame-full/
+          cp "$work/mask-oracle-session.txt" artifacts/sesame-full/
+          cp "$work/control-aliases.tsv" artifacts/sesame-full/
+          sha256sum "$work"/R_Q.txt "$work"/R_BG.txt "$work"/R_compat.cm "$work"/R_compat.cm.idx > artifacts/sesame-full/compat-mask-hashes.txt
+          python3 - <<'PY'
+          import csv
+          import gzip
+          import hashlib
+          import json
+          import math
+          import os
+          import platform
+          import subprocess
+          import time
+          import urllib.request
+          import zipfile
+          from pathlib import Path
+
+          from qualify_preprocessing import beta_value, serialized_beta, checked_file
+
+          start = time.monotonic()
+          work = Path(os.environ["RUNNER_TEMP"]) / "sesame-full"
+          out = Path("artifacts/sesame-full")
+          contract = json.loads(Path("research/contracts/sesame-hm450-raw-q-v1.json").read_text())
+          binary = work / "source/sesame"
+          receipt = {"schema_version":1, "scope":"unrelated_technical_fixture_full_QCDPB_comparison",
+              "source_revision":os.environ["GITHUB_SHA"], "run_id":os.environ["GITHUB_RUN_ID"],
+              "python":platform.python_version(), "engine_revision":contract["source_revision"],
+              "annotation_revision":contract["annotation_revision"], "commands": [],
+              "status":"failed", "scientific_admission":False, "sample_policy_accepted":False,
+              "scientific_precision_budget_accepted":False, "production_accepted":False}
+          try:
+              for name,pin in contract["inputs"].items():
+                  target = work / name
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  with urllib.request.urlopen(pin["url"], timeout=90) as response:
+                      if response.geturl()!=pin["url"]:
+                          raise ValueError("unexpected source redirect")
+                      data = response.read(pin["bytes"]+1)
+                  if len(data)!=pin["bytes"] or hashlib.sha256(data).hexdigest()!=pin["sha256"]:
+                      raise ValueError("technical fixture or annotation pin differs")
+                  target.write_bytes(data)
+              pins = {"technical-cohort-qc-denominator.txt": {"bytes":4498626,
+                  "sha256":"1d413041ee2bee0666b42ccb0a50c5180a305a4684f1327559796ec67e5f2366"},
+                  "technical-control-correction-probes.tsv.gz":{"bytes":14101677,
+                  "sha256":"44d41359cfe6fceecb017348938e9e184987ace798b8dd9b59a2756d5aa5b728"}}
+              with zipfile.ZipFile(work/"native.zip") as z:
+                  if len(z.namelist())!=88 or len(set(z.namelist()))!=88:
+                      raise ValueError("unexpected native archive")
+                  for name,pin in pins.items():
+                      if z.getinfo(name).file_size!=pin["bytes"]:
+                          raise ValueError("unexpected native member length")
+                      (work/name).write_bytes(z.read(name))
+                      checked_file(work/name,pin)
+              eligible = (work/"technical-cohort-qc-denominator.txt").read_text().splitlines()
+              if len(eligible)!=408966 or eligible!=sorted(set(eligible)):
+                  raise ValueError("fixed denominator differs")
+              env = dict(os.environ,YAME_DATA_HOME=str(work/"assets"))
+              assets = work/"assets/HM450"
+              target = work/"processed"
+              sample = contract["sample"]
+              command = [str(binary),"preprocess","--platform","HM450","--prep","QCDPB",
+                  "--mask",str(assets/"HM450.hg38.mask.cm"),"--min-beads","3","--threads","2",
+                  "--output","beta,pval,qc","--out",str(target),"--tmp",str(work),
+                  str(work/"idats/HM450"/sample)]
+              receipt["commands"].append(command)
+              receipt["binary_sha256"] = hashlib.sha256(binary.read_bytes()).hexdigest()
+              subprocess.run([str(binary),"version"],check=True,env=env,stdout=(out/"version.txt").open("w"))
+              with (out/"preprocess.log").open("w") as log:
+                  subprocess.run(command,env=env,check=True,stdout=log,stderr=subprocess.STDOUT,timeout=600)
+              values={}
+              for kind in ("beta","pval"):
+                  command=[str(binary),"describe-probe","--platform","HM450","--all",str(target/(kind+".cg"))]
+                  receipt["commands"].append(command)
+                  file=work/(kind+".tsv")
+                  with file.open("w") as stream:
+                      subprocess.run(command,env=env,check=True,stdout=stream,timeout=180)
+                  if (target/(kind+".cg.idx")).read_text()!=sample+"\t0\n":
+                      raise ValueError("sample index differs")
+                  data={}
+                  with file.open() as stream:
+                      rows=csv.reader(stream,delimiter="\t")
+                      if next(rows)!=["Probe_ID",sample]:
+                          raise ValueError("wrong export schema")
+                      for row in rows:
+                          if len(row)!=2 or row[0] in data:
+                              raise ValueError("malformed or duplicate export row")
+                          data[row[0]]=beta_value(row[1])
+                  if len(data)!=contract["probe_count"]:
+                      raise ValueError("full C universe count differs")
+                  ordered=hashlib.sha256(("\n".join(data)+"\n").encode()).hexdigest()
+                  # Ordered ID receipt is retained; acceptance is exact fixed common IDs.
+                  receipt[kind+"_ordered_ids_sha256"]=ordered
+                  receipt[kind+"_export_sha256"]=hashlib.sha256(file.read_bytes()).hexdigest()
+                  values[kind]=data
+              if set(values["beta"])!=set(values["pval"]) or not set(eligible)<=values["beta"].keys():
+                  raise ValueError("fixed denominator incomplete")
+              fixed=set(eligible)
+              seen=set()
+              counts={"fixed_denominator":len(fixed),"compared":0,"p_serialized_mismatches":0,
+                  "beta_serialized_mismatches":0,"detection_disagreements":0,
+                  "valid_M_disagreements":0,"C_valid_M":0,"R_valid_M":0,
+                  "C_missing_beta":0,"R_missing_beta":0}
+              max_error={"p":0.0,"beta":0.0}
+              discordant=[]
+              with gzip.open(work/"technical-control-correction-probes.tsv.gz","rt") as stream:
+                  reader=csv.DictReader(stream,delimiter="\t")
+                  for row in reader:
+                      probe=row["Probe_ID"]
+                      if probe not in fixed:
+                          continue
+                      if probe in seen:
+                          raise ValueError("duplicate native oracle ID")
+                      seen.add(probe)
+                      p,b=values["pval"][probe],values["beta"][probe]
+                      rp,rb=beta_value(row["corrected_p"]),beta_value(row["corrected_beta"])
+                      for key,x,y in (("p",p,rp),("beta",b,rb)):
+                          mismatch=(x is None)!=(y is None) or (x is not None and y is not None and x!=serialized_beta(y))
+                          counts[key+"_serialized_mismatches"]+=int(mismatch)
+                          if x is not None and y is not None:
+                              max_error[key]=max(max_error[key],abs(x-y))
+                      det=p is not None and p<=0.05
+                      rdet=rp is not None and rp<=0.05
+                      valid=det and b is not None and 0<b<1
+                      rv=rdet and rb is not None and 0<rb<1 and row["corrected_mask"]=="FALSE"
+                      counts["compared"]+=1
+                      counts["detection_disagreements"]+=int(det!=rdet)
+                      counts["valid_M_disagreements"]+=int(valid!=rv)
+                      counts["C_valid_M"]+=int(valid)
+                      counts["R_valid_M"]+=int(rv)
+                      counts["C_missing_beta"]+=int(b is None)
+                      counts["R_missing_beta"]+=int(rb is None)
+                      if valid!=rv or det!=rdet:
+                          discordant.append({"probe":probe,"C_p":p,"R_p":rp,
+                              "C_beta":b,"R_beta":rb,"R_mask":row["corrected_mask"],
+                              "C_valid":valid,"R_valid":rv,"C_detection":det,"R_detection":rdet,
+                              "R_legacy_p":beta_value(row["legacy_p"]),
+                              "R_legacy_beta":beta_value(row["legacy_beta"])})
+              if seen!=fixed or counts["R_valid_M"]!=366397:
+                  raise ValueError("corrected native oracle denominator differs")
+              receipt.update(counts=counts,maximum_absolute_error=max_error,
+                  status="comparison_observed", exact_serialized_agreement=not any(counts[k] for k in
+                  ("p_serialized_mismatches","beta_serialized_mismatches","detection_disagreements","valid_M_disagreements")),
+                  note="Historical C annotation vs native corrected oracle; even exact common-ID agreement is technical only. Differences are not accepted by a tolerance invented after inspection.")
+              receipt["qc_sha256"]=hashlib.sha256((target/"qc.tsv").read_bytes()).hexdigest()
+              # Technical fixture only. Identify first observed missing beta stage;
+              # an NA export alone is not a direct mask-reason measurement.
+              selected={row["probe"]:row for row in discordant}
+              for stage,beads,label in (("",0,"raw0"),("",3,"raw3"),("Q",3,"Q"),
+                                      ("QCD",3,"QCD"),("QCDP",3,"QCDP")):
+                  stage_dir=work/label
+                  cmd=[str(binary),"preprocess","--platform","HM450","--prep",stage,
+                      "--mask",str(assets/"HM450.hg38.mask.cm"),"--min-beads",str(beads),
+                      "--threads","2","--output","beta","--out",str(stage_dir),"--tmp",str(work),
+                      str(work/"idats/HM450"/sample)]
+                  receipt["commands"].append(cmd)
+                  with (out/(label+".log")).open("w") as log:
+                      subprocess.run(cmd,env=env,check=True,stdout=log,stderr=subprocess.STDOUT,timeout=600)
+                  export=work/(label+".tsv")
+                  with export.open("w") as stream:
+                      subprocess.run([str(binary),"describe-probe","--platform","HM450","--all",
+                                      str(stage_dir/"beta.cg")],env=env,check=True,stdout=stream,timeout=180)
+                  with export.open() as stream:
+                      reader=csv.reader(stream,delimiter="\t")
+                      if next(reader)!=["Probe_ID",sample]:
+                          raise ValueError("stage schema differs")
+                      found=set()
+                      for row in reader:
+                          if row[0] in selected:
+                              if row[0] in found:
+                                  raise ValueError("duplicate diagnostic feature")
+                              selected[row[0]][label+"_beta"]=beta_value(row[1])
+                              found.add(row[0])
+                      if found!=selected.keys():
+                          raise ValueError("diagnostic feature family differs")
+                  receipt[label+"_export_sha256"]=hashlib.sha256(export.read_bytes()).hexdigest()
+              for row in discordant:
+                  row["first_missing_C_stage"]=next((s for s in
+                      ("raw0","raw3","Q","QCD","QCDP") if row[s+"_beta"] is None),None)
+              (out/"technical-disagreements.json").write_text(json.dumps(discordant,indent=2,allow_nan=False)+"\n")
+              receipt["disagreement_rows"]=len(discordant)
+              receipt["disagreement_sha256"]=hashlib.sha256((out/"technical-disagreements.json").read_bytes()).hexdigest()
+              receipt["stage_interpretation"]="First missing beta stage is a diagnostic, not proof of mask cause or precision equivalence."
+              # Re-run identical C engine with complete independently pinned R
+              # Q/background masks. Track names are API routing encodings only,
+              # not a newly licensed or biologically labelled annotation.
+              ordered_ids=list(values["beta"])
+              q=[int(s) for s in (work/"R_Q.txt").read_text().splitlines()]
+              bg=[int(s) for s in (work/"R_BG.txt").read_text().splitlines()]
+              if len(q)!=len(ordered_ids) or len(bg)!=len(q) or set(q+bg)-{0,1}:
+                  raise ValueError("matched mask vector universe differs")
+              if set(eligible)&{probe for probe,flag in zip(ordered_ids,q,strict=True) if flag}:
+                  raise ValueError("R recommended mask intersects fixed eligible universe")
+              if hashlib.sha256(("\n".join(ordered_ids)+"\n").encode()).hexdigest()!=contract["ordered_probe_ids_sha256"]:
+                  raise ValueError("mask/export order differs")
+              # Canonical control-address mapping was independently received.
+              # Compare first with native C control labels and R masks; then
+              # use a separate reference copy with only differing negative
+              # classifications changed to the pinned R labels.
+              import shutil
+              with (work/"control-aliases.tsv").open() as stream:
+                  aliases=list(csv.DictReader(stream,delimiter="\t"))
+              changed={}
+              for row in aliases:
+                  if row["C_negative"] not in ("TRUE","FALSE") or row["R_negative"] not in ("TRUE","FALSE"):
+                      raise ValueError("invalid control classification")
+                  if row["C_negative"]!=row["R_negative"]:
+                      tag="negative" if row["R_negative"]=="TRUE" else "other"
+                      changed[row["C_ID"]]=f"{tag}_Rcompat_{row['Address']}"
+              receipt["control_alias_count"]=len(aliases)
+              receipt["control_classification_disagreements"]=len(changed)
+              receipt["original_control_semantics_equal"]=not changed
+              receipt["control_alias_sha256"]=hashlib.sha256((work/"control-aliases.tsv").read_bytes()).hexdigest()
+              receipt["control_classification_changes"]=[row for row in aliases if row["C_ID"] in changed]
+              alternate=work/"R-class-assets"
+              shutil.copytree(work/"assets",alternate)
+              new_order=alternate/"HM450/HM450.ordering.tsv.gz"
+              original_order=assets/"HM450.ordering.tsv.gz"
+              renamed=[]
+              with gzip.open(original_order,"rt") as source:
+                  with new_order.open("wb") as dest:
+                      with gzip.GzipFile(fileobj=dest,mode="wb",mtime=0) as gz:
+                          reader=csv.reader(source,delimiter="\t")
+                          header=next(reader)
+                          if header!=["Probe_ID","M","U","col"]:
+                              raise ValueError("ordering schema differs")
+                          gz.write(("\t".join(header)+"\n").encode())
+                          for row in reader:
+                              row[0]=changed.get(row[0],row[0])
+                              renamed.append(row[0])
+                              gz.write(("\t".join(row)+"\n").encode())
+              if renamed!=[changed.get(probe,probe) for probe in ordered_ids] or len(set(renamed))!=len(ordered_ids):
+                  raise ValueError("controlled reference rename changed identity/order")
+              if set(eligible)&set(changed):
+                  raise ValueError("biological denominator changed")
+              receipt["R_class_ordering_sha256"]=hashlib.sha256(new_order.read_bytes()).hexdigest()
+              scenarios=[("matched_R_mask",env,ordered_ids),
+                  ("matched_R_mask_and_controls",dict(env,YAME_DATA_HOME=str(alternate)),renamed)]
+              for scenario,scenario_env,scenario_ids in scenarios:
+                  compat=work/(scenario+"-processed")
+                  cmd=[str(binary),"preprocess","--platform","HM450","--prep","QCDPB",
+                      "--mask",str(work/"R_compat.cm"),"--min-beads","3","--threads","2",
+                      "--output","beta,pval","--out",str(compat),"--tmp",str(work),
+                      str(work/"idats/HM450"/sample)]
+                  receipt["commands"].append(cmd)
+                  with (out/(scenario+"-preprocess.log")).open("w") as log:
+                      subprocess.run(cmd,env=scenario_env,check=True,stdout=log,stderr=subprocess.STDOUT,timeout=600)
+                  aligned={}
+                  for key in ("beta","pval"):
+                      cmd=[str(binary),"describe-probe","--platform","HM450","--all",str(compat/(key+".cg"))]
+                      receipt["commands"].append(cmd)
+                      export=work/(scenario+"-"+key+".tsv")
+                      with export.open("w") as stream:
+                          subprocess.run(cmd,env=scenario_env,check=True,stdout=stream,timeout=180)
+                      with export.open() as stream:
+                          reader=csv.reader(stream,delimiter="\t")
+                          if next(reader)!=["Probe_ID",sample]:
+                              raise ValueError("compat export schema differs")
+                          rows=list(reader)
+                      if [row[0] for row in rows]!=scenario_ids or any(len(row)!=2 for row in rows):
+                          raise ValueError("compat named universe differs")
+                      aligned[key]={row[0]:beta_value(row[1]) for row in rows}
+                      receipt[scenario+"_"+key+"_sha256"]=hashlib.sha256(export.read_bytes()).hexdigest()
+                  summary={"compared":0,"valid_C":0,"valid_R":0,"valid_disagreements":0,
+                      "detection_disagreements":0,"p_serialized_mismatches":0,"beta_serialized_mismatches":0,
+                      "p_max_abs_error":0.0,"beta_max_abs_error":0.0,"previous_disagreements_resolved":0,
+                      "new_disagreements":0}
+                  details=[]
+                  with gzip.open(work/"technical-control-correction-probes.tsv.gz","rt") as stream:
+                      for row in csv.DictReader(stream,delimiter="\t"):
+                          probe=row["Probe_ID"]
+                          if probe not in fixed:
+                              continue
+                          p,b=aligned["pval"][probe],aligned["beta"][probe]
+                          rp,rb=beta_value(row["corrected_p"]),beta_value(row["corrected_beta"])
+                          cdet=p is not None and p<=.05
+                          rdet=rp is not None and rp<=.05
+                          cv=cdet and b is not None and 0<b<1
+                          rv=rdet and rb is not None and 0<rb<1 and row["corrected_mask"]=="FALSE"
+                          summary["compared"]+=1
+                          summary["valid_C"]+=int(cv)
+                          summary["valid_R"]+=int(rv)
+                          summary["valid_disagreements"]+=int(cv!=rv)
+                          summary["detection_disagreements"]+=int(cdet!=rdet)
+                          if probe in selected and cv==rv:
+                              summary["previous_disagreements_resolved"]+=1
+                          if probe not in selected and cv!=rv:
+                              summary["new_disagreements"]+=1
+                          for key,x,y in (("p",p,rp),("beta",b,rb)):
+                              summary[key+"_serialized_mismatches"]+=int((x is None)!=(y is None) or
+                                  (x is not None and y is not None and x!=serialized_beta(y)))
+                              if x is not None and y is not None:
+                                  summary[key+"_max_abs_error"]=max(summary[key+"_max_abs_error"],abs(x-y))
+                          if cv!=rv or cdet!=rdet:
+                              details.append({"probe":probe,"C_p":p,"R_p":rp,"C_beta":b,"R_beta":rb,
+                                  "C_valid":cv,"R_valid":rv,"C_detection":cdet,"R_detection":rdet})
+                  if summary["compared"]!=408966 or summary["valid_R"]!=366397:
+                      raise ValueError("compat reference denominator differs")
+                  receipt[scenario+"_comparison"]=summary
+                  receipt[scenario+"_scope"]="Diagnostic only: complete fixed biological family; no production acceptance or changed tolerance."
+                  (out/(scenario+"-disagreements.json")).write_text(json.dumps(details,indent=2,allow_nan=False)+"\n")
+          except Exception as exc:
+              receipt["failure_type"]=type(exc).__name__
+              raise
+          finally:
+              receipt["elapsed_seconds"]=time.monotonic()-start
+              (out/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
+          PY
+      - name: Preserve nonclinical fixture diagnostics
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sesame-full-${{ github.sha }}
+          path: artifacts/sesame-full
+          if-no-files-found: error
+          retention-days: 14
+
+  rust-named-scale:
+    if: github.repository_id == '1467227964' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964 && github.base_ref == 'main') || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        samples: [22, 18]
+    env:
+      N: ${{ matrix.samples }}
+      REFERENCE_IMAGE: bioconductor/bioconductor_docker@sha256:67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f
+      CARGO_BUILD_JOBS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONPATH: scripts
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compare actual whole-family Rust exchange with isolated pinned native R oracle on invented data
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/limma-scale"
+          out="$GITHUB_WORKSPACE/artifacts/rust-named-scale"
+          mkdir -p "$work/fixture" "$out"
+          rustup toolchain install 1.95.0 --profile minimal
+          git clone --quiet --no-checkout https://github.com/edithatogo/limma-rust.git "$work/source"
+          git -C "$work/source" checkout --quiet --detach 1526c2722b4fa43adb7d263f9b56a3b65a01c2b1
+          docker pull "$REFERENCE_IMAGE"
+          docker image inspect "$REFERENCE_IMAGE" --format '{{.Id}} {{json .RepoDigests}}' > "$out/container.txt"
+          docker run --rm --cpus=2 --memory=10g -e N -e OPENBLAS_NUM_THREADS -e OMP_NUM_THREADS \
+            -v "$work/fixture:/fixture" \
+            -v "$GITHUB_WORKSPACE/scripts/tests/qualify_rust_scale_oracle.R:/oracle.R:ro" \
+            "$REFERENCE_IMAGE" bash -euc '
+              Rscript --vanilla -e "if (!requireNamespace(\"limma\",quietly=TRUE) || as.character(packageVersion(\"limma\"))!=\"3.66.0\") BiocManager::install(\"limma\",version=\"3.22\",ask=FALSE,update=FALSE,Ncpus=2L)"
+              Rscript --vanilla /oracle.R /fixture "$N"
+            ' > "$out/oracle.log" 2>&1
+          sha256sum "$work"/fixture/* > "$out/input-oracle-sha256.txt"
+          rustc +1.95.0 --version --verbose > "$out/rust-version.txt"
+          (cd "$work/source"; /usr/bin/time -v cargo +1.95.0 run --release --locked --example export_named -- \
+            "$work/fixture" "$work/received" log2_methylation_odds) > "$out/rust.log" 2>&1
+          python3 - <<'PY'
+          import csv
+          import hashlib
+          import json
+          import math
+          import os
+          from itertools import zip_longest
+          from fractions import Fraction
+          from pathlib import Path
+          from qualify_limma import matches
+
+          work=Path(os.environ["RUNNER_TEMP"])/"limma-scale"
+          out=Path("artifacts/rust-named-scale")
+          fields=["estimate","stdev_unscaled","s2_post","ordinary_se","moderated_se","df_residual",
+              "df_total","t","p_value","adj_p_value","ci_lower","ci_upper"]
+          receipt={"schema_version":1,"scope":"invented full-sized named exchange, not production ingestion",
+              "samples":int(os.environ["N"]),"source_revision":os.environ["GITHUB_SHA"],
+              "limma_rust_revision":"1526c2722b4fa43adb7d263f9b56a3b65a01c2b1",
+              "scientific_admission":False,"production_accepted":False,"status":"failed"}
+          try:
+              metadata=json.loads((work/"received/metadata.json").read_text())
+              if metadata["purpose"]!="synthetic_qualification" or metadata["input_scale"]!="log2_methylation_odds":
+                  raise ValueError("named scope/scale differs")
+              if len(metadata["feature_ids"])!=408966 or len(metadata["sample_ids"])!=receipt["samples"] or metadata["contrast_ids"]!=["case"]:
+                  raise ValueError("named axes differ")
+              errors={f:0 for f in fields}
+              max_abs={f:0.0 for f in fields}
+              rows=0
+              t_failures={}
+              with (work/"fixture/oracle.csv").open() as oracle,(work/"received/estimates.csv").open() as got:
+                  for a,b in zip_longest(csv.DictReader(oracle),csv.DictReader(got)):
+                      if a is None or b is None or a["feature_id"]!=b["feature_id"] or b["contrast_id"]!="case":
+                          raise ValueError("named result family differs")
+                      if a["feature_id"]!=metadata["feature_ids"][rows]:
+                          raise ValueError("feature axis differs")
+                      if b["non_estimable"]!="false":
+                          raise ValueError("unexpected non-estimability")
+                      for key in fields:
+                          x,y=float(b[key]),float(a[key])
+                          failed=not matches(x,y,key)
+                          errors[key]+=int(failed)
+                          if key=="t" and failed:
+                              t_failures[a["feature_id"]]={"feature_id":a["feature_id"],"rust_t":x,"R_t":y,
+                                  "rust_estimate":float(b["estimate"]),"R_estimate":float(a["estimate"])}
+                          if math.isfinite(x) and math.isfinite(y):
+                              max_abs[key]=max(max_abs[key],abs(x-y))
+                      rows+=1
+              if rows!=408966:
+                  raise ValueError("incomplete family")
+              receipt.update(rows=rows,numeric_fields=rows*len(fields),mismatches=errors,
+                  max_absolute_deltas=max_abs, status="comparison_observed",
+                  all_existing_tolerances_met=not any(errors.values()),
+                  output_sha256={p.name:hashlib.file_digest(p.open("rb"),"sha256").hexdigest()
+                      for p in (work/"received").iterdir()})
+              # Exact-rational OLS contrast on observed mismatch rows. Synthetic
+              # dyadic input and binary design permit exact arithmetic, not a
+              # numerical threshold change or a production rounding heuristic.
+              with (work/"fixture/design.csv").open() as stream:
+                  design=list(csv.reader(stream))
+              with (work/"fixture/input_log2.csv").open() as stream:
+                  matrix=csv.reader(stream)
+                  header=next(matrix)
+                  if header[1:]!=[row[0] for row in design[1:]] or design[0][2]!="case":
+                      raise ValueError("diagnostic design axes differ")
+                  X=[[Fraction(v) for v in row[1:]] for row in design[1:]]
+                  weights={}
+                  def case_weights(keep):
+                      z=[X[i] for i in keep]
+                      d=len(z[0])
+                      a=[[sum(row[i]*row[j] for row in z) for j in range(d)]+[Fraction(i==1)]
+                         for i in range(d)]
+                      for i in range(d):
+                          p=next(j for j in range(i,d) if a[j][i])
+                          a[i],a[p]=a[p],a[i]
+                          pivot=a[i][i]
+                          a[i]=[v/pivot for v in a[i]]
+                          for j in range(d):
+                              if i!=j:
+                                  v=a[j][i]
+                                  a[j]=[x-v*y for x,y in zip(a[j],a[i],strict=True)]
+                      return [sum(v*b[-1] for v,b in zip(row,a,strict=True)) for row in z]
+                  for row in matrix:
+                      if row[0] not in t_failures:
+                          continue
+                      keep=tuple(i for i,v in enumerate(row[1:]) if v not in ("NA","NaN",""))
+                      if keep not in weights:
+                          weights[keep]=case_weights(keep)
+                      effect=sum(v*Fraction(row[i+1]) for i,v in zip(keep,weights[keep],strict=True))
+                      t_failures[row[0]]["exact_case_effect"]=str(effect)
+                      t_failures[row[0]]["mathematically_zero"]=effect==0
+              if any("mathematically_zero" not in row for row in t_failures.values()):
+                  raise ValueError("missing exact diagnostic rows")
+              (out/"t-failures.json").write_text(json.dumps(list(t_failures.values()),indent=2)+"\n")
+              receipt["t_failure_exact_zero_count"]=sum(row["mathematically_zero"] for row in t_failures.values())
+              receipt["t_failure_diagnostic_sha256"]=hashlib.sha256((out/"t-failures.json").read_bytes()).hexdigest()
+              # Original matches() and acceptance flags remain unchanged.
+          except Exception as exc:
+              receipt["failure_type"]=type(exc).__name__
+              raise
+          finally:
+              (out/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
+          PY
+          cp "$work/fixture/session-info.txt" "$out/"
+      - name: Preserve invented-data diagnostics and measured comparison
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rust-named-scale-${{ matrix.samples }}-${{ github.sha }}
+          path: artifacts/rust-named-scale
+          if-no-files-found: error
+          retention-days: 14
+
+  sequencing-smoke:
+    if: github.repository_id == '1467227964' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964 && github.base_ref == 'main') || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run release-pinned RADMeth on invented balanced count families, no clinical input
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/radmeth"
+          mkdir -p "$work" artifacts/radmeth
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 120 --max-filesize 4771840 \
+            https://github.com/smithlabcode/dnmtools/releases/download/v1.5.1/dnmtools-1.5.1-Linux.tar.gz -o "$work/dnmtools.tar.gz"
+          printf '%s  %s\n' 'd016c273da789c3552980c51f46906f44619ad095399254f77917d0233a73cde' "$work/dnmtools.tar.gz" | sha256sum -c -
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import subprocess
+          import tarfile
+          from pathlib import Path, PurePosixPath
+
+          work=Path(os.environ["RUNNER_TEMP"])/"radmeth"
+          out=Path("artifacts/radmeth")
+          receipt={"schema_version":1,"scope":"invented count regression smoke, not numerical or scientific admission",
+              "source_revision":os.environ["GITHUB_SHA"],"run_id":os.environ["GITHUB_RUN_ID"],
+              "dnmtools_release":"v1.5.1","release_sha256":"d016c273da789c3552980c51f46906f44619ad095399254f77917d0233a73cde",
+              "scientific_admission":False,"production_accepted":False,"status":"failed"}
+          try:
+              with tarfile.open(work/"dnmtools.tar.gz","r:*") as tar:
+                  member,=[m for m in tar if m.isfile() and PurePosixPath(m.name).name=="dnmtools"]
+                  if member.size>64*1024*1024:
+                      raise ValueError("binary exceeds bound")
+                  binary=work/"dnmtools"
+                  with tar.extractfile(member) as source:
+                      binary.write_bytes(source.read())
+                  binary.chmod(0o700)
+              receipt["binary_sha256"]=hashlib.sha256(binary.read_bytes()).hexdigest()
+              names=[f"synthetic-{i}" for i in range(8)]
+              design=out/"design.tsv"
+              design.write_text("base\tcase\n"+"".join(f"{s}\t1\t{int(i>=4)}\n" for i,s in enumerate(names)))
+              table=out/"counts.tsv"
+              sites=[("chr1:100:+:CG",[100]*8,[20,25,30,35,20,25,30,35]),
+                     ("chr1:200:+:CG",[100]*8,[18,21,24,27,73,76,79,82]),
+                     ("chr1:300:+:CG",[0]*8,[0]*8),
+                     ("chr1:400:+:CG",[100]*8,[0]*8)]
+              table.write_text("\t".join(names)+"\n"+"".join(site+"\t"+"\t".join(str(x)
+                  for pair in zip(n,k) for x in pair)+"\n" for site,n,k in sites))
+              output=out/"regression.tsv"
+              command=[str(binary),"radmeth","-f","case","-n","-o",str(output),str(design),str(table)]
+              receipt["command"]=command
+              with (out/"radmeth.log").open("w") as log:
+                  subprocess.run(command,check=True,stdout=log,stderr=subprocess.STDOUT,timeout=120)
+              rows=[line.split() for line in output.read_text().splitlines()]
+              if len(rows)!=4 or [row[:4] for row in rows]!=[s.split(":") for s,_,_ in sites]:
+                  raise ValueError("complete family or feature labels differ")
+              tokens=[row[4] for row in rows]
+              checks={"identical_group_distribution_null":not tokens[0].startswith("NA") and .05<=float(tokens[0])<=1,
+                  "known_effect":not tokens[1].startswith("NA") and 0<=float(tokens[1])<.05,
+                  "zero_coverage_held":tokens[2]=="NA_LOW_COV",
+                  "extreme_held":tokens[3]=="NA_EXTREME_CNT"}
+              receipt.update(pvalue_tokens=tokens,checks=checks,status="smoke_observed",
+                  all_smoke_expectations_met=all(checks.values()),
+                  note="No independent likelihood oracle, covariate inference, uncertainty or real count ingestion acceptance.")
+              receipt["input_output_sha256"]={p.name:hashlib.sha256(p.read_bytes()).hexdigest()
+                  for p in (design,table,output)}
+              # Tighten the optimiser, not the acceptance tolerance. Preserve
+              # the original default result and explicitly report convergence.
+              refined=out/"regression-tight.tsv"
+              tighter=[str(binary),"radmeth","-tolerance","1e-8","-max-iter","10000",
+                       "-f","case","-n","-o",str(refined),str(design),str(table)]
+              receipt["tight_command"]=tighter
+              with (out/"radmeth-tight.log").open("w") as log:
+                  p=subprocess.run(tighter,stdout=log,stderr=subprocess.STDOUT,timeout=180,check=False)
+              receipt["tight_exit"]=p.returncode
+              if p.returncode==0 and not refined.is_file():
+                  raise ValueError("optimizer reported success without a regression output")
+              if p.returncode==0:
+                  rows=[line.split() for line in refined.read_text().splitlines()]
+                  if len(rows)!=4 or [row[:4] for row in rows]!=[s.split(":") for s,_,_ in sites]:
+                      raise ValueError("tight regression family differs")
+                  receipt["tight_pvalue_tokens"]=[row[4] for row in rows]
+                  receipt["tight_output_sha256"]=hashlib.sha256(refined.read_bytes()).hexdigest()
+              # No retrospective numerical acceptance threshold or CI claim.
+          except Exception as exc:
+              receipt["failure_type"]=type(exc).__name__
+              raise
+          finally:
+              (out/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
+          PY
+      - name: Retain invented input, output and limitations
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: radmeth-invented-${{ github.sha }}
+          path: artifacts/radmeth
+          if-no-files-found: error
+          retention-days: 14
