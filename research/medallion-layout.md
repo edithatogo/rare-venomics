@@ -37,6 +37,9 @@ The [publication workflow](../.github/workflows/publish-hf.yml) uses the existin
 The earlier owner-authorised [V01 public metadata activation](../.github/workflows/publish-v01-public-metadata.yml) remains a historical one-shot publication-only route on GitHub-hosted infrastructure: exact approved manifest SHA-256, successful Strict CI on the same trusted main revision, no source fetch, no overwrite, no patient-level or raw molecular data. A new activation is required for another release; ordinary main updates do not republish. Use the existing official client, scoped `HF_TOKEN` secret and immutable read-back. If the activation revision's Strict CI is cancelled, rerun that exact main run or use the existing trusted manual route; a failed publication can be retried at the same revision. No scientific execution or actual-device qualification on this lane.
 
 
+**10 December technical consolidation:** the preceding static-token route is historical and its workflow now provides manual route information only. V01's six-object release was [received through the Trusted Publisher](qualification/hf-trusted-publisher-2026-12-08/README.md). Use the existing `publish-hf.yml` target `hosted-v01`, release `2026-11-25-v01`, for a manual attempt under its unchanged manifest and no-overwrite contract. Its automatic marker selector remains unchanged apart from the main-push event following the new read-only Strict prerequisite; no new marker or source release is introduced. See the [owning assurance record](../conductor/tracks/t00-assurance/plan.md#10-december--publication-trigger-remediation).
+
+
 ## 7 December — engineering-complete, science-pending sequence
 
 Owner direction: prepare independent implementation work together but keep

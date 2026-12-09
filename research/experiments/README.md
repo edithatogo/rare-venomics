@@ -156,11 +156,15 @@ with target `hosted-pipeline`. It gates the exact current main on successful
 Strict CI, runs the locked tools, publishes registered eligible inputs,
 inventories immutable releases, downloads only compatible inputs, executes the
 ready cells and publishes the validated output bundle. Repository-scoped OIDC
-is confined to publication steps. The native workflow runs immediately after successful exact-main Strict CI and
-reconciles registered external arrivals every six hours (17 minutes past hours
-0, 6, 12 and 18 UTC); manual `hosted-pipeline` dispatch is also available.
-GitHub may delay scheduled starts. The inventory and successful-main trigger
-do not execute arbitrary newly arrived Hub content.
+is confined to publication steps. A main push starts a read-only wait for completed,
+successful exact-main Strict CI before the hosted publisher jobs can start.
+The same workflow reconciles registered external arrivals every six hours
+(17 minutes past hours 0, 6, 12 and 18 UTC); manual `hosted-pipeline` dispatch
+is also available. Failed, cancelled, unknown or timed-out prerequisites and
+source advancement block publication; rerun the existing publisher after
+verification or use its existing manual route. GitHub may delay scheduled
+starts. The inventory and main-push trigger do not execute arbitrary newly
+arrived Hub content.
 
 The transport entry points are `publish-inputs`, `inventory-inputs`,
 `download-input` and `publish-bundle` in `tools/hf-release/pipeline.py`;
