@@ -8,6 +8,7 @@ The owner authorises continued bounded implementation, API catalogue and GitHubâ
 - [General style guide](code_styleguides/general.md)
 - [Workflow](workflow.md)
 - [Tracks and execution dependencies](tracks.md)
+- [A01â€“A08 repository and Hub assurance](tracks/t00-assurance/index.md)
 - [Cross-stream capability crosswalk and just-in-time reuse](capability-crosswalk.md)
 - [Machine-readable milestones](dependencies.json)
 - [Setup receipt](../research/qualification/setup-receipt.md)
