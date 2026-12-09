@@ -4,6 +4,11 @@ on:
   pull_request:
     paths:
       - scripts/tests/qualify_reference.R
+      - scripts/cohort_native_qc.py
+      - scripts/native_cohort_qc.R
+      - scripts/tests/test_cohort_native_qc.py
+      - scripts/tests/test_native_cohort_qc.R
+      - scripts/tests/test_native_methylaid_qc.R
       - scripts/native_named_consumer.R
       - scripts/tests/test_native_named_consumer.R
       - scripts/tests/fixtures/native_named/expected-common-ols.tsv
@@ -14,6 +19,11 @@ on:
     branches: [main]
     paths:
       - scripts/tests/qualify_reference.R
+      - scripts/cohort_native_qc.py
+      - scripts/native_cohort_qc.R
+      - scripts/tests/test_cohort_native_qc.py
+      - scripts/tests/test_native_cohort_qc.R
+      - scripts/tests/test_native_methylaid_qc.R
       - scripts/native_named_consumer.R
       - scripts/tests/test_native_named_consumer.R
       - scripts/tests/fixtures/native_named/expected-common-ols.tsv
@@ -91,6 +101,9 @@ jobs:
           docker run --name "$name" --cpus=2 --memory="${memory_mib}m" \
             -e MAKEFLAGS=-j2 -e OPENBLAS_NUM_THREADS=1 -e OMP_NUM_THREADS=1 \
             -v "$GITHUB_WORKSPACE/scripts/tests/qualify_reference.R:/qualification.R:ro" \
+            -v "$GITHUB_WORKSPACE/scripts/native_cohort_qc.R:/native_cohort_qc.R:ro" \
+            -v "$GITHUB_WORKSPACE/scripts/tests/test_native_cohort_qc.R:/test_native_cohort_qc.R:ro" \
+            -v "$GITHUB_WORKSPACE/scripts/tests/test_native_methylaid_qc.R:/test_native_methylaid_qc.R:ro" \
             -v "$GITHUB_WORKSPACE/scripts/native_named_consumer.R:/native_named_consumer.R:ro" \
             -v "$GITHUB_WORKSPACE/scripts/tests/test_native_named_consumer.R:/test_native_named_consumer.R:ro" \
             -v "$GITHUB_WORKSPACE/scripts/tests/fixtures/native_named/expected-common-ols.tsv:/expected-common-ols.tsv:ro" \
@@ -118,6 +131,17 @@ jobs:
                   /native_named_consumer.R /output /expected-common-ols.tsv /output/native-named
               fi
               echo "Passed stage: named consumer"
+              echo "Starting stage: cohort QC adapter on unrelated technical fixture"
+              Rscript --vanilla -e "BiocManager::install(\"MethylAid\", version=\"3.22\", ask=FALSE, update=FALSE, Ncpus=2L)"
+              if [ -x /usr/bin/time ]; then
+                /usr/bin/time -v -o /output/cohort-native-resource.txt \
+                  Rscript --vanilla /test_native_cohort_qc.R \
+                    /native_cohort_qc.R /input /output /output/cohort-native /test_native_methylaid_qc.R
+              else
+                Rscript --vanilla /test_native_cohort_qc.R \
+                  /native_cohort_qc.R /input /output /output/cohort-native /test_native_methylaid_qc.R
+              fi
+              echo "Passed stage: cohort QC adapter on unrelated technical fixture"
             ' || status=$?
           docker inspect "$name" --format '{{json .State}}' \
             > artifacts/reference-qualification/container-state.json
