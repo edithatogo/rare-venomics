@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "record_date": "2026-12-10",
+  "date_timezone": "Australia/Brisbane",
+  "scope": "Bounded producer receiving and Atlas two-route pin candidate; invented numerical data only.",
+  "status": "producer_receiving_verified_atlas_candidate_awaits_full_current_base_gates_and_scale_results",
+  "atlas_base": "bd60dde635b0332a26b45f8c09d43689d4352f67",
+  "initial_preparation_base": "7f8f9cc63ec4225eb4b04e94ffff4b384be23af1",
+  "producer": {
+    "repository": "https://github.com/edithatogo/limma-rust",
+    "pull_request": 9,
+    "accepted_main": "11c603d61bf3ee581f8c0dffd83d0fec4ff3088a",
+    "tree": "ffb993835ab26d89137280f4dcb4425107b230d9",
+    "ordered_parents": [
+      "1526c2722b4fa43adb7d263f9b56a3b65a01c2b1",
+      "931562d43174bafadba47d3eb11775ce5e4a7a5b"
+    ],
+    "reviewed_head": "931562d43174bafadba47d3eb11775ce5e4a7a5b",
+    "tested_PR_merge": "4710dafbb13bd86e1d6d9248b58e6af0289f31e8",
+    "accepted_source_evidence": "https://github.com/edithatogo/limma-rust/blob/11c603d61bf3ee581f8c0dffd83d0fec4ff3088a/conductor/evidence/canonical-blas-rounding-2026-12-10.json",
+    "production_correction": [
+      "Reference-BLAS norm scaling and accumulation order",
+      "LAPACK unblocked triangular-inverse column updates and final scaling order",
+      "Existing refined f64 mean for squared-effect residual variance"
+    ],
+    "separate_development_dependency_maintenance": "serde, serde_core and serde_derive 1.0.229 to 1.0.230; preserves a 17-package audit with zero findings, warnings or ignores; no new runtime dependency."
+  },
+  "producer_fresh_canonical_R": {
+    "run_id": 48341039271,
+    "job_id": 148435250939,
+    "url": "https://github.com/edithatogo/limma-rust/actions/runs/48341039271",
+    "artifact_id": 16303303284,
+    "artifact_bytes": 85009,
+    "artifact_sha256": "91c93dbc3e6717f69e3e12984f3e3c44cddbe3fb284a77731ba36915c9a8df73",
+    "safe_unique_CRC_valid_members": 40,
+    "R": "4.5.0",
+    "limma": "3.68.5",
+    "statmod": "1.5.2",
+    "reference_image": "debian@sha256:1c2fd3096624441883bc13fd646c376664b3ee8a990fde0f6246e567349512e9",
+    "BLAS": "libblas.so.3.12.1",
+    "LAPACK": "liblapack.so.3.12.1; reports version 3.12.0",
+    "families": {
+      "balanced": {
+        "rows": 198,
+        "numeric_comparisons": 2376,
+        "failed_rows": 0,
+        "rank_disagreements": 0,
+        "exact_nonzero_sign_disagreements": 1
+      },
+      "near_collinear": {
+        "rows": 198,
+        "numeric_comparisons": 2376,
+        "failed_rows": 0,
+        "rank_disagreements": 0,
+        "exact_nonzero_sign_disagreements": 13
+      }
+    },
+    "numeric_fields": 12,
+    "numeric_comparisons": 4752,
+    "failed_field_comparisons": 0,
+    "finite_coefficients_binary64_identical": 264,
+    "matching_NaN_classifications": 132,
+    "original_failed_rows_preserved": {
+      "balanced": 41,
+      "near_collinear": 110
+    },
+    "original_fixture_and_R_reference_bytes_unchanged": true,
+    "tolerances_changed": false,
+    "limits": "Canonical parity is bounded to the actual reference. The f64 mean and unblocked inverse do not imply arbitrary extended-precision or blocked-LAPACK equivalence. Exact-rational sign disagreements remain 1/13."
+  },
+  "producer_receiving_main": {
+    "run_id": 48345963821,
+    "job_id": 148453006081,
+    "url": "https://github.com/edithatogo/limma-rust/actions/runs/48345963821",
+    "conclusion": "success",
+    "checks_passed": 29,
+    "checks_failed": 0,
+    "rust_tests_each_debug_release_coverage": 125,
+    "python_harness_tests": 25,
+    "diagnostic_tests": 3,
+    "changed_lines_covered": 208,
+    "changed_lines_total": 208,
+    "source_hashes_matching_local_and_PR_hooks": 770,
+    "actual_input_and_native_files_matching_PR": 13,
+    "artifacts": [
+      {
+        "artifact_id": 16306441608,
+        "bytes": 35759,
+        "sha256": "45d170897e3a0959241a65d0ae530bfb9742ac346be43f39b32f40b5bc99686b",
+        "member_count": 20
+      },
+      {
+        "artifact_id": 16305472079,
+        "bytes": 203806,
+        "sha256": "a1719d0511e202199cb2d7d7968cccec9736a0a9d674611b948e739b974667e1",
+        "member_count": 36
+      }
+    ],
+    "new_native_hook_replay": "Not applicable on push; ordinary local and actual PR hook receipts bind the identical tree.",
+    "fresh_R_execution": "Not run on push. Original unchanged comparator on actual main outputs and retained verified fresh PR R tables reproduced all 4752 comparisons and the complete comparison JSON.",
+    "independent_receiving_report": {
+      "bytes": 17189,
+      "sha256": "815f0f31e671109916dafc7f3156ed0ec0f55162df58b66bb6aa57545a15dbac"
+    },
+    "privacy": {
+      "run_id": 48345963783,
+      "job_id": 148453006989,
+      "scope": "changed commit range",
+      "files_scanned": 15,
+      "files_selected": 15,
+      "coverage_complete": true,
+      "advisory_findings": 0,
+      "blocking_findings": 0,
+      "Gitleaks_findings": 0
+    },
+    "full_prepublication_privacy_limit": "Separate actual full command exited 0 and found no Gitleaks leak or PII blocker, but retains 61671 advisories, 769/770 current text coverage and the unchanged excluded Conductor gitlink. Changed-range success does not erase that incomplete/advisory full scope."
+  },
+  "atlas_pin_candidate": {
+    "new_revision": "11c603d61bf3ee581f8c0dffd83d0fec4ff3088a",
+    "prior_named_contract_revision": "c08c53943a7acb9c6a1152df8d79e27cffe7199b",
+    "prior_scale_workflow_revision": "1526c2722b4fa43adb7d263f9b56a3b65a01c2b1",
+    "changes": [
+      "research/contracts/limma-named-v1.json source_revision",
+      ".github/workflows/native-method-qualification.yml Rust checkout and limma_rust_revision receipt literals"
+    ],
+    "source_files": {
+      "research/contracts/limma-named-v1.json": {
+        "bytes": 207,
+        "sha256": "f2500e7f95025bfafb600dcfe8f8cdd585ef6b62068aca3571dcc81f310b3879",
+        "git_blob": "bcdd1296788c153ba292888e24f29c506ffd3539"
+      },
+      ".github/workflows/native-method-qualification.yml": {
+        "bytes": 45793,
+        "sha256": "c8f42179164ac557186374649319404335e489665e3dcb403820ca685a42e9de",
+        "git_blob": "a0e26d8f3f98021999b95793e7e9eb73def15500"
+      },
+      "scripts/qualify_limma.py": {
+        "bytes": 16058,
+        "sha256": "66f827035684b7ab665ad7f02cb82467820994e7d350867d57a851feaf7de765",
+        "git_blob": "54a99aa0acad4b2f64b67961b6bc43b7a6146b5f"
+      },
+      "scripts/tests/qualify_rust_scale_oracle.R": {
+        "bytes": 2648,
+        "sha256": "fca29f73e45225691bf3a4de2a2c598b6382896915b388bf62e0e07846736506",
+        "git_blob": "abdda9f3ccb65166a336fb4c6c92de38c46faf1d"
+      }
+    },
+    "reference_generator_sha256": "14a3a49a571c31afeed82b00274b646f879ebe2fa7727e092b6ad0d1f769d761",
+    "focused_local_receiving": {
+      "status": "passed",
+      "started_utc": "2026-12-09T16:17:27.241508+00:00",
+      "completed_utc": "2026-12-09T16:17:32.084130+00:00",
+      "elapsed_seconds": 4.963,
+      "atlas_base_at_execution": "7f8f9cc63ec4225eb4b04e94ffff4b384be23af1",
+      "current_base_refresh": "Publisher #187 changes six disjoint T00/publisher paths; all numerical receiver, pin, comparator, oracle and T07 predecessor bytes are unchanged on bd60dde.",
+      "python": "3.15.2",
+      "rust": "1.95.0",
+      "reference_regenerated": false,
+      "cases": [
+        {
+          "case": "complete",
+          "input_scale": "log2_expression",
+          "rows": 192,
+          "numeric_comparisons": 2304,
+          "nonfinite_values_preserved": 0,
+          "worst_finite_relative_error": 2.7217610185383635e-15,
+          "output_sha256": {
+            "estimates.csv": "9eaf50a38157e6891d395285d43a1e2becbb951f9bc3ff52672e4201dc5b09c6",
+            "metadata.json": "ca6643efea3819e78f2916ca55b7ac1eb4714c82bc997987ffce09d2c92d02b5"
+          }
+        },
+        {
+          "case": "missing",
+          "input_scale": "log2_expression",
+          "rows": 192,
+          "numeric_comparisons": 2304,
+          "nonfinite_values_preserved": 27,
+          "worst_finite_relative_error": 4.69831775221769e-10,
+          "output_sha256": {
+            "estimates.csv": "5f885adf83932646e1872bb0cf7061579aa66076526f0e4804f8896009494989",
+            "metadata.json": "ca6643efea3819e78f2916ca55b7ac1eb4714c82bc997987ffce09d2c92d02b5"
+          }
+        },
+        {
+          "case": "missing",
+          "input_scale": "log2_methylation_odds",
+          "rows": 192,
+          "numeric_comparisons": 2304,
+          "nonfinite_values_preserved": 27,
+          "worst_finite_relative_error": 4.69831775221769e-10,
+          "output_sha256": {
+            "estimates.csv": "63f4a9971a037cae531e8c4c26017af52703223a8fd4cfc3c55fdc87d770d0ee",
+            "metadata.json": "845952be3d85041ca08f51887d6057d7217484289c2ecc484a931ecba731b2c5"
+          }
+        }
+      ],
+      "numeric_comparisons": 6912,
+      "actual_receipt": {
+        "bytes": 19434,
+        "sha256": "4b7f07798ed272090dba314494aa3b17dcf68482ee36c69280c7dce6bb7faf94"
+      },
+      "retained_initial_invocation_failure": "Initial reviewer command used Python -I, which excludes sibling bootstrap imports, and exited 1 before exporter execution. Removing only -I restored the ordinary documented script invocation; unchanged source then passed all three actual exchanges.",
+      "full_Strict_executed_in_this_focused_check": false
+    }
+  },
+  "required_Atlas_receiving_before_acceptance": [
+    "Actual ordinary native hook and complete Strict on the exact current-base candidate; separate privacy, dependency and coverage/provider outcomes.",
+    "Both existing n22 and n18 408966-feature Rust-scale hosted jobs against the unchanged isolated R/limma 3.66.0 oracle recipe and original field-specific thresholds.",
+    "Inspect both complete receipts, all 4907592 field comparisons per family, input/reference/output identities and every failing-row diagnostic. Provider success or comparison_observed alone is not numerical acceptance.",
+    "Preserve historical 762/18 t failures and every new failed attempt. A failed receiving criterion keeps the previously qualified pin in use.",
+    "Independent exact-candidate review, accepted Atlas source/tree and actual receiving main. No gate is inferred from this preparation record."
+  ],
+  "retained_historical_scale_review": "research/qualification/native-method-current-base-review-2026-12-09.json",
+  "scale_reference_limit": "The scale route uses limma 3.66.0 rather than canonical 3.68.5. Prior n18 oracle bytes changed between runs; compare actual reference hashes before attributing changed output exclusively to the producer.",
+  "cross_stream_decision": "Reuse the existing T07 producer/receiver contract and independent reference. V01/V02 have no immediate consumer of this methylation numerical route; defer broader numerical abstractions and preserve their separate scientific admission.",
+  "scientific_admitted": false,
+  "production_ingestion_qualified": false,
+  "private_selected_cohort_executed": false,
+  "N1_frozen": false,
+  "official_owner_device_accepted": false,
+  "remaining_scientific_scope": "Actual selected 40-assay/80-channel QC, independent assay-only adjudication, complete exclusions, post-QC design, production named-M consumption and final N1 remain at their existing T01/T02/T07 boundaries. Native R QC routes do not consume this Rust pin."
+}

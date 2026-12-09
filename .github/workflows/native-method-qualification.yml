@@ -498,7 +498,7 @@ jobs:
           mkdir -p "$work/fixture" "$out"
           rustup toolchain install 1.95.0 --profile minimal
           git clone --quiet --no-checkout https://github.com/edithatogo/limma-rust.git "$work/source"
-          git -C "$work/source" checkout --quiet --detach 1526c2722b4fa43adb7d263f9b56a3b65a01c2b1
+          git -C "$work/source" checkout --quiet --detach 11c603d61bf3ee581f8c0dffd83d0fec4ff3088a
           docker pull "$REFERENCE_IMAGE"
           docker image inspect "$REFERENCE_IMAGE" --format '{{.Id}} {{json .RepoDigests}}' > "$out/container.txt"
           docker run --rm --cpus=2 --memory=10g -e N -e OPENBLAS_NUM_THREADS -e OMP_NUM_THREADS \
@@ -529,7 +529,7 @@ jobs:
               "df_total","t","p_value","adj_p_value","ci_lower","ci_upper"]
           receipt={"schema_version":1,"scope":"invented full-sized named exchange, not production ingestion",
               "samples":int(os.environ["N"]),"source_revision":os.environ["GITHUB_SHA"],
-              "limma_rust_revision":"1526c2722b4fa43adb7d263f9b56a3b65a01c2b1",
+              "limma_rust_revision":"11c603d61bf3ee581f8c0dffd83d0fec4ff3088a",
               "scientific_admission":False,"production_accepted":False,"status":"failed"}
           try:
               metadata=json.loads((work/"received/metadata.json").read_text())
