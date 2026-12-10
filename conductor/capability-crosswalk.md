@@ -11,18 +11,173 @@ independently scheduled. Existing T06 is the conditional scientific bridge.
 
 ## Capability ownership and just-in-time triggers
 
-| Shared capability / existing owner | Rare Disease consumer | Clinical Toxinology / Comparative Venomics consumers | First use and smallest shared increment | Evidence before reuse / boundary |
-| --- | --- | --- | --- | --- |
-| Programmatic acquisition and source receipts — T08 catalogue; [existing CLI](../tools/catalogue/README.md) | T01 source/reference intake | V01.01 and later eligible omics; V02 source feasibility | Now: reuse official API, exact identifiers, bounded HTTP/hash/cache patterns and source-specific allowlists. Add an adapter only after a real source response and consumer require it. | Exact source identities, response integrity, schema and safe projection. Do not mix human event text into public catalogue or alter existing rare-disease seed. |
-| Source, study and biological/event identity — T01 and V01 data owners | T01.01–T01 admission, T02 independent replication | V01.02 clinical event/report overlap; V02 animal, specimen, pool and exposure linkage | Now: reuse study–report–dataset reconciliation, original-source joins and explicit unknown/overlap dispositions. Event/assay schemas remain domain-specific. | Distinguish accession, assay, specimen, person/event, report and care contact; require independent evidence, not a common identifier or two publications. |
-| Literature and novelty — [N0–N3](../research/novelty-priority-protocol.md) | E2/E3 then T03–T05 | V01.02/04/05 and V02 question-specific feasibility/N1 | Now: reuse saved exact queries, dated provider receipts, publication–dataset links, original versus incremental analyses; evaluate Searchright/Sourceright at actual export boundary. | Verified DOI/PMID and coverage, overlap and novelty limits, no forced new provider or duplicate review system. |
-| Semantic context — T01.09a / T03–T05 | Existing MONDO, HPO, Uberon/CL and qualified annotation maps | V01.02/03 clinical/exposure mappings; V02 documented taxon/specimen context | Now: reuse source/version/rights and exact/broader/ambiguous/unmapped semantics; only add required HPO/exposure/taxonomy terms after an observed mapping gap. | Source-literal and evidence preserved, direction and coverage tested, annotation never becomes observed phenotype. No ontology graph service. |
-| Evidence/document extraction — T01 original study source replay; V01.03 | Molecular eligibility, original-control provenance and study overlap | V01 clinical features, chronology and uncertainty; V02 animal/assay source spans | Use existing deterministic source replay and source spans; evaluate CiteWeft/established NLP only if actual available text exceeds baseline. Share extraction provenance/validation concepts first, not a speculative generic NLP engine. | Independently adjudicated reference, locked event/study split as applicable, error and abstention, negation and temporality; privacy and appropriate local processing. |
-| Source and scientific QC — T01/T07 and V01 owners | Source-specific preprocessing, sample/control origin, covariates, biological independence | V01.02 clinical event QC; V02 animal identity, pooling, assay QC and linkage uncertainty | Now: reuse fail-closed admission and separate technical/scientific receipts. Keep HM450 QC and clinical event QC in their respective tracks. | Actual input hashes, exclusions, design estimability, independent reference and appropriate device/institution. No transfer of methylation-specific method acceptance. |
-| Typed data exchange and methods — T07, existing [technology policy](tech-stack.md) | Qualified methylation contrasts, annotation and pathway models | V01.04/05 epidemiology; V02 admitted comparative analysis; T06 host-response questions | Use original formats/JSONL and simple CSV first; Arrow/Parquet or shared numerical functions only when a named actual consumer needs them. Qualify selected method at its existing owner, not twice. | Identical semantics/IDs/units/nulls, uncertainty, independent numerical reference and consuming domain contract. Rust > Julia > Python > R after suitability; no generic inference engine or forced port. |
-| Hosting, releases and governance — T00/T09, [publisher](../tools/hf-release/README.md) | Source-linked Bronze and existing reviewed release, optional raw mirror | V01/V02 metadata and separately cleared outputs | Now: same official Hub client, manifest/allowlist/hash/read-back and runner policy; separate release IDs and paths, existing Hub ID. | Actual exact-byte transfer, source-specific rights and institution/disclosure decision. GitHub code/metadata only, Hub storage only; a public URL is not approval to redistribute. |
-| Reporting and interpretation — existing N0–N3 / StandardFlow candidate | Clinical rare-disease reporting and selected validation claims | CINEX/STROBE/RECORD as applicable to the actual design | Use existing reporting lifecycle and manuscript bundles. Reuse qualified StandardFlow packs only where appropriate; no new reporting engine. | Complete prespecified analysis families, negative findings, limitations, source/claim links; publication gate does not mean clinical validity. |
-| Cross-stream scientific question — [T06](tracks/t06-toxin/index.md) | Host genotype/phenotype research | Envenomation exposure and heterogeneous host response | Conditional only: use shared evidence representations and already qualified methods when independently admissible data support an identifiable question. | Separate admission, quantitative evidence, rights, independent validation and N1. No implied causal linkage between unpaired studies; no redirection of existing rare-disease programme. |
+1. Shared capability / existing owner: Programmatic acquisition and source
+   receipts — T08 catalogue; [existing CLI](../tools/catalogue/README.md)
+
+   Rare Disease consumer: T01 source/reference intake
+
+   Clinical Toxinology / Comparative Venomics consumers: V01.01 and later
+   eligible omics; V02 source feasibility
+
+   First use and smallest shared increment: Now: reuse official API, exact
+   identifiers, bounded HTTP/hash/cache patterns and source-specific allowlists.
+   Add an adapter only after a real source response and consumer require it.
+
+   Evidence before reuse / boundary: Exact source identities, response
+   integrity, schema and safe projection. Do not mix human event text into
+   public catalogue or alter existing rare-disease seed.
+
+2. Shared capability / existing owner: Source, study and biological/event
+   identity — T01 and V01 data owners
+
+   Rare Disease consumer: T01.01–T01 admission, T02 independent replication
+
+   Clinical Toxinology / Comparative Venomics consumers: V01.02 clinical
+   event/report overlap; V02 animal, specimen, pool and exposure linkage
+
+   First use and smallest shared increment: Now: reuse study–report–dataset
+   reconciliation, original-source joins and explicit unknown/overlap
+   dispositions. Event/assay schemas remain domain-specific.
+
+   Evidence before reuse / boundary: Distinguish accession, assay, specimen,
+   person/event, report and care contact; require independent evidence, not a
+   common identifier or two publications.
+
+3. Shared capability / existing owner: Literature and novelty —
+   [N0–N3](../research/novelty-priority-protocol.md)
+
+   Rare Disease consumer: E2/E3 then T03–T05
+
+   Clinical Toxinology / Comparative Venomics consumers: V01.02/04/05 and V02
+   question-specific feasibility/N1
+
+   First use and smallest shared increment: Now: reuse saved exact queries,
+   dated provider receipts, publication–dataset links, original versus
+   incremental analyses; evaluate Searchright/Sourceright at actual export
+   boundary.
+
+   Evidence before reuse / boundary: Verified DOI/PMID and coverage, overlap and
+   novelty limits, no forced new provider or duplicate review system.
+
+4. Shared capability / existing owner: Semantic context — T01.09a / T03–T05
+
+   Rare Disease consumer: Existing MONDO, HPO, Uberon/CL and qualified
+   annotation maps
+
+   Clinical Toxinology / Comparative Venomics consumers: V01.02/03
+   clinical/exposure mappings; V02 documented taxon/specimen context
+
+   First use and smallest shared increment: Now: reuse source/version/rights and
+   exact/broader/ambiguous/unmapped semantics; only add required
+   HPO/exposure/taxonomy terms after an observed mapping gap.
+
+   Evidence before reuse / boundary: Source-literal and evidence preserved,
+   direction and coverage tested, annotation never becomes observed phenotype.
+   No ontology graph service.
+
+5. Shared capability / existing owner: Evidence/document extraction — T01
+   original study source replay; V01.03
+
+   Rare Disease consumer: Molecular eligibility, original-control provenance and
+   study overlap
+
+   Clinical Toxinology / Comparative Venomics consumers: V01 clinical features,
+   chronology and uncertainty; V02 animal/assay source spans
+
+   First use and smallest shared increment: Use existing deterministic source
+   replay and source spans; evaluate CiteWeft/established NLP only if actual
+   available text exceeds baseline. Share extraction provenance/validation
+   concepts first, not a speculative generic NLP engine.
+
+   Evidence before reuse / boundary: Independently adjudicated reference, locked
+   event/study split as applicable, error and abstention, negation and
+   temporality; privacy and appropriate local processing.
+
+6. Shared capability / existing owner: Source and scientific QC — T01/T07 and
+   V01 owners
+
+   Rare Disease consumer: Source-specific preprocessing, sample/control origin,
+   covariates, biological independence
+
+   Clinical Toxinology / Comparative Venomics consumers: V01.02 clinical event
+   QC; V02 animal identity, pooling, assay QC and linkage uncertainty
+
+   First use and smallest shared increment: Now: reuse fail-closed admission and
+   separate technical/scientific receipts. Keep HM450 QC and clinical event QC
+   in their respective tracks.
+
+   Evidence before reuse / boundary: Actual input hashes, exclusions, design
+   estimability, independent reference and appropriate device/institution. No
+   transfer of methylation-specific method acceptance.
+
+7. Shared capability / existing owner: Typed data exchange and methods — T07,
+   existing [technology policy](tech-stack.md)
+
+   Rare Disease consumer: Qualified methylation contrasts, annotation and
+   pathway models
+
+   Clinical Toxinology / Comparative Venomics consumers: V01.04/05 epidemiology;
+   V02 admitted comparative analysis; T06 host-response questions
+
+   First use and smallest shared increment: Use original formats/JSONL and
+   simple CSV first; Arrow/Parquet or shared numerical functions only when a
+   named actual consumer needs them. Qualify selected method at its existing
+   owner, not twice.
+
+   Evidence before reuse / boundary: Identical semantics/IDs/units/nulls,
+   uncertainty, independent numerical reference and consuming domain contract.
+   Rust > Julia > Python > R after suitability; no generic inference engine or
+   forced port.
+
+8. Shared capability / existing owner: Hosting, releases and governance —
+   T00/T09, [publisher](../tools/hf-release/README.md)
+
+   Rare Disease consumer: Source-linked Bronze and existing reviewed release,
+   optional raw mirror
+
+   Clinical Toxinology / Comparative Venomics consumers: V01/V02 metadata and
+   separately cleared outputs
+
+   First use and smallest shared increment: Now: same official Hub client,
+   manifest/allowlist/hash/read-back and runner policy; separate release IDs and
+   paths, existing Hub ID.
+
+   Evidence before reuse / boundary: Actual exact-byte transfer, source-specific
+   rights and institution/disclosure decision. GitHub code/metadata only, Hub
+   storage only; a public URL is not approval to redistribute.
+
+9. Shared capability / existing owner: Reporting and interpretation — existing
+   N0–N3 / StandardFlow candidate
+
+   Rare Disease consumer: Clinical rare-disease reporting and selected
+   validation claims
+
+   Clinical Toxinology / Comparative Venomics consumers: CINEX/STROBE/RECORD as
+   applicable to the actual design
+
+   First use and smallest shared increment: Use existing reporting lifecycle and
+   manuscript bundles. Reuse qualified StandardFlow packs only where
+   appropriate; no new reporting engine.
+
+   Evidence before reuse / boundary: Complete prespecified analysis families,
+   negative findings, limitations, source/claim links; publication gate does not
+   mean clinical validity.
+
+10. Shared capability / existing owner: Cross-stream scientific question —
+    [T06](tracks/t06-toxin/index.md)
+
+    Rare Disease consumer: Host genotype/phenotype research
+
+    Clinical Toxinology / Comparative Venomics consumers: Envenomation exposure
+    and heterogeneous host response
+
+    First use and smallest shared increment: Conditional only: use shared
+    evidence representations and already qualified methods when independently
+    admissible data support an identifiable question.
+
+    Evidence before reuse / boundary: Separate admission, quantitative evidence,
+    rights, independent validation and N1. No implied causal linkage between
+    unpaired studies; no redirection of existing rare-disease programme.
 
 ## Execution rule (Ponytail full)
 
@@ -77,21 +232,25 @@ receiving evidence in the owning existing plan/PR; do not copy status here.
 4. Reconcile any changed dependency or consumer in the existing graph and owning
    plan as part of the same receiving change; do not duplicate track state in
    the crosswalk. T09 original scope is now complete: the
-   [estate and actual schedule receipt](../research/qualification/t09-estate-schedule-2026-12-08.md)
+   [estate and actual schedule
+   receipt](../research/qualification/t09-estate-schedule-2026-12-08.md)
    records both observed boundaries. Full acquisition of the 29-accession
    inventory and scientific admission remain incomplete; keep T06 conditional
    and rare-disease E2/E3 priority unchanged.
 
 ## First Comparative Venomics consumer
 
-[V02](tracks/v02-comparative-venomics/plan.md) initially needs a cited source and
+[V02](tracks/v02-comparative-venomics/plan.md) initially needs a cited source
+and
 linkage assessment. Reuse V01 source records and T08 catalogue conventions.
 V01 continues to own patient events and clinical QC; V02 owns the animal and
 venom evidence. Add an acquisition adapter, mapping or analytical method only
 when the selected input exposes a concrete gap. The accepted
-[offline metadata replay](../scripts/venomics_metadata.py) checks the four acquired
+[offline metadata replay](../scripts/venomics_metadata.py) checks the four
+acquired
 provider responses through the existing Python runtime and test discovery.
-The [provenance follow-up](../research/qualification/v02-provenance-reconciliation-2026-11-29.md)
+The [provenance
+follow-up](../research/qualification/v02-provenance-reconciliation-2026-11-29.md)
 reuses that boundary and corrects the curated interpretation. No new runtime
 dependency, workflow or second catalogue is required.
 
@@ -121,9 +280,11 @@ source rights, native verification and scientific admission remain separate.
 
 ## 7 December — consolidated engineering preparation
 
-The [medallion engineering sequence](../research/medallion-layout.md#7-december--engineering-complete-science-pending-sequence)
+The [medallion engineering
+sequence](../research/medallion-layout.md#7-december--engineering-complete-science-pending-sequence)
 is the owner-directed batching order within existing tracks. The
-[domain standards and export boundaries](../research/interoperability.md#7-december-2026--standards-selection-and-receiving-boundaries)
+[domain standards and export
+boundaries](../research/interoperability.md#7-december-2026--standards-selection-and-receiving-boundaries)
 identify OMOP CDM 5.5 for admitted clinical events, Phenopackets for rare
 disease phenotype/genotype, MIAME/MINSEQE and native matrices for assays,
 and Darwin Core/OBIS for animal evidence. Shared provenance and exact file

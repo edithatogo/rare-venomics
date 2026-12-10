@@ -73,7 +73,8 @@ stated source-reported comparison is supportable; retain the evidence tier and
 any unresolved material overlap.
 
 Code verification starts strict: use
-`uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py --deep`
+`uv run --project tools/hf-release --frozen --python 3.15.2 python
+scripts/verify.py --deep`
 before and after code changes. Read `research/ci-plan.md` for pinned setup,
 coverage and separate privacy/provider/device outcomes. Missing tools or a
 failed gate must not become success. This is not the still-unobserved official

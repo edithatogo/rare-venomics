@@ -19,8 +19,10 @@ semantic differences as failed comparisons, including detection denominators.
 
 QC is computed from the raw signals, with its beta summaries using D→B→P.
 The production p-value export is separately checked at raw and QCDPB settings;
-the latter captures pOOBAH after QCD and before B. Require the full ordered probe
-universe, sample index, NA and binary32→six-significant-digit serialization, plus
+the latter captures pOOBAH after QCD and before B. Require the full ordered
+probe
+universe, sample index, NA and binary32→six-significant-digit serialization,
+plus
 no changed detection decisions at the upstream 0.05 boundary. Minimum beads is
 explicitly zero. One/two-thread outputs must agree; a repeated pair does not
 qualify concurrent multi-sample execution.
@@ -33,7 +35,8 @@ pinned fixture. Record every metric/p-value result, exact commands/hashes,
 independent review, strict/hook/hosted outcomes and an accepted or held method
 disposition. Missing references, skipped upstream tests and observed mismatches
 must never become passes. Archive the completed receiving increment only after
-its implementation/review gates pass; keep failed method and parent criteria open.
+its implementation/review gates pass; keep failed method and parent criteria
+open.
 
 No sample rejection threshold, scientific beta/M precision budget, clinical
 analysis, new platform, official owner-device acceptance or licence is inferred.

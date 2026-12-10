@@ -14,11 +14,40 @@ against `research/catalogue/2026-11-22/assays.jsonl` by exact GSM accession.
 Each source returned HTTP 200. Original response bytes, contact fields and
 unrestricted clinical annotations remain in ignored local Bronze storage.
 
-| Official series | Source assay records | Catalogue assay records | Duplicate / missing / additional assay records | Available characteristic fields |
-| --- | ---: | ---: | --- | --- |
-| [GSE97362](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE97362&targ=gsm&form=text&view=brief) | 235 | 235 | 0 / 0 / 0 | Age, disease state, gender, sample type and tissue on 235 records |
-| [GSE116300](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE116300&targ=gsm&form=text&view=brief) | 44 | 44 | 0 / 0 / 0 | Array position, case status, mutation, phenotype, sex and slide ID on 44 records; variant classification on 14 |
-| [GSE218186](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE218186&targ=gsm&form=text&view=brief) | 62 | 62 | 0 / 0 / 0 | Disease state and tissue on 62 records |
+1. Official series:
+   [GSE97362](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE97362&targ=gsm&form=text&view=brief)
+
+   Source assay records: 235
+
+   Catalogue assay records: 235
+
+   Duplicate / missing / additional assay records: 0 / 0 / 0
+
+   Available characteristic fields: Age, disease state, gender, sample type and
+   tissue on 235 records
+
+2. Official series:
+   [GSE116300](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE116300&targ=gsm&form=text&view=brief)
+
+   Source assay records: 44
+
+   Catalogue assay records: 44
+
+   Duplicate / missing / additional assay records: 0 / 0 / 0
+
+   Available characteristic fields: Array position, case status, mutation,
+   phenotype, sex and slide ID on 44 records; variant classification on 14
+
+3. Official series:
+   [GSE218186](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE218186&targ=gsm&form=text&view=brief)
+
+   Source assay records: 62
+
+   Catalogue assay records: 62
+
+   Duplicate / missing / additional assay records: 0 / 0 / 0
+
+   Available characteristic fields: Disease state and tissue on 62 records
 
 The three sources share zero GSM accessions. This assay-level comparison does
 not establish participant independence or resolve reused controls. The bounded
@@ -46,15 +75,39 @@ version or service was added.
 The top-level fields are exactly `schema_version` (integer 1) and a nonempty
 `samples` array. Every sample requires these fields:
 
-| Field | Required declaration |
-| --- | --- |
-| `dataset_accession`, `assay_accession` | Public `GSE`/`GSM` accession plus ASCII digits; every assay appears once in the input |
-| `participant_id`, `specimen_id` | Locally curated opaque identifier, or JSON null for unknown; identifiers share one consistent namespace across the entire manifest |
-| `role` | `case`, `control`, `excluded` or `unknown` |
-| `partition` | `discovery`, `replication` or `unknown` |
-| `molecular_eligibility` | `eligible`, `ineligible`, `unknown`, or `not_applicable` for an explicitly declared control/exclusion |
-| `independence` | `verified`, `overlap` or `unknown`, supplied as a declaration requiring source review |
-| `source` | Exactly `url` and `sha256`: HTTPS without embedded credentials and a 64-character lowercase hexadecimal digest |
+1. Field: `dataset_accession`, `assay_accession`
+
+   Required declaration: Public `GSE`/`GSM` accession plus ASCII digits; every
+   assay appears once in the input
+
+2. Field: `participant_id`, `specimen_id`
+
+   Required declaration: Locally curated opaque identifier, or JSON null for
+   unknown; identifiers share one consistent namespace across the entire
+   manifest
+
+3. Field: `role`
+
+   Required declaration: `case`, `control`, `excluded` or `unknown`
+
+4. Field: `partition`
+
+   Required declaration: `discovery`, `replication` or `unknown`
+
+5. Field: `molecular_eligibility`
+
+   Required declaration: `eligible`, `ineligible`, `unknown`, or
+   `not_applicable` for an explicitly declared control/exclusion
+
+6. Field: `independence`
+
+   Required declaration: `verified`, `overlap` or `unknown`, supplied as a
+   declaration requiring source review
+
+7. Field: `source`
+
+   Required declaration: Exactly `url` and `sha256`: HTTPS without embedded
+   credentials and a 64-character lowercase hexadecimal digest
 
 Missing, extra, repeated, incorrectly typed or unsupported fields fail,
 including escaped-equivalent repeated JSON keys. Empty, padded, overlong and
@@ -74,11 +127,20 @@ public series/assay accessions, structural status, reason codes and
 source URL/hash or unrestricted source annotation. Its statuses have a
 deliberately limited meaning:
 
-| Exit | Result |
-| ---: | --- |
-| 0 | At least one declaration is `ready_for_review`, with no held rows. Source claims and all scientific gates still require review. |
-| 2 | One or more rows are held, or every row is excluded. A well-formed input has not supplied a usable review set. |
-| 1 | Malformed, ambiguous, unreadable or oversized input. No report is emitted. |
+1. Exit: 0
+
+   Result: At least one declaration is `ready_for_review`, with no held rows.
+   Source claims and all scientific gates still require review.
+
+2. Exit: 2
+
+   Result: One or more rows are held, or every row is excluded. A well-formed
+   input has not supplied a usable review set.
+
+3. Exit: 1
+
+   Result: Malformed, ambiguous, unreadable or oversized input. No report is
+   emitted.
 
 All reports retain `source_claims_verified: false`, `analysis_admitted: false`
 and an unknown independent-participant count. Source rights/disclosure,
@@ -107,32 +169,65 @@ import json
 import urllib.request
 from pathlib import Path
 
-receipt = json.loads(Path('research/qualification/t01-sample-contract-2026-11-22.json').read_text())
-catalogue = [json.loads(line) for line in Path(receipt['catalogue_path']).read_text().splitlines()]
-bronze = Path('data/bronze/t01-source-reconciliation-2026-11-22')
-silver = Path('data/silver/t01-sample-contract-2026-11-22')
+receipt = json.loads(
+    Path(
+        "research/qualification/t01-sample-contract-2026-11-22.json"
+    ).read_text()
+)
+catalogue = [
+    json.loads(line)
+    for line in Path(receipt["catalogue_path"]).read_text().splitlines()
+]
+bronze = Path("data/bronze/t01-source-reconciliation-2026-11-22")
+silver = Path("data/silver/t01-sample-contract-2026-11-22")
 bronze.mkdir(parents=True, exist_ok=True)
 silver.mkdir(parents=True, exist_ok=True)
 samples = []
-for source in receipt['public_sources']:
-    with urllib.request.urlopen(source['url'], timeout=60) as response:
+for source in receipt["public_sources"]:
+    with urllib.request.urlopen(source["url"], timeout=60) as response:
         raw = response.read()
-    assert hashlib.sha256(raw).hexdigest() == source['sha256'], 'source revision changed'
-    accession = source['accession']
-    ids = [line.split(' = ', 1)[1] for line in raw.decode().splitlines() if line.startswith('^SAMPLE = ')]
-    expected = [row['assay_accession'] for row in catalogue if row['dataset_accession'] == accession]
-    assert len(ids) == len(set(ids)) == len(expected) == source['assay_records']
-    assert set(ids) == set(expected), 'source/catalogue assay disagreement'
-    (bronze / f'{accession}.soft').write_bytes(raw)
+    assert hashlib.sha256(raw).hexdigest() == source["sha256"], (
+        "source revision changed"
+    )
+    accession = source["accession"]
+    ids = [
+        line.split(" = ", 1)[1]
+        for line in raw.decode().splitlines()
+        if line.startswith("^SAMPLE = ")
+    ]
+    expected = [
+        row["assay_accession"]
+        for row in catalogue
+        if row["dataset_accession"] == accession
+    ]
+    assert (
+        len(ids) == len(set(ids)) == len(expected) == source["assay_records"]
+    )
+    assert set(ids) == set(expected), "source/catalogue assay disagreement"
+    (bronze / f"{accession}.soft").write_bytes(raw)
     for assay in sorted(ids):
-        samples.append(dict(dataset_accession=accession, assay_accession=assay,
-            participant_id=None, specimen_id=None, role='unknown', partition='unknown',
-            molecular_eligibility='unknown', independence='unknown',
-            source=dict(url=source['url'], sha256=source['sha256'])))
-target = silver / 'declared-samples.json'
-target.write_text(json.dumps(dict(schema_version=1, samples=samples), indent=2) + '\n')
-assert hashlib.sha256(target.read_bytes()).hexdigest() == receipt['reconciliation_and_review']['input_sha256']
-print(f'Reconstructed {len(samples)} held declarations at {target}')
+        samples.append(
+            dict(
+                dataset_accession=accession,
+                assay_accession=assay,
+                participant_id=None,
+                specimen_id=None,
+                role="unknown",
+                partition="unknown",
+                molecular_eligibility="unknown",
+                independence="unknown",
+                source=dict(url=source["url"], sha256=source["sha256"]),
+            )
+        )
+target = silver / "declared-samples.json"
+target.write_text(
+    json.dumps(dict(schema_version=1, samples=samples), indent=2) + "\n"
+)
+assert (
+    hashlib.sha256(target.read_bytes()).hexdigest()
+    == receipt["reconciliation_and_review"]["input_sha256"]
+)
+print(f"Reconstructed {len(samples)} held declarations at {target}")
 PY
 ```
 
@@ -153,7 +248,8 @@ After the parser correction,
 `cargo +1.95.0 test --locked --manifest-path tools/catalogue/Cargo.toml` passed
 **20 tests**: 19 integration contracts and the existing cache-integrity unit
 test. Formatting and Clippy with warnings denied passed. Native llvm-cov plus
-`diff-cover --branch-coverage --compare-branch origin/main --include-untracked --fail-under 90`
+`diff-cover --branch-coverage --compare-branch origin/main --include-untracked
+--fail-under 90`
 measured **190/191 changed Rust lines, 99.48%**, without transforming the
 coverage report or excluding production paths.
 

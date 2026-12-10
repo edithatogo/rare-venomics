@@ -54,20 +54,31 @@ authentication. No new repo or duplicate data lake.
    mkdir -p data/bronze/v01
    work=$(mktemp -d data/bronze/v01/pubmed.XXXXXX)
    curl --fail --silent --show-error --max-time 60 --max-filesize 10485760 \
-     'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=9887916,12492390,23508658&retmode=json' \
+     'https://eutils.ncbi.nlm.nih.gov/entrez/'\
+   'eutils/esummary.fcgi?db=pubmed&id=9887916,12492390,23508658&retmode=j'\
+   'son' \
      -o "$work/esummary.json.part"
    python - "$work/esummary.json.part" <<'PY'
    import hashlib
    import json
    import sys
    from pathlib import Path
+
    p = Path(sys.argv[1])
    b = p.read_bytes()
    r = json.loads(b)["result"]
    expected = {"9887916", "12492390", "23508658"}
    assert set(r["uids"]) == expected
    assert all(str(r[i]["uid"]) == i and r[i]["title"] for i in expected)
-   print(json.dumps({"ids": sorted(expected), "size_bytes": len(b), "sha256": hashlib.sha256(b).hexdigest()}))
+   print(
+       json.dumps(
+           {
+               "ids": sorted(expected),
+               "size_bytes": len(b),
+               "sha256": hashlib.sha256(b).hexdigest(),
+           }
+       )
+   )
    PY
    mv "$work/esummary.json.part" "$work/esummary.json"
    # preserve this unique run directory and its receipt; no overwrite of prior sources
@@ -96,19 +107,79 @@ authentication. No new repo or duplicate data lake.
 
 ## Dependency and synergy decisions
 
-| Consumer | Reuse first | Conditional alternative / gate |
-| --- | --- | --- |
-| Source acquisition | Native curl/official APIs; existing Rust catalogue reqwest/serde/sha2/clap | Extend only for a verified response and named consumer, no new dependency now |
-| Study metadata and literature | Searchright, Sourceright, CiteWeft where actual tested contracts suffice | EUtils/Europe PMC/Crossref receipts; no duplicate literature framework |
-| Typed tables | JSONL for small tables; existing Polars/Arrow/Parquet when a consumer requires it | Native CSV and stdlib for bounded profiles; one engine per stage |
-| Phenotype/context | Existing HPO/MONDO, Uberon/CL, provenance and mappings | Add ExO, ENVO, ECO/OBI, taxonomy/clinical terminology only for observed gaps; no graph service |
-| Narrative extraction | Structured fields, deterministic dictionaries and source spans; test existing NLP packages only after text availability | Independent double annotation and held-out precision/recall, abstention and error; no new model or training prerequisite |
-| Statistical inference | Existing selected methods and references | Qualify on the exact design, missingness, dependence and estimand; no blanket transfer of methylation qualification |
-| Reporting | StandardFlow; CINEX, STROBE, RECORD as applicable | Reuse N0–N3 and complete analysis-family evidence |
-| Release | Current official locked huggingface_hub publisher, SHA-256 manifest, trusted self-hosted workflow | No separate publication engine or Hub compute; no patient data or raw clinical narratives in public storage |
-| Cross-stream synergy | Shared study/assay identity, clinical phenotype mapping, source receipts, reproducibility, reference-method qualification | T06 only when independent quantitative and clinical evidence makes a defensible question; no change to T01/T07/T02 |
+1. Consumer: Source acquisition
 
-Do not make new NLP, graph or omics libraries universal dependencies. Apply Rust > Julia > Python > R after scientific suitability; prefer existing native tools, original validated methods, and file interchange. Reuse rather than reimplement.
+   Reuse first: Native curl/official APIs; existing Rust catalogue
+   reqwest/serde/sha2/clap
+
+   Conditional alternative / gate: Extend only for a verified response and named
+   consumer, no new dependency now
+
+2. Consumer: Study metadata and literature
+
+   Reuse first: Searchright, Sourceright, CiteWeft where actual tested contracts
+   suffice
+
+   Conditional alternative / gate: EUtils/Europe PMC/Crossref receipts; no
+   duplicate literature framework
+
+3. Consumer: Typed tables
+
+   Reuse first: JSONL for small tables; existing Polars/Arrow/Parquet when a
+   consumer requires it
+
+   Conditional alternative / gate: Native CSV and stdlib for bounded profiles;
+   one engine per stage
+
+4. Consumer: Phenotype/context
+
+   Reuse first: Existing HPO/MONDO, Uberon/CL, provenance and mappings
+
+   Conditional alternative / gate: Add ExO, ENVO, ECO/OBI, taxonomy/clinical
+   terminology only for observed gaps; no graph service
+
+5. Consumer: Narrative extraction
+
+   Reuse first: Structured fields, deterministic dictionaries and source spans;
+   test existing NLP packages only after text availability
+
+   Conditional alternative / gate: Independent double annotation and held-out
+   precision/recall, abstention and error; no new model or training prerequisite
+
+6. Consumer: Statistical inference
+
+   Reuse first: Existing selected methods and references
+
+   Conditional alternative / gate: Qualify on the exact design, missingness,
+   dependence and estimand; no blanket transfer of methylation qualification
+
+7. Consumer: Reporting
+
+   Reuse first: StandardFlow; CINEX, STROBE, RECORD as applicable
+
+   Conditional alternative / gate: Reuse N0–N3 and complete analysis-family
+   evidence
+
+8. Consumer: Release
+
+   Reuse first: Current official locked huggingface_hub publisher, SHA-256
+   manifest, trusted self-hosted workflow
+
+   Conditional alternative / gate: No separate publication engine or Hub
+   compute; no patient data or raw clinical narratives in public storage
+
+9. Consumer: Cross-stream synergy
+
+   Reuse first: Shared study/assay identity, clinical phenotype mapping, source
+   receipts, reproducibility, reference-method qualification
+
+   Conditional alternative / gate: T06 only when independent quantitative and
+   clinical evidence makes a defensible question; no change to T01/T07/T02
+
+Do not make new NLP, graph or omics libraries universal dependencies. Apply
+Rust > Julia > Python > R after scientific suitability; prefer existing native
+tools, original validated methods, and file interchange. Reuse rather than
+reimplement.
 
 ## Publication handoff
 

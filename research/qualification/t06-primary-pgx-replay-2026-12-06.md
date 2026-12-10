@@ -15,11 +15,27 @@ passed; receiving-main run
 [47637254882](https://github.com/edithatogo/rare-venomics/actions/runs/47637254882)
 in progress at preparation.
 
-| Observed source receipt from run 47636670760 | Actual result |
-| --- | --- |
-| 15982430904; SHA-256 `4a3876cf68496a4414ede1d89b7f5c2beae4bf5b2e7aa03653d6fecfa1f8c84c` | Native replay, 21 pinned CYP3A5 rows, 42 original/reversed lookups, two invented unknown checks; compiler Rust 1.95.0; binary SHA-256 `8d40f171a89677e652a4ed240ae52ebf3d39ba38242443ad8b35f493a35c234e`. Exact source labels reproduced; no independent clinical validation. |
-| 15981913213; SHA-256 `f43cc8e19cb35b4d7d129e08f4bc012371ccb191db6981866b29b742a8680382` | Primary live API response from 2026-12-06T10:06:55Z, 2602 bytes, SHA-256 `8fd9cc791a6f9dafb3af336dffeac95e3b0e9ea299d0db4978dc20921f530c4f`, 21 rows/keys. Release and completeness unverified; no source admission. |
-| 15981843645; SHA-256 `e5a628934e70eb47f407517d67999fbfd46224f30f64bc3a63c5d09e79945b47` | Exact two-file CPIC change-history source replay passed; transfer still held on denied Hub write permission. |
+1. Observed source receipt from run 47636670760: 15982430904; SHA-256
+   `4a3876cf68496a4414ede1d89b7f5c2beae4bf5b2e7aa03653d6fecfa1f8c84c`
+
+   Actual result: Native replay, 21 pinned CYP3A5 rows, 42 original/reversed
+   lookups, two invented unknown checks; compiler Rust 1.95.0; binary SHA-256
+   `8d40f171a89677e652a4ed240ae52ebf3d39ba38242443ad8b35f493a35c234e`. Exact
+   source labels reproduced; no independent clinical validation.
+
+2. Observed source receipt from run 47636670760: 15981913213; SHA-256
+   `f43cc8e19cb35b4d7d129e08f4bc012371ccb191db6981866b29b742a8680382`
+
+   Actual result: Primary live API response from 2026-12-06T10:06:55Z, 2602
+   bytes, SHA-256
+   `8fd9cc791a6f9dafb3af336dffeac95e3b0e9ea299d0db4978dc20921f530c4f`, 21
+   rows/keys. Release and completeness unverified; no source admission.
+
+3. Observed source receipt from run 47636670760: 15981843645; SHA-256
+   `e5a628934e70eb47f407517d67999fbfd46224f30f64bc3a63c5d09e79945b47`
+
+   Actual result: Exact two-file CPIC change-history source replay passed;
+   transfer still held on denied Hub write permission.
 
 All three ZIPs independently downloaded, one member each, CRC and SHA-256
 checked; each receipt identifies the same PR merge candidate. Neither equal
@@ -275,14 +291,65 @@ succeeded. #125 receiving-main
 [47646020189](https://github.com/edithatogo/rare-venomics/actions/runs/47646020189)
 in progress at preparation.
 
-Actual hosted [source acquisition run 47644692739](https://github.com/edithatogo/rare-venomics/actions/runs/47644692739). All four receipts independently downloaded, exact SHA-256 and ZIP CRC checked; status dated_workbook_bytes_observed_not_admitted; each identifies the same candidate, exact metadata range 0-0/1, provider-host dated URL, 11 safe ZIP members. Each source filename is `<gene>_Diplotype_Phenotype_Table.xlsx` under https://files.cpicpgx.org/data/report/2026-10-26/diplotype_phenotype/.
+Actual hosted [source acquisition run
+47644692739](https://github.com/edithatogo/rare-venomics/actions/runs/47644692739).
+All four receipts independently downloaded, exact SHA-256 and ZIP CRC checked;
+status dated_workbook_bytes_observed_not_admitted; each identifies the same
+candidate, exact metadata range 0-0/1, provider-host dated URL, 11 safe ZIP
+members. Each source filename is `<gene>_Diplotype_Phenotype_Table.xlsx` under
+<https://files.cpicpgx.org/data/report/2026-10-26/diplotype_phenotype/>.
 
-| Gene | Provider artifact ID | Exact original bytes | SHA-256 | Expanded bytes | Receipt artifact ID / SHA-256 |
-| --- | ---: | ---: | --- | ---: | --- |
-| CYP3A5 | 1405719 | 5335 | `c3ed80d15a2def3b4cfdba635437f8e52ab436a920bbf6712288e4f904498ae1` | 14041 | 15985079568 / `ef39cdfdec010fb4117dbfd7c559bc249742dba72f45ec9fa965031a6479d079` |
-| TPMT | 1405731 | 29239 | `d4940877c682e7a30ff3e180710b23b64f34418018536a758dd5eeccc491211a` | 243272 | 15985242277 / `7bc6c07ff7f915a6b4ed71c79346a30a36dc0d48f112ad2956c2ea5773eb62a8` |
-| NUDT15 | 1405725 | 10516 | `a32bb38898006838544f21c209b2889f6acac6ecb1ed3c17a7b9c91614078399` | 61843 | 15985323312 / `4bb08e8252b4368435471ecb096bd5de1e8bc0758a98d9487f7cf0c6ca8823c9` |
-| DPYD | 1405721 | 79493 | `3634bd0ad1f92d2ac7a3acc081a840c6f72b02027bb78b3cc556e9e9401fbfa8` | 752327 | 15985192519 / `8fe146dd61496b3192c7c4bc624cd1ba98f4aeb326becb58fe70b4579be811d9` |
+1. Gene: CYP3A5
+
+   Provider artifact ID: 1405719
+
+   Exact original bytes: 5335
+
+   SHA-256: `c3ed80d15a2def3b4cfdba635437f8e52ab436a920bbf6712288e4f904498ae1`
+
+   Expanded bytes: 14041
+
+   Receipt artifact ID / SHA-256: 15985079568 /
+   `ef39cdfdec010fb4117dbfd7c559bc249742dba72f45ec9fa965031a6479d079`
+
+2. Gene: TPMT
+
+   Provider artifact ID: 1405731
+
+   Exact original bytes: 29239
+
+   SHA-256: `d4940877c682e7a30ff3e180710b23b64f34418018536a758dd5eeccc491211a`
+
+   Expanded bytes: 243272
+
+   Receipt artifact ID / SHA-256: 15985242277 /
+   `7bc6c07ff7f915a6b4ed71c79346a30a36dc0d48f112ad2956c2ea5773eb62a8`
+
+3. Gene: NUDT15
+
+   Provider artifact ID: 1405725
+
+   Exact original bytes: 10516
+
+   SHA-256: `a32bb38898006838544f21c209b2889f6acac6ecb1ed3c17a7b9c91614078399`
+
+   Expanded bytes: 61843
+
+   Receipt artifact ID / SHA-256: 15985323312 /
+   `4bb08e8252b4368435471ecb096bd5de1e8bc0758a98d9487f7cf0c6ca8823c9`
+
+4. Gene: DPYD
+
+   Provider artifact ID: 1405721
+
+   Exact original bytes: 79493
+
+   SHA-256: `3634bd0ad1f92d2ac7a3acc081a840c6f72b02027bb78b3cc556e9e9401fbfa8`
+
+   Expanded bytes: 752327
+
+   Receipt artifact ID / SHA-256: 15985192519 /
+   `8fe146dd61496b3192c7c4bc624cd1ba98f4aeb326becb58fe70b4579be811d9`
 
 All three new sources remain semantically unqualified; downloaded bytes were
 ephemeral. No global release identity, scientific acceptance or publication is
@@ -305,7 +372,8 @@ runtime/dependency or workflow.
 
 Local TDD: test import failed before implementing profile_diplotypes
 (ImportError); after implementation and test formatting,
-`python -m coverage run --branch --source=scripts -m unittest discover -s scripts/tests -p 'test_pgx*.py' -v`
+`python -m coverage run --branch --source=scripts -m unittest discover -s
+scripts/tests -p 'test_pgx*.py' -v`
 passed all seven tests (three profile and four existing projection methods);
 `coverage report` for touched module recorded 54/54 statements and 20/20 branch
 outcomes. Exact tested source blob `65325dd2c4deed39441f5a6b33c1232071342634`
@@ -324,12 +392,49 @@ downloaded, checked against the GitHub-reported SHA-256 digest, verified to
 contain one unique CRC-valid member, and read locally. All identify the same
 merge candidate and prior workbook SHA-256; no original payload was archived.
 
-| Gene | Source rows | Simple pairs | Non-simple/missing | Receipt artifact / SHA-256 |
-| --- | ---: | ---: | ---: | --- |
-| CYP3A5 | 21 | 21 | 0 | 15986656327 / `b3ceb6d6c01da0c4590694a6100a25b69f6f62f895837d352ae9c9c6a583675d` |
-| NUDT15 | 276 | 276 | 0 | 15986666116 / `d3b31d837850690a94e53617bead8ba6e9d15f954406b1b9b54f4d72b8656486` |
-| TPMT | 1225 | 1081 | 144 | 15986536733 / `62220edae41ba4df2a6f841f85fad97cd9cb142e9bc44aa684101da449833112` |
-| DPYD | 3570 | 0 | 3570 | 15986256785 / `db5a5d3517423845bfb10a6d6eba5d01453b97d153f55e905a655e3ad2f8f7f2` |
+1. Gene: CYP3A5
+
+   Source rows: 21
+
+   Simple pairs: 21
+
+   Non-simple/missing: 0
+
+   Receipt artifact / SHA-256: 15986656327 /
+   `b3ceb6d6c01da0c4590694a6100a25b69f6f62f895837d352ae9c9c6a583675d`
+
+2. Gene: NUDT15
+
+   Source rows: 276
+
+   Simple pairs: 276
+
+   Non-simple/missing: 0
+
+   Receipt artifact / SHA-256: 15986666116 /
+   `d3b31d837850690a94e53617bead8ba6e9d15f954406b1b9b54f4d72b8656486`
+
+3. Gene: TPMT
+
+   Source rows: 1225
+
+   Simple pairs: 1081
+
+   Non-simple/missing: 144
+
+   Receipt artifact / SHA-256: 15986536733 /
+   `62220edae41ba4df2a6f841f85fad97cd9cb142e9bc44aa684101da449833112`
+
+4. Gene: DPYD
+
+   Source rows: 3570
+
+   Simple pairs: 0
+
+   Non-simple/missing: 3570
+
+   Receipt artifact / SHA-256: 15986256785 /
+   `db5a5d3517423845bfb10a6d6eba5d01453b97d153f55e905a655e3ad2f8f7f2`
 
 All four report zero duplicate simple pairs, invalid gene-prefixed labels,
 unexpected populated columns and noncontiguous rows. Activity-score fields were

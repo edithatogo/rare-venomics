@@ -12,8 +12,10 @@ a complete checkout:
 
 ```sh
 uv sync --project tools/hf-release --frozen --python 3.15.2
-uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/bootstrap.py
-uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py --deep
+uv run --project tools/hf-release --frozen --python 3.15.2 python \
+  scripts/bootstrap.py
+uv run --project tools/hf-release --frozen --python 3.15.2 python \
+  scripts/verify.py --deep
 ```
 
 Run verification before new implementation to expose the baseline, and after the
@@ -131,7 +133,8 @@ Set `PRIVACY_CHECKOUT`, `PRIVACY_PYTHON` and `GITLEAKS_BIN` to their absolute
 paths outside this repository, then install:
 
 ```sh
-uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/hooks.py install \
+uv run --project tools/hf-release --frozen --python 3.15.2 python \
+  scripts/hooks.py install \
   --privacy-root "$PRIVACY_CHECKOUT" \
   --privacy-python "$PRIVACY_PYTHON" \
   --gitleaks "$GITLEAKS_BIN"
@@ -170,7 +173,8 @@ historical release bytes.
 
 The [HM450 raw/Q qualification](preprocessing-qualification.md) adds mandatory
 checker/oracle regression coverage to this same strict code command. Its actual
-public-fixture production run is a separate explicit acceptance command requiring
+public-fixture production run is a separate explicit acceptance command
+requiring
 the pinned C checkout, compiler and array assets. Re-run it before accepting a
 change to that contract, checker, reference or selected upstream source; missing
 inputs or upstream skips never count as method acceptance. Keeping this POSIX
@@ -187,11 +191,32 @@ pass does not accept the broader scientific or owner-device route.
 
 ## Central standards and template reconciliation
 
-| Source | Inspected revision | Applied decision |
-| --- | --- | --- |
-| [repository-standards](https://github.com/edithatogo/repository-standards/tree/2efdbd988064f6857795b9fa9ed4e1d08d18791d) | `2efdbd988064f6857795b9fa9ed4e1d08d18791d` | Rechecked 23 November: registry maintenance since `a3cc8dcc` changes one entry and its evidence; the other 167 entries and applicable templates/coverage policy are unchanged. The separate older scanner gap is corrected below. |
-| [template-solo-rust](https://github.com/edithatogo/template-solo-rust/tree/1c96169526b3ae5845c22d1fae19aeec5c5f35f9) | `1c96169526b3ae5845c22d1fae19aeec5c5f35f9` | Rechecked 23 November: the only change since inspected `d592464` advances its reusable central workflow pin to `e642522`; Rust quality/coverage and the single-maintainer model remain unchanged |
-| [template-solo-data](https://github.com/edithatogo/template-solo-data/tree/a4b2b2aa06cba3bc875ca34f806074d2f4f7ebb3) | `a4b2b2aa06cba3bc875ca34f806074d2f4f7ebb3` | Data boundary, Python coverage and published-artifact provenance |
+1. Source:
+   [repository-standards](https://github.com/edithatogo/repository-standards/tree/2efdbd988064f6857795b9fa9ed4e1d08d18791d)
+
+   Inspected revision: `2efdbd988064f6857795b9fa9ed4e1d08d18791d`
+
+   Applied decision: Rechecked 23 November: registry maintenance since
+   `a3cc8dcc` changes one entry and its evidence; the other 167 entries and
+   applicable templates/coverage policy are unchanged. The separate older
+   scanner gap is corrected below.
+
+2. Source:
+   [template-solo-rust](https://github.com/edithatogo/template-solo-rust/tree/1c96169526b3ae5845c22d1fae19aeec5c5f35f9)
+
+   Inspected revision: `1c96169526b3ae5845c22d1fae19aeec5c5f35f9`
+
+   Applied decision: Rechecked 23 November: the only change since inspected
+   `d592464` advances its reusable central workflow pin to `e642522`; Rust
+   quality/coverage and the single-maintainer model remain unchanged
+
+3. Source:
+   [template-solo-data](https://github.com/edithatogo/template-solo-data/tree/a4b2b2aa06cba3bc875ca34f806074d2f4f7ebb3)
+
+   Inspected revision: `a4b2b2aa06cba3bc875ca34f806074d2f4f7ebb3`
+
+   Applied decision: Data boundary, Python coverage and published-artifact
+   provenance
 
 The central reusable Rust job assumes a root Cargo manifest and floating stable
 Rust. This repository instead has a catalogue subproject and a previously
@@ -204,14 +229,16 @@ existing Renovate onboarding PR #1 rather than introduce another dependency bot.
 ### Merge-history secret-scan reconciliation
 
 The native v2 increment also reviewed central main
-`0be4668d17ac3b6d902d4354bd01f420c7c29272` and the same relevant Rust/data templates.
+`0be4668d17ac3b6d902d4354bd01f420c7c29272` and the same relevant Rust/data
+templates.
 Its later central delta is Limma-specific nonidentifier review and a registry
 size-cap adjustment. Atlas needs no new exception or policy change and retains
 its already qualified `2efdbd` hook/action pin. The carried C licence contact is
 an advisory under the existing repository profile, not a suppressed identifier.
 
 T07c also corrects a pre-existing coverage gap between Atlas's former central
-scanner pin `b30b07bcdaa6aebad2c6a57a4d0adc3616dabfe4` and the currently reviewed
+scanner pin `b30b07bcdaa6aebad2c6a57a4d0adc3616dabfe4` and the currently
+reviewed
 central scanner. The native history scan now explicitly passes
 `--all --full-history --diff-merges=first-parent --no-ext-diff --no-textconv`.
 The hosted privacy action and installed native hook share the new exact central
@@ -225,18 +252,58 @@ hide it. The old selector misses the canary; the production strict verifier now
 fails `history-secrets` with exactly one redacted finding. The test checks that
 no
 canary value is logged. It preserves all existing secret rules and waiver
-prohibitions. The [dated receipt](qualification/t07-qc-2026-11-23.md) records the
+prohibitions. The [dated receipt](qualification/t07-qc-2026-11-23.md) records
+the
 actual red/green regression, native installation and full candidate checks.
 
 ## Outstanding dispositions
 
-| Item | Disposition and receiving owner |
-| --- | --- |
-| Atlas code licence | **Resolved for project code.** The owner selected Apache-2.0 and [PR #146](https://github.com/edithatogo/rare-venomics/pull/146) received [LICENSE](../LICENSE). Source-specific datasets and third-party components retain their own terms. The earlier unresolved status is historical. |
-| Hosted execution/provider receipt | Received at `412cc2720072bbf91b7c35e1e1256e3decd7d389`: strict, privacy, dependency-review, SPDX/upload and Codecov patch 95.30% succeeded. [Acceptance](qualification/strict-ci-2026-11-22.md#accepted-hosted-increment). Every subsequent candidate still needs its actual checks. A first project-regression baseline/result is not inferred from patch success. |
-| Stable required-check enforcement | **Received 29 November 2026, 18:30 Australia/Brisbane.** Active [ruleset 28329335](https://github.com/edithatogo/rare-venomics/rules/28329335) targets only `refs/heads/main` and requires pull requests and strict current-base checks, with zero required approving reviews and no bypass actors. Required `strict-verification`, `privacy-and-secrets` and `dependency-review` are bound to integration 15368; `codecov/patch` to 254. Deletion and non-fast-forward updates are blocked. Independent API read-back reports main protected; empty classic-protection fields do not negate the ruleset. [Dated evidence](qualification/strict-ci-2026-11-22.md#29-november--required-merge-check-enforcement). Project-regression baseline and official-device gates remain separate. |
-| Official device qualification | **Still open.** On 29 November 2026 at 18:34 Australia/Brisbane, the authorised [repository runner settings](https://github.com/edithatogo/rare-venomics/settings/actions/runners) observation reported no configured runners. The trusted device operator must register the official runner, run the existing manual workflow on the selected device and retain its revision-bound receipt. |
-| Published scientific releases | Remain behind existing source/data/method/N1/device gates; add release provenance/checksums for a real release, not speculative packaging. |
+1. Item: Atlas code licence
+
+   Disposition and receiving owner: **Resolved for project code.** The owner
+   selected Apache-2.0 and
+   [PR #146](https://github.com/edithatogo/rare-venomics/pull/146)
+   received [LICENSE](../LICENSE). Source-specific datasets and third-party
+   components retain their own terms. The earlier unresolved status is
+   historical.
+
+2. Item: Hosted execution/provider receipt
+
+   Disposition and receiving owner: Received at
+   `412cc2720072bbf91b7c35e1e1256e3decd7d389`: strict, privacy,
+   dependency-review, SPDX/upload and Codecov patch 95.30% succeeded.
+   [Acceptance](qualification/strict-ci-2026-11-22.md#accepted-hosted-increment).
+   Every subsequent candidate still needs its actual checks. A first
+   project-regression baseline/result is not inferred from patch success.
+
+3. Item: Stable required-check enforcement
+
+   Disposition and receiving owner: **Received 29 November 2026, 18:30
+   Australia/Brisbane.** Active [ruleset
+   28329335](https://github.com/edithatogo/rare-venomics/rules/28329335) targets
+   only `refs/heads/main` and requires pull requests and strict current-base
+   checks, with zero required approving reviews and no bypass actors. Required
+   `strict-verification`, `privacy-and-secrets` and `dependency-review` are
+   bound to integration 15368; `codecov/patch` to 254. Deletion and
+   non-fast-forward updates are blocked. Independent API read-back reports main
+   protected; empty classic-protection fields do not negate the ruleset. [Dated
+   evidence](qualification/strict-ci-2026-11-22.md#29-november--required-merge-check-enforcement).
+   Project-regression baseline and official-device gates remain separate.
+
+4. Item: Official device qualification
+
+   Disposition and receiving owner: **Still open.** On 29 November 2026 at 18:34
+   Australia/Brisbane, the authorised [repository runner
+   settings](https://github.com/edithatogo/rare-venomics/settings/actions/runners)
+   observation reported no configured runners. The trusted device operator must
+   register the official runner, run the existing manual workflow on the
+   selected device and retain its revision-bound receipt.
+
+5. Item: Published scientific releases
+
+   Disposition and receiving owner: Remain behind existing
+   source/data/method/N1/device gates; add release provenance/checksums for a
+   real release, not speculative packaging.
 
 Keep T00/T01/T07 scientific parents open. Ready source-contract and synthetic
 method work can continue while external prerequisites remain unavailable. No
@@ -315,23 +382,42 @@ were downloaded and checked against the provider SHA-256 digests, with
 unique ZIP members and passing CRC checks. The PR and receiving main each
 passed 34/34 strict checks, 160 harness tests and 29/29 changed executable
 lines; required PR privacy, dependency and Codecov checks passed. The
-[receiving-main run](https://github.com/edithatogo/rare-venomics/actions/runs/47315815136)
+[receiving-main
+run](https://github.com/edithatogo/rare-venomics/actions/runs/47315815136)
 passed. The exact PR tree equals the receiving tree. The independent
 review covered final head `5fe1c7c7daa7748d912c07cb1b9602b9767555ed`.
 Retain the earlier formatting failure; it is superseded, not erased.
 
-| Verified artifact | SHA-256 | Strict command elapsed |
-| --- | --- | ---: |
-| 15831018090 (PR #91) | `4b76aa70cf29de4d2ca78331547b6cb418a6059ba46b4042865c05f1fa1312b1` | 191.172 s |
-| 15831649980 (receiving #91) | `084c727c20c60cf1b5ca1fd216388deac3155e84794f21f911f0359ada1df84f` | 216.669 s |
-| 15832912100 (PR #90) | `5d52c836d14e49af6485b5492d179207378416998f06bcf7d1dfdfad88e0a43a` | 176.533 s |
-| 15834172209 (receiving #90) | `0b2fd628725f22a91e9d9eede444dfcf2400d104a53f136d71c712a9cd69edc6` | 192.244 s |
+1. Verified artifact: 15831018090 (PR #91)
+
+   SHA-256: `4b76aa70cf29de4d2ca78331547b6cb418a6059ba46b4042865c05f1fa1312b1`
+
+   Strict command elapsed: 191.172 s
+
+2. Verified artifact: 15831649980 (receiving #91)
+
+   SHA-256: `084c727c20c60cf1b5ca1fd216388deac3155e84794f21f911f0359ada1df84f`
+
+   Strict command elapsed: 216.669 s
+
+3. Verified artifact: 15832912100 (PR #90)
+
+   SHA-256: `5d52c836d14e49af6485b5492d179207378416998f06bcf7d1dfdfad88e0a43a`
+
+   Strict command elapsed: 176.533 s
+
+4. Verified artifact: 15834172209 (receiving #90)
+
+   SHA-256: `0b2fd628725f22a91e9d9eede444dfcf2400d104a53f136d71c712a9cd69edc6`
+
+   Strict command elapsed: 192.244 s
 
 All four artifacts were actually read and record full scope, no
 not-applicable checks, no failed checks. The current main receipt
 `9048aa3e18d2bd662e609c3f8cb589f78955919b` passes 169 harness
 tests and 189/189 changed executable lines for the model evaluator.
-See the [bounded model-evaluation archive](../conductor/archive/v01_model_eval_20261204/index.md).
+See the [bounded model-evaluation
+archive](../conductor/archive/v01_model_eval_20261204/index.md).
 
 The present receiving-record PR is deliberately the first real
 planning-only canary: direct to main, regular Markdown changes in
@@ -356,7 +442,8 @@ additional test omission is introduced here.
 [PR #92](https://github.com/edithatogo/rare-venomics/pull/92) passed its
 first actual planning-only canary and merged into main
 `6fcb3d3fb89d38043128268eb20344af29679759`. Independently inspected
-[run 47345245905](https://github.com/edithatogo/rare-venomics/actions/runs/47345245905)
+[run
+47345245905](https://github.com/edithatogo/rare-venomics/actions/runs/47345245905)
 artifact 15848052259, SHA-256
 `5268dbfde971ee1f66e12b2ffd0764b00f6d0f5317226e44f5731774996061a8`:
 50 unique members, CRC clean, exact hook base
@@ -389,10 +476,25 @@ and runs the actual Rust audit, coverage, contract and security checks.
 
 Provider metadata inspected 5 December:
 
-| Tool | Exact publisher archive | Bytes | Archive SHA-256 |
-| --- | --- | ---: | --- |
-| cargo-llvm-cov 0.8.7 | [GNU Linux x86_64 release](https://github.com/taiki-e/cargo-llvm-cov/releases/tag/v0.8.7) | 1758106 | `9a75fe29538d3800b3da57f6f6efb64cba5c720a257bf0cb8b51f39d495a9168` |
-| cargo-audit 0.23.0 | [RustSec release](https://github.com/rustsec/rustsec/releases/tag/cargo-audit/v0.23.0) | 6407948 | `b77993532b253fcbf550996d7716465ec3d734d4e74e7f87bfb65a19add0fb59` |
+1. Tool: cargo-llvm-cov 0.8.7
+
+   Exact publisher archive: [GNU Linux x86_64
+   release](https://github.com/taiki-e/cargo-llvm-cov/releases/tag/v0.8.7)
+
+   Bytes: 1758106
+
+   Archive SHA-256:
+   `9a75fe29538d3800b3da57f6f6efb64cba5c720a257bf0cb8b51f39d495a9168`
+
+2. Tool: cargo-audit 0.23.0
+
+   Exact publisher archive: [RustSec
+   release](https://github.com/rustsec/rustsec/releases/tag/cargo-audit/v0.23.0)
+
+   Bytes: 6407948
+
+   Archive SHA-256:
+   `b77993532b253fcbf550996d7716465ec3d734d4e74e7f87bfb65a19add0fb59`
 
 The llvm-cov release is immutable, with an upstream attestation route;
 RustSec release metadata reports immutable=false. Pin exact bytes in
@@ -425,7 +527,8 @@ log span to the recorded baselines before further optimisation.
 
 ### 5 December — observed bootstrap qualification
 
-\#92 receiving-main run [47460939108](https://github.com/edithatogo/rare-venomics/actions/runs/47460939108)
+\#92 receiving-main run
+[47460939108](https://github.com/edithatogo/rare-venomics/actions/runs/47460939108)
 passed 34/34 full checks and 169 harness tests on clean main
 `6fcb3d3fb89d38043128268eb20344af29679759`. Artifact 15906833785,
 SHA-256 `2b527b73777df32777a64c4a6f72c80deb6c130bd521086d589a41fc69648a1b`,
@@ -433,7 +536,8 @@ SHA-256 `2b527b73777df32777a64c4a6f72c80deb6c130bd521086d589a41fc69648a1b`,
 planning-only candidate. Full command 180.924 s. T00.10 bounded
 qualification is received.
 
-\#93 [actual PR run](https://github.com/edithatogo/rare-venomics/actions/runs/47461614593)
+\#93 [actual PR
+run](https://github.com/edithatogo/rare-venomics/actions/runs/47461614593)
 artifact 15908225627, 260046 bytes, SHA-256
 `d67aae8d37b6b1ab7458725ea919f5fe2c0bb9d4eca43ce2a323088f29254aef`,
 52 unique CRC-valid members, actual hook on base 6fcb3d3f and
@@ -460,7 +564,8 @@ security waiver or device acceptance.
 
 ### 5 December — T00.11 receiving-main qualification
 
-[Receiving-main run 47462734670](https://github.com/edithatogo/rare-venomics/actions/runs/47462734670)
+[Receiving-main run
+47462734670](https://github.com/edithatogo/rare-venomics/actions/runs/47462734670)
 at `82783853e2fa97c79efe06300aa17f5a523093ae` passed 34/34 strict
 checks, full scope, 175 harness tests and 27/27 changed executable
 lines with no dirty paths. Downloaded artifact 15908481705, 258094 bytes,
@@ -504,8 +609,10 @@ qualification passed 34 checks, 264 harness tests and 3/3 changed
 executable lines, with a recorded strict-command duration of 177.053 s.
 This is observed qualification, not a controlled performance benchmark.
 
-The [engineering receiving archive](../conductor/archive/engineering_receiving_20261207/index.md)
-links the separate successful [receiving-main run](https://github.com/edithatogo/rare-venomics/actions/runs/47820334000)
+The [engineering receiving
+archive](../conductor/archive/engineering_receiving_20261207/index.md)
+links the separate successful [receiving-main
+run](https://github.com/edithatogo/rare-venomics/actions/runs/47820334000)
 and retains earlier diagnostic/version failures. Downloaded receiving artifact
 16059204211: 264919 bytes, SHA-256
 `9c87b27b6c1aa1e0c71caa540041afe56529ed1a360f587a0770d78944f93d6f`,

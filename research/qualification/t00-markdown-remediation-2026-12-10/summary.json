@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-10",
+  "scope": "Historical Markdown remediation; qualification candidate with health and SAST holds retained",
+  "baseline_commit": "b1ba6a67cafe9b7c668d32f58a2e2151c6a72e6f",
+  "candidate_base": "c61f5d8684912f8171c34d9f56336f117dab5284",
+  "prior_pr185": {
+    "head": "7b7ded06882c4e50145172da1b1a491970a6bf3d",
+    "merge": "b1ba6a67cafe9b7c668d32f58a2e2151c6a72e6f",
+    "merged_at": "2026-12-10T04:49:04Z",
+    "specialized_assurance_accepted": false,
+    "failed_run": 48473403216,
+    "markdown_findings": 2458,
+    "markdown_files_with_findings": 180,
+    "sast_findings": 2,
+    "sast_analysis_errors": 0
+  },
+  "central_registry_pr392": {
+    "head": "f6bf71e2ba399042d22400afc0c13e47d70116c1",
+    "merge": "2609adaa8c5062d36cc1eb71d189294749e9aa18",
+    "tree": "67135287d2196705bb6b1ac73d013c4a37fac7c7",
+    "independent_review_id": 6273990870,
+    "receiving_comment_id": 7575545370,
+    "receiving_checks_completed": 18,
+    "receiving_checks_failed": 0,
+    "fair_assessment_completed": false
+  },
+  "independent_tables": {
+    "original_tables": 270,
+    "converted": 260,
+    "unchanged": 10,
+    "passed": 270,
+    "files": 123,
+    "candidate_file_hashes_rechecked": true,
+    "reviewer": "Independent parent agent; micromark/GFM plus separate HTMLParser",
+    "summary_sha256": "9fd19f2b682b360aa30c898d01f54bbefb6691bc2e4d239efe4db4a4a13fc794",
+    "reviewer_source_sha256": "3e97e81d4aaad7285f6f353b1a52209c8e3bb051981c545efc8835721053af3e",
+    "limits": "Whitespace and emphasis neutral; compares rendered cell text, link/image targets and row/header association one-to-one; does not review scientific claims"
+  },
+  "documentation_code": {
+    "changed_blocks_and_extractions": 41,
+    "files": 25,
+    "checks": "Python AST, decoded TOML, whole shell lexical words after continuation joining and Python-heredoc AST canonicalization; bash -n before and after; literal query bytes",
+    "passed": true,
+    "scientific_execution": false
+  },
+  "literal_queries": {
+    "path": "conductor/tracks/t02-kabuki/n0-2026-12-08-search-queries.txt",
+    "queries": 20,
+    "sha256": "61cc9e5b4102cc640eda5d6a9c1d3ba671dde4029c430d78b3f2cb363dcd6ad6",
+    "original_query_bytes_preserved": true
+  },
+  "immutable_markdown_additions": [
+    {
+      "path": "research/releases/2026-12-10-methylation-originals-wave5/NOTICE.md",
+      "bytes": 2418,
+      "sha256": "b6c89d005648dc65d28fa3d2c305ee54dd66313408275b7e7c3a5c60ff31682b",
+      "publisher_run": 48470172571,
+      "hub_revision": "d7e1909f6b3c274844876ce2325a91e85a62828e"
+    },
+    {
+      "path": "research/releases/2026-12-10-methylation-originals-wave6/NOTICE.md",
+      "bytes": 1982,
+      "sha256": "430861035ef9fa1360ebfd4599510bed1e820f67d5c6f587e82dd0a2016132c9",
+      "publisher_run": 48476135659,
+      "hub_revision": "53d72b8aff5ebf4cb7a3e1b278d4120f304e56a8"
+    }
+  ],
+  "health": {
+    "central_revision": "b1f868fb7cefa8021c1fa53a067e66be30df5288",
+    "whole_health_passed": false,
+    "owned_markdown_residual_findings": 0,
+    "n1_shared_owner_findings_retained": 15,
+    "spelling_findings_observed": 27,
+    "spelling_findings_in_retained_literals": 6,
+    "spelling_findings_in_jpeg_bytes": 21,
+    "actionlint_passed": true,
+    "shellcheck_passed": true,
+    "offline_links_passed": true,
+    "yamllint_passed": true,
+    "component_source_binding": "health-components.json; observed before the later publisher-only main increment",
+    "no_lint_rule_override": true,
+    "no_file_directory_spelling_exclusion": true,
+    "current_markdown_execution": {
+      "base": "c61f5d8684912f8171c34d9f56336f117dab5284",
+      "observed_input_tree": "943ac488c7939d5cb0473b9b976b0c42ffa2ac47",
+      "scanned_markdown_files": 236,
+      "exact_immutable_markdown_files": 29,
+      "findings": 15,
+      "files_with_findings": 1,
+      "all_findings_path": "conductor/tracks/t07-backend-qualification/n1.md",
+      "exit_code": 1,
+      "log_sha256": "738523e16a5584b386a972da57394a7091f985c497c97a6a665456572e8306e6"
+    }
+  },
+  "qualification_holds": [
+    "Current-base hosted installed native-hook replay and full Strict checks",
+    "Final independent review on the exact staged head",
+    "N1 Markdown integration with its active owner",
+    "Spelling retained-literal and binary applicability",
+    "Two OpenGrep findings remain blocking; no scanner suppression added"
+  ],
+  "local_full_strict_passed": false,
+  "local_full_strict_limit": "Pinned native Rust/privacy tools unavailable; actual local failure retained, hosted replay required",
+  "scientific_admission_from_this_change": false
+}

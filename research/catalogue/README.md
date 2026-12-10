@@ -13,15 +13,48 @@ verified by URL, size and SHA-256 during review. Raw API responses remain in
 ignored/local Bronze storage; these checked-in JSONL tables contain the approved
 metadata subset.
 
-| Observed unit | Count | Interpretation |
-| --- | ---: | --- |
-| Accession records | 29 | 28 GEO series plus PXD003403 |
-| Series–GSM memberships | 2,532 | Same assay can occur in a SuperSeries and subseries |
-| Distinct GSM accessions | 2,465 | Assay records; not unique donors |
-| Repeated series memberships | 67 | 30 in the GSE86833 family and 37 in GSE92580 |
-| Source file metadata rows | 4,514 | Declared source URLs; includes repeats through series membership |
-| Successful API/SOFT responses | 114 | 4 per GEO series, 2 for PRIDE |
-| Independent participants/cohorts | Unknown | Requires study-specific curation and family/specimen linkage |
+1. Observed unit: Accession records
+
+   Count: 29
+
+   Interpretation: 28 GEO series plus PXD003403
+
+2. Observed unit: Series–GSM memberships
+
+   Count: 2,532
+
+   Interpretation: Same assay can occur in a SuperSeries and subseries
+
+3. Observed unit: Distinct GSM accessions
+
+   Count: 2,465
+
+   Interpretation: Assay records; not unique donors
+
+4. Observed unit: Repeated series memberships
+
+   Count: 67
+
+   Interpretation: 30 in the GSE86833 family and 37 in GSE92580
+
+5. Observed unit: Source file metadata rows
+
+   Count: 4,514
+
+   Interpretation: Declared source URLs; includes repeats through series
+   membership
+
+6. Observed unit: Successful API/SOFT responses
+
+   Count: 114
+
+   Interpretation: 4 per GEO series, 2 for PRIDE
+
+7. Observed unit: Independent participants/cohorts
+
+   Count: Unknown
+
+   Interpretation: Requires study-specific curation and family/specimen linkage
 
 GSE154566 contributes 1,177 assay records to this catalogue. The separately
 reviewed 233 paired age-18 specimens are a subset/design fact, not the
@@ -42,7 +75,8 @@ and no assay count used by this catalogue.
   and available PRIDE file sizes/checksums/categories.
 - [Request receipts](2026-11-22/requests.jsonl): source URL, retrieval
   timestamp, outcome, bytes, SHA-256 and cache object reference.
-- [Execution summary](2026-11-22/summary.json) and [qualification receipt](../qualification/api-catalogue-2026-11-22.md).
+- [Execution summary](2026-11-22/summary.json) and [qualification
+  receipt](../qualification/api-catalogue-2026-11-22.md).
 
 Source-declared file URLs are **not new download receipts**. The existing
 three-archive download evidence remains in

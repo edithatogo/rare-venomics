@@ -30,7 +30,9 @@ reuse the existing extension input and receiver for the explicit v2 contract.
 
 ## Explicit limits
 
-One HM450 technical pair, minimum beads zero, source-level R oracle with declared
-cache adapters. No full R package, other platform, complete QCDPB beta/M precision,
+One HM450 technical pair, minimum beads zero, source-level R oracle with
+declared
+cache adapters. No full R package, other platform, complete QCDPB beta/M
+precision,
 sample rejection policy, cohort admission, official owner device or scientific
 inference acceptance. No new numerical engine, repository or language port.

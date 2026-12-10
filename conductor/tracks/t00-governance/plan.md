@@ -39,7 +39,8 @@ remains owned by the trusted device operator.
   or cannot run. Add only configuration needed to run those checks; retain an
   explicit standards disposition for requirements not yet satisfied.
 - [x] **T00.09b — local/hosted parity:** Run
-  `uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py`
+  `uv run --project tools/hf-release --frozen --python 3.15.2 python
+  scripts/verify.py`
   before and after changes. Default strict checks include debug/release tests,
   docs, lint, dependency audit and coverage; `--deep` additionally requires a
   complete clone to scan reachable Git history. Hosted PR jobs must invoke the
@@ -152,7 +153,8 @@ side effects and scope have been separately resolved.
 
 Configuration was checked for JSON syntax, distinct group names, exact
 file paths, retained inherited preset and the documented option names in
-[Renovate's configuration source](https://github.com/renovatebot/renovate/blob/main/lib/config/options/index.ts).
+[Renovate's configuration
+source](https://github.com/renovatebot/renovate/blob/main/lib/config/options/index.ts).
 Actual Renovate config-validator and observed bot behavior remain unqualified;
 no bot has been dispatched. This is a proposed bounded recurrence guard,
 not evidence of integration or an activation change. The actual coupled
@@ -161,9 +163,11 @@ uv-version and Rust dependency repairs remain owned by #84/#85.
 ### T00.10 — change-aware verification and receiving discipline (candidate)
 
 Owner direction 4 December: optimise unnecessary testing and PR delivery.
-The [CI contract](../../../research/ci-plan.md#4-december--conservative-change-aware-pr-verification-candidate)
+The [CI
+contract](../../../research/ci-plan.md#4-december--conservative-change-aware-pr-verification-candidate)
 records the measured prior timing and narrowly scoped supplementary Rust-mode
-selection; the [workflow](../../workflow.md#pr-delivery-and-test-scope-4-december)
+selection; the
+[workflow](../../workflow.md#pr-delivery-and-test-scope-4-december)
 records the main-first receiving strategy. No required check, coverage,
 security, scientific or device gate is removed. The current candidate must
 pass full strict checks and independent review; a subsequent planning-only
@@ -193,7 +197,8 @@ unchanged.
 The #92 planning-only PR is merged with exact tested tree and the actual
 32/32 applicable native-hook checks, two documented omissions and
 all provider/security gates passed. See the
-[dated CI evidence](../../../research/ci-plan.md#5-december--observed-planning-only-qualification-and-hosted-bootstrap-candidate).
+[dated CI
+evidence](../../../research/ci-plan.md#5-december--observed-planning-only-qualification-and-hosted-bootstrap-candidate).
 Full receiving-main verification remains required. The observed strict
 command improvement was 12.8% in a single historical comparison, while
 the end-to-end runner log span increased. Native tool installation is
@@ -212,7 +217,8 @@ remains gated on actual approved device and model access.
 
 ### 5 December — T00.10 received; T00.11 implementation merged
 
-The [observed bootstrap qualification](../../../research/ci-plan.md#5-december--observed-bootstrap-qualification)
+The [observed bootstrap
+qualification](../../../research/ci-plan.md#5-december--observed-bootstrap-qualification)
 records #92 receiving-main full verification and #93's actual
 native-hook, exact-tree, review and provider acceptance. T00.10
 bounded scope canary and receiving are complete. #93 is merged
@@ -225,7 +231,8 @@ official-device/scientific gates open.
 
 ### 5 December — T00.11 receiving complete
 
-The [receiving-main qualification](../../../research/ci-plan.md#5-december--t0011-receiving-main-qualification)
+The [receiving-main
+qualification](../../../research/ci-plan.md#5-december--t0011-receiving-main-qualification)
 records actual 34/34 strict checks, 175 harness tests, full patch
 coverage, matching source-content hash and clean main after #93.
 T00.10 and T00.11 bounded engineering increments are accepted;
@@ -234,7 +241,8 @@ optimisation is deferred in favour of the actual research consumers.
 
 ### 7 December — homepage and historical branch maintenance received
 
-The [observed completion receipt](../../../research/qualification/merged-branch-maintenance-2026-11-24.md#7-december--observed-homepage-and-branch-cleanup-completion)
+The [observed completion
+receipt](../../../research/qualification/merged-branch-maintenance-2026-11-24.md#7-december--observed-homepage-and-branch-cleanup-completion)
 records #144's exact tested/received tree, successful receiving-main CI,
 and actual trusted-main deletion of all 44 approved historical branches.
 A fresh complete remote listing confirmed all 44 absent and ten other
@@ -242,7 +250,8 @@ refs retained at that checkpoint. The README's 45 relative links resolve
 against the receiving tree. This bounded maintenance increment is complete;
 the T00 parent and conditional official-device milestone remain open.
 
-The separate [coordinated verifier/toolchain repair](../../../research/ci-plan.md#7-december--coordinated-strict-verifier-and-runner-repair)
+The separate [coordinated verifier/toolchain
+repair](../../../research/ci-plan.md#7-december--coordinated-strict-verifier-and-runner-repair)
 in #143 retains the original diagnostic and version-mismatch failures.
 The refresh onto this green main preserves the eight prior payload blobs;
 only this completion record and the linked maintenance receipt are added.
@@ -257,7 +266,8 @@ with exact tested tree `16ca526e7f88d6becfcaf7f9341b260fee65e784`.
 The [engineering archive](../../archive/engineering_receiving_20261207/index.md)
 records its actual native-hook, required and specialised PR checks,
 independent review and separate receiving-main outcome. The
-[CI receipt](../../../research/ci-plan.md#7-december--actual-coordinated-repair-integration)
+[CI
+receipt](../../../research/ci-plan.md#7-december--actual-coordinated-repair-integration)
 preserves the qualification artifact and original failures. The one-off
 unmerged fixture correction is historical, not an instruction to rewrite
 history again. No scanner rule, version gate, approval policy or scientific
@@ -265,7 +275,8 @@ requirement is weakened; the T00 parent remains open.
 
 ### 7 December — dated acceptance and remaining ownership
 
-The [engineering review](../../../research/qualification/engineering-acceptance-2026-12-07.md)
+The [engineering
+review](../../../research/qualification/engineering-acceptance-2026-12-07.md)
 retains local results and failure evidence separately from the integrating PR's
 full current-head/hook and receiving checks. The repository owner selected
 [Apache 2.0](../../../LICENSE) for original project code on 7 December; source

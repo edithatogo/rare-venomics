@@ -3,7 +3,8 @@
 5 December 2026; starting main `2ee264fe9891730b30703ff68e2991f44d17ed75`.
 Refs [issue #15](https://github.com/edithatogo/rare-venomics/issues/15),
 [PR #55 receiving evidence](t07-native-named-receiving-2026-11-29.json),
-[the selected native method](../../conductor/tracks/t07-backend-qualification/selected-contract.md)
+[the selected native
+method](../../conductor/tracks/t07-backend-qualification/selected-contract.md)
 and [the same-platform-first decision](t02-replication-route-2026-12-05.md).
 
 ## Bounded implementation
@@ -36,7 +37,8 @@ processing, clinical M-value matrix, design fit or inference.
 
 Downloaded the previously admitted unrelated technical and synthetic
 artifact 15303996739 from
-[receiving run 46244370477](https://github.com/edithatogo/rare-venomics/actions/runs/46244370477)
+[receiving run
+46244370477](https://github.com/edithatogo/rare-venomics/actions/runs/46244370477)
 on `1a91b6568cdc63edfc27141c61b5e72d21571413`. Actual archive
 39441568 bytes and SHA-256
 `393dfe4d6574e3c15cc04600f24ba49edbf745ad58fd571c83b1bf9b6a0aaeaf`
@@ -44,15 +46,34 @@ match its provider metadata; 88 unique members and all ZIP CRCs passed
 independent checking. Only the existing unrelated technical QC
 members were consumed, not a patient or disease cohort.
 
-| Exact member | Bytes | SHA-256 |
-|---|---:|---|
-| technical-cohort-qc-denominator.txt | 4498626 | `1d413041ee2bee0666b42ccb0a50c5180a305a4684f1327559796ec67e5f2366` |
-| technical-control-correction-probes.tsv.gz | 14101677 | `44d41359cfe6fceecb017348938e9e184987ace798b8dd9b59a2756d5aa5b728` |
-| technical-cohort-qc-denominator.tsv (independent native summary) | 459 | `4e30431224757ad09e91f88001d2ae8f4af76edcd11eb89bd4b8c4ce7fab35eb` |
-| technical-control-correction-summary.tsv (independent native summary) | 668 | `b48efb70611335d70b2d5bafece61daf196ffd355642bbcafb83ad8731b072ce` |
+1. Exact member: technical-cohort-qc-denominator.txt
+
+   Bytes: 4498626
+
+   SHA-256: `1d413041ee2bee0666b42ccb0a50c5180a305a4684f1327559796ec67e5f2366`
+
+2. Exact member: technical-control-correction-probes.tsv.gz
+
+   Bytes: 14101677
+
+   SHA-256: `44d41359cfe6fceecb017348938e9e184987ace798b8dd9b59a2756d5aa5b728`
+
+3. Exact member: technical-cohort-qc-denominator.tsv (independent native
+   summary)
+
+   Bytes: 459
+
+   SHA-256: `4e30431224757ad09e91f88001d2ae8f4af76edcd11eb89bd4b8c4ce7fab35eb`
+
+4. Exact member: technical-control-correction-summary.tsv (independent native
+   summary)
+
+   Bytes: 668
+
+   SHA-256: `b48efb70611335d70b2d5bafece61daf196ffd355642bbcafb83ad8731b072ce`
 
 | Native independent count | Received result |
-|---|---:|
+| --- | ---: |
 | Full manifest rows | 486427 |
 | Fixed denominator | 408966 |
 | Legacy valid | 366308 |
@@ -93,7 +114,8 @@ out-of-range/nonfinite values, unknown mask, nonmissing masked beta
 and wrong independent counts. Permuting export rows preserves counts;
 a synthetic threshold pass still grants no admission.
 
-The [bounded replay workflow](../../.github/workflows/native-qc-export-replay.yml)
+The [bounded replay
+workflow](../../.github/workflows/native-qc-export-replay.yml)
 uses the existing read-only authenticated artifact-download pattern,
 free standard Ubuntu runner and pinned uv/Python. Its fixed artifact
 expires **13 December 2026 at 09:08:57 UTC**. This is a bounded
@@ -127,12 +149,14 @@ and no scientific status change. T06 remains deferred.
 [PR #102](https://github.com/edithatogo/rare-venomics/pull/102) merged at
 `f275332226d85166a696ba4b3316353183d5f45a`, exact tree
 `5f96ecb0a77b6a92ee9156611fb775ae8332ceac`. The actual
-[main strict run 47503269695](https://github.com/edithatogo/rare-venomics/actions/runs/47503269695)
+[main strict run
+47503269695](https://github.com/edithatogo/rare-venomics/actions/runs/47503269695)
 artifact 15925742879 (258516 bytes, SHA-256
 `bd5a6a34368ce99954fed1691d77a8cfed2698f395f022a39a8e4509162250b8`)
 was downloaded and independently verified: 50 unique CRC-valid members,
 34/34 full strict checks, 186 harness tests, 44/44 changed executable
-lines and clean main. The [receiving workload run 47503269685](https://github.com/edithatogo/rare-venomics/actions/runs/47503269685)
+lines and clean main. The [receiving workload run
+47503269685](https://github.com/edithatogo/rare-venomics/actions/runs/47503269685)
 artifact 15925591475 (704 bytes, SHA-256
 `7fbd6c26f03e5bf833b094bf4d374892f15c75a83b30869c5b7fc0a8c64bd8d1`)
 has one CRC-valid JSON member at the exact receiving revision;
@@ -141,4 +165,5 @@ all six counts and original archive/member hashes reproduced,
 Close the bounded independent technical QC file-receiving increment,
 not raw-cohort preprocessing or the sample policy. The original
 95% candidate remains unmet. The finite-life archive replay is not
-an evergreen CI prerequisite. See the [accepted combined archive](../../conductor/archive/t07_qc_named_scale_20261205/index.md).
+an evergreen CI prerequisite. See the [accepted combined
+archive](../../conductor/archive/t07_qc_named_scale_20261205/index.md).

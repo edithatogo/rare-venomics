@@ -6,18 +6,84 @@ atlas. **Preference: Rust > Julia > Python > R**, after scientific suitability.
 See [selection policy](../research/language-dependency-triage.md) and [candidate
 audit](../research/rust-candidate-audit.md).
 
-| Function | Preferred candidate to assess | Reference / fallback and gate |
-| --- | --- | --- |
-| Typed metadata / results | Rust Polars, Arrow/Parquet | DataFusion CLI if SQL suffices; retain a simpler existing DuckDB query. One engine per stage |
-| HPO / ontology / intervals | `hpo`, `ontolius`, `bedrs`/`gia`, each only when needed | Semsimian only for a real weighted/negated phenotype need; its Python-free build is unverified. Preserve full HPOA evidence; qualify MONDO and coordinates |
-| Raw Illumina array QC | No complete Rust replacement qualified | R minfi/SeSAMe reference; SeSAMe2 C CLI candidate with licence, mask and platform conformance gates |
-| Differential CpG models | Owner MassDynamics-derived `limma-rust` (`limma-core`) | Original 104-test corpus plus fresh public synthetic R slice pass (110 tests); supported API/label/consumer contract, target-device and fixed M-matrix acceptance still required; global moderation/FDR |
-| DMR / probe-aware enrichment | Exact validated DMR / missMethyl workflow until suitable replacement | Generic Rust enrichment or interval grouping does not reproduce the method |
-| Networks | `petgraph` with only required algorithm crates | `rustworkx-core`, `leiden-rs`, or alternative `graphrs`; signed/multilayer objective and holdout checks |
-| Hierarchical inference | Assess `nuts-rs` with a qualified model/gradient route | Julia Turing fallback/reference; a sampler alone is not a full probabilistic model language |
-| Biochemical kinetics | `diffsol`; `rebop` or `differential-equations` for their specific stochastic processes | Julia Catalyst/SciML where reaction construction or semantics require it; quantitative data first |
-| Ranked expression enrichment, later | Native `rsfgsea` CPU classic mode if required | Exact fgsea comparison; not a substitute for missMethyl's array correction |
-| Frontier kernels / derivatives | Existing Rust facilities; num-dual before experimental Enzyme where sufficient | No initial GPU/AD stage; CPU float64 reference. Python only for a required specialist method |
+1. Function: Typed metadata / results
+
+   Preferred candidate to assess: Rust Polars, Arrow/Parquet
+
+   Reference / fallback and gate: DataFusion CLI if SQL suffices; retain a
+   simpler existing DuckDB query. One engine per stage
+
+2. Function: HPO / ontology / intervals
+
+   Preferred candidate to assess: `hpo`, `ontolius`, `bedrs`/`gia`, each only
+   when needed
+
+   Reference / fallback and gate: Semsimian only for a real weighted/negated
+   phenotype need; its Python-free build is unverified. Preserve full HPOA
+   evidence; qualify MONDO and coordinates
+
+3. Function: Raw Illumina array QC
+
+   Preferred candidate to assess: No complete Rust replacement qualified
+
+   Reference / fallback and gate: R minfi/SeSAMe reference; SeSAMe2 C CLI
+   candidate with licence, mask and platform conformance gates
+
+4. Function: Differential CpG models
+
+   Preferred candidate to assess: Owner MassDynamics-derived `limma-rust`
+   (`limma-core`)
+
+   Reference / fallback and gate: Original 104-test corpus plus fresh public
+   synthetic R slice pass (110 tests); supported API/label/consumer contract,
+   target-device and fixed M-matrix acceptance still required; global
+   moderation/FDR
+
+5. Function: DMR / probe-aware enrichment
+
+   Preferred candidate to assess: Exact validated DMR / missMethyl workflow
+   until suitable replacement
+
+   Reference / fallback and gate: Generic Rust enrichment or interval grouping
+   does not reproduce the method
+
+6. Function: Networks
+
+   Preferred candidate to assess: `petgraph` with only required algorithm crates
+
+   Reference / fallback and gate: `rustworkx-core`, `leiden-rs`, or alternative
+   `graphrs`; signed/multilayer objective and holdout checks
+
+7. Function: Hierarchical inference
+
+   Preferred candidate to assess: Assess `nuts-rs` with a qualified
+   model/gradient route
+
+   Reference / fallback and gate: Julia Turing fallback/reference; a sampler
+   alone is not a full probabilistic model language
+
+8. Function: Biochemical kinetics
+
+   Preferred candidate to assess: `diffsol`; `rebop` or `differential-equations`
+   for their specific stochastic processes
+
+   Reference / fallback and gate: Julia Catalyst/SciML where reaction
+   construction or semantics require it; quantitative data first
+
+9. Function: Ranked expression enrichment, later
+
+   Preferred candidate to assess: Native `rsfgsea` CPU classic mode if required
+
+   Reference / fallback and gate: Exact fgsea comparison; not a substitute for
+   missMethyl's array correction
+
+10. Function: Frontier kernels / derivatives
+
+    Preferred candidate to assess: Existing Rust facilities; num-dual before
+    experimental Enzyme where sufficient
+
+    Reference / fallback and gate: No initial GPU/AD stage; CPU float64
+    reference. Python only for a required specialist method
 
 **File boundaries:** Parquet for typed columnar tables of metadata/results;
 Arrow IPC for selected interchange; original IDAT retained; HDF5 or another

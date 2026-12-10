@@ -45,7 +45,8 @@ replacement.
 ## Stream B: Clinical Toxinology
 
 Study human envenomation through clinical epidemiology, exposure evidence,
-treatment and host responses. [V01](tracks/v01-toxinology/index.md) owns clinical
+treatment and host responses. [V01](tracks/v01-toxinology/index.md) owns
+clinical
 source reconciliation, events and outcomes. Its first application is Irukandji
 syndrome. Broader questions depend on useful data and a distinct scientific
 contribution. Animal evidence from Stream C can inform a comparison only at the
@@ -53,8 +54,10 @@ linkage level its provenance supports.
 
 ## Stream C: Comparative Venomics
 
-Study how variation among venomous animals relates to measured venom composition,
-biological activity and human envenomation. [V02](tracks/v02-comparative-venomics/index.md)
+Study how variation among venomous animals relates to measured venom
+composition,
+biological activity and human envenomation.
+[V02](tracks/v02-comparative-venomics/index.md)
 owns animal identity, phenotype, genotype and venom evidence. Its first task is
 a bounded source and linkage assessment for Irukandji, with the published paired
 *Bothrops* study retained as a possible method benchmark. The plan is recorded;

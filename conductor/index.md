@@ -15,38 +15,58 @@ current scope.
 - [Workflow](workflow.md)
 - [Tracks and execution dependencies](tracks.md)
 - [A01–A08 repository and Hub assurance](tracks/t00-assurance/index.md)
-- [Cross-stream capability crosswalk and just-in-time reuse](capability-crosswalk.md)
+- [Cross-stream capability crosswalk and just-in-time
+  reuse](capability-crosswalk.md)
 - [Machine-readable milestones](dependencies.json)
 - [Setup receipt](../research/qualification/setup-receipt.md)
 - [Source intake receipt](../research/qualification/initial-source-receipt.md)
 - [Ponytail decisions](../research/ponytail-decisions.md)
 - [Dataset rights](../research/dataset-rights.md)
 - [Literature map](../research/literature/README.md)
-- [Experiments and publication bundles](../research/experiment-publication-plan.md)
-- [Executable Hub arrival graph, factor plans and source dispositions](../research/experiments/README.md)
-- [Acquisition, publication and scientific admission reconciliation](../research/qualification/acquisition-admission-2026-12-08/README.md)
-- [Observed Trusted Publisher acceptance](../research/qualification/hf-trusted-publisher-2026-12-08/README.md)
+- [Experiments and publication
+  bundles](../research/experiment-publication-plan.md)
+- [Executable Hub arrival graph, factor plans and source
+  dispositions](../research/experiments/README.md)
+- [Acquisition, publication and scientific admission
+  reconciliation](../research/qualification/acquisition-admission-2026-12-08/README.md)
+- [Observed Trusted Publisher
+  acceptance](../research/qualification/hf-trusted-publisher-2026-12-08/README.md)
 - [Backend audit](../research/methylation-backend-audit.md)
 - [Rust additions and SeSAMe-rust assessment](../research/rust-port-roadmap.md)
 - [Medallion layout](../research/medallion-layout.md)
 - [Resources and hosting](../research/resources-hosting-reuse.md)
-- [Ontology context implementation and source receipt](../research/qualification/ontology-context-2026-11-24.md)
-- [Ontology and annotation priorities](../research/resources-hosting-reuse.md#ontology-and-annotation-priorities)
-- [Genomic and cell-response model selection, alternatives and overlap audit](../research/model-selection-2026-11-28.md)
-- [Free hosted-first execution and conditional local runners](../research/local-development.md)
+- [Ontology context implementation and source
+  receipt](../research/qualification/ontology-context-2026-11-24.md)
+- [Ontology and annotation
+  priorities](../research/resources-hosting-reuse.md#ontology-and-annotation-priorities)
+- [Genomic and cell-response model selection, alternatives and overlap
+  audit](../research/model-selection-2026-11-28.md)
+- [Free hosted-first execution and conditional local
+  runners](../research/local-development.md)
 - [Strict development and CI contract](../research/ci-plan.md)
-- [Repository ownership, native hooks and pinned receiving integration](../research/repository-integration.md)
-- [Accepted source/receiving increment and actual strict evidence](../research/qualification/contracts-hooks-2026-11-23.md)
-- [HM450 preprocessing/annotation contract and executable recipe](../research/preprocessing-qualification.md)
-- [HM450 QC/p-value v1 history and executable recipe](../research/qc-qualification.md)
-- [Native QC v2 semantics, curated GCT and executable qualification](../research/native-qc-qualification.md)
-- [Cohort-source curation and actual held declarations](../research/qualification/t01-cohort-curation-2026-11-23.md)
-- [8 December cohort/covariate replay](../research/qualification/t01-cohort-resolution-2026-12-08.md)
-- [8 December programme readiness and remaining production work](../research/qualification/research-program-readiness-2026-12-08.md)
-- [Current identity and covariate source evidence](../research/qualification/t01-identity-covariates-2026-11-23.md)
+- [Repository ownership, native hooks and pinned receiving
+  integration](../research/repository-integration.md)
+- [Accepted source/receiving increment and actual strict
+  evidence](../research/qualification/contracts-hooks-2026-11-23.md)
+- [HM450 preprocessing/annotation contract and executable
+  recipe](../research/preprocessing-qualification.md)
+- [HM450 QC/p-value v1 history and executable
+  recipe](../research/qc-qualification.md)
+- [Native QC v2 semantics, curated GCT and executable
+  qualification](../research/native-qc-qualification.md)
+- [Cohort-source curation and actual held
+  declarations](../research/qualification/t01-cohort-curation-2026-11-23.md)
+- [8 December cohort/covariate
+  replay](../research/qualification/t01-cohort-resolution-2026-12-08.md)
+- [8 December programme readiness and remaining production
+  work](../research/qualification/research-program-readiness-2026-12-08.md)
+- [Current identity and covariate source
+  evidence](../research/qualification/t01-identity-covariates-2026-11-23.md)
 - [Clinical journal routing](../research/journals.md)
-- [Actual Hub metadata publication and remaining raw transfer](../research/qualification/hf-metadata-publication-2026-11-22.md)
-- [7 December engineering acceptance review](../research/qualification/engineering-acceptance-2026-12-07.md)
+- [Actual Hub metadata publication and remaining raw
+  transfer](../research/qualification/hf-metadata-publication-2026-11-22.md)
+- [7 December engineering acceptance
+  review](../research/qualification/engineering-acceptance-2026-12-07.md)
 
 ## Scientific streams
 

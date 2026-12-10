@@ -1,7 +1,8 @@
 # Completed implementation tracks
 
 Entries retain the limitations observed when each increment was accepted.
-The [current acquisition and admission reconciliation](../../research/qualification/acquisition-admission-2026-12-08/README.md)
+The [current acquisition and admission
+reconciliation](../../research/qualification/acquisition-admission-2026-12-08/README.md)
 records later publication recovery and the owner-confirmed institutional
 determination for current use; historical holds below do not supersede it.
 
@@ -109,7 +110,8 @@ determination for current use; historical holds below do not supersede it.
 - [7 December engineering receiving](engineering_receiving_20261207/index.md):
   bounded extraction, clinical routing, vocabulary/measurement, synthetic
   artifact/Gold and evidence-envelope receipts, plus molecular/V02 and
-  T00 integration records with their observed receiving status. Original failures and review
+  T00 integration records with their observed receiving status. Original
+  failures and review
   chronology remain explicit; scientific parents and all 54 milestone
   statuses/dependencies remain unchanged.
 
@@ -147,7 +149,7 @@ determination for current use; historical holds below do not supersede it.
   Qodo's subscription pause remain distinct provider limitations.
 
 - [T07 — Native QC adapter and serialized-output
-  receiving](source_method_receiving_20261209/index.md#181-native-qc-adapter-receiving): #181
+  receiving][archive-native-qc-receiving]: #181
   protected main `dbb85da7dc597812ff1b22da594122394c9297d5` preserves the exact
   qualified tree. Receiving disposition: completed for the bounded technical
   implementation and serialized-output receiving. The final-head native/receiver
@@ -162,3 +164,5 @@ determination for current use; historical holds below do not supersede it.
   actual private 40-assay invocation through the received adapter, followed by
   independent assay-only adjudication, complete exclusions and post-QC design
   before the existing downstream method/N1 boundaries.
+
+[archive-native-qc-receiving]: source_method_receiving_20261209/index.md#181-native-qc-adapter-receiving
