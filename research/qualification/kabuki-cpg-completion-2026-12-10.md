@@ -28,14 +28,18 @@ exclusion was introduced. The values below are whole-family BH counts within
 each study/design/observation cell; replication counts in this table are not
 counts of replicated discovery-selected CpGs.
 
-| Design | Observations | Discovery tested | Discovery BH ≤ 0.05 | Replication tested | Replication whole-family BH ≤ 0.05 |
-|---|---|---:|---:|---:|---:|
+In the table, D means discovery and R means replication. The BH columns count
+whole-family adjusted values at most 0.05. The ≥80% observation family requires
+at least 80% valid observations in each arm.
+
+| Design | Observations | D tested | D BH | R tested | R BH |
+| --- | --- | ---: | ---: | ---: | ---: |
 | Sex + chip | Complete | 385,605 | 283 | 397,004 | 385 |
-| Sex + chip | At least 80% valid per arm | 401,271 | 272 | 403,830 | 374 |
+| Sex + chip | ≥80% per arm | 401,271 | 272 | 403,830 | 374 |
 | Sex + chip + row | Complete | 385,605 | 0 | 397,004 | 22 |
-| Sex + chip + row | At least 80% valid per arm | 400,579 | 0 | 403,652 | 21 |
+| Sex + chip + row | ≥80% per arm | 400,579 | 0 | 403,652 | 21 |
 | Sex + chip + row + column | Complete | 385,605 | 0 | 397,004 | 2 |
-| Sex + chip + row + column | At least 80% valid per arm | 400,579 | 0 | 403,188 | 2 |
+| Sex + chip + row + column | ≥80% per arm | 400,579 | 0 | 403,188 | 2 |
 
 ### Frozen primary-model transfer
 
@@ -44,7 +48,7 @@ member of the frozen discovery selection, retaining discordant and nonsignifican
 members. It is distinct from adjustment across the entire replication family.
 
 | Result | Complete observations | At least 80% valid per arm |
-|---|---:|---:|
+| --- | ---: | ---: |
 | Discovery-selected CpGs | 283 | 272 |
 | Replication-eligible / unavailable | 280 / 3 | 271 / 1 |
 | Same / opposite point-estimate direction | 267 / 13 | 260 / 11 |
@@ -54,8 +58,8 @@ members. It is distinct from adjustment across the entire replication family.
 | Spearman correlation, descriptive | 0.882 | 0.870 |
 | Selected-family BH ≤ 0.05, same direction | 191 | 186 |
 | Selected-family BH ≤ 0.05, opposite direction | 1 | 1 |
-| Whole-replication-family BH ≤ 0.05 among selected CpGs, same direction | 41 | 39 |
-| Whole-replication-family BH ≤ 0.05 among selected CpGs, opposite direction | 0 | 0 |
+| Replication-wide BH ≤ 0.05, selected, same direction | 41 | 39 |
+| Replication-wide BH ≤ 0.05, selected, opposite direction | 0 | 0 |
 
 The one supported reversal is the same CpG in the two dependent observation
 families, not two independent reversals. The other 12 and 10 opposite-sign
