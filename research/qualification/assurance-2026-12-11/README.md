@@ -131,6 +131,15 @@ actual preflight and stale-scope repairs, which remain recorded.
 The original-source hosted FAIR assessment completed at 3/5. Current-head
 hosted gates and receiving remain required after the repair.
 
+The [runtime inventory repair](runtime-inventory-qualification.json) preserves
+the next hosted failure: pip-audit supplied names and versions without package
+URLs, so the central Grype gate rejected that input before scanning. A shared
+adapter now uses pinned Syft to catalogue the actual frozen runtime and checks
+all 50 package identities against installed distributions. The exact local
+action passed. A separate genuine prototype inventory passed an actual Grype
+scan with zero findings; final hosted scans must use the exact action output.
+The original pip-audit results and both failed attempts remain retained.
+
 ## Integration and receiving
 
 The [component execution record](integration.json) retains 525 harness tests

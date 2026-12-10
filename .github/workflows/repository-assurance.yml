@@ -159,11 +159,17 @@ jobs:
             --config research/releases/2026-12-11-assurance-metadata/publication-plan.json --root . \
             --source-revision "$SOURCE_REVISION" --receipt "$RUNNER_TEMP/metadata-read-only-validation.json"
           uv run --project tools/hf-release --frozen python -m pip_audit \
-            --format cyclonedx-json --output "$RUNNER_TEMP/publisher-runtime.cyclonedx.json"
+            --format cyclonedx-json --output "$RUNNER_TEMP/publisher-pip-audit.cyclonedx.json"
+      - name: Inventory the actual frozen publisher runtime with package identities
+        id: runtime-sbom
+        uses: ./.github/actions/publisher-runtime-sbom
+        with:
+          output-directory: ${{ runner.temp }}/publisher-sbom
+          source-revision: ${{ github.sha }}
       - name: Scan the actual locked publisher and verification runtime inventory
         uses: edithatogo/repository-standards/.github/actions/grype-scan@57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf
         with:
-          sbom: ${{ runner.temp }}/publisher-runtime.cyclonedx.json
+          sbom: ${{ steps.runtime-sbom.outputs.sbom }}
           mode: enforce
           severity-cutoff: critical
           source-sha: ${{ github.sha }}
@@ -178,6 +184,7 @@ jobs:
           path: |
             ${{ runner.temp }}/metadata-local-validation.json
             ${{ runner.temp }}/metadata-read-only-validation.json
-            ${{ runner.temp }}/publisher-runtime.cyclonedx.json
+            ${{ runner.temp }}/publisher-pip-audit.cyclonedx.json
+            ${{ runner.temp }}/publisher-sbom
           if-no-files-found: error
           retention-days: 30

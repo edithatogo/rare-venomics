@@ -545,12 +545,19 @@ jobs:
             --config "$ASSURANCE_PLAN" --root . --source-revision "$SOURCE_REVISION" \
             --receipt "$RUNNER_TEMP/assurance-evidence/dry-run.json"
           uv run --project tools/hf-release --frozen python -m pip_audit \
-            --format cyclonedx-json --output "$RUNNER_TEMP/assurance-evidence/publisher-runtime.cyclonedx.json"
+            --format cyclonedx-json --output "$RUNNER_TEMP/assurance-evidence/publisher-pip-audit.cyclonedx.json"
+      - name: Inventory the actual frozen runtime for the received release
+        id: runtime-sbom
+        if: steps.activation.outputs.publish == 'true'
+        uses: ./.github/actions/publisher-runtime-sbom
+        with:
+          output-directory: ${{ runner.temp }}/assurance-evidence/publisher-sbom
+          source-revision: ${{ github.sha }}
       - name: Scan the actual publisher runtime before the metadata release
         if: steps.activation.outputs.publish == 'true'
         uses: edithatogo/repository-standards/.github/actions/grype-scan@57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf
         with:
-          sbom: ${{ runner.temp }}/assurance-evidence/publisher-runtime.cyclonedx.json
+          sbom: ${{ steps.runtime-sbom.outputs.sbom }}
           mode: enforce
           severity-cutoff: critical
           source-sha: ${{ github.sha }}
