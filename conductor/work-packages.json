@@ -218,6 +218,97 @@
         "Do not edit the independently owned PR188 numerical/backend paths or the frozen source checkout used for actual scientific execution.",
         "Do not mark this package received until exact integrated-candidate and receiving-main gates have passed; scientific execution and repository delivery remain distinct."
       ]
+    },
+    {
+      "id": "WP-VENOMICS-SOURCES-01",
+      "objective": "Acquire and preserve eligible V01, V02 and T06 original sources with independently usable streams and explicit qualified joint routes, through the existing trusted Hugging Face publisher.",
+      "status": "review",
+      "milestones": [
+        "V01.source_metadata",
+        "V01.public_subset_bytes",
+        "V01.aggregate_admission",
+        "V01.aggregate_results",
+        "V02.animal_evidence",
+        "V02.animal_n1_admission",
+        "V02.animal_results",
+        "V02.results",
+        "T06.toxicology_sources",
+        "T06.host_response_admission",
+        "T06.host_response_results",
+        "T09.hf_publication"
+      ],
+      "integrator": "root",
+      "branch": "acquisition/independent-venomics-streams-20261211",
+      "pull_request": 209,
+      "acceptance": [
+        "Receive exact eligible original bytes with actual acquisition evidence, whole-file checksums, source rights, attribution and biological-unit limits. Preserve failed attempts and source-specific unresolved dependencies.",
+        "Separate independent V01 aggregate/event, V02 animal and T06 response admission and result routes. Keep question-specific method, privacy, N0/N1 and N2 requirements; joint work requires demonstrated linkage and one shared question/receipt.",
+        "Use the existing manifest-driven trusted-main publisher, exact URL allowlist and immutable read-back. Publish notices before affected originals. Storage releases have no scientific consumers.",
+        "Record actual independent source/integration review and repairs. Complete current-base installed-hook replay, required hosted gates, protected integration and receiving-main verification before delivery is claimed."
+      ],
+      "context": [
+        "AGENTS.md",
+        "conductor/policy/current.md",
+        "conductor/workflow.md",
+        "conductor/tracks/v01-toxinology/spec.md",
+        "conductor/tracks/v02-comparative-venomics/spec.md",
+        "conductor/tracks/t06-toxin/spec.md",
+        "research/qualification/venomics-source-expansion-2026-12-11/README.md"
+      ],
+      "writers": [
+        {
+          "owner": "root",
+          "paths": [
+            "conductor/capability-crosswalk.md",
+            "conductor/dependencies.json",
+            "conductor/index.md",
+            "conductor/policy/current.md",
+            "conductor/tracks.md",
+            "conductor/tracks/t06-toxin/index.md",
+            "conductor/tracks/t06-toxin/plan.md",
+            "conductor/tracks/t06-toxin/spec.md",
+            "conductor/tracks/v01-toxinology/acquisition.md",
+            "conductor/tracks/v01-toxinology/index.md",
+            "conductor/tracks/v01-toxinology/spec.md",
+            "conductor/tracks/v02-comparative-venomics/index.md",
+            "conductor/tracks/v02-comparative-venomics/plan.md",
+            "conductor/tracks/v02-comparative-venomics/spec.md",
+            "conductor/work-packages.json",
+            "research/experiments/README.md",
+            "research/experiments/pipeline.json",
+            "research/experiments/source-dispositions.json",
+            "research/releases/2026-12-11-t06-response-originals/NOTICE.md",
+            "research/releases/2026-12-11-t06-response-originals/manifest.json",
+            "research/releases/2026-12-11-v01-public-sources/LOINC_short_license.txt",
+            "research/releases/2026-12-11-v01-public-sources/NOTICE.md",
+            "research/releases/2026-12-11-v01-public-sources/manifest.json",
+            "research/releases/2026-12-11-v02-animal-originals/NOTICE.md",
+            "research/releases/2026-12-11-v02-animal-originals/manifest.json",
+            "research/releases/2026-12-11-venomics-notices/LICENSES.md",
+            "research/releases/2026-12-11-venomics-notices/README.md",
+            "research/releases/2026-12-11-venomics-notices/manifest.json",
+            "research/source-access-ethics.md",
+            "tools/hf-release/publisher.py",
+            "research/qualification/venomics-source-expansion-2026-12-11/",
+            "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+            ".github/opengrep-reviewed-findings.json"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "execution",
+          "path": "research/qualification/venomics-source-expansion-2026-12-11/selection.json",
+          "sha256": "5438ff9597b4ecf77abba806e6aa2962407ba3215922c97288e6ff007bf8947e",
+          "source_sha": "97cdfe1d05c004f2b516219c934961b84e823315"
+        }
+      ],
+      "exclusions": [
+        "Refs https://github.com/edithatogo/rare-venomics/issues/30 and https://github.com/edithatogo/rare-venomics/issues/117. Source storage does not complete parent scientific tracks.",
+        "Preserve independently owned PR188 numerical qualification paths and accepted PR207/PR208 changes.",
+        "No new inferential fit, source-script execution, experimental perturbation, paid execution, author/custodian message or clinical deployment.",
+        "Current-use institutional determination is already received; source-specific access, rights and scientific admission remain distinct. Do not invent a new blanket permission hold."
+      ]
     }
   ]
 }

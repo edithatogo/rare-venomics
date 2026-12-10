@@ -1,0 +1,316 @@
+{
+  "record_type": "independent_source_specific_preservation_review",
+  "reviewer": "/root/t06_sources",
+  "observed_at_utc": "2026-12-10T20:33:28.214439+00:00",
+  "independence": "Reviewer did not acquire or curate V01 source selection; read original files independently and recomputed identities against fresh Zenodo provider metadata.",
+  "source": "10.5281/zenodo.24753265",
+  "source_version": "2.0",
+  "source_access_right": "open",
+  "source_license": {
+    "id": "cc-by-4.0"
+  },
+  "selected_files": [
+    {
+      "file": "snakebite_dataset_workbook.xlsx",
+      "size_bytes": 1070047,
+      "sha256": "396c993a545645039b3ef3d0f0dfbf8f5d3568dea2dd94692539d03078b8f465",
+      "matches_selected_size": true,
+      "matches_selected_sha256": true,
+      "matches_live_provider_size": true,
+      "matches_live_provider_md5": true
+    },
+    {
+      "file": "Data_Revision_Log.txt",
+      "size_bytes": 26086,
+      "sha256": "cd50a7080e66bc9a0425d4e72514b557a4b01adffa816dccc8039e9697cebb9e",
+      "matches_selected_size": true,
+      "matches_selected_sha256": true,
+      "matches_live_provider_size": true,
+      "matches_live_provider_md5": true
+    },
+    {
+      "file": "descriptive_statistics.csv",
+      "size_bytes": 6886,
+      "sha256": "4435aa1572233ef7dc767bcba1aa5c38e1ef2116a20cb01e948e28cf91d292e7",
+      "matches_selected_size": true,
+      "matches_selected_sha256": true,
+      "matches_live_provider_size": true,
+      "matches_live_provider_md5": true
+    },
+    {
+      "file": "README.txt",
+      "size_bytes": 39203,
+      "sha256": "3f5fe2e3a3062c45164420ee025effd7e01a47c43a6a3a9c60ac0bc78b149978",
+      "matches_selected_size": true,
+      "matches_selected_sha256": true,
+      "matches_live_provider_size": true,
+      "matches_live_provider_md5": true
+    },
+    {
+      "file": "test_catalog.csv",
+      "size_bytes": 9340,
+      "sha256": "db14367a2a1f5fec4ca3f0f21c497f106e2fce2c1890d92e6390d7df17be8373",
+      "matches_selected_size": true,
+      "matches_selected_sha256": true,
+      "matches_live_provider_size": true,
+      "matches_live_provider_md5": true
+    },
+    {
+      "file": "case_authentication_syndrome.csv",
+      "size_bytes": 111878,
+      "sha256": "6d728a3897270a6e0c5e95acae1485647f1d5c2017bb8280225d97be3525c810",
+      "matches_selected_size": true,
+      "matches_selected_sha256": true,
+      "matches_live_provider_size": true,
+      "matches_live_provider_md5": true
+    },
+    {
+      "file": "combined.csv",
+      "size_bytes": 20031,
+      "sha256": "33a2698c25af1cf2dd40ed079465455b2a1e6c68a1bf40e9641fec8c20d897c6",
+      "matches_selected_size": true,
+      "matches_selected_sha256": true,
+      "matches_live_provider_size": true,
+      "matches_live_provider_md5": true
+    },
+    {
+      "file": "treatments.csv",
+      "size_bytes": 67795,
+      "sha256": "8252b3049d7cbf191c1dba6be73d8efa3eaf04d66443d52cb46e35809697c5a7",
+      "matches_selected_size": true,
+      "matches_selected_sha256": true,
+      "matches_live_provider_size": true,
+      "matches_live_provider_md5": true
+    },
+    {
+      "file": "Release_Announcement.txt",
+      "size_bytes": 4244,
+      "sha256": "e9d152dc0a440ab8789e417fdfd42925adf669abb1958012925aa6656584870a",
+      "matches_selected_size": true,
+      "matches_selected_sha256": true,
+      "matches_live_provider_size": true,
+      "matches_live_provider_md5": true
+    },
+    {
+      "file": "run_validation.R",
+      "size_bytes": 31922,
+      "sha256": "afd399302819a3e0bf54854ec286461d03b75efa070f79d4d9ec4501bcd77609",
+      "matches_selected_size": true,
+      "matches_selected_sha256": true,
+      "matches_live_provider_size": true,
+      "matches_live_provider_md5": true
+    },
+    {
+      "file": "labs.csv",
+      "size_bytes": 1527746,
+      "sha256": "9d7115a73fed69c589f6bbe531211d60723768c36edb441624f15da4c4a7b565",
+      "matches_selected_size": true,
+      "matches_selected_sha256": true,
+      "matches_live_provider_size": true,
+      "matches_live_provider_md5": true
+    }
+  ],
+  "clinical_csv_review": [
+    {
+      "file": "combined.csv",
+      "row_count": 116,
+      "column_count": 25,
+      "subject_code_count": 116,
+      "all_subject_codes_are_study_pseudonyms": true,
+      "subject_codes_match_combined": true,
+      "suspicious_direct_identifier_or_note_headers": [],
+      "direct_identifier_pattern_hits": {
+        "email": 0,
+        "cn_national_id": 0,
+        "cn_mobile": 0
+      },
+      "cjk_character_values": 0,
+      "timestamp_columns": {
+        "Admission Timestamp": {
+          "nonempty": 116,
+          "all_nonempty_values_shifted_year_2026_to_2030": true
+        },
+        "Discharge Timestamp": {
+          "nonempty": 116,
+          "all_nonempty_values_shifted_year_2026_to_2030": true
+        }
+      },
+      "long_text_column_summaries": []
+    },
+    {
+      "file": "labs.csv",
+      "row_count": 14589,
+      "column_count": 15,
+      "subject_code_count": 116,
+      "all_subject_codes_are_study_pseudonyms": true,
+      "subject_codes_match_combined": true,
+      "suspicious_direct_identifier_or_note_headers": [],
+      "direct_identifier_pattern_hits": {
+        "email": 0,
+        "cn_national_id": 0,
+        "cn_mobile": 0
+      },
+      "cjk_character_values": 0,
+      "timestamp_columns": {
+        "Collection Timestamp": {
+          "nonempty": 14589,
+          "all_nonempty_values_shifted_year_2026_to_2030": true
+        }
+      },
+      "long_text_column_summaries": []
+    },
+    {
+      "file": "treatments.csv",
+      "row_count": 774,
+      "column_count": 8,
+      "subject_code_count": 116,
+      "all_subject_codes_are_study_pseudonyms": true,
+      "subject_codes_match_combined": true,
+      "suspicious_direct_identifier_or_note_headers": [],
+      "direct_identifier_pattern_hits": {
+        "email": 0,
+        "cn_national_id": 0,
+        "cn_mobile": 0
+      },
+      "cjk_character_values": 0,
+      "timestamp_columns": {
+        "Start Timestamp": {
+          "nonempty": 774,
+          "all_nonempty_values_shifted_year_2026_to_2030": true
+        }
+      },
+      "long_text_column_summaries": []
+    },
+    {
+      "file": "case_authentication_syndrome.csv",
+      "row_count": 116,
+      "column_count": 10,
+      "subject_code_count": 116,
+      "all_subject_codes_are_study_pseudonyms": true,
+      "subject_codes_match_combined": true,
+      "suspicious_direct_identifier_or_note_headers": [],
+      "direct_identifier_pattern_hits": {
+        "email": 0,
+        "cn_national_id": 0,
+        "cn_mobile": 0
+      },
+      "cjk_character_values": 0,
+      "timestamp_columns": {},
+      "long_text_column_summaries": [
+        {
+          "column": "case_authentication_basis",
+          "maximum_characters": 193,
+          "distinct_values": 1
+        },
+        {
+          "column": "species_identification_evidence",
+          "maximum_characters": 214,
+          "distinct_values": 2
+        },
+        {
+          "column": "syndrome_classification_basis",
+          "maximum_characters": 591,
+          "distinct_values": 7
+        }
+      ]
+    }
+  ],
+  "workbook_review": {
+    "crc_passed": true,
+    "sheet_inventory": [
+      {
+        "name": "combined",
+        "state": "visible"
+      },
+      {
+        "name": "treatments",
+        "state": "visible"
+      },
+      {
+        "name": "labs",
+        "state": "visible"
+      },
+      {
+        "name": "test_catalog",
+        "state": "visible"
+      },
+      {
+        "name": "case_authentication_syndrome",
+        "state": "visible"
+      }
+    ],
+    "hidden_sheets": 0,
+    "comment_or_embedding_or_customxml_parts": [],
+    "external_relationships": [],
+    "person_metadata": []
+  },
+  "loinc_review": {
+    "rows": 63,
+    "mapped_rows": 62,
+    "code_without_name": 0,
+    "name_without_code": 0,
+    "source_names_retained": true,
+    "mapping_clinical_validity_independently_established": false,
+    "official_license_source": {
+      "url": "https://loinc.org/license/",
+      "observed_via_web_tool": true,
+      "local_snapshot_error": "HTTPError"
+    }
+  },
+  "decision": "supports_exact_public_source_preservation_with_required_notices",
+  "required_release_conditions": [
+    "Retain exact author-deidentified v2 files, README, revision log and release announcement together; no calendar reconstruction or re-identification.",
+    "Attribute author, dataset title, DOI and version; do not label the 68-patient prior version as independent of116-patient v2.",
+    "Include official LOINC Section10 notice accessible on HF download page/release notice and preserve code/display-name pairs. LOINC content is not relicensed CC BY.",
+    "Follow existing trusted publisher and exact source-byte/read-back checks; scientific admission remains false."
+  ],
+  "authority_basis": "User explicitly authorized access and HF preservation of additional datasets; current-use institutional determination remains received. No second generic institutional approval gate is introduced.",
+  "privacy_conclusion": "No direct-identifier columns or raw-note fields were observed in original clinical tables; study codes, shifted dates and repeated diagnostic templates agree with author-defined public deidentification. Supporting documentation expressly says actual dates and private offset keys are not shared. This bounded review is not a proof of irreversible anonymity.",
+  "scientific_limits": [
+    "Single hospital and nonrandom observational selection.",
+    "Source-reported clinical diagnosis and retrospective syndromes; very limited species-level evidence.",
+    "Repeated measurements and overlapping source versions are not independent participants/cohorts.",
+    "Current source curation corrections and provenance limits require analysis-specific QC before N1."
+  ],
+  "not_performed": [
+    "Patient-level clinical inference",
+    "Re-identification",
+    "External communication",
+    "Execution of source R code",
+    "Hugging Face publication"
+  ],
+  "reviewed_input_pins": [
+    {
+      "path": "acquisition/v01/selected-sources.json",
+      "size_bytes": 19876,
+      "sha256": "432101a5b3b27288e7d6c54abbdffc31204d3a7cd61c08730a8462de133221ce"
+    },
+    {
+      "path": "acquisition/v01/china-2026-v2/privacy-structure-review.json",
+      "size_bytes": 9504,
+      "sha256": "f0ae1079d666aea9801670e41bc4e0d750e62dd7cddcad37a52a5e03438e800d"
+    },
+    {
+      "path": "acquisition/root/china-v2-zenodo-independent.json",
+      "size_bytes": 11649,
+      "sha256": "af82dfc0314bb9e6950e3c9b3e28b54cb09a354e5915ae04f325e48de0fba2b7"
+    },
+    {
+      "path": "acquisition/root/avip-2025/jats-acquisition-equivalence.json",
+      "size_bytes": 5712,
+      "sha256": "7af24881b69e6f37ef4242a9354f276db7104f4b462852697f6c147acc18e6d8"
+    }
+  ],
+  "avip_original_jats_review": {
+    "source_doi": "10.1371/journal.pntd.0013763",
+    "primary_evidence": "acquisition/root/avip-2025/jats-acquisition-equivalence.json",
+    "initial_http_200": true,
+    "all_six_tables_match_acquired_xls_nonempty_cell_text_in_order": true,
+    "article_explicit_license": "CC BY 4.0",
+    "selection": "Original JATS XML and official PMC metadata; preserve full original bytes and attribution. Do not claim six XLS originals published.",
+    "source_unit": "Published hospital-separation aggregates from NHMD; not raw hospital records and not independent of overlapping AIHW aggregates.",
+    "stable_figshare_download_endpoint_initial_status": 302,
+    "existing_no_redirect_publisher_needs_change": false,
+    "scientific_admission": false
+  }
+}

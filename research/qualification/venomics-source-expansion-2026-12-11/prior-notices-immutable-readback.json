@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "record_type": "verified_pipeline_input",
+  "role": "input",
+  "status": "remote_verified",
+  "dataset_repo_id": "edithatogo/rare-omics-atlas",
+  "release_id": "2026-12-08-reconciliation-notices",
+  "consumer_stages": [],
+  "source_revision": "6074b9fb3fa28931b7521069782aab98ae49dde1",
+  "plan_sha256": "de2ba1d19f21ffd0f689211908ab5afe47ff700127a039819b0d3e29cd455790",
+  "manifest_sha256": "65394ba3aee0ee854b1d033b0da0c0e525fa704c97e7f760715abe2fcd3e6500",
+  "manifest_path": "research/releases/2026-12-08-reconciliation-notices/manifest.json",
+  "source_manifest": {
+    "path": "research/releases/2026-12-08-reconciliation-notices/manifest.json",
+    "sha256": "65394ba3aee0ee854b1d033b0da0c0e525fa704c97e7f760715abe2fcd3e6500"
+  },
+  "hub_revision": "c6087dabbe1b82aa214d73f6dab1fb4985c90521",
+  "objects": [
+    {
+      "path_in_repo": "README.md",
+      "relative_path": "README.md",
+      "size_bytes": 7098,
+      "sha256": "aaa8a8852f0f86be5b7532bfd94f05339b36ea6994da77ec38e81dc681d6dbb4"
+    },
+    {
+      "path_in_repo": "LICENSES.md",
+      "relative_path": "LICENSES.md",
+      "size_bytes": 6884,
+      "sha256": "acc7eda558668aef1a24fb2bd8176a70fba8b8cb3ba601b052c7eaf111d93d1c"
+    },
+    {
+      "path_in_repo": "bronze/README.md",
+      "relative_path": "bronze/README.md",
+      "size_bytes": 2361,
+      "sha256": "b56a0c9d63379d482db048d83778394794955839c07acbcf9afd40bb0c2c7344"
+    }
+  ],
+  "remote_objects": [
+    {
+      "path_in_repo": "README.md",
+      "size_bytes": 7098,
+      "local_sha256": "aaa8a8852f0f86be5b7532bfd94f05339b36ea6994da77ec38e81dc681d6dbb4",
+      "verification_method": "download_sha256",
+      "observed_hash": "aaa8a8852f0f86be5b7532bfd94f05339b36ea6994da77ec38e81dc681d6dbb4",
+      "status": "verified"
+    },
+    {
+      "path_in_repo": "LICENSES.md",
+      "size_bytes": 6884,
+      "local_sha256": "acc7eda558668aef1a24fb2bd8176a70fba8b8cb3ba601b052c7eaf111d93d1c",
+      "verification_method": "download_sha256",
+      "observed_hash": "acc7eda558668aef1a24fb2bd8176a70fba8b8cb3ba601b052c7eaf111d93d1c",
+      "status": "verified"
+    },
+    {
+      "path_in_repo": "bronze/README.md",
+      "size_bytes": 2361,
+      "local_sha256": "b56a0c9d63379d482db048d83778394794955839c07acbcf9afd40bb0c2c7344",
+      "verification_method": "download_sha256",
+      "observed_hash": "b56a0c9d63379d482db048d83778394794955839c07acbcf9afd40bb0c2c7344",
+      "status": "verified"
+    },
+    {
+      "path_in_repo": "releases/2026-12-08-reconciliation-notices/manifest.json",
+      "size_bytes": 2106,
+      "local_sha256": "65394ba3aee0ee854b1d033b0da0c0e525fa704c97e7f760715abe2fcd3e6500",
+      "verification_method": "download_sha256",
+      "observed_hash": "65394ba3aee0ee854b1d033b0da0c0e525fa704c97e7f760715abe2fcd3e6500",
+      "status": "verified"
+    }
+  ]
+}

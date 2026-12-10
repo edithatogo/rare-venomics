@@ -19,7 +19,14 @@ and scientific analyses have not been admitted.
 - [Milestone status and dependencies](../../dependencies.json)
 
 V02 studies animal identity, phenotype, genotype and measured venom evidence
-where these help explain human envenomation. V01 retains the clinical records
-and outcomes; T06 retains the conditional human-host susceptibility question.
+independently under the owner's 11 December direction. Its separate linked
+route asks how those observations help explain human envenomation. V01 retains
+the clinical records and outcomes; T06 owns independent host-response work and
+the conditional human-host susceptibility question.
 The first application is Irukandji. All three streams use the same repository
 and existing source, method and release tools.
+
+The [independent-stream acquisition package](../../../research/qualification/venomics-source-expansion-2026-12-11/README.md)
+records exact new originals, rights, unresolved sources and publication evidence.
+Use `V02.animal_n1_admission` / `V02.animal_results` for the independent route;
+the existing `V02.results` remains the jointly owned clinical endpoint.

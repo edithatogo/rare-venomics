@@ -1,5 +1,37 @@
 # Public-data accessibility, terms and ethics triage
 
+## 11 December 2026 selected public-source preservation
+
+The owner explicitly requested acquisition of additional V01, V02 and T06
+sources, independent streams with qualified joint work, and preservation on
+Hugging Face. This extends the selected source-preservation scope; the existing
+current-use institutional determination remains received. It does not assert
+a new institutional decision, unrestricted patient-data publication or scientific
+admission. Existing private rare-disease and eAtlas source boundaries remain.
+
+The [source-expansion package](qualification/venomics-source-expansion-2026-12-11/README.md)
+records the selected original bytes, licences, attribution and independent
+review. The corrected, author-published North-West China v2.0 dataset
+(DOI 10.5281/zenodo.24753265) has an exact source-specific privacy review and an
+independent replay: 116 study pseudonyms, source-shifted dates, broad geography,
+no direct identifier fields or private date-offset keys, and no free-form EHR
+narratives in the selected clinical tables. Workbook structure and source
+checksums were inspected. These findings support preservation of these exact
+already public, de-identified originals under CC BY 4.0; they are not a claim of
+irreversible anonymity, verified clinical outcomes or permission for new linkage.
+LOINC content retains its separate terms, names and required notice in both the
+dataset card and an accompanying short licence file.
+
+The AVIP release contains published aggregate tables in original CC BY 4.0 JATS
+and its official metadata, with independent equivalence to the six publisher
+table files. It does not include NHMD microdata. Selected animal and host-response
+originals retain their accession-specific public-source/rights evidence and
+biological-unit limits. Preserve source scripts as inert original artifacts;
+do not execute them. No author/custodian communication, new experimental
+perturbation, clinical deployment or inferential analysis is part of this batch.
+
+## Earlier determinations and source review
+
 Current institutional status: **owner-confirmed determination for current use, 8
 December 2026**. The confirmation below supersedes earlier missing-determination
 and draft-routing statements for that scope.

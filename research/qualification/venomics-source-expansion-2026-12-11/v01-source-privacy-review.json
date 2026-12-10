@@ -1,0 +1,284 @@
+{
+  "scope": "Source-specific structural privacy/rights review; no clinical inference; no individual values emitted",
+  "source_doi": "10.5281/zenodo.24753265",
+  "version": "2.0",
+  "file_reviews": [
+    {
+      "file": "combined.csv",
+      "rows": 116,
+      "columns": [
+        "Patient ID",
+        "Gender",
+        "Age",
+        "ICD-10",
+        "Comorbidities (comma-separated)",
+        "Region / Hospital District",
+        "Bite Site",
+        "Pre-hospital Management",
+        "Bite-to-Admission Delay (hours)",
+        "Admission Timestamp",
+        "Discharge Timestamp",
+        "Time from bite to admission (hours)",
+        "ICU Admission (0/1)",
+        "Body Temperature",
+        "Pulse Rate",
+        "Respiratory Rate",
+        "Systolic Blood Pressure",
+        "Diastolic Blood Pressure",
+        "Major Hemorrhage (0/1)",
+        "Debridement or fasciotomy performed (0/1)",
+        "Bite Severity Description",
+        "Blaylock Local Effect Score",
+        "Acute Kidney Injury Stage (KDIGO 0/1/2/3)",
+        "Death (0/1)",
+        "Length of Stay (days)"
+      ],
+      "unique_subject_codes": 116,
+      "all_subject_codes_pattern": true,
+      "pattern_matches": {
+        "email": 0,
+        "cn_identity": 0,
+        "cn_mobile": 0,
+        "url": 0
+      },
+      "date_columns": {
+        "Admission Timestamp": {
+          "years": {
+            "2026": 2,
+            "2027": 11,
+            "2028": 27,
+            "2029": 38,
+            "2030": 38
+          },
+          "all_iso_seconds": true
+        },
+        "Discharge Timestamp": {
+          "years": {
+            "2026": 2,
+            "2027": 11,
+            "2028": 26,
+            "2029": 39,
+            "2030": 38
+          },
+          "all_iso_seconds": true
+        }
+      },
+      "text_classes": [
+        {
+          "column": "Comorbidities (comma-separated)",
+          "unique_values": 1,
+          "maximum_length": 12,
+          "date_literal_count": 0,
+          "address_word_count": 0
+        },
+        {
+          "column": "Region / Hospital District",
+          "unique_values": 1,
+          "maximum_length": 5,
+          "date_literal_count": 0,
+          "address_word_count": 0
+        },
+        {
+          "column": "Pre-hospital Management",
+          "unique_values": 6,
+          "maximum_length": 39,
+          "date_literal_count": 0,
+          "address_word_count": 0
+        },
+        {
+          "column": "Bite Severity Description",
+          "unique_values": 4,
+          "maximum_length": 46,
+          "date_literal_count": 0,
+          "address_word_count": 0
+        }
+      ],
+      "age": {
+        "min": 2,
+        "max": 76,
+        "age_90_or_over": 0
+      }
+    },
+    {
+      "file": "labs.csv",
+      "rows": 14589,
+      "columns": [
+        "Patient ID",
+        "Sample ID",
+        "Gender",
+        "Age",
+        "Collection Timestamp",
+        "Standardized Test Code (custom abbreviation)",
+        "Test Name",
+        "Value",
+        "Unit",
+        "Reference Lower Limit",
+        "Reference Upper Limit",
+        "Sample Type",
+        "Relative Bite Time (hours)",
+        "Reporting Limit / Threshold",
+        "Censoring Type (left/right/none)"
+      ],
+      "unique_subject_codes": 116,
+      "all_subject_codes_pattern": true,
+      "pattern_matches": {
+        "email": 0,
+        "cn_identity": 0,
+        "cn_mobile": 0,
+        "url": 0
+      },
+      "date_columns": {
+        "Collection Timestamp": {
+          "years": {
+            "2026": 349,
+            "2027": 1950,
+            "2028": 4326,
+            "2029": 4507,
+            "2030": 3457
+          },
+          "all_iso_seconds": true
+        }
+      },
+      "text_classes": [],
+      "age": {
+        "min": 2,
+        "max": 76,
+        "age_90_or_over": 0
+      }
+    },
+    {
+      "file": "treatments.csv",
+      "rows": 774,
+      "columns": [
+        "Patient ID",
+        "Record ID",
+        "Treatment Type",
+        "Product Name",
+        "Start Timestamp",
+        "Unit",
+        "Value",
+        "Relative Bite Time (hours)"
+      ],
+      "unique_subject_codes": 116,
+      "all_subject_codes_pattern": true,
+      "pattern_matches": {
+        "email": 0,
+        "cn_identity": 0,
+        "cn_mobile": 0,
+        "url": 0
+      },
+      "date_columns": {
+        "Start Timestamp": {
+          "years": {
+            "2026": 17,
+            "2027": 63,
+            "2028": 113,
+            "2029": 216,
+            "2030": 365
+          },
+          "all_iso_seconds": true
+        }
+      },
+      "text_classes": []
+    },
+    {
+      "file": "case_authentication_syndrome.csv",
+      "rows": 116,
+      "columns": [
+        "patient_id",
+        "case_authentication_status",
+        "case_authentication_basis",
+        "species_level_identification_status",
+        "species_identification_evidence",
+        "antivenom_product_recorded",
+        "viperid_pit_viper_like_syndrome_status",
+        "VICC_like_status_during_hospitalization",
+        "syndrome_classification_basis",
+        "species_specific_inference_allowed"
+      ],
+      "unique_subject_codes": 116,
+      "all_subject_codes_pattern": true,
+      "pattern_matches": {
+        "email": 0,
+        "cn_identity": 0,
+        "cn_mobile": 0,
+        "url": 0
+      },
+      "date_columns": {},
+      "text_classes": [
+        {
+          "column": "case_authentication_basis",
+          "unique_values": 1,
+          "maximum_length": 193,
+          "date_literal_count": 0,
+          "address_word_count": 0
+        },
+        {
+          "column": "species_identification_evidence",
+          "unique_values": 2,
+          "maximum_length": 214,
+          "date_literal_count": 0,
+          "address_word_count": 0
+        },
+        {
+          "column": "syndrome_classification_basis",
+          "unique_values": 7,
+          "maximum_length": 591,
+          "date_literal_count": 0,
+          "address_word_count": 0
+        }
+      ]
+    }
+  ],
+  "workbook_zip_crc": null,
+  "workbook_external_relationship_files": [],
+  "workbook_media_or_embedding_parts": [],
+  "workbook_comment_parts": [],
+  "workbook_person_metadata": [],
+  "limitations": [
+    "Pattern checks do not prove anonymity or absence of reidentification risk",
+    "Public source study itself identifies hospital and broad period",
+    "Retain author-specific date shifting and corrections; forbid calendar/seasonality/precise weather linkage",
+    "Clinical annotation fields are present; no raw source EHR notes claimed"
+  ],
+  "source_terms": {
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "required_attribution": "Yu Zhang; dataset title; Zenodo; version2.0; DOI10.5281/zenodo.24753265",
+    "retain_with_data": [
+      "README.txt",
+      "Data_Revision_Log.txt",
+      "Release_Announcement.txt"
+    ],
+    "public_release_basis": "Author intentionally released exact de-identified files through open Zenodo record, article and current README",
+    "source_ethics_description": "Published paper states institutional administrative ethics filing rather than formal ethics approval, with informed consent waived; retain as source-reported classification, not independent approval",
+    "loinc_terms": "test_catalog.csv and workbook contain codes/names; preserve source mappings and add official LOINC Section10 attribution/terms link; do not relicense LOINC under CC BY",
+    "loinc_license_url": "https://loinc.org/license/",
+    "explicit_restrictions": [
+      "No species inference from syndromes or antivenom",
+      "No comparative antivenom effectiveness from this dataset alone",
+      "No definitive monitoring or treatment protocol without external validation",
+      "Shifted dates not for seasonality, calendar incidence or environmental linkage",
+      "No re-identification; retain data-governance obligations"
+    ]
+  },
+  "recommendation": {
+    "public_exact_preservation": "Eligible for source-specific approval by root after rights notice completion; source-deidentified research data, not a raw identified clinical-record feed",
+    "rationale": [
+      "All116 subject identifiers match study-specific P+4digit format",
+      "Clinical fields reviewed: no names, contact fields, direct address, DOB, coordinates, direct institutional identifiers or private offset keys present",
+      "Allclinical timestamp fields are in shifted2026\u20132030range consistent with authorpolicy; no unshifted date literals in clinical evidence fields",
+      "Onlyone broad region value,ages2\u201376, no age90+",
+      "Longer clinical fields are limited to repeated diagnostic/evidence templates:1casebasis,2species-evidence,7syndrome-basis values; not verbatim individual consultation notes",
+      "No email/mobile/CNnationalID/URLpatternmatches in anyclinicalCSV values",
+      "Workbook no comments,media,embeddings,customXML,externalrels or authorpersonmetadata observed"
+    ],
+    "conditions": [
+      "Add LOINC notice on download page and preserve mappingoriginals unchanged",
+      "Pin source version2.0; record earlier68patientcohort as overlapping rather than independent",
+      "Keep corrected README/revisionlog with exact data",
+      "Apply existing source-specific publication review, no automatic newinstitutionalblanketrequest"
+    ],
+    "limits": "This bounded content review supports preservation; it does not prove irreversible anonymity, qualify clinical validity or admit scientific analyses."
+  }
+}

@@ -40,15 +40,26 @@ exploratory/confirmatory distinction.
 | --- | --- |
 | T01–T05 and T07 | Rare-disease source, method and scientific work |
 | [V01](../tracks/v01-toxinology/index.md) | Human clinical events and outcomes |
-| [V02](../tracks/v02-comparative-venomics/index.md) | Animal identification, phenotype, genotype and measured venom evidence linked to human envenomation, exposure, diagnosis or prevention |
-| [T06](../tracks/t06-toxin/index.md) | Conditional host susceptibility, requiring suitable host, exposure and response evidence |
+| [V02](../tracks/v02-comparative-venomics/index.md) | Independent venomous-animal identification, phenotype, genotype and measured venom research; separately qualified clinical linkage |
+| [T06](../tracks/t06-toxin/index.md) | Independent existing host-response and reference studies; conditional genetic susceptibility requiring linked host, exposure and outcome evidence |
 | T00, T08 and T09 | Shared governance, catalogue and releases |
 
-Keep three streams in one repository; unrelated methylation prerequisites do
-not block toxinology. V02 source-feasibility authority does not admit animal
-evidence or clinical association analyses. Exclude toxin optimisation and a
-standalone animal-genomics programme. Prefer retrieval and descriptive comparison
-before modelling; measure incremental information and extraction error against
+The owner's 11 December 2026 instruction authorises independent V01, V02 and
+T06 work, additional source acquisition and eligible Hugging Face preservation,
+while retaining cross-stream studies. It supersedes the earlier restriction
+that every V02 result must contribute to a V01 clinical result. Independent
+animal or host-response studies need their own applicable N0/N1, source and
+method qualification; they do not wait for clinical linkage or unrelated
+methylation prerequisites. Acquisition alone does not admit inference.
+
+Use one repository and the existing source, release and evidence tools. V01
+owns human events, V02 animal/specimen evidence, and T06 host-response evidence.
+For joint questions, preserve explicit individual, population, species-only or
+unlinked relationships and one shared protocol/results receipt. Existing
+`V02.results` remains the linked clinical milestone; `V02.animal_results` is
+independent. T06 response results do not establish genetic susceptibility.
+Exclude toxin optimisation and new experimental perturbations. Prefer retrieval
+and descriptive comparison before modelling; measure extraction error against
 independent annotation. Shared infrastructure is not biological replication.
 
 ## Scientific admission and novelty

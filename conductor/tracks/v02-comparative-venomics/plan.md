@@ -210,3 +210,15 @@ admission false. Final-main checks passed for this bounded engineering
 reception. V02.animal_evidence and the V01-owned clinical comparison remain
 held on source-supported units/linkage, rights, method and their scientific
 requirements; no physical specimen or human-exposure identity is inferred.
+
+## 11 December 2026 independent animal stream
+
+[WP-VENOMICS-SOURCES-01](../../../research/qualification/venomics-source-expansion-2026-12-11/README.md)
+receives 33 original animal-source objects across six source groups/five study
+contexts. Independent animal questions use `V02.animal_n1_admission` then
+`V02.animal_results` ; the existing `V02.results` is reserved for a qualified
+shared V01 question. Register exact specimen/pool units, assay evidence and
+source QC before N0/N1; no human linkage is required for an animal-only
+question. Bothrops provides 14 selected linked pairs as a possible joint
+question, with its control unit still unresolved. Source availability and
+storage do not complete animal-evidence qualification.

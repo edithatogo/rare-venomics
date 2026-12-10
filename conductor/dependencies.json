@@ -300,13 +300,13 @@
       "requires": [
         "V01.source_metadata"
       ],
-      "scope": "10 December current structural receiving supersedes the earlier acquisition/header-only cutoff below: the exact expanded 2018 CSV has 1,081 actual source records and 51 fields, with 1,081 distinct nonblank source keys and no exact duplicate records. See research/qualification/v01-eatlas-event-source-2026-12-10.json. The separate historical public WFS projection has 265 records and 48 fields; all 265 source identifiers also occur in the expanded version, with 816 additional identifiers. These versions are not independent cohorts and their counts must not be summed. Neither source key proves distinct people or events. Original 2017 workbook byte identity and separate unreleased/forecasting inputs remain unresolved; received public-subset bytes can support their existing scoped QC work without waiting for unrelated raw originals. Current-use institutional determination is received. No public event mirror, clinical-unit QC, inference or N1 admission follows. Historical acquisition cutoff: The expanded November2018 eAtlas archive has now been acquired through its ordinary official public download link and privately preserved; exact receipt research/qualification/v01-eatlas-expanded-acquisition-aggregate.json. The 1,391,675-byte ZIP has SHA-256 0e6964eebcf4afe5296ddf1afdff60a7ea314d11065a71a3f51f40a34b469515, 17 unique members and passed CRC/hash receiving. No event rows, schema, images or narratives were processed; 1,081 is a metadata-declared count only. The historical October2017 workbook remains unrecovered, so the complete original/expanded source-byte milestone retains its status. Next work is source-version and event-level QC on the appropriate private route, with the historical artifact hold scoped separately. Current metadata attribution and accompanying-metadata/privacy conditions are preserved; no public event mirror or scientific admission follows. The AIHW original is separately acquired and its reviewed aggregate-only projection is registered; it does not supply event microdata. Subsequent structural receiving at research/qualification/v01-eatlas-acquired-source-2026-12-10.json checked 51 actual CSV header fields and the DBF header declaration of 1,081 records, without reading clinical rows or treating that count as independent people. Strict UTF-8 decoding failed for the CSV and metadata; the .cpg label is not a verified CSV encoding contract. The separate original 265-record release remains unestablished. Expanded-source access is resolved for these acquired bytes; original-version reconciliation and clinical-source QC remain separate."
+      "scope": "Historical-original completeness remains held; the received public subsets have their own complete V01.public_subset_bytes milestone and can proceed to source-specific QC. 10 December current structural receiving supersedes the earlier acquisition/header-only cutoff below: the exact expanded 2018 CSV has 1,081 actual source records and 51 fields, with 1,081 distinct nonblank source keys and no exact duplicate records. See research/qualification/v01-eatlas-event-source-2026-12-10.json. The separate historical public WFS projection has 265 records and 48 fields; all 265 source identifiers also occur in the expanded version, with 816 additional identifiers. These versions are not independent cohorts and their counts must not be summed. Neither source key proves distinct people or events. Original 2017 workbook byte identity and separate unreleased/forecasting inputs remain unresolved; received public-subset bytes can support their existing scoped QC work without waiting for unrelated raw originals. Current-use institutional determination is received. No public event mirror, clinical-unit QC, inference or N1 admission follows. Historical acquisition cutoff: The expanded November2018 eAtlas archive has now been acquired through its ordinary official public download link and privately preserved; exact receipt research/qualification/v01-eatlas-expanded-acquisition-aggregate.json. The 1,391,675-byte ZIP has SHA-256 0e6964eebcf4afe5296ddf1afdff60a7ea314d11065a71a3f51f40a34b469515, 17 unique members and passed CRC/hash receiving. No event rows, schema, images or narratives were processed; 1,081 is a metadata-declared count only. The historical October2017 workbook remains unrecovered, so the complete original/expanded source-byte milestone retains its status. Next work is source-version and event-level QC on the appropriate private route, with the historical artifact hold scoped separately. Current metadata attribution and accompanying-metadata/privacy conditions are preserved; no public event mirror or scientific admission follows. The AIHW original is separately acquired and its reviewed aggregate-only projection is registered; it does not supply event microdata. Subsequent structural receiving at research/qualification/v01-eatlas-acquired-source-2026-12-10.json checked 51 actual CSV header fields and the DBF header declaration of 1,081 records, without reading clinical rows or treating that count as independent people. Strict UTF-8 decoding failed for the CSV and metadata; the .cpg label is not a verified CSV encoding contract. The separate original 265-record release remains unestablished. Expanded-source access is resolved for these acquired bytes; original-version reconciliation and clinical-source QC remain separate."
     },
     {
       "id": "V01.clinical_source_qc",
       "status": "pending",
       "requires": [
-        "V01.event_source_bytes"
+        "V01.public_subset_bytes"
       ],
       "scope": "Independent event and record provenance, source/first-contact separation, completeness, duplicate and study overlap review; prespecified incremental information feasibility. 27 November metadata-only profile and source-specific prospective QC checklist documented; clinical event-level QC remains pending and no patient data admitted. The 10 December structural profile and historical-service record overlap are received at research/qualification/v01-eatlas-event-source-2026-12-10.json; this closes structural record-count/schema questions at their stated source scope, not event/person deduplication, clinical outcome validity, independent annotation or scientific admission."
     },
@@ -364,11 +364,11 @@
     },
     {
       "id": "V02.animal_evidence",
-      "status": "pending",
+      "status": "in_progress",
       "requires": [
         "V02.source_feasibility"
       ],
-      "scope": "Qualify actual selected animal/venom artifacts, research-use and redistribution terms, taxon/specimen identities, repeated and pooled units, measurement context, method QC and documented linkage. Predictions, species context and measured individual exposure remain distinct."
+      "scope": "11 December original-source acquisition is recorded in research/qualification/venomics-source-expansion-2026-12-11/v02-acquisition.json. Exact selected animal assemblies and published measurement tables are received; question-specific specimen/replicate identity, assay QC, independent animal units and scientific admission remain open. Clinical linkage is required only when used. Qualify actual selected animal/venom artifacts, research-use and redistribution terms, taxon/specimen identities, repeated and pooled units, measurement context, method QC and documented linkage. Predictions, species context and measured individual exposure remain distinct."
     },
     {
       "id": "V02.results",
@@ -536,6 +536,65 @@
         "T00.strict_code"
       ],
       "scope": "Hugging Face public-card/rights/access/revision health, release object inventory and readback reuse, safe metadata projection/Croissant/BioCroissant, F-UJI advisory, archive malware coverage and model security/lineage evaluation. No new Hub writer, data admission, Viewer activation, blanket licence, DOI, restricted disclosure or compute. Preserve original manifests."
+    },
+    {
+      "id": "V01.public_subset_bytes",
+      "status": "complete",
+      "requires": [
+        "T00.context"
+      ],
+      "scope": "Exact expanded2018 eAtlas CSV and historical2017 service projection privately received with byte identities and structural profiles at research/qualification/v01-eatlas-event-source-2026-12-10.json. Selected subsets can enter their scoped source QC without waiting for the original2017 workbook. No event/person independence, public event mirror, clinical QC or N1 is implied."
+    },
+    {
+      "id": "V01.aggregate_admission",
+      "status": "pending",
+      "requires": [
+        "V01.institutional",
+        "T00.hosted_ci"
+      ],
+      "scope": "Admit a selected published aggregate question: exact eligible source, hospital-separation versus person denominator, overlapping versions/studies, suppression markers, coding changes, applicable method and prospective N0/N1. No dependency on unavailable private narratives or animal molecular evidence."
+    },
+    {
+      "id": "V01.aggregate_results",
+      "status": "planned",
+      "requires": [
+        "V01.aggregate_admission"
+      ],
+      "scope": "Execute the frozen admitted public-aggregate analysis and N2, retaining uncertainty, suppression, nulls and complete families. Do not treat administrative hospital separations as distinct people or infer individual clinical effects."
+    },
+    {
+      "id": "V02.animal_n1_admission",
+      "status": "pending",
+      "requires": [
+        "V02.animal_evidence",
+        "T00.hosted_ci"
+      ],
+      "scope": "Independent animal-only question under 11 December owner direction. Freeze selected originals, taxon/specimen and pool/repeated-unit provenance, actual measurement definitions, comparators, independent units, applicable method and N0/N1. Human events/outcomes are not prerequisites. Species references and predicted annotations remain distinct from measured individual venom."
+    },
+    {
+      "id": "V02.animal_results",
+      "status": "planned",
+      "requires": [
+        "V02.animal_n1_admission"
+      ],
+      "scope": "Independent animal evidence results under the selected frozen question; complete families, uncertainty, negative results and N2. Existing V02.results remains the separately linked V01-owned comparison, with one shared protocol and results receipt."
+    },
+    {
+      "id": "T06.host_response_admission",
+      "status": "pending",
+      "requires": [
+        "T00.context",
+        "T00.hosted_ci"
+      ],
+      "scope": "Admit exact selected existing host-response data and method with organism/tissue, donor/animal, repeated sampling, exposure and platform distinctions, estimability and prospective N0/N1. Public cell/nonhuman data do not require completion of every PGx source or an unrelated clinical or methylation stream; human-source use retains its applicable current-use scope and privacy conditions. The existing VenomSeq protocol is preserved unfrozen."
+    },
+    {
+      "id": "T06.host_response_results",
+      "status": "planned",
+      "requires": [
+        "T06.host_response_admission"
+      ],
+      "scope": "Independent existing host-response results under their own frozen protocol and N2. Keep cell-line, human-donor, allergy/immunotherapy and nonhuman-host studies distinct. No germline susceptibility, individual toxin dose or causal cross-species extrapolation is supplied by this milestone."
     }
   ],
   "external_gate_resolution": {

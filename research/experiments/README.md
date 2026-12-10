@@ -149,13 +149,17 @@ author-consent or institutional gate for eligible public storage.
 
 ## 10 December — processed originals and V01 receiving
 
-The [source follow-up package](../qualification/source-followup-integration-2026-12-10.md)
+The
+[source follow-up package](../qualification/source-followup-integration-2026-12-10.md)
 adds one registration, `2026-12-10-methylation-processed-originals`, to the
 29 existing releases. Its fourteen exact originals total 3,404,959,220 bytes:
 thirteen supplied matrices from ten existing accessions and one processed
 WGBS technical-reference table from GSE86832. Complete source SHA-256 and gzip
-checks are received in the [qualification record](../qualification/methylation-processed-originals-2026-12-10.json).
-The [manifest](../releases/2026-12-10-methylation-processed-originals/manifest.json)
+checks are received in the
+[qualification record](../qualification/methylation-processed-originals-2026-12-10.json)
+.
+The
+[manifest](../releases/2026-12-10-methylation-processed-originals/manifest.json)
 also preserves its notice and qualification metadata. It activates no scientific
 consumer; publication and immutable receiving remain separate outcomes.
 
@@ -166,8 +170,10 @@ cohort. Existing raw archives retain their own release identities. The
 records the previous package's actual four-release publication and read-back,
 including its historical assurance failure without retrospective relabelling.
 
-V01 separately receives a [pinned local source checker](../../scripts/v01_source_receive.py)
-and [actual structural result](../qualification/v01-source-receiver-2026-12-10.json)
+V01 separately receives a
+[pinned local source checker](../../scripts/v01_source_receive.py)
+and
+[actual structural result](../qualification/v01-source-receiver-2026-12-10.json)
 for the expanded 2018 CSV and distinct historical service projection. This
 adds no V01 scientific input release. Source identifiers and narratives are
 absent from its output; clinical QC, independent event units and N1 remain open.
@@ -433,3 +439,16 @@ accelerator outputs trigger themselves. A new optional consumer or release
 requires its existing owner's bounded implementation/review. The normalized
 retrospective CPU receipt is a proposed retention object, not an observed new
 Hub release.
+
+## 11 December 2026 acquisition batch
+
+The
+[independent-stream source package](../qualification/venomics-source-expansion-2026-12-11/README.md)
+registers four releases: dataset-card/licence notices first, followed by V01
+public clinical/aggregate originals, V02 animal originals and T06
+existing-response originals. All use the existing exact-source allowlist,
+no-redirect transfer, byte/hash validation, trusted-main publication and
+immutable read-back. All new `consumer_stages` lists are empty: preservation
+never runs a downloaded source script or admits a scientific analysis.
+Independent stream readiness lives in Conductor; any future joint consumer must
+name its linkage basis and shared frozen question.
