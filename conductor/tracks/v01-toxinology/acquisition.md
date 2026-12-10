@@ -375,3 +375,26 @@ not resolve eAtlas access, event/narrative acquisition, clinical source QC or
 scientific admission. Current-use institutional and registered research-use
 determinations remain received; no new blanket permission or token request
 follows from the earlier failed retrievals.
+
+## 10 December — expanded eAtlas archive acquired privately
+
+The [actual aggregate receipt](../../../research/qualification/v01-eatlas-expanded-acquisition-aggregate.json)
+supersedes the expanded-release byte-access hold above. The official expanded
+catalogue's metadata and ordinary public download link returned the complete
+November2018 archive: 1,391,675 bytes, 17 unique ZIP members, all CRC and member
+hash checks passed. The exact original archive, metadata, attempted retrievals,
+source attribution and inventory are privately preserved together.
+
+The current source metadata specifies CC BY3.0 Australia, acknowledgement of
+Dr Lisa-ann Gershwin (Australian Marine Stinger Advisory Services) and CSIRO,
+accompanying metadata, and privacy/direct-marketing conditions. These conditions
+remain attached to the source. No public event mirror is selected.
+
+No event rows, clinical schema, images or narratives were processed. The 1,081
+records are a metadata declaration, not an observed row count. The historical
+October2017 workbook remains unrecovered; the expanded download is not a
+substitute receipt for that artifact. Historical-version recovery/comparison,
+event-level source QC, scientific admission and any later narrative processing
+retain their separate scope. Existing current-use institutional and registered
+research-use determinations remain received; no new general permission or
+credential request is created by this acquisition.

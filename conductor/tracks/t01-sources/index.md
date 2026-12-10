@@ -49,12 +49,16 @@
 **Status: in progress.** Selected-source and covariate receiving and the
 current-use institutional determination are complete. The [actual selected40
 QC](../../../research/qualification/t01-selected40-qc-execution-2026-12-10.json)
-completed all 40 native attempts. [Initial independent
-adjudication](../../../research/qualification/selected40-initial-assay-adjudication-v2-2026-12-10.md)
-retained 23 for further technical/design review, held 17 and excluded zero.
-The actual initial structural design review is held. Final assay/design
-decisions, the production M/design consumer and N1 remain before scientific
-admission; broader source acquisition and qualification remain separate.
+completed all 40 native attempts. The [separately frozen component-informed
+adjudication](../../../research/qualification/selected40-component-assay-adjudication-addendum-v2-2026-12-10.md)
+now retains all 40 for technical/design review, with zero holds or exclusions
+and all 17 numerical flags preserved. The [actual subsequent design
+review](../../../research/qualification/selected40-post-qc-design-independent-review-v2-2026-12-10.md)
+independently receives both primary designs and all primary leave-one-out
+checks; the Brazilian position sensitivities retain one nonestimable omission
+out of 18. Initial 23/17 adjudication and held design remain historical evidence.
+Actual private M-family receiving, selected-method qualification and N1 remain
+before scientific admission; broader source acquisition remains separate.
 
 The [owner-confirmed research-use
 rights](../../../research/qualification/t00-rights-reconciliation-2026-12-10.md)

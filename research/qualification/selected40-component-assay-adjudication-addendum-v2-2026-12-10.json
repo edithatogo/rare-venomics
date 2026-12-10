@@ -1,0 +1,261 @@
+{
+  "adversarial_findings": [
+    {
+      "challenge": "A low HC/BS screening scalar necessarily establishes an unsuitable assay.",
+      "executed_check": "Recomputed the exact scalar definition and examined the matched direct/orthogonal component responses and negative controls without source labels.",
+      "impact": "17 holds resolve to technical retention with flags preserved.",
+      "result": "The flagged quantities are lower absolute-signal summaries; expected concentration/conversion responses remain coherent."
+    },
+    {
+      "challenge": "Passing DP or a large usable-M fraction is a sufficient waiver.",
+      "executed_check": "Required and received the previously missing direct control components.",
+      "impact": "No threshold change or circular result-driven selection.",
+      "result": "Retention uses flag-specific component evidence, not DP or a new M-percentage gate."
+    },
+    {
+      "challenge": "Native staining NA proves failed staining or can be treated as a zero-intensity observed control.",
+      "executed_check": "Queried all four canonical staining controls in both original channels for every assay with no zero replacement.",
+      "impact": "No unsupported staining-failure or pass label; no new automatic exclusion.",
+      "result": "Every missing native value maps to an original zero-Mean, zero-bead row. Unavailable measurements remain unavailable."
+    },
+    {
+      "challenge": "All 200 metrics were independently recomputed from raw loci by this reviewer.",
+      "executed_check": "Separated arithmetic provenance from direct value comparison.",
+      "impact": "The narrower claim is recorded explicitly.",
+      "result": "160 control-derived scalar recomputations, 320 coordinate recomputations and 40 native DP-value comparisons; DP was not independently recomputed from all loci."
+    }
+  ],
+  "attempted_falsification": {
+    "executed": [
+      "Compared all component files to the original parent screen and source/channel digests before and after reading.",
+      "Independently reconstructed control log transforms, rotated coordinates and the four control-derived screen metrics for every assay.",
+      "Examined graded hybridization, paired BS-I C/U and orthogonal BS-II responses using the manufacturer-defined channels.",
+      "Investigated newly observed staining NAs with separately bound original Mean/SD/NBeads from all 320 control/channel rows.",
+      "Checked every available matched staining High/background pair and preserved unavailable rows."
+    ],
+    "not_claimed": [
+      "No quantitative conversion efficiency, clinical validity, complete blinding or independent raw-locus DP recomputation."
+    ],
+    "not_used": [
+      "No disease/case/covariate/effect/design-consequence join, no changed numerical threshold, no sample-count optimization and no fitting."
+    ]
+  },
+  "candidate_revision": {
+    "component_manifest_sha256": "c246419cb5625b79d6cb5bdffd4d42a794ac7a50c57de0ffef882451982193e7",
+    "native_qc_source_sha256": "5763599870037ef98146a552efc4132ae3e4fe2a961f4b4b9bbbc574aaeb07c4",
+    "parent_qc_receipt_sha256": "717f2be14d6789434913969d270d8828fdaa3fa59a70650f258b93dfc28457d1",
+    "raw_staining_manifest_sha256": "02bc7972ddeb8bdead02c81468120303cf7176759b6bc416ef145037fa26f9d1"
+  },
+  "decision": {
+    "disease_effects_fitted": false,
+    "exclude": 0,
+    "hold": 0,
+    "initial_receipt_preserved": true,
+    "n1_frozen": false,
+    "new_numeric_override_or_exclusion_threshold": false,
+    "original_screen_flags_preserved": {
+      "BS_and_HC": 3,
+      "HC_only": 14,
+      "unflagged": 23
+    },
+    "retain": 40,
+    "sample_admission": false,
+    "sample_level_95_percent_M_gate_applied": false,
+    "scientific_admission": false,
+    "status": "assay_adjudication_complete_for_technical_design_review",
+    "transitions": {
+      "hold_to_retain": 17,
+      "retain_to_retain": 23
+    },
+    "unavailable_positive_staining_control_assays": 13
+  },
+  "decision_impact": "The 17 initial technical holds are resolved by actual additional evidence. All 40 assays are retained for the next technical/design boundary with 17 screening flags and unavailable control measurements preserved. The initial receipt remains immutable; scientific admission and N1 are not advanced by this addendum.",
+  "evidence": {
+    "component_manifest": {
+      "bytes": 247044,
+      "sha256": "c246419cb5625b79d6cb5bdffd4d42a794ac7a50c57de0ffef882451982193e7",
+      "visibility": "private"
+    },
+    "independent_component_receiving": {
+      "DP_value_comparisons": 40,
+      "assay_files": 480,
+      "bytes": 271267,
+      "control_derived_scalars_recomputed": 160,
+      "coordinates_recomputed": 320,
+      "global_method_files": 48,
+      "maximum_numeric_difference": 0,
+      "sha256": "9384f1cb4ea53e7549b9ee378c746e018f040f0304d9ebbc19bac01f5bc300c6",
+      "visibility": "private"
+    },
+    "independent_staining_receiving": {
+      "all_native_staining_NA_explained": true,
+      "assay_files": 120,
+      "bytes": 258443,
+      "exact_mean_comparisons": 320,
+      "global_files": 5,
+      "raw_control_channel_rows": 320,
+      "sha256": "ef782478c20ed01b41e704176b04305e4c3a46a6d51e361f026691099512660b",
+      "visibility": "private",
+      "zero_Mean_rows": 44,
+      "zero_NBeads_rows": 44
+    },
+    "initial_adjudication": {
+      "bytes": 47232,
+      "sha256": "236d82d49f90fb763f5c7a3d960f112ebb3d5d5c86c6c5d3c205c7e960f04bac",
+      "visibility": "private"
+    },
+    "initial_public_v2": {
+      "bytes": 17041,
+      "sha256": "7806265036aeede497a9ecd5f1433af87f6f5e7ab673afa4f4e0267a58aae2b0"
+    },
+    "installed_method_sources": {
+      "MethylAid_version": "1.44.0",
+      "as_background_dispatched_method_sha256": "9e1cb4e0d4a2a1581cfa8026688f6922da8fb285935df2c181cedf050b6e08fb",
+      "canonical_control_manifest_sha256": "a57fcff82623b845a2d196e37e2c6fe2e56f8aad32afeae23078156dce1034fe",
+      "rotateData_sha256": "8cf8c6d97514dd5c26fd73949cc8f65e5d4f2ebbcbb99e1c3334f7b03c6d2787"
+    },
+    "primary_method_sources": [
+      {
+        "url": "https://academic.oup.com/bioinformatics/article/30/23/3435/207545",
+        "use": "MethylAid screening and detailed control exploration; no new threshold selected from literature."
+      },
+      {
+        "url": "https://support-docs.illumina.com/ARR/Inf_HD_Methylation/Content/ARR/Methylation/ControlBeadTypeIDs_fINF_mMeth.htm",
+        "use": "Manufacturer expected channel and concentration/control-response patterns."
+      },
+      {
+        "url": "https://support-docs.illumina.com/ARR/Inf_HD_Methylation/Content/ARR/Methylation/BisulfiteConversionControls_fINF_mMeth.htm",
+        "use": "BS-I converted/unconverted and BS-II red/green interpretation; no quantitative conversion percentage derived."
+      }
+    ],
+    "private_detailed_findings": {
+      "bytes": 328496,
+      "markdown": {
+        "bytes": 57814,
+        "sha256": "fdb6f70cb3f5e2e06b932cc79f0e9850325516db4235ae0a65623d554c221bb5"
+      },
+      "sha256": "b8a370c5553f23a8c842f5c86d05038588bfbd1bf020b4815fec681928953c74",
+      "visibility": "private"
+    },
+    "private_updated_adjudication": {
+      "bytes": 68414,
+      "sha256": "b86587b01bffe44e9a71ba930929679d058bc2d9c46634a453af2d556c22a65a",
+      "visibility": "private"
+    },
+    "prospective_preparation": {
+      "bytes": 11873,
+      "sha256": "962ad5c43b00c1c14443a055938b3a5f4008df1030a2f261013c2d9bcce96614"
+    },
+    "raw_staining_manifest": {
+      "bytes": 74711,
+      "sha256": "02bc7972ddeb8bdead02c81468120303cf7176759b6bc416ef145037fa26f9d1",
+      "visibility": "private"
+    }
+  },
+  "execution_mode": "One actual independently scoped reviewer context, with separate executor/exporter evidence. This is an addendum by the same reviewer, not a new independent panel or majority vote.",
+  "findings": [
+    {
+      "claim_or_check": "Independently receive the component supplement and verify exact original screen identity.",
+      "evidence": [
+        "component_manifest",
+        "independent_component_receiving",
+        "installed_method_sources"
+      ],
+      "id": "C01",
+      "interpretation": "The control evidence is a separately retained reproducible supplement to the unchanged completed QC run. DP was freshly reproduced by the native export, but not independently recomputed by this reviewer from all raw loci.",
+      "observation": "All 480 assay files and 48 global/method files match. All 40 original screen files are byte-identical. Independent arithmetic reproduces 160 MU/OP/BS/HC scalar values and 320 x/y coordinates exactly; 40 exported native DP values also match. All 33,920 raw-control and 26,480 native plotdata rows preserve the canonical controls and original transformations.",
+      "recommended_action": "Retain all original outputs, scalar flags and exact supplement bindings.",
+      "role_id": "R05",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Resolve the 17 initial hybridization-control holds using direct flag-specific evidence.",
+      "evidence": [
+        "private_updated_adjudication",
+        "private_detailed_findings",
+        "installed_method_sources",
+        "primary_method_sources"
+      ],
+      "id": "C02",
+      "interpretation": "Independent research assay review supports retention with the HC flag preserved. The decision uses the actual component response and background context, with no new signal-ratio threshold, proximity waiver or phenotype comparison.",
+      "observation": "For every flagged assay the complete green High/Medium/Low control series is finite, concentration-ordered and clearly separated from its measured negative-control distribution. The exact native HC formula averages log2 High and Low intensity and leaves Medium out. This explains an absolute-signal flag while the observed concentration response remains intact.",
+      "recommended_action": "Resolve all affected initial holds to technical retention; retain original flags and remaining general measurement uncertainty.",
+      "role_id": "R03",
+      "severity": "blocking",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Resolve the three additional bisulfite-control holds.",
+      "evidence": [
+        "private_updated_adjudication",
+        "private_detailed_findings",
+        "installed_method_sources",
+        "primary_method_sources"
+      ],
+      "id": "C03",
+      "interpretation": "The concordant direct and orthogonal conversion-control responses support technical retention with the BS flag preserved. Nonzero unconverted signal remains explicit; no exact conversion efficiency or absence of subtle bias is inferred.",
+      "observation": "All six channel-correct BS-I converted controls exceed their paired unconverted controls with clear positive-signal/background separation; all four BS-II controls show the expected converted red dominance. The native BS scalar uses absolute converted-control log intensities and does not estimate a C/U conversion fraction.",
+      "recommended_action": "Resolve the three BS-related initial holds to technical retention without changing the threshold or creating an automatic override rule.",
+      "role_id": "R03",
+      "severity": "blocking",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Distinguish unavailable staining-control measurement from a measured staining failure.",
+      "evidence": [
+        "raw_staining_manifest",
+        "independent_staining_receiving",
+        "private_detailed_findings"
+      ],
+      "id": "C04",
+      "interpretation": "Zero recorded beads supply a concrete missing-measurement explanation. An unavailable control is not labelled passed or interpreted as zero fluorescence from observed beads. Other functioning observed controls support the assay-specific decision, and no new all-controls-available sample rule is introduced.",
+      "observation": "All 320 original staining-address/channel rows and Mean/SD/NBeads fields are present. Forty-four zero Means coincide exactly with 44 zero-bead rows and explain every native staining NA. Thirteen assays have an unavailable positive staining control. Every available matched High/background pair has the expected direction; missing rows remain unavailable.",
+      "recommended_action": "Retain the unavailability annotations and native missing values in the private audit; no assay exclusion follows automatically from these rows.",
+      "role_id": "R03",
+      "severity": "major",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Keep technical adjudication separate from source/design/scientific admission.",
+      "evidence": [
+        "private_updated_adjudication",
+        "initial_adjudication",
+        "prospective_preparation"
+      ],
+      "id": "C05",
+      "interpretation": "This resolves the assay-adjudication holds only. Existing receipt-bound post-QC design, actual M-family receiving and N1 remain separate, with all admission/effect flags false.",
+      "observation": "All 40 assays are technically retained; all 17 original flags are unchanged. The review did not consult disease roles, covariates, effect estimates or design consequences. No usable-M sample percentage criterion was applied.",
+      "recommended_action": "Run the existing downstream receiver on the exact updated private decision file. Do not describe this as scientific admission or all screens unflagged.",
+      "role_id": "R04",
+      "severity": "observation",
+      "status": "resolved"
+    }
+  ],
+  "limitations": [
+    "The retained assays include 17 numerical screening flags; this addendum does not relabel them unflagged.",
+    "This is independent qualitative technical adjudication using direct source-defined control responses, not a newly validated universal numerical override algorithm.",
+    "Nonzero unconverted signals and unavailable staining measurements remain explicit. No exact conversion fraction, zero measurement bias or clinical validity is claimed.",
+    "The reviewer previously replayed source metadata, so complete blinding is not claimed. No disease, covariate, effect or design-consequence join informed these decisions.",
+    "Raw control RDS/TSV roundtrip checks were performed by the separate executor; this reviewer independently hashed all supplied files, checked the TSVs and recomputed control arithmetic.",
+    "Native DP values were compared with the original screen and fresh native export; the reviewer did not independently recompute detection P across all original loci.",
+    "Source/institutional rights, post-QC design, actual M-family receiving and final N1 remain their existing separate boundaries. No new blanket institutional or routine human approval is required."
+  ],
+  "review_id": "selected40-component-assay-adjudication-addendum-v2-2026-12-10",
+  "reviewed_at": "2026-12-10T15:13:02.318765+10:00",
+  "reviewers": [
+    {
+      "agent_context": "/root/design_review",
+      "id": "design_review",
+      "independent_of_execution_and_export": true,
+      "prior_knowledge": "Previously reconstructed the selected source manifest; not fully blinded. No source/role/covariate/chip/effect/design-consequence joins were consulted during this review.",
+      "role_ids": [
+        "R03",
+        "R05"
+      ]
+    }
+  ],
+  "schema_version": 2,
+  "scope": "Public-safe aggregate addendum to actual private assay-only adjudication; no opaque-key decisions, clinical identities or measured signal values in this record.",
+  "strongest_alternative_explanation": "Subtle assay bias or partial conversion could remain even with coherent control responses, and missing positive staining controls reduce direct evidence for those particular bead types. The completed diagnostics do not identify a specific assay failure under the adopted policy; technical retention preserves these limitations and all original flags."
+}
