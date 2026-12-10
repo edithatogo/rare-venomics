@@ -140,6 +140,17 @@ class Contracts(unittest.TestCase):
                 "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132181/suppl/GSE132181_metadata.txt.gz"
             )
 
+    def test_exact_reviewed_wave7_matrix_urls(self):
+        prefix = "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132181/suppl/"
+        for filename in ("GSE132181_BetaValues.csv.gz", "GSE132181_MethUnmeth.csv.gz"):
+            url = prefix + filename
+            with self.subTest(filename=filename):
+                publisher.validate_external_source(url)
+            with self.subTest(query=filename), self.assertRaises(publisher.ReleaseError):
+                publisher.validate_external_source(url + "?unexpected=1")
+        with self.assertRaises(publisher.ReleaseError):
+            publisher.validate_external_source(prefix + "GSE132181_metadata.txt.gz")
+
     def test_dry_run_generates_exact_manifest_and_deterministic_provenance(self):
         body = json.dumps(self.manifest).encode()
         payloads = publisher.prepare(self.manifest, body, self.root, self.root, False, None)
