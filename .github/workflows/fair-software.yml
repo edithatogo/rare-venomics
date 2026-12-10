@@ -1,0 +1,25 @@
+name: FAIR software advisory assessment
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  howfairis:
+    name: FAIR software metadata (advisory)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - name: Assess public repository metadata
+        uses: fair-software/howfairis-github-action@4c11146488125aa6e1531184eed51d781bcd5871  # v0.2.1
+        with:
+          MY_REPO_URL: https://github.com/edithatogo/rare-venomics

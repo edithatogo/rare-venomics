@@ -16,11 +16,11 @@ validation.
 dataset](https://huggingface.co/datasets/edithatogo/rare-omics-atlas)
 · [Issues](https://github.com/edithatogo/rare-venomics/issues)
 
-> **Research in development.** Selected40 admission and the first-CpG N1
-> freeze are received; canonical primary discovery was independently accepted.
-> Remaining discovery cells, replication and N2 are incomplete. Technical tests
-> are not clinical validation, institutional approval or evidence of diagnostic
-> performance. See the [current scientific status][n1-status].
+> **Research in development.** Selected40 admission and all 12 frozen Kabuki
+> CpG inference cells, effect transfer and N2 review are received.
+> This is a conditional effect-transport benchmark, not a validated clinical
+> classifier. Broader regional, pathway and cross-disease work remains open.
+> See the [CpG results][cpg-results].
 
 ## Research streams
 
@@ -76,11 +76,11 @@ follow [Conductor](conductor/index.md) and the
 
    Evidence and remaining limitation: [Rust
    catalogue](tools/catalogue/README.md) and [source-bound
-   publisher](tools/hf-release/README.md). The [10 December PR200
-   receiving][pr200-receiving] verifies 29 registered input releases, 204
-   declared objects and 232 remote-object inventory records. These release
-   counts do not mean every original file from all 29 core accessions is
-   acquired or scientifically admitted.
+   publisher](tools/hf-release/README.md). [PR203 receiving][pr203-receiving]
+   verifies all 30 registered input releases. Of the 29 core accessions, 25
+   have selected original-file registrations; four retain explicit
+   rights, source-link or metadata-only dispositions. Registration is not
+   scientific admission or a claim that every original file is mirrored.
 
 2. Capability: Molecular preprocessing and inference
 
@@ -88,8 +88,9 @@ follow [Conductor](conductor/index.md) and the
    history][canonical-history] records actual cohort QC, scientific admission,
    the frozen first-CpG protocol and independently received primary discovery
    on the accepted source and private execution route. All 17 original assay
-   screening flags remain recorded. Remaining discovery cells, replication,
-   broader methods and later source qualification retain their own gates.
+   screening flags remain recorded. [PR206][cpg-results] receives discovery,
+   replication, transfer and N2 for the frozen CpG comparison; additional
+   methods and cohorts retain their own gates.
 
 3. Capability: Analytical Gold receiving
 
@@ -122,25 +123,25 @@ follow [Conductor](conductor/index.md) and the
    map](research/literature/README.md), evidence-linked prior use, and N0–N3
    novelty and publication gates.
 
-**Acquisition scope, 10 December 2026:** [PR200 receiving][pr200-receiving]
-records four new releases with 14 original files totalling 20,842,755,452 bytes,
-within the 29-release inventory above. Its separate engineering output records
-2 passed, 164 held and 0 failed cells; those pipeline results do not replace the
-private canonical scientific receipts. Full original-file acquisition across
-all registered accessions remains incomplete. See
-[PR203](https://github.com/edithatogo/rare-venomics/pull/203) for the additional
-acquired source batch and its separate publication receiving. T09's bounded
-estate and scheduled-trigger scope is [complete and archived][t09-receiving];
-subsequent acquisition and scientific work remain with their owning tracks.
+**Acquisition scope, 11 December 2026:** [PR203 receiving][pr203-receiving]
+records the 30-release inventory, including 14 further processed originals
+totalling 3,404,959,220 bytes. The separate registered engineering pipeline
+retains two passed, 164 held and zero failed cells. No registered acquisition
+stage is outstanding in the received finite selection; the four explicit
+core-accession dispositions and future consumer-specific acquisitions remain.
+T09's bounded estate and scheduled-trigger scope is
+[complete and archived][t09-receiving].
 
-**Next scientific work:** the [frozen canonical protocol][n1-status] requires
-all six discovery cells and independent export receiving before replication.
-Primary discovery is accepted; two array-row discovery attempts failed with
-unknown partial-fit state. A separately authorised [primary technical
-replay][technical-replay] also failed; it does not change the earlier accepted
-primary result. Complete and receive the remaining discovery cells before
-opening the reserved replication effects. Perform the applicable N2 review
-after each analysis. GSE218186 remains a conditional additional platform arm.
+**Next scientific work:** the [frozen canonical protocol][n1-status] and
+[completed CpG benchmark][cpg-results] preserve all failed attempts, primary
+replay equality and all 12 actual inference cells. The primary signal
+transfers, but both array-position-adjusted discovery models select no CpGs.
+The wider regional/pathway analysis and conditional EPIC corroboration remain
+separately governed.
+
+**Current operating and source status:** see the
+[11 December reconciliation][t00-t01-receiving] for T00 and T01 evidence,
+remaining assurance controls and source-specific holds.
 
 The owner confirmed the institutional determination for current use on
 8 December 2026; see the [current-use
@@ -284,6 +285,8 @@ continuity.
 
 [n1-status]: conductor/tracks/t07-backend-qualification/n1.md
 [canonical-history]: research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json
-[pr200-receiving]: research/qualification/pr200-main-publication-independent-receiving-2026-12-10.json
 [t09-receiving]: research/qualification/t09-estate-schedule-2026-12-08.md
-[technical-replay]: research/qualification/canonical-primary-technical-replay-metadata-addendum-2026-12-10.json
+[cpg-results]: research/qualification/kabuki-cpg-completion-2026-12-10.md
+[pr203-receiving]: https://github.com/edithatogo/rare-venomics/pull/203
+
+[t00-t01-receiving]: research/qualification/t00-t01-reconciliation-2026-12-11.md

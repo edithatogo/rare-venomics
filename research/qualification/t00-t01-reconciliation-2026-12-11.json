@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "record_type": "t00_t01_current_scope_reconciliation",
+  "reviewed_on": "2026-12-11",
+  "timezone": "Australia/Brisbane",
+  "source_revision": "98cbcbd768c1ce62edde1b8490f603f2cdfac888",
+  "source_tree": "6ec8c5c0b9588d06b4919e180bd774c5f21a9167",
+  "scope": "Remote read-back and reconciliation of accepted evidence; this record does not rerun scientific models, source downloads, or independent acceptance.",
+  "core_t00": {
+    "complete": [
+      "T00.context",
+      "T00.strict_code",
+      "T00.hosted_ci",
+      "T00.native_hooks"
+    ],
+    "not_observed": [
+      "T00.host_integration"
+    ],
+    "blocked_external": [
+      "T00.local_runner"
+    ],
+    "device_observation": "Desktop Commander reported no connected devices. Owner-device qualification conditional."
+  },
+  "t01": {
+    "complete": [
+      "T01.initial_intake",
+      "T01.reference_assets",
+      "T01.institutional_classification",
+      "T01.ontology_context",
+      "T01.analysis_admission",
+      "T01.sample_contract",
+      "T01.source_curation"
+    ],
+    "admitted_scope": "selected40 HM450 first-CpG comparison only",
+    "selected_assays": 40,
+    "retained_screening_flags": 17,
+    "inference_cells_received": 12,
+    "core_accessions": 29,
+    "registered_original_selection_accessions": 25,
+    "registered_releases": 30,
+    "registered_release_receiving": "PR203 verified all 30 input releases",
+    "remaining_core_dispositions": [
+      {
+        "accession": "PXD003403",
+        "status": "held_exact_source_rights"
+      },
+      {
+        "accession": "GSE86833",
+        "status": "conditional_source_linked"
+      },
+      {
+        "accession": "GSE92580",
+        "status": "conditional_source_linked"
+      },
+      {
+        "accession": "GSE154566",
+        "status": "metadata_only_selected"
+      }
+    ],
+    "additional_consumers": "Conditional; repeat exact rights, source, QC and scientific admission for new scope"
+  },
+  "receiving_main": [
+    {
+      "name": "Repository assurance",
+      "run": 48568707601,
+      "conclusion": "success",
+      "elapsed_seconds": 47
+    },
+    {
+      "name": "Strict CI",
+      "run": 48568707192,
+      "conclusion": "success",
+      "elapsed_seconds": 303
+    },
+    {
+      "name": "Publisher integration",
+      "run": 48568707026,
+      "conclusion": "success",
+      "elapsed_seconds": 510
+    },
+    {
+      "name": "Scorecard",
+      "run": 48568707012,
+      "conclusion": "success",
+      "elapsed_seconds": 43
+    }
+  ],
+  "central_registry": {
+    "revision": "57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf",
+    "pr": 392,
+    "merge": "2609adaa8c5062d36cc1eb71d189294749e9aa18",
+    "profile": "data-pipeline",
+    "risk": "high_risk",
+    "codecov": "active_oidc_upload_verified",
+    "fair_assessment": "requested",
+    "renovate": "migration still held; current dashboard observed; effective preset unverified"
+  },
+  "ruleset": {
+    "id": 28329335,
+    "active": true,
+    "strict": true,
+    "required_checks": [
+      "strict-verification",
+      "privacy-and-secrets",
+      "dependency-review",
+      "codecov/patch"
+    ],
+    "required_approvals": 0,
+    "bypass_actors": [],
+    "review_thread_resolution": false
+  },
+  "assurance": {
+    "A01": "Central registry and required check verification received; effective Renovate migration, recovery and review-thread settings remain open.",
+    "A02": "Scorecard, workflow security and scoped OpenGrep received; versioned OSPS mapping, CodeQL/provider disposition, Security Insights and Grype/release scan remain open.",
+    "A03": "Whole six-tool health received via PR198 and current main; optional alint applicability remains to assess before adoption.",
+    "A04": "Central opt-in received; advisory workflow and citation metadata are proposed in this candidate; actual hosted result and independent review pending.",
+    "A05": "Existing bounded negative, numerical and fault-injection tests received; risk-led mutation/property coverage assessment remains open.",
+    "A06": "Real manifest and immutable readback received; artifact attestation/verification, release scan and recovery remain open.",
+    "A07": "Current four-run elapsed-time baseline observed; longitudinal coverage, MTTR, effective Renovate inheritance and competing-bot migration remain open.",
+    "A08": "Hub immutable release receiving verified from PR203, current card read-back at c6087dabbe1b82aa214d73f6dab1fb4985c90521. Card inventory stale; safe metadata projection and archive/model security assessment remain open."
+  },
+  "fair_manual_baseline": {
+    "source": "https://github.com/ardc-fair-checklist/ardc-fair-checklist.github.io/blob/c5b7c692279c3371c9a7bebc20c1f668517be422/pages/v0.2/questions.json",
+    "version": "0.2",
+    "answers": [
+      {
+        "question": "f:q0",
+        "answer": "f:q0:a2",
+        "evidence": "Public canonical GitHub repository; no dedicated registry SEO validation."
+      },
+      {
+        "question": "f:q1",
+        "answer": "f:q1:a1",
+        "evidence": "Canonical public repository URL and numeric repository ID."
+      },
+      {
+        "question": "a:q0",
+        "answer": "a:q0:a3",
+        "evidence": "Public source files available via the exact Git commit URL."
+      },
+      {
+        "question": "a:q1",
+        "answer": "a:q1:a0",
+        "evidence": "Commit identifies content; durable archival resolution and metadata persistence not verified."
+      },
+      {
+        "question": "a:q2",
+        "answer": "a:q2:a1",
+        "evidence": "Public HTTPS access."
+      },
+      {
+        "question": "a:q3",
+        "answer": "a:q3:a1",
+        "evidence": "Public source is openly available."
+      },
+      {
+        "question": "a:q4",
+        "answer": "a:q4:a2",
+        "evidence": "Repository README and public metadata identify the canonical URL."
+      },
+      {
+        "question": "i:q0",
+        "answer": "i:q0:a3",
+        "evidence": "JSON, TSV and domain genomic data formats in documented exchange contracts."
+      },
+      {
+        "question": "i:q1",
+        "answer": "i:q1:a0",
+        "evidence": "Git revisions are bound; no independently verified software release/version compatibility convention."
+      },
+      {
+        "question": "i:q2",
+        "answer": "i:q2:a1",
+        "evidence": "Dependency names and pinned versions in Cargo and uv lockfiles; complete URI-based dependency metadata across platforms not verified."
+      },
+      {
+        "question": "i:q3",
+        "answer": "i:q3:a1",
+        "evidence": "Documented cross-repository integration links; machine-qualified relationships not independently verified."
+      },
+      {
+        "question": "i:q4",
+        "answer": "i:q4:a1",
+        "evidence": "README links exact Hub dataset and source catalogue; no qualified machine-readable relation asserted for baseline."
+      },
+      {
+        "question": "r:q0",
+        "answer": "r:q0:a1",
+        "evidence": "Actual locked hosted builds and Strict receipts; separate owner-device/private-data requirements."
+      },
+      {
+        "question": "r:q1",
+        "answer": "r:q1:a2",
+        "evidence": "Public source and documented commands; no published package-manager distribution verified."
+      },
+      {
+        "question": "r:q2",
+        "answer": "r:q2:a2",
+        "evidence": "Apache-2.0 code licence; no baseline project-specific machine-readable root licence metadata independently established. Source data remain source-specific."
+      }
+    ],
+    "external_submission": false,
+    "independent_review": false,
+    "score_claim": false
+  },
+  "limits": [
+    "No new permission, external communications, private data publication, scientific promotion, or required-check change.",
+    "Current hosted success does not substitute for full-repository SAST coverage, device-specific qualification or independent empirical-Bayes re-estimation.",
+    "Current evidence does not resolve PR188 full-scale numerical acceptance or optional Rust exchange dependency holds.",
+    "This is a single observation of four workflow runtimes, not longitudinal availability or repair latency.",
+    "PR203 manifest receipt reused; no fresh all-object download claimed."
+  ],
+  "links": [
+    "https://github.com/edithatogo/rare-venomics/pull/198",
+    "https://github.com/edithatogo/repository-standards/pull/392",
+    "https://github.com/edithatogo/rare-venomics/pull/203",
+    "https://github.com/edithatogo/rare-venomics/pull/205",
+    "https://github.com/edithatogo/rare-venomics/pull/206",
+    "https://github.com/edithatogo/rare-venomics/issues/183",
+    "https://github.com/edithatogo/rare-venomics/issues/15"
+  ]
+}

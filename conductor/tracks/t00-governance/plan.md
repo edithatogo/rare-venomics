@@ -1,5 +1,9 @@
 # T00 — execution record and remaining prerequisites
 
+The [11 December reconciliation][t00-t01-receiving] records current
+core completion, actual assurance receiving and conditional host/device
+holds. Earlier dated observations below remain historical.
+
 - [x] **T00.01:** Confirm repository identity, inspect the real main clone and
   applicable standards.
 - [x] **T00.02a:** Initialise Conductor at
@@ -14,12 +18,15 @@
   human files outside Git.
 - [x] **T00.05:** Adopt stage contracts and qualify the selected backend before
   its consumer; optional ports remain off the critical path.
-- [x] **T00.06:** Record the institutional ethics/exemption route. An actual
-  determination remains unrecorded and gates disease inference.
+- [x] **T00.06:** Record the institutional ethics/exemption route. The owner's
+  8 December confirmation is received for current use; materially different
+  uses retain their own assessment. Earlier unrecorded-determination holds
+  remain historical.
 - [x] **T00.07:** Link N0–N3 to the structured literature map and create the
   authorised weekly watch.
-- [ ] **T00.08:** Register the official runner on the owner's selected device
-  and observe a trusted revision-bound job. The manual workflow exists. On 29
+- [ ] **T00.08:** Conditional fallback when a selected workload requires the
+  official owner-device runner. Register it and observe a trusted
+  revision-bound job if activated. The manual workflow exists. On 29
   November 2026 at 18:34 Australia/Brisbane, the authorised [repository runner
   settings](https://github.com/edithatogo/rare-venomics/settings/actions/runners)
   observation reported no configured runners. Registration and an actual trusted
@@ -299,3 +306,5 @@ current-base and privacy enforcement unchanged. Security, repository-health,
 open-science and Hub assurance results are distinct from scientific admission,
 device acceptance and actual release. Use the existing central standards and T09
 publisher; do not create a second scheduler or write path.
+
+[t00-t01-receiving]: ../../../research/qualification/t00-t01-reconciliation-2026-12-11.md

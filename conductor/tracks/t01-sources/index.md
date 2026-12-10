@@ -49,7 +49,20 @@
   — 59 exact public model identities; genotype, culture and analytical admission
   remain held.
 
-**Status: in progress.** Selected-source and covariate receiving and the
+**Current bounded status:** all seven T01 milestones are complete for the
+selected40 first-CpG route. The registered original-file acquisition selection
+is received; PR #203 verifies 30 input releases, with the four remaining
+core-accession dispositions explicit. PR #206 received the complete frozen
+CpG discovery, replication, transfer and N2 benchmark. Additional cohorts,
+references, publication objects and estimands repeat only their applicable
+source and admission gates.
+
+See the [11 December reconciliation][t00-t01-receiving] and
+[CpG benchmark](../../../research/qualification/kabuki-cpg-completion-2026-12-10.md).
+
+## Historical selected-cohort receiving — 10 December
+
+Selected-source and covariate receiving and the
 current-use institutional determination are complete. The [actual selected40
 QC](../../../research/qualification/t01-selected40-qc-execution-2026-12-10.json)
 completed all 40 native attempts. The [separately frozen component-informed
@@ -92,3 +105,5 @@ independent review passed before archive; later selected40 admission is
 recorded separately and does not rewrite that original receipt.
 
 [canonical-history]: ../../../research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json
+
+[t00-t01-receiving]: ../../../research/qualification/t00-t01-reconciliation-2026-12-11.md
