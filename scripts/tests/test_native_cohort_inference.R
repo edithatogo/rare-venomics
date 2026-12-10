@@ -62,6 +62,7 @@ bundle_entry <- function(bundle,series) {
 candidate_value <- list(schema_version=1L,scope="private_hm450_candidate_no_inference",
     status="candidate_input_validated_no_inference",model="primary",family_readiness_report_only=TRUE,
     scientific_admission=FALSE,sample_admission=FALSE,n1_frozen=FALSE,disease_effects_fitted=FALSE,
+    receiver_sha256=list(native="561225ad5da4b1c3ff72c39977fd69da1defcb4c747b3364cdad2af2e2f1c9de"),
     input_sha256=setNames(as.list(rep(atlas_sha256(evidence),length(rules$inputs))),rules$inputs),
     studies=list(bundle_entry(discovery,"GSE97362"),bundle_entry(replication,"GSE116300")))
 jsonlite::write_json(candidate_value,candidate,auto_unbox=TRUE,pretty=TRUE)
@@ -73,7 +74,8 @@ add_evidence <- function(x,names,paths) {
     x
 }
 n1 <- c(rules$n1,analysis_id="invented-native-qualification",frozen_at_utc="2026-01-01T00:00:00Z",
-    model="primary",discovery_manifest_sha256=discovery$pin,replication_manifest_sha256=replication$pin)
+    model="primary",rscript_sha256=atlas_sha256(normalizePath(Sys.which("Rscript"),mustWork=TRUE)),
+    discovery_manifest_sha256=discovery$pin,replication_manifest_sha256=replication$pin)
 n1 <- add_evidence(n1,rules$n1_evidence,c(evidence,evidence,evidence,candidate))
 for (name in names(rules$sources)) n1[[paste0(name,"_sha256")]] <-
     atlas_sha256(file.path(source_dir,rules$sources[[name]]))
@@ -86,12 +88,51 @@ admission_path <- file.path(root,"admission.tsv")
 write_kv(admission,admission_path)
 selection <- file.path(root,"discovery-selection.tsv")
 gate <- function(role="discovery",pin="none")
-    atlas_inference_gate(admission_path,role,source_dir,selection,pin)
+    atlas_inference_gate(admission_path,role,source_dir,selection,pin,
+        admission_sha256=atlas_sha256(admission_path),n1_sha256=atlas_sha256(n1_path))
+run_admitted <- function(...) atlas_inference_run(...,
+    admission_sha256=atlas_sha256(admission_path),n1_sha256=atlas_sha256(n1_path))
 stopifnot(identical(gate()$n1,n1))
 fit_called <- FALSE
 trace("lmFit",where=asNamespace("limma"),print=FALSE,
     tracer=function() {fit_called <<- TRUE;stop("unexpected fit on rejected gate")})
 rejected(atlas_fit_family(discovery$M[1L,,drop=FALSE],discovery$X))
+expected_admission <- atlas_sha256(admission_path)
+expected_n1 <- atlas_sha256(n1_path)
+rejected(atlas_inference_run(admission_path,"discovery",file.path(root,"rejected"),
+    selection,"none",source_dir))
+rejected(atlas_inference_gate(admission_path,"discovery",source_dir,selection,"none"))
+for (bad in c("", "ABC",paste(rep("0",64L),collapse=""))) {
+    rejected(atlas_inference_run(admission_path,"discovery",file.path(root,"rejected"),
+        selection,"none",source_dir,admission_sha256=bad,n1_sha256=expected_n1))
+    rejected(atlas_inference_run(admission_path,"discovery",file.path(root,"rejected"),
+        selection,"none",source_dir,admission_sha256=expected_admission,n1_sha256=bad))
+}
+# Two internally well-formed replacement decisions cannot replace caller-held pins.
+original_admission <- readLines(admission_path)
+second_evidence <- file.path(root,"second-invented-review.txt")
+writeLines("Another invented decision, not the expected one.",second_evidence)
+changed_admission <- admission
+changed_admission[["review_path"]] <- second_evidence
+changed_admission[["review_sha256"]] <- atlas_sha256(second_evidence)
+unlink(admission_path)
+write_kv(changed_admission,admission_path)
+rejected(atlas_inference_run(admission_path,"discovery",file.path(root,"rejected"),
+    selection,"none",source_dir,admission_sha256=expected_admission,n1_sha256=expected_n1))
+writeLines(original_admission,admission_path)
+original_n1 <- readLines(n1_path)
+changed_n1 <- n1
+changed_n1[["analysis_id"]] <- "other-valid-invented-analysis"
+unlink(n1_path)
+changed_admission <- admission
+changed_admission[["n1_sha256"]] <- write_kv(changed_n1,n1_path)
+unlink(admission_path)
+changed_admission_pin <- write_kv(changed_admission,admission_path)
+rejected(atlas_inference_run(admission_path,"discovery",file.path(root,"rejected"),
+    selection,"none",source_dir,admission_sha256=changed_admission_pin,n1_sha256=expected_n1))
+writeLines(original_n1,n1_path)
+writeLines(original_admission,admission_path)
+
 rejected(gate("replication"))
 mutate_gate <- function(object,path,key,value) {
     original <- readLines(path)
@@ -99,7 +140,7 @@ mutate_gate <- function(object,path,key,value) {
     changed[[key]] <- value
     unlink(path)
     write_kv(changed,path)
-    rejected(atlas_inference_run(admission_path,"discovery",file.path(root,"rejected"),
+    rejected(run_admitted(admission_path,"discovery",file.path(root,"rejected"),
         selection,"none",source_dir))
     unlink(path)
     writeLines(original,path)
@@ -119,7 +160,7 @@ for (key in c("status","scale","primary_rule","sensitivity_rule","fit","moderati
     new_admission[["n1_sha256"]] <- new_pin
     unlink(admission_path)
     write_kv(new_admission,admission_path)
-    rejected(atlas_inference_run(admission_path,"discovery",file.path(root,"rejected"),
+    rejected(run_admitted(admission_path,"discovery",file.path(root,"rejected"),
         selection,"none",source_dir))
     unlink(c(n1_path,admission_path))
     writeLines(n1_original,n1_path)
@@ -151,7 +192,7 @@ for (kind in c("minimal","model","status","scientific_admission","sample_admissi
     changed_admission[["n1_sha256"]] <- changed_n1_pin
     unlink(admission_path)
     write_kv(changed_admission,admission_path)
-    rejected(atlas_inference_run(admission_path,"discovery",file.path(root,"rejected"),
+    rejected(run_admitted(admission_path,"discovery",file.path(root,"rejected"),
         selection,"none",source_dir))
     for (i in seq_along(original)) writeLines(original[[i]],c(candidate,n1_path,admission_path)[i])
 }
@@ -159,8 +200,8 @@ stopifnot(!fit_called,!file.exists(file.path(root,"rejected")))
 gate_rejections <- rejections
 untrace("lmFit",where=asNamespace("limma"))
 discovery_output <- file.path(root,"discovery")
-atlas_inference_run(admission_path,"discovery",discovery_output,selection,"none",source_dir)
-rejected(atlas_inference_run(admission_path,"discovery",discovery_output,selection,"none",source_dir))
+run_admitted(admission_path,"discovery",discovery_output,selection,"none",source_dir)
+rejected(run_admitted(admission_path,"discovery",discovery_output,selection,"none",source_dir))
 checked <- function(bundle,output) {
     study <- atlas_read_candidate_study(bundle$folder,bundle$pin)
     families <- atlas_checked_families(study,atlas_candidate_probes,atlas_candidate_samples)
@@ -204,7 +245,7 @@ for (key in c("status","n1_sha256","admission_sha256","selection_sha256","discov
     unlink(receiving_path)
     changed_pin <- write_kv(changed,receiving_path)
     rejected(atlas_inference_gate(admission_path,"replication",source_dir,selection,selection_pin,
-        receiving_path,changed_pin))
+        receiving_path,changed_pin,admission_sha256=atlas_sha256(admission_path),n1_sha256=atlas_sha256(n1_path)))
     unlink(receiving_path)
     writeLines(original,receiving_path)
 }
@@ -212,7 +253,7 @@ primary_path <- file.path(discovery_output,"primary.tsv")
 original_size <- file.info(primary_path)$size
 cat("altered\n",file=primary_path,append=TRUE)
 rejected(atlas_inference_gate(admission_path,"replication",source_dir,selection,selection_pin,
-    receiving_path,receiving_pin))
+    receiving_path,receiving_pin,admission_sha256=atlas_sha256(admission_path),n1_sha256=atlas_sha256(n1_path)))
 connection <- file(primary_path,"r+b")
 seek(connection,where=original_size,origin="start",rw="write")
 truncate(connection)
@@ -220,38 +261,26 @@ close(connection)
 held_path <- file.path(root,"held-primary.tsv")
 stopifnot(file.rename(primary_path,held_path))
 rejected(atlas_inference_gate(admission_path,"replication",source_dir,selection,selection_pin,
-    receiving_path,receiving_pin))
+    receiving_path,receiving_pin,admission_sha256=atlas_sha256(admission_path),n1_sha256=atlas_sha256(n1_path)))
 stopifnot(file.rename(held_path,primary_path))
 extra_path <- file.path(discovery_output,"unexpected.tsv")
 writeLines("invented extra file",extra_path)
 rejected(atlas_inference_gate(admission_path,"replication",source_dir,selection,selection_pin,
-    receiving_path,receiving_pin))
+    receiving_path,receiving_pin,admission_sha256=atlas_sha256(admission_path),n1_sha256=atlas_sha256(n1_path)))
 unlink(extra_path)
 replication_output <- file.path(root,"replication")
-atlas_inference_run(admission_path,"replication",replication_output,selection,selection_pin,source_dir,
+run_admitted(admission_path,"replication",replication_output,selection,selection_pin,source_dir,
     receiving_path,receiving_pin)
 r <- checked(replication,replication_output)
-# Qualify the unchanged common-member arithmetic separately; this is not a region execution entry.
-dp <- setdiff(atlas_checked_families(d,atlas_candidate_probes,atlas_candidate_samples)$primary,
-    d$features$probe[atlas_reference_has_duplicate_anchor(d$features)])
-regions <- atlas_region_id(d$features[match(dp,d$features$probe),,drop=FALSE])
-counts <- table(regions)
-keep <- regions %in% names(counts)[counts>=3L]
-frozen <- data.frame(region=regions[keep],probe=dp[keep])
-frozen_path <- file.path(root,"invented-region-membership.tsv")
-frozen_pin <- write_tsv(frozen,frozen_path)
-common <- atlas_common_regions_core(d,r,frozen_path,frozen_pin,atlas_candidate_probes,atlas_candidate_samples)
-stopifnot(all(common$audit$status=="tested"),nrow(common$discovery)>0L)
-for (region in rownames(common$discovery)) {
-    members <- common$members$probe[common$members$region==region]
-    stopifnot(identical(as.numeric(common$discovery[region,]),as.numeric(colMeans(d$M[members,,drop=FALSE]))),
-        identical(as.numeric(common$replication[region,]),as.numeric(colMeans(r$M[members,,drop=FALSE]))))
-}
-rejected(atlas_common_regions(d,r,frozen_path,frozen_pin))
+# Regional/private bare entry points are absent; the existing synthetic harness
+# separately qualifies the unchanged common-region arithmetic.
+stopifnot(!exists("atlas_fit_family_core",inherits=FALSE),
+    !exists("atlas_common_regions_core",inherits=FALSE))
+rejected(atlas_common_regions(d,r,file.path(root,"not-admitted-membership.tsv"),"none"))
 receipt <- c(scope="invented_inputs_native_qualification",status="passed",
     features_per_study=length(probes),discovery_samples=ncol(d$M),replication_samples=ncol(r$M),
     test_harness_denominator_override=if (full_scale) "false" else "true",
-    rejected_before_fit=gate_rejections,total_rejections=rejections,common_regions=nrow(common$discovery),
+    rejected_before_fit=gate_rejections,total_rejections=rejections,private_region_entry="rejected",
     R_version=as.character(getRversion()),limma_version=as.character(packageVersion("limma")),
     jsonlite_version=as.character(packageVersion("jsonlite")),
     n1[names(n1) %in% paste0(names(rules$sources),"_sha256")],

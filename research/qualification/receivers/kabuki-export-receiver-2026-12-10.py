@@ -14,6 +14,7 @@ import itertools
 import json
 import math
 import os
+import re
 import sys
 import time
 from datetime import UTC, datetime
@@ -260,13 +261,15 @@ def audit(bundle, output):
     }
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--admission", type=Path, required=True)
-    parser.add_argument("--role", choices=("discovery", "replication"), required=True)
-    parser.add_argument("--native-output", type=Path, required=True)
-    parser.add_argument("--out", type=Path, required=True)
-    args = parser.parse_args()
+def receive(admission_path, role, native_output, out, *, admission_sha256, n1_sha256):
+    if (
+        re.fullmatch(r"[0-9a-f]{64}", admission_sha256) is None
+        or re.fullmatch(r"[0-9a-f]{64}", n1_sha256) is None
+        or digest(admission_path) != admission_sha256
+    ):
+        raise ValueError("independently expected admission or N1 digest differs")
+    if role not in ("discovery", "replication"):
+        raise ValueError("unsupported review role")
     if (
         sys.version_info[:3] != (3, 12, 16)
         or np.__version__ != "2.3.5"
@@ -275,14 +278,14 @@ def main():
         raise ValueError("independent review runtime differs")
     if any(os.environ.get(name) for name in ("GITHUB_ACTIONS", "GITLAB_CI", "CI")):
         raise ValueError("actual scientific export review requires the private route")
-    admission = kv(args.admission)
+    admission = kv(admission_path)
     if (
         admission.get("status") != "admitted_for_research_inference"
         or admission.get("required_gates") != "none_unresolved"
     ):
         raise ValueError("cohort admission is held")
     n1_path = Path(admission["n1_path"])
-    if digest(n1_path) != admission["n1_sha256"]:
+    if admission["n1_sha256"] != n1_sha256 or digest(n1_path) != n1_sha256:
         raise ValueError("N1 changed")
     n1 = kv(n1_path)
     if n1["status"] != "frozen_before_effects":
@@ -301,11 +304,11 @@ def main():
     ):
         raise ValueError("candidate changed")
     candidate = json.loads(candidate_path.read_text())
-    study = next(s for s in candidate["studies"] if s["series"] == n1[f"{args.role}_series"])
+    study = next(s for s in candidate["studies"] if s["series"] == n1[f"{role}_series"])
     bundle = candidate_path.parent / study["series"]
     pins = {
-        args.admission: digest(args.admission),
-        n1_path: digest(n1_path),
+        admission_path: admission_sha256,
+        n1_path: n1_sha256,
         qualification: digest(qualification),
         candidate_path: digest(candidate_path),
         Path(__file__): digest(__file__),
@@ -315,33 +318,33 @@ def main():
         if digest(path) != expected:
             raise ValueError("candidate bundle changed")
         pins[path] = expected
-    receipt_path = args.native_output / "receipt.tsv"
+    receipt_path = native_output / "receipt.tsv"
     receipt = kv(receipt_path)
     if (
         receipt["status"] != "completed"
-        or receipt["role"] != args.role
+        or receipt["role"] != role
         or receipt["n1_sha256"] != admission["n1_sha256"]
-        or receipt["admission_sha256"] != pins[args.admission]
+        or receipt["admission_sha256"] != pins[admission_path]
     ):
         raise ValueError("native result receipt differs")
     names = {"primary.tsv", "sensitivity.tsv", "audit.tsv", "session-info.txt", "resources.tsv"}
-    if {p.name for p in args.native_output.iterdir()} != names | {"receipt.tsv"}:
+    if {p.name for p in native_output.iterdir()} != names | {"receipt.tsv"}:
         raise ValueError("native output inventory differs")
     for name in names:
-        path = args.native_output / name
+        path = native_output / name
         if digest(path) != receipt[f"{name}_sha256"]:
             raise ValueError("native output changed")
         pins[path] = digest(path)
     pins[receipt_path] = digest(receipt_path)
     if any(p.resolve() != p.absolute() or not p.is_file() for p in pins):
         raise ValueError("review input is not an ordinary file")
-    if args.out.exists() or args.out.is_symlink():
+    if out.exists() or out.is_symlink():
         raise ValueError("review cannot overwrite an earlier receipt")
-    result = audit(bundle, args.native_output)
+    result = audit(bundle, native_output)
     if any(digest(p) != h for p, h in pins.items()):
         raise ValueError("review inputs changed during execution")
     result.update(
-        role=args.role,
+        role=role,
         scope="independent_export_arithmetic_not_new_biological_analysis",
         observed_at_utc=datetime.now(UTC).isoformat(),
         python=sys.version.split()[0],
@@ -351,10 +354,30 @@ def main():
         input_sha256={str(p): h for p, h in pins.items()},
         interpreter_sha256=digest(sys.executable),
     )
-    with args.out.open("x", encoding="utf-8") as stream:
-        os.chmod(args.out, 0o600)
+    with out.open("x", encoding="utf-8") as stream:
+        os.chmod(out, 0o600)
         json.dump(result, stream, indent=2)
         stream.write("\n")
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--admission", type=Path, required=True)
+    parser.add_argument("--admission-sha256", required=True)
+    parser.add_argument("--n1-sha256", required=True)
+    parser.add_argument("--role", choices=("discovery", "replication"), required=True)
+    parser.add_argument("--native-output", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+    result = receive(
+        args.admission,
+        args.role,
+        args.native_output,
+        args.out,
+        admission_sha256=args.admission_sha256,
+        n1_sha256=args.n1_sha256,
+    )
     print(
         json.dumps(
             {
