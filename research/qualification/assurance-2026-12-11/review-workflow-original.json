@@ -1,0 +1,123 @@
+{
+  "schema_version": 2,
+  "review_id": "assurance-workflow-independent-initial-2026-12-11",
+  "candidate_revision": null,
+  "candidate_binding": "Uncommitted integrator worktree; exact workflow content SHA-256 values below, not a final PR-head review.",
+  "observed_at": "2026-12-10T20:57:09.044294+00:00",
+  "scope": "Independent read-only review of new CodeQL, resolved-runtime Grype and fixed metadata release/attestation workflow source.",
+  "execution_mode": "Actual separately scoped agent source review; no hosted scan, signature or publication execution claimed.",
+  "reviewers": [
+    {
+      "agent": "/root/verification",
+      "role_ids": [
+        "R05",
+        "R06"
+      ],
+      "authorship_boundary": "Reviewer did not author either workflow. Reviewer authored A05 tests and A06 proposal, so this receipt does not independently approve those authored items."
+    }
+  ],
+  "findings": [
+    {
+      "id": "A02-CODEQL-BUNDLE-01",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "CodeQL executable provenance",
+      "evidence": [
+        "codeql-review-initial.json",
+        ".github/workflows/repository-assurance.yml",
+        "https://api.github.com/repos/github/codeql-action/releases/tags/codeql-bundle-v2.27.6"
+      ],
+      "observation": "Initial version-only tools URL was repaired to download the exact official tarball, require 696152722 bytes and SHA-256 89824352b54c92eaff54dfcd27cfada6cb579a4c09d6668eba01a32d5a63745d, and pass the checked local path to init.",
+      "interpretation": "Source-level digest-binding gap closed. Execution and query coverage remain unobserved.",
+      "recommended_action": "Receive actual matrix runs and query diagnostics on the exact candidate.",
+      "status": "resolved"
+    },
+    {
+      "id": "A06-VERIFIER-CREDENTIAL-01",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Independent attestation verification credential context",
+      "evidence": [
+        ".github/workflows/publish-hf.yml",
+        "https://github.com/edithatogo/repository-standards/blob/57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf/conductor/tracks/frontier_04_verification_harness_20261113/attestation-binding.md"
+      ],
+      "observation": "The verification step runs within hosted-assurance using the same GitHub token whose job has attestations: write and id-token: write. The pinned central contract requires verifier credentials without write scope.",
+      "interpretation": "Pinned verification logic is reused correctly, but the current credential boundary does not meet its independent-verifier contract.",
+      "recommended_action": "Separate read-only verification job in the same existing workflow; receive the exact producer artifact, fixed digest/source/workflow/run and producer attempt, with no write/id-token permission or new token.",
+      "status": "open"
+    },
+    {
+      "id": "A06-ORIGINAL-PRODUCER-01",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Immutable replay distinguishes original release source from current verification source",
+      "evidence": [
+        ".github/workflows/publish-hf.yml",
+        "tools/hf-release/pipeline.py",
+        "research/qualification/assurance-2026-12-11/a06-release-contract.md"
+      ],
+      "observation": "Pipeline reuse validates and preserves the existing provenance bytes, but the emitted subject.json records only the current SOURCE_REVISION and does not retain original provenance in the evidence artifact.",
+      "interpretation": "Remote immutability is preserved; the local artifact could be misread as a newly produced release on a later source revision.",
+      "recommended_action": "Retain validated original provenance and explicitly distinguish original release source from current verification/attestation source.",
+      "status": "open"
+    }
+  ],
+  "accepted_source_observations": [
+    "Existing workflows and schedules reused; no new credential, scheduler, scientific input registration or consumer.",
+    "CodeQL official init/analyze pin 915412ff23e8b7659517e607487dbeae018f2934 supports declared inputs; read-only actions/contents; no Code Scanning SARIF or database upload; ordinary Actions SARIF artifact retained.",
+    "CodeQL matrix targets actions, python and rust on bounded hosted runners. Rust build-mode none can execute build scripts and procedural macros, so it is not a no-code-execution claim.",
+    "Release qualification has contents-read only, no --upload, HfApi(token=False) public reads, frozen runtime CycloneDX inventory and central enforce/critical Grype action 57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf.",
+    "Hosted publication retains current-main Strict prerequisite, repository ID/name/ref, exact manifest and plan digests, fixed OIDC resource, guarded README preimage and immutable Hub read-back.",
+    "Generated subject is the actual remotely verified manifest, not an arbitrary checkout directory. Exact official attestation action 4d101475d8b20a2381f78447822ac1eab6504dd8 delegates to pinned actions/attest.",
+    "Central verification binds source repository via --repo, source/signer digest, main ref, workflow, issuer, SLSA predicate, SHA-256, hosted builder and run invocation; caller-derived expectations do not trust subject claims.",
+    "Legacy device job excludes the new metadata release; it cannot silently dispatch the old release for the new selection.",
+    "Publication failure, read-back failure and scan failure evidence are preserved. Existing pipeline retains original provenance and refuses changed immutable ordinary release objects."
+  ],
+  "adversarial_findings": [
+    "The central verifier can be invoked correctly while violating its credential assumptions; isolated write-free verification is necessary.",
+    "A replay can preserve correct remote bytes yet obscure original producer identity in a new receipt."
+  ],
+  "strongest_alternative_explanation": "Configuration and source review may look complete while the new scanners or signature boundary have never executed. This report deliberately accepts only source design claims and keeps actual-run acceptance pending.",
+  "attempted_falsification": {
+    "executed": [
+      "Compared source tool-input contracts with exact immutable upstream action files.",
+      "Compared pinned binary size/digest with the official GitHub release asset.",
+      "Traced metadata receipt to immutable Hub object SHA-256/size verification and preserved original provenance implementation.",
+      "Traced producer permissions, verifier token inheritance, event activation and legacy release dispatch boundaries."
+    ],
+    "not_executed": [
+      "New hosted CodeQL matrix",
+      "Actual Grype scan of the new inventory",
+      "Live metadata publication and signature",
+      "Positive/four negative attestation canaries"
+    ]
+  },
+  "decision": "Source review requires credential repair and original-provenance evidence clarification; actual hosted acceptance remains pending.",
+  "decision_impact": "Keep source-level A06 acceptance open; do not claim executed A02/A06/A08 completion.",
+  "limitations": [
+    "Provider default CodeQL configuration remains unobserved.",
+    "Runtime SBOM/Grype does not cover raw biological archives, provider malware exclusions or scientific accuracy.",
+    "Offline A05 recovery is an actual bounded test with invented transport, not a live rollback.",
+    "No PR188 paths, numerical/scientific tolerances, restricted data, repository files or remote resources were changed by this review.",
+    "Initial attempted actionlint path was unavailable; no independent local actionlint success claimed. Integrator reported its own successful actionlint execution."
+  ],
+  "evidence": {
+    "source_bindings": [
+      {
+        "path": ".github/workflows/publish-hf.yml",
+        "size_bytes": 44539,
+        "sha256": "84d06a13a2cc0fef644664c13ff1d4001d2d98376c30e1c5eef22d102b3c353a"
+      },
+      {
+        "path": ".github/workflows/repository-assurance.yml",
+        "size_bytes": 7639,
+        "sha256": "75165a8fd7bdc7b5168d2af2be192685f42efab971e4255ee05352de582308a8"
+      }
+    ],
+    "manifest_sha256": "bb9d3ca1feec0a16ad8ea977e96702eedaf76740a0118b4c06e1dfd7b0dc07f8",
+    "publication_plan_sha256": "e3f2d847194645d497499b6f7d46cd6effcf60233f2c86feae2e237bf4e681a9",
+    "central_revision": "57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf",
+    "publisher_sha256": "a726137e0b07f0a9f0885987457323977cd16e912111f5e5197860a03207b4a1",
+    "pipeline_sha256": "b85a8060b42aeb068891863915a07490490d187a87b5af3349830177ccecbd57"
+  }
+}

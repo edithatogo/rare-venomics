@@ -1,0 +1,534 @@
+{
+  "schema_version": 1,
+  "record_type": "independent_staged_privacy_advisory_disposition",
+  "work_package": "WP-ASSURANCE-01",
+  "reviewer": "/root/supply_chain",
+  "reviewed_at_utc": "2026-12-10T21:22:40Z",
+  "date": "2026-12-11",
+  "timezone": "Australia/Brisbane",
+  "status": "all_26_exact_advisories_reviewed_as_technical_nonidentifiers",
+  "source_scan": {
+    "path": "/workspace/scratch/7436c39a8b56/receipts/assurance-staged-privacy.log",
+    "size_bytes": 5036,
+    "sha256": "75f7fd0780ca4f2448f7cec8b95c99aa6d077732ca537089f6bca152aeaccb89",
+    "mode": "staged",
+    "gitleaks_findings": 0,
+    "presidio_advisory_findings": 26,
+    "presidio_blocking_findings": 0,
+    "files_selected": 70,
+    "files_scanned": 70,
+    "coverage_complete_for_selected_text": true,
+    "exit_code_reported_by_integrator": 0,
+    "scanner_rerun_by_reviewer": false
+  },
+  "source_bindings": [
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-input-readback.json",
+      "size_bytes": 220268,
+      "sha256": "1c7ccb96bb23591a86df62d4960e8d49f748493adc598f18d7f447cdc73a2cac",
+      "git_blob": "5d50f2dd1d8578c3f70d568f070d4e4466cf194e",
+      "staged_equals_worktree": true
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-provider-scan-coverage.json",
+      "size_bytes": 123994,
+      "sha256": "a3306ba800e621afeb5888e37664adf399e724e69c683854a886f8701c3a7d16",
+      "git_blob": "52a8013e01d53cec5c69d2c24271e094a7cb56f7",
+      "staged_equals_worktree": true
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/operations-input.json",
+      "size_bytes": 174876,
+      "sha256": "d2c738b643a0c98df7eaba323b925f8a740c1331f4adb939db2823d6d09ee711",
+      "git_blob": "375a97c662470348ec9e416da97e65888e8c4886",
+      "staged_equals_worktree": true
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/operations-original.json",
+      "size_bytes": 14590,
+      "sha256": "a86ae4771bf0c4fc60db56b0e069350634259b0e71dcb1bf673f66c2b7e200a5",
+      "git_blob": "ec636722da625816e2e577a7517a502ef3402da1",
+      "staged_equals_worktree": true
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/operations.json",
+      "size_bytes": 15252,
+      "sha256": "2269b4bdf8023413460055d3744b2938870f5e5bdf77c845fc3c0fcc26d1f69c",
+      "git_blob": "fb959867fe4237b005d6a03f929c12cb9756abe8",
+      "staged_equals_worktree": true
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/review-a07-final.json",
+      "size_bytes": 4217,
+      "sha256": "ceafc336c97f3feef25e417a89f2d59dadaf1ab0e217da6df0980ff3cf4df3c1",
+      "git_blob": "b460f9dc612e11d36069d0fee9ae1a38f51f01fd",
+      "staged_equals_worktree": true
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/review-fair-projection.json",
+      "size_bytes": 4887,
+      "sha256": "65644d21e3393b94bbd3346441bf7cdea96e2c405ebe9681844106f76057c457",
+      "git_blob": "c95533a2fd370d9bf11c7d4a5a02f4c808459b65",
+      "staged_equals_worktree": true
+    },
+    {
+      "path": "research/releases/2026-12-11-assurance-metadata/croissant.json",
+      "size_bytes": 26016,
+      "sha256": "6b9ffcc0f18513c988880c0002e29a3c74e205b64212052ea69c2065623680d0",
+      "git_blob": "157cfda4431563249a9199deb19c72dc635f1fe1",
+      "staged_equals_worktree": true
+    },
+    {
+      "path": "research/releases/2026-12-11-assurance-metadata/release-inventory.json",
+      "size_bytes": 19453,
+      "sha256": "b788073278113803d1a78619c73ee6731d75ddc60f26b4238b4796e4a924384d",
+      "git_blob": "61978a01ea1b9c1d9ad5d511542a7e79d141ef03",
+      "staged_equals_worktree": true
+    }
+  ],
+  "semantic_counts": {
+    "public_object_byte_size": 10,
+    "github_actions_workflow_identifier": 14,
+    "manifest_object_byte_sum": 2
+  },
+  "detector_counts": {
+    "AU_MEDICARE": 6,
+    "AU_TFN": 20
+  },
+  "hash_value_lines_flagged": 0,
+  "raw_flagged_values_reproduced": false,
+  "findings": [
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-input-readback.json",
+      "line": 2528,
+      "entity": "AU_MEDICARE",
+      "count": 1,
+      "field": "size_bytes",
+      "disposition": "reviewed_technical_nonidentifier",
+      "semantic_category": "public_object_byte_size",
+      "evidence": {
+        "object_reference": "bronze/geo/GSE199836/GSE199836_RAW.tar",
+        "manifest_paths": [
+          "research/releases/2026-12-08-methylation-originals-wave1/manifest.json"
+        ],
+        "declared_size_and_any_adjacent_hash_match": true
+      }
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-input-readback.json",
+      "line": 2559,
+      "entity": "AU_MEDICARE",
+      "count": 1,
+      "field": "size_bytes",
+      "disposition": "reviewed_technical_nonidentifier",
+      "semantic_category": "public_object_byte_size",
+      "evidence": {
+        "object_reference": "bronze/geo/GSE199836/GSE199836_RAW.tar",
+        "manifest_paths": [
+          "research/releases/2026-12-08-methylation-originals-wave1/manifest.json"
+        ],
+        "declared_size_and_any_adjacent_hash_match": true
+      }
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-input-readback.json",
+      "line": 2976,
+      "entity": "AU_TFN",
+      "count": 1,
+      "field": "size_bytes",
+      "disposition": "reviewed_technical_nonidentifier",
+      "semantic_category": "public_object_byte_size",
+      "evidence": {
+        "object_reference": "bronze/geo/GSE92577/GSE92577_RAW.tar",
+        "manifest_paths": [
+          "research/releases/2026-12-09-methylation-originals-wave4/manifest.json"
+        ],
+        "declared_size_and_any_adjacent_hash_match": true
+      }
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-input-readback.json",
+      "line": 2982,
+      "entity": "AU_TFN",
+      "count": 1,
+      "field": "size_bytes",
+      "disposition": "reviewed_technical_nonidentifier",
+      "semantic_category": "public_object_byte_size",
+      "evidence": {
+        "object_reference": "bronze/geo/GSE92579/GSE92579_RAW.tar",
+        "manifest_paths": [
+          "research/releases/2026-12-09-methylation-originals-wave4/manifest.json"
+        ],
+        "declared_size_and_any_adjacent_hash_match": true
+      }
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-input-readback.json",
+      "line": 3061,
+      "entity": "AU_TFN",
+      "count": 1,
+      "field": "size_bytes",
+      "disposition": "reviewed_technical_nonidentifier",
+      "semantic_category": "public_object_byte_size",
+      "evidence": {
+        "object_reference": "bronze/geo/GSE92577/GSE92577_RAW.tar",
+        "manifest_paths": [
+          "research/releases/2026-12-09-methylation-originals-wave4/manifest.json"
+        ],
+        "declared_size_and_any_adjacent_hash_match": true
+      }
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-input-readback.json",
+      "line": 3069,
+      "entity": "AU_TFN",
+      "count": 1,
+      "field": "size_bytes",
+      "disposition": "reviewed_technical_nonidentifier",
+      "semantic_category": "public_object_byte_size",
+      "evidence": {
+        "object_reference": "bronze/geo/GSE92579/GSE92579_RAW.tar",
+        "manifest_paths": [
+          "research/releases/2026-12-09-methylation-originals-wave4/manifest.json"
+        ],
+        "declared_size_and_any_adjacent_hash_match": true
+      }
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-provider-scan-coverage.json",
+      "line": 1501,
+      "entity": "AU_MEDICARE",
+      "count": 1,
+      "field": "size_bytes",
+      "disposition": "reviewed_technical_nonidentifier",
+      "semantic_category": "public_object_byte_size",
+      "evidence": {
+        "object_reference": "bronze/geo/GSE199836/GSE199836_RAW.tar",
+        "manifest_paths": [
+          "research/releases/2026-12-08-methylation-originals-wave1/manifest.json"
+        ],
+        "declared_size_and_any_adjacent_hash_match": true
+      }
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-provider-scan-coverage.json",
+      "line": 2201,
+      "entity": "AU_TFN",
+      "count": 1,
+      "field": "size_bytes",
+      "disposition": "reviewed_technical_nonidentifier",
+      "semantic_category": "public_object_byte_size",
+      "evidence": {
+        "object_reference": "bronze/geo/GSE92577/GSE92577_RAW.tar",
+        "manifest_paths": [
+          "research/releases/2026-12-09-methylation-originals-wave4/manifest.json"
+        ],
+        "declared_size_and_any_adjacent_hash_match": true
+      }
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-provider-scan-coverage.json",
+      "line": 2221,
+      "entity": "AU_TFN",
+      "count": 1,
+      "field": "size_bytes",
+      "disposition": "reviewed_technical_nonidentifier",
+      "semantic_category": "public_object_byte_size",
+      "evidence": {
+        "object_reference": "bronze/geo/GSE92579/GSE92579_RAW.tar",
+        "manifest_paths": [
+          "research/releases/2026-12-09-methylation-originals-wave4/manifest.json"
+        ],
+        "declared_size_and_any_adjacent_hash_match": true
+      }
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/operations-input.json",
+      "line": 1152,
+      "entity": "AU_TFN",
+      "count": 1,
+      "field": "workflow_id",
+      "disposition": "reviewed_technical_nonidentifier",
+      "semantic_category": "github_actions_workflow_identifier",
+      "evidence": {
+        "provider_source": "research/qualification/assurance-2026-12-11/operations-input.json",
+        "public_workflow_paths": [
+          ".github/workflows/native-qc-export-replay.yml"
+        ],
+        "matches_captured_provider_workflow_identity": true
+      }
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/operations-input.json",
+      "line": 1200,
+      "entity": "AU_TFN",
+      "count": 1,
+      "field": "workflow_id",
+      "disposition": "reviewed_technical_nonidentifier",
+      "semantic_category": "github_actions_workflow_identifier",
+      "evidence": {
+        "provider_source": "research/qualification/assurance-2026-12-11/operations-input.json",
+        "public_workflow_paths": [
+          ".github/workflows/model-reference-replay.yml"
+        ],
+        "matches_captured_provider_workflow_identity": true
+      }
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/operations-input.json",
+      "line": 2512,
+      "entity": "AU_TFN",
+      "count": 1,
+      "field": "workflow_id",
+      "disposition": "reviewed_technical_nonidentifier",
+      "semantic_category": "github_actions_workflow_identifier",
+      "evidence": {
+        "provider_source": "research/qualification/assurance-2026-12-11/operations-input.json",
+        "public_workflow_paths": [
+          ".github/workflows/native-qc-export-replay.yml"
+        ],
+        "matches_captured_provider_workflow_identity": true
+      }
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/operations-input.json",
+      "line": 2736,
+      "entity": "AU_TFN",
+      "count": 1,
+      "field": "workflow_id",
+      "disposition": "reviewed_technical_nonidentifier",
+      "semantic_category": "github_actions_workflow_identifier",
+      "evidence": {
+        "provider_source": "research/qualification/assurance-2026-12-11/operations-input.json",
+        "public_workflow_paths": [
+          ".github/workflows/model-reference-replay.yml"
+        ],
+        "matches_captured_provider_workflow_identity": true
+      }
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/operations-input.json",
+      "line": 2752,
+      "entity": "AU_TFN",
+      "count": 1,
+      "field": "workflow_id",
+      "disposition": "reviewed_technical_nonidentifier",
+      "semantic_category": "github_actions_workflow_identifier",
+      "evidence": {
+        "provider_source": "research/qualification/assurance-2026-12-11/operations-input.json",
+        "public_workflow_paths": [
+          ".github/workflows/native-qc-export-replay.yml"
+        ],
+        "matches_captured_provider_workflow_identity": true
+      }
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/operations-input.json",
+      "line": 3296,
+      "entity": "AU_TFN",
+      "count": 1,
+      "field": "workflow_id",
+      "disposition": "reviewed_technical_nonidentifier",
+      "semantic_category": "github_actions_workflow_identifier",
+      "evidence": {
+        "provider_source": "research/qualification/assurance-2026-12-11/operations-input.json",
+        "public_workflow_paths": [
+          ".github/workflows/native-qc-export-replay.yml"
+        ],
+        "matches_captured_provider_workflow_identity": true
+      }
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/operations-input.json",
+      "line": 3776,
+      "entity": "AU_TFN",
+      "count": 1,
+      "field": "workflow_id",
+      "disposition": "reviewed_technical_nonidentifier",
+      "semantic_category": "github_actions_workflow_identifier",
+      "evidence": {
+        "provider_source": "research/qualification/assurance-2026-12-11/operations-input.json",
+        "public_workflow_paths": [
+          ".github/workflows/model-reference-replay.yml"
+        ],
+        "matches_captured_provider_workflow_identity": true
+      }
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/operations-input.json",
+      "line": 3936,
+      "entity": "AU_TFN",
+      "count": 1,
+      "field": "workflow_id",
+      "disposition": "reviewed_technical_nonidentifier",
+      "semantic_category": "github_actions_workflow_identifier",
+      "evidence": {
+        "provider_source": "research/qualification/assurance-2026-12-11/operations-input.json",
+        "public_workflow_paths": [
+          ".github/workflows/model-reference-replay.yml"
+        ],
+        "matches_captured_provider_workflow_identity": true
+      }
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/operations-original.json",
+      "line": 173,
+      "entity": "AU_TFN",
+      "count": 1,
+      "field": "workflow_id",
+      "disposition": "reviewed_technical_nonidentifier",
+      "semantic_category": "github_actions_workflow_identifier",
+      "evidence": {
+        "provider_source": "research/qualification/assurance-2026-12-11/operations-input.json",
+        "public_workflow_paths": [
+          ".github/workflows/model-reference-replay.yml"
+        ],
+        "matches_captured_provider_workflow_identity": true
+      }
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/operations-original.json",
+      "line": 275,
+      "entity": "AU_TFN",
+      "count": 1,
+      "field": "workflow_id",
+      "disposition": "reviewed_technical_nonidentifier",
+      "semantic_category": "github_actions_workflow_identifier",
+      "evidence": {
+        "provider_source": "research/qualification/assurance-2026-12-11/operations-input.json",
+        "public_workflow_paths": [
+          ".github/workflows/native-qc-export-replay.yml"
+        ],
+        "matches_captured_provider_workflow_identity": true
+      }
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/operations.json",
+      "line": 177,
+      "entity": "AU_TFN",
+      "count": 1,
+      "field": "workflow_id",
+      "disposition": "reviewed_technical_nonidentifier",
+      "semantic_category": "github_actions_workflow_identifier",
+      "evidence": {
+        "provider_source": "research/qualification/assurance-2026-12-11/operations-input.json",
+        "public_workflow_paths": [
+          ".github/workflows/model-reference-replay.yml"
+        ],
+        "matches_captured_provider_workflow_identity": true
+      }
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/operations.json",
+      "line": 282,
+      "entity": "AU_TFN",
+      "count": 1,
+      "field": "workflow_id",
+      "disposition": "reviewed_technical_nonidentifier",
+      "semantic_category": "github_actions_workflow_identifier",
+      "evidence": {
+        "provider_source": "research/qualification/assurance-2026-12-11/operations-input.json",
+        "public_workflow_paths": [
+          ".github/workflows/native-qc-export-replay.yml"
+        ],
+        "matches_captured_provider_workflow_identity": true
+      }
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/review-a07-final.json",
+      "line": 72,
+      "entity": "AU_TFN",
+      "count": 1,
+      "field": "workflow_id",
+      "disposition": "reviewed_technical_nonidentifier",
+      "semantic_category": "github_actions_workflow_identifier",
+      "evidence": {
+        "provider_source": "research/qualification/assurance-2026-12-11/operations-input.json",
+        "public_workflow_paths": [
+          ".github/workflows/model-reference-replay.yml"
+        ],
+        "matches_captured_provider_workflow_identity": true
+      }
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/review-a07-final.json",
+      "line": 84,
+      "entity": "AU_TFN",
+      "count": 1,
+      "field": "workflow_id",
+      "disposition": "reviewed_technical_nonidentifier",
+      "semantic_category": "github_actions_workflow_identifier",
+      "evidence": {
+        "provider_source": "research/qualification/assurance-2026-12-11/operations-input.json",
+        "public_workflow_paths": [
+          ".github/workflows/native-qc-export-replay.yml"
+        ],
+        "matches_captured_provider_workflow_identity": true
+      }
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/review-fair-projection.json",
+      "line": 82,
+      "entity": "AU_MEDICARE",
+      "count": 1,
+      "field": "size_bytes",
+      "disposition": "reviewed_technical_nonidentifier",
+      "semantic_category": "public_object_byte_size",
+      "evidence": {
+        "object_reference": "bronze/geo/GSE199836/GSE199836_RAW.tar",
+        "manifest_paths": [
+          "research/releases/2026-12-08-methylation-originals-wave1/manifest.json"
+        ],
+        "declared_size_and_any_adjacent_hash_match": true
+      }
+    },
+    {
+      "path": "research/releases/2026-12-11-assurance-metadata/croissant.json",
+      "line": 329,
+      "entity": "AU_MEDICARE",
+      "count": 1,
+      "field": "releases/declared_bytes",
+      "disposition": "reviewed_technical_nonidentifier",
+      "semantic_category": "manifest_object_byte_sum",
+      "evidence": {
+        "release_id": "2026-12-09-methylation-originals-wave4",
+        "source_manifest": {
+          "path": "research/releases/2026-12-09-methylation-originals-wave4/manifest.json",
+          "sha256": "107634c1797d06085b57c0394b6e03f85e8d01f9e50141c1ae96a665839e0c39"
+        },
+        "sum_recomputed_from_registered_manifest": true
+      }
+    },
+    {
+      "path": "research/releases/2026-12-11-assurance-metadata/release-inventory.json",
+      "line": 219,
+      "entity": "AU_MEDICARE",
+      "count": 1,
+      "field": "declared_bytes",
+      "disposition": "reviewed_technical_nonidentifier",
+      "semantic_category": "manifest_object_byte_sum",
+      "evidence": {
+        "release_id": "2026-12-09-methylation-originals-wave4",
+        "source_manifest": {
+          "path": "research/releases/2026-12-09-methylation-originals-wave4/manifest.json",
+          "sha256": "107634c1797d06085b57c0394b6e03f85e8d01f9e50141c1ae96a665839e0c39"
+        },
+        "sum_recomputed_from_registered_manifest": true
+      }
+    }
+  ],
+  "decision": "Retain the original scan and its26 advisory findings. Each flagged value is a non-personal byte measurement or public GitHub Actions workflow identifier with corroborating source metadata. No redaction, suppression, allowlist or scanner rule change is needed for these exact findings.",
+  "changes_made": {
+    "source_files": false,
+    "scientific_data": false,
+    "scanner_policy": false,
+    "suppression_or_allowlist": false,
+    "remote_write": false
+  },
+  "limits": [
+    "This is a semantic disposition of the26 exact lines in9 source-bound staged JSON files, not a new full-repository scan.",
+    "The70/70 coverage is the scanner-reported selected text scope; images, LFS payloads, binary documents, submodules and runtime data remain outside that scope.",
+    "The baseline does not establish anonymity or assess all names, addresses, clinical narratives or re-identification risk.",
+    "No human identifier values or private scientific payloads were inspected as part of this disposition."
+  ]
+}

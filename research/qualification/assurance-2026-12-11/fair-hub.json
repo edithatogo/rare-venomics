@@ -1,0 +1,373 @@
+{
+  "schema_version": 1,
+  "record_type": "fair_hub_assurance_qualification",
+  "reviewed_on": "2026-12-11",
+  "timezone": "Australia/Brisbane",
+  "author_context": "/root/fair_hub",
+  "source_revision": "97cdfe1d05c004f2b516219c934961b84e823315",
+  "software_metadata_received_source": "6074b9fb3fa28931b7521069782aab98ae49dde1",
+  "candidate_status": "prepared; integrated hosted and independent receiving remain required",
+  "publications_performed": false,
+  "private_scientific_data_read": false,
+  "fair": {
+    "central_policy_revision": "57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf",
+    "central_assessment": "requested; this evidence does not self-promote registry or owner acceptance",
+    "howfairis_version": "0.14.2",
+    "exact_source_assessment": {
+      "repository": true,
+      "license": true,
+      "registry": false,
+      "citation": true,
+      "checklist": false,
+      "calculated_parts": 3,
+      "possible_parts": 5,
+      "raw_exit_code": 1,
+      "exit_reason": "missing FAIR badge call-to-action; full assessment completed",
+      "hosted": false,
+      "source_revision": "6074b9fb3fa28931b7521069782aab98ae49dde1"
+    },
+    "historical_hosted_assessments": [
+      {
+        "run": 48638367937,
+        "scope": "pre207defaultbranchbaseline",
+        "parts": 2,
+        "possible": 5,
+        "raw_conclusion": "failure"
+      },
+      {
+        "run": 48642702753,
+        "scope": "PR207 receiving main",
+        "raw_conclusion": "failure",
+        "reason": "HTTP403 querying default branch; no score"
+      }
+    ],
+    "citation_schema": "Official CFF 1.2.0 schema 396f738 validated;four missing-required fixtures rejected",
+    "codemeta": "Exact 3.0 context 19a4de2 expanded with PyLD3.3.0; unknown context rejected",
+    "ardc": {
+      "version": "0.2",
+      "source": "https://github.com/ardc-fair-checklist/ardc-fair-checklist.github.io/blob/c5b7c692279c3371c9a7bebc20c1f668517be422/pages/v0.2/questions.json",
+      "source_sha256": "bada6cfc6af93e34267bb4e9651efedae361e69db7398159998ce9baedb917a5",
+      "answers": [
+        {
+          "question": "f:q0",
+          "answer": "f:q0:a2",
+          "label": "No, the software is published on a platform with minimal Search Engine Optimization",
+          "evidence": "Public GitHub metadata; no package-manager/registry SEO acceptance observed."
+        },
+        {
+          "question": "f:q1",
+          "answer": "f:q1:a1",
+          "label": "Yes for at least some of the identifiers",
+          "evidence": "Canonical repository URL, numeric ID and immutable source revision identify this software."
+        },
+        {
+          "question": "a:q0",
+          "answer": "a:q0:a3",
+          "label": "Yes for at least some of the identifiers",
+          "evidence": "Public exact source commit is retrievable."
+        },
+        {
+          "question": "a:q1",
+          "answer": "a:q1:a0",
+          "label": "Maybe",
+          "evidence": "Immutable Git SHA is exact, but archival persistence after repository loss is not established."
+        },
+        {
+          "question": "a:q2",
+          "answer": "a:q2:a1",
+          "label": "Yes",
+          "evidence": "HTTPS and Git are open retrieval protocols."
+        },
+        {
+          "question": "a:q3",
+          "answer": "a:q3:a1",
+          "label": "Yes, or the software is openly available",
+          "evidence": "Public source; authenticated provider access exists separately."
+        },
+        {
+          "question": "a:q4",
+          "answer": "a:q4:a2",
+          "label": "Yes, the metadata includes a unique identifier to reference the software",
+          "evidence": "CFF and CodeMeta contain the canonical software URL; no invented persistent DOI."
+        },
+        {
+          "question": "i:q0",
+          "answer": "i:q0:a3",
+          "label": "As previous answer, and additionally the formats are common for the domain",
+          "evidence": "Documented JSON/TSV/CSV and domain genomic exchange contracts."
+        },
+        {
+          "question": "i:q1",
+          "answer": null,
+          "label": null,
+          "evidence": "Immutable Git revisions identify exact source snapshots. No evidence establishes an incremented software version at every release, so none of the ARDC answer options is selected and no score is assigned.",
+          "status": "unassessed_release_version_increment_not_established"
+        },
+        {
+          "question": "i:q2",
+          "answer": "i:q2:a1",
+          "label": "The metadata includes the names of the dependencies",
+          "evidence": "Locked named dependencies; complete URI-based machine dependency metadata across all native platforms not established."
+        },
+        {
+          "question": "i:q3",
+          "answer": "i:q3:a1",
+          "label": "The metadata includes at least some URI links to related software",
+          "evidence": "Source documentation links related method repositories; no new semantic ontology qualification."
+        },
+        {
+          "question": "i:q4",
+          "answer": "i:q4:a1",
+          "label": "The metadata includes at least some URI links to related data",
+          "evidence": "Documented dataset and source-manifest links; metadata projection does not qualify every scientific relation."
+        },
+        {
+          "question": "r:q0",
+          "answer": "r:q0:a1",
+          "label": "Yes, the software can be compiled using information bundled with the software sources",
+          "evidence": "Existing locked hosted builds and native-hook execution are observed; private science and devices retain separate gates."
+        },
+        {
+          "question": "r:q1",
+          "answer": "r:q1:a2",
+          "label": "Yes, as previous answer, and additionally the software includes documentation",
+          "evidence": "Public source, build/use documentation and tests; no distributable Python package or package registry release claimed."
+        },
+        {
+          "question": "r:q2",
+          "answer": "r:q2:a3",
+          "label": "As previous answer, and additionally, the license is machine-readable",
+          "evidence": "Apache-2.0 project code with schema-valid CFF and expanded CodeMeta licence. Data terms remain source-specific."
+        }
+      ],
+      "external_submission": false,
+      "score_claim": false,
+      "review_scope": "actual separate agent context for PR207 CFF/CodeMeta and manual checklist; same context authored the A08 projection, requiring separate integration review",
+      "review_correction": {
+        "reviewer": "supply_chain",
+        "question": "i:q1",
+        "previous_answer": "i:q1:a1",
+        "reason": "A Git SHA is an exact source identifier, not evidence of an incremented software release version. The selected answer was withdrawn; the immutable revision remains a separate fact."
+      }
+    }
+  },
+  "pyopensci": {
+    "scope": "guidance applied to existing operational Python scripts; not an independently distributed scientific Python package",
+    "packaging": "tools/hf-release has [tool.uv]package = false and frozen dependencies; no wheel or PyPI publication invented",
+    "documentation": "tools/hf-release/README.md documents install,dryrun,source identity,permissions,publication/readback and failures",
+    "tests": "existing harness and publisher tests plus seven risk-targeted metadata tests; no pyOpenSci peer-review acceptance",
+    "licence_citation": "Apache-2.0 code, CFF and CodeMeta qualified; source data terms separate",
+    "decision": "No external submission or automatic badge. Reassess only if an actual reusable distribution is proposed.",
+    "source": "https://www.pyopensci.org/software-peer-review/about/package-scope.html"
+  },
+  "hub": {
+    "revision": "c6087dabbe1b82aa214d73f6dab1fb4985c90521",
+    "visibility": "public",
+    "gated": false,
+    "viewer": false,
+    "license": "other/source-specific",
+    "input_releases_verified": 30,
+    "declared_object_entries": 220,
+    "unique_current_payload_paths": 209,
+    "verification_method_counts": {
+      "download_sha256": 171,
+      "lfs_sha256": 78
+    },
+    "fresh_raw_original_download": false,
+    "provider_scan_counts": {
+      "safe": 201,
+      "unscanned": 8
+    },
+    "unscanned_objects": 8,
+    "at_least2GB_unscanned": 7,
+    "smaller_unscanned": 1,
+    "card_preimage": {
+      "size_bytes": 7098,
+      "sha256": "aaa8a8852f0f86be5b7532bfd94f05339b36ea6994da77ec38e81dc681d6dbb4"
+    },
+    "expanded_catalogue": {
+      "accessions": 35,
+      "memberships": 3605,
+      "distinct_assays": 3538,
+      "file_records": 5535,
+      "requests": 138,
+      "failed_accessions": 0,
+      "independent_people_or_cohorts": "not inferred"
+    },
+    "croissant": {
+      "format": "1.1",
+      "validator": "mlcroissant 1.1.1",
+      "rows_loaded": 30,
+      "schema_errors": 0,
+      "warnings": [
+        "datePublished absent before actual publication",
+        "version absent; immutable Hub revision retained as identifier"
+      ],
+      "raw_loader": false,
+      "fields": "eight allowlisted release metadata fields"
+    },
+    "biocroissant": {
+      "source_commit": "96ea8442268eee08a35e28e5736a8c418fc5e70a",
+      "schema": "skeleton/no actual schema files",
+      "validator": "skeleton/no implementation",
+      "decision": "extension not available; no fabricated conformance"
+    },
+    "fuji": {
+      "decision": "optional externalassessment deferred; no verified persistent archive identifier or public hosted projection yet; no submission performed",
+      "required_gate": false
+    },
+    "model_loading": {
+      "current_consumer": "Pinned input verifier and offline output scorer; no admitted model loader",
+      "actual_tests": 5,
+      "scope": "Wrong, missing, extra or symlinked assets and changed runtime, prompt or generation rejected",
+      "limitations": "Not actual safetensors parsing, model inference, malware or clinical qualification"
+    },
+    "archive_coverage": "Retain actual selected40 TAR/IDAT preflight and bounds; no full original collection antivirus scan claim. Eight provider unscanned objects remain unresolved coverage.",
+    "publication_route": "Existing pipeline.py publish-inputs with fixed metadata-only publication-plan.json and no consumers; canonical scientific input registry unchanged. Standalone publisher upload correctly rejects replacement fields."
+  },
+  "focused_checks": {
+    "metadata_unittests": 7,
+    "metadata_subcases": "Complete families; stale, failed or mismatched sources; payload changes; private-field minimisation; CLI overwrite preservation",
+    "existing_asset_tests": 5,
+    "ruff": "pass",
+    "pyright": "zero errors, zero warnings",
+    "coverage": {
+      "covered_lines": 45,
+      "num_statements": 46,
+      "percent_covered": 96.55172413793103,
+      "percent_covered_display": "97",
+      "missing_lines": 1,
+      "excluded_lines": 0,
+      "percent_statements_covered": 97.82608695652173,
+      "percent_statements_covered_display": "98",
+      "num_branches": 12,
+      "num_partial_branches": 1,
+      "covered_branches": 11,
+      "missing_branches": 1,
+      "percent_branches_covered": 91.66666666666667,
+      "percent_branches_covered_display": "92"
+    },
+    "publisher_dry_run": {
+      "verified_local_objects": 6,
+      "remote_objects": 0,
+      "status": "dry_run_verified"
+    },
+    "guarded_notice_regression_tests": 1,
+    "fixed_publication_plan": {
+      "status": "validated_one_release_no_consumers",
+      "path": "research/releases/2026-12-11-assurance-metadata/publication-plan.json",
+      "sha256": "e3f2d847194645d497499b6f7d46cd6effcf60233f2c86feae2e237bf4e681a9",
+      "observed_readme_preimage": "matches reviewed replacement pin",
+      "current_base_pipeline_dryrun": "pending integrated hosted source checkout; no local source guard bypass"
+    }
+  },
+  "remaining": [
+    "Exact integrated candidate and current-main hosted receipt, independent review and metadata publication/readback.",
+    "Actual whole-collection malware scan coverage for eight provider-unscanned objects; no provider setting or safe claim.",
+    "Hosted exact-source howfairis receipt; local 3/5 does not replace hosted 403 failure.",
+    "Optional registry, PID, external assessment and unimplemented BioCroissant extension are not invented."
+  ],
+  "primary_sources": [
+    "https://github.com/fair-software/howfairis/blob/f30207b84deef32935a5d0dabf1386a589c808d4/howfairis/repo.py",
+    "https://github.com/fair-software/howfairis-github-action/blob/4c11146488125aa6e1531184eed51d781bcd5871/action.yml",
+    "https://github.com/citation-file-format/citation-file-format/blob/396f738fb025b1d8acdb02a56ffc923f95dc8999/schema.json",
+    "https://github.com/codemeta/codemeta/blob/19a4de2deb55ab7c907984bc9333f45eb5f50412/codemeta.jsonld",
+    "https://github.com/mlcommons/croissant/tree/5d3c11907c9264a1bc4d2d37b5c38b21c99dfa18",
+    "https://github.com/mlcommons/BioCroissant/blob/96ea8442268eee08a35e28e5736a8c418fc5e70a/schema/README.md",
+    "https://github.com/mlcommons/BioCroissant/blob/96ea8442268eee08a35e28e5736a8c418fc5e70a/src/biocroissant/validation/README.md",
+    "https://huggingface.co/docs/hub/security-malware",
+    "https://www.f-uji.net/index.php?action=methods"
+  ],
+  "evidence_files": [
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-croissant-validation.json",
+      "size_bytes": 2330,
+      "sha256": "4a9c2cef7598a68fd354fe56258e713ebe78a3140320ec27c83c887e70d8a257"
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-howfairis-environment.json",
+      "size_bytes": 429,
+      "sha256": "decdd46856b2fc338a93c353e2f895a5f0dbdd950f3ef90b1410318b402c0134"
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-howfairis-exact.json",
+      "size_bytes": 944,
+      "sha256": "96124208416d9887a08529bbdd7db8994326ddadd506ab7983cf7a13b78159d0"
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-howfairis-exact.log",
+      "size_bytes": 1058,
+      "sha256": "574e2ef7614e81f5da9bae25496cda67b461070495e776810bf77781f6959f74"
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-input-readback.json",
+      "size_bytes": 220268,
+      "sha256": "1c7ccb96bb23591a86df62d4960e8d49f748493adc598f18d7f447cdc73a2cac"
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-metadata-dryrun.json",
+      "size_bytes": 1874,
+      "sha256": "1e6f3099d3ef09247d1f5151764d06a62a7c7bf9b737e788dc77cff1bd310a80"
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-provider-scan-coverage.json",
+      "size_bytes": 123994,
+      "sha256": "a3306ba800e621afeb5888e37664adf399e724e69c683854a886f8701c3a7d16"
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-retained-attempts.json",
+      "size_bytes": 2129,
+      "sha256": "22e40dbbeb44a4c1cc7cc4361193b63feb0867397619bf7009a7f63002318160"
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-software-metadata-validation.json",
+      "size_bytes": 2709,
+      "sha256": "f8b8b06cb76ffcd30f7d48f4bffee5407d4bfccdba07f02102d7cc93ef5c7849"
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-source-pins.json",
+      "size_bytes": 1837,
+      "sha256": "bb15816cbdef4a4ead2ceeb71d0f382c26790c909253febb63b01479c6d0da03"
+    },
+    {
+      "path": "research/releases/2026-12-11-assurance-metadata/NOTICE.md",
+      "size_bytes": 1443,
+      "sha256": "c0e31ff23fa62c3017ee3e67f68d3f94f511ca8774f8915b11188b60bb671d2f"
+    },
+    {
+      "path": "research/releases/2026-12-11-assurance-metadata/README.md",
+      "size_bytes": 7631,
+      "sha256": "9406e9514eddc3fe5d15d1fbc79deb90b4984bee958be2593fb1562524ff0982"
+    },
+    {
+      "path": "research/releases/2026-12-11-assurance-metadata/croissant.json",
+      "size_bytes": 26016,
+      "sha256": "6b9ffcc0f18513c988880c0002e29a3c74e205b64212052ea69c2065623680d0"
+    },
+    {
+      "path": "research/releases/2026-12-11-assurance-metadata/manifest.json",
+      "size_bytes": 2340,
+      "sha256": "bb9d3ca1feec0a16ad8ea977e96702eedaf76740a0118b4c06e1dfd7b0dc07f8"
+    },
+    {
+      "path": "research/releases/2026-12-11-assurance-metadata/publication-plan.json",
+      "size_bytes": 646,
+      "sha256": "e3f2d847194645d497499b6f7d46cd6effcf60233f2c86feae2e237bf4e681a9"
+    },
+    {
+      "path": "research/releases/2026-12-11-assurance-metadata/release-inventory.json",
+      "size_bytes": 19453,
+      "sha256": "b788073278113803d1a78619c73ee6731d75ddc60f26b4238b4796e4a924384d"
+    },
+    {
+      "path": "scripts/assurance_metadata.py",
+      "size_bytes": 7331,
+      "sha256": "9efa42524a9e0ba6911180e8b8c2834bfab236d4cef69c4a2c5a6ae0e41909f0"
+    },
+    {
+      "path": "scripts/tests/test_assurance_metadata.py",
+      "size_bytes": 7057,
+      "sha256": "ab42e6f3fa053e1d4e107ac1a73255703a857349adc45b0e637ac3feadbf836f"
+    }
+  ]
+}

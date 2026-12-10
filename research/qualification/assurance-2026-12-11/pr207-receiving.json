@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "status": "received_with_retained_advisory_failure",
+  "observed_at": "2026-12-10 20:45:57 UTC",
+  "repository": "edithatogo/rare-venomics",
+  "repository_id": 1467227964,
+  "pull_request": {
+    "number": 207,
+    "url": "https://github.com/edithatogo/rare-venomics/pull/207",
+    "head": "cd32676b25f169887c69c364bca3c51063f11733",
+    "base": "97cdfe1d05c004f2b516219c934961b84e823315",
+    "merge_commit": "6074b9fb3fa28931b7521069782aab98ae49dde1",
+    "merged_at": "2026-12-10T20:40:40Z"
+  },
+  "receiving_commit": "6074b9fb3fa28931b7521069782aab98ae49dde1",
+  "observed_main": "6074b9fb3fa28931b7521069782aab98ae49dde1",
+  "tree": "d367f44b8821168305f3ed4393d87e8774a9c8bf",
+  "changed_blobs": [
+    {
+      "path": ".github/workflows/fair-software.yml",
+      "git_blob": "7bb0eed8725b29da7f4fa2b4571d91e6bb3928a9",
+      "status": "added"
+    },
+    {
+      "path": "CITATION.cff",
+      "git_blob": "f06715b14ef6c262f5b76ea68c3eb780a6014b1c",
+      "status": "added"
+    },
+    {
+      "path": "README.md",
+      "git_blob": "1e9de0b557c797290b757dd8092efa1751179755",
+      "status": "modified"
+    },
+    {
+      "path": "codemeta.json",
+      "git_blob": "179cfae467b1352c188eb2b0d06626540550f3a3",
+      "status": "added"
+    },
+    {
+      "path": "conductor/tracks/t00-assurance/index.md",
+      "git_blob": "ab6c72772f0d65da3906a2bbc7d348b2d100165c",
+      "status": "modified"
+    },
+    {
+      "path": "conductor/tracks/t00-governance/index.md",
+      "git_blob": "eb4799b68f9bef305c6f9931eacceb466a970408",
+      "status": "modified"
+    },
+    {
+      "path": "conductor/tracks/t00-governance/plan.md",
+      "git_blob": "52da4dfbccfc24e6cb639e022b16e8f177292771",
+      "status": "modified"
+    },
+    {
+      "path": "conductor/tracks/t01-sources/index.md",
+      "git_blob": "21ad404e16d57ba9885da44410fb6299eb4475f6",
+      "status": "modified"
+    },
+    {
+      "path": "conductor/tracks/t01-sources/plan.md",
+      "git_blob": "b4145f2bc59bbeef5d7ccfcc268f798944edb213",
+      "status": "modified"
+    },
+    {
+      "path": "research/qualification/t00-t01-reconciliation-2026-12-11.json",
+      "git_blob": "31157df08bbfb76ae519d4bd986878ca7bf41ffa",
+      "status": "added"
+    },
+    {
+      "path": "research/qualification/t00-t01-reconciliation-2026-12-11.md",
+      "git_blob": "8374d224cb7f7ee760f5062775e47481204c4193",
+      "status": "added"
+    }
+  ],
+  "required_candidate_checks": [
+    {
+      "name": "strict-verification",
+      "check_run_id": 149492369698,
+      "app_id": 15368,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "privacy-and-secrets",
+      "check_run_id": 149492370350,
+      "app_id": 15368,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "dependency-review",
+      "check_run_id": 149492370395,
+      "app_id": 15368,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "codecov/patch",
+      "check_run_id": 149495977752,
+      "app_id": 254,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "required_settings": {
+    "ruleset_id": 28329335,
+    "enforcement": "active",
+    "ref_targets": {
+      "exclude": [],
+      "include": [
+        "refs/heads/main"
+      ]
+    },
+    "bypass_actors": [],
+    "current_user_can_bypass": "never",
+    "rules": [
+      {
+        "type": "deletion"
+      },
+      {
+        "type": "non_fast_forward"
+      },
+      {
+        "type": "pull_request",
+        "parameters": {
+          "required_approving_review_count": 0,
+          "dismiss_stale_reviews_on_push": false,
+          "required_reviewers": [],
+          "require_code_owner_review": false,
+          "require_last_push_approval": false,
+          "required_review_thread_resolution": false,
+          "require_extra_approval_for_unattributed_changes": true,
+          "allowed_merge_methods": [
+            "merge",
+            "squash",
+            "rebase"
+          ]
+        }
+      },
+      {
+        "type": "required_status_checks",
+        "parameters": {
+          "strict_required_status_checks_policy": true,
+          "do_not_enforce_on_create": false,
+          "required_status_checks": [
+            {
+              "context": "strict-verification",
+              "integration_id": 15368
+            },
+            {
+              "context": "privacy-and-secrets",
+              "integration_id": 15368
+            },
+            {
+              "context": "dependency-review",
+              "integration_id": 15368
+            },
+            {
+              "context": "codecov/patch",
+              "integration_id": 254
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "codex_review": {
+    "comment_id": 7599764102,
+    "url": "https://github.com/edithatogo/rare-venomics/pull/207#issuecomment-7599764102",
+    "reviewed_commit": "cd32676b25f169887c69c364bca3c51063f11733",
+    "findings": "no major issues reported"
+  },
+  "main_strict_run": {
+    "id": 48642702776,
+    "event": "push",
+    "head": "6074b9fb3fa28931b7521069782aab98ae49dde1",
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48642702776"
+  },
+  "assertions": {
+    "required_candidate_checks": 4,
+    "changed_blobs_match": 11,
+    "candidate_and_receiving_trees_identical": true,
+    "source_content_digests_equal": true,
+    "installed_hook_verified_on_current_base": true,
+    "receiving_main_strict_passed": true,
+    "artifact_crc_and_member_hashes_verified": true
+  },
+  "artifacts": [
+    {
+      "role": "candidate",
+      "file_name": "pr207-current-base-strict.zip",
+      "bytes": 299867,
+      "sha256": "14ba00da674e11206a410a4959934f13850a5b2040f210cc76fee525b50b2d68",
+      "crc_valid": true,
+      "crc_and_member_digest_scope": "every archive member; no member contents reproduced",
+      "member_count": 64,
+      "strict_status": "passed",
+      "strict_checks": 44,
+      "strict_checks_passed": 44,
+      "source_revision": "97cdfe1d05c004f2b516219c934961b84e823315",
+      "coverage_base_revision": "97cdfe1d05c004f2b516219c934961b84e823315",
+      "source_tree_sha256": "690b16e445505b8e8f8e63b1f023ff2fbf9a362ed0665735c4b09ecf06e1eb14",
+      "verification_scope": "full",
+      "elapsed_seconds": 232.895,
+      "harness_tests": 487,
+      "harness_explicit_runtime_skips": 5,
+      "publisher_tests": 115,
+      "installed_native_hook": {
+        "base": "97cdfe1d05c004f2b516219c934961b84e823315",
+        "candidate": "2d56e8225b4ebde7f970df3db459942cc11e675e",
+        "tree": "d367f44b8821168305f3ed4393d87e8774a9c8bf",
+        "replay_commit": "0de75a45968a067b1ed13c10165382cd67979a3c",
+        "hook_passed": true
+      }
+    },
+    {
+      "role": "receiving_main",
+      "file_name": "pr207-main-strict.zip",
+      "bytes": 297770,
+      "sha256": "7d42b50e300ae25ed3b43b09ad095c132a3419213b38b1f41d52a961cdd3bfdc",
+      "crc_valid": true,
+      "crc_and_member_digest_scope": "every archive member; no member contents reproduced",
+      "member_count": 62,
+      "strict_status": "passed",
+      "strict_checks": 44,
+      "strict_checks_passed": 44,
+      "source_revision": "6074b9fb3fa28931b7521069782aab98ae49dde1",
+      "coverage_base_revision": "97cdfe1d05c004f2b516219c934961b84e823315",
+      "source_tree_sha256": "690b16e445505b8e8f8e63b1f023ff2fbf9a362ed0665735c4b09ecf06e1eb14",
+      "verification_scope": "full",
+      "elapsed_seconds": 223.615,
+      "harness_tests": 487,
+      "harness_explicit_runtime_skips": 5,
+      "publisher_tests": 115,
+      "worktree_clean": true
+    }
+  ],
+  "fair_advisory": {
+    "main_run": 48642702753,
+    "main_job": 149496303803,
+    "conclusion": "failure",
+    "error": "HTTP 403 rate limit obtaining default branch",
+    "assessment_completed": false,
+    "score": null,
+    "prior_draft_baseline": "2/5 applies to earlier default branch; not this receiving revision"
+  },
+  "limitations": [
+    "Receiving hosted-pipeline still in progress at observation, not claimed successful.",
+    "PR-only dependency-review skipped on push; candidate dependency-review passed.",
+    "The FAIR advisory failed before assessment and is not a required context.",
+    "No provider settings changes, scientific admission or actual-device qualification follow.",
+    "Five harness cases require the separate pinned Python/NumPy/SciPy independent-review runtime; these explicit skips are not counted as execution.",
+    "This projection reproduces engineering identities and aggregate checks only; no raw logs, member payloads, signed download URLs or personal records."
+  ],
+  "full_receipt_sha256": "eca43efa86e5b9b956747edfb4162004079cd865120cc92d51c023eb044ccc7a",
+  "projection_author": "independent verification agent; did not author PR207"
+}

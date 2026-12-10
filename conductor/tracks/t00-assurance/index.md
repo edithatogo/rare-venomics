@@ -35,3 +35,11 @@ the [current reconciliation][t00-t01-receiving]; no advisory score,
 provider setting or broader security coverage is inferred.
 
 [t00-t01-receiving]: ../../../research/qualification/t00-t01-reconciliation-2026-12-11.md
+
+## Consolidated continuation
+
+[WP-ASSURANCE-01 evidence](../../../research/qualification/assurance-2026-12-11/README.md)
+receives PR #207 and integrates the remaining applicable A01–A08 work in one
+candidate. The current [plan](plan.md) separates actual component checks,
+reviewed implementation, hosted/main receiving, external settings and original
+object scan coverage. Historical failed attempts remain preserved.

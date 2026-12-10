@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "scope": "Actual existing bounded mutation qualification against current integrated publisher implementation",
+  "source_revision": "fe6f237465c66da48860420be4fb95d8df7671f4",
+  "observed_at": "2026-12-10T21:33:34.638638+00:00",
+  "command": [
+    "/workspace/scratch/7436c39a8b56/rare-venomics/tools/hf-release/.venv/bin/python",
+    "scripts/tests/qualify_assurance_mutations.py",
+    "--out",
+    "/workspace/scratch/7436c39a8b56/receipts/assurance-current-mutations/a05-mutation-execution-current.json"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 6.565865,
+  "source_before": {
+    "tools/hf-release/publisher.py": {
+      "sha256": "090fea7cf335b68a042c7aeb127ce7576d5a6d4e2cff7f54a5458bd01018a751",
+      "git_blob": "a94e43090a8b016c1a8f3a455bc3ad639d08e02b"
+    },
+    "scripts/cohort_archive_preflight.py": {
+      "sha256": "8f66ba27e802aa7ee2d616cf9539b0a0ca09c50eda34936572493b0d3e42a924",
+      "git_blob": "1b5cb734a8b0c7cb4e19f372e6e10947efebecc1"
+    },
+    "scripts/cohort_transfer.py": {
+      "sha256": "461db9442a634fb72bdfa93e5a74b94624128393bee36243c3fcff881e756892",
+      "git_blob": "e35c70896ba13f6bcf926528ba86c89660a9df1a"
+    },
+    "scripts/tests/test_assurance_invariants.py": {
+      "sha256": "f0c27fbd2658f7ed35147b5d4eba65b971b5eb6ac156f500bade77d7bd0ee8d7",
+      "git_blob": "bd0d0aedd12710df45f766705cfcd13b2d74ff08"
+    },
+    "scripts/tests/qualify_assurance_mutations.py": {
+      "sha256": "7709640259ebd31bf5afba803e9394d10583f638a8616fd8f0104f56a42be7bb",
+      "git_blob": "701db1ad94a7c5fbcf7c114c38176a2b4953d7ec"
+    },
+    "scripts/tests/test_assurance_mutations.py": {
+      "sha256": "1eeacfc287cc8cb0500c148f4fb000f430a124e183cd879d32f01896d834b517",
+      "git_blob": "68c437f7dea9d420633d63df2a5dd906c4314592"
+    },
+    "tools/hf-release/uv.lock": {
+      "sha256": "eff88a13687236d03614d7c3288b67850b4cd3a560b8a8c2dd89a328c86d996a",
+      "git_blob": "72c18418f356bb79cdae00d054cf8b3e1716950f"
+    },
+    "tools/hf-release/pyproject.toml": {
+      "sha256": "e5eb1600387118869f6a60fa19ec3be591acb65d03eb053a3cc0af4dcf8a8c47",
+      "git_blob": "70aeada4074979d2bbc3747a76db5fd9dbe7d5d3"
+    }
+  },
+  "source_after": {
+    "tools/hf-release/publisher.py": {
+      "sha256": "090fea7cf335b68a042c7aeb127ce7576d5a6d4e2cff7f54a5458bd01018a751",
+      "git_blob": "a94e43090a8b016c1a8f3a455bc3ad639d08e02b"
+    },
+    "scripts/cohort_archive_preflight.py": {
+      "sha256": "8f66ba27e802aa7ee2d616cf9539b0a0ca09c50eda34936572493b0d3e42a924",
+      "git_blob": "1b5cb734a8b0c7cb4e19f372e6e10947efebecc1"
+    },
+    "scripts/cohort_transfer.py": {
+      "sha256": "461db9442a634fb72bdfa93e5a74b94624128393bee36243c3fcff881e756892",
+      "git_blob": "e35c70896ba13f6bcf926528ba86c89660a9df1a"
+    },
+    "scripts/tests/test_assurance_invariants.py": {
+      "sha256": "f0c27fbd2658f7ed35147b5d4eba65b971b5eb6ac156f500bade77d7bd0ee8d7",
+      "git_blob": "bd0d0aedd12710df45f766705cfcd13b2d74ff08"
+    },
+    "scripts/tests/qualify_assurance_mutations.py": {
+      "sha256": "7709640259ebd31bf5afba803e9394d10583f638a8616fd8f0104f56a42be7bb",
+      "git_blob": "701db1ad94a7c5fbcf7c114c38176a2b4953d7ec"
+    },
+    "scripts/tests/test_assurance_mutations.py": {
+      "sha256": "1eeacfc287cc8cb0500c148f4fb000f430a124e183cd879d32f01896d834b517",
+      "git_blob": "68c437f7dea9d420633d63df2a5dd906c4314592"
+    },
+    "tools/hf-release/uv.lock": {
+      "sha256": "eff88a13687236d03614d7c3288b67850b4cd3a560b8a8c2dd89a328c86d996a",
+      "git_blob": "72c18418f356bb79cdae00d054cf8b3e1716950f"
+    },
+    "tools/hf-release/pyproject.toml": {
+      "sha256": "e5eb1600387118869f6a60fa19ec3be591acb65d03eb053a3cc0af4dcf8a8c47",
+      "git_blob": "70aeada4074979d2bbc3747a76db5fd9dbe7d5d3"
+    }
+  },
+  "selected_source_bytes_unchanged": true,
+  "python": "Python 3.15.2",
+  "log_sha256": "18f2aa801dad64fd9f67a347e2702d4ee8ce95cb3546fa777121dac53f0ce9d2",
+  "test_output_sha256": "3a69a7f3faa1d3f292f6ded54322311a32e7cda3346f3772d5f4cce231a19b8e",
+  "reviewer_scope": "Executing agent authored the test driver; this is actual source-bound replay, not an independent approval of the test design. Separate test-design review is retained elsewhere."
+}

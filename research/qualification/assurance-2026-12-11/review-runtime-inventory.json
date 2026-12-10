@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "record_type": "independent_pr211_concrete_syft_input_repair_review",
+  "reviewer": "/root/supply_chain",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 211,
+  "base_head": "5dead6b9dbdf4675a89a19016b532d83e18afe7a",
+  "source_state": "Uncommitted candidate; bound to the three exact source hashes below, not claimed to exist in 5dead6b.",
+  "disposition": "specified_concrete_source_repair_accepted_for_fresh_head_qualification",
+  "blocking_findings": [],
+  "files": [
+    {
+      "path": ".github/actions/publisher-runtime-sbom/action.yml",
+      "bytes": 5828,
+      "sha256": "5673dc66e6357335d55a148e3824b803194716374a2bdea1a6664d12751a115a"
+    },
+    {
+      "path": ".github/workflows/repository-assurance.yml",
+      "bytes": 8147,
+      "sha256": "921c5c3bcf4c9a2c10f8c44d899d2936455d78b77ccd8490ba349a97bb55cef3"
+    },
+    {
+      "path": ".github/workflows/publish-hf.yml",
+      "bytes": 48325,
+      "sha256": "68f307f5a59c3cb292e1fa3b06a631fbd9439195e8d4a82387150cce77b2064d"
+    }
+  ],
+  "resolved_finding": {
+    "id": "PR211-GRYPE-INPUT-04",
+    "initial_status_preserved": "Actual Grype gate rejected the hosted pip-audit CycloneDX inventory with 50 components and zero purls before scanner execution. The 5dead source review remains changes_required for that historical head.",
+    "repair": "One local composite reuses the exact checksum-verified central helper to catalog the actual frozen installed runtime with pinned Syft; both qualification and trusted publication now send the distinct identity-bearing inventory to the existing enforcing Grype action. Original pip-audit output remains separate.",
+    "not_claimed": "No historical result is relabelled, no purls are invented, and no validator, suppression, cutoff, source pin or database requirement is weakened."
+  },
+  "reviewed_boundaries": {
+    "source": "Exact checked-out Git HEAD must equal the requested source before helper download. The helper URL names central 57e5 and its exact 08d5cf68 checksum is verified before import.",
+    "runtime": "uv selects the frozen Python 3.15.2 project; sys.prefix must resolve to this checkout actual tools/hf-release/.venv. The actual scan target is that absolute directory.",
+    "tool": "Central download_tool verifies the Syft 1.57.2 release archive; actual reported version is checked. scanner_environment removes SYFT_/GRYPE_ policy overrides, an explicit minimal config and neutral temporary cwd control discovery.",
+    "identity": "The central validator requires resolved purl identities. The action independently reconciles the complete canonical Python name/version set against importlib.metadata from the executing runtime and rejects missing, unexpected or altered identities.",
+    "failure": "Errors after the receipt starts produce failed generation.json with exception type and no SBOM output. The real central launch helper creates stdout/stderr logs even when executable launch fails. Early source/runtime preconditions fail before receipt generation or scanner execution; this boundary is explicit, not treated as passed evidence.",
+    "privilege": "The PR job remains contents:read without publication credentials. The trusted producer retains its existing repository-ID/main/source/Strict/activation boundary and existing OIDC/attestation permissions; this repair adds no credential, permission, event or publication route.",
+    "retention": "Both callers preserve pip-audit output separately. Qualification retains the complete publisher-sbom directory, and trusted publication retains its complete assurance-evidence directory, including generation logs/SBOM and Grype evidence."
+  },
+  "independent_execution": {
+    "kind": "One actual-runtime identity reconciliation and nine bounded offline rejection/acceptance probes over the exact extracted action body or shell; no new full scanner download or broad product suite.",
+    "passed_cases": 9,
+    "cases": [
+      {
+        "case": "unchanged_actual_inventory_positive",
+        "passed": true,
+        "expected_error": null,
+        "generation_status": "verified"
+      },
+      {
+        "case": "missing_installed_package",
+        "passed": true,
+        "expected_error": "ValueError",
+        "generation_status": "failed"
+      },
+      {
+        "case": "internally_consistent_but_wrong_package_version",
+        "passed": true,
+        "expected_error": "ValueError",
+        "generation_status": "failed"
+      },
+      {
+        "case": "missing_package_purl",
+        "passed": true,
+        "expected_error": "ValueError",
+        "generation_status": "failed"
+      },
+      {
+        "case": "unexpected_identifiable_python_package",
+        "passed": true,
+        "expected_error": "ValueError",
+        "generation_status": "failed"
+      },
+      {
+        "case": "wrong_syft_version",
+        "passed": true,
+        "expected_error": "ValueError",
+        "generation_status": "failed"
+      },
+      {
+        "case": "syft_launch_failure_retains_failed_receipt_and_empty_logs",
+        "passed": true,
+        "expected_error": "FileNotFoundError",
+        "generation_status": "failed"
+      },
+      {
+        "case": "wrong_runtime_prefix_rejected_before_scanner",
+        "passed": true,
+        "expected_error": "ValueError",
+        "generation_status": null
+      },
+      {
+        "case": "wrong_source_revision_rejected_before_download_or_output",
+        "passed": true,
+        "expected_error": null,
+        "generation_status": null
+      }
+    ],
+    "provider_fixtures": "Offline probes substitute scanner download/catalog output; they are not actual Syft or Grype qualification. The launch-failure case exercises the actual central subprocess helper on a deliberately absent synthetic binary.",
+    "actual_local_generation": {
+      "sha256": "f7474df7149920a8b097e56ea679aa9aa752bfd7fe6bb2dcd17da798390f67b1",
+      "bytes": 225386,
+      "component_count": 184,
+      "identified_package_count": 50,
+      "installed_package_count": 50,
+      "package_identity_sha256": "912fcf989f090665b1da369f6323d7cef404d490a5d49dbcfbc39ef3aa4e64b5"
+    },
+    "actual_prototype_scan": {
+      "source_sha": "5dead6b9dbdf4675a89a19016b532d83e18afe7a",
+      "outcome": "pass",
+      "identified_packages": 50,
+      "unmatchable_components": [],
+      "matches": 0,
+      "blocking_matches": 0,
+      "severity_cutoff": "critical",
+      "mode": "enforce",
+      "scanner_exit_code": 0,
+      "database_valid": true,
+      "database_built": "2026-12-10T06:26:23Z",
+      "recorded_database_age_hours": 15.843,
+      "report_sha256": "819875dfcda2f470de691a0b3bb44629f76adac4ff9cab2a1a0738eec8d8ed20"
+    },
+    "identities_same_but_inventory_bytes_distinct": true,
+    "prototype_input_sha256": "421eb24410dd10d920a998b8bca42992a3acd57b20890d61d6b1f3674da1ecf1",
+    "exact_composite_output_sha256": "f7474df7149920a8b097e56ea679aa9aa752bfd7fe6bb2dcd17da798390f67b1",
+    "retained_prototype_artifact_checksums_verified": 10,
+    "scope_limit": "Both inventories contain the same 50 installed Python package identities. The prototype Grype pass is bound only to 421eb244; final hosted execution must scan its own exact composite output."
+  },
+  "acceptance_remaining": [
+    "Register the new local action under the existing consolidated work-package ownership and preserve failed-run/repair evidence.",
+    "Qualify the new final immutable head through its actual native hook and required/applicable hosted checks; inspect the exact generated inventory and resulting Grype policy/report.",
+    "Execute the trusted receiving producer and independently verify actual metadata publication/attestation; local candidate receipts are not those outcomes.",
+    "Retain current base, source and evidence bindings, privacy dispositions and all separate scientific/account/provider limitations."
+  ],
+  "evidence": [
+    {
+      "path": "pr211-syft-action-boundary-checks.json",
+      "bytes": 5121,
+      "sha256": "31c93d76bafc02f82d9acff26e3213d55c891ab26a45567ddd1019a20ddc3f2b"
+    },
+    {
+      "path": "pr211-syft-actual-evidence-review.json",
+      "bytes": 2472,
+      "sha256": "f2e3a0d2bc38b584a4898e46918746416cafa098938857f3c5d98b4e89143f3c"
+    },
+    {
+      "path": "pr211-head-5dead6b-integration-review.json",
+      "bytes": 8568,
+      "sha256": "6bf7d88605c9d4cc21d08d605deae10703e2a3408495b560619252ecd8a764bc"
+    }
+  ],
+  "reviewer_helper_errors": [
+    {
+      "description": "An ancillary source-inspection command was issued from the central clone rather than the consumer clone and could not find the consumer commit/path.",
+      "exit_code": 128,
+      "disposition": "Corrected to explicit repository paths; no product mutation or product defect. The failed discovery was not a qualification pass."
+    }
+  ],
+  "reviewed_at_utc": "2026-12-10T22:21:46Z"
+}

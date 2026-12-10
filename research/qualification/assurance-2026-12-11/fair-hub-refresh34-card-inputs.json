@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "source_revision": "fe6f237465c66da48860420be4fb95d8df7671f4",
+  "hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+  "observed_at_utc": "2026-12-10T21:34:24.637341+00:00",
+  "repo_state": {
+    "private": false,
+    "gated": false,
+    "card_data": {
+      "language": [
+        "en"
+      ],
+      "license": "other",
+      "pretty_name": "Rare Omics Atlas \u2014 source datasets and experiment evidence",
+      "license_name": "rare-omics-source-specific",
+      "license_link": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/main/LICENSES.md",
+      "tags": [
+        "methylation",
+        "rare-disease",
+        "genomics",
+        "metadata",
+        "provenance",
+        "venomics",
+        "envenomation",
+        "host-response"
+      ],
+      "viewer": false
+    }
+  },
+  "objects": [
+    {
+      "path_in_repo": "README.md",
+      "size_bytes": 9428,
+      "sha256": "c88f3a977feaf8eb6f05ad35d1081ab6bc13babe7388a1a646af4713e9c50a08",
+      "raw_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/resolve/872983372a3a7d3f3d63df5f6c97c3832623ecc5/README.md"
+    },
+    {
+      "path_in_repo": "LICENSES.md",
+      "size_bytes": 8687,
+      "sha256": "7ac55eb74b3b3ffca17466972500ca524ae5a44e163c06feacd968e5a15cf566",
+      "raw_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/resolve/872983372a3a7d3f3d63df5f6c97c3832623ecc5/LICENSES.md"
+    },
+    {
+      "path_in_repo": "silver/catalogue/2026-12-08-expanded/summary.json",
+      "size_bytes": 1142,
+      "sha256": "bc73786e1fc98c36df7fcd637bf0d628dff51bbc1c8d1b373ff055df61098bee",
+      "raw_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/resolve/872983372a3a7d3f3d63df5f6c97c3832623ecc5/silver/catalogue/2026-12-08-expanded/summary.json"
+    }
+  ],
+  "retained_preparation_attempt": {
+    "error": "KeyError0 in dict(card_data)",
+    "cause": "DatasetCardData is not a mapping accepted by dict(); corrected to its to_dict() method. No malformed card data or failed file integrity was inferred."
+  }
+}

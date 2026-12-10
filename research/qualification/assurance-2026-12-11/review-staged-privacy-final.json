@@ -1,0 +1,431 @@
+{
+  "schema_version": 1,
+  "record_type": "independent_final_staged_privacy_disposition",
+  "work_package": "WP-ASSURANCE-01",
+  "reviewer": "/root/supply_chain",
+  "observed_at_utc": "2026-12-10T21:53:03.838787+00:00",
+  "disposition": "all_31_exact_advisory_findings_semantically_explained_no_identifier_found_in_flagged_fields",
+  "scanner_log": {
+    "path": "receipts/assurance-final-privacy.log",
+    "size_bytes": 6273,
+    "sha256": "ac593c5bd321ae1d9e5e9ae7ab7104d38c267e3162fd786b048a7c2ae8380a08"
+  },
+  "recorded_scan_scope": {
+    "scope": "staged delta from fe6f237465c66da48860420be4fb95d8df7671f4",
+    "files_selected": 25,
+    "files_scanned": 25,
+    "coverage_complete": true,
+    "skipped": 0,
+    "findings_omitted": 0,
+    "gitleaks_findings": 0,
+    "presidio_advisory_findings": 31,
+    "presidio_blocking_findings": 0,
+    "reviewed_nonidentifier_count": 0,
+    "scope_description_source": "Integrator's invocation scope; counts and completeness independently read from exact retained scanner JSON."
+  },
+  "entity_counts": {
+    "PHONE_NUMBER": 17,
+    "AU_MEDICARE": 6,
+    "AU_TFN": 8
+  },
+  "semantic_counts": {
+    "UTC_ISO8601_execution_timestamp": 13,
+    "public_object_byte_length": 16,
+    "sum_of_manifest_object_byte_lengths": 2
+  },
+  "files": [
+    {
+      "id": "F1",
+      "path": "research/qualification/assurance-2026-12-11/a05-mutation-execution-current.json",
+      "size_bytes": 67152,
+      "sha256": "3a69a7f3faa1d3f292f6ded54322311a32e7cda3346f3772d5f4cce231a19b8e",
+      "git_index_blob": "221fc0c6c2c700f2d5b83d86bc36265dc244ba19",
+      "worktree_equals_index": true
+    },
+    {
+      "id": "F2",
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-refresh34-input-readback.json",
+      "size_bytes": 273896,
+      "sha256": "56cd5f5d1be19a8e78012f14270ea8ee049a96bee8a2b1c1b3f8ea972f52c0c3",
+      "git_index_blob": "ecfced092743f7ce57537da56b8014f70ed1ce96",
+      "worktree_equals_index": true
+    },
+    {
+      "id": "F3",
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-refresh34-provider-scan.json",
+      "size_bytes": 365155,
+      "sha256": "4d1c58363546e750d6d582ad64da1e39ff896e066f8d49b93d4d46d2f2648b99",
+      "git_index_blob": "bb54a29af6466fa4aa1dfc370ea1188e50911091",
+      "worktree_equals_index": true
+    },
+    {
+      "id": "F4",
+      "path": "research/releases/2026-12-11-assurance-metadata/croissant.json",
+      "size_bytes": 28952,
+      "sha256": "eb28d984e2538ca063d15eda1a5f462ea60758ee17641dd37d8e63365760cd6b",
+      "git_index_blob": "a466df01d7c4ac9a823490c8583d2d0711fd2afb",
+      "worktree_equals_index": true
+    },
+    {
+      "id": "F5",
+      "path": "research/releases/2026-12-11-assurance-metadata/release-inventory.json",
+      "size_bytes": 21941,
+      "sha256": "a341a56fc82fca757355aa2ded33b6ff521014d132d406fd2ed6c9a1e4ced34e",
+      "git_index_blob": "2bf9a9733ade15c29651d3513a7b7037e50f61a4",
+      "worktree_equals_index": true
+    }
+  ],
+  "source_bindings": {
+    "synthetic-test-execution-timestamp": {
+      "source": "scripts/tests/qualify_assurance_mutations.py",
+      "size_bytes": 7561,
+      "sha256": "7709640259ebd31bf5afba803e9394d10583f638a8616fd8f0104f56a42be7bb",
+      "meaning": "UTC ISO8601 audit time emitted by synthetic offline qualification, not a contact or person identifier"
+    },
+    "object-74": {
+      "release_id": "2026-12-08-methylation-originals-wave1",
+      "manifest": "research/releases/2026-12-08-methylation-originals-wave1/manifest.json",
+      "manifest_sha256": "ae782b4863ebead696337aa44aff5979b593d18ededb450aed7bc5d95cc791ab",
+      "public_object_path": "bronze/geo/GSE199836/GSE199836_RAW.tar",
+      "object_sha256": "62883568342f3e176c04ef98e08b39b5b35bd415ecf6d765c3c1aa537ca3008c",
+      "expected_and_recorded_bytes_equal": true
+    },
+    "object-120": {
+      "release_id": "2026-12-09-methylation-originals-wave4",
+      "manifest": "research/releases/2026-12-09-methylation-originals-wave4/manifest.json",
+      "manifest_sha256": "107634c1797d06085b57c0394b6e03f85e8d01f9e50141c1ae96a665839e0c39",
+      "public_object_path": "bronze/geo/GSE92577/GSE92577_RAW.tar",
+      "object_sha256": "6f26490cb86285f7ccb6dff6c26becfb88b4fc030914fd331f1da8290c82c33d",
+      "expected_and_recorded_bytes_equal": true
+    },
+    "object-121": {
+      "release_id": "2026-12-09-methylation-originals-wave4",
+      "manifest": "research/releases/2026-12-09-methylation-originals-wave4/manifest.json",
+      "manifest_sha256": "107634c1797d06085b57c0394b6e03f85e8d01f9e50141c1ae96a665839e0c39",
+      "public_object_path": "bronze/geo/GSE92579/GSE92579_RAW.tar",
+      "object_sha256": "4e75e77a6121e9e96bf441be993ce41ddde0ef4c9657c387d2044f98fd42e0c2",
+      "expected_and_recorded_bytes_equal": true
+    },
+    "object-196": {
+      "release_id": "2026-12-11-v02-animal-originals",
+      "manifest": "research/releases/2026-12-11-v02-animal-originals/manifest.json",
+      "manifest_sha256": "23fe41d1bcea192b4caa42b92a45262a4dd2e16420f06fd377ff4fef16bf1864",
+      "public_object_path": "bronze/venomics/chironex-proteome/PMC3517583.1.xml",
+      "object_sha256": "bd7d7a6fa893e9e80b866a8f4d558728d51480dce7a9177898d22b16b82424a5",
+      "expected_and_recorded_bytes_equal": true
+    },
+    "public-provider-query-timestamp": {
+      "source": "fair-evidence/refresh34/read_provider_scan.py",
+      "size_bytes": 3485,
+      "sha256": "7a70985bf6a0e2f5d0919e201bf7548e53139600ce700e8be4800910a8059fec",
+      "meaning": "UTC ISO8601 start/end audit time for read-only public Hub metadata API requests; each flagged value falls within its recorded query and outer observation intervals"
+    },
+    "manifest-total-2026-12-09-methylation-originals-wave4": {
+      "release_id": "2026-12-09-methylation-originals-wave4",
+      "manifest": "research/releases/2026-12-09-methylation-originals-wave4/manifest.json",
+      "manifest_sha256": "107634c1797d06085b57c0394b6e03f85e8d01f9e50141c1ae96a665839e0c39",
+      "independent_manifest_sum_matches": true
+    }
+  },
+  "finding_dispositions": [
+    {
+      "file": "F1",
+      "line": 3,
+      "detector": "PHONE_NUMBER",
+      "json_pointer": "/observed_at",
+      "semantics": "UTC_ISO8601_execution_timestamp",
+      "source_binding": "synthetic-test-execution-timestamp",
+      "disposition": "nonidentifier_in_this_exact_source_context"
+    },
+    {
+      "file": "F2",
+      "line": 2541,
+      "detector": "AU_MEDICARE",
+      "json_pointer": "/releases/17/objects/1/size_bytes",
+      "semantics": "public_object_byte_length",
+      "source_binding": "object-74",
+      "disposition": "nonidentifier_in_this_exact_source_context"
+    },
+    {
+      "file": "F2",
+      "line": 2572,
+      "detector": "AU_MEDICARE",
+      "json_pointer": "/releases/17/remote_objects/1/size_bytes",
+      "semantics": "public_object_byte_length",
+      "source_binding": "object-74",
+      "disposition": "nonidentifier_in_this_exact_source_context"
+    },
+    {
+      "file": "F2",
+      "line": 2989,
+      "detector": "AU_TFN",
+      "json_pointer": "/releases/20/objects/7/size_bytes",
+      "semantics": "public_object_byte_length",
+      "source_binding": "object-120",
+      "disposition": "nonidentifier_in_this_exact_source_context"
+    },
+    {
+      "file": "F2",
+      "line": 2995,
+      "detector": "AU_TFN",
+      "json_pointer": "/releases/20/objects/8/size_bytes",
+      "semantics": "public_object_byte_length",
+      "source_binding": "object-121",
+      "disposition": "nonidentifier_in_this_exact_source_context"
+    },
+    {
+      "file": "F2",
+      "line": 3074,
+      "detector": "AU_TFN",
+      "json_pointer": "/releases/20/remote_objects/7/size_bytes",
+      "semantics": "public_object_byte_length",
+      "source_binding": "object-120",
+      "disposition": "nonidentifier_in_this_exact_source_context"
+    },
+    {
+      "file": "F2",
+      "line": 3082,
+      "detector": "AU_TFN",
+      "json_pointer": "/releases/20/remote_objects/8/size_bytes",
+      "semantics": "public_object_byte_length",
+      "source_binding": "object-121",
+      "disposition": "nonidentifier_in_this_exact_source_context"
+    },
+    {
+      "file": "F2",
+      "line": 4727,
+      "detector": "PHONE_NUMBER",
+      "json_pointer": "/releases/32/objects/22/size_bytes",
+      "semantics": "public_object_byte_length",
+      "source_binding": "object-196",
+      "disposition": "nonidentifier_in_this_exact_source_context"
+    },
+    {
+      "file": "F2",
+      "line": 4980,
+      "detector": "PHONE_NUMBER",
+      "json_pointer": "/releases/32/remote_objects/22/size_bytes",
+      "semantics": "public_object_byte_length",
+      "source_binding": "object-196",
+      "disposition": "nonidentifier_in_this_exact_source_context"
+    },
+    {
+      "file": "F3",
+      "line": 1508,
+      "detector": "AU_MEDICARE",
+      "json_pointer": "/rows/74/size_bytes",
+      "semantics": "public_object_byte_length",
+      "source_binding": "object-74",
+      "disposition": "nonidentifier_in_this_exact_source_context"
+    },
+    {
+      "file": "F3",
+      "line": 2428,
+      "detector": "AU_TFN",
+      "json_pointer": "/rows/120/size_bytes",
+      "semantics": "public_object_byte_length",
+      "source_binding": "object-120",
+      "disposition": "nonidentifier_in_this_exact_source_context"
+    },
+    {
+      "file": "F3",
+      "line": 2448,
+      "detector": "AU_TFN",
+      "json_pointer": "/rows/121/size_bytes",
+      "semantics": "public_object_byte_length",
+      "source_binding": "object-121",
+      "disposition": "nonidentifier_in_this_exact_source_context"
+    },
+    {
+      "file": "F3",
+      "line": 3918,
+      "detector": "PHONE_NUMBER",
+      "json_pointer": "/rows/196/size_bytes",
+      "semantics": "public_object_byte_length",
+      "source_binding": "object-196",
+      "disposition": "nonidentifier_in_this_exact_source_context"
+    },
+    {
+      "file": "F3",
+      "line": 6343,
+      "detector": "PHONE_NUMBER",
+      "json_pointer": "/query_observations/4/completed_at_utc",
+      "semantics": "UTC_ISO8601_execution_timestamp",
+      "source_binding": "public-provider-query-timestamp",
+      "disposition": "nonidentifier_in_this_exact_source_context"
+    },
+    {
+      "file": "F3",
+      "line": 7081,
+      "detector": "AU_MEDICARE",
+      "json_pointer": "/query_observations/7/rows/4/size_bytes",
+      "semantics": "public_object_byte_length",
+      "source_binding": "object-74",
+      "disposition": "nonidentifier_in_this_exact_source_context"
+    },
+    {
+      "file": "F3",
+      "line": 7214,
+      "detector": "PHONE_NUMBER",
+      "json_pointer": "/query_observations/8/started_at_utc",
+      "semantics": "UTC_ISO8601_execution_timestamp",
+      "source_binding": "public-provider-query-timestamp",
+      "disposition": "nonidentifier_in_this_exact_source_context"
+    },
+    {
+      "file": "F3",
+      "line": 7215,
+      "detector": "PHONE_NUMBER",
+      "json_pointer": "/query_observations/8/completed_at_utc",
+      "semantics": "UTC_ISO8601_execution_timestamp",
+      "source_binding": "public-provider-query-timestamp",
+      "disposition": "nonidentifier_in_this_exact_source_context"
+    },
+    {
+      "file": "F3",
+      "line": 7433,
+      "detector": "PHONE_NUMBER",
+      "json_pointer": "/query_observations/9/completed_at_utc",
+      "semantics": "UTC_ISO8601_execution_timestamp",
+      "source_binding": "public-provider-query-timestamp",
+      "disposition": "nonidentifier_in_this_exact_source_context"
+    },
+    {
+      "file": "F3",
+      "line": 7869,
+      "detector": "PHONE_NUMBER",
+      "json_pointer": "/query_observations/11/completed_at_utc",
+      "semantics": "UTC_ISO8601_execution_timestamp",
+      "source_binding": "public-provider-query-timestamp",
+      "disposition": "nonidentifier_in_this_exact_source_context"
+    },
+    {
+      "file": "F3",
+      "line": 8086,
+      "detector": "PHONE_NUMBER",
+      "json_pointer": "/query_observations/12/started_at_utc",
+      "semantics": "UTC_ISO8601_execution_timestamp",
+      "source_binding": "public-provider-query-timestamp",
+      "disposition": "nonidentifier_in_this_exact_source_context"
+    },
+    {
+      "file": "F3",
+      "line": 8091,
+      "detector": "AU_TFN",
+      "json_pointer": "/query_observations/12/rows/0/size_bytes",
+      "semantics": "public_object_byte_length",
+      "source_binding": "object-120",
+      "disposition": "nonidentifier_in_this_exact_source_context"
+    },
+    {
+      "file": "F3",
+      "line": 8111,
+      "detector": "AU_TFN",
+      "json_pointer": "/query_observations/12/rows/1/size_bytes",
+      "semantics": "public_object_byte_length",
+      "source_binding": "object-121",
+      "disposition": "nonidentifier_in_this_exact_source_context"
+    },
+    {
+      "file": "F3",
+      "line": 8305,
+      "detector": "PHONE_NUMBER",
+      "json_pointer": "/query_observations/13/completed_at_utc",
+      "semantics": "UTC_ISO8601_execution_timestamp",
+      "source_binding": "public-provider-query-timestamp",
+      "disposition": "nonidentifier_in_this_exact_source_context"
+    },
+    {
+      "file": "F3",
+      "line": 8523,
+      "detector": "PHONE_NUMBER",
+      "json_pointer": "/query_observations/14/completed_at_utc",
+      "semantics": "UTC_ISO8601_execution_timestamp",
+      "source_binding": "public-provider-query-timestamp",
+      "disposition": "nonidentifier_in_this_exact_source_context"
+    },
+    {
+      "file": "F3",
+      "line": 8740,
+      "detector": "PHONE_NUMBER",
+      "json_pointer": "/query_observations/15/started_at_utc",
+      "semantics": "UTC_ISO8601_execution_timestamp",
+      "source_binding": "public-provider-query-timestamp",
+      "disposition": "nonidentifier_in_this_exact_source_context"
+    },
+    {
+      "file": "F3",
+      "line": 8828,
+      "detector": "PHONE_NUMBER",
+      "json_pointer": "/query_observations/16/started_at_utc",
+      "semantics": "UTC_ISO8601_execution_timestamp",
+      "source_binding": "public-provider-query-timestamp",
+      "disposition": "nonidentifier_in_this_exact_source_context"
+    },
+    {
+      "file": "F3",
+      "line": 9046,
+      "detector": "PHONE_NUMBER",
+      "json_pointer": "/query_observations/17/started_at_utc",
+      "semantics": "UTC_ISO8601_execution_timestamp",
+      "source_binding": "public-provider-query-timestamp",
+      "disposition": "nonidentifier_in_this_exact_source_context"
+    },
+    {
+      "file": "F3",
+      "line": 9262,
+      "detector": "PHONE_NUMBER",
+      "json_pointer": "/query_observations/18/started_at_utc",
+      "semantics": "UTC_ISO8601_execution_timestamp",
+      "source_binding": "public-provider-query-timestamp",
+      "disposition": "nonidentifier_in_this_exact_source_context"
+    },
+    {
+      "file": "F3",
+      "line": 9603,
+      "detector": "PHONE_NUMBER",
+      "json_pointer": "/query_observations/19/rows/6/size_bytes",
+      "semantics": "public_object_byte_length",
+      "source_binding": "object-196",
+      "disposition": "nonidentifier_in_this_exact_source_context"
+    },
+    {
+      "file": "F4",
+      "line": 329,
+      "detector": "AU_MEDICARE",
+      "json_pointer": "/recordSet/0/data/20/releases~1declared_bytes",
+      "semantics": "sum_of_manifest_object_byte_lengths",
+      "source_binding": "manifest-total-2026-12-09-methylation-originals-wave4",
+      "disposition": "nonidentifier_in_this_exact_source_context"
+    },
+    {
+      "file": "F5",
+      "line": 219,
+      "detector": "AU_MEDICARE",
+      "json_pointer": "/releases/20/declared_bytes",
+      "semantics": "sum_of_manifest_object_byte_lengths",
+      "source_binding": "manifest-total-2026-12-09-methylation-originals-wave4",
+      "disposition": "nonidentifier_in_this_exact_source_context"
+    }
+  ],
+  "historical_review_preserved": {
+    "path": "supply-chain-audit/independent-review-staged-privacy.json",
+    "size_bytes": 20630,
+    "sha256": "f942012db2dc52f4e93b977276dc53ff9a14919409c17419e3b63a5d7fa6f9eb",
+    "prior_advisory_findings": 26,
+    "meaning": "Earlier scan and disposition remain historical; this new delta review neither overwrites nor combines the two scopes."
+  },
+  "actions": {
+    "scanner_rerun": false,
+    "production_edits": false,
+    "allowlists_added": false,
+    "findings_suppressed": false,
+    "remote_writes": false,
+    "raw_flagged_values_republished": false
+  },
+  "limits": [
+    "Applies only to the exact31 reported fields in the five hash-bound staged JSON files; it is not whole-repository or scientific-data privacy certification.",
+    "Object byte lengths, manifest sums and execution timestamps are semantically verified metadata. No workflow-ID or hash field is flagged in this delta.",
+    "The scanner's31 advisory result is retained. Baseline limitations for names, narratives, binary/LFS content, submodules and runtime data remain unchanged."
+  ]
+}

@@ -1,0 +1,1112 @@
+{
+  "schema_version": 1,
+  "purpose": "Read-only public provider observations for rare-venomics A07 Renovate first-run gate; evidence snapshots, not remote mutations.",
+  "observation_completed_at_utc": "2026-12-10 21:40:47 UTC",
+  "repository": {
+    "full_name": "edithatogo/rare-venomics",
+    "repository_id": 1467227964,
+    "main": "4fe932bbf3e5baf8d86bbac39d33de197232cd33",
+    "main_committed_at": "2026-12-10T21:14:11Z"
+  },
+  "central": {
+    "main": "57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf",
+    "registry_sha256": "501789d9a98bf53b68e0018bfc24cd1656e8f0e6e53108f8f1083510f4cbaf99",
+    "issue": {
+      "url": "https://github.com/edithatogo/repository-standards/issues/2",
+      "number": 2,
+      "state": "open",
+      "updated_at": "2026-12-07T05:04:27Z",
+      "assignees": [],
+      "body": "## Canonical workstream — Renovate activation and safe Dependabot retirement (7 December 2026)\n\nConsolidates the dependency-update obligations from #1 and #4. Codecov remains independently tracked in #3. This is an administrative consolidation, not acceptance of any previously unresolved provider or migration gate. F01/#24 remains the shared authenticated inventory and attestation dependency; [latest live failure](https://github.com/edithatogo/repository-standards/actions/runs/47720842859/job/146308379806) was `estate_credential_unavailable`. [PR #382] and its [receiving checkpoint](https://github.com/edithatogo/repository-standards/blob/280f1bb39f670bc95a07f80b2a4b1d09d8f4ab76/conductor/tracks/frontier_01_evidence_inventory_20261113/provider-rollout-checkpoint-20261207.md) preserve bounded public evidence, not a complete live denominator. The separate image-source qualification failure is tracked under #180, not evidence of provider activation.\n\n### Phase A — entitlement, scope and first run\n- [ ] Verify actual trial-free/free-tier account entitlement and applicable limits; preserve #70's transferred obligation and #251/#253 exclusion policy (review 1 March 2027). Nested mandatory-tool dependency assurance remains #61. No spending or credential change authorized.\n- [ ] Verify hosted [Renovate App](https://github.com/apps/renovate) authorization for every eligible owned repository against authenticated F01 scope; exclude forks and leave archived repositories untouched.\n- [ ] Verify repository-specific successful first-run evidence (bot-authored dashboard or PR), inherited `github>edithatogo/renovate-config`, supported manager coverage and resolved onboarding/configuration errors; distinguish onboarding-only PRs from actual updates.\n- [ ] Retain provenance, repository identity, relevant commit/run/PR and explicit unknowns; registry-only declarations and partial public searches are not acceptance.\n\n### Phase B — ordered retirement and registry closure\n- [ ] Establish successful Renovate first run and appropriate manager coverage **before** removing any `.github/dependabot.yml`.\n- [ ] Deliberately close or supersede existing Dependabot PRs only after validating each disposition; prevent new competing bot configuration, including the starter conflict recorded in #4/#74.\n- [ ] Verify no competing dependency-update bots and no repository left without automated dependency updates.\n- [ ] Reconcile all 18 historical `migrate_from_dependabot` states (or the newly authenticated denominator), including removal chronology where configuration is already absent; do not infer completion from absence.\n- [ ] Refresh `registry/repositories.json` using actual provider and migration receipts. Final eligible estate has no unresolved migration state; preserve explicit exclusions/unknowns until resolved.\n\n### Current evidence and holds\nCentral Renovate activity is verified (#115, #376, #378). The bounded 7 December evidence records 56 distinct public dashboards (49 registered public candidates), seven directly checked migration trees, four retained configs, three absent configs with unverified removal chronology, and at least 27 open Dependabot PRs across three repositories. Preserve the rate-limited unknowns and existing migration statuses. No provider installation, consumer configuration removal or consumer PR closure is claimed. Source integration in #382 does not satisfy hosted acceptance. Historical source issue #4 and parent #1 remain readable.\n\n---\n\n## Original issue (historical acceptance retained)\nInstall or configure the hosted Renovate GitHub App for all repositories owned by edithatogo, then verify its first run repository by repository.\n\nThe inherited preset is github>edithatogo/renovate-config. Forks are out of scope and archived repositories remain untouched.\n\nAcceptance:\n- [ ] authorize https://github.com/apps/renovate for all owner repositories;\n- [ ] verify Dependency Dashboard or first Renovate pull request for each eligible repository;\n- [ ] resolve onboarding/config errors;\n- [ ] remove each .github/dependabot.yml only after successful Renovate evidence;\n- [ ] update `registry/repositories.json`."
+    }
+  },
+  "dashboard": {
+    "url": "https://github.com/edithatogo/rare-venomics/issues/18",
+    "number": 18,
+    "author": "renovate[bot]",
+    "state": "open",
+    "created_at": "2026-11-24T11:30:21Z",
+    "updated_at": "2026-12-10T20:41:37Z",
+    "body": "This issue lists Renovate updates and detected dependencies. Read the [Dependency Dashboard](https://docs.renovatebot.com/key-concepts/dashboard/) docs to learn more.<br>[View this repository on the Mend.io Web Portal](https://developer.mend.io/github/edithatogo/rare-venomics).\n\n## Pending Approval\n\nThe following branches are pending approval. To create them, click on a checkbox below.\n\n - [ ] <!-- approve-branch=renovate/reviewed-molecular-source-workflow -->Update dependency astral-sh/uv to v0.13.14\n - [ ] <!-- approve-branch=renovate/diff-cover-12.x -->Update dependency diff-cover to v12\n - [ ] <!-- approve-branch=renovate/major-github-actions -->Update dependency ubuntu to v26\n - [ ] <!-- approve-branch=renovate/major-reviewed-molecular-source-workflow -->Update dependency ubuntu to v26\n - [ ] <!-- approve-branch=renovate/major-reviewed-v01-publication-workflow -->Update dependency ubuntu to v26\n - [ ] <!-- approve-all-pending-prs -->🔐 **Create all pending approval PRs at once** 🔐\n\n## Awaiting Schedule\n\nThe following updates are awaiting their schedule. To get an update now, click on a checkbox below.\n\n - [ ] <!-- unschedule-branch=renovate/github-actions -->Update github-actions (`astral-sh/uv`, `github/codeql-action`, `python`)\n - [ ] <!-- unschedule-branch=renovate/flate2-1.x -->Update Rust crate flate2 to v1.1.11\n - [ ] <!-- unschedule-branch=renovate/sha2-0.x-lockfile -->Update Rust crate sha2 to v0.11.3\n - [ ] <!-- unschedule-branch=renovate/httpx2-2.x -->Update dependency httpx2 to v2.18.1\n - [ ] <!-- unschedule-branch=renovate/huggingface-hub-2.x -->Update dependency huggingface-hub to v2.7.0\n - [ ] <!-- unschedule-branch=renovate/ruff-0.x -->Update dependency ruff to v0.17.7\n - [ ] <!-- unschedule-branch=renovate/rust-1.x -->Update Rust to v1.100.1\n - [ ] <!-- create-all-awaiting-schedule-prs -->🔐 **Create all awaiting schedule PRs at once** 🔐\n\n\n---\n\n> [!WARNING]\n> Renovate failed to look up the following dependencies: `Could not determine new digest for update (github-tags package fair-software/howfairis-github-action)`.\n> \n> Files affected: `.github/workflows/fair-software.yml`\n\n---\n\n\n## Detected Dependencies\n\n<details><summary>cargo (2)</summary>\n<blockquote>\n\n<details><summary>tools/catalogue/Cargo.toml (5)</summary>\n\n - `clap 4.5`\n - `reqwest 0.13.5`\n - `serde 1.0.228`\n - `serde_json 1.0.157`\n - `sha2 0.11.1` → [Updates: `lock file @ 0.11.3`]\n\n</details>\n\n<details><summary>tools/sesame-rs/Cargo.toml (1)</summary>\n\n - `flate2 =1.1.9` → [Updates: `=1.1.11`]\n\n</details>\n\n</blockquote>\n</details>\n\n<details><summary>git-submodules (1)</summary>\n<blockquote>\n\n<details><summary>.gitmodules (1)</summary>\n\n - `.agents/plugins/conductor 6e8f9a860bcdd6a2c423473c12e745200688c633`\n\n</details>\n\n</blockquote>\n</details>\n\n<details><summary>github-actions (34)</summary>\n<blockquote>\n\n<details><summary>.github/actions/acquisition-runtime/action.yml (2)</summary>\n\n - `astral-sh/setup-uv v10.4.2@36300bab3f61b84e19f32b6bd26b7897f3c7e951`\n - `astral-sh/uv 0.13.13` → [Updates: `0.13.14`]\n\n</details>\n\n<details><summary>.github/workflows/bronze-ancillary-review.yml (4)</summary>\n\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n\n</details>\n\n<details><summary>.github/workflows/bronze-methylation-intake.yml (4)</summary>\n\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n\n</details>\n\n<details><summary>.github/workflows/bronze-platform-reference-check.yml (4)</summary>\n\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n\n</details>\n\n<details><summary>.github/workflows/catalogue-source-refresh.yml (4)</summary>\n\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n\n</details>\n\n<details><summary>.github/workflows/ci.yml (15)</summary>\n\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/dependency-review-action v5.0.1@bbc44d14a204704ccc493733616cd1e93a0321ec`\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `astral-sh/setup-uv v10.4.2@36300bab3f61b84e19f32b6bd26b7897f3c7e951`\n - `anchore/sbom-action v0.24.4@dfcb83b97731532d72be422cbc51ee64adb6fd56`\n - `codecov/codecov-action v7.1.1@303a32d7a59b442fa8d48b6a1cc6825c09c847a5`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `astral-sh/uv 0.13.13` → [Updates: `0.13.14`]\n - `ubuntu 24.04` → [Updates: `26.04`]\n\n</details>\n\n<details><summary>.github/workflows/colab-qualification-preflight.yml (5)</summary>\n\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.1.0@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `python 3.12` → [Updates: `3.15`]\n\n</details>\n\n<details><summary>.github/workflows/fair-software.yml (3)</summary>\n\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `fair-software/howfairis-github-action v0.2.1@4c11146488125aa6e1531184eed51d781bcd5871`\n - `ubuntu 24.04` → [Updates: `26.04`]\n\n</details>\n\n<details><summary>.github/workflows/historical-platform-reference.yml (6)</summary>\n\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `astral-sh/setup-uv v10.4.2@36300bab3f61b84e19f32b6bd26b7897f3c7e951`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `astral-sh/uv 0.13.13` → [Updates: `0.13.14`]\n\n</details>\n\n<details><summary>.github/workflows/local-qualification.yml (5)</summary>\n\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `astral-sh/setup-uv v10.4.2@36300bab3f61b84e19f32b6bd26b7897f3c7e951`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `astral-sh/uv 0.13.13` → [Updates: `0.13.14`]\n\n</details>\n\n<details><summary>.github/workflows/model-reference-replay.yml (4)</summary>\n\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n\n</details>\n\n<details><summary>.github/workflows/molecular-source.yml (3)</summary>\n\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `astral-sh/uv 0.13.9` → [Updates: `0.13.14`]\n\n</details>\n\n<details><summary>.github/workflows/native-method-qualification.yml (16)</summary>\n\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `ubuntu 24.04` → [Updates: `26.04`]\n\n</details>\n\n<details><summary>.github/workflows/native-methylaid-qc.yml (4)</summary>\n\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n\n</details>\n\n<details><summary>.github/workflows/native-named-scale.yml (4)</summary>\n\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n\n</details>\n\n<details><summary>.github/workflows/native-qc-export-replay.yml (6)</summary>\n\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `astral-sh/setup-uv v10.4.2@36300bab3f61b84e19f32b6bd26b7897f3c7e951`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `astral-sh/uv 0.13.13` → [Updates: `0.13.14`]\n\n</details>\n\n<details><summary>.github/workflows/native-reference.yml (4)</summary>\n\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `astral-sh/setup-uv v10.4.2@36300bab3f61b84e19f32b6bd26b7897f3c7e951`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `astral-sh/uv 0.13.13` → [Updates: `0.13.14`]\n\n</details>\n\n<details><summary>.github/workflows/prune-merged-20261124.yml (2)</summary>\n\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `ubuntu 24.04` → [Updates: `26.04`]\n\n</details>\n\n<details><summary>.github/workflows/publish-hf.yml (27)</summary>\n\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `astral-sh/setup-uv v10.4.2@36300bab3f61b84e19f32b6bd26b7897f3c7e951`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `astral-sh/setup-uv v10.4.2@36300bab3f61b84e19f32b6bd26b7897f3c7e951`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `astral-sh/setup-uv v10.4.2@36300bab3f61b84e19f32b6bd26b7897f3c7e951`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `astral-sh/setup-uv v10.4.2@36300bab3f61b84e19f32b6bd26b7897f3c7e951`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `astral-sh/uv 0.13.13` → [Updates: `0.13.14`]\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `astral-sh/uv 0.13.13` → [Updates: `0.13.14`]\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `astral-sh/uv 0.13.13` → [Updates: `0.13.14`]\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `astral-sh/uv 0.13.13` → [Updates: `0.13.14`]\n\n</details>\n\n<details><summary>.github/workflows/publish-v01-public-metadata.yml (2)</summary>\n\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `ubuntu 24.04` → [Updates: `26.04`]\n\n</details>\n\n<details><summary>.github/workflows/repository-assurance.yml (8)</summary>\n\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `zizmorcore/zizmor-action v0.9.2@1b4550e929643b8b26a62303c6bd64814271a4f1`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `ghcr.io/zizmorcore/zizmor 1.33.1`\n\n</details>\n\n<details><summary>.github/workflows/scorecard.yml (5)</summary>\n\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `ossf/scorecard-action v2.6.0@23f22cd43608bae7a1f1fa2603d7314dee9538a5`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `github/codeql-action v4.39.5@915412ff23e8b7659517e607487dbeae018f2934` → [Updates: `v4.39.6`]\n\n</details>\n\n<details><summary>.github/workflows/sesame-rs-exchange-qualification.yml (12)</summary>\n\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `astral-sh/setup-uv v10.4.2@36300bab3f61b84e19f32b6bd26b7897f3c7e951`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `astral-sh/setup-uv v10.4.2@36300bab3f61b84e19f32b6bd26b7897f3c7e951`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `astral-sh/uv 0.13.13` → [Updates: `0.13.14`]\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `astral-sh/uv 0.13.13` → [Updates: `0.13.14`]\n\n</details>\n\n<details><summary>.github/workflows/srs01-reader-diagnostics.yml (6)</summary>\n\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `astral-sh/setup-uv v10.4.2@36300bab3f61b84e19f32b6bd26b7897f3c7e951`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `astral-sh/uv 0.13.13` → [Updates: `0.13.14`]\n\n</details>\n\n<details><summary>.github/workflows/t01-cellosaurus-reference.yml (2)</summary>\n\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `ubuntu 24.04` → [Updates: `26.04`]\n\n</details>\n\n<details><summary>.github/workflows/t01-lysosomal-design-reconciliation.yml (2)</summary>\n\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `ubuntu 24.04` → [Updates: `26.04`]\n\n</details>\n\n<details><summary>.github/workflows/t01-lysosomal-metadata-search.yml (1)</summary>\n\n - `ubuntu 24.04` → [Updates: `26.04`]\n\n</details>\n\n<details><summary>.github/workflows/t01-lysosomal-primary-screen.yml (2)</summary>\n\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `ubuntu 24.04` → [Updates: `26.04`]\n\n</details>\n\n<details><summary>.github/workflows/t01-lysosomal-project-preflight.yml (4)</summary>\n\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n\n</details>\n\n<details><summary>.github/workflows/t01-lysosomal-source-followup.yml (2)</summary>\n\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `ubuntu 24.04` → [Updates: `26.04`]\n\n</details>\n\n<details><summary>.github/workflows/t01-lysosomal-workbook-structure.yml (1)</summary>\n\n - `ubuntu 24.04` → [Updates: `26.04`]\n\n</details>\n\n<details><summary>.github/workflows/t06-benchmark.yml (2)</summary>\n\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `ubuntu 24.04` → [Updates: `26.04`]\n\n</details>\n\n<details><summary>.github/workflows/t06-cpic-source.yml (13)</summary>\n\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `ubuntu 24.04` → [Updates: `26.04`]\n\n</details>\n\n<details><summary>.github/workflows/v01-public-source.yml (3)</summary>\n\n - `step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n\n</details>\n\n</blockquote>\n</details>\n\n<details><summary>pep621 (1)</summary>\n<blockquote>\n\n<details><summary>tools/hf-release/pyproject.toml (8)</summary>\n\n - `python >=3.11`\n - `huggingface-hub ==2.4.0` → [Updates: `==2.7.0`]\n - `httpx2 ==2.16.2` → [Updates: `==2.18.1`]\n - `coverage ==7.18.0`\n - `diff-cover ==11.0.5` → [Updates: `==12.0.0`]\n - `pip-audit ==2.10.1`\n - `pyright ==1.1.414`\n - `ruff ==0.15.13` → [Updates: `==0.17.7`]\n\n</details>\n\n</blockquote>\n</details>\n\n<details><summary>rust-toolchain (1)</summary>\n<blockquote>\n\n<details><summary>rust-toolchain.toml (1)</summary>\n\n - `rust 1.95.0` → [Updates: `1.100.1`]\n\n</details>\n\n</blockquote>\n</details>\n\n---\n\n- [ ] <!-- manual job -->Check this box to trigger a request for Renovate to run again on this repository\n\n",
+    "parsed_managers": [
+      {
+        "manager": "cargo",
+        "declared_file_count": 2,
+        "files": [
+          {
+            "path": "tools/catalogue/Cargo.toml",
+            "dependency_count": 5,
+            "declarations": [
+              "clap 4.5",
+              "reqwest 0.13.5",
+              "serde 1.0.228",
+              "serde_json 1.0.157",
+              "sha2 0.11.1"
+            ]
+          },
+          {
+            "path": "tools/sesame-rs/Cargo.toml",
+            "dependency_count": 1,
+            "declarations": [
+              "flate2 =1.1.9"
+            ]
+          }
+        ]
+      },
+      {
+        "manager": "git-submodules",
+        "declared_file_count": 1,
+        "files": [
+          {
+            "path": ".gitmodules",
+            "dependency_count": 1,
+            "declarations": [
+              ".agents/plugins/conductor 6e8f9a860bcdd6a2c423473c12e745200688c633"
+            ]
+          }
+        ]
+      },
+      {
+        "manager": "github-actions",
+        "declared_file_count": 34,
+        "files": [
+          {
+            "path": ".github/actions/acquisition-runtime/action.yml",
+            "dependency_count": 2,
+            "declarations": [
+              "astral-sh/setup-uv v10.4.2@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+              "astral-sh/uv 0.13.13"
+            ]
+          },
+          {
+            "path": ".github/workflows/bronze-ancillary-review.yml",
+            "dependency_count": 4,
+            "declarations": [
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "ubuntu 24.04"
+            ]
+          },
+          {
+            "path": ".github/workflows/bronze-methylation-intake.yml",
+            "dependency_count": 4,
+            "declarations": [
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "ubuntu 24.04"
+            ]
+          },
+          {
+            "path": ".github/workflows/bronze-platform-reference-check.yml",
+            "dependency_count": 4,
+            "declarations": [
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "ubuntu 24.04"
+            ]
+          },
+          {
+            "path": ".github/workflows/catalogue-source-refresh.yml",
+            "dependency_count": 4,
+            "declarations": [
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "ubuntu 24.04"
+            ]
+          },
+          {
+            "path": ".github/workflows/ci.yml",
+            "dependency_count": 15,
+            "declarations": [
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "actions/dependency-review-action v5.0.1@bbc44d14a204704ccc493733616cd1e93a0321ec",
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "astral-sh/setup-uv v10.4.2@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+              "anchore/sbom-action v0.24.4@dfcb83b97731532d72be422cbc51ee64adb6fd56",
+              "codecov/codecov-action v7.1.1@303a32d7a59b442fa8d48b6a1cc6825c09c847a5",
+              "actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "ubuntu 24.04",
+              "ubuntu 24.04",
+              "astral-sh/uv 0.13.13",
+              "ubuntu 24.04"
+            ]
+          },
+          {
+            "path": ".github/workflows/colab-qualification-preflight.yml",
+            "dependency_count": 5,
+            "declarations": [
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "actions/setup-python v7.1.0@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+              "ubuntu 24.04",
+              "python 3.12"
+            ]
+          },
+          {
+            "path": ".github/workflows/fair-software.yml",
+            "dependency_count": 3,
+            "declarations": [
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "fair-software/howfairis-github-action v0.2.1@4c11146488125aa6e1531184eed51d781bcd5871",
+              "ubuntu 24.04"
+            ]
+          },
+          {
+            "path": ".github/workflows/historical-platform-reference.yml",
+            "dependency_count": 6,
+            "declarations": [
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "astral-sh/setup-uv v10.4.2@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+              "actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "ubuntu 24.04",
+              "astral-sh/uv 0.13.13"
+            ]
+          },
+          {
+            "path": ".github/workflows/local-qualification.yml",
+            "dependency_count": 5,
+            "declarations": [
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "astral-sh/setup-uv v10.4.2@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+              "actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "astral-sh/uv 0.13.13"
+            ]
+          },
+          {
+            "path": ".github/workflows/model-reference-replay.yml",
+            "dependency_count": 4,
+            "declarations": [
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "ubuntu 24.04"
+            ]
+          },
+          {
+            "path": ".github/workflows/molecular-source.yml",
+            "dependency_count": 3,
+            "declarations": [
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "ubuntu 24.04",
+              "astral-sh/uv 0.13.9"
+            ]
+          },
+          {
+            "path": ".github/workflows/native-method-qualification.yml",
+            "dependency_count": 16,
+            "declarations": [
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "ubuntu 24.04",
+              "ubuntu 24.04",
+              "ubuntu 24.04",
+              "ubuntu 24.04"
+            ]
+          },
+          {
+            "path": ".github/workflows/native-methylaid-qc.yml",
+            "dependency_count": 4,
+            "declarations": [
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "ubuntu 24.04"
+            ]
+          },
+          {
+            "path": ".github/workflows/native-named-scale.yml",
+            "dependency_count": 4,
+            "declarations": [
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "ubuntu 24.04"
+            ]
+          },
+          {
+            "path": ".github/workflows/native-qc-export-replay.yml",
+            "dependency_count": 6,
+            "declarations": [
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "astral-sh/setup-uv v10.4.2@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+              "actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "ubuntu 24.04",
+              "astral-sh/uv 0.13.13"
+            ]
+          },
+          {
+            "path": ".github/workflows/native-reference.yml",
+            "dependency_count": 4,
+            "declarations": [
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "astral-sh/setup-uv v10.4.2@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+              "ubuntu 24.04",
+              "astral-sh/uv 0.13.13"
+            ]
+          },
+          {
+            "path": ".github/workflows/prune-merged-20261124.yml",
+            "dependency_count": 2,
+            "declarations": [
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "ubuntu 24.04"
+            ]
+          },
+          {
+            "path": ".github/workflows/publish-hf.yml",
+            "dependency_count": 27,
+            "declarations": [
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "astral-sh/setup-uv v10.4.2@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+              "actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "astral-sh/setup-uv v10.4.2@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+              "actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "astral-sh/setup-uv v10.4.2@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+              "actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "astral-sh/setup-uv v10.4.2@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+              "actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "ubuntu 24.04",
+              "astral-sh/uv 0.13.13",
+              "ubuntu 24.04",
+              "astral-sh/uv 0.13.13",
+              "ubuntu 24.04",
+              "astral-sh/uv 0.13.13",
+              "ubuntu 24.04",
+              "astral-sh/uv 0.13.13"
+            ]
+          },
+          {
+            "path": ".github/workflows/publish-v01-public-metadata.yml",
+            "dependency_count": 2,
+            "declarations": [
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "ubuntu 24.04"
+            ]
+          },
+          {
+            "path": ".github/workflows/repository-assurance.yml",
+            "dependency_count": 8,
+            "declarations": [
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "zizmorcore/zizmor-action v0.9.2@1b4550e929643b8b26a62303c6bd64814271a4f1",
+              "ubuntu 24.04",
+              "ubuntu 24.04",
+              "ghcr.io/zizmorcore/zizmor 1.33.1"
+            ]
+          },
+          {
+            "path": ".github/workflows/scorecard.yml",
+            "dependency_count": 5,
+            "declarations": [
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "ossf/scorecard-action v2.6.0@23f22cd43608bae7a1f1fa2603d7314dee9538a5",
+              "actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "github/codeql-action v4.39.5@915412ff23e8b7659517e607487dbeae018f2934"
+            ]
+          },
+          {
+            "path": ".github/workflows/sesame-rs-exchange-qualification.yml",
+            "dependency_count": 12,
+            "declarations": [
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "astral-sh/setup-uv v10.4.2@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+              "actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "astral-sh/setup-uv v10.4.2@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+              "actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "ubuntu 24.04",
+              "astral-sh/uv 0.13.13",
+              "ubuntu 24.04",
+              "astral-sh/uv 0.13.13"
+            ]
+          },
+          {
+            "path": ".github/workflows/srs01-reader-diagnostics.yml",
+            "dependency_count": 6,
+            "declarations": [
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "astral-sh/setup-uv v10.4.2@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+              "actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "ubuntu 24.04",
+              "astral-sh/uv 0.13.13"
+            ]
+          },
+          {
+            "path": ".github/workflows/t01-cellosaurus-reference.yml",
+            "dependency_count": 2,
+            "declarations": [
+              "ubuntu 24.04",
+              "ubuntu 24.04"
+            ]
+          },
+          {
+            "path": ".github/workflows/t01-lysosomal-design-reconciliation.yml",
+            "dependency_count": 2,
+            "declarations": [
+              "ubuntu 24.04",
+              "ubuntu 24.04"
+            ]
+          },
+          {
+            "path": ".github/workflows/t01-lysosomal-metadata-search.yml",
+            "dependency_count": 1,
+            "declarations": [
+              "ubuntu 24.04"
+            ]
+          },
+          {
+            "path": ".github/workflows/t01-lysosomal-primary-screen.yml",
+            "dependency_count": 2,
+            "declarations": [
+              "ubuntu 24.04",
+              "ubuntu 24.04"
+            ]
+          },
+          {
+            "path": ".github/workflows/t01-lysosomal-project-preflight.yml",
+            "dependency_count": 4,
+            "declarations": [
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "ubuntu 24.04"
+            ]
+          },
+          {
+            "path": ".github/workflows/t01-lysosomal-source-followup.yml",
+            "dependency_count": 2,
+            "declarations": [
+              "ubuntu 24.04",
+              "ubuntu 24.04"
+            ]
+          },
+          {
+            "path": ".github/workflows/t01-lysosomal-workbook-structure.yml",
+            "dependency_count": 1,
+            "declarations": [
+              "ubuntu 24.04"
+            ]
+          },
+          {
+            "path": ".github/workflows/t06-benchmark.yml",
+            "dependency_count": 2,
+            "declarations": [
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "ubuntu 24.04"
+            ]
+          },
+          {
+            "path": ".github/workflows/t06-cpic-source.yml",
+            "dependency_count": 13,
+            "declarations": [
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "ubuntu 24.04",
+              "ubuntu 24.04",
+              "ubuntu 24.04",
+              "ubuntu 24.04",
+              "ubuntu 24.04"
+            ]
+          },
+          {
+            "path": ".github/workflows/v01-public-source.yml",
+            "dependency_count": 3,
+            "declarations": [
+              "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "ubuntu 24.04"
+            ]
+          }
+        ]
+      },
+      {
+        "manager": "pep621",
+        "declared_file_count": 1,
+        "files": [
+          {
+            "path": "tools/hf-release/pyproject.toml",
+            "dependency_count": 8,
+            "declarations": [
+              "python >=3.11",
+              "huggingface-hub ==2.4.0",
+              "httpx2 ==2.16.2",
+              "coverage ==7.18.0",
+              "diff-cover ==11.0.5",
+              "pip-audit ==2.10.1",
+              "pyright ==1.1.414",
+              "ruff ==0.15.13"
+            ]
+          }
+        ]
+      },
+      {
+        "manager": "rust-toolchain",
+        "declared_file_count": 1,
+        "files": [
+          {
+            "path": "rust-toolchain.toml",
+            "dependency_count": 1,
+            "declarations": [
+              "rust 1.95.0"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "shared_preset": {
+    "source_url": "https://github.com/edithatogo/renovate-config/blob/1625f6f5e8af9de00ca2ce9be929249a7dc6a3b1/default.json",
+    "head": "1625f6f5e8af9de00ca2ce9be929249a7dc6a3b1",
+    "content": {
+      "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+      "extends": [
+        "config:recommended"
+      ],
+      "dependencyDashboard": true,
+      "configMigration": true,
+      "timezone": "Australia/Sydney",
+      "schedule": [
+        "before 6am on Monday"
+      ],
+      "prHourlyLimit": 2,
+      "prConcurrentLimit": 5,
+      "rebaseWhen": "behind-base-branch",
+      "rangeStrategy": "auto",
+      "labels": [
+        "dependencies"
+      ],
+      "vulnerabilityAlerts": {
+        "enabled": true
+      },
+      "osvVulnerabilityAlerts": true,
+      "git-submodules": {
+        "enabled": true
+      },
+      "customManagers": [
+        {
+          "customType": "regex",
+          "managerFilePatterns": [
+            "/(^|/)\\.github/workflows/[^/]+\\.ya?ml$/"
+          ],
+          "matchStrings": [
+            "TYPST_VERSION:\\s*[\"']?(?<currentValue>\\d+\\.\\d+\\.\\d+)[\"']?",
+            "typst-version:\\s*[\"']?(?<currentValue>\\d+\\.\\d+\\.\\d+)[\"']?"
+          ],
+          "depNameTemplate": "typst/typst",
+          "datasourceTemplate": "github-releases",
+          "extractVersionTemplate": "^v?(?<version>.*)$"
+        },
+        {
+          "customType": "regex",
+          "managerFilePatterns": [
+            "/(^|/)\\.github/workflows/[^/]+\\.ya?ml$/"
+          ],
+          "matchStrings": [
+            "TYPSTYLE_VERSION:\\s*[\"']?(?<currentValue>\\d+\\.\\d+\\.\\d+)[\"']?"
+          ],
+          "depNameTemplate": "typstyle-rs/typstyle",
+          "datasourceTemplate": "github-releases",
+          "extractVersionTemplate": "^v?(?<version>.*)$"
+        },
+        {
+          "customType": "regex",
+          "managerFilePatterns": [
+            "/(^|/)\\.github/workflows/[^/]+\\.ya?ml$/"
+          ],
+          "matchStrings": [
+            "TECTONIC_VERSION:\\s*[\"']?(?<currentValue>\\d+\\.\\d+\\.\\d+)[\"']?"
+          ],
+          "depNameTemplate": "tectonic-typesetting/tectonic",
+          "datasourceTemplate": "github-releases",
+          "extractVersionTemplate": "^tectonic@(?<version>.*)$"
+        }
+      ],
+      "packageRules": [
+        {
+          "description": "Automerge low-risk immutable updates after required checks",
+          "matchUpdateTypes": [
+            "digest",
+            "pin",
+            "patch"
+          ],
+          "automerge": true,
+          "automergeType": "pr",
+          "platformAutomerge": true
+        },
+        {
+          "description": "Keep major updates independently reviewable",
+          "matchUpdateTypes": [
+            "major"
+          ],
+          "dependencyDashboardApproval": true
+        },
+        {
+          "description": "Group GitHub Actions updates",
+          "matchManagers": [
+            "github-actions"
+          ],
+          "groupName": "github-actions"
+        }
+      ]
+    }
+  },
+  "real_update_prs": [
+    {
+      "url": "https://github.com/edithatogo/rare-venomics/pull/131",
+      "number": 131,
+      "title": "chore(deps): update github-actions",
+      "author": "renovate[bot]",
+      "created_at": "2026-12-06T13:05:45Z",
+      "updated_at": "2026-12-07T12:29:13Z",
+      "merged_at": null,
+      "state": "closed",
+      "head": "2b0445fc5927568598b6eac5d810f2df30b5eec1",
+      "base": "a5c9426b3f347f12f4e146195fe3eb4e8c48c869",
+      "merge_commit_sha": "3da446e5a76fb1a57dae504a6a15b9986220fd9c",
+      "configuration_section": "### Configuration\n\n📅 **Schedule**: (in timezone Australia/Sydney)\n\n- Branch creation\n  - \"before 6am on Monday\"\n- Automerge\n  - At any time (no schedule defined)\n\n🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.\n\n♻ **Rebasing**: Whenever PR is behind base branch, or you tick the rebase/retry checkbox.\n\n👻 **Immortal**: This PR will be recreated if closed unmerged. Get [config help](https://redirect.github.com/renovatebot/renovate/discussions) if that's undesired.\n",
+      "body_length": 6663
+    },
+    {
+      "url": "https://github.com/edithatogo/rare-venomics/pull/133",
+      "number": 133,
+      "title": "chore(deps): update dependency pyright to v1.1.414",
+      "author": "renovate[bot]",
+      "created_at": "2026-12-06T18:43:21Z",
+      "updated_at": "2026-12-06T18:48:06Z",
+      "merged_at": "2026-12-06T18:48:05Z",
+      "state": "closed",
+      "head": "59c9929b3048d43db8a27d65a8784f35c40c3333",
+      "base": "0047cc0de54858d6018d44a43940c722a013665a",
+      "merge_commit_sha": "bc6c24cce111a02b8814c74e075a9ade54a848cf",
+      "configuration_section": "### Configuration\n\n📅 **Schedule**: (in timezone Australia/Sydney)\n\n- Branch creation\n  - \"before 6am on Monday\"\n- Automerge\n  - At any time (no schedule defined)\n\n🚦 **Automerge**: Enabled.\n\n♻ **Rebasing**: Whenever PR is behind base branch, or you tick the rebase/retry checkbox.\n\n🔕 **Ignore**: Close this PR and you won't be reminded about this update again.\n",
+      "body_length": 2411
+    },
+    {
+      "url": "https://github.com/edithatogo/rare-venomics/pull/134",
+      "number": 134,
+      "title": "chore(deps): update rust crate clap to v4.6.10",
+      "author": "renovate[bot]",
+      "created_at": "2026-12-06T18:44:20Z",
+      "updated_at": "2026-12-07T01:56:22Z",
+      "merged_at": "2026-12-07T01:56:20Z",
+      "state": "closed",
+      "head": "fe7346e646af6011606558bca4dda7de83d3e760",
+      "base": "bc6c24cce111a02b8814c74e075a9ade54a848cf",
+      "merge_commit_sha": "8a0d944282d26d3021e37019c04aafa970c1f1f3",
+      "configuration_section": "### Configuration\n\n📅 **Schedule**: (in timezone Australia/Sydney)\n\n- Branch creation\n  - \"before 6am on Monday\"\n- Automerge\n  - At any time (no schedule defined)\n\n🚦 **Automerge**: Enabled.\n\n♻ **Rebasing**: Whenever PR is behind base branch, or you tick the rebase/retry checkbox.\n\n🔕 **Ignore**: Close this PR and you won't be reminded about this update again.\n",
+      "body_length": 1296
+    },
+    {
+      "url": "https://github.com/edithatogo/rare-venomics/pull/130",
+      "number": 130,
+      "title": "chore(deps): update dependency diff-cover to v11.0.5",
+      "author": "renovate[bot]",
+      "created_at": "2026-12-06T13:05:24Z",
+      "updated_at": "2026-12-06T13:17:48Z",
+      "merged_at": "2026-12-06T13:17:47Z",
+      "state": "closed",
+      "head": "88e21604530a60aa3774b36eee20ab54c17bff45",
+      "base": "eb7708d10d0b8f863f4c5620033914aa864990f0",
+      "merge_commit_sha": "24d620a85530dad97e7226227a419cf3309e203c",
+      "configuration_section": "### Configuration\n\n📅 **Schedule**: (in timezone Australia/Sydney)\n\n- Branch creation\n  - \"before 6am on Monday\"\n- Automerge\n  - At any time (no schedule defined)\n\n🚦 **Automerge**: Enabled.\n\n♻ **Rebasing**: Whenever PR is behind base branch, or you tick the rebase/retry checkbox.\n\n🔕 **Ignore**: Close this PR and you won't be reminded about this update again.\n",
+      "body_length": 2366
+    }
+  ],
+  "inspected_changed_files": {
+    "pr133": [
+      {
+        "filename": "tools/hf-release/pyproject.toml",
+        "blob_sha": "ced3e78c17e832169624e97134df53b3dfec5049",
+        "status": "modified",
+        "patch": "@@ -10,7 +10,7 @@ dev = [\n   \"coverage==7.18.0\",\n   \"diff-cover==11.0.5\",\n   \"pip-audit==2.10.1\",\n-  \"pyright==1.1.409\",\n+  \"pyright==1.1.414\",\n   \"ruff==0.15.13\",\n ]\n "
+      },
+      {
+        "filename": "tools/hf-release/uv.lock",
+        "blob_sha": "72c18418f356bb79cdae00d054cf8b3e1716950f",
+        "status": "modified",
+        "patch": "@@ -950,15 +950,15 @@ wheels = [\n \n [[package]]\n name = \"pyright\"\n-version = \"1.1.409\"\n+version = \"1.1.414\"\n source = { registry = \"https://pypi.org/simple\" }\n dependencies = [\n     { name = \"nodeenv\" },\n     { name = \"typing-extensions\" },\n ]\n-sdist = { url = \"https://files.pythonhosted.org/packages/51/4e/3aa27f74211522dba7e9cbc3e74de779c6d4b654c54e50a4840623be8014/pyright-1.1.409.tar.gz\", hash = \"sha256:986ee05beca9e077c165758ad123667c679e050059a2546aa02473930394bc93\", size = 4430434, upload-time = \"2026-04-23T11:02:03.799Z\" }\n+sdist = { url = \"https://files.pythonhosted.org/packages/e1/1b/244c7b710031ada80f27e579ec20d28a2285dfc318fed0339866b1047f12/pyright-1.1.414.tar.gz\", hash = \"sha256:523c0a97c60da6333234955c277730c9cf4f5bd6d5399e7b7d2b0fc5d3599524\", size = 4154638, upload-time = \"2026-09-10T12:26:53.181Z\" }\n wheels = [\n-    { url = \"https://files.pythonhosted.org/packages/16/6b/330d8ebae582b30c2959a1ef4c3bc344ebde48c2ff0c3f113c4710735e11/pyright-1.1.409-py3-none-any.whl\", hash = \"sha256:aa3ea228cab90c845c7a60d28db7a844c04315356392aa09fafcee98c8c22fb3\", size = 6438161, upload-time = \"2026-04-23T11:02:01.309Z\" },\n+    { url = \"https://files.pythonhosted.org/packages/d7/ba/18b6e682ead424ad24bcc134339ae5d1b931cd9ae260540592a058a91279/pyright-1.1.414-py3-none-any.whl\", hash = \"sha256:2a6b4b3298c9eec174c5ed83bd338de6eee82df2992f3e1930e6199d381be36f\", size = 6225049, upload-time = \"2026-09-10T12:26:51.427Z\" },\n ]\n \n [[package]]\n@@ -1063,7 +1063,7 @@ dev = [\n     { name = \"coverage\", specifier = \"==7.18.0\" },\n     { name = \"diff-cover\", specifier = \"==11.0.5\" },\n     { name = \"pip-audit\", specifier = \"==2.10.1\" },\n-    { name = \"pyright\", specifier = \"==1.1.409\" },\n+    { name = \"pyright\", specifier = \"==1.1.414\" },\n     { name = \"ruff\", specifier = \"==0.15.13\" },\n ]\n "
+      }
+    ],
+    "pr134": [
+      {
+        "filename": "tools/catalogue/Cargo.lock",
+        "blob_sha": "af0fc2895339935c7677758e738884c0aa8182fc",
+        "status": "modified",
+        "patch": "@@ -151,19 +151,19 @@ dependencies = [\n \n [[package]]\n name = \"clap\"\n-version = \"4.6.9\"\n+version = \"4.6.10\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"844c5c0b65be192cb68d570cca1b21a6444431d24e39c084dc0336177015337c\"\n+checksum = \"50066ca966813ca8957ee15361752f19424a8ff620dbe9c8993d9f99d99b04b3\"\n dependencies = [\n  \"clap_builder\",\n  \"clap_derive\",\n ]\n \n [[package]]\n name = \"clap_builder\"\n-version = \"4.6.7\"\n+version = \"4.6.10\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"ec0797fb7aeb1406c84efac526901f7ec3ead2124f946b494e72879d4b54704d\"\n+checksum = \"a0ed97c96ef4efb3cc84e09fa388df4463e7cc3224ec38d7b1d9e45749333590\"\n dependencies = [\n  \"anstream\",\n  \"anstyle\",\n@@ -832,7 +832,7 @@ dependencies = [\n  \"once_cell\",\n  \"socket2\",\n  \"tracing\",\n- \"windows-sys 0.61.2\",\n+ \"windows-sys 0.52.0\",\n ]\n \n [[package]]\n@@ -1007,7 +1007,7 @@ dependencies = [\n  \"security-framework\",\n  \"security-framework-sys\",\n  \"webpki-root-certs\",\n- \"windows-sys 0.61.2\",\n+ \"windows-sys 0.52.0\",\n ]\n \n [[package]]\n@@ -1535,7 +1535,7 @@ version = \"0.1.11\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n checksum = \"c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22\"\n dependencies = [\n- \"windows-sys 0.61.2\",\n+ \"windows-sys 0.52.0\",\n ]\n \n [[package]]"
+      }
+    ]
+  },
+  "current_open_consumer_prs": {
+    "url": "https://api.github.com/repos/edithatogo/rare-venomics/pulls?state=open&per_page=100",
+    "returned": 1,
+    "pagination_complete": true,
+    "items": [
+      {
+        "number": 188,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/188",
+        "author": "edithatogo",
+        "title": "Receive the qualified limma producer in both Atlas routes",
+        "head": "32f8d927ab91eeae7eec357f9f0e639be29adfa9",
+        "base": "bd60dde635b0332a26b45f8c09d43689d4352f67"
+      }
+    ]
+  },
+  "current_open_central_prs": {
+    "url": "https://api.github.com/repos/edithatogo/repository-standards/pulls?state=open&per_page=100",
+    "returned": 5,
+    "pagination_complete": true,
+    "items": [
+      {
+        "number": 405,
+        "url": "https://github.com/edithatogo/repository-standards/pull/405",
+        "author": "edithatogo",
+        "title": "F04: advisory hardware-conditioned performance budgets and consumer evidence",
+        "head": "26173a6b51a094a063a031f1b2f9e9fe9066da52",
+        "base": "b1f868fb7cefa8021c1fa53a067e66be30df5288",
+        "body": "Refs #19, #63, #69; Voiage #1028/#1450/#1451, rcagent #125/#260/#261, MCHS #428/#435/#436. Add a dependency-free pure evaluator of predeclared matched-runner latency pairs, with exact practical-threshold comparisons and conservative sign-test signals; all authority remains external. Test-first missing-module failure then 9/9 passed locally on Python 3.13.5, exact verified implementation/test blobs 53b20336a53c134ff483f7f562326536c87967f9 and 3dad4523c9433a7a16ae041c2c31b369e8c2830f. Missing/mismatched/noisy/incorrect observations inconclusive; no acceptance or provenance claims. Reconcile measured Voiage mutation guidance, operator differences and MCHS Julia results/blockers. No new required dependencies, workflow, scheduler, consumer activation, protection change or universal threshold. Exact pinned 3.15.2 full hosted checks required."
+      },
+      {
+        "number": 397,
+        "url": "https://github.com/edithatogo/repository-standards/pull/397",
+        "author": "edithatogo",
+        "title": "F04: qualify the public Colab CLI binary-wheel closure",
+        "head": "0f7600a673dcbcd9aa4f84f93c019d93a0721478",
+        "base": "ccd7c9f6f047fef149dafc0636b41e2725298209",
+        "body": "Refs #21, #389, #371, [rcagent #240](https://github.com/edithatogo/rcagent/pull/240). Resolve the actual local blocker (no Python 3.12, cache or network) through one bounded path-scoped same-repository first-attempt PR canary. No new schedule, default-branch push or manual trigger; original Colab preflight unchanged. No live provider credentials, authentication, allocation, inference, clinical data, package installation or imports.\n\nReuse the existing Python 3.12.16 Linux/amd64 image and unchanged shared NLI wheel verifier. Native pip downloads only binary wheels for the published google-colab-cli==0.8.1 root with the observed 59-version constraints; independently match each wheel filename, version, bytes and digest to public registry metadata, reject yanked or changed/incomplete inventory. The tagged development lock is unsuitable (Git-sourced kernel-client 0.8.0 rather than published 0.9.0). Separate network-disabled read-only container checks hash-required native resolution with the exact acquired wheelhouse. Retain only candidate lock/manifest/stage receipt, not wheels or raw reports. Any mismatch holds, not auto-repair or a newly admitted lock.\n\nLocal actual TDD: missing-module RED; three focused methods GREEN (59 synthetic wheel-byte fixtures with fake metadata, negative pin/lock/report/inventory cases and workflow permission/trigger/Bash syntax). Python 3.13.5; shared helper reconstructed at its exact Git blob. All four tested new file blobs verified. No local Docker/actual acquisition/full locked suite. Five other open central PR path sets disjoint. [Qualification evidence](https://github.com/edithatogo/repository-standards/blob/a5f2b62574573cc198bf6d4c4dbdb8acf7927d11/docs/optional-colab-qualification.md#9-december--published-wheel-closure-candidate). Fresh hosted policy, security and actual canary result, independent review, publisher provenance and vulnerability review required. This is preparation of a candidate, not release or runtime qualification. No merge, secrets, spend allocation, package execution or security gate relaxation.\n\n## Observed hosted wheel closure and independent artifact verification\n\nAll four exact-head workflows passed: [wheel lock canary](https://github.com/edithatogo/repository-standards/actions/runs/48196341270), [policy gate](https://github.com/edithatogo/repository-standards/actions/runs/48196341249), [privacy](https://github.com/edithatogo/repository-standards/actions/runs/48196341241), [Actions security lint](https://github.com/edithatogo/repository-standards/actions/runs/48196341187). Policy job 147937016998 selected 2,041 tests, 2,000 passed, 41 existing skips, all three new methods executed. Actual candidate job 147937017065 completed all acquisition, independent public metadata matching, offline native hash-required resolution and artifact-upload steps. Checkout prospective merge `613d0c0ece563ca327b9881f95ffe9deb41177dd`, parents `32e2544bd6097713662168dd97ba19c784e5bde0` and `a5f2b62574573cc198bf6d4c4dbdb8acf7927d11`; exact Git tree `d912d7fecc85366d410cdad02358a7de30c32a24` matches the tested head.\n\n[Artifact 16232977538](https://github.com/edithatogo/repository-standards/actions/runs/48196341270/artifacts/16232977538) downloaded; 8,309 bytes, SHA-256 `aefb34953d34333bbb032c99ca9cec1ede7a07f75c9a95115c028160ff8c0e66` matches GitHub metadata, all five member CRCs pass. The receipt uses the exact pinned Linux/amd64 Python 3.12.16 image manifest/configuration and original 59-version pins. All 59 resolved versions and unique wheel filenames match the candidate inventory; 71,359,848 total acquired wheel bytes. Hosted acquisition receipt says release_metadata_verified=true; separate network-disabled native resolver receipt says offline_resolution_verified=true. Reconstructed exact requirements.lock from the wheel manifest and checked both embedded lock digests, pin identities, wheel counts, total bytes, runtime binding and false authority flags.\n\n| Member | SHA-256 |\n| --- | --- |\n| requirements.lock | 2af19707cf2b664792c6fe5366a45c81d2257c22ff096a74c864260f9eaaa8a5 |\n| wheel-manifest.json | 381c4733255cc9bad53abfcb1568bfee5442a0d60eb181b6190a8b162852cf01 |\n| acquisition.json | 005eaa978ecbfdfe65dbf426342a6796d289f583821d579791ff6ed9d14e4e2c |\n| status.json | 31ff8abe078a7980a8295d3c0b76242200d2fbd146fc21784323c7e5f218dc98 |\n| runtime.txt | d005f99f70ef5d9b77263a4783261c6ada8fc4d4db07c6cd6661172610f141d2 |\n\nCLI wheel 0.8.1 (95,521 bytes) digest `ea7cb8a6a2ec33ac02394dc7be8acd11ca1f31444e1fa529813e8298a1d0b29e`; published kernel client 0.9.0 (40,097 bytes) digest `77acb8f2f738d97625d6bd01ee8cf21c4d59790b7ba464108712db3870416f20`. Both match previously independently observed release metadata. Exact candidate lock and independent archive/receipt consistency report retained locally; report SHA-256 `3c24ceeff698baca40805b1ea3ce7be30b9241c2f7880f485a663fe790858a02`, 17,532 bytes. The returned archive contains metadata, not wheel payloads; wheel byte checks occurred in the hosted job, not an independent local wheel rehash. This establishes the bounded published binary closure, not publisher attestation, vulnerability/rights clearance, installed-runtime qualification, independent agent review, protected integration or live Colab admission. No package installation/import, credential, provider allocation, inference or write authority. Preserve exact heads; no change to #389, NLI helper, #240 or clinical-policy stack.\n\n## Installed CLI and advisory-audit continuation — 9 December 2026\n\nThe exact prior 5,817-byte, 59-wheel candidate lock from artifact 16232977538 is now retained as [tooling/colab-cli-0.8.1-linux-amd64-py312-candidate.lock](https://github.com/edithatogo/repository-standards/blob/6e6ef233d56ec8777845801455fbbe24e202db94/tooling/colab-cli-0.8.1-linux-amd64-py312-candidate.lock), Git blob 89ed373b4aab51d1b6bf406542423eca57dd17ab and SHA-256 2af19707cf2b664792c6fe5366a45c81d2257c22ff096a74c864260f9eaaa8a5. New exact head `6e6ef233d56ec8777845801455fbbe24e202db94`, parent original passing wheel-only head a5f2b62574573cc198bf6d4c4dbdb8acf7927d11 and second parent current main `ccd7c9f6f047fef149dafc0636b41e2725298209`; tree 22f77d3d2953944a4b171f05d9df7fa63faa8d2d. Three unrelated privacy files on current main preserved byte-for-byte. Eight candidate paths relative to main; all five other open central PR path inventories disjoint. Non-force update only.\n\nUse hash-required/no-deps public binary acquisition from the frozen candidate, recheck public metadata and byte-for-byte regenerated lock, repeat existing offline native closure verification. Then install into an offline temporary fixture and test only version/help in a separate network-disabled read-only nonroot fixture, with isolated Python and no credential names, exact 59 installed distributions, core origin checks, bounded outputs and unchanged installed tree. Reuse unchanged NLI inventory helper and shared wheel verifier. Use existing pinned public strict pip-audit action (no-deps, require-hashes, no ignored findings), retaining audit disposition even if the CLI stage fails after closure. Keep PR-only same-repo first-attempt scope, 25-minute ceiling, contents:read, no scheduled/live provider job. Runtime/help smoke, advisory result, publisher provenance and live admission remain separate.\n\nActual isolated local TDD: missing-module RED then three GREEN methods, expanded workflow boundary test gave four GREEN methods; no skips. All six Bash blocks syntax checked. Exact local probe/test/workflow/lock Git blobs verified remotely. Shared inventory helper reconstructed byte-for-byte; original static test's timeout expectation updated. [Detailed evidence](https://github.com/edithatogo/repository-standards/blob/6e6ef233d56ec8777845801455fbbe24e202db94/docs/optional-colab-qualification.md#9-december--installed-cli-smoke-and-advisory-audit-continuation). Full fresh hosted execution not yet established. PyPI kernel-client release lists non-Trusted-Publishing upload; independent publisher provenance and rights acceptance not established. Prior wheel-only success is historical and not overwritten. No provider login, allocation, private or clinical data, model execution, automatic risk acceptance, new scheduler or merge. rcagent #240 and policy stack unchanged.\n\n## Hosted install result and targeted diagnostic correction\n\n[First frozen-lock runtime run 48235842022](https://github.com/edithatogo/repository-standards/actions/runs/48235842022) completed exact binary acquisition, registry metadata/hash comparison, offline resolver verification and installation of all 59 packages at head 6e6ef233d56ec8777845801455fbbe24e202db94. The separate CLI smoke failed (exit 2; original generic hold, root cause unknown). Audit action installed pip-audit 2.10.1 on host Python 3.15.2 and failed before vulnerability collection on cp315 cffi wheel vs pinned cp312 hash; not an established vulnerability or tamper finding. Independent artifact 16250839454 verification: 8783 bytes, SHA-256 62e79f6283e42bc4fb483692b9e1ab48fbeaaaf635285926fb83f5081be4e3ac, all ZIP CRCs pass, exact original lock digest 2af19707cf2b664792c6fe5366a45c81d2257c22ff096a74c864260f9eaaa8a5, closure verified, CLI held, audit failure. Three other hosted workflows passed.\n\nCorrected head `f828d9a57031391769cbfa6d9af4fa578f575616` adds fixed allowlisted hold diagnostics and validates the sanitized held receipt rather than exposing raw package output. CLI failure continues to exit 2. Audit uses pip-audit v2.10.1 documented pre-resolved mode --strict --disable-pip with require-hashes/no-deps retained, only after independent native cp312 wheel/hash/closure verification. Hash presence enforced by advisory scan; no second platform-dependent pip resolution, no ignored findings. Exact lock and isolation unchanged. Five focused local methods and all six Bash syntax checks pass; exact tested blobs matched. [Fresh hosted run 48236514735](https://github.com/edithatogo/repository-standards/actions/runs/48236514735). Prior failure retained; no claim of smoke or vulnerability clearance, independent publisher provenance, provider allocation, risk acceptance or merge.\n\n## Successful advisory scan and namespace-origin correction\n\n[Diagnostic run 48236514735](https://github.com/edithatogo/repository-standards/actions/runs/48236514735) at f828d9a57031391769cbfa6d9af4fa578f575616 passed exact frozen acquisition, registry/hash verification, offline resolution and 59-package installation. Actual pip-audit 2.10.1 strict pre-resolved scan succeeded, log says \"No known vulnerabilities found\". The retained [artifact 16251049460](https://github.com/edithatogo/repository-standards/actions/runs/48236514735/artifacts/16251049460) independently verified, 8807 bytes, SHA-256 0080370752f75ec4ce63296a049d5fcf0afba9ed2ddff88923456fdd81eb2819; CLI held with fixed reason cli_origin_mismatch. No vulnerability or rights acceptance inferred. The exact lock remains unchanged. The original origin guard incorrectly rejected the legitimate namespace package layout (official tagged src/colab_cli contains cli.py but no __init__.py). Corrected at `0f7600a673dcbcd9aa4f84f93c019d93a0721478`: require the entire package search path to be the single expected owned directory, and any regular-package origin to be inside that directory. Actual local PathFinder regular/namespace tests and adverse paths passed (six focused methods total); verified exact source/test blobs. [Detailed correction](https://github.com/edithatogo/repository-standards/blob/0f7600a673dcbcd9aa4f84f93c019d93a0721478/docs/optional-colab-qualification.md#namespace-origin-correction-and-successful-advisory-lookup). [Fresh hosted run 48237087836](https://github.com/edithatogo/repository-standards/actions/runs/48237087836) remains separate. No lock, workflow, isolation, provider authority or risk-disposition change. Preserve all prior failed attempts, no merge or live admission.\n\n## Qualified offline CLI smoke and advisory evidence — 9 December 2026\n\nAll four exact-head hosted workflows passed at `0f7600a673dcbcd9aa4f84f93c019d93a0721478`: [Colab canary 48237087836](https://github.com/edithatogo/repository-standards/actions/runs/48237087836), [Policy gate 48237087789](https://github.com/edithatogo/repository-standards/actions/runs/48237087789), [privacy 48237087694](https://github.com/edithatogo/repository-standards/actions/runs/48237087694), [Actions security lint 48237087674](https://github.com/edithatogo/repository-standards/actions/runs/48237087674). Policy job 148074742993 executed 2,047 tests, 2,006 passed, 41 existing skips; all six focused runtime tests passed. Actual canary job 148074743181 completed every stage, including exact frozen binary acquisition, registry metadata checks, offline native resolution, installation, read-only network-disabled CLI version/help, strict pre-resolved advisory audit (log: No known vulnerabilities found) and upload. Prospective checkout 28bb5d4ce43cb80c7b86a9b9e353eda62d823018 has exact parents `ccd7c9f6f047fef149dafc0636b41e2725298209` and `0f7600a673dcbcd9aa4f84f93c019d93a0721478`; Git tree 81e9251462a7494cb9f6ceb5f2b5831bd56e02c5 matches head.\n\nIndependently downloaded [artifact 16252765775](https://github.com/edithatogo/repository-standards/actions/runs/48237087836/artifacts/16252765775), 9,105 bytes, SHA-256 6b4cae9d916ca7a86e0c7c66687e7288296570a51596af3f59c4ab2119d0a1ea, matches GitHub metadata; exact seven-member archive, all CRCs pass. Reconstructed 59-version constraints and hash lock from manifest; lock byte-identical to previous verified candidate, SHA-256 2af19707cf2b664792c6fe5366a45c81d2257c22ff096a74c864260f9eaaa8a5. 71,359,848 acquired wheel bytes. Actual CLI receipt verifies all 59 installed distributions, CLI 0.8.1, kernel client 0.9.0, ten isolation/origin/help/version flags true, unchanged installed tree 4,052 files, 224,700,372 bytes, digest d3ecab7dd0db09ac451b9e5af136d5728dcea17e01425fb10beea4504d5870a5. CLI receipt SHA-256 390161bef7085c60c898147c4dd79c2a5aa20987fcafc1e65d9a9b2e90f37945; audit receipt aca0c14f4cd2669d081aa93fc12a0e4e72b33afc51eacf9ffed326454e33cda8; manifest 381c4733255cc9bad53abfcb1568bfee5442a0d60eb181b6190a8b162852cf01. Local independent archive-verification receipt colab-cli-runtime-verification-2026-12-09.json, 19,161 bytes, SHA-256 b2325f9c6ba1503d4ccc13c3c36f34bebbb550c0bc64a5920fcabb09406a432e.\n\nThe first two failed CLI/audit attempts remain in the record; namespace-origin correction resolves the observed failure. This qualifies the bounded offline CLI smoke and captured Python dependency advisory result only. Hosted checks of wheel bytes and installed tree are not independent local rehashes: archive contains metadata, not payloads. No complete publisher provenance, rights, vulnerability/residual risk acceptance, production runtime qualification, provider authentication, allocation, model inference, live resource/spend or merge authority. Retain all false authority flags. Independent review and actual receiving remain separate. No lock, workflow, branch or protected setting changed in this receipt."
+      },
+      {
+        "number": 396,
+        "url": "https://github.com/edithatogo/repository-standards/pull/396",
+        "author": "edithatogo",
+        "title": "F03: reuse native CI recovery admission for read-only consumers",
+        "head": "682baa3e9adf75ca931da35bdcd9256ad8f27389",
+        "base": "32e2544bd6097713662168dd97ba19c784e5bde0",
+        "body": "Refs #192, #19, #24, #69 and [rcagent #240](https://github.com/edithatogo/rcagent/pull/240). Keep one central recovery implementation. Disjoint from existing #392–395. No change to scheduler, workflow, central write permission, registry or remote execution.\n\nReuse the central recovery function for an explicit reviewed public-estate consumer binding: repository name/ID, main/master, workflow ID/path/blob, exact current source and run, recent push/schedule metadata, first-attempt startup_failure and complete zero-job observation. Re-observe before reporting eligibility. Refuse apply or POST callback before any consumer provider access; no retry authority, repair proof or source/merge authority. Binding must come from trusted reviewed configuration. No invented live consumer ID. Existing central CLI and workflow remain unchanged.\n\nOriginal source/test/workflow blobs independently reconstructed and verified. Nine original tests passed; test-first RED seven new test methods failed with 32 missing-argument errors including subtests; GREEN all 16 focused unittest methods passed locally (Python 3.13.5, PyYAML 6.0.3). Exact source/test candidate blobs verified remotely. [F03 receipt and limitations](https://github.com/edithatogo/repository-standards/blob/682baa3e9adf75ca931da35bdcd9256ad8f27389/conductor/tracks/frontier_03_managed_remediation_20261113/native-ci-recovery-20261204.md). Full pinned policy suite, exact-head hosted security and independent review remain pending. No live consumer API observation or mutation, new credentials, model admission, spend, merge or workflow activation. After source receipt, observe and admit the real receiving consumer workflow identity before wiring it into existing maintenance orchestration. No second runner or cron.\n\n## Exact-head hosted policy and actual-metadata replay — 9 December 2026\n\n[Policy run 48160991854/job 147813129753](https://github.com/edithatogo/repository-standards/actions/runs/48160991854/job/147813129753) checked out prospective merge `376f49a8c1c534abf24da134d036407dee871941` whose tree `d1a1e13e5caf86fe7a4428e624c8b75c355077f4` matches exact head `682baa3e9adf75ca931da35bdcd9256ad8f27389`. All 2,045 unittest cases accounted for: 2,004 passed, 41 capability skips; seven new consumer methods explicitly passed. Policy, privacy and Actions security lint all successful. [Independent review requested](https://github.com/edithatogo/repository-standards/pull/396#issuecomment-7534060828); no panel or approval inferred.\n\nActual public central planner [scheduled run 48127538352](https://github.com/edithatogo/repository-standards/actions/runs/48127538352), current main `32e2544bd6097713662168dd97ba19c784e5bde0`, reviewed workflow ID 431362678/blob `055b592a37855995789daeb528558b1ba2732053`, first attempt success, updated 2026-12-08T18:13:30Z. Recovered full exact module blob `dbfa427bd1d9b160e6107fe7ad88957a652e8717` locally (SHA-256 `12e9109e1f789bd8d6c89acec9557edd216d8b012ad7028bf8a5ec85ff34c381`). Executed actual recover() with GET-only snapshot callback, post=None, consumer binding from existing central reviewed WORKFLOWS constants and provider identity, Python 3.13.5, evaluation 2026-12-08T23:07:06.220080Z. Actual connector-returned public repo/ref/run/file metadata projections yielded successful_run_observed, four snapshot reads, all authority/request/repair flags false. Eight additional synthetic negative/control variants passed: changed ref, private repo, generic failure, queued run, changed workflow blob, stale run, apply and POST callback refusal. Both write requests held before any reads; zero network or mutations during replay. Receipt file standards-consumer-ci-observation-replay-2026-12-09.json, 12,710 bytes, SHA-256 `b91e38a8a92abf75c3530e8688feea55ab205314f75a43e546e8b7a6782b02c2`. No live startup-failure eligibility, receiving rcagent workflow identity, credentialed consumer adapter transport, cross-repository access, writer or independent panel established. Do not activate or merge from the replay alone."
+      },
+      {
+        "number": 395,
+        "url": "https://github.com/edithatogo/repository-standards/pull/395",
+        "author": "edithatogo",
+        "title": "ci: pilot a read-only PR cron on GitHub Actions",
+        "head": "6c386cc0b5f1dd33d26ae33d4c7deb33489b7729",
+        "base": "32e2544bd6097713662168dd97ba19c784e5bde0",
+        "body": "Add a separate deterministic, read-only job for three fixed public canaries. Reuse the existing PR planner without changing its producer, lifecycle or write authority. No credentials beyond read permissions, no mutations, no model or Mac dependency for the hosted job. The cron is inactive until normal receiving integration.\n\nMac: Python 3.15.2; 16 focused tests and actionlint passed; all three public canaries produced receipts with zero writes. Draft for exact hosted PR validation, then review scheduled receipt parity before any separate write rollout. Existing agentic schedule remains unchanged.\n\n## Hosted artifact verification — 9 December 2026\n\nAll four observed hosted workflows passed. [Read-only pilot run 48159435285](https://github.com/edithatogo/repository-standards/actions/runs/48159435285) artifact [16214723329](https://github.com/edithatogo/repository-standards/actions/runs/48159435285/artifacts/16214723329) downloaded and independently verified: ZIP 561 bytes, SHA-256 `56147ba47c8ee1fe3d3be34312aa8d86a93033139796a495584a115db59f9e8b`, sole member pr-cron-pilot.json CRC pass, member SHA-256 `5d4ba007407b713ac6565b65f3e4f9791859616d667f1ade1ce2bf74ee6cf3aa`. Receipt scanner_revision is prospective merge `4cc5f35a912cf095a7c0708edff92c059fe6742e`, whose exact tree `70714a0917b200acef8e5977c42c0db0cecf4213` equals tested head `6c386cc0b5f1dd33d26ae33d4c7deb33489b7729`. One complete public owning-repository observation, zero incomplete in home-only scope, four PRs (#392–395) held; plan_only/write_authorized=false at both levels. This is not evidence of all three canaries on hosted infrastructure, scheduled postmerge execution, repair or merge eligibility. Preserve the prior cross-repository access limitation and obtain independent review and receiving schedule evidence before claiming deployment."
+      },
+      {
+        "number": 393,
+        "url": "https://github.com/edithatogo/repository-standards/pull/393",
+        "author": "edithatogo",
+        "title": "F03/F06: evidence-triggered documentation and GitHub–Hub alignment maintenance",
+        "head": "4f282aa862c5c7c5543e2e4e93e82c907e85a2f4",
+        "base": "32e2544bd6097713662168dd97ba19c784e5bde0",
+        "body": "Owner-requested deterministic-first doc freshness and cross-provider alignment with locally admitted investigator/proposer, independently scoped adversarial and simulated peer review, F04 independent verification and existing F03 PR writer. Implements first pure declared release-card detector and six locally tested synthetic regressions; captures real Rare Venomics current card omission while retaining historical 29-accession statements. No activation, inference, local device, new scheduler, App/writer, permissions or Hub upload. Existing F01/F02/#24/#192/#260 and shadow-only controls remain. Exact-source full central policy and independent review required. Related #192 and rare-venomics #170; independent of #392's registry row. Local actual RED/GREEN receipts documented.\n\n## Hidden-inventory review correction — #393\n\nThe Codex P2 finding on prior head `d3deb8c22015264a530d91a0131cee863d2305f2` was reproduced before correction: twelve failing subcases across fenced current/historical inventories, comments, raw HTML and a hidden table beneath a literal heading. Corrected exact head `4f282aa862c5c7c5543e2e4e93e82c907e85a2f4` with a conservative context guard; all nine focused test methods pass without skips, no dependency or authority change. Earlier six-test evidence preserved. Exact tested source/test blobs verified on the existing branch; [record](https://github.com/edithatogo/repository-standards/blob/4f282aa862c5c7c5543e2e4e93e82c907e85a2f4/docs/document-alignment-maintenance.md#review-correction--9-december-2026). Fresh [Codex review request](https://github.com/edithatogo/repository-standards/pull/393#issuecomment-7534362113); original thread left open for review. New ordinary hosted checks must pass before receiving. No new publication, model dispatch, scheduler or writer.\n\n## Corrected-head hosted validation\n\nExact corrected head `4f282aa862c5c7c5543e2e4e93e82c907e85a2f4` passed [Policy gate 48184907626](https://github.com/edithatogo/repository-standards/actions/runs/48184907626), [Privacy and secrets](https://github.com/edithatogo/repository-standards/actions/runs/48184907545) and [GitHub Actions security lint](https://github.com/edithatogo/repository-standards/actions/runs/48184907526). Actual policy job 147897246364 checked prospective merge a74dc999cd07860a5a11bdef24a0ef3ebf9274d2; 2,047 tests, 2,006 passed, 41 existing skips, all three new test methods executed successfully. Original finding remains open/outdated pending independent confirmation; no new Codex review or reaction observed on exact-head request. All source, model, publication, writer and receiving gates remain distinct. No branch changes or merge."
+      }
+    ]
+  },
+  "source_inventory": {
+    "head": "4fe932bbf3e5baf8d86bbac39d33de197232cd33",
+    "base": "6074b9fb3fa28931b7521069782aab98ae49dde1",
+    "all_changed_paths": [
+      ".github/opengrep-reviewed-findings.json",
+      "conductor/capability-crosswalk.md",
+      "conductor/dependencies.json",
+      "conductor/index.md",
+      "conductor/policy/current.md",
+      "conductor/tracks.md",
+      "conductor/tracks/t06-toxin/index.md",
+      "conductor/tracks/t06-toxin/plan.md",
+      "conductor/tracks/t06-toxin/spec.md",
+      "conductor/tracks/v01-toxinology/acquisition.md",
+      "conductor/tracks/v01-toxinology/index.md",
+      "conductor/tracks/v01-toxinology/spec.md",
+      "conductor/tracks/v02-comparative-venomics/index.md",
+      "conductor/tracks/v02-comparative-venomics/plan.md",
+      "conductor/tracks/v02-comparative-venomics/spec.md",
+      "conductor/work-packages.json",
+      "research/experiments/README.md",
+      "research/experiments/pipeline.json",
+      "research/experiments/source-dispositions.json",
+      "research/qualification/venomics-source-expansion-2026-12-11/README.md",
+      "research/qualification/venomics-source-expansion-2026-12-11/baseline-receipt.json",
+      "research/qualification/venomics-source-expansion-2026-12-11/final-local-strict.json",
+      "research/qualification/venomics-source-expansion-2026-12-11/integration-review-v01.json",
+      "research/qualification/venomics-source-expansion-2026-12-11/integration-review-v02-followup.json",
+      "research/qualification/venomics-source-expansion-2026-12-11/integration-review-v02.json",
+      "research/qualification/venomics-source-expansion-2026-12-11/local-validation.json",
+      "research/qualification/venomics-source-expansion-2026-12-11/post-change-receipt.json",
+      "research/qualification/venomics-source-expansion-2026-12-11/prior-notices-immutable-readback.json",
+      "research/qualification/venomics-source-expansion-2026-12-11/publisher-local-preflight.json",
+      "research/qualification/venomics-source-expansion-2026-12-11/publisher-sast-independent-review.json",
+      "research/qualification/venomics-source-expansion-2026-12-11/publisher-sast-report.json",
+      "research/qualification/venomics-source-expansion-2026-12-11/selection.json",
+      "research/qualification/venomics-source-expansion-2026-12-11/t06-acquisition.json",
+      "research/qualification/venomics-source-expansion-2026-12-11/v01-acquisition.json",
+      "research/qualification/venomics-source-expansion-2026-12-11/v01-aihw-browser-access.json",
+      "research/qualification/venomics-source-expansion-2026-12-11/v01-aihw-current-access.json",
+      "research/qualification/venomics-source-expansion-2026-12-11/v01-avip-equivalence.json",
+      "research/qualification/venomics-source-expansion-2026-12-11/v01-independent-review.json",
+      "research/qualification/venomics-source-expansion-2026-12-11/v01-source-privacy-review.json",
+      "research/qualification/venomics-source-expansion-2026-12-11/v02-acquisition.json",
+      "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+      "research/releases/2026-12-11-t06-response-originals/NOTICE.md",
+      "research/releases/2026-12-11-t06-response-originals/manifest.json",
+      "research/releases/2026-12-11-v01-public-sources/LOINC_short_license.txt",
+      "research/releases/2026-12-11-v01-public-sources/NOTICE.md",
+      "research/releases/2026-12-11-v01-public-sources/manifest.json",
+      "research/releases/2026-12-11-v02-animal-originals/NOTICE.md",
+      "research/releases/2026-12-11-v02-animal-originals/manifest.json",
+      "research/releases/2026-12-11-venomics-notices/LICENSES.md",
+      "research/releases/2026-12-11-venomics-notices/README.md",
+      "research/releases/2026-12-11-venomics-notices/manifest.json",
+      "research/source-access-ethics.md",
+      "tools/hf-release/publisher.py"
+    ],
+    "selected_files": [
+      {
+        "path": ".github/actions/acquisition-runtime/action.yml",
+        "sha256": "af404fcf194ee241b16943c4f0d843720be67287d09ea0892d65930c45dbf80c",
+        "size_bytes": 1163,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".github/dependabot.yml",
+        "sha256": "eada67e1b7f73d16a4c240ede6193c4852a2b0887e678a23dc7a3462810502e7",
+        "size_bytes": 112,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".github/workflows/bronze-ancillary-review.yml",
+        "sha256": "757515977ec78ea69f75bfff34a6c61df1165cec41518d21a39373c1b3788028",
+        "size_bytes": 7862,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".github/workflows/bronze-methylation-intake.yml",
+        "sha256": "e3d561b9c5f07a11c788c34c8c32ebfe5e9bc90c1416d0662d3956813dd441e6",
+        "size_bytes": 2289,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".github/workflows/bronze-platform-reference-check.yml",
+        "sha256": "24037ec88966059f36f2c8515c352a6385578fd25c34d8cfe31cabe588940fcd",
+        "size_bytes": 1754,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".github/workflows/catalogue-source-refresh.yml",
+        "sha256": "f8031e0a57034a94c7a4e1b623768023ecbd0bf2360925d4ced85dc6a98d6981",
+        "size_bytes": 5365,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "sha256": "4330968de23a8b8dea2410df356e5a2f7220b5e13f645ccd9b20c3ff81f06bb5",
+        "size_bytes": 6220,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".github/workflows/colab-qualification-preflight.yml",
+        "sha256": "51cd5bb8d19a40e69a4b0f4cf1a91af3d7b2b49034ffbafa2df1c80def8a1684",
+        "size_bytes": 1906,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".github/workflows/fair-software.yml",
+        "sha256": "d3393c7b303b895ffeadf6cdb1a2623096bf2d841e8e4582b9fbe47a52f0e26f",
+        "size_bytes": 697,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".github/workflows/historical-platform-reference.yml",
+        "sha256": "94e3ef6221ee3239537d839cd00c98cbd2ea40277d7c04d36d5a353cacd0e43a",
+        "size_bytes": 7116,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".github/workflows/local-qualification.yml",
+        "sha256": "2003988772a6cedf400f16026b14ca46d91d6f5ebdaaabf6fd549bc50505b9d4",
+        "size_bytes": 5089,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".github/workflows/model-reference-replay.yml",
+        "sha256": "37c886d67a607d05a2c86fcbc94c603d01b4501060fd33c1ee475fc4c1aa89bc",
+        "size_bytes": 6467,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".github/workflows/molecular-source.yml",
+        "sha256": "8076ffaf22313b65ae824bd9efbca92a0f5fd2d8699cd17e8e52e84a4943c7ef",
+        "size_bytes": 19828,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".github/workflows/native-method-qualification.yml",
+        "sha256": "8ee75b35df4422939b906992c7a843a5286a6a1fe3d07af67bdc6218ad38e714",
+        "size_bytes": 45805,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".github/workflows/native-methylaid-qc.yml",
+        "sha256": "7f5b142aab1e1c41a20677d12c84b3a66fcb6126d228d51fc0ba5503f00fd7a8",
+        "size_bytes": 5118,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".github/workflows/native-named-scale.yml",
+        "sha256": "ec10b4491dfd4b4fb300d67be1829f1b88c20f0ece8b15ff945b40ef2ea50b05",
+        "size_bytes": 3658,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".github/workflows/native-qc-export-replay.yml",
+        "sha256": "a674eb5c9e04e8bbefdae19ecde375890e5c1ffb95f3cf171d5ec38fc88a09f1",
+        "size_bytes": 6176,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".github/workflows/native-reference.yml",
+        "sha256": "a4c6bc5ac8425bd911577424c7d1955bd2f3db2522eb0f48e2bbe43d9a0d6a76",
+        "size_bytes": 11884,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".github/workflows/prune-merged-20261124.yml",
+        "sha256": "e296526f2b56b3da1307f516ecbd397619f345dba8ef78ca989b695677d6ba61",
+        "size_bytes": 9507,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".github/workflows/publish-hf.yml",
+        "sha256": "eda0882435d8127aadbece0bee1c2510ae42d0c5eec4b687530fc6560eee385e",
+        "size_bytes": 33113,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".github/workflows/publish-v01-public-metadata.yml",
+        "sha256": "2cb95b676ecea6e1ac25ecffcea77d58d37793c1ebbbc717c207079968589371",
+        "size_bytes": 1341,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".github/workflows/repository-assurance.yml",
+        "sha256": "a6f88e8b516d20be72ff67f7e530fe2ab18226fa1dbd46e2396d8dcc29fd36b6",
+        "size_bytes": 2410,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".github/workflows/scorecard.yml",
+        "sha256": "a3e09faf6576b878ecc65600e62f26fbe8eb58f6551c79a92abe21c749e63199",
+        "size_bytes": 1428,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".github/workflows/sesame-rs-exchange-qualification.yml",
+        "sha256": "86beb6502f2415967fdfa29c95bafc568bace4a5885e4fbe108fa742cc3bdddd",
+        "size_bytes": 12030,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".github/workflows/srs01-reader-diagnostics.yml",
+        "sha256": "7e1cd8c3b4bef35cb135bac736ff73d7b3043049f455256ae9d0e9d2a334d5c7",
+        "size_bytes": 22686,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".github/workflows/t01-cellosaurus-reference.yml",
+        "sha256": "e1a289d4e0483a5f0a8378895b8e8e79628aea83289681ee0ff6116ac1ccd065",
+        "size_bytes": 7906,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".github/workflows/t01-lysosomal-design-reconciliation.yml",
+        "sha256": "ed9ceb8d0d638e8650e0aebac17a4397c74db233b67c14d5c2524bbdc25da313",
+        "size_bytes": 5963,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".github/workflows/t01-lysosomal-metadata-search.yml",
+        "sha256": "8556c0c38afebd94b7dbfe84cd9ab494a36f02e950941919eb6ac341650767a4",
+        "size_bytes": 2082,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".github/workflows/t01-lysosomal-primary-screen.yml",
+        "sha256": "3658a125435bd444dfc95b1f1ad2ca972e824be2649041fa9ad22b13894e1c96",
+        "size_bytes": 15138,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".github/workflows/t01-lysosomal-project-preflight.yml",
+        "sha256": "cbf27ae114301bdd3cd7bd3d3e367c9ed9c4c5bc8beae33196d7d410e6335eec",
+        "size_bytes": 8653,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".github/workflows/t01-lysosomal-source-followup.yml",
+        "sha256": "f8f09edcef2ec2032853fff1d8ec4ca29585277258a4bcf9e1ba825d26362fc1",
+        "size_bytes": 21503,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".github/workflows/t01-lysosomal-workbook-structure.yml",
+        "sha256": "0c03310eaabace9ca227f11ef853e9065c68a1891d93241f2c688a25d84a2c01",
+        "size_bytes": 8612,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".github/workflows/t06-benchmark.yml",
+        "sha256": "f0bed04daa0da6d7c190863a37b421b48f77a7f7f1d3cd5c9393332979a1127d",
+        "size_bytes": 3751,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".github/workflows/t06-cpic-source.yml",
+        "sha256": "e4fe6fdfe39330700307ae8ff8bdc38c011eab10e955d19ac33b5f1b569f1242",
+        "size_bytes": 32049,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".github/workflows/v01-public-source.yml",
+        "sha256": "65ee4c221dcb33e44bf9ef643b5dc47f69c57e263f85d691f549b978525ec918",
+        "size_bytes": 4847,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": ".gitmodules",
+        "sha256": "8ac86784b19269cf8b4be69b062fb7a937e8238983ef44f563442545b5418dc6",
+        "size_bytes": 136,
+        "changed_since_dashboard_base": false,
+        "content": "[submodule \".agents/plugins/conductor\"]\n\tpath = .agents/plugins/conductor\n\turl = https://github.com/gemini-cli-extensions/conductor.git\n"
+      },
+      {
+        "path": "pyproject.toml",
+        "sha256": "cb97490397b306a04ea97039eda4c90370ab4f23e5c27886c179e3e05d6b3069",
+        "size_bytes": 846,
+        "changed_since_dashboard_base": false,
+        "content": "[tool.ruff]\ntarget-version = \"py311\"\nline-length = 100\ninclude = [\"scripts/*.py\", \"scripts/tests/*.py\", \"tools/hf-release/**/*.py\", \"research/releases/2026-11-22/hub-staging/verify-metadata.py\"]\nexclude = [\".venv\", \"artifacts\", \".tools\"]\n\n[tool.ruff.lint]\nselect = [\"E4\", \"E7\", \"E9\", \"F\", \"I\", \"B\", \"UP\"]\n\n[tool.pyright]\ntypeCheckingMode = \"strict\"\npythonVersion = \"3.11\"\ninclude = [\"scripts\", \"tools/hf-release/publisher.py\", \"tools/hf-release/pipeline.py\", \"research/releases/2026-11-22/hub-staging/verify-metadata.py\"]\nexclude = [\"scripts/tests\"]\nvenvPath = \"tools/hf-release\"\nvenv = \".venv\"\nextraPaths = [\"tools/hf-release\", \"scripts\"]\n\n[tool.coverage.run]\nbranch = true\nsource = [\"scripts\", \"tools/hf-release\", \"research/releases/2026-11-22/hub-staging\"]\nomit = [\"*/tests/*\"]\n\n[tool.coverage.report]\nshow_missing = true\nskip_covered = false\n"
+      },
+      {
+        "path": "renovate.json",
+        "sha256": "f19f875ad06496437fb181452834cd058446bd4cf526490af808b45d9197c59e",
+        "size_bytes": 857,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": "rust-toolchain.toml",
+        "sha256": "f6d2a8e736e4a30b034416cc5c00fcac466d708e385e61b07285949f7074d823",
+        "size_bytes": 108,
+        "changed_since_dashboard_base": false,
+        "content": "[toolchain]\nchannel = \"1.95.0\"\nprofile = \"minimal\"\ncomponents = [\"rustfmt\", \"clippy\", \"llvm-tools-preview\"]\n"
+      },
+      {
+        "path": "tools/catalogue/Cargo.lock",
+        "sha256": "6035f51c96ab0f85f69cbcae9b242173ec89f82c1eec397a315f8cec628067d3",
+        "size_bytes": 43571,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": "tools/catalogue/Cargo.toml",
+        "sha256": "e38ff1c103ac9acdb39997a19e0082b053ab13d0fa06d1e2764dfad0d4f18f9b",
+        "size_bytes": 501,
+        "changed_since_dashboard_base": false,
+        "content": "[package]\nname = \"rare-omics-catalogue\"\nversion = \"0.1.0\"\nedition = \"2024\"\nrust-version = \"1.95\"\npublish = false\nlicense = \"Apache-2.0\"\ndescription = \"Bounded official API metadata intake for rare-omics-atlas\"\ndefault-run = \"rare-omics-catalogue\"\n\n[dependencies]\nclap = { version = \"4.5\", features = [\"derive\"] }\nreqwest = { version = \"0.13.5\", default-features = false, features = [\"blocking\", \"rustls\"] }\nserde = { version = \"1.0.228\", features = [\"derive\"] }\nserde_json = \"1.0.157\"\nsha2 = \"0.11.1\"\n"
+      },
+      {
+        "path": "tools/hf-release/pyproject.toml",
+        "sha256": "e5eb1600387118869f6a60fa19ec3be591acb65d03eb053a3cc0af4dcf8a8c47",
+        "size_bytes": 499,
+        "changed_since_dashboard_base": false,
+        "content": "[project]\nname = \"rare-omics-hf-release\"\nversion = \"0.1.0\"\ndescription = \"Source-bound Hugging Face publication for rare-omics-atlas\"\nlicense = \"Apache-2.0\"\nrequires-python = \">=3.11\"\ndependencies = [\"huggingface-hub==2.4.0\", \"httpx2[socks]==2.16.2\"]\n\n[dependency-groups]\ndev = [\n  \"coverage==7.18.0\",\n  \"diff-cover==11.0.5\",\n  \"pip-audit==2.10.1\",\n  \"pyright==1.1.414\",\n  \"ruff==0.15.13\",\n]\n\n[tool.uv]\npackage = false\n\n[[tool.uv.index]]\nname = \"pypi\"\nurl = \"https://pypi.org/simple\"\ndefault = true\n"
+      },
+      {
+        "path": "tools/hf-release/uv.lock",
+        "sha256": "eff88a13687236d03614d7c3288b67850b4cd3a560b8a8c2dd89a328c86d996a",
+        "size_bytes": 252266,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": "tools/sesame-rs/Cargo.lock",
+        "sha256": "c2a98e373415abe092928615c0e362716604694f224771a26202d64638617445",
+        "size_bytes": 1512,
+        "changed_since_dashboard_base": false
+      },
+      {
+        "path": "tools/sesame-rs/Cargo.toml",
+        "sha256": "3d04ea7a074b1d88cbb0995d3ca1453509411a27b9d66f7920194e4fef8fd19f",
+        "size_bytes": 365,
+        "changed_since_dashboard_base": false,
+        "content": "[workspace]\nmembers = [\"crates/meth-types\", \"crates/meth-io\"]\ndefault-members = [\"crates/meth-types\", \"crates/meth-io\"]\nresolver = \"3\"\n\n[workspace.package]\nversion = \"0.1.0\"\nedition = \"2024\"\nrust-version = \"1.95\"\npublish = false\nlicense = \"Apache-2.0\"\n\n[workspace.dependencies]\nflate2 = { version = \"=1.1.9\", default-features = false, features = [\"rust_backend\"] }\n"
+      },
+      {
+        "path": "tools/sesame-rs/crates/meth-io/Cargo.toml",
+        "sha256": "390a5127dee720880b363866822e8632226e24ffa3428cd38b6e71eb538f5e96",
+        "size_bytes": 291,
+        "changed_since_dashboard_base": false,
+        "content": "[package]\nname = \"meth-io\"\nversion.workspace = true\nedition.workspace = true\nrust-version.workspace = true\npublish.workspace = true\nlicense.workspace = true\ndescription = \"Bounded IDAT v3 numeric and metadata receiving\"\n\n[dependencies]\nflate2 = { workspace = true }\n\n[features]\ndefault = []\n"
+      },
+      {
+        "path": "tools/sesame-rs/crates/meth-types/Cargo.toml",
+        "sha256": "c837273dfa46924ec5d6ccf2495d806cb39442bbc45cb5ece19ed05fb6db6f6e",
+        "size_bytes": 277,
+        "changed_since_dashboard_base": false,
+        "content": "[package]\nname = \"meth-types\"\nversion.workspace = true\nedition.workspace = true\nrust-version.workspace = true\npublish.workspace = true\nlicense.workspace = true\ndescription = \"Checked borrowed matrix and ordered assay identity boundary\"\n\n[dependencies]\n\n[features]\ndefault = []\n"
+      }
+    ]
+  },
+  "official_preset_semantics": {
+    "url": "https://docs.renovatebot.com/config-presets/#self-hosted-git-current-git-server",
+    "observed": "2026-12-11",
+    "supported_interpretation": "On github.com, local> uses the current platform and resolves equivalently to github>; this is not a missing shared-preset inheritance declaration."
+  },
+  "source_collection_limitations": [
+    "Provider effective-config/debug log was not obtained. Central issue #2 explicitly accepts dashboard or actual-update PR evidence, and does not require that log format.",
+    "Dashboard updated before current main; all selected dependency, lock and config files are byte-identical from 6074b9fb3fa28931b7521069782aab98ae49dde1 to 4fe932bbf3e5baf8d86bbac39d33de197232cd33.",
+    "Open PR lists are complete current-state lists; historical PR pages were bounded to two 100-result pages and are not represented as all-history enumeration.",
+    "No account-wide entitlement, installation scope or other-repository status is inferred."
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-12-10T20:46:14Z",
+  "reviewer": "supply_chain",
+  "scope": "Independent read-only review of other contributor A05 and root A07; author of separate supply-chain documentation only.",
+  "source_base": "97cdfe1d05c004f2b516219c934961b84e823315",
+  "files_a05": [
+    {
+      "path": "scripts/tests/test_assurance_invariants.py",
+      "bytes": 15175,
+      "sha256": "f0c27fbd2658f7ed35147b5d4eba65b971b5eb6ac156f500bade77d7bd0ee8d7"
+    },
+    {
+      "path": "scripts/tests/qualify_assurance_mutations.py",
+      "bytes": 7561,
+      "sha256": "7709640259ebd31bf5afba803e9394d10583f638a8616fd8f0104f56a42be7bb"
+    },
+    {
+      "path": "scripts/tests/test_assurance_mutations.py",
+      "bytes": 2636,
+      "sha256": "1eeacfc287cc8cb0500c148f4fb000f430a124e183cd879d32f01896d834b517"
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/a05-advanced-verification.md",
+      "bytes": 5378,
+      "sha256": "af786e6da81b0e8d6c31de5d2b31ba848ce0867a24e34f4396f08f9438020612"
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/a05-mutation-execution.json",
+      "bytes": 67151,
+      "sha256": "9fea10949850ba7c73314b9f45837ff525f318941ed50e65ce2f374d0378b02e"
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/a06-release-contract.md",
+      "bytes": 6650,
+      "sha256": "f3ac584f68c099912fa98c529f866637b1686d893a738b7e06e4b3fd118e858b"
+    }
+  ],
+  "a05": {
+    "disposition": "accepted_bounded_qualification",
+    "new_tests": {
+      "run": 14,
+      "passed": 14,
+      "elapsed_seconds": 1.859
+    },
+    "independent_mutation_execution": {
+      "path": "a05-independent-mutations.json",
+      "bytes": 67151,
+      "sha256": "dcc81d374e3f30a3a48b2990b062a890d90743e64c81a2dafeceb43b170ce3dd",
+      "status": "passed",
+      "counts": {
+        "killed": 11,
+        "survived": 0,
+        "error": 0
+      },
+      "source_bindings_equal_author_receipt": true,
+      "production_bytes_unchanged": true
+    },
+    "independent_bh_oracle": {
+      "production_sha256": "461db9442a634fb72bdfa93e5a74b94624128393bee36243c3fcff881e756892",
+      "independent_oracle": "scipy.stats.false_discovery_control",
+      "scipy_version": "1.17.0",
+      "seed": 697211,
+      "families": 128,
+      "lengths": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10,
+        17,
+        32
+      ],
+      "maximum_absolute_difference": 1.1102230246251565e-16,
+      "tolerance": 1e-14,
+      "passed": true,
+      "initial_probe_failures": [
+        "ModuleNotFoundError for sibling cohort_inference before arithmetic; corrected probe sys.path without production edits.",
+        "Second probe ran arithmetic but failed receipt JSON serialization for NumPy boolean; converted scalar difference to Python float. No production changes."
+      ],
+      "scope": "Invented BH controls only; no scientific numerical contract change or acceptance."
+    },
+    "review_findings": [],
+    "challenged_claims": [
+      "BH oracle tested with separate SciPy routine and independent seeded examples.",
+      "Mutation execution errors/skips cannot count as killed faults.",
+      "Production modules are mutated in child memory with source hashes unchanged.",
+      "Recovery test is an invented provider transport double, not a live rollback.",
+      "Eleven hand-selected faults do not establish a global mutation score or absence of defects."
+    ],
+    "nonblocking_observation": "Joint effect-scaling property changes effect fields but retains original CI fields; its stated assertions are direction/correlation/BH summaries, not interval coverage or whole-table validity."
+  },
+  "a07": {
+    "disposition": "changes_required",
+    "probes": {
+      "reviewed_source_sha256": "5dc09ae8a68a01219db89e3004708da1a520bb5387c9be667b557fb4b0de003a",
+      "actual_input_sha256": "d2c738b643a0c98df7eaba323b925f8a740c1331f4adb939db2823d6d09ee711",
+      "actual_result_sha256": "a86ae4771bf0c4fc60db56b0e069350634259b0e71dcb1bf673f66c2b7e200a5",
+      "actual_replay_equal": true,
+      "actual_invalid_chronology": [],
+      "actual_postwindow_outcomes": [],
+      "actual_freshness_mismatches": [],
+      "invented_probes": {
+        "reverse_completion_freshness": {
+          "observed": "2026-12-10T00:05:00+00:00",
+          "expected": "2026-12-10T00:30:00+00:00"
+        },
+        "failure_order_proxy": {
+          "observed": [
+            {
+              "first_failed_run": 1,
+              "first_failed_updated_at": "2026-12-10T00:30:00Z",
+              "failed_runs": 2,
+              "prior_success_in_window": false,
+              "recovered_by_run": 3,
+              "seconds": 600.0
+            }
+          ],
+          "completion_order_expected_seconds": 2100
+        },
+        "invalid_chronology_accepted": {
+          "observed": "2026-12-10T00:07:00+00:00",
+          "elapsed": {
+            "n": 1,
+            "mean": 120.0,
+            "median": 120.0,
+            "p95_nearest_rank": 120.0,
+            "maximum": 120.0
+          }
+        },
+        "future_outcome_in_window_count": {
+          "outcomes": {
+            "success": 1
+          },
+          "last_success": null
+        },
+        "ordinary_pair_control": [
+          {
+            "first_failed_run": 1,
+            "first_failed_updated_at": "2026-12-10T00:01:00Z",
+            "failed_runs": 1,
+            "prior_success_in_window": false,
+            "recovered_by_run": 2,
+            "seconds": 120.0
+          }
+        ]
+      }
+    },
+    "findings": [
+      {
+        "id": "A07-R1",
+        "priority": "P2",
+        "target": "measure: creation-order loop, last_success and incident recovery",
+        "finding": "Valid overlapping run completion order can make freshness too old and failure-to-success intervals too short.",
+        "evidence": "Two successes created1/2, completed30/5 report05 instead of30. Failures created1/2 completed30/5 plus success40 report600s instead of2100s completion-order proxy.",
+        "repair": "Use explicit completion ordering for completion-based recovery and max successful completion for freshness, or mark ambiguous overlaps unavailable; preserve created-order selection and resource stats separately. Add overlapping-success and overlapping-failure cases."
+      },
+      {
+        "id": "A07-R2",
+        "priority": "P2",
+        "target": "measure: timestamp validation",
+        "finding": "Completed row created10 started05 updated07 is accepted as successful and contributes120s elapsed.",
+        "repair": "Validate created<=started<=updated when present, updated/started no later than observation, and valid completed-state timestamp/conclusion combinations. Fail or explicitly classify unavailable without treating invalid rows as success. Add invalid chronology cases."
+      },
+      {
+        "id": "A07-R3",
+        "priority": "P2",
+        "target": "measure: outcomes Counter versus right-bound filters",
+        "finding": "A row created1 completed30 is counted success in outcomes for a window ending10 although freshness excludes it.",
+        "repair": "Label counts explicitly as latest-snapshot outcomes for a creation cohort, or compute as-of-window outcomes with right-censored/post-window completions distinct. Do not silently mix both time definitions. Add a window ending before completion test."
+      }
+    ],
+    "actual_capture_reconciliation": {
+      "captured_runs": 302,
+      "selected_runs": 269,
+      "pages_reported": 4,
+      "actual_output_replayed_equal": true,
+      "actual_invalid_chronology_count": 0,
+      "actual_postwindow_outcomes_count": 0,
+      "actual_freshness_mismatch_count": 0,
+      "scope": "No demonstrated error in the retained actual result; defects affect valid future/counterfactual inputs."
+    },
+    "additional_limitations": [
+      "Input completeness is asserted by caller capture metadata and duplicate/count checks; the summariser is not a network evidence collector.",
+      "Main-push-only capture cannot establish scheduled workflow freshness or all-event reliability.",
+      "Provider updated timestamp is a completion upper bound; values are not CPU/billing or incident-confirmed MTTR.",
+      "Latest provider attempts do not reconstruct every historical retry."
+    ]
+  },
+  "no_remote_writes": true,
+  "no_reviewed_repository_edits": true,
+  "no_private_scientific_data_executed": true
+}

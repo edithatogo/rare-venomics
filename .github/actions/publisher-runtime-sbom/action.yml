@@ -1,0 +1,112 @@
+name: Installed publisher runtime inventory
+description: Catalogue and reconcile the frozen runtime using the pinned central Syft helper
+inputs:
+  output-directory:
+    description: New or empty directory for inventory and generation evidence
+    required: true
+  source-revision:
+    description: Exact checked-out source commit
+    required: true
+outputs:
+  sbom:
+    description: Identity-bearing CycloneDX inventory of the actual runtime
+    value: ${{ steps.inventory.outputs.sbom }}
+runs:
+  using: composite
+  steps:
+    - name: Catalogue and reconcile the frozen installed publisher runtime
+      id: inventory
+      shell: bash
+      env:
+        SBOM_OUTPUT: ${{ inputs.output-directory }}
+        SBOM_SOURCE: ${{ inputs.source-revision }}
+      run: |
+        set -euo pipefail
+        test "$(git rev-parse HEAD)" = "$SBOM_SOURCE"
+        sbom_tools=$(mktemp -d "$RUNNER_TEMP/publisher-sbom-source.XXXXXXXX")
+        trap 'rm -rf -- "$sbom_tools"' EXIT
+        curl --fail --location --proto '=https' --tlsv1.2 --retry 2 --max-time 90 \
+          https://raw.githubusercontent.com/edithatogo/repository-standards/57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf/scripts/grype_scan.py \
+          --output "$sbom_tools/grype_scan.py"
+        printf '%s  %s\n' '08d5cf680b975edb7b139f1164728bb11a9022f09cbfb34c1812599eae5ba7dc' \
+          "$sbom_tools/grype_scan.py" | sha256sum --check -
+        uv run --project tools/hf-release --frozen --python 3.15.2 python - "$sbom_tools" <<'PYTHON'
+        import hashlib
+        import importlib.metadata
+        import importlib.util
+        import json
+        import os
+        import sys
+        import tempfile
+        from pathlib import Path
+
+        from packaging.utils import canonicalize_name
+        from packageurl import PackageURL
+
+        helper = Path(sys.argv[1]) / "grype_scan.py"
+        spec = importlib.util.spec_from_file_location("qualified_grype", helper)
+        if spec is None or spec.loader is None:
+            raise RuntimeError("the verified central helper could not be loaded")
+        central = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(central)
+        output = Path(os.environ["SBOM_OUTPUT"]).resolve()
+        if "\n" in str(output) or "\r" in str(output):
+            raise ValueError("inventory output path contains a newline")
+        central.prepare_directory(output)
+        runtime = Path(sys.prefix).resolve()
+        if runtime != (Path.cwd() / "tools/hf-release/.venv").resolve():
+            raise ValueError("inventory must inspect the actual frozen publisher runtime")
+        receipt = {
+            "schema_version": 1,
+            "source_revision": os.environ["SBOM_SOURCE"],
+            "central_revision": "57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf",
+            "helper_sha256": central.sha256(helper),
+            "runtime": str(runtime),
+            "status": "started",
+        }
+        try:
+            with tempfile.TemporaryDirectory(prefix="publisher-syft-", dir=os.environ["RUNNER_TEMP"]) as temporary:
+                work = Path(temporary)
+                executable, receipt["syft"] = central.download_tool("syft", work)
+                config = work / "syft.yaml"
+                config.write_text("check-for-app-update: false\n", encoding="utf-8")
+                environment = central.scanner_environment(dict(os.environ))
+                central.checked([str(executable), "version", "-o", "json"], output / "syft-version.json", environment, work)
+                version = json.loads((output / "syft-version.json").read_text())
+                if str(version.get("version", "")).lstrip("v") != central.TOOLS["syft"]["version"]:
+                    raise ValueError("actual Syft version differs from its reviewed pin")
+                inventory = output / "publisher-runtime.cyclonedx.json"
+                command = [str(executable), "scan", "dir:" + str(runtime), "--config", str(config), "-o", "cyclonedx-json"]
+                receipt["command"] = command
+                central.checked(command, inventory, environment, work)
+            document = json.loads(inventory.read_text())
+            receipt["inventory"] = central.inventory_summary(document)
+            installed = {
+                (canonicalize_name(distribution.metadata["Name"]), distribution.version)
+                for distribution in importlib.metadata.distributions()
+            }
+            observed = set()
+            for component in document["components"]:
+                value = component.get("purl", "")
+                if value.startswith("pkg:pypi/"):
+                    identity = PackageURL.from_string(value)
+                    observed.add((canonicalize_name(identity.name), identity.version))
+            receipt["installed_package_count"] = len(installed)
+            receipt["catalogued_package_count"] = len(observed)
+            if not installed or observed != installed:
+                raise ValueError("catalogued identities differ from the actual installed runtime")
+            identities = json.dumps(sorted(installed), separators=(",", ":")).encode()
+            receipt["package_identity_sha256"] = hashlib.sha256(identities).hexdigest()
+            receipt["inventory_sha256"] = central.sha256(inventory)
+            receipt["inventory_bytes"] = inventory.stat().st_size
+            receipt["component_count"] = len(document["components"])
+            receipt["status"] = "verified"
+            with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as target:
+                target.write(f"sbom={inventory}\n")
+        except Exception as error:
+            receipt["status"] = "failed"
+            receipt["error_type"] = type(error).__name__
+            raise
+        finally:
+            central.write_json(output / "generation.json", receipt)
+        PYTHON
