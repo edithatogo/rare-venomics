@@ -30,9 +30,17 @@ receives discovery readiness 21/22, 20/22, 20/22 and replication readiness
 18/18, 17/18, 17/18 for primary, row and row-plus-column respectively. Discovery
 case estimability remains 22/22; no assay exclusion or effect follows.
 
+The [streaming-reader runtime qualification][streaming-runtime] receives the
+exact successor's invented full-width chain and separate parser oracle.
+Protected source integration and independently received actual source,
+launcher and admission bindings still precede any retry. Existing milestone
+closures and the original scientific history retain their stated scopes.
+
 Read [specification](spec.md), [plan](plan.md), [backend
 contracts](../../../research/backend-replacement-policy.md) and [tracks
 registry](../../tracks.md). Optional ports do not gate a qualified reference
 route.
 
 [canonical-history]: ../../../research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json
+
+[streaming-runtime]: ../../../research/qualification/t07-streaming-m-reader-2026-12-10/README.md

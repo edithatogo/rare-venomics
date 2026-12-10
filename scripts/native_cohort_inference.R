@@ -229,6 +229,7 @@ atlas_inference_run <- local({
         before <- atlas_read_tsv(file.path(root,"native","audit.tsv"))
         stopifnot(identical(names(before),names(families$audit)))
         for (key in names(before)) stopifnot(identical(before[[key]],as.character(families$audit[[key]])))
+        rm(before)
         stopifnot(length(families$primary)>0L,length(families$sensitivity)>0L)
         pins <- c(gate$pins,setNames(study$input_sha256,file.path(root,names(study$input_sha256))))
         pins[[file.path(root,"manifest.tsv")]] <- manifest_pin
@@ -239,11 +240,14 @@ atlas_inference_run <- local({
         stopifnot(all(vapply(names(pins),atlas_sha256,character(1))==pins))
         stopifnot(dir.create(output,mode="0700"))
         hashes <- character()
+        invisible(gc())
         for (family in c("primary","sensitivity")) {
             probes <- families[[family]]
             result <- .fit_family(study$M[probes,,drop=FALSE],study$design)
             hashes[[paste0(family,".tsv_sha256")]] <- atlas_write_result(result,
                 file.path(output,paste0(family,".tsv")))
+            rm(result)
+            invisible(gc())
         }
         hashes[["audit.tsv_sha256"]] <- atlas_write_result(families$audit,file.path(output,"audit.tsv"))
         capture.output(sessionInfo(),file=file.path(output,"session-info.txt"))

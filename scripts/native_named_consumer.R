@@ -57,6 +57,44 @@ atlas_axis <- function(expected,received,check=atlas_ids) {
     match(expected,received)
 }
 
+atlas_read_m <- function(path,probes,samples,feature_ids,sample_ids) {
+    # Retain the strict TSV/numeric contract without all-file character copies.
+    # Only ingestion is chunked: every fit, moderation and BH family stays whole.
+    feature_ids(probes)
+    sample_ids(samples)
+    input <- file(path,open="rt")
+    on.exit(close(input),add=TRUE)
+    read_lines <- function(n) withCallingHandlers(
+        readLines(input,n=n,warn=TRUE,encoding="UTF-8"),
+        warning=function(w) stop(conditionMessage(w),call.=FALSE))
+    header <- read_lines(1L)
+    stopifnot(length(header)==1L,nzchar(header),validUTF8(header))
+    header <- strsplit(paste0(header,"\t."),"\t",fixed=TRUE)[[1L]]
+    header <- header[-length(header)]
+    stopifnot(length(header)>=2L,all(nzchar(header)),!anyDuplicated(header),
+        header[1L]=="probe")
+    columns <- atlas_axis(samples,header[-1L],sample_ids)
+    M <- matrix(NA_real_,nrow=length(probes),ncol=length(samples),
+        dimnames=list(probes,samples))
+    seen <- logical(length(probes))
+    repeat {
+        lines <- read_lines(8192L)
+        if (!length(lines)) break
+        stopifnot(all(nzchar(lines)),all(validUTF8(lines)))
+        parts <- strsplit(paste0(lines,"\t."),"\t",fixed=TRUE)
+        stopifnot(all(lengths(parts)==length(header)+1L))
+        values <- do.call(rbind,lapply(parts,function(x) x[-length(x)]))
+        feature_ids(values[,1L])
+        rows <- match(values[,1L],probes)
+        stopifnot(!anyNA(rows),!any(seen[rows]))
+        M[rows,] <- matrix(atlas_numeric(values[,columns+1L,drop=FALSE],allow_na=TRUE),
+            nrow=length(rows))
+        seen[rows] <- TRUE
+    }
+    stopifnot(all(seen))
+    M
+}
+
 atlas_read_named_study <- function(root,manifest_sha256,scope,feature_ids,sample_ids) {
     stopifnot(length(scope)==1L,scope %in%
         c("synthetic_only","private_hm450_candidate_no_inference"))
@@ -79,12 +117,10 @@ atlas_read_named_study <- function(root,manifest_sha256,scope,feature_ids,sample
     f <- atlas_read_tsv(file.path(root,files[1L]))
     s <- atlas_read_tsv(file.path(root,files[2L]))
     x <- atlas_read_tsv(file.path(root,files[3L]))
-    m <- atlas_read_tsv(file.path(root,files[4L]))
-    check_hashes()
     stopifnot(identical(names(f),c("probe","build","chr","start0","end0")),
         identical(names(s),c("sample","case")),
         all(f$build=="hg38"),all(f$chr %in% paste0("chr",c(1:22,"X","Y"))),
-        names(m)[1L]=="probe",identical(names(x)[1:3],c("sample","intercept","case")),
+        identical(names(x)[1:3],c("sample","intercept","case")),
         all(grepl("^[A-Za-z][A-Za-z0-9_]*$",names(x)[-1L])))
     feature_ids(f$probe)
     sample_ids(s$sample)
@@ -94,13 +130,10 @@ atlas_read_named_study <- function(root,manifest_sha256,scope,feature_ids,sample
         all(f$end0<2^31),all(s$case %in% c("0","1")))
     s$case <- as.integer(s$case)
     stopifnot(all(tabulate(s$case+1L,nbins=2L)>=2L))
-    i <- atlas_axis(f$probe,m$probe,feature_ids)
-    j <- atlas_axis(s$sample,names(m)[-1L],sample_ids)
+    M <- atlas_read_m(file.path(root,files[4L]),f$probe,s$sample,feature_ids,sample_ids)
+    check_hashes()
     k <- atlas_axis(s$sample,x$sample,sample_ids)
-    raw_m <- as.matrix(m[i,j+1L,drop=FALSE])
     raw_x <- as.matrix(x[k,-1L,drop=FALSE])
-    M <- matrix(atlas_numeric(raw_m,allow_na=TRUE),nrow=nrow(f),
-        dimnames=list(f$probe,s$sample))
     X <- matrix(atlas_numeric(raw_x),nrow=nrow(s),
         dimnames=list(s$sample,names(x)[-1L]))
     stopifnot(all(X[,"intercept"]==1),all(X[,"case"]==s$case),

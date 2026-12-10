@@ -1099,3 +1099,24 @@ all 17 screening flags and both leave-one-out diagnostic conventions.
 [backend-native-candidate]: ../../../research/qualification/t07-native-reference-candidate.md#27-november--pr-27-receiving-reconciliation-and-full-eligible-reference-candidate
 
 [canonical-history]: ../../../research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json
+
+## 10 December — streaming-reader runtime successor received
+
+The [runtime qualification][streaming-runtime] receives the exact revised
+reader and bounded object-lifetime change. The invented full-width sequence
+completed discovery, independent arithmetic receiving, replication,
+independent arithmetic receiving and E3. Its twelve complete numerical,
+audit, session, selection and transfer files match the accepted baseline.
+The separate high-cardinality parser oracle and bounded negative checks keep
+their own scopes. Whole-family fitting, moderation and BH remain unchanged.
+
+This receives the invented runtime component only. Protected source
+integration, receiving-main evidence and separately received actual source,
+launcher and admission bindings remain before any actual retry. The first
+actual replay must reproduce the accepted original primary exports and pass
+fresh independent receiving. All six discovery cells and frozen selections
+still precede actual replication. Empty invented selections do not qualify
+nonempty full-scale transfer, actual effects or final N2. Existing closures,
+original N1 and every earlier completed or failed attempt remain preserved.
+
+[streaming-runtime]: ../../../research/qualification/t07-streaming-m-reader-2026-12-10/README.md

@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "receipt_id": "streaming-lifetime-public-root-runtime-receiving-20261210",
+  "created_at_utc": "2026-12-10T09:00:49.636975+00:00",
+  "document_kind": "New public receiving summary of separately retained exact receipts; not a rewritten original receipt",
+  "reviewer": "root, separate from numerical source author and acquisition component reviewer",
+  "status": "accepted_invented_runtime_component_only",
+  "scope": "Exact composed PR202 invocation guards, streaming M ingestion and four-line object-lifetime amendment",
+  "qualified_source_base": "46f250de85e37b5834226ada1bef36b2eca0f317",
+  "receiving_base": "70036e3cd57199d976113ef292e2fea863ded91b",
+  "receiving_base_tree": "c112351284e5f8675f88da6fd296dafe077169a2",
+  "intervening_changes": "PR202 merged the independently received canonical-history and assurance corrections. All governed analytical source bytes were unchanged between 46f250de and 7d96a12/70036e3; this candidate preserves them and adds only the three reviewed source/test changes.",
+  "source_sha256": {
+    "research/qualification/receivers/kabuki-export-receiver-2026-12-10.py": "923151e93f74b65dc10c19269201c7acac2138e6e4ed32f0c7b1e91ff05ca18b",
+    "scripts/cohort_archive_preflight.py": "8f66ba27e802aa7ee2d616cf9539b0a0ca09c50eda34936572493b0d3e42a924",
+    "scripts/cohort_inference.py": "36ac9273d595e6a4f24b996504892a2422aba4f3b7eb77f47e10adb8878530dd",
+    "scripts/cohort_m_receive.py": "667ed66e09ec9f2abd40a51870fad8f8e76dca2ca397f207a8ecbbd4aeefd25b",
+    "scripts/cohort_native_qc.py": "7ef70bf2bba3c5bb367e2906a80c37fab080fb9843fd3d850d3cf55556920815",
+    "scripts/cohort_transfer.py": "461db9442a634fb72bdfa93e5a74b94624128393bee36243c3fcff881e756892",
+    "scripts/native_cohort_inference.R": "06ed03783021ab1e528395214f2acdb195c8d8d79c223d00d70834b8a60cd800",
+    "scripts/native_named_consumer.R": "e8dc8ce1c2d224480b49ba486d22f86a3ce353b08986b6454f79968881915d77",
+    "scripts/post_qc_design.py": "b9bbad7e63a77db15f498d73ea1cc3ecadfe8b654e2c7c140ec0b40f478d78d9"
+  },
+  "qualified_launcher_sha256": "8a1a17cd17fdb4e010c95bf2a28761030636ed27cf110adcab1ab5d398623b14",
+  "qualified_harness_sha256": "fc6e7e5d1f9b3501bdd18ee98ff6656d6829368acaef241128f8e2e3be1e05ef",
+  "runtime": {
+    "R": "4.5.2",
+    "limma": "3.66.0",
+    "jsonlite": "2.0.0",
+    "container_digest": "sha256:67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f",
+    "R_GC_MEM_GROW": "0",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "read_only_source_inputs_and_library": true,
+    "network_namespace_isolated": false
+  },
+  "focused_reader": {
+    "valid_bitwise_equivalence_cases": 6,
+    "malformed_rejections": 39,
+    "bounded_candidate_guards": 12
+  },
+  "high_cardinality_parser": {
+    "features": 408966,
+    "samples": 22,
+    "distinct_finite_values": 8997248,
+    "missing_cells": 4,
+    "complete_binary64_and_NA_mask_equality": true,
+    "native_seconds": 30.526,
+    "native_peak_rss_kib": 263336,
+    "actual_environment_observations": 32,
+    "scientific_fit": false
+  },
+  "bounded_production_tests": {
+    "fixture_features": 16,
+    "pre_fit_rejections": 46,
+    "total_rejections": 58,
+    "feature_override_explicitly_test_only": true
+  },
+  "full_pipeline": {
+    "started_at_utc": "2026-12-10T08:51:55.403835+00:00",
+    "finished_at_utc": "2026-12-10T08:57:55.543195+00:00",
+    "elapsed_seconds": 360.14020144299866,
+    "features": 408966,
+    "discovery_samples": 22,
+    "replication_samples": 18,
+    "stages_in_actual_order": [
+      "invented_N1_and_admission_frozen_before_first_fit",
+      "replication_before_receiving_rejected",
+      "actual_expected_identity_and_launcher_negative_receiving",
+      "discovery_actual_native_completed",
+      "discovery_independent_arithmetic_received",
+      "replication_actual_native_completed",
+      "replication_independent_arithmetic_received",
+      "actual_E3_received_pending_independent_summary_review"
+    ],
+    "native_discovery_seconds": 89.609,
+    "native_replication_seconds": 95.984,
+    "native_discovery_peak_rss_kib": 865292,
+    "native_replication_peak_rss_kib": 846684,
+    "correct_native_environment_observations": 187,
+    "no_runtime_source_or_denominator_override": true,
+    "whole_family_fitting_moderation_and_BH_preserved": true,
+    "max_independent_absolute_error": 5.551115123125783e-16,
+    "max_BH_error": 0,
+    "independent_moderation_prior_reestimation": false,
+    "E3_full_width_selected_families": "empty; zero denominators and undefined correlations retained",
+    "model": "primary"
+  },
+  "complete_output_equality": [
+    {
+      "path": "data/silver/discovery-attempt/discovery/audit.tsv",
+      "bytes": 15131817,
+      "sha256": "10c6d7536eb9b3dbe55f77bb5f32a697d8e2ec4ef2eaa124983ca497a9ba47aa",
+      "baseline_byte_equality": true
+    },
+    {
+      "path": "data/silver/discovery-attempt/discovery-primary-selected.tsv",
+      "bytes": 15,
+      "sha256": "ea460614402e6dc3fb6b604c963b74d3bc069c2c5bb0b57cd50d86b938fa9444",
+      "baseline_byte_equality": true
+    },
+    {
+      "path": "data/silver/discovery-attempt/discovery-sensitivity-selected.tsv",
+      "bytes": 15,
+      "sha256": "ea460614402e6dc3fb6b604c963b74d3bc069c2c5bb0b57cd50d86b938fa9444",
+      "baseline_byte_equality": true
+    },
+    {
+      "path": "data/silver/discovery-attempt/discovery/primary.tsv",
+      "bytes": 60784763,
+      "sha256": "94c91fbbb4b290b085d21c17a3f46df380bcc5db7475e2f18c17bb985e2eedd1",
+      "baseline_byte_equality": true
+    },
+    {
+      "path": "data/silver/discovery-attempt/discovery/sensitivity.tsv",
+      "bytes": 65068418,
+      "sha256": "08cbb043849bf240c6e43effd2b37ccdd41ae3a63e2d4bc8a51114836e598ced",
+      "baseline_byte_equality": true
+    },
+    {
+      "path": "data/silver/discovery-attempt/discovery/session-info.txt",
+      "bytes": 551,
+      "sha256": "e48e54bdc29555a3eae75021fc4efcb7d20dbc47db9bab11529270c6b315c9b8",
+      "baseline_byte_equality": true
+    },
+    {
+      "path": "data/silver/replication-attempt/replication/audit.tsv",
+      "bytes": 14313892,
+      "sha256": "c594bf3333661382cec30d11247f4633fa5e4775dc545790c0bf6a0c00cec83f",
+      "baseline_byte_equality": true
+    },
+    {
+      "path": "data/silver/replication-attempt/replication/primary.tsv",
+      "bytes": 60569493,
+      "sha256": "92dfc1ae99abad2e28497fc477c8dca602977f661e077fb436cc285917e55e37",
+      "baseline_byte_equality": true
+    },
+    {
+      "path": "data/silver/replication-attempt/replication/sensitivity.tsv",
+      "bytes": 65089757,
+      "sha256": "e7eba7f072962e4468c21b810ad644867def028a4f0a3671a0f5ed7c8c4b52da",
+      "baseline_byte_equality": true
+    },
+    {
+      "path": "data/silver/replication-attempt/replication/session-info.txt",
+      "bytes": 551,
+      "sha256": "e48e54bdc29555a3eae75021fc4efcb7d20dbc47db9bab11529270c6b315c9b8",
+      "baseline_byte_equality": true
+    },
+    {
+      "path": "data/silver/transfer/primary-transfer.tsv",
+      "bytes": 277,
+      "sha256": "8c3b3926119052d7a73e13db9d8c1a3f46b3b520489a24cbdca966db6a61ab19",
+      "baseline_byte_equality": true
+    },
+    {
+      "path": "data/silver/transfer/sensitivity-transfer.tsv",
+      "bytes": 277,
+      "sha256": "8c3b3926119052d7a73e13db9d8c1a3f46b3b520489a24cbdca966db6a61ab19",
+      "baseline_byte_equality": true
+    }
+  ],
+  "exact_retained_evidence": {
+    "full_pipeline_qualification": {
+      "bytes": 14350,
+      "sha256": "6fdc5931e50e8387d2bdb2548771892430c37bf78f99026113e10f148dc30704"
+    },
+    "focused_reader_tests": {
+      "bytes": 4246,
+      "sha256": "7e014590e41ed66537533f70f36f1fd88f53d8b5295a9a9d52a9cdde48fe1e50"
+    },
+    "bounded_production_tests": {
+      "bytes": 5367,
+      "sha256": "7d7fdf120fa9d3cd0c47cbd13b270e20170b4c06e5912f2c23f8ef1ed0557977"
+    },
+    "high_cardinality_parser_oracle": {
+      "bytes": 7886,
+      "sha256": "0f2b7c28f3628fa6a6d86ec6d7c24077191fe82ae743685b1914ecc92d5a71aa"
+    },
+    "independent_parser_source_review": {
+      "bytes": 22186,
+      "sha256": "a526b24ae7339a05ff91e3b459620518d3ac6ee1c0c7f84c856f78417c56b0e4"
+    },
+    "author_final_receiving": {
+      "bytes": 51307,
+      "sha256": "da40c6c1425a6bd90860fd0771359b13860e29738e6c954e3799c736de11919a"
+    },
+    "retained_failed_invented_attempt": {
+      "bytes": 11641,
+      "sha256": "002386dcdb096b010eef9bbfe8234a484b840a8a67666a67bdf1eb6d294cf330"
+    },
+    "retained_baseline_qualification": {
+      "bytes": 7089,
+      "sha256": "f7630eec54c5885dfef6e8ee6f83b23dc39f8dcbdf37c79aa12e3b13647b3591"
+    },
+    "discovery_independent_arithmetic": {
+      "bytes": 4568,
+      "sha256": "d16d49750608f7cb58733b2088498028ecccc0da8ecd237d00d45aac5f07527e"
+    },
+    "replication_independent_arithmetic": {
+      "bytes": 4602,
+      "sha256": "f849ebf4423930f81dafb8da72b3812dab002e288d9f0ac6102e2e83f6b89773"
+    },
+    "e3_receipt": {
+      "bytes": 11228,
+      "sha256": "e05a367529b2675deb4b57787e3f39cdfdf50240993dae767a99680a044a3ca7"
+    },
+    "independent_full_chain": {
+      "bytes": 38963,
+      "sha256": "ef55389c2859a6c4e9c3d886ad4dd5876112a49b18957f0b692b9b2a6d1c7e73"
+    },
+    "independent_preservation": {
+      "bytes": 70572,
+      "sha256": "4bd6236d5d79d2b61d77888f1945016d3945555ac942f045f796c06ab508c515"
+    }
+  },
+  "preserved_failure": "The first streaming pipeline attempt remains failed with native exit 137 after its primary export. The accepted original primary and all three actual exit-137 attempts remain unchanged; qualification does not infer their cause.",
+  "actual_cohort_effects_fitted_in_this_qualification": false,
+  "actual_cohort_resumption_authorized": false,
+  "protected_current_candidate_integration_and_receiving_main": "required, pending",
+  "technical_source_amendment": "separately dated records, original scientific freeze retained, independent receiving required before actual refit",
+  "mandatory_next_actual_check": "Original-primary full output replay equality and fresh independent arithmetic before remaining discovery; all six discovery cells before any replication",
+  "limitations": [
+    "The complete invented fit uses the primary model only; it does not represent completion of the six actual model/family cells.",
+    "Qualification is for the exact pinned route and source; observed memory peaks are not universal limits.",
+    "The full-width fit fixture has five observation patterns and empty selected families. A separate high-cardinality parser oracle and retained bounded nonempty E3 tests address different failure modes.",
+    "The NumPy/SciPy receiver independently recomputes effects, ordinary uncertainty and probability/CI/BH arithmetic; it does not independently estimate empirical-Bayes priors.",
+    "This summary contains invented-runtime and control metadata only; no cohort effect or selection values are published."
+  ],
+  "independent_agent_full_chain_receiving": {
+    "context": "acquisition, separate from numerical source author",
+    "status": "accepted_exact_invented_pipeline_with_stated_limits",
+    "full_chain_files_received": 109,
+    "full_chain_bytes_received": 908334858,
+    "preservation_files_received": 242,
+    "preservation_bytes_received": 2545030048,
+    "author_declared_pins_received": 213,
+    "original_actual_admission_map_entries_received": 91,
+    "explicit_original_governance_files_received": 10,
+    "stream_buffer_bytes": 1048576,
+    "actual_cohort_resumption_authorized": false
+  },
+  "updated_at_utc": "2026-12-10T09:03:24.784960+00:00"
+}
