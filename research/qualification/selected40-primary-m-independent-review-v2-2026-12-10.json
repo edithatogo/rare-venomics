@@ -1,0 +1,379 @@
+{
+  "actual_execution": {
+    "actual_full_independent_receiving_runs": 1,
+    "elapsed_seconds": 84.9619369739994,
+    "fresh_design_bytes": 3008,
+    "native_process_invoked_by_reviewer": false,
+    "numpy": "2.3.5",
+    "process_exit_code": 0,
+    "producer_final_receipt_bytes": 5248,
+    "producer_internal_elapsed_seconds": 357.48760404699897,
+    "python": "3.12.16",
+    "receiver_script_sha256": "203becc0ab40c19467e5a3c73b5d61519d8e379de771abad11304ee1c39ab06f",
+    "status": "received_no_inference"
+  },
+  "adversarial_findings": [
+    {
+      "actual_attempt": "Strict simultaneous streaming compared every token/axis/coordinate and all EOF boundaries against exact original QC sources.",
+      "challenge": "Receipt hashes might conceal token substitution or omitted source rows.",
+      "outcome": "No mismatch."
+    },
+    {
+      "actual_attempt": "Independently reconstruct fixed original study matrices; SVD only subsets observation rows, preserving all columns.",
+      "challenge": "Per-feature rank might be made favourable by releveling/dropping original nuisance columns.",
+      "outcome": "Every native rank/df/family row agrees."
+    },
+    {
+      "actual_attempt": "Separate attempt pins, exact output inventories and unchanged no-inference flags; prior interrupted attempt preservation separately bound.",
+      "challenge": "A successful retry could erase an interrupted attempt or promote technical eligibility to scientific admission.",
+      "outcome": "Original interruption retained; no promotion."
+    }
+  ],
+  "aggregate": {
+    "all_feature_coordinates_equal": true,
+    "all_literal_tokens_equal": true,
+    "all_native_feature_audit_fields_equal": true,
+    "bound_files_verified_before_and_after": 316,
+    "feature_coordinate_and_native_audit_rows": 817932,
+    "features_per_study": 408966,
+    "finite_M_cells": 16231745,
+    "fresh_design_deep_equal_except_accepted_helper_hash": true,
+    "literal_M_or_NA_cells": 16358640,
+    "literal_NA_cells": 126895,
+    "original_QC_output_files_unchanged": 280,
+    "original_gzip_streams_completed_with_CRC_EOF": 40,
+    "producer_output_bytes": 386758172,
+    "producer_output_files": 19,
+    "retained_assays": 40,
+    "sample_roles_and_design_axes_exact": true,
+    "studies": 2,
+    "unique_missingness_patterns_independently_checked": 5126
+  },
+  "attempted_falsification": [
+    "Rehashed 316 bound files before/after, including all 280 original QC outputs.",
+    "Compared 16,358,640 literal M/NA values and strict complete source stream EOF.",
+    "Independently reconstructed sample-role/design axes from the unchanged source/integrity/adjudication chain.",
+    "Checked 817,932 fixed-coordinate/native-audit rows with independent SVD validity-pattern cache, preserved columns and original arm denominators.",
+    "Verified 19-file output inventory, all declared pins, native no-fit command and false admission/N1/effect flags."
+  ],
+  "candidate_revision": {
+    "claim_scope": "Exact loaded source hashes and candidate output receipts; not a whole-checkout-cleanliness or new hosted-gate claim.",
+    "fresh_design_sha256": "0fa72b4dd82e2e66ba2814be1217ae9462d4ad5cce38493c3b2d9bd00b4796a9",
+    "observed_local_head": "23ea5fb4d28ecad984b9813e3a626ac918cd700c",
+    "observed_local_tree": "874993a91711cbd8f552f6efaee9e53985c6d00a",
+    "producer_receipt_sha256": "b62ca3620a8dd9ee58325dd1c97a239fb8d334770a46dee3b38743b056e0b059",
+    "producer_source_sha256": {
+      "assembly": "667ed66e09ec9f2abd40a51870fad8f8e76dca2ca397f207a8ecbbd4aeefd25b",
+      "design": "b9bbad7e63a77db15f498d73ea1cc3ecadfe8b654e2c7c140ec0b40f478d78d9",
+      "native": "561225ad5da4b1c3ff72c39977fd69da1defcb4c747b3364cdad2af2e2f1c9de",
+      "producer_archive_preflight": "8f66ba27e802aa7ee2d616cf9539b0a0ca09c50eda34936572493b0d3e42a924",
+      "producer_binding": "7ef70bf2bba3c5bb367e2906a80c37fab080fb9843fd3d850d3cf55556920815",
+      "producer_native_qc": "5763599870037ef98146a552efc4132ae3e4fe2a961f4b4b9bbbc574aaeb07c4",
+      "qc_receiver": "7ef70bf2bba3c5bb367e2906a80c37fab080fb9843fd3d850d3cf55556920815",
+      "rscript": "bf061e26c2dc97a4df57ffe177f76ac3ea181050e486153cb21e1eb585f5220a"
+    }
+  },
+  "decision": {
+    "actual_primary_M_exchange": "received",
+    "assay_decisions_changed": false,
+    "blocking_findings": 0,
+    "disease_effects_fitted": false,
+    "n1_frozen": false,
+    "native_feature_family_audit": "independently_received",
+    "production_inference_qualification": "separate_pending_scope",
+    "row_or_row_column_M_receiving": "not_performed",
+    "sample_admission": false,
+    "scientific_admission": false,
+    "thresholds_changed": false
+  },
+  "decision_impact": "Receive the actual primary-model M exchange and both existing feature families. Continue the separately authorized prospective admission/protocol and production-method work; no disease inference is accepted or executed by this review.",
+  "evidence": [
+    {
+      "bytes": 77417,
+      "id": "E01",
+      "private_paths_or_values_published": false,
+      "record": "private_independent_receiving",
+      "sha256": "bef950e4d3bc80d61d7cfdf79cdf80ba6f0b0e88159d4a24e08567ee5d6cc0c8"
+    },
+    {
+      "bytes": 2465,
+      "id": "E02",
+      "record": "private_independent_execution",
+      "sha256": "a67ccad9f139d2fa68173e8874b7deddbac87df0780d62bd0c693e857a1befbc"
+    },
+    {
+      "bytes": 5248,
+      "id": "E03",
+      "record": "actual_producer_final_M_receipt",
+      "sha256": "b62ca3620a8dd9ee58325dd1c97a239fb8d334770a46dee3b38743b056e0b059"
+    },
+    {
+      "actual_owner": "/root/reconcile_audit",
+      "bytes": 86099,
+      "id": "E04",
+      "record": "producer_owner_after_source_input_QC_output_inventory",
+      "review_scope": "Byte identity and aggregate flags received; original source/output files independently rehashed in E01.",
+      "sha256": "e72f328ed6ea92b24e0c81555c45ea8d528c5326778285aabddbc38071513c92"
+    },
+    {
+      "bytes": 379235,
+      "id": "E05",
+      "record": "prior_independent_design_and_LOO_receiving",
+      "sha256": "3a849ff18ab81c84fa7fc18e5a4a5385c2a0373f41e6157fe2151beca7f8a8e6"
+    },
+    {
+      "bytes": 1229,
+      "id": "E06",
+      "record": "path_only_attempt02_receiver_preparation",
+      "sha256": "b6700b918980bb015af66365524ffbefd5856641b6976f8ef534a90497986546"
+    },
+    {
+      "id": "E07",
+      "path": "t02-cpg-prospective-n1-addendum-2026-12-10.json",
+      "record": "prospective_CpG_N1_addendum_draft",
+      "sha256": "ba7e212ec0d703e1c52342ea44b272a60ac9c865f87a906d41a18c17d7f1a022",
+      "status": "draft_not_frozen"
+    }
+  ],
+  "execution_mode": "actual_independent_full_literal_and_fixed_design_family_receiving",
+  "findings": [
+    {
+      "claim_or_check": "Frozen input, original assay decision and exact-source chain",
+      "evidence": [
+        "E01",
+        "E02",
+        "E03",
+        "E04"
+      ],
+      "id": "M-I01",
+      "interpretation": "The exchange is the original frozen technical cohort, with no relabelled admission or altered assay decisions.",
+      "observation": "Exact final producer/fresh-design receipts, all seven upstream inputs and all reviewed producer/runtime identities match. All 280 original QC files and316 total bound files remained unchanged.",
+      "recommended_action": "Retain exact receiving and source identities; preserve no-inference/admission boundaries.",
+      "role_id": "R05",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Every M/NA token and coordinate is preserved",
+      "evidence": [
+        "E01",
+        "E02"
+      ],
+      "id": "M-I02",
+      "interpretation": "The new assembly does not silently transform values, reorder axes, omit features or impute missing measurements.",
+      "observation": "All 16,358,640 literal values and 817,932 fixed feature-coordinate rows match original native QC/annotation streams. All 40 gzip streams completed and no extra or missing rows were accepted.",
+      "recommended_action": "Retain exact receiving and source identities; preserve no-inference/admission boundaries.",
+      "role_id": "R05",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Native feature eligibility matches independent fixed-design calculation",
+      "evidence": [
+        "E01",
+        "E02",
+        "E05"
+      ],
+      "id": "M-I03",
+      "interpretation": "Full design rank/df and per-feature families are received without fitting effects. Numerical singular values are separated from the 1e-10 independent threshold.",
+      "observation": "Independent sample/role/one-hot matrix reconstruction matches exact bundle rows. SVD on fixed original columns for 5,126 observed validity patterns agrees with all 817,932 native rank/df/coverage/family audit rows.",
+      "recommended_action": "Retain exact receiving and source identities; preserve no-inference/admission boundaries.",
+      "role_id": "R04",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Complete family and missingness denominators are explicit",
+      "evidence": [
+        "E01"
+      ],
+      "id": "M-I04",
+      "interpretation": "These are feature dispositions, not new assay exclusions or evidence of biological effect.",
+      "observation": "Discovery primary 385,605 / sensitivity 401,271; replication primary 397,004 / sensitivity 403,830. Primary is a subset of sensitivity; every held feature remains counted and reason flags are nonexclusive.",
+      "recommended_action": "Retain exact receiving and source identities; preserve no-inference/admission boundaries.",
+      "role_id": "R04",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Interrupted producer attempt and retry remain separate",
+      "evidence": [
+        "E02",
+        "E04",
+        "E06"
+      ],
+      "id": "M-I05",
+      "interpretation": "Only the completed retry is received. No partial attempt was overwritten or counted as success.",
+      "observation": "The first producer attempt has no final/native receipt and unknown exit outcome. Execution owner preserved six partial files. Receiver uses a path-only copy of its prior preparation and a new exclusive result/log.",
+      "recommended_action": "Retain exact receiving and source identities; preserve no-inference/admission boundaries.",
+      "role_id": "R05",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "No-fit validation does not close inference or N1",
+      "evidence": [
+        "E01",
+        "E02",
+        "E03",
+        "E07"
+      ],
+      "id": "M-I06",
+      "interpretation": "Actual M input/family receiving is complete. Separate production inference, admission, protocol freeze and numerical outcomes remain required.",
+      "observation": "All producer no-inference flags remain false for scientific/sample admission, N1 and effect fitting. The reviewer imports no production module and invokes no native process.",
+      "recommended_action": "Retain exact receiving and source identities; preserve no-inference/admission boundaries.",
+      "role_id": "R05",
+      "severity": "observation",
+      "status": "resolved"
+    }
+  ],
+  "input_sha256": {
+    "adjudication": "b86587b01bffe44e9a71ba930929679d058bc2d9c46634a453af2d556c22a65a",
+    "coordinates": "e467bbbcd75aed82a41a1de47a8e41f443f8d58ea7ff311b6244bc532faf556f",
+    "design_receipt": "0fa72b4dd82e2e66ba2814be1217ae9462d4ad5cce38493c3b2d9bd00b4796a9",
+    "integrity": "61f7e909fbf0e7fe752e58bbec15278cfac2658f1c7954ab465872fd0f303b81",
+    "manifest": "c620c6da1ababa074154a38e7a7bef02400aab2e82a9155830d44624f4aca826",
+    "qc": "717f2be14d6789434913969d270d8828fdaa3fa59a70650f258b93dfc28457d1",
+    "source": "3eea2866ff4aff423e26b41a43cfe9e9a0b06df78270fc9e4700fc4e552e3a07"
+  },
+  "limitations": [
+    "One actual independent reviewer context covers R04/R05; no simulated extra panel members.",
+    "Complete token validity is checked, but no M magnitude, disease effect, replication correlation or pathway interpretation was computed.",
+    "Original IDAT processing, assay-control diagnostics and sample thresholds were not rerun.",
+    "Producer internal validation and owner preservation inventory are separately attributed; this reviewer did not inspect the first partial attempt.",
+    "Prior metadata LOO fragility and unverified collection-age/composition limitations remain.",
+    "This receipt does not qualify changed inference code, admit the cohort, freeze N1 or establish biological transportability."
+  ],
+  "not_applicable_checks": {
+    "clinical_novelty_effect_interpretation": "No effects estimated; completed dated N0/prospective protocol review retained separately.",
+    "new_assay_adjudication": "Frozen assay decisions were already independently received and were not reopened.",
+    "prior_LOO_reexecution": "Prior 126 metadata-design comparisons remain exactly bound; new matrix checks are primary only.",
+    "regional_pathway_results": "No region or pathway operation was run."
+  },
+  "paired_markdown": {
+    "bytes": 6107,
+    "path": "selected40-primary-m-independent-review-v2-2026-12-10.md",
+    "sha256": "be955d36980e31fd05acab29e70b71d5cfaac7126ae1f2ef9d552a4c17664487"
+  },
+  "public_projection": {
+    "M_values": false,
+    "absolute_private_paths": false,
+    "aggregate_counts_rules_and_hashes_only": true,
+    "individual_QC_keys_or_decisions": false,
+    "source_covariate_rows": false
+  },
+  "recorded_on": "2026-12-10",
+  "review_id": "selected40-primary-m-independent-review-v2-2026-12-10",
+  "reviewers": [
+    {
+      "actual_context_count": 1,
+      "agent_path": "/root/design_review",
+      "complete_blinding_claimed": false,
+      "independent_from_producer": true,
+      "prior_source_replay_and_assay_knowledge": true,
+      "role_ids": [
+        "R04",
+        "R05"
+      ]
+    }
+  ],
+  "schema_version": 2,
+  "scope": "Actual private primary-model M assembly and native feature-family receiving; no disease effects, scientific admission or N1 freeze.",
+  "strongest_alternative_explanation": "A metadata-consistent receipt could hide altered measurements, reordered study axes or an incorrectly recomputed family. Exact full-token/coordinate comparison and independent fixed-column calculations falsify those defects for this received export; they do not establish disease associations or remove source confounding.",
+  "studies": [
+    {
+      "all_feature_coordinates_match": true,
+      "all_literal_tokens_match": true,
+      "all_native_audit_fields_match": true,
+      "cases": 11,
+      "columns": 7,
+      "controls": 11,
+      "counts": {
+        "case_valid_below_80pct": 7179,
+        "control_valid_below_80pct": 2075,
+        "features": 408966,
+        "finite_M_cells": 8919889,
+        "literal_NA_cells": 77363,
+        "missing_at_least_one": 23361,
+        "neither_family": 7695,
+        "primary": 385605,
+        "primary_and_sensitivity": 385605,
+        "primary_held": 23361,
+        "rank_deficient": 4596,
+        "residual_df_below_5": 1413,
+        "sensitivity": 401271,
+        "sensitivity_held": 7695,
+        "sensitivity_only": 15666
+      },
+      "features": 408966,
+      "fixed_denominator_sha256": "1d413041ee2bee0666b42ccb0a50c5180a305a4684f1327559796ec67e5f2366",
+      "full_design_rank": 7,
+      "full_design_residual_df": 15,
+      "gzip_streams_completed_with_CRC": 22,
+      "literal_M_cells_compared": 8997252,
+      "maximum_numerical_null_singular_value": 8.869495279243192e-16,
+      "minimum_positive_singular_value": 0.24028775950984113,
+      "ordered_family_probe_id_sha256": {
+        "primary": "feef3e0fc47c4b4d1c849f506e8b2cbe5d107e3cba911fa660b2fe8161bd997d",
+        "primary_held": "de235b4520d1b45e25d68619473272fc1c55b6183e37512b7d841e4c6bd15a30",
+        "sensitivity": "aa52be93eb043353b2e87d1e0dd5a2f1cebc6b10df4161d97e82ecca3bc44051",
+        "sensitivity_held": "3bef50d14cfcf2d0db318da325a673f46879690fbdcf0a3311140fb938971168"
+      },
+      "reason_counts_are_nonexclusive": true,
+      "sample_role_and_design_axes_match": true,
+      "samples": 22,
+      "sensitivity_minimum_case_valid": 9,
+      "sensitivity_minimum_control_valid": 9,
+      "series": "GSE97362",
+      "unique_missingness_patterns_checked": 2527
+    },
+    {
+      "all_feature_coordinates_match": true,
+      "all_literal_tokens_match": true,
+      "all_native_audit_fields_match": true,
+      "cases": 9,
+      "columns": 6,
+      "controls": 9,
+      "counts": {
+        "case_valid_below_80pct": 3485,
+        "control_valid_below_80pct": 4734,
+        "features": 408966,
+        "finite_M_cells": 7311856,
+        "literal_NA_cells": 49532,
+        "missing_at_least_one": 11962,
+        "neither_family": 5136,
+        "primary": 397004,
+        "primary_and_sensitivity": 397004,
+        "primary_held": 11962,
+        "rank_deficient": 1797,
+        "residual_df_below_5": 2272,
+        "sensitivity": 403830,
+        "sensitivity_held": 5136,
+        "sensitivity_only": 6826
+      },
+      "features": 408966,
+      "fixed_denominator_sha256": "1d413041ee2bee0666b42ccb0a50c5180a305a4684f1327559796ec67e5f2366",
+      "full_design_rank": 6,
+      "full_design_residual_df": 12,
+      "gzip_streams_completed_with_CRC": 18,
+      "literal_M_cells_compared": 7361388,
+      "maximum_numerical_null_singular_value": 4.798215442467594e-16,
+      "minimum_positive_singular_value": 0.20999068151579242,
+      "ordered_family_probe_id_sha256": {
+        "primary": "22cf5e3885b87a5f4f96336e93f29d3e8744981fa593a795cd5a3a97add342da",
+        "primary_held": "1e6b31acc454935ac19a7a89950fefe05ce2c34d66e01187dbe1d67f99e42e0f",
+        "sensitivity": "77c381e647a709fc0194aee92eb9313e1845d73cc9b196203799305d0a357f02",
+        "sensitivity_held": "4c7eb20b4fc0a6c63d7050a4978599be133783fb548d281e7bfe10d298cf2f73"
+      },
+      "reason_counts_are_nonexclusive": true,
+      "sample_role_and_design_axes_match": true,
+      "samples": 18,
+      "sensitivity_minimum_case_valid": 8,
+      "sensitivity_minimum_control_valid": 8,
+      "series": "GSE116300",
+      "unique_missingness_patterns_checked": 2599
+    }
+  ],
+  "timezone": "Australia/Brisbane",
+  "workflow_id": "agentic-panel-review-v2"
+}

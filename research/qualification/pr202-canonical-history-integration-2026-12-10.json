@@ -1,0 +1,816 @@
+{
+  "schema_version": 1,
+  "prepared_at_utc": "2026-12-10T08:42:07.961869+00:00",
+  "scope": "Integrated PR202 successor before current-head hosted receiving; preserves earlier proofs and scopes completed science to its actual historical source.",
+  "parent_revision": "46f250de85e37b5834226ada1bef36b2eca0f317",
+  "received_main_revision": "d81738b53612efffede4566839b55a6835507f39",
+  "central_producer": {
+    "pull_request": "https://github.com/edithatogo/repository-standards/pull/408",
+    "received_revision": "57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf",
+    "qualified_tree": "1a21aca8cdfe12c471eeb4b2ee10773f76f31335",
+    "required_branch_checks_passed": true,
+    "production_scanner_policy_changed": false,
+    "exact_reviewed_history_entries_added": 8,
+    "staged_findings_eligible_for_review_admission": false,
+    "separate_offline_image_source_selection_failure_preserved": true
+  },
+  "canonical_science_received": {
+    "scope": "Canonical selected40, original main700 first-CpG route only; not programme-wide scientific admission.",
+    "history_receipt_sha256": "830160bf08f77ef635d086bb4bb7770cff29dac629581ff4db7625810defb33e",
+    "later_failed_technical_replay_addendum_sha256": "2b371247ad944b979f80280bd7f52c16896111edd94789251f3f6b458ca014da",
+    "governing_protocol_sha256": "86911df6d17efa330ac4fc02f20f94bde9b8a86fc5756ab03a38c80929df0417",
+    "all_three_original_admission_and_N1_pairs_received": true,
+    "original_primary_discovery": "Completed and independently received for that model.",
+    "failed_attempts": "Two array-row discovery attempts plus a later primary technical replay; native137, partial fitting unknown.",
+    "remaining_discovery_grid_complete": false,
+    "replication_authorized_by_received_global_gate": false,
+    "new_PR202_source_scientifically_admitted_by_this_record": false,
+    "institutional_current_use_authority_received": true,
+    "separate_no_fit_lineage_preserved": true,
+    "protocol_disjoint_reason_requirement_preserved": true,
+    "prospective_nonexclusive_reason_rewrite_withdrawn": true
+  },
+  "conductor_reconciliation": {
+    "milestones": 62,
+    "graph_identifiers_and_requires_unchanged": true,
+    "status_changes": [
+      {
+        "id": "T01.reference_assets",
+        "before": "in_progress",
+        "after": "complete"
+      },
+      {
+        "id": "T01.analysis_admission",
+        "before": "pending",
+        "after": "complete"
+      },
+      {
+        "id": "T07.selected_contract",
+        "before": "in_progress",
+        "after": "complete"
+      },
+      {
+        "id": "T07.technical_preprocessing",
+        "before": "pending",
+        "after": "complete"
+      },
+      {
+        "id": "T07.consumer_contract",
+        "before": "in_progress",
+        "after": "complete"
+      },
+      {
+        "id": "T07.protocol_freeze",
+        "before": "pending",
+        "after": "complete"
+      },
+      {
+        "id": "T07.selected_backend",
+        "before": "pending",
+        "after": "complete"
+      },
+      {
+        "id": "T02.ready",
+        "before": "pending",
+        "after": "complete"
+      },
+      {
+        "id": "T02.results",
+        "before": "planned",
+        "after": "in_progress"
+      }
+    ],
+    "scoped_checkbox_completions": 12,
+    "independent_review_sha256": "21324c1a4b2cded7dba94e8d941d2fe2013ffa2aa6f2c0f74d2c64785739bcc4",
+    "T01_T07_broad_programme_complete": false,
+    "T07_04_T02_04_T02_05_complete": false,
+    "V01_scientific_admission_changed": false
+  },
+  "publication_projections": {
+    "two_JSONs_are_derivatives_not_original_bytes": true,
+    "categorical_property_renames_per_file": 13,
+    "original46_objects_and_old_review_cutoffs_preserved": true,
+    "inverse_recovers_original_bytes": true,
+    "independent_review_sha256": "c82937cff71a46188a2b7fd77cc686f625af5872357120d4e4ddd896fef61f69"
+  },
+  "native_workload_evidence": {
+    "source_revision": "686b4decf864ca3d29c1ee5db23523b0b252cbbc",
+    "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48495011303",
+    "receiving_sha256": "a61e7160609bc398d60bfda8a1fad80051d1f55c59d88546398a5d06c8bca32a",
+    "source_pins": [
+      {
+        "role": "native_consumer",
+        "path": "scripts/native_named_consumer.R",
+        "bytes": 16141,
+        "sha256": "ca3ad8e39a28d551aad500d25ce9727b0c7aec33885a7e3763ad4988b95613fd",
+        "exact686_source_bytes_unchanged": true,
+        "git_blob": "b723c425956a745aed6503d417273313e3ac707f"
+      },
+      {
+        "role": "native_inference",
+        "path": "scripts/native_cohort_inference.R",
+        "bytes": 17366,
+        "sha256": "1f88f00da217582bd19baed708f470553792df59294155b5d71dd628a3db3c4d",
+        "exact686_source_bytes_unchanged": true,
+        "git_blob": "4ff2f76c675f9da0eea344ac284c42aea5b523de"
+      },
+      {
+        "role": "orchestrator",
+        "path": "scripts/cohort_inference.py",
+        "bytes": 22377,
+        "sha256": "36ac9273d595e6a4f24b996504892a2422aba4f3b7eb77f47e10adb8878530dd",
+        "exact686_source_bytes_unchanged": true,
+        "git_blob": "e3f142cdd16930d317294eb8451bbb2222002a2f"
+      },
+      {
+        "role": "candidate_receiver",
+        "path": "scripts/cohort_m_receive.py",
+        "bytes": 14902,
+        "sha256": "667ed66e09ec9f2abd40a51870fad8f8e76dca2ca397f207a8ecbbd4aeefd25b",
+        "exact686_source_bytes_unchanged": true,
+        "git_blob": "a11f22b8579423377777022a40ac1a19d39afb23"
+      },
+      {
+        "role": "qc_receiver",
+        "path": "scripts/cohort_native_qc.py",
+        "bytes": 20274,
+        "sha256": "7ef70bf2bba3c5bb367e2906a80c37fab080fb9843fd3d850d3cf55556920815",
+        "exact686_source_bytes_unchanged": true,
+        "git_blob": "d53cb3e9ac3bace3ac53ba147f92a12aadad2212"
+      },
+      {
+        "role": "design_receiver",
+        "path": "scripts/post_qc_design.py",
+        "bytes": 11081,
+        "sha256": "b9bbad7e63a77db15f498d73ea1cc3ecadfe8b654e2c7c140ec0b40f478d78d9",
+        "exact686_source_bytes_unchanged": true,
+        "git_blob": "612f56380945883613cf5ee5098cb7031eecade1"
+      },
+      {
+        "role": "archive_preflight",
+        "path": "scripts/cohort_archive_preflight.py",
+        "bytes": 7693,
+        "sha256": "8f66ba27e802aa7ee2d616cf9539b0a0ca09c50eda34936572493b0d3e42a924",
+        "exact686_source_bytes_unchanged": true,
+        "git_blob": "1b5cb734a8b0c7cb4e19f372e6e10947efebecc1"
+      },
+      {
+        "role": "qualified_workload",
+        "path": "scripts/tests/test_native_cohort_inference.R",
+        "bytes": 16863,
+        "sha256": "1537099c6a22dc29eebae552111205d6dd0e09277cdcb9a092713e9fd76fca41",
+        "exact686_source_bytes_unchanged": true,
+        "git_blob": "eb77ec977440d3ac34d46418a5164e2a9043ccc7"
+      },
+      {
+        "role": "qualified_workload",
+        "path": "scripts/tests/qualify_cohort_inference.py",
+        "bytes": 7673,
+        "sha256": "92642f88e0aed0312fa1ce28aa15199dbc407e6db96c201a86b82a3915df5a56",
+        "exact686_source_bytes_unchanged": true,
+        "git_blob": "599f081a5d44af583a55ff7df70e596ca5d8d40b"
+      },
+      {
+        "role": "qualified_workload",
+        "path": ".github/workflows/native-reference.yml",
+        "bytes": 11884,
+        "sha256": "a4c6bc5ac8425bd911577424c7d1955bd2f3db2522eb0f48e2bbe43d9a0d6a76",
+        "exact686_source_bytes_unchanged": true,
+        "git_blob": "cbf36722a182af85136803d958c5ae3d8267b3f2"
+      }
+    ],
+    "numerical_workload_repeated_for_this_integration": false,
+    "current_head_hook_or_privacy_gate_substituted_by_old_run": false,
+    "synthetic_workload_is_real_cohort_admission": false
+  },
+  "consumer_history_repair": {
+    "patch_sha256": "d71bc7109e72100599fc3e555ad4f8841973c771a8ce250f39d1dccb43ebb88b",
+    "qualification_sha256": "4b9b087955f066d0ddd3bbbb15c24cd06f988310e3112f38b47f0748357d8a1e",
+    "independent_review_sha256": "2ee2c51a2bfb5a5fea1b7e770942af488661377af69acc11fd3eac26a345c40b",
+    "actual_isolated_full_history": {
+      "detected": 8,
+      "reviewed_nonsecret": 8,
+      "blocking": 0
+    },
+    "existing_current_source_scan_and_staged_validation_unchanged": true,
+    "external_tooling_prepared_for_each_strict_route": true,
+    "local_complete_Strict_passed": false,
+    "local_complete_Strict_failure_counts": {
+      "before": 33,
+      "after": 32,
+      "checks": 48
+    },
+    "final_integrated_hosted_receiving": "Pending at preparation; must be actually received for this successor."
+  },
+  "proof_and_active_prose": {
+    "exact_frozen_markdown_entries": 57,
+    "all_48_previous_entries_preserved": true,
+    "active_N1_contract_or_plan_exemptions_added": false,
+    "wrap_only_review_sha256": "0a7fe812eef699572985c4b1d70e78764fee836b7bbb8cf470ff15ce21de3bfa",
+    "one_active_synonym_and_exact_spelling_literal_review_sha256": "efe26ad819526e13fefe4f0124f3b02fd53510361b4930ee2b19c41969b757d2",
+    "earlier_unused_spelling_config_attempt_preserved_as_failed_diagnostic": true
+  },
+  "existing_candidate_coordination": {
+    "PR199": "Existing owner receives PR202 first, then refreshes on actual received main and regenerates its derived track view. No PR199 source or new acquisition job is changed here.",
+    "PR188": "Optional Rust scale qualification remains held at its own numerical-acceptance boundary. No oracle, tolerance or source pin is changed here."
+  },
+  "data_or_scientific_execution_started_by_this_integration": false,
+  "raw_cohort_effect_or_selection_values_published": false,
+  "files_excluding_this_manifest": [
+    {
+      "path": ".github/health-immutable-markdown.json",
+      "bytes": 10423,
+      "sha256": "da6efbe99b15b72396b81a106e8cdc764d06dd1d5e12def138d3fb0df28a0c21",
+      "git_blob": "980627ebf72afd225377a5b0b29f7ff91053232a",
+      "category": "finite_unchanged_proof_markdown_applicability"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 6220,
+      "sha256": "4330968de23a8b8dea2410df356e5a2f7220b5e13f645ccd9b20c3ff81f06bb5",
+      "git_blob": "739b66af1a38e5a2c8c9a5bbbaf91f86b1229d8d",
+      "category": "qualified_central_full_history_consumer"
+    },
+    {
+      "path": "_typos.toml",
+      "bytes": 2450,
+      "sha256": "d745535127452719b24a3a734e36ad7f5291bd797f2c85458cb4ef9bf11557ae",
+      "git_blob": "63936d7a46adcdfa01d546797073d7682b4f052e",
+      "category": "one_exact_filename_scoped_git_identifier_literal"
+    },
+    {
+      "path": "conductor/dependencies.json",
+      "bytes": 77476,
+      "sha256": "4aebf88137fb6bddf3588524405730c8c2009b0ba9ceb19f7b961d496e5ff2d3",
+      "git_blob": "44d2b8a209aca9cf3c5d865492e372b35090b7a7",
+      "category": "canonical_old_source_status_reconciliation"
+    },
+    {
+      "path": "conductor/tracks/t01-sources/index.md",
+      "bytes": 5758,
+      "sha256": "27a8a60f1b15393a9c23bfdf7c12adcc770f1ef0b38fadd650ba649838e8f0a1",
+      "git_blob": "078511987679f8210f57138d999f1c13b0fd889f",
+      "category": "canonical_old_source_status_reconciliation"
+    },
+    {
+      "path": "conductor/tracks/t01-sources/plan.md",
+      "bytes": 50976,
+      "sha256": "dc1a21398c83f766d721e48410681140f92005dc0f7fe190906308b37d8161c6",
+      "git_blob": "6ef1901442cc2b6b1001b17e832f176ab87df46b",
+      "category": "canonical_old_source_status_reconciliation"
+    },
+    {
+      "path": "conductor/tracks/t02-kabuki/index.md",
+      "bytes": 2119,
+      "sha256": "324b1a55179ef9a907a8eafc360846e1a5751b9ab17ff21c658d4cf9a466c96c",
+      "git_blob": "5e9be254a1d81af33f2f2aa3a3bfb8da9eab90dd",
+      "category": "canonical_old_source_status_reconciliation"
+    },
+    {
+      "path": "conductor/tracks/t02-kabuki/plan.md",
+      "bytes": 25159,
+      "sha256": "0a4933544f40fa899dfda560747c77bfdb5e1224f9a54c2ded1d480f6c85ab4e",
+      "git_blob": "67723f57c98aa5f7a3c5791c22069beb5bfe177a",
+      "category": "canonical_old_source_status_reconciliation"
+    },
+    {
+      "path": "conductor/tracks/t07-backend-qualification/index.md",
+      "bytes": 2603,
+      "sha256": "60fae0da62095796bd93f2382ee6413dfb3889e625129af4dcde3a6be972be0c",
+      "git_blob": "54329fc06ea6d5ba0e7efb61d6d62c77cd28b1f5",
+      "category": "canonical_old_source_status_reconciliation"
+    },
+    {
+      "path": "conductor/tracks/t07-backend-qualification/n1.md",
+      "bytes": 3700,
+      "sha256": "6f2248185e2bdcea9447c280db1a22a1ea06ed625f71305e2a0996cd71e34385",
+      "git_blob": "eda01f7cc903b4eedc5b29165217b32de58e7e6d",
+      "category": "received_frozen_protocol_or_future_engineering_binding"
+    },
+    {
+      "path": "conductor/tracks/t07-backend-qualification/plan.md",
+      "bytes": 67708,
+      "sha256": "1ee1f0e05a81180942363d7350bfdba371cd586e644572ea70295cb196e9802c",
+      "git_blob": "cfa360559eb2a6f20c64af332b21aa31d312b446",
+      "category": "canonical_old_source_status_reconciliation"
+    },
+    {
+      "path": "conductor/tracks/t07-backend-qualification/selected-contract.md",
+      "bytes": 27574,
+      "sha256": "62fc401a23249ee140400ec3bffab4bf9ebe4828d31e96e8761f584798d329f9",
+      "git_blob": "a54a6cc53439ab47d1b5a1e5c791518855f7d5d9",
+      "category": "canonical_old_source_status_reconciliation"
+    },
+    {
+      "path": "conductor/tracks/t07-backend-qualification/spec.md",
+      "bytes": 5085,
+      "sha256": "1c8685f519df4336e690951e182c80572e0ab6641e371b3eb728504a6a1ba91d",
+      "git_blob": "f05b5c0da00cf346b3f621fe8e03deab2235cb93",
+      "category": "canonical_old_source_status_reconciliation"
+    },
+    {
+      "path": "conductor/tracks/v01-toxinology/acquisition.md",
+      "bytes": 27011,
+      "sha256": "1d3b0a6a8fcb6d9aff175290ef09b68d80f0e748695879f44e226d7dc723875a",
+      "git_blob": "a6cee3d1cbddf988277ec7f705854236e191456c",
+      "category": "accepted_active_document_reconciliation"
+    },
+    {
+      "path": "conductor/tracks/v01-toxinology/index.md",
+      "bytes": 2231,
+      "sha256": "0666ea13305138f4a7fa054caaf1648150e69ca1f5ce67906a5dc6ff834bb262",
+      "git_blob": "4719644945fa31e79e1d39590e727febd7f20029",
+      "category": "accepted_active_document_reconciliation"
+    },
+    {
+      "path": "conductor/tracks/v01-toxinology/plan.md",
+      "bytes": 30013,
+      "sha256": "79a609cfbb134737816aca578205a48b272257a5b44e9eab268fea9c77ffdb4a",
+      "git_blob": "ed9fb28fce43d41dd34b519646ee9da03d2c82d4",
+      "category": "accepted_active_document_reconciliation"
+    },
+    {
+      "path": "conductor/tracks/v01-toxinology/sources.md",
+      "bytes": 9710,
+      "sha256": "708702f18bacbc61b6cce9d0adb6b21f4438d2db2fa5a39c843d7c6f451af81f",
+      "git_blob": "4597cae45d96cbca31de9d1a329b88ed58f393c4",
+      "category": "accepted_active_document_reconciliation"
+    },
+    {
+      "path": "conductor/tracks.md",
+      "bytes": 45549,
+      "sha256": "c1c52f1365b3a6f15b7fb128ff152b5bb2cbd23f0c19a918ce86e659619c8da1",
+      "git_blob": "3b60377c53fde30761e780a73b731175a8c9b526",
+      "category": "canonical_old_source_status_reconciliation"
+    },
+    {
+      "path": "research/ci-plan.md",
+      "bytes": 37496,
+      "sha256": "cbed7f0c91d98e70232b75d8488de95d6a946cffa1fdf347456bfeeb055f75cc",
+      "git_blob": "07cac069e7286fbc76a85179c558f5efafb93fcc",
+      "category": "qualified_central_full_history_consumer"
+    },
+    {
+      "path": "research/contracts/kabuki-native-inference-v1.md",
+      "bytes": 13404,
+      "sha256": "bff6c2b10ba59e3267170827122a10750584b969ee1b375d495be05e898f3aa6",
+      "git_blob": "fec497b0b1ffcc6bca635f77eefd71d07686e4bb",
+      "category": "reviewed_repair_document_prose_wrapping"
+    },
+    {
+      "path": "research/contracts/pr202-post-freeze-engineering-compatibility-2026-12-10.md",
+      "bytes": 4572,
+      "sha256": "aab1a2365fcc8fc7ab5b96b2abf080809ea4a4923147d7ad152558e66726912f",
+      "git_blob": "e3e6802bd68fb842918c76c32d80d69b8d356b49",
+      "category": "received_frozen_protocol_or_future_engineering_binding"
+    },
+    {
+      "path": "research/qualification/base0fb-independent-structural-checks.json",
+      "bytes": 17054,
+      "sha256": "beaf622427e7bfe3a7be694ecb3ad2af7496d98b56dfc92515087f465eeaf509",
+      "git_blob": "3dc0722a24d1e5df5e3149661777093099399acd",
+      "category": "independent_review_support"
+    },
+    {
+      "path": "research/qualification/baseb2-independent-structural-checks.json",
+      "bytes": 31269,
+      "sha256": "3faf521b832898c3c2b2c3b810a2a2948d65dfa4dbea810d01c5634ba2e4b7eb",
+      "git_blob": "602a00a0ce90f3b6df703fd9062d1512ee108536",
+      "category": "reversible_publication_projection_of_exact46_original"
+    },
+    {
+      "path": "research/qualification/baseb2-privacy-check-diagnostic.json",
+      "bytes": 406,
+      "sha256": "fa2d113364edbc8ed08edc5b733a4db629be58fa8b8e7733e2f482411ffb9608",
+      "git_blob": "93921723164b5b1c6dc427825a0f614e546b3407",
+      "category": "independent_review_support"
+    },
+    {
+      "path": "research/qualification/canonical-current-state-successor-independent-review-v2-2026-12-10.json",
+      "bytes": 23361,
+      "sha256": "21324c1a4b2cded7dba94e8d941d2fe2013ffa2aa6f2c0f74d2c64785739bcc4",
+      "git_blob": "61fec175e32f2dc51777c83dc8c61627500e895d",
+      "category": "frozen_public_evidence"
+    },
+    {
+      "path": "research/qualification/canonical-current-state-successor-independent-review-v2-2026-12-10.md",
+      "bytes": 2661,
+      "sha256": "17350b0ea525adb6742588ba998533a4bc6a5358c646f5970ec95b0711c6f3f2",
+      "git_blob": "053171af3d05d5092cc1084428f9603fa0d2c7ed",
+      "category": "frozen_public_evidence"
+    },
+    {
+      "path": "research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json",
+      "bytes": 16596,
+      "sha256": "830160bf08f77ef635d086bb4bb7770cff29dac629581ff4db7625810defb33e",
+      "git_blob": "51eb27e449a74121264d8f2bdda43d06f269ad65",
+      "category": "frozen_public_evidence"
+    },
+    {
+      "path": "research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.md",
+      "bytes": 5378,
+      "sha256": "7c3b7bdd75d5692c09555394460ed362cf9a667ea40deaccecd121efc6d51d13",
+      "git_blob": "b0ae1b279ebb78b1d2768680fcb77de0484333df",
+      "category": "frozen_public_evidence"
+    },
+    {
+      "path": "research/qualification/canonical-primary-technical-replay-metadata-addendum-2026-12-10.json",
+      "bytes": 8858,
+      "sha256": "2b371247ad944b979f80280bd7f52c16896111edd94789251f3f6b458ca014da",
+      "git_blob": "30326840150df095ea57da9321e812cc5d7146b3",
+      "category": "frozen_public_metadata_refresh"
+    },
+    {
+      "path": "research/qualification/canonical-primary-technical-replay-metadata-addendum-2026-12-10.md",
+      "bytes": 2570,
+      "sha256": "b4ccd5cb675d723c6ab776acdb78711447a8ee658956ff724bc5eacf9116099f",
+      "git_blob": "aa9854d2eea58a1a15c31765b9c1fae1da6a3eaa",
+      "category": "frozen_public_metadata_refresh"
+    },
+    {
+      "path": "research/qualification/consumer-history-independent-review-v2-2026-12-10.json",
+      "bytes": 15840,
+      "sha256": "2ee2c51a2bfb5a5fea1b7e770942af488661377af69acc11fd3eac26a345c40b",
+      "git_blob": "b94a01217ab4611aa11f2ef6a6fac81685c06f03",
+      "category": "frozen_consumer_qualification_and_independent_review"
+    },
+    {
+      "path": "research/qualification/consumer-history-independent-review-v2-2026-12-10.md",
+      "bytes": 3551,
+      "sha256": "e3597add517718545de338761633e2ed909fa32fb4f14303a3c62baaa106045e",
+      "git_blob": "bf573bf277037725e15c8ad76934f8a7b03ac172",
+      "category": "frozen_consumer_qualification_and_independent_review"
+    },
+    {
+      "path": "research/qualification/consumer-history-qualification-v2-2026-12-10.json",
+      "bytes": 17800,
+      "sha256": "4b9b087955f066d0ddd3bbbb15c24cd06f988310e3112f38b47f0748357d8a1e",
+      "git_blob": "8f2bd8029cb44174c6c035a9119278f0883d0c33",
+      "category": "frozen_consumer_qualification_and_independent_review"
+    },
+    {
+      "path": "research/qualification/consumer-history-qualification-v2-2026-12-10.md",
+      "bytes": 4948,
+      "sha256": "04f59342a5fe1e14c98182485293776598afba9d67cf8678a7bea846f1902118",
+      "git_blob": "a684716429cafabfc57177897f67f4970017663b",
+      "category": "frozen_consumer_qualification_and_independent_review"
+    },
+    {
+      "path": "research/qualification/first-science-2026-12-10/n1-search-2026-12-10.json",
+      "bytes": 24759,
+      "sha256": "30ad5c14d249a8c79932f8be05e787776028849789be3974bf2a9e34620744d8",
+      "git_blob": "317088306c9ea7be38e5108702a5d0cabf30ba80",
+      "category": "received_frozen_protocol_or_future_engineering_binding"
+    },
+    {
+      "path": "research/qualification/first-science-2026-12-10/protocol.md",
+      "bytes": 16884,
+      "sha256": "86911df6d17efa330ac4fc02f20f94bde9b8a86fc5756ab03a38c80929df0417",
+      "git_blob": "3445b08676f46fd8121b6dce28a4b11b01bdfe5d",
+      "category": "received_frozen_protocol_or_future_engineering_binding"
+    },
+    {
+      "path": "research/qualification/first-science-frozen-protocol-publication-review-v2-2026-12-10.json",
+      "bytes": 13972,
+      "sha256": "6adad801054f25df4340094327451a52b3cbd630cbfda87e2517fcb3fd374393",
+      "git_blob": "2cf6bc50863b417d3299f4e65826a117d91ae9b0",
+      "category": "frozen_public_evidence"
+    },
+    {
+      "path": "research/qualification/first-science-frozen-protocol-publication-review-v2-2026-12-10.md",
+      "bytes": 4315,
+      "sha256": "53ea9a6c36fdf13dedf175b278201d6021005f86ff9209ea6c4517f1257103e4",
+      "git_blob": "09c3c5fa8de78c761530ed6174ecfad541371c35",
+      "category": "frozen_public_evidence"
+    },
+    {
+      "path": "research/qualification/graph-v2-independent-structural-checks.json",
+      "bytes": 1213,
+      "sha256": "e5766601ac340fc47d7970b2945c2b67c1b848a64bd887bc9c79eeccf5327cff",
+      "git_blob": "8eb8663274dc9280661659c07beb42ce2fae6fde",
+      "category": "independent_review_support"
+    },
+    {
+      "path": "research/qualification/graph-v2-new-evidence-links.json",
+      "bytes": 2416,
+      "sha256": "37a3b85a1a8c70a22f14ccfe805d20f87dd315c0c2fc204a6851a68628a7b2ab",
+      "git_blob": "2362c32380fb867c535f5297b0d8f99985b9f451",
+      "category": "independent_review_support"
+    },
+    {
+      "path": "research/qualification/merged201-unrepaired-source-observation.json",
+      "bytes": 2818,
+      "sha256": "87ceca898f42567a800d6b54fc8ecfabd11f0064d0e9319d17da61912cda0c9e",
+      "git_blob": "600a0e36fdebfc263cc456005f40df038370e683",
+      "category": "independent_review_support"
+    },
+    {
+      "path": "research/qualification/pr198-active-plan-graph-independent-review-v2-2026-12-10.json",
+      "bytes": 30081,
+      "sha256": "dfcbba825041084d094ad1f7551658b45a0a44b9e5fe601b678d7eb73019996a",
+      "git_blob": "71b15e3ff4b3ed9d506c4c5bc2f720d37cfa599d",
+      "category": "reversible_publication_projection_of_exact46_original"
+    },
+    {
+      "path": "research/qualification/pr198-active-plan-graph-independent-review-v2-2026-12-10.md",
+      "bytes": 5558,
+      "sha256": "8a388976ffa942f26094885f1b8c9af4694fa6478cff129570fdda7f6277a4f7",
+      "git_blob": "89fb9a715318f1fc92b7fcb158b9813578aa35d8",
+      "category": "bound_public_evidence"
+    },
+    {
+      "path": "research/qualification/pr198-merged-main-doc-graph-compatibility-addendum-2026-12-10.json",
+      "bytes": 8898,
+      "sha256": "6e169d45a6da7af5a63a3d5decb8e89d68bc12e293730168b36c92ba7ca2fd0b",
+      "git_blob": "8be21d97e2438231111a65063f49896072cbf56c",
+      "category": "bound_public_evidence"
+    },
+    {
+      "path": "research/qualification/pr198-merged-main-doc-graph-compatibility-addendum-2026-12-10.md",
+      "bytes": 1729,
+      "sha256": "2e6205824ae72df7888a8f85a0906f53a12a019955c0ea34557039127cbe0ff3",
+      "git_blob": "0496f853679028511f546b3156556c81317b9528",
+      "category": "bound_public_evidence"
+    },
+    {
+      "path": "research/qualification/pr200-main-publication-independent-receiving-2026-12-10.json",
+      "bytes": 24550,
+      "sha256": "a7f056b02a0f8afc61f8e3903d76a688d0242622f563b14d863632c3f959651b",
+      "git_blob": "04ab5234b224910a5d06373d05cc2d1220ea95f4",
+      "category": "bound_public_evidence"
+    },
+    {
+      "path": "research/qualification/pr200-main-publication-independent-receiving-2026-12-10.md",
+      "bytes": 9023,
+      "sha256": "7140ecd4f63fcec7cb0a08ca4de75bdfea0b78cdc4394c266d3e41d0f79f3525",
+      "git_blob": "483774cda328e1cccc5c6a74affed1192a462d36",
+      "category": "bound_public_evidence"
+    },
+    {
+      "path": "research/qualification/pr201-invocation-repair-independent-review-v2-2026-12-10.json",
+      "bytes": 23433,
+      "sha256": "1193a07507806e200132d2c8ae19d6881190279ed98536a14bad21705e928155",
+      "git_blob": "ef3ba9a74d03b170b51cd9589e82b21c3811543b",
+      "category": "independently_reviewed_PR202_repair"
+    },
+    {
+      "path": "research/qualification/pr201-invocation-repair-independent-review-v2-2026-12-10.md",
+      "bytes": 5812,
+      "sha256": "6c5882ec5d0719b5a243627c0d5d08dc1d79896de453cf40341ef17d3d85c1e8",
+      "git_blob": "07100d7c3687c4eee77b9d34a0d594571b1b45a7",
+      "category": "independently_reviewed_PR202_repair"
+    },
+    {
+      "path": "research/qualification/pr201-invocation-repair-qualification-v2-2026-12-10.json",
+      "bytes": 26357,
+      "sha256": "a3810b2da91a65bdef5a9c864e15cff5cae958b627746e5a2d33dc0918f5e256",
+      "git_blob": "0fc9cc377cf599affd591ab45961456b6bc0135a",
+      "category": "independently_reviewed_PR202_repair"
+    },
+    {
+      "path": "research/qualification/pr201-invocation-repair-qualification-v2-2026-12-10.md",
+      "bytes": 9903,
+      "sha256": "f3874524422624bebf4b57ff31b957acfda97bf68077db4cad5bc26f5c912533",
+      "git_blob": "2a40b357737eb1546797ca456feb77b3c0e04070",
+      "category": "independently_reviewed_PR202_repair"
+    },
+    {
+      "path": "research/qualification/pr201-old-source-full-width-independent-receiving-2026-12-10.json",
+      "bytes": 9747,
+      "sha256": "d33ea64da0f4003e0b0531b5a8431b71a78a7e037adf70755ec1d32e95f067eb",
+      "git_blob": "dcf5f63fea9ba25adf2721458ae9c67a097de7f2",
+      "category": "bound_public_receiving_evidence"
+    },
+    {
+      "path": "research/qualification/pr201-old-source-full-width-independent-receiving-2026-12-10.md",
+      "bytes": 3346,
+      "sha256": "2b0109804b68dae989533a6fd0f00d3883ac344734c231bd32bebec6967d9891",
+      "git_blob": "1bfcc8d02eba8831ce7ca0fb56688ca980a547a6",
+      "category": "bound_public_receiving_evidence"
+    },
+    {
+      "path": "research/qualification/pr202-current-base-integration-2026-12-10.json",
+      "bytes": 24496,
+      "sha256": "3088b94ee9b3aa936a9ae5dc9327fc88ccf0bd599dc9a4cd390c10ff7d13c4bf",
+      "git_blob": "126a3d5e34d2fb2516988cde51ed9957fd4ec487",
+      "category": "integration_manifest"
+    },
+    {
+      "path": "research/qualification/pr202-integration-observation.json",
+      "bytes": 394,
+      "sha256": "9e9f96388371f7c462d0db99dd0c0505b154d523c184c41d5fb4b5de6a1f66f0",
+      "git_blob": "c54fe3e969103f70b8b52a0403e9c390e6308100",
+      "category": "independent_review_support"
+    },
+    {
+      "path": "research/qualification/pr202-old686-native-reference-independent-receiving-2026-12-10.json",
+      "bytes": 19279,
+      "sha256": "a61e7160609bc398d60bfda8a1fad80051d1f55c59d88546398a5d06c8bca32a",
+      "git_blob": "08cec30c96c7046b057dde6651df758d01b70f01",
+      "category": "frozen_public_evidence"
+    },
+    {
+      "path": "research/qualification/pr202-old686-native-reference-independent-receiving-2026-12-10.md",
+      "bytes": 4931,
+      "sha256": "19f97ce3bc0d36b6286ee642adde51e6f6840fd7b474a293a925a381f3193566",
+      "git_blob": "a4ed12bae99b75e406c04ce8fded9d3e4e56a967",
+      "category": "frozen_public_evidence"
+    },
+    {
+      "path": "research/qualification/pr202-post-freeze-engineering-compatibility-2026-12-10.json",
+      "bytes": 5256,
+      "sha256": "d752f327e05d550e032a7506cab22ac8de9df18ab10acde24b1ab380c1669565",
+      "git_blob": "f780a205378a0c19f59479809c3cc31a84f2c5dd",
+      "category": "received_frozen_protocol_or_future_engineering_binding"
+    },
+    {
+      "path": "research/qualification/pr202-publication-projection-independent-review-v2-2026-12-10.json",
+      "bytes": 13947,
+      "sha256": "c82937cff71a46188a2b7fd77cc686f625af5872357120d4e4ddd896fef61f69",
+      "git_blob": "54f9739aebe5aa0d3e809adf0d908c053a7a31e5",
+      "category": "frozen_public_evidence"
+    },
+    {
+      "path": "research/qualification/pr202-publication-projection-independent-review-v2-2026-12-10.md",
+      "bytes": 2606,
+      "sha256": "4babc604707593e27801e9718ba7b885248f4538a2d21688c6f9d08d3e164540",
+      "git_blob": "4a5f187dab4248f3dd4aa5286f2c37a9ef399153",
+      "category": "frozen_public_evidence"
+    },
+    {
+      "path": "research/qualification/receivers/kabuki-export-receiver-2026-12-10.py",
+      "bytes": 16141,
+      "sha256": "923151e93f74b65dc10c19269201c7acac2138e6e4ed32f0c7b1e91ff05ca18b",
+      "git_blob": "812b35ec87cdc4f1fe20dedb6bd384f6d05ffa4b",
+      "category": "independently_reviewed_PR202_repair"
+    },
+    {
+      "path": "research/qualification/review-reporting-diagnostics.json",
+      "bytes": 719,
+      "sha256": "8917ff4da6ffad321ffcd10b813166e31a9d9d04294e4b5524d7bf703b8d32a3",
+      "git_blob": "4f40e27f00d4d124d8f99029ed860eb816449503",
+      "category": "independent_review_support"
+    },
+    {
+      "path": "research/qualification/selected40-array-row-M-failed-attempt-2026-12-10.json",
+      "bytes": 2032,
+      "sha256": "56ef09a238bba16c86fdade040791aafe23611aec419135959bc3e2ac94cc9ef",
+      "git_blob": "f7d924ebb2f0c84947bf25988e5dfdf291b3cb3b",
+      "category": "bound_public_evidence"
+    },
+    {
+      "path": "research/qualification/selected40-array-row-M-failed-attempt-2026-12-10.md",
+      "bytes": 2398,
+      "sha256": "2298a23c46b4a3126c683341716f5d93838acd61aad0df8acee29b2b119e0c6d",
+      "git_blob": "9e569f64d430b8a488cdc70b3a1497e7f3980e53",
+      "category": "bound_public_evidence"
+    },
+    {
+      "path": "research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.json",
+      "bytes": 16148,
+      "sha256": "099e137b8c6ea020abe83e65a7938f46d7559bb669e9346ddd79635c4ccbcafa",
+      "git_blob": "5596ce541d45f75566eca6f188d554be95ab3a73",
+      "category": "bound_public_evidence"
+    },
+    {
+      "path": "research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.md",
+      "bytes": 4958,
+      "sha256": "43f8c8ae8b83a195b8cd1d9c325e616427dc77127146ff765f0180624a160606",
+      "git_blob": "a2da63f44ec0cc90ffbafc3d48ba9f3fd99cc85e",
+      "category": "bound_public_evidence"
+    },
+    {
+      "path": "research/qualification/selected40-primary-m-independent-review-v2-2026-12-10.json",
+      "bytes": 18334,
+      "sha256": "11d301c0dfa2d98d43ac76e78026fd3d6944f70cea267e1ab904c094a2ab5e83",
+      "git_blob": "20a98e4dafef5be4c140a1cd942d6b3c6251a1ec",
+      "category": "bound_public_evidence"
+    },
+    {
+      "path": "research/qualification/selected40-primary-m-independent-review-v2-2026-12-10.md",
+      "bytes": 6107,
+      "sha256": "be955d36980e31fd05acab29e70b71d5cfaac7126ae1f2ef9d552a4c17664487",
+      "git_blob": "95b1267db10cbb1e98e1c19cfd98ca2f9a664fbb",
+      "category": "bound_public_evidence"
+    },
+    {
+      "path": "research/qualification/selected40-primary-m-receiving-producer-2026-12-10.json",
+      "bytes": 6984,
+      "sha256": "0611f8b93bf018996e7378d8fa4c8eb37db6c317caaaf95eab13f5900519e95e",
+      "git_blob": "f52c853716f935b175f922fa38d31ffdbc44043f",
+      "category": "bound_public_receiving_evidence"
+    },
+    {
+      "path": "research/qualification/selected40-primary-m-receiving-producer-2026-12-10.md",
+      "bytes": 4026,
+      "sha256": "4dd9841c4cccc9f29e9c4c84ff0d045a1a3d8f607a8bc7d3b354ea843d3291a5",
+      "git_blob": "563c131beaab861cf145f20fc38aba7e6a95d92a",
+      "category": "bound_public_receiving_evidence"
+    },
+    {
+      "path": "research/qualification/v01-pr197-independent-source-review-v2-2026-12-10.json",
+      "bytes": 11541,
+      "sha256": "b288b7e5d0019602cc8412a15b8f4815d8e160a8ae2634189e5bd240423e0f60",
+      "git_blob": "3f1e481a96af5ce088c40c971131590beb235ab0",
+      "category": "bound_public_receiving_evidence"
+    },
+    {
+      "path": "research/qualification/v01-pr197-independent-source-review-v2-2026-12-10.md",
+      "bytes": 4119,
+      "sha256": "55dd08e0a753d6f610083326d7a769e1fc261ed1aea27a9c43a99d1df63f0844",
+      "git_blob": "7a52c8c71bd97c7b8214f475e47e1e2eaa830d58",
+      "category": "bound_public_receiving_evidence"
+    },
+    {
+      "path": "scripts/cohort_inference.py",
+      "bytes": 22377,
+      "sha256": "36ac9273d595e6a4f24b996504892a2422aba4f3b7eb77f47e10adb8878530dd",
+      "git_blob": "e3f142cdd16930d317294eb8451bbb2222002a2f",
+      "category": "independently_reviewed_PR202_repair"
+    },
+    {
+      "path": "scripts/cohort_transfer.py",
+      "bytes": 11327,
+      "sha256": "461db9442a634fb72bdfa93e5a74b94624128393bee36243c3fcff881e756892",
+      "git_blob": "e35c70896ba13f6bcf926528ba86c89660a9df1a",
+      "category": "independently_reviewed_PR202_repair"
+    },
+    {
+      "path": "scripts/hooks.py",
+      "bytes": 12388,
+      "sha256": "32556488376c41e6ff9cb2511fd3cac6745b01ad62235b6caa3fdb3a02a2de21",
+      "git_blob": "7b3394503e1b5d27d48454cdde6d46c6990f8fc7",
+      "category": "qualified_central_full_history_consumer"
+    },
+    {
+      "path": "scripts/native_cohort_inference.R",
+      "bytes": 17366,
+      "sha256": "1f88f00da217582bd19baed708f470553792df59294155b5d71dd628a3db3c4d",
+      "git_blob": "4ff2f76c675f9da0eea344ac284c42aea5b523de",
+      "category": "independently_reviewed_PR202_repair"
+    },
+    {
+      "path": "scripts/native_named_consumer.R",
+      "bytes": 16141,
+      "sha256": "ca3ad8e39a28d551aad500d25ce9727b0c7aec33885a7e3763ad4988b95613fd",
+      "git_blob": "b723c425956a745aed6503d417273313e3ac707f",
+      "category": "independently_reviewed_PR202_repair"
+    },
+    {
+      "path": "scripts/tests/qualify_cohort_inference.py",
+      "bytes": 7673,
+      "sha256": "92642f88e0aed0312fa1ce28aa15199dbc407e6db96c201a86b82a3915df5a56",
+      "git_blob": "599f081a5d44af583a55ff7df70e596ca5d8d40b",
+      "category": "independently_reviewed_PR202_repair"
+    },
+    {
+      "path": "scripts/tests/test_cohort_inference.py",
+      "bytes": 23557,
+      "sha256": "be564ce213f11b14cf3fc5435c2473a500b8a472a03211d62b1fe45c2fa84119",
+      "git_blob": "339ce7a4dc11e253e03505c6f99e771e78579e9c",
+      "category": "independently_reviewed_PR202_repair"
+    },
+    {
+      "path": "scripts/tests/test_cohort_transfer.py",
+      "bytes": 13206,
+      "sha256": "4649f4827bb513575e0a19f6bc1055046a72a2cbc8fd14e20dfc29c12c752813",
+      "git_blob": "98a0bf6889f8ff31876ad77ef26509797a9dcb31",
+      "category": "independently_reviewed_PR202_repair"
+    },
+    {
+      "path": "scripts/tests/test_export_receiver_invocation.py",
+      "bytes": 5463,
+      "sha256": "f826ac5285e904f3301fef418df1989d0174d00fe8600ec73d5f17a779539c88",
+      "git_blob": "52d8bce1ab32ea0597cb967c36eb60e2c44ce5ae",
+      "category": "independently_reviewed_PR202_repair"
+    },
+    {
+      "path": "scripts/tests/test_history_secrets.py",
+      "bytes": 8704,
+      "sha256": "33e2d37db16b90728a06b0bb668c3edb6dd10f39580f9819165f041ed95fb5f3",
+      "git_blob": "a2b03cc2a3ae0283f8e560d853b392debbf1c7ea",
+      "category": "qualified_central_full_history_consumer"
+    },
+    {
+      "path": "scripts/tests/test_native_cohort_inference.R",
+      "bytes": 16863,
+      "sha256": "1537099c6a22dc29eebae552111205d6dd0e09277cdcb9a092713e9fd76fca41",
+      "git_blob": "eb77ec977440d3ac34d46418a5164e2a9043ccc7",
+      "category": "independently_reviewed_PR202_repair"
+    },
+    {
+      "path": "scripts/tests/test_verify.py",
+      "bytes": 29363,
+      "sha256": "4c42d437d93d1798eaacea7b19b35f2f1bca4d85fa9d1d17b942fea5fd75d5e3",
+      "git_blob": "9d4683a5f38161a2cc043142af7a7b71a58903e0",
+      "category": "qualified_central_full_history_consumer"
+    },
+    {
+      "path": "scripts/verify.py",
+      "bytes": 16493,
+      "sha256": "a955afea437ed6897927958534ee4125c4222effea55a74696a2f8c6beb43f4a",
+      "git_blob": "0fcacba300c369ad2e40fa9b6d60f3827f65e29a",
+      "category": "qualified_central_full_history_consumer"
+    }
+  ]
+}

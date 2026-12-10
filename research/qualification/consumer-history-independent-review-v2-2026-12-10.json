@@ -1,0 +1,331 @@
+{
+  "schema_version": 2,
+  "workflow_id": "rare-venomics-agentic-panel-v2",
+  "review_id": "consumer-history-independent-review-2026-12-10",
+  "reviewed_on": "2026-12-10",
+  "timezone": "Australia/Brisbane",
+  "candidate_revision": {
+    "base": "46f250de85e37b5834226ada1bef36b2eca0f317",
+    "frozen_patch_sha256": "d71bc7109e72100599fc3e555ad4f8841973c771a8ce250f39d1dccb43ebb88b",
+    "central_revision": "57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf",
+    "candidate_commit_not_yet_received": true
+  },
+  "scope": "Independent read-only six-file consumer history delegation source review and retained execution receiving; no new scanner or test execution.",
+  "execution_mode": "actual_single_separate_independent_context",
+  "reviewers": [
+    {
+      "context": "/root/design_review",
+      "role_ids": [
+        "R05",
+        "R06"
+      ],
+      "independent_of_author_context": "/root/capability_audit",
+      "limitation": "One actual reviewer context applying two engineering lenses; not two independent reviewers."
+    }
+  ],
+  "source_files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 6220,
+      "sha256": "4330968de23a8b8dea2410df356e5a2f7220b5e13f645ccd9b20c3ff81f06bb5",
+      "git_blob": "739b66af1a38e5a2c8c9a5bbbaf91f86b1229d8d",
+      "base_git_blob": "21968499b471081fa5ecfbcb676f939888d5ea03",
+      "base_sha256": "d787e3209987a3691a3f32fb76a82b8bd9abcafc3567862a7dda4bf52a424e2a"
+    },
+    {
+      "path": "scripts/hooks.py",
+      "bytes": 12388,
+      "sha256": "32556488376c41e6ff9cb2511fd3cac6745b01ad62235b6caa3fdb3a02a2de21",
+      "git_blob": "7b3394503e1b5d27d48454cdde6d46c6990f8fc7",
+      "base_git_blob": "b3d405f25b10df8105e5a9f83b02c4ab5a6cd684",
+      "base_sha256": "55c07f8b4ad3923a30b37702476d428ea2e44aef22bed9075402ed0a922e62ca"
+    },
+    {
+      "path": "scripts/verify.py",
+      "bytes": 16493,
+      "sha256": "a955afea437ed6897927958534ee4125c4222effea55a74696a2f8c6beb43f4a",
+      "git_blob": "0fcacba300c369ad2e40fa9b6d60f3827f65e29a",
+      "base_git_blob": "4f249c3180410517b658749fc2478bee11d3b820",
+      "base_sha256": "3fba8d6920993a122f7cfda472c60a6b1932ab713d9d87e9caaff1dfe652a1ba"
+    },
+    {
+      "path": "scripts/tests/test_history_secrets.py",
+      "bytes": 8704,
+      "sha256": "33e2d37db16b90728a06b0bb668c3edb6dd10f39580f9819165f041ed95fb5f3",
+      "git_blob": "a2b03cc2a3ae0283f8e560d853b392debbf1c7ea",
+      "base_git_blob": null,
+      "base_sha256": null
+    },
+    {
+      "path": "scripts/tests/test_verify.py",
+      "bytes": 29363,
+      "sha256": "4c42d437d93d1798eaacea7b19b35f2f1bca4d85fa9d1d17b942fea5fd75d5e3",
+      "git_blob": "9d4683a5f38161a2cc043142af7a7b71a58903e0",
+      "base_git_blob": "24c79879fed2bf56711a358c700d63f5542c7407",
+      "base_sha256": "6a0bf8fa9aebc1311a519cc036ff0bc1b1b115bfaa706a65c83203db57bab108"
+    },
+    {
+      "path": "research/ci-plan.md",
+      "bytes": 37496,
+      "sha256": "cbed7f0c91d98e70232b75d8488de95d6a946cffa1fdf347456bfeeb055f75cc",
+      "git_blob": "07cac069e7286fbc76a85179c558f5efafb93fcc",
+      "base_git_blob": "7fe24db7707fb180ad301b9409bba5ef3903edbb",
+      "base_sha256": "d7dbeda32ec7519966cdb44659f55af2c5c6458cc4c6d21330cd5dc2c448bbd0"
+    }
+  ],
+  "patch": {
+    "bytes": 26743,
+    "sha256": "d71bc7109e72100599fc3e555ad4f8841973c771a8ce250f39d1dccb43ebb88b"
+  },
+  "findings": [
+    {
+      "id": "CHI-R06-01",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Exact producer and consumer source binding",
+      "evidence": [
+        "consumer-history-independent-2026-12-10/source-receiving.json",
+        "consumer-file-pins.json",
+        "strict-after-receipt.json",
+        "actual-history-after.json"
+      ],
+      "observation": "All six candidate hashes and Git blobs match the frozen manifest; all five existing base files match their exact 46f objects and the new test is absent at that base. The three executable adoption references select central main57e5.",
+      "interpretation": "Source acceptance is bounded to this six-file snapshot and its received central revision.",
+      "recommended_action": "Carry exact pins into the final integrated candidate.",
+      "status": "resolved"
+    },
+    {
+      "id": "CHI-R05-02",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Preserve trust, current-source and staged rejection",
+      "evidence": [
+        "consumer-history-independent-2026-12-10/source-receiving.json",
+        "consumer-file-pins.json",
+        "strict-after-receipt.json",
+        "actual-history-after.json"
+      ],
+      "observation": "The existing trust, install and staged-call function ASTs are unchanged. The default current-source scan block is byte-identical. The central staged exclusion was independently reviewed in the producer.",
+      "interpretation": "The added history route does not introduce a local classification registry, rule exception or staged allowance.",
+      "recommended_action": "Retain separate current-source, staged and central privacy gates.",
+      "status": "resolved"
+    },
+    {
+      "id": "CHI-R05-03",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Workflow reachability and failure/log boundaries",
+      "evidence": [
+        "consumer-history-independent-2026-12-10/source-receiving.json",
+        "consumer-file-pins.json",
+        "strict-after-receipt.json",
+        "actual-history-after.json"
+      ],
+      "observation": "The unconditional tooling setup precedes PR replay and non-PR Strict CI, with unchanged workflow permissions. The wrapper checks the pinned external checkout, invokes full history, projects expected fields and hashes paths; retained tests exercise malformed and failed responses.",
+      "interpretation": "Missing tooling and failures do not become success, and raw scanner content is not forwarded to the native history log.",
+      "recommended_action": "Qualify the complete integrated current-base workflow and actual hook.",
+      "status": "resolved"
+    },
+    {
+      "id": "CHI-R06-04",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Preserve actual full-suite outcome and historical failures",
+      "evidence": [
+        "consumer-history-independent-2026-12-10/source-receiving.json",
+        "consumer-file-pins.json",
+        "strict-after-receipt.json",
+        "actual-history-after.json"
+      ],
+      "observation": "Final local Strict remains failed: 48 checks, 32 failures versus 33 before; only history-secrets changes to passed. The exact-source harness passes443 with5 existing skips, publisher114 passes, and43 changed hook executable lines are covered.",
+      "interpretation": "Targeted source qualification is supported; full mixed-language and hosted acceptance are not inferred.",
+      "recommended_action": "Retain failed attempts and obtain the actual final integrated hosted receipts.",
+      "status": "held"
+    }
+  ],
+  "attempted_falsification": [
+    {
+      "challenge": "History-only classification could weaken the staged or current-source controls.",
+      "actual_method": "Compared all existing trust/install/staged function ASTs and the current-source scan block to exact base46; independently reviewed the pinned central non-staged exclusion.",
+      "outcome": "Existing consumer control bodies are unchanged and historical admission remains unavailable to staged findings."
+    },
+    {
+      "challenge": "The adapter might accept unknown scanner results or expose raw paths, unexpected fields or stderr.",
+      "actual_method": "Read the complete adapter and retained fixture tests for result codes, malformed summaries, unavailable/wrong/dirty tooling, timeouts and projection. Received the actual history output digest and summary.",
+      "outcome": "Unsupported or incomplete outcomes fail; exposed findings contain only rule, line and a path digest. No raw matched values are in this review."
+    },
+    {
+      "challenge": "Full-history success could omit merge-only material or be unreachable on non-PR CI.",
+      "actual_method": "Received the real merge-only canary wrapper regression and its negative control; inspected unconditional setup before both PR replay and non-PR Strict execution.",
+      "outcome": "The actual wrapper detects the invented merge-only finding; setup covers all events in Strict CI. Official manual-device qualification is a separate preconfigured route."
+    }
+  ],
+  "strongest_alternative_explanation": {
+    "claim": "A consumer-local bypass could make known historical findings disappear while claiming central acceptance.",
+    "assessment": "The consumer delegates to the immutable published central scanner after existing clean-checkout and runtime validation. It carries no local reviewed-entry data, and the received summary explicitly retains eight detected and eight reviewed findings. Source and staged checks stay separate."
+  },
+  "adversarial_findings": {
+    "material_source_findings": 0,
+    "unresolved_full_gate": "Local Strict remains failed and final integrated hosted/native-hook qualification is outstanding.",
+    "new_executions_by_reviewer": 0
+  },
+  "decision": {
+    "outcome": "accepted_for_exact_source_integration_qualification",
+    "material_source_findings": 0,
+    "full_local_strict_green": false,
+    "final_hosted_or_native_hook_received_here": false,
+    "consumer_adoption_completed": false
+  },
+  "decision_impact": "Supports integration of the exact reviewed six-file proposal. It does not clear an inherited source snapshot or provide the final current-base hosted/native-hook evidence. No new user permission, scientific threshold or optional device prerequisite is introduced.",
+  "received_results": {
+    "checks": 48,
+    "before_failures": 33,
+    "after_failures": 32,
+    "only_repaired_check": "history-secrets",
+    "retained_local_strict_status": "failed",
+    "actual_history_summary": {
+      "counts_by_rule": {},
+      "detected_finding_count": 8,
+      "finding_count": 0,
+      "findings": [],
+      "mode": "full_history",
+      "reviewed_nonsecret_count": 8,
+      "scanner": "gitleaks",
+      "status": "reviewed_nonsecret",
+      "summary_truncated": false
+    },
+    "test_logs": {
+      "harness-tests": {
+        "path": "capability-audit/consumer-history-evidence/strict-after/harness-tests.log",
+        "bytes": 71621,
+        "sha256": "fb64e33650aedb3848721bb69d1d734573eb16f3f7c51b17e8a01c89d6729cf5",
+        "tests": 443,
+        "seconds": 45.43,
+        "result": "OK (skipped=5)"
+      },
+      "publisher-tests": {
+        "path": "capability-audit/consumer-history-evidence/strict-after/publisher-tests.log",
+        "bytes": 26652,
+        "sha256": "2abfc49a6e8cf051896c84a0a2b14f917b7dfa1a288ccbbe4131ecb04c6066c5",
+        "tests": 114,
+        "seconds": 3.851,
+        "result": "OK"
+      }
+    },
+    "changed_hook_executable_lines": 43,
+    "changed_hook_coverage_percent": 100,
+    "full_mixed_language_gate_passed": false
+  },
+  "focused_suite": {
+    "tests": 33,
+    "result": "passed",
+    "log_sha256": "de1196875868f57eeeb4b390da8a686769e086366aa78cb74927b31b09932ccd"
+  },
+  "limitations": [
+    "The six-file snapshot is based on46f; final remote commit and combined proposal identities are not yet received in this record.",
+    "The full local Strict receipt remains failed, including original proof source-snapshot matches and unavailable native tools/artifacts. Only history-secrets is repaired.",
+    "The actual manual official-device route still needs configured external scanner paths; it is not activated or qualified by this change.",
+    "The existing five harness capability skips remain explicit. Python changed-code coverage does not replace the mixed-language gate.",
+    "No cohort inputs, fitted effects, selection counts, private source rows or scientific outcomes were inspected."
+  ],
+  "not_applicable_checks": [
+    {
+      "roles": [
+        "R01",
+        "R02",
+        "R03",
+        "R04"
+      ],
+      "reason": "The increment changes engineering scanner delegation, trusted tooling setup, tests and instructions; scientific models, admission and source rights are unchanged."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "design-review-evidence/consumer-history-independent-2026-12-10/source-receiving.json",
+      "bytes": 7522,
+      "sha256": "c6138c29742edfdfc3359c9980913fd8dd71fcaeaac29edbba4ae8f23ada1776"
+    },
+    {
+      "path": "capability-audit/consumer-history-evidence/strict-before-receipt.json",
+      "bytes": 20053,
+      "sha256": "b872cbf290bff56259e5ff9941ea96025765a9173de3c3a73e26a2bdb49809c6"
+    },
+    {
+      "path": "capability-audit/consumer-history-evidence/strict-after-receipt.json",
+      "bytes": 19839,
+      "sha256": "10f931575859d7c9ff0452324f985d95f29f4dd05151ee3caf432afd01cf4a98"
+    },
+    {
+      "path": "capability-audit/consumer-history-evidence/strict-after-attempt.json",
+      "bytes": 1426,
+      "sha256": "e6d6b6c4df366b8d9e8204d954dadbec6ab575bc678b9c824d00508013f59f8d"
+    },
+    {
+      "path": "capability-audit/consumer-history-evidence/actual-history-after.json",
+      "bytes": 706,
+      "sha256": "b7fc533e02be4c1eb4ccb7c1bde7569ae5a45560dc43fb3f1d9b3888c3124ff1"
+    },
+    {
+      "path": "capability-audit/consumer-history-evidence/consumer-changed-python-coverage.json",
+      "bytes": 564,
+      "sha256": "8c04fa00f96ec771fabfb71062d438bf87dd7d905f0e240da779f1b4ece98adb"
+    },
+    {
+      "path": "capability-audit/consumer-history-evidence/focused-history-attempt01.json",
+      "bytes": 332,
+      "sha256": "26a94450f5dec1d689152f5c63fd167127335dc9c54dbaa197acef9bd888bd59"
+    },
+    {
+      "path": "capability-audit/consumer-history-evidence/consumer-patch-exact-apply.json",
+      "bytes": 267,
+      "sha256": "fc26164d847178520ffb383e34cfd6ae46df7a8fe9048f0b9140e628d8da9d11"
+    },
+    {
+      "path": "capability-audit/consumer-history-evidence/consumer-file-pins.json",
+      "bytes": 2542,
+      "sha256": "f09b28dfeead68f600e809bfca1989c2d0592c59b41f46299de99a48e40dfac2"
+    },
+    {
+      "path": "capability-audit/consumer-history-evidence/strict-after-source-pins.json",
+      "bytes": 588,
+      "sha256": "109ba1c792ef90cb24bd000a21a57da840f06e826d92fb4482bf4f2882e2bcf7"
+    },
+    {
+      "path": "capability-audit/consumer-history-evidence/actual-history-after.log",
+      "bytes": 226,
+      "sha256": "1bfb39fd323d0d3dbef4231dce9e61f2d941ba8fa643183683ec456b7b4524f6"
+    },
+    {
+      "path": "capability-audit/consumer-history-evidence/focused-history-attempt01.log",
+      "bytes": 6465,
+      "sha256": "de1196875868f57eeeb4b390da8a686769e086366aa78cb74927b31b09932ccd"
+    },
+    {
+      "path": "capability-audit/consumer-history-evidence/consumer-history-repair.patch",
+      "bytes": 26743,
+      "sha256": "d71bc7109e72100599fc3e555ad4f8841973c771a8ce250f39d1dccb43ebb88b"
+    },
+    {
+      "path": "capability-audit/consumer-history-evidence/strict-after/python-lint.log",
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "path": "capability-audit/consumer-history-evidence/strict-after/python-format.log",
+      "bytes": 28,
+      "sha256": "291d91fd4256e9a8b5d743c5c5fcb04dfee353294a3741d1ec385150e1711bf6"
+    },
+    {
+      "path": "capability-audit/consumer-history-evidence/strict-after/python-types.log",
+      "bytes": 175,
+      "sha256": "a478b5fd6cfd8fcc29591965d428841a3a91e319fbccd94f804466f087b2b0a2"
+    }
+  ],
+  "paired_markdown": {
+    "path": "design-review-evidence/consumer-history-independent-review-v2-2026-12-10.md",
+    "bytes": 3551,
+    "sha256": "e3597add517718545de338761633e2ed909fa32fb4f14303a3c62baaa106045e"
+  },
+  "tracked_files_modified": false,
+  "remote_mutations": false
+}

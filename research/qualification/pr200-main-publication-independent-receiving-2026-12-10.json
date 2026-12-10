@@ -1,0 +1,501 @@
+{
+  "actual_inventory": {
+    "all_recorded_source_and_plan_pins_match": true,
+    "all_registry_manifest_pins_match": true,
+    "declared_objects": 204,
+    "definition": "Inventory remote records contain declared objects and generated manifests; provenance is separately validated. The four new publications comprise 27 remote objects when provenance is included.",
+    "hub_revision": "b7ca2b84a6340b9285ff817bfac935eb16d864f3",
+    "registered_releases": 29,
+    "remote_verification_records": 232
+  },
+  "engineering_output": {
+    "all_20_objects_read_from_exact_immutable_revision": true,
+    "all_bytes_equal_publisher_receipt_and_artifact": true,
+    "analysis_id": "4a5f85f9194e4395d632480c752a45684dd7f2353e1f6102c2cad8cec8ce807f",
+    "bytes": 457278,
+    "central_validation_status": "passed",
+    "commit_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/commit/9149ed6574106632fa7c32d881c60a9c757d0ae2",
+    "completion_eligible_for_publication": true,
+    "execution_receipt_status": "partial",
+    "failed": 0,
+    "held": 164,
+    "hub_revision": "9149ed6574106632fa7c32d881c60a9c757d0ae2",
+    "objects": 20,
+    "output_manifest_declared_members": 19,
+    "passed": 2,
+    "prefix": "gold/experiments/reviewed-inputs-engineering-loop-20261208/4a5f85f9194e4395d632480c752a45684dd7f2353e1f6102c2cad8cec8ce807f",
+    "registered_cells": 166,
+    "scope": "Existing synthetic technical receiving and catalogue audit; complete publication of an engineering bundle retaining all held factorial configurations, not full scientific execution.",
+    "status": "published_verified"
+  },
+  "existing_AIHW_release": {
+    "declared_objects": 3,
+    "immutable_revision": "b7ca2b84a6340b9285ff817bfac935eb16d864f3",
+    "inventory_remote_records": 4,
+    "manifest_sha256": "8203600f3149cb6f98694e80304c13c2d8776f70e4c6c3f672a312a48a7d7c0d",
+    "prior194_content_records_unchanged": true,
+    "release_id": "2026-12-10-v01-aihw-animals",
+    "scope": "Existing public aggregate release; current receiving references prior byte proof and verifies actual current inventory, without new clinical-event admission.",
+    "status": "remote_verified"
+  },
+  "hosted_cache_cleanup": {
+    "all_four_receipts_match_declared_original_counts_and_bytes": true,
+    "evidence_limit": "Validated retained publisher receipts and their arithmetic; no independent post-job runner filesystem inspection.",
+    "newly_fetched_bytes": 20842755452,
+    "newly_fetched_original_files": 14,
+    "removed_bytes": 20842755452,
+    "removed_original_files": 14,
+    "reported_status": "complete",
+    "retained_entries": 0
+  },
+  "limits": [
+    "Large-original independent receiving uses actual immutable LFS size/SHA256 metadata, not a fresh full source download; seven small originals also have complete byte-stream checks.",
+    "Existing 25 releases are anchored to prior independent evidence and exactly unchanged manifest/object/remote records; unchanged originals were not downloaded again.",
+    "The engineering execution receipt remains partial because 164 of 166 registered cells are held, even though source and output publication completed.",
+    "Source-specific scientific admission, N1 and downstream inference are not granted by publication or receiving."
+  ],
+  "new_originals": {
+    "all_four_provenance_source_manifest_publisher_object_bindings_match": true,
+    "bounded_complete_small_original_stream_bytes": 19494824,
+    "bounded_complete_small_original_stream_hashes": 7,
+    "bytes": 20842755452,
+    "count": 14,
+    "independent_immutable_LFS_size_SHA256_matches": 14,
+    "independent_small_release_metadata_byte_readbacks": 13,
+    "large_original_payload_bytes_downloaded_by_receiver": 0,
+    "small_original_payloads_retained": false
+  },
+  "new_releases": [
+    {
+      "declared_objects": 4,
+      "final_inventory_revision": "b7ca2b84a6340b9285ff817bfac935eb16d864f3",
+      "independent_LFS_hash_size_verification": "passed",
+      "independent_manifest_notice_provenance_byte_readback": "passed",
+      "inventory_remote_records": 5,
+      "manifest_path": "research/releases/2026-12-10-methylation-matrices-wave7/manifest.json",
+      "manifest_sha256": "835e64048be49efdfc369611a64c1895d8b4cd38f7a2bddbac9e619bafb78aa4",
+      "original_bytes": 5812694831,
+      "original_count": 2,
+      "publication_commit": "59ecb7d786b4f19f1f9f523e0d41ff58c91fea44",
+      "publication_remote_objects_including_provenance": 6,
+      "publication_status": "published_verified",
+      "publication_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/commit/59ecb7d786b4f19f1f9f523e0d41ff58c91fea44",
+      "release_id": "2026-12-10-methylation-matrices-wave7",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 5812694831,
+        "newly_fetched_files": 2,
+        "removed_bytes": 5812694831,
+        "removed_files": 2,
+        "retained_entries": 0,
+        "status": "complete"
+      }
+    },
+    {
+      "declared_objects": 8,
+      "final_inventory_revision": "b7ca2b84a6340b9285ff817bfac935eb16d864f3",
+      "independent_LFS_hash_size_verification": "passed",
+      "independent_manifest_notice_provenance_byte_readback": "passed",
+      "inventory_remote_records": 9,
+      "manifest_path": "research/releases/2026-12-10-rare-disease-processed-originals/manifest.json",
+      "manifest_sha256": "e73e7f922cdaad478531cbc2f75a6910ea2aa5e83302d45f0a31110b17d72540",
+      "original_bytes": 19494824,
+      "original_count": 7,
+      "publication_commit": "59616c296efd62073051929cf0c51afb21341fa6",
+      "publication_remote_objects_including_provenance": 10,
+      "publication_status": "published_verified",
+      "publication_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/commit/59616c296efd62073051929cf0c51afb21341fa6",
+      "release_id": "2026-12-10-rare-disease-processed-originals",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 19494824,
+        "newly_fetched_files": 7,
+        "removed_bytes": 19494824,
+        "removed_files": 7,
+        "retained_entries": 0,
+        "status": "complete"
+      }
+    },
+    {
+      "declared_objects": 5,
+      "final_inventory_revision": "b7ca2b84a6340b9285ff817bfac935eb16d864f3",
+      "independent_LFS_hash_size_verification": "passed",
+      "independent_manifest_notice_provenance_byte_readback": "passed",
+      "inventory_remote_records": 6,
+      "manifest_path": "research/releases/2026-12-10-rare-disease-array-chromatin-originals/manifest.json",
+      "manifest_sha256": "5cef0da56693f71b45e1fef304cb513af847bc55228299a1048492bb529e5b2f",
+      "original_bytes": 1871191717,
+      "original_count": 4,
+      "publication_commit": "180305399685c9771dc034a34fcce368f3a018ed",
+      "publication_remote_objects_including_provenance": 7,
+      "publication_status": "published_verified",
+      "publication_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/commit/180305399685c9771dc034a34fcce368f3a018ed",
+      "release_id": "2026-12-10-rare-disease-array-chromatin-originals",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 1871191717,
+        "newly_fetched_files": 4,
+        "removed_bytes": 1871191717,
+        "removed_files": 4,
+        "retained_entries": 0,
+        "status": "complete"
+      }
+    },
+    {
+      "declared_objects": 2,
+      "final_inventory_revision": "b7ca2b84a6340b9285ff817bfac935eb16d864f3",
+      "independent_LFS_hash_size_verification": "passed",
+      "independent_manifest_notice_provenance_byte_readback": "passed",
+      "inventory_remote_records": 3,
+      "manifest_path": "research/releases/2026-12-10-kabuki-neural-chip-original/manifest.json",
+      "manifest_sha256": "1d101c73cbb3e86759d16d41fac5f0b788b059c6f1d873f51180075e6f3874b7",
+      "original_bytes": 13139374080,
+      "original_count": 1,
+      "publication_commit": "b7ca2b84a6340b9285ff817bfac935eb16d864f3",
+      "publication_remote_objects_including_provenance": 4,
+      "publication_status": "published_verified",
+      "publication_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/commit/b7ca2b84a6340b9285ff817bfac935eb16d864f3",
+      "release_id": "2026-12-10-kabuki-neural-chip-original",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 13139374080,
+        "newly_fetched_files": 1,
+        "removed_bytes": 13139374080,
+        "removed_files": 1,
+        "retained_entries": 0,
+        "status": "complete"
+      }
+    }
+  ],
+  "observed_at_utc": "2026-12-10T06:53:29.302956+00:00",
+  "original_identity_checks": [
+    {
+      "additional_complete_small_byte_stream_verified": false,
+      "immutable_revision": "b7ca2b84a6340b9285ff817bfac935eb16d864f3",
+      "independent_method": "independent public immutable HF tree lfs.oid and lfs.size",
+      "match": true,
+      "path_in_repo": "bronze/geo/GSE132181/GSE132181_BetaValues.csv.gz",
+      "release_id": "2026-12-10-methylation-matrices-wave7",
+      "sha256": "0a2a77fc4cb9ef03c1840bf4c92d324a3d9b9dd7e231324857c448f9ec39ad78",
+      "size_bytes": 2226632425
+    },
+    {
+      "additional_complete_small_byte_stream_verified": false,
+      "immutable_revision": "b7ca2b84a6340b9285ff817bfac935eb16d864f3",
+      "independent_method": "independent public immutable HF tree lfs.oid and lfs.size",
+      "match": true,
+      "path_in_repo": "bronze/geo/GSE132181/GSE132181_MethUnmeth.csv.gz",
+      "release_id": "2026-12-10-methylation-matrices-wave7",
+      "sha256": "aebbf47ffba26895d56e09ff3e84a08f410a2b1aaf56cde4d9881224c027b9df",
+      "size_bytes": 3586062406
+    },
+    {
+      "additional_complete_small_byte_stream_verified": true,
+      "immutable_revision": "b7ca2b84a6340b9285ff817bfac935eb16d864f3",
+      "independent_method": "independent public immutable HF tree lfs.oid and lfs.size",
+      "match": true,
+      "path_in_repo": "bronze/geo/GSE191274/GSE191274_Raw_counts.txt.gz",
+      "release_id": "2026-12-10-rare-disease-processed-originals",
+      "sha256": "932a632462eb9eb1b68c3e072f3f51165a760396f7c03996751e0cae1c042caf",
+      "size_bytes": 4175499
+    },
+    {
+      "additional_complete_small_byte_stream_verified": true,
+      "immutable_revision": "b7ca2b84a6340b9285ff817bfac935eb16d864f3",
+      "independent_method": "independent public immutable HF tree lfs.oid and lfs.size",
+      "match": true,
+      "path_in_repo": "bronze/geo/GSE152421/GSE152421_raw_counts.txt.gz",
+      "release_id": "2026-12-10-rare-disease-processed-originals",
+      "sha256": "0098a912debcbed60d5ffe9dc4dd108111ccba1d6352ea7d6be12efbdbc471ca",
+      "size_bytes": 1893546
+    },
+    {
+      "additional_complete_small_byte_stream_verified": true,
+      "immutable_revision": "b7ca2b84a6340b9285ff817bfac935eb16d864f3",
+      "independent_method": "independent public immutable HF tree lfs.oid and lfs.size",
+      "match": true,
+      "path_in_repo": "bronze/geo/GSE152421/GSE152421_processed_data.txt.gz",
+      "release_id": "2026-12-10-rare-disease-processed-originals",
+      "sha256": "7e43a768c33dcc1b7573ad0148fdec4ce7af5c86f7fd4aaefae53e86fe98c2d4",
+      "size_bytes": 3687180
+    },
+    {
+      "additional_complete_small_byte_stream_verified": true,
+      "immutable_revision": "b7ca2b84a6340b9285ff817bfac935eb16d864f3",
+      "independent_method": "independent public immutable HF tree lfs.oid and lfs.size",
+      "match": true,
+      "path_in_repo": "bronze/geo/GSE261305/GSE261305_RCC_files_Final.xlsx",
+      "release_id": "2026-12-10-rare-disease-processed-originals",
+      "sha256": "d016dd6f821115d3b18419c776810274a69bf6d4098bb6f049923b0824cca870",
+      "size_bytes": 576086
+    },
+    {
+      "additional_complete_small_byte_stream_verified": true,
+      "immutable_revision": "b7ca2b84a6340b9285ff817bfac935eb16d864f3",
+      "independent_method": "independent public immutable HF tree lfs.oid and lfs.size",
+      "match": true,
+      "path_in_repo": "bronze/geo/GSE261305/GSE261305_normalized.xls.gz",
+      "release_id": "2026-12-10-rare-disease-processed-originals",
+      "sha256": "430c853854f71007f8faae484bd99f0bfc7048bdd48fe27940c280e23f5a6552",
+      "size_bytes": 650942
+    },
+    {
+      "additional_complete_small_byte_stream_verified": true,
+      "immutable_revision": "b7ca2b84a6340b9285ff817bfac935eb16d864f3",
+      "independent_method": "independent public immutable HF tree lfs.oid and lfs.size",
+      "match": true,
+      "path_in_repo": "bronze/geo/GSE289159/GSE289159_GeneCounts_allSamples.txt.gz",
+      "release_id": "2026-12-10-rare-disease-processed-originals",
+      "sha256": "78d57dbb3d3d5d9f18ae3ccd23ad49c3188e2c0484daaf2555944078a8b3c9d3",
+      "size_bytes": 5769025
+    },
+    {
+      "additional_complete_small_byte_stream_verified": true,
+      "immutable_revision": "b7ca2b84a6340b9285ff817bfac935eb16d864f3",
+      "independent_method": "independent public immutable HF tree lfs.oid and lfs.size",
+      "match": true,
+      "path_in_repo": "bronze/geo/GSE309381/GSE309381_normalized_count.txt.gz",
+      "release_id": "2026-12-10-rare-disease-processed-originals",
+      "sha256": "86ae50afbafaf4e340cf25eab0c1e04a392dcc65d11858d0357e13e286fb83aa",
+      "size_bytes": 2742546
+    },
+    {
+      "additional_complete_small_byte_stream_verified": false,
+      "immutable_revision": "b7ca2b84a6340b9285ff817bfac935eb16d864f3",
+      "independent_method": "independent public immutable HF tree lfs.oid and lfs.size",
+      "match": true,
+      "path_in_repo": "bronze/geo/GSE152427/GSE152427_Matrix_Signal_Intensities.txt.gz",
+      "release_id": "2026-12-10-rare-disease-array-chromatin-originals",
+      "sha256": "57ace49620c68a959d8000998f2179ca40a3a092a60a21e8d3a074c65cc66f22",
+      "size_bytes": 244254905
+    },
+    {
+      "additional_complete_small_byte_stream_verified": false,
+      "immutable_revision": "b7ca2b84a6340b9285ff817bfac935eb16d864f3",
+      "independent_method": "independent public immutable HF tree lfs.oid and lfs.size",
+      "match": true,
+      "path_in_repo": "bronze/geo/GSE301386/GSE301386_RAW.tar",
+      "release_id": "2026-12-10-rare-disease-array-chromatin-originals",
+      "sha256": "03284176d845313b88c6ded66fb051d49a0744bc0b8295f527a048c1b4f77861",
+      "size_bytes": 1081815040
+    },
+    {
+      "additional_complete_small_byte_stream_verified": false,
+      "immutable_revision": "b7ca2b84a6340b9285ff817bfac935eb16d864f3",
+      "independent_method": "independent public immutable HF tree lfs.oid and lfs.size",
+      "match": true,
+      "path_in_repo": "bronze/geo/GSE299394/GSE299394_Sample_bVals_detP.txt.gz",
+      "release_id": "2026-12-10-rare-disease-array-chromatin-originals",
+      "sha256": "f49d39854f7560a194aef5c1e46f28ef06f804b1e79e70a2694cb21f0e2d37db",
+      "size_bytes": 124175852
+    },
+    {
+      "additional_complete_small_byte_stream_verified": false,
+      "immutable_revision": "b7ca2b84a6340b9285ff817bfac935eb16d864f3",
+      "independent_method": "independent public immutable HF tree lfs.oid and lfs.size",
+      "match": true,
+      "path_in_repo": "bronze/geo/GSE299394/GSE299394_RAW.tar",
+      "release_id": "2026-12-10-rare-disease-array-chromatin-originals",
+      "sha256": "94282ad1bae7b9ac3c83e975a88e2975c8debd402ff86bb145644b5c8043fc5a",
+      "size_bytes": 420945920
+    },
+    {
+      "additional_complete_small_byte_stream_verified": false,
+      "immutable_revision": "b7ca2b84a6340b9285ff817bfac935eb16d864f3",
+      "independent_method": "independent public immutable HF tree lfs.oid and lfs.size",
+      "match": true,
+      "path_in_repo": "bronze/geo/GSE289158/GSE289158_RAW.tar",
+      "release_id": "2026-12-10-kabuki-neural-chip-original",
+      "sha256": "4e043e3a1cdd43fadb03d249fc18d82c4a163addfb9e3d7cf2e322402e4773bd",
+      "size_bytes": 13139374080
+    }
+  ],
+  "prior194_reference": {
+    "all_manifest_and_content_records_unchanged": true,
+    "declared_objects": 185,
+    "independent_readback_sha256": "d4fb1b6707da41b05df287adb20c5c6f785b1014338fe622631cc38f65705b8b",
+    "inventory_member_sha256": "5a90e4bba71cb3fb0b1b29c37bba39e3f5761cebae28592f504c574a45ec6e2e",
+    "inventory_remote_records": 209,
+    "prior_independent_byte_readback_bytes": 520003,
+    "prior_independent_byte_readback_objects": 25,
+    "publisher_artifact_sha256": "d9c76b2eed1f8b3ca681031a1c53b2d4e13df5460258c826c7ac11ff4ab6e48e",
+    "registered_releases": 25,
+    "source_revision": "96ae0ae13795ef8fd5e5fc49adb0c4c6b0b112c2",
+    "unchanged_original_payloads_redownloaded": false
+  },
+  "public_projection": "Aggregate technical facts, public source/file identities and actual artifact metadata only; no cohort rows, values, donor links, credentials or private filesystem paths.",
+  "publisher_artifact": {
+    "GitHub_API_digest_match": true,
+    "ZIP_member_count": 26,
+    "all_member_CRCs_pass": true,
+    "artifact_id": 16374208282,
+    "bytes": 86170,
+    "name": "hf-experiment-pipeline-2774763f569f4fcfb0026cac12739c381834b149-48485588281",
+    "receipt_member_pins": [
+      {
+        "bytes": 21793,
+        "member": "receipts/arrival-2026-12-08-t07-synthetic.json",
+        "sha256": "1257b2427cbd2706323bc096b9356b652af6ff843519d2613d150731a0c9a2eb"
+      },
+      {
+        "bytes": 3643,
+        "member": "receipts/catalogue-35-publication.json",
+        "sha256": "ee9b1f688372ca8b96a9f22809c290df13caa02476f371d4da373479a91d4ea5"
+      },
+      {
+        "bytes": 5726,
+        "member": "receipts/arrival-2026-12-08-catalogue-refresh.json",
+        "sha256": "c32c05d2a402719eb5789ac8762f229dbda9abda48d1dc46ad9c474a5ce7bae4"
+      },
+      {
+        "bytes": 49445,
+        "member": "receipts/input-publication.json",
+        "sha256": "7fc60d17260d71750b1381701c357b27ff8afe9321e19b9ae2aa7538a66a1f93"
+      },
+      {
+        "bytes": 204377,
+        "member": "receipts/inventory.json",
+        "sha256": "ca80ed0622c9507cde2561582aa5e1cd136c733944226d2e8bf8a2eea6846f03"
+      },
+      {
+        "bytes": 10182,
+        "member": "receipts/output-publication.json",
+        "sha256": "ccaf41867e8df45feada34344408551a5e894ef1bcd5af27549d2f5db8166de4"
+      }
+    ],
+    "sha256": "219a8ea9d74db118e9f181500df43346ac364f12959a7cfbf1d331d2903f90b2"
+  },
+  "receiver_attempts": {
+    "bounded_HTTP_reader_sha256": "5f3d810fe07d56d1ad34cb810591730e67c7478db484b47e1d5ac70af5e463c4",
+    "final_checker_sha256": "5bdd6a3b5f49525861aaf26ec111346cbb9bfaf64bd7cca3150bc9de97c47097",
+    "final_elapsed_seconds": 40.44592598399868,
+    "final_status": "passed",
+    "first_final_checker_receipt_sha256": "4dfd95217dd39e7440954f8dd96099d41efe77d47fa0d096d97f1c52006aba81",
+    "first_final_checker_source_sha256": "ed02912a6208ca34e7c36267d91509caa3035a278f59f1e7aca37f4d52046ae3",
+    "first_final_checker_status": "assertion_failed_on_expected_canonical_repository_name",
+    "initial_partial_snapshot_retained": true,
+    "initial_partial_snapshot_revision": "180305399685c9771dc034a34fcce368f3a018ed",
+    "prior_input_HTTP_readbacks_reused_only_after_exact_file_hash_checks": true,
+    "resolution": "Confirmed the exact accepted historical source repository alias through GitHub repository-ID redirect, exact commit/tree and public HEAD resolution. Continued against the accepted contract without modifying published bytes or source code."
+  },
+  "record_type": "observed_PR200_main_publication_receiving",
+  "reviewer_context": "Independent receiving agent /root/reconcile_audit; one actual independent review context, no simulated reviewers.",
+  "schema_version": "public-independent-publication-receiving/1",
+  "scope_flags": {
+    "disease_effects_fitted": false,
+    "main_ref_or_branch_changed_by_receiver": false,
+    "n1_frozen": false,
+    "new_analytical_pipeline": false,
+    "private_cohort_payload_published": false,
+    "sample_admission": false,
+    "scientific_admission": false,
+    "source_rows_values_or_schema_inspected": false,
+    "workflow_cancelled_or_retried": false
+  },
+  "source": {
+    "commit_url": "https://github.com/edithatogo/rare-venomics/commit/2774763f569f4fcfb0026cac12739c381834b149",
+    "pipeline_config_sha256": "0a68b12d9d835e54d9b6db11dea1fd0326c9054d1b8e4b03f410030d3a0e6a98",
+    "repository": "edithatogo/rare-venomics",
+    "revision": "2774763f569f4fcfb0026cac12739c381834b149",
+    "tree_sha": "6a0871bfdda5c2e13ee16a3efbac387ef71e4910"
+  },
+  "source_code_and_manifest_pins": [
+    {
+      "bytes": 2474,
+      "git_blob_sha": "471ff0ae061d6597e4cb69fbbb3c77d0e0c04655",
+      "path": "research/releases/2026-12-10-methylation-matrices-wave7/manifest.json",
+      "sha256": "835e64048be49efdfc369611a64c1895d8b4cd38f7a2bddbac9e619bafb78aa4"
+    },
+    {
+      "bytes": 6096,
+      "git_blob_sha": "4200e7663ef6fd04cecb48b0350f8169ff9d4724",
+      "path": "research/releases/2026-12-10-rare-disease-processed-originals/manifest.json",
+      "sha256": "e73e7f922cdaad478531cbc2f75a6910ea2aa5e83302d45f0a31110b17d72540"
+    },
+    {
+      "bytes": 3770,
+      "git_blob_sha": "278e026416d2fa01f7d926b7aee4421b67618d0a",
+      "path": "research/releases/2026-12-10-rare-disease-array-chromatin-originals/manifest.json",
+      "sha256": "5cef0da56693f71b45e1fef304cb513af847bc55228299a1048492bb529e5b2f"
+    },
+    {
+      "bytes": 1473,
+      "git_blob_sha": "7ed4f18fe41be21bf006deae379e715b5d1a5628",
+      "path": "research/releases/2026-12-10-kabuki-neural-chip-original/manifest.json",
+      "sha256": "1d101c73cbb3e86759d16d41fac5f0b788b059c6f1d873f51180075e6f3874b7"
+    },
+    {
+      "bytes": 40206,
+      "git_blob_sha": "28148c76063a48f74f1920de48a2ed0444eb7383",
+      "path": "tools/hf-release/pipeline.py",
+      "sha256": "b85a8060b42aeb068891863915a07490490d187a87b5af3349830177ccecbd57"
+    },
+    {
+      "bytes": 34831,
+      "git_blob_sha": "098eeeb642a6ef67226f3f211261230658770183",
+      "path": "tools/hf-release/publisher.py",
+      "sha256": "1d93d8a647e15114994d63d8b5224ee43072bdac368eee85f448973a99dff0e1"
+    },
+    {
+      "bytes": 33113,
+      "git_blob_sha": "11983a2c1204c936c2c14923c4c9a7ea5aefad78",
+      "path": ".github/workflows/publish-hf.yml",
+      "sha256": "eda0882435d8127aadbece0bee1c2510ae42d0c5eec4b687530fc6560eee385e"
+    },
+    {
+      "bytes": 12373,
+      "git_blob_sha": "5e944b86fcf832afd6883d1c1cf9d0c7261e0ab8",
+      "path": "AGENTS.md",
+      "sha256": "2d3a78c373a105586751315c8e6e5a43a53a9236b3c5c79ddf715084ddd1c986"
+    },
+    {
+      "bytes": 26659,
+      "git_blob_sha": "2d75525892a1e18db6e5507f8052fcda52d8be68",
+      "path": "research/experiments/pipeline.json",
+      "sha256": "0a68b12d9d835e54d9b6db11dea1fd0326c9054d1b8e4b03f410030d3a0e6a98"
+    },
+    {
+      "bytes": 52709,
+      "git_blob_sha": "d9a05588e79913c666c9630327503ff25b7763f5",
+      "path": "scripts/experiment_pipeline.py",
+      "sha256": "a3cf46b92f2eb941d94c31d01ea7fe56d4801df93561acf2b49a016a78ed9801"
+    },
+    {
+      "bytes": 12102,
+      "git_blob_sha": "f660c653455f68bfc2e6ee4e68145be0df24b666",
+      "path": "scripts/model_eval.py",
+      "sha256": "5ade926156da3480bce98d0817802f65d63327912eb3916b683c036c662bb607"
+    },
+    {
+      "bytes": 9586,
+      "git_blob_sha": "d2da5cb326e74c8be29f1c04889f938589dde982",
+      "path": "scripts/named_artifact_receiving.py",
+      "sha256": "c3cb14ca26a8afd080c3b511f9f7e61e64a147630660001a73bbde0b34b832e1"
+    },
+    {
+      "bytes": 53442,
+      "git_blob_sha": "46036c6aff3095efe9faec250362a5989165498b",
+      "path": "conductor/dependencies.json",
+      "sha256": "8203ea40ecc1f1592924c589e7db76606ec03f9fbb804c224327a1256268d50b"
+    }
+  ],
+  "source_repository_alias": {
+    "GitHub_API_alias_redirect_targets_match_same_repository_id": true,
+    "accepted_publisher_and_manifest_value": "https://github.com/edithatogo/rare-omics-atlas",
+    "canonical_commit_and_tree_match": true,
+    "canonical_repository": "edithatogo/rare-venomics",
+    "ordinary_public_commit_URL_HEAD_status": 200,
+    "ordinary_public_commit_URL_resolves_to_canonical_repository": true,
+    "repository_id": 1467227964
+  },
+  "status": "complete_independent_publication_receiving",
+  "workflow": {
+    "Strict_gate_SHA256": "7a207866c4cfe5fe05cfb19cca69eb28b3e1aa7399521783c5eb1edcb6afd110",
+    "Strict_gate_artifact_id": 16373141488,
+    "Strict_run_id": 48485588349,
+    "completed_status_updated_at_utc": "2026-12-10T06:45:36Z",
+    "conclusion": "success",
+    "created_at_utc": "2026-12-10T06:13:13Z",
+    "hosted_pipeline_job_id": 148945525405,
+    "run_attempt": 1,
+    "run_id": 48485588281,
+    "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48485588281",
+    "status": "completed"
+  }
+}

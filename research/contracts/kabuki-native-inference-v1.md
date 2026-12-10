@@ -7,13 +7,16 @@ Separate explicit admission and N1 records authorise the subsequent operation.
 Their hashes identify review decisions; file presence is not independent proof
 that a scientific or institutional judgment is correct.
 
-The bounded implementation reuses the numerical body of
-`atlas_fit_family` as `atlas_fit_family_core`. The historical synthetic wrapper
+The bounded implementation keeps the unchanged numerical body in a lexical
+closure shared by the guarded synthetic and explicitly admitted wrappers.
+There is no exported bare fitting or private common-region entry. The historical
+synthetic wrapper
 still rejects private sample axes before fitting. The production entry retains
 the real `qc-####` and CpG identities and checks the admitted files directly.
 It does not rename clinical inputs as synthetic or use an outcome-selected
-feature universe. Existing common-region arithmetic is shared and qualified on
-invented inputs, but this entry does not execute a regional or pathway analysis.
+feature universe. Existing common-region arithmetic remains synthetic-only and
+qualified on invented inputs; this entry does not execute a regional or pathway
+analysis.
 
 ## Exact machine records
 
@@ -127,11 +130,18 @@ information from these records. The executable field inventories are in
 
     Required value or meaning: `not_admitted`
 
+25. Field: `rscript_sha256`
+
+    Required value or meaning: SHA-256 of the resolved launcher executable
+    used in the frozen method/environment qualification; checked before
+    Python launches native R
+
 Four evidence objects each require both `<name>_path` and `<name>_sha256`:
 
 - `protocol`: the frozen scientific protocol, including all planned model cells,
   effect/interpretation outcomes, source roles and limitations.
-- `review`: the actual independent N1 review and its resolution of mandatory gates.
+- `review`: the actual independent N1 review and its resolution of mandatory
+  gates.
 - `qualification`: the actual source-bound method/environment qualification
   record. A process double or test configuration is not qualification.
 - `candidate`: the complete successful private M receiving `receipt.local.json`
@@ -192,6 +202,25 @@ production feature domain remains exactly 408,966 per study. Small unit
 fixtures explicitly override a test-only in-memory constant and are reported
 separately from the actual full-width production CLI qualification.
 
+The candidate receipt binds the original qualified M producer, including the
+historical `561225ad…` native producer when that was used. Current inference
+source pins are separate. This boundary rehashes the sealed M bundles and native
+audits and relies on their independently accepted receiving record for upstream
+source/QC/adjudication/design provenance; it does not reopen unused upstream
+paths or require M reassembly solely because the later consumer changed.
+
+Every inference, transfer and independent export-receiving invocation requires
+caller-supplied `admission_sha256` and `n1_sha256` values,
+exposed by their Python
+CLIs as `--admission-sha256` and `--n1-sha256`. They must come from the
+independently
+frozen invocation record, not be recomputed from whichever governing files are
+present at invocation. Both Python and native R reject absent, malformed or
+mismatched expected hashes. The resolved launcher must match the identity in
+that expected N1 before native launch, and remains bound through the final
+input recheck. Direct R invocation independently checks the expected records
+and actual R/package versions; it does not attest its parent launcher.
+
 ## Discovery, numerical receiving, then replication
 
 The private discovery command is:
@@ -200,6 +229,8 @@ The private discovery command is:
 uv run --project tools/hf-release --frozen --python 3.15.2 \
   python scripts/cohort_inference.py \
   --admission /absolute/private/admission.tsv \
+  --admission-sha256 "$FROZEN_ADMISSION_SHA256" \
+  --n1-sha256 "$FROZEN_N1_SHA256" \
   --out /absolute/repository/data/silver/first-science-discovery \
   --rscript /absolute/qualified/private/Rscript-launcher
 ```
@@ -251,6 +282,8 @@ The explicit replication invocation uses a new output directory:
 uv run --project tools/hf-release --frozen --python 3.15.2 \
   python scripts/cohort_inference.py \
   --admission /absolute/private/admission.tsv \
+  --admission-sha256 "$FROZEN_ADMISSION_SHA256" \
+  --n1-sha256 "$FROZEN_N1_SHA256" \
   --out /absolute/repository/data/silver/first-science-replication \
   --rscript /absolute/qualified/private/Rscript-launcher \
   --role replication \
@@ -270,6 +303,12 @@ predeclared families independently; no discovery result changes its covariates
 or measurement filtering. This entry does not perform a subsequent selected-set
 E3 multiplicity analysis or claim successful biological replication. Its
 replication outputs also require their independent receiving and N2 review.
+
+The separate `cohort_transfer.py` entry requires the same two expected governing
+hashes and compares the two full `features.tsv` digests after both tables have
+been rehashed against the accepted candidate receipt. Any difference holds
+transfer before output creation. It does not drop conflicting rows, revise
+nominal selected/testable sets or compute selected-family BH on a remainder.
 
 ## Execution and retained limits
 

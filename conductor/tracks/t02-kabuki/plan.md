@@ -1,28 +1,33 @@
-# T02 — task-level execution plan (preparation active, inference not started)
+# T02 — task-level execution plan (discovery in progress)
 
-- [ ] **T02.01:** After T01/E0, select molecularly appropriate KMT2D cases and
+- [x] **T02.01:** After T01/E0, select molecularly appropriate KMT2D cases and
   same-study controls initially from native GSE97362 (11+11). Prioritise
   qualifying GSE116300 (same GPL13534 HM450) as the first candidate replication;
   GSE218186 (GPL21145 EPIC v1) is a separately conditional next arm or
-  alternative. These are candidates, not selected or admitted cohorts. Use the
-  original source diagnoses; no variant reclassification or genotype–phenotype
-  analysis. See [24 November first-science
+  alternative. The 11+11 and 9+9 assay sets are now selected and technically
+  retained after independent QC/design review. Canonical selected40
+  admission is independently received for exact main `7007811e`; original
+  no-fit receipts retain their earlier flags. Use original source diagnoses;
+  no variant reclassification or
+  genotype–phenotype analysis. See [24 November first-science
   receipt](../../../research/qualification/t01-first-science-2026-11-24.md).
   Resolve participant reuse, specimen/platform identity and estimable
   covariates; count biological participants separately from assays.
-- [ ] **T02.02:** Confirm the N1 protocol already frozen during selected-method
-  qualification: E2/E3 discovery/replication groups, features, region effects,
-  bias-aware pathways, multiplicity and covariates. Refresh novelty without
-  changing frozen outcomes. Changes to method or scientific choices require an
-  explicitly new protocol and requalification before execution. Keep reserved
-  replication effects concealed and fit feature/module choices within training
-  only.
-- [ ] **T02.03:** Consume the already accepted named T07
+- [x] **T02.02:** Receive the [governing N1 index][n1-status]
+  and exact protocol `86911df6`. All three
+  model-specific N1/admission pairs were frozen at 07:25:28 UTC and
+  independently received before the first discovery fit. Conditional CpG
+  effects and their prespecified transfer family retain their frozen scope.
+  Later regions, pathways or changed methods require separate receiving; the
+  six-cell discovery gate continues to protect replication.
+- [x] **T02.03:** Consume the already accepted named T07
   assay/QC/inference/enrichment contract, exact backend version and evidence. Do
   not select or qualify a backend after starting this analysis. Rust comparison
   is required only for a selected Rust route; a separately qualified reference
   route remains valid. Unsupported DMR/enrichment stages retain their chosen
-  validated method.
+  validated method. The completed selection is the native first-CpG
+  contract on exact main `7007811e`; it admits no region/pathway extension
+  or later repaired source.
 - [ ] **T02.04:** Execute E2 within-study case-control estimates, then E3 frozen
   replication against each cohort's native controls. Evaluate
   effect-direction/magnitude, actual genomic-region/gene drivers, pathway
@@ -41,10 +46,13 @@
 
 ## Execution batches after admission
 
-These are future outputs; no disease-analysis command exists in the
-catalogue/publisher tools. Use only the real backend commands frozen by T07.02
-and N1. The receiving T02 owner records them verbatim in each receipt, with
-source and input hashes.
+These batches retain the execution order. Canonical primary discovery has
+completed and been independently received; remaining discovery cells and E3
+are unfinished at the [received cutoff][canonical-history]. The first stage
+is CpG-only; regions/pathways remain conditional later work. Use the exact
+frozen protocol and admitted source binding. PR202 source/workload receiving
+is separate from the old-source completion. The existing execution owner
+records all commands, attempts and bindings; do not duplicate that work.
 
 1. Order / tasks: A: .01–.03, receive
 
@@ -94,18 +102,52 @@ source and input hashes.
 
 T01 owns missing cohort evidence; T07 owns missing method evidence; the selected
 execution-route owner supplies actual workload-specific evidence; an
-owner-device operator is needed only for a documented fallback. T02 remains
-planned while any mandatory receiving gate is open. Optional raw mirroring, full
-Rust ports and hierarchical modelling are not prerequisites.
+owner-device operator is needed only for a documented fallback. T02 is in
+progress; the incomplete six-cell discovery gate blocks replication. Optional
+raw mirroring, full Rust ports and hierarchical modelling are not prerequisites.
 
 ## Receiving record
 
-- Assigned owner: **unassigned**
-- Branch / pinned head: **none**
-- Data rights and checksum receipts: **not run**
-- Exact tests / numerical baselines: **not run**
-- Publication / ethics gate: **not assessed**
-- Conductor disposition: **planned**
+- Assigned owner: the repository integrator receives this reconciliation;
+  canonical execution stays with its existing owner. T01 supplies cohort
+  evidence and T07 supplies method qualification.
+- Received sources: #194 supplies selected40 QC/adjudication/design evidence;
+  merged #195 supplies the accepted no-fit M receiver. Each actual execution
+  retains its exact loaded source hashes separately from repository revision.
+- Source/use and institutional evidence: **received for current use** in the
+  [source replay](../../../research/qualification/t01-cohort-resolution-2026-12-08.md)
+  and [rights reconciliation](../../../research/qualification/t00-rights-reconciliation-2026-12-10.md).
+  Exact access and public-distribution conditions remain source-specific.
+- Actual QC and assay review: **40 completed, zero failed; all 40 technically
+  retained**, with all 17 original flags preserved in the [frozen addendum](../../../research/qualification/selected40-component-assay-adjudication-addendum-v2-2026-12-10.md).
+- Actual post-QC designs: **received independently**. The original 126-matrix
+  [design review](../../../research/qualification/selected40-post-qc-design-independent-review-v2-2026-12-10.md)
+  rebuilt factor levels after each omission. Its 22/22 and 18/18 primary
+  readiness counts are not fixed-column readiness. The [separate fixed-column
+  addendum](../../../research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.json)
+  receives discovery readiness 21/22, 20/22, 20/22 and replication readiness
+  18/18, 17/18, 17/18 for primary, row and row-plus-column. All six full designs
+  remain ready; discovery case estimability remains 22/22 in every model.
+- Actual [primary no-fit M receiving](../../../research/qualification/selected40-primary-m-independent-review-v2-2026-12-10.json):
+  **completed and independently received** on the `b86587b0` / `0fa72b4d`
+  decision/design lineage. Producer `b62ca362` and independent receiver
+  `bef950e4` bind all 16,358,640 literal cells and 817,932 study-feature audit
+  rows. The interrupted first attempt, [later array-row exit 137](../../../research/qualification/selected40-array-row-M-failed-attempt-2026-12-10.json)
+  and all 280 unchanged QC outputs remain preserved; no row-plus-column run
+  occurred on this lineage. Canonical `2c115de6` / `b58b8eda` candidates
+  and independent receiving `4ae65f4c` are received separately; none is
+  substituted for the `b86587b0` run.
+- Governing scientific protocol: [N1 status][n1-status] points to exact
+  protocol `86911df6` and its preserved dated search. Its actual three-model
+  freeze and admission pairs were independently received before fitting.
+  Earlier prospective drafts are historical, not governing substitutes.
+- Production qualification, scientific admission and N1: **received for exact
+  canonical main `7007811e`**. Primary discovery was independently received;
+  later PR202 source qualification is separate. Current-use authority is
+  already received.
+- Conductor disposition: **in progress**. The selected first-CpG admission and
+  method prerequisites are complete; remaining discovery cells, replication
+  and N2 are unfinished at the [received cutoff][canonical-history].
 
 Before marking complete, link exact evidence and obtain the integrator's
 receiving acknowledgement. Never infer completion from a document or synthetic
@@ -229,9 +271,11 @@ records proceed/narrow. The [T01 source
 replay](../../../research/qualification/t01-cohort-resolution-2026-12-08.md)
 resolves the 20 source-molecular case joins, 20 native control roles, array
 keys and distinct age semantics; 40 candidates remain held for actual QC,
-post-QC design, production-method acceptance and N1. Use the current
-[N1 v0.3](../t07-backend-qualification/n1.md) prospective sex/chip primary
-model and explicitly source-qualified age sensitivities. Source-reported
+post-QC design, production-method acceptance and N1 at that dated cutoff. The
+[then-current N1 v0.3](https://github.com/edithatogo/rare-venomics/blob/c61f5d8684912f8171c34d9f56336f117dab5284/conductor/tracks/t07-backend-qualification/n1.md)
+proposed a sex/chip primary model
+and source-qualified age sensitivities; it is historical. The merged canonical
+prospective version 1 governs current preparation and remains unfrozen. Source-reported
 distinct recruitment is the comparison's evidence tier; no known overlap
 was found in the bounded source review, while raw-assay duplicate checks
 remain required. Private IDs are not manufactured or universally demanded.
@@ -296,9 +340,13 @@ is the explicit evidence tier. #161's current-base 279-pair administrative
 integrity result is additional technical evidence; it does not admit the
 selected 40 or accept the failed numerical comparisons.
 
-[N1 v0.3](../t07-backend-qualification/n1.md) remains **NOT FROZEN**: shared
-primary `intercept + case + sex + study-specific chip`. Preserve nine discovery
-case-age disagreements and inferred year units; discovery-control collection
+At this 9 December cutoff,
+[N1 v0.3](https://github.com/edithatogo/rare-venomics/blob/c61f5d8684912f8171c34d9f56336f117dab5284/conductor/tracks/t07-backend-qualification/n1.md)
+remained
+**NOT FROZEN**, with primary `intercept + case + sex + study-specific chip`.
+The later governing freeze is recorded in the [N1 status][n1-status].
+Preserve nine discovery case-age disagreements and inferred year units;
+discovery-control collection
 timing remains unverified. Brazilian diagnosis ages are excluded from
 collection-age adjustment, with control ages unavailable. These limitations
 govern the corresponding age sensitivities and interpretation; they do not
@@ -317,3 +365,54 @@ selected-cohort QC, retain all exclusions and post-QC rank/estimability/coverage
 outcomes, qualify the actual production M exchange and consuming method, and
 refresh/freeze N1 before E2/E3. Preserve replication effects from tuning access.
 T02 and all 54 existing milestones retain their statuses.
+
+## 10 December — completed QC/design and current production boundary
+
+This update supersedes earlier invocation-pending and generic permission
+statements at their stated scope. All 40 selected native assays completed;
+independent control-informed adjudication retained all 40 with all 17 flags.
+Both full primary designs remain ready. The original every-primary-omission
+result used rebuilt factor levels; the [separately received fixed-column
+addendum](../../../research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.json)
+reports discovery readiness 21/22, 20/22, 20/22 and replication readiness
+18/18, 17/18, 17/18. Discovery case estimability remains 22/22 for all models.
+These structural checks change no assay decision and require no repeated QC.
+
+Primary private M/design receiving is complete on the `b86587b0` / `0fa72b4d`
+lineage, with interrupted primary and failed row M attempts preserved and
+no row-plus-column M execution on that lineage. These no-fit receipts retain
+their original false admission/inference flags. The separate canonical
+production history below does not relabel them.
+
+The [governing N1 index](../t07-backend-qualification/n1.md) identifies exact
+frozen protocol `86911df6` and its dated search. They narrow the first question
+to conditional CpG effect transport,
+complete prespecified families, uncertainty, coverage and design fragility.
+They make no first-reproducibility or clinical-validity claim. The earlier
+alternative N1 proposal is not the governing protocol. Current-use institutional
+and registered research-use determinations are received; no generic new approval
+or official owner-device prerequisite is introduced. Source-specific conditions
+and the existing scientific-method/protocol requirements retain their scope.
+
+## 10 December — canonical primary discovery received
+
+The [canonical history][canonical-history] receives the separate `2c115de6`
+/ `b58b8eda` lineage's three no-fit candidates, final scientific decision
+`9d94b4e9`, actual three-model N1/admission pairs and independent freeze
+receiving `a805cc2c`. Exact main `7007811e` and protocol `86911df6` govern
+that execution. Primary discovery completed with exit zero and its independent
+export review `bdc570bb` accepted that model at 07:37:09 UTC.
+
+Two array-row discovery attempts failed with native exit 137. Their partial-fit
+state is unknown; no cause or clean no-fit outcome is inferred. Row-plus-column
+discovery was not observed in the receipt cutoff. The global discovery gate
+remains false and replication unauthorized until all six discovery cells and
+selections are independently received. No E3 or N2 completion is asserted.
+
+This update receives only control metadata, without effects or selection
+values. Preserve the original protocol, admission and failed attempts. Later
+PR202 source qualification and execution binding remain separate and do not
+invalidate or retroactively relabel the already completed primary run.
+
+[canonical-history]: ../../../research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json
+[n1-status]: ../t07-backend-qualification/n1.md

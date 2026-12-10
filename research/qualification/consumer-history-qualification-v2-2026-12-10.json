@@ -1,0 +1,441 @@
+{
+  "schema": "agentic-review-v2",
+  "review_id": "pr202-central-history-consumer-qualification-2026-12-10",
+  "date": "2026-12-10",
+  "status": "local_code_qualification_complete_hosted_integration_pending",
+  "scope": "Six-file consumer repair of native full-history review handling, reusing the published central scanner. No scientific computation, cohort access, source registry expansion or detector-policy change.",
+  "repositories": {
+    "consumer": "edithatogo/rare-venomics",
+    "consumer_exact_base": "46f250de85e37b5834226ada1bef36b2eca0f317",
+    "central": "edithatogo/repository-standards",
+    "central_received_main": "57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf",
+    "central_tree": "1a21aca8cdfe12c471eeb4b2ee10773f76f31335",
+    "central_pr": 408,
+    "remote_mutation_by_author": false
+  },
+  "review_contexts": [
+    {
+      "role": "R01 implementation and qualification",
+      "context": "/root/capability_audit",
+      "actual_work": "Authored six consumer files; executed the retained local tests and receiving checks. This is not independent review of its own implementation."
+    },
+    {
+      "role": "R05/R06 separate source review",
+      "context": "/root/design_review",
+      "actual_work": "Separate agent received the exact six-file patch and pins for read-only review; acceptance is to be bound by its separate dated pair, not inferred here."
+    },
+    {
+      "role": "integration owner",
+      "context": "/root",
+      "actual_work": "Received the central protected merge; owns consumer source/projection/current-state integration and future exact-current-base hosted gates."
+    }
+  ],
+  "change": {
+    "problem": "The native history check ran raw default Gitleaks independently of the central exact reviewed-nonsecret registry; eight public receipt-label findings therefore remained blocking even after the central authority had reviewed their exact identities.",
+    "solution": "The native check invokes scripts/hooks.py scan-history. It validates the existing external clean pinned tooling, calls its full-history scanner, preserves actual exit status/counts and projects only value-free fields with SHA256-hashed paths.",
+    "setup": "The existing pinned external checkout/runtime/hook installation now runs before both PR native-hook replay and the non-PR Strict command. Hooks and the separate hosted privacy action receive the same published central revision.",
+    "preserved": [
+      "Default current-source Gitleaks detection/configuration/empty ignore and ignore-inline-allow flags are byte unchanged.",
+      "Existing native staged-hook run, index validation, tool validation, environment isolation and version checks have unchanged function ASTs.",
+      "Central full history retains --all --full-history --diff-merges=first-parent --no-ext-diff --no-textconv.",
+      "Staged findings cannot use reviewed-nonsecret admission.",
+      "No consumer allowlist, new detector exception, ref deletion, history rewrite or scanner policy copy.",
+      "Historical proof JSONs remain unchanged in this qualification checkout; parent-owned reversible publication projections are separate."
+    ],
+    "ownership": "Necessary changes to scripts/tests/test_verify.py and research/ci-plan.md overlap the later-refresh scope of PR199. Root has coordinated PR202 receiving first, then PR199 refresh; no PR199 branch was edited."
+  },
+  "patch": {
+    "path": "/workspace/scratch/5bf26052b7a6/capability-audit/consumer-history-evidence/consumer-history-repair.patch",
+    "bytes": 26743,
+    "sha256": "d71bc7109e72100599fc3e555ad4f8841973c771a8ce250f39d1dccb43ebb88b"
+  },
+  "files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 6220,
+      "sha256": "4330968de23a8b8dea2410df356e5a2f7220b5e13f645ccd9b20c3ff81f06bb5",
+      "git_blob": "739b66af1a38e5a2c8c9a5bbbaf91f86b1229d8d",
+      "base_git_blob": "21968499b471081fa5ecfbcb676f939888d5ea03",
+      "base_sha256": "d787e3209987a3691a3f32fb76a82b8bd9abcafc3567862a7dda4bf52a424e2a"
+    },
+    {
+      "path": "scripts/hooks.py",
+      "bytes": 12388,
+      "sha256": "32556488376c41e6ff9cb2511fd3cac6745b01ad62235b6caa3fdb3a02a2de21",
+      "git_blob": "7b3394503e1b5d27d48454cdde6d46c6990f8fc7",
+      "base_git_blob": "b3d405f25b10df8105e5a9f83b02c4ab5a6cd684",
+      "base_sha256": "55c07f8b4ad3923a30b37702476d428ea2e44aef22bed9075402ed0a922e62ca"
+    },
+    {
+      "path": "scripts/verify.py",
+      "bytes": 16493,
+      "sha256": "a955afea437ed6897927958534ee4125c4222effea55a74696a2f8c6beb43f4a",
+      "git_blob": "0fcacba300c369ad2e40fa9b6d60f3827f65e29a",
+      "base_git_blob": "4f249c3180410517b658749fc2478bee11d3b820",
+      "base_sha256": "3fba8d6920993a122f7cfda472c60a6b1932ab713d9d87e9caaff1dfe652a1ba"
+    },
+    {
+      "path": "scripts/tests/test_history_secrets.py",
+      "bytes": 8704,
+      "sha256": "33e2d37db16b90728a06b0bb668c3edb6dd10f39580f9819165f041ed95fb5f3",
+      "git_blob": "a2b03cc2a3ae0283f8e560d853b392debbf1c7ea",
+      "base_git_blob": null,
+      "base_sha256": null
+    },
+    {
+      "path": "scripts/tests/test_verify.py",
+      "bytes": 29363,
+      "sha256": "4c42d437d93d1798eaacea7b19b35f2f1bca4d85fa9d1d17b942fea5fd75d5e3",
+      "git_blob": "9d4683a5f38161a2cc043142af7a7b71a58903e0",
+      "base_git_blob": "24c79879fed2bf56711a358c700d63f5542c7407",
+      "base_sha256": "6a0bf8fa9aebc1311a519cc036ff0bc1b1b115bfaa706a65c83203db57bab108"
+    },
+    {
+      "path": "research/ci-plan.md",
+      "bytes": 37496,
+      "sha256": "cbed7f0c91d98e70232b75d8488de95d6a946cffa1fdf347456bfeeb055f75cc",
+      "git_blob": "07cac069e7286fbc76a85179c558f5efafb93fcc",
+      "base_git_blob": "7fe24db7707fb180ad301b9409bba5ef3903edbb",
+      "base_sha256": "d7dbeda32ec7519966cdb44659f55af2c5c6458cc4c6d21330cd5dc2c448bbd0"
+    }
+  ],
+  "exact_apply": {
+    "base": "46f250de85e37b5834226ada1bef36b2eca0f317",
+    "patch_sha256": "d71bc7109e72100599fc3e555ad4f8841973c771a8ce250f39d1dccb43ebb88b",
+    "files_reconstructed_exactly": 6,
+    "status": "passed",
+    "isolated_temporary_apply": true,
+    "no_git_ref_changed": true
+  },
+  "actual_qualification": {
+    "full_strict_before": {
+      "exit_code": 1,
+      "check_count": 48,
+      "failed_count": 33,
+      "passed_count": 15,
+      "seconds": 87.912,
+      "harness_tests": 438,
+      "harness_skipped": 5,
+      "publisher_tests": 114
+    },
+    "full_strict_after": {
+      "exit_code": 1,
+      "check_count": 48,
+      "failed_count": 32,
+      "passed_count": 16,
+      "seconds": 77.665,
+      "harness_tests": 443,
+      "harness_skipped": 5,
+      "publisher_tests": 114,
+      "source_files_unchanged_during_run": true,
+      "failed_check_exit_pairs": [
+        {
+          "name": "rust-version",
+          "exit_code": 127
+        },
+        {
+          "name": "cargo-llvm-cov-version",
+          "exit_code": 127
+        },
+        {
+          "name": "cargo-audit-version",
+          "exit_code": 127
+        },
+        {
+          "name": "actionlint-version",
+          "exit_code": 127
+        },
+        {
+          "name": "workflow-lint",
+          "exit_code": 127
+        },
+        {
+          "name": "rust-format",
+          "exit_code": 127
+        },
+        {
+          "name": "rust-clippy",
+          "exit_code": 127
+        },
+        {
+          "name": "rust-test-debug",
+          "exit_code": 127
+        },
+        {
+          "name": "rust-test-release",
+          "exit_code": 127
+        },
+        {
+          "name": "rust-doctests",
+          "exit_code": 127
+        },
+        {
+          "name": "rust-docs",
+          "exit_code": 127
+        },
+        {
+          "name": "sesame-rust-format",
+          "exit_code": 127
+        },
+        {
+          "name": "sesame-rust-clippy",
+          "exit_code": 127
+        },
+        {
+          "name": "sesame-rust-test-debug",
+          "exit_code": 127
+        },
+        {
+          "name": "sesame-rust-test-release",
+          "exit_code": 127
+        },
+        {
+          "name": "sesame-rust-doctests",
+          "exit_code": 127
+        },
+        {
+          "name": "sesame-rust-docs",
+          "exit_code": 127
+        },
+        {
+          "name": "limma-consumer-contract",
+          "exit_code": 1
+        },
+        {
+          "name": "rust-coverage",
+          "exit_code": 127
+        },
+        {
+          "name": "rust-advisories",
+          "exit_code": 127
+        },
+        {
+          "name": "rust-coverage-xml",
+          "exit_code": 127
+        },
+        {
+          "name": "sesame-rust-coverage",
+          "exit_code": 127
+        },
+        {
+          "name": "sesame-rust-advisories",
+          "exit_code": 127
+        },
+        {
+          "name": "sesame-rust-coverage-xml",
+          "exit_code": 127
+        },
+        {
+          "name": "sesame-rust-dependency-inventory",
+          "exit_code": 127
+        },
+        {
+          "name": "patch-coverage",
+          "exit_code": 1
+        },
+        {
+          "name": "rust-dependency-inventory",
+          "exit_code": 127
+        },
+        {
+          "name": "source-secrets",
+          "exit_code": 1
+        },
+        {
+          "name": "artifact-rust-lcov.info",
+          "exit_code": 1
+        },
+        {
+          "name": "artifact-rust-coverage.xml",
+          "exit_code": 1
+        },
+        {
+          "name": "artifact-sesame-rust-lcov.info",
+          "exit_code": 1
+        },
+        {
+          "name": "artifact-sesame-rust-coverage.xml",
+          "exit_code": 1
+        }
+      ]
+    },
+    "complete_check_exit_delta": [
+      {
+        "name": "history-secrets",
+        "before_exit_code": 1,
+        "after_exit_code": 0
+      }
+    ],
+    "actual_history": {
+      "command": [
+        "/workspace/scratch/5bf26052b7a6/rare-venomics/tools/hf-release/.venv/bin/python",
+        "scripts/hooks.py",
+        "scan-history"
+      ],
+      "source_base": "46f250de85e37b5834226ada1bef36b2eca0f317",
+      "central_revision": "57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf",
+      "exit_code": 0,
+      "seconds": 6.339,
+      "stdout_sha256": "1bfb39fd323d0d3dbef4231dce9e61f2d941ba8fa643183683ec456b7b4524f6",
+      "stderr_bytes": 0,
+      "summary": {
+        "counts_by_rule": {},
+        "detected_finding_count": 8,
+        "finding_count": 0,
+        "findings": [],
+        "mode": "full_history",
+        "reviewed_nonsecret_count": 8,
+        "scanner": "gitleaks",
+        "status": "reviewed_nonsecret",
+        "summary_truncated": false
+      }
+    },
+    "new_tests": "Five new native-wrapper/workflow tests plus the adapted actual Git/Gitleaks merge-only regression. They cover exact command and counts, hashed-path logging, error/malformed-summary propagation, missing/wrong/dirty tooling, timeout/unavailable execution, every Strict setup route and unchanged merge-only detection with a real negative control.",
+    "preliminary_focused_test_run": {
+      "tests": 33,
+      "exit_code": 0,
+      "scope": "Preliminary source before final JSON typing and published-pin update. The final 443-test complete harness includes the corrected current source; no duplicate focused rerun was needed."
+    },
+    "type_failure_preserved": {
+      "first_attempt_errors": 8,
+      "cause": "New summary dictionary/list type narrowing was incomplete.",
+      "second_attempt_errors": 0,
+      "final_full_strict_python_types_exit": 0
+    },
+    "lint_and_format": "Final full Strict Ruff lint/format passed; standalone git diff --check also passed.",
+    "python_changed_line_coverage": {
+      "source": "The exact final Strict Python coverage XML; no new execution.",
+      "base": "46f250de85e37b5834226ada1bef36b2eca0f317",
+      "measured_files": [
+        "scripts/hooks.py"
+      ],
+      "measured_changed_lines": 43,
+      "missing_lines": 0,
+      "percent": 100,
+      "exit_code": 0,
+      "limitation": "Python-only consumer-diff measurement, not the full mixed-language integration coverage gate."
+    },
+    "historical_and_source_controls": "Original source proofs still produce the expected eight default current-source findings here; this run does not claim a clean final publication tree. Parent-owned projected files were separately checked with the unchanged scanner and produced zero findings."
+  },
+  "remaining_gates_and_limits": [
+    "Full local Strict is failed, not waived: Rust/Cargo, native coverage and actionlint are unavailable; the limma contract reports missing cargo, and complete patch coverage cannot open the missing Rust XML reports.",
+    "Five export-receiver tests skip only because this Python3.15.2 run lacks their separate pinned NumPy/SciPy review runtime. Their earlier independent scope is not recounted as executed here.",
+    "The isolated base46 source snapshot still contains original categorical-key proof JSONs and fails the unchanged source scan. The parent must integrate the separately received projections and current factual successor.",
+    "No actual local production commit replay pass is claimed by this receipt. The installed hook was configured and existing native-hook contracts executed; the protected current-base hosted replay must pass for the final integrated tree.",
+    "Current-base hosted Strict, privacy, assurance, coverage/provider and exact native-hook/tree receiving remain required. Earlier head46 failed runs remain retained.",
+    "Central PR408 required policy and CodeQL gates passed per integrator receiving, with independently accepted exact producer tree. The separate offline-image run failed at runtime policy source selection before image qualification; it is not an image pass or a consumer source change.",
+    "No actual cohort data, disease effect, admission/N1 decision, or numerical method changed. Recovered prior admission/freeze/fit history is owned by the distinct factual successor; this repair only qualifies future invocation and repository controls."
+  ],
+  "supporting_evidence": [
+    {
+      "evidence_id": "consumer-file-pins.json",
+      "bytes": 2542,
+      "sha256": "f09b28dfeead68f600e809bfca1989c2d0592c59b41f46299de99a48e40dfac2"
+    },
+    {
+      "evidence_id": "consumer-patch-exact-apply.json",
+      "bytes": 267,
+      "sha256": "fc26164d847178520ffb383e34cfd6ae46df7a8fe9048f0b9140e628d8da9d11"
+    },
+    {
+      "evidence_id": "consumer-unchanged-boundaries.json",
+      "bytes": 852,
+      "sha256": "c3f51675437c6be8465c7d7d33c2135e32ac7a919172b7da05ddb33f37f86575"
+    },
+    {
+      "evidence_id": "strict-before-attempt.json",
+      "bytes": 1415,
+      "sha256": "b00e04d90e45cd38c002d86d738ff70318eaadd15fed8e3cc35144fb69e61562"
+    },
+    {
+      "evidence_id": "strict-before-receipt.json",
+      "bytes": 20053,
+      "sha256": "b872cbf290bff56259e5ff9941ea96025765a9173de3c3a73e26a2bdb49809c6"
+    },
+    {
+      "evidence_id": "strict-before.log",
+      "bytes": 1623,
+      "sha256": "1ba01dbc4b9ef14b076ce2b831d83156c77ff0b5b46fb6428f736ba6c1db2732"
+    },
+    {
+      "evidence_id": "strict-after-attempt.json",
+      "bytes": 1426,
+      "sha256": "e6d6b6c4df366b8d9e8204d954dadbec6ab575bc678b9c824d00508013f59f8d"
+    },
+    {
+      "evidence_id": "strict-after-receipt.json",
+      "bytes": 19839,
+      "sha256": "10f931575859d7c9ff0452324f985d95f29f4dd05151ee3caf432afd01cf4a98"
+    },
+    {
+      "evidence_id": "strict-after.log",
+      "bytes": 1623,
+      "sha256": "9d8c5ffe4a97a995d37ff7d2667cd54d809b14b1e362bb00a2babf9df3b5695f"
+    },
+    {
+      "evidence_id": "strict-after-source-pins.json",
+      "bytes": 588,
+      "sha256": "109ba1c792ef90cb24bd000a21a57da840f06e826d92fb4482bf4f2882e2bcf7"
+    },
+    {
+      "evidence_id": "actual-history-after.json",
+      "bytes": 706,
+      "sha256": "b7fc533e02be4c1eb4ccb7c1bde7569ae5a45560dc43fb3f1d9b3888c3124ff1"
+    },
+    {
+      "evidence_id": "actual-history-after.log",
+      "bytes": 226,
+      "sha256": "1bfb39fd323d0d3dbef4231dce9e61f2d941ba8fa643183683ec456b7b4524f6"
+    },
+    {
+      "evidence_id": "consumer-changed-python-coverage-attempt.json",
+      "bytes": 797,
+      "sha256": "43c1f1b85944d44925910eacd4f488d82d5bc5cd0882b18bfe3f41a6cd5a19a9"
+    },
+    {
+      "evidence_id": "consumer-changed-python-coverage.json",
+      "bytes": 564,
+      "sha256": "8c04fa00f96ec771fabfb71062d438bf87dd7d905f0e240da779f1b4ece98adb"
+    },
+    {
+      "evidence_id": "consumer-changed-python-coverage.log",
+      "bytes": 582,
+      "sha256": "e6235f23449c835819d2cf3b69b410375d9d2a18650c50254054498da6a24b6d"
+    },
+    {
+      "evidence_id": "focused-history-attempt01.json",
+      "bytes": 332,
+      "sha256": "26a94450f5dec1d689152f5c63fd167127335dc9c54dbaa197acef9bd888bd59"
+    },
+    {
+      "evidence_id": "focused-history-attempt01.log",
+      "bytes": 6465,
+      "sha256": "de1196875868f57eeeb4b390da8a686769e086366aa78cb74927b31b09932ccd"
+    },
+    {
+      "evidence_id": "types-attempt01.json",
+      "bytes": 256,
+      "sha256": "490ee5f55e846ae99f279d2b84f7209645f2ff8481697a87ca8f9a2260debfa1"
+    },
+    {
+      "evidence_id": "types-attempt01.log",
+      "bytes": 2531,
+      "sha256": "9bf008dc7be06adc2f79a7513abada5c6b58047617995784dceff483185b95b4"
+    },
+    {
+      "evidence_id": "types-attempt02.json",
+      "bytes": 256,
+      "sha256": "c409ac39479359015229d668c4e261d5c245b563cda1fd85d9af739b9586ed8c"
+    },
+    {
+      "evidence_id": "types-attempt02.log",
+      "bytes": 175,
+      "sha256": "a478b5fd6cfd8fcc29591965d428841a3a91e319fbccd94f804466f087b2b0a2"
+    }
+  ],
+  "prior_central_qualification": {
+    "json_sha256": "d554c2c70b5fde63eaedb9550da0344b828295d843423c78a841c228a6d3df66",
+    "independent_json_sha256": "e264aa44d39494d89cfd555cdfaf6d439957ff3edf9fd191501e9ff2c35f8cae",
+    "source_received_sha256": "a2dac606ea6496a9b49f670f90c1ae72407a10796b61b135c19224fe28353263"
+  }
+}

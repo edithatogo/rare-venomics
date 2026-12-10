@@ -1,0 +1,701 @@
+{
+  "schema_version": 2,
+  "workflow_id": "agentic-review-v2",
+  "review_id": "pr201-invocation-repair-qualification-2026-12-10",
+  "reviewed_on": "2026-12-10",
+  "timezone": "Australia/Brisbane",
+  "recorded_at_utc": "2026-12-10T07:10:07.579036+00:00",
+  "authored_base": "7f454b3b81dbb7bee25e792eaa863920ec981ad0",
+  "concurrent_owner_head": "6b6f951a1f4a2fc1d44a5b7aa8afd7bf19e3ea2b",
+  "concurrent_owner_tree": "72bb3a86d248faed22ec05f0c35faab99ab2a2bc",
+  "scope": "Bounded repair for existing PR201 owner; invented inputs only; no real admission, protocol freeze, actual-cohort effects or competing remote mutation",
+  "execution_mode": "one implementation/test author context plus actual separate source-review observations; final independent acceptance separate",
+  "contexts": [
+    {
+      "agent": "/root/capability_audit",
+      "role": "repair author and qualification executor",
+      "independent_from_repair_author": false,
+      "actual_work": "Authored exact 11-file repair, ran retained tests/native reference qualification and actual Strict before/after, checked new owner source identities and adapted contract without overwriting owner work."
+    },
+    {
+      "agent": "/root/design_review",
+      "role": "separate exact-source reviewer",
+      "independent_from_repair_author": true,
+      "status_at_cutoff": "accepted exact repaired source and owner6b contract adaptation; no material code finding",
+      "actual_work": "Read exact frozen repair and adapted contract; independently ran 12 selected invented tests, including five export-receiver invocation tests in pinned Python3.12.16; no native or full-width reviewer rerun."
+    },
+    {
+      "agent": "/root",
+      "role": "separate computational-diff receiving",
+      "independent_from_repair_author": true,
+      "status_at_cutoff": "reported no additional material defect so far",
+      "actual_work": "Read contract, receiver, inference, transfer and native closure/gates; no extra test run claimed."
+    }
+  ],
+  "repaired_findings": [
+    {
+      "id": "I201-01",
+      "local_disposition": "fixed",
+      "method": "Lexically private shared whole-family numerical body, retained synthetic fit guard, removed unguarded region core and restored accepted synthetic implementation."
+    },
+    {
+      "id": "I201-02",
+      "local_disposition": "fixed",
+      "method": "Mandatory caller-supplied expected admission/N1 hashes across Python/native inference, transfer and independent receiver APIs/CLIs, retained before/after."
+    },
+    {
+      "id": "I201-03",
+      "local_disposition": "fixed",
+      "method": "Frozen N1 rscript_sha256 compared with resolved launcher before launch; native parent-launcher attestation explicitly not claimed."
+    },
+    {
+      "id": "E3-feature-identity",
+      "local_disposition": "fixed",
+      "method": "Exact equality of both previously rehashed full features.tsv digests before transfer output; whole transfer held on difference."
+    }
+  ],
+  "source_files": [
+    {
+      "path": "research/contracts/kabuki-native-inference-v1.md",
+      "bytes": 12165,
+      "sha256": "b8fc6c953f470c5a99cc903cc19992cbd171000e86cacf6d21ca0b468f274823",
+      "git_blob": "763896136fbe0ddb82f4a6850e7c91ab0c993b99",
+      "base_sha256": "f62e11053344609e9863ade546548df6bb995b536a9a557ffc304b3565c59151"
+    },
+    {
+      "path": "research/qualification/receivers/kabuki-export-receiver-2026-12-10.py",
+      "bytes": 16141,
+      "sha256": "923151e93f74b65dc10c19269201c7acac2138e6e4ed32f0c7b1e91ff05ca18b",
+      "git_blob": "812b35ec87cdc4f1fe20dedb6bd384f6d05ffa4b",
+      "base_sha256": "fa93f5e018459d4a31d2a76c8731707cfbbc43f551b4799041bc2b91bdd002ca"
+    },
+    {
+      "path": "scripts/cohort_inference.py",
+      "bytes": 22377,
+      "sha256": "36ac9273d595e6a4f24b996504892a2422aba4f3b7eb77f47e10adb8878530dd",
+      "git_blob": "e3f142cdd16930d317294eb8451bbb2222002a2f",
+      "base_sha256": "34e788b6d33356ed557522d0be659d9a15b4f7f01676aecbeac9ccbc1a59c677"
+    },
+    {
+      "path": "scripts/cohort_transfer.py",
+      "bytes": 11327,
+      "sha256": "461db9442a634fb72bdfa93e5a74b94624128393bee36243c3fcff881e756892",
+      "git_blob": "e35c70896ba13f6bcf926528ba86c89660a9df1a",
+      "base_sha256": "7d423a280f910bfe3973712ceafce97e6d006fbcd96b0637b13a16526832a518"
+    },
+    {
+      "path": "scripts/native_cohort_inference.R",
+      "bytes": 17366,
+      "sha256": "1f88f00da217582bd19baed708f470553792df59294155b5d71dd628a3db3c4d",
+      "git_blob": "4ff2f76c675f9da0eea344ac284c42aea5b523de",
+      "base_sha256": "cdb873e906dea148e2342c9059cb15f0299b0bcfbfd0696fd3847ddd35c4ecfd"
+    },
+    {
+      "path": "scripts/native_named_consumer.R",
+      "bytes": 16141,
+      "sha256": "ca3ad8e39a28d551aad500d25ce9727b0c7aec33885a7e3763ad4988b95613fd",
+      "git_blob": "b723c425956a745aed6503d417273313e3ac707f",
+      "base_sha256": "f59ec6526b1966c6acefa4b6fbe1034d67840bae6864a9c3c5b1a18619b67545"
+    },
+    {
+      "path": "scripts/tests/qualify_cohort_inference.py",
+      "bytes": 7673,
+      "sha256": "92642f88e0aed0312fa1ce28aa15199dbc407e6db96c201a86b82a3915df5a56",
+      "git_blob": "599f081a5d44af583a55ff7df70e596ca5d8d40b",
+      "base_sha256": "2d6f77ef8c9bebabcb6d822384190fb571913d1049cb4f13310dd1268051527a"
+    },
+    {
+      "path": "scripts/tests/test_cohort_inference.py",
+      "bytes": 23557,
+      "sha256": "be564ce213f11b14cf3fc5435c2473a500b8a472a03211d62b1fe45c2fa84119",
+      "git_blob": "339ce7a4dc11e253e03505c6f99e771e78579e9c",
+      "base_sha256": "ad2d4ad244aa7f46dae1e8fbf78971fdd23f4bb8014641508284e50bc3712dd5"
+    },
+    {
+      "path": "scripts/tests/test_cohort_transfer.py",
+      "bytes": 13206,
+      "sha256": "4649f4827bb513575e0a19f6bc1055046a72a2cbc8fd14e20dfc29c12c752813",
+      "git_blob": "98a0bf6889f8ff31876ad77ef26509797a9dcb31",
+      "base_sha256": "bbe5e6bfa6049ddb0bfc29a0d7e61eae78bc9da552cce2ef333831bed88e2e75"
+    },
+    {
+      "path": "scripts/tests/test_export_receiver_invocation.py",
+      "bytes": 5463,
+      "sha256": "f826ac5285e904f3301fef418df1989d0174d00fe8600ec73d5f17a779539c88",
+      "git_blob": "52d8bce1ab32ea0597cb967c36eb60e2c44ce5ae",
+      "base_sha256": null
+    },
+    {
+      "path": "scripts/tests/test_native_cohort_inference.R",
+      "bytes": 16863,
+      "sha256": "1537099c6a22dc29eebae552111205d6dd0e09277cdcb9a092713e9fd76fca41",
+      "git_blob": "eb77ec977440d3ac34d46418a5164e2a9043ccc7",
+      "base_sha256": "71191fd58b8330ba62180f9f5b72a7fb98e551a6e982a4177844025970435528"
+    }
+  ],
+  "owner_head_adapted_source_files": [
+    {
+      "path": "research/contracts/kabuki-native-inference-v1.md",
+      "base_sha256": "79ce5d33b7c5ae6efcb038663ac76af2d3408bc25a58181b1e935fd38b8fdff9",
+      "sha256": "81576b7851be6f60977063bccaebfe774833be1ddcb0bb18ff63abf488b6671a",
+      "git_blob": "3536d096b5062a960659b9b8fdd0b81b4a3c6e23",
+      "bytes": 13402,
+      "same_as_frozen_7f_repair": false
+    },
+    {
+      "path": "research/qualification/receivers/kabuki-export-receiver-2026-12-10.py",
+      "base_sha256": "fa93f5e018459d4a31d2a76c8731707cfbbc43f551b4799041bc2b91bdd002ca",
+      "sha256": "923151e93f74b65dc10c19269201c7acac2138e6e4ed32f0c7b1e91ff05ca18b",
+      "git_blob": "812b35ec87cdc4f1fe20dedb6bd384f6d05ffa4b",
+      "bytes": 16141,
+      "same_as_frozen_7f_repair": true
+    },
+    {
+      "path": "scripts/cohort_inference.py",
+      "base_sha256": "34e788b6d33356ed557522d0be659d9a15b4f7f01676aecbeac9ccbc1a59c677",
+      "sha256": "36ac9273d595e6a4f24b996504892a2422aba4f3b7eb77f47e10adb8878530dd",
+      "git_blob": "e3f142cdd16930d317294eb8451bbb2222002a2f",
+      "bytes": 22377,
+      "same_as_frozen_7f_repair": true
+    },
+    {
+      "path": "scripts/cohort_transfer.py",
+      "base_sha256": "7d423a280f910bfe3973712ceafce97e6d006fbcd96b0637b13a16526832a518",
+      "sha256": "461db9442a634fb72bdfa93e5a74b94624128393bee36243c3fcff881e756892",
+      "git_blob": "e35c70896ba13f6bcf926528ba86c89660a9df1a",
+      "bytes": 11327,
+      "same_as_frozen_7f_repair": true
+    },
+    {
+      "path": "scripts/native_cohort_inference.R",
+      "base_sha256": "cdb873e906dea148e2342c9059cb15f0299b0bcfbfd0696fd3847ddd35c4ecfd",
+      "sha256": "1f88f00da217582bd19baed708f470553792df59294155b5d71dd628a3db3c4d",
+      "git_blob": "4ff2f76c675f9da0eea344ac284c42aea5b523de",
+      "bytes": 17366,
+      "same_as_frozen_7f_repair": true
+    },
+    {
+      "path": "scripts/native_named_consumer.R",
+      "base_sha256": "f59ec6526b1966c6acefa4b6fbe1034d67840bae6864a9c3c5b1a18619b67545",
+      "sha256": "ca3ad8e39a28d551aad500d25ce9727b0c7aec33885a7e3763ad4988b95613fd",
+      "git_blob": "b723c425956a745aed6503d417273313e3ac707f",
+      "bytes": 16141,
+      "same_as_frozen_7f_repair": true
+    },
+    {
+      "path": "scripts/tests/qualify_cohort_inference.py",
+      "base_sha256": "2d6f77ef8c9bebabcb6d822384190fb571913d1049cb4f13310dd1268051527a",
+      "sha256": "92642f88e0aed0312fa1ce28aa15199dbc407e6db96c201a86b82a3915df5a56",
+      "git_blob": "599f081a5d44af583a55ff7df70e596ca5d8d40b",
+      "bytes": 7673,
+      "same_as_frozen_7f_repair": true
+    },
+    {
+      "path": "scripts/tests/test_cohort_inference.py",
+      "base_sha256": "ad2d4ad244aa7f46dae1e8fbf78971fdd23f4bb8014641508284e50bc3712dd5",
+      "sha256": "be564ce213f11b14cf3fc5435c2473a500b8a472a03211d62b1fe45c2fa84119",
+      "git_blob": "339ce7a4dc11e253e03505c6f99e771e78579e9c",
+      "bytes": 23557,
+      "same_as_frozen_7f_repair": true
+    },
+    {
+      "path": "scripts/tests/test_cohort_transfer.py",
+      "base_sha256": "bbe5e6bfa6049ddb0bfc29a0d7e61eae78bc9da552cce2ef333831bed88e2e75",
+      "sha256": "4649f4827bb513575e0a19f6bc1055046a72a2cbc8fd14e20dfc29c12c752813",
+      "git_blob": "98a0bf6889f8ff31876ad77ef26509797a9dcb31",
+      "bytes": 13206,
+      "same_as_frozen_7f_repair": true
+    },
+    {
+      "path": "scripts/tests/test_export_receiver_invocation.py",
+      "base_sha256": null,
+      "sha256": "f826ac5285e904f3301fef418df1989d0174d00fe8600ec73d5f17a779539c88",
+      "git_blob": "52d8bce1ab32ea0597cb967c36eb60e2c44ce5ae",
+      "bytes": 5463,
+      "same_as_frozen_7f_repair": true
+    },
+    {
+      "path": "scripts/tests/test_native_cohort_inference.R",
+      "base_sha256": "71191fd58b8330ba62180f9f5b72a7fb98e551a6e982a4177844025970435528",
+      "sha256": "1537099c6a22dc29eebae552111205d6dd0e09277cdcb9a092713e9fd76fca41",
+      "git_blob": "eb77ec977440d3ac34d46418a5164e2a9043ccc7",
+      "bytes": 16863,
+      "same_as_frozen_7f_repair": true
+    }
+  ],
+  "owner_applicability": {
+    "owner_base": "6b6f951a1f4a2fc1d44a5b7aa8afd7bf19e3ea2b",
+    "original_repair_base": "7f454b3b81dbb7bee25e792eaa863920ec981ad0",
+    "source_changes_since_review": "Only the human-readable contract overlaps; all nine existing repaired code/test paths are unchanged and the tenth code/test path remains absent on owner head.",
+    "preserved_owner_field_mappings": 37,
+    "new_rscript_mapping_only": 1,
+    "both_owner_shell_vectors_preserved_except_two_required_hash_arguments": true,
+    "patch_sha256": "5201b5291ebb7544e6e8ea0ff976f4c1b1db590a93d6bc18c0b57b8b58f3a979",
+    "patch_bytes": 65106,
+    "git_apply_cached_check_exit_code": 0,
+    "temporary_index_only": true,
+    "root_or_remote_changed": false
+  },
+  "strict": {
+    "before": {
+      "exit_code": 1,
+      "elapsed_seconds": 74.1856862099994,
+      "checks": 48,
+      "passed": 13,
+      "failed": 35,
+      "actual_receipt_sha256": "156a56b0469ceb062ea5742073c2391de1d81c03424b9bd48a621a22235d61d9"
+    },
+    "after": {
+      "exit_code": 1,
+      "elapsed_seconds": 66.7425375139992,
+      "checks": 48,
+      "passed": 13,
+      "failed": 35,
+      "actual_receipt_sha256": "94158713573e36363db50bd12abb935f2995ff2976dbdf293047d19ff86896f5"
+    }
+  },
+  "strict_failed_name_exit_pairs_unchanged": true,
+  "strict_failed_name_exit_pairs": [
+    [
+      "rust-version",
+      127
+    ],
+    [
+      "cargo-llvm-cov-version",
+      127
+    ],
+    [
+      "cargo-audit-version",
+      127
+    ],
+    [
+      "gitleaks-version",
+      127
+    ],
+    [
+      "actionlint-version",
+      127
+    ],
+    [
+      "workflow-lint",
+      127
+    ],
+    [
+      "rust-format",
+      127
+    ],
+    [
+      "rust-clippy",
+      127
+    ],
+    [
+      "rust-test-debug",
+      127
+    ],
+    [
+      "rust-test-release",
+      127
+    ],
+    [
+      "rust-doctests",
+      127
+    ],
+    [
+      "rust-docs",
+      127
+    ],
+    [
+      "sesame-rust-format",
+      127
+    ],
+    [
+      "sesame-rust-clippy",
+      127
+    ],
+    [
+      "sesame-rust-test-debug",
+      127
+    ],
+    [
+      "sesame-rust-test-release",
+      127
+    ],
+    [
+      "sesame-rust-doctests",
+      127
+    ],
+    [
+      "sesame-rust-docs",
+      127
+    ],
+    [
+      "harness-tests",
+      1
+    ],
+    [
+      "limma-consumer-contract",
+      1
+    ],
+    [
+      "rust-coverage",
+      127
+    ],
+    [
+      "rust-advisories",
+      127
+    ],
+    [
+      "rust-coverage-xml",
+      127
+    ],
+    [
+      "sesame-rust-coverage",
+      127
+    ],
+    [
+      "sesame-rust-advisories",
+      127
+    ],
+    [
+      "sesame-rust-coverage-xml",
+      127
+    ],
+    [
+      "sesame-rust-dependency-inventory",
+      127
+    ],
+    [
+      "patch-coverage",
+      1
+    ],
+    [
+      "rust-dependency-inventory",
+      127
+    ],
+    [
+      "source-secrets",
+      127
+    ],
+    [
+      "history-secrets",
+      127
+    ],
+    [
+      "artifact-rust-lcov.info",
+      1
+    ],
+    [
+      "artifact-rust-coverage.xml",
+      1
+    ],
+    [
+      "artifact-sesame-rust-lcov.info",
+      1
+    ],
+    [
+      "artifact-sesame-rust-coverage.xml",
+      1
+    ]
+  ],
+  "final_harness": {
+    "total": 438,
+    "passed": 432,
+    "failed": 1,
+    "skipped": 5,
+    "failed_case": "pre-existing test_history_gate_detects_a_merge_only_secret_after_its_removal; missing gitleaks control returns 127",
+    "skips": "Five independent export-receiver tests require pinned Python3.12.16 and passed separately there."
+  },
+  "focused_qualification": {
+    "independent_reviewer_selected_invented_tests_passed": 12,
+    "red_failures_expected": 2,
+    "python_inference_transfer_tests_passed": 33,
+    "independent_receiver_invocation_tests_passed": 5,
+    "native_invented_features_per_study": 16,
+    "native_invented_samples_per_study": 12,
+    "native_pre_fit_rejections": 46,
+    "native_total_rejections": 58,
+    "native_primary_features_each_study": 12,
+    "native_sensitivity_features_each_study": 13,
+    "original_named_reference_harness": "passed",
+    "actual_bounded_python_R_CLI": "passed expected fixed-domain rejection and receiving gate; failed native attempt retained",
+    "independent_arithmetic_scope": "actual invented R exports audited by pinned NumPy/SciPy receiver separately from its invocation tests",
+    "independent_arithmetic_receipt_sha256": "9dc4277ca769193e26c29ef6c7745d4224b6376dd057b927c612b180560f8657",
+    "python_coverage_overall_percent": 98,
+    "inference_and_transfer_coverage_percent": 98
+  },
+  "numerical_invariance": {
+    "base": "7f454b3b81dbb7bee25e792eaa863920ec981ad0",
+    "checks": [
+      {
+        "check": "whole_family_fit_body_identical_except_enclosing_indentation",
+        "passed": true,
+        "normalized_sha256": "08b71e9f6cbf3555a015a636305b91d1e4ecea7607bd1ec61347a841ef935961"
+      },
+      {
+        "check": "synthetic_common_regions_restored_byte_for_byte_from_accepted_PR195",
+        "passed": true,
+        "body_sha256": "8d2e22ce3a6c5edfde6240765f3290bc7c6a9167070fcb1fa4a94b992d61acca"
+      },
+      {
+        "check": "scripts/cohort_transfer.py:adjust_bh_AST_unchanged",
+        "passed": true,
+        "ast_sha256": "cf481b7dd5872fb728314d3c1363f74432f73b2afa3f532878575ba82b19e7da"
+      },
+      {
+        "check": "scripts/cohort_transfer.py:average_ranks_AST_unchanged",
+        "passed": true,
+        "ast_sha256": "8db75119969ccf224a97a231a5320b5af29b7ebb0eb5f7012ee8a7d7aee90791"
+      },
+      {
+        "check": "scripts/cohort_transfer.py:correlations_AST_unchanged",
+        "passed": true,
+        "ast_sha256": "0099344d12894518a8bcf1d1216df10c8939f88c9998d37ef958f9db21775a99"
+      },
+      {
+        "check": "scripts/cohort_transfer.py:transfer_family_AST_unchanged",
+        "passed": true,
+        "ast_sha256": "3498345746a4dc35fe1557985464a9493b008455ef198d2c1c382ece5f689a46"
+      },
+      {
+        "check": "research/qualification/receivers/kabuki-export-receiver-2026-12-10.py:audit_AST_unchanged",
+        "passed": true,
+        "ast_sha256": "f5bfaf45b82e8b3db0e5c151221db275804c6d3b311fd78905ace82ca970b554"
+      },
+      {
+        "check": "scripts/cohort_inference.py:fit_rows_AST_unchanged",
+        "passed": true,
+        "ast_sha256": "4a9fdada61f4647241cfd65726c0a8ff07d8e6d79d987050e27e0eb0bce4e8e4"
+      },
+      {
+        "check": "scripts/cohort_inference.py:receive_native_AST_unchanged",
+        "passed": true,
+        "ast_sha256": "b0bcb626c2bcbec6ab64af7d08411f4956bb76613d594cd0eef4f40097bfc27a"
+      },
+      {
+        "check": "scripts/cohort_inference.py:discovery_receiving_AST_unchanged",
+        "passed": true,
+        "ast_sha256": "a273ea7ad4a229442eb9aeac880c2cf35014ab83918678cd5f71e8b3ad8841e1"
+      }
+    ]
+  },
+  "historical_producer_compatibility": {
+    "native_producer_sha256": "561225ad5da4b1c3ff72c39977fd69da1defcb4c747b3364cdad2af2e2f1c9de",
+    "positive_invented_python_and_native_binding": true,
+    "fresh_inference_source_required_in_N1": true,
+    "M_reassembly_required_for_consumer_change": false,
+    "upstream_provenance": "Immutable independently accepted M receipt carries original source/design/QC/adjudication hashes; sealed bundle/audit bytes are freshly rehashed, unused legacy upstream paths are not reopened."
+  },
+  "decision": "exact repaired source independently accepted for existing owner integration; full local Strict limitations retained and current-base protected integration remains required",
+  "limitations": [
+    "No current owner remote computational repair is claimed; exact 6b source retains the original defects.",
+    "Full local Strict is not green; no local hook or hosted final-head acceptance is claimed.",
+    "No full-width run was launched for this repair and old-source hosted evidence is not relabelled as new-source qualification.",
+    "Independent empirical-Bayes prior re-estimation is not implemented or claimed.",
+    "Lexical privacy removes unguarded exported entry points; R is not asserted to be an introspection-proof sandbox.",
+    "Expected hashes must originate in independent frozen invocation records; syntactic hashes do not create a scientific or institutional decision.",
+    "Native R directly checks governing identities and R/package versions but does not attest a parent launcher.",
+    "Receiver API/CLI gate tests use an explicitly declared arithmetic double; actual arithmetic was separately checked on the real bounded invented native exports."
+  ],
+  "side_effects": {
+    "root_checkout_changed": false,
+    "remote_refs_changed": false,
+    "commits_created": false,
+    "workflow_protections_changed": false,
+    "actual_cohort_outputs_accessed": false,
+    "actual_cohort_effects_fitted": false,
+    "actual_admission_or_N1_issued": false,
+    "charged_compute_started": false
+  },
+  "evidence": [
+    {
+      "path": "red-invocation-tests.patch",
+      "bytes": 1147,
+      "sha256": "d271cfd711585cdc5335c4b285d8fbd461da6257ce337151ccefd9d8e9543bd0"
+    },
+    {
+      "path": "red-invocation-tests.log",
+      "bytes": 1746,
+      "sha256": "02a3e2420736a9593b1413899c4d3d9c87cf173c5c7386b5b05d092ed40577a0"
+    },
+    {
+      "path": "red-invocation-tests-receipt.json",
+      "bytes": 687,
+      "sha256": "bae1ac045c682b8454c4cc1eba0d70c9f1502c19bd169cbf13a597ffba0e4f87"
+    },
+    {
+      "path": "targeted-python-attempt01.log",
+      "bytes": 5437,
+      "sha256": "2659a4e47ee9e8effeb33ea1fce6790c9fd260edce27ec0e9ac22e751d07850a"
+    },
+    {
+      "path": "targeted-python-attempt01.json",
+      "bytes": 433,
+      "sha256": "65d5db1a8b77db2c1ab49b7fac6962c348397ad643ce4d25477095a2c6c95f7e"
+    },
+    {
+      "path": "targeted-independent-receiver-attempt01.log",
+      "bytes": 1243,
+      "sha256": "9778f473ddeb58d3a76d39c0472d05422f2292a7c5626fd423655974ce989a7f"
+    },
+    {
+      "path": "targeted-independent-receiver-attempt01.json",
+      "bytes": 423,
+      "sha256": "ba50b93f6bb4b3bf8a6d42169501452143ca8e727549e95cd5f6b1a7f484322e"
+    },
+    {
+      "path": "native-inference-attempt01.log",
+      "bytes": 411,
+      "sha256": "581b99c76cdd3ded351e68d4652b002a308678944651313f4db4c6c7778de0c3"
+    },
+    {
+      "path": "native-inference-attempt01.json",
+      "bytes": 2531,
+      "sha256": "77bc206d3e59d6bd848286f42ead7087634513de93f2da221c8e7c8da673d8e3"
+    },
+    {
+      "path": "native-named-attempt01.log",
+      "bytes": 920,
+      "sha256": "69427738c9cabe0a709d2a9f54972825d605f7b6913814f87607dd02494d7a56"
+    },
+    {
+      "path": "native-named-attempt01.json",
+      "bytes": 2659,
+      "sha256": "a425990fb31233e5606adaf81eca74618a2c8f2cc97843b03588e40db81204ff"
+    },
+    {
+      "path": "native-qualification-attempt01.json",
+      "bytes": 6904,
+      "sha256": "f9311df50882d206c073fcd41c7c8123aa16761e9a1c435977203e7701b9589c"
+    },
+    {
+      "path": "native-command-attempt01.log",
+      "bytes": 93,
+      "sha256": "52c641def7e64afd5448e50bd88bc0f4cfeb2cf5e8963601cbd6876f75153e98"
+    },
+    {
+      "path": "native-command-attempt01.json",
+      "bytes": 2666,
+      "sha256": "0c82c9f2d6064b99b11efc799a4051abba1f6065f79c445b70c657a01b622f6e"
+    },
+    {
+      "path": "independent-native-arithmetic-attempt01.json",
+      "bytes": 5523,
+      "sha256": "9dc4277ca769193e26c29ef6c7745d4224b6376dd057b927c612b180560f8657"
+    },
+    {
+      "path": "numerical-body-invariance.json",
+      "bytes": 2089,
+      "sha256": "caef29ec8c6a3098335bdae511271aedecc4c44c5bd7d6e201e2d075f46136a3"
+    },
+    {
+      "path": "strict-before-receipt.json",
+      "bytes": 641,
+      "sha256": "c75965d755cba223d849c0d0f45a256bbc6ad17ea256c5d64033dce00f9a4106"
+    },
+    {
+      "path": "strict-before.log",
+      "bytes": 1625,
+      "sha256": "bf2fcd14fb581720090586129ff45524f8dcd4b6df2ca599ea0a79b16533b6dc"
+    },
+    {
+      "path": "strict-before-artifacts/latest/receipt.json",
+      "bytes": 20093,
+      "sha256": "156a56b0469ceb062ea5742073c2391de1d81c03424b9bd48a621a22235d61d9"
+    },
+    {
+      "path": "strict-after-receipt.json",
+      "bytes": 658,
+      "sha256": "5e955a04f7282f2ebedefbf7f3b0d9df8572e1cf4dba0847b4ea4d61cff8976b"
+    },
+    {
+      "path": "strict-after.log",
+      "bytes": 1625,
+      "sha256": "15508f5006a51b3aabf66ebbed4b4faf98a8dbbd02f4d503274cb9566f1413a5"
+    },
+    {
+      "path": "strict-after-artifacts/latest/receipt.json",
+      "bytes": 20652,
+      "sha256": "94158713573e36363db50bd12abb935f2995ff2976dbdf293047d19ff86896f5"
+    },
+    {
+      "path": "strict-after-artifacts/latest/python-coverage-summary.log",
+      "bytes": 4953,
+      "sha256": "7c612f417c439b7963eadaadec0d13654aafad95afd8d53850bc3d0c8c4413b7"
+    },
+    {
+      "path": "manual-pyright-environment-diagnostic.json",
+      "bytes": 727,
+      "sha256": "d6a323960fd752fb78dcacd3535323995db4d6b9168955e9d557515f78be5140"
+    },
+    {
+      "path": "pr201-repair-candidate-pins.json",
+      "bytes": 3916,
+      "sha256": "e41ba41c0ab0a45b11e670259882969f907990866f7a3ee08807bfdd1e3f852c"
+    },
+    {
+      "path": "pr201-invocation-repair.patch",
+      "bytes": 67154,
+      "sha256": "9476a12d0fe8ba0af42acef2c740519f6429377502073194f6c18187b0aaf214"
+    },
+    {
+      "path": "owner-head-6b6f951a-delta.json",
+      "bytes": 4259,
+      "sha256": "97b1229717257d7e0aa9fa6b7c93ee0a3c5a150d7e97d9738fc8327019d325d8"
+    },
+    {
+      "path": "owner-6b6f951a-adaptation/applicability-and-pins.json",
+      "bytes": 4693,
+      "sha256": "54aa7af25b231e2e557ded9e5e857c413f64312e13d0d160b82150ea5fe50a03"
+    },
+    {
+      "path": "owner-6b6f951a-adaptation/kabuki-native-inference-v1.md",
+      "bytes": 13402,
+      "sha256": "81576b7851be6f60977063bccaebfe774833be1ddcb0bb18ff63abf488b6671a"
+    },
+    {
+      "path": "owner-6b6f951a-adaptation/pr201-invocation-repair-against-6b6f951a.patch",
+      "bytes": 65106,
+      "sha256": "5201b5291ebb7544e6e8ea0ff976f4c1b1db590a93d6bc18c0b57b8b58f3a979"
+    },
+    {
+      "path": "owner-6b6f951a-adaptation/contract-only-against-6b6f951a.patch",
+      "bytes": 4793,
+      "sha256": "411eb6061fa251607e913dabfe1287fab6c7644c2fa3f0b6f1dbc39cc9febb6e"
+    },
+    {
+      "path": "native-work/native-inference-attempt01/qualification.tsv",
+      "bytes": 982,
+      "sha256": "515c1674baaef0137ee8f844d475c05cc1255b0175dbc79cbca321a384957f8c"
+    },
+    {
+      "path": "native-work/native-command-attempt01/qualification.json",
+      "bytes": 1276,
+      "sha256": "42ba0eae9849d81d3ad512de4b8455e41d0a7125ee3f160eb6f1984a0b624533"
+    }
+  ],
+  "paired_markdown": {
+    "path": "pr201-invocation-repair-qualification-v2-2026-12-10.md",
+    "bytes": 9903,
+    "sha256": "f3874524422624bebf4b57ff31b957acfda97bf68077db4cad5bc26f5c912533"
+  },
+  "independent_source_acceptance": {
+    "path": "/workspace/scratch/5bf26052b7a6/design-review-evidence/pr201-invocation-repair-independent-review-v2-2026-12-10.json",
+    "bytes": 23433,
+    "sha256": "1193a07507806e200132d2c8ae19d6881190279ed98536a14bad21705e928155",
+    "paired_markdown_sha256": "6c5882ec5d0719b5a243627c0d5d08dc1d79896de453cf40341ef17d3d85c1e8",
+    "decision": {
+      "actual_cohort_effects_fitted": false,
+      "blocking_code_findings": 0,
+      "full_local_Strict": "failed_unchanged_failure_pairs",
+      "live_PR_has_repairs": false,
+      "material_unresolved_code_findings": 0,
+      "n1_frozen": false,
+      "n1_semantic_adaptation": "prepared_and_clean_apply_checked_not_yet_integrated",
+      "repair_source": "accepted_for_owner_integration_at_exact_bound_bytes",
+      "scientific_admission": false
+    },
+    "reviewer_native_or_full_width_rerun": false,
+    "independent_selected_invented_tests_passed": 12,
+    "separate_minor_protocol_clarification": "IR-07 remains a separate adapted N1 wording proposal, not a material code finding and not frozen scientific acceptance."
+  }
+}

@@ -117,8 +117,15 @@ def source_paths() -> dict[str, Path]:
     }
 
 
-def contracts(admission_path: Path) -> tuple[dict[str, str], Record, dict[Path, str]]:
-    admission_pin = qc.digest(admission_path)
+def contracts(
+    admission_path: Path, *, admission_sha256: str, n1_sha256: str
+) -> tuple[dict[str, str], Record, dict[Path, str]]:
+    if (
+        re.fullmatch(r"[0-9a-f]{64}", admission_sha256) is None
+        or re.fullmatch(r"[0-9a-f]{64}", n1_sha256) is None
+        or qc.digest(admission_path) != admission_sha256
+    ):
+        raise ValueError("independently expected admission or N1 digest differs")
     admission = read_kv(
         admission_path,
         set(ADMISSION_RULES)
@@ -128,6 +135,8 @@ def contracts(admission_path: Path) -> tuple[dict[str, str], Record, dict[Path, 
     )
     if any(admission[key] != value for key, value in ADMISSION_RULES.items()):
         raise ValueError("cohort admission is held or outside this contract")
+    if admission["n1_sha256"] != n1_sha256:
+        raise ValueError("N1 differs from the independently expected digest")
     pins = bind_evidence(admission, ADMISSION_EVIDENCE)
     n1_path = Path(admission["n1_path"])
     n1 = read_kv(
@@ -141,6 +150,7 @@ def contracts(admission_path: Path) -> tuple[dict[str, str], Record, dict[Path, 
             "model",
             "discovery_manifest_sha256",
             "replication_manifest_sha256",
+            "rscript_sha256",
         },
     )
     if any(n1[key] != value for key, value in N1_RULES.items()):
@@ -148,8 +158,12 @@ def contracts(admission_path: Path) -> tuple[dict[str, str], Record, dict[Path, 
     if re.fullmatch(r"[a-z0-9][a-z0-9-]{2,79}", n1["analysis_id"]) is None:
         raise ValueError("invalid analysis identifier")
     frozen = datetime.strptime(n1["frozen_at_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
-    if frozen > datetime.now(UTC) or n1["model"] not in design.MODELS:
-        raise ValueError("N1 time or declared model differs")
+    if (
+        frozen > datetime.now(UTC)
+        or n1["model"] not in design.MODELS
+        or re.fullmatch(r"[0-9a-f]{64}", n1["rscript_sha256"]) is None
+    ):
+        raise ValueError("N1 time, declared model or qualified launcher identity differs")
     pins.update(bind_evidence(n1, N1_EVIDENCE))
     for name, path in source_paths().items():
         pin = n1[f"{name}_sha256"]
@@ -201,7 +215,7 @@ def contracts(admission_path: Path) -> tuple[dict[str, str], Record, dict[Path, 
             pins[path] = pin
         for name, pin in entry["output_sha256"].items():
             pins[folder / "native" / name] = pin
-    pins[admission_path] = admission_pin
+    pins[admission_path] = admission_sha256
     if any(qc.digest(path) != pin for path, pin in pins.items()):
         raise ValueError("admission evidence or source changed during preflight")
     return n1, candidate, pins
@@ -380,6 +394,9 @@ def run(
     role: str = "discovery",
     discovery_freeze: Path | None = None,
     independent_receiving: Path | None = None,
+    *,
+    admission_sha256: str,
+    n1_sha256: str,
 ) -> Record:
     qc.execution_route()
     root, out, admission = root.resolve(), out.absolute(), admission.absolute()
@@ -392,8 +409,11 @@ def run(
     runtime = shutil.which(rscript)
     if runtime is None:
         raise ValueError("qualified Rscript unavailable")
-    n1, _, pins = contracts(admission)
-    n1_pin = read_kv(admission)["n1_sha256"]
+    n1, _, pins = contracts(admission, admission_sha256=admission_sha256, n1_sha256=n1_sha256)
+    n1_pin = n1_sha256
+    launcher = Path(runtime).resolve(strict=True)
+    if qc.digest(launcher) != n1["rscript_sha256"]:
+        raise ValueError("selected launcher differs from the frozen qualified identity")
     if role not in ("discovery", "replication") or (
         role == "discovery" and (discovery_freeze is not None or independent_receiving is not None)
     ):
@@ -413,7 +433,7 @@ def run(
             str(receiving),
             pins[receiving],
         )
-    pins[Path(runtime).resolve()] = qc.digest(Path(runtime).resolve())
+    pins[launcher] = n1["rscript_sha256"]
     out.mkdir(parents=True, mode=0o700, exist_ok=False)
     result: Record = {
         "schema_version": 1,
@@ -437,7 +457,7 @@ def run(
     try:
         series, folder = n1[f"{role}_series"], out / role
         command = [
-            runtime,
+            str(launcher),
             "--vanilla",
             str(source_paths()["native_inference"]),
             str(admission),
@@ -447,6 +467,8 @@ def run(
             selection_pin,
             receiving_path,
             receiving_pin,
+            admission_sha256,
+            n1_sha256,
         ]
         entry: Record = {"role": role, "series": series, "command": command, "status": "failed"}
         result["studies"].append(entry)
@@ -512,6 +534,8 @@ def run(
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--admission", type=Path, required=True)
+    parser.add_argument("--admission-sha256", required=True)
+    parser.add_argument("--n1-sha256", required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--rscript", default="Rscript")
     parser.add_argument("--role", choices=("discovery", "replication"), default="discovery")
@@ -526,6 +550,8 @@ def main() -> None:
         args.role,
         args.discovery_freeze,
         args.independent_receiving,
+        admission_sha256=args.admission_sha256,
+        n1_sha256=args.n1_sha256,
     )
     raise SystemExit(
         0 if result["status"] == "completed_pending_independent_export_receiving" else 1

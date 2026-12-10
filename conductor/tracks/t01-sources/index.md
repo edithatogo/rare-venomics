@@ -57,11 +57,25 @@ adjudication](../../../research/qualification/selected40-component-assay-adjudic
 now retains all 40 for technical/design review, with zero holds or exclusions
 and all 17 numerical flags preserved. The [actual subsequent design
 review](../../../research/qualification/selected40-post-qc-design-independent-review-v2-2026-12-10.md)
-independently receives both primary designs and all primary leave-one-out
-checks; the Brazilian position sensitivities retain one nonestimable omission
-out of 18. Initial 23/17 adjudication and held design remain historical evidence.
-Actual private M-family receiving, selected-method qualification and N1 remain
-before scientific admission; broader source acquisition remains separate.
+independently receives both primary designs and the original rebuilt-level
+leave-one-out checks; those counts are not fixed-column readiness. The Brazilian
+position sensitivities retain one nonestimable omission out of 18. Initial 23/17
+adjudication and held design remain historical evidence.
+The [actual primary no-fit M receiving](../../../research/qualification/selected40-primary-m-independent-review-v2-2026-12-10.json)
+is complete on the `b86587b0` / `0fa72b4d` decision/design lineage. The
+[separate array-row exit 137](../../../research/qualification/selected40-array-row-M-failed-attempt-2026-12-10.json)
+and interrupted primary attempt remain preserved; no row-plus-column job ran
+on this lineage. The [canonical history][canonical-history] now receives
+separate `2c115de6` / `b58b8eda` candidates, selected40 admission and protocol
+`86911df6`, frozen at 07:25:28 UTC before fitting on exact main `7007811e`.
+Its primary discovery was independently received; the six-cell discovery gate
+remains incomplete and replication unauthorized at that cutoff. Later PR202
+source qualification is separate. Broader source acquisition remains open.
+The [separate fixed-column review](../../../research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.json)
+receives discovery readiness 21/22, 20/22, 20/22 and replication readiness
+18/18, 17/18, 17/18 for primary, row and row-plus-column respectively. Discovery
+case estimability remains 22/22 in each model; these structural limits do not
+change the frozen assay decisions.
 
 The [owner-confirmed research-use
 rights](../../../research/qualification/t00-rights-reconciliation-2026-12-10.md)
@@ -71,7 +85,10 @@ retain their own scope.
 
 Updated 23 November 2026 Australia/Brisbane: completed T01a reconciles 235 +
 44 + 62 public GEO assay records and supplies the tested local
-declaration-review command. All 341 actual assays remain held, with no
-independent-participant count inferred. All 34 combined strict checks and
-independent review passed before archive; the parent admission tasks remain
-open.
+declaration-review command. At that historical cutoff all 341 assays were
+held, with no independent-participant count inferred. All 34 combined strict
+checks and
+independent review passed before archive; later selected40 admission is
+recorded separately and does not rewrite that original receipt.
+
+[canonical-history]: ../../../research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json

@@ -1,5 +1,6 @@
 """Invented transfer arithmetic and receipt gates; process doubles are not R evidence."""
 
+import csv
 import json
 import math
 import sys
@@ -100,6 +101,9 @@ class TransferBoundary(unittest.TestCase):
         self.fixture = inference_tests.InferenceBoundary(methodName="runTest")
         self.fixture.setUp()
         self.addCleanup(self.fixture.doCleanups)
+        self.prepare_outputs()
+
+    def prepare_outputs(self):
         f = self.fixture
         qualification = f.protocol / "invented-transfer-qualification.json"
         qualification.write_text(
@@ -119,7 +123,7 @@ class TransferBoundary(unittest.TestCase):
             f.run_inference()["status"], "completed_pending_independent_export_receiving"
         )
         self.selection, self.discovery_review = f.receiving()
-        f.out = f.root / "data/silver/replication"
+        f.out = f.out.with_name(f.out.name + "-replication")
         result = f.run_inference(
             role="replication",
             discovery_freeze=self.selection,
@@ -141,7 +145,9 @@ class TransferBoundary(unittest.TestCase):
         f.write_kv(self.replication_review, self.review)
         self.out = f.root / "data/silver/transfer"
 
-    def run_transfer(self):
+    def run_transfer(self, **kwargs):
+        kwargs.setdefault("admission_sha256", transfer.qc.digest(self.fixture.admission))
+        kwargs.setdefault("n1_sha256", transfer.qc.digest(self.fixture.n1_path))
         return transfer.run(
             self.fixture.root,
             self.fixture.admission,
@@ -150,7 +156,54 @@ class TransferBoundary(unittest.TestCase):
             self.replication,
             self.replication_review,
             self.out,
+            **kwargs,
         )
+
+    def test_expected_governing_hashes_are_required_and_exact(self):
+        for key in ("admission_sha256", "n1_sha256"):
+            for value in ("", "ABC", "0" * 64):
+                with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                    self.run_transfer(**{key: value})
+        with self.assertRaises(TypeError):
+            transfer.run(
+                self.fixture.root,
+                self.fixture.admission,
+                self.selection,
+                self.discovery_review,
+                self.replication,
+                self.replication_review,
+                self.out,
+            )
+        self.assertFalse(self.out.exists())
+
+    def test_individually_bound_but_different_coordinate_tables_hold_transfer(self):
+        f = self.fixture
+        entry = next(row for row in f.candidate["studies"] if row["series"] == "GSE116300")
+        folder = f.exchange.out / entry["series"]
+        features = folder / "features.tsv"
+        with features.open() as stream:
+            rows = list(csv.reader(stream, delimiter="\t"))
+        for column in ("start0", "end0"):
+            index = rows[0].index(column)
+            rows[1][index] = str(int(rows[1][index]) + 1000)
+        f.exchange.write_table(features, rows[0], rows[1:])
+        manifest = transfer.inference.read_kv(folder / "manifest.tsv")
+        manifest["features.tsv"] = transfer.qc.digest(features)
+        f.write_kv(folder / "manifest.tsv", manifest)
+        entry["manifest_sha256"] = transfer.qc.digest(folder / "manifest.tsv")
+        for name in ("features.tsv", "manifest.tsv"):
+            entry["bundle_sha256"][name] = transfer.qc.digest(folder / name)
+        native = folder / "native/receipt.tsv"
+        receipt = transfer.inference.read_kv(native)
+        receipt["manifest_sha256"] = entry["manifest_sha256"]
+        f.write_kv(native, receipt)
+        entry["output_sha256"]["receipt.tsv"] = transfer.qc.digest(native)
+        f.n1["replication_manifest_sha256"] = entry["manifest_sha256"]
+        f.out = f.root / "data/silver/changed-coordinate-discovery"
+        self.prepare_outputs()
+        with self.assertRaisesRegex(ValueError, "cross-study feature identity"):
+            self.run_transfer()
+        self.assertFalse(self.out.exists())
 
     def test_actual_python_receiver_with_explicit_invented_process_records(self):
         result = self.run_transfer()
@@ -224,6 +277,8 @@ class TransferBoundary(unittest.TestCase):
             "replication",
             "replication-review",
             "out",
+            "admission-sha256",
+            "n1-sha256",
         ):
             arguments.extend([f"--{name}", "invented"])
         for status, code in (("completed_pending_independent_summary_review", 0), ("failed", 1)):

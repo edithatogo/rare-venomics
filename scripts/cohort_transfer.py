@@ -153,6 +153,9 @@ def run(
     replication: Path,
     replication_review: Path,
     out: Path,
+    *,
+    admission_sha256: str,
+    n1_sha256: str,
 ) -> Record:
     qc.execution_route()
     root, out = root.resolve(), out.absolute()
@@ -166,8 +169,12 @@ def run(
         p.absolute()
         for p in (admission, selection, discovery_review, replication, replication_review)
     )
-    n1, _, pins = inference.contracts(admission)
-    n1_pin = inference.read_kv(admission)["n1_sha256"]
+    n1, candidate, pins = inference.contracts(
+        admission, admission_sha256=admission_sha256, n1_sha256=n1_sha256
+    )
+    if len({row["bundle_sha256"]["features.tsv"] for row in candidate["studies"]}) != 1:
+        raise ValueError("cross-study feature identity differs; transfer is held")
+    n1_pin = n1_sha256
     admission_pin = pins[admission]
     qualification, _ = inference.design.read_json(Path(n1["qualification_path"]))
     source_pin = qc.digest(Path(__file__))
@@ -272,6 +279,8 @@ def main() -> None:
         "out",
     ):
         parser.add_argument(f"--{name}", type=Path, required=True)
+    parser.add_argument("--admission-sha256", required=True)
+    parser.add_argument("--n1-sha256", required=True)
     args = parser.parse_args()
     result = run(
         ROOT,
@@ -281,6 +290,8 @@ def main() -> None:
         args.replication,
         args.replication_review,
         args.out,
+        admission_sha256=args.admission_sha256,
+        n1_sha256=args.n1_sha256,
     )
     raise SystemExit(0 if result["status"] == "completed_pending_independent_summary_review" else 1)
 

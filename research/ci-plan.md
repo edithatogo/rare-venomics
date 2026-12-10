@@ -8,7 +8,10 @@ admission remain separate outcomes.
 ## One command from the outset
 
 Prerequisites are Git, the official rustup installation and uv **0.13.13**. From
-a complete checkout:
+a complete checkout, first prepare the pinned external privacy tooling and
+install the native hook as described below. The deep-history check uses those
+same three clone-local tooling paths, including for standalone verification.
+Then run:
 
 ```sh
 uv sync --project tools/hf-release --frozen --python 3.15.2
@@ -24,6 +27,10 @@ services, failed commands and absent generated coverage are failures. The
 default command is strict; there is no permissive profile. `--deep` adds a full
 reachable-history secret scan, including changes introduced by merge commits,
 and rejects a shallow checkout. It does not replace the central privacy guard.
+History findings use the pinned central scanner's exact reviewed-nonsecret
+registry. Counts distinguish detected, individually reviewed and still-blocking
+findings; native logs retain hashed paths. The current-source default-rule scan
+is unchanged, and staged findings remain ineligible for that history admission.
 
 The bootstrap pins Rust **1.95.0**, cargo-llvm-cov **0.8.7**, cargo-audit
 **0.23.0**, Gitleaks **8.30.1** and actionlint **1.7.12**. Native release
@@ -110,7 +117,7 @@ platform/environment; it does not claim to audit every alternate platform or
 extra recorded in the multi-platform lockfile.
 
 The separate `privacy-and-secrets` job calls the reviewed central
-Presidio/Gitleaks action at `2efdbd988064f6857795b9fa9ed4e1d08d18791d`. It
+Presidio/Gitleaks action at `57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf`. It
 preserves the standard's commit-range/full-history semantics, value-free
 findings and reported coverage gaps. Current-source Gitleaks is an additional
 local check, not a replacement for Presidio. The native pre-commit hook below
@@ -124,11 +131,25 @@ hosted privacy/dependency/provider checks remain; the native-hook replay receipt
 and logs must actually pass for the exact tree before merge. This is not
 official owner-device acceptance.
 
+The external scanner setup runs before both PR hook replay and the non-PR
+strict command, so push, merge-group, scheduled and manual routes receive the
+same pinned tooling. The native `history-secrets` check validates that external
+checkout and invokes its full-history entry. Missing, dirty or differently
+pinned tooling and scanner errors remain failures. No local allowlist or
+replacement detection policy is introduced.
+
+The 10 December 2026 pin receives central PR #408 at immutable main
+`57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf`. Its eight exact reviewed nonsecret
+receipt-label identities apply only to historical findings. The default
+current-source scan and actual staged candidate remain strict; the published
+receipt projections must be clean independently. Original proof bytes and
+failed gate receipts remain retained.
+
 ## Install the native pre-commit hook
 
 Prepare the central scanner checkout and isolated environment using its [pinned
 local
-guidance](https://github.com/edithatogo/repository-standards/blob/2efdbd988064f6857795b9fa9ed4e1d08d18791d/privacy/local-hooks.md).
+guidance](https://github.com/edithatogo/repository-standards/blob/57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf/privacy/local-hooks.md).
 Set `PRIVACY_CHECKOUT`, `PRIVACY_PYTHON` and `GITLEAKS_BIN` to their absolute
 paths outside this repository, then install:
 

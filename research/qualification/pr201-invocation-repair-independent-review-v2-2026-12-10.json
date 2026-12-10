@@ -1,0 +1,482 @@
+{
+  "adversarial_findings": [
+    "Tried internally valid but independently unapproved replacement records; caller-held digests reject them.",
+    "Tried a changed executable at the same selected launcher path; rejection occurs before native launch.",
+    "Tried differing coordinates with each side separately rebound; full feature digest comparison rejects before E3 output.",
+    "Retained historical561 producer identity while using new consumer source pins to test false reassembly requirements."
+  ],
+  "attempted_falsification": "Read both language gates and all changed invocation paths; independently compared code bodies/ASTs and accepted synthetic implementation; ran12 targeted invented boundary cases; verified source identity before/after; inspected separately executed native and local Strict receipts.",
+  "candidate_revision": {
+    "original_patch_sha256": "9476a12d0fe8ba0af42acef2c740519f6429377502073194f6c18187b0aaf214",
+    "original_repair_base": "7f454b3b81dbb7bee25e792eaa863920ec981ad0",
+    "owner_adaptation_base": "6b6f951a1f4a2fc1d44a5b7aa8afd7bf19e3ea2b",
+    "owner_adapted_patch_sha256": "5201b5291ebb7544e6e8ea0ff976f4c1b1db590a93d6bc18c0b57b8b58f3a979",
+    "uncommitted_proposal_not_live_acceptance": true
+  },
+  "decision": {
+    "actual_cohort_effects_fitted": false,
+    "blocking_code_findings": 0,
+    "full_local_Strict": "failed_unchanged_failure_pairs",
+    "live_PR_has_repairs": false,
+    "material_unresolved_code_findings": 0,
+    "n1_frozen": false,
+    "n1_semantic_adaptation": "prepared_and_clean_apply_checked_not_yet_integrated",
+    "repair_source": "accepted_for_owner_integration_at_exact_bound_bytes",
+    "scientific_admission": false
+  },
+  "decision_impact": "The repair can be integrated by the existing owner with the adapted contract. It does not complete actual method/source receiving, prospective N1 freeze or hosted integration by itself.",
+  "evidence": {
+    "author_execution_records_received": {
+      "independent-native-arithmetic-attempt01.json": {
+        "bytes": 5523,
+        "executed_by": "/root/capability_audit",
+        "read_by": "/root/design_review",
+        "sha256": "9dc4277ca769193e26c29ef6c7745d4224b6376dd057b927c612b180560f8657"
+      },
+      "native-inference-attempt01.json": {
+        "bytes": 2531,
+        "executed_by": "/root/capability_audit",
+        "read_by": "/root/design_review",
+        "sha256": "77bc206d3e59d6bd848286f42ead7087634513de93f2da221c8e7c8da673d8e3"
+      },
+      "native-named-attempt01.json": {
+        "bytes": 2659,
+        "executed_by": "/root/capability_audit",
+        "read_by": "/root/design_review",
+        "sha256": "a425990fb31233e5606adaf81eca74618a2c8f2cc97843b03588e40db81204ff"
+      },
+      "native-work/native-inference-attempt01/qualification.tsv": {
+        "bytes": 982,
+        "executed_by": "/root/capability_audit",
+        "read_by": "/root/design_review",
+        "sha256": "515c1674baaef0137ee8f844d475c05cc1255b0175dbc79cbca321a384957f8c"
+      },
+      "strict-after-artifacts/latest/receipt.json": {
+        "bytes": 20652,
+        "executed_by": "/root/capability_audit",
+        "read_by": "/root/design_review",
+        "sha256": "94158713573e36363db50bd12abb935f2995ff2976dbdf293047d19ff86896f5"
+      },
+      "strict-before-artifacts/latest/receipt.json": {
+        "bytes": 20093,
+        "executed_by": "/root/capability_audit",
+        "read_by": "/root/design_review",
+        "sha256": "156a56b0469ceb062ea5742073c2391de1d81c03424b9bd48a621a22235d61d9"
+      },
+      "targeted-independent-receiver-attempt01.json": {
+        "bytes": 423,
+        "executed_by": "/root/capability_audit",
+        "read_by": "/root/design_review",
+        "sha256": "ba50b93f6bb4b3bf8a6d42169501452143ca8e727549e95cd5f6b1a7f484322e"
+      },
+      "targeted-python-attempt01.json": {
+        "bytes": 433,
+        "executed_by": "/root/capability_audit",
+        "read_by": "/root/design_review",
+        "sha256": "65d5db1a8b77db2c1ab49b7fac6962c348397ad643ce4d25477095a2c6c95f7e"
+      }
+    },
+    "independent_local_records": {
+      "independent-targeted-tests.json": {
+        "bytes": 2713,
+        "sha256": "7ac7461bdec7d68fe07e143d00d34ba283934cdc45bc881d234b2ad17df1345a"
+      },
+      "independent-targeted-tests.log": {
+        "bytes": 2463,
+        "sha256": "488c388c5835f4b9bc6158cf852e72ca6e56c1fd9f1756e8e9f15405befb888f"
+      },
+      "original-semantic-patch-against-owner6b.log": {
+        "bytes": 152,
+        "sha256": "497134a6758c61405284deaa9a9fb38aebcfa376b5706ba06ba27bd50d97c915"
+      },
+      "owner6b-adaptation-receiving.json": {
+        "bytes": 2699,
+        "sha256": "d155d1f421171845b6067e8b19a27e031560f7877d04e845a3069d49acdc5435"
+      },
+      "owner6b-n1-semantic-applicability.json": {
+        "bytes": 1249,
+        "sha256": "7f9cde9cc5561e0c706bb3934ff215f98ad3a9848b0d775669897a1d2e17a58c"
+      },
+      "static-review.json": {
+        "bytes": 4931,
+        "sha256": "740056b6677a831d71ff7f39dd04de59acaa77e0fed6b35dd559df2c7e7795b9"
+      }
+    },
+    "independent_test_summary": {
+      "elapsed_seconds": 6.332609320001211,
+      "exit_code": 0,
+      "failures": 0,
+      "scope": "Invented process/arithmetic doubles; no native R or actual cohort execution.",
+      "skipped": 0,
+      "source_files_unchanged_after": true,
+      "tests": 12
+    },
+    "original_exact_files": [
+      {
+        "base_sha256": "f62e11053344609e9863ade546548df6bb995b536a9a557ffc304b3565c59151",
+        "bytes": 12165,
+        "git_blob": "763896136fbe0ddb82f4a6850e7c91ab0c993b99",
+        "path": "research/contracts/kabuki-native-inference-v1.md",
+        "sha256": "b8fc6c953f470c5a99cc903cc19992cbd171000e86cacf6d21ca0b468f274823"
+      },
+      {
+        "base_sha256": "fa93f5e018459d4a31d2a76c8731707cfbbc43f551b4799041bc2b91bdd002ca",
+        "bytes": 16141,
+        "git_blob": "812b35ec87cdc4f1fe20dedb6bd384f6d05ffa4b",
+        "path": "research/qualification/receivers/kabuki-export-receiver-2026-12-10.py",
+        "sha256": "923151e93f74b65dc10c19269201c7acac2138e6e4ed32f0c7b1e91ff05ca18b"
+      },
+      {
+        "base_sha256": "34e788b6d33356ed557522d0be659d9a15b4f7f01676aecbeac9ccbc1a59c677",
+        "bytes": 22377,
+        "git_blob": "e3f142cdd16930d317294eb8451bbb2222002a2f",
+        "path": "scripts/cohort_inference.py",
+        "sha256": "36ac9273d595e6a4f24b996504892a2422aba4f3b7eb77f47e10adb8878530dd"
+      },
+      {
+        "base_sha256": "7d423a280f910bfe3973712ceafce97e6d006fbcd96b0637b13a16526832a518",
+        "bytes": 11327,
+        "git_blob": "e35c70896ba13f6bcf926528ba86c89660a9df1a",
+        "path": "scripts/cohort_transfer.py",
+        "sha256": "461db9442a634fb72bdfa93e5a74b94624128393bee36243c3fcff881e756892"
+      },
+      {
+        "base_sha256": "cdb873e906dea148e2342c9059cb15f0299b0bcfbfd0696fd3847ddd35c4ecfd",
+        "bytes": 17366,
+        "git_blob": "4ff2f76c675f9da0eea344ac284c42aea5b523de",
+        "path": "scripts/native_cohort_inference.R",
+        "sha256": "1f88f00da217582bd19baed708f470553792df59294155b5d71dd628a3db3c4d"
+      },
+      {
+        "base_sha256": "f59ec6526b1966c6acefa4b6fbe1034d67840bae6864a9c3c5b1a18619b67545",
+        "bytes": 16141,
+        "git_blob": "b723c425956a745aed6503d417273313e3ac707f",
+        "path": "scripts/native_named_consumer.R",
+        "sha256": "ca3ad8e39a28d551aad500d25ce9727b0c7aec33885a7e3763ad4988b95613fd"
+      },
+      {
+        "base_sha256": "2d6f77ef8c9bebabcb6d822384190fb571913d1049cb4f13310dd1268051527a",
+        "bytes": 7673,
+        "git_blob": "599f081a5d44af583a55ff7df70e596ca5d8d40b",
+        "path": "scripts/tests/qualify_cohort_inference.py",
+        "sha256": "92642f88e0aed0312fa1ce28aa15199dbc407e6db96c201a86b82a3915df5a56"
+      },
+      {
+        "base_sha256": "ad2d4ad244aa7f46dae1e8fbf78971fdd23f4bb8014641508284e50bc3712dd5",
+        "bytes": 23557,
+        "git_blob": "339ce7a4dc11e253e03505c6f99e771e78579e9c",
+        "path": "scripts/tests/test_cohort_inference.py",
+        "sha256": "be564ce213f11b14cf3fc5435c2473a500b8a472a03211d62b1fe45c2fa84119"
+      },
+      {
+        "base_sha256": "bbe5e6bfa6049ddb0bfc29a0d7e61eae78bc9da552cce2ef333831bed88e2e75",
+        "bytes": 13206,
+        "git_blob": "98a0bf6889f8ff31876ad77ef26509797a9dcb31",
+        "path": "scripts/tests/test_cohort_transfer.py",
+        "sha256": "4649f4827bb513575e0a19f6bc1055046a72a2cbc8fd14e20dfc29c12c752813"
+      },
+      {
+        "base_sha256": null,
+        "bytes": 5463,
+        "git_blob": "52d8bce1ab32ea0597cb967c36eb60e2c44ce5ae",
+        "path": "scripts/tests/test_export_receiver_invocation.py",
+        "sha256": "f826ac5285e904f3301fef418df1989d0174d00fe8600ec73d5f17a779539c88"
+      },
+      {
+        "base_sha256": "71191fd58b8330ba62180f9f5b72a7fb98e551a6e982a4177844025970435528",
+        "bytes": 16863,
+        "git_blob": "eb77ec977440d3ac34d46418a5164e2a9043ccc7",
+        "path": "scripts/tests/test_native_cohort_inference.R",
+        "sha256": "1537099c6a22dc29eebae552111205d6dd0e09277cdcb9a092713e9fd76fca41"
+      }
+    ],
+    "owner_adapted_exact_files": [
+      {
+        "base_sha256": "79ce5d33b7c5ae6efcb038663ac76af2d3408bc25a58181b1e935fd38b8fdff9",
+        "bytes": 13402,
+        "git_blob": "3536d096b5062a960659b9b8fdd0b81b4a3c6e23",
+        "path": "research/contracts/kabuki-native-inference-v1.md",
+        "same_as_frozen_7f_repair": false,
+        "sha256": "81576b7851be6f60977063bccaebfe774833be1ddcb0bb18ff63abf488b6671a"
+      },
+      {
+        "base_sha256": "fa93f5e018459d4a31d2a76c8731707cfbbc43f551b4799041bc2b91bdd002ca",
+        "bytes": 16141,
+        "git_blob": "812b35ec87cdc4f1fe20dedb6bd384f6d05ffa4b",
+        "path": "research/qualification/receivers/kabuki-export-receiver-2026-12-10.py",
+        "same_as_frozen_7f_repair": true,
+        "sha256": "923151e93f74b65dc10c19269201c7acac2138e6e4ed32f0c7b1e91ff05ca18b"
+      },
+      {
+        "base_sha256": "34e788b6d33356ed557522d0be659d9a15b4f7f01676aecbeac9ccbc1a59c677",
+        "bytes": 22377,
+        "git_blob": "e3f142cdd16930d317294eb8451bbb2222002a2f",
+        "path": "scripts/cohort_inference.py",
+        "same_as_frozen_7f_repair": true,
+        "sha256": "36ac9273d595e6a4f24b996504892a2422aba4f3b7eb77f47e10adb8878530dd"
+      },
+      {
+        "base_sha256": "7d423a280f910bfe3973712ceafce97e6d006fbcd96b0637b13a16526832a518",
+        "bytes": 11327,
+        "git_blob": "e35c70896ba13f6bcf926528ba86c89660a9df1a",
+        "path": "scripts/cohort_transfer.py",
+        "same_as_frozen_7f_repair": true,
+        "sha256": "461db9442a634fb72bdfa93e5a74b94624128393bee36243c3fcff881e756892"
+      },
+      {
+        "base_sha256": "cdb873e906dea148e2342c9059cb15f0299b0bcfbfd0696fd3847ddd35c4ecfd",
+        "bytes": 17366,
+        "git_blob": "4ff2f76c675f9da0eea344ac284c42aea5b523de",
+        "path": "scripts/native_cohort_inference.R",
+        "same_as_frozen_7f_repair": true,
+        "sha256": "1f88f00da217582bd19baed708f470553792df59294155b5d71dd628a3db3c4d"
+      },
+      {
+        "base_sha256": "f59ec6526b1966c6acefa4b6fbe1034d67840bae6864a9c3c5b1a18619b67545",
+        "bytes": 16141,
+        "git_blob": "b723c425956a745aed6503d417273313e3ac707f",
+        "path": "scripts/native_named_consumer.R",
+        "same_as_frozen_7f_repair": true,
+        "sha256": "ca3ad8e39a28d551aad500d25ce9727b0c7aec33885a7e3763ad4988b95613fd"
+      },
+      {
+        "base_sha256": "2d6f77ef8c9bebabcb6d822384190fb571913d1049cb4f13310dd1268051527a",
+        "bytes": 7673,
+        "git_blob": "599f081a5d44af583a55ff7df70e596ca5d8d40b",
+        "path": "scripts/tests/qualify_cohort_inference.py",
+        "same_as_frozen_7f_repair": true,
+        "sha256": "92642f88e0aed0312fa1ce28aa15199dbc407e6db96c201a86b82a3915df5a56"
+      },
+      {
+        "base_sha256": "ad2d4ad244aa7f46dae1e8fbf78971fdd23f4bb8014641508284e50bc3712dd5",
+        "bytes": 23557,
+        "git_blob": "339ce7a4dc11e253e03505c6f99e771e78579e9c",
+        "path": "scripts/tests/test_cohort_inference.py",
+        "same_as_frozen_7f_repair": true,
+        "sha256": "be564ce213f11b14cf3fc5435c2473a500b8a472a03211d62b1fe45c2fa84119"
+      },
+      {
+        "base_sha256": "bbe5e6bfa6049ddb0bfc29a0d7e61eae78bc9da552cce2ef333831bed88e2e75",
+        "bytes": 13206,
+        "git_blob": "98a0bf6889f8ff31876ad77ef26509797a9dcb31",
+        "path": "scripts/tests/test_cohort_transfer.py",
+        "same_as_frozen_7f_repair": true,
+        "sha256": "4649f4827bb513575e0a19f6bc1055046a72a2cbc8fd14e20dfc29c12c752813"
+      },
+      {
+        "base_sha256": null,
+        "bytes": 5463,
+        "git_blob": "52d8bce1ab32ea0597cb967c36eb60e2c44ce5ae",
+        "path": "scripts/tests/test_export_receiver_invocation.py",
+        "same_as_frozen_7f_repair": true,
+        "sha256": "f826ac5285e904f3301fef418df1989d0174d00fe8600ec73d5f17a779539c88"
+      },
+      {
+        "base_sha256": "71191fd58b8330ba62180f9f5b72a7fb98e551a6e982a4177844025970435528",
+        "bytes": 16863,
+        "git_blob": "eb77ec977440d3ac34d46418a5164e2a9043ccc7",
+        "path": "scripts/tests/test_native_cohort_inference.R",
+        "same_as_frozen_7f_repair": true,
+        "sha256": "1537099c6a22dc29eebae552111205d6dd0e09277cdcb9a092713e9fd76fca41"
+      }
+    ],
+    "static_summary": {
+      "accepted3d_synthetic_common_region_exact": true,
+      "exact_files": 11,
+      "native_fit_body_normalized_sha256": "08b71e9f6cbf3555a015a636305b91d1e4ecea7607bd1ec61347a841ef935961",
+      "native_fit_body_unchanged": true,
+      "synthetic_region_sha256": "8de022de65a41e59fc46fdfad80d7cbcff72993db0174529211ac2539c199ded",
+      "unchanged_python_function_ASTs": 8
+    },
+    "strict_summary": {
+      "after_harness_failures": 1,
+      "after_harness_skips": 5,
+      "after_harness_tests": 438,
+      "before_after_failed_check_exit_pairs_equal": true,
+      "checks": 48,
+      "failed": 35,
+      "passed": 13,
+      "receiver_skips_resolved_in_separate_pinned_runtime": true,
+      "retained_failure": "gitleaks negative-control executable absent in this local environment"
+    }
+  },
+  "execution_mode": "actual independent single agent context with bounded invented regression execution; no simulated reviewers",
+  "findings": [
+    {
+      "claim_or_check": "Independent expected governing-record hashes",
+      "evidence": [
+        "exact file pins",
+        "independent static receiving",
+        "independent12-test receipt",
+        "separately identified author native evidence where applicable"
+      ],
+      "id": "IR-01",
+      "interpretation": "The proposed repair addresses the bounded finding at these exact bytes.",
+      "observation": "All exposed Python APIs/CLIs and native gate/run/CLI require expected admission/N1 values and compare actual record bytes before the guarded operation.",
+      "recommended_action": "Retain the caller-held invocation record and the required arguments.",
+      "role_id": "R06",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Qualified launcher identity",
+      "evidence": [
+        "exact file pins",
+        "independent static receiving",
+        "independent12-test receipt",
+        "separately identified author native evidence where applicable"
+      ],
+      "id": "IR-02",
+      "interpretation": "The proposed repair addresses the bounded finding at these exact bytes.",
+      "observation": "Python resolves and hashes the selected executable against frozen N1, launches that exact resolved path and retains its expected digest through the final input recheck.",
+      "recommended_action": "Keep the documented direct-R parent-launcher attestation limit.",
+      "role_id": "R05",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Lexical fit and synthetic regional scope",
+      "evidence": [
+        "exact file pins",
+        "independent static receiving",
+        "independent12-test receipt",
+        "separately identified author native evidence where applicable"
+      ],
+      "id": "IR-03",
+      "interpretation": "The proposed repair addresses the bounded finding at these exact bytes.",
+      "observation": "Bare global fit/region entry points are removed. Fit arithmetic is unchanged inside guarded closures; synthetic region code exactly matches accepted3d.",
+      "recommended_action": "Receive this boundary repair without promoting any private regional inference.",
+      "role_id": "R05",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Cross-study feature identity before transfer",
+      "evidence": [
+        "exact file pins",
+        "independent static receiving",
+        "independent12-test receipt",
+        "separately identified author native evidence where applicable"
+      ],
+      "id": "IR-04",
+      "interpretation": "The proposed repair addresses the bounded finding at these exact bytes.",
+      "observation": "The two rehashed full feature-table digests must agree before transfer output creation; an invented independently rebound coordinate mismatch is rejected.",
+      "recommended_action": "Hold the whole affected transfer operation; do not drop a row or shrink a BH family.",
+      "role_id": "R04",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Historical M producer compatibility",
+      "evidence": [
+        "exact file pins",
+        "independent static receiving",
+        "independent12-test receipt",
+        "separately identified author native evidence where applicable"
+      ],
+      "id": "IR-05",
+      "interpretation": "The proposed repair addresses the bounded finding at these exact bytes.",
+      "observation": "An invented sealed candidate retaining historical561 native producer identity passes with separately pinned current inference sources.",
+      "recommended_action": "Do not rewrite old no-fit receipts or rerun M solely because the inference consumer changed.",
+      "role_id": "R06",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Owner contract adaptation",
+      "evidence": [
+        "exact file pins",
+        "independent static receiving",
+        "independent12-test receipt",
+        "separately identified author native evidence where applicable"
+      ],
+      "id": "IR-06",
+      "interpretation": "The proposed repair addresses the bounded finding at these exact bytes.",
+      "observation": "All37 owner mappings and both command vectors are independently retained except the intended launcher mapping and expected-hash flags.",
+      "recommended_action": "Use the owner6b-adapted patch, not the original contract replacement.",
+      "role_id": "R05",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Four retained canonical N1 edge-case clarifications",
+      "evidence": [
+        "owner6b N1 SHA5b3bb321\u2026",
+        "original semantic advice e172e9d8\u2026",
+        "actual isolated patch applicability receipt"
+      ],
+      "id": "IR-07",
+      "interpretation": "Scientific endpoints remain valid; prospective clarification must be received at the exact final protocol before freeze.",
+      "observation": "Owner6b retains the same four wording gaps; the old patch fails clean application after prose changes. An equivalent two-section adaptation is prepared and applies cleanly.",
+      "recommended_action": "Apply/receive the bound adapted semantic patch while preserving owner LOO wording; do not add optional endpoints.",
+      "role_id": "R04",
+      "severity": "minor",
+      "status": "open"
+    }
+  ],
+  "limitations": [
+    "No new native R or full-width execution by this reviewer; author native receipts are separately attributed.",
+    "Local full Strict did not pass and is not represented as hosted current-base qualification.",
+    "Owner6b fixed-column LOO counts were read and preserved, not independently recomputed in this bounded task.",
+    "No canonical external private M checkpoint was supplied or received in this task.",
+    "Protocol semantic patch is a separate proposed file change; live6b still has the four narrow wording issues.",
+    "Review of11 frozen files does not generalize to a later owner commit without checking identity."
+  ],
+  "not_applicable": {
+    "new_clinical_or_novelty_claim": "No clinical claim, participant eligibility, method substitution or new endpoint introduced. Existing dated N0/scientific review remains separately bound."
+  },
+  "owner_n1_semantic_applicability": {
+    "actual_data_or_effects_used": false,
+    "adapted_patch": {
+      "bytes": 3553,
+      "git_apply_check_exit_code": 0,
+      "path": "n1-semantic-clarification-against-6b6f951a.patch",
+      "sha256": "a27a66b46a6e4b28e77c2f334f807e9543bff5d49c3cfac04ab34df8e0d4fe27"
+    },
+    "candidate": {
+      "bytes": 17534,
+      "git_blob": "60e9f66ef6fb4457137123362a9a772583907198",
+      "path": "n1-semantic-candidate-against-6b6f951a.md",
+      "sha256": "60ae8ee10ab66e449135f056b8f15f0ea5a24764d93791a77fc0cccdf4aafdd6"
+    },
+    "canonical_nonzero_direction_and_three_pair_Pearson_Spearman_preserved": true,
+    "exact_reviewed_wording_reused": true,
+    "only_two_semantic_sections_changed": true,
+    "optional_endpoints_added": false,
+    "original_check_log_sha256": "497134a6758c61405284deaa9a9fb38aebcfa376b5706ba06ba27bd50d97c915",
+    "original_patch_applies_cleanly": false,
+    "original_patch_check_exit_code": 1,
+    "original_semantic_patch_sha256": "6e6edf544f344f48cd2492834abb7e35304c03bdba3a5cb94f8965835f4dca66",
+    "owner_fixed_column_LOO_addition_preserved_byte_for_byte": true,
+    "owner_head": "6b6f951a1f4a2fc1d44a5b7aa8afd7bf19e3ea2b",
+    "owner_n1_sha256": "5b3bb321969a6391a1ccafc2d705045de0a1c02e0e6921a7b4f850fba8d6e548",
+    "tracked_paths_changed": false
+  },
+  "paired_markdown": {
+    "bytes": 5812,
+    "path": "pr201-invocation-repair-independent-review-v2-2026-12-10.md",
+    "sha256": "6c5882ec5d0719b5a243627c0d5d08dc1d79896de453cf40341ef17d3d85c1e8"
+  },
+  "remote_mutations": false,
+  "review_id": "pr201-invocation-repair-independent-review-v2-2026-12-10",
+  "reviewed_on": "2026-12-10",
+  "reviewers": [
+    {
+      "agent_context": "/root/design_review",
+      "canonical_N1_author": false,
+      "prior_work_disclosed": "Earlier source/assay/design/primary-M review and authorship of the alternative prospective endpoints/semantic clarification. No private data revisited in this review.",
+      "repair_author": false,
+      "roles": [
+        "R04",
+        "R05",
+        "R06"
+      ]
+    }
+  ],
+  "schema_version": 2,
+  "scope": "Independent exact-source review of the11-file invocation repair, ten unchanged code/test files inherited into owner6b and its separately adapted contract; includes applicability of previously reviewed narrow N1 semantic advice.",
+  "strongest_alternative_explanation": "Internally consistent record chains alone could validate whichever records were present, and separate per-study feature pins could still permit a same-ID coordinate mismatch. The explicit external invocation hashes and cross-study equality close these specific boundaries without changing the numerical estimator.",
+  "timezone": "Australia/Brisbane",
+  "tracked_files_modified": false,
+  "workflow_id": "rare-venomics-agentic-panel-v2"
+}

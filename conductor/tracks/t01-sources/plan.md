@@ -1,5 +1,11 @@
 # T01 — initial intake and remaining admission work
 
+**10 December status:** selected40 admission is complete for the exact
+canonical first-CpG route; broader source and consumer work remains open.
+The newly completed items below are scoped to that frozen route, as
+received in the [canonical history][canonical-history]. New sources or
+changed methods repeat their applicable checks.
+
 - [x] **T01.01a:** Build an initial accession register, including paired
   platform references and explicit prior-use edges. This is a seed inventory,
   not an exhaustive count of rare-disease cohorts.
@@ -21,18 +27,21 @@
   study-data reuse; replay the 341-record KMT2D review inventory through the
   existing contract. [Actual source
   receipt](../../../research/qualification/t01-cohort-curation-2026-11-23.md):
-  257 held, 84 review-scope exclusions, zero admitted. This does not close
-  T01.03b.
-- [ ] **T01.03b:** Freeze the actual molecular subset, participant/control
-  independence and covariate-complete analysis manifest. No blanket acceptance
-  of all clinically labelled Kabuki cases.
+  257 held, 84 review-scope exclusions, zero admitted at that historical
+  cutoff. Later selected40 admission is separately received under T01.03b.
+- [x] **T01.03b:** Freeze the actual molecular subset, participant/control
+  independence and covariate-complete analysis manifest. The canonical
+  `2c115de6` / `b58b8eda` selected40 route is received at the accepted
+  source-reported independence tier; unavailable identifiers stay unknown.
+  This does not admit all clinically labelled Kabuki cases.
 - [x] **T01.04:** Map verified prior studies to datasets and revise the
   platform/network novelty claims; retain unverified edges explicitly.
 - [x] **T01.05a:** Download GSE97362, GSE116300 and GSE218186 raw archives;
   record exact byte counts/SHA-256, TAR structure, paired channels and IDAT
   headers.
-- [ ] **T01.05b:** Perform scientific sample/probe QC with the selected
-  qualified preprocessing route; qualify new sources when selected.
+- [x] **T01.05b:** Perform scientific sample/probe QC with the selected
+  qualified preprocessing route. The canonical selected40 decision is
+  received; all 17 numerical flags remain. Qualify new sources when selected.
 - [x] **T01.06a:** Review source use/distribution notices and document the
   institutional exemption/review route.
 - [x] **T01.06b:** Record the owner's 8 December confirmation that an
@@ -44,8 +53,10 @@
   remain separate; changed uses are not automatically included.
 - [x] **T01.07a:** Execute a bounded PubMed/OpenAlex/Europe PMC prior-art review
   and create the weekly literature watch.
-- [ ] **T01.07b:** Execute and freeze analysis-specific N1 immediately before
-  E2/E3. The current source review is not a frozen scientific protocol.
+- [x] **T01.07b:** Execute and freeze analysis-specific N1 immediately before
+  E2/E3. Canonical protocol `86911df6` and all three model-specific record
+  pairs were frozen at 07:25:28 UTC and independently received before fitting.
+  Later source/protocol work does not alter those original records.
 - [x] **T01.08a:** Reuse the existing HF full MONDO snapshot and official
   HPO/HPOA release; actual bytes and hashes match official release metadata.
 - [ ] **T01.08b:** Qualify selected Orphadata/MedGen or other products when an
@@ -63,13 +74,14 @@
   assigned. See the [receiving
   receipt](../../../research/qualification/ontology-context-2026-11-24.md);
   parent admission remains open.
-- [ ] **T01.09b:** Qualify only the selected analysis's required manifest/build
+- [x] **T01.09b:** Qualify only the selected analysis's required manifest/build
   and gene/region reference joins, then pathway, transcript, SO or regulatory
   annotations when a concrete consuming estimand requires them. The bounded
   five-gene HGNC binding is implemented and tested through the existing
   `ontology-context` consumer; batch C2 links its actual evidence and remaining
-  receiving gates. It does not complete platform/build/transcript qualification
-  or this parent task. Follow the [resource
+  receiving gates. The selected first-CpG HM450 assets are qualified;
+  platform/build/transcript extensions activate only for their actual consumer.
+  Follow the [resource
   priorities](../../../research/resources-hosting-reuse.md#ontology-and-annotation-priorities)
   for evidence, protein, reaction/metabolite and cross-species extensions. Each
   selected source needs a consumer, rights/version/hash receipt and actual
@@ -87,14 +99,18 @@ The [ontology-context receipt, updated 25
 November](../../../research/qualification/ontology-context-2026-11-24.md)
 records verified Uberon/CL/Reactome source bytes, accepted Rust catalogue replay
 and the separately received native synthetic Reactome operation. T01.09a is
-complete for metadata context; T01.02b/.09b remain open for qualified
-participant and selected scientific consumers. Merged-main verification is
+complete for metadata context; T01.02b and additional selected consumers
+retain their own qualification. T01.09b is now complete for the canonical
+first-CpG HM450 assets only. Merged-main verification is
 recorded separately in the receipt. No clinical admission or demonstrated
-ontology benefit follows from source or synthetic tests. T01.05b remains held
-for actual scientific cohort QC. The bounded canonical negative-control
-correction in [PR #24](https://github.com/edithatogo/rare-omics-atlas/pull/24)
-passed technical qualification; the unrelated fixture still fails the
-prospective 95% rule. No clinical or device acceptance follows.
+ontology benefit follows from source or synthetic tests. T01.05b retains its
+scientific admission scope. The bounded canonical negative-control correction
+in [PR #24](https://github.com/edithatogo/rare-omics-atlas/pull/24) passed
+technical qualification; its unrelated fixture failed the historical,
+unaccepted 95% proposal. That proposal is not a cohort-admission threshold.
+The selected40 QC, assay adjudication and primary M receiving below are now
+complete at their stated technical scopes. Separate canonical scientific
+admission is now received; its record does not change those no-fit receipts.
 
 ## Next executable batches
 
@@ -778,16 +794,54 @@ for 13 assays. No zero was imputed as a measured signal or conversion fraction.
 The [actual subsequent design invocation](../../../research/qualification/t01-component-post-qc-design-2026-12-10.json)
 exited zero. [Independent source and matrix receiving](../../../research/qualification/selected40-post-qc-design-independent-review-v2-2026-12-10.md)
 reconstructed all 126 full and leave-one-out matrices and matched every reported
-field. The 11+11 and 9+9 primary models have rank/residual-df 7/15 and 6/12;
-all 22 and 18 primary leave-one-out checks pass. Both Brazilian position
-sensitivities are full-sample ready but each retains one nonestimable omission
-out of 18. This limitation remains in the prospective method review.
+field. Those omission checks rebuilt observed factor levels. The 11+11 and 9+9
+full primary models have rank/residual-df 7/15 and 6/12; the original 22/22 and
+18/18 rebuilt-level primary readiness is not fixed-column readiness. Both
+Brazilian position sensitivities are full-sample ready but each retains one
+nonestimable omission out of 18. The separate fixed-column result below retains
+the additional discovery fragility without changing assay dispositions.
 
 [PR #195](https://github.com/edithatogo/rare-venomics/pull/195) is the sole
-private M/design implementation path after identical duplicate #196 was closed.
-Recreate the actual design against its integrated helper using the unchanged
-frozen assay decisions before one actual private M-family receiving run.
-Preserve all fixed-family rows and literal M/NA tokens in separate study
-bundles, with no effect fitting. Selected-method qualification, final dated N1
-and scientific/sample admission remain open. Initial adjudication and held
-design receipts are historical evidence, not overwritten decisions.
+accepted private M/design implementation path after identical duplicate #196
+was closed. The fresh integrated design `0fa72b4d` and primary no-fit M receipt
+`b62ca362` have now completed against the unchanged `b86587b0` assay decisions.
+[Independent receiving](../../../research/qualification/selected40-primary-m-independent-review-v2-2026-12-10.json)
+checked all 16,358,640 literal M/NA cells and 817,932 study-feature audit rows.
+
+The [independent fixed-column review](../../../research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.json)
+of the same six sealed `b86587b0` / `0fa72b4d` designs reports discovery
+readiness of 21/22 for primary and 20/22 for each position model; replication
+readiness is 18/18 for primary and 17/18 for each position model. The discovery
+case contrast remains estimable in all 22 omissions despite the rank failures.
+Exact rational and SVD checks agree across all 126 full/omission matrices.
+These are structural diagnostics, not effects or a new sample-exclusion rule.
+
+The interrupted first primary attempt and the later
+[array-row native exit 137](../../../research/qualification/selected40-array-row-M-failed-attempt-2026-12-10.json)
+remain preserved; no row-plus-column M job ran on this `b86587b0` lineage.
+Its candidate receipts retain false admission and effect flags.
+
+## 10 December — canonical admission and discovery history received
+
+The [canonical history][canonical-history] independently receives control
+metadata for the separate `2c115de6` / `b58b8eda` lineage. All three no-fit
+candidate receipts exist. The final scientific decision `9d94b4e9`, actual
+three-model N1/admission pairs and independent receiving `a805cc2c` complete
+selected40 research admission under protocol `86911df6` and exact main
+`7007811e`. The freeze occurred at 07:25:28 UTC before discovery execution.
+Source-reported independence, unknown identifiers and all stated limitations
+remain unchanged; no extra institutional or device permission is invented.
+
+Primary discovery completed and was independently received for that model.
+Two array-row discovery attempts failed with native exit 137 and unknown
+partial-fit state. Row-plus-column discovery was not observed at the receipt
+cutoff. All six discovery cells and selections must be received before
+replication. This history reports metadata, not effects or selection values.
+
+The old-source admission does not qualify PR202's changed source. Its exact
+source/workload receiving and execution binding remain separate. Broader T01
+sources, participant semantic consumers and conditional reference extensions
+remain open. Preserve the historical 341-assay ledger, original no-fit flags,
+all 17 screening flags and both leave-one-out diagnostic conventions.
+
+[canonical-history]: ../../../research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json
