@@ -1,15 +1,18 @@
 {
   "track_id": "T02",
   "title": "Kabuki cohort/pathway reproducibility",
-  "status": "planned",
-  "implementation_authorized": false,
-  "owner": null,
-  "evidence": [],
+  "status": "in_progress",
+  "implementation_authorized": true,
+  "owner": "root",
+  "evidence": [
+    "research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json",
+    "research/qualification/kabuki-cpg-completion-2026-12-10.json"
+  ],
   "publication_target": "E2/E3 in default P1: Molecular Syndromology; backup European Journal of Medical Genetics. Other clinical routes depend on the established question.",
   "dependencies": [
     "T01.analysis_admission",
     "T07.selected_backend",
     "T02.ready"
   ],
-  "dependency_note": "Apply separate data/method admission and N0/N1 for this experiment; optional ports are not required."
+  "dependency_note": "The authorized selected CpG comparison uses its received data/method admission and frozen N1. Wider regional, pathway and P1 work remains separate; optional ports are not required. Conductor dependencies.json owns milestone readiness."
 }

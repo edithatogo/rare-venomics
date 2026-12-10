@@ -13,9 +13,16 @@ establish a universal rare-disease result.
 
 ## Scientific / governance boundary
 
-The owner authorises scientific preparation, cohort resolution and the required
-implementation. Disease-conditioned inference has not started and still requires
-the admitted cohort, selected production method and frozen N1. Any
+The owner authorises completion of the admitted, frozen Kabuki CpG discovery
+and replication comparison. Its selected CpG execution and independent receiving
+are complete under the [governing N1](../t07-backend-qualification/n1.md), with
+[aggregate results and explicit limits](../../../research/qualification/kabuki-cpg-completion-2026-12-10.md).
+The selected CpG work is grouped under `WP-KABUKI-CPG-01`, linked to
+[issue #15](https://github.com/edithatogo/rare-venomics/issues/15); the work-package
+record distinguishes execution from repository delivery. Wider regional,
+pathway and P1 work retains its separate acceptance criteria. The actual N2
+disposition retains a reproducibility benchmark and establishes no standalone
+manuscript or clinical signature claim. Any
 source-dependent assertion requires independently verifiable evidence. Follow
 `conductor/workflow.md` and Ponytail decisions. Record exploratory biological
 findings as exploratory; predeclare the selection/validation process rather than
@@ -51,8 +58,11 @@ promise a publication.
   Record source-reported versus directly verified evidence; restrict or hold a
   materially unresolved overlap claim. Do not infer unrelated people solely from
   unique assay labels.
-- Discovery features, regions/pathways and evaluation metrics frozen before test
-  effects are inspected; replication uses the held-out cohort's own controls.
+- Discovery CpG selections and evaluation metrics frozen and independently
+  received before test effects are inspected; replication uses the held-out
+  cohort's own controls. A later regional or pathway analysis requires its own
+  frozen membership, selected method and admission before the corresponding
+  replication effects are used.
 - Effect sizes, multiple-testing rules and caveats preserved; nonsignificance
   not misreported as absence.
 - A distinct clinically interpretable result, useful failure boundary or
