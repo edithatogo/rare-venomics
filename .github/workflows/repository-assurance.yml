@@ -162,7 +162,7 @@ jobs:
             --format cyclonedx-json --output "$RUNNER_TEMP/publisher-pip-audit.cyclonedx.json"
       - name: Inventory the actual frozen publisher runtime with package identities
         id: runtime-sbom
-        uses: ./.github/actions/publisher-runtime-sbom
+        uses: edithatogo/rare-venomics/.github/actions/publisher-runtime-sbom@1cd424841dfd866950f5cef5c6ce0a1f33a1b57e
         with:
           output-directory: ${{ runner.temp }}/publisher-sbom
           source-revision: ${{ github.sha }}
