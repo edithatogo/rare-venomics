@@ -171,14 +171,36 @@ privacy, dependency, coverage and specialized health/SAST/workflow checks.
 The accepted central assurance pin is
 `fa7e62a63b4b703fd98df248b8c226c163ec709c`.
 
-This package now integrates that actual receiving main. Its five current control
-documents intentionally supersede the formatting of older policy; their exact
-originals and the remaining parent evidence are retained. The
+PR202 subsequently merged at `70036e3cd57199d976113ef292e2fea863ded91b`,
+receiving head `7d96a12f2f7621c40c60f18b7cb07663837bf917` and tree
+`c112351284e5f8675f88da6fd296dafe077169a2`. Its source owner reconciled the
+[canonical admission and discovery
+history](../canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json)
+and retained the original protocol, failed attempts and separate lineages. This
+package receives that graph unchanged and regenerates its track view; the
+maintenance work makes no new scientific determination.
+
+The accepted central history scanner is pinned at
+`57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf`. The [current CI
+contract](../../ci-plan.md) receives its validated full-history route while
+retaining strict current-source and staged checks. Our intervening `f61afbb1`
+run passed 43 Strict checks but failed the older raw history scan on eight
+historical metadata labels; that failure remains an actual failed observation.
+The current package must qualify with the received scanner and its own exact
+source, rather than relabelling that run.
+
+PR203 then merged at `53865d90d6943d323cc68c7b06a48caf86a44eca`. Its 23
+source-delivery paths do not overlap this package. They are preserved exactly
+from that received main, as are the canonical graph and scanner integration.
+
+The reviewed integration incorporates main `53865d90`. Its concise control
+documents receive the updated operating contract; original source and review
+bindings remain in their immutable parent history. The earlier
 [post-receiving ownership snapshot](receiving-open-prs.json) recorded PR188's
-numerical scope and PR202's separate native invocation repairs. At that
-snapshot's cutoff, neither overlapped this package's writer reservations.
-Provider observations are dated inputs, not enduring locks; recheck live heads
-and conflicts before final integration.
+numerical scope and PR202's then-separate invocation repairs. At that snapshot's
+cutoff, neither overlapped this package's writer reservations. Provider
+observations are dated inputs, not enduring locks; recheck live heads and
+conflicts before final integration.
 
 The package remains in review until its own exact current-base hosted gates
 and receiving checks are observed. Parent success cannot substitute for those

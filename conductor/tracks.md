@@ -99,7 +99,7 @@ Prerequisites: `T00.context`.
 
 ## `T01.analysis_admission`
 
-Recorded status: pending.
+Recorded status: complete.
 
 Prerequisites: `T01.initial_intake`, `T01.institutional_classification`,
 `T01.reference_assets`, `T07.technical_preprocessing`.
@@ -124,7 +124,7 @@ Prerequisites: `T00.strict_code`, `T08.api_catalogue`.
 
 ## `T01.reference_assets`
 
-Recorded status: in_progress.
+Recorded status: complete.
 
 Prerequisites: `T00.context`.
 
@@ -142,13 +142,13 @@ Prerequisites: `T00.strict_code`, `T01.sample_contract`.
 
 ## `T02.ready`
 
-Recorded status: pending.
+Recorded status: complete.
 
 Prerequisites: `T01.analysis_admission`, `T07.selected_backend`.
 
 ## `T02.results`
 
-Recorded status: planned.
+Recorded status: in_progress.
 
 Prerequisites: `T02.ready`.
 
@@ -214,7 +214,7 @@ Prerequisites: `T00.context`, `T08.api_catalogue`.
 
 ## `T07.consumer_contract`
 
-Recorded status: in_progress.
+Recorded status: complete.
 
 Prerequisites: `T00.strict_code`, `T07.selected_contract`.
 
@@ -244,19 +244,19 @@ Prerequisites: `T00.context`, `T00.strict_code`.
 
 ## `T07.protocol_freeze`
 
-Recorded status: pending.
+Recorded status: complete.
 
 Prerequisites: `T01.analysis_admission`, `T07.selected_contract`.
 
 ## `T07.selected_backend`
 
-Recorded status: pending.
+Recorded status: complete.
 
 Prerequisites: `T00.hosted_ci`, `T07.consumer_contract`, `T07.protocol_freeze`.
 
 ## `T07.selected_contract`
 
-Recorded status: in_progress.
+Recorded status: complete.
 
 Prerequisites: `T00.context`.
 
@@ -268,7 +268,7 @@ Prerequisites: `T00.strict_code`, `T07.fresh_reference`.
 
 ## `T07.technical_preprocessing`
 
-Recorded status: pending.
+Recorded status: complete.
 
 Prerequisites: `T00.hosted_ci`, `T01.reference_assets`, `T07.selected_contract`.
 

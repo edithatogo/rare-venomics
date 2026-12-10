@@ -1,0 +1,416 @@
+{
+  "schema_version": 1,
+  "review_id": "selected40-fixed-column-loo-independent-addendum-2026-12-10",
+  "review_date": "2026-12-10",
+  "reviewer_context": "/root/design_review",
+  "status": "fixed_column_n1_claims_independently_verified_on_sealed_b865_designs",
+  "scope": "Fixed-column leave-one-out algebra on six previously sealed full post-QC designs; no M or outcomes.",
+  "canonical_n1": {
+    "revision": "7007811eab870dcc61aef0c093045e79de93a59d",
+    "path": "conductor/tracks/t07-backend-qualification/n1.md",
+    "bytes": 16818,
+    "sha256": "5b3bb321969a6391a1ccafc2d705045de0a1c02e0e6921a7b4f850fba8d6e548"
+  },
+  "lineage": {
+    "sealed_six_designs": {
+      "bytes": 379235,
+      "sha256": "3a849ff18ab81c84fa7fc18e5a4a5385c2a0373f41e6157fe2151beca7f8a8e6"
+    },
+    "original_independent_receiver": {
+      "bytes": 12828,
+      "sha256": "459de4f528a3012b48c38a7a6275ff5f7907249393cf3af7aeaac431ff03392c"
+    },
+    "old_design_receipt": {
+      "bytes": 3008,
+      "sha256": "105f6ced47d41053d0739b3d37d0ec7697a146c5604eaf0a37ac6b04c04193cb"
+    },
+    "fresh_design_receipt": {
+      "bytes": 3008,
+      "sha256": "0fa72b4dd82e2e66ba2814be1217ae9462d4ad5cce38493c3b2d9bd00b4796a9"
+    },
+    "frozen_adjudication": {
+      "bytes": 68414,
+      "sha256": "b86587b01bffe44e9a71ba930929679d058bc2d9c46634a453af2d556c22a65a"
+    },
+    "integrated_design_helper": {
+      "bytes": 11081,
+      "sha256": "b9bbad7e63a77db15f498d73ea1cc3ecadfe8b654e2c7c140ec0b40f478d78d9"
+    }
+  },
+  "fresh_vs_old_design_only_changed_field": "receiver.script_sha256",
+  "historical_review": {
+    "path": "research/qualification/selected40-post-qc-design-independent-review-v2-2026-12-10.json",
+    "method": "Independently rebuilt observed factor levels after every deletion; its reported discovery readiness 22/22 for all three models is retained as valid for that method.",
+    "unchanged": true
+  },
+  "method": {
+    "columns": "Kept all original full-design columns and their order; removed one row only.",
+    "rank": "NumPy SVD with absolute numerical tolerance 1e-10, cross-checked against exact rational rank on integer matrices.",
+    "case_estimability": "Projection of the original case unit-vector into retained design row space; cross-checked by exact rank of the matrix with that contrast appended.",
+    "readiness": "Full column rank, case estimable, >=2 observations per arm and residual df=n-rank>=5; unchanged existing policy."
+  },
+  "matrix_assessments": 126,
+  "full_designs": 6,
+  "single_row_deletions": 120,
+  "results": [
+    {
+      "series": "GSE97362",
+      "model": "primary",
+      "retained_samples": 22,
+      "full_design": {
+        "rows": 22,
+        "columns": 7,
+        "rank": 7,
+        "residual_df": 15,
+        "cases": 11,
+        "controls": 11,
+        "case_estimable": true,
+        "full_column_rank": true,
+        "both_arms_at_least_two": true,
+        "residual_df_at_least_five": true,
+        "ready": true
+      },
+      "loo_fixed_column_ready": 21,
+      "loo_fixed_column_case_estimable": 22,
+      "loo_full_column_rank": 21,
+      "loo_both_arms_at_least_two": 22,
+      "loo_residual_df_at_least_five": 22,
+      "loo_rebuilt_level_ready_historical": 22,
+      "loo_rebuilt_level_case_estimable_historical": 22,
+      "loo_rank_df_distributions": [
+        {
+          "rank": 6,
+          "residual_df": 15,
+          "case_estimable": true,
+          "ready": false,
+          "zero_nuisance_columns": 1,
+          "omissions": 1
+        },
+        {
+          "rank": 7,
+          "residual_df": 14,
+          "case_estimable": true,
+          "ready": true,
+          "zero_nuisance_columns": 0,
+          "omissions": 21
+        }
+      ],
+      "canonical_n1_counts_match": true
+    },
+    {
+      "series": "GSE97362",
+      "model": "array_row",
+      "retained_samples": 22,
+      "full_design": {
+        "rows": 22,
+        "columns": 12,
+        "rank": 12,
+        "residual_df": 10,
+        "cases": 11,
+        "controls": 11,
+        "case_estimable": true,
+        "full_column_rank": true,
+        "both_arms_at_least_two": true,
+        "residual_df_at_least_five": true,
+        "ready": true
+      },
+      "loo_fixed_column_ready": 20,
+      "loo_fixed_column_case_estimable": 22,
+      "loo_full_column_rank": 20,
+      "loo_both_arms_at_least_two": 22,
+      "loo_residual_df_at_least_five": 22,
+      "loo_rebuilt_level_ready_historical": 22,
+      "loo_rebuilt_level_case_estimable_historical": 22,
+      "loo_rank_df_distributions": [
+        {
+          "rank": 11,
+          "residual_df": 10,
+          "case_estimable": true,
+          "ready": false,
+          "zero_nuisance_columns": 1,
+          "omissions": 2
+        },
+        {
+          "rank": 12,
+          "residual_df": 9,
+          "case_estimable": true,
+          "ready": true,
+          "zero_nuisance_columns": 0,
+          "omissions": 20
+        }
+      ],
+      "canonical_n1_counts_match": true
+    },
+    {
+      "series": "GSE97362",
+      "model": "array_row_column",
+      "retained_samples": 22,
+      "full_design": {
+        "rows": 22,
+        "columns": 13,
+        "rank": 13,
+        "residual_df": 9,
+        "cases": 11,
+        "controls": 11,
+        "case_estimable": true,
+        "full_column_rank": true,
+        "both_arms_at_least_two": true,
+        "residual_df_at_least_five": true,
+        "ready": true
+      },
+      "loo_fixed_column_ready": 20,
+      "loo_fixed_column_case_estimable": 22,
+      "loo_full_column_rank": 20,
+      "loo_both_arms_at_least_two": 22,
+      "loo_residual_df_at_least_five": 22,
+      "loo_rebuilt_level_ready_historical": 22,
+      "loo_rebuilt_level_case_estimable_historical": 22,
+      "loo_rank_df_distributions": [
+        {
+          "rank": 12,
+          "residual_df": 9,
+          "case_estimable": true,
+          "ready": false,
+          "zero_nuisance_columns": 1,
+          "omissions": 2
+        },
+        {
+          "rank": 13,
+          "residual_df": 8,
+          "case_estimable": true,
+          "ready": true,
+          "zero_nuisance_columns": 0,
+          "omissions": 20
+        }
+      ],
+      "canonical_n1_counts_match": true
+    },
+    {
+      "series": "GSE116300",
+      "model": "primary",
+      "retained_samples": 18,
+      "full_design": {
+        "rows": 18,
+        "columns": 6,
+        "rank": 6,
+        "residual_df": 12,
+        "cases": 9,
+        "controls": 9,
+        "case_estimable": true,
+        "full_column_rank": true,
+        "both_arms_at_least_two": true,
+        "residual_df_at_least_five": true,
+        "ready": true
+      },
+      "loo_fixed_column_ready": 18,
+      "loo_fixed_column_case_estimable": 18,
+      "loo_full_column_rank": 18,
+      "loo_both_arms_at_least_two": 18,
+      "loo_residual_df_at_least_five": 18,
+      "loo_rebuilt_level_ready_historical": 18,
+      "loo_rebuilt_level_case_estimable_historical": 18,
+      "loo_rank_df_distributions": [
+        {
+          "rank": 6,
+          "residual_df": 11,
+          "case_estimable": true,
+          "ready": true,
+          "zero_nuisance_columns": 0,
+          "omissions": 18
+        }
+      ],
+      "canonical_n1_counts_match": true
+    },
+    {
+      "series": "GSE116300",
+      "model": "array_row",
+      "retained_samples": 18,
+      "full_design": {
+        "rows": 18,
+        "columns": 11,
+        "rank": 11,
+        "residual_df": 7,
+        "cases": 9,
+        "controls": 9,
+        "case_estimable": true,
+        "full_column_rank": true,
+        "both_arms_at_least_two": true,
+        "residual_df_at_least_five": true,
+        "ready": true
+      },
+      "loo_fixed_column_ready": 17,
+      "loo_fixed_column_case_estimable": 17,
+      "loo_full_column_rank": 17,
+      "loo_both_arms_at_least_two": 18,
+      "loo_residual_df_at_least_five": 18,
+      "loo_rebuilt_level_ready_historical": 17,
+      "loo_rebuilt_level_case_estimable_historical": 17,
+      "loo_rank_df_distributions": [
+        {
+          "rank": 10,
+          "residual_df": 7,
+          "case_estimable": false,
+          "ready": false,
+          "zero_nuisance_columns": 0,
+          "omissions": 1
+        },
+        {
+          "rank": 11,
+          "residual_df": 6,
+          "case_estimable": true,
+          "ready": true,
+          "zero_nuisance_columns": 0,
+          "omissions": 17
+        }
+      ],
+      "canonical_n1_counts_match": true
+    },
+    {
+      "series": "GSE116300",
+      "model": "array_row_column",
+      "retained_samples": 18,
+      "full_design": {
+        "rows": 18,
+        "columns": 12,
+        "rank": 12,
+        "residual_df": 6,
+        "cases": 9,
+        "controls": 9,
+        "case_estimable": true,
+        "full_column_rank": true,
+        "both_arms_at_least_two": true,
+        "residual_df_at_least_five": true,
+        "ready": true
+      },
+      "loo_fixed_column_ready": 17,
+      "loo_fixed_column_case_estimable": 17,
+      "loo_full_column_rank": 17,
+      "loo_both_arms_at_least_two": 18,
+      "loo_residual_df_at_least_five": 18,
+      "loo_rebuilt_level_ready_historical": 17,
+      "loo_rebuilt_level_case_estimable_historical": 17,
+      "loo_rank_df_distributions": [
+        {
+          "rank": 11,
+          "residual_df": 6,
+          "case_estimable": false,
+          "ready": false,
+          "zero_nuisance_columns": 0,
+          "omissions": 1
+        },
+        {
+          "rank": 12,
+          "residual_df": 5,
+          "case_estimable": true,
+          "ready": true,
+          "zero_nuisance_columns": 0,
+          "omissions": 17
+        }
+      ],
+      "canonical_n1_counts_match": true
+    }
+  ],
+  "interpretation": {
+    "full_cohort_designs_unchanged_and_ready": true,
+    "discovery_fixed_column_failure": "Deleting one discovery row in the primary design, or one of two rows in each position model, leaves one all-zero nuisance column. The full column set is rank-deficient even though the case contrast remains estimable.",
+    "replication_fixed_column_failure": "The one failing omission in each replication position model is rank-deficient and its case contrast is not estimable; it has no all-zero design column.",
+    "arm_or_df_threshold_failures": 0,
+    "earlier_result_not_an_error": "The earlier diagnostic changes the nuisance coding by rebuilding observed levels; the current N1 keeps the full column set. These are distinct, reproducible diagnostics.",
+    "scientific_policy_changed": false,
+    "omissions_are_diagnostics_not_new_sample_exclusions": true
+  },
+  "execution": {
+    "attempt": 1,
+    "exit_code": 0,
+    "elapsed_seconds": 0.2504135460003454,
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "failures": [],
+    "svd_exact_rational_rank_and_contrast_agreement": "all 126 matrices",
+    "source_and_input_pins_unchanged_after": true,
+    "receiver_sha256": "b0f71d97f883963e9375d0de275926192c8dc524675913069e35e4c7e28a67bd"
+  },
+  "current_state_clarifications": [
+    {
+      "file": "conductor/dependencies.json",
+      "frozen_proposal_sha256": "f537e8d70a88e7b5b991348c6ad09d34fdf65ac390a2abe328b0902c00ad7163",
+      "node_scope_ids": [
+        "T01.analysis_admission",
+        "T07.selected_contract",
+        "T07.technical_preprocessing",
+        "T07.consumer_contract",
+        "T07.protocol_freeze"
+      ],
+      "current_text": "all 40 primary leave-one-out designs ready.",
+      "successor_text": "the original level-rebuilding diagnostic reports 40/40 primary leave-one-out designs ready. A separate check keeping the full-design columns fixed reports discovery readiness 21/22, 20/22, 20/22 and replication readiness 18/18, 17/18, 17/18 (primary, row, row-plus-column). The case contrast remains estimable in all 22 discovery omissions for each model. See research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.json.",
+      "action": "Qualify the historical diagnostic and add the fixed-column result; preserve full-cohort readiness, all statuses, requirements and remaining Brazilian sensitivity wording."
+    },
+    {
+      "file": "conductor/tracks/t02-kabuki/plan.md",
+      "frozen_proposal_sha256": "e9609a806880e18a71d52a8e4991cfed459c2124d245022da7d9a1075056f6d1",
+      "locations": [
+        "Current-state bullet at lines 79-82",
+        "Completed QC/design section at lines 311-313"
+      ],
+      "current_claim": "Both primary designs and all/every primary leave-one-out checks are received/ready without specifying how factor levels are handled.",
+      "successor_text": "Both full-cohort primary sex/chip designs are ready. The original all-primary-LOO result rebuilds observed factor levels after each omission. Independent checking with the full-design columns fixed gives discovery readiness 21/22 primary and 20/22 for each position model; replication readiness is 18/18 primary and 17/18 for each position model. Discovery case estimability remains 22/22 for all models. Preserve both scopes and link the fixed-column addendum.",
+      "action": "Use a successor clarification, leaving historical receipts unchanged and no new sample decision or scientific gate."
+    },
+    {
+      "file": "conductor/tracks/t02-kabuki/index.md",
+      "frozen_proposal_sha256": "9653cbd9ecf96383f8c094b81f43aa3e03bc8e99e7b05807a0f83dfccc039fd1",
+      "action": "No LOO-specific correction required: this snapshot says post-QC design review completed and makes no universal LOO-readiness claim. An addendum link may be added with the normal current-state update."
+    }
+  ],
+  "decision": {
+    "n1_count_discrepancies": 0,
+    "keep_canonical_n1_endpoint_choices": true,
+    "full_cohort_admission_unchanged": true,
+    "assay_decisions_changed": false,
+    "m_files_opened": false,
+    "effects_fitted": false,
+    "scientific_admission_issued": false,
+    "n1_frozen": false
+  },
+  "limitations": [
+    "The six full designs are the previously sealed independent reconstruction of the exact post-QC source and covariates; the original producer persisted summary receipts rather than matrix files.",
+    "This new audit did not repeat the original source rejoin. It verified the sealed matrix/receiver hashes, old and fresh design receipts, frozen adjudication and integrated helper before and after the calculation.",
+    "The private canonical PR201 2c115de6/b58b8eda lineage was not accessed. Agreement with its public N1 counts does not relabel or independently receive its private M candidates.",
+    "No M values, missingness masks, per-feature model fits, leave-one-out effects, scientific endpoints or outcomes were inspected.",
+    "The numerical rank tolerance is an implementation check cross-verified against exact integer algebra; no new screening or scientific decision threshold was introduced."
+  ],
+  "private_receiving": {
+    "governed_locator": "fixed-column-loo-independent.private.json in the private fixed-column LOO receiving checkpoint",
+    "bytes": 118659,
+    "sha256": "cb0b0646018b0cac45891235805488f6d1d02f18e910fdf6c5b6ff9ed034bac2"
+  },
+  "supporting_files": [
+    {
+      "path": "private-fixed-column-loo-independent-2026-12-10/verify_fixed_loo.py",
+      "bytes": 9946,
+      "sha256": "b0f71d97f883963e9375d0de275926192c8dc524675913069e35e4c7e28a67bd"
+    },
+    {
+      "path": "private-fixed-column-loo-independent-2026-12-10/attempt-01.log",
+      "bytes": 7274,
+      "sha256": "4d27980a3c31e3f487e4ef97fb38d22ee0793b884ec9cb85e0f5dacc0127bccf"
+    }
+  ],
+  "reviewed_current_state_inputs": [
+    {
+      "path": "integration-handoff-2026-12-10/graph-current-state/conductor/dependencies.json",
+      "bytes": 59745,
+      "sha256": "f537e8d70a88e7b5b991348c6ad09d34fdf65ac390a2abe328b0902c00ad7163"
+    },
+    {
+      "path": "integration-handoff-2026-12-10/current-state-proposal/conductor/tracks/t02-kabuki/plan.md",
+      "bytes": 22092,
+      "sha256": "e9609a806880e18a71d52a8e4991cfed459c2124d245022da7d9a1075056f6d1"
+    },
+    {
+      "path": "integration-handoff-2026-12-10/current-state-proposal/conductor/tracks/t02-kabuki/index.md",
+      "bytes": 1092,
+      "sha256": "9653cbd9ecf96383f8c094b81f43aa3e03bc8e99e7b05807a0f83dfccc039fd1"
+    }
+  ]
+}

@@ -1,5 +1,11 @@
 # T07 — selected method before consumer
 
+**10 December status:** the exact main `7007811e` native first-CpG route
+and protocol `86911df6` are received in the [canonical history]
+[canonical-history]. Completed items below apply to that accepted route.
+Remaining discovery comparisons, broader methods and later PR202 source
+qualification keep T07 in progress; no new source inherits old acceptance.
+
 - [x] **T07.01a:** Confirm the actual owner fork and distinguish the previously
   audited sinmojito implementation.
 - [x] **T07.01b:** Run the existing committed corpus in the isolated Linux
@@ -10,19 +16,21 @@
   limitation. See the [backend
   audit](../../../research/methylation-backend-audit.md).
 - [x] **T07.02a:** Define the bounded named numerical/file contract in
-  [selected-contract.md](selected-contract.md), retaining preprocessing and
-  scientific route selection as open parts of T07.02.
-- [ ] **T07.02:** Freeze the minimal supported preprocessing/inference route,
+  [selected-contract.md](selected-contract.md). Its original bounded scope
+  is preserved; canonical first-CpG selection is now received under T07.02.
+- [x] **T07.02:** Freeze the minimal supported preprocessing/inference route,
   independent reference, input/output contract and acceptance thresholds. A
   qualified R reference route may proceed while Rust admission is pending.
-- [ ] **T07.02b:** Complete N1 and freeze the scientific contrast,
+- [x] **T07.02b:** Complete N1 and freeze the scientific contrast,
   discovery/replication partition, preprocessing/feature rules and blinded
   backend-comparison protocol before disease-conditioned numerical
   qualification. Use unrelated technical fixtures or discovery data for tuning;
-  do not expose reserved clinical replication effects.
-- [ ] **T07.03:** Complete the fork's independent R/fixture/consumer gates or
+  do not expose reserved clinical replication effects. The canonical freeze
+  was independently received before fitting; later source binding is separate.
+- [x] **T07.03:** Complete the fork's independent R/fixture/consumer gates or
   qualify the selected alternative. Use LM01/LM02; do not repair defects
-  belonging to another repository.
+  belonging to another repository. The selected native alternative is
+  qualified for exact main `7007811e`; broader replacements remain separate.
 - [x] **T07.03a:** Receive the actual pinned named-v1 synthetic exchange,
   preserve source/output/reference identity and pass the complete strict gate.
   [T07a is archived](../../archive/t07a_named_exchange_20261123/index.md);
@@ -85,15 +93,19 @@
   preprocessing separately, including actual exported precision if SeSAMe2 is
   selected. A backend validation reserve must be distinct from the clinical
   replication claim, or handled under a prespecified blinded numerical check
-  with no scientific retuning.
-- [ ] **T07.05:** Observe the selected workload's actual revision-bound
+  with no scientific retuning. Canonical primary discovery is independently
+  received; the position-model discovery exports and global gate remain open.
+- [x] **T07.05:** Observe the selected workload's actual revision-bound
   execution on a free standard hosted runner where eligible, otherwise on the
   approved required environment. An official owner-device runner is conditional
   on actual device/access/privacy/resource need. Record
-  source/toolchain/input/job identity and resource evidence; generic code CI or
-  an unexecuted configuration is insufficient.
-- [ ] **T07.06:** Record selected / held / rejected for the exact scientific
-  contract and permit only accepted stages to feed T02/T03.
+  source/toolchain/input/job identity and resource evidence; generic code CI
+  or configuration is insufficient. The old-source private route is received;
+  later source/workload changes require their own qualification.
+- [x] **T07.06:** Record selected / held / rejected for the exact scientific
+  contract and permit only accepted stages to feed T02/T03. The canonical
+  first-CpG native route is selected; regions, pathways and later source
+  versions have no acceptance from this closure.
 
 Conditional additions such as an IDAT-reader repair, dependency replacement or
 missing method are selected only when they resolve the current consumer's
@@ -1034,18 +1046,56 @@ invocation](../../../research/qualification/t01-component-post-qc-design-2026-12
 exited zero. [Independent source and matrix
 receiving](../../../research/qualification/selected40-post-qc-design-independent-review-v2-2026-12-10.md)
 reconstructed all 126 full and leave-one-out matrices and matched every reported
-field. The 11+11 and 9+9 primary models have rank/residual-df 7/15 and 6/12;
-all 22 and 18 primary leave-one-out checks pass. Both Brazilian position
-sensitivities are full-sample ready but each retains one nonestimable omission
-out of 18. This limitation remains in the prospective method review.
+field. Those omission checks rebuilt observed factor levels. The 11+11 and 9+9
+full primary models have rank/residual-df 7/15 and 6/12; the original 22/22 and
+18/18 rebuilt-level primary readiness is not fixed-column readiness. Both
+Brazilian position sensitivities are full-sample ready but each retains one
+nonestimable omission out of 18. The separate fixed-column result below retains
+the additional discovery fragility without changing assay dispositions.
 
 [PR #195](https://github.com/edithatogo/rare-venomics/pull/195) is the sole
-private M/design implementation path after identical duplicate #196 was closed.
-Recreate the actual design against its integrated helper using the unchanged
-frozen assay decisions before one actual private M-family receiving run.
-Preserve all fixed-family rows and literal M/NA tokens in separate study
-bundles, with no effect fitting. Selected-method qualification, final dated N1
-and scientific/sample admission remain open. Initial adjudication and held
-design receipts are historical evidence, not overwritten decisions.
+accepted private M/design implementation path after identical duplicate #196
+was closed. The fresh integrated design `0fa72b4d` and primary no-fit M receipt
+`b62ca362` have now completed against the unchanged `b86587b0` assay decisions.
+[Independent receiving](../../../research/qualification/selected40-primary-m-independent-review-v2-2026-12-10.json)
+checked all 16,358,640 literal M/NA cells and 817,932 study-feature audit rows.
+
+The [independent fixed-column review](../../../research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.json)
+of the same six sealed `b86587b0` / `0fa72b4d` designs reports discovery
+readiness of 21/22 for primary and 20/22 for each position model; replication
+readiness is 18/18 for primary and 17/18 for each position model. The discovery
+case contrast remains estimable in all 22 omissions despite the rank failures.
+Exact rational and SVD checks agree across all 126 full/omission matrices.
+These are structural diagnostics, not effects or a new sample-exclusion rule.
+
+The interrupted first primary attempt and the later
+[array-row native exit 137](../../../research/qualification/selected40-array-row-M-failed-attempt-2026-12-10.json)
+remain preserved; no row-plus-column M job ran on this `b86587b0` lineage.
+Its candidate receipts retain false admission and effect flags.
+
+## 10 December — canonical admission and discovery history received
+
+The [canonical history][canonical-history] independently receives control
+metadata for the separate `2c115de6` / `b58b8eda` lineage. All three no-fit
+candidate receipts exist. The final scientific decision `9d94b4e9`, actual
+three-model N1/admission pairs and independent receiving `a805cc2c` complete
+selected40 research admission under protocol `86911df6` and exact main
+`7007811e`. The freeze occurred at 07:25:28 UTC before discovery execution.
+Source-reported independence, unknown identifiers and all stated limitations
+remain unchanged; no extra institutional or device permission is invented.
+
+Primary discovery completed and was independently received for that model.
+Two array-row discovery attempts failed with native exit 137 and unknown
+partial-fit state. Row-plus-column discovery was not observed at the receipt
+cutoff. All six discovery cells and selections must be received before
+replication. This history reports metadata, not effects or selection values.
+
+The old-source admission does not qualify PR202's changed source. Its exact
+source/workload receiving and execution binding remain separate. Broader T07
+methods, unfinished discovery comparisons and conditional consumers remain
+open. Preserve the historical 341-assay ledger, original no-fit flags,
+all 17 screening flags and both leave-one-out diagnostic conventions.
 
 [backend-native-candidate]: ../../../research/qualification/t07-native-reference-candidate.md#27-november--pr-27-receiving-reconciliation-and-full-eligible-reference-candidate
+
+[canonical-history]: ../../../research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json

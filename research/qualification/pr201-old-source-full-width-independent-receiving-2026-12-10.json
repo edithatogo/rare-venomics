@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "review_id": "pr201-old-source-full-width-independent-receiving-2026-12-10",
+  "review_date": "2026-12-10",
+  "reviewer_context": "/root/design_review",
+  "status": "received_original_source_baseline",
+  "scope": "Independent receipt/hash/metadata verification of the existing hosted full-width invented qualification; no rerun or actual cohort access.",
+  "workflow": {
+    "id": 48482542223,
+    "head_sha": "7e6bacd60d9d7460e8ae4567e689003f37cc5518",
+    "path": ".github/workflows/native-reference.yml",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-10T05:50:00Z",
+    "updated_at": "2026-12-10T06:18:10Z",
+    "html_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48482542223"
+  },
+  "artifact": {
+    "id": 16372811170,
+    "name": "native-reference-b17c360babf853f3d6fdf369926d3acd23f376b7",
+    "size_in_bytes": 89355607,
+    "digest": "sha256:c7499d081f749885767c867df8ca4d654f07a79265d8c3bf7a63a601ab113dc2",
+    "expired": false,
+    "created_at": "2026-12-10T06:18:04Z",
+    "expires_at": "2026-12-24T06:17:54Z",
+    "workflow_run": {
+      "id": 48482542223,
+      "repository_id": 1467227964,
+      "head_repository_id": 1467227964,
+      "head_branch": "qualification/t07-admitted-native-cpg-20261210",
+      "head_sha": "7e6bacd60d9d7460e8ae4567e689003f37cc5518"
+    }
+  },
+  "source_revision": "b17c360babf853f3d6fdf369926d3acd23f376b7",
+  "comparison_head": "6b6f951a1f4a2fc1d44a5b7aa8afd7bf19e3ea2b",
+  "aggregate_records": [
+    {
+      "path": "research/qualification/t07-production-hosted-receiving-2026-12-10.json",
+      "sha256": "d6728a71c0aba7a94427657e9f60c015420128d3827214adbb3fc382b09cfeb2",
+      "comparison": "Exact native qualification and Python-to-R qualification records, three output receipts, export hashes and resource metadata matched."
+    },
+    {
+      "path": "research/qualification/t07-selected40-m-receiving-2026-12-10.json",
+      "sha256": "3f3eeb35d9a6d62212859c69f8d3a114602a4cf175781c7fc8219936e41d1bdc",
+      "comparison": "Only the advertised 408966 fixed features and 22/18 sample dimensions were compared; distinct real-M provenance and family counts were not promoted or independently received."
+    }
+  ],
+  "archive_integrity": {
+    "bytes": 89355607,
+    "sha256": "c7499d081f749885767c867df8ca4d654f07a79265d8c3bf7a63a601ab113dc2",
+    "unique_members": 173,
+    "crc_verified_members": 173,
+    "uncompressed_bytes_streamed": 888480855,
+    "every_member_sha256_recorded": true,
+    "large_matrix_extraction": false
+  },
+  "qualification": {
+    "scope": "invented_inputs_native_qualification",
+    "status": "passed",
+    "features_per_study": 408966,
+    "discovery_samples": 22,
+    "replication_samples": 18,
+    "test_harness_denominator_override": false,
+    "rejected_before_fit": 36,
+    "total_rejections": 48,
+    "invented_common_regions": 818,
+    "R_version": "4.5.2",
+    "limma_version": "3.66.0",
+    "jsonlite_version": "2.0.0",
+    "python_to_r_status": "passed",
+    "replication_without_independent_receiving_rejected": true
+  },
+  "source_bindings": [
+    {
+      "role": "native_consumer",
+      "path": "scripts/native_named_consumer.R",
+      "bytes": 16313,
+      "sha256": "f59ec6526b1966c6acefa4b6fbe1034d67840bae6864a9c3c5b1a18619b67545",
+      "same_at_6b": true,
+      "repair_sha256": "ca3ad8e39a28d551aad500d25ce9727b0c7aec33885a7e3763ad4988b95613fd",
+      "same_as_repair": false
+    },
+    {
+      "role": "native_inference",
+      "path": "scripts/native_cohort_inference.R",
+      "bytes": 16440,
+      "sha256": "cdb873e906dea148e2342c9059cb15f0299b0bcfbfd0696fd3847ddd35c4ecfd",
+      "same_at_6b": true,
+      "repair_sha256": "1f88f00da217582bd19baed708f470553792df59294155b5d71dd628a3db3c4d",
+      "same_as_repair": false
+    },
+    {
+      "role": "orchestrator",
+      "path": "scripts/cohort_inference.py",
+      "bytes": 21311,
+      "sha256": "34e788b6d33356ed557522d0be659d9a15b4f7f01676aecbeac9ccbc1a59c677",
+      "same_at_6b": true,
+      "repair_sha256": "36ac9273d595e6a4f24b996504892a2422aba4f3b7eb77f47e10adb8878530dd",
+      "same_as_repair": false
+    },
+    {
+      "role": "candidate_receiver",
+      "path": "scripts/cohort_m_receive.py",
+      "bytes": 14902,
+      "sha256": "667ed66e09ec9f2abd40a51870fad8f8e76dca2ca397f207a8ecbbd4aeefd25b",
+      "same_at_6b": true,
+      "repair_sha256": "667ed66e09ec9f2abd40a51870fad8f8e76dca2ca397f207a8ecbbd4aeefd25b",
+      "same_as_repair": true
+    },
+    {
+      "role": "qc_receiver",
+      "path": "scripts/cohort_native_qc.py",
+      "bytes": 20274,
+      "sha256": "7ef70bf2bba3c5bb367e2906a80c37fab080fb9843fd3d850d3cf55556920815",
+      "same_at_6b": true,
+      "repair_sha256": "7ef70bf2bba3c5bb367e2906a80c37fab080fb9843fd3d850d3cf55556920815",
+      "same_as_repair": true
+    },
+    {
+      "role": "design_receiver",
+      "path": "scripts/post_qc_design.py",
+      "bytes": 11081,
+      "sha256": "b9bbad7e63a77db15f498d73ea1cc3ecadfe8b654e2c7c140ec0b40f478d78d9",
+      "same_at_6b": true,
+      "repair_sha256": "b9bbad7e63a77db15f498d73ea1cc3ecadfe8b654e2c7c140ec0b40f478d78d9",
+      "same_as_repair": true
+    },
+    {
+      "role": "archive_preflight",
+      "path": "scripts/cohort_archive_preflight.py",
+      "bytes": 7693,
+      "sha256": "8f66ba27e802aa7ee2d616cf9539b0a0ca09c50eda34936572493b0d3e42a924",
+      "same_at_6b": true,
+      "repair_sha256": "8f66ba27e802aa7ee2d616cf9539b0a0ca09c50eda34936572493b0d3e42a924",
+      "same_as_repair": true
+    }
+  ],
+  "binding_counts": {
+    "production_sources_verified_against_7e_and_6b": 7,
+    "candidate_files_verified": 32,
+    "integration_input_and_source_pins_verified": 28,
+    "completed_entries": 3,
+    "export_files_verified": 15
+  },
+  "completed_entries": [
+    {
+      "folder": "native-inference/discovery",
+      "receipt_sha256": "446ec71a36e6d4541d6d9e6723cf58aaaa893d69cba54565c144b036a8562afe",
+      "primary_features": 408962,
+      "sensitivity_features": 408964,
+      "export_hashes_verified": 5,
+      "resources": {
+        "scope": "native_R_process",
+        "peak_rss_kib": "1562192",
+        "source": "Linux_proc_self_status_VmHWM",
+        "entry_elapsed_seconds": "52.314999999999998"
+      },
+      "invented_inputs_only": true
+    },
+    {
+      "folder": "native-inference/replication",
+      "receipt_sha256": "0aa7c0034b0672b6fdce0d442e84a150b84fe86c46b9685970f066ebb4e5c925",
+      "primary_features": 408962,
+      "sensitivity_features": 408963,
+      "export_hashes_verified": 5,
+      "resources": {
+        "scope": "native_R_process",
+        "peak_rss_kib": "1827356",
+        "source": "Linux_proc_self_status_VmHWM",
+        "entry_elapsed_seconds": "50.428000000000026"
+      },
+      "invented_inputs_only": true
+    },
+    {
+      "folder": "native-command-integration/data/silver/discovery-attempt/discovery",
+      "receipt_sha256": "7bc0e70e5fd85b23fc058cc1067f739c5d954679fd7b3f18b3c3d1a05cf6265c",
+      "primary_features": 408962,
+      "sensitivity_features": 408964,
+      "export_hashes_verified": 5,
+      "resources": {
+        "scope": "native_R_process",
+        "peak_rss_kib": "1237788",
+        "source": "Linux_proc_self_status_VmHWM",
+        "entry_elapsed_seconds": "53.748000000000005"
+      },
+      "invented_inputs_only": true
+    }
+  ],
+  "scope_interpretation": "Native entry receipts have true fit/admission fields because the fixture exercises those code paths on invented inputs. Qualification metadata and invented evidence bind that scope; this is not actual cohort inference or scientific admission.",
+  "decision": {
+    "historical_artifact_received": true,
+    "material_discrepancies": 0,
+    "repaired_sources_qualified_by_this_artifact": false,
+    "later_transfer_or_export_receiver_qualified_by_this_artifact": false,
+    "scientific_admission_issued": false,
+    "n1_frozen": false,
+    "actual_cohort_effects_accessed_or_fitted": false
+  },
+  "limitations": [
+    "Recorded dimensions and counts were received from source-bound metadata, not recomputed by fitting or parsing large matrices.",
+    "The Rscript binary is not in the artifact; its recorded digest was retained, not freshly verified.",
+    "The separately recorded actual M families and receipts were not independently received in this task; only their advertised fixed dimensions were compared.",
+    "Later E3 and independent receiver paths are outside this old hosted run; repaired source requires its separate qualification."
+  ],
+  "evidence": [
+    {
+      "path": "pr201-fullwidth-baseline-2026-12-10/github-run-and-artifact.json",
+      "bytes": 1015,
+      "sha256": "7fcb5faccfe2678e71126f0ec3a056b76265a72aa6f7119888af82ea04081a9c"
+    },
+    {
+      "path": "pr201-fullwidth-baseline-2026-12-10/artifact-transport.json",
+      "bytes": 440,
+      "sha256": "30ee3cea8fd686f10c4664a3ade9c1be81ec983e26dbe35cd789b24ce6a9aae9"
+    },
+    {
+      "path": "pr201-fullwidth-baseline-2026-12-10/artifact-stream-receiving.json",
+      "bytes": 40101,
+      "sha256": "39a5e4b640e547a3c6a3d9c97c67f8b93398df38caf8e16b780d771f092f0195"
+    },
+    {
+      "path": "pr201-fullwidth-baseline-2026-12-10/metadata-source-comparison.json",
+      "bytes": 9581,
+      "sha256": "fabde409d80ab8eaf5bac3ba57b8513bd89bccb57dc5edbcbf2c2e08aa550c49"
+    },
+    {
+      "path": "pr201-fullwidth-baseline-2026-12-10/receive_artifact.py",
+      "bytes": 2050,
+      "sha256": "e573a5dddafb8ea145d3a2c04c3857b1910c1c33e67958a14be6d95330679337"
+    },
+    {
+      "path": "pr201-fullwidth-baseline-2026-12-10/compare_metadata.py",
+      "bytes": 10647,
+      "sha256": "6bc46fa101657bb72ffc148973fa625cd0253b35c3ed25353f52ce23a3113836"
+    }
+  ]
+}

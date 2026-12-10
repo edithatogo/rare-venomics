@@ -1,0 +1,169 @@
+{
+  "schema_version": 2,
+  "workflow_id": "rare-venomics-agentic-panel-v2",
+  "review_id": "pr198-merged-main-doc-graph-compatibility-addendum-2026-12-10",
+  "reviewer_context": "/root/capability_audit",
+  "reviewed_on": "2026-12-10",
+  "timezone": "Australia/Brisbane",
+  "scope": "Independent exact-base compatibility for the already reviewed13 document/graph files after concurrent PR198 merge; no content adaptation or repeat code/data qualification.",
+  "accepted_main": "d81738b53612efffede4566839b55a6835507f39",
+  "accepted_main_tree": "cd5b9570a93ba7fb033d330e7fa966c3b0768e7e",
+  "bound_original_review": {
+    "json": {
+      "path": "pr198-active-plan-graph-independent-review-v2-2026-12-10.json",
+      "bytes": 28165,
+      "sha256": "f5616b71834311d634694898b86024734c57415e106c9a97bb93cd35bf24eeb4"
+    },
+    "markdown": {
+      "path": "pr198-active-plan-graph-independent-review-v2-2026-12-10.md",
+      "bytes": 5558,
+      "sha256": "8a388976ffa942f26094885f1b8c9af4694fa6478cff129570fdda7f6277a4f7"
+    }
+  },
+  "proposal_patches": {
+    "documents": {
+      "path": "pr198-current-facts-prose.patch",
+      "bytes": 53631,
+      "sha256": "431fc41588be2388a5be7ceb8b2433812148744ea8dc42f75223173f03f3c618"
+    },
+    "graph": {
+      "path": "conductor-current-facts-v2.patch",
+      "bytes": 55249,
+      "sha256": "e9d75172253f3baa6ab391c31329b3af1e02f6b2eea26a6d8543ea00fe81733a"
+    }
+  },
+  "independent_checks": {
+    "git_fetch_exact_commit_exit_code": 0,
+    "exact_current_tree_matches": true,
+    "all13_current_base_files_byte_identical_to_reviewed_bases": true,
+    "after_source_and_patch_bytes_changed": false,
+    "content_reviews_or_code_tests_repeated": false,
+    "patches_need_adaptation": false,
+    "source_or_cohort_data_opened": false
+  },
+  "files": [
+    {
+      "path": "conductor/tracks.md",
+      "base_git_blob": "8769bbc9bf57d67e37ee0b79ca3c43567f011480",
+      "base_sha256": "7a0b67f6c54340dae22ebf6670e133b3631e514dbbdeba33fbae874b8d52a945",
+      "unchanged_from_reviewed_b2": true,
+      "proposed_after_git_blob": "9a4e7970c9f7b2838b488d91085b5542bb685934",
+      "proposed_after_sha256": "bdb2af42be680ab71ae9d9674d9bf563e791003cb24c97a8a9eb5c17d9c2fab5"
+    },
+    {
+      "path": "conductor/tracks/t01-sources/plan.md",
+      "base_git_blob": "274daaab11187c4e2bbc9ab0e36d2a0a5e7625ba",
+      "base_sha256": "40a9d2d53cf114d1b6a287ca30fbced4a1b18081349463bfc7522955fdb24605",
+      "unchanged_from_reviewed_b2": true,
+      "proposed_after_git_blob": "2fe42da46435bee8b033d943298250ae0cd37736",
+      "proposed_after_sha256": "5eda77030550668a6b54e0c993fe9664d13899c79bd2382abbca1ba44eba5917"
+    },
+    {
+      "path": "conductor/tracks/t01-sources/index.md",
+      "base_git_blob": "00aa4fc1431da12551c4c40ba45d11673832e164",
+      "base_sha256": "a310afafbbc2d5c7d972b2eba36f64f7c2d3fee2d47f8bdcefb60ec8bec3d043",
+      "unchanged_from_reviewed_b2": true,
+      "proposed_after_git_blob": "88fe4d878afc976b4ea0addeff8185b9be0805d8",
+      "proposed_after_sha256": "32374b721651088b3dd6524ee473e49644b27fb04a2846df67acffcfb9dba8b6"
+    },
+    {
+      "path": "conductor/tracks/t07-backend-qualification/plan.md",
+      "base_git_blob": "719578a23ccaac3888e0bba049ceacf2387e32d4",
+      "base_sha256": "8b963fe53d2ca0c08f935c83041121bbda0e8d0eb38c851726a9480e7a5ba4c2",
+      "unchanged_from_reviewed_b2": true,
+      "proposed_after_git_blob": "e6210d98a3d02ddbd46bb6223412da0b6853ec97",
+      "proposed_after_sha256": "3721d0c9928b0b0dbf0b6e500ee8c69dc7b83c7142b7477a02e8b93eb224a42b"
+    },
+    {
+      "path": "conductor/tracks/t07-backend-qualification/selected-contract.md",
+      "base_git_blob": "1a7ff6c2a0b7aebaa5e224d8c78121f546afcb3c",
+      "base_sha256": "ec9bddd511b77c34358d0c0aea9023e89c46f68560db546e22ade037e2d504f5",
+      "unchanged_from_reviewed_b2": true,
+      "proposed_after_git_blob": "5d323c4a35b11060cd137cd32d9656e0e9993c86",
+      "proposed_after_sha256": "a4c40d7b3afb72f149b78ff5b557d9afb13619e77426cabbf9cf1d40d1420363"
+    },
+    {
+      "path": "conductor/tracks/v01-toxinology/plan.md",
+      "base_git_blob": "c64ed1140b67cff1a88bacf7c68adf9acb1e0cd2",
+      "base_sha256": "7b1a3edac901efd2214e1e99bbf8f7340c53a0c42416d385b0f2dbee430a1357",
+      "unchanged_from_reviewed_b2": true,
+      "proposed_after_git_blob": "61d03f80aa79e1f994c353411979a3302bcb8faf",
+      "proposed_after_sha256": "6d25d87d6bbd1510b1b9d0888d174303e8d265b82d80422e824e416aa82cdc58"
+    },
+    {
+      "path": "conductor/tracks/v01-toxinology/acquisition.md",
+      "base_git_blob": "e4f02b3c7a1e09e85c56f00121bc2e6d45baa630",
+      "base_sha256": "f6050c50d92ad5cae908550e6551922e5b0864f9ae496f00d512c380e2121862",
+      "unchanged_from_reviewed_b2": true,
+      "proposed_after_git_blob": "a6cee3d1cbddf988277ec7f705854236e191456c",
+      "proposed_after_sha256": "1d3b0a6a8fcb6d9aff175290ef09b68d80f0e748695879f44e226d7dc723875a"
+    },
+    {
+      "path": "conductor/tracks/v01-toxinology/sources.md",
+      "base_git_blob": "dd87acf57dafdf447f8b0643831c28cc55a47cf5",
+      "base_sha256": "e6db95910042fd06885f3a0e0aafe15a24233a76d770b72838220e313cc664f4",
+      "unchanged_from_reviewed_b2": true,
+      "proposed_after_git_blob": "16b66c8f96c58d7d7d5a4bb367fceed5b502b176",
+      "proposed_after_sha256": "68bcfd697f54d336990dae23916133f394ce3d43bf8aef809fa01b7114a09291"
+    },
+    {
+      "path": "conductor/tracks/t07-backend-qualification/index.md",
+      "base_git_blob": "6297e981af0189fce1be91b5b6fc92ef8bf8208d",
+      "base_sha256": "9010f9d0b2d6402237fd0a0b75bd56796c869feeb89db75a458f16d47a25e39a",
+      "unchanged_from_reviewed_b2": true,
+      "proposed_after_git_blob": "6e378102ed32e9255f6b32bcfdc96843f17472d2",
+      "proposed_after_sha256": "57588e983688690b3070aaebcf23d520380a0eb6516d5aca3050e76725e655c4"
+    },
+    {
+      "path": "conductor/tracks/v01-toxinology/index.md",
+      "base_git_blob": "29cdc80de24514f0df60ede4c32e9980c8af0541",
+      "base_sha256": "41597480df87be06abcf2de4542ff9f329580289e0921b7b18e59a5ae4c7a3c3",
+      "unchanged_from_reviewed_b2": true,
+      "proposed_after_git_blob": "245114e17affb87caeecdceeadda0158a4987404",
+      "proposed_after_sha256": "bf08ec5970fb6a7c62f62eb5723f5d60efa898fdbdfcd3a214721cc6aafb170e"
+    },
+    {
+      "path": "conductor/tracks/t02-kabuki/plan.md",
+      "base_git_blob": "fe585c207b1d6b1420dfe028d45206805cbc271b",
+      "base_sha256": "e213e21428b8da7f17ebfd15e156e4b00b95492c344c2127f16035ce58b4c2f5",
+      "unchanged_from_reviewed_b2": true,
+      "proposed_after_git_blob": "c441e134bbdeb97ebd5f04b3191947819315774f",
+      "proposed_after_sha256": "deacf777b9dd52429a6ea73410d54120d1b3f9d9ad9a619f7394560fcf419012"
+    },
+    {
+      "path": "conductor/tracks/t02-kabuki/index.md",
+      "base_git_blob": "78ddb4050f0075ffd094ea3c1fd75035c32cb6ab",
+      "base_sha256": "76f951f3c5199be3d5b04d2fabc962e4a76d91ad07977a50156c029839c1759b",
+      "unchanged_from_reviewed_b2": true,
+      "proposed_after_git_blob": "d2db7e0a89e4833797f6ae4d766725123e1e11ab",
+      "proposed_after_sha256": "e61b99218024ca263e7a6eb5cea867c1f980e3916fcd4a5bfba35213c0de88c0"
+    },
+    {
+      "path": "conductor/dependencies.json",
+      "base_git_blob": "46036c6aff3095efe9faec250362a5989165498b",
+      "base_sha256": "8203ea40ecc1f1592924c589e7db76606ec03f9fbb804c224327a1256268d50b",
+      "unchanged_from_reviewed_main700_and_b2": true,
+      "proposed_after_git_blob": "8e5b3590efa137a01f5def713dfd5974bd1b5e35",
+      "proposed_after_sha256": "02e79294f74661923e7129a270e84a573327665d42e1173f1dc0f6a3c9e6ba69"
+    }
+  ],
+  "separate_author_compatibility_receipt": {
+    "path": "d817-main-plan-graph-compatibility.json",
+    "bytes": 3676,
+    "sha256": "c1e25a46a28a4bdb33b30ee3c33f1344abe9301a2ebf475c75ba6b97f835db3d"
+  },
+  "integration_route": {
+    "old": "PR198 owner handoff at b2, now historical because PR198 merged",
+    "current": "Root-owned PR202 current-base integration of the unchanged13 reviewed document/graph files and existing bound evidence receipts, alongside the separately qualified invocation repair",
+    "new_competing_PR": false
+  },
+  "decision": "Exact proposal acceptance and its limitations carry forward to d817 unchanged; receive the existing missing receipt targets and the separately owned source/hosted gates through PR202. No scientific admission or N1 freeze.",
+  "unchanged_limits": [
+    "Four root-owned document receipt targets and the graph invocation-repair review must be supplied through existing integration.",
+    "This addendum accepts no new computational source, fullStrict result, actual cohort inference or source permission.",
+    "The original b2 review and both earlier proposal generations remain byte-identical."
+  ],
+  "root_tracked_files_modified": [],
+  "remote_mutations": [],
+  "paired_markdown": "pr198-merged-main-doc-graph-compatibility-addendum-2026-12-10.md"
+}

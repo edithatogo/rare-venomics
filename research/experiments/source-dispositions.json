@@ -197,6 +197,12 @@
       "manifest": "research/releases/2026-12-10-kabuki-neural-chip-original/manifest.json",
       "manifest_sha256": "1d101c73cbb3e86759d16d41fac5f0b788b059c6f1d873f51180075e6f3874b7",
       "mode": "publish"
+    },
+    {
+      "id": "2026-12-10-methylation-processed-originals",
+      "manifest": "research/releases/2026-12-10-methylation-processed-originals/manifest.json",
+      "manifest_sha256": "104668b83a2808528dd2a41ca62ddf7a53107644754c33fd461436c768276baf",
+      "mode": "publish"
     }
   ],
   "registered_dataset_count": 29,
@@ -404,7 +410,7 @@
     },
     {
       "accession": "GSE221644",
-      "source_context": "Aicardi-Gouti\u00e8res PBMC EPIC",
+      "source_context": "Aicardi-Goutières PBMC EPIC",
       "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE221644",
       "rights_registry_pointer": "/datasets/11",
       "metadata_release": "2026-11-22-metadata-subset",
@@ -528,15 +534,15 @@
       "originals": {
         "selection": "conditional_source_linked",
         "release_id": null,
-        "reason": "Official parent membership is the exact union of GSE86829 (HM450), GSE86831 (EPIC) and GSE86832 (WGBS). The two array children are selected separately; the WGBS child and its GSE86832_bigTable.tsv.gz lead remain unselected. Array preservation does not establish preservation of all parent content. No additional independent cohort follows.",
+        "reason": "Current receiving, 10 December 2026: the parent remains source-linked and is not selected as another original archive or independent cohort. The already selected GSE86829 HM450 and GSE86831 EPIC children retain their original release identities. The exact separately supplied processed matrices and the GSE86832_bigTable.tsv.gz technical WGBS table are now byte/CRC qualified and selected in 2026-12-10-methylation-processed-originals. Parent TAR and SRA reads remain unselected; registration is not an immutable publication receipt.",
         "selected_constituents": [
           "GSE86829",
-          "GSE86831"
-        ],
-        "unselected_constituents": [
+          "GSE86831",
           "GSE86832"
         ],
-        "qualification_evidence": "research/qualification/legacy-source-disposition-review-2026-12-10.json"
+        "unselected_constituents": [],
+        "qualification_evidence": "research/qualification/legacy-source-disposition-review-2026-12-10.json",
+        "subsequent_processed_originals_review": "research/qualification/methylation-processed-originals-2026-12-10.json"
       },
       "scientific_readiness_milestones": [
         "T07.selected_contract",
@@ -1073,7 +1079,7 @@
       "source_id": "V01_clinical_event_or_narrative_sources",
       "artifact_scope": "Human event-level data or patient narratives",
       "release_selection": "held_source_access_and_admission",
-      "reason": "The current-use institutional determination is received. The expanded eAtlas source ZIP is acquired and privately preserved; 17-member CRC, 51 actual CSV header fields, DBF record-count header and bundled metadata/terms are received. The separate original 265-record version remains unestablished. No event rows, narratives, patient linkage, clinical QC or public event payload is selected by this package; clinical-source QC, independent annotation and method/N1 remain distinct.",
+      "reason": "Current receiving, 10 December 2026: the institutional determination for current use is received. The exact expanded 2018 CSV and distinct historical-layer WFS service projection are privately received with structural profiles of 1,081 rows/51 fields and 265 rows/48 fields. The expanded bytes have a strict lossless cp1252 round trip; the service response declares UTF-8. Exact source-key containment is received, not patient/event linkage or original narrative equivalence. Both snapshots are available for V01.02 source QC on the approved private route. The exact original October 2017 workbook remains unrecovered; that artifact-specific gap does not block QC of the received snapshots. Clinical source QC, independent units, annotation, method qualification and N1 remain separate. No public event payload, clinical interpretation or scientific admission is selected by this package.",
       "source_evidence": [
         {
           "path": "conductor/tracks/v01-toxinology/acquisition.md"
@@ -1084,6 +1090,11 @@
         {
           "path": "research/qualification/v01-eatlas-acquired-source-2026-12-10.json",
           "sha256": "58574c061768fbf627676d6062a3b132e156e86fa7dd672d224eb876d5df3f9d"
+        },
+        {
+          "path": "research/qualification/v01-eatlas-event-source-2026-12-10.json",
+          "sha256": "eb81cf3ad1eb290dcb81eb8ff16c399786201f696ae6d61f94d2be21b5137531",
+          "bytes": 14093
         }
       ],
       "scientific_readiness_milestones": [
@@ -1092,7 +1103,11 @@
         "V01.institutional",
         "V01.n1_admission"
       ],
-      "registered_release": null
+      "registered_release": null,
+      "structural_profile_received": true,
+      "source_key_comparison_received": true,
+      "original_historical_workbook_received": false,
+      "scientific_admission": false
     },
     {
       "source_id": "V02_public_source_feasibility",
@@ -1439,26 +1454,40 @@
     },
     {
       "source_id": "V01_eAtlas_expanded_20181130_private_original",
-      "artifact_scope": "Exact expanded November2018 source ZIP and accompanying official metadata; event contents not processed",
+      "artifact_scope": "Exact expanded November 2018 source ZIP, accompanying metadata and structurally received CSV; no clinical interpretation or scientific admission",
       "release_selection": "not_selected_member_specific_review",
-      "reason": "Ordinary public download succeeded and exact archive bytes are privately preserved. No public event-level release is selected. The historical2017 workbook remains unrecovered; source-version, event-level and scientific review remain separate.",
+      "reason": "Current receiving, 10 December 2026: original archive bytes remain privately preserved, and the selected CSV is received as 1,081 rows with 51 fields and a strict lossless cp1252 round trip. This supersedes the earlier metadata-only scope for those exact bytes, without treating the shapefile .cpg as a CSV encoding declaration. Exact trimmed source-key containment with the separately received historical service projection is established; full source/artifact or original narrative equivalence is not. The exact original October 2017 workbook remains unrecovered, but its artifact-specific gap does not block V01.02 source QC of this received snapshot on the approved private route. No public event-level release or scientific admission is selected.",
       "source_evidence": [
         {
           "path": "research/qualification/v01-eatlas-expanded-acquisition-aggregate.json",
           "sha256": "9bf8675e143f0d84d9dc8a827ee24a75ff4be2c729564e1e8d7624a8db8b047d"
+        },
+        {
+          "path": "research/qualification/v01-eatlas-event-source-2026-12-10.json",
+          "sha256": "eb81cf3ad1eb290dcb81eb8ff16c399786201f696ae6d61f94d2be21b5137531",
+          "bytes": 14093
         }
       ],
       "source_original_bytes": 1391675,
       "source_original_sha256": "0e6964eebcf4afe5296ddf1afdff60a7ea314d11065a71a3f51f40a34b469515",
       "archive_members_received": 17,
-      "event_rows_parsed": false,
+      "event_rows_parsed": true,
       "source_version_comparison_complete": false,
       "scientific_readiness_milestones": [
         "V01.event_source_bytes",
         "V01.clinical_source_qc",
         "V01.n1_admission"
       ],
-      "scientific_admission": false
+      "scientific_admission": false,
+      "row_processing_scope": "Structural row shape, source-key and literal record-type checks only; no clinical interpretation, person/event linkage or scientific admission.",
+      "structural_profile_received": true,
+      "source_key_comparison_received": true,
+      "original_narrative_byte_equivalence_established": false,
+      "original_historical_workbook_received": false,
+      "selected_csv_bytes": 523416,
+      "selected_csv_sha256": "df52a028be50de80035cfceda427716b56c0ffaaeb4caa65606a77b44af7f61d",
+      "observed_lossless_codec": "cp1252",
+      "source_snapshot_contract": "research/contracts/v01-eatlas-source-snapshots-v1.json"
     },
     {
       "source_id": "Methylation_original_processed_matrices_wave7",
@@ -1547,6 +1576,86 @@
       "original_files": 1,
       "original_bytes": 13139374080,
       "scientific_admission": false
+    },
+    {
+      "source_id": "V01_eAtlas_historical_2017_service_projection_private_snapshot",
+      "artifact_scope": "Distinct historical-layer WFS CSV received on 10 December 2026; 265 source rows and 48 service fields, not recovered original workbook bytes",
+      "release_selection": "not_selected_member_specific_review",
+      "reason": "The public service advertises the October 2017 layer and returned a complete pinned UTF-8 projection. Source-key containment in the expanded 2018 snapshot is received, not independent cohorts, person/event linkage or original narrative byte equivalence. Preserve truncated service headers and unestablished original precision/completeness. This snapshot is available for V01.02 source QC on the approved private route; the missing original workbook does not block that work. No public event payload or scientific admission is selected.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/v01-eatlas-event-source-2026-12-10.json",
+          "sha256": "eb81cf3ad1eb290dcb81eb8ff16c399786201f696ae6d61f94d2be21b5137531",
+          "bytes": 14093
+        }
+      ],
+      "source_snapshot_bytes": 137849,
+      "source_snapshot_sha256": "1434a0b6c68b4295b0787624c30bf3bc7381a31f0a7de916461b1b4d36a26946",
+      "source_layer": "Public WFS feature explicitly advertised as October2017 extract",
+      "received_at_utc": "2026-12-10T06:01:52.507373+00:00",
+      "observed_content_type": "text/csv;charset=UTF-8",
+      "structural_profile_received": true,
+      "event_rows_parsed": true,
+      "row_processing_scope": "Structural row shape, source-key and literal record-type checks only; no clinical interpretation, person/event linkage or scientific admission.",
+      "source_rows": 265,
+      "source_fields": 48,
+      "source_key_comparison_received": true,
+      "source_version_comparison_complete": false,
+      "original_historical_workbook_received": false,
+      "original_narrative_byte_equivalence_established": false,
+      "source_snapshot_contract": "research/contracts/v01-eatlas-source-snapshots-v1.json",
+      "source_terms_evidence": "research/qualification/v01-eatlas-event-source-2026-12-10.json",
+      "scientific_readiness_milestones": [
+        "V01.event_source_bytes",
+        "V01.clinical_source_qc",
+        "V01.n1_admission"
+      ],
+      "registered_release": null,
+      "scientific_admission": false,
+      "clinical_effects_fitted": false,
+      "n1_frozen": false
+    },
+    {
+      "source_id": "Methylation_processed_originals_2026_12_10",
+      "artifact_scope": "Fourteen exact separately supplied public GEO matrices: thirteen files from ten existing core accessions and one source-linked WGBS technical table",
+      "release_selection": "registered_publish",
+      "reason": "All fourteen complete source byte streams and gzip CRCs are qualified. Exact source-specific use/distribution review, original attribution, distinct technical-source identity and unchanged scientific admission are retained. Existing raw releases and all 29 canonical accessions remain unchanged; protected publication and immutable readback remain pending for this registration.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/methylation-processed-originals-2026-12-10.json",
+          "bytes": 42382,
+          "sha256": "d9ca91637c2317faf5dc45366ed73cef1291f11cc5eaee69eb71fbc337c02fe3"
+        },
+        {
+          "path": "research/releases/2026-12-10-methylation-processed-originals/NOTICE.md",
+          "bytes": 5810,
+          "sha256": "5e888a0b753b7024ca0d9ebe197e4adbaefd0282f45cf36b46ec0622e34b89a3"
+        }
+      ],
+      "existing_core_accessions": [
+        "GSE116300",
+        "GSE125367",
+        "GSE128801",
+        "GSE167230",
+        "GSE191276",
+        "GSE218186",
+        "GSE221644",
+        "GSE269416",
+        "GSE86829",
+        "GSE86831"
+      ],
+      "additional_technical_accessions": [
+        "GSE86832"
+      ],
+      "registered_release": "2026-12-10-methylation-processed-originals",
+      "original_files": 14,
+      "original_bytes": 3404959220,
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ],
+      "scientific_admission": false,
+      "scientific_consumers_added": []
     }
   ],
   "publication_receipt": "research/qualification/acquisition-admission-2026-12-08/receipt.json",
@@ -1562,8 +1671,9 @@
     "research/qualification/pr192-wave6-main-receiving-2026-12-10.json",
     "research/qualification/wave6-independent-receiving-2026-12-10.json",
     "research/qualification/catalogue-35-published-receiving-2026-12-10.json",
-    "research/qualification/v01-aihw-published-receiving-2026-12-10.json"
+    "research/qualification/v01-aihw-published-receiving-2026-12-10.json",
+    "research/qualification/source-delivery-pr200-received-2026-12-10.json"
   ],
-  "current_publication_receipt": "research/qualification/pr192-wave6-main-receiving-2026-12-10.json",
+  "current_publication_receipt": "research/qualification/source-delivery-pr200-received-2026-12-10.json",
   "delivery_contract": "research/experiments/source-delivery.md"
 }

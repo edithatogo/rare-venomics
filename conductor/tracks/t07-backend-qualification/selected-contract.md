@@ -1,9 +1,34 @@
 # Selected method contracts and receiving limits
 
-Updated 29 November 2026 Australia/Brisbane. **Native R/Bioconductor is the
-first-science candidate; cohort use remains unaccepted.** This document
-consolidates its implemented qualification boundary and retains the separately
-accepted synthetic Rust contract. The [N1 draft](n1.md) is not frozen.
+Updated 10 December 2026 Australia/Brisbane. **The exact main `7007811e`
+native first-CpG route is qualified and admitted under protocol `86911df6`.**
+The [N1 status index](n1.md) identifies its preserved governing protocol.
+Earlier candidate and synthetic contracts below retain their original scopes;
+changed sources and broader scientific consumers require separate receiving.
+
+**10 December current receiving:** the [qualified private selected40 QC
+execution](../../../research/qualification/t01-selected40-qc-execution-2026-12-10.json),
+independent assay adjudication and integrated post-QC design are received.
+Merged PR #195 supplies the accepted receipt-bound no-fit cohort M consumer;
+[actual primary receiving](../../../research/qualification/selected40-primary-m-independent-review-v2-2026-12-10.json)
+has independently checked the complete fixed-family M/NA inputs and native
+audits. The `b86587b0` / `0fa72b4d` lineage retains its interrupted primary
+attempt, separate array-row exit 137 and never-started row-plus-column run.
+The [canonical history][canonical-history] separately receives all three
+`2c115de6` / `b58b8eda` candidates, actual selected40 admission and the
+three-model protocol freeze at 07:25:28 UTC. Primary discovery under the
+qualified old source completed and was independently received. Two array-row
+discovery attempts failed with unknown partial-fit state; the global discovery
+gate and replication remain incomplete at the receipt cutoff. The original
+no-fit receipts keep their false admission/effect flags. Later PR202 guards
+require their own exact-source qualification and execution binding.
+The original 126-configuration design diagnostic rebuilt factor levels after
+each omission. Production keeps full-design columns fixed; the [separate
+fixed-column review](../../../research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.json)
+receives discovery readiness 21/22, 20/22, 20/22 and replication readiness
+18/18, 17/18, 17/18 for primary, row and row-plus-column. Discovery case
+estimability remains 22/22 in each model; preserve rank fragility without
+rewriting the original diagnostic or assay decisions.
 
 ## Native reference candidate
 
@@ -80,8 +105,8 @@ Acceptance never transfers automatically to changed code or assets.
    matrix, rank-four design and one missing observation. Native `lmFit` and
    `eBayes(trend=FALSE,robust=FALSE)` are checked against OLS, scaled moderated
    SE, two-sided p-values, 95% intervals and complete-family BH. This does not
-   qualify arbitrary missingness, rank deficiency, weights, blocks or cohort
-   ingestion.
+   qualify arbitrary missingness, rank deficiency, weights, blocks or
+   inferential cohort use.
 
 7. Component: Reference annotation
 
@@ -99,9 +124,10 @@ Acceptance never transfers automatically to changed code or assets.
    `synthetic_only` processed-M files and frozen discovery/common-region
    membership, with identical complete probes and at least three distinct
    anchors in both studies. The existing native test and independent output
-   replay pass at that bounded scope. Governed cohort ingestion, actual cohort
-   region eligibility, production scale and cross-platform consumers remain
-   unqualified.
+   replay pass at that bounded scope. That historical synthetic receipt does
+   not qualify actual cohort regions, wider workloads or cross-platform
+   consumers. The separately received primary no-fit input boundary is noted
+   above.
 
 9. Component: Enrichment
 
@@ -135,9 +161,10 @@ Rscript --vanilla /test_native_named_consumer.R \
 
 Those paths are the workflow's real mounts. The reference stages use the
 authorised unrelated technical fixture, synthetic inputs and public reference
-metadata; the named-consumer test uses synthetic processed-M files. This recipe
-implements that bounded qualification, with no production cohort CLI. Preserve
-source revision, input hashes, installed-package/session records, selected
+metadata; the named-consumer test uses synthetic processed-M files. This
+historical recipe implements bounded reference qualification; the later merged
+PR #195 no-fit cohort consumer is linked above. Preserve source revision,
+input hashes, installed-package/session records, selected
 resource identities, numerical tables, resource measurements and container
 outcome. HF supplies eligible storage only.
 
@@ -155,18 +182,21 @@ audit. Its later control-label defect is preserved; PR #24's corrected route
 passed its own exact-source native replay, independent review and receiving-main
 strict checks for the bounded technical fixture. The independently accepted
 ontology and unchanged synthetic limma/enrichment operations retain their
-bounded scope. Before cohort QC, justify sample/probe/control rejection policies
-without disease outcomes, qualify exact production QC ingestion/output commands
-and receive applicable institution/environment and official-device evidence. T01
-then receives source eligibility, actual cohort QC and post-QC design for
-analysis admission. Freeze N1 before disease-conditioned qualification or
+bounded scope. Additional cohort uses must retain outcome-independent
+sample/probe/control policies and exact qualified ingestion/output commands.
+The selected40 run already has its current-use institutional basis and actual
+qualified private-route evidence; official-device acceptance applies only when
+the selected workload requires that route. T01 separately assesses scientific
+admission from source eligibility, received cohort QC and post-QC design. Freeze
+N1 before disease-conditioned qualification or
 inference, with real production design/output commands and supported cases. A
 generic local strict run does not by itself exercise this installed native
 route. The fixed 1 kb hg38 score implementation is received for PR #27's
 synthetic inputs; PR #55 additionally receives full HM450 reference/historical
 fields and synthetic named/common-member execution. Actual cohort region
-eligibility, governed production ingestion, production-scale qualification,
-scientific acceptance and EPIC consumers remain outstanding. Add no dependency
+eligibility, wider workload qualification, scientific acceptance and EPIC
+consumers remain outstanding; the bounded selected40 private QC and primary
+no-fit M ingestion are received as described above. Add no dependency
 without the chosen consumer and reference. The following synthetic contract
 stays independently available.
 
@@ -217,7 +247,7 @@ outcomes. The second makes that receiving operation a mandatory gate alongside
 the rest of the local/hosted checks. Nonzero commands, unavailable source or
 malformed/incorrect output fail.
 
-### Remaining selection work
+### Historical selection work — 29 November cutoff
 
 The [HM450 raw/Q contract](../../../research/preprocessing-qualification.md)
 now specifies one bounded SeSAMe2 technical fixture, exact array assets,
@@ -431,3 +461,5 @@ is scoped to the temporary retained artifact, pending actual
 candidate and receiving verification. Production raw/QC, named
 multi-sample exchange, justified sample/feature policies and
 scientific acceptance stay open.
+
+[canonical-history]: ../../../research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json

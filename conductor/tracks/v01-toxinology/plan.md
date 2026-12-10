@@ -19,9 +19,11 @@ the confirmation.
 
 1. Batch: V01.01 source intake
 
-   Input and action: Official original 265 and expanded 1,081 record releases;
-   data dictionary, terms, public analysis code, OBIS representation; check
-   redirects/download paths and reconcile date discrepancies.
+   Input and action: Reuse the received expanded November2018 archive and
+   265-record historical public-service projection, with their exact version,
+   dictionary and rights receipts. The original October2017 workbook bytes
+   remain unrecovered; the service projection is not a substitute byte identity.
+   Separate forecasting inputs and OBIS coverage retain their own source holds.
 
    Acceptance / output: Actual byte/hash/format receipts, release mapping and
    source rights under the recorded current-use institutional basis; unresolved
@@ -30,10 +32,14 @@ the confirmation.
 
 2. Batch: V01.02 record and publication reconciliation
 
-   Input and action: Profile actual CSV, identify event type, duplicate
-   candidates, source literals, date precision, first contact/transfer/outcome,
-   narrative coverage; map Cairns publications and prior ecological analysis to
-   releases.
+   Input and action: Receive the [completed structural/version
+   profile](../../../research/qualification/v01-eatlas-event-source-2026-12-10.json)
+   before extending clinical QC. The expanded CSV has 1,081 records/51 fields;
+   the historical service has 265 records/48 fields, all 265 identifiers shared
+   with the expanded version and 816 additional identifiers. These are not
+   independent cohorts or verified people/events. Next assess source literals,
+   date precision, first contact/transfer/outcome, duplicate-event uncertainty
+   and publication overlap under the existing private source-review scope.
 
    Acceptance / output: Source-stratified counts and completeness, overlap
    uncertainty, comparison feasibility, structured-only baseline and N0
@@ -122,8 +128,11 @@ bytes. Machine-readable milestones, crosswalk and original metadata release are
 integrated; draft #28 has been received separately. See [actual acquisition,
 receiving evidence and release](acquisition.md) and [bounded clinical
 reconciliation](../../../research/literature/2026-11-26-v01-reconciliation.json).
-The next ready work is actual authorised source transfer and independent public
-metadata reconciliation; the fixed release is now published through native OIDC
+The expanded source bytes, historical service projection and bounded structural
+reconciliation are now received. Continue the specified clinical/source QC;
+historical workbook and separate forecasting-input holds do not reopen those
+completed public transfers. The fixed metadata release is published through
+native OIDC
 and all six remote objects verified at HF
 `f1d26042e9b1c4d087b84ef709ba5bbab3811e94`; see the [8 December
 receipt](../../../research/qualification/hf-trusted-publisher-2026-12-08/README.md).

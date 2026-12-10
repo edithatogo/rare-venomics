@@ -85,9 +85,10 @@ authentication. No new repo or duplicate data lake.
    ```
 
 2. For eAtlas use source catalogue/API and archive routes disclosed by the
-   custodian. Current 403 is a hold; retry only ordinary authorised access on
-   the trusted device, not alternative access-control bypass. Inspect metadata
-   and source-specific terms before retrieving event-level records. The existing
+   custodian. The historical 403 is retained; ordinary public access has since
+   received the expanded archive and historical service projection. Reuse those
+   exact bytes. Unrecovered originals retain source-specific holds; inspect
+   metadata and terms before any additional event-level retrieval. The existing
    catalogue client already uses reqwest, serde, sha2, bounded request receipts
    and cache replay. Do not introduce a second crawler or alter rare-disease
    catalogue seeds; reuse the pattern when an actual source response is
@@ -437,8 +438,10 @@ number formats. The reviewed public release contains that 46,195-byte
 projection, the required AIHW modified-material attribution and the source
 review. The embedded logo, artwork and codebook sheets are outside that
 payload; the unchanged logo-bearing workbook remains held for public
-mirroring. Registration is distinct from actual publication and immutable
-receiving.
+mirroring. Registration was followed by actual protected publication under
+PR #194; [PR #200 independent receiving](../../../research/qualification/pr200-main-publication-independent-receiving-2026-12-10.json)
+verifies the same three declared AIHW objects and four inventory records at its
+immutable input revision. This does not publish the unchanged original workbook.
 
 These are published hospitalisation aggregates under AIHW's stated unit and
 exclusions, not event microdata or unique-person records. The projection does
@@ -461,11 +464,29 @@ Dr Lisa-ann Gershwin (Australian Marine Stinger Advisory Services) and CSIRO,
 accompanying metadata, and privacy/direct-marketing conditions. These conditions
 remain attached to the source. No public event mirror is selected.
 
-No event rows, clinical schema, images or narratives were processed. The 1,081
-records are a metadata declaration, not an observed row count. The historical
+At this acquisition-only cutoff, no event rows, clinical schema, images or
+narratives were processed; 1,081 was a metadata declaration. The subsequent
+structural receiving below supersedes that count/schema cutoff. The historical
 October2017 workbook remains unrecovered; the expanded download is not a
 substitute receipt for that artifact. Historical-version recovery/comparison,
 event-level source QC, scientific admission and any later narrative processing
 retain their separate scope. Existing current-use institutional and registered
 research-use determinations remain received; no new general permission or
 credential request is created by this acquisition.
+
+## 10 December — structural versions and historical service received
+
+The [merged source receiving](../../../research/qualification/v01-eatlas-event-source-2026-12-10.json)
+records the expanded CSV's actual 1,081 records and 51 fields, exact byte
+identity, lossless cp1252 decoding and structural completeness. The distinct
+public historical service projection has 265 records and 48 fields; all 265
+source identifiers occur in the expanded version, with 816 additional
+identifiers. These are overlapping source versions, not independent cohorts;
+neither source-key uniqueness nor row counts establish distinct people/events.
+
+The original October2017 workbook byte identity remains unresolved. The
+separate forecasting extract and unbundled inputs retain their own recorded
+source-access/permission and code-licence limitations. Clinical event/outcome
+validity, person/event deduplication, independent annotation, N1 and scientific
+admission remain open. No public event mirror, clinical effect fit or new general
+current-use permission follows from structural receiving.

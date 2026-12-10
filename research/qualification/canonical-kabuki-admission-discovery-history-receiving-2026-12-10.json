@@ -1,0 +1,337 @@
+{
+  "schema_version": 1,
+  "workflow_id": "rare-venomics-agentic-panel-v2",
+  "review_id": "canonical-kabuki-admission-discovery-history-receiving-2026-12-10",
+  "received_at_utc": "2026-12-10T07:56:53.111629+00:00",
+  "timezone": "Australia/Brisbane",
+  "execution_mode": "actual scoped metadata-only receiving by one independent agent context",
+  "reviewer": {
+    "agent_context": "/root/reconcile_audit",
+    "roles": [
+      "R06"
+    ],
+    "author_of_canonical_governance_or_effect_execution": false,
+    "prior_work": "Produced and preserved the separate b865/0fa no-fit primary-M lineage and public publication/document receiving. This task received canonical control records, not underlying outcome tables."
+  },
+  "scope": "Receive existing canonical three-model admission/freeze and discovery execution history from exact control records. No new scientific admission, N1, effect fitting, outcome interpretation or protocol change is performed.",
+  "canonical_lineage": {
+    "adjudication_sha256": "2c115de664f91c089a923c9a509dcd4ebc7876a3a1d4e75741ef4e1105b3dfb5",
+    "post_qc_design_sha256": "b58b8edaae38fa0a3826af2d11bbc64f93ede4d99d97d3166c5254cf9f646403",
+    "source_commit": "7007811eab870dcc61aef0c093045e79de93a59d",
+    "source_tree": "72bb3a86d248faed22ec05f0c35faab99ab2a2bc",
+    "prior_independent_no_fit_receiving": {
+      "bytes": 126149,
+      "sha256": "4ae65f4c757359addfd4cb0d2ab64d436c4b4f22fa2bd3f6e4acfece64a85641",
+      "status": "evidence_received_with_required_prefreeze_design_clarification",
+      "finished_at_utc": "2026-12-10T06:57:15.346883+00:00",
+      "candidate_receipts_rehashed_by_that_review": 3,
+      "study_bundle_sets_rehashed_by_that_review": 6
+    },
+    "all_three_candidate_receipt_bytes_rehashed_in_this_task": true,
+    "candidate_signal_or_audit_tables_rehashed_in_this_task": false,
+    "models": [
+      {
+        "model": "primary",
+        "candidate_receipt": {
+          "bytes": 5154,
+          "sha256": "b43a6bb5797ee19f8820134104c6b97b924adb5b4cb69a8b8464365ba6c582e1"
+        },
+        "candidate_scope": "private_hm450_candidate_no_inference",
+        "candidate_status": "candidate_input_validated_no_inference",
+        "original_candidate_admission_and_inference_flags_remain_false": true,
+        "frozen_at_utc": "2026-12-10T07:25:28Z",
+        "admission_record": {
+          "bytes": 1873,
+          "sha256": "a4eee2c428670ed56e864f8bfbb00a1dab74ec3d4362afc176ac3ada7203c8ea",
+          "status": "admitted_for_research_inference"
+        },
+        "n1_record": {
+          "bytes": 2304,
+          "sha256": "312ec5ff409a70e87fcec88d96f71e00e9e0fbdefb91a1f9f166a73096edf877",
+          "status": "frozen_before_effects"
+        }
+      },
+      {
+        "model": "array_row",
+        "candidate_receipt": {
+          "bytes": 5164,
+          "sha256": "6cec636873e4780a4e9cdace79198a377517c4b9de3f4362077612da18258e41"
+        },
+        "candidate_scope": "private_hm450_candidate_no_inference",
+        "candidate_status": "candidate_input_validated_no_inference",
+        "original_candidate_admission_and_inference_flags_remain_false": true,
+        "frozen_at_utc": "2026-12-10T07:25:28Z",
+        "admission_record": {
+          "bytes": 1875,
+          "sha256": "3c7cb0d15e2c4d832c4cf177a6a628d87ad314b13892315a19486057f974b596",
+          "status": "admitted_for_research_inference"
+        },
+        "n1_record": {
+          "bytes": 2310,
+          "sha256": "bbcf50ce65d57996af0b78c478f7b603488d37df2df77a125178405c368122d9",
+          "status": "frozen_before_effects"
+        }
+      },
+      {
+        "model": "array_row_column",
+        "candidate_receipt": {
+          "bytes": 5162,
+          "sha256": "af423028291132e829a01d78e58712f8a07eac5a513df7de4cd9447a69a144b9"
+        },
+        "candidate_scope": "private_hm450_candidate_no_inference",
+        "candidate_status": "candidate_input_validated_no_inference",
+        "original_candidate_admission_and_inference_flags_remain_false": true,
+        "frozen_at_utc": "2026-12-10T07:25:28Z",
+        "admission_record": {
+          "bytes": 1882,
+          "sha256": "b768c7c12f9c4de643e59473460ac61207301775e9e755e70abe80f57b0b5b30",
+          "status": "admitted_for_research_inference"
+        },
+        "n1_record": {
+          "bytes": 2322,
+          "sha256": "24a9f420caa6b01d05c341dbe5d5d6bf10e3808adb735f162eb1df813fb683dc",
+          "status": "frozen_before_effects"
+        }
+      }
+    ]
+  },
+  "scientific_decision": {
+    "bytes": 13241,
+    "sha256": "9d94b4e91f1c7950019e404385f1e8c00cb4ccf7c900ecea479e6f0504d144d9",
+    "status": "approved_for_exact_record_creation",
+    "approved_at_utc": "2026-12-10T07:24:18+00:00",
+    "approved_model_count": 3,
+    "approved_observation_families_per_model": 2,
+    "scope": "Selected40 HM450 research; first conditional CpG effect-transport analysis only.",
+    "scientific_admission_decision_approved": true
+  },
+  "actual_freeze": {
+    "bytes": 17820,
+    "sha256": "a805cc2c3cfa685cb2517351a0e6df3b4787a65a70f7892721d08a9ab168e6cd",
+    "status": "actual_three_model_N1_and_admission_records_independently_received",
+    "frozen_at_utc": "2026-12-10T07:25:28Z",
+    "independently_received_at_utc": "2026-12-10T07:26:00.870564+00:00",
+    "creation_receipt": {
+      "bytes": 2545,
+      "sha256": "9183a79f27a1b8f620ab352b052bce678f41130ac811e4de50297f44673203ad"
+    },
+    "protocol_bytes": 16884,
+    "protocol_sha256": "86911df6d17efa330ac4fc02f20f94bde9b8a86fc5756ab03a38c80929df0417",
+    "main700_draft_sha256": "5b3bb321969a6391a1ccafc2d705045de0a1c02e0e6921a7b4f850fba8d6e548",
+    "scientific_body_byte_identical_to_main700_draft": true,
+    "difference_from_main700_draft": "Only the opening status paragraph; actual governing payload is the frozen private protocol, not the draft.",
+    "scientific_admission_received": true,
+    "n1_frozen_received": true,
+    "discovery_execution_authorized": true,
+    "replication_execution_authorized": false
+  },
+  "frozen_source_sha256": {
+    "native_consumer": "f59ec6526b1966c6acefa4b6fbe1034d67840bae6864a9c3c5b1a18619b67545",
+    "native_inference": "cdb873e906dea148e2342c9059cb15f0299b0bcfbfd0696fd3847ddd35c4ecfd",
+    "orchestrator": "34e788b6d33356ed557522d0be659d9a15b4f7f01676aecbeac9ccbc1a59c677",
+    "candidate_receiver": "667ed66e09ec9f2abd40a51870fad8f8e76dca2ca397f207a8ecbbd4aeefd25b",
+    "qc_receiver": "7ef70bf2bba3c5bb367e2906a80c37fab080fb9843fd3d850d3cf55556920815",
+    "design_receiver": "b9bbad7e63a77db15f498d73ea1cc3ecadfe8b654e2c7c140ec0b40f478d78d9",
+    "archive_preflight": "8f66ba27e802aa7ee2d616cf9539b0a0ca09c50eda34936572493b0d3e42a924",
+    "downstream_transfer": "7d423a280f910bfe3973712ceafce97e6d006fbcd96b0637b13a16526832a518",
+    "independent_export_receiver": "fa93f5e018459d4a31d2a76c8731707cfbbc43f551b4799041bc2b91bdd002ca",
+    "private_r_launcher": "d66ecf98ce10e26b68a039793ac62b3b57f6ccbc5592037dc53999448c27fa1c"
+  },
+  "frozen_method_qualification_sha256": "0c28fd106a8d23b2c6a0516a28648a0c033c297208fbc8b16aa202785a8dd603",
+  "frozen_original_input_sha256": {
+    "manifest": "c620c6da1ababa074154a38e7a7bef02400aab2e82a9155830d44624f4aca826",
+    "source": "3eea2866ff4aff423e26b41a43cfe9e9a0b06df78270fc9e4700fc4e552e3a07",
+    "integrity": "61f7e909fbf0e7fe752e58bbec15278cfac2658f1c7954ab465872fd0f303b81",
+    "qc": "717f2be14d6789434913969d270d8828fdaa3fa59a70650f258b93dfc28457d1",
+    "adjudication": "2c115de664f91c089a923c9a509dcd4ebc7876a3a1d4e75741ef4e1105b3dfb5",
+    "design_receipt": "b58b8edaae38fa0a3826af2d11bbc64f93ede4d99d97d3166c5254cf9f646403",
+    "coordinates": "e467bbbcd75aed82a41a1de47a8e41f443f8d58ea7ff311b6244bc532faf556f"
+  },
+  "observed_discovery_execution_history": [
+    {
+      "model": "primary",
+      "role": "discovery",
+      "attempt": "primary-discovery-attempt1",
+      "receipt": {
+        "bytes": 22865,
+        "sha256": "91212dc581ac1343dbbeff688cdc1a1c155f56bdee0580093fe27347224edb6f"
+      },
+      "driver_completion": {
+        "bytes": 351,
+        "sha256": "a960f0d8bcbaf728a686fe942d95bc612f5c8e664d5c7c47bbd4eeb4abe66454"
+      },
+      "finished_at_utc": "2026-12-10T07:30:27.386356+00:00",
+      "outer_elapsed_seconds": 200.26305657000012,
+      "receipt_elapsed_seconds": 199.11757774399848,
+      "wrapper_exit_code": 0,
+      "native_exit_codes": [
+        0
+      ],
+      "producer_status": "completed_pending_independent_export_receiving",
+      "disease_effects_fitted": true,
+      "scientific_admission": true,
+      "sample_admission": true,
+      "n1_frozen": true,
+      "subsequent_independent_receiving": {
+        "bytes": 11051,
+        "sha256": "bdc570bb3646b43102c949ff9b54fc8150cb8a43839185a8d20201417fd43c60",
+        "status": "independent_discovery_export_accepted_for_this_model",
+        "observed_at_utc": "2026-12-10T07:37:09.298495+00:00",
+        "native_receipt_sha256": "cd1232c63cf6252445e89bfa29d19ac11741d82ef6bfc5adc9077174fbb0ad2a",
+        "arithmetic_review_sha256": "a3fa34d7984a3e01a3d4c659c696c6a528b21a4c5b81380606f01924e4324ede",
+        "fit_absolute_bound": 1e-10,
+        "arithmetic_absolute_bound": 1e-12,
+        "empirical_bayes_prior_independently_reestimated": false,
+        "global_discovery_gate_passed": false,
+        "replication_authorized": false
+      }
+    },
+    {
+      "model": "array_row",
+      "role": "discovery",
+      "attempt": "array-row-discovery-attempt1",
+      "receipt": {
+        "bytes": 7352,
+        "sha256": "8a17da9ac30dd6ffe44aeaae889de1535295a610f85ab7cc185e54755ba532b2"
+      },
+      "driver_completion": {
+        "bytes": 313,
+        "sha256": "d34cd6e7cc0f7cbcb6cb39b704759f642c39902dfa6fba2ae6d673f929269d69"
+      },
+      "finished_at_utc": "2026-12-10T07:40:04.092780+00:00",
+      "outer_elapsed_seconds": 132.33899479400134,
+      "receipt_elapsed_seconds": 131.03433673999825,
+      "wrapper_exit_code": 1,
+      "native_exit_codes": [
+        137
+      ],
+      "producer_status": "failed",
+      "disease_effects_fitted": null,
+      "scientific_admission": true,
+      "sample_admission": true,
+      "n1_frozen": true,
+      "partial_fit_state": "unknown",
+      "failure_cause": "not_established_by_this_metadata_receiving"
+    },
+    {
+      "model": "array_row",
+      "role": "discovery",
+      "attempt": "array-row-discovery-attempt2",
+      "receipt": {
+        "bytes": 7352,
+        "sha256": "f28b83e5a6afa56faa8a6d5127e946ae3f6a37ab022486b8c9142b76a38a1ef9"
+      },
+      "driver_completion": {
+        "bytes": 493,
+        "sha256": "7051e28cca50ce5716d562b220253fe6405640bb097819e07215ae6c30abd747"
+      },
+      "finished_at_utc": "2026-12-10T07:44:44.150470+00:00",
+      "outer_elapsed_seconds": 41.152529135000805,
+      "receipt_elapsed_seconds": 39.041824562998954,
+      "wrapper_exit_code": 1,
+      "native_exit_codes": [
+        137
+      ],
+      "producer_status": "failed",
+      "disease_effects_fitted": null,
+      "scientific_admission": true,
+      "sample_admission": true,
+      "n1_frozen": true,
+      "partial_fit_state": "unknown",
+      "failure_cause": "not_established_by_this_metadata_receiving"
+    }
+  ],
+  "remaining_discovery_and_replication_boundary": {
+    "all_six_discovery_cells_received": false,
+    "array_row_column_discovery": "not_observed_in_the_inspected_first_science_execution_directory_at_this_cutoff",
+    "replication_authorized_by_latest_received_primary_review": false,
+    "reason": "The frozen protocol requires all six actual discovery cells and selections to be independently received before any replication.",
+    "other_owner_active_workflow_status": "not_inferred_from_this_scoped_filesystem_observation"
+  },
+  "separate_lineages_and_later_candidate": {
+    "b865_0fa_primary_M": "Remains a separately received no-fit candidate with unchanged false admission/freeze/effect flags. It is not substituted for canonical receipts.",
+    "canonical_frozen_protocol_sha256": "86911df6d17efa330ac4fc02f20f94bde9b8a86fc5756ab03a38c80929df0417",
+    "later_PR202_candidate_source_pins": {
+      "conductor/tracks/t07-backend-qualification/n1.md": {
+        "bytes": 17534,
+        "sha256": "9abf39abc4ac66789771be99f928f02ca5386b1e4fb8e310a597b8b30e3142db"
+      },
+      "research/contracts/kabuki-native-inference-v1.md": {
+        "bytes": 13404,
+        "sha256": "bff6c2b10ba59e3267170827122a10750584b969ee1b375d495be05e898f3aa6"
+      },
+      "scripts/cohort_inference.py": {
+        "bytes": 22377,
+        "sha256": "36ac9273d595e6a4f24b996504892a2422aba4f3b7eb77f47e10adb8878530dd"
+      },
+      "scripts/native_cohort_inference.R": {
+        "bytes": 17366,
+        "sha256": "1f88f00da217582bd19baed708f470553792df59294155b5d71dd628a3db3c4d"
+      },
+      "scripts/native_named_consumer.R": {
+        "bytes": 16141,
+        "sha256": "ca3ad8e39a28d551aad500d25ce9727b0c7aec33885a7e3763ad4988b95613fd"
+      },
+      "scripts/cohort_transfer.py": {
+        "bytes": 11327,
+        "sha256": "461db9442a634fb72bdfa93e5a74b94624128393bee36243c3fcff881e756892"
+      },
+      "research/qualification/receivers/kabuki-export-receiver-2026-12-10.py": {
+        "bytes": 16141,
+        "sha256": "923151e93f74b65dc10c19269201c7acac2138e6e4ed32f0c7b1e91ff05ca18b"
+      }
+    },
+    "PR202_staging_revision_reported_by_integration_owner": "46f250de85e37b5834226ada1bef36b2eca0f317",
+    "later_source_or_protocol_receiving_is_not_retroactive": true,
+    "scientific_admission_and_freeze_for_PR202_changed_sources_granted_by_this_record": false
+  },
+  "verification": {
+    "metadata_archives": [
+      {
+        "logical_role": "pre_admission_metadata",
+        "bytes": 29497,
+        "sha256": "4be548d8b8f8a469fa26ccd42a54634c6801f8d28a2d4d42e03d02baf789e012",
+        "zip_members": 7,
+        "all_zip_crc_passed": true,
+        "manifest_payloads_hash_verified": 5
+      },
+      {
+        "logical_role": "final_admission_and_freeze_metadata",
+        "bytes": 685404,
+        "sha256": "7964cd8eabacb266b7df0b227005220895f8747cd21aae66b2ca2239e0d107a7",
+        "zip_members": 30,
+        "all_zip_crc_passed": true,
+        "manifest_payloads_hash_verified": 28
+      }
+    ],
+    "six_governance_records_hash_match_independent_receiving": true,
+    "live_frozen_protocol_matches_received_archive": true,
+    "primary_producer_and_later_independent_receiver_identity_match": true,
+    "failed_attempts_kept_with_unknown_partial_fit_state": true,
+    "source_control_files_unchanged_after_receiving": true
+  },
+  "public_projection": {
+    "private_paths_included": false,
+    "individual_identifiers_or_rows_included": false,
+    "M_values_or_effect_values_included": false,
+    "selection_values_or_counts_included": false,
+    "M_or_effect_or_selection_tables_opened_by_this_receiver": false,
+    "public_metadata_only": true
+  },
+  "interpretation_and_required_corrections": [
+    "Canonical admission and N1 freeze are actual completed historical operations at their exact old-source scope; globally saying they never occurred is now false.",
+    "Canonical primary discovery effects were fitted and subsequently accepted by its separate export reviewer for this model. This receiving does not reproduce or interpret those values.",
+    "Preserve the frozen protocol and governing records; do not present a later primary-only amendment as a first pre-fit decision or silently replace frozen sources/protocol with PR202.",
+    "Preserve active owner coordination. Do not duplicate QC, no-fit M receiving or primary effect fitting solely because this context previously lacked their locators.",
+    "Broader T01/T07/T02 parent completion and replication/E3 remain distinct from the received selected40 admission and first-model discovery.",
+    "Current-use institutional determination is already received. Missing locators were operational; all three canonical receipts are now accessible. No blanket institutional/device permission request follows."
+  ],
+  "limitations": [
+    "Received metadata and evidence identities only; did not independently rerun the historical source qualification, raw/QC receiving, M/audit parsing or scientific numerical checks.",
+    "No completed full discovery grid, replication, E3, N2 or manuscript result is claimed.",
+    "A failed native exit137 does not prove its cause or prove no partial fitting occurred.",
+    "Later PR202 source integration and migration decisions need their own exact evidence; this record neither invalidates prior scoped admission nor automatically transfers it."
+  ],
+  "root_or_other_owner_files_modified": [],
+  "remote_mutations": []
+}

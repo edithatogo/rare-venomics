@@ -49,6 +49,7 @@ class InferenceBoundary(unittest.TestCase):
             "analysis_id": "invented-boundary-test",
             "frozen_at_utc": "2026-01-01T00:00:00Z",
             "model": "primary",
+            "rscript_sha256": qc.digest(self.exchange.runtime),
             **{f"{key}_sha256": qc.digest(path) for key, path in inference.source_paths().items()},
         }
         for role in ("discovery", "replication"):
@@ -88,6 +89,7 @@ class InferenceBoundary(unittest.TestCase):
 
     def native_double(self, command, **kwargs):
         role, output = command[4], Path(command[5])
+        self.assertEqual(command[-2:], [qc.digest(self.admission), qc.digest(self.n1_path)])
         self.calls.append(role)
         output.mkdir()
         folder = self.exchange.out / self.n1[f"{role}_series"]
@@ -139,9 +141,56 @@ class InferenceBoundary(unittest.TestCase):
         return subprocess.CompletedProcess(command, 0)
 
     def run_inference(self, **kwargs):
+        kwargs.setdefault("admission_sha256", qc.digest(self.admission))
+        kwargs.setdefault("n1_sha256", qc.digest(self.n1_path))
         return inference.run(
             self.root, self.admission, self.out, str(self.exchange.runtime), **kwargs
         )
+
+    def test_invocation_requires_independently_expected_governing_hashes(self):
+        with self.assertRaises(TypeError):
+            inference.run(self.root, self.admission, self.out, str(self.exchange.runtime))
+        self.assertEqual(self.calls, [])
+        self.assertFalse(self.out.exists())
+
+    def test_changed_launcher_rejects_before_native_launch(self):
+        self.exchange.runtime.write_text("#!/bin/sh\n# Changed after fixture qualification.\n")
+        with self.assertRaises(ValueError):
+            self.run_inference()
+        self.assertEqual(self.calls, [])
+        self.assertFalse(self.out.exists())
+
+    def test_governing_hashes_reject_absent_malformed_and_mismatched_values(self):
+        for key in ("admission_sha256", "n1_sha256"):
+            for value in ("", "ABC", "0" * 64):
+                with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                    self.run_inference(**{key: value})
+        self.assertEqual(self.calls, [])
+        self.assertFalse(self.out.exists())
+
+    def test_changed_valid_decisions_cannot_replace_the_expected_records(self):
+        admission_pin, n1_pin = qc.digest(self.admission), qc.digest(self.n1_path)
+        self.a["review_path"] = str(self.protocol / "second-invented-review.txt")
+        Path(self.a["review_path"]).write_text("Another well-formed invented decision.\n")
+        self.a["review_sha256"] = qc.digest(Path(self.a["review_path"]))
+        self.rebind()
+        with self.assertRaisesRegex(ValueError, "expected"):
+            self.run_inference(admission_sha256=admission_pin, n1_sha256=n1_pin)
+        self.n1["analysis_id"] = "other-valid-invented-analysis"
+        self.rebind()
+        with self.assertRaisesRegex(ValueError, "expected"):
+            self.run_inference(n1_sha256=n1_pin)
+        self.assertEqual(self.calls, [])
+        self.assertFalse(self.out.exists())
+
+    def test_historical_received_producer_remains_bound_without_reassembly(self):
+        historical = "561225ad5da4b1c3ff72c39977fd69da1defcb4c747b3364cdad2af2e2f1c9de"
+        self.candidate["receiver_sha256"]["native"] = historical
+        self.rebind()
+        result = self.run_inference()
+        self.assertEqual(result["status"], "completed_pending_independent_export_receiving")
+        self.assertEqual(self.candidate["receiver_sha256"]["native"], historical)
+        self.assertNotEqual(self.n1["native_consumer_sha256"], historical)
 
     def receiving(self):
         selection = self.out / "discovery-selection.tsv"
@@ -479,6 +528,10 @@ class InferenceBoundary(unittest.TestCase):
                     "cohort_inference.py",
                     "--admission",
                     str(self.admission),
+                    "--admission-sha256",
+                    qc.digest(self.admission),
+                    "--n1-sha256",
+                    qc.digest(self.n1_path),
                     "--out",
                     str(self.out),
                     "--rscript",

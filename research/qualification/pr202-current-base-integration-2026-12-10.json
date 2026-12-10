@@ -1,0 +1,542 @@
+{
+  "schema_version": "pr202-current-base-integration/1",
+  "prepared_at_utc": "2026-12-10T07:42:56.149233+00:00",
+  "base_revision": "d81738b53612efffede4566839b55a6835507f39",
+  "base_tree": "cd5b9570a93ba7fb033d330e7fa966c3b0768e7e",
+  "previous_PR202_head": "686b4decf864ca3d29c1ee5db23523b0b252cbbc",
+  "integration_strategy": "Ordinary merge ancestry retains old PR202 head and current main; no force update. Exact reviewed code, tests, data receipts, independent reviews, active-plan proposals and graph bytes are retained. Two active repair documents have only the explicitly recorded prose line wraps.",
+  "files": [
+    {
+      "path": "research/contracts/kabuki-native-inference-v1.md",
+      "bytes": 13404,
+      "sha256": "bff6c2b10ba59e3267170827122a10750584b969ee1b375d495be05e898f3aa6",
+      "git_blob": "fec497b0b1ffcc6bca635f77eefd71d07686e4bb",
+      "base_blob": "03d46e9d5cd607513fd44c7d0bf2b8dd263e9867",
+      "category": "reviewed_repair_document_prose_wrapping"
+    },
+    {
+      "path": "research/qualification/receivers/kabuki-export-receiver-2026-12-10.py",
+      "bytes": 16141,
+      "sha256": "923151e93f74b65dc10c19269201c7acac2138e6e4ed32f0c7b1e91ff05ca18b",
+      "git_blob": "812b35ec87cdc4f1fe20dedb6bd384f6d05ffa4b",
+      "base_blob": "01df75aba3850203bf41c836ca30b28de95cbfb4",
+      "category": "independently_reviewed_PR202_repair"
+    },
+    {
+      "path": "scripts/cohort_inference.py",
+      "bytes": 22377,
+      "sha256": "36ac9273d595e6a4f24b996504892a2422aba4f3b7eb77f47e10adb8878530dd",
+      "git_blob": "e3f142cdd16930d317294eb8451bbb2222002a2f",
+      "base_blob": "70562ef532d5ae705f0af98ebbead23d4825412d",
+      "category": "independently_reviewed_PR202_repair"
+    },
+    {
+      "path": "scripts/cohort_transfer.py",
+      "bytes": 11327,
+      "sha256": "461db9442a634fb72bdfa93e5a74b94624128393bee36243c3fcff881e756892",
+      "git_blob": "e35c70896ba13f6bcf926528ba86c89660a9df1a",
+      "base_blob": "5d3e6d13cd1848512af21a761821ffe3bd6a7b4c",
+      "category": "independently_reviewed_PR202_repair"
+    },
+    {
+      "path": "scripts/native_cohort_inference.R",
+      "bytes": 17366,
+      "sha256": "1f88f00da217582bd19baed708f470553792df59294155b5d71dd628a3db3c4d",
+      "git_blob": "4ff2f76c675f9da0eea344ac284c42aea5b523de",
+      "base_blob": "15369be8183faaa55d4a5440b317d34917562507",
+      "category": "independently_reviewed_PR202_repair"
+    },
+    {
+      "path": "scripts/native_named_consumer.R",
+      "bytes": 16141,
+      "sha256": "ca3ad8e39a28d551aad500d25ce9727b0c7aec33885a7e3763ad4988b95613fd",
+      "git_blob": "b723c425956a745aed6503d417273313e3ac707f",
+      "base_blob": "a0ab0cb793472b9c82716ff961313761e8326125",
+      "category": "independently_reviewed_PR202_repair"
+    },
+    {
+      "path": "scripts/tests/qualify_cohort_inference.py",
+      "bytes": 7673,
+      "sha256": "92642f88e0aed0312fa1ce28aa15199dbc407e6db96c201a86b82a3915df5a56",
+      "git_blob": "599f081a5d44af583a55ff7df70e596ca5d8d40b",
+      "base_blob": "9801d52eb7957caef481d214fecb4747b5ab29cd",
+      "category": "independently_reviewed_PR202_repair"
+    },
+    {
+      "path": "scripts/tests/test_cohort_inference.py",
+      "bytes": 23557,
+      "sha256": "be564ce213f11b14cf3fc5435c2473a500b8a472a03211d62b1fe45c2fa84119",
+      "git_blob": "339ce7a4dc11e253e03505c6f99e771e78579e9c",
+      "base_blob": "6a0581129f4250cc4406bd8ae4e7f938998b8863",
+      "category": "independently_reviewed_PR202_repair"
+    },
+    {
+      "path": "scripts/tests/test_cohort_transfer.py",
+      "bytes": 13206,
+      "sha256": "4649f4827bb513575e0a19f6bc1055046a72a2cbc8fd14e20dfc29c12c752813",
+      "git_blob": "98a0bf6889f8ff31876ad77ef26509797a9dcb31",
+      "base_blob": "03164ff95021684c968dda134a8e4deacefe6d7d",
+      "category": "independently_reviewed_PR202_repair"
+    },
+    {
+      "path": "scripts/tests/test_export_receiver_invocation.py",
+      "bytes": 5463,
+      "sha256": "f826ac5285e904f3301fef418df1989d0174d00fe8600ec73d5f17a779539c88",
+      "git_blob": "52d8bce1ab32ea0597cb967c36eb60e2c44ce5ae",
+      "base_blob": null,
+      "category": "independently_reviewed_PR202_repair"
+    },
+    {
+      "path": "scripts/tests/test_native_cohort_inference.R",
+      "bytes": 16863,
+      "sha256": "1537099c6a22dc29eebae552111205d6dd0e09277cdcb9a092713e9fd76fca41",
+      "git_blob": "eb77ec977440d3ac34d46418a5164e2a9043ccc7",
+      "base_blob": "635e6ab8946c77c5e5ce9f79a8fd5ba7b50d8f09",
+      "category": "independently_reviewed_PR202_repair"
+    },
+    {
+      "path": "conductor/tracks/t07-backend-qualification/n1.md",
+      "bytes": 17534,
+      "sha256": "9abf39abc4ac66789771be99f928f02ca5386b1e4fb8e310a597b8b30e3142db",
+      "git_blob": "06e8768bd4a43b557aafbf43f04b4f5c9e7f0465",
+      "base_blob": "9c5f9144a21f8dde25628f99c4590a3de6ad815e",
+      "category": "reviewed_repair_document_prose_wrapping"
+    },
+    {
+      "path": "research/qualification/pr201-invocation-repair-qualification-v2-2026-12-10.json",
+      "bytes": 26357,
+      "sha256": "a3810b2da91a65bdef5a9c864e15cff5cae958b627746e5a2d33dc0918f5e256",
+      "git_blob": "0fc9cc377cf599affd591ab45961456b6bc0135a",
+      "base_blob": null,
+      "category": "independently_reviewed_PR202_repair"
+    },
+    {
+      "path": "research/qualification/pr201-invocation-repair-qualification-v2-2026-12-10.md",
+      "bytes": 9903,
+      "sha256": "f3874524422624bebf4b57ff31b957acfda97bf68077db4cad5bc26f5c912533",
+      "git_blob": "2a40b357737eb1546797ca456feb77b3c0e04070",
+      "base_blob": null,
+      "category": "independently_reviewed_PR202_repair"
+    },
+    {
+      "path": "research/qualification/pr201-invocation-repair-independent-review-v2-2026-12-10.json",
+      "bytes": 23433,
+      "sha256": "1193a07507806e200132d2c8ae19d6881190279ed98536a14bad21705e928155",
+      "git_blob": "ef3ba9a74d03b170b51cd9589e82b21c3811543b",
+      "base_blob": null,
+      "category": "independently_reviewed_PR202_repair"
+    },
+    {
+      "path": "research/qualification/pr201-invocation-repair-independent-review-v2-2026-12-10.md",
+      "bytes": 5812,
+      "sha256": "6c5882ec5d0719b5a243627c0d5d08dc1d79896de453cf40341ef17d3d85c1e8",
+      "git_blob": "07100d7c3687c4eee77b9d34a0d594571b1b45a7",
+      "base_blob": null,
+      "category": "independently_reviewed_PR202_repair"
+    },
+    {
+      "path": "conductor/tracks.md",
+      "bytes": 44242,
+      "sha256": "bdb2af42be680ab71ae9d9674d9bf563e791003cb24c97a8a9eb5c17d9c2fab5",
+      "git_blob": "9a4e7970c9f7b2838b488d91085b5542bb685934",
+      "base_blob": "8769bbc9bf57d67e37ee0b79ca3c43567f011480",
+      "category": "accepted_active_document_reconciliation"
+    },
+    {
+      "path": "conductor/tracks/t01-sources/plan.md",
+      "bytes": 49029,
+      "sha256": "5eda77030550668a6b54e0c993fe9664d13899c79bd2382abbca1ba44eba5917",
+      "git_blob": "2fe42da46435bee8b033d943298250ae0cd37736",
+      "base_blob": "274daaab11187c4e2bbc9ab0e36d2a0a5e7625ba",
+      "category": "accepted_active_document_reconciliation"
+    },
+    {
+      "path": "conductor/tracks/t01-sources/index.md",
+      "bytes": 5334,
+      "sha256": "32374b721651088b3dd6524ee473e49644b27fb04a2846df67acffcfb9dba8b6",
+      "git_blob": "88fe4d878afc976b4ea0addeff8185b9be0805d8",
+      "base_blob": "00aa4fc1431da12551c4c40ba45d11673832e164",
+      "category": "accepted_active_document_reconciliation"
+    },
+    {
+      "path": "conductor/tracks/t07-backend-qualification/plan.md",
+      "bytes": 65787,
+      "sha256": "3721d0c9928b0b0dbf0b6e500ee8c69dc7b83c7142b7477a02e8b93eb224a42b",
+      "git_blob": "e6210d98a3d02ddbd46bb6223412da0b6853ec97",
+      "base_blob": "719578a23ccaac3888e0bba049ceacf2387e32d4",
+      "category": "accepted_active_document_reconciliation"
+    },
+    {
+      "path": "conductor/tracks/t07-backend-qualification/selected-contract.md",
+      "bytes": 27128,
+      "sha256": "a4c40d7b3afb72f149b78ff5b557d9afb13619e77426cabbf9cf1d40d1420363",
+      "git_blob": "5d323c4a35b11060cd137cd32d9656e0e9993c86",
+      "base_blob": "1a7ff6c2a0b7aebaa5e224d8c78121f546afcb3c",
+      "category": "accepted_active_document_reconciliation"
+    },
+    {
+      "path": "conductor/tracks/v01-toxinology/plan.md",
+      "bytes": 30013,
+      "sha256": "6d25d87d6bbd1510b1b9d0888d174303e8d265b82d80422e824e416aa82cdc58",
+      "git_blob": "61d03f80aa79e1f994c353411979a3302bcb8faf",
+      "base_blob": "c64ed1140b67cff1a88bacf7c68adf9acb1e0cd2",
+      "category": "accepted_active_document_reconciliation"
+    },
+    {
+      "path": "conductor/tracks/v01-toxinology/acquisition.md",
+      "bytes": 27011,
+      "sha256": "1d3b0a6a8fcb6d9aff175290ef09b68d80f0e748695879f44e226d7dc723875a",
+      "git_blob": "a6cee3d1cbddf988277ec7f705854236e191456c",
+      "base_blob": "e4f02b3c7a1e09e85c56f00121bc2e6d45baa630",
+      "category": "accepted_active_document_reconciliation"
+    },
+    {
+      "path": "conductor/tracks/v01-toxinology/sources.md",
+      "bytes": 9710,
+      "sha256": "68bcfd697f54d336990dae23916133f394ce3d43bf8aef809fa01b7114a09291",
+      "git_blob": "16b66c8f96c58d7d7d5a4bb367fceed5b502b176",
+      "base_blob": "dd87acf57dafdf447f8b0643831c28cc55a47cf5",
+      "category": "accepted_active_document_reconciliation"
+    },
+    {
+      "path": "conductor/tracks/t07-backend-qualification/index.md",
+      "bytes": 2305,
+      "sha256": "57588e983688690b3070aaebcf23d520380a0eb6516d5aca3050e76725e655c4",
+      "git_blob": "6e378102ed32e9255f6b32bcfdc96843f17472d2",
+      "base_blob": "6297e981af0189fce1be91b5b6fc92ef8bf8208d",
+      "category": "accepted_active_document_reconciliation"
+    },
+    {
+      "path": "conductor/tracks/v01-toxinology/index.md",
+      "bytes": 2229,
+      "sha256": "bf08ec5970fb6a7c62f62eb5723f5d60efa898fdbdfcd3a214721cc6aafb170e",
+      "git_blob": "245114e17affb87caeecdceeadda0158a4987404",
+      "base_blob": "29cdc80de24514f0df60ede4c32e9980c8af0541",
+      "category": "accepted_active_document_reconciliation"
+    },
+    {
+      "path": "conductor/tracks/t02-kabuki/plan.md",
+      "bytes": 23727,
+      "sha256": "deacf777b9dd52429a6ea73410d54120d1b3f9d9ad9a619f7394560fcf419012",
+      "git_blob": "c441e134bbdeb97ebd5f04b3191947819315774f",
+      "base_blob": "fe585c207b1d6b1420dfe028d45206805cbc271b",
+      "category": "accepted_active_document_reconciliation"
+    },
+    {
+      "path": "conductor/tracks/t02-kabuki/index.md",
+      "bytes": 1505,
+      "sha256": "e61b99218024ca263e7a6eb5cea867c1f980e3916fcd4a5bfba35213c0de88c0",
+      "git_blob": "d2db7e0a89e4833797f6ae4d766725123e1e11ab",
+      "base_blob": "78ddb4050f0075ffd094ea3c1fd75035c32cb6ab",
+      "category": "accepted_active_document_reconciliation"
+    },
+    {
+      "path": "conductor/dependencies.json",
+      "bytes": 65694,
+      "sha256": "02e79294f74661923e7129a270e84a573327665d42e1173f1dc0f6a3c9e6ba69",
+      "git_blob": "8e5b3590efa137a01f5def713dfd5974bd1b5e35",
+      "base_blob": "46036c6aff3095efe9faec250362a5989165498b",
+      "category": "accepted_graph_scope_reconciliation"
+    },
+    {
+      "path": "research/qualification/selected40-primary-m-independent-review-v2-2026-12-10.json",
+      "bytes": 18334,
+      "sha256": "11d301c0dfa2d98d43ac76e78026fd3d6944f70cea267e1ab904c094a2ab5e83",
+      "git_blob": "20a98e4dafef5be4c140a1cd942d6b3c6251a1ec",
+      "base_blob": null,
+      "category": "bound_public_evidence"
+    },
+    {
+      "path": "research/qualification/selected40-array-row-M-failed-attempt-2026-12-10.json",
+      "bytes": 2032,
+      "sha256": "56ef09a238bba16c86fdade040791aafe23611aec419135959bc3e2ac94cc9ef",
+      "git_blob": "f7d924ebb2f0c84947bf25988e5dfdf291b3cb3b",
+      "base_blob": null,
+      "category": "bound_public_evidence"
+    },
+    {
+      "path": "research/qualification/pr200-main-publication-independent-receiving-2026-12-10.json",
+      "bytes": 24550,
+      "sha256": "a7f056b02a0f8afc61f8e3903d76a688d0242622f563b14d863632c3f959651b",
+      "git_blob": "04ab5234b224910a5d06373d05cc2d1220ea95f4",
+      "base_blob": null,
+      "category": "bound_public_evidence"
+    },
+    {
+      "path": "research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.json",
+      "bytes": 16148,
+      "sha256": "099e137b8c6ea020abe83e65a7938f46d7559bb669e9346ddd79635c4ccbcafa",
+      "git_blob": "5596ce541d45f75566eca6f188d554be95ab3a73",
+      "base_blob": null,
+      "category": "bound_public_evidence"
+    },
+    {
+      "path": "research/qualification/pr198-active-plan-graph-independent-review-v2-2026-12-10.json",
+      "bytes": 28165,
+      "sha256": "f5616b71834311d634694898b86024734c57415e106c9a97bb93cd35bf24eeb4",
+      "git_blob": "a67e62a19477457639e8d204ecd7597eae1b4847",
+      "base_blob": null,
+      "category": "bound_public_evidence"
+    },
+    {
+      "path": "research/qualification/pr198-active-plan-graph-independent-review-v2-2026-12-10.md",
+      "bytes": 5558,
+      "sha256": "8a388976ffa942f26094885f1b8c9af4694fa6478cff129570fdda7f6277a4f7",
+      "git_blob": "89fb9a715318f1fc92b7fcb158b9813578aa35d8",
+      "base_blob": null,
+      "category": "bound_public_evidence"
+    },
+    {
+      "path": "research/qualification/pr198-merged-main-doc-graph-compatibility-addendum-2026-12-10.json",
+      "bytes": 8898,
+      "sha256": "6e169d45a6da7af5a63a3d5decb8e89d68bc12e293730168b36c92ba7ca2fd0b",
+      "git_blob": "8be21d97e2438231111a65063f49896072cbf56c",
+      "base_blob": null,
+      "category": "bound_public_evidence"
+    },
+    {
+      "path": "research/qualification/pr198-merged-main-doc-graph-compatibility-addendum-2026-12-10.md",
+      "bytes": 1729,
+      "sha256": "2e6205824ae72df7888a8f85a0906f53a12a019955c0ea34557039127cbe0ff3",
+      "git_blob": "0496f853679028511f546b3156556c81317b9528",
+      "base_blob": null,
+      "category": "bound_public_evidence"
+    },
+    {
+      "path": "research/qualification/selected40-primary-m-independent-review-v2-2026-12-10.md",
+      "bytes": 6107,
+      "sha256": "be955d36980e31fd05acab29e70b71d5cfaac7126ae1f2ef9d552a4c17664487",
+      "git_blob": "95b1267db10cbb1e98e1c19cfd98ca2f9a664fbb",
+      "base_blob": null,
+      "category": "bound_public_evidence"
+    },
+    {
+      "path": "research/qualification/selected40-array-row-M-failed-attempt-2026-12-10.md",
+      "bytes": 2398,
+      "sha256": "2298a23c46b4a3126c683341716f5d93838acd61aad0df8acee29b2b119e0c6d",
+      "git_blob": "9e569f64d430b8a488cdc70b3a1497e7f3980e53",
+      "base_blob": null,
+      "category": "bound_public_evidence"
+    },
+    {
+      "path": "research/qualification/pr200-main-publication-independent-receiving-2026-12-10.md",
+      "bytes": 9023,
+      "sha256": "7140ecd4f63fcec7cb0a08ca4de75bdfea0b78cdc4394c266d3e41d0f79f3525",
+      "git_blob": "483774cda328e1cccc5c6a74affed1192a462d36",
+      "base_blob": null,
+      "category": "bound_public_evidence"
+    },
+    {
+      "path": "research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.md",
+      "bytes": 4958,
+      "sha256": "43f8c8ae8b83a195b8cd1d9c325e616427dc77127146ff765f0180624a160606",
+      "git_blob": "a2da63f44ec0cc90ffbafc3d48ba9f3fd99cc85e",
+      "base_blob": null,
+      "category": "bound_public_evidence"
+    },
+    {
+      "path": "research/qualification/base0fb-independent-structural-checks.json",
+      "bytes": 17054,
+      "sha256": "beaf622427e7bfe3a7be694ecb3ad2af7496d98b56dfc92515087f465eeaf509",
+      "git_blob": "3dc0722a24d1e5df5e3149661777093099399acd",
+      "base_blob": null,
+      "category": "independent_review_support"
+    },
+    {
+      "path": "research/qualification/baseb2-independent-structural-checks.json",
+      "bytes": 29393,
+      "sha256": "8c861b95bd524d87b6c7489ddc89df001f9e4856a3ff3f8d4dcb8e26d2f3a339",
+      "git_blob": "6a7cc2480d992a2d4ed5f5963dbd5c02794777cf",
+      "base_blob": null,
+      "category": "independent_review_support"
+    },
+    {
+      "path": "research/qualification/graph-v2-independent-structural-checks.json",
+      "bytes": 1213,
+      "sha256": "e5766601ac340fc47d7970b2945c2b67c1b848a64bd887bc9c79eeccf5327cff",
+      "git_blob": "8eb8663274dc9280661659c07beb42ce2fae6fde",
+      "base_blob": null,
+      "category": "independent_review_support"
+    },
+    {
+      "path": "research/qualification/graph-v2-new-evidence-links.json",
+      "bytes": 2416,
+      "sha256": "37a3b85a1a8c70a22f14ccfe805d20f87dd315c0c2fc204a6851a68628a7b2ab",
+      "git_blob": "2362c32380fb867c535f5297b0d8f99985b9f451",
+      "base_blob": null,
+      "category": "independent_review_support"
+    },
+    {
+      "path": "research/qualification/merged201-unrepaired-source-observation.json",
+      "bytes": 2818,
+      "sha256": "87ceca898f42567a800d6b54fc8ecfabd11f0064d0e9319d17da61912cda0c9e",
+      "git_blob": "600a0e36fdebfc263cc456005f40df038370e683",
+      "base_blob": null,
+      "category": "independent_review_support"
+    },
+    {
+      "path": "research/qualification/pr202-integration-observation.json",
+      "bytes": 394,
+      "sha256": "9e9f96388371f7c462d0db99dd0c0505b154d523c184c41d5fb4b5de6a1f66f0",
+      "git_blob": "c54fe3e969103f70b8b52a0403e9c390e6308100",
+      "base_blob": null,
+      "category": "independent_review_support"
+    },
+    {
+      "path": "research/qualification/baseb2-privacy-check-diagnostic.json",
+      "bytes": 406,
+      "sha256": "fa2d113364edbc8ed08edc5b733a4db629be58fa8b8e7733e2f482411ffb9608",
+      "git_blob": "93921723164b5b1c6dc427825a0f614e546b3407",
+      "base_blob": null,
+      "category": "independent_review_support"
+    },
+    {
+      "path": "research/qualification/review-reporting-diagnostics.json",
+      "bytes": 719,
+      "sha256": "8917ff4da6ffad321ffcd10b813166e31a9d9d04294e4b5524d7bf703b8d32a3",
+      "git_blob": "4f40e27f00d4d124d8f99029ed860eb816449503",
+      "base_blob": null,
+      "category": "independent_review_support"
+    },
+    {
+      "path": "research/qualification/selected40-primary-m-receiving-producer-2026-12-10.json",
+      "bytes": 6984,
+      "sha256": "0611f8b93bf018996e7378d8fa4c8eb37db6c317caaaf95eab13f5900519e95e",
+      "git_blob": "f52c853716f935b175f922fa38d31ffdbc44043f",
+      "base_blob": null,
+      "category": "bound_public_receiving_evidence"
+    },
+    {
+      "path": "research/qualification/selected40-primary-m-receiving-producer-2026-12-10.md",
+      "bytes": 4026,
+      "sha256": "4dd9841c4cccc9f29e9c4c84ff0d045a1a3d8f607a8bc7d3b354ea843d3291a5",
+      "git_blob": "563c131beaab861cf145f20fc38aba7e6a95d92a",
+      "base_blob": null,
+      "category": "bound_public_receiving_evidence"
+    },
+    {
+      "path": "research/qualification/v01-pr197-independent-source-review-v2-2026-12-10.json",
+      "bytes": 11541,
+      "sha256": "b288b7e5d0019602cc8412a15b8f4815d8e160a8ae2634189e5bd240423e0f60",
+      "git_blob": "3f1e481a96af5ce088c40c971131590beb235ab0",
+      "base_blob": null,
+      "category": "bound_public_receiving_evidence"
+    },
+    {
+      "path": "research/qualification/v01-pr197-independent-source-review-v2-2026-12-10.md",
+      "bytes": 4119,
+      "sha256": "55dd08e0a753d6f610083326d7a769e1fc261ed1aea27a9c43a99d1df63f0844",
+      "git_blob": "7a52c8c71bd97c7b8214f475e47e1e2eaa830d58",
+      "base_blob": null,
+      "category": "bound_public_receiving_evidence"
+    },
+    {
+      "path": "research/qualification/pr201-old-source-full-width-independent-receiving-2026-12-10.json",
+      "bytes": 9747,
+      "sha256": "d33ea64da0f4003e0b0531b5a8431b71a78a7e037adf70755ec1d32e95f067eb",
+      "git_blob": "dcf5f63fea9ba25adf2721458ae9c67a097de7f2",
+      "base_blob": null,
+      "category": "bound_public_receiving_evidence"
+    },
+    {
+      "path": "research/qualification/pr201-old-source-full-width-independent-receiving-2026-12-10.md",
+      "bytes": 3346,
+      "sha256": "2b0109804b68dae989533a6fd0f00d3883ac344734c231bd32bebec6967d9891",
+      "git_blob": "1bfcc8d02eba8831ce7ca0fb56688ca980a547a6",
+      "base_blob": null,
+      "category": "bound_public_receiving_evidence"
+    },
+    {
+      "path": ".github/health-immutable-markdown.json",
+      "bytes": 8658,
+      "sha256": "4c07167f316cf9fef2702e9ed1f5714e4100547168406b5724858d07eaaa0e07",
+      "git_blob": "6cfeea64803df667738bc075f5a6e89e90526d73",
+      "base_blob": "80c20045cd6b8cf1cbb259e18f1c63fffd916138",
+      "category": "existing_central_exact_immutable_proof_applicability"
+    }
+  ],
+  "immutable_markdown_policy": {
+    "authority_revision": "fa7e62a63b4b703fd98df248b8c226c163ec709c",
+    "existing_entries_preserved": 37,
+    "added_exact_frozen_proof_entries": [
+      {
+        "path": "research/qualification/pr201-invocation-repair-qualification-v2-2026-12-10.md",
+        "sha256": "f3874524422624bebf4b57ff31b957acfda97bf68077db4cad5bc26f5c912533"
+      },
+      {
+        "path": "research/qualification/pr201-invocation-repair-independent-review-v2-2026-12-10.md",
+        "sha256": "6c5882ec5d0719b5a243627c0d5d08dc1d79896de453cf40341ef17d3d85c1e8"
+      },
+      {
+        "path": "research/qualification/pr198-active-plan-graph-independent-review-v2-2026-12-10.md",
+        "sha256": "8a388976ffa942f26094885f1b8c9af4694fa6478cff129570fdda7f6277a4f7"
+      },
+      {
+        "path": "research/qualification/pr198-merged-main-doc-graph-compatibility-addendum-2026-12-10.md",
+        "sha256": "2e6205824ae72df7888a8f85a0906f53a12a019955c0ea34557039127cbe0ff3"
+      },
+      {
+        "path": "research/qualification/selected40-primary-m-independent-review-v2-2026-12-10.md",
+        "sha256": "be955d36980e31fd05acab29e70b71d5cfaac7126ae1f2ef9d552a4c17664487"
+      },
+      {
+        "path": "research/qualification/selected40-array-row-M-failed-attempt-2026-12-10.md",
+        "sha256": "2298a23c46b4a3126c683341716f5d93838acd61aad0df8acee29b2b119e0c6d"
+      },
+      {
+        "path": "research/qualification/pr200-main-publication-independent-receiving-2026-12-10.md",
+        "sha256": "7140ecd4f63fcec7cb0a08ca4de75bdfea0b78cdc4394c266d3e41d0f79f3525"
+      },
+      {
+        "path": "research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.md",
+        "sha256": "43f8c8ae8b83a195b8cd1d9c325e616427dc77127146ff765f0180624a160606"
+      },
+      {
+        "path": "research/qualification/selected40-primary-m-receiving-producer-2026-12-10.md",
+        "sha256": "4dd9841c4cccc9f29e9c4c84ff0d045a1a3d8f607a8bc7d3b354ea843d3291a5"
+      },
+      {
+        "path": "research/qualification/v01-pr197-independent-source-review-v2-2026-12-10.md",
+        "sha256": "55dd08e0a753d6f610083326d7a769e1fc261ed1aea27a9c43a99d1df63f0844"
+      },
+      {
+        "path": "research/qualification/pr201-old-source-full-width-independent-receiving-2026-12-10.md",
+        "sha256": "2b0109804b68dae989533a6fd0f00d3883ac344734c231bd32bebec6967d9891"
+      }
+    ],
+    "active_track_contract_N1_exemptions_added": false,
+    "spelling_and_link_checks_remain_applicable": true
+  },
+  "checks_preserved": {
+    "document_checkboxes_and_task_ids": 57,
+    "graph_milestone_structures": 62,
+    "changed_graph_scopes": 9,
+    "changed_external_resolution_strings": 1
+  },
+  "scientific_admission": false,
+  "sample_admission": false,
+  "N1_frozen": false,
+  "actual_cohort_effects_fitted": false,
+  "institutional_current_use_received": true,
+  "hosted_receiving_required": "Actual installed-hook/current app checks on this current-base merge tree and separately received exact repaired-source workload. Earlier old-source full-width receipt is baseline only.",
+  "rendering_only_changes": [
+    {
+      "path": "conductor/tracks/t07-backend-qualification/n1.md",
+      "before_sha256": "60ae8ee10ab66e449135f056b8f15f0ea5a24764d93791a77fc0cccdf4aafdd6",
+      "before_git_blob": "60e9f66ef6fb4457137123362a9a772583907198",
+      "normalized_whitespace_text_identical": true,
+      "ordinary_prose_line_wraps_only": true,
+      "after_sha256": "9abf39abc4ac66789771be99f928f02ca5386b1e4fb8e310a597b8b30e3142db",
+      "after_git_blob": "06e8768bd4a43b557aafbf43f04b4f5c9e7f0465"
+    },
+    {
+      "path": "research/contracts/kabuki-native-inference-v1.md",
+      "before_sha256": "81576b7851be6f60977063bccaebfe774833be1ddcb0bb18ff63abf488b6671a",
+      "before_git_blob": "3536d096b5062a960659b9b8fdd0b81b4a3c6e23",
+      "normalized_whitespace_text_identical": true,
+      "ordinary_prose_line_wraps_only": true,
+      "after_sha256": "bff6c2b10ba59e3267170827122a10750584b969ee1b375d495be05e898f3aa6",
+      "after_git_blob": "fec497b0b1ffcc6bca635f77eefd71d07686e4bb"
+    }
+  ]
+}

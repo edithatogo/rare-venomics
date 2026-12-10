@@ -8,7 +8,11 @@ decisions and receipts; it is not current setup guidance.
 ## One command from the outset
 
 Prerequisites: Git, official rustup, uv **0.13.13** and a complete checkout.
-Run a baseline before code changes and verify the complete candidate afterward:
+First prepare the pinned external privacy tooling and
+[install the native hook](#install-the-native-pre-commit-hook). Deep-history
+verification uses the same three clone-local tooling paths, including when run
+standalone. Run a baseline before code changes and verify the complete candidate
+afterward:
 
 ```sh
 uv sync --project tools/hf-release --frozen --python 3.15.2
@@ -72,6 +76,15 @@ Gitleaks defaults cannot be waived by config, ignores or inline comments.
 Hash symlinks without following them; snapshot scans exclude their targets.
 Retain redacted diagnostics and the separate central Presidio/Gitleaks guard.
 
+The native `history-secrets` check invokes `scripts/hooks.py scan-history`, which
+validates the configured external checkout and isolated tools before calling the
+pinned central scanner's full-history entry. Missing, dirty, differently pinned
+or invalid tooling, scanner errors and invalid summaries remain failures. The
+central scanner's exact reviewed-nonsecret registry governs historical findings;
+counts distinguish detected, individually reviewed and still-blocking findings,
+while native logs retain hashed paths. No local allowlist or replacement
+detection policy is introduced.
+
 Ignored `artifacts/verification/` receipts bind revision, source-content digest,
 dirty paths, coverage base, platform/toolchain, actual commands, exit codes,
 scope and elapsed time. Required coverage, SBOM and limma outputs must be
@@ -109,6 +122,10 @@ the same concurrency group. The strict job has a 45-minute limit; dependency
 review/privacy use separate bounded jobs. Permissions are read-only except
 strict-job OIDC for Codecov.
 
+The external scanner setup runs after bootstrap and before both PR hook replay
+and non-PR strict verification. Push, merge-group, scheduled and manual routes
+receive the same pinned tooling.
+
 On PRs, an ephemeral hosted checkout creates an actual local commit through the
 installed native hook on the exact current-base merge tree. It verifies base
 ancestry and tree equality, preserves replay evidence and restores the candidate.
@@ -120,8 +137,12 @@ Independent dependency review blocks low-or-higher known vulnerabilities in
 runtime/development/unknown scopes without posting comments. Local Cargo and
 frozen Python audits remain; Python results cover their actual installed
 environment. The separate privacy job and native hook share central revision
-`2efdbd988064f6857795b9fa9ed4e1d08d18791d`, preserving history semantics,
-value-free findings and coverage-gap reporting.
+`57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf`, preserving commit-range/full-history
+semantics, value-free findings and coverage-gap reporting. This pin incorporates
+central PR #408's eight additional exact reviewed nonsecret receipt-label
+identities, which apply only to historical findings. Current-source and actual
+staged-candidate scans remain strict; published receipt projections must be
+independently clean. Retain original proof bytes and failed gate receipts.
 
 Codecov OIDC upload failures propagate. Use the canonical
 [rare-venomics repository](https://app.codecov.io/gh/edithatogo/rare-venomics),
@@ -133,7 +154,7 @@ durable evidence for longer-lived claims.
 
 Install in every working clone before implementation commits. Prepare the clean
 pinned central scanner and isolated runtime using
-[its guidance](https://github.com/edithatogo/repository-standards/blob/2efdbd988064f6857795b9fa9ed4e1d08d18791d/privacy/local-hooks.md).
+[its guidance](https://github.com/edithatogo/repository-standards/blob/57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf/privacy/local-hooks.md).
 Set all three absolute paths outside this repository:
 
 ```sh
