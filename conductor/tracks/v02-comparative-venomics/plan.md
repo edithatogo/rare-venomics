@@ -27,7 +27,7 @@ a second scientific project or permit patient-level processing here.
 ## Bounded sequence
 
 | Milestone | Input and action | Acceptance and current state |
-|---|---|---|
+| --- | --- | --- |
 | `V02.source_feasibility` | Reuse the V01 source register and the cited candidate papers. Identify available taxa, specimens, modalities, clinical outcomes, overlap and access conditions. | Complete for the [accepted and archived bounded increment](../../archive/v02_source_feasibility_20261129/index.md): nine-source availability/linkage table, four actual metadata-response receipts, offline replay and a narrow/hold decision. No scientific artifact or clinical dataset admission is implied. |
 | `V02.animal_evidence` | Qualify the selected animal/venom inputs at their existing source owner. Preserve identifiers, source versions, assay context, pooling, repeat measurements and uncertainty. | Pending. The [provenance follow-up](../../../research/qualification/v02-provenance-reconciliation-2026-11-29.md) corrects source interpretation; selected artifacts, reuse terms, independent biological units, method QC and a defensible clinical link remain to be qualified. |
 | `V02.results` | Contribute animal and venom interpretation to the admitted V01-owned comparison; preserve the full analysis family and assess incremental information and uncertainty. | Planned: requires `V02.animal_evidence` and `V01.results` for the same identified question and frozen inputs. Reference its single N1 contract, results receipt, approved aggregates, null findings, deviations and N2. An unrelated V01 result cannot satisfy this milestone. Recheck N3 before any separately authorised submission. |
@@ -59,7 +59,15 @@ selected assembly consumer justify it; a catalogue-page join is not a byte recei
 
 ### Taxonomic-context correction — 30 November
 
-The [dated taxonomic receipt](../../../research/qualification/v02-taxonomic-reconciliation-2026-11-30.md) resolves the historical names *Alatina moseri* and *A. mordens* to accepted *A. alata* using published morphological/genetic systematics and WoRMS name records. Preserve original labels and locality; do not use synonym names as separate species groups. A taxonomic mapping does not establish clinical culprit identity, genomic specimen independence or equivalent venom across populations. The V01-owned clinical comparison stays held; no new catalogue service, sequence downloads or scientific method is required for this source correction.
+The [dated taxonomic
+receipt](../../../research/qualification/v02-taxonomic-reconciliation-2026-11-30.md)
+resolves the historical names *Alatina moseri* and *A. mordens* to accepted *A.
+alata* using published morphological/genetic systematics and WoRMS name records.
+Preserve original labels and locality; do not use synonym names as separate
+species groups. A taxonomic mapping does not establish clinical culprit
+identity, genomic specimen independence or equivalent venom across populations.
+The V01-owned clinical comparison stays held; no new catalogue service, sequence
+downloads or scientific method is required for this source correction.
 
 ## Reuse decisions and review
 
@@ -97,7 +105,6 @@ identity retained. Do not duplicate the model benchmark or treat a model
 assertion as measured animal evidence. No new structural, sequence-function,
 toxin-design or activity-prediction workflow is introduced; the clinical
 comparison remains held on the existing V02/V01 requirements.
-
 
 ### 7 December — bounded Darwin Core source-context preparation
 
@@ -138,7 +145,17 @@ No output payload was committed. No new dependencies. Full hosted strict,
 native-hook, independent review and receiving-main verification remain
 required. This increment does not change the scientific milestones.
 
-**Formatting-only successor, 7 December.** Hosted run [47797719956](https://github.com/edithatogo/rare-venomics/actions/runs/47797719956) failed solely at python-format. Retrieved artifact 16049727190 (191,813 bytes; SHA-256 50e49e161d2d9e358658089ac0c4835e182524ba3b146c127c15b04dfcbd665d, ZIP CRC pass), and its python-format.log identifies only the new context module. Split the compared identity and URI into named locals; no changed projection meaning. Actual local eight-test replay passed, 30/30 statements and 14/14 branches; exact output remains 4,446 bytes and SHA-256 3c0b2c720b381ed71983b696656657a000d983f2b8fea6d7760f6f358a528293. Local Ruff executable unavailable; hosted format acceptance remains required. Preserve the failed prior run.
+**Formatting-only successor, 7 December.** Hosted run
+[47797719956](https://github.com/edithatogo/rare-venomics/actions/runs/47797719956)
+failed solely at python-format. Retrieved artifact 16049727190 (191,813 bytes;
+SHA-256 50e49e161d2d9e358658089ac0c4835e182524ba3b146c127c15b04dfcbd665d, ZIP
+CRC pass), and its python-format.log identifies only the new context module.
+Split the compared identity and URI into named locals; no changed projection
+meaning. Actual local eight-test replay passed, 30/30 statements and 14/14
+branches; exact output remains 4,446 bytes and SHA-256
+3c0b2c720b381ed71983b696656657a000d983f2b8fea6d7760f6f358a528293. Local Ruff
+executable unavailable; hosted format acceptance remains required. Preserve the
+failed prior run.
 
 ### 7 December — Darwin Core context receiving record
 

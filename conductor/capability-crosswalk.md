@@ -1,11 +1,18 @@
 # Cross-stream capability crosswalk
 
-Owner directions 25 and 29 November 2026. Read this with [milestones](dependencies.json), [execution order](tracks.md) and [workflow](workflow.md). One Rare-Venomics repository, three scientific streams sharing the existing engineering work. This crosswalk identifies reuse and the next real consumer, not an additional milestone/status register. The existing plans, dependency graph and issue/PR receipts remain authoritative for readiness and acceptance. T02 Kabuki remains the Rare Disease critical path; V01 is independently scheduled. Existing T06 is the conditional scientific bridge.
+Owner directions 25 and 29 November 2026. Read this with
+[milestones](dependencies.json), [execution order](tracks.md) and
+[workflow](workflow.md). One Rare-Venomics repository, three scientific streams
+sharing the existing engineering work. This crosswalk identifies reuse and the
+next real consumer, not an additional milestone/status register. The existing
+plans, dependency graph and issue/PR receipts remain authoritative for readiness
+and acceptance. T02 Kabuki remains the Rare Disease critical path; V01 is
+independently scheduled. Existing T06 is the conditional scientific bridge.
 
 ## Capability ownership and just-in-time triggers
 
 | Shared capability / existing owner | Rare Disease consumer | Clinical Toxinology / Comparative Venomics consumers | First use and smallest shared increment | Evidence before reuse / boundary |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Programmatic acquisition and source receipts — T08 catalogue; [existing CLI](../tools/catalogue/README.md) | T01 source/reference intake | V01.01 and later eligible omics; V02 source feasibility | Now: reuse official API, exact identifiers, bounded HTTP/hash/cache patterns and source-specific allowlists. Add an adapter only after a real source response and consumer require it. | Exact source identities, response integrity, schema and safe projection. Do not mix human event text into public catalogue or alter existing rare-disease seed. |
 | Source, study and biological/event identity — T01 and V01 data owners | T01.01–T01 admission, T02 independent replication | V01.02 clinical event/report overlap; V02 animal, specimen, pool and exposure linkage | Now: reuse study–report–dataset reconciliation, original-source joins and explicit unknown/overlap dispositions. Event/assay schemas remain domain-specific. | Distinguish accession, assay, specimen, person/event, report and care contact; require independent evidence, not a common identifier or two publications. |
 | Literature and novelty — [N0–N3](../research/novelty-priority-protocol.md) | E2/E3 then T03–T05 | V01.02/04/05 and V02 question-specific feasibility/N1 | Now: reuse saved exact queries, dated provider receipts, publication–dataset links, original versus incremental analyses; evaluate Searchright/Sourceright at actual export boundary. | Verified DOI/PMID and coverage, overlap and novelty limits, no forced new provider or duplicate review system. |
@@ -19,19 +26,61 @@ Owner directions 25 and 29 November 2026. Read this with [milestones](dependenci
 
 ## Execution rule (Ponytail full)
 
-At the start of each ready batch, name its actual scientific consumer and any concrete upcoming consumers in the other streams, then choose reuse / small extension / existing external tool / defer. Where consumers need the same semantics, qualify the smallest common capability once at its existing owner immediately before the first consuming task. If another use is only hypothetical, keep the first implementation narrow and reusable at its existing boundary; do not introduce a shared library, service, extra project or dependency for a speculative consumer. Record the selected decision and exact receiving evidence in the owning existing plan/PR; do not copy status here.
+At the start of each ready batch, name its actual scientific consumer and any
+concrete upcoming consumers in the other streams, then choose reuse / small
+extension / existing external tool / defer. Where consumers need the same
+semantics, qualify the smallest common capability once at its existing owner
+immediately before the first consuming task. If another use is only
+hypothetical, keep the first implementation narrow and reusable at its existing
+boundary; do not introduce a shared library, service, extra project or
+dependency for a speculative consumer. Record the selected decision and exact
+receiving evidence in the owning existing plan/PR; do not copy status here.
 
-- Preserve each stream's current prerequisites, including N0/N1, source rights, applicable institutional and actual-device gates. A completed shared technical contract is not clinical inference or scientific admission. No blanket prerequisites across streams.
-- Existing T01/T07/T02 scientific work continues in its established order. V01.01 source retrieval and literature metadata can proceed in parallel when paths and source rules permit. V01.02/03 must await actual event data and appropriate permissions; a missing source is a hold, not a reason to build infrastructure.
-- Reuse current strict verification, exact-current-base native-hook replay, privacy, dependency and provider checks. Review and merge one bounded increment when accepted; preserve failure receipts and verify receiving main; prune only observed merged heads. Update the owning track and GitHub issue; archive only the completed increment. Do not edit or merge competing drafts without their owner and acceptance.
-- Do not add capabilities just to fill this crosswalk. If an extension has no consumer, delete/defer it; if two consumers' scientific semantics differ, share only source/IO/assurance, not the method or admission decision.
+- Preserve each stream's current prerequisites, including N0/N1, source rights,
+  applicable institutional and actual-device gates. A completed shared technical
+  contract is not clinical inference or scientific admission. No blanket
+  prerequisites across streams.
+- Existing T01/T07/T02 scientific work continues in its established order.
+  V01.01 source retrieval and literature metadata can proceed in parallel when
+  paths and source rules permit. V01.02/03 must await actual event data and
+  appropriate permissions; a missing source is a hold, not a reason to build
+  infrastructure.
+- Reuse current strict verification, exact-current-base native-hook replay,
+  privacy, dependency and provider checks. Review and merge one bounded
+  increment when accepted; preserve failure receipts and verify receiving main;
+  prune only observed merged heads. Update the owning track and GitHub issue;
+  archive only the completed increment. Do not edit or merge competing drafts
+  without their owner and acceptance.
+- Do not add capabilities just to fill this crosswalk. If an extension has no
+  consumer, delete/defer it; if two consumers' scientific semantics differ,
+  share only source/IO/assurance, not the method or admission decision.
 
 ## Immediate sequence
 
-1. Reuse the [received T09 preservation increment](archive/t09_ready_source_preservation_20261208/index.md): all 16 registered input releases have immutable verification, including V01 metadata/aggregates and the December catalogue consumed by the existing audit adapter. Follow the [actual publication receipt](../research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json) and [V01 acquisition record](tracks/v01-toxinology/acquisition.md). The institutional determination for current use is received; remaining source access, scientific QC and N1 retain their own evidence requirements.
-2. Use the existing official sources and acquisition code for a bounded data intake with receipt. Prioritise resolving event-level access and public aggregate/source metadata, not an ontology or NLP platform. Do not transfer human records into GitHub/Hub.
-3. When actual bytes permit, do V01.02 structured/source reconciliation. Reuse source and evidence conventions from T01, and qualify any genuinely shared increment there or in its existing capability owner. Only then select a useful V01.03 extraction baseline.
-4. Reconcile any changed dependency or consumer in the existing graph and owning plan as part of the same receiving change; do not duplicate track state in the crosswalk. T09 original scope is now complete: the [estate and actual schedule receipt](../research/qualification/t09-estate-schedule-2026-12-08.md) records both observed boundaries. Full acquisition of the 29-accession inventory and scientific admission remain incomplete; keep T06 conditional and rare-disease E2/E3 priority unchanged.
+1. Reuse the [received T09 preservation
+   increment](archive/t09_ready_source_preservation_20261208/index.md): all 16
+   registered input releases have immutable verification, including V01
+   metadata/aggregates and the December catalogue consumed by the existing audit
+   adapter. Follow the [actual publication
+   receipt](../research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json)
+   and [V01 acquisition record](tracks/v01-toxinology/acquisition.md). The
+   institutional determination for current use is received; remaining source
+   access, scientific QC and N1 retain their own evidence requirements.
+2. Use the existing official sources and acquisition code for a bounded data
+   intake with receipt. Prioritise resolving event-level access and public
+   aggregate/source metadata, not an ontology or NLP platform. Do not transfer
+   human records into GitHub/Hub.
+3. When actual bytes permit, do V01.02 structured/source reconciliation. Reuse
+   source and evidence conventions from T01, and qualify any genuinely shared
+   increment there or in its existing capability owner. Only then select a
+   useful V01.03 extraction baseline.
+4. Reconcile any changed dependency or consumer in the existing graph and owning
+   plan as part of the same receiving change; do not duplicate track state in
+   the crosswalk. T09 original scope is now complete: the
+   [estate and actual schedule receipt](../research/qualification/t09-estate-schedule-2026-12-08.md)
+   records both observed boundaries. Full acquisition of the 29-accession
+   inventory and scientific admission remain incomplete; keep T06 conditional
+   and rare-disease E2/E3 priority unchanged.
 
 ## First Comparative Venomics consumer
 
@@ -48,10 +97,27 @@ dependency, workflow or second catalogue is required.
 
 ## Conditional T06 pharmacogenomic reference (6 December 2026)
 
-[Issue #117 and T06 plan](tracks/t06-toxin/plan.md#6-december--upstream-pharmacogenomics-and-clinical-toxicogenomics-issue-117): T06 owns the bounded human PGx reference/receiving benchmark and clinical susceptibility feasibility; use the existing T08 source receipt, V02 reference identity and V01 clinical outcome ownership. Qualify unmodified PharmCAT plus documented external inputs only; defer any custom receiver until an observed gap. The [complete clinical reference resource assessment](tracks/t06-toxin/reference-resources.md) includes all previously proposed sources and the wider ClinPGx ecosystem, with individual dispositions, shared ownership and no blanket implementation requirement. CTD and curated venom reference metadata must retain direct/inferred evidence and distinct scientific admission; no new resource integration yet. No new catalogue, service, fork, or scientific stream; no toxin activity/interaction prediction. Keep the existing T02 priority and VenomSeq scope.
+[Issue #117 and T06
+plan](tracks/t06-toxin/plan.md#6-december--upstream-pharmacogenomics-and-clinical-toxicogenomics-issue-117):
+T06 owns the bounded human PGx reference/receiving benchmark and clinical
+susceptibility feasibility; use the existing T08 source receipt, V02 reference
+identity and V01 clinical outcome ownership. Qualify unmodified PharmCAT plus
+documented external inputs only; defer any custom receiver until an observed
+gap. The [complete clinical reference resource
+assessment](tracks/t06-toxin/reference-resources.md) includes all previously
+proposed sources and the wider ClinPGx ecosystem, with individual dispositions,
+shared ownership and no blanket implementation requirement. CTD and curated
+venom reference metadata must retain direct/inferred evidence and distinct
+scientific admission; no new resource integration yet. No new catalogue,
+service, fork, or scientific stream; no toxin activity/interaction prediction.
+Keep the existing T02 priority and VenomSeq scope.
 
-For the T06 known-call reference consumer, prefer the existing Rust catalogue and versioned ClinPGx/CPIC/PharmVar data; use a small source-specific exact lookup only as needed. PharmCAT is a pinned comparator rather than a required runtime. See the [bounded receiving candidate](../research/qualification/t06-native-pgx-reference-2026-12-06.md); source rights, native verification and scientific admission remain separate.
-
+For the T06 known-call reference consumer, prefer the existing Rust catalogue
+and versioned ClinPGx/CPIC/PharmVar data; use a small source-specific exact
+lookup only as needed. PharmCAT is a pinned comparator rather than a required
+runtime. See the [bounded receiving
+candidate](../research/qualification/t06-native-pgx-reference-2026-12-06.md);
+source rights, native verification and scientific admission remain separate.
 
 ## 7 December — consolidated engineering preparation
 

@@ -11,7 +11,7 @@ Evidence codes: R = repository record or file listing inspected this turn; P = p
 ## Patient specimens and patient-derived models
 
 | Disease / gene | Modality and material | Source | Availability / evidence / limitations |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Gaucher I/III (GBA1) | Expression arrays, fibroblasts | [GSE21899](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE21899) | L; reported 5+5 cases, 4 controls; recheck file inventory, diagnosis and independence |
 | Gaucher and NPC (GBA1, NPC1/2) | Expression arrays, fibroblasts | [GSE124283](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE124283); [paper](https://doi.org/10.1038/s41598-019-42584-1) | R/P; 5 GD, 20 NPC, 20 controls, raw IDAT TAR 229.7 MB and processed sample tables listed; authors state unrestricted data availability. Expression IDATs are NOT methylation IDATs. |
 | NPC | RNA-seq / natural history | [phs002392.v1.p1](https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs002392.v1.p1) | L; controlled access; no acquisition |
@@ -39,7 +39,7 @@ Evidence codes: R = repository record or file listing inspected this turn; P = p
 ## Engineered human models (not patient observations)
 
 | Source | Scope | Availability |
-|---|---|---|
+| --- | --- | --- |
 | [PXD049336](https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD049336), MSV000094201, MSV000095985, [Zenodo 13905094 v0.1](https://doi.org/10.5281/zenodo.13905094) | nMOST proteome/lipidome of >24 HeLa lysosomal disease mutants; primary and secondary storage | R for Zenodo; 64.1 MB record with processed XLSX matrices; newer version exists, pin reviewed revision and explicit licence; PXD/MSV links L until verified. Do not count repository aliases as independent experiments. |
 | [Zenodo 17296003 v2](https://doi.org/10.5281/zenodo.17296003), [explorer](https://wren.hms.harvard.edu/ProteomeLSDNeuron/) | 23 LSD-gene hESC knockout toolkit, induced cortical-like and dopaminergic-like neurons; proteomics, lipidomics and imaging | R, public 3.8 GB; XLSX, RData, lipidomics README listed. Explicit licence not visible in inspected text; confirm via record API. Original preprint [10.1101/2025.10.08.681047](https://doi.org/10.1101/2025.10.08.681047). Retrieve verified gene list from key resource table, do not treat engineered knockouts as patients. |
 | [PXD029618](https://www.ebi.ac.uk/pride/archive/projects/PXD029618) | GLA-deficient podocyte proteomics | L; verify files and perturbation |
@@ -48,7 +48,7 @@ Evidence codes: R = repository record or file listing inspected this turn; P = p
 ## Methylation-specific screening
 
 | Disease | Evidence | Decision |
-|---|---|---|
+| --- | --- | --- |
 | Fabry (clinical) | [Di Risi et al., Methylome Profiling in Fabry Disease in Clinical Practice: A Proof of Concept](https://doi.org/10.3390/ijms232012110), 11 October 2022, PMID 36292965. Whole blood EPIC array: five male cases with GLA c.901C>G (p.Arg301Gly) and four unaffected male relatives, RnBeads on IDATs; global profile did not separate cases from unaffected. | P; [full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC9602470/), data available from corresponding author Lorenzo Chiariotti (published correspondence address in article; affiliation University of Naples Federico II / CEINGE; [ORCID](https://orcid.org/0000-0001-6097-4171)). Not open IDATs or beta matrix; no contact made. |
 | Fabry (mechanistic cell model) | [Shen et al., Dysregulated DNA methylation in the pathogenesis of Fabry disease](https://doi.org/10.1016/j.ymgmr.2022.100919), 26 September 2022, PMID 36186841. Isogenic patient-derived endothelial models, EPIC 865,859 probes (793,793 after study QC), RNA-seq, targeted bisulfite pyrosequencing, targeted Gb3/methionine-cycle metabolite measurements, genetic rescue and chemical perturbations. | P; [full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC9519376/), article's data availability is on request. Not an independent patient cohort; distinguish cultured-cell replicate, perturbation, line and donor. No open raw accession established. No contact made. |
 | MPS IIIB/IVA | [Evidence of epigenetic landscape shifts](https://doi.org/10.1038/s41598-024-54626-4), 2024. Global 5mC and histone marks measured by immunofluorescence in patient fibroblasts. | P; not a genome-wide CpG-resolution methylome; not a limma/SeSAMe intake. |

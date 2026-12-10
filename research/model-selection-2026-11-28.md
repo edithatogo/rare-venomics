@@ -31,7 +31,8 @@ model answers a different question from sequence-to-regulation prediction.
 
 The first model-specific adapter is deferred until a named consumer, eligible
 inputs, exact model artifact/terms and an independent evaluation reference are
-qualified. The present increment adds no model package, model download, model API call,
+qualified. The present increment adds no model package, model download, model
+API call,
 patient upload, live inference or workflow. It does not change clinical
 eligibility based on a predicted score.
 
@@ -43,7 +44,7 @@ a dated source assessment; pin and qualify the selected code, checkpoint, data
 and output rights separately before execution or distribution.
 
 | Actual question | Most useful candidate to assess | Decision for this repository |
-|---|---|---|
+| --- | --- | --- |
 | Missing probes or a fixed representation of measured Illumina methylation profiles | [MethylGPT v1.1.2](https://github.com/albert-ying/MethylGPT/releases/tag/v1.1.2); [CpGPT](https://github.com/lucascamillomd/CpGPT) as a possible second comparator | Closer input fit to T02/T05 arrays than AG2. Start with observed-probe and simple reconstruction baselines. MethylGPT's target-cohort overlap below prevents calling those cohorts fresh external validation. Neither model replaces measured episignatures. |
 | Functional interpretation of an admissible human missense allele | [AlphaMissense](https://github.com/google-deepmind/alphamissense) precomputed lookup | A small optional annotation is more directly relevant than AG2 for this consequence class. Predictions are CC BY 4.0, code Apache-2.0 and trained weights are not released. The current reference repository is archived. Unsupported alleles are unknown, not benign. It is not a nonsense/frameshift predictor or a required new gate for already molecularly confirmed Kabuki cases. |
 | A plausible splice-disrupting human variant | [Pangolin](https://github.com/tkzeng/Pangolin), with [SpliceAI](https://github.com/Illumina/SpliceAI) as a conditional comparator | Select the exact allele, transcript, reference and independent RNA/functional reference first. Pangolin offers local inference and GPL-3.0 code; separately qualify the selected bundled weights. The current SpliceAI repository declares PolyForm Strict code and CC BY-NC 4.0 weights; older descriptions of its licence must not be reused. Scores do not establish host-response direction. |
@@ -52,7 +53,8 @@ and output rights separately before execution or distribution.
 | A measured perturbation transferred to another supported human cell context | [State](https://github.com/ArcInstitute/state) | Relevant to a future T06 host-response consumer if the perturbation and inputs are supported. The published model's perturbations need training exposure; it is not an arbitrary unseen-venom simulator. Code, model-use and output redistribution terms are separate; qualify the selected artifact and use. |
 | An unseen perturbation described through biological knowledge | [PIE](https://arcinstitute.org/news/pie) | Watch and assess only against a concrete independent reference. Its October 2026 developer results address unseen perturbations more directly than State, but do not establish venom-specific validity. Source-derived knowledge and perturbation data require overlap control; pretrained weight terms are non-commercial. |
 
-For local regulatory inference, the [author-maintained PyTorch port and Flashzoi implementation](https://github.com/johahi/borzoi-pytorch)
+For local regulatory inference, the [author-maintained PyTorch port and Flashzoi
+implementation](https://github.com/johahi/borzoi-pytorch)
 offers base Borzoi, Flashzoi and Borzoi Prime. The corresponding published model
 cards identify [base weights as CC BY 4.0](https://huggingface.co/johahi/borzoi-replicate-0),
 [Flashzoi weights as MIT](https://huggingface.co/johahi/flashzoi-replicate-0) and
@@ -64,7 +66,8 @@ device. Prime's cell-type RNA coverage is useful only if its catalogue fits the
 question. Select one comparator rather than adopting all three. Models trained
 on the same genomic folds do not supply independent validation cohorts.
 
-[CpGPT's licence](https://github.com/lucascamillomd/CpGPT/blob/main/LICENSE) is a
+[CpGPT's licence](https://github.com/lucascamillomd/CpGPT/blob/main/LICENSE) is
+a
 modified MIT licence with restrictions on compensated aging-biomarker/longevity
 competitions; do not label it unrestricted MIT. Its exact pretraining overlap
 with the selected cohorts has not been audited here. A smaller checkpoint can
@@ -97,7 +100,6 @@ activity prediction, design or optimisation. No new structure-model
 dependency or inference is introduced. See the
 [dated portfolio contract](model-portfolio-2026-12-04.md).
 
-
 ## MethylGPT release and executed public metadata overlap audit
 
 The reviewed [v1.1.2 release](https://github.com/albert-ying/MethylGPT/releases/tag/v1.1.2)
@@ -126,7 +128,7 @@ counts, row totals, split totals and the reproduction method. It exports no
 profile identifiers, individual rows, molecular values or model outputs.
 
 | Catalogued series | Distinct catalogued assay IDs | Exact IDs in upstream train / development | Exact IDs in upstream test | IDs absent from this split table |
-|---|---:|---:|---:|---:|
+| --- | ---: | ---: | ---: | ---: |
 | GSE97362 | 235 | 0 / 0 | 235 | 0 |
 | GSE116300 | 44 | 0 / 0 | 44 | 0 |
 | GSE218186 | 62 | 0 / 0 | 0 | 62 |
@@ -314,7 +316,7 @@ and file interchange. No new schema package, database, orchestration service or
 mandatory GPU/runtime is needed for this decision record.
 
 | Layer | Required content |
-|---|---|
+| --- | --- |
 | Bronze | Source/request manifest, unmodified response or versioned lookup reference, input and artifact hashes, code/checkpoint/table versions, retrieval/inference date, source and applicable terms. |
 | Silver | Explicit predicted-annotation records with species, build/coordinates/alleles, gene/transcript, condition and its source, modality/scorer/units/direction, support status, unsupported reason and provenance. Methylation reconstructions retain original observed values/mask and their derivation. |
 | Gold | Prespecified comparison, uncertainty, coverage, errors, cost/runtime and negative results, with exact input/model versions and scientific scope. |
@@ -329,7 +331,6 @@ CLI where suitable. Mock/cache paths serve ordinary CI; live inference needs an
 explicit eligible run. Record all failures, version changes and response hashes;
 never silently fall back to another model. Qualify numerical port/precision and
 actual device compatibility only when the selected implementation requires them.
-
 
 ## 29 November — exact MethylGPT artifact readiness
 
