@@ -24,7 +24,7 @@ CONTRACT = (
 EXPANDED = "expanded_2018_csv"
 HISTORICAL = "historical_2017_service_csv"
 PRIVATE_KEY = "invented-private-key-A"
-PRIVATE_TEXT = "invented private narrative with caf\u00e9 and a quoted comma, never output"
+PRIVATE_TEXT = "invented private narrative with café and a quoted comma, never output"
 
 
 class SourceReceivingTests(unittest.TestCase):

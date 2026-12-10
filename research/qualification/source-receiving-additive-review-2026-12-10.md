@@ -105,3 +105,44 @@ publication/readback remain separate. Later small-evidence packaging reserve
 dips stopped before writes and remain recorded; no source retries or continuous
 minimum-resource claim follows. Original workbook recovery, clinical QC,
 independent units and N1 remain open.
+
+## PR203 spelling amendment, 10 December 2026
+
+The initial hosted universal-health check reported two spelling findings:
+one in a verbatim provider title at line 397 of the processed-originals
+qualification, and one in the invented text fixture at line 27 of the receiver
+test. The full failed log remains private and hash-bound in the JSON amendment.
+Its actual failure and all earlier executions are preserved.
+
+The `_typos.toml` change adds only the qualification filename to the existing
+retained-title rule. The existing single identifier mapping, every other
+configuration field, and all other configuration bytes remain unchanged. This
+is an exact basename pattern, so it can also match that basename in another
+directory; it is not a global exemption. No new ignored word or disabled check
+was added. Provider metadata and the release manifest remain byte-identical.
+
+The test edit replaces one escaped accent with literal UTF-8. Against exact PR
+head `163f05de123c3775539faf2b6bc9dfee0c3c00c7`, Python AST comparison
+without source-position attributes is identical. The runtime string value and
+all test behavior are therefore preserved. The old and new test hashes are:
+
+- Original: `642a2ae84a4ce5490edad23f868298700bb307fdec1107d2a074d9a7f93d7b37`
+- Amended: `ca564739fa9b41f4b38e42e77d07e9bc8d72f52730fe8b731bde6b379cdce3b7`
+
+This reviewer independently ran all **17 receiver tests** on the amended bytes
+with Python 3.15.2. All passed: unittest reported **0.250 seconds**, with
+**0.423472 seconds** measured subprocess elapsed. This is a new execution,
+separate from the preserved twelve-check falsification runs. The source receiver,
+snapshot contract, provider qualification and release manifest also match the
+prior head byte-for-byte.
+
+Root's actual targeted `typos-cli 1.36.2` execution passed in **0.208080 seconds**.
+This reviewer inspected its receipt and matched all three current input hashes;
+the same spelling run was not repeated. The combined JSON review binds that
+receipt and the independent AST, configuration and test proof retained under
+`/tmp/source-followup-health-amendment-review-20261210`.
+
+The bounded amendment is accepted. Earlier review sections retain their original
+cutoff; no historical test receipt was repinned. These local results do not claim
+that later hosted gates passed, that new sources were published, or that any
+scientific admission changed.

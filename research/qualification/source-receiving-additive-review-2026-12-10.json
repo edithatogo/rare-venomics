@@ -277,6 +277,19 @@
       "interpretation": "Bounded engineering/source receiving; no scientific admission.",
       "recommended_action": "Preserve source limits and separate final scanner/full/publication gates.",
       "status": "held"
+    },
+    {
+      "id": "ADD09",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Two narrow amendments address initial PR203 spelling failures without changing fixture semantics or provider metadata.",
+      "evidence": [
+        "health_amendments[0]"
+      ],
+      "observation": "Against exact head 163f05de123c3775539faf2b6bc9dfee0c3c00c7, the revised test has an identical Python AST and differs only in one accent representation. All 17 receiver tests independently passed in 0.250 seconds reported by unittest (0.423471602 seconds subprocess elapsed). The TOML edit adds one exact basename to the existing retained-title applicability; its single identifier mapping is unchanged. The root-executed targeted spelling receipt passed and its current input hashes match. Qualification, release manifest, receiver and contract bytes are unchanged.",
+      "interpretation": "The changes preserve behavior and retained source content. This is bounded local amendment evidence and does not replace the actual initial failed hosted result or establish later hosted success.",
+      "recommended_action": "Retain prior evidence and run the required hosted gates on the amended candidate.",
+      "status": "resolved"
     }
   ],
   "actual_checks": {
@@ -570,6 +583,208 @@
       "filename": "research/qualification/v01-source-receiving-fixture-amendment-2026-12-10/stdout.log",
       "bytes": 3333,
       "sha256": "c71fab65b478c6753843b4ea66a7aca516eecf514a197956586fee9a2545de3e"
+    }
+  ],
+  "health_amendments": [
+    {
+      "amendment_id": "PR203-health-spelling-2026-12-10",
+      "reviewed_at_utc": "2026-12-10T08:38:57.995782+00:00",
+      "reviewer": "/root/final_package_review",
+      "role_id": "R05",
+      "candidate_baseline": {
+        "pull_request": 203,
+        "head": "163f05de123c3775539faf2b6bc9dfee0c3c00c7",
+        "tree": "70aa050bc7f54de1435ad72f1ec429ba917e8d8d"
+      },
+      "scope": "Two spelling-related edits only: preserve a provider title under the existing exact identifier rule and express an invented fixture accent as literal UTF-8. No source or scientific changes.",
+      "retained_failure": {
+        "filename": "/tmp/source-followup-pr203-initial-health-failure.log",
+        "bytes": 76416,
+        "sha256": "d4547edca2c2aae30d73bfe752efa37abb0664a63aa3077506be42131f843e42",
+        "observations": [
+          "The initial hosted universal-health result flagged the verbatim provider title at line 397 of the processed-originals qualification JSON.",
+          "It also flagged the escaped accent spelling in the invented PRIVATE_TEXT fixture at line 27 of the receiver test source."
+        ],
+        "status": "retained as the actual initial failure; not rewritten as success",
+        "sensitive_or_misspelled_fragments_repeated_in_public_review": false
+      },
+      "test_source_amendment": {
+        "path": "scripts/tests/test_v01_source_receive.py",
+        "original": {
+          "size_bytes": 15428,
+          "sha256": "642a2ae84a4ce5490edad23f868298700bb307fdec1107d2a074d9a7f93d7b37"
+        },
+        "current": {
+          "size_bytes": 15424,
+          "sha256": "ca564739fa9b41f4b38e42e77d07e9bc8d72f52730fe8b731bde6b379cdce3b7"
+        },
+        "only_source_change": "One escaped Unicode accent replaced with its literal UTF-8 spelling.",
+        "ast_method": "ast.dump(ast.parse(source), include_attributes=False)",
+        "ast_equal": true,
+        "ast_sha256": "675f8e9bbbeca74c38d9a970a782a99efcf810362caf1a77b03257a54a1144a4",
+        "string_runtime_value_preserved": true,
+        "test_methods": 17
+      },
+      "typo_rule_amendment": {
+        "path": "_typos.toml",
+        "original": {
+          "size_bytes": 2090,
+          "sha256": "de51ba5fada5d68a8ac00ecca5a55ae63553b6bab0a5c76dfcbc9f373cbcbb42"
+        },
+        "current": {
+          "size_bytes": 2143,
+          "sha256": "6b8b5885e95c817ade436fea50330830481cdbe445edea58ed395c124ea11066"
+        },
+        "parsed_difference": "Only type.retained_geo_title.extend-glob gains methylation-processed-originals-2026-12-10.json.",
+        "original_applicability": [
+          "datasets.jsonl"
+        ],
+        "current_applicability": [
+          "datasets.jsonl",
+          "methylation-processed-originals-2026-12-10.json"
+        ],
+        "existing_single_exact_identifier_mapping_unchanged": true,
+        "all_other_configuration_fields_and_bytes_unchanged": true,
+        "new_ignored_words": 0,
+        "scanner_disabling_or_global_exclusions_added": false,
+        "bounded_limit": "An exact basename pattern, not a path-specific rule; its existing single identifier mapping remains applicable only to the two declared filename patterns.",
+        "rationale": "The qualification preserves the original provider title byte-for-byte. Its existing exact retained-title mapping is extended to the new metadata filename, while all other words and source files remain checked."
+      },
+      "unchanged_artifacts": {
+        "research/qualification/methylation-processed-originals-2026-12-10.json": {
+          "size_bytes": 42382,
+          "sha256": "d9ca91637c2317faf5dc45366ed73cef1291f11cc5eaee69eb71fbc337c02fe3",
+          "byte_identical_to_pr_head": true
+        },
+        "research/releases/2026-12-10-methylation-processed-originals/manifest.json": {
+          "size_bytes": 13488,
+          "sha256": "104668b83a2808528dd2a41ca62ddf7a53107644754c33fd461436c768276baf",
+          "byte_identical_to_pr_head": true
+        },
+        "scripts/v01_source_receive.py": {
+          "size_bytes": 10912,
+          "sha256": "eab86755d4331f46c9fe7ae03df3815228d58e115ae1bd10ffac0601e7838bb4",
+          "byte_identical_to_pr_head": true
+        },
+        "research/contracts/v01-eatlas-source-snapshots-v1.json": {
+          "size_bytes": 7411,
+          "sha256": "803838a8f8e37d12ae379baf7c5b0f0d535f0acdfae247a72d012c0a4630306c",
+          "byte_identical_to_pr_head": true
+        }
+      },
+      "new_independent_execution": {
+        "runtime": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]",
+        "command": [
+          "/workspace/scratch/b6e742913919/rare-venomics/tools/hf-release/.venv/bin/python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "scripts/tests",
+          "-p",
+          "test_v01_source_receive.py",
+          "-v"
+        ],
+        "working_directory": "/workspace/scratch/b6e742913919/rare-venomics",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/workspace/scratch/b6e742913919/rare-venomics/scripts"
+        },
+        "started_at_utc": "2026-12-10T08:37:52.570174+00:00",
+        "elapsed_seconds": 0.4234716020000633,
+        "exit_code": 0,
+        "tests_passed": 17,
+        "stdout": {
+          "path": "unittest.stdout.log",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "unittest.stderr.log",
+          "size_bytes": 2903,
+          "sha256": "ddee2e64c150410abc24ae31b861523ef7135db3647fc7914ba363df3cd4d6f1"
+        }
+      },
+      "unittest_reported_seconds": 0.25,
+      "root_targeted_typos_execution": {
+        "evidence_source": "Actual root-produced execution receipt inspected and current input hashes independently matched; this reviewer did not rerun typos.",
+        "receipt_path": "/tmp/source-followup-health-tools-20261210/targeted-check.json",
+        "size_bytes": 1070,
+        "sha256": "dfb4144974970b69de1f82de432239b77beb2a0570ec67dab55c93c8697372d6",
+        "receipt": {
+          "version": "typos-cli 1.36.2",
+          "archive_url": "https://github.com/crate-ci/typos/releases/download/v1.36.2/typos-v1.36.2-x86_64-unknown-linux-musl.tar.gz",
+          "archive_bytes": 7675679,
+          "archive_sha256": "d255f509aca7d43a50854cdc5ea94480b13918459992e3b5f2d0d8c4eadddb49",
+          "binary_sha256": "96963a6469aaf4c23053ee122fa12d6a70877e9115c608377aa49465b14772f3",
+          "command": [
+            "/tmp/source-followup-health-tools-20261210/typos",
+            "--force-exclude",
+            "--no-ignore",
+            "--hidden",
+            "_typos.toml",
+            "scripts/tests/test_v01_source_receive.py",
+            "research/qualification/methylation-processed-originals-2026-12-10.json"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 0.2080798480019439,
+          "files": {
+            "_typos.toml": "6b8b5885e95c817ade436fea50330830481cdbe445edea58ed395c124ea11066",
+            "scripts/tests/test_v01_source_receive.py": "ca564739fa9b41f4b38e42e77d07e9bc8d72f52730fe8b731bde6b379cdce3b7",
+            "research/qualification/methylation-processed-originals-2026-12-10.json": "d9ca91637c2317faf5dc45366ed73cef1291f11cc5eaee69eb71fbc337c02fe3"
+          }
+        }
+      },
+      "evidence": [
+        {
+          "filename": "/tmp/source-followup-health-amendment-review-20261210/amendment-proof.json",
+          "bytes": 6368,
+          "sha256": "bae542695b93a0e121d9ba6cec6f8137aee53b2cd456824be37ad50dd0f1c9c4"
+        },
+        {
+          "filename": "/tmp/source-followup-health-amendment-review-20261210/verify_amendment.py",
+          "bytes": 7237,
+          "sha256": "620c54e713b6fd3e44ce77e722b8820894f67a48b18af78e4256fc28d8634c0a"
+        },
+        {
+          "filename": "/tmp/source-followup-health-amendment-review-20261210/unittest.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "filename": "/tmp/source-followup-health-amendment-review-20261210/unittest.stderr.log",
+          "bytes": 2903,
+          "sha256": "ddee2e64c150410abc24ae31b861523ef7135db3647fc7914ba363df3cd4d6f1"
+        }
+      ],
+      "history_preservation": {
+        "previous_review_json": {
+          "bytes": 30319,
+          "sha256": "552659cd5679619af820fd88d1d392a32576ce1b1a22138d317b0f5f55d899a7"
+        },
+        "previous_review_markdown": {
+          "bytes": 6117,
+          "sha256": "b03ef28905155f3bc4f98d207663c62ac20482dd6a645c0adffcec3295226b09"
+        },
+        "original_test_pin_retained": true,
+        "prior_12_check_executions_and_failures_unchanged": true,
+        "prior_review_sections_record_their_original_cutoff": true,
+        "this_execution_is_separate_from_all_historical_runs": true
+      },
+      "decision": {
+        "bounded_amendment": "accepted",
+        "ast_semantics": "identical to exact PR head",
+        "independent_tests": "17/17 passed",
+        "targeted_typos": "root-executed receipt inspected; successful, with matching current input hashes",
+        "new_hosted_or_full_gate_success_claimed": false,
+        "scientific_admission": false,
+        "new_source_publication_claimed": false
+      },
+      "limits": [
+        "This is not a rerun of the historical 12-check falsification execution.",
+        "No new hosted health or protected-check success is inferred from this local amendment review.",
+        "Source/publication pins and scientific-admission state are unchanged."
+      ]
     }
   ]
 }
