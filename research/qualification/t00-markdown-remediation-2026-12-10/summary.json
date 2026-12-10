@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "date": "2026-12-10",
-  "scope": "Historical Markdown remediation; qualification candidate with health and SAST holds retained",
+  "scope": "Historical Markdown remediation and exact native scanner applicability; current receiving candidate",
   "baseline_commit": "b1ba6a67cafe9b7c668d32f58a2e2151c6a72e6f",
   "candidate_base": "c61f5d8684912f8171c34d9f56336f117dab5284",
   "prior_pr185": {
@@ -66,7 +66,10 @@
       "hub_revision": "53d72b8aff5ebf4cb7a3e1b278d4120f304e56a8"
     }
   ],
-  "health": {
+  "local_full_strict_passed": false,
+  "local_full_strict_limit": "Pinned native Rust/privacy tools unavailable; actual local failure retained, hosted replay required",
+  "scientific_admission_from_this_change": false,
+  "initial_health": {
     "central_revision": "b1f868fb7cefa8021c1fa53a067e66be30df5288",
     "whole_health_passed": false,
     "owned_markdown_residual_findings": 0,
@@ -93,14 +96,91 @@
       "log_sha256": "738523e16a5584b386a972da57394a7091f985c497c97a6a665456572e8306e6"
     }
   },
-  "qualification_holds": [
+  "initial_qualification_holds": [
     "Current-base hosted installed native-hook replay and full Strict checks",
     "Final independent review on the exact staged head",
     "N1 Markdown integration with its active owner",
     "Spelling retained-literal and binary applicability",
     "Two OpenGrep findings remain blocking; no scanner suppression added"
   ],
-  "local_full_strict_passed": false,
-  "local_full_strict_limit": "Pinned native Rust/privacy tools unavailable; actual local failure retained, hosted replay required",
-  "scientific_admission_from_this_change": false
+  "current_candidate": {
+    "base": "2774763f569f4fcfb0026cac12739c381834b149",
+    "central_producer": {
+      "pr": 407,
+      "head": "9c60ae26a520ac896c17cc4daa008caa3db10945",
+      "merge": "fa7e62a63b4b703fd98df248b8c226c163ec709c",
+      "tree": "bfa85b8e3439fc166e10defb3224337f7daad41f",
+      "independent_review": "https://github.com/edithatogo/repository-standards/pull/407#issuecomment-7577443227",
+      "receiving": "https://github.com/edithatogo/repository-standards/pull/407#issuecomment-7577597201",
+      "policy_tests": 2120,
+      "policy_passed": true,
+      "policy_capability_skips": 44,
+      "actual_health_canary_tests": 5,
+      "actual_opengrep_canary_tests": 12,
+      "head_checks_passed": 13,
+      "receiving_checks_success": 15,
+      "receiving_checks_conditional_skip": 2,
+      "receiving_checks_failed": 0
+    },
+    "whole_health_passed": false,
+    "markdown_scanned": 246,
+    "immutable_style_objects": 37,
+    "markdown_findings": 15,
+    "all_markdown_findings_path": "conductor/tracks/t07-backend-qualification/n1.md",
+    "spelling_findings": 0,
+    "spelling_native_file_paths": 919,
+    "spelling_binary_bodies_not_checked": 1,
+    "spelling_native_config_bodies_not_checked": 7,
+    "filename_dictionary_types": 6,
+    "finite_identifier_mappings": 7,
+    "literal_paths": 7,
+    "literal_occurrences": 9,
+    "native_dictionary_controls_passed": 21,
+    "sast_raw_findings": 2,
+    "sast_analysis_errors": 0,
+    "sast_reviewed_not_applicable": 2,
+    "sast_undisposed": 0,
+    "sast_review": "https://github.com/edithatogo/rare-venomics/pull/198#issuecomment-7577295221",
+    "immutable_review": "https://github.com/edithatogo/rare-venomics/pull/198#issuecomment-7577470778",
+    "table_replay": {
+      "scope": "Implementer replay of unchanged independent checker on freshly rendered before/after source; final independent receiving review required",
+      "renderer": "micromark 4.0.2 with GFM tables and autolink literals on both sides",
+      "tables": 270,
+      "passed": 270,
+      "converted": 260,
+      "files": 123,
+      "unchanged_reviewed_file_hashes": 119,
+      "files_with_current_base_additions": 4,
+      "summary_sha256": "312e5fc335efd7d9d77248ee2e7e631c169b11031d5d44159ebe33e154fdad6e",
+      "prior_table_only_render_replay_passed": 269,
+      "prior_table_only_render_replay_total": 270,
+      "resolved_difference": "GFM autolink rendering of one retained plain source URL; no source data change"
+    },
+    "whole_health_log_sha256": "c50b084adef12713d4881ec917bef123f04550bcc36ffdaae60672c3ba35f0e1",
+    "qualification_holds": [
+      "Root-owned prospective N1 integration from PR201; no N1 edit or style exemption in PR198",
+      "Current-base native-hook, full Strict and actual whole-health/SAST hosted execution",
+      "Final exact-head independent review and protected receiving"
+    ]
+  },
+  "optional_exchange_hold": {
+    "run": 48480336146,
+    "artifact_id": 16369547280,
+    "artifact_sha256": "6cd58a57c11910157978e1ad3d49a475ed65eea2e0cc0d5a52246e512edfcea0",
+    "stage": "cargo audit --deny warnings, before numerical route execution",
+    "unmaintained_dependencies": [
+      {
+        "crate": "chrono",
+        "version": "0.4.45",
+        "advisory": "RUSTSEC-2026-0543"
+      },
+      {
+        "crate": "paste",
+        "version": "1.0.15",
+        "advisory": "RUSTSEC-2024-0436"
+      }
+    ],
+    "warnings_waived": false,
+    "production_R_qualification_implied": false
+  }
 }

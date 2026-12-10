@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "record_type": "protected_source_receiving",
+  "observed_on": "2026-12-10",
+  "timezone": "Australia/Brisbane",
+  "pull_request": 190,
+  "source_revision": "fe7873cb8fd719603496b26f3543a576d923030c",
+  "git_tree": "3cc9213856167a6335347da0ba9045a08084cb93",
+  "source_tree_sha256": "8262bbb098aa8690dd2d8dfff7548e2d19fc5df9b5f0db3922aca620e7b1e306",
+  "strict": {
+    "run_id": 48470172536,
+    "artifact_id": 16365791106,
+    "artifact_bytes": 291503,
+    "artifact_sha256": "ccc4a4392bfbace7cec1e6255bd245bcaddd964025110f39ef34126f3928240c",
+    "artifact_unique_crc_valid_members": 62,
+    "clean_exact_main": true,
+    "passed_checks": 44,
+    "total_checks": 44
+  },
+  "publisher": {
+    "run_id": 48470172571,
+    "artifact_id": 16366151399,
+    "artifact_bytes": 80198,
+    "artifact_sha256": "bba526fb3cca19876a5acc84168155de0a0392b5abf00331c5ea666d11383463",
+    "artifact_unique_crc_valid_members": 26,
+    "status": "success",
+    "plan_sha256": "4ca6a0795952af5c06b906f841db1f626677cb7976684ae2a900a967b3351a11",
+    "registered_inputs": 23,
+    "declared_object_entries": 179,
+    "remote_verification_entries": 201,
+    "verification_methods": {
+      "download_sha256": 152,
+      "lfs_sha256": 49
+    },
+    "publication_dispositions": {
+      "already_published_verified": 18,
+      "remote_verified": 4,
+      "published_verified": 1
+    }
+  },
+  "new_source_release": {
+    "hub_commit": "d7e1909f6b3c274844876ce2325a91e85a62828e",
+    "hub_commit_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/commit/d7e1909f6b3c274844876ce2325a91e85a62828e",
+    "hub_parent_commit": "6c44105715df65be0069a5ac9ec5ee83071e2143",
+    "manifest_sha256": "7c43a2934248eacb255aaebb42432e26c257a5458996380f1d4a50661ed93fb2",
+    "missing_paths": [
+      "bronze/geo/GSE269416/GSE269416_RAW.tar",
+      "releases/2026-12-10-methylation-originals-wave5/NOTICE.md",
+      "bronze/reference/methylation/2026-12-10/large-originals-review.json",
+      "releases/2026-12-10-methylation-originals-wave5/manifest.json",
+      "releases/2026-12-10-methylation-originals-wave5/provenance.json"
+    ],
+    "release_id": "2026-12-10-methylation-originals-wave5",
+    "remote_objects": [
+      {
+        "local_sha256": "a3b61f85a589acee644ca9c6f0a7f2c341124e31dea747906c51602e91133353",
+        "observed_hash": "a3b61f85a589acee644ca9c6f0a7f2c341124e31dea747906c51602e91133353",
+        "path_in_repo": "bronze/geo/GSE269416/GSE269416_RAW.tar",
+        "size_bytes": 4478484480,
+        "status": "verified",
+        "verification_method": "lfs_sha256"
+      },
+      {
+        "local_sha256": "b6c89d005648dc65d28fa3d2c305ee54dd66313408275b7e7c3a5c60ff31682b",
+        "observed_hash": "b6c89d005648dc65d28fa3d2c305ee54dd66313408275b7e7c3a5c60ff31682b",
+        "path_in_repo": "releases/2026-12-10-methylation-originals-wave5/NOTICE.md",
+        "size_bytes": 2418,
+        "status": "verified",
+        "verification_method": "download_sha256"
+      },
+      {
+        "local_sha256": "1c95ba86ea4e2cf8627cd7a19f34b3dd875b1e71f6cb2c02c461593d3b0c70c4",
+        "observed_hash": "1c95ba86ea4e2cf8627cd7a19f34b3dd875b1e71f6cb2c02c461593d3b0c70c4",
+        "path_in_repo": "bronze/reference/methylation/2026-12-10/large-originals-review.json",
+        "size_bytes": 13742,
+        "status": "verified",
+        "verification_method": "download_sha256"
+      },
+      {
+        "local_sha256": "7c43a2934248eacb255aaebb42432e26c257a5458996380f1d4a50661ed93fb2",
+        "observed_hash": "7c43a2934248eacb255aaebb42432e26c257a5458996380f1d4a50661ed93fb2",
+        "path_in_repo": "releases/2026-12-10-methylation-originals-wave5/manifest.json",
+        "size_bytes": 1830,
+        "status": "verified",
+        "verification_method": "download_sha256"
+      },
+      {
+        "local_sha256": "4f274a5226c59506f2badc49fb985145a64451cf0331eadf19d4dabbf6c30a8d",
+        "observed_hash": "4f274a5226c59506f2badc49fb985145a64451cf0331eadf19d4dabbf6c30a8d",
+        "path_in_repo": "releases/2026-12-10-methylation-originals-wave5/provenance.json",
+        "size_bytes": 1549,
+        "status": "verified",
+        "verification_method": "download_sha256"
+      }
+    ],
+    "role": "input",
+    "source_disk_budget": {
+      "free_bytes_after_publication": 86003122176,
+      "free_bytes_before": 90503696384,
+      "pending_source_bytes": 4478484480,
+      "reserve_bytes": 2000000000
+    },
+    "status": "published_verified"
+  },
+  "engineering_output": {
+    "analysis_id": "20c8cbe675ab97526f12e624a1bac1ca4951c1f5cfa627b0f265e7ad7a244303",
+    "command": "publish-bundle",
+    "completion_eligible": true,
+    "hub_commit": "acb0cc38388da06d12fe778b332ee54ffac7bb3a",
+    "hub_commit_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/commit/acb0cc38388da06d12fe778b332ee54ffac7bb3a",
+    "hub_parent_commit": "d7e1909f6b3c274844876ce2325a91e85a62828e",
+    "outcome": "complete",
+    "prefix": "gold/experiments/reviewed-inputs-engineering-loop-20261208/20c8cbe675ab97526f12e624a1bac1ca4951c1f5cfa627b0f265e7ad7a244303",
+    "result_counts": {
+      "failed": 0,
+      "held": 164,
+      "passed": 2
+    },
+    "role": "output",
+    "schema_version": 1,
+    "source_revision": "fe7873cb8fd719603496b26f3543a576d923030c",
+    "status": "published_verified"
+  },
+  "output_receiving": {
+    "manifest_objects": 19,
+    "all_artifact_members_match_manifest_size_and_sha256": true,
+    "remote_verified_objects": 20,
+    "counts": {
+      "failed": 0,
+      "held": 164,
+      "passed": 2
+    },
+    "scientific_admission": false
+  },
+  "source_resource_interpretation": "Measured actual standard hosted volume before fetch and after immutable publication. Reserve is not a measured SDK peak-storage bound. Source cache is retained; subsequent phases remain separate protected activations.",
+  "current_use_institutional_determination": "received",
+  "source_and_method_review": "research/qualification/wave5-agentic-review-v2-2026-12-10.json",
+  "independent_candidate_binding": "research/qualification/pr190-exact-candidate-binding-2026-12-10.json",
+  "full_dataset_acquisition_completed": false,
+  "scientific_admission": false,
+  "n1_frozen": false,
+  "limitations": [
+    "The retained native/cohort execution is a separate private workload; source transfer does not adjudicate assays or establish inference.",
+    "The large original was source-hashed before publication and immutably verified by LFS SHA256; this receiving step does not download its 4.48GB again.",
+    "Unresolved non-required repository assurance findings remain separately tracked."
+  ]
+}

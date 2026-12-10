@@ -1,109 +1,146 @@
-# T00 historical Markdown remediation
+# T00 repository assurance remediation
 
-Date: 10 December 2026, Australia/Brisbane. This is a qualification candidate.
-Whole repository health and the separate SAST gate remain failed. The change
-repairs historical documentation while preserving its evidence and decisions.
+Date: 10 December 2026, Australia/Brisbane. This receiving candidate adopts
+qualified central scanner behavior and preserves the original evidence. Its
+whole-health run is still held on the scientific owner's historical N1 file.
+N1 remains scanned and unchanged by this work package.
+
+## Qualified central producer and current source
+
+[Central PR #407][central407] is received at
+`fa7e62a63b4b703fd98df248b8c226c163ec709c`. Its receiving tree exactly matches the
+independently reviewed candidate. The hosted full policy ran 2,120 tests with
+44 explicit capability skips. Separate actual native canaries passed all five
+spelling controls and all 12 OpenGrep tests. All 13 head checks passed; the 17
+observed receiving checks completed with 15 successes and two conditional skips.
+
+The [independent source review][central-review] also replayed the 12 native
+OpenGrep tests. The local full policy attempt remains failed: two failures and
+one error from the environment's rejection of Unix socket creation. No test was
+changed or skipped for that result. The earlier PR-target merge observer did
+not start; its subsequent receiving executions succeeded. Neither observation
+is substituted for the actual hosted policy and native controls.
+
+The consumer workflow pins both adopted central components to that received
+commit. No production publisher, numerical method, branch-required check or
+scientific decision is changed by this increment.
 
 ## Prior merge and retained failures
 
 [PR #185][prior-pr] merged at `b1ba6a67cafe9b7c668d32f58a2e2151c6a72e6f`
 on 10 December at 04:49:04 UTC while its specialized assurance hold remained.
 The actual [qualification run][prior-run] recorded 2,458 Markdown findings in
-180 files and two SAST findings with no analysis errors. Its ordinary merge
-does not establish acceptance of those specialized checks. This follow-on
-retains the failed attempt and uses the unchanged central health implementation.
+180 files and two SAST findings with no analysis errors. That ordinary merge
+did not establish acceptance of the specialized checks.
 
-Central [registry PR #392][central-pr] is separately received at
-`2609adaa8c5062d36cc1eb71d189294749e9aa18`. Independent review confirmed the
-single intended registry-row change and exact receiving tree. All 18 observed
-receiving checks completed without failure. The registry requests advisory FAIR
-assessment; it does not claim that the assessment has run or passed.
+Central [registry PR #392][central392] is separately received at
+`2609adaa8c5062d36cc1eb71d189294749e9aa18`. Its single intended registry-row
+change and exact receiving tree were independently reviewed. All 18 observed
+receiving checks completed without failure. FAIR assessment remains requested
+and advisory; no completed assessment is claimed.
 
-## Table and prose preservation
+The [summary](summary.json) retains the original source bindings, failed health
+attempts and their counts separately from current receiving observations.
 
-The mechanical pass wraps prose, repairs table spacing, and converts overly
-wide tables into numbered records with a label for every original column.
-It does not shorten the recorded scientific claims or change their status.
+## Table, prose and command preservation
 
-An independent reviewer used micromark with GFM, then a separate HTML parser,
-to compare all 270 original tables in the 123 affected table-bearing files.
-All 260 converted tables and ten unchanged tables matched one-to-one. The
-comparison preserved rendered cell text, link and image targets, header-to-cell
-association, row order and multiplicity. It normalized whitespace and emphasis.
-It did not use the implementer's header values, line spans or mapping digests.
-The candidate hashes for all 123 files were rechecked after integration.
+The mechanical pass wraps prose, repairs table spacing, and converts wide
+tables into numbered records with a label for every original column. It
+preserves the recorded scientific claims and their status.
 
-The [review result](independent-table-review.json) records each comparison;
-[the exact reviewer source](independent-table-review.py) is retained unchanged.
-Its original input was an independent micromark rendering of the baseline and
-candidate files. That temporary HTML rendering is reproducible from the named
-Git source and is not duplicated here. A previous reconstruction approach
-reported one false negative around an inline-code header; the final independent
-algorithm matched that table without changing its data.
+The [original independent comparison](independent-table-review.json) contains
+270 original tables across 123 files: 260 conversions and ten unchanged tables.
+The reviewer used micromark and a separate HTML parser, without implementer
+header values, line spans or mapping hashes. The comparison preserves rendered
+cell text, link/image targets, header association, row order and multiplicity;
+whitespace and emphasis are normalized. The exact
+[reviewer source](independent-table-review.py) is retained unchanged.
 
-The [editorial changes](editorial-edits.json) separately identify seven long
-headings split into a heading and their retained qualifier, explicit links,
-a corrected heading level, and a literal placeholder displayed as code.
-No tracked references to the replaced long heading anchors were found.
-Existing source and destination text is retained for review.
+A [current-base replay](receiving-table-replay.json) freshly renders both source
+versions using micromark with GFM tables and autolink literals. All 270 tables
+match. Of the 123 files, 119 retain their reviewed hashes; four also receive
+new main-branch text. An earlier table-only rendering replay matched 269/270:
+one retained plain URL becomes a link under native GFM semantics. Re-rendering
+both sides with those semantics resolves the difference without changing data.
+The earlier failed attempt remains recorded. Final independent receiving review
+must check this current rendering and source binding.
 
-## Command examples and literal queries
+The [editorial record](editorial-edits.json) identifies seven long headings
+split into a heading and retained qualifier, explicit links, a corrected
+heading level and a literal placeholder displayed as code. No tracked link to
+a replaced long heading anchor was found.
 
 [Code contracts](code-contracts.json) cover 41 changed blocks or extractions
-across 25 files. Python examples preserve their ASTs and the TOML example
-preserves its decoded value. Shell examples preserve lexical words after
-joining continuations and canonicalizing Python heredocs by AST. Each changed
-shell example passed `bash -n` both before and after. These checks establish
-formatting preservation; they do not execute the scientific examples.
+across 25 files. Python ASTs, decoded TOML and shell lexical words are preserved;
+continuations and Python heredocs are normalized for that comparison. Every
+changed shell example passed `bash -n` before and after. These checks do not
+execute scientific examples. The 20 N0 queries remain byte-for-byte in their
+linked text file, including order and final LF; no new search is claimed.
 
-The 20 long N0 search queries were extracted to a linked plain-text file,
-without reflow. Its original query bytes, order and final LF are retained at
-SHA-256 `61cc9e5b4102cc640eda5d6a9c1d3ba671dde4029c430d78b3f2cb363dcd6ad6`.
-No new literature search or revised search result is claimed.
+## Exact retained objects and spelling
 
-## Published notices and scope
+The existing immutable-style declaration contains 37 exact path/hash objects.
+The additions preserve the already published Wave 5, Wave 6 and AIHW notices,
+and seven newly received exact review snapshots. The latter are already bound
+by prior evidence receipts and were independently
+[reviewed for byte-preserving applicability][snapshot-review]. Their
+[review receipt](immutable-review-snapshots.json) identifies those existing
+bindings. No frozen review or published original is reformatted.
 
-The existing exact immutable-Markdown declaration gains only the published
-Wave 5 and Wave 6 notices. Their unchanged bytes are bound by their existing
-manifests and observed immutable Hub publications. The [summary](summary.json)
-records the path, byte count, SHA-256, publisher run and Hub revision for each.
-The declaration now contains 29 exact objects. It changes only Markdown style
-applicability; spelling, offline links and privacy retain their existing scope.
+This changes Markdown style applicability only. Spelling, offline links and
+privacy retain their applicable scope. N1 and the active plans receive no such
+exemption. The unbound current integration review is mechanically reflowed.
 
-The N1 document is owned by the concurrent prospective-freeze increment. This
-candidate excludes that file from its changes and retains the observed 15
-historical Markdown findings until the owner's formatting is integrated. The
-checker itself still scans the document. No production source, native method,
-assay decision, source contract or published original is rewritten here.
+The central spelling invocation uses native binary classification and checks
+its complete file census against tracked regular paths. The current census has
+919 native file paths, one binary body not spellchecked, and seven native
+configuration bodies not spellchecked. Binary filenames remain checked. These
+native body limitations are explicit and are not reported as spelling passes.
 
-## Actual component results and remaining work
+Six exact-basename dictionaries retain seven full literal identifiers across
+seven existing files, with nine occurrences. There is no word-level or regex
+ignore, directory exclusion or disabled rule. The
+[actual dictionary controls](typos-literals.json) passed all 21 cases: each
+exact literal is accepted only in its named type, fails in an ordinary file,
+and does not suppress a nearby misspelling. Original source bytes are unchanged.
+The actual current spelling command reports zero findings.
 
-The [component receipt](health-components.json) binds the observed indexed tree
-and commands. Actionlint passed 32 workflows, ShellCheck passed nine scripts,
-yamllint passed 35 files, and offline lychee reported 3,373 links with no errors:
-1,475 accepted and 1,898 excluded by its existing offline behavior. This does
-not verify external link availability. The component runs preceded the later
-publisher-only main increment; exact hosted qualification remains required.
+## Exact SAST applicability and remaining receiving
 
-Spelling still failed with 27 findings: 21 matches in JPEG bytes and six in
-retained source literals. The latter comprise two original GEO titles, a PubMed
-query translation, two recorded `.ot` extension entries, and an adjacent
-word-plus-Git-ID token in a later receipt. Those records remain unchanged.
-No spelling ignore pattern, directory exclusion or rule switch was added.
+The fresh pinned OpenGrep scan of the merged publisher reports two raw findings,
+zero analysis errors and two scanned files. Both findings are Git-format object
+identities already marked for nonsecurity use; independent payload SHA-256 and
+size verification remain. [Independent current-source review][sast-review]
+binds the exact publisher and complete finding hashes.
 
-The two original OpenGrep findings also remain blocking. Actual source review
-confirmed the existing nonsecurity SHA-1 flags and separate downloaded SHA-256
-verification. No scanner suppression, alternate hash API or source rewrite was
-introduced to evade the findings. Independent applicability disposition remains
-separate from the unchanged raw scan outcome.
+The data-only receipt binds both scanned files, exact engine and complete
+native finding records. The central classifier reports two reviewed-not-
+applicable findings and zero undisposed findings while retaining the raw count.
+Changed source or finding metadata, added or omitted paths, stale receipts,
+analysis errors and abnormal exits fail. This is not a general SHA-1 exemption.
 
-The local full Strict baseline failed because the pinned native tools were
-unavailable. Keep that failure distinct from the completed documentation
-checks. The authorized API-staging route requires actual installed-hook replay
-on the current PR merge tree, full hosted checks, exact-head independent review
-and receiving verification. This candidate remains a draft while the stated
-assurance holds remain. It makes no cohort admission or scientific result.
+On current base `2774763f569f4fcfb0026cac12739c381834b149`, all 15 remaining
+Markdown findings are in the historical N1 document. The scientific owner is
+replacing that document in PR #201; this candidate does not edit it. Actionlint,
+ShellCheck, YAML and offline link components pass. The link check establishes
+local references only, not external availability. Full whole-health execution
+must follow the owner's integrated N1 replacement.
+
+The original candidate's full Strict run passed, while its optional exchange
+qualification stopped at denied maintenance advisories for two dependencies.
+Those warnings remain unwaived and separate from production R qualification.
+The [summary](summary.json) binds the actual failed artifact and affected crates.
+
+The local full Strict baseline failed because pinned native tools were absent.
+The authorized API staging route therefore still requires actual installed-hook
+replay, full hosted checks, independent exact-head review and protected receiving
+on the final current base. No cohort admission or scientific result follows
+from this assurance increment.
 
 [prior-pr]: https://github.com/edithatogo/rare-venomics/pull/185
 [prior-run]: https://github.com/edithatogo/rare-venomics/actions/runs/48473403216
-[central-pr]: https://github.com/edithatogo/repository-standards/pull/392
+[central392]: https://github.com/edithatogo/repository-standards/pull/392
+[central407]: https://github.com/edithatogo/repository-standards/pull/407
+[central-review]: https://github.com/edithatogo/repository-standards/pull/407#issuecomment-7577443227
+[snapshot-review]: https://github.com/edithatogo/rare-venomics/pull/198#issuecomment-7577470778
+[sast-review]: https://github.com/edithatogo/rare-venomics/pull/198#issuecomment-7577295221

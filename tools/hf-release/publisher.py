@@ -140,6 +140,15 @@ REVIEWED_DATA_SOURCES = (
     "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE83nnn/GSE83334/suppl/GSE83334_non_normalized.txt.gz",
     "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132181/suppl/GSE132181_BetaValues.csv.gz",
     "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132181/suppl/GSE132181_MethUnmeth.csv.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE191nnn/GSE191274/suppl/GSE191274_Raw_counts.txt.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE152nnn/GSE152421/suppl/GSE152421_raw_counts.txt.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE152nnn/GSE152421/suppl/GSE152421_processed_data.txt.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE261nnn/GSE261305/suppl/GSE261305_RCC_files_Final.xlsx",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE261nnn/GSE261305/suppl/GSE261305_normalized.xls.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE289nnn/GSE289159/suppl/GSE289159_GeneCounts_allSamples.txt.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE309nnn/GSE309381/suppl/GSE309381_normalized_count.txt.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE152nnn/GSE152427/suppl/GSE152427_Matrix_Signal_Intensities.txt.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE299nnn/GSE299394/suppl/GSE299394_Sample_bVals_detP.txt.gz",
 )
 
 
@@ -370,7 +379,8 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def fetch_archive(path: Path, obj: ArchiveObject | ExternalObject) -> None:
+def fetch_archive(path: Path, obj: ArchiveObject | ExternalObject) -> bool:
+    """Return whether this invocation exclusively created the final source file."""
     if obj["kind"] == "source_archive":
         validate_source_url(obj["source_url"], obj["accession"])
     else:
@@ -378,7 +388,7 @@ def fetch_archive(path: Path, obj: ArchiveObject | ExternalObject) -> None:
     if path.exists() or path.is_symlink():
         # Even with --fetch-sources, an existing mismatch is never silently replaced.
         verify_file(path, obj)
-        return
+        return False
     path.parent.mkdir(parents=True, exist_ok=True)
     part = path.with_name(path.name + ".part")
     if part.exists() or part.is_symlink():
@@ -410,6 +420,7 @@ def fetch_archive(path: Path, obj: ArchiveObject | ExternalObject) -> None:
         # Only remove the partial created by this invocation, never a pre-existing object.
         if created and part.exists():
             part.unlink()
+    return True
 
 
 def bytes_payload(path: str, content: bytes) -> Payload:

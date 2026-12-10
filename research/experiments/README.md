@@ -330,6 +330,11 @@ The transport entry points are `publish-inputs`, `inventory-inputs`,
 `download-input` and `publish-bundle` in `tools/hf-release/pipeline.py`;
 `scripts/experiment_pipeline.py` provides `plan` and `run`. Both consume this
 same config. A registered release selector is not a free URL or command.
+Use the [source delivery package contract](source-delivery.md) to batch
+source decisions, shared implementation and receiving evidence under one
+integration owner. The hosted input publisher discards only newly fetched
+source cache files after their own release passes immutable verification;
+existing files and unsuccessful attempts are retained.
 Publication/failure receipts are retained even when another source fails, and
 partial transfer remains a failed workflow outcome. Failed analysis bundles
 are retained under

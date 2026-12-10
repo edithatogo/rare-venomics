@@ -16,3 +16,46 @@
 "hda65f42_10" = "hda65f42_10"
 "espace" = "espace"
 "EHR" = "EHR"
+
+# Verbatim GEO source titles in the original catalogue and its retained release.
+[type.retained_geo_title]
+extend-glob = [
+  'datasets.jsonl',
+]
+[type.retained_geo_title.extend-identifiers]
+'Differental' = 'Differental'
+
+# Literal PubMed query-translation term from the retained provider response.
+[type.retained_pubmed_translation]
+extend-glob = ['2026-11-22-pubmed-searches.json']
+[type.retained_pubmed_translation.extend-identifiers]
+'reproducability' = 'reproducability'
+
+# Literal .ot extension in the recorded Hub Git LFS attributes.
+[type.retained_hub_attributes]
+extend-glob = [
+  'hub-lfs-attributes-readback.json',
+]
+[type.retained_hub_attributes.extend-identifiers]
+'ot' = 'ot'
+
+# Original prose joins the word tree directly to this recorded Git object ID.
+[type.retained_pr189_receipt]
+extend-glob = [
+  'pr189-independent-review-v2-2026-12-10.json',
+]
+[type.retained_pr189_receipt.extend-identifiers]
+'tree78fd99f79a50254cd7fe7261d4a4afe1d811c38c' = 'tree78fd99f79a50254cd7fe7261d4a4afe1d811c38c'
+
+# Exact concatenated Git-object identifiers in the retained delivery review.
+[type.retained_delivery_review]
+extend-glob = ['source-delivery-final-review-2026-12-10.json']
+[type.retained_delivery_review.extend-identifiers]
+'base3d020177ae3ba74d5ff5b0b47017ca581f3b7176' = 'base3d020177ae3ba74d5ff5b0b47017ca581f3b7176'
+'candidateeecd1cf3bce7ae923cd3df62e78ba87bf84d38e6' = 'candidateeecd1cf3bce7ae923cd3df62e78ba87bf84d38e6'
+
+# Original AIHW table-title spelling in the already published cell projection.
+[type.retained_aihw_table_title]
+extend-glob = ['aihw-animals-2021-22-aggregate-cells.csv']
+[type.retained_aihw_table_title.extend-identifiers]
+'standarised' = 'standarised'

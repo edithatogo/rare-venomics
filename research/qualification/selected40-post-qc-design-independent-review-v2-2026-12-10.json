@@ -1,0 +1,250 @@
+{
+  "adversarial_findings": [
+    {
+      "attempt": "Directly rehash all bound inputs and independently parse the original GEO fields for all selected assays; compare ordered integrity/QC/adjudication inventory and frozen retained decisions.",
+      "challenge": "Could a swapped source/covariate join or altered adjudication make a plausible but incorrect design pass?",
+      "result": "No mismatch in the selected 40 joins or receipt identities."
+    },
+    {
+      "attempt": "Generate treatment-coded integer designs independently; use floating-point SVD and row-space projection instead of the producer rational elimination; rebuild observed levels for every omission.",
+      "challenge": "Could full rank be an implementation artefact or a case coefficient be aliased after an omission?",
+      "result": "All 126 summaries match, including the two sensitivity failures."
+    }
+  ],
+  "attempted_falsification": {
+    "executed": [
+      "Exact input and source rejoin audit",
+      "Independent 126-matrix numerical comparison",
+      "Input hashes checked unchanged after review"
+    ],
+    "not_executed": [
+      "No M values or effects opened",
+      "No repeated raw QC or original cohort reconstruction",
+      "No claim of independent biological identities"
+    ],
+    "reviewer_failure_retained": "Attempt 01 used an overly narrow filename regex that omitted the known assay-accession prefix. The independent audit stopped before writing a receiving receipt. The terminal chip/position/channel parser was corrected; original inputs and producer were unchanged. Failure log is retained privately."
+  },
+  "candidate_revision": {
+    "adjudication_sha256": "b86587b01bffe44e9a71ba930929679d058bc2d9c46634a453af2d556c22a65a",
+    "post_qc_receipt_sha256": "105f6ced47d41053d0739b3d37d0ec7697a146c5604eaf0a37ac6b04c04193cb",
+    "producer_sha256": "c867516c5b13435e9212b4bd5c280c679c8b98439fb0c8fdf8332749ddcfa799",
+    "repository_snapshot": "6d6fc68945258e43ddc99c47fba0db1905c4d78d"
+  },
+  "decision": {
+    "all_126_design_summaries_match": true,
+    "assay_decisions_changed": false,
+    "disease_effects_fitted": false,
+    "excluded": 0,
+    "held": 0,
+    "m_matrix_inspected": false,
+    "n1_frozen": false,
+    "retained_for_technical_design_review": 40,
+    "sample_admission": false,
+    "scientific_admission": false,
+    "selected_assays": 40,
+    "status": "actual_post_qc_design_independently_received",
+    "studies_primary_ready": 2
+  },
+  "decision_impact": "Receive actual structural post-QC readiness and continue the no-fit M exchange gate. Preserve all original screening flags and frozen assay decisions; retain the sensitivity fragility and scientific limitations. This is not N1 freeze.",
+  "evidence": {
+    "actual_review_elapsed_seconds": 0.10035733299991989,
+    "geo_assay_inventory": 279,
+    "input_sha256": {
+      "adjudication": "b86587b01bffe44e9a71ba930929679d058bc2d9c46634a453af2d556c22a65a",
+      "integrity": "61f7e909fbf0e7fe752e58bbec15278cfac2658f1c7954ab465872fd0f303b81",
+      "manifest": "c620c6da1ababa074154a38e7a7bef02400aab2e82a9155830d44624f4aca826",
+      "qc": "717f2be14d6789434913969d270d8828fdaa3fa59a70650f258b93dfc28457d1",
+      "source": "3eea2866ff4aff423e26b41a43cfe9e9a0b06df78270fc9e4700fc4e552e3a07"
+    },
+    "matrix_comparisons": 126,
+    "original_source_files_rehashed": 5,
+    "private_receipt": {
+      "bytes": 379235,
+      "governed_locator": "post-qc-design-independent-receiving.json in the preserved private adjudication/design bundle",
+      "sha256": "3a849ff18ab81c84fa7fc18e5a4a5385c2a0373f41e6157fe2151beca7f8a8e6"
+    },
+    "reviewer_numpy": "2.3.5",
+    "reviewer_python": "3.12.16",
+    "reviewer_script_sha256": "459de4f528a3012b48c38a7a6275ff5f7907249393cf3af7aeaac431ff03392c",
+    "selected_source_joins": 40
+  },
+  "execution_mode": "One actual independent reviewer context, separate from root design execution; R04 and R05 are checks performed by the same reviewer, not separate voters.",
+  "findings": [
+    {
+      "claim_or_check": "Original-source and receipt identity",
+      "evidence": "Private independent receiving receipt and its hash-indexed inputs",
+      "id": "D01",
+      "interpretation": "No selected source or decision substitution was found. Prior molecular source classifications are retained without new clinical reclassification.",
+      "observation": "Five exact original source files, all 279 source assays, the selected 40 role/sex/chip/position/channel-URL joins and exact selected declaration hash agree; source, integrity, native QC, adjudication and producer identities all match the actual receipt.",
+      "recommended_action": "Receive this bounded structural result; preserve original source and assay decision receipts.",
+      "role_id": "R05",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Independent categorical matrices, rank, degrees of freedom and case estimability",
+      "evidence": "126 independently reconstructed designs; NumPy 2.3.5 SVD and case unit-vector row-space projection",
+      "id": "D02",
+      "interpretation": "The retained assay inventory supports the declared shared sex/chip primary structural design. This does not establish per-feature coverage or actual M consumer acceptance.",
+      "observation": "All six full designs and all 120 leave-one-assay-out designs reproduce every reported summary field. Primary comparisons are 11/11, rank 7, df 15, and 9/9, rank 6, df 12; primary LOO readiness is 22/22 and 18/18.",
+      "recommended_action": "Proceed with the already selected no-fit production M exchange qualification on exact integrated source.",
+      "role_id": "R04",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Prespecified array-position sensitivity fragility",
+      "evidence": "Private per-omission matrices and the unchanged N1 v0.3 sensitivity rules",
+      "id": "D03",
+      "interpretation": "The single-omission sensitivity failure is real and already reported. It is not an automatic sample exclusion or a failure of the separate primary design.",
+      "observation": "Replication row and row-plus-column designs are full rank at 18 assays, with df 7 and 6, but only 17/18 LOO designs retain case estimability and readiness in each sensitivity. Discovery position sensitivities remain 22/22.",
+      "recommended_action": "Preserve these nonestimable configurations and specify robustness interpretation before effects; do not remove covariates or assays to obtain a favourable result.",
+      "role_id": "R04",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Interpretation and N1 readiness remain bounded",
+      "evidence": "Source recruitment assessment; current N1 v0.3; actual design receipt false admission flags",
+      "id": "D04",
+      "interpretation": "Full-rank metadata is not independent biological verification, scientific admission, causal identification, or clinical validity. Existing current-use institutional determination is received; no new blanket permission is required.",
+      "observation": "Source-reported separate recruitment remains the evidence tier; person/specimen/family identities and genetic relatedness remain unknown. Age/composition confounding and actual per-feature design/missingness remain relevant. All admission and N1 flags remain false.",
+      "recommended_action": "Complete actual production M receiving and selected method acceptance; bind the final prospective protocol and admission decision before inference.",
+      "role_id": "R04",
+      "severity": "major",
+      "status": "held"
+    },
+    {
+      "claim_or_check": "Changed integrated M-helper source needs a fresh receiving identity",
+      "evidence": "Accepted old producer c867516c\u2026a799 and reviewed M-helper candidate b9bbad7e\u202678d9",
+      "id": "D05",
+      "interpretation": "Review of unchanged design semantics does not make the old receipt an execution of the new source.",
+      "observation": "This actual receipt is bound to the old accepted producer, whose matrix construction is factored into a shared helper in the reviewed candidate.",
+      "recommended_action": "Generate and receive a new post-QC design receipt through the integrated M-helper source before production M assembly; preserve this historical result.",
+      "role_id": "R05",
+      "severity": "observation",
+      "status": "open"
+    }
+  ],
+  "limitations": [
+    "Producer persisted a summary receipt only; this review independently reconstructs and preserves matrices from its exact bound source bytes, not a purported comparison to producer matrix files.",
+    "Source-reported recruitment and molecular eligibility retained; this receiving does not prove genetic unrelatedness or unique biological persons.",
+    "Technical design feasibility does not remove unmeasured age or cell-composition confounding.",
+    "This receipt binds the c867516c producer; a new production M-helper invocation needs its own receipt on the integrated source.",
+    "The two labelled review roles are one actual reviewer context.",
+    "The raw-channel duplicate check is received from the bound integrity receipt, not re-executed here.",
+    "The original design producer exports only summary JSON; this review reconstructs and privately preserves matrices rather than claiming a comparison with non-existent producer matrix files."
+  ],
+  "review_id": "selected40-post-qc-design-independent-receiving-2026-12-10",
+  "reviewers": [
+    {
+      "agent_context": "/root/design_review",
+      "id": "design_review",
+      "independent_of_design_execution": true,
+      "prior_knowledge": "Previously reconstructed source manifest and completed assay-only review. Assay decisions were frozen before this review was authorized to inspect source/covariate/design consequences. This is not a claim of full blinding.",
+      "role_ids": [
+        "R04",
+        "R05"
+      ]
+    }
+  ],
+  "schema_version": 2,
+  "scope": "Independent receiving of the actual private post-QC source and design summary after assay-only decisions were frozen; no M matrix, disease-effect analysis or N1 freeze.",
+  "strongest_alternative_explanation": "The design is correctly encoded and algebraically estimable while future observed blood differences could still reflect age, cellular composition, recruitment, variant mixture or laboratory structure. These metadata and assay checks cannot identify those causal contributions.",
+  "studies": [
+    {
+      "designs": [
+        {
+          "case_estimable": true,
+          "cases": 11,
+          "columns": 7,
+          "controls": 11,
+          "loo_case_estimable": 22,
+          "loo_ready": 22,
+          "model": "primary",
+          "rank": 7,
+          "ready": true,
+          "residual_df": 15
+        },
+        {
+          "case_estimable": true,
+          "cases": 11,
+          "columns": 12,
+          "controls": 11,
+          "loo_case_estimable": 22,
+          "loo_ready": 22,
+          "model": "array_row",
+          "rank": 12,
+          "ready": true,
+          "residual_df": 10
+        },
+        {
+          "case_estimable": true,
+          "cases": 11,
+          "columns": 13,
+          "controls": 11,
+          "loo_case_estimable": 22,
+          "loo_ready": 22,
+          "model": "array_row_column",
+          "rank": 13,
+          "ready": true,
+          "residual_df": 9
+        }
+      ],
+      "excluded": 0,
+      "flagged": 7,
+      "held": 0,
+      "primary_ready": true,
+      "retained": 22,
+      "selected": 22,
+      "series": "GSE97362"
+    },
+    {
+      "designs": [
+        {
+          "case_estimable": true,
+          "cases": 9,
+          "columns": 6,
+          "controls": 9,
+          "loo_case_estimable": 18,
+          "loo_ready": 18,
+          "model": "primary",
+          "rank": 6,
+          "ready": true,
+          "residual_df": 12
+        },
+        {
+          "case_estimable": true,
+          "cases": 9,
+          "columns": 11,
+          "controls": 9,
+          "loo_case_estimable": 17,
+          "loo_ready": 17,
+          "model": "array_row",
+          "rank": 11,
+          "ready": true,
+          "residual_df": 7
+        },
+        {
+          "case_estimable": true,
+          "cases": 9,
+          "columns": 12,
+          "controls": 9,
+          "loo_case_estimable": 17,
+          "loo_ready": 17,
+          "model": "array_row_column",
+          "rank": 12,
+          "ready": true,
+          "residual_df": 6
+        }
+      ],
+      "excluded": 0,
+      "flagged": 10,
+      "held": 0,
+      "primary_ready": true,
+      "retained": 18,
+      "selected": 18,
+      "series": "GSE116300"
+    }
+  ]
+}

@@ -420,3 +420,52 @@ missing-determination statements are historical for that scope. Original
 event/narrative source access, clinical QC and scientific admission remain
 unresolved. New sources or changed uses are not automatically authorised by this
 confirmation.
+
+## 10 December — AIHW original acquired and table projection reviewed
+
+The [actual source and independent receiving
+review](../../../research/qualification/v01-aihw-source-rights-projection-review-2026-12-10.json)
+supersedes the earlier no-workbook-byte outcome for Contact with animals
+2021–22. Ordinary HTTPS retrieved the complete 169,784-byte official workbook;
+its exact hash and all 57 ZIP members were verified and the original was
+privately preserved. Earlier failed or timed-out attempts remain historical
+evidence.
+
+Independent OOXML receiving matched all 1,366 populated cells from
+Table1–Table10, including all 25 literal suppression markers and recorded
+number formats. The reviewed public release contains that 46,195-byte
+projection, the required AIHW modified-material attribution and the source
+review. The embedded logo, artwork and codebook sheets are outside that
+payload; the unchanged logo-bearing workbook remains held for public
+mirroring. Registration is distinct from actual publication and immutable
+receiving.
+
+These are published hospitalisation aggregates under AIHW's stated unit and
+exclusions, not event microdata or unique-person records. The projection does
+not resolve eAtlas access, event/narrative acquisition, clinical source QC or
+scientific admission. Current-use institutional and registered research-use
+determinations remain received; no new blanket permission or token request
+follows from the earlier failed retrievals.
+
+## 10 December — expanded eAtlas archive acquired privately
+
+The [actual aggregate receipt](../../../research/qualification/v01-eatlas-expanded-acquisition-aggregate.json)
+supersedes the expanded-release byte-access hold above. The official expanded
+catalogue's metadata and ordinary public download link returned the complete
+November2018 archive: 1,391,675 bytes, 17 unique ZIP members, all CRC and member
+hash checks passed. The exact original archive, metadata, attempted retrievals,
+source attribution and inventory are privately preserved together.
+
+The current source metadata specifies CC BY3.0 Australia, acknowledgement of
+Dr Lisa-ann Gershwin (Australian Marine Stinger Advisory Services) and CSIRO,
+accompanying metadata, and privacy/direct-marketing conditions. These conditions
+remain attached to the source. No public event mirror is selected.
+
+No event rows, clinical schema, images or narratives were processed. The 1,081
+records are a metadata declaration, not an observed row count. The historical
+October2017 workbook remains unrecovered; the expanded download is not a
+substitute receipt for that artifact. Historical-version recovery/comparison,
+event-level source QC, scientific admission and any later narrative processing
+retain their separate scope. Existing current-use institutional and registered
+research-use determinations remain received; no new general permission or
+credential request is created by this acquisition.

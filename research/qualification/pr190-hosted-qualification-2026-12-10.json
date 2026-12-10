@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "record_type": "independent_hosted_candidate_receiving",
+  "review_id": "pr190-hosted-qualification-2026-12-10",
+  "observed_at": "2026-12-10T04:11:59.736632+00:00",
+  "reviewer_context": "/root/design_review",
+  "decision": "required_candidate_gates_received_with_auxiliary_failures_retained",
+  "repository": "edithatogo/rare-venomics",
+  "pr": 190,
+  "candidate_revision": "e25126f2bdbfd3aca56e09755942926b07c081e0",
+  "base_revision": "1e5a69bf63b6ec3cd36975b0fcd0a9a714f59e65",
+  "candidate_tree": "3cc9213856167a6335347da0ba9045a08084cb93",
+  "main_observed_unchanged": true,
+  "strict_run": {
+    "id": 48467269373,
+    "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48467269373",
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "attempt": 1,
+    "passed_checks": 44,
+    "total_checks": 44,
+    "harness_tests": 387,
+    "publisher_tests": 103,
+    "patch_changed_lines": 23,
+    "patch_uncovered_lines": 0,
+    "patch_coverage_percent": 100,
+    "source_tree_sha256": "8262bbb098aa8690dd2d8dfff7548e2d19fc5df9b5f0db3922aca620e7b1e306",
+    "started_at": "2026-12-10T03:49:56.834484+00:00",
+    "completed_at": "2026-12-10T03:53:37.755754+00:00",
+    "elapsed_seconds": 220.921,
+    "python": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+  },
+  "artifact": {
+    "id": 16364995876,
+    "name": "strict-verification-d8c949d6a29c1614322efdd93f0e4e833a1d6d5f",
+    "size_bytes": 293739,
+    "sha256": "21194e38e078b653acea12c340cb84b068a25dd1ae9befbfc0a10c904fb1641c",
+    "published_digest_matches": true,
+    "unique_zip_members": 64,
+    "crc_verified": true,
+    "local_file": "pr190-strict-48467269373.zip",
+    "important_members": [
+      {
+        "path": "native-hook.json",
+        "size_bytes": 235,
+        "sha256": "437f270eefd6a9eb8f73a3ef9a03fc9dcf1e2e9779f699145a931b0c8a4bcf15"
+      },
+      {
+        "path": "native-hook.log",
+        "size_bytes": 3900,
+        "sha256": "4527df675b163dcfcf5745bb48c14448c9f41b79e613227b037fb7d97aad0d86"
+      },
+      {
+        "path": "receipt.json",
+        "size_bytes": 19341,
+        "sha256": "6bb1448a44a3b35a1fc52bd4b7910b1285591a9e5069880935b00af87997431f"
+      },
+      {
+        "path": "harness-tests.log",
+        "size_bytes": 61512,
+        "sha256": "7abde1886f73d2e50106502351aedb9cc244a3392d60236b294b8cbe21999098"
+      },
+      {
+        "path": "publisher-tests.log",
+        "size_bytes": 24905,
+        "sha256": "80c3013bc7a9314c312033e7f952b8df51c90340778386381f2a29dd8a1fdcc3"
+      },
+      {
+        "path": "patch-coverage.log",
+        "size_bytes": 251,
+        "sha256": "c980139787d32f7ea79d525cd0af2399c875be38feb55a2fb2df229663990879"
+      }
+    ]
+  },
+  "native_hook": {
+    "base": "1e5a69bf63b6ec3cd36975b0fcd0a9a714f59e65",
+    "candidate": "d8c949d6a29c1614322efdd93f0e4e833a1d6d5f",
+    "tree": "3cc9213856167a6335347da0ba9045a08084cb93",
+    "replay_commit": "1097b81b3458f736ccf918e9b288f88fc35fe7dc",
+    "hook_passed": true,
+    "actual_commit_and_hook_success_log_received": true,
+    "receipt_source_revision_is_current_base": true,
+    "staged_paths_match_all12_candidate_files": true,
+    "staged_paths": [
+      "M  research/experiments/pipeline.json",
+      "M  research/experiments/source-dispositions.json",
+      "A  research/qualification/bronze-large-originals-review-2026-12-10.json",
+      "A  research/qualification/pr189-independent-review-v2-2026-12-10.json",
+      "A  research/qualification/pr189-independent-review-v2-2026-12-10.md",
+      "A  research/qualification/source-disk-budget-qualification-2026-12-10.json",
+      "A  research/qualification/wave5-agentic-review-v2-2026-12-10.json",
+      "A  research/qualification/wave5-agentic-review-v2-2026-12-10.md",
+      "A  research/releases/2026-12-10-methylation-originals-wave5/NOTICE.md",
+      "A  research/releases/2026-12-10-methylation-originals-wave5/manifest.json",
+      "M  tools/hf-release/pipeline.py",
+      "M  tools/hf-release/tests/test_pipeline.py"
+    ],
+    "interpretation": "This is actual installed native pre-commit execution on the 12 staged candidate paths over the current base, producing the replay commit with the exact reviewed merge tree. The strict receipt correctly names the base and staged paths; it is not a clean candidate checkout receipt. The separate ordinary Strict step is skipped because the hook ran full Strict."
+  },
+  "required_provider_checks": [
+    {
+      "name": "strict-verification",
+      "id": 148882367183,
+      "conclusion": "success",
+      "head_sha": "e25126f2bdbfd3aca56e09755942926b07c081e0"
+    },
+    {
+      "name": "privacy-and-secrets",
+      "id": 148882367226,
+      "conclusion": "success",
+      "head_sha": "e25126f2bdbfd3aca56e09755942926b07c081e0"
+    },
+    {
+      "name": "dependency-review",
+      "id": 148882366779,
+      "conclusion": "success",
+      "head_sha": "e25126f2bdbfd3aca56e09755942926b07c081e0"
+    },
+    {
+      "name": "codecov/patch",
+      "id": 148884682652,
+      "conclusion": "success",
+      "head_sha": "e25126f2bdbfd3aca56e09755942926b07c081e0"
+    }
+  ],
+  "auxiliary_qualification": {
+    "workflow_security": "success",
+    "opengrep": {
+      "job_id": 148882368406,
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48467269830/job/148882368406",
+      "conclusion": "failure",
+      "scanned_files": 2,
+      "findings": 2,
+      "analysis_errors": 0,
+      "exit_code": 1,
+      "comparison": "Same count as the previously reported two findings. This receiving task did not obtain or compare finding identities, so it does not assert identical findings or an all-clear.",
+      "log_sha256": "8c0b2105f90a484cf3c7b97a0b613c5b10f3ba35e5756d8b961b0bb2112999c4"
+    },
+    "universal_health": {
+      "job_id": 148882367974,
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48467269830/job/148882367974",
+      "conclusion": "failure",
+      "exit_code": 2,
+      "observed_message": "tracked directory: review submodule applicability",
+      "log_sha256": "bab5aade45e6c0bdb9353859d58173960537a67f21ed2d0c35692d3491efecf5"
+    },
+    "not_waived_or_relabelled": true
+  },
+  "scope_limits": [
+    "This accepts the actual required engineering qualification evidence for the exact candidate tree. Root owns protected merge and fresh main/publication receiving.",
+    "Auxiliary Universal repository health and OpenGrep remain failed. Only their legitimately accessible job logs and aggregate result counts were inspected; private security finding identities were not accessed.",
+    "No source acquisition, selected40 assay output, scientific admission, final N1, owner-device acceptance or production publication is established by this receipt."
+  ],
+  "new_tests_run": false,
+  "repository_or_remote_mutations": false,
+  "selected40_outputs_accessed": false,
+  "scientific_admission": false
+}
