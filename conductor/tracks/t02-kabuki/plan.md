@@ -162,7 +162,9 @@ raw mirroring, full Rust ports and hierarchical modelling are not prerequisites.
 - Conductor disposition: **selected CpG complete, broader T02 in progress**.
   Independent acceptance covers all 12 inference cells and three E3 summaries;
   result-specific N2 retains a benchmark. Regional/pathway and wider P1 work
-  remain separate. The candidate's repository delivery gates still apply.
+  remain separate. Repository delivery is received through [PR #206][delivery-pr]
+  and its [exact receiving-main record][delivery] for `98cbcbd7`, including
+  all seven passing PR checks and 44/44 receiving Strict checks.
 
 Before marking complete, link exact evidence and obtain the integrator's
 receiving acknowledgement. Never infer completion from a document or synthetic
@@ -435,3 +437,6 @@ invalidate or retroactively relabel the already completed primary run.
 [n1-status]: ../t07-backend-qualification/n1.md
 [completion]: ../../../research/qualification/kabuki-cpg-completion-2026-12-10.json
 [completion-report]: ../../../research/qualification/kabuki-cpg-completion-2026-12-10.md
+
+[delivery-pr]: https://github.com/edithatogo/rare-venomics/pull/206
+[delivery]: ../../../research/qualification/kabuki-cpg-receiving-main-2026-12-11.json

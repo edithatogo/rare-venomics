@@ -37,11 +37,16 @@ governing protocol. Regional/pathway inference, clinical validation and the
 wider P1 decision remain outside this completion. `T02.results` stays
 `in_progress` in the canonical dependency graph. `WP-KABUKI-CPG-01` groups this
 bounded work under [issue #15](https://github.com/edithatogo/rare-venomics/issues/15);
-its repository delivery remains subject to the integrated review and receiving
-gates.
+its repository delivery is received through [PR #206][delivery-pr]. The
+[receiving record][delivery] binds the accepted candidate to main `98cbcbd7`,
+all seven passing PR checks and 44/44 receiving Strict checks. The package
+is marked `received`; its historical writer paths are released.
 
 [canonical-history]: ../../../research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json
 [primary-m]: ../../../research/qualification/selected40-primary-m-independent-review-v2-2026-12-10.json
 [fixed-column]: ../../../research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.json
 [completion]: ../../../research/qualification/kabuki-cpg-completion-2026-12-10.json
 [completion-report]: ../../../research/qualification/kabuki-cpg-completion-2026-12-10.md
+
+[delivery-pr]: https://github.com/edithatogo/rare-venomics/pull/206
+[delivery]: ../../../research/qualification/kabuki-cpg-receiving-main-2026-12-11.json
