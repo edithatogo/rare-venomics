@@ -16,10 +16,11 @@ validation.
 dataset](https://huggingface.co/datasets/edithatogo/rare-omics-atlas)
 · [Issues](https://github.com/edithatogo/rare-venomics/issues)
 
-> **Research in development.** Public metadata and bounded engineering
-> qualifications are available. No scientific cohort is admitted for disease
-> inference. Technical tests are not clinical validation, institutional approval
-> or evidence of diagnostic performance.
+> **Research in development.** Selected40 admission and the first-CpG N1
+> freeze are received; canonical primary discovery was independently accepted.
+> Remaining discovery cells, replication and N2 are incomplete. Technical tests
+> are not clinical validation, institutional approval or evidence of diagnostic
+> performance. See the [current scientific status][n1-status].
 
 ## Research streams
 
@@ -66,8 +67,8 @@ phenotype.
 
 ## Current readiness
 
-The following are bounded engineering or metadata milestones, not completed
-scientific studies. For the authoritative dependencies and newest evidence,
+Completed engineering, source-preservation and selected scientific milestones
+have distinct scopes. For the authoritative dependencies and newest evidence,
 follow [Conductor](conductor/index.md) and the
 [archive](conductor/archive/README.md).
 
@@ -75,18 +76,20 @@ follow [Conductor](conductor/index.md) and the
 
    Evidence and remaining limitation: [Rust
    catalogue](tools/catalogue/README.md) and [source-bound
-   publisher](tools/hf-release/README.md); all 16 registered input releases have
-   immutable Hub verification, and the existing adapter has executed on the
-   preserved December catalogue. The [received preservation
-   increment](conductor/archive/t09_ready_source_preservation_20261208/index.md)
-   records this completed scope.
+   publisher](tools/hf-release/README.md). The [10 December PR200
+   receiving][pr200-receiving] verifies 29 registered input releases, 204
+   declared objects and 232 remote-object inventory records. These release
+   counts do not mean every original file from all 29 core accessions is
+   acquired or scientifically admitted.
 
 2. Capability: Molecular preprocessing and inference
 
-   Evidence and remaining limitation: [Full-sized native QC and named
-   exchange](conductor/archive/t07_qc_named_scale_20261205/index.md) qualified
-   408,966 invented features at 22 and 36 samples. The separate 95% combined
-   usable-M technical sample criterion remains unmet; no scientific admission.
+   Evidence and remaining limitation: The [canonical selected40
+   history][canonical-history] records actual cohort QC, scientific admission,
+   the frozen first-CpG protocol and independently received primary discovery
+   on the accepted source and private execution route. All 17 original assay
+   screening flags remain recorded. Remaining discovery cells, replication,
+   broader methods and later source qualification retain their own gates.
 
 3. Capability: Analytical Gold receiving
 
@@ -119,26 +122,33 @@ follow [Conductor](conductor/index.md) and the
    map](research/literature/README.md), evidence-linked prior use, and N0–N3
    novelty and publication gates.
 
-**Acquisition scope:** the additional preservation batch now contains 26
-source/reference payloads (32,569,524 bytes), plus five December catalogue
-tables (2,191,208 bytes).
-[Actual publication and receiving
-evidence](research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json)
-records all 16 registered inputs verified, two engineering/reference checks
-passed and 164 scientific cells held. Full original-file acquisition across the
-29-accession inventory remains incomplete. Full T09 stays open for the canonical
-estate correction and observation of the scheduled trigger.
+**Acquisition scope, 10 December 2026:** [PR200 receiving][pr200-receiving]
+records four new releases with 14 original files totalling 20,842,755,452 bytes,
+within the 29-release inventory above. Its separate engineering output records
+2 passed, 164 held and 0 failed cells; those pipeline results do not replace the
+private canonical scientific receipts. Full original-file acquisition across
+all registered accessions remains incomplete. The additional acquired source
+batch in [PR203](https://github.com/edithatogo/rare-venomics/pull/203) awaits
+publication at this cutoff. T09's bounded estate and scheduled-trigger scope is
+[complete and archived][t09-receiving]; subsequent acquisition and scientific
+work remain with their owning tracks.
 
-**Next scientific gate:** the [Kabuki source and QC
-handoff](research/qualification/t02-qc-admission-handoff-2026-12-05.md) requires
-verified biological independence, molecular eligibility, sample and design QC,
-the selected method and execution route, and a frozen N1 protocol. The owner
-confirmed the institutional determination for current use on 8 December 2026;
-see the [current-use
+**Next scientific work:** the [frozen canonical protocol][n1-status] requires
+all six discovery cells and independent export receiving before replication.
+Primary discovery is accepted; two array-row discovery attempts failed with
+unknown partial-fit state. A separately authorised [primary technical
+replay][technical-replay] also failed; it does not change the earlier accepted
+primary result. Complete and receive the remaining discovery cells before
+opening the reserved replication effects, then perform the applicable N2
+review. GSE218186 remains a conditional additional platform arm.
+
+The owner confirmed the institutional determination for current use on
+8 December 2026; see the [current-use
 record](research/qualification/acquisition-admission-2026-12-08/institutional-current-use.json).
-GSE97362 and GSE116300 are candidate discovery/replication sources; GSE218186 is
-a conditional additional platform arm. The analogous clinical and animal
-evidence gates remain independent.
+No new blanket institutional or device permission is missing for that current
+use. Source-specific conditions and the separate clinical/animal scientific
+gates remain applicable. Later source changes require their own qualification
+and execution binding; they do not rewrite the accepted frozen protocol.
 
 ## Data and analytical architecture
 
@@ -271,3 +281,9 @@ institutional approval remain separate requirements.
 `edithatogo/rare-venomics` on 25 November 2026 (repository ID 1467227964). The
 original Hugging Face dataset identifier is retained for immutable release
 continuity.
+
+[n1-status]: conductor/tracks/t07-backend-qualification/n1.md
+[canonical-history]: research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json
+[pr200-receiving]: research/qualification/pr200-main-publication-independent-receiving-2026-12-10.json
+[t09-receiving]: research/qualification/t09-estate-schedule-2026-12-08.md
+[technical-replay]: research/qualification/canonical-primary-technical-replay-metadata-addendum-2026-12-10.json
