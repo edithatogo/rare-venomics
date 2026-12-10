@@ -24,3 +24,12 @@ remain advisory even after qualification.
 [10 December historical Markdown
 remediation](../../../research/qualification/t00-markdown-remediation-2026-12-10/README.md)
 retains the failed specialized gates and independent preservation evidence.
+
+## Current receiving — 11 December 2026
+
+The original specialized remediation is received through PR #198 and later
+exact-main assurance runs. Issue #183 is closed for that bounded scope.
+Central PR #392 received the registry classification, verified Codecov and
+FAIR opt-in. The remaining A01–A08 requirements are assessed separately in
+the [current reconciliation](../../../research/qualification/t00-t01-reconciliation-2026-12-11.md); no advisory score,
+provider setting or broader security coverage is inferred.

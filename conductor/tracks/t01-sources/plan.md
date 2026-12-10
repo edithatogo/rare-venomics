@@ -1,5 +1,12 @@
 # T01 — initial intake and remaining admission work
 
+The [11 December reconciliation](../../../research/qualification/t00-t01-reconciliation-2026-12-11.md) receives all
+seven recorded milestones for the selected40 HM450 comparison and records
+the completed CpG benchmark. Additional-disease, phenotype-consumer and
+reference-product tasks are activated by a named use, not treated as missing
+prerequisites of that completed route. Historical decisions below retain
+their original scope.
+
 **10 December status:** selected40 admission is complete for the exact
 canonical first-CpG route; broader source and consumer work remains open.
 The newly completed items below are scoped to that frozen route, as
@@ -88,12 +95,12 @@ changed methods repeat their applicable checks.
   mapping/coverage test; more sources alone are not scientific acceptance.
 - [x] **T01.10a:** Assess per-source and per-artifact HF eligibility in the
   rights register.
-- [ ] **T01.10b:** When an actual release is selected, complete file-specific
-  notices/disclosure/hosting review. The three source-bound public GEO original
-  archives have now been preserved and verified under T09; this is not an
-  admitted human-data analysis or a blanket future release decision. See the [8
-  December
-  reconciliation](../../../research/qualification/acquisition-admission-2026-12-08/README.md).
+- [x] **T01.10b:** Receive file-specific review and immutable publication for
+  the current registered selection. [PR #203](https://github.com/edithatogo/rare-venomics/pull/203)
+  receives all 30 registered input releases, including the three original
+  Kabuki archives already received through T09. Future objects repeat their
+  own notice, disclosure and hosting review; this is not blanket admission
+  or a redistribution grant for held originals.
 
 The [ontology-context receipt, updated 25
 November](../../../research/qualification/ontology-context-2026-11-24.md)
