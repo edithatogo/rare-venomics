@@ -152,12 +152,16 @@ integration. Its [prospective receipt](integration-qualification.json) retains
 historical; they are not rewritten as successful checks on a later tree.
 
 PR201 subsequently merged at `7007811eab870dcc61aef0c093045e79de93a59d`.
-The scientific owner's N1 now passes default Markdown lint, with SHA-256
+The N1 source received in that merge passed default Markdown lint, with SHA-256
 `5b3bb321969a6391a1ccafc2d705045de0a1c02e0e6921a7b4f850fba8d6e548`.
-The [two-line preservation handoff](n1-format-handoff/README.md) remains evidence
-for its older, explicitly bound source only. It was not applied to the newer
-N1. The protocol remains NOT FROZEN; this package supplies no fitted effects
-or scientific admission.
+The [historical two-line handoff](n1-format-handoff/README.md) checked an older,
+explicitly bound source whose prospective text said **NOT FROZEN**. It was not
+applied to the received N1. The [historical preservation
+receipt](n1-format-handoff/preservation-receipt.json) and [dated documentation
+review](documentation-independent-review.json) describe their recorded sources;
+they do not establish the current canonical freeze or admission state. Current
+state belongs to the owning scientific track's latest dated source-bound record.
+This package supplies no fitted effects or scientific admission.
 
 PR198 merged at `d81738b53612efffede4566839b55a6835507f39`, receiving its exact
 reviewed head `38661b79ed5f776fb81648c759cef2e5e3ecabda` and tree
@@ -170,10 +174,11 @@ The accepted central assurance pin is
 This package now integrates that actual receiving main. Its five current control
 documents intentionally supersede the formatting of older policy; their exact
 originals and the remaining parent evidence are retained. The
-[post-receiving ownership snapshot](receiving-open-prs.json) records PR188's
-numerical scope and PR202's separate native invocation repairs. Neither
-overlaps this package's writer reservations. Provider observations are dated
-inputs, not enduring locks; recheck the live heads before final integration.
+[post-receiving ownership snapshot](receiving-open-prs.json) recorded PR188's
+numerical scope and PR202's separate native invocation repairs. At that
+snapshot's cutoff, neither overlapped this package's writer reservations.
+Provider observations are dated inputs, not enduring locks; recheck live heads
+and conflicts before final integration.
 
 The package remains in review until its own exact current-base hosted gates
 and receiving checks are observed. Parent success cannot substitute for those

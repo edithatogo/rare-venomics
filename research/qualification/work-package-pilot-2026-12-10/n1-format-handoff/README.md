@@ -1,8 +1,9 @@
 # PR201 N1 formatting handoff
 
-Use `n1-two-line-reflow-zero-context.patch` as the current handoff. It changes
-the same two long lines and contains no context lines or trailing whitespace.
-No repository, branch, index or remote was changed. No new PR is required.
+This is a historical formatting handoff for the source revision below.
+`n1-two-line-reflow-zero-context.patch` reflows two long lines without context
+lines or trailing whitespace. No repository, branch, index or remote was changed
+by preparing this handoff. No new PR is required.
 
 Source revision: `7f454b3b81dbb7bee25e792eaa863920ec981ad0`.
 
@@ -40,16 +41,20 @@ The exact prior binding is in
 `research/qualification/kabuki-n1-prospective-independent-review-2026-12-10.json`,
 under `exact_files["conductor/tracks/t07-backend-qualification/n1.md"]`.
 Its recorded SHA256 must not be silently rewritten. The preservation receipt
-provides the exact JSON pointer and preserves the false freeze/admission/effect
-flags.
+provides the exact JSON pointer and retains the freeze/admission/effect flags
+observed at its recorded source. Those historical observations do not establish
+the current canonical state.
 
 ## Verification and retained history
 
-Original lines 30 and 199 wrap without changing non-whitespace tokens, Markdown
-block tokens, links, code or rendered semantics. The resulting protocol remains
-**NOT FROZEN**, with no disease effects or scientific admission asserted.
-The exact result is unchanged from the original handoff and passes default
-Markdown lint with zero findings.
+Original lines 30 and 199 were wrapped without changing non-whitespace tokens,
+Markdown block tokens, links, code or rendered semantics. The prospective text
+at that recorded source said **NOT FROZEN**; the formatting check preserved
+that wording and its statements about disease effects and admission. This
+historical check does not establish the current canonical freeze or admission
+state, which belongs to the owning track's latest dated source-bound record.
+The exact formatted result remains bound to the original handoff and passed
+default Markdown lint with zero findings.
 
 The current patch passed actual temporary application with `--unidiff-zero`
 and resulting-hash verification. Git reports no whitespace diagnostics when
