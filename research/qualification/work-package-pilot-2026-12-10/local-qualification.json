@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "package": "WP-MAINT-01",
+  "record_type": "local_integrated_qualification_before_remote_candidate",
+  "repository": "edithatogo/rare-venomics",
+  "base_revision": "be722d5e4e6ead79a0169af1bccd9f1f9e9de180",
+  "python": "3.15.2",
+  "source_sha256": {
+    "scripts/repo_context.py": "aaa8d8b3d02fb5674518f8c588c380bb89e368e38a59d462da850b94bff9f756",
+    "scripts/acquisition_batch.py": "a84b1f875408b2ba1c252590172c2fdc29a74ce1692d73af9958e0b110ebacdb",
+    "scripts/bootstrap.py": "7c14c28edbf712ee3bf2d0280257eb1b868f57c10e95ad6c54b034cd15fd7a9c",
+    "scripts/check_contracts.py": "58281450e1ab7833b8cf0403332b7b2b6bed674b01bf25a53dcca420a9ef0f4f",
+    "scripts/tests/test_repo_context.py": "edc3ad7700ef990e9422d6983b6205740129f1ae6985ecbcfb54a495056ba604",
+    "scripts/tests/test_acquisition_batch.py": "516692ca5468d059fefd4e41f23c3ad07a6e57a85985b300ed120e26583a9093",
+    ".github/actions/acquisition-runtime/action.yml": "af404fcf194ee241b16943c4f0d843720be67287d09ea0892d65930c45dbf80c",
+    ".github/workflows/bronze-methylation-intake.yml": "e3d561b9c5f07a11c788c34c8c32ebfe5e9bc90c1416d0662d3956813dd441e6",
+    ".github/workflows/bronze-platform-reference-check.yml": "24037ec88966059f36f2c8515c352a6385578fd25c34d8cfe31cabe588940fcd"
+  },
+  "central_dependency": {
+    "repository": "edithatogo/repository-standards",
+    "pull_request": 406,
+    "accepted_revision": "71a715290062489467f625d87ee887336133e411",
+    "candidate_revision": "e7d5680ec18d5b2748381f5a60f770db4eacf015",
+    "required_candidate_checks": "passed",
+    "receiving_changed_blobs": {
+      "expected": 11,
+      "matched": 11
+    },
+    "receiving_push_runs": [
+      48479825967,
+      48479826045,
+      48479825990,
+      48479825938,
+      48479825989
+    ],
+    "receiving_push_results": "all completed successfully"
+  },
+  "shared_guidance": {
+    "repository": "edithatogo/.github",
+    "pull_request": 13,
+    "accepted_revision": "b7902e7bbbad92dbc93c2b75164ca010308088ac",
+    "candidate_privacy_run": 48480235826,
+    "candidate_privacy_status": "passed",
+    "source_audit": {
+      "baseline_conformant": true,
+      "candidate_conformant": true,
+      "passed": 13,
+      "not_applicable": 4,
+      "failures": 0,
+      "unknown": 0
+    },
+    "adoption_boundary": "Shared supported community files and explicit local AGENTS adoption; no blanket installation claim.",
+    "receiving_changed_blobs": {
+      "expected": 3,
+      "matched": 3
+    },
+    "receiving_push_run": 48480593073,
+    "receiving_push_status": "passed"
+  },
+  "checks": {
+    "full_python_harness": {
+      "command": "PATH=<pinned native tools and project venv> python -m unittest discover -s scripts/tests -v",
+      "tests": 427,
+      "seconds": 31.863,
+      "status": "passed",
+      "base_revision": "3d020177ae3ba74d5ff5b0b47017ca581f3b7176",
+      "log_sha256": "e594d8a61d417fbe8f39dece6181750b8795fd54317c924dfd8189cb839449bf"
+    },
+    "focused_core": {
+      "tests": 36,
+      "status": "passed"
+    },
+    "focused_adapter": {
+      "tests": 12,
+      "status": "passed"
+    },
+    "focused_acquisition": {
+      "tests": 15,
+      "status": "passed"
+    },
+    "ruff": "passed",
+    "ruff_format": "passed",
+    "strict_pyright": "passed",
+    "actionlint_1_7_12": "passed",
+    "package_validation": "passed",
+    "candidate_ownership_against_observed_pr_snapshot": "passed",
+    "current_source_gitleaks": "passed",
+    "complete_history_gitleaks": "passed",
+    "full_local_strict": {
+      "status": "failed",
+      "causes": [
+        "Rust/cargo/rustup are absent, including numerical/coverage/advisory gates.",
+        "Initial integrated attempt exposed test discovery and PATH preparation defects; both repaired and the complete 414-test Python harness then passed."
+      ],
+      "replacement_gate": "Actual installed native-hook replay and full current-base hosted Strict CI remain required; no waiver."
+    },
+    "focused_branch_coverage": {
+      "statements": 435,
+      "missing_statements": 2,
+      "branches": 174,
+      "partial_branches": 3,
+      "combined_percent_rounded": 99
+    },
+    "publisher_tests": {
+      "tests": 104,
+      "status": "passed",
+      "seconds": 3.814
+    },
+    "earlier_full_python_harness": {
+      "command": "PATH=<pinned native tools and project venv> python -m unittest discover -s scripts/tests -v",
+      "tests": 414,
+      "seconds": 32.427,
+      "status": "passed",
+      "log_sha256": "9d14ff5b981e973c6f74548f7d6533a7c4ab5f3dc8b14425094235bbd4e7c1b4"
+    },
+    "current_ownership_preflight": {
+      "status": "held",
+      "snapshot": "staging-open-prs.json",
+      "observed_conflict_pull_request": 198,
+      "paths": [
+        "AGENTS.md",
+        "conductor/index.md",
+        "conductor/tracks.md",
+        "conductor/workflow.md",
+        "research/ci-plan.md"
+      ],
+      "meaning": "Actual conflict command exits 1. PR198 is separately owned and explicitly held on assurance findings. Isolated qualification is not main integration or conflict resolution.",
+      "competing_head": "9db728767eee97ee943949d33ac659ced547af80",
+      "competing_branch": "qualification/t00-markdown-preservation-20261210",
+      "competing_owner": "PR198 Markdown-remediation integrator",
+      "independent_review": "Read-only policy reviewer inspected all five overlapping deltas: presentation-only wrapping/link/table rendering; path ownership remains a real hold. Isolated draft qualification is permitted prospectively without main integration.",
+      "command": [
+        "python",
+        "scripts/repo_context.py",
+        "--snapshot",
+        "research/qualification/work-package-pilot-2026-12-10/staging-open-prs.json",
+        "conflicts",
+        "WP-MAINT-01",
+        "--changed-from",
+        "origin/main"
+      ],
+      "exit_code": 1,
+      "output_sha256": "6b4ef3e02f60b5cd2323f44b7e51f3592bc782b51e0ead53ded30877c401a358"
+    },
+    "received_194_contract_check": {
+      "status": "passed",
+      "base_revision": "96ae0ae13795ef8fd5e5fc49adb0c4c6b0b112c2",
+      "command": "python scripts/check_contracts.py; git diff --quiet origin/main -- conductor/dependencies.json"
+    },
+    "renderer_format_delta": {
+      "tests": 12,
+      "status": "passed",
+      "seconds": 0.374,
+      "old_generated_markdown_findings": 19,
+      "new_generated_markdown_findings": 0,
+      "tool": "markdownlint-cli2 0.23.2 / markdownlint 0.41.1, default rules in isolated directory",
+      "code_changed": "Derived view presentation only; graph validation, identities, statuses and prerequisites remain intact."
+    },
+    "candidate_markdown": {
+      "files": 13,
+      "issues": 0,
+      "status": "passed",
+      "tool": "markdownlint-cli2 0.23.2 / markdownlint 0.41.1",
+      "configuration": "Unchanged defaults, isolated copied Markdown; no exemptions",
+      "tool_lock_git_blobs": [
+        "32d1520b4ad781fd02de1f2736556c2d5478c5cb",
+        "724261d54dbcf4ccd5f4c61b1266002d1590224a"
+      ]
+    },
+    "workflow_action_resolution": {
+      "status": "passed locally; current hosted replay pending",
+      "action_revision": "f6132f158116f554a0725d6ca86b339ea933ea7f",
+      "action_sha256": "af404fcf194ee241b16943c4f0d843720be67287d09ea0892d65930c45dbf80c",
+      "actionlint": "1.7.12 passed",
+      "zizmor": "1.33.1 offline passed, unchanged default persona; no new suppressions",
+      "reviewer": "renderer_review",
+      "review_result": "Exact two-line caller delta; component bytes match pin, checkout remains current-candidate, acquisition source/manifests unchanged.",
+      "reason": "Hosted Zizmor rejected workspace-relative uses. GitHub self-repository syntax is supported by GitHub but not by the pinned Actionlint. Exact immutable own-repository action pin satisfies both checks without changing policy/tool pins.",
+      "references": [
+        "https://docs.zizmor.sh/audits/#self-repository",
+        "https://github.blog/changelog/2026-07-30-reference-same-repository-actions-with-self-repository-syntax/"
+      ]
+    },
+    "first_hosted_candidate": {
+      "head": "f6132f158116f554a0725d6ca86b339ea933ea7f",
+      "strict_run": 48483819414,
+      "privacy": "passed",
+      "dependency_review": "passed",
+      "strict_native_hook": "in progress when action-reference repair was prepared",
+      "platform_run": 48483819468,
+      "platform_reference": "passed actual execution",
+      "source_batch_run": 48483819475,
+      "source_batch": "partially completed; no whole-batch pass claimed",
+      "assurance_run": 48483820060,
+      "workflow_security": "failed two workspace-relative references; repaired in the same candidate",
+      "repository_health": "failed, 2595 findings in185 unchanged files; all13 package Markdown files independently pass",
+      "publisher_sast": "failed two findings in unchanged source; hold retained"
+    }
+  },
+  "contributors": [
+    {
+      "agent": "root",
+      "role": "integrator, thin adapter, Conductor integration, receiving, metrics and rollout"
+    },
+    {
+      "agent": "policy",
+      "role": "policy/history contributor; independent core/adapter reviewer"
+    },
+    {
+      "agent": "core_harness",
+      "role": "central core/schema contributor; independent acquisition reviewer"
+    },
+    {
+      "agent": "acquisition",
+      "role": "manifest batch runner and workflow component contributor"
+    },
+    {
+      "agent": "renderer_review",
+      "role": "Independent final renderer-format preservation review; read-only"
+    }
+  ],
+  "independent_findings_repaired": [
+    "Reconciliation may not conceal invalid DAG/context/ownership.",
+    "Git branch components must be valid.",
+    "Generated status views must be checked by public validate/status commands.",
+    "Lock loading must reject linked parent directories.",
+    "Malformed DAG rendering must fail in a controlled way.",
+    "Rename ownership includes removed source and new destination.",
+    "Damaged gzip/DEFLATE and HTTP framing fail per object and preserve later work.",
+    "Failed source checks retain observed byte identity."
+  ],
+  "scientific_acceptance": false,
+  "new_publication": false,
+  "receiving_local_candidate": "Held for explicit PR198 ownership reconciliation and pending actual hosted candidate/receiving evidence.",
+  "unobserved_outcomes": [
+    "Sustained PRs per accepted capability",
+    "CI minutes per accepted capability",
+    "Longitudinal maintenance effort",
+    "All-repository installation"
+  ],
+  "integration_base_revision": "96ae0ae13795ef8fd5e5fc49adb0c4c6b0b112c2",
+  "upstream_reconciliation": "Received PR193 publisher allowlist, PR195 private receiver and PR194 source/QC evidence through fast-forward. Current dependencies are byte-identical to receiving main; generated tracks reflect its legitimate upstream changes.",
+  "independent_final_review": {
+    "core": "ba01981263bf4aa628922dd8a6ed38fc277200697c5b13a73ee5aa9f63e60231",
+    "adapter": "aaa8d8b3d02fb5674518f8c588c380bb89e368e38a59d462da850b94bff9f756",
+    "acquisition": "a84b1f875408b2ba1c252590172c2fdc29a74ce1692d73af9958e0b110ebacdb",
+    "status": "Independent reviewers reported no remaining blocker in these exact production modules; real native-Git rename and HTTP framing regressions rechecked on Python3.15.2.",
+    "adapter_pre_format": "c76c9517c82824f332bbd24ded4af7085780830777021a4d790d052942cecb3d",
+    "renderer_delta": {
+      "status": "passed",
+      "reviewer": "renderer_review",
+      "source_sha256": "aaa8d8b3d02fb5674518f8c588c380bb89e368e38a59d462da850b94bff9f756",
+      "independently_parsed_milestones": 62,
+      "independently_parsed_prerequisite_references": 101,
+      "graph_identical_to_receiving_base": true,
+      "generated_view_matches_renderer": true,
+      "scope": "Presentation delta only; independent parsing retained all identifiers, statuses and prerequisite sets. No validation or authority change."
+    }
+  }
+}

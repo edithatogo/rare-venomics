@@ -1,0 +1,32 @@
+name: Reviewed acquisition batch
+description: Qualify only the exact public objects in a SHA-bound existing source ledger
+inputs:
+  batch:
+    description: Repository-relative reviewed batch plan
+    required: true
+  accession:
+    description: Optional accession subset already present in that plan
+    required: false
+    default: ''
+  output:
+    description: Aggregate attempt-receipt directory outside tracked source inputs
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+      with:
+        version: '0.13.13'
+        enable-cache: false
+    - name: Execute the bounded source-byte qualification plan
+      shell: bash
+      env:
+        ACQUISITION_BATCH: ${{ inputs.batch }}
+        ACQUISITION_ACCESSION: ${{ inputs.accession }}
+        ACQUISITION_OUTPUT: ${{ inputs.output }}
+      run: |
+        set -euo pipefail
+        umask 077
+        uv run --no-project --python 3.15.2 python scripts/acquisition_batch.py run \
+          --batch "$ACQUISITION_BATCH" --accession "$ACQUISITION_ACCESSION" \
+          --output "$ACQUISITION_OUTPUT" --work-dir "$RUNNER_TEMP"
