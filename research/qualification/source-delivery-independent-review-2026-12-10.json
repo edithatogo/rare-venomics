@@ -1,0 +1,500 @@
+{
+  "schema_version": 2,
+  "review_id": "source-delivery-independent-review-2026-12-10",
+  "reviewed_on": "2026-12-10",
+  "candidate_revision": "c61f5d8684912f8171c34d9f56336f117dab5284",
+  "candidate_state": "Uncommitted working candidate; acceptance binds only the exact reviewed files listed in evidence, not a future merge tree.",
+  "scope": "Invocation-owned verified source-cache cleanup; exact URL extension; seven processed originals, four streamed array/chromatin originals and two previously qualified Wave7 matrices. No ChIP retry, registry activation, scientific inference or final protected integration acceptance.",
+  "execution_mode": "Actual separate read-only agent context, independent of implementation. One reviewer covers relevant R05 and R06 concerns; this is not two independent human reviewers or separate models.",
+  "reviewers": [
+    {
+      "agent_id": "/root/final_package_review",
+      "role_ids": [
+        "R05",
+        "R06"
+      ],
+      "implementation_author": false,
+      "model_identity_exposed": "ChatGPT, GPT-6 Astra Pro",
+      "exact_deployment_version": "not exposed",
+      "review_type": "Actual source inspection and bounded offline/source-integrity verification"
+    }
+  ],
+  "not_applicable_roles": [
+    {
+      "role_id": "R01",
+      "reason": "No molecular eligibility or participant/family admission decision; source preservation only.",
+      "counted_as_pass": false
+    },
+    {
+      "role_id": "R02",
+      "reason": "No longitudinal linkage, age interpretation or epidemiological design decision.",
+      "counted_as_pass": false
+    },
+    {
+      "role_id": "R03",
+      "reason": "No assay QC or scientific measurement acceptance; only source format/byte integrity reviewed.",
+      "counted_as_pass": false
+    },
+    {
+      "role_id": "R04",
+      "reason": "No estimand, model fitting, result family or statistical inference decision.",
+      "counted_as_pass": false
+    }
+  ],
+  "findings": [
+    {
+      "id": "FP01",
+      "role_id": "R05",
+      "additional_role_ids": [],
+      "severity": "observation",
+      "claim_or_check": "Cleanup follows complete immutable remote verification",
+      "evidence": [
+        "tools/hf-release/pipeline.py:publish_input",
+        "tools/hf-release/publisher.py:commit_verified_payloads",
+        "test_opt_in_cleanup_retains_dry_run_and_failed_commit_or_readback"
+      ],
+      "observation": "The only cleanup call follows return from commit_verified_payloads, whose successful return follows verification of all release payloads at the returned immutable commit. Failed commit/read-back tests retain the source.",
+      "interpretation": "Successful commit creation alone cannot activate cleanup.",
+      "recommended_action": "Preserve this ordering; require actual hosted receiving separately.",
+      "status": "resolved"
+    },
+    {
+      "id": "FP02",
+      "role_id": "R05",
+      "additional_role_ids": [],
+      "severity": "observation",
+      "claim_or_check": "Only invocation-created regular source cache files are eligible",
+      "evidence": [
+        "tools/hf-release/publisher.py:fetch_archive",
+        "tools/hf-release/pipeline.py:cache_identity",
+        "test_real_bounded_downloader_reports_ownership_for_verified_cleanup",
+        "test_opt_in_cleanup_preserves_existing_files_and_deduplicates_new_cache",
+        "test_cleanup_retains_changed_files_and_symlinks_after_verified_publication"
+      ],
+      "observation": "The downloader returns true only after exclusive final hard-link creation; pre-existing verified files return false. Identity checks include device, inode, size, mtime and ctime. All five changed-path fixtures and deduplication passed.",
+      "interpretation": "The observed implementation supports bounded invocation ownership and no recursive removal.",
+      "recommended_action": "Retain pre-existing, changed, nonregular, failed and dry-run files.",
+      "status": "resolved"
+    },
+    {
+      "id": "FP03",
+      "role_id": "R05",
+      "additional_role_ids": [
+        "R06"
+      ],
+      "severity": "observation",
+      "claim_or_check": "Invocation-owned serial-cache concurrency boundary",
+      "evidence": [
+        "tools/hf-release/pipeline.py:discard_source_cache",
+        "research/experiments/source-delivery.md"
+      ],
+      "observation": "The stat/identity check followed by unlink is not an atomic compare-and-delete operation against arbitrary concurrent filesystem writers.",
+      "interpretation": "The reviewed contract uses an invocation-owned serial cache. No claim of safety under hostile concurrent mutation is made.",
+      "recommended_action": "Keep that scope; do not broaden concurrency guarantees without a separate design and qualification.",
+      "status": "resolved"
+    },
+    {
+      "id": "FP04",
+      "role_id": "R05",
+      "additional_role_ids": [
+        "R06"
+      ],
+      "severity": "observation",
+      "claim_or_check": "Cleanup reporting and next-release measured disk guard",
+      "evidence": [
+        "test_cleanup_unlink_and_measurement_errors_do_not_hide_remote_success",
+        "test_cleanup_releases_budget_before_the_next_registered_release",
+        "tools/hf-release/README.md",
+        "research/experiments/source-delivery.md"
+      ],
+      "observation": "Cleanup errors remain distinct from verified remote success. The next registered release still runs the measured free-space check. Logical removed byte counts are separate from measured free space.",
+      "interpretation": "Passing synthetic serial-budget tests demonstrates behavior, not a throughput or physical disk-reclamation benchmark.",
+      "recommended_action": "Record actual runtime measurements before claiming performance benefit.",
+      "status": "resolved"
+    },
+    {
+      "id": "FP05",
+      "role_id": "R05",
+      "additional_role_ids": [],
+      "severity": "blocking",
+      "claim_or_check": "Operational publisher pin follows the exact modified publisher",
+      "evidence": [
+        "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+        "tools/hf-release/publisher.py"
+      ],
+      "observation": "The first inspection found the superseded e86483eaf14ee7de5c409236d82f9cbdd46830490a5ae7bea3278842f4a4805b operational pin. Root repaired it. A fresh independent read confirms the exact current 1d93d8a647e15114994d63d8b5224ee43072bdac368eee85f448973a99dff0e1 publisher pin.",
+      "interpretation": "The intermediate mismatch is resolved by actual repair and re-verification; historical baseline 1641709238710f6496b3fed1d8983aa9fa3f867cc50cd68753df69a85a447aea remains unchanged.",
+      "recommended_action": "No further pin change unless the publisher changes.",
+      "status": "resolved"
+    },
+    {
+      "id": "FP06",
+      "role_id": "R06",
+      "additional_role_ids": [],
+      "severity": "observation",
+      "claim_or_check": "Seven retained originals retain exact source identities and format integrity",
+      "evidence": [
+        "research/releases/2026-12-10-rare-disease-processed-originals/manifest.json",
+        "research/qualification/processed-source-qualification-2026-12-10.json",
+        "independent_source_identity_and_integrity_check"
+      ],
+      "observation": "All seven retained originals were independently rehashed and their lengths matched. Six complete gzip CRC checks and all ten XLSX ZIP member CRCs passed. Exact URLs matched the retained official SOFT metadata.",
+      "interpretation": "This supports identity and bounded format-integrity claims for 19,494,824 source bytes, not assay QC or complete PII clearance.",
+      "recommended_action": "Preserve the original labels/bytes and stated scientific limits.",
+      "status": "resolved"
+    },
+    {
+      "id": "FP07",
+      "role_id": "R06",
+      "additional_role_ids": [],
+      "severity": "observation",
+      "claim_or_check": "Four streamed originals match complete qualification receipts",
+      "evidence": [
+        "research/qualification/array-chromatin-source-qualification-2026-12-10.json",
+        "research/releases/2026-12-10-rare-disease-array-chromatin-originals/manifest.json",
+        "independent_source_identity_and_integrity_check"
+      ],
+      "observation": "All four selected rows match exact URLs, HTTP 200 with unchanged resolved URLs, expected/received lengths and full SHA-256. Their sum is 1,871,191,717 bytes. The failed first ChIP stream is retained in the receipt and excluded from this manifest.",
+      "interpretation": "This independent comparison is not a second large download. Complete stream qualification does not establish a locally retained original or immutable Hub publication.",
+      "recommended_action": "Require the ordinary publisher to fetch and match the full pins before any publication claim.",
+      "status": "resolved"
+    },
+    {
+      "id": "FP08",
+      "role_id": "R06",
+      "additional_role_ids": [],
+      "severity": "minor",
+      "claim_or_check": "Interpretation of bytes after the standard TAR end",
+      "evidence": [
+        "research/qualification/array-chromatin-source-qualification-2026-12-10.json",
+        "current_receipt_amendments/FP08"
+      ],
+      "observation": "The original four-source receipt says remaining source padding. The helper received and hashed remaining/trailing source bytes, but did not verify that they were zero padding.",
+      "interpretation": "In this current review, remaining source padding means remaining/trailing bytes received and hashed; zero padding was not verified. This explicit clarification resolves the claim while preserving the original receipt unchanged.",
+      "recommended_action": "Read the retained receipt together with this amendment. Do not assert verified zero padding.",
+      "status": "resolved"
+    },
+    {
+      "id": "FP09",
+      "role_id": "R06",
+      "additional_role_ids": [],
+      "severity": "observation",
+      "claim_or_check": "Zero gzip members and binary-identification limits",
+      "evidence": [
+        "research/qualification/array-chromatin-source-qualification-2026-12-10.json",
+        "research/releases/2026-12-10-rare-disease-array-chromatin-originals/NOTICE.md"
+      ],
+      "observation": "The H1 receipt has zero gzip members and a vacuous all_nested_gzip_crc_passed true. Its limits correctly state CRC not applicable. The notice describes bigWig magic identification.",
+      "interpretation": "Magic-byte recognition is not full binary decoder validation, and absence of notice-token matches is not exhaustive rights or PII assessment.",
+      "recommended_action": "Retain those explicit limits; do not count a zero-member CRC observation as a positive gzip qualification.",
+      "status": "resolved"
+    },
+    {
+      "id": "FP10",
+      "role_id": "R06",
+      "additional_role_ids": [],
+      "severity": "observation",
+      "claim_or_check": "Wave7 exactly reuses prior qualified original pins",
+      "evidence": [
+        "research/releases/2026-12-10-methylation-matrices-wave7/manifest.json",
+        "research/qualification/bronze-large-originals-review-2026-12-10.json",
+        "independent_source_identity_and_integrity_check"
+      ],
+      "observation": "Both source URLs, lengths and SHA-256 values exactly match the prior qualified receipt. Both metadata-object pins also match current retained bytes. Source byte total is 5,812,694,831.",
+      "interpretation": "This review compared prior qualified evidence; it did not redownload the two matrices or claim fresh source hashes.",
+      "recommended_action": "Receive actual publication/read-back through the existing pipeline.",
+      "status": "resolved"
+    },
+    {
+      "id": "FP11",
+      "role_id": "R05",
+      "additional_role_ids": [
+        "R06"
+      ],
+      "severity": "observation",
+      "claim_or_check": "Exact manifests, URL selection and storage-only scope",
+      "evidence": [
+        "publisher.read_manifest",
+        "test_exact_reviewed_geo_matrix_urls",
+        "test_exact_reviewed_remaining_small_original_urls",
+        "test_exact_reviewed_wave7_matrix_urls",
+        "research/qualification/processed-source-qualification-2026-12-10.json",
+        "research/qualification/array-chromatin-source-qualification-2026-12-10.json"
+      ],
+      "observation": "All three manifests passed the actual validator. All eleven selected external-source URLs were exact allowlist literals. Qualification records declare empty scientific consumers and false scientific admission, N1 and effect-fitting flags.",
+      "interpretation": "The three candidates cover thirteen original source objects and 7,703,381,372 bytes; selection alone is not completed transfer or scientific use.",
+      "recommended_action": "Review eventual pipeline registrations for the same empty-consumer scope and unchanged scientific definitions.",
+      "status": "resolved"
+    },
+    {
+      "id": "FP12",
+      "role_id": "R06",
+      "additional_role_ids": [],
+      "severity": "observation",
+      "claim_or_check": "Shared registry and protected receiving remain outside this review",
+      "evidence": [
+        "research/experiments/pipeline.json",
+        "research/experiments/source-dispositions.json",
+        "conductor/dependencies.json"
+      ],
+      "observation": "At review time the three candidates were not registered. PR194 owned the shared graph/ledger paths until receiving; no changes to them were made by this reviewer. No current candidate hosted hook replay, full current-base checks, receiving-main identity or actual publication was established here.",
+      "interpretation": "This is a bounded source/code review, not final integration or scientific acceptance.",
+      "recommended_action": "Conduct additive final registry review after the receiving base settles, then observe exact-candidate hosted and protected receiving outcomes.",
+      "status": "held"
+    }
+  ],
+  "current_receipt_amendments": [
+    {
+      "finding_id": "FP08",
+      "original_path": "research/qualification/array-chromatin-source-qualification-2026-12-10.json",
+      "original_sha256": "1d9ae05a46bf1f8cb139454a258cf64cfcf049e7b5a477914db60ec019ec7271",
+      "original_bytes_unchanged": true,
+      "original_phrase": "full remaining source padding",
+      "current_interpretation": "Remaining/trailing source bytes were received and included in the full source hash. Zero padding was not verified. No assertion about the semantic contents of bytes after the standard TAR end is made."
+    }
+  ],
+  "actual_verification": [
+    {
+      "id": "cleanup_regressions",
+      "executor": "/root/final_package_review",
+      "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python -m unittest discover -s tools/hf-release/tests -p test_pipeline.py -k cleanup -v",
+      "python": "3.15.2",
+      "tests_passed": 8,
+      "tests_failed": 0,
+      "reported_seconds": 0.07,
+      "exit_code": 0,
+      "test_methods": [
+        "test_cleanup_cli_is_scoped_to_input_publication",
+        "test_cleanup_keeps_no_fetch_and_already_published_cache",
+        "test_cleanup_releases_budget_before_the_next_registered_release",
+        "test_cleanup_retains_changed_files_and_symlinks_after_verified_publication",
+        "test_cleanup_unlink_and_measurement_errors_do_not_hide_remote_success",
+        "test_opt_in_cleanup_preserves_existing_files_and_deduplicates_new_cache",
+        "test_opt_in_cleanup_retains_dry_run_and_failed_commit_or_readback",
+        "test_real_bounded_downloader_reports_ownership_for_verified_cleanup"
+      ],
+      "source_run_output": "Executed tool result chunk 1739e9; exact successful methods and outcome retained here. No separate log file was written."
+    },
+    {
+      "id": "exact_url_regressions",
+      "executor": "/root/final_package_review",
+      "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python -m unittest discover -s tools/hf-release/tests -p test_publisher.py -k exact_reviewed -v",
+      "python": "3.15.2",
+      "tests_passed": 3,
+      "tests_failed": 0,
+      "reported_seconds": 0.002,
+      "exit_code": 0,
+      "test_methods": [
+        "test_exact_reviewed_geo_matrix_urls",
+        "test_exact_reviewed_remaining_small_original_urls",
+        "test_exact_reviewed_wave7_matrix_urls"
+      ],
+      "source_run_output": "Executed tool result chunk af6839; exact successful methods and outcome retained here. No separate log file was written."
+    },
+    {
+      "id": "independent_source_identity_and_integrity_check",
+      "executor": "/root/final_package_review",
+      "operation": "Actual SHA-256/length comparison; complete gzip decompression and ZIP testzip for retained small originals; exact manifest-to-receipt and official SOFT URL matching; actual publisher.read_manifest validation. No new source downloads.",
+      "manifest_validator_passed": 3,
+      "retained_originals_rehashed": 7,
+      "gzip_crc_streams_passed": 6,
+      "xlsx_zip_members_crc_passed": 10,
+      "streamed_originals_receipt_matched": 4,
+      "prior_qualified_wave7_originals_matched": 2,
+      "selected_original_count": 13,
+      "selected_original_bytes": 7703381372,
+      "external_urls_exact_allowlisted": 11,
+      "metadata_object_pins_matched": 4,
+      "source_run_outputs": [
+        "0fed23",
+        "af6839",
+        "5ea1af"
+      ],
+      "exit_code": 0
+    },
+    {
+      "id": "root_reported_complete_publisher_suite",
+      "executor": "/root",
+      "independently_rerun_by_this_reviewer": false,
+      "reported_tests_passed": 114,
+      "reported_seconds": 4.411,
+      "scope": "Root reported after the operational publisher pin repair; not substituted for this reviewer actual focused runs or the pending full hosted gate."
+    }
+  ],
+  "adversarial_findings": [
+    {
+      "claim": "Remote commit creation could trigger premature source deletion before complete read-back.",
+      "observation": "Complete code path and failed-commit/corrupt-read-back tests show cleanup occurs after verified return only.",
+      "status": "falsification_attempt_did_not_find_counterexample"
+    },
+    {
+      "claim": "Cache path reuse or substitution could remove another file.",
+      "observation": "Exclusive downloader result and device/inode/size/time identity checks retain pre-existing and substituted paths in actual fixtures; arbitrary concurrent mutation remains outside the serial owned-cache contract.",
+      "status": "bounded_support_with_concurrency_limit"
+    },
+    {
+      "claim": "Adjacent URLs, receipt drift or format overclaims could enter the source selection.",
+      "observation": "Exact URL and receipt matching passed; trailing-byte terminology was challenged and explicitly amended by FP08; binary decoder and zero-gzip limitations remain.",
+      "status": "narrow_claim_amended"
+    }
+  ],
+  "strongest_alternative_explanation": "Cleanup may offer little or no throughput benefit on runners already having ample disk capacity. Preserved original sources may still be scientifically unusable for a named cohort or method. Correct transport and exact bytes do not demonstrate performance, donor independence, scientific suitability, complete disclosure qualification or admission.",
+  "attempted_falsification": [
+    {
+      "mode": "actual_execution",
+      "challenge": "Remote failure or changed cache permits cleanup.",
+      "test": "Eight focused cleanup methods, including real downloader integration and failed read-back retention.",
+      "outcome": "All passed with no counterexample inside the documented serial-cache boundary."
+    },
+    {
+      "mode": "actual_execution_and_source_comparison",
+      "challenge": "Selected source differs from the allowlist or retained original pin.",
+      "test": "Three exact-URL methods, three actual manifest validations, seven complete source rehashes/CRC checks, eleven official SOFT URL comparisons and four full streamed-receipt comparisons.",
+      "outcome": "All matched; Wave7 prior qualification pins also matched."
+    },
+    {
+      "mode": "static_claim_review",
+      "challenge": "Binary recognition or complete TAR hashing establishes stronger format semantics than tested.",
+      "test": "Compared qualification wording with documented helper behavior and format receipts.",
+      "outcome": "Zero-gzip CRC already marked not applicable; bigWig recognition remains magic-only; original padding wording clarified without altering original receipt."
+    },
+    {
+      "mode": "not_executed",
+      "challenge": "Prove throughput improvement or validate arbitrary hostile filesystem concurrency.",
+      "test": null,
+      "outcome": "Not claimed or established by this review; retain as limitations rather than synthetic passes."
+    }
+  ],
+  "decision": {
+    "status": "bounded_source_and_engineering_review_complete",
+    "mandatory_current_scope_code_findings_open": 0,
+    "interpretation_amendment_recorded": "FP08",
+    "final_integration_accepted": false,
+    "publication_accepted": false,
+    "scientific_admission": false,
+    "N1_frozen": false,
+    "effect_fitting_accepted": false
+  },
+  "decision_impact": "Proceed to final source registration and shared-ledger review, preserving FP08 and the invocation-owned serial-cache boundary. Require current-base installed-hook replay, provider checks, protected integration, receiving-main identity and actual immutable publication evidence. This receipt does not accept the still separate ChIP retry or scientific work.",
+  "limitations": [
+    "One actual independent agent covered R05 and R06; no fabricated panel, separate human reviewers or independent scientific peer-review claim.",
+    "Review binds exact working-file hashes, not a future commit, refreshed base or merge tree.",
+    "No whole local Rust build or full Strict rerun was performed by this reviewer; hosted gates remain required.",
+    "Four large originals and Wave7 were compared to retained full-pin receipts, not redownloaded by this reviewer.",
+    "A complete source stream receipt differs from a retained local source payload and verified Hub publication.",
+    "BigWig/IDAT magic recognition is not a full binary-format decoder qualification; original labels are not claimed anonymous.",
+    "No source event/narrative, scientific measurement table, donor linkage, individual score or disease-effect analysis was performed.",
+    "No claim of complete PII/rights clearance arises from absence of token matches; source-specific conditions and notices remain applicable.",
+    "Cache identity check plus unlink is not an atomic compare-and-delete primitive against arbitrary concurrent writers.",
+    "The reviewed delivery contract does not promise measured performance improvement or sufficient capacity for every runner.",
+    "At review time PR194 owned shared graph/ledger edits until received; final registrations, exact base and any ChIP addition require additive review."
+  ],
+  "evidence": {
+    "review_contract": "research/contracts/agentic-panel-review-v2.json",
+    "workflow": "research/agentic-panel-review.md",
+    "reviewed_files": [
+      {
+        "path": "tools/hf-release/pipeline.py",
+        "size_bytes": 40206,
+        "sha256": "b85a8060b42aeb068891863915a07490490d187a87b5af3349830177ccecbd57"
+      },
+      {
+        "path": "tools/hf-release/publisher.py",
+        "size_bytes": 34831,
+        "sha256": "1d93d8a647e15114994d63d8b5224ee43072bdac368eee85f448973a99dff0e1"
+      },
+      {
+        "path": "tools/hf-release/tests/test_pipeline.py",
+        "size_bytes": 67461,
+        "sha256": "da1aaafcaf0fc193c42403ca3d37b48d5c920618bb790ad10c73000a4fd12181"
+      },
+      {
+        "path": "tools/hf-release/tests/test_publisher.py",
+        "size_bytes": 39631,
+        "sha256": "ba0180072a05843ff4c876a0ad734ff8092311a0fe7831c06d0c99f70eb26893"
+      },
+      {
+        "path": ".github/workflows/publish-hf.yml",
+        "size_bytes": 33113,
+        "sha256": "eda0882435d8127aadbece0bee1c2510ae42d0c5eec4b687530fc6560eee385e"
+      },
+      {
+        "path": "tools/hf-release/README.md",
+        "size_bytes": 13843,
+        "sha256": "78e9af74bb38d6fa4585b84693c7c9b4da45a4a4ee811c38830e435a04363bee"
+      },
+      {
+        "path": "research/experiments/source-delivery.md",
+        "size_bytes": 7002,
+        "sha256": "455406728be75dec32e7b610c7d9a87844e353f8e6d420109103ff730f1da961"
+      },
+      {
+        "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+        "size_bytes": 12085,
+        "sha256": "02748674d2e79532d747994138593952aca2524b883c3ea6e5fcb36fa90c89c4"
+      },
+      {
+        "path": "research/releases/2026-12-10-rare-disease-processed-originals/manifest.json",
+        "size_bytes": 6096,
+        "sha256": "0a92a5e9d80c9d27350a9ccd58758d411d919311e3acb32db3e45584943f1819"
+      },
+      {
+        "path": "research/releases/2026-12-10-rare-disease-processed-originals/NOTICE.md",
+        "size_bytes": 3517,
+        "sha256": "14a7b89c50b2c7a2217fb89bf951d39691d78f22d4650d2d922083f6af8dea25"
+      },
+      {
+        "path": "research/qualification/processed-source-qualification-2026-12-10.json",
+        "size_bytes": 35783,
+        "sha256": "e73c8276d51dd65ad5cc31dd1e8665b230a4768d53c6edcdec053a604f534060"
+      },
+      {
+        "path": "research/releases/2026-12-10-methylation-matrices-wave7/manifest.json",
+        "size_bytes": 2474,
+        "sha256": "835e64048be49efdfc369611a64c1895d8b4cd38f7a2bddbac9e619bafb78aa4"
+      },
+      {
+        "path": "research/releases/2026-12-10-methylation-matrices-wave7/NOTICE.md",
+        "size_bytes": 2465,
+        "sha256": "b44fe95a92a9cdfb863c75a30c75a2f6bb7a9940a405e3e5dc4019895c662c3e"
+      },
+      {
+        "path": "research/releases/2026-12-10-rare-disease-array-chromatin-originals/manifest.json",
+        "size_bytes": 3770,
+        "sha256": "a22d6a65c9ebc4ea4f9267a39c1778e5b1196970998fc7751f7bee04037ef674"
+      },
+      {
+        "path": "research/releases/2026-12-10-rare-disease-array-chromatin-originals/NOTICE.md",
+        "size_bytes": 3742,
+        "sha256": "6e7b3cecdb9180f0e1f3674026cabc1567c226bffdb0f3191c1670a259c7f1d8"
+      },
+      {
+        "path": "research/qualification/array-chromatin-source-qualification-2026-12-10.json",
+        "size_bytes": 8440,
+        "sha256": "1d9ae05a46bf1f8cb139454a258cf64cfcf049e7b5a477914db60ec019ec7271"
+      },
+      {
+        "path": "research/qualification/bronze-large-originals-review-2026-12-10.json",
+        "size_bytes": 13742,
+        "sha256": "1c95ba86ea4e2cf8627cd7a19f34b3dd875b1e71f6cb2c02c461593d3b0c70c4"
+      }
+    ],
+    "source_packages": [
+      {
+        "release_id": "2026-12-10-rare-disease-processed-originals",
+        "originals": 7,
+        "original_bytes": 19494824
+      },
+      {
+        "release_id": "2026-12-10-rare-disease-array-chromatin-originals",
+        "originals": 4,
+        "original_bytes": 1871191717
+      },
+      {
+        "release_id": "2026-12-10-methylation-matrices-wave7",
+        "originals": 2,
+        "original_bytes": 5812694831
+      }
+    ]
+  }
+}

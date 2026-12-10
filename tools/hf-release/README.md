@@ -132,6 +132,33 @@ publication/read-back. This publisher neither republishes every source in the
 catalogue nor treats medallion promotion as scientific qualification or expanded
 distribution rights.
 
+## Registered releases and temporary source storage
+
+The [registered-input pipeline](../../research/experiments/README.md) reuses
+this publisher for serial releases. To discard temporary source downloads
+after their own release passes immutable remote verification, use the explicit
+`pipeline.py publish-inputs --discard-verified-source-cache` option alongside
+`--fetch-sources --upload`. The existing hosted pipeline enables it; the
+standalone publisher and pipeline default retain source files.
+
+Only files exclusively created by that invocation are eligible. The pipeline
+records their file identity after validation and requires it to remain unchanged
+before deletion. Matching pre-existing files, reused remote objects, dry-run
+downloads and unsuccessful upload/read-back attempts remain. Removal is bounded
+to those exact cache paths; it never recursively clears a directory. If a file
+changes, disappears or cannot be removed, the per-release
+`source_cache_cleanup` receipt records that outcome separately from successful
+remote publication. It reports newly fetched and removed file/byte counts and
+measures free space after cleanup where available.
+
+Each release still requires measured free disk space for its missing originals
+plus the existing two-billion-byte reserve. Failed cleanup therefore cannot
+bypass the next release's capacity check. The [source delivery package
+contract](../../research/experiments/source-delivery.md) combines related
+source selections and receiving evidence without a PR for every temporary
+download wave. Neither cleanup nor successful preservation admits a scientific
+consumer.
+
 ## Dependencies and checks
 
 `huggingface-hub==2.4.0` provides the Hub API and upload transport.
