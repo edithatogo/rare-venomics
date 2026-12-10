@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "updated_on": "2026-12-10",
-  "interpretation": "Prerequisites are milestone-specific, not an instruction to run every track. Re-run admission for each newly selected dataset/method. Optional extensions are not prerequisites of a qualified fallback. Owner direction 5 December: eligible workloads use free standard public GitHub-hosted runners first. T00.hosted_ci is infrastructure evidence only; every consuming milestone still requires its actual workload-specific execution receipt and applicable source, rights, institutional, N0/N1 and scientific admission. T00.local_runner is an exceptional route only; retain it where inputs actually require local-only transport. Restricted clinical or human-level data are not authorised for hosted processing by this routing change. See research/local-development.md. Owner direction 8 December authorises the reviewed manifest-driven HF input/analysis/output pipeline; registered source distribution and scientific admission remain separate. T09 original GEO mirroring has passed source-bound hosted OIDC acquisition and immutable whole-release verification for exactly three archives. See research/qualification/acquisition-admission-2026-12-08/; wider acquisition and scientific admission remain incomplete.",
+  "interpretation": "Prerequisites are milestone-specific, not an instruction to run every track. Re-run admission for each newly selected dataset/method. Optional extensions are not prerequisites of a qualified fallback. Owner direction 5 December: eligible workloads use free standard public GitHub-hosted runners first. T00.hosted_ci is infrastructure evidence only; every consuming milestone still requires its actual workload-specific execution receipt and applicable source, rights, institutional, N0/N1 and scientific admission. T00.local_runner is an exceptional route only; retain it where inputs actually require local-only transport. Restricted clinical or human-level data are not authorised for hosted processing by this routing change. See research/local-development.md. Owner direction 8 December authorises the reviewed manifest-driven HF input/analysis/output pipeline; registered source distribution and scientific admission remain separate. T09 original GEO mirroring has passed source-bound hosted OIDC acquisition and immutable whole-release verification for exactly three archives. See research/qualification/acquisition-admission-2026-12-08/; wider acquisition and scientific admission remain incomplete. 10 December owner confirmation: research-use rights are resolved for all 29 accessions in the pinned rights register. See research/qualification/t00-rights-reconciliation-2026-12-10.json. Historical source-level licence assessments, exact artifact distribution decisions, file receipt and scientific admission remain distinct. The 10 December T00 reconciliation records the current assurance and original-governance residual work without changing milestone status or dependencies.",
   "milestones": [
     {
       "id": "T00.context",
@@ -31,7 +31,7 @@
       "requires": [
         "T00.context"
       ],
-      "scope": "Optional host-specific automatic integration"
+      "scope": "Optional host-specific automatic integration Optional; do not block other work on host-specific activation."
     },
     {
       "id": "T00.local_runner",
@@ -39,7 +39,7 @@
       "requires": [
         "T00.context"
       ],
-      "scope": "Conditional fallback only for a documented workload-specific need: official selected-device runner registration and trusted observed run. Not observed; not a prerequisite of eligible hosted work."
+      "scope": "Conditional fallback only for a documented workload-specific need: official selected-device runner registration and trusted observed run. Not observed; not a prerequisite of eligible hosted work. Private selected-40 QC requires an approved qualified route; general research-use and institutional determinations are not outstanding blockers."
     },
     {
       "id": "T01.initial_intake",
@@ -47,7 +47,7 @@
       "requires": [
         "T00.context"
       ],
-      "scope": "Three archives and bounded source/rights/prior-art review"
+      "scope": "Three archives and bounded source/rights/prior-art review Owner confirms research-use rights resolved across the 29-accession register; retain actual access and integrity work separately."
     },
     {
       "id": "T01.reference_assets",
@@ -83,7 +83,7 @@
         "T01.institutional_classification",
         "T07.technical_preprocessing"
       ],
-      "scope": "Selected-source resolution is received at research/qualification/t01-cohort-resolution-2026-12-08.md: 11 source-defined KMT2D LOF cases plus 11 native discovery controls and nine source-pathogenic KMT2D cases plus nine native Brazilian controls, 40 held candidates from 279 HM450 assays. Source-reported distinct recruitment with no known overlap is the accepted evidence tier; participant/specimen/family identifiers remain unknown where unavailable, with no new private-identifier or unrelatedness-certificate requirement. The shared candidate primary model is intercept + case + sex + study-specific chip; collection-age uncertainties limit age-sensitive arms, not this separately specified estimand. Historical 341-assay dispositions remain 257 held / 84 scope-excluded / zero admitted. Actual selected-40 raw/QC receiving, independent assay-only flag adjudication, exclusions, post-QC estimability and applicable selected method/N1 evidence remain pending. Current-use institutional determination is received; no additional institutional permission is missing for that use."
+      "scope": "Selected-source resolution is received at research/qualification/t01-cohort-resolution-2026-12-08.md: 11 source-defined KMT2D LOF cases plus 11 native discovery controls and nine source-pathogenic KMT2D cases plus nine native Brazilian controls, 40 held candidates from 279 HM450 assays. Source-reported distinct recruitment with no known overlap is the accepted evidence tier; participant/specimen/family identifiers remain unknown where unavailable, with no new private-identifier or unrelatedness-certificate requirement. The shared candidate primary model is intercept + case + sex + study-specific chip; collection-age uncertainties limit age-sensitive arms, not this separately specified estimand. Historical 341-assay dispositions remain 257 held / 84 scope-excluded / zero admitted. Actual selected-40 raw/QC receiving, independent assay-only flag adjudication, exclusions, post-QC estimability and applicable selected method/N1 evidence remain pending. Current-use institutional determination is received; no additional institutional permission is missing for that use. Current registered source research-use rights are owner-confirmed; do not reopen general rights or institutional determination for that scope. Scientific admission still requires observed QC, design and qualified methods."
     },
     {
       "id": "T07.fork_baseline",
@@ -205,7 +205,7 @@
         "T09.metadata_publication",
         "T09.raw_mirror"
       ],
-      "scope": "Registered source preservation and engineering outputs received through main 5c06148becc0e27fd0c9b197b2c9d9045afef865 and publication 47926345010: all 16 declared input releases verified at their immutable revisions, including 26 additional original/reference payloads (32,569,524 bytes) and five fresh catalogue tables (2,191,208 bytes). Output a01119a876ea86f4158726eabb7b85abea93fc13 contains 20 verified objects, 2 passed engineering/reference cells, 164 held scientific cells and 0 failed. The original 23/24 failed source attempt remains retained; later exact skin recovery and final all 16 publication are verified. The unchanged catalogue adapter actually consumes the December snapshot. Bounded preservation archive: conductor/archive/t09_ready_source_preservation_20261208/index.md. Current-use institutional confirmation is received; full 29-accession original-file acquisition, scientific admission and N1 remain open. Original T09 acceptance completed 8 December: actual scheduled run 47999648850, scoped estate publication 48007317108, independently verified registry 2747e50cdb910bd8d4b22e0eaba1426cfd51e0e5 and receiving Strict CI 48006740635. Current receipt research/qualification/t09-estate-schedule-2026-12-08.json supersedes the earlier estate/schedule hold. Original track archived conductor/archive/t09_hf_medallion_20261122/index.md. Scientific production is not admitted. Later registered inventory is 22 inputs, independently inspected in actual publisher run 48307129016 / artifact 16285498908 (33939 bytes, SHA-256 97e189d4131fa75b854adafe5aedd25a408e69345aa79ef7d1853ba778340c59). Source dbb85da7dc597812ff1b22da594122394c9297d5 and plan 59479272fabbb521a71b5e76532392135d916e7de71f74e221bec3e735a49257 bind 22 remote_verified releases: 18 already_published_verified and four immutable reused releases, including all four methylation waves and 2026-12-09-native-method-diagnostics. The existing output is reused at HF 7e2d3cd8cd7f6cf069b9709a49572b6bb64f6fe7 with two passed engineering/reference cells, 164 held scientific cells and zero failed. Receipt: research/qualification/acquisition-admission-reconciliation-2026-12-10.json. Full dataset acquisition and scientific admission remain incomplete."
+      "scope": "Registered source preservation and engineering outputs received through main 5c06148becc0e27fd0c9b197b2c9d9045afef865 and publication 47926345010: all 16 declared input releases verified at their immutable revisions, including 26 additional original/reference payloads (32,569,524 bytes) and five fresh catalogue tables (2,191,208 bytes). Output a01119a876ea86f4158726eabb7b85abea93fc13 contains 20 verified objects, 2 passed engineering/reference cells, 164 held scientific cells and 0 failed. The original 23/24 failed source attempt remains retained; later exact skin recovery and final all 16 publication are verified. The unchanged catalogue adapter actually consumes the December snapshot. Bounded preservation archive: conductor/archive/t09_ready_source_preservation_20261208/index.md. Current-use institutional confirmation is received; full 29-accession original-file acquisition, scientific admission and N1 remain open. Original T09 acceptance completed 8 December: actual scheduled run 47999648850, scoped estate publication 48007317108, independently verified registry 2747e50cdb910bd8d4b22e0eaba1426cfd51e0e5 and receiving Strict CI 48006740635. Current receipt research/qualification/t09-estate-schedule-2026-12-08.json supersedes the earlier estate/schedule hold. Original track archived conductor/archive/t09_hf_medallion_20261122/index.md. Scientific production is not admitted. Later registered inventory is 22 inputs, independently inspected in actual publisher run 48307129016 / artifact 16285498908 (33939 bytes, SHA-256 97e189d4131fa75b854adafe5aedd25a408e69345aa79ef7d1853ba778340c59). Source dbb85da7dc597812ff1b22da594122394c9297d5 and plan 59479272fabbb521a71b5e76532392135d916e7de71f74e221bec3e735a49257 bind 22 remote_verified releases: 18 already_published_verified and four immutable reused releases, including all four methylation waves and 2026-12-09-native-method-diagnostics. The existing output is reused at HF 7e2d3cd8cd7f6cf069b9709a49572b6bb64f6fe7 with two passed engineering/reference cells, 164 held scientific cells and zero failed. Receipt: research/qualification/acquisition-admission-reconciliation-2026-12-10.json. Full dataset acquisition and scientific admission remain incomplete. PR190 is merged; Wave5 is registered as input 23. Its actual publication and receiving verification are separate, not inferred from the merge. Owner-confirmed research use does not automatically clear public redistribution."
     },
     {
       "id": "T07.fresh_reference",
@@ -477,7 +477,7 @@
         "T00.context",
         "T00.hosted_ci"
       ],
-      "scope": "Reconcile canonical GitHub ID, actual current main and app-bound ruleset, central data-pipeline/high-risk classification, real Codecov and Renovate migration. Owner-approved FAIR request; no automatic policy writer or settings change."
+      "scope": "Reconcile canonical GitHub ID, actual current main and app-bound ruleset, central data-pipeline/high-risk classification, real Codecov and Renovate migration. Owner-approved FAIR request; no automatic policy writer or settings change. 10 December read-back: active ruleset 28329335, exact four app-bound contexts, strict current base, zero required approvals and no bypass actors. Central profile, Codecov upload verification and FAIR opt-in remain unresolved; see research/qualification/t00-rights-reconciliation-2026-12-10.json."
     },
     {
       "id": "A02.security_supply_chain",
@@ -526,7 +526,7 @@
       "requires": [
         "A01.registry_policy"
       ],
-      "scope": "Read-only longitudinal workflow and provider reliability, RepoHealth applicability, dependency freshness, resource and repair latency, typed 429 receipts, bounded retry and event filtering. Do not add another controller or paid service."
+      "scope": "Read-only longitudinal workflow and provider reliability, RepoHealth applicability, dependency freshness, resource and repair latency, typed 429 receipts, bounded retry and event filtering. Do not add another controller or paid service. 10 December dependency dashboard #18 updated; effective inherited policy remains unverified, so retain migration hold."
     },
     {
       "id": "A08.hub_assurance",
