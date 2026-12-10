@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_type": "generated_summary_spelling_repair",
+  "date": "2026-12-11",
+  "timezone": "Australia/Brisbane",
+  "source_path": "research/qualification/assurance-2026-12-11/fair-cli-capture-qualification.json",
+  "before": {
+    "size_bytes": 21107,
+    "sha256": "4d91127ac69159ab5627074fd4b1495f8ece671f4c1b9da93ec259b24159d4d9"
+  },
+  "after": {
+    "size_bytes": 21112,
+    "sha256": "ce52bede9d3691bed2af8b1bd3cc9410e3ca3662eb6a97bdbd0b1561252757a5"
+  },
+  "field": {
+    "container": "actual_checks.strict_pyright",
+    "previous_key_utf8_hex": "696e666f726d6174696f6e73",
+    "replacement_key": "information_count",
+    "count_preserved": 0
+  },
+  "reason": "Integrated Typos qualification identified a spelling issue in an authored summary field. It is not a literal upstream payload. Only the generated field name changed; raw stdout, stderr, failed and successful attempts, source identities and all counts remain unchanged.",
+  "validation": "The inverse key rename reproduces the complete prior parsed JSON value, and replacing only that field name reproduces the exact current bytes.",
+  "raw_attempts_unchanged": true,
+  "independent_review_pending": true
+}

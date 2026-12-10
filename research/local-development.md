@@ -213,36 +213,115 @@ manual catalogue/publisher qualification and source-bound publication workflows;
 their static checks and observed cloud execution are recorded separately from
 future owner-device runs. Neither requires untrusted public-PR execution.
 
-## Optional credential-free Colab preflight (8 December 2026)
+## Optional credential-free Colab preflight (11 December 2026)
 
-Owner-directed adoption of the central [optional Colab
+This consumer originated with the central [optional Colab
 preflight](https://github.com/edithatogo/repository-standards/blob/e741eac136357241582eb059de755d9da7ea64b4/.github/workflows/colab-qualification-preflight.yml)
-from [PR #389](https://github.com/edithatogo/repository-standards/pull/389). The
-central workflow is manual, not reusable via workflow_call; the [local consumer
-copy](../.github/workflows/colab-qualification-preflight.yml) changes only the
-repository guard (stable repository ID and current slug) and uses the
-already-pinned repository-local harden-runner action. Retain the central exact
-Liquid qualification source and three fixed credential-free fake-boundary
-suites; no fork edits or new client implementation.
+in [PR #389](https://github.com/edithatogo/repository-standards/pull/389). The
+[local workflow](../.github/workflows/colab-qualification-preflight.yml) remains
+manual and credential-free. The owner-directed resource extension now pins
+`edithatogo/liquid-finetune@1ad7c7795cf367d88acd0b0da1cd6d98d1f10126`, the merged
+source from [producer PR #12](https://github.com/edithatogo/liquid-finetune/pull/12).
+Its reviewed tree is `326b3ca8953c04b0b3198b2591e29e258cb2efc8`.
 
-Disabled by default. After exact-head hosted source checks, independent review
-and receiving-main acceptance, an owner may explicitly set the Actions
-repository variable `COLAB_PREFLIGHT_ENABLED=true` and dispatch **Optional Colab
-qualification preflight** on main. Only first attempts, serialized; no PR or
-scheduled trigger, Google credential, provider call, runtime allocation, quota
-expenditure, new package installation or scientific inputs. Remove the variable
-to disable. The checkout SHA and observed Python version are printed by the
-inherited workflow. Successful execution qualifies only this credential-free
-contract replay; it does not install or qualify the live google-colab-cli,
-actual accelerator, cohort preprocessing or any scientific result.
+The producer's 97 credential-free tests passed: 53 protected-command, 18 public
+lifecycle, 18 resource-contract and eight exact-source CPU qualification tests.
+Its [PR CPU qualification](https://github.com/edithatogo/liquid-finetune/actions/runs/48649824530)
+and [pre-commit checks](https://github.com/edithatogo/liquid-finetune/actions/runs/48649824517)
+passed. The separate [receiving CPU run](https://github.com/edithatogo/liquid-finetune/actions/runs/48650450596)
+also passed all 97 focused tests, 316 existing regressions and the native CPU
+controls. The focused source tests use simulated provider boundaries; actual
+Colab observations are recorded separately below.
+The consumer adds `test_colab_resources.py` to its three existing fixed suites.
 
-A real Colab consumer requires separate review of the maintained client/API and
-hash-locked dependencies, exact protected source, least-privilege credentials,
-an independently enforceable no-expenditure or explicitly authorized spend
-policy, serial allocation and exact owned-runtime teardown/read-back. Do not
-invoke the Liquid fork's live campaign from this repository, pass private cohort
-manifests or patient data to Colab, alter publication workflows, or replace
-eligible hosted/local scientific execution on the basis of this preflight.
-Follow the central [adoption and live hold
-contract](https://github.com/edithatogo/repository-standards/blob/e741eac136357241582eb059de755d9da7ea64b4/docs/optional-colab-qualification.md).
-No live preflight execution or consumer admission is claimed at source staging.
+### Consumer scope and acceptance
+
+The objective is to receive the producer's resource-discovery and measurement
+contracts through the existing manual preflight. Existing milestone references
+are `T00.context`, `T00.strict_code` and `T00.hosted_ci`; no readiness state or
+scientific admission changes. The root integrator owns five changed paths:
+`.github/workflows/colab-qualification-preflight.yml`, this document,
+`conductor/work-packages.json`, the [resource evidence](qualification/colab-resources-2026-12-11.json),
+and the [prior-package receiving receipt](qualification/venomics-source-expansion-2026-12-11/receiving-reconciliation-2026-12-11.json).
+The serial Conductor update closes only the completed PR #209 acquisition and
+immutable-preservation boundary and registers `WP-COLAB-RESOURCE-01` for review.
+All 69 milestone states are retained. Scientific protocols, publisher,
+acquisition code and the dependency graph remain outside this change. The
+producer retains its own integration boundary and protected credentials.
+
+Source-integration acceptance requires independent review, the actual
+installed-hook/current-base hosted checks, exact changed-blob read-back and
+receiving-main verification. Record those outcomes in this consumer's PR/CI
+evidence. `WP-COLAB-RESOURCE-01` remains in review until the additional actual
+main-only manual preflight succeeds. Its execution receipt is distinct from
+local replay or PR checks. This source-preparation snapshot claims no live
+consumer workflow execution or scientific workload.
+
+### Unchanged manual controls
+
+The workflow requires an explicit repository opt-in. For this owner-authorised
+implementation, `COLAB_PREFLIGHT_ENABLED=true` was saved and verified in GitHub.
+After source integration, dispatch **Optional Colab qualification preflight**
+on main to complete the package execution requirement. The stable repository
+ID/current slug, main-only dispatch,
+first-attempt check, serial concurrency, eight-minute timeout, action pins and
+sanitized test environment are preserved. Remove the variable to disable.
+There is no PR or scheduled trigger, Google credential, provider call, runtime
+allocation, quota expenditure, package installation or scientific input in this
+consumer. The exact source SHA and observed Python version are printed.
+
+Successful execution qualifies only the four credential-free contract suites.
+It does not install or qualify the live CLI, accelerator, cohort preprocessing
+or any scientific result. The actual allocator remains at its existing producer;
+this repository adds no second client, credential store, allocator or scheduler.
+
+### Separately qualified resource use
+
+The [pinned producer instructions](https://github.com/edithatogo/liquid-finetune/blob/1ad7c7795cf367d88acd0b0da1cd6d98d1f10126/fork-qualification/README.md#resource-discovery-and-measurement-11-december-2026)
+describe read-only `resource-discovery` and explicit standard/high-memory
+resource requests. They retain protected authorization, one owned runtime,
+eligible exact shapes, bounded execution, no automatic fallback/retry and
+verified cleanup. Their five-CU rate estimate is not a provider-enforced billing
+cap. A plan name or API eligibility alone does not guarantee available capacity.
+TPU resource modes measure host resources, not TPU HBM or numerical support.
+
+### Observed account resources
+
+The [source-bound evidence](qualification/colab-resources-2026-12-11.json)
+preserves the full sanitized discovery and resource reports, artifact hashes,
+source commits, actual run IDs, refusals and cleanup outcomes.
+
+| Request | Actual result | Evidence |
+| --- | --- | --- |
+| Read-only discovery | Ten eligible profiles; H100 explicitly ineligible. The API subscription class is `PRO`, which does not distinguish the Google One Ultra tiers. | [Discovery run](https://github.com/edithatogo/liquid-finetune/actions/runs/48650524191) |
+| High-memory CPU | Eight effective CPUs, 50.99 GiB RAM, 225.83 GiB total disk. Observed account rate 0.26 CU/hour. Measurement passed; owned runtime released and both inventories verified empty. | [CPU run](https://github.com/edithatogo/liquid-finetune/actions/runs/48651177139) |
+| G4 standard | Eligible, but the one allocation request was refused with RPC 9 / `NO_RUNTIMES`. No runtime remained. | [G4 run](https://github.com/edithatogo/liquid-finetune/actions/runs/48651777135) |
+| A100 high-memory | Eligible, but the one allocation request was refused with RPC 9 / `NO_RUNTIMES`. No runtime remained. | [A100 run](https://github.com/edithatogo/liquid-finetune/actions/runs/48652394281) |
+
+The refusals do not identify whether capacity, quota or another account policy
+caused the result. The recorded zero net account debit is not proof of zero
+billed cost. The observed rate is not a guaranteed per-runtime tariff. Maximum
+provider concurrency remains unknown; this implementation allows one owned
+runtime at a time and performs no automatic retry or hardware substitution.
+The request file was returned to authentication-only mode after the probes.
+The [final authentication run](https://github.com/edithatogo/liquid-finetune/actions/runs/48653300963)
+passed with zero active runtimes and empty public inventory.
+
+### Workload qualification still required
+
+High-memory CPU is the first measured candidate for the existing R/limma work.
+Moving an admitted scientific job requires its exact pinned environment,
+input/output and numerical contract to be qualified on the observed host.
+Preserve each complete empirical-Bayes/multiple-testing family and all source,
+institutional and N1 conditions. This preflight does not send private cohort
+manifests or patient data to Colab or replace the existing eligible
+hosted/local scientific route. The exact R 4.5.2, limma 3.66.0 and jsonlite
+2.0.0 environment still needs a qualified daemon-free installation on Colab.
+The next bounded engineering checks are the existing 16-feature invented
+cohort test and then the complete 408,966-feature by 22-sample invented
+named-consumer test. Resource measurement alone does not establish their
+numerical results.
+
+The central [adoption contract](https://github.com/edithatogo/repository-standards/blob/e741eac136357241582eb059de755d9da7ea64b4/docs/optional-colab-qualification.md)
+and the applicable local scientific/source gates remain separate from the
+producer's bounded resource qualification.

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "stage": "actual_unmodified_six_tool_health_entrypoint",
+  "started_at": "2026-12-10T21:53:22.543117+00:00",
+  "finished_at": "2026-12-10T21:53:41.789918+00:00",
+  "elapsed_seconds": 19.246796,
+  "central_revision": "fa7e62a63b4b703fd98df248b8c226c163ec709c",
+  "target": "/workspace/scratch/7436c39a8b56/assurance-integration",
+  "command": [
+    "bash",
+    "/workspace/scratch/7436c39a8b56/receipts/health-review/central/.github/actions/universal-health/check.sh"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "source_unchanged": true,
+  "head": "fe6f237465c66da48860420be4fb95d8df7671f4",
+  "staged_tree": "25dc83a0d58f9a95c22e5dbda7fe7eee32c51fb3",
+  "index_inventory_sha256": "f305d45655f4933e9d6be682200f166cb5d67442af88808de1ddbc1fafd31dc6",
+  "tracked_entry_count": 1195,
+  "tools": [
+    {
+      "tool": "actionlint",
+      "path": "/workspace/scratch/7436c39a8b56/receipts/health-review/runner-temp/universal-health.mMThE1BW/bin/actionlint",
+      "exit_code": 0,
+      "stdout": "1.7.11\ninstalled by downloading from release page\nbuilt with go1.25.7 compiler for linux/amd64\n",
+      "stderr": ""
+    },
+    {
+      "tool": "markdownlint-cli2",
+      "path": "/workspace/scratch/7436c39a8b56/receipts/health-review/runner-temp/universal-health.mMThE1BW/npm/node_modules/.bin/markdownlint-cli2",
+      "exit_code": 0,
+      "stdout": "markdownlint-cli2 v0.23.2 (markdownlint v0.41.1)\nFinding: --version\nLinting: 0 files\nSummary: 0 issues in 0 files\n",
+      "stderr": ""
+    },
+    {
+      "tool": "shellcheck",
+      "path": "/workspace/scratch/7436c39a8b56/receipts/health-review/runner-temp/universal-health.mMThE1BW/bin/shellcheck",
+      "exit_code": 0,
+      "stdout": "ShellCheck - shell script analysis tool\nversion: 0.11.0\nlicense: GNU General Public License, version 3\nwebsite: https://www.shellcheck.net\n",
+      "stderr": ""
+    },
+    {
+      "tool": "typos",
+      "path": "/workspace/scratch/7436c39a8b56/receipts/health-review/runner-temp/universal-health.mMThE1BW/bin/typos",
+      "exit_code": 0,
+      "stdout": "typos-cli 1.36.2\n",
+      "stderr": ""
+    },
+    {
+      "tool": "lychee",
+      "path": "/workspace/scratch/7436c39a8b56/receipts/health-review/runner-temp/universal-health.mMThE1BW/bin/lychee",
+      "exit_code": 0,
+      "stdout": "lychee 0.21.0\n",
+      "stderr": ""
+    },
+    {
+      "tool": "yamllint",
+      "path": "/workspace/scratch/7436c39a8b56/receipts/health-review/runner-temp/universal-health.mMThE1BW/venv/bin/yamllint",
+      "exit_code": 0,
+      "stdout": "yamllint 1.37.1\n",
+      "stderr": ""
+    }
+  ],
+  "log_sha256": "480efe15ae719adc5db0be77fb287492c15af81bb8ed46bd1347890fa6876886",
+  "source_before_sha256": "e4e69042616a9de4f469bf130d551b6519f51204dc3b41520c8ee77456bcf208",
+  "source_after_sha256": "e4e69042616a9de4f469bf130d551b6519f51204dc3b41520c8ee77456bcf208",
+  "resources_sha256": "869e66c76b0712e21babd2711db492f774a2fb2fec8eb112776af6defc7b8959",
+  "scope": "Local exact action entrypoint on staged integration source; fail-fast tools after a failed category may be unexecuted. This does not substitute for hosted native-hook or receiving checks."
+}

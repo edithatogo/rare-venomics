@@ -9,6 +9,9 @@ tags:
 - genomics
 - metadata
 - provenance
+- venomics
+- envenomation
+- host-response
 language:
 - en
 viewer: false
@@ -25,12 +28,13 @@ intentionally disabled for this heterogeneous collection of source archives.
 
 ## Received release inventory
 
-The 11 December 2026 metadata reconciliation covers **30 registered releases**
-and **220 declared object entries**. Entries may repeat the same paths across
-historical notice releases; they are not 220 distinct files or people.
+The 11 December 2026 metadata reconciliation covers **34 registered releases**
+and **286 declared object entries**. Entries may repeat the same paths across
+historical notice releases. There are **273 distinct current payload paths**;
+none of these counts represents independent people or cohorts.
 The existing read-only publisher inventory verified every registered release
 against its exact selected Hub revision. Current releases use revision
-`c6087dabbe1b82aa214d73f6dab1fb4985c90521`; historical reuse releases retain their
+`872983372a3a7d3f3d63df5f6c97c3832623ecc5`; historical reuse releases retain their
 own immutable revisions. Ordinary small objects were downloaded and hashed;
 large objects used size and LFS SHA-256 metadata, without a new full download.
 
@@ -73,6 +77,10 @@ remain a skeleton, so this release makes no BioCroissant conformance claim.
 | `2026-12-10-rare-disease-array-chromatin-originals` | 5 | 1,871,195,466 |
 | `2026-12-10-rare-disease-processed-originals` | 8 | 19,498,529 |
 | `2026-12-10-v01-aihw-animals` | 3 | 60,790 |
+| `2026-12-11-t06-response-originals` | 15 | 13,891,917 |
+| `2026-12-11-v01-public-sources` | 15 | 3,046,414 |
+| `2026-12-11-v02-animal-originals` | 34 | 916,024,697 |
+| `2026-12-11-venomics-notices` | 2 | 18,115 |
 
 Input manifests and provenance live under `releases/<release_id>/`, except the
 original metadata-only staging record whose exact source is retained in the
@@ -115,6 +123,39 @@ protocol and evidence boundaries; this metadata release does not publish them.
 The selected R route's acceptance does not qualify the held Rust numerical
 candidate or regional, pathway, classifier or clinical inference.
 
+## 11 December 2026 — independent venomics sources
+
+V01 clinical/aggregate, V02 animal and T06 host-response streams have
+independent research routes and explicit shared linkage. Original source
+preservation does not admit scientific inference.
+
+- **`2026-12-11-v01-public-sources`**: Selected source scope: Corrected
+  author-deidentified North-West China v2.0 release and original AVIP JATS
+  published tables.
+- **`2026-12-11-v02-animal-originals`**: Selected source scope: Morbakka and
+  Alatina genomes, Alatina transcriptome/supporting data, Bothrops paired source
+  tables and Chironex measured-venom supplements.
+- **`2026-12-11-t06-response-originals`**: Selected source scope: Four
+  additional GEO host-response studies: GSE248215, GSE334138, GSE287744 and
+  GSE92866.
+
+Exact identities, attribution and limits are in each release NOTICE and
+manifest. The public clinical files were independently reviewed at their exact
+source version; this is not permission to publish private clinical records or
+unrestricted EHR narratives. The corrected116-patient release overlaps the
+original68-patient dataset. Shifted dates, animal species and treatment
+comparisons retain source limitations. GenBank/GEO objects retain NCBI
+contributor-rights qualifications; no universal CC0 licence applies. Article
+supplements retain their source-specific CC BY4.0/CC0 terms as documented.
+
+### LOINC notice for the clinical laboratory catalogue
+
+This material contains content from LOINC (<http://loinc.org>). LOINC is
+copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers
+Names and Codes (LOINC) Committee and is available at no cost under the license
+at <http://loinc.org/license>. LOINC® is a registered United States trademark of
+Regenstrief Institute, Inc.
+
 ## Use, rights and security limits
 
 Use the official Hub client with an immutable revision and verify the selected
@@ -142,4 +183,4 @@ rights, biological independence, QC and each analysis protocol.
 [dispositions]: https://github.com/edithatogo/rare-venomics/blob/main/research/experiments/source-dispositions.json
 [kabuki]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/kabuki-cpg-completion-2026-12-10.md
 
-[licences]: https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/c6087dabbe1b82aa214d73f6dab1fb4985c90521/LICENSES.md
+[licences]: https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/6a06925be55689c2f6e4992dfc2975b851f617ad/LICENSES.md

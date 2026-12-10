@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "record_type": "same_candidate_fair_hub_refresh_after_pr209",
+  "date": "2026-12-11",
+  "timezone": "Australia/Brisbane",
+  "created_at_utc": "2026-12-10T21:40:57.296612+00:00",
+  "author_agent": "fair_hub",
+  "independent_review_pending": true,
+  "scientific_admission": false,
+  "publication_performed": false,
+  "source_revision": "fe6f237465c66da48860420be4fb95d8df7671f4",
+  "source_tree": "2ca38c5ac8b2a083b0319e4a8ce1b30722221732",
+  "canonical_plan_sha256": "259dc28f0439aedd411cd06225e2a7855abaabfc0816f671ff3a087a17851d24",
+  "hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+  "pr209_receiving": {
+    "main_revision": "4fe932bbf3e5baf8d86bbac39d33de197232cd33",
+    "publisher_run": 48649043835,
+    "publisher_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48649043835",
+    "publisher_conclusion": "success",
+    "publisher_completed_observed_at_utc": "2026-12-10T21:26:11Z",
+    "notices_revision": "6a06925be55689c2f6e4992dfc2975b851f617ad",
+    "canonical_plan_notice_mode": "reuse",
+    "new_release_receipts": [
+      {
+        "release_id": "2026-12-11-venomics-notices",
+        "status": "remote_verified",
+        "hub_revision": "6a06925be55689c2f6e4992dfc2975b851f617ad",
+        "manifest_sha256": "df436677166ab4106254de99edb7b84639b4a393dcd9d9fafd972a6d93744c01",
+        "object_count": 2
+      },
+      {
+        "release_id": "2026-12-11-v01-public-sources",
+        "status": "remote_verified",
+        "hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+        "manifest_sha256": "0405a864a5fd282011dbbc5d1f9bd3625bb1fcc20cd180d50d06d75405f8b29e",
+        "object_count": 15
+      },
+      {
+        "release_id": "2026-12-11-v02-animal-originals",
+        "status": "remote_verified",
+        "hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+        "manifest_sha256": "23fe41d1bcea192b4caa42b92a45262a4dd2e16420f06fd377ff4fef16bf1864",
+        "object_count": 34
+      },
+      {
+        "release_id": "2026-12-11-t06-response-originals",
+        "status": "remote_verified",
+        "hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+        "manifest_sha256": "b89c15defc292aac3f080c052c1572cae3a70e0ffce393941195a4246ffaefeb",
+        "object_count": 15
+      }
+    ]
+  },
+  "current_inventory": {
+    "status": "complete",
+    "registered_releases": 34,
+    "received_releases": 34,
+    "declared_object_entries": 286,
+    "distinct_current_payload_paths": 273,
+    "remote_verification_entries": 319,
+    "verification_methods": {
+      "download_sha256": 223,
+      "lfs_sha256": 96
+    },
+    "old_notice_revisions_preserved": true,
+    "current_notice_reuse_prevents_future_card_mismatch": true
+  },
+  "provider_scan": {
+    "scope": "Current provider-native security metadata for 273 distinct registered payload paths at the immutable Hub revision; status metadata is time-bound and can change without file changes.",
+    "status_counts": {
+      "safe": 245,
+      "unscanned": 7,
+      "queued": 19,
+      "unknown": 2
+    },
+    "size_at_least_2GB_count": 7,
+    "initial_absent_expanded_metadata": 10,
+    "followup": "One single-path query for each absent security record; no retry for a safe status.",
+    "whole_collection_malware_clearance": false,
+    "A08_native_scan_coverage": "open",
+    "interpretation": "Safe is a provider status. Unscanned, queued and unknown are not clean scans. The previous 201 safe / 8 unscanned snapshot remains separate; this observation preserves its earlier timestamp."
+  },
+  "projection_validation": {
+    "validator": "mlcroissant 1.1.1",
+    "records_loaded": 34,
+    "errors": [],
+    "warnings": [
+      "[Metadata(Rare Omics Atlas release metadata)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+      "[Metadata(Rare Omics Atlas release metadata)] Property \"https://schema.org/version\" is recommended, but does not exist."
+    ],
+    "negative_fixtures_rejected": [
+      "missing-column",
+      "extra-column"
+    ],
+    "network_disabled": true,
+    "meaningful_projection_tests": {
+      "tests": 7,
+      "passed": 7,
+      "changed": false,
+      "fixture_scope": "Existing invented two-release fixtures; actual 34-record source-bound replay is recorded separately."
+    },
+    "CFF_and_CodeMeta": "Exact files match prior qualified hashes; bounded CFF 1.2.0 and PyLD validation carries forward. No duplicate software-metadata requalification was performed."
+  },
+  "card_preservation": {
+    "old_and_new_identities": {
+      "before": {
+        "release-inventory.json": {
+          "size_bytes": 19453,
+          "sha256": "b788073278113803d1a78619c73ee6731d75ddc60f26b4238b4796e4a924384d"
+        },
+        "README.md": {
+          "size_bytes": 7899,
+          "sha256": "a7029a804025d4716574e6042eb2401db6d7c68dd7a262b1b3568bf728ba658d"
+        },
+        "croissant.json": {
+          "size_bytes": 26016,
+          "sha256": "6b9ffcc0f18513c988880c0002e29a3c74e205b64212052ea69c2065623680d0"
+        },
+        "NOTICE.md": {
+          "size_bytes": 1443,
+          "sha256": "c0e31ff23fa62c3017ee3e67f68d3f94f511ca8774f8915b11188b60bb671d2f"
+        },
+        "manifest.json": {
+          "size_bytes": 2340,
+          "sha256": "900ed50725ebbee375a58e922e49ab087373c1cb921b543cd75e8eb403db569f"
+        },
+        "publication-plan.json": {
+          "size_bytes": 646,
+          "sha256": "191f16377cc0f9798a282c8311b250811afbede66b84fb93d599b65e77992957"
+        }
+      },
+      "after": {
+        "release-inventory.json": {
+          "size_bytes": 21941,
+          "sha256": "a341a56fc82fca757355aa2ded33b6ff521014d132d406fd2ed6c9a1e4ced34e"
+        },
+        "README.md": {
+          "size_bytes": 10010,
+          "sha256": "289f3c6272a3527f2cfc044233139aacf214e8da86b4b110ae61278020d467c2"
+        },
+        "croissant.json": {
+          "size_bytes": 28952,
+          "sha256": "eb28d984e2538ca063d15eda1a5f462ea60758ee17641dd37d8e63365760cd6b"
+        },
+        "NOTICE.md": {
+          "size_bytes": 2000,
+          "sha256": "3f130f7f99a39e8ccd2ad3bbafa2a9c9dba018fb6eb7317222438c324b8cda18"
+        },
+        "manifest.json": {
+          "size_bytes": 2341,
+          "sha256": "76560d15344decfc637dbaec2bf942b05dc77223e2ba0cd35880d34472a74f48"
+        },
+        "publication-plan.json": {
+          "size_bytes": 646,
+          "sha256": "880d7e6c3e1919e5e73674dc8c792eacb1cb655c77b7bfc3adef71f9ed2f1986"
+        }
+      },
+      "preserved_pr209_notice_block": {
+        "size_bytes": 1782,
+        "sha256": "ba1a90af5b489ee364268cdd9cc4c469af3790e878e4f18fa615f405a3e6260d",
+        "source": "hub-card-before.md",
+        "exact_text_preserved": true
+      }
+    },
+    "README_current_preimage": {
+      "path_in_repo": "README.md",
+      "size_bytes": 9428,
+      "sha256": "c88f3a977feaf8eb6f05ad35d1081ab6bc13babe7388a1a646af4713e9c50a08",
+      "raw_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/resolve/872983372a3a7d3f3d63df5f6c97c3832623ecc5/README.md"
+    },
+    "new_notice_and_LOINC_block_exactly_preserved": {
+      "size_bytes": 1782,
+      "sha256": "ba1a90af5b489ee364268cdd9cc4c469af3790e878e4f18fa615f405a3e6260d",
+      "source": "hub-card-before.md",
+      "exact_text_preserved": true
+    },
+    "viewer": false,
+    "private": false,
+    "gated": false,
+    "licence_reference_revision": "6a06925be55689c2f6e4992dfc2975b851f617ad",
+    "catalogue_summary_unchanged": {
+      "path_in_repo": "silver/catalogue/2026-12-08-expanded/summary.json",
+      "size_bytes": 1142,
+      "sha256": "bc73786e1fc98c36df7fcd637bf0d628dff51bbc1c8d1b373ff055df61098bee",
+      "raw_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/resolve/872983372a3a7d3f3d63df5f6c97c3832623ecc5/silver/catalogue/2026-12-08-expanded/summary.json"
+    }
+  },
+  "historical_evidence": {
+    "snapshot_commit": "15d8fb660616a60c87fdeb33ec0b15f6196a025e",
+    "original30_receipt": "research/qualification/assurance-2026-12-11/fair-hub-input-readback.json",
+    "original30_scan": "research/qualification/assurance-2026-12-11/fair-hub-provider-scan-coverage.json",
+    "original30_schema": "research/qualification/assurance-2026-12-11/fair-hub-croissant-validation.json",
+    "all_three_byte_unchanged": true,
+    "prior_reports": "fair-hub.json and fair-hub.md remain historical initial-candidate records; this addendum identifies the updated current candidate."
+  },
+  "local_preparation": {
+    "status": "dry_run_verified",
+    "objects": 6,
+    "guarded_publication_route": "pipeline.py publish-inputs with the fixed publication-plan.json",
+    "upload_performed": false,
+    "current_source_hosted_qualification": "required after integration; local preparation is not a clean-current-source hosted publication receipt"
+  },
+  "retained_preparation_attempt": {
+    "error": "KeyError0 in dict(card_data)",
+    "cause": "DatasetCardData is not a mapping accepted by dict(); corrected to its to_dict() method. No malformed card data or failed file integrity was inferred."
+  },
+  "unchanged_source_and_history_bindings": {
+    "CITATION.cff": {
+      "size_bytes": 328,
+      "sha256": "6ef2acae64dc664936f910467a505758d194cbec4d466116540353ab5d24347d"
+    },
+    "codemeta.json": {
+      "size_bytes": 633,
+      "sha256": "c8bae59f6b2686b95a8b90ac477ecc760d4cc518f33378ca4c4acf665f228622"
+    },
+    "scripts/assurance_metadata.py": {
+      "size_bytes": 7331,
+      "sha256": "9efa42524a9e0ba6911180e8b8c2834bfab236d4cef69c4a2c5a6ae0e41909f0"
+    },
+    "scripts/tests/test_assurance_metadata.py": {
+      "size_bytes": 7057,
+      "sha256": "ab42e6f3fa053e1d4e107ac1a73255703a857349adc45b0e637ac3feadbf836f"
+    },
+    "research/qualification/assurance-2026-12-11/fair-hub-input-readback.json": {
+      "size_bytes": 220268,
+      "sha256": "1c7ccb96bb23591a86df62d4960e8d49f748493adc598f18d7f447cdc73a2cac"
+    },
+    "research/qualification/assurance-2026-12-11/fair-hub-provider-scan-coverage.json": {
+      "size_bytes": 123994,
+      "sha256": "a3306ba800e621afeb5888e37664adf399e724e69c683854a886f8701c3a7d16"
+    },
+    "research/qualification/assurance-2026-12-11/fair-hub-croissant-validation.json": {
+      "size_bytes": 2330,
+      "sha256": "4a9c2cef7598a68fd354fe56258e713ebe78a3140320ec27c83c887e70d8a257"
+    }
+  },
+  "remaining": [
+    "Independent review of the refreshed candidate and integrated current-source checks.",
+    "Actual guarded metadata publication and immutable readback after protected receiving.",
+    "Seven unscanned files, 19 queued files and 2 unknown paths remain native-scan coverage gaps at the recorded time.",
+    "No BioCroissant schema/validator, F-UJI submission, admitted model loader or scientific acceptance is established by this refresh."
+  ],
+  "evidence_files": [
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-refresh34-input-readback.json",
+      "size_bytes": 273896,
+      "sha256": "56cd5f5d1be19a8e78012f14270ea8ee049a96bee8a2b1c1b3f8ea972f52c0c3"
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-refresh34-provider-scan.json",
+      "size_bytes": 365155,
+      "sha256": "4d1c58363546e750d6d582ad64da1e39ff896e066f8d49b93d4d46d2f2648b99"
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-refresh34-card-inputs.json",
+      "size_bytes": 2081,
+      "sha256": "3df135c37c91e4be5c5ee00b3f906d12e8972e52ab275c748aabf543c6d87753"
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-refresh34-croissant-validation.json",
+      "size_bytes": 4174,
+      "sha256": "2d07425836c87faf3c0aa1739f16dc5651b0cc0c627701770442e9a2be105c0d"
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-refresh34-publication-dryrun.json",
+      "size_bytes": 1875,
+      "sha256": "e5e341f2081865177bd989349b10bd1ab5d8ddb884968e5da11f6cbf40022805"
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-refresh34-local-checks.json",
+      "size_bytes": 1642,
+      "sha256": "7919327aa956309267a6319da056d1cd566c3d4ac1f548d6724dbdaa2b8e196f"
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-pr209-notice-receiving.json",
+      "size_bytes": 3488,
+      "sha256": "f0cac0c5cbce6b400b21eff0b832c89461f7d790b8275b96e61c7af2c3c5b4df"
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-cli-summary-spelling-repair.json",
+      "size_bytes": 1200,
+      "sha256": "761b139e2b328b55797f58c56926162fb3423adb70ae661dc22c76b84aa85252"
+    },
+    {
+      "path": "research/releases/2026-12-11-assurance-metadata/release-inventory.json",
+      "size_bytes": 21941,
+      "sha256": "a341a56fc82fca757355aa2ded33b6ff521014d132d406fd2ed6c9a1e4ced34e"
+    },
+    {
+      "path": "research/releases/2026-12-11-assurance-metadata/README.md",
+      "size_bytes": 10010,
+      "sha256": "289f3c6272a3527f2cfc044233139aacf214e8da86b4b110ae61278020d467c2"
+    },
+    {
+      "path": "research/releases/2026-12-11-assurance-metadata/croissant.json",
+      "size_bytes": 28952,
+      "sha256": "eb28d984e2538ca063d15eda1a5f462ea60758ee17641dd37d8e63365760cd6b"
+    },
+    {
+      "path": "research/releases/2026-12-11-assurance-metadata/NOTICE.md",
+      "size_bytes": 2000,
+      "sha256": "3f130f7f99a39e8ccd2ad3bbafa2a9c9dba018fb6eb7317222438c324b8cda18"
+    },
+    {
+      "path": "research/releases/2026-12-11-assurance-metadata/manifest.json",
+      "size_bytes": 2341,
+      "sha256": "76560d15344decfc637dbaec2bf942b05dc77223e2ba0cd35880d34472a74f48"
+    },
+    {
+      "path": "research/releases/2026-12-11-assurance-metadata/publication-plan.json",
+      "size_bytes": 646,
+      "sha256": "880d7e6c3e1919e5e73674dc8c792eacb1cb655c77b7bfc3adef71f9ed2f1986"
+    }
+  ]
+}

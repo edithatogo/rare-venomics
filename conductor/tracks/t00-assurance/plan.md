@@ -114,43 +114,29 @@ appropriate.
 
 ## A07 — operational maturity
 
-Bounded longitudinal projection and repair review completed; effective
-Renovate configuration and later release resources remain unobserved.
+The bounded operational projection and repair review are complete. The
+[current Renovate review][renovate] establishes successful first run, shared
+policy inheritance and appropriate manager coverage using accepted provider
+evidence. A provider configuration log is not a mandatory evidence form.
+This candidate removes only duplicate Dependabot; normal receiving, continuity
+and central row reconciliation remain. Source-bound timestamp and storage
+limits and the existing collection/scheduling owners are preserved.
 
-The read-only captured-input report covers all 302 main-push run records
-returned in four pages and selects 269 runs in 14 workflow families in the
-fixed 14-day window ending 2026-12-10T20:38:55Z. Independent review repaired
-completion-order, chronology and window-boundary semantics; the final
-projection replays exactly with seven tests and four independent probes. Queue
-and elapsed measures are provider timestamp bounds; failure-to-next-success
-completion is a recovery proxy, not incident MTTR. PR/scheduled/manual runs
-and historical retry attempts are outside that main-push measure;
-artifact/storage evidence is a moving incomplete sample. Retain the existing
-central F01 collector and schedules. Renovate dashboard/activity and matching
-shared-preset source do not establish the provider effective configuration or
-first-successful-inheritance gate; retain Dependabot until that evidence and
-manager coverage are received. Actual new release resource observations and
-integrated receiving remain pending.
+## A08 — Hub assurance
 
-## A08 — hub assurance
+The [34-release refresh][refresh] receives actual PR #209 publication and the
+canonical immutable-notice pin at clean source
+`fe6f237465c66da48860420be4fb95d8df7671f4`.
+It preserves the original 30-release evidence as historical. Current results
+are 286 declared entries, 273 distinct payload paths and 319 hash observations.
+All 34 Croissant metadata records load offline. The exact received source
+notices and the actual README preimage are preserved in the guarded release.
 
-Exact inventory and metadata release independently qualified; actual
-publication and eight original-object scan gaps remain.
-
-Read-only receiving evidence verifies 30 registered releases with 171
-downloaded SHA-256 and 78 LFS SHA-256 observations. The deterministic
-inventory has 220 manifest entries across 209 unique current paths; it is not
-a participant/cohort count. The candidate card refresh, mixed source-specific
-rights, disabled Viewer, guarded README preimage, four-payload manifest and
-fixed publication plan are independently reviewed. Croissant 1.1 loads 30
-metadata records offline with invalid columns rejected. BioCroissant
-schema/validator are unimplemented upstream; the extension is not claimed, and
-optional F-UJI/external submission is not required. Model checks cover pinned
-input identity and offline outputs, not a new model loader or clinical safety.
-Provider antivirus metadata reports 201 safe and eight unscanned originals,
-including seven at least 2GB; selected archive checks do not clear whole
-objects. Actual trusted publication/readback, appropriate coverage for those
-eight objects and integrated receiving remain pending.
+Fresh provider scan states are 245 safe, seven unscanned, 19 queued and two
+unknown. Those gaps remain open. BioCroissant's absent implementation and
+optional F-UJI are explicit; no new model-loader or scientific claim follows.
+Actual trusted publication, attestation/independent verification and receiving
+still require this integrated candidate's hosted execution.
 
 ## Consolidated receiving boundary
 
@@ -177,15 +163,17 @@ approval count, required check, scheduler, token or paid service is introduced.
 
 The optional alint and BioCroissant upstream limitations are recorded without
 claiming qualification. F-UJI/external certification and a new model loader
-are not required for this metadata-only increment. The eight provider-unscanned
-originals remain a real A08 coverage gap. Source-specific rights, disabled
+are not required for this metadata-only increment. Current unscanned, queued
+and unknown provider objects remain real A08 coverage gaps. Source-specific
+rights, disabled
 Viewer, immutable historical releases and scientific admission remain intact.
 
-Parallel acquisition PR #209 has disjoint implementation paths but shares
-Conductor and the eventual Hub card. Recheck current main and the actual Hub
-preimage before integration. If its notices publish first, receive its new
-registered inventory and refresh this metadata candidate under review; do not
-change only the preimage or overwrite its notices.
+PR #209 and its source policy are received as the updated base. The genuine
+34-release readback precedes the new metadata guard; the prior notice is
+pinned to its verified immutable Hub revision so future inventories remain
+valid after the next card replacement. No source arrays or consumer stages
+change. Shared Conductor reservations are transferred serially in the package
+manifest while the predecessor's publication evidence remains preserved.
 
 [evidence]: ../../../research/qualification/assurance-2026-12-11/README.md
 
@@ -439,3 +427,6 @@ external links. The six-tool entrypoint and full hosted native-hook and
 Strict checks must run on the integrated candidate. Keep this PR a
 qualification draft while actual consumer health fails; these component
 repairs do not establish policy adoption or clear the separate SAST hold.
+
+[renovate]: ../../../research/qualification/assurance-2026-12-11/review-renovate-gate.json
+[refresh]: ../../../research/qualification/assurance-2026-12-11/fair-hub-refresh34.json

@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "status": "verified",
+  "prior_revision": "6074b9fb3fa28931b7521069782aab98ae49dde1",
+  "current_revision": "fe6f237465c66da48860420be4fb95d8df7671f4",
+  "source_files": [
+    {
+      "path": "tools/hf-release/publisher.py",
+      "prior_sha256": "a726137e0b07f0a9f0885987457323977cd16e912111f5e5197860a03207b4a1",
+      "current_sha256": "090fea7cf335b68a042c7aeb127ce7576d5a6d4e2cff7f54a5458bd01018a751",
+      "whole_file_unchanged": false
+    },
+    {
+      "path": "scripts/cohort_archive_preflight.py",
+      "prior_sha256": "8f66ba27e802aa7ee2d616cf9539b0a0ca09c50eda34936572493b0d3e42a924",
+      "current_sha256": "8f66ba27e802aa7ee2d616cf9539b0a0ca09c50eda34936572493b0d3e42a924",
+      "whole_file_unchanged": true
+    },
+    {
+      "path": "scripts/cohort_transfer.py",
+      "prior_sha256": "461db9442a634fb72bdfa93e5a74b94624128393bee36243c3fcff881e756892",
+      "current_sha256": "461db9442a634fb72bdfa93e5a74b94624128393bee36243c3fcff881e756892",
+      "whole_file_unchanged": true
+    }
+  ],
+  "mutation_target_functions": [
+    {
+      "mutation": "path-reserved-component",
+      "path": "tools/hf-release/publisher.py",
+      "before_expression": "or any(p in (\".\", \"..\", \".git\") for p in path.parts)",
+      "unique_expression_occurrences": 1,
+      "prior_function": {
+        "function": "relative_path",
+        "start_line": 182,
+        "end_line": 193,
+        "sha256": "f1ef2662a146f4c34dae8e3165e8e4c89ffc3cfee8ad0043b1c22b4810cd4e3c"
+      },
+      "current_function": {
+        "function": "relative_path",
+        "start_line": 242,
+        "end_line": 253,
+        "sha256": "f1ef2662a146f4c34dae8e3165e8e4c89ffc3cfee8ad0043b1c22b4810cd4e3c"
+      },
+      "target_function_bytes_unchanged": true
+    },
+    {
+      "mutation": "manifest-duplicate-destination",
+      "path": "tools/hf-release/publisher.py",
+      "before_expression": "if destination in seen:",
+      "unique_expression_occurrences": 1,
+      "prior_function": {
+        "function": "validate_manifest",
+        "start_line": 250,
+        "end_line": 333,
+        "sha256": "7d6d5effc86cf9ec94c9a5b4b777621fcec33983e5dd09ce0606b0bdf99b22d1"
+      },
+      "current_function": {
+        "function": "validate_manifest",
+        "start_line": 310,
+        "end_line": 393,
+        "sha256": "7d6d5effc86cf9ec94c9a5b4b777621fcec33983e5dd09ce0606b0bdf99b22d1"
+      },
+      "target_function_bytes_unchanged": true
+    },
+    {
+      "mutation": "manifest-duplicate-json-key",
+      "path": "tools/hf-release/publisher.py",
+      "before_expression": "if key in result:",
+      "unique_expression_occurrences": 1,
+      "prior_function": {
+        "function": "read_manifest.unique_object",
+        "start_line": 337,
+        "end_line": 343,
+        "sha256": "163f05d990674b541033a3a4bded18767dfac750620d4cd689b6d557a3b4d70b"
+      },
+      "current_function": {
+        "function": "read_manifest.unique_object",
+        "start_line": 397,
+        "end_line": 403,
+        "sha256": "163f05d990674b541033a3a4bded18767dfac750620d4cd689b6d557a3b4d70b"
+      },
+      "target_function_bytes_unchanged": true
+    },
+    {
+      "mutation": "transport-content-hash",
+      "path": "tools/hf-release/publisher.py",
+      "before_expression": "or digest.hexdigest() != obj[\"sha256\"]:",
+      "unique_expression_occurrences": 1,
+      "prior_function": {
+        "function": "verify_file",
+        "start_line": 351,
+        "end_line": 385,
+        "sha256": "c8ed82addf78cd659e061275e8a45524210e565e7a91af219c045887b8593a48"
+      },
+      "current_function": {
+        "function": "verify_file",
+        "start_line": 411,
+        "end_line": 445,
+        "sha256": "c8ed82addf78cd659e061275e8a45524210e565e7a91af219c045887b8593a48"
+      },
+      "target_function_bytes_unchanged": true
+    },
+    {
+      "mutation": "archive-expansion-bound",
+      "path": "scripts/cohort_archive_preflight.py",
+      "before_expression": "if size > MAX_IDAT:",
+      "unique_expression_occurrences": 1,
+      "prior_function": {
+        "function": "inspect_archive",
+        "start_line": 25,
+        "end_line": 74,
+        "sha256": "04cb48ada6e1f2269fa27d4b3c2d2eefc832732ad47e48f616b72f0950620f06"
+      },
+      "current_function": {
+        "function": "inspect_archive",
+        "start_line": 25,
+        "end_line": 74,
+        "sha256": "04cb48ada6e1f2269fa27d4b3c2d2eefc832732ad47e48f616b72f0950620f06"
+      },
+      "target_function_bytes_unchanged": true
+    },
+    {
+      "mutation": "archive-duplicate-selection",
+      "path": "scripts/cohort_archive_preflight.py",
+      "before_expression": "if not member.isfile() or name.name in found:",
+      "unique_expression_occurrences": 1,
+      "prior_function": {
+        "function": "inspect_archive",
+        "start_line": 25,
+        "end_line": 74,
+        "sha256": "04cb48ada6e1f2269fa27d4b3c2d2eefc832732ad47e48f616b72f0950620f06"
+      },
+      "current_function": {
+        "function": "inspect_archive",
+        "start_line": 25,
+        "end_line": 74,
+        "sha256": "04cb48ada6e1f2269fa27d4b3c2d2eefc832732ad47e48f616b72f0950620f06"
+      },
+      "target_function_bytes_unchanged": true
+    },
+    {
+      "mutation": "duplicate-pair-threshold",
+      "path": "scripts/cohort_archive_preflight.py",
+      "before_expression": "sum(n > 1 for n in Counter(pairs).values())",
+      "unique_expression_occurrences": 1,
+      "prior_function": {
+        "function": "duplicate_counts",
+        "start_line": 77,
+        "end_line": 83,
+        "sha256": "155df6afbd85ddda6483b572f10e445bf9d22dabd2bb785a4360e514beaa400d"
+      },
+      "current_function": {
+        "function": "duplicate_counts",
+        "start_line": 77,
+        "end_line": 83,
+        "sha256": "155df6afbd85ddda6483b572f10e445bf9d22dabd2bb785a4360e514beaa400d"
+      },
+      "target_function_bytes_unchanged": true
+    },
+    {
+      "mutation": "bh-complete-family",
+      "path": "scripts/cohort_transfer.py",
+      "before_expression": "probabilities[index] * len(result) / rank",
+      "unique_expression_occurrences": 1,
+      "prior_function": {
+        "function": "adjust_bh",
+        "start_line": 22,
+        "end_line": 32,
+        "sha256": "88070523b26609fa54d64bacf1ae20da8db479314ce32183249666865783b2e0"
+      },
+      "current_function": {
+        "function": "adjust_bh",
+        "start_line": 22,
+        "end_line": 32,
+        "sha256": "88070523b26609fa54d64bacf1ae20da8db479314ce32183249666865783b2e0"
+      },
+      "target_function_bytes_unchanged": true
+    },
+    {
+      "mutation": "direction-zero-denominator",
+      "path": "scripts/cohort_transfer.py",
+      "before_expression": "\"direction_denominator\": same + opposite,",
+      "unique_expression_occurrences": 1,
+      "prior_function": {
+        "function": "transfer_family",
+        "start_line": 79,
+        "end_line": 145,
+        "sha256": "b81a45d91564fefefcaa02f68363910400469a2afe18fd9937cd3e56ccd0d92c"
+      },
+      "current_function": {
+        "function": "transfer_family",
+        "start_line": 79,
+        "end_line": 145,
+        "sha256": "b81a45d91564fefefcaa02f68363910400469a2afe18fd9937cd3e56ccd0d92c"
+      },
+      "target_function_bytes_unchanged": true
+    },
+    {
+      "mutation": "bh-inclusive-threshold",
+      "path": "scripts/cohort_transfer.py",
+      "before_expression": "        if adjusted[probe] <= 0.05:\n",
+      "unique_expression_occurrences": 1,
+      "prior_function": {
+        "function": "transfer_family",
+        "start_line": 79,
+        "end_line": 145,
+        "sha256": "b81a45d91564fefefcaa02f68363910400469a2afe18fd9937cd3e56ccd0d92c"
+      },
+      "current_function": {
+        "function": "transfer_family",
+        "start_line": 79,
+        "end_line": 145,
+        "sha256": "b81a45d91564fefefcaa02f68363910400469a2afe18fd9937cd3e56ccd0d92c"
+      },
+      "target_function_bytes_unchanged": true
+    },
+    {
+      "mutation": "recovery-no-overwrite",
+      "path": "tools/hf-release/publisher.py",
+      "before_expression": "if no_overwrite and api.get_paths_info(",
+      "unique_expression_occurrences": 1,
+      "prior_function": {
+        "function": "publish",
+        "start_line": 621,
+        "end_line": 662,
+        "sha256": "68e05886d5cdaa5acd21479ab37eb637b988583d5e3c9e7ba9a05a725fdce98e"
+      },
+      "current_function": {
+        "function": "publish",
+        "start_line": 681,
+        "end_line": 722,
+        "sha256": "68e05886d5cdaa5acd21479ab37eb637b988583d5e3c9e7ba9a05a725fdce98e"
+      },
+      "target_function_bytes_unchanged": true
+    }
+  ],
+  "all_11_target_function_byte_blocks_identical": true,
+  "publisher_change": {
+    "only_ast_change": "REVIEWED_DATA_SOURCES tuple appended with 60 literals",
+    "prior_entries_preserved_in_order": true,
+    "new_source_entries": 60
+  },
+  "limitations": [
+    "This establishes identity of the existing mutation targets; it does not qualify source rights or scientific admission for appended URLs.",
+    "Actual mutation execution is recorded separately; source comparison alone is not a test pass."
+  ]
+}

@@ -41,12 +41,20 @@ only and cannot query providers, write issues or change repositories.
 
 ## Dependency and scheduling controls
 
-Renovate dashboard [#18][dashboard] was updated at 20:17:11 UTC on 10 December.
-Actual historical Renovate PRs and the current dashboard demonstrate provider
-activity. Shared preset source at `1625f6f5e8af9de00ca2ce9be929249a7dc6a3b1`
-and matching schedule/group/approval behaviour support inheritance, but are
-not the provider effective-configuration log. Dependabot is retained until
-the central first-successful-inheritance migration condition is proved.
+The [current migration review](review-renovate-gate.json) supersedes the
+initial hold based on unavailable provider logs. Central issue #2 explicitly
+accepts a bot dashboard or actual update PR, with inherited configuration and
+appropriate manager coverage. Actual merged Renovate updates #133/#134 and the
+[current dashboard][dashboard] establish that prerequisite. All 34 Actions paths
+match the
+sole Dependabot ecosystem; the broader five-manager inventory is reconciled.
+The one old FAIR action lookup warning is retained and its action is replaced
+in this candidate. No open bot PR requires a closure decision.
+
+This package removes only the duplicate Dependabot configuration. Existing
+Renovate configuration and the shared preset remain unchanged. Normal receiving,
+post-removal continuity and the central repository-row update remain distinct;
+this is one repository's migration, not an estate-wide installation claim.
 
 The existing central F01 estate collector and this repository's existing
 workflow schedules remain the monitoring owners. No overlapping scheduler or
