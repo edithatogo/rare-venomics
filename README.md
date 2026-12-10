@@ -139,8 +139,8 @@ Primary discovery is accepted; two array-row discovery attempts failed with
 unknown partial-fit state. A separately authorised [primary technical
 replay][technical-replay] also failed; it does not change the earlier accepted
 primary result. Complete and receive the remaining discovery cells before
-opening the reserved replication effects, then perform the applicable N2
-review. GSE218186 remains a conditional additional platform arm.
+opening the reserved replication effects. Perform the applicable N2 review
+after each analysis. GSE218186 remains a conditional additional platform arm.
 
 The owner confirmed the institutional determination for current use on
 8 December 2026; see the [current-use
