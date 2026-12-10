@@ -15,7 +15,8 @@ separately scoped.
 
 ## Exit criteria and scope distinction
 
-- Verified repository identity, canonical base and actual pinned submodule bytes.
+- Verified repository identity, canonical base and actual pinned submodule
+  bytes.
 - Complete product, guidelines, stack, workflow, style and track context, with
   one AGENTS authority and a GEMINI adapter.
 - Source licence, dataset rights and institutional determination route recorded

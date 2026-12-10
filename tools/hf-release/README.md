@@ -16,8 +16,10 @@ From the repository root:
 
 ```sh
 uv sync --frozen --project tools/hf-release --python 3.15.2
-uv run --frozen --project tools/hf-release python -m unittest discover -s tools/hf-release/tests -v
-uv run --frozen --project tools/hf-release python tools/hf-release/publisher.py \
+uv run --frozen --project tools/hf-release python -m unittest discover \
+  -s tools/hf-release/tests -v
+uv run --frozen --project tools/hf-release python tools/hf-release/\
+publisher.py \
   --manifest research/releases/2026-11-22/manifest.json \
   --root . \
   --data-root /path/to/atlas-source-cache \
@@ -44,7 +46,8 @@ real Git checkout at that reviewed revision. Supply its full 40-character
 lowercase SHA:
 
 ```sh
-uv run --frozen --project tools/hf-release python tools/hf-release/publisher.py \
+uv run --frozen --project tools/hf-release python tools/hf-release/\
+publisher.py \
   --manifest research/releases/2026-11-22/manifest.json \
   --root . \
   --data-root /path/to/atlas-source-cache \
@@ -102,7 +105,8 @@ local read after the SDK download; it does not separately cap network-transfer
 bytes. The SDK may reuse its immutable-revision cache, and the returned bytes
 are rehashed on each verification. A verification failure retains the observed
 Hub commit in the failure receipt so publication cannot be mistaken for an
-operation that never occurred. The [assurance preparation record](../../conductor/tracks/t00-assurance/plan.md#10-december--publisher-readback-hardening-preparation)
+operation that never occurred. The [assurance preparation
+record](../../conductor/tracks/t00-assurance/plan.md#10-december--publisher-readback-hardening-preparation)
 separates the observed read-back checks from pending hosted receiving gates.
 
 ## Manifest contract

@@ -54,29 +54,41 @@ authentication. No new repo or duplicate data lake.
    mkdir -p data/bronze/v01
    work=$(mktemp -d data/bronze/v01/pubmed.XXXXXX)
    curl --fail --silent --show-error --max-time 60 --max-filesize 10485760 \
-     'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=9887916,12492390,23508658&retmode=json' \
+     'https://eutils.ncbi.nlm.nih.gov/entrez/'\
+   'eutils/esummary.fcgi?db=pubmed&id=9887916,12492390,23508658&retmode=j'\
+   'son' \
      -o "$work/esummary.json.part"
    python - "$work/esummary.json.part" <<'PY'
    import hashlib
    import json
    import sys
    from pathlib import Path
+
    p = Path(sys.argv[1])
    b = p.read_bytes()
    r = json.loads(b)["result"]
    expected = {"9887916", "12492390", "23508658"}
    assert set(r["uids"]) == expected
    assert all(str(r[i]["uid"]) == i and r[i]["title"] for i in expected)
-   print(json.dumps({"ids": sorted(expected), "size_bytes": len(b), "sha256": hashlib.sha256(b).hexdigest()}))
+   print(
+       json.dumps(
+           {
+               "ids": sorted(expected),
+               "size_bytes": len(b),
+               "sha256": hashlib.sha256(b).hexdigest(),
+           }
+       )
+   )
    PY
    mv "$work/esummary.json.part" "$work/esummary.json"
    # preserve this unique run directory and its receipt; no overwrite of prior sources
    ```
 
 2. For eAtlas use source catalogue/API and archive routes disclosed by the
-   custodian. Current 403 is a hold; retry only ordinary authorised access on
-   the trusted device, not alternative access-control bypass. Inspect metadata
-   and source-specific terms before retrieving event-level records. The existing
+   custodian. The historical 403 is retained; ordinary public access has since
+   received the expanded archive and historical service projection. Reuse those
+   exact bytes. Unrecovered originals retain source-specific holds; inspect
+   metadata and terms before any additional event-level retrieval. The existing
    catalogue client already uses reqwest, serde, sha2, bounded request receipts
    and cache replay. Do not introduce a second crawler or alter rare-disease
    catalogue seeds; reuse the pattern when an actual source response is
@@ -96,19 +108,79 @@ authentication. No new repo or duplicate data lake.
 
 ## Dependency and synergy decisions
 
-| Consumer | Reuse first | Conditional alternative / gate |
-| --- | --- | --- |
-| Source acquisition | Native curl/official APIs; existing Rust catalogue reqwest/serde/sha2/clap | Extend only for a verified response and named consumer, no new dependency now |
-| Study metadata and literature | Searchright, Sourceright, CiteWeft where actual tested contracts suffice | EUtils/Europe PMC/Crossref receipts; no duplicate literature framework |
-| Typed tables | JSONL for small tables; existing Polars/Arrow/Parquet when a consumer requires it | Native CSV and stdlib for bounded profiles; one engine per stage |
-| Phenotype/context | Existing HPO/MONDO, Uberon/CL, provenance and mappings | Add ExO, ENVO, ECO/OBI, taxonomy/clinical terminology only for observed gaps; no graph service |
-| Narrative extraction | Structured fields, deterministic dictionaries and source spans; test existing NLP packages only after text availability | Independent double annotation and held-out precision/recall, abstention and error; no new model or training prerequisite |
-| Statistical inference | Existing selected methods and references | Qualify on the exact design, missingness, dependence and estimand; no blanket transfer of methylation qualification |
-| Reporting | StandardFlow; CINEX, STROBE, RECORD as applicable | Reuse N0–N3 and complete analysis-family evidence |
-| Release | Current official locked huggingface_hub publisher, SHA-256 manifest, trusted self-hosted workflow | No separate publication engine or Hub compute; no patient data or raw clinical narratives in public storage |
-| Cross-stream synergy | Shared study/assay identity, clinical phenotype mapping, source receipts, reproducibility, reference-method qualification | T06 only when independent quantitative and clinical evidence makes a defensible question; no change to T01/T07/T02 |
+1. Consumer: Source acquisition
 
-Do not make new NLP, graph or omics libraries universal dependencies. Apply Rust > Julia > Python > R after scientific suitability; prefer existing native tools, original validated methods, and file interchange. Reuse rather than reimplement.
+   Reuse first: Native curl/official APIs; existing Rust catalogue
+   reqwest/serde/sha2/clap
+
+   Conditional alternative / gate: Extend only for a verified response and named
+   consumer, no new dependency now
+
+2. Consumer: Study metadata and literature
+
+   Reuse first: Searchright, Sourceright, CiteWeft where actual tested contracts
+   suffice
+
+   Conditional alternative / gate: EUtils/Europe PMC/Crossref receipts; no
+   duplicate literature framework
+
+3. Consumer: Typed tables
+
+   Reuse first: JSONL for small tables; existing Polars/Arrow/Parquet when a
+   consumer requires it
+
+   Conditional alternative / gate: Native CSV and stdlib for bounded profiles;
+   one engine per stage
+
+4. Consumer: Phenotype/context
+
+   Reuse first: Existing HPO/MONDO, Uberon/CL, provenance and mappings
+
+   Conditional alternative / gate: Add ExO, ENVO, ECO/OBI, taxonomy/clinical
+   terminology only for observed gaps; no graph service
+
+5. Consumer: Narrative extraction
+
+   Reuse first: Structured fields, deterministic dictionaries and source spans;
+   test existing NLP packages only after text availability
+
+   Conditional alternative / gate: Independent double annotation and held-out
+   precision/recall, abstention and error; no new model or training prerequisite
+
+6. Consumer: Statistical inference
+
+   Reuse first: Existing selected methods and references
+
+   Conditional alternative / gate: Qualify on the exact design, missingness,
+   dependence and estimand; no blanket transfer of methylation qualification
+
+7. Consumer: Reporting
+
+   Reuse first: StandardFlow; CINEX, STROBE, RECORD as applicable
+
+   Conditional alternative / gate: Reuse N0–N3 and complete analysis-family
+   evidence
+
+8. Consumer: Release
+
+   Reuse first: Current official locked huggingface_hub publisher, SHA-256
+   manifest, trusted self-hosted workflow
+
+   Conditional alternative / gate: No separate publication engine or Hub
+   compute; no patient data or raw clinical narratives in public storage
+
+9. Consumer: Cross-stream synergy
+
+   Reuse first: Shared study/assay identity, clinical phenotype mapping, source
+   receipts, reproducibility, reference-method qualification
+
+   Conditional alternative / gate: T06 only when independent quantitative and
+   clinical evidence makes a defensible question; no change to T01/T07/T02
+
+Do not make new NLP, graph or omics libraries universal dependencies. Apply
+Rust > Julia > Python > R after scientific suitability; prefer existing native
+tools, original validated methods, and file interchange. Reuse rather than
+reimplement.
 
 ## Publication handoff
 
@@ -366,8 +438,10 @@ number formats. The reviewed public release contains that 46,195-byte
 projection, the required AIHW modified-material attribution and the source
 review. The embedded logo, artwork and codebook sheets are outside that
 payload; the unchanged logo-bearing workbook remains held for public
-mirroring. Registration is distinct from actual publication and immutable
-receiving.
+mirroring. Registration was followed by actual protected publication under
+PR #194; [PR #200 independent receiving](../../../research/qualification/pr200-main-publication-independent-receiving-2026-12-10.json)
+verifies the same three declared AIHW objects and four inventory records at its
+immutable input revision. This does not publish the unchanged original workbook.
 
 These are published hospitalisation aggregates under AIHW's stated unit and
 exclusions, not event microdata or unique-person records. The projection does
@@ -390,11 +464,29 @@ Dr Lisa-ann Gershwin (Australian Marine Stinger Advisory Services) and CSIRO,
 accompanying metadata, and privacy/direct-marketing conditions. These conditions
 remain attached to the source. No public event mirror is selected.
 
-No event rows, clinical schema, images or narratives were processed. The 1,081
-records are a metadata declaration, not an observed row count. The historical
+At this acquisition-only cutoff, no event rows, clinical schema, images or
+narratives were processed; 1,081 was a metadata declaration. The subsequent
+structural receiving below supersedes that count/schema cutoff. The historical
 October2017 workbook remains unrecovered; the expanded download is not a
 substitute receipt for that artifact. Historical-version recovery/comparison,
 event-level source QC, scientific admission and any later narrative processing
 retain their separate scope. Existing current-use institutional and registered
 research-use determinations remain received; no new general permission or
 credential request is created by this acquisition.
+
+## 10 December — structural versions and historical service received
+
+The [merged source receiving](../../../research/qualification/v01-eatlas-event-source-2026-12-10.json)
+records the expanded CSV's actual 1,081 records and 51 fields, exact byte
+identity, lossless cp1252 decoding and structural completeness. The distinct
+public historical service projection has 265 records and 48 fields; all 265
+source identifiers occur in the expanded version, with 816 additional
+identifiers. These are overlapping source versions, not independent cohorts;
+neither source-key uniqueness nor row counts establish distinct people/events.
+
+The original October2017 workbook byte identity remains unresolved. The
+separate forecasting extract and unbundled inputs retain their own recorded
+source-access/permission and code-licence limitations. Clinical event/outcome
+validity, person/event deduplication, independent annotation, N1 and scientific
+admission remain open. No public event mirror, clinical effect fit or new general
+current-use permission follows from structural receiving.

@@ -9,21 +9,224 @@ is conditional on establishing the result, not demonstrated clinical benefit.
 Hard gates may reverse the order. Score analyses and coherent study bundles, not
 libraries.
 
-| ID | Scientific analysis | Input data | Methods / outcome | N | I | F | Target track |
-| --- | --- | --- | --- | ---: | ---: | ---: | --- |
-| A | Kabuki cross-study pathway replication | GSE97362, GSE116300, GSE218186 | independent adjusted DMP/DMR and pathway transfer; effect concordance | 2–3 | 3 | 3 | T02 / E2–E3 |
-| B | Sotos–Weaver regulatory contrast | GSE74432, GSE191276 | regional methylation, gene mapping, pathway specificity | 1–2 | 3 | 2–3 | T03 / E4 |
-| C | Kabuki–Sotos–Weaver regulatory convergence | GSE97362, GSE74432 (+ qualified replication) | shared/unique modules and genomic-context nulls | 1–2 | 3 | 2–3 | T03 / E4 |
-| D | Reciprocal dosage | GSE66552 | deletion/duplication effect direction and module symmetry | 2 | 3 | 3 | T03 / E4 |
-| E | Sotos methylation vs expression | GSE191276, GSE191274 | pairing audit; narrow external confirmation rather than unconstrained individual network learning | 1–2 | 3 | 2 | T05 / E6 |
-| F | ADNP mutation-stratified cross-modal modelling | GSE152427, GSE152421 | qualified paired or disease-level effects; independent validation | 2–3 | 3–4 | 2 | T05 / E6 |
-| G | Regional hierarchical model | qualified Kabuki/Sotos/Weaver/TBRS/SMARCA2 cohorts | compare per-disease, pooling, selective pooling, calibrated uncertainty | 3–4 | 4 | 2 | T04 / E5 |
-| H | Genotype-aware clinical convergence | G+MONDO/OMIM/HPO | disease-level molecular vs phenotype similarity, leakage guards | 2–3 | 3–4 | 2 | T04 / E5 |
-| I | Leave-one-disease-out transfer | G, independently qualified test cohorts | masked predictions from externally available predictors; negative transfer/abstention | 3–4 | 4 | 2 | T04 / E5 |
-| J | Out-of-family generalisation | GSE221644, GSE269416 | out-of-distribution diagnostics with tissue/cell and mixed-diagnosis qualifications | 2–3 | 3 | 2 | T04 / E5 |
-| K | Complement × cobra venom factor | GSE261305, PXD003403, curated kinetic model | quantitative scenario / identifiability; no genotype-interaction claim from unpaired inputs | 2–3 | 3 | 1–2 | T06 |
-| L | Genotype×toxin interaction framework | qualified experimental variant-toxin pairs TBD | held-out functional perturbation predictions | 3–4 | 4–5 | 1 | T06 |
-| M | Paired-array implementation/measurement qualification | GSE154566: 233 age-18 blood pairs; GSE86833: five infant blood pairs; optional GSE92580 tumour/FFPE specimens | exact processing/export agreement; optional frozen calibration versus common-probe/published-reliability baselines; family/specimen-aware held-out evaluation | 1 | 2 | 3 | Optional T07/T02 / E1 |
+1. ID: A
+
+   Scientific analysis: Kabuki cross-study pathway replication
+
+   Input data: GSE97362, GSE116300, GSE218186
+
+   Methods / outcome: independent adjusted DMP/DMR and pathway transfer; effect
+   concordance
+
+   N: 2–3
+
+   I: 3
+
+   F: 3
+
+   Target track: T02 / E2–E3
+
+2. ID: B
+
+   Scientific analysis: Sotos–Weaver regulatory contrast
+
+   Input data: GSE74432, GSE191276
+
+   Methods / outcome: regional methylation, gene mapping, pathway specificity
+
+   N: 1–2
+
+   I: 3
+
+   F: 2–3
+
+   Target track: T03 / E4
+
+3. ID: C
+
+   Scientific analysis: Kabuki–Sotos–Weaver regulatory convergence
+
+   Input data: GSE97362, GSE74432 (+ qualified replication)
+
+   Methods / outcome: shared/unique modules and genomic-context nulls
+
+   N: 1–2
+
+   I: 3
+
+   F: 2–3
+
+   Target track: T03 / E4
+
+4. ID: D
+
+   Scientific analysis: Reciprocal dosage
+
+   Input data: GSE66552
+
+   Methods / outcome: deletion/duplication effect direction and module symmetry
+
+   N: 2
+
+   I: 3
+
+   F: 3
+
+   Target track: T03 / E4
+
+5. ID: E
+
+   Scientific analysis: Sotos methylation vs expression
+
+   Input data: GSE191276, GSE191274
+
+   Methods / outcome: pairing audit; narrow external confirmation rather than
+   unconstrained individual network learning
+
+   N: 1–2
+
+   I: 3
+
+   F: 2
+
+   Target track: T05 / E6
+
+6. ID: F
+
+   Scientific analysis: ADNP mutation-stratified cross-modal modelling
+
+   Input data: GSE152427, GSE152421
+
+   Methods / outcome: qualified paired or disease-level effects; independent
+   validation
+
+   N: 2–3
+
+   I: 3–4
+
+   F: 2
+
+   Target track: T05 / E6
+
+7. ID: G
+
+   Scientific analysis: Regional hierarchical model
+
+   Input data: qualified Kabuki/Sotos/Weaver/TBRS/SMARCA2 cohorts
+
+   Methods / outcome: compare per-disease, pooling, selective pooling,
+   calibrated uncertainty
+
+   N: 3–4
+
+   I: 4
+
+   F: 2
+
+   Target track: T04 / E5
+
+8. ID: H
+
+   Scientific analysis: Genotype-aware clinical convergence
+
+   Input data: G+MONDO/OMIM/HPO
+
+   Methods / outcome: disease-level molecular vs phenotype similarity, leakage
+   guards
+
+   N: 2–3
+
+   I: 3–4
+
+   F: 2
+
+   Target track: T04 / E5
+
+9. ID: I
+
+   Scientific analysis: Leave-one-disease-out transfer
+
+   Input data: G, independently qualified test cohorts
+
+   Methods / outcome: masked predictions from externally available predictors;
+   negative transfer/abstention
+
+   N: 3–4
+
+   I: 4
+
+   F: 2
+
+   Target track: T04 / E5
+
+10. ID: J
+
+    Scientific analysis: Out-of-family generalisation
+
+    Input data: GSE221644, GSE269416
+
+    Methods / outcome: out-of-distribution diagnostics with tissue/cell and
+    mixed-diagnosis qualifications
+
+    N: 2–3
+
+    I: 3
+
+    F: 2
+
+    Target track: T04 / E5
+
+11. ID: K
+
+    Scientific analysis: Complement × cobra venom factor
+
+    Input data: GSE261305, PXD003403, curated kinetic model
+
+    Methods / outcome: quantitative scenario / identifiability; no
+    genotype-interaction claim from unpaired inputs
+
+    N: 2–3
+
+    I: 3
+
+    F: 1–2
+
+    Target track: T06
+
+12. ID: L
+
+    Scientific analysis: Genotype×toxin interaction framework
+
+    Input data: qualified experimental variant-toxin pairs TBD
+
+    Methods / outcome: held-out functional perturbation predictions
+
+    N: 3–4
+
+    I: 4–5
+
+    F: 1
+
+    Target track: T06
+
+13. ID: M
+
+    Scientific analysis: Paired-array implementation/measurement qualification
+
+    Input data: GSE154566: 233 age-18 blood pairs; GSE86833: five infant blood
+    pairs; optional GSE92580 tumour/FFPE specimens
+
+    Methods / outcome: exact processing/export agreement; optional frozen
+    calibration versus common-probe/published-reliability baselines;
+    family/specimen-aware held-out evaluation
+
+    N: 1
+
+    I: 2
+
+    F: 3
+
+    Target track: Optional T07/T02 / E1
 
 A's feasibility remains 3 because participant independence, molecular subsets,
 usable metadata and file/rights qualification remain material gates. Three Sotos
@@ -62,13 +265,76 @@ effect/uncertainty question and must beat the simpler published baselines.
 Follow the [experiment/publication plan](experiment-publication-plan.md). These
 bundles share prerequisite work and are not additive publication counts.
 
-| Bundle | Experiments and contribution | N | I | F | Disposition |
-| --- | --- | ---: | ---: | ---: | --- |
-| **P1: default clinical study** | E0 + E2 + E3: cohort qualification, platform robustness and independently useful KMT2D biological replication; E1/backend parity as supporting material | 2–3 | 3 | 3 | First decision point; one coherent manuscript only if clinically interpretable findings or useful limits justify it |
-| **P1 extended** | P1 plus one focused E4 comparison that strengthens the same clinical question | 2–3 | 3–4 | 2–3 | Prefer combining a small useful comparison over creating a separate paper |
-| **P2: conditional combined transfer study** | E4 + E5, with E6 only when expression adds independent information; calibrated transfer and negative-transfer limits | 3–4 | 4 | 2 | Later opportunity after adequate qualified contrasts and holdouts; cross-disease and multiomics work can form one study |
-| Focused metabolic/functional study | Adequate E6/E7 evidence for a distinct inherited-metabolic or diagnostic question | 3–4 | 4–5 | 1 | Separate only if the actual evidence supports a distinct question; no new metabolic cohort or wet-lab study authorised |
-| Implementation parity/port alone | A reproducible backend comparison without a new method or clinical finding | 1–2 | 2 | 3 | Supporting artefact by default; a software-methods paper requires a further generalisable contribution |
+1. Bundle: **P1: default clinical study**
+
+   Experiments and contribution: E0 + E2 + E3: cohort qualification, platform
+   robustness and independently useful KMT2D biological replication; E1/backend
+   parity as supporting material
+
+   N: 2–3
+
+   I: 3
+
+   F: 3
+
+   Disposition: First decision point; one coherent manuscript only if clinically
+   interpretable findings or useful limits justify it
+
+2. Bundle: **P1 extended**
+
+   Experiments and contribution: P1 plus one focused E4 comparison that
+   strengthens the same clinical question
+
+   N: 2–3
+
+   I: 3–4
+
+   F: 2–3
+
+   Disposition: Prefer combining a small useful comparison over creating a
+   separate paper
+
+3. Bundle: **P2: conditional combined transfer study**
+
+   Experiments and contribution: E4 + E5, with E6 only when expression adds
+   independent information; calibrated transfer and negative-transfer limits
+
+   N: 3–4
+
+   I: 4
+
+   F: 2
+
+   Disposition: Later opportunity after adequate qualified contrasts and
+   holdouts; cross-disease and multiomics work can form one study
+
+4. Bundle: Focused metabolic/functional study
+
+   Experiments and contribution: Adequate E6/E7 evidence for a distinct
+   inherited-metabolic or diagnostic question
+
+   N: 3–4
+
+   I: 4–5
+
+   F: 1
+
+   Disposition: Separate only if the actual evidence supports a distinct
+   question; no new metabolic cohort or wet-lab study authorised
+
+5. Bundle: Implementation parity/port alone
+
+   Experiments and contribution: A reproducible backend comparison without a new
+   method or clinical finding
+
+   N: 1–2
+
+   I: 2
+
+   F: 3
+
+   Disposition: Supporting artefact by default; a software-methods paper
+   requires a further generalisable contribution
 
 Generic Kabuki pathway lists or broad NSD1–DNMT3A overlap have novelty potential
 around 1–2, even when easy to compute. A higher bundle score depends on its

@@ -32,11 +32,39 @@
 
 ## Executable batches when this extension is selected
 
-| Order / tasks | Input and action | Output / acceptance |
-| --- | --- | --- |
-| A: .01 / .02 | Resolve the named GEO/source participant–specimen relations and selected assay-specific rights through T01. Count biological people separately from technical/differentiation records. Freeze the clinical question, pairing class, mapping rules and held-out information in `n1.md`. | Local `data/silver/t05-multiomics/pairing.tsv` plus a cleared aggregate receipt with source IDs and hashes. Verified pairs support paired analysis; unresolved/unpaired records permit only the separately justified disease-level design. |
-| B: .03 | Receive the selected T07 assay/inference contracts and actual-device evidence. Name real backend commands before execution. For adequate pairing, run the three frozen baselines under participant/family holdouts; otherwise run the prespecified disease-level confirmation with frozen maps/modules. | Local `data/gold/t05-multiomics/` estimates/uncertainty/evaluation tables and exact execution receipt. Pass the pairing, mapping, leakage and numerical contracts; no sample-wise correlation from invented pairs and no outcome-driven remapping. |
-| C: .04 / .05 | Execute N2, test whether the additional modality supplies independent information, and decide combine / supporting evidence / stop. | `n2.md` with evidence and publication role. Any new perturbation experiment or additional modality starts only after its separate scientific/governance decision; associations remain associations. |
+1. Order / tasks: A: .01 / .02
+
+   Input and action: Resolve the named GEO/source participant–specimen relations
+   and selected assay-specific rights through T01. Count biological people
+   separately from technical/differentiation records. Freeze the clinical
+   question, pairing class, mapping rules and held-out information in `n1.md`.
+
+   Output / acceptance: Local `data/silver/t05-multiomics/pairing.tsv` plus a
+   cleared aggregate receipt with source IDs and hashes. Verified pairs support
+   paired analysis; unresolved/unpaired records permit only the separately
+   justified disease-level design.
+
+2. Order / tasks: B: .03
+
+   Input and action: Receive the selected T07 assay/inference contracts and
+   actual-device evidence. Name real backend commands before execution. For
+   adequate pairing, run the three frozen baselines under participant/family
+   holdouts; otherwise run the prespecified disease-level confirmation with
+   frozen maps/modules.
+
+   Output / acceptance: Local `data/gold/t05-multiomics/`
+   estimates/uncertainty/evaluation tables and exact execution receipt. Pass the
+   pairing, mapping, leakage and numerical contracts; no sample-wise correlation
+   from invented pairs and no outcome-driven remapping.
+
+3. Order / tasks: C: .04 / .05
+
+   Input and action: Execute N2, test whether the additional modality supplies
+   independent information, and decide combine / supporting evidence / stop.
+
+   Output / acceptance: `n2.md` with evidence and publication role. Any new
+   perturbation experiment or additional modality starts only after its separate
+   scientific/governance decision; associations remain associations.
 
 T05 need not wait for T04 unless it actually consumes that model. It waits for
 its own cohort/pairing and selected-method gates; existing T01/T07 owners
@@ -76,7 +104,8 @@ predictive claim or paired observations from ontology annotations.
 
 ### 28 November optional model assessment
 
-The [model selection and evaluation decision](../../../research/model-selection-2026-11-28.md)
+The [model selection and evaluation
+decision](../../../research/model-selection-2026-11-28.md)
 records AG2 as a conditional human regulatory interpretation arm, plus more
 directly matched methylation, coding/splice and measured-cell alternatives.
 The executed aggregate MethylGPT metadata audit places all 235 GSE97362 and 44
@@ -91,7 +120,8 @@ prohibit ML training. Preserve measured methylation and frozen simple baselines;
 require biological-unit overlap review and an independent reference before a
 replication claim. No adapter, runtime, additional mandatory milestone or change
 to molecular eligibility is introduced. T02 remains on its existing critical
-path. This provider/source assessment is N0 input, not N1 or scientific completion;
+path. This provider/source assessment is N0 input, not N1 or scientific
+completion;
 the receiving record below still describes the unexecuted parent track.
 
 **Additional E6 lead:** qualify the later Kabuki neural-model RNA/ChIP
@@ -197,8 +227,10 @@ the successor candidate; no pretrained-model/device/scientific acceptance.
 
 ### 29 November — bounded synthetic model evaluation
 
-[Candidate implementation and execution receipt](../../../research/qualification/t05-model-evaluation-candidate-2026-11-29.md).
-Exact-ID reference and region coverage, training-only mean reconstruction, matched
+[Candidate implementation and execution
+receipt](../../../research/qualification/t05-model-evaluation-candidate-2026-11-29.md).
+Exact-ID reference and region coverage, training-only mean reconstruction,
+matched
 target error, explicit abstentions, declared group separation, masks and file
 integrity are implemented and locally tested. The full HM450 reference was
 received with a seven-ID synthetic vocabulary challenge; the true released

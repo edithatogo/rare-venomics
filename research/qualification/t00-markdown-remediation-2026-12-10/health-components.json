@@ -1,0 +1,62 @@
+{
+  "base": "be722d5e4e6ead79a0169af1bccd9f1f9e9de180",
+  "indexed_tree": "595582c9735050a375b38976bcf1e6cc97aa288b",
+  "scope": "Independent component executions with unchanged central commands; not a whole-health pass",
+  "components": [
+    {
+      "tool": "actionlint",
+      "command": [
+        "actionlint"
+      ],
+      "selected_paths": 32,
+      "exit_code": 0,
+      "elapsed_seconds": 0.632,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "tool": "shellcheck",
+      "command": [
+        "shellcheck"
+      ],
+      "selected_paths": 9,
+      "exit_code": 0,
+      "elapsed_seconds": 0.424,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "tool": "typos",
+      "command": [
+        "typos"
+      ],
+      "selected_paths": 856,
+      "exit_code": 2,
+      "elapsed_seconds": 6.047,
+      "log_sha256": "549df234e341c5f9fb3eada0a96cdf7fbbe83cf40e1dc47c719ec5917ed48759"
+    },
+    {
+      "tool": "lychee",
+      "command": [
+        "lychee",
+        "--offline",
+        "--no-progress"
+      ],
+      "selected_paths": 264,
+      "exit_code": 0,
+      "elapsed_seconds": 0.12,
+      "log_sha256": "fbad27b38609afdb80aa0facced2ce08b7c06685f5dd43eacc76febad1bba115"
+    },
+    {
+      "tool": "yamllint",
+      "command": [
+        "yamllint",
+        "--strict",
+        "-d",
+        "{extends: default, rules: {truthy: {check-keys: false}, document-start: disable, line-length: disable}}"
+      ],
+      "selected_paths": 35,
+      "exit_code": 0,
+      "elapsed_seconds": 1.334,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

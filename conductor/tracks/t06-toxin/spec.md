@@ -50,7 +50,9 @@ freeze. Optional ports do not block a qualified reference route. The molecular,
 pairing and identifiability requirements in this specification remain
 independent gates.
 
-## Conditional extension — established pharmacogenomics as a clinical toxicogenomics reference
+## Conditional extension
+
+Established pharmacogenomics as a clinical toxicogenomics reference.
 
 Owner direction 6 December 2026:
 [issue #117](https://github.com/edithatogo/rare-venomics/issues/117) and the

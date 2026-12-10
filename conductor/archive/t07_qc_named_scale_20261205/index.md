@@ -7,7 +7,8 @@ increments, not T07 or T02 scientific parents.
   merged `f275332226d85166a696ba4b3316353183d5f45a`.
   Current-base strict artifact 15925681430, native 15925187582;
   receiving-main strict 15925742879 and native 15925591475
-  independently verified. See [complete receipt](../../../research/qualification/t07-native-qc-receiving-2026-12-05.md).
+  independently verified. See [complete
+  receipt](../../../research/qualification/t07-native-qc-receiving-2026-12-05.md).
   486427 technical export rows, 408966 fixed denominator, 366397
   valid, 89 gained, none lost; actual main workload 1.921 s and
   149626880 bytes peak process RSS. 34/34 strict, 186 harness
@@ -20,7 +21,8 @@ increments, not T07 or T02 scientific parents.
   15926116830/15926081737 independently verified. Receiving
   main strict artifact 15930420695 and both native scale
   artifacts 15930335124/15929456852 verified. See
-  [full-scale receipt and hashes](../../../research/qualification/t07-native-named-scale-2026-12-05.md).
+  [full-scale receipt and
+  hashes](../../../research/qualification/t07-native-named-scale-2026-12-05.md).
   408966 invented features, 22 and 36 invented samples and
   eight design columns. Named matrices/NA identities and
   input hashes reproduce exactly; 388717 primary/396817
@@ -34,7 +36,8 @@ increments, not T07 or T02 scientific parents.
   passed. Not an independent eBayes prior estimator or
   claim of clinical readiness.
 
-The [QC/source and decision handoff](../../../research/qualification/t02-qc-admission-handoff-2026-12-05.md)
+The [QC/source and decision
+handoff](../../../research/qualification/t02-qc-admission-handoff-2026-12-05.md)
 records the actual fixed-denominator detection diagnosis and
 remaining required decisions. Retain failed sample-policy evidence
 and prior candidate receipts. No changed scientific milestone,

@@ -1,0 +1,552 @@
+{
+  "schema_version": 2,
+  "workflow_id": "rare-venomics-agentic-panel-v2",
+  "review_id": "pr198-active-plan-graph-independent-review-v2-2026-12-10",
+  "reviewed_on": "2026-12-10",
+  "timezone": "Australia/Brisbane",
+  "execution_mode": "Actual independent single agent context; read-only source and public-evidence review plus isolated document patch receiving; no simulated reviewers",
+  "scope": "Exact twelve-file PR198 b2 active-prose successor plus the separately root-authored main700 graph successor; no code or data execution.",
+  "reviewers": [
+    {
+      "agent_context": "/root/capability_audit",
+      "roles": [
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "document_author": false,
+      "graph_author": false,
+      "underlying_invocation_repair_author": true,
+      "independence_disclosure": "Independent of reconcile_audit document authorship and root graph authorship. Prior repair authorship is disclosed; underlying code acceptance is supplied by the actual separate design_review context, not rerun or impersonated here."
+    }
+  ],
+  "authors": {
+    "twelve_documents": "/root/reconcile_audit",
+    "graph": "/root",
+    "fixed_column_calculation_and_addendum": "/root/design_review"
+  },
+  "candidate_revision": {
+    "documents_base": "b2b382730e6d938e8fd13da43b6ecb2c31e65308",
+    "documents_base_tree": "1d18d84b1dc472dd2c4082091def653addd4332a",
+    "graph_base": "7007811eab870dcc61aef0c093045e79de93a59d",
+    "graph_base_sha256": "8203ea40ecc1f1592924c589e7db76606ec03f9fbb804c224327a1256268d50b",
+    "b2_graph_identical_to_graph_main700_base": true,
+    "integration_not_yet_performed_by_reviewer": true
+  },
+  "candidate_documents": {
+    "patch": {
+      "path": "pr198-current-facts-prose.patch",
+      "bytes": 53631,
+      "sha256": "431fc41588be2388a5be7ceb8b2433812148744ea8dc42f75223173f03f3c618"
+    },
+    "facts_manifest": {
+      "path": "facts-manifest.json",
+      "bytes": 20568,
+      "sha256": "f07115cc7e7f0ff8cefa39d9da2f8cd1f697a022ee5e171cc6674f63f752a6d6"
+    },
+    "file_manifest": {
+      "path": "proposal-files.json",
+      "bytes": 7694,
+      "sha256": "676b2e37635c7db49adace11106de9e423cebe7fb770b2699b3b237fc616bacf"
+    },
+    "author_verification": {
+      "path": "proposal-verification.json",
+      "bytes": 2172,
+      "sha256": "2c1fa8cdcb02b06437a4afdfbfae6161f588c18f16117ca258aa9d7a2149fc3b"
+    },
+    "files": [
+      {
+        "path": "conductor/tracks.md",
+        "before": {
+          "bytes": 43106,
+          "sha256": "7a0b67f6c54340dae22ebf6670e133b3631e514dbbdeba33fbae874b8d52a945",
+          "git_blob": "8769bbc9bf57d67e37ee0b79ca3c43567f011480"
+        },
+        "after": {
+          "bytes": 44242,
+          "sha256": "bdb2af42be680ab71ae9d9674d9bf563e791003cb24c97a8a9eb5c17d9c2fab5",
+          "git_blob": "9a4e7970c9f7b2838b488d91085b5542bb685934"
+        },
+        "checkbox_states_and_task_ids_unchanged": true,
+        "checkbox_first_lines_unchanged": true,
+        "explicit_parent_status_tokens_unchanged": true
+      },
+      {
+        "path": "conductor/tracks/t01-sources/plan.md",
+        "before": {
+          "bytes": 47320,
+          "sha256": "40a9d2d53cf114d1b6a287ca30fbced4a1b18081349463bfc7522955fdb24605",
+          "git_blob": "274daaab11187c4e2bbc9ab0e36d2a0a5e7625ba"
+        },
+        "after": {
+          "bytes": 49029,
+          "sha256": "5eda77030550668a6b54e0c993fe9664d13899c79bd2382abbca1ba44eba5917",
+          "git_blob": "2fe42da46435bee8b033d943298250ae0cd37736"
+        },
+        "checkbox_states_and_task_ids_unchanged": true,
+        "checkbox_first_lines_unchanged": true,
+        "explicit_parent_status_tokens_unchanged": true
+      },
+      {
+        "path": "conductor/tracks/t01-sources/index.md",
+        "before": {
+          "bytes": 4398,
+          "sha256": "a310afafbbc2d5c7d972b2eba36f64f7c2d3fee2d47f8bdcefb60ec8bec3d043",
+          "git_blob": "00aa4fc1431da12551c4c40ba45d11673832e164"
+        },
+        "after": {
+          "bytes": 5334,
+          "sha256": "32374b721651088b3dd6524ee473e49644b27fb04a2846df67acffcfb9dba8b6",
+          "git_blob": "88fe4d878afc976b4ea0addeff8185b9be0805d8"
+        },
+        "checkbox_states_and_task_ids_unchanged": true,
+        "checkbox_first_lines_unchanged": true,
+        "explicit_parent_status_tokens_unchanged": true
+      },
+      {
+        "path": "conductor/tracks/t07-backend-qualification/plan.md",
+        "before": {
+          "bytes": 64245,
+          "sha256": "8b963fe53d2ca0c08f935c83041121bbda0e8d0eb38c851726a9480e7a5ba4c2",
+          "git_blob": "719578a23ccaac3888e0bba049ceacf2387e32d4"
+        },
+        "after": {
+          "bytes": 65787,
+          "sha256": "3721d0c9928b0b0dbf0b6e500ee8c69dc7b83c7142b7477a02e8b93eb224a42b",
+          "git_blob": "e6210d98a3d02ddbd46bb6223412da0b6853ec97"
+        },
+        "checkbox_states_and_task_ids_unchanged": true,
+        "checkbox_first_lines_unchanged": true,
+        "explicit_parent_status_tokens_unchanged": true
+      },
+      {
+        "path": "conductor/tracks/t07-backend-qualification/selected-contract.md",
+        "before": {
+          "bytes": 25239,
+          "sha256": "ec9bddd511b77c34358d0c0aea9023e89c46f68560db546e22ade037e2d504f5",
+          "git_blob": "1a7ff6c2a0b7aebaa5e224d8c78121f546afcb3c"
+        },
+        "after": {
+          "bytes": 27128,
+          "sha256": "a4c40d7b3afb72f149b78ff5b557d9afb13619e77426cabbf9cf1d40d1420363",
+          "git_blob": "5d323c4a35b11060cd137cd32d9656e0e9993c86"
+        },
+        "checkbox_states_and_task_ids_unchanged": true,
+        "checkbox_first_lines_unchanged": true,
+        "explicit_parent_status_tokens_unchanged": true
+      },
+      {
+        "path": "conductor/tracks/v01-toxinology/plan.md",
+        "before": {
+          "bytes": 29311,
+          "sha256": "7b1a3edac901efd2214e1e99bbf8f7340c53a0c42416d385b0f2dbee430a1357",
+          "git_blob": "c64ed1140b67cff1a88bacf7c68adf9acb1e0cd2"
+        },
+        "after": {
+          "bytes": 30013,
+          "sha256": "6d25d87d6bbd1510b1b9d0888d174303e8d265b82d80422e824e416aa82cdc58",
+          "git_blob": "61d03f80aa79e1f994c353411979a3302bcb8faf"
+        },
+        "checkbox_states_and_task_ids_unchanged": true,
+        "checkbox_first_lines_unchanged": true,
+        "explicit_parent_status_tokens_unchanged": true
+      },
+      {
+        "path": "conductor/tracks/v01-toxinology/acquisition.md",
+        "before": {
+          "bytes": 25499,
+          "sha256": "f6050c50d92ad5cae908550e6551922e5b0864f9ae496f00d512c380e2121862",
+          "git_blob": "e4f02b3c7a1e09e85c56f00121bc2e6d45baa630"
+        },
+        "after": {
+          "bytes": 27011,
+          "sha256": "1d3b0a6a8fcb6d9aff175290ef09b68d80f0e748695879f44e226d7dc723875a",
+          "git_blob": "a6cee3d1cbddf988277ec7f705854236e191456c"
+        },
+        "checkbox_states_and_task_ids_unchanged": true,
+        "checkbox_first_lines_unchanged": true,
+        "explicit_parent_status_tokens_unchanged": true
+      },
+      {
+        "path": "conductor/tracks/v01-toxinology/sources.md",
+        "before": {
+          "bytes": 8388,
+          "sha256": "e6db95910042fd06885f3a0e0aafe15a24233a76d770b72838220e313cc664f4",
+          "git_blob": "dd87acf57dafdf447f8b0643831c28cc55a47cf5"
+        },
+        "after": {
+          "bytes": 9710,
+          "sha256": "68bcfd697f54d336990dae23916133f394ce3d43bf8aef809fa01b7114a09291",
+          "git_blob": "16b66c8f96c58d7d7d5a4bb367fceed5b502b176"
+        },
+        "checkbox_states_and_task_ids_unchanged": true,
+        "checkbox_first_lines_unchanged": true,
+        "explicit_parent_status_tokens_unchanged": true
+      },
+      {
+        "path": "conductor/tracks/t07-backend-qualification/index.md",
+        "before": {
+          "bytes": 1347,
+          "sha256": "9010f9d0b2d6402237fd0a0b75bd56796c869feeb89db75a458f16d47a25e39a",
+          "git_blob": "6297e981af0189fce1be91b5b6fc92ef8bf8208d"
+        },
+        "after": {
+          "bytes": 2305,
+          "sha256": "57588e983688690b3070aaebcf23d520380a0eb6516d5aca3050e76725e655c4",
+          "git_blob": "6e378102ed32e9255f6b32bcfdc96843f17472d2"
+        },
+        "checkbox_states_and_task_ids_unchanged": true,
+        "checkbox_first_lines_unchanged": true,
+        "explicit_parent_status_tokens_unchanged": true
+      },
+      {
+        "path": "conductor/tracks/v01-toxinology/index.md",
+        "before": {
+          "bytes": 1592,
+          "sha256": "41597480df87be06abcf2de4542ff9f329580289e0921b7b18e59a5ae4c7a3c3",
+          "git_blob": "29cdc80de24514f0df60ede4c32e9980c8af0541"
+        },
+        "after": {
+          "bytes": 2229,
+          "sha256": "bf08ec5970fb6a7c62f62eb5723f5d60efa898fdbdfcd3a214721cc6aafb170e",
+          "git_blob": "245114e17affb87caeecdceeadda0158a4987404"
+        },
+        "checkbox_states_and_task_ids_unchanged": true,
+        "checkbox_first_lines_unchanged": true,
+        "explicit_parent_status_tokens_unchanged": true
+      },
+      {
+        "path": "conductor/tracks/t02-kabuki/plan.md",
+        "before": {
+          "bytes": 17988,
+          "sha256": "e213e21428b8da7f17ebfd15e156e4b00b95492c344c2127f16035ce58b4c2f5",
+          "git_blob": "fe585c207b1d6b1420dfe028d45206805cbc271b"
+        },
+        "after": {
+          "bytes": 23727,
+          "sha256": "deacf777b9dd52429a6ea73410d54120d1b3f9d9ad9a619f7394560fcf419012",
+          "git_blob": "c441e134bbdeb97ebd5f04b3191947819315774f"
+        },
+        "checkbox_states_and_task_ids_unchanged": true,
+        "checkbox_first_lines_unchanged": false,
+        "explicit_parent_status_tokens_unchanged": true
+      },
+      {
+        "path": "conductor/tracks/t02-kabuki/index.md",
+        "before": {
+          "bytes": 300,
+          "sha256": "76f951f3c5199be3d5b04d2fabc962e4a76d91ad07977a50156c029839c1759b",
+          "git_blob": "78ddb4050f0075ffd094ea3c1fd75035c32cb6ab"
+        },
+        "after": {
+          "bytes": 1505,
+          "sha256": "e61b99218024ca263e7a6eb5cea867c1f980e3916fcd4a5bfba35213c0de88c0",
+          "git_blob": "d2db7e0a89e4833797f6ae4d766725123e1e11ab"
+        },
+        "checkbox_states_and_task_ids_unchanged": true,
+        "checkbox_first_lines_unchanged": true,
+        "explicit_parent_status_tokens_unchanged": true
+      }
+    ]
+  },
+  "candidate_graph": {
+    "repository_path": "conductor/dependencies.json",
+    "bytes": 65694,
+    "sha256": "02e79294f74661923e7129a270e84a573327665d42e1173f1dc0f6a3c9e6ba69",
+    "git_blob": "8e5b3590efa137a01f5def713dfd5974bd1b5e35",
+    "patch": {
+      "path": "conductor-current-facts-v2.patch",
+      "bytes": 55249,
+      "sha256": "e9d75172253f3baa6ab391c31329b3af1e02f6b2eea26a6d8543ea00fe81733a"
+    },
+    "changed_value_paths": [
+      "milestones/9/scope",
+      "milestones/11/scope",
+      "milestones/12/scope",
+      "milestones/13/scope",
+      "milestones/14/scope",
+      "milestones/23/scope",
+      "milestones/26/scope",
+      "milestones/34/scope",
+      "milestones/35/scope",
+      "external_gate_resolution/T09.raw_mirror"
+    ],
+    "62_milestone_structures_unchanged": true
+  },
+  "review_checks": {
+    "exact_document_bases_and_after_pins_verified": 12,
+    "document_checkboxes_states_and_ids_unchanged": 57,
+    "only_checkbox_first_line_wording_change": "T02.02; state and ID unchanged; current canonical unfrozen protocol wording",
+    "parent_scientific_dispositions_unchanged": true,
+    "T02_numbered_batches_byte_identical": true,
+    "all12_exact_patch_reconstructions_passed": true,
+    "all62_graph_milestone_structures_unchanged": true,
+    "exact_graph_patch_reconstruction_passed": true,
+    "public_document_evidence_files_rehashed": 13,
+    "new_document_relative_link_occurrences": 37,
+    "new_document_missing_targets_hash_bound": 4,
+    "new_graph_missing_targets_hash_bound": 5,
+    "scientific_or_private_data_tests_run": false,
+    "code_or_fullStrict_rerun": false
+  },
+  "evidence": [
+    {
+      "key": "primary_M_independent",
+      "repository_path": "research/qualification/selected40-primary-m-independent-review-v2-2026-12-10.json",
+      "bytes": 18334,
+      "sha256": "11d301c0dfa2d98d43ac76e78026fd3d6944f70cea267e1ab904c094a2ab5e83",
+      "actual_hash_and_size_match": true
+    },
+    {
+      "key": "failed_array_row",
+      "repository_path": "research/qualification/selected40-array-row-M-failed-attempt-2026-12-10.json",
+      "bytes": 2032,
+      "sha256": "56ef09a238bba16c86fdade040791aafe23611aec419135959bc3e2ac94cc9ef",
+      "actual_hash_and_size_match": true
+    },
+    {
+      "key": "PR200_receiving",
+      "repository_path": "research/qualification/pr200-main-publication-independent-receiving-2026-12-10.json",
+      "bytes": 24550,
+      "sha256": "a7f056b02a0f8afc61f8e3903d76a688d0242622f563b14d863632c3f959651b",
+      "actual_hash_and_size_match": true
+    },
+    {
+      "key": "component_adjudication",
+      "repository_path": "research/qualification/selected40-component-assay-adjudication-addendum-v2-2026-12-10.json",
+      "bytes": 15927,
+      "sha256": "14417864b5a450aa49fc433513c98567774a6a1fe76854b7675dc89b34209d25",
+      "actual_hash_and_size_match": true
+    },
+    {
+      "key": "QC_execution",
+      "repository_path": "research/qualification/t01-selected40-qc-execution-2026-12-10.json",
+      "bytes": 3447,
+      "sha256": "7f3615a696002a25b37e476c5d95f3c2aa4fb6e3a70ed6e94a9655de3ffa06c9",
+      "actual_hash_and_size_match": true
+    },
+    {
+      "key": "design_review",
+      "repository_path": "research/qualification/selected40-post-qc-design-independent-review-v2-2026-12-10.json",
+      "bytes": 12766,
+      "sha256": "98373532e3ff43a3a7e46bb99f4c04cf207ca35beb181e425f8790eeef9cd6d6",
+      "actual_hash_and_size_match": true
+    },
+    {
+      "key": "current_use",
+      "repository_path": "research/qualification/acquisition-admission-2026-12-08/institutional-current-use.json",
+      "bytes": 1311,
+      "sha256": "6e123e10d068c0ceffec0f2b13aae16a0c26b09441203bcbd672c482df4e16d8",
+      "actual_hash_and_size_match": true
+    },
+    {
+      "key": "T09_completion",
+      "repository_path": "research/qualification/t09-estate-schedule-2026-12-08.json",
+      "bytes": 13874,
+      "sha256": "8e3b9b9a8e9f42ea5a988e75fc4fea5edf1c2a5bc83634cb1b64a3d13f25e13a",
+      "actual_hash_and_size_match": true
+    },
+    {
+      "key": "canonical_PR201",
+      "repository_path": "research/qualification/t07-selected40-m-receiving-2026-12-10.json",
+      "bytes": 5251,
+      "sha256": "3f3eeb35d9a6d62212859c69f8d3a114602a4cf175781c7fc8219936e41d1bdc",
+      "source_revision": "7f454b3b81dbb7bee25e792eaa863920ec981ad0",
+      "git_blob": "fef24c2296aca9ee50603e8b5cb23d92d2f6590f",
+      "actual_hash_and_size_match": true
+    },
+    {
+      "key": "V01_PR197",
+      "repository_path": "research/qualification/v01-eatlas-event-source-2026-12-10.json",
+      "bytes": 14093,
+      "sha256": "eb81cf3ad1eb290dcb81eb8ff16c399786201f696ae6d61f94d2be21b5137531",
+      "source_revision": "bfd162669696fc4ea845ff0b5d13f53be1eb0ef3",
+      "git_blob": "d50f6fde9e4bb35e1df34b51f7ecd364f974ad44",
+      "actual_hash_and_size_match": true
+    },
+    {
+      "key": "PR195_main_receiving",
+      "repository_path": "verification-evidence/pr195-main-strict-receiving-2026-12-10.json",
+      "bytes": 1172,
+      "sha256": "e87718f286f7349ff8da32daa9bfe86d2cc0295a29b9d6fc11a947643ab785ac",
+      "actual_hash_and_size_match": true
+    },
+    {
+      "key": "fixed_column_LOO",
+      "repository_path": "research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.json",
+      "bytes": 16148,
+      "sha256": "099e137b8c6ea020abe83e65a7938f46d7559bb669e9346ddd79635c4ccbcafa",
+      "actual_hash_and_size_match": true
+    },
+    {
+      "key": "merged_N1",
+      "repository_path": "conductor/tracks/t07-backend-qualification/n1.md",
+      "source_revision": "7007811eab870dcc61aef0c093045e79de93a59d",
+      "bytes": 16818,
+      "sha256": "5b3bb321969a6391a1ccafc2d705045de0a1c02e0e6921a7b4f850fba8d6e548",
+      "git_blob": "9c5f9144a21f8dde25628f99c4590a3de6ad815e",
+      "actual_hash_and_size_match": true
+    }
+  ],
+  "graph_additional_evidence": {
+    "repository_path": "research/qualification/pr201-invocation-repair-independent-review-v2-2026-12-10.json",
+    "bytes": 23433,
+    "sha256": "1193a07507806e200132d2c8ae19d6881190279ed98536a14bad21705e928155"
+  },
+  "external_link_observation": {
+    "number": 202,
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head": "686b4decf864ca3d29c1ee5db23523b0b252cbbc",
+    "base": "7007811eab870dcc61aef0c093045e79de93a59d",
+    "html_url": "https://github.com/edithatogo/rare-venomics/pull/202",
+    "updated_at": "2026-12-10T07:21:55Z",
+    "method": "Independent read-only GitHub PR resource during this review; source/checks not rerun."
+  },
+  "findings": [
+    {
+      "id": "IR198-01",
+      "role_id": "R05",
+      "severity": "observation",
+      "status": "accepted",
+      "claim_or_check": "Exact bases, application and structural invariants",
+      "observation": "All twelve document before bytes match exact b2 and are unchanged from0fb; independent patch application reproduces every after byte. All57 checkbox states/task IDs and scientific parent dispositions remain. The one T02.02 first-line wording change is disclosed and corrects the already-frozen claim; its unchecked state is unchanged. T02 numbered execution batches are byte-identical. The graph changes exactly nine scope values and one T09 resolution; all62 milestone structures and every other graph value remain unchanged.",
+      "interpretation": "This is factual reconciliation of active prose; no milestone or dependency promotion.",
+      "recommended_action": "Integrate the exact owner-coordinated document and graph proposals; preserve both earlier proposal snapshots."
+    },
+    {
+      "id": "IR198-02",
+      "role_id": "R06",
+      "severity": "observation",
+      "status": "accepted",
+      "claim_or_check": "Actual receiving, failure retention and distinct M lineages",
+      "observation": "Completed selected40 QC and technical retention,17 preserved flags, primary M16,358,640 literal cells and817,932 audit rows are supported by the bound public records. b865/0fa/b62/bef receiving remains distinct from canonical2c115de6/b58b8eda declarations. Interrupted primary and array-row exit137 are retained, with no invented cause or claimed row-plus-column run on the b865 lineage.",
+      "interpretation": "Technical receiving is not scientific/sample admission or an effect result.",
+      "recommended_action": "Keep exact original receipts and separate candidate identities; do not relabel aggregate agreement as private-byte receiving."
+    },
+    {
+      "id": "IR198-03",
+      "role_id": "R04",
+      "severity": "observation",
+      "status": "accepted",
+      "claim_or_check": "LOO semantics and governing protocol",
+      "observation": "The earlier126-matrix diagnostic is explicitly level-rebuilding. The new099e137b addendum separately supports fixed-column readiness21/22,20/22,20/22 for discovery and18/18,17/18,17/18 for replication; all six full designs remain ready and discovery case estimability is22/22 for every model. Canonical merged prospective N1v1 bytes5b3bb321 are preserved; historicalv0.3 and the alternative proposal are not governing substitutes.",
+      "interpretation": "Rank fragility and contrast estimability are different checks. This documentation neither changes sample decisions nor freezes N1.",
+      "recommended_action": "Preserve both diagnostic receipts and their distinct column semantics; leave per-feature/effect qualification to its existing receiving gate."
+    },
+    {
+      "id": "IR198-04",
+      "role_id": "R06",
+      "severity": "observation",
+      "status": "accepted",
+      "claim_or_check": "Publication, source versions and permissions",
+      "observation": "The29 registered releases/204 declared objects/232 inventory records are not equated with fully acquiring29 datasets. AIHW table-only publication is distinguished from the held logo-bearing original. Expanded eAtlas1081/51 and historical-service265/48 records retain265 overlapping identifiers and816 additions without person/event independence claims. The original2017 workbook and separate forecasting input/rights limits remain bounded. Current-use determination and completed T09 route are received.",
+      "interpretation": "No new blanket institutional, credential or owner-device gate is introduced; source-specific and scientific conditions remain.",
+      "recommended_action": "Continue only the remaining concrete source/clinical and inferential work under these existing boundaries."
+    },
+    {
+      "id": "IR198-05",
+      "role_id": "R05",
+      "severity": "observation",
+      "status": "accepted",
+      "claim_or_check": "Merged implementation versus repaired-source qualification",
+      "observation": "Exact main700 retains all original owner6b source identities in the repaired-file map. PR201 is correctly described as merged, with independent invocation/transfer repairs and exact-source receiving still separate. PR202 was independently observed open/draft at686b4dec on700. Retained original-source invented qualification is not presented as repaired-source qualification or real-cohort admission.",
+      "interpretation": "Repository presence does not silently close the known invocation findings or authorize real effects.",
+      "recommended_action": "Receive the repaired exact source and applicable qualification through the existing PR202 path before inference; no competing implementation is proposed here."
+    },
+    {
+      "id": "IR198-06",
+      "role_id": "R06",
+      "severity": "observation",
+      "status": "integration_dependency",
+      "claim_or_check": "Evidence links outside the b2 base",
+      "observation": "The twelve documents have four new receipt targets absent from b2: primary M, failed row, PR200 publication and fixed-column LOO. Their actual public files match the explicit hashes. The graph also names the independent invocation-repair review1193a075 supplied through PR202. V01 and canonical N1 are already in b2.",
+      "interpretation": "These are known exact-byte handoff dependencies, not evidence that a new permission or scientific gate is missing.",
+      "recommended_action": "Include the four root-owned receipts and receive the PR202 review path at integration; do not leave dangling links or claim they were already present in the reviewed base."
+    }
+  ],
+  "attempted_falsification": "Compared actual Git base bytes and every after pin; replayed both exact patches; recursively checked graph leaf changes; compared all checkbox states/IDs and numbered batches; read every changed prose hunk and all nine changed graph scopes; checked thirteen evidence hashes and prospective link destinations; separated rebuilt/fixed column semantics and code merged/qualification states; compared main700 source hashes with the unrepaired owner mapping.",
+  "strongest_alternative_explanation": "Because scientific admission and N1 are still open, the old broad pending wording could appear defensible. It is inaccurate for already completed QC, no-fit primary M, registered publication and source-version receiving. The successor retains the unresolved scientific conditions while explicitly distinguishing completed technical scopes, lineage and historical diagnostics.",
+  "adversarial_findings": {
+    "unresolved_material_prose_or_graph_findings": 0,
+    "no_new_sample_or_scientific_admission_claim": true,
+    "known_code_findings_not_closed_by_this_review": true,
+    "known_future_receipt_integration_required": true
+  },
+  "decision": {
+    "documents": "accepted_for_exact_owner_handoff",
+    "graph": "accepted_for_exact_owner_handoff",
+    "material_blocking_findings": 0,
+    "integration_condition": "Carry the already hash-bound public receipt targets through the existing root/PR202 handoff; apply only the reviewed exact proposals or receive any changed bytes separately.",
+    "scientific_admission": false,
+    "sample_admission": false,
+    "n1_frozen": false,
+    "effects_fitted": false,
+    "source_review_repairs_declared_merged": false,
+    "hosted_or_fullStrict_acceptance_claimed": false
+  },
+  "decision_impact": "Makes active repo/Conductor prose current without altering57 task states,62 graph structures, source registry IDs, existing scientific choices or any executable/runtime bytes.",
+  "limitations": [
+    "One actual independent agent context reviewed the document/graph authors. This agent previously authored the underlying invocation repair and therefore does not claim independent rereview of that repair here; its separate design_review acceptance remains bound.",
+    "This review covers twelve active documents and the exact nine-scope/one-resolution graph proposal only. It does not accept all files in PR198, PR202, the complete repository, all29 dataset acquisitions or every historical scientific statement.",
+    "No code tests, fullStrict, hosted workflow, new source acquisition, clinical-row inspection, M opening, fitting or numerical replay was performed. Exact Git bytes, local document patch replay, public evidence hashes and prose consistency were checked.",
+    "The fixed-column calculation is received from the separately executed design_review addendum; this reviewer did not repeat its private matrix calculation or rejoin upstream source rows. Its sealed-design and no-M/no-effects limitations remain.",
+    "The four document receipt targets and additional graph repair-review target are not in exact b2; integration must carry their already frozen bytes through the existing owner paths.",
+    "No scientific/sample admission, N1 freeze, endpoint change, source-rights determination or current-base hosted acceptance is issued by this review.",
+    "Minor local reporting diagnostics are retained separately: one guessed metadata filename and one overbroad alphabetic qc-term pattern. Neither changed the candidate or qualified code/data."
+  ],
+  "not_applicable": {
+    "new_scientific_novelty_review": "No new scientific endpoint or novelty claim is introduced by these factual prose changes.",
+    "code_or_clinical_requalification": "No executable or clinical data change is under review."
+  },
+  "historical_proposals_preserved": {
+    "documents_0fb_patch_sha256": "08e9922dc6233b4f9073150e91782750853d0f6aa3cfb6382f7d203ec183877e",
+    "graph_previous_sha256": "f537e8d70a88e7b5b991348c6ad09d34fdf65ac390a2abe328b0902c00ad7163"
+  },
+  "supporting_records": [
+    {
+      "path": "base0fb-independent-structural-checks.json",
+      "bytes": 17054,
+      "sha256": "beaf622427e7bfe3a7be694ecb3ad2af7496d98b56dfc92515087f465eeaf509"
+    },
+    {
+      "path": "baseb2-independent-structural-checks.json",
+      "bytes": 29393,
+      "sha256": "8c861b95bd524d87b6c7489ddc89df001f9e4856a3ff3f8d4dcb8e26d2f3a339"
+    },
+    {
+      "path": "graph-v2-independent-structural-checks.json",
+      "bytes": 1213,
+      "sha256": "e5766601ac340fc47d7970b2945c2b67c1b848a64bd887bc9c79eeccf5327cff"
+    },
+    {
+      "path": "graph-v2-new-evidence-links.json",
+      "bytes": 2416,
+      "sha256": "37a3b85a1a8c70a22f14ccfe805d20f87dd315c0c2fc204a6851a68628a7b2ab"
+    },
+    {
+      "path": "merged201-unrepaired-source-observation.json",
+      "bytes": 2818,
+      "sha256": "87ceca898f42567a800d6b54fc8ecfabd11f0064d0e9319d17da61912cda0c9e"
+    },
+    {
+      "path": "pr202-integration-observation.json",
+      "bytes": 394,
+      "sha256": "9e9f96388371f7c462d0db99dd0c0505b154d523c184c41d5fb4b5de6a1f66f0"
+    },
+    {
+      "path": "baseb2-privacy-check-diagnostic.json",
+      "bytes": 406,
+      "sha256": "fa2d113364edbc8ed08edc5b733a4db629be58fa8b8e7733e2f482411ffb9608"
+    },
+    {
+      "path": "review-reporting-diagnostics.json",
+      "bytes": 719,
+      "sha256": "8917ff4da6ffad321ffcd10b813166e31a9d9d04294e4b5524d7bf703b8d32a3"
+    }
+  ],
+  "tracked_files_modified": [],
+  "remote_mutations": [],
+  "paired_markdown": "pr198-active-plan-graph-independent-review-v2-2026-12-10.md"
+}

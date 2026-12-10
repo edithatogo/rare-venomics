@@ -6,21 +6,24 @@ orthogonality, model-runtime, owner-device or scientific acceptance.**
 
 ## Source contract
 
-The [pinned release exporter](https://github.com/albert-ying/MethylGPT/blob/7b137f593caa941ee5b12b803ff98759c1d5c90c/methylgpt/export_release_ensemble_2026-10-04.py)
+The [pinned release
+exporter](https://github.com/albert-ying/MethylGPT/blob/7b137f593caa941ee5b12b803ff98759c1d5c90c/methylgpt/export_release_ensemble_2026-10-04.py)
 writes `core.npz` using `np.savez(mu=core.mu.numpy(), V=core.V.numpy(),
 lam=core.lam.numpy(), sigma2=np.float64(core.sigma2))`. The
-[pinned model class](https://github.com/albert-ying/MethylGPT/blob/7b137f593caa941ee5b12b803ff98759c1d5c90c/methylgpt/package/src/methylgpt/model.py)
+[pinned model
+class](https://github.com/albert-ying/MethylGPT/blob/7b137f593caa941ee5b12b803ff98759c1d5c90c/methylgpt/package/src/methylgpt/model.py)
 constructs float32 parameters and contiguous V. The public API constructor uses
 the stored sigma2; do not substitute the trace-based loader.
 
 | Member | Expected shape | Source-derived type |
-|---|---|---|
+| --- | --- | --- |
 | mu.npy | 49,156 | little-endian float32 |
 | V.npy | 49,156 by 1,536 | little-endian float32 |
 | lam.npy | 1,536 | little-endian float32 |
 | sigma2.npy | scalar | little-endian float64 |
 
-The exact source pin is in the [immutable release receipt](methylgpt-artifact-readiness-2026-11-29.json).
+The exact source pin is in the [immutable release
+receipt](methylgpt-artifact-readiness-2026-11-29.json).
 The supported header/layout is deliberately narrow: uncompressed NPY v1.0,
 C-order, four exact member names, no encryption, verified immutable private
 staging file. A layout change is a hold, not automatic compatibility. The

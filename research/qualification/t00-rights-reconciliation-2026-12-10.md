@@ -11,7 +11,8 @@ The [machine-readable receipt](t00-rights-reconciliation-2026-12-10.json)
 enumerates exactly that inventory and records the source of the decision.
 
 Do not reopen a general research-use permission or institutional gate for
-these registered uses. The [8 December institutional confirmation](acquisition-admission-2026-12-08/institutional-current-use.json)
+these registered uses. The [8 December institutional
+confirmation](acquisition-admission-2026-12-08/institutional-current-use.json)
 is already received. No new licence text or institutional document was
 inspected for this reconciliation. File acquisition, integrity, applicable
 controlled access, public artifact distribution, scientific eligibility,
@@ -51,7 +52,8 @@ PR #190 merged at the inspected revision. The source ledger registers 23
 inputs; the prior reconciliation verified 22. Wave 5 still requires an
 actual publication receipt. Preserve the in-flight receiving jobs
 [Strict](https://github.com/edithatogo/rare-venomics/actions/runs/48470172536)
-and [publisher](https://github.com/edithatogo/rare-venomics/actions/runs/48470172571).
+and
+[publisher](https://github.com/edithatogo/rare-venomics/actions/runs/48470172571).
 No new cohort has been admitted.
 
 Continue actual private selected-40 QC, assay adjudication, post-QC

@@ -2,12 +2,15 @@
 
 ## Decision
 
-The reviewed preservation plan has executed **all 16 registered input releases**.
+The reviewed preservation plan has executed **all 16 registered input
+releases**.
 The original three GEO archives remain verified; the completed addition contains
 **26 source/reference payloads (32,569,524 bytes)** and **five fresh catalogue
 tables (2,191,208 bytes)**. The existing catalogue adapter actually consumed the
-December snapshot. The [latest publication receipt](source-publication-attempt-3.json)
-and [completed bounded archive](../../../conductor/archive/t09_ready_source_preservation_20261208/index.md)
+December snapshot. The [latest publication
+receipt](source-publication-attempt-3.json)
+and [completed bounded
+archive](../../../conductor/archive/t09_ready_source_preservation_20261208/index.md)
 record the result. Full original-file acquisition across all 29 catalogue
 accessions and scientific admission remain incomplete. Current-use
 institutional determination is owner-confirmed and received; source evidence,
@@ -20,18 +23,46 @@ remains the sole mutable milestone record.
 
 Audited GitHub main: `652f78bdec2781545a9acdba6526ce3ab169d34e`,
 [PR #149](https://github.com/edithatogo/rare-venomics/pull/149).
-Actual [publication run 47860380862](https://github.com/edithatogo/rare-venomics/actions/runs/47860380862)
+Actual [publication run
+47860380862](https://github.com/edithatogo/rare-venomics/actions/runs/47860380862)
 and independent immutable Hub read-back establish:
 
-| Source or output | Actual completed scope |
-| --- | --- |
-| GEO originals | GSE97362, GSE116300 and GSE218186; all three original archives, 3,828,981,760 source bytes; release at `3e9eba78afc01860a424dda8032aa61b0c0c14f7` |
-| Synthetic T07 input | 28 selected native synthetic files, receiving contract and notice; release at `431a10a62c9ccaf34fa268907efa54284218daff` |
-| CPIC history | Two exact CC0 history/licence files and notice; release at `f0b716ea13225c37622028a948359acaba2f9bfc` |
-| Engineered lysosomal models | 13 exact CC BY 4.0 workbooks and attribution; release at `7329bfc92115991525eae2517f412a5956bebe53` |
-| Catalogue and V01 | Original immutable catalogue and four V01 public metadata/aggregate objects verified for reuse; V01 is not clinical event data |
-| Current notices | Exact-preimage replacement of the three registered notices, verified at `d942d13b421aa25b50903229aee1a19f8ecf4926` |
-| Engineering output | 20 verified objects at `ae04195dbe4dd5c8cb8c751a98a3d88fd5b2c37b`; two passed checks, 164 held scientific cells, zero failed cells |
+1. Source or output: GEO originals
+
+   Actual completed scope: GSE97362, GSE116300 and GSE218186; all three original
+   archives, 3,828,981,760 source bytes; release at
+   `3e9eba78afc01860a424dda8032aa61b0c0c14f7`
+
+2. Source or output: Synthetic T07 input
+
+   Actual completed scope: 28 selected native synthetic files, receiving
+   contract and notice; release at `431a10a62c9ccaf34fa268907efa54284218daff`
+
+3. Source or output: CPIC history
+
+   Actual completed scope: Two exact CC0 history/licence files and notice;
+   release at `f0b716ea13225c37622028a948359acaba2f9bfc`
+
+4. Source or output: Engineered lysosomal models
+
+   Actual completed scope: 13 exact CC BY 4.0 workbooks and attribution; release
+   at `7329bfc92115991525eae2517f412a5956bebe53`
+
+5. Source or output: Catalogue and V01
+
+   Actual completed scope: Original immutable catalogue and four V01 public
+   metadata/aggregate objects verified for reuse; V01 is not clinical event data
+
+6. Source or output: Current notices
+
+   Actual completed scope: Exact-preimage replacement of the three registered
+   notices, verified at `d942d13b421aa25b50903229aee1a19f8ecf4926`
+
+7. Source or output: Engineering output
+
+   Actual completed scope: 20 verified objects at
+   `ae04195dbe4dd5c8cb8c751a98a3d88fd5b2c37b`; two passed checks, 164 held
+   scientific cells, zero failed cells
 
 The notice revision in the publication receipt is authoritative. All release
 object counts include manifests, notices or provenance where applicable; they
@@ -50,7 +81,8 @@ schedule is configured, and repeated execution is proven idempotent.
 
 ## Fresh catalogue acquisition
 
-[Catalogue run 47859547649](https://github.com/edithatogo/rare-venomics/actions/runs/47859547649)
+[Catalogue run
+47859547649](https://github.com/edithatogo/rare-venomics/actions/runs/47859547649)
 completed 29/29 accessions and 114/114 requests with zero failed requests. Its
 retained, hash-verified tables contain 2,532 series-assay membership rows,
 2,465 distinct assay accessions and 4,514 file metadata rows. These are source
@@ -60,7 +92,8 @@ December projection is now preserved at immutable Hub revision
 received its four JSONL tables through the unchanged catalogue adapter; the
 November snapshot/result is preserved. The original acquisition receipt still
 reports publication and scientific admission false for its original attempt,
-while the [later transfer receipt](source-publication-attempt-3.json) independently
+while the [later transfer receipt](source-publication-attempt-3.json)
+independently
 establishes publication. Scientific admission remains false.
 
 The 29 accession dispositions are three registered original mirrors, 20
@@ -73,13 +106,17 @@ immutable read-back succeed.
 
 ## Received technical comparator and unchanged scientific holds
 
-[PR #107](https://github.com/edithatogo/rare-venomics/pull/107) had already passed
+[PR #107](https://github.com/edithatogo/rare-venomics/pull/107) had already
+passed
 its native MethylAid comparator and strict checks on the candidate and receiving
 main. The exact receiving runs are
-[native 47523134598](https://github.com/edithatogo/rare-venomics/actions/runs/47523134598)
-and [strict 47523134590](https://github.com/edithatogo/rare-venomics/actions/runs/47523134590).
+[native
+47523134598](https://github.com/edithatogo/rare-venomics/actions/runs/47523134598)
+and [strict
+47523134590](https://github.com/edithatogo/rare-venomics/actions/runs/47523134590).
 The current test blob is unchanged. Its previously pending narrative is
-superseded by the [received technical record](../t07-methylaid-comparator-2026-12-05.md).
+superseded by the [received technical
+record](../t07-methylaid-comparator-2026-12-05.md).
 No unchanged native workload needs to be rerun just to correct its status.
 
 There are still **257 held declarations, 84 review-scope exclusions and zero
@@ -97,14 +134,59 @@ separate; current-use institutional permission is owner-confirmed.
 
 ## Permissions and ownership
 
-| Required action | Observed permission or missing requirement | Owner and next action |
-| --- | --- | --- |
-| Reviewed GitHub changes | Repository access exists; protected merge checks apply | Integrator stages a PR and receives actual installed native-hook replay, strict, privacy, dependency and coverage checks on the current-base tree |
-| Selected public-source publication to the atlas | Trusted Publisher OIDC has actually succeeded | Existing T09 workflow; no new static HF token, blanket owner-device or blanket author-consent requirement |
-| Correct the canonical estate entry | Connector direct commit and PR creation both denied; supported browser fallback has no signed-in session | Credential operator supplies a route with write access to `datasets/edithatogo/dataset-estate-registry`, or applies the [validated single-row correction](estate-row-correction.json); other 78 entries stay unchanged |
-| Continue institutionally determined current use | Owner explicitly confirmed on 8 December 2026 that a determination exists and current use may continue | Received for current scope in the [owner confirmation](institutional-current-use.json) and [governance record](../../source-access-ethics.md); no new institutional permission request. Scientific admission still requires its exact source/QC/N1 evidence |
-| Resolve assay/control/age/independence holds | Missing source and scientific evidence, not API permission | T01 and T07 curate the exact selected cohorts and prospective policy; retain unresolved rows |
-| Expand additional sources | Exact file identity, byte pins and applicable source terms required | Existing source owners; PXD003403 legacy terms, controlled/gated sources and unknown file identities remain held only where relevant |
+1. Required action: Reviewed GitHub changes
+
+   Observed permission or missing requirement: Repository access exists;
+   protected merge checks apply
+
+   Owner and next action: Integrator stages a PR and receives actual installed
+   native-hook replay, strict, privacy, dependency and coverage checks on the
+   current-base tree
+
+2. Required action: Selected public-source publication to the atlas
+
+   Observed permission or missing requirement: Trusted Publisher OIDC has
+   actually succeeded
+
+   Owner and next action: Existing T09 workflow; no new static HF token, blanket
+   owner-device or blanket author-consent requirement
+
+3. Required action: Correct the canonical estate entry
+
+   Observed permission or missing requirement: Connector direct commit and PR
+   creation both denied; supported browser fallback has no signed-in session
+
+   Owner and next action: Credential operator supplies a route with write access
+   to `datasets/edithatogo/dataset-estate-registry`, or applies the [validated
+   single-row correction](estate-row-correction.json); other 78 entries stay
+   unchanged
+
+4. Required action: Continue institutionally determined current use
+
+   Observed permission or missing requirement: Owner explicitly confirmed on 8
+   December 2026 that a determination exists and current use may continue
+
+   Owner and next action: Received for current scope in the [owner
+   confirmation](institutional-current-use.json) and [governance
+   record](../../source-access-ethics.md); no new institutional permission
+   request. Scientific admission still requires its exact source/QC/N1 evidence
+
+5. Required action: Resolve assay/control/age/independence holds
+
+   Observed permission or missing requirement: Missing source and scientific
+   evidence, not API permission
+
+   Owner and next action: T01 and T07 curate the exact selected cohorts and
+   prospective policy; retain unresolved rows
+
+6. Required action: Expand additional sources
+
+   Observed permission or missing requirement: Exact file identity, byte pins
+   and applicable source terms required
+
+   Owner and next action: Existing source owners; PXD003403 legacy terms,
+   controlled/gated sources and unknown file identities remain held only where
+   relevant
 
 The estate's current main remains `bc551011281caabca9cc2d6e37a72459d8367242`.
 The prepared correction fixes the stale metadata-only status and old GitHub
@@ -115,7 +197,8 @@ The atlas publisher's separate OIDC route continues to work.
 
 ## Verification and engineering N2
 
-Exact audited main [Strict CI 47859547481](https://github.com/edithatogo/rare-venomics/actions/runs/47859547481)
+Exact audited main [Strict CI
+47859547481](https://github.com/edithatogo/rare-venomics/actions/runs/47859547481)
 passed all 34 checks, 302 harness tests and 84 publisher tests; changed-line
 coverage was 1,075/1,117 (96.24%). The independent local pre-change strict
 attempt failed because pinned native tools were missing and uv differed. Its
@@ -160,28 +243,63 @@ the MDPI-hosted supplement download raised HTTPError. Its [unaltered attempt
 summary](source-publication-attempt-1.json) records 23 of 24 source/reference
 payloads and 30,105,658 of 31,385,912 bytes preserved.
 
-| Source release | Actual first publication result | Immutable Hub revision |
-| --- | --- | --- |
-| Five additional lysosomal workbooks | Published and all eight release objects verified | `fbecec742ea103178a1bda566abd8ce4b357a4c2` |
-| Cellosaurus reference projection | Published and all four release objects verified | `9c81180159a93a42dc0749e2fcbf900627a8de46` |
-| Fifteen CPIC workbooks | Published and all 18 release objects verified | `8b5a7171c01bce155bcdcdfb62f2c034dd55fd6e` |
-| Two VenomSeq sources | Published and all five release objects verified | `937a6e71a15171dfdda8f566bb8d8222b68649d8` |
-| Original skin-study supplement ZIP | HTTPError; no source payload or release commit | None |
-| Current acquisition notices | Published and all five objects verified | `13aff0eae005a01fecae14c74e51c922e16a2ed7` |
+1. Source release: Five additional lysosomal workbooks
+
+   Actual first publication result: Published and all eight release objects
+   verified
+
+   Immutable Hub revision: `fbecec742ea103178a1bda566abd8ce4b357a4c2`
+
+2. Source release: Cellosaurus reference projection
+
+   Actual first publication result: Published and all four release objects
+   verified
+
+   Immutable Hub revision: `9c81180159a93a42dc0749e2fcbf900627a8de46`
+
+3. Source release: Fifteen CPIC workbooks
+
+   Actual first publication result: Published and all 18 release objects
+   verified
+
+   Immutable Hub revision: `8b5a7171c01bce155bcdcdfb62f2c034dd55fd6e`
+
+4. Source release: Two VenomSeq sources
+
+   Actual first publication result: Published and all five release objects
+   verified
+
+   Immutable Hub revision: `937a6e71a15171dfdda8f566bb8d8222b68649d8`
+
+5. Source release: Original skin-study supplement ZIP
+
+   Actual first publication result: HTTPError; no source payload or release
+   commit
+
+   Immutable Hub revision: None
+
+6. Source release: Current acquisition notices
+
+   Actual first publication result: Published and all five objects verified
+
+   Immutable Hub revision: `13aff0eae005a01fecae14c74e51c922e16a2ed7`
 
 The 20-object engineering bundle was separately verified at
-`fcf0d57612c7ccace7d49e684cf672ad06d5ff01`: two passed checks, 164 held scientific
+`fcf0d57612c7ccace7d49e684cf672ad06d5ff01`: two passed checks, 164 held
+scientific
 cells, zero failed cells. Successful output publication does not make the
 source-acquisition run successful. Its original inventory status complete
 means traversal completed: it contained 12 verified releases and one unavailable
 release. Actual immutable read-back corroborated 60 new/output objects.
 
 The workflow preserved only the HTTPError class; a separate bounded diagnostic
-observed HTTP 403 at the exact publisher source. The [source-recovery record](skin-source-recovery.json)
+observed HTTP 403 at the exact publisher source. The [source-recovery
+record](skin-source-recovery.json)
 identifies the official NCBI archive copy and verifies the same original ZIP
 size/SHA256 and extracted-PDF checksum. No byte pin is loosened. At this first
 attempt, the corrected locator still required hosted publication and immutable
-read-back. Both subsequently passed in [attempt 2](source-publication-attempt-2.json);
+read-back. Both subsequently passed in [attempt
+2](source-publication-attempt-2.json);
 the first failed attempt remains unchanged.
 
 ## Safe source-failure diagnostics
@@ -208,12 +326,14 @@ receiving-main verification. Actual source publication is retained separately
 in [attempt 2](source-publication-attempt-2.json).
 
 The additional inventory review found two ready source workbooks and the fresh
-metadata projection. The [PLOS acquisition receipt](plos-supplements-acquisition.json)
+metadata projection. The [PLOS acquisition
+receipt](plos-supplements-acquisition.json)
 records both original XLSX files, totalling 1,183,612 bytes, acquired through
 the existing downloader from official PMC objects with unchanged prior SHA256
 and size, matching provider MD5 and ZIP integrity checks. The original PLOS
 redirect attempts remain recorded; no redirect policy or source-byte pin was
-weakened. The [catalogue preparation receipt](catalogue-refresh-preparation.json)
+weakened. The [catalogue preparation
+receipt](catalogue-refresh-preparation.json)
 retains all five already acquired factual outputs (2,191,208 bytes) and their
 original receipt unchanged. The fixed catalogue adapter now selects the
 December snapshot; the original November registration/result is preserved.
@@ -242,7 +362,8 @@ The highest-value next admission increment remains GSE97362 discovery and the
 same-platform GSE116300 candidate replication. Reuse the existing
 [molecular decision](../t01-molecular-decision.md),
 [identity/covariate receipt](../t01-identity-covariates-2026-11-23.md),
-[collection-age reconciliation](../t01-discovery-age-reconciliation-2026-11-29.json)
+[collection-age
+reconciliation](../t01-discovery-age-reconciliation-2026-11-29.json)
 and [QC admission handoff](../t02-qc-admission-handoff-2026-12-05.md).
 Resolve the material blood-collection-age and control-age definitions,
 participant/specimen/family and control-overlap evidence, then justify the
@@ -257,7 +378,8 @@ request or by repeating unchanged synthetic tests.
 ## PR #151 actual receiving publication — 24 of 24 complete
 
 Receiving main `741b773` passed all 34 strict checks in run 47923076251.
-The subsequent [publication 47924139249](https://github.com/edithatogo/rare-venomics/actions/runs/47924139249)
+The subsequent [publication
+47924139249](https://github.com/edithatogo/rare-venomics/actions/runs/47924139249)
 succeeded. The [verified receipt](source-publication-attempt-2.json) records
 all 13 registered releases as remote-verified, zero unavailable, and the full
 selected five-source batch: **24 payloads, 31,385,912 bytes**.
@@ -282,18 +404,45 @@ read-back in [attempt 3](source-publication-attempt-3.json).
 current-base qualification and protected merge. All34 receiving-main checks
 passed in run 47925521343 before publication.
 
-[Publication 47926345010](https://github.com/edithatogo/rare-venomics/actions/runs/47926345010)
+[Publication
+47926345010](https://github.com/edithatogo/rare-venomics/actions/runs/47926345010)
 succeeded with **16 remote-verified input releases, zero unavailable and zero
 failed**. Historical reuse inputs verify at their declared earlier revisions.
 The [complete receiving receipt](source-publication-attempt-3.json) retains
 primary artifact SHA256, per-release hashes and actual consumer results.
 
-| Newly completed release | Immutable Hub revision | Verified envelope objects | Source payload scope |
-| --- | --- | ---: | --- |
-| PLOS supporting workbooks | `13a5cdc3876e59ce73ab02e351d333fdcad2cdcd` | 5 | 2 workbooks, 1,183,612 bytes |
-| December catalogue refresh | `6e3e8d4b8cb9cfe1e1b0ea52f36db51bcdb36a8d` | 9 | 5 factual tables, 2,191,208 bytes |
-| Current reconciliation notices | `0eaf8414cd5a21ae54c6e8a647c97a68b9867195` | 5 | 3 exact-preimage notice replacements plus generated records |
-| Engineering/reference output | `a01119a876ea86f4158726eabb7b85abea93fc13` | 20 | 2 passed checks, 164 held scientific cells, 0 failed |
+1. Newly completed release: PLOS supporting workbooks
+
+   Immutable Hub revision: `13a5cdc3876e59ce73ab02e351d333fdcad2cdcd`
+
+   Verified envelope objects: 5
+
+   Source payload scope: 2 workbooks, 1,183,612 bytes
+
+2. Newly completed release: December catalogue refresh
+
+   Immutable Hub revision: `6e3e8d4b8cb9cfe1e1b0ea52f36db51bcdb36a8d`
+
+   Verified envelope objects: 9
+
+   Source payload scope: 5 factual tables, 2,191,208 bytes
+
+3. Newly completed release: Current reconciliation notices
+
+   Immutable Hub revision: `0eaf8414cd5a21ae54c6e8a647c97a68b9867195`
+
+   Verified envelope objects: 5
+
+   Source payload scope: 3 exact-preimage notice replacements plus generated
+   records
+
+4. Newly completed release: Engineering/reference output
+
+   Immutable Hub revision: `a01119a876ea86f4158726eabb7b85abea93fc13`
+
+   Verified envelope objects: 20
+
+   Source payload scope: 2 passed checks, 164 held scientific cells, 0 failed
 
 The actual catalogue consumer used the December snapshot and reported 29
 datasets, 2,532 assay memberships, 4,514 file metadata rows and 114 request
@@ -312,6 +461,8 @@ receive the completed ready source selection and refreshed factual metadata.
 This closes the selected storage/receiving work, while preserving source
 failures, the complete held scientific family and earlier results. It does
 not supply a new statistical method, clinical finding, independent cohort or
-journal novelty. The [bounded increment is archived](../../../conductor/archive/t09_ready_source_preservation_20261208/index.md).
+journal novelty. The [bounded increment is
+archived](../../../conductor/archive/t09_ready_source_preservation_20261208/index.md).
 Full T09 remains open for the denied estate correction and actual observation
-of the configured scheduled trigger; scientific parent tracks and N1 remain open.
+of the configured scheduled trigger; scientific parent tracks and N1 remain
+open.

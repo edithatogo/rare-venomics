@@ -25,6 +25,7 @@ evidence for completed tasks. Follow the copied
 [general guide](code_styleguides/general.md) and central
 [scientific-native](https://github.com/edithatogo/repository-standards/blob/main/docs/scientific-native.md)
 and
-[Rust dependency](https://github.com/edithatogo/repository-standards/blob/main/docs/rust-dependency-selection-standard.md)
+[Rust
+dependency](https://github.com/edithatogo/repository-standards/blob/main/docs/rust-dependency-selection-standard.md)
 standards. The pinned Conductor distribution has no Rust-specific style asset;
 do not invent an upstream one.

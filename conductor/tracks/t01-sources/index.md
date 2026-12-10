@@ -2,9 +2,12 @@
 
 - [Specification](spec.md)
 - [Execution record](plan.md)
-- [Actual initial source receipt](../../../research/qualification/initial-source-receipt.md)
-- [T01a source/sample contract receipt](../../../research/qualification/t01-sample-contract-2026-11-22.md)
-- [Completed T01a increment](../../archive/t01a_sample_contract_20261123/index.md)
+- [Actual initial source
+  receipt](../../../research/qualification/initial-source-receipt.md)
+- [T01a source/sample contract
+  receipt](../../../research/qualification/t01-sample-contract-2026-11-22.md)
+- [Completed T01a
+  increment](../../archive/t01a_sample_contract_20261123/index.md)
 - [Project tracks](../../tracks.md)
 - [Human lysosomal omics discovery and methylation gap (T01.01b, 5 December
   2026)](../../../research/lysosomal-omics-discovery-2026-12-05.md) — bounded
@@ -54,11 +57,21 @@ adjudication](../../../research/qualification/selected40-component-assay-adjudic
 now retains all 40 for technical/design review, with zero holds or exclusions
 and all 17 numerical flags preserved. The [actual subsequent design
 review](../../../research/qualification/selected40-post-qc-design-independent-review-v2-2026-12-10.md)
-independently receives both primary designs and all primary leave-one-out
-checks; the Brazilian position sensitivities retain one nonestimable omission
-out of 18. Initial 23/17 adjudication and held design remain historical evidence.
-Actual private M-family receiving, selected-method qualification and N1 remain
-before scientific admission; broader source acquisition remains separate.
+independently receives both primary designs and the original rebuilt-level
+leave-one-out checks; those counts are not fixed-column readiness. The Brazilian
+position sensitivities retain one nonestimable omission out of 18. Initial 23/17 adjudication and held design remain historical evidence.
+The [actual primary no-fit M receiving](../../../research/qualification/selected40-primary-m-independent-review-v2-2026-12-10.json)
+is complete on the `b86587b0` / `0fa72b4d` decision/design lineage. The
+[separate array-row exit 137](../../../research/qualification/selected40-array-row-M-failed-attempt-2026-12-10.json)
+and interrupted primary attempt remain preserved; no row-plus-column job ran
+on this lineage. PR #201's separately declared `2c115de6` / `b58b8eda`
+candidates retain their own identities. Selected-method qualification and N1
+remain before scientific admission; broader source acquisition remains separate.
+The [separate fixed-column review](../../../research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.json)
+receives discovery readiness 21/22, 20/22, 20/22 and replication readiness
+18/18, 17/18, 17/18 for primary, row and row-plus-column respectively. Discovery
+case estimability remains 22/22 in each model; these structural limits do not
+change the frozen assay decisions.
 
 The [owner-confirmed research-use
 rights](../../../research/qualification/t00-rights-reconciliation-2026-12-10.md)
@@ -66,4 +79,9 @@ cover the existing 29-accession register. The institutional basis for current
 use is received. Source-specific access and public-distribution conditions
 retain their own scope.
 
-Updated 23 November 2026 Australia/Brisbane: completed T01a reconciles 235 + 44 + 62 public GEO assay records and supplies the tested local declaration-review command. All 341 actual assays remain held, with no independent-participant count inferred. All 34 combined strict checks and independent review passed before archive; the parent admission tasks remain open.
+Updated 23 November 2026 Australia/Brisbane: completed T01a reconciles 235 +
+44 + 62 public GEO assay records and supplies the tested local
+declaration-review command. All 341 actual assays remain held, with no
+independent-participant count inferred. All 34 combined strict checks and
+independent review passed before archive; the parent admission tasks remain
+open.

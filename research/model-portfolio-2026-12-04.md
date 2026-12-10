@@ -10,16 +10,55 @@ increment, not completed N0/N1, model execution or clinical acceptance.
 
 ## Portfolio disposition
 
-| Owner and milestone | Candidate and decision |
-| --- | --- |
-| V01.03 / V01.model_reference | Reconcile original MedGemma 1 checkpoint and branch; repository main searches found no named implementation. Do not assume original checkpoint or prior results. Complete the structured-only, deterministic and MedGemma 1 reference on eligible evidence. |
-| V01.03 / V01.model_successor | Compare MedGemma 1.5 (intermediate) and MedGemma 2 E4B (primary) on locked units. Consider 26B MoE only if meaningful and affordable. Separate matched general Gemma comparator, tool-use and quantisation arms. |
-| V01.06 / V01.therapeutic_evidence_model | TxGemma after the successor comparison: begin with grounded assessment of published treatment and safety evidence; a separate ordinary non-hazardous therapeutic safety benchmark is conditional on a supported task and independently verified labels. No drug/biomolecule design or experimental intervention. |
-| V01.03 / V01.model_synthesis | Comparative analysis, paired uncertainty, reviewer effort and N2. Include the therapeutic arm only if separately qualified; different endpoints are not pooled. |
-| T05 / T05.regulatory_model_eval | Existing AlphaGenome 1/2 human rare-disease regulatory model selection retained; no new implementation in T06. |
-| T05 / T05.structure_context | AlphaFold 3 only as conditional benign human rare-disease structural context; experimental references first. |
-| T06 | Preserve existing conventional descriptive N1 preparation and CellGemma skip for the inspected data. A newer model does not close a data or identifiability gap. |
-| V02 | Reuse validated extraction contracts for documented taxonomic and clinical facts, with source-specific requalification; not molecular prediction. |
+1. Owner and milestone: V01.03 / V01.model_reference
+
+   Candidate and decision: Reconcile original MedGemma 1 checkpoint and branch;
+   repository main searches found no named implementation. Do not assume
+   original checkpoint or prior results. Complete the structured-only,
+   deterministic and MedGemma 1 reference on eligible evidence.
+
+2. Owner and milestone: V01.03 / V01.model_successor
+
+   Candidate and decision: Compare MedGemma 1.5 (intermediate) and MedGemma 2
+   E4B (primary) on locked units. Consider 26B MoE only if meaningful and
+   affordable. Separate matched general Gemma comparator, tool-use and
+   quantisation arms.
+
+3. Owner and milestone: V01.06 / V01.therapeutic_evidence_model
+
+   Candidate and decision: TxGemma after the successor comparison: begin with
+   grounded assessment of published treatment and safety evidence; a separate
+   ordinary non-hazardous therapeutic safety benchmark is conditional on a
+   supported task and independently verified labels. No drug/biomolecule design
+   or experimental intervention.
+
+4. Owner and milestone: V01.03 / V01.model_synthesis
+
+   Candidate and decision: Comparative analysis, paired uncertainty, reviewer
+   effort and N2. Include the therapeutic arm only if separately qualified;
+   different endpoints are not pooled.
+
+5. Owner and milestone: T05 / T05.regulatory_model_eval
+
+   Candidate and decision: Existing AlphaGenome 1/2 human rare-disease
+   regulatory model selection retained; no new implementation in T06.
+
+6. Owner and milestone: T05 / T05.structure_context
+
+   Candidate and decision: AlphaFold 3 only as conditional benign human
+   rare-disease structural context; experimental references first.
+
+7. Owner and milestone: T06
+
+   Candidate and decision: Preserve existing conventional descriptive N1
+   preparation and CellGemma skip for the inspected data. A newer model does not
+   close a data or identifiability gap.
+
+8. Owner and milestone: V02
+
+   Candidate and decision: Reuse validated extraction contracts for documented
+   taxonomic and clinical facts, with source-specific requalification; not
+   molecular prediction.
 
 ## V01 clinical extraction: prospective evaluation sequence
 
@@ -75,7 +114,8 @@ exists, record benchmark-only/skip/hold. No 27B requirement.
 
 ## T05 model roles and rights
 
-Retain the [existing genomic and cell-response assessment](model-selection-2026-11-28.md).
+Retain the [existing genomic and cell-response
+assessment](model-selection-2026-11-28.md).
 AlphaGenome 2 adds cell-specific regulatory prediction; compare against the
 earlier model and measured human rare-disease evidence only when eligible,
 with the existing reference-build, mapping, condition and overlap rules.
@@ -107,7 +147,8 @@ precision and quantisation parameters, prompt/schema/retrieval version, seed,
 hardware/OS, code commit, run command, metrics/uncertainty and output hashes.
 Unknown revisions or missing receipts are holds, not successful qualification.
 Preserve output permissions and failed attempts. Retain N0/N1 before execution,
-N2 after results, N3 before submission. This dated assessment is not an N1 freeze.
+N2 after results, N3 before submission. This dated assessment is not an N1
+freeze.
 
 Existing [workflow](../conductor/workflow.md) and strict/native-hook checks
 apply to each bounded PR. Use GitHub-hosted CI only for small offline/synthetic
@@ -121,20 +162,28 @@ input/output contract and independently labelled reference justify it.
 
 ## Dated provider sources (accessed 4 December 2026)
 
-- [MedGemma 2 release and model card](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card)
-  and [technical announcement, 3 December](https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/).
-  Candidate gated checkpoints: [E4B](https://huggingface.co/google/medgemma-2-E4B-it)
+- [MedGemma 2 release and model
+  card](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card)
+  and [technical announcement, 3
+  December](https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/).
+  Candidate gated checkpoints:
+  [E4B](https://huggingface.co/google/medgemma-2-E4B-it)
   and [26B MoE](https://huggingface.co/google/medgemma-2-26B-A4B-it).
   Provider reports about 18 GB and 58 GB inference memory respectively in BF16;
   mixed-precision E4B about 4–5 GB. Verify actual device performance.
-- [TxGemma model card](https://developers.google.com/health-ai-developer-foundations/txgemma/model-card).
+- [TxGemma model
+  card](https://developers.google.com/health-ai-developer-foundations/txgemma/model-card).
   Health AI Developer Foundations terms and task-specific validation apply.
-- [AlphaGenome 2 announcement](https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/),
+- [AlphaGenome 2
+  announcement](https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/),
   [API source](https://github.com/google-deepmind/alphagenome),
-  [self-deployment documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/alphagenome-2-self-deployed).
+  [self-deployment
+  documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/alphagenome-2-self-deployed).
   Research only; retain existing terms review.
-- [AlphaFold 3 inference repository](https://github.com/google-deepmind/alphafold3)
-  and [model parameter terms](https://github.com/google-deepmind/alphafold3/blob/main/WEIGHTS_TERMS_OF_USE.md).
+- [AlphaFold 3 inference
+  repository](https://github.com/google-deepmind/alphafold3)
+  and [model parameter
+  terms](https://github.com/google-deepmind/alphafold3/blob/main/WEIGHTS_TERMS_OF_USE.md).
   Separate source-code, weight and output rights; no clinical approval.
 
 ## Receiving gates

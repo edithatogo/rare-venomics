@@ -29,7 +29,7 @@ jobs:
         with:
           persist-credentials: false
       # Accepted central gitlink and exact immutable-Markdown applicability.
-      - uses: edithatogo/repository-standards/.github/actions/universal-health@b1f868fb7cefa8021c1fa53a067e66be30df5288
+      - uses: edithatogo/repository-standards/.github/actions/universal-health@fa7e62a63b4b703fd98df248b8c226c163ec709c
         with:
           reviewed-gitlink: '.agents/plugins/conductor@6e8f9a860bcdd6a2c423473c12e745200688c633'
           reviewed-immutable-markdown: '.github/health-immutable-markdown.json'
@@ -57,8 +57,9 @@ jobs:
   opengrep-python:
     name: Python SAST qualification
     # Existing central provisional gate; not yet a branch-required context.
-    uses: edithatogo/repository-standards/.github/workflows/reusable-opengrep-sast.yml@32e2544bd6097713662168dd97ba19c784e5bde0
+    uses: edithatogo/repository-standards/.github/workflows/reusable-opengrep-sast.yml@fa7e62a63b4b703fd98df248b8c226c163ec709c
     with:
       source_path: tools/hf-release
+      reviewed_findings: .github/opengrep-reviewed-findings.json
     permissions:
       contents: read

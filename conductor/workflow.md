@@ -55,7 +55,8 @@
    on public hosted jobs, untrusted PR execution on personal machines, emulator
    substitution, paid runner or unobserved success claim.
 9. Before changing code and after each bounded increment, run
-   `uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py --deep`.
+   `uv run --project tools/hf-release --frozen --python 3.15.2 python
+   scripts/verify.py --deep`.
    Follow the [strict CI contract](../research/ci-plan.md) for initial tool
    installation, exact receipts, separate central privacy scanning and
    outstanding licence/provider/device gates. Missing or failed checks are not a
@@ -188,7 +189,8 @@ use the ordinary protected merge. Do not change repository approval policy,
 force a merge or assume an unobserved stack-aware API. Existing specialised
 scientific source and publication lanes remain separately scoped.
 
-The [CI contract](../research/ci-plan.md#4-december--conservative-change-aware-pr-verification-candidate)
+The [CI
+contract](../research/ci-plan.md#4-december--conservative-change-aware-pr-verification-candidate)
 adds a narrow planning-only PR mode; ordinary full verification remains the
 default. Required checks and real coverage reports remain present on every PR.
 Unknown, stacked or code changes receive the full suite. Record scope and

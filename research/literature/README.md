@@ -8,17 +8,72 @@ extracts are not committed.
 
 ## Files
 
-| File | Contents and evidence boundary |
-| --- | --- |
-| [PubMed searches](2026-11-22-pubmed-searches.json) | Three exact queries, query translations, warning lists, pagination receipts and citation metadata: 64 platform-comparison results, 3 accession-query results, 65 broad Kabuki/modelling results. All pages for these queries were retrieved; selected relevant studies received full-text checks. Counts are not counts of eligible datasets or a systematic-review result |
-| [OpenAlex seeds](2026-11-22-openalex-seeds.json) | Exact request URL, timestamp, HTTP 200 and ten DOI-resolved works. IDs support later citation tracing; this request did not execute a forward-citation census or establish dataset reuse |
-| [Study–dataset edges](2026-11-22-study-dataset-edges.json) | Living verified edge ledger: twenty-six studies, thirty-three verified generated/reanalysis/comparator/citation edges through 30 November, with the original parent/subseries, unresolved EPIC/E-Risk and date-conflict restrictions retained |
-| [Edge table](2026-11-22-study-dataset-edges.tsv) | The same thirty-three verified edges in a tabular interchange; the original 17-row baseline remains reconstructible using checked_on, and unresolved overlap remains separate |
-| [Europe PMC receipts](2026-11-22-europepmc-receipts.json) | Eight actual XML request outcomes: two HTTP 200, five HTTP 500, one timeout. Successful accession mentions are retained; full-text passages are omitted |
-| [23 November watch receipt](2026-11-23-watch.json) | Overlapping entry-date queries and exact accession checks, BioStudies and GEO metadata source responses, three new primary publications with four verified historical reuse edges, OpenAlex identifier crosswalk, limitations, and E0–E7 disposition |
-| [Paired-array addendum API receipts](2026-11-22-paired-addendum-api-receipts.json) | Fresh exact-ID/DOI lookups for Kandaswamy, Sugden and Cheung through PubMed, OpenAlex and Europe PMC; failed full-text calls and successful documented PMC AWS retrievals, with hashes, version metadata and limits |
-| [26 November V01 clinical reconciliation](2026-11-26-v01-reconciliation.json) | Twelve exact PubMed IDs resolved; bounded publication-level source designs, candidate overlap and explicit source access/rights holds. Reuses the receipt and edge conventions without altering Rare Disease records. No clinical admission, full systematic search or patient-level joins. |
-| [29 November V01 identification refinement](2026-11-29-v01-identification-refinement.json) | Full-source clarification of the two existing Thai reports: taxonomic resolution, identification coverage, reported cases versus pain-description denominators and possible overlap. The 26 November receipt remains unchanged; no patient dataset or clinical inference is admitted. |
+1. File: [PubMed searches](2026-11-22-pubmed-searches.json)
+
+   Contents and evidence boundary: Three exact queries, query translations,
+   warning lists, pagination receipts and citation metadata: 64
+   platform-comparison results, 3 accession-query results, 65 broad
+   Kabuki/modelling results. All pages for these queries were retrieved;
+   selected relevant studies received full-text checks. Counts are not counts of
+   eligible datasets or a systematic-review result
+
+2. File: [OpenAlex seeds](2026-11-22-openalex-seeds.json)
+
+   Contents and evidence boundary: Exact request URL, timestamp, HTTP 200 and
+   ten DOI-resolved works. IDs support later citation tracing; this request did
+   not execute a forward-citation census or establish dataset reuse
+
+3. File: [Study–dataset edges](2026-11-22-study-dataset-edges.json)
+
+   Contents and evidence boundary: Living verified edge ledger: twenty-six
+   studies, thirty-three verified generated/reanalysis/comparator/citation edges
+   through 30 November, with the original parent/subseries, unresolved
+   EPIC/E-Risk and date-conflict restrictions retained
+
+4. File: [Edge table](2026-11-22-study-dataset-edges.tsv)
+
+   Contents and evidence boundary: The same thirty-three verified edges in a
+   tabular interchange; the original 17-row baseline remains reconstructible
+   using checked_on, and unresolved overlap remains separate
+
+5. File: [Europe PMC receipts](2026-11-22-europepmc-receipts.json)
+
+   Contents and evidence boundary: Eight actual XML request outcomes: two HTTP
+   200, five HTTP 500, one timeout. Successful accession mentions are retained;
+   full-text passages are omitted
+
+6. File: [23 November watch receipt](2026-11-23-watch.json)
+
+   Contents and evidence boundary: Overlapping entry-date queries and exact
+   accession checks, BioStudies and GEO metadata source responses, three new
+   primary publications with four verified historical reuse edges, OpenAlex
+   identifier crosswalk, limitations, and E0–E7 disposition
+
+7. File: [Paired-array addendum API
+   receipts](2026-11-22-paired-addendum-api-receipts.json)
+
+   Contents and evidence boundary: Fresh exact-ID/DOI lookups for Kandaswamy,
+   Sugden and Cheung through PubMed, OpenAlex and Europe PMC; failed full-text
+   calls and successful documented PMC AWS retrievals, with hashes, version
+   metadata and limits
+
+8. File: [26 November V01 clinical
+   reconciliation](2026-11-26-v01-reconciliation.json)
+
+   Contents and evidence boundary: Twelve exact PubMed IDs resolved; bounded
+   publication-level source designs, candidate overlap and explicit source
+   access/rights holds. Reuses the receipt and edge conventions without altering
+   Rare Disease records. No clinical admission, full systematic search or
+   patient-level joins.
+
+9. File: [29 November V01 identification
+   refinement](2026-11-29-v01-identification-refinement.json)
+
+   Contents and evidence boundary: Full-source clarification of the two existing
+   Thai reports: taxonomic resolution, identification coverage, reported cases
+   versus pain-description denominators and possible overlap. The 26 November
+   receipt remains unchanged; no patient dataset or clinical inference is
+   admitted.
 
 ## How to extend the record
 

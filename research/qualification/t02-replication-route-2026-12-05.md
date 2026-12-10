@@ -21,17 +21,50 @@ CpGs, 32260 HM450-only and 863904 total EPIC CpGs. The current exact
 pinned InfiniumAnnotation tables declare HM450 v1.2 and EPIC v1 B5.
 Reconcile the counts, not the published rounded percentages:
 
-| Canonical CpG inventory | Published B2 comparison | Actual B5 census | B5 minus B2 |
-|---|---:|---:|---:|
-| HM450 total | 482421 | 482421 | 0 |
-| EPIC total | 863904 | 862927 | -977 |
-| Shared | 450161 | 449521 | -640 |
-| HM450 only | 32260 | 32900 | +640 |
-| EPIC only | 413743 | 413406 | -337 |
+1. Canonical CpG inventory: HM450 total
+
+   Published B2 comparison: 482421
+
+   Actual B5 census: 482421
+
+   B5 minus B2: 0
+
+2. Canonical CpG inventory: EPIC total
+
+   Published B2 comparison: 863904
+
+   Actual B5 census: 862927
+
+   B5 minus B2: -977
+
+3. Canonical CpG inventory: Shared
+
+   Published B2 comparison: 450161
+
+   Actual B5 census: 449521
+
+   B5 minus B2: -640
+
+4. Canonical CpG inventory: HM450 only
+
+   Published B2 comparison: 32260
+
+   Actual B5 census: 32900
+
+   B5 minus B2: +640
+
+5. Canonical CpG inventory: EPIC only
+
+   Published B2 comparison: 413743
+
+   Actual B5 census: 413406
+
+   B5 minus B2: -337
 
 HM450 and B2 EPIC-only totals are derived by addition/subtraction
 from the published counts. The [Illumina B5 release notes dated 13
-March 2020](https://emea.illumina.com/content/dam/illumina-support/documents/downloads/productfiles/methylationepic/infinium-methylationepic-v1-0-b5-customer-release-notes.pdf)
+March
+2020](https://emea.illumina.com/content/dam/illumina-support/documents/downloads/productfiles/methylationepic/infinium-methylationepic-v1-0-b5-customer-release-notes.pdf)
 document B3's removal of 977 loci following manufacturing changes,
 B4's formatting correction and B5's added 998-probe variability flag
 and hg38 coordinates. The extracted official PDF text was accessible;
@@ -50,8 +83,10 @@ measurement equivalence.
 - [Fortin et al. 2017](https://doi.org/10.1093/bioinformatics/btw691)
   established virtual-array harmonisation in minfi. The existing
   native SeSAMe route stays the first candidate. Inspected pinned
-  [SeSAMe 1.28.1 release source](https://github.com/bioc/sesame/blob/3fa12279a56279c9edf3a82fa9b646fb0e3abaef/DESCRIPTION)
-  and [mLiftOver/convertProbeID implementation](https://github.com/bioc/sesame/blob/3fa12279a56279c9edf3a82fa9b646fb0e3abaef/R/mLiftOver.R):
+  [SeSAMe 1.28.1 release
+  source](https://github.com/bioc/sesame/blob/3fa12279a56279c9edf3a82fa9b646fb0e3abaef/DESCRIPTION)
+  and [mLiftOver/convertProbeID
+  implementation](https://github.com/bioc/sesame/blob/3fa12279a56279c9edf3a82fa9b646fb0e3abaef/R/mLiftOver.R):
   use explicit source and target platforms, measured sites only,
   no imputation, and independently check exact mapping identities,
   no duplicates and common measured feature conservation. Numerical
@@ -59,8 +94,10 @@ measurement equivalence.
   not treat its full output length as a measured common denominator.
   Keep unavailable/masked entries out of the primary complete-case
   family. No joint training/test normalization or new mapping engine.
-- Existing [sesameData 1.28.0 manifest accessor](https://github.com/bioc/sesameData/blob/851657bc328e6c640fde671b4f7446586ef882c5/R/sesameData_getManifestGRanges.R)
-  and [SeSAMe recommended masks](https://github.com/bioc/sesame/blob/3fa12279a56279c9edf3a82fa9b646fb0e3abaef/R/mask.R)
+- Existing [sesameData 1.28.0 manifest
+  accessor](https://github.com/bioc/sesameData/blob/851657bc328e6c640fde671b4f7446586ef882c5/R/sesameData_getManifestGRanges.R)
+  and [SeSAMe recommended
+  masks](https://github.com/bioc/sesame/blob/3fa12279a56279c9edf3a82fa9b646fb0e3abaef/R/mask.R)
   provide the native EPIC reference route when the selected EPIC
   consumer is ready. Qualify actual versioned native asset bytes,
   mask names and memberships, exact observed axes, distinct
@@ -79,13 +116,43 @@ Series-level GEO metadata rechecked 5 December, no subject-level
 data or methylation values downloaded. Counts are source-reported
 design/assay counts, not admitted independent participants.
 
-| Source | Platform and source scope | Decision and unresolved gate |
-|---|---|---|
-| [GSE97362](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE97362) | GPL13534 HM450; 235 series records; prior source-qualified proposed discovery 11+11 | Preserve existing selected design and held source-age/control/independence issues. First E2 only after actual QC and all admission. |
-| [GSE116300](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE116300) | GPL13534 HM450; 44 deposited records; series design describes 48 including four synthetic methylation standards, six parental controls and nine age-matched controls | Prioritise qualification as same-platform biological E3 candidate. Exclude standards, parental controls and unsupported diagnoses from the primary unrelated case/native-control contrast unless a distinct prespecified design admits them. Do not infer the selected subject set or independence from counts. |
-| [GSE218186](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE218186) | GPL21145 EPIC v1; 62 records; published testing cohort 7 affected, 55 controls | Conditional cross-platform E3, not a mandatory prerequisite of HM450 E2 or same-platform E3. Require separately established biological independence, source/platform/manifest/mask/measurement, own controls, actual covariate/QC eligibility and prespecified transfer evaluation. |
+1. Source:
+   [GSE97362](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE97362)
 
-The source paper [Sobreira et al. 2017](https://doi.org/10.1038/s41431-017-0023-0)
+   Platform and source scope: GPL13534 HM450; 235 series records; prior
+   source-qualified proposed discovery 11+11
+
+   Decision and unresolved gate: Preserve existing selected design and held
+   source-age/control/independence issues. First E2 only after actual QC and all
+   admission.
+
+2. Source:
+   [GSE116300](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE116300)
+
+   Platform and source scope: GPL13534 HM450; 44 deposited records; series
+   design describes 48 including four synthetic methylation standards, six
+   parental controls and nine age-matched controls
+
+   Decision and unresolved gate: Prioritise qualification as same-platform
+   biological E3 candidate. Exclude standards, parental controls and unsupported
+   diagnoses from the primary unrelated case/native-control contrast unless a
+   distinct prespecified design admits them. Do not infer the selected subject
+   set or independence from counts.
+
+3. Source:
+   [GSE218186](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE218186)
+
+   Platform and source scope: GPL21145 EPIC v1; 62 records; published testing
+   cohort 7 affected, 55 controls
+
+   Decision and unresolved gate: Conditional cross-platform E3, not a mandatory
+   prerequisite of HM450 E2 or same-platform E3. Require separately established
+   biological independence, source/platform/manifest/mask/measurement, own
+   controls, actual covariate/QC eligibility and prespecified transfer
+   evaluation.
+
+The source paper [Sobreira et al.
+2017](https://doi.org/10.1038/s41431-017-0023-0)
 reports a minfi HM450 workflow, 36 samples in its 27-case/nine-control
 array comparison, synthetic standards, intensity checks, and exclusion
 of probes with detection p-values above 0.01 in any sample. Its case
@@ -107,7 +174,8 @@ The selected native fixture passed the corrected technical
 negative-control route but retained only 366397/408966
 (89.59%) of the fixed eligible denominator. The candidate 95% rule
 therefore still rejects it. The Sobreira paper's minfi probe-level
-rule and [established Bioconductor minfi workflow](https://bioconductor.posit.co/packages/3.20/workflows/vignettes/methylationArrayAnalysis/inst/doc/methylationArrayAnalysis.html)
+rule and [established Bioconductor minfi
+workflow](https://bioconductor.posit.co/packages/3.20/workflows/vignettes/methylationArrayAnalysis/inst/doc/methylationArrayAnalysis.html)
 do not validate an identical sample-level threshold for native
 pOOBAH, beads, masks and finite M values. Do not tune the threshold
 against the failed fixture or clinical effects. Before actual cohort

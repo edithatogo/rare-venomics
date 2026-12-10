@@ -26,15 +26,87 @@ The dependencies are scientific and operational: source eligibility, reference
 outputs, a defined consumer and then implementation changes. Optional ports do
 not become prerequisites merely because they appear earlier in a numbered list.
 
-| Stage / candidate | Bounded work needed | Acceptance before use | Dependency of P1? |
-| --- | --- | --- | --- |
-| **A. Source and method identity** | Pin actual repositories, software/annotation versions, supported methods, input rights and the reference procedure. Separate historical upstream evidence from this project's results | Source-bound records; full input/probe/sample identity; eligible intended use; unresolved conditions remain explicit | **Yes**, for the methods and data actually used; no new software required |
-| **B. Existing limma-core reference and consumer boundary** | Reuse its tests; make a small R generator independently runnable; share strict fixture-name checks; specify numerical input/output and add only missing validation/export | Existing and fresh independent references, moderated SE/CI consistency, rank/missingness/errors, full feature/FDR universe and consumer round trip | **No Rust dependency.** These gates apply if Rust supplies P1 estimates; the qualified R route can proceed |
-| **C. Existing SeSAMe2 CLI qualification** | Reuse its R drivers, exact public fixtures and versioned masks; assess the actual production export. Add a supported precision option only if the consumer needs it | Full intended probe universe and per-step results, missingness/QC, export→M-value→fixed-model checks and relevant device receipt | **No.** Conditional preprocessing alternative; retain the specified reference method |
-| **D. Existing data/ontology interfaces** | Preserve complete annotations; use existing Parquet/Arrow writers and, if selected, methylprep's documented Parquet export. Avoid a duplicate wrapper/exporter | IDs, types, nulls, units and provenance round-trip; negation/frequency retained even if a similarity library cannot use them | The **data contract** is required where used; a new library or wrapper is not |
-| **E. Small Rust IDAT reader** | Resolve provenance and reproduce parser findings first; then bounded length/offset checks, errors, channel handling and reference fixtures | Decoded address/mean/SD/bead-count agreement, malformed-input behaviour, exact supported platforms and licence decision | **No**; activate only for a real native consumer not served by a qualified reader/CLI |
-| **F. Narrow SeSAMe-rust core** | Implement only a selected, fixed preprocessing procedure and platforms after a feasibility decision | Independent per-step and end-to-end references, actual output interface, public-cohort replay and target-device qualification | **No**; conditional later work |
-| **G. DMR or probe-aware enrichment implementation** | First demonstrate a required method gap that an existing qualified package cannot reasonably fill | A complete method-specific oracle, bias/null checks, annotation/background semantics and downstream agreement | **No Rust dependency.** Retain the selected specialist reference; no generic substitute |
+1. Stage / candidate: **A. Source and method identity**
+
+   Bounded work needed: Pin actual repositories, software/annotation versions,
+   supported methods, input rights and the reference procedure. Separate
+   historical upstream evidence from this project's results
+
+   Acceptance before use: Source-bound records; full input/probe/sample
+   identity; eligible intended use; unresolved conditions remain explicit
+
+   Dependency of P1?: **Yes**, for the methods and data actually used; no new
+   software required
+
+2. Stage / candidate: **B. Existing limma-core reference and consumer boundary**
+
+   Bounded work needed: Reuse its tests; make a small R generator independently
+   runnable; share strict fixture-name checks; specify numerical input/output
+   and add only missing validation/export
+
+   Acceptance before use: Existing and fresh independent references, moderated
+   SE/CI consistency, rank/missingness/errors, full feature/FDR universe and
+   consumer round trip
+
+   Dependency of P1?: **No Rust dependency.** These gates apply if Rust supplies
+   P1 estimates; the qualified R route can proceed
+
+3. Stage / candidate: **C. Existing SeSAMe2 CLI qualification**
+
+   Bounded work needed: Reuse its R drivers, exact public fixtures and versioned
+   masks; assess the actual production export. Add a supported precision option
+   only if the consumer needs it
+
+   Acceptance before use: Full intended probe universe and per-step results,
+   missingness/QC, export→M-value→fixed-model checks and relevant device receipt
+
+   Dependency of P1?: **No.** Conditional preprocessing alternative; retain the
+   specified reference method
+
+4. Stage / candidate: **D. Existing data/ontology interfaces**
+
+   Bounded work needed: Preserve complete annotations; use existing
+   Parquet/Arrow writers and, if selected, methylprep's documented Parquet
+   export. Avoid a duplicate wrapper/exporter
+
+   Acceptance before use: IDs, types, nulls, units and provenance round-trip;
+   negation/frequency retained even if a similarity library cannot use them
+
+   Dependency of P1?: The **data contract** is required where used; a new
+   library or wrapper is not
+
+5. Stage / candidate: **E. Small Rust IDAT reader**
+
+   Bounded work needed: Resolve provenance and reproduce parser findings first;
+   then bounded length/offset checks, errors, channel handling and reference
+   fixtures
+
+   Acceptance before use: Decoded address/mean/SD/bead-count agreement,
+   malformed-input behaviour, exact supported platforms and licence decision
+
+   Dependency of P1?: **No**; activate only for a real native consumer not
+   served by a qualified reader/CLI
+
+6. Stage / candidate: **F. Narrow SeSAMe-rust core**
+
+   Bounded work needed: Implement only a selected, fixed preprocessing procedure
+   and platforms after a feasibility decision
+
+   Acceptance before use: Independent per-step and end-to-end references, actual
+   output interface, public-cohort replay and target-device qualification
+
+   Dependency of P1?: **No**; conditional later work
+
+7. Stage / candidate: **G. DMR or probe-aware enrichment implementation**
+
+   Bounded work needed: First demonstrate a required method gap that an existing
+   qualified package cannot reasonably fill
+
+   Acceptance before use: A complete method-specific oracle, bias/null checks,
+   annotation/background semantics and downstream agreement
+
+   Dependency of P1?: **No Rust dependency.** Retain the selected specialist
+   reference; no generic substitute
 
 **Recommended next engineering work:** build the defined production consumer on
 the completed limma fresh-reference and fixture-hygiene increments; qualify
@@ -70,13 +142,53 @@ cases, with 113 passing tests per suite. Both are reviewed and archived. Seven
 historical positional cases remain unqualified for named sample identity.
 Production consumer, official-device and methylation acceptance remain open.
 
-| Fork work | What to do | Why this is smaller than a port |
-| --- | --- | --- |
-| [LM01: reproducible baseline](https://github.com/edithatogo/limma-rust/blob/main/conductor/tracks/lm01_baseline_20261122/spec.md) | LM01a's public pinned R generator, synthetic references and supported error cases are complete. Remaining actual-device evidence and any separately required broader reference domain stay open | Reuse the completed generator and corpus; do not create a second reference framework |
-| [LM02: consumer contract](https://github.com/edithatogo/limma-rust/blob/main/conductor/tracks/lm02_consumer_20261122/spec.md) | LM02a's shared reader hygiene/fresh named checks are complete. Next define the production caller's ordered sample/feature/design/contrast contract, input/error domains and required existing quantities; keep the historical positional gap explicit | No new dataframe engine, generic backend abstraction or statistical algorithm is required |
-| [LM03: methylation admission](https://github.com/edithatogo/limma-rust/blob/main/conductor/tracks/lm03_methylation_20261122/spec.md) | Hold the processed M matrix, design, contrasts and feature universe fixed; compare effects, actual SE, df, variances, tails/FDR and missingness with an independent reference | Isolates the inference backend from preprocessing changes |
-| [LM04: conditional dependencies](https://github.com/edithatogo/limma-rust/blob/main/conductor/tracks/lm04_dependencies_20261122/spec.md) | Consider one replacement only for an observed maintenance problem or measured resource need; qualify all callers | Custom R-compatible code is not automatically redundant |
-| [LM05: conditional extensions](https://github.com/edithatogo/limma-rust/blob/main/conductor/tracks/lm05_extensions_20261122/spec.md) | Reuse or add one capability demanded by a named consumer | Weighted fitting, TREAT and camera require distinct method work; they are not routine interface additions |
+1. Fork work: [LM01: reproducible
+   baseline](https://github.com/edithatogo/limma-rust/blob/main/conductor/tracks/lm01_baseline_20261122/spec.md)
+
+   What to do: LM01a's public pinned R generator, synthetic references and
+   supported error cases are complete. Remaining actual-device evidence and any
+   separately required broader reference domain stay open
+
+   Why this is smaller than a port: Reuse the completed generator and corpus; do
+   not create a second reference framework
+
+2. Fork work: [LM02: consumer
+   contract](https://github.com/edithatogo/limma-rust/blob/main/conductor/tracks/lm02_consumer_20261122/spec.md)
+
+   What to do: LM02a's shared reader hygiene/fresh named checks are complete.
+   Next define the production caller's ordered sample/feature/design/contrast
+   contract, input/error domains and required existing quantities; keep the
+   historical positional gap explicit
+
+   Why this is smaller than a port: No new dataframe engine, generic backend
+   abstraction or statistical algorithm is required
+
+3. Fork work: [LM03: methylation
+   admission](https://github.com/edithatogo/limma-rust/blob/main/conductor/tracks/lm03_methylation_20261122/spec.md)
+
+   What to do: Hold the processed M matrix, design, contrasts and feature
+   universe fixed; compare effects, actual SE, df, variances, tails/FDR and
+   missingness with an independent reference
+
+   Why this is smaller than a port: Isolates the inference backend from
+   preprocessing changes
+
+4. Fork work: [LM04: conditional
+   dependencies](https://github.com/edithatogo/limma-rust/blob/main/conductor/tracks/lm04_dependencies_20261122/spec.md)
+
+   What to do: Consider one replacement only for an observed maintenance problem
+   or measured resource need; qualify all callers
+
+   Why this is smaller than a port: Custom R-compatible code is not
+   automatically redundant
+
+5. Fork work: [LM05: conditional
+   extensions](https://github.com/edithatogo/limma-rust/blob/main/conductor/tracks/lm05_extensions_20261122/spec.md)
+
+   What to do: Reuse or add one capability demanded by a named consumer
+
+   Why this is smaller than a port: Weighted fitting, TREAT and camera require
+   distinct method work; they are not routine interface additions
 
 Moderated standard error is already obtainable from
 `sqrt(s2_post) * stdev_unscaled`. Preserve the distinction from unscaled design
@@ -146,12 +258,38 @@ elapsed duration. A batch ends with an executable check, a review and either an
 archived result or a named blocker. Download/build/service queues vary; record
 actual wall-clock durations when run.
 
-| Scope | Agent work sequence | Completion boundary |
-| --- | --- | --- |
-| Existing IDAT reader conformance | Source/licence review → synthetic counterexamples → smallest fix → independent real-file replay → review/archive | Exact address/mean/SD/bead counts and defined failure behaviour; no preprocessing claim |
-| One-platform preprocessing prototype | Freeze reference and manifests → one preprocessing stage per reviewed batch → full chain/export comparison | A restricted prototype; no disease inference until accepted |
-| Research-qualified 450K + EPICv1 core | Reuse the one-platform stages → additional platform fixtures → missingness/QC/export checks → fixed downstream replay → official-device run | Independent per-stage and end-to-end evidence, including masks, axes, precision and failures |
-| Broader ecosystem | One demonstrated capability gap per separately specified batch | EPICv2/MSA, CNV, cell composition and specialised functions have separate oracles; no assumed complete parity |
+1. Scope: Existing IDAT reader conformance
+
+   Agent work sequence: Source/licence review → synthetic counterexamples →
+   smallest fix → independent real-file replay → review/archive
+
+   Completion boundary: Exact address/mean/SD/bead counts and defined failure
+   behaviour; no preprocessing claim
+
+2. Scope: One-platform preprocessing prototype
+
+   Agent work sequence: Freeze reference and manifests → one preprocessing stage
+   per reviewed batch → full chain/export comparison
+
+   Completion boundary: A restricted prototype; no disease inference until
+   accepted
+
+3. Scope: Research-qualified 450K + EPICv1 core
+
+   Agent work sequence: Reuse the one-platform stages → additional platform
+   fixtures → missingness/QC/export checks → fixed downstream replay →
+   official-device run
+
+   Completion boundary: Independent per-stage and end-to-end evidence, including
+   masks, axes, precision and failures
+
+4. Scope: Broader ecosystem
+
+   Agent work sequence: One demonstrated capability gap per separately specified
+   batch
+
+   Completion boundary: EPICv2/MSA, CNV, cell composition and specialised
+   functions have separate oracles; no assumed complete parity
 
 The duration and number of correction batches are **unmeasured** until
 performed. Prefer an existing suitable implementation when it removes a batch.
@@ -339,14 +477,58 @@ licensed references and explicitly cleared fixtures. Preserve
 annotation/manufacturer/third-party rights separately. No C code copied or
 translated by this increment.
 
-| Bounded stage | Reuse and difficulty | Exit evidence |
-| --- | --- | --- |
-| A: reader and ordered interchange | Low–moderate; use earlier Cyanea/idat-rs candidate review and checked parser; keep YAME CLI rather than port storage | Exact raw fields, red/green pairing, supported platforms, malformed input and licence/provenance |
-| B: CPU core for one HM450 contract | Moderate–high; implement independent signal representation, Q/C/D/P/B and QC with Rust-owned arrays, CPU FP64, Rayon only if needed | Exact named full-universe masks, controls, missingness, status/fallback, per-step outputs, precision/roundtrip, independent R and pinned C comparisons; no changed tolerance |
-| C: additional platforms and production | High; EPIC/EPICv2 separately, complete fixed downstream M-value/limma consumer | Versioned manifests/annotations, duplicates/collapse rules, platform-specific QC, exact exports and reference outcomes; no science admission merely from port |
-| D: optional GPU kernels | Moderate for isolated elementwise/reduction/count kernels, high for entire pipeline; profile CPU first | Actual useful end-to-end throughput after transfer/compile; exact discrete dispositions, independent numeric budgets, negative/edge cases; GPU optional, no fallback disguise |
-| E: optional TPU | High, separate execution adapter rather than native Rust backend assumption | Supported XLA operations/precision/device, padded/masked batch identity, no silent host fallback, exact count/decision and qualified continuous outputs, eligible actual resource/teardown evidence |
-| F: all remaining CLI features | Larger separate programme, e.g. CNV/CBS, VCF, imputation, liftover, calibration; no need for first consumer | Each named method, reference corpus and rights separately qualified |
+1. Bounded stage: A: reader and ordered interchange
+
+   Reuse and difficulty: Low–moderate; use earlier Cyanea/idat-rs candidate
+   review and checked parser; keep YAME CLI rather than port storage
+
+   Exit evidence: Exact raw fields, red/green pairing, supported platforms,
+   malformed input and licence/provenance
+
+2. Bounded stage: B: CPU core for one HM450 contract
+
+   Reuse and difficulty: Moderate–high; implement independent signal
+   representation, Q/C/D/P/B and QC with Rust-owned arrays, CPU FP64, Rayon only
+   if needed
+
+   Exit evidence: Exact named full-universe masks, controls, missingness,
+   status/fallback, per-step outputs, precision/roundtrip, independent R and
+   pinned C comparisons; no changed tolerance
+
+3. Bounded stage: C: additional platforms and production
+
+   Reuse and difficulty: High; EPIC/EPICv2 separately, complete fixed downstream
+   M-value/limma consumer
+
+   Exit evidence: Versioned manifests/annotations, duplicates/collapse rules,
+   platform-specific QC, exact exports and reference outcomes; no science
+   admission merely from port
+
+4. Bounded stage: D: optional GPU kernels
+
+   Reuse and difficulty: Moderate for isolated elementwise/reduction/count
+   kernels, high for entire pipeline; profile CPU first
+
+   Exit evidence: Actual useful end-to-end throughput after transfer/compile;
+   exact discrete dispositions, independent numeric budgets, negative/edge
+   cases; GPU optional, no fallback disguise
+
+5. Bounded stage: E: optional TPU
+
+   Reuse and difficulty: High, separate execution adapter rather than native
+   Rust backend assumption
+
+   Exit evidence: Supported XLA operations/precision/device, padded/masked batch
+   identity, no silent host fallback, exact count/decision and qualified
+   continuous outputs, eligible actual resource/teardown evidence
+
+6. Bounded stage: F: all remaining CLI features
+
+   Reuse and difficulty: Larger separate programme, e.g. CNV/CBS, VCF,
+   imputation, liftover, calibration; no need for first consumer
+
+   Exit evidence: Each named method, reference corpus and rights separately
+   qualified
 
 Prefer safe bounded CPU decoding/mapping and sample concurrency, then profile
 actual QCDPB stages (background collection, sorts/quantile/ECDF, Huber/normexp,
@@ -374,7 +556,8 @@ and [exact retained
 replay](qualification/sesame-accelerator-feasibility-2026-12-09/replay.py.txt),
 run locally using Python 3.13.5 and NumPy 2.3.5, no accelerator, no array data.
 Run
-`python research/qualification/sesame-accelerator-feasibility-2026-12-09/replay.py.txt`
+`python
+research/qualification/sesame-accelerator-feasibility-2026-12-09/replay.py.txt`
 in an isolated environment with those versions. This is an independent generic
 right-inclusive empirical CDF count diagnostic, not a SeSAMe implementation.
 Exact brute-force small cases and independent histogram/prefix-count versus

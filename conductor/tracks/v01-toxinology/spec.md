@@ -28,7 +28,8 @@ human-host susceptibility question. Existing V01 acceptance criteria continue
 to apply.
 
 Clinical source question 4 is the shared first candidate with V02. V01 remains
-the clinical analysis owner; V02 supplies the animal, venom and linkage evidence.
+the clinical analysis owner; V02 supplies the animal, venom and linkage
+evidence.
 Before execution, qualify the animal inputs and selected method, freeze one N1
 contract covering both contributions, and record one results receipt. These
 animal requirements apply when the selected question consumes V02 evidence.

@@ -140,7 +140,8 @@ Four evidence objects each require both `<name>_path` and `<name>_sha256`:
 
 - `protocol`: the frozen scientific protocol, including all planned model cells,
   effect/interpretation outcomes, source roles and limitations.
-- `review`: the actual independent N1 review and its resolution of mandatory gates.
+- `review`: the actual independent N1 review and its resolution of mandatory
+  gates.
 - `qualification`: the actual source-bound method/environment qualification
   record. A process double or test configuration is not qualification.
 - `candidate`: the complete successful private M receiving `receipt.local.json`
@@ -209,8 +210,10 @@ source/QC/adjudication/design provenance; it does not reopen unused upstream
 paths or require M reassembly solely because the later consumer changed.
 
 Every inference, transfer and independent export-receiving invocation requires
-caller-supplied `admission_sha256` and `n1_sha256` values, exposed by their Python
-CLIs as `--admission-sha256` and `--n1-sha256`. They must come from the independently
+caller-supplied `admission_sha256` and `n1_sha256` values,
+exposed by their Python
+CLIs as `--admission-sha256` and `--n1-sha256`. They must come from the
+independently
 frozen invocation record, not be recomputed from whichever governing files are
 present at invocation. Both Python and native R reject absent, malformed or
 mismatched expected hashes. The resolved launcher must match the identity in

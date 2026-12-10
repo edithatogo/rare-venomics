@@ -101,13 +101,85 @@ blocker. They are not a mandatory porting queue.
 
 ## Next executable batches
 
-| Batch / existing tasks | Required inputs and action | Output / pass criterion |
-| --- | --- | --- |
-| A: T07.02, choose the exact contract | Read the current MassDynamics-derived fork's LM01/LM02 receipts, `research/methylation-backend-audit.md` and `research/backend-replacement-policy.md`. Name the smallest supported preprocessing, fit, contrast, uncertainty and enrichment route; distinguish stages supplied by limma-rust from stages it does not implement. | Create `selected-contract.md` in this track with exact source commits, tools/commands, fixtures and independent reference; ID/shape/order, units, missingness/rank, weights/blocks, moderation/FDR family and tolerances; unsupported cases must reject. Declare Rust selected / held / qualified-reference route. No backend is accepted merely by this choice. |
-| B: T07.03, receive technical stage and synthetic consumer checks | Give the existing fork LM02 owner the precise batch-A fields/cases, rather than edit competing core paths. Receive the fork's strict local/hook and hosted results for the delivered source tree, including its named synthetic tests; run `uv run --locked python scripts/verify.py` if that evidence is absent or the source changes. Atlas must additionally run its own actual pinned receiving gate; a producer test result cannot substitute for it. Require exported scaled ordinary/moderated SE against the independent reference. Separately qualify the selected preprocessing/QC stage on unrelated technical/reference fixtures, including actual export precision and its applicable device evidence, before T01 uses it for sample QC. | Cleared `consumer-receipt.md` in this track, linking exact fork/stage source/fixture hashes, real commands/results, failed cases and outstanding LM02 limitations. Pass only for each supported boundary; historical positional fixtures alone do not prove named consumer identity. Do not transfer the unrelated sinmojito finding to this fork. |
-| C: T07.02b, freeze before disease-conditioned comparisons | Receive T01's selected cohort/admission and batch-A contract. Execute the current N0/N1 searches; freeze feature rules, estimands, splits, thresholds, technical/discovery tuning set and the reserved clinical replication boundary. | Versioned `n1.md` in this track with source/manifest hashes and the actual selected commands. No unresolved required gate or outcome-informed threshold change. Preserve the old version if a material method change requires requalification. |
-| D: T07.04, compare identical technical/discovery inputs | Run the batch-A commands against the exact same ordered M matrix, design, contrasts, masks and full feature universe under batch-C protocol. Check actual exports, not an internal higher-precision object. Preserve global moderation/FDR across any storage chunks. | Local `data/silver/backend-qualification/<contract-id>/` tables and a cleared numerical receipt with fieldwise comparisons, tolerances and failures. Require all contract cases and failure checks to pass; a scientifically different preprocessing method gets a method-comparison decision, not a parity label. |
-| E: T07.05 / .06, selected-workload execution qualification and handoff | Use a free standard GitHub-hosted runner for eligible workloads under the [execution route policy](../../../research/local-development.md). Record the actual selected workload, committed source, toolchain, inputs, job identity and resource evidence; use T00.08's official self-hosted workflow only for a documented target-device or other required fallback, and keep restricted human-level data out of public hosted jobs. Review A–D and the observed workload result. | `acceptance.md` in this track, naming selected / held / rejected stages and exact evidence links. Only accepted stages may feed T02/T03. A failed candidate leaves the separately qualified reference route available. |
+1. Batch / existing tasks: A: T07.02, choose the exact contract
+
+   Required inputs and action: Read the current MassDynamics-derived fork's
+   LM01/LM02 receipts, `research/methylation-backend-audit.md` and
+   `research/backend-replacement-policy.md`. Name the smallest supported
+   preprocessing, fit, contrast, uncertainty and enrichment route; distinguish
+   stages supplied by limma-rust from stages it does not implement.
+
+   Output / pass criterion: Create `selected-contract.md` in this track with
+   exact source commits, tools/commands, fixtures and independent reference;
+   ID/shape/order, units, missingness/rank, weights/blocks, moderation/FDR
+   family and tolerances; unsupported cases must reject. Declare Rust selected /
+   held / qualified-reference route. No backend is accepted merely by this
+   choice.
+
+2. Batch / existing tasks: B: T07.03, receive technical stage and synthetic
+   consumer checks
+
+   Required inputs and action: Give the existing fork LM02 owner the precise
+   batch-A fields/cases, rather than edit competing core paths. Receive the
+   fork's strict local/hook and hosted results for the delivered source tree,
+   including its named synthetic tests; run `uv run --locked python
+   scripts/verify.py` if that evidence is absent or the source changes. Atlas
+   must additionally run its own actual pinned receiving gate; a producer test
+   result cannot substitute for it. Require exported scaled ordinary/moderated
+   SE against the independent reference. Separately qualify the selected
+   preprocessing/QC stage on unrelated technical/reference fixtures, including
+   actual export precision and its applicable device evidence, before T01 uses
+   it for sample QC.
+
+   Output / pass criterion: Cleared `consumer-receipt.md` in this track, linking
+   exact fork/stage source/fixture hashes, real commands/results, failed cases
+   and outstanding LM02 limitations. Pass only for each supported boundary;
+   historical positional fixtures alone do not prove named consumer identity. Do
+   not transfer the unrelated sinmojito finding to this fork.
+
+3. Batch / existing tasks: C: T07.02b, freeze before disease-conditioned
+   comparisons
+
+   Required inputs and action: Receive T01's selected cohort/admission and
+   batch-A contract. Execute the current N0/N1 searches; freeze feature rules,
+   estimands, splits, thresholds, technical/discovery tuning set and the
+   reserved clinical replication boundary.
+
+   Output / pass criterion: Versioned `n1.md` in this track with source/manifest
+   hashes and the actual selected commands. No unresolved required gate or
+   outcome-informed threshold change. Preserve the old version if a material
+   method change requires requalification.
+
+4. Batch / existing tasks: D: T07.04, compare identical technical/discovery
+   inputs
+
+   Required inputs and action: Run the batch-A commands against the exact same
+   ordered M matrix, design, contrasts, masks and full feature universe under
+   batch-C protocol. Check actual exports, not an internal higher-precision
+   object. Preserve global moderation/FDR across any storage chunks.
+
+   Output / pass criterion: Local
+   `data/silver/backend-qualification/<contract-id>/` tables and a cleared
+   numerical receipt with fieldwise comparisons, tolerances and failures.
+   Require all contract cases and failure checks to pass; a scientifically
+   different preprocessing method gets a method-comparison decision, not a
+   parity label.
+
+5. Batch / existing tasks: E: T07.05 / .06, selected-workload execution
+   qualification and handoff
+
+   Required inputs and action: Use a free standard GitHub-hosted runner for
+   eligible workloads under the [execution route
+   policy](../../../research/local-development.md). Record the actual selected
+   workload, committed source, toolchain, inputs, job identity and resource
+   evidence; use T00.08's official self-hosted workflow only for a documented
+   target-device or other required fallback, and keep restricted human-level
+   data out of public hosted jobs. Review A–D and the observed workload result.
+
+   Output / pass criterion: `acceptance.md` in this track, naming selected /
+   held / rejected stages and exact evidence links. Only accepted stages may
+   feed T02/T03. A failed candidate leaves the separately qualified reference
+   route available.
 
 The bounded numerical part of A is now [specified](selected-contract.md). Its
 synthetic producer implementation remains with LM02's owner; atlas owns the
@@ -136,12 +208,14 @@ roadmap](../../../research/rust-port-roadmap.md).
 
 ## QC receiving follow-up — 23 November 2026
 
-The [executed T07c boundary](../../../research/qualification/t07-qc-2026-11-23.md)
+The [executed T07c
+boundary](../../../research/qualification/t07-qc-2026-11-23.md)
 checks all 65 native R QC metrics plus explicitly separate published-list GCT
 arithmetic. Four native fields differ at minimum beads zero; full QC parity
 remains held. All raw/QCD-stage p-value exports match across 486,427 ordered
 probes and both thread settings. The independent complete original bead audit
-passes. This resolves the absence of an executable receiving check and identifies
+passes. This resolves the absence of an executable receiving check and
+identifies
 the next method decision; it does not accept the scientific preprocessing route.
 
 The [native v2 decision](../../../research/native-qc-semantics.md) now selects
@@ -390,7 +464,7 @@ replication-region common-probe rules and N1 remain open.
 ### 27 November — current receiving and reference-only successor
 
 See the [native receiving and candidate
-receipt](../../../research/qualification/t07-native-reference-candidate.md#27-november--pr-27-receiving-reconciliation-and-full-eligible-reference-candidate). #27
+receipt][backend-native-candidate]. #27
 receiving-main passed; close T07.03g only. T07.03h is staged, not yet executed;
 use the existing native workflow and no new libraries. The next production
 input/output increment must exercise exact named sample, probe and design order,
@@ -419,8 +493,10 @@ active #42/#44 work.
 
 ### 29 November — recovered named-file and common-region consumer
 
-The original prepared consumer has been recovered with its exact recorded ZIP hash;
-see the [receiving record](../../../research/qualification/t07-native-reference-candidate.md#29-november--native-named-file-and-common-region-receiving).
+The original prepared consumer has been recovered with its exact recorded ZIP
+hash;
+see the [receiving
+record](../../../research/qualification/t07-native-reference-candidate.md#29-november--native-named-file-and-common-region-receiving).
 Receive it within T07.02/.03 on the repaired #52 baseline; its receiving-main
 run 46238666091 passed all 34 strict checks with a clean working tree.
 The code reads manifest-pinned synthetic M-value files, reconciles named axes,
@@ -436,7 +512,8 @@ without replacing an existing destination. The unrelated Toxinology consumers
 have no current need for this methylation-specific operation.
 
 Acceptance requires the actual native test, independent replay of retained
-artifacts, current-base installed-hook/strict/privacy/dependency/provider checks,
+artifacts, current-base installed-hook/strict/privacy/dependency/provider
+checks,
 and receiving-main verification. Record those observed results in the owning PR;
 preparation and passing Python arithmetic do not establish native acceptance.
 Keep T07.03h open until its full-reference output and receiving evidence are
@@ -446,12 +523,15 @@ N1 and E2/E3 retain their existing gates.
 
 ### 29 November 2026 — bounded reference and named-consumer receiving
 
-The [durable receiving receipt](../../../research/qualification/t07-native-named-receiving-2026-11-29.json)
-and [bounded archive](../../archive/t07_native_reference_consumer_20261129/index.md)
+The [durable receiving
+receipt](../../../research/qualification/t07-native-named-receiving-2026-11-29.json)
+and [bounded
+archive](../../archive/t07_native_reference_consumer_20261129/index.md)
 record PR #55 merged at `1a91b6568cdc63edfc27141c61b5e72d21571413`, with
 receiving-main strict
 [46244370507](https://github.com/edithatogo/rare-venomics/actions/runs/46244370507)
-and native [46244370477](https://github.com/edithatogo/rare-venomics/actions/runs/46244370477)
+and native
+[46244370477](https://github.com/edithatogo/rare-venomics/actions/runs/46244370477)
 passed and independently reviewed. These are the current receiving records;
 earlier dated pending and failed receipts remain historical.
 
@@ -492,7 +572,8 @@ and reserved replication effects. No scientific processing in this increment.
 
 ### 5 December — bounded native technical export receiving
 
-The [native QC receiving receipt](../../../research/qualification/t07-native-qc-receiving-2026-12-05.md)
+The [native QC receiving
+receipt](../../../research/qualification/t07-native-qc-receiving-2026-12-05.md)
 reuses the accepted #55 artifact and existing QC/verification helpers.
 The actual local full-sized technical replay reconciled 486427 rows,
 408966 fixed eligible, 366308 legacy and 366397 corrected valid, 89
@@ -527,7 +608,8 @@ evidence. Independent QC receiving and the full-sized invented
 408966-row, 22/36-sample M/design and whole-family native fit
 qualifications are complete at that scope. Do not repeat those
 unchanged workloads or treat them as production cohort ingestion.
-The [QC/admission handoff](../../../research/qualification/t02-qc-admission-handoff-2026-12-05.md)
+The [QC/admission
+handoff](../../../research/qualification/t02-qc-admission-handoff-2026-12-05.md)
 now distinguishes the actual 89.6517% detection-only and 89.5911%
 combined valid rates. The sample-policy hold cannot be resolved
 by relabelling the denominator or lowering the threshold to pass
@@ -567,7 +649,8 @@ receiving boundaries, and preserve separate source and publication gates.
 
 ### 7 December — research evidence envelope received through #140
 
-The [engineering receiving archive](../../archive/engineering_receiving_20261207/index.md)
+The [engineering receiving
+archive](../../archive/engineering_receiving_20261207/index.md)
 records the unchanged #141 envelope delivered through #140 and actual
 passing receiving-main verification. The existing run definition, attempt,
 result, parameters, environment and BPMN/Mermaid/lineage sources retain
@@ -579,8 +662,10 @@ source/institutional and N1 requirements remain open at their existing scope.
 
 ### 7 December — retained synthetic outputs and bounded acceptance
 
-The [retained-output successor](../../../research/qualification/t07-synthetic-native-acceptance-2026-12-07/README.md)
-and [dated review](../../../research/qualification/engineering-acceptance-2026-12-07.md)
+The [retained-output
+successor](../../../research/qualification/t07-synthetic-native-acceptance-2026-12-07/README.md)
+and [dated
+review](../../../research/qualification/engineering-acceptance-2026-12-07.md)
 preserve the selected 28 original synthetic files and complete Gold projection,
 including all held regions. This is an observed receiving replay, not a new R
 fit, production cohort or scientific admission. The earlier bundle remains
@@ -930,31 +1015,58 @@ separate decision.
 
 ## 10 December — control-informed adjudication and actual design received
 
-The [separately frozen assay addendum](../../../research/qualification/selected40-component-assay-adjudication-addendum-v2-2026-12-10.md)
+The [separately frozen assay
+addendum](../../../research/qualification/selected40-component-assay-adjudication-addendum-v2-2026-12-10.md)
 now retains all 40 assays for subsequent technical/design review, with zero
 holds or exclusions. All 17 original numerical flags and the initial 23/17
 review remain preserved. The independent decision uses native control
 responses and background separation, not a new numeric override, a 95%
 combined-valid-M gate or disease/design/effect consequences.
 
-The [direct original staining supplement](../../../research/qualification/selected-qc-2026-12-10-raw-staining-aggregate.json)
+The [direct original staining
+supplement](../../../research/qualification/selected-qc-2026-12-10-raw-staining-aggregate.json)
 received all 320 address-channel rows. All 44 native unavailable staining cells
 map to original Mean=0/NBeads=0; positive controls remain explicitly unavailable
 for 13 assays. No zero was imputed as a measured signal or conversion fraction.
 
-The [actual subsequent design invocation](../../../research/qualification/t01-component-post-qc-design-2026-12-10.json)
-exited zero. [Independent source and matrix receiving](../../../research/qualification/selected40-post-qc-design-independent-review-v2-2026-12-10.md)
+The [actual subsequent design
+invocation](../../../research/qualification/t01-component-post-qc-design-2026-12-10.json)
+exited zero. [Independent source and matrix
+receiving](../../../research/qualification/selected40-post-qc-design-independent-review-v2-2026-12-10.md)
 reconstructed all 126 full and leave-one-out matrices and matched every reported
-field. The 11+11 and 9+9 primary models have rank/residual-df 7/15 and 6/12;
-all 22 and 18 primary leave-one-out checks pass. Both Brazilian position
-sensitivities are full-sample ready but each retains one nonestimable omission
-out of 18. This limitation remains in the prospective method review.
+field. Those omission checks rebuilt observed factor levels. The 11+11 and 9+9
+full primary models have rank/residual-df 7/15 and 6/12; the original 22/22 and
+18/18 rebuilt-level primary readiness is not fixed-column readiness. Both
+Brazilian position sensitivities are full-sample ready but each retains one
+nonestimable omission out of 18. The separate fixed-column result below retains
+the additional discovery fragility without changing assay dispositions.
 
 [PR #195](https://github.com/edithatogo/rare-venomics/pull/195) is the sole
-private M/design implementation path after identical duplicate #196 was closed.
-Recreate the actual design against its integrated helper using the unchanged
-frozen assay decisions before one actual private M-family receiving run.
-Preserve all fixed-family rows and literal M/NA tokens in separate study
-bundles, with no effect fitting. Selected-method qualification, final dated N1
-and scientific/sample admission remain open. Initial adjudication and held
-design receipts are historical evidence, not overwritten decisions.
+accepted private M/design implementation path after identical duplicate #196
+was closed. The fresh integrated design `0fa72b4d` and primary no-fit M receipt
+`b62ca362` have now completed against the unchanged `b86587b0` assay decisions.
+[Independent receiving](../../../research/qualification/selected40-primary-m-independent-review-v2-2026-12-10.json)
+checked all 16,358,640 literal M/NA cells and 817,932 study-feature audit rows.
+
+The [independent fixed-column review](../../../research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.json)
+of the same six sealed `b86587b0` / `0fa72b4d` designs reports discovery
+readiness of 21/22 for primary and 20/22 for each position model; replication
+readiness is 18/18 for primary and 17/18 for each position model. The discovery
+case contrast remains estimable in all 22 omissions despite the rank failures.
+Exact rational and SVD checks agree across all 126 full/omission matrices.
+These are structural diagnostics, not effects or a new sample-exclusion rule.
+
+The interrupted first primary attempt and the later
+[array-row native exit 137](../../../research/qualification/selected40-array-row-M-failed-attempt-2026-12-10.json)
+remain preserved; no row-plus-column job ran on this lineage. Separately
+declared PR #201 candidates retain their own `2c115de6` / `b58b8eda`
+adjudication/design identities and are not substituted for this received run.
+PR #201 has since merged as `7007811e`; its inferential entrypoint retains the
+existing source-review repair and exact-source qualification findings. Method,
+scientific admission and N1 still precede actual effects.
+Selected-method qualification, final dated N1 and scientific/sample admission
+remain open. All 17 screening flags, the Brazilian 17/18 position-model
+leave-one-out limitation, and the initial adjudication/held design history
+remain unchanged; no effects were fitted.
+
+[backend-native-candidate]: ../../../research/qualification/t07-native-reference-candidate.md#27-november--pr-27-receiving-reconciliation-and-full-eligible-reference-candidate

@@ -72,16 +72,92 @@ metadata rather than the complete provider responses.
 
 ## Available evidence and limits
 
-| Source | Verified contribution | Disposition for the first comparison |
-| --- | --- | --- |
-| [Huynh et al., PMID 12492390](https://pubmed.ncbi.nlm.nih.gov/12492390/) | Blinded cnidome identification was matched to clinical findings. Thirty-nine samples were consistent with *Carukia barnesi*; the sole possible alternative remained ambiguous. | The study links skin material to clinical observations. The authors explicitly declined species-severity inference. No patient-linked animal life stage was established. |
-| [Carrette and Seymour, PMID 23508658](https://pubmed.ncbi.nlm.nih.gov/23508658/) | Full Methods reports 347 envenomations in Cairns during 1995 to 2007, refining the earlier abstract-only unknown total. Outcomes include symptoms, physiological measures and treatment requirements. | Onshore, island and reef categories describe geography. Inspected methods do not establish independent species or life-stage labels. The total is not an independent cohort increment. |
-| [eAtlas: existing V01 assessment](../../../research/qualification/v01-source-metadata-qc-2026-11-27.md) | Published dictionaries describe mixed sting/specimen records and fields including `SPECIES_NAME` and `NEMATO_SAMPLES`. | Field names do not establish completed identification or usable values. Original event bytes, overlap, clinical QC and applicable processing approval remain held. No event data were fetched here. |
-| [O'Hara et al., DOI 10.1016/j.toxicon.2026.109305](https://doi.org/10.1016/j.toxicon.2026.109305) | Venom composition was compared between polyps and newly detached medusae across temperatures. | Animal context only; human severity and adult sting outcomes were not measured. Underlying data remain on request. Direct publisher access returned 403; indexed metadata does not qualify the files. |
-| [UQ DOI 10.14264/89cc2ac](https://doi.org/10.14264/89cc2ac) | Crossref identifies Cebrina Nolan's PhD thesis on *Chironex* and *Carukia* venom. | Correct the earlier genome-deposit label to thesis. Underlying molecular accessions, artifacts, biological units and reuse conditions remain unverified. |
-| [*Morbakka*, PRJNA494059](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA494059); [*Alatina*, PRJNA312373](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA312373) | *Morbakka* has assembly context and pooled developmental samples. *Alatina* is transcriptomic: four tissues from one female and a larval pool from different females. | Reference context, without paired human outcomes. BioSamples and experiments are not independent animal counts. Preserve pooling, shared provenance, reused material and the relevant *Alatina* annotation correction. |
-| [*Bothrops atrox*, DOI 10.1371/journal.pntd.0008299](https://doi.org/10.1371/journal.pntd.0008299) | Fourteen selected culprit-venom/patient pairs provide a possible reproducibility benchmark; supporting files are listed. | Conditional benchmark with clinical observations. Files, identifiers, reuse and scientific suitability require admission. No paired animal genomes or delivered-dose measurement were established. |
-| [VenomSeq, GSE126575](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE126575) | Human IMR-32 cell responses to venoms from 25 species provide a possible experimental-response reference. | Cell-line observations cannot establish patient effects. Retain the existing V01/T06 source record; separate use requires a named consumer and qualification. |
+1. Source: [Huynh et al., PMID
+   12492390](https://pubmed.ncbi.nlm.nih.gov/12492390/)
+
+   Verified contribution: Blinded cnidome identification was matched to clinical
+   findings. Thirty-nine samples were consistent with *Carukia barnesi*; the
+   sole possible alternative remained ambiguous.
+
+   Disposition for the first comparison: The study links skin material to
+   clinical observations. The authors explicitly declined species-severity
+   inference. No patient-linked animal life stage was established.
+
+2. Source: [Carrette and Seymour, PMID
+   23508658](https://pubmed.ncbi.nlm.nih.gov/23508658/)
+
+   Verified contribution: Full Methods reports 347 envenomations in Cairns
+   during 1995 to 2007, refining the earlier abstract-only unknown total.
+   Outcomes include symptoms, physiological measures and treatment requirements.
+
+   Disposition for the first comparison: Onshore, island and reef categories
+   describe geography. Inspected methods do not establish independent species or
+   life-stage labels. The total is not an independent cohort increment.
+
+3. Source: [eAtlas: existing V01
+   assessment](../../../research/qualification/v01-source-metadata-qc-2026-11-27.md)
+
+   Verified contribution: Published dictionaries describe mixed sting/specimen
+   records and fields including `SPECIES_NAME` and `NEMATO_SAMPLES`.
+
+   Disposition for the first comparison: Field names do not establish completed
+   identification or usable values. Original event bytes, overlap, clinical QC
+   and applicable processing approval remain held. No event data were fetched
+   here.
+
+4. Source: [O'Hara et al., DOI
+   10.1016/j.toxicon.2026.109305](https://doi.org/10.1016/j.toxicon.2026.109305)
+
+   Verified contribution: Venom composition was compared between polyps and
+   newly detached medusae across temperatures.
+
+   Disposition for the first comparison: Animal context only; human severity and
+   adult sting outcomes were not measured. Underlying data remain on request.
+   Direct publisher access returned 403; indexed metadata does not qualify the
+   files.
+
+5. Source: [UQ DOI 10.14264/89cc2ac](https://doi.org/10.14264/89cc2ac)
+
+   Verified contribution: Crossref identifies Cebrina Nolan's PhD thesis on
+   *Chironex* and *Carukia* venom.
+
+   Disposition for the first comparison: Correct the earlier genome-deposit
+   label to thesis. Underlying molecular accessions, artifacts, biological units
+   and reuse conditions remain unverified.
+
+6. Source: [*Morbakka*,
+   PRJNA494059](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA494059);
+   [*Alatina*, PRJNA312373](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA312373)
+
+   Verified contribution: *Morbakka* has assembly context and pooled
+   developmental samples. *Alatina* is transcriptomic: four tissues from one
+   female and a larval pool from different females.
+
+   Disposition for the first comparison: Reference context, without paired human
+   outcomes. BioSamples and experiments are not independent animal counts.
+   Preserve pooling, shared provenance, reused material and the relevant
+   *Alatina* annotation correction.
+
+7. Source: [*Bothrops atrox*, DOI
+   10.1371/journal.pntd.0008299](https://doi.org/10.1371/journal.pntd.0008299)
+
+   Verified contribution: Fourteen selected culprit-venom/patient pairs provide
+   a possible reproducibility benchmark; supporting files are listed.
+
+   Disposition for the first comparison: Conditional benchmark with clinical
+   observations. Files, identifiers, reuse and scientific suitability require
+   admission. No paired animal genomes or delivered-dose measurement were
+   established.
+
+8. Source: [VenomSeq,
+   GSE126575](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE126575)
+
+   Verified contribution: Human IMR-32 cell responses to venoms from 25 species
+   provide a possible experimental-response reference.
+
+   Disposition for the first comparison: Cell-line observations cannot establish
+   patient effects. Retain the existing V01/T06 source record; separate use
+   requires a named consumer and qualification.
 
 ### Follow-up: identification and observation units
 

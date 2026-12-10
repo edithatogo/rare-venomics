@@ -4,5 +4,6 @@
 - [Executable batches](plan.md)
 - [Metadata](metadata.json)
 
-Parent [T07](../../tracks/t07-backend-qualification/index.md) retains full preprocessing,
+Parent [T07](../../tracks/t07-backend-qualification/index.md) retains full
+preprocessing,
 scientific and actual-device admission.

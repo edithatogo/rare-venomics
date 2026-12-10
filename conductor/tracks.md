@@ -4,22 +4,142 @@ Updated 8 December 2026. **Bounded executable work is recorded; complete
 scientific tracks are not claimed.** Stable track IDs are retained, but T07
 selection/qualification moves ahead of every consuming analysis.
 
-| Execution stage | Track / milestone | Requires | Current state |
-| --- | --- | --- | --- |
-| 1 | T00 context and source installation | Repository identity | Complete for project context and pinned source; host auto-activation unobserved |
-| 2a | T00 strict code qualification and native hooks | T00 context; pinned tools | Prior strict implementation is merged with main CI passing; native hooks are installed and each new candidate must pass its own full local/hosted gates |
-| 2b | T01 source discovery, terms and initial transfers | T00 context | Initial three archive checks and 29-accession rights review complete; broader intake continues |
-| 2c | T07 selected-method baseline | T00 context; named method; strict code checks for changes | Fork corpus, bounded native HM450/limma/enrichment, full HM450 reference/historical fields and synthetic named/common-region consumer received; governed production and scientific-method qualification remain open |
-| 2d | T00 hosted-first execution route / institutional route | Eligible free hosted workload; actual approved fallback only if necessary / institutional process | Current-use institutional determination is owner-confirmed on 8 December 2026; workload-specific source, method and route receipts remain separate |
-| 2e | T07 technical preprocessing acceptance | Selected contract, required reference assets, independent technical fixtures and applicable device receipt | Bounded Raw/Q, native QC v2/QCDPB and HM450 reference checks passed; scientific QC policies, governed cohort input, wider platform/gene/transcript qualification and actual-device evidence remain open; prior failures preserved |
-| 3 | T01 analysis admission | Exact cohort, controls, overlap, covariates, accepted technical preprocessing and applicable institutional determination | Pending; no dataset accepted for inference yet |
-| 4a | T07 protocol freeze | Data admission + selected method/independent reference contract | Pending; freeze N1 and protect clinical replication before numerical qualification |
-| 4b | T07 selected-method acceptance | Frozen protocol, independent consumer-contract evidence and actual selected-route workload qualification | Pending; qualify reference or Rust route using technical/discovery evidence |
-| 5 | T02 Kabuki E2/E3 | T01 admission + T07 accepted route + confirmation of frozen N1 | Lead question selected; source/covariate preparation executed; QC, production and N1 pending |
-| 6 | T03 focused cross-disease comparison | T02 reference + separately admitted disease cohorts + selected method + N1 | Planned |
-| 7 | T04 hierarchical model | Qualified independent disease effects/uncertainty from T03 + simplest baseline | Planned, conditional on adequate data |
-| Parallel later | T05 multimodal validation | Admitted modalities and actual pairing; T02/T03 outputs when testing those modules | Conditional; does not need T04 if no shared model is used |
-| Separate later | T06 genotype–toxin question | Quantitative disease/host/perturbation evidence and model identifiability | Conditional, not a prerequisite for the clinical paper |
+1. Execution stage: 1
+
+   Track / milestone: T00 context and source installation
+
+   Requires: Repository identity
+
+   Current state: Complete for project context and pinned source; host
+   auto-activation unobserved
+
+2. Execution stage: 2a
+
+   Track / milestone: T00 strict code qualification and native hooks
+
+   Requires: T00 context; pinned tools
+
+   Current state: Prior strict implementation is merged with main CI passing;
+   native hooks are installed and each new candidate must pass its own full
+   local/hosted gates
+
+3. Execution stage: 2b
+
+   Track / milestone: T01 source discovery, terms and initial transfers
+
+   Requires: T00 context
+
+   Current state: Initial three archive checks and 29-accession rights review
+   complete; broader intake continues
+
+4. Execution stage: 2c
+
+   Track / milestone: T07 selected-method baseline
+
+   Requires: T00 context; named method; strict code checks for changes
+
+   Current state: Fork corpus, bounded native HM450/limma/enrichment, full HM450
+   reference/historical fields and synthetic named/common-region consumer
+   received; governed production and scientific-method qualification remain open
+
+5. Execution stage: 2d
+
+   Track / milestone: T00 hosted-first execution route / institutional route
+
+   Requires: Eligible free hosted workload; actual approved fallback only if
+   necessary / institutional process
+
+   Current state: Current-use institutional determination is owner-confirmed on
+   8 December 2026; workload-specific source, method and route receipts remain
+   separate
+
+6. Execution stage: 2e
+
+   Track / milestone: T07 technical preprocessing acceptance
+
+   Requires: Selected contract, required reference assets, independent technical
+   fixtures and applicable device receipt
+
+   Current state: Bounded native/reference checks, actual selected40 QC,
+   independent technical adjudication and primary no-fit M receiving are
+   complete at their stated scopes. Scientific method/admission, wider
+   platform/consumer qualification and N1 remain open; device acceptance is
+   required only for a workload that selects that route. Prior failures remain
+   preserved
+
+7. Execution stage: 3
+
+   Track / milestone: T01 analysis admission
+
+   Requires: Exact cohort, controls, overlap, covariates, accepted technical
+   preprocessing and applicable institutional determination
+
+   Current state: Pending; no dataset accepted for inference yet
+
+8. Execution stage: 4a
+
+   Track / milestone: T07 protocol freeze
+
+   Requires: Data admission + selected method/independent reference contract
+
+   Current state: Pending; freeze N1 and protect clinical replication before
+   numerical qualification
+
+9. Execution stage: 4b
+
+   Track / milestone: T07 selected-method acceptance
+
+   Requires: Frozen protocol, independent consumer-contract evidence and actual
+   selected-route workload qualification
+
+   Current state: Pending; qualify reference or Rust route using
+   technical/discovery evidence
+
+10. Execution stage: 5
+
+    Track / milestone: T02 Kabuki E2/E3
+
+    Requires: T01 admission + T07 accepted route + confirmation of frozen N1
+
+    Current state: Lead question selected; source/covariate preparation,
+    selected40 QC/adjudication and primary no-fit M receiving completed.
+    Scientific method/admission, E2/E3 production effects and N1 remain pending
+
+11. Execution stage: 6
+
+    Track / milestone: T03 focused cross-disease comparison
+
+    Requires: T02 reference + separately admitted disease cohorts + selected
+    method + N1
+
+    Current state: Planned
+
+12. Execution stage: 7
+
+    Track / milestone: T04 hierarchical model
+
+    Requires: Qualified independent disease effects/uncertainty from T03 +
+    simplest baseline
+
+    Current state: Planned, conditional on adequate data
+
+13. Execution stage: Parallel later
+
+    Track / milestone: T05 multimodal validation
+
+    Requires: Admitted modalities and actual pairing; T02/T03 outputs when
+    testing those modules
+
+    Current state: Conditional; does not need T04 if no shared model is used
+
+14. Execution stage: Separate later
+
+    Track / milestone: T06 genotype–toxin question
+
+    Requires: Quantitative disease/host/perturbation evidence and model
+    identifiability
+
+    Current state: Conditional, not a prerequisite for the clinical paper
 
 See [dependencies.json](dependencies.json) for task-level prerequisites and
 [setup receipt](../research/qualification/setup-receipt.md) for what was
@@ -40,11 +160,13 @@ remain separately gated. See the machine-readable dependency entries and plan.
 [V01 — source reconciliation and incremental clinical
 information](tracks/v01-toxinology/index.md)
 ([issue #30](https://github.com/edithatogo/rare-omics-atlas/issues/30)) is **in
-progress for metadata intake; clinical analysis not executed**. Next acquisition
-target is actual original/expanded eAtlas retrieval, followed by descriptive
-quality and overlap assessment. The current-use institutional determination is
-received; method qualification, source/clinical QC, N0/N1 and the qualified
-workload route still precede inference. T06 remains the existing cross-stream
+progress for source/clinical QC; clinical analysis not executed**. The expanded
+eAtlas archive and historical public-service projection have completed
+[structural/version receiving](../research/qualification/v01-eatlas-event-source-2026-12-10.json).
+Original October 2017 workbook bytes and separate forecasting inputs remain unresolved;
+record counts do not establish independent people/events. Current-use
+institutional determination is received; method qualification, clinical-unit
+QC, N0/N1 and applicable workload evidence still precede inference. T06 remains the existing cross-stream
 bridge, not a duplicate. T00/T08/T09 shared capabilities apply where relevant;
 no dependency on the rare-disease methylation-specific scientific gates. Keep
 existing execution priority for T01/T07/T02. Machine-readable V01 entries retain
@@ -55,11 +177,14 @@ explicit holds. V01 metadata publication is independent of clinical inference.
 
 ## Comparative Venomics
 
-[V02: animal variation, venom evidence and clinical linkage](tracks/v02-comparative-venomics/index.md)
+[V02: animal variation, venom evidence and clinical
+linkage](tracks/v02-comparative-venomics/index.md)
 is the third scientific stream authorised on 29 November 2026. Its
 [source-feasibility assessment](tracks/v02-comparative-venomics/feasibility.md)
-and bounded offline metadata replay are [accepted and archived](archive/v02_source_feasibility_20261129/index.md).
-The nine-source register supports narrowing source work while holding the proposed
+and bounded offline metadata replay are [accepted and
+archived](archive/v02_source_feasibility_20261129/index.md).
+The nine-source register supports narrowing source work while holding the
+proposed
 Irukandji comparison. Animal source admission, clinical
 N1 and results remain pending. V01 owns clinical
 records and outcomes; T06 owns the conditional host-susceptibility question.
@@ -141,22 +266,22 @@ V01 prerequisites, animal evidence and appropriate device acceptance. See the
   the parent method remain open.
 - Completed: [T08 API catalogue](archive/t08_catalogue_20261122/index.md),
   independently reviewed and archived before T09.
-- Next: first receive native GSE97362 11+11 discovery cases/controls, using the
-  original study’s molecular diagnoses, exact source joins and established
-  pre-QC design; resolve only material dependence and control provenance. Use
-  the established R/Bioconductor reference route and preserve actual QC,
-  institutional and applicable device gates. E2/E3 are the first scientific
-  priority, not a variant-reclassification project or optional C/Rust port.
-  GSE116300 and GSE218186 are separate candidate replication studies. See
-  [receiving
-  issue #15](https://github.com/edithatogo/rare-omics-atlas/issues/15) and [24
-  November first-science
-  receipt](../research/qualification/t01-first-science-2026-11-24.md). Retain
-  the 257 held, 84 review-scope exclusions and zero ready/admitted declarations
-  until actual structural replay. The [molecular decision
-  replay](../research/qualification/t01-molecular-decision.md) supplies an
-  auditable source-specific policy and unchanged structural manifest; actual
-  source/CI receipts required.
+- Next: receive the remaining selected-method/scientific admission and N1
+  decisions from the completed source, selected40 QC/adjudication, design and
+  [primary no-fit M evidence](../research/qualification/selected40-primary-m-independent-review-v2-2026-12-10.json).
+  Preserve the `b86587b0` / `0fa72b4d` lineage, its interrupted primary attempt
+  and [array-row exit 137](../research/qualification/selected40-array-row-M-failed-attempt-2026-12-10.json);
+  no row-plus-column job ran on it. Separately declared PR #201 candidates keep
+  `2c115de6` / `b58b8eda`; PR #201 has merged as `7007811e`, but existing
+  method/admission and N1 gates still precede effects. All 17 flags remain.
+  The [separate fixed-column review](../research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.json)
+  records discovery readiness 21/22, 20/22, 20/22 and replication readiness
+  18/18, 17/18, 17/18; the original rebuilt-level diagnostics remain historical.
+  Discovery case estimability stays 22/22 in each model; no assay exclusion follows.
+  E2/E3 are the first scientific priority;
+  optional ports and unneeded additional sources do not block it. The historical
+  341-assay dispositions remain 257 held / 84 scope-excluded / zero scientifically
+  admitted; selected technical retention does not rewrite that admission ledger.
 
 The published metadata and source-linked Bronze are usable independently of the
 optional mirror. A raw-upload transport failure does not block eligible local
@@ -182,7 +307,7 @@ PRs #20, #21 and #19 are merged; combined main
 `dc2433ddb9d5778ce2a1df37b1d001068209d19a` passed [strict run
 45406048312](https://github.com/edithatogo/rare-omics-atlas/actions/runs/45406048312).
 Their historical premerge evidence gaps remain recorded in the [T07
-receipt](../research/qualification/t07-native-reference-candidate.md#receiving-history-reconciliation). #21's
+receipt][backend-receiving-history]. #21's
 new technical QC run failed at annotation loading before its new outputs; the
 reviewed successor uses native hg38 coordinates/masks and explicit
 missingness/endpoint/control evidence. It requires an actual passing
@@ -301,7 +426,8 @@ cohort-scale qualification and N1 freeze remain held.
 2. Install the native hook using [the CI
    contract](../research/ci-plan.md#install-the-native-pre-commit-hook), then
    run
-   `uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py --deep`
+   `uv run --project tools/hf-release --frozen --python 3.15.2 python
+   scripts/verify.py --deep`
    and retain the baseline receipt. Run the same strict command after the
    change. The default includes debug/release tests, docs, lint, dependency
    audit, coverage and the pinned numerical receiving gate; `--deep`
@@ -324,22 +450,90 @@ cohort-scale qualification and N1 freeze remain held.
 
 ### Readiness and blocking owners
 
-| Next task | Can proceed on current evidence? | Owner and resolution of the remaining dependency |
-| --- | --- | --- |
-| T00 strict command and hosted PR workflow | Accepted code increments have exact hosted/native-hook receipts; all four protected main checks are active | Current CI integrator preserves failed attempts and exact source/provider receipts; required merge settings are verified, with no bypass or new administrator permission needed for these changes |
-| T01 public source reconciliation / synthetic cohort contract | Initial 341-assay reconciliation and structural contract archived; remaining participant/admission evidence open | T01 implementation owner; source evidence resolves identity, unknowns remain excluded from inference |
-| T01.09a public catalogue ontology context | Complete for the accepted bounded metadata consumer; PR #23 merged | T01 retains patient/selected-reference qualification; T03/T04/T05 separately test scientific benefit. Unneeded resources do not block admission |
-| T07 selected preprocessing/QC method | Named synthetic/raw-Q and explicit native QC v2 technical boundaries pass; original v1 failure preserved | T07 owner qualifies selected native R/Bioconductor preprocessing and scientific rules, then records exact-workload evidence on the eligible hosted route or justified fallback; alternate C/Rust precision work only for a demonstrated consumer need |
-| T01 analysis admission / T07 protocol freeze | Current-use institutional determination received; exact source/cohort/QC admission and N1 remain open | T01 resolves source and biological-unit evidence; T07 qualifies the selected cohort/method and freezes N1 |
-| T09 original raw mirror / canonical estate | Three exact original archives and current notices verified through hosted OIDC; estate connector direct/PR writes denied | Preserve completed transport. Only the existing estate row needs an authenticated write route; optional owner-device fallback is not a blocker of eligible hosted work |
-| T02, then a justified T03 or T05 | Blocked until their named data, method, qualified-workload and N1 receipts pass | Receiving scientific track owner; do not substitute a code test or metadata publication |
-| T04 / T06 / optional ports | Conditional, outside the initial clinical critical path | Selected track owner; activate only for the adequate data or concrete capability need in its specification |
+1. Next task: T00 strict command and hosted PR workflow
+
+   Can proceed on current evidence?: Accepted code increments have exact
+   hosted/native-hook receipts; all four protected main checks are active
+
+   Owner and resolution of the remaining dependency: Current CI integrator
+   preserves failed attempts and exact source/provider receipts; required merge
+   settings are verified, with no bypass or new administrator permission needed
+   for these changes
+
+2. Next task: T01 public source reconciliation / synthetic cohort contract
+
+   Can proceed on current evidence?: Initial 341-assay reconciliation and
+   structural contract archived; remaining participant/admission evidence open
+
+   Owner and resolution of the remaining dependency: T01 implementation owner;
+   source evidence resolves identity, unknowns remain excluded from inference
+
+3. Next task: T01.09a public catalogue ontology context
+
+   Can proceed on current evidence?: Complete for the accepted bounded metadata
+   consumer; PR #23 merged
+
+   Owner and resolution of the remaining dependency: T01 retains
+   patient/selected-reference qualification; T03/T04/T05 separately test
+   scientific benefit. Unneeded resources do not block admission
+
+4. Next task: T07 selected preprocessing/QC method
+
+   Can proceed on current evidence?: Named synthetic/raw-Q and explicit native
+   QC v2 technical boundaries pass; original v1 failure preserved
+
+   Owner and resolution of the remaining dependency: T07 owner qualifies
+   selected native R/Bioconductor preprocessing and scientific rules, then
+   records exact-workload evidence on the eligible hosted route or justified
+   fallback; alternate C/Rust precision work only for a demonstrated consumer
+   need
+
+5. Next task: T01 analysis admission / T07 protocol freeze
+
+   Can proceed on current evidence?: Current-use institutional determination
+   received; exact source/cohort/QC admission and N1 remain open
+
+   Owner and resolution of the remaining dependency: T01 resolves source and
+   biological-unit evidence; T07 qualifies the selected cohort/method and
+   freezes N1
+
+6. Next task: T09 original raw mirror / canonical estate
+
+   Can proceed on current evidence?: Original T09 mirror, canonical estate
+   correction and actual scheduled activation are complete at their archived
+   scopes. [PR #200 receiving](../research/qualification/pr200-main-publication-independent-receiving-2026-12-10.json)
+   verifies 29 registered releases, 204 declared objects and 232 inventory
+   records, including completed AIHW publication; these are not 29 fully acquired
+   accession datasets or scientifically admitted inputs
+
+   Owner and resolution of the remaining dependency: Preserve completed T09
+   scopes and receive subsequent source-specific increments separately. No
+   blanket credential/device permission remains missing for this registered
+   publication route; scientific admission remains with its existing owners
+
+7. Next task: T02, then a justified T03 or T05
+
+   Can proceed on current evidence?: Blocked until their named data, method,
+   qualified-workload and N1 receipts pass
+
+   Owner and resolution of the remaining dependency: Receiving scientific track
+   owner; do not substitute a code test or metadata publication
+
+8. Next task: T04 / T06 / optional ports
+
+   Can proceed on current evidence?: Conditional, outside the initial clinical
+   critical path
+
+   Owner and resolution of the remaining dependency: Selected track owner;
+   activate only for the adequate data or concrete capability need in its
+   specification
 
 ## Linked plans
 
 - [T00 governance and operating prerequisites](tracks/t00-governance/index.md)
 - [T01 sources, rights and cohort admission](tracks/t01-sources/index.md)
-- [T07 selected backend qualification](tracks/t07-backend-qualification/index.md)
+- [T07 selected backend
+  qualification](tracks/t07-backend-qualification/index.md)
 - [T02 Kabuki replication](tracks/t02-kabuki/index.md)
 - [T03 cross-disease comparison](tracks/t03-comparison/index.md)
 - [T04 hierarchical inference](tracks/t04-hierarchical/index.md)
@@ -387,18 +581,23 @@ form one later coherent study only when the evidence warrants it.
 This current receipt supersedes the older dated T07.03g/03h pending execution
 notes at their bounded scope. PR #27 receiving-main 45491124254 is passed;
 its recorded after-merge automated-review ordering remains historical.
-The [canonical source-age handoff](../research/qualification/t01-discovery-age-reconciliation-2026-11-29.json)
+The [canonical source-age
+handoff](../research/qualification/t01-discovery-age-reconciliation-2026-11-29.json)
 is received under PR #57 at `2ffa560104397a722e4ca9f5b4e657b64583fae1`; it
 locates the original
 case blood-collection-age field while preserving unresolved value/version and
-control-timing interpretation. It selects no age version or cohort for inference.
+control-timing interpretation. It selects no age version or cohort for
+inference.
 The [N1 draft](tracks/t07-backend-qualification/n1.md) and all T01 admission,
-T01.09b full platform/gene/transcript, T07 parent, institutional, official-device
-and E2/E3 gates remain open. V01, V02 and T06 ownership/dependencies are unchanged.
+T01.09b full platform/gene/transcript, T07 parent, institutional,
+official-device
+and E2/E3 gates remain open. V01, V02 and T06 ownership/dependencies are
+unchanged.
 
 ### 4 December — sequential foundation-model comparisons (conditional)
 
-The [dated portfolio and benchmark contract](../research/model-portfolio-2026-12-04.md)
+The [dated portfolio and benchmark
+contract](../research/model-portfolio-2026-12-04.md)
 reconciles MedGemma 1 → 1.5 → 2 and subsequent TxGemma evidence evaluation
 with V01.03/.06, and explicitly represents the existing T05 AlphaGenome
 comparison and conditional benign human-protein structural interpretation.
@@ -410,14 +609,16 @@ have been received.
 
 ### 4 December — receiving model evaluation and CI discipline
 
-- [x] [V01 bounded model-evaluation preparation](archive/v01_model_eval_20261204/index.md):
-  #90 received on main `9048aa3e18d2bd662e609c3f8cb589f78955919b`
+- [x] [V01 bounded model-evaluation
+  preparation](archive/v01_model_eval_20261204/index.md):
+  \#90 received on main `9048aa3e18d2bd662e609c3f8cb589f78955919b`
   with exact tested tree, native-hook receipt, full strict and receiving-main
   verification, 169 harness tests and 100% changed-code coverage.
   V01.03a/b and offline V01.03c only; V01.model_reference and all
   scientific/device gates remain held.
 - [~] T00.10: #91's full-scope implementation and receiving main passed.
-  [Planning-only canary](../research/ci-plan.md#4-december--accepted-full-scope-implementation-and-first-planning-only-canary)
+  [Planning-only
+  canary](../research/ci-plan.md#4-december--accepted-full-scope-implementation-and-first-planning-only-canary)
   is pending actual hosted execution and timing. Keep full verification
   for code and unknown changes. No new scientific milestone closed.
 
@@ -436,7 +637,8 @@ local-only transport hold. T06 remains deferred. Do not reinterpret
 earlier technical receipts as actual model or scientific results.
 
 The specific raw-mirror transport hold in this historical 5 December record is
-superseded by the [8 December executed publication](../research/qualification/acquisition-admission-2026-12-08/README.md).
+superseded by the [8 December executed
+publication](../research/qualification/acquisition-admission-2026-12-08/README.md).
 The three original archives are mirrored and verified. Current-use
 institutional confirmation is received separately; original scientific
 limitations remain.
@@ -579,22 +781,27 @@ retain their existing scope.
 
 ### 7 December — persisted acceptance before expansion
 
-The [dated engineering review](../research/qualification/engineering-acceptance-2026-12-07.md)
+The [dated engineering
+review](../research/qualification/engineering-acceptance-2026-12-07.md)
 links actual V01/T07 replays, output-bound interpretations and demonstrated
 publisher fixes before further source or ontology expansion. The original #113
 premerge chronology remains unverified; present-day assurance is retrospective.
 Final repository integration is evidenced by its exact-source PR and receiving
-receipts. All 54 milestone statuses/edges and scientific parents remain unchanged.
+receipts. All 54 milestone statuses/edges and scientific parents remain
+unchanged.
 
 ## 8 December — authorised dataset and experiment pipeline
 
 The owner authorises reviewed dataset acquisition and HF publication, analysis
 on verified input arrival, the intended graph and bounded factor plans, and
-retained human/machine experiment outputs. The [executable plan](../research/experiments/README.md)
-reuses existing T08/T09 publication and T07 receiving responsibilities. Conductor
+retained human/machine experiment outputs. The [executable
+plan](../research/experiments/README.md)
+reuses existing T08/T09 publication and T07 receiving responsibilities.
+Conductor
 remains the readiness authority. Explicit input manifests and complete cell
 dispositions preserve held sources and analyses. Source publication does not
-admit cohort analysis or freeze a scientific N1. The [V01 publication receipt](../research/qualification/hf-trusted-publisher-2026-12-08/README.md)
+admit cohort analysis or freeze a scientific N1. The [V01 publication
+receipt](../research/qualification/hf-trusted-publisher-2026-12-08/README.md)
 closes its historical credential hold; the first complete automated analysis
 loop is the selected synthetic T07 receiving/Gold projection. Exact pipeline
 acceptance is recorded after its actual hosted execution and immutable output
@@ -622,3 +829,5 @@ confirmation](../research/qualification/acquisition-admission-2026-12-08/institu
 supersedes the earlier unconfirmed institutional blocker without inventing a
 decision document or reference. Scientific admission, source identity/rights, QC
 and unfrozen N1 remain distinct.
+
+[backend-receiving-history]: ../research/qualification/t07-native-reference-candidate.md#receiving-history-reconciliation

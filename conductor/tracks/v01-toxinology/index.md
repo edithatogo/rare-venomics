@@ -1,9 +1,10 @@
 # V01: Toxinology — incremental clinical information and evidence reconciliation
 
 **Status:** in progress. The expanded November2018 eAtlas archive and AIHW
-workbook are acquired and privately preserved. Historical2017 artifact recovery,
-event-level source QC, annotation benchmark, scientific admission and analyses
-remain open. Owner direction 25 November 2026. Tracking
+workbook are acquired and privately preserved. Expanded-source structural
+receiving and the historical public-service projection are received; original
+October 2017 workbook bytes, event-level source QC, annotation benchmark,
+scientific admission and analyses remain open. Owner direction 25 November 2026. Tracking
 [issue #30](https://github.com/edithatogo/rare-omics-atlas/issues/30).
 
 - [Specification](spec.md)
@@ -11,11 +12,16 @@ remain open. Owner direction 25 November 2026. Tracking
 - [Source and opportunity register](sources.md)
 - [Acquisition, dependency and release record](acquisition.md)
 - [Actual AIHW source and aggregate projection review](../../../research/qualification/v01-aihw-source-rights-projection-review-2026-12-10.json)
-  — original acquired and privately preserved; reviewed table-only publication
-  is registered, with actual receiving still required.
+  — original acquired and privately preserved; the reviewed table-only release
+  was published under PR #194 and remains verified in [PR #200 receiving](../../../research/qualification/pr200-main-publication-independent-receiving-2026-12-10.json).
+  The unchanged logo-bearing workbook is not publicly mirrored.
 - [Expanded eAtlas archive acquisition](../../../research/qualification/v01-eatlas-expanded-acquisition-aggregate.json)
-  — exact archive and metadata received; no event rows, schema or narratives
-  processed, and the historical2017 workbook remains unrecovered.
+  — exact archive and metadata received; the acquisition-only cutoff is retained.
+- [Subsequent structural and source-version receiving](../../../research/qualification/v01-eatlas-event-source-2026-12-10.json)
+  — 1,081 expanded CSV records/51 fields and 265 historical-service records/48
+  fields, with 265 shared identifiers and 816 expanded-only identifiers. These
+  are source records, not independent people/events; original October 2017 workbook bytes
+  and clinical-unit QC remain unresolved.
 - [Project tracks](../../tracks.md)
 - [Shared workflow](../../workflow.md)
 

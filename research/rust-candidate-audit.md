@@ -50,15 +50,75 @@ anywhere.
 
 ## 1. Near-term candidates
 
-| Candidate | What it could replace | What is needed | Disposition |
-| --- | --- | --- | --- |
-| **Polars (Rust)** | Hand-written tabular transformations; many pandas/dplyr-style steps | Stable schema/IDs, null and numeric semantics, streaming-plan checks and whole-stage memory/time comparison on representative tables | Preferred when an actual tabular stage exists |
-| **DataFusion CLI / Rust API** | A SQL-based query step, including a possible DuckDB alternative | Query and file-format compatibility, resource/build cost; use CLI before writing an embedding | Alternative to Polars/DuckDB for a named consumer, not an additional required engine |
-| **hpo** | PyHPO-style phenotype similarity and association traversal | Same ontology/IC corpus, obsolete/alternate IDs and grouping metric; preserve full source annotations outside simplified term sets | Preferred phenotype candidate |
-| **ontolius** | General ontology loading/traversal in Python or custom code | Actual MONDO JSON/xref/relation qualification; licence and data-use review | Conditional; do not add just to duplicate hpo |
-| **bedrs / gia** | Custom interval overlaps and some GenomicRanges/bedtools operations | Coordinate, strand, build, ties, duplicates and operation-specific reference fixtures | Try existing gia CLI first; use bedrs for a real native consumer |
-| **Owner's MassDynamics-derived limma-core** | The supported linear-model/empirical-Bayes stage of R limma | Build on the passed corpus replay; independent R, public-array consumer and target-device gates | **First numerical candidate; not yet admitted for methylation** |
-| **rsdeseq2** | Supported DESeq2 count-model workflow in later T05 | Actual count-matrix/design parity and downstream scientific checks | Later RNA candidate; never apply to array beta values |
+1. Candidate: **Polars (Rust)**
+
+   What it could replace: Hand-written tabular transformations; many
+   pandas/dplyr-style steps
+
+   What is needed: Stable schema/IDs, null and numeric semantics, streaming-plan
+   checks and whole-stage memory/time comparison on representative tables
+
+   Disposition: Preferred when an actual tabular stage exists
+
+2. Candidate: **DataFusion CLI / Rust API**
+
+   What it could replace: A SQL-based query step, including a possible DuckDB
+   alternative
+
+   What is needed: Query and file-format compatibility, resource/build cost; use
+   CLI before writing an embedding
+
+   Disposition: Alternative to Polars/DuckDB for a named consumer, not an
+   additional required engine
+
+3. Candidate: **hpo**
+
+   What it could replace: PyHPO-style phenotype similarity and association
+   traversal
+
+   What is needed: Same ontology/IC corpus, obsolete/alternate IDs and grouping
+   metric; preserve full source annotations outside simplified term sets
+
+   Disposition: Preferred phenotype candidate
+
+4. Candidate: **ontolius**
+
+   What it could replace: General ontology loading/traversal in Python or custom
+   code
+
+   What is needed: Actual MONDO JSON/xref/relation qualification; licence and
+   data-use review
+
+   Disposition: Conditional; do not add just to duplicate hpo
+
+5. Candidate: **bedrs / gia**
+
+   What it could replace: Custom interval overlaps and some
+   GenomicRanges/bedtools operations
+
+   What is needed: Coordinate, strand, build, ties, duplicates and
+   operation-specific reference fixtures
+
+   Disposition: Try existing gia CLI first; use bedrs for a real native consumer
+
+6. Candidate: **Owner's MassDynamics-derived limma-core**
+
+   What it could replace: The supported linear-model/empirical-Bayes stage of R
+   limma
+
+   What is needed: Build on the passed corpus replay; independent R,
+   public-array consumer and target-device gates
+
+   Disposition: **First numerical candidate; not yet admitted for methylation**
+
+7. Candidate: **rsdeseq2**
+
+   What it could replace: Supported DESeq2 count-model workflow in later T05
+
+   What is needed: Actual count-matrix/design parity and downstream scientific
+   checks
+
+   Disposition: Later RNA candidate; never apply to array beta values
 
 Primary sources: [Polars](https://github.com/pola-rs/polars),
 [DataFusion](https://datafusion.apache.org/user-guide/introduction.html),
@@ -229,12 +289,34 @@ R package to obtain one required function.
 
 ## 3. Networks and shared modules
 
-| Candidate | Useful scope | Remaining work |
-| --- | --- | --- |
-| **petgraph** | Native graph storage and common algorithms | Stable external IDs; direction, duplicate, self-loop and layer semantics |
-| **rustworkx-core** | Additional native algorithms built on petgraph | Select only missing algorithms; use its compatible re-exported petgraph to avoid incompatible graph types |
-| **leiden-rs** | Community detection with a petgraph adapter and multiplex support | Freeze objective/resolution; qualify signed layers, shared node set, quality and partition stability |
-| **graphrs** | Integrated graph analysis including Louvain/Leiden | Alternative stack where it removes more adapter work; do not install multiple representations without need |
+1. Candidate: **petgraph**
+
+   Useful scope: Native graph storage and common algorithms
+
+   Remaining work: Stable external IDs; direction, duplicate, self-loop and
+   layer semantics
+
+2. Candidate: **rustworkx-core**
+
+   Useful scope: Additional native algorithms built on petgraph
+
+   Remaining work: Select only missing algorithms; use its compatible
+   re-exported petgraph to avoid incompatible graph types
+
+3. Candidate: **leiden-rs**
+
+   Useful scope: Community detection with a petgraph adapter and multiplex
+   support
+
+   Remaining work: Freeze objective/resolution; qualify signed layers, shared
+   node set, quality and partition stability
+
+4. Candidate: **graphrs**
+
+   Useful scope: Integrated graph analysis including Louvain/Leiden
+
+   Remaining work: Alternative stack where it removes more adapter work; do not
+   install multiple representations without need
 
 Sources: [petgraph](https://docs.rs/petgraph/latest/petgraph/),
 [rustworkx-core](https://docs.rs/rustworkx-core/latest/rustworkx_core/),
@@ -258,15 +340,58 @@ is no reason to implement Leiden anew.
 
 ## 4. Bayesian and mechanistic modelling
 
-| Candidate | What exists | What it still needs here |
-| --- | --- | --- |
-| **nuts-rs** | Native NUTS sampler used through nutpie/PyMC | A correct density/gradient, transforms/Jacobians, diagnostics and predictive layer for the frozen disease model |
-| **BridgeStan Rust API** | Stan density, derivatives and parameter transformations | Supported connection to the sampler and qualification; retains Stan/C++ toolchain, not pure Rust |
-| **diffsol** | Stiff/non-stiff ODE and mass-matrix DAE integration and sensitivities | Identified biological equations, units, events and parameters; comparison to SciML/SUNDIALS |
-| **rebop** | Well-mixed stochastic reaction simulation, including a mass-action macro DSL | Supported rates and reaction semantics; distributional checks, not identical random trajectories |
-| **differential-equations** | Published Rust ODE/DAE/DDE/SDE interfaces | Exact solver/noise interpretation, convergence and failure behavior for the required problem |
-| **sbmlsim-core** | SBML-to-WASM with CVODE/IDA/KLU numerical components and reported semantic tests | Independent replay of supported SBML cases and model behavior; disclose C/transitive components and unsupported constructs |
-| **pathwaykit** | Pathway formats, graph/stoichiometric operations and FBA/FVA | Model/format/LP semantics and reference comparison if those functions are needed; not a kinetic solver or methylation enrichment method |
+1. Candidate: **nuts-rs**
+
+   What exists: Native NUTS sampler used through nutpie/PyMC
+
+   What it still needs here: A correct density/gradient, transforms/Jacobians,
+   diagnostics and predictive layer for the frozen disease model
+
+2. Candidate: **BridgeStan Rust API**
+
+   What exists: Stan density, derivatives and parameter transformations
+
+   What it still needs here: Supported connection to the sampler and
+   qualification; retains Stan/C++ toolchain, not pure Rust
+
+3. Candidate: **diffsol**
+
+   What exists: Stiff/non-stiff ODE and mass-matrix DAE integration and
+   sensitivities
+
+   What it still needs here: Identified biological equations, units, events and
+   parameters; comparison to SciML/SUNDIALS
+
+4. Candidate: **rebop**
+
+   What exists: Well-mixed stochastic reaction simulation, including a
+   mass-action macro DSL
+
+   What it still needs here: Supported rates and reaction semantics;
+   distributional checks, not identical random trajectories
+
+5. Candidate: **differential-equations**
+
+   What exists: Published Rust ODE/DAE/DDE/SDE interfaces
+
+   What it still needs here: Exact solver/noise interpretation, convergence and
+   failure behavior for the required problem
+
+6. Candidate: **sbmlsim-core**
+
+   What exists: SBML-to-WASM with CVODE/IDA/KLU numerical components and
+   reported semantic tests
+
+   What it still needs here: Independent replay of supported SBML cases and
+   model behavior; disclose C/transitive components and unsupported constructs
+
+7. Candidate: **pathwaykit**
+
+   What exists: Pathway formats, graph/stoichiometric operations and FBA/FVA
+
+   What it still needs here: Model/format/LP semantics and reference comparison
+   if those functions are needed; not a kinetic solver or methylation enrichment
+   method
 
 Sources: [nuts-rs](https://github.com/pymc-devs/nuts-rs),
 [BridgeStan](https://github.com/roualdes/bridgestan),
@@ -339,15 +464,55 @@ avoid reimplementation; SeSAMe2 and BridgeStan are concrete examples.
 
 ## 6. Broader candidates screened out of the immediate stack
 
-| Candidate family | Why it does not displace the selected scientific procedure |
-| --- | --- |
-| [single-statistics](https://docs.rs/single-statistics/latest/single_statistics/), SingleRust | Sparse single-cell tests and workflows do not establish limma moderation, Illumina preprocessing or probe-aware enrichment |
-| [anndata-rs](https://scverse.org/anndata-rs/) | Useful H5AD/out-of-core format support if a future assay requires it; no need to convert dense blood-array matrices just to adopt a single-cell ecosystem |
-| [SciRS2](https://github.com/cool-japan/scirs), linfa/smartcore/statrs-style general statistics | Broad capabilities and author-reported test counts are not evidence for the required domain method. Evaluate one missing numerical function, not a wholesale scientific-stack replacement |
-| [GSEApy](https://github.com/zqfang/GSEApy) | Rust computation with a Python interface may be useful for genuine GSEA; not a verified native Rust public API or replacement for missMethyl biases |
-| [MOFA/mofapy2](https://biofam.github.io/MOFA2/installation.html) | The core is Python; a direct Python route can avoid an R front end if MOFA is scientifically appropriate. Generic PCA/NMF is a different model; no qualified Rust MOFA replacement identified |
-| [rsomics-methyl](https://github.com/omics-rust/rsomics-methyl), modkit and other sequencing methylation tools | Bisulfite/read-count/nanopore methods are different assay pipelines from IDAT arrays |
-| Generic Rust SBML readers / pathway graphs | Reading a reaction file does not prove event, kinetic, unit, parameter-estimation or enrichment semantics |
+1. Candidate family:
+   [single-statistics](https://docs.rs/single-statistics/latest/single_statistics/),
+   SingleRust
+
+   Why it does not displace the selected scientific procedure: Sparse
+   single-cell tests and workflows do not establish limma moderation, Illumina
+   preprocessing or probe-aware enrichment
+
+2. Candidate family: [anndata-rs](https://scverse.org/anndata-rs/)
+
+   Why it does not displace the selected scientific procedure: Useful
+   H5AD/out-of-core format support if a future assay requires it; no need to
+   convert dense blood-array matrices just to adopt a single-cell ecosystem
+
+3. Candidate family: [SciRS2](https://github.com/cool-japan/scirs),
+   linfa/smartcore/statrs-style general statistics
+
+   Why it does not displace the selected scientific procedure: Broad
+   capabilities and author-reported test counts are not evidence for the
+   required domain method. Evaluate one missing numerical function, not a
+   wholesale scientific-stack replacement
+
+4. Candidate family: [GSEApy](https://github.com/zqfang/GSEApy)
+
+   Why it does not displace the selected scientific procedure: Rust computation
+   with a Python interface may be useful for genuine GSEA; not a verified native
+   Rust public API or replacement for missMethyl biases
+
+5. Candidate family:
+   [MOFA/mofapy2](https://biofam.github.io/MOFA2/installation.html)
+
+   Why it does not displace the selected scientific procedure: The core is
+   Python; a direct Python route can avoid an R front end if MOFA is
+   scientifically appropriate. Generic PCA/NMF is a different model; no
+   qualified Rust MOFA replacement identified
+
+6. Candidate family:
+   [rsomics-methyl](https://github.com/omics-rust/rsomics-methyl), modkit and
+   other sequencing methylation tools
+
+   Why it does not displace the selected scientific procedure:
+   Bisulfite/read-count/nanopore methods are different assay pipelines from IDAT
+   arrays
+
+7. Candidate family: Generic Rust SBML readers / pathway graphs
+
+   Why it does not displace the selected scientific procedure: Reading a
+   reaction file does not prove event, kinetic, unit, parameter-estimation or
+   enrichment semantics
 
 ## 7. Minimal development and validation sequence
 
@@ -386,21 +551,60 @@ owner's fork also has the explicit initial cloud test receipt; other entries
 remain source-only observations. Confirm exact version/revision pairing before
 use.
 
-| Repository | Source snapshot |
-| --- | --- |
-| edithatogo/limma-rust, parent MassDynamics/limma-rust — current candidate | `ba41fb6bbf6e3f2524bd44f5be017c827d5c4aaa`; initial cloud replay recorded |
-| sinmojito/limma-rust — historical alternative | `c569f87a1b5aa97f3499255bee7a1a8b45e200fa`; source findings are separate |
-| cyanea-bio/labs | `5d39b14357064efcfb918b1192e2f26d28b81ece` |
-| zhou-lab/sesame | `f6713747181764e0b7a97b64c3c0d52ab9d82703` |
-| anergictcell/hpo | `c56fc31398a1a332876bbdcc17bee4ab45e3e750` |
-| ielis/ontolius | `fe10ac2e3a22e6e3c5482a19c91825ba8045b0dc` |
-| noamteyssier/bedrs | `f71d798d5a7dc21a7b731a1de6f0858fc37ee667` |
-| COMBINE-lab/grangers | `2bb35149893618d0a63a5105977b8391287625ba` |
-| deminden/rsdeseq2 | `ede9157049363bb3bb151c01fd235a94d2de4b98` |
-| pymc-devs/nuts-rs | `67fe05abea520ae77531da11625297c5b1cdeed0` |
-| martinjrobins/diffsol | `8b9f70c755a3deab19fcbf45c8e7d9abbe78bb2c` |
-| atopx/leiden-rs | `fad950eea78feab2c9a839c93986edc3ac8d716f` |
-| Qiskit/rustworkx | `d730373a544200df944c99a4bb0cf344d3681453` |
+1. Repository: edithatogo/limma-rust, parent MassDynamics/limma-rust — current
+   candidate
+
+   Source snapshot: `ba41fb6bbf6e3f2524bd44f5be017c827d5c4aaa`; initial cloud
+   replay recorded
+
+2. Repository: sinmojito/limma-rust — historical alternative
+
+   Source snapshot: `c569f87a1b5aa97f3499255bee7a1a8b45e200fa`; source findings
+   are separate
+
+3. Repository: cyanea-bio/labs
+
+   Source snapshot: `5d39b14357064efcfb918b1192e2f26d28b81ece`
+
+4. Repository: zhou-lab/sesame
+
+   Source snapshot: `f6713747181764e0b7a97b64c3c0d52ab9d82703`
+
+5. Repository: anergictcell/hpo
+
+   Source snapshot: `c56fc31398a1a332876bbdcc17bee4ab45e3e750`
+
+6. Repository: ielis/ontolius
+
+   Source snapshot: `fe10ac2e3a22e6e3c5482a19c91825ba8045b0dc`
+
+7. Repository: noamteyssier/bedrs
+
+   Source snapshot: `f71d798d5a7dc21a7b731a1de6f0858fc37ee667`
+
+8. Repository: COMBINE-lab/grangers
+
+   Source snapshot: `2bb35149893618d0a63a5105977b8391287625ba`
+
+9. Repository: deminden/rsdeseq2
+
+   Source snapshot: `ede9157049363bb3bb151c01fd235a94d2de4b98`
+
+10. Repository: pymc-devs/nuts-rs
+
+    Source snapshot: `67fe05abea520ae77531da11625297c5b1cdeed0`
+
+11. Repository: martinjrobins/diffsol
+
+    Source snapshot: `8b9f70c755a3deab19fcbf45c8e7d9abbe78bb2c`
+
+12. Repository: atopx/leiden-rs
+
+    Source snapshot: `fad950eea78feab2c9a839c93986edc3ac8d716f`
+
+13. Repository: Qiskit/rustworkx
+
+    Source snapshot: `d730373a544200df944c99a4bb0cf344d3681453`
 
 Journal routing, including Orphanet and the SSIEM journals, is maintained in
 [journals.md](journals.md). A language migration does not increase the novelty
@@ -442,14 +646,64 @@ standalone C SeSAMe2.
 
 ### Additional candidates that can remove real custom work
 
-| Candidate | Concrete consumer / possible replacement | Qualification and disposition |
-| --- | --- | --- |
-| [rsfgsea](https://github.com/deminden/rsfgsea), 0.4.0 | Existing native Rust CLI/core for genuine preranked GSEA, particularly T05 expression; preferable to adding GSEApy solely for that function | CPU classic mode first. Freeze ranks, universe, ties, gene-set size, scoring, RNG/permutation settings, p-tail/FDR and leading edges. Core default features are empty and Python bindings are separate; no build was run. **Does not replace missMethyl** |
-| [Semsimian](https://github.com/monarch-initiative/semsimian), 0.3.0 | Existing Rust API for weighted and explicitly negated phenotype term-set similarity; may avoid custom hpo extensions | Preserve source predicates, IC corpus and weight/negation semantics. Current Cargo includes nonoptional PyO3/build dependencies, so Python-free compilation is unverified. Make bindings optional upstream only if a real native consumer needs it; simpler hpo remains adequate for positive term sets |
-| [num-dual](https://docs.rs/num-dual/latest/num_dual/), 0.16.0 | Existing forward/hyperdual gradients and Hessians for a small smooth later model | Verify operation/type coverage and transformed-parameter Jacobians. A simpler first derivative route than experimental compiler work when parameter count permits |
-| [ad_trait](https://github.com/djrakita/ad_trait) | Existing forward/reverse alternative when its supported operations fit the model | Qualification against independent gradients/posteriors; not a new project-wide abstraction |
-| [CDFLIB-rs](https://github.com/vigna/CDFLIB-rs), 0.4.4 | Paired probability tails/inverse distributions if an identified numerical gap remains | Existing Fortran oracle fixtures are useful upstream evidence, not our test results. Not a universal log-probability replacement |
-| [OxO2/SSSOM](https://ceur-ws.org/Vol-4111/Demo_Paper_1.pdf) with Nemo | Existing predicate/provenance-aware crosswalk reasoning | Use frozen mappings initially; no local ontology reasoning service or custom mapping engine without a real need |
+1. Candidate: [rsfgsea](https://github.com/deminden/rsfgsea), 0.4.0
+
+   Concrete consumer / possible replacement: Existing native Rust CLI/core for
+   genuine preranked GSEA, particularly T05 expression; preferable to adding
+   GSEApy solely for that function
+
+   Qualification and disposition: CPU classic mode first. Freeze ranks,
+   universe, ties, gene-set size, scoring, RNG/permutation settings, p-tail/FDR
+   and leading edges. Core default features are empty and Python bindings are
+   separate; no build was run. **Does not replace missMethyl**
+
+2. Candidate: [Semsimian](https://github.com/monarch-initiative/semsimian),
+   0.3.0
+
+   Concrete consumer / possible replacement: Existing Rust API for weighted and
+   explicitly negated phenotype term-set similarity; may avoid custom hpo
+   extensions
+
+   Qualification and disposition: Preserve source predicates, IC corpus and
+   weight/negation semantics. Current Cargo includes nonoptional PyO3/build
+   dependencies, so Python-free compilation is unverified. Make bindings
+   optional upstream only if a real native consumer needs it; simpler hpo
+   remains adequate for positive term sets
+
+3. Candidate: [num-dual](https://docs.rs/num-dual/latest/num_dual/), 0.16.0
+
+   Concrete consumer / possible replacement: Existing forward/hyperdual
+   gradients and Hessians for a small smooth later model
+
+   Qualification and disposition: Verify operation/type coverage and
+   transformed-parameter Jacobians. A simpler first derivative route than
+   experimental compiler work when parameter count permits
+
+4. Candidate: [ad_trait](https://github.com/djrakita/ad_trait)
+
+   Concrete consumer / possible replacement: Existing forward/reverse
+   alternative when its supported operations fit the model
+
+   Qualification and disposition: Qualification against independent
+   gradients/posteriors; not a new project-wide abstraction
+
+5. Candidate: [CDFLIB-rs](https://github.com/vigna/CDFLIB-rs), 0.4.4
+
+   Concrete consumer / possible replacement: Paired probability tails/inverse
+   distributions if an identified numerical gap remains
+
+   Qualification and disposition: Existing Fortran oracle fixtures are useful
+   upstream evidence, not our test results. Not a universal log-probability
+   replacement
+
+6. Candidate: [OxO2/SSSOM](https://ceur-ws.org/Vol-4111/Demo_Paper_1.pdf) with
+   Nemo
+
+   Concrete consumer / possible replacement: Existing predicate/provenance-aware
+   crosswalk reasoning
+
+   Qualification and disposition: Use frozen mappings initially; no local
+   ontology reasoning service or custom mapping engine without a real need
 
 rsfgsea's decor mode changes its scoring/null using expression correlations and
 is not a universally calibrated array correction or cameraPR replacement. Its

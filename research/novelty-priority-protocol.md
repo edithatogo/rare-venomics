@@ -6,12 +6,42 @@ authorised weekly watch is scheduled; see [queries, receipts and study–dataset
 edges](literature/README.md). Those source checks are not a completed
 analysis-specific N1 freeze. No custom crawler or monitoring service is built.
 
-| Gate | When | Required dated receipt |
-| --- | --- | --- |
-| **N0 — decide** | At study selection, before major work | Precise question and clinical endpoint; qualified public sources; patient/control independence; ethics/rights status; closest already published/preprint work; novelty/impact/feasibility and clinical journal fit; proceed / narrow / combine / benchmark-only / hold / stop |
-| **N1 — freeze** | **Immediately before analysis** | Rerun targeted searches and document queries, dates, PMIDs/DOIs/preprints, methods/dataset overlap and decision. Freeze estimand, outcome, covariates, sample splits, primary null comparisons, simplest baseline and planned journal |
-| **N2 — reappraise** | **After each completed analysis**, before manuscript/follow-on prioritisation | Rerun literature, preprint, repository and method searches. Check for intervening publications; classify independent replication versus incremental or redundant findings; reconsider effect size/precision, clinical interpretability, effort, journal, and whether to stop or refocus. Do not revise the historical N1 |
-| **N3 — submit** | Immediately before journal submission or journal transfer | Refresh competing papers, aims/article type, fees, indexing, ethics and AI/data policies, prior-publication declarations and backup journal |
+1. Gate: **N0 — decide**
+
+   When: At study selection, before major work
+
+   Required dated receipt: Precise question and clinical endpoint; qualified
+   public sources; patient/control independence; ethics/rights status; closest
+   already published/preprint work; novelty/impact/feasibility and clinical
+   journal fit; proceed / narrow / combine / benchmark-only / hold / stop
+
+2. Gate: **N1 — freeze**
+
+   When: **Immediately before analysis**
+
+   Required dated receipt: Rerun targeted searches and document queries, dates,
+   PMIDs/DOIs/preprints, methods/dataset overlap and decision. Freeze estimand,
+   outcome, covariates, sample splits, primary null comparisons, simplest
+   baseline and planned journal
+
+3. Gate: **N2 — reappraise**
+
+   When: **After each completed analysis**, before manuscript/follow-on
+   prioritisation
+
+   Required dated receipt: Rerun literature, preprint, repository and method
+   searches. Check for intervening publications; classify independent
+   replication versus incremental or redundant findings; reconsider effect
+   size/precision, clinical interpretability, effort, journal, and whether to
+   stop or refocus. Do not revise the historical N1
+
+4. Gate: **N3 — submit**
+
+   When: Immediately before journal submission or journal transfer
+
+   Required dated receipt: Refresh competing papers, aims/article type, fees,
+   indexing, ethics and AI/data policies, prior-publication declarations and
+   backup journal
 
 Sources: PubMed, Europe PMC, Crossref/OpenAlex; targeted bioRxiv/medRxiv and
 early-online journal sites; GEO/PRIDE/BioStudies for new datasets. Query the

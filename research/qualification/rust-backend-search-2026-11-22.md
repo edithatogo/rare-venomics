@@ -17,17 +17,86 @@ tests remain prior evidence, not a fresh run by this lane.
 
 ## 1. Which limma implementation is better for this project?
 
-| Aspect | MassDynamics / owner fork | sinmojito |
-| --- | --- | --- |
-| Exact source | Upstream [ba41fb6](https://github.com/MassDynamics/limma-rust/tree/ba41fb6bbf6e3f2524bd44f5be017c827d5c4aaa), 14 Nov 2026; owner [843d868](https://github.com/edithatogo/limma-rust/tree/843d8685affb3833fbaf5f3e66ade6cbea6dc8f6), 22 Nov | [c569f87](https://github.com/sinmojito/limma-rust/tree/c569f87a1b5aa97f3499255bee7a1a8b45e200fa), 31 May 2026 |
-| Package / publication | `limma-core` 0.1.0; exact crates.io endpoint returned 404 | `limma-rust` 0.1.0 published; imported as `limma`; CLI also named `limma` |
-| Existing scope | Least-squares/missingness, contrasts, robust/trended eBayes, block correlation/GLS, topTable/BH/F/CI. No production input parser or CLI | Substantially broader source surface: weighted fits, TREAT, voom/vooma/array weights, normalization, camera/fry/rotation gene-set methods, differential splicing, library plus CLI |
-| Runtime dependencies | thiserror only; R-tail and LINPACK routines retained intentionally | ndarray, statrs, anyhow; optional CSV/clap/rayon/faer, enabled by default features as specified |
-| Relevant numerical semantics | Per-feature missingness uses retained rank/pivots; CI uses posterior variance scale; explicit nonfinite comparison; current tests gate p, F-p, BH and CIs | Full design rejects rank deficiency; per-feature missingness/weights path assumes retained full rank. The comparator below omits p/F-p from failure gates |
-| Consumer gaps | Numeric API is positional; needs an identity-checked consumer contract and reproducible independent R regeneration | Present CLI is convenient but strict identity/error/uncertainty contracts need repairs before our scientific consumer |
-| Validation interpretation | Existing cloud replay passed 104 tests against mixed synthetic/proteomics references. Not fresh R generation, methylation qualification or official personal-device evidence | Existing upstream validation/benchmark report and stored-reference CI; no fresh execution in this lane. Broader claimed parity does not waive method-specific checks |
-| Licence | GPL-3.0-or-later; preserve R-derived attribution | GPL-3.0-or-later; preserve R-derived attribution |
-| Initial role | Primary candidate for the supported methylation linear-model stage | Optional cross-check or named missing method; never a second mandatory runtime |
+1. Aspect: Exact source
+
+   MassDynamics / owner fork: Upstream
+   [ba41fb6](https://github.com/MassDynamics/limma-rust/tree/ba41fb6bbf6e3f2524bd44f5be017c827d5c4aaa),
+   14 Nov 2026; owner
+   [843d868](https://github.com/edithatogo/limma-rust/tree/843d8685affb3833fbaf5f3e66ade6cbea6dc8f6),
+   22 Nov
+
+   sinmojito:
+   [c569f87](https://github.com/sinmojito/limma-rust/tree/c569f87a1b5aa97f3499255bee7a1a8b45e200fa),
+   31 May 2026
+
+2. Aspect: Package / publication
+
+   MassDynamics / owner fork: `limma-core` 0.1.0; exact crates.io endpoint
+   returned 404
+
+   sinmojito: `limma-rust` 0.1.0 published; imported as `limma`; CLI also named
+   `limma`
+
+3. Aspect: Existing scope
+
+   MassDynamics / owner fork: Least-squares/missingness, contrasts,
+   robust/trended eBayes, block correlation/GLS, topTable/BH/F/CI. No production
+   input parser or CLI
+
+   sinmojito: Substantially broader source surface: weighted fits, TREAT,
+   voom/vooma/array weights, normalization, camera/fry/rotation gene-set
+   methods, differential splicing, library plus CLI
+
+4. Aspect: Runtime dependencies
+
+   MassDynamics / owner fork: thiserror only; R-tail and LINPACK routines
+   retained intentionally
+
+   sinmojito: ndarray, statrs, anyhow; optional CSV/clap/rayon/faer, enabled by
+   default features as specified
+
+5. Aspect: Relevant numerical semantics
+
+   MassDynamics / owner fork: Per-feature missingness uses retained rank/pivots;
+   CI uses posterior variance scale; explicit nonfinite comparison; current
+   tests gate p, F-p, BH and CIs
+
+   sinmojito: Full design rejects rank deficiency; per-feature
+   missingness/weights path assumes retained full rank. The comparator below
+   omits p/F-p from failure gates
+
+6. Aspect: Consumer gaps
+
+   MassDynamics / owner fork: Numeric API is positional; needs an
+   identity-checked consumer contract and reproducible independent R
+   regeneration
+
+   sinmojito: Present CLI is convenient but strict identity/error/uncertainty
+   contracts need repairs before our scientific consumer
+
+7. Aspect: Validation interpretation
+
+   MassDynamics / owner fork: Existing cloud replay passed 104 tests against
+   mixed synthetic/proteomics references. Not fresh R generation, methylation
+   qualification or official personal-device evidence
+
+   sinmojito: Existing upstream validation/benchmark report and stored-reference
+   CI; no fresh execution in this lane. Broader claimed parity does not waive
+   method-specific checks
+
+8. Aspect: Licence
+
+   MassDynamics / owner fork: GPL-3.0-or-later; preserve R-derived attribution
+
+   sinmojito: GPL-3.0-or-later; preserve R-derived attribution
+
+9. Aspect: Initial role
+
+   MassDynamics / owner fork: Primary candidate for the supported methylation
+   linear-model stage
+
+   sinmojito: Optional cross-check or named missing method; never a second
+   mandatory runtime
 
 Public metadata/API refresh found all six previously audited main revisions
 unchanged. Local `git diff ba41fb6...843d868 -- src tests Cargo.lock` produced
@@ -94,14 +163,74 @@ generic camera/fgsea capability does not establish missMethyl equivalence.
 
 ## 2. Existing Rust array/IDAT work: expanded search
 
-| Project and pinned revision | Actual useful scope | Why it is not presently a SeSAMe replacement |
-| --- | --- | --- |
-| [a-xavier/illumina_array_reader, c6a19f8](https://github.com/a-xavier/illumina_array_reader/tree/c6a19f8062a66790e48add1f3197e91edd0edc91), Oct 2023 | Paired IDAT/gzip reader; address, mean, SD, bead count; Polars 0.33.2 | Existing source concerns remain: XOR in translated variable-length decoding, narrow accumulator, unchecked/unwrap paths. MIT declaration conflicts with copied-routine attribution to GPL-2 illuminaio and needs provenance clarification; not a finding of infringement |
-| [snalty/idat-rs, 42af9c5](https://github.com/snalty/idat-rs/tree/42af9c598311010eec5dbb0fa0079200fd14b8d1), June 2024 | IDAT field-directory/iterator prototype | No LICENSE file or Cargo licence declaration found; only integer iterator arm implemented, other types `todo!`; iterator increments twice; field access private; test depends on an author's absolute local file. Not ready to adopt |
-| [xo-cally GPU genotyping, eac96fa](https://github.com/xo-cally/GPU-ACCELERATED-CLUSTERING-FOR-HIGH-DENSITY-GENOTYPING-DATA/tree/eac96fa8afecbf0706ec48a833e4b6bcbc702a0f), Nov 2025 | IDAT/gzip address and mean reader feeding SNP genotyping | No declared licence found; no SD/bead-count extraction or methylation manifest/channel/QCDPB implementation. GPU genotyping is a different task |
-| [michael092749/SNP-genotyping, c1dcce7](https://github.com/michael092749/SNP-genotyping/tree/c1dcce7e1aa8763963acce273904617395412d70), Sept 2024 | IDAT address/mean extraction within MPI/SNP normalization code | No declared licence found; project-specific shared state and sample parsing; required-field HashMap indexing can panic; barcode is read as u32. No SeSAMe preprocessing |
-| [Cyanea Labs, 5d39b14](https://github.com/cyanea-bio/labs/tree/5d39b14357064efcfb918b1192e2f26d28b81ece), Nov 2026 | Apache-2.0 IDAT parser with addresses/means/beads/SD and metadata, separately accessible in `cyanea-io` | Best newly clarified **bounded reuse/fix candidate**, still unqualified. Source parser depends on count field preceding arrays, decodes only one string-length byte, reads two RunInfo strings rather than five, silently skips invalid offsets, and does not require equal lengths of all needed arrays |
-| [selkamand/probepicker, f7a1e62](https://github.com/selkamand/probepicker/tree/f7a1e6214fb3d4cf2caa1ad7d33625b762fb4033), July 2024 | Streaming selection of variable probes from existing beta TSV/gzip | No explicit licence found; no IDAT preprocessing. Existing Polars/table operations may already cover the actual consumer |
+1. Project and pinned revision: [a-xavier/illumina_array_reader,
+   c6a19f8](https://github.com/a-xavier/illumina_array_reader/tree/c6a19f8062a66790e48add1f3197e91edd0edc91),
+   Oct 2023
+
+   Actual useful scope: Paired IDAT/gzip reader; address, mean, SD, bead count;
+   Polars 0.33.2
+
+   Why it is not presently a SeSAMe replacement: Existing source concerns
+   remain: XOR in translated variable-length decoding, narrow accumulator,
+   unchecked/unwrap paths. MIT declaration conflicts with copied-routine
+   attribution to GPL-2 illuminaio and needs provenance clarification; not a
+   finding of infringement
+
+2. Project and pinned revision: [snalty/idat-rs,
+   42af9c5](https://github.com/snalty/idat-rs/tree/42af9c598311010eec5dbb0fa0079200fd14b8d1),
+   June 2024
+
+   Actual useful scope: IDAT field-directory/iterator prototype
+
+   Why it is not presently a SeSAMe replacement: No LICENSE file or Cargo
+   licence declaration found; only integer iterator arm implemented, other types
+   `todo!`; iterator increments twice; field access private; test depends on an
+   author's absolute local file. Not ready to adopt
+
+3. Project and pinned revision: [xo-cally GPU genotyping,
+   eac96fa](https://github.com/xo-cally/GPU-ACCELERATED-CLUSTERING-FOR-HIGH-DENSITY-GENOTYPING-DATA/tree/eac96fa8afecbf0706ec48a833e4b6bcbc702a0f),
+   Nov 2025
+
+   Actual useful scope: IDAT/gzip address and mean reader feeding SNP genotyping
+
+   Why it is not presently a SeSAMe replacement: No declared licence found; no
+   SD/bead-count extraction or methylation manifest/channel/QCDPB
+   implementation. GPU genotyping is a different task
+
+4. Project and pinned revision: [michael092749/SNP-genotyping,
+   c1dcce7](https://github.com/michael092749/SNP-genotyping/tree/c1dcce7e1aa8763963acce273904617395412d70),
+   Sept 2024
+
+   Actual useful scope: IDAT address/mean extraction within MPI/SNP
+   normalization code
+
+   Why it is not presently a SeSAMe replacement: No declared licence found;
+   project-specific shared state and sample parsing; required-field HashMap
+   indexing can panic; barcode is read as u32. No SeSAMe preprocessing
+
+5. Project and pinned revision: [Cyanea Labs,
+   5d39b14](https://github.com/cyanea-bio/labs/tree/5d39b14357064efcfb918b1192e2f26d28b81ece),
+   Nov 2026
+
+   Actual useful scope: Apache-2.0 IDAT parser with addresses/means/beads/SD and
+   metadata, separately accessible in `cyanea-io`
+
+   Why it is not presently a SeSAMe replacement: Best newly clarified **bounded
+   reuse/fix candidate**, still unqualified. Source parser depends on count
+   field preceding arrays, decodes only one string-length byte, reads two
+   RunInfo strings rather than five, silently skips invalid offsets, and does
+   not require equal lengths of all needed arrays
+
+6. Project and pinned revision: [selkamand/probepicker,
+   f7a1e62](https://github.com/selkamand/probepicker/tree/f7a1e6214fb3d4cf2caa1ad7d33625b762fb4033),
+   July 2024
+
+   Actual useful scope: Streaming selection of variable probes from existing
+   beta TSV/gzip
+
+   Why it is not presently a SeSAMe replacement: No explicit licence found; no
+   IDAT preprocessing. Existing Polars/table operations may already cover the
+   actual consumer
 
 The relevant Cyanea parser is
 [cyanea-io/src/microarray.rs](https://github.com/cyanea-bio/labs/blob/5d39b14357064efcfb918b1192e2f26d28b81ece/cyanea-io/src/microarray.rs).

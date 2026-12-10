@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "scope": "Actual pinned Qodana replay and static applicability review of six exact advisory findings; no target code executed by the scanner and no exploitation or new source test",
+  "engine_version": "1.33.1",
+  "engine_sha256": "46e8133cc490f9f50518061590ce2f6be5a08afaeda034471c0ceda4b3899808",
+  "action_commit": "d96a4678761f7170560a323cab8185a17e3c199c",
+  "scanner_source_sha256": "b241e9c193aa36201e5a0d4366de466ac024b7c199ee36156cedd28593dcbafd",
+  "rules_revision": "ef50bd41b9200455901676fa816c9597e5b3b3a0",
+  "manifest_sha256": "a004b78f0f7cbe4594fdfeed85e6238e5fb3b405a9d7df4b71e42f2db0ea532b",
+  "rules_loaded": 68,
+  "tracked_python_files": 7,
+  "scanned_python_files": 7,
+  "raw_advisory_findings": 6,
+  "analysis_errors": 0,
+  "raw_report_sha256": "189267d294f3f6d398e0191fa6ec8ce782b0b5377a3734a3963a9c10b67eca14",
+  "diagnostics_sha256": "35d675404fe677533985c8acf9e3807368c2fffc703c741c7a9674754f38905a",
+  "actual_scan_receipt_sha256": "ff8111c62f0e079f02073dd57111cdf0be49a1f6fd5e663eac119ae4e18a1743",
+  "source_bindings": [
+    {
+      "path": "tools/hf-release/pipeline.py",
+      "sha256": "b85a8060b42aeb068891863915a07490490d187a87b5af3349830177ccecbd57"
+    },
+    {
+      "path": "tools/hf-release/publisher.py",
+      "sha256": "1d93d8a647e15114994d63d8b5224ee43072bdac368eee85f448973a99dff0e1"
+    },
+    {
+      "path": "tools/hf-release/tests/test_metadata_verification.py",
+      "sha256": "2c22bf19a674e8dc3afdca6b54d96c923341916535bf2a757aa413aeeddb6b83"
+    },
+    {
+      "path": "tools/hf-release/tests/test_pipeline.py",
+      "sha256": "da1aaafcaf0fc193c42403ca3d37b48d5c920618bb790ad10c73000a4fd12181"
+    },
+    {
+      "path": "tools/hf-release/tests/test_publisher.py",
+      "sha256": "ba0180072a05843ff4c876a0ad734ff8092311a0fe7831c06d0c99f70eb26893"
+    },
+    {
+      "path": "tools/hf-release/tests/test_publisher_receipt.py",
+      "sha256": "3ad1bc1bdfc32cf136561e08ce15b4c3bd736f1c8c0ebfd109a4a383cef1c51e"
+    },
+    {
+      "path": "tools/hf-release/tests/test_verifier_pins.py",
+      "sha256": "ec9bc2216f6e23045c65530cc6b58e320c8c720447c0fea5fe7869ff3c73f3ae"
+    }
+  ],
+  "findings": [
+    {
+      "rule": "python_crypto_rule-hash-md5",
+      "path": "tools/hf-release/publisher.py",
+      "start_line": 344,
+      "end_line": 344,
+      "severity": "WARNING",
+      "whole_finding_sha256": "dca00cc8977d9ff386bc81cab5b460bdb994ff0a8d0f43d09763a68565732d49",
+      "category": "optional source checksum",
+      "disposition": "no_material_defect_evidenced_at_this_site",
+      "reason": "The MD5 value reproduces an optional source-provided checksum with usedforsecurity=False. validate_manifest requires a SHA256 identity and size for every object; verify_file independently checks the complete payload SHA256 and observed size before comparing the optional source MD5 or returning. The optional legacy checksum cannot replace that mandatory verification."
+    },
+    {
+      "rule": "python_crypto_rule-hash-sha1",
+      "path": "tools/hf-release/publisher.py",
+      "start_line": 346,
+      "end_line": 346,
+      "severity": "WARNING",
+      "whole_finding_sha256": "fb42ded1854b1240695a7253acc037faae81e9c0fc60f70f12789b3ba4cb6426",
+      "category": "Git object identity",
+      "disposition": "no_material_defect_evidenced_at_this_site",
+      "reason": "The nonsecurity SHA1 digest reproduces the Git blob object format for small files. A complete independently computed SHA256 and size are required before the Payload is returned. Remote ordinary-object receiving also downloads and verifies SHA256 plus size. The Git identity is not a password digest or security signature."
+    },
+    {
+      "rule": "python_crypto_rule-hash-sha1",
+      "path": "tools/hf-release/publisher.py",
+      "start_line": 432,
+      "end_line": 434,
+      "severity": "WARNING",
+      "whole_finding_sha256": "03bc0ea92184896993eb6d6b67050f3e4904cb3ccfc6f952a27730400ebf8d55",
+      "category": "Git object identity",
+      "disposition": "no_material_defect_evidenced_at_this_site",
+      "reason": "bytes_payload computes an independent SHA256 digest beside the format-mandated Git blob SHA1. The latter is explicitly marked usedforsecurity=False and is not a password digest or security signature."
+    },
+    {
+      "rule": "python_crypto_rule-hash-md5",
+      "path": "tools/hf-release/tests/test_pipeline.py",
+      "start_line": 223,
+      "end_line": 223,
+      "severity": "WARNING",
+      "whole_finding_sha256": "acdeaa3ce1449063d05fd5f96d8cd1dc0867612213bdefee99fb8195d494c19a",
+      "category": "synthetic checksum fixture",
+      "disposition": "no_material_defect_evidenced_at_this_site",
+      "reason": "The test fixture adds the source checksum to a synthetic external-source row. The inherited fixture row already contains SHA256 and size. MD5 is explicitly marked usedforsecurity=False; this is test metadata, not a security primitive."
+    },
+    {
+      "rule": "python_tmpdir_rule-hardcodedtmp",
+      "path": "tools/hf-release/tests/test_pipeline.py",
+      "start_line": 1121,
+      "end_line": 1121,
+      "severity": "WARNING",
+      "whole_finding_sha256": "0530ed07f6055a2648bf72c5f803aa006a1fd6904ac76e54a6093a34c7afb8ac",
+      "category": "mocked path assertion",
+      "disposition": "no_material_defect_evidenced_at_this_site",
+      "reason": "This line constructs a Path only for assertEqual against a mocked hf_hub_download return value. The surrounding patch replaces the download function, and public_download only wraps its return value in Path. Neither expression opens, creates, or writes the hardcoded temporary path."
+    },
+    {
+      "rule": "python_crypto_rule-hash-sha1",
+      "path": "tools/hf-release/tests/test_publisher.py",
+      "start_line": 191,
+      "end_line": 191,
+      "severity": "WARNING",
+      "whole_finding_sha256": "daeefca8739ee96d308ab32cc3d4f53d7e2742611127353194fa9173132df762",
+      "category": "synthetic Git identity oracle",
+      "disposition": "no_material_defect_evidenced_at_this_site",
+      "reason": "The test computes the expected format-mandated Git blob SHA1 for fixed invented metadata bytes. It is explicitly marked usedforsecurity=False and does not authenticate a user or accept an unverified source."
+    }
+  ],
+  "source_unchanged_from_pr198_head": "0fb0c49b951f443a3a02c1f981f8cf6bac645555",
+  "source_code_changed": false,
+  "rule_or_scanner_suppression_added": false,
+  "production_runtime_files_changed": false,
+  "programmatic_gate_disposition": false,
+  "limitations": [
+    "This is a source-specific static disposition of the six observed advisories, not a finding-free or general security guarantee.",
+    "The existing supplement remains advisory and the raw finding count stays six.",
+    "The separate registry receipt covers its exact two findings only; it is not extended by this review.",
+    "Historical registry parity remains unavailable.",
+    "Changed source, finding, engine or rules require renewed review; this receipt is not an executable waiver."
+  ]
+}

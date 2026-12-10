@@ -23,13 +23,36 @@ them without separate authorisation. These are provider specifications, not
 measured usable resources. Check actual disk, peak memory and elapsed time;
 account for environment installation and input/output overhead.
 
-| Workload | Default disposition |
-| --- | --- |
-| CI, unit/integration tests, security and provider checks | Existing free hosted Strict CI, with current-base hook and receiving evidence |
-| Public metadata/reference-only work and invented-data technical qualification | Free standard hosted runner where inputs and outputs are eligible; reuse existing qualified workflows |
-| Generic model-output contracts and benign synthetic model smoke tests | Hosted CPU first when model terms/access, exact artifact inventory, runtime and actual resource budget permit; no restricted inputs, unreviewed model download or scientific execution |
-| Governed human-level data, restricted clinical narratives, credentials or local-only material | Keep out of public hosted jobs; use the appropriate approved secure environment, or hold if unavailable |
-| Work that exceeds actual CPU, RAM, disk, time, accelerator or target-device constraints | Consider batching/checkpointing or supported smaller workloads where scientifically equivalent, then use documented approved fallback if required |
+1. Workload: CI, unit/integration tests, security and provider checks
+
+   Default disposition: Existing free hosted Strict CI, with current-base hook
+   and receiving evidence
+
+2. Workload: Public metadata/reference-only work and invented-data technical
+   qualification
+
+   Default disposition: Free standard hosted runner where inputs and outputs are
+   eligible; reuse existing qualified workflows
+
+3. Workload: Generic model-output contracts and benign synthetic model smoke
+   tests
+
+   Default disposition: Hosted CPU first when model terms/access, exact artifact
+   inventory, runtime and actual resource budget permit; no restricted inputs,
+   unreviewed model download or scientific execution
+
+4. Workload: Governed human-level data, restricted clinical narratives,
+   credentials or local-only material
+
+   Default disposition: Keep out of public hosted jobs; use the appropriate
+   approved secure environment, or hold if unavailable
+
+5. Workload: Work that exceeds actual CPU, RAM, disk, time, accelerator or
+   target-device constraints
+
+   Default disposition: Consider batching/checkpointing or supported smaller
+   workloads where scientifically equivalent, then use documented approved
+   fallback if required
 
 Choose the smallest existing eligible route. Record source/rights and output
 disclosure decision separately from compute feasibility, exact
@@ -67,10 +90,24 @@ identifiers, personal addresses, order identifiers or payment details are
 published. These are historical configuration records, not live hardware
 detection or benchmark results.
 
-| Machine | Evidence-supported configuration | Proposed role |
-| --- | --- | --- |
-| 14-inch MacBook Pro | Apple M1 Max; 10-core CPU, 24-core GPU; 32 GB unified memory; 512 GB SSD | Interactive work, small/cohort-level CPU analyses, Apple ARM64 compatibility and numerical checks |
-| Desktop workstation | Intel Core i9-14900K, 24 cores / 32 threads; 128 GB DDR5; NVIDIA GeForce RTX 4060 with 8 GB VRAM; 4 TB Samsung 990 PRO NVMe; additional 500 GB NVMe for Linux; Windows 11 Pro and configured Linux dual boot | Main CPU/memory-intensive matrix processing and resampling; Windows x64 and separately Linux x64 qualification; CUDA only for a justified supported workload |
+1. Machine: 14-inch MacBook Pro
+
+   Evidence-supported configuration: Apple M1 Max; 10-core CPU, 24-core GPU; 32
+   GB unified memory; 512 GB SSD
+
+   Proposed role: Interactive work, small/cohort-level CPU analyses, Apple ARM64
+   compatibility and numerical checks
+
+2. Machine: Desktop workstation
+
+   Evidence-supported configuration: Intel Core i9-14900K, 24 cores / 32
+   threads; 128 GB DDR5; NVIDIA GeForce RTX 4060 with 8 GB VRAM; 4 TB Samsung
+   990 PRO NVMe; additional 500 GB NVMe for Linux; Windows 11 Pro and configured
+   Linux dual boot
+
+   Proposed role: Main CPU/memory-intensive matrix processing and resampling;
+   Windows x64 and separately Linux x64 qualification; CUDA only for a justified
+   supported workload
 
 The invoice identifies **RTX 4060**, resolving the earlier ambiguous “4600”. Do
 not copy every vendor description as a verified hardware specification; the live
@@ -102,12 +139,37 @@ and [security
 guidance](https://docs.github.com/en/actions/reference/security/secure-use).
 These are fallback lanes, not prerequisites of eligible hosted work:
 
-| Lane | Required host identity / intended labels | Acceptance |
-| --- | --- | --- |
-| Mac CPU | official runner, macOS ARM64; standard labels self-hosted/macOS/ARM64 plus a project-specific local label | Pinned-source build and relevant float64 numerical/consumer checks |
-| Windows CPU | official runner, Windows x64; self-hosted/Windows/X64 plus project label | Native toolchain and scientific contract checks; WSL/Linux results do not prove Windows acceptance |
-| Linux CPU | official runner on a supported Linux x64 environment; self-hosted/Linux/X64 plus project label | Linux-specific CLI/build qualification, especially C or compiler-dependent components |
-| NVIDIA | Same qualified desktop environment plus a verified custom GPU label | Only after driver/device/runtime capability and the exact CPU-versus-GPU numerical comparison pass |
+1. Lane: Mac CPU
+
+   Required host identity / intended labels: official runner, macOS ARM64;
+   standard labels self-hosted/macOS/ARM64 plus a project-specific local label
+
+   Acceptance: Pinned-source build and relevant float64 numerical/consumer
+   checks
+
+2. Lane: Windows CPU
+
+   Required host identity / intended labels: official runner, Windows x64;
+   self-hosted/Windows/X64 plus project label
+
+   Acceptance: Native toolchain and scientific contract checks; WSL/Linux
+   results do not prove Windows acceptance
+
+3. Lane: Linux CPU
+
+   Required host identity / intended labels: official runner on a supported
+   Linux x64 environment; self-hosted/Linux/X64 plus project label
+
+   Acceptance: Linux-specific CLI/build qualification, especially C or
+   compiler-dependent components
+
+4. Lane: NVIDIA
+
+   Required host identity / intended labels: Same qualified desktop environment
+   plus a verified custom GPU label
+
+   Acceptance: Only after driver/device/runtime capability and the exact
+   CPU-versus-GPU numerical comparison pass
 
 These are intended labels, not claims of existing registrations. GitHub's
 documented supported OS/version matrix must be checked against the installed
@@ -131,16 +193,19 @@ review, shell invocation in this cloud workspace, configured YAML or queued job
 is not a local-runner success.
 
 For eligible workloads the existing central
-[Rust reusable workflow](https://github.com/edithatogo/repository-standards/blob/main/.github/workflows/rust-ci.yml)
+[Rust reusable
+workflow](https://github.com/edithatogo/repository-standards/blob/main/.github/workflows/rust-ci.yml)
 currently selects a hosted Ubuntu runner. Use the hosted lane by default; where
 an actual owner device must be qualified, use the separate official local
 workflow. Retain any applicable hosted release/security gates; local development
 qualification and hosted release attestation have different purposes.
 
 **Current status:** the actual limma-rust fork now has a
-[manual official self-hosted workflow](https://github.com/edithatogo/limma-rust/blob/main/.github/workflows/local-qualification.yml)
+[manual official self-hosted
+workflow](https://github.com/edithatogo/limma-rust/blob/main/.github/workflows/local-qualification.yml)
 for existing formatting, clippy and corpus checks. Its
-[setup receipt](https://github.com/edithatogo/limma-rust/blob/main/conductor/evidence/local-workflow-setup-2026-11-22.md)
+[setup
+receipt](https://github.com/edithatogo/limma-rust/blob/main/conductor/evidence/local-workflow-setup-2026-11-22.md)
 names labels and prerequisites. No owner device, runner registration, service
 activation or local job was observed. The 104-test cloud Linux replay is
 separately recorded and does not close this gate. The atlas now also has real
