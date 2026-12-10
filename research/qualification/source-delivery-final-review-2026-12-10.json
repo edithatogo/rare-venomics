@@ -1,0 +1,871 @@
+{
+  "schema_version": 2,
+  "review_id": "source-delivery-final-review-2026-12-10",
+  "reviewed_on": "2026-12-10",
+  "candidate_revision": "32f0848cdcc01e88b1fe6509f0f8a4c136ff1b10",
+  "receiving_base": "96ae0ae13795ef8fd5e5fc49adb0c4c6b0b112c2",
+  "candidate_state": "Uncommitted integration of receiving main (MERGE_HEAD) into initial staged package; exact reviewed working files are bound below. No final candidate commit or protected merge is claimed.",
+  "scope": "Final source-registration and graph/ledger invariants, ChIP qualification and prior evidence reconciliation for one source-delivery package. Engineering/source preservation only; no scientific admission or numerical inference acceptance.",
+  "execution_mode": "Actual separate independent agent context; root owns implementation/registration. This reviewer writes only this new additive review pair.",
+  "reviewers": [
+    {
+      "agent_id": "/root/final_package_review",
+      "role_ids": [
+        "R05",
+        "R06"
+      ],
+      "implementation_author": false,
+      "model_identity_exposed": "ChatGPT, GPT-6 Astra Pro",
+      "exact_deployment_version": "not exposed",
+      "review_type": "Read-only candidate/source inspection, bounded parity/hash/contracts execution and retained-artifact inspection"
+    }
+  ],
+  "not_applicable_roles": [
+    {
+      "role_id": "R01",
+      "reason": "No molecular eligibility or participant/family admission decision; source preservation only.",
+      "counted_as_pass": false
+    },
+    {
+      "role_id": "R02",
+      "reason": "No longitudinal linkage, age interpretation or epidemiological design decision.",
+      "counted_as_pass": false
+    },
+    {
+      "role_id": "R03",
+      "reason": "No assay QC or scientific measurement acceptance; only source format/byte integrity reviewed.",
+      "counted_as_pass": false
+    },
+    {
+      "role_id": "R04",
+      "reason": "No estimand, model fitting, result family or statistical inference decision.",
+      "counted_as_pass": false
+    }
+  ],
+  "findings": [
+    {
+      "id": "FI01",
+      "role_id": "R05",
+      "additional_role_ids": [
+        "R06"
+      ],
+      "severity": "observation",
+      "claim_or_check": "Preserve received registrations and scientific plan",
+      "evidence": [
+        "research/experiments/pipeline.json",
+        "research/experiments/source-dispositions.json",
+        "96ae0ae13795ef8fd5e5fc49adb0c4c6b0b112c2"
+      ],
+      "observation": "All 25 input registrations and all 25 ledger registrations are semantically identical and in the same order as receiving main. Exactly four new entries follow them, producing 29. Every other pipeline field, including stage definitions, is unchanged.",
+      "interpretation": "This receives PR194 AIHW without recreating its payload or dropping prior selections. The four additions all have empty consumer_stages.",
+      "recommended_action": "Require actual final-candidate hosted qualification; do not infer new scientific execution from registrations.",
+      "status": "resolved"
+    },
+    {
+      "id": "FI02",
+      "role_id": "R05",
+      "additional_role_ids": [
+        "R06"
+      ],
+      "severity": "observation",
+      "claim_or_check": "Keep canonical source and readiness identities",
+      "evidence": [
+        "conductor/dependencies.json",
+        "research/experiments/source-dispositions.json",
+        "96ae0ae13795ef8fd5e5fc49adb0c4c6b0b112c2"
+      ],
+      "observation": "All 29 core accession identities/order and all 62 milestone IDs, statuses, dependencies and non-scope fields are unchanged. Only V01.source_metadata and V01.event_source_bytes receive append-only scope clarification. Other top-level graph fields are unchanged.",
+      "interpretation": "No admission, N1, numerical acceptance or scientific dependency edge is advanced by this package. Twenty-five core sources are selected for storage; the other four retain one rights hold, two source-linked SuperSeries and one metadata-only selection.",
+      "recommended_action": "Preserve source selection versus scientific readiness in current summaries.",
+      "status": "resolved"
+    },
+    {
+      "id": "FI03",
+      "role_id": "R05",
+      "additional_role_ids": [
+        "R06"
+      ],
+      "severity": "observation",
+      "claim_or_check": "Actual parser, manifest parity and payload pins",
+      "evidence": [
+        "tools/hf-release/pipeline.py:read_plan",
+        "research/experiments/pipeline.json",
+        "verification/final_registry_and_pins"
+      ],
+      "observation": "The actual pipeline parser validates all 29 registrations, including its existing legacy read-only normalization. All 119 retained metadata/artifact object references match their local sizes and SHA-256. Identity-based ledger parity holds for every release. Four new releases select 14 unique source paths totaling 20,842,755,452 bytes.",
+      "interpretation": "All per-accession new file counts and byte totals match the selected manifest objects. Two Wave7 originals use prior qualification; twelve other originals were qualified in this work, five by streaming without payload retention.",
+      "recommended_action": "Retain all source-specific notices and exact pins through publication.",
+      "status": "resolved"
+    },
+    {
+      "id": "FI04",
+      "role_id": "R06",
+      "additional_role_ids": [],
+      "severity": "observation",
+      "claim_or_check": "Formatting amendments preserve selected source objects",
+      "evidence": [
+        "research/qualification/source-delivery-integration-2026-12-10.json",
+        "notice_binding_amendments",
+        "32f0848cdcc01e88b1fe6509f0f8a4c136ff1b10"
+      ],
+      "observation": "All source object descriptors remain identical to the previously reviewed candidates. Three new/unpublished NOTICE files have only formatting/reference-presentation changes; their current sizes/hashes exactly match current manifests and the integration receipt. Wave7 is unchanged. Prior JSON reviews and source qualifications remain byte-identical.",
+      "interpretation": "Earlier NOTICE hashes describe the original candidate. They are not silently rewritten; current bindings are explicitly additive. No previously published manifest/payload changed. The only existing release-tree file changed is the operational publisher verifier pin; its historical baseline remains unchanged.",
+      "recommended_action": "Use current manifest/NOTICE pins for publication and retain original qualification/review identities.",
+      "status": "resolved"
+    },
+    {
+      "id": "FI05",
+      "role_id": "R06",
+      "additional_role_ids": [],
+      "severity": "observation",
+      "claim_or_check": "Preserve prior scope and later supersession",
+      "evidence": [
+        "research/qualification/source-delivery-package-preparation-2026-12-10.json",
+        "research/qualification/source-delivery-independent-review-2026-12-10.json",
+        "research/qualification/source-delivery-integration-2026-12-10.json"
+      ],
+      "observation": "The earlier preparation/review recorded 13 originals and pending registration/ChIP against c61f5d8/32f0848. The current integration explicitly records 14 originals and received PR194/195. Original preparation and review JSONs are retained rather than changed to appear current.",
+      "interpretation": "This review supersedes only their pending candidate-registration and absent-ChIP descriptions. Final hosted checks, protected integration and new publication remain pending. The original failed ChIP attempt and FP08 trailing-byte clarification remain preserved.",
+      "recommended_action": "Read the dated preparation together with the current integration and this additive review.",
+      "status": "resolved"
+    },
+    {
+      "id": "FI06",
+      "role_id": "R06",
+      "additional_role_ids": [],
+      "severity": "observation",
+      "claim_or_check": "Reconcile eAtlas acquisition without clinical admission",
+      "evidence": [
+        "research/qualification/v01-eatlas-acquired-source-2026-12-10.json",
+        "conductor/dependencies.json",
+        "research/experiments/source-dispositions.json"
+      ],
+      "observation": "Current scope describes acquired expanded-source bytes, 51 actual header fields, DBF header declaration of 1,081 records and failed strict UTF-8 decoding. The separate original 265-record version remains unestablished; no clinical rows, event/person independence or complete clinical parser is claimed.",
+      "interpretation": "Expanded-source availability is corrected without converting schema/format metadata into clinical QC. No public event payload or new institutional permission demand is introduced.",
+      "recommended_action": "Retain original-version, encoding, clinical-QC and scientific boundaries.",
+      "status": "resolved"
+    },
+    {
+      "id": "FI07",
+      "role_id": "R06",
+      "additional_role_ids": [],
+      "severity": "observation",
+      "claim_or_check": "Keep legacy source exceptions and container semantics",
+      "evidence": [
+        "research/qualification/legacy-source-disposition-review-2026-12-10.json",
+        "research/experiments/source-dispositions.json"
+      ],
+      "observation": "GSE86833 now records both selected array children and unselected WGBS child GSE86832. GSE92580 remains its two selected array children. PXD003403 retains the exact-source-rights hold while adding verified publication identifiers. E-Risk remains metadata-only.",
+      "interpretation": "Neither SuperSeries is counted as another independent cohort. The legacy PRIDE project is not assigned prospective CC0 or article licensing.",
+      "recommended_action": "Retain the distinct unselected/held dispositions; no accession-count target overrides them.",
+      "status": "resolved"
+    },
+    {
+      "id": "FI08",
+      "role_id": "R06",
+      "additional_role_ids": [],
+      "severity": "observation",
+      "claim_or_check": "Receive actual catalogue, Wave6 and parent AIHW outcomes",
+      "evidence": [
+        "research/qualification/catalogue-35-published-receiving-2026-12-10.json",
+        "research/qualification/wave6-independent-receiving-2026-12-10.json",
+        "research/qualification/v01-aihw-published-receiving-2026-12-10.json"
+      ],
+      "observation": "The catalogue receipt exactly matches its retained publisher artifact member and its eight-object immutable readback list. Parent AIHW receipt matches the actual input-publication artifact release and all five immutable readback entries at c0c1c8816aa0f101a3cc147c472592c884ad8210. Final ledger/history and appended V01 scope explicitly receive AIHW, superseding its earlier pending statement. Wave6 retains LFS-metadata verification without claiming a fresh archive redownload.",
+      "interpretation": "These are actual prior/parent preservation outcomes, separate from the four new package releases. The 35-source catalogue is metadata preservation through its existing separate route and does not change the canonical 29-accession registry.",
+      "recommended_action": "Do not count these parent outcomes as publication of the package new originals.",
+      "status": "resolved"
+    },
+    {
+      "id": "FI09",
+      "role_id": "R05",
+      "additional_role_ids": [
+        "R06"
+      ],
+      "severity": "observation",
+      "claim_or_check": "Preserve separate path ownership and delivery entry point",
+      "evidence": [
+        "AGENTS.md",
+        "research/experiments/README.md",
+        "research/experiments/source-delivery.md",
+        "PR201 owner-supplied live path inventory",
+        "96ae0ae13795ef8fd5e5fc49adb0c4c6b0b112c2"
+      ],
+      "observation": "Six received native consumer files match receiving main exactly. The eight current PR201 paths supplied by root have no overlap with this package diff. AGENTS.md and active track Markdown are unchanged against main; the existing AGENTS to experiment README link reaches the new delivery contract. Held PR198 is not merged or made a prerequisite.",
+      "interpretation": "The source package does not absorb R inference, numerical-contract or unrelated whole-repository assurance work. The PR201 metadata itself was supplied by root; this reviewer independently checked path intersection and received-file identity.",
+      "recommended_action": "Recheck current-base/ownership if another owner integrates before this candidate is received.",
+      "status": "resolved"
+    },
+    {
+      "id": "FI10",
+      "role_id": "R05",
+      "additional_role_ids": [],
+      "severity": "observation",
+      "claim_or_check": "Previously reviewed code unchanged in final integration",
+      "evidence": [
+        "research/qualification/source-delivery-independent-review-2026-12-10.json",
+        "tools/hf-release/pipeline.py",
+        "tools/hf-release/publisher.py",
+        ".github/workflows/publish-hf.yml"
+      ],
+      "observation": "Pipeline, publisher, both test files, workflow, tool README and operational pin match the earlier independent review hashes. Their observed retention/ownership behavior is unchanged. No redundant full local compilation was run.",
+      "interpretation": "Earlier focused code checks remain relevant to those identical blobs, but the final plan/base/evidence tree still requires current hosted qualification.",
+      "recommended_action": "Keep the invocation-owned serial-cache boundary and separate logical byte counts from physical free-space measurements.",
+      "status": "resolved"
+    },
+    {
+      "id": "FI11",
+      "role_id": "R06",
+      "additional_role_ids": [],
+      "severity": "observation",
+      "claim_or_check": "Initial hosted success does not qualify final candidate",
+      "evidence": [
+        "research/qualification/source-delivery-integration-2026-12-10.json",
+        "artifact16370503079/native-hook.json",
+        "artifact16370503079/receipt.json"
+      ],
+      "observation": "The retained initial Strict artifact is 295,248 bytes with SHA-256 a1ec13ec210bb65a8c650c625da367367691046e0c4d6cb73938b7be3bcef7ca; all 64 members pass CRC. Its hook receipt binds base3d020177ae3ba74d5ff5b0b47017ca581f3b7176, candidateeecd1cf3bce7ae923cd3df62e78ba87bf84d38e6 and tree1c24ae686cbbb973ee5612aeeb914255f7bb455e. All 44 recorded Strict checks passed.",
+      "interpretation": "This is historical exact-candidate qualification for the initial staged package. It does not qualify the final 29-input tree on receiving main96ae0ae. Earlier local missing-tools/interrupted receipts remain failures/interruption.",
+      "recommended_action": "Require fresh exact-current-base installed-hook replay and all required provider checks for the final candidate.",
+      "status": "held"
+    },
+    {
+      "id": "CH01",
+      "role_id": "R06",
+      "additional_role_ids": [],
+      "severity": "observation",
+      "claim_or_check": "ChIP full-stream identity matches selected source",
+      "evidence": [
+        "research/qualification/chip-source-qualification-2026-12-10.json",
+        "chip_retry_attempt2/stream-qualification.json",
+        "research/releases/2026-12-10-kabuki-neural-chip-original/manifest.json"
+      ],
+      "observation": "Fourteen source-result fields match the actual successful receipt. Exact URL, HTTP200, unchanged resolved URL, expected/received length13,139,374,080 and full SHA-256 4e043e3a1cdd43fadb03d249fc18d82c4a163addfb9e3d7cf2e322402e4773bd agree.",
+      "interpretation": "This is comparison to an actual complete stream receipt, not a second source download by this reviewer. No local payload copy was retained by qualification.",
+      "recommended_action": "Publisher must fetch and match the full original before upload and immutable receiving.",
+      "status": "resolved"
+    },
+    {
+      "id": "CH02",
+      "role_id": "R06",
+      "additional_role_ids": [],
+      "severity": "observation",
+      "claim_or_check": "Preserve original failed ChIP attempt",
+      "evidence": [
+        "research/qualification/chip-source-qualification-2026-12-10.json",
+        "first_attempt_receipt_sha256:fd9eb456da2f0db28a64548066c2d1423affa492a3da27eeea962457367904bf"
+      ],
+      "observation": "The original 1,577,058,304-byte disk-reserve failure and partial digest match the unchanged first receipt. All seven prior artifact pins in the addendum remain exact. One fresh retry completed without relaxing the guard.",
+      "interpretation": "The partial digest remains explicitly unsuitable as a full-source pin; success does not erase the failure.",
+      "recommended_action": "Retain both attempts and their resource observations.",
+      "status": "resolved"
+    },
+    {
+      "id": "CH03",
+      "role_id": "R05",
+      "additional_role_ids": [
+        "R06"
+      ],
+      "severity": "observation",
+      "claim_or_check": "Keep ChIP member and assay counts separate",
+      "evidence": [
+        "research/qualification/chip-source-qualification-2026-12-10.json",
+        "private_inventory_sha256:4bccc719ca7667d95382f7f87a278f6eaaccbc57e4dbddfb27c0d5bd1de91054"
+      ],
+      "observation": "The receipt records 18 regular bigWig-signature members totaling13,139,331,357 member-content bytes. Official SOFT metadata independently contains20assayrecords. Private inventory identity matched without exporting member names.",
+      "interpretation": "No file-to-assay/donor join, independent-person count or complete per-assay coverage follows from these different observations.",
+      "recommended_action": "Any future mapping/completeness claim requires separate source-to-assay evidence.",
+      "status": "resolved"
+    },
+    {
+      "id": "CH04",
+      "role_id": "R05",
+      "additional_role_ids": [
+        "R06"
+      ],
+      "severity": "observation",
+      "claim_or_check": "Retain ChIP format and trailing-byte limits",
+      "evidence": [
+        "research/qualification/chip-source-qualification-2026-12-10.json",
+        "research/releases/2026-12-10-kabuki-neural-chip-original/NOTICE.md",
+        "independent_helper_review_sha256:aa879adec6abfd2f0ff36d0bb7e0200d0439313e87c266365a56f1434a5abf33"
+      ],
+      "observation": "CRC is not applicable to zero gzip members; full bigWig decoding is false. Trailing source bytes are received/hashed but not confirmed zero padding or another parsed archive. The helper review matches these limits.",
+      "interpretation": "No complete binary-format, scientific-QC, exhaustive notice or PII acceptance is established.",
+      "recommended_action": "Retain FP08 and the ChIP specific qualifications; do not promote signature recognition into decoder validation.",
+      "status": "resolved"
+    },
+    {
+      "id": "CH05",
+      "role_id": "R06",
+      "additional_role_ids": [],
+      "severity": "observation",
+      "claim_or_check": "Source conditions remain specific and limited",
+      "evidence": [
+        "research/qualification/chip-source-qualification-2026-12-10.json",
+        "research/releases/2026-12-10-kabuki-neural-chip-original/NOTICE.md"
+      ],
+      "observation": "Direct source metadata/listing evidence is retained. Policy challenge pages are not portrayed as received policy content. Source-owner conditions remain; article/code licensing is not assigned to molecular files; binary tracks were not exhaustively scanned for embedded text.",
+      "interpretation": "Direct original availability and bounded source-specific review resolve the file-inventory gap, not every possible disclosure or third-party-rights question.",
+      "recommended_action": "Preserve unchanged source bytes and recorded conditions in the existing public-original preservation scope.",
+      "status": "resolved"
+    },
+    {
+      "id": "CH06",
+      "role_id": "R05",
+      "additional_role_ids": [
+        "R06"
+      ],
+      "severity": "observation",
+      "claim_or_check": "ChIP uses existing exact archive validator and no consumers",
+      "evidence": [
+        "tools/hf-release/pipeline.py:read_plan",
+        "research/experiments/pipeline.json",
+        "research/releases/2026-12-10-kabuki-neural-chip-original/manifest.json"
+      ],
+      "observation": "The existing exact GEO RAW URL validator accepts the source_archive without adding an external-source literal. The current two-object manifest validates with its formatted NOTICE pin. Registered consumer_stages is empty.",
+      "interpretation": "This is bounded storage selection in the same delivery package.",
+      "recommended_action": "Keep actual publication and scientific admission distinct.",
+      "status": "resolved"
+    },
+    {
+      "id": "CH07",
+      "role_id": "R06",
+      "additional_role_ids": [],
+      "severity": "observation",
+      "claim_or_check": "New source publication remains unobserved",
+      "evidence": [
+        "research/qualification/source-delivery-integration-2026-12-10.json",
+        "research/experiments/source-dispositions.json"
+      ],
+      "observation": "Neither the completed ChIP stream nor the final candidate registrations establish new Hub publication. Current receipts report no new package-publication or live cleanup-reclamation measurement.",
+      "interpretation": "Parent AIHW publication and initial code checks do not fill this final transfer/read-back gate.",
+      "recommended_action": "Observe exact publication and cleanup receipts after protected integration.",
+      "status": "held"
+    }
+  ],
+  "invariants": {
+    "prior_input_and_ledger_registrations_preserved": 25,
+    "final_registered_inputs": 29,
+    "metadata_artifact_object_references_verified": 119,
+    "core_accessions_same_order": 29,
+    "core_source_selection": {
+      "registered_publish": 25,
+      "held_exact_source_rights": 1,
+      "conditional_source_linked": 2,
+      "metadata_only_selected": 1
+    },
+    "milestones_same_ids_statuses_dependencies": 62,
+    "scope_appends_only": [
+      "V01.source_metadata",
+      "V01.event_source_bytes"
+    ],
+    "all_other_pipeline_graph_fields_unchanged": true,
+    "new_scientific_consumers": [],
+    "source_objects_selected": 14,
+    "source_bytes_selected": 20842755452
+  },
+  "new_registrations": [
+    {
+      "id": "2026-12-10-methylation-matrices-wave7",
+      "manifest": "research/releases/2026-12-10-methylation-matrices-wave7/manifest.json",
+      "manifest_sha256": "835e64048be49efdfc369611a64c1895d8b4cd38f7a2bddbac9e619bafb78aa4",
+      "mode": "publish",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": []
+    },
+    {
+      "id": "2026-12-10-rare-disease-processed-originals",
+      "manifest": "research/releases/2026-12-10-rare-disease-processed-originals/manifest.json",
+      "manifest_sha256": "e73e7f922cdaad478531cbc2f75a6910ea2aa5e83302d45f0a31110b17d72540",
+      "mode": "publish",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": []
+    },
+    {
+      "id": "2026-12-10-rare-disease-array-chromatin-originals",
+      "manifest": "research/releases/2026-12-10-rare-disease-array-chromatin-originals/manifest.json",
+      "manifest_sha256": "5cef0da56693f71b45e1fef304cb513af847bc55228299a1048492bb529e5b2f",
+      "mode": "publish",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": []
+    },
+    {
+      "id": "2026-12-10-kabuki-neural-chip-original",
+      "manifest": "research/releases/2026-12-10-kabuki-neural-chip-original/manifest.json",
+      "manifest_sha256": "1d101c73cbb3e86759d16d41fac5f0b788b059c6f1d873f51180075e6f3874b7",
+      "mode": "publish",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": []
+    }
+  ],
+  "notice_binding_amendments": [
+    {
+      "path": "research/releases/2026-12-10-rare-disease-processed-originals/NOTICE.md",
+      "original_binding": {
+        "size_bytes": 3517,
+        "sha256": "14a7b89c50b2c7a2217fb89bf951d39691d78f22d4650d2d922083f6af8dea25"
+      },
+      "current_binding": {
+        "size_bytes": 3705,
+        "sha256": "d6daf71af420aef7be66b72cd078123c617e552f577aadb98f46fca4b9afe04e"
+      },
+      "reason": "Markdown formatting only; original source payload and qualification receipt unchanged."
+    },
+    {
+      "path": "research/releases/2026-12-10-rare-disease-array-chromatin-originals/NOTICE.md",
+      "original_binding": {
+        "size_bytes": 3742,
+        "sha256": "6e7b3cecdb9180f0e1f3674026cabc1567c226bffdb0f3191c1670a259c7f1d8"
+      },
+      "current_binding": {
+        "size_bytes": 3749,
+        "sha256": "488436687e72e9fc8a73e2f65783dcde06ad9bf691de4dbfcd8c7e894a6e63e8"
+      },
+      "reason": "Markdown formatting only; original source payload and qualification receipt unchanged."
+    },
+    {
+      "path": "research/releases/2026-12-10-kabuki-neural-chip-original/NOTICE.md",
+      "original_binding": {
+        "size_bytes": 4118,
+        "sha256": "5a57c1c544117077ea0ebba12f6f61ca50a003258730d1d070b30466e5cf4f83"
+      },
+      "current_binding": {
+        "size_bytes": 4126,
+        "sha256": "7c4261d39ade4f187ef7851d86959d18a65366a4b15717b283440c4c37a78c41"
+      },
+      "reason": "Markdown formatting only; original source payload and qualification receipt unchanged."
+    }
+  ],
+  "source_qualification": {
+    "newly_qualified_originals": 12,
+    "newly_qualified_bytes": 15030060621,
+    "prior_qualified_wave7_originals": 2,
+    "prior_qualified_wave7_bytes": 5812694831,
+    "locally_retained_new_small_originals": 7,
+    "locally_retained_new_small_bytes": 19494824,
+    "new_large_streams_qualified_without_payload_retention": 5,
+    "new_large_stream_bytes": 15010565797
+  },
+  "prior_evidence_preserved": {
+    "initial_package_commit": "32f0848cdcc01e88b1fe6509f0f8a4c136ff1b10",
+    "independent_review_json_sha256": "ceb3f28245860930feee8855f6e8cce6b546e33866c589a22770534d9c80c357",
+    "four_source_qualification_sha256": "1d9ae05a46bf1f8cb139454a258cf64cfcf049e7b5a477914db60ec019ec7271",
+    "chip_qualification_sha256": "04af244c900d0a5850a0216c1b102ddbd23dc433e300be4c5488f0a88e010889",
+    "FP08_amendment": "Remaining/trailing source bytes were received and hashed; zero padding was not verified. Original receipt remains unchanged.",
+    "later_document_formatting": "Unpublished Markdown formatting and three NOTICE bindings were amended explicitly; source objects and prior JSON receipts remained unchanged."
+  },
+  "actual_verification": [
+    {
+      "id": "final_registry_and_pins",
+      "executor": "/root/final_package_review",
+      "runtime": "Python3.15.2",
+      "tool_output_id": "ccba45",
+      "operation": "Actual pipeline.read_plan plus identity-based registry comparison against96ae0ae; all retained metadata/artifact pins; unchanged stage/graph identities; per-source counts/bytes; current NOTICE pins.",
+      "result": "passed",
+      "legacy_normalization_used": true,
+      "registered_manifests": 29,
+      "retained_object_references": 119,
+      "source_objects": 14,
+      "source_bytes": 20842755452,
+      "exit_code": 0
+    },
+    {
+      "id": "final_contracts",
+      "executor": "/root/final_package_review",
+      "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/check_contracts.py",
+      "tool_output_id": "6b6e71",
+      "result": "Local links, JSON and62milestones passed",
+      "exit_code": 0
+    },
+    {
+      "id": "formatting_and_ownership_diff",
+      "executor": "/root/final_package_review",
+      "tool_output_ids": [
+        "104aa7",
+        "1ea69f"
+      ],
+      "operation": "Compared source objects before/after NOTICE formatting, read NOTICE diffs, checked existing release-tree modifications and six received native files; intersected root-supplied PR201 paths with final diff.",
+      "result": "passed",
+      "source_objects_changed": 0,
+      "notice_metadata_size_hash_amendments": 3,
+      "PR201_overlap_paths": [],
+      "received_native_files_identical": 6
+    },
+    {
+      "id": "final_parent_receiving_recheck",
+      "executor": "/root/final_package_review",
+      "tool_output_id": "37cd8f",
+      "operation": "Rechecked affected final graph/registration invariants after actual AIHW receiving; matched final integration receipt and AIHW receipt hashes. Subsequently compared actual parent input-publication member to AIHW receipt and all five readback entries.",
+      "result": "passed",
+      "parent_artifact_members_crc_passed": 26,
+      "AIHW_immutable_verified_objects": 5,
+      "exit_code": 0
+    },
+    {
+      "id": "historical_catalogue_receiving",
+      "executor": "/root/final_package_review",
+      "tool_output_id": "ddce77",
+      "operation": "Matched retained80958-byte publisher artifact and exact catalogue member to curated receipt; compared eight verified immutable objects. No new remote request.",
+      "result": "passed",
+      "verified_object_entries": 8,
+      "exit_code": 0
+    },
+    {
+      "id": "initial_hosted_artifact_receiving",
+      "executor": "/root/final_package_review",
+      "operation": "Independently rehashed retained initial Strict ZIP, checked all64memberCRCs, read exact native-hook and Strict receipt.",
+      "result": "historical_candidate_pass_confirmed",
+      "artifact_id": 16370503079,
+      "artifact_bytes": 295248,
+      "artifact_sha256": "a1ec13ec210bb65a8c650c625da367367691046e0c4d6cb73938b7be3bcef7ca",
+      "native_hook": {
+        "base": "3d020177ae3ba74d5ff5b0b47017ca581f3b7176",
+        "candidate": "eecd1cf3bce7ae923cd3df62e78ba87bf84d38e6",
+        "tree": "1c24ae686cbbb973ee5612aeeb914255f7bb455e",
+        "replay_commit": "7a07b780235bcdb042c41903031218e9d8250c59",
+        "hook_passed": true
+      },
+      "strict_receipt_source_revision": "3d020177ae3ba74d5ff5b0b47017ca581f3b7176",
+      "strict_checks_passed": 44,
+      "strict_checks_total": 44,
+      "qualifies_final_candidate": false
+    },
+    {
+      "id": "prior_actual_chip_review",
+      "executor": "/root/final_package_review",
+      "tool_output_id": "fdf9d8",
+      "operation": "Independent seven-artifact hash match, fourteen source-result fields, exact notice pin, private inventory identity, original failed attempt and seven prior-artifact hashes; official SOFT20assayrecords and actual publisher validation.",
+      "result": "passed_for_source_preservation_scope",
+      "redownload_performed": false,
+      "scientific_values_inspected": false,
+      "exit_code": 0
+    }
+  ],
+  "verification_attempt_corrections": [
+    {
+      "tool_output_id": "6b6e71",
+      "outcome": "Reviewer first passed all raw manifests directly to publisher.read_manifest; the already supported legacy stage_id manifest requires the pipeline read-only normalization, so this exploratory check stopped with invalid release identifier. Repository contracts passed in the same tool result. No repository file or source failed its actual execution path."
+    },
+    {
+      "tool_output_id": "08ef41",
+      "outcome": "Reviewer standalone import omitted the tool module search path and stopped with ModuleNotFoundError before validation. Corrected import used the actual pipeline module; final checkccba45passed. No dependency or implementation change was needed."
+    }
+  ],
+  "historical_initial_hosted_evidence": {
+    "run_id": 48481509535,
+    "artifact_id": 16370503079,
+    "source_head": "32f0848cdcc01e88b1fe6509f0f8a4c136ff1b10",
+    "native_hook": {
+      "base": "3d020177ae3ba74d5ff5b0b47017ca581f3b7176",
+      "candidate": "eecd1cf3bce7ae923cd3df62e78ba87bf84d38e6",
+      "tree": "1c24ae686cbbb973ee5612aeeb914255f7bb455e",
+      "replay_commit": "7a07b780235bcdb042c41903031218e9d8250c59",
+      "hook_passed": true
+    },
+    "strict_passed_checks": 44,
+    "final_candidate_qualified": false
+  },
+  "parent_receiving": {
+    "main": "96ae0ae13795ef8fd5e5fc49adb0c4c6b0b112c2",
+    "strict_run": 48482397734,
+    "publisher_run": 48482397692,
+    "AIHW_hub_revision": "c0c1c8816aa0f101a3cc147c472592c884ad8210",
+    "AIHW_published_payload_objects": 3,
+    "AIHW_published_payload_bytes": 60790,
+    "AIHW_verified_objects_including_generated_records": 5,
+    "receipt": "research/qualification/v01-aihw-published-receiving-2026-12-10.json",
+    "receipt_sha256": "24388e0e49ba7531422bdad3f0b1e70dece2cb78b0fed4c7aa0761d0b86c2344",
+    "reviewer_independently_queried_remote": false,
+    "reviewer_matched_actual_retained_artifact_and_readback_record": true
+  },
+  "ownership": {
+    "receiving_main_preserves_PRs": [
+      195,
+      194
+    ],
+    "PR201_metadata_source": "Root-supplied current live metadata; path intersection independently checked here.",
+    "PR201_head": "7e6bacd60d9d7460e8ae4567e689003f37cc5518",
+    "PR201_base": "96ae0ae13795ef8fd5e5fc49adb0c4c6b0b112c2",
+    "PR201_paths": [
+      ".github/workflows/native-reference.yml",
+      "research/contracts/kabuki-native-inference-v1.md",
+      "scripts/cohort_inference.py",
+      "scripts/native_cohort_inference.R",
+      "scripts/native_named_consumer.R",
+      "scripts/tests/qualify_cohort_inference.py",
+      "scripts/tests/test_cohort_inference.py",
+      "scripts/tests/test_native_cohort_inference.R"
+    ],
+    "PR201_overlap_paths": [],
+    "received_native_files_unchanged": [
+      "scripts/cohort_m_receive.py",
+      "scripts/native_named_consumer.R",
+      "scripts/post_qc_design.py",
+      "scripts/tests/test_cohort_m_receive.py",
+      "scripts/tests/test_native_named_consumer.R",
+      "scripts/tests/test_post_qc_design.py"
+    ],
+    "PR198": "Separately held whole-health/SAST editorial work; not integrated or required here.",
+    "agent_context_path": [
+      "AGENTS.md",
+      "research/experiments/README.md",
+      "research/experiments/source-delivery.md"
+    ],
+    "other_separate_owners": [
+      "PR188 numerical reference contract",
+      "PR197 T06 ClinPGx receiving"
+    ]
+  },
+  "adversarial_findings": [
+    {
+      "claim": "Appending new registrations could silently replace AIHW or earlier inputs, alter stage definitions or advance readiness.",
+      "evidence": "Exact25-entry prefix comparisons, all119retained object-reference pins and62milestone field comparison against receiving main.",
+      "outcome": "No replacement, stage change or readiness promotion found."
+    },
+    {
+      "claim": "Reformatted notices could silently change source rights or invalidate historical qualification.",
+      "evidence": "Actual source-object equality and NOTICE diffs; old/new pins explicitly retained; previous JSONs byte-identical.",
+      "outcome": "Only unpublished formatting/metadata-pin amendments observed; original conditions preserved."
+    },
+    {
+      "claim": "Complete archive hashing could be mistaken for complete assay coverage, full decoder validation or donor independence.",
+      "evidence": "ChIP18-versus20counts, magic-only decoding limit, CRCNA, FP08 amendment and empty consumers.",
+      "outcome": "No such acceptance claimed; limits retained."
+    },
+    {
+      "claim": "Initial hosted success or parent AIHW publication could be reused as final-package acceptance.",
+      "evidence": "Exact initial hook base/candidate/tree and parent publication identities recorded separately from final29-inputcandidate.",
+      "outcome": "Final hosted and new-publication gates remain held."
+    },
+    {
+      "claim": "The package could absorb separately owned R inference or require an unrelated held editorial PR.",
+      "evidence": "Root-suppliedPR201path intersection empty, six native files unchanged, AGENTS/trackMarkdown unchanged and existing instruction link path inspected.",
+      "outcome": "No overlap or new blocking dependency found."
+    }
+  ],
+  "strongest_alternative_explanation": "The source package can preserve every selected byte while those sources remain scientifically unsuitable or incomplete for a particular analysis. Cache cleanup may provide little throughput benefit on well-provisioned runners. Source counts, complete hashes, code checks and parent publications do not establish donor independence, assay completeness, scientific validity, performance improvement or final-candidate receiving.",
+  "attempted_falsification": [
+    {
+      "mode": "actual_comparison",
+      "challenge": "Original registrations or scientific gates drifted during receiving integration.",
+      "outcome": "All prior25entries and62milestone non-scope fields identical; only two documented append-only scopes."
+    },
+    {
+      "mode": "actual_hash_and_parser_execution",
+      "challenge": "NOTICE reformatting left stale manifests, replaced raw source pins or selected additional sources.",
+      "outcome": "All29parsed registrations,119local retained reference pins and14unique source pins matched; source objects unchanged."
+    },
+    {
+      "mode": "actual_retained_artifact_inspection",
+      "challenge": "Parent publication or initial hosted checks are only reported rather than receipt-backed.",
+      "outcome": "Exact raw ZIP hashes/CRCs and relevant original members matched. Their narrower candidate/parent scope remains explicit."
+    },
+    {
+      "mode": "actual_source_receipt_review",
+      "challenge": "The failed ChIP partial stream was promoted into complete source identity.",
+      "outcome": "First failure preserved exactly; successful full receipt and exact13,139,374,080-byte pin are separate."
+    },
+    {
+      "mode": "not_executed",
+      "challenge": "Demonstrate final hosted pass, actual new-publication cleanup savings or scientific validity.",
+      "outcome": "Not established by this review; retained as mandatory subsequent receiving or out-of-scope scientific work."
+    }
+  ],
+  "decision": {
+    "status": "final_source_registration_review_complete_pending_hosted_receiving",
+    "open_blocking_candidate_source_or_registry_findings": 0,
+    "source_registration_candidate_reviewed": true,
+    "final_hosted_qualification_observed": false,
+    "protected_integration_accepted": false,
+    "new_source_publication_accepted": false,
+    "scientific_admission": false,
+    "N1_frozen": false,
+    "numerical_or_inference_acceptance": false
+  },
+  "decision_impact": "Proceed with exact-current-base hosted qualification for this bound source candidate. Preserve all held scientific/rights limits, source-specific notices, prior failures and ownership. Receiving main may advance in another owner lane; if it does, refresh the candidate and recheck affected evidence before protected integration. Only actual new publisher/read-back and cleanup receipts can complete this package transfer claim.",
+  "limitations": [
+    "One actual separate reviewer coversR05/R06; irrelevant scientific roles areNA, not passes.",
+    "Exact working-file hash bindings are not a final Git merge-tree or provider check.",
+    "No whole local compile, new source download, donor linkage, raw clinical/source-value inspection or remote mutation occurred.",
+    "Large source evidence is reviewed retained full-stream qualification, not a new independent redownload.",
+    "Full bigWig decoding, complete per-assay coverage and complete PII/notice assessment remain unestablished.",
+    "The invocation-owned serial-cache boundary and distinction between logical removed bytes and measured free space remain.",
+    "PR201 live metadata was supplied by root; this reviewer independently checked path overlap and unchanged received files.",
+    "Current catalogue/AIHW readback claims were independently matched to retained artifacts/receipts, not queried again remotely by this reviewer.",
+    "Initial44-checkhosted success does not qualify the final29-inputcandidate. No final protected or publication acceptance is claimed."
+  ],
+  "evidence": {
+    "review_contract": "research/contracts/agentic-panel-review-v2.json",
+    "prior_review": "research/qualification/source-delivery-independent-review-2026-12-10.json",
+    "integration_receipt": "research/qualification/source-delivery-integration-2026-12-10.json",
+    "integration_receipt_sha256": "21777c3470ab6c1fbd725fe46ecd3442236c93932b6703af9ccf3e013734e936",
+    "reviewed_files": [
+      {
+        "path": ".github/workflows/publish-hf.yml",
+        "size_bytes": 33113,
+        "sha256": "eda0882435d8127aadbece0bee1c2510ae42d0c5eec4b687530fc6560eee385e"
+      },
+      {
+        "path": "conductor/dependencies.json",
+        "size_bytes": 53442,
+        "sha256": "8203ea40ecc1f1592924c589e7db76606ec03f9fbb804c224327a1256268d50b"
+      },
+      {
+        "path": "research/experiments/README.md",
+        "size_bytes": 18063,
+        "sha256": "f44f9db40c461b5c15936bc379ef88537cf42a9e0279759187ff58acc6f5a67c"
+      },
+      {
+        "path": "research/experiments/pipeline.json",
+        "size_bytes": 26659,
+        "sha256": "0a68b12d9d835e54d9b6db11dea1fd0326c9054d1b8e4b03f410030d3a0e6a98"
+      },
+      {
+        "path": "research/experiments/source-delivery.md",
+        "size_bytes": 7172,
+        "sha256": "4d8571db8fb1d3ea0d5e778ac5d592ce8579b34ae1ddba58e27961159bf20db6"
+      },
+      {
+        "path": "research/experiments/source-dispositions.json",
+        "size_bytes": 83837,
+        "sha256": "53999d37dcc4c5c0a9ad76353c22d990d25aee758445a92eef3fd6e336602b6b"
+      },
+      {
+        "path": "research/qualification/array-chromatin-source-qualification-2026-12-10.json",
+        "size_bytes": 8440,
+        "sha256": "1d9ae05a46bf1f8cb139454a258cf64cfcf049e7b5a477914db60ec019ec7271"
+      },
+      {
+        "path": "research/qualification/catalogue-35-published-receiving-2026-12-10.json",
+        "size_bytes": 8151,
+        "sha256": "0f33852b798977c85b239ec27acc700eef2e23b2229ebea706ae0980aa0e93f3"
+      },
+      {
+        "path": "research/qualification/chip-source-qualification-2026-12-10.json",
+        "size_bytes": 11189,
+        "sha256": "04af244c900d0a5850a0216c1b102ddbd23dc433e300be4c5488f0a88e010889"
+      },
+      {
+        "path": "research/qualification/legacy-source-disposition-review-2026-12-10.json",
+        "size_bytes": 10813,
+        "sha256": "c767f81ce24d30e9d6a875899083da53584b5a2953976c3d505e987f504195d2"
+      },
+      {
+        "path": "research/qualification/processed-source-qualification-2026-12-10.json",
+        "size_bytes": 35783,
+        "sha256": "e73c8276d51dd65ad5cc31dd1e8665b230a4768d53c6edcdec053a604f534060"
+      },
+      {
+        "path": "research/qualification/source-delivery-independent-review-2026-12-10.json",
+        "size_bytes": 27090,
+        "sha256": "ceb3f28245860930feee8855f6e8cce6b546e33866c589a22770534d9c80c357"
+      },
+      {
+        "path": "research/qualification/source-delivery-independent-review-2026-12-10.md",
+        "size_bytes": 15969,
+        "sha256": "425bce09126bb1301f1a1b315bfabf530594db4d6a19e749504dc98861d8bda6"
+      },
+      {
+        "path": "research/qualification/source-delivery-integration-2026-12-10.json",
+        "size_bytes": 9302,
+        "sha256": "21777c3470ab6c1fbd725fe46ecd3442236c93932b6703af9ccf3e013734e936"
+      },
+      {
+        "path": "research/qualification/source-delivery-package-preparation-2026-12-10.json",
+        "size_bytes": 5590,
+        "sha256": "deab72c8c6fb98d57917793bf30da16e4d8c92ba8fb3bd2b89378516f51c45f0"
+      },
+      {
+        "path": "research/qualification/v01-aihw-published-receiving-2026-12-10.json",
+        "size_bytes": 6277,
+        "sha256": "24388e0e49ba7531422bdad3f0b1e70dece2cb78b0fed4c7aa0761d0b86c2344"
+      },
+      {
+        "path": "research/qualification/v01-eatlas-acquired-source-2026-12-10.json",
+        "size_bytes": 17237,
+        "sha256": "58574c061768fbf627676d6062a3b132e156e86fa7dd672d224eb876d5df3f9d"
+      },
+      {
+        "path": "research/qualification/v01-eatlas-acquired-source-2026-12-10.md",
+        "size_bytes": 5152,
+        "sha256": "4c8e2b3f862a5ebffbf068c4890009d1ecb5c19bac2173b6285b0d36dadeb33f"
+      },
+      {
+        "path": "research/qualification/wave6-independent-receiving-2026-12-10.json",
+        "size_bytes": 6124,
+        "sha256": "10d97f4e046e6a8aa80890db2baeb1dd047fed8d46a9c75fbc2cebb9eda4382f"
+      },
+      {
+        "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+        "size_bytes": 12085,
+        "sha256": "02748674d2e79532d747994138593952aca2524b883c3ea6e5fcb36fa90c89c4"
+      },
+      {
+        "path": "research/releases/2026-12-10-kabuki-neural-chip-original/NOTICE.md",
+        "size_bytes": 4126,
+        "sha256": "7c4261d39ade4f187ef7851d86959d18a65366a4b15717b283440c4c37a78c41"
+      },
+      {
+        "path": "research/releases/2026-12-10-kabuki-neural-chip-original/manifest.json",
+        "size_bytes": 1473,
+        "sha256": "1d101c73cbb3e86759d16d41fac5f0b788b059c6f1d873f51180075e6f3874b7"
+      },
+      {
+        "path": "research/releases/2026-12-10-methylation-matrices-wave7/NOTICE.md",
+        "size_bytes": 2465,
+        "sha256": "b44fe95a92a9cdfb863c75a30c75a2f6bb7a9940a405e3e5dc4019895c662c3e"
+      },
+      {
+        "path": "research/releases/2026-12-10-methylation-matrices-wave7/manifest.json",
+        "size_bytes": 2474,
+        "sha256": "835e64048be49efdfc369611a64c1895d8b4cd38f7a2bddbac9e619bafb78aa4"
+      },
+      {
+        "path": "research/releases/2026-12-10-rare-disease-array-chromatin-originals/NOTICE.md",
+        "size_bytes": 3749,
+        "sha256": "488436687e72e9fc8a73e2f65783dcde06ad9bf691de4dbfcd8c7e894a6e63e8"
+      },
+      {
+        "path": "research/releases/2026-12-10-rare-disease-array-chromatin-originals/manifest.json",
+        "size_bytes": 3770,
+        "sha256": "5cef0da56693f71b45e1fef304cb513af847bc55228299a1048492bb529e5b2f"
+      },
+      {
+        "path": "research/releases/2026-12-10-rare-disease-processed-originals/NOTICE.md",
+        "size_bytes": 3705,
+        "sha256": "d6daf71af420aef7be66b72cd078123c617e552f577aadb98f46fca4b9afe04e"
+      },
+      {
+        "path": "research/releases/2026-12-10-rare-disease-processed-originals/manifest.json",
+        "size_bytes": 6096,
+        "sha256": "e73e7f922cdaad478531cbc2f75a6910ea2aa5e83302d45f0a31110b17d72540"
+      },
+      {
+        "path": "tools/hf-release/README.md",
+        "size_bytes": 13843,
+        "sha256": "78e9af74bb38d6fa4585b84693c7c9b4da45a4a4ee811c38830e435a04363bee"
+      },
+      {
+        "path": "tools/hf-release/pipeline.py",
+        "size_bytes": 40206,
+        "sha256": "b85a8060b42aeb068891863915a07490490d187a87b5af3349830177ccecbd57"
+      },
+      {
+        "path": "tools/hf-release/publisher.py",
+        "size_bytes": 34831,
+        "sha256": "1d93d8a647e15114994d63d8b5224ee43072bdac368eee85f448973a99dff0e1"
+      },
+      {
+        "path": "tools/hf-release/tests/test_pipeline.py",
+        "size_bytes": 67461,
+        "sha256": "da1aaafcaf0fc193c42403ca3d37b48d5c920618bb790ad10c73000a4fd12181"
+      },
+      {
+        "path": "tools/hf-release/tests/test_publisher.py",
+        "size_bytes": 39631,
+        "sha256": "ba0180072a05843ff4c876a0ad734ff8092311a0fe7831c06d0c99f70eb26893"
+      }
+    ]
+  }
+}

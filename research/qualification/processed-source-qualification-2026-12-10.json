@@ -1,0 +1,886 @@
+{
+  "schema_version": 1,
+  "record_type": "bounded_processed_original_source_qualification",
+  "recorded_on": "2026-12-10",
+  "reviewer": "actual independently scoped /root/queue_review",
+  "source_repository_base": "be722d5e4e6ead79a0169af1bccd9f1f9e9de180",
+  "python_version": "3.12.16",
+  "scope": "Actual public source acquisition, source policy/notice and format review only; no disease modelling or new sample/donor/covariate joins.",
+  "candidate_release_id": "2026-12-10-rare-disease-processed-originals",
+  "payload_objects": 7,
+  "accessions": 5,
+  "payload_bytes": 19494824,
+  "readiness_authority": "conductor/dependencies.json",
+  "scientific_admission": false,
+  "N1_frozen": false,
+  "effect_fitting_performed": false,
+  "hub_publication_performed": false,
+  "pipeline_registration_performed": false,
+  "scientific_consumer_ids": [],
+  "rights_basis": {
+    "current_research_use": "Owner-confirmed existing29 scope; research/qualification/t00-rights-reconciliation-2026-12-10.md; do not reopen blanket permission.",
+    "current_institution": "Owner-confirmed current use8December, distinct from artifact hosting and scientific admission.",
+    "source_distribution": "Affirmative public GEO policy, current exact publicly released files and inspected file notices; retain source-owner claims and attribution; no inferred Creative Commons data licence.",
+    "source_policy_urls": [
+      "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+      "https://www.ncbi.nlm.nih.gov/geo/info/faq.html",
+      "https://www.ncbi.nlm.nih.gov/home/about/policies/"
+    ],
+    "refresh_limit": "Direct disclaimer/FAQ HTTP200 responses were reCAPTCHA interstitials, not received policy content. Official indexed primary-source search results retrieved10December corroborate the existing policy; direct GEO series SOFT/index/file requests were actual unchallenged source responses.",
+    "artifact_disclosure_scope": "Unchanged original numerical source files with original assay labels and producer workbook properties; no newly selected identifying demographic/clinical/genetic linkage or source-contact metadata. Not anonymous and not a complete PII assessment."
+  },
+  "objects": [
+    {
+      "accession": "GSE191274",
+      "file": "GSE191274_Raw_counts.txt.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE191nnn/GSE191274/suppl/GSE191274_Raw_counts.txt.gz",
+      "started_at_utc": "2026-12-10T05:13:40Z",
+      "scientific_admission": false,
+      "publication": false,
+      "http_status": 200,
+      "resolved_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE191nnn/GSE191274/suppl/GSE191274_Raw_counts.txt.gz",
+      "content_length": "4175499",
+      "etag": null,
+      "last_modified": "Mon, 20 Dec 2021 15:56:03 GMT",
+      "content_type": "application/x-gzip",
+      "size_bytes": 4175499,
+      "sha256": "932a632462eb9eb1b68c3e072f3f51165a760396f7c03996751e0cae1c042caf",
+      "status": "acquired_exact_original",
+      "format": {
+        "kind": "gzip_full_crc",
+        "expanded_bytes": 10380013,
+        "expanded_sha256": "89405c97db03cc9325f252a0f393cce27ba9ebba9add9879756cb424729b9fcb",
+        "first_line_bytes": 227,
+        "tab_count_in_first_line": 24,
+        "contains_nul_in_prefix": false,
+        "copyright_or_licence_text_in_prefix": false,
+        "newline_byte_count": 60610
+      },
+      "text_notice_review": {
+        "full_utf8_decode": true,
+        "lines": 60610,
+        "rights_notice_matching_lines": 0,
+        "comment_prefix_lines": 0,
+        "email_pattern_matching_lines": 0,
+        "source_cell_values_exported": false,
+        "not_a_complete_pii_assessment": true
+      }
+    },
+    {
+      "accession": "GSE152421",
+      "file": "GSE152421_raw_counts.txt.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE152nnn/GSE152421/suppl/GSE152421_raw_counts.txt.gz",
+      "started_at_utc": "2026-12-10T05:13:47Z",
+      "scientific_admission": false,
+      "publication": false,
+      "http_status": 200,
+      "resolved_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE152nnn/GSE152421/suppl/GSE152421_raw_counts.txt.gz",
+      "content_length": "1893546",
+      "etag": null,
+      "last_modified": "Sat, 13 Jun 2020 16:23:28 GMT",
+      "content_type": "application/x-gzip",
+      "size_bytes": 1893546,
+      "sha256": "0098a912debcbed60d5ffe9dc4dd108111ccba1d6352ea7d6be12efbdbc471ca",
+      "status": "acquired_exact_original",
+      "format": {
+        "kind": "gzip_full_crc",
+        "expanded_bytes": 6103287,
+        "expanded_sha256": "41a5489f5ed3575deea594b583ecf76cb4959d6f7679bf6b20dec8e01633548e",
+        "first_line_bytes": 581,
+        "tab_count_in_first_line": 36,
+        "contains_nul_in_prefix": false,
+        "copyright_or_licence_text_in_prefix": false,
+        "newline_byte_count": 56633
+      },
+      "text_notice_review": {
+        "full_utf8_decode": true,
+        "lines": 56633,
+        "rights_notice_matching_lines": 0,
+        "comment_prefix_lines": 0,
+        "email_pattern_matching_lines": 0,
+        "source_cell_values_exported": false,
+        "not_a_complete_pii_assessment": true
+      }
+    },
+    {
+      "accession": "GSE152421",
+      "file": "GSE152421_processed_data.txt.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE152nnn/GSE152421/suppl/GSE152421_processed_data.txt.gz",
+      "started_at_utc": "2026-12-10T05:13:52Z",
+      "scientific_admission": false,
+      "publication": false,
+      "http_status": 200,
+      "resolved_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE152nnn/GSE152421/suppl/GSE152421_processed_data.txt.gz",
+      "content_length": "3687180",
+      "etag": null,
+      "last_modified": "Sat, 13 Jun 2020 16:27:09 GMT",
+      "content_type": "application/x-gzip",
+      "size_bytes": 3687180,
+      "sha256": "7e43a768c33dcc1b7573ad0148fdec4ce7af5c86f7fd4aaefae53e86fe98c2d4",
+      "status": "acquired_exact_original",
+      "format": {
+        "kind": "gzip_full_crc",
+        "expanded_bytes": 9205874,
+        "expanded_sha256": "5a954d7d3e9129aa780e8d7a909413bffb06985c789bf7862fb1a41adf9f4799",
+        "first_line_bytes": 581,
+        "tab_count_in_first_line": 36,
+        "contains_nul_in_prefix": false,
+        "copyright_or_licence_text_in_prefix": false,
+        "newline_byte_count": 20492
+      },
+      "text_notice_review": {
+        "full_utf8_decode": true,
+        "lines": 20492,
+        "rights_notice_matching_lines": 0,
+        "comment_prefix_lines": 0,
+        "email_pattern_matching_lines": 0,
+        "source_cell_values_exported": false,
+        "not_a_complete_pii_assessment": true
+      }
+    },
+    {
+      "accession": "GSE261305",
+      "file": "GSE261305_RCC_files_Final.xlsx",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE261nnn/GSE261305/suppl/GSE261305_RCC_files_Final.xlsx",
+      "started_at_utc": "2026-12-10T05:13:58Z",
+      "scientific_admission": false,
+      "publication": false,
+      "http_status": 200,
+      "resolved_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE261nnn/GSE261305/suppl/GSE261305_RCC_files_Final.xlsx",
+      "content_length": "576086",
+      "etag": null,
+      "last_modified": "Thu, 07 Mar 2024 00:08:16 GMT",
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "size_bytes": 576086,
+      "sha256": "d016dd6f821115d3b18419c776810274a69bf6d4098bb6f049923b0824cca870",
+      "status": "acquired_exact_original",
+      "format": {
+        "kind": "xlsx_zip_full_crc",
+        "unique_members": 10,
+        "has_external_links": false,
+        "has_vba": false,
+        "has_content_types": true,
+        "worksheet_count": 1,
+        "newline_byte_count": null
+      }
+    },
+    {
+      "accession": "GSE261305",
+      "file": "GSE261305_normalized.xls.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE261nnn/GSE261305/suppl/GSE261305_normalized.xls.gz",
+      "started_at_utc": "2026-12-10T05:14:07Z",
+      "scientific_admission": false,
+      "publication": false,
+      "http_status": 200,
+      "resolved_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE261nnn/GSE261305/suppl/GSE261305_normalized.xls.gz",
+      "content_length": "650942",
+      "etag": null,
+      "last_modified": "Mon, 11 Mar 2024 15:45:55 GMT",
+      "content_type": "application/x-gzip",
+      "size_bytes": 650942,
+      "sha256": "430c853854f71007f8faae484bd99f0bfc7048bdd48fe27940c280e23f5a6552",
+      "status": "acquired_exact_original",
+      "format": {
+        "kind": "gzip_full_crc",
+        "expanded_bytes": 1528832,
+        "expanded_sha256": "3c98e25d3ed613c087db1e5dae9e13f6e815b9a0a4f02dbf121fa8a198528017",
+        "first_line_bytes": 1653,
+        "tab_count_in_first_line": 5,
+        "contains_nul_in_prefix": true,
+        "copyright_or_licence_text_in_prefix": false,
+        "newline_byte_count": 6444,
+        "expanded_format": "OLE compound-file XLS, verified with xlrd; not text TSV"
+      }
+    },
+    {
+      "accession": "GSE289159",
+      "file": "GSE289159_GeneCounts_allSamples.txt.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE289nnn/GSE289159/suppl/GSE289159_GeneCounts_allSamples.txt.gz",
+      "started_at_utc": "2026-12-10T05:14:11Z",
+      "scientific_admission": false,
+      "publication": false,
+      "http_status": 200,
+      "resolved_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE289nnn/GSE289159/suppl/GSE289159_GeneCounts_allSamples.txt.gz",
+      "content_length": "5769025",
+      "etag": null,
+      "last_modified": "Mon, 10 Feb 2025 14:16:25 GMT",
+      "content_type": "application/x-gzip",
+      "size_bytes": 5769025,
+      "sha256": "78d57dbb3d3d5d9f18ae3ccd23ad49c3188e2c0484daaf2555944078a8b3c9d3",
+      "status": "acquired_exact_original",
+      "format": {
+        "kind": "gzip_full_crc",
+        "expanded_bytes": 35694062,
+        "expanded_sha256": "6b72bbbe3f1bf5384c516c656ec06f098529772a129ca3c428b9cb300e49ed18",
+        "first_line_bytes": 406,
+        "tab_count_in_first_line": 28,
+        "contains_nul_in_prefix": false,
+        "copyright_or_licence_text_in_prefix": false,
+        "newline_byte_count": 57821
+      },
+      "text_notice_review": {
+        "full_utf8_decode": true,
+        "lines": 57821,
+        "rights_notice_matching_lines": 0,
+        "comment_prefix_lines": 0,
+        "email_pattern_matching_lines": 0,
+        "source_cell_values_exported": false,
+        "not_a_complete_pii_assessment": true
+      }
+    },
+    {
+      "accession": "GSE309381",
+      "file": "GSE309381_normalized_count.txt.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE309nnn/GSE309381/suppl/GSE309381_normalized_count.txt.gz",
+      "started_at_utc": "2026-12-10T05:14:19Z",
+      "scientific_admission": false,
+      "publication": false,
+      "http_status": 200,
+      "resolved_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE309nnn/GSE309381/suppl/GSE309381_normalized_count.txt.gz",
+      "content_length": "2742546",
+      "etag": null,
+      "last_modified": "Fri, 26 Sep 2025 21:22:37 GMT",
+      "content_type": "application/x-gzip",
+      "size_bytes": 2742546,
+      "sha256": "86ae50afbafaf4e340cf25eab0c1e04a392dcc65d11858d0357e13e286fb83aa",
+      "status": "acquired_exact_original",
+      "format": {
+        "kind": "gzip_full_crc",
+        "expanded_bytes": 5773528,
+        "expanded_sha256": "5ff8d0321c2f6779dcc840c8eddb9496d13562173fa92071480a1ba5072875b8",
+        "first_line_bytes": 85,
+        "tab_count_in_first_line": 13,
+        "contains_nul_in_prefix": false,
+        "copyright_or_licence_text_in_prefix": false,
+        "newline_byte_count": 24657
+      },
+      "text_notice_review": {
+        "full_utf8_decode": true,
+        "lines": 24657,
+        "rights_notice_matching_lines": 0,
+        "comment_prefix_lines": 0,
+        "email_pattern_matching_lines": 0,
+        "source_cell_values_exported": false,
+        "not_a_complete_pii_assessment": true
+      }
+    }
+  ],
+  "workbook_structural_review": [
+    {
+      "file": "GSE261305_RCC_files_Final.xlsx",
+      "sha256": "d016dd6f821115d3b18419c776810274a69bf6d4098bb6f049923b0824cca870",
+      "notices": [],
+      "source_cell_identifiers_exported": false,
+      "kind": "xlsx",
+      "producer_metadata_present": true,
+      "sheets": [
+        {
+          "rows": 786,
+          "columns": 126,
+          "formula_cells": 0,
+          "clinical_header_token_matches": [],
+          "rights_notice_matches": 0,
+          "email_pattern_cell_count": 0
+        }
+      ]
+    },
+    {
+      "file": "GSE261305_normalized.xls.gz",
+      "sha256": "430c853854f71007f8faae484bd99f0bfc7048bdd48fe27940c280e23f5a6552",
+      "notices": [],
+      "source_cell_identifiers_exported": false,
+      "kind": "gzip_of_ole_xls",
+      "sheets": [
+        {
+          "rows": 732,
+          "columns": 55,
+          "date_cells": 0,
+          "clinical_header_token_matches": [],
+          "rights_notice_matches": 0,
+          "email_pattern_cell_count": 0
+        },
+        {
+          "rows": 734,
+          "columns": 55,
+          "date_cells": 0,
+          "clinical_header_token_matches": [],
+          "rights_notice_matches": 0,
+          "email_pattern_cell_count": 0
+        }
+      ]
+    }
+  ],
+  "source_series_receipts": [
+    {
+      "accession": "GSE191274",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE191274&targ=self&form=text&view=quick",
+      "requested_at_utc": "2026-12-10T05:14:07Z",
+      "status": 200,
+      "resolved_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE191274&targ=self&form=text&view=quick",
+      "content_type": "geo/text",
+      "size_bytes": 5348,
+      "sha256": "a6d23158b849852c5100da0ad67038fe452662a6019d8f5a99aa7c1d8fb2f49e",
+      "factual_projection": {
+        "Series_geo_accession": [
+          "GSE191274"
+        ],
+        "Series_status": [
+          "Public on Mar 01 2022"
+        ],
+        "Series_submission_date": [
+          "Dec 20 2021"
+        ],
+        "Series_last_update_date": [
+          "Jun 28 2022"
+        ],
+        "Series_type": [
+          "Expression profiling by high throughput sequencing"
+        ],
+        "Series_supplementary_file": [
+          "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE191nnn/GSE191274/suppl/GSE191274_Raw_counts.txt.gz"
+        ],
+        "Series_pubmed_id": [
+          "35094088"
+        ],
+        "assay_record_count": 25,
+        "rights_notice_match_count": 0
+      }
+    },
+    {
+      "accession": "GSE152421",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE152421&targ=self&form=text&view=quick",
+      "requested_at_utc": "2026-12-10T05:14:13Z",
+      "status": 200,
+      "resolved_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE152421&targ=self&form=text&view=quick",
+      "content_type": "geo/text",
+      "size_bytes": 3142,
+      "sha256": "d0f7bfc633f6bcf2f7e5907f6a3e4815e3b9d6e67a98ce5a3196f1cbecd24556",
+      "factual_projection": {
+        "Series_geo_accession": [
+          "GSE152421"
+        ],
+        "Series_status": [
+          "Public on Jun 14 2020"
+        ],
+        "Series_submission_date": [
+          "Jun 13 2020"
+        ],
+        "Series_last_update_date": [
+          "Sep 14 2020"
+        ],
+        "Series_type": [
+          "Expression profiling by high throughput sequencing"
+        ],
+        "Series_supplementary_file": [
+          "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE152nnn/GSE152421/suppl/GSE152421_processed_data.txt.gz",
+          "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE152nnn/GSE152421/suppl/GSE152421_raw_counts.txt.gz"
+        ],
+        "Series_pubmed_id": [
+          "32758449"
+        ],
+        "assay_record_count": 36,
+        "rights_notice_match_count": 0
+      }
+    },
+    {
+      "accession": "GSE152427",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE152427&targ=self&form=text&view=quick",
+      "requested_at_utc": "2026-12-10T05:14:19Z",
+      "status": 200,
+      "resolved_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE152427&targ=self&form=text&view=quick",
+      "content_type": "geo/text",
+      "size_bytes": 3710,
+      "sha256": "1c6aee2e319c14bc415470be6f89aeae8990f0b4f774da61e88312b32a5e6add",
+      "factual_projection": {
+        "Series_geo_accession": [
+          "GSE152427"
+        ],
+        "Series_status": [
+          "Public on Jun 14 2020"
+        ],
+        "Series_submission_date": [
+          "Jun 13 2020"
+        ],
+        "Series_last_update_date": [
+          "Jun 15 2020"
+        ],
+        "Series_type": [
+          "Methylation profiling by genome tiling array"
+        ],
+        "Series_supplementary_file": [
+          "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE152nnn/GSE152427/suppl/GSE152427_Matrix_Signal_Intensities.txt.gz",
+          "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE152nnn/GSE152427/suppl/GSE152427_RAW.tar"
+        ],
+        "Series_pubmed_id": [],
+        "assay_record_count": 57,
+        "rights_notice_match_count": 0
+      }
+    },
+    {
+      "accession": "GSE261305",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE261305&targ=self&form=text&view=quick",
+      "requested_at_utc": "2026-12-10T05:14:25Z",
+      "status": 200,
+      "resolved_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE261305&targ=self&form=text&view=quick",
+      "content_type": "geo/text",
+      "size_bytes": 8762,
+      "sha256": "8cf2ece8581636a72218763258a8ff932b05c5456c7804a98389a6a3bd8f50fa",
+      "factual_projection": {
+        "Series_geo_accession": [
+          "GSE261305"
+        ],
+        "Series_status": [
+          "Public on Mar 18 2024"
+        ],
+        "Series_submission_date": [
+          "Mar 11 2024"
+        ],
+        "Series_last_update_date": [
+          "Sep 06 2024"
+        ],
+        "Series_type": [
+          "Expression profiling by array"
+        ],
+        "Series_supplementary_file": [
+          "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE261nnn/GSE261305/suppl/GSE261305_RCC_files_Final.xlsx",
+          "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE261nnn/GSE261305/suppl/GSE261305_normalized.xls.gz"
+        ],
+        "Series_pubmed_id": [
+          "39116277"
+        ],
+        "assay_record_count": 108,
+        "rights_notice_match_count": 0
+      }
+    },
+    {
+      "accession": "GSE289159",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE289159&targ=self&form=text&view=quick",
+      "requested_at_utc": "2026-12-10T05:14:29Z",
+      "status": 200,
+      "resolved_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE289159&targ=self&form=text&view=quick",
+      "content_type": "geo/text",
+      "size_bytes": 3243,
+      "sha256": "dfffa19cd9fec433c07250d535c2d950a075b0a1aa24c2c8e7811cba3692a74b",
+      "factual_projection": {
+        "Series_geo_accession": [
+          "GSE289159"
+        ],
+        "Series_status": [
+          "Public on Sep 11 2025"
+        ],
+        "Series_submission_date": [
+          "Feb 10 2025"
+        ],
+        "Series_last_update_date": [
+          "Dec 11 2025"
+        ],
+        "Series_type": [
+          "Expression profiling by high throughput sequencing"
+        ],
+        "Series_supplementary_file": [
+          "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE289nnn/GSE289159/suppl/GSE289159_GeneCounts_allSamples.txt.gz"
+        ],
+        "Series_pubmed_id": [
+          "40971994"
+        ],
+        "assay_record_count": 23,
+        "rights_notice_match_count": 0
+      }
+    },
+    {
+      "accession": "GSE301386",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE301386&targ=self&form=text&view=quick",
+      "requested_at_utc": "2026-12-10T05:14:33Z",
+      "status": 200,
+      "resolved_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE301386&targ=self&form=text&view=quick",
+      "content_type": "geo/text",
+      "size_bytes": 3113,
+      "sha256": "8619a6d3e83b9e87814b55b70cc9fa0a6ca5e83e3b56ed1d9aa0444dd7163263",
+      "factual_projection": {
+        "Series_geo_accession": [
+          "GSE301386"
+        ],
+        "Series_status": [
+          "Public on Jul 14 2025"
+        ],
+        "Series_submission_date": [
+          "Jul 01 2025"
+        ],
+        "Series_last_update_date": [
+          "Dec 29 2025"
+        ],
+        "Series_type": [
+          "Genome binding/occupancy profiling by high throughput sequencing"
+        ],
+        "Series_supplementary_file": [
+          "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE301nnn/GSE301386/suppl/GSE301386_RAW.tar"
+        ],
+        "Series_pubmed_id": [
+          "41456056"
+        ],
+        "assay_record_count": 15,
+        "rights_notice_match_count": 0
+      }
+    },
+    {
+      "accession": "GSE289158",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE289158&targ=self&form=text&view=quick",
+      "requested_at_utc": "2026-12-10T05:14:39Z",
+      "status": 200,
+      "resolved_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE289158&targ=self&form=text&view=quick",
+      "content_type": "geo/text",
+      "size_bytes": 3126,
+      "sha256": "08a5dcc3fe6f9d5966741d21350b38c2c2cb6e8c9af8efb6ef10f096ff4bd308",
+      "factual_projection": {
+        "Series_geo_accession": [
+          "GSE289158"
+        ],
+        "Series_status": [
+          "Public on Sep 11 2025"
+        ],
+        "Series_submission_date": [
+          "Feb 10 2025"
+        ],
+        "Series_last_update_date": [
+          "Dec 11 2025"
+        ],
+        "Series_type": [
+          "Genome binding/occupancy profiling by high throughput sequencing"
+        ],
+        "Series_supplementary_file": [
+          "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE289nnn/GSE289158/suppl/GSE289158_RAW.tar"
+        ],
+        "Series_pubmed_id": [
+          "40971994"
+        ],
+        "assay_record_count": 20,
+        "rights_notice_match_count": 0
+      }
+    },
+    {
+      "accession": "GSE299394",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE299394&targ=self&form=text&view=quick",
+      "requested_at_utc": "2026-12-10T05:14:43Z",
+      "status": 200,
+      "resolved_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE299394&targ=self&form=text&view=quick",
+      "content_type": "geo/text",
+      "size_bytes": 3477,
+      "sha256": "28d1e52fddeac63a999c9ea0faf4aebd5146a2793017d4000605a89faa6c83ac",
+      "factual_projection": {
+        "Series_geo_accession": [
+          "GSE299394"
+        ],
+        "Series_status": [
+          "Public on Jul 14 2025"
+        ],
+        "Series_submission_date": [
+          "Jun 10 2025"
+        ],
+        "Series_last_update_date": [
+          "Dec 29 2025"
+        ],
+        "Series_type": [
+          "Methylation profiling by genome tiling array"
+        ],
+        "Series_supplementary_file": [
+          "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE299nnn/GSE299394/suppl/GSE299394_RAW.tar",
+          "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE299nnn/GSE299394/suppl/GSE299394_Sample_bVals_detP.txt.gz"
+        ],
+        "Series_pubmed_id": [
+          "41456056"
+        ],
+        "assay_record_count": 17,
+        "rights_notice_match_count": 0
+      }
+    },
+    {
+      "accession": "GSE309381",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE309381&targ=self&form=text&view=quick",
+      "requested_at_utc": "2026-12-10T05:14:47Z",
+      "status": 200,
+      "resolved_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE309381&targ=self&form=text&view=quick",
+      "content_type": "geo/text",
+      "size_bytes": 3225,
+      "sha256": "dfe23daa423d3fb0b7612fd8efe9ecf8efd642d187a4bc18651183d58faffc4c",
+      "factual_projection": {
+        "Series_geo_accession": [
+          "GSE309381"
+        ],
+        "Series_status": [
+          "Public on Sep 27 2025"
+        ],
+        "Series_submission_date": [
+          "Sep 26 2025"
+        ],
+        "Series_last_update_date": [
+          "Dec 29 2025"
+        ],
+        "Series_type": [
+          "Expression profiling by high throughput sequencing"
+        ],
+        "Series_supplementary_file": [
+          "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE309nnn/GSE309381/suppl/GSE309381_normalized_count.txt.gz"
+        ],
+        "Series_pubmed_id": [
+          "41456056"
+        ],
+        "assay_record_count": 13,
+        "rights_notice_match_count": 0
+      }
+    }
+  ],
+  "source_listing_receipts": [
+    {
+      "accession": "GSE191274",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE191nnn/GSE191274/suppl/",
+      "request_started_unix": 1796879579.0541937,
+      "status": 200,
+      "resolved_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE191nnn/GSE191274/suppl/",
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 598,
+      "sha256": "8897d908fb5efb2b03f12f0d61ff7e27ae93e410fa339c7f16d2539879a005b1",
+      "listing_lines": [
+        "GSE191274_Raw_counts.txt.gz      2021-12-20 10:56  4.0M"
+      ]
+    },
+    {
+      "accession": "GSE152421",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE152nnn/GSE152421/suppl/",
+      "request_started_unix": 1796879584.4175959,
+      "status": 200,
+      "resolved_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE152nnn/GSE152421/suppl/",
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 702,
+      "sha256": "afb772181865dfaa34d93d82d9ce8ccb2f9bfb2e4312384cdfd09ed34277c1f2",
+      "listing_lines": [
+        "GSE152421_processed_data.txt.gz  2020-06-13 12:27  3.5M",
+        "GSE152421_raw_counts.txt.gz      2020-06-13 12:23  1.8M"
+      ]
+    },
+    {
+      "accession": "GSE152427",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE152nnn/GSE152427/suppl/",
+      "request_started_unix": 1796879587.9412854,
+      "status": 200,
+      "resolved_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE152nnn/GSE152427/suppl/",
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 838,
+      "sha256": "e2303e804f8e4fb3251b93e36e72f60bc65c6c1356339af50b591a2e5da2529b",
+      "listing_lines": [
+        "GSE152427_Matrix_Signal_Intensities.txt.gz 2020-06-13 13:23  233M",
+        "GSE152427_RAW.tar                          2020-06-14 20:21  161M"
+      ]
+    },
+    {
+      "accession": "GSE261305",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE261nnn/GSE261305/suppl/",
+      "request_started_unix": 1796879591.7067227,
+      "status": 200,
+      "resolved_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE261nnn/GSE261305/suppl/",
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 701,
+      "sha256": "e7d33bdf0a1a35645dfd58e8709baa471a924dd6452de56befa52b56a8b85f1b",
+      "listing_lines": [
+        "GSE261305_RCC_files_Final.xlsx   2024-03-06 19:08  563K",
+        "GSE261305_normalized.xls.gz      2024-03-11 11:45  636K"
+      ]
+    },
+    {
+      "accession": "GSE289159",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE289nnn/GSE289159/suppl/",
+      "request_started_unix": 1796879595.6260207,
+      "status": 200,
+      "resolved_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE289nnn/GSE289159/suppl/",
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 627,
+      "sha256": "39995b60d6ff24b35489df3593950958fd590d94e834def2eab5afb4a0cec374",
+      "listing_lines": [
+        "GSE289159_GeneCounts_allSamples.txt.gz 2025-02-10 09:16  5.5M"
+      ]
+    },
+    {
+      "accession": "GSE301386",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE301nnn/GSE301386/suppl/",
+      "request_started_unix": 1796879599.3682437,
+      "status": 200,
+      "resolved_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE301nnn/GSE301386/suppl/",
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 673,
+      "sha256": "18c18e23f0c00cb1b511809787076086e298f6d6e5c313246c44bf9d4875e56e",
+      "listing_lines": [
+        "GSE301386_RAW.tar                2025-07-14 00:28  1.0G"
+      ]
+    },
+    {
+      "accession": "GSE289158",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE289nnn/GSE289158/suppl/",
+      "request_started_unix": 1796879602.7095778,
+      "status": 200,
+      "resolved_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE289nnn/GSE289158/suppl/",
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 673,
+      "sha256": "d429873ff6713c6788cc176897826848861a98e515cd66e1b32a1686b26a7ec4",
+      "listing_lines": [
+        "GSE289158_RAW.tar                2025-09-12 00:27   12G"
+      ]
+    },
+    {
+      "accession": "GSE299394",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE299nnn/GSE299394/suppl/",
+      "request_started_unix": 1796879606.3872507,
+      "status": 200,
+      "resolved_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE299nnn/GSE299394/suppl/",
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 790,
+      "sha256": "a753bfd4cd90753e453fb782ccfa17abcf5466472171405ea8ed1aedc9cf00f4",
+      "listing_lines": [
+        "GSE299394_RAW.tar                  2025-07-14 00:28  401M",
+        "GSE299394_Sample_bVals_detP.txt.gz 2025-06-10 07:23  118M"
+      ]
+    },
+    {
+      "accession": "GSE309381",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE309nnn/GSE309381/suppl/",
+      "request_started_unix": 1796879609.7842033,
+      "status": 200,
+      "resolved_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE309nnn/GSE309381/suppl/",
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 607,
+      "sha256": "6a5dda394a826b6cf86c260f8f881a88cdaa559c615b3208d97bbb290361a836",
+      "listing_lines": [
+        "GSE309381_normalized_count.txt.gz 2025-09-26 17:22  2.6M"
+      ]
+    }
+  ],
+  "superseries_and_reference_only": [
+    {
+      "accessions": [
+        "GSE86833",
+        "GSE92580"
+      ],
+      "disposition": "No new mirror; constituent accessions already preserved; no extra independent cohorts"
+    },
+    {
+      "accession": "GSE152427",
+      "file": "GSE152427_RAW.tar",
+      "disposition": "Reference-only, no measurement IDAT payload; retain prior GPL21145 exact comparison; do not mirror as ADNP measurements",
+      "prior_receipts": [
+        "research/qualification/remaining-methylation-originals-review-2026-12-08.json",
+        "research/qualification/bronze-platform-source-release-review-2026-12-09.json"
+      ]
+    },
+    {
+      "accession": "GSE154566",
+      "disposition": "Metadata-only selected; no named new consumer"
+    },
+    {
+      "accession": "PXD003403",
+      "disposition": "Legacy source distribution hold unchanged; current research use does not retroactively assign PRIDE CC0"
+    }
+  ],
+  "deferred_from_small_batch": [
+    {
+      "accession": "GSE152427",
+      "file": "GSE152427_Matrix_Signal_Intensities.txt.gz",
+      "listed_size": "233M",
+      "reason": "Separate real numerical measurement matrix; defer larger intact object from19.49MB pilot, not a permissions denial"
+    },
+    {
+      "accession": "GSE299394",
+      "file": "GSE299394_Sample_bVals_detP.txt.gz",
+      "listed_size": "118M",
+      "reason": "Newly live source-qualified; defer larger object from small pilot; arrays and RNA are distinct"
+    },
+    {
+      "accession": "GSE299394",
+      "file": "GSE299394_RAW.tar",
+      "listed_size": "401M",
+      "reason": "Larger raw array archive not fetched or content-qualified here"
+    },
+    {
+      "accession": "GSE301386",
+      "file": "GSE301386_RAW.tar",
+      "listed_size": "1.0G",
+      "reason": "Wild-type H1 reference; intact archive not fetched, archive contents unverified here; no small standalone series table listed"
+    },
+    {
+      "accession": "GSE289158",
+      "file": "GSE289158_RAW.tar",
+      "listed_size": "12G",
+      "reason": "H3K4me1 chromatin companion; directly released20-assay source confirmed, multiGB archive deferred, no payload contents assumed"
+    }
+  ],
+  "hub_inventory_observation": {
+    "repo": "edithatogo/rare-omics-atlas",
+    "path": "bronze",
+    "returned_entries": 168,
+    "has_more": false,
+    "all_nine_reviewed_accessions_absent": true,
+    "revision": "live main, not pinned",
+    "qualification": "Path inventory only; not a completed immutable publication receipt. Existing GSE132181RAW path observed separately."
+  },
+  "integration_requirements": [
+    "Add exactly seven reviewed HTTPS source URL literals to existing publisher allowlist after193owner integration.",
+    "Update operational publisher hash pin and focused allowlist tests; retain original historical hash.",
+    "Register one eight-object release: seven unchanged originals plus NOTICE; consumers remains empty.",
+    "Reconcile source ledger by release identity and preserve all29 accession identities/order and existing milestone statuses/edges.",
+    "Require exact-current-base installed-hook/fullStrict/provider checks and actual trusted publisher immutable read-back.",
+    "Do not overwrite or advance main during a current-main-bound source publication."
+  ],
+  "attempted_falsification": [
+    "Compared official series declarations to direct FTP index and exact payload URL; HTTP200 without redirect and exact Content-Length.",
+    "Checked all six complete gzip streams and all XLSX ZIP members, interpreted binary XLS as OLE rather than presumed text.",
+    "Full text/worksheet notice-token search returned no contrary file notice; automated match absence is not universal rights or privacy clearance.",
+    "Checked whether source records were superseries, platform-reference-only, larger archives or separate cell contexts; retained distinctions."
+  ],
+  "deferred_actual_header_receipts": [
+    {
+      "accession": "GSE152427",
+      "file": "GSE152427_Matrix_Signal_Intensities.txt.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE152nnn/GSE152427/suppl/GSE152427_Matrix_Signal_Intensities.txt.gz",
+      "method": "HEAD",
+      "requested_at_utc": "2026-12-10T05:17:32Z",
+      "payload_acquired": false,
+      "status": 200,
+      "resolved_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE152nnn/GSE152427/suppl/GSE152427_Matrix_Signal_Intensities.txt.gz",
+      "content_length": "244254905",
+      "last_modified": "Sat, 13 Jun 2020 17:23:51 GMT"
+    },
+    {
+      "accession": "GSE299394",
+      "file": "GSE299394_Sample_bVals_detP.txt.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE299nnn/GSE299394/suppl/GSE299394_Sample_bVals_detP.txt.gz",
+      "method": "HEAD",
+      "requested_at_utc": "2026-12-10T05:17:36Z",
+      "payload_acquired": false,
+      "status": 200,
+      "resolved_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE299nnn/GSE299394/suppl/GSE299394_Sample_bVals_detP.txt.gz",
+      "content_length": "124175852",
+      "last_modified": "Tue, 10 Jun 2025 11:23:59 GMT"
+    },
+    {
+      "accession": "GSE301386",
+      "file": "GSE301386_RAW.tar",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE301nnn/GSE301386/suppl/GSE301386_RAW.tar",
+      "method": "HEAD",
+      "requested_at_utc": "2026-12-10T05:17:42Z",
+      "payload_acquired": false,
+      "status": 200,
+      "resolved_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE301nnn/GSE301386/suppl/GSE301386_RAW.tar",
+      "content_length": "1081815040",
+      "last_modified": "Mon, 14 Jul 2025 04:28:39 GMT"
+    },
+    {
+      "accession": "GSE289158",
+      "file": "GSE289158_RAW.tar",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE289nnn/GSE289158/suppl/GSE289158_RAW.tar",
+      "method": "HEAD",
+      "requested_at_utc": "2026-12-10T05:17:49Z",
+      "payload_acquired": false,
+      "status": 200,
+      "resolved_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE289nnn/GSE289158/suppl/GSE289158_RAW.tar",
+      "content_length": "13139374080",
+      "last_modified": "Fri, 12 Sep 2025 04:27:45 GMT"
+    }
+  ]
+}

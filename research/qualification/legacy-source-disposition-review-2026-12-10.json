@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "record_type": "metadata_only_source_disposition_review",
+  "reviewed_on": "2026-12-10",
+  "reviewer": "/root/publisher_implementation",
+  "source_scope": "Public project, file-list, series relationship and rights metadata only; no PRIDE proteome payload, individual-phenotype file or toxin-sequence/activity analysis.",
+  "repository_writes_performed": false,
+  "publication_performed": false,
+  "external_communications_sent": false,
+  "findings": [
+    {
+      "accession": "PXD003403",
+      "disposition": "held_exact_source_rights",
+      "disposition_change": false,
+      "project_declared_license": "EBI terms of use",
+      "submission_date": "2016-05-06",
+      "public_date": "2016-05-18",
+      "project_file_records": 8,
+      "file_license_fields_observed": 0,
+      "separate_readme_license_notice_file_listed": false,
+      "publication_pmid": "27178327",
+      "publication_doi": "10.1074/mcp.M115.056523",
+      "publication_pmc": "PMC4937514",
+      "reason": "Current exact project metadata does not supply an explicit CC0 or source-specific redistribution grant for the legacy payloads. EBI terms impose no additional restrictions but preserve original owner rights. Current article licensing metadata does not explicitly extend to the separate PRIDE files. Preserve research-use confirmation and hold redistribution only.",
+      "minimal_change": "Refresh dated primary evidence and fill the previously null original publication linkage; do not activate original-file publication."
+    },
+    {
+      "accession": "GSE86833",
+      "disposition": "conditional_source_linked",
+      "disposition_change": false,
+      "relationship": "SuperSeries",
+      "subseries": [
+        "GSE86829",
+        "GSE86831",
+        "GSE86832"
+      ],
+      "already_selected_array_subseries": [
+        "GSE86829",
+        "GSE86831"
+      ],
+      "additional_unselected_subseries": {
+        "accession": "GSE86832",
+        "measurement": "WGBS",
+        "assay_memberships": 9,
+        "source_status": "metadata verified; no new files selected or acquired"
+      },
+      "parent_assay_memberships": 39,
+      "child_assay_counts": [
+        15,
+        15,
+        9
+      ],
+      "parent_memberships_equal_child_union": true,
+      "reason": "The parent organises three subseries and is not another independent cohort. The two selected array subseries alone do not establish preservation of all parent content.",
+      "minimal_change": "Clarify the parent has three subseries and retain GSE86832 as an unselected WGBS source lead for a named technical consumer. Preserve the established 29-accession core registry and do not infer biological replication."
+    },
+    {
+      "accession": "GSE92580",
+      "disposition": "conditional_source_linked",
+      "disposition_change": false,
+      "relationship": "SuperSeries",
+      "subseries": [
+        "GSE92577",
+        "GSE92579"
+      ],
+      "already_selected_array_subseries": [
+        "GSE92577",
+        "GSE92579"
+      ],
+      "parent_assay_memberships": 37,
+      "child_assay_counts": [
+        12,
+        25
+      ],
+      "parent_memberships_equal_child_union": true,
+      "reason": "The parent organises the two selected array subseries and is not additional independent clinical replication. No new parent assay membership remains outside their union.",
+      "minimal_change": "Clarify container/source-linked status; no additional original mirror selected solely to count the parent accession."
+    },
+    {
+      "accession": "GSE154566",
+      "disposition": "metadata_only_selected",
+      "disposition_change": false,
+      "parent_assay_memberships": 1177,
+      "registered_original_release_observed": false,
+      "named_executable_consumer_selected": false,
+      "reason": "Current pipeline releases and publisher selection contain no registered GSE154566 original. Existing paired calibration lead does not select an executable consumer or raw/individual-phenotype publication.",
+      "minimal_change": "No status change. Retain named-consumer and source/object-specific disclosure selection before any future original transfer."
+    }
+  ],
+  "evidence": [
+    {
+      "name": "pride-project",
+      "url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD003403",
+      "observed_at": "2026-12-10T05:22:22.956520+00:00",
+      "status": 200,
+      "final_url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD003403",
+      "size_bytes": 12763,
+      "sha256": "2e1dc4c32db26a4f00a002061ebab015bf9695b738f258577ac79fcc570afa28"
+    },
+    {
+      "name": "px-project",
+      "url": "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD003403&outputMode=XML",
+      "observed_at": "2026-12-10T05:22:22.958211+00:00",
+      "status": 200,
+      "final_url": "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD003403&outputMode=XML",
+      "size_bytes": 8895,
+      "sha256": "bb1f7386950f1223307e9745f354efd56765ba089f6c7aefa74402480147aba1"
+    },
+    {
+      "name": "geo-GSE86833",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE86833&targ=self&form=text&view=brief",
+      "observed_at": "2026-12-10T05:22:22.959334+00:00",
+      "status": 200,
+      "final_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE86833&targ=self&form=text&view=brief",
+      "size_bytes": 2813,
+      "sha256": "b5100f5c48572ad1f1cb24c4e2f59811efd64dc0755a62b5aced0c35be0c3800"
+    },
+    {
+      "name": "geo-GSE92580",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE92580&targ=self&form=text&view=brief",
+      "observed_at": "2026-12-10T05:22:22.960082+00:00",
+      "status": 200,
+      "final_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE92580&targ=self&form=text&view=brief",
+      "size_bytes": 2424,
+      "sha256": "ba4b65912a11e15c5f2a0c22e601cd03571c8bdd463751aabbd696167a0c5f06"
+    },
+    {
+      "name": "geo-GSE154566",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE154566&targ=self&form=text&view=brief",
+      "observed_at": "2026-12-10T05:22:22.961232+00:00",
+      "status": 200,
+      "final_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE154566&targ=self&form=text&view=brief",
+      "size_bytes": 42330,
+      "sha256": "00753eccec9dc768d160179377336eb54597acf15f7848d597c85fdbbb44b1b4"
+    },
+    {
+      "name": "pride-v3-project",
+      "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD003403",
+      "observed_at": "2026-12-10T05:22:42.178200+00:00",
+      "status": 200,
+      "size_bytes": 12763,
+      "sha256": "2e1dc4c32db26a4f00a002061ebab015bf9695b738f258577ac79fcc570afa28",
+      "final_url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD003403"
+    },
+    {
+      "name": "pride-v3-files",
+      "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD003403/files/all",
+      "observed_at": "2026-12-10T05:22:42.180332+00:00",
+      "status": 200,
+      "size_bytes": 9022,
+      "sha256": "2266a8bf9206f66f4423be416a4ea11571475e8305f3bc28e999b87f6ce315a3",
+      "final_url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD003403/files/all"
+    },
+    {
+      "name": "ebi-terms",
+      "url": "https://www.ebi.ac.uk/about/terms-of-use/",
+      "observed_at": "2026-12-10T05:22:42.181325+00:00",
+      "status": 200,
+      "size_bytes": 30260,
+      "sha256": "f0e32be0b599c81273f2197f5c2cf7a7d18ec2e8587e87ddd246b36b89100ab2",
+      "final_url": "https://www.ebi.ac.uk/about/terms-of-use/"
+    },
+    {
+      "accession": "GSE86829",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE86829&targ=self&form=text&view=brief",
+      "observed_at": "2026-12-10T05:23:03.019706+00:00",
+      "status": 200,
+      "size_bytes": 3578,
+      "sha256": "6c1c11405ffb92d4e57bd053243e802127a039d66c0d641138411ac8f5d1e89f"
+    },
+    {
+      "accession": "GSE86831",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE86831&targ=self&form=text&view=brief",
+      "observed_at": "2026-12-10T05:23:03.020898+00:00",
+      "status": 200,
+      "size_bytes": 3603,
+      "sha256": "fdabb0a0c598f14cd64fafb94ea6f18ecdfb48222062993c6409ecbc3f43b716"
+    },
+    {
+      "accession": "GSE86832",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE86832&targ=self&form=text&view=brief",
+      "observed_at": "2026-12-10T05:23:03.021930+00:00",
+      "status": 200,
+      "size_bytes": 3395,
+      "sha256": "e5701c5978451c60040a56b16c0371348ec4e8d0bfc2be9d44f57b1338c9e1aa"
+    },
+    {
+      "accession": "GSE92577",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE92577&targ=self&form=text&view=brief",
+      "observed_at": "2026-12-10T05:23:03.022791+00:00",
+      "status": 200,
+      "size_bytes": 3086,
+      "sha256": "3a7c4119768b0a0b54aa828574d03336c59650aa66e79578e791caaff0a5f897"
+    },
+    {
+      "accession": "GSE92579",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE92579&targ=self&form=text&view=brief",
+      "observed_at": "2026-12-10T05:23:03.023950+00:00",
+      "status": 200,
+      "size_bytes": 3502,
+      "sha256": "64d28fa08d0047c079d225fb8ced3d6ea5a7e7950ad19a1fd9a0095e94ce8135"
+    },
+    {
+      "name": "original-article-europepmc",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A27178327%20AND%20SRC%3AMED&format=json&resultType=core",
+      "observed_at": "2026-12-10T05:23:48.379353+00:00",
+      "status": 200,
+      "size_bytes": 9723,
+      "sha256": "1d224abb7bb9550cfafafc951e550cbf984e8259bba68577ceacfa93e3b5f6e2",
+      "selected_fields": {
+        "pmid": "27178327",
+        "pmcid": "PMC4937514",
+        "doi": "10.1074/mcp.m115.056523",
+        "license": "cc by",
+        "isOpenAccess": "N"
+      },
+      "interpretation": "Article metadata licence only; no statement extending the article licence to the PRIDE archive files."
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4937514/",
+      "observed_at": "2026-12-10T05:23:58.340230+00:00",
+      "status": 203,
+      "size_bytes": 5581,
+      "sha256": "426b41f771cfc04ab58cab2d933f6e25ac8ae11779b942c9b0bba1e8414bf2ee",
+      "notices": [],
+      "name": "original-article-direct-retrieval",
+      "interpretation": "HTTP203 response did not expose article licence notice; not counted as successful article content acquisition. Separate web retrieval of the canonical PMC article exposed the 2016 copyright header."
+    }
+  ],
+  "interpretation": "Series and sample memberships are source metadata, not independent participants. A container relationship does not demonstrate byte identity of alternative archive packaging. No scientific admission, cohort independence acceptance, production qualification or retrospective relicensing follows."
+}
