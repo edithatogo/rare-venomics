@@ -47,6 +47,10 @@ The annotation files contain 29,903 unique, nonblank annotation IDs and
 strings. The study-parameter IDs are also unique and nonblank. There are
 no malformed row widths or unresolved annotation references.
 
+The literal Gene field has 2,084 distinct nonblank values and 2,085 values
+including blank. Exactly 810 annotation rows have a blank Gene field.
+These are source-field counts, not a count of independently curated genes.
+
 Study parameters reference 28,631 annotation IDs. The remaining 1,272
 annotations have no study-parameter row and remain explicitly observed
 missing coverage. No value was imputed. The [source help][help] describes
