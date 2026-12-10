@@ -1,50 +1,138 @@
 # T00 — execution record and remaining prerequisites
 
-- [x] **T00.01:** Confirm repository identity, inspect the real main clone and applicable standards.
-- [x] **T00.02a:** Initialise Conductor at 6e8f9a860bcdd6a2c423473c12e745200688c633; complete project context and verify all expected setup files.
-- [ ] **T00.02b:** If automatic host integration is required, observe its actual activation. The source plugin is installed; no Gemini CLI extension activation is claimed.
-- [x] **T00.03:** Apply applicable central standards and shared defaults without a duplicate policy/template tree.
-- [x] **T00.04:** Record source/software/data rights distinctions; keep raw human files outside Git.
-- [x] **T00.05:** Adopt stage contracts and qualify the selected backend before its consumer; optional ports remain off the critical path.
-- [x] **T00.06:** Record the institutional ethics/exemption route. An actual determination remains unrecorded and gates disease inference.
-- [x] **T00.07:** Link N0–N3 to the structured literature map and create the authorised weekly watch.
-- [ ] **T00.08:** Register the official runner on the owner's selected device and observe a trusted revision-bound job. The manual workflow exists. On 29 November 2026 at 18:34 Australia/Brisbane, the authorised [repository runner settings](https://github.com/edithatogo/rare-venomics/settings/actions/runners) observation reported no configured runners. Registration and an actual trusted device run remain pending.
+- [x] **T00.01:** Confirm repository identity, inspect the real main clone and
+  applicable standards.
+- [x] **T00.02a:** Initialise Conductor at
+  6e8f9a860bcdd6a2c423473c12e745200688c633; complete project context and verify
+  all expected setup files.
+- [ ] **T00.02b:** If automatic host integration is required, observe its actual
+  activation. The source plugin is installed; no Gemini CLI extension activation
+  is claimed.
+- [x] **T00.03:** Apply applicable central standards and shared defaults without
+  a duplicate policy/template tree.
+- [x] **T00.04:** Record source/software/data rights distinctions; keep raw
+  human files outside Git.
+- [x] **T00.05:** Adopt stage contracts and qualify the selected backend before
+  its consumer; optional ports remain off the critical path.
+- [x] **T00.06:** Record the institutional ethics/exemption route. An actual
+  determination remains unrecorded and gates disease inference.
+- [x] **T00.07:** Link N0–N3 to the structured literature map and create the
+  authorised weekly watch.
+- [ ] **T00.08:** Register the official runner on the owner's selected device
+  and observe a trusted revision-bound job. The manual workflow exists. On 29
+  November 2026 at 18:34 Australia/Brisbane, the authorised [repository runner
+  settings](https://github.com/edithatogo/rare-venomics/settings/actions/runners)
+  observation reported no configured runners. Registration and an actual trusted
+  device run remain pending.
 
 ## Strict verification increment
 
-This bounded increment follows T00.03. It precedes new code changes and does not depend on T00.08. Its implementation owner is the current CI integrator; T00.08 remains owned by the trusted device operator.
+This bounded increment follows T00.03. It precedes new code changes and does not
+depend on T00.08. Its implementation owner is the current CI integrator; T00.08
+remains owned by the trusted device operator.
 
-- [x] **T00.09a — one strict entry point:** Inspect `tools/catalogue/Cargo.toml`, its lockfile, `tools/hf-release/pyproject.toml`, `uv.lock`, all `.github/workflows/` and the pinned central standards/template sources. Implement `scripts/verify.py` using the existing tools, with strict checks enabled by default and a nonzero result for required checks that fail or cannot run. Add only configuration needed to run those checks; retain an explicit standards disposition for requirements not yet satisfied.
-- [x] **T00.09b — local/hosted parity:** Run `uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py` before and after changes. Default strict checks include debug/release tests, docs, lint, dependency audit and coverage; `--deep` additionally requires a complete clone to scan reachable Git history. Hosted PR jobs must invoke the same command on isolated hosted runners and retain the applicable central Presidio/Gitleaks gate. The manual official-device workflow must invoke the strict command on trusted main; no automatic public-PR routing to a personal machine. Capture source/tree, tool versions, command, exit status and check counts in the generated receipt.
-- [x] **T00.09c — receive exact evidence:** Record implemented checks, actual results, unresolved standards gaps and artifact/run links in `research/qualification/strict-ci-2026-11-22.md`. Keep generated bulk logs under ignored `artifacts/verification/`. Review this exact change, then update these checkboxes only from the resulting receipt. Hosted success requires an observed run at the reviewed commit; a configured workflow is insufficient.
+- [x] **T00.09a — one strict entry point:** Inspect
+  `tools/catalogue/Cargo.toml`, its lockfile, `tools/hf-release/pyproject.toml`,
+  `uv.lock`, all `.github/workflows/` and the pinned central standards/template
+  sources. Implement `scripts/verify.py` using the existing tools, with strict
+  checks enabled by default and a nonzero result for required checks that fail
+  or cannot run. Add only configuration needed to run those checks; retain an
+  explicit standards disposition for requirements not yet satisfied.
+- [x] **T00.09b — local/hosted parity:** Run
+  `uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py`
+  before and after changes. Default strict checks include debug/release tests,
+  docs, lint, dependency audit and coverage; `--deep` additionally requires a
+  complete clone to scan reachable Git history. Hosted PR jobs must invoke the
+  same command on isolated hosted runners and retain the applicable central
+  Presidio/Gitleaks gate. The manual official-device workflow must invoke the
+  strict command on trusted main; no automatic public-PR routing to a personal
+  machine. Capture source/tree, tool versions, command, exit status and check
+  counts in the generated receipt.
+- [x] **T00.09c — receive exact evidence:** Record implemented checks, actual
+  results, unresolved standards gaps and artifact/run links in
+  `research/qualification/strict-ci-2026-11-22.md`. Keep generated bulk logs
+  under ignored `artifacts/verification/`. Review this exact change, then update
+  these checkboxes only from the resulting receipt. Hosted success requires an
+  observed run at the reviewed commit; a configured workflow is insufficient.
 
-- [x] **T00.09d — require the observed merge checks:** Active repository ruleset `28329335` now requires `strict-verification`, `privacy-and-secrets`, `dependency-review` and `codecov/patch` on main, with their observed app identities, current-base checks, pull requests and zero required approving reviews. The [29 November receiving evidence](../../../research/qualification/strict-ci-2026-11-22.md#29-november--required-merge-check-enforcement) records the actual settings change and independent API read-back. Project-regression baseline and official-device acceptance remain separate.
+- [x] **T00.09d — require the observed merge checks:** Active repository ruleset
+  `28329335` now requires `strict-verification`, `privacy-and-secrets`,
+  `dependency-review` and `codecov/patch` on main, with their observed app
+  identities, current-base checks, pull requests and zero required approving
+  reviews. The [29 November receiving
+  evidence](../../../research/qualification/strict-ci-2026-11-22.md#29-november--required-merge-check-enforcement)
+  records the actual settings change and independent API read-back.
+  Project-regression baseline and official-device acceptance remain separate.
 
-**Pass:** all required checks for the claimed scope execute successfully without weakening warning, coverage, dependency, secret or numerical gates. **Fail/hold:** missing tool, nonzero check, waived failure, missing provenance, or a required check merely configured. A passed cloud command closes only the code increment, not T00.08 or an institutional/scientific milestone.
+**Pass:** all required checks for the claimed scope execute successfully without
+weakening warning, coverage, dependency, secret or numerical gates.
+**Fail/hold:** missing tool, nonzero check, waived failure, missing provenance,
+or a required check merely configured. A passed cloud command closes only the
+code increment, not T00.08 or an institutional/scientific milestone.
 
 ## Official-device batch (T00.08)
 
-Input: reviewed main SHA, a registered official runner on the selected OS/architecture and the required pinned tools. Invoke the existing `local-qualification.yml` manual workflow on main and select the real target. Record the workflow/source SHA, job/run URL, runner/OS/architecture, tools, all strict results and unavailable resource measurements. Pass only after the observed job finishes successfully on that machine. No current registration or successful device run is implied.
+Input: reviewed main SHA, a registered official runner on the selected
+OS/architecture and the required pinned tools. Invoke the existing
+`local-qualification.yml` manual workflow on main and select the real target.
+Record the workflow/source SHA, job/run URL, runner/OS/architecture, tools, all
+strict results and unavailable resource measurements. Pass only after the
+observed job finishes successfully on that machine. No current registration or
+successful device run is implied.
 
-If access is unavailable, retain `T00.local_runner = blocked_external` and continue the independent T01 source and T07 synthetic contract batches. Optional host auto-activation in T00.02b is not a reason to halt those batches.
+If access is unavailable, retain `T00.local_runner = blocked_external` and
+continue the independent T01 source and T07 synthetic contract batches. Optional
+host auto-activation in T00.02b is not a reason to halt those batches.
 
 ## Receiving record
 
-Owner/integrator: ChatGPT with Ponytail review. Repository context milestone complete; overall T00 remains **in progress** because actual host/device prerequisites are not passed. See [setup receipt](../../../research/qualification/setup-receipt.md) and [dependency registry](../../dependencies.json).
+Owner/integrator: ChatGPT with Ponytail review. Repository context milestone
+complete; overall T00 remains **in progress** because actual host/device
+prerequisites are not passed. See [setup
+receipt](../../../research/qualification/setup-receipt.md) and [dependency
+registry](../../dependencies.json).
 
-T01 source discovery and the fork's isolated existing-corpus replay require the completed context milestone, not completion of an unrelated live-device activation. Clinical analysis remains gated by its applicable operating and institutional prerequisites.
+T01 source discovery and the fork's isolated existing-corpus replay require the
+completed context milestone, not completion of an unrelated live-device
+activation. Clinical analysis remains gated by its applicable operating and
+institutional prerequisites.
 
 ### Received code increment
 
-The corrected strict cloud Linux candidate passed **33/33 checks**: 11 Rust tests in debug, release and instrumented modes; 41 publisher/metadata tests; 14 harness tests; strict lint/types/docs/workflow checks; advisory and secret gates; and **488/510 changed executable lines fully covered including branches (95.69%, minimum 90%)**. The initial hosted run exposed a separate Codecov failure, which is retained alongside the resulting regression and correction in the [receiving record](../../../research/qualification/strict-ci-2026-11-22.md). T00.strict_code and T00.hosted_ci are complete for the accepted code at `412cc2720072bbf91b7c35e1e1256e3decd7d389`: all hosted jobs and Codecov patch 95.30% passed. The existing official-device milestone and required server enforcement remain separate. No parent scientific track is archived.
+The corrected strict cloud Linux candidate passed **33/33 checks**: 11 Rust
+tests in debug, release and instrumented modes; 41 publisher/metadata tests; 14
+harness tests; strict lint/types/docs/workflow checks; advisory and secret
+gates; and **488/510 changed executable lines fully covered including branches
+(95.69%, minimum 90%)**. The initial hosted run exposed a separate Codecov
+failure, which is retained alongside the resulting regression and correction in
+the [receiving record](../../../research/qualification/strict-ci-2026-11-22.md).
+T00.strict_code and T00.hosted_ci are complete for the accepted code at
+`412cc2720072bbf91b7c35e1e1256e3decd7d389`: all hosted jobs and Codecov patch
+95.30% passed. The existing official-device milestone and required server
+enforcement remain separate. No parent scientific track is archived.
 
 ### 29 November — required server checks received
 
-At 18:30 Australia/Brisbane, the authorised administrator created [main-required-checks](https://github.com/edithatogo/rare-venomics/rules/28329335). Independent ruleset and branch API read-back confirmed the exact `refs/heads/main` target, active enforcement, no bypass actors and `current_user_can_bypass: never`; main was protected at `9d8457554285c7a21a9b3227f40b3dadc826e98b`. The [coordination receipt](https://github.com/edithatogo/rare-venomics/issues/15#issuecomment-7253155692) and detailed receiving evidence above supersede the earlier server-enforcement hold.
+At 18:30 Australia/Brisbane, the authorised administrator created
+[main-required-checks](https://github.com/edithatogo/rare-venomics/rules/28329335).
+Independent ruleset and branch API read-back confirmed the exact
+`refs/heads/main` target, active enforcement, no bypass actors and
+`current_user_can_bypass: never`; main was protected at
+`9d8457554285c7a21a9b3227f40b3dadc826e98b`. The [coordination
+receipt](https://github.com/edithatogo/rare-venomics/issues/15#issuecomment-7253155692)
+and detailed receiving evidence above supersede the earlier server-enforcement
+hold.
 
-Reuse decision: this existing T00 merge gate serves Rare Disease, Clinical Toxinology and Comparative Venomics once at their shared repository boundary. T00.08 and each stream's scientific admission remain open; this setting does not complete the T00 parent.
+Reuse decision: this existing T00 merge gate serves Rare Disease, Clinical
+Toxinology and Comparative Venomics once at their shared repository boundary.
+T00.08 and each stream's scientific admission remain open; this setting does not
+complete the T00 parent.
 
-The later 18:34 Australia/Brisbane settings observation confirmed an empty repository runner roster. The [dated receiving record](../../../research/qualification/strict-ci-2026-11-22.md#29-november--required-merge-check-enforcement) also retains the separate absence of Actions secrets and V01 publication credential hold. No runner was registered and no workflow was dispatched.
+The later 18:34 Australia/Brisbane settings observation confirmed an empty
+repository runner roster. The [dated receiving
+record](../../../research/qualification/strict-ci-2026-11-22.md#29-november--required-merge-check-enforcement)
+also retains the separate absence of Actions secrets and V01 publication
+credential hold. No runner was registered and no workflow was dispatched.
 
 ### 4 December — separate side-effectful Renovate updates (candidate)
 
@@ -144,7 +232,6 @@ T00.10 and T00.11 bounded engineering increments are accepted;
 do not close the parent T00 or official-device gate. Further CI
 optimisation is deferred in favour of the actual research consumers.
 
-
 ### 7 December — homepage and historical branch maintenance received
 
 The [observed completion receipt](../../../research/qualification/merged-branch-maintenance-2026-11-24.md#7-december--observed-homepage-and-branch-cleanup-completion)
@@ -165,7 +252,7 @@ before receiving that repair. Prior-base passes are historical evidence.
 
 ### 7 December — coordinated verifier and toolchain integration
 
-#143 is integrated at `3e3d37ef7c7ba8347c86306da9dff06d97730472`,
+\#143 is integrated at `3e3d37ef7c7ba8347c86306da9dff06d97730472`,
 with exact tested tree `16ca526e7f88d6becfcaf7f9341b260fee65e784`.
 The [engineering archive](../../archive/engineering_receiving_20261207/index.md)
 records its actual native-hook, required and specialised PR checks,
@@ -186,11 +273,18 @@ data and third-party terms remain separate. Hosted-first execution and
 workload-specific fallback rules remain in force; T00 parent/device and
 scientific acceptance are not closed by these local software results.
 
-
 ### 7 December — acquisition, evidence retention and orchestration
 
-- [ ] T00/T08 bounded catalogue refresh, evidence preservation and native orchestration decision: [observed friction, options and execution plan](../../../research/acquisition-orchestration-2026-12-07.md). No new scientific dependency or completion; receive actual workload and exact current-base/main receipts.
+- [ ] T00/T08 bounded catalogue refresh, evidence preservation and native
+  orchestration decision: [observed friction, options and execution
+  plan](../../../research/acquisition-orchestration-2026-12-07.md). No new
+  scientific dependency or completion; receive actual workload and exact
+  current-base/main receipts.
 
 ## 9 December — bounded repository/Hub maturity programme
 
-The owner authorised [A01–A08](../t00-assurance/index.md). Keep T00 strict, current-base and privacy enforcement unchanged. Security, repository-health, open-science and Hub assurance results are distinct from scientific admission, device acceptance and actual release. Use the existing central standards and T09 publisher; do not create a second scheduler or write path.
+The owner authorised [A01–A08](../t00-assurance/index.md). Keep T00 strict,
+current-base and privacy enforcement unchanged. Security, repository-health,
+open-science and Hub assurance results are distinct from scientific admission,
+device acceptance and actual release. Use the existing central standards and T09
+publisher; do not create a second scheduler or write path.

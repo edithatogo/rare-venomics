@@ -14,7 +14,8 @@ updates the initial availability statements below without admitting an analysis.
 
 Latest continuation: the owner authorised bounded processed-input inspection.
 The [input qualification](qualification/t06-input-readiness-2026-12-02.json) and
-[T06 N0 decision](../conductor/tracks/t06-toxin/n0.md) now provisionally select a
+[T06 N0 decision](../conductor/tracks/t06-toxin/n0.md) now provisionally select
+a
 conventional VenomSeq reproducibility benchmark and **skip CellGemma prediction,
 adaptation and quantisation for that consumer**. No released PLATE-Seq decoder or
 qualified whole-venom representation was established. Counts and selected
@@ -34,7 +35,7 @@ and [N0–N3 protocol](novelty-priority-protocol.md).
 There are three different questions:
 
 | Question | Present decision | Evidence needed to change it |
-|---|---|---|
+| --- | --- | --- |
 | Does host genotype modify response to established envenoming? | Retain the T06 hold. No suitable joint reference was verified in this bounded source review. | Within-study person–genotype–exposure–response linkage, covariates, permitted use and an adequate independent comparison. |
 | Can the original quantitative complement model make an identifiable genotype-by-exposure prediction? | Retain the stronger mechanistic hold. A clinical association dataset alone is insufficient. | Measured variant functional effects, relevant active exposure, compartment/time-resolved functional observations, defensible kinetics and independent validation, as specified in [feasibility](../conductor/tracks/t06-toxin/feasibility.md). |
 | Can existing measured human injury or expression data support a narrower observational/benchmark question? | Prioritise source qualification. PXD041548 is the strongest identified clinical host-injury lead; existing RNA studies are separate conditional expression leads. | Exact file inventories, biological-unit crosswalks, source rights, design feasibility and an incremental question beyond the original analysis. |
@@ -92,7 +93,7 @@ does not establish an accessible complete dataset or permission for every use.
 No patient/molecular payload was inspected for this plan.
 
 | Priority and source | Published design / independent unit | What it could contribute | What it cannot establish / next missing evidence |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **1. Human urinary proteomics, PXD041548**; [original study](https://doi.org/10.1371/journal.pntd.0012072) | 10 envenomed participants with selected stage-2 AKI, 10 envenomed without AKI and 10 healthy controls; two technical LC-MS/MS replicates per participant described in the study. | A narrowly specified observed host-injury association and complementary protein-level context at V01. | Follow-up confirms the project's CC0 declaration, 61-file inventory and checksum-list coverage. Person/specimen/group/technical-repeat linkage remains unqualified; no genotype or RNA. Selected groups do not establish prospective prediction. This is not CellGemma expression ground truth. |
 | **2. VenomSeq, GSE126575 / PRJNA522424 / SRP185906**; [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE126575), [original study](https://doi.org/10.3390/toxins15070451) | 192 bulk assays in one human IMR-32 cell-line context, now matched to 192 BioSamples, experiments, runs and count filenames; 25 venom-material labels plus controls. | An existing in-vitro expression benchmark if actual count semantics, independent-unit treatment and the selected model task qualify. | Paper/deposit replication, control and read-layout descriptions differ. One taxon label is genus-only. Numeric payload/QC and biological independence remain unqualified; 192 assays are not 192 people. Arbitrary whole-venom prompts are not a qualified CellGemma interface. |
 | **3. Existing ex-vivo human skin RNA study, PRJNA855360 / SRP384752**; [original study](https://doi.org/10.3390/toxins16060276) | Paper reports two skin donors with RNA, histology and protein observations. Archive now confirms 25 bulk RNA runs under one shared BioSample. | Small tissue-response case study after exact donor/assay/control/endpoint reconciliation. | No donor-to-library allocation is supplied by the inspected metadata; independent donors in the deposited RNA remain unknown. Exact FASTQ files/integrity and downstream admission are unqualified. No genotype or clinical validation is established. |
@@ -131,7 +132,8 @@ decoders and inference examples do not by themselves reproduce the entire
 upstream training pipeline.
 
 The release uses the approximately 4.5B-effective / 8B-total Gemma architecture
-class. Its three BF16 weight shards total **15,461,140,028 bytes** (about 15.46 GB
+class. Its three BF16 weight shards total **15,461,140,028 bytes** (about 15.46
+GB
 or 14.40 GiB), before runtime memory, cache and any decoder. Effective parameter
 count is not checkpoint memory. Pin the complete model/tokenizer/config and the
 selected decoder separately. The author release labels weights Apache-2.0;
@@ -207,7 +209,7 @@ a feasible consumer. Training atlases such as Tahoe/Parse and generated atlases
 are resources with specific roles, not automatically independent validation data.
 
 | Candidate | Why it is relevant | Decision and limits |
-|---|---|---|
+| --- | --- | --- |
 | **PIE**; [v1.0.1](https://github.com/ArcInstitute/pie/releases/tag/v1.0.1), [Replogle cross-dataset checkpoint](https://huggingface.co/arcinstitute/PIE_replogle_xdataset) | Explicit response probability, direction and magnitude using knowledge, control expression and training response evidence. A plausible first alternative if the chosen supported task concerns transfer to an unseen perturbation. | Conditional comparison, not venom-specific qualification. The named checkpoint trains on Tahoe/Jiang/ARC VCC25/Orion and evaluates on Replogle; those releases are not fresh external evidence. Separate non-commercial model terms from CC BY-NC-SA code. Local inference can reuse released assets; rebuilding knowledge embeddings may invoke an external API. Current upstream Python constraints require a separate compatible environment from this repo's Python 3.15.2 tools. Pin selected code/assets rather than mutable main. |
 | **State ST**; [v0.11.1](https://github.com/ArcInstitute/state/releases/tag/v0.11.1), [author overview](https://arcinstitute.org/tools/state) | A supported perturbation transferred to a new human cell context. | Choose instead of PIE only if that is the actual task. Select one complete ST checkpoint and gene map; State SE embeddings are not the ST predictor. Do not claim arbitrary unseen-venom support. Model/output terms are distinct from the non-commercial code terms; qualify selected training-data obligations, including Parse where relevant. |
 | **scVI / scvi-tools 1.5.2**; [release](https://github.com/scverse/scvi-tools/releases/tag/1.5.2), [model documentation](https://docs.scvi-tools.org/en/stable/user_guide/models/scvi.html) | Integration of genuinely observed single-cell RNA counts, where a batch/context problem warrants it. | A preprocessing/representation candidate, not a response predictor. No scVI conversion of bulk NanoString or bulk RNA. Compare with donor-aware conventional analysis and avoid treating a disease effect as a removable batch effect. BSD-3-Clause code; separately qualify data/checkpoints. |
@@ -248,7 +250,7 @@ to the existing [runner policy](local-development.md). A small quantised checkpo
 does not change source rights or qualify a cloud lane for human-data analysis.
 
 | Route | Verified capability / limitation | Recommendation |
-|---|---|---|
+| --- | --- | --- |
 | **Standard hosted CI** | Current public Linux runner: 4 CPUs, 16 GB RAM, 14 GB SSD and no GPU. The BF16 shards alone exceed that advertised disk allowance. Default repo cache is 10 GB in aggregate, so it is not an assumed full-checkpoint store. | Keep PR checks to invented tiny fixtures, metadata/schema/gene-map/parser contracts, determinism and docs. No full checkpoint fetch or scientific inference on every push. |
 | **Official self-hosted Actions runner on a qualified device** | The repo already selects this route for actual-device qualification; configuration alone is not a receipt. Own compute/storage cost and security remain. | Preferred later route for an admitted BF16 reference and optional quantised comparison, after applicable source/institution/device gates. Cache immutable model assets on the research device under their rights. Run trusted reviewed revisions, not untrusted public PR code. |
 | **GitHub-hosted larger GPU runner** | Current Linux GPU option: 4 CPUs, 28 GB host RAM, one T4 with 16 GB VRAM and 176 GB SSD. Published price is USD 0.052/minute (USD 3.12/hour of billed runtime). Larger runners require an eligible Team/Enterprise Cloud organisation; this repo was observed under a personal account. | Technically matches the upstream 4-bit demo target, not its BF16 reference. An optional generic demo/engineering qualification only if eligible, budgeted and permitted. Do not transfer the repo, activate paid compute or change scientific runner policy to obtain it. |
@@ -301,7 +303,7 @@ separate compatible expression consumer is admitted. The highest-priority
 clinical data lead does not automatically become an expression-model study.
 
 | Batch | Inputs and smallest work | Required exit evidence / stop condition |
-|---|---|---|
+| --- | --- | --- |
 | **A — source decision, T06.01/.02** | Existing feasibility plus the first three candidate publications, repository records and manifests. Reuse current source conventions. | Dated rights/availability/unit/linkage receipt and explicit original/narrower/literature-only/hold decision. Complete the bounded metadata search even if no data qualifies; do not mark the parent scientific task complete. |
 | **B — scientific choice, existing N0/N1** | One source-qualified question, closest original analyses, model/data-overlap audit, independent reference and suitable device/method route. | Freeze the actual estimand, independent units, exclusions, controls, comparison, uncertainty, feature mapping, resource limits and proceed/narrow/stop criteria immediately before execution. If the question lacks an eligible model input or independent reference, retain descriptive work or hold. |
 | **C — minimal model qualification** | One named consumer and pinned upstream model/tokenizer/decoder with accepted use. Existing software checks and trusted device route. | An isolated compatible environment and smallest IO adapter only if needed; actual device receipt, model hashes, valid handling of unsupported inputs, baseline and BF16 outputs under N1. A generic demo does not complete scientific acceptance. |

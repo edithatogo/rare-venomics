@@ -24,7 +24,7 @@ Actual [publication run 47860380862](https://github.com/edithatogo/rare-venomics
 and independent immutable Hub read-back establish:
 
 | Source or output | Actual completed scope |
-|---|---|
+| --- | --- |
 | GEO originals | GSE97362, GSE116300 and GSE218186; all three original archives, 3,828,981,760 source bytes; release at `3e9eba78afc01860a424dda8032aa61b0c0c14f7` |
 | Synthetic T07 input | 28 selected native synthetic files, receiving contract and notice; release at `431a10a62c9ccaf34fa268907efa54284218daff` |
 | CPIC history | Two exact CC0 history/licence files and notice; release at `f0b716ea13225c37622028a948359acaba2f9bfc` |
@@ -91,13 +91,14 @@ confirmed the institutional determination for current use; that permission is
 received in the [current-use record](institutional-current-use.json).
 N1 is not frozen. The fixture's 89.5911% combined usable-M result still fails
 the proposed 95% criterion; successful technical comparison does not validate
-or lower that threshold. V01 event access/clinical QC and V02 animal/specimen/exposure linkage remain
+or lower that threshold. V01 event access/clinical QC and V02
+animal/specimen/exposure linkage remain
 separate; current-use institutional permission is owner-confirmed.
 
 ## Permissions and ownership
 
 | Required action | Observed permission or missing requirement | Owner and next action |
-|---|---|---|
+| --- | --- | --- |
 | Reviewed GitHub changes | Repository access exists; protected merge checks apply | Integrator stages a PR and receives actual installed native-hook replay, strict, privacy, dependency and coverage checks on the current-base tree |
 | Selected public-source publication to the atlas | Trusted Publisher OIDC has actually succeeded | Existing T09 workflow; no new static HF token, blanket owner-device or blanket author-consent requirement |
 | Correct the canonical estate entry | Connector direct commit and PR creation both denied; supported browser fallback has no signed-in session | Credential operator supplies a route with write access to `datasets/edithatogo/dataset-estate-registry`, or applies the [validated single-row correction](estate-row-correction.json); other 78 entries stay unchanged |
@@ -108,7 +109,8 @@ separate; current-use institutional permission is owner-confirmed.
 The estate's current main remains `bc551011281caabca9cc2d6e37a72459d8367242`.
 The prepared correction fixes the stale metadata-only status and old GitHub
 origin. It passes the existing schema, preserves all 78 other rows and is
-**unpublished**. This is the confirmed remaining write-access problem for the selected work.
+**unpublished**. This is the confirmed remaining write-access problem for the
+selected work.
 The atlas publisher's separate OIDC route continues to work.
 
 ## Verification and engineering N2
@@ -144,12 +146,22 @@ QC, estimability and N1 work continues independently.
 [PR #150](https://github.com/edithatogo/rare-venomics/pull/150) merged as
 `5ac224c0987388c6ce1d71807b1deba6973771b8` after the actual installed hook,
 all 34 strict checks, privacy/dependency checks, Codecov patch and independent
-review passed on the exact current-base tree. The [integration receipt](pr150-integration.json) and [primary hook receipt](pr150-native-hook.json) retain those identities. Exact receiving-main [Strict CI 47917959550](https://github.com/edithatogo/rare-venomics/actions/runs/47917959550) also passed all 34 checks, 302 harness tests and 85 publisher tests.
+review passed on the exact current-base tree. The [integration
+receipt](pr150-integration.json) and [primary hook
+receipt](pr150-native-hook.json) retain those identities. Exact receiving-main
+[Strict CI
+47917959550](https://github.com/edithatogo/rare-venomics/actions/runs/47917959550)
+also passed all 34 checks, 302 harness tests and 85 publisher tests.
 
-The subsequent [publication 47918835046](https://github.com/edithatogo/rare-venomics/actions/runs/47918835046) honestly ended in failure: four of the five new source releases verified, while the MDPI-hosted supplement download raised HTTPError. Its [unaltered attempt summary](source-publication-attempt-1.json) records 23 of 24 source/reference payloads and 30,105,658 of 31,385,912 bytes preserved.
+The subsequent [publication
+47918835046](https://github.com/edithatogo/rare-venomics/actions/runs/47918835046)
+honestly ended in failure: four of the five new source releases verified, while
+the MDPI-hosted supplement download raised HTTPError. Its [unaltered attempt
+summary](source-publication-attempt-1.json) records 23 of 24 source/reference
+payloads and 30,105,658 of 31,385,912 bytes preserved.
 
 | Source release | Actual first publication result | Immutable Hub revision |
-|---|---|---|
+| --- | --- | --- |
 | Five additional lysosomal workbooks | Published and all eight release objects verified | `fbecec742ea103178a1bda566abd8ce4b357a4c2` |
 | Cellosaurus reference projection | Published and all four release objects verified | `9c81180159a93a42dc0749e2fcbf900627a8de46` |
 | Fifteen CPIC workbooks | Published and all 18 release objects verified | `8b5a7171c01bce155bcdcdfb62f2c034dd55fd6e` |
@@ -277,7 +289,7 @@ The [complete receiving receipt](source-publication-attempt-3.json) retains
 primary artifact SHA256, per-release hashes and actual consumer results.
 
 | Newly completed release | Immutable Hub revision | Verified envelope objects | Source payload scope |
-|---|---|---:|---|
+| --- | --- | ---: | --- |
 | PLOS supporting workbooks | `13a5cdc3876e59ce73ab02e351d333fdcad2cdcd` | 5 | 2 workbooks, 1,183,612 bytes |
 | December catalogue refresh | `6e3e8d4b8cb9cfe1e1b0ea52f36db51bcdb36a8d` | 9 | 5 factual tables, 2,191,208 bytes |
 | Current reconciliation notices | `0eaf8414cd5a21ae54c6e8a647c97a68b9867195` | 5 | 3 exact-preimage notice replacements plus generated records |

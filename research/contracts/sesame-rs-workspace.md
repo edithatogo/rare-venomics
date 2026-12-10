@@ -1,6 +1,16 @@
 # SeSAMe.rs workspace, shared faer views and method contracts
 
-**Owner-directed design, 9 December 2026.** Concrete proposals below describe the eventual workspace. The initial bounded member is staged separately; see the implementation increment at the end. See [five-stage architecture](../methylation-system-architecture.md), [medallion](../medallion-layout.md) and [16-batch roadmap](../sesame-rs-roadmap.md). Project name remains SeSAMe.rs; use requested meth-* crates. Start actual implementation with the smallest reader/view/comparator, not empty scaffolding for every eventual crate. Keep existing limma numerical owner, catalogue/publisher locks and readiness graph. No new licence, direct-link distribution, dependency installation, model or provider activation.
+**Owner-directed design, 9 December 2026.** Concrete proposals below describe
+the eventual workspace. The initial bounded member is staged separately; see the
+implementation increment at the end. See [five-stage
+architecture](../methylation-system-architecture.md),
+[medallion](../medallion-layout.md) and [16-batch
+roadmap](../sesame-rs-roadmap.md). Project name remains SeSAMe.rs; use requested
+meth-* crates. Start actual implementation with the smallest
+reader/view/comparator, not empty scaffolding for every eventual crate. Keep
+existing limma numerical owner, catalogue/publisher locks and readiness graph.
+No new licence, direct-link distribution, dependency installation, model or
+provider activation.
 
 ## Layout and ownership
 
@@ -34,11 +44,19 @@ sesame-rs/
 | meth-ffi | Small opt-in C-callable Rust static-library boundary for incremental replacement, no existing C or heavy Python/GPU dependency |
 | meth-cli | Explicit mode/feature/backend selection, lightweight default |
 
-External Bismark/Modkit/callers and R/C reference processes remain separate. Keep existing limma-core as its own repository, not a copied core. No new generic orchestrator/plugin system. The eventual workspace can live at a single reviewed boundary; do not create/publish a new repository until the source and licence decisions are resolved.
+External Bismark/Modkit/callers and R/C reference processes remain separate.
+Keep existing limma-core as its own repository, not a copied core. No new
+generic orchestrator/plugin system. The eventual workspace can live at a single
+reviewed boundary; do not create/publish a new repository until the source and
+licence decisions are resolved.
 
 ## Proposed root/member Cargo.toml
 
-Versions are illustrative source-documented candidates, not a resolved lock or approved dependency set. Use existing Rust 1.95.0 for initial qualification; verify current advisories, licences, MSRV, build/link closure. faer is the shared CPU mathematical backbone; existing limma LINPACK/rank, tail and eBayes semantics are retained. Do not replace algorithms just to use faer.
+Versions are illustrative source-documented candidates, not a resolved lock or
+approved dependency set. Use existing Rust 1.95.0 for initial qualification;
+verify current advisories, licences, MSRV, build/link closure. faer is the
+shared CPU mathematical backbone; existing limma LINPACK/rank, tail and eBayes
+semantics are retained. Do not replace algorithms just to use faer.
 
 ```toml
 [workspace]
@@ -239,13 +257,51 @@ gpu = ["dep:meth-ml", "meth-ml/gpu"]
 python = ["dep:meth-ml", "meth-ml/python"]
 ```
 
-Default-members keeps ordinary build scoped to meth-cli, not all workspace packages. The default CLI includes CPU interfaces, not a claimed completed native pipeline. Retain existing file-based limma reference until the optional direct-limma GPL linkage is separately cleared and qualified; file exchange is not zero-copy. bayes selects the optional CPU crate when its model exists. gpu selects one provisional Candle/CUDA downstream backend; Burn is an alternative rather than a mandatory second backend. Python embedding is explicit python feature, no automatic GPU/TPU claim. A future qualified PJRT backend is isolated in meth-ml; no fake TPU feature. bayes,gpu enables a future explicit downstream model route, not automatic raw QCDPB offload. meth-ffi is a separate small optional CPU adapter, not linked into default binary.
+Default-members keeps ordinary build scoped to meth-cli, not all workspace
+packages. The default CLI includes CPU interfaces, not a claimed completed
+native pipeline. Retain existing file-based limma reference until the optional
+direct-limma GPL linkage is separately cleared and qualified; file exchange is
+not zero-copy. bayes selects the optional CPU crate when its model exists. gpu
+selects one provisional Candle/CUDA downstream backend; Burn is an alternative
+rather than a mandatory second backend. Python embedding is explicit python
+feature, no automatic GPU/TPU claim. A future qualified PJRT backend is isolated
+in meth-ml; no fake TPU feature. bayes,gpu enables a future explicit downstream
+model route, not automatic raw QCDPB offload. meth-ffi is a separate small
+optional CPU adapter, not linked into default binary.
 
-Set default-features=false explicitly; faer std/linalg initially, add inner Rayon only after measuring and avoid oversubscription with outer sample workers. Parquet's default codec features can enable native libraries; start with Arrow+Snappy/LZ4 candidates, no automatic zstd-sys/libz-sys/native BLAS. Zarr optional local pure-Rust storage/codec selection requires actual closure check; do not use yanked zarrs 0.22.0. Inspect build scripts and actual target dependencies; disabling defaults does not prove transitive pure Rust. Cargo lock resolution considers optional packages; compile/package selection is separate, and --workspace --all-features is not the default CPU job. [Cargo features](https://doc.rust-lang.org/cargo/reference/features.html), [resolver](https://doc.rust-lang.org/cargo/reference/resolver.html), [faer features](https://docs.rs/crate/faer/0.23.2/features), [Parquet](https://docs.rs/crate/parquet/57.0.0), [zarrs](https://docs.rs/crate/zarrs/latest), [Candle](https://docs.rs/crate/candle-core/0.9.1/source/Cargo.toml.orig), [PyO3](https://docs.rs/crate/pyo3/0.27.0). Review exact C/YAME and GPL-3.0-or-later limma linkage/distribution and original Apache-2.0 code boundary; no assumed permission.
+Set default-features=false explicitly; faer std/linalg initially, add inner
+Rayon only after measuring and avoid oversubscription with outer sample workers.
+Parquet's default codec features can enable native libraries; start with
+Arrow+Snappy/LZ4 candidates, no automatic zstd-sys/libz-sys/native BLAS. Zarr
+optional local pure-Rust storage/codec selection requires actual closure check;
+do not use yanked zarrs 0.22.0. Inspect build scripts and actual target
+dependencies; disabling defaults does not prove transitive pure Rust. Cargo lock
+resolution considers optional packages; compile/package selection is separate,
+and --workspace --all-features is not the default CPU job. [Cargo
+features](https://doc.rust-lang.org/cargo/reference/features.html),
+[resolver](https://doc.rust-lang.org/cargo/reference/resolver.html), [faer
+features](https://docs.rs/crate/faer/0.23.2/features),
+[Parquet](https://docs.rs/crate/parquet/57.0.0),
+[zarrs](https://docs.rs/crate/zarrs/latest),
+[Candle](https://docs.rs/crate/candle-core/0.9.1/source/Cargo.toml.orig),
+[PyO3](https://docs.rs/crate/pyo3/0.27.0). Review exact C/YAME and
+GPL-3.0-or-later limma linkage/distribution and original Apache-2.0 code
+boundary; no assumed permission.
 
 ## Checked zero-copy interface proposal
 
-Column-major features x assays, one owner for compatible buffers; views borrow. Source-owned or Arrow-backed slices, faer MatRef for numerical access, exact ID/shape/layout checks before view construction. Keep data status distinct from numerical NaN. The proposed Rust excerpt below has **not been compiled** in this environment. Actual first crate must test shape, ordered IDs, identical axes across every payload, full provenance/status/numeric domain, integer count relationships, held/admitted policy and correct metadata. Version status bit meanings; distinguish structural, unmeasured, uncertain, masked and observed zero. Additional long-read class/no-call/deletion/fail/different-base native count fields belong in source-specific extension or sidecar with exact axes. Raw IDAT intensities and control metadata remain in immutable observed source objects.
+Column-major features x assays, one owner for compatible buffers; views borrow.
+Source-owned or Arrow-backed slices, faer MatRef for numerical access, exact
+ID/shape/layout checks before view construction. Keep data status distinct from
+numerical NaN. The proposed Rust excerpt below has **not been compiled** in this
+environment. Actual first crate must test shape, ordered IDs, identical axes
+across every payload, full provenance/status/numeric domain, integer count
+relationships, held/admitted policy and correct metadata. Version status bit
+meanings; distinguish structural, unmeasured, uncertain, masked and observed
+zero. Additional long-read class/no-call/deletion/fail/different-base native
+count fields belong in source-specific extension or sidecar with exact axes. Raw
+IDAT intensities and control metadata remain in immutable observed source
+objects.
 
 ```rust
 use faer::MatRef;
@@ -391,11 +447,26 @@ pub trait ArrayModel {
 
 ```
 
-Data owner outlives borrowed views; no matrix clones to pass stages. faer borrowed view is compatible with the existing slice interface; do not assume every faer owned Mat or separate Arrow columns have one contiguous layout. For strided/padded/chunked layout use checked views if consumer supports them, otherwise one deliberate bounded materialization with copy-byte receipt. Arrow validity bitmap and IEEE NaN differ; explicit mapping and separate reason bits. Compatible IPC buffers may share/mmap; compressed Parquet/Zarr require decode and can allocate. Count data stays integer; never pass count view into array limma. 850000 x 1000 FP64 plane = 6.8 GB, beta+M+weights = 20.4 GB before flags/intensities/scratch; avoid redundant materialization, consider lazy derived planes and calibrated broadcast only if scientifically defined. No all-ones weight matrix solely to signify unweighted.
+Data owner outlives borrowed views; no matrix clones to pass stages. faer
+borrowed view is compatible with the existing slice interface; do not assume
+every faer owned Mat or separate Arrow columns have one contiguous layout. For
+strided/padded/chunked layout use checked views if consumer supports them,
+otherwise one deliberate bounded materialization with copy-byte receipt. Arrow
+validity bitmap and IEEE NaN differ; explicit mapping and separate reason bits.
+Compatible IPC buffers may share/mmap; compressed Parquet/Zarr require decode
+and can allocate. Count data stays integer; never pass count view into array
+limma. 850000 x 1000 FP64 plane = 6.8 GB, beta+M+weights = 20.4 GB before
+flags/intensities/scratch; avoid redundant materialization, consider lazy
+derived planes and calibrated broadcast only if scientifically defined. No
+all-ones weight matrix solely to signify unweighted.
 
 ## Existing limma adapter and future weights
 
-The exact [limma-core source](https://github.com/edithatogo/limma-rust/tree/1526c2722b4fa43adb7d263f9b56a3b65a01c2b1) accepts borrowed column-major float64 slices and ordered String IDs in NamedMatrix. First direct adapter after licence and receiving qualification (example, not an accepted new API):
+The exact [limma-core
+source](https://github.com/edithatogo/limma-rust/tree/1526c2722b4fa43adb7d263f9b56a3b65a01c2b1)
+accepts borrowed column-major float64 slices and ordered String IDs in
+NamedMatrix. First direct adapter after licence and receiving qualification
+(example, not an accepted new API):
 
 ```rust
 // Only for a separately validated, admitted analysis view with explicit
@@ -425,9 +496,33 @@ pub fn fit_v1<'a>(request: FitRequest<'a>)
 
 ```
 
-Do not discard a requested weight matrix or change v1. Preserve full returned family and borrowed ID lifetimes. A no-copy input boundary is not a claim that numerical fitting allocates nothing. Keep file/CLI reference and existing comparison gate until actual linked exchange passes. Existing LM02 near-zero work and pinned receiving stay unchanged.
+Do not discard a requested weight matrix or change v1. Preserve full returned
+family and borrowed ID lifetimes. A no-copy input boundary is not a claim that
+numerical fitting allocates nothing. Keep file/CLI reference and existing
+comparison gate until actual linked exchange passes. Existing LM02 near-zero
+work and pinned receiving stay unchanged.
 
-LM02/LM05 owns separate weighted producer version: weights per feature AND assay, finite/nonnegative, zero means excluded, unknown held (not one/zero by default), same axes, explicit variance model/calibration/scale. Check effective design rank/pivot, positive residual df, ordinary/weighted covariance and SE, contrasts, eBayes and global BH. First independent analytic WLS and same-model R limma::lmFit(weights=...), equal weights/unweighted, zero versus exclusion, heterogeneous weights, rank loss/no df, nonfinite, tiny signed contrast, tail and full family fixtures. Prospectively reconcile reference weighted-contrast covariance approximation versus exact contrast-specific design rather than claim universal equivalence. Calibrate observation precision from independent technical/control/replicate truth with biological residual variation and shared dependence; pOOBAH p or posterior variance is not automatically a valid weight. Distinguish derived posterior/imputed view and explicit calibrated weighted research arm from observed-only primary. Protected/structural/unmeasured holds cannot silently become observed. Check empirical FDR, coverage, power, rare-signal attenuation and false filling. No unvalidated weighting to improve apparent power. Keep complete-family moderation. Before accelerator, profile existing shared-QR/per-feature missingness branch; group exact common effective designs/masks (weights may differ), bound caches; no generic QR or normal-equation replacement. Test optional FP64 GPU/XLA downstream against CPU only when needed and qualified.
+LM02/LM05 owns separate weighted producer version: weights per feature AND
+assay, finite/nonnegative, zero means excluded, unknown held (not one/zero by
+default), same axes, explicit variance model/calibration/scale. Check effective
+design rank/pivot, positive residual df, ordinary/weighted covariance and SE,
+contrasts, eBayes and global BH. First independent analytic WLS and same-model R
+limma::lmFit(weights=...), equal weights/unweighted, zero versus exclusion,
+heterogeneous weights, rank loss/no df, nonfinite, tiny signed contrast, tail
+and full family fixtures. Prospectively reconcile reference weighted-contrast
+covariance approximation versus exact contrast-specific design rather than claim
+universal equivalence. Calibrate observation precision from independent
+technical/control/replicate truth with biological residual variation and shared
+dependence; pOOBAH p or posterior variance is not automatically a valid weight.
+Distinguish derived posterior/imputed view and explicit calibrated weighted
+research arm from observed-only primary. Protected/structural/unmeasured holds
+cannot silently become observed. Check empirical FDR, coverage, power,
+rare-signal attenuation and false filling. No unvalidated weighting to improve
+apparent power. Keep complete-family moderation. Before accelerator, profile
+existing shared-QR/per-feature missingness branch; group exact common effective
+designs/masks (weights may differ), bound caches; no generic QR or
+normal-equation replacement. Test optional FP64 GPU/XLA downstream against CPU
+only when needed and qualified.
 
 ## Verification and benchmarks
 
@@ -441,10 +536,46 @@ LM02/LM05 owns separate weighted producer version: weights per feature AND assay
 | Workload | same exact fixture/options/device/threads, multiple cold/warm measurements, elapsed/CPU time per decode/mapping/QCDPB/QC/gather/fit/contrast/moderation/BH/export, peak RSS/disk/copy bytes, throughput and output sizes; GNU time and phase spans, native perf/samply, Rprof, optional Scalene/py-spy for Python only |
 | Accelerator | actual compatible hardware/dtype/operation/device, transfer/compilation/full workload cost and teardown, no hidden CPU fallback; no array preprocessing offload |
 
-Use existing comparator plan, native hooks and Strict/provider/independent receiving gates, and trusted publisher's approved manifest/evidence envelope. Static direct dependency graph only was checked from authored configuration objects; not actual Cargo resolution, verified pure Rust closure, compiler/test run, pointer measurement, weight fit or published result. Local rustc/Cargo unavailable. Implement one real reader/view and comparator next, then materialize required crates and qualify actual feature closures. No new crate/runtime installation, data admission, scientific gate changes or live device from this document.
+Use existing comparator plan, native hooks and Strict/provider/independent
+receiving gates, and trusted publisher's approved manifest/evidence envelope.
+Static direct dependency graph only was checked from authored configuration
+objects; not actual Cargo resolution, verified pure Rust closure, compiler/test
+run, pointer measurement, weight fit or published result. Local rustc/Cargo
+unavailable. Implement one real reader/view and comparator next, then
+materialize required crates and qualify actual feature closures. No new
+crate/runtime installation, data admission, scientific gate changes or live
+device from this document.
 
 ## Initial checked data boundary — SRS-02a (9 December)
 
-The first actual workspace is [tools/sesame-rs](../../tools/sesame-rs/Cargo.toml), with only the [meth-types member](../../tools/sesame-rs/crates/meth-types/Cargo.toml). This is a dependency-free, unpublished CPU-only implementation candidate, not empty future packages. It owns [validated exact ordered axes and borrowed contiguous buffers](../../tools/sesame-rs/crates/meth-types/src/lib.rs), with [independent tests](../../tools/sesame-rs/crates/meth-types/tests/named_views.rs) for zero-copy input pointer identity, column-major indexing, NaN preservation, exact integer counts, duplicate/blank identities, wrong lengths and wrong ordering even when shapes match. Axis validation allocates a set of borrowed identifiers; the numerical buffer is never copied. The view does not validate biological linkage, admission, value scales, weights or the meaning of flags. Keep exact metadata and status semantics in the future assay constructors, not inferred from a numeric NaN or shape. faer remains the selected shared mathematical view adapter, to be added with its actual independently reviewed lock/dependency/compile evidence; this increment intentionally has no external dependency or alternate solver. No new GPL link, ML or raw accelerator.
+The first actual workspace is
+[tools/sesame-rs](../../tools/sesame-rs/Cargo.toml), with only the [meth-types
+member](../../tools/sesame-rs/crates/meth-types/Cargo.toml). This is a
+dependency-free, unpublished CPU-only implementation candidate, not empty future
+packages. It owns [validated exact ordered axes and borrowed contiguous
+buffers](../../tools/sesame-rs/crates/meth-types/src/lib.rs), with [independent
+tests](../../tools/sesame-rs/crates/meth-types/tests/named_views.rs) for
+zero-copy input pointer identity, column-major indexing, NaN preservation, exact
+integer counts, duplicate/blank identities, wrong lengths and wrong ordering
+even when shapes match. Axis validation allocates a set of borrowed identifiers;
+the numerical buffer is never copied. The view does not validate biological
+linkage, admission, value scales, weights or the meaning of flags. Keep exact
+metadata and status semantics in the future assay constructors, not inferred
+from a numeric NaN or shape. faer remains the selected shared mathematical view
+adapter, to be added with its actual independently reviewed
+lock/dependency/compile evidence; this increment intentionally has no external
+dependency or alternate solver. No new GPL link, ML or raw accelerator.
 
-The existing strict verifier now requires both workspaces' locked format/lint/debug/release/doc tests, actual coverage, advisory and dependency inventories. The catalogue checks stay unchanged; a second real LCOV/Cobertura output is included in patch coverage and provider coverage. Missing/stale reports fail. This is not a new scheduler or exemption. Local Rust and full pinned tooling are unavailable; tests were authored first, but no native RED/GREEN or faer build has occurred locally. Actual hosted native-hook, compile, tests, coverage and independent review must precede integration. All scientific and reader acceptance remains separate. The bounded metadata correction received in #174 is documented in [the observed receipt](../qualification/sesame-rs-metadata-receiving-2026-12-09.json); remaining RunInfo, defensive field spans, gzip/pair and real-array qualification continue separately.
+The existing strict verifier now requires both workspaces' locked
+format/lint/debug/release/doc tests, actual coverage, advisory and dependency
+inventories. The catalogue checks stay unchanged; a second real LCOV/Cobertura
+output is included in patch coverage and provider coverage. Missing/stale
+reports fail. This is not a new scheduler or exemption. Local Rust and full
+pinned tooling are unavailable; tests were authored first, but no native
+RED/GREEN or faer build has occurred locally. Actual hosted native-hook,
+compile, tests, coverage and independent review must precede integration. All
+scientific and reader acceptance remains separate. The bounded metadata
+correction received in #174 is documented in [the observed
+receipt](../qualification/sesame-rs-metadata-receiving-2026-12-09.json);
+remaining RunInfo, defensive field spans, gzip/pair and real-array qualification
+continue separately.

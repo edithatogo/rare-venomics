@@ -1,6 +1,9 @@
 # Official API catalogue
 
-This small Rust CLI turns an explicit accession register into reproducible, public **metadata** tables. It uses NCBI's documented EUtils and GEO SOFT interfaces and the PRIDE Archive v3 REST API. It does not scrape search results or infer participant numbers from assay numbers.
+This small Rust CLI turns an explicit accession register into reproducible,
+public **metadata** tables. It uses NCBI's documented EUtils and GEO SOFT
+interfaces and the PRIDE Archive v3 REST API. It does not scrape search results
+or infer participant numbers from assay numbers.
 
 ## Run and replay
 
@@ -14,33 +17,68 @@ cargo +1.95.0 run --locked --manifest-path tools/catalogue/Cargo.toml -- \
   --cache data/bronze/catalogue-responses
 ```
 
-The canonical registry currently contains 29 accessions, including GSE154566. Use `--extra GSE...` only for accessions absent from the registry: duplicate seeds fail. Use a new output directory for a new dated snapshot. The CLI will not create clinical eligibility or infer distribution rights from metadata availability.
+The canonical registry currently contains 29 accessions, including GSE154566.
+Use `--extra GSE...` only for accessions absent from the registry: duplicate
+seeds fail. Use a new output directory for a new dated snapshot. The CLI will
+not create clinical eligibility or infer distribution rights from metadata
+availability.
 
-Default mode reuses an integrity-valid cache regardless of its age; there is no implicit time-to-live. Use `--refresh` for a new retrieval date, and retain the previous dated output snapshot. `--offline` replays only the cache; it checks every cached response's URL, byte count and SHA-256 before parsing. `--refresh` explicitly retrieves new source responses. Those flags are mutually exclusive. No API key or authentication is required. Requests are sequential, spaced at least 400 ms, with three bounded attempts for transient failures. Outputs checkpoint after each accession; exit 2 records one or more failed records instead of silently dropping them.
+Default mode reuses an integrity-valid cache regardless of its age; there is no
+implicit time-to-live. Use `--refresh` for a new retrieval date, and retain the
+previous dated output snapshot. `--offline` replays only the cache; it checks
+every cached response's URL, byte count and SHA-256 before parsing. `--refresh`
+explicitly retrieves new source responses. Those flags are mutually exclusive.
+No API key or authentication is required. Requests are sequential, spaced at
+least 400 ms, with three bounded attempts for transient failures. Outputs
+checkpoint after each accession; exit 2 records one or more failed records
+instead of silently dropping them.
 
 ## Tables
 
 | File | Unit and contents |
-|---|---|
+| --- | --- |
 | `datasets.jsonl` | One accession, including failures; title, organism, platform, assay type, public/update dates, PubMed links, source relations, independently checked assay counts, source request references |
 | `assays.jsonl` | One series–GSM membership, safe tissue/cell/platform/molecule/organism fields and public source accession links; no age, sex, diagnosis, variant, patient title or contact export |
 | `files.jsonl` | Source-declared supplementary file URLs, and PRIDE file categories/sizes/checksums when provided; not a new transfer receipt |
 | `requests.jsonl` | URL, resolved URL, timestamp in Unix milliseconds, HTTP outcome, bytes, local SHA-256, attempts and cache-object reference |
 | `summary.json` | Input hash, requested/catalogued/failed counts, distinct assay IDs, elapsed execution time and limitations |
 
-JSONL is deliberately sufficient for the small metadata catalogue and is directly readable by Arrow/Polars and Hugging Face. It avoids a dataframe dependency in the HTTP intake binary. The publication adapter can emit Parquet without changing source semantics. IDATs remain binary source files.
+JSONL is deliberately sufficient for the small metadata catalogue and is
+directly readable by Arrow/Polars and Hugging Face. It avoids a dataframe
+dependency in the HTTP intake binary. The publication adapter can emit Parquet
+without changing source semantics. IDATs remain binary source files.
 
-The **local raw response cache is not a public upload selection**. SOFT/API responses can contain contacts and richer sample information; only allowlisted fields enter these public tables. Clinical metadata curation is a later, analysis-specific step. The cache belongs in ignored Bronze storage. Raw matrices, platform manifests, sequences and IDAT archives are not downloaded by this tool.
+The **local raw response cache is not a public upload selection**. SOFT/API
+responses can contain contacts and richer sample information; only allowlisted
+fields enter these public tables. Clinical metadata curation is a later,
+analysis-specific step. The cache belongs in ignored Bronze storage. Raw
+matrices, platform manifests, sequences and IDAT archives are not downloaded by
+this tool.
 
-A GEO SuperSeries and its subseries can share GSM accessions. The catalogue retains source relation strings and separate `series_assay_membership_rows` and `distinct_assay_accessions`; neither is a number of independent participants or cohorts. ESummary's sample listing can be truncated; its source count is checked against the complete series/sample SOFT membership, and the truncation status remains explicit.
+A GEO SuperSeries and its subseries can share GSM accessions. The catalogue
+retains source relation strings and separate `series_assay_membership_rows` and
+`distinct_assay_accessions`; neither is a number of independent participants or
+cohorts. ESummary's sample listing can be truncated; its source count is checked
+against the complete series/sample SOFT membership, and the truncation status
+remains explicit.
 
 ## Source methods
 
-1. Exact accession search in EUtils `db=gds` using `GSE...[ACCN] AND gse[ETYP]`; require a complete returned UID list.
-2. ESummary resolves the UID; require exactly one matching accession and GSE entry type.
-3. Documented GEO `acc.cgi` SOFT requests: `targ=self&form=text&view=quick` for the series and `targ=gsm&form=text&view=brief` for sample metadata. These avoid `targ=all`, which includes platform content. Require matching accession, unique samples and agreement between source inventories/counts. The parser interprets SOFT metadata lines only; it never interprets matrix cells.
-4. PRIDE `/archive/v3/projects/{PXD}` plus its unpaginated `/files/all`; require exact project identity and file membership. Source checksum algorithms are left unknown when not stated by the API.
-5. Retain source URLs and receipts. No assumption that FTP URLs listed by a source are currently downloadable; transfer verification remains separate.
+1. Exact accession search in EUtils `db=gds` using `GSE...[ACCN] AND gse[ETYP]`;
+   require a complete returned UID list.
+2. ESummary resolves the UID; require exactly one matching accession and GSE
+   entry type.
+3. Documented GEO `acc.cgi` SOFT requests: `targ=self&form=text&view=quick` for
+   the series and `targ=gsm&form=text&view=brief` for sample metadata. These
+   avoid `targ=all`, which includes platform content. Require matching
+   accession, unique samples and agreement between source inventories/counts.
+   The parser interprets SOFT metadata lines only; it never interprets matrix
+   cells.
+4. PRIDE `/archive/v3/projects/{PXD}` plus its unpaginated `/files/all`; require
+   exact project identity and file membership. Source checksum algorithms are
+   left unknown when not stated by the API.
+5. Retain source URLs and receipts. No assumption that FTP URLs listed by a
+   source are currently downloadable; transfer verification remains separate.
 
 Primary documentation:
 
@@ -54,13 +92,24 @@ Primary documentation:
 
 ## Ponytail dependency decision
 
-This is an operational metadata adapter, not a new bioinformatics algorithm. Reqwest supplies TLS/HTTP and URL encoding; Serde JSON supplies the API format; SHA-2 supplies content hashes; Clap supplies the CLI. The bounded SOFT adapter covers only the fields consumed here. No Polars, SQL engine, graph layer, lakehouse service, custom HTTP implementation or retry framework is necessary. The lockfile and exact enabled features are part of the qualification record. A published metadata API is the source oracle, while negative tests protect accession identity, duplicate/sample membership, API errors and disclosure boundaries.
+This is an operational metadata adapter, not a new bioinformatics algorithm.
+Reqwest supplies TLS/HTTP and URL encoding; Serde JSON supplies the API format;
+SHA-2 supplies content hashes; Clap supplies the CLI. The bounded SOFT adapter
+covers only the fields consumed here. No Polars, SQL engine, graph layer,
+lakehouse service, custom HTTP implementation or retry framework is necessary.
+The lockfile and exact enabled features are part of the qualification record. A
+published metadata API is the source oracle, while negative tests protect
+accession identity, duplicate/sample membership, API errors and disclosure
+boundaries.
 
-Cloud tests qualify this implementation in the observed environment. The repository's official local-runner requirement remains a separate target-device acceptance step.
+Cloud tests qualify this implementation in the observed environment. The
+repository's official local-runner requirement remains a separate target-device
+acceptance step.
 
 ## Curated ontology context
 
-The existing catalogue can now receive the selected disease reference crosswalk and
+The existing catalogue can now receive the selected disease reference crosswalk
+and
 explicit tissue/cell mappings without changing the original source snapshot:
 
 ```sh
@@ -81,13 +130,14 @@ files, retrieves references, assigns disease diagnoses, or admits an analysis.
 The mapping JSON has `schema_version: 1`, `sources` and `mappings`. Each source
 declares `id` (`UBERON` or `CL`), `version`, `url`, `sha256`, `license` and
 `license_url`. Each mapping declares the entire literal `source_label`,
-`source_id`, `term_id`, `term_label`, `predicate` and `evidence`. Matching uses the
+`source_id`, `term_id`, `term_label`, `predicate` and `evidence`. Matching uses
+the
 complete source string, including its characteristic key and case; there is no
 fuzzy match or silent synonym expansion. The permitted predicates have explicit
 direction from the source label to the ontology term:
 
 | Predicate / report status | Meaning |
-|---|---|
+| --- | --- |
 | `skos:exactMatch` / `exact` | Curator-declared equivalent context |
 | `skos:broadMatch` / `broader` | Target ontology concept is broader than the source label; source detail is retained |
 | `skos:relatedMatch` / `related` | Context is related, without an equivalence or subsumption claim |
@@ -193,7 +243,8 @@ cargo +1.95.0 run --locked --manifest-path tools/catalogue/Cargo.toml \
   --diplotype '*1/*1'
 ```
 
-Run `cargo +1.95.0 test --locked --manifest-path tools/catalogue/Cargo.toml --test pgx_reference`
+Run
+`cargo +1.95.0 test --locked --manifest-path tools/catalogue/Cargo.toml --test pgx_reference`
 for invented-input contract tests. Actual source replay, clinical source
 qualification and scientific admission remain separate; unknown/complex calls
 must not become reference calls. No Java/PharmCAT execution required for the
