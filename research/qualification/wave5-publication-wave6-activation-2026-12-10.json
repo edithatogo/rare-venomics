@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "record_type": "source_publication_receiving_and_serial_activation",
+  "observed_on": "2026-12-10",
+  "reviewed_main": "5fa02ad26c5cf0a172f87fcc11b60f732f7fcf0a",
+  "wave5": {
+    "source_revision": "fe7873cb8fd719603496b26f3543a576d923030c",
+    "strict_run": 48470172536,
+    "publisher_run": 48470172571,
+    "publisher_conclusion": "success",
+    "artifact_id": 16366151399,
+    "artifact_digest": "sha256:bba526fb3cca19876a5acc84168155de0a0392b5abf00331c5ea666d11383463",
+    "artifact_digest_basis": "GitHub provider metadata; ZIP not independently downloaded",
+    "hub_release_revision": "d7e1909f6b3c274844876ce2325a91e85a62828e",
+    "manifest_sha256": "7c43a2934248eacb255aaebb42432e26c257a5458996380f1d4a50661ed93fb2",
+    "provenance_sha256": "4f274a5226c59506f2badc49fb985145a64451cf0331eadf19d4dabbf6c30a8d",
+    "archive_path": "bronze/geo/GSE269416/GSE269416_RAW.tar",
+    "archive_size_bytes": 4478484480,
+    "archive_git_blob": "0d211bd2522c3c3b1bdbee3e7ae0ef6a9b93b75b",
+    "archive_sha256_declared_in_publisher_provenance": "a3b61f85a589acee644ca9c6f0a7f2c341124e31dea747906c51602e91133353",
+    "independent_full_archive_download": false,
+    "immutable_manifest_exact_match": true,
+    "immutable_archive_listing_match": true
+  },
+  "wave6": {
+    "release_id": "2026-12-10-methylation-originals-wave6",
+    "manifest_path": "research/releases/2026-12-10-methylation-originals-wave6/manifest.json",
+    "manifest_sha256": "266c1b9cee479f4010768e55cafdbe7a81225ed282afde3ad279b9d67c1398ec",
+    "source_review": {
+      "path": "research/qualification/bronze-large-originals-review-2026-12-10.json",
+      "sha256": "1c95ba86ea4e2cf8627cd7a19f34b3dd875b1e71f6cb2c02c461593d3b0c70c4"
+    },
+    "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132181/suppl/GSE132181_RAW.tar",
+    "source_bytes": 5923256320,
+    "source_sha256": "e3a273769ff0addc39c36e188ea1f5a2a3ac81c11cf7f81981baa737ef1059f8",
+    "minimum_free_bytes": 7923256320,
+    "consumer_stages": [],
+    "publication_verified": false
+  },
+  "validation": {
+    "prior_23_registrations_preserved": true,
+    "new_registered_inputs": 24,
+    "original_29_accession_denominator_unchanged": true,
+    "milestone_statuses_and_edges_unchanged": true,
+    "prior_review_and_release_bytes_unchanged": true,
+    "independent_final_candidate_review_completed": false,
+    "native_hook_completed": false,
+    "full_strict_completed": false
+  },
+  "limitations": [
+    "No new source download or private data inspection; provider artifact metadata not an independent ZIP verification. Archive SHA-256 comes from existing publisher provenance, not this connector's git blob oid.",
+    "Existing independent source review supports the source selection, not a fresh independent review of this exact activation candidate.",
+    "Wave7 needs separate allowlist implementation and test qualification if not already completed; do not activate until Wave6 actually publishes."
+  ],
+  "scientific_admission": false,
+  "N1_frozen": false,
+  "disease_effects_fitted": false
+}
