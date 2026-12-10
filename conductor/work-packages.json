@@ -222,7 +222,7 @@
     {
       "id": "WP-VENOMICS-SOURCES-01",
       "objective": "Acquire and preserve eligible V01, V02 and T06 original sources with independently usable streams and explicit qualified joint routes, through the existing trusted Hugging Face publisher.",
-      "status": "review",
+      "status": "received",
       "milestones": [
         "V01.source_metadata",
         "V01.public_subset_bytes",
@@ -301,6 +301,18 @@
           "path": "research/qualification/venomics-source-expansion-2026-12-11/selection.json",
           "sha256": "5438ff9597b4ecf77abba806e6aa2962407ba3215922c97288e6ff007bf8947e",
           "source_sha": "97cdfe1d05c004f2b516219c934961b84e823315"
+        },
+        {
+          "kind": "acceptance",
+          "path": "research/qualification/venomics-source-expansion-2026-12-11/receiving-reconciliation-2026-12-11.json",
+          "sha256": "6c5ee50fa2631b8d0fdaeae2a47ba333411e55ea2f3d3c8121e2b1e86c145cc2",
+          "source_sha": "0f64e43dfb40fee056b8b2b41a79f6a7d8624adb"
+        },
+        {
+          "kind": "receiving",
+          "path": "research/qualification/venomics-source-expansion-2026-12-11/receiving-reconciliation-2026-12-11.json",
+          "sha256": "6c5ee50fa2631b8d0fdaeae2a47ba333411e55ea2f3d3c8121e2b1e86c145cc2",
+          "source_sha": "4fe932bbf3e5baf8d86bbac39d33de197232cd33"
         }
       ],
       "exclusions": [
@@ -308,6 +320,62 @@
         "Preserve independently owned PR188 numerical qualification paths and accepted PR207/PR208 changes.",
         "No new inferential fit, source-script execution, experimental perturbation, paid execution, author/custodian message or clinical deployment.",
         "Current-use institutional determination is already received; source-specific access, rights and scientific admission remain distinct. Do not invent a new blanket permission hold."
+      ]
+    },
+    {
+      "id": "WP-COLAB-RESOURCE-01",
+      "objective": "Adopt the accepted bounded Colab resource qualification producer in the existing optional consumer preflight, preserve source-bound actual resource evidence and local controls, and reconcile the completed acquisition package without changing scientific readiness.",
+      "status": "review",
+      "milestones": [
+        "T00.context",
+        "T00.strict_code",
+        "T00.hosted_ci"
+      ],
+      "integrator": "root",
+      "branch": "maintenance/colab-resource-adoption-20261211",
+      "pull_request": 210,
+      "acceptance": [
+        "Pin the existing optional credential-free Colab preflight to accepted liquid-finetune producer 1ad7c7795cf367d88acd0b0da1cd6d98d1f10126 and include all four focused suites while preserving manual dispatch, main-only, opt-in, first-attempt, trust, concurrency and timeout controls.",
+        "Retain exact source-bound actual discovery and bounded resource execution receipts, including observed profile, resource, budget and owned-runtime cleanup outcomes. Distinguish simulated tests, account eligibility and observed hardware; do not infer maximum concurrency or scientific runtime acceptance.",
+        "Use the existing protected producer and consumer replay paths with no new credentials, allocator or billing arrangement. Preserve no-retry, usage, ownership, cleanup, source qualification and scientific admission boundaries.",
+        "Reconcile WP-VENOMICS-SOURCES-01 against its actual merged PR, installed-hook replay, required hosted checks, receiving-main and immutable publisher receipts. Preserve prior failures, advisory failures, source-specific holds and all 69 existing milestone states.",
+        "Complete actual installed-hook replay on the exact current-base consumer merge tree, all applicable protected CI checks and the existing consumer preflight, then verify changed blobs and receiving main before claiming this package received."
+      ],
+      "context": [
+        "AGENTS.md",
+        "conductor/policy/current.md",
+        "conductor/workflow.md",
+        "conductor/capability-crosswalk.md",
+        "conductor/tracks/t00-work-packages/spec.md",
+        "research/ci-plan.md",
+        ".github/workflows/colab-qualification-preflight.yml",
+        "research/local-development.md"
+      ],
+      "writers": [
+        {
+          "owner": "root",
+          "paths": [
+            ".github/workflows/colab-qualification-preflight.yml",
+            "research/local-development.md",
+            "conductor/work-packages.json",
+            "research/qualification/venomics-source-expansion-2026-12-11/receiving-reconciliation-2026-12-11.json",
+            "research/qualification/colab-resources-2026-12-11.json"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "execution",
+          "path": "research/qualification/colab-resources-2026-12-11.json",
+          "sha256": "aacf460bd02a83b89b2803da4520bd5bcad88e872be8ff2bcb7ad241069dfb92",
+          "source_sha": "1ad7c7795cf367d88acd0b0da1cd6d98d1f10126"
+        }
+      ],
+      "exclusions": [
+        "No R or scientific analysis admission, result acceptance, milestone mutation or maximum-concurrency claim. Colab infrastructure qualification remains separate from workload-specific numerical and scientific qualification.",
+        "Preserve all independently owned PR188 paths and unresolved numerical qualification. Existing source-acquisition, source-disposition, release, publisher and dependency-graph paths are outside this package scope.",
+        "No new billing, purchases, quota circumvention, unattended retry loop, unrestricted runner or duplicate allocator. Resource limits are observed qualification bounds, not a guaranteed provider billing cap.",
+        "The prior package receiving receipt closes its acquisition boundary only; it does not pre-accept this Colab consumer package."
       ]
     }
   ]
