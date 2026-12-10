@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "prepared_on": "2026-12-10",
+  "timezone": "Australia/Brisbane",
+  "contributor": "/root/docs_integration",
+  "scope": "Scratch-only minimal two-line formatting handoff for the existing PR201 owner. No repository, index, branch, PR or remote mutation; no automatic authority, receiving or scientific admission.",
+  "source": {
+    "repository": "edithatogo/rare-venomics",
+    "pr": 201,
+    "ref": "7f454b3b81dbb7bee25e792eaa863920ec981ad0",
+    "path": "conductor/tracks/t07-backend-qualification/n1.md",
+    "bytes": 16073,
+    "sha256": "7c4a9cb737023b068e84e50dcf1787e0f313e4b43e46c752b59a1617063423d6",
+    "url": "https://github.com/edithatogo/rare-venomics/blob/7f454b3b81dbb7bee25e792eaa863920ec981ad0/conductor/tracks/t07-backend-qualification/n1.md"
+  },
+  "candidate": {
+    "path": "conductor/tracks/t07-backend-qualification/n1.md",
+    "bytes": 16073,
+    "sha256": "e93c16c65d204ed85c3c099e61cdbb31f94ebaab84afc15d43e677141e7390b8",
+    "persisted_full_protocol": false
+  },
+  "patch": {
+    "filename": "n1-two-line-reflow-zero-context.patch",
+    "bytes": 655,
+    "sha256": "c2d61265e4fe6bbc2b067cab2fbf3cebc6c28bed49df736f12286f39542f512c",
+    "format": "unified diff with zero context",
+    "context_lines": 0,
+    "removed_lines": 2,
+    "added_lines": 4,
+    "original_lines": [
+      30,
+      199
+    ],
+    "apply_only_if_source_sha256_matches": "7c4a9cb737023b068e84e50dcf1787e0f313e4b43e46c752b59a1617063423d6",
+    "required_application_option": "--unidiff-zero",
+    "git_apply_check_command": [
+      "git",
+      "apply",
+      "--check",
+      "--unidiff-zero",
+      "n1-two-line-reflow-zero-context.patch"
+    ],
+    "git_apply_check_exit": 0,
+    "temporary_apply_command": [
+      "git",
+      "apply",
+      "--unidiff-zero",
+      "n1-two-line-reflow-zero-context.patch"
+    ],
+    "temporary_apply_exit": 0,
+    "temporary_applied_result_matches_candidate": true
+  },
+  "edits": [
+    {
+      "original_line": 30,
+      "before": "**N1 decision: narrow to an effect-transport benchmark.** The [dated search receipt][search] and",
+      "after": [
+        "**N1 decision: narrow to an effect-transport benchmark.**",
+        "The [dated search receipt][search] and"
+      ]
+    },
+    {
+      "original_line": 199,
+      "before": "are counted separately. Do not attach nominal correlation p-values or independent-CpG intervals to",
+      "after": [
+        "are counted separately. Do not attach nominal correlation p-values or",
+        "independent-CpG intervals to"
+      ]
+    }
+  ],
+  "preservation": {
+    "exact_non_whitespace_tokens_equal": true,
+    "markdown_it_block_tokens_equal": true,
+    "independent_renderers": [
+      {
+        "name": "markdown_it",
+        "version": "14.3.0",
+        "canonical_html_events_equal": true,
+        "events": 240,
+        "canonical_event_sha256": "cd643014b54cdea2edec2316627668c75cb19f71bef2041f3d4a4ad901019ffe"
+      },
+      {
+        "name": "micromark",
+        "version": "4.0.2",
+        "canonical_html_events_equal": true,
+        "events": 240,
+        "canonical_event_sha256": "cd643014b54cdea2edec2316627668c75cb19f71bef2041f3d4a4ad901019ffe"
+      }
+    ],
+    "normalization": "Independent Python HTMLParser compares decoded text after whitespace normalization and exact tag/attribute structure; exact non-whitespace source tokens and Markdown block tokens are separate checks.",
+    "fenced_or_inline_code_changed": false,
+    "links_or_reference_definitions_changed": false,
+    "scientific_choices_changed": false
+  },
+  "status": {
+    "exact_status_paragraph_unchanged": true,
+    "status_paragraph": "**Prospective version 1, 10 December 2026 Australia/Brisbane. NOT FROZEN.**\nNo disease effects have been fitted for this analysis. Freeze requires actual\nsource-bound production qualification, independent N1 review and a recorded\nfreeze timestamp before fitting. Private machine records bind exact protocol,\nreview, source, bundle and runtime bytes for each model.",
+    "n1_frozen": false,
+    "scientific_admission": false,
+    "disease_effects_fitted": false,
+    "known_existing_review_flags_unchanged": true
+  },
+  "markdownlint": {
+    "cli_version": "0.23.2",
+    "markdownlint_version": "0.41.1",
+    "isolated_default_config": true,
+    "executions": [
+      {
+        "candidate": "before",
+        "exit_code": 1,
+        "stdout": "markdownlint-cli2 v0.23.2 (markdownlint v0.41.1)\nFinding: n1.md\nLinting: 1 file\nSummary: 2 issues in 1 file\n",
+        "stderr": "n1.md:30:81 error MD013/line-length Line length [Expected: 80; Actual: 96]\nn1.md:199:81 error MD013/line-length Line length [Expected: 80; Actual: 98]\n"
+      },
+      {
+        "candidate": "after",
+        "exit_code": 0,
+        "stdout": "markdownlint-cli2 v0.23.2 (markdownlint v0.41.1)\nFinding: n1.md\nLinting: 1 file\nSummary: 0 issues in 0 files\n",
+        "stderr": ""
+      }
+    ],
+    "after_findings": 0
+  },
+  "existing_binding_to_supersede_additively": {
+    "ref": "7f454b3b81dbb7bee25e792eaa863920ec981ad0",
+    "review_path": "research/qualification/kabuki-n1-prospective-independent-review-2026-12-10.json",
+    "review_id": "kabuki-n1-prospective-independent-review-2026-12-10",
+    "json_pointer": "/exact_files/conductor~1tracks~1t07-backend-qualification~1n1.md",
+    "bound_value": {
+      "bytes": 16073,
+      "sha256": "7c4a9cb737023b068e84e50dcf1787e0f313e4b43e46c752b59a1617063423d6"
+    },
+    "disposition": "Preserve the original review unchanged. The current owner must issue a new additive exact-source preservation/receiving receipt that names the old review and original protocol hash, this patch hash, the new protocol hash and actual checks. Do not silently replace the prior review sha256 or imply its reviewer reviewed these changed bytes.",
+    "new_receipt_must_preserve": [
+      "NOT FROZEN and false scientific/admission/effect flags until the existing actual gates are independently completed.",
+      "Original scientific review scope, decisions, limitations and remaining gates.",
+      "The earlier bound review and protocol history."
+    ],
+    "known_flags": {
+      "n1_frozen": false,
+      "scientific_admission": false,
+      "disease_effects_fitted": false
+    }
+  },
+  "integration_boundary": {
+    "recipient": "Existing PR201 scientific/N1 integration owner",
+    "new_pr_required": false,
+    "automatic_apply_authorized": false,
+    "apply_route": "Existing owner first checks exact whole-file SHA256 and current ownership, then runs git apply --check --unidiff-zero and git apply --unidiff-zero in the same candidate. Receive an additive exact-source review receipt and required candidate/current-base gates.",
+    "changed_upstream_warning": "If source bytes differ, do not reuse this patch or receipt as current qualification; review the actual delta and regenerate the handoff at the actual owner.",
+    "other_hash_consumers": "The owner must inspect any other protocol-hash consumers and receive changed exact identities through their existing gates. This handoff did not inspect private runtime or admission records."
+  },
+  "limits": [
+    "This is a formatting-preservation check on the exact source only; not a new scientific review or protocol freeze.",
+    "Default Markdown lint0 is not whole-repository health, native-method qualification, Strict/current-base installed-hook acceptance or protected receiving.",
+    "Two independent rendering engines were checked in one actual reviewer context; they are not two independent human/agent reviewers.",
+    "The full protocol exists only in temporary verification inputs and tool context; only the bounded patch and receipts are saved."
+  ],
+  "patch_attempt_history": [
+    {
+      "patch": {
+        "filename": "n1-two-line-reflow.patch",
+        "bytes": 1385,
+        "sha256": "020b477dfa61f60784b0050537e158773dd63fe385e0a7f3b86b54fac79d5147",
+        "removed_lines": 2,
+        "added_lines": 4,
+        "original_lines": [
+          30,
+          199
+        ],
+        "apply_only_if_source_sha256_matches": "7c4a9cb737023b068e84e50dcf1787e0f313e4b43e46c752b59a1617063423d6",
+        "git_apply_check_exit": 0,
+        "temporary_apply_exit": 0,
+        "temporary_applied_result_matches_candidate": true
+      },
+      "preserved_scratch_filename": "n1-two-line-reflow.patch",
+      "preserved_receipt_filename": "preservation-receipt-context-v1.json",
+      "preserved_receipt_sha256": "8b94ba99e9ecbf8865066b6d451f2a09582f0b8859cc5faaab4b8450e1bf8660",
+      "status": "Historical contextual patch; source application passed, but blank context lines contain trailing spaces when the patch artifact itself is stored.",
+      "newly_observed_storage_diff_check": {
+        "command": [
+          "git",
+          "diff",
+          "--no-index",
+          "--check",
+          "/dev/null",
+          "n1-two-line-reflow.patch"
+        ],
+        "exit_code": 3,
+        "stdout": "/workspace/scratch/ead20b22ff7a/n1-format-handoff/n1-two-line-reflow.patch:7: trailing whitespace.\n+ \n/workspace/scratch/ead20b22ff7a/n1-format-handoff/n1-two-line-reflow.patch:22: trailing whitespace.\n+ \n",
+        "stderr": ""
+      },
+      "new_file_whitespace_error_control": {
+        "command": [
+          "git",
+          "apply",
+          "--check",
+          "--whitespace=error-all",
+          "<temporary patch adding the historical artifact>"
+        ],
+        "exit_code": 128,
+        "stderr": "/tmp/n1-zero-context-a8wpruqv/add-historical-artifact.patch:12: trailing whitespace.\n \n/tmp/n1-zero-context-a8wpruqv/add-historical-artifact.patch:27: trailing whitespace.\n \nerror: 2 lines add whitespace errors.\n"
+      },
+      "scientific_or_protocol_content_defect": false
+    }
+  ],
+  "zero_context_reverification": {
+    "reason": "Keep the same reviewed two-line result in an artifact that passes ordinary Git whitespace checks without exclusions or attributes.",
+    "source_full_file_sha_verified_before_apply": true,
+    "applied_result_sha256": "e93c16c65d204ed85c3c099e61cdbb31f94ebaab84afc15d43e677141e7390b8",
+    "applied_result_bytes": 16073,
+    "same_result_as_original_patch": true,
+    "exact_non_whitespace_tokens_equal": true,
+    "no_blank_context_lines": true,
+    "no_trailing_spaces_or_tabs": true,
+    "storage_diff_check": {
+      "command": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "/dev/null",
+        "n1-two-line-reflow-zero-context.patch"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "",
+      "no_whitespace_findings": true,
+      "exit_interpretation": "No-index comparison reports the expected new-file difference with exit 1 and no whitespace diagnostics. It is not reported as an exit 0 command."
+    },
+    "new_file_whitespace_error_check": {
+      "command": [
+        "git",
+        "apply",
+        "--check",
+        "--whitespace=error-all",
+        "<temporary patch adding the current artifact>"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "index_changed": false
+    },
+    "post_apply_markdownlint": {
+      "cli_version": "0.23.2",
+      "markdownlint_version": "0.41.1",
+      "isolated_default_config": true,
+      "exit_code": 0,
+      "stdout": "markdownlint-cli2 v0.23.2 (markdownlint v0.41.1)\nFinding: conductor/tracks/t07-backend-qualification/n1.md\nLinting: 1 file\nSummary: 0 issues in 0 files\n",
+      "stderr": "",
+      "findings": 0
+    },
+    "preservation_checks_reused": {
+      "reason": "Original and resulting protocol bytes are identical to the previously checked pair. Only patch encoding changed.",
+      "from_receipt": "preservation-receipt-context-v1.json",
+      "receipt_sha256": "8b94ba99e9ecbf8865066b6d451f2a09582f0b8859cc5faaab4b8450e1bf8660",
+      "source_sha256": "7c4a9cb737023b068e84e50dcf1787e0f313e4b43e46c752b59a1617063423d6",
+      "candidate_sha256": "e93c16c65d204ed85c3c099e61cdbb31f94ebaab84afc15d43e677141e7390b8",
+      "two_renderer_events_per_engine": 240,
+      "canonical_event_sha256": "cd643014b54cdea2edec2316627668c75cb19f71bef2041f3d4a4ad901019ffe",
+      "renderers_rerun": false
+    },
+    "status_and_scientific_boundary": "Unchanged result remains NOT FROZEN, with no scientific admission or disease-effect claim. Original exact review binding still requires an additive owner receipt.",
+    "preparation_attempts": [
+      {
+        "status": "failed_assertion",
+        "scope": "Temporary verification before any artifact writes",
+        "reason": "First preparation expected exit 0 from the clean no-index new-file diff. Observed exit 1 with empty diagnostics; source application and lint had passed. Corrected reporting preserves exit 1 as expected difference and adds a strict whitespace-error artifact check.",
+        "source_or_protocol_change": false
+      }
+    ],
+    "repository_index_remote_or_gate_changes": false
+  }
+}

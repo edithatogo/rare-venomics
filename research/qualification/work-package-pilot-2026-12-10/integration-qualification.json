@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "scope": "Prospective integration qualification; no merge, prerequisite receiving or scientific admission",
+  "repository": "edithatogo/rare-venomics",
+  "observed_main": "2774763f569f4fcfb0026cac12739c381834b149",
+  "prior_package_head": "af2e35ccccb672174934a6c70c605afb8bad1f85",
+  "prospective_assurance_parent": "0fb0c49b951f443a3a02c1f981f8cf6bac645555",
+  "indexed_tree_before_this_receipt": "c543a9c6899e6e2c03f3531143bb62a336d63dad",
+  "runtime": "Python 3.15.2",
+  "harness_tests": {
+    "tests": 427,
+    "failed": 0,
+    "seconds": 32.506,
+    "log_sha256": "babf3f69212879d5fd3067f3b14a859fd61886b56448dbcde93f15d48b9b8455"
+  },
+  "publisher_tests": {
+    "tests": 114,
+    "failed": 0,
+    "seconds": 5.455,
+    "log_sha256": "cd277f3dcb7554d755973bbfa16c92cecd6436b4ded176dd971d83a335b21963"
+  },
+  "python_quality": {
+    "ruff_check_exit": 0,
+    "ruff_format_exit": 0,
+    "formatted_files": 110,
+    "pyright_errors": 0,
+    "pyright_warnings": 0,
+    "pyright_log_sha256": "6d88a1b220adb7a3d62092b6e38431f0b3fe8babe9864fab90e5849766260332"
+  },
+  "contracts": {
+    "exit_code": 0,
+    "milestones": 62,
+    "prerequisite_references": 101,
+    "dependency_graph_sha256": "8203ea40ecc1f1592924c589e7db76606ec03f9fbb804c224327a1256268d50b",
+    "matches_receiving_main": true
+  },
+  "health": {
+    "central_revision": "fa7e62a63b4b703fd98df248b8c226c163ec709c",
+    "commands": [
+      {
+        "name": "whole-health",
+        "command": [
+          "bash",
+          "$ACCEPTED_CENTRAL/.github/actions/universal-health/check.sh"
+        ],
+        "exit_code": 1,
+        "seconds": 9.361,
+        "log_sha256": "05c6cdac2f52e64baa414d5fa09920c03cf7fb7c48abe145ac354a0fdcc36280"
+      },
+      {
+        "name": "typos-census",
+        "command": [
+          "typos",
+          "--force-exclude",
+          "--no-ignore",
+          "--hidden",
+          "--files",
+          "<all applicable tracked files>"
+        ],
+        "exit_code": 0,
+        "seconds": 4.174,
+        "log_sha256": "584567ff5179e9e7519fe90a14500cb58ff6ab199926a23ef61889478770d92a"
+      },
+      {
+        "name": "typos-census-coverage",
+        "command": [
+          "python",
+          "-I",
+          "$ACCEPTED_CENTRAL/scripts/health_spelling_inventory.py",
+          "--inventory",
+          "$REPOSITORY/artifacts/verification/package-integration/health-index-inventory",
+          "--census",
+          "$REPOSITORY/artifacts/verification/package-integration/typos-census.log"
+        ],
+        "exit_code": 0,
+        "seconds": 0.058,
+        "log_sha256": "a0db437c69dd44725c208ca8449663fa9dc71ee0854fe8aa37f607b190006334"
+      },
+      {
+        "name": "typos",
+        "command": [
+          "typos",
+          "--force-exclude",
+          "--no-ignore",
+          "--hidden",
+          "./.editorconfig",
+          "<all applicable tracked files>"
+        ],
+        "exit_code": 0,
+        "seconds": 4.146,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "shellcheck",
+        "command": [
+          "shellcheck",
+          "./scripts/pgx_cpic_corpus.sh",
+          "./scripts/pgx_cpic_fidelity.sh",
+          "./scripts/pgx_cpic_native_replay.sh",
+          "./scripts/tests/test_pgx_cpic_catalogue.sh",
+          "./scripts/tests/test_pgx_cpic_corpus.sh",
+          "./scripts/tests/test_pgx_cpic_fidelity.sh",
+          "./scripts/tests/test_pgx_cpic_literal_compare.sh",
+          "./scripts/tests/test_pgx_cpic_native_replay.sh",
+          "./scripts/tests/test_pgx_reference_compare.sh"
+        ],
+        "exit_code": 0,
+        "seconds": 0.339,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "offline-links",
+        "command": [
+          "lychee",
+          "--offline",
+          "--no-progress",
+          "./AGENTS.md",
+          "./GEMINI.md",
+          "<all applicable tracked files>"
+        ],
+        "exit_code": 0,
+        "seconds": 0.077,
+        "log_sha256": "2818dc4ffc7215c42f183995a4937a3cb28950880443dde0b977f57a5258ce48"
+      },
+      {
+        "name": "yamllint",
+        "command": [
+          "yamllint",
+          "--strict",
+          "-d",
+          "{extends: default, rules: {truthy: {check-keys: false}, document-start: disable, line-length: disable}}",
+          "./.github/actions/acquisition-runtime/action.yml",
+          "<all applicable tracked files>"
+        ],
+        "exit_code": 0,
+        "seconds": 0.521,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "whole_health_passed": false,
+    "markdown_scanned": 253,
+    "exact_immutable_objects": 37,
+    "findings": 46,
+    "finding_paths": [
+      "conductor/tracks/t07-backend-qualification/n1.md"
+    ],
+    "native_spelling_file_paths": 958,
+    "binary_bodies_not_spellchecked": 1,
+    "native_config_bodies_not_spellchecked": 7,
+    "spelling_findings": 0,
+    "offline_links_total": 3446,
+    "offline_links_ok": 1531,
+    "offline_links_errors": 0,
+    "offline_links_excluded": 1915
+  },
+  "privacy": [
+    {
+      "name": "source-secrets",
+      "exit_code": 0,
+      "seconds": 2.123,
+      "log_sha256": "8742208c5f955870864b04c0230ac15e4eb907a323e950d87504b879b130d08f"
+    },
+    {
+      "name": "history-secrets",
+      "exit_code": 0,
+      "seconds": 4.919,
+      "log_sha256": "4f2b39dee8bfd4750952dedcba8cd85b0082d355b174e377e6fa8888fb8430d0"
+    }
+  ],
+  "ownership": {
+    "snapshot": "integration-open-prs.json",
+    "exit_code": 1,
+    "errors": 5,
+    "all_overlap_pr": 198,
+    "paths": [
+      "AGENTS.md",
+      "conductor/index.md",
+      "conductor/tracks.md",
+      "conductor/workflow.md",
+      "research/ci-plan.md"
+    ],
+    "prior_malformed_snapshot_rejected": true,
+    "log_sha256": "6b4ef3e02f60b5cd2323f44b7e51f3592bc782b51e0ead53ded30877c401a358",
+    "authority_granted": false
+  },
+  "retained_setup_failures": [
+    {
+      "stage": "initial harness invocation",
+      "failures": 3,
+      "cause": "Required diff-cover and Gitleaks executables absent from this invocation PATH",
+      "corrected": "Received pinned environment and explicit verified tool PATH; all 427 replayed tests passed",
+      "log_sha256": "947fc5b9b8bbf966c28d7a3374a14a805756bb9e70c98dfee765b3de215d6c43"
+    },
+    {
+      "stage": "initial Pyright",
+      "errors": 209,
+      "cause": "New worktree had no configured project virtual environment",
+      "corrected": "uv sync --frozen with Python3.15.2; Pyright passed"
+    },
+    {
+      "stage": "initial health tooling installation",
+      "cause": "Host Python3.12 wheel did not match the unchanged CPython3.13 hash lock",
+      "corrected": "Repeated unchanged installer with required Python3.13.5 and exact wheel hashes",
+      "original_log_sha256": "e356d11a6568c7ece425dfdf66540106b3d8e30819f9f43bc964befd7994cf3a",
+      "replay_log_sha256": "5b4878f455519a461c99f355a2d3d6ea0a98ef40c33fe067fd92a98ae62417ac"
+    }
+  ],
+  "full_local_strict": "Unavailable Rust/cargo/rustup remains retained in original local qualification; focused results do not constitute full Strict",
+  "hosted_exact_candidate_receiving_required": true,
+  "scientific_admission": false,
+  "publication": false,
+  "competing_branches_changed": false,
+  "final_components": {
+    "input_index_tree": "26d014c3b21ea788da50dcc1007e8213d7d822a0",
+    "tracked_regular_paths": 970,
+    "checks": [
+      {
+        "name": "whole-health-final",
+        "exit_code": 1,
+        "seconds": 9.373,
+        "log_sha256": "0ef588c1b52d16e832ce776ea2538765a347d55ff7b7b4d393679530be283d04"
+      },
+      {
+        "name": "typos-final",
+        "exit_code": 0,
+        "seconds": 5.275,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "offline-links-final",
+        "exit_code": 0,
+        "seconds": 0.212,
+        "log_sha256": "6643f2898f790fa86808edccbac424dec85eee3a3682c76107ac648487fa9bc0"
+      }
+    ],
+    "markdown_scanned": 254,
+    "markdown_findings": 46,
+    "all_markdown_findings_path": "conductor/tracks/t07-backend-qualification/n1.md",
+    "spelling_findings": 0,
+    "offline_links_total": 3448,
+    "offline_links_ok": 1533,
+    "offline_links_errors": 0,
+    "offline_links_excluded": 1915
+  },
+  "later_main_observation": {
+    "revision": "bfd162669696fc4ea845ff0b5d13f53be1eb0ef3",
+    "received_pr": 197,
+    "delta": "Four source-qualification receipt files; no production source or graph change",
+    "not_yet_in_prospective_pr198_parent": true,
+    "fresh_receiving_base_required_before_main_merge": true
+  }
+}
