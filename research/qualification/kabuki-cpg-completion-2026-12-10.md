@@ -44,8 +44,9 @@ at least 80% valid observations in each arm.
 ### Frozen primary-model transfer
 
 The discovery-selected-family correction below uses every replication-eligible
-member of the frozen discovery selection, retaining discordant and nonsignificant
-members. It is distinct from adjustment across the entire replication family.
+member of the frozen discovery selection. It retains discordant results and
+results that do not reach statistical significance. It is distinct from
+adjustment across the entire replication family.
 
 | Result | Complete observations | At least 80% valid per arm |
 | --- | ---: | ---: |
