@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "record_type": "wave7_prerequisite_focused_qualification",
+  "recorded_on": "2026-12-10",
+  "reviewed_main": "5fa02ad26c5cf0a172f87fcc11b60f732f7fcf0a",
+  "scope": "Prepare exact public numerical-source URL acceptance only; no new release registration, source transfer, matrix inspection, publication or science.",
+  "source_review": {
+    "path": "research/qualification/bronze-large-originals-review-2026-12-10.json",
+    "sha256": "1c95ba86ea4e2cf8627cd7a19f34b3dd875b1e71f6cb2c02c461593d3b0c70c4",
+    "sources": [
+      {
+        "file": "GSE132181_BetaValues.csv.gz",
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132181/suppl/GSE132181_BetaValues.csv.gz",
+        "bytes": 2226632425,
+        "sha256": "0a2a77fc4cb9ef03c1840bf4c92d324a3d9b9dd7e231324857c448f9ec39ad78"
+      },
+      {
+        "file": "GSE132181_MethUnmeth.csv.gz",
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132181/suppl/GSE132181_MethUnmeth.csv.gz",
+        "bytes": 3586062406,
+        "sha256": "aebbf47ffba26895d56e09ff3e84a08f410a2b1aaf56cde4d9881224c027b9df"
+      }
+    ],
+    "total_bytes": 5812694831
+  },
+  "changes": {
+    "publisher_before_sha256": "3c6ead8b459305f58615b2c6921c986d7a873e49e265ae281ca701a0af79b3dc",
+    "publisher_candidate_sha256": "50c98866d665a1666f78ff9f4c4c97aa5e20b2cd0be6a2f9ca2b8c09b420294c",
+    "add_exact_literals": [
+      "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132181/suppl/GSE132181_BetaValues.csv.gz",
+      "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132181/suppl/GSE132181_MethUnmeth.csv.gz"
+    ],
+    "historical_baseline_pin_unchanged": true,
+    "operational_pin_updated": true
+  },
+  "observed_local": {
+    "python_version": "3.13.5",
+    "test_command": "python -m unittest -v test_wave7",
+    "test_scope": "The actual exact source excerpt: constants, ReleaseError and validate_external_source, copied from current main and verified against extracted hashes. No full module or full repository run.",
+    "original_excerpt_sha256": "7923d0d16cd1b6ef50a5927cbf5c5a6dfc781d28ee46f02152a8f62e26c26a58",
+    "candidate_excerpt_sha256": "423b64f32b3f18ead76b9c854df95c84c40a217bb2b46d29f2b4dc1bb03eb766",
+    "test_file_sha256": "a56bdd7e85f3a74cde502358780650ef75c6c4a710115bce681e4e4f6931cf34",
+    "red": {
+      "exit": 1,
+      "errors": 2,
+      "log_sha256": "7fc7ef1e306ba7b8103822d28f472e99e59979f5789da0bdd4c78a07a0b6ea9e"
+    },
+    "green": {
+      "exit": 0,
+      "methods": 1,
+      "positive_cases": 2,
+      "negative_cases": 3,
+      "log_sha256": "630bb05c516cf4ca3047ae1a1edce8643606dd6af5f7fca995979008f36ea78e"
+    },
+    "baseline_full_strict": "not run; container could not resolve GitHub or clone, pinned runtime/scanner stack unavailable",
+    "final_full_strict": "pending actual hosted replay"
+  },
+  "activation": {
+    "wave6_pr": 192,
+    "wave7_registered": false,
+    "wave7_release_manifest_created": false,
+    "requires_actual_wave6_immutable_publication": true,
+    "requires_exact_head_review_and_protected_receiving": true
+  },
+  "scientific_admission": false,
+  "N1_frozen": false
+}
