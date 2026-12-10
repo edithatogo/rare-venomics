@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "review_id": "pr192-wave6-main-receiving-2026-12-10",
+  "received_on": "2026-12-10",
+  "timezone": "Australia/Brisbane",
+  "reviewer_context": "/root/capability_audit",
+  "status": "verified_at_bound_main_revision",
+  "scope": "Actual protected-main PR192/Wave6 Strict, publication, complete input inventory, resource observations and independent immutable readback. No source acquisition or scientific analysis was rerun by this reviewer.",
+  "source_revision": "be722d5e4e6ead79a0169af1bccd9f1f9e9de180",
+  "tree_sha": "3315f6b9090cdb4e8e59c7f3d053dd7ea8a01569",
+  "plan_sha256": "b27a37f600204246c705a7dfaab6892944dd698760bb3bcadf1f0c3a938c04bd",
+  "strict": {
+    "run_id": 48476135629,
+    "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48476135629",
+    "status": "completed",
+    "conclusion": "success",
+    "verification_scope": "full",
+    "checks_passed": 44,
+    "checks_total": 44,
+    "clean_checkout": true,
+    "content_digest_independently_reproduced": true,
+    "source_tree_sha256": "f238756021541c95e814295e0123a853dcf8f6740148b2ee7d479c9337f3d488",
+    "committed_files_hashed": 855,
+    "committed_file_bytes": 12167587,
+    "harness_tests": {
+      "count": 387,
+      "seconds": 16.822,
+      "status": "passed"
+    },
+    "publisher_tests": {
+      "count": 103,
+      "seconds": 2.712,
+      "status": "passed"
+    },
+    "official_owner_device_accepted": false,
+    "tests_rerun_by_receiving_reviewer": false
+  },
+  "downloaded_artifacts": [
+    {
+      "role": "strict",
+      "artifact_id": 16367994933,
+      "artifact_name": "strict-verification-be722d5e4e6ead79a0169af1bccd9f1f9e9de180",
+      "provider_size_bytes": 291543,
+      "actual_size_bytes": 291543,
+      "provider_sha256": "0e4657a0016e317234772e7ca9fc4aaebf98a3ceb8cddd811e3bc4657598212a",
+      "actual_sha256": "0e4657a0016e317234772e7ca9fc4aaebf98a3ceb8cddd811e3bc4657598212a",
+      "zip_crc": "passed",
+      "zip_unique_members": 62,
+      "actual_download": true
+    },
+    {
+      "role": "publisher_gate",
+      "artifact_id": 16368495906,
+      "artifact_name": "publisher-strict-gate-be722d5e4e6ead79a0169af1bccd9f1f9e9de180-48476135659",
+      "provider_size_bytes": 375,
+      "actual_size_bytes": 375,
+      "provider_sha256": "161c126cfb77ef329c71646d2cd5252fd9fc071a01dc33429dedec68293f7f23",
+      "actual_sha256": "161c126cfb77ef329c71646d2cd5252fd9fc071a01dc33429dedec68293f7f23",
+      "zip_crc": "passed",
+      "zip_unique_members": 1,
+      "actual_download": true
+    },
+    {
+      "role": "publisher_pipeline",
+      "artifact_id": 16369118251,
+      "artifact_name": "hf-experiment-pipeline-be722d5e4e6ead79a0169af1bccd9f1f9e9de180-48476135659",
+      "provider_size_bytes": 80958,
+      "actual_size_bytes": 80958,
+      "provider_sha256": "f6d77fe8b2694188bcdafb041faa0eb0d3fdb7d048a852013cfd1d26b00aa917",
+      "actual_sha256": "f6d77fe8b2694188bcdafb041faa0eb0d3fdb7d048a852013cfd1d26b00aa917",
+      "zip_crc": "passed",
+      "zip_unique_members": 26,
+      "actual_download": true
+    }
+  ],
+  "publisher": {
+    "run_id": 48476135659,
+    "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48476135659",
+    "status": "completed",
+    "conclusion": "success",
+    "provider_completed_update_utc": "2026-12-10T05:14:40Z",
+    "exact_strict_gate": {
+      "schema_version": 1,
+      "status": "passed",
+      "source_revision": "be722d5e4e6ead79a0169af1bccd9f1f9e9de180",
+      "strict_workflow_id": 426826710,
+      "strict_run_id": 48476135629,
+      "strict_run_attempt": 1,
+      "strict_status": "completed",
+      "strict_conclusion": "success",
+      "polls": 13,
+      "elapsed_seconds": 249.021,
+      "scientific_admission": false
+    },
+    "registered_inputs": 24,
+    "declared_payload_objects": 182,
+    "manifest_and_consumer_bindings": "All24 exactly match committed be722 pipeline/ledger/manifests.",
+    "git_payload_bytes_independently_verified": {
+      "retained_artifacts": 71,
+      "metadata_objects": 40,
+      "total_objects": 111
+    },
+    "publication_status_counts": {
+      "already_published_verified": 19,
+      "remote_verified": 4,
+      "published_verified": 1
+    },
+    "inventory_status_counts": {
+      "remote_verified": 24
+    },
+    "remote_object_records_verified": 205,
+    "verification_methods": {
+      "download_sha256": 155,
+      "lfs_sha256": 50
+    },
+    "legacy_git_blob_sha1_acceptance_records": 0,
+    "new_source_release_count": 1,
+    "workflow_or_source_protections_changed_by_receiving": false
+  },
+  "wave6": {
+    "release_id": "2026-12-10-methylation-originals-wave6",
+    "status": "published_verified",
+    "hub_revision": "53d72b8aff5ebf4cb7a3e1b278d4120f304e56a8",
+    "hub_commit_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/commit/53d72b8aff5ebf4cb7a3e1b278d4120f304e56a8",
+    "manifest_sha256": "266c1b9cee479f4010768e55cafdbe7a81225ed282afde3ad279b9d67c1398ec",
+    "manifest_bytes": 1830,
+    "provenance_sha256": "66f75aacb47b2978ea1425e2769f175891163977d57fa0857e0a5b79ad1a3e02",
+    "provenance_bytes": 1549,
+    "publisher_sha256": "3c6ead8b459305f58615b2c6921c986d7a873e49e265ae281ca701a0af79b3dc",
+    "declared_source_repository": "https://github.com/edithatogo/rare-omics-atlas",
+    "source_revision": "be722d5e4e6ead79a0169af1bccd9f1f9e9de180",
+    "original_archive": {
+      "path": "bronze/geo/GSE132181/GSE132181_RAW.tar",
+      "bytes": 5923256320,
+      "lfs_sha256": "e3a273769ff0addc39c36e188ea1f5a2a3ac81c11cf7f81981baa737ef1059f8",
+      "verification": "independent immutable HF path-info metadata",
+      "raw_archive_redownloaded": false
+    },
+    "source_disk_budget": {
+      "free_bytes_after_publication": 87992115200,
+      "free_bytes_before": 93942947840,
+      "pending_source_bytes": 5923256320,
+      "reserve_bytes": 2000000000
+    },
+    "minimum_required_free_bytes": 7923256320,
+    "observed_sdk_peak_disk_usage": null,
+    "resource_interpretation": "Pretransfer free space exceeded missing-source bytes plus the existing2GB reserve. After-publication free space is observed separately; neither observation establishes a peak SDK/cache bound.",
+    "full_release_remote_objects": [
+      {
+        "local_sha256": "e3a273769ff0addc39c36e188ea1f5a2a3ac81c11cf7f81981baa737ef1059f8",
+        "observed_hash": "e3a273769ff0addc39c36e188ea1f5a2a3ac81c11cf7f81981baa737ef1059f8",
+        "path_in_repo": "bronze/geo/GSE132181/GSE132181_RAW.tar",
+        "size_bytes": 5923256320,
+        "status": "verified",
+        "verification_method": "lfs_sha256"
+      },
+      {
+        "local_sha256": "430861035ef9fa1360ebfd4599510bed1e820f67d5c6f587e82dd0a2016132c9",
+        "observed_hash": "430861035ef9fa1360ebfd4599510bed1e820f67d5c6f587e82dd0a2016132c9",
+        "path_in_repo": "releases/2026-12-10-methylation-originals-wave6/NOTICE.md",
+        "size_bytes": 1982,
+        "status": "verified",
+        "verification_method": "download_sha256"
+      },
+      {
+        "local_sha256": "1c95ba86ea4e2cf8627cd7a19f34b3dd875b1e71f6cb2c02c461593d3b0c70c4",
+        "observed_hash": "1c95ba86ea4e2cf8627cd7a19f34b3dd875b1e71f6cb2c02c461593d3b0c70c4",
+        "path_in_repo": "bronze/reference/methylation/2026-12-10/large-originals-review.json",
+        "size_bytes": 13742,
+        "status": "verified",
+        "verification_method": "download_sha256"
+      },
+      {
+        "local_sha256": "266c1b9cee479f4010768e55cafdbe7a81225ed282afde3ad279b9d67c1398ec",
+        "observed_hash": "266c1b9cee479f4010768e55cafdbe7a81225ed282afde3ad279b9d67c1398ec",
+        "path_in_repo": "releases/2026-12-10-methylation-originals-wave6/manifest.json",
+        "size_bytes": 1830,
+        "status": "verified",
+        "verification_method": "download_sha256"
+      },
+      {
+        "local_sha256": "66f75aacb47b2978ea1425e2769f175891163977d57fa0857e0a5b79ad1a3e02",
+        "observed_hash": "66f75aacb47b2978ea1425e2769f175891163977d57fa0857e0a5b79ad1a3e02",
+        "path_in_repo": "releases/2026-12-10-methylation-originals-wave6/provenance.json",
+        "size_bytes": 1549,
+        "status": "verified",
+        "verification_method": "download_sha256"
+      }
+    ],
+    "independent_readback": "Four small release files downloaded at the immutable release revision, with exact sizes/hashes. The original archive was independently checked by immutable Hub path-info size/LFS SHA256, not redownloaded."
+  },
+  "engineering_output": {
+    "analysis_id": "7128966836a762b4308ca7f14c0013c1a4044ed70108b328574a888530bbf6f0",
+    "hub_revision": "8d5d6a7803b3ab9be3a60e0b07c6de3bfacde200",
+    "prefix": "gold/experiments/reviewed-inputs-engineering-loop-20261208/7128966836a762b4308ca7f14c0013c1a4044ed70108b328574a888530bbf6f0",
+    "manifest_sha256": "9a70133061fa3d4ffff3a20aa2a76117d2a97ebcaea2d938d73e736a18aac9eb",
+    "manifest_bytes": 4190,
+    "declared_payload_objects": 19,
+    "published_objects_including_manifest": 20,
+    "payload_bytes": 451320,
+    "source_revision": "be722d5e4e6ead79a0169af1bccd9f1f9e9de180",
+    "plan_sha256": "b27a37f600204246c705a7dfaab6892944dd698760bb3bcadf1f0c3a938c04bd",
+    "run_id": "sha256:1b11bfa651ca532b8e0515abea8dbd326c2bf634ba0b0e427331c638c42d0200",
+    "input_receipts_sha256": "eb2fceb873a26b50f534955c837477923f9ec3c7e6464f3497f91aeb41b4392c",
+    "counts": {
+      "failed": 0,
+      "held": 164,
+      "passed": 2
+    },
+    "registered_cells": 166,
+    "execution_receipt_status": "partial",
+    "completion_eligible": true,
+    "publication_status": "published_verified",
+    "publication_outcome": "complete",
+    "passed_cells": [
+      {
+        "stage": "CatalogueAudit",
+        "scope": "reference",
+        "status": "passed",
+        "adapter": "catalogue-metadata-audit"
+      },
+      {
+        "stage": "T07Receiving",
+        "scope": "engineering",
+        "status": "passed",
+        "adapter": "t07-synthetic-native-receiving"
+      }
+    ],
+    "scientific_admission": false,
+    "all_artifact_manifest_objects_match": true,
+    "scope": "Fresh execution of the existing fixed engineering/reference adapters; no scientific cell passed and no disease effect was fitted.",
+    "new_execution": true,
+    "disease_effects_fitted": false,
+    "n1_frozen": false,
+    "independent_readback_objects_including_manifest": 20,
+    "prepublication_interpretation": {
+      "engineering": "accepted_bounded",
+      "scientific": "not_assessed",
+      "publication": "not_published"
+    },
+    "publication_interpretation": "The frozen interpretation was generated before publication and retains not_published. The later actual publisher receipt and independent immutable readback establish published_verified. Publication completion_eligible coexists with a partial execution receipt and164 held scientific cells; only CatalogueAudit and T07Receiving passed."
+  },
+  "independent_remote_readback": {
+    "repository": "edithatogo/rare-omics-atlas",
+    "wave6_revision": "53d72b8aff5ebf4cb7a3e1b278d4120f304e56a8",
+    "engineering_revision": "8d5d6a7803b3ab9be3a60e0b07c6de3bfacde200",
+    "all_received_bytes_and_sha256_match": true,
+    "small_files_downloaded": 24,
+    "small_file_bytes": 474613,
+    "wave6_small_files": 4,
+    "engineering_files_including_manifest": 20,
+    "archive": {
+      "path": "bronze/geo/GSE132181/GSE132181_RAW.tar",
+      "bytes": 5923256320,
+      "lfs_sha256": "e3a273769ff0addc39c36e188ea1f5a2a3ac81c11cf7f81981baa737ef1059f8",
+      "verification": "independent immutable HF path-info metadata",
+      "raw_archive_redownloaded": false
+    },
+    "elapsed_seconds": 53.182
+  },
+  "next_increment_boundary": "Actual Wave6 acquisition/publication/immutable receiving is satisfied at this exact main revision. A later PR194 or PR193 still requires its own current-base review/installed-hook/provider gates. This record does not publish AIHW or activate Wave7.",
+  "scientific_admission": false,
+  "sample_admission": false,
+  "disease_effects_fitted": false,
+  "n1_frozen": false,
+  "limits": [
+    "The205 input remote-object records are received from the actual publisher artifact and checked against committed source manifests. This reviewer independently downloaded the three GitHub ZIPs and24 small Hub files, and read immutable archive metadata; it did not independently redownload all182 input payloads or the large original archive.",
+    "Code/engineering/source publication acceptance does not supply final cohort adjudication, final structural design, disease-effect evidence or N1.",
+    "Measured free-space values are not a measured SDK or R peak-memory/disk bound.",
+    "These receipts bind be722 and do not qualify later branch/main revisions. No remote branch, workflow, source policy or permissions were changed by this receiving."
+  ],
+  "receiving_attempts": [
+    "While the publisher was active, its archived job-log endpoint returned BlobNotFound; no completed log or publication was inferred. Final provider status and artifacts were subsequently received.",
+    "Initial content-digest reconstruction assumed every Git tree entry was a file; the single gitlink is excluded by the verifier file/symlink predicate. Corrected byte reconstruction exactly matched the actual Strict digest.",
+    "Initial manifest identity extraction assumed release_id only; the accepted legacy metadata subset uses stage_id. Applying the existing release_id/stage_id convention verified all24 exact registrations."
+  ],
+  "evidence": {
+    "github-observations.json": {
+      "bytes": 43417,
+      "sha256": "7540711e800354c69276a43dd64b0cb159caa1576876a970e67ac57622a4c158"
+    },
+    "strict-receipt.json": {
+      "bytes": 18491,
+      "sha256": "24d6bad0d236a01f3ee1750ef1c238445a3985a9805060558c950a8d168660f4"
+    },
+    "source-digest-receiving.json": {
+      "bytes": 699,
+      "sha256": "93984ff7b8798c93ddc2368df5246b08dcc1ea69f4ca5b5a09de6ad3d3eb7aa1"
+    },
+    "source-plan-pins.json": {
+      "bytes": 60489,
+      "sha256": "16856ef4ef746db5cf731ed8a892de354882567642056b934449fc93c50e6af0"
+    },
+    "metadata-git-pins.json": {
+      "bytes": 6216,
+      "sha256": "dac38d26f752dd71655e1992ca3bf143fd2cba92c22d3edd531cc00cd3094a8f"
+    },
+    "publisher-strict-gate.json": {
+      "bytes": 351,
+      "sha256": "e4986b58a094f73564b6928714dc9e5eef51d50b835cff14a244ae6922e498b3"
+    },
+    "input-publication.json": {
+      "bytes": 30131,
+      "sha256": "41db4dfd3200709e4c7ea65b626cb49f951a6245299ebc0f7f5a3e5c7e641d76"
+    },
+    "inventory.json": {
+      "bytes": 179828,
+      "sha256": "e9d450619763834701bc9ac9fdd2a5340c9e8a1f106775e7ac5d97d06d7045d5"
+    },
+    "pipeline-artifact-receiving.json": {
+      "bytes": 16208,
+      "sha256": "ff4c402dfa6f05c9863af45f255947943e3cdf09daa16a971ff35c07b6f187a5"
+    },
+    "output-publication.json": {
+      "bytes": 10182,
+      "sha256": "9e771d15db7ae01a3e471eceed095b24c698c4072cd866833e2038b91655fff0"
+    },
+    "engineering-output-receiving.json": {
+      "bytes": 1636,
+      "sha256": "81f7db75d7ce1129d673ffeb3595f47e76933dee097fb5554c954f9311c0ce5d"
+    },
+    "immutable-archive-path-info.json": {
+      "bytes": 930,
+      "sha256": "aaca3377f91ba655d7fdb77d2e19a4a68ba88bf78cbae35a55156b7ab4a7011c"
+    },
+    "immutable-readback-receipt.json": {
+      "bytes": 10064,
+      "sha256": "43d0c2be86a8e0b120270ff531acb9373f5c5192869bd56d50b154f95fab8794"
+    },
+    "immutable-readback/wave6/releases/2026-12-10-methylation-originals-wave6/provenance.json": {
+      "bytes": 1549,
+      "sha256": "66f75aacb47b2978ea1425e2769f175891163977d57fa0857e0a5b79ad1a3e02"
+    }
+  }
+}

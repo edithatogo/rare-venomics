@@ -1,0 +1,326 @@
+{
+  "adversarial_findings": [
+    {
+      "actual_check": "Reviewed distinct native detection and control definitions and all actual validity/reason rows.",
+      "challenge": "Passing DP/large usable-M count proves flagged assays acceptable.",
+      "impact": "All 17 flags held.",
+      "result": "Rejected: detection/usable-M do not diagnose conversion or hybridization component behavior."
+    },
+    {
+      "actual_check": "Compared prospective panel and preparation with original scalar-only outputs.",
+      "challenge": "Every native flag is sufficient to exclude an assay.",
+      "impact": "Zero exclusions; request concrete diagnostics.",
+      "result": "Rejected: no preagreed automatic-exclusion rule or confirmed component-specific failure."
+    },
+    {
+      "actual_check": "Independently consumed every row and gzip trailer, checked pins before/after, axes, numerical/NA semantics and complete counts.",
+      "challenge": "Successful process exit guarantees received measurements.",
+      "impact": "Supports the 23 unflagged technical retentions.",
+      "result": "All 40 outputs received; no discrepancy found."
+    },
+    {
+      "actual_check": "Disclosed prior source replay and distinguished upstream executor evidence from own full-output receiving.",
+      "challenge": "Opaque review is completely blinded and source-provenance verification was independently repeated.",
+      "impact": "Limits retained explicitly.",
+      "result": "Those broader claims are not made."
+    }
+  ],
+  "attempted_falsification": {
+    "executed": [
+      "All 40 exact screen values/flags/thresholds rechecked under unchanged policy.",
+      "All 200 metadata files and 40 complete probe/denominator pairs received and rehashed before/after.",
+      "All 16,358,640 row identities, NA/domain/mask/reason rules reconciled; every finite M exactly recomputed.",
+      "Package/reference/source identities checked against the opaque execution subset and accepted source.",
+      "Original MethylAid and manufacturer control definitions checked."
+    ],
+    "not_permitted_or_not_used": [
+      "No phenotype/effect comparison, source-role join, reidentification, modified threshold or sample-count/design optimization."
+    ],
+    "not_yet_executed": [
+      "Component-control extraction and independent supplement receiving; any revised flag decision."
+    ]
+  },
+  "candidate_revision": {
+    "binding_sha256": "7ef70bf2bba3c5bb367e2906a80c37fab080fb9843fd3d850d3cf55556920815",
+    "native_qc_sha256": "5763599870037ef98146a552efc4132ae3e4fe2a961f4b4b9bbbc574aaeb07c4",
+    "qc_receipt_sha256": "717f2be14d6789434913969d270d8828fdaa3fa59a70650f258b93dfc28457d1",
+    "reviewed_policy_reference": "1e5a69bf63b6ec3cd36975b0fcd0a9a714f59e65"
+  },
+  "decision": {
+    "assay_count": 40,
+    "automatic_exclusions": 0,
+    "disease_effects_fitted": false,
+    "equality_flags": true,
+    "exclude": 0,
+    "flag_classes": {
+      "BS_and_HC": 3,
+      "HC_only": 14,
+      "unflagged": 23
+    },
+    "flagged_retained": 0,
+    "hold": 17,
+    "n1_frozen": false,
+    "retain": 23,
+    "sample_admission": false,
+    "sample_level_95_percent_M_rule_applied": false,
+    "scientific_admission": false,
+    "screening_thresholds": {
+      "BS": 12.75,
+      "DP": 0.95,
+      "HC": 13.25,
+      "MU": 10.5,
+      "OP": 11.75
+    },
+    "status": "initial_assay_adjudication_received_with_holds"
+  },
+  "decision_impact": "The run is genuinely completed and independently received. 23 assays may enter subsequent technical/design review; 17 remain held. This initial receipt is preserved if later diagnostics yield a separately bound addendum.",
+  "evidence": {
+    "independent_probe_receiving": {
+      "assays": 40,
+      "bytes": 67908,
+      "duration_seconds": 116.30499252499976,
+      "gzip_streams": 40,
+      "probe_rows": 16358640,
+      "python_version": "3.12.16",
+      "receiver_script_sha256": "b9e84cd3239803dd057637f47d0217ece1cd47b504e7416965a4d80aa01fbc48",
+      "sha256": "692049cccd85c52e87cb8e0f9784d19afbf737afbbffe8d6dc78a1b7ca8b7dcb",
+      "visibility": "private"
+    },
+    "native_qc_source": {
+      "path": "scripts/native_cohort_qc.R",
+      "sha256": "5763599870037ef98146a552efc4132ae3e4fe2a961f4b4b9bbbc574aaeb07c4"
+    },
+    "opaque_execution_binding": {
+      "manifest_sha256": "c620c6da1ababa074154a38e7a7bef02400aab2e82a9155830d44624f4aca826",
+      "producer_hashes": {
+        "archive_preflight": {
+          "field": "$.source_sha256.archive_preflight",
+          "sha256": "8f66ba27e802aa7ee2d616cf9539b0a0ca09c50eda34936572493b0d3e42a924"
+        },
+        "binding": {
+          "field": "$.source_sha256.binding",
+          "sha256": "7ef70bf2bba3c5bb367e2906a80c37fab080fb9843fd3d850d3cf55556920815"
+        },
+        "native_qc": {
+          "field": "$.source_sha256.native_qc",
+          "sha256": "5763599870037ef98146a552efc4132ae3e4fe2a961f4b4b9bbbc574aaeb07c4"
+        },
+        "rscript": {
+          "field": "$.source_sha256.rscript",
+          "sha256": "bf061e26c2dc97a4df57ffe177f76ac3ea181050e486153cb21e1eb585f5220a"
+        }
+      },
+      "sha256": "293d0865af4238f05edf1955a40496df724ab1ff4762884e51ca8307bb869c1e",
+      "source_receipts": {
+        "completion_control": {
+          "exit_code": 0,
+          "exit_code_field": "$.exit_code",
+          "sha256": "50fbfa069db4448e728d194f3f75400d30f0d97601ccab4dd2200059bb3e0245"
+        },
+        "integrity": {
+          "sha256": "61f7e909fbf0e7fe752e58bbec15278cfac2658f1c7954ab465872fd0f303b81",
+          "status": "raw_integrity_passed",
+          "status_field": "$.status"
+        },
+        "run": {
+          "sha256": "717f2be14d6789434913969d270d8828fdaa3fa59a70650f258b93dfc28457d1",
+          "status": "qc_execution_completed_pending_adjudication",
+          "status_field": "$.status"
+        }
+      },
+      "visibility": "private"
+    },
+    "opaque_packet": {
+      "assays": 40,
+      "metadata_files": 200,
+      "run_receipt_sha256": "717f2be14d6789434913969d270d8828fdaa3fa59a70650f258b93dfc28457d1",
+      "sha256": "7a2ce60058307c1d7e1150dd181aaaa8c9980383efa5297273d83984536dd246",
+      "visibility": "private"
+    },
+    "primary_method_sources": [
+      {
+        "purpose": "Primary MethylAid method: five screening plots and in-depth component-control exploration; no new thresholds adopted from this retrieval.",
+        "url": "https://academic.oup.com/bioinformatics/article/30/23/3435/207545"
+      },
+      {
+        "purpose": "Manufacturer control/channel definitions: graded green hybridization controls, BS-I converted versus unconverted controls, BS-II and background controls.",
+        "url": "https://support-docs.illumina.com/ARR/Inf_HD_Methylation/Content/ARR/Methylation/ControlBeadTypeIDs_fINF_mMeth.htm"
+      },
+      {
+        "purpose": "Manufacturer conversion-control interpretation; converted/unconverted signal is distinct from detection P.",
+        "url": "https://support-docs.illumina.com/ARR/Inf_HD_Methylation/Content/ARR/Methylation/BisulfiteConversionControls_fINF_mMeth.htm"
+      }
+    ],
+    "private_adjudication": {
+      "bytes": 47232,
+      "sha256": "236d82d49f90fb763f5c7a3d960f112ebb3d5d5c86c6c5d3c205c7e960f04bac",
+      "visibility": "private"
+    },
+    "private_detailed_findings": {
+      "bytes": 134044,
+      "markdown": {
+        "bytes": 41014,
+        "sha256": "fcb38a2168aea2e240c9b5bd83ca7717f561d33e0da71e5ec54f2cb085136899"
+      },
+      "sha256": "6575d05578c3027a21b68167a2e4e323c996ba9c3f6bb9cc2eb9e5a41b76bc6d",
+      "visibility": "private"
+    },
+    "prospective_preparation": {
+      "protocol_sources": [
+        {
+          "git_blob": "9cdd01322e152eccc6d849068660d97302278fc5",
+          "path": "research/qualification/t02-age-qc-panel-2026-12-08.md",
+          "revision": "1e5a69bf63b6ec3cd36975b0fcd0a9a714f59e65",
+          "sha256": "187a6f70006de299839bc2fb06867078141614891d245d3797b0422a5da09793"
+        },
+        {
+          "git_blob": "3589fb3e6b6a178a9f4147f3adc95669151488f5",
+          "path": "conductor/tracks/t07-backend-qualification/selected-contract.md",
+          "revision": "1e5a69bf63b6ec3cd36975b0fcd0a9a714f59e65",
+          "sha256": "068858e8b417c044daa6f86c88810d874f52085a7b562602acc9fcd88a511751"
+        },
+        {
+          "git_blob": "4acbb0ee481b24e3f2c6716b06999ed9bff3d80b",
+          "path": "conductor/tracks/t07-backend-qualification/n1.md",
+          "revision": "1e5a69bf63b6ec3cd36975b0fcd0a9a714f59e65",
+          "sha256": "e99475673581be58f75b2a667daa1f076ce4231210c250e5d7f58b82ea954cc4"
+        },
+        {
+          "git_blob": "294573d46280f1e4d0ab4f3232f7277281ebd709",
+          "path": "research/qualification/t07-methylaid-comparator-2026-12-05.md",
+          "revision": "1e5a69bf63b6ec3cd36975b0fcd0a9a714f59e65",
+          "sha256": "51677c0988823109035bb0fd3565cb6ed98c0f18cf0eb760a4deb0c155f25678"
+        },
+        {
+          "git_blob": "e9e6f0388a7040e6514a6d3efc027daeda3b1297",
+          "path": "research/qualification/t07-cohort-native-qc-2026-12-09.md",
+          "revision": "1e5a69bf63b6ec3cd36975b0fcd0a9a714f59e65",
+          "sha256": "3b5bd7e0fb1dbf89e7d98d7de1e2bb33287ed803108ae7b596a40a65e63277ab"
+        },
+        {
+          "git_blob": "e6ffff08c69183ea6bfd52e90616e274ccd83dfe",
+          "path": "scripts/native_cohort_qc.R",
+          "revision": "1e5a69bf63b6ec3cd36975b0fcd0a9a714f59e65",
+          "sha256": "5763599870037ef98146a552efc4132ae3e4fe2a961f4b4b9bbbc574aaeb07c4"
+        },
+        {
+          "git_blob": "d53cb3e9ac3bace3ac53ba147f92a12aadad2212",
+          "path": "scripts/cohort_native_qc.py",
+          "revision": "1e5a69bf63b6ec3cd36975b0fcd0a9a714f59e65",
+          "sha256": "7ef70bf2bba3c5bb367e2906a80c37fab080fb9843fd3d850d3cf55556920815"
+        },
+        {
+          "git_blob": "c3060fe03102219956388a7f352385e938afd121",
+          "path": "scripts/post_qc_design.py",
+          "revision": "1e5a69bf63b6ec3cd36975b0fcd0a9a714f59e65",
+          "sha256": "c867516c5b13435e9212b4bd5c280c679c8b98439fb0c8fdf8332749ddcfa799"
+        }
+      ],
+      "sha256": "962ad5c43b00c1c14443a055938b3a5f4008df1030a2f261013c2d9bcce96614",
+      "visibility": "public_safe"
+    }
+  },
+  "execution_mode": "One actual independent agent context; separate executor provenance supplied and verified by digest; no simulated or invented independent reviewers.",
+  "findings": [
+    {
+      "claim_or_check": "Receive every native output and named measurement in the complete selected40 family.",
+      "evidence": [
+        "opaque_packet",
+        "independent_probe_receiving",
+        "opaque_execution_binding",
+        "prospective_preparation"
+      ],
+      "id": "A01",
+      "interpretation": "The actual generated measurements have been received. A successful process exit alone was not used as evidence of assay eligibility.",
+      "observation": "All 40 outputs pass exact file pins, runtime/reference identities, 16,358,640 ordered probe rows, gzip CRC, finite/NA/domain/mask validity and marginal/exclusive reason reconciliation. All finite M values exactly match recomputation.",
+      "recommended_action": "Preserve the complete run and proceed only with the explicit assay decisions and downstream gates.",
+      "role_id": "R05",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Resolve every flagged native control screen before retaining or excluding the affected assay.",
+      "evidence": [
+        "private_adjudication",
+        "private_detailed_findings",
+        "opaque_packet",
+        "native_qc_source"
+      ],
+      "id": "A02",
+      "interpretation": "Current evidence cannot resolve the hybridization/conversion-specific alternatives. A flag alone does not establish automatic exclusion and strong detection/usable-M alone does not justify retention.",
+      "observation": "17 assays remain flagged: 14 HC-only and 3 BS+HC. The unchanged seven-file producer retained only the five scalar screens, not the component control intensities.",
+      "recommended_action": "Keep all 17 held. Receive a separate identically applied all-assay component-control supplement with exact parent, source, channel and screen bindings; update only through a separately retained addendum if evidence resolves the flag.",
+      "role_id": "R03",
+      "severity": "blocking",
+      "status": "held"
+    },
+    {
+      "claim_or_check": "Apply the prospectively retained screening/measurement rules uniformly without case-conditioned decisions.",
+      "evidence": [
+        "prospective_preparation",
+        "private_adjudication",
+        "independent_probe_receiving"
+      ],
+      "id": "A03",
+      "interpretation": "These are actual assay-only dispositions, not cohort or scientific admission.",
+      "observation": "23 unflagged assays have all required technical receiving checks and are retained for subsequent technical/design review; 0 assays are excluded. No 95% usable-M cutoff, threshold relaxation, effect comparison or covariate join was used.",
+      "recommended_action": "Run the existing receipt-bound post-QC design receiver separately; preserve held studies and do not freeze N1 from this review.",
+      "role_id": "R03",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "State actual independence and the receiving boundary precisely.",
+      "evidence": [
+        "prospective_preparation",
+        "opaque_execution_binding",
+        "private_detailed_findings"
+      ],
+      "id": "A04",
+      "interpretation": "The assessment is independently scoped and label-restricted, not completely blinded or an independent raw-archive re-execution.",
+      "observation": "One actual independent reviewer context performed R03/R05 and adversarial review. The separate execution owner supplied the provenance subset; no second assay adjudicator or human expert is claimed. The reviewer had prior source-replay knowledge but accessed no source-label/covariate/effect join during adjudication.",
+      "recommended_action": "Retain these limits in all derived claims; no routine additional human/institutional approval is introduced.",
+      "role_id": "R06",
+      "severity": "minor",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Clinical/novelty, disease estimand, multiplicity and post-QC design conclusions.",
+      "evidence": [
+        "prospective_preparation",
+        "private_adjudication"
+      ],
+      "id": "A05",
+      "interpretation": "Disease-effect novelty/journal-fit and clinical-translation judgments are not applicable to this bounded technical receipt; existing N0/N1 and scientific-family gates remain separate.",
+      "observation": "No clinical effect, biological novelty, age/sex/chip comparison, model fit or design consequence was estimated in this assay-only review.",
+      "recommended_action": "Do not infer scientific admission or clinical validity; perform the existing downstream design/protocol steps at their actual scope.",
+      "role_id": "R04",
+      "severity": "observation",
+      "status": "not_applicable"
+    }
+  ],
+  "limitations": [
+    "Original raw archive/channel verification is received through the bound execution receipt; this reviewer did not independently re-download originals or rerun native QC.",
+    "The completed source directory is preserved but is not an enforced immutable snapshot. Every referenced probe/denominator and copied metadata file was rehashed before and after receiving.",
+    "Component-control intensities had not been received at this initial adjudication. All unresolved flags remain held.",
+    "Prior source-replay knowledge is retained explicitly; no complete blinding claim.",
+    "Post-QC covariate/design consequences, actual M-consumer qualification, feature-family completeness and N1 are outside this assay-only decision."
+  ],
+  "review_id": "selected40-initial-assay-adjudication-v2-2026-12-10",
+  "reviewed_at": "2026-12-10T14:42:19.763674+10:00",
+  "reviewers": [
+    {
+      "actual_work": "Read retained prospective rules, native producer/receiver source, complete opaque metadata and every actual serialized probe row; adjudicated all 40 with no source/covariate/effect joins.",
+      "agent_context": "/root/design_review",
+      "id": "design_review",
+      "independence_limit": "Prior source-manifest replay knowledge; not fully blinded. Assay review independent of native execution owner.",
+      "role_ids": [
+        "R03",
+        "R05"
+      ]
+    }
+  ],
+  "schema_version": 2,
+  "scope": "Aggregate-only record of actual private independent assay-only initial adjudication; no identities, opaque-key decisions or assay signals in this public record.",
+  "strongest_alternative_explanation": "Low native control-screen values may reflect technically acceptable concentration responses with lower absolute signal, or a real conversion/hybridization defect. The original scalar-only evidence does not separate these alternatives."
+}

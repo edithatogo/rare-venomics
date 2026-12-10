@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "record_type": "source_artifact_dispositions",
-  "source_revision": "1e5a69bf63b6ec3cd36975b0fcd0a9a714f59e65",
+  "source_revision": "c61f5d8684912f8171c34d9f56336f117dab5284",
   "purpose": "Finite object/publication decisions for the reviewed engineering pipeline, not a second scientific readiness or licence registry.",
   "rights_registry": {
     "path": "research/registries/dataset-rights.json",
@@ -166,6 +166,12 @@
       "id": "2026-12-10-methylation-originals-wave6",
       "manifest": "research/releases/2026-12-10-methylation-originals-wave6/manifest.json",
       "manifest_sha256": "266c1b9cee479f4010768e55cafdbe7a81225ed282afde3ad279b9d67c1398ec",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-10-v01-aihw-animals",
+      "manifest": "research/releases/2026-12-10-v01-aihw-animals/manifest.json",
+      "manifest_sha256": "8203600f3149cb6f98694e80304c13c2d8776f70e4c6c3f672a312a48a7d7c0d",
       "mode": "publish"
     }
   ],
@@ -365,7 +371,7 @@
     },
     {
       "accession": "GSE221644",
-      "source_context": "Aicardi-Goutières PBMC EPIC",
+      "source_context": "Aicardi-Gouti\u00e8res PBMC EPIC",
       "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE221644",
       "rights_registry_pointer": "/datasets/11",
       "metadata_release": "2026-11-22-metadata-subset",
@@ -392,7 +398,8 @@
         "selection": "registered_publish",
         "release_id": "2026-12-10-methylation-originals-wave5",
         "reason": "Exact unchanged public original archive published in successful run 48470172571; immutable Hub manifest/provenance and size readback at d7e1909f6b3c274844876ce2325a91e85a62828e. No added participant linkage or scientific admission.",
-        "source_review": "research/qualification/bronze-large-originals-review-2026-12-10.json"
+        "source_review": "research/qualification/bronze-large-originals-review-2026-12-10.json",
+        "publication_evidence": "research/qualification/methylation-originals-wave5-receiving-2026-12-10.json"
       },
       "scientific_readiness_milestones": [
         "T01.analysis_admission",
@@ -1273,6 +1280,9 @@
         },
         {
           "path": "research/releases/2026-12-10-methylation-originals-wave5/NOTICE.md"
+        },
+        {
+          "path": "research/qualification/methylation-originals-wave5-receiving-2026-12-10.json"
         }
       ],
       "scientific_readiness_milestones": [
@@ -1282,13 +1292,14 @@
       "original_files": 1,
       "original_bytes": 4478484480,
       "scientific_admission": false,
-      "publication_evidence": "research/qualification/wave5-publication-wave6-activation-2026-12-10.json"
+      "publication_evidence": "research/qualification/wave5-publication-wave6-activation-2026-12-10.json",
+      "observed_hub_revision": "d7e1909f6b3c274844876ce2325a91e85a62828e"
     },
     {
       "source_id": "Methylation_originals_wave6",
       "artifact_scope": "One exact unchanged public GSE132181 original EPIC measurement-bearing archive; no extra metadata or matrices",
       "release_selection": "registered_publish",
-      "reason": "Source-specific prior review and original byte identity received; Wave5 actually published. Serial Wave6 activation only; immutable Wave6 publication still pending.",
+      "reason": "Actual protected-main publication and independent immutable receiving completed. The exact 5,923,256,320-byte original archive and canonical release metadata are verified; no new scientific admission.",
       "source_evidence": [
         {
           "path": "research/qualification/bronze-large-originals-review-2026-12-10.json",
@@ -1299,6 +1310,10 @@
         },
         {
           "path": "research/qualification/wave5-publication-wave6-activation-2026-12-10.json"
+        },
+        {
+          "path": "research/qualification/pr192-wave6-main-receiving-2026-12-10.json",
+          "sha256": "7250c9ffb33f51c9e08935cee8d6c870dd2045cbeea1873f9e7b5ebe36e8e35c"
         }
       ],
       "scientific_readiness_milestones": [
@@ -1307,6 +1322,57 @@
       "registered_release": "2026-12-10-methylation-originals-wave6",
       "original_files": 1,
       "original_bytes": 5923256320,
+      "scientific_admission": false,
+      "observed_hub_revision": "53d72b8aff5ebf4cb7a3e1b278d4120f304e56a8",
+      "publication_evidence": "research/qualification/pr192-wave6-main-receiving-2026-12-10.json"
+    },
+    {
+      "source_id": "V01_AIHW_contact_with_animals_2021_22_tables",
+      "artifact_scope": "1,366 exact populated cells from ten public AIHW aggregate tables, retaining 25 suppression markers and source notes",
+      "release_selection": "registered_publish",
+      "reason": "The exact original XLSX is acquired privately. No separate public allowance for its excluded logo was established. The independently received table-only projection is selected under reviewed CC BY4.0 terms with attribution; publication remains pending. No event-level dataset, linkage or clinical inference.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/v01-aihw-source-rights-projection-review-2026-12-10.json",
+          "sha256": "337b2c81f9a8c8682064ebeb80daaa2313bcd308cf8ce2d9e81c1a2ac145a02a"
+        },
+        {
+          "path": "research/releases/2026-12-10-v01-aihw-animals/NOTICE.md"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "V01.event_source_bytes",
+        "V01.clinical_source_qc",
+        "V01.n1_admission"
+      ],
+      "registered_release": "2026-12-10-v01-aihw-animals",
+      "source_original_bytes": 169784,
+      "source_original_sha256": "55ef1591de30092a741f6de7c19fe4c3765942b1e68328f3cda4d374e9dfe8a5",
+      "selected_projection_bytes": 46195,
+      "original_workbook_in_public_release": false,
+      "scientific_admission": false
+    },
+    {
+      "source_id": "V01_eAtlas_expanded_20181130_private_original",
+      "artifact_scope": "Exact expanded November2018 source ZIP and accompanying official metadata; event contents not processed",
+      "release_selection": "not_selected_member_specific_review",
+      "reason": "Ordinary public download succeeded and exact archive bytes are privately preserved. No public event-level release is selected. The historical2017 workbook remains unrecovered; source-version, event-level and scientific review remain separate.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/v01-eatlas-expanded-acquisition-aggregate.json",
+          "sha256": "9bf8675e143f0d84d9dc8a827ee24a75ff4be2c729564e1e8d7624a8db8b047d"
+        }
+      ],
+      "source_original_bytes": 1391675,
+      "source_original_sha256": "0e6964eebcf4afe5296ddf1afdff60a7ea314d11065a71a3f51f40a34b469515",
+      "archive_members_received": 17,
+      "event_rows_parsed": false,
+      "source_version_comparison_complete": false,
+      "scientific_readiness_milestones": [
+        "V01.event_source_bytes",
+        "V01.clinical_source_qc",
+        "V01.n1_admission"
+      ],
       "scientific_admission": false
     }
   ],
@@ -1317,7 +1383,10 @@
     "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-2.json",
     "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json",
     "research/qualification/acquisition-admission-reconciliation-2026-12-10.json",
-    "research/qualification/wave5-publication-wave6-activation-2026-12-10.json"
+    "research/qualification/wave5-publication-wave6-activation-2026-12-10.json",
+    "research/qualification/methylation-originals-wave5-receiving-2026-12-10.json",
+    "research/qualification/pr191-main-receiving-2026-12-10.json",
+    "research/qualification/pr192-wave6-main-receiving-2026-12-10.json"
   ],
-  "current_publication_receipt": "research/qualification/acquisition-admission-reconciliation-2026-12-10.json"
+  "current_publication_receipt": "research/qualification/pr192-wave6-main-receiving-2026-12-10.json"
 }

@@ -1,0 +1,433 @@
+{
+  "schema_version": 2,
+  "workflow_id": "rare-venomics-agentic-panel-v2",
+  "review_id": "source-registration-and-actual-receiving-integration-2026-12-10",
+  "reviewed_on": "2026-12-10",
+  "timezone": "Australia/Brisbane",
+  "candidate_revision": null,
+  "base_revision": "5fa02ad26c5cf0a172f87fcc11b60f732f7fcf0a",
+  "scope": "Independent integration review of root-owned Wave6 and AIHW registration and public receiving receipts, plus capability_audit-owned dependency scope reconciliation. No private cohort rows or actual matrices inspected.",
+  "execution_mode": "Root implemented the source registrations/receiving records. capability_audit independently inspected their exact manifests, five retained payloads, registry consistency and aggregate receipts, and authored the dependency wording. design_review supplied the already-retained independent AIHW all-cell/source-rights and initial assay reviews. No independent approval of capability_audit own dependency prose, new assay review, new transfer or remote read-back is claimed.",
+  "reviewers": [
+    {
+      "id": "capability_audit",
+      "agent_context": "/root/capability_audit",
+      "role_ids": [
+        "R05",
+        "R06"
+      ],
+      "scope": "Independent registration/receipt receiving; own dependency edits are author work."
+    },
+    {
+      "id": "design_review",
+      "agent_context": "/root/design_review",
+      "role_ids": [
+        "R03",
+        "R05",
+        "R06"
+      ],
+      "scope": "Actual existing independent AIHW projection/source-rights and initial assay reviews, bound by their records; not a new replay by this integration reviewer."
+    },
+    {
+      "id": "root",
+      "agent_context": "/root",
+      "role_ids": [
+        "R05",
+        "R06"
+      ],
+      "scope": "Source registration/acquisition author and actual structural-design executor; not independent from those implementations."
+    }
+  ],
+  "exact_files": [
+    {
+      "path": "research/qualification/t00-rights-reconciliation-2026-12-10.json",
+      "bytes": 5751,
+      "sha256": "93dd657d85f8fd41bd18a0574d36f46a587b4cd195a0be1d118e249e5ad1c7c6",
+      "git_blob": "fd5661c82b29148fea6c52354defad56e5ad7c9b"
+    },
+    {
+      "path": "conductor/dependencies.json",
+      "bytes": 48735,
+      "sha256": "51cba0fb9a91d64d6203451cafb1e9a27848f8751aac703616c2e312d207e558",
+      "git_blob": "755154851b26f3cbd72dc3b485a5949fd50b343e"
+    },
+    {
+      "path": "research/experiments/pipeline.json",
+      "bytes": 25221,
+      "sha256": "ec110f54c7b7e8910253b2ed97eca2f55bcabd45169d0884a081f59dc93f6214",
+      "git_blob": "c9f9daca433503ebbb77a14929a4cd1bb2cb6f1d"
+    },
+    {
+      "path": "research/experiments/source-dispositions.json",
+      "bytes": 70607,
+      "sha256": "23a8d48c33706eb46b376b0821b415deaaba9588fef61b9e3d08bcb1f244445d",
+      "git_blob": "7fcb09ab1dc988c0c54f77918b02b076dbe81609"
+    },
+    {
+      "path": "research/qualification/methylation-originals-wave5-receiving-2026-12-10.json",
+      "bytes": 6614,
+      "sha256": "4ba722b1d349e62ae9f6b684794de5adffc6f3802b49886d23710868e637e8e4",
+      "git_blob": "c4adf490fcf3348c9454f1ae51564c5683a773b9"
+    },
+    {
+      "path": "research/qualification/t01-selected40-qc-execution-2026-12-10.json",
+      "bytes": 3447,
+      "sha256": "7f3615a696002a25b37e476c5d95f3c2aa4fb6e3a70ed6e94a9655de3ffa06c9",
+      "git_blob": "2ae38c64c086e825e1862522582b45c947c5e188"
+    },
+    {
+      "path": "research/qualification/selected40-initial-assay-adjudication-v2-2026-12-10.json",
+      "bytes": 17041,
+      "sha256": "7806265036aeede497a9ecd5f1433af87f6f5e7ab673afa4f4e0267a58aae2b0",
+      "git_blob": "da23ebe2546aa930f8ff04357f20ca9ef07a7fcd"
+    },
+    {
+      "path": "research/qualification/t01-initial-post-qc-design-2026-12-10.json",
+      "bytes": 1938,
+      "sha256": "e415b11cad7d8db357e46aa4dbbc2eb6ebc73ba311464eb1f9df2bab68cea17a",
+      "git_blob": "5fec3e9ca82ef37c22f7631f2b71325da71c94e4"
+    },
+    {
+      "path": "research/qualification/v01-aihw-source-rights-projection-review-2026-12-10.json",
+      "bytes": 10983,
+      "sha256": "337b2c81f9a8c8682064ebeb80daaa2313bcd308cf8ce2d9e81c1a2ac145a02a",
+      "git_blob": "665e39e188208791d75ee360562f966f2df2db88"
+    },
+    {
+      "path": "research/releases/2026-12-10-methylation-originals-wave6/manifest.json",
+      "bytes": 1830,
+      "sha256": "6fdd60823dfd1c3e4d822d9fe8315b165f57e5061135676f27fc14314dff7012",
+      "git_blob": "ec10e152906ddfcb1050cb659f4603ff13ecc7c1"
+    },
+    {
+      "path": "research/releases/2026-12-10-v01-aihw-animals/manifest.json",
+      "bytes": 1788,
+      "sha256": "8203600f3149cb6f98694e80304c13c2d8776f70e4c6c3f672a312a48a7d7c0d",
+      "git_blob": "24b8957c93f4042031fccfab8012b7dc30519fdd"
+    }
+  ],
+  "retained_payloads_verified": [
+    {
+      "path": "research/releases/2026-12-10-methylation-originals-wave6/NOTICE.md",
+      "bytes": 2342,
+      "sha256": "7a547cec2f2b4cf1069bff14648ae6e1729202b7ab1cff3d8a7c470f8682383f",
+      "git_blob": "b89ef3be16bb499dc7de52c6572a4fd093b2e33a"
+    },
+    {
+      "path": "research/qualification/bronze-large-originals-review-2026-12-10.json",
+      "bytes": 13742,
+      "sha256": "1c95ba86ea4e2cf8627cd7a19f34b3dd875b1e71f6cb2c02c461593d3b0c70c4",
+      "git_blob": "36f47a8409ead54b308bf25496e0ad767e71f198"
+    },
+    {
+      "path": "research/releases/2026-12-10-v01-aihw-animals/aihw-animals-2021-22-aggregate-cells.csv",
+      "bytes": 46195,
+      "sha256": "65e5d6a91dd70324223b734247a98312a46554a348d69df8806a22be19a8b349",
+      "git_blob": "26676fd3e4b422e2d41347decc57df75f654696f"
+    },
+    {
+      "path": "research/releases/2026-12-10-v01-aihw-animals/NOTICE.md",
+      "bytes": 3612,
+      "sha256": "2c5073541a38fcb9d958437b1399fbdb8a8b268a90c8d090c6f0c2652f2e67f5",
+      "git_blob": "8e335af942329f3532cfb28ae56327b957becb0c"
+    },
+    {
+      "path": "research/qualification/v01-aihw-source-rights-projection-review-2026-12-10.json",
+      "bytes": 10983,
+      "sha256": "337b2c81f9a8c8682064ebeb80daaa2313bcd308cf8ce2d9e81c1a2ac145a02a",
+      "git_blob": "665e39e188208791d75ee360562f966f2df2db88"
+    }
+  ],
+  "pending_transfers": [
+    {
+      "id": "2026-12-10-methylation-originals-wave6",
+      "manifest_sha256": "6fdd60823dfd1c3e4d822d9fe8315b165f57e5061135676f27fc14314dff7012",
+      "objects": 3,
+      "declared_bytes": 5923272404,
+      "uncached_source_bytes": 5923256320,
+      "consumer_stages": [],
+      "publication_status": "pending"
+    },
+    {
+      "id": "2026-12-10-v01-aihw-animals",
+      "manifest_sha256": "8203600f3149cb6f98694e80304c13c2d8776f70e4c6c3f672a312a48a7d7c0d",
+      "objects": 3,
+      "declared_bytes": 60790,
+      "uncached_source_bytes": 0,
+      "consumer_stages": [],
+      "publication_status": "pending"
+    }
+  ],
+  "checks": {
+    "existing_read_plan_validation": "passed",
+    "matching_registry_entries_including_reuse_revisions": 25,
+    "unchanged_stage_definitions": true,
+    "dataset_identities_and_order_preserved": 29,
+    "existing_dataset_rows_with_receiving_text_updates": [
+      "GSE269416"
+    ],
+    "milestone_statuses_and_requires_unchanged": 62,
+    "changed_scope_ids": [
+      "T01.analysis_admission",
+      "T07.selected_contract",
+      "T07.technical_preprocessing",
+      "T07.consumer_contract",
+      "T07.protocol_freeze",
+      "T09.hf_publication",
+      "T09.raw_mirror",
+      "V01.source_metadata",
+      "V01.event_source_bytes"
+    ],
+    "contracts": "Local links, JSON and 62 milestones passed",
+    "wave7_unregistered": true,
+    "aihw_cell_count": 1366,
+    "aihw_suppression_literals": 25,
+    "aihw_original_in_public_release": false
+  },
+  "concurrent_pr191": {
+    "base_revision": "5fa02ad26c5cf0a172f87fcc11b60f732f7fcf0a",
+    "owner_research_use_rights": "received_for_all_29_accessions",
+    "all_T00_A01_A07_and_rights_additions_preserved": true,
+    "historical_cutoff": "The accepted PR191 rights/T00 record is preserved unchanged. Its QC-pending and Wave5-registration observations are an earlier execution cutoff, superseded for execution status by the later bound QC/adjudication/design and Wave5 receiving receipts."
+  },
+  "observed_wave5": {
+    "source_revision": "fe7873cb8fd719603496b26f3543a576d923030c",
+    "publisher_run": 48470172571,
+    "strict_run": 48470172536,
+    "strict_passed_checks": 44,
+    "received_inputs": 23,
+    "new_release_objects": 5,
+    "original_bytes": 4478484480,
+    "hub_revision": "d7e1909f6b3c274844876ce2325a91e85a62828e",
+    "engineering_counts": {
+      "failed": 0,
+      "held": 164,
+      "passed": 2
+    },
+    "disk_budget": {
+      "free_bytes_after_publication": 86003122176,
+      "free_bytes_before": 90503696384,
+      "pending_source_bytes": 4478484480,
+      "reserve_bytes": 2000000000
+    },
+    "receiving_boundary": "Reconciled retained public receiving receipt against manifest and pins; no repeat remote read-back or bulk fetch."
+  },
+  "actual_cohort_aggregate": {
+    "native_executions_completed": 40,
+    "failed_attempts": 0,
+    "initial_independent_adjudication_complete": true,
+    "retain_for_next_technical_design_review": 23,
+    "hold": 17,
+    "exclude": 0,
+    "held_flag_classes": {
+      "HC_only": 14,
+      "BS_and_HC": 3
+    },
+    "initial_structural_review_complete": true,
+    "initial_design_exit_code": 2,
+    "initial_design_status": "held",
+    "studies_reviewed": 2,
+    "primary_ready_studies": 0,
+    "final_flag_adjudication_and_post_adjudication_design": "unresolved",
+    "scientific_admission": false,
+    "n1_frozen": false
+  },
+  "findings": [
+    {
+      "id": "S-R06-01",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Wave5 actual publication precedes Wave6 registration",
+      "evidence": [
+        "research/qualification/t00-rights-reconciliation-2026-12-10.json",
+        "conductor/dependencies.json",
+        "research/experiments/pipeline.json",
+        "research/experiments/source-dispositions.json",
+        "research/qualification/methylation-originals-wave5-receiving-2026-12-10.json",
+        "research/qualification/t01-selected40-qc-execution-2026-12-10.json",
+        "research/qualification/selected40-initial-assay-adjudication-v2-2026-12-10.json",
+        "research/qualification/t01-initial-post-qc-design-2026-12-10.json",
+        "research/qualification/v01-aihw-source-rights-projection-review-2026-12-10.json",
+        "research/releases/2026-12-10-methylation-originals-wave6/manifest.json",
+        "research/releases/2026-12-10-v01-aihw-animals/manifest.json"
+      ],
+      "observation": "All five Wave5 release objects are marked verified at the received immutable revision; declared source/notice/review and manifest pins agree. Current base Strict passed 44/44. Wave6 retains the unchanged approved 5923256320-byte source identity and needs at least 7923256320 bytes before an uncached transfer under the existing reserve rule.",
+      "interpretation": "Bounded integration evidence; source preservation, initial technical review and scientific admission remain separate.",
+      "recommended_action": "Proceed through the existing exact-main publisher; record actual free space and immutable receiving for Wave6.",
+      "status": "resolved"
+    },
+    {
+      "id": "S-R06-02",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "AIHW scope remains the reviewed aggregate projection",
+      "evidence": [
+        "research/qualification/t00-rights-reconciliation-2026-12-10.json",
+        "conductor/dependencies.json",
+        "research/experiments/pipeline.json",
+        "research/experiments/source-dispositions.json",
+        "research/qualification/methylation-originals-wave5-receiving-2026-12-10.json",
+        "research/qualification/t01-selected40-qc-execution-2026-12-10.json",
+        "research/qualification/selected40-initial-assay-adjudication-v2-2026-12-10.json",
+        "research/qualification/t01-initial-post-qc-design-2026-12-10.json",
+        "research/qualification/v01-aihw-source-rights-projection-review-2026-12-10.json",
+        "research/releases/2026-12-10-methylation-originals-wave6/manifest.json",
+        "research/releases/2026-12-10-v01-aihw-animals/manifest.json"
+      ],
+      "observation": "All three declared local objects match exact hashes and sizes; 1366 unique cells from Table1-Table10 and 25 suppression literals are retained. The source workbook/logo/codebook sheets and private acquisition receipt are absent. The existing independent source review and final NOTICE support this bounded projection.",
+      "interpretation": "Bounded integration evidence; source preservation, initial technical review and scientific admission remain separate.",
+      "recommended_action": "Publish only the registered three objects plus generated release provenance; keep the identified original-workbook public-mirror hold.",
+      "status": "resolved"
+    },
+    {
+      "id": "S-R05-01",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Registries and dependency graph reflect actual receipts",
+      "evidence": [
+        "research/qualification/t00-rights-reconciliation-2026-12-10.json",
+        "conductor/dependencies.json",
+        "research/experiments/pipeline.json",
+        "research/experiments/source-dispositions.json",
+        "research/qualification/methylation-originals-wave5-receiving-2026-12-10.json",
+        "research/qualification/t01-selected40-qc-execution-2026-12-10.json",
+        "research/qualification/selected40-initial-assay-adjudication-v2-2026-12-10.json",
+        "research/qualification/t01-initial-post-qc-design-2026-12-10.json",
+        "research/qualification/v01-aihw-source-rights-projection-review-2026-12-10.json",
+        "research/releases/2026-12-10-methylation-originals-wave6/manifest.json",
+        "research/releases/2026-12-10-v01-aihw-animals/manifest.json"
+      ],
+      "observation": "Both registries match for all 25 entries, including immutable reuse revisions. Stage definitions and all 62 milestone statuses/requires are unchanged. Original 29 dataset identities/order remain; only GSE269416 receives updated publication evidence. Nine scope strings now distinguish completed native execution, initial adjudication and held initial design from unresolved final gates.",
+      "interpretation": "Bounded integration evidence; source preservation, initial technical review and scientific admission remain separate.",
+      "recommended_action": "Root should inspect the exact wording diff and retain the aggregate receipt bindings. No sample or N1 admission is implied.",
+      "status": "resolved"
+    },
+    {
+      "id": "S-R06-03",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Pending transfers are not received publication",
+      "evidence": [
+        "research/qualification/t00-rights-reconciliation-2026-12-10.json",
+        "conductor/dependencies.json",
+        "research/experiments/pipeline.json",
+        "research/experiments/source-dispositions.json",
+        "research/qualification/methylation-originals-wave5-receiving-2026-12-10.json",
+        "research/qualification/t01-selected40-qc-execution-2026-12-10.json",
+        "research/qualification/selected40-initial-assay-adjudication-v2-2026-12-10.json",
+        "research/qualification/t01-initial-post-qc-design-2026-12-10.json",
+        "research/qualification/v01-aihw-source-rights-projection-review-2026-12-10.json",
+        "research/releases/2026-12-10-methylation-originals-wave6/manifest.json",
+        "research/releases/2026-12-10-v01-aihw-animals/manifest.json"
+      ],
+      "observation": "Wave6 and AIHW are registered but have no actual publication receipt in this candidate. Wave7 remains unregistered. All acquisition and inference claims remain bounded.",
+      "interpretation": "Bounded integration evidence; source preservation, initial technical review and scientific admission remain separate.",
+      "recommended_action": "Require protected candidate qualification, actual transfer and immutable receiving; retain source-specific holds.",
+      "status": "held"
+    }
+  ],
+  "adversarial_findings": [
+    {
+      "challenge": "Treat 25 registrations as 25 actually published inputs",
+      "actual_check": "Compared current registrations with Wave5 receiving count and pending release records.",
+      "outcome": "Rejected; 23 received at this cutoff, two pending."
+    },
+    {
+      "challenge": "Clear sample or scientific admission from 40 successful executions or 23 technical retentions",
+      "actual_check": "Bound execution, independent initial adjudication and initial design aggregates by hashes.",
+      "outcome": "Rejected; 17 holds, zero primary-ready studies and all admission/N1 flags false."
+    },
+    {
+      "challenge": "Publicly mirror the logo-bearing original or reconstruct suppression",
+      "actual_check": "Inspected exact three-object manifest, NOTICE, approved CSV hash and all aggregate row identities/counts.",
+      "outcome": "Original and excluded assets absent; suppression literals retained."
+    }
+  ],
+  "strongest_alternative_explanation": "A registered transfer could still fail or differ at runtime, and completed initial technical reviews can coexist with unresolved assay/design gates. This record does not convert planned transfers or held studies into accepted outcomes.",
+  "attempted_falsification": [
+    "Executed existing read_plan validation on all 25 manifests; compared all ledger fields including reuse revisions.",
+    "Rehashed all five retained payloads across the two pending releases and checked AIHW row/suppression inventory.",
+    "Compared Wave5 manifest pins with the actual receiving receipt and preserved the distinction between local inspection and remote read-back.",
+    "Compared all 62 status/requires tuples before/after; checked actual QC/adjudication/design receipt hash chain and false admission flags."
+  ],
+  "decision": "Source registration integration accepted at the exact inspected bytes for protected candidate qualification. Dependency scope edits are ready for root receiving review. Wave6/AIHW actual transfer and final assay/design/N1 admission remain pending.",
+  "decision_impact": "Reuses the existing trusted publisher and graph; no consumer, threshold, permission process, registry denominator, milestone status or dependency is added or relaxed.",
+  "limitations": [
+    "This reviewer inspected only public aggregate/registration evidence, not private cohort rows, source-role joins or matrices.",
+    "Independent AIHW and assay review findings are received from their actual separate agent records; they were not independently rerun here.",
+    "No fresh source download, publisher execution, remote read-back, final candidate commit or hosted candidate gate is claimed.",
+    "First ad-hoc registry comparison omitted the existing reuse-revision field and stopped; corrected final comparison includes every declared ledger field."
+  ],
+  "evidence": [
+    {
+      "path": "research/qualification/t00-rights-reconciliation-2026-12-10.json",
+      "bytes": 5751,
+      "sha256": "93dd657d85f8fd41bd18a0574d36f46a587b4cd195a0be1d118e249e5ad1c7c6",
+      "git_blob": "fd5661c82b29148fea6c52354defad56e5ad7c9b"
+    },
+    {
+      "path": "conductor/dependencies.json",
+      "bytes": 48735,
+      "sha256": "51cba0fb9a91d64d6203451cafb1e9a27848f8751aac703616c2e312d207e558",
+      "git_blob": "755154851b26f3cbd72dc3b485a5949fd50b343e"
+    },
+    {
+      "path": "research/experiments/pipeline.json",
+      "bytes": 25221,
+      "sha256": "ec110f54c7b7e8910253b2ed97eca2f55bcabd45169d0884a081f59dc93f6214",
+      "git_blob": "c9f9daca433503ebbb77a14929a4cd1bb2cb6f1d"
+    },
+    {
+      "path": "research/experiments/source-dispositions.json",
+      "bytes": 70607,
+      "sha256": "23a8d48c33706eb46b376b0821b415deaaba9588fef61b9e3d08bcb1f244445d",
+      "git_blob": "7fcb09ab1dc988c0c54f77918b02b076dbe81609"
+    },
+    {
+      "path": "research/qualification/methylation-originals-wave5-receiving-2026-12-10.json",
+      "bytes": 6614,
+      "sha256": "4ba722b1d349e62ae9f6b684794de5adffc6f3802b49886d23710868e637e8e4",
+      "git_blob": "c4adf490fcf3348c9454f1ae51564c5683a773b9"
+    },
+    {
+      "path": "research/qualification/t01-selected40-qc-execution-2026-12-10.json",
+      "bytes": 3447,
+      "sha256": "7f3615a696002a25b37e476c5d95f3c2aa4fb6e3a70ed6e94a9655de3ffa06c9",
+      "git_blob": "2ae38c64c086e825e1862522582b45c947c5e188"
+    },
+    {
+      "path": "research/qualification/selected40-initial-assay-adjudication-v2-2026-12-10.json",
+      "bytes": 17041,
+      "sha256": "7806265036aeede497a9ecd5f1433af87f6f5e7ab673afa4f4e0267a58aae2b0",
+      "git_blob": "da23ebe2546aa930f8ff04357f20ca9ef07a7fcd"
+    },
+    {
+      "path": "research/qualification/t01-initial-post-qc-design-2026-12-10.json",
+      "bytes": 1938,
+      "sha256": "e415b11cad7d8db357e46aa4dbbc2eb6ebc73ba311464eb1f9df2bab68cea17a",
+      "git_blob": "5fec3e9ca82ef37c22f7631f2b71325da71c94e4"
+    },
+    {
+      "path": "research/qualification/v01-aihw-source-rights-projection-review-2026-12-10.json",
+      "bytes": 10983,
+      "sha256": "337b2c81f9a8c8682064ebeb80daaa2313bcd308cf8ce2d9e81c1a2ac145a02a",
+      "git_blob": "665e39e188208791d75ee360562f966f2df2db88"
+    },
+    {
+      "path": "research/releases/2026-12-10-methylation-originals-wave6/manifest.json",
+      "bytes": 1830,
+      "sha256": "6fdd60823dfd1c3e4d822d9fe8315b165f57e5061135676f27fc14314dff7012",
+      "git_blob": "ec10e152906ddfcb1050cb659f4603ff13ecc7c1"
+    },
+    {
+      "path": "research/releases/2026-12-10-v01-aihw-animals/manifest.json",
+      "bytes": 1788,
+      "sha256": "8203600f3149cb6f98694e80304c13c2d8776f70e4c6c3f672a312a48a7d7c0d",
+      "git_blob": "24b8957c93f4042031fccfab8012b7dc30519fdd"
+    }
+  ],
+  "dependency_diff": {
+    "path": "source-reconciliation-dependencies.patch",
+    "sha256": "06b704bc75bd5b51da919896f2aebf4d70b7efab92caea97b3d338de58d1a3b9"
+  }
+}
