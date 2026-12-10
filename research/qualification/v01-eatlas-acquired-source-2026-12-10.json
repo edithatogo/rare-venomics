@@ -1,0 +1,337 @@
+{
+  "schema_version": 2,
+  "record_type": "saved_source_byte_and_metadata_receiving",
+  "review_id": "v01-eatlas-acquired-source-2026-12-10",
+  "observed_on": "2026-12-10",
+  "timezone": "Australia/Brisbane",
+  "candidate_revision": "be722d5e4e6ead79a0169af1bccd9f1f9e9de180",
+  "candidate_revision_scope": "Repository base inspected before authoring this additive receipt; not a commit identity for the receipt or an accepted integration tree.",
+  "owner": "V01",
+  "scope": "Receive previously acquired expanded eAtlas source bytes and inspect archive integrity, source metadata, header and encoding only. No clinical record values, patient narratives, event reconciliation, scientific analysis or public event-data publication.",
+  "execution_mode": "One actual independently scoped receiving agent, /root/source_reconciliation, inspected the retained source. This is not a multi-agent panel, independent human peer review, custodian attestation, or a review of the later integration candidate.",
+  "reviewers": [
+    {
+      "id": "source_reconciliation",
+      "agent_context": "/root/source_reconciliation",
+      "role_ids": [
+        "R05",
+        "R06"
+      ],
+      "mode": "actual_separate_receiving_context",
+      "coverage": "Byte identity, archive integrity, source metadata and boundaries; root owns subsequent candidate integration and review."
+    }
+  ],
+  "evidence": {
+    "archive": {
+      "filename": "AU_NESP-TWQ-2-2-3_Venomous-Jellyfish-DB-20181130.zip",
+      "size_bytes": 1391675,
+      "sha256": "0e6964eebcf4afe5296ddf1afdff60a7ea314d11065a71a3f51f40a34b469515",
+      "source_route": "Original restored from owner-retained saved files for this receiving. No new custodian HTTP transfer was performed or observed.",
+      "fresh_http_status": null,
+      "zip_members": 17,
+      "file_members": 16,
+      "directory_members": 1,
+      "unique_member_names": true,
+      "crc_valid": true
+    },
+    "selected_members": {
+      "csv": {
+        "member": "AU_NESP-TWQ-2-2-3_Venomous-Jellyfish-DB-20181130/data-download/AU_NESP-TWQ-2-2-3_CSIRO_Venomous-Jellyfish-DB_extract_20181130.csv",
+        "size_bytes": 523416,
+        "sha256": "df52a028be50de80035cfceda427716b56c0ffaaeb4caa65606a77b44af7f61d"
+      },
+      "dbf": {
+        "member": "AU_NESP-TWQ-2-2-3_Venomous-Jellyfish-DB-20181130/data-download/AU_NESP-TWQ-2-2-3_CSIRO_Venomous-Jellyfish-DB_extract_20181130.dbf",
+        "size_bytes": 11925096,
+        "sha256": "5eb31927105b5dae49f9921780f6fb990d488de90913413dbcb31f3d4f7189e7"
+      },
+      "source_report": {
+        "member": "AU_NESP-TWQ-2-2-3_Venomous-Jellyfish-DB-20181130/data-download/eAtlas-dataset-report-form_v2.0_venomousjellyfish_20181130.docx",
+        "size_bytes": 149145,
+        "sha256": "e043d15303c1fbab3bae62a43eb07e000c6c569913936a64462c0adf119ce273"
+      },
+      "metadata": {
+        "member": "AU_NESP-TWQ-2-2-3_Venomous-Jellyfish-DB-20181130/data-download/metadata.txt",
+        "size_bytes": 8595,
+        "sha256": "c6faa30126644d587f2a7a9c418b5da67d88389b83a4450c148c2be74954fb0e"
+      },
+      "shapefile_encoding": {
+        "member": "AU_NESP-TWQ-2-2-3_Venomous-Jellyfish-DB-20181130/data-download/AU_NESP-TWQ-2-2-3_CSIRO_Venomous-Jellyfish-DB_extract_20181130.cpg",
+        "size_bytes": 5,
+        "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824"
+      }
+    },
+    "source_landing_url": "https://eatlas.org.au/data/uuid/16904861-53e6-4123-a7bb-781f2429629f",
+    "source_landing_url_evidence": "metadata.txt line1 within the exact archive; original bytes unchanged. The current web-open attempt was inaccessible and is not a fresh page-verification claim.",
+    "source_metadata": {
+      "title": "Venomous Jellyfish Database (sting events and specimen samples – November 2018) (NESP 2.2.3, CSIRO)",
+      "title_line": 5,
+      "declared_extract_size": 1081,
+      "declared_extract_size_line": 7,
+      "declared_extract_size_scope": "Source metadata description only; mixed sting/specimen and reporting limitations are retained. Not an independent event/person count."
+    },
+    "csv_header": [
+      "CSIRO_ID",
+      "EVENT_TYPE",
+      "STATE",
+      "REGION",
+      "LOCAL_GOV_AREA",
+      "MAIN_LOCALITY",
+      "SITE_INFO",
+      "YEAR",
+      "MONTH",
+      "DAY",
+      "DATE_RANGE",
+      "TIME",
+      "EXACT_DATE",
+      "EXACT_TIME",
+      "TIME_REPORTED",
+      "EVENT_RECORDED",
+      "EVENT_COMMENTS",
+      "LAT",
+      "LON",
+      "LOCATION_ACCURACY",
+      "EVENT_ONSHORE_OFFSHORE",
+      "LOCATION_COMMENTS",
+      "WATER_DEPTH_M",
+      "AGE",
+      "SEX",
+      "HOME",
+      "HOSPITAL",
+      "RETRIEVAL",
+      "STING_SITE_REPORTED",
+      "STING_SITE_BODY",
+      "NUMBER_STINGS",
+      "VISIBLE_STING",
+      "PPE_WORN",
+      "PATIENT_COMMENTS",
+      "TIME_TO_ONSET",
+      "PATIENT_CONDITION",
+      "BLOOD_PRESSURE",
+      "NAUSEA_VOMITING",
+      "PAIN",
+      "SWEATING",
+      "TREATMENT",
+      "DISCHARGED",
+      "ONGOING_SYMPTOMS",
+      "NEMATO_SAMPLES",
+      "SPECIES_NAME",
+      "PATROL",
+      "CURATOR",
+      "DATA_CODE",
+      "PUBLIC_REFERENCE",
+      "ENTERED_BY",
+      "ENTERED_DATE"
+    ],
+    "csv_header_count": 51,
+    "csv_data_rows_inspected": 0,
+    "csv_data_row_count": null,
+    "dbf_header": {
+      "declared_record_count": 1081,
+      "record_count_bytes_zero_based": [
+        4,
+        8
+      ],
+      "record_count_decoder": "struct.unpack(\"<I\", header[4:8])[0]",
+      "header_bytes": 1665,
+      "record_bytes": 11030,
+      "scope": "Package header only; no DBF record values, clinical rows or independent units were inspected."
+    },
+    "encoding": {
+      "strict_utf8_decode": {
+        "csv": {
+          "status": "failed",
+          "byte_offset_zero_based": 2226,
+          "byte_hex": "96",
+          "reason": "invalid start byte"
+        },
+        "metadata": {
+          "status": "failed",
+          "byte_offset_zero_based": 182,
+          "byte_hex": "96",
+          "reason": "invalid start byte"
+        }
+      },
+      "csv_header_encoding": "ASCII",
+      "shapefile_cpg_literal": "UTF-8",
+      "public_metadata_preview_decoding": "CP1252-compatible; not a qualified CSV encoding determination.",
+      "csv_encoding_qualified": false,
+      "source_bytes_modified": false,
+      "interpretation": "The shapefile CPG declaration does not establish the CSV encoding. Preserve both strict UTF-8 failures and qualify a source-specific CSV decoding before the clinical consumer."
+    },
+    "source_terms": {
+      "source_member": "AU_NESP-TWQ-2-2-3_Venomous-Jellyfish-DB-20181130/data-download/eAtlas-dataset-report-form_v2.0_venomousjellyfish_20181130.docx",
+      "source_sha256": "e043d15303c1fbab3bae62a43eb07e000c6c569913936a64462c0adf119ce273",
+      "paragraph_numbering": "Zero-based w:p elements in word/document.xml, including empty paragraphs; paragraph text is concatenated descendant w:t text.",
+      "declaration": {
+        "paragraphs": [
+          356
+        ],
+        "observation": "Source declaration states Creative Commons Attribution 3.0 Australia, contingent on the restrictions section.",
+        "status": "source_supplied_declaration_observed"
+      },
+      "restrictions": {
+        "paragraphs": [
+          383,
+          384
+        ],
+        "observation": "The form says only open-source data are supplied in this download; other data in the underlying database have publication restrictions."
+      },
+      "required_attribution_and_metadata": {
+        "paragraphs": [
+          402,
+          403,
+          404,
+          405
+        ],
+        "observation": "Copies and derivatives must attribute the Irukandji Sting Database contributors and CSIRO, retain the supplied acknowledgement including the no-warranty terms, observe the direct-marketing/privacy restrictions, and include at least the supplied metadata.",
+        "required_acknowledgement_source": "Exact wording remains in the identified source report; this summary does not replace it."
+      },
+      "rights_scope": "These are the terms observed in the supplied expanded extract, not a blanket licence for the unreleased database, original 2017 version, separate OBIS representation, or other material. No new publication selection or clinical admission is asserted."
+    },
+    "historical_receipt": "research/qualification/v01-eatlas-original-dictionary-2026-11-30.json"
+  },
+  "execution": {
+    "python_version": "3.12.16",
+    "dependencies": "Python standard library only: pathlib, hashlib, zipfile, csv, io, struct, json and xml.etree.ElementTree.",
+    "invocation": "python3 with an inline standard-library script; private source locations are omitted from this public receipt.",
+    "operations": [
+      "SHA256 and byte size on complete original ZIP and selected unchanged members.",
+      "zipfile.ZipFile.infolist(), unique-name comparison, and testzip() over all members.",
+      "Read and ASCII-decode the CSV first line only for csv.reader header inspection.",
+      "Read 32 DBF header bytes; decode record/header/record-size fields with little-endian struct.",
+      "Attempt strict utf-8-sig decoding of CSV and metadata; retain UnicodeDecodeError offsets without exposing record values.",
+      "Read public source metadata with a CP1252-compatible decoder and inspect source-report XML paragraphs for supplied terms."
+    ],
+    "failed_attempts_retained": [
+      "CSV strict UTF-8 decoding failed; no successful CSV decoding or clinical row profile is substituted.",
+      "metadata.txt strict UTF-8 decoding failed; compatible public-metadata preview is not a source encoding qualification.",
+      "Current eAtlas web-open attempt returned inaccessible; the landing URL is bound to the acquired metadata instead."
+    ],
+    "repository_gate_scope": "Source-receiving observations do not substitute for installed native-hook replay, current-base Strict CI, provider checks or receiving-main verification of the integration candidate."
+  },
+  "findings": [
+    {
+      "id": "E01",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Expanded source bytes exist and are internally intact.",
+      "evidence": [
+        "evidence.archive",
+        "evidence.selected_members"
+      ],
+      "observation": "The retained expanded ZIP has 17 unique members,16 files and1 directory; every member passes CRC. Exact original and selected-member hashes are recorded.",
+      "interpretation": "Earlier no-byte statements are historical for this expanded object. Integrity does not establish clinical correctness or custodial freshness.",
+      "recommended_action": "Receive the byte evidence and preserve the original without conversion.",
+      "status": "resolved"
+    },
+    {
+      "id": "E02",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Expanded CSV header versus historical original dictionary.",
+      "evidence": [
+        "evidence.csv_header",
+        "evidence.historical_receipt"
+      ],
+      "observation": "The actual expanded header contains 51 fields, including LOCATION_ACCURACY and NAUSEA_VOMITING.",
+      "interpretation": "This establishes expanded header literals only; it does not establish an original-release header, field equivalence or semantic rename.",
+      "recommended_action": "Retain the historical 46-field dictionary and qualify any later schema mapping against actual versions.",
+      "status": "resolved"
+    },
+    {
+      "id": "E03",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "CSV encoding is ready for a clinical consumer.",
+      "evidence": [
+        "evidence.encoding"
+      ],
+      "observation": "Strict UTF-8 decoding fails for CSV and metadata; the CPG declaration belongs to the shapefile.",
+      "interpretation": "Automatic UTF-8 CSV ingestion is unsupported.",
+      "recommended_action": "Qualify source-specific decoding before clinical ingestion while preserving the unchanged original.",
+      "status": "held"
+    },
+    {
+      "id": "E04",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Expanded archive establishes original-version recovery or independent clinical events.",
+      "evidence": [
+        "evidence.dbf_header",
+        "evidence.csv_data_row_count",
+        "evidence.historical_receipt"
+      ],
+      "observation": "DBF header declares 1,081 records; original 265-record bytes and clinical row semantics were not inspected.",
+      "interpretation": "No original 2017 recovery, independent event/person count, source overlap reconciliation or admission follows.",
+      "recommended_action": "Keep original-version uncertainty and clinical QC as separate unresolved work; do not sum mixed source records or versions.",
+      "status": "held"
+    },
+    {
+      "id": "E05",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Source-supplied terms and publication boundary.",
+      "evidence": [
+        "evidence.source_terms"
+      ],
+      "observation": "The archive supplies a CC BY 3.0 AU declaration with attribution, metadata and stated restrictions.",
+      "interpretation": "Source terms can be recorded without selecting whole-archive publication or admitting a clinical consumer.",
+      "recommended_action": "Apply exact source conditions to any separately reviewed reuse; keep patient narratives and event rows out of this public receipt.",
+      "status": "resolved"
+    }
+  ],
+  "adversarial_findings": [
+    {
+      "id": "EA01",
+      "mode": "actual_single_receiving_agent_challenge",
+      "claim": "The saved archive might be the original 265-record release.",
+      "test": "Compared exact archive/member names, supplied expanded metadata and DBF header.",
+      "outcome": "Evidence supports the expanded 20181130 object only; original release remains unestablished."
+    },
+    {
+      "id": "EA02",
+      "mode": "actual_single_receiving_agent_challenge",
+      "claim": "A UTF-8 CPG is enough to ingest the CSV as UTF-8.",
+      "test": "Attempted strict UTF-8 decoding of the exact CSV and metadata bytes.",
+      "outcome": "Both failed; retain source-specific encoding qualification."
+    },
+    {
+      "id": "EA03",
+      "mode": "actual_single_receiving_agent_challenge",
+      "claim": "Archive integrity and 1,081 declared records establish usable independent clinical events.",
+      "test": "Restricted receipt to package/header and source metadata evidence and checked the mixed-record source description.",
+      "outcome": "Clinical values and independence were not assessed; the claim remains unsupported."
+    }
+  ],
+  "strongest_alternative_explanation": "A valid saved expanded package may contain the same underlying events as earlier extracts or projections, and may retain source encoding/date/semantic ambiguities. Its availability does not establish a distinct cohort, independent events, current custodian transfer, or an admitted clinical dataset.",
+  "attempted_falsification": [
+    "Checked duplicate archive member names and complete ZIP CRC rather than inferring integrity from the filename.",
+    "Inspected actual first-line fields rather than assuming the historical dictionary is the expanded file header.",
+    "Tested the tempting UTF-8 assumption and retained both failures.",
+    "Inspected the exact supplied restrictions rather than extending a generic catalogue licence to all data representations."
+  ],
+  "decision": {
+    "expanded_saved_original_receiving": "passed_for_byte_and_metadata_scope",
+    "original_265_record_version": "unestablished",
+    "csv_encoding": "unqualified",
+    "clinical_source_qc": "not_performed",
+    "independent_event_or_person_count": null,
+    "scientific_admission": false,
+    "n1_frozen": false,
+    "whole_archive_hf_selected": false,
+    "public_event_data_publication": false,
+    "clinical_execution_route_qualified_by_this_receipt": false,
+    "new_blanket_institutional_permission_requested": false,
+    "integration_candidate_acceptance": "pending_root_review_and_required_current_base_checks"
+  },
+  "decision_impact": "Replace stale expanded-source-unavailable descriptions with this exact received-byte evidence when the active V01 owner reconciles current state. Continue independent eligible work. Preserve the original-version, encoding, clinical-QC and scientific boundaries; no change to the current-use institutional determination.",
+  "limitations": [
+    "This is receiving of owner-retained bytes, not a new HTTP acquisition, custodian signature or source freshness check.",
+    "Only a single actual receiving agent inspected these source observations; no separate adversarial agents or completed integration review are claimed.",
+    "Clinical record values, narratives, duplicates, source/first-contact assignments, outcomes and independent events were not inspected.",
+    "No CSV row count or complete clinical parser was executed.",
+    "No scientific-method, private execution-route, N1, dataset admission or public whole-archive publication qualification was performed.",
+    "The historical source receipt remains unchanged; this additive receipt supersedes only the expanded-byte availability claim."
+  ]
+}

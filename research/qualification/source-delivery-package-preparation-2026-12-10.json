@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "record_type": "source_delivery_package_preparation",
+  "recorded_on": "2026-12-10",
+  "repository": "edithatogo/rare-venomics",
+  "receiving_base": "c61f5d8684912f8171c34d9f56336f117dab5284",
+  "integration_branch": "implement/t09-source-delivery-20261210",
+  "owning_tracks": [
+    "T01",
+    "T08",
+    "T09",
+    "V01"
+  ],
+  "delivery_contract": "research/experiments/source-delivery.md",
+  "source_candidates": [
+    {
+      "release_id": "2026-12-10-methylation-matrices-wave7",
+      "manifest": "research/releases/2026-12-10-methylation-matrices-wave7/manifest.json",
+      "manifest_sha256": "835e64048be49efdfc369611a64c1895d8b4cd38f7a2bddbac9e619bafb78aa4",
+      "source_objects": 2,
+      "source_bytes": 5812694831,
+      "registration": "pending_receiving_shared_registry_owner",
+      "consumer_stages": []
+    },
+    {
+      "release_id": "2026-12-10-rare-disease-processed-originals",
+      "manifest": "research/releases/2026-12-10-rare-disease-processed-originals/manifest.json",
+      "manifest_sha256": "0a92a5e9d80c9d27350a9ccd58758d411d919311e3acb32db3e45584943f1819",
+      "source_objects": 7,
+      "source_bytes": 19494824,
+      "registration": "pending_receiving_shared_registry_owner",
+      "consumer_stages": []
+    },
+    {
+      "release_id": "2026-12-10-rare-disease-array-chromatin-originals",
+      "manifest": "research/releases/2026-12-10-rare-disease-array-chromatin-originals/manifest.json",
+      "manifest_sha256": "a22d6a65c9ebc4ea4f9267a39c1778e5b1196970998fc7751f7bee04037ef674",
+      "source_objects": 4,
+      "source_bytes": 1871191717,
+      "registration": "pending_receiving_shared_registry_owner",
+      "consumer_stages": []
+    }
+  ],
+  "source_objects_qualified": 13,
+  "source_bytes_qualified": 7703381372,
+  "publication_status": "not_registered_or_published_by_this_candidate",
+  "current_main_observed": {
+    "strict_run": 48478373012,
+    "strict_conclusion": "success",
+    "publisher_run": 48478373016,
+    "publisher_conclusion": "success"
+  },
+  "ownership": {
+    "root": [
+      "tools/hf-release/pipeline.py",
+      "tools/hf-release/publisher.py",
+      "tools/hf-release/tests/test_pipeline.py",
+      "tools/hf-release/tests/test_publisher.py",
+      ".github/workflows/publish-hf.yml",
+      "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+      "research/experiments/source-delivery.md",
+      "new source-qualified manifests and aggregate receipts"
+    ],
+    "pending_shared_receiving": [
+      {
+        "pr": 194,
+        "paths": [
+          "research/experiments/pipeline.json",
+          "research/experiments/source-dispositions.json",
+          "conductor/dependencies.json",
+          "active T01/T07/V01 documents"
+        ],
+        "rule": "Preserve all separately owned actual-QC and AIHW receiving changes before final package registration; do not recreate their payloads."
+      },
+      {
+        "pr": 198,
+        "paths": [
+          "AGENTS.md",
+          "shared Markdown formatting"
+        ],
+        "rule": "Receive independent editorial changes before adding the source-delivery instruction pointer; preserve historical immutable receipts."
+      }
+    ],
+    "separate_scientific_owner": {
+      "pr": 195,
+      "scope": "Private selected-cohort receiving and R production qualification; no scientific consumer or readiness promotion in this delivery package."
+    }
+  },
+  "local_validation": {
+    "publisher_suite": {
+      "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python -m unittest discover -s tools/hf-release/tests -v",
+      "exit_code": 0,
+      "tests": 114,
+      "elapsed_seconds": 4.411
+    },
+    "contracts": {
+      "exit_code": 0,
+      "milestones": 62
+    },
+    "python_lint": {
+      "exit_code": 0
+    },
+    "full_strict_before": {
+      "outcome": "failed",
+      "reason": "Missing native Rust/scanner tools in the original local environment; original receipt retained."
+    },
+    "full_strict_after": {
+      "outcome": "interrupted",
+      "exit_code": 130,
+      "reason": "Local compilation was stopped to restore workspace reserve for source qualification. Completed checks and partial receipt retained; no full pass claimed."
+    },
+    "acceptance_route": "Existing current-base hosted installed-native-hook replay and all protected checks; API commit alone is not accepted."
+  },
+  "source_review": "research/qualification/source-delivery-independent-review-2026-12-10.json",
+  "legacy_source_review": "research/qualification/legacy-source-disposition-review-2026-12-10.json",
+  "eatlas_source_review": "research/qualification/v01-eatlas-acquired-source-2026-12-10.json",
+  "wave6_receiving": "research/qualification/wave6-independent-receiving-2026-12-10.json",
+  "bounded_chromatin_followup": {
+    "accession": "GSE289158",
+    "first_attempt": "held_disk_reserve",
+    "first_attempt_bytes": 1577058304,
+    "expected_source_bytes": 13139374080,
+    "first_attempt_receipt_sha256": "fd9eb456da2f0db28a64548066c2d1423affa492a3da27eeea962457367904bf",
+    "retry": "one_separate_bounded_attempt_in_progress",
+    "full_source_pin": null
+  },
+  "invariants": {
+    "core_accession_count": 29,
+    "readiness_milestone_count": 62,
+    "scientific_stage_definitions_changed": false,
+    "scientific_consumers_added": false,
+    "admission_granted": false,
+    "N1_frozen": false,
+    "disease_effects_fit": false,
+    "source_scope": "Exact public original preservation and aggregate receiving evidence only; eAtlas event payloads are not selected for public publication."
+  }
+}

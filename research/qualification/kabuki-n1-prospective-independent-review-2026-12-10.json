@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "workflow_id": "rare-venomics-agentic-panel-v2",
+  "review_id": "kabuki-n1-prospective-independent-review-2026-12-10",
+  "reviewed_on": "2026-12-10",
+  "timezone": "Australia/Brisbane",
+  "execution_mode": "actual independent scoped agent review; no simulated additional reviewers",
+  "reviewer": {
+    "agent_context": "/root/acquisition",
+    "roles": [
+      "R04",
+      "R05",
+      "R06"
+    ],
+    "author_of_protocol": false,
+    "prior_work_disclosed": "Independently reviewed production source and receiving fixes, source acquisition and aggregate QC/design integration. Did not author N1 or inspect disease effects."
+  },
+  "scope": "Prospective scientific choices and exact source/evidence continuity only. This is not actual N1 freeze, cohort admission, full method qualification or actual effect-export acceptance.",
+  "exact_files": {
+    "conductor/tracks/t07-backend-qualification/n1.md": {
+      "bytes": 16073,
+      "sha256": "7c4a9cb737023b068e84e50dcf1787e0f313e4b43e46c752b59a1617063423d6"
+    },
+    "conductor/tracks/t07-backend-qualification/n1-search-2026-12-10.json": {
+      "bytes": 24759,
+      "sha256": "30ad5c14d249a8c79932f8be05e787776028849789be3974bf2a9e34620744d8"
+    },
+    "research/qualification/t01-cohort-resolution-2026-12-08.md": {
+      "bytes": 9700,
+      "sha256": "dc7301ee219879a070b4db05870b3d0533ede4204dbb62652ecb583b995e79af"
+    },
+    "research/qualification/t01-selected40-component-adjudication-2026-12-10.md": {
+      "bytes": 5004,
+      "sha256": "54b9dd08591f5cd20a191d425a3e0f2c91f2eb115798f40817d76288cb6bd0e8"
+    },
+    "research/qualification/selected40-independent-review-reconciliation-2026-12-10.json": {
+      "bytes": 1937,
+      "sha256": "f1b92042222025f0ea9285d2f6277f30d681e3f513ab1022300c788a30b573c3"
+    }
+  },
+  "findings": [
+    {
+      "id": "N1-01",
+      "role": "R04",
+      "status": "accepted",
+      "claim": "Narrow effect-transport benchmark is justified by prior reuse.",
+      "evidence": "Independent primary-source searches confirm both selected accessions in Cuvertino et al., DOI10.1093/bib/bbae667; the2026 next-generation signature and EpiSignaLR preprint independently constrain diagnostic/cross-platform novelty. No first-replication/classifier claim."
+    },
+    {
+      "id": "N1-02",
+      "role": "R04",
+      "status": "accepted",
+      "claim": "The conditional blood estimand matches source limitations.",
+      "evidence": "Sex/chip case-minus-native-control effects are estimated separately. Diagnosis ages are not collection ages; no selection/imputation of uncertain ages. Residual age and cellular-composition confounding remain explicit; no causal, cell-intrinsic or diagnostic interpretation."
+    },
+    {
+      "id": "N1-03",
+      "role": "R06",
+      "status": "accepted_at_source_receipt_scope",
+      "claim": "Assay facts and decision chronology retain actual evidence.",
+      "evidence": "40assays/80channels,408966eligible features, historical23retain/17hold and17 unchanged flags are retained. Separate component adjudication retains40/0/0 before per-assay roles/design/effects;22missing control rows across14assays and44original zero-bead/mean/SD cells remain limitations. No95% combined-valid-M gate or staining-pass claim. Both independent contexts keep their own decision hashes."
+    },
+    {
+      "id": "N1-04",
+      "role": "R04",
+      "status": "accepted",
+      "claim": "Six prespecified cells remain identifiable and complete.",
+      "evidence": "Three models by two observation rules; sex/chip complete-observation cell is primary. Discovery ranks7/12/13 withdf15/10/9; replication6/11/12 withdf12/7/6. One replication sensitivity deletion fails estimability in each position model. Fixed-column full-rank/df>=5 checks are feature-specific; no alias-column deletion or post-effect model promotion."
+    },
+    {
+      "id": "N1-05",
+      "role": "R04",
+      "status": "accepted",
+      "claim": "Multiplicity and effect interpretation remain separate.",
+      "evidence": "Full-family nonrobust/nontrend eBayes and BH per study/model/observation family. Within-cell BH is not a correction across six cells. Pointwise intervals are not simultaneous; no equivalence/clinical-M threshold. Selected discovery effects have explicit winner's-curse and no-post-selection95%-coverage limitations."
+    },
+    {
+      "id": "N1-06",
+      "role": "R04",
+      "status": "accepted",
+      "claim": "Discovery selection and E3 receiving order are prospective.",
+      "evidence": "All six discovery cells precede frozen BH<=0.05 selections and independent numerical receiving; replication cannot retune decisions. Replication fits full families and separately reports selected-family BH. Empty selections, missing members, discordant results and undefined correlations remain. Direction-agreement denominator excludes zero effects while retaining their count."
+    },
+    {
+      "id": "N1-07",
+      "role": "R04",
+      "status": "clarification_resolved",
+      "claim": "Selection bias is explicit before effects.",
+      "evidence": "Reviewer requested explicit winner's-curse/no-post-selection interval coverage wording. Updated draft contains it; apparent shrinkage alone is not failed transport. No new method or filtering was introduced."
+    },
+    {
+      "id": "N1-08",
+      "role": "R05",
+      "status": "required_execution_gate_retained",
+      "claim": "Numerical receiving criteria precede effects.",
+      "evidence": "Updated draft binds existing1e-10fit and1e-12arithmetic/BH criteria, with exact executable interpretation and source/runtime qualification frozen before effects. Independent full-family ordinary coefficients/SE/df receiving and native moderation evidence remain distinct; BH recomputation is not an independent EB implementation."
+    },
+    {
+      "id": "N1-09",
+      "role": "R06",
+      "status": "required_execution_gate_retained",
+      "claim": "Prospective acceptance does not complete remaining operational gates.",
+      "evidence": "Actual full-width production/E3 and independent export-receiver qualification, exact current-base integration, all three no-fit bundle receipts, admission/source/environment records and actual pre-fit freeze timestamp remain required. Failed exit137 and original failed reference outcomes are retained."
+    }
+  ],
+  "independent_literature_check": {
+    "scope": "Bounded confirmatory primary-source check, not exhaustive review or a no-prior-study claim",
+    "primary_sources": [
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE97362",
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE116300",
+      "https://academic.oup.com/bib/article/26/1/bbae667/7928549",
+      "https://www.sciencedirect.com/science/article/pii/S0002929726001606",
+      "https://www.medrxiv.org/content/10.64898/2026.10.21.26366070v1"
+    ],
+    "observations": "Official GEO designs and primary article/preprint search records independently corroborate source scope and prior reuse. The Cuvertino publisher states19December2024online andJanuary2025issue; retained differing index dates must not become a selected hidden correction. EpiSignaLR remains a preprint.",
+    "limits": "Direct PMC open returned browser-verification placeholder and direct DOI/Elsevier/medRxiv opens failed; primary indexed results and existing retained source full text support the bounded check. No negative result inferred from retrieval failure."
+  },
+  "adversarial_review": {
+    "strongest_alternative_explanation": "Conditional differences can reflect source-specific age/composition, variant mixture, technical precision or discovery selection. Similar effects are not new diagnostic validation; attenuated selected effects are not alone proof of failed transport.",
+    "attempted_falsification": "Checked prior accession reuse, attempted to identify an inflated novelty claim, examined whether six-cell/model selection or selected-family BH was conflated with full-family control, and challenged selected-effect precision and unchanged assay lineage. The two requested clarifications are received; retained limits bound interpretation."
+  },
+  "decision": "Accept these prospective scientific choices at the exact bound draft. Keep N1 unfrozen and all execution/admission flags false until the enumerated actual gates are received; no additional statistical design change is required by this review.",
+  "required_remaining_gates": [
+    "Actual source-bound full-width production and invalid-input qualification",
+    "Exact-source independent E3 summary and real-export numerical receiver qualification before consumption",
+    "Protected current-base integration and receiving",
+    "Three successful no-fit candidate receipts bound to actual designs and private route",
+    "Final exact protocol/review/admission/source/runtime pins and timestamp before effects",
+    "Independent actual discovery-export receiving before replication; independent replication receiving and N2 afterward"
+  ],
+  "n1_frozen": false,
+  "scientific_admission": false,
+  "disease_effects_fitted": false
+}
