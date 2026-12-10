@@ -140,7 +140,7 @@
     {
       "id": "WP-KABUKI-CPG-01",
       "objective": "Complete and receive the three frozen Kabuki CpG discovery and replication models, their six discovery-selected transfer families, post-analysis novelty assessment and bounded aggregate reporting under issue #15.",
-      "status": "review",
+      "status": "received",
       "milestones": [
         "T02.ready",
         "T02.results",
@@ -149,7 +149,7 @@
       ],
       "integrator": "root",
       "branch": "science/kabuki-cpg-completion-20261210",
-      "pull_request": null,
+      "pull_request": 206,
       "acceptance": [
         "Exact source, input, qualified native runtime and technical relocation bindings preserve the original scientific protocol and all historical attempts; the primary replay matches the accepted original numerical tables byte for byte.",
         "All six discovery model/family cells and selections are independently accepted before any replication effects are opened; all three replication models then receive independent full-family numerical acceptance.",
@@ -186,7 +186,8 @@
           "owner": "root",
           "paths": [
             "research/qualification/kabuki-cpg-completion-2026-12-10.json",
-            "research/qualification/kabuki-cpg-completion-2026-12-10.md"
+            "research/qualification/kabuki-cpg-completion-2026-12-10.md",
+            "research/qualification/kabuki-cpg-receiving-main-2026-12-11.json"
           ]
         }
       ],
@@ -196,6 +197,18 @@
           "path": "research/qualification/kabuki-cpg-completion-2026-12-10.json",
           "sha256": "ac79f9c9486bad98ccb956e7e3f1f68529e8ae8dfb6118cfccede987ade6fa89",
           "source_sha": "fc490de0f6a4613c6054d0c229c7210fb85914f9"
+        },
+        {
+          "kind": "acceptance",
+          "path": "research/qualification/kabuki-cpg-receiving-main-2026-12-11.json",
+          "sha256": "dd7400542d7cfd3be1ff0c814044a28cd304c2ad6f7e366876682a635f724134",
+          "source_sha": "d570fbb91eae4138b54c66fd1332a06d8701f44f"
+        },
+        {
+          "kind": "receiving",
+          "path": "research/qualification/kabuki-cpg-receiving-main-2026-12-11.json",
+          "sha256": "dd7400542d7cfd3be1ff0c814044a28cd304c2ad6f7e366876682a635f724134",
+          "source_sha": "98cbcbd768c1ce62edde1b8490f603f2cdfac888"
         }
       ],
       "exclusions": [
