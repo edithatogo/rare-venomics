@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "record_type": "independent_receiving_main",
+  "review_id": "pr189-main-receiving-2026-12-10",
+  "observer_context": "/root/design_review",
+  "observed_at": "2026-12-10T03:49:03.370896+00:00",
+  "decision": "accepted_bounded",
+  "scope": "Post-merge engineering qualification and immutable publication receiving for PR189; no selected-cohort scientific admission.",
+  "repository": "edithatogo/rare-venomics",
+  "source_revision": "1e5a69bf63b6ec3cd36975b0fcd0a9a714f59e65",
+  "reviewed_candidate_revision": "985cd311cbeca72ede592275b3ede97a5ab07803",
+  "git_tree": "78fd99f79a50254cd7fe7261d4a4afe1d811c38c",
+  "candidate_and_main_tree_equal": true,
+  "source_tree_sha256": "85aff44aafe6cfe675bce69a897c93db6c1cc9aaa123380763cb58f5c723a16a",
+  "strict": {
+    "run_id": 48465386853,
+    "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48465386853",
+    "event": "push",
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "receipt_status": "passed",
+    "verification_scope": "full",
+    "passed_checks": 44,
+    "total_checks": 44,
+    "failed_checks": [],
+    "dirty_paths": [],
+    "source_content_hash_matches_premerge_qualification": true,
+    "coverage_base_revision": "bd60dde635b0332a26b45f8c09d43689d4352f67",
+    "harness_tests": 387,
+    "publisher_tests": 98,
+    "patch_coverage_evidence": [
+      "scripts/post_qc_design.py (98.4%): Missing lines 248-249"
+    ],
+    "python": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "elapsed_seconds": 302.851,
+    "started_at": "2026-12-10T03:34:49.563693+00:00",
+    "completed_at": "2026-12-10T03:39:52.414691+00:00",
+    "privacy_job_status": "success",
+    "dependency_review": "skipped_on_push",
+    "pr_only_native_hook_replay": "skipped_on_push; actual staged replay retained in prior premerge review",
+    "official_owner_device_accepted": false
+  },
+  "publisher": {
+    "run_id": 48465386871,
+    "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48465386871",
+    "event": "push",
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "strict_gate": {
+      "schema_version": 1,
+      "status": "passed",
+      "source_revision": "1e5a69bf63b6ec3cd36975b0fcd0a9a714f59e65",
+      "strict_workflow_id": 426826710,
+      "strict_run_id": 48465386853,
+      "strict_run_attempt": 1,
+      "strict_status": "completed",
+      "strict_conclusion": "success",
+      "polls": 17,
+      "elapsed_seconds": 334.001,
+      "scientific_admission": false
+    },
+    "plan_sha256": "59479272fabbb521a71b5e76532392135d916e7de71f74e221bec3e735a49257",
+    "inventory_sha256": "8631c13d253e6f568c28536b53bc70f275422538ff853b742d564af6c60c0c8e",
+    "hub_revision": "6c44105715df65be0069a5ac9ec5ee83071e2143",
+    "registration_count": 22,
+    "all_exact_main_registration_ids_manifest_paths_hashes_and_consumer_lists_match": true,
+    "all_declared_object_sizes_hashes_and_remote_observations_match": true,
+    "all_immutable_revision_bindings_match": true,
+    "publication_status_counts": {
+      "already_published_verified": 18,
+      "remote_verified": 4
+    },
+    "inventory_status_counts": {
+      "remote_verified": 22
+    },
+    "declared_object_entries": 176,
+    "remote_verification_entries": 197,
+    "extra_remote_entries_explanation": "21 retained publication manifests; legacy metadata subset has no extra publication-manifest object.",
+    "per_object_verification_methods": {
+      "download_sha256": 149,
+      "lfs_sha256": 48
+    },
+    "historical_git_blob_sha1_verifications": 0,
+    "current_hub_revision_release_count": 18,
+    "explicit_historical_revision_reuse_count": 4,
+    "publication_action": "All 22 registered releases were already present and freshly verified; no new original-source acquisition is asserted.",
+    "arrival_receipts": [
+      {
+        "release_id": "2026-12-08-catalogue-refresh",
+        "status": "downloaded_verified",
+        "manifest_sha256": "6c09eee1f8275469832b7340117cca6dbc0448d8841418ade0af7c801e723428",
+        "consumer_stages": [
+          "CatalogueAudit"
+        ]
+      },
+      {
+        "release_id": "2026-12-08-t07-synthetic",
+        "status": "downloaded_verified",
+        "manifest_sha256": "71c35365b0701a9cd837d648fd7fb73444b1b4eaeb477fd038bd7cfe458808aa",
+        "consumer_stages": [
+          "T07Receiving"
+        ]
+      }
+    ],
+    "expanded_35_catalogue_status": "already_published_verified"
+  },
+  "reused_engineering_output": {
+    "analysis_id": "eae0c13592bcd85aebf3ca09a9f4f5991050fc854fa97cdbca1079391a968766",
+    "status": "already_published_verified",
+    "hub_revision": "6c44105715df65be0069a5ac9ec5ee83071e2143",
+    "prefix": "gold/experiments/reviewed-inputs-engineering-loop-20261208/eae0c13592bcd85aebf3ca09a9f4f5991050fc854fa97cdbca1079391a968766",
+    "original_source_revision": "7f8f9cc63ec4225eb4b04e94ffff4b384be23af1",
+    "run_id": "sha256:1d83a71172ceeeda841a4e11d923fc7bc0639f0f4d816438069bd25da91842b9",
+    "manifest_sha256": "21332476720994e1ee74e1c4c1c76b0c0a54ddb97ed9bae8f88f91f9559e0575",
+    "result_sha256": "9aff93bd5013a78add40d7ae73b88058fbd0fb66cb3865c09dee4e3807c2052d",
+    "input_receipts_sha256": "926e61f356bd937daa6a6d7f55bc545664a7d26537140c1fe17259b044f8d2a7",
+    "manifest_downloaded_and_hash_matched": true,
+    "independently_downloaded_output_objects": 19,
+    "independently_downloaded_output_bytes": 449756,
+    "all_output_object_sizes_and_sha256_match_manifest": true,
+    "current_fixed_adapter_code_hashes_and_plan_match_reused_output": true,
+    "registered_cells": 166,
+    "counts": {
+      "failed": 0,
+      "held": 164,
+      "passed": 2
+    },
+    "passed_adapters": [
+      "catalogue-metadata-audit",
+      "t07-synthetic-native-receiving"
+    ],
+    "execution_status": "partial",
+    "scientific_status": "not_assessed",
+    "scientific_admission": false,
+    "interpretation": "The successful publisher reused the validated existing engineering result. Its completion eligibility means zero failed cells while all 164 held cells remain retained. It is not a fresh scientific run or admission of those held cells."
+  },
+  "artifacts": [
+    {
+      "id": 16363412715,
+      "run_id": 48465386853,
+      "size_bytes": 291337,
+      "sha256": "bbe157cc2a58d8ee68eed5ea43dac0fcc98bf61fa9c9af8d0f80e8f9a2bf3f05",
+      "zip_members": 62,
+      "crc_and_unique_members_verified": true,
+      "local_file": "pr189-main-strict-48465386853.zip"
+    },
+    {
+      "id": 16363138438,
+      "run_id": 48465386871,
+      "size_bytes": 376,
+      "sha256": "1460bba0e53b88268c61c9cf95c0bbf34d128725ceeb84383ea2df550b170ad8",
+      "zip_members": 1,
+      "crc_and_unique_members_verified": true,
+      "local_file": "pr189-main-publisher-gate-48465386871.zip"
+    },
+    {
+      "id": 16363097905,
+      "run_id": 48465386871,
+      "size_bytes": 29956,
+      "sha256": "193a7947c19ed4e7976d3027aeea741d73958aab4b92e0bb0bade6fa745a60af",
+      "zip_members": 6,
+      "crc_and_unique_members_verified": true,
+      "local_file": "pr189-main-publisher-48465386871.zip"
+    }
+  ],
+  "prior_review": {
+    "json": "pr189-independent-review-v2-2026-12-10.json",
+    "json_sha256": "270362bb209e669647387740f3640b34295e64b703787a3e96f62158253f35f5",
+    "historical_pending_cutoff_preserved": true,
+    "resolution": "This later receipt resolves receiving-main pending at the earlier review cutoff; it does not rewrite premerge staged-hook evidence or historical publication verification methods."
+  },
+  "supporting_files": [
+    {
+      "name": "pr189-main-github-metadata-2026-12-10.json",
+      "sha256": "aa22579dc86176c57bb7145b70b29cd744abea4d2ffa5056a182dc02714f7771"
+    },
+    {
+      "name": "pr189-main-registration-comparison-2026-12-10.json",
+      "sha256": "96eae02587e87c1a243e7115a5f4c4743453dc32e529ee33742284e213302008"
+    },
+    {
+      "name": "pr189-main-reused-output-receiving-2026-12-10.json",
+      "sha256": "568a998a0279b7f287a4de9b44dba0112b496bd9c6d8179cdc42a53eafce4944"
+    }
+  ],
+  "limitations": [
+    "This receipt verifies hosted execution artifacts and independently receives the 19 small engineering output objects. The 48 large Hub objects were verified by hosted LFS SHA256; this review did not download those large originals again.",
+    "Historical PR189 reconciliation evidence retains its actual pre-PR187 git-blob checks. The new main publisher inventory separately records 149 download_sha256 and 48 lfs_sha256 verifications.",
+    "The old engineering run preserves its original prospective not_published field; later published_verified Hub receiving is recorded separately, without rewriting the original run.",
+    "The fixed catalogue adapter in this reused run contains the 29-source snapshot. Separate preservation of the expanded 35-source catalogue does not change that adapter result.",
+    "Selected40 private QC is a separate active execution. No current QC result, assay adjudication, clinical interpretation, selected backend acceptance, scientific admission, N1 admission, or owner-device acceptance is asserted here."
+  ],
+  "mutations": {
+    "repository_paths_modified": false,
+    "remote_writes": false,
+    "new_test_runs": false,
+    "private_rows_printed_or_published": false
+  },
+  "scientific_admission": false
+}

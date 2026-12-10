@@ -1,0 +1,11 @@
+# Bounded original methylation preservation - phase 6
+
+10 December 2026. Select 1 exact public original object(s), totaling 5,923,256,320 bytes. The [four-object source and resource review](https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/bronze-large-originals-review-2026-12-10.json) binds all source URLs, original lengths/hashes, prior acquisition and ancillary receiving evidence.
+
+[Official source GSE132181](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE132181). Source-described longitudinal birth/age-7 EPIC measurements from 196 children represented by 392 assays. Related assays are not independent participants. The single non-IDAT member equals the independently received original GPL21145 platform supplement. Retain it only inside the unchanged complete source archive.
+
+Explicit public GEO file listings and retained source-specific public distribution review. No contrary restriction identified. Article licence and specific consent wording are not newly inferred. The [GEO distribution policy](https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html) does not transfer source-owner or manufacturer rights. No blanket relicensing, separate manufacturer mirror or new demographic/clinical linkage. Excluded: GSE132181_metadata.txt.gz, additional pairing/demographic/race/clinical crosswalks, derived predictions and scientific inference. The institutional determination for current use is received.
+
+Use the existing protected-main Trusted Publisher route after current-main Strict and exact-candidate review. With unchanged cache retention, activate this phase only after the preceding large-file phases are immutably published. Alternatively qualify explicit per-release cleanup before activating all phases together. Minimum proposed measured free space after runtime setup is 7,923,256,320 bytes, including a 2,000,000,000-byte operational reserve; actual SDK/cache/disk behavior still requires observation. No full source bodies were downloaded in this review. HEAD responses and original retained hashes are distinct evidence.
+
+Actual publication and immutable read-back remain pending. Source preservation does not execute cohort QC, admit scientific samples, validate paired measurements or freeze N1. Existing failures, source notices, unknowns and scientific holds remain retained.

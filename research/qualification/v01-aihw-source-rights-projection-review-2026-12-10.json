@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "record_type": "independent_source_rights_and_projection_receiving",
+  "review_id": "v01-aihw-aggregate-source-review-2026-12-10",
+  "observed_at": "2026-12-10T04:20:46.866800+00:00",
+  "execution_mode": "One actual independently scoped agent context, /root/design_review, combining source/rights and reproducibility checks. Root acquired the original and authored the projection. No extra reviewers, human legal acceptance or simulated independent panel are asserted.",
+  "source": {
+    "source_page": "https://www.aihw.gov.au/reports/injury/contact-with-animals/data",
+    "report_title": "Contact with animals",
+    "source_page_report_last_updated": "2024-03-13",
+    "source_page_footer_last_updated": "2024-01-16",
+    "source_link": "https://www.aihw.gov.au/getmedia/0085eb50-d268-4c78-961a-ecc7e7aa675b/AIHW-INJCAT-237-Data-tables.xlsx",
+    "canonical_download_url": "https://www.aihw.gov.au/getmedia/0085eb50-d268-4c78-961a-ecc7e7aa675b/aihw-injcat-237-data-tables.xlsx",
+    "http_status": 200,
+    "normal_same_host_redirect": true,
+    "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "download_seconds": 7.149,
+    "download_actor": "/root",
+    "independent_receiving_actor": "/root/design_review",
+    "acquisition": "Complete original bytes received by ordinary HTTPS; this review independently verified those exact retained bytes.",
+    "prior_attempts": "Earlier failed/timed-out retrieval attempts remain in the private historical acquisition receipt; this review does not relabel them successful.",
+    "historical_private_acquisition_receipt_sha256": "59779a29ef01b6088dfd9b0557d3cc1595bea43e9e1b2604f7419266e2dce149"
+  },
+  "package_inspection": {
+    "size_bytes": 169784,
+    "sha256": "55ef1591de30092a741f6de7c19fe4c3765942b1e68328f3cda4d374e9dfe8a5",
+    "unique_zip_members": 57,
+    "zip_crc_verified": true,
+    "hidden_rows": 0,
+    "hidden_columns": 0,
+    "formula_cells": 0,
+    "external_relationships": 0,
+    "vba_or_external_workbook_parts": false,
+    "embedded_logo": {
+      "part": "xl/media/image1.emf",
+      "size_bytes": 686196,
+      "sha256": "e8feccf4672d53c335f1a862ecc78a93779189c15646ffc2d9620f98d7552ace",
+      "drawing": "xl/drawings/drawing1.xml",
+      "title": "logo",
+      "description": "Australian Government. Australian Institute of Health and Welfare"
+    },
+    "worksheet_names": [
+      "Contents",
+      "Table1",
+      "Table2",
+      "Table3",
+      "Table4",
+      "Table5",
+      "Table6",
+      "Table7",
+      "Table8",
+      "Table9",
+      "Table10",
+      "Table11",
+      "Table12",
+      "Table13",
+      "Table14"
+    ],
+    "all_15_sheets_visible": true
+  },
+  "rights": {
+    "copyright_url": "https://www.aihw.gov.au/copyright",
+    "checked_on": "2026-12-10",
+    "basis": "AIHW permits distribution and adaptation of covered downloadable material under CC BY 4.0, with attribution and without endorsement; the stated exclusions and separate notices remain effective.",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "whole_original_public_mirror": "held_embedded_excluded_logo",
+    "private_original_preservation": "received_root_owned",
+    "projection_eligibility": "eligible_bounded_aggregate_derivative_with_notice",
+    "required_modified_attribution": "Based on Australian Institute of Health and Welfare material.",
+    "preserve_source_credits": [
+      "AIHW National Hospital Morbidity Database",
+      "ABS National, state and territory population"
+    ],
+    "no_identified_separate_notice_in_selected_sheet_cells": true,
+    "no_blanket_third_party_relicensing": true
+  },
+  "projection_receiving": {
+    "status": "all_cells_exact",
+    "method": "Independent standard-library OOXML/shared-string/style traversal; did not import or call the projection producer.",
+    "total_cells": 1366,
+    "by_sheet": {
+      "Table1": 51,
+      "Table2": 330,
+      "Table3": 129,
+      "Table4": 80,
+      "Table5": 71,
+      "Table6": 184,
+      "Table7": 280,
+      "Table8": 181,
+      "Table9": 40,
+      "Table10": 20
+    },
+    "numeric_cells": 1025,
+    "string_cells": 341,
+    "suppression_cells": 25,
+    "all_suppression_literals_preserved": true,
+    "all_order_identity_type_literal_and_number_formats_match": true,
+    "duplicates_missing_or_extra_csv_rows": false,
+    "included_sheets": [
+      "Table1",
+      "Table2",
+      "Table3",
+      "Table4",
+      "Table5",
+      "Table6",
+      "Table7",
+      "Table8",
+      "Table9",
+      "Table10"
+    ],
+    "no_formula_evaluation_or_numeric_conversion": true,
+    "source_sha256": "55ef1591de30092a741f6de7c19fe4c3765942b1e68328f3cda4d374e9dfe8a5",
+    "projection_sha256": "65e5d6a91dd70324223b734247a98312a46554a348d69df8806a22be19a8b349",
+    "producer_sha256": "d8513d27be9d89561c837cb591851dc084fdfecc92f45a44c33731cd6fb5fcdf",
+    "producer_receipt_sha256": "1ee742a71e9efaa7d9d2bbd46d06ae400b7b1ffe9f1c5c497a2eff7d62f6a86e",
+    "file": "aihw-animals-2021-22-aggregate-cells.csv",
+    "size_bytes": 46195,
+    "producer_file": "project_aihw_aggregates.py",
+    "producer_receipt_file": "aihw-aggregate-projection-receipt.json",
+    "producer_receipt_pending_review_preserved_as_history": true,
+    "omitted": [
+      "Contents",
+      "Table11",
+      "Table12",
+      "Table13",
+      "Table14",
+      "all embedded images and drawings",
+      "metadata/custom XML and relationships",
+      "formatting except each cell number-format identity"
+    ],
+    "value_scope": "Populated source cells only; this is lossless for their literal values and recorded number formats, not a lossless copy of workbook layout or binary content.",
+    "required_readme": [
+      "AIHW modified-material attribution and CC BY 4.0 link",
+      "Official original URL/SHA256 and format-only transformation",
+      "Retained NHMD and ABS source credits",
+      "Original-workbook references for omitted Contents/Table14",
+      "Original whole-file logo hold; aggregate-only/no-inference scope"
+    ]
+  },
+  "primary_technical_notes_url": "https://www.aihw.gov.au/reports/injury/contact-with-animals/contents/technical-notes",
+  "findings": [
+    {
+      "id": "F01",
+      "role_ids": [
+        "R06"
+      ],
+      "status": "resolved",
+      "finding": "Exact original identity and complete OOXML package verified; no hidden sheets/rows/columns, formulas, VBA or external relationships observed.",
+      "evidence": [
+        "source",
+        "package_inspection"
+      ]
+    },
+    {
+      "id": "F02",
+      "role_ids": [
+        "R06"
+      ],
+      "status": "held",
+      "finding": "The unchanged workbook embeds the AIHW logo. The current AIHW CC BY terms expressly exclude that asset; no separate logo/incorporated-original allowance was established. Hold the whole-file public mirror while preserving the received original privately.",
+      "evidence": [
+        "package_inspection.embedded_logo",
+        "https://www.aihw.gov.au/copyright"
+      ]
+    },
+    {
+      "id": "F03",
+      "role_ids": [
+        "R06"
+      ],
+      "status": "resolved",
+      "finding": "The checked Table1\u2013Table10 cell projection excludes the logo/artwork and Table11\u2013Table14 classification mappings. No separate copyright/licence or third-party ownership notice was found in the selected sheet cells. Bounded CC BY derivative eligibility is supported with the required notice; excluded artwork and standalone codebook rights are not granted.",
+      "evidence": [
+        "rights",
+        "projection_receiving"
+      ]
+    },
+    {
+      "id": "F04",
+      "role_ids": [
+        "R05"
+      ],
+      "status": "resolved",
+      "finding": "Independent OOXML extraction exactly matched every one of 1366 populated CSV cells, in order, including literal values, types, coordinates and recorded number formats; no omissions, duplicates or added rows.",
+      "evidence": [
+        "projection_receiving"
+      ]
+    },
+    {
+      "id": "F05",
+      "role_ids": [
+        "R05",
+        "R06"
+      ],
+      "status": "resolved",
+      "finding": "All 25 literal n.p. markers, including trailing spaces, remain unchanged. Retained Table3 A18 and Table8 A29 reference omitted Table14; explain these and navigation references as links to the original, without rewriting source notes.",
+      "evidence": [
+        "Table3!A18",
+        "Table8!A29",
+        "Table7!A56",
+        "projection_receiving"
+      ]
+    },
+    {
+      "id": "F06",
+      "role_ids": [
+        "R06"
+      ],
+      "status": "resolved",
+      "finding": "The measure is aggregate injury hospitalisations/estimated index injury cases under AIHW exclusions. It is not unique people, a supplied event-level dataset or an unfiltered separation count. One person may contribute multiple incidents; preserve the published unit and source denominators.",
+      "evidence": [
+        "https://www.aihw.gov.au/reports/injury/contact-with-animals/contents/technical-notes"
+      ]
+    }
+  ],
+  "strongest_alternative_explanation": "A whole-workbook publication might have separate permission that includes its embedded logo; no such allowance was observed. The explicit logo exclusion therefore remains controlling for this original-file public mirror, while the checked value-only projection avoids that asset.",
+  "attempted_falsification": [
+    "Inspected every sheet state and XML row/column visibility, formulas, external relationships, media/drawing metadata and all selected-sheet textual notices.",
+    "Compared every projected populated cell and number format independently rather than relying on the producer receipt or sampling a few rows.",
+    "Checked the official technical notes to distinguish aggregate injury-case measures from people, episodes and supplied event-level records."
+  ],
+  "decision": {
+    "original_acquisition": "complete",
+    "unchanged_original_public_preservation": "held_for_identified_logo_scope",
+    "value_projection_receiving": "passed",
+    "bounded_projection_rights": "eligible_with_specified_notice",
+    "actual_publication": "not_performed_by_this_review",
+    "clinical_event_processing": false,
+    "scientific_admission": false,
+    "new_institutional_permission_required": false
+  },
+  "decision_impact": "Proceed with the exact checked aggregate projection and required notice through the existing V01 release route. Keep the logo-bearing original private and officially linked. No patient-level acquisition, event linkage or scientific admission follows.",
+  "limitations": [
+    "No separate logo permission or full ICD-AM codebook rights were obtained or assumed.",
+    "Only the actual CSV candidate and its recipe/receipt hashes are accepted here. Root owns the README/NOTICE, manifest registration, protected qualification and immutable publication receiving.",
+    "No suppression reconstruction, numerical recalculation, added joins, disease-effect analysis or selected40 QC outputs were accessed."
+  ]
+}

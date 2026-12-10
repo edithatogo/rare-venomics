@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "record_type": "actual_private_initial_post_qc_design_review",
+  "observed_on": "2026-12-10",
+  "timezone": "Australia/Brisbane",
+  "source_revision": "fe7873cb8fd719603496b26f3543a576d923030c",
+  "execution_mode": "actual_private_execution_not_public_hosted",
+  "receiver": {
+    "python_version": "3.15.2",
+    "script_sha256": "c867516c5b13435e9212b4bd5c280c679c8b98439fb0c8fdf8332749ddcfa799"
+  },
+  "input_sha256": {
+    "adjudication": "236d82d49f90fb763f5c7a3d960f112ebb3d5d5c86c6c5d3c205c7e960f04bac",
+    "integrity": "61f7e909fbf0e7fe752e58bbec15278cfac2658f1c7954ab465872fd0f303b81",
+    "manifest": "c620c6da1ababa074154a38e7a7bef02400aab2e82a9155830d44624f4aca826",
+    "qc": "717f2be14d6789434913969d270d8828fdaa3fa59a70650f258b93dfc28457d1",
+    "source": "3eea2866ff4aff423e26b41a43cfe9e9a0b06df78270fc9e4700fc4e552e3a07"
+  },
+  "private_receipt": {
+    "bytes": 2981,
+    "sha256": "46f31beedb1129fac9742c8d63f23adfa035701bc14cf05b80047ae22b35faff"
+  },
+  "observed_results": {
+    "status": "held",
+    "process_exit_code": 2,
+    "exit_meaning": "Completed structural review; at least one required design gate is held.",
+    "studies_reviewed": 2,
+    "selected_assays": 40,
+    "retained_for_subsequent_review": 23,
+    "held_assays": 17,
+    "excluded_assays": 0,
+    "studies_ready_for_primary_receiving": 0
+  },
+  "scope": "Initial adjudication is frozen separately. This receipt records actual structural review, with no effect estimates or change to assay decisions. The independent control-signal review does not receive design-consequence details.",
+  "limitation": "Unresolved assay holds and structural design requirements remain before matrix receiving. Any later authoritative adjudication or receiver code change requires a separately bound design receipt.",
+  "scientific_admission": false,
+  "sample_admission": false,
+  "n1_frozen": false,
+  "disease_effects_fitted": false
+}
