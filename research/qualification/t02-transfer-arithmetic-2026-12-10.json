@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "scope": "invented probability/effect vectors only; no actual cohort inference",
+  "status": "passed",
+  "observed_at_utc": "2026-12-10T05:55:57.449246+00:00",
+  "consumer_sha256": "7d423a280f910bfe3973712ceafce97e6d006fbcd96b0637b13a16526832a518",
+  "probabilities": 408966,
+  "random_seed": 20261210,
+  "explicit_zero_one_and_tie_cases": true,
+  "independent_reference": "scipy.stats.false_discovery_control(method=bh), pearsonr and spearmanr",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "absolute_arithmetic_bound": 1e-12,
+  "max_bh_absolute_difference": 2.220446049250313e-16,
+  "correlation_comparisons": [
+    {
+      "pairs": 4,
+      "pearson_absolute_difference": 0.0,
+      "spearman_absolute_difference": 0.0
+    },
+    {
+      "pairs": 5,
+      "pearson_absolute_difference": 0.0,
+      "spearman_absolute_difference": 1.1102230246251565e-16
+    },
+    {
+      "pairs": 5,
+      "pearson_absolute_difference": 2.220446049250313e-16,
+      "spearman_absolute_difference": 0.0
+    }
+  ],
+  "elapsed_seconds": 1.0974406509994878,
+  "R_execution_claimed": false,
+  "new_disease_effects_fitted": false,
+  "clinical_or_scientific_admission": false,
+  "python_boundary_tests": {
+    "count": 12,
+    "passed": 12,
+    "python": "3.15.2",
+    "scope": "Invented frozen receipt chains using explicitly labelled process doubles; does not claim R execution."
+  },
+  "branch_aware_consumer_coverage": {
+    "percent": 98,
+    "statements": 141,
+    "missed": 2,
+    "branches": 50,
+    "partial_branches": 2
+  },
+  "type_check": {
+    "pyright_errors": 0,
+    "pyright_warnings": 0
+  },
+  "test_source_sha256": "bbe5e6bfa6049ddb0bfc29a0d7e61eae78bc9da552cce2ef333831bed88e2e75"
+}

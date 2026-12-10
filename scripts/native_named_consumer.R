@@ -1,4 +1,5 @@
-# Native named TSV exchange. Fitting remains restricted to synthetic sample axes.
+# Native named TSV exchange. The historical fitting entry retains synthetic sample axes.
+# A separate admission/N1 entry may call the shared numeric engine after its own checks.
 # The separate private HM450 candidate entry validates input/families only; no inference.
 atlas_sha256 <- function(path) {
     stopifnot(length(path)==1L,file.exists(path),!dir.exists(path))
@@ -166,15 +167,19 @@ atlas_candidate_audit <- function(study) {
 }
 
 atlas_fit_family <- function(Y,X) {
+    # Preserve the historical synthetic entry. Admission is a separate boundary.
+    atlas_ids(colnames(Y))
+    atlas_ids(rownames(X))
+    atlas_fit_family_core(Y,X)
+}
+
+atlas_fit_family_core <- function(Y,X) {
     # Separate whole-family native fits; no chunk-wise moderation or BH.
     stopifnot(is.matrix(Y),is.matrix(X),nrow(Y)>0L,is.numeric(Y),is.numeric(X),
         !is.null(rownames(Y)),!anyDuplicated(rownames(Y)),
         !is.null(colnames(Y)),identical(colnames(Y),rownames(X)),
         !anyDuplicated(colnames(Y)),"case" %in% colnames(X),all(is.finite(X)),
         all(is.finite(Y)|is.na(Y)),!any(is.nan(Y)))
-    # Candidate qc-* axes must reject before any numerical fit. Region IDs remain supported.
-    atlas_ids(colnames(Y))
-    atlas_ids(rownames(X))
     for (i in seq_len(nrow(Y))) {
         keep <- is.finite(Y[i,])
         stopifnot(sum(keep)-ncol(X)>=5L,qr(X[keep,,drop=FALSE])$rank==ncol(X))
@@ -206,18 +211,24 @@ atlas_reference_has_duplicate_anchor <- function(features) {
 
 atlas_common_regions <- function(discovery,replication,frozen_path,frozen_sha256) {
     stopifnot(identical(discovery$scope,"synthetic_only"),
-        identical(replication$scope,"synthetic_only"),
-        length(intersect(discovery$samples$sample,replication$samples$sample))==0L,
+        identical(replication$scope,"synthetic_only"))
+    atlas_common_regions_core(discovery,replication,frozen_path,frozen_sha256,
+        atlas_ids,atlas_ids)
+}
+
+atlas_common_regions_core <- function(discovery,replication,frozen_path,frozen_sha256,
+        feature_ids,sample_ids) {
+    stopifnot(length(intersect(discovery$samples$sample,replication$samples$sample))==0L,
         atlas_sha256(frozen_path)==frozen_sha256)
     frozen <- atlas_read_tsv(frozen_path)
     stopifnot(atlas_sha256(frozen_path)==frozen_sha256,
         identical(names(frozen),c("region","probe")))
-    atlas_ids(frozen$probe)
+    feature_ids(frozen$probe)
     d <- discovery$features
     r <- replication$features
-    dprimary <- setdiff(atlas_feature_families(discovery)$primary,
+    dprimary <- setdiff(atlas_checked_families(discovery,feature_ids,sample_ids)$primary,
         d$probe[atlas_reference_has_duplicate_anchor(d)])
-    rprimary <- setdiff(atlas_feature_families(replication)$primary,
+    rprimary <- setdiff(atlas_checked_families(replication,feature_ids,sample_ids)$primary,
         r$probe[atlas_reference_has_duplicate_anchor(r)])
     di <- match(frozen$probe,d$probe)
     stopifnot(!anyNA(di),all(frozen$probe %in% dprimary),
@@ -265,8 +276,8 @@ atlas_common_regions <- function(discovery,replication,frozen_path,frozen_sha256
         replication_manifest_sha256=replication$manifest_sha256)
 }
 
-# Full precision, explicit identity columns and no overwrite.  Used only on
-# the generated synthetic results while the clinical route is held.
+# Full precision, explicit identity columns and no overwrite. The calling
+# boundary determines whether these are invented qualification or admitted outputs.
 atlas_write_result <- function(x,path) {
     stopifnot(is.data.frame(x),length(path)==1L,!is.na(path),nzchar(path),
         dir.exists(dirname(path)),!anyDuplicated(names(x)),

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-12-10T05:44:54.555407+00:00",
+  "scope": "Reconcile two actually independent assay-only review contexts and subsequent design execution, without modifying either decision or claiming duplicated assays as people.",
+  "pr194_head": "23ea5fb4d28ecad984b9813e3a626ac918cd700c",
+  "reviewed_private_records": [
+    {
+      "file": "component-adjudication-addendum.json",
+      "bytes": 68414,
+      "sha256": "b86587b01bffe44e9a71ba930929679d058bc2d9c46634a453af2d556c22a65a"
+    },
+    {
+      "file": "component-receiving.json",
+      "bytes": 271267,
+      "sha256": "9384f1cb4ea53e7549b9ee378c746e018f040f0304d9ebbc19bac01f5bc300c6"
+    },
+    {
+      "file": "staining-receiving.json",
+      "bytes": 258443,
+      "sha256": "ef782478c20ed01b41e704176b04305e4c3a46a6d51e361f026691099512660b"
+    },
+    {
+      "file": "post-qc-design-independent-receiving.json",
+      "bytes": 379235,
+      "sha256": "3a849ff18ab81c84fa7fc18e5a4a5385c2a0373f41e6157fe2151beca7f8a8e6"
+    }
+  ],
+  "root_adjudication_sha256": "2c115de664f91c089a923c9a509dcd4ebc7876a3a1d4e75741ef4e1105b3dfb5",
+  "root_design_sha256": "b58b8edaae38fa0a3826af2d11bbc64f93ede4d99d97d3166c5254cf9f646403",
+  "same_source_and_qc_bindings": true,
+  "same_40_unique_assay_decision_assay_only_and_review_flags": true,
+  "same_6_design_summaries_and_all_study_counts": true,
+  "differences": "Narrative evidence and reviewer context differ, so hashes legitimately differ. PR194 received the c867516c design producer; root ran integrated b9bbad7e source. All dispositions and reported designs agree.",
+  "production_choice": "Retain root2c115de6 adjudication already frozen and consumed by all three exact successful private M candidates. PR194b86587b0 is corroborating independent evidence, not substituted into an existing receipt.",
+  "n1_frozen": false,
+  "scientific_admission": false,
+  "disease_effects_fitted": false
+}

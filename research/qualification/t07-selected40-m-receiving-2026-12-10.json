@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "scope": "aggregate actual private M/design/family receiving; no effects",
+  "status": "all_three_models_received_without_inference",
+  "models": [
+    {
+      "model": "primary",
+      "series": "GSE97362",
+      "samples": 22,
+      "features": 408966,
+      "family_counts": {
+        "primary": 385605,
+        "sensitivity": 401271
+      },
+      "candidate_sha256": "b43a6bb5797ee19f8820134104c6b97b924adb5b4cb69a8b8464365ba6c582e1",
+      "manifest_sha256": "6ab170dd209c6547cd7daa7b8ca4059599ad36c0be273c0fea1417cc77fc246c",
+      "native_output_sha256": {
+        "audit.tsv": "58ecfdf29449d8858a7d4d138609b9333b4f70b36cf650db5f58b74860a037b7",
+        "receipt.tsv": "6a5b5f95be59dbd6d12b3c510e2171bd0dc3c29b498e0fa88a33d450b404f877",
+        "session-info.txt": "db41b2223fca9571d0f51cb0f14f270bf526d0c9346740180b206137c5d82c7a"
+      }
+    },
+    {
+      "model": "primary",
+      "series": "GSE116300",
+      "samples": 18,
+      "features": 408966,
+      "family_counts": {
+        "primary": 397004,
+        "sensitivity": 403830
+      },
+      "candidate_sha256": "b43a6bb5797ee19f8820134104c6b97b924adb5b4cb69a8b8464365ba6c582e1",
+      "manifest_sha256": "d1002aef1d36170917e3f368758dc1629b400ef56d1eb77b01f66e77fb01cc82",
+      "native_output_sha256": {
+        "audit.tsv": "3fad515036b542175cf3fadfd2b829ef55079285ef46f99a0a26e474e16c1383",
+        "receipt.tsv": "c73f65dce3ea49c5b3563fee1923e1a12dbc643d4b0b105abc5bbc9438d3940d",
+        "session-info.txt": "db41b2223fca9571d0f51cb0f14f270bf526d0c9346740180b206137c5d82c7a"
+      }
+    },
+    {
+      "model": "array_row",
+      "series": "GSE97362",
+      "samples": 22,
+      "features": 408966,
+      "family_counts": {
+        "primary": 385605,
+        "sensitivity": 400579
+      },
+      "candidate_sha256": "6cec636873e4780a4e9cdace79198a377517c4b9de3f4362077612da18258e41",
+      "manifest_sha256": "b4c8d3c46166118712ce0319c1d3540f59f09dd1eb0208a8977e88353f09d067",
+      "native_output_sha256": {
+        "audit.tsv": "4df43bcd516118b4144d5d91ab1e5a34c0f336533a55d787eb06e913e560ae93",
+        "receipt.tsv": "f8156775d50dab2a76547f55880600cf6107a84aca76019c5ae57a5e184c941e",
+        "session-info.txt": "db41b2223fca9571d0f51cb0f14f270bf526d0c9346740180b206137c5d82c7a"
+      }
+    },
+    {
+      "model": "array_row",
+      "series": "GSE116300",
+      "samples": 18,
+      "features": 408966,
+      "family_counts": {
+        "primary": 397004,
+        "sensitivity": 403652
+      },
+      "candidate_sha256": "6cec636873e4780a4e9cdace79198a377517c4b9de3f4362077612da18258e41",
+      "manifest_sha256": "5d21841b770cf8d929f84fd0afc3fd45eb50ab829a65d6e205ce3deeaf9c513a",
+      "native_output_sha256": {
+        "audit.tsv": "78539972781932ec9a066c257c37c5a5407c80a123d386119ddb46c82b2b1207",
+        "receipt.tsv": "c32a9685afac7b292a06dda6e52bc728e7bb869f15b96a41394c59d298f5ac49",
+        "session-info.txt": "db41b2223fca9571d0f51cb0f14f270bf526d0c9346740180b206137c5d82c7a"
+      }
+    },
+    {
+      "model": "array_row_column",
+      "series": "GSE97362",
+      "samples": 22,
+      "features": 408966,
+      "family_counts": {
+        "primary": 385605,
+        "sensitivity": 400579
+      },
+      "candidate_sha256": "af423028291132e829a01d78e58712f8a07eac5a513df7de4cd9447a69a144b9",
+      "manifest_sha256": "89d3aa004fe490da0ec0db56e95d532b72eab0ae451cd554e00a09ccd85aae74",
+      "native_output_sha256": {
+        "audit.tsv": "88ca899df6d510c58745ff2c30a4c992ae9f8e1778f882044ebe065eed582fc1",
+        "receipt.tsv": "7da17262b701b1998bb5d9bd0e3c244adfd4565a067293b43f7eb78221950af0",
+        "session-info.txt": "db41b2223fca9571d0f51cb0f14f270bf526d0c9346740180b206137c5d82c7a"
+      }
+    },
+    {
+      "model": "array_row_column",
+      "series": "GSE116300",
+      "samples": 18,
+      "features": 408966,
+      "family_counts": {
+        "primary": 397004,
+        "sensitivity": 403188
+      },
+      "candidate_sha256": "af423028291132e829a01d78e58712f8a07eac5a513df7de4cd9447a69a144b9",
+      "manifest_sha256": "fc1f836a87ba56ba70ec19bc4f3eed449c39a7e616d276e9efc0a090ffa5ad22",
+      "native_output_sha256": {
+        "audit.tsv": "97b78d9597dcf49e3f335e51bed27b4a96719d384c11aecfed962067521a854d",
+        "receipt.tsv": "c20d6c581137114e4b8bf86b6e73fd34f416c179f692fa6d2dede1929773f48f",
+        "session-info.txt": "db41b2223fca9571d0f51cb0f14f270bf526d0c9346740180b206137c5d82c7a"
+      }
+    }
+  ],
+  "failed_attempts_retained": [
+    {
+      "attempt": "initial missing timing executable",
+      "exit_code": 127,
+      "native_execution": false
+    },
+    {
+      "attempt": "primary launcher namespace failure",
+      "exit_code": 1,
+      "native_execution": false
+    },
+    {
+      "attempt": "array_row concurrent run",
+      "native_exit_code": 137,
+      "interpretation": "Observed process termination during concurrent runs; root cause not proven. Serial retry passed without changing input or method."
+    }
+  ],
+  "adjudication_sha256": "2c115de664f91c089a923c9a509dcd4ebc7876a3a1d4e75741ef4e1105b3dfb5",
+  "post_qc_design_sha256": "b58b8edaae38fa0a3826af2d11bbc64f93ede4d99d97d3166c5254cf9f646403",
+  "scientific_admission": false,
+  "n1_frozen": false,
+  "disease_effects_fitted": false
+}
