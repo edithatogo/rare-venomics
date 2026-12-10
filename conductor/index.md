@@ -1,13 +1,15 @@
 # Conductor project context
 
-The owner authorises continued bounded implementation, API catalogue and
-GitHub–Hugging Face integration, following implement → review → archive for each
-completed track. Source, numerical, scientific and actual-device acceptance
-remain distinct. The 5 December owner direction establishes free standard public
-GitHub-hosted runners as the default; local qualification is a documented
-exception, not a blanket prerequisite. See [AGENTS.md](../AGENTS.md) for the
-current scope.
+Read [agent instructions](../AGENTS.md), the selected [work
+package](work-packages.json)
+and its deterministic context packet first. Milestone readiness remains in
+[dependencies.json](dependencies.json); [tracks.md](tracks.md) is generated from
+it.
+Current delivery policy is in [workflow.md](workflow.md), domain rules in
+[effective policy](policy/current.md), and historical decisions in
+[policy history](policy/history/README.md).
 
+- [Work-package pilot and acceptance](tracks/t00-work-packages/index.md)
 - [Product](product.md)
 - [Product guidelines](product-guidelines.md)
 - [Technology and data contracts](tech-stack.md)

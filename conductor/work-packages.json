@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/rare-venomics",
+  "packages": [
+    {
+      "id": "WP-MAINT-01",
+      "objective": "Receive the work-package delivery model, deterministic shared context, derived Conductor view and bounded acquisition workflow pilot as one coordinated maintenance candidate.",
+      "status": "held",
+      "milestones": [
+        "T00.context",
+        "T00.strict_code",
+        "A07.operational_maturity"
+      ],
+      "integrator": "root",
+      "branch": "maintenance/work-package-pilot-20261210",
+      "pull_request": 199,
+      "acceptance": [
+        "Current policy is concise and historical bytes preserved with source identities.",
+        "Central contract and exact pinned consumer pass meaningful ownership, evidence, context and failure-mode checks.",
+        "Existing Conductor DAG remains sole readiness authority and scientific status is unchanged.",
+        "Two existing workflows use the qualified common acquisition component; reviewed batch source identities and bounds remain enforced.",
+        "Actual separate contributors and independent reviews are integrated in the same candidate.",
+        "Current candidate hosted native-hook, strict, privacy, dependency and provider checks pass; exact receiving-main is verified.",
+        "Measurements distinguish observed context/code changes from unobserved longitudinal PR/CI savings; reusable policy is adopted centrally."
+      ],
+      "context": [
+        "AGENTS.md",
+        "conductor/workflow.md",
+        "conductor/tracks/t00-work-packages/spec.md",
+        "conductor/tracks/t00-work-packages/plan.md"
+      ],
+      "writers": [
+        {
+          "owner": "policy",
+          "paths": [
+            "AGENTS.md",
+            "GEMINI.md",
+            "conductor/workflow.md",
+            "conductor/policy/current.md",
+            "conductor/policy/history/README.md",
+            "conductor/policy/history/2026-12-10-AGENTS.md.txt",
+            "conductor/policy/history/2026-12-10-workflow.md.txt",
+            "conductor/policy/history/2026-12-10-snapshots.json",
+            "conductor/tracks/t00-work-packages/",
+            "research/ci-plan.md",
+            "conductor/policy/history/2026-12-10-ci-plan.md.txt"
+          ]
+        },
+        {
+          "owner": "acquisition",
+          "paths": [
+            "scripts/acquisition_batch.py",
+            "scripts/tests/test_acquisition_batch.py",
+            "research/acquisition-batches/",
+            ".github/actions/acquisition-runtime/",
+            ".github/workflows/bronze-methylation-intake.yml",
+            ".github/workflows/bronze-platform-reference-check.yml"
+          ]
+        },
+        {
+          "owner": "root",
+          "paths": [
+            "conductor/index.md",
+            "conductor/tracks.md",
+            "conductor/context-engine.json",
+            "conductor/work-packages.json",
+            "conductor/policy/history/tracks-before-work-packages-20261210.txt",
+            "scripts/repo_context.py",
+            "scripts/check_contracts.py",
+            "scripts/bootstrap.py",
+            "scripts/tests/test_repo_context.py",
+            "scripts/tests/test_hosted_bootstrap.py",
+            "scripts/tests/test_verify.py",
+            "research/qualification/work-package-pilot-2026-12-10/"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "execution",
+          "path": "research/qualification/work-package-pilot-2026-12-10/local-qualification.json",
+          "sha256": "8dc69c2dcb50df651b9f82b96c7b665d590e6cde464c48159f5c5103c8fa7809"
+        },
+        {
+          "kind": "execution",
+          "path": "research/acquisition-batches/pilot-2026-12-10/summary.json",
+          "sha256": "4d78d63cbb7da80f42edda527c314e3eb157c49e77c29a5297392871a154fe36"
+        }
+      ],
+      "exclusions": [
+        "Do not edit the numerical gates separately owned by PR188.",
+        "Preserve received PR194 dependency graph, source dispositions, experiment pipeline and registered releases.",
+        "Preserve received PR193 publisher and PR195 private cohort receiver changes.",
+        "Do not edit PR200 publisher delivery paths or independently receive PR197 source evidence.",
+        "Resolve five overlapping control documents with separately owned PR198 before integration; its assurance hold remains unchanged.",
+        "No new scientific admission, data publication, paid execution, scheduler or merge authority.",
+        "Existing public PR scientific/numerical/privacy checks remain required."
+      ]
+    }
+  ]
+}

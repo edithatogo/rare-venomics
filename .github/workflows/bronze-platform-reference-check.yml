@@ -4,6 +4,10 @@ on:
     paths:
       - .github/workflows/bronze-platform-reference-check.yml
       - research/qualification/bronze-platform-ancillary-receiving-2026-12-09.json
+      - research/acquisition-batches/geo-platform.json
+      - scripts/acquisition_batch.py
+      - scripts/tests/test_acquisition_batch.py
+      - .github/actions/acquisition-runtime/action.yml
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,84 +24,15 @@ jobs:
         with:
           persist-credentials: false
       - name: Verify exact independent reference bytes without publishing them
-        shell: bash
-        run: |
-          set -euo pipefail
-          umask 077
-          mkdir -p artifacts/platform-reference
-          python3 - <<'PY'
-          import gzip
-          import hashlib
-          import json
-          import os
-          import tempfile
-          import urllib.request
-          from pathlib import Path
-          from urllib.parse import urlsplit
-
-          raw=Path("research/qualification/bronze-platform-ancillary-receiving-2026-12-09.json").read_bytes()
-          data=json.loads(raw)
-          objects=data["objects"]
-          if len(objects)!=6 or sum(len(x["occurrences"]) for x in objects)!=45:
-              raise ValueError("scope differs from received ledger")
-          receipt={"schema_version":1,"scope":"independent official platform-supplement byte identity",
-              "source_revision":os.environ["GITHUB_SHA"],"run_id":os.environ["GITHUB_RUN_ID"],
-              "ledger_sha256":hashlib.sha256(raw).hexdigest(),"status":"held",
-              "objects":[],"publication":False,"scientific_admission":False}
-          try:
-              with tempfile.TemporaryDirectory(dir=os.environ["RUNNER_TEMP"]) as tmp:
-                  for obj in objects:
-                      item={"name":obj["name"],"platform":obj["platform"],
-                          "expected_bytes":obj["bytes"],"expected_sha256":obj["sha256"],
-                          "occurrences":obj["occurrences"],"status":"failed"}
-                      receipt["objects"].append(item)
-                      try:
-                          name=obj["name"]
-                          platform=obj["platform"]
-                          url=obj["download_url"]
-                          if platform not in ("GPL13534","GPL21145","GPL8490") or Path(name).name!=name:
-                              raise ValueError("unsupported platform reference")
-                          if hashlib.sha256(name.encode()).hexdigest()!=obj["name_sha256"]:
-                              raise ValueError("filename pin differs")
-                          u=urlsplit(url)
-                          expected=f"/geo/platforms/{platform[:-3]}nnn/{platform}/suppl/{name}"
-                          if u.scheme!="https" or u.netloc!="ftp.ncbi.nlm.nih.gov" or u.path!=expected or u.query or u.fragment:
-                              raise ValueError("unexpected source locator")
-                          path=Path(tmp)/name
-                          size=0
-                          sha=hashlib.sha256()
-                          with urllib.request.urlopen(url,timeout=120) as src,path.open("xb") as dest:
-                              if src.geturl()!=url:
-                                  raise ValueError("unexpected source redirect")
-                              while chunk:=src.read(1024*1024):
-                                  size+=len(chunk)
-                                  if size>obj["bytes"]:
-                                      raise ValueError("platform content exceeds expected size")
-                                  sha.update(chunk)
-                                  dest.write(chunk)
-                          item.update(observed_bytes=size,observed_sha256=sha.hexdigest())
-                          if size!=obj["bytes"] or sha.hexdigest()!=obj["sha256"]:
-                              raise ValueError("independent bytes differ")
-                          with gzip.open(path,"rb") as stream:
-                              while stream.read(1024*1024):
-                                  pass
-                          item["status"]="independent_exact_match"
-                          path.unlink()
-                      except Exception as exc:
-                          item["failure_type"]=type(exc).__name__
-                  receipt["matched_objects"]=sum(x["status"]=="independent_exact_match" for x in receipt["objects"])
-                  receipt["matched_occurrences"]=sum(len(x["occurrences"]) for x in receipt["objects"] if x["status"]=="independent_exact_match")
-                  if receipt["matched_objects"]==6:
-                      receipt["status"]="all_exact_matches"
-          finally:
-              Path("artifacts/platform-reference/receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
-          raise SystemExit(0 if receipt["status"]=="all_exact_matches" else 1)
-          PY
+        uses: ./.github/actions/acquisition-runtime
+        with:
+          batch: research/acquisition-batches/geo-platform.json
+          output: artifacts/platform-reference
       - name: Preserve aggregate comparison only
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: platform-reference-${{ github.sha }}
-          path: artifacts/platform-reference/receipt.json
+          path: artifacts/platform-reference/*.json
           if-no-files-found: error
           retention-days: 14

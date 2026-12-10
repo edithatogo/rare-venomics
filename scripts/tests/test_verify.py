@@ -414,11 +414,13 @@ class VerificationContracts(unittest.TestCase):
                 names = "README.md\0data.json\0conductor/dependencies.json\0"
                 with (
                     patch.object(check_contracts, "ROOT", root),
+                    patch.object(check_contracts, "validate_repository") as packages,
                     patch.object(check_contracts.subprocess, "check_output", return_value=names),
                     redirect_stdout(io.StringIO()),
                 ):
                     if scenario == "valid":
                         check_contracts.main()
+                        packages.assert_called_once_with(root)
                     else:
                         with self.assertRaises(ValueError):
                             check_contracts.main()
@@ -542,10 +544,12 @@ class VerificationContracts(unittest.TestCase):
                     patch.object(sys, "argv", arguments),
                     patch.object(bootstrap.subprocess, "run") as execute,
                     patch.object(bootstrap, "install_native") as native,
+                    patch.object(bootstrap, "install_engine") as context_engine,
                     redirect_stdout(io.StringIO()),
                 ):
                     bootstrap.main()
                 native.assert_called_once_with(Path(folder))
+                context_engine.assert_called_once()
                 if native_only:
                     execute.assert_not_called()
                 else:
