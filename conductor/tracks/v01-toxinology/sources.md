@@ -1,8 +1,9 @@
 # V01 — preliminary source and opportunity register (25 November 2026)
 
-Source review is preliminary N0 input, not a completed systematic search, byte
-receipt or admission. No source-level patient overlap has been established. Each
-entry requires exact file/version/rights and field/unit checks where used.
+Source review remains preliminary N0 input, not a completed systematic search
+or scientific admission. Scoped byte and structural receipts now exist for the
+selected public versions below; no patient-level overlap has been established.
+Each source retains its exact file/version/rights and field/unit limits.
 
 1. Source: [Original eAtlas
    release](https://researchdata.edu.au/venomous-jellyfish-database-223-csiro/1356134)
@@ -11,8 +12,11 @@ entry requires exact file/version/rights and field/unit checks where used.
    media compilation; dictionary includes event type, narrative comments,
    hospital, age, site and source context.
 
-   Status / next decision: Metadata observed; obtain bytes and original
-   identifiers.
+   Status / next decision: The [historical public-service
+   projection](../../../research/qualification/v01-eatlas-event-source-2026-12-10.json)
+   is received: 265 records/48 fields with source identifiers. The original
+   October2017 workbook bytes remain unrecovered; source keys do not establish
+   unique people/events or original narrative precision.
 
 2. Source: [Expanded eAtlas
    record](https://eatlas.org.au/data/uuid/16904861-53e6-4123-a7bb-781f2429629f),
@@ -23,9 +27,11 @@ entry requires exact file/version/rights and field/unit checks where used.
    in underlying database, some not cleared. Expanded metadata describes
    1883–2017.
 
-   Status / next decision: Direct catalogue returned HTTP 403 in this review; no
-   CSV bytes or actual source counts. Verify difference against original
-   release.
+   Status / next decision: Ordinary public access has received the exact
+   expanded archive and its CSV: 1,081 records/51 fields. The historical service's
+   265 identifiers all occur here, with 816 additional identifiers. These versions
+   are not independent cohorts; clinical-unit QC and the original-workbook byte
+   comparison remain open. The earlier 403 is retained as a historical attempt.
 
 3. Source: [OBIS](https://obis.org/dataset/a70a7d6c-3e01-4891-9530-1f2e3a283dab)
 
@@ -41,8 +47,13 @@ entry requires exact file/version/rights and field/unit checks where used.
    Verified or candidate scope: Prior R analysis using a Queensland extract,
    dates and locations; some underlying inputs not cleared.
 
-   Status / next decision: Reconcile published model/inputs and release overlap;
-   benchmark, not automatic novelty.
+   Status / next decision: Exact public code/README provenance is received in
+   the [source-version receipt](../../../research/qualification/v01-eatlas-event-source-2026-12-10.json).
+   Its separate `VJD_records_EXTRACT_20180802_QLD.csv` input remains unreleased
+   under the catalogue's stated additional-permission condition. Catalogue
+   CC BY3.0 AU versus README CC BY4.0 licensing is unresolved; no code execution
+   or redistribution is claimed, and the acquired public extract is not assumed
+   equivalent.
 
 5. Source: [Little and Mulcahy
    1998](https://www.mja.com.au/journal/1998/169/11/years-experience-irukandji-envenomation-far-north-queensland)
@@ -77,7 +88,10 @@ entry requires exact file/version/rights and field/unit checks where used.
    utilisation.
 
    Status / next decision: Public aggregate sources versus governed event-level
-   access must be distinguished; no request or linkage performed.
+   access remain distinct; no request or linkage performed. The AIHW Contact with
+   animals 2021–22 workbook is privately received, and its reviewed table-only
+   projection was published under PR #194 and verified in [PR #200 receiving](../../../research/qualification/pr200-main-publication-independent-receiving-2026-12-10.json).
+   The logo-bearing original remains outside public mirroring.
 
 9. Source: [VenomSeq
    GSE126575](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE126575)
@@ -128,7 +142,8 @@ Toxicon/Toxicon: X, methods/resource journals only if distinct. Report new
 contributions with relevant reproduction, uncertainty and negative results.
 Recheck N0/N1/N2/N3 rather than asserting absence of prior work.
 
-Updated intake: [programmatic bibliographic retrieval and aggregate metadata
+Historical 25 November intake: [programmatic bibliographic retrieval and
+aggregate metadata
 release](acquisition.md). Original 2017 catalogue reviewed, public-source
 attribution retained; expanded direct endpoint returned HTTP 403 on 25 November.
 AIHW benchmark 91 Irukandji hospitalisations and 121 all jellyfish

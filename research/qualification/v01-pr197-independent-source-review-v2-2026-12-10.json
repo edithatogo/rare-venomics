@@ -1,0 +1,233 @@
+{
+  "adversarial_findings": [
+    "Attempted to falsify source identity by independent ZIP/CSV hashing and CRC validation.",
+    "Tested whether the historical and expanded counts could be independent cohorts; exact source-key overlap refutes that interpretation.",
+    "Compared literal coverage against the original cells without inferring positive findings or clinical completeness.",
+    "Confirmed that code and source licences differ and the forecasting input cannot be silently replaced by these public versions."
+  ],
+  "attempted_falsification": "Independent rehash/CRC, strict encoding round trips, exact header/row-width/key counts, all declared literal-coverage predicates, exact service response identity, source-key intersection and primary-source licence comparison.",
+  "candidate_revision": {
+    "base": "2774763f569f4fcfb0026cac12739c381834b149",
+    "head": "2fa06f896aabfa714ddf7e8890f2e4c826d9270b",
+    "observed_merge_commit": "bfd162669696fc4ea845ff0b5d13f53be1eb0ef3",
+    "observed_merge_time_utc": "2026-12-10T06:51:45Z",
+    "review_completion_after_observed_merge": true
+  },
+  "decision": {
+    "blocking_findings": 0,
+    "clinical_or_forecasting_effects_fitted": false,
+    "n1_frozen": false,
+    "rights_discrepancy_scope": "existing forecasting-code redistribution question, not a new generic source-use gate",
+    "scientific_admission": false,
+    "source_receiving": "accepted"
+  },
+  "decision_impact": "Closes independent structural source receiving for the two V01 records. Does not admit clinical comparison, forecasting, narrative extraction or public raw-row redistribution.",
+  "evidence": {
+    "actual_http": {
+      "attempt": 1,
+      "authentication": "none",
+      "bytes": 137849,
+      "completed_at_utc": "2026-12-10T06:54:23.115666+00:00",
+      "content_type": "text/csv;charset=UTF-8",
+      "final_url": "https://maps.eatlas.org.au/maps/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=nesp2%3AAU_NESP-TWQ-2-2-3_CSIRO_Venomous-Jellyfish-DB&outputFormat=csv&count=266",
+      "maximum_response_bytes": 1000000,
+      "sha256": "1434a0b6c68b4295b0787624c30bf3bc7381a31f0a7de916461b1b4d36a26946",
+      "started_at_utc": "2026-12-10T06:54:10.551621+00:00",
+      "status": 200,
+      "url": "https://maps.eatlas.org.au/maps/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=nesp2%3AAU_NESP-TWQ-2-2-3_CSIRO_Venomous-Jellyfish-DB&outputFormat=csv&count=266"
+    },
+    "aggregate_checks": {
+      "expanded_archive": {
+        "CRC": "passed",
+        "bytes": 1391675,
+        "files": 16,
+        "members": 17,
+        "sha256": "0e6964eebcf4afe5296ddf1afdff60a7ea314d11065a71a3f51f40a34b469515",
+        "unique_members": true
+      },
+      "expanded_csv": {
+        "all_declared_literal_coverage_counts_match": true,
+        "bytes": 523416,
+        "columns": 51,
+        "event_types": {
+          "salp": 7,
+          "specimen": 61,
+          "sting": 1013
+        },
+        "irregular_rows": 0,
+        "literal_coverage_counts_checked": 90,
+        "lossless_cp1252": true,
+        "rows": 1081,
+        "sha256": "df52a028be50de80035cfceda427716b56c0ffaaeb4caa65606a77b44af7f61d",
+        "unique_nonblank_source_record_keys": 1081
+      },
+      "historical_service_csv": {
+        "bytes": 137849,
+        "columns": 48,
+        "event_types": {
+          "salp": 1,
+          "specimen": 36,
+          "sting": 228
+        },
+        "irregular_rows": 0,
+        "lossless_utf8": true,
+        "maximum_reference_literal_length": 254,
+        "rows": 265,
+        "sha256": "1434a0b6c68b4295b0787624c30bf3bc7381a31f0a7de916461b1b4d36a26946",
+        "unique_nonblank_source_record_keys": 265
+      },
+      "original_unchanged_after": true,
+      "source_terms": {
+        "attribution_3_0_australia_present": true,
+        "exact_archive_member_received": true,
+        "metadata_accompaniment_present": true,
+        "metadata_sha256": "c6faa30126644d587f2a7a9c418b5da67d88389b83a4450c148c2be74954fb0e",
+        "no_direct_marketing_present": true,
+        "privacy_condition_present": true,
+        "required_source_acknowledgement_present": true,
+        "unreleased_source_scope_preserved": true,
+        "warranty_disclaimer_present": true
+      },
+      "source_version_key_overlap": {
+        "expanded_only_record_identifiers": 816,
+        "expanded_source_records": 1081,
+        "historical_only_record_identifiers": 0,
+        "historical_source_records": 265,
+        "shared_record_identifiers": 265
+      }
+    },
+    "exact_files": {
+      "research/qualification/v01-eatlas-event-source-2026-12-10.json": {
+        "bytes": 14093,
+        "git_blob": "d50f6fde9e4bb35e1df34b51f7ecd364f974ad44",
+        "sha256": "eb81cf3ad1eb290dcb81eb8ff16c399786201f696ae6d61f94d2be21b5137531"
+      },
+      "research/qualification/v01-eatlas-event-source-2026-12-10.md": {
+        "bytes": 7446,
+        "git_blob": "5a63d0c92f2e82e620c0cddd8da65ae8a9746d34",
+        "sha256": "6d84f87a9c6c44df854c71cef76a81b66d49af858cfd6e88fe99c12c781be3c0"
+      }
+    },
+    "forecast_source": {
+      "analysis_script_git_blob": "75cf833afc06992ef1f67964864fe3d6af06b654",
+      "executed": false,
+      "file_count": 2,
+      "named_unbundled_inputs_confirmed": true,
+      "readme_git_blob": "4d381adf6b37d3cbfc92110580c94f50ca5f7b1e",
+      "readme_sha256": "1426d4175dea5e99c4b957a1cdb1e43dd912159bf9ae407d8fbaf363f3299217",
+      "tree_complete": true,
+      "tree_sha": "0577ea59951f4babe3f35301e6be792c34ddb1d5"
+    },
+    "independent_receiving": {
+      "actual_exit_code": 0,
+      "bytes": 3194,
+      "completed_at_utc": "2026-12-10T06:54:23.131487+00:00",
+      "receiver_sha256": "53ab24d54859b6fe13254742f328c3a018f22528361f95dea7006c55e97b2359",
+      "sha256": "a5d61c23f753456ff8ce4700315ab82c35719f246b2f63c7965046b3c36b4dd1",
+      "started_at_utc": "2026-12-10T06:54:10.486580+00:00"
+    },
+    "official_web_receipt_sha256": "b47813a71798a0adcbc8c7bbb45ffa2dd2566b239b84074b292f6096677547a3",
+    "primary_urls": [
+      "https://researchdata.edu.au/venomous-jellyfish-database-223-csiro/1356134",
+      "https://researchdata.edu.au/r-code-analysis-223-csiro/1360980",
+      "https://github.com/eatlas/NESP-TWQ-2.2.3_Jellyfish-early-warning/tree/0577ea59951f4babe3f35301e6be792c34ddb1d5"
+    ]
+  },
+  "execution_mode": "actual independent single agent context; no simulated panel",
+  "findings": [
+    {
+      "claim_or_check": "Exact original archive and CSV identity",
+      "evidence": [
+        "exact candidate files",
+        "independent source receiving receipt",
+        "bound official source metadata as specified"
+      ],
+      "id": "V01-01",
+      "interpretation": "Receive the structural acquisition facts at the exact candidate.",
+      "observation": "ZIP and CSV hashes, sizes, member counts/CRC, 51 fields and all 90 literal-coverage counts match.",
+      "recommended_action": "Receive the structural acquisition facts at the exact candidate.",
+      "role_id": "R05",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Independent historical service receiving",
+      "evidence": [
+        "exact candidate files",
+        "independent source receiving receipt",
+        "bound official source metadata as specified"
+      ],
+      "id": "V01-02",
+      "interpretation": "Receive the service projection as its own artifact; do not infer original workbook or narrative byte identity.",
+      "observation": "Fresh bounded unauthenticated HTTP 200 response exactly matches the candidate 137849-byte SHA256 and 265-row/48-field structure.",
+      "recommended_action": "Receive the service projection as its own artifact; do not infer original workbook or narrative byte identity.",
+      "role_id": "R05",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Unit and source-version denominator",
+      "evidence": [
+        "exact candidate files",
+        "independent source receiving receipt",
+        "bound official source metadata as specified"
+      ],
+      "id": "V01-03",
+      "interpretation": "Preserve source-record units and overlap; do not add counts or claim independent clinical cohorts.",
+      "observation": "All 265 historical source keys overlap the 1081-row expanded source; 816 expanded-only keys.",
+      "recommended_action": "Preserve source-record units and overlap; do not add counts or claim independent clinical cohorts.",
+      "role_id": "R04",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Source conditions and forecasting licence discrepancy",
+      "evidence": [
+        "exact candidate files",
+        "independent source receiving receipt",
+        "bound official source metadata as specified"
+      ],
+      "id": "V01-04",
+      "interpretation": "Keep the discrepancy and separate forecasting input scope explicit. This does not block the reviewed structural records; no code redistribution interpretation or model execution is admitted.",
+      "observation": "Exact archive metadata and official catalogue preserve source conditions; pinned code README declares CC BY 4.0 while official code catalogue declares CC BY 3.0 Australia.",
+      "recommended_action": "Keep the discrepancy and separate forecasting input scope explicit. This does not block the reviewed structural records; no code redistribution interpretation or model execution is admitted.",
+      "role_id": "R06",
+      "severity": "observation",
+      "status": "held"
+    }
+  ],
+  "limitations": [
+    "Only original source-key version overlap was computed; no person/event/specimen linkage.",
+    "No new WMS/WFS capabilities, DescribeFeatureType or hits responses were acquired by this reviewer; candidate metadata pins remain separately owned.",
+    "The prior failed UTF-8 metadata decoding was not erased or rerun.",
+    "The actual fresh service request succeeded once; no failed access is relabelled.",
+    "No clinical novelty or effect-estimation review is claimed for a structural intake."
+  ],
+  "paired_markdown": {
+    "bytes": 4119,
+    "path": "v01-pr197-independent-source-review-v2-2026-12-10.md",
+    "sha256": "55dd08e0a753d6f610083326d7a769e1fc261ed1aea27a9c43a99d1df63f0844"
+  },
+  "raw_individual_values_in_public_evidence": false,
+  "remote_mutations": false,
+  "review_id": "v01-pr197-independent-source-review-v2-2026-12-10",
+  "reviewed_on": "2026-12-10",
+  "reviewers": [
+    {
+      "agent_context": "/root/design_review",
+      "candidate_author": false,
+      "prior_work_disclosed": "Previously reviewed the aggregate-only expanded-source structural profile; this task independently reads original CSV bytes and the declared public service response for structural counts and source-key version overlap only.",
+      "role_ids": [
+        "R04",
+        "R05",
+        "R06"
+      ]
+    }
+  ],
+  "schema_version": 2,
+  "scope": "Only the two new V01 aggregate source records in PR197. Independent byte/structure/coverage/source-version/terms receiving; no ClinPGx re-review or whole-PR engineering approval.",
+  "strongest_alternative_explanation": "Unique keys and nonempty cells might be mistaken for distinct events/people and verified outcomes. They establish only source-record uniqueness and literal occupancy; overlapping versions, uncertain units and source limitations remain explicit.",
+  "timezone": "Australia/Brisbane",
+  "tracked_paths_modified": false,
+  "workflow_id": "rare-venomics-agentic-panel-v2"
+}

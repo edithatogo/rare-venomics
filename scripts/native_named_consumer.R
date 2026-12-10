@@ -166,38 +166,39 @@ atlas_candidate_audit <- function(study) {
     atlas_checked_families(study,atlas_candidate_probes,atlas_candidate_samples)$audit
 }
 
-atlas_fit_family <- function(Y,X) {
-    # Preserve the historical synthetic entry. Admission is a separate boundary.
-    atlas_ids(colnames(Y))
-    atlas_ids(rownames(X))
-    atlas_fit_family_core(Y,X)
-}
-
-atlas_fit_family_core <- function(Y,X) {
-    # Separate whole-family native fits; no chunk-wise moderation or BH.
-    stopifnot(is.matrix(Y),is.matrix(X),nrow(Y)>0L,is.numeric(Y),is.numeric(X),
-        !is.null(rownames(Y)),!anyDuplicated(rownames(Y)),
-        !is.null(colnames(Y)),identical(colnames(Y),rownames(X)),
-        !anyDuplicated(colnames(Y)),"case" %in% colnames(X),all(is.finite(X)),
-        all(is.finite(Y)|is.na(Y)),!any(is.nan(Y)))
-    for (i in seq_len(nrow(Y))) {
-        keep <- is.finite(Y[i,])
-        stopifnot(sum(keep)-ncol(X)>=5L,qr(X[keep,,drop=FALSE])$rank==ncol(X))
+atlas_fit_family <- local({
+    .fit_family <- function(Y,X) {
+        # Separate whole-family native fits; no chunk-wise moderation or BH.
+        stopifnot(is.matrix(Y),is.matrix(X),nrow(Y)>0L,is.numeric(Y),is.numeric(X),
+            !is.null(rownames(Y)),!anyDuplicated(rownames(Y)),
+            !is.null(colnames(Y)),identical(colnames(Y),rownames(X)),
+            !anyDuplicated(colnames(Y)),"case" %in% colnames(X),all(is.finite(X)),
+            all(is.finite(Y)|is.na(Y)),!any(is.nan(Y)))
+        for (i in seq_len(nrow(Y))) {
+            keep <- is.finite(Y[i,])
+            stopifnot(sum(keep)-ncol(X)>=5L,qr(X[keep,,drop=FALSE])$rank==ncol(X))
+        }
+        fit <- limma::lmFit(Y,X)
+        mod <- limma::eBayes(fit,trend=FALSE,robust=FALSE)
+        tt <- limma::topTable(mod,coef="case",number=Inf,sort.by="none",confint=TRUE)
+        ordinary <- fit$stdev.unscaled[,"case"]*fit$sigma
+        se <- mod$stdev.unscaled[,"case"]*sqrt(mod$s2.post)
+        stopifnot(identical(rownames(tt),rownames(Y)),all(is.finite(ordinary)&ordinary>=0),
+            all(is.finite(se)&se>0),all(is.finite(tt$logFC)),all(is.finite(tt$P.Value)),
+            all(tt$P.Value>=0&tt$P.Value<=1),all(is.finite(tt$adj.P.Val)),
+            all(is.finite(tt$CI.L)&is.finite(tt$CI.R)),
+            max(abs(tt$adj.P.Val-p.adjust(tt$P.Value,"BH")))<=1e-12)
+        data.frame(id=rownames(Y),effect=tt$logFC,ordinary_se=ordinary,moderated_se=se,
+            residual_df=fit$df.residual,moderated_df=mod$df.total,p=tt$P.Value,bh=tt$adj.P.Val,
+            ci_lower=tt$CI.L,ci_upper=tt$CI.R)
     }
-    fit <- limma::lmFit(Y,X)
-    mod <- limma::eBayes(fit,trend=FALSE,robust=FALSE)
-    tt <- limma::topTable(mod,coef="case",number=Inf,sort.by="none",confint=TRUE)
-    ordinary <- fit$stdev.unscaled[,"case"]*fit$sigma
-    se <- mod$stdev.unscaled[,"case"]*sqrt(mod$s2.post)
-    stopifnot(identical(rownames(tt),rownames(Y)),all(is.finite(ordinary)&ordinary>=0),
-        all(is.finite(se)&se>0),all(is.finite(tt$logFC)),all(is.finite(tt$P.Value)),
-        all(tt$P.Value>=0&tt$P.Value<=1),all(is.finite(tt$adj.P.Val)),
-        all(is.finite(tt$CI.L)&is.finite(tt$CI.R)),
-        max(abs(tt$adj.P.Val-p.adjust(tt$P.Value,"BH")))<=1e-12)
-    data.frame(id=rownames(Y),effect=tt$logFC,ordinary_se=ordinary,moderated_se=se,
-        residual_df=fit$df.residual,moderated_df=mod$df.total,p=tt$P.Value,bh=tt$adj.P.Val,
-        ci_lower=tt$CI.L,ci_upper=tt$CI.R)
-}
+    function(Y,X) {
+        # Preserve the historical synthetic entry. Admission is a separate boundary.
+        atlas_ids(colnames(Y))
+        atlas_ids(rownames(X))
+        .fit_family(Y,X)
+    }
+})
 
 atlas_region_id <- function(features) {
     start <- (features$start0%/%1000)*1000
@@ -211,24 +212,18 @@ atlas_reference_has_duplicate_anchor <- function(features) {
 
 atlas_common_regions <- function(discovery,replication,frozen_path,frozen_sha256) {
     stopifnot(identical(discovery$scope,"synthetic_only"),
-        identical(replication$scope,"synthetic_only"))
-    atlas_common_regions_core(discovery,replication,frozen_path,frozen_sha256,
-        atlas_ids,atlas_ids)
-}
-
-atlas_common_regions_core <- function(discovery,replication,frozen_path,frozen_sha256,
-        feature_ids,sample_ids) {
-    stopifnot(length(intersect(discovery$samples$sample,replication$samples$sample))==0L,
+        identical(replication$scope,"synthetic_only"),
+        length(intersect(discovery$samples$sample,replication$samples$sample))==0L,
         atlas_sha256(frozen_path)==frozen_sha256)
     frozen <- atlas_read_tsv(frozen_path)
     stopifnot(atlas_sha256(frozen_path)==frozen_sha256,
         identical(names(frozen),c("region","probe")))
-    feature_ids(frozen$probe)
+    atlas_ids(frozen$probe)
     d <- discovery$features
     r <- replication$features
-    dprimary <- setdiff(atlas_checked_families(discovery,feature_ids,sample_ids)$primary,
+    dprimary <- setdiff(atlas_feature_families(discovery)$primary,
         d$probe[atlas_reference_has_duplicate_anchor(d)])
-    rprimary <- setdiff(atlas_checked_families(replication,feature_ids,sample_ids)$primary,
+    rprimary <- setdiff(atlas_feature_families(replication)$primary,
         r$probe[atlas_reference_has_duplicate_anchor(r)])
     di <- match(frozen$probe,d$probe)
     stopifnot(!anyNA(di),all(frozen$probe %in% dprimary),

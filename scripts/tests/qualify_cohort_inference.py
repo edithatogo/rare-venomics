@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import shutil
 import sys
 from contextlib import nullcontext
 from pathlib import Path
@@ -85,6 +86,7 @@ def qualify(source: Path, output: Path, rscript: str) -> None:
         "analysis_id": "invented-command-integration",
         "frozen_at_utc": "2026-01-01T00:00:00Z",
         "model": "primary",
+        "rscript_sha256": qc.digest(Path(shutil.which(rscript) or rscript).resolve(strict=True)),
         **{f"{name}_sha256": qc.digest(path) for name, path in inference.source_paths().items()},
     }
     for role in ("discovery", "replication"):
@@ -117,7 +119,12 @@ def qualify(source: Path, output: Path, rscript: str) -> None:
     size_context = patch.object(qc, "DENOMINATOR", count) if count != 408966 else nullcontext()
     with size_context:
         result = inference.run(
-            output, admission_path, output / "data/silver/discovery-attempt", rscript
+            output,
+            admission_path,
+            output / "data/silver/discovery-attempt",
+            rscript,
+            admission_sha256=qc.digest(admission_path),
+            n1_sha256=qc.digest(n1_path),
         )
         if count == 408966:
             assert result["status"] == "completed_pending_independent_export_receiving"
@@ -136,6 +143,8 @@ def qualify(source: Path, output: Path, rscript: str) -> None:
                 output / "data/silver/forbidden-replication",
                 rscript,
                 role="replication",
+                admission_sha256=qc.digest(admission_path),
+                n1_sha256=qc.digest(n1_path),
             )
         except ValueError:
             pass

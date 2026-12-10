@@ -1,0 +1,253 @@
+{
+  "schema_version": 2,
+  "workflow_id": "rare-venomics-agentic-panel-v2",
+  "review_id": "first-science-frozen-protocol-publication-review-v2-2026-12-10",
+  "reviewed_on": "2026-12-10",
+  "timezone": "Australia/Brisbane",
+  "candidate_revision": {
+    "governing_protocol_sha256": "86911df6d17efa330ac4fc02f20f94bde9b8a86fc5756ab03a38c80929df0417",
+    "historical_source": "7007811eab870dcc61aef0c093045e79de93a59d",
+    "proposal_base_observed": "46f250de85e37b5834226ada1bef36b2eca0f317",
+    "proposal_manifest": {
+      "path": "design-review-evidence/pr202-frozen-protocol-proposal-2026-12-10/proposal-manifest.json",
+      "bytes": 2859,
+      "sha256": "d4de3b483743ea14605e9fab09daf66a60e539614e9ddc1326e8046ffa886ede"
+    }
+  },
+  "scope": "Public eligibility of exact frozen protocol; independent historical-body/search binding; authoring and source/link receiving of a five-file administrative/engineering-only proposal. No effect review, retrospective protocol change or execution authorization.",
+  "execution_mode": "Actual read-only source receiving and isolated proposal authoring. Two actual contexts with distinct bounded scopes; no simulated panel.",
+  "reviewers": [
+    {
+      "context": "/root/design_review",
+      "role_ids": [
+        "R06"
+      ],
+      "independent_of_original_protocol_and_production_author": true,
+      "author_of_proposed_active_documents": true,
+      "scope": "Public disclosure, exact frozen body/search identities and proposal links; does not claim independence of its own authored prose."
+    },
+    {
+      "context": "/root/reconcile_audit",
+      "role_ids": [
+        "R06"
+      ],
+      "independent_of_proposed_active_document_author": true,
+      "scope": "Actual read-only chronology/lineage/unknown-failure/no-retroactive-authorization review of N1 index and engineering addendum against830160bf. No endpoint or outcome re-review.",
+      "material_findings": 0
+    }
+  ],
+  "findings": [
+    {
+      "id": "FP01",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Exact governing protocol is public-safe without changing its frozen bytes.",
+      "evidence": [
+        "protocol86911df6",
+        "received metadata archive7964cd8e",
+        "source-and-links receiving76326a26"
+      ],
+      "observation": "Full content contains aggregate method/source information and public links, without individual identifiers, private paths, credentials, M/effects or selection counts. Actual protocol member matches the live frozen file.",
+      "interpretation": "Eligible for exact-byte public evidence preservation. It is not the earlier unfrozen main700 payload.",
+      "recommended_action": "Copy exact86911 bytes at the dated depth-three path, keep exact search companion and finite exact-proof declaration.",
+      "status": "resolved"
+    },
+    {
+      "id": "FP02",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Later proposed held-reason wording must not replace the frozen scientific rule.",
+      "evidence": [
+        "frozen protocol86911df6",
+        "earlier PR202 N1 candidates60ae8ee1 and9abf39ab",
+        "new engineering addendum1020ca47"
+      ],
+      "observation": "Frozen protocol requires disjoint held reasons. The earlier prospective nonexclusive/nonadditive rewrite is not part of it.",
+      "interpretation": "Withdraw that proposed rewrite; preserve raw flags and the existing frozen requirement, with no new statistical hierarchy chosen here.",
+      "recommended_action": "Keep the governing text immutable and the later engineering-only addendum separate.",
+      "status": "resolved"
+    },
+    {
+      "id": "FP03",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Global no-admission/no-effects statements need lineage-specific correction.",
+      "evidence": [
+        "canonical history830160bf",
+        "prior source/policy review41e64410",
+        "proposed N1 status index6f224818"
+      ],
+      "observation": "Previously unreceived history establishes canonical old-source admission/freeze and completed primary discovery, with model-specific independent acceptance. Other no-fit lineage flags remain unchanged and full discovery/replication are incomplete.",
+      "interpretation": "Supersede incomplete global status wording; do not rewrite historical source receipts or retroactively substitute repaired source.",
+      "recommended_action": "Use the dated status index and history links; retain both failures and unknown partial-fit state.",
+      "status": "resolved"
+    }
+  ],
+  "public_eligibility": {
+    "protocol_bytes": 16884,
+    "sha256": "86911df6d17efa330ac4fc02f20f94bde9b8a86fc5756ab03a38c80929df0417",
+    "full_text_read": true,
+    "sample_or_participant_identifiers": false,
+    "individual_covariate_rows": false,
+    "private_filesystem_paths": false,
+    "credentials": false,
+    "M_or_effect_values": false,
+    "selection_counts_or_values": false,
+    "public_aggregate_source_method_content": true,
+    "exact_byte_public_copy_supported": true
+  },
+  "source_identity": {
+    "scientific_body_byte_identical_to_main700_draft": true,
+    "main700_draft_sha256": "5b3bb321969a6391a1ccafc2d705045de0a1c02e0e6921a7b4f850fba8d6e548",
+    "only_body_difference": "Opening status paragraph",
+    "final_admission_archive_sha256": "7964cd8eabacb266b7df0b227005220895f8747cd21aae66b2ca2239e0d107a7",
+    "archive_protocol_member_equal_to_original": true,
+    "archive_protocol_member_CRC_checked_by_zip_read": true,
+    "all_other_archive_members_rechecked_here": false,
+    "search_prefit_binding": {
+      "status": "received",
+      "independent_context": "original pre-admission receiver; independently read by /root/design_review from exact metadata archive",
+      "archive_sha256": "4be548d8b8f8a469fa26ccd42a54634c6801f8d28a2d4d42e03d02baf789e012",
+      "receipt_sha256": "4ae65f4c757359addfd4cb0d2ab64d436c4b4f22fa2bd3f6e4acfece64a85641",
+      "field": "file_pins[396]",
+      "search_sha256": "30ad5c14d249a8c79932f8be05e787776028849789be3974bf2a9e34620744d8",
+      "search_bytes": 24759,
+      "finished_at_utc": "2026-12-10T06:57:15.346883+00:00",
+      "prefit_and_prefreeze": true
+    }
+  },
+  "proposal_files": [
+    {
+      "path": "conductor/tracks/t07-backend-qualification/n1.md",
+      "bytes": 3700,
+      "sha256": "6f2248185e2bdcea9447c280db1a22a1ea06ed625f71305e2a0996cd71e34385",
+      "git_blob": "eda01f7cc903b4eedc5b29165217b32de58e7e6d"
+    },
+    {
+      "path": "research/contracts/pr202-post-freeze-engineering-compatibility-2026-12-10.md",
+      "bytes": 4572,
+      "sha256": "1020ca47d3f761848a12d61653a1d5f01018f86a41b1503f6ee546fbc701a551",
+      "git_blob": "c8f25ece3fed5cfd81c4ef4617bdb54d075f8271"
+    },
+    {
+      "path": "research/qualification/first-science-2026-12-10/n1-search-2026-12-10.json",
+      "bytes": 24759,
+      "sha256": "30ad5c14d249a8c79932f8be05e787776028849789be3974bf2a9e34620744d8",
+      "git_blob": "317088306c9ea7be38e5108702a5d0cabf30ba80"
+    },
+    {
+      "path": "research/qualification/first-science-2026-12-10/protocol.md",
+      "bytes": 16884,
+      "sha256": "86911df6d17efa330ac4fc02f20f94bde9b8a86fc5756ab03a38c80929df0417",
+      "git_blob": "3445b08676f46fd8121b6dce28a4b11b01bdfe5d"
+    },
+    {
+      "path": "research/qualification/pr202-post-freeze-engineering-compatibility-2026-12-10.json",
+      "bytes": 5256,
+      "sha256": "d752f327e05d550e032a7506cab22ac8de9df18ab10acde24b1ab380c1669565",
+      "git_blob": "f780a205378a0c19f59479809c3cc31a84f2c5dd"
+    }
+  ],
+  "required_history_dependency": {
+    "path": "research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json",
+    "bytes": 16596,
+    "sha256": "830160bf08f77ef635d086bb4bb7770cff29dac629581ff4db7625810defb33e",
+    "git_blob": "51eb27e449a74121264d8f2bdda43d06f269ad65"
+  },
+  "proposal_checks": {
+    "relative_link_definitions": 18,
+    "external_links_not_refetched": 2,
+    "unresolved_relative_links": 0,
+    "all_links_conditional_on_required_history_integration": true,
+    "active_ordinary_lines_over_80": 0,
+    "active_Markdown_exemption_requested": false,
+    "frozen_protocol_reformatted": false,
+    "code_or_tests_changed": false
+  },
+  "superseded_scope": {
+    "prior_review_sha256": "41e644102303f204d93ddc43d0dafcc75d692b3bda0417518e79216bfa2e90e3",
+    "prior_review_markdown_sha256": "38c9bbaedb59cba904257e8c2a903fef923d445b4313bdbb678a82d87c1e3991",
+    "knowledge_cutoff": "Prior record was frozen immediately before this context received pre-existing canonical admission/freeze/effect history.",
+    "superseded": "Global scientific status wording only; those earlier global no-effects/unfrozen statements were incomplete.",
+    "retained": "Exact57 source/blob/current-base and finite-proof-policy observations for46f remain unchanged historical evidence."
+  },
+  "attempted_falsification": [
+    {
+      "challenge": "The apparent frozen protocol could contain later post-outcome scientific edits.",
+      "actual_method": "Compared its entire scientific body to immutable main700 draft and its full bytes to the received archive member.",
+      "outcome": "Body byte-identical; only opening status differs;60ae/9abf prose absent."
+    },
+    {
+      "challenge": "The public copy could disclose participant data or private execution locators.",
+      "actual_method": "Read all protocol prose plus bounded identifier/path marker checks.",
+      "outcome": "Only public-source and aggregate-method content; no private rows, paths or effects."
+    },
+    {
+      "challenge": "Copied search could be a later unbound literature update.",
+      "actual_method": "Read exact4ae65f4c metadata receipt field396 and actual completion time; compared the copied byte hash.",
+      "outcome": "Exact30ad5c14 search received06:57:15UTC before admission/freeze."
+    },
+    {
+      "challenge": "A new status index could confer retrospective repaired-source authorization.",
+      "actual_method": "Separate actual context compared the authored prose to830160bf; JSON flags are expressly future proposal only.",
+      "outcome": "Old-source lineage, partial failures and remaining discovery gate remain distinct; no new authorization."
+    }
+  ],
+  "strongest_alternative_explanation": "A later public document could be mistaken for the protocol used before primary discovery, or a global no-fit claim could erase existing production history. Exact86911 preservation, dated index/addendum, explicit source bindings and withdrawal of the conflicting prospective rewrite prevent those substitutions.",
+  "adversarial_findings": {
+    "material_public_disclosure_findings": 0,
+    "resolved_status_conflict": true,
+    "later_nonexclusive_rewrite_withdrawn": true,
+    "new_scientific_choices_introduced": false
+  },
+  "decision": "Exact frozen protocol is eligible for public preservation. Five-file dated index/engineering proposal is ready for integrator review with the required830160bf history dependency. This review does not issue or retroactively amend admission/N1, interpret effects or qualify repaired-source execution.",
+  "decision_impact": "Corrects repository status without altering original protocol, prior production receipts, code, scientific endpoints or later engineering gate requirements.",
+  "limitations": [
+    "Underlying historical numerical/assay/M receiving was not rerun; its actual receiver is attributed through the source-bound history record.",
+    "No effects, selected CpG values or outcome tables were inspected.",
+    "No new source qualification, installed hook, privacy scan or hosted result is asserted.",
+    "The proposal author is not claimed independent of its own prose; a separate actual context reviewed its factual source/lineage scope.",
+    "The governing disjoint-reason requirement remains; no additional scientific reporting hierarchy is chosen here."
+  ],
+  "not_applicable": {
+    "new_novelty_or_clinical_assessment": "Scientific body is unchanged and existing frozen review governs; this task only receives source/publication status.",
+    "additional_general_permission": "Current-use determination and historical source-specific admission are received; no new data-use expansion is proposed."
+  },
+  "evidence": [
+    {
+      "path": "design-review-evidence/pr202-frozen-protocol-proposal-2026-12-10/proposal-manifest.json",
+      "bytes": 2859,
+      "sha256": "d4de3b483743ea14605e9fab09daf66a60e539614e9ddc1326e8046ffa886ede"
+    },
+    {
+      "path": "design-review-evidence/pr202-frozen-protocol-proposal-2026-12-10/proposal-source-and-links-receiving.json",
+      "bytes": 11410,
+      "sha256": "76326a2627384f29379e7a61a3d221f518321bfb5c55e823b0f312cee19fc98a"
+    },
+    {
+      "path": "reconcile-audit/canonical-history-receiving-2026-12-10/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json",
+      "bytes": 16596,
+      "sha256": "830160bf08f77ef635d086bb4bb7770cff29dac629581ff4db7625810defb33e"
+    },
+    {
+      "path": "reconcile-audit/canonical-history-receiving-2026-12-10/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.md",
+      "bytes": 5378,
+      "sha256": "7c3b7bdd75d5692c09555394460ed362cf9a667ea40deaccecd121efc6d51d13"
+    },
+    {
+      "path": "design-review-evidence/pr202-current-base-source-policy-independent-review-v2-2026-12-10.json",
+      "bytes": 24707,
+      "sha256": "41e644102303f204d93ddc43d0dafcc75d692b3bda0417518e79216bfa2e90e3"
+    }
+  ],
+  "paired_markdown": {
+    "path": "design-review-evidence/first-science-frozen-protocol-publication-review-v2-2026-12-10.md",
+    "bytes": 4315,
+    "sha256": "53ea9a6c36fdf13dedf175b278201d6021005f86ff9209ea6c4517f1257103e4"
+  },
+  "tracked_files_modified": false,
+  "remote_mutations": false,
+  "actual_cohort_execution_performed_by_this_review": false,
+  "new_scientific_admission_issued": false,
+  "new_N1_frozen_by_this_review": false
+}

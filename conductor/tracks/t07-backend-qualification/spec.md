@@ -69,10 +69,12 @@ jobs. If a method differs, label it a method comparison rather than exact
 parity. Choose only a supported contract; retain a qualified reference route
 while a candidate is held.
 
-This specification does not itself qualify scientific use. Bounded
-implementation/receiving receipts identify which numerical and file-contract
-operations have actually passed; clinical analysis and scientific backend
-admission remain pending.
+This specification does not itself qualify scientific use. The separately
+[received canonical history][canonical-history], dated 10 December 2026,
+records selected40 admission, protocol `86911df6` frozen before fitting and
+qualified main `7007811e` native first-CpG execution. Its primary discovery
+was independently received. Wider T07 methods and later source versions retain
+their own qualification; no historical acceptance or tolerance is changed.
 
 ## Replication boundary
 
@@ -83,5 +85,9 @@ data. Keep eventual E3 replication disease-effect results concealed until
 discovery choices are locked; a numerical validation reserve is not
 automatically an untouched clinical holdout. If the same reserved files must
 support a blinded engineering parity check, prespecify access/output controls
-and prohibit scientific retuning from that check. No such analysis has yet
-occurred.
+and prohibit scientific retuning from that check. Canonical primary discovery
+is complete at its received scope. All six discovery cells and selections must
+still be independently received before replication; the global gate remains
+incomplete at the metadata cutoff. This update creates no new authorization.
+
+[canonical-history]: ../../../research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json

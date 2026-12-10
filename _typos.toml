@@ -60,3 +60,10 @@ extend-glob = ['source-delivery-final-review-2026-12-10.json']
 extend-glob = ['aihw-animals-2021-22-aggregate-cells.csv']
 [type.retained_aihw_table_title.extend-identifiers]
 'standarised' = 'standarised'
+
+# Exact short Git blob in the frozen invocation qualification receipt.
+# Full scripts/cohort_transfer.py blob: e35c70896ba13f6bcf926528ba86c89660a9df1a.
+[type.retained_invocation_qualification]
+extend-glob = ['pr201-invocation-repair-qualification-v2-2026-12-10.md']
+[type.retained_invocation_qualification.extend-identifiers]
+'e35c70896ba1' = 'e35c70896ba1'

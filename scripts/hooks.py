@@ -4,15 +4,18 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 import os
 import subprocess
 import sys
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
+from typing import cast
 
 ROOT = Path(__file__).resolve().parents[1]
-PRIVACY_REVISION = "2efdbd988064f6857795b9fa9ed4e1d08d18791d"
+PRIVACY_REVISION = "57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf"
 HOOKS_PATH = ".githooks"
 CONFIG_KEYS = ("strictHooks.privacyRoot", "strictHooks.privacyPython", "strictHooks.gitleaks")
 VERIFY_COMMAND = [sys.executable, "scripts/verify.py", "--deep"]
@@ -165,6 +168,80 @@ def require_staged_worktree() -> None:
         raise HookError("Stage or remove untracked candidate files before committing.")
 
 
+def scan_history() -> int:
+    """Use the pinned central decision; retain native logs' hashed-path boundary."""
+    tooling = configured_tooling()
+    validate_tooling(tooling)
+    result = subprocess.run(
+        [
+            str(tooling.python),
+            "-I",
+            str(tooling.root / "scripts/secrets_scan.py"),
+            "--root",
+            str(ROOT),
+            "--binary",
+            str(tooling.gitleaks),
+            "--full-history",
+        ],
+        env=isolated_environment(),
+        capture_output=True,
+        check=False,
+        timeout=1800,
+    )
+    if result.returncode not in (0, 1, 2):
+        raise HookError("The central history scanner could not complete.")
+    try:
+        parsed: object = json.loads(result.stdout)
+        if not isinstance(parsed, dict):
+            raise ValueError
+        summary = cast(dict[str, object], parsed)
+        if summary.get("scanner") != "gitleaks":
+            raise ValueError
+        if result.returncode == 2:
+            print('{"scanner":"gitleaks","status":"error"}')
+            return 2
+        findings = summary.get("findings")
+        if summary.get("mode") != "full_history" or not isinstance(findings, list):
+            raise ValueError
+        if summary.get("status") not in (
+            ("clean", "reviewed_nonsecret") if result.returncode == 0 else ("findings",)
+        ):
+            raise ValueError
+        public: dict[str, object] = {
+            field: summary[field]
+            for field in (
+                "scanner",
+                "status",
+                "mode",
+                "detected_finding_count",
+                "reviewed_nonsecret_count",
+                "finding_count",
+                "counts_by_rule",
+                "summary_truncated",
+            )
+        }
+        projected: list[dict[str, object]] = []
+        for entry in cast(list[object], findings):
+            if not isinstance(entry, dict):
+                raise ValueError
+            finding = cast(dict[str, object], entry)
+            path = finding["file"]
+            if not isinstance(path, str):
+                raise ValueError
+            projected.append(
+                {
+                    "rule_id": finding["rule_id"],
+                    "line": finding["line"],
+                    "path_sha256": hashlib.sha256(path.encode()).hexdigest(),
+                }
+            )
+        public["findings"] = projected
+    except (ValueError, KeyError, TypeError, AttributeError) as error:
+        raise HookError("The central history scanner returned an invalid summary.") from error
+    print(json.dumps(public, sort_keys=True))
+    return result.returncode
+
+
 def run() -> int:
     if config("core.hooksPath", local=False) != HOOKS_PATH:
         raise HookError("The native hook is not installed in this clone.")
@@ -225,7 +302,7 @@ class Arguments(argparse.Namespace):
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("install", "run"))
+    parser.add_argument("action", choices=("install", "run", "scan-history"))
     parser.add_argument("--privacy-root", type=Path)
     parser.add_argument("--privacy-python", type=Path)
     parser.add_argument("--gitleaks", type=Path)
@@ -238,6 +315,8 @@ def main() -> int:
                 )
             install(Tooling(args.privacy_root, args.privacy_python, args.gitleaks))
             return 0
+        if args.action == "scan-history":
+            return scan_history()
         return run()
     except HookError as error:
         print(f"pre-commit: {error}", file=sys.stderr)
