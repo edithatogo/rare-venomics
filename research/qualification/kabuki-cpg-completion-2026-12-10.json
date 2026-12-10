@@ -1,0 +1,550 @@
+{
+  "schema_version": 1,
+  "status": "frozen_cpg_discovery_replication_complete",
+  "received_at_utc": "2026-12-10T13:52:35.554529+00:00",
+  "repository": "edithatogo/rare-venomics",
+  "scope": "Frozen first-stage CpG E2/E3 effect-transport benchmark only",
+  "source_commit": "fc490de0f6a4613c6054d0c229c7210fb85914f9",
+  "source_tree": "427ad6059fbd00a375b0557819e01dab35bff5b3",
+  "protocol_sha256": "86911df6d17efa330ac4fc02f20f94bde9b8a86fc5756ab03a38c80929df0417",
+  "original_scientific_freeze_at_utc": "2026-12-10T07:25:28Z",
+  "scientific_choices_changed": false,
+  "technical_relocation_receiving_sha256": "e4f5048b5713bb14b9a2c60774ead028eb707f7140c84bc590a91bf4f06186ad",
+  "primary_replay_six_file_byte_equality_sha256": "60330f5434cd8f44dd4ef37c0698c02b0eaee71d6345a88a03866f9125493a6b",
+  "all_six_discovery_gate_sha256": "a63fff56286736f75976fe63295f9388d808d54bd32eb066707a13f188df64e7",
+  "all_twelve_inference_cells_independently_accepted": true,
+  "all_three_E3_summaries_independently_accepted": true,
+  "all_six_scientific_analyses_have_result_specific_N2": true,
+  "cells": [
+    {
+      "role": "discovery",
+      "model": "primary",
+      "observation_family": "primary",
+      "denominator": 408966,
+      "fitted": 385605,
+      "held": 23361,
+      "whole_family_BH_le_0_05": 283,
+      "fixed_design_columns": 7,
+      "case_count": 11,
+      "control_count": 11
+    },
+    {
+      "role": "discovery",
+      "model": "primary",
+      "observation_family": "sensitivity",
+      "denominator": 408966,
+      "fitted": 401271,
+      "held": 7695,
+      "whole_family_BH_le_0_05": 272,
+      "fixed_design_columns": 7,
+      "case_count": 11,
+      "control_count": 11
+    },
+    {
+      "role": "discovery",
+      "model": "array_row",
+      "observation_family": "primary",
+      "denominator": 408966,
+      "fitted": 385605,
+      "held": 23361,
+      "whole_family_BH_le_0_05": 0,
+      "fixed_design_columns": 12,
+      "case_count": 11,
+      "control_count": 11
+    },
+    {
+      "role": "discovery",
+      "model": "array_row",
+      "observation_family": "sensitivity",
+      "denominator": 408966,
+      "fitted": 400579,
+      "held": 8387,
+      "whole_family_BH_le_0_05": 0,
+      "fixed_design_columns": 12,
+      "case_count": 11,
+      "control_count": 11
+    },
+    {
+      "role": "discovery",
+      "model": "array_row_column",
+      "observation_family": "primary",
+      "denominator": 408966,
+      "fitted": 385605,
+      "held": 23361,
+      "whole_family_BH_le_0_05": 0,
+      "fixed_design_columns": 13,
+      "case_count": 11,
+      "control_count": 11
+    },
+    {
+      "role": "discovery",
+      "model": "array_row_column",
+      "observation_family": "sensitivity",
+      "denominator": 408966,
+      "fitted": 400579,
+      "held": 8387,
+      "whole_family_BH_le_0_05": 0,
+      "fixed_design_columns": 13,
+      "case_count": 11,
+      "control_count": 11
+    },
+    {
+      "role": "replication",
+      "model": "primary",
+      "observation_family": "primary",
+      "denominator": 408966,
+      "fitted": 397004,
+      "held": 11962,
+      "whole_family_BH_le_0_05": 385,
+      "fixed_design_columns": 6,
+      "case_count": 9,
+      "control_count": 9
+    },
+    {
+      "role": "replication",
+      "model": "primary",
+      "observation_family": "sensitivity",
+      "denominator": 408966,
+      "fitted": 403830,
+      "held": 5136,
+      "whole_family_BH_le_0_05": 374,
+      "fixed_design_columns": 6,
+      "case_count": 9,
+      "control_count": 9
+    },
+    {
+      "role": "replication",
+      "model": "array_row",
+      "observation_family": "primary",
+      "denominator": 408966,
+      "fitted": 397004,
+      "held": 11962,
+      "whole_family_BH_le_0_05": 22,
+      "fixed_design_columns": 11,
+      "case_count": 9,
+      "control_count": 9
+    },
+    {
+      "role": "replication",
+      "model": "array_row",
+      "observation_family": "sensitivity",
+      "denominator": 408966,
+      "fitted": 403652,
+      "held": 5314,
+      "whole_family_BH_le_0_05": 21,
+      "fixed_design_columns": 11,
+      "case_count": 9,
+      "control_count": 9
+    },
+    {
+      "role": "replication",
+      "model": "array_row_column",
+      "observation_family": "primary",
+      "denominator": 408966,
+      "fitted": 397004,
+      "held": 11962,
+      "whole_family_BH_le_0_05": 2,
+      "fixed_design_columns": 12,
+      "case_count": 9,
+      "control_count": 9
+    },
+    {
+      "role": "replication",
+      "model": "array_row_column",
+      "observation_family": "sensitivity",
+      "denominator": 408966,
+      "fitted": 403188,
+      "held": 5778,
+      "whole_family_BH_le_0_05": 2,
+      "fixed_design_columns": 12,
+      "case_count": 9,
+      "control_count": 9
+    }
+  ],
+  "transfer_cells": [
+    {
+      "model": "primary",
+      "observation_family": "primary",
+      "status": "received",
+      "discovery_tested": 385605,
+      "replication_tested": 397004,
+      "discovery_selected": 283,
+      "replication_eligible": 280,
+      "replication_missing": 3,
+      "selected_family_bh_le_0_05": 192,
+      "same_direction": 267,
+      "opposite_direction": 13,
+      "zero_effect_pairs": 0,
+      "direction_denominator": 280,
+      "direction_agreement": 0.9535714285714286,
+      "correlation": {
+        "status": "descriptive_only",
+        "pairs": 280,
+        "pearson": 0.903678037578162,
+        "spearman": 0.8820566224423416,
+        "p_value_or_independent_cpg_interval": "not_computed"
+      }
+    },
+    {
+      "model": "primary",
+      "observation_family": "sensitivity",
+      "status": "received",
+      "discovery_tested": 401271,
+      "replication_tested": 403830,
+      "discovery_selected": 272,
+      "replication_eligible": 271,
+      "replication_missing": 1,
+      "selected_family_bh_le_0_05": 187,
+      "same_direction": 260,
+      "opposite_direction": 11,
+      "zero_effect_pairs": 0,
+      "direction_denominator": 271,
+      "direction_agreement": 0.959409594095941,
+      "correlation": {
+        "status": "descriptive_only",
+        "pairs": 271,
+        "pearson": 0.8878850902941056,
+        "spearman": 0.8702083785543738,
+        "p_value_or_independent_cpg_interval": "not_computed"
+      }
+    },
+    {
+      "model": "array_row",
+      "observation_family": "primary",
+      "status": "empty_selection_no_selected_family_test",
+      "discovery_tested": 385605,
+      "replication_tested": 397004,
+      "discovery_selected": 0,
+      "replication_eligible": 0,
+      "replication_missing": 0,
+      "selected_family_bh_le_0_05": 0,
+      "same_direction": 0,
+      "opposite_direction": 0,
+      "zero_effect_pairs": 0,
+      "direction_denominator": 0,
+      "direction_agreement": null,
+      "correlation": {
+        "status": "undefined_fewer_than_three_pairs",
+        "pairs": 0
+      }
+    },
+    {
+      "model": "array_row",
+      "observation_family": "sensitivity",
+      "status": "empty_selection_no_selected_family_test",
+      "discovery_tested": 400579,
+      "replication_tested": 403652,
+      "discovery_selected": 0,
+      "replication_eligible": 0,
+      "replication_missing": 0,
+      "selected_family_bh_le_0_05": 0,
+      "same_direction": 0,
+      "opposite_direction": 0,
+      "zero_effect_pairs": 0,
+      "direction_denominator": 0,
+      "direction_agreement": null,
+      "correlation": {
+        "status": "undefined_fewer_than_three_pairs",
+        "pairs": 0
+      }
+    },
+    {
+      "model": "array_row_column",
+      "observation_family": "primary",
+      "status": "empty_selection_no_selected_family_test",
+      "discovery_tested": 385605,
+      "replication_tested": 397004,
+      "discovery_selected": 0,
+      "replication_eligible": 0,
+      "replication_missing": 0,
+      "selected_family_bh_le_0_05": 0,
+      "same_direction": 0,
+      "opposite_direction": 0,
+      "zero_effect_pairs": 0,
+      "direction_denominator": 0,
+      "direction_agreement": null,
+      "correlation": {
+        "status": "undefined_fewer_than_three_pairs",
+        "pairs": 0
+      }
+    },
+    {
+      "model": "array_row_column",
+      "observation_family": "sensitivity",
+      "status": "empty_selection_no_selected_family_test",
+      "discovery_tested": 400579,
+      "replication_tested": 403188,
+      "discovery_selected": 0,
+      "replication_eligible": 0,
+      "replication_missing": 0,
+      "selected_family_bh_le_0_05": 0,
+      "same_direction": 0,
+      "opposite_direction": 0,
+      "zero_effect_pairs": 0,
+      "direction_denominator": 0,
+      "direction_agreement": null,
+      "correlation": {
+        "status": "undefined_fewer_than_three_pairs",
+        "pairs": 0
+      }
+    }
+  ],
+  "primary_directional_evidence": {
+    "primary": {
+      "all_pairs": {
+        "same": 267,
+        "opposite": 13,
+        "undefined_zero_effect": 0
+      },
+      "selected_family_BH_le_0_05": {
+        "same": 191,
+        "opposite": 1,
+        "undefined_zero_effect": 0
+      },
+      "whole_replication_family_BH_le_0_05": {
+        "same": 41,
+        "opposite": 0,
+        "undefined_zero_effect": 0
+      },
+      "replication_nominal_CI_excludes_zero": {
+        "same": 202,
+        "opposite": 1,
+        "undefined_zero_effect": 0
+      }
+    },
+    "sensitivity": {
+      "all_pairs": {
+        "same": 260,
+        "opposite": 11,
+        "undefined_zero_effect": 0
+      },
+      "selected_family_BH_le_0_05": {
+        "same": 186,
+        "opposite": 1,
+        "undefined_zero_effect": 0
+      },
+      "whole_replication_family_BH_le_0_05": {
+        "same": 39,
+        "opposite": 0,
+        "undefined_zero_effect": 0
+      },
+      "replication_nominal_CI_excludes_zero": {
+        "same": 197,
+        "opposite": 1,
+        "undefined_zero_effect": 0
+      }
+    }
+  },
+  "numerical_validation": {
+    "fit_absolute_bound": 1e-10,
+    "arithmetic_absolute_bound": 1e-12,
+    "maximum_reported_errors": {
+      "max_effect_error": 3.863576125695545e-14,
+      "max_ordinary_se_error": 1.0658141036401503e-14,
+      "max_residual_df_error": 0.0,
+      "max_probability_error": 7.771561172376096e-16,
+      "max_ci_error": 7.105427357601002e-15,
+      "max_bh_error": 0.0
+    },
+    "empirical_bayes_priors_independently_reestimated": false,
+    "native_reference": "R4.5.2 / limma3.66.0; exact restored runtime qualified on full-width invented inputs",
+    "independent_reference": "Python3.12.16 / NumPy2.3.5 / SciPy1.17.0 ordinary fit and export arithmetic"
+  },
+  "inference_receipts": [
+    {
+      "evidence_name": "primary-technical-replay-accepted-20261210.json",
+      "sha256": "705eb6ada0bdd9a24a0d9143c8993ffeae11942b5705aff93df6bca1b82dc86a"
+    },
+    {
+      "evidence_name": "primary-replay-audit-summary-20261210.json",
+      "sha256": "99a1b901fed60f379b7302ba192c66c5c677cd0a8c76a39a6b59f5c78b3a58c6"
+    },
+    {
+      "evidence_name": "primary-replay-arithmetic-20261210.json",
+      "sha256": "446f852e0a07387a8aafb142ea7c8481736c8217acb1c373ae4dcbba023100bb"
+    },
+    {
+      "evidence_name": "array-row-discovery-independent-receiving-20261210.json",
+      "sha256": "4768b97f29531338ec6ed5fad35ab64899d3c6d8b2846f86ac4050e8e73eed24"
+    },
+    {
+      "evidence_name": "array-row-discovery-arithmetic-20261210.json",
+      "sha256": "41603e686e68b159a3d88092734559629715f623377f060fa9a1cbe211815395"
+    },
+    {
+      "evidence_name": "array-row-column-discovery-independent-receiving-20261210.json",
+      "sha256": "81b564e568f8a34601382e11c5f7bf492fe5049b4b424949a072797ae6128b9f"
+    },
+    {
+      "evidence_name": "array-row-column-discovery-arithmetic-20261210.json",
+      "sha256": "a47f5dd0ada421f948c87db259f2f982b6da839991f1148c382785314f15a768"
+    },
+    {
+      "evidence_name": "primary-replication-independent-receiving-20261210.json",
+      "sha256": "90d0f2ec1acab34c1811d61c20dffb2bf8c88786ab523c92b8327fa9147fe3ca"
+    },
+    {
+      "evidence_name": "primary-replication-arithmetic-20261210.json",
+      "sha256": "ccd1c36cfd47e4412f55a0fccefd20e0e7a6f25911b66ec117b1183d885b0de9"
+    },
+    {
+      "evidence_name": "array-row-replication-independent-receiving-20261210.json",
+      "sha256": "9c7e7c2564c6e54d24cb2a4ecfe9ffd4d8864c649724285d789bf5e0ab5af147"
+    },
+    {
+      "evidence_name": "array-row-replication-arithmetic-20261210.json",
+      "sha256": "bd25eb7ac28ab1f153c208964672e7569e1bf9795b5de954e490e9e2c96f7b54"
+    },
+    {
+      "evidence_name": "array-row-column-replication-independent-receiving-20261210.json",
+      "sha256": "abf54104f7b1f85c871ab4249aeef6a9613e52394242e662aed007b43058b1a9"
+    },
+    {
+      "evidence_name": "array-row-column-replication-arithmetic-20261210.json",
+      "sha256": "4ae08ebddea23c1d5619026f54db6e0d85f74eb9414443c1d6e52cc7dfbf03f0"
+    }
+  ],
+  "transfer_receipts": [
+    {
+      "model": "primary",
+      "evidence_name": "primary-transfer-receiving-2026-12-10.json",
+      "sha256": "db1d9f22a4cf006a7f6476c2c2bf0249fbc01117d7a543cb0e4cb788670e2d3a"
+    },
+    {
+      "model": "array_row",
+      "evidence_name": "array-row-transfer-receiving-2026-12-10.json",
+      "sha256": "1b66a975d17e4fdd8d1c7b4e2a3285a272c8793b217e0b01ee0258b01e316531"
+    },
+    {
+      "model": "array_row_column",
+      "evidence_name": "array-row-column-transfer-receiving-2026-12-10.json",
+      "sha256": "e1d81b3546cbb79b03261f2800bcbc4e415073027a4f16265a4a271408753136"
+    }
+  ],
+  "N2_receipts": [
+    {
+      "evidence_name": "kabuki-n2-original-primary-2026-12-10.json",
+      "sha256": "8de9ebc207dba4c5200503dd9a2c72daf7c2415faffec5471b950cb381979287",
+      "status": "completed_for_already_accepted_original_primary_discovery_only",
+      "decision": "continue_frozen_bounded_effect_transport_benchmark"
+    },
+    {
+      "evidence_name": "technical-primary-replay-N2-addendum-2026-12-10.json",
+      "sha256": "ec93368840ee90ca28a943f1a70eda12ad10e29da115da68d3ec628e6e04cf14",
+      "status": "technical_replay_addendum_complete",
+      "decision": "Continue remaining unchanged discovery models; replication still requires all six discovery cells and separate global gate. Original N2 benchmark-only conclusion retained."
+    },
+    {
+      "evidence_name": "array-row-discovery-N2-addendum-2026-12-10.json",
+      "sha256": "3641db45e98ffddc5acbf07ea77d9b86e0a798e22aec84bd39903d3c6be76dae",
+      "status": "result_specific_reappraisal_complete",
+      "decision": "Continue the unchanged complete replication families after all six discovery cells and global gate are accepted; preserve the empty selected lists and primary designation."
+    },
+    {
+      "evidence_name": "array-row-column-discovery-N2-addendum-2026-12-10.json",
+      "sha256": "887635161303b59c580a20abb8fd53c68011d69916dd07e53af9b9c57c106ca4",
+      "status": "result_specific_reappraisal_complete",
+      "decision": "All frozen discovery models are now described; continue complete replication families only under the separately accepted global gate, with selections and models unchanged. Retain four empty sensitivity selections."
+    },
+    {
+      "evidence_name": "primary-replication-N2-addendum-2026-12-10.json",
+      "sha256": "e0d1b7df4b3c49edc383f24326c61711b8c1a5b4e0736c8ff22531f18010c655",
+      "status": "result_specific_reappraisal_complete",
+      "decision": "Complete remaining frozen replication sensitivities and E3 summaries, then report a transparent benchmark. Keep all selected lists and scientific choices unchanged; no new classifier/pathway/diagnostic claim."
+    },
+    {
+      "evidence_name": "array-row-replication-N2-addendum-2026-12-10.json",
+      "sha256": "8975bfb39bde6263f4cb4e74de19ed6df1957d03e9352049f1b9ae875e013c06",
+      "status": "result_specific_reappraisal_complete",
+      "decision": "Retain complete families and empty selection semantics; integrate all frozen results without threshold/model/selection changes."
+    },
+    {
+      "evidence_name": "array-row-column-replication-N2-addendum-2026-12-10.json",
+      "sha256": "85ad76e3a36c670bc08af4f1670fb5050936aa137c92769ef597f31f88942c44",
+      "status": "result_specific_reappraisal_complete",
+      "decision": "Retain complete families and empty selection semantics; integrate all frozen results without threshold/model/selection changes."
+    }
+  ],
+  "runtime_measurements": [
+    {
+      "model": "primary",
+      "role": "discovery",
+      "outer_seconds": 99.72117557000001,
+      "native_seconds": 89.80799999999999,
+      "native_peak_rss_kib": 875460,
+      "execution_receipt_sha256": "8fde1a0db5b7e8099eda3c92bb77d4bf119070fb40815a10cd800173bd6b8989",
+      "native_resource_receipt_sha256": "2fbfd24c8f8f5a1bd30efc3ac2f13834cde2e5894a55d496a673655b6847ab62"
+    },
+    {
+      "model": "array_row",
+      "role": "discovery",
+      "outer_seconds": 108.98199622099992,
+      "native_seconds": 98.177,
+      "native_peak_rss_kib": 963448,
+      "execution_receipt_sha256": "42d52e58a73557e744e9325d2c86b097627b470c06b2cdcd15ec33a16477a00e",
+      "native_resource_receipt_sha256": "a6e4be9ea01fe0e092d2d8357a3aa3cb59d8f1cca4d5114e4e97bab7c771bb3c"
+    },
+    {
+      "model": "array_row_column",
+      "role": "discovery",
+      "outer_seconds": 111.7387265870002,
+      "native_seconds": 101.226,
+      "native_peak_rss_kib": 1015168,
+      "execution_receipt_sha256": "1010c1c13fca726cb28c60a6ef5414c549a36829ed94ae79d83dfdbb4957efb9",
+      "native_resource_receipt_sha256": "20e855e8dc26414c1b3dc73e15d90bec91dbb0f39bc8b997c08cfcc8db1aad99"
+    },
+    {
+      "model": "primary",
+      "role": "replication",
+      "outer_seconds": 104.5531392050002,
+      "native_seconds": 85.43400000000001,
+      "native_peak_rss_kib": 849800,
+      "execution_receipt_sha256": "ed06aca472e089776549475db1c1712bbceb264a5ab44c137dbe1a0c3e35ada5",
+      "native_resource_receipt_sha256": "7aa531d39e01a8672ba9193c2143f4d6de523897eecfb417c39144a23d86c383"
+    },
+    {
+      "model": "array_row",
+      "role": "replication",
+      "outer_seconds": 112.8734261300001,
+      "native_seconds": 93.21000000000001,
+      "native_peak_rss_kib": 923692,
+      "execution_receipt_sha256": "8d2d9a3713454c4a55baba7b805dd3eab84615cb30552f1b01fb9262cb9c1aea",
+      "native_resource_receipt_sha256": "17c02b51291ef7ea7c76f7d4e0a832dba1d2d63989069320c5bb5564285d7c52"
+    },
+    {
+      "model": "array_row_column",
+      "role": "replication",
+      "outer_seconds": 111.49323615100002,
+      "native_seconds": 93.047,
+      "native_peak_rss_kib": 915244,
+      "execution_receipt_sha256": "846fe5845d435be4b56aefacc94d4ab373b96434a955ef90aa150b6766a0b25d",
+      "native_resource_receipt_sha256": "7d2680964ff09a73b9a0e35dce98950a004afe98fe12a97ddd78b4c423cc5320"
+    }
+  ],
+  "hold_reason_summary": {
+    "partition": "Disjoint complete combinations of failed frozen rules; no first-failure hierarchy",
+    "sha256": "3b0156d40377ce959617a50bcdc23313f93e5822e6111168512c41cf9381b11a"
+  },
+  "interpretation": {
+    "main_finding": "Primary conditional effects transfer strongly in direction, with smaller median replication magnitudes and one supported sign reversal.",
+    "sensitivity_finding": "Both position-adjusted discovery models selected zero CpGs; their E3 families are no-test results with undefined agreement/correlation.",
+    "multiplicity": "Whole-family and discovery-selected-family BH remain distinct; no global correction across the six dependent observation/design cells.",
+    "decision": "Retain a transparent reproducibility benchmark; no standalone manuscript or clinical signature claim is established."
+  },
+  "retained_limitations": [
+    "Small source-defined groups and residual age/cell-composition confounding.",
+    "All17 original assay QC flags and incomplete staining evidence remain preserved.",
+    "Separate recruitment/no known overlap is source-supported; private identities and genetic unrelatedness remain unverified.",
+    "Discovery selection can inflate observed magnitudes; feature-wise intervals are not simultaneous or post-selection intervals.",
+    "CpGs and observation/model sensitivities are dependent; correlation statistics remain descriptive.",
+    "Array-position adjustment changes the conditional estimand and reduces residual degrees of freedom; nonsignificance proves neither absence nor a particular confounder."
+  ],
+  "retained_scope": {
+    "regional_pathway_analyses_complete": false,
+    "new_classifier_or_clinical_validation": false,
+    "broader_T02_results_status": "in_progress",
+    "new_cohort_or_model_admission": false,
+    "journal_submission": false
+  },
+  "public_content": "Aggregate counts, summaries and hashes only; no individual observations, assay identifiers, covariates, M matrices or per-CpG effect tables."
+}

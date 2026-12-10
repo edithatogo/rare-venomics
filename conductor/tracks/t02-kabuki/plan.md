@@ -1,4 +1,10 @@
-# T02 — task-level execution plan (discovery in progress)
+# T02 — selected CpG complete; wider track in progress
+
+The [completed selected CpG work][completion] receives all 12 inference cells,
+three E3 summaries and result-specific N2. The [aggregate report][completion-report]
+retains the full model/observation families, null selections and limitations.
+The disposition is a reproducibility benchmark; the broader `T02.results`
+milestone remains `in_progress` for regional/pathway and P1 scope.
 
 - [x] **T02.01:** After T01/E0, select molecularly appropriate KMT2D cases and
   same-study controls initially from native GSE97362 (11+11). Prioritise
@@ -26,18 +32,23 @@
   is required only for a selected Rust route; a separately qualified reference
   route remains valid. Unsupported DMR/enrichment stages retain their chosen
   validated method. The completed selection is the native first-CpG
-  contract on exact main `7007811e`; it admits no region/pathway extension
-  or later repaired source.
+  contract on exact main `7007811e`. The resumed `fc490de0` source and runtime
+  have separately received qualification and technical bindings, including
+  byte-identical primary replay. No region/pathway extension is admitted.
 - [ ] **T02.04:** Execute E2 within-study case-control estimates, then E3 frozen
   replication against each cohort's native controls. Evaluate
   effect-direction/magnitude, actual genomic-region/gene drivers, pathway
   transfer and uncertainty; label EPIC-only discoveries exploratory without
-  another independent EPIC test.
-- [ ] **T02.05:** After any analysis, perform N2: repeat
-  novelty/publication/preprint/dataset queries, reassess clinical contribution
-  and journal fit, decide one P1 manuscript versus benchmark/combine/hold, and
-  inspect dependency removals or swaps. Add T03/E4 only if it strengthens the
-  same primary question; execute N3 if submitting.
+  another independent EPIC test. **Selected CpG component complete:** all three
+  discovery and replication models, both observation families and all three E3
+  summaries are independently accepted. Wider region/pathway work is not
+  complete and is not authorized by this result.
+- [x] **T02.05 — selected CpG N2:** Actual result-specific searches and
+  reappraisal cover all six scientific analyses plus the original primary run
+  and its technical replay. Retain a transparent reproducibility benchmark;
+  no standalone manuscript or clinical signature claim is established. Wider
+  P1 decisions, any new T03/E4 extension and submission-stage N3 retain their
+  separate criteria.
 - [ ] **T02.06 — conditional:** Assess whether E1 is needed to resolve a
   specific platform-measurement uncertainty. If so, qualify the
   GSE86829/GSE86831 same-specimen reference and compare paired measurements with
@@ -46,13 +57,14 @@
 
 ## Execution batches after admission
 
-These batches retain the execution order. Canonical primary discovery has
-completed and been independently received; remaining discovery cells and E3
-are unfinished at the [received cutoff][canonical-history]. The first stage
-is CpG-only; regions/pathways remain conditional later work. Use the exact
-frozen protocol and admitted source binding. PR202 source/workload receiving
-is separate from the old-source completion. The existing execution owner
-records all commands, attempts and bindings; do not duplicate that work.
+These batches retain the executed order and define any separately admitted
+extension. The [earlier canonical cutoff][canonical-history] received primary
+discovery only. The [resumption receipt][completion] now receives all frozen
+CpG discovery, replication and E3 work, preserving the six-cell discovery gate
+before replication and the original N1. Regions/pathways remain conditional
+later work. Source/runtime qualification and technical relocation are recorded
+separately from the old-source completion. Preserve all commands, attempts and
+bindings; no repeat fitting is needed to reconcile the completed benchmark.
 
 1. Order / tasks: A: .01–.03, receive
 
@@ -103,7 +115,8 @@ records all commands, attempts and bindings; do not duplicate that work.
 T01 owns missing cohort evidence; T07 owns missing method evidence; the selected
 execution-route owner supplies actual workload-specific evidence; an
 owner-device operator is needed only for a documented fallback. T02 is in
-progress; the incomplete six-cell discovery gate blocks replication. Optional
+progress outside the completed selected CpG scope. The six-cell discovery gate
+was accepted before the completed replication. Optional
 raw mirroring, full Rust ports and hierarchical modelling are not prerequisites.
 
 ## Receiving record
@@ -141,13 +154,15 @@ raw mirroring, full Rust ports and hierarchical modelling are not prerequisites.
   protocol `86911df6` and its preserved dated search. Its actual three-model
   freeze and admission pairs were independently received before fitting.
   Earlier prospective drafts are historical, not governing substitutes.
-- Production qualification, scientific admission and N1: **received for exact
-  canonical main `7007811e`**. Primary discovery was independently received;
-  later PR202 source qualification is separate. Current-use authority is
-  already received.
-- Conductor disposition: **in progress**. The selected first-CpG admission and
-  method prerequisites are complete; remaining discovery cells, replication
-  and N2 are unfinished at the [received cutoff][canonical-history].
+- Production qualification, scientific admission and N1: the original exact
+  `7007811e` route and scientific freeze remain received. [Resumption][completion]
+  separately binds exact source `fc490de0`, the qualified runtime and technical
+  relocation. Primary numerical replay matches the original bytes. The
+  scientific choices and current-use authority are unchanged.
+- Conductor disposition: **selected CpG complete, broader T02 in progress**.
+  Independent acceptance covers all 12 inference cells and three E3 summaries;
+  result-specific N2 retains a benchmark. Regional/pathway and wider P1 work
+  remain separate. The candidate's repository delivery gates still apply.
 
 Before marking complete, link exact evidence and obtain the integrator's
 receiving acknowledgement. Never infer completion from a document or synthetic
@@ -405,9 +420,11 @@ export review `bdc570bb` accepted that model at 07:37:09 UTC.
 
 Two array-row discovery attempts failed with native exit 137. Their partial-fit
 state is unknown; no cause or clean no-fit outcome is inferred. Row-plus-column
-discovery was not observed in the receipt cutoff. The global discovery gate
-remains false and replication unauthorized until all six discovery cells and
-selections are independently received. No E3 or N2 completion is asserted.
+discovery was not observed in the receipt cutoff. At that historical cutoff,
+the global discovery gate remained false and replication was unauthorized
+until all six discovery cells and selections were independently received. That
+record asserted no E3 or N2 completion; the later [resumption receipt][completion]
+supplies those completed bounded results.
 
 This update receives only control metadata, without effects or selection
 values. Preserve the original protocol, admission and failed attempts. Later
@@ -416,3 +433,5 @@ invalidate or retroactively relabel the already completed primary run.
 
 [canonical-history]: ../../../research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json
 [n1-status]: ../t07-backend-qualification/n1.md
+[completion]: ../../../research/qualification/kabuki-cpg-completion-2026-12-10.json
+[completion-report]: ../../../research/qualification/kabuki-cpg-completion-2026-12-10.md

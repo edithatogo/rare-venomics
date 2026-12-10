@@ -5,7 +5,7 @@
     {
       "id": "WP-MAINT-01",
       "objective": "Receive the work-package delivery model, deterministic shared context, derived Conductor view and bounded acquisition workflow pilot as one coordinated maintenance candidate.",
-      "status": "review",
+      "status": "received",
       "milestones": [
         "T00.context",
         "T00.strict_code",
@@ -114,6 +114,18 @@
           "path": "research/qualification/work-package-pilot-2026-12-10/n1-format-handoff/preservation-receipt.json",
           "sha256": "9626765936a070168771b650971776946690713943f0006a248d8599c2091939",
           "source_sha": "7f454b3b81dbb7bee25e792eaa863920ec981ad0"
+        },
+        {
+          "kind": "acceptance",
+          "path": "research/qualification/work-package-pilot-2026-12-10/receiving-main-reconciliation-2026-12-10.json",
+          "sha256": "b68aea136c3a341737bd5e6656edc95244dae386a22bf93e474a3ad49f95e5af",
+          "source_sha": "0232e2529d20f60ac22c786ba0dcdfce38c6ca22"
+        },
+        {
+          "kind": "receiving",
+          "path": "research/qualification/work-package-pilot-2026-12-10/receiving-main-reconciliation-2026-12-10.json",
+          "sha256": "b68aea136c3a341737bd5e6656edc95244dae386a22bf93e474a3ad49f95e5af",
+          "source_sha": "a7d2b29f2136c8817450c51099d0987463c89a12"
         }
       ],
       "exclusions": [
@@ -123,6 +135,75 @@
         "Recheck live ownership and the exact current-base candidate before receiving. Historical provider snapshots, ancestor commits and parent qualification do not transfer ownership or prove current receiving.",
         "No new scientific admission, data publication, paid execution, scheduler or merge authority.",
         "Existing public PR scientific/numerical/privacy checks remain required."
+      ]
+    },
+    {
+      "id": "WP-KABUKI-CPG-01",
+      "objective": "Complete and receive the three frozen Kabuki CpG discovery and replication models, their six discovery-selected transfer families, post-analysis novelty assessment and bounded aggregate reporting under issue #15.",
+      "status": "review",
+      "milestones": [
+        "T02.ready",
+        "T02.results",
+        "T07.selected_backend",
+        "T07.protocol_freeze"
+      ],
+      "integrator": "root",
+      "branch": "science/kabuki-cpg-completion-20261210",
+      "pull_request": null,
+      "acceptance": [
+        "Exact source, input, qualified native runtime and technical relocation bindings preserve the original scientific protocol and all historical attempts; the primary replay matches the accepted original numerical tables byte for byte.",
+        "All six discovery model/family cells and selections are independently accepted before any replication effects are opened; all three replication models then receive independent full-family numerical acceptance.",
+        "The unchanged frozen transfer consumer and independent receiver complete all six discovery-selected CpG transfer families, preserving denominators, missingness, direction, multiplicity, uncertainty and null or held results.",
+        "Actual N2 searches and their bounded interpretation are received after results without changing N1; regional, pathway, classifier, clinical and wider P1 claims retain their separate scope.",
+        "Public files contain reviewed aggregate evidence and source-bound receipts; human-level inputs and per-probe numerical exports remain private.",
+        "One integrated current-base candidate passes the required local native-hook, strict, privacy, dependency and provider checks; changed blobs and exact receiving-main are verified before package delivery is claimed."
+      ],
+      "context": [
+        "AGENTS.md",
+        "conductor/workflow.md",
+        "conductor/tracks/t02-kabuki/spec.md",
+        "conductor/tracks/t02-kabuki/plan.md",
+        "conductor/tracks/t07-backend-qualification/n1.md",
+        "research/qualification/first-science-2026-12-10/protocol.md",
+        "research/qualification/kabuki-cpg-completion-2026-12-10.json"
+      ],
+      "writers": [
+        {
+          "owner": "kabuki_runtime_restore",
+          "paths": [
+            "conductor/work-packages.json",
+            "conductor/dependencies.json",
+            "conductor/tracks.md",
+            "conductor/tracks/t02-kabuki/index.md",
+            "conductor/tracks/t02-kabuki/plan.md",
+            "conductor/tracks/t02-kabuki/spec.md",
+            "conductor/tracks/t02-kabuki/metadata.json",
+            "conductor/tracks/t07-backend-qualification/n1.md",
+            "research/qualification/work-package-pilot-2026-12-10/receiving-main-reconciliation-2026-12-10.json"
+          ]
+        },
+        {
+          "owner": "root",
+          "paths": [
+            "research/qualification/kabuki-cpg-completion-2026-12-10.json",
+            "research/qualification/kabuki-cpg-completion-2026-12-10.md"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "execution",
+          "path": "research/qualification/kabuki-cpg-completion-2026-12-10.json",
+          "sha256": "ac79f9c9486bad98ccb956e7e3f1f68529e8ae8dfb6118cfccede987ade6fa89",
+          "source_sha": "fc490de0f6a4613c6054d0c229c7210fb85914f9"
+        }
+      ],
+      "exclusions": [
+        "Refs https://github.com/edithatogo/rare-venomics/issues/15; broader T01/T02/T07 and P1 completion is not implied by this selected CpG package.",
+        "Preserve frozen protocol 86911df6, original admission and failed-attempt records, the separate no-fit lineage, full analysis families and unchanged numerical tolerances.",
+        "No new regional/pathway inference, clinical validity, diagnostic classifier, age-adjusted model, specimen admission, raw-data publication, manuscript submission or paid execution is authorized.",
+        "Do not edit the independently owned PR188 numerical/backend paths or the frozen source checkout used for actual scientific execution.",
+        "Do not mark this package received until exact integrated-candidate and receiving-main gates have passed; scientific execution and repository delivery remain distinct."
       ]
     }
   ]
