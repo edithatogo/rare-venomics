@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "source_revision": "6074b9fb3fa28931b7521069782aab98ae49dde1",
+  "command": [
+    "uvx",
+    "--python",
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "--from",
+    "howfairis==0.14.2",
+    "howfairis",
+    "--branch",
+    "6074b9fb3fa28931b7521069782aab98ae49dde1",
+    "https://github.com/edithatogo/rare-venomics"
+  ],
+  "started_utc": "2026-12-10T20:44:49.886016+00:00",
+  "completed_utc": "2026-12-10T20:45:23.536006+00:00",
+  "exit_code": 1,
+  "credentials_supplied": false,
+  "log_size_bytes": 1058,
+  "log_sha256": "574e2ef7614e81f5da9bae25496cda67b461070495e776810bf77781f6959f74",
+  "mode": "exact branch; normal upstream configuration semantics; no repository .howfairis.yml observed at bound source",
+  "hosted_receipt": false,
+  "prior_attempt": "howfairis-exact6074.json failed before assessment because ignore-repo-config asserts with upstream default filename"
+}

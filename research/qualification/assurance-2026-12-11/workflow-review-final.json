@@ -1,0 +1,184 @@
+{
+  "schema_version": 2,
+  "review_id": "assurance-workflow-independent-final-2026-12-11",
+  "candidate_revision": null,
+  "candidate_binding": "Uncommitted integrator worktree; exact workflow content SHA-256 values below, not a final PR-head review.",
+  "observed_at": "2026-12-10T21:03:45.737018+00:00",
+  "scope": "Independent read-only review of new CodeQL, resolved-runtime Grype and fixed metadata release/attestation workflow source.",
+  "execution_mode": "Actual separately scoped agent source review; no hosted scan, signature or publication execution claimed.",
+  "reviewers": [
+    {
+      "agent": "/root/verification",
+      "role_ids": [
+        "R05",
+        "R06"
+      ],
+      "authorship_boundary": "Reviewer did not author either workflow. Reviewer authored A05 tests and A06 proposal, so this receipt does not independently approve those authored items."
+    }
+  ],
+  "findings": [
+    {
+      "id": "A02-CODEQL-BUNDLE-01",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "CodeQL executable provenance",
+      "evidence": [
+        "codeql-review-initial.json",
+        ".github/workflows/repository-assurance.yml",
+        "https://api.github.com/repos/github/codeql-action/releases/tags/codeql-bundle-v2.27.6"
+      ],
+      "observation": "Initial version-only tools URL was repaired to download the exact official tarball, require 696152722 bytes and SHA-256 89824352b54c92eaff54dfcd27cfada6cb579a4c09d6668eba01a32d5a63745d, and pass the checked local path to init.",
+      "interpretation": "Source-level digest-binding gap closed. Execution and query coverage remain unobserved.",
+      "recommended_action": "Receive actual matrix runs and query diagnostics on the exact candidate.",
+      "status": "resolved"
+    },
+    {
+      "id": "A06-VERIFIER-CREDENTIAL-01",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Independent attestation verification credential context",
+      "evidence": [
+        ".github/workflows/publish-hf.yml",
+        "https://github.com/edithatogo/repository-standards/blob/57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf/conductor/tracks/frontier_04_verification_harness_20261113/attestation-binding.md"
+      ],
+      "observation": "The repaired verify-assurance-release job has only contents/actions/attestations read, no OIDC or write permission, and a fresh hosted runner. It depends on the successful producer and downloads its single exact same-run artifact using the source, run ID and retained producer attempt. The fixed expected manifest digest/source/workflow/run and producer attempt feed the pinned central verifier.",
+      "interpretation": "The central write-free credential contract is now met in source. Producer and verifier evidence use distinct attempt-qualified artifact names, retaining earlier failures and supporting verifier-only retries without confusing the producer attempt.",
+      "recommended_action": "Receive the real signature, positive verification and four negative controls after trusted-main execution.",
+      "status": "resolved",
+      "repair_evidence": {
+        "path": ".github/workflows/publish-hf.yml",
+        "sha256": "f0f9d6aac3afaefcfbf76cde0e2eaf3bd185b6c25266e51e62110987e4cbd2b9",
+        "sections": [
+          "hosted-assurance.outputs",
+          "verify-assurance-release.permissions",
+          "Receive only the successful producer's exact same-run artifact",
+          "Independently authenticate source, signer, digest, hosted builder and producer run"
+        ]
+      }
+    },
+    {
+      "id": "A06-ORIGINAL-PRODUCER-01",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Immutable replay distinguishes original release source from current verification source",
+      "evidence": [
+        ".github/workflows/publish-hf.yml",
+        "tools/hf-release/pipeline.py",
+        "research/qualification/assurance-2026-12-11/a06-release-contract.md"
+      ],
+      "observation": "The producer now obtains original provenance through the existing validated immutable-revision function, requires its bytes payload, retains original-release-provenance.json and its SHA-256, and records original_release_source_revision separately from verification_and_attestation_source_revision. It also records publication disposition and producer run/attempt.",
+      "interpretation": "An exact replay preserves and exposes original release provenance while binding the new verification/signature to the current source. No old release or original producer identity is rewritten.",
+      "recommended_action": "Inspect the actual retained provenance and immutable readback in the receiving artifact.",
+      "status": "resolved",
+      "repair_evidence": {
+        "path": ".github/workflows/publish-hf.yml",
+        "sha256": "f0f9d6aac3afaefcfbf76cde0e2eaf3bd185b6c25266e51e62110987e4cbd2b9",
+        "section": "Receive the actual immutable manifest as the attestation subject"
+      }
+    }
+  ],
+  "accepted_source_observations": [
+    "Existing workflows and schedules reused; no new credential, scheduler, scientific input registration or consumer.",
+    "CodeQL official init/analyze pin 915412ff23e8b7659517e607487dbeae018f2934 supports declared inputs; read-only actions/contents; no Code Scanning SARIF or database upload; ordinary Actions SARIF artifact retained.",
+    "CodeQL matrix targets actions, python and rust on bounded hosted runners. Rust build-mode none can execute build scripts and procedural macros, so it is not a no-code-execution claim.",
+    "Release qualification has contents-read only, no --upload, HfApi(token=False) public reads, frozen runtime CycloneDX inventory and central enforce/critical Grype action 57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf.",
+    "Hosted publication retains current-main Strict prerequisite, repository ID/name/ref, exact manifest and plan digests, fixed OIDC resource, guarded README preimage and immutable Hub read-back.",
+    "Generated subject is the actual remotely verified manifest, not an arbitrary checkout directory. Exact official attestation action 4d101475d8b20a2381f78447822ac1eab6504dd8 delegates to pinned actions/attest.",
+    "Central verification binds source repository via --repo, source/signer digest, main ref, workflow, issuer, SLSA predicate, SHA-256, hosted builder and run invocation; caller-derived expectations do not trust subject claims.",
+    "Legacy device job excludes the new metadata release; it cannot silently dispatch the old release for the new selection.",
+    "Publication failure, read-back failure and scan failure evidence are preserved. Existing pipeline retains original provenance and refuses changed immutable ordinary release objects."
+  ],
+  "adversarial_findings": [
+    "The central verifier can be invoked correctly while violating its credential assumptions; isolated write-free verification is necessary.",
+    "A replay can preserve correct remote bytes yet obscure original producer identity in a new receipt."
+  ],
+  "strongest_alternative_explanation": "Configuration and source review may look complete while the new scanners or signature boundary have never executed. This report deliberately accepts only source design claims and keeps actual-run acceptance pending.",
+  "attempted_falsification": {
+    "executed": [
+      "Compared source tool-input contracts with exact immutable upstream action files.",
+      "Compared pinned binary size/digest with the official GitHub release asset.",
+      "Traced metadata receipt to immutable Hub object SHA-256/size verification and preserved original provenance implementation.",
+      "Traced producer permissions, verifier token inheritance, event activation and legacy release dispatch boundaries.",
+      "Re-read the repaired producer and verifier job boundaries, artifact names, preserved producer-attempt output and original-provenance payload API.",
+      "Compared gh run download extraction semantics and gh attestation verification flags/result schema with their official CLI manuals."
+    ],
+    "not_executed": [
+      "New hosted CodeQL matrix",
+      "Actual Grype scan of the new inventory",
+      "Live metadata publication and signature",
+      "Positive/four negative attestation canaries"
+    ]
+  },
+  "decision": "Accept the exact reviewed workflow source for integration; no open source-level blocking findings in this scope. Actual hosted qualification and receiving remain mandatory and unobserved.",
+  "decision_impact": "The initial source findings are repaired. This is not final PR-head approval, a successful scanner/signature/publication result, provider-setting acceptance or scientific admission.",
+  "limitations": [
+    "Provider default CodeQL configuration remains unobserved.",
+    "Runtime SBOM/Grype does not cover raw biological archives, provider malware exclusions or scientific accuracy.",
+    "Offline A05 recovery is an actual bounded test with invented transport, not a live rollback.",
+    "No PR188 paths, numerical/scientific tolerances, restricted data, repository files or remote resources were changed by this review.",
+    "Initial attempted actionlint path was unavailable; no independent local actionlint success claimed. Integrator reported its own successful actionlint execution."
+  ],
+  "evidence": {
+    "source_bindings": [
+      {
+        "path": ".github/workflows/publish-hf.yml",
+        "size_bytes": 48005,
+        "sha256": "f0f9d6aac3afaefcfbf76cde0e2eaf3bd185b6c25266e51e62110987e4cbd2b9"
+      },
+      {
+        "path": ".github/workflows/repository-assurance.yml",
+        "size_bytes": 7639,
+        "sha256": "75165a8fd7bdc7b5168d2af2be192685f42efab971e4255ee05352de582308a8"
+      }
+    ],
+    "manifest_sha256": "bb9d3ca1feec0a16ad8ea977e96702eedaf76740a0118b4c06e1dfd7b0dc07f8",
+    "publication_plan_sha256": "e3f2d847194645d497499b6f7d46cd6effcf60233f2c86feae2e237bf4e681a9",
+    "central_revision": "57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf",
+    "publisher_sha256": "a726137e0b07f0a9f0885987457323977cd16e912111f5e5197860a03207b4a1",
+    "pipeline_sha256": "b85a8060b42aeb068891863915a07490490d187a87b5af3349830177ccecbd57",
+    "prior_codeql_review": {
+      "path": "codeql-review-initial.json",
+      "sha256": "263bc5004633c67401714908b60dfdef50c7f92d0eebe19fb709b900826de479"
+    },
+    "official_sources": [
+      "https://github.com/github/codeql-action/blob/915412ff23e8b7659517e607487dbeae018f2934/init/action.yml",
+      "https://github.com/github/codeql-action/blob/915412ff23e8b7659517e607487dbeae018f2934/analyze/action.yml",
+      "https://api.github.com/repos/github/codeql-action/releases/tags/codeql-bundle-v2.27.6",
+      "https://docs.github.com/en/code-security/reference/code-scanning/codeql/build-options-for-compiled-languages",
+      "https://github.com/edithatogo/repository-standards/blob/57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf/scripts/attested_evidence.py",
+      "https://github.com/edithatogo/repository-standards/blob/57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf/conductor/tracks/frontier_04_verification_harness_20261113/attestation-binding.md",
+      "https://github.com/edithatogo/repository-standards/blob/57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf/.github/actions/grype-scan/action.yml",
+      "https://github.com/actions/attest-build-provenance/blob/4d101475d8b20a2381f78447822ac1eab6504dd8/action.yml",
+      "https://cli.github.com/manual/gh_run_download",
+      "https://cli.github.com/manual/gh_attestation_verify"
+    ]
+  },
+  "supersedes": {
+    "path": "workflow-review-initial.json",
+    "sha256": "66eef4d5f4b17d14433133f47e46b9b1d55519b484337068fa781d4a8e8755f4",
+    "preserved": true
+  },
+  "native_cli_contract_review": {
+    "gh_run_download": {
+      "source": "https://cli.github.com/manual/gh_run_download",
+      "checks": [
+        "Explicit current run ID supplied.",
+        "Exact --name includes source/run/producer attempt; no wildcard --pattern.",
+        "Explicit --repo uses the trusted workflow repository inherited through the producer gate.",
+        "Single artifact extraction into --dir matches the later release-manifest.json path."
+      ],
+      "executed_here": false
+    },
+    "gh_attestation_verify": {
+      "source": "https://cli.github.com/manual/gh_attestation_verify",
+      "checks": [
+        "Central --repo verifies certificate source repository identity.",
+        "Source/signer digest, source main ref, signer workflow, OIDC issuer, SLSA predicate, SHA-256 and hosted-runner policy are explicit.",
+        "Online GitHub attestation lookup is used; the retained producer bundle is not supplied as a trust root.",
+        "JSON verificationResult.signature.certificate.runInvocationURI and verified subject digest bind the producer run and retained attempt.",
+        "Only the two verified booleans establish the positive result; wrong digest/workflow/source/run controls remain failure checks."
+      ],
+      "executed_here": false
+    }
+  }
+}

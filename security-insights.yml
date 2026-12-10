@@ -1,0 +1,75 @@
+header:
+  schema-version: 2.2.0
+  last-updated: '2026-12-11'
+  last-reviewed: '2026-12-11'
+  url: https://raw.githubusercontent.com/edithatogo/rare-venomics/main/security-insights.yml
+  comment: |
+    Repository-specific assessment for the commit carrying this file. Source
+    and provider observations are separately bound in the dated evidence.
+    This is not an independent certification or a claim that every control
+    passes. Account controls, provider CodeQL configuration and release
+    provenance require their actual receiving evidence.
+
+project:
+  name: Rare Venomics
+  homepage: https://github.com/edithatogo/rare-venomics
+  administrators:
+    - name: Dylan Mordaunt
+      primary: true
+      social: https://github.com/edithatogo
+  repositories:
+    - name: rare-venomics
+      url: https://github.com/edithatogo/rare-venomics
+      comment: Research code, evidence, source contracts and trusted publication.
+    - name: limma-rust
+      url: https://github.com/edithatogo/limma-rust
+      comment: Separately governed candidate numerical dependency and contract.
+  vulnerability-reporting:
+    reports-accepted: true
+    bug-bounty-available: false
+    policy: https://github.com/edithatogo/rare-venomics/blob/main/SECURITY.md
+    contact:
+      name: Dylan Mordaunt
+      primary: true
+      social: https://github.com/edithatogo
+    comment: |
+      Use the repository private reporting option when available. Otherwise
+      request a private contact without disclosing vulnerability details.
+      Provider enablement and a guaranteed response period are not asserted.
+  documentation:
+    quickstart-guide: https://github.com/edithatogo/rare-venomics/blob/main/README.md
+    detailed-guide: https://github.com/edithatogo/rare-venomics/blob/main/research/experiments/README.md
+    design: https://github.com/edithatogo/rare-venomics/blob/main/research/methylation-system-architecture.md
+    release-process: https://github.com/edithatogo/rare-venomics/blob/main/tools/hf-release/README.md
+    support-policy: https://github.com/edithatogo/rare-venomics/blob/main/SECURITY.md
+
+repository:
+  url: https://github.com/edithatogo/rare-venomics
+  status: active
+  accepts-change-request: true
+  accepts-automated-change-request: true
+  core-team:
+    - name: Dylan Mordaunt
+      primary: true
+      social: https://github.com/edithatogo
+  license:
+    url: https://github.com/edithatogo/rare-venomics/blob/main/LICENSE
+    expression: Apache-2.0
+  documentation:
+    contributing-guide: https://github.com/edithatogo/rare-venomics/blob/main/CONTRIBUTING.md
+    dependency-management-policy: https://github.com/edithatogo/rare-venomics/blob/main/research/security-assurance.md
+    governance: https://github.com/edithatogo/rare-venomics/blob/main/conductor/policy/current.md
+    review-policy: https://github.com/edithatogo/rare-venomics/blob/main/research/agentic-panel-review.md
+    security-policy: https://github.com/edithatogo/rare-venomics/blob/main/SECURITY.md
+  security:
+    assessments:
+      self:
+        name: Consolidated supply-chain and security assessment
+        date: '2026-12-11'
+        evidence: https://github.com/edithatogo/rare-venomics/blob/main/research/security-assurance.md
+        comment: |
+          Source-bound OSPS Level 1 mapping with explicit unmet or unobserved
+          controls. Existing strict, privacy, dependency, coverage and scoped
+          SAST receipts retain their real coverage and findings. Dataset rights
+          are separate from the code licence. No clinical or whole-repository
+          security certification is claimed.

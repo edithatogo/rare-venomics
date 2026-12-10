@@ -218,6 +218,198 @@
         "Do not edit the independently owned PR188 numerical/backend paths or the frozen source checkout used for actual scientific execution.",
         "Do not mark this package received until exact integrated-candidate and receiving-main gates have passed; scientific execution and repository delivery remain distinct."
       ]
+    },
+    {
+      "id": "WP-T00-T01-207",
+      "objective": "Receive the bounded T00/T01 reconciliation and advisory software metadata from PR207.",
+      "status": "received",
+      "milestones": [
+        "T00.context",
+        "T00.strict_code",
+        "T00.hosted_ci",
+        "T00.native_hooks",
+        "A04.fair_research_software"
+      ],
+      "integrator": "root",
+      "branch": "maintenance/t00-t01-reconciliation-20261211",
+      "pull_request": 207,
+      "acceptance": [
+        "All eleven reviewed blobs, exact current-base native-hook replay, four required provider checks and independent Codex review received.",
+        "Receiving main6074b9fb3fa28931b7521069782aab98ae49dde1 preserves the exact accepted tree and passes all44Strict checks.",
+        "FAIR tool failures and remaining A01\u2013A08 requirements remain explicit; this bounded package does not complete them."
+      ],
+      "context": [
+        "AGENTS.md",
+        "conductor/workflow.md",
+        "research/qualification/t00-t01-reconciliation-2026-12-11.md"
+      ],
+      "writers": [
+        {
+          "owner": "root",
+          "paths": [
+            "README.md",
+            "CITATION.cff",
+            "codemeta.json",
+            ".github/workflows/fair-software.yml",
+            "conductor/tracks/t00-assurance/index.md",
+            "conductor/tracks/t00-governance/index.md",
+            "conductor/tracks/t00-governance/plan.md",
+            "conductor/tracks/t01-sources/index.md",
+            "conductor/tracks/t01-sources/plan.md",
+            "research/qualification/t00-t01-reconciliation-2026-12-11.md",
+            "research/qualification/t00-t01-reconciliation-2026-12-11.json"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "acceptance",
+          "path": "research/qualification/assurance-2026-12-11/pr207-receiving.json",
+          "sha256": "4153f70e451ba18c211478bf1fdf9f78b4fd2745a1eb4d7f36bc9b1ea2d4738e",
+          "source_sha": "cd32676b25f169887c69c364bca3c51063f11733"
+        },
+        {
+          "kind": "receiving",
+          "path": "research/qualification/assurance-2026-12-11/pr207-receiving.json",
+          "sha256": "4153f70e451ba18c211478bf1fdf9f78b4fd2745a1eb4d7f36bc9b1ea2d4738e",
+          "source_sha": "6074b9fb3fa28931b7521069782aab98ae49dde1"
+        }
+      ],
+      "exclusions": [
+        "The four baseline required checks remain unchanged; provider/account settings, optional tools and wider scientific scopes are separate."
+      ]
+    },
+    {
+      "id": "WP-ASSURANCE-01",
+      "objective": "Receive PR207 and qualify the remaining A01\u2013A08 repository and Hub assurance as one consolidated maintenance work package, preserving external settings, scientific and source boundaries.",
+      "status": "active",
+      "milestones": [
+        "A01.registry_policy",
+        "A02.security_supply_chain",
+        "A03.universal_health",
+        "A04.fair_research_software",
+        "A05.advanced_verification",
+        "A06.release_assurance",
+        "A07.operational_maturity",
+        "A08.hub_assurance"
+      ],
+      "integrator": "root",
+      "branch": "maintenance/a01-a08-consolidated-20261211",
+      "pull_request": null,
+      "acceptance": [
+        "PR207 exact protected candidate and receiving-main evidence are verified and retained.",
+        "Applicable remaining assurance controls have exact-source implementation, actual execution, independent review and explicit findings, applicability and external-dependency dispositions.",
+        "One current-base candidate receives actual installed native-hook replay, full Strict/privacy/dependency/Codecov and applicable assurance checks, followed by changed-blob and main receiving verification.",
+        "Existing trusted publisher alone receives the reviewed bounded metadata release, authenticates its actual release artifact, and verifies immutable readback without changing historical objects.",
+        "No invented FAIR certification, release DOI, scan coverage, account-setting proof, biological independence or scientific admission; unresolved controls remain open."
+      ],
+      "context": [
+        "AGENTS.md",
+        "conductor/workflow.md",
+        "conductor/tracks/t00-assurance/spec.md",
+        "conductor/tracks/t00-assurance/plan.md",
+        "research/ci-plan.md"
+      ],
+      "writers": [
+        {
+          "owner": "supply_chain",
+          "paths": [
+            "SECURITY.md",
+            "CONTRIBUTING.md",
+            "security-insights.yml",
+            "research/security-assurance.md",
+            "research/qualification/assurance-2026-12-11/supply-chain-sources.json",
+            "research/qualification/assurance-2026-12-11/supply-chain-assessment.json",
+            "research/qualification/assurance-2026-12-11/supply-chain-security-insights-v2.2.0.cue",
+            "research/qualification/assurance-2026-12-11/supply-chain-security-insights-LICENSE.txt"
+          ]
+        },
+        {
+          "owner": "fair_hub",
+          "paths": [
+            "scripts/assurance_metadata.py",
+            "scripts/tests/test_assurance_metadata.py",
+            "research/releases/2026-12-11-assurance-metadata/",
+            "research/qualification/assurance-2026-12-11/fair-hub.md",
+            "research/qualification/assurance-2026-12-11/fair-hub.json",
+            "research/qualification/assurance-2026-12-11/fair-hub-croissant-validation.json",
+            "research/qualification/assurance-2026-12-11/fair-hub-howfairis-environment.json",
+            "research/qualification/assurance-2026-12-11/fair-hub-howfairis-exact.json",
+            "research/qualification/assurance-2026-12-11/fair-hub-howfairis-exact.log",
+            "research/qualification/assurance-2026-12-11/fair-hub-input-readback.json",
+            "research/qualification/assurance-2026-12-11/fair-hub-metadata-dryrun.json",
+            "research/qualification/assurance-2026-12-11/fair-hub-provider-scan-coverage.json",
+            "research/qualification/assurance-2026-12-11/fair-hub-retained-attempts.json",
+            "research/qualification/assurance-2026-12-11/fair-hub-software-metadata-validation.json",
+            "research/qualification/assurance-2026-12-11/fair-hub-source-pins.json",
+            "scripts/assurance_fair.py",
+            "scripts/tests/test_assurance_fair.py",
+            "tools/assurance-fair/requirements.txt",
+            "tools/assurance-fair/build-requirements.txt",
+            "research/qualification/assurance-2026-12-11/fair-cli-capture-qualification.json",
+            "research/qualification/assurance-2026-12-11/fair-hub-link-repair.json"
+          ]
+        },
+        {
+          "owner": "verification",
+          "paths": [
+            "scripts/tests/test_assurance_invariants.py",
+            "scripts/tests/qualify_assurance_mutations.py",
+            "scripts/tests/test_assurance_mutations.py",
+            "research/qualification/assurance-2026-12-11/a05-mutation-execution.json",
+            "research/qualification/assurance-2026-12-11/a05-advanced-verification.md",
+            "research/qualification/assurance-2026-12-11/a06-release-contract.md"
+          ]
+        },
+        {
+          "owner": "root",
+          "paths": [
+            "conductor/work-packages.json",
+            "conductor/dependencies.json",
+            "conductor/tracks.md",
+            "conductor/tracks/t00-assurance/plan.md",
+            "conductor/tracks/t00-assurance/index.md",
+            ".github/workflows/repository-assurance.yml",
+            ".github/workflows/publish-hf.yml",
+            ".github/workflows/fair-software.yml",
+            "scripts/operational_health.py",
+            "scripts/tests/test_operational_health.py",
+            "research/qualification/assurance-2026-12-11/operations-input.json",
+            "research/qualification/assurance-2026-12-11/operations.json",
+            "research/qualification/assurance-2026-12-11/operations.md",
+            "research/qualification/assurance-2026-12-11/pr207-receiving.json",
+            "research/qualification/assurance-2026-12-11/integration.json",
+            "research/qualification/assurance-2026-12-11/README.md",
+            "research/qualification/assurance-2026-12-11/independent-review.json",
+            "research/qualification/assurance-2026-12-11/review-supply-chain.json",
+            "research/qualification/assurance-2026-12-11/review-fair-hub.json",
+            "research/qualification/assurance-2026-12-11/review-fair-projection.json",
+            "research/qualification/assurance-2026-12-11/review-fair-validators.json",
+            "research/qualification/assurance-2026-12-11/review-a05-a07-original.json",
+            "research/qualification/assurance-2026-12-11/review-a07-repair.json",
+            "research/qualification/assurance-2026-12-11/review-a07-final.json",
+            "research/qualification/assurance-2026-12-11/review-workflow-original.json",
+            "research/qualification/assurance-2026-12-11/operations-original.json",
+            "research/qualification/assurance-2026-12-11/operations-artifact-sample.json",
+            "research/qualification/assurance-2026-12-11/operations-schedules.json",
+            "research/qualification/assurance-2026-12-11/workflow-review-final.json",
+            "research/qualification/assurance-2026-12-11/workflow-review-final.md",
+            "research/qualification/assurance-2026-12-11/codeql-review-initial.json",
+            "conductor/tracks/t00-assurance/spec.md",
+            "research/qualification/assurance-2026-12-11/format-repair.json",
+            "research/qualification/assurance-2026-12-11/review-fair-cli.json",
+            "research/qualification/assurance-2026-12-11/review-card-links.json"
+          ]
+        }
+      ],
+      "evidence": [],
+      "exclusions": [
+        "Preserve the seven numerical/backend paths independently owned by PR188 and all frozen scientific sources, protocols, results and private exports.",
+        "No new publisher, scheduler, autonomous merge writer, paid service, token, third-party submission or communication. The Irukandji email remains unsent.",
+        "Existing four app-bound required contexts and zero required human approvals remain; browser-unavailable settings and unobserved account recovery stay explicit.",
+        "Only the current-source qualified bounded increment may be received; wider A01\u2013A08 controls with absent external evidence remain unresolved.",
+        "Parallel PR209 owns its scientific acquisition paths. Common Conductor paths require serial integration; competing Hub card preimages require actual immutable readback and reviewed metadata refresh."
+      ]
     }
   ]
 }

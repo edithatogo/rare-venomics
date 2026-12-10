@@ -63,3 +63,117 @@ jobs:
       reviewed_findings: .github/opengrep-reviewed-findings.json
     permissions:
       contents: read
+
+  codeql-qualified:
+    name: CodeQL qualification (${{ matrix.language }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [actions, python, rust]
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Receive the exact official CodeQL bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          bundle="$RUNNER_TEMP/codeql-bundle.tar.gz"
+          curl --fail --location --proto '=https' --tlsv1.2 --retry 2 --max-time 300 \
+            https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.6/codeql-bundle-linux64.tar.gz \
+            --output "$bundle"
+          test "$(stat --format=%s "$bundle")" = 696152722
+          printf '%s  %s\n' '89824352b54c92eaff54dfcd27cfada6cb579a4c09d6668eba01a32d5a63745d' "$bundle" | sha256sum --check -
+      - name: Initialise the pinned read-only analysis
+        id: codeql
+        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934  # v4.39.5
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          tools: ${{ runner.temp }}/codeql-bundle.tar.gz
+          queries: security-extended
+          ram: 4096
+          threads: 2
+      - name: Execute queries without changing provider CodeQL configuration
+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934  # v4.39.5
+        with:
+          output: ${{ runner.temp }}/codeql-results
+          upload: never
+          upload-database: 'false'
+          wait-for-processing: 'false'
+      - name: Preserve actual query results and diagnostic coverage
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: codeql-${{ matrix.language }}-${{ github.sha }}
+          path: ${{ runner.temp }}/codeql-results
+          if-no-files-found: error
+          retention-days: 30
+
+  release-qualification:
+    name: Release inventory and Grype qualification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.13'
+          enable-cache: false
+      - name: Qualify the real reviewed metadata plan without publication credentials
+        env:
+          SOURCE_REVISION: ${{ github.sha }}
+          HF_HUB_DISABLE_TELEMETRY: '1'
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv sync --project tools/hf-release --frozen --python 3.15.2
+          uv run --project tools/hf-release --frozen python tools/hf-release/publisher.py \
+            --manifest research/releases/2026-12-11-assurance-metadata/manifest.json --root . \
+            --source-revision "$SOURCE_REVISION" --receipt "$RUNNER_TEMP/metadata-local-validation.json"
+          uv run --project tools/hf-release --frozen python tools/hf-release/pipeline.py publish-inputs \
+            --config research/releases/2026-12-11-assurance-metadata/publication-plan.json --root . \
+            --source-revision "$SOURCE_REVISION" --receipt "$RUNNER_TEMP/metadata-read-only-validation.json"
+          uv run --project tools/hf-release --frozen python -m pip_audit \
+            --format cyclonedx-json --output "$RUNNER_TEMP/publisher-runtime.cyclonedx.json"
+      - name: Scan the actual locked publisher and verification runtime inventory
+        uses: edithatogo/repository-standards/.github/actions/grype-scan@57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf
+        with:
+          sbom: ${{ runner.temp }}/publisher-runtime.cyclonedx.json
+          mode: enforce
+          severity-cutoff: critical
+          source-sha: ${{ github.sha }}
+          source-role: build-source
+          output-directory: ${{ runner.temp }}/grype-release
+          artifact-name: grype-publisher-runtime-${{ github.sha }}
+      - name: Preserve real metadata and runtime qualification evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: metadata-release-qualification-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/metadata-local-validation.json
+            ${{ runner.temp }}/metadata-read-only-validation.json
+            ${{ runner.temp }}/publisher-runtime.cyclonedx.json
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,447 @@
+{
+  "actual_attempts": [
+    {
+      "cause": "Initial minimal environment omitted required network proxy; direct DNS failed. Five-category score not produced or inferred.",
+      "disposition": "retained_operational_failure",
+      "receipt": {
+        "artifacts": [
+          {
+            "path": "stdout.log",
+            "sha256": "6b08de293d5950575d001561709eaedc291a4c2320a05da523c0a35032ae8aa0",
+            "size_bytes": 143
+          },
+          {
+            "path": "stderr.log",
+            "sha256": "0e68df902d94a3256ef9742f4547412f4582040053bbcc8ed812574a9d03c283",
+            "size_bytes": 1285
+          }
+        ],
+        "badge_call_to_action": null,
+        "calculated_parts": null,
+        "categories": null,
+        "certification": false,
+        "command": [
+          "--branch",
+          "6074b9fb3fa28931b7521069782aab98ae49dde1",
+          "https://github.com/edithatogo/rare-venomics"
+        ],
+        "completed_at_utc": "2026-12-10T21:01:53.822210+00:00",
+        "credentials_supplied": false,
+        "environment": {
+          "Pygments": "2.21.0",
+          "backoff": "1.11.1",
+          "beautifulsoup4": "4.15.0",
+          "certifi": "2026.11.20",
+          "charset-normalizer": "3.5.3",
+          "click": "7.1.2",
+          "colorama": "0.4.6",
+          "docutils": "0.16",
+          "howfairis": "0.14.2",
+          "idna": "3.21",
+          "ratelimit": "2.2.1",
+          "requests": "2.34.2",
+          "ruamel.yaml": "0.16.13",
+          "setuptools": "84.2.1",
+          "soupsieve": "4.1.4",
+          "typing_extensions": "4.16.0",
+          "urllib3": "2.8.0",
+          "voluptuous": "0.11.7"
+        },
+        "errors": [
+          "oversized output or nonempty diagnostic stream",
+          "five category headings are incomplete or repeated",
+          "one complete five-category result is required",
+          "raw exit code and badge call-to-action do not match"
+        ],
+        "owner_acceptance": false,
+        "possible_parts": 5,
+        "python_version": "3.12.16",
+        "raw_exit_code": 1,
+        "registry_acceptance": false,
+        "repo_configuration": "normal exact-source .howfairis.yml semantics; absence is recorded",
+        "repository": "https://github.com/edithatogo/rare-venomics",
+        "runner_sha256": "06a9087091301c213b8a4f2cff797d2d6dc79c34565a39f8453f32e8007932ff",
+        "schema_version": 1,
+        "source_files": [
+          {
+            "path": "README.md",
+            "present": true,
+            "sha256": "307df7428ab2e83732b18a4c775a8add95899c46acb64581bd4e6c104facdb38",
+            "size_bytes": 13381
+          },
+          {
+            "path": "CITATION.cff",
+            "present": true,
+            "sha256": "6ef2acae64dc664936f910467a505758d194cbec4d466116540353ab5d24347d",
+            "size_bytes": 328
+          },
+          {
+            "path": "codemeta.json",
+            "present": true,
+            "sha256": "c8bae59f6b2686b95a8b90ac477ecc760d4cc518f33378ca4c4acf665f228622",
+            "size_bytes": 633
+          },
+          {
+            "path": ".howfairis.yml",
+            "present": false
+          }
+        ],
+        "source_revision": "6074b9fb3fa28931b7521069782aab98ae49dde1",
+        "started_at_utc": "2026-12-10T21:01:52.994237+00:00",
+        "status": "operational_failure",
+        "tool": "howfairis",
+        "tool_version": "0.14.2"
+      },
+      "stderr": "socket.gaierror: [Errno -3] Temporary failure in name resolution\n\nThe above exception was the direct cause of the following exception:\n\nurllib3.exceptions.NameResolutionError: HTTPSConnection(host='raw.githubusercontent.com', port=443): Failed to resolve 'raw.githubusercontent.com' ([Errno -3] Temporary failure in name resolution)\n\nThe above exception was the direct cause of the following exception:\n\nurllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='raw.githubusercontent.com', port=443): Max retries exceeded with url: /edithatogo/rare-venomics/6074b9fb3fa28931b7521069782aab98ae49dde1/.howfairis.yml (Caused by NameResolutionError(\"HTTPSConnection(host='raw.githubusercontent.com', port=443): Failed to resolve 'raw.githubusercontent.com' ([Errno -3] Temporary failure in name resolution)\"))\n\nDuring handling of the above exception, another exception occurred:\n\nrequests.exceptions.ConnectionError: HTTPSConnectionPool(host='raw.githubusercontent.com', port=443): Max retries exceeded with url: /edithatogo/rare-venomics/6074b9fb3fa28931b7521069782aab98ae49dde1/.howfairis.yml (Caused by NameResolutionError(\"HTTPSConnection(host='raw.githubusercontent.com', port=443): Failed to resolve 'raw.githubusercontent.com' ([Errno -3] Temporary failure in name resolution)\"))\n",
+      "stdout": "Checking compliance with fair-software.eu...\nurl: https://github.com/edithatogo/rare-venomics\nbranch: 6074b9fb3fa28931b7521069782aab98ae49dde1\n"
+    },
+    {
+      "disposition": "completed_advisory_assessment",
+      "receipt": {
+        "artifacts": [
+          {
+            "path": "stdout.log",
+            "sha256": "574e2ef7614e81f5da9bae25496cda67b461070495e776810bf77781f6959f74",
+            "size_bytes": 1058
+          },
+          {
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size_bytes": 0
+          }
+        ],
+        "badge_call_to_action": "missing_badge",
+        "calculated_parts": 3,
+        "categories": {
+          "checklist": false,
+          "citation": true,
+          "license": true,
+          "registry": false,
+          "repository": true
+        },
+        "certification": false,
+        "command": [
+          "--branch",
+          "6074b9fb3fa28931b7521069782aab98ae49dde1",
+          "https://github.com/edithatogo/rare-venomics"
+        ],
+        "completed_at_utc": "2026-12-10T21:03:32.623618+00:00",
+        "environment": {
+          "Pygments": "2.21.0",
+          "backoff": "1.11.1",
+          "beautifulsoup4": "4.15.0",
+          "certifi": "2026.11.20",
+          "charset-normalizer": "3.5.3",
+          "click": "7.1.2",
+          "colorama": "0.4.6",
+          "docutils": "0.16",
+          "howfairis": "0.14.2",
+          "idna": "3.21",
+          "ratelimit": "2.2.1",
+          "requests": "2.34.2",
+          "ruamel.yaml": "0.16.13",
+          "setuptools": "84.2.1",
+          "soupsieve": "4.1.4",
+          "typing_extensions": "4.16.0",
+          "urllib3": "2.8.0",
+          "voluptuous": "0.11.7"
+        },
+        "errors": [],
+        "github_or_gitlab_credentials_supplied": false,
+        "network_transport_environment_keys": [
+          "ALL_PROXY",
+          "HTTPS_PROXY",
+          "HTTP_PROXY",
+          "NO_PROXY",
+          "REQUESTS_CA_BUNDLE",
+          "SSL_CERT_FILE",
+          "all_proxy",
+          "http_proxy",
+          "https_proxy",
+          "no_proxy"
+        ],
+        "owner_acceptance": false,
+        "possible_parts": 5,
+        "python_version": "3.12.16",
+        "raw_exit_code": 1,
+        "registry_acceptance": false,
+        "repo_configuration": "normal exact-source .howfairis.yml semantics; absence is recorded",
+        "repository": "https://github.com/edithatogo/rare-venomics",
+        "runner_sha256": "27859e00fd8d887f5ca661d176966743dfafcdeb9db62f19e85528d7a3459a46",
+        "schema_version": 1,
+        "source_files": [
+          {
+            "path": "README.md",
+            "present": true,
+            "sha256": "307df7428ab2e83732b18a4c775a8add95899c46acb64581bd4e6c104facdb38",
+            "size_bytes": 13381
+          },
+          {
+            "path": "CITATION.cff",
+            "present": true,
+            "sha256": "6ef2acae64dc664936f910467a505758d194cbec4d466116540353ab5d24347d",
+            "size_bytes": 328
+          },
+          {
+            "path": "codemeta.json",
+            "present": true,
+            "sha256": "c8bae59f6b2686b95a8b90ac477ecc760d4cc518f33378ca4c4acf665f228622",
+            "size_bytes": 633
+          },
+          {
+            "path": ".howfairis.yml",
+            "present": false
+          }
+        ],
+        "source_revision": "6074b9fb3fa28931b7521069782aab98ae49dde1",
+        "started_at_utc": "2026-12-10T21:02:46.927810+00:00",
+        "status": "assessment_completed_advisory",
+        "tool": "howfairis",
+        "tool_version": "0.14.2"
+      },
+      "repair": "Allow standard network transport proxy/CA environment keys only, excluding APIKEY_GITHUB/APIKEY_GITLAB and GitHub/GitLab tokens. NETRC points to an absent file in the new output directory. Transport variable values are not recorded.",
+      "stderr": "",
+      "stdout": "Checking compliance with fair-software.eu...\nurl: https://github.com/edithatogo/rare-venomics\nbranch: 6074b9fb3fa28931b7521069782aab98ae49dde1\n(1/5) repository\n      \u2713 has_open_repository\n(2/5) license\n      \u2713 has_license\n(3/5) registry\n      \u00d7 has_ascl_badge\n      \u00d7 has_bintray_badge\n      \u00d7 has_conda_badge\n      \u00d7 has_cran_badge\n      \u00d7 has_crates_badge\n      \u00d7 has_maven_badge\n      \u00d7 has_npm_badge\n      \u00d7 has_pypi_badge\n      \u00d7 has_rsd_badge\n      \u00d7 is_on_github_marketplace\n(4/5) citation\n      \u00d7 has_citation_file\n      \u2713 has_citationcff_file\n      \u2713 has_codemeta_file\n      \u00d7 has_zenodo_badge\n      \u00d7 has_zenodo_metadata_file\n(5/5) checklist\n      \u00d7 has_core_infrastructures_badge\n\nCalculated compliance: \u25cf \u25cf \u25cb \u25cf \u25cb\n\nIt seems you have not yet added the fair-software.eu badge to your README.md. You can do so by pasting the following snippet:\n\n[![fair-software.eu](https://img.shields.io/badge/fair--software.eu-%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8B%20%20%E2%97%8F%20%20%E2%97%8B-orange)](https://fair-software.eu)\n"
+    }
+  ],
+  "actual_checks": {
+    "coverage": {
+      "covered_branches": 37,
+      "covered_lines": 91,
+      "excluded_lines": 0,
+      "missing_branches": 1,
+      "missing_lines": 9,
+      "num_branches": 38,
+      "num_partial_branches": 1,
+      "num_statements": 100,
+      "percent_branches_covered": 97.36842105263158,
+      "percent_branches_covered_display": "97",
+      "percent_covered": 92.7536231884058,
+      "percent_covered_display": "93",
+      "percent_statements_covered": 91.0,
+      "percent_statements_covered_display": "91"
+    },
+    "ruff": "passed",
+    "strict_pyright": {
+      "errors": 0,
+      "informations": 0,
+      "warnings": 0
+    },
+    "unittest_failures": 0,
+    "unittest_tests": 9
+  },
+  "actual_installation": {
+    "build_isolation": false,
+    "dependency_resolution_during_install": false,
+    "hashes_required": true,
+    "index_url": "https://pypi.org/simple",
+    "outcome": "passed",
+    "runtime_install_no_cache": true,
+    "source_only_packages_actually_rebuilt": [
+      "ratelimit==2.2.1",
+      "voluptuous==0.11.7"
+    ],
+    "uv_pip_check": {
+      "compatible": true,
+      "exit_code": 0,
+      "installed_packages": 18
+    }
+  },
+  "author_agent": "fair_hub",
+  "candidate_bindings": [
+    {
+      "path": "scripts/assurance_fair.py",
+      "sha256": "27859e00fd8d887f5ca661d176966743dfafcdeb9db62f19e85528d7a3459a46",
+      "size_bytes": 8784
+    },
+    {
+      "path": "scripts/tests/test_assurance_fair.py",
+      "sha256": "4060eeb4a00877d7aa2223b8bca7f89afe4d7e1db9a66d36be66a33a1ff5f057",
+      "size_bytes": 8756
+    },
+    {
+      "path": "tools/assurance-fair/requirements.txt",
+      "sha256": "aae974a4da9962262178e3400302da7c68fbb67b7eb445d32072ff6856037f76",
+      "size_bytes": 1887
+    },
+    {
+      "path": "tools/assurance-fair/build-requirements.txt",
+      "sha256": "05cafceb4327a0f1d8141b3cc5dc6b00ec623280e59a2e12c8f2fab019fdb8d5",
+      "size_bytes": 184
+    }
+  ],
+  "date": "2026-12-11",
+  "independent_review_of_this_addendum": false,
+  "limitations": [
+    "The received207 source is the assessed target. Hosted qualification of the consolidated candidate requires its own exact SHA and current checkouts.",
+    "howfairis is a five-category advisory metadata assessment; its exit1 may indicate a badge call-to-action. The runner records that raw code and only classifies completion when all exact-source, category and diagnostic conditions agree.",
+    "Missing registry and checklist signals remain false. No badge, DOI, registry acceptance, owner acceptance, independent human review or scientific qualification is created.",
+    "The runtime is isolated from tools/hf-release; the build backend is not counted as one of the17 runtime dependencies.",
+    "The hosted wrapper must retain all output files even on operational failure. The upstream GitHub-action failure at default-branch lookup remains historical failure."
+  ],
+  "other_retained_attempts": [
+    {
+      "first_command": "coverage run --branch --source=scripts/assurance_fair.py -m unittest ...",
+      "kind": "coverage_harness",
+      "outcome": "9tests passed but no coverage collected because --source expected a module name. No coverage pass claimed. Corrected to --source=assurance_fair; actual results above."
+    }
+  ],
+  "record_type": "exact_source_howfairis_capture_qualification",
+  "schema_version": 1,
+  "source_revision": "6074b9fb3fa28931b7521069782aab98ae49dde1",
+  "timezone": "Australia/Brisbane",
+  "tool": {
+    "name": "howfairis",
+    "official_artifacts": {
+      "build_backend": {
+        "name": "setuptools",
+        "requires_python": ">=3.10",
+        "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+        "version": "84.2.1"
+      },
+      "runtime": [
+        {
+          "filename": "backoff-1.11.1-py2.py3-none-any.whl",
+          "name": "backoff",
+          "packagetype": "bdist_wheel",
+          "sha256": "61928f8fa48d52e4faa81875eecf308eccfb1016b018bb6bd21e05b5d90a96c5",
+          "url": "https://files.pythonhosted.org/packages/d7/dd/88df7d5b2077825d6757a674123062c6e7545cc61556b42739e8757b7b65/backoff-1.11.1-py2.py3-none-any.whl",
+          "version": "1.11.1"
+        },
+        {
+          "filename": "beautifulsoup4-4.15.0-py3-none-any.whl",
+          "name": "beautifulsoup4",
+          "packagetype": "bdist_wheel",
+          "sha256": "d6f88de62e1d4e38ecb1077eb9724cd0eff29d2a08ca16a401e9b9e93f117cf9",
+          "url": "https://files.pythonhosted.org/packages/88/c6/92fcd42f1ba33e1184263f25bfabf3d27c383410470f169e4b8163bf9c17/beautifulsoup4-4.15.0-py3-none-any.whl",
+          "version": "4.15.0"
+        },
+        {
+          "filename": "certifi-2026.11.20-py3-none-any.whl",
+          "name": "certifi",
+          "packagetype": "bdist_wheel",
+          "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+          "url": "https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl",
+          "version": "2026.11.20"
+        },
+        {
+          "filename": "charset_normalizer-3.5.3-py3-none-any.whl",
+          "name": "charset-normalizer",
+          "packagetype": "bdist_wheel",
+          "sha256": "96e268b0cbda016ac519513294fcd17032264085b600abaac58b93049477e132",
+          "url": "https://files.pythonhosted.org/packages/d2/0d/07ab8eb9b7015274353eac2add4067bde1ab1b51912bbae505392905eedd/charset_normalizer-3.5.3-py3-none-any.whl",
+          "version": "3.5.3"
+        },
+        {
+          "filename": "click-7.1.2-py2.py3-none-any.whl",
+          "name": "click",
+          "packagetype": "bdist_wheel",
+          "sha256": "dacca89f4bfadd5de3d7489b7c8a566eee0d3676333fbb50030263894c38c0dc",
+          "url": "https://files.pythonhosted.org/packages/d2/3d/fa76db83bf75c4f8d338c2fd15c8d33fdd7ad23a9b5e57eb6c5de26b430e/click-7.1.2-py2.py3-none-any.whl",
+          "version": "7.1.2"
+        },
+        {
+          "filename": "colorama-0.4.6-py2.py3-none-any.whl",
+          "name": "colorama",
+          "packagetype": "bdist_wheel",
+          "sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+          "url": "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl",
+          "version": "0.4.6"
+        },
+        {
+          "filename": "docutils-0.16-py2.py3-none-any.whl",
+          "name": "docutils",
+          "packagetype": "bdist_wheel",
+          "sha256": "0c5b78adfbf7762415433f5515cd5c9e762339e23369dbe8000d84a4bf4ab3af",
+          "url": "https://files.pythonhosted.org/packages/81/44/8a15e45ffa96e6cf82956dd8d7af9e666357e16b0d93b253903475ee947f/docutils-0.16-py2.py3-none-any.whl",
+          "version": "0.16"
+        },
+        {
+          "filename": "howfairis-0.14.2-py3-none-any.whl",
+          "name": "howfairis",
+          "packagetype": "bdist_wheel",
+          "sha256": "7433c6061aceebc2126dcf9a8809b501138ca6a42d362c618f094fc1af482b11",
+          "url": "https://files.pythonhosted.org/packages/1f/23/c3c0a578b920aa2a04adb10740865c8b960c743a3dfff03edc29cf7eecab/howfairis-0.14.2-py3-none-any.whl",
+          "version": "0.14.2"
+        },
+        {
+          "filename": "idna-3.21-py3-none-any.whl",
+          "name": "idna",
+          "packagetype": "bdist_wheel",
+          "sha256": "387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7",
+          "url": "https://files.pythonhosted.org/packages/1a/b2/3b613e8a32f9de30d202ae40031f4946248eb716797a3ecb4fc9d9610ef5/idna-3.21-py3-none-any.whl",
+          "version": "3.21"
+        },
+        {
+          "filename": "pygments-2.21.0-py3-none-any.whl",
+          "name": "Pygments",
+          "packagetype": "bdist_wheel",
+          "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+          "url": "https://files.pythonhosted.org/packages/71/46/17f022dd3e953bf20a04a028a21ec746d942f8d2af30fa0f124fa0e6a684/pygments-2.21.0-py3-none-any.whl",
+          "version": "2.21.0"
+        },
+        {
+          "filename": "ratelimit-2.2.1.tar.gz",
+          "name": "ratelimit",
+          "packagetype": "sdist",
+          "sha256": "af8a9b64b821529aca09ebaf6d8d279100d766f19e90b5059ac6a718ca6dee42",
+          "url": "https://files.pythonhosted.org/packages/ab/38/ff60c8fc9e002d50d48822cc5095deb8ebbc5f91a6b8fdd9731c87a147c9/ratelimit-2.2.1.tar.gz",
+          "version": "2.2.1"
+        },
+        {
+          "filename": "requests-2.34.2-py3-none-any.whl",
+          "name": "requests",
+          "packagetype": "bdist_wheel",
+          "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0",
+          "url": "https://files.pythonhosted.org/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl",
+          "version": "2.34.2"
+        },
+        {
+          "filename": "ruamel.yaml-0.16.13-py2.py3-none-any.whl",
+          "name": "ruamel.yaml",
+          "packagetype": "bdist_wheel",
+          "sha256": "64b06e7873eb8e1125525ecef7345447d786368cadca92a7cd9b59eae62e95a3",
+          "url": "https://files.pythonhosted.org/packages/ed/c3/4c823dac2949a6baf36a4987d04c50d30184147393ba6f4bfb4c67d15a13/ruamel.yaml-0.16.13-py2.py3-none-any.whl",
+          "version": "0.16.13"
+        },
+        {
+          "filename": "soupsieve-4.1.4-py3-none-any.whl",
+          "name": "soupsieve",
+          "packagetype": "bdist_wheel",
+          "sha256": "03bbb16915c1e13a4746fdc84a97e5999888aae3208516604d7bfc786aba0aef",
+          "url": "https://files.pythonhosted.org/packages/e6/50/3ff53ec2d16bac3a7b21def7c2773a32a5aebe45d01c6adf96b685cb6504/soupsieve-4.1.4-py3-none-any.whl",
+          "version": "4.1.4"
+        },
+        {
+          "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+          "name": "typing_extensions",
+          "packagetype": "bdist_wheel",
+          "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+          "url": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+          "version": "4.16.0"
+        },
+        {
+          "filename": "urllib3-2.8.0-py3-none-any.whl",
+          "name": "urllib3",
+          "packagetype": "bdist_wheel",
+          "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3",
+          "url": "https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl",
+          "version": "2.8.0"
+        },
+        {
+          "filename": "voluptuous-0.11.7.tar.gz",
+          "name": "voluptuous",
+          "packagetype": "sdist",
+          "sha256": "2abc341dbc740c5e2302c7f9b8e2e243194fb4772585b991931cb5b22e9bf456",
+          "url": "https://files.pythonhosted.org/packages/24/3b/fe531688c0d9e057fccc0bc9430c0a3d4b90e0d2f015326e659c2944e328/voluptuous-0.11.7.tar.gz",
+          "version": "0.11.7"
+        }
+      ]
+    },
+    "python": "3.12.16",
+    "runtime_packages": 17,
+    "separately_pinned_build_backend": "setuptools84.2.1",
+    "uv_observed_version": "0.13.13",
+    "version": "0.14.2"
+  }
+}

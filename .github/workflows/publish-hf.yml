@@ -12,13 +12,13 @@ on:
         required: true
         type: choice
         default: '2026-11-22'
-        options: ['2026-11-22', '2026-11-25-v01']
+        options: ['2026-11-22', '2026-11-25-v01', '2026-12-11-assurance-metadata']
       target:
         description: Reviewed hosted pipeline, estate correction, V01 metadata, or registered device
         required: true
         type: choice
         default: hosted-pipeline
-        options: [hosted-pipeline, hosted-estate, hosted-v01, macos-arm64, windows-x64, linux-x64]
+        options: [hosted-pipeline, hosted-estate, hosted-v01, hosted-assurance, macos-arm64, windows-x64, linux-x64]
 permissions:
   contents: read
 concurrency:
@@ -33,7 +33,7 @@ jobs:
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'push' || github.event_name == 'schedule' ||
       (github.event_name == 'workflow_dispatch' &&
-      (inputs.target == 'hosted-pipeline' || inputs.target == 'hosted-v01' || inputs.target == 'hosted-estate')))
+      (inputs.target == 'hosted-pipeline' || inputs.target == 'hosted-v01' || inputs.target == 'hosted-estate' || inputs.target == 'hosted-assurance')))
     runs-on: ubuntu-24.04
     timeout-minutes: 50
     permissions:
@@ -466,6 +466,269 @@ jobs:
             ${{ runner.temp }}/v01-oidc-upload.json
           if-no-files-found: error
           retention-days: 14
+
+  # oidc-assurance-metadata-activation-2026-12-11
+  hosted-assurance:
+    needs: strict-gate
+    outputs:
+      publish: ${{ steps.activation.outputs.publish }}
+      producer-attempt: ${{ steps.activation.outputs.producer-attempt }}
+    if: >-
+      github.repository_id == '1467227964' &&
+      github.repository == 'edithatogo/rare-venomics' &&
+      github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'workflow_dispatch' && inputs.target == 'hosted-assurance') ||
+      github.event_name == 'push')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+      attestations: write
+    env:
+      SOURCE_REVISION: ${{ github.sha }}
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      ASSURANCE_PLAN: research/releases/2026-12-11-assurance-metadata/publication-plan.json
+      ASSURANCE_MANIFEST: research/releases/2026-12-11-assurance-metadata/manifest.json
+      ASSURANCE_MANIFEST_SHA256: 900ed50725ebbee375a58e922e49ab087373c1cb921b543cd75e8eb403db569f
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+      - name: Select only this reviewed metadata activation on current main
+        id: activation
+        env:
+          SELECTED_RELEASE: ${{ inputs.release }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_REVISION"
+          test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$SOURCE_REVISION"
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            git show HEAD^:.github/workflows/publish-hf.yml > "$RUNNER_TEMP/previous-assurance-publisher.yml"
+            if grep -Fq '  # oidc-assurance-metadata-activation-2026-12-11' "$RUNNER_TEMP/previous-assurance-publisher.yml"; then
+              echo 'publish=false' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          else
+            test "$GITHUB_EVENT_NAME" = workflow_dispatch
+            test "$SELECTED_RELEASE" = 2026-12-11-assurance-metadata
+          fi
+          printf '%s  %s\n' "$ASSURANCE_MANIFEST_SHA256" "$ASSURANCE_MANIFEST" | sha256sum --check -
+          printf '%s  %s\n' '191f16377cc0f9798a282c8311b250811afbede66b84fb93d599b65e77992957' "$ASSURANCE_PLAN" | sha256sum --check -
+          echo 'publish=true' >> "$GITHUB_OUTPUT"
+          printf 'producer-attempt=%s\n' "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        if: steps.activation.outputs.publish == 'true'
+        with:
+          version: '0.13.13'
+          enable-cache: false
+      - name: Qualify the exact metadata plan and resolved publisher runtime
+        if: steps.activation.outputs.publish == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$RUNNER_TEMP/assurance-evidence"
+          uv sync --project tools/hf-release --frozen --python 3.15.2
+          uv run --project tools/hf-release --frozen python -m unittest discover -s tools/hf-release/tests -v
+          /usr/bin/time -v -o "$RUNNER_TEMP/assurance-evidence/dry-run-resources.txt" \
+            uv run --project tools/hf-release --frozen python tools/hf-release/pipeline.py publish-inputs \
+            --config "$ASSURANCE_PLAN" --root . --source-revision "$SOURCE_REVISION" \
+            --receipt "$RUNNER_TEMP/assurance-evidence/dry-run.json"
+          uv run --project tools/hf-release --frozen python -m pip_audit \
+            --format cyclonedx-json --output "$RUNNER_TEMP/assurance-evidence/publisher-runtime.cyclonedx.json"
+      - name: Scan the actual publisher runtime before the metadata release
+        if: steps.activation.outputs.publish == 'true'
+        uses: edithatogo/repository-standards/.github/actions/grype-scan@57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf
+        with:
+          sbom: ${{ runner.temp }}/assurance-evidence/publisher-runtime.cyclonedx.json
+          mode: enforce
+          severity-cutoff: critical
+          source-sha: ${{ github.sha }}
+          source-role: build-source
+          output-directory: ${{ runner.temp }}/assurance-evidence/grype
+          artifact-name: grype-assurance-release-${{ github.sha }}
+          upload-artifact: 'false'
+      - name: Publish only the reviewed metadata through the existing guarded pipeline
+        if: steps.activation.outputs.publish == 'true'
+        env:
+          HF_OIDC_RESOURCE: datasets/edithatogo/rare-omics-atlas
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$SOURCE_REVISION"
+          /usr/bin/time -v -o "$RUNNER_TEMP/assurance-evidence/publication-resources.txt" \
+            uv run --project tools/hf-release --frozen python tools/hf-release/pipeline.py publish-inputs \
+            --config "$ASSURANCE_PLAN" --root . --source-revision "$SOURCE_REVISION" \
+            --receipt "$RUNNER_TEMP/assurance-evidence/publication.json" --upload
+      - name: Receive the actual immutable manifest as the attestation subject
+        if: steps.activation.outputs.publish == 'true'
+        env:
+          PYTHONPATH: tools/hf-release
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv run --project tools/hf-release --frozen python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          import pipeline
+          import publisher
+          from huggingface_hub import HfApi
+
+          work = Path(os.environ["RUNNER_TEMP"]) / "assurance-evidence"
+          receipt = pipeline.load_json((work / "publication.json").read_bytes())
+          if receipt.get("status") != "complete" or receipt.get("source_revision") != os.environ["SOURCE_REVISION"]:
+              raise ValueError("publication did not receive the selected source")
+          releases = receipt.get("releases", [])
+          if len(releases) != 1 or releases[0].get("status") not in {"published_verified", "already_published_verified"}:
+              raise ValueError("one complete metadata release is required")
+          outcome = releases[0]
+          revision = pipeline.hex_value(outcome.get("hub_commit", outcome.get("hub_verified_revision")), 40)
+          plan = pipeline.read_plan(Path.cwd(), os.environ["ASSURANCE_PLAN"])
+          checked = pipeline.inspect_input(HfApi(token=False), plan, plan.releases[0], revision, os.environ["SOURCE_REVISION"])
+          manifest = Path(os.environ["ASSURANCE_MANIFEST"]).read_bytes()
+          digest = hashlib.sha256(manifest).hexdigest()
+          if digest != os.environ["ASSURANCE_MANIFEST_SHA256"]:
+              raise ValueError("reviewed manifest changed")
+          expected_path = publisher.generated_paths(plan.releases[0].manifest)[0]
+          matches = [item for item in checked["remote_objects"] if item["path_in_repo"] == expected_path]
+          if len(matches) != 1 or matches[0]["observed_hash"] != digest or matches[0]["size_bytes"] != len(manifest):
+              raise ValueError("actual remote manifest identity differs")
+          (work / "release-manifest.json").write_bytes(manifest)
+          publisher.write_receipt(work / "immutable-readback.json", checked)
+          original = pipeline.existing_provenance(
+              HfApi(token=False), plan.releases[0], revision,
+              pipeline.expectations(plan, plan.releases[0], plan.root / "unused-source-cache"),
+          )
+          if not isinstance(original.content, bytes):
+              raise ValueError("validated original provenance must be bytes")
+          provenance = pipeline.load_json(original.content)
+          (work / "original-release-provenance.json").write_bytes(original.content)
+          subject = {
+              "manifest_sha256": digest,
+              "hub_revision": revision,
+              "path_in_repo": expected_path,
+              "original_release_source_revision": provenance["source_revision"],
+              "original_provenance_sha256": original.sha256,
+              "verification_and_attestation_source_revision": os.environ["SOURCE_REVISION"],
+              "producer_run_id": os.environ["GITHUB_RUN_ID"],
+              "producer_run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "publication_disposition": outcome["status"],
+              "scientific_admission": False,
+          }
+          (work / "subject.json").write_text(json.dumps(subject, indent=2) + "\n")
+          PY
+      - name: Attest the actual received release manifest
+        id: attest
+        if: steps.activation.outputs.publish == 'true'
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8  # v4.2.2
+        with:
+          subject-path: ${{ runner.temp }}/assurance-evidence/release-manifest.json
+      - name: Retain the produced attestation bundle
+        if: steps.activation.outputs.publish == 'true'
+        env:
+          ATTESTATION_BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+        shell: bash
+        run: cp -- "$ATTESTATION_BUNDLE" "$RUNNER_TEMP/assurance-evidence/attestation-bundle.jsonl"
+      - name: Preserve actual release, scan, attestation and resource evidence
+        if: always() && steps.activation.outputs.publish == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: assurance-metadata-release-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/assurance-evidence
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
+
+  verify-assurance-release:
+    needs: hosted-assurance
+    if: needs.hosted-assurance.outputs.publish == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+      attestations: read
+    env:
+      SOURCE_REVISION: ${{ github.sha }}
+      PRODUCER_ATTEMPT: ${{ needs.hosted-assurance.outputs.producer-attempt }}
+      ASSURANCE_MANIFEST_SHA256: 900ed50725ebbee375a58e922e49ab087373c1cb921b543cd75e8eb403db569f
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.13'
+          enable-cache: false
+      - name: Receive only the successful producer's exact same-run artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_REVISION"
+          [[ "$PRODUCER_ATTEMPT" =~ ^[1-9][0-9]*$ ]]
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" \
+            --name "assurance-metadata-release-$SOURCE_REVISION-$GITHUB_RUN_ID-$PRODUCER_ATTEMPT" \
+            --dir "$RUNNER_TEMP/received-assurance"
+      - name: Independently authenticate source, signer, digest, hosted builder and producer run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --quiet --no-checkout https://github.com/edithatogo/repository-standards.git "$RUNNER_TEMP/assurance-standards"
+          git -C "$RUNNER_TEMP/assurance-standards" checkout --quiet --detach 57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf
+          test "$(git -C "$RUNNER_TEMP/assurance-standards" rev-parse HEAD)" = 57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf
+          verifier="$RUNNER_TEMP/assurance-standards/scripts/attested_evidence.py"
+          evidence="$RUNNER_TEMP/assurance-verification"
+          mkdir -p "$evidence"
+          cp "$RUNNER_TEMP/received-assurance/release-manifest.json" "$evidence/release-manifest.json"
+          gh --version > "$evidence/github-cli-version.txt"
+          verify() {
+            uv run --no-project --python 3.15.2 python "$verifier" "$1" \
+              --sha256 "$ASSURANCE_MANIFEST_SHA256" --producer-repository edithatogo/rare-venomics \
+              --producer-revision "$2" --workflow "$3" --run-id "$4" --run-attempt "$PRODUCER_ATTEMPT"
+          }
+          verify "$evidence/release-manifest.json" "$SOURCE_REVISION" publish-hf.yml "$GITHUB_RUN_ID" > "$evidence/attestation-verified.json"
+          jq -e '.producer_attestation_verified == true and .producer_run_verified == true' "$evidence/attestation-verified.json" >/dev/null
+          cp "$evidence/release-manifest.json" "$evidence/changed-subject.json"
+          printf '\n' >> "$evidence/changed-subject.json"
+          if verify "$evidence/changed-subject.json" "$SOURCE_REVISION" publish-hf.yml "$GITHUB_RUN_ID" > "$evidence/reject-changed-subject.json"; then exit 1; fi
+          jq -e '.reason == "digest_mismatch" and .producer_attestation_verified == false' "$evidence/reject-changed-subject.json" >/dev/null
+          if verify "$evidence/release-manifest.json" 0000000000000000000000000000000000000000 publish-hf.yml "$GITHUB_RUN_ID" > "$evidence/reject-wrong-source.json"; then exit 1; fi
+          jq -e '.producer_attestation_verified == false' "$evidence/reject-wrong-source.json" >/dev/null
+          if verify "$evidence/release-manifest.json" "$SOURCE_REVISION" ci.yml "$GITHUB_RUN_ID" > "$evidence/reject-wrong-workflow.json"; then exit 1; fi
+          jq -e '.producer_attestation_verified == false' "$evidence/reject-wrong-workflow.json" >/dev/null
+          if verify "$evidence/release-manifest.json" "$SOURCE_REVISION" publish-hf.yml "$((GITHUB_RUN_ID + 1))" > "$evidence/reject-wrong-run.json"; then exit 1; fi
+          jq -e '.reason == "attestation_run_mismatch" and .producer_run_verified == false' "$evidence/reject-wrong-run.json" >/dev/null
+      - name: Preserve independent read-only verification and negative controls
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: assurance-attestation-verification-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/assurance-verification
+          if-no-files-found: error
+          retention-days: 90
 
   # oidc-estate-row-initial-activation-2026-12
   # One reviewed atlas-row correction, in a different resource-scoped credential.

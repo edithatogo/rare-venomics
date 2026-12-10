@@ -1,0 +1,59 @@
+{
+  "record_type": "independent_fair_validator_replay",
+  "reviewer": "/root/supply_chain",
+  "versions": {
+    "mlcroissant": "1.1.1",
+    "PyLD": "3.3.0",
+    "jsonschema": "4.26.0",
+    "PyYAML": "6.0.4"
+  },
+  "croissant_sha256": "6b9ffcc0f18513c988880c0002e29a3c74e205b64212052ea69c2065623680d0",
+  "croissant_records_loaded": 30,
+  "croissant_rows_equal_inventory": true,
+  "croissant_socket_connections_blocked": true,
+  "croissant_warnings": "Found the following 2 warning(s) during the validation:\n  -  [Metadata(Rare Omics Atlas release metadata)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.\n  -  [Metadata(Rare Omics Atlas release metadata)] Property \"https://schema.org/version\" is recommended, but does not exist.",
+  "croissant_invalid_columns_rejected": [
+    {
+      "case": "missing-column",
+      "exception": "ValidationError",
+      "reason": "Found the following 1 error(s) during the validation:\n  -  [Metadata(Rare Omics Atlas release metadata) > RecordSet(releases)] Line #0 doesn't have the expected columns. Expected: {'releases/hub_revision', 'releases/release_id', 'releases/scientific_admission', 'releases/object_count', 'releases/declared_bytes', 'releases/rights', 'releases/manifest_sha256', 'releases/manifest_url'}. Got: {'releases/hub_revision', 'releases/scientific_admission', 'releases/object_count', 'releases/declared_bytes', 'releases/rights', 'releases/manifest_sha256', 'releases/manifest_url'}.\nFound the following 2 warning(s) during the validation:\n  -  [Metadata(Rare Omics Atlas release metadata)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.\n  -  [Metadata(Rare Omics Atlas release metadata)] Property \"https://schema.org/version\" is recommended, but does not exist."
+    },
+    {
+      "case": "extra-column",
+      "exception": "ValidationError",
+      "reason": "Found the following 1 error(s) during the validation:\n  -  [Metadata(Rare Omics Atlas release metadata) > RecordSet(releases)] Line #0 doesn't have the expected columns. Expected: {'releases/hub_revision', 'releases/release_id', 'releases/scientific_admission', 'releases/object_count', 'releases/declared_bytes', 'releases/rights', 'releases/manifest_sha256', 'releases/manifest_url'}. Got: {'releases/hub_revision', 'releases/release_id', 'releases/scientific_admission', 'releases/object_count', 'releases/declared_bytes', 'releases/rights', 'releases/manifest_sha256', 'releases/unexpected', 'releases/manifest_url'}.\nFound the following 2 warning(s) during the validation:\n  -  [Metadata(Rare Omics Atlas release metadata)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.\n  -  [Metadata(Rare Omics Atlas release metadata)] Property \"https://schema.org/version\" is recommended, but does not exist."
+    }
+  ],
+  "cff_schema_valid": true,
+  "cff_missing_required_rejected": [
+    "cff-version",
+    "message",
+    "title",
+    "authors"
+  ],
+  "codemeta_expansion_pinned_context": "https://w3id.org/codemeta/3.0",
+  "codemeta_expected_iris_retained": [
+    "@type",
+    "http://schema.org/author",
+    "http://schema.org/codeRepository",
+    "http://schema.org/description",
+    "http://schema.org/license",
+    "http://schema.org/name",
+    "http://schema.org/programmingLanguage",
+    "http://schema.org/url"
+  ],
+  "codemeta_unknown_context_rejected": true,
+  "retained_review_harness_attempts": [
+    {
+      "exit_code": 1,
+      "stage": "first invalid Croissant column fixture",
+      "actual_exception": "mlcroissant.ValidationError",
+      "cause": "Reviewer initially caught ValueError; mlcroissant exposes a separate ValidationError exception. The actual invalid document was rejected but the review harness did not catch the expected class.",
+      "repair": "Catch the documented exported mlcroissant.ValidationError; no author code, validator behavior or fixture was changed.",
+      "completed_before_harness_failure": "Positive 30-record offline load and exact row equality."
+    }
+  ],
+  "limits": [
+    "This is format and bounded semantic validation of supplied metadata; no raw biological observations, scientific admission, model loader or external registry submission is qualified."
+  ]
+}

@@ -33,25 +33,25 @@ Prerequisites: `A01.registry_policy`.
 
 ## `A04.fair_research_software`
 
-Recorded status: pending.
+Recorded status: in_progress.
 
 Prerequisites: `A01.registry_policy`.
 
 ## `A05.advanced_verification`
 
-Recorded status: pending.
+Recorded status: in_progress.
 
 Prerequisites: `A03.universal_health`, `T00.strict_code`.
 
 ## `A06.release_assurance`
 
-Recorded status: pending.
+Recorded status: in_progress.
 
 Prerequisites: `A02.security_supply_chain`.
 
 ## `A07.operational_maturity`
 
-Recorded status: pending.
+Recorded status: in_progress.
 
 Prerequisites: `A01.registry_policy`.
 
