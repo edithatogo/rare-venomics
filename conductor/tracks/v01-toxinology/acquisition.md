@@ -309,7 +309,8 @@ new dependencies.
 PR #40 receiving-main Strict CI
 [45891111994](https://github.com/edithatogo/rare-venomics/actions/runs/45891111994)
 passed. Its automatic publication
-[45892080466](https://github.com/edithatogo/rare-venomics/actions/runs/45892080466),
+[45892080466](https://github.com/edithatogo/rare-venomics/actions/runs/45892080466)
+,
 job 140156930955, activated and verified the pinned manifest but failed before
 dry-run or upload: 47 tests ran, 17 failed because the depth-two checkout lacked
 historical publisher blob at
@@ -439,7 +440,8 @@ projection, the required AIHW modified-material attribution and the source
 review. The embedded logo, artwork and codebook sheets are outside that
 payload; the unchanged logo-bearing workbook remains held for public
 mirroring. Registration was followed by actual protected publication under
-PR #194; [PR #200 independent receiving](../../../research/qualification/pr200-main-publication-independent-receiving-2026-12-10.json)
+PR #194;
+[PR #200 independent receiving](../../../research/qualification/pr200-main-publication-independent-receiving-2026-12-10.json)
 verifies the same three declared AIHW objects and four inventory records at its
 immutable input revision. This does not publish the unchanged original workbook.
 
@@ -452,7 +454,8 @@ follows from the earlier failed retrievals.
 
 ## 10 December — expanded eAtlas archive acquired privately
 
-The [actual aggregate receipt](../../../research/qualification/v01-eatlas-expanded-acquisition-aggregate.json)
+The
+[actual aggregate receipt](../../../research/qualification/v01-eatlas-expanded-acquisition-aggregate.json)
 supersedes the expanded-release byte-access hold above. The official expanded
 catalogue's metadata and ordinary public download link returned the complete
 November2018 archive: 1,391,675 bytes, 17 unique ZIP members, all CRC and member
@@ -476,7 +479,8 @@ credential request is created by this acquisition.
 
 ## 10 December — structural versions and historical service received
 
-The [merged source receiving](../../../research/qualification/v01-eatlas-event-source-2026-12-10.json)
+The
+[merged source receiving](../../../research/qualification/v01-eatlas-event-source-2026-12-10.json)
 records the expanded CSV's actual 1,081 records and 51 fields, exact byte
 identity, lossless cp1252 decoding and structural completeness. The distinct
 public historical service projection has 265 records and 48 fields; all 265
@@ -488,9 +492,18 @@ The original October2017 workbook byte identity remains unresolved. The
 separate forecasting extract and unbundled inputs retain their own recorded
 source-access/permission and code-licence limitations. Clinical event/outcome
 validity, person/event deduplication, independent annotation, N1 and scientific
-admission remain open. No public event mirror, clinical effect fit or new general
+admission remain open. No public event mirror, clinical effect fit or new
+general
 current-use permission follows from structural receiving.
 
 ## 11 December 2026 independent-stream source expansion
 
-[WP-VENOMICS-SOURCES-01](../../../research/qualification/venomics-source-expansion-2026-12-11/README.md) acquires the corrected public 116-patient longitudinal dataset and published AVIP aggregate tables, with rights, privacy, version and whole-file provenance. Current AIHW 2026 workbook links are identified but both actual requests returned HTTP 403. Existing acquired eAtlas public subsets can enter their scoped QC without waiting for the distinct original 2017 workbook. Hospital/retrieval/lifesaving microdata and unreleased forecast inputs still require specific custodian access. No scientific admission follows from preservation.
+[WP-VENOMICS-SOURCES-01](../../../research/qualification/venomics-source-expansion-2026-12-11/README.md)
+acquires the corrected public 116-patient longitudinal dataset and published
+AVIP aggregate tables, with rights, privacy, version and whole-file provenance.
+Current AIHW 2026 workbook links are identified but both actual requests
+returned HTTP 403. Existing acquired eAtlas public subsets can enter their
+scoped QC without waiting for the distinct original 2017 workbook.
+Hospital/retrieval/lifesaving microdata and unreleased forecast inputs still
+require specific custodian access. No scientific admission follows from
+preservation.

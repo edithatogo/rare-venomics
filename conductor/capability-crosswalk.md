@@ -7,7 +7,8 @@ sharing the existing engineering work. This crosswalk identifies reuse and the
 next real consumer, not an additional milestone/status register. The existing
 plans, dependency graph and issue/PR receipts remain authoritative for readiness
 and acceptance. T02 Kabuki remains the Rare Disease critical path; V01 is
-independently scheduled. T06 has an independent host-response route and remains the conditional genetic
+independently scheduled. T06 has an independent host-response route and remains
+the conditional genetic
 susceptibility bridge under the 11 December owner direction.
 
 ## Capability ownership and just-in-time triggers
@@ -308,7 +309,8 @@ claimed by these local checks.
 ## 11 December — independent streams and shared linkage
 
 The owner now authorises independent V01 aggregate/event, V02 animal and T06
-host-response research. Reuse the same publisher and source-disposition registry.
+host-response research. Reuse the same publisher and source-disposition
+registry.
 Each source has one owner and may have multiple documented consumers.
 Source preservation is distinct from its question-specific N0/N1 admission.
 The linked V01/V02 result retains one protocol and receipt; a missing clinical

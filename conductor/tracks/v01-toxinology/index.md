@@ -12,13 +12,19 @@ Tracking
 - [Bounded execution plan](plan.md)
 - [Source and opportunity register](sources.md)
 - [Acquisition, dependency and release record](acquisition.md)
-- [Actual AIHW source and aggregate projection review](../../../research/qualification/v01-aihw-source-rights-projection-review-2026-12-10.json)
+-
+  [Actual AIHW source and aggregate projection review](../../../research/qualification/v01-aihw-source-rights-projection-review-2026-12-10.json)
   — original acquired and privately preserved; the reviewed table-only release
-  was published under PR #194 and remains verified in [PR #200 receiving](../../../research/qualification/pr200-main-publication-independent-receiving-2026-12-10.json).
+  was published under PR #194 and remains verified in
+  [PR #200 receiving](../../../research/qualification/pr200-main-publication-independent-receiving-2026-12-10.json)
+  .
   The unchanged logo-bearing workbook is not publicly mirrored.
-- [Expanded eAtlas archive acquisition](../../../research/qualification/v01-eatlas-expanded-acquisition-aggregate.json)
-  — exact archive and metadata received; the acquisition-only cutoff is retained.
-- [Subsequent structural and source-version receiving](../../../research/qualification/v01-eatlas-event-source-2026-12-10.json)
+-
+  [Expanded eAtlas archive acquisition](../../../research/qualification/v01-eatlas-expanded-acquisition-aggregate.json)
+  — exact archive and metadata received; the acquisition-only cutoff is
+  retained.
+-
+  [Subsequent structural and source-version receiving](../../../research/qualification/v01-eatlas-event-source-2026-12-10.json)
   — 1,081 expanded CSV records/51 fields and 265 historical-service records/48
   fields, with 265 shared identifiers and 816 expanded-only identifiers. These
   are source records, not independent people/events; original October 2017
@@ -33,6 +39,9 @@ applicable contracts; separate datasets, methods, governance and publication
 decisions. V01 machine-readable milestones are appended in the shared dependency
 registry; no rare-disease milestone changed.
 
-### Independent source acquisition — 11 December 2026
+## Independent source acquisition — 11 December 2026
 
-The [integrated V01/V02/T06 source package](../../../research/qualification/venomics-source-expansion-2026-12-11/README.md) records selected actual originals, specific remaining access needs and separate aggregate/event admission.
+The
+[integrated V01/V02/T06 source package](../../../research/qualification/venomics-source-expansion-2026-12-11/README.md)
+records selected actual originals, specific remaining access needs and separate
+aggregate/event admission.
