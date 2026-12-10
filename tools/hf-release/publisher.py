@@ -149,6 +149,20 @@ REVIEWED_DATA_SOURCES = (
     "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE309nnn/GSE309381/suppl/GSE309381_normalized_count.txt.gz",
     "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE152nnn/GSE152427/suppl/GSE152427_Matrix_Signal_Intensities.txt.gz",
     "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE299nnn/GSE299394/suppl/GSE299394_Sample_bVals_detP.txt.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE116nnn/GSE116300/suppl/GSE116300_18.05.30.for.GEO.processed.M.values.txt.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE116nnn/GSE116300/suppl/GSE116300_18.05.30.for.GEO.processed.beta.values.txt.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE125nnn/GSE125367/suppl/GSE125367_Matrix_signal_intensities.txt.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE167nnn/GSE167230/suppl/GSE167230_Matrix_Beta_normalized.txt.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE128nnn/GSE128801/suppl/GSE128801_average_beta_matrix.txt.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE128nnn/GSE128801/suppl/GSE128801_signal_intensities_matrix.txt.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE221nnn/GSE221644/suppl/GSE221644_matrix_processed.txt.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE191nnn/GSE191276/suppl/GSE191276_Matrix_signal_intensities.txt.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE218nnn/GSE218186/suppl/GSE218186_Kabuki_GEO_beta_detPv2.txt.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE86nnn/GSE86829/suppl/GSE86829_hm450_processed.txt.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE221nnn/GSE221644/suppl/GSE221644_matrix_signal_intensities.txt.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE269nnn/GSE269416/suppl/GSE269416_290n.DEE.metharray.normalized.beta.geo.txt.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE86nnn/GSE86831/suppl/GSE86831_epic_processed.txt.gz",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE86nnn/GSE86832/suppl/GSE86832_bigTable.tsv.gz",
 )
 
 
