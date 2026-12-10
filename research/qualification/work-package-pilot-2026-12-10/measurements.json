@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "scope": "Observed file/context inventory and bounded execution pilot; no causal maintenance claim",
+  "baseline_revision": "be722d5e4e6ead79a0169af1bccd9f1f9e9de180",
+  "integration_base_revision": "96ae0ae13795ef8fd5e5fc49adb0c4c6b0b112c2",
+  "current_control_documents": [
+    {
+      "path": "AGENTS.md",
+      "before_bytes": 12373,
+      "after_bytes": 4493,
+      "before_sha256": "2d3a78c373a105586751315c8e6e5a43a53a9236b3c5c79ddf715084ddd1c986",
+      "after_sha256": "4e947bf0fd225d7f86a4d7f7e1b084268c8a2220867990a53b3b367f4087a107",
+      "reduction_percent": 63.69
+    },
+    {
+      "path": "conductor/workflow.md",
+      "before_bytes": 13040,
+      "after_bytes": 8322,
+      "before_sha256": "e461bd717444ea06d326e26ef30a6d434bfa5bfd9757f70d9ce7bfed93edd78a",
+      "after_sha256": "e74a7a27e2798a344f48f048c2558b05070949828befecdc304d6d9041c818b8",
+      "reduction_percent": 36.18
+    },
+    {
+      "path": "conductor/tracks.md",
+      "before_bytes": 41356,
+      "after_bytes": 7085,
+      "before_sha256": "95e461a4ce0c184cdc884bb9f921230439b611d727f370eb880d55ff44b24d0b",
+      "after_sha256": "5d9f77f1b8ef0d5773ab568aa675d128ebf890673cc0ae7c4f369c45c38a3e0b",
+      "reduction_percent": 82.87
+    },
+    {
+      "path": "research/ci-plan.md",
+      "before_bytes": 35593,
+      "after_bytes": 12010,
+      "before_sha256": "c74502fba981698a1475c7ab20e487d8707f22c6801f0430ed5b62a7479fc758",
+      "after_sha256": "e6dc14f2d21532fb29578612e27602e6232de31f2f51bb143142f8f76fcc5321",
+      "reduction_percent": 66.26
+    }
+  ],
+  "aggregate_control_bytes_before": 102362,
+  "aggregate_control_bytes_after": 31910,
+  "declared_package_context": {
+    "paths": [
+      "AGENTS.md",
+      "conductor/workflow.md",
+      "conductor/tracks/t00-work-packages/spec.md",
+      "conductor/tracks/t00-work-packages/plan.md"
+    ],
+    "bytes": 19971,
+    "meaning": "Declared files referenced by the resolver, not measured model token consumption."
+  },
+  "historical_policy_preserved": true,
+  "pr_baseline": {
+    "sample_size": 50,
+    "first_creation": "2026-12-07T13:47:14Z",
+    "last_creation": "2026-12-10T05:08:51Z",
+    "sample": "50 newest PRs, truncated boundary days; not a matched cohort",
+    "accepted_capability_denominator": null
+  },
+  "workflow_consolidation": {
+    "previous_caller_lines": 240,
+    "current_caller_lines": 92,
+    "shared_action_lines": 32,
+    "callers": 2,
+    "new_workflows": 0,
+    "new_schedulers": 0,
+    "total_code_size_reduction_claimed": false
+  },
+  "acquisition_pilot": {
+    "current_attempts": 2,
+    "objects_per_attempt": 2,
+    "verified_bytes_per_attempt": 6027603,
+    "duration_seconds": [
+      9.081852,
+      8.108815
+    ],
+    "matched_performance_comparison": false
+  },
+  "prospective_outcomes": {
+    "prs_per_accepted_capability": null,
+    "ci_minutes_per_accepted_capability": null,
+    "receipt_only_followup_prs": null,
+    "conflict_rate": null,
+    "review_rework": null,
+    "maintenance_time": null
+  },
+  "measurement_rule": "Compare matched receiving packages and accepted capabilities after adoption; retain failures, review repairs and incomplete measures. A lower PR count without equivalent acceptance is not an improvement.",
+  "aggregate_reduction_percent": 68.83
+}

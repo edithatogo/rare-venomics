@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-10",
+  "timezone": "Australia/Brisbane",
+  "reviewer_context": "/root/docs_integration",
+  "execution_mode": "Actual independent read-only comparison of PR198 owner changes after the contributor slice was stopped",
+  "reviewed_head": "105d50c7623a97ef653cc5150c6d2fed27959872",
+  "comparison_main": "2774763f569f4fcfb0026cac12739c381834b149",
+  "scope": "Only the immutable Markdown declaration, the unbound PR194 integration review reflow, existing applicability receipts, and read-only N1 Markdown identities/findings. Not a whole-PR or whole-tree qualification.",
+  "prior_contributor_evidence": {
+    "path": "/workspace/scratch/ead20b22ff7a/health-binding-review.json",
+    "sha256": "7128f990ecb872d802712d1d75687a172517a7f3a87fcec2e3c078d2fccc8593",
+    "preserved_unchanged": true,
+    "limits": "The earlier report binds the contributor version, not the subsequently discovered owner version. The contributor performed an independent comparison of the owner version and recommends reusing its exact bytes."
+  },
+  "declaration_comparison": {
+    "path": ".github/health-immutable-markdown.json",
+    "owner_bytes": 6520,
+    "owner_sha256": "dfb34fc4d1ba4119c7f96034a64edad764d156d7ca815ac2eea94925fc9b0a2e",
+    "contributor_sha256": "d0ad36330d043c342c4803ee519cc65df2444efa42665375895454c4a1a33b39",
+    "objects": 37,
+    "identical_path_hash_mapping": true,
+    "all_37_exact_hashes_match_owner_head": true,
+    "difference": "Only array placement of the AIHW NOTICE object. The owner puts it before the seven review snapshots; the contributor put it last.",
+    "decision": "Reuse exact owner bytes."
+  },
+  "reflow_comparison": {
+    "path": "research/qualification/pr194-current-evidence-integration-agentic-review-v2-2026-12-10.md",
+    "owner_bytes": 6153,
+    "owner_sha256": "679a3133dffdd080163c1d49fb4098569e48015bee7d79869cc7b7a8e18ec373",
+    "main_sha256": "bc6e7bf8a33839125080801069b277cb30d5b30e657bb5d10d3c5db340f3d9c8",
+    "contributor_sha256": "8edf978519ba87cc403fd85710762a238439b94f64e349c698cc520124e6c49d",
+    "difference": "Whitespace wrapping only.",
+    "non_whitespace_token_sequence_equal_all_three": true,
+    "markdown_it_block_tokens_equal_all_three": true,
+    "independent_renderers": [
+      {
+        "name": "markdown-it",
+        "version": "14.3.0",
+        "canonical_html_events_equal_all_three": true,
+        "event_count": 119,
+        "canonical_event_sha256": "7a7331473ed23be4424814c91c234f9b670ad87e2bf650323eb4395bbe8fe5b8"
+      },
+      {
+        "name": "micromark",
+        "version": "4.0.2",
+        "canonical_html_events_equal_all_three": true,
+        "event_count": 119,
+        "canonical_event_sha256": "7a7331473ed23be4424814c91c234f9b670ad87e2bf650323eb4395bbe8fe5b8"
+      }
+    ],
+    "canonicalization": "Independent Python HTMLParser compares tag/attribute structure and whitespace-normalized decoded text; markup token comparison and exact non-whitespace source token comparison also pass.",
+    "markdownlint": {
+      "cli_version": "0.23.2",
+      "markdownlint_version": "0.41.1",
+      "isolated_default_config": true,
+      "exit_code": 0,
+      "findings": 0
+    },
+    "decision": "Reuse exact owner bytes."
+  },
+  "applicability_review": {
+    "policy_source": "conductor/tracks/t00-assurance/plan.md at main 2774763f569f4fcfb0026cac12739c381834b149, heading 10 December — accepted health applicability and retained decisions",
+    "receipt_path": "research/qualification/t00-markdown-remediation-2026-12-10/immutable-review-snapshots.json",
+    "receipt_sha256": "e434de432ed7e193fe42b8f3ac816b4facff54de6c6ca6e92be7de3976bd2f7c",
+    "review_snapshots": 7,
+    "existing_hash_binding_sources_independently_checked": true,
+    "eighth_object": "research/releases/2026-12-10-v01-aihw-animals/NOTICE.md",
+    "eighth_sha256": "2c5073541a38fcb9d958437b1399fbdb8a8b268a90c8d090c6f0c2652f2e67f5",
+    "eighth_binding_sources": [
+      "research/releases/2026-12-10-v01-aihw-animals/manifest.json",
+      "research/qualification/v01-aihw-published-receiving-2026-12-10.json"
+    ],
+    "eighth_verification": "Actual publisher and independent readback both record verified download_sha256 with the exact retained bytes.",
+    "limits": "Exact retained human evidence snapshots and published bytes only. Style not-linted is not style-pass. Spelling, offline links and other applicable checks remain in scope. No directory exemption, scientific freeze or scientific admission.",
+    "explicitly_not_classified_immutable": [
+      "conductor/tracks/t07-backend-qualification/n1.md",
+      "conductor/tracks/t07-backend-qualification/plan.md",
+      "research/qualification/pr194-current-evidence-integration-agentic-review-v2-2026-12-10.md"
+    ]
+  },
+  "n1_read_only_checks": {
+    "path": "conductor/tracks/t07-backend-qualification/n1.md",
+    "cli_version": "0.23.2",
+    "markdownlint_version": "0.41.1",
+    "isolated_default_config": true,
+    "versions": [
+      {
+        "source": "main",
+        "ref": "2774763f569f4fcfb0026cac12739c381834b149",
+        "bytes": 33966,
+        "sha256": "eab1c0a9195aca11132450dce84732f10f4dca4005f82b895b0b109a578dcdbe",
+        "exit_code": 1,
+        "findings": 46,
+        "rules": {
+          "MD013": 46
+        }
+      },
+      {
+        "source": "PR198",
+        "ref": "105d50c7623a97ef653cc5150c6d2fed27959872",
+        "bytes": 34053,
+        "sha256": "1f2ed8ffafd7a87ce4c47cc0e5abd3f8a3cd7c9b57c7000841efc2a448289e78",
+        "exit_code": 1,
+        "findings": 15,
+        "rules": {
+          "MD013": 15
+        }
+      },
+      {
+        "source": "PR201",
+        "ref": "7f454b3b81dbb7bee25e792eaa863920ec981ad0",
+        "bytes": 16073,
+        "sha256": "7c4a9cb737023b068e84e50dcf1787e0f313e4b43e46c752b59a1617063423d6",
+        "matches_prospective_review": true,
+        "n1_frozen": false,
+        "exit_code": 1,
+        "findings": 2,
+        "rules": {
+          "MD013": 2
+        },
+        "details": [
+          {
+            "line": 30,
+            "expected": 80,
+            "actual": 96
+          },
+          {
+            "line": 199,
+            "expected": 80,
+            "actual": 98
+          }
+        ]
+      }
+    ],
+    "interpretation": "PR198 includes a prose-only reflow of the older prospective N1, while its long tables remain. PR201 owns the different prospective scientific replacement, still NOT FROZEN. No N1 edits or immutable declarations were made by this reviewer. Retaining PR198 prospective bytes means 15 known N1 findings; choosing main bytes instead means 46. Neither is receiving of PR201."
+  },
+  "table_review_limit": "This comparison does not independently rerun the 270 historical table conversions. The two bounded files are a JSON declaration and a paragraph-only Markdown review. PR198 receiving-table-replay.json remains separately scoped implementer replay and retains its own independent receiving requirement.",
+  "decision": "No material defect in the two-file owner slice or the eight existing exact-byte applicability objects. Prefer owner bytes to avoid a duplicate contributor implementation.",
+  "remaining_gates": [
+    "PR198 receiving prerequisite remains explicit; this report does not claim it merged.",
+    "Actual combined-candidate source/context validation and unchanged central health/Strict/native-hook checks.",
+    "Final independent receiving on the exact integrated head.",
+    "N1 scientific owner integration and its actual Markdown outcome."
+  ],
+  "repository_or_remote_mutations_during_independent_comparison": false,
+  "scientific_admission": false,
+  "superseding_owner_delta": {
+    "reviewed_head": "0fb0c49b951f443a3a02c1f981f8cf6bac645555",
+    "sole_parent": "105d50c7623a97ef653cc5150c6d2fed27959872",
+    "changed_paths": [
+      "conductor/tracks/t07-backend-qualification/n1.md"
+    ],
+    "n1_exact_current_main_bytes": true,
+    "n1_bytes": 33966,
+    "n1_sha256": "eab1c0a9195aca11132450dce84732f10f4dca4005f82b895b0b109a578dcdbe",
+    "verified_unchanged_reviewed_slice": [
+      {
+        "path": ".github/health-immutable-markdown.json",
+        "sha256": "dfb34fc4d1ba4119c7f96034a64edad764d156d7ca815ac2eea94925fc9b0a2e",
+        "unchanged": true
+      },
+      {
+        "path": "research/qualification/pr194-current-evidence-integration-agentic-review-v2-2026-12-10.md",
+        "sha256": "679a3133dffdd080163c1d49fb4098569e48015bee7d79869cc7b7a8e18ec373",
+        "unchanged": true
+      },
+      {
+        "path": "research/qualification/t00-markdown-remediation-2026-12-10/immutable-review-snapshots.json",
+        "sha256": "e434de432ed7e193fe42b8f3ac816b4facff54de6c6ca6e92be7de3976bd2f7c",
+        "unchanged": true
+      }
+    ],
+    "known_default_markdown_findings": 46,
+    "review_method": "Compared commit parent and complete name-only diff; compared restored N1 byte-for-byte to exact main. N1 lint result reuses the exact-byte current-main execution already recorded above, not a claimed new run.",
+    "decision": "The owner restoration resolves the earlier broad no-N1-edit description at the current PR delta. PR198 remains an explicit unreceived prerequisite. Its current source is 0fb; original105 review and historical15-finding result remain identifiable."
+  },
+  "retained_policy_docs_review": {
+    "reviewer_context": "/root/docs_integration",
+    "mode": "Read-only independent semantic/source-history review of combined worktree; not final candidate commit qualification",
+    "original_pr199": "af2e35ccccb672174934a6c70c605afb8bad1f85",
+    "current_main": "2774763f569f4fcfb0026cac12739c381834b149",
+    "retained_files": [
+      {
+        "path": "AGENTS.md",
+        "bytes": 4493,
+        "sha256": "4e947bf0fd225d7f86a4d7f7e1b084268c8a2220867990a53b3b367f4087a107",
+        "exact_original_pr199": true
+      },
+      {
+        "path": "conductor/index.md",
+        "bytes": 7306,
+        "sha256": "e5a4f34a8d0791d1f1d15be032048822b58f60c0ac65aabf7cac9a79e2ed22fa",
+        "exact_original_pr199": true
+      },
+      {
+        "path": "conductor/tracks.md",
+        "bytes": 7085,
+        "sha256": "5d9f77f1b8ef0d5773ab568aa675d128ebf890673cc0ae7c4f369c45c38a3e0b",
+        "exact_original_pr199": true
+      },
+      {
+        "path": "conductor/workflow.md",
+        "bytes": 8322,
+        "sha256": "e74a7a27e2798a344f48f048c2558b05070949828befecdc304d6d9041c818b8",
+        "exact_original_pr199": true
+      },
+      {
+        "path": "research/ci-plan.md",
+        "bytes": 12010,
+        "sha256": "e6dc14f2d21532fb29578612e27602e6232de31f2f51bb143142f8f76fcc5321",
+        "exact_original_pr199": true
+      }
+    ],
+    "semantic_review": {
+      "decision": "No material semantic regression identified in this bounded consolidation/integration.",
+      "boundaries_preserved": [
+        "One integration owner and path writer; compatible work-package delivery with prerequisite and scientific boundaries.",
+        "Current central policy, applicable domain policy, and historical evidence are explicitly distinct.",
+        "Strict baseline/after checks, exact native-hook/current-base receipt, provider coverage/privacy, and actual receiving remain required.",
+        "Source rights, institutional conditions, independent biological evidence, frozen protocols, full families and N0-N3 remain separate from engineering success.",
+        "Unrelated gates hold affected downstream claims while independent authorised work continues.",
+        "Historical failures and incomplete parent scientific tracks remain open; no PR198 or PR201 receiving/scientific admission is inferred."
+      ]
+    },
+    "generated_view": {
+      "command": [
+        "python",
+        "scripts/repo_context.py",
+        "render-tracks"
+      ],
+      "exit_code": 0,
+      "bytes": 7085,
+      "sha256": "5d9f77f1b8ef0d5773ab568aa675d128ebf890673cc0ae7c4f369c45c38a3e0b",
+      "exact_tracked_view_match": true,
+      "independent_parse_matches_current_graph": true,
+      "milestone_count": 62,
+      "prerequisite_reference_count": 101,
+      "graph_path": "conductor/dependencies.json",
+      "graph_sha256": "8203ea40ecc1f1592924c589e7db76606ec03f9fbb804c224327a1256268d50b",
+      "graph_exact_main": true,
+      "changes_since_original_pr199": {
+        "V01.source_metadata": [
+          "scope"
+        ],
+        "V01.event_source_bytes": [
+          "scope"
+        ]
+      }
+    },
+    "current_main_graph_interpretation": {
+      "V01.source_metadata": "Current scope explicitly supersedes the historical pending-publication statement for the exact independently immutable-received AIHW aggregate release; the broader source metadata milestone remains in_progress.",
+      "V01.event_source_bytes": "Expanded eAtlas byte access and structural header receiving are resolved for acquired bytes; the separate historical original remains unestablished, CSV UTF-8 failure remains, and clinical-source QC is unreceived. blocked_external is the recorded complete-milestone status, not a renewed claim that acquired expanded bytes are inaccessible.",
+      "status_or_prerequisite_reinterpretation": "None. All62 IDs/statuses and101 prerequisite references are retained. The generated view intentionally summarizes those recorded fields; source scopes remain authoritative in the graph and source receipts."
+    },
+    "history_snapshots": [
+      {
+        "source_path": "AGENTS.md",
+        "snapshot_path": "conductor/policy/history/2026-12-10-AGENTS.md.txt",
+        "bytes": 12373,
+        "sha256": "2d3a78c373a105586751315c8e6e5a43a53a9236b3c5c79ddf715084ddd1c986",
+        "exact_source_commits": [
+          "be722d5e4e6ead79a0169af1bccd9f1f9e9de180",
+          "2774763f569f4fcfb0026cac12739c381834b149"
+        ]
+      },
+      {
+        "source_path": "conductor/workflow.md",
+        "snapshot_path": "conductor/policy/history/2026-12-10-workflow.md.txt",
+        "bytes": 13040,
+        "sha256": "e461bd717444ea06d326e26ef30a6d434bfa5bfd9757f70d9ce7bfed93edd78a",
+        "exact_source_commits": [
+          "be722d5e4e6ead79a0169af1bccd9f1f9e9de180",
+          "2774763f569f4fcfb0026cac12739c381834b149"
+        ]
+      },
+      {
+        "source_path": "research/ci-plan.md",
+        "snapshot_path": "conductor/policy/history/2026-12-10-ci-plan.md.txt",
+        "bytes": 35593,
+        "sha256": "c74502fba981698a1475c7ab20e487d8707f22c6801f0430ed5b62a7479fc758",
+        "exact_source_commits": [
+          "be722d5e4e6ead79a0169af1bccd9f1f9e9de180",
+          "2774763f569f4fcfb0026cac12739c381834b149"
+        ]
+      },
+      {
+        "source_path": "conductor/tracks.md",
+        "snapshot_path": "conductor/policy/history/tracks-before-work-packages-20261210.txt",
+        "bytes": 41356,
+        "sha256": "95e461a4ce0c184cdc884bb9f921230439b611d727f370eb880d55ff44b24d0b",
+        "exact_source_commits": [
+          "be722d5e4e6ead79a0169af1bccd9f1f9e9de180",
+          "2774763f569f4fcfb0026cac12739c381834b149"
+        ]
+      }
+    ],
+    "history_binding_locations": [
+      "conductor/policy/history/2026-12-10-snapshots.json for agent/workflow snapshots",
+      "conductor/policy/history/README.md for exact CI snapshot source/size/hash",
+      "research/qualification/work-package-pilot-2026-12-10/measurements.json for original track-view identity"
+    ],
+    "markdownlint": {
+      "files": 5,
+      "cli_version": "0.23.2",
+      "markdownlint_version": "0.41.1",
+      "isolated_default_config": true,
+      "exit_code": 0,
+      "findings": 0
+    },
+    "git_diff_check": {
+      "owned_scope_only": true,
+      "exit_code": 0
+    },
+    "defects": [],
+    "limits": [
+      "Review is bounded to the retained five policy docs, generated-view consistency and exact history.",
+      "Current graph scopes are retained from main, not independently adjudicated scientific/source decisions.",
+      "Other PR198 source and assurance qualification remains under its exact producer/receiving review.",
+      "Actual combined head, full context-engine validation, whole health, installed native hook and protected receiving are not claimed by this report."
+    ]
+  }
+}

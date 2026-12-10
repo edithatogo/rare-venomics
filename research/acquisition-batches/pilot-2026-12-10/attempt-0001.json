@@ -1,0 +1,71 @@
+{
+  "completed_at_utc": "2026-12-10T05:19:43.343387+00:00",
+  "identity": {
+    "batch_id": "geo-platform-byte-qualification",
+    "batch_sha256": "2a851e283da7562d00126f7ebd3785d9e485384423e5212a4cf7e3ca18e84a33",
+    "code_sha256": "a03d0de4089f76e9a27294d7877238bf53440f4fda3b69ae0b297b386477569f",
+    "ledger": "research/qualification/bronze-platform-ancillary-receiving-2026-12-09.json",
+    "ledger_sha256": "77119a04b09e5a0c7606f8a0c7d7c85f94a7e0c0dca925acf56222be0fb9be42",
+    "selection": [
+      "GPL13534_450K_Manifest_header_Descriptions.xlsx.gz",
+      "GPL8490_HumanMethylation27_270596_v.1.2.csv.gz"
+    ],
+    "source_revision": "be722d5e4e6ead79a0169af1bccd9f1f9e9de180"
+  },
+  "objects": [
+    {
+      "accession": "GPL13534",
+      "expected_bytes": 7559,
+      "expected_sha256": "43994ace3068e93e88ce2d53285510448b5ebe618027e44a1a909100d3a4cea6",
+      "format_check": {
+        "kind": "complete_gzip_crc",
+        "rows_inspected": false
+      },
+      "name": "GPL13534_450K_Manifest_header_Descriptions.xlsx.gz",
+      "observed_bytes": 7559,
+      "observed_sha256": "43994ace3068e93e88ce2d53285510448b5ebe618027e44a1a909100d3a4cea6",
+      "occurrences": [
+        "GSE104812",
+        "GSE128801",
+        "GSE167230",
+        "GSE62219",
+        "GSE66552",
+        "GSE74432",
+        "GSE83334",
+        "GSE86829",
+        "GSE92577"
+      ],
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL13nnn/GPL13534/suppl/GPL13534_450K_Manifest_header_Descriptions.xlsx.gz",
+      "status": "download_verified"
+    },
+    {
+      "accession": "GPL8490",
+      "expected_bytes": 6020044,
+      "expected_sha256": "e0996e4a199840b51359af8c084c2fd73e39106accf19be5d8e252fd5684e9a1",
+      "format_check": {
+        "kind": "complete_gzip_crc",
+        "rows_inspected": false
+      },
+      "name": "GPL8490_HumanMethylation27_270596_v.1.2.csv.gz",
+      "observed_bytes": 6020044,
+      "observed_sha256": "e0996e4a199840b51359af8c084c2fd73e39106accf19be5d8e252fd5684e9a1",
+      "occurrences": [
+        "GSE27097"
+      ],
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL8nnn/GPL8490/suppl/GPL8490_HumanMethylation27_270596_v.1.2.csv.gz",
+      "status": "download_verified"
+    }
+  ],
+  "previous_success_reused_without_bytes": false,
+  "publication": false,
+  "python": "3.15.2",
+  "raw_retained": false,
+  "resumed_from_sha256": null,
+  "run_id": "local-acquisition-pilot-20261210",
+  "schema_version": 1,
+  "scientific_admission": false,
+  "scope": "public_source_byte_qualification_only",
+  "started_at_utc": "2026-12-10T05:19:32.343745+00:00",
+  "status": "all_verified",
+  "verified_objects": 2
+}

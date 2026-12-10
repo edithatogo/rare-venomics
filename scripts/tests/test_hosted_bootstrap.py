@@ -113,6 +113,7 @@ class HostedBootstrapTests(unittest.TestCase):
             patch.object(bootstrap.subprocess, "run") as execute,
             patch.object(bootstrap, "install_hosted_cargo") as hosted,
             patch.object(bootstrap, "install_native") as native,
+            patch.object(bootstrap, "install_engine") as context_engine,
             redirect_stdout(io.StringIO()),
         ):
             bootstrap.main()
@@ -122,6 +123,7 @@ class HostedBootstrapTests(unittest.TestCase):
         )
         hosted.assert_called_once_with(self.root / "cargo/bin")
         native.assert_called_once_with(self.root)
+        context_engine.assert_called_once()
 
     def test_default_and_native_only_preserve_original_commands(self):
         for native_only in (False, True):
@@ -134,11 +136,13 @@ class HostedBootstrapTests(unittest.TestCase):
                 patch.object(bootstrap.subprocess, "run") as execute,
                 patch.object(bootstrap, "install_hosted_cargo") as hosted,
                 patch.object(bootstrap, "install_native") as native,
+                patch.object(bootstrap, "install_engine") as context_engine,
                 redirect_stdout(io.StringIO()),
             ):
                 bootstrap.main()
                 hosted.assert_not_called()
                 native.assert_called_once_with(self.root)
+                context_engine.assert_called_once()
                 if native_only:
                     execute.assert_not_called()
                 else:
