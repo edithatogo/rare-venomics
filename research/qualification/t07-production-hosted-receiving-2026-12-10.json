@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "scope": "Actual hosted qualification of exact production source on invented inputs only",
+  "status": "passed",
+  "source_pull_request": 201,
+  "source_head": "7e6bacd60d9d7460e8ae4567e689003f37cc5518",
+  "source_revision": "b17c360babf853f3d6fdf369926d3acd23f376b7",
+  "workflow_run": 48482542223,
+  "artifact_id": 16372811170,
+  "artifact_bytes": 89355607,
+  "artifact_sha256": "c7499d081f749885767c867df8ca4d654f07a79265d8c3bf7a63a601ab113dc2",
+  "crc_verified_members": 173,
+  "image": "bioconductor/bioconductor_docker@sha256:67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f",
+  "native_qualification": {
+    "scope": "invented_inputs_native_qualification",
+    "status": "passed",
+    "features_per_study": "408966",
+    "discovery_samples": "22",
+    "replication_samples": "18",
+    "test_harness_denominator_override": "false",
+    "rejected_before_fit": "36",
+    "total_rejections": "48",
+    "common_regions": "818",
+    "R_version": "4.5.2",
+    "limma_version": "3.66.0",
+    "jsonlite_version": "2.0.0",
+    "native_consumer_sha256": "f59ec6526b1966c6acefa4b6fbe1034d67840bae6864a9c3c5b1a18619b67545",
+    "native_inference_sha256": "cdb873e906dea148e2342c9059cb15f0299b0bcfbfd0696fd3847ddd35c4ecfd",
+    "orchestrator_sha256": "34e788b6d33356ed557522d0be659d9a15b4f7f01676aecbeac9ccbc1a59c677",
+    "candidate_receiver_sha256": "667ed66e09ec9f2abd40a51870fad8f8e76dca2ca397f207a8ecbbd4aeefd25b",
+    "qc_receiver_sha256": "7ef70bf2bba3c5bb367e2906a80c37fab080fb9843fd3d850d3cf55556920815",
+    "design_receiver_sha256": "b9bbad7e63a77db15f498d73ea1cc3ecadfe8b654e2c7c140ec0b40f478d78d9",
+    "archive_preflight_sha256": "8f66ba27e802aa7ee2d616cf9539b0a0ca09c50eda34936572493b0d3e42a924",
+    "scientific_admission": "false",
+    "actual_cohort_effects_fitted": "false"
+  },
+  "native_qualification_sha256": "f5560f19604799e10f7098f056d159158735865e3d41149009ce0afa9c2c794a",
+  "python_to_r_integration": {
+    "actual_cohort_effects_fitted": false,
+    "actual_discovery_receipt_sha256": "94d2f4294449318112834a10f7c7fda5f18e27ed2b2b7308ac72084a242147ce",
+    "features": 408966,
+    "native_execution_status": "completed_pending_independent_export_receiving",
+    "native_fixed_feature_domain_rejection": false,
+    "native_qualification_sha256": "f5560f19604799e10f7098f056d159158735865e3d41149009ce0afa9c2c794a",
+    "production_sources_changed": false,
+    "replication_without_independent_receiving_rejected": true,
+    "scientific_admission": false,
+    "scope": "invented_inputs_actual_python_r_integration",
+    "source_sha256": {
+      "archive_preflight": "8f66ba27e802aa7ee2d616cf9539b0a0ca09c50eda34936572493b0d3e42a924",
+      "candidate_receiver": "667ed66e09ec9f2abd40a51870fad8f8e76dca2ca397f207a8ecbbd4aeefd25b",
+      "design_receiver": "b9bbad7e63a77db15f498d73ea1cc3ecadfe8b654e2c7c140ec0b40f478d78d9",
+      "native_consumer": "f59ec6526b1966c6acefa4b6fbe1034d67840bae6864a9c3c5b1a18619b67545",
+      "native_inference": "cdb873e906dea148e2342c9059cb15f0299b0bcfbfd0696fd3847ddd35c4ecfd",
+      "orchestrator": "34e788b6d33356ed557522d0be659d9a15b4f7f01676aecbeac9ccbc1a59c677",
+      "qc_receiver": "7ef70bf2bba3c5bb367e2906a80c37fab080fb9843fd3d850d3cf55556920815"
+    },
+    "status": "passed",
+    "test_harness_denominator_override": false
+  },
+  "outputs": [
+    {
+      "scope": "invented_inputs_only",
+      "folder": "native-inference/discovery",
+      "receipt_sha256": "446ec71a36e6d4541d6d9e6723cf58aaaa893d69cba54565c144b036a8562afe",
+      "primary_features": 408962,
+      "sensitivity_features": 408964,
+      "output_hashes_verified": 5,
+      "resources": {
+        "scope": "native_R_process",
+        "peak_rss_kib": "1562192",
+        "source": "Linux_proc_self_status_VmHWM",
+        "entry_elapsed_seconds": "52.314999999999998"
+      }
+    },
+    {
+      "scope": "invented_inputs_only",
+      "folder": "native-inference/replication",
+      "receipt_sha256": "0aa7c0034b0672b6fdce0d442e84a150b84fe86c46b9685970f066ebb4e5c925",
+      "primary_features": 408962,
+      "sensitivity_features": 408963,
+      "output_hashes_verified": 5,
+      "resources": {
+        "scope": "native_R_process",
+        "peak_rss_kib": "1827356",
+        "source": "Linux_proc_self_status_VmHWM",
+        "entry_elapsed_seconds": "50.428000000000026"
+      }
+    },
+    {
+      "scope": "invented_inputs_only",
+      "folder": "native-command-integration/data/silver/discovery-attempt/discovery",
+      "receipt_sha256": "7bc0e70e5fd85b23fc058cc1067f739c5d954679fd7b3f18b3c3d1a05cf6265c",
+      "primary_features": 408962,
+      "sensitivity_features": 408964,
+      "output_hashes_verified": 5,
+      "resources": {
+        "scope": "native_R_process",
+        "peak_rss_kib": "1237788",
+        "source": "Linux_proc_self_status_VmHWM",
+        "entry_elapsed_seconds": "53.748000000000005"
+      }
+    }
+  ],
+  "receiving": "Root rehashed all seven currently loaded production sources and all five exported files for each of three completed native entries; CRC complete. The later root E3/receiver package and private launcher have their own independent qualification.",
+  "scientific_admission": false,
+  "n1_frozen": false,
+  "actual_cohort_effects_fitted": false,
+  "retained_attempts": [
+    "Artifact download attempted with unavailable requests module; no file created; standard-library transfer then succeeded without installing a dependency."
+  ]
+}

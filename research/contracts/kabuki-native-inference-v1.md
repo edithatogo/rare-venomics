@@ -26,32 +26,106 @@ information from these records. The executable field inventories are in
 
 ### Frozen N1
 
-| Field | Required value or meaning |
-| --- | --- |
-| `schema_version` | `1` |
-| `contract_id` | `kabuki-native-cpg-v1` |
-| `status` | `frozen_before_effects` |
-| `analysis_id` | A lower-case analysis identifier, 3–80 characters |
-| `frozen_at_utc` | An actual prior timestamp, `YYYY-MM-DDTHH:MM:SSZ` |
-| `model` | Exactly one existing `primary`, `array_row` or `array_row_column` model, matching its candidate receipt |
-| `R_version`, `limma_version` | `4.5.2`, `3.66.0` |
-| `jsonlite_version` | `2.0.0`, the already installed parser used for independent native candidate-receipt validation |
-| `scale` | `M_log2_ratio` |
-| `families` | `primary,sensitivity` |
-| `primary_rule` | `complete_case_full_rank_df_ge_5` |
-| `sensitivity_rule` | `per_arm_valid_ge_0.8_full_rank_df_ge_5` |
-| `fit` | `unweighted_lmFit` |
-| `moderation` | `eBayes_trend_false_robust_false` |
-| `multiplicity` | `BH_complete_family_separately` |
-| `discovery_selection` | `BH_le_0.05` |
-| `discovery_series`, `replication_series` | `GSE97362`, `GSE116300` |
-| `discovery_manifest_sha256`, `replication_manifest_sha256` | Exact respective named-bundle manifest hashes |
-| `native_consumer_sha256` | Current qualified `native_named_consumer.R` |
-| `native_inference_sha256` | Current qualified `native_cohort_inference.R` |
-| `orchestrator_sha256` | Current qualified `cohort_inference.py` |
-| `candidate_receiver_sha256`, `qc_receiver_sha256`, `design_receiver_sha256`, `archive_preflight_sha256` | Current loaded Python receiving helpers: `cohort_m_receive.py`, `cohort_native_qc.py`, `post_qc_design.py`, `cohort_archive_preflight.py` |
-| `region_inference` | `held_pending_membership_and_discovery_freeze` |
-| `pathway_inference` | `not_admitted` |
+1. Field: `schema_version`
+
+   Required value or meaning: `1`
+
+2. Field: `contract_id`
+
+   Required value or meaning: `kabuki-native-cpg-v1`
+
+3. Field: `status`
+
+   Required value or meaning: `frozen_before_effects`
+
+4. Field: `analysis_id`
+
+   Required value or meaning: A lower-case analysis identifier, 3–80 characters
+
+5. Field: `frozen_at_utc`
+
+   Required value or meaning: An actual prior timestamp, `YYYY-MM-DDTHH:MM:SSZ`
+
+6. Field: `model`
+
+   Required value or meaning: Exactly one existing `primary`, `array_row` or
+   `array_row_column` model, matching its candidate receipt
+
+7. Field: `R_version`, `limma_version`
+
+   Required value or meaning: `4.5.2`, `3.66.0`
+
+8. Field: `jsonlite_version`
+
+   Required value or meaning: `2.0.0`, the already installed parser used for
+   independent native candidate-receipt validation
+
+9. Field: `scale`
+
+   Required value or meaning: `M_log2_ratio`
+
+10. Field: `families`
+
+    Required value or meaning: `primary,sensitivity`
+
+11. Field: `primary_rule`
+
+    Required value or meaning: `complete_case_full_rank_df_ge_5`
+
+12. Field: `sensitivity_rule`
+
+    Required value or meaning: `per_arm_valid_ge_0.8_full_rank_df_ge_5`
+
+13. Field: `fit`
+
+    Required value or meaning: `unweighted_lmFit`
+
+14. Field: `moderation`
+
+    Required value or meaning: `eBayes_trend_false_robust_false`
+
+15. Field: `multiplicity`
+
+    Required value or meaning: `BH_complete_family_separately`
+
+16. Field: `discovery_selection`
+
+    Required value or meaning: `BH_le_0.05`
+
+17. Field: `discovery_series`, `replication_series`
+
+    Required value or meaning: `GSE97362`, `GSE116300`
+
+18. Field: `discovery_manifest_sha256`, `replication_manifest_sha256`
+
+    Required value or meaning: Exact respective named-bundle manifest hashes
+
+19. Field: `native_consumer_sha256`
+
+    Required value or meaning: Current qualified `native_named_consumer.R`
+
+20. Field: `native_inference_sha256`
+
+    Required value or meaning: Current qualified `native_cohort_inference.R`
+
+21. Field: `orchestrator_sha256`
+
+    Required value or meaning: Current qualified `cohort_inference.py`
+
+22. Field: `candidate_receiver_sha256`, `qc_receiver_sha256`,
+    `design_receiver_sha256`, `archive_preflight_sha256`
+
+    Required value or meaning: Current loaded Python receiving helpers:
+    `cohort_m_receive.py`, `cohort_native_qc.py`, `post_qc_design.py`,
+    `cohort_archive_preflight.py`
+
+23. Field: `region_inference`
+
+    Required value or meaning: `held_pending_membership_and_discovery_freeze`
+
+24. Field: `pathway_inference`
+
+    Required value or meaning: `not_admitted`
 
 Four evidence objects each require both `<name>_path` and `<name>_sha256`:
 
@@ -71,15 +145,36 @@ The admission wrapper does not select or remove covariates.
 
 ### Cohort admission
 
-| Field | Required value or meaning |
-| --- | --- |
-| `schema_version` | `1` |
-| `contract_id` | `kabuki-native-cpg-v1` |
-| `scope` | `selected_hm450_kabuki_research` |
-| `status` | `admitted_for_research_inference` |
-| `required_gates` | `none_unresolved`, only after the corresponding actual decision |
-| `candidate_sha256` | Same full M receiving receipt as N1 |
-| `manifest_sha256`, `source_sha256`, `integrity_sha256`, `qc_sha256`, `adjudication_sha256`, `design_receipt_sha256`, `coordinates_sha256` | Exactly the seven `input_sha256` entries of that candidate receipt |
+1. Field: `schema_version`
+
+   Required value or meaning: `1`
+
+2. Field: `contract_id`
+
+   Required value or meaning: `kabuki-native-cpg-v1`
+
+3. Field: `scope`
+
+   Required value or meaning: `selected_hm450_kabuki_research`
+
+4. Field: `status`
+
+   Required value or meaning: `admitted_for_research_inference`
+
+5. Field: `required_gates`
+
+   Required value or meaning: `none_unresolved`, only after the corresponding
+   actual decision
+
+6. Field: `candidate_sha256`
+
+   Required value or meaning: Same full M receiving receipt as N1
+
+7. Field: `manifest_sha256`, `source_sha256`, `integrity_sha256`, `qc_sha256`,
+   `adjudication_sha256`, `design_receipt_sha256`, `coordinates_sha256`
+
+   Required value or meaning: Exactly the seven `input_sha256` entries of that
+   candidate receipt
 
 Five evidence objects each require `<name>_path` and `<name>_sha256`:
 `n1`, `review`, `independence`, `institution`, and `environment`.
@@ -102,7 +197,8 @@ separately from the actual full-width production CLI qualification.
 The private discovery command is:
 
 ```sh
-uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/cohort_inference.py \
+uv run --project tools/hf-release --frozen --python 3.15.2 \
+  python scripts/cohort_inference.py \
   --admission /absolute/private/admission.tsv \
   --out /absolute/repository/data/silver/first-science-discovery \
   --rscript /absolute/qualified/private/Rscript-launcher
@@ -125,24 +221,42 @@ remain distinct from these internal checks.
 The independent numerical reviewer supplies a separate TSV with exactly these
 keys after the actual discovery comparison has passed:
 
-| Field | Required value |
-| --- | --- |
-| `contract_id` | `kabuki-native-cpg-v1` |
-| `status` | `independent_discovery_export_accepted` |
-| `n1_sha256`, `admission_sha256` | Exact frozen governing records |
-| `discovery_receipt_sha256` | Exact native discovery `receipt.tsv` |
-| `selection_sha256` | Exact `discovery-selection.tsv` |
-| `review_path`, `review_sha256` | Actual independent exported numerical comparison and decision |
+1. Field: `contract_id`
+
+   Required value: `kabuki-native-cpg-v1`
+
+2. Field: `status`
+
+   Required value: `independent_discovery_export_accepted`
+
+3. Field: `n1_sha256`, `admission_sha256`
+
+   Required value: Exact frozen governing records
+
+4. Field: `discovery_receipt_sha256`
+
+   Required value: Exact native discovery `receipt.tsv`
+
+5. Field: `selection_sha256`
+
+   Required value: Exact `discovery-selection.tsv`
+
+6. Field: `review_path`, `review_sha256`
+
+   Required value: Actual independent exported numerical comparison and decision
 
 The explicit replication invocation uses a new output directory:
 
 ```sh
-uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/cohort_inference.py \
+uv run --project tools/hf-release --frozen --python 3.15.2 \
+  python scripts/cohort_inference.py \
   --admission /absolute/private/admission.tsv \
   --out /absolute/repository/data/silver/first-science-replication \
   --rscript /absolute/qualified/private/Rscript-launcher \
   --role replication \
-  --discovery-freeze /absolute/repository/data/silver/first-science-discovery/discovery-selection.tsv \
+  --discovery-freeze \
+    /absolute/repository/data/silver/first-science-discovery/\
+discovery-selection.tsv \
   --independent-receiving /absolute/private/discovery-export-receiving.tsv
 ```
 
