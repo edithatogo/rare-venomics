@@ -1,6 +1,6 @@
 # T01 — initial intake and remaining admission work
 
-The [11 December reconciliation](../../../research/qualification/t00-t01-reconciliation-2026-12-11.md) receives all
+The [11 December reconciliation][t00-t01-receiving] receives all
 seven recorded milestones for the selected40 HM450 comparison and records
 the completed CpG benchmark. Additional-disease, phenotype-consumer and
 reference-product tasks are activated by a named use, not treated as missing
@@ -852,3 +852,5 @@ remain open. Preserve the historical 341-assay ledger, original no-fit flags,
 all 17 screening flags and both leave-one-out diagnostic conventions.
 
 [canonical-history]: ../../../research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json
+
+[t00-t01-receiving]: ../../../research/qualification/t00-t01-reconciliation-2026-12-11.md

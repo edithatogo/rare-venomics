@@ -140,7 +140,7 @@ The wider regional/pathway analysis and conditional EPIC corroboration remain
 separately governed.
 
 **Current operating and source status:** see the
-[11 December reconciliation](research/qualification/t00-t01-reconciliation-2026-12-11.md) for T00 and T01 evidence,
+[11 December reconciliation][t00-t01-receiving] for T00 and T01 evidence,
 remaining assurance controls and source-specific holds.
 
 The owner confirmed the institutional determination for current use on
@@ -285,8 +285,8 @@ continuity.
 
 [n1-status]: conductor/tracks/t07-backend-qualification/n1.md
 [canonical-history]: research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json
-[pr200-receiving]: research/qualification/pr200-main-publication-independent-receiving-2026-12-10.json
 [t09-receiving]: research/qualification/t09-estate-schedule-2026-12-08.md
-[technical-replay]: research/qualification/canonical-primary-technical-replay-metadata-addendum-2026-12-10.json
 [cpg-results]: research/qualification/kabuki-cpg-completion-2026-12-10.md
 [pr203-receiving]: https://github.com/edithatogo/rare-venomics/pull/203
+
+[t00-t01-receiving]: research/qualification/t00-t01-reconciliation-2026-12-11.md

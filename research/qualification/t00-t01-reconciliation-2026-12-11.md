@@ -50,16 +50,21 @@ The original institutional determination is recorded for current use only.
 
 ## Remaining A01–A08 scope
 
-| Area | Received evidence | Remaining acceptance |
-| --- | --- | --- |
-| A01 | Registry, Codecov and active ruleset | Effective Renovate migration; owner recovery and review-thread settings |
-| A02 | Scorecard, workflow scan and scoped OpenGrep | OSPS mapping; CodeQL applicability; Security Insights; Grype |
-| A03 | Actual six-tool health | Assess optional alint applicability before adoption |
-| A04 | Central FAIR opt-in | Hosted advisory assessment, independent checklist and rights review |
-| A05 | Existing numerical, malformed-input and failure controls | Targeted property and mutation qualification |
-| A06 | Immutable release manifests and verified readback | Artifact attestation, verification, release scan and recovery |
-| A07 | Four exact-main runtime observations | Longitudinal measures and dependency bot migration |
-| A08 | Source-specific Hub rights and immutable receiving | Card refresh, safe metadata projection and archive/model assurance |
+- **A01:** Registry, Codecov and ruleset received. Effective Renovate
+  migration, owner recovery and review-thread settings remain.
+- **A02:** Scorecard, workflow scan and scoped OpenGrep received. OSPS
+  mapping, CodeQL applicability, Security Insights and Grype remain.
+- **A03:** Six-tool health passed. Assess optional alint applicability.
+- **A04:** Central FAIR opt-in received. Hosted advisory assessment,
+  independent checklist and rights review remain.
+- **A05:** Numerical, malformed-input and failure controls received.
+  Targeted property and mutation qualification remains.
+- **A06:** Immutable release manifests and readback received. Attestation,
+  verification, release scan and recovery remain.
+- **A07:** Four exact-main runtime observations received. Longitudinal
+  measures and dependency bot migration remain.
+- **A08:** Source-specific Hub rights and immutable receiving verified.
+  Card refresh, safe metadata projection and archive/model assurance remain.
 
 Scoped OpenGrep success is not full repository security coverage. The
 unaccepted full-scale Rust numerical route and optional Rust exchange audit

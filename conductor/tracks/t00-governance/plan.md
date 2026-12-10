@@ -1,6 +1,6 @@
 # T00 — execution record and remaining prerequisites
 
-The [11 December reconciliation](../../../research/qualification/t00-t01-reconciliation-2026-12-11.md) records current
+The [11 December reconciliation][t00-t01-receiving] records current
 core completion, actual assurance receiving and conditional host/device
 holds. Earlier dated observations below remain historical.
 
@@ -306,3 +306,5 @@ current-base and privacy enforcement unchanged. Security, repository-health,
 open-science and Hub assurance results are distinct from scientific admission,
 device acceptance and actual release. Use the existing central standards and T09
 publisher; do not create a second scheduler or write path.
+
+[t00-t01-receiving]: ../../../research/qualification/t00-t01-reconciliation-2026-12-11.md

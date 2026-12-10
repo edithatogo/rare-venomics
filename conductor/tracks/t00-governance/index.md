@@ -11,5 +11,7 @@ runner remains a conditional fallback, not a prerequisite of the selected
 hosted or separately qualified private route. The broader A01–A08 assurance
 programme remains open for its unqualified controls.
 
-See the [11 December reconciliation](../../../research/qualification/t00-t01-reconciliation-2026-12-11.md) and
+See the [11 December reconciliation][t00-t01-receiving] and
 [assurance programme](../t00-assurance/index.md).
+
+[t00-t01-receiving]: ../../../research/qualification/t00-t01-reconciliation-2026-12-11.md

@@ -57,7 +57,7 @@ CpG discovery, replication, transfer and N2 benchmark. Additional cohorts,
 references, publication objects and estimands repeat only their applicable
 source and admission gates.
 
-See the [11 December reconciliation](../../../research/qualification/t00-t01-reconciliation-2026-12-11.md) and
+See the [11 December reconciliation][t00-t01-receiving] and
 [CpG benchmark](../../../research/qualification/kabuki-cpg-completion-2026-12-10.md).
 
 ## Historical selected-cohort receiving — 10 December
@@ -105,3 +105,5 @@ independent review passed before archive; later selected40 admission is
 recorded separately and does not rewrite that original receipt.
 
 [canonical-history]: ../../../research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json
+
+[t00-t01-receiving]: ../../../research/qualification/t00-t01-reconciliation-2026-12-11.md
