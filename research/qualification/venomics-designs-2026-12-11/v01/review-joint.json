@@ -1,0 +1,245 @@
+{
+  "schema_version": 2,
+  "review_id": "v01-independent-joint-r02-r06-2026-12-11",
+  "candidate_revision": "d09702ba4de6bfa8e853c80622bd8f31a471a50e plus exact uncommitted candidate hashes in evidence",
+  "scope": "Read-only independent clinical-unit, relative-time, original-variable and reference-control disposition review of the joint Bothrops pilot; no clinical fit or biological interpretation of effects",
+  "execution_mode": "Actual separate agent context /root/v01_design. Direct original JATS inspection and independent openpyxl workbook read, without importing the joint production parser. Not human peer review.",
+  "reviewers": [
+    {
+      "agent": "/root/v01_design",
+      "role_ids": [
+        "R02",
+        "R06"
+      ],
+      "model": "Inherited session model; exact deployment version not independently exposed"
+    }
+  ],
+  "findings": [
+    {
+      "id": "JOINT-R02-01",
+      "role_id": "R02",
+      "severity": "observation",
+      "claim_or_check": "Patient units, clinical-variable labels and relative delay",
+      "evidence": [
+        "PMC7302866.1.xml Table1 and Patients Methods",
+        "independent_checks"
+      ],
+      "observation": "Independently reproduces 16 fields across14 patient/culprit keys with224 nonempty cells; allmale, age6-89years, assistance delay40-390minutes and unclottable-blood groups8/6. All four S1 axes match clinical order after the single explicit alias.",
+      "interpretation": "Source-declared one-to-one pairs are usable for the selected within-series question. Age/gender are patient covariates and assistance delay is not treatment time.",
+      "recommended_action": "Retain the explicit source namespace, patient-versus-animal distinction and unmeasured dose/treatment limitations.",
+      "status": "resolved"
+    },
+    {
+      "id": "JOINT-R02-02",
+      "role_id": "R02",
+      "severity": "major",
+      "claim_or_check": "Eligibility timing and target-population reconstruction",
+      "evidence": [
+        "PMC7302866.1.xml Venom extraction and chromatographic characterization",
+        "PMC7302866.1.xml Patients signs and symptoms"
+      ],
+      "observation": "Methods describe live snakes or snakes killed less than8hours before hospital admission; Results describe16 exclusions for arrival more than8hours after bite. These predicates are not identical and individual death/collection timestamps are absent.",
+      "interpretation": "The selected14-source-case population is available, but the original eligibility screen cannot be independently reconstructed or extended to all Manaus snakebites.",
+      "recommended_action": "Keep the differing source predicates and narrow target population as already documented. Hold reconstruction of unavailable original eligibility, not the independent within14 benchmark.",
+      "status": "held"
+    },
+    {
+      "id": "JOINT-R02-03",
+      "role_id": "R02",
+      "severity": "observation",
+      "claim_or_check": "Clotting endpoint and complication definitions",
+      "evidence": [
+        "PMC7302866.1.xml Table1 footnote",
+        "PMC7302866.1.xml Patients Methods",
+        "PMC7302866.1.xml correlation Results",
+        "independent_checks"
+      ],
+      "observation": "Unclottable blood is explicitly associated with admission and Lee-White in the paper. Complication footnote says0/1 but cells contain five nonzero cases with overlapping named diagnoses. No per-case numeric clotting threshold or precise onset time is deposited.",
+      "interpretation": "Preserving the original binary clotting endpoint and named complications is valid. Any-complication is an explicit new projection, not proof of the authors unpublished numerical coding. VICC or treatment-response relabelling would exceed the evidence.",
+      "recommended_action": "Retain current distinctions. Note the Methods-reported minimum follow-up of at least48hours alongside unavailable exact onset and later complete follow-up.",
+      "status": "resolved"
+    },
+    {
+      "id": "JOINT-R06-01",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Captive reference biological identity",
+      "evidence": [
+        "PMC7302866.1.xml Characterization of venom composition",
+        "PMC7302866.1.xml Figure3 caption"
+      ],
+      "observation": "The original Results call the captive reference pooled venoms, while Figure3 describes one captive specimen. Both descriptions were independently read; neither resolves the other.",
+      "interpretation": "No independent captive biological replicate count or case-control comparison is admissible. Excluding the reference makes the selected within14 comparison independent of choosing one identity description.",
+      "recommended_action": "Retain unresolved biological identity and its specific downstream hold; no fifteenth animal or clinical control.",
+      "status": "held"
+    },
+    {
+      "id": "JOINT-R06-02",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Reference exclusion versus source-normalisation provenance",
+      "evidence": [
+        "joint/README.md Decision section",
+        "PMC7302866.1.xml Proteomic characterization"
+      ],
+      "observation": "The candidate says the reference is not used for normalisation, while input S1 already contains source-normalised spectral metrics; upstream normalisation is source-reported, not newly requalified. Repaired README now explicitly distinguishes new analysis normalisation from inherited source-normalised data.",
+      "interpretation": "The intended selected-analysis exclusion is sound but wording should explicitly distinguish new analysis/reference normalisation from the inherited normalised export.",
+      "recommended_action": "Retain the repaired wording; actual affected-paragraph recheck is recorded in evidence.repair_recheck.",
+      "status": "resolved"
+    },
+    {
+      "id": "JOINT-R06-03",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Scientific and disclosure boundary",
+      "evidence": [
+        "candidate_files",
+        "independent_checks",
+        "joint/README.md Prospective shared analysis boundary"
+      ],
+      "observation": "All four original input hashes/sizes independently match the reported sources. Candidate public files contain aggregate checks and definitions; no patient rows. No fitted associations or frozenN1 claimed. The allocation count choose(14,8)=3003 independently checks.",
+      "interpretation": "Source/design qualification is supported; numerical implementation, exchangeability and freshN1 remain separate pre-fit conditions.",
+      "recommended_action": "Receive the bounded qualification after exact integrated verification and wording repair. Do not mark parent result milestones complete or equate the animal-only reuse with validation.",
+      "status": "resolved"
+    }
+  ],
+  "adversarial_findings": [
+    "Sought evidence that tableAge/Gender described snakes: originalTable1 clinical context contradicts that interpretation.",
+    "Compared Methods and Results eligibility predicates rather than relying on caseflow totals.",
+    "Compared originalreference prose andcaption directly rather than choosing the convenient identity.",
+    "Checked namedcomplications against binaryfootnote; arithmetic confirms diagnoses overlap.",
+    "Used a separateXLSX implementation to challenge source-to-clinical axis matching and explicitalias handling."
+  ],
+  "strongest_alternative_explanation": "Observed clinical associations could reflect delivered dose, patient biology, delay/access, tourniquet use, selected symptomatic-case recruitment, collection route or measurement effects rather than venom-family composition. The small selected cohort cannot apportion these explanations.",
+  "attempted_falsification": {
+    "actual": "Independent originalXML and XLSX aggregate/axis checks; comparative source-span reading; recomputed timeunit conversion and allocationcount",
+    "not_run": "No association, permutation, p-value, classifier or originalsourcecode executed. No authorclarification or reidentification attempted."
+  },
+  "decision": "bounded_source_and_design_qualification_supported; requested wording repairs received; unresolved control and original eligibility reconstruction remain held; not N1 or inferential admission",
+  "decision_impact": "Proceed with the narrowed14-pair reproducibility pilot design. The control ambiguity is handled analytically by exclusion but not biologically resolved.",
+  "limitations": [
+    "Independent modelcontext is not an accountable investigator or externalhuman peerreview.",
+    "No rawmass-spectrometry reconstruction, clottingtest revalidation or privateclinicalrecord review.",
+    "This reviewer did not reproduce unpublishedoriginal correlationcoding.",
+    "Receipts bind the exact candidate hashes including the re-read README repair; root must verify final integrated and receiving-tree identities."
+  ],
+  "evidence": {
+    "candidate_files": {
+      "research/qualification/venomics-designs-2026-12-11/joint/README.md": {
+        "sha256": "e684931cf32e8924edc1645e9c2993309f9df8239133ff7fce6e59583c415c09",
+        "bytes": 13287
+      },
+      "research/qualification/venomics-designs-2026-12-11/joint/qualification.json": {
+        "sha256": "ec7451d9b8cd53370701f778cc1ca0fb639eb88d921159e809980da4e0bff128",
+        "bytes": 3961
+      },
+      "research/qualification/venomics-designs-2026-12-11/joint/qualify.py": {
+        "sha256": "0a5ec63fbab6c4f46bb599b67149305d549e4d6da2fe6a129ffb4d833fdce811",
+        "bytes": 10538
+      },
+      "research/qualification/venomics-designs-2026-12-11/joint/searches.json": {
+        "sha256": "031b8ddded7d40d359ac13e2d4de4db01177cec4d71d85409b7f1016975c48ee",
+        "bytes": 4447
+      }
+    },
+    "originals": {
+      "pntd.0008299.s001.xlsx": {
+        "sha256": "c9af36cb6cca128e02b548ed29ae256e1ebf98a3b1cf21fb872bc4ff9908afa9",
+        "bytes": 52383
+      },
+      "PMC7302866.1.json": {
+        "sha256": "072aefac57b5c3d0c6734817fd57116fd93f94a9da4dba801684e43943ce106e",
+        "bytes": 1821
+      },
+      "PMC7302866.1.xml": {
+        "sha256": "f3d001581491cc5a9e44666990dbe0b0500ac039b84eb558214575982bb3ee4c",
+        "bytes": 189860
+      },
+      "pntd.0008299.s002.xlsx": {
+        "sha256": "59f3cf57e13a9316b9c346bf28b5cd6b7b334b81754a006cb40c624b45259259",
+        "bytes": 4506432
+      }
+    },
+    "execution": "Actual exec_command independent inlinePython audit, tool chunk e4324e, exit0; direct sourceMethods/Table1/Figure3 inspection also completed.",
+    "independent_checks": {
+      "clinical_fields": 16,
+      "clinical_units": 14,
+      "clinical_cells": 224,
+      "all_rows_14_nonempty": true,
+      "gender": {
+        "M": 14
+      },
+      "age_range": [
+        6,
+        89
+      ],
+      "delay_minute_range": [
+        40,
+        390
+      ],
+      "unclottable_counts": {
+        "1": 8,
+        "0": 6
+      },
+      "complication_categories": {
+        "0": 9,
+        "compartment syndrome": 1,
+        "abscess": 1,
+        "cellulitis": 1,
+        "necrosis and abscess": 2
+      },
+      "four_s1_axes_match_clinical_order": true,
+      "combinatorial_allocations": 3003,
+      "source_script_executed": false,
+      "review_runtime": {
+        "python": "3.12.16",
+        "openpyxl": "3.1.5"
+      }
+    },
+    "prior_readme_before_clarification": {
+      "sha256": "cce8f1b25c4b0e50caddc413b78e4009ece7b4bfec6132c2fa9588fcdf82a95a",
+      "bytes": 11782
+    },
+    "repair_recheck": {
+      "date_local": "2026-12-11",
+      "changed_file": "research/qualification/venomics-designs-2026-12-11/joint/README.md",
+      "before": {
+        "sha256": "cce8f1b25c4b0e50caddc413b78e4009ece7b4bfec6132c2fa9588fcdf82a95a",
+        "bytes": 11782
+      },
+      "after": {
+        "sha256": "95cce67616e9d1c8a8ba7a493cbfd5c99b76838395bb7a7bc919d933a41b7c68",
+        "bytes": 12196
+      },
+      "observed": "Re-read Decision and complication-follow-up paragraphs. Both requested clarifications are explicit: only new reference normalisation excluded; inherited normalisation unqualified; source minimum48-hour evaluation retained without inventing individual schedules or complete follow-up."
+    },
+    "markdown_repair_recheck": {
+      "date_local": "2026-12-11",
+      "reviewer": "/root/v01_design",
+      "changed_file": "research/qualification/venomics-designs-2026-12-11/joint/README.md",
+      "before": {
+        "sha256": "95cce67616e9d1c8a8ba7a493cbfd5c99b76838395bb7a7bc919d933a41b7c68",
+        "bytes": 12196
+      },
+      "after": {
+        "sha256": "e684931cf32e8924edc1645e9c2993309f9df8239133ff7fce6e59583c415c09",
+        "bytes": 13287
+      },
+      "prior_review_sha256": "2130666eaeafa380e4857e01c67d4ba13f00b311332535152c42ce429707fc5e",
+      "independent_checks": {
+        "original_dictionary_rows": 17,
+        "original_dictionary_cells": 51,
+        "every_cell_matches_labelled_entry_modulo_whitespace": true,
+        "all_other_document_text_matches_modulo_whitespace": true,
+        "qualification_script_and_searches_unchanged_from_reviewed_hashes": true,
+        "scientific_rerun_performed": false,
+        "markdownlint_cli2_version": "0.23.2",
+        "markdownlint_version": "0.41.1",
+        "isolated_explicit_readme_lint_exit_code": 0,
+        "isolated_explicit_readme_lint_issues": 0
+      },
+      "execution": "Actual unified-diff inspection and independent Python table-to-labelled-entry equality checks, tool chunk 4a99fa exit0; exact pinned Markdownlint isolated-file check, tool chunk f1e6cb exit0.",
+      "decision": "Documentation-only formatting repair accepted; scientific findings, unresolved source conflicts, scope and pre-fit conditions unchanged. Prior clarification review and bindings retained."
+    }
+  }
+}

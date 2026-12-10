@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "as_of_date": "2026-12-11",
+  "source_main": "d09702ba4de6bfa8e853c80622bd8f31a471a50e",
+  "scope": "Animal specimen/pool and measurement curation, with explicit unknowns; no inference or milestone acceptance",
+  "source_groups": {
+    "morbakka": {
+      "study_id": "Khalturin2019",
+      "taxon_literal": "Morbakka virulenta",
+      "taxon_id": "NCBI:686327",
+      "accessions": [
+        "GCA_003991215.1",
+        "RDPX01",
+        "PRJNA494059",
+        "SAMN10219777"
+      ],
+      "biological_unit": "One reference assembly; individual contributors/pooling unresolved",
+      "unit_count_for_analysis": 1,
+      "source_reported_contributors": [
+        "OIST project page: one male",
+        "Original Methods: gonads of three male specimens"
+      ],
+      "tissue": "male gonad",
+      "locality": "Ondo Fishing Port, Hiroshima Prefecture, Japan",
+      "pool_members": null,
+      "independence": "No separate individual genomes; multiple libraries/scaffolds do not supply biological replication",
+      "measurement": "genome assembly and assembly/contamination metadata",
+      "measured_venom": false,
+      "individual_human_linkage": false,
+      "source_locations": [
+        {
+          "url": "https://www.nature.com/articles/s41559-019-0853-y",
+          "location": "Methods: Biological materials and sampling; Data availability",
+          "finding": "Methods reports three male gonads; Data availability correctly maps Morbakka to PRJNA494059, unlike the PRJNA494057 typo in narrative."
+        },
+        {
+          "url": "https://marinegenomics.oist.jp/morbakka_virulenta/viewer/info?project_id=70",
+          "location": "Information",
+          "finding": "Describes DNA from a male jellyfish."
+        }
+      ],
+      "analysis_disposition": "Reference use only; no population or individual comparison",
+      "artifact_roles": [
+        {
+          "path_in_hf": "bronze/venomics/morbakka/md5checksums.txt",
+          "measurement_role": "Provider checksum listing"
+        },
+        {
+          "path_in_hf": "bronze/venomics/morbakka/GCA_003991215.1_MVIv1_assembly_stats.txt",
+          "measurement_role": "Assembly continuity and composition metadata"
+        },
+        {
+          "path_in_hf": "bronze/venomics/morbakka/GCA_003991215.1_MVIv1_assembly_report.txt",
+          "measurement_role": "Assembly/source metadata and scaffold coordinates"
+        },
+        {
+          "path_in_hf": "bronze/venomics/morbakka/GCA_003991215.1_MVIv1_genomic.fna.gz",
+          "measurement_role": "Genome scaffold sequences; not independent animals"
+        },
+        {
+          "path_in_hf": "bronze/venomics/morbakka/GCA_003991215.1_MVIv1_fcs_report.txt",
+          "measurement_role": "NCBI contamination-screen dispositions; preserve for downstream eligibility"
+        }
+      ]
+    },
+    "alatina-transcriptome": {
+      "study_id": "LewisAmes2016",
+      "taxon_literal": "Alatina alata",
+      "taxon_id": "NCBI:1193083",
+      "accessions": [
+        "GEUJ01",
+        "PRJNA312373"
+      ],
+      "biological_unit": "Four tissues from one female medusa, plus one multi-individual larval pool",
+      "unit_count_for_analysis": {
+        "adult_animals": 1,
+        "adult_tissue_libraries": 4,
+        "larval_pools": 1,
+        "larvae_in_pool": null,
+        "mothers_of_larvae": null
+      },
+      "tissues": [
+        "gastric cirri",
+        "ovaries",
+        "tentacle including pedalium base",
+        "rhopalium",
+        "planulae"
+      ],
+      "collection": "Bonaire, April 2014",
+      "pool_members": "Thousands of planulae from different females; individual members and mixture proportions unreported",
+      "morphological_voucher": "USNM 1248604 is a separately collected female; not the sequenced female",
+      "independence": "Adult tissues are within-animal; adult versus larval pool confounds stage, individual and pooling; authors explicitly report no biological replication",
+      "measurement": "Assembled transcripts; tissue expression estimates and predicted annotation, not measured venom",
+      "measured_venom": false,
+      "individual_human_linkage": false,
+      "source_locations": [
+        {
+          "url": "https://doi.org/10.1186/s12864-016-2944-3",
+          "location": "Methods: Specimen vouchers; Differential expression analyses",
+          "finding": "Single female adult; separate multi-mother larval pool; fixed dispersion used without biological replicates."
+        },
+        {
+          "url": "https://doi.org/10.1186/s12864-016-3305-y",
+          "location": "Erratum",
+          "finding": "Only comp71410 and comp74136 retained as likely opsins; other original opsin labels denote rhodopsin-family GPCRs."
+        }
+      ],
+      "analysis_disposition": "Descriptive reference resource; no replicated tissue/life-stage inferential contrast",
+      "artifact_roles": [
+        {
+          "path_in_hf": "bronze/venomics/alatina-transcriptome/GEUJ01.1.fsa_nt.gz",
+          "measurement_role": "31737 assembled transcript sequences"
+        }
+      ]
+    },
+    "alatina-supplements": {
+      "study_id": "LewisAmes2016",
+      "same_material_as": "alatina-transcriptome",
+      "biological_unit": "Same four adult tissues and one larval pool; not an additional cohort",
+      "unit_count_for_analysis": 0,
+      "measurement": "Source-derived metrics, annotations and selected expression matrices",
+      "measured_venom": false,
+      "individual_human_linkage": false,
+      "source_locations": [
+        {
+          "url": "https://doi.org/10.1186/s12864-016-2944-3",
+          "location": "Additional files 1–10"
+        }
+      ],
+      "analysis_disposition": "Companion annotation/measurement evidence only; retain erratum and source selection",
+      "artifact_roles": [
+        {
+          "path_in_hf": "bronze/venomics/alatina-supplements/12864_2016_2944_MOESM1_ESM.xls",
+          "measurement_role": "Trinity transcriptome statistics and annotation summaries"
+        },
+        {
+          "path_in_hf": "bronze/venomics/alatina-supplements/12864_2016_2944_MOESM6_ESM.xlsx",
+          "measurement_role": "Top 50 selected adult-tissue genes and source-derived metrics"
+        },
+        {
+          "path_in_hf": "bronze/venomics/alatina-supplements/12864_2016_2944_MOESM5_ESM.matrix",
+          "measurement_role": "Selected 2,916-gene four-adult-tissue matrix, not raw counts or replication"
+        },
+        {
+          "path_in_hf": "bronze/venomics/alatina-supplements/12864_2016_2944_MOESM2_ESM.xls",
+          "measurement_role": "Candidate annotation report; actual format TSV despite .xls suffix"
+        },
+        {
+          "path_in_hf": "bronze/venomics/alatina-supplements/12864_2016_2944_MOESM4_ESM.xls",
+          "measurement_role": "Selected five-sample transcript heatmap/matrix; source filtering retained"
+        },
+        {
+          "path_in_hf": "bronze/venomics/alatina-supplements/12864_2016_2944_MOESM8_ESM.xlsx",
+          "measurement_role": "Vision-associated candidates; interpret using published opsin erratum"
+        },
+        {
+          "path_in_hf": "bronze/venomics/alatina-supplements/12864_2016_2944_MOESM9_ESM.xlsx",
+          "measurement_role": "Sex-associated candidate annotations/expression; one adult female"
+        },
+        {
+          "path_in_hf": "bronze/venomics/alatina-supplements/12864_2016_2944_MOESM7_ESM.xlsx",
+          "measurement_role": "Putative venom-associated gene annotations/expression; not venom measurements"
+        },
+        {
+          "path_in_hf": "bronze/venomics/alatina-supplements/12864_2016_2944_MOESM10_ESM.xlsx",
+          "measurement_role": "Top 50 selected larval transcripts and annotations"
+        },
+        {
+          "path_in_hf": "bronze/venomics/alatina-supplements/12864_2016_2944_MOESM3_ESM.xls",
+          "measurement_role": "Cnidarian-hit annotation report and summary"
+        }
+      ]
+    },
+    "alatina-genome": {
+      "study_id": "Ohdera2019_deposition_v2",
+      "taxon_literal": "Alatina alata",
+      "taxon_id": "NCBI:1193083",
+      "accessions": [
+        "GCA_008930755.2",
+        "PUGI02",
+        "PRJNA421156",
+        "SAMN08133470"
+      ],
+      "biological_unit": "One whole-animal monoisolate reference",
+      "unit_count_for_analysis": 1,
+      "voucher": "IRGN:RG_05287",
+      "collection": "2011; Caribbean Sea in subsource note; geographic-location field explicitly missing",
+      "sex": null,
+      "life_stage": null,
+      "pool_members": null,
+      "independence": "Different collection year, project and specimen from 2016 tissue study; no per-animal genotype-expression join",
+      "measurement": "Highly fragmented genome assembly; 2,005,718 scaffolds, N50 919 bp",
+      "measured_venom": false,
+      "individual_human_linkage": false,
+      "source_locations": [
+        {
+          "url": "https://www.ncbi.nlm.nih.gov/biosample/SAMN08133470",
+          "location": "Attributes"
+        },
+        {
+          "url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA421156",
+          "location": "Scope and assembly details"
+        },
+        {
+          "url": "https://doi.org/10.1093/gigascience/giz069",
+          "location": "Associated study; accession-version distinction retained"
+        }
+      ],
+      "analysis_disposition": "Reference use with assembly/contamination caveats; no replicated population comparison or confident gene-absence inference",
+      "artifact_roles": [
+        {
+          "path_in_hf": "bronze/venomics/alatina-genome/GCA_008930755.2_ASM893075v2_assembly_stats.txt",
+          "measurement_role": "Assembly continuity and composition metadata"
+        },
+        {
+          "path_in_hf": "bronze/venomics/alatina-genome/GCA_008930755.2_ASM893075v2_fcs_report.txt",
+          "measurement_role": "NCBI contamination-screen dispositions; preserve for downstream eligibility"
+        },
+        {
+          "path_in_hf": "bronze/venomics/alatina-genome/GCA_008930755.2_ASM893075v2_assembly_report.txt",
+          "measurement_role": "Assembly/source metadata and scaffold coordinates"
+        },
+        {
+          "path_in_hf": "bronze/venomics/alatina-genome/md5checksums.txt",
+          "measurement_role": "Provider checksum listing"
+        },
+        {
+          "path_in_hf": "bronze/venomics/alatina-genome/GCA_008930755.2_ASM893075v2_genomic.fna.gz",
+          "measurement_role": "Genome scaffold sequences; not independent animals"
+        }
+      ]
+    },
+    "chironex-proteome": {
+      "study_id": "Brinkman2012",
+      "taxon_literal": "Chironex fleckeri",
+      "biological_unit": "One mature individual; excised-tentacle nematocyst preparation",
+      "unit_count_for_analysis": 1,
+      "sex": null,
+      "voucher": null,
+      "locality": "near Weipa, Queensland, Australia",
+      "pool_members": null,
+      "independence": "Fractionation, identification approaches, peptide spectra and 61 FASTA protein entries do not create animals",
+      "measurement": "Nematocyst proteome, mass-spectrometry identification and homology-supported annotations",
+      "measured_venom": true,
+      "individual_human_linkage": false,
+      "source_locations": [
+        {
+          "url": "https://doi.org/10.1371/journal.pone.0047866",
+          "location": "Methods: Nematocyst Isolation (s4a); supplementary captions s001–s006"
+        }
+      ],
+      "analysis_disposition": "Single-animal reference; no population-level comparison and no harmonised abundance comparison to transcriptomes",
+      "artifact_roles": [
+        {
+          "path_in_hf": "bronze/venomics/chironex-proteome/PMC3517583.1.json",
+          "measurement_role": "Official PMC article metadata"
+        },
+        {
+          "path_in_hf": "bronze/venomics/chironex-proteome/pone.0047866.s003.xlsx",
+          "measurement_role": "Homology-based protein identification report; source evidence tier retained"
+        },
+        {
+          "path_in_hf": "bronze/venomics/chironex-proteome/PMC3517583.1.xml",
+          "measurement_role": "Original JATS article and its tables/captions; not a new cohort"
+        },
+        {
+          "path_in_hf": "bronze/venomics/chironex-proteome/pone.0047866.s002.xlsx",
+          "measurement_role": "PEAKS peptide identification report"
+        },
+        {
+          "path_in_hf": "bronze/venomics/chironex-proteome/pone.0047866.s004.xlsx",
+          "measurement_role": "Homology peptide report"
+        },
+        {
+          "path_in_hf": "bronze/venomics/chironex-proteome/pone.0047866.s001.xls",
+          "measurement_role": "Mascot/Scaffold protein and peptide identification report"
+        },
+        {
+          "path_in_hf": "bronze/venomics/chironex-proteome/pone.0047866.s005.fasta",
+          "measurement_role": "61 protein sequence entries; source-selected identifications, not61 animals"
+        },
+        {
+          "path_in_hf": "bronze/venomics/chironex-proteome/pone.0047866.s006.pdf",
+          "measurement_role": "Annotated single-peptide identifications; retain distinction from stronger multi-peptide evidence"
+        }
+      ]
+    },
+    "bothrops-pairs": {
+      "study_id": "MouraDaSilva2020",
+      "taxon_literal": "Bothrops atrox",
+      "biological_unit": "14 distinct culprit snakes, one venom collection/profile per snake; source reports duplicate LC-MS analyses",
+      "unit_count_for_analysis": 14,
+      "sex": null,
+      "age": null,
+      "length": null,
+      "life_stage": null,
+      "animal_phenotype_warning": "Table1 Gender and Age are human patient variables; never assign them to snakes",
+      "voucher": null,
+      "identification_basis": "Source-reported identification of physical culprit specimens brought to hospital; no per-animal molecular identification provided",
+      "pool_members": "14 individual profiles unpooled; Control contributor identity unresolved",
+      "independence": "Source-supported separate snakes; genomic unrelatedness not established or required for bounded descriptive cohort summary. Technical runs are not independent animals. Reference database from five other specimens is not matched genotype evidence.",
+      "measurement": "Normalised total spectral counts and exclusive unique spectral counts; 93 isoforms, 13 family/subclass groups,closed to 6000/730 respectively",
+      "measured_venom": true,
+      "individual_human_linkage": true,
+      "source_locations": [
+        {
+          "url": "https://doi.org/10.1371/journal.pntd.0008299",
+          "location": "Patients; Venom extraction; Proteomic characterization; Results; Figure3; S1 and S2"
+        }
+      ],
+      "analysis_disposition": "Selected: descriptive inter-individual spectral-profile comparison; exclude Control and all clinical variables; no phenotype subgroup or causal explanation",
+      "artifact_roles": [
+        {
+          "path_in_hf": "bronze/venomics/bothrops-pairs/pntd.0008299.s001.xlsx",
+          "measurement_role": "Selected abundance source: two spectral-count metrics, 14 individual profiles and excluded Control; repeated family summary is not extra observations"
+        },
+        {
+          "path_in_hf": "bronze/venomics/bothrops-pairs/PMC7302866.1.json",
+          "measurement_role": "Official PMC article metadata"
+        },
+        {
+          "path_in_hf": "bronze/venomics/bothrops-pairs/PMC7302866.1.xml",
+          "measurement_role": "Original JATS article and its tables/captions; not a new cohort"
+        },
+        {
+          "path_in_hf": "bronze/venomics/bothrops-pairs/pntd.0008299.s002.xlsx",
+          "measurement_role": "Identification evidence: Index plus 93 isoform sheets; caption 92 disagrees with actual structure; not additional biological samples"
+        }
+      ]
+    }
+  },
+  "study_context_count": 5,
+  "source_group_count": 6,
+  "artifact_count": 33,
+  "identifier_rules": {
+    "study": "One context can have multiple depositions and companion files",
+    "taxon": "Source-literal taxon retained; matching taxon is species-level linkage only",
+    "individual": "One physical animal, not each tissue/read/scaffold/assay",
+    "specimen": "One sampled tissue or collection",
+    "pool": "Unresolved contributor identities stay unresolved; pool cannot be expanded into individuals",
+    "assay": "Technical runs/fractions separate from biological unit",
+    "joint": "Bothrops IDs shared by V01/V02 with explicit source linkage; no duplicated cohorts",
+    "absent_metadata": "Null means unreported or unresolved, never inferred from patient fields"
+  },
+  "selected_question": {
+    "id": "V02-BATX-SPECTRAL-DESCRIPTIVE-01",
+    "question": "How much do the measured family-level spectral profiles vary across the 14 source-reported individual culprit snakes?",
+    "unit": "individual snake profile",
+    "target_population": "The selected 14 source-reported cases only; not all Bothrops atrox",
+    "contrast": "Descriptive comparison among 14 profiles; no case-control,sex,age,life-stage or species contrast",
+    "source_rows": "S1 Planilha1 rows123–135,total-spectrum columnsB:O; use corresponding exclusive-unique columnsR:AE as a separate robustness representation",
+    "covariates": [],
+    "control_policy": "Exclude Control; identity contradiction unresolved and comparator not required",
+    "current_stage": "Design qualification only; prospective N1 and descriptive result execution not claimed",
+    "linked_consumer": "Joint V01/V02 reuses this source/mapping receipt, never adds biological n"
+  }
+}

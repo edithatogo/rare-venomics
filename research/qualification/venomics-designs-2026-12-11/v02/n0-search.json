@@ -1,0 +1,1245 @@
+{
+  "schema_version": 1,
+  "gate": "N0",
+  "observed_date": "2026-12-11",
+  "provider": "EuropePMC REST search and search-service primary-source retrieval",
+  "api_queries": [
+    {
+      "query": "EXT_ID:30988488 AND SRC:MED",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A30988488+AND+SRC%3AMED&format=json&pageSize=100&resultType=lite",
+      "status": "success",
+      "sha256": "c1eb2346d719ffa75e847b5439f3853fcf04120f6c1378b967e16d6c90fa782f",
+      "hit_count": 1,
+      "returned_count": 1,
+      "complete_returned_page": true,
+      "record_ids": [
+        {
+          "source": "MED",
+          "id": "30988488",
+          "doi": "10.1038/s41559-019-0853-y"
+        }
+      ],
+      "provider_request": {
+        "queryString": "EXT_ID:30988488 AND SRC:MED",
+        "internalQuery": "EXT_ID:30988488 AND SRC:MED",
+        "resultType": "LITE",
+        "cursorMark": "*",
+        "pageSize": 100,
+        "sort": "",
+        "synonym": false
+      },
+      "next_cursor": null
+    },
+    {
+      "query": "DOI:10.1186/s12864-016-2944-3",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A10.1186%2Fs12864-016-2944-3&format=json&pageSize=100&resultType=lite",
+      "status": "success",
+      "sha256": "c095d7ebf2aaed41c0406a1c051b91c91cb328ab4849fef65eb4197422c030f7",
+      "hit_count": 1,
+      "returned_count": 1,
+      "complete_returned_page": true,
+      "record_ids": [
+        {
+          "source": "MED",
+          "id": "27535656",
+          "doi": "10.1186/s12864-016-2944-3"
+        }
+      ],
+      "provider_request": {
+        "queryString": "DOI:10.1186/s12864-016-2944-3",
+        "resultType": "lite",
+        "cursorMark": "*",
+        "pageSize": 100,
+        "sort": "",
+        "synonym": false
+      },
+      "next_cursor": null
+    },
+    {
+      "query": "DOI:10.1093/gigascience/giz069",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A10.1093%2Fgigascience%2Fgiz069&format=json&pageSize=100&resultType=lite",
+      "status": "success",
+      "sha256": "c4da9d5433196c2988622facb8d446ef31b93d1f4139edcf9d2335b887adb004",
+      "hit_count": 1,
+      "returned_count": 1,
+      "complete_returned_page": true,
+      "record_ids": [
+        {
+          "source": "MED",
+          "id": "31257419",
+          "doi": "10.1093/gigascience/giz069"
+        }
+      ],
+      "provider_request": {
+        "queryString": "DOI:10.1093/gigascience/giz069",
+        "resultType": "lite",
+        "cursorMark": "*",
+        "pageSize": 100,
+        "sort": "",
+        "synonym": false
+      },
+      "next_cursor": null
+    },
+    {
+      "query": "DOI:10.1371/journal.pntd.0008299",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A10.1371%2Fjournal.pntd.0008299&format=json&pageSize=100&resultType=lite",
+      "status": "success",
+      "sha256": "1685d34f8473d97a486231c5004df96b3e5e64ae40be932d23b65f6f1e97b49d",
+      "hit_count": 1,
+      "returned_count": 1,
+      "complete_returned_page": true,
+      "record_ids": [
+        {
+          "source": "MED",
+          "id": "32511239",
+          "doi": "10.1371/journal.pntd.0008299"
+        }
+      ],
+      "provider_request": {
+        "queryString": "DOI:10.1371/journal.pntd.0008299",
+        "resultType": "lite",
+        "cursorMark": "*",
+        "pageSize": 100,
+        "sort": "",
+        "synonym": false
+      },
+      "next_cursor": null
+    },
+    {
+      "query": "\"Bothrops atrox\" AND (\"individual\" OR \"interindividual\") AND (proteomic* OR venomic*)",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22Bothrops+atrox%22+AND+%28%22individual%22+OR+%22interindividual%22%29+AND+%28proteomic%2A+OR+venomic%2A%29&format=json&pageSize=100&resultType=lite",
+      "status": "success",
+      "sha256": "42bbb4b5475e1c8641236f1fd2b9887326e55287318b6398e198fffc0d925997",
+      "hit_count": 131,
+      "returned_count": 100,
+      "complete_returned_page": false,
+      "record_ids": [
+        {
+          "source": "MED",
+          "id": "42931516",
+          "doi": "10.3390/toxins18100425"
+        },
+        {
+          "source": "MED",
+          "id": "42646766",
+          "doi": "10.3390/toxins18080338"
+        },
+        {
+          "source": "MED",
+          "id": "43025580",
+          "doi": "10.1016/j.actatropica.2026.108380"
+        },
+        {
+          "source": "MED",
+          "id": "40864039",
+          "doi": "10.3390/toxins17080363"
+        },
+        {
+          "source": "MED",
+          "id": "40362190",
+          "doi": "10.3390/ijms26093950"
+        },
+        {
+          "source": "MED",
+          "id": "39591216",
+          "doi": "10.3390/toxins16110461"
+        },
+        {
+          "source": "MED",
+          "id": "42535473",
+          "doi": "10.7554/elife.110419"
+        },
+        {
+          "source": "MED",
+          "id": "41594114",
+          "doi": "10.3390/antibiotics15010077"
+        },
+        {
+          "source": "MED",
+          "id": "42784329",
+          "doi": "10.3390/toxins18090405"
+        },
+        {
+          "source": "MED",
+          "id": "41683856",
+          "doi": "10.3390/ijms27031431"
+        },
+        {
+          "source": "MED",
+          "id": "40001458",
+          "doi": "10.3390/biom15020154"
+        },
+        {
+          "source": "MED",
+          "id": "42506706",
+          "doi": "10.3390/toxins18070286"
+        },
+        {
+          "source": "MED",
+          "id": "38536893",
+          "doi": "10.1371/journal.pntd.0012072"
+        },
+        {
+          "source": "MED",
+          "id": "39330858",
+          "doi": "10.3390/toxins16090400"
+        },
+        {
+          "source": "MED",
+          "id": "42737917",
+          "doi": "10.3390/biology15171485"
+        },
+        {
+          "source": "MED",
+          "id": "42667056",
+          "doi": "10.1590/1678-9199-jvatitd-2026-0022"
+        },
+        {
+          "source": "MED",
+          "id": "38393161",
+          "doi": "10.3390/toxins16020083"
+        },
+        {
+          "source": "MED",
+          "id": "38791221",
+          "doi": "10.3390/ijms25105181"
+        },
+        {
+          "source": "MED",
+          "id": "41440175",
+          "doi": "10.3390/biotech14040096"
+        },
+        {
+          "source": "MED",
+          "id": "42942201",
+          "doi": "10.3390/life16101615"
+        },
+        {
+          "source": "MED",
+          "id": "37888645",
+          "doi": "10.3390/toxins15100614"
+        },
+        {
+          "source": "MED",
+          "id": "41915134",
+          "doi": "10.1002/cmdc.202501099"
+        },
+        {
+          "source": "MED",
+          "id": "37505677",
+          "doi": "10.3390/toxins15070408"
+        },
+        {
+          "source": "MED",
+          "id": "36136550",
+          "doi": "10.3390/toxins14090613"
+        },
+        {
+          "source": "MED",
+          "id": "33503404",
+          "doi": "10.1016/j.toxicon.2021.01.007"
+        },
+        {
+          "source": "MED",
+          "id": "40423307",
+          "doi": "10.3390/toxins17050224"
+        },
+        {
+          "source": "MED",
+          "id": "41843617",
+          "doi": "10.1371/journal.pntd.0014119"
+        },
+        {
+          "source": "MED",
+          "id": "41570121",
+          "doi": "10.1021/acs.jproteome.5c00933"
+        },
+        {
+          "source": "MED",
+          "id": "33088286",
+          "doi": "10.1590/1678-9199-jvatitd-2020-0055"
+        },
+        {
+          "source": "MED",
+          "id": "41745780",
+          "doi": "10.3390/toxins18020114"
+        },
+        {
+          "source": "MED",
+          "id": "40227273",
+          "doi": "10.3390/antiox14030277"
+        },
+        {
+          "source": "MED",
+          "id": "33101399",
+          "doi": "10.1590/1678-9199-jvatitd-2020-0018"
+        },
+        {
+          "source": "MED",
+          "id": "42451765",
+          "doi": "10.3390/molecules31132398"
+        },
+        {
+          "source": "MED",
+          "id": "41988517",
+          "doi": "10.3389/fphar.2026.1769550"
+        },
+        {
+          "source": "MED",
+          "id": "32550592",
+          "doi": "10.1016/j.toxcx.2020.100037"
+        },
+        {
+          "source": "MED",
+          "id": "32457735",
+          "doi": "10.3389/fimmu.2020.00655"
+        },
+        {
+          "source": "MED",
+          "id": "40137922",
+          "doi": "10.3390/toxins17030149"
+        },
+        {
+          "source": "MED",
+          "id": "34822598",
+          "doi": "10.3390/toxins13110814"
+        },
+        {
+          "source": "MED",
+          "id": "34851989",
+          "doi": "10.1371/journal.pone.0260496"
+        },
+        {
+          "source": "MED",
+          "id": "40137909",
+          "doi": "10.3390/toxins17030136"
+        },
+        {
+          "source": "MED",
+          "id": "41647688",
+          "doi": "10.3389/fvets.2026.1750963"
+        },
+        {
+          "source": "MED",
+          "id": "42188613",
+          "doi": "10.3390/toxins18050211"
+        },
+        {
+          "source": "MED",
+          "id": "40221593",
+          "doi": "10.1038/s41598-025-97032-0"
+        },
+        {
+          "source": "MED",
+          "id": "33499001",
+          "doi": "10.3390/toxins13020078"
+        },
+        {
+          "source": "MED",
+          "id": "32511239",
+          "doi": "10.1371/journal.pntd.0008299"
+        },
+        {
+          "source": "MED",
+          "id": "35878227",
+          "doi": "10.3390/toxins14070489"
+        },
+        {
+          "source": "MED",
+          "id": "41798065",
+          "doi": "10.1016/j.jpha.2025.101398"
+        },
+        {
+          "source": "MED",
+          "id": "40723215",
+          "doi": "10.3390/cancers17142331"
+        },
+        {
+          "source": "MED",
+          "id": "41893541",
+          "doi": "10.3390/toxins18030118"
+        },
+        {
+          "source": "MED",
+          "id": "36548781",
+          "doi": "10.3390/toxins14120884"
+        },
+        {
+          "source": "MED",
+          "id": "40711139",
+          "doi": "10.3390/toxins17070328"
+        },
+        {
+          "source": "MED",
+          "id": "39728777",
+          "doi": "10.3390/toxins16120519"
+        },
+        {
+          "source": "MED",
+          "id": "39330854",
+          "doi": "10.3390/toxins16090396"
+        },
+        {
+          "source": "MED",
+          "id": "31137619",
+          "doi": "10.3390/toxins11050294"
+        },
+        {
+          "source": "MED",
+          "id": "37892221",
+          "doi": "10.3390/biom13101539"
+        },
+        {
+          "source": "MED",
+          "id": "35216244",
+          "doi": "10.3390/ijms23042128"
+        },
+        {
+          "source": "MED",
+          "id": "32971366",
+          "doi": "10.1016/j.jchromb.2020.122352"
+        },
+        {
+          "source": "MED",
+          "id": "32550596",
+          "doi": "10.1016/j.toxcx.2020.100044"
+        },
+        {
+          "source": "MED",
+          "id": "39591241",
+          "doi": "10.3390/toxins16110486"
+        },
+        {
+          "source": "MED",
+          "id": "35604233",
+          "doi": "10.1128/spectrum.02408-21"
+        },
+        {
+          "source": "MED",
+          "id": "29621647",
+          "doi": "10.1016/j.jprot.2018.03.032"
+        },
+        {
+          "source": "MED",
+          "id": "40559840",
+          "doi": "10.3390/toxins17060262"
+        },
+        {
+          "source": "MED",
+          "id": "40749023",
+          "doi": "10.1371/journal.pntd.0013296"
+        },
+        {
+          "source": "MED",
+          "id": "42833308",
+          "doi": "10.1016/j.mcpro.2026.101675"
+        },
+        {
+          "source": "MED",
+          "id": "39741831",
+          "doi": "10.1021/acsomega.4c08439"
+        },
+        {
+          "source": "MED",
+          "id": "35702592",
+          "doi": "10.1038/s41570-022-00393-7"
+        },
+        {
+          "source": "MED",
+          "id": "38276526",
+          "doi": "10.3390/toxins16010002"
+        },
+        {
+          "source": "MED",
+          "id": "41124675",
+          "doi": "10.1021/acsabm.5c01222"
+        },
+        {
+          "source": "MED",
+          "id": "38535808",
+          "doi": "10.3390/toxins16030142"
+        },
+        {
+          "source": "MED",
+          "id": "37368672",
+          "doi": "10.3390/toxins15060371"
+        },
+        {
+          "source": "MED",
+          "id": "37505684",
+          "doi": "10.3390/toxins15070415"
+        },
+        {
+          "source": "MED",
+          "id": "38578985",
+          "doi": "10.1073/pnas.2313440121"
+        },
+        {
+          "source": "MED",
+          "id": "41155192",
+          "doi": "10.3390/ijms26209895"
+        },
+        {
+          "source": "MED",
+          "id": "39423239",
+          "doi": "10.1371/journal.pntd.0012570"
+        },
+        {
+          "source": "MED",
+          "id": "38980046",
+          "doi": "10.1128/aem.00121-24"
+        },
+        {
+          "source": "MED",
+          "id": "25996940",
+          "doi": "10.1371/journal.pntd.0003701"
+        },
+        {
+          "source": "MED",
+          "id": "38282015",
+          "doi": "10.1186/s41182-024-00581-9"
+        },
+        {
+          "source": "MED",
+          "id": "24069493",
+          "doi": "10.1371/journal.pntd.0002442"
+        },
+        {
+          "source": "MED",
+          "id": "32642644",
+          "doi": "10.1016/j.toxcx.2020.100050"
+        },
+        {
+          "source": "MED",
+          "id": "39356725",
+          "doi": "10.1371/journal.pntd.0012335"
+        },
+        {
+          "source": "MED",
+          "id": "37235384",
+          "doi": "10.3390/toxins15050350"
+        },
+        {
+          "source": "MED",
+          "id": "38505508",
+          "doi": "10.1590/1678-9199-jvatitd-2023-0063"
+        },
+        {
+          "source": "PPR",
+          "id": "PPR821432",
+          "doi": "10.1101/2024.03.13.584772"
+        },
+        {
+          "source": "MED",
+          "id": "39455963",
+          "doi": "10.1186/s12951-024-02900-y"
+        },
+        {
+          "source": "MED",
+          "id": "24977166",
+          "doi": "10.1155/2014/951561"
+        },
+        {
+          "source": "MED",
+          "id": "37153433",
+          "doi": "10.1016/j.heliyon.2023.e15476"
+        },
+        {
+          "source": "MED",
+          "id": "37298568",
+          "doi": "10.3390/ijms24119618"
+        },
+        {
+          "source": "MED",
+          "id": "26944950",
+          "doi": "10.1186/s12867-016-0059-7"
+        },
+        {
+          "source": "MED",
+          "id": "34941696",
+          "doi": "10.3390/toxins13120858"
+        },
+        {
+          "source": "MED",
+          "id": "39582926",
+          "doi": "10.1016/j.toxrep.2024.101795"
+        },
+        {
+          "source": "MED",
+          "id": "33081249",
+          "doi": "10.3390/toxins12100659"
+        },
+        {
+          "source": "MED",
+          "id": "28293253",
+          "doi": "10.1186/s40409-017-0105-z"
+        },
+        {
+          "source": "MED",
+          "id": "33364492",
+          "doi": "10.1016/j.heliyon.2020.e05717"
+        },
+        {
+          "source": "MED",
+          "id": "31936872",
+          "doi": "10.3390/molecules25020293"
+        },
+        {
+          "source": "MED",
+          "id": "37235350",
+          "doi": "10.3390/toxins15050315"
+        },
+        {
+          "source": "MED",
+          "id": "33524033",
+          "doi": "10.1371/journal.pntd.0009073"
+        },
+        {
+          "source": "MED",
+          "id": "18955360",
+          "doi": "10.1093/ecam/nen052"
+        },
+        {
+          "source": "MED",
+          "id": "35432494",
+          "doi": "10.1590/1678-9199-jvatitd-2021-0111"
+        },
+        {
+          "source": "MED",
+          "id": "32733589",
+          "doi": "10.1155/2020/8273986"
+        },
+        {
+          "source": "MED",
+          "id": "35448857",
+          "doi": "10.3390/toxins14040248"
+        }
+      ],
+      "provider_request": {
+        "queryString": "\"Bothrops atrox\" AND (\"individual\" OR \"interindividual\") AND (proteomic* OR venomic*)",
+        "resultType": "lite",
+        "cursorMark": "*",
+        "pageSize": 100,
+        "sort": "",
+        "synonym": false
+      },
+      "next_cursor": "AoIIPzMvUyg0NTgzNzY2NA=="
+    },
+    {
+      "query": "\"0008299\"",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%220008299%22&format=json&pageSize=100&resultType=lite",
+      "status": "success",
+      "sha256": "de8672973d735054e3cc8c5ad0dea131eb232f35b5c09c39fa7ad762336bf421",
+      "hit_count": 155,
+      "returned_count": 100,
+      "complete_returned_page": false,
+      "record_ids": [
+        {
+          "source": "MED",
+          "id": "43070038",
+          "doi": "10.1002/cam4.72525"
+        },
+        {
+          "source": "MED",
+          "id": "42035449",
+          "doi": "10.1002/vms3.70956"
+        },
+        {
+          "source": "MED",
+          "id": "42144879",
+          "doi": "10.1042/bsr20253270"
+        },
+        {
+          "source": "MED",
+          "id": "43081909",
+          "doi": "10.1111/mec.70679"
+        },
+        {
+          "source": "MED",
+          "id": "42544347",
+          "doi": "10.1002/ece3.74066"
+        },
+        {
+          "source": "MED",
+          "id": "43120521",
+          "doi": "10.1186/s12951-026-05035-4"
+        },
+        {
+          "source": "MED",
+          "id": "35622795",
+          "doi": "10.1109/tnsre.2022.3178476"
+        },
+        {
+          "source": "MED",
+          "id": "40733477",
+          "doi": "10.3390/plants14142240"
+        },
+        {
+          "source": "MED",
+          "id": "40668325",
+          "doi": "10.1186/s12284-025-00823-2"
+        },
+        {
+          "source": "MED",
+          "id": "36905005",
+          "doi": "10.3390/s23052799"
+        },
+        {
+          "source": "MED",
+          "id": "42210081",
+          "doi": "10.1186/s12870-026-09113-5"
+        },
+        {
+          "source": "MED",
+          "id": "40420545",
+          "doi": "10.1093/gbe/evaf100"
+        },
+        {
+          "source": "MED",
+          "id": "39821838",
+          "doi": "10.1007/s11103-024-01547-5"
+        },
+        {
+          "source": "MED",
+          "id": "39994512",
+          "doi": "10.1186/s12870-025-06254-x"
+        },
+        {
+          "source": "MED",
+          "id": "39861550",
+          "doi": "10.3390/plants14020197"
+        },
+        {
+          "source": "MED",
+          "id": "40508362",
+          "doi": "10.3390/plants14111687"
+        },
+        {
+          "source": "MED",
+          "id": "39532951",
+          "doi": "10.1038/s41598-024-78965-4"
+        },
+        {
+          "source": "MED",
+          "id": "40611689",
+          "doi": "10.1002/biot.70055"
+        },
+        {
+          "source": "MED",
+          "id": "38892087",
+          "doi": "10.3390/ijms25115900"
+        },
+        {
+          "source": "MED",
+          "id": "39707180",
+          "doi": "10.1186/s12864-024-11151-y"
+        },
+        {
+          "source": "MED",
+          "id": "40726552",
+          "doi": "10.3389/fpls.2025.1604512"
+        },
+        {
+          "source": "MED",
+          "id": "39859518",
+          "doi": "10.3390/ijms26020798"
+        },
+        {
+          "source": "MED",
+          "id": "40131870",
+          "doi": "10.1371/journal.pone.0319952"
+        },
+        {
+          "source": "MED",
+          "id": "32511239",
+          "doi": "10.1371/journal.pntd.0008299"
+        },
+        {
+          "source": "PPR",
+          "id": "PPR1074801",
+          "doi": "10.1101/2025.08.25.671700"
+        },
+        {
+          "source": "MED",
+          "id": "38638354",
+          "doi": "10.3389/fpls.2024.1369846"
+        },
+        {
+          "source": "MED",
+          "id": "38203792",
+          "doi": "10.3390/ijms25010619"
+        },
+        {
+          "source": "MED",
+          "id": "38234580",
+          "doi": "10.1016/j.cdnut.2023.102057"
+        },
+        {
+          "source": "MED",
+          "id": "39104724",
+          "doi": "10.15698/mic2024.08.833"
+        },
+        {
+          "source": "MED",
+          "id": "34777408",
+          "doi": "10.3389/fpls.2021.711333"
+        },
+        {
+          "source": "MED",
+          "id": "35909892",
+          "doi": "10.1155/2022/4433270"
+        },
+        {
+          "source": "MED",
+          "id": "33088972",
+          "doi": "10.1016/j.heliyon.2020.e05238"
+        },
+        {
+          "source": "MED",
+          "id": "36232516",
+          "doi": "10.3390/ijms231911213"
+        },
+        {
+          "source": "MED",
+          "id": "40419976",
+          "doi": "10.1186/s12864-025-11703-w"
+        },
+        {
+          "source": "MED",
+          "id": "35600998",
+          "doi": "10.1002/pld3.393"
+        },
+        {
+          "source": "MED",
+          "id": "35894800",
+          "doi": "10.1111/mec.16633"
+        },
+        {
+          "source": "MED",
+          "id": "35737688",
+          "doi": "10.1371/journal.pone.0270309"
+        },
+        {
+          "source": "MED",
+          "id": "30120311",
+          "doi": "10.1038/s41598-018-30530-6"
+        },
+        {
+          "source": "MED",
+          "id": "33134569",
+          "doi": "10.1016/j.synbio.2020.10.006"
+        },
+        {
+          "source": "MED",
+          "id": "33944944",
+          "doi": "10.1093/g3journal/jkab147"
+        },
+        {
+          "source": "MED",
+          "id": "31059023",
+          "doi": "10.3892/mmr.2019.10174"
+        },
+        {
+          "source": "MED",
+          "id": "33154392",
+          "doi": "10.1038/s41598-020-75438-2"
+        },
+        {
+          "source": "PMC",
+          "id": "PMC9760108",
+          "doi": null
+        },
+        {
+          "source": "MED",
+          "id": "36352884",
+          "doi": "10.3389/fpls.2022.992755"
+        },
+        {
+          "source": "MED",
+          "id": "36426156",
+          "doi": "10.3389/fpls.2022.970496"
+        },
+        {
+          "source": "MED",
+          "id": "35435227",
+          "doi": "10.1093/g3journal/jkac090"
+        },
+        {
+          "source": "MED",
+          "id": "33889603",
+          "doi": "10.3389/fvets.2021.613203"
+        },
+        {
+          "source": "MED",
+          "id": "35741854",
+          "doi": "10.3390/genes13061092"
+        },
+        {
+          "source": "MED",
+          "id": "35096004",
+          "doi": "10.3389/fgene.2021.780113"
+        },
+        {
+          "source": "MED",
+          "id": "34254822",
+          "doi": "10.1128/msystems.00526-21"
+        },
+        {
+          "source": "MED",
+          "id": "31533323",
+          "doi": "10.3390/molecules24183380"
+        },
+        {
+          "source": "MED",
+          "id": "40298819",
+          "doi": "10.3390/antiox14040429"
+        },
+        {
+          "source": "MED",
+          "id": "29746660",
+          "doi": "10.1093/nar/gky378"
+        },
+        {
+          "source": "MED",
+          "id": "32694909",
+          "doi": "10.1177/1176934320939943"
+        },
+        {
+          "source": "MED",
+          "id": "37605165",
+          "doi": "10.1186/s12870-023-04366-w"
+        },
+        {
+          "source": "PPR",
+          "id": "PPR861286",
+          "doi": "10.21203/rs.3.rs-4425717/v1"
+        },
+        {
+          "source": "MED",
+          "id": "30842467",
+          "doi": "10.1038/s41598-019-39987-5"
+        },
+        {
+          "source": "MED",
+          "id": "34769265",
+          "doi": "10.3390/ijms222111830"
+        },
+        {
+          "source": "MED",
+          "id": "35151274",
+          "doi": "10.1186/s12864-022-08370-6"
+        },
+        {
+          "source": "PPR",
+          "id": "PPR853091",
+          "doi": "10.1101/2024.05.13.593681"
+        },
+        {
+          "source": "MED",
+          "id": "31980654",
+          "doi": "10.1038/s41598-019-57012-7"
+        },
+        {
+          "source": "MED",
+          "id": "32735661",
+          "doi": "10.1093/nar/gkaa617"
+        },
+        {
+          "source": "MED",
+          "id": "30240433",
+          "doi": "10.1371/journal.pone.0204135"
+        },
+        {
+          "source": "MED",
+          "id": "39456931",
+          "doi": "10.3390/ijms252011150"
+        },
+        {
+          "source": "MED",
+          "id": "40034259",
+          "doi": "10.1016/j.bbrep.2025.101944"
+        },
+        {
+          "source": "MED",
+          "id": "39513483",
+          "doi": "10.1111/gbb.70007"
+        },
+        {
+          "source": "MED",
+          "id": "34922620",
+          "doi": "10.1186/s40478-021-01277-5"
+        },
+        {
+          "source": "MED",
+          "id": "25614658",
+          "doi": "10.1093/jxb/eru516"
+        },
+        {
+          "source": "MED",
+          "id": "30634635",
+          "doi": "10.3390/ijms20020253"
+        },
+        {
+          "source": "MED",
+          "id": "33734487",
+          "doi": "10.1096/fj.202002744r"
+        },
+        {
+          "source": "MED",
+          "id": "31338928",
+          "doi": "10.1111/mec.15178"
+        },
+        {
+          "source": "MED",
+          "id": "28052368",
+          "doi": "10.1111/ced.13024"
+        },
+        {
+          "source": "MED",
+          "id": "26171066",
+          "doi": "10.3892/ol.2015.3231"
+        },
+        {
+          "source": "MED",
+          "id": "20011598",
+          "doi": "10.1371/journal.pone.0008299"
+        },
+        {
+          "source": "MED",
+          "id": "31307397",
+          "doi": "10.1186/s12870-019-1907-7"
+        },
+        {
+          "source": "MED",
+          "id": "36144309",
+          "doi": "10.3390/microorganisms10091707"
+        },
+        {
+          "source": "MED",
+          "id": "27605517",
+          "doi": "10.1534/g3.116.033902"
+        },
+        {
+          "source": "MED",
+          "id": "31768543",
+          "doi": "10.1093/jxb/erz532"
+        },
+        {
+          "source": "MED",
+          "id": "32933952",
+          "doi": "10.1194/jlr.ra120000975"
+        },
+        {
+          "source": "MED",
+          "id": "40601697",
+          "doi": "10.1371/journal.pone.0326651"
+        },
+        {
+          "source": "MED",
+          "id": "33531407",
+          "doi": "10.1128/msystems.01048-20"
+        },
+        {
+          "source": "MED",
+          "id": "27135231",
+          "doi": "10.3390/plants5010011"
+        },
+        {
+          "source": "MED",
+          "id": "31636941",
+          "doi": "10.1002/evl3.129"
+        },
+        {
+          "source": "MED",
+          "id": "26811688",
+          "doi": "10.2147/ott.s91748"
+        },
+        {
+          "source": "MED",
+          "id": "30583535",
+          "doi": "10.3390/life9010002"
+        },
+        {
+          "source": "MED",
+          "id": "36986092",
+          "doi": "10.3390/nu15061362"
+        },
+        {
+          "source": "MED",
+          "id": "38434297",
+          "doi": "10.1016/j.heliyon.2024.e26538"
+        },
+        {
+          "source": "MED",
+          "id": "23937585",
+          "doi": "10.1186/1471-2164-14-540"
+        },
+        {
+          "source": "MED",
+          "id": "39794713",
+          "doi": "10.1186/s12870-025-06068-x"
+        },
+        {
+          "source": "MED",
+          "id": "30705704",
+          "doi": "10.1186/s13068-019-1355-5"
+        },
+        {
+          "source": "MED",
+          "id": "32770939",
+          "doi": "10.1186/s12864-020-06963-7"
+        },
+        {
+          "source": "MED",
+          "id": "29441050",
+          "doi": "10.3389/fmicb.2018.00063"
+        },
+        {
+          "source": "PMC",
+          "id": "PMC3571294",
+          "doi": null
+        },
+        {
+          "source": "MED",
+          "id": "27329838",
+          "doi": "10.18632/oncotarget.10121"
+        },
+        {
+          "source": "MED",
+          "id": "34825784",
+          "doi": "10.1002/advs.202103631"
+        },
+        {
+          "source": "MED",
+          "id": "22958570",
+          "doi": "10.1186/2041-1480-3-7"
+        },
+        {
+          "source": "MED",
+          "id": "34445254",
+          "doi": "10.3390/ijms22168549"
+        },
+        {
+          "source": "MED",
+          "id": "39034325",
+          "doi": "10.1038/s41467-024-50405-x"
+        },
+        {
+          "source": "MED",
+          "id": "24267790",
+          "doi": "10.1186/1471-2164-14-825"
+        },
+        {
+          "source": "MED",
+          "id": "31248377",
+          "doi": "10.1186/s12864-019-5874-z"
+        }
+      ],
+      "provider_request": {
+        "queryString": "\"0008299\"",
+        "resultType": "lite",
+        "cursorMark": "*",
+        "pageSize": 100,
+        "sort": "",
+        "synonym": false
+      },
+      "next_cursor": "AoIIPs9sXyg0MDEwMDk2Mg=="
+    },
+    {
+      "query": "\"Bothrops atrox\" AND SRC:PPR",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22Bothrops+atrox%22+AND+SRC%3APPR&format=json&pageSize=100&resultType=lite",
+      "status": "success",
+      "sha256": "1eb5a4979aa701b99f1a0a76b04f2f0784173e158f8346c3aa5147992ca570de",
+      "hit_count": 6,
+      "returned_count": 6,
+      "complete_returned_page": true,
+      "record_ids": [
+        {
+          "source": "PPR",
+          "id": "PPR965633",
+          "doi": "10.1101/2025.01.08.631785"
+        },
+        {
+          "source": "PPR",
+          "id": "PPR589908",
+          "doi": "10.21203/rs.3.rs-2398645/v1"
+        },
+        {
+          "source": "PPR",
+          "id": "PPR369672",
+          "doi": "10.1101/2021.07.13.452215"
+        },
+        {
+          "source": "PPR",
+          "id": "PPR496754",
+          "doi": "10.1101/2022.05.22.492967"
+        },
+        {
+          "source": "PPR",
+          "id": "PPR749179",
+          "doi": "10.1101/2023.10.26.564176"
+        },
+        {
+          "source": "PPR",
+          "id": "PPR821432",
+          "doi": "10.1101/2024.03.13.584772"
+        }
+      ],
+      "provider_request": {
+        "queryString": "\"Bothrops atrox\" AND SRC:PPR",
+        "resultType": "lite",
+        "cursorMark": "*",
+        "pageSize": 100,
+        "sort": "",
+        "synonym": false
+      },
+      "next_cursor": null
+    }
+  ],
+  "web_queries": [
+    "\"Bothrops atrox\" \"0008299\" venom proteome reanalysis",
+    "\"Alatina alata\" \"2944\" one female transcriptome",
+    "\"Morbakka virulenta\" genome DNA medusa pooled samples",
+    "\"Bothrops atrox\" venom fourteen snakes length age individual proteomics 2020",
+    "\"10.1371/journal.pntd.0008299\" \"correction\"",
+    "\"10.1371/journal.pntd.0008299\" \"reanalysis\"",
+    "site:biorxiv.org \"Bothrops atrox\" \"individual\" \"venom\"",
+    "site:medrxiv.org \"Bothrops atrox\" \"proteome\""
+  ],
+  "closest_work": [
+    {
+      "doi": "10.1371/journal.pntd.0008299",
+      "pmid": "32511239",
+      "relation": "Same 14 snakes and measurements; original study already describes inter-individual composition variation and clinical correlations. Secondary replay is not independent replication."
+    },
+    {
+      "doi": "10.3390/toxins11050294",
+      "pmid": "31137619",
+      "relation": "Long-term captive individual-venom variation context; no shared participant identity established and no new data acquired."
+    },
+    {
+      "doi": "10.3390/toxins13110814",
+      "pmid": "34822598",
+      "relation": "Habitat-linked individual variation context; not a specimen-matched validation cohort here."
+    },
+    {
+      "doi": "10.1590/1678-9199-jvatitd-2020-0055",
+      "pmid": "33088286",
+      "relation": "Sex-comparison precedent with its own measured animal covariates; not reason to infer sex in selected 14."
+    },
+    {
+      "doi": "10.1590/1678-9199-jvatitd-2020-0018",
+      "pmid": "33101399",
+      "relation": "Sibling-venom comparison; illustrates family dependence, not14 independent relatives in this source."
+    }
+  ],
+  "preprint_search": "Six EuropePMC PPR results returned; titles/identifiers screened. No exact reuse established from returned metadata; not a comprehensive negative reuse claim.",
+  "limits": [
+    "Broad individual/proteomics query returned 100 of 131 hits; broad numeric DOI fragment returned 100 of 155 and was noisy. Unreturned results are not screened.",
+    "Search-service correction/reanalysis queries retrieved original and related material but no verified published correction of the Control wording. Absence is not proven.",
+    "Some PubMed/PMC webpages returned browser challenges; EuropePMC metadata and original acquired JATS supplied source evidence.",
+    "No new biological effect, novelty score, systematic-review completeness or N1 freeze inferred from search."
+  ],
+  "decision": "Benchmark-only descriptive animal stream; preserve source-corrected units and full measurement family. Combine resulting resource/method evidence with the linked pilot rather than assert a separate novel mechanism.",
+  "provisional_publication_route": "Supporting reproducibility/data-quality material for a coherent linked study; no standalone animal paper promised. PLOS Neglected Tropical Diseases is a provisional topical context, with journal policies to be refreshed at N3."
+}

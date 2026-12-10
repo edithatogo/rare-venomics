@@ -1,0 +1,233 @@
+{
+  "schema_version": 2,
+  "review_id": "root-independent-t06-2026-12-11",
+  "candidate_revision": "d09702ba4de6bfa8e853c80622bd8f31a471a50e plus exact authored file bindings below",
+  "scope": "Independent source, measurement and estimability review of T06 contribution; root-authored joint and integration files are excluded from this independent decision.",
+  "execution_mode": "Actual root context reviewing a separate contributor; one model context covering relevant roles, not four independent reviewers or human peer review.",
+  "reviewers": [
+    {
+      "agent": "/root",
+      "roles": [
+        "R03",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "model": "Inherited service; precise backend revision not independently exposed",
+      "independence": "Did not author T06 code or protocol. Requested documented repairs; original author implemented them."
+    }
+  ],
+  "findings": [
+    {
+      "id": "T06-R-01",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Donor unit, contrast rank and limits",
+      "evidence": [
+        "t06/README.md",
+        "t06/design-qualification.json",
+        "scripts/post_qc_design.py",
+        "Original GSE287744 GSM metadata and Methods DOI10.3390/biom15030381"
+      ],
+      "observation": "The original study identifies four reported MAFS individuals; all six condition/time cells occur once per donor. Replayed 24-by-9 design has rank nine. Four specified matched contrasts are estimable. Each donor-omission design has rank eight; a condition-aligned hypothetical batch makes isolated contrasts non-estimable.",
+      "interpretation": "Four donor differences, not 24 independent people or 15 independent biological units, are the relevant denominator. Full rank alone does not recover unknown batch allocation or establish donor independence.",
+      "recommended_action": "Accept the finite-deposit descriptive robustness target; retain unknown relatedness/batches, complete contrast family and separate N1/method admission.",
+      "status": "resolved"
+    },
+    {
+      "id": "T06-R-02",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Fractional source measurements and platform interpretation",
+      "evidence": [
+        "t06/source-evidence.json",
+        "t06/design-qualification.json",
+        "https://www.strand-ngs.com/FAQ",
+        "https://www.mdpi.com/2218-273X/15/3/381"
+      ],
+      "observation": "Replayed file census gives 339901 fractional entries in the nonnegative GSE287744 export. Original Methods state StrandNGS v4.1. Official FAQ supports fractional multimapping-read allocation. Exact historical settings are not recovered.",
+      "interpretation": "Fractions are consistent with source-quantified abundance; they neither prove corruption nor justify integer-only likelihoods. Continuous finite-deposit summaries can be qualified without rounding.",
+      "recommended_action": "Preserve values and primary feature keys. Qualify the exact transform/filter/consumer before execution; do not substitute a methylation numerical qualification.",
+      "status": "resolved"
+    },
+    {
+      "id": "T06-R-03",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Exact input family, including unregistered matching-axis files",
+      "evidence": [
+        "t06/qualify_designs.py",
+        "t06/execution-attempts.json"
+      ],
+      "observation": "Initial reviewed script verified 14 pins but later globbed all gzip files in each source directory. An extra matrix with matching headers could therefore enter the audit without a manifest pin. Author repaired selection to six explicitly named verified matrices plus four exact series/GSM pairs, asserted the 14-object family and tested a private matching-header decoy. Root replay of repaired script reproduced the final receipt byte for byte.",
+      "interpretation": "The initial input-selection boundary was too broad. The current selected inputs are exactly the verified release family; the decoy contributes no measurement or scientific evidence.",
+      "recommended_action": "Retain original attempt and repair evidence. Any change to source family requires a reviewed manifest change.",
+      "status": "resolved"
+    },
+    {
+      "id": "T06-R-04",
+      "role_id": "R03",
+      "severity": "minor",
+      "claim_or_check": "One recorded library per donor/cell, not inferred culture replication",
+      "evidence": [
+        "t06/README.md"
+      ],
+      "observation": "An earlier draft described six cultures/conditions per donor. Review requested source-literal wording: six recorded condition/time cells, one deposited library per cell. Final README implements this.",
+      "interpretation": "Deposit metadata establish a complete assay design but do not expose independent culture replicates, plate allocation or technical replicate variance.",
+      "recommended_action": "Retain repaired wording and do not infer extra experimental units from assay/run identifiers.",
+      "status": "resolved"
+    },
+    {
+      "id": "T06-R-05",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Affected alternative injury contrast remains non-estimable",
+      "evidence": [
+        "t06/design-qualification.json",
+        "GSE334138 original GSM metadata",
+        "t06/source-evidence.json"
+      ],
+      "observation": "All exposure samples have collection dates distinct from controls. Replayed group-plus-date matrix has six columns, rank four and all exposure-control contrasts non-estimable. Source preparation/processing accounts and 40-animal-to-16-library relationship also conflict or remain unknown.",
+      "interpretation": "Adding a date covariate cannot identify the isolated condition effect in this deposit. Treating 16 libraries as known independent animals or fitting a purported adjusted effect would exceed the evidence.",
+      "recommended_action": "Hold this specific adjusted injury question; preserve the originals and continue the independently viable donor benchmark.",
+      "status": "held"
+    },
+    {
+      "id": "T06-R-06",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Alternative platforms and paired immunotherapy scope",
+      "evidence": [
+        "t06/README.md",
+        "t06/design-qualification.json"
+      ],
+      "observation": "GSE248215 has 20 assays, including two controls against 21 reported blocks; mouse Methods/GSM records conflict with human GPL labels. Independent raw-file check confirms 760-by-20 positive integer measurements, minimum one. Four negative normalized values and ten blank trailing columns are retained. GSE92866 has 11 complete pre/12-month pairs, with zero blood-count records for those paired assays.",
+      "interpretation": "Terminal mouse collections are separate animals, not longitudinal A/B/C subjects. The allergy/immunotherapy paired question is distinct from acute envenomation and cannot claim cell-composition adjustment.",
+      "recommended_action": "Keep source feature keys, platform/control-loss limits, missing assay-control measurements and paired-cohort scope; do not invent missing controls, visits or covariates.",
+      "status": "resolved"
+    },
+    {
+      "id": "T06-R-07",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Central Markdown format and exact documentation bindings",
+      "evidence": [
+        "t06/README.md",
+        "Independent read of full retained docs-only.diff",
+        "Central pinned markdownlint-cli2 v0.23.2"
+      ],
+      "observation": "Wide candidate table and two reproduction command lines exceeded the existing Markdown gate. Author converted the table to wrapped labelled entries and used a shorter equivalent working-directory command. Root read the complete diff and independently verified all 20 original values and five headers remain in the final text. Code and scientific receipts are unchanged.",
+      "interpretation": "Documentation-only format repair; scientific units, numbers, limits and protocol are unchanged.",
+      "recommended_action": "Bind the current README and retain prior review/doc identities. No scientific rerun is necessary for this format-only change.",
+      "status": "resolved"
+    }
+  ],
+  "decision": "Accept bounded T06 source and design qualification after exact-input and wording repairs. No N1 freeze, expression fit, population inference, causal attribution or repository receiving acceptance is conferred.",
+  "limitations": [
+    "Root independently replayed the authored audit and read the selected original Methods/vendor documentation. Reusing the same exact-rational rank helper is not an independent numerical implementation.",
+    "Author executed the matching-header decoy challenge; root inspected its repair and evidence and independently replayed actual originals, rather than claiming a second decoy run.",
+    "No raw-read or NanoString-control reprocessing, expression fit, original downloaded script execution, third-party communication or inferential test was performed.",
+    "A first exploratory raw-value spot-check used two annotation columns, raised ValueError and produced no result. Reading the four actual annotation columns yielded the reported 760-by-20 positive integer census.",
+    "Unknown source batch structures and unresolved alternative-study discrepancies remain claim-specific. Full repository CI/native-hook/receiving are separate integration requirements."
+  ],
+  "adversarial_findings": [
+    "A full-rank reduced design can conceal complete condition/batch confounding; the checked hypothetical counterexample demonstrates this.",
+    "Biological unit inflation from libraries, technical runs or residual degrees of freedom is invalid.",
+    "Glob selection could have admitted a source object whose bytes were never verified; final selection closes that gap.",
+    "The balanced design does not make donor blocking a novel change to equal-weight contrast point estimates. Heterogeneity and donor-omission sensitivity are the selected contribution.",
+    "Paired immunotherapy measurements do not separate treatment from time-aligned processing or unmeasured blood-cell changes."
+  ],
+  "strongest_alternative_explanation": "Observed response patterns may reflect culture or processing batches, related donor contexts, measurement allocation or time-dependent composition rather than a transportable exposure effect. The finite-deposit descriptive question makes those alternatives explicit instead of estimating an identified causal effect.",
+  "attempted_falsification": [
+    {
+      "check": "Read actual code beyond pin verification",
+      "outcome": "Found unpinned glob selection; repaired and replayed with exact receipt identity."
+    },
+    {
+      "check": "Replay all 14 pins, six matrices, metadata axes, donor completeness, rank and contrast checks",
+      "outcome": "Final root Python3.15.2 receipt equals author receipt byte for byte, SHA256 7f7edff3427a842d07585b7a96a6c14693c91f56dea161115f67e06d725900e4."
+    },
+    {
+      "check": "Review failure under condition-aligned batch",
+      "outcome": "All isolated condition contrasts non-estimable despite estimability in reduced design; hypothetical status preserved."
+    },
+    {
+      "check": "Independent raw NanoString value scan after correcting annotation-column count",
+      "outcome": "15200 positive integer values, minimum one; normalized negatives not misclassified as corrupted raw counts."
+    },
+    {
+      "check": "Contrast exact source Methods with donor/culture and platform assumptions",
+      "outcome": "Culture wording repaired; unknown batch/relatedness, human GPL conflict and terminal mouse sampling remain explicit."
+    }
+  ],
+  "decision_impact": "Proceed with the selected bounded prospective benchmark and source qualification only. The held alternative contrast and unresolved metadata are not cleared by agreement or by successful code replay.",
+  "evidence": {
+    "bound_files": [
+      {
+        "path": "research/qualification/venomics-designs-2026-12-11/t06/README.md",
+        "sha256": "358000dfb3efd08f13d3ac25a464213bc8901a23e12adcf03a39898428f5967a",
+        "bytes": 16376
+      },
+      {
+        "path": "research/qualification/venomics-designs-2026-12-11/t06/qualify_designs.py",
+        "sha256": "7955a39f38b23e0fd1ec9d88433699aaa7d8f81cdc69391ab79f3a8a15328ebd",
+        "bytes": 17971
+      },
+      {
+        "path": "research/qualification/venomics-designs-2026-12-11/t06/design-qualification.json",
+        "sha256": "7f7edff3427a842d07585b7a96a6c14693c91f56dea161115f67e06d725900e4",
+        "bytes": 12148
+      },
+      {
+        "path": "research/qualification/venomics-designs-2026-12-11/t06/execution-attempts.json",
+        "sha256": "294b84ca8e2ac9d7996c5fd62122b1d5d1080d7d2dc148f7ddba642f0093239a",
+        "bytes": 18166
+      },
+      {
+        "path": "research/qualification/venomics-designs-2026-12-11/t06/n0-searches.json",
+        "sha256": "c2c09c38892859b3de0af4343c9026c2ba9a495ac20101bd7864921d8605cfd8",
+        "bytes": 8239
+      },
+      {
+        "path": "research/qualification/venomics-designs-2026-12-11/t06/source-evidence.json",
+        "sha256": "b7785b033f85c5c11de36fd9e7e04bb45370d85565487ce8a62a423fa08bd7ab",
+        "bytes": 4074
+      }
+    ],
+    "shared_helpers": [
+      {
+        "path": "scripts/post_qc_design.py",
+        "sha256": "b9bbad7e63a77db15f498d73ea1cc3ecadfe8b654e2c7c140ec0b40f478d78d9",
+        "bytes": 11081
+      }
+    ],
+    "commands": [
+      "tools/hf-release/.venv/bin/python research/qualification/venomics-designs-2026-12-11/t06/qualify_designs.py --self-test",
+      "tools/hf-release/.venv/bin/python research/qualification/venomics-designs-2026-12-11/t06/qualify_designs.py --source-root SOURCE --private-output PRIVATE/root-t06-review --receipt PRIVATE/root-t06-review-receipt.json",
+      "tools/hf-release/.venv/bin/python research/qualification/venomics-designs-2026-12-11/t06/qualify_designs.py --source-root SOURCE --private-output PRIVATE/root-t06-review-final --receipt PRIVATE/root-t06-review-final.json"
+    ],
+    "runtime": "CPython3.15.2, repository tools/hf-release/.venv; existing locked shared helper, standard library only",
+    "original_replay_receipt_sha256": "5e2f47f7a73f972251798e3fb9510e805bd88a3f4c52ce2886d0b1e99f043cec",
+    "final_replay_receipt_sha256": "7f7edff3427a842d07585b7a96a6c14693c91f56dea161115f67e06d725900e4",
+    "final_exact_json_and_bytes_match": true,
+    "private_tables_published": false,
+    "scientific_fit_run": false,
+    "documentation_amendment": {
+      "prior_review_sha256": "cd7073f00aa9fc52dc306bef6267385c863c0f1a3e05aeca4c5b47e455408aab",
+      "prior_readme": {
+        "path": "research/qualification/venomics-designs-2026-12-11/t06/README.md",
+        "sha256": "cd949f59c3ea1ebccb96bcf41c4410ad49984cea45810d1452b0e16e164b7e90",
+        "bytes": 16121
+      },
+      "current_readme": {
+        "path": "research/qualification/venomics-designs-2026-12-11/t06/README.md",
+        "sha256": "358000dfb3efd08f13d3ac25a464213bc8901a23e12adcf03a39898428f5967a",
+        "bytes": 16376
+      },
+      "independently_preserved_cell_and_header_strings": 25,
+      "code_or_scientific_receipt_changes": false,
+      "review_action": "Actual root full-diff inspection and table string preservation check; author isolated pinned Markdownlint exit0.",
+      "prior_bytes_retained_privately": true
+    }
+  }
+}
