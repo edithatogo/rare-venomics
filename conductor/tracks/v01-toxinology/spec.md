@@ -13,10 +13,17 @@ Distinguish animal biological variation, exposure, human host variation and
 healthcare/reporting effects. Species-level evidence is not the exposure of an
 individual patient; neither geographic proxies nor molecular annotations
 establish patient identity, dose or causal clinical effects. No toxin
-optimisation, new perturbation experiments, or unrelated animal-genomics
-programme.
+optimisation or new perturbation experiments.
 
 ## Interface with Comparative Venomics
+
+The owner's 11 December direction makes each stream independently useful.
+V01 aggregate analyses have their own `V01.aggregate_admission` and
+`V01.aggregate_results` route; they do not require private event narratives or
+animal molecular data. The acquired public eAtlas subsets can enter their
+scoped clinical QC through `V01.public_subset_bytes` without waiting for the
+unrecovered historical workbook. Clinical QC and prospective N1 remain
+required; structural source checks do not establish distinct events or people.
 
 [V02](../v02-comparative-venomics/index.md) now owns animal identification,
 phenotype, genotype and measured venom evidence. V01 retains clinical source

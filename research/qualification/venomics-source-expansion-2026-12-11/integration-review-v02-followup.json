@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "record_type": "independent_read_only_integration_followup_review",
+  "reviewer": "/root/v02_sources",
+  "observed_at_utc": "2026-12-10T20:47:09.746948+00:00",
+  "base_commit": "97cdfe1d05c004f2b516219c934961b84e823315",
+  "repository": "/workspace/scratch/69160ffc2ae8/rare-venomics",
+  "result": "no_blocking_findings_in_reviewed_scope",
+  "review_scope": [
+    "stream independence by dependency transitive closure",
+    "cross-stream linkage and prospective admission controls",
+    "current policy/spec consistency",
+    "exact external source allowlist delta and no-redirect contract",
+    "new source rights/coverage notices and published source review evidence",
+    "manifest registry and repository metadata byte pins",
+    "work package ownership, acceptance and evidence-pin consistency",
+    "source access/privacy additions and acquisition/plan summaries",
+    "retention of source-specific Bothrops control-unit ambiguity and AIHW download failure"
+  ],
+  "independence": {
+    "integration_review_independent_of_root_edits": true,
+    "v02_source_acquisition_by_this_reviewer": true,
+    "v02_source_scientific_qualification_independently_reviewed": false,
+    "v01_t06_source_review_scope": "Reviewed integrated rights, source coverage and independent/source receipts; did not repeat original-source privacy examination or all acquisitions."
+  },
+  "reviewed_file_snapshot": [
+    {
+      "path": "conductor/capability-crosswalk.md",
+      "size_bytes": 16399,
+      "sha256": "c669e0e7e82604285300a42ac5051555409522f5d110bbcbf6eaeb5c6cfd35bb"
+    },
+    {
+      "path": "conductor/dependencies.json",
+      "size_bytes": 83262,
+      "sha256": "2a985117708484949a89cf4110043828b16903fd7ae59887ee8681fd58508d72"
+    },
+    {
+      "path": "conductor/index.md",
+      "size_bytes": 8233,
+      "sha256": "672b4b4b48c096a2a6527a8018957a1837c0dd4dcdcb7bf2499af121ca336750"
+    },
+    {
+      "path": "conductor/policy/current.md",
+      "size_bytes": 10427,
+      "sha256": "497e40a334be7512a20cc51fac26ac48c2e1a17d09fee3c4196a0b327b46b520"
+    },
+    {
+      "path": "conductor/tracks.md",
+      "size_bytes": 7811,
+      "sha256": "b279ae928e09108ce9efb51533a8971ed4d91a7480bf456c47eeb5c8a52410a1"
+    },
+    {
+      "path": "conductor/tracks/t06-toxin/index.md",
+      "size_bytes": 1054,
+      "sha256": "f3b5d6f1ff0e4a138326beec0d141a2ee79f37ddee24c4dfb64681bffdd11922"
+    },
+    {
+      "path": "conductor/tracks/t06-toxin/spec.md",
+      "size_bytes": 4767,
+      "sha256": "a646f4c8ea37cfa7363790adcd280f1fa0a2abab190ce86d8fda30fd015f7f33"
+    },
+    {
+      "path": "conductor/tracks/v01-toxinology/spec.md",
+      "size_bytes": 7420,
+      "sha256": "06eafd4e633105015cc970fc4b9bb0692df9c67cb34f3557cdbff43294683c60"
+    },
+    {
+      "path": "conductor/tracks/v02-comparative-venomics/index.md",
+      "size_bytes": 1890,
+      "sha256": "4988d0c8ea85982c48293bd48397031bbccc6117968c851f0e55cec3d9d1c13f"
+    },
+    {
+      "path": "conductor/tracks/v02-comparative-venomics/spec.md",
+      "size_bytes": 12661,
+      "sha256": "9974cffd45feb62f9e6513c44fbd0f82541d8867cc000630b0320765fd0332dc"
+    },
+    {
+      "path": "research/experiments/pipeline.json",
+      "size_bytes": 28892,
+      "sha256": "de2ba1d19f21ffd0f689211908ab5afe47ff700127a039819b0d3e29cd455790"
+    },
+    {
+      "path": "research/experiments/source-dispositions.json",
+      "size_bytes": 100835,
+      "sha256": "96e1becd0b284f0caeee2482a9df159c6085611687b1c242b96dfbb37edc4d02"
+    },
+    {
+      "path": "tools/hf-release/publisher.py",
+      "size_bytes": 42483,
+      "sha256": "952b4e90737094050b39175035fe104068a90f247604e7c794b85ea8e4cf4b3f"
+    },
+    {
+      "path": "research/releases/2026-12-11-venomics-notices/LICENSES.md",
+      "size_bytes": 8628,
+      "sha256": "b08ab62910709c358db226b57ed1f85020c6b790e592ca37d98024a6ec4ad2ad"
+    },
+    {
+      "path": "research/releases/2026-12-11-venomics-notices/README.md",
+      "size_bytes": 8884,
+      "sha256": "2bcc6e71d05f568a46e917173f64c9ff70581a27088960b13619df44fc965f7e"
+    },
+    {
+      "path": "research/releases/2026-12-11-venomics-notices/manifest.json",
+      "size_bytes": 1506,
+      "sha256": "53680661f7588529e8c812b126bcab6c77b3cf30ef5343d0dec738b445f62c99"
+    },
+    {
+      "path": "research/releases/2026-12-11-v01-public-sources/LOINC_short_license.txt",
+      "size_bytes": 340,
+      "sha256": "11d7f9b6086a9e649118177bf41666ecda13fee08c53ffad094a09cec6a7df68"
+    },
+    {
+      "path": "research/releases/2026-12-11-v01-public-sources/NOTICE.md",
+      "size_bytes": 3111,
+      "sha256": "b0985107079607ca0122a293b475b8aa11d24e61af44b2e2d11c2d760f7d3aea"
+    },
+    {
+      "path": "research/releases/2026-12-11-v01-public-sources/manifest.json",
+      "size_bytes": 15064,
+      "sha256": "76c3d3cd6333f6474995ef6455f12857960b54f64fbfa9a2d5437f5cc22f3ee1"
+    },
+    {
+      "path": "research/releases/2026-12-11-v02-animal-originals/NOTICE.md",
+      "size_bytes": 3258,
+      "sha256": "af795108db0fa325986eb287214fe6b578c41dea7d2789a594eec8fae44f373b"
+    },
+    {
+      "path": "research/releases/2026-12-11-v02-animal-originals/manifest.json",
+      "size_bytes": 33491,
+      "sha256": "23fe41d1bcea192b4caa42b92a45262a4dd2e16420f06fd377ff4fef16bf1864"
+    },
+    {
+      "path": "research/releases/2026-12-11-t06-response-originals/NOTICE.md",
+      "size_bytes": 2210,
+      "sha256": "a37f1998ec4cf33b6108732226701be2c815253d42e79d23c9edd83181640753"
+    },
+    {
+      "path": "research/releases/2026-12-11-t06-response-originals/manifest.json",
+      "size_bytes": 13286,
+      "sha256": "4c225a0a4711d1bbc32586b1201c8415ade81b34b3e136a953a6ae317039411a"
+    },
+    {
+      "path": "research/qualification/venomics-source-expansion-2026-12-11/README.md",
+      "size_bytes": 6731,
+      "sha256": "881ef28814f8a04f8641f0c0b7939147a4c081109c31a10a115e842b99d03215"
+    },
+    {
+      "path": "research/qualification/venomics-source-expansion-2026-12-11/selection.json",
+      "size_bytes": 6736,
+      "sha256": "91e334f1e760cd83afc377904906d3442532992d8728e3c47be5c1ca1fb44139"
+    },
+    {
+      "path": "research/qualification/venomics-source-expansion-2026-12-11/t06-acquisition.json",
+      "size_bytes": 18208,
+      "sha256": "994d87d46ea4cca264c5cdab624411ecd57ba43fca1acf1d406732bcf5f8ba66"
+    },
+    {
+      "path": "research/qualification/venomics-source-expansion-2026-12-11/v01-acquisition.json",
+      "size_bytes": 20964,
+      "sha256": "42ee3586b43905de5ba0be24659ea35cd98b8bce08e9a0398b6a61c3edca468c"
+    },
+    {
+      "path": "research/qualification/venomics-source-expansion-2026-12-11/v01-avip-equivalence.json",
+      "size_bytes": 5648,
+      "sha256": "5f41fd8f734c02e1482673987f4c75f41c8bc241e72746734c62fc34d44a110b"
+    },
+    {
+      "path": "research/qualification/venomics-source-expansion-2026-12-11/v01-independent-review.json",
+      "size_bytes": 11552,
+      "sha256": "3f9367453de6dccce04bdad7f0018c92cf42f0e761f419070c58f1dc21712011"
+    },
+    {
+      "path": "research/qualification/venomics-source-expansion-2026-12-11/v01-source-privacy-review.json",
+      "size_bytes": 9504,
+      "sha256": "f0ae1079d666aea9801670e41bc4e0d750e62dd7cddcad37a52a5e03438e800d"
+    },
+    {
+      "path": "research/qualification/venomics-source-expansion-2026-12-11/v02-acquisition.json",
+      "size_bytes": 36508,
+      "sha256": "16d701fd91598ee826e8a3f9aac4f54420909090ee7ca89e51db91c43a90f175"
+    },
+    {
+      "path": "conductor/tracks/t06-toxin/plan.md",
+      "size_bytes": 32861,
+      "sha256": "8835ea73529d9c9eb75ed9b73c67704f337e7c6b3bae3dd61611dcae0bb0db8c"
+    },
+    {
+      "path": "conductor/tracks/v01-toxinology/acquisition.md",
+      "size_bytes": 27709,
+      "sha256": "7dae004c901252a526a3f4d2e698a5155232a44074df935e7d76c7c610c3e917"
+    },
+    {
+      "path": "conductor/tracks/v01-toxinology/index.md",
+      "size_bytes": 2520,
+      "sha256": "05e6e0a3ef766fd6be6022ac64442fbbe9c61bdae8d8f3ccea1c90b828825004"
+    },
+    {
+      "path": "conductor/tracks/v02-comparative-venomics/plan.md",
+      "size_bytes": 12650,
+      "sha256": "29842b797c8df96bd60b3ed0d63212c309b61e3954d404b7b84ce164cd8bee0d"
+    },
+    {
+      "path": "conductor/work-packages.json",
+      "size_bytes": 17089,
+      "sha256": "1191a3ed4bb77479a0c6f67274ce73717960229e5a21b6e2497d3e675a1aac38"
+    },
+    {
+      "path": "research/experiments/README.md",
+      "size_bytes": 22244,
+      "sha256": "51b0591cad404bfde997ba5e0de2aae05b3853b82fd30cab2da6ab152bdb7ce8"
+    },
+    {
+      "path": "research/source-access-ethics.md",
+      "size_bytes": 31938,
+      "sha256": "3740b1dc51cb962b490fb10158cab1098c7f81447cd9d8381af14d5871a0ba00"
+    },
+    {
+      "path": "research/qualification/venomics-source-expansion-2026-12-11/v01-aihw-current-access.json",
+      "size_bytes": 976,
+      "sha256": "a2fdf74f521763090bba8ef890505831fed95bb0759171becb944330e605f458"
+    }
+  ],
+  "dependency_checks": {
+    "transitive_requires": {
+      "V01.clinical_source_qc": [
+        "T00.context",
+        "V01.public_subset_bytes"
+      ],
+      "V01.aggregate_results": [
+        "T00.context",
+        "T00.hosted_ci",
+        "T00.strict_code",
+        "V01.aggregate_admission",
+        "V01.institutional"
+      ],
+      "V02.animal_results": [
+        "T00.context",
+        "T00.hosted_ci",
+        "T00.strict_code",
+        "V02.animal_evidence",
+        "V02.animal_n1_admission",
+        "V02.source_feasibility"
+      ],
+      "V02.results": [
+        "T00.context",
+        "T00.hosted_ci",
+        "T00.strict_code",
+        "V01.clinical_source_qc",
+        "V01.institutional",
+        "V01.n1_admission",
+        "V01.public_subset_bytes",
+        "V01.results",
+        "V02.animal_evidence",
+        "V02.source_feasibility"
+      ],
+      "T06.host_response_results": [
+        "T00.context",
+        "T00.hosted_ci",
+        "T00.strict_code",
+        "T06.host_response_admission"
+      ],
+      "T06.results": [
+        "T00.context"
+      ]
+    },
+    "conclusions": [
+      "V01 aggregate results do not depend on private event completeness or V02 animal evidence.",
+      "V01 received subset QC depends on received subset bytes, while clinical QC and N1 remain pending.",
+      "V02 animal results are independent of V01 and retain animal evidence, method, unit and N0/N1 qualification.",
+      "Legacy V02.results retains the corresponding V01 clinical result and shared protocol/results requirement.",
+      "T06 host response has its own prospective admission and results route with donor, organism, exposure, repeated-unit and estimability requirements.",
+      "Legacy conditional T06.results is unchanged; no broad graph redesign was requested.",
+      "No new release adds a scientific consumer; source acquisition is not scientific admission."
+    ]
+  },
+  "publisher_checks": {
+    "total_registry_releases": 34,
+    "exact_reviewed_url_count": 102,
+    "added_exact_urls": 60,
+    "removed_exact_urls": 0,
+    "selected_external_objects": 60,
+    "selected_unique_external_urls": 60,
+    "selected_external_bytes": 932953976,
+    "selected_urls_missing_exact_allowlist": [],
+    "extra_new_allowlist_urls": [],
+    "registry_manifest_pin_errors": [],
+    "repository_metadata_pin_errors": [],
+    "redirect_behavior_changed": false,
+    "pin_and_maximum_size_contract_changed": false,
+    "releases": [
+      {
+        "release_id": "2026-12-11-venomics-notices",
+        "mode": "publish",
+        "consumer_stages": [],
+        "external_object_count": 0,
+        "external_bytes": 0
+      },
+      {
+        "release_id": "2026-12-11-v01-public-sources",
+        "mode": "publish",
+        "consumer_stages": [],
+        "external_object_count": 13,
+        "external_bytes": 3042955
+      },
+      {
+        "release_id": "2026-12-11-v02-animal-originals",
+        "mode": "publish",
+        "consumer_stages": [],
+        "external_object_count": 33,
+        "external_bytes": 916021439
+      },
+      {
+        "release_id": "2026-12-11-t06-response-originals",
+        "mode": "publish",
+        "consumer_stages": [],
+        "external_object_count": 14,
+        "external_bytes": 13889582
+      }
+    ]
+  },
+  "source_rights_and_coverage_observations": [
+    "V01 Zenodo v2 source attribution, CC BY 4.0, correction log and shifted-date limitations are retained; LOINC code/name material carries its separate notice. Existing independent receipt checked direct identifiers, original source hashes and workbook packaging.",
+    "V01 AVIP selection is the original JATS article and official PMC metadata, containing six published tables. Underlying controlled NHMD microdata are not selected; hospital separations remain distinct from people and AIHW overlap is acknowledged.",
+    "T06 originals use the NCBI public molecular-data distribution basis with contributor-rights caveat rather than an invented accession-specific CC license. Source script/model execution is not enabled.",
+    "T06 source notices retain mouse/human platform discrepancy, repeated donors, calendar/batch confounding and allergy/immunotherapy versus toxic envenomation distinctions. No germline susceptibility or linked natural envenomation claim is supplied.",
+    "V02 notices preserve the genomic scaffold/transcript/protein-versus-animal distinction and Alatina fragmented-assembly QC hold. This reviewer acquired these source bytes and does not count this integration check as independent scientific admission.",
+    "Follow-up source-access text preserves existing institutional current-use authority without inventing a new institutional determination or blanket publication permission. It incorporates source-specific privacy review and retains private eAtlas/rare-disease boundaries.",
+    "T06 policy evidence explicitly marks the GEO disclaimer challenge as blocked, not policy evidence; its public-use basis is the actually retrieved NCBI policies page."
+  ],
+  "findings": [
+    {
+      "id": "INT-V02-001",
+      "severity": "medium",
+      "status": "resolved",
+      "paths": [
+        "research/experiments/source-dispositions.json"
+      ],
+      "summary": "New source-to-readiness mappings omit the independent result endpoints and point to the legacy linked endpoints.",
+      "evidence": {
+        "v02_affected_sources": [
+          "morbakka",
+          "alatina-transcriptome",
+          "alatina-supplements",
+          "bothrops-pairs",
+          "chironex-proteome",
+          "alatina-genome"
+        ],
+        "t06_affected_sources": [
+          "GSE248215",
+          "GSE287744",
+          "GSE334138",
+          "GSE92866"
+        ],
+        "followup_v02_affected_sources": [],
+        "followup_t06_affected_sources": []
+      },
+      "impact": "Dependency graph itself is correct and no execution reader of scientific_readiness_milestones was found; descriptive readiness metadata can still mislead subsequent work into a universal linked gate.",
+      "recommendation": "Map V02 sources to V02.animal_results and T06 sources to T06.host_response_results. Keep optional joint consumption separate and explicit, including Bothrops.",
+      "resolution": "All six new V02 sources map to V02.animal_results; all four new T06 sources map to T06.host_response_results. Bothrops separately declares V02.results as an optional linked route requiring the same V01-owned frozen question, qualified direct pair linkage and one shared results receipt. V01 AVIP and longitudinal sources are also mapped to their respective aggregate/event routes."
+    },
+    {
+      "id": "INT-V02-002",
+      "severity": "low",
+      "status": "resolved",
+      "paths": [
+        "conductor/policy/current.md",
+        "conductor/tracks/t06-toxin/spec.md"
+      ],
+      "summary": "Policy ownership table says observational host response while the admitted scope also includes previously generated experimental host-response sources.",
+      "impact": "Wording inconsistency; actual T06 specification and new milestones correctly preserve existing-data study limits.",
+      "recommendation": "Use existing host-response in the policy table, preserving the ban on new perturbation experiments.",
+      "resolution": "The policy ownership table now says Independent existing host-response and reference studies, consistent with the T06 specification and existing-data scope."
+    }
+  ],
+  "limitations": [
+    "Snapshot review only: later formatting or edits require comparing the exact listed hashes.",
+    "No full Strict/hook/hosted-CI execution, protected release, Hugging Face publication or immutable remote readback was performed by this reviewer.",
+    "Source rights/coverage integration was reviewed; this is not a legal opinion or a replacement for existing independent source privacy receipts.",
+    "Original historical clinical workbook, controlled clinical records and large raw instrument/FASTQ collections are not made complete by these releases.",
+    "No N1 protocol was frozen and no scientific effect model or inferential analysis was run by this review.",
+    "Root reports check_contracts passed; this reviewer did not rerun that command and does not count the report as independently executed verification. The targeted checks above were executed directly by this reviewer."
+  ],
+  "repository_mutations_by_reviewer": false,
+  "supersedes_review": {
+    "path": "/workspace/scratch/69160ffc2ae8/acquisition/root/integration-review-v02.json",
+    "size_bytes": 14249,
+    "sha256": "073dd88a25447cb7d83badec0b4d4f03c4afed6d661e796208ada478fff769d1",
+    "prior_open_findings": [
+      "INT-V02-001",
+      "INT-V02-002"
+    ],
+    "prior_receipt_preserved": true
+  },
+  "work_package_checks": {
+    "id": "WP-VENOMICS-SOURCES-01",
+    "status": "review",
+    "writers": [
+      "root"
+    ],
+    "evidence_pin_errors": [],
+    "missing_context_files": [],
+    "unknown_milestones": [],
+    "conclusions": [
+      "One integrator owns the stated repository change surface.",
+      "The objective, acceptance and exclusions preserve actual acquisition, specific rights, prospective scientific admission, exact trusted-main publication, immutable readback and protected receiving.",
+      "Package status is review; PR, publication and receiving are not asserted complete.",
+      "Source-access privacy text is explicitly limited to exact already public original bytes and retains limits on anonymity, clinical validity and new linkage.",
+      "Bothrops control-unit inconsistency is explicit in selection, notice and acquisition caveat. It remains a source qualification question, not a reason to infer an independent control unit.",
+      "AIHW current workbook links and actual 403 failures are retained; current bytes/projection are not claimed acquired."
+    ]
+  }
+}

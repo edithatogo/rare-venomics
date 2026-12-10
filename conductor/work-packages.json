@@ -220,6 +220,95 @@
       ]
     },
     {
+      "id": "WP-VENOMICS-SOURCES-01",
+      "objective": "Acquire and preserve eligible V01, V02 and T06 original sources with independently usable streams and explicit qualified joint routes, through the existing trusted Hugging Face publisher.",
+      "status": "review",
+      "milestones": [
+        "V01.source_metadata",
+        "V01.public_subset_bytes",
+        "V01.aggregate_admission",
+        "V01.aggregate_results",
+        "V02.animal_evidence",
+        "V02.animal_n1_admission",
+        "V02.animal_results",
+        "V02.results",
+        "T06.toxicology_sources",
+        "T06.host_response_admission",
+        "T06.host_response_results",
+        "T09.hf_publication"
+      ],
+      "integrator": "root",
+      "branch": "acquisition/independent-venomics-streams-20261211",
+      "pull_request": 209,
+      "acceptance": [
+        "Receive exact eligible original bytes with actual acquisition evidence, whole-file checksums, source rights, attribution and biological-unit limits. Preserve failed attempts and source-specific unresolved dependencies.",
+        "Separate independent V01 aggregate/event, V02 animal and T06 response admission and result routes. Keep question-specific method, privacy, N0/N1 and N2 requirements; joint work requires demonstrated linkage and one shared question/receipt.",
+        "Use the existing manifest-driven trusted-main publisher, exact URL allowlist and immutable read-back. Publish notices before affected originals. Storage releases have no scientific consumers.",
+        "Record actual independent source/integration review and repairs. Complete current-base installed-hook replay, required hosted gates, protected integration and receiving-main verification before delivery is claimed."
+      ],
+      "context": [
+        "AGENTS.md",
+        "conductor/policy/current.md",
+        "conductor/workflow.md",
+        "conductor/tracks/v01-toxinology/spec.md",
+        "conductor/tracks/v02-comparative-venomics/spec.md",
+        "conductor/tracks/t06-toxin/spec.md",
+        "research/qualification/venomics-source-expansion-2026-12-11/README.md"
+      ],
+      "writers": [
+        {
+          "owner": "root",
+          "paths": [
+            "conductor/capability-crosswalk.md",
+            "conductor/index.md",
+            "conductor/policy/current.md",
+            "conductor/tracks/t06-toxin/index.md",
+            "conductor/tracks/t06-toxin/plan.md",
+            "conductor/tracks/t06-toxin/spec.md",
+            "conductor/tracks/v01-toxinology/acquisition.md",
+            "conductor/tracks/v01-toxinology/index.md",
+            "conductor/tracks/v01-toxinology/spec.md",
+            "conductor/tracks/v02-comparative-venomics/index.md",
+            "conductor/tracks/v02-comparative-venomics/plan.md",
+            "conductor/tracks/v02-comparative-venomics/spec.md",
+            "research/experiments/README.md",
+            "research/experiments/source-dispositions.json",
+            "research/releases/2026-12-11-t06-response-originals/NOTICE.md",
+            "research/releases/2026-12-11-t06-response-originals/manifest.json",
+            "research/releases/2026-12-11-v01-public-sources/LOINC_short_license.txt",
+            "research/releases/2026-12-11-v01-public-sources/NOTICE.md",
+            "research/releases/2026-12-11-v01-public-sources/manifest.json",
+            "research/releases/2026-12-11-v02-animal-originals/NOTICE.md",
+            "research/releases/2026-12-11-v02-animal-originals/manifest.json",
+            "research/releases/2026-12-11-venomics-notices/LICENSES.md",
+            "research/releases/2026-12-11-venomics-notices/README.md",
+            "research/releases/2026-12-11-venomics-notices/manifest.json",
+            "research/source-access-ethics.md",
+            "tools/hf-release/publisher.py",
+            "research/qualification/venomics-source-expansion-2026-12-11/",
+            "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+            ".github/opengrep-reviewed-findings.json"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "execution",
+          "path": "research/qualification/venomics-source-expansion-2026-12-11/selection.json",
+          "sha256": "5438ff9597b4ecf77abba806e6aa2962407ba3215922c97288e6ff007bf8947e",
+          "source_sha": "97cdfe1d05c004f2b516219c934961b84e823315"
+        }
+      ],
+      "exclusions": [
+        "Refs https://github.com/edithatogo/rare-venomics/issues/30 and https://github.com/edithatogo/rare-venomics/issues/117. Source storage does not complete parent scientific tracks.",
+        "Preserve independently owned PR188 numerical qualification paths and accepted PR207/PR208 changes.",
+        "No new inferential fit, source-script execution, experimental perturbation, paid execution, author/custodian message or clinical deployment.",
+        "Current-use institutional determination is already received; source-specific access, rights and scientific admission remain distinct. Do not invent a new blanket permission hold.",
+        "PR209 merged at4fe932bbf3e5baf8d86bbac39d33de197232cd33 with successful main Strict and assurance checks. Its three shared Conductor path reservations are handed to WP-ASSURANCE-01 for serial current-base integration; source acquisition and publication acceptance remain in this package with original evidence preserved.",
+        "After actual immutable notice receiving at6a06925be55689c2f6e4992dfc2975b851f617ad, the canonical input registry path is handed to WP-ASSURANCE-01 solely to retain this notice as immutable reuse before its next reviewed card replacement. All acquired sources and consumer stages remain unchanged."
+      ]
+    },
+    {
       "id": "WP-T00-T01-207",
       "objective": "Receive the bounded T00/T01 reconciliation and advisory software metadata from PR207.",
       "status": "received",
@@ -347,7 +436,8 @@
             "tools/assurance-fair/requirements.txt",
             "tools/assurance-fair/build-requirements.txt",
             "research/qualification/assurance-2026-12-11/fair-cli-capture-qualification.json",
-            "research/qualification/assurance-2026-12-11/fair-hub-link-repair.json"
+            "research/qualification/assurance-2026-12-11/fair-hub-link-repair.json",
+            "research/qualification/assurance-2026-12-11/fair-hub-pr209-notice-receiving.json"
           ]
         },
         {
@@ -398,7 +488,9 @@
             "conductor/tracks/t00-assurance/spec.md",
             "research/qualification/assurance-2026-12-11/format-repair.json",
             "research/qualification/assurance-2026-12-11/review-fair-cli.json",
-            "research/qualification/assurance-2026-12-11/review-card-links.json"
+            "research/qualification/assurance-2026-12-11/review-card-links.json",
+            "research/qualification/assurance-2026-12-11/review-staged-privacy.json",
+            "research/experiments/pipeline.json"
           ]
         }
       ],
@@ -408,7 +500,7 @@
         "No new publisher, scheduler, autonomous merge writer, paid service, token, third-party submission or communication. The Irukandji email remains unsent.",
         "Existing four app-bound required contexts and zero required human approvals remain; browser-unavailable settings and unobserved account recovery stay explicit.",
         "Only the current-source qualified bounded increment may be received; wider A01\u2013A08 controls with absent external evidence remain unresolved.",
-        "Parallel PR209 owns its scientific acquisition paths. Common Conductor paths require serial integration; competing Hub card preimages require actual immutable readback and reviewed metadata refresh."
+        "Preserve received PR209 source and policy changes at4fe932bbf3e5baf8d86bbac39d33de197232cd33. The shared Conductor paths are integrated serially here; refreshed Hub card/inventory must receive all registered releases at actual immutable revisions."
       ]
     }
   ]

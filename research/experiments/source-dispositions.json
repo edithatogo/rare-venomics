@@ -118,7 +118,8 @@
       "id": "2026-12-08-reconciliation-notices",
       "manifest": "research/releases/2026-12-08-reconciliation-notices/manifest.json",
       "manifest_sha256": "65394ba3aee0ee854b1d033b0da0c0e525fa704c97e7f760715abe2fcd3e6500",
-      "mode": "publish"
+      "mode": "reuse",
+      "revision": "c6087dabbe1b82aa214d73f6dab1fb4985c90521"
     },
     {
       "id": "2026-12-08-methylation-reference-leads",
@@ -202,6 +203,30 @@
       "id": "2026-12-10-methylation-processed-originals",
       "manifest": "research/releases/2026-12-10-methylation-processed-originals/manifest.json",
       "manifest_sha256": "104668b83a2808528dd2a41ca62ddf7a53107644754c33fd461436c768276baf",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-11-venomics-notices",
+      "manifest": "research/releases/2026-12-11-venomics-notices/manifest.json",
+      "manifest_sha256": "df436677166ab4106254de99edb7b84639b4a393dcd9d9fafd972a6d93744c01",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-11-v01-public-sources",
+      "manifest": "research/releases/2026-12-11-v01-public-sources/manifest.json",
+      "manifest_sha256": "0405a864a5fd282011dbbc5d1f9bd3625bb1fcc20cd180d50d06d75405f8b29e",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-11-v02-animal-originals",
+      "manifest": "research/releases/2026-12-11-v02-animal-originals/manifest.json",
+      "manifest_sha256": "23fe41d1bcea192b4caa42b92a45262a4dd2e16420f06fd377ff4fef16bf1864",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-11-t06-response-originals",
+      "manifest": "research/releases/2026-12-11-t06-response-originals/manifest.json",
+      "manifest_sha256": "b89c15defc292aac3f080c052c1572cae3a70e0ffce393941195a4246ffaefeb",
       "mode": "publish"
     }
   ],
@@ -1656,6 +1681,221 @@
       ],
       "scientific_admission": false,
       "scientific_consumers_added": []
+    },
+    {
+      "source_id": "v01-avip-2025-published-tables",
+      "artifact_scope": "Exact selected original files in 2026-12-11-v01-public-sources",
+      "release_selection": "registered_publish",
+      "registered_release": "2026-12-11-v01-public-sources",
+      "reason": "11 December source-specific acquisition and rights review; storage only, scientific admission remains pending.",
+      "owner_stream": "V01",
+      "source_evidence": [
+        {
+          "path": "research/qualification/venomics-source-expansion-2026-12-11/v01-acquisition.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "V01.aggregate_admission",
+        "V01.aggregate_results"
+      ]
+    },
+    {
+      "source_id": "v01-ncsbc-zenodo-24753265-v2",
+      "artifact_scope": "Exact selected original files in 2026-12-11-v01-public-sources",
+      "release_selection": "registered_publish",
+      "registered_release": "2026-12-11-v01-public-sources",
+      "reason": "11 December source-specific acquisition and rights review; storage only, scientific admission remains pending.",
+      "owner_stream": "V01",
+      "source_evidence": [
+        {
+          "path": "research/qualification/venomics-source-expansion-2026-12-11/v01-acquisition.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "V01.clinical_source_qc",
+        "V01.n1_admission",
+        "V01.results"
+      ]
+    },
+    {
+      "source_id": "morbakka",
+      "artifact_scope": "Exact selected original files in 2026-12-11-v02-animal-originals",
+      "release_selection": "registered_publish",
+      "registered_release": "2026-12-11-v02-animal-originals",
+      "reason": "11 December source-specific acquisition and rights review; storage only, scientific admission remains pending.",
+      "owner_stream": "V02",
+      "source_evidence": [
+        {
+          "path": "research/qualification/venomics-source-expansion-2026-12-11/v02-acquisition.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "V02.animal_evidence",
+        "V02.animal_n1_admission",
+        "V02.animal_results"
+      ]
+    },
+    {
+      "source_id": "alatina-transcriptome",
+      "artifact_scope": "Exact selected original files in 2026-12-11-v02-animal-originals",
+      "release_selection": "registered_publish",
+      "registered_release": "2026-12-11-v02-animal-originals",
+      "reason": "11 December source-specific acquisition and rights review; storage only, scientific admission remains pending.",
+      "owner_stream": "V02",
+      "source_evidence": [
+        {
+          "path": "research/qualification/venomics-source-expansion-2026-12-11/v02-acquisition.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "V02.animal_evidence",
+        "V02.animal_n1_admission",
+        "V02.animal_results"
+      ]
+    },
+    {
+      "source_id": "alatina-supplements",
+      "artifact_scope": "Exact selected original files in 2026-12-11-v02-animal-originals",
+      "release_selection": "registered_publish",
+      "registered_release": "2026-12-11-v02-animal-originals",
+      "reason": "11 December source-specific acquisition and rights review; storage only, scientific admission remains pending.",
+      "owner_stream": "V02",
+      "source_evidence": [
+        {
+          "path": "research/qualification/venomics-source-expansion-2026-12-11/v02-acquisition.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "V02.animal_evidence",
+        "V02.animal_n1_admission",
+        "V02.animal_results"
+      ]
+    },
+    {
+      "source_id": "bothrops-pairs",
+      "artifact_scope": "Exact selected original files in 2026-12-11-v02-animal-originals",
+      "release_selection": "registered_publish",
+      "registered_release": "2026-12-11-v02-animal-originals",
+      "reason": "11 December source-specific acquisition and rights review; storage only, scientific admission remains pending.",
+      "owner_stream": "V02",
+      "source_evidence": [
+        {
+          "path": "research/qualification/venomics-source-expansion-2026-12-11/v02-acquisition.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "V02.animal_evidence",
+        "V02.animal_n1_admission",
+        "V02.animal_results"
+      ],
+      "optional_linked_route": {
+        "milestone": "V02.results",
+        "requires": "Same V01-owned frozen question with qualified direct pair linkage and one shared results receipt; not a prerequisite for independent animal work."
+      }
+    },
+    {
+      "source_id": "chironex-proteome",
+      "artifact_scope": "Exact selected original files in 2026-12-11-v02-animal-originals",
+      "release_selection": "registered_publish",
+      "registered_release": "2026-12-11-v02-animal-originals",
+      "reason": "11 December source-specific acquisition and rights review; storage only, scientific admission remains pending.",
+      "owner_stream": "V02",
+      "source_evidence": [
+        {
+          "path": "research/qualification/venomics-source-expansion-2026-12-11/v02-acquisition.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "V02.animal_evidence",
+        "V02.animal_n1_admission",
+        "V02.animal_results"
+      ]
+    },
+    {
+      "source_id": "alatina-genome",
+      "artifact_scope": "Exact selected original files in 2026-12-11-v02-animal-originals",
+      "release_selection": "registered_publish",
+      "registered_release": "2026-12-11-v02-animal-originals",
+      "reason": "11 December source-specific acquisition and rights review; storage only, scientific admission remains pending.",
+      "owner_stream": "V02",
+      "source_evidence": [
+        {
+          "path": "research/qualification/venomics-source-expansion-2026-12-11/v02-acquisition.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "V02.animal_evidence",
+        "V02.animal_n1_admission",
+        "V02.animal_results"
+      ]
+    },
+    {
+      "source_id": "GSE248215",
+      "artifact_scope": "Exact selected original files in 2026-12-11-t06-response-originals",
+      "release_selection": "registered_publish",
+      "registered_release": "2026-12-11-t06-response-originals",
+      "reason": "11 December source-specific acquisition and rights review; storage only, scientific admission remains pending.",
+      "owner_stream": "T06",
+      "source_evidence": [
+        {
+          "path": "research/qualification/venomics-source-expansion-2026-12-11/t06-acquisition.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T06.host_response_admission",
+        "T06.host_response_results"
+      ]
+    },
+    {
+      "source_id": "GSE287744",
+      "artifact_scope": "Exact selected original files in 2026-12-11-t06-response-originals",
+      "release_selection": "registered_publish",
+      "registered_release": "2026-12-11-t06-response-originals",
+      "reason": "11 December source-specific acquisition and rights review; storage only, scientific admission remains pending.",
+      "owner_stream": "T06",
+      "source_evidence": [
+        {
+          "path": "research/qualification/venomics-source-expansion-2026-12-11/t06-acquisition.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T06.host_response_admission",
+        "T06.host_response_results"
+      ]
+    },
+    {
+      "source_id": "GSE334138",
+      "artifact_scope": "Exact selected original files in 2026-12-11-t06-response-originals",
+      "release_selection": "registered_publish",
+      "registered_release": "2026-12-11-t06-response-originals",
+      "reason": "11 December source-specific acquisition and rights review; storage only, scientific admission remains pending.",
+      "owner_stream": "T06",
+      "source_evidence": [
+        {
+          "path": "research/qualification/venomics-source-expansion-2026-12-11/t06-acquisition.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T06.host_response_admission",
+        "T06.host_response_results"
+      ]
+    },
+    {
+      "source_id": "GSE92866",
+      "artifact_scope": "Exact selected original files in 2026-12-11-t06-response-originals",
+      "release_selection": "registered_publish",
+      "registered_release": "2026-12-11-t06-response-originals",
+      "reason": "11 December source-specific acquisition and rights review; storage only, scientific admission remains pending.",
+      "owner_stream": "T06",
+      "source_evidence": [
+        {
+          "path": "research/qualification/venomics-source-expansion-2026-12-11/t06-acquisition.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T06.host_response_admission",
+        "T06.host_response_results"
+      ]
     }
   ],
   "publication_receipt": "research/qualification/acquisition-admission-2026-12-08/receipt.json",

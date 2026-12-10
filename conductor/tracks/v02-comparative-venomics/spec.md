@@ -2,9 +2,24 @@
 
 ## Research question and ownership
 
-Which documented differences among venomous animals are associated with
-differences in human envenomation, and how directly can the animal, venom and
-clinical observations be linked?
+Which documented differences in venomous-animal identity, phenotype, genotype
+and measured venom can be studied independently, and, where linkage is proven,
+which are associated with differences in human envenomation?
+
+### Independent and linked routes — 11 December 2026
+
+The owner explicitly authorises independent streams plus work across streams.
+`V02.animal_n1_admission` and `V02.animal_results` therefore provide an
+animal-only route with question-specific source identity, biological units,
+measurement QC, method and N0/N1 requirements. A missing patient cohort does not
+block this route. Public assemblies and transcriptomes are original molecular
+inputs, not individual venom measurements or independent clinical exposures.
+
+The existing `V02.results` retains the jointly specified clinical comparison
+described below. It requires qualified animal evidence and the relevant V01
+clinical result. Linkage, human outcomes and clinical-use conditions apply to
+that joint question; a shared taxon or accession cannot substitute for them.
+The original source-feasibility increment remains accepted at its stated scope.
 
 Comparative Venomics is Stream C. It owns animal identification, phenotype,
 genotype, specimen provenance and measured venom composition or activity.
