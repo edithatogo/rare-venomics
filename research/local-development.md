@@ -262,7 +262,8 @@ consumer workflow execution or scientific workload.
 The workflow requires an explicit repository opt-in. For this owner-authorised
 implementation, `COLAB_PREFLIGHT_ENABLED=true` was saved and verified in GitHub.
 After source integration, dispatch **Optional Colab qualification preflight**
-on main to complete the package execution requirement. The stable repository ID/current slug, main-only dispatch,
+on main to complete the package execution requirement. The stable repository
+ID/current slug, main-only dispatch,
 first-attempt check, serial concurrency, eight-minute timeout, action pins and
 sanitized test environment are preserved. Remove the variable to disable.
 There is no PR or scheduled trigger, Google credential, provider call, runtime
@@ -308,8 +309,8 @@ passed with zero active runtimes and empty public inventory.
 
 ### Workload qualification still required
 
-High-memory CPU is the first measured candidate for the existing R/limma work. Moving an
-admitted scientific job requires its exact pinned environment, input/output and
+High-memory CPU is the first measured candidate for the existing R/limma work.
+Moving an admitted scientific job requires its exact pinned environment, input/output and
 numerical contract to be qualified on the observed host. Preserve each complete
 empirical-Bayes/multiple-testing family and all source, institutional and N1
 conditions. This preflight does not send private cohort manifests or patient
