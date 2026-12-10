@@ -249,9 +249,12 @@ institutional confirmation.
 
 The plan currently contains 11 stages and 166 cells: two engineering/reference
 cells and 164 scientific draft cells. Arrival and live milestone checks still
-apply to the two executable designs. Every scientific cell is explicitly held;
-the existing N1 drafts are not frozen. No automatic milestone change or
-scientific promotion follows from successful storage or a code check.
+apply to the two executable designs. All 164 scientific cells remain explicitly
+held in this registered automated pipeline. The [canonical selected40
+status](../../conductor/tracks/t07-backend-qualification/n1.md) separately
+records admission, the frozen N1 and independently received primary discovery.
+Those scientific receipts do not promote these held pipeline cells or replace
+their required execution and receiving evidence.
 
 1. Stage: E0
 
