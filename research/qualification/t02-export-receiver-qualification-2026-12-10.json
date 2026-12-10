@@ -1,0 +1,107 @@
+{
+  "scope": "Existing GitHub native-reference invented fixture only; no actual cohort data read or fitted.",
+  "source_sha256": "fa93f5e018459d4a31d2a76c8731707cfbbc43f551b4799041bc2b91bdd002ca",
+  "artifact_sha256": "0d0451416b651d99c67d2b0b89c91f00768f84cd1fb176807b16bd8c77414c9d",
+  "inputs": [
+    {
+      "member": "native-named/accepted/M.tsv",
+      "sha256": "9243300ad064a820429b0b6d5b61713213118aecb92a8b46ff66db494a980aa5"
+    },
+    {
+      "member": "native-named/accepted/design.tsv",
+      "sha256": "a3e1a8ca692ace2d0cb167be49014a64b49216eb8ce272c115a390a69cfcc8e6"
+    },
+    {
+      "member": "native-named/accepted/features.tsv",
+      "sha256": "885ad88d3fd4fad3afd6c543ee8130035f13ea19d11389c5b9e818121c2aefc6"
+    },
+    {
+      "member": "native-named/accepted/samples.tsv",
+      "sha256": "55f964103a49d3169cd40b0bf07a65d0fd30cb9f58b1aace3b7b6503f5ca7b1d"
+    },
+    {
+      "member": "native-named/accepted-probe-audit.tsv",
+      "sha256": "dc0a165f766c31d8ea6c5d547d8ae740d03c1a01014911852921000cb0bba9c3"
+    },
+    {
+      "member": "native-named/accepted-primary.tsv",
+      "sha256": "4606e108046294a861cb1a050d61f53781109a0054411fafaef52166de8b14a3"
+    },
+    {
+      "member": "native-named/accepted-sensitivity.tsv",
+      "sha256": "70ac1be0e04c3d9ea0e5cb996b9df77e317f8cd91ac15b6d5b87ad8a0ba086e4"
+    }
+  ],
+  "observed_at_utc": "2026-12-10T06:07:00.314793+00:00",
+  "positive": {
+    "status": "passed",
+    "features": 19,
+    "samples": 12,
+    "distinct_observation_patterns": 6,
+    "families": {
+      "primary": {
+        "rows": 13,
+        "max_effect_error": 7.771561172376096e-16,
+        "max_ordinary_se_error": 5.551115123125783e-16,
+        "max_residual_df_error": 0.0,
+        "max_probability_error": 1.1102230246251565e-16,
+        "max_ci_error": 0.0,
+        "max_bh_error": 0.0
+      },
+      "sensitivity": {
+        "rows": 15,
+        "max_effect_error": 7.771561172376096e-16,
+        "max_ordinary_se_error": 5.551115123125783e-16,
+        "max_residual_df_error": 0.0,
+        "max_probability_error": 2.220446049250313e-16,
+        "max_ci_error": 2.220446049250313e-16,
+        "max_bh_error": 0.0
+      }
+    },
+    "elapsed_seconds": 0.004027418000987382,
+    "fit_absolute_bound": 1e-10,
+    "arithmetic_absolute_bound": 1e-12,
+    "moderation_prior_independently_reestimated": false
+  },
+  "negative_cases": [
+    {
+      "field": "effect",
+      "rejected": true,
+      "reason": "independent SVD ordinary fit differs"
+    },
+    {
+      "field": "ordinary_se",
+      "rejected": true,
+      "reason": "independent SVD ordinary fit differs"
+    },
+    {
+      "field": "p",
+      "rejected": true,
+      "reason": "independent probability, confidence interval or BH differs"
+    },
+    {
+      "field": "bh",
+      "rejected": true,
+      "reason": "independent probability, confidence interval or BH differs"
+    },
+    {
+      "field": "ci_lower",
+      "rejected": true,
+      "reason": "independent probability, confidence interval or BH differs"
+    }
+  ],
+  "status": "passed",
+  "schema_version": 1,
+  "qualification_kind": "independent_export_arithmetic_receiver",
+  "source_path": "research/qualification/receivers/kabuki-export-receiver-2026-12-10.py",
+  "test_receipt_sha256": "a13e68c7bccb3ee98104b101035e2b932015b70fe23ee3ec75fcafb6c4f2b471",
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "python_executable_sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5"
+  },
+  "scientific_admission": false,
+  "actual_cohort_effects_fitted": false,
+  "interpretation": "Actual independent SVD/Student-t/BH calculations against a bounded invented native R export. This is not a new empirical-Bayes implementation, full-width receiver execution, clinical validation or cohort admission."
+}

@@ -49,6 +49,7 @@ criteria, existing milestone IDs, in-scope/excluded paths, integrator, writers,
 validation and evidence. A task, experiment, finding, milestone or receipt does
 not require a PR. Combine ready dependent work with a common receiving boundary;
 keep logical commits reviewable and repair findings/tests/docs in that branch.
+Batch ready, compatible source repairs, tests and documentation before pushing.
 
 Separate candidates for a distinct scientific, security/access, integration,
 rollback or ownership boundary, including a genuine prerequisite that must first
@@ -127,12 +128,15 @@ tracks/increments in `conductor/archive/`, linked from the archive index. Keep
 unresolved parents and workload-specific device conditions open; avoid blanket
 device prerequisites for eligible hosted work.
 
-Keep post-merge receiving observations in the existing PR/CI evidence record.
-Carry a repository ledger closure into the next compatible substantive package
-when copying that receipt is the only source change required. Do not create a
-successor PR solely to restate a receiving result. Before reusing reserved paths,
-reconcile the prior package against its actual received commit and checks; an
-absent PR in an incomplete or stale snapshot is not proof of completion.
+Keep routine later execution and post-merge receiving observations in the
+existing PR/CI evidence record. At the start of the next substantive package,
+reconcile the prior package using its actual merged-PR and receiving-main
+evidence. Record its acceptance, receiving commit and source-bound receipts in
+the existing package record, then release the corresponding path reservations
+before assigning overlapping paths. Keep unresolved scope reserved. CI alone,
+an ancestor commit or absence from an incomplete PR snapshot does not establish
+receiving. Carry this closure with that substantive package; do not create a
+receipt-only PR.
 
 Measure PRs and CI effort per accepted capability/milestone, receipt-only
 follow-ups, conflicts, context volume and review repairs. Record windows,

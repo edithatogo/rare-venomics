@@ -142,51 +142,55 @@ the actual received revision, instead of opening a receipt-only follow-up PR.
 The [local qualification](local-qualification.json) remains a dated pre-merge
 observation; the live PR and receiving checks establish subsequent delivery.
 
-## Serial integration and remaining ownership
+## Serial integration and ownership
 
-The final live preflight found separately owned
-[PR198](https://github.com/edithatogo/rare-venomics/pull/198)
-overlapping AGENTS, the Conductor index/tracks/workflow and the CI contract.
-The [fresh provider snapshot](preflight-open-prs.json) is retained separately
-from the earlier no-overlap observation. The resolver correctly exits 1 for
-these five overlaps. The package is held for integration until that ownership
-is reconciled; independent draft qualification is not receiving acceptance.
-PR198's independently reviewed SAST disposition now passes. Its current parent
-candidate `0fb0c49b951f443a3a02c1f981f8cf6bac645555` receives main
-`2774763f569f4fcfb0026cac12739c381834b149`, preserves historical Markdown and
-uses central `fa7e62a63b4b703fd98df248b8c226c163ec709c`. This package prepares
-against that existing candidate, retaining its source and assurance evidence.
-The five current control documents intentionally supersede its formatting of
-older policy; their exact originals remain in this package's history.
+The earlier [provider preflight](preflight-open-prs.json) found five overlaps
+with separately owned [PR198][assurance-pr]. The resolver correctly held that
+integration. Its [prospective receipt](integration-qualification.json) retains
+427 passing harness tests, 114 passing publisher tests and the then-current
+46 N1 Markdown findings. Those failures and ownership observations remain
+historical; they are not rewritten as successful checks on a later tree.
 
-PR198 must first satisfy its actual receiving gates. Its latest N1 bytes equal
-current main, and it does not receive the scientific replacement in PR201.
-The active PR201 N1 and native/scientific work remain with their owner. The
-whole-health failure therefore remains a real integration dependency, not an
-ownership exception or a new scientific prerequisite. No competing branch,
-scientific status or assurance condition is changed here. Re-observe provider
-heads and rerun the ownership check after the prerequisite is received.
+PR201 subsequently merged at `7007811eab870dcc61aef0c093045e79de93a59d`.
+The scientific owner's N1 now passes default Markdown lint, with SHA-256
+`5b3bb321969a6391a1ccafc2d705045de0a1c02e0e6921a7b4f850fba8d6e548`.
+The [two-line preservation handoff](n1-format-handoff/README.md) remains evidence
+for its older, explicitly bound source only. It was not applied to the newer
+N1. The protocol remains NOT FROZEN; this package supplies no fitted effects
+or scientific admission.
 
-The [prospective integration receipt](integration-qualification.json) records
-the actual combined worktree: 427 harness tests, 114 publisher tests, Ruff,
-formatting, strict Pyright, contracts and current/history secret checks pass.
-The final central health command scans 254 Markdown files, with 37 exact
-retained objects, and reports 46 findings in current-main N1 only. Separate
-unchanged spelling, shell, YAML and offline-link components pass. Ownership
-still reports the five open-PR198 overlaps; neither result is relabelled as a
-full integration pass. Initial environment setup failures remain recorded.
+PR198 merged at `d81738b53612efffede4566839b55a6835507f39`, receiving its exact
+reviewed head `38661b79ed5f776fb81648c759cef2e5e3ecabda` and tree
+`cd5b9570a93ba7fb033d330e7fa966c3b0768e7e`. Its actual current-base installed
+native-hook replay and all 44 Strict checks passed, alongside the protected
+privacy, dependency, coverage and specialized health/SAST/workflow checks.
+The accepted central assurance pin is
+`fa7e62a63b4b703fd98df248b8c226c163ec709c`.
 
-A [two-line preservation handoff](n1-format-handoff/README.md) is available for
-the exact PR201 prospective N1. An independent reviewer applied it in isolation,
-verified unchanged tokens and rendered meaning with two Markdown engines, and
-observed zero remaining default lint findings. The existing scientific owner
-must receive it with an additive binding receipt; the old independent review
-remains historical. The protocol stays NOT FROZEN, with no fitted effects or
-scientific admission. This package does not apply the patch to that branch.
+This package now integrates that actual receiving main. Its five current control
+documents intentionally supersede the formatting of older policy; their exact
+originals and the remaining parent evidence are retained. The
+[post-receiving ownership snapshot](receiving-open-prs.json) records PR188's
+numerical scope and PR202's separate native invocation repairs. Neither
+overlaps this package's writer reservations. Provider observations are dated
+inputs, not enduring locks; recheck the live heads before final integration.
 
-Execution and review receipts remain in this candidate. They do not require
-their own successor PRs. The original failed runs and earlier measurements
-remain linked as evidence for their own source revisions.
+The package remains in review until its own exact current-base hosted gates
+and receiving checks are observed. Parent success cannot substitute for those
+results. The optional Rust exchange retains its denied maintenance advisories
+and is not adopted here. Native/scientific owner work retains its own acceptance
+boundary. No scientific status or assurance condition is changed by this pilot.
+
+The workflow now batches compatible repairs before a push and carries routine
+later execution observations in the existing PR/CI record. The next substantive
+package must verify actual receiving, record source-bound acceptance/receiving
+evidence and release accepted path reservations before reusing them. This
+avoids a receipt-only successor PR while keeping unresolved scope reserved.
+
+Execution and review receipts remain in this candidate. The original failed
+runs and earlier measurements remain linked to their actual source revisions.
+Later hosted and receiving observations are recorded in the existing PR.
 
 [series-run]: https://github.com/edithatogo/rare-venomics/actions/runs/48484746392
 [platform-run]: https://github.com/edithatogo/rare-venomics/actions/runs/48484746373
+[assurance-pr]: https://github.com/edithatogo/rare-venomics/pull/198

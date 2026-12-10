@@ -1,0 +1,108 @@
+{
+  "scope": "Independent source review and actual invented-only arithmetic replay; no human data or R execution",
+  "observed_at_utc": "2026-12-10T06:21:14.368126+00:00",
+  "status": "passed_bounded_review",
+  "source_sha256": {
+    "research/qualification/receivers/kabuki-export-receiver-2026-12-10.py": "fa93f5e018459d4a31d2a76c8731707cfbbc43f551b4799041bc2b91bdd002ca",
+    "scripts/cohort_transfer.py": "7d423a280f910bfe3973712ceafce97e6d006fbcd96b0637b13a16526832a518",
+    "scripts/tests/test_cohort_transfer.py": "bbe5e6bfa6049ddb0bfc29a0d7e61eae78bc9da552cce2ef333831bed88e2e75",
+    "research/qualification/t02-transfer-arithmetic-2026-12-10.json": "7f531cbba1a0c89e919e9a6d1991094fcf96e0ffc80995c9c26c10e65dff0f8d",
+    "research/qualification/t02-export-receiver-qualification-2026-12-10.json": "f1771176a0f053f0942fa27268e837f9adbaf90f69408f8705180a1ce957879a",
+    "data/silver/first-science-runtime/private-cohort-rscript.py": "d66ecf98ce10e26b68a039793ac62b3b57f6ccbc5592037dc53999448c27fa1c"
+  },
+  "positive_export_audit": {
+    "status": "passed",
+    "features": 19,
+    "samples": 12,
+    "distinct_observation_patterns": 6,
+    "families": {
+      "primary": {
+        "rows": 13,
+        "max_effect_error": 7.771561172376096e-16,
+        "max_ordinary_se_error": 5.551115123125783e-16,
+        "max_residual_df_error": 0.0,
+        "max_probability_error": 1.1102230246251565e-16,
+        "max_ci_error": 0.0,
+        "max_bh_error": 0.0
+      },
+      "sensitivity": {
+        "rows": 15,
+        "max_effect_error": 7.771561172376096e-16,
+        "max_ordinary_se_error": 5.551115123125783e-16,
+        "max_residual_df_error": 0.0,
+        "max_probability_error": 2.220446049250313e-16,
+        "max_ci_error": 2.220446049250313e-16,
+        "max_bh_error": 0.0
+      }
+    },
+    "elapsed_seconds": 0.007785252999383374,
+    "fit_absolute_bound": 1e-10,
+    "arithmetic_absolute_bound": 1e-12,
+    "moderation_prior_independently_reestimated": false
+  },
+  "negative_cases": [
+    {
+      "case": "retained_mutated_effect",
+      "rejected": true,
+      "reason": "independent SVD ordinary fit differs"
+    },
+    {
+      "case": "retained_mutated_ordinary_se",
+      "rejected": true,
+      "reason": "independent SVD ordinary fit differs"
+    },
+    {
+      "case": "retained_mutated_p",
+      "rejected": true,
+      "reason": "independent probability, confidence interval or BH differs"
+    },
+    {
+      "case": "retained_mutated_bh",
+      "rejected": true,
+      "reason": "independent probability, confidence interval or BH differs"
+    },
+    {
+      "case": "retained_mutated_ci_lower",
+      "rejected": true,
+      "reason": "independent probability, confidence interval or BH differs"
+    },
+    {
+      "case": "missing_family_row",
+      "rejected": true,
+      "reason": "serialized complete family differs"
+    },
+    {
+      "case": "extra_family_row",
+      "rejected": true,
+      "reason": "extra fitted output rows"
+    },
+    {
+      "case": "reordered_family_rows",
+      "rejected": true,
+      "reason": "serialized complete family differs"
+    },
+    {
+      "case": "audit_membership",
+      "rejected": true,
+      "reason": "independent eligibility audit differs"
+    }
+  ],
+  "e3_existing_tests": {
+    "executed": 12,
+    "passed": 12,
+    "python": "3.15.2",
+    "seconds": 4.492
+  },
+  "blocking_findings": [],
+  "limitations": [
+    "No independent empirical-Bayes prior estimation",
+    "Full-width export receiving and actual frozen scientific admission remain separate",
+    "Source receipt authenticity is established by explicit independent integration review, not JSON labels alone",
+    "Launcher independently reviewed; its actual full-width native execution remains pending"
+  ],
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  }
+}

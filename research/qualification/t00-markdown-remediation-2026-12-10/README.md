@@ -1,15 +1,17 @@
 # T00 repository assurance remediation
 
 Date: 10 December 2026, Australia/Brisbane. This receiving candidate adopts
-qualified central scanner behavior and preserves the original evidence. Its
-whole-health run is still held on the scientific owner's historical N1 file.
-N1 remains scanned and unchanged by this work package.
+qualified central scanner behavior and preserves the original evidence. All
+six health checks pass locally on the integrated scientific source base.
+N1 remains scanned and has no change in this work package. Final hosted
+qualification, independent exact-head review and protected receiving remain.
 
 ## Qualified central producer and current source
 
 [Central PR #407][central407] is received at
-`fa7e62a63b4b703fd98df248b8c226c163ec709c`. Its receiving tree exactly matches the
-independently reviewed candidate. The hosted full policy ran 2,120 tests with
+`fa7e62a63b4b703fd98df248b8c226c163ec709c`. Its receiving tree exactly
+matches the independently reviewed candidate. The hosted full policy ran 2,120
+tests with
 44 explicit capability skips. Separate actual native canaries passed all five
 spelling controls and all 12 OpenGrep tests. All 13 head checks passed; the 17
 observed receiving checks completed with 15 successes and two conditional skips.
@@ -62,8 +64,12 @@ match. Of the 123 files, 119 retain their reviewed hashes; four also receive
 new main-branch text. An earlier table-only rendering replay matched 269/270:
 one retained plain URL becomes a link under native GFM semantics. Re-rendering
 both sides with those semantics resolves the difference without changing data.
-The earlier failed attempt remains recorded. Final independent receiving review
-must check this current rendering and source binding.
+The earlier failed attempt remains recorded. The independent receiving reviewer
+subsequently regenerated both source renderings and repeated the unchanged
+checker after N1 restoration, obtaining the identical 270/270 result and summary
+hash. N1 is explicitly outside this mechanical-preservation census. The reviewer
+also verified the exact dictionary configuration, seven source-file hashes and
+21 native control results.
 
 The [editorial record](editorial-edits.json) identifies seven long headings
 split into a heading and retained qualifier, explicit links, a corrected
@@ -71,8 +77,9 @@ heading level and a literal placeholder displayed as code. No tracked link to
 a replaced long heading anchor was found.
 
 [Code contracts](code-contracts.json) cover 41 changed blocks or extractions
-across 25 files. Python ASTs, decoded TOML and shell lexical words are preserved;
-continuations and Python heredocs are normalized for that comparison. Every
+across 25 files. Python ASTs, decoded TOML and shell lexical words are
+preserved; continuations and Python heredocs are normalized for that
+comparison. Every
 changed shell example passed `bash -n` before and after. These checks do not
 execute scientific examples. The 20 N0 queries remain byte-for-byte in their
 linked text file, including order and final LF; no new search is claimed.
@@ -93,7 +100,7 @@ exemption. The unbound current integration review is mechanically reflowed.
 
 The central spelling invocation uses native binary classification and checks
 its complete file census against tracked regular paths. The current census has
-919 native file paths, one binary body not spellchecked, and seven native
+948 native file paths, one binary body not spellchecked, and seven native
 configuration bodies not spellchecked. Binary filenames remain checked. These
 native body limitations are explicit and are not reported as spelling passes.
 
@@ -119,22 +126,52 @@ applicable findings and zero undisposed findings while retaining the raw count.
 Changed source or finding metadata, added or omitted paths, stale receipts,
 analysis errors and abnormal exits fail. This is not a general SHA-1 exemption.
 
-On current base `2774763f569f4fcfb0026cac12739c381834b149`, all 15 remaining
-Markdown findings are in the historical N1 document. The scientific owner is
-replacing that document in PR #201; this candidate does not edit it. Actionlint,
-ShellCheck, YAML and offline link components pass. The link check establishes
-local references only, not external availability. Full whole-health execution
-must follow the owner's integrated N1 replacement.
+The existing pinned Qodana supplement is a separate advisory scan. It scanned
+all seven selected Python files with 68 rules and reported six advisory findings
+and no analysis errors. An [actual pinned replay and static
+review](qodana-advisory-review.json) binds every source and finding. The three
+production sites compute an optional source MD5 or Git object identities beside
+mandatory SHA-256 verification. The other three are synthetic test checksums
+or a path comparison against a mocked download return; that path is not opened
+or written. [Independent receiving](qodana-independent-review.json) rehashed all
+seven files and inspected all six sites. No material defect was evidenced at
+those sites. The raw six findings remain, with no source change or executable
+waiver. Historical registry parity remains unavailable. The separate registry
+receipt still covers only its exact two findings.
+
+The [scientific source package][science201] is received on base
+`7007811eab870dcc61aef0c093045e79de93a59d`. All 24 of its source and evidence
+files remain byte-identical in this candidate, including the owner-written N1.
+The current whole-health run scans 250 Markdown files with zero issues, and
+all native spelling, Actionlint, ShellCheck, YAML and offline-link checks pass.
+The link check establishes local references only, not external availability.
+
+Before that integration, all 46 remaining Markdown findings were in historical
+N1. The initial staging had retained a formatting-only N1 copy in error,
+producing 15 findings despite its exclusion description. The correction restored
+the exact prior main blob, and subsequent integration receives the scientific
+owner's replacement without editing it. Both failed attempts and the scope
+correction remain recorded in the summary.
+
+The earlier corrected candidate's [Strict run][corrected-strict] passed all 44
+checks.
+The downloaded artifact passed its complete archive CRC check and exact digest
+verification. Its native-hook receipt binds the current base, the candidate's
+synthetic merge and its exact tree; the actual hook passed. The hosted SAST and
+workflow-security jobs also passed on that corrected head. These observations
+do not replace final hosted receiving on the integrated source.
 
 The original candidate's full Strict run passed, while its optional exchange
 qualification stopped at denied maintenance advisories for two dependencies.
 Those warnings remain unwaived and separate from production R qualification.
-The [summary](summary.json) binds the actual failed artifact and affected crates.
+The [summary](summary.json) binds the actual failed artifact and affected
+crates.
 
 The local full Strict baseline failed because pinned native tools were absent.
 The authorized API staging route therefore still requires actual installed-hook
-replay, full hosted checks, independent exact-head review and protected receiving
-on the final current base. No cohort admission or scientific result follows
+replay, full hosted checks, independent exact-head review and protected
+receiving on the final current base. No cohort admission or scientific result
+follows
 from this assurance increment.
 
 [prior-pr]: https://github.com/edithatogo/rare-venomics/pull/185
@@ -144,3 +181,5 @@ from this assurance increment.
 [central-review]: https://github.com/edithatogo/repository-standards/pull/407#issuecomment-7577443227
 [snapshot-review]: https://github.com/edithatogo/rare-venomics/pull/198#issuecomment-7577470778
 [sast-review]: https://github.com/edithatogo/rare-venomics/pull/198#issuecomment-7577295221
+[corrected-strict]: https://github.com/edithatogo/rare-venomics/actions/runs/48489632722
+[science201]: https://github.com/edithatogo/rare-venomics/pull/201

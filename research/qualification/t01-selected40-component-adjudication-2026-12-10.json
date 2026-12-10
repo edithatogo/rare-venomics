@@ -1,0 +1,178 @@
+{
+  "all_controls_complete": false,
+  "assays_with_missing_staining_rows": 14,
+  "bindings_sha256": "bc650d58c4a66d78b94df99101a3613a9f2c29b4f0d184f0c491ca0c2c0ca088",
+  "component_adjudication_sha256": "2c115de664f91c089a923c9a509dcd4ebc7876a3a1d4e75741ef4e1105b3dfb5",
+  "components_sha256": "05ba9e9dc20852c1422e5854e437c8082513b63e68c1c8c89608862082743b3e",
+  "date_utc": "2026-12-10T05:02:27.564603+00:00",
+  "decision_count": 40,
+  "disease_effects_fitted": false,
+  "excluded": 0,
+  "held": 0,
+  "information_boundary": "Only opaque technical controls, cryptographic bindings and previous assay-only decisions viewed. Global programme40-assay/22+18 context was known; source-selection map, per-assay disease role, covariates, biological effects and design outcomes were not consulted.",
+  "initial_adjudication_sha256": "236d82d49f90fb763f5c7a3d960f112ebb3d5d5c86c6c5d3c205c7e960f04bac",
+  "lossless_replay_sha256": "7915b697595b7b97570a53b905f542914d778a03e15ce3975c0d95d596d1519a",
+  "missing_staining_idat_sha256": "684e91e312a71ea9dc151d1e9b8a1e18efffd36ef3e3641eaeba75b490a1507c",
+  "missing_staining_rows": 22,
+  "n1_frozen": false,
+  "native_thresholds_changed": false,
+  "new_numeric_override_selected": false,
+  "original_flag_classes": {
+    "BS_and_HC": 3,
+    "HC_only": 14
+  },
+  "original_screen_flags_cleared": false,
+  "originally_flagged_assays": 17,
+  "retained": 40,
+  "reviewer_context": "/root/numerical",
+  "sample_admission": false,
+  "schema_version": 1,
+  "scientific_admission": false,
+  "source_basis": [
+    {
+      "location": "manufacturer pages95,99-101",
+      "url": "https://support.illumina.com/content/dam/illumina-support/documents/documentation/chemistry_documentation/infinium_assays/infinium_hd_methylation/infinium-methylation-assay-reference-guide-15019519-07.pdf",
+      "use": "Expected assay control channels, hybridization concentration response and converted/unconverted control interpretation; not a new numeric acceptance policy."
+    },
+    {
+      "location": "section7.1",
+      "url": "https://bioconductor.org/packages/release/bioc/vignettes/MethylAid/inst/doc/MethylAid.pdf",
+      "use": "Empirical default screen provenance and source context; defaults remain unchanged."
+    }
+  ],
+  "status": "independent_assay_adjudication_completed",
+  "scope": "Aggregate-only receipt of independent assay-only component adjudication and separate post-QC design; no individual identities or control values.",
+  "reviewed_private_receipt_sha256": "ad1b5448130e6de004fc43790d64c6926f611a56437367f9cf05411ada674b49",
+  "post_qc_design": {
+    "receipt_sha256": "b58b8edaae38fa0a3826af2d11bbc64f93ede4d99d97d3166c5254cf9f646403",
+    "status": "design_ready_for_review",
+    "receiver": {
+      "python_version": "3.15.2",
+      "script_sha256": "b9bbad7e63a77db15f498d73ea1cc3ecadfe8b654e2c7c140ec0b40f478d78d9"
+    },
+    "input_sha256": {
+      "adjudication": "2c115de664f91c089a923c9a509dcd4ebc7876a3a1d4e75741ef4e1105b3dfb5",
+      "integrity": "61f7e909fbf0e7fe752e58bbec15278cfac2658f1c7954ab465872fd0f303b81",
+      "manifest": "c620c6da1ababa074154a38e7a7bef02400aab2e82a9155830d44624f4aca826",
+      "qc": "717f2be14d6789434913969d270d8828fdaa3fa59a70650f258b93dfc28457d1",
+      "source": "3eea2866ff4aff423e26b41a43cfe9e9a0b06df78270fc9e4700fc4e552e3a07"
+    },
+    "studies": [
+      {
+        "designs": [
+          {
+            "case_estimable": true,
+            "cases": 11,
+            "columns": 7,
+            "controls": 11,
+            "loo_case_estimable": 22,
+            "loo_ready": 22,
+            "model": "primary",
+            "rank": 7,
+            "ready": true,
+            "residual_df": 15
+          },
+          {
+            "case_estimable": true,
+            "cases": 11,
+            "columns": 12,
+            "controls": 11,
+            "loo_case_estimable": 22,
+            "loo_ready": 22,
+            "model": "array_row",
+            "rank": 12,
+            "ready": true,
+            "residual_df": 10
+          },
+          {
+            "case_estimable": true,
+            "cases": 11,
+            "columns": 13,
+            "controls": 11,
+            "loo_case_estimable": 22,
+            "loo_ready": 22,
+            "model": "array_row_column",
+            "rank": 13,
+            "ready": true,
+            "residual_df": 9
+          }
+        ],
+        "excluded": 0,
+        "flagged": 7,
+        "held": 0,
+        "primary_ready": true,
+        "retained": 22,
+        "selected": 22,
+        "series": "GSE97362"
+      },
+      {
+        "designs": [
+          {
+            "case_estimable": true,
+            "cases": 9,
+            "columns": 6,
+            "controls": 9,
+            "loo_case_estimable": 18,
+            "loo_ready": 18,
+            "model": "primary",
+            "rank": 6,
+            "ready": true,
+            "residual_df": 12
+          },
+          {
+            "case_estimable": true,
+            "cases": 9,
+            "columns": 11,
+            "controls": 9,
+            "loo_case_estimable": 17,
+            "loo_ready": 17,
+            "model": "array_row",
+            "rank": 11,
+            "ready": true,
+            "residual_df": 7
+          },
+          {
+            "case_estimable": true,
+            "cases": 9,
+            "columns": 12,
+            "controls": 9,
+            "loo_case_estimable": 17,
+            "loo_ready": 17,
+            "model": "array_row_column",
+            "rank": 12,
+            "ready": true,
+            "residual_df": 6
+          }
+        ],
+        "excluded": 0,
+        "flagged": 10,
+        "held": 0,
+        "primary_ready": true,
+        "retained": 18,
+        "selected": 18,
+        "series": "GSE116300"
+      }
+    ]
+  },
+  "preserved_initial": {
+    "retained": 23,
+    "held": 17,
+    "excluded": 0,
+    "adjudication_sha256": "236d82d49f90fb763f5c7a3d960f112ebb3d5d5c86c6c5d3c205c7e960f04bac"
+  },
+  "strongest_remaining_alternative": "Lower absolute control amplitudes may increase measurement variability despite appropriate concentration/conversion responses. Missing staining controls do not establish a staining pass or equal measurement precision.",
+  "stage_order": [
+    "Independent component addendum frozen at 2026-12-10T05:02:27.564603+00:00 before source roles/covariates/design/effects were viewed by the reviewer.",
+    "Root subsequently executed post-QC design; no inference or admission was performed."
+  ],
+  "independence_evidence": {
+    "tier": "source-reported distinct recruitment with no known overlap",
+    "source_receipt": "research/qualification/t01-cohort-resolution-2026-12-08.json",
+    "selected_parental_controls_excluded": true,
+    "duplicate_raw_channel_groups": 0,
+    "duplicate_raw_pair_groups": 0,
+    "genetic_relatedness_verified": false,
+    "direct_person_level_overlap_verified": false,
+    "interpretation": "Qualified independently recruited source-cohort comparison; assay count is not a newly verified independent-participant count."
+  }
+}
