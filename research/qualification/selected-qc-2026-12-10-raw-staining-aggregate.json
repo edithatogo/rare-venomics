@@ -1,0 +1,61 @@
+{
+  "aggregate_availability": {
+    "address_absent_rows": 0,
+    "address_channel_rows": 320,
+    "address_present_rows": 320,
+    "measurements": {
+      "Mean": {
+        "exact_zero_value_rows": 44,
+        "field_present_rows": 320,
+        "finite_value_rows": 320,
+        "nonfinite_or_missing_value_rows": 0
+      },
+      "NBeads": {
+        "exact_zero_value_rows": 44,
+        "field_present_rows": 320,
+        "finite_value_rows": 320,
+        "nonfinite_or_missing_value_rows": 0
+      },
+      "SD": {
+        "exact_zero_value_rows": 60,
+        "field_present_rows": 320,
+        "finite_value_rows": 320,
+        "nonfinite_or_missing_value_rows": 0
+      }
+    }
+  },
+  "assays_exported": 40,
+  "bound_sources_unchanged": true,
+  "canonical_control_addresses": 4,
+  "canonical_staining_subset_sha256": "fd7f28fc7e7a03754e69024410666e352f0824ae3d636e1b775d64f469e1bc28",
+  "channels_per_assay": 2,
+  "created_at": "2026-12-10T05:10:23.689642+00:00",
+  "disease_effects_fitted": false,
+  "export_elapsed_seconds": 46.155606856000304,
+  "failed_assay_exports": 0,
+  "independent_lossless_receiving": "passed_all320_rows",
+  "interpretation": "Original address availability and raw Mean/SD/NBeads only. Exact-zero counts are measurements, not sample-failure decisions. No inference from NA, new cutoff, assay exclusion, metadata join or effect fit.",
+  "launcher_sha256": "2531e3b7657420e179193b77dd755a9d9b9b03f24dfeba5937a3a6e6919949c1",
+  "n1_frozen": false,
+  "new_cutoff_applied": false,
+  "original_native_producer_sha256": "5763599870037ef98146a552efc4132ae3e4fe2a961f4b4b9bbbc574aaeb07c4",
+  "original_qualified_launcher_sha256": "bf061e26c2dc97a4df57ffe177f76ac3ea181050e486153cb21e1eb585f5220a",
+  "parent_component_manifest_sha256": "c246419cb5625b79d6cb5bdffd4d42a794ac7a50c57de0ffef882451982193e7",
+  "parent_qc_receipt_sha256": "717f2be14d6789434913969d270d8828fdaa3fa59a70650f258b93dfc28457d1",
+  "private_archive": {
+    "bytes": 113483,
+    "data_members": 138,
+    "filename": "selected-qc-2026-12-10-raw-staining-private.zip",
+    "sha256": "702ad018609bb7783a8c57466944a053ee382a315570ba5f35d8ea8aa546f023",
+    "uncompressed_data_bytes": 197869,
+    "zip_members": 139
+  },
+  "private_staining_manifest_sha256": "02bc7972ddeb8bdead02c81468120303cf7176759b6bc416ef145037fa26f9d1",
+  "producer_sha256": "269abce18528fe392f78dc601c3965b6e609e447a66e9a340c7e879d4883bcfb",
+  "sample_admission": false,
+  "schema_version": 1,
+  "scientific_admission": false,
+  "scope": "aggregate_only_original_staining_control_availability",
+  "status": "all40_raw_staining_exports_received",
+  "zero_replacement_applied": false
+}

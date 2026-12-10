@@ -50,6 +50,18 @@ def fixtures():
 
 
 class PostQCDesign(unittest.TestCase):
+    def test_named_design_uses_the_same_retained_rows_and_observed_levels(self):
+        rows = fixtures()[0]["samples"][8:22]
+        for model in post_qc_design.MODELS:
+            matrix, columns, levels = post_qc_design.design_matrix(rows, model)
+            result = design(rows, model)
+            self.assertEqual(columns[:2], ["intercept", "case"])
+            self.assertEqual(len(columns), result["columns"])
+            self.assertEqual(post_qc_design.rank(matrix), result["rank"])
+            self.assertEqual([r[1] for r in matrix], [int(r["role"] == "case") for r in rows])
+            self.assertEqual(levels["chip"], ["chip-1", "chip-2"])
+            self.assertEqual(len(set(columns)), len(columns))
+
     def test_two_studies_remain_separate_and_no_admission(self):
         result = audit(*fixtures())
         self.assertEqual(result["status"], "design_ready_for_review")
