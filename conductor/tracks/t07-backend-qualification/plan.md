@@ -889,3 +889,41 @@ production named M/selected-method qualification, disease-conditioned D/E and
 final N1 keep their existing order. No new generic identity, institution,
 owner-device or accelerator prerequisite is added. This increment leaves actual
 selected-cohort execution and the T01/T02/T07 scientific parents open.
+
+## 10 December — private selected40 execution received
+
+The previously described next private invocation is complete. The [aggregate
+execution
+receipt](../../../research/qualification/t01-selected40-qc-execution-2026-12-10.json)
+records 40 native completions, zero failed attempts and the exact
+runtime/source/output bindings. The independently qualified private runtime
+reproduced all seven unrelated native reference outputs byte for byte before
+the actual cohort run. Official owner-device acceptance remains a separate
+unobserved route; it is not a new prerequisite for this completed private
+workload.
+
+The [initial independent assay
+review](../../../research/qualification/selected40-initial-assay-adjudication-v2-2026-12-10.md)
+records 23 technical retentions, 17 holds and zero exclusions. The [initial
+structural design
+review](../../../research/qualification/t01-initial-post-qc-design-2026-12-10.json)
+completed with held status. The control-component supplement and any revised
+assay decision remain separately bound. Neither high usable-probe coverage nor
+successful process exit waives a flag; no 95% combined-valid-M sample
+threshold is adopted.
+
+The next receiving boundary is the private M/design consumer, after final
+assay adjudication and a matching design receipt. Preserve complete feature/NA
+families and separate study models; candidate receiving must perform no effect
+fitting. Production consumer qualification, disease-conditioned D/E, N1 and
+T01/T02/T07 scientific admission remain open. Optional Rust admission is
+separate from the qualified native fallback.
+
+The separate [control-component
+export](../../../research/qualification/selected-qc-2026-12-10-control-components-aggregate.json)
+is also complete: all 40 assays, all 848 canonical control rows per assay, all
+200 screening-score comparisons with zero residual, and byte-identical
+original screening files. The unchanged flags and thresholds remain in force.
+One launcher setup failure occurred before R and is retained; there were zero
+failed assay exports. Independent adjudication of these component signals is a
+separate decision.

@@ -1,0 +1,181 @@
+{
+  "changes_from_previous_main": {
+    "code_or_source_payload_changed": false,
+    "parent": "fe7873cb8fd719603496b26f3543a576d923030c",
+    "paths": [
+      "conductor/dependencies.json",
+      "research/experiments/source-dispositions.json",
+      "research/qualification/t00-rights-reconciliation-2026-12-10.json",
+      "research/qualification/t00-rights-reconciliation-2026-12-10.md"
+    ],
+    "pipeline_plan_changed": false
+  },
+  "disease_effects_fitted": false,
+  "evidence": {
+    "actual_execution_receipt": {
+      "bytes": 322,
+      "sha256": "c9d5d3dfa890849cc13eeecbefd844255105d40f8f5751f826b9278e297633c3"
+    },
+    "actual_interpretation": {
+      "bytes": 5244,
+      "sha256": "a67d20eb0df86a54676caa9d1a90e47dae73e461365937d7fdeaf2732329ba85"
+    },
+    "actual_result": {
+      "bytes": 141911,
+      "sha256": "6c77c63b414dd2bce1f76522761d36a30c11a62700feda1b90785742866ebc77"
+    },
+    "artifact_receiving": {
+      "bytes": 1416,
+      "sha256": "b8f488c3ff009321adf9eb1017522ada06ccbb6c02bac95c31d01257cf85e8ce"
+    },
+    "github_observations": {
+      "bytes": 38516,
+      "sha256": "edd1583685f329fc1268a74bc3a1860387b7e5dc67d5c1ed7ffca5a1c305d909"
+    },
+    "reused_output_receiving": {
+      "bytes": 3801,
+      "sha256": "80967b2f5eaba5fc16c4fbf159e03109a306e8c5280a08d18b4a03e2cfdf92f9"
+    },
+    "source_plan_and_manifest_verification": {
+      "bytes": 9942,
+      "sha256": "bb8194eb25aebefa40cf0723595c3498e14729b0bac2c26cc2e28a59d6e898c7"
+    }
+  },
+  "immutable_reused_output": {
+    "analysis_id": "20c8cbe675ab97526f12e624a1bac1ca4951c1f5cfa627b0f265e7ad7a244303",
+    "completion_eligible": true,
+    "counts": {
+      "failed": 0,
+      "held": 164,
+      "passed": 2
+    },
+    "execution_receipt_status": "partial",
+    "hub_revision": "acb0cc38388da06d12fe778b332ee54ffac7bb3a",
+    "independent_readback": {
+      "all_bytes_and_sha256_match": true,
+      "files": 19,
+      "payload_bytes": 450968,
+      "receipt": {
+        "bytes": 3801,
+        "sha256": "80967b2f5eaba5fc16c4fbf159e03109a306e8c5280a08d18b4a03e2cfdf92f9"
+      }
+    },
+    "input_receipts_sha256": "051d17cd837c25098b6346da98b0ce184d2c4685a95ba4a16d93c158fbbc3cbb",
+    "interpretation": "Publisher reused the immutable Wave5 engineering output. Its no-failed-cell completion flag coexists with a partial execution receipt and 164 held scientific configurations; these are not 166 scientifically completed analyses.",
+    "manifest": {
+      "bytes": 4190,
+      "sha256": "837c511cc2976ad7d4bc4c1c3730dc3d88973a84e3f87a9945e0e3f5f6377084"
+    },
+    "manifest_sha256": "837c511cc2976ad7d4bc4c1c3730dc3d88973a84e3f87a9945e0e3f5f6377084",
+    "new_scientific_computation": false,
+    "outcome": "complete",
+    "passed_cells": [
+      {
+        "scope": "reference",
+        "stage": "CatalogueAudit",
+        "status": "passed"
+      },
+      {
+        "scope": "engineering",
+        "stage": "T07Receiving",
+        "status": "passed"
+      }
+    ],
+    "plan_sha256": "4ca6a0795952af5c06b906f841db1f626677cb7976684ae2a900a967b3351a11",
+    "prefix": "gold/experiments/reviewed-inputs-engineering-loop-20261208/20c8cbe675ab97526f12e624a1bac1ca4951c1f5cfa627b0f265e7ad7a244303",
+    "registered_cells": 166,
+    "run_id": "sha256:f2d7037f7427fe6bea1804e98c2e9058237253fb811098479c51f1fff9509e36",
+    "scientific_admission": false,
+    "source_revision": "fe7873cb8fd719603496b26f3543a576d923030c",
+    "status": "published_verified"
+  },
+  "limits": [
+    "This is post-merge receiving at 5fa02ad; current main later moved under other owner work. No later-revision qualification is asserted.",
+    "Per-object original remote verification methods are received from the actual publisher artifact. This reviewer independently downloaded the three GitHub artifacts and all 19 small engineering output files, not the 201 original Hub objects or large raw archives.",
+    "No tests, source acquisition or scientific analysis were rerun for this receiving.",
+    "The main Strict receipt is a clean exact-main code qualification; scientific, cohort and owner-device acceptance are separate."
+  ],
+  "n1_frozen": false,
+  "observed_branch_head_at_start": "5fa02ad26c5cf0a172f87fcc11b60f732f7fcf0a",
+  "publisher": {
+    "conclusion": "success",
+    "declared_objects": 179,
+    "existing_originals_reacquired": false,
+    "gate": {
+      "artifact_id": 16367045881,
+      "bytes": 374,
+      "exact_strict_run": 48471856999,
+      "sha256": "5af0445805c0867bd30e5891836af0a73fc9e0575bcbb867e28780c968b2a8c1",
+      "zip_crc": "passed",
+      "zip_unique_members": 1
+    },
+    "inventory_status_counts": {
+      "remote_verified": 23
+    },
+    "latest_observed_hub_revision": "acb0cc38388da06d12fe778b332ee54ffac7bb3a",
+    "legacy_git_blob_sha1_verification_entries": 0,
+    "manifest_path_hash_size_and_consumer_binding": "all 23 match exact main repository files",
+    "pipeline_artifact": {
+      "artifact_id": 16366022875,
+      "bytes": 30558,
+      "sha256": "2f2927de3541c4c2263324f39ae8d2472d94f6fea12558f06a08756ed197bd3f",
+      "zip_crc": "passed",
+      "zip_unique_members": 6
+    },
+    "plan_sha256": "4ca6a0795952af5c06b906f841db1f626677cb7976684ae2a900a967b3351a11",
+    "publication_status_counts": {
+      "already_published_verified": 19,
+      "remote_verified": 4
+    },
+    "registered_inputs": 23,
+    "remote_objects_verified": 201,
+    "run_id": 48471856985,
+    "status": "completed",
+    "verification_methods": {
+      "download_sha256": 152,
+      "lfs_sha256": 49
+    }
+  },
+  "received_at": "2026-12-10T14:53:21.662127+10:00",
+  "review_id": "pr191-main-receiving-2026-12-10",
+  "reviewer_context": "/root/design_review",
+  "reviewer_receiving_attempts": [
+    "Initial committed-file hash reconstruction sorted whole path strings; corrected to the verifier Path ordering and exactly reproduced the received source digest. No repository bytes changed.",
+    "An initial reused-output request used manifest.json and returned HTTP404; corrected to the source-defined output-manifest.json and verified its exact SHA256 before receiving all objects."
+  ],
+  "schema_version": 1,
+  "scientific_admission": false,
+  "scope": "Independent post-merge receipt receiving for PR191 at its exact main revision; later branch movement does not rewrite this cutoff.",
+  "source_revision": "5fa02ad26c5cf0a172f87fcc11b60f732f7fcf0a",
+  "status": "verified_at_bound_main_revision",
+  "strict": {
+    "artifact_id": 16366821409,
+    "bytes": 291448,
+    "checks_passed": 44,
+    "checks_total": 44,
+    "clean_checkout": true,
+    "committed_file_bytes": 12141437,
+    "committed_files_hashed": 850,
+    "conclusion": "success",
+    "content_digest_independently_reproduced": true,
+    "harness_tests": {
+      "count": 387,
+      "seconds": 18.13,
+      "status": "passed"
+    },
+    "official_owner_device_accepted": false,
+    "publisher_tests": {
+      "count": 103,
+      "seconds": 3.149,
+      "status": "passed"
+    },
+    "run_id": 48471856999,
+    "sha256": "4cc021f16c98509714d812326ee97ae5a6248c1a5f5b9f29d98d8990ab3250e1",
+    "source_tree_sha256": "592949c4182f357364a8c04f32104e69df0eb12a258e2ebf4cb3da562a8d9cd4",
+    "status": "completed",
+    "verification_scope": "full",
+    "zip_crc": "passed",
+    "zip_unique_members": 62
+  },
+  "tree_sha": "7735bc1f0260a5a884b2b0b136c8c6fccb7efc00"
+}

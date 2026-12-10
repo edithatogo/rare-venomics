@@ -592,3 +592,45 @@ QC. All 40 selected candidates remain held for the manifest-bound production QC
 invocation, actual QC/exclusion and post-QC design receipts,
 selected-method/workload acceptance and final N1. T01.03b/.05b/.07b and parent
 status remain open.
+
+## 10 December — actual selected-cohort QC and initial review
+
+The [private execution
+receipt](../../../research/qualification/t01-selected40-qc-execution-2026-12-10.json)
+supersedes the earlier selected40 invocation-pending statement. All 40
+selected assays completed the qualified native route with zero failed
+attempts. The selected 80 channels passed CRC and exact binding checks; the
+outputs retain all 408,966 probe rows per assay and their original validity
+masks and reasons.
+
+The [initial independent assay
+review](../../../research/qualification/selected40-initial-assay-adjudication-v2-2026-12-10.md)
+received every output and recorded 23 retain for subsequent technical/design
+review, 17 hold (14 HC only and three BS plus HC), and zero exclude. Retention
+is not sample admission. The separate control-component investigation uses
+opaque technical inputs without source, disease-role or design-consequence
+joins; the original decisions remain frozen until a separately retained
+addendum.
+
+The [initial structural design
+review](../../../research/qualification/t01-initial-post-qc-design-2026-12-10.json)
+also actually ran. Its exit 2 means a completed held outcome: both studies
+were reviewed and neither is ready for primary receiving. Final adjudication,
+the resulting post-QC design, selected production consumer qualification and
+N1 remain open. T01.03b/.05b/.07b and the scientific parent remain open; no
+effect estimation occurred.
+
+The current-use institutional determination and the [owner research-use
+decision](../../../research/qualification/t00-rights-reconciliation-2026-12-10.md)
+are received. Source access/integrity and exact public-distribution conditions
+remain source-specific; no new general institutional or research-use
+permission is required for the existing scope.
+
+The separate [control-component
+export](../../../research/qualification/selected-qc-2026-12-10-control-components-aggregate.json)
+is also complete: all 40 assays, all 848 canonical control rows per assay, all
+200 screening-score comparisons with zero residual, and byte-identical
+original screening files. The unchanged flags and thresholds remain in force.
+One launcher setup failure occurred before R and is retained; there were zero
+failed assay exports. Independent adjudication of these component signals is a
+separate decision.

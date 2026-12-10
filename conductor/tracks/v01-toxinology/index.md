@@ -9,6 +9,9 @@ admission and analyses remain held. Owner direction 25 November 2026. Tracking
 - [Bounded execution plan](plan.md)
 - [Source and opportunity register](sources.md)
 - [Acquisition, dependency and release record](acquisition.md)
+- [Actual AIHW source and aggregate projection review](../../../research/qualification/v01-aihw-source-rights-projection-review-2026-12-10.json)
+  — original acquired and privately preserved; reviewed table-only publication
+  is registered, with actual receiving still required.
 - [Project tracks](../../tracks.md)
 - [Shared workflow](../../workflow.md)
 

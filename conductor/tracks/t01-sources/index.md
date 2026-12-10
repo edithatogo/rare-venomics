@@ -46,12 +46,20 @@
   — 59 exact public model identities; genotype, culture and analytical admission
   remain held.
 
-**Status: in progress.** Initial public archive checks, rights review and
-literature mapping are complete. Initial MONDO/HPO mappings and reference bytes
-are also complete. Molecular subsets, independence, array annotations/consumer
-semantics and analysis-specific N1 remain before scientific admission. The owner
-confirmed the institutional determination for current use on 8 December 2026;
-that prerequisite is received in the [current-use
-record](../../../research/qualification/acquisition-admission-2026-12-08/institutional-current-use.json).
+**Status: in progress.** Selected-source and covariate receiving and the
+current-use institutional determination are complete. The [actual selected40
+QC](../../../research/qualification/t01-selected40-qc-execution-2026-12-10.json)
+completed all 40 native attempts. [Initial independent
+adjudication](../../../research/qualification/selected40-initial-assay-adjudication-v2-2026-12-10.md)
+retained 23 for further technical/design review, held 17 and excluded zero.
+The actual initial structural design review is held. Final assay/design
+decisions, the production M/design consumer and N1 remain before scientific
+admission; broader source acquisition and qualification remain separate.
+
+The [owner-confirmed research-use
+rights](../../../research/qualification/t00-rights-reconciliation-2026-12-10.md)
+cover the existing 29-accession register. The institutional basis for current
+use is received. Source-specific access and public-distribution conditions
+retain their own scope.
 
 Updated 23 November 2026 Australia/Brisbane: completed T01a reconciles 235 + 44 + 62 public GEO assay records and supplies the tested local declaration-review command. All 341 actual assays remain held, with no independent-participant count inferred. All 34 combined strict checks and independent review passed before archive; the parent admission tasks remain open.

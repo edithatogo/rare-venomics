@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "record_type": "source_artifact_dispositions",
-  "source_revision": "5fa02ad26c5cf0a172f87fcc11b60f732f7fcf0a",
+  "source_revision": "be722d5e4e6ead79a0169af1bccd9f1f9e9de180",
   "purpose": "Finite object/publication decisions for the reviewed engineering pipeline, not a second scientific readiness or licence registry.",
   "rights_registry": {
     "path": "research/registries/dataset-rights.json",
@@ -165,7 +165,7 @@
     {
       "id": "2026-12-10-methylation-originals-wave6",
       "manifest": "research/releases/2026-12-10-methylation-originals-wave6/manifest.json",
-      "manifest_sha256": "6fdd60823dfd1c3e4d822d9fe8315b165f57e5061135676f27fc14314dff7012",
+      "manifest_sha256": "266c1b9cee479f4010768e55cafdbe7a81225ed282afde3ad279b9d67c1398ec",
       "mode": "publish"
     },
     {
@@ -397,7 +397,7 @@
       "originals": {
         "selection": "registered_publish",
         "release_id": "2026-12-10-methylation-originals-wave5",
-        "reason": "The exact unchanged public original is acquired and immutably published by protected run 48470172571. Original notices and exclusions remain; no new linkage or scientific admission.",
+        "reason": "Exact unchanged public original archive published in successful run 48470172571; immutable Hub manifest/provenance and size readback at d7e1909f6b3c274844876ce2325a91e85a62828e. No added participant linkage or scientific admission.",
         "source_review": "research/qualification/bronze-large-originals-review-2026-12-10.json",
         "publication_evidence": "research/qualification/methylation-originals-wave5-receiving-2026-12-10.json"
       },
@@ -1272,7 +1272,7 @@
       "source_id": "Methylation_originals_wave5",
       "artifact_scope": "One exact unchanged public GSE269416 original EPIC measurement-bearing archive",
       "release_selection": "registered_publish",
-      "reason": "The unchanged 4,478,484,480-byte original and all five release objects are published and verified, with actual source disk measurements retained.",
+      "reason": "Actual protected-main publication received; immutable manifest and provenance matched and 4,478,484,480-byte archive listing confirmed. No new scientific admission.",
       "source_evidence": [
         {
           "path": "research/qualification/bronze-large-originals-review-2026-12-10.json",
@@ -1280,6 +1280,9 @@
         },
         {
           "path": "research/releases/2026-12-10-methylation-originals-wave5/NOTICE.md"
+        },
+        {
+          "path": "research/qualification/methylation-originals-wave5-receiving-2026-12-10.json"
         }
       ],
       "scientific_readiness_milestones": [
@@ -1289,20 +1292,24 @@
       "original_files": 1,
       "original_bytes": 4478484480,
       "scientific_admission": false,
-      "publication_evidence": "research/qualification/methylation-originals-wave5-receiving-2026-12-10.json",
+      "publication_evidence": "research/qualification/wave5-publication-wave6-activation-2026-12-10.json",
       "observed_hub_revision": "d7e1909f6b3c274844876ce2325a91e85a62828e"
     },
     {
       "source_id": "Methylation_originals_wave6",
-      "artifact_scope": "One exact unchanged GSE132181 public original EPIC archive",
+      "artifact_scope": "One exact unchanged public GSE132181 original EPIC measurement-bearing archive; no extra metadata or matrices",
       "release_selection": "registered_publish",
-      "reason": "Source-specific review and original/embedded-platform identities received. This transfer is registered after actual Wave5 publication and remains pending. No paired-participant linkage, metadata crosswalk or scientific admission.",
+      "reason": "Source-specific prior review and original byte identity received; Wave5 actually published. Serial Wave6 activation only; immutable Wave6 publication still pending.",
       "source_evidence": [
         {
-          "path": "research/qualification/bronze-large-originals-review-2026-12-10.json"
+          "path": "research/qualification/bronze-large-originals-review-2026-12-10.json",
+          "sha256": "1c95ba86ea4e2cf8627cd7a19f34b3dd875b1e71f6cb2c02c461593d3b0c70c4"
         },
         {
           "path": "research/releases/2026-12-10-methylation-originals-wave6/NOTICE.md"
+        },
+        {
+          "path": "research/qualification/wave5-publication-wave6-activation-2026-12-10.json"
         }
       ],
       "scientific_readiness_milestones": [
@@ -1347,7 +1354,9 @@
     "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-2.json",
     "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json",
     "research/qualification/acquisition-admission-reconciliation-2026-12-10.json",
-    "research/qualification/methylation-originals-wave5-receiving-2026-12-10.json"
+    "research/qualification/wave5-publication-wave6-activation-2026-12-10.json",
+    "research/qualification/methylation-originals-wave5-receiving-2026-12-10.json",
+    "research/qualification/pr191-main-receiving-2026-12-10.json"
   ],
   "current_publication_receipt": "research/qualification/methylation-originals-wave5-receiving-2026-12-10.json"
 }
