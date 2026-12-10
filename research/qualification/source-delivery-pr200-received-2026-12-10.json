@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "record_type": "received_prior_source_delivery_package_summary",
+  "recorded_on": "2026-12-10",
+  "original_receipt_frozen_at": "2026-12-10T06:53:20.443007+00:00",
+  "pull_request": "https://github.com/edithatogo/rare-venomics/pull/200",
+  "source_revision": "2774763f569f4fcfb0026cac12739c381834b149",
+  "source_git_tree": "6a0871bfdda5c2e13ee16a3efbac387ef71e4910",
+  "publisher_workflow": {
+    "conclusion": "success",
+    "created_at": "2026-12-10T06:13:13Z",
+    "id": 48485588281,
+    "run_attempt": 1,
+    "run_number": 52,
+    "run_started_at": "2026-12-10T06:13:13Z",
+    "source_revision": "2774763f569f4fcfb0026cac12739c381834b149",
+    "status": "completed",
+    "terminal_updated_at": "2026-12-10T06:45:36Z",
+    "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48485588281"
+  },
+  "receiving_strict_run": {
+    "id": 48485588349,
+    "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48485588349",
+    "conclusion": "success"
+  },
+  "input_publication": {
+    "evidence_member": "receipts/input-publication.json",
+    "final_input_hub_commit": "b7ca2b84a6340b9285ff817bfac935eb16d864f3",
+    "initial_hub_revision": "9552b5ad11daac27f288ed9860dde5b35ee6a082",
+    "new_releases": [
+      {
+        "hub_commit": "59ecb7d786b4f19f1f9f523e0d41ff58c91fea44",
+        "hub_parent_commit": "9552b5ad11daac27f288ed9860dde5b35ee6a082",
+        "initial_missing_paths_before_publication": [
+          "bronze/geo/GSE132181/GSE132181_BetaValues.csv.gz",
+          "bronze/geo/GSE132181/GSE132181_MethUnmeth.csv.gz",
+          "releases/2026-12-10-methylation-matrices-wave7/NOTICE.md",
+          "releases/2026-12-10-methylation-matrices-wave7/manifest.json",
+          "releases/2026-12-10-methylation-matrices-wave7/provenance.json"
+        ],
+        "manifest_sha256": "835e64048be49efdfc369611a64c1895d8b4cd38f7a2bddbac9e619bafb78aa4",
+        "release_id": "2026-12-10-methylation-matrices-wave7",
+        "source_cache_cleanup": {
+          "free_bytes_after_cleanup": 90489724928,
+          "newly_fetched_bytes": 5812694831,
+          "newly_fetched_files": 2,
+          "removed_bytes": 5812694831,
+          "removed_files": 2,
+          "retained": [],
+          "status": "complete"
+        },
+        "source_disk_budget": {
+          "free_bytes_after_publication": 84677017600,
+          "free_bytes_before": 90501746688,
+          "pending_source_bytes": 5812694831,
+          "reserve_bytes": 2000000000
+        },
+        "status": "published_verified"
+      },
+      {
+        "hub_commit": "59616c296efd62073051929cf0c51afb21341fa6",
+        "hub_parent_commit": "59ecb7d786b4f19f1f9f523e0d41ff58c91fea44",
+        "initial_missing_paths_before_publication": [
+          "bronze/geo/GSE191274/GSE191274_Raw_counts.txt.gz",
+          "bronze/geo/GSE152421/GSE152421_raw_counts.txt.gz",
+          "bronze/geo/GSE152421/GSE152421_processed_data.txt.gz",
+          "bronze/geo/GSE261305/GSE261305_RCC_files_Final.xlsx",
+          "bronze/geo/GSE261305/GSE261305_normalized.xls.gz",
+          "bronze/geo/GSE289159/GSE289159_GeneCounts_allSamples.txt.gz",
+          "bronze/geo/GSE309381/GSE309381_normalized_count.txt.gz",
+          "releases/2026-12-10-rare-disease-processed-originals/NOTICE.md",
+          "releases/2026-12-10-rare-disease-processed-originals/manifest.json",
+          "releases/2026-12-10-rare-disease-processed-originals/provenance.json"
+        ],
+        "manifest_sha256": "e73e7f922cdaad478531cbc2f75a6910ea2aa5e83302d45f0a31110b17d72540",
+        "release_id": "2026-12-10-rare-disease-processed-originals",
+        "source_cache_cleanup": {
+          "free_bytes_after_cleanup": 90489114624,
+          "newly_fetched_bytes": 19494824,
+          "newly_fetched_files": 7,
+          "removed_bytes": 19494824,
+          "removed_files": 7,
+          "retained": [],
+          "status": "complete"
+        },
+        "source_disk_budget": {
+          "free_bytes_after_publication": 90469605376,
+          "free_bytes_before": 90489724928,
+          "pending_source_bytes": 19494824,
+          "reserve_bytes": 2000000000
+        },
+        "status": "published_verified"
+      },
+      {
+        "hub_commit": "180305399685c9771dc034a34fcce368f3a018ed",
+        "hub_parent_commit": "59616c296efd62073051929cf0c51afb21341fa6",
+        "initial_missing_paths_before_publication": [
+          "bronze/geo/GSE152427/GSE152427_Matrix_Signal_Intensities.txt.gz",
+          "bronze/geo/GSE301386/GSE301386_RAW.tar",
+          "bronze/geo/GSE299394/GSE299394_Sample_bVals_detP.txt.gz",
+          "bronze/geo/GSE299394/GSE299394_RAW.tar",
+          "releases/2026-12-10-rare-disease-array-chromatin-originals/NOTICE.md",
+          "releases/2026-12-10-rare-disease-array-chromatin-originals/manifest.json",
+          "releases/2026-12-10-rare-disease-array-chromatin-originals/provenance.json"
+        ],
+        "manifest_sha256": "5cef0da56693f71b45e1fef304cb513af847bc55228299a1048492bb529e5b2f",
+        "release_id": "2026-12-10-rare-disease-array-chromatin-originals",
+        "source_cache_cleanup": {
+          "free_bytes_after_cleanup": 90469462016,
+          "newly_fetched_bytes": 1871191717,
+          "newly_fetched_files": 4,
+          "removed_bytes": 1871191717,
+          "removed_files": 4,
+          "retained": [],
+          "status": "complete"
+        },
+        "source_disk_budget": {
+          "free_bytes_after_publication": 88598261760,
+          "free_bytes_before": 90489114624,
+          "pending_source_bytes": 1871191717,
+          "reserve_bytes": 2000000000
+        },
+        "status": "published_verified"
+      },
+      {
+        "hub_commit": "b7ca2b84a6340b9285ff817bfac935eb16d864f3",
+        "hub_parent_commit": "180305399685c9771dc034a34fcce368f3a018ed",
+        "initial_missing_paths_before_publication": [
+          "bronze/geo/GSE289158/GSE289158_RAW.tar",
+          "releases/2026-12-10-kabuki-neural-chip-original/NOTICE.md",
+          "releases/2026-12-10-kabuki-neural-chip-original/manifest.json",
+          "releases/2026-12-10-kabuki-neural-chip-original/provenance.json"
+        ],
+        "manifest_sha256": "1d101c73cbb3e86759d16d41fac5f0b788b059c6f1d873f51180075e6f3874b7",
+        "release_id": "2026-12-10-kabuki-neural-chip-original",
+        "source_cache_cleanup": {
+          "free_bytes_after_cleanup": 90441826304,
+          "newly_fetched_bytes": 13139374080,
+          "newly_fetched_files": 1,
+          "removed_bytes": 13139374080,
+          "removed_files": 1,
+          "retained": [],
+          "status": "complete"
+        },
+        "source_disk_budget": {
+          "free_bytes_after_publication": 77302448128,
+          "free_bytes_before": 90469462016,
+          "pending_source_bytes": 13139374080,
+          "reserve_bytes": 2000000000
+        },
+        "status": "published_verified"
+      }
+    ],
+    "plan_sha256": "0a68b12d9d835e54d9b6db11dea1fd0326c9054d1b8e4b03f410030d3a0e6a98",
+    "receipt_sha256": "7fc60d17260d71750b1381701c357b27ff8afe9321e19b9ae2aa7538a66a1f93",
+    "registered_releases": 29,
+    "source_revision": "2774763f569f4fcfb0026cac12739c381834b149",
+    "status": "complete",
+    "status_counts": {
+      "already_published_verified": 21,
+      "published_verified": 4,
+      "remote_verified": 4
+    }
+  },
+  "immutable_independent_readback": {
+    "authentication": "public HfApi(token=False)",
+    "large_original_payload_redownloaded": false,
+    "original_bytes": 20842755452,
+    "original_files": 14,
+    "prefix_proofs_reused_without_repeating_first_three": true,
+    "release_count": 4,
+    "releases": [
+      {
+        "original_bytes": 5812694831,
+        "original_files": 2,
+        "release_id": "2026-12-10-methylation-matrices-wave7",
+        "remote_provenance_sha256": "6b360fc24e3b690b62a7fe456ccf2ebdf325204f58ca4ae5cf1c3ef3dd777cf6",
+        "remote_publisher_sha256": "1d93d8a647e15114994d63d8b5224ee43072bdac368eee85f448973a99dff0e1",
+        "remote_source_revision": "2774763f569f4fcfb0026cac12739c381834b149",
+        "status": "passed",
+        "verification_revision": "180305399685c9771dc034a34fcce368f3a018ed",
+        "verified_objects_including_manifest_and_provenance": 6
+      },
+      {
+        "original_bytes": 19494824,
+        "original_files": 7,
+        "release_id": "2026-12-10-rare-disease-processed-originals",
+        "remote_provenance_sha256": "dc9af3cd0361665fb97465443398abcbecc67164d8c5ef845392376fe7763070",
+        "remote_publisher_sha256": "1d93d8a647e15114994d63d8b5224ee43072bdac368eee85f448973a99dff0e1",
+        "remote_source_revision": "2774763f569f4fcfb0026cac12739c381834b149",
+        "status": "passed",
+        "verification_revision": "180305399685c9771dc034a34fcce368f3a018ed",
+        "verified_objects_including_manifest_and_provenance": 10
+      },
+      {
+        "original_bytes": 1871191717,
+        "original_files": 4,
+        "release_id": "2026-12-10-rare-disease-array-chromatin-originals",
+        "remote_provenance_sha256": "835c3ce47145156f7cfec0ba65d8a622e2e30036f3d4ee411ae108a5c7aa3408",
+        "remote_publisher_sha256": "1d93d8a647e15114994d63d8b5224ee43072bdac368eee85f448973a99dff0e1",
+        "remote_source_revision": "2774763f569f4fcfb0026cac12739c381834b149",
+        "status": "passed",
+        "verification_revision": "180305399685c9771dc034a34fcce368f3a018ed",
+        "verified_objects_including_manifest_and_provenance": 7
+      },
+      {
+        "original_bytes": 13139374080,
+        "original_files": 1,
+        "release_id": "2026-12-10-kabuki-neural-chip-original",
+        "remote_provenance_sha256": "d7bc8bf9b6264982000e43245a40ffa0bf786e814c1ff5f361cb4f380ebe3b1b",
+        "remote_publisher_sha256": "1d93d8a647e15114994d63d8b5224ee43072bdac368eee85f448973a99dff0e1",
+        "remote_source_revision": "2774763f569f4fcfb0026cac12739c381834b149",
+        "status": "passed",
+        "verification_revision": "b7ca2b84a6340b9285ff817bfac935eb16d864f3",
+        "verified_objects_including_manifest_and_provenance": 4
+      }
+    ],
+    "status": "passed",
+    "verified_objects_including_manifest_and_provenance": 27
+  },
+  "source_cache_cleanup": {
+    "interpretation": "Removed bytes are logical source-file lengths. Free-space observations are reported separately; this is not a physical reclamation or throughput/speedup benchmark.",
+    "measured_free_bytes_after_final_cleanup": 90441826304,
+    "measured_free_bytes_before_first_new_release": 90501746688,
+    "newly_fetched_bytes": 20842755452,
+    "newly_fetched_files": 14,
+    "release_count": 4,
+    "removed_files": 14,
+    "removed_logical_bytes": 20842755452,
+    "reserve_bytes_each_release": 2000000000,
+    "retained_files": 0,
+    "status": "complete"
+  },
+  "execution": {
+    "analysis_id": "4a5f85f9194e4395d632480c752a45684dd7f2353e1f6102c2cad8cec8ce807f",
+    "central_validation_status": "passed",
+    "execution_status": "partial",
+    "passed_cells": [
+      {
+        "adapter": "catalogue-metadata-audit",
+        "id": "a59e95d4a6a79d123c46dbc75e56fae89a3f04db44581fba383bbc8b5e8606ca",
+        "scope": "reference",
+        "stage": "CatalogueAudit",
+        "status": "passed"
+      },
+      {
+        "adapter": "t07-synthetic-native-receiving",
+        "id": "abd8055afce31b3428788a0e024838a99c8dacc2627c301f35da3ac9b1631ae0",
+        "scope": "engineering",
+        "stage": "T07Receiving",
+        "status": "passed"
+      }
+    ],
+    "registered_cells": 166,
+    "result_counts": {
+      "failed": 0,
+      "held": 164,
+      "passed": 2
+    },
+    "scientific_admission": false,
+    "source_revision": "2774763f569f4fcfb0026cac12739c381834b149"
+  },
+  "historical_repository_assurance": {
+    "checks": [
+      {
+        "app_id": 15368,
+        "completed_at": "2026-12-10T06:13:32Z",
+        "conclusion": "failure",
+        "details_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48485588898/job/148943526550",
+        "id": 148943526550,
+        "name": "Python SAST qualification / OpenGrep SAST (Python)",
+        "started_at": "2026-12-10T06:13:16Z",
+        "status": "completed"
+      },
+      {
+        "app_id": 15368,
+        "completed_at": "2026-12-10T06:13:52Z",
+        "conclusion": "failure",
+        "details_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48485588898/job/148943526436",
+        "id": 148943526436,
+        "name": "Universal repository health qualification",
+        "started_at": "2026-12-10T06:13:16Z",
+        "status": "completed"
+      },
+      {
+        "app_id": 15368,
+        "completed_at": "2026-12-10T06:13:38Z",
+        "conclusion": "success",
+        "details_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48485588898/job/148943526145",
+        "id": 148943526145,
+        "name": "Workflow security qualification",
+        "started_at": "2026-12-10T06:13:17Z",
+        "status": "completed"
+      }
+    ],
+    "conclusion": "failure",
+    "final_pr_baseline_comparison": {
+      "added_diagnostics": 0,
+      "markdown_base_diagnostics": 2629,
+      "markdown_head_diagnostics": 2629,
+      "removed_diagnostics": 0,
+      "sast_head_and_base_aggregate": {
+        "analysis_errors": 0,
+        "findings": 2,
+        "scanned_files": 2
+      },
+      "scope": "Final PR head62b05c9 versus base96ae0ae; not a fresh receiving-main log comparison"
+    },
+    "receiving_assurance_artifacts_downloaded": false,
+    "run_id": 48485588898
+  },
+  "original_receipt": {
+    "private_filename": "pr200-receiving-48485588281.json",
+    "bytes": 58606,
+    "sha256": "21c46235855683586d3409f71b8822b9b176dd46a6a7f520a82c8d4327411d20"
+  },
+  "interpretation": "Records actual previous-package receiving without modifying the original receipt or declaring current candidate publication complete. Prior assurance failures remain historical failures; the separately received PR198 remediation is not retroactive success.",
+  "scientific_admission": false,
+  "n1_admission": false
+}

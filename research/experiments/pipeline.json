@@ -251,6 +251,14 @@
       "mode": "publish",
       "owner_milestone": "T09.hf_publication",
       "consumer_stages": []
+    },
+    {
+      "id": "2026-12-10-methylation-processed-originals",
+      "manifest": "research/releases/2026-12-10-methylation-processed-originals/manifest.json",
+      "manifest_sha256": "104668b83a2808528dd2a41ca62ddf7a53107644754c33fd461436c768276baf",
+      "mode": "publish",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": []
     }
   ],
   "stages": [
@@ -638,7 +646,7 @@
         ],
         "model_rule": "No model weights, patients or runtime are selected by these draft baseline labels."
       },
-      "hold_reason": "The institutional determination for current use is received. Actual event/source bytes with source-specific processing authority, clinical QC, independent annotation and analysis-specific N1 remain required. Published V01 aggregates are not event-level extraction inputs."
+      "hold_reason": "The institutional determination for current use is received. The exact expanded 2018 CSV and distinct historical-layer service projection are available for V01.02 source QC under research/qualification/v01-eatlas-event-source-2026-12-10.json and their retained source terms. The unrecovered original October 2017 workbook is an artifact-specific gap that does not block QC of those received snapshots. Clinical source QC, independent event units, independently adjudicated annotation where extraction is used, method qualification and analysis-specific N1 remain required. Source-key containment and structural receiving do not supply those scientific decisions. Published V01 aggregates are not event-level extraction inputs; no V01 scientific input release or automatic consumer is activated."
     },
     {
       "id": "V02Linkage",

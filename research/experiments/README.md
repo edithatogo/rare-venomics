@@ -147,6 +147,31 @@ analysis stages. The source-disposition file records the remaining exact
 rights, bytes, selection and scientific gaps without a blanket local-runner,
 author-consent or institutional gate for eligible public storage.
 
+## 10 December — processed originals and V01 receiving
+
+The [source follow-up package](../qualification/source-followup-integration-2026-12-10.md)
+adds one registration, `2026-12-10-methylation-processed-originals`, to the
+29 existing releases. Its fourteen exact originals total 3,404,959,220 bytes:
+thirteen supplied matrices from ten existing accessions and one processed
+WGBS technical-reference table from GSE86832. Complete source SHA-256 and gzip
+checks are received in the [qualification record](../qualification/methylation-processed-originals-2026-12-10.json).
+The [manifest](../releases/2026-12-10-methylation-processed-originals/manifest.json)
+also preserves its notice and qualification metadata. It activates no scientific
+consumer; publication and immutable receiving remain separate outcomes.
+
+The canonical 29-accession list and every prior registration remain unchanged.
+GSE86832 is an additional technical source; its SuperSeries parent is not a new
+cohort. Existing raw archives retain their own release identities. The
+[received PR200 summary](../qualification/source-delivery-pr200-received-2026-12-10.json)
+records the previous package's actual four-release publication and read-back,
+including its historical assurance failure without retrospective relabelling.
+
+V01 separately receives a [pinned local source checker](../../scripts/v01_source_receive.py)
+and [actual structural result](../qualification/v01-source-receiver-2026-12-10.json)
+for the expanded 2018 CSV and distinct historical service projection. This
+adds no V01 scientific input release. Source identifiers and narratives are
+absent from its output; clinical QC, independent event units and N1 remain open.
+
 ## Engineering N0/N1 and acceptance
 
 **N0 question:** can the existing manifest publisher, named-artifact receiver,
