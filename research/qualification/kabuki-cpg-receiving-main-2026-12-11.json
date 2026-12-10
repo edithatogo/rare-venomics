@@ -1,0 +1,444 @@
+{
+  "schema_version": 1,
+  "status": "merged_package_acceptance_and_receiving_reconciled",
+  "package_id": "WP-KABUKI-CPG-01",
+  "scope": "Reobserve the completed Kabuki CpG package's PR206 acceptance and exact receiving-main evidence for the owner's explicitly requested Conductor bookkeeping update. This record does not accept a new scientific analysis or a later bookkeeping candidate.",
+  "repository": "edithatogo/rare-venomics",
+  "acceptance": {
+    "source": "https://github.com/edithatogo/rare-venomics/pull/206",
+    "pull_request": 206,
+    "merged": true,
+    "merged_at_utc": "2026-12-10T14:30:51Z",
+    "accepted_head_sha": "d570fbb91eae4138b54c66fd1332a06d8701f44f",
+    "accepted_base_sha": "fc490de0f6a4613c6054d0c229c7210fb85914f9",
+    "reviewed_synthetic_merge": "44e54357f9df43e9e3856aa274b551696c2b2f3f",
+    "reviewed_merge_tree": "6ec8c5c0b9588d06b4919e180bd774c5f21a9167",
+    "head_tree": "6ec8c5c0b9588d06b4919e180bd774c5f21a9167",
+    "candidate_strict_run": {
+      "id": 48566881097,
+      "name": "Strict CI",
+      "event": "pull_request",
+      "path": ".github/workflows/ci.yml",
+      "head_sha": "d570fbb91eae4138b54c66fd1332a06d8701f44f",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48566881097",
+      "run_attempt": 1,
+      "created_at": "2026-12-10T14:21:58Z",
+      "updated_at": "2026-12-10T14:28:11Z"
+    },
+    "candidate_strict_artifact_provider_metadata": {
+      "id": 16416401864,
+      "name": "strict-verification-44e54357f9df43e9e3856aa274b551696c2b2f3f",
+      "size_in_bytes": 299903,
+      "digest": "sha256:d5d5c0fc68717810bc5bf400db36c312fd59ca4fd6fdfc2c0148ca3d4124fd15",
+      "expired": false,
+      "created_at": "2026-12-10T14:28:07Z",
+      "expires_at": "2026-12-24T14:28:06Z",
+      "workflow_run": {
+        "id": 48566881097,
+        "repository_id": 1467227964,
+        "head_repository_id": 1467227964,
+        "head_branch": "science/kabuki-cpg-completion-20261210",
+        "head_sha": "d570fbb91eae4138b54c66fd1332a06d8701f44f"
+      }
+    },
+    "checks": [
+      {
+        "id": 149229271709,
+        "name": "codecov/patch",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "d570fbb91eae4138b54c66fd1332a06d8701f44f",
+        "url": "https://github.com/edithatogo/rare-venomics/runs/149229271709",
+        "completed_at": "2026-12-10T14:29:16Z"
+      },
+      {
+        "id": 149223979913,
+        "name": "Python SAST qualification / OpenGrep SAST (Python)",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "d570fbb91eae4138b54c66fd1332a06d8701f44f",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48566881609/job/149223979913",
+        "completed_at": "2026-12-10T14:22:27Z"
+      },
+      {
+        "id": 149223979520,
+        "name": "Universal repository health qualification",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "d570fbb91eae4138b54c66fd1332a06d8701f44f",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48566881609/job/149223979520",
+        "completed_at": "2026-12-10T14:22:49Z"
+      },
+      {
+        "id": 149223978956,
+        "name": "Workflow security qualification",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "d570fbb91eae4138b54c66fd1332a06d8701f44f",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48566881609/job/149223978956",
+        "completed_at": "2026-12-10T14:22:17Z"
+      },
+      {
+        "id": 149223977030,
+        "name": "strict-verification",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "d570fbb91eae4138b54c66fd1332a06d8701f44f",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48566881097/job/149223977030",
+        "completed_at": "2026-12-10T14:28:11Z"
+      },
+      {
+        "id": 149223976720,
+        "name": "privacy-and-secrets",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "d570fbb91eae4138b54c66fd1332a06d8701f44f",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48566881097/job/149223976720",
+        "completed_at": "2026-12-10T14:22:35Z"
+      },
+      {
+        "id": 149223976020,
+        "name": "dependency-review",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "d570fbb91eae4138b54c66fd1332a06d8701f44f",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48566881097/job/149223976020",
+        "completed_at": "2026-12-10T14:22:19Z"
+      }
+    ],
+    "successful_checks": 7,
+    "legacy_status_contexts": [],
+    "local_native_hook_commit_reported_in_merged_PR": "50aeeb4d9bac6699bfd60cc260afdf58ba7bfa75"
+  },
+  "receiving": {
+    "commit": "98cbcbd768c1ce62edde1b8490f603f2cdfac888",
+    "tree": "6ec8c5c0b9588d06b4919e180bd774c5f21a9167",
+    "parents": [
+      "fc490de0f6a4613c6054d0c229c7210fb85914f9",
+      "d570fbb91eae4138b54c66fd1332a06d8701f44f"
+    ],
+    "changed_paths_from_first_parent": 10,
+    "current_main_at_observation": "98cbcbd768c1ce62edde1b8490f603f2cdfac888",
+    "receiving_commit_is_current_main": true,
+    "tree_matches_accepted_candidate": true,
+    "run": {
+      "id": 48568707192,
+      "name": "Strict CI",
+      "event": "push",
+      "path": ".github/workflows/ci.yml",
+      "head_sha": "98cbcbd768c1ce62edde1b8490f603f2cdfac888",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48568707192",
+      "run_attempt": 1,
+      "created_at": "2026-12-10T14:30:55Z",
+      "updated_at": "2026-12-10T14:35:58Z"
+    },
+    "checks": [
+      {
+        "id": 149234311614,
+        "name": "hosted-estate",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "98cbcbd768c1ce62edde1b8490f603f2cdfac888",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48568707026/job/149234311614",
+        "completed_at": "2026-12-10T14:36:30Z"
+      },
+      {
+        "id": 149234311403,
+        "name": "hosted-pipeline",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "98cbcbd768c1ce62edde1b8490f603f2cdfac888",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48568707026/job/149234311403",
+        "completed_at": "2026-12-10T14:39:25Z"
+      },
+      {
+        "id": 149234311272,
+        "name": "hosted-v01",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "98cbcbd768c1ce62edde1b8490f603f2cdfac888",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48568707026/job/149234311272",
+        "completed_at": "2026-12-10T14:36:29Z"
+      },
+      {
+        "id": 149230492851,
+        "name": "dependency-review",
+        "status": "completed",
+        "conclusion": "skipped",
+        "head_sha": "98cbcbd768c1ce62edde1b8490f603f2cdfac888",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48568707192/job/149230492851",
+        "completed_at": "2026-12-10T14:30:56Z"
+      },
+      {
+        "id": 149230491028,
+        "name": "Workflow security qualification",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "98cbcbd768c1ce62edde1b8490f603f2cdfac888",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48568707601/job/149230491028",
+        "completed_at": "2026-12-10T14:31:15Z"
+      },
+      {
+        "id": 149230491013,
+        "name": "Python SAST qualification / OpenGrep SAST (Python)",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "98cbcbd768c1ce62edde1b8490f603f2cdfac888",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48568707601/job/149230491013",
+        "completed_at": "2026-12-10T14:31:22Z"
+      },
+      {
+        "id": 149230490838,
+        "name": "publish",
+        "status": "completed",
+        "conclusion": "skipped",
+        "head_sha": "98cbcbd768c1ce62edde1b8490f603f2cdfac888",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48568707026/job/149230490838",
+        "completed_at": "2026-12-10T14:30:56Z"
+      },
+      {
+        "id": 149230490241,
+        "name": "Universal repository health qualification",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "98cbcbd768c1ce62edde1b8490f603f2cdfac888",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48568707601/job/149230490241",
+        "completed_at": "2026-12-10T14:31:41Z"
+      },
+      {
+        "id": 149230489502,
+        "name": "privacy-and-secrets",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "98cbcbd768c1ce62edde1b8490f603f2cdfac888",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48568707192/job/149230489502",
+        "completed_at": "2026-12-10T14:31:25Z"
+      },
+      {
+        "id": 149230488818,
+        "name": "strict-verification",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "98cbcbd768c1ce62edde1b8490f603f2cdfac888",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48568707192/job/149230488818",
+        "completed_at": "2026-12-10T14:35:57Z"
+      },
+      {
+        "id": 149230487661,
+        "name": "strict-gate",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "98cbcbd768c1ce62edde1b8490f603f2cdfac888",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48568707026/job/149230487661",
+        "completed_at": "2026-12-10T14:36:09Z"
+      },
+      {
+        "id": 149230487131,
+        "name": "analysis",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "98cbcbd768c1ce62edde1b8490f603f2cdfac888",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48568707012/job/149230487131",
+        "completed_at": "2026-12-10T14:31:37Z"
+      }
+    ],
+    "successful_checks": 10,
+    "expected_skipped_checks": 2,
+    "push_workflows": [
+      {
+        "id": 48568707012,
+        "name": "Scorecard supply-chain security",
+        "event": "push",
+        "path": ".github/workflows/scorecard.yml",
+        "head_sha": "98cbcbd768c1ce62edde1b8490f603f2cdfac888",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48568707012",
+        "run_attempt": 1,
+        "created_at": "2026-12-10T14:30:55Z",
+        "updated_at": "2026-12-10T14:31:38Z"
+      },
+      {
+        "id": 48568707601,
+        "name": "Repository assurance qualification",
+        "event": "push",
+        "path": ".github/workflows/repository-assurance.yml",
+        "head_sha": "98cbcbd768c1ce62edde1b8490f603f2cdfac888",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48568707601",
+        "run_attempt": 1,
+        "created_at": "2026-12-10T14:30:55Z",
+        "updated_at": "2026-12-10T14:31:42Z"
+      },
+      {
+        "id": 48568707192,
+        "name": "Strict CI",
+        "event": "push",
+        "path": ".github/workflows/ci.yml",
+        "head_sha": "98cbcbd768c1ce62edde1b8490f603f2cdfac888",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48568707192",
+        "run_attempt": 1,
+        "created_at": "2026-12-10T14:30:55Z",
+        "updated_at": "2026-12-10T14:35:58Z"
+      },
+      {
+        "id": 48568707026,
+        "name": "Publish reviewed medallion release",
+        "event": "push",
+        "path": ".github/workflows/publish-hf.yml",
+        "head_sha": "98cbcbd768c1ce62edde1b8490f603f2cdfac888",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48568707026",
+        "run_attempt": 1,
+        "created_at": "2026-12-10T14:30:55Z",
+        "updated_at": "2026-12-10T14:39:25Z"
+      }
+    ],
+    "successful_push_workflows": 4,
+    "artifact_provider_metadata": {
+      "id": 16417520543,
+      "name": "strict-verification-98cbcbd768c1ce62edde1b8490f603f2cdfac888",
+      "size_in_bytes": 297891,
+      "digest": "sha256:00aab3ff67f96c3fb88696ee4990a0351aa91278822f1c7fd15afedc94bd25b4",
+      "expired": false,
+      "created_at": "2026-12-10T14:35:51Z",
+      "expires_at": "2026-12-24T14:35:49Z",
+      "workflow_run": {
+        "id": 48568707192,
+        "repository_id": 1467227964,
+        "head_repository_id": 1467227964,
+        "head_branch": "main",
+        "head_sha": "98cbcbd768c1ce62edde1b8490f603f2cdfac888"
+      }
+    },
+    "legacy_status_contexts": [
+      {
+        "context": "codecov/patch",
+        "state": "success",
+        "target_url": "https://app.codecov.io/gh/edithatogo/rare-venomics/commit/98cbcbd768c1ce62edde1b8490f603f2cdfac888",
+        "created_at": "2026-12-10T14:36:19Z"
+      }
+    ],
+    "changed_blobs": [
+      {
+        "path": "conductor/dependencies.json",
+        "git_blob_sha": "4a304dda320403af909220ed524940739c493f54",
+        "status": "modified"
+      },
+      {
+        "path": "conductor/tracks/t02-kabuki/index.md",
+        "git_blob_sha": "ebc502b058464cee894910676760dab2d480cd55",
+        "status": "modified"
+      },
+      {
+        "path": "conductor/tracks/t02-kabuki/metadata.json",
+        "git_blob_sha": "0a515f624cefcfbf54a61c57568cde8a6cbddfd4",
+        "status": "modified"
+      },
+      {
+        "path": "conductor/tracks/t02-kabuki/plan.md",
+        "git_blob_sha": "c1d29808cabe96f5aa470e24d9cff1daa3214827",
+        "status": "modified"
+      },
+      {
+        "path": "conductor/tracks/t02-kabuki/spec.md",
+        "git_blob_sha": "a033a5d46214e4e5abaaa44abbf2c2e7a90c8de2",
+        "status": "modified"
+      },
+      {
+        "path": "conductor/tracks/t07-backend-qualification/n1.md",
+        "git_blob_sha": "490b818ac26ee84fe7ba3da0233a7750d7ffea1f",
+        "status": "modified"
+      },
+      {
+        "path": "conductor/work-packages.json",
+        "git_blob_sha": "c9779772a573698571db7852ad8b03fd25da0cc7",
+        "status": "modified"
+      },
+      {
+        "path": "research/qualification/kabuki-cpg-completion-2026-12-10.json",
+        "git_blob_sha": "763d8fa7e659c57afbab777620760188ffcdb273",
+        "status": "added"
+      },
+      {
+        "path": "research/qualification/kabuki-cpg-completion-2026-12-10.md",
+        "git_blob_sha": "b03143a884cefef3ac20f6abf69aad5ef0c0d6ef",
+        "status": "added"
+      },
+      {
+        "path": "research/qualification/work-package-pilot-2026-12-10/receiving-main-reconciliation-2026-12-10.json",
+        "git_blob_sha": "bb59f183a296da49a473c3fabf9b5514bdebadc2",
+        "status": "added"
+      }
+    ],
+    "strict_checks_reported_in_merged_PR": 44
+  },
+  "expected_skips": {
+    "dependency-review": {
+      "event": "push",
+      "condition": "github.event_name == 'pull_request'",
+      "source": "https://github.com/edithatogo/rare-venomics/blob/98cbcbd768c1ce62edde1b8490f603f2cdfac888/.github/workflows/ci.yml",
+      "interpretation": "The job is defined only for pull_request events; this receiving run is push. PR206 dependency review separately passed."
+    },
+    "publish": {
+      "event": "push",
+      "condition": "github.event_name == 'workflow_dispatch' && github.repository == 'edithatogo/rare-venomics' && github.ref == 'refs/heads/main' && (inputs.target == 'macos-arm64' || inputs.target == 'windows-x64' || inputs.target == 'linux-x64') && (inputs.release == '2026-11-22' || inputs.release == '2026-11-25-v01')",
+      "source": "https://github.com/edithatogo/rare-venomics/blob/98cbcbd768c1ce62edde1b8490f603f2cdfac888/.github/workflows/publish-hf.yml",
+      "interpretation": "Manual-dispatch-only publishing was not requested by this push. The three hosted dependent integration jobs passed."
+    }
+  },
+  "recorded_package_before_update": {
+    "status": "review",
+    "pull_request": null,
+    "execution_evidence": [
+      {
+        "kind": "execution",
+        "path": "research/qualification/kabuki-cpg-completion-2026-12-10.json",
+        "sha256": "ac79f9c9486bad98ccb956e7e3f1f68529e8ae8dfb6118cfccede987ade6fa89",
+        "source_sha": "fc490de0f6a4613c6054d0c229c7210fb85914f9"
+      }
+    ]
+  },
+  "milestone_scope": {
+    "source": "conductor/dependencies.json",
+    "milestone_count": 62,
+    "prerequisite_edge_count": 101,
+    "T02_ready": "complete",
+    "T02_results": "in_progress",
+    "required_preservation": "Broader T02.results remains in_progress. Package closure does not change any milestone status, scientific protocol, output, data or downstream admission."
+  },
+  "source_observation_urls": [
+    "https://api.github.com/repos/edithatogo/rare-venomics/commits/main",
+    "https://api.github.com/repos/edithatogo/rare-venomics/pulls/206",
+    "https://api.github.com/repos/edithatogo/rare-venomics/commits/d570fbb91eae4138b54c66fd1332a06d8701f44f",
+    "https://api.github.com/repos/edithatogo/rare-venomics/commits/44e54357f9df43e9e3856aa274b551696c2b2f3f",
+    "https://api.github.com/repos/edithatogo/rare-venomics/commits/d570fbb91eae4138b54c66fd1332a06d8701f44f/check-runs?per_page=100",
+    "https://api.github.com/repos/edithatogo/rare-venomics/commits/98cbcbd768c1ce62edde1b8490f603f2cdfac888/check-runs?per_page=100",
+    "https://api.github.com/repos/edithatogo/rare-venomics/actions/runs?head_sha=98cbcbd768c1ce62edde1b8490f603f2cdfac888&event=push&per_page=100",
+    "https://api.github.com/repos/edithatogo/rare-venomics/actions/runs/48568707192/artifacts?per_page=100",
+    "https://api.github.com/repos/edithatogo/rare-venomics/actions/runs/48566881097/artifacts?per_page=100",
+    "https://api.github.com/repos/edithatogo/rare-venomics/commits/98cbcbd768c1ce62edde1b8490f603f2cdfac888/status"
+  ],
+  "limitations": [
+    "Run/check conclusions and archive digests are reobserved provider metadata. This observation did not download or independently rehash the historical artifact ZIPs and did not replay a historical workflow.",
+    "The PR's reported local native-hook commit and 44-check count are explicitly attributed to the merged PR. The current candidate still requires its own applicable gates.",
+    "An empty PR legacy-status collection has GitHub's default aggregate pending state; it is not an outstanding registered status context. The current-main legacy Codecov patch context was separately observed successful.",
+    "No repository writes, workflow reruns, fits, scientific decisions, external communications or new publication were performed by this read-only receiving observation."
+  ],
+  "observed_at_utc": "2026-12-10T20:19:01.285811+00:00",
+  "observed_at_aest": "2026-12-11T06:19:01.286234+10:00",
+  "observed_source_file_sha256": {
+    ".github/workflows/ci.yml": "4330968de23a8b8dea2410df356e5a2f7220b5e13f645ccd9b20c3ff81f06bb5",
+    ".github/workflows/publish-hf.yml": "eda0882435d8127aadbece0bee1c2510ae42d0c5eec4b687530fc6560eee385e",
+    "conductor/work-packages.json": "191cb9f031a48f0afb5904f797b6faaa9e4b8cac84dd4b3016866f6565c6e670",
+    "conductor/context-engine.json": "7c017345ce15b2041a01c30fffa79eea5e68be2f1ff607cef3ed9a150ac27999"
+  }
+}
