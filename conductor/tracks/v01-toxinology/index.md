@@ -32,3 +32,7 @@ cross-stream [T06](../t06-toxin/index.md). Shared tools are used only for
 applicable contracts; separate datasets, methods, governance and publication
 decisions. V01 machine-readable milestones are appended in the shared dependency
 registry; no rare-disease milestone changed.
+
+### Independent source acquisition — 11 December 2026
+
+The [integrated V01/V02/T06 source package](../../../research/qualification/venomics-source-expansion-2026-12-11/README.md) records selected actual originals, specific remaining access needs and separate aggregate/event admission.

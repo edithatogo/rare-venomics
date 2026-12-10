@@ -490,3 +490,7 @@ source-access/permission and code-licence limitations. Clinical event/outcome
 validity, person/event deduplication, independent annotation, N1 and scientific
 admission remain open. No public event mirror, clinical effect fit or new general
 current-use permission follows from structural receiving.
+
+## 11 December 2026 independent-stream source expansion
+
+[WP-VENOMICS-SOURCES-01](../../../research/qualification/venomics-source-expansion-2026-12-11/README.md) acquires the corrected public 116-patient longitudinal dataset and published AVIP aggregate tables, with rights, privacy, version and whole-file provenance. Current AIHW 2026 workbook links are identified but both actual requests returned HTTP 403. Existing acquired eAtlas public subsets can enter their scoped QC without waiting for the distinct original 2017 workbook. Hospital/retrieval/lifesaving microdata and unreleased forecast inputs still require specific custodian access. No scientific admission follows from preservation.

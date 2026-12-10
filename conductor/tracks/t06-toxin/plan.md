@@ -577,3 +577,7 @@ resolver for one-load aggregate replay of qualified simple rows, explicit source
 identity and literal-only holds; existing single-call scope remains unchanged.
 Actual replay and receiving gates required; all parent milestones and clinical
 prerequisites remain open, HF publication held.
+
+## 11 December 2026 independent existing host-response stream
+
+[WP-VENOMICS-SOURCES-01](../../../research/qualification/venomics-source-expansion-2026-12-11/README.md) receives 14 original processed-observation/metadata files from four further public GEO studies. Independent response analyses use `T06.host_response_admission` and `T06.host_response_results`; unrelated completion of every PGx source is not required. Retain cell, mouse, human-donor and allergy/immunotherapy distinctions, repeated donors and batch confounding. Existing VenomSeq, skin and urinary-proteomics sources are reused. Qualified joint germline/exposure/outcome data remain absent; no genetic susceptibility inference or newly frozen N1 is asserted.

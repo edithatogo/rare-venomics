@@ -65,11 +65,13 @@ Current delivery policy is in [workflow.md](workflow.md), domain rules in
   records the available evidence, source corrections and a decision to narrow
   source work while holding the proposed clinical comparison. The bounded
   metadata replay and assessment are [accepted and
-  archived](archive/v02_source_feasibility_20261129/index.md). Animal evidence
-  and clinical association analyses remain unadmitted.
-- **Cross-stream:** existing [T06](tracks/t06-toxin/index.md) retains human-host
-  susceptibility, conditional on separately admissible host, exposure and
-  response data. All three streams use the same repository and shared tooling.
+  archived](archive/v02_source_feasibility_20261129/index.md). Animal evidence and clinical association analyses remain unadmitted. The
+  11 December direction adds independent `V02.animal_results` alongside the
+  existing linked clinical endpoint.
+- **Cross-stream:** existing [T06](tracks/t06-toxin/index.md) now also owns independent
+  host-response results. Genetic susceptibility remains conditional on
+  separately admissible linked genotype, exposure and response data. The
+  independent streams retain shared tooling and explicitly qualified links.
 - **Shared:** T00 governance, T08 catalogue, T09 data releases, existing
   ontology, literature, method and publication controls. Shared infrastructure
   is not shared biological replication. No new Conductor installation or
@@ -84,8 +86,8 @@ the actual Trusted Publisher job; see the [8 December
 receipt](../research/qualification/hf-trusted-publisher-2026-12-08/README.md).
 The earlier credential failure remains historical evidence in the [accepted
 implementation/preflight
-correction](archive/v01_publication_preflight_20261127/index.md). Original
-clinical data access and inference are held. See the [acquisition and release
+correction](archive/v01_publication_preflight_20261127/index.md). The acquired public subsets can enter scoped clinical QC; unreleased originals
+and scientific inference retain their own holds. See the [acquisition and release
 record](tracks/v01-toxinology/acquisition.md).
 
 ## Execution rule
@@ -109,3 +111,14 @@ catalogue context; the consuming scientific track evaluates any predictive or
 interpretive benefit. Optional ontologies and knowledgebases do not become
 universal prerequisites, and disease annotations do not become observed
 participant phenotypes.
+
+## 11 December — independent source and analysis routes
+
+The owner authorises independent V01, V02 and T06 streams plus linked studies.
+The [source expansion package](../research/qualification/venomics-source-expansion-2026-12-11/README.md)
+records exact source acquisition, rights, remaining access requirements and
+separate publication outcomes. Independent aggregate, animal and host-response
+results have applicable admission milestones in the existing dependency graph.
+The original joint V01/V02 question and conditional genetic-susceptibility
+question retain their linked evidence requirements. Source preservation does
+not trigger scientific execution.

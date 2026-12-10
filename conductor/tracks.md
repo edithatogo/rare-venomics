@@ -188,6 +188,18 @@ Recorded status: conditional.
 
 Prerequisites: `T06.pgx_benchmark`.
 
+## `T06.host_response_admission`
+
+Recorded status: pending.
+
+Prerequisites: `T00.context`, `T00.hosted_ci`.
+
+## `T06.host_response_results`
+
+Recorded status: planned.
+
+Prerequisites: `T06.host_response_admission`.
+
 ## `T06.pgx_benchmark`
 
 Recorded status: conditional.
@@ -297,11 +309,23 @@ Recorded status: complete.
 Prerequisites: `T00.hosted_ci`, `T01.initial_intake`,
 `T09.metadata_publication`.
 
+## `V01.aggregate_admission`
+
+Recorded status: pending.
+
+Prerequisites: `T00.hosted_ci`, `V01.institutional`.
+
+## `V01.aggregate_results`
+
+Recorded status: planned.
+
+Prerequisites: `V01.aggregate_admission`.
+
 ## `V01.clinical_source_qc`
 
 Recorded status: pending.
 
-Prerequisites: `V01.event_source_bytes`.
+Prerequisites: `V01.public_subset_bytes`.
 
 ## `V01.event_source_bytes`
 
@@ -352,6 +376,12 @@ Recorded status: pending.
 
 Prerequisites: `T00.hosted_ci`, `V01.clinical_source_qc`, `V01.institutional`.
 
+## `V01.public_subset_bytes`
+
+Recorded status: complete.
+
+Prerequisites: `T00.context`.
+
 ## `V01.results`
 
 Recorded status: planned.
@@ -372,9 +402,21 @@ Prerequisites: `T00.hosted_ci`, `V01.institutional`, `V01.model_successor`.
 
 ## `V02.animal_evidence`
 
-Recorded status: pending.
+Recorded status: in_progress.
 
 Prerequisites: `V02.source_feasibility`.
+
+## `V02.animal_n1_admission`
+
+Recorded status: pending.
+
+Prerequisites: `T00.hosted_ci`, `V02.animal_evidence`.
+
+## `V02.animal_results`
+
+Recorded status: planned.
+
+Prerequisites: `V02.animal_n1_admission`.
 
 ## `V02.results`
 

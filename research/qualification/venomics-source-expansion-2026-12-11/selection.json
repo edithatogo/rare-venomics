@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "observed_date": "2026-12-11",
+  "repository_base": "97cdfe1d05c004f2b516219c934961b84e823315",
+  "sources": [
+    {
+      "source_id": "v01-avip-2025-published-tables",
+      "owner": "V01",
+      "original_objects_selected": 2,
+      "source_doi": "10.1371/journal.pntd.0013763",
+      "release_id": "2026-12-11-v01-public-sources",
+      "scientific_admission": false
+    },
+    {
+      "source_id": "v01-ncsbc-zenodo-24753265-v2",
+      "owner": "V01",
+      "original_objects_selected": 11,
+      "source_doi": "10.5281/zenodo.24753265",
+      "release_id": "2026-12-11-v01-public-sources",
+      "scientific_admission": false
+    },
+    {
+      "source_id": "morbakka",
+      "owner": "V02",
+      "original_objects_selected": 5,
+      "source_accession": "GCA_003991215.1 / PRJNA494059 / SAMN10219777",
+      "release_id": "2026-12-11-v02-animal-originals",
+      "scientific_admission": false,
+      "unit_limit": "One reference assembly; 4538 FASTA records are scaffolds, not independent animals. Existing project developmental samples include pooling. No patient linkage."
+    },
+    {
+      "source_id": "alatina-transcriptome",
+      "owner": "V02",
+      "original_objects_selected": 1,
+      "source_accession": "GEUJ01000000 / PRJNA312373",
+      "release_id": "2026-12-11-v02-animal-originals",
+      "scientific_admission": false,
+      "unit_limit": "31737 FASTA sequences are assembled transcripts. Four adult tissues derive from one female; larval pool from different females. Do not count tissues/transcripts as independent animals. No patient linkage."
+    },
+    {
+      "source_id": "alatina-supplements",
+      "owner": "V02",
+      "original_objects_selected": 10,
+      "source_accession": "10.1186/s12864-016-2944-3",
+      "release_id": "2026-12-11-v02-animal-originals",
+      "scientific_admission": false,
+      "unit_limit": "Same study/material as GEUJ01 assembly, not a new biological cohort. MOESM2 original.xls is TSV bytes; preserve as supplied and do not use suffix alone for parsing."
+    },
+    {
+      "source_id": "bothrops-pairs",
+      "owner": "V02",
+      "original_objects_selected": 4,
+      "source_accession": "10.1371/journal.pntd.0008299 / PMC7302866.1",
+      "release_id": "2026-12-11-v02-animal-originals",
+      "scientific_admission": false,
+      "unit_limit": "14 selected linked snake/patient pairs, plus a captive-snake venom control whose unit is unresolved; repeat technical measurements are not independent pairs. No paired animal genomes, host genotype or measured delivered dose. Clinical Table1 is in JATS; S1/S2 are molecular tables. Publication intake is not scientific admission. Article prose describes pooled captive-snake control venom, but Figure 3 caption describes a single captive specimen. Retain this source inconsistency; control biological unit is unresolved until scientific qualification."
+    },
+    {
+      "source_id": "chironex-proteome",
+      "owner": "V02",
+      "original_objects_selected": 8,
+      "source_accession": "10.1371/journal.pone.0047866 / PMC3517583.1",
+      "release_id": "2026-12-11-v02-animal-originals",
+      "scientific_admission": false,
+      "unit_limit": "One mature Chironex fleckeri specimen captured near Weipa, Queensland, according to original Methods. 61 records in supplied search FASTA are protein records, not animals. Processed identifications, not instrument raw spectra. No replicated between-animal or linked patient study."
+    },
+    {
+      "source_id": "alatina-genome",
+      "owner": "V02",
+      "original_objects_selected": 5,
+      "source_accession": "GCA_008930755.2 / PRJNA421156 / SAMN08133470 / isolate RG_05287",
+      "release_id": "2026-12-11-v02-animal-originals",
+      "scientific_admission": false,
+      "unit_limit": "One reference assembly;2005718 scaffold records are not independent animals. Distinct project from PRJNA312373; do not infer shared specimen. Provider scaffoldN50=919bp and extremely fragmented assembly require QC before structural/gene-content comparison. Provider FCS report preserved. No clinical linkage."
+    },
+    {
+      "source_id": "GSE248215",
+      "owner": "T06",
+      "original_objects_selected": 4,
+      "release_id": "2026-12-11-t06-response-originals",
+      "scientific_admission": false
+    },
+    {
+      "source_id": "GSE287744",
+      "owner": "T06",
+      "original_objects_selected": 3,
+      "release_id": "2026-12-11-t06-response-originals",
+      "scientific_admission": false
+    },
+    {
+      "source_id": "GSE334138",
+      "owner": "T06",
+      "original_objects_selected": 4,
+      "release_id": "2026-12-11-t06-response-originals",
+      "scientific_admission": false
+    },
+    {
+      "source_id": "GSE92866",
+      "owner": "T06",
+      "original_objects_selected": 3,
+      "release_id": "2026-12-11-t06-response-originals",
+      "scientific_admission": false
+    }
+  ],
+  "registered_releases": [
+    {
+      "id": "2026-12-11-venomics-notices",
+      "manifest": "research/releases/2026-12-11-venomics-notices/manifest.json",
+      "manifest_sha256": "53680661f7588529e8c812b126bcab6c77b3cf30ef5343d0dec738b445f62c99",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-11-v01-public-sources",
+      "manifest": "research/releases/2026-12-11-v01-public-sources/manifest.json",
+      "manifest_sha256": "76c3d3cd6333f6474995ef6455f12857960b54f64fbfa9a2d5437f5cc22f3ee1",
+      "owner_milestone": "V01.source_metadata",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-11-v02-animal-originals",
+      "manifest": "research/releases/2026-12-11-v02-animal-originals/manifest.json",
+      "manifest_sha256": "23fe41d1bcea192b4caa42b92a45262a4dd2e16420f06fd377ff4fef16bf1864",
+      "owner_milestone": "V02.animal_evidence",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-11-t06-response-originals",
+      "manifest": "research/releases/2026-12-11-t06-response-originals/manifest.json",
+      "manifest_sha256": "4c225a0a4711d1bbc32586b1201c8415ade81b34b3e136a953a6ae317039411a",
+      "owner_milestone": "T06.toxicology_sources",
+      "consumer_stages": [],
+      "mode": "publish"
+    }
+  ],
+  "selected_original_objects": 60,
+  "selected_original_bytes": 932953976,
+  "scientific_admission": false,
+  "scientific_fits_executed": false,
+  "hub_publication_observed": false,
+  "publication_route": "Existing publish-hf.yml after exact protected-main Strict and immutable read-back",
+  "reuse": "Existing VenomSeq, skin, PLOS2024 proteomics, CPIC, AIHW2021-22 and eAtlas acquisition receipts are preserved; no duplicate source releases"
+}

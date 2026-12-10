@@ -433,3 +433,7 @@ accelerator outputs trigger themselves. A new optional consumer or release
 requires its existing owner's bounded implementation/review. The normalized
 retrospective CPU receipt is a proposed retention object, not an observed new
 Hub release.
+
+## 11 December 2026 acquisition batch
+
+The [independent-stream source package](../qualification/venomics-source-expansion-2026-12-11/README.md) registers four releases: dataset-card/licence notices first, followed by V01 public clinical/aggregate originals, V02 animal originals and T06 existing-response originals. All use the existing exact-source allowlist, no-redirect transfer, byte/hash validation, trusted-main publication and immutable read-back. All new `consumer_stages` lists are empty: preservation never runs a downloaded source script or admits a scientific analysis. Independent stream readiness lives in Conductor; any future joint consumer must name its linkage basis and shared frozen question.
