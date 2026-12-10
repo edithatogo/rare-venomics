@@ -1,0 +1,101 @@
+{
+  "status": "passed",
+  "checks": 12,
+  "elapsed_seconds": 0.336213,
+  "started_unix_seconds": 1796890565.6001709,
+  "python": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]",
+  "production_contract_sha256": "803838a8f8e37d12ae379baf7c5b0f0d535f0acdfae247a72d012c0a4630306c",
+  "candidate_code_sha256": "eab86755d4331f46c9fe7ae03df3815228d58e115ae1bd10ffac0601e7838bb4",
+  "input_scope": "Independently generated invented full-shape 1081x51 and 265x48 CSVs only; no real event data read. Per-case fixture hashes/size pins are separately fixed before invoking the API. Fixture receipt has a distinct invented identity.",
+  "results": [
+    {
+      "check": "independent_full_shape_positive_and_cli_output_suppression",
+      "outcome": "passed",
+      "seconds": 0.141009,
+      "detail": {
+        "api_and_cli": "passed",
+        "rows": [
+          1081,
+          265
+        ],
+        "fields": [
+          51,
+          48
+        ],
+        "multiline_and_cp1252_literals": "invented only; accepted without disclosure",
+        "source_receipt_identity": "distinct invented-fixture digest"
+      }
+    },
+    {
+      "check": "replacement_contract_cannot_replace_independent_pin",
+      "outcome": "passed",
+      "seconds": 0.00577,
+      "detail": "local artifact identity check failed"
+    },
+    {
+      "check": "unknown_contract_version_rejected",
+      "outcome": "passed",
+      "seconds": 0.005299,
+      "detail": "unexpected source contract schema"
+    },
+    {
+      "check": "service_projection_cannot_be_typed_as_original_workbook",
+      "outcome": "passed",
+      "seconds": 0.00551,
+      "detail": "unexpected source kind or codec"
+    },
+    {
+      "check": "truncated_service_header_not_silently_aliased",
+      "outcome": "passed",
+      "seconds": 0.011098,
+      "detail": "source CSV ordered header mismatch"
+    },
+    {
+      "check": "unknown_type_literal_rejected_and_cli_failure_sanitized",
+      "outcome": "passed",
+      "seconds": 0.09726,
+      "detail": {
+        "api_error": "source CSV record or type count mismatch",
+        "cli_exit": 1,
+        "cli_stdout": "empty",
+        "cli_error_values": "suppressed"
+      }
+    },
+    {
+      "check": "missing_historical_key_rejected_without_key_disclosure",
+      "outcome": "passed",
+      "seconds": 0.01082,
+      "detail": "source CSV identifier containment mismatch"
+    },
+    {
+      "check": "duplicate_after_trim_rejected_without_key_disclosure",
+      "outcome": "passed",
+      "seconds": 0.010982,
+      "detail": "source CSV blank or duplicate record identifier"
+    },
+    {
+      "check": "source_key_comparison_does_not_casefold",
+      "outcome": "passed",
+      "seconds": 0.012071,
+      "detail": "source CSV identifier containment mismatch"
+    },
+    {
+      "check": "extra_narrative_column_rejected_without_value_disclosure",
+      "outcome": "passed",
+      "seconds": 0.011709,
+      "detail": "source CSV row width mismatch"
+    },
+    {
+      "check": "undefined_cp1252_byte_rejected_without_replacement",
+      "outcome": "passed",
+      "seconds": 0.008277,
+      "detail": "source CSV strict decoding failed"
+    },
+    {
+      "check": "excess_record_rejected_at_declared_bound",
+      "outcome": "passed",
+      "seconds": 0.016315,
+      "detail": "source CSV record count mismatch"
+    }
+  ]
+}

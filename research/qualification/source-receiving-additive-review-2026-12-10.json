@@ -1,0 +1,790 @@
+{
+  "schema_version": 2,
+  "review_id": "source-receiving-additive-review-2026-12-10",
+  "reviewed_at_utc": "2026-12-10T08:19:35.286487+00:00",
+  "candidate_revision": {
+    "base": "d81738b53612efffede4566839b55a6835507f39",
+    "branch": "source-delivery/v01-methylation-20261210",
+    "identity": "Exact retained file pins; no final commit/tree acceptance.",
+    "excluded": "PR202-owned dependencies and four V01 track documents restored exactly to base."
+  },
+  "scope": "Combined independently inspected receiver boundary, amended invented-fixture rerun, actual V01 receiving metadata,14-source policy/manifest/registry assertions and priorPR200 projection. No real source payload reads/downloads or clinical/numerical interpretation.",
+  "execution_mode": "Actual separate agent contexts; no simulated reviewer or clinical/statistical panel.",
+  "reviewers": [
+    {
+      "agent_id": "/root/final_package_review",
+      "roles": [
+        "R05",
+        "R06 evidence binding"
+      ],
+      "model": "GPT-6 Astra Pro, session-exposed label",
+      "independence": "Separate from receiver author queue_review and matrix author publisher_implementation."
+    },
+    {
+      "agent_id": "/root/queue_review",
+      "roles": [
+        "R06 matrix policy/disclosure"
+      ],
+      "independence": "Separate from matrix author; not a review of its own receiver code."
+    }
+  ],
+  "role_applicability": {
+    "R01": {
+      "status": "not_applicable",
+      "reason": "No molecular eligibility, participant or clinical phenotype admission is evaluated."
+    },
+    "R02": {
+      "status": "not_applicable",
+      "reason": "No longitudinal/epidemiologic analysis or person/event linkage is performed."
+    },
+    "R03": {
+      "status": "not_applicable",
+      "reason": "No assay measurement/QC or raw molecular data is processed in this receiver review."
+    },
+    "R04": {
+      "status": "not_applicable",
+      "reason": "No estimand, numerical inference, multiplicity decision or statistical acceptance is evaluated."
+    },
+    "R05": {
+      "status": "applicable",
+      "scope": "Exact contract/code/format and output boundaries; structural fixtures only."
+    },
+    "R06": {
+      "status": "applicable",
+      "scope": "Evidence binding, source representations, retained source conditions, route and disclosure boundaries."
+    }
+  },
+  "findings": [
+    {
+      "id": "VSR01",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "The caller must supply an independent contract digest and changed contract bytes cannot appoint their own expected identity.",
+      "evidence": [
+        "scripts/v01_source_receive.py::_load_contract",
+        "replacement_contract_cannot_replace_independent_pin",
+        "production_contract_sha256"
+      ],
+      "observation": "The API requires expected_contract_sha256, the CLI requires --expected-contract-sha256, and contract bytes are verified before contract policy or source parsing. An independently constructed replacement retained the previous expected pin and failed with a value-free identity error.",
+      "interpretation": "The exact production contract can act as a reviewed trust anchor. The caller still must obtain the expected digest independently; hashing arbitrary supplied contract bytes is not independent review.",
+      "recommended_action": "Retain the required separate pin. Use 803838a8f8e37d12ae379baf7c5b0f0d535f0acdfae247a72d012c0a4630306c for this exact reviewed contract.",
+      "status": "resolved",
+      "resolution_evidence": "Actual independent negative check rejected replacement bytes; no repair was necessary."
+    },
+    {
+      "id": "VSR02",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Unknown contract versions, wrong source kinds and inferred aliases for truncated service headers must fail.",
+      "evidence": [
+        "scripts/v01_source_receive.py::_load_contract",
+        "scripts/v01_source_receive.py::_receive_snapshot",
+        "unknown_contract_version_rejected",
+        "service_projection_cannot_be_typed_as_original_workbook",
+        "truncated_service_header_not_silently_aliased"
+      ],
+      "observation": "Version v99, historical-original-workbook kind and substitution of PATIENT_CONDITION for the actual PATIENT__1 service header each failed under independently pinned invented fixtures.",
+      "interpretation": "The receiver distinguishes a historical service projection from the original workbook and preserves exact header identity. It does not silently supply clinical semantic mappings.",
+      "recommended_action": "Keep the exact snapshot names, source kinds and headers. A future version requires separate contract review.",
+      "status": "resolved",
+      "resolution_evidence": "All three independent malformed-contract/header counterexamples produced the expected sanitized ValueError."
+    },
+    {
+      "id": "VSR03",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Source structure, literal types and trimmed source-key containment are checked without inferring people, events or clinical meanings.",
+      "evidence": [
+        "independent_full_shape_positive_and_cli_output_suppression",
+        "unknown_type_literal_rejected_and_cli_failure_sanitized",
+        "missing_historical_key_rejected_without_key_disclosure",
+        "duplicate_after_trim_rejected_without_key_disclosure",
+        "source_key_comparison_does_not_casefold",
+        "extra_narrative_column_rejected_without_value_disclosure",
+        "undefined_cp1252_byte_rejected_without_replacement",
+        "excess_record_rejected_at_declared_bound"
+      ],
+      "observation": "Invented 1,081x51 and 265x48 fixtures passed exact source-count/type and 265/0/816 containment checks. Unknown type, missing/trim-duplicate/case-changed keys, an extra column, undefined cp1252 byte and an excess row were rejected.",
+      "interpretation": "The checked operations are artifact/structure receiving and exact source-key containment. Row and type counts do not establish independent clinical units or validated clinical classes.",
+      "recommended_action": "Use these outputs only for the bounded source-receiving boundary. Keep clinical interpretation, independence, annotation and scientific admission separate.",
+      "status": "resolved",
+      "resolution_evidence": "The independent 12-check execution completed successfully; individual expected rejection outcomes are retained in execution.json."
+    },
+    {
+      "id": "VSR04",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "API and CLI results and errors suppress source keys, narrative literals and private local paths.",
+      "evidence": [
+        "independent_full_shape_positive_and_cli_output_suppression",
+        "unknown_type_literal_rejected_and_cli_failure_sanitized",
+        "scripts/v01_source_receive.py::main"
+      ],
+      "observation": "Independent invented identifiers and multiline quoted cp1252/UTF-8 narrative markers were absent from API/CLI success metadata. The unknown-type CLI failure exited 1 with empty stdout, no traceback and no marker/path disclosure; all API negative checks used value-free messages.",
+      "interpretation": "Observed public outputs contain reviewed metadata and aggregate counts only. This check does not authorize routing actual private records to public hosted jobs.",
+      "recommended_action": "Keep raw files on the approved private route and publish only applicable reviewed metadata receipts, never source rows or key lists.",
+      "status": "resolved",
+      "resolution_evidence": "Actual independent API/CLI output inspection passed; stdout/stderr from the independent test process are retained."
+    },
+    {
+      "id": "VSR05",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "The exact production contract must match the authoritative existing source receipt, including source-specific representation and rights limits.",
+      "evidence": [
+        "research/contracts/v01-eatlas-source-snapshots-v1.json",
+        "research/qualification/v01-eatlas-event-source-2026-12-10.json",
+        "production_contract_receipt_parity"
+      ],
+      "observation": "Direct metadata comparison matched source-receipt path/size/hash; both source sizes/hashes/codecs/ordered headers/row and type counts; expanded archive/member identity; historical service origin; every source-terms field; containment counts; and false admission flags. The missing original workbook and uncertain original field/narrative equivalence remain explicit.",
+      "interpretation": "The reviewed production contract accurately receives the existing receipt. This reviewer did not re-open the real CSVs, re-download providers or independently repeat real-row qualification.",
+      "recommended_action": "Use the unchanged reviewed contract for the actual private receiving run, then preserve its own execution receipt. Do not relabel the historical service projection as original workbook recovery.",
+      "status": "resolved",
+      "resolution_evidence": "The independently executed production-contract parity assertions all passed without mismatch."
+    },
+    {
+      "id": "VSR06",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Parsed buffers remain bound to the bytes verified by the reused artifact verifier.",
+      "evidence": [
+        "scripts/model_eval.py::verify_artifact",
+        "scripts/v01_source_receive.py::_verified_bytes",
+        "scripts/tests/test_v01_source_receive.py::test_source_replaced_after_first_hash_is_not_parsed"
+      ],
+      "observation": "Static inspection confirms regular-file/no-symlink size/hash checking is reused, followed by a second buffer length/hash check on the exact bytes subsequently decoded. The author-provided test exercises replacement after the first hash; this reviewer inspected that test but did not rerun the complete author suite.",
+      "interpretation": "The second-read buffer prevents unnoticed replacement between the first hash and parsing for the reviewed stable-local-file workflow. This is not a general hostile-filesystem or archive-safety qualification.",
+      "recommended_action": "Retain both checks and the stable-local-file precondition. No additional runtime or bespoke hashing framework is needed.",
+      "status": "resolved",
+      "resolution_evidence": "Exact helper and candidate source were inspected; the actual independent full-shape checks exercised successful byte verification and parsing."
+    },
+    {
+      "id": "ADD01",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Fourteen exact originals and sixteen final objects",
+      "evidence": [
+        "actual_checks",
+        "independent_R06",
+        "evidence"
+      ],
+      "observation": "All source names/URLs/byte/hash pins and full gzip receipts agree across selection, streams, terminal logs, frozen pins, public qualification and manifest. Compressed total3,404,959,220; expanded checked8,169,172,436 bytes. All16 manifest objects and NOTICE coverage match.",
+      "interpretation": "Bounded engineering/source receiving; no scientific admission.",
+      "recommended_action": "Preserve source limits and separate final scanner/full/publication gates.",
+      "status": "resolved"
+    },
+    {
+      "id": "ADD02",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Independent rights and attribution review",
+      "evidence": [
+        "actual_checks",
+        "independent_R06",
+        "evidence"
+      ],
+      "observation": "Separate queue_review context read retained substantive NCBI policy, matched every copied registry field and all14 NOTICE basenames/11 source links/10 core PMID links. No zero-token, article-to-payload or universalCC0 inference. Owner29 statement remains research-use only.",
+      "interpretation": "Bounded engineering/source receiving; no scientific admission.",
+      "recommended_action": "Preserve source limits and separate final scanner/full/publication gates.",
+      "status": "resolved"
+    },
+    {
+      "id": "ADD03",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Disclosed source evidence limitation",
+      "evidence": [
+        "actual_checks",
+        "independent_R06",
+        "evidence"
+      ],
+      "observation": "GSE86832 directory body was not retained. Its583-byte/hash/no-sidecar observation cannot be independently replayed; this supporting limit is not an observed contrary term or new permission gate.",
+      "interpretation": "Bounded engineering/source receiving; no scientific admission.",
+      "recommended_action": "Preserve source limits and separate final scanner/full/publication gates.",
+      "status": "held"
+    },
+    {
+      "id": "ADD04",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Registration, technical scope and ownership",
+      "evidence": [
+        "actual_checks",
+        "independent_R06",
+        "evidence"
+      ],
+      "observation": "All29 prior registrations and29 core accessions/order are preserved. The30th input has empty consumers; only GSE86833 context changes. GSE86832 is WGBS technical storage ofLNCaP/PrEC with9 memberships, not9 people or a new cohort. Five PR202-owned dependency/V01 files equal base and are excluded.",
+      "interpretation": "Bounded engineering/source receiving; no scientific admission.",
+      "recommended_action": "Preserve source limits and separate final scanner/full/publication gates.",
+      "status": "resolved"
+    },
+    {
+      "id": "ADD05",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Actual private V01 receiving",
+      "evidence": [
+        "actual_checks",
+        "independent_R06",
+        "evidence"
+      ],
+      "observation": "Exact3784-byte result SHA237dbcfec486dd391eceffcfa99ad37f205f962fda4290185609baba18086ed4 equals retained stdout, exact profiles and265/0/816 containment match contract. Wrapper binds unchanged code/helper/contract, Python3.15.2, exit0, zero stderr,0.13636960299845668seconds. Reviewer read metadata only.",
+      "interpretation": "Bounded engineering/source receiving; no scientific admission.",
+      "recommended_action": "Preserve source limits and separate final scanner/full/publication gates.",
+      "status": "resolved"
+    },
+    {
+      "id": "ADD06",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "One qualifier wording repair",
+      "evidence": [
+        "actual_checks",
+        "independent_R06",
+        "evidence"
+      ],
+      "observation": "metadata_rows_semantically_processed:false changed to matrix_rows_or_values_semantically_processed:false. Current qualifierd9ca91637c2317faf5dc45366ed73cef1291f11cc5eaee69eb71fbc337c02fe3 and manifest104668b83a2808528dd2a41ca62ddf7a53107644754c33fd461436c768276baf match all payload/registration pins. Source objects unchanged.",
+      "interpretation": "Bounded engineering/source receiving; no scientific admission.",
+      "recommended_action": "Preserve source limits and separate final scanner/full/publication gates.",
+      "status": "resolved"
+    },
+    {
+      "id": "ADD07",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "PR200 history and corrected review assertion",
+      "evidence": [
+        "actual_checks",
+        "independent_R06",
+        "evidence"
+      ],
+      "observation": "Projection preserves original58606-byte receipt facts and historical assurance failure. Initial literal-subtree assertion failed because projected Strict record is an object and original an integer. Corrected ID/successful-check/URL comparison passed without candidate changes. New matrix publication is not claimed.",
+      "interpretation": "Bounded engineering/source receiving; no scientific admission.",
+      "recommended_action": "Preserve source limits and separate final scanner/full/publication gates.",
+      "status": "resolved"
+    },
+    {
+      "id": "ADD08",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Fixture amendment after source-secrets failure",
+      "evidence": [
+        "actual_checks",
+        "independent_R06",
+        "evidence"
+      ],
+      "observation": "Root reported43/44 strict, only source-secrets failing on an invented marker. Original six evidence files remain privately unchanged. Rename to an unambiguous invented record identifier plus amendment comment preserved all12 checks; rerun passed in0.336213seconds. No credential, encoding, exclusions, rule or production-code changes. Unchanged scanner/full receiving remains pending.",
+      "interpretation": "Bounded engineering/source receiving; no scientific admission.",
+      "recommended_action": "Preserve source limits and separate final scanner/full/publication gates.",
+      "status": "held"
+    },
+    {
+      "id": "ADD09",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Two narrow amendments address initial PR203 spelling failures without changing fixture semantics or provider metadata.",
+      "evidence": [
+        "health_amendments[0]"
+      ],
+      "observation": "Against exact head 163f05de123c3775539faf2b6bc9dfee0c3c00c7, the revised test has an identical Python AST and differs only in one accent representation. All 17 receiver tests independently passed in 0.250 seconds reported by unittest (0.423471602 seconds subprocess elapsed). The TOML edit adds one exact basename to the existing retained-title applicability; its single identifier mapping is unchanged. The root-executed targeted spelling receipt passed and its current input hashes match. Qualification, release manifest, receiver and contract bytes are unchanged.",
+      "interpretation": "The changes preserve behavior and retained source content. This is bounded local amendment evidence and does not replace the actual initial failed hosted result or establish later hosted success.",
+      "recommended_action": "Retain prior evidence and run the required hosted gates on the amended candidate.",
+      "status": "resolved"
+    }
+  ],
+  "actual_checks": {
+    "status": "passed",
+    "runtime": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "elapsed_seconds": 0.012786,
+    "source_files": 14,
+    "source_bytes": 3404959220,
+    "expanded_bytes_checked": 8169172436,
+    "manifest_objects": 16,
+    "prior_registrations_preserved": 29,
+    "current_registrations": 30,
+    "canonical_core_accessions_preserved": 29,
+    "new_scientific_consumers": 0,
+    "metadata_counterexamples": {
+      "altered_source_pin": "detected",
+      "omitted_filename_attribution": "detected",
+      "omitted_NOTICE_object": "detected"
+    },
+    "PR200_summary": "Source facts preserved; structured Strict object verified against original integer run ID and actual successful strict-verification check.",
+    "prior_review_harness_failure": {
+      "exit_code": 1,
+      "location": "inline metadata check, line 92",
+      "cause": "Attempted literal subtree comparison between projected receiving_strict_run object and original integer; corrected source-field comparison passed. No source/manifest/registry assertion failure.",
+      "original_failure": "AssertionError"
+    }
+  },
+  "amended_fixture_execution": {
+    "status": "passed",
+    "checks": 12,
+    "elapsed_seconds": 0.336213,
+    "started_unix_seconds": 1796890565.6001709,
+    "python": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]",
+    "production_contract_sha256": "803838a8f8e37d12ae379baf7c5b0f0d535f0acdfae247a72d012c0a4630306c",
+    "candidate_code_sha256": "eab86755d4331f46c9fe7ae03df3815228d58e115ae1bd10ffac0601e7838bb4",
+    "input_scope": "Independently generated invented full-shape 1081x51 and 265x48 CSVs only; no real event data read. Per-case fixture hashes/size pins are separately fixed before invoking the API. Fixture receipt has a distinct invented identity.",
+    "results": [
+      {
+        "check": "independent_full_shape_positive_and_cli_output_suppression",
+        "outcome": "passed",
+        "seconds": 0.141009,
+        "detail": {
+          "api_and_cli": "passed",
+          "rows": [
+            1081,
+            265
+          ],
+          "fields": [
+            51,
+            48
+          ],
+          "multiline_and_cp1252_literals": "invented only; accepted without disclosure",
+          "source_receipt_identity": "distinct invented-fixture digest"
+        }
+      },
+      {
+        "check": "replacement_contract_cannot_replace_independent_pin",
+        "outcome": "passed",
+        "seconds": 0.00577,
+        "detail": "local artifact identity check failed"
+      },
+      {
+        "check": "unknown_contract_version_rejected",
+        "outcome": "passed",
+        "seconds": 0.005299,
+        "detail": "unexpected source contract schema"
+      },
+      {
+        "check": "service_projection_cannot_be_typed_as_original_workbook",
+        "outcome": "passed",
+        "seconds": 0.00551,
+        "detail": "unexpected source kind or codec"
+      },
+      {
+        "check": "truncated_service_header_not_silently_aliased",
+        "outcome": "passed",
+        "seconds": 0.011098,
+        "detail": "source CSV ordered header mismatch"
+      },
+      {
+        "check": "unknown_type_literal_rejected_and_cli_failure_sanitized",
+        "outcome": "passed",
+        "seconds": 0.09726,
+        "detail": {
+          "api_error": "source CSV record or type count mismatch",
+          "cli_exit": 1,
+          "cli_stdout": "empty",
+          "cli_error_values": "suppressed"
+        }
+      },
+      {
+        "check": "missing_historical_key_rejected_without_key_disclosure",
+        "outcome": "passed",
+        "seconds": 0.01082,
+        "detail": "source CSV identifier containment mismatch"
+      },
+      {
+        "check": "duplicate_after_trim_rejected_without_key_disclosure",
+        "outcome": "passed",
+        "seconds": 0.010982,
+        "detail": "source CSV blank or duplicate record identifier"
+      },
+      {
+        "check": "source_key_comparison_does_not_casefold",
+        "outcome": "passed",
+        "seconds": 0.012071,
+        "detail": "source CSV identifier containment mismatch"
+      },
+      {
+        "check": "extra_narrative_column_rejected_without_value_disclosure",
+        "outcome": "passed",
+        "seconds": 0.011709,
+        "detail": "source CSV row width mismatch"
+      },
+      {
+        "check": "undefined_cp1252_byte_rejected_without_replacement",
+        "outcome": "passed",
+        "seconds": 0.008277,
+        "detail": "source CSV strict decoding failed"
+      },
+      {
+        "check": "excess_record_rejected_at_declared_bound",
+        "outcome": "passed",
+        "seconds": 0.016315,
+        "detail": "source CSV record count mismatch"
+      }
+    ]
+  },
+  "amended_fixture_command": {
+    "argv": [
+      "/workspace/scratch/b6e742913919/rare-venomics/tools/hf-release/.venv/bin/python",
+      "/tmp/v01-source-fixture-amended-ks7j1vm_/falsification.py"
+    ],
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "/workspace/scratch/b6e742913919/v01-source-receiving-candidate/scripts:/workspace/scratch/b6e742913919/rare-venomics/scripts",
+    "exit_code": 0
+  },
+  "private_original_evidence": {
+    "interpretation": "Original six review/helper/execution files are privately retained byte-exact; not selected for Git. Public evidence uses the amended helper and this combined review.",
+    "files": [
+      {
+        "filename": "v01-source-receiving-independent-review-2026-12-10.json",
+        "bytes": 38426,
+        "sha256": "2294396194ea63f705664be753c68745692e1ea74b2ec6f29bce572f5fb33839"
+      },
+      {
+        "filename": "v01-source-receiving-independent-review-2026-12-10.md",
+        "bytes": 8198,
+        "sha256": "696786f345b295e2b4fc7ad428a03b2ecb9275aa20d2a4de4c88b58b2b94a661"
+      },
+      {
+        "filename": "v01-source-receiving-independent-2026-12-10/execution.json",
+        "bytes": 3337,
+        "sha256": "04190b0fd02e951f6e8542ebceeff95e329fc3df73c4d23bf1fe123d605154b9"
+      },
+      {
+        "filename": "v01-source-receiving-independent-2026-12-10/falsification.py.txt",
+        "bytes": 9161,
+        "sha256": "f9615499d334cafa90338b5f5a3e1c1b503172f72a8212cd237b3fafdaf6a4af"
+      },
+      {
+        "filename": "v01-source-receiving-independent-2026-12-10/stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "filename": "v01-source-receiving-independent-2026-12-10/stdout.log",
+        "bytes": 3337,
+        "sha256": "04190b0fd02e951f6e8542ebceeff95e329fc3df73c4d23bf1fe123d605154b9"
+      }
+    ]
+  },
+  "independent_R06": {
+    "disposition": "Accept bounded metadata/source scope; no blocking rights finding.",
+    "checks": "Read actual retained38974-byte NCBI policy/SHA c99a36bb9daa8c6d14dc505a11a860a8a9cca7a5c94bf5c3961542decf563dad; all copied rights fields match80450-byte registry d07604c04b5f027c1be78642b13cf15c444166828410815972a0b6e7226d0aff. Failed502/challenge refreshes remain failures. NOTICE covers14 basenames,11 source URLs and10 core PMID links. Retained3395-byte SOFT e5701c5978451c60040a56b16c0371348ec4e8d0bfc2be9d44f57b1338c9e1aa supports WGBS ofLNCaP/PrEC,9 memberships and parent86833. No observed GSM/email-like identifiers in public qualifier; no payload PII assessment.",
+    "attempted_falsification": "Remove zero-token/article-licence observations from reasoning; inspect actual policy versus challenge content, exact rights fields, attribution and WGBS context.",
+    "strongest_alternative": "Permission manufactured from clean lexical scans, articleOA or HTTP200 challenges.",
+    "outcome": "Unsafe inferences explicitly rejected; affirmative exact-source basis remains. Unretained directory body remains a disclosed supporting limit, not a new permission gate.",
+    "no_payload_reads_downloads_edits_CI_GitHub": true
+  },
+  "adversarial_findings": [
+    {
+      "challenge": "Mismatched pins or omitted attribution/NOTICE",
+      "attempt": {
+        "altered_source_pin": "detected",
+        "omitted_filename_attribution": "detected",
+        "omitted_NOTICE_object": "detected"
+      },
+      "outcome": "Actual metadata matches; altered conditions detected."
+    },
+    {
+      "challenge": "Fixture repair could weaken identity/disclosure checks",
+      "attempt": "Same12 checks with marker-only amendment, including case-sensitive containment and API/CLI suppression.",
+      "outcome": "12/12 passed; production code/contract unchanged."
+    }
+  ],
+  "strongest_alternative_explanation": "Self-described fixtures or metadata could conceal wrong source identity or unsafe rights inference. Independent full-shape checks, exact contract/receipt parity,14-source cross-layer assertions and separate R06 policy challenge disconfirmed those alternatives within scope; the directory-body retention limit is not claimed verified.",
+  "attempted_falsification": {
+    "receiver": "12 actual amended checks preserved in execution receipt",
+    "metadata": {
+      "altered_source_pin": "detected",
+      "omitted_filename_attribution": "detected",
+      "omitted_NOTICE_object": "detected"
+    },
+    "R06": "Actual separate-context challenge above",
+    "failures_preserved": [
+      "Review-harness integer/object assumption, corrected against actual Strict source evidence",
+      "Root default source-secrets classification of original invented marker; original evidence retained privately"
+    ]
+  },
+  "decision_impact": "Source/metadata receiving has no blocking finding. Amended fixture functionally passes; await unchanged scanner/full gates and actual publication/readback. No scientific or whole-candidate acceptance.",
+  "decision": {
+    "bounded_receiver_and_source_metadata": "accepted",
+    "amended_fixture": "12/12 passed",
+    "scanner_full_gate": "pending receiving",
+    "new_matrix_publication": "pending actual receiving",
+    "scientific_admission": false,
+    "clinical_effects_fitted": false,
+    "n1_frozen": false
+  },
+  "limitations": [
+    "Real matrix/clinical rows not read or downloaded by reviewers.",
+    "Whole byte/gzip integrity is not numeric semantics, anonymity or independent participants.",
+    "Original source hashes were computed from full streams; fresh publisher acquisition must match them.",
+    "GSE86832 directory body not retained; supporting negative sidecar claim cannot be independently replayed.",
+    "Later evidence-packaging reserve dips stopped before writes; not source retries or continuous resource minima.",
+    "Restored PR202 plans, publisher/CI code changes and final full/hosted/publication qualification are outside this metadata acceptance."
+  ],
+  "evidence": [
+    {
+      "path": "research/qualification/methylation-processed-originals-2026-12-10.json",
+      "bytes": 42382,
+      "sha256": "d9ca91637c2317faf5dc45366ed73cef1291f11cc5eaee69eb71fbc337c02fe3"
+    },
+    {
+      "path": "research/releases/2026-12-10-methylation-processed-originals/manifest.json",
+      "bytes": 13488,
+      "sha256": "104668b83a2808528dd2a41ca62ddf7a53107644754c33fd461436c768276baf"
+    },
+    {
+      "path": "research/releases/2026-12-10-methylation-processed-originals/NOTICE.md",
+      "bytes": 5810,
+      "sha256": "5e888a0b753b7024ca0d9ebe197e4adbaefd0282f45cf36b46ec0622e34b89a3"
+    },
+    {
+      "path": "research/experiments/README.md",
+      "bytes": 21320,
+      "sha256": "fc073996f3dd15029359a67b9614cc4832492a262bc5dc6c60845ad43d73ce7a"
+    },
+    {
+      "path": "research/experiments/pipeline.json",
+      "bytes": 27542,
+      "sha256": "ef3042efc373e24b31de5d1cd2f415148bfdae3da3957176146468b7f003fb26"
+    },
+    {
+      "path": "research/experiments/source-dispositions.json",
+      "bytes": 91050,
+      "sha256": "b1cca5e99a78618b602f1c9612cb377c1fd25ba599da46fb6e088ebeb87b75f3"
+    },
+    {
+      "path": "research/qualification/v01-source-receiver-2026-12-10.json",
+      "bytes": 3784,
+      "sha256": "237dbcfec486dd391eceffcfa99ad37f205f962fda4290185609baba18086ed4"
+    },
+    {
+      "path": "research/qualification/source-delivery-pr200-received-2026-12-10.json",
+      "bytes": 13980,
+      "sha256": "bbf97ef676338cf0ea0e434dcfc5911d758fd4cb56695ad918263c99d7e79a0c"
+    },
+    {
+      "path": "research/registries/dataset-rights.json",
+      "bytes": 80450,
+      "sha256": "d07604c04b5f027c1be78642b13cf15c444166828410815972a0b6e7226d0aff"
+    },
+    {
+      "filename": "research/qualification/v01-source-receiving-fixture-amendment-2026-12-10/execution.json",
+      "bytes": 3333,
+      "sha256": "c71fab65b478c6753843b4ea66a7aca516eecf514a197956586fee9a2545de3e"
+    },
+    {
+      "filename": "research/qualification/v01-source-receiving-fixture-amendment-2026-12-10/falsification.py.txt",
+      "bytes": 9310,
+      "sha256": "8ac40251908780861b638b956b1941238cda8f463594307ee6c78595204d5973"
+    },
+    {
+      "filename": "research/qualification/v01-source-receiving-fixture-amendment-2026-12-10/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "filename": "research/qualification/v01-source-receiving-fixture-amendment-2026-12-10/stdout.log",
+      "bytes": 3333,
+      "sha256": "c71fab65b478c6753843b4ea66a7aca516eecf514a197956586fee9a2545de3e"
+    }
+  ],
+  "health_amendments": [
+    {
+      "amendment_id": "PR203-health-spelling-2026-12-10",
+      "reviewed_at_utc": "2026-12-10T08:38:57.995782+00:00",
+      "reviewer": "/root/final_package_review",
+      "role_id": "R05",
+      "candidate_baseline": {
+        "pull_request": 203,
+        "head": "163f05de123c3775539faf2b6bc9dfee0c3c00c7",
+        "tree": "70aa050bc7f54de1435ad72f1ec429ba917e8d8d"
+      },
+      "scope": "Two spelling-related edits only: preserve a provider title under the existing exact identifier rule and express an invented fixture accent as literal UTF-8. No source or scientific changes.",
+      "retained_failure": {
+        "filename": "/tmp/source-followup-pr203-initial-health-failure.log",
+        "bytes": 76416,
+        "sha256": "d4547edca2c2aae30d73bfe752efa37abb0664a63aa3077506be42131f843e42",
+        "observations": [
+          "The initial hosted universal-health result flagged the verbatim provider title at line 397 of the processed-originals qualification JSON.",
+          "It also flagged the escaped accent spelling in the invented PRIVATE_TEXT fixture at line 27 of the receiver test source."
+        ],
+        "status": "retained as the actual initial failure; not rewritten as success",
+        "sensitive_or_misspelled_fragments_repeated_in_public_review": false
+      },
+      "test_source_amendment": {
+        "path": "scripts/tests/test_v01_source_receive.py",
+        "original": {
+          "size_bytes": 15428,
+          "sha256": "642a2ae84a4ce5490edad23f868298700bb307fdec1107d2a074d9a7f93d7b37"
+        },
+        "current": {
+          "size_bytes": 15424,
+          "sha256": "ca564739fa9b41f4b38e42e77d07e9bc8d72f52730fe8b731bde6b379cdce3b7"
+        },
+        "only_source_change": "One escaped Unicode accent replaced with its literal UTF-8 spelling.",
+        "ast_method": "ast.dump(ast.parse(source), include_attributes=False)",
+        "ast_equal": true,
+        "ast_sha256": "675f8e9bbbeca74c38d9a970a782a99efcf810362caf1a77b03257a54a1144a4",
+        "string_runtime_value_preserved": true,
+        "test_methods": 17
+      },
+      "typo_rule_amendment": {
+        "path": "_typos.toml",
+        "original": {
+          "size_bytes": 2090,
+          "sha256": "de51ba5fada5d68a8ac00ecca5a55ae63553b6bab0a5c76dfcbc9f373cbcbb42"
+        },
+        "current": {
+          "size_bytes": 2143,
+          "sha256": "6b8b5885e95c817ade436fea50330830481cdbe445edea58ed395c124ea11066"
+        },
+        "parsed_difference": "Only type.retained_geo_title.extend-glob gains methylation-processed-originals-2026-12-10.json.",
+        "original_applicability": [
+          "datasets.jsonl"
+        ],
+        "current_applicability": [
+          "datasets.jsonl",
+          "methylation-processed-originals-2026-12-10.json"
+        ],
+        "existing_single_exact_identifier_mapping_unchanged": true,
+        "all_other_configuration_fields_and_bytes_unchanged": true,
+        "new_ignored_words": 0,
+        "scanner_disabling_or_global_exclusions_added": false,
+        "bounded_limit": "An exact basename pattern, not a path-specific rule; its existing single identifier mapping remains applicable only to the two declared filename patterns.",
+        "rationale": "The qualification preserves the original provider title byte-for-byte. Its existing exact retained-title mapping is extended to the new metadata filename, while all other words and source files remain checked."
+      },
+      "unchanged_artifacts": {
+        "research/qualification/methylation-processed-originals-2026-12-10.json": {
+          "size_bytes": 42382,
+          "sha256": "d9ca91637c2317faf5dc45366ed73cef1291f11cc5eaee69eb71fbc337c02fe3",
+          "byte_identical_to_pr_head": true
+        },
+        "research/releases/2026-12-10-methylation-processed-originals/manifest.json": {
+          "size_bytes": 13488,
+          "sha256": "104668b83a2808528dd2a41ca62ddf7a53107644754c33fd461436c768276baf",
+          "byte_identical_to_pr_head": true
+        },
+        "scripts/v01_source_receive.py": {
+          "size_bytes": 10912,
+          "sha256": "eab86755d4331f46c9fe7ae03df3815228d58e115ae1bd10ffac0601e7838bb4",
+          "byte_identical_to_pr_head": true
+        },
+        "research/contracts/v01-eatlas-source-snapshots-v1.json": {
+          "size_bytes": 7411,
+          "sha256": "803838a8f8e37d12ae379baf7c5b0f0d535f0acdfae247a72d012c0a4630306c",
+          "byte_identical_to_pr_head": true
+        }
+      },
+      "new_independent_execution": {
+        "runtime": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]",
+        "command": [
+          "/workspace/scratch/b6e742913919/rare-venomics/tools/hf-release/.venv/bin/python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "scripts/tests",
+          "-p",
+          "test_v01_source_receive.py",
+          "-v"
+        ],
+        "working_directory": "/workspace/scratch/b6e742913919/rare-venomics",
+        "environment_overrides": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONPATH": "/workspace/scratch/b6e742913919/rare-venomics/scripts"
+        },
+        "started_at_utc": "2026-12-10T08:37:52.570174+00:00",
+        "elapsed_seconds": 0.4234716020000633,
+        "exit_code": 0,
+        "tests_passed": 17,
+        "stdout": {
+          "path": "unittest.stdout.log",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "unittest.stderr.log",
+          "size_bytes": 2903,
+          "sha256": "ddee2e64c150410abc24ae31b861523ef7135db3647fc7914ba363df3cd4d6f1"
+        }
+      },
+      "unittest_reported_seconds": 0.25,
+      "root_targeted_typos_execution": {
+        "evidence_source": "Actual root-produced execution receipt inspected and current input hashes independently matched; this reviewer did not rerun typos.",
+        "receipt_path": "/tmp/source-followup-health-tools-20261210/targeted-check.json",
+        "size_bytes": 1070,
+        "sha256": "dfb4144974970b69de1f82de432239b77beb2a0570ec67dab55c93c8697372d6",
+        "receipt": {
+          "version": "typos-cli 1.36.2",
+          "archive_url": "https://github.com/crate-ci/typos/releases/download/v1.36.2/typos-v1.36.2-x86_64-unknown-linux-musl.tar.gz",
+          "archive_bytes": 7675679,
+          "archive_sha256": "d255f509aca7d43a50854cdc5ea94480b13918459992e3b5f2d0d8c4eadddb49",
+          "binary_sha256": "96963a6469aaf4c23053ee122fa12d6a70877e9115c608377aa49465b14772f3",
+          "command": [
+            "/tmp/source-followup-health-tools-20261210/typos",
+            "--force-exclude",
+            "--no-ignore",
+            "--hidden",
+            "_typos.toml",
+            "scripts/tests/test_v01_source_receive.py",
+            "research/qualification/methylation-processed-originals-2026-12-10.json"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 0.2080798480019439,
+          "files": {
+            "_typos.toml": "6b8b5885e95c817ade436fea50330830481cdbe445edea58ed395c124ea11066",
+            "scripts/tests/test_v01_source_receive.py": "ca564739fa9b41f4b38e42e77d07e9bc8d72f52730fe8b731bde6b379cdce3b7",
+            "research/qualification/methylation-processed-originals-2026-12-10.json": "d9ca91637c2317faf5dc45366ed73cef1291f11cc5eaee69eb71fbc337c02fe3"
+          }
+        }
+      },
+      "evidence": [
+        {
+          "filename": "/tmp/source-followup-health-amendment-review-20261210/amendment-proof.json",
+          "bytes": 6368,
+          "sha256": "bae542695b93a0e121d9ba6cec6f8137aee53b2cd456824be37ad50dd0f1c9c4"
+        },
+        {
+          "filename": "/tmp/source-followup-health-amendment-review-20261210/verify_amendment.py",
+          "bytes": 7237,
+          "sha256": "620c54e713b6fd3e44ce77e722b8820894f67a48b18af78e4256fc28d8634c0a"
+        },
+        {
+          "filename": "/tmp/source-followup-health-amendment-review-20261210/unittest.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "filename": "/tmp/source-followup-health-amendment-review-20261210/unittest.stderr.log",
+          "bytes": 2903,
+          "sha256": "ddee2e64c150410abc24ae31b861523ef7135db3647fc7914ba363df3cd4d6f1"
+        }
+      ],
+      "history_preservation": {
+        "previous_review_json": {
+          "bytes": 30319,
+          "sha256": "552659cd5679619af820fd88d1d392a32576ce1b1a22138d317b0f5f55d899a7"
+        },
+        "previous_review_markdown": {
+          "bytes": 6117,
+          "sha256": "b03ef28905155f3bc4f98d207663c62ac20482dd6a645c0adffcec3295226b09"
+        },
+        "original_test_pin_retained": true,
+        "prior_12_check_executions_and_failures_unchanged": true,
+        "prior_review_sections_record_their_original_cutoff": true,
+        "this_execution_is_separate_from_all_historical_runs": true
+      },
+      "decision": {
+        "bounded_amendment": "accepted",
+        "ast_semantics": "identical to exact PR head",
+        "independent_tests": "17/17 passed",
+        "targeted_typos": "root-executed receipt inspected; successful, with matching current input hashes",
+        "new_hosted_or_full_gate_success_claimed": false,
+        "scientific_admission": false,
+        "new_source_publication_claimed": false
+      },
+      "limits": [
+        "This is not a rerun of the historical 12-check falsification execution.",
+        "No new hosted health or protected-check success is inferred from this local amendment review.",
+        "Source/publication pins and scientific-admission state are unchanged."
+      ]
+    }
+  ]
+}

@@ -127,11 +127,11 @@ records four new releases with 14 original files totalling 20,842,755,452 bytes,
 within the 29-release inventory above. Its separate engineering output records
 2 passed, 164 held and 0 failed cells; those pipeline results do not replace the
 private canonical scientific receipts. Full original-file acquisition across
-all registered accessions remains incomplete. The additional acquired source
-batch in [PR203](https://github.com/edithatogo/rare-venomics/pull/203) awaits
-publication at this cutoff. T09's bounded estate and scheduled-trigger scope is
-[complete and archived][t09-receiving]; subsequent acquisition and scientific
-work remain with their owning tracks.
+all registered accessions remains incomplete. See
+[PR203](https://github.com/edithatogo/rare-venomics/pull/203) for the additional
+acquired source batch and its separate publication receiving. T09's bounded
+estate and scheduled-trigger scope is [complete and archived][t09-receiving];
+subsequent acquisition and scientific work remain with their owning tracks.
 
 **Next scientific work:** the [frozen canonical protocol][n1-status] requires
 all six discovery cells and independent export receiving before replication.
