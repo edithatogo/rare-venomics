@@ -183,7 +183,7 @@ class TransportTests(unittest.TestCase):
             self.release.manifest, self.release.content, self.root, self.cache, False, source
         )
 
-    def publish(self, *, source=SOURCE, fetch=False, upload=True, receipt=None):
+    def publish(self, *, source=SOURCE, fetch=False, upload=True, receipt=None, discard=False):
         with patch.object(pub, "assert_source_checkout"):
             return transport.publish_input(
                 self.hub,
@@ -195,7 +195,16 @@ class TransportTests(unittest.TestCase):
                 fetch,
                 upload,
                 receipt,
+                discard_verified_source_cache=discard,
             )
+
+    def fetch_owned(self, path, obj):
+        if path.exists():
+            pub.verify_file(path, obj)
+            return False
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(self.data)
+        return True
 
     def inventory(self):
         return {
@@ -647,6 +656,217 @@ class TransportTests(unittest.TestCase):
         self.assertEqual(result["source_disk_budget"]["after_measurement_error"], "OSError")
         self.assertNotIn("free_bytes_after_publication", result["source_disk_budget"])
         self.assertEqual((self.cache / row["cache_path"]).read_bytes(), self.data)
+
+    def test_opt_in_cleanup_preserves_existing_files_and_deduplicates_new_cache(self):
+        row = self.external()
+        cached = self.cache / row["cache_path"]
+        cached.parent.mkdir(parents=True)
+        cached.write_bytes(self.data)
+        for name in ("second", "third"):
+            self.manifest["objects"].append(
+                {
+                    **row,
+                    "cache_path": "external/new.tsv",
+                    "local_path": f"native-named/{name}.tsv",
+                    "path_in_repo": f"bronze/test/{name}.tsv",
+                }
+            )
+        self.sync()
+        with patch.object(pub, "fetch_archive", side_effect=self.fetch_owned):
+            result = self.publish(fetch=True, discard=True)
+        self.assertEqual(result["status"], "published_verified")
+        self.assertEqual(cached.read_bytes(), self.data)
+        self.assertFalse((self.cache / "external/new.tsv").exists())
+        cleanup = result["source_cache_cleanup"]
+        self.assertEqual(cleanup["status"], "complete")
+        self.assertEqual(cleanup["newly_fetched_files"], 1)
+        self.assertEqual(cleanup["removed_files"], 1)
+        self.assertEqual(cleanup["removed_bytes"], len(self.data))
+        self.assertEqual(cleanup["retained"], [])
+        self.assertGreater(cleanup["free_bytes_after_cleanup"], 0)
+        self.assertEqual(len(result["remote_objects"]), 5)
+        self.assertTrue(all(r == self.hub.head for r in self.hub.reads if r != "1" * 40))
+
+    def test_real_bounded_downloader_reports_ownership_for_verified_cleanup(self):
+        row = self.external()
+        response = io.BytesIO(self.data)
+        response.status = 200
+        with patch.object(pub, "build_opener") as opener:
+            opener.return_value.open.return_value = response
+            result = self.publish(fetch=True, discard=True)
+        self.assertEqual(result["status"], "published_verified")
+        self.assertEqual(result["source_cache_cleanup"]["newly_fetched_files"], 1)
+        self.assertEqual(result["source_cache_cleanup"]["removed_files"], 1)
+        self.assertFalse((self.cache / row["cache_path"]).exists())
+        self.assertEqual(self.hub.snapshots[self.hub.head][row["path_in_repo"]], self.data)
+        opener.return_value.open.assert_called_once()
+
+    def test_opt_in_cleanup_retains_dry_run_and_failed_commit_or_readback(self):
+        row = self.external()
+        for outcome in ("dry_run", "conflict", "readback"):
+            with self.subTest(outcome=outcome):
+                self.cache = self.work / outcome
+                self.hub.conflict = outcome == "conflict"
+                self.hub.corrupt_readback = outcome == "readback"
+                receipt = {}
+                with patch.object(pub, "fetch_archive", side_effect=self.fetch_owned):
+                    if outcome == "dry_run":
+                        self.publish(fetch=True, upload=False, discard=True, receipt=receipt)
+                    else:
+                        with self.assertRaises(pub.ReleaseError):
+                            self.publish(fetch=True, discard=True, receipt=receipt)
+                self.assertEqual((self.cache / row["cache_path"]).read_bytes(), self.data)
+                self.assertEqual(receipt["source_cache_cleanup"]["removed_files"], 0)
+                self.assertEqual(receipt["source_cache_cleanup"]["newly_fetched_files"], 1)
+                self.assertNotEqual(receipt["source_cache_cleanup"]["status"], "complete")
+                self.assertNotEqual(receipt["status"], "published_verified")
+
+    def test_cleanup_cli_is_scoped_to_input_publication(self):
+        for command in ("inventory-inputs", "download-input", "publish-bundle"):
+            with self.subTest(command=command):
+                code, receipt = self.invoke(command, "--discard-verified-source-cache")
+                self.assertEqual(code, 1)
+                self.assertEqual(receipt["failure_type"], "ReleaseError")
+                self.assertIn("publish-inputs", receipt["failure_message"])
+        self.external()
+        with patch.object(pub, "fetch_archive", side_effect=self.fetch_owned):
+            code, receipt = self.invoke(
+                "publish-inputs", "--fetch-sources", "--upload", "--discard-verified-source-cache"
+            )
+        self.assertEqual(code, 0)
+        self.assertEqual(receipt["releases"][0]["source_cache_cleanup"]["removed_files"], 1)
+
+    def test_cleanup_retains_changed_files_and_symlinks_after_verified_publication(self):
+        row = self.external()
+        original = pub.commit_verified_payloads
+        for change in ("modified", "replaced", "symlink", "directory", "missing"):
+            with self.subTest(change=change):
+                self.cache = self.work / change
+                self.hub = Hub(self.work / (change + "-hub"))
+                path = self.cache / row["cache_path"]
+
+                def commit(*args, change=change, path=path):
+                    original(*args)
+                    if change == "modified":
+                        path.write_bytes(b"x" * len(self.data))
+                    else:
+                        # Keeping the old inode live prevents inode reuse in this fixture.
+                        path.rename(path.with_suffix(".original"))
+                        if change == "replaced":
+                            path.write_bytes(self.data)
+                        elif change == "symlink":
+                            path.symlink_to(self.root / "input.tsv")
+                        elif change == "directory":
+                            path.mkdir()
+
+                with (
+                    patch.object(pub, "public_download", side_effect=self.hub.download),
+                    patch.object(pub, "fetch_archive", side_effect=self.fetch_owned),
+                    patch.object(pub, "commit_verified_payloads", side_effect=commit),
+                ):
+                    result = self.publish(fetch=True, discard=True)
+                self.assertEqual(result["status"], "published_verified")
+                cleanup = result["source_cache_cleanup"]
+                self.assertEqual(cleanup["status"], "partial")
+                self.assertEqual(cleanup["removed_files"], 0)
+                self.assertEqual(cleanup["retained"][0]["cache_path"], row["cache_path"])
+                if change != "missing":
+                    self.assertTrue(path.exists())
+                self.assertEqual((self.root / "input.tsv").read_bytes(), self.data)
+
+    def test_cleanup_keeps_no_fetch_and_already_published_cache(self):
+        row = self.external()
+        path = self.cache / row["cache_path"]
+        path.parent.mkdir(parents=True)
+        path.write_bytes(self.data)
+        with (
+            patch.object(pub, "fetch_archive", side_effect=AssertionError("unexpected fetch")),
+            patch("shutil.disk_usage", side_effect=AssertionError("unexpected disk query")),
+        ):
+            first = self.publish(discard=True)
+            repeated = self.publish(fetch=True, discard=True)
+        self.assertEqual(first["status"], "published_verified")
+        self.assertEqual(repeated["status"], "already_published_verified")
+        for result in (first, repeated):
+            self.assertEqual(result["source_cache_cleanup"]["status"], "complete")
+            self.assertEqual(result["source_cache_cleanup"]["newly_fetched_files"], 0)
+        self.assertEqual(path.read_bytes(), self.data)
+
+    def test_cleanup_unlink_and_measurement_errors_do_not_hide_remote_success(self):
+        row = self.external()
+        original_unlink = Path.unlink
+        path = self.cache / row["cache_path"]
+
+        def unlink(candidate, *args, **kwargs):
+            if candidate == path:
+                raise PermissionError("private filesystem detail")
+            return original_unlink(candidate, *args, **kwargs)
+
+        with (
+            patch.object(pub, "fetch_archive", side_effect=self.fetch_owned),
+            patch.object(Path, "unlink", unlink),
+            patch(
+                "shutil.disk_usage",
+                side_effect=[
+                    SimpleNamespace(free=2_000_000_000 + len(self.data)),
+                    SimpleNamespace(free=2_000_000_000),
+                    OSError("private filesystem detail"),
+                ],
+            ),
+        ):
+            result = self.publish(fetch=True, discard=True)
+        self.assertEqual(result["status"], "published_verified")
+        self.assertEqual(path.read_bytes(), self.data)
+        cleanup = result["source_cache_cleanup"]
+        self.assertEqual(cleanup["status"], "partial")
+        self.assertEqual(cleanup["retained"][0]["failure_type"], "PermissionError")
+        self.assertEqual(cleanup["measurement_error"], "OSError")
+        self.assertNotIn("private filesystem detail", json.dumps(result))
+
+    def test_cleanup_releases_budget_before_the_next_registered_release(self):
+        row = self.external()
+        second = {
+            **self.manifest,
+            "release_id": "second",
+            "objects": [
+                {
+                    **row,
+                    "path_in_repo": "bronze/second/input.tsv",
+                    "cache_path": "external/second.tsv",
+                }
+            ],
+        }
+        (self.root / "second.json").write_bytes(encoded(second))
+        self.config["input_releases"].append(
+            {
+                "id": "second",
+                "manifest": "second.json",
+                "manifest_sha256": transport.digest(encoded(second)),
+                "mode": "publish",
+                "consumer_stages": [],
+            }
+        )
+        self.sync()
+        available = 2_000_000_000 + len(self.data)
+
+        def disk_usage(root):
+            used = sum(p.stat().st_size for p in root.rglob("*") if p.is_file())
+            return SimpleNamespace(free=available - used)
+
+        with (
+            patch.object(pub, "fetch_archive", side_effect=self.fetch_owned),
+            patch("shutil.disk_usage", side_effect=disk_usage),
+        ):
+            code, receipt = self.invoke(
+                "publish-inputs", "--fetch-sources", "--upload", "--discard-verified-source-cache"
+            )
+        self.assertEqual(code, 0)
+        self.assertEqual(len(self.hub.calls), 2)
+        for release in receipt["releases"]:
+            self.assertEqual(release["status"], "published_verified")
+            self.assertEqual(release["source_disk_budget"]["free_bytes_before"], available)
+            self.assertEqual(release["source_cache_cleanup"]["free_bytes_after_cleanup"], available)
+        self.assertFalse(any(p.is_file() for p in self.cache.rglob("*")))
 
     def test_small_non_lfs_download_checks_expected_size_hash_and_blob(self):
         row = self.external(zenodo=True)

@@ -72,15 +72,87 @@ and separately qualified exports; do not make every stream an OMOP database.
 No new dependency, vocabulary download, external service or clinical row is
 required for the current engineering increment.
 
-| Boundary / owner | Selected direction and official source | Receiving rule |
-| --- | --- | --- |
-| Clinical events, encounters, treatment and observations (V01) | [OMOP CDM 5.5](https://ohdsi.github.io/CommonDataModel/cdm55.html), [release announcement](https://forums.ohdsi.org/t/omop-cdm-v5-5-release/25881), [conventions](https://ohdsi.github.io/CommonDataModel/dataModelConventions.html) | A clinical export is a projection of an admitted, source-reconciled local event ledger; not the authoritative narrative or evidence store. Use released v5.5 DDL when an actual consumer exists; retain compatibility with supported v5.4 fields when needed. |
-| Clinical terminology (V01/T01) | [OHDSI vocabularies](https://ohdsi.github.io/BookOfOhdsi-2ndEdition/representation/vocabularies.html); SNOMED CT, LOINC, RxNorm and standard units where supported | Retain original code/system/version and literal, exact mapping evidence, target domain, mapping date and uncertainty; require active Standard Concept and valid relationships from pinned, lawfully obtained Athena release. Do not invent IDs, equate local codes to US codes, or redistribute licensed vocabularies. Preserve Australian ICD-10-AM/ACHI and AR-DRG versions as source fields where actually recorded; no fabricated billing/diagnosis codes. |
-| Rare disease phenotype and genotype (T01/T05/T06) | [GA4GH Phenopackets v2](https://phenopacket-schema.readthedocs.io/en/latest/schema.html), [VRS](https://vrs.ga4gh.org/en/latest/), source HGVS, MONDO/HPO/HGNC and original molecular classification | Export observed phenotypes, excluded findings, biosamples, interpretations and age/time precision only when supported. Never instantiate an individual phenotype from a disease annotation. Preserve assembly, accession/version, alleles, transcript and source classification; use validated variant normalisation, not ad hoc string matching. |
-| Array/sequencing assay (T01/T07/T02/T03/T05) | [GEO MIAME/MINSEQE](https://www.ncbi.nlm.nih.gov/geo/info/MIAME.html), original IDAT/sequence formats, existing named matrix exchange | Preserve subject/specimen/aliquot/assay/repeat IDs, native controls, platform, probes, reference build, protocols, masks and QC; use existing UBERON/CL and selected annotation releases. Keep dense matrices out of OMOP; clinically reported discrete results may be projected separately if supported. |
-| Clinical interoperability (conditional) | [HL7 FHIR R4 Genomics Reporting STU3](https://www.hl7.org/fhir/uv/genomics-reporting/general.html) | Use official profiles for exchange with an actual clinical system; not a new FHIR server or alternative analytical CDM. Validate a chosen profile/version and local terminology before use. |
-| Animal and venom context (V02) | [Darwin Core](https://dwc.tdwg.org/terms/), [OBIS event/occurrence/eMoF](https://manual.obis.org/data_format.html) | Preserve event, taxon, organism, voucher, material sample, pool, collection and measurement separately; NCBI Taxonomy and WoRMS identifiers where verified. No creation of occurrence or individual animal from a BioSample accession alone; no inference of delivered venom from species-only evidence. |
-| Provenance (T00/T09, all streams) | [W3C PROV](https://www.w3.org/TR/prov-o/) semantics | Existing source/derived artifact receipts act as entities, exact commands/runs as activities, responsible software/operator as agents. Link actual hashes and revisions; no RDF service or new provenance framework. |
+1. Boundary / owner: Clinical events, encounters, treatment and observations
+   (V01)
+
+   Selected direction and official source: [OMOP CDM
+   5.5](https://ohdsi.github.io/CommonDataModel/cdm55.html), [release
+   announcement](https://forums.ohdsi.org/t/omop-cdm-v5-5-release/25881),
+   [conventions](https://ohdsi.github.io/CommonDataModel/dataModelConventions.html)
+
+   Receiving rule: A clinical export is a projection of an admitted,
+   source-reconciled local event ledger; not the authoritative narrative or
+   evidence store. Use released v5.5 DDL when an actual consumer exists; retain
+   compatibility with supported v5.4 fields when needed.
+
+2. Boundary / owner: Clinical terminology (V01/T01)
+
+   Selected direction and official source: [OHDSI
+   vocabularies](https://ohdsi.github.io/BookOfOhdsi-2ndEdition/representation/vocabularies.html);
+   SNOMED CT, LOINC, RxNorm and standard units where supported
+
+   Receiving rule: Retain original code/system/version and literal, exact
+   mapping evidence, target domain, mapping date and uncertainty; require active
+   Standard Concept and valid relationships from pinned, lawfully obtained
+   Athena release. Do not invent IDs, equate local codes to US codes, or
+   redistribute licensed vocabularies. Preserve Australian ICD-10-AM/ACHI and
+   AR-DRG versions as source fields where actually recorded; no fabricated
+   billing/diagnosis codes.
+
+3. Boundary / owner: Rare disease phenotype and genotype (T01/T05/T06)
+
+   Selected direction and official source: [GA4GH Phenopackets
+   v2](https://phenopacket-schema.readthedocs.io/en/latest/schema.html),
+   [VRS](https://vrs.ga4gh.org/en/latest/), source HGVS, MONDO/HPO/HGNC and
+   original molecular classification
+
+   Receiving rule: Export observed phenotypes, excluded findings, biosamples,
+   interpretations and age/time precision only when supported. Never instantiate
+   an individual phenotype from a disease annotation. Preserve assembly,
+   accession/version, alleles, transcript and source classification; use
+   validated variant normalisation, not ad hoc string matching.
+
+4. Boundary / owner: Array/sequencing assay (T01/T07/T02/T03/T05)
+
+   Selected direction and official source: [GEO
+   MIAME/MINSEQE](https://www.ncbi.nlm.nih.gov/geo/info/MIAME.html), original
+   IDAT/sequence formats, existing named matrix exchange
+
+   Receiving rule: Preserve subject/specimen/aliquot/assay/repeat IDs, native
+   controls, platform, probes, reference build, protocols, masks and QC; use
+   existing UBERON/CL and selected annotation releases. Keep dense matrices out
+   of OMOP; clinically reported discrete results may be projected separately if
+   supported.
+
+5. Boundary / owner: Clinical interoperability (conditional)
+
+   Selected direction and official source: [HL7 FHIR R4 Genomics Reporting
+   STU3](https://www.hl7.org/fhir/uv/genomics-reporting/general.html)
+
+   Receiving rule: Use official profiles for exchange with an actual clinical
+   system; not a new FHIR server or alternative analytical CDM. Validate a
+   chosen profile/version and local terminology before use.
+
+6. Boundary / owner: Animal and venom context (V02)
+
+   Selected direction and official source: [Darwin
+   Core](https://dwc.tdwg.org/terms/), [OBIS
+   event/occurrence/eMoF](https://manual.obis.org/data_format.html)
+
+   Receiving rule: Preserve event, taxon, organism, voucher, material sample,
+   pool, collection and measurement separately; NCBI Taxonomy and WoRMS
+   identifiers where verified. No creation of occurrence or individual animal
+   from a BioSample accession alone; no inference of delivered venom from
+   species-only evidence.
+
+7. Boundary / owner: Provenance (T00/T09, all streams)
+
+   Selected direction and official source: [W3C
+   PROV](https://www.w3.org/TR/prov-o/) semantics
+
+   Receiving rule: Existing source/derived artifact receipts act as entities,
+   exact commands/runs as activities, responsible software/operator as agents.
+   Link actual hashes and revisions; no RDF service or new provenance framework.
 
 Conditional future consumers: use MIxS/BioSample checklists for sequence/sample
 metadata, HUPO-PSI native proteomics formats (mzML, mzIdentML, mzTab), UniProt
@@ -114,11 +186,14 @@ patient linkage and exact eligible date precision remain separate from the
 extraction benchmark. Preserve unknowns without translating them to zero.
 
 Next: only after actual V01 access, rights, approved environment and source QC,
-receive the smallest useful ETL using version-pinned official DDL and vocabulary,
+receive the smallest useful ETL using version-pinned official DDL and
+vocabulary,
 explicit field-level maps, keys/FKs, domain/standard/validity and unit/date
 checks, missingness and loss audit, reproducible counts and
-[Data Quality Dashboard](https://ohdsi.github.io/DataQualityDashboard/index.html)
-where applicable. [DQD 2.9.0 release notes](https://github.com/OHDSI/DataQualityDashboard/blob/main/NEWS.md)
+[Data Quality
+Dashboard](https://ohdsi.github.io/DataQualityDashboard/index.html)
+where applicable. [DQD 2.9.0 release
+notes](https://github.com/OHDSI/DataQualityDashboard/blob/main/NEWS.md)
 document v5.5 support (5 October 2026); do not assume every OHDSI tool supports
 all new features. Synthetic routing does not establish CDM conformance.
 No patient-level source, vocabulary archive, clinical text or CDM table is
@@ -153,7 +228,8 @@ admitted source remain distinct receiving work.
 Development-container receipt: Python 3.13.5 / coverage 7.13.3; invented
 vocabulary fixtures only. Missing module and then malformed relationship IDs
 reproduced failures before implementation/fix. Final command:
-`PYTHONPATH=scripts python -m coverage run --branch --source=omop_vocabulary -m unittest discover -s scripts/tests -p test_omop_vocabulary.py -q`,
+`PYTHONPATH=scripts python -m coverage run --branch --source=omop_vocabulary -m
+unittest discover -s scripts/tests -p test_omop_vocabulary.py -q`,
 then `python -m coverage report -m`. Nine tests passed; 67/67 statements and
 26/26 branches in the selected module. Full exact-tree hosted checks,
 independent review and receiving-main verification remain required. No admission
@@ -163,7 +239,8 @@ or qualification gate changes.
 
 Consolidate this dependent slice into the existing OMOP vocabulary PR #137
 rather than open an additional PR. Reuse the existing fact router and
-vocabulary resolution. The [OMOP v5.5 MEASUREMENT definition](https://ohdsi.github.io/CommonDataModel/cdm55.html#measurement)
+vocabulary resolution. The [OMOP v5.5 MEASUREMENT
+definition](https://ohdsi.github.io/CommonDataModel/cdm55.html#measurement)
 requires the person, measurement concept, date and provenance type; native
 unit and numeric source value remain separate from any analysis conversion.
 The [UCUM 2.2 specification](https://ucum.org/ucum) defines case-sensitive
@@ -196,7 +273,9 @@ Added adversarial cases for empty source identities, boolean registry keys,
 datetime/date mixing and extreme exponents: observed failures before the
 fix, then eleven measurement tests and nine existing vocabulary tests passed.
 Python 3.13.5, coverage 7.13.3:
-`PYTHONPATH=scripts python -m coverage run --branch --source=omop_measurement,omop_vocabulary -m unittest discover -s scripts/tests -p 'test_omop*.py' -q`.
+`PYTHONPATH=scripts python -m coverage run --branch
+--source=omop_measurement,omop_vocabulary -m unittest discover -s scripts/tests
+-p 'test_omop*.py' -q`.
 New module 100/100 statements and 46/46 branch outcomes; combined 167/167
 statements and 72/72 branch outcomes. Verified existing source blobs
 c6e9dde9ab0448b05690e6165a25ceaf2afaeb91 (router),
@@ -220,7 +299,8 @@ failure.
 
 ### 7 December — bounded routing and OMOP receiving reconciliation
 
-The [engineering receiving archive](../conductor/archive/engineering_receiving_20261207/index.md)
+The [engineering receiving
+archive](../conductor/archive/engineering_receiving_20261207/index.md)
 binds the actual code/test objects and receiving outcomes. #135's original
 main run 47793251817 failed rust-advisories; #138's narrowly scoped security
 repair passed main run 47797316048 with both router/test blobs unchanged.

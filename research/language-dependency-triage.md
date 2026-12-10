@@ -57,23 +57,131 @@ extensions rather than a new ecosystem.
 
 ## Proposed choices, conditional on a real consumer
 
-| Stage | Preferred candidate / route | Fallback and unresolved work |
-| --- | --- | --- |
-| Typed tables and joins | Rust Polars with Arrow/Parquet | DataFusion CLI for a SQL-only consumer; retain a simple existing DuckDB query when replacement adds needless work. Choose one engine for a stage |
-| HPO similarity and disease associations | Rust `hpo`; Semsimian only for a needed richer score | Preserve source annotations. Semsimian supports weighted/negated terms, but its current nonoptional PyO3 needs native-build qualification |
-| General ontology graph loading | Rust `ontolius` if needed | Qualify the exact MONDO release; its documented tested list does not establish MONDO support. Do not add alongside `hpo` without a separate need |
-| Genomic interval operations | Rust `bedrs` or existing `gia` CLI | Coordinate/build/strand tests; `grangers` only if broader annotation functions repay extra dependency and conversion cost |
-| Differential CpG models | **First numerical candidate: owner's MassDynamics-derived `limma-core`** | Initial 104-test replay passed; fresh R, consumer and local-runner gates remain. Pinned R limma is oracle/fallback; no raw processing, DMR or missMethyl substitution is implied |
-| Raw Illumina arrays | No qualified complete Rust pipeline found in this review | R minfi/SeSAMe reference; **SeSAMe2 C CLI** is a targeted exception candidate with numerical and licence gates |
-| Array DMR inference and probe-aware pathway testing | Keep exact validated method until a suitable replacement is qualified | No verified complete Rust equivalent to the chosen DMR workflow or missMethyl found; a t-test, interval merge or generic enrichment is insufficient |
-| Bulk RNA counts, later T05 | Assess Rust `rsdeseq2` for a DESeq2 estimand; use a separately qualified route if the selected method is limma-voom | The owner's fork has not established voom or general weighted-fitting support. DESeq2 and voom are distinct methods; retain their canonical references |
-| Networks | `petgraph`; add `rustworkx-core` only for a missing algorithm | `leiden-rs` for a qualified community objective; `graphrs` is an alternative integrated stack, not an extra mandatory graph representation |
-| Hierarchical inference | Assess `nuts-rs` with an existing density/gradient route | Julia Turing is the practical fallback when Rust would require substantial model infrastructure. BridgeStan is a C++-backed option; no new sampler |
-| Deterministic kinetics | Assess Rust `diffsol` for an identified ODE/DAE | Julia Catalyst/SciML for reaction construction, inference and unsupported semantics. A solver does not discover kinetics from methylation |
-| Stochastic models | `rebop` for well-mixed reaction jumps; `differential-equations` for a specified SDE | Match the mathematical process and validate distributions/convergence against Julia/analytic references |
-| GPU/tensors | Existing Burn operators first; CubeCL only for a missing kernel | CPU float64 reference. Candle is an alternative if it fits an existing model better. No GPU work solely because hardware is available |
-| Specialist multi-omics | Prefer a qualified Rust/Julia method if it implements the required model | Python `mofapy2` is a legitimate direct interface to MOFA's Python core when that model is needed; generic Rust PCA/NMF is not a MOFA replacement |
-| Ranked gene expression GSEA | Native `rsfgsea` CPU classic mode, if required | Qualify against fgsea; decor is a different scoring/null choice. Neither replaces array probe-bias correction |
+1. Stage: Typed tables and joins
+
+   Preferred candidate / route: Rust Polars with Arrow/Parquet
+
+   Fallback and unresolved work: DataFusion CLI for a SQL-only consumer; retain
+   a simple existing DuckDB query when replacement adds needless work. Choose
+   one engine for a stage
+
+2. Stage: HPO similarity and disease associations
+
+   Preferred candidate / route: Rust `hpo`; Semsimian only for a needed richer
+   score
+
+   Fallback and unresolved work: Preserve source annotations. Semsimian supports
+   weighted/negated terms, but its current nonoptional PyO3 needs native-build
+   qualification
+
+3. Stage: General ontology graph loading
+
+   Preferred candidate / route: Rust `ontolius` if needed
+
+   Fallback and unresolved work: Qualify the exact MONDO release; its documented
+   tested list does not establish MONDO support. Do not add alongside `hpo`
+   without a separate need
+
+4. Stage: Genomic interval operations
+
+   Preferred candidate / route: Rust `bedrs` or existing `gia` CLI
+
+   Fallback and unresolved work: Coordinate/build/strand tests; `grangers` only
+   if broader annotation functions repay extra dependency and conversion cost
+
+5. Stage: Differential CpG models
+
+   Preferred candidate / route: **First numerical candidate: owner's
+   MassDynamics-derived `limma-core`**
+
+   Fallback and unresolved work: Initial 104-test replay passed; fresh R,
+   consumer and local-runner gates remain. Pinned R limma is oracle/fallback; no
+   raw processing, DMR or missMethyl substitution is implied
+
+6. Stage: Raw Illumina arrays
+
+   Preferred candidate / route: No qualified complete Rust pipeline found in
+   this review
+
+   Fallback and unresolved work: R minfi/SeSAMe reference; **SeSAMe2 C CLI** is
+   a targeted exception candidate with numerical and licence gates
+
+7. Stage: Array DMR inference and probe-aware pathway testing
+
+   Preferred candidate / route: Keep exact validated method until a suitable
+   replacement is qualified
+
+   Fallback and unresolved work: No verified complete Rust equivalent to the
+   chosen DMR workflow or missMethyl found; a t-test, interval merge or generic
+   enrichment is insufficient
+
+8. Stage: Bulk RNA counts, later T05
+
+   Preferred candidate / route: Assess Rust `rsdeseq2` for a DESeq2 estimand;
+   use a separately qualified route if the selected method is limma-voom
+
+   Fallback and unresolved work: The owner's fork has not established voom or
+   general weighted-fitting support. DESeq2 and voom are distinct methods;
+   retain their canonical references
+
+9. Stage: Networks
+
+   Preferred candidate / route: `petgraph`; add `rustworkx-core` only for a
+   missing algorithm
+
+   Fallback and unresolved work: `leiden-rs` for a qualified community
+   objective; `graphrs` is an alternative integrated stack, not an extra
+   mandatory graph representation
+
+10. Stage: Hierarchical inference
+
+    Preferred candidate / route: Assess `nuts-rs` with an existing
+    density/gradient route
+
+    Fallback and unresolved work: Julia Turing is the practical fallback when
+    Rust would require substantial model infrastructure. BridgeStan is a
+    C++-backed option; no new sampler
+
+11. Stage: Deterministic kinetics
+
+    Preferred candidate / route: Assess Rust `diffsol` for an identified ODE/DAE
+
+    Fallback and unresolved work: Julia Catalyst/SciML for reaction
+    construction, inference and unsupported semantics. A solver does not
+    discover kinetics from methylation
+
+12. Stage: Stochastic models
+
+    Preferred candidate / route: `rebop` for well-mixed reaction jumps;
+    `differential-equations` for a specified SDE
+
+    Fallback and unresolved work: Match the mathematical process and validate
+    distributions/convergence against Julia/analytic references
+
+13. Stage: GPU/tensors
+
+    Preferred candidate / route: Existing Burn operators first; CubeCL only for
+    a missing kernel
+
+    Fallback and unresolved work: CPU float64 reference. Candle is an
+    alternative if it fits an existing model better. No GPU work solely because
+    hardware is available
+
+14. Stage: Specialist multi-omics
+
+    Preferred candidate / route: Prefer a qualified Rust/Julia method if it
+    implements the required model
+
+    Fallback and unresolved work: Python `mofapy2` is a legitimate direct
+    interface to MOFA's Python core when that model is needed; generic Rust
+    PCA/NMF is not a MOFA replacement
+
+15. Stage: Ranked gene expression GSEA
+
+    Preferred candidate / route: Native `rsfgsea` CPU classic mode, if required
+
+    Fallback and unresolved work: Qualify against fgsea; decor is a different
+    scoring/null choice. Neither replaces array probe-bias correction
 
 Primary sources and version-specific limitations are in the
 [audit](rust-candidate-audit.md). Arrow IPC/Parquet [file
@@ -108,10 +216,12 @@ when later authorised; do not silently maintain a fork. Document provenance and
 licence obligations before copying or translating source.
 
 The
-[central scientific-native standard](https://github.com/edithatogo/repository-standards/blob/main/docs/scientific-native.md)
+[central scientific-native
+standard](https://github.com/edithatogo/repository-standards/blob/main/docs/scientific-native.md)
 already requires exact-source, security, numerical, consumer and resource
 evidence. Its
-[FAIR guidance](https://github.com/edithatogo/repository-standards/blob/main/docs/fair-research-software-standard.md)
+[FAIR
+guidance](https://github.com/edithatogo/repository-standards/blob/main/docs/fair-research-software-standard.md)
 already supports Ponytail reuse. No estate-wide plugin installation, template
 replacement or compulsory language migration is warranted. Research-specific
 candidate decisions belong here; reusable evidence may later justify an opt-in
@@ -127,26 +237,160 @@ selected scientific contract. The
 profiles actual hosted steps and records missing memory/kernel measurements as
 null. The [optional execution profiles](experiments/execution-profiles.json) are
 declarative candidates only, not scheduler or activation configuration. Central
-[Colab preflight](https://github.com/edithatogo/repository-standards/blob/main/docs/optional-colab-qualification.md)
+[Colab
+preflight](https://github.com/edithatogo/repository-standards/blob/main/docs/optional-colab-qualification.md)
 and the existing #160 adoption remain authoritative for the operational route.
 
-| Existing dependency or reviewed candidate | Accelerator classification | Decision and consuming condition |
-| --- | --- | --- |
-| Actual catalogue / HF publisher | CPU / network / storage; no useful tensor acceleration | Retain exact dependencies and integrity; reduce redundant requests in existing T09 owner lane. |
-| limma-core at `1526c2722b4fa43adb7d263f9b56a3b65a01c2b1` | CPU only in pinned core; optional batched FP64 extension candidate | T07: profile fit, parsing, R oracle, moderation/BH separately; group identical design/missingness factorizations first. Consider [cuSOLVERDx](https://docs.nvidia.com/cuda/cusolverdx/0.5.0/index.html) or another qualified batched QR/BLAS kernel only if an actual bottleneck; preserve rank, named output, near-zero, nonfinite and full-family contracts. No TPU precision substitution. |
-| SeSAMe2 / Pylluminator / Mepylome / methylprep family | CPU-first; targeted vector/tensor extension only a candidate | Profile per-sample decode, masks, detection and correction separately. Prefer independent sample concurrency or high RAM if measured. Never infer pOOBAH, NOOB, QCDPB or masking equivalence from GPU arithmetic. |
-| Bismark / external aligner / Modkit / RADMeth | CPU-first at reviewed routes; no accepted GPU/TPU backend | Use existing processed coverage when adequate. Only evaluate a supported aligner/kernel after actual throughput evidence and matching scientific semantics; no speculative port. |
-| MethylAid / missMethyl / named R reference | CPU reference/fallback | Retain exact independently qualified sample QC and probe-bias-aware inference. Generic enrichment or a GPU runtime is not a substitute. |
-| Polars GPU / cuDF | Documented Python Lazy CUDA route, not Rust catalogue acceleration | Conditional large Silver table query; exact null/order/type semantics, detect CPU fallback. No mandatory dataframe dependency. [Source](https://docs.pola.rs/user-guide/gpu-support/). |
-| rsfgsea at `c422ddb205585bd88c23c5ee82644c5572aac2d4` | Experimental hybrid WebGPU simple screening; CPU multilevel refinement | T05 genuine preranked classic GSEA only; CPU first, qualify GPU separately with same ranks, family and RNG. Not missMethyl, decor or a new null. [Source](https://github.com/deminden/rsfgsea/tree/c422ddb205585bd88c23c5ee82644c5572aac2d4). |
-| MOFA / mofapy2 | Documented CuPy CUDA mode | T05 optional same-model comparison if admitted multiple views and actual resource need; compare held-out predictions, factor/subspace agreement and uncertainty, not raw factor sign. [Source](https://biofam.github.io/MOFA2/gpu_training.html). |
-| scvi-tools | CUDA and documented TPU/XLA installation options; selected model support unqualified | Eligible donor-aware single-cell consumer only; exact checkpoint and split, CPU/GPU baseline, explicit TPU device proof. [Source](https://docs.scvi-tools.org/en/stable/installation.html). |
-| Burn / CubeCL; Candle | Existing GPU-capable Rust tensor alternatives; native TPU support not established | Reuse supported operators for an actual model. Select one; no compulsory tensor layer, custom kernel or speculative port. [Burn](https://burn.dev/docs/burn/); [Candle](https://github.com/huggingface/candle). |
-| nuts-rs / Turing; optional NumPyro/JAX | CPU reference; JAX documented CUDA/TPU route | T04 same-model candidate only, exact density/gradient, priors, calibration and ESS/MCSE. No sampler rewrite. [Source](https://docs.jax.dev/en/latest/installation.html). |
-| Reactant / Lux | Documented MLIR/XLA CPU/GPU/TPU and Enzyme AD; no runtime acceptance here | T04 analytic normal-normal density is first concrete CPU compiler consumer; Lux only for independently justified predictor arm, not a requirement for the scalar model. [Source](https://enzymead.github.io/Reactant.jl/stable/). |
-| DiffEqGPU | Documented GPU ensemble route; TPU not established | Conditional T06 permitted human host-response mathematical model only when identifiable and separately admitted; use same equations, precision, event/convergence/uncertainty contract. No toxin optimisation or experimental perturbation. [Source](https://docs.sciml.ai/DiffEqGPU/stable/). |
-| MethylGPT, CpGPT, scVI, Borzoi and eligible MedGemma comparators | Existing model GPU candidates; actual TPU support model/runtime-specific | Retain exact checkpoint, provenance, overlap, splits, output rights and data eligibility; CPU baseline where practical, CUDA then TPU only when supported. No training/clinical claims or arbitrary new models. |
-| Released local AlphaGenome research implementation | Documented JAX accelerator candidate, not proof of local AG2 availability | Existing benign human rare-disease regulatory comparator only, separate source/output terms and actual device. [Source](https://github.com/google-deepmind/alphagenome_research). |
+1. Existing dependency or reviewed candidate: Actual catalogue / HF publisher
+
+   Accelerator classification: CPU / network / storage; no useful tensor
+   acceleration
+
+   Decision and consuming condition: Retain exact dependencies and integrity;
+   reduce redundant requests in existing T09 owner lane.
+
+2. Existing dependency or reviewed candidate: limma-core at
+   `1526c2722b4fa43adb7d263f9b56a3b65a01c2b1`
+
+   Accelerator classification: CPU only in pinned core; optional batched FP64
+   extension candidate
+
+   Decision and consuming condition: T07: profile fit, parsing, R oracle,
+   moderation/BH separately; group identical design/missingness factorizations
+   first. Consider
+   [cuSOLVERDx](https://docs.nvidia.com/cuda/cusolverdx/0.5.0/index.html) or
+   another qualified batched QR/BLAS kernel only if an actual bottleneck;
+   preserve rank, named output, near-zero, nonfinite and full-family contracts.
+   No TPU precision substitution.
+
+3. Existing dependency or reviewed candidate: SeSAMe2 / Pylluminator / Mepylome
+   / methylprep family
+
+   Accelerator classification: CPU-first; targeted vector/tensor extension only
+   a candidate
+
+   Decision and consuming condition: Profile per-sample decode, masks, detection
+   and correction separately. Prefer independent sample concurrency or high RAM
+   if measured. Never infer pOOBAH, NOOB, QCDPB or masking equivalence from GPU
+   arithmetic.
+
+4. Existing dependency or reviewed candidate: Bismark / external aligner /
+   Modkit / RADMeth
+
+   Accelerator classification: CPU-first at reviewed routes; no accepted GPU/TPU
+   backend
+
+   Decision and consuming condition: Use existing processed coverage when
+   adequate. Only evaluate a supported aligner/kernel after actual throughput
+   evidence and matching scientific semantics; no speculative port.
+
+5. Existing dependency or reviewed candidate: MethylAid / missMethyl / named R
+   reference
+
+   Accelerator classification: CPU reference/fallback
+
+   Decision and consuming condition: Retain exact independently qualified sample
+   QC and probe-bias-aware inference. Generic enrichment or a GPU runtime is not
+   a substitute.
+
+6. Existing dependency or reviewed candidate: Polars GPU / cuDF
+
+   Accelerator classification: Documented Python Lazy CUDA route, not Rust
+   catalogue acceleration
+
+   Decision and consuming condition: Conditional large Silver table query; exact
+   null/order/type semantics, detect CPU fallback. No mandatory dataframe
+   dependency. [Source](https://docs.pola.rs/user-guide/gpu-support/).
+
+7. Existing dependency or reviewed candidate: rsfgsea at
+   `c422ddb205585bd88c23c5ee82644c5572aac2d4`
+
+   Accelerator classification: Experimental hybrid WebGPU simple screening; CPU
+   multilevel refinement
+
+   Decision and consuming condition: T05 genuine preranked classic GSEA only;
+   CPU first, qualify GPU separately with same ranks, family and RNG. Not
+   missMethyl, decor or a new null.
+   [Source](https://github.com/deminden/rsfgsea/tree/c422ddb205585bd88c23c5ee82644c5572aac2d4).
+
+8. Existing dependency or reviewed candidate: MOFA / mofapy2
+
+   Accelerator classification: Documented CuPy CUDA mode
+
+   Decision and consuming condition: T05 optional same-model comparison if
+   admitted multiple views and actual resource need; compare held-out
+   predictions, factor/subspace agreement and uncertainty, not raw factor sign.
+   [Source](https://biofam.github.io/MOFA2/gpu_training.html).
+
+9. Existing dependency or reviewed candidate: scvi-tools
+
+   Accelerator classification: CUDA and documented TPU/XLA installation options;
+   selected model support unqualified
+
+   Decision and consuming condition: Eligible donor-aware single-cell consumer
+   only; exact checkpoint and split, CPU/GPU baseline, explicit TPU device
+   proof. [Source](https://docs.scvi-tools.org/en/stable/installation.html).
+
+10. Existing dependency or reviewed candidate: Burn / CubeCL; Candle
+
+    Accelerator classification: Existing GPU-capable Rust tensor alternatives;
+    native TPU support not established
+
+    Decision and consuming condition: Reuse supported operators for an actual
+    model. Select one; no compulsory tensor layer, custom kernel or speculative
+    port. [Burn](https://burn.dev/docs/burn/);
+    [Candle](https://github.com/huggingface/candle).
+
+11. Existing dependency or reviewed candidate: nuts-rs / Turing; optional
+    NumPyro/JAX
+
+    Accelerator classification: CPU reference; JAX documented CUDA/TPU route
+
+    Decision and consuming condition: T04 same-model candidate only, exact
+    density/gradient, priors, calibration and ESS/MCSE. No sampler rewrite.
+    [Source](https://docs.jax.dev/en/latest/installation.html).
+
+12. Existing dependency or reviewed candidate: Reactant / Lux
+
+    Accelerator classification: Documented MLIR/XLA CPU/GPU/TPU and Enzyme AD;
+    no runtime acceptance here
+
+    Decision and consuming condition: T04 analytic normal-normal density is
+    first concrete CPU compiler consumer; Lux only for independently justified
+    predictor arm, not a requirement for the scalar model.
+    [Source](https://enzymead.github.io/Reactant.jl/stable/).
+
+13. Existing dependency or reviewed candidate: DiffEqGPU
+
+    Accelerator classification: Documented GPU ensemble route; TPU not
+    established
+
+    Decision and consuming condition: Conditional T06 permitted human
+    host-response mathematical model only when identifiable and separately
+    admitted; use same equations, precision, event/convergence/uncertainty
+    contract. No toxin optimisation or experimental perturbation.
+    [Source](https://docs.sciml.ai/DiffEqGPU/stable/).
+
+14. Existing dependency or reviewed candidate: MethylGPT, CpGPT, scVI, Borzoi
+    and eligible MedGemma comparators
+
+    Accelerator classification: Existing model GPU candidates; actual TPU
+    support model/runtime-specific
+
+    Decision and consuming condition: Retain exact checkpoint, provenance,
+    overlap, splits, output rights and data eligibility; CPU baseline where
+    practical, CUDA then TPU only when supported. No training/clinical claims or
+    arbitrary new models.
+
+15. Existing dependency or reviewed candidate: Released local AlphaGenome
+    research implementation
+
+    Accelerator classification: Documented JAX accelerator candidate, not proof
+    of local AG2 availability
+
+    Decision and consuming condition: Existing benign human rare-disease
+    regulatory comparator only, separate source/output terms and actual device.
+    [Source](https://github.com/google-deepmind/alphagenome_research).
 
 No new dependency selected or installed. Profile real consumer first, prefer CPU
 reuse or high-RAM only when justified, qualify optional alternatives in isolated

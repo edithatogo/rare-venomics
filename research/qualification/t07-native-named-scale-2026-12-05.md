@@ -1,7 +1,9 @@
 # T07 — full-sized invented multi-sample named exchange candidate
 
-5 December 2026; base `f275332226d85166a696ba4b3316353183d5f45a`; existing consumer Git blob
-`f22605d472567c4c8f67cff16c73b5c7aafb7b50` unchanged. The new [scale test](../../scripts/tests/test_native_named_scale.R)
+5 December 2026; base `f275332226d85166a696ba4b3316353183d5f45a`; existing
+consumer Git blob
+`f22605d472567c4c8f67cff16c73b5c7aafb7b50` unchanged. The new [scale
+test](../../scripts/tests/test_native_named_scale.R)
 and [free-hosted workflow](../../.github/workflows/native-named-scale.yml)
 reuse the existing named TSV receiver and Bioconductor 3.22 image;
 install only the pinned limma 3.66.0 package if needed. No raw-array,
@@ -33,7 +35,8 @@ are uploaded. No new dependency/backend, clinical inputs, new
 scientific method, paid compute or expiring artifact. Triggers
 restricted to the actual consumer/test/workflow.
 
-R script blob `d2845246d8d54cbeec022ccb20460b0286868561`; workflow blob `cdef4a1db6902f2e1e192845ee5475ed059650b8`.
+R script blob `d2845246d8d54cbeec022ccb20460b0286868561`; workflow blob
+`cdef4a1db6902f2e1e192845ee5475ed059650b8`.
 Local Rscript unavailable: no local R parse/execution pass claimed.
 Local NumPy design preflight confirmed rank 8 for both dimensions
 and the three fitted patterns, with residual df 14/13/12 and
@@ -57,7 +60,8 @@ has 52 unique CRC-valid members, hook candidate
 `fda089998e3870cdf80fe557d5c94906ee6b7593`, tested tree
 `3e04b6ddb7e45d48b7b2ebce72a93f59d32e0be0`. Received main
 `63f68bbb962b73e79804ce9b70263aeeb65dfc86` has that exact tree.
-Receiving [strict run 47513036333](https://github.com/edithatogo/rare-venomics/actions/runs/47513036333)
+Receiving [strict run
+47513036333](https://github.com/edithatogo/rare-venomics/actions/runs/47513036333)
 artifact 15930420695 (258518 bytes, SHA-256
 `8119cd7c30af8281d0af477c02a29798e04d4924d02fbe4a774de171e544c138`):
 50 unique CRC-valid members, 34/34 full checks, 186 harness tests,
@@ -69,12 +73,45 @@ when receiving their corresponding increments; the scale artifacts
 below were independently downloaded, with nine unique members
 and all ZIP CRCs passing in each.
 
-| Run / dimension | Artifact | SHA-256 | Test elapsed s | Peak process RSS bytes |
-|---|---:|---|---:|---:|
-| PR 47503529471 / 22 | 15926116830 | ba5f3d671e862f5bc21c738165a807f7f47a8f4ea184a647cf223230f85fab62 | 83.971 | 1167654912 |
-| PR 47503529471 / 36 | 15926081737 | d3446da46ab1ee82b3d082b169fbaa420356c673d9a9c29a7a8dd45823f0836a | 61.672 | 1723854848 |
-| main 47513036331 / 22 | 15930335124 | a4600657d9b897fd5b7dac8a4df63a3b53d4205a5b158cb1aeca7acfb30cfdfe | 55.601 | 1167847424 |
-| main 47513036331 / 36 | 15929456852 | ddf0561003ec4027d645ca6a642e89edb93cfc8919314f6ba555a554124c1ec7 | 59.733 | 1723957248 |
+1. Run / dimension: PR 47503529471 / 22
+
+   Artifact: 15926116830
+
+   SHA-256: ba5f3d671e862f5bc21c738165a807f7f47a8f4ea184a647cf223230f85fab62
+
+   Test elapsed s: 83.971
+
+   Peak process RSS bytes: 1167654912
+
+2. Run / dimension: PR 47503529471 / 36
+
+   Artifact: 15926081737
+
+   SHA-256: d3446da46ab1ee82b3d082b169fbaa420356c673d9a9c29a7a8dd45823f0836a
+
+   Test elapsed s: 61.672
+
+   Peak process RSS bytes: 1723854848
+
+3. Run / dimension: main 47513036331 / 22
+
+   Artifact: 15930335124
+
+   SHA-256: a4600657d9b897fd5b7dac8a4df63a3b53d4205a5b158cb1aeca7acfb30cfdfe
+
+   Test elapsed s: 55.601
+
+   Peak process RSS bytes: 1167847424
+
+4. Run / dimension: main 47513036331 / 36
+
+   Artifact: 15929456852
+
+   SHA-256: ddf0561003ec4027d645ca6a642e89edb93cfc8919314f6ba555a554124c1ec7
+
+   Test elapsed s: 59.733
+
+   Peak process RSS bytes: 1723957248
 
 Every container exited zero with no OOM. Both dimension-specific
 input-hashes.tsv files, manifest hashes, consumer/test source hashes,
@@ -88,7 +125,9 @@ claim byte-identical fitted outputs or an independent eBayes prior
 oracle; only aggregate error receipts retained. The actual eligible
 synthetic workload fits free hosted runner resources. Runtime
 differences are separate observations, not a controlled speed
-comparison. [Main scale runs](https://github.com/edithatogo/rare-venomics/actions/runs/47513036331)
+comparison. [Main scale
+runs](https://github.com/edithatogo/rare-venomics/actions/runs/47513036331)
 qualify this bounded full-size M/design exchange and full-family
 inference contract, not actual governed data ingestion, control/QC
-policy or biological effects. [Archive](../../conductor/archive/t07_qc_named_scale_20261205/index.md).
+policy or biological effects.
+[Archive](../../conductor/archive/t07_qc_named_scale_20261205/index.md).

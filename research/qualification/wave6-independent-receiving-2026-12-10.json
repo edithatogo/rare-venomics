@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "record_type": "immutable_source_publication_receiving",
+  "observed_on": "2026-12-10",
+  "source_revision": "be722d5e4e6ead79a0169af1bccd9f1f9e9de180",
+  "strict_run_id": 48476135629,
+  "publisher_run_id": 48476135659,
+  "publisher_run_conclusion": "success",
+  "artifact": {
+    "id": 16369118251,
+    "size_bytes": 80958,
+    "sha256": "f6d77fe8b2694188bcdafb041faa0eb0d3fdb7d048a852013cfd1d26b00aa917",
+    "independently_downloaded_and_hashed": true,
+    "unique_zip_members": 26,
+    "all_member_crc_valid": true
+  },
+  "publisher_release": {
+    "hub_commit": "53d72b8aff5ebf4cb7a3e1b278d4120f304e56a8",
+    "hub_commit_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/commit/53d72b8aff5ebf4cb7a3e1b278d4120f304e56a8",
+    "hub_parent_commit": "7b965d8654a89348e5e236e03c6021db18c001b4",
+    "manifest_sha256": "266c1b9cee479f4010768e55cafdbe7a81225ed282afde3ad279b9d67c1398ec",
+    "missing_paths": [
+      "bronze/geo/GSE132181/GSE132181_RAW.tar",
+      "releases/2026-12-10-methylation-originals-wave6/NOTICE.md",
+      "releases/2026-12-10-methylation-originals-wave6/manifest.json",
+      "releases/2026-12-10-methylation-originals-wave6/provenance.json"
+    ],
+    "release_id": "2026-12-10-methylation-originals-wave6",
+    "remote_objects": [
+      {
+        "local_sha256": "e3a273769ff0addc39c36e188ea1f5a2a3ac81c11cf7f81981baa737ef1059f8",
+        "observed_hash": "e3a273769ff0addc39c36e188ea1f5a2a3ac81c11cf7f81981baa737ef1059f8",
+        "path_in_repo": "bronze/geo/GSE132181/GSE132181_RAW.tar",
+        "size_bytes": 5923256320,
+        "status": "verified",
+        "verification_method": "lfs_sha256"
+      },
+      {
+        "local_sha256": "430861035ef9fa1360ebfd4599510bed1e820f67d5c6f587e82dd0a2016132c9",
+        "observed_hash": "430861035ef9fa1360ebfd4599510bed1e820f67d5c6f587e82dd0a2016132c9",
+        "path_in_repo": "releases/2026-12-10-methylation-originals-wave6/NOTICE.md",
+        "size_bytes": 1982,
+        "status": "verified",
+        "verification_method": "download_sha256"
+      },
+      {
+        "local_sha256": "1c95ba86ea4e2cf8627cd7a19f34b3dd875b1e71f6cb2c02c461593d3b0c70c4",
+        "observed_hash": "1c95ba86ea4e2cf8627cd7a19f34b3dd875b1e71f6cb2c02c461593d3b0c70c4",
+        "path_in_repo": "bronze/reference/methylation/2026-12-10/large-originals-review.json",
+        "size_bytes": 13742,
+        "status": "verified",
+        "verification_method": "download_sha256"
+      },
+      {
+        "local_sha256": "266c1b9cee479f4010768e55cafdbe7a81225ed282afde3ad279b9d67c1398ec",
+        "observed_hash": "266c1b9cee479f4010768e55cafdbe7a81225ed282afde3ad279b9d67c1398ec",
+        "path_in_repo": "releases/2026-12-10-methylation-originals-wave6/manifest.json",
+        "size_bytes": 1830,
+        "status": "verified",
+        "verification_method": "download_sha256"
+      },
+      {
+        "local_sha256": "66f75aacb47b2978ea1425e2769f175891163977d57fa0857e0a5b79ad1a3e02",
+        "observed_hash": "66f75aacb47b2978ea1425e2769f175891163977d57fa0857e0a5b79ad1a3e02",
+        "path_in_repo": "releases/2026-12-10-methylation-originals-wave6/provenance.json",
+        "size_bytes": 1549,
+        "status": "verified",
+        "verification_method": "download_sha256"
+      }
+    ],
+    "role": "input",
+    "source_disk_budget": {
+      "free_bytes_after_publication": 87992115200,
+      "free_bytes_before": 93942947840,
+      "pending_source_bytes": 5923256320,
+      "reserve_bytes": 2000000000
+    },
+    "status": "published_verified"
+  },
+  "independent_readback": {
+    "status": "remote_verified",
+    "hub_revision": "53d72b8aff5ebf4cb7a3e1b278d4120f304e56a8",
+    "objects": [
+      {
+        "path_in_repo": "bronze/geo/GSE132181/GSE132181_RAW.tar",
+        "size_bytes": 5923256320,
+        "local_sha256": "e3a273769ff0addc39c36e188ea1f5a2a3ac81c11cf7f81981baa737ef1059f8",
+        "verification_method": "lfs_sha256",
+        "observed_hash": "e3a273769ff0addc39c36e188ea1f5a2a3ac81c11cf7f81981baa737ef1059f8",
+        "status": "verified"
+      },
+      {
+        "path_in_repo": "releases/2026-12-10-methylation-originals-wave6/NOTICE.md",
+        "size_bytes": 1982,
+        "local_sha256": "430861035ef9fa1360ebfd4599510bed1e820f67d5c6f587e82dd0a2016132c9",
+        "verification_method": "download_sha256",
+        "observed_hash": "430861035ef9fa1360ebfd4599510bed1e820f67d5c6f587e82dd0a2016132c9",
+        "status": "verified"
+      },
+      {
+        "path_in_repo": "bronze/reference/methylation/2026-12-10/large-originals-review.json",
+        "size_bytes": 13742,
+        "local_sha256": "1c95ba86ea4e2cf8627cd7a19f34b3dd875b1e71f6cb2c02c461593d3b0c70c4",
+        "verification_method": "download_sha256",
+        "observed_hash": "1c95ba86ea4e2cf8627cd7a19f34b3dd875b1e71f6cb2c02c461593d3b0c70c4",
+        "status": "verified"
+      },
+      {
+        "path_in_repo": "releases/2026-12-10-methylation-originals-wave6/manifest.json",
+        "size_bytes": 1830,
+        "local_sha256": "266c1b9cee479f4010768e55cafdbe7a81225ed282afde3ad279b9d67c1398ec",
+        "verification_method": "download_sha256",
+        "observed_hash": "266c1b9cee479f4010768e55cafdbe7a81225ed282afde3ad279b9d67c1398ec",
+        "status": "verified"
+      }
+    ],
+    "receipt_sha256": "56a720bd5db0a3a54c71240afd189d4be04f728e9dd0706e6812e599d96a5b0a",
+    "provenance_validated": true,
+    "complete_archive_redownloaded": false,
+    "large_object_verification": "Observed immutable Hub LFS size and SHA-256; no fresh complete raw archive download"
+  },
+  "capacity_interpretation": "Actual free bytes before and after publication are observed for this one runner; this is not a universal runner capacity or SDK peak bound. Optional subsequent cache removal reduces retained logical source bytes; this run did not require cleanup to fit.",
+  "scientific_admission": false,
+  "N1_frozen": false,
+  "disease_effects_fitted": false,
+  "next_selected_phase": "The existing Wave7 two-matrix source review can now be activated after its received URL prerequisite and current candidate gates; no extra metadata is selected."
+}

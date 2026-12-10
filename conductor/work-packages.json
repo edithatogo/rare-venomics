@@ -85,14 +85,43 @@
           "kind": "execution",
           "path": "research/acquisition-batches/pilot-2026-12-10/summary.json",
           "sha256": "4d78d63cbb7da80f42edda527c314e3eb157c49e77c29a5297392871a154fe36"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/work-package-pilot-2026-12-10/hosted-series-batch.json",
+          "sha256": "b03a9ceb2ee980435cb4ac442eaec6a9c383838d01bfc1c70d2c1e1f042ead00",
+          "source_sha": "ef795ba6e640006fbb1d6e8270986d687d661ed0"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/work-package-pilot-2026-12-10/assurance-independent-review.json",
+          "sha256": "e1ef8653c95113c258a999c58d3a86a23c5cd5b9f49e850f1d83e30bc250ef04",
+          "source_sha": "105d50c7623a97ef653cc5150c6d2fed27959872"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/work-package-pilot-2026-12-10/documentation-independent-review.json",
+          "sha256": "16dfba3b492921eba002f5d789182c7228ceb0a5f039c8b0216ed94db7cedf0e",
+          "source_sha": "0fb0c49b951f443a3a02c1f981f8cf6bac645555"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/work-package-pilot-2026-12-10/integration-qualification.json",
+          "sha256": "7e7ff18b3fb9a9b62fc0e3cdc92b492d92735668cd66fe259228540908a817b5"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/work-package-pilot-2026-12-10/n1-format-handoff/preservation-receipt.json",
+          "sha256": "9626765936a070168771b650971776946690713943f0006a248d8599c2091939",
+          "source_sha": "7f454b3b81dbb7bee25e792eaa863920ec981ad0"
         }
       ],
       "exclusions": [
         "Do not edit the numerical gates separately owned by PR188.",
-        "Preserve received PR194 dependency graph, source dispositions, experiment pipeline and registered releases.",
-        "Preserve received PR193 publisher and PR195 private cohort receiver changes.",
-        "Do not edit PR200 publisher delivery paths or independently receive PR197 source evidence.",
-        "Resolve five overlapping control documents with separately owned PR198 before integration; its assurance hold remains unchanged.",
+        "Preserve received PR193, PR194, PR195 and PR200 production source, source dispositions, registered releases and dependency graph.",
+        "Do not independently receive PR197 source evidence or PR201 scientific/native inference and prospective N1 work.",
+        "PR198 at 0fb0c49b951f443a3a02c1f981f8cf6bac645555 supplies the prospective assurance/documentation parent. Receive that separately owned candidate through its actual gates before this package; its current five policy documents are intentionally superseded here, while its remaining files and exact evidence are retained.",
+        "The existing ownership checker still reports open PR198 overlaps until its receiving lifecycle is resolved; an ancestor commit, passing focused check or package summary grants no ownership or merge authority.",
         "No new scientific admission, data publication, paid execution, scheduler or merge authority.",
         "Existing public PR scientific/numerical/privacy checks remain required."
       ]

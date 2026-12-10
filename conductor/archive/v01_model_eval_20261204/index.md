@@ -12,14 +12,16 @@ The actual receiving-main commit is
 
 - Final PR head `377646f10f5ccbf533d4c6ea5091b48f5b01d2cd`,
   base `5079d5fa1bb81e1482a0954d567089231f6d8ef4`.
-  [Strict PR run](https://github.com/edithatogo/rare-venomics/actions/runs/47316118564),
+  [Strict PR
+  run](https://github.com/edithatogo/rare-venomics/actions/runs/47316118564),
   artifact 15832912100, SHA-256
   `5d52c836d14e49af6485b5492d179207378416998f06bcf7d1dfdfad88e0a43a`.
   Actual native-hook replay passed on candidate
   `55e18167eccd5d56e7cb755bb873a674e5127a00` and the exact receiving tree.
   34/34 strict checks passed, 169 harness tests passed, 189/189 changed
   executable lines covered. Privacy, dependency and Codecov patch checks passed.
-- [Receiving-main run](https://github.com/edithatogo/rare-venomics/actions/runs/47320975814),
+- [Receiving-main
+  run](https://github.com/edithatogo/rare-venomics/actions/runs/47320975814),
   artifact 15834172209, SHA-256
   `0b2fd628725f22a91e9d9eede444dfcf2400d104a53f136d71c712a9cd69edc6`.
   Actual 34/34 strict checks, 169 tests and 189/189 patch coverage, matching

@@ -35,13 +35,32 @@ instead of silently dropping them.
 
 ## Tables
 
-| File | Unit and contents |
-| --- | --- |
-| `datasets.jsonl` | One accession, including failures; title, organism, platform, assay type, public/update dates, PubMed links, source relations, independently checked assay counts, source request references |
-| `assays.jsonl` | One series–GSM membership, safe tissue/cell/platform/molecule/organism fields and public source accession links; no age, sex, diagnosis, variant, patient title or contact export |
-| `files.jsonl` | Source-declared supplementary file URLs, and PRIDE file categories/sizes/checksums when provided; not a new transfer receipt |
-| `requests.jsonl` | URL, resolved URL, timestamp in Unix milliseconds, HTTP outcome, bytes, local SHA-256, attempts and cache-object reference |
-| `summary.json` | Input hash, requested/catalogued/failed counts, distinct assay IDs, elapsed execution time and limitations |
+1. File: `datasets.jsonl`
+
+   Unit and contents: One accession, including failures; title, organism,
+   platform, assay type, public/update dates, PubMed links, source relations,
+   independently checked assay counts, source request references
+
+2. File: `assays.jsonl`
+
+   Unit and contents: One series–GSM membership, safe
+   tissue/cell/platform/molecule/organism fields and public source accession
+   links; no age, sex, diagnosis, variant, patient title or contact export
+
+3. File: `files.jsonl`
+
+   Unit and contents: Source-declared supplementary file URLs, and PRIDE file
+   categories/sizes/checksums when provided; not a new transfer receipt
+
+4. File: `requests.jsonl`
+
+   Unit and contents: URL, resolved URL, timestamp in Unix milliseconds, HTTP
+   outcome, bytes, local SHA-256, attempts and cache-object reference
+
+5. File: `summary.json`
+
+   Unit and contents: Input hash, requested/catalogued/failed counts, distinct
+   assay IDs, elapsed execution time and limitations
 
 JSONL is deliberately sufficient for the small metadata catalogue and is
 directly readable by Arrow/Polars and Hugging Face. It avoids a dataframe
@@ -82,12 +101,16 @@ remains explicit.
 
 Primary documentation:
 
-- [GEO programmatic access](https://www.ncbi.nlm.nih.gov/geo/info/geo_paccess.html)
-- [GEO downloads and metadata formats](https://www.ncbi.nlm.nih.gov/geo/info/download.html)
+- [GEO programmatic
+  access](https://www.ncbi.nlm.nih.gov/geo/info/geo_paccess.html)
+- [GEO downloads and metadata
+  formats](https://www.ncbi.nlm.nih.gov/geo/info/download.html)
 - [SOFT format](https://www.ncbi.nlm.nih.gov/geo/info/soft.html)
 - [EUtils usage and rate limits](https://www.ncbi.nlm.nih.gov/books/NBK25497/)
-- [NCBI disclaimer and copyright notice](https://www.ncbi.nlm.nih.gov/About/disclaimer.html)
-- [PRIDE API documentation](https://www.ebi.ac.uk/pride/ws/archive/v3/docs/api-guide.html)
+- [NCBI disclaimer and copyright
+  notice](https://www.ncbi.nlm.nih.gov/About/disclaimer.html)
+- [PRIDE API
+  documentation](https://www.ebi.ac.uk/pride/ws/archive/v3/docs/api-guide.html)
 - [PRIDE's maintained client](https://github.com/PRIDE-Archive/pridepy)
 
 ## Ponytail dependency decision
@@ -121,7 +144,8 @@ cargo +1.95.0 run --locked --manifest-path tools/catalogue/Cargo.toml \
 ```
 
 The command writes JSON to stdout only. Exit 0 means the inputs are structurally
-valid and a report was produced; unmapped or ambiguous annotations remain in that
+valid and a report was produced; unmapped or ambiguous annotations remain in
+that
 report. Exit 1 rejects malformed inputs, duplicate series–assay memberships,
 duplicate/conflicting reference mappings, incompatible identifier namespaces,
 unbound sources, or inputs larger than 16 MiB each. It never writes the input
@@ -136,17 +160,34 @@ complete source string, including its characteristic key and case; there is no
 fuzzy match or silent synonym expansion. The permitted predicates have explicit
 direction from the source label to the ontology term:
 
-| Predicate / report status | Meaning |
-| --- | --- |
-| `skos:exactMatch` / `exact` | Curator-declared equivalent context |
-| `skos:broadMatch` / `broader` | Target ontology concept is broader than the source label; source detail is retained |
-| `skos:relatedMatch` / `related` | Context is related, without an equivalence or subsumption claim |
-| Multiple candidates / `ambiguous` | Every candidate is retained; none is selected automatically |
-| No candidate / `unmapped` | A source label exists but has no curated mapping |
-| No source annotations / `unreported` | The catalogue supplied no tissue/cell annotation for that membership |
+1. Predicate / report status: `skos:exactMatch` / `exact`
+
+   Meaning: Curator-declared equivalent context
+
+2. Predicate / report status: `skos:broadMatch` / `broader`
+
+   Meaning: Target ontology concept is broader than the source label; source
+   detail is retained
+
+3. Predicate / report status: `skos:relatedMatch` / `related`
+
+   Meaning: Context is related, without an equivalence or subsumption claim
+
+4. Predicate / report status: Multiple candidates / `ambiguous`
+
+   Meaning: Every candidate is retained; none is selected automatically
+
+5. Predicate / report status: No candidate / `unmapped`
+
+   Meaning: A source label exists but has no curated mapping
+
+6. Predicate / report status: No source annotations / `unreported`
+
+   Meaning: The catalogue supplied no tissue/cell annotation for that membership
 
 Namespaces determine the target's meaning. For example, a source characteristic
-named `cell type: Peripheral blood` may map to an Uberon anatomical concept; this
+named `cell type: Peripheral blood` may map to an Uberon anatomical concept;
+this
 does not declare a blood cell type or measured cellular composition. Organism
 metadata and the complete original labels are retained. Repeated GSM accessions
 in different series remain separate memberships and never become independent
@@ -164,10 +205,12 @@ Every report records SHA-256 hashes of all three exact input files, source
 declarations, annotation-status counts and sorted assay context. It explicitly
 keeps `analysis_admitted: false`, `source_claims_verified: false` and
 `independent_participant_count: null`. The separate
-[source qualification receipt](../../research/qualification/ontology-context-2026-11-24.md)
+[source qualification
+receipt](../../research/qualification/ontology-context-2026-11-24.md)
 supplies the actual byte/term checks; syntactically valid URLs, version labels,
 licences and digests alone do not verify those claims or provide distribution
-clearance. The original [MONDO/HPO receipt](../../research/qualification/ontology-source-receipt.md)
+clearance. The original [MONDO/HPO
+receipt](../../research/qualification/ontology-source-receipt.md)
 continues to own disease-reference qualification.
 
 This bounded metadata join uses the crate's existing Serde, SHA-2, Reqwest URL
@@ -195,7 +238,8 @@ cargo +1.95.0 run --locked --manifest-path tools/catalogue/Cargo.toml \
 The optional registry has `schema_version: 1`, two `sources` named
 `HGNC-complete` and `HGNC-withdrawn`, and `records`. Both sources use the same
 release and the source fields documented above. Each record supplies `hgnc_id`,
-`symbol`, `name`, `status`, `alias_symbol` and `prev_symbol` arrays, `entrez_id`,
+`symbol`, `name`, `status`, `alias_symbol` and `prev_symbol` arrays,
+`entrez_id`,
 `ensembl_gene_id` and `in_withdrawn_source`. The registry records the exact
 generation-bound archive URLs, downloaded-byte hashes and HGNC's declared
 CC0-1.0 licence.
@@ -203,7 +247,8 @@ CC0-1.0 licence.
 Every disease-reference gene must match one selected HGNC ID and its exact
 current approved symbol. Records must declare `status: "Approved"` and
 `in_withdrawn_source: false`. An unknown ID, a conflicting or duplicated ID or
-approved symbol, an alias or previous symbol substituted for the approved symbol,
+approved symbol, an alias or previous symbol substituted for the approved
+symbol,
 a withdrawn record, or an unconsumed extra gene rejects the enriched report.
 Multiple diseases may share a gene. Source alias and previous-symbol strings are
 retained and sorted, but never become lookup keys or automatic replacements.
@@ -214,7 +259,8 @@ With `--hgnc`, the report adds `reference_genes`, `gene_reference_sources`,
 `gene_reference_scope` and `input_sha256.hgnc_reference`. NCBI Gene and Ensembl
 identifiers are HGNC-supplied cross-references; their presence does not qualify
 NCBI/Ensembl release contents, transcript choices, genome builds or array
-annotation joins. The [HGNC qualification receipt](../../research/qualification/hgnc-context-2026-11-25.md)
+annotation joins. The [HGNC qualification
+receipt](../../research/qualification/hgnc-context-2026-11-25.md)
 owns the independent archive and extraction checks, including the selected IDs'
 absence from the withdrawn file. The runtime validates supplied declarations and
 exact joins; `source_claims_verified` and `analysis_admitted` remain false,
@@ -223,7 +269,8 @@ Without `--hgnc`, the existing three-input report is unchanged.
 
 ## Bounded native pharmacogenomic reference candidate
 
-`pgx-reference` is a read-only, exact known-call lookup for a qualified CYP3A5 JSON
+`pgx-reference` is a read-only, exact known-call lookup for a qualified CYP3A5
+JSON
 reference in the PharmCAT phenotype-table format. No new crate or Java runtime.
 It checks the supplied SHA-256, gene/version, row structure and unique simple
 unordered diploid allele pairs; preserves source labels and explicit unknowns.
@@ -232,7 +279,8 @@ clinical analysis. A caller-supplied digest is an integrity check, not proof
 of authenticity. No source redistribution or other genes are implied.
 
 For an approved local copy of the pinned upstream reference (see the
-[qualification receipt](../../research/qualification/t06-native-pgx-reference-2026-12-06.md)):
+[qualification
+receipt](../../research/qualification/t06-native-pgx-reference-2026-12-06.md)):
 
 ```sh
 cargo +1.95.0 run --locked --manifest-path tools/catalogue/Cargo.toml \
@@ -244,7 +292,8 @@ cargo +1.95.0 run --locked --manifest-path tools/catalogue/Cargo.toml \
 ```
 
 Run
-`cargo +1.95.0 test --locked --manifest-path tools/catalogue/Cargo.toml --test pgx_reference`
+`cargo +1.95.0 test --locked --manifest-path tools/catalogue/Cargo.toml --test
+pgx_reference`
 for invented-input contract tests. Actual source replay, clinical source
 qualification and scientific admission remain separate; unknown/complex calls
 must not become reference calls. No Java/PharmCAT execution required for the

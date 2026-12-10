@@ -4,7 +4,8 @@ The remaining original T09 publication criteria have actual receiving evidence.
 The separately scoped estate correction is published and independently read
 back. A real scheduled registered-input reconciliation is observed. These
 outcomes do not admit a scientific cohort or implement the planned E0/E2/E3
-scientific adapters. The [machine-readable receipt](t09-estate-schedule-2026-12-08.json)
+scientific adapters. The [machine-readable
+receipt](t09-estate-schedule-2026-12-08.json)
 records the exact inputs, artifacts, checks and retained limitations.
 
 ## Protected integration and receiving verification
@@ -21,7 +22,8 @@ current-base checks were preserved.
 
 The protected merge received main
 `8d027963783f057a821f49928baac388baae4b36`, with that same tree.
-[Receiving Strict CI 48006740635](https://github.com/edithatogo/rare-venomics/actions/runs/48006740635)
+[Receiving Strict CI
+48006740635](https://github.com/edithatogo/rare-venomics/actions/runs/48006740635)
 passed all 34 checks in the full scope; the strict command took 199.715 seconds.
 The downloaded artifact, CRC and source-content digest were independently
 checked. Receiving main has no dirty paths and the same source-content digest
@@ -30,7 +32,8 @@ scientific acceptance.
 
 ## Actual estate publication
 
-[Publication run 48007317108](https://github.com/edithatogo/rare-venomics/actions/runs/48007317108)
+[Publication run
+48007317108](https://github.com/edithatogo/rare-venomics/actions/runs/48007317108)
 completed successfully on that exact main revision at 17:04:01
 Australia/Brisbane. Its `hosted-estate` job used the separate
 `datasets/edithatogo/dataset-estate-registry` OIDC resource for the single
@@ -41,27 +44,54 @@ The resulting immutable estate revision is
 The complete `catalog.json` was read independently at that revision and
 compared with the reviewed candidate:
 
-| Evidence | Observed result |
-| --- | --- |
-| Old revision | `bc551011281caabca9cc2d6e37a72459d8367242` |
-| Old catalog | 43,072 bytes; SHA-256 `54a72ce6185f861eceeca0a2d5d6a9de44fc202363488a79d0b99c8795357c64` |
-| New catalog | 43,833 bytes; SHA-256 `ce587f57566a6d3e8342e7fdb64eea8a06f3c4c044f3e2706ad0f5b79925b88f` |
-| New Git blob | `1e30a6d3bbc42091fa611b529a03ace870979738` |
-| Row comparison | 79 rows; only the atlas row changed, with the other 78 unchanged |
-| Other catalog change | Reviewed `generated_at` value only |
-| Visibility | Public, unchanged |
-| Publication receipt | `published_verified`; actual Hub commit and immutable read-back agree |
+1. Evidence: Old revision
+
+   Observed result: `bc551011281caabca9cc2d6e37a72459d8367242`
+
+2. Evidence: Old catalog
+
+   Observed result: 43,072 bytes; SHA-256
+   `54a72ce6185f861eceeca0a2d5d6a9de44fc202363488a79d0b99c8795357c64`
+
+3. Evidence: New catalog
+
+   Observed result: 43,833 bytes; SHA-256
+   `ce587f57566a6d3e8342e7fdb64eea8a06f3c4c044f3e2706ad0f5b79925b88f`
+
+4. Evidence: New Git blob
+
+   Observed result: `1e30a6d3bbc42091fa611b529a03ace870979738`
+
+5. Evidence: Row comparison
+
+   Observed result: 79 rows; only the atlas row changed, with the other 78
+   unchanged
+
+6. Evidence: Other catalog change
+
+   Observed result: Reviewed `generated_at` value only
+
+7. Evidence: Visibility
+
+   Observed result: Public, unchanged
+
+8. Evidence: Publication receipt
+
+   Observed result: `published_verified`; actual Hub commit and immutable
+   read-back agree
 
 This is a correction of one entry against observed publication, not a new
 assessment of all 79 datasets. Earlier credential denials remain in the
-[original prepared correction](acquisition-admission-2026-12-08/estate-row-correction.json).
+[original prepared
+correction](acquisition-admission-2026-12-08/estate-row-correction.json).
 They are historical failures, not current access blockers. No new static token,
 dataset repository, visibility change, source release or blanket relicensing
 was introduced.
 
 ## Scheduled activation and idempotent reuse
 
-[Run 47999648850](https://github.com/edithatogo/rare-venomics/actions/runs/47999648850)
+[Run
+47999648850](https://github.com/edithatogo/rare-venomics/actions/runs/47999648850)
 is an observed `schedule` event on main
 `550dfe374ede145d47ea7ca8c01efbd86ba22c12`, from 16:07:40 to 16:09:18
 Australia/Brisbane. Its downloaded five-member artifact passed size, SHA-256
@@ -91,8 +121,10 @@ is available; the archive must not be described as lost or available only
 through expiring Actions storage.
 
 Its Actions locator still expires on 13 December 2026 at 19:08:57
-Australia/Brisbane. The [model coverage replay](../../.github/workflows/model-reference-replay.yml)
-and [native QC export replay](../../.github/workflows/native-qc-export-replay.yml)
+Australia/Brisbane. The [model coverage
+replay](../../.github/workflows/model-reference-replay.yml)
+and [native QC export
+replay](../../.github/workflows/native-qc-export-replay.yml)
 still reference that locator. Their annotation coordinates, native gene pairs,
 fixed denominator and technical per-probe export are outside the already
 published 28-file synthetic selection. The saved owner copy is not a
@@ -109,7 +141,8 @@ or a reason to add a workflow framework.
 
 The original T09 source-bound publication, canonical estate reconciliation
 and registered scheduled activation have passed. The preceding
-[source-publication receipt](acquisition-admission-2026-12-08/source-publication-attempt-3.json)
+[source-publication
+receipt](acquisition-admission-2026-12-08/source-publication-attempt-3.json)
 continues to own the original-file and engineering-output acceptance.
 No new cohort analysis, N1 freeze, production scientific adapter, owner-device
 qualification, full estate audit or journal-readiness certification is claimed.

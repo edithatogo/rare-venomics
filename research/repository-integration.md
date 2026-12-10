@@ -10,11 +10,30 @@ rights, cohort, preprocessing and publication responsibilities.
 
 ## Ownership and documentation
 
-| Repository | Owns | Authoritative entry point |
-| --- | --- | --- |
-| `edithatogo/repository-standards` | Shared policy and the pinned privacy scanner | The inspected central revisions in [CI reconciliation](ci-plan.md#central-standards-and-template-reconciliation) |
-| `edithatogo/limma-rust` | Numerical core, named numerical API, synthetic exporter, independent numerical references and supported-method limits | `docs/named-consumer-v1.md` at the exact revision in [the integration pin](contracts/limma-named-v1.json) |
-| `edithatogo/rare-venomics` | Source catalogue, sample declarations, eligibility, preprocessing qualification, received-file checks, provenance, downstream analysis and publication | This boundary document, [T01](../conductor/tracks/t01-sources/index.md) and [T07](../conductor/tracks/t07-backend-qualification/index.md) |
+1. Repository: `edithatogo/repository-standards`
+
+   Owns: Shared policy and the pinned privacy scanner
+
+   Authoritative entry point: The inspected central revisions in [CI
+   reconciliation](ci-plan.md#central-standards-and-template-reconciliation)
+
+2. Repository: `edithatogo/limma-rust`
+
+   Owns: Numerical core, named numerical API, synthetic exporter, independent
+   numerical references and supported-method limits
+
+   Authoritative entry point: `docs/named-consumer-v1.md` at the exact revision
+   in [the integration pin](contracts/limma-named-v1.json)
+
+3. Repository: `edithatogo/rare-venomics`
+
+   Owns: Source catalogue, sample declarations, eligibility, preprocessing
+   qualification, received-file checks, provenance, downstream analysis and
+   publication
+
+   Authoritative entry point: This boundary document,
+   [T01](../conductor/tracks/t01-sources/index.md) and
+   [T07](../conductor/tracks/t07-backend-qualification/index.md)
 
 Keep the numerical specification in limma and link it from atlas. Keep the
 receiving evidence and source-admission decisions in atlas. The integration pin
@@ -84,13 +103,15 @@ fallback.
 The gate is part of the ordinary strict command:
 
 ```sh
-uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py --deep
+uv run --project tools/hf-release --frozen --python 3.15.2 python \
+  scripts/verify.py --deep
 ```
 
 For an isolated diagnosis of the same receiver:
 
 ```sh
-uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/qualify_limma.py \
+uv run --project tools/hf-release --frozen --python 3.15.2 python \
+  scripts/qualify_limma.py \
   --output artifacts/verification/limma-receiving
 ```
 
@@ -103,15 +124,66 @@ GitHub/Cargo registry access, with no write token or patient data.
 
 ## Change and integration order
 
-| Batch | Inputs and executable work | Exit and next consumer |
-| --- | --- | --- |
-| 1. Local enforcement | Install the pinned tools and native hooks in each clone; run the current strict baseline. | Failures are repaired before publishing new source. Hooks scan the actual staged candidate and run the same verifier. |
-| 2a. Source/sample boundary | Review official source metadata, reconcile public assay accessions, validate synthetic declarations and run the real held manifest. | T01 records structural results and unresolved evidence. This may run alongside 2b. |
-| 2b. Numerical boundary | Implement the smallest named API/exporter in limma; compare against the existing independent R oracle; review rejection paths. | Local strict checks and the actual pre-commit hook pass before a local commit is published. |
-| 3. Producer publication and CI | Publish the locally verified Git tree to a limma PR and start its applicable hosted checks. | The real immutable commit unblocks receiving tests while producer CI runs. Producer integration still waits for its checks. Do not invent the future SHA or track `main`. |
-| 4. Receiving integration | Update the atlas pin, run the actual exporter/receiver and every strict local gate, then commit through the hook. | Atlas publishes its own tested tree and receives its own hosted checks. Final integration requires both the accepted producer and receiver; a producer pass alone cannot satisfy this gate. |
-| 5. Bounded closure | Link exact local/provider receipts, review the declared scope and archive only the completed bounded increments. | Parent scientific, historical identity, licence, raw-mirror and actual-device gates retain their own status. |
-| 6. Next scientific dependency | Qualify the selected preprocessing/QC stage and required annotation assets; resolve actual participant independence and applicable governance. | Only the resulting admission and frozen N1 protocol permit disease-conditioned inference. |
+1. Batch: 1. Local enforcement
+
+   Inputs and executable work: Install the pinned tools and native hooks in each
+   clone; run the current strict baseline.
+
+   Exit and next consumer: Failures are repaired before publishing new source.
+   Hooks scan the actual staged candidate and run the same verifier.
+
+2. Batch: 2a. Source/sample boundary
+
+   Inputs and executable work: Review official source metadata, reconcile public
+   assay accessions, validate synthetic declarations and run the real held
+   manifest.
+
+   Exit and next consumer: T01 records structural results and unresolved
+   evidence. This may run alongside 2b.
+
+3. Batch: 2b. Numerical boundary
+
+   Inputs and executable work: Implement the smallest named API/exporter in
+   limma; compare against the existing independent R oracle; review rejection
+   paths.
+
+   Exit and next consumer: Local strict checks and the actual pre-commit hook
+   pass before a local commit is published.
+
+4. Batch: 3. Producer publication and CI
+
+   Inputs and executable work: Publish the locally verified Git tree to a limma
+   PR and start its applicable hosted checks.
+
+   Exit and next consumer: The real immutable commit unblocks receiving tests
+   while producer CI runs. Producer integration still waits for its checks. Do
+   not invent the future SHA or track `main`.
+
+5. Batch: 4. Receiving integration
+
+   Inputs and executable work: Update the atlas pin, run the actual
+   exporter/receiver and every strict local gate, then commit through the hook.
+
+   Exit and next consumer: Atlas publishes its own tested tree and receives its
+   own hosted checks. Final integration requires both the accepted producer and
+   receiver; a producer pass alone cannot satisfy this gate.
+
+6. Batch: 5. Bounded closure
+
+   Inputs and executable work: Link exact local/provider receipts, review the
+   declared scope and archive only the completed bounded increments.
+
+   Exit and next consumer: Parent scientific, historical identity, licence,
+   raw-mirror and actual-device gates retain their own status.
+
+7. Batch: 6. Next scientific dependency
+
+   Inputs and executable work: Qualify the selected preprocessing/QC stage and
+   required annotation assets; resolve actual participant independence and
+   applicable governance.
+
+   Exit and next consumer: Only the resulting admission and frozen N1 protocol
+   permit disease-conditioned inference.
 
 When updating limma later, repeat producer qualification first, then update the
 atlas pin in a separate receiving change. A failed receiving check leaves the
@@ -121,13 +193,15 @@ acceptance evidence. Storage chunking cannot split global moderation or a
 complete BH family.
 
 The [QC/p-value receiving boundary](qc-qualification.md) preserves its failed v1
-result. The [native v2 successor](native-qc-qualification.md) carries one functional
+result. The [native v2 successor](native-qc-qualification.md) carries one
+functional
 C assignment correction as an immutable Atlas-owned patch, retaining the exact
 upstream licence, base revisions and resulting tree. Its separate curated GCT
 asset uses the existing producer interface. The exact native QC/detection and
 raw/Q preservation boundary passes; full scientific/device acceptance remains
 open. No new repository or owned upstream fork is required for this bounded
-patch. Limma numerical code and its existing Atlas producer pin remain unchanged.
+patch. Limma numerical code and its existing Atlas producer pin remain
+unchanged.
 
 ## Native pre-commit enforcement
 

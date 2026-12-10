@@ -70,14 +70,59 @@ audit](https://github.com/edithatogo/limma-rust/blob/main/conductor/evidence/sou
 is authoritative for its implementation. Preserve GPL-3.0-or-later and R-source
 attribution.
 
-| Area | Observed in the current fork | Required next step |
-| --- | --- | --- |
-| Input interface | Production interface remains numeric column-major slices; LM02a's shared test reader rejects duplicate/empty/blank IDs and fresh inputs require exact named alignment | Define and qualify the actual production consumer's IDs/order; retain the seven historical positional cases' unresolved sample-identity provenance |
-| Uncertainty | No `lfcSE` field; CI helper uses `sqrt(s2_post) * stdev_unscaled` | Export actual ordinary/moderated SE from existing components only if needed; retain explicit effect units |
-| Missingness/rank | Per-feature retained-observation refits use LINPACK rank/pivot and residual df; LM01a's fresh complete/missing/edge/singular cases passed their declared comparisons | Qualify the actual consumer's supported missingness/estimability and invalid-input contract; do not extrapolate to untested methods |
-| Sorting/comparison | NaN-aware ordering and p/F p-value, BH, CI and nonfinite gates retained; LM01a's self-contained independent R recipe is complete | Reuse the harness and pinned oracle; extend only for a demonstrated consumer gap |
-| Runtime dependencies | thiserror; CSV/Serde are test dependencies; no faer/statrs | Any numerical-library adoption is new and conditional, not an upgrade of an existing fork dependency |
-| Existing evidence | Historical 104-test baseline; completed LM01a: 30,840 fresh comparisons/110-test suites; completed LM02a: 113-test suites | Production consumer, applicable historical-identity provenance, actual official local-runner and methylation-specific evidence before admission |
+1. Area: Input interface
+
+   Observed in the current fork: Production interface remains numeric
+   column-major slices; LM02a's shared test reader rejects duplicate/empty/blank
+   IDs and fresh inputs require exact named alignment
+
+   Required next step: Define and qualify the actual production consumer's
+   IDs/order; retain the seven historical positional cases' unresolved
+   sample-identity provenance
+
+2. Area: Uncertainty
+
+   Observed in the current fork: No `lfcSE` field; CI helper uses
+   `sqrt(s2_post) * stdev_unscaled`
+
+   Required next step: Export actual ordinary/moderated SE from existing
+   components only if needed; retain explicit effect units
+
+3. Area: Missingness/rank
+
+   Observed in the current fork: Per-feature retained-observation refits use
+   LINPACK rank/pivot and residual df; LM01a's fresh
+   complete/missing/edge/singular cases passed their declared comparisons
+
+   Required next step: Qualify the actual consumer's supported
+   missingness/estimability and invalid-input contract; do not extrapolate to
+   untested methods
+
+4. Area: Sorting/comparison
+
+   Observed in the current fork: NaN-aware ordering and p/F p-value, BH, CI and
+   nonfinite gates retained; LM01a's self-contained independent R recipe is
+   complete
+
+   Required next step: Reuse the harness and pinned oracle; extend only for a
+   demonstrated consumer gap
+
+5. Area: Runtime dependencies
+
+   Observed in the current fork: thiserror; CSV/Serde are test dependencies; no
+   faer/statrs
+
+   Required next step: Any numerical-library adoption is new and conditional,
+   not an upgrade of an existing fork dependency
+
+6. Area: Existing evidence
+
+   Observed in the current fork: Historical 104-test baseline; completed LM01a:
+   30,840 fresh comparisons/110-test suites; completed LM02a: 113-test suites
+
+   Required next step: Production consumer, applicable historical-identity
+   provenance, actual official local-runner and methylation-specific evidence
+   before admission
 
 Follow
 [LM01](https://github.com/edithatogo/limma-rust/blob/bc167f3bc25c4a927e468b0c0f6b24d68bdc156a/conductor/tracks/lm01_baseline_20261122/spec.md)
@@ -109,15 +154,43 @@ scientific method was changed.
 
 ### Source snapshots
 
-| Repository | Inspected source |
-| --- | --- |
-| edithatogo/limma-rust, parent MassDynamics/limma-rust — current candidate | Numerical base `ba41fb6bbf6e3f2524bd44f5be017c827d5c4aaa`; reviewed owner revision `bc167f3bc25c4a927e468b0c0f6b24d68bdc156a` after LM01a/LM02a; limma-core 0.1.0; GPL-3.0-or-later |
-| sinmojito/limma-rust — historical alternative | `c569f87a1b5aa97f3499255bee7a1a8b45e200fa`; Cargo 0.1.0; GPL-3.0-or-later; source-only findings below |
-| zhou-lab/sesame | `f6713747181764e0b7a97b64c3c0d52ab9d82703`; HEAD rechecked; academic/nonprofit research terms plus BSD-2 conditions; commercial use/transfers by inquiry |
-| statrs-dev/statrs | tagged `v0.18.0`, matching the historical sinmojito dependency; absent from the owner's fork |
-| faer | official docs for **0.24.0**, matching the historical sinmojito lock; absent from the owner's fork |
-| vigna/CDFLIB-rs | `98476cddbd07ed33a61f5471678f2938674ee167`; Cargo 0.4.4, MIT |
-| tla-org/rmathlib | `aa3152b3324e57fc95850289e23af8841145155f`; Cargo 1.1.0, GPL-2.0-or-later; excluded below |
+1. Repository: edithatogo/limma-rust, parent MassDynamics/limma-rust — current
+   candidate
+
+   Inspected source: Numerical base `ba41fb6bbf6e3f2524bd44f5be017c827d5c4aaa`;
+   reviewed owner revision `bc167f3bc25c4a927e468b0c0f6b24d68bdc156a` after
+   LM01a/LM02a; limma-core 0.1.0; GPL-3.0-or-later
+
+2. Repository: sinmojito/limma-rust — historical alternative
+
+   Inspected source: `c569f87a1b5aa97f3499255bee7a1a8b45e200fa`; Cargo 0.1.0;
+   GPL-3.0-or-later; source-only findings below
+
+3. Repository: zhou-lab/sesame
+
+   Inspected source: `f6713747181764e0b7a97b64c3c0d52ab9d82703`; HEAD rechecked;
+   academic/nonprofit research terms plus BSD-2 conditions; commercial
+   use/transfers by inquiry
+
+4. Repository: statrs-dev/statrs
+
+   Inspected source: tagged `v0.18.0`, matching the historical sinmojito
+   dependency; absent from the owner's fork
+
+5. Repository: faer
+
+   Inspected source: official docs for **0.24.0**, matching the historical
+   sinmojito lock; absent from the owner's fork
+
+6. Repository: vigna/CDFLIB-rs
+
+   Inspected source: `98476cddbd07ed33a61f5471678f2938674ee167`; Cargo 0.4.4,
+   MIT
+
+7. Repository: tla-org/rmathlib
+
+   Inspected source: `aa3152b3324e57fc95850289e23af8841145155f`; Cargo 1.1.0,
+   GPL-2.0-or-later; excluded below
 
 ## 1. Historical sinmojito audit: source findings at c569f87
 
@@ -198,11 +271,14 @@ performance or cohort failure here.
 
 ### D. Existing comparison scripts are not sufficient acceptance gates
 
-The [upstream dump comparator](https://github.com/sinmojito/limma-rust/blob/c569f87a1b5aa97f3499255bee7a1a8b45e200fa/reference/compare_dumps.R):
+The [upstream dump
+comparator](https://github.com/sinmojito/limma-rust/blob/c569f87a1b5aa97f3499255bee7a1a8b45e200fa/reference/compare_dumps.R):
 
-- warns, rather than fails, when result row sets differ, then compares their intersection;
+- warns, rather than fails, when result row sets differ, then compares their
+  intersection;
 - excludes p-value and F-p-value columns from pass/fail;
-- can ignore one-sided NaN/NA differences because its final comparisons use `na.rm=TRUE`.
+- can ignore one-sided NaN/NA differences because its final comparisons use
+  `na.rm=TRUE`.
 
 For that implementation, reuse its reference generation/dump interface but
 strengthen the comparator: exact key sets, duplicate detection, exact
@@ -246,17 +322,74 @@ already uses ndarray, statrs, anyhow, optional csv/clap/rayon and optional faer.
 Default faer is enabled only for per-probe solves, without faer's own rayon.
 Preserve that deliberate avoidance of nested thread pools.
 
-| Existing code | Reusable capability already available | Conditions |
-| --- | --- | --- |
-| Handwritten economy QR | faer 0.24 `Mat::qr()`, `Qr::compute_thin_Q()`, `thin_R()`, `SolveLstsq::solve_lstsq()` | Full-rank fits preserve OLS method; compare covariance, residuals and rounding, retain feature-gated minimal build |
-| Gram-matrix eigen-based rank/SVD | faer `singular_values()` / `thin_svd()`, or column-pivoted QR | Preserve chosen tolerance/rank/estimability policy; mathematical factorization alone does not define R behavior |
-| Handwritten symmetric eigensolver | faer `self_adjoint_eigen()` | Account for eigenvalue ordering, eigenvector signs and repeated eigenspaces; judge reconstructed quantities, not raw sign equality |
-| Cholesky and triangular-solve plumbing | faer `llt()` and existing solver operations | Return clear non-positive-definite failures; do not silently change the correlation model |
-| Ordinary incomplete beta and log beta | statrs `checked_beta_reg(a,b,x)`, `checked_ln_beta(a,b)` | Argument order differs from local `betai(x,a,b)`; preserve boundary/error semantics and tail accuracy |
-| Ordinary F survival | statrs `FisherSnedecor::sf()` | Uses direct complementary-beta expression, not `1-cdf`; independent tail grid before replacement |
-| Central Student-t survival | statrs `StudentsT::sf()` (already equivalent by symmetry) | Existing `cdf(-x)` is also direct stable tail; replacing is mainly clarity |
-| Inverse Student-t survival wrapper | Existing central-t symmetry: negative lower-tail inverse at p | Local `inverse_cdf(1-p)` loses small p by subtraction; qualify boundary/large-df behavior; not necessarily relevant to every initial stage |
-| Short sort/median/quantile/BH functions | Standard library and existing ndarray | Preserve R type-7 quantiles, ties, NA handling and family semantics; generic defaults may differ |
+1. Existing code: Handwritten economy QR
+
+   Reusable capability already available: faer 0.24 `Mat::qr()`,
+   `Qr::compute_thin_Q()`, `thin_R()`, `SolveLstsq::solve_lstsq()`
+
+   Conditions: Full-rank fits preserve OLS method; compare covariance, residuals
+   and rounding, retain feature-gated minimal build
+
+2. Existing code: Gram-matrix eigen-based rank/SVD
+
+   Reusable capability already available: faer `singular_values()` /
+   `thin_svd()`, or column-pivoted QR
+
+   Conditions: Preserve chosen tolerance/rank/estimability policy; mathematical
+   factorization alone does not define R behavior
+
+3. Existing code: Handwritten symmetric eigensolver
+
+   Reusable capability already available: faer `self_adjoint_eigen()`
+
+   Conditions: Account for eigenvalue ordering, eigenvector signs and repeated
+   eigenspaces; judge reconstructed quantities, not raw sign equality
+
+4. Existing code: Cholesky and triangular-solve plumbing
+
+   Reusable capability already available: faer `llt()` and existing solver
+   operations
+
+   Conditions: Return clear non-positive-definite failures; do not silently
+   change the correlation model
+
+5. Existing code: Ordinary incomplete beta and log beta
+
+   Reusable capability already available: statrs `checked_beta_reg(a,b,x)`,
+   `checked_ln_beta(a,b)`
+
+   Conditions: Argument order differs from local `betai(x,a,b)`; preserve
+   boundary/error semantics and tail accuracy
+
+6. Existing code: Ordinary F survival
+
+   Reusable capability already available: statrs `FisherSnedecor::sf()`
+
+   Conditions: Uses direct complementary-beta expression, not `1-cdf`;
+   independent tail grid before replacement
+
+7. Existing code: Central Student-t survival
+
+   Reusable capability already available: statrs `StudentsT::sf()` (already
+   equivalent by symmetry)
+
+   Conditions: Existing `cdf(-x)` is also direct stable tail; replacing is
+   mainly clarity
+
+8. Existing code: Inverse Student-t survival wrapper
+
+   Reusable capability already available: Existing central-t symmetry: negative
+   lower-tail inverse at p
+
+   Conditions: Local `inverse_cdf(1-p)` loses small p by subtraction; qualify
+   boundary/large-df behavior; not necessarily relevant to every initial stage
+
+9. Existing code: Short sort/median/quantile/BH functions
+
+   Reusable capability already available: Standard library and existing ndarray
+
+   Conditions: Preserve R type-7 quantiles, ties, NA handling and family
+   semantics; generic defaults may differ
 
 Evidence: [faer 0.24 overview](https://docs.rs/faer/0.24.0/faer/), [Qr
 methods](https://docs.rs/faer/0.24.0/faer/linalg/solvers/struct.Qr.html),
@@ -368,13 +501,47 @@ distinguish R-sourced rows from explicitly justified C-sourced divergences.
 
 ### Publicly traceable samples
 
-| Driver sample | Public primary-source mapping | What is still unknown |
-| --- | --- | --- |
-| HM450 `3999492009_R01C01` | Original sesame [official vignette](https://zhou-lab.github.io/sesame-docs/v1.18/inferences.html) documents both files through `sesameAnno_download` Test keys | Current direct endpoint/byte success and lab-input hash not tested |
-| EPIC `GSM2995280_201868590258_R01C01` | [GSM2995280](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM2995280), public blood sample in GSE110530/GSE110555; both ~7MB compressed IDATs listed | No download or hash comparison here |
-| EPICv2 `206909630040_R03C01` | [GSE228820](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE228820), GSM7139627 GM12878 replicate2, raw IDAT archive listed | Exact lab versus released bytes and release de-identification need checking |
-| EPICv2 VCF `206909630042_R08C01` | Same GSE228820, GSM7139626 GM12878 replicate1 | Same limitation; VCF particularly sensitive to de-identification |
-| MSA `207760740030_R01C03` | [GSM8265587](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8265587), GSE264438, NA12878 DNA, paired IDATs listed | GEO explicitly says IDATs de-identified to mask SNP readings; cannot assume identical lab bytes |
+1. Driver sample: HM450 `3999492009_R01C01`
+
+   Public primary-source mapping: Original sesame [official
+   vignette](https://zhou-lab.github.io/sesame-docs/v1.18/inferences.html)
+   documents both files through `sesameAnno_download` Test keys
+
+   What is still unknown: Current direct endpoint/byte success and lab-input
+   hash not tested
+
+2. Driver sample: EPIC `GSM2995280_201868590258_R01C01`
+
+   Public primary-source mapping:
+   [GSM2995280](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM2995280),
+   public blood sample in GSE110530/GSE110555; both ~7MB compressed IDATs listed
+
+   What is still unknown: No download or hash comparison here
+
+3. Driver sample: EPICv2 `206909630040_R03C01`
+
+   Public primary-source mapping:
+   [GSE228820](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE228820),
+   GSM7139627 GM12878 replicate2, raw IDAT archive listed
+
+   What is still unknown: Exact lab versus released bytes and release
+   de-identification need checking
+
+4. Driver sample: EPICv2 VCF `206909630042_R08C01`
+
+   Public primary-source mapping: Same GSE228820, GSM7139626 GM12878 replicate1
+
+   What is still unknown: Same limitation; VCF particularly sensitive to
+   de-identification
+
+5. Driver sample: MSA `207760740030_R01C03`
+
+   Public primary-source mapping:
+   [GSM8265587](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8265587),
+   GSE264438, NA12878 DNA, paired IDATs listed
+
+   What is still unknown: GEO explicitly says IDATs de-identified to mask SNP
+   readings; cannot assume identical lab bytes
 
 Public-index evidence establishes candidate inputs, not a completed
 access/rights/ethics check or permission to infer identity. This original

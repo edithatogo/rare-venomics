@@ -17,11 +17,42 @@
 
 ## Feasibility-first batches
 
-| Order / tasks | Input and action | Output / acceptance |
-| --- | --- | --- |
-| A: .01 / .02 | Read the source API records, original study methods and actual file inventories for GSE261305/PXD003403. Record species, host genotype/subset, venom identity, measured quantities/units, exposure conditions and available kinetic observations. Check existing models before selecting a solver. | `feasibility.md` in this track with exact references/hashes and a source-to-parameter table. Missing quantitative exposure or independent functional observations stays explicitly unknown; a protein identification is not a reaction rate. |
-| B: .03 | If A permits an identifiable question, freeze `n1.md` with parameter bounds, equations, units, independent observations and rejection criteria. Select an existing solver and a reference; record its actual command. Run its applicable small analytic/conservation cases before any biological comparison. | A bounded synthetic model/fixture and exact numerical receipt, through the shared strict code gate. Hold non-identifiable parameters or unverifiable species assumptions; no new solver or general modelling framework. |
-| C: .04 | Only after applicable T01/T07/device and institutional requirements pass, execute the frozen prediction against independently held-out functional observations. Execute N2 afterwards. | Local `data/gold/t06-toxin/` prediction/residual/uncertainty outputs and `n2.md` with proceed / narrow / hold / stop. Numerical accuracy alone cannot support susceptibility, therapy or biological validation. |
+1. Order / tasks: A: .01 / .02
+
+   Input and action: Read the source API records, original study methods and
+   actual file inventories for GSE261305/PXD003403. Record species, host
+   genotype/subset, venom identity, measured quantities/units, exposure
+   conditions and available kinetic observations. Check existing models before
+   selecting a solver.
+
+   Output / acceptance: `feasibility.md` in this track with exact
+   references/hashes and a source-to-parameter table. Missing quantitative
+   exposure or independent functional observations stays explicitly unknown; a
+   protein identification is not a reaction rate.
+
+2. Order / tasks: B: .03
+
+   Input and action: If A permits an identifiable question, freeze `n1.md` with
+   parameter bounds, equations, units, independent observations and rejection
+   criteria. Select an existing solver and a reference; record its actual
+   command. Run its applicable small analytic/conservation cases before any
+   biological comparison.
+
+   Output / acceptance: A bounded synthetic model/fixture and exact numerical
+   receipt, through the shared strict code gate. Hold non-identifiable
+   parameters or unverifiable species assumptions; no new solver or general
+   modelling framework.
+
+3. Order / tasks: C: .04
+
+   Input and action: Only after applicable T01/T07/device and institutional
+   requirements pass, execute the frozen prediction against independently
+   held-out functional observations. Execute N2 afterwards.
+
+   Output / acceptance: Local `data/gold/t06-toxin/`
+   prediction/residual/uncertainty outputs and `n2.md` with proceed / narrow /
+   hold / stop. Numerical accuracy alone cannot support susceptibility, therapy
+   or biological validation.
 
 The future T06 owner resolves public quantitative/model evidence; the applicable
 institutional and trusted-device operators own their decisions/runs. This branch
@@ -32,12 +63,16 @@ feasibility plan.
 
 ### 28 November public-source feasibility assessment
 
-[Batch A feasibility](feasibility.md) now records the original GSE261305/PXD003403
+[Batch A feasibility](feasibility.md) now records the original
+GSE261305/PXD003403
 methods, metadata inventories, source hashes and existing complement-model
-comparison. The [safe source receipt](../../../research/qualification/model-input-readiness-2026-11-28.json)
+comparison. The [safe source
+receipt](../../../research/qualification/model-input-readiness-2026-11-28.json)
 keeps metadata retrieval separate from molecular payloads and model execution.
-The bounded assessment is [received and archived](../../archive/model_input_readiness_20261128/index.md)
-after independent content/artifact review, exact-current-base native-hook/strict,
+The bounded assessment is [received and
+archived](../../archive/model_input_readiness_20261128/index.md)
+after independent content/artifact review, exact-current-base
+native-hook/strict,
 privacy, dependency/provider checks and passing receiving-main verification.
 
 GSE261305's 108 assays are not an established genetically confirmed cohort.
@@ -49,7 +84,8 @@ No N1 freeze, solver selection, model inference or parent-track completion.
 
 ### 28 November conditional model reuse
 
-Receive the [T05-owned model assessment and evaluation contract](../../../research/model-selection-2026-11-28.md)
+Receive the [T05-owned model assessment and evaluation
+contract](../../../research/model-selection-2026-11-28.md)
 only when T06.01/.02 identifies eligible human inputs and a testable exposure
 question. AlphaMissense or a splice predictor may supply consequence-specific
 annotations; AG2 or one Borzoi-family model may supply regulatory predictions.
@@ -58,7 +94,8 @@ direction of genotype-dependent clinical susceptibility.
 
 Measured single-cell response work would have a separate consumer: scVI for
 observed-count integration; State for a supported perturbation/context transfer;
-PIE as an unqualified newer candidate for unseen perturbations. State's published
+PIE as an unqualified newer candidate for unseen perturbations. State's
+published
 training-exposure limits do not support arbitrary new venom predictions. Require
 actual independent functional observations, frozen conventional baselines and
 calibrated response metrics before interpreting any transfer. Preserve the
@@ -68,48 +105,62 @@ and no new model dependency or T06 scientific milestone was completed.
 
 ### 2 December CellGemma and source-gap plan
 
-Use the [dated CellGemma/T06 plan](../../../research/cellgemma-t06-plan-2026-12-02.md)
+Use the [dated CellGemma/T06
+plan](../../../research/cellgemma-t06-plan-2026-12-02.md)
 for the next bounded .01/.02 source decision. PXD041548 is a candidate for a
 narrower observed human host-injury question; existing VenomSeq and skin RNA
 studies are separate expression leads. Verify their actual records, independent
 units, file crosswalks and source-specific use before selecting a scientific
 consumer. No source examined here establishes the missing joint genotype,
 exposure and response reference; the original mechanistic question additionally
-needs active exposure, functional consequences, kinetics and independent evidence.
+needs active exposure, functional consequences, kinetics and independent
+evidence.
 
 CellGemma is conditional on eligible human expression inputs and a supported
 task. Freeze conventional baselines and a BF16 reference before any justified
 adaptation or quantised comparison. At most one task-matched alternative follows
 the same reference. Reuse existing source/IO/method owners and official-device
 requirements; standard hosted CI uses small software fixtures. The planning
-increment adds no runtime, workflow, scientific execution or completed milestone.
+increment adds no runtime, workflow, scientific execution or completed
+milestone.
 Keep the original hold until evidence changes it, or record a distinct narrower
 N0/N1 question without relabelling it as genotype-by-venom validation.
 
-The CellGemma planning increment is [received and archived](../../archive/cellgemma_plan_20261202/index.md)
+The CellGemma planning increment is [received and
+archived](../../archive/cellgemma_plan_20261202/index.md)
 after PR #78 and its exact receiving-main verification. The
-[three-source metadata continuation](feasibility.md#2-december-continuation--three-priority-source-manifests)
-and [aggregate receipt](../../../research/qualification/t06-source-readiness-2026-12-02.json)
+[three-source metadata
+continuation](feasibility.md#2-december-continuation--three-priority-source-manifests)
+and [aggregate
+receipt](../../../research/qualification/t06-source-readiness-2026-12-02.json)
 complete the bounded source-decision batch: PXD041548 has an explicit CC0
 declaration and a 61-file inventory; VenomSeq has 192 matched assay/run metadata
 records with retained paper/deposit discrepancies; the skin deposit has 25 runs
 without donor allocation. Keep the parent scientific tasks and model runtime
 held for the exact source/consumer requirements in that source record.
 
-The metadata increment is now [received and archived](../../archive/t06_source_readiness_20261202/index.md)
+The metadata increment is now [received and
+archived](../../archive/t06_source_readiness_20261202/index.md)
 after PR #79 and exact receiving-main checks. The owner subsequently authorised
 bounded processed-input inspection. The
-[input receipt](../../../research/qualification/t06-input-readiness-2026-12-02.json)
-and [N0 decision](n0.md) record actual count/supplement acquisition, independently
+[input
+receipt](../../../research/qualification/t06-input-readiness-2026-12-02.json)
+and [N0 decision](n0.md) record actual count/supplement acquisition,
+independently
 verified structure and a **narrow / benchmark-only** disposition. VenomSeq's
 conventional within-deposit reproducibility question is provisionally selected;
-CellGemma prediction, adaptation and quantisation are **skipped for these inputs**
-because the inspected task/decoder contract does not qualify them. No alternative
-foundation model is selected. PXD041548 supports a limited published-result audit;
+CellGemma prediction, adaptation and quantisation are **skipped for these
+inputs**
+because the inspected task/decoder contract does not qualify them. No
+alternative
+foundation model is selected. PXD041548 supports a limited published-result
+audit;
 the skin donor crosswalk and original T06 genotype/mechanistic gap persist.
 
-Next prepare the conventional N1 protocol: recorded control/plate/time and repeat
-handling, features/QC, qualified method and simplest baseline, agreement/uncertainty
+Next prepare the conventional N1 protocol: recorded control/plate/time and
+repeat
+handling, features/QC, qualified method and simplest baseline,
+agreement/uncertainty
 rules and applicable execution requirements. Other studies' crosswalks, raw-read
 recovery and a CellGemma BF16 reference are not prerequisites. No N1 freeze or
 outcome analysis occurred; this input/N0 batch has its own receiving checks.
@@ -138,10 +189,12 @@ fixture alone.
 
 ### 2 December — N1 preparation and descriptive consumer
 
-The processed-input/N0 increment is [accepted and archived](../../archive/t06_input_n0_20261202/index.md)
+The processed-input/N0 increment is [accepted and
+archived](../../archive/t06_input_n0_20261202/index.md)
 after PR #80. The owner's continuation authorises this bounded next preparation.
 The [prospective N1](n1.md) resolves the design and computational choices, with
-fresh metadata and [method/literature review](../../../research/literature/2026-12-02-t06-n1-review.json).
+fresh metadata and [method/literature
+review](../../../research/literature/2026-12-02-t06-n1-review.json).
 It remains **NOT FROZEN** until the run-specific owner, applicable institutional
 disposition, official-device evidence and immediate pre-analysis search/freeze
 are recorded. Original T06.01–.04 remain open.
@@ -153,19 +206,43 @@ uses base-R descriptive log2(CPM+1) differences and rank/direction/magnitude
 agreement, with a fixed count-only feature filter. No DE significance, model
 runtime, normalization search or biological independence claim is introduced.
 
-The [preparation receipt](../../../research/qualification/t06-n1-preparation-2026-12-02.json)
+The [preparation
+receipt](../../../research/qualification/t06-n1-preparation-2026-12-02.json)
 records actual fresh metadata, synthetic Python/R checks, failed local setup
 gates and independent review. The receiving PR owns the exact hosted hook,
 strict/privacy/provider and synthetic-container evidence. The small hosted R
 job uses only invented data; the existing trusted manual local workflow has
 an opt-in T06 native-R check. Neither workflow registration nor owner-device
-execution is claimed. Other stream owners and dependency milestones are unchanged.
+execution is claimed. Other stream owners and dependency milestones are
+unchanged.
 
-| Next batch | Entry / work | Exit |
-| --- | --- | --- |
-| Preparation receiving | Completed: [PR #81](https://github.com/edithatogo/rare-venomics/pull/81), exact receiving-main strict and synthetic evidence. | [Accepted preparation archive](../../archive/t06_n1_preparation_20261202/index.md); preserve scientific parent. |
-| Run-specific N1 freeze | Accountable operator, applicable source/institutional disposition, actual official-device T06 synthetic receipt, pinned original counts/design and refreshed targeted review. | Immutable dated protocol/run identity, with the defined feature/QC/control/metric rules; no outcome-driven revision. |
-| Descriptive execution / N2 | Execute only the fixed admitted benchmark, retain complete primary/sensitivity rows and local diagnostics. | Honest reproducibility findings, unknown/negative outcomes and N2 benchmark/combine/stop decision. No clinical or genotype-mechanism milestone closure. |
+1. Next batch: Preparation receiving
+
+   Entry / work: Completed:
+   [PR #81](https://github.com/edithatogo/rare-venomics/pull/81),
+   exact receiving-main strict and synthetic evidence.
+
+   Exit: [Accepted preparation
+   archive](../../archive/t06_n1_preparation_20261202/index.md); preserve
+   scientific parent.
+
+2. Next batch: Run-specific N1 freeze
+
+   Entry / work: Accountable operator, applicable source/institutional
+   disposition, actual official-device T06 synthetic receipt, pinned original
+   counts/design and refreshed targeted review.
+
+   Exit: Immutable dated protocol/run identity, with the defined
+   feature/QC/control/metric rules; no outcome-driven revision.
+
+3. Next batch: Descriptive execution / N2
+
+   Entry / work: Execute only the fixed admitted benchmark, retain complete
+   primary/sensitivity rows and local diagnostics.
+
+   Exit: Honest reproducibility findings, unknown/negative outcomes and N2
+   benchmark/combine/stop decision. No clinical or genotype-mechanism milestone
+   closure.
 
 ### 2 December — remaining admission handoff (Ponytail)
 
@@ -251,12 +328,63 @@ review; absence is not established.
 
 ### Execution and acceptance
 
-| Milestone | Entry / smallest implementation | Acceptance / hold |
-| --- | --- | --- |
-| `T06.pgx_reference` | Pin the upstream JAR/runtime and exact GRCh38 positions/definition release. Use existing strict verification and isolated free standard hosted runner for invented fixtures if eligible. Reuse upstream CLI/JSON/TSV, add only a small receiving check if needed. | Exact hashes, commands, release-specific fixture outputs and independent expected calls. Cover phased/unphased, missing versus explicitly reference, ambiguous diplotypes/no-call, upstream outside-call precedence and externally typed HLA/CYP2D6 limitations. No implicit missing-as-reference or clinical claims; skip if no distinct consumer. |
-| `T06.toxicology_sources` | In a later separately authorised batch, use T08 conventions to assess every row of the [resource inventory](reference-resources.md), including ClinPGx ecosystem and all clinical/taxonomic reference sources. Reuse existing source owners and check overlap before any adapter. | Named version, stable IDs, retrieval/rights receipts, mapping coverage and direct/inferred distinction; assess source-specific redistribution and institution separately. Record a disposition for every source, including hold/unavailable/overlap/no consumer. A held source does not block an unrelated qualified benchmark. Hold restricted or unverified inputs; no human data mirroring, toxin sequence/target data integration or design. |
-| `T06.pgx_benchmark` | Only after the preceding gates are satisfied for the selected evidence subset (including documented dispositions for other candidates): N0/N1 for a small independent established human drug-safety annotation benchmark (e.g. DPYD/fluoropyrimidine, TPMT/NUDT15/thiopurine). Compare reference calls and evidence attribution; use ordinary genotype and adverse-event context. | Prespecified agreement, ambiguity/abstention, missingness, error and provenance; N2 review. Use synthetic/public rights-cleared non-identifying data only on hosted jobs. A technical replay is not a patient-outcome validation. |
-| `T06.clinical_susceptibility_feasibility` | Only after the benchmark: assess rights-cleared published study metadata for rare adverse reactions (e.g. metamizole agranulocytosis, chloramphenicol aplastic anaemia) and separately whether V01 clinical observations and V02 taxonomic reference evidence support a linked host question. | Distinguish genetic association, functional effect, expression response, exposure and clinical outcome; require linked independently admissible genotype/exposure/outcome data, ascertainment, confounding, independent replication, N0/N1, method and institutional gates before any inference. If absent, record hold, not a model. No clinical risk score or therapeutic recommendation. |
+1. Milestone: `T06.pgx_reference`
+
+   Entry / smallest implementation: Pin the upstream JAR/runtime and exact
+   GRCh38 positions/definition release. Use existing strict verification and
+   isolated free standard hosted runner for invented fixtures if eligible. Reuse
+   upstream CLI/JSON/TSV, add only a small receiving check if needed.
+
+   Acceptance / hold: Exact hashes, commands, release-specific fixture outputs
+   and independent expected calls. Cover phased/unphased, missing versus
+   explicitly reference, ambiguous diplotypes/no-call, upstream outside-call
+   precedence and externally typed HLA/CYP2D6 limitations. No implicit
+   missing-as-reference or clinical claims; skip if no distinct consumer.
+
+2. Milestone: `T06.toxicology_sources`
+
+   Entry / smallest implementation: In a later separately authorised batch, use
+   T08 conventions to assess every row of the [resource
+   inventory](reference-resources.md), including ClinPGx ecosystem and all
+   clinical/taxonomic reference sources. Reuse existing source owners and check
+   overlap before any adapter.
+
+   Acceptance / hold: Named version, stable IDs, retrieval/rights receipts,
+   mapping coverage and direct/inferred distinction; assess source-specific
+   redistribution and institution separately. Record a disposition for every
+   source, including hold/unavailable/overlap/no consumer. A held source does
+   not block an unrelated qualified benchmark. Hold restricted or unverified
+   inputs; no human data mirroring, toxin sequence/target data integration or
+   design.
+
+3. Milestone: `T06.pgx_benchmark`
+
+   Entry / smallest implementation: Only after the preceding gates are satisfied
+   for the selected evidence subset (including documented dispositions for other
+   candidates): N0/N1 for a small independent established human drug-safety
+   annotation benchmark (e.g. DPYD/fluoropyrimidine, TPMT/NUDT15/thiopurine).
+   Compare reference calls and evidence attribution; use ordinary genotype and
+   adverse-event context.
+
+   Acceptance / hold: Prespecified agreement, ambiguity/abstention, missingness,
+   error and provenance; N2 review. Use synthetic/public rights-cleared
+   non-identifying data only on hosted jobs. A technical replay is not a
+   patient-outcome validation.
+
+4. Milestone: `T06.clinical_susceptibility_feasibility`
+
+   Entry / smallest implementation: Only after the benchmark: assess
+   rights-cleared published study metadata for rare adverse reactions (e.g.
+   metamizole agranulocytosis, chloramphenicol aplastic anaemia) and separately
+   whether V01 clinical observations and V02 taxonomic reference evidence
+   support a linked host question.
+
+   Acceptance / hold: Distinguish genetic association, functional effect,
+   expression response, exposure and clinical outcome; require linked
+   independently admissible genotype/exposure/outcome data, ascertainment,
+   confounding, independent replication, N0/N1, method and institutional gates
+   before any inference. If absent, record hold, not a model. No clinical risk
+   score or therapeutic recommendation.
 
 Use the existing file-level scientific contract (original source IDs, reference
 build, call/allele and uncertainty, exposure identifier, observed outcome,

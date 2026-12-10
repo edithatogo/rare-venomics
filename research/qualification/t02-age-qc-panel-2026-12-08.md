@@ -9,14 +9,80 @@ inference executed.
 
 ## Trace challenge: engineering result versus scientific result
 
-| Review perspective | Observed evidence and challenge | Disposition |
-| --- | --- | --- |
-| Reproducibility auditor | Independently reopen retained execution bundle SHA256 c324bb02c59f38f3b94a70a420d62e4945d1b89cbcbec3db7ec65f7fcf2a5043 (26 CRC-valid members); embedded postmerge artifact 16146965450 SHA256 086db9ee29a9adc17d8426a8c0e45ef2d519e31bd2b725f411b9b999dd04c65f (25 unique CRC-valid members). Exact 166 planned and result cell IDs agree. All 19 manifest payloads match retained bytes; prior 20-object remote read-back receipt matches those bytes plus manifest. | Engineering evidence passes; previous live read-back not misrepresented as a new remote download. |
-| Bioinformatician | Actual two executed engineering cells: catalogue audit (29 accessions, 2532 membership rows, 4514 file rows) and synthetic T07 (26 verified files; five regions, two tested, two insufficient common members, one coordinate conflict). All 164 scientific cells held. | No CpG, region or pathway biological result or tested family yet. Keep held and null outcomes. |
-| Clinical geneticist | Reopen exact private source bundle (18 CRC-valid members); five source inputs match recorded hashes and lengths, candidate manifest SHA256 c620c6da1ababa074154a38e7a7bef02400aab2e82a9155830d44624f4aca826. 279 HM450 assays have dispositions, 40 held selected, 239 not selected for this contrast. 40 unique selected assay/array keys, 80 distinct source channel references with exact expected accession and channel names. No verified participant/specimen/family fields. Separate recruitment supported at source-study level. | No inferred person identity, genetic unrelatedness, longitudinal pair or scientific admission. Original source diagnoses, not new ACMG classifications. |
-| Longitudinal epidemiologist | Canadian 11+11 source labels and age fields; published case collection ages differ from current GEO in nine cases. Published case year units inferred; control timing unverified. Only 7/11 cases lie within observed control recorded-age range and 7/11 within one year of nearest control; 9/11 within two years. These are numerical support diagnostics, not verified matched pairs. Brazil nine case diagnosis ages, no verified collection ages and no control ages. No verified repeat participant/timepoint in either selected cohort. | No within-person trajectory, age substitution, or age-independent claim. |
-| Biostatistician | Source-only sex/chip design ranks 7/7 (df15) and 6/6 (df12); 40/40 leave-one-assay-out estimable. Found machine E2 primary age inconsistent with N1 v0.3. | Correct machine plan; repeat rank/estimability after QC. Final N1 is not frozen. |
-| Assay QC/governance reviewer | Original source archive receipts identify 341 channel pairs but only first 16 decompressed bytes checked; immutable Hub paths/sizes re-observed at d3d692f197d87d6c598fdfa5aa20b00a67f601b2. Exact archive source hashes are recorded. Local network cannot retrieve the archives and R is absent. Current-use institutional determination received; actual approved scientific execution environment not demonstrated. | Full private raw CRC/duplicate review and native assay QC remain unexecuted. No public CI with private cohort ledger or scientific arrays. |
+1. Review perspective: Reproducibility auditor
+
+   Observed evidence and challenge: Independently reopen retained execution
+   bundle SHA256
+   c324bb02c59f38f3b94a70a420d62e4945d1b89cbcbec3db7ec65f7fcf2a5043 (26
+   CRC-valid members); embedded postmerge artifact 16146965450 SHA256
+   086db9ee29a9adc17d8426a8c0e45ef2d519e31bd2b725f411b9b999dd04c65f (25 unique
+   CRC-valid members). Exact 166 planned and result cell IDs agree. All 19
+   manifest payloads match retained bytes; prior 20-object remote read-back
+   receipt matches those bytes plus manifest.
+
+   Disposition: Engineering evidence passes; previous live read-back not
+   misrepresented as a new remote download.
+
+2. Review perspective: Bioinformatician
+
+   Observed evidence and challenge: Actual two executed engineering cells:
+   catalogue audit (29 accessions, 2532 membership rows, 4514 file rows) and
+   synthetic T07 (26 verified files; five regions, two tested, two insufficient
+   common members, one coordinate conflict). All 164 scientific cells held.
+
+   Disposition: No CpG, region or pathway biological result or tested family
+   yet. Keep held and null outcomes.
+
+3. Review perspective: Clinical geneticist
+
+   Observed evidence and challenge: Reopen exact private source bundle (18
+   CRC-valid members); five source inputs match recorded hashes and lengths,
+   candidate manifest SHA256
+   c620c6da1ababa074154a38e7a7bef02400aab2e82a9155830d44624f4aca826. 279 HM450
+   assays have dispositions, 40 held selected, 239 not selected for this
+   contrast. 40 unique selected assay/array keys, 80 distinct source channel
+   references with exact expected accession and channel names. No verified
+   participant/specimen/family fields. Separate recruitment supported at
+   source-study level.
+
+   Disposition: No inferred person identity, genetic unrelatedness, longitudinal
+   pair or scientific admission. Original source diagnoses, not new ACMG
+   classifications.
+
+4. Review perspective: Longitudinal epidemiologist
+
+   Observed evidence and challenge: Canadian 11+11 source labels and age fields;
+   published case collection ages differ from current GEO in nine cases.
+   Published case year units inferred; control timing unverified. Only 7/11
+   cases lie within observed control recorded-age range and 7/11 within one year
+   of nearest control; 9/11 within two years. These are numerical support
+   diagnostics, not verified matched pairs. Brazil nine case diagnosis ages, no
+   verified collection ages and no control ages. No verified repeat
+   participant/timepoint in either selected cohort.
+
+   Disposition: No within-person trajectory, age substitution, or
+   age-independent claim.
+
+5. Review perspective: Biostatistician
+
+   Observed evidence and challenge: Source-only sex/chip design ranks 7/7 (df15)
+   and 6/6 (df12); 40/40 leave-one-assay-out estimable. Found machine E2 primary
+   age inconsistent with N1 v0.3.
+
+   Disposition: Correct machine plan; repeat rank/estimability after QC. Final
+   N1 is not frozen.
+
+6. Review perspective: Assay QC/governance reviewer
+
+   Observed evidence and challenge: Original source archive receipts identify
+   341 channel pairs but only first 16 decompressed bytes checked; immutable Hub
+   paths/sizes re-observed at d3d692f197d87d6c598fdfa5aa20b00a67f601b2. Exact
+   archive source hashes are recorded. Local network cannot retrieve the
+   archives and R is absent. Current-use institutional determination received;
+   actual approved scientific execution environment not demonstrated.
+
+   Disposition: Full private raw CRC/duplicate review and native assay QC remain
+   unexecuted. No public CI with private cohort ledger or scientific arrays.
 
 Engineering code/environment trace:
 [#155](https://github.com/edithatogo/rare-venomics/pull/155), [main
@@ -118,7 +184,9 @@ disease. Matched statistical null probes/regions and permutation only with
 justified exchangeability; report complete families, effect uncertainty, nulls
 and multiplicity.
 
-### Data-source priorities (bounded literature review; availability/admission not implied)
+### Data-source priorities
+
+Bounded literature review; availability/admission not implied.
 
 - Existing GSE218186 7+55 EPIC is a conditional cross-platform candidate;
   Hildonen et al. 2023 DOI 10.1111/cge.14304, additional institutional
@@ -155,14 +223,63 @@ and multiplicity.
 
 ## Conditional secondary questions — no new automatic experiment fan-out
 
-| Question | Design and primary evidence | Admission/stopping condition |
-| --- | --- | --- |
-| Published signature failure boundaries | Freeze published feature list/weights/directions/cutoff, verify overlap; assess coverage, effect concordance, score distribution, error and abstention versus independently diagnosed cases and healthy/disease controls. | No retraining or tuning on held-out data; if full score unavailable limit to feature concordance, no invented clinical cutoff. |
-| Variant class, mosaicism, phenotype | Source-reported variant classification/domain, measured tissue-specific mosaic fraction and observed phenotypes, age-matched contrasts/uncertainty. | Missing phenotypes/VAF, tiny groups or methylation-derived labels hold; larger eligible cohort and prior-art novelty required. |
-| Shared versus disease-specific effects | Candidate CHARGE comparison and existing E4 Sotos/Weaver: own controls, common measured families; directly compare shared-control contrasts with covariance. | Same tissue and compatible age/technical strata; separate admission and N1, no pseudo-replication. |
-| Platform/measurement transport | Same-specimen paired measurements: bias and agreement by feature, coverage and uncertainty. Separate independent EPIC study assesses biological transfer. | Verify pairing and measured overlap; no claim to isolate platform from recruitment/lab in unpaired data. |
-| Published regions/networks | Freeze Aref-Eshghi/Butcher or Cuvertino region/network membership and weights; measure complete mapped family, independent effect agreement and uncertainty. | Do not rebuild structures from replication effects or interpret a shared pathway as a mechanism. |
-| Age-dependent versus stable disease signature | Assess age-conditional deviation from healthy reference or case-by-age interaction using limited prespecified scores; actual repeat data if available separately. | Verified collection-time semantics, common support, technical compatibility, power, independent validation. No longitudinal or causal inference from cross-sectional curves. |
+1. Question: Published signature failure boundaries
+
+   Design and primary evidence: Freeze published feature
+   list/weights/directions/cutoff, verify overlap; assess coverage, effect
+   concordance, score distribution, error and abstention versus independently
+   diagnosed cases and healthy/disease controls.
+
+   Admission/stopping condition: No retraining or tuning on held-out data; if
+   full score unavailable limit to feature concordance, no invented clinical
+   cutoff.
+
+2. Question: Variant class, mosaicism, phenotype
+
+   Design and primary evidence: Source-reported variant classification/domain,
+   measured tissue-specific mosaic fraction and observed phenotypes, age-matched
+   contrasts/uncertainty.
+
+   Admission/stopping condition: Missing phenotypes/VAF, tiny groups or
+   methylation-derived labels hold; larger eligible cohort and prior-art novelty
+   required.
+
+3. Question: Shared versus disease-specific effects
+
+   Design and primary evidence: Candidate CHARGE comparison and existing E4
+   Sotos/Weaver: own controls, common measured families; directly compare
+   shared-control contrasts with covariance.
+
+   Admission/stopping condition: Same tissue and compatible age/technical
+   strata; separate admission and N1, no pseudo-replication.
+
+4. Question: Platform/measurement transport
+
+   Design and primary evidence: Same-specimen paired measurements: bias and
+   agreement by feature, coverage and uncertainty. Separate independent EPIC
+   study assesses biological transfer.
+
+   Admission/stopping condition: Verify pairing and measured overlap; no claim
+   to isolate platform from recruitment/lab in unpaired data.
+
+5. Question: Published regions/networks
+
+   Design and primary evidence: Freeze Aref-Eshghi/Butcher or Cuvertino
+   region/network membership and weights; measure complete mapped family,
+   independent effect agreement and uncertainty.
+
+   Admission/stopping condition: Do not rebuild structures from replication
+   effects or interpret a shared pathway as a mechanism.
+
+6. Question: Age-dependent versus stable disease signature
+
+   Design and primary evidence: Assess age-conditional deviation from healthy
+   reference or case-by-age interaction using limited prespecified scores;
+   actual repeat data if available separately.
+
+   Admission/stopping condition: Verified collection-time semantics, common
+   support, technical compatibility, power, independent validation. No
+   longitudinal or causal inference from cross-sectional curves.
 
 Freeze finite, nonredundant candidate grids only at actual consumer readiness;
 note held/inapplicable combinations. N0/N1/N2/N3 and existing tracks govern. The
@@ -255,13 +372,139 @@ blanket ethics request.
 
 ## Granular role feedback (follow-up)
 
-| ID | Role | Severity | Observation | Interpretation | Corrective action | Disposition |
-| --- | --- | --- | --- | --- | --- | --- |
-| F01 | R06 | observation | Engineering trace exists; only 2 engineering cells passed, 164 scientific held | Bounded engineering trace, not scientific reproducibility. | Do not infer biological evidence from engineering pass | resolved |
-| F02 | R01 | blocking | 40 source-selected assays, no verified participant/specimen/family/time-point linkage | Source-reported study constitution is not verified person-level independence. | Source-reported distinct recruitment sufficient for proposed restricted contrast, not proven genetic independence; retain QC and dependence checks | held |
-| F03 | R02 | major | No verified longitudinal linkage; control timing uncertain | Cross-sectional age association is not within-person developmental change; the primary association remains potentially age confounded. | Do not substitute diagnosis age or infer trajectory; qualify common support, independent healthy age reference and source-linked repeated collections | held |
-| F04 | R04 | blocking | E2 configuration corrected in #156 to intercept/case/sex/chip; N1 remains draft | Protocol drift could silently fit a different estimand. | Receive corrected candidate and freeze only after actual QC and complete families | open |
-| F05 | R03 | blocking | No full raw integrity or native cohort QC executed in approved route | Source identity and array integrity are separate from assay performance and scientific admission. | Run private archive checker, native MethylAid sample-screen and SeSAMe probe checks, record flags/exclusions and post-QC estimability | held |
-| F06 | R05 | major | 2 Pyright errors, 87% branch-aware patch coverage; privacy/dependency pass | The failed integration must be repaired and independently retested; do not lower the threshold. | Fix type boundary and add targeted negative/CLI tests; require new exact-head full strict/provider checks | open |
-| F07 | R03 | major | Sequence-based candidate and fixed regional reference; no new biological independence or whole-genome coverage inferred | Evidence supports source feasibility but not admitted or independent validation samples. | Prioritize processed-coverage receiving, source notices, unit/age links and build/coverage contract; no automatic release | open |
-| F08 | R04 | major | Age matching not independently established; controls have distinct estimands | Biological, technical and statistical controls support distinct comparisons, not interchangeability. | Require independent molecular positive controls, native healthy negatives, non-Kabuki disease specificity controls, technical standards and matched statistical nulls where applicable | open |
+1. ID: F01
+
+   Role: R06
+
+   Severity: observation
+
+   Observation: Engineering trace exists; only 2 engineering cells passed, 164
+   scientific held
+
+   Interpretation: Bounded engineering trace, not scientific reproducibility.
+
+   Corrective action: Do not infer biological evidence from engineering pass
+
+   Disposition: resolved
+
+2. ID: F02
+
+   Role: R01
+
+   Severity: blocking
+
+   Observation: 40 source-selected assays, no verified
+   participant/specimen/family/time-point linkage
+
+   Interpretation: Source-reported study constitution is not verified
+   person-level independence.
+
+   Corrective action: Source-reported distinct recruitment sufficient for
+   proposed restricted contrast, not proven genetic independence; retain QC and
+   dependence checks
+
+   Disposition: held
+
+3. ID: F03
+
+   Role: R02
+
+   Severity: major
+
+   Observation: No verified longitudinal linkage; control timing uncertain
+
+   Interpretation: Cross-sectional age association is not within-person
+   developmental change; the primary association remains potentially age
+   confounded.
+
+   Corrective action: Do not substitute diagnosis age or infer trajectory;
+   qualify common support, independent healthy age reference and source-linked
+   repeated collections
+
+   Disposition: held
+
+4. ID: F04
+
+   Role: R04
+
+   Severity: blocking
+
+   Observation: E2 configuration corrected in #156 to intercept/case/sex/chip;
+   N1 remains draft
+
+   Interpretation: Protocol drift could silently fit a different estimand.
+
+   Corrective action: Receive corrected candidate and freeze only after actual
+   QC and complete families
+
+   Disposition: open
+
+5. ID: F05
+
+   Role: R03
+
+   Severity: blocking
+
+   Observation: No full raw integrity or native cohort QC executed in approved
+   route
+
+   Interpretation: Source identity and array integrity are separate from assay
+   performance and scientific admission.
+
+   Corrective action: Run private archive checker, native MethylAid
+   sample-screen and SeSAMe probe checks, record flags/exclusions and post-QC
+   estimability
+
+   Disposition: held
+
+6. ID: F06
+
+   Role: R05
+
+   Severity: major
+
+   Observation: 2 Pyright errors, 87% branch-aware patch coverage;
+   privacy/dependency pass
+
+   Interpretation: The failed integration must be repaired and independently
+   retested; do not lower the threshold.
+
+   Corrective action: Fix type boundary and add targeted negative/CLI tests;
+   require new exact-head full strict/provider checks
+
+   Disposition: open
+
+7. ID: F07
+
+   Role: R03
+
+   Severity: major
+
+   Observation: Sequence-based candidate and fixed regional reference; no new
+   biological independence or whole-genome coverage inferred
+
+   Interpretation: Evidence supports source feasibility but not admitted or
+   independent validation samples.
+
+   Corrective action: Prioritize processed-coverage receiving, source notices,
+   unit/age links and build/coverage contract; no automatic release
+
+   Disposition: open
+
+8. ID: F08
+
+   Role: R04
+
+   Severity: major
+
+   Observation: Age matching not independently established; controls have
+   distinct estimands
+
+   Interpretation: Biological, technical and statistical controls support
+   distinct comparisons, not interchangeability.
+
+   Corrective action: Require independent molecular positive controls, native
+   healthy negatives, non-Kabuki disease specificity controls, technical
+   standards and matched statistical nulls where applicable
+
+   Disposition: open

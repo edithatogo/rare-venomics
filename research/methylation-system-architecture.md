@@ -12,13 +12,84 @@ second workflow engine.
 
 ## 1. Inputs through interpretation
 
-| Stage | Arrays | Short-read bisulphite/enzymatic | Direct long-read | Existing owner |
-| --- | --- | --- | --- | --- |
-| 1. Original input | Immutable IDAT channel pair, native sample sheet, manifest and controls; legacy CEL/text/pair require specific methylation assay semantics, not automatic Infinium compatibility | Original eligible FASTQ or supplied counts/coverage, conversion/chemistry, reference, capture and directionality; reuse source counts where sufficient | Eligible modBAM/bedMethyl first; POD5 or PacBio subread/HiFi/kinetic inputs only for justified actual calling; pin caller/model/chemistry | T08/T01/T09: source, rights, checksum, identity, Bronze |
-| 2. Extraction/alignment | SeSAMe.rs CPU parser, typed signal arrays, manifest mapping; exact C and R SigDF/RGChannelSet comparators where fields match; no genome alignment | Existing trimming if needed, Bismark Rust/external aligner or qualified bwa-meth; pinned reference/flags and library-specific duplicate/overlapping-mate policies (RRBS/UMI/amplicons differ); native BAM, COV/counts | Existing aligned modBAM preferred; ONT Dorado or appropriate PacBio caller if needed; verify actual MM/ML, model and alignment; Modkit pileup; preserve class and eligible haplotype evidence | T01/T07: versioned Silver candidate intermediates |
-| 3. QC/normalization | CPU QCDPB, original signals, bead/control/probe masks and status; BMIQ/funnorm/ComBat as distinct explicit alternatives | Exact integer methylated/qualified coverage, conversion/mapping, depth and library-specific QC; no universal 10x cutoff | Modification class, valid coverage, canonical/other mod, no-call, failed, deletion and different-base categories; context/strand, thresholds and caller | T01/T07: admitted observed Silver separate from candidate and derived views |
-| 4. Statistical models | Named limma CPU v1, optional calibrated WLS in separate producer contract; DMP, fixed-region or independently qualified DMR, CNV and clock endpoints | Biological-unit count-aware inference: DSS beta-binomial reference, existing RADMeth qualification or methylKit logistic with explicit overdispersion; edgeR only specifically qualified paired methylated/unmethylated negative-binomial design, not a beta-binomial substitute | Modification-specific count-aware inference; haplotype analysis separately qualified, not independent replicate reads/haplotypes | T02/T03/T04/T05/T07: Gold complete effects, uncertainty, held/failed family |
-| 5. Interpretation | Pinned coordinate/gene mappings; missMethyl probe-bias-aware enrichment; motifs, cell fractions, clocks and visualizations as qualified consumers | Actual measured coverage/region universe and selection-aware enrichment, not automatic array probe-bias correction | Modification/region/haplotype-specific context and compatible measured endpoints | T03/T05 and T09: Gold interpretation and evidence |
+1. Stage: 1. Original input
+
+   Arrays: Immutable IDAT channel pair, native sample sheet, manifest and
+   controls; legacy CEL/text/pair require specific methylation assay semantics,
+   not automatic Infinium compatibility
+
+   Short-read bisulphite/enzymatic: Original eligible FASTQ or supplied
+   counts/coverage, conversion/chemistry, reference, capture and directionality;
+   reuse source counts where sufficient
+
+   Direct long-read: Eligible modBAM/bedMethyl first; POD5 or PacBio
+   subread/HiFi/kinetic inputs only for justified actual calling; pin
+   caller/model/chemistry
+
+   Existing owner: T08/T01/T09: source, rights, checksum, identity, Bronze
+
+2. Stage: 2. Extraction/alignment
+
+   Arrays: SeSAMe.rs CPU parser, typed signal arrays, manifest mapping; exact C
+   and R SigDF/RGChannelSet comparators where fields match; no genome alignment
+
+   Short-read bisulphite/enzymatic: Existing trimming if needed, Bismark
+   Rust/external aligner or qualified bwa-meth; pinned reference/flags and
+   library-specific duplicate/overlapping-mate policies (RRBS/UMI/amplicons
+   differ); native BAM, COV/counts
+
+   Direct long-read: Existing aligned modBAM preferred; ONT Dorado or
+   appropriate PacBio caller if needed; verify actual MM/ML, model and
+   alignment; Modkit pileup; preserve class and eligible haplotype evidence
+
+   Existing owner: T01/T07: versioned Silver candidate intermediates
+
+3. Stage: 3. QC/normalization
+
+   Arrays: CPU QCDPB, original signals, bead/control/probe masks and status;
+   BMIQ/funnorm/ComBat as distinct explicit alternatives
+
+   Short-read bisulphite/enzymatic: Exact integer methylated/qualified coverage,
+   conversion/mapping, depth and library-specific QC; no universal 10x cutoff
+
+   Direct long-read: Modification class, valid coverage, canonical/other mod,
+   no-call, failed, deletion and different-base categories; context/strand,
+   thresholds and caller
+
+   Existing owner: T01/T07: admitted observed Silver separate from candidate and
+   derived views
+
+4. Stage: 4. Statistical models
+
+   Arrays: Named limma CPU v1, optional calibrated WLS in separate producer
+   contract; DMP, fixed-region or independently qualified DMR, CNV and clock
+   endpoints
+
+   Short-read bisulphite/enzymatic: Biological-unit count-aware inference: DSS
+   beta-binomial reference, existing RADMeth qualification or methylKit logistic
+   with explicit overdispersion; edgeR only specifically qualified paired
+   methylated/unmethylated negative-binomial design, not a beta-binomial
+   substitute
+
+   Direct long-read: Modification-specific count-aware inference; haplotype
+   analysis separately qualified, not independent replicate reads/haplotypes
+
+   Existing owner: T02/T03/T04/T05/T07: Gold complete effects, uncertainty,
+   held/failed family
+
+5. Stage: 5. Interpretation
+
+   Arrays: Pinned coordinate/gene mappings; missMethyl probe-bias-aware
+   enrichment; motifs, cell fractions, clocks and visualizations as qualified
+   consumers
+
+   Short-read bisulphite/enzymatic: Actual measured coverage/region universe and
+   selection-aware enrichment, not automatic array probe-bias correction
+
+   Direct long-read: Modification/region/haplotype-specific context and
+   compatible measured endpoints
+
+   Existing owner: T03/T05 and T09: Gold interpretation and evidence
 
 Reuse [Bismark](https://github.com/FelixKrueger/Bismark),
 [Modkit](https://github.com/nanoporetech/modkit/blob/master/book/src/intro_pileup.md),

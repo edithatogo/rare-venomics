@@ -24,7 +24,8 @@ joint N1 contract and one results receipt for the comparison, referenced by both
 tracks. Neither a second study nor a transfer of analysis ownership is implied.
 The implemented source increment includes bibliographic and animal BioSample
 metadata, an offline replay and a cited provenance review. The
-[follow-up reconciliation](../../../research/qualification/v02-provenance-reconciliation-2026-11-29.md)
+[follow-up
+reconciliation](../../../research/qualification/v02-provenance-reconciliation-2026-11-29.md)
 corrects specimen relationships and qualifies the identification and denominator
 limits of two existing clinical reports. Patient records, model fitting, animal
 sampling, new experiments and clinical deployment remain outside this increment.
@@ -61,14 +62,47 @@ Use the existing source and specimen conventions. A small table is sufficient
 for the first consumer; define a machine-readable extension only when actual
 records require it.
 
-| Dimension | Required distinctions |
-| --- | --- |
-| Biological unit | Taxon, individual animal, specimen, venom collection or pool, assay, person, exposure episode, study and report have separate identifiers. Repeated collections and technical replicates do not create independent animals. |
-| Linkage | Record direct individual, defined population, species-only or unlinked evidence for each connection. Preserve the basis, uncertainty, time and geographical resolution. A common accession, species name or locality is insufficient for individual linkage. |
-| Measurement | Distinguish genome, transcriptome, measured venom composition, functional assay, nonhuman model, human-cell response, clinical observation and computational prediction. This is independent of linkage level. |
-| Identification | Preserve the original taxon, accepted name and versioned mapping, voucher or observation, method and confidence. Separate expert/specimen or molecular evidence from clinical inference and uncertain reports. |
-| Provenance and access | Retain the source identifier, version, exact supporting location, available artifact/hash receipts, research-use and redistribution terms, and applicable institutional/device determination. Unknowns remain explicit. |
-| Timing and missingness | Keep collection, exposure, sampling and treatment times and assay conditions. Distinguish absent, unmeasured, unreported and uncertain observations. A later venom sample may differ from the material delivered at exposure. |
+1. Dimension: Biological unit
+
+   Required distinctions: Taxon, individual animal, specimen, venom collection
+   or pool, assay, person, exposure episode, study and report have separate
+   identifiers. Repeated collections and technical replicates do not create
+   independent animals.
+
+2. Dimension: Linkage
+
+   Required distinctions: Record direct individual, defined population,
+   species-only or unlinked evidence for each connection. Preserve the basis,
+   uncertainty, time and geographical resolution. A common accession, species
+   name or locality is insufficient for individual linkage.
+
+3. Dimension: Measurement
+
+   Required distinctions: Distinguish genome, transcriptome, measured venom
+   composition, functional assay, nonhuman model, human-cell response, clinical
+   observation and computational prediction. This is independent of linkage
+   level.
+
+4. Dimension: Identification
+
+   Required distinctions: Preserve the original taxon, accepted name and
+   versioned mapping, voucher or observation, method and confidence. Separate
+   expert/specimen or molecular evidence from clinical inference and uncertain
+   reports.
+
+5. Dimension: Provenance and access
+
+   Required distinctions: Retain the source identifier, version, exact
+   supporting location, available artifact/hash receipts, research-use and
+   redistribution terms, and applicable institutional/device determination.
+   Unknowns remain explicit.
+
+6. Dimension: Timing and missingness
+
+   Required distinctions: Keep collection, exposure, sampling and treatment
+   times and assay conditions. Distinguish absent, unmeasured, unreported and
+   uncertain observations. A later venom sample may differ from the material
+   delivered at exposure.
 
 Record pool members and proportions when available. Preserve unknown membership
 and the pool as the unit when it cannot be resolved. Different reports of one
@@ -91,17 +125,66 @@ No underlying molecular files or individual clinical rows were downloaded in
 this increment. Existing V01 source identities and rights records remain
 authoritative.
 
-| Source | What it supports | Missing connection or access decision |
-| --- | --- | --- |
-| [Huynh et al. 2003, PMID 12492390](https://pubmed.ncbi.nlm.nih.gov/12492390/) | Cairns clinical observations and skin-scraping identification: 39 of 50 sampled patients had nematocysts consistent with *Carukia barnesi*. | Identification and clinical observations are linked in the study; animal genomes and individual venom composition are not. V01 owns access, event overlap and clinical QC. |
-| [Moura-da-Silva et al. 2020, DOI 10.1371/journal.pntd.0008299](https://doi.org/10.1371/journal.pntd.0008299) | Fourteen paired culprit *Bothrops atrox* venom proteomes and patient presentations provide a possible reproducibility benchmark. | Exploratory, small and selected series; no paired animal genomes or usable delivered-dose measure. Article and supporting data are listed under CC BY, but actual files, clinical-data reuse and applicable institutional/device conditions still need review before reanalysis. |
-| [O'Hara et al. 2026, DOI 10.1016/j.toxicon.2026.109305](https://doi.org/10.1016/j.toxicon.2026.109305) | *C. barnesi* venom composition was compared in polyps and newly detached medusae across sampled temperatures. Published online 12 September 2026. | Human severity and adult sting outcomes were not measured. Data are available on request; no underlying files or reuse permission have been obtained here. |
-| [Dowell et al. 2016, PMID 27641771](https://pubmed.ncbi.nlm.nih.gov/27641771/) | Comparative rattlesnake gene content and expression support the relevance of toxin gene loss to venom differences. | Comparative animal evidence, without paired human outcomes. This is mechanistic context, not an initial clinical dataset. |
-| [VenomSeq, GSE126575](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE126575), [publication PMID 37505720](https://pubmed.ncbi.nlm.nih.gov/37505720/) | Measured human IMR-32 cell responses to venoms from 25 species; raw and processed data are reported as available. | Cell-line response does not establish patient effects or paired animal genomes. Reuse the V01/T06 source record; a separate benchmark needs an actual consumer and admission. |
+1. Source: [Huynh et al. 2003, PMID
+   12492390](https://pubmed.ncbi.nlm.nih.gov/12492390/)
+
+   What it supports: Cairns clinical observations and skin-scraping
+   identification: 39 of 50 sampled patients had nematocysts consistent with
+   *Carukia barnesi*.
+
+   Missing connection or access decision: Identification and clinical
+   observations are linked in the study; animal genomes and individual venom
+   composition are not. V01 owns access, event overlap and clinical QC.
+
+2. Source: [Moura-da-Silva et al. 2020, DOI
+   10.1371/journal.pntd.0008299](https://doi.org/10.1371/journal.pntd.0008299)
+
+   What it supports: Fourteen paired culprit *Bothrops atrox* venom proteomes
+   and patient presentations provide a possible reproducibility benchmark.
+
+   Missing connection or access decision: Exploratory, small and selected
+   series; no paired animal genomes or usable delivered-dose measure. Article
+   and supporting data are listed under CC BY, but actual files, clinical-data
+   reuse and applicable institutional/device conditions still need review before
+   reanalysis.
+
+3. Source: [O'Hara et al. 2026, DOI
+   10.1016/j.toxicon.2026.109305](https://doi.org/10.1016/j.toxicon.2026.109305)
+
+   What it supports: *C. barnesi* venom composition was compared in polyps and
+   newly detached medusae across sampled temperatures. Published online 12
+   September 2026.
+
+   Missing connection or access decision: Human severity and adult sting
+   outcomes were not measured. Data are available on request; no underlying
+   files or reuse permission have been obtained here.
+
+4. Source: [Dowell et al. 2016, PMID
+   27641771](https://pubmed.ncbi.nlm.nih.gov/27641771/)
+
+   What it supports: Comparative rattlesnake gene content and expression support
+   the relevance of toxin gene loss to venom differences.
+
+   Missing connection or access decision: Comparative animal evidence, without
+   paired human outcomes. This is mechanistic context, not an initial clinical
+   dataset.
+
+5. Source: [VenomSeq,
+   GSE126575](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE126575),
+   [publication PMID 37505720](https://pubmed.ncbi.nlm.nih.gov/37505720/)
+
+   What it supports: Measured human IMR-32 cell responses to venoms from 25
+   species; raw and processed data are reported as available.
+
+   Missing connection or access decision: Cell-line response does not establish
+   patient effects or paired animal genomes. Reuse the V01/T06 source record; a
+   separate benchmark needs an actual consumer and admission.
 
 Use [ALA](https://www.ala.org.au/how-to-use-ala/) for Australian taxonomy and
-occurrence context, [NCBI BioProject/BioSample](https://www.ncbi.nlm.nih.gov/sra/docs/submitbio/)
-for sequence/specimen provenance, and [Tox-Prot](https://www.uniprot.org/help/Toxins)
+occurrence context, [NCBI
+BioProject/BioSample](https://www.ncbi.nlm.nih.gov/sra/docs/submitbio/)
+for sequence/specimen provenance, and
+[Tox-Prot](https://www.uniprot.org/help/Toxins)
 or [VenomZone](https://venomzone.expasy.org/) for curated protein evidence when
 a
 selected comparison needs them. Occurrence records do not identify a culprit
@@ -113,7 +196,8 @@ Extend the existing catalogue only for a demonstrated source gap.
 The first clinical candidate asks whether independently documented animal
 identification or life stage is associated with a prespecified Irukandji
 phenotype. Select the outcome and eligible analysis unit after feasibility
-review, then freeze them at N1. Published molecular evidence can provide context;
+review, then freeze them at N1. Published molecular evidence can provide
+context;
 it enters an individual association only where provenance supports that link.
 
 Start with species, location and documented clinical context. Add measured

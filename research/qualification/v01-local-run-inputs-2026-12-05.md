@@ -2,7 +2,8 @@
 
 5 December 2026; base `82783853e2fa97c79efe06300aa17f5a523093ae`.
 Refs [issue #30](https://github.com/edithatogo/rare-venomics/issues/30),
-[received evaluator preparation](../../conductor/archive/v01_model_eval_20261204/index.md),
+[received evaluator
+preparation](../../conductor/archive/v01_model_eval_20261204/index.md),
 [active V01 plan](../../conductor/tracks/v01-toxinology/plan.md) and
 [local runner policy](../local-development.md).
 
@@ -46,7 +47,9 @@ new tests passed; combined existing three and new five passed without
 PYTHONPATH. Python 3.13.5, coverage.py 7.13.3 measured 102/102 statements
 and 50/50 branch outcomes in clinical_extraction_run.py; changed
 statements 35/35 and changed branch outcomes 24/24. Command:
-`env -u PYTHONPATH python -m coverage run --branch --include='*/clinical_extraction_run.py' -m unittest discover -s scripts/tests -p 'test_clinical_extraction_*.py' -v`
+`env -u PYTHONPATH python -m coverage run --branch
+--include='*/clinical_extraction_run.py' -m unittest discover -s scripts/tests
+-p 'test_clinical_extraction_*.py' -v`
 in the isolated checkout containing the two run-contract test modules.
 Exact tested candidate blobs dd1d3107d114fb06e5c081e1f94e2d8c41cd79fd and
 036e10fac441ae7331ceb68ddf2e41bd87e6959a. Synthetic placeholder bytes
@@ -80,7 +83,8 @@ tests and 35/35 patch lines. Only `python-format` failed for
 test_clinical_extraction_assets.py. No successful native-hook receipt
 or Codecov upload followed; preserve this failure.
 
-[Review comment](https://github.com/edithatogo/rare-venomics/pull/95#discussion_r4808236353)
+[Review
+comment](https://github.com/edithatogo/rare-venomics/pull/95#discussion_r4808236353)
 identified that a malformed manifest could receive a digest before
 subsequent inventory verification rejected it. No traversal was
 performed; nevertheless the digest boundary must reject malformed keys.

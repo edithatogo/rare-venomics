@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "engine_version": "1.33.1",
+  "source_path": "tools/hf-release",
+  "files": [
+    {
+      "path": "tools/hf-release/pipeline.py",
+      "sha256": "b85a8060b42aeb068891863915a07490490d187a87b5af3349830177ccecbd57"
+    },
+    {
+      "path": "tools/hf-release/publisher.py",
+      "sha256": "1d93d8a647e15114994d63d8b5224ee43072bdac368eee85f448973a99dff0e1"
+    }
+  ],
+  "findings": [
+    {
+      "path": "tools/hf-release/publisher.py",
+      "finding_sha256": "12fd48728925349e4c1eed52d74532098cf5b10f8a3e769cf9a4ec0f01b15bba",
+      "reason": "Format-required Git blob object identity with usedforsecurity=False; complete payload SHA-256 and size are independently verified. Exact source and whole finding independently reviewed; no cryptographic-signature use.",
+      "review_url": "https://github.com/edithatogo/rare-venomics/pull/198#issuecomment-7577295221"
+    },
+    {
+      "path": "tools/hf-release/publisher.py",
+      "finding_sha256": "7c87c4c1b7b6e2b0facf481607badce3eeca52a1dd3989fdc93fa91320aa13f9",
+      "reason": "Format-required Git blob object identity with usedforsecurity=False; complete payload SHA-256 and size are independently verified. Exact source and whole finding independently reviewed; no cryptographic-signature use.",
+      "review_url": "https://github.com/edithatogo/rare-venomics/pull/198#issuecomment-7577295221"
+    }
+  ]
+}

@@ -140,6 +140,32 @@ class Contracts(unittest.TestCase):
                 "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132181/suppl/GSE132181_metadata.txt.gz"
             )
 
+    def test_exact_reviewed_remaining_small_original_urls(self):
+        selections = (
+            ("GSE191nnn", "GSE191274", "GSE191274_Raw_counts.txt.gz"),
+            ("GSE152nnn", "GSE152421", "GSE152421_raw_counts.txt.gz"),
+            ("GSE152nnn", "GSE152421", "GSE152421_processed_data.txt.gz"),
+            ("GSE261nnn", "GSE261305", "GSE261305_RCC_files_Final.xlsx"),
+            ("GSE261nnn", "GSE261305", "GSE261305_normalized.xls.gz"),
+            ("GSE289nnn", "GSE289159", "GSE289159_GeneCounts_allSamples.txt.gz"),
+            ("GSE309nnn", "GSE309381", "GSE309381_normalized_count.txt.gz"),
+            ("GSE152nnn", "GSE152427", "GSE152427_Matrix_Signal_Intensities.txt.gz"),
+            ("GSE299nnn", "GSE299394", "GSE299394_Sample_bVals_detP.txt.gz"),
+        )
+        for group, accession, filename in selections:
+            prefix = f"https://ftp.ncbi.nlm.nih.gov/geo/series/{group}/{accession}/suppl/"
+            url = prefix + filename
+            self.assertIn(url, publisher.REVIEWED_DATA_SOURCES)
+            publisher.validate_external_source(url)
+            for changed in (
+                url + "?download=1",
+                url + "#other",
+                prefix + accession + "_metadata.txt.gz",
+                url.replace(accession, accession + "0"),
+            ):
+                with self.subTest(url=changed), self.assertRaises(publisher.ReleaseError):
+                    publisher.validate_external_source(changed)
+
     def test_exact_reviewed_wave7_matrix_urls(self):
         prefix = "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132181/suppl/"
         for filename in ("GSE132181_BetaValues.csv.gz", "GSE132181_MethUnmeth.csv.gz"):
@@ -525,6 +551,26 @@ class HubContracts(unittest.TestCase):
         api = SimpleNamespace(get_paths_info=lambda **kwargs: [info])
         with self.assertRaises(publisher.ReleaseError):
             publisher.verify_remote(api, publisher.HUB_REPOSITORY, "2" * 40, [payload])
+
+    def test_downloader_reports_only_exclusively_created_source_files(self):
+        from io import BytesIO
+        from unittest.mock import patch
+
+        destination = self.root / "GSE97362_RAW.tar"
+        obj = {
+            **self.row,
+            "kind": "source_archive",
+            "accession": "GSE97362",
+            "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE97nnn/GSE97362/suppl/GSE97362_RAW.tar",
+        }
+        response = BytesIO(b"metadata\n")
+        response.status = 200
+        with patch.object(publisher, "build_opener") as opener:
+            opener.return_value.open.return_value = response
+            self.assertIs(publisher.fetch_archive(destination, obj), True)
+            self.assertIs(publisher.fetch_archive(destination, obj), False)
+        self.assertEqual(destination.read_bytes(), b"metadata\n")
+        opener.return_value.open.assert_called_once()
 
     def test_failed_download_removes_only_its_partial(self):
         from io import BytesIO

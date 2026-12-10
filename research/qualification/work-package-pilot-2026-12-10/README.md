@@ -48,6 +48,39 @@ Actual current-base hosted native-hook/Strict,
 privacy/dependency/provider checks and receiving-main are required separately.
 Do not read the local partial result as a full Strict pass.
 
+## Completed hosted acquisition and independent receiving
+
+The repaired package head `af2e35ccccb672174934a6c70c605afb8bad1f85` passed
+actual hosted installed-hook replay, full Strict verification, privacy,
+dependency review and workflow security. Its tested merge tree was
+`0d3e68ccdaf538fe57d9b59c1b87e90e09a7f5c7`, against the then-current main
+`96ae0ae13795ef8fd5e5fc49adb0c4c6b0b112c2`. These are exact historical
+candidate observations; they are not receiving evidence for a later tree.
+
+The [independent complete series audit](hosted-series-batch.json) receives
+[the actual 20-series run][series-run]: all 20 jobs and 33 objects succeeded,
+totalling 27,825,071,893 observed bytes. Every small artifact archive matched
+its provider SHA-256, and every object matched the reviewed source inventory.
+The series inventory does not pre-pin source byte hashes or sizes; the receipts
+establish observed identities. Twenty objects received TAR header/member-bound
+checks and 13 received complete direct-gzip CRC checks. Nested gzip members in
+TAR files were not decompressed. No row-level inspection, scientific admission
+or publication is inferred. The exact runner reports temporary-original cleanup;
+the independent reviewer did not inspect the ephemeral runner filesystem.
+
+The separate [six-platform run][platform-run] passed all six pre-pinned byte,
+SHA-256 and complete gzip checks, totalling 367,044,575 bytes. Its provider
+artifact is bound in the existing PR199 receiving record. Neither successful
+transfer nor a source receipt admits a scientific consumer.
+
+The [independent assurance review](assurance-independent-review.json) verifies
+the existing PR198 adoption of accepted central PR407. The original SAST scan
+still reports two findings; the exact source/finding review classifies both as
+not applicable, with zero undisposed findings and no analysis errors. Seven
+invalid variants remain rejected. The unchanged Qodana supplement retains six
+advisory findings. No duplicate central implementation or consumer declaration
+is introduced by this package.
+
 ## Using the context harness
 
 The existing bootstrap installs the pinned shared engine. The adapter provides
@@ -109,7 +142,7 @@ the actual received revision, instead of opening a receipt-only follow-up PR.
 The [local qualification](local-qualification.json) remains a dated pre-merge
 observation; the live PR and receiving checks establish subsequent delivery.
 
-## Concurrent ownership hold
+## Serial integration and remaining ownership
 
 The final live preflight found separately owned
 [PR198](https://github.com/edithatogo/rare-venomics/pull/198)
@@ -118,5 +151,42 @@ The [fresh provider snapshot](preflight-open-prs.json) is retained separately
 from the earlier no-overlap observation. The resolver correctly exits 1 for
 these five overlaps. The package is held for integration until that ownership
 is reconciled; independent draft qualification is not receiving acceptance.
-PR198 also retains its explicitly recorded health/SAST hold. No competing
-branch or assurance condition was changed.
+PR198's independently reviewed SAST disposition now passes. Its current parent
+candidate `0fb0c49b951f443a3a02c1f981f8cf6bac645555` receives main
+`2774763f569f4fcfb0026cac12739c381834b149`, preserves historical Markdown and
+uses central `fa7e62a63b4b703fd98df248b8c226c163ec709c`. This package prepares
+against that existing candidate, retaining its source and assurance evidence.
+The five current control documents intentionally supersede its formatting of
+older policy; their exact originals remain in this package's history.
+
+PR198 must first satisfy its actual receiving gates. Its latest N1 bytes equal
+current main, and it does not receive the scientific replacement in PR201.
+The active PR201 N1 and native/scientific work remain with their owner. The
+whole-health failure therefore remains a real integration dependency, not an
+ownership exception or a new scientific prerequisite. No competing branch,
+scientific status or assurance condition is changed here. Re-observe provider
+heads and rerun the ownership check after the prerequisite is received.
+
+The [prospective integration receipt](integration-qualification.json) records
+the actual combined worktree: 427 harness tests, 114 publisher tests, Ruff,
+formatting, strict Pyright, contracts and current/history secret checks pass.
+The final central health command scans 254 Markdown files, with 37 exact
+retained objects, and reports 46 findings in current-main N1 only. Separate
+unchanged spelling, shell, YAML and offline-link components pass. Ownership
+still reports the five open-PR198 overlaps; neither result is relabelled as a
+full integration pass. Initial environment setup failures remain recorded.
+
+A [two-line preservation handoff](n1-format-handoff/README.md) is available for
+the exact PR201 prospective N1. An independent reviewer applied it in isolation,
+verified unchanged tokens and rendered meaning with two Markdown engines, and
+observed zero remaining default lint findings. The existing scientific owner
+must receive it with an additive binding receipt; the old independent review
+remains historical. The protocol stays NOT FROZEN, with no fitted effects or
+scientific admission. This package does not apply the patch to that branch.
+
+Execution and review receipts remain in this candidate. They do not require
+their own successor PRs. The original failed runs and earlier measurements
+remain linked as evidence for their own source revisions.
+
+[series-run]: https://github.com/edithatogo/rare-venomics/actions/runs/48484746392
+[platform-run]: https://github.com/edithatogo/rare-venomics/actions/runs/48484746373

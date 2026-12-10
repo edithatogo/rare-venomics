@@ -10,14 +10,53 @@ execution procedure, not a second scheduler or a substitute for governance.
 
 ## Roles and review tasks
 
-| Role | Checks | Evidence |
-| --- | --- | --- |
-| R01 — clinical genetics | Molecular eligibility, phenotype ascertainment, variant labels, source recruitment, participant/specimen/family relationships, control reuse | Original Methods and source-to-assay records, exclusions; distinguish observations from inference |
-| R02 — longitudinal epidemiology | Age semantics/units, repeat collection versus repeat assay, age support, selection, confounding, reference comparability | Source-literal timing and verified linkage; no invented ages/trajectories or reidentification |
-| R03 — assay science | Raw bytes/IDAT checks, technical controls, array/sequence platform, mask/coverage, independent assay QC, measurement error | Original archive and native assay receipts, method-specific thresholds and actual QC results |
-| R04 — biostatistics | Estimand, full family, post-QC rank and df, multiplicity, dependence, uncertainty, winner's curse, frozen replication and robustness | Versioned protocol, design and full results including null/failed/held cells |
-| R05 — bioinformatics | Code and dependency contracts, reference build, exact axes and measured features, complete result/missingness provenance | Actual commands, pinned references, numerical oracle, tested inputs/outputs and coverage |
-| R06 — reproducibility governance | Reverse trace from claim to original bytes, frozen protocol, actual admission, environment, retained run; rights/disclosure | Read original evidence, compare hashes and actual exit outcomes, respect approved route |
+1. Role: R01 — clinical genetics
+
+   Checks: Molecular eligibility, phenotype ascertainment, variant labels,
+   source recruitment, participant/specimen/family relationships, control reuse
+
+   Evidence: Original Methods and source-to-assay records, exclusions;
+   distinguish observations from inference
+
+2. Role: R02 — longitudinal epidemiology
+
+   Checks: Age semantics/units, repeat collection versus repeat assay, age
+   support, selection, confounding, reference comparability
+
+   Evidence: Source-literal timing and verified linkage; no invented
+   ages/trajectories or reidentification
+
+3. Role: R03 — assay science
+
+   Checks: Raw bytes/IDAT checks, technical controls, array/sequence platform,
+   mask/coverage, independent assay QC, measurement error
+
+   Evidence: Original archive and native assay receipts, method-specific
+   thresholds and actual QC results
+
+4. Role: R04 — biostatistics
+
+   Checks: Estimand, full family, post-QC rank and df, multiplicity, dependence,
+   uncertainty, winner's curse, frozen replication and robustness
+
+   Evidence: Versioned protocol, design and full results including
+   null/failed/held cells
+
+5. Role: R05 — bioinformatics
+
+   Checks: Code and dependency contracts, reference build, exact axes and
+   measured features, complete result/missingness provenance
+
+   Evidence: Actual commands, pinned references, numerical oracle, tested
+   inputs/outputs and coverage
+
+6. Role: R06 — reproducibility governance
+
+   Checks: Reverse trace from claim to original bytes, frozen protocol, actual
+   admission, environment, retained run; rights/disclosure
+
+   Evidence: Read original evidence, compare hashes and actual exit outcomes,
+   respect approved route
 
 ## Procedure
 

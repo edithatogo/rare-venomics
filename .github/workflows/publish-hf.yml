@@ -191,6 +191,7 @@ jobs:
           uv run --project tools/hf-release --frozen python tools/hf-release/pipeline.py publish-inputs \
             --config "$PIPELINE_CONFIG" --root . --source-revision "$SOURCE_REVISION" \
             --data-root "$PIPELINE_WORK/source-cache" --fetch-sources --upload \
+            --discard-verified-source-cache \
             --receipt "$PIPELINE_WORK/receipts/input-publication.json"
       - name: Inventory approved releases at immutable Hub revisions
         id: inventory

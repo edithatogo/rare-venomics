@@ -6,11 +6,36 @@ originals to qualified data to analysis outputs. Current cohort scale and a
 single researcher do not justify Delta/Iceberg, a distributed catalogue or a new
 orchestration service.
 
-| Layer | Contents | Promotion rule | Initial status |
-| --- | --- | --- | --- |
-| Bronze | Unmodified source archives; source URL/revision, local SHA-256, source notices and retrieval receipt | Complete transfer and format checks; preserve originals and restrictions | Three Kabuki raw archives and source metadata retrieved outside Git |
-| Silver | Admitted assay/sample manifest, QC and labelled beta/M matrices; pinned disease/gene/ontology mappings | Qualified preprocessing, explicit inclusion/exclusion, identity/covariates, institutional analysis admission | No scientific Silver matrix produced |
-| Gold | Prespecified contrasts, effects/SE, pathway/module results, validation and figures | Reproducible selected method, complete provenance, uncertainty and held-out evaluation | No scientific Gold result produced |
+1. Layer: Bronze
+
+   Contents: Unmodified source archives; source URL/revision, local SHA-256,
+   source notices and retrieval receipt
+
+   Promotion rule: Complete transfer and format checks; preserve originals and
+   restrictions
+
+   Initial status: Three Kabuki raw archives and source metadata retrieved
+   outside Git
+
+2. Layer: Silver
+
+   Contents: Admitted assay/sample manifest, QC and labelled beta/M matrices;
+   pinned disease/gene/ontology mappings
+
+   Promotion rule: Qualified preprocessing, explicit inclusion/exclusion,
+   identity/covariates, institutional analysis admission
+
+   Initial status: No scientific Silver matrix produced
+
+3. Layer: Gold
+
+   Contents: Prespecified contrasts, effects/SE, pathway/module results,
+   validation and figures
+
+   Promotion rule: Reproducible selected method, complete provenance,
+   uncertainty and held-out evaluation
+
+   Initial status: No scientific Gold result produced
 
 ## Simple physical arrangement
 
@@ -130,18 +155,101 @@ lakehouse. Logical transformations and actual hosting acceptance are separate.
 Keep T09's three-archive mirror open until its exact read-back passes; it
 does not block local synthetic preparation.
 
-| Batch / existing owner | Ready engineering work and acceptance target | Scientific execution gate |
-| --- | --- | --- |
-| A T00 | Reconcile current main, competing PRs, exact hook/strict/provider receipts. Review dependency updates independently. | No scientific promotion. |
-| B T08/T09 | Reuse catalogue/source rights and release publisher; validate domain-specific Bronze-to-Silver and Silver-to-Gold manifests, exact hashes/versions, explicit no-overwrite, local-only data paths; test with invented fixtures. | Source rights, approved environment, actual transfer/read-back for a release. No new public release. |
-| C T01/T07 | Receive selected HM450 source/sample/design/QC contracts and existing full-scale qualification; use the simplest established production reference, with separate failure receipts; no duplicate preprocessing engine. | Real linkage, source, QC and post-QC rank plus applicable institutional decision. |
-| D T02/T07 | Wire existing named synthetic study reader, complete family fits, frozen common-region consumer and writer into an end-to-end invented discovery/replication harness; preserve native sample axes, masks, region member IDs, full-family moderation/FDR and immutable discovery definition. Add only missing orchestration and tests after inspecting existing harness. | T01 admission, accepted exact production method/workload, current N0/N1 and frozen blinded replication. |
-| E T00/T02/T09 | Reuse existing run/verification receipts and central standards for immutable input/command/toolchain/output identity, logs, exclusions, units, result family, workflow/ER and BPMN/Mermaid documentation; map manuscript claim to cleared artifact, not sensitive data. | Actual results and approved disclosure; N2/N3. |
-| F T03 | Prepare effect alignment and shared-control covariance checks using invented tables; retain difference versus equivalence. | E2/E3 and separately admitted comparison cohorts and N1. |
-| G V01 | Receive existing extraction comparator and annotation PRs; prepare conservative clinical CDM routing, then source-specific ETL and explicit mapping/loss audit when event data are accessible. | V01 clinical source access, source QC, applicable institutional approval, method and N1. |
-| H V02 | Extend only the existing source/animal/specimen linkage replay for verified taxon, pool and measurement metadata; standards-based export only at real consumer. | Eligible animal evidence and linked clinical units for the selected clinical question. |
-| I T05/T06 | Preserve separate paired/unpaired multiomics contracts and current PGx work; add bounded missing consumer after actual source/reference evidence. | Actual pairing, eligibility, reference and N1. |
-| J T04 / limma fork | Qualify selected existing producer/receiver in parallel; prepare simple pooling baselines only for a justified consumer. No forced Rust port, model framework or prerequisite of a qualified reference. | Adequate independent effect/SE tables and frozen validation design; LM03 gates remain. |
+1. Batch / existing owner: A T00
+
+   Ready engineering work and acceptance target: Reconcile current main,
+   competing PRs, exact hook/strict/provider receipts. Review dependency updates
+   independently.
+
+   Scientific execution gate: No scientific promotion.
+
+2. Batch / existing owner: B T08/T09
+
+   Ready engineering work and acceptance target: Reuse catalogue/source rights
+   and release publisher; validate domain-specific Bronze-to-Silver and
+   Silver-to-Gold manifests, exact hashes/versions, explicit no-overwrite,
+   local-only data paths; test with invented fixtures.
+
+   Scientific execution gate: Source rights, approved environment, actual
+   transfer/read-back for a release. No new public release.
+
+3. Batch / existing owner: C T01/T07
+
+   Ready engineering work and acceptance target: Receive selected HM450
+   source/sample/design/QC contracts and existing full-scale qualification; use
+   the simplest established production reference, with separate failure
+   receipts; no duplicate preprocessing engine.
+
+   Scientific execution gate: Real linkage, source, QC and post-QC rank plus
+   applicable institutional decision.
+
+4. Batch / existing owner: D T02/T07
+
+   Ready engineering work and acceptance target: Wire existing named synthetic
+   study reader, complete family fits, frozen common-region consumer and writer
+   into an end-to-end invented discovery/replication harness; preserve native
+   sample axes, masks, region member IDs, full-family moderation/FDR and
+   immutable discovery definition. Add only missing orchestration and tests
+   after inspecting existing harness.
+
+   Scientific execution gate: T01 admission, accepted exact production
+   method/workload, current N0/N1 and frozen blinded replication.
+
+5. Batch / existing owner: E T00/T02/T09
+
+   Ready engineering work and acceptance target: Reuse existing run/verification
+   receipts and central standards for immutable input/command/toolchain/output
+   identity, logs, exclusions, units, result family, workflow/ER and
+   BPMN/Mermaid documentation; map manuscript claim to cleared artifact, not
+   sensitive data.
+
+   Scientific execution gate: Actual results and approved disclosure; N2/N3.
+
+6. Batch / existing owner: F T03
+
+   Ready engineering work and acceptance target: Prepare effect alignment and
+   shared-control covariance checks using invented tables; retain difference
+   versus equivalence.
+
+   Scientific execution gate: E2/E3 and separately admitted comparison cohorts
+   and N1.
+
+7. Batch / existing owner: G V01
+
+   Ready engineering work and acceptance target: Receive existing extraction
+   comparator and annotation PRs; prepare conservative clinical CDM routing,
+   then source-specific ETL and explicit mapping/loss audit when event data are
+   accessible.
+
+   Scientific execution gate: V01 clinical source access, source QC, applicable
+   institutional approval, method and N1.
+
+8. Batch / existing owner: H V02
+
+   Ready engineering work and acceptance target: Extend only the existing
+   source/animal/specimen linkage replay for verified taxon, pool and
+   measurement metadata; standards-based export only at real consumer.
+
+   Scientific execution gate: Eligible animal evidence and linked clinical units
+   for the selected clinical question.
+
+9. Batch / existing owner: I T05/T06
+
+   Ready engineering work and acceptance target: Preserve separate
+   paired/unpaired multiomics contracts and current PGx work; add bounded
+   missing consumer after actual source/reference evidence.
+
+   Scientific execution gate: Actual pairing, eligibility, reference and N1.
+
+10. Batch / existing owner: J T04 / limma fork
+
+    Ready engineering work and acceptance target: Qualify selected existing
+    producer/receiver in parallel; prepare simple pooling baselines only for a
+    justified consumer. No forced Rust port, model framework or prerequisite of
+    a qualified reference.
+
+    Scientific execution gate: Adequate independent effect/SE tables and frozen
+    validation design; LM03 gates remain.
 
 No new scientific track, statuses or milestone dependencies; use the existing
 Conductor graph and issue ownership. B–E prioritise the Kabuki critical path,
@@ -152,7 +260,8 @@ workload plus required code gates, not this plan.
 
 ## 7 December — observed acceptance before expansion
 
-The [dated engineering review](qualification/engineering-acceptance-2026-12-07.md)
+The [dated engineering
+review](qualification/engineering-acceptance-2026-12-07.md)
 maps the sequence above to actual retained V01/T07 results, domain contracts and
 publisher hardening. The existing native harness and separate receiver are the
 implemented modular route; no generic lakehouse is added. Small invented Git

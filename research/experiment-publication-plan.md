@@ -37,16 +37,130 @@ drawing a multilayer graph establishes a novel biological result.
 
 ## Concrete experiment sequence
 
-| ID / track | Question and proposed data | Analysis and output | Decision gate |
-| --- | --- | --- | --- |
-| **E0 — T01** | Are comparisons possible? Begin GSE97362, GSE116300 and GSE218186; then GSE74432/GSE191276 and qualified additional diseases | Resolve participant–specimen–assay identities, molecular diagnosis, native controls, age/sex/tissue, platform, batch, cell covariates, reuse, files/checksums and rights. Produce an eligibility and exclusion table | Count people separately from arrays, pooled DNA and synthetic samples. Hold unresolvable diagnosis, dependence or complete case/batch confounding. No raw download is implied by this plan |
-| **E1 — optional T07/T02** | Does the selected processing route preserve the required measurements across 450K and EPIC? Start with GSE86829/GSE86831, SuperSeries GSE86833; consider GSE92577/GSE92579, SuperSeries GSE92580, only for a justified tumour/FFPE stress test | Freeze a small matched subset and exact preprocessing/export comparison. Measure bias, absolute beta differences, locus/region agreement and uncertainty; compare same-platform repeats if available | Supporting qualification. Cheung et al. already reanalysed GSE86833 and GSE92580 together. Do not count repeated specimens as new people, add an experiment without a remaining question, or treat these samples as rare-disease controls |
-| **E2 — T02** | What is the disease-minus-control effect within each Kabuki study? 450K GSE97362/GSE116300; EPIC GSE218186 | Qualified raw processing/QC, estimable within-study covariates, consistent masks/builds and labelled beta/M matrices. Estimate CpG and prespecified regional effects with uncertainty. Compare Rust and reference implementations on the same fixed processed input | Keep reference method usable if a candidate backend fails. Mixed historical diagnosis subsets and seven EPIC cases limit inference. Separate preprocessing-method changes from differential-backend changes |
-| **E3 — T02** | Which discovery findings transfer to an independent cohort? Same admitted Kabuki cohorts | Select the discovery cohort/development set in advance, reserve EPIC replication, freeze regions/pathways, signs and primary metrics before inspecting test effects. Test against the held-out cohort's own controls. Report effect direction/magnitude, interval uncertainty, actual gene/region drivers and bias-aware enrichment | Useful reproducibility or failure-boundary finding required for P1. Nonsignificance in a small cohort is not absence. EPIC-only features remain exploratory without an independent EPIC test |
-| **E4 — T03** | Which prespecified Kabuki-derived blood methylation effects are shared, divergent or unresolved in molecularly defined Sotos/Weaver? Candidate GSE74432; GSE191276 for limited Sotos corroboration | Freeze signed common-probe region effects and equivalence/difference margins at N1; compare independent within-study effects and a direct same-study Sotos–Weaver contrast with shared-control covariance. Test clinically useful effect portability beyond published signatures, DMRs and context-matched nulls | No generic region/pathway novelty, no independent Weaver validation identified in these sources. Hold unsupported claims; add other diseases only for a distinct admitted contrast. See [T03 design](../conductor/tracks/t03-comparison/spec.md) |
-| **E5 — T04** | Does sharing information improve held-out effects? Use admitted disease effect/SE tables from E2/E4 | Compare independent models, full pooling and simple partial pooling before a network prior. Train-only feature selection, normalization parameters and modules. Whole-study and whole-disease holdouts; evaluate predictive loss, uncertainty coverage, negative transfer and abstention; test ontology ablations | An unseen disease prediction may use only predictors available without its masked molecular outcomes. Otherwise describe the task as denoising or within-disease prediction. If simple models match, retain them |
-| **E6 — T05** | Does expression add independent information? Sotos GSE191276 + GSE191274; ADNP GSE152427 + GSE152421 after eligibility/pairing checks. Later Kabuki neural-model RNA/ChIP lead GSE289159/GSE289158, with source-specific verification limits below | Verified paired participants: methylation-only, expression-only and combined models with participant/family holdouts. Unpaired cohorts: disease-level directional confirmation, not patient correlation. Neural-model overlays are cross-tissue/cross-assay interpretation. Preserve mapping and missing-view assumptions | Tiny paired sets do not support unconstrained network learning. Existing Sotos/ADNP/Kabuki integrations must be exceeded by a distinct question, replication or predictive result. Do not make this extension a prerequisite for P1 |
-| **E7 — later T05/T06** | Can one molecular prediction be falsified? Assay/model chosen from E3–E6 | Specify perturbation direction, relevant cell model, controls, blinded analysis, outcome and adequate replication before the experiment. An independent public perturbation dataset may supply supportive evidence where truly independent | New experimental scope and applicable governance required. Association does not identify causal direction, drug benefit or reaction rates. Toxin work remains separately gated |
+1. ID / track: **E0 — T01**
+
+   Question and proposed data: Are comparisons possible? Begin GSE97362,
+   GSE116300 and GSE218186; then GSE74432/GSE191276 and qualified additional
+   diseases
+
+   Analysis and output: Resolve participant–specimen–assay identities, molecular
+   diagnosis, native controls, age/sex/tissue, platform, batch, cell covariates,
+   reuse, files/checksums and rights. Produce an eligibility and exclusion table
+
+   Decision gate: Count people separately from arrays, pooled DNA and synthetic
+   samples. Hold unresolvable diagnosis, dependence or complete case/batch
+   confounding. No raw download is implied by this plan
+
+2. ID / track: **E1 — optional T07/T02**
+
+   Question and proposed data: Does the selected processing route preserve the
+   required measurements across 450K and EPIC? Start with GSE86829/GSE86831,
+   SuperSeries GSE86833; consider GSE92577/GSE92579, SuperSeries GSE92580, only
+   for a justified tumour/FFPE stress test
+
+   Analysis and output: Freeze a small matched subset and exact
+   preprocessing/export comparison. Measure bias, absolute beta differences,
+   locus/region agreement and uncertainty; compare same-platform repeats if
+   available
+
+   Decision gate: Supporting qualification. Cheung et al. already reanalysed
+   GSE86833 and GSE92580 together. Do not count repeated specimens as new
+   people, add an experiment without a remaining question, or treat these
+   samples as rare-disease controls
+
+3. ID / track: **E2 — T02**
+
+   Question and proposed data: What is the disease-minus-control effect within
+   each Kabuki study? 450K GSE97362/GSE116300; EPIC GSE218186
+
+   Analysis and output: Qualified raw processing/QC, estimable within-study
+   covariates, consistent masks/builds and labelled beta/M matrices. Estimate
+   CpG and prespecified regional effects with uncertainty. Compare Rust and
+   reference implementations on the same fixed processed input
+
+   Decision gate: Keep reference method usable if a candidate backend fails.
+   Mixed historical diagnosis subsets and seven EPIC cases limit inference.
+   Separate preprocessing-method changes from differential-backend changes
+
+4. ID / track: **E3 — T02**
+
+   Question and proposed data: Which discovery findings transfer to an
+   independent cohort? Same admitted Kabuki cohorts
+
+   Analysis and output: Select the discovery cohort/development set in advance,
+   reserve EPIC replication, freeze regions/pathways, signs and primary metrics
+   before inspecting test effects. Test against the held-out cohort's own
+   controls. Report effect direction/magnitude, interval uncertainty, actual
+   gene/region drivers and bias-aware enrichment
+
+   Decision gate: Useful reproducibility or failure-boundary finding required
+   for P1. Nonsignificance in a small cohort is not absence. EPIC-only features
+   remain exploratory without an independent EPIC test
+
+5. ID / track: **E4 — T03**
+
+   Question and proposed data: Which prespecified Kabuki-derived blood
+   methylation effects are shared, divergent or unresolved in molecularly
+   defined Sotos/Weaver? Candidate GSE74432; GSE191276 for limited Sotos
+   corroboration
+
+   Analysis and output: Freeze signed common-probe region effects and
+   equivalence/difference margins at N1; compare independent within-study
+   effects and a direct same-study Sotos–Weaver contrast with shared-control
+   covariance. Test clinically useful effect portability beyond published
+   signatures, DMRs and context-matched nulls
+
+   Decision gate: No generic region/pathway novelty, no independent Weaver
+   validation identified in these sources. Hold unsupported claims; add other
+   diseases only for a distinct admitted contrast. See [T03
+   design](../conductor/tracks/t03-comparison/spec.md)
+
+6. ID / track: **E5 — T04**
+
+   Question and proposed data: Does sharing information improve held-out
+   effects? Use admitted disease effect/SE tables from E2/E4
+
+   Analysis and output: Compare independent models, full pooling and simple
+   partial pooling before a network prior. Train-only feature selection,
+   normalization parameters and modules. Whole-study and whole-disease holdouts;
+   evaluate predictive loss, uncertainty coverage, negative transfer and
+   abstention; test ontology ablations
+
+   Decision gate: An unseen disease prediction may use only predictors available
+   without its masked molecular outcomes. Otherwise describe the task as
+   denoising or within-disease prediction. If simple models match, retain them
+
+7. ID / track: **E6 — T05**
+
+   Question and proposed data: Does expression add independent information?
+   Sotos GSE191276 + GSE191274; ADNP GSE152427 + GSE152421 after
+   eligibility/pairing checks. Later Kabuki neural-model RNA/ChIP lead
+   GSE289159/GSE289158, with source-specific verification limits below
+
+   Analysis and output: Verified paired participants: methylation-only,
+   expression-only and combined models with participant/family holdouts.
+   Unpaired cohorts: disease-level directional confirmation, not patient
+   correlation. Neural-model overlays are cross-tissue/cross-assay
+   interpretation. Preserve mapping and missing-view assumptions
+
+   Decision gate: Tiny paired sets do not support unconstrained network
+   learning. Existing Sotos/ADNP/Kabuki integrations must be exceeded by a
+   distinct question, replication or predictive result. Do not make this
+   extension a prerequisite for P1
+
+8. ID / track: **E7 — later T05/T06**
+
+   Question and proposed data: Can one molecular prediction be falsified?
+   Assay/model chosen from E3–E6
+
+   Analysis and output: Specify perturbation direction, relevant cell model,
+   controls, blinded analysis, outcome and adequate replication before the
+   experiment. An independent public perturbation dataset may supply supportive
+   evidence where truly independent
+
+   Decision gate: New experimental scope and applicable governance required.
+   Association does not identify causal direction, drug benefit or reaction
+   rates. Toxin work remains separately gated
 
 **Order:** E0 → E2 → E3. E1 is an optional supporting experiment. E4 follows
 only if its contrast remains worthwhile; E5 and E6 are ordered by data readiness
@@ -67,12 +181,38 @@ occurred.
 
 ### Same person, same specimen, or different people?
 
-| Situation | Correct use | What it cannot establish |
-| --- | --- | --- |
-| Same DNA/specimen on both platforms | Paired technical comparison; quantify bias and unreliable loci/regions; choose one biological observation or model repeated assays explicitly | Two independent patients or biological replication |
-| Same person, different collection time/tissue | Repeated-measures or longitudinal design, with time/tissue effects and participant grouping | Pure technical equivalence; independent train/test observations |
-| Different patients with cases and native controls in each cohort/platform | Estimate disease effects separately, then compare or meta-analyse common-feature effects with uncertainty and heterogeneity | A uniquely isolated platform effect, because laboratory, recruitment and other study factors also differ |
-| Disease only on one platform and controls only on another | Seek a genuinely informative design/reference; otherwise hold or restrict the claim | Batch correction cannot identify an absent disease-versus-platform contrast |
+1. Situation: Same DNA/specimen on both platforms
+
+   Correct use: Paired technical comparison; quantify bias and unreliable
+   loci/regions; choose one biological observation or model repeated assays
+   explicitly
+
+   What it cannot establish: Two independent patients or biological replication
+
+2. Situation: Same person, different collection time/tissue
+
+   Correct use: Repeated-measures or longitudinal design, with time/tissue
+   effects and participant grouping
+
+   What it cannot establish: Pure technical equivalence; independent train/test
+   observations
+
+3. Situation: Different patients with cases and native controls in each
+   cohort/platform
+
+   Correct use: Estimate disease effects separately, then compare or
+   meta-analyse common-feature effects with uncertainty and heterogeneity
+
+   What it cannot establish: A uniquely isolated platform effect, because
+   laboratory, recruitment and other study factors also differ
+
+4. Situation: Disease only on one platform and controls only on another
+
+   Correct use: Seek a genuinely informative design/reference; otherwise hold or
+   restrict the claim
+
+   What it cannot establish: Batch correction cannot identify an absent
+   disease-versus-platform contrast
 
 Normalize raw intensities using a specified, qualified method and matched
 annotation/mask versions. A single-sample method such as minfi ssNoob or the
@@ -161,13 +301,61 @@ classifier.
 
 ## Paper decisions and alternatives
 
-| Bundle | Content | Required central contribution | Initial journal route |
-| --- | --- | --- | --- |
-| **P1: default clinical bundle** | E0 + E2 + E3; E1/backend qualification as supporting material | Reproducibility and clinically meaningful limits of interpretation in Kabuki blood methylation. No new episignature or diagnostic-utility claim without appropriate validation | Molecular Syndromology; backup European Journal of Medical Genetics. BMC Pediatrics if a substantive paediatric clinical question drives the paper; AJMG Part A if genotype/phenotype interpretation warrants it |
-| **P1 extended** | P1 + one focused E4 contrast | One coherent comparative clinical question with stronger evidence than separate small analyses | EJMG or Molecular Syndromology; OJRD if relevance extends substantially beyond the initial disease |
-| **P2: conditional combined transfer study** | E4 + E5, plus E6 when expression provides independent information | Reliable borrowing of information, uncertainty/negative-transfer boundaries and independently tested predictions beyond existing convergence studies | OJRD for a clinically interpretable result; BMC Medical Genomics as an alternative. BMC Bioinformatics or Bioinformatics Advances when the principal contribution is methodological |
-| **Focused metabolic/functional study, only if justified** | Adequate E6/E7 and a real inherited-metabolic or diagnostic question | Mechanism or diagnostic interpretation supported by appropriate data; not merely an enriched metabolic term | JIMD Reports for focused sound work; JIMD for stronger evidence likely to influence metabolic practice/research |
-| **Optional software/methods paper** | Broad, reusable validation or a genuinely new method from T07/E5 | Demonstrated research value, independent comparisons and maintainable software; more than a port, wrapper or compiler feature | BMC Bioinformatics or Bioinformatics Advances; JOSS only if its actual substantial-software/research-use criteria are met |
+1. Bundle: **P1: default clinical bundle**
+
+   Content: E0 + E2 + E3; E1/backend qualification as supporting material
+
+   Required central contribution: Reproducibility and clinically meaningful
+   limits of interpretation in Kabuki blood methylation. No new episignature or
+   diagnostic-utility claim without appropriate validation
+
+   Initial journal route: Molecular Syndromology; backup European Journal of
+   Medical Genetics. BMC Pediatrics if a substantive paediatric clinical
+   question drives the paper; AJMG Part A if genotype/phenotype interpretation
+   warrants it
+
+2. Bundle: **P1 extended**
+
+   Content: P1 + one focused E4 contrast
+
+   Required central contribution: One coherent comparative clinical question
+   with stronger evidence than separate small analyses
+
+   Initial journal route: EJMG or Molecular Syndromology; OJRD if relevance
+   extends substantially beyond the initial disease
+
+3. Bundle: **P2: conditional combined transfer study**
+
+   Content: E4 + E5, plus E6 when expression provides independent information
+
+   Required central contribution: Reliable borrowing of information,
+   uncertainty/negative-transfer boundaries and independently tested predictions
+   beyond existing convergence studies
+
+   Initial journal route: OJRD for a clinically interpretable result; BMC
+   Medical Genomics as an alternative. BMC Bioinformatics or Bioinformatics
+   Advances when the principal contribution is methodological
+
+4. Bundle: **Focused metabolic/functional study, only if justified**
+
+   Content: Adequate E6/E7 and a real inherited-metabolic or diagnostic question
+
+   Required central contribution: Mechanism or diagnostic interpretation
+   supported by appropriate data; not merely an enriched metabolic term
+
+   Initial journal route: JIMD Reports for focused sound work; JIMD for stronger
+   evidence likely to influence metabolic practice/research
+
+5. Bundle: **Optional software/methods paper**
+
+   Content: Broad, reusable validation or a genuinely new method from T07/E5
+
+   Required central contribution: Demonstrated research value, independent
+   comparisons and maintainable software; more than a port, wrapper or compiler
+   feature
+
+   Initial journal route: BMC Bioinformatics or Bioinformatics Advances; JOSS
+   only if its actual substantial-software/research-use criteria are met
 
 There is **no target number of papers**. If E4–E6 are too small to support a
 distinct contribution, combine them with the initial study where scientifically
@@ -288,7 +476,8 @@ no new dataset edge and do not change paper bundling or provisional journal.
 This dated targeted review is not a systematic novelty search, disease analysis
 or N1 freeze. It incorporates the actual aggregate T01 source and rank results
 from
-[issue #15](https://github.com/edithatogo/rare-omics-atlas/issues/15#issuecomment-7132595416),
+[issue
+\#15](https://github.com/edithatogo/rare-omics-atlas/issues/15#issuecomment-7132595416),
 and retains the [molecular decision
 receipt](qualification/t01-molecular-decision.md) as the source qualification
 record. No new participant-level molecular outcomes were downloaded or analysed
@@ -306,30 +495,196 @@ reused, benchmark-used and cited-only study–data edges; do not change the
 historical literature baseline. A reused participant adds information, not
 another independent person.
 
-| Evidence relation | Permitted scientific role after applicable qualification | Prohibited inference |
-| --- | --- | --- |
-| Identical observations in a later publication | Reproduction, methodological comparison or distinct secondary question | Independent replication or new measured data |
-| Same specimen, new technology | Paired technical agreement, bias/precision and transferable-region assessment | Independent biological replication |
-| Same person, new RNA/chromatin/protein/phenotype measurement | Paired cross-modal increment, hypothesis testing; retain timing/tissue/measurement context | Independent sample count or causality merely from correlation |
-| Same person, new visit or tissue | Repeated-measure or tissue-specific analysis; group resampling by person/family | Pure technical equivalence or independent validation |
-| Relatives | Family-stratified or dependence-aware contrast where estimable | Unrelated controls or independent folds |
-| Expanded mixed cohort | Separate confirmed new, reused and unresolved participants; retain shared-control covariance | Counting all as new; tuning on test subjects through another modality |
-| Confirmed distinct participants with native controls | Independent biological transfer | Assuming independence from study/site/accession names |
-| Unlinked observations or cell models | Frozen disease-level or cross-tissue mechanistic corroboration, with limitations | Invented participant pairing, patient sample-size inflation or clinical validation |
+1. Evidence relation: Identical observations in a later publication
+
+   Permitted scientific role after applicable qualification: Reproduction,
+   methodological comparison or distinct secondary question
+
+   Prohibited inference: Independent replication or new measured data
+
+2. Evidence relation: Same specimen, new technology
+
+   Permitted scientific role after applicable qualification: Paired technical
+   agreement, bias/precision and transferable-region assessment
+
+   Prohibited inference: Independent biological replication
+
+3. Evidence relation: Same person, new RNA/chromatin/protein/phenotype
+   measurement
+
+   Permitted scientific role after applicable qualification: Paired cross-modal
+   increment, hypothesis testing; retain timing/tissue/measurement context
+
+   Prohibited inference: Independent sample count or causality merely from
+   correlation
+
+4. Evidence relation: Same person, new visit or tissue
+
+   Permitted scientific role after applicable qualification: Repeated-measure or
+   tissue-specific analysis; group resampling by person/family
+
+   Prohibited inference: Pure technical equivalence or independent validation
+
+5. Evidence relation: Relatives
+
+   Permitted scientific role after applicable qualification: Family-stratified
+   or dependence-aware contrast where estimable
+
+   Prohibited inference: Unrelated controls or independent folds
+
+6. Evidence relation: Expanded mixed cohort
+
+   Permitted scientific role after applicable qualification: Separate confirmed
+   new, reused and unresolved participants; retain shared-control covariance
+
+   Prohibited inference: Counting all as new; tuning on test subjects through
+   another modality
+
+7. Evidence relation: Confirmed distinct participants with native controls
+
+   Permitted scientific role after applicable qualification: Independent
+   biological transfer
+
+   Prohibited inference: Assuming independence from study/site/accession names
+
+8. Evidence relation: Unlinked observations or cell models
+
+   Permitted scientific role after applicable qualification: Frozen
+   disease-level or cross-tissue mechanistic corroboration, with limitations
+
+   Prohibited inference: Invented participant pairing, patient sample-size
+   inflation or clinical validation
 
 ### Prior analyses versus incremental contribution
 
-| Gap or candidate claim | Closest prior work / evidence | Atlas contribution to date | Decision and required incremental result |
-| --- | --- | --- | --- |
-| Molecular and cohort ascertainment | [Butcher](https://pmc.ncbi.nlm.nih.gov/articles/PMC5420353/), [Sobreira](https://pmc.ncbi.nlm.nih.gov/articles/PMC5865196/), [Hildonen](https://doi.org/10.1111/cge.14304) | Actual hash-bound source replay: 11 case molecular and 11 control-label joins; sex/age concordance; no new ACMG reclassification | Partial E0 improvement, not new clinical findings; explicit origin, biological independence, overlap and post-QC admission held |
-| Covariate/batch estimability | Butcher age/sex M-value regression; Sobreira ancestry and estimated blood cell fractions; Hildonen batch/normalisation | Actual pre-QC chip-adjusted rank 8/8, residual df14; 22/22 leave-one-assay-out full rank | Original metadata-level robustness check, not disease effects. Compare fixed estimands with and without chip and, where feasible, estimated cell composition. Composition may mediate disease effects; no automatic causal/direct interpretation. Missing age/sex not imputed |
-| Raw preprocessing and numerical reliability | Historical GenomeStudio/minfi pipelines and existing SeSAMe/limma/missMethyl | Technical full-universe raw/Q/detection/QC and synthetic limma passes; numerical boundary diagnosed for native GO; corrected receiver awaiting exact hosted acceptance at review | Reproducibility infrastructure; not an independent clinical cohort or a novel statistical method. Preserve native failure and exact current checks |
-| Diagnostic signatures and variant classification | [Wang et al. 2026](https://doi.org/10.1016/j.ajhg.2026.04.010) reports 110 KMT2D-variant individuals and 854 controls, arrays and long reads, classifier and variant-domain/mosaicism assessment; Hildonen also tested an existing classifier | No classifier or disease analysis executed | Generic signature, accuracy or array/long-read consistency claims are crowded. Wang exact released data, overlap and usable file access not verified; do not add counts or circumvent access. N1 must address it directly |
-| Differential regions and pathways | Original Butcher/Sobreira DMP/DMR analyses; [Cuvertino](https://doi.org/10.1093/bib/bbae667) already uses higher-order networks, 2002 DMPs and 17 DMRs | No disease effects calculated | P1: frozen discovery-region and pathway transfer on admitted distinct participants, compare known published sets and simple within-study baselines, include coverage, effect uncertainty, heterogeneity and nontransfer; avoid selection on replication outcomes |
-| Additional measurements on existing people | [Brennan](https://doi.org/10.1093/hmg/ddac026) Sotos RNA/methylation; [Breen](https://pmc.ncbi.nlm.nih.gov/articles/PMC7477006/) ADNP molecular/phenotype study; [2023 Kabuki PBMC study](https://doi.org/10.1093/hmg/ddad059) already integrates RNA, histone marks and reused GSE116300 | Actual source-list label audit, below; no paired molecular correlations or models | E6 may be selected before T04 if a specific incremental question is feasible. Test methylation-only vs additional modality against a prespecified baseline with family/person holdouts and uncertainty, or a small directional module test where sample size is insufficient. Do not claim generic multiomics integration as novel |
-| Cross-technology biological corroboration | [Lee et al. 2022](https://doi.org/10.2217/epi-2021-0521) already compares KMT2B and KMT2D targeted bisulfite methylation; Wang cross-platform classification | GSE199836 candidate source identified | E3/E4 optional: use independently defined frozen region effects and coverage-aware comparison of CpG methylation counts with same-person technical or distinct-person replication roles. Do not infer independence or use significance-filtered result tables as tested universe |
-| Mechanistic validation | Cuvertino 2025 neural-model study ([GSE289158/GSE289159](https://doi.org/10.1371/journal.pgen.1011608)); [Shan et al. 2024](https://doi.org/10.1016/j.scib.2024.09.004), [Golden et al.](https://doi.org/10.1080/28361512.2025.2599802) already examine KMT2D neural regulatory states | Candidate source leads only | Test a specifically frozen blood-derived regulatory prediction across model systems. Cell lineage, donor/clone/differentiation and tissue differences matter; no patient-level validation or causal treatment claim from model overlay. No new wet-lab work |
-| Generalisation across rare diseases | Existing descriptive cross-disorder comparisons and broad EpiSign panels | No disease contrasts yet | Later E4/E5: calibrated cross-disease effects, compare independent versus partial pooling, held-out disease/study/person predictions, uncertainty coverage, negative transfer and abstention. Not a guarantee of novelty; require gain over simple baselines |
+1. Gap or candidate claim: Molecular and cohort ascertainment
+
+   Closest prior work / evidence:
+   [Butcher](https://pmc.ncbi.nlm.nih.gov/articles/PMC5420353/),
+   [Sobreira](https://pmc.ncbi.nlm.nih.gov/articles/PMC5865196/),
+   [Hildonen](https://doi.org/10.1111/cge.14304)
+
+   Atlas contribution to date: Actual hash-bound source replay: 11 case
+   molecular and 11 control-label joins; sex/age concordance; no new ACMG
+   reclassification
+
+   Decision and required incremental result: Partial E0 improvement, not new
+   clinical findings; explicit origin, biological independence, overlap and
+   post-QC admission held
+
+2. Gap or candidate claim: Covariate/batch estimability
+
+   Closest prior work / evidence: Butcher age/sex M-value regression; Sobreira
+   ancestry and estimated blood cell fractions; Hildonen batch/normalisation
+
+   Atlas contribution to date: Actual pre-QC chip-adjusted rank 8/8, residual
+   df14; 22/22 leave-one-assay-out full rank
+
+   Decision and required incremental result: Original metadata-level robustness
+   check, not disease effects. Compare fixed estimands with and without chip
+   and, where feasible, estimated cell composition. Composition may mediate
+   disease effects; no automatic causal/direct interpretation. Missing age/sex
+   not imputed
+
+3. Gap or candidate claim: Raw preprocessing and numerical reliability
+
+   Closest prior work / evidence: Historical GenomeStudio/minfi pipelines and
+   existing SeSAMe/limma/missMethyl
+
+   Atlas contribution to date: Technical full-universe raw/Q/detection/QC and
+   synthetic limma passes; numerical boundary diagnosed for native GO; corrected
+   receiver awaiting exact hosted acceptance at review
+
+   Decision and required incremental result: Reproducibility infrastructure; not
+   an independent clinical cohort or a novel statistical method. Preserve native
+   failure and exact current checks
+
+4. Gap or candidate claim: Diagnostic signatures and variant classification
+
+   Closest prior work / evidence: [Wang et al.
+   2026](https://doi.org/10.1016/j.ajhg.2026.04.010) reports 110 KMT2D-variant
+   individuals and 854 controls, arrays and long reads, classifier and
+   variant-domain/mosaicism assessment; Hildonen also tested an existing
+   classifier
+
+   Atlas contribution to date: No classifier or disease analysis executed
+
+   Decision and required incremental result: Generic signature, accuracy or
+   array/long-read consistency claims are crowded. Wang exact released data,
+   overlap and usable file access not verified; do not add counts or circumvent
+   access. N1 must address it directly
+
+5. Gap or candidate claim: Differential regions and pathways
+
+   Closest prior work / evidence: Original Butcher/Sobreira DMP/DMR analyses;
+   [Cuvertino](https://doi.org/10.1093/bib/bbae667) already uses higher-order
+   networks, 2002 DMPs and 17 DMRs
+
+   Atlas contribution to date: No disease effects calculated
+
+   Decision and required incremental result: P1: frozen discovery-region and
+   pathway transfer on admitted distinct participants, compare known published
+   sets and simple within-study baselines, include coverage, effect uncertainty,
+   heterogeneity and nontransfer; avoid selection on replication outcomes
+
+6. Gap or candidate claim: Additional measurements on existing people
+
+   Closest prior work / evidence: [Brennan](https://doi.org/10.1093/hmg/ddac026)
+   Sotos RNA/methylation;
+   [Breen](https://pmc.ncbi.nlm.nih.gov/articles/PMC7477006/) ADNP
+   molecular/phenotype study; [2023 Kabuki PBMC
+   study](https://doi.org/10.1093/hmg/ddad059) already integrates RNA, histone
+   marks and reused GSE116300
+
+   Atlas contribution to date: Actual source-list label audit, below; no paired
+   molecular correlations or models
+
+   Decision and required incremental result: E6 may be selected before T04 if a
+   specific incremental question is feasible. Test methylation-only vs
+   additional modality against a prespecified baseline with family/person
+   holdouts and uncertainty, or a small directional module test where sample
+   size is insufficient. Do not claim generic multiomics integration as novel
+
+7. Gap or candidate claim: Cross-technology biological corroboration
+
+   Closest prior work / evidence: [Lee et al.
+   2022](https://doi.org/10.2217/epi-2021-0521) already compares KMT2B and KMT2D
+   targeted bisulfite methylation; Wang cross-platform classification
+
+   Atlas contribution to date: GSE199836 candidate source identified
+
+   Decision and required incremental result: E3/E4 optional: use independently
+   defined frozen region effects and coverage-aware comparison of CpG
+   methylation counts with same-person technical or distinct-person replication
+   roles. Do not infer independence or use significance-filtered result tables
+   as tested universe
+
+8. Gap or candidate claim: Mechanistic validation
+
+   Closest prior work / evidence: Cuvertino 2025 neural-model study
+   ([GSE289158/GSE289159](https://doi.org/10.1371/journal.pgen.1011608)); [Shan
+   et al. 2024](https://doi.org/10.1016/j.scib.2024.09.004), [Golden et
+   al.](https://doi.org/10.1080/28361512.2025.2599802) already examine KMT2D
+   neural regulatory states
+
+   Atlas contribution to date: Candidate source leads only
+
+   Decision and required incremental result: Test a specifically frozen
+   blood-derived regulatory prediction across model systems. Cell lineage,
+   donor/clone/differentiation and tissue differences matter; no patient-level
+   validation or causal treatment claim from model overlay. No new wet-lab work
+
+9. Gap or candidate claim: Generalisation across rare diseases
+
+   Closest prior work / evidence: Existing descriptive cross-disorder
+   comparisons and broad EpiSign panels
+
+   Atlas contribution to date: No disease contrasts yet
+
+   Decision and required incremental result: Later E4/E5: calibrated
+   cross-disease effects, compare independent versus partial pooling, held-out
+   disease/study/person predictions, uncertainty coverage, negative transfer and
+   abstention. Not a guarantee of novelty; require gain over simple baselines
 
 P1 remains E0+E2+E3. An original contribution is a prespecified distinct
 estimand or independently useful replication/failure boundary supported by
