@@ -310,16 +310,17 @@ passed with zero active runtimes and empty public inventory.
 ### Workload qualification still required
 
 High-memory CPU is the first measured candidate for the existing R/limma work.
-Moving an admitted scientific job requires its exact pinned environment, input/output and
-numerical contract to be qualified on the observed host. Preserve each complete
-empirical-Bayes/multiple-testing family and all source, institutional and N1
-conditions. This preflight does not send private cohort manifests or patient
-data to Colab or replace the existing eligible hosted/local scientific route.
-The exact R 4.5.2, limma 3.66.0 and jsonlite 2.0.0 environment still needs a
-qualified daemon-free installation on Colab. The next bounded engineering
-checks are the existing 16-feature invented cohort test and then the complete
-408,966-feature by 22-sample invented named-consumer test. Resource measurement
-alone does not establish their numerical results.
+Moving an admitted scientific job requires its exact pinned environment,
+input/output and numerical contract to be qualified on the observed host.
+Preserve each complete empirical-Bayes/multiple-testing family and all source,
+institutional and N1 conditions. This preflight does not send private cohort
+manifests or patient data to Colab or replace the existing eligible
+hosted/local scientific route. The exact R 4.5.2, limma 3.66.0 and jsonlite
+2.0.0 environment still needs a qualified daemon-free installation on Colab.
+The next bounded engineering checks are the existing 16-feature invented
+cohort test and then the complete 408,966-feature by 22-sample invented
+named-consumer test. Resource measurement alone does not establish their
+numerical results.
 
 The central [adoption contract](https://github.com/edithatogo/repository-standards/blob/e741eac136357241582eb059de755d9da7ea64b4/docs/optional-colab-qualification.md)
 and the applicable local scientific/source gates remain separate from the
