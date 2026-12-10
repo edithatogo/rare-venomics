@@ -21,7 +21,8 @@ public patient-data upload.
 
 The owner stated: “There is an institutional determination. Continue with the
 current use.”
-Record this as the institutional basis and authorisation to continue the existing
+Record this as the institutional basis and authorisation to continue the
+existing
 current use in T01 and V01. Lack of an institutional determination is no longer
 a blocker for that scope; no further confirmation, document copy or reference
 number is required to continue it.
@@ -89,26 +90,217 @@ uploaded or mirrored by this review.
 
 ## Accession register: public source listings, **no application for GEO-listed files**
 
-| Accession | Repository-listed public access | Concrete downloadable evidence | Limitation / qualified use |
-| --- | --- | --- | --- |
-| [GSE97362](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE97362) | **Yes** | 450K IDAT raw TAR 2.0 GB; series matrix | 235 assay records include CHARGE, Kabuki, and controls; KMT2D subset and sample overlap unverified |
-| [GSE116300](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE116300) | **Yes** | IDAT raw TAR 539.1 MB; beta and M matrices | Kabuki *phenotype* cohort, not all KMT2D molecular diagnoses; original design describes synthetic controls and other relatives |
-| [GSE218186](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE218186) | **Yes** | EPIC IDAT raw TAR 1.0 GB; processed beta data | 62 records including seven affected individuals; assess overlap and molecular eligibility. The article declares IC1 raw data public here; IC2 raw data are not among its declared public deposits. The main article does not establish the reason for IC2 nonrelease |
-| [GSE74432](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE74432) | **Yes** | 450K IDAT raw TAR 1.1 GB | 122 records include controls, NSD1 variants and Weaver; not 122 independent patients |
-| [GSE191276](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE191276) | **Yes** | EPIC IDAT raw TAR 99 MB; signal-intensity matrix | 3 Sotos, 3 individual controls, **one pooled parental DNA sample** (not an independent individual) |
-| [GSE191274](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE191274) | **Yes** | RNA-seq raw-count matrix 4 MB; raw reads referenced in SRA | RNA and methylation share some labels; reconcile exact matched participants; SRA runs not independently fetched |
-| [GSE128801](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE128801) | **Yes; direct metadata/listing checked** | [IDAT archive 282.1 MB; beta 27.3 MB; intensities 29.7 MB](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE128nnn/GSE128801/suppl/) | 12 blood 450K pedigree records; related TBRS cases, mosaic father and relatives. Not 12 independent affected people or the broader paper's additional 15 EPIC TBRS cases. Archive transfer not performed in this added qualification |
-| [GSE120428](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE120428) | **Yes; direct metadata/listing checked** | [EPIC IDAT archive 342.5 MB](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE120nnn/GSE120428/suppl/); sample processed tables | 13 mixed blood/fibroblast assays, repeated patient samples, HESJAS, DNMT3A-overgrowth/PCNT comparators and controls. Companion human sequence modalities are controlled EGA data, excluded from this public-array assessment |
-| [GSE167230](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE167230) | **Yes** | Mixed 450K/EPIC IDAT raw TAR 270.6 MB; beta matrix 13.7 MB | **Only seven deposited samples**: ICF1 (1), ICFX (2), SETD2 Sotos-like (2), TBRS (2). Earlier comparison study also reused other cohorts; no independent controls in this accession |
-| [GSE66552](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE66552) | **Yes** | 450K IDAT raw TAR 548.8 MB | 45 samples: Williams deletion, reciprocal duplication and controls; dosage comparison is already published |
-| [GSE125367](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE125367) | **Yes** | EPIC IDAT raw TAR 778.2 MB; signal-intensity matrix | SMARCA2 affected, controls and uncertain variant-test cases must be separated |
-| [GSE152427](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE152427) | **Yes** | Public raw TAR 161.2 MB, signal intensities 232.9 MB | GEO lists raw TAR, but IDAT contents of archive not checked; 57 assay records and control/relative composition require review |
-| [GSE152421](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE152421) | **Yes** | RNA-seq raw-count table 1.8 MB, processed table 3.5 MB; SRA raw reads referenced | 36 RNA assay records, not 36 affected persons; raw SRA run permissions / pairing not separately checked |
-| [GSE221644](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE221644) | **Yes** | EPIC IDAT raw TAR 399.5 MB; processed matrix 116.3 MB | 17 PBMC samples; AGS RNASEH2B genotype-specific context. Published ethics text not retrieved in the bounded rights audit; minimise rare genotype/phenotype/family linkage in proposed public derivatives |
-| [GSE269416](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE269416) | **Yes** | EPIC IDAT raw TAR 4.2 GB; normalised beta matrix 1.8 GB | **290 public records**, whereas the publication discusses a larger cohort (582). Includes replicates and a few saliva/fibroblast specimens; not a pure CHD2 cohort |
-| [GSE261305](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE261305) | **Yes** | Open GEO xlsx/normalised text (~0.6 MB each) | **Targeted 770-gene NanoString kidney expression**, not a whole-transcriptome assay or confirmed inherited complement-genotype cohort |
-| [PXD003403](https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD003403-1) | **Released public ProteomeXchange record** | PRIDE FTP dataset location explicitly listed; file transfer untested | King cobra **venom composition**, not human host-response proteomics; legacy FTP access requires further download check; dataset- and file-specific rights not cleared |
-| [GSE301386](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE301386) | **Yes; direct series and all 15 sample metadata checked** | [1.0G listed GEO archive](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE301nnn/GSE301386/suppl/); sample bigWig tracks and SRA links | Wild-type H1 hESC CUT&RUN: five targets including IgG, three labelled replicates each. Reference chromatin, not a patient/mutant-rescue cohort. No archive or sequencing files transferred; RAW.tar name does not establish FASTQ contents |
+1. Accession:
+   [GSE97362](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE97362)
+
+   Repository-listed public access: **Yes**
+
+   Concrete downloadable evidence: 450K IDAT raw TAR 2.0 GB; series matrix
+
+   Limitation / qualified use: 235 assay records include CHARGE, Kabuki, and
+   controls; KMT2D subset and sample overlap unverified
+
+2. Accession:
+   [GSE116300](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE116300)
+
+   Repository-listed public access: **Yes**
+
+   Concrete downloadable evidence: IDAT raw TAR 539.1 MB; beta and M matrices
+
+   Limitation / qualified use: Kabuki *phenotype* cohort, not all KMT2D
+   molecular diagnoses; original design describes synthetic controls and other
+   relatives
+
+3. Accession:
+   [GSE218186](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE218186)
+
+   Repository-listed public access: **Yes**
+
+   Concrete downloadable evidence: EPIC IDAT raw TAR 1.0 GB; processed beta data
+
+   Limitation / qualified use: 62 records including seven affected individuals;
+   assess overlap and molecular eligibility. The article declares IC1 raw data
+   public here; IC2 raw data are not among its declared public deposits. The
+   main article does not establish the reason for IC2 nonrelease
+
+4. Accession:
+   [GSE74432](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE74432)
+
+   Repository-listed public access: **Yes**
+
+   Concrete downloadable evidence: 450K IDAT raw TAR 1.1 GB
+
+   Limitation / qualified use: 122 records include controls, NSD1 variants and
+   Weaver; not 122 independent patients
+
+5. Accession:
+   [GSE191276](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE191276)
+
+   Repository-listed public access: **Yes**
+
+   Concrete downloadable evidence: EPIC IDAT raw TAR 99 MB; signal-intensity
+   matrix
+
+   Limitation / qualified use: 3 Sotos, 3 individual controls, **one pooled
+   parental DNA sample** (not an independent individual)
+
+6. Accession:
+   [GSE191274](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE191274)
+
+   Repository-listed public access: **Yes**
+
+   Concrete downloadable evidence: RNA-seq raw-count matrix 4 MB; raw reads
+   referenced in SRA
+
+   Limitation / qualified use: RNA and methylation share some labels; reconcile
+   exact matched participants; SRA runs not independently fetched
+
+7. Accession:
+   [GSE128801](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE128801)
+
+   Repository-listed public access: **Yes; direct metadata/listing checked**
+
+   Concrete downloadable evidence: [IDAT archive 282.1 MB; beta 27.3 MB;
+   intensities 29.7
+   MB](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE128nnn/GSE128801/suppl/)
+
+   Limitation / qualified use: 12 blood 450K pedigree records; related TBRS
+   cases, mosaic father and relatives. Not 12 independent affected people or the
+   broader paper's additional 15 EPIC TBRS cases. Archive transfer not performed
+   in this added qualification
+
+8. Accession:
+   [GSE120428](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE120428)
+
+   Repository-listed public access: **Yes; direct metadata/listing checked**
+
+   Concrete downloadable evidence: [EPIC IDAT archive 342.5
+   MB](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE120nnn/GSE120428/suppl/);
+   sample processed tables
+
+   Limitation / qualified use: 13 mixed blood/fibroblast assays, repeated
+   patient samples, HESJAS, DNMT3A-overgrowth/PCNT comparators and controls.
+   Companion human sequence modalities are controlled EGA data, excluded from
+   this public-array assessment
+
+9. Accession:
+   [GSE167230](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE167230)
+
+   Repository-listed public access: **Yes**
+
+   Concrete downloadable evidence: Mixed 450K/EPIC IDAT raw TAR 270.6 MB; beta
+   matrix 13.7 MB
+
+   Limitation / qualified use: **Only seven deposited samples**: ICF1 (1), ICFX
+   (2), SETD2 Sotos-like (2), TBRS (2). Earlier comparison study also reused
+   other cohorts; no independent controls in this accession
+
+10. Accession:
+    [GSE66552](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE66552)
+
+    Repository-listed public access: **Yes**
+
+    Concrete downloadable evidence: 450K IDAT raw TAR 548.8 MB
+
+    Limitation / qualified use: 45 samples: Williams deletion, reciprocal
+    duplication and controls; dosage comparison is already published
+
+11. Accession:
+    [GSE125367](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE125367)
+
+    Repository-listed public access: **Yes**
+
+    Concrete downloadable evidence: EPIC IDAT raw TAR 778.2 MB; signal-intensity
+    matrix
+
+    Limitation / qualified use: SMARCA2 affected, controls and uncertain
+    variant-test cases must be separated
+
+12. Accession:
+    [GSE152427](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE152427)
+
+    Repository-listed public access: **Yes**
+
+    Concrete downloadable evidence: Public raw TAR 161.2 MB, signal intensities
+    232.9 MB
+
+    Limitation / qualified use: GEO lists raw TAR, but IDAT contents of archive
+    not checked; 57 assay records and control/relative composition require
+    review
+
+13. Accession:
+    [GSE152421](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE152421)
+
+    Repository-listed public access: **Yes**
+
+    Concrete downloadable evidence: RNA-seq raw-count table 1.8 MB, processed
+    table 3.5 MB; SRA raw reads referenced
+
+    Limitation / qualified use: 36 RNA assay records, not 36 affected persons;
+    raw SRA run permissions / pairing not separately checked
+
+14. Accession:
+    [GSE221644](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE221644)
+
+    Repository-listed public access: **Yes**
+
+    Concrete downloadable evidence: EPIC IDAT raw TAR 399.5 MB; processed matrix
+    116.3 MB
+
+    Limitation / qualified use: 17 PBMC samples; AGS RNASEH2B genotype-specific
+    context. Published ethics text not retrieved in the bounded rights audit;
+    minimise rare genotype/phenotype/family linkage in proposed public
+    derivatives
+
+15. Accession:
+    [GSE269416](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE269416)
+
+    Repository-listed public access: **Yes**
+
+    Concrete downloadable evidence: EPIC IDAT raw TAR 4.2 GB; normalised beta
+    matrix 1.8 GB
+
+    Limitation / qualified use: **290 public records**, whereas the publication
+    discusses a larger cohort (582). Includes replicates and a few
+    saliva/fibroblast specimens; not a pure CHD2 cohort
+
+16. Accession:
+    [GSE261305](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE261305)
+
+    Repository-listed public access: **Yes**
+
+    Concrete downloadable evidence: Open GEO xlsx/normalised text (~0.6 MB each)
+
+    Limitation / qualified use: **Targeted 770-gene NanoString kidney
+    expression**, not a whole-transcriptome assay or confirmed inherited
+    complement-genotype cohort
+
+17. Accession:
+    [PXD003403](https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD003403-1)
+
+    Repository-listed public access: **Released public ProteomeXchange record**
+
+    Concrete downloadable evidence: PRIDE FTP dataset location explicitly
+    listed; file transfer untested
+
+    Limitation / qualified use: King cobra **venom composition**, not human
+    host-response proteomics; legacy FTP access requires further download check;
+    dataset- and file-specific rights not cleared
+
+18. Accession:
+    [GSE301386](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE301386)
+
+    Repository-listed public access: **Yes; direct series and all 15 sample
+    metadata checked**
+
+    Concrete downloadable evidence: [1.0G listed GEO
+    archive](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE301nnn/GSE301386/suppl/);
+    sample bigWig tracks and SRA links
+
+    Limitation / qualified use: Wild-type H1 hESC CUT&RUN: five targets
+    including IgG, three labelled replicates each. Reference chromatin, not a
+    patient/mutant-rescue cohort. No archive or sequencing files transferred;
+    RAW.tar name does not establish FASTQ contents
 
 **Public access** here means the *repository landing page lists public
 downloadable material*. It does not mean successful local file transfer, rights
@@ -173,7 +365,13 @@ reuse of existing GEO matrices requires a fresh HREC application in every
 circumstance either: request the appropriate exemption/low-risk/HREC
 determination based on the actual protocol and material.
 
-If future work uses Queensland Health clinical records, consented local biospecimens, identifiable data, linked case information or controlled-access datasets, reassess research ethics and site authorisation separately. Existing public-data status does not carry over to new clinical source material. Avoid public Git commits of patient-level matrices, combinations of rare variant + age + phenotype, or participant-linked redistributable datasets until permission and privacy decisions are documented.
+If future work uses Queensland Health clinical records, consented local
+biospecimens, identifiable data, linked case information or controlled-access
+datasets, reassess research ethics and site authorisation separately. Existing
+public-data status does not carry over to new clinical source material. Avoid
+public Git commits of patient-level matrices, combinations of rare variant +
+age + phenotype, or participant-linked redistributable datasets until permission
+and privacy decisions are documented.
 
 ### Suggested institutional determination packet (not a submitted application)
 
@@ -191,7 +389,8 @@ requirements and any relevant HHS governance pathway.
   <https://mondo.monarchinitiative.org/pages/download/> .
 - **HPO:** freely usable, subject to the HPO project's actual licence
   requirements for acknowledgement, version and integrity of source ontology
-  files: <https://human-phenotype-ontology.github.io/license.html> . Do not assume
+  files: <https://human-phenotype-ontology.github.io/license.html> . Do not
+  assume
   HPO itself is CC0 or that modifications may be redistributed as an official
   HPO release.
 - **OMIM:** research usage is encouraged; identifiers and certain tables are
@@ -315,7 +514,8 @@ or device approval claimed.
 
 ### 5 December — written determination routing (historical draft)
 
-The operative [NHMRC National Statement 2025](https://www.nhmrc.gov.au/about-us/publications/national-statement-ethical-conduct-human-research-2025)
+The operative [NHMRC National Statement
+2025](https://www.nhmrc.gov.au/about-us/publications/national-statement-ethical-conduct-human-research-2025)
 has applied since 23 June 2026. Read the official PDF pages 8, 37,
 104–105 including page images: published/consented public data and
 aggregate-only research can fall outside human research; secondary
@@ -326,7 +526,8 @@ safeguard commitments can support 5.1.17(a); 5.1.16 excludes
 exemption where personal information is used without consent and
 requires a consent waiver. No assumption that generic GEO deposit
 satisfies 5.1.17(d). Retain the actual institutional decision record.
-The [current Flinders application page](https://staff.flinders.edu.au/research/integrity/human-ethics/apply)
+The [current Flinders application
+page](https://staff.flinders.edu.au/research/integrity/human-ethics/apply)
 lists ResearchNow Ethics & Biosafety HREC Exempt Form for a
 determination, HREC Application Form for lower/higher risk, and
 cross-institutional application for existing approved projects.
@@ -363,7 +564,8 @@ invented-data verification does not use a clinical cohort and
 does not imply project approval.
 
 **Attach:** [source rights register](dataset-rights.md),
-[existing source/admission decisions](qualification/t02-qc-admission-handoff-2026-12-05.md),
+[existing source/admission
+decisions](qualification/t02-qc-admission-handoff-2026-12-05.md),
 [unfrozen N1](../conductor/tracks/t07-backend-qualification/n1.md).
 **Investigator/institution to complete:** responsible institution
 and investigator; permitted datasets/use and consent/waiver disposition;

@@ -116,16 +116,78 @@ core is not allowed to conceal that.
 
 ### P1B. Stage-wise CPU implementation and replacement order
 
-| Batch | Scope | Direct C reference | Direct R reference |
-| --- | --- | --- | --- |
-| SRS-01 | Exact IDAT parse and red/green channel pairing; malformed/gzip fixtures, safe offsets and fields; assess existing Cyanea/idat-rs before writing another reader | sesame_idat_read and golden parser | readIDATpair and independent decoded field reader |
-| SRS-02 | Manifest/index/mask/control/replicate identity, signal arrays, raw betas; retain original full probe universe | sesame_sigdf_from_idats, sesame_get_betas, mask functions | raw SigDF/getBetas with exact annotation |
-| SRS-03 | Q then C, exact flags and colour changes, missing channel and ties | sesame_prep_quality_mask, sesame_prep_infer_channel | qualityMask, inferInfiniumIChannel |
-| SRS-04 | D, nonlinear quantile mapping and interpolation; tails, ties, failed channel/dye status | sesame_prep_dye_bias_nl | dyeBiasNL |
-| SRS-05 | P, independent right-inclusive ECDF counts, background pool, prior fallback, pOOBAH mask decisions | sesame_poobah_pvals, sesame_prep_poobah | pOOBAH with version-specific detection output and mask |
-| SRS-06 | B, Huber/normexp, robust tail arithmetic, small pools and zero-MAD fallback, offset; beta/M conversion | sesame_prep_noob, sesame_get_betas and signal outputs | noob/getBetas and agreed scale transformation |
-| SRS-07 | Full fixed QCDPB, sample QC, raw/corrected intensity, mask/status, detection and named export; ABI replacements one stage at a time | sesame_pipeline, sesame_qc_calc and actual CLI .cg/.idx/QC readback | prepSesame/openSesame/getBetas and sesameQC |
-| SRS-08 | EPIC/EPICv2 separately after HM450, actual replicates/manifest lineage; compatible export and fixed limma end-to-end replay | platform-specific C driver | platform-specific R recipe |
+1. Batch: SRS-01
+
+   Scope: Exact IDAT parse and red/green channel pairing; malformed/gzip
+   fixtures, safe offsets and fields; assess existing Cyanea/idat-rs before
+   writing another reader
+
+   Direct C reference: sesame_idat_read and golden parser
+
+   Direct R reference: readIDATpair and independent decoded field reader
+
+2. Batch: SRS-02
+
+   Scope: Manifest/index/mask/control/replicate identity, signal arrays, raw
+   betas; retain original full probe universe
+
+   Direct C reference: sesame_sigdf_from_idats, sesame_get_betas, mask functions
+
+   Direct R reference: raw SigDF/getBetas with exact annotation
+
+3. Batch: SRS-03
+
+   Scope: Q then C, exact flags and colour changes, missing channel and ties
+
+   Direct C reference: sesame_prep_quality_mask, sesame_prep_infer_channel
+
+   Direct R reference: qualityMask, inferInfiniumIChannel
+
+4. Batch: SRS-04
+
+   Scope: D, nonlinear quantile mapping and interpolation; tails, ties, failed
+   channel/dye status
+
+   Direct C reference: sesame_prep_dye_bias_nl
+
+   Direct R reference: dyeBiasNL
+
+5. Batch: SRS-05
+
+   Scope: P, independent right-inclusive ECDF counts, background pool, prior
+   fallback, pOOBAH mask decisions
+
+   Direct C reference: sesame_poobah_pvals, sesame_prep_poobah
+
+   Direct R reference: pOOBAH with version-specific detection output and mask
+
+6. Batch: SRS-06
+
+   Scope: B, Huber/normexp, robust tail arithmetic, small pools and zero-MAD
+   fallback, offset; beta/M conversion
+
+   Direct C reference: sesame_prep_noob, sesame_get_betas and signal outputs
+
+   Direct R reference: noob/getBetas and agreed scale transformation
+
+7. Batch: SRS-07
+
+   Scope: Full fixed QCDPB, sample QC, raw/corrected intensity, mask/status,
+   detection and named export; ABI replacements one stage at a time
+
+   Direct C reference: sesame_pipeline, sesame_qc_calc and actual CLI
+   .cg/.idx/QC readback
+
+   Direct R reference: prepSesame/openSesame/getBetas and sesameQC
+
+8. Batch: SRS-08
+
+   Scope: EPIC/EPICv2 separately after HM450, actual replicates/manifest
+   lineage; compatible export and fixed limma end-to-end replay
+
+   Direct C reference: platform-specific C driver
+
+   Direct R reference: platform-specific R recipe
 
 No raw GPU/TPU. Start scalar safe FP64; compare bounded Rayon sample workers
 against C --threads and R BiocParallel with the same actual thread allocation.
@@ -186,13 +248,56 @@ single-array correction, cohort-learned transformation, deterministic probe
 mapping, downstream design adjustment and statistical inference. Reuse existing
 reference implementations until direct method comparators pass.
 
-| Batch | Method and purpose | Direct comparator(s) and rare-signal gates |
-| --- | --- | --- |
-| SRS-09 | Typed observed M-value, complete sample/feature/design/contrast exchange and unweighted named limma v1 integration | Fixed identical inputs to R limma and pinned limma-core; compare estimates, ordinary/moderated SE, rank/pivot/df, posterior variance, t/p/CI, full-family BH/nonfinite dispositions. Keep reference gate and existing near-zero failure. |
-| SRS-10 | mLiftOver-style mapping, replicate collapsing and common measured loci | C mLiftOver and R mLiftOver/betasCollapseToPfx, same source/target/version/options. Preserve original full probe and many-to-one mapping, distinguish first-source from mean/other collapse, report losses/conflicts/duplicates/unmeasured targets; compare same rule only. No synthetic target observations. |
-| SRS-11 | BMIQ type-II distribution adjustment | R wateRmelon::BMIQ on identical inputs, pinned fit/seed/state and options; no C equivalence unless supported. Assess fit convergence, ties, extreme/single-locus effect preservation and original/derived separately. |
-| SRS-12 | Functional normalization (funnorm) | R minfi::preprocessFunnorm, raw channels/control probes and its own background/dye options; separate alternative pipeline, not silently after QCDPB. Preserve control covariate fit, grouping/sex policy, held-out application/limits. |
-| SRS-13 | ComBat batch harmonization | R sva::ComBat with same covariates, batch, priors/variant and missingness policy; include design-based adjustment as simpler comparison. Reject non-identifiable disease/batch confounding; train-only parameters or explicit transductive experiment, no holdout leakage. Confirm retention of known rare effects/biological variance. |
+1. Batch: SRS-09
+
+   Method and purpose: Typed observed M-value, complete
+   sample/feature/design/contrast exchange and unweighted named limma v1
+   integration
+
+   Direct comparator(s) and rare-signal gates: Fixed identical inputs to R limma
+   and pinned limma-core; compare estimates, ordinary/moderated SE,
+   rank/pivot/df, posterior variance, t/p/CI, full-family BH/nonfinite
+   dispositions. Keep reference gate and existing near-zero failure.
+
+2. Batch: SRS-10
+
+   Method and purpose: mLiftOver-style mapping, replicate collapsing and common
+   measured loci
+
+   Direct comparator(s) and rare-signal gates: C mLiftOver and R
+   mLiftOver/betasCollapseToPfx, same source/target/version/options. Preserve
+   original full probe and many-to-one mapping, distinguish first-source from
+   mean/other collapse, report losses/conflicts/duplicates/unmeasured targets;
+   compare same rule only. No synthetic target observations.
+
+3. Batch: SRS-11
+
+   Method and purpose: BMIQ type-II distribution adjustment
+
+   Direct comparator(s) and rare-signal gates: R wateRmelon::BMIQ on identical
+   inputs, pinned fit/seed/state and options; no C equivalence unless supported.
+   Assess fit convergence, ties, extreme/single-locus effect preservation and
+   original/derived separately.
+
+4. Batch: SRS-12
+
+   Method and purpose: Functional normalization (funnorm)
+
+   Direct comparator(s) and rare-signal gates: R minfi::preprocessFunnorm, raw
+   channels/control probes and its own background/dye options; separate
+   alternative pipeline, not silently after QCDPB. Preserve control covariate
+   fit, grouping/sex policy, held-out application/limits.
+
+5. Batch: SRS-13
+
+   Method and purpose: ComBat batch harmonization
+
+   Direct comparator(s) and rare-signal gates: R sva::ComBat with same
+   covariates, batch, priors/variant and missingness policy; include
+   design-based adjustment as simpler comparison. Reject non-identifiable
+   disease/batch confounding; train-only parameters or explicit transductive
+   experiment, no holdout leakage. Confirm retention of known rare
+   effects/biological variance.
 
 C SeSAMe2 already has mLiftOver and collapse functionality; other optional
 methods may only have an R comparator. Record not-supported rather than pretend
@@ -328,8 +433,10 @@ failed/held attempts and separate research outputs from clinical decisions.
 
 ## Proposed Cargo workspace and dependency boundaries
 
-The owner's `meth-*` naming and faer shared CPU mathematical backbone replace the
-earlier illustrative `sesame-*` crate names. Use the [Cargo workspace and borrowed
+The owner's `meth-*` naming and faer shared CPU mathematical backbone replace
+the
+earlier illustrative `sesame-*` crate names. Use the [Cargo workspace and
+borrowed
 interface design](contracts/sesame-rs-workspace.md) for root/member manifests,
 optional feature routing, typed assay views, direct named v1 adapter and
 separate weighted producer qualification. See [five-stage methylation
@@ -366,13 +473,46 @@ full-size synthetic EWAS use existing 408966 x 18/22/36 and larger predeclared
 invented scales only as needed, separate EPIC-v2 identity. No new source fetched
 or admitted by this roadmap.
 
-| Dimension | Required evidence |
-| --- | --- |
-| Numerical | Exact axes/raw counts/masks/channel/status/null/error semantics; max/quantile absolute, relative and ULP errors where appropriate; full denominators, thresholds near p=.05, rank/pivot/df, beta/M tails, intervals and family-level FDR; preserve differences and exact failed criteria. Separate genuine method differences from precision. |
-| Biological | Known rare-effect sign/magnitude, attenuation and loss, protected-locus retention, false fills/repairs, replicate concordance, calibration/coverage, type-I/power/FDR and transportability with independent biological units; report negatives. |
-| Resource | Same source bytes, flags, version, machine/threads, allocated/observed CPU/GPU/TPU/precision, cold setup/compile and warm runs (multiple repetitions), CPU and wall time per stage, peak RSS/working set and disk, alloc/copy and IO bytes, output sizes, samples/probes per second, transfer and actual attributable cost or null. Include all overhead; not an invented speedup or a single cherry-picked result. Compare 1,2,4 and available bounded worker counts; compare scalar/SIMD and same thread counts across C/R/Rust. |
-| Storage | Roundtrip byte/axis/value/status hashes, partition correctness, memory and copy measurements, time for read/write and projected/region/sample scans, complete-family reconstruction and bounded peak memory. |
-| Reproducibility | Exact producer/reference/annotation/assets, method options, lock/toolchain, source and fixture hashes, explicit actual backend/dtype and no hidden fallback, separate reference versions and error reasons; independent review, actual exact-head hook and receiving CI; preserve actual failures and any intentional divergence. |
+1. Dimension: Numerical
+
+   Required evidence: Exact axes/raw counts/masks/channel/status/null/error
+   semantics; max/quantile absolute, relative and ULP errors where appropriate;
+   full denominators, thresholds near p=.05, rank/pivot/df, beta/M tails,
+   intervals and family-level FDR; preserve differences and exact failed
+   criteria. Separate genuine method differences from precision.
+
+2. Dimension: Biological
+
+   Required evidence: Known rare-effect sign/magnitude, attenuation and loss,
+   protected-locus retention, false fills/repairs, replicate concordance,
+   calibration/coverage, type-I/power/FDR and transportability with independent
+   biological units; report negatives.
+
+3. Dimension: Resource
+
+   Required evidence: Same source bytes, flags, version, machine/threads,
+   allocated/observed CPU/GPU/TPU/precision, cold setup/compile and warm runs
+   (multiple repetitions), CPU and wall time per stage, peak RSS/working set and
+   disk, alloc/copy and IO bytes, output sizes, samples/probes per second,
+   transfer and actual attributable cost or null. Include all overhead; not an
+   invented speedup or a single cherry-picked result. Compare 1,2,4 and
+   available bounded worker counts; compare scalar/SIMD and same thread counts
+   across C/R/Rust.
+
+4. Dimension: Storage
+
+   Required evidence: Roundtrip byte/axis/value/status hashes, partition
+   correctness, memory and copy measurements, time for read/write and
+   projected/region/sample scans, complete-family reconstruction and bounded
+   peak memory.
+
+5. Dimension: Reproducibility
+
+   Required evidence: Exact producer/reference/annotation/assets, method
+   options, lock/toolchain, source and fixture hashes, explicit actual
+   backend/dtype and no hidden fallback, separate reference versions and error
+   reasons; independent review, actual exact-head hook and receiving CI;
+   preserve actual failures and any intentional divergence.
 
 Existing profiling: [CPU
 baseline](qualification/accelerator-cpu-baseline-2026-12-09.json) has provider

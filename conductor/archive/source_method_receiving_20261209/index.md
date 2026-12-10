@@ -9,13 +9,55 @@ failures and superseded attempts retain their original outcomes.
 
 ## Integrated identities and receiving evidence
 
-| Delivery | Protected main commit | Receiving tree | Receiving Strict |
-| --- | --- | --- | --- |
-| #177, checked synthetic IDAT reader | `4934623322f4e9b47edd318327e9549ac541bdb2` | `aa565a5b0dc848c3f0b58b67b99653fc682f7b63` | [48246046141](https://github.com/edithatogo/rare-venomics/actions/runs/48246046141), passed |
-| #176, full RunInfo with legacy preservation | `6c1da8a7b7b8b30ed25db3cc2f79d4d160f41764` | `7d9a754506d89eb66844869203797b8596a88e07` | [48280746291](https://github.com/edithatogo/rare-venomics/actions/runs/48280746291), passed |
-| #172, nine wave-four original archives | `7e59d25516d726c3c3fb40a2170168b1682ba0fc` | `76b3733fc58a8b0998c09a8096129c54d51bbb46` | [48282107213](https://github.com/edithatogo/rare-venomics/actions/runs/48282107213), passed |
-| #165, six platform-reference identities | `f17ff1df49ae85b544d2fd6f16a4ba563155aa4d` | `36702570e4211f47067a514f16ec69e25ddb47dc` | [48284599120](https://github.com/edithatogo/rare-venomics/actions/runs/48284599120), passed |
-| #161, five native diagnostic lanes | `850b83b14642ad17167d74f5f7d1262b2736d6ce` | `a9debee12d6c75311b8a94f26ad05661b73ce010` | [48286465453](https://github.com/edithatogo/rare-venomics/actions/runs/48286465453), passed |
+1. Delivery: #177, checked synthetic IDAT reader
+
+   Protected main commit: `4934623322f4e9b47edd318327e9549ac541bdb2`
+
+   Receiving tree: `aa565a5b0dc848c3f0b58b67b99653fc682f7b63`
+
+   Receiving Strict:
+   [48246046141](https://github.com/edithatogo/rare-venomics/actions/runs/48246046141),
+   passed
+
+2. Delivery: #176, full RunInfo with legacy preservation
+
+   Protected main commit: `6c1da8a7b7b8b30ed25db3cc2f79d4d160f41764`
+
+   Receiving tree: `7d9a754506d89eb66844869203797b8596a88e07`
+
+   Receiving Strict:
+   [48280746291](https://github.com/edithatogo/rare-venomics/actions/runs/48280746291),
+   passed
+
+3. Delivery: #172, nine wave-four original archives
+
+   Protected main commit: `7e59d25516d726c3c3fb40a2170168b1682ba0fc`
+
+   Receiving tree: `76b3733fc58a8b0998c09a8096129c54d51bbb46`
+
+   Receiving Strict:
+   [48282107213](https://github.com/edithatogo/rare-venomics/actions/runs/48282107213),
+   passed
+
+4. Delivery: #165, six platform-reference identities
+
+   Protected main commit: `f17ff1df49ae85b544d2fd6f16a4ba563155aa4d`
+
+   Receiving tree: `36702570e4211f47067a514f16ec69e25ddb47dc`
+
+   Receiving Strict:
+   [48284599120](https://github.com/edithatogo/rare-venomics/actions/runs/48284599120),
+   passed
+
+5. Delivery: #161, five native diagnostic lanes
+
+   Protected main commit: `850b83b14642ad17167d74f5f7d1262b2736d6ce`
+
+   Receiving tree: `a9debee12d6c75311b8a94f26ad05661b73ce010`
+
+   Receiving Strict:
+   [48286465453](https://github.com/edithatogo/rare-venomics/actions/runs/48286465453),
+   passed
 
 For every row, the protected merge tree and ordered parents were checked against
 the current-base qualified candidate. Exact-head independent Codex reviews were
@@ -28,16 +70,39 @@ All five receiving Strict artifacts were downloaded and checked for exact size,
 SHA-256, unique names and complete ZIP CRCs. Each clean exact-main full
 verification passed 44 checks, 338 harness tests and 90 publisher tests, using
 the repository's pinned command
-`uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py --deep`.
+`uv run --project tools/hf-release --frozen --python 3.15.2 python
+scripts/verify.py --deep`.
 The receiving source-content digest matched its qualified premerge receipt.
 
-| Delivery | Receiving artifact and bytes | SHA-256 |
-| --- | --- | --- |
-| #177 | 16256686655; 288397 | `62d33dfbe706a8ce4ac2227a06a893ce429dc17483d87a653c399669e1715f12` |
-| #176 | 16271163818; 288465 | `da3dc68a339bc791e50263e0dcc63f7232b5cf6cfee3d6bee34bede56d3d2c7a` |
-| #172 | 16271198929; 288474 | `bd052ad5deb836e2f1b55cef0021a801fcb25e8c48f7572590a33d68508b64c0` |
-| #165 | 16272988704; 288478 | `7ace16435ff962be253e547050f934399b84a4ba898bb7070a8f8d9a91cc33e5` |
-| #161 | 16274309398; 288424 | `53f42cea397b7053b210d4e2e026ea94e80f8603b0c39bb1524733489c3faf61` |
+1. Delivery: #177
+
+   Receiving artifact and bytes: 16256686655; 288397
+
+   SHA-256: `62d33dfbe706a8ce4ac2227a06a893ce429dc17483d87a653c399669e1715f12`
+
+2. Delivery: #176
+
+   Receiving artifact and bytes: 16271163818; 288465
+
+   SHA-256: `da3dc68a339bc791e50263e0dcc63f7232b5cf6cfee3d6bee34bede56d3d2c7a`
+
+3. Delivery: #172
+
+   Receiving artifact and bytes: 16271198929; 288474
+
+   SHA-256: `bd052ad5deb836e2f1b55cef0021a801fcb25e8c48f7572590a33d68508b64c0`
+
+4. Delivery: #165
+
+   Receiving artifact and bytes: 16272988704; 288478
+
+   SHA-256: `7ace16435ff962be253e547050f934399b84a4ba898bb7070a8f8d9a91cc33e5`
+
+5. Delivery: #161
+
+   Receiving artifact and bytes: 16274309398; 288424
+
+   SHA-256: `53f42cea397b7053b210d4e2e026ea94e80f8603b0c39bb1524733489c3faf61`
 
 The full native-hook identities, source digests, review chronology and
 applicable publication callbacks are in the final receipts for
@@ -76,17 +141,53 @@ output is separately published at HF `f3507b7faa67e52c81684a890fd78f7824e26aa6`,
 with two passed, zero failed and 164 held engineering outcomes. It is not a
 scientific result.
 
-#165's [specialized current-base run](https://github.com/edithatogo/rare-venomics/actions/runs/48282255798) verified six distinct official platform objects, 367,044,575 compressed bytes, corresponding to 45 ancillary occurrences in 18 archives. Artifact 16272221865 has 1063 bytes, SHA-256 `382223c07c5c648c9a22b54cd789eec12198092972fec366cd39fbf4368314bf`, one CRC-valid member, all exact matches. Its ledger SHA-256 is `77119a04b09e5a0c7606f8a0c7d7c85f94a7e0c0dca925acf56222be0fb9be42`. Manufacturer redistribution rights remain distinct; the three platform-only TARs do not become cohort arrays. This specialized workflow is PR/manual only, so receiving uses the verified identical tree and actual main Strict; no postmerge specialized rerun is claimed.
+\#165's [specialized current-base
+run](https://github.com/edithatogo/rare-venomics/actions/runs/48282255798)
+verified six distinct official platform objects, 367,044,575 compressed bytes,
+corresponding to 45 ancillary occurrences in 18 archives. Artifact 16272221865
+has 1063 bytes, SHA-256
+`382223c07c5c648c9a22b54cd789eec12198092972fec366cd39fbf4368314bf`, one
+CRC-valid member, all exact matches. Its ledger SHA-256 is
+`77119a04b09e5a0c7606f8a0c7d7c85f94a7e0c0dca925acf56222be0fb9be42`. Manufacturer
+redistribution rights remain distinct; the three platform-only TARs do not
+become cohort arrays. This specialized workflow is PR/manual only, so receiving
+uses the verified identical tree and actual main Strict; no postmerge
+specialized rerun is claimed.
 
 ## Reader scope and preserved failure history
 
-#177 qualifies the checked wire reader against the committed invented corpus. Its original formatting failure remains in the review history. #176 repairs the overlapping patch hunks and preserves the legacy two-field RunInfo projection while adding a separately tested five-field view. Four fixtures with two records each match every expected field, with absent and present-empty distinguished. Barcode and legacy pairs remain byte-identical. The ten valid numeric fixtures and 120 directory permutations pass; 14 unsupported numeric cases are explicitly unrun.
+\#177 qualifies the checked wire reader against the committed invented corpus.
+Its original formatting failure remains in the review history. #176 repairs the
+overlapping patch hunks and preserves the legacy two-field RunInfo projection
+while adding a separately tested five-field view. Four fixtures with two records
+each match every expected field, with absent and present-empty distinguished.
+Barcode and legacy pairs remain byte-identical. The ten valid numeric fixtures
+and 120 directory permutations pass; 14 unsupported numeric cases are explicitly
+unrun.
 
-#176's premerge and receiving native runs are [48279401902](https://github.com/edithatogo/rare-venomics/actions/runs/48279401902) and [48280746543](https://github.com/edithatogo/rare-venomics/actions/runs/48280746543). The received Cyanea artifact 16271449510 has 439223 bytes, SHA-256 `4318bf4f366dcbf49c7920609c4e99171ce5bb283b2df036a5d2bf84dcae7aa1`, 1671 unique CRC-valid members. Original P1 and failed attempts remain recorded. These outcomes do not establish general reader compatibility, real-array admission, biological linkage or a production backend.
+\#176's premerge and receiving native runs are
+[48279401902](https://github.com/edithatogo/rare-venomics/actions/runs/48279401902)
+and
+[48280746543](https://github.com/edithatogo/rare-venomics/actions/runs/48280746543).
+The received Cyanea artifact 16271449510 has 439223 bytes, SHA-256
+`4318bf4f366dcbf49c7920609c4e99171ce5bb283b2df036a5d2bf84dcae7aa1`, 1671 unique
+CRC-valid members. Original P1 and failed attempts remain recorded. These
+outcomes do not establish general reader compatibility, real-array admission,
+biological linkage or a production backend.
 
 ## Current-base native diagnostics
 
-#161 was refreshed without changing any of its five original blobs. Actual [native run 48284863007](https://github.com/edithatogo/rare-venomics/actions/runs/48284863007) passed all five diagnostic jobs on candidate `8ef78926ef2363f8d3a3009ea87235e66e197d27`. The [independent artifact review](../../../research/qualification/native-method-current-base-review-2026-12-09.json) retains every fresh ZIP/member-receipt identity, candidate/parent/tree binding, observed outcome and limitation. Five ZIPs total 75949 bytes and 43 unique CRC-valid members across their respective archives. The specialized workflow is PR/manual only; the identical receiving tree does not imply a second native execution after merge.
+\#161 was refreshed without changing any of its five original blobs. Actual
+[native run
+48284863007](https://github.com/edithatogo/rare-venomics/actions/runs/48284863007)
+passed all five diagnostic jobs on candidate
+`8ef78926ef2363f8d3a3009ea87235e66e197d27`. The [independent artifact
+review](../../../research/qualification/native-method-current-base-review-2026-12-09.json)
+retains every fresh ZIP/member-receipt identity, candidate/parent/tree binding,
+observed outcome and limitation. Five ZIPs total 75949 bytes and 43 unique
+CRC-valid members across their respective archives. The specialized workflow is
+PR/manual only; the identical receiving tree does not imply a second native
+execution after merge.
 
 - Integrity: 279 pairs, 558 complete channels and zero exact duplicate groups.
   No private selected manifest, assay/probe QC or person-identity inference was
@@ -169,10 +270,17 @@ main. Source-content SHA-256
 `941b9c0166f0f56f5d1a72c258a6bee19090473c3e114be45b4224619128c86f` matches the
 qualified premerge hook candidate.
 
-| Receipt | Artifact; bytes; unique CRC-valid members | SHA-256 |
-| --- | --- | --- |
-| #180 receiving Strict | 16277120642; 288470; 62 | `47cdfd849494a6e5e036ffe766d00b6f410c5ad70d43f5babfa76361667a8b04` |
-| #180 actual publisher | 16276486720; 85055; 26 | `d67faead6b46206cdad8aef03d0dc2d2b26f67451e92ae3beea518dfbac59b10` |
+1. Receipt: #180 receiving Strict
+
+   Artifact; bytes; unique CRC-valid members: 16277120642; 288470; 62
+
+   SHA-256: `47cdfd849494a6e5e036ffe766d00b6f410c5ad70d43f5babfa76361667a8b04`
+
+2. Receipt: #180 actual publisher
+
+   Artifact; bytes; unique CRC-valid members: 16276486720; 85055; 26
+
+   SHA-256: `d67faead6b46206cdad8aef03d0dc2d2b26f67451e92ae3beea518dfbac59b10`
 
 Actual [publisher
 48290365829](https://github.com/edithatogo/rare-venomics/actions/runs/48290365829)
@@ -224,10 +332,29 @@ above. #181 uses actual independent agent reviews and its own native receiving
 evidence; its actual main-native evidence and completed receiving disposition
 are recorded below.
 
-| Follow-up | Protected main and receiving tree | Receiving status and scope |
-| --- | --- | --- |
-| #180, finite native diagnostic retention | `87b91911958a786c49e220156046eacd79121b6b`; `1e3c53116b8827c555acb325bd30c6cc84449515` | [Strict 48289597099](https://github.com/edithatogo/rare-venomics/actions/runs/48289597099) passed; [publication/read-back completed](https://github.com/edithatogo/rare-venomics/pull/180#issuecomment-7549642863) at the finite scope above |
-| #181, manifest-bound native QC adapter and serialized receiver | `dbb85da7dc597812ff1b22da594122394c9297d5`; `e04f8149159099b403c6f785ecf8775b70b9add5` | completed for the bounded technical implementation and serialized-output receiving; main Strict [48306234809](https://github.com/edithatogo/rare-venomics/actions/runs/48306234809); main native/receiver [48306234909](https://github.com/edithatogo/rare-venomics/actions/runs/48306234909) |
+1. Follow-up: #180, finite native diagnostic retention
+
+   Protected main and receiving tree:
+   `87b91911958a786c49e220156046eacd79121b6b`;
+   `1e3c53116b8827c555acb325bd30c6cc84449515`
+
+   Receiving status and scope: [Strict
+   48289597099](https://github.com/edithatogo/rare-venomics/actions/runs/48289597099)
+   passed; [publication/read-back
+   completed](https://github.com/edithatogo/rare-venomics/pull/180#issuecomment-7549642863)
+   at the finite scope above
+
+2. Follow-up: #181, manifest-bound native QC adapter and serialized receiver
+
+   Protected main and receiving tree:
+   `dbb85da7dc597812ff1b22da594122394c9297d5`;
+   `e04f8149159099b403c6f785ecf8775b70b9add5`
+
+   Receiving status and scope: completed for the bounded technical
+   implementation and serialized-output receiving; main Strict
+   [48306234809](https://github.com/edithatogo/rare-venomics/actions/runs/48306234809);
+   main native/receiver
+   [48306234909](https://github.com/edithatogo/rare-venomics/actions/runs/48306234909)
 
 ## #181 native QC adapter receiving
 
@@ -242,10 +369,23 @@ base/head parents. The actual installed native-hook replay
 `1d08c56f0233099ece02a4e8f400b0cea64b44bf`, all four unchanged required checks
 and full Strict passed before integration.
 
-| Premerge receipt | Run | Artifact; bytes; unique CRC-valid members | SHA-256 |
-| --- | --- | --- | --- |
-| Full Strict, 44 checks / 357 harness / 90 publisher tests | [48302494218](https://github.com/edithatogo/rare-venomics/actions/runs/48302494218) | 16285371906; 291743; 64 | `751b962e9f0322350f63cedbc4d01d2da26c3e35c03de02716df5634f707ccbc` |
-| Native reference and locked Python receiving | [48302494429](https://github.com/edithatogo/rare-venomics/actions/runs/48302494429) | 16285502003; 53089903; 102 | `90e1e6aec5408a2884f02e1bb064a6519e04e1186d385d6bf73038b8f517ed6a` |
+1. Premerge receipt: Full Strict, 44 checks / 357 harness / 90 publisher tests
+
+   Run:
+   [48302494218](https://github.com/edithatogo/rare-venomics/actions/runs/48302494218)
+
+   Artifact; bytes; unique CRC-valid members: 16285371906; 291743; 64
+
+   SHA-256: `751b962e9f0322350f63cedbc4d01d2da26c3e35c03de02716df5634f707ccbc`
+
+2. Premerge receipt: Native reference and locked Python receiving
+
+   Run:
+   [48302494429](https://github.com/edithatogo/rare-venomics/actions/runs/48302494429)
+
+   Artifact; bytes; unique CRC-valid members: 16285502003; 53089903; 102
+
+   SHA-256: `90e1e6aec5408a2884f02e1bb064a6519e04e1186d385d6bf73038b8f517ed6a`
 
 The final hosted receiver receipt is SHA-256
 `bbd20ade501b06259db731d268497620fdf7381005e8372ebd6f3c2a31edd5c4`. It binds the
@@ -256,10 +396,26 @@ diagnostic and reserialized tables, and `qualification.txt` against the prior
 full comparison. The observed 408966 rows, 366397 valid and 42569 invalid
 measurements and MU/BS/HC screening flags retain their original meanings.
 
-| Main receiving scope | Observed run and disposition | Retained artifact |
-| --- | --- | --- |
-| Full Strict | [48306234809](https://github.com/edithatogo/rare-venomics/actions/runs/48306234809); passed on clean exact main | 16286302874; 289720 bytes; `f16e8e2546ee5d4a150626300f186aebe253c618e91387e4a589acac45c9118c`; 62 unique CRC-valid members |
-| Native reference and Python receiving | [48306234909](https://github.com/edithatogo/rare-venomics/actions/runs/48306234909); passed all native phases, ownership handoff, hosted Python receiving and upload | 16289190101; 53089906 bytes; `ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936`; 102 unique CRC-valid members |
+1. Main receiving scope: Full Strict
+
+   Observed run and disposition:
+   [48306234809](https://github.com/edithatogo/rare-venomics/actions/runs/48306234809);
+   passed on clean exact main
+
+   Retained artifact: 16286302874; 289720 bytes;
+   `f16e8e2546ee5d4a150626300f186aebe253c618e91387e4a589acac45c9118c`; 62 unique
+   CRC-valid members
+
+2. Main receiving scope: Native reference and Python receiving
+
+   Observed run and disposition:
+   [48306234909](https://github.com/edithatogo/rare-venomics/actions/runs/48306234909);
+   passed all native phases, ownership handoff, hosted Python receiving and
+   upload
+
+   Retained artifact: 16289190101; 53089906 bytes;
+   `ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936`; 102
+   unique CRC-valid members
 
 Main source-content SHA-256 is
 `4eff186c0062ecfeabc642c23f229d9ab036d88771ed05c776a5e89fa4c07e7d`; its full

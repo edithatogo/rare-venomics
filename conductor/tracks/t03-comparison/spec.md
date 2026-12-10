@@ -106,7 +106,8 @@ strategy](../../../research/journals.md).
 
 - Distinct conclusions or justified independent replication beyond the published
   cross-syndrome comparisons, assessed against the dated prior-art review.
-- Control matching, shared reused samples, assay platform and tissue factors documented.
+- Control matching, shared reused samples, assay platform and tissue factors
+  documented.
 - Compare within-study effects, preserve covariance from shared controls, and
   account for unequal probe/region coverage; do not pool incompatible
   case-control batches.

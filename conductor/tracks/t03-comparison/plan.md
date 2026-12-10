@@ -35,11 +35,39 @@
 
 ## Execution batches after the receiving gates
 
-| Order / tasks | Required action and inputs | Output / acceptance |
-| --- | --- | --- |
-| A: .01 / optional .03 | Receive T02's versioned reference and independently admitted additional cohorts. Reconcile exact participant/control reuse, platform coverage and the current prior-art records. Freeze one answerable contrast and the selected backend's real command in this track's `n1.md`. | Cleared admission/N1 receipt with local manifest hashes and a shared-control dependency map. Unknown provenance, unsupported native controls or an unidentifiable contrast holds only that proposed comparison. |
-| B: .02 / .04 | Run the accepted within-study commands, retaining complete feature universes, scaled uncertainty and covariance/dependence treatment. Execute the prespecified matched null and cell-composition/ontology sensitivities; compare actual regions/genes. | Local `data/gold/t03-comparison/` effects, uncertainty, coverage, null/sensitivity and driver tables. Receipt includes exact commands, input/output hashes and failure counts. Pass scientific contract and leakage checks; a null result is valid evidence. |
-| C: .05 | Execute N2 and compare the observed incremental finding with the original question and current literature. | `n2.md` with extension / combined study / supporting evidence / stop decision. T04 consumes these effects only if its uncertainty and independence requirements pass; merely producing a table does not activate it. |
+1. Order / tasks: A: .01 / optional .03
+
+   Required action and inputs: Receive T02's versioned reference and
+   independently admitted additional cohorts. Reconcile exact
+   participant/control reuse, platform coverage and the current prior-art
+   records. Freeze one answerable contrast and the selected backend's real
+   command in this track's `n1.md`.
+
+   Output / acceptance: Cleared admission/N1 receipt with local manifest hashes
+   and a shared-control dependency map. Unknown provenance, unsupported native
+   controls or an unidentifiable contrast holds only that proposed comparison.
+
+2. Order / tasks: B: .02 / .04
+
+   Required action and inputs: Run the accepted within-study commands, retaining
+   complete feature universes, scaled uncertainty and covariance/dependence
+   treatment. Execute the prespecified matched null and
+   cell-composition/ontology sensitivities; compare actual regions/genes.
+
+   Output / acceptance: Local `data/gold/t03-comparison/` effects, uncertainty,
+   coverage, null/sensitivity and driver tables. Receipt includes exact
+   commands, input/output hashes and failure counts. Pass scientific contract
+   and leakage checks; a null result is valid evidence.
+
+3. Order / tasks: C: .05
+
+   Required action and inputs: Execute N2 and compare the observed incremental
+   finding with the original question and current literature.
+
+   Output / acceptance: `n2.md` with extension / combined study / supporting
+   evidence / stop decision. T04 consumes these effects only if its uncertainty
+   and independence requirements pass; merely producing a table does not
+   activate it.
 
 The T03 owner records missing T01/T07 receipts and their existing owners. Use
 the shared strict command for code changes. Future scientific commands are
@@ -114,7 +142,8 @@ artifact 15303996739 (run
 393dfe4d6574e3c15cc04600f24ba49edbf745ad58fd571c83b1bf9b6a0aaeaf;
 all 88 distinct entries CRC-valid). Only the 28 allowlisted synthetic
 native-named files were extracted. External summary pin from the
-[accepted T07 receipt](../../../research/qualification/t07-native-named-receiving-2026-11-29.json)
+[accepted T07
+receipt](../../../research/qualification/t07-native-named-receiving-2026-11-29.json)
 c31c0b0dd87c193b58af009206c7aa43125746cee00e425521944f6235bf3665.
 The Gold view has five frozen regions: two tested, two insufficient
 common and one coordinate conflict; held-region effects are null and
@@ -124,7 +153,8 @@ eb05d43f10ad76be387c20b72380ade93c62659d1c01c45537c31a156546192d.
 No new result payload is committed or uploaded. The durable existing
 receipt and artifact hashes do not imply permanent retention of the ZIP.
 For evidence packaging, reuse the revision-pinned
-[central research evidence standard](https://github.com/edithatogo/repository-standards/blob/2806127b19b0f0d50a457586a553cf1b18c72351/docs/research-experiment-evidence-standard.md)
+[central research evidence
+standard](https://github.com/edithatogo/repository-standards/blob/2806127b19b0f0d50a457586a553cf1b18c72351/docs/research-experiment-evidence-standard.md)
 and its existing schema/renderer; do not add another envelope or diagram
 generator. No publication or scientific admission gate changes.
 
@@ -154,7 +184,8 @@ required. No changes to scientific or publication status.
 
 ### 7 December — bounded Gold receiving completed
 
-The [engineering receiving archive](../../archive/engineering_receiving_20261207/index.md)
+The [engineering receiving
+archive](../../archive/engineering_receiving_20261207/index.md)
 records consolidated #140/#141 reception at
 `ef7cdc910fbfe036f530a835087ce80d183ae00c` and passing main run
 47807563918. It preserves the original formatting failures and actual

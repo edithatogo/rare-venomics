@@ -33,16 +33,44 @@ sesame-rs/
     benchmarks/
 ```
 
-| Crate | Responsibility |
-| --- | --- |
-| meth-types | Shared identity, axes, status/provenance, checked borrowed faer views |
-| meth-io | Safe native IDAT/count input and Arrow/Parquet/optional Zarr exchange |
-| meth-preprocess | Multicore CPU/SIMD QCDPB, explicit BMIQ/funnorm/ComBat/mapping alternatives |
-| meth-bayes | Optional CPU uncertainty/VI and separately calibrated precision outputs |
-| meth-limma | Existing pinned named model adapter; separate future WLS contract |
-| meth-ml | Optional downstream CUDA/ML, Python/FFI and eventual qualified PJRT |
-| meth-ffi | Small opt-in C-callable Rust static-library boundary for incremental replacement, no existing C or heavy Python/GPU dependency |
-| meth-cli | Explicit mode/feature/backend selection, lightweight default |
+1. Crate: meth-types
+
+   Responsibility: Shared identity, axes, status/provenance, checked borrowed
+   faer views
+
+2. Crate: meth-io
+
+   Responsibility: Safe native IDAT/count input and Arrow/Parquet/optional Zarr
+   exchange
+
+3. Crate: meth-preprocess
+
+   Responsibility: Multicore CPU/SIMD QCDPB, explicit
+   BMIQ/funnorm/ComBat/mapping alternatives
+
+4. Crate: meth-bayes
+
+   Responsibility: Optional CPU uncertainty/VI and separately calibrated
+   precision outputs
+
+5. Crate: meth-limma
+
+   Responsibility: Existing pinned named model adapter; separate future WLS
+   contract
+
+6. Crate: meth-ml
+
+   Responsibility: Optional downstream CUDA/ML, Python/FFI and eventual
+   qualified PJRT
+
+7. Crate: meth-ffi
+
+   Responsibility: Small opt-in C-callable Rust static-library boundary for
+   incremental replacement, no existing C or heavy Python/GPU dependency
+
+8. Crate: meth-cli
+
+   Responsibility: Explicit mode/feature/backend selection, lightweight default
 
 External Bismark/Modkit/callers and R/C reference processes remain separate.
 Keep existing limma-core as its own repository, not a copied core. No new
@@ -60,7 +88,16 @@ semantics are retained. Do not replace algorithms just to use faer.
 
 ```toml
 [workspace]
-members = ["crates/meth-types", "crates/meth-io", "crates/meth-preprocess", "crates/meth-bayes", "crates/meth-limma", "crates/meth-ml", "crates/meth-ffi", "crates/meth-cli"]
+members = [
+  "crates/meth-types",
+  "crates/meth-io",
+  "crates/meth-preprocess",
+  "crates/meth-bayes",
+  "crates/meth-limma",
+  "crates/meth-ml",
+  "crates/meth-ffi",
+  "crates/meth-cli",
+]
 default-members = ["crates/meth-cli"]
 resolver = "3"
 
@@ -71,26 +108,88 @@ rust-version = "1.95"
 publish = false
 
 [workspace.dependencies]
-faer = { version = "0.23.2", default-features = false, features = ["std", "linalg"] }
 rayon = "1.11"
-flate2 = { version = "1.1", default-features = false, features = ["rust_backend"] }
-arrow-array = { version = "57", default-features = false }
-arrow-buffer = { version = "57", default-features = false }
-arrow-schema = { version = "57", default-features = false }
-arrow-ipc = { version = "57", default-features = false }
-parquet = { version = "57", default-features = false, features = ["arrow", "snap", "lz4"] }
-zarrs = { version = "0.23", default-features = false }
-candle-core = { version = "0.9.1", default-features = false }
-pyo3 = { version = "0.27", default-features = false, features = ["auto-initialize"] }
-limma-core = { git = "https://github.com/edithatogo/limma-rust.git", rev = "1526c2722b4fa43adb7d263f9b56a3b65a01c2b1", default-features = false }
-meth-types = { path = "crates/meth-types", default-features = false }
-meth-io = { path = "crates/meth-io", default-features = false }
-meth-preprocess = { path = "crates/meth-preprocess", default-features = false }
-meth-bayes = { path = "crates/meth-bayes", default-features = false }
-meth-limma = { path = "crates/meth-limma", default-features = false }
-meth-ml = { path = "crates/meth-ml", default-features = false }
-meth-ffi = { path = "crates/meth-ffi", default-features = false }
-meth-cli = { path = "crates/meth-cli", default-features = false }
+
+[workspace.dependencies.faer]
+version = "0.23.2"
+default-features = false
+features = ["std", "linalg"]
+
+[workspace.dependencies.flate2]
+version = "1.1"
+default-features = false
+features = ["rust_backend"]
+
+[workspace.dependencies.arrow-array]
+version = "57"
+default-features = false
+
+[workspace.dependencies.arrow-buffer]
+version = "57"
+default-features = false
+
+[workspace.dependencies.arrow-schema]
+version = "57"
+default-features = false
+
+[workspace.dependencies.arrow-ipc]
+version = "57"
+default-features = false
+
+[workspace.dependencies.parquet]
+version = "57"
+default-features = false
+features = ["arrow", "snap", "lz4"]
+
+[workspace.dependencies.zarrs]
+version = "0.23"
+default-features = false
+
+[workspace.dependencies.candle-core]
+version = "0.9.1"
+default-features = false
+
+[workspace.dependencies.pyo3]
+version = "0.27"
+default-features = false
+features = ["auto-initialize"]
+
+[workspace.dependencies.limma-core]
+git = "https://github.com/edithatogo/limma-rust.git"
+rev = "1526c2722b4fa43adb7d263f9b56a3b65a01c2b1"
+default-features = false
+
+[workspace.dependencies.meth-types]
+path = "crates/meth-types"
+default-features = false
+
+[workspace.dependencies.meth-io]
+path = "crates/meth-io"
+default-features = false
+
+[workspace.dependencies.meth-preprocess]
+path = "crates/meth-preprocess"
+default-features = false
+
+[workspace.dependencies.meth-bayes]
+path = "crates/meth-bayes"
+default-features = false
+
+[workspace.dependencies.meth-limma]
+path = "crates/meth-limma"
+default-features = false
+
+[workspace.dependencies.meth-ml]
+path = "crates/meth-ml"
+default-features = false
+
+[workspace.dependencies.meth-ffi]
+path = "crates/meth-ffi"
+default-features = false
+
+[workspace.dependencies.meth-cli]
+path = "crates/meth-cli"
+default-features = false
 ```
 
 ### crates/meth-types/Cargo.toml
@@ -526,15 +625,55 @@ only when needed and qualified.
 
 ## Verification and benchmarks
 
-| Gate | Required actual evidence |
-| --- | --- |
-| Compile/dependency isolation | cargo metadata --locked, cargo tree -e features including build deps, clean per-profile target dirs, compile/link/size/RSS/time/cold/warm results; no heavy/native deps in intended CPU closure, exact toolchain/lock/advisories, supported target |
-| Feature matrix | cargo +1.95.0 check --locked -p meth-cli --no-default-features; separately arrow/parquet/zarr/bayes/direct-limma/gpu/python/bayes,gpu on eligible environments, cargo test -p each real crate, separate optional C ABI; no unsupported all-features CPU invocation or hidden fallback |
-| Borrowed views | same original pointer as slice and compatible MatRef, no matrix copy/allocation at adapter boundary, lifetime, stride and axis identity, malformed shape/overflow/duplicate IDs/null/status; distinguish output/scratch allocation and deliberate conversion |
-| Storage | independent tiny known-answer Arrow/Parquet/optional Zarr and native roundtrips, exact ordered metadata/status/integers and float precision, actual R/Python adapter and transpose/null mapping, chunk family integrity, I/O/copy bytes/peak RSS |
-| Method | direct C/R/Rust stage and cumulative QCDPB, matching and native manifests, actual exports; existing named limma and separate weighted R comparator, rank/df/SE/t/p/BH/CI and rare-effect known truth; preserve prior failed criteria and actual held rows |
-| Workload | same exact fixture/options/device/threads, multiple cold/warm measurements, elapsed/CPU time per decode/mapping/QCDPB/QC/gather/fit/contrast/moderation/BH/export, peak RSS/disk/copy bytes, throughput and output sizes; GNU time and phase spans, native perf/samply, Rprof, optional Scalene/py-spy for Python only |
-| Accelerator | actual compatible hardware/dtype/operation/device, transfer/compilation/full workload cost and teardown, no hidden CPU fallback; no array preprocessing offload |
+1. Gate: Compile/dependency isolation
+
+   Required actual evidence: cargo metadata --locked, cargo tree -e features
+   including build deps, clean per-profile target dirs,
+   compile/link/size/RSS/time/cold/warm results; no heavy/native deps in
+   intended CPU closure, exact toolchain/lock/advisories, supported target
+
+2. Gate: Feature matrix
+
+   Required actual evidence: cargo +1.95.0 check --locked -p meth-cli
+   --no-default-features; separately
+   arrow/parquet/zarr/bayes/direct-limma/gpu/python/bayes,gpu on eligible
+   environments, cargo test -p each real crate, separate optional C ABI; no
+   unsupported all-features CPU invocation or hidden fallback
+
+3. Gate: Borrowed views
+
+   Required actual evidence: same original pointer as slice and compatible
+   MatRef, no matrix copy/allocation at adapter boundary, lifetime, stride and
+   axis identity, malformed shape/overflow/duplicate IDs/null/status;
+   distinguish output/scratch allocation and deliberate conversion
+
+4. Gate: Storage
+
+   Required actual evidence: independent tiny known-answer
+   Arrow/Parquet/optional Zarr and native roundtrips, exact ordered
+   metadata/status/integers and float precision, actual R/Python adapter and
+   transpose/null mapping, chunk family integrity, I/O/copy bytes/peak RSS
+
+5. Gate: Method
+
+   Required actual evidence: direct C/R/Rust stage and cumulative QCDPB,
+   matching and native manifests, actual exports; existing named limma and
+   separate weighted R comparator, rank/df/SE/t/p/BH/CI and rare-effect known
+   truth; preserve prior failed criteria and actual held rows
+
+6. Gate: Workload
+
+   Required actual evidence: same exact fixture/options/device/threads, multiple
+   cold/warm measurements, elapsed/CPU time per
+   decode/mapping/QCDPB/QC/gather/fit/contrast/moderation/BH/export, peak
+   RSS/disk/copy bytes, throughput and output sizes; GNU time and phase spans,
+   native perf/samply, Rprof, optional Scalene/py-spy for Python only
+
+7. Gate: Accelerator
+
+   Required actual evidence: actual compatible hardware/dtype/operation/device,
+   transfer/compilation/full workload cost and teardown, no hidden CPU fallback;
+   no array preprocessing offload
 
 Use existing comparator plan, native hooks and Strict/provider/independent
 receiving gates, and trusted publisher's approved manifest/evidence envelope.

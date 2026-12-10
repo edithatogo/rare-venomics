@@ -1,0 +1,4046 @@
+{
+  "method": "Independent micromark GFM rendering, then independent HTMLParser reconstruction of all original tables against unchanged tables or header-labelled ordered records. Exact rendered cell text, links and image targets compared; whitespace and emphasis ignored. One-to-one occurrence matching; no implementer header values, line spans or cell-mapping digests used.",
+  "tables": 270,
+  "passed": 270,
+  "files": [
+    {
+      "file": "README.md",
+      "tables": 4,
+      "passed": 4,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 4,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "f32af3c3b2ce9db050b864c6a3d51beb61ccdd0c21a440b3e46fcb214041e341"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 6,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "7528ffb2cc060de06a39979bbfcef093c5778538772d6281b504a3b9900870f5"
+        },
+        {
+          "original_table_index": 2,
+          "rows": 3,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "b70c362fea1b37db999d9e5cd3768754e41b251987da8cceb412d642f77989aa"
+        },
+        {
+          "original_table_index": 3,
+          "rows": 6,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            3
+          ],
+          "independent_semantic_sha256": "af57b1d58699d4da65b4d9d6b2673146dcff7bff73d47fedb7d3950d5f986bb9"
+        }
+      ],
+      "candidate_sha256": "19235c0ce7606035478da17f3018bf2a081d0e92e3ba9f045e6cc8c521397bfe",
+      "before_sha256": "d1a6386781f093221c4266b960fe0d65ff494193f1738cdf070d0aabd65628b3"
+    },
+    {
+      "file": "conductor/archive/cellgemma_plan_20261202/index.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 7,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "8b8a48d35e845dcb2c9072fed88390fee7e1f674a7371c59264c9c6acb0d4141"
+        }
+      ],
+      "candidate_sha256": "52e962a3241816b5d55563c416d7a9665768bde47158c13b8495d448c0e9e2b6",
+      "before_sha256": "1a7966f8f1041355844a78ec6990ebc5d55b60e668f4b803a1ed0cde9c6415b1"
+    },
+    {
+      "file": "conductor/archive/engineering_receiving_20261207/index.md",
+      "tables": 2,
+      "passed": 2,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 8,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "461180b6a52f60cd10cf551dcb0c85d3944a647cfaf63c8e49f378979001210c"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 19,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "687bf83dc1e79e3d94a4b2765159893dadb6b07a88ba5712a56e26fa963506ab"
+        }
+      ],
+      "candidate_sha256": "cdff6e8e8e38064b634e8a131ccbdcd9331dca6df6760362eb6b820809b214d5",
+      "before_sha256": "00f97ee2bfc7d1530f74fe2304d7616fc2ac54bc450858defb9db6768dd321b7"
+    },
+    {
+      "file": "conductor/archive/model_assessment_20261128/index.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 7,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "733f72584008c5f4ef237efe6e4345bf359718193538fe9f8975cf7a916a9ccd"
+        }
+      ],
+      "candidate_sha256": "064c04a98596d9e6fcee163b4a11d16923e20bdbea733f1d7950d6d49ab1b311",
+      "before_sha256": "603c2cb51bb24dd48a38df290b1d3a17c2adc2dd75ac7825577bed41ef86d658"
+    },
+    {
+      "file": "conductor/archive/model_input_readiness_20261128/index.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 8,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "51154fed0faf04fea55677fe6954e1de237f70d814beef6c3082e9d248689008"
+        }
+      ],
+      "candidate_sha256": "75f0a2babba576c411ae7acc9b6e4d2a3abc2360ccc61f93fc02d6a925b398f6",
+      "before_sha256": "6f3912dc3792ab1da73726fc9119f9e16afae063f91b59fb4641c3a01fa41222"
+    },
+    {
+      "file": "conductor/archive/source_method_receiving_20261209/index.md",
+      "tables": 6,
+      "passed": 6,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 5,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "06aeba1fc74c0fac12504cc5f33899c4ecd2cd81212db22ff40a205310855485"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 5,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "8accaff54e9c6e51d1249485f9d9f8636827538cdf2071b42425ced82da9af83"
+        },
+        {
+          "original_table_index": 2,
+          "rows": 2,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "12d26bc61149d9aef6c11b4a81a711da0d2bf2a66c8c3fb73bb371b38bee97f2"
+        },
+        {
+          "original_table_index": 3,
+          "rows": 2,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            3
+          ],
+          "independent_semantic_sha256": "52e7847840f6b1ece679e7c07942f82b04613f468646f10f1cf26518fa5e75ad"
+        },
+        {
+          "original_table_index": 4,
+          "rows": 2,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            4
+          ],
+          "independent_semantic_sha256": "e993065ee55b193f00daf7278f7b2b1d811db07ae7adbb650eea0068586d6820"
+        },
+        {
+          "original_table_index": 5,
+          "rows": 2,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            5
+          ],
+          "independent_semantic_sha256": "c9cdfea6ed097b5106669aec803415af1002f25911ed25738acf2063d58da1fc"
+        }
+      ],
+      "candidate_sha256": "1e7927789340dee92bcc52d9bb84fdcc3014e72411948bb079b6e222d53a65de",
+      "before_sha256": "45b1d187a1e89e210e3b1fc52d2507b1457a9cadad63aadc8254b726fb70b9a7"
+    },
+    {
+      "file": "conductor/archive/t05_methylgpt_artifact_readiness_20261129/index.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 11,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "d7cf5a5804234896eca5815f19b98ae8a773a1479d81539aa4d0ad70ccb82333"
+        }
+      ],
+      "candidate_sha256": "5e5b7640b570158bebf0892cb10bb9405fee5255a99f40538bf90b3e5c62e4bc",
+      "before_sha256": "6bbe6d95dd46e65359ae5323852af83444929b9be5931be077d132fb458800e3"
+    },
+    {
+      "file": "conductor/archive/t05_pairing_readiness_20261128/index.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 8,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "d74f3cd81878ad817d8b9edabf77c0f72a166d1b210cde6ad8471c0331d50799"
+        }
+      ],
+      "candidate_sha256": "a6453504c22a49691d93f0062b7bc20939f4e8b999d3a94c8c5d9e60696ea96c",
+      "before_sha256": "98eac5bc7ebca32f53a3f13425c83b080473c2ffb0b8a1f714257afed0de5d24"
+    },
+    {
+      "file": "conductor/archive/t06_input_n0_20261202/index.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 2,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "a1ef3b93deda8b89259d4be06d26cef7f31eee637a1c221d50336121f93b0bb3"
+        }
+      ],
+      "candidate_sha256": "2062d4e4a586689ec825f6dbfa186ff14f357d63d4e8a52b02e9006a20601a08",
+      "before_sha256": "0d657e42cf24ecf18b16038f1f723009509ba84b239927ba8c51e20cde1aaf81"
+    },
+    {
+      "file": "conductor/archive/t06_source_readiness_20261202/index.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 7,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "bab1fc02a5195f1adad294a97fb07d10eb144e4588e5797e80822beb5874f8a4"
+        }
+      ],
+      "candidate_sha256": "b1ee318da1b646edb152c7fa4827203239490ad7a329c8f08322370973efb2aa",
+      "before_sha256": "fac04592a5d5cffb35d9c0d7a9b913307a09dcda6d61bcd4295ec377b41f198a"
+    },
+    {
+      "file": "conductor/archive/t07_native_reference_consumer_20261129/index.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 4,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "3b425e6de309216a22061d708d452cb4f885eef18c7d543eafaafd4c32b18f2e"
+        }
+      ],
+      "candidate_sha256": "52c9ef2cb9c2260c19c3e84581d258017159d4c5d6e91a002805b1c8fe930cf9",
+      "before_sha256": "32af09cdf31a623a5fb83a588c49cc26d53a3dfe156958cdcd3c6d7a89295b2e"
+    },
+    {
+      "file": "conductor/archive/v01_publication_preflight_20261127/index.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 7,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "6cb98ff221028fcf77768e589202a9facf15c536ea8a21d6cafefea1c3026f64"
+        }
+      ],
+      "candidate_sha256": "74d93d5e2e2ddbac286a69d7ce24f2e42dfbc73999fc2a2cfc74eddda0ea2386",
+      "before_sha256": "fa03f839b48c2995f976b488bc6d5f620d12ad40939a11f4eacb9a17d979778d"
+    },
+    {
+      "file": "conductor/archive/v02_source_feasibility_20261129/index.md",
+      "tables": 2,
+      "passed": 2,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 2,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "50de795a8b46118bf2d19328dbab9bb0f1a7bfa7d389eb7276cd5a92250165cb"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 7,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "df7bcf45676d1b38f677915d13ac3dcf6916996fc757a575e3c539ff7807f3c2"
+        }
+      ],
+      "candidate_sha256": "f01a3d1cfa05036021bfd1c1a6ab8d530cc5fef4845a9ad6d48dc7ca52c00286",
+      "before_sha256": "08ec25367be8372a59d0217efb329beb6d7ebb021d51c74557be97b0f6ebd314"
+    },
+    {
+      "file": "conductor/capability-crosswalk.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 10,
+          "columns": 5,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "8bc3ac9b67f17d689ec2cb9f400dac90f5874cbc134ed2aa0e56b6dba1975eac"
+        }
+      ],
+      "candidate_sha256": "3bc2b3f78ec9fd138c23538fe9bb7bec24f583fbe2479bef4507c5f00cee5bd1",
+      "before_sha256": "fb532ea4f00849c77868b224e6aa2778047b0091138a4a0cd0195c8e71eea9ed"
+    },
+    {
+      "file": "conductor/tech-stack.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 10,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "fc811e9f9c9b13addcae008ab83ef9e6cd195c02b5dde7dbdf85ee613ccf8d5e"
+        }
+      ],
+      "candidate_sha256": "6bab14655342335e3eeb8109d66ad4b8c8b290874934228b71d940524879b07c",
+      "before_sha256": "caf6ba52c6a5ab7604d260a99fae8a292e78fbc16069aa764221456d39e95baa"
+    },
+    {
+      "file": "conductor/tracks.md",
+      "tables": 2,
+      "passed": 2,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 14,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "7caa59f07b7a5d2dc7c9bf2a3140f4e05e7c4489cc4f6d4c1241490b2425b1e4"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 8,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "d2e5433d7d4e831388ee4cac211177cd1ff656adc7d9166bc7249f7a835e98e4"
+        }
+      ],
+      "candidate_sha256": "7a0b67f6c54340dae22ebf6670e133b3631e514dbbdeba33fbae874b8d52a945",
+      "before_sha256": "95e461a4ce0c184cdc884bb9f921230439b611d727f370eb880d55ff44b24d0b"
+    },
+    {
+      "file": "conductor/tracks/t00-assurance/plan.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 8,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "37caae8effe648b16384f462671843d6f7c38fb5b9610886c596586e8a299a34"
+        }
+      ],
+      "candidate_sha256": "149d86b83f37bacdb2cc2f43c6b9900fad03a6025f6939bc6e6e99dd7257ae2c",
+      "before_sha256": "04463529f09d45901edc1bc5e38a20f50010b213ca7edfa932721a99b8645ae3"
+    },
+    {
+      "file": "conductor/tracks/t01-sources/plan.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 6,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "9a915dab5f1b5c321c5a1197cd173dd4d44871570dfcf76d3d211cca2061165b"
+        }
+      ],
+      "candidate_sha256": "4d06c1ae31fa7086e7b3d80ae008bb7a583091db941e60c986ed751700dbb1d8",
+      "before_sha256": "257d01aef7a938050ee812d823c3f0e1e71125602fb30fb18cb6d4dec9b67d94"
+    },
+    {
+      "file": "conductor/tracks/t02-kabuki/n0-2026-12-08.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 9,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "6000234e9135ff4a7b8a20e90b2fa35c3e65281a180efbcbb723a5a121f2418e"
+        }
+      ],
+      "candidate_sha256": "a62bff4ba76087d7ece25b4497bd8fee3f19bce6c31d507c8e741fdc2a98f6d0",
+      "before_sha256": "1518c432178b693984ecd9ec9b2a3331ce74a0ee89205fa459766c5955f2d5a5"
+    },
+    {
+      "file": "conductor/tracks/t02-kabuki/plan.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 4,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "f673cabeef01e51713b35f76e80660602052da8e1c686c2f69094e70971050be"
+        }
+      ],
+      "candidate_sha256": "e213e21428b8da7f17ebfd15e156e4b00b95492c344c2127f16035ce58b4c2f5",
+      "before_sha256": "ae6bae6c5e3a5af1330adba6f6de2e63f6d1c5e737bb6f751a9d207307487053"
+    },
+    {
+      "file": "conductor/tracks/t03-comparison/plan.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 3,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "0f38c721c57f3dfafdbe93ebcf6dc48523f3f1ec2cbaef75e53b56a372ce69a0"
+        }
+      ],
+      "candidate_sha256": "a8eddd5dedc4dbdb6ef51c3574646f85da875f02d1d4c1bf38ace63edf950320",
+      "before_sha256": "8a9e22ac2c09eb5e172009b93028e65eec43aa8cfacd2835239c87bcc3266991"
+    },
+    {
+      "file": "conductor/tracks/t04-hierarchical/plan.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 4,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "f2ae565e88188301bec3f1f84f3d2fc0bf00b8184dca3087841e6ee018f741f2"
+        }
+      ],
+      "candidate_sha256": "eee6e4107d17cfa6142c28cb68743f75235ce4390ceb96c689b0388d952aba91",
+      "before_sha256": "5c91a0b376be03b518a296e55c12dad748d536cb9e2f117c45704d9fabe2b5e3"
+    },
+    {
+      "file": "conductor/tracks/t05-multiomics/plan.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 3,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "3733337036e4e06796f6dca7b7ccb5647707bb1c1c3b9849bad2d7f4793ed380"
+        }
+      ],
+      "candidate_sha256": "1c1adf0e6e7709706203e9358ea13af39aa16fb7f5d86016c5e3aa7d38157380",
+      "before_sha256": "d6229025f32d8c068f20d190cb850108f37a1ce7029f68174078427eb7f8a0ad"
+    },
+    {
+      "file": "conductor/tracks/t06-toxin/feasibility.md",
+      "tables": 6,
+      "passed": 6,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 2,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "f9461987997b27ff21dce2df93da5fb4a59f6431ff69d614b8ebeb16b6de166f"
+        },
+        {
+          "original_table_index": 1,
+          "matched": true,
+          "mode": "unchanged_table",
+          "rows": 2,
+          "columns": 4
+        },
+        {
+          "original_table_index": 2,
+          "rows": 7,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "8d615eca4e97478fabf927602c411e9ba9f110cd59fd633f34e3ba40856e22b4"
+        },
+        {
+          "original_table_index": 3,
+          "rows": 3,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "5e961e4c15165cc5435b31b166de5a517d60b45f6d6bbf98baf74a76d9bc8f5a"
+        },
+        {
+          "original_table_index": 4,
+          "rows": 3,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            3
+          ],
+          "independent_semantic_sha256": "32636367b1ba9b58908c2a97b41584a77bfa7cfd6b29f5bac6b71d6155275bbf"
+        },
+        {
+          "original_table_index": 5,
+          "rows": 4,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            4
+          ],
+          "independent_semantic_sha256": "2f0cc60d78b8edf2cfc6798db6f99d11e8746188556a4d435a6e272c24c1f008"
+        }
+      ],
+      "candidate_sha256": "86560fb5d36ac8d53dca6dd29ca3bfbf180f6e679f9736d4e71349abf14ed069",
+      "before_sha256": "0e9fc1412f6482f06aa68191c63ad27231e7a41660d0e87b2f82281237bbaa25"
+    },
+    {
+      "file": "conductor/tracks/t06-toxin/n0.md",
+      "tables": 2,
+      "passed": 2,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 5,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "4168c41ce505173f5e5e41d6d99a968e91a9d2b7e9a7e19f0f237591f2be3209"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 4,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "48950737c1558f2b3b4162d2a699ddd6c1b6f58929ed952c8924b0b7fcede47c"
+        }
+      ],
+      "candidate_sha256": "f6fcb3a2b9d9ae59012a94a7c693040866e990501f600655cb88c1f17565f43a",
+      "before_sha256": "bab3698d1bff55e9bc06242b9d8e92e7a1113962bd9883879554533bdead84e9"
+    },
+    {
+      "file": "conductor/tracks/t06-toxin/n1.md",
+      "tables": 3,
+      "passed": 3,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 2,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "24d60d5b16aee033b83713250414edd08015ba4cd032b10bdf08df8eba50eb9a"
+        },
+        {
+          "original_table_index": 1,
+          "matched": true,
+          "mode": "unchanged_table",
+          "rows": 2,
+          "columns": 3
+        },
+        {
+          "original_table_index": 2,
+          "rows": 5,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "446ed7fa32529e25681ecb30e4ecc9d1e580372100731c492fa32aac72235bd2"
+        }
+      ],
+      "candidate_sha256": "4c4e185138da577ebe2ac286285d8c5fe5a90e10c111953cb7a814d6d2173c62",
+      "before_sha256": "8b8034cf12cf344bef7c875513c1062073cfe412ca4019d61f6c23af5b693b13"
+    },
+    {
+      "file": "conductor/tracks/t06-toxin/plan.md",
+      "tables": 3,
+      "passed": 3,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 3,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "5691ba2cd5dc32e3ae5bf87971681d5a1f4859d6ebca1cfceaa1be3d7e411a2c"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 3,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "f214f7b9d9b14ae60a00d5aa6175ed0b05df5f456aae1252e80d5dd4b09b01cf"
+        },
+        {
+          "original_table_index": 2,
+          "rows": 4,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "2576b67a8c9512a7d2b56c0b65980f6cd3c0327b42e12f2399ebc42c244b7b40"
+        }
+      ],
+      "candidate_sha256": "9401045b3c2d4e4cd6d8f844f23db19eae6f43f7e69a98c16a4fb702a17db5c6",
+      "before_sha256": "a30facc0c1300d391265e5f574ad5c9b251e94804e30ed62ffaa35ee1696a49d"
+    },
+    {
+      "file": "conductor/tracks/t06-toxin/reference-resources.md",
+      "tables": 3,
+      "passed": 3,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 11,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "614da485c3df892cba7f2ff45da5da3429be637f8d83915766610596844441e2"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 12,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "4994e24b1063415bb2e79743b99ef59b3b5b3ca9f487ee6c1ff3a2009de56313"
+        },
+        {
+          "original_table_index": 2,
+          "rows": 5,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "fa9a68e7f82222be808a94e725f86d515115fef9b3eb60699dca369340000820"
+        }
+      ],
+      "candidate_sha256": "260f7235734ebcd5293dd268c9b991681e1b1019e09e2ab6928ae36ccff5a2c0",
+      "before_sha256": "d4fa8372890d3bbf2f101227290d48245c0a13539c26d57e25bb9456b8a5f82e"
+    },
+    {
+      "file": "conductor/tracks/t07-backend-qualification/plan.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 5,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "ef598c523143400d19399a6f046f39ed02a314ed552ccbf7ad00361d00879c03"
+        }
+      ],
+      "candidate_sha256": "91c63a55ddbd79fdc413757d36eedd74bb44e8f990c9065e29a4c2c184de2e70",
+      "before_sha256": "15da872526e5f38ea172e10a19a7a02f51a630aee14f84b770157e6ecace9eab"
+    },
+    {
+      "file": "conductor/tracks/t07-backend-qualification/selected-contract.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 9,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "7f75eaca37df67593e09059e70b87519339330f65b344641acd71eab8cd3ced4"
+        }
+      ],
+      "candidate_sha256": "ec9bddd511b77c34358d0c0aea9023e89c46f68560db546e22ade037e2d504f5",
+      "before_sha256": "7b7b1cd38cae52057a714bb7da9b032d5b6bdf3e6f454e3bb664c99af7e7a459"
+    },
+    {
+      "file": "conductor/tracks/v01-toxinology/acquisition.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 9,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "0f06a5230d68f2e230a3a7bc6779ab44b23a531751df2ffb17e3e5f6f07fa11c"
+        }
+      ],
+      "candidate_sha256": "b9809e11f7576a4ccf40f9402cc219edf082569c534a73b7e8434b5ae1a7d229",
+      "before_sha256": "4886116efb5a1be62e485e220d02c8485470b8995bc0c5b1ffce9ad4d8d3ed51"
+    },
+    {
+      "file": "conductor/tracks/v01-toxinology/plan.md",
+      "tables": 2,
+      "passed": 2,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 6,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "e26404ff79f7dd4cbdba3dcce8b0302c1ac537797817b4237c8152807d9a12ca"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 7,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "ea3f976b68e6a7086fef9c43ec89b6af14129d29759a32eef42f741e22a7a4a7"
+        }
+      ],
+      "candidate_sha256": "7b1a3edac901efd2214e1e99bbf8f7340c53a0c42416d385b0f2dbee430a1357",
+      "before_sha256": "007e6c9b9708c89c90fcd1652e1368395e5fb4ac8f7b2662a6b911e51761f9ab"
+    },
+    {
+      "file": "conductor/tracks/v01-toxinology/sources.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 12,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "8d5344aebb9cfd5825015923e70f3b91014356d7477cea6972b204e17b9178b9"
+        }
+      ],
+      "candidate_sha256": "e6db95910042fd06885f3a0e0aafe15a24233a76d770b72838220e313cc664f4",
+      "before_sha256": "804f4a139dc53be03162cb8faf4ecfd17176d4f70378aaa0a04871d8801ddb9b"
+    },
+    {
+      "file": "conductor/tracks/v02-comparative-venomics/feasibility.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 8,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "1691730e9301c85ed4b996a880dfa11d63790fe31d91c8b2b71f127eec442688"
+        }
+      ],
+      "candidate_sha256": "0a034244cae9c63488bb75e194361644e50870880881fadd7721aa0bb78469b1",
+      "before_sha256": "82844039ee9773605e357e13864f34c3b8f7ad80ca14eebe4de2305847558f56"
+    },
+    {
+      "file": "conductor/tracks/v02-comparative-venomics/plan.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 3,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "5f2db3406ef2b913b1a3bdeb26ac3bec13481d14f57bb5e7454897f5e35677f1"
+        }
+      ],
+      "candidate_sha256": "3560d633334e4e129936aeebac1141651bf81ea49f91b23ced9526fae6628fe4",
+      "before_sha256": "1368ed9c4f5f80ca769c90437f38c9bc0764924bd894b92f9481dd39a778a42d"
+    },
+    {
+      "file": "conductor/tracks/v02-comparative-venomics/spec.md",
+      "tables": 2,
+      "passed": 2,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 6,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "44b71bed9ed46a57350887d1e7dff4c0edc8cb2eb59ef48369a205d42e13c856"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 5,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "60a4c7734e72b8af7fd2ebf9514cbfb515fbe11c57cdf3737d7110a7f7233bb7"
+        }
+      ],
+      "candidate_sha256": "c9b70caf576b59db0d882936ae552565766a62bfad3c230ab3914f139ef3321b",
+      "before_sha256": "49b0c8f71886e5dc447cd4b31d289875063fefb05fe1cd5a10a85ebfa838143a"
+    },
+    {
+      "file": "research/acquisition-orchestration-2026-12-07.md",
+      "tables": 2,
+      "passed": 2,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 5,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "256ed880387f441502f522b99983c168fb703b310bbf8b8f9dec33c077c66425"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 8,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "264d184765d4514ee72e64583e894cabdba02562b9ef8de4230e692bc0d2041f"
+        }
+      ],
+      "candidate_sha256": "c0a45031f181787cc5101a84c13e8210210569fd0771bfe07d9ac4e0218e430c",
+      "before_sha256": "cc293940416b885da321ec0e34e240630cb1436c18500387d89d7096a9636243"
+    },
+    {
+      "file": "research/agentic-panel-review.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 6,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "37ec4b8ea23bbcac74073e887988fae5089972052948bab18b3324e98e4eccc2"
+        }
+      ],
+      "candidate_sha256": "6f6ff8a2d58344bd899c10da1879c88b513806417bb7b4eac1f4b2cf72dc8c6a",
+      "before_sha256": "088cd0a11ebd0bab0d9f5786c65f79fbd5197d22e5f724f0359ff13771751fce"
+    },
+    {
+      "file": "research/analyses.md",
+      "tables": 2,
+      "passed": 2,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 13,
+          "columns": 8,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "8f8ab83d5641ec9c249bf6e96f17978a8f93785217ac2dc378777758d8eb83fe"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 5,
+          "columns": 6,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "43b66c6c7211be9e484bba8d511fcb6cd9416046cd49fd5c172955fe1ee1ce0e"
+        }
+      ],
+      "candidate_sha256": "7498e0b14cef5b7b61b16898b804e0bf9996cd8c7fb3fff7871605ee65eb91dd",
+      "before_sha256": "aa7cd5710f050830358a03885d1b9f23f0f55e7b9e2b685f450dcc78e0bfb86a"
+    },
+    {
+      "file": "research/backend-replacement-policy.md",
+      "tables": 2,
+      "passed": 2,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 7,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "c3cdfb520609533e9e1e7d11aa36cdd35f4d8d1ecfb44a1be63666f38b192bf3"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 8,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            3
+          ],
+          "independent_semantic_sha256": "11390e6963b454cf96c51309584dbcfce099a0d3a7cf49e3a3509ba92dbe7793"
+        }
+      ],
+      "candidate_sha256": "1251ab987fbb52006ca36faa6238032462daaf64ad796df56fd3da00a4e7f686",
+      "before_sha256": "44e1529bfec3cf076bd1328883bd3631c752e55b3aa3cceeef6bb2fecc58a716"
+    },
+    {
+      "file": "research/catalogue/README.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 7,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "7637bd41eb4ab6f53bdc7f6e149f1ed20c668a2f5c1dcb91694b7f55e785242c"
+        }
+      ],
+      "candidate_sha256": "4c65d157dc23d297fe56ad4abeab1416e40f14fed2e9564a6fa8ff7be3d56897",
+      "before_sha256": "b473e5b5967976235d10a9ff6ed9a9316a474e426fdcd58415dec1d0e6218868"
+    },
+    {
+      "file": "research/cellgemma-t06-plan-2026-12-02.md",
+      "tables": 5,
+      "passed": 5,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 3,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "dcd20ed3d9f5b7bbf9d4662491b670eae59b85b5fe5814f84ec4dad4c25a9125"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 7,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "cd3558016425d27f2c46cc0a8d4624110f0fb0a6d28aa0f9e6f502364d848d44"
+        },
+        {
+          "original_table_index": 2,
+          "rows": 6,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "256e9bc1b7ccd2e68b24420c5604d625835fde3e0eab99a2e857ba3bb47525f1"
+        },
+        {
+          "original_table_index": 3,
+          "rows": 3,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            3
+          ],
+          "independent_semantic_sha256": "f47cf9553d13023241107ac38e4a7edfc4ec31e114316b9b791a43e463880d45"
+        },
+        {
+          "original_table_index": 4,
+          "rows": 6,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            4
+          ],
+          "independent_semantic_sha256": "a732bf674b450c1083a037e8715e0d016e40d131a887461d38fce0d575a076ec"
+        }
+      ],
+      "candidate_sha256": "cd9ec5987d3928f2ba672cb9fde6d9920e86a8ee41613692885303896afbcee4",
+      "before_sha256": "ad74fe77f980b8c50c5d048bc119c9eb4e18f34bdcb5564114e2883b7df28e32"
+    },
+    {
+      "file": "research/ci-plan.md",
+      "tables": 4,
+      "passed": 4,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 3,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "8ca22fbde003f2c503cc59ff3016f25ac93be56508242109b5de89f55c63063f"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 5,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "702110d14c57a04fe806aa1fc37a0f76f5813841b462b352425e56e95d745c42"
+        },
+        {
+          "original_table_index": 2,
+          "rows": 4,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "eecbd048fb3afe97f5d93721c5213c164402502e0b24ffee5f4163496aba5051"
+        },
+        {
+          "original_table_index": 3,
+          "rows": 2,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            3
+          ],
+          "independent_semantic_sha256": "1e13463eadfdc6ef780c0cd1e7f3ee04d8e77cf0d5086ebbd271f20abaa4ecb5"
+        }
+      ],
+      "candidate_sha256": "d7dbeda32ec7519966cdb44659f55af2c5c6458cc4c6d21330cd5dc2c448bbd0",
+      "before_sha256": "c74502fba981698a1475c7ab20e487d8707f22c6801f0430ed5b62a7479fc758"
+    },
+    {
+      "file": "research/contracts/sesame-rs-workspace.md",
+      "tables": 2,
+      "passed": 2,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 8,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "206c084547b94807d5cf86cd7e26894f231606b54c0a92594f2a21794b8a9c1e"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 7,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "88bf7a8a465cd76a2489bd479c9b4ea5aa421ac51da63c52374032aa5fa00f4d"
+        }
+      ],
+      "candidate_sha256": "45858cbe3d79f6db20836d552cb087405e0bbc5fc7a6f44fc254aa0ca4b134c7",
+      "before_sha256": "9cbc6f75d5e75b4bbcd4661e51e06612068bbb47700a28705ae11c79552318b9"
+    },
+    {
+      "file": "research/dataset-rights.md",
+      "tables": 5,
+      "passed": 5,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 6,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "1fc2b9a3712056c7a130c27c16ef2f679af96edf6a9fe9888b8ecede1d3e632a"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 6,
+          "columns": 5,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "920aff816e15de20bef0af23ee1d2217ee01c0c512d220dce34eb49b6ed6ea54"
+        },
+        {
+          "original_table_index": 2,
+          "rows": 11,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "72735abcdbe8251c98e70d4e1a0a42785d665b7443d64f6a9f11e522e28a9c94"
+        },
+        {
+          "original_table_index": 3,
+          "rows": 7,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            3
+          ],
+          "independent_semantic_sha256": "36a9dcd29e16a055cd506599b0c7a70e10135ce2179f49676bc8e0fe9690a720"
+        },
+        {
+          "original_table_index": 4,
+          "rows": 6,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            4
+          ],
+          "independent_semantic_sha256": "fc9d36c86703e8119c853b4e38bef0e1dd97a7de9a9134674037e8183c0501b5"
+        }
+      ],
+      "candidate_sha256": "629c4c947117e1ef013886a4abcf054b6f78beb6d30aeda89c4b21da37ac5590",
+      "before_sha256": "2a23988fe1d54ab37eee5e712718d8d91d42ec8a6ac24692e0b763e79cf9577e"
+    },
+    {
+      "file": "research/datasets.md",
+      "tables": 3,
+      "passed": 3,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 16,
+          "columns": 5,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "fa6fde5c94150dabe787d4f952cc1b1434291fc022b784dbe5f17f24ac010a5a"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 3,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "1d4a64fe23eddb224a6be83e9e216fe92a92b3498186b9cf3eea56e8c04dd839"
+        },
+        {
+          "original_table_index": 2,
+          "rows": 5,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "32b1e1c0bb556c171e871a2aba8fa193d433c11da01c970568a4252436551ed2"
+        }
+      ],
+      "candidate_sha256": "a049d29451244431349f4c26ccaff982df7b17c869fa64675d1539be137ea828",
+      "before_sha256": "85683adaba21e1d995f467a43b059ed4486cb0771067543a56fb183aeae8502c"
+    },
+    {
+      "file": "research/experiment-publication-plan.md",
+      "tables": 6,
+      "passed": 6,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 8,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "4158580648e4deea3ed4f332b15bd13095f5727638901ea962d1cb0c1451d84a"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 4,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "954bc6787e6b19ca7bc7da6dac372997fd7694776de4d7293f03937b67a25263"
+        },
+        {
+          "original_table_index": 2,
+          "matched": true,
+          "mode": "unchanged_table",
+          "rows": 5,
+          "columns": 3
+        },
+        {
+          "original_table_index": 3,
+          "rows": 5,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "e82a745f5bcdbda0f7c7fe94619d238f402d564ff77ec6891c56f427f170aab5"
+        },
+        {
+          "original_table_index": 4,
+          "rows": 8,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            3
+          ],
+          "independent_semantic_sha256": "ca7b3c9d7589ef0f19988a5fb85ce64e5b8fa21a62dab1f6896ba0b41f020a3b"
+        },
+        {
+          "original_table_index": 5,
+          "rows": 9,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            4
+          ],
+          "independent_semantic_sha256": "2eb7ab10abe756e346054b53681ee9ce67fe7bf1056b919c303ef5617fafba8c"
+        }
+      ],
+      "candidate_sha256": "76bfbb46faa9f28247cd6c3640d9e27fd1a6b7ce3285e27e3d8833de5882d91b",
+      "before_sha256": "0d65ab3fdeddc6a90af6f70c7cc54b3f8f14ab9e69095946fe111f8c9c89905c"
+    },
+    {
+      "file": "research/experiments/README.md",
+      "tables": 2,
+      "passed": 2,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 16,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "b330ba1aa91f4154b943111261df8757e67b97d565f2716587eac5f3a198e002"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 9,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "a5b08d8a720e247b582921c4ad3faffa734be806fa607727162fab3b8a151adf"
+        }
+      ],
+      "candidate_sha256": "648ec462433fa73035ec98ab3cbfef32964c33c4a9b83dc8f2a3afb527ca922d",
+      "before_sha256": "15849f42903f5022defea0cab062a51371f85dcb7ccf00da64b0cc79d7c7f9c1"
+    },
+    {
+      "file": "research/interoperability.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 7,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "d5ba7e12dffe6795782e4820fbdd13ead33dc6cfd8ae20b90e5d40814f7389b0"
+        }
+      ],
+      "candidate_sha256": "9757bc98e0d10ec0e06363e1735ae19d640fcc8fd58d7148015b4b901faa6a27",
+      "before_sha256": "acefab587af5ed741da46378079322a3ecfcbe21aeb2e9bd4c0f6ad1bf8e7df5"
+    },
+    {
+      "file": "research/journals.md",
+      "tables": 4,
+      "passed": 4,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 3,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "0bf3f16698bb5f582ae4e5a6b1211062b0529fb17462e908df01d17cd9db5164"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 9,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "93a61b0166e84d8097bfe0a957f40caf74230ed784c3146c7e2722983abbcc1a"
+        },
+        {
+          "original_table_index": 2,
+          "rows": 5,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "6a578ae4ad04680e85c05eae24acd9483ca5e6bc1f1559e3d32f20835fbe348c"
+        },
+        {
+          "original_table_index": 3,
+          "rows": 6,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            3
+          ],
+          "independent_semantic_sha256": "bea8b627fad4c141b49bee9d4bf59ee2615f4a70d52aa8ec8173d6d8a6e666bf"
+        }
+      ],
+      "candidate_sha256": "d6fca8918370a9c21c4a1d52982455d45eff1c577976f8cabe386c7d5c789b37",
+      "before_sha256": "128faee38f16d5b03647a7317552767d121d6c08f0b7ba879064141947be37e7"
+    },
+    {
+      "file": "research/language-dependency-triage.md",
+      "tables": 2,
+      "passed": 2,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 15,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "1a077949c49ebb20ee9e912f97a201035d8f536c7a17b6be765803e0639543fe"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 15,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "ae38bcb66f680b263dabb690a637fb1dbf7238a5ee91758e9c3738bd7df2b53d"
+        }
+      ],
+      "candidate_sha256": "31c6071faf703240f7cf5c2ce8b2392fc30f5185a0bdf863c9273eb3ac2d5b8e",
+      "before_sha256": "edbffcde3ca0236bf50d688128b13e7bc56e9190d7922d1aa0d233a2e4799be7"
+    },
+    {
+      "file": "research/literature/2026-12-05-v01-utilisation.md",
+      "tables": 9,
+      "passed": 9,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 3,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "895400f132996260658c14a09f126a834e691be342e1e303be37b86fc12d10d1"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 6,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "a18edf9fa812fb072c98bebcb67642c7546dec890f8d6cab58364443e1b90cbf"
+        },
+        {
+          "original_table_index": 2,
+          "rows": 4,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "429b77be83abafbc92db2947ddd4bbdb4bb9b9e156add5867703d7bf4bd88f0b"
+        },
+        {
+          "original_table_index": 3,
+          "rows": 9,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            3
+          ],
+          "independent_semantic_sha256": "8f78a2cc885cd638e13708d4e5f5a8386847e564b655a20a344e21b938c766cd"
+        },
+        {
+          "original_table_index": 4,
+          "rows": 3,
+          "columns": 9,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            4
+          ],
+          "independent_semantic_sha256": "1f7182512d59852f9475040b70f762cdd6b691843119a6b12db06382cddf8c5d"
+        },
+        {
+          "original_table_index": 5,
+          "rows": 2,
+          "columns": 5,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            5
+          ],
+          "independent_semantic_sha256": "4a179e1f17aea54e07a736eecbcb8281a050b8af7203150ee75f8c46ca0d7b46"
+        },
+        {
+          "original_table_index": 6,
+          "rows": 6,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            6
+          ],
+          "independent_semantic_sha256": "d01475bce9c8e39cdbb3ba99941d53d821427578ab2226dc3991d2a2cd2dc477"
+        },
+        {
+          "original_table_index": 7,
+          "rows": 6,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            7
+          ],
+          "independent_semantic_sha256": "1b7425f4100ad5871268917a89015394dfb5a7303f793308768dc0e7cc9e2285"
+        },
+        {
+          "original_table_index": 8,
+          "rows": 5,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            8
+          ],
+          "independent_semantic_sha256": "3ecafc7b678d879b1baec87b93cc487461b5cabadde79ef2c48189a602835f1d"
+        }
+      ],
+      "candidate_sha256": "28e318292c2b6167791c2041aac3d7d7feb6c5ae5180af7d74b08313faf06be1",
+      "before_sha256": "d31065f45d70d9df6f02a052d783ff9694afdef5953cd6407735846f63717d06"
+    },
+    {
+      "file": "research/literature/README.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 9,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "2821878a194b8fff6cd4409d285dfdf0ac8aab8113ec2623173cd5ea5c86f57a"
+        }
+      ],
+      "candidate_sha256": "b95e3aedfccaa45d767486edbcf3bd7607ed0387dc8f37cab9547442a82dd475",
+      "before_sha256": "6208aa60689408685fee89045d8bcf7a8d3fc280f9da5da32e74affd8dd232b9"
+    },
+    {
+      "file": "research/local-development.md",
+      "tables": 3,
+      "passed": 3,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 5,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "058714f3b11884d7ebab9f036d843c67b3a2965ac9e4d2611bc70075453882d5"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 2,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "d544f206a25eaf56ea3143a2a1aa3b2b0030fd083a414bcf5f182c9dd1610dbf"
+        },
+        {
+          "original_table_index": 2,
+          "rows": 4,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "e63a7105911e6042e072766dd78312fcc35c8605138b247aaa8e786e305d6ad5"
+        }
+      ],
+      "candidate_sha256": "5407ba21e118ac44a0492eaec342755329534f7935950501399a31cd8e7294e2",
+      "before_sha256": "ca95aba5d636bd5827d14b3726b3d57e4384e6434682b88e4629e3db21506d4b"
+    },
+    {
+      "file": "research/lysosomal-omics-discovery-2026-12-05.md",
+      "tables": 3,
+      "passed": 3,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 23,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "704cd4aabc4c95b25c6001f4da006d8701f8c6439a946325fc467ab9bb872d08"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 4,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "816b28d316c47baa8ca26faadacc32ac2e4fb9b036b156a6c122abb410fd391d"
+        },
+        {
+          "original_table_index": 2,
+          "rows": 9,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "5db44ac377b35ef8cf09ec5030294ca4323d4620dcd2a46a25a018d8b82e4bb2"
+        }
+      ],
+      "candidate_sha256": "9709bfab672d9c7b31ab533d92a6c68f8b0bca9fca0d9278e4849388b1251087",
+      "before_sha256": "b6078057f948209f266ec33092f78d41f01af328398e9ac96ce4640fb79d7663"
+    },
+    {
+      "file": "research/medallion-layout.md",
+      "tables": 2,
+      "passed": 2,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 3,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "c418e7eea5731bef31b59fdb2c952eb7e7f0f6287c3a55992af5759a11b66c67"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 10,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "21b7b123f4d1c7600a788160c9fe907b1ebbd83e6a912737966cfe284e56cf92"
+        }
+      ],
+      "candidate_sha256": "9f4b06412e044e738fcafcfeca37ea985c79589d40c5e4b4a02943420423decd",
+      "before_sha256": "e09aba5845da0cdd584be27373396219a5e585f32232b9f0eabafe4edaaaf14f"
+    },
+    {
+      "file": "research/methylation-backend-audit.md",
+      "tables": 4,
+      "passed": 4,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 6,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "0ed4770cec9b32b149890cfae8e772eebca894372e6c929bdc1227498d46d0b6"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 7,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "fbefcb0b2197fbbbe28df2c31cf3b533771a3d51780a1e7e1088fb4eeb3fa846"
+        },
+        {
+          "original_table_index": 2,
+          "rows": 9,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "4d43051bbb4f25c90a771e419fb019a92ac45b842a1f45de35c96ed0351dc83f"
+        },
+        {
+          "original_table_index": 3,
+          "rows": 5,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            3
+          ],
+          "independent_semantic_sha256": "2d6aad5260ebc66cebca29a629b4c6c02c6e498cdad052c706e2ff77eedebb10"
+        }
+      ],
+      "candidate_sha256": "930909fdd899f7b170b891b477a912b1d594d2508a24164e7cf8c8257435bced",
+      "before_sha256": "80651537888822f36a0981eabae4ca075f6118aa800016220d020142091dea42"
+    },
+    {
+      "file": "research/methylation-system-architecture.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 5,
+          "columns": 5,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "9214ec87f83aee92611838fbe5794b9bf1802719b0dbb7c2088e5452ea005149"
+        }
+      ],
+      "candidate_sha256": "580b7cf23578737567c3012dd3275aa7361fee60603978dc4ef385ffe9f8c7a6",
+      "before_sha256": "bf41d3ddb3643d09253b21efb3f0b62b5002aa59dc6399518b4d2845f227e996"
+    },
+    {
+      "file": "research/model-portfolio-2026-12-04.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 8,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "63de9f441d60d131dac3911b626b617bfb46ce3e5de60285058f1d8eaa605156"
+        }
+      ],
+      "candidate_sha256": "78432b4a71daa7008da50938382bb36de79f231ce6fff32f972aac8c94115fd2",
+      "before_sha256": "50ba29cb52ac7202349c09fde7535ea5ab89f37350e7456d4f6d9c6cdea6acc6"
+    },
+    {
+      "file": "research/model-selection-2026-11-28.md",
+      "tables": 3,
+      "passed": 3,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 7,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "f2b9d3da43ad286bcbab1f095737c454df384c10ecdcc7d7eedc48614a4b1033"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 3,
+          "columns": 5,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "f6bffea53a54d06b1a9bb250edb5fa315d192ea24c658151024fa2b9269decad"
+        },
+        {
+          "original_table_index": 2,
+          "rows": 3,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "c664800f755f0f13eb9d1014d93896ac1e85c01d4d0bf79e669e81524184b532"
+        }
+      ],
+      "candidate_sha256": "7c977c73dfc5fc56049dafaf78833fac4e009d2ef768b31f2ffa5865502d4b57",
+      "before_sha256": "ef1045b3f78f5642e353ceb18e1fed03abf67cc8b8840e595d0359256ccb6788"
+    },
+    {
+      "file": "research/novelty-priority-protocol.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 4,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "244a03ca548a126560ae69632f3dd3c06720c576424e9de15515a59ba52180d6"
+        }
+      ],
+      "candidate_sha256": "1a87ce4f85892458b3f831b1d84079f0ef996b949116f0235f7d0a3b518eb55a",
+      "before_sha256": "358374523764f9e09a6dde42db1123335055cf6325a0d6b4ae30f7c8e9c54c8b"
+    },
+    {
+      "file": "research/platform-comparison-review.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 7,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "88677759ae05c4cb20a73360f9f3edde6b3908c7d7e77e3cf7867af6aafb50aa"
+        }
+      ],
+      "candidate_sha256": "e4bb029d5bdd9b5691dc3bdfb2f65c419cb532cd8d149b5aa8cb73d2ba2e2fd2",
+      "before_sha256": "2368f00cc859e15d510b8d88ef2164788f77eb6c124626cbf958ad14f50521c8"
+    },
+    {
+      "file": "research/ponytail-decisions.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 28,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "e8f0834cfa1560516930d2c69bf92cf14d45cf71485ba9fe59eec6d40d6a2916"
+        }
+      ],
+      "candidate_sha256": "3a3b8c48929c22b7d0cd250fb75c849cfb01566a7a304a6c4fb051b6e27e9594",
+      "before_sha256": "9a7ca9688358cbb0e7c311a37fc7885b08c9cae5c2083835c0e25b1fc18cbbbc"
+    },
+    {
+      "file": "research/preprocessing-qualification.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 10,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "ce890ad9e79b165f4f6287c6a676d87593f15ff43eee50697183bb3f5076fd9e"
+        }
+      ],
+      "candidate_sha256": "e3d7454f07a76ff68a64c923437f93c4aa46d907c52afc555e2d1757238807a2",
+      "before_sha256": "e6c00ee69a5b056b4d4b4f2bc007b7de0fc3de13b698eaff357f4e8d163636b9"
+    },
+    {
+      "file": "research/qc-qualification.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 10,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "46dc3546e3af2c978453ca9a28d62ed56050c6c719c5d78f619d0d4391c9996d"
+        }
+      ],
+      "candidate_sha256": "0f84480b86aa0cf5e31690febbb94ac6bc0029733f1b3d48071947049a54d614",
+      "before_sha256": "54005e6ee5f5ad8e0d8f09c1248acab087663a7b0bcec23b6b8cccfa6b3d9e66"
+    },
+    {
+      "file": "research/qualification/acquisition-admission-2026-12-08/README.md",
+      "tables": 4,
+      "passed": 4,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 7,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "b5b70b3d2b5520d12db2990ad7e820408ffda5b1b4ffc2d2f3b803cff1ab51eb"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 6,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "9002ec849b73b6356559904f50a472b792a0225a8136504d891e1cc4c5bd9b30"
+        },
+        {
+          "original_table_index": 2,
+          "rows": 6,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "09f0ac8da712498ea1028ea92618eacf8bfd43aa943327a73dd6ac4a286a41ec"
+        },
+        {
+          "original_table_index": 3,
+          "rows": 4,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            3
+          ],
+          "independent_semantic_sha256": "00211096d24d38e074d3600ac62dbc22fa373636a927dab692f394f732f2e92f"
+        }
+      ],
+      "candidate_sha256": "a29952a7fb2063c08f6543ec779dc8fb213a3b77f79965122e12857fba166560",
+      "before_sha256": "ae3cfc454d0b74baa11520b127691e80884b8e4719bd64ad9cd860f41cb5d0d9"
+    },
+    {
+      "file": "research/qualification/api-catalogue-ponytail-review-2026-11-22.md",
+      "tables": 2,
+      "passed": 2,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 14,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "a956150ecbeb5b95143c359c9a2c7d33fa57db5cdb9595b369ad85a20968b814"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 6,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "dd06aa4ceb3c2f79c3df3f130c54c1d385dc725a95fb9da4e7b73ee90ebf54bb"
+        }
+      ],
+      "candidate_sha256": "b2b24d3f839b87afd615bbe33e39f9ac152b8bff51093171d16a9025c97f57c4",
+      "before_sha256": "4f810acd5a5492ecbb1a8f0e67e45214926a3861c85310b2dcc548da31faa274"
+    },
+    {
+      "file": "research/qualification/contracts-hooks-2026-11-23.md",
+      "tables": 2,
+      "passed": 2,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 11,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "905f05a59e8163db699ab5c4432e957ecea6d50c266a0608b16dcd832810c1c2"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 4,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "817debfce74883123f12e0cd9df97a4e2444987b094fef7b0beeee93b9fb4a9b"
+        }
+      ],
+      "candidate_sha256": "e5ea1dcf284f92a21e2ea1bf822b2f160dc4cf173c4c52562d0ae2fbd15fef90",
+      "before_sha256": "4ef68f981b92c27358872833a4125e8c91e4166c15ee5815c5921a6679e95ed9"
+    },
+    {
+      "file": "research/qualification/cross-measurement-integration-2026-12-08.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 3,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "26dac443f7a34664c8c238f38d433f816d0d7e08a3c1fbafc62ae961fc52efa4"
+        }
+      ],
+      "candidate_sha256": "c8ead26e126f8e033dd19a54a1a4747a5dd720786cc3b50b4def655ec2aba87c",
+      "before_sha256": "ea19423855a506526f4405137243040d6eb1c3caed2b1783ea07294c7679e274"
+    },
+    {
+      "file": "research/qualification/developmental-reference-curation-2026-12-08.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 6,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "3df662538862b20323aeb07dd97e5e51380f4b58a5732f16f6f9dc82aa1dfc5f"
+        }
+      ],
+      "candidate_sha256": "541b45c63c0466f7244df476301ba9b5609a00f381df0345348f5ebc9d4a9225",
+      "before_sha256": "833fb7c204051a65193259798cd6db3c6146d5d590e3b1faf7d169e2b892d61e"
+    },
+    {
+      "file": "research/qualification/engineering-acceptance-2026-12-07.md",
+      "tables": 3,
+      "passed": 3,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 3,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "fe5e0864e6b09d76b4ce8477cdd6631b4c0be81e340ef8631df1b73160c3bb44"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 4,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "62ce6fc6dede7ee112b065b409ca7123dcf2b12f4526e7d052cfd62e96ecf916"
+        },
+        {
+          "original_table_index": 2,
+          "rows": 5,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "0ef016be5a6f4deedd502122a96156a8c300d5724538444653d0b96bfc390426"
+        }
+      ],
+      "candidate_sha256": "ecd29beaae88d154e8374c5b280e292f30f8be5dabdc410979c09c258ed4751a",
+      "before_sha256": "0c917845f938e9dcdb9021e646637b2a9476aca23fefb605acda317e1020c0d8"
+    },
+    {
+      "file": "research/qualification/hf-final-ponytail-review-2026-11-22.md",
+      "tables": 3,
+      "passed": 3,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 2,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "04cb8ebc009b412e2750826234f9466b6c84df3c611b51ddfb21320425af7d07"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 3,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "316aa7abd1d8790f8ec24bdc8b72da7d3b68c18a31495b19b4dc8958bb8a9e46"
+        },
+        {
+          "original_table_index": 2,
+          "rows": 8,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "8a5239bf50620777e645d1efab0118ddd79f6f37191c3a8cda6edf3b55eca16f"
+        }
+      ],
+      "candidate_sha256": "aa3ec2ea729ae22ca1f2ab09ce229ab356742208d2e783f963b4befb96c3d4ee",
+      "before_sha256": "f9c2d36221dbb7179e13c77db87ff1366d7232a1817d70455266b038547ce8a1"
+    },
+    {
+      "file": "research/qualification/hf-publication-ponytail-review-2026-11-22.md",
+      "tables": 2,
+      "passed": 2,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 10,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "afc3f6755fe8f32d2f321294cb3aaac1c8a01a2e10bbb5d94f655f4b94564345"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 8,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "7c9be8dc23ef42b9f4eb8d8b65966bd53c654d4dc9d6fef033f1f97619c3e890"
+        }
+      ],
+      "candidate_sha256": "3972548aa867b4e74e63defa6737d537e44b909bc355cd1e288e518381b41608",
+      "before_sha256": "54574ddecd35b78f67d6f9df7467f6e92ac8ac21f34f747600476bbd3c5e7831"
+    },
+    {
+      "file": "research/qualification/hf-trusted-publisher-2026-12-08/README.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 9,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "1a34a650fb8a0371250dc36aa37dfd3df9bd788cfa47381c4ef5ac136b41ce81"
+        }
+      ],
+      "candidate_sha256": "d7cac2da261e1c2a10671990038425c3f4762c1afab4213e1dac691e76c56fdb",
+      "before_sha256": "40e2d1f80d73a0c5732e6c045b02cf3aacd0ee18325ac98e677b54db1a3ac359"
+    },
+    {
+      "file": "research/qualification/hgnc-context-2026-11-25.md",
+      "tables": 3,
+      "passed": 3,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 2,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "1fce91d7754227e6ab36b2e84185d4c16ba69be30dbdf2fbee0c198b3536fc8c"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 5,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "bbfa80dcee7826a3495307d1beaee2b90639fcacbb3b10353f2f380c58b5cbf3"
+        },
+        {
+          "original_table_index": 2,
+          "rows": 3,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "96788697498fc2112a55a47600ccaa90dd46675a00b6ac81142cd37d599dd2d2"
+        }
+      ],
+      "candidate_sha256": "442dd4bcba7aba7c5de4b08e20847246c34f701746e9116738b4fd8177adb710",
+      "before_sha256": "8ac93f0fbf56b550cf21753fc1d229a4586c243540c98980e4cef3e2b8cdeac3"
+    },
+    {
+      "file": "research/qualification/initial-source-receipt.md",
+      "tables": 2,
+      "passed": 2,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 3,
+          "columns": 5,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "1eba7b3931a7ea37adcf20d0e2f3023789ad48e9eb649715d82a2384961771e8"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 3,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "a3dd449c5bce7ef9dbfe63a640c5e2956b0a6eb6dc82e15e475b453138a1023e"
+        }
+      ],
+      "candidate_sha256": "375d01beb56039834fd3721e73c0f0f602ea157a78f541d5720661af910801eb",
+      "before_sha256": "5c4a67507f2a5ae8203dc4a6abbe157cc85cefe47ff90f00e6d21a177fe320d0"
+    },
+    {
+      "file": "research/qualification/lysosomal-followup-receipt-2026-12-05.md",
+      "tables": 2,
+      "passed": 2,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 7,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "b8db592f0adbfee4f5a728d61cf9539def6123956d7bfe6cbb3e80a86988f063"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 12,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "29b4f58766d243baf70a4fe57c49ab14ec5b0e7592ca9eba29074c801a858cc7"
+        }
+      ],
+      "candidate_sha256": "871e649b36294beaab260c842ff7a1a805b42bae85978ccfdecd06354dac2ce3",
+      "before_sha256": "735775808dcc28b84a8189dad299f3cc0d5af6f2e07ebfae021660c39b61d8e8"
+    },
+    {
+      "file": "research/qualification/lysosomal-non-geo-screen-2026-12-05.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 8,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "e898713f67128dadc2f1f953bc51702110f90552ad7d265fd141e748d382cbdc"
+        }
+      ],
+      "candidate_sha256": "f907abdc2cc0612e8a6c0aad83d11c555af5e27608a67b0c23393e29878a66f7",
+      "before_sha256": "371f3004e87a3708fd18cff68689196d5e66d9e464a963910d78ab2e244348f9"
+    },
+    {
+      "file": "research/qualification/lysosomal-primary-screen-2026-12-05.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 10,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "b47b46359242f33e45d1fced61b11d8259ba63bc963821497d7baac9c7c330fb"
+        }
+      ],
+      "candidate_sha256": "e40a540c43b3b06b27f8c29f3616d4e5738a6d6c77c70260e505fe18f8becefc",
+      "before_sha256": "1959291d81c167fa6bbe57c87a83c0a253cb30fb20363541046b300aeb038e7d"
+    },
+    {
+      "file": "research/qualification/merged-branch-maintenance-2026-11-24.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 2,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "46b636ba7c79c4ace0e664964b2070a5265ce58eafdee663fdcd65c684765c10"
+        }
+      ],
+      "candidate_sha256": "8ec9b8d2c117d8999218c87ce67db7997dc307fa3d6c5e02222401593b5960ec",
+      "before_sha256": "e02cb847f1ba1c1ba8229e56c831db8e27795d5d8a5b632761b4b304729f5190"
+    },
+    {
+      "file": "research/qualification/native-hooks-2026-11-23.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 3,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "4479ba5725d2d6d464682bd8b8874c5d0936bf4f0b12c64e273a541eb0277f12"
+        }
+      ],
+      "candidate_sha256": "eb8865f39389768ad0f039800f59391d05101fe4a69d750fb96c9f0206b632f4",
+      "before_sha256": "0648ca2e6225279239895ce48448dac5c7c2fa5d475ebeec373e3260aeae4de4"
+    },
+    {
+      "file": "research/qualification/native-method-next-execution-2026-12-08.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 4,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "1c502336b552363433f5c7d44b4f1ce34bf3f02acdac6814637df33c2e1b292d"
+        }
+      ],
+      "candidate_sha256": "81cb4f297405ed852f9507d307b5ae9e8b33c886e167319082d1e4fef217b729",
+      "before_sha256": "72cddd1c57054013a68a20293a0da60f6e23c99a6e52b7e4056b7d73083be6f1"
+    },
+    {
+      "file": "research/qualification/non-r-methylation-backends-2026-12-08.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 9,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "3e2d5bffd50b5f9232e47a980585f185344b45f5f01bd5039c55a3d0cc5884c9"
+        }
+      ],
+      "candidate_sha256": "413c1b5c808e6ea61974afd15ed792566953a19d6492c3c32d87e604b329f131",
+      "before_sha256": "dbb4a64bfccb950f327a86cd88cf35887dda23e9e8bac2d542eed7b79d3b5f1e"
+    },
+    {
+      "file": "research/qualification/ontology-context-2026-11-24.md",
+      "tables": 5,
+      "passed": 5,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 3,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "68f47609726baeb4534eb7744c21d78162b111f2fc3a4a09c8ff06e70b0a3053"
+        },
+        {
+          "original_table_index": 1,
+          "matched": true,
+          "mode": "unchanged_table",
+          "rows": 9,
+          "columns": 3
+        },
+        {
+          "original_table_index": 2,
+          "rows": 13,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "55bd91a4aeeefd887abbbab516a2508426e458836008bd4802904a990c31ca35"
+        },
+        {
+          "original_table_index": 3,
+          "rows": 3,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "c53afcecd16f46803d0b9c013c174a39c5d3933bb345ad35e96bb8a1bdaa775b"
+        },
+        {
+          "original_table_index": 4,
+          "rows": 4,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            3
+          ],
+          "independent_semantic_sha256": "22ffbb970c22aec7a5399258ff0133f1e11b49a005e740fc1b7e063eebd2d082"
+        }
+      ],
+      "candidate_sha256": "64126add8d442e572075304431b436a83e5f67eaa6bff28c4de740f0c4c5c662",
+      "before_sha256": "64586b3136fe952fc834fb394cda036dd6f9462b468cfcf06f207426d36ec17e"
+    },
+    {
+      "file": "research/qualification/ontology-source-receipt.md",
+      "tables": 2,
+      "passed": 2,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 3,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "a7b2d8493122529b1b80ce0429b0bfd660f69e7038ba81ed70264b932669ee30"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 5,
+          "columns": 5,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "12e2b4d2aceb512b5b36541a771df27b53706992d52089753485a54b3592789f"
+        }
+      ],
+      "candidate_sha256": "8a4e5c7b6d6ceca945e23ca6b547e69ea418c5b536ac6c65ae3e7c676b49ffbd",
+      "before_sha256": "ca543631f24a6dadc6008ea60d773fa427cbe25cefd600dfbfdfb9e232e8c117"
+    },
+    {
+      "file": "research/qualification/paired-calibration-review-2026-11-22.md",
+      "tables": 2,
+      "passed": 2,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 7,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "57657b013a84505b8f1ecea348796ea3436f0f6d471fe68f67ac3fdf7a9ec8a3"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 3,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            3
+          ],
+          "independent_semantic_sha256": "3124587ec46b2281e5f7f505bb2e53aa73b4dc834fa0257f5a89987b7fa14496"
+        }
+      ],
+      "candidate_sha256": "2b37e47c6439ab2413c9f4e91adf3005543f101722dfd3490ad21ddf27564646",
+      "before_sha256": "4b67d632a8b1763779bc832f419d4c81ea402985af4f61417642c7a7b8fccfeb"
+    },
+    {
+      "file": "research/qualification/pr189-independent-review-v2-2026-12-10.md",
+      "tables": 3,
+      "passed": 3,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 4,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "57bb54f669117cb5b50aa1c8e8f62b211bcc3e09cd4080ba11442d5fcc7a52db"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 7,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "68256406fc0560c47002b04f51ad0e2ad37befb4396f1c318c5982e535f4e8ca"
+        },
+        {
+          "original_table_index": 2,
+          "rows": 6,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "34fa184b975835087b9606b138d87723f5ae66289d09bb73ccf8a1ce2ced288b"
+        }
+      ],
+      "candidate_sha256": "814ae82b938212c97fc7159cc12a30fdbd57ac64fe050f4797958d5e5b957f5e",
+      "before_sha256": "30832ec8516f02c481b73d3a0c475429085a7e812fed9cb330665f586213af00"
+    },
+    {
+      "file": "research/qualification/repository-hub-assurance-2026-12-09.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 6,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "71a873e4e6b488bab2015e6c0852c64d56848a612bbd748f5b01b943fc95c0ee"
+        }
+      ],
+      "candidate_sha256": "a16c9f6d82a037ec758dad047b34d916e7f1bc90e9bfbd3aaa2df622e044ccbc",
+      "before_sha256": "c6839eca84c957fb3e18797e22f6d8d64db5d12d3f22f97c7d13f3ac0446b1cd"
+    },
+    {
+      "file": "research/qualification/research-program-readiness-2026-12-08.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 10,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "240dbb7b3f88b8ca4593fb677bd9f17b941bc28f33301c525b4ff477005bab84"
+        }
+      ],
+      "candidate_sha256": "37f1d5691833931bdbef4157da73fd48ddcfb640b620982fe5739445f170601d",
+      "before_sha256": "6775cb3b60c08e4d2da2480574465139b03d296feb8bc34367e3f3bbd842784a"
+    },
+    {
+      "file": "research/qualification/rust-backend-search-2026-11-22.md",
+      "tables": 2,
+      "passed": 2,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 9,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "b7f0c5d99fdeea6b8c611b0c57c40d73871997850bf933da5642de1d2658a3e9"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 6,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "18d56b2f2642c5d6fddd5ea6e795b53edd5caa59fb384bd53fc54e2e7185be50"
+        }
+      ],
+      "candidate_sha256": "8231a39625c8f9fbfa2c43a60bb140a37dab42c975b12e40f7355df0e1825ffb",
+      "before_sha256": "fee8104798d615e2807c7c76356eec4f2de437a860808369316e7bfc88087cd5"
+    },
+    {
+      "file": "research/qualification/sesame-rs-exchange-candidate/README.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 7,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "9d93e30bd9e01951dbf222fe99df71954dd583f4166b8e046909dc29bac3f433"
+        }
+      ],
+      "candidate_sha256": "9d244aec033a612d41a8ab5871b486dc808b181ccfb25eff540b4341d0017214",
+      "before_sha256": "19c931f86fa0e57df65e93875fa5fc1b35fede50dd555876c090472e203d0f26"
+    },
+    {
+      "file": "research/qualification/setup-receipt.md",
+      "tables": 2,
+      "passed": 2,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 11,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "65cc178b575f15a1d748d6892f49f606a92532263a4cb4a87a43af96c48d4a0f"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 6,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "01a632d014dbce813237285bd376783977576ca90177510ff4e62af138e9e664"
+        }
+      ],
+      "candidate_sha256": "7c6fa27a686a16b0e5224066c8281a317d8c56893738fdb6affb57256fed8132",
+      "before_sha256": "05156807095c6917cabc3cd2b421ddf43e6a0adf9dd422e1363964a2f7e8cf41"
+    },
+    {
+      "file": "research/qualification/strict-ci-2026-11-22.md",
+      "tables": 3,
+      "passed": 3,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 11,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "4bee4dbfa6f1eee17ec3bb5822f4cf5c2c2746c1f9fa79cb00493c8cd59ba1a4"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 4,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "ad216ecd0f53a39e0421eb47a5923050e252216d58a646c1863fb76f5a037a8a"
+        },
+        {
+          "original_table_index": 2,
+          "rows": 8,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "cbea21d825e653b7576ad724326c2b722b95b07d81ed761ea73294b1520e1ddb"
+        }
+      ],
+      "candidate_sha256": "cadd863b29d4d50b06b3fa6a068712c1c2750a2f3356f6694caca2724e5b6ef1",
+      "before_sha256": "047c02a47f60dd900b5f967b2f45c9354e9a57d77071588c102b576c0edc2365"
+    },
+    {
+      "file": "research/qualification/t01-cohort-resolution-2026-12-08.md",
+      "tables": 2,
+      "passed": 2,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 3,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "ca731239f22143d8a30faa076f57c9ff9d651518b003260eac1d374e372bff8f"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 2,
+          "columns": 6,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "9eaf6e535bd4b3bd1f5d7c9d04e7b9f00a64f435d4c16cd64d2d279b691d4f2a"
+        }
+      ],
+      "candidate_sha256": "9a3eb7f9660be884f618328f11516deb8110541b689c599c8273a629429fdb80",
+      "before_sha256": "dc7301ee219879a070b4db05870b3d0533ede4204dbb62652ecb583b995e79af"
+    },
+    {
+      "file": "research/qualification/t01-identity-covariates-2026-11-23.md",
+      "tables": 9,
+      "passed": 9,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 8,
+          "columns": 7,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "ae2939e787345baa99bbdd1f6649c622115d8b2ee64e57b6756988d91f1c2e8f"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 3,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "07147b2ac68073ac752ad44df7b926412159b4163c95ce42eb97150a333bcc45"
+        },
+        {
+          "original_table_index": 2,
+          "rows": 4,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "1d6cd6df256e97a726fb1eb11634cfabdef0cbc68b3ab6a2d9eed1e5a16742b8"
+        },
+        {
+          "original_table_index": 3,
+          "rows": 6,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            3
+          ],
+          "independent_semantic_sha256": "3dcdc34126d316781eef730b318f4333584779cad9ef81941c24d3108192e022"
+        },
+        {
+          "original_table_index": 4,
+          "rows": 6,
+          "columns": 7,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            4
+          ],
+          "independent_semantic_sha256": "96591ccabd4fdc1561626913519318a068ea92988fe2af6090ec0e3063b4e944"
+        },
+        {
+          "original_table_index": 5,
+          "rows": 2,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            5
+          ],
+          "independent_semantic_sha256": "ca4e9d7e74e96c580bd96684da77cb8c505ab682036adbf0952f9060cc3ca535"
+        },
+        {
+          "original_table_index": 6,
+          "matched": true,
+          "mode": "unchanged_table",
+          "rows": 5,
+          "columns": 2
+        },
+        {
+          "original_table_index": 7,
+          "rows": 2,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            6
+          ],
+          "independent_semantic_sha256": "92efb09e509da24aa313000e19dad94cce8d115007c0de4b2b21db007f5d8605"
+        },
+        {
+          "original_table_index": 8,
+          "rows": 3,
+          "columns": 7,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            7
+          ],
+          "independent_semantic_sha256": "4c304a14ca4efa80e7191f8768fdcacf0d547ebc6a969b054b2790140aea3d86"
+        }
+      ],
+      "candidate_sha256": "acd399fbd3ffb7272ae0d9c0500846f6b1d917594f02f0c30477cd356d4c27c2",
+      "before_sha256": "b12e5f2cf24d98d267e02161e5fdf2d8de6255e74fdd4150d3c4f68841e85ac3"
+    },
+    {
+      "file": "research/qualification/t01-molecular-decision.md",
+      "tables": 2,
+      "passed": 2,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 4,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "2d21413bd80282f888f11a396c60d335c556ae96977b981c3fb48b40cb7c16ed"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 2,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "a8bb1704c030eaab1b59a6299981095b759401ff43fc8839fd0cdc3f732bbe1f"
+        }
+      ],
+      "candidate_sha256": "5328cc660ac0aea112ecec90cdb354d2f87228bcf8c8088c9a5aa913c476a87d",
+      "before_sha256": "d13833dda020c525ea31e1e90e9d17aaa662a3845d02b2f1880e2794e82a83f9"
+    },
+    {
+      "file": "research/qualification/t01-sample-contract-2026-11-22.md",
+      "tables": 3,
+      "passed": 3,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 3,
+          "columns": 5,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "049bdaf22a66551ea81c271cd41618e52ed34c09a4875e902966e5d54901d242"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 7,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "b3cc0b72c2c566b54c3e853ba463b49870b7f7001a193918d960cbf8f5cd78e7"
+        },
+        {
+          "original_table_index": 2,
+          "rows": 3,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "ef4fa76376ff506a198dc92921306b1af339a4601e23aea68846fe88800ad75e"
+        }
+      ],
+      "candidate_sha256": "92099cfbf28a186c64bf418c24c857242e8e759e1e3b92caa7c9fac4fa93709e",
+      "before_sha256": "1b81759448c23174528634df38e5973a1bc0abdc1a7159e8399d89e48404368a"
+    },
+    {
+      "file": "research/qualification/t02-age-qc-panel-2026-12-08.md",
+      "tables": 3,
+      "passed": 3,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 6,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "d0d010118f8a40e7ac8c1d04846291346ea3995c5073eaaff831c80d6c3acbaf"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 6,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "82d623f744d62d7b5855f1b9653427ac6b4bd57989d931d53a1e911c5534a39e"
+        },
+        {
+          "original_table_index": 2,
+          "rows": 8,
+          "columns": 7,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            3
+          ],
+          "independent_semantic_sha256": "8d288ccdc781717ebeac9b3ab46b5d24535aca9282d70c732a2559b41ed8086f"
+        }
+      ],
+      "candidate_sha256": "09b30c80a297e70ff24a6b1c3be80ad03da8e63c0941164b4e62d9484959cb28",
+      "before_sha256": "4cab5a1da1a7684e8484e8c711f880359cc1c233836d707e3a77274dd6a29a6b"
+    },
+    {
+      "file": "research/qualification/t02-kabuki-additional-methylation-sources-2026-12-08.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 9,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "4ee3f67b3cec16ec6decf01cd8978b2c8cbd80e0e794959d68555e57b9df4040"
+        }
+      ],
+      "candidate_sha256": "a01a0b34ee2db97bb734b4a897986ab81ddec51f2ee764f2330c404c5589396b",
+      "before_sha256": "569c9d643282d7e21eac2b6504b7710cbcef8cd92d2547497ff2864a06c2bd2b"
+    },
+    {
+      "file": "research/qualification/t02-qc-admission-handoff-2026-12-05.md",
+      "tables": 4,
+      "passed": 4,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 7,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "b99021020e4d67639aedef43ac3ee538364ef6a6466ef8c19a591e3cf28eb4d9"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 3,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "edd4b8efa5903c4497c4ab23e516b5910f99d4b81d17dd74de948f49a6d65408"
+        },
+        {
+          "original_table_index": 2,
+          "matched": true,
+          "mode": "unchanged_table",
+          "rows": 6,
+          "columns": 3
+        },
+        {
+          "original_table_index": 3,
+          "rows": 6,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "09ca4ae3810fb9187d93c568c956276617d970ab5e295a78d7d3c4425b5d0986"
+        }
+      ],
+      "candidate_sha256": "c859ad475eca2d5ed2769f41102c14ad4062cd710999a541c0c4419729c6e73c",
+      "before_sha256": "041ffb2429c53d5a5fba4a0a2da0ad0971dd115b827ae12602f7ece7ac19fd9f"
+    },
+    {
+      "file": "research/qualification/t02-replication-route-2026-12-05.md",
+      "tables": 2,
+      "passed": 2,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 5,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "919adc7a72e284366abeadf4d1ed8e2c0138456cc78be19cd0f61fb9f7ee6c61"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 3,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "a88b07b07f2e7991f165c1ba5fb39d4c10ee3549432e427b865a312930318f6e"
+        }
+      ],
+      "candidate_sha256": "2f83af6ba79ba41d10e99cc803ac16fa983ff8c37e66fa09b75fd60cc4da0daf",
+      "before_sha256": "4c03029a625a2fd555e7d5743431788a913fc2cf490ea5955af04b2cf3b37c3b"
+    },
+    {
+      "file": "research/qualification/t06-hf-reuse-2026-12-06.md",
+      "tables": 3,
+      "passed": 3,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 7,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "a5b751651d366b718dbe667848549f4f531d8f98ed7d64c45644f965dab9d795"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 2,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "a759c52e72ca0fa0b93a5ec8a222fb914579a9600117b846ef7ad9f808143f1d"
+        },
+        {
+          "original_table_index": 2,
+          "rows": 6,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "0177ab33b85415f75ea455ac0cd197f56291c98d59f39e17507685bb1207fd4d"
+        }
+      ],
+      "candidate_sha256": "1c7d37c2c78fee8bf87861bb0c1a6c3cad79793d367734f1f16764b72184b003",
+      "before_sha256": "82c3c61c097142feb43797a2175484b0c74156ea66249fef80135db380832380"
+    },
+    {
+      "file": "research/qualification/t06-primary-pgx-replay-2026-12-06.md",
+      "tables": 3,
+      "passed": 3,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 3,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "dae61a58bd6d71355c3ae9ba15a4994e85e4e29026bd4a4144fc03536d817a9f"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 4,
+          "columns": 6,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "44714476a32e5c695145b5f8a180a6279134475a070e67164a87efcd37863cb3"
+        },
+        {
+          "original_table_index": 2,
+          "rows": 4,
+          "columns": 5,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "b95ffc93ef4dbf34176fd48d07a4b956fa256f42eb159dbc36f698eb89e445c8"
+        }
+      ],
+      "candidate_sha256": "ba45b5df1af75ed54cc1dae67fe8d0df90e704837cdc3f9a31264a70d6ecaa40",
+      "before_sha256": "a71eeda0fd18cdd84dba0d88cc27f1e0eed5d3f21c301a251b93ce9b91748679"
+    },
+    {
+      "file": "research/qualification/t07-cohort-native-qc-2026-12-09.md",
+      "tables": 3,
+      "passed": 3,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 7,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "38ed2c510fd22c6f2a7081ce3b8b97c01d0946a6709fcd3dc19174d290ad53e7"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 3,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "13bac81caf8aa4127924989fad9bed1059c015fa856917b962da99668a515ea2"
+        },
+        {
+          "original_table_index": 2,
+          "rows": 4,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "3cd10e951e083f7e47cc31b0f2f362b6678d2893e847813ca74adaa718afd769"
+        }
+      ],
+      "candidate_sha256": "aa6a2c60600fba621b2e3ef6688c19d440f755ca7e638d8e5dd00c3f2022ed3c",
+      "before_sha256": "e4839cdb5c09a682211196dabe911b1b04d9c4bf70e9d9ccaaa436b864a07639"
+    },
+    {
+      "file": "research/qualification/t07-methylaid-comparator-2026-12-05.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 5,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "dd03f81b21dcb53e6f0245978e501887ebbae1e9176e6dce3978f1cd993a356d"
+        }
+      ],
+      "candidate_sha256": "a5a9c2e32a5f6db7c409f588d6d1898a095e546936f67f9a7fa16b673b3a2619",
+      "before_sha256": "51677c0988823109035bb0fd3565cb6ed98c0f18cf0eb760a4deb0c155f25678"
+    },
+    {
+      "file": "research/qualification/t07-native-named-scale-2026-12-05.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 4,
+          "columns": 5,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "85f949f410da14ad00b18d39d44a6b8f735b185e40beb97abefc4e6df295518c"
+        }
+      ],
+      "candidate_sha256": "7f931c89b2e7372a51d31b4743badc0016d90d1df5e621764aebf6ad7ce16531",
+      "before_sha256": "d20a67f20a92ad643bc299bf1d3efee9aa516385395ec10eb097d10a798e7219"
+    },
+    {
+      "file": "research/qualification/t07-native-qc-2026-11-23.md",
+      "tables": 2,
+      "passed": 2,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 10,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "ac30a1223a9367836c82de28e904125901469d22e5509bb99f3a767c48b28f32"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 5,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "1895627682e6289ec88ca15634a727147c4ff88a47585f83e31fd860d22b2c68"
+        }
+      ],
+      "candidate_sha256": "4e66654134d3954cf9331964e03800b04e81026212ecba4e94cdc274233745dd",
+      "before_sha256": "6e617124a5d723b60513905265bb827f1f5d7caacdd75a1eeb6d7b092f5fc998"
+    },
+    {
+      "file": "research/qualification/t07-native-qc-receiving-2026-12-05.md",
+      "tables": 2,
+      "passed": 2,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 4,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "b6e946ba0ae8868ec8a5d1dba55b6e4384aca38f5a1e0580b72b836c14593994"
+        },
+        {
+          "original_table_index": 1,
+          "matched": true,
+          "mode": "unchanged_table",
+          "rows": 6,
+          "columns": 2
+        }
+      ],
+      "candidate_sha256": "83f7614bedf046156c08b0e83d8101087217926e270268fdb74411572c4746ad",
+      "before_sha256": "393c97b0832d871b02e9be42abda40154f67b2273f0b6e0cfa00d1de52e7dc91"
+    },
+    {
+      "file": "research/qualification/t07-preprocessing-2026-11-23.md",
+      "tables": 3,
+      "passed": 3,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 7,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "20014993956e7033ce0b345712a9719b079ab4d9784aad761100c10b485d3e3a"
+        },
+        {
+          "original_table_index": 1,
+          "matched": true,
+          "mode": "unchanged_table",
+          "rows": 4,
+          "columns": 6
+        },
+        {
+          "original_table_index": 2,
+          "rows": 2,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "960557b813cbc5cf9db9e882783d96750e1ac1718f0d17abb1a18c68951a4529"
+        }
+      ],
+      "candidate_sha256": "fe526a85114f545734c9f31f3e7d6acd5c07b1610fc1a1ca3a1afe8acbadda7d",
+      "before_sha256": "e25e0a4fd9d53290224c3730eb73e5ad8053945c130895562fb7081113c2687a"
+    },
+    {
+      "file": "research/qualification/t07-qc-2026-11-23.md",
+      "tables": 4,
+      "passed": 4,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 8,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "6efad0b28782794885e6dea893d32e6c61e61329d371944f8ef61e0a0d6ef794"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 7,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "14b4cf79af66eb039c16140a0c7f1df5545092c209c990cddff3a85d7a6b8a98"
+        },
+        {
+          "original_table_index": 2,
+          "matched": true,
+          "mode": "unchanged_table",
+          "rows": 4,
+          "columns": 3
+        },
+        {
+          "original_table_index": 3,
+          "rows": 2,
+          "columns": 5,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "1f3e1f54875e99b1e858541b3c09523b89d9ce67c78a5757c1cb55a6c8fe0b45"
+        }
+      ],
+      "candidate_sha256": "c8813ed398b4605fc609d337aa0ba3b86d0825744ebbdd1c115ff9c7ce745cce",
+      "before_sha256": "76cbfb5e9d392f7709e94a4fe0ea595bbbbbfb4a91593037720f9a79437b3796"
+    },
+    {
+      "file": "research/qualification/t09-estate-schedule-2026-12-08.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 8,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "fdd0a47ae239c17ba6e1a8187cb43d6f74ae60891d9c262eadccfcd0113c1559"
+        }
+      ],
+      "candidate_sha256": "4b8b4ed43d4df31bbb0f87f30da360704cb1d184d3343ce9ed850a5b4311937d",
+      "before_sha256": "eea5654d4da682bbf35108b45795c031b172df04f02f6fed556fc6105f413af3"
+    },
+    {
+      "file": "research/qualification/v01-annotation-reference-sources-2026-12-06.md",
+      "tables": 3,
+      "passed": 3,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 5,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "3dbe1ef18533cca57fffbeb076618d676fc182310d31db229814fd561502474a"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 10,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "2a8d2b12751830840d2da3f9de032b5d4f16355c71a10c3ed39ebf16b9676911"
+        },
+        {
+          "original_table_index": 2,
+          "matched": true,
+          "mode": "unchanged_table",
+          "rows": 3,
+          "columns": 3
+        }
+      ],
+      "candidate_sha256": "f7bb3e689165ec87fcb6b6440590f7073371b31553d51046b7628ad9b85aa0ca",
+      "before_sha256": "032a41330571368f4214969afefb32391fa5a1da3eac7ea5bdd7a825c305da3b"
+    },
+    {
+      "file": "research/qualification/v01-source-metadata-qc-2026-11-27.md",
+      "tables": 2,
+      "passed": 2,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 9,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "2babd56fbcaa8176eaa288b2b7bf6e0acefcc2c9370e358b222a94fb962635d7"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 7,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "b24bce12a894e30a28dc89175afb6902103c36b88fb8d2f2d319fca80bdbfbf8"
+        }
+      ],
+      "candidate_sha256": "70d12e015638909aaa8b719eb3ab5a9b9e67682448797a26b0364003181ad6f5",
+      "before_sha256": "fa43a85bb7274481e26d55c7a486a80d785ab8aa9eac2865e74ac68e64539bd8"
+    },
+    {
+      "file": "research/qualification/v02-provenance-reconciliation-2026-11-29.md",
+      "tables": 2,
+      "passed": 2,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 2,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "17d065a79eb702e46e953eb9c626eaf8c3a8caf210e9bb5f279784cccf0c75e0"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 3,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "6c0c291db219355ff149f3952635f8d70365672c18f3ca3f6546a765032247bc"
+        }
+      ],
+      "candidate_sha256": "c55742afc6efc8302797dd04e2386bb5d912753ab2b319782205939e5a674f19",
+      "before_sha256": "a530281a4d3db80293bf58a5e2d3f67831b84bbfc059c02261561eebe87ad921"
+    },
+    {
+      "file": "research/qualification/v02-taxonomic-reconciliation-2026-11-30.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 3,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "b54af1c8d829a470d79a4a553855d9641bf4acd3fea640b2f42907e3ebb50fdf"
+        }
+      ],
+      "candidate_sha256": "66646d49b00e613869d2555da50111e1fdf485b6e586802c55e336b56e8555e3",
+      "before_sha256": "6d911587b9e6bc3599090b023c4fbc682ddcea48dc24b67ef0f210a4d4a37d6b"
+    },
+    {
+      "file": "research/qualification/wave5-agentic-review-v2-2026-12-10.md",
+      "tables": 3,
+      "passed": 3,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 2,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "71134708e52760b21572c3616b738a02f39f12b0e1e6fe6e049c576e8f664476"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 7,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "1705960a9f7f56327058b7bd251df17470201c8ca067b1fa410fa1b181fa1150"
+        },
+        {
+          "original_table_index": 2,
+          "rows": 3,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "8289164739c7bbd4ec70e8d07e06844f75f215d286aaf22a71b1de81326e46f8"
+        }
+      ],
+      "candidate_sha256": "bb0bcfeca866c39b35e3452befa52484c1dcea06befd3b78a88314d652365d21",
+      "before_sha256": "19935c30a6dd47283f9bda742c86e671f846e3004e165cb51d38fe29f0e584d4"
+    },
+    {
+      "file": "research/repository-integration.md",
+      "tables": 2,
+      "passed": 2,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 3,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "7f534f4ad035d602d7a5aedddaef8d71ad7b0ff1ca13840a929d5b6fe2c442c8"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 7,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "30e3aebbd5ca28b8e0a158b7f0c58fe2ef9989cb4c88c5e0a0ace4441b0b8cc9"
+        }
+      ],
+      "candidate_sha256": "f5f9fb63d9abec260772e32f64e8ca7a0ecdf66ff0c140101df6c1017e2ed179",
+      "before_sha256": "07fea6e72aa39e8fe63c132b29f7ae62802ad15aa4d9a3c9127b88bfe7b932fe"
+    },
+    {
+      "file": "research/resources-hosting-reuse.md",
+      "tables": 3,
+      "passed": 3,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 3,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "da12189efbedccbdba3ffdf8c0b57f2d054f8cc6a1737e844b0436d536f8366d"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 8,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "712f0110aae8fad452dc356254799b53eb763b0db839830a562f46bbced52b7a"
+        },
+        {
+          "original_table_index": 2,
+          "rows": 19,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "e6733336259d4a72f87dbd8be384891796c8e5cdd86cf2a6fa482173c9500468"
+        }
+      ],
+      "candidate_sha256": "aaeb8268d3b62cb81b994626b2ff6129091ebee8aff17cae9c733efd76efd921",
+      "before_sha256": "63c444e2585f32c4a686fa8ad87a3af9aeb8ad94661ef9ed7aa68d19410e0fe0"
+    },
+    {
+      "file": "research/rust-candidate-audit.md",
+      "tables": 6,
+      "passed": 6,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 7,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "a73124308e05d53b26343ea53776cdd663cd7bbe8d734044b543b43ca6ab0ede"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 4,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "2103b8ad3fcb7336429d2c3ed4a27b0c394a3d16933c1c09c1f83207fc787549"
+        },
+        {
+          "original_table_index": 2,
+          "rows": 7,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            3
+          ],
+          "independent_semantic_sha256": "365e229643a2008d6ae7aca768a416f8c90a085daed89ce860d326f20ccae39a"
+        },
+        {
+          "original_table_index": 3,
+          "rows": 7,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            4
+          ],
+          "independent_semantic_sha256": "3c1f074740f4a681d8a23f4a9511f24b4976ba744ac8ee45ece426b11364ec39"
+        },
+        {
+          "original_table_index": 4,
+          "rows": 13,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            6
+          ],
+          "independent_semantic_sha256": "8985eed37d05ebfd191f4f91cdb09c0c4587e1d74d5cf17debf563aa795681a4"
+        },
+        {
+          "original_table_index": 5,
+          "rows": 6,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            7
+          ],
+          "independent_semantic_sha256": "250c154427655f1b943cb18e83d42742e910100adc3a9cf675a5cc06c4c0cae5"
+        }
+      ],
+      "candidate_sha256": "abece331c4558bb98b924128d49cd7a4ad157d24bb69693208bd41f13132021b",
+      "before_sha256": "66ffa348e1ed98db833342c6e7257d0db38dd13804f6a556f188eb67f7238a12"
+    },
+    {
+      "file": "research/rust-port-roadmap.md",
+      "tables": 4,
+      "passed": 4,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 7,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "8dab3b09b2ff1cb35ae661da70326f95e552679dc8dbcbad92e6f3fb3afb0e23"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 5,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "05390b938c0dd9895892b4dc0eceac1634a1b1bb31b576171a6dd99407dfca84"
+        },
+        {
+          "original_table_index": 2,
+          "rows": 4,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "7ffc7d8f915b925e8099e52f475d58d38b7f7463c85da72f2439a7b8f8e3c84a"
+        },
+        {
+          "original_table_index": 3,
+          "rows": 6,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            4
+          ],
+          "independent_semantic_sha256": "07d62fa279367ebc663ecaafb764ddb7a2765a57047fbe1dbbd9e59b6e688995"
+        }
+      ],
+      "candidate_sha256": "8111cf471ec05ffcaeedb98311129151bce2bdef36bbf143d0431edf3ce615b2",
+      "before_sha256": "b829624b326924bb4edc8a0b9162bf58570b5edfa8d8de401be4c30249d641fb"
+    },
+    {
+      "file": "research/sesame-rs-roadmap.md",
+      "tables": 3,
+      "passed": 3,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 8,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "4aa61cc1a4562d3a66601392d4c82f9859611cc9c98ada00a412a87a336d05c2"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 5,
+          "columns": 3,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "adadba046e9e74b2cc10107e98e15ab1791983a054ebe8c4c5aeee868d058ebd"
+        },
+        {
+          "original_table_index": 2,
+          "rows": 5,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "acdefee1d56af5fe007dc45e662caf93c719738b3e468aae8928abdb4e02e724"
+        }
+      ],
+      "candidate_sha256": "26f508cddfde6692c1a5b6ab8e1ec4274165f7fbaaeb422c26c5cd8f4cab1d2c",
+      "before_sha256": "96941640c460376a6f53e38519e74ff983918c92f2a99d682b92f123b5bbe455"
+    },
+    {
+      "file": "research/source-access-ethics.md",
+      "tables": 1,
+      "passed": 1,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 18,
+          "columns": 4,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            1
+          ],
+          "independent_semantic_sha256": "c63e90bddd3a16a1429ec2326b7ebf3094b5deede6dd4fa3874d06bfba116ae8"
+        }
+      ],
+      "candidate_sha256": "90b82ad318df1318086aa0b122060c85da576cefe79c13b5f1785238908c270a",
+      "before_sha256": "5e5135ad25cbe7c997a3dd4f208e3c73f98eea69717ddf41ddf93e3bb3b541f4"
+    },
+    {
+      "file": "tools/catalogue/README.md",
+      "tables": 2,
+      "passed": 2,
+      "results": [
+        {
+          "original_table_index": 0,
+          "rows": 5,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            0
+          ],
+          "independent_semantic_sha256": "f74369619ecfed99ec82657e0a933cb363b91309a8054eb7f52b4629e356fd8f"
+        },
+        {
+          "original_table_index": 1,
+          "rows": 6,
+          "columns": 2,
+          "mode": "labelled_record",
+          "matched": true,
+          "candidate_record_lists": [
+            2
+          ],
+          "independent_semantic_sha256": "976d3239a26ea0979affd1ecd77530aed1091d5b672e89347cf66ea6f297bece"
+        }
+      ],
+      "candidate_sha256": "067530961c990726439e692003ed6b781bb30342d22304edf7b0b06a9e738227",
+      "before_sha256": "7827a9c0b13592a6af740d2929f251809f18f4ef2c04f5ebc886baf2fc770f39"
+    }
+  ],
+  "converted": 260,
+  "reviewer_source_sha256": "3e97e81d4aaad7285f6f353b1a52209c8e3bb051981c545efc8835721053af3e"
+}

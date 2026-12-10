@@ -34,15 +34,48 @@ case/control, sex, age, chip or study covariates. It reuses the calls in the
 [accepted MethylAid comparator](../../scripts/tests/test_native_methylaid_qc.R)
 and [corrected native reference](../../scripts/tests/qualify_reference.R).
 
-| Boundary | Preserved rule |
-| --- | --- |
-| MethylAid | Native MU/OP/BS/HC/DP metrics and thresholds 10.50/11.75/12.75/13.25/0.95; equality flags. Detection estimator and denominator remain separate from SeSAMe. Any flag requires independent assay-only adjudication. |
-| SeSAMe controls | Remove only the deprecated controls attribute while preserving signals, masks, platform and order; verify canonical control addresses/types and raw joins, with finite negative controls before and after QCD. |
-| Native stages | Minimum beads 3, native recommended masks, QCD, pOOBAH with combined negative controls, then native noob with combined negative controls. |
-| Denominator | Exact sorted 408,966 eligible IDs, fixed before measurement validity; SHA-256 `1d413041ee2bee0666b42ccb0a50c5180a305a4684f1327559796ec67e5f2366`. No intersection-based shrinkage. |
-| Valid M | Finite interior beta, finite pOOBAH in [0, 0.05], and false nonmissing bead/processing masks. Invalid measurements retain NA M-values. |
-| Reasons | Preserve overlapping marginal reasons and the existing ordered exclusive attribution, using unmasked beta; exclusive counts plus valid measurements reconcile to the fixed denominator. |
-| Acceptance | Successful execution remains pending adjudication. Sample admission, scientific admission, disease effects and N1 remain false. The failed 95% combined usable-M rule is not reinstated as an admission rule. |
+1. Boundary: MethylAid
+
+   Preserved rule: Native MU/OP/BS/HC/DP metrics and thresholds
+   10.50/11.75/12.75/13.25/0.95; equality flags. Detection estimator and
+   denominator remain separate from SeSAMe. Any flag requires independent
+   assay-only adjudication.
+
+2. Boundary: SeSAMe controls
+
+   Preserved rule: Remove only the deprecated controls attribute while
+   preserving signals, masks, platform and order; verify canonical control
+   addresses/types and raw joins, with finite negative controls before and after
+   QCD.
+
+3. Boundary: Native stages
+
+   Preserved rule: Minimum beads 3, native recommended masks, QCD, pOOBAH with
+   combined negative controls, then native noob with combined negative controls.
+
+4. Boundary: Denominator
+
+   Preserved rule: Exact sorted 408,966 eligible IDs, fixed before measurement
+   validity; SHA-256
+   `1d413041ee2bee0666b42ccb0a50c5180a305a4684f1327559796ec67e5f2366`. No
+   intersection-based shrinkage.
+
+5. Boundary: Valid M
+
+   Preserved rule: Finite interior beta, finite pOOBAH in [0, 0.05], and false
+   nonmissing bead/processing masks. Invalid measurements retain NA M-values.
+
+6. Boundary: Reasons
+
+   Preserved rule: Preserve overlapping marginal reasons and the existing
+   ordered exclusive attribution, using unmasked beta; exclusive counts plus
+   valid measurements reconcile to the fixed denominator.
+
+7. Boundary: Acceptance
+
+   Preserved rule: Successful execution remains pending adjudication. Sample
+   admission, scientific admission, disease effects and N1 remain false. The
+   failed 95% combined usable-M rule is not reinstated as an admission rule.
 
 The address and recommended-mask serialized-RDS SHA-256 values remain
 `0c8ee2cb6305d5f4c9be1f3e31aeba432153d579cbf2349fba6e13dbe5c2fc71` and
@@ -199,11 +232,23 @@ is introduced.
 
 The frozen correction contains three implementation/test/workflow files:
 
-| File | Bytes | SHA-256 |
-| --- | ---: | --- |
-| `scripts/cohort_native_qc.py` | 20274 | `7ef70bf2bba3c5bb367e2906a80c37fab080fb9843fd3d850d3cf55556920815` |
-| `scripts/tests/test_cohort_native_qc.py` | 31338 | `b4fbe4dcc5eb6e03bc4a0eb6476d0a6249f57c5394757a340d3e5daeb33bef5a` |
-| `.github/workflows/native-reference.yml` | 10677 | `3bfb53af758b73c39aa876eb16dddfeec297b5593ad4bb4961053d8f2f8d52f4` |
+1. File: `scripts/cohort_native_qc.py`
+
+   Bytes: 20274
+
+   SHA-256: `7ef70bf2bba3c5bb367e2906a80c37fab080fb9843fd3d850d3cf55556920815`
+
+2. File: `scripts/tests/test_cohort_native_qc.py`
+
+   Bytes: 31338
+
+   SHA-256: `b4fbe4dcc5eb6e03bc4a0eb6476d0a6249f57c5394757a340d3e5daeb33bef5a`
+
+3. File: `.github/workflows/native-reference.yml`
+
+   Bytes: 10677
+
+   SHA-256: `3bfb53af758b73c39aa876eb16dddfeec297b5593ad4bb4961053d8f2f8d52f4`
 
 The process double now emits a coherent, explicitly invented eight-probe
 contract. Test-only count/digest substitutions remain isolated from production
@@ -300,12 +345,46 @@ therefore retain their observed meanings.
 
 ### Actual main receiving and callbacks
 
-| Scope | Actual run and disposition | Retained evidence |
-| --- | --- | --- |
-| Main full Strict | [48306234809](https://github.com/edithatogo/rare-venomics/actions/runs/48306234809); passed on clean exact main | 16286302874; 289720 bytes; `f16e8e2546ee5d4a150626300f186aebe253c618e91387e4a589acac45c9118c`; 62 unique CRC-valid members |
-| Main native and Python receiving | [48306234909](https://github.com/edithatogo/rare-venomics/actions/runs/48306234909); passed all native phases, ownership handoff, hosted Python receiving and upload | 16289190101; 53089906 bytes; `ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936`; 102 unique CRC-valid members |
-| Existing publisher callback | [48307129016](https://github.com/edithatogo/rare-venomics/actions/runs/48307129016); passed; existing inputs/output reused | 16285498908; 33939 bytes; `97e189d4131fa75b854adafe5aedd25a408e69345aa79ef7d1853ba778340c59`; 6 unique CRC-valid members |
-| Existing V01 callback | [48307128708](https://github.com/edithatogo/rare-venomics/actions/runs/48307128708); successful activation check; no publication | [job 148314351560](https://github.com/edithatogo/rare-venomics/actions/runs/48307128708/job/148314351560): source-bound log records "No reviewed activation change; no publication." |
+1. Scope: Main full Strict
+
+   Actual run and disposition:
+   [48306234809](https://github.com/edithatogo/rare-venomics/actions/runs/48306234809);
+   passed on clean exact main
+
+   Retained evidence: 16286302874; 289720 bytes;
+   `f16e8e2546ee5d4a150626300f186aebe253c618e91387e4a589acac45c9118c`; 62 unique
+   CRC-valid members
+
+2. Scope: Main native and Python receiving
+
+   Actual run and disposition:
+   [48306234909](https://github.com/edithatogo/rare-venomics/actions/runs/48306234909);
+   passed all native phases, ownership handoff, hosted Python receiving and
+   upload
+
+   Retained evidence: 16289190101; 53089906 bytes;
+   `ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936`; 102
+   unique CRC-valid members
+
+3. Scope: Existing publisher callback
+
+   Actual run and disposition:
+   [48307129016](https://github.com/edithatogo/rare-venomics/actions/runs/48307129016);
+   passed; existing inputs/output reused
+
+   Retained evidence: 16285498908; 33939 bytes;
+   `97e189d4131fa75b854adafe5aedd25a408e69345aa79ef7d1853ba778340c59`; 6 unique
+   CRC-valid members
+
+4. Scope: Existing V01 callback
+
+   Actual run and disposition:
+   [48307128708](https://github.com/edithatogo/rare-venomics/actions/runs/48307128708);
+   successful activation check; no publication
+
+   Retained evidence: [job
+   148314351560](https://github.com/edithatogo/rare-venomics/actions/runs/48307128708/job/148314351560):
+   source-bound log records "No reviewed activation change; no publication."
 
 Main Strict's observed check/test counts are 44 full checks, 357 harness tests
 (19.478 seconds) and 90 publisher tests (2.848 seconds), with no failed or

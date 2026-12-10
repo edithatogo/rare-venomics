@@ -78,15 +78,80 @@ version and runtime; this does not warrant building a generic orchestrator now.
 
 ## Proposed stage contracts (to implement only when analysis begins)
 
-| Stage ID | Input contract | Output contract | Reference and alternative |
-| --- | --- | --- | --- |
-| `assay-normalise` | IDAT pair manifest; platform, sample/batch labels; predefined QC | labelled beta and/or M matrix, detection/QC statistics, rejection reasons | R `minfi`/`sesame` oracle; no complete Rust replacement qualified; SeSAMe2 C CLI is a conditional exception |
-| `differential-site` | qualified M matrix + design/contrasts + sample/covariates + missingness policy | unique CpG/contrast IDs, coefficient and effect scale, actual SE and its ordinary/moderated definition, test statistic, raw and FDR p-value, sign and estimation flag | R `limma`; owner's MassDynamics-derived `limma-core` is a candidate with a passed initial corpus replay; no `lfcSE` field exists in this fork |
-| `differential-region` | qualified site-level measures and genomic positions; predefined DMR settings | genomic intervals, effect, significance, CpG coverage, uncertainty | R DMR reference; Rust candidate deferred |
-| `enrich-pathway` | qualified CpG/region results; platform/gene/probe mapping and ontology release | pathway ID, tested background, adjusted association score, supporting genes/regions | R `missMethyl`; Rust candidate deferred |
-| `network-module` | disease effects + regulatory prior graph + provenance | module membership, edges, uncertainty, evidence types | Rust `petgraph` plus required algorithm (`rustworkx-core`/`leiden-rs`), or alternative `graphrs`; qualify against fixed reference |
-| `cross-disease-model` | qualified effect estimates + uncertainty + fixed disease/mechanism covariates + split | posterior summaries, uncertainty, held-out predictions and calibration | Rust `nuts-rs` plus qualified model/gradient route; Julia/Turing reference/fallback |
-| `reaction-simulate` | curated biological reactions, identified parameters, perturbation and initial conditions | time series, conserved quantities, uncertainty, errors | Rust `diffsol`, or the appropriate stochastic solver; Julia Catalyst/SciML reference/fallback |
+1. Stage ID: `assay-normalise`
+
+   Input contract: IDAT pair manifest; platform, sample/batch labels; predefined
+   QC
+
+   Output contract: labelled beta and/or M matrix, detection/QC statistics,
+   rejection reasons
+
+   Reference and alternative: R `minfi`/`sesame` oracle; no complete Rust
+   replacement qualified; SeSAMe2 C CLI is a conditional exception
+
+2. Stage ID: `differential-site`
+
+   Input contract: qualified M matrix + design/contrasts + sample/covariates +
+   missingness policy
+
+   Output contract: unique CpG/contrast IDs, coefficient and effect scale,
+   actual SE and its ordinary/moderated definition, test statistic, raw and FDR
+   p-value, sign and estimation flag
+
+   Reference and alternative: R `limma`; owner's MassDynamics-derived
+   `limma-core` is a candidate with a passed initial corpus replay; no `lfcSE`
+   field exists in this fork
+
+3. Stage ID: `differential-region`
+
+   Input contract: qualified site-level measures and genomic positions;
+   predefined DMR settings
+
+   Output contract: genomic intervals, effect, significance, CpG coverage,
+   uncertainty
+
+   Reference and alternative: R DMR reference; Rust candidate deferred
+
+4. Stage ID: `enrich-pathway`
+
+   Input contract: qualified CpG/region results; platform/gene/probe mapping and
+   ontology release
+
+   Output contract: pathway ID, tested background, adjusted association score,
+   supporting genes/regions
+
+   Reference and alternative: R `missMethyl`; Rust candidate deferred
+
+5. Stage ID: `network-module`
+
+   Input contract: disease effects + regulatory prior graph + provenance
+
+   Output contract: module membership, edges, uncertainty, evidence types
+
+   Reference and alternative: Rust `petgraph` plus required algorithm
+   (`rustworkx-core`/`leiden-rs`), or alternative `graphrs`; qualify against
+   fixed reference
+
+6. Stage ID: `cross-disease-model`
+
+   Input contract: qualified effect estimates + uncertainty + fixed
+   disease/mechanism covariates + split
+
+   Output contract: posterior summaries, uncertainty, held-out predictions and
+   calibration
+
+   Reference and alternative: Rust `nuts-rs` plus qualified model/gradient
+   route; Julia/Turing reference/fallback
+
+7. Stage ID: `reaction-simulate`
+
+   Input contract: curated biological reactions, identified parameters,
+   perturbation and initial conditions
+
+   Output contract: time series, conserved quantities, uncertainty, errors
+
+   Reference and alternative: Rust `diffsol`, or the appropriate stochastic
+   solver; Julia Catalyst/SciML reference/fallback
 
 ## Compatibility gates for a proposed backend replacement
 
@@ -200,7 +265,8 @@ qualify.
 - `float32` versus `float64`; beta and M values have different units and
   stability near 0/1.
 - Different genome builds / EPIC vs 450K probe sets, annotation version drift.
-- Hidden reuse of a patient, control, sample or super-series component in both train/test.
+- Hidden reuse of a patient, control, sample or super-series component in both
+  train/test.
 - Different treatment of covariates, moderated variance priors, and multiple
   testing. Chunked files must not silently produce chunk-specific
   empirical-Bayes priors or FDR families.
@@ -213,16 +279,85 @@ qualify.
 
 ## Qualification work and its evidence boundary
 
-| Candidate replacement | First safe comparison | Reason to attempt | Likely decision |
-| --- | --- | --- | --- |
-| Rust native accession/checksum and genomic interval joins | Round-trip manifest + genomic intervals against reference outputs | Large metadata and interval operations often benefit from typed native tooling | **Earliest**, when there is an actual data consumer |
-| Owner's MassDynamics-derived `limma-core` for CpG models | Build on the 104-test cloud replay; fresh independent R generator and consumer contract, then frozen M matrices from admitted GSE97362/GSE116300/GSE218186 | Existing Rust implementation may reduce deployment/maintenance cost without a new port | **Initial baseline passed; scientific admission pending** |
-| Rust probe-to-gene enrichment | `missMethyl` parity, source-matched backgrounds and annotation | Repeated large-scale pathway scoring may be costly | **Later**, only a concrete portability or resource need justifies method-development cost |
-| Rust DMR inference | validated regional effects and FDR under original paper settings | Potential speed-up in repeated multi-disease analyses | **Defer**; complex method-specific behaviour |
-| SeSAMe2 C preprocessing exception | Reuse author comparisons on admitted public raw fixtures; pinned matching manifests/masks, per-step QC and actual float32/text export into M values | Existing CLI may reduce routine R dependency | **Qualify separately**; licence, export and numerical differences first, no Rust rewrite |
-| Rust NUTS | Analytic/simulated hierarchical posteriors, gradient checks, Julia reference, admitted disease effect/SE tables | Native inference with a qualified density route | **T04 conditional**; no new PPL |
-| Rust ODE/SDE/reaction jumps | Analytic systems, public model/test suites and relevant perturbation data | Reuse diffsol/rebop/differential-equations | **T06 conditional** on a specified identifiable biological model |
-| Metal/CUDA GPU | same workload CPU vs GPU with numerical error bounds | Large, dense or ensemble simulations | **Defer** until profiling |
+1. Candidate replacement: Rust native accession/checksum and genomic interval
+   joins
+
+   First safe comparison: Round-trip manifest + genomic intervals against
+   reference outputs
+
+   Reason to attempt: Large metadata and interval operations often benefit from
+   typed native tooling
+
+   Likely decision: **Earliest**, when there is an actual data consumer
+
+2. Candidate replacement: Owner's MassDynamics-derived `limma-core` for CpG
+   models
+
+   First safe comparison: Build on the 104-test cloud replay; fresh independent
+   R generator and consumer contract, then frozen M matrices from admitted
+   GSE97362/GSE116300/GSE218186
+
+   Reason to attempt: Existing Rust implementation may reduce
+   deployment/maintenance cost without a new port
+
+   Likely decision: **Initial baseline passed; scientific admission pending**
+
+3. Candidate replacement: Rust probe-to-gene enrichment
+
+   First safe comparison: `missMethyl` parity, source-matched backgrounds and
+   annotation
+
+   Reason to attempt: Repeated large-scale pathway scoring may be costly
+
+   Likely decision: **Later**, only a concrete portability or resource need
+   justifies method-development cost
+
+4. Candidate replacement: Rust DMR inference
+
+   First safe comparison: validated regional effects and FDR under original
+   paper settings
+
+   Reason to attempt: Potential speed-up in repeated multi-disease analyses
+
+   Likely decision: **Defer**; complex method-specific behaviour
+
+5. Candidate replacement: SeSAMe2 C preprocessing exception
+
+   First safe comparison: Reuse author comparisons on admitted public raw
+   fixtures; pinned matching manifests/masks, per-step QC and actual
+   float32/text export into M values
+
+   Reason to attempt: Existing CLI may reduce routine R dependency
+
+   Likely decision: **Qualify separately**; licence, export and numerical
+   differences first, no Rust rewrite
+
+6. Candidate replacement: Rust NUTS
+
+   First safe comparison: Analytic/simulated hierarchical posteriors, gradient
+   checks, Julia reference, admitted disease effect/SE tables
+
+   Reason to attempt: Native inference with a qualified density route
+
+   Likely decision: **T04 conditional**; no new PPL
+
+7. Candidate replacement: Rust ODE/SDE/reaction jumps
+
+   First safe comparison: Analytic systems, public model/test suites and
+   relevant perturbation data
+
+   Reason to attempt: Reuse diffsol/rebop/differential-equations
+
+   Likely decision: **T06 conditional** on a specified identifiable biological
+   model
+
+8. Candidate replacement: Metal/CUDA GPU
+
+   First safe comparison: same workload CPU vs GPU with numerical error bounds
+
+   Reason to attempt: Large, dense or ensemble simulations
+
+   Likely decision: **Defer** until profiling
 
 **Current increment:** repository setup and the existing fork corpus replay have
 real receipts. This policy does not initiate a new scientific implementation or

@@ -52,16 +52,117 @@ unchanged local declarations. A `case` role denotes the current review
 candidate, not confirmed eligibility. Numeric, left-censored, explicitly missing
 and absent age fields remain separate.
 
-| Series and existing review role | Assays | Numeric age | Left-censored age | Explicit age `NA` | Age not supplied | Sex supplied |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| GSE97362 candidate cases | 37 | 37 | 0 | 0 | 0 | 37 |
-| GSE97362 source controls | 125 | 124 | 0 | 1 | 0 | 125 |
-| GSE97362 scope exclusions | 73 | 71 | 2 | 0 | 0 | 73 |
-| GSE116300 candidate cases | 24 | 0 | 0 | 0 | 24 | 24 |
-| GSE116300 source controls | 9 | 0 | 0 | 0 | 9 | 9 |
-| GSE116300 scope exclusions | 11 | 0 | 0 | 0 | 11 | 11 |
-| GSE218186 candidate cases | 7 | 0 | 0 | 0 | 7 | 0 |
-| GSE218186 source controls | 55 | 0 | 0 | 0 | 55 | 0 |
+1. Series and existing review role: GSE97362 candidate cases
+
+   Assays: 37
+
+   Numeric age: 37
+
+   Left-censored age: 0
+
+   Explicit age `NA`: 0
+
+   Age not supplied: 0
+
+   Sex supplied: 37
+
+2. Series and existing review role: GSE97362 source controls
+
+   Assays: 125
+
+   Numeric age: 124
+
+   Left-censored age: 0
+
+   Explicit age `NA`: 1
+
+   Age not supplied: 0
+
+   Sex supplied: 125
+
+3. Series and existing review role: GSE97362 scope exclusions
+
+   Assays: 73
+
+   Numeric age: 71
+
+   Left-censored age: 2
+
+   Explicit age `NA`: 0
+
+   Age not supplied: 0
+
+   Sex supplied: 73
+
+4. Series and existing review role: GSE116300 candidate cases
+
+   Assays: 24
+
+   Numeric age: 0
+
+   Left-censored age: 0
+
+   Explicit age `NA`: 0
+
+   Age not supplied: 24
+
+   Sex supplied: 24
+
+5. Series and existing review role: GSE116300 source controls
+
+   Assays: 9
+
+   Numeric age: 0
+
+   Left-censored age: 0
+
+   Explicit age `NA`: 0
+
+   Age not supplied: 9
+
+   Sex supplied: 9
+
+6. Series and existing review role: GSE116300 scope exclusions
+
+   Assays: 11
+
+   Numeric age: 0
+
+   Left-censored age: 0
+
+   Explicit age `NA`: 0
+
+   Age not supplied: 11
+
+   Sex supplied: 11
+
+7. Series and existing review role: GSE218186 candidate cases
+
+   Assays: 7
+
+   Numeric age: 0
+
+   Left-censored age: 0
+
+   Explicit age `NA`: 0
+
+   Age not supplied: 7
+
+   Sex supplied: 0
+
+8. Series and existing review role: GSE218186 source controls
+
+   Assays: 55
+
+   Numeric age: 0
+
+   Left-censored age: 0
+
+   Explicit age `NA`: 0
+
+   Age not supplied: 55
+
+   Sex supplied: 0
 
 Across the 68 candidates, 37 have numeric age and 61 have recorded sex. Across
 the 189 source controls, 124 have numeric age, one has explicit `NA`, 64 have no
@@ -109,11 +210,23 @@ XML](https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5420353
 
 The new plain-text series responses were retrieved on 23 November 2026 UTC:
 
-| Series | Bytes | SHA-256 |
-| --- | ---: | --- |
-| GSE97362 | 10,344 | `5159bb5379cca45f702d49dcf65b2d1eeba94bc72936df3c28ed0b3bbce3e342` |
-| GSE116300 | 5,094 | `d452f5c96e400ee27759307b593901675ab13d2919f02fbd12eccdfbf91fb5d5` |
-| GSE218186 | 4,955 | `7be3fdb9903d099eaab10d84ed4585c7ed65c528af47d3533099acfd349248d3` |
+1. Series: GSE97362
+
+   Bytes: 10,344
+
+   SHA-256: `5159bb5379cca45f702d49dcf65b2d1eeba94bc72936df3c28ed0b3bbce3e342`
+
+2. Series: GSE116300
+
+   Bytes: 5,094
+
+   SHA-256: `d452f5c96e400ee27759307b593901675ab13d2919f02fbd12eccdfbf91fb5d5`
+
+3. Series: GSE218186
+
+   Bytes: 4,955
+
+   SHA-256: `7be3fdb9903d099eaab10d84ed4585c7ed65c528af47d3533099acfd349248d3`
 
 Their retained paths are
 `data/silver/qc-semantics-curation-20261123/<accession>.series.soft`. The
@@ -168,12 +281,59 @@ receipt. No array outcomes were opened, no identifiers inferred, no new sample
 joins or declarations changed. Previously retained source manifests and exact
 joins remain authoritative.
 
-| Series / primary source | Study-level evidence | Admission limitation |
-| --- | --- | --- |
-| GSE97362 — [Butcher 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5420353/) | Native KMT2D discovery 11 molecularly confirmed loss-of-function cases and 11 matching controls; retain native comparator rather than unrelated GEO controls. | Prior 11/11 case and control source joins, complete numeric age and reported sex and pre-QC design are accepted as metadata evidence. Age units, individual control recruitment site, participant/specimen and material familial dependence remain unresolved. |
-| GSE116300 — [Sobreira 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5865196/), [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE116300) | Patient-sample methods describe 27 Brazilian probands and nine unaffected controls matched for age, sex and ethnicity from the same centers, with peripheral-blood DNA. Published supervised comparison uses nine KMT2D cases and nine controls. | 44 deposited arrays (29 patient-labelled, nine control-labelled, six parent-labelled) are not 44 independent people; KS/PAT labels, two excluded clinic recruits and the precise nine-case molecular subset have no verified bridge. Do not match labels by number or infer case status from methylation. |
-| GSE218186 — [Hildonen 2023](https://onlinelibrary.wiley.com/doi/10.1111/cge.14304), [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE218186) | IC1 seven P/LP KMT2D cases and 55 healthy controls; PC 19 cases and 57 controls from GSE97362 used in prior classifier training. Published signature and cross-study normalization are prior art, not new independent training observations. | IC2 is not presumed part of public IC1. Exact case/assay molecular assignments, participant/specimen independence and control overlap remain unresolved; deposited IC1 age/sex are absent, so chip-adjusted replication has a different covariate contract. |
-| [Niceta 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11220151/) | External RH group includes seven previously characterized molecularly confirmed cases, one VUS and 55 healthy controls; the previous-characterization reference 34 [explicitly resolves to Hildonen](https://www.nature.com/articles/s41431-024-01597-9). | Case reuse is explicit at publication level; actual assay membership and control reuse are unresolved. Do not count a new independent seven-case replication cohort. Raw data are available on request; no request or transfer made. |
+1. Series / primary source: GSE97362 — [Butcher
+   2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5420353/)
+
+   Study-level evidence: Native KMT2D discovery 11 molecularly confirmed
+   loss-of-function cases and 11 matching controls; retain native comparator
+   rather than unrelated GEO controls.
+
+   Admission limitation: Prior 11/11 case and control source joins, complete
+   numeric age and reported sex and pre-QC design are accepted as metadata
+   evidence. Age units, individual control recruitment site,
+   participant/specimen and material familial dependence remain unresolved.
+
+2. Series / primary source: GSE116300 — [Sobreira
+   2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5865196/),
+   [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE116300)
+
+   Study-level evidence: Patient-sample methods describe 27 Brazilian probands
+   and nine unaffected controls matched for age, sex and ethnicity from the same
+   centers, with peripheral-blood DNA. Published supervised comparison uses nine
+   KMT2D cases and nine controls.
+
+   Admission limitation: 44 deposited arrays (29 patient-labelled, nine
+   control-labelled, six parent-labelled) are not 44 independent people; KS/PAT
+   labels, two excluded clinic recruits and the precise nine-case molecular
+   subset have no verified bridge. Do not match labels by number or infer case
+   status from methylation.
+
+3. Series / primary source: GSE218186 — [Hildonen
+   2023](https://onlinelibrary.wiley.com/doi/10.1111/cge.14304),
+   [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE218186)
+
+   Study-level evidence: IC1 seven P/LP KMT2D cases and 55 healthy controls; PC
+   19 cases and 57 controls from GSE97362 used in prior classifier training.
+   Published signature and cross-study normalization are prior art, not new
+   independent training observations.
+
+   Admission limitation: IC2 is not presumed part of public IC1. Exact
+   case/assay molecular assignments, participant/specimen independence and
+   control overlap remain unresolved; deposited IC1 age/sex are absent, so
+   chip-adjusted replication has a different covariate contract.
+
+4. Series / primary source: [Niceta
+   2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11220151/)
+
+   Study-level evidence: External RH group includes seven previously
+   characterized molecularly confirmed cases, one VUS and 55 healthy controls;
+   the previous-characterization reference 34 [explicitly resolves to
+   Hildonen](https://www.nature.com/articles/s41431-024-01597-9).
+
+   Admission limitation: Case reuse is explicit at publication level; actual
+   assay membership and control reuse are unresolved. Do not count a new
+   independent seven-case replication cohort. Raw data are available on request;
+   no request or transfer made.
 
 The [living study–dataset ledger](../literature/README.md) now contains these
 original-series and explicit public-training edges. The Niceta relationship
@@ -215,14 +375,49 @@ historical metadata evidence, not an independent cohort. No methylation matrices
 or derived disease effects were intentionally retrieved for this reconciliation;
 no source-level rows, ages, variants or pseudonym crosswalks are republished.
 
-| Retrieved object at pinned companion commit | Git blob | Actual scope |
-| --- | --- | --- |
-| [GSE116300 GEO metadata](https://github.com/demh/epigenetic_ageing_clock/blob/6fd592a4672a0281818a2a4c45ddf239b892097d/paper/syndromes_screen/metadata_files/GSE116300/metadata_GSE116300.tsv) | `fe9791fc96dd1991037c6cd93f8117502bd28c9a` | 44 rows |
-| [GSE116300 curated cases](https://github.com/demh/epigenetic_ageing_clock/blob/6fd592a4672a0281818a2a4c45ddf239b892097d/paper/syndromes_screen/metadata_files/GSE116300/metadata_GSE116300_curated.csv) | `c696ef1982eb70591e451832eeee4aa3518e0897` | 29 rows |
-| [Retained Sobreira supplement 1](https://github.com/demh/epigenetic_ageing_clock/blob/6fd592a4672a0281818a2a4c45ddf239b892097d/paper/syndromes_screen/metadata_files/GSE116300/41431_2017_23_MOESM1_ESM.xlsx) | `1c43a8940b7b1f793732ad5d5393e5b678a3e0cf` | Actual 18,650 bytes; all 12 ZIP-entry lengths and CRC-32 checked; one worksheet |
-| [GSE97362 GEO metadata](https://github.com/demh/epigenetic_ageing_clock/blob/6fd592a4672a0281818a2a4c45ddf239b892097d/paper/syndromes_screen/metadata_files/GSE97362/metadata_GSE97362.tsv) | `3fd3b93c4fc4b3a7fe8663b9a985ca908c7fbe91` | 235 rows |
-| [GSE97362 curated KMT2D metadata](https://github.com/demh/epigenetic_ageing_clock/blob/6fd592a4672a0281818a2a4c45ddf239b892097d/paper/syndromes_screen/metadata_files/GSE97362/KMT2D_info_final.tsv) | `6db9c352341b381c8d325157b5fc5732766586f1` | 38 rows; no discovery expansion |
-| [Companion preparation](https://github.com/demh/epigenetic_ageing_clock/blob/6fd592a4672a0281818a2a4c45ddf239b892097d/paper/syndromes_screen/build_cases_final.R) | `0df26ba1f526e86a31de36944e5e3b95dbcbf882` | Lines 61–80 parse GEO age into Age_years; 117–121 read curated Brazilian ages |
+1. Retrieved object at pinned companion commit: [GSE116300 GEO
+   metadata](https://github.com/demh/epigenetic_ageing_clock/blob/6fd592a4672a0281818a2a4c45ddf239b892097d/paper/syndromes_screen/metadata_files/GSE116300/metadata_GSE116300.tsv)
+
+   Git blob: `fe9791fc96dd1991037c6cd93f8117502bd28c9a`
+
+   Actual scope: 44 rows
+
+2. Retrieved object at pinned companion commit: [GSE116300 curated
+   cases](https://github.com/demh/epigenetic_ageing_clock/blob/6fd592a4672a0281818a2a4c45ddf239b892097d/paper/syndromes_screen/metadata_files/GSE116300/metadata_GSE116300_curated.csv)
+
+   Git blob: `c696ef1982eb70591e451832eeee4aa3518e0897`
+
+   Actual scope: 29 rows
+
+3. Retrieved object at pinned companion commit: [Retained Sobreira supplement
+   1](https://github.com/demh/epigenetic_ageing_clock/blob/6fd592a4672a0281818a2a4c45ddf239b892097d/paper/syndromes_screen/metadata_files/GSE116300/41431_2017_23_MOESM1_ESM.xlsx)
+
+   Git blob: `1c43a8940b7b1f793732ad5d5393e5b678a3e0cf`
+
+   Actual scope: Actual 18,650 bytes; all 12 ZIP-entry lengths and CRC-32
+   checked; one worksheet
+
+4. Retrieved object at pinned companion commit: [GSE97362 GEO
+   metadata](https://github.com/demh/epigenetic_ageing_clock/blob/6fd592a4672a0281818a2a4c45ddf239b892097d/paper/syndromes_screen/metadata_files/GSE97362/metadata_GSE97362.tsv)
+
+   Git blob: `3fd3b93c4fc4b3a7fe8663b9a985ca908c7fbe91`
+
+   Actual scope: 235 rows
+
+5. Retrieved object at pinned companion commit: [GSE97362 curated KMT2D
+   metadata](https://github.com/demh/epigenetic_ageing_clock/blob/6fd592a4672a0281818a2a4c45ddf239b892097d/paper/syndromes_screen/metadata_files/GSE97362/KMT2D_info_final.tsv)
+
+   Git blob: `6db9c352341b381c8d325157b5fc5732766586f1`
+
+   Actual scope: 38 rows; no discovery expansion
+
+6. Retrieved object at pinned companion commit: [Companion
+   preparation](https://github.com/demh/epigenetic_ageing_clock/blob/6fd592a4672a0281818a2a4c45ddf239b892097d/paper/syndromes_screen/build_cases_final.R)
+
+   Git blob: `0df26ba1f526e86a31de36944e5e3b95dbcbf882`
+
+   Actual scope: Lines 61–80 parse GEO age into Age_years; 117–121 read curated
+   Brazilian ages
 
 Actual in-memory parsing and exact accession-set joins. The connector supplied
 the workbook copy as base64; decoded it, verified each entry's CRC/length, read
@@ -280,14 +475,89 @@ off nuisance gives case variance factor. SE multipliers assume unchanged
 residual variance and are design-only, not measured disease effect or power. No
 disease outcomes analyzed.
 
-| Series | Design | Rank/columns | Residual df | Variance factor | Relative SE | LOO estimable |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| GSE97362 11+11 | case, age, sex, chip | 8/8 | 14 | 0.4022553381 | 1 | 22/22 |
-| GSE97362 | + row | 13/13 | 9 | 1.1597263524 | 1.697958 | 22/22 |
-| GSE97362 | + row and column | 14/14 | 8 | 1.1823988491 | 1.714475 | 22/22 |
-| GSE116300 9+9 | case, sex, chip | 6/6 | 12 | 0.2292682927 | 1 | 18/18 |
-| GSE116300 | + row | 11/11 | 7 | 2.0000000000 | 2.953541 | 17/18 |
-| GSE116300 | + row and column | 12/12 | 6 | 3.7165605096 | 4.026230 | 17/18 |
+1. Series: GSE97362 11+11
+
+   Design: case, age, sex, chip
+
+   Rank/columns: 8/8
+
+   Residual df: 14
+
+   Variance factor: 0.4022553381
+
+   Relative SE: 1
+
+   LOO estimable: 22/22
+
+2. Series: GSE97362
+
+   Design: + row
+
+   Rank/columns: 13/13
+
+   Residual df: 9
+
+   Variance factor: 1.1597263524
+
+   Relative SE: 1.697958
+
+   LOO estimable: 22/22
+
+3. Series: GSE97362
+
+   Design: + row and column
+
+   Rank/columns: 14/14
+
+   Residual df: 8
+
+   Variance factor: 1.1823988491
+
+   Relative SE: 1.714475
+
+   LOO estimable: 22/22
+
+4. Series: GSE116300 9+9
+
+   Design: case, sex, chip
+
+   Rank/columns: 6/6
+
+   Residual df: 12
+
+   Variance factor: 0.2292682927
+
+   Relative SE: 1
+
+   LOO estimable: 18/18
+
+5. Series: GSE116300
+
+   Design: + row
+
+   Rank/columns: 11/11
+
+   Residual df: 7
+
+   Variance factor: 2.0000000000
+
+   Relative SE: 2.953541
+
+   LOO estimable: 17/18
+
+6. Series: GSE116300
+
+   Design: + row and column
+
+   Rank/columns: 12/12
+
+   Residual df: 6
+
+   Variance factor: 3.7165605096
+
+   Relative SE: 4.026230
+
+   LOO estimable: 17/18
 
 Brazilian 9+9: one of six rows and one of two columns have both arms; row/column
 LOO has minimum residual df 5 and maximum estimable variance factor
@@ -375,10 +645,22 @@ source and design receipts above remain unchanged.
 
 ### Actual source identities and field comparison
 
-| Input received on 29 November 2026 | Bytes | Exact identity |
-| --- | ---: | --- |
-| [Historical GSE97362 metadata](https://github.com/demh/epigenetic_ageing_clock/blob/6fd592a4672a0281818a2a4c45ddf239b892097d/paper/syndromes_screen/metadata_files/GSE97362/metadata_GSE97362.tsv), companion revision `6fd592a4672a0281818a2a4c45ddf239b892097d` | 387416 | Git blob `3fd3b93c4fc4b3a7fe8663b9a985ca908c7fbe91`; SHA-256 `d03d8a167fd4915b8b61afc67a961deac162de8355e51503f999462f777064bc` |
-| [Official GSE97362 brief SOFT](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE97362&targ=gsm&form=text&view=brief) | 622682 | SHA-256 `820228d67ecf030e9f6c5caef5ca0d7451c960c45eb8b770be5d7e68e12458cf` |
+1. Input received on 29 November 2026: [Historical GSE97362
+   metadata](https://github.com/demh/epigenetic_ageing_clock/blob/6fd592a4672a0281818a2a4c45ddf239b892097d/paper/syndromes_screen/metadata_files/GSE97362/metadata_GSE97362.tsv),
+   companion revision `6fd592a4672a0281818a2a4c45ddf239b892097d`
+
+   Bytes: 387416
+
+   Exact identity: Git blob `3fd3b93c4fc4b3a7fe8663b9a985ca908c7fbe91`; SHA-256
+   `d03d8a167fd4915b8b61afc67a961deac162de8355e51503f999462f777064bc`
+
+2. Input received on 29 November 2026: [Official GSE97362 brief
+   SOFT](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE97362&targ=gsm&form=text&view=brief)
+
+   Bytes: 622682
+
+   Exact identity: SHA-256
+   `820228d67ecf030e9f6c5caef5ca0d7451c960c45eb8b770be5d7e68e12458cf`
 
 The fresh official bytes match the accepted source replay, including [PR #52
 source job
@@ -412,19 +694,62 @@ indicator and categorical chip. Both snapshots give rank 8/8 and 14 residual
 degrees of freedom. The inverse of the normal matrix and independent residual
 projection of case status off nuisance columns give:
 
-| Source snapshot | Case variance factor, inverse | Case variance factor, residual projection |
-| --- | ---: | ---: |
-| Historical | 0.4022553381291675 | 0.4022553381291673 |
-| Current official GEO | 0.3915115395397416 | 0.39151153953974155 |
+1. Source snapshot: Historical
+
+   Case variance factor, inverse: 0.4022553381291675
+
+   Case variance factor, residual projection: 0.4022553381291673
+
+2. Source snapshot: Current official GEO
+
+   Case variance factor, inverse: 0.3915115395397416
+
+   Case variance factor, residual projection: 0.39151153953974155
 
 Both original receipts therefore reproduce from their own source inputs. The
 affected discovery position sensitivities were also replayed:
 
-| Design | Historical variance factor | Current variance factor | Current relative SE | Rank/columns | Residual df | Current LOO estimable |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Primary | 0.402255338129 | 0.391511539540 | 1.000000 | 8/8 | 14 | 22/22 |
-| Primary + categorical row | 1.159726352392 | 1.089515830162 | 1.668186 | 13/13 | 9 | 22/22 |
-| Primary + categorical row and column | 1.182398849068 | 1.119292623927 | 1.690828 | 14/14 | 8 | 22/22 |
+1. Design: Primary
+
+   Historical variance factor: 0.402255338129
+
+   Current variance factor: 0.391511539540
+
+   Current relative SE: 1.000000
+
+   Rank/columns: 8/8
+
+   Residual df: 14
+
+   Current LOO estimable: 22/22
+
+2. Design: Primary + categorical row
+
+   Historical variance factor: 1.159726352392
+
+   Current variance factor: 1.089515830162
+
+   Current relative SE: 1.668186
+
+   Rank/columns: 13/13
+
+   Residual df: 9
+
+   Current LOO estimable: 22/22
+
+3. Design: Primary + categorical row and column
+
+   Historical variance factor: 1.182398849068
+
+   Current variance factor: 1.119292623927
+
+   Current relative SE: 1.690828
+
+   Rank/columns: 14/14
+
+   Residual df: 8
+
+   Current LOO estimable: 22/22
 
 Relative SE is the square root of the variance-factor ratio to the same
 snapshot's primary design, assuming unchanged residual variance. These are

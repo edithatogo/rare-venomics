@@ -23,15 +23,99 @@ novelty review.
 
 ## 1. Paired cohorts and their access status
 
-| Study | Pairing established by the primary source | Access evidence as checked | Appropriate role |
-| --- | --- | --- | --- |
-| [Pidsley et al. 2016, PMID 27717381](https://doi.org/10.1186/s13059-016-1066-1) | Matched 450K/EPIC material includes cell models, fibroblasts and five infant Guthrie blood specimens; GSE86829 is 450K and GSE86831 is EPIC | Article data availability explicitly names public SuperSeries [GSE86833](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE86833). Indexed official listing reports a 677.4 MB IDAT archive | Small same-specimen reference, with limited precision for population reliability |
-| [Kling et al. 2017, PMID 28392843](https://doi.org/10.1186/s13148-017-0333-7) | Nine fresh-frozen paediatric brain tumour specimens T01–T09 and three FFPE specimens T10–T12 profiled on both platforms: 12 cross-platform specimen pairs. A further nine FFPE records paired to the fresh-frozen specimens supply a separate preservation comparison | Article explicitly deposits study data to public [GSE92580](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE92580). Indexed official GEO lists GSE92577 450K raw 279.9 MB and GSE92579 EPIC raw 509.6 MB; SuperSeries 789.5 MB | Optional tumour/low-quality-DNA stress test; preserve person/specimen dependence |
-| [Logue et al. 2017, PMID 28809127](https://doi.org/10.2217/epi-2017-0078) | 145 adult TRACTS blood DNA specimens on both platforms; 11 samples with additional EPIC technical repeats | Pairing confirmed in full text. An openly downloadable raw accession was not verified | Prior art; raw-data intake held pending source verification |
-| [Solomon et al. 2018, PMID 30044683](https://doi.org/10.1080/15592294.2018.1497386) | CHAMACOS: 109 newborn cord specimens and 86 age-14 blood specimens each profiled on both platforms | Pairing confirmed in full text; public raw accession not verified. The 195 age-specific specimens must not be counted as 195 unique people without a donor table | Direct paediatric prior art; raw intake not admitted |
-| [Fernandez-Jimenez et al. 2019, PMID 31250700](https://doi.org/10.1080/15592294.2019.1634975) | 108 paired placental specimens across the platforms | Primary publication establishes pairing; raw-access status not verified. Connector full-text retrieval failed | Tissue-specific prior art |
-| [Cheung et al., online 2019/issue 2020, PMID 31833794](https://doi.org/10.1080/15592294.2019.1700003) | 21 new cartilage pairs plus reused GSE86833 blood and GSE92580 tumour pairs | Explicit reuse of both public references verified. Own cartilage raw accession not established in this bounded review | Direct prior overlap with a generic reanalysis of the proposed references |
-| [Lussier et al. 2024, PMID 39578866](https://doi.org/10.1186/s13148-024-01761-4) | 30 children, 15 female and 15 male, around age five; same blood profiled on 450K, EPICv1 and EPICv2, with additional technical repeats | Publisher data availability requires appropriate Drakenstein Child Health Study approval. Code and [CACTI](https://cacti.geddes.rcac.purdue.edu/) annotations are separately available | Prior art and annotation lead; excluded from the no-application raw intake path |
+1. Study: [Pidsley et al. 2016, PMID
+   27717381](https://doi.org/10.1186/s13059-016-1066-1)
+
+   Pairing established by the primary source: Matched 450K/EPIC material
+   includes cell models, fibroblasts and five infant Guthrie blood specimens;
+   GSE86829 is 450K and GSE86831 is EPIC
+
+   Access evidence as checked: Article data availability explicitly names public
+   SuperSeries
+   [GSE86833](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE86833).
+   Indexed official listing reports a 677.4 MB IDAT archive
+
+   Appropriate role: Small same-specimen reference, with limited precision for
+   population reliability
+
+2. Study: [Kling et al. 2017, PMID
+   28392843](https://doi.org/10.1186/s13148-017-0333-7)
+
+   Pairing established by the primary source: Nine fresh-frozen paediatric brain
+   tumour specimens T01–T09 and three FFPE specimens T10–T12 profiled on both
+   platforms: 12 cross-platform specimen pairs. A further nine FFPE records
+   paired to the fresh-frozen specimens supply a separate preservation
+   comparison
+
+   Access evidence as checked: Article explicitly deposits study data to public
+   [GSE92580](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE92580).
+   Indexed official GEO lists GSE92577 450K raw 279.9 MB and GSE92579 EPIC raw
+   509.6 MB; SuperSeries 789.5 MB
+
+   Appropriate role: Optional tumour/low-quality-DNA stress test; preserve
+   person/specimen dependence
+
+3. Study: [Logue et al. 2017, PMID
+   28809127](https://doi.org/10.2217/epi-2017-0078)
+
+   Pairing established by the primary source: 145 adult TRACTS blood DNA
+   specimens on both platforms; 11 samples with additional EPIC technical
+   repeats
+
+   Access evidence as checked: Pairing confirmed in full text. An openly
+   downloadable raw accession was not verified
+
+   Appropriate role: Prior art; raw-data intake held pending source verification
+
+4. Study: [Solomon et al. 2018, PMID
+   30044683](https://doi.org/10.1080/15592294.2018.1497386)
+
+   Pairing established by the primary source: CHAMACOS: 109 newborn cord
+   specimens and 86 age-14 blood specimens each profiled on both platforms
+
+   Access evidence as checked: Pairing confirmed in full text; public raw
+   accession not verified. The 195 age-specific specimens must not be counted as
+   195 unique people without a donor table
+
+   Appropriate role: Direct paediatric prior art; raw intake not admitted
+
+5. Study: [Fernandez-Jimenez et al. 2019, PMID
+   31250700](https://doi.org/10.1080/15592294.2019.1634975)
+
+   Pairing established by the primary source: 108 paired placental specimens
+   across the platforms
+
+   Access evidence as checked: Primary publication establishes pairing;
+   raw-access status not verified. Connector full-text retrieval failed
+
+   Appropriate role: Tissue-specific prior art
+
+6. Study: [Cheung et al., online 2019/issue 2020, PMID
+   31833794](https://doi.org/10.1080/15592294.2019.1700003)
+
+   Pairing established by the primary source: 21 new cartilage pairs plus reused
+   GSE86833 blood and GSE92580 tumour pairs
+
+   Access evidence as checked: Explicit reuse of both public references
+   verified. Own cartilage raw accession not established in this bounded review
+
+   Appropriate role: Direct prior overlap with a generic reanalysis of the
+   proposed references
+
+7. Study: [Lussier et al. 2024, PMID
+   39578866](https://doi.org/10.1186/s13148-024-01761-4)
+
+   Pairing established by the primary source: 30 children, 15 female and 15
+   male, around age five; same blood profiled on 450K, EPICv1 and EPICv2, with
+   additional technical repeats
+
+   Access evidence as checked: Publisher data availability requires appropriate
+   Drakenstein Child Health Study approval. Code and
+   [CACTI](https://cacti.geddes.rcac.purdue.edu/) annotations are separately
+   available
+
+   Appropriate role: Prior art and annotation lead; excluded from the
+   no-application raw intake path
 
 The listed raw sizes describe repository archives, not measured memory
 requirements or successful transfers. Direct GEO page opens encountered a

@@ -40,11 +40,35 @@ admission.
 
 ## New qualified source bytes
 
-| Source | Frozen product | Actual bytes | SHA-256 verification |
-| --- | --- | ---: | --- |
-| Uberon | [v2026-11-05 OBO release asset](https://github.com/obophenotype/uberon/releases/download/v2026-11-05/uberon.obo) | 22,534,892 | Actual SHA-256 and size match the official release API asset metadata |
-| Cell Ontology | [v2026-11-13 OBO release asset](https://github.com/obophenotype/cell-ontology/releases/download/v2026-11-13/cl.obo) | 19,846,560 | Actual SHA-256 and size match the official release API asset metadata |
-| Reactome | [v98 NCBI mapping file](https://download.reactome.org/98/NCBI2Reactome_All_Levels.txt) | 97,248,132 | SHA-256 computed from downloaded bytes and pinned; no independent upstream SHA-256 was found |
+1. Source: Uberon
+
+   Frozen product: [v2026-11-05 OBO release
+   asset](https://github.com/obophenotype/uberon/releases/download/v2026-11-05/uberon.obo)
+
+   Actual bytes: 22,534,892
+
+   SHA-256 verification: Actual SHA-256 and size match the official release API
+   asset metadata
+
+2. Source: Cell Ontology
+
+   Frozen product: [v2026-11-13 OBO release
+   asset](https://github.com/obophenotype/cell-ontology/releases/download/v2026-11-13/cl.obo)
+
+   Actual bytes: 19,846,560
+
+   SHA-256 verification: Actual SHA-256 and size match the official release API
+   asset metadata
+
+3. Source: Reactome
+
+   Frozen product: [v98 NCBI mapping
+   file](https://download.reactome.org/98/NCBI2Reactome_All_Levels.txt)
+
+   Actual bytes: 97,248,132
+
+   SHA-256 verification: SHA-256 computed from downloaded bytes and pinned; no
+   independent upstream SHA-256 was found
 
 The JSON receipt includes exact hashes, release/asset IDs, official URLs,
 ontology headers and license-file hashes. The tag's repository OBO and the
@@ -169,21 +193,59 @@ digest and ZIP CRC matched. Its source-revision file names the exact tested
 merge above. The container exited zero with `OOMKilled=false`. The initial
 failed native attempt remains recorded below.
 
-| Actual Reactome result | Value |
-| --- | ---: |
-| Numeric human source pathways | 2,861 |
-| Pathways with no gene in the tested universe | 683 |
-| Complete eligible tested family | 2,178 |
-| Native universe genes / genes represented in Reactome | 2,906 / 1,705 |
-| Native selected genes represented in Reactome | 118 |
-| Raw probabilities outside [0,1] | 692, all above one |
-| Native integer-zero DE rows | 1,541 |
-| Integer-zero rows with positive fractional overlap below one | 72, maximum 0.5 |
-| Probabilities changed by the bounded receiver | 1,394 |
-| Positive-count probabilities changed | 0 |
-| Maximum absolute probability correction | 4.218847493575595e-15 |
-| Independent raw / received full-family BH discrepancy | 0 / 0 |
-| Exported FDR values or 0.05 decisions changed | 0 |
+1. Actual Reactome result: Numeric human source pathways
+
+   Value: 2,861
+
+2. Actual Reactome result: Pathways with no gene in the tested universe
+
+   Value: 683
+
+3. Actual Reactome result: Complete eligible tested family
+
+   Value: 2,178
+
+4. Actual Reactome result: Native universe genes / genes represented in Reactome
+
+   Value: 2,906 / 1,705
+
+5. Actual Reactome result: Native selected genes represented in Reactome
+
+   Value: 118
+
+6. Actual Reactome result: Raw probabilities outside [0,1]
+
+   Value: 692, all above one
+
+7. Actual Reactome result: Native integer-zero DE rows
+
+   Value: 1,541
+
+8. Actual Reactome result: Integer-zero rows with positive fractional overlap
+   below one
+
+   Value: 72, maximum 0.5
+
+9. Actual Reactome result: Probabilities changed by the bounded receiver
+
+   Value: 1,394
+
+10. Actual Reactome result: Positive-count probabilities changed
+
+    Value: 0
+
+11. Actual Reactome result: Maximum absolute probability correction
+
+    Value: 4.218847493575595e-15
+
+12. Actual Reactome result: Independent raw / received full-family BH
+    discrepancy
+
+    Value: 0 / 0
+
+13. Actual Reactome result: Exported FDR values or 0.05 decisions changed
+
+    Value: 0
 
 Source-set cardinalities were independently recomputed. All raw/received pathway
 IDs and N/DE fields match exactly, and result N agrees with the family audit's
@@ -269,11 +331,17 @@ is inferred.
 
 The historical combined candidate is bound to these actual code/contract bytes:
 
-| File | SHA-256 |
-| --- | --- |
-| `scripts/tests/qualify_reference.R` | `e961009556ee083de013e041dc7ab57fb844ab968768d9e18b57cbccc0f52c23` |
-| `.github/workflows/native-reference.yml` | `d08b8ed6284e39fbcc2cce36c334c1d7bfdccf06560dbb25b09ae2136ae77746` |
-| `research/contracts/reactome-v98.json` | `407b395d5fd5e491ee34b1d5dc4afbc82f1915baf77f9bbe2d31a6eb5f0abff3` |
+1. File: `scripts/tests/qualify_reference.R`
+
+   SHA-256: `e961009556ee083de013e041dc7ab57fb844ab968768d9e18b57cbccc0f52c23`
+
+2. File: `.github/workflows/native-reference.yml`
+
+   SHA-256: `d08b8ed6284e39fbcc2cce36c334c1d7bfdccf06560dbb25b09ae2136ae77746`
+
+3. File: `research/contracts/reactome-v98.json`
+
+   SHA-256: `407b395d5fd5e491ee34b1d5dc4afbc82f1915baf77f9bbe2d31a6eb5f0abff3`
 
 ## Verification and remaining scientific work
 
@@ -292,12 +360,50 @@ Actual local strict verification passed **34/34** in **149.851 seconds**; the
 actual installed-hook commit then passed **34/34** in **32.710 seconds**. These
 are bounded historical code receipts, not native R or owner-device acceptance.
 
-| Observed attempt | Result and retained limitation |
-| --- | --- |
-| [Initial hosted strict 45409996763](https://github.com/edithatogo/rare-omics-atlas/actions/runs/45409996763) | Failed with one history finding. A subsequent scan of currently fetched refs returned zero findings with no scanner waiver. Association with an outdated PR #22 prose head then present in fetched history is an **inference**, not an established causal result. The failed attempt remains failed; the later combined hosted history scan passed over 59 commits with zero findings and no waiver. |
-| [Initial native 45409996742](https://github.com/edithatogo/rare-omics-atlas/actions/runs/45409996742) | Failed in the technical stage at minfi annotation loading, before limma and enrichment. Downloaded artifact `14926959908` has SHA-256 `5e51e7cfe118bf14268b19a7bb1d39fa8271fb8cc4caecb2eea0720daa0dfd25`. No Reactome operation was exercised. |
-| [PR #22](https://github.com/edithatogo/rare-omics-atlas/pull/22) receiving | Merged as `9480311be20d51962ed9ce41684bf0bb56440f95` at **24 November 2026 14:18:54 UTC / 25 November 00:18:54 Australia/Brisbane**, while [native run 45410579769](https://github.com/edithatogo/rare-omics-atlas/actions/runs/45410579769) remained in progress. It subsequently passed, finishing at 14:25:37.738 UTC; artifact `14931035812`, 1,420,961 bytes, SHA-256 `8aff87ff3565a2f65ccee07599f12f9b47708a87e023a32d8ba284757f6c9c9b`. The premerge native-evidence gap remains historical; the later pass does not erase it. |
-| Accepted combined ontology implementation | Replayed onto actual main without textual conflict. Local committing hook passed 34/34 in **54.331 seconds**. [Hosted strict 45413616626](https://github.com/edithatogo/rare-omics-atlas/actions/runs/45413616626), job `138513759659`, replayed the installed hook and passed 34/34 in **258.744 seconds**. The source-content SHA-256 is `e4619c9083d63e5e1bfd95411a5f30ba3561c001d62a2b5437c5c770139701de` in both receipts. Privacy, dependency review and Codecov patch passed; native run and independent artifact review passed before PR #23 merged. |
+1. Observed attempt: [Initial hosted strict
+   45409996763](https://github.com/edithatogo/rare-omics-atlas/actions/runs/45409996763)
+
+   Result and retained limitation: Failed with one history finding. A subsequent
+   scan of currently fetched refs returned zero findings with no scanner waiver.
+   Association with an outdated PR #22 prose head then present in fetched
+   history is an **inference**, not an established causal result. The failed
+   attempt remains failed; the later combined hosted history scan passed over 59
+   commits with zero findings and no waiver.
+
+2. Observed attempt: [Initial native
+   45409996742](https://github.com/edithatogo/rare-omics-atlas/actions/runs/45409996742)
+
+   Result and retained limitation: Failed in the technical stage at minfi
+   annotation loading, before limma and enrichment. Downloaded artifact
+   `14926959908` has SHA-256
+   `5e51e7cfe118bf14268b19a7bb1d39fa8271fb8cc4caecb2eea0720daa0dfd25`. No
+   Reactome operation was exercised.
+
+3. Observed attempt:
+   [PR #22](https://github.com/edithatogo/rare-omics-atlas/pull/22)
+   receiving
+
+   Result and retained limitation: Merged as
+   `9480311be20d51962ed9ce41684bf0bb56440f95` at **24 November 2026 14:18:54 UTC
+   / 25 November 00:18:54 Australia/Brisbane**, while [native run
+   45410579769](https://github.com/edithatogo/rare-omics-atlas/actions/runs/45410579769)
+   remained in progress. It subsequently passed, finishing at 14:25:37.738 UTC;
+   artifact `14931035812`, 1,420,961 bytes, SHA-256
+   `8aff87ff3565a2f65ccee07599f12f9b47708a87e023a32d8ba284757f6c9c9b`. The
+   premerge native-evidence gap remains historical; the later pass does not
+   erase it.
+
+4. Observed attempt: Accepted combined ontology implementation
+
+   Result and retained limitation: Replayed onto actual main without textual
+   conflict. Local committing hook passed 34/34 in **54.331 seconds**. [Hosted
+   strict
+   45413616626](https://github.com/edithatogo/rare-omics-atlas/actions/runs/45413616626),
+   job `138513759659`, replayed the installed hook and passed 34/34 in **258.744
+   seconds**. The source-content SHA-256 is
+   `e4619c9083d63e5e1bfd95411a5f30ba3561c001d62a2b5437c5c770139701de` in both
+   receipts. Privacy, dependency review and Codecov patch passed; native run and
+   independent artifact review passed before PR #23 merged.
 
 Hosted strict artifact `14932621724` is 247,897 bytes with SHA-256
 `fcc1b4c6bb489aa72bfd682fb0ea0c401bfec8a42241a5e9f5ac50b5065ca987`; download

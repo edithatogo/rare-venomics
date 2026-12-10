@@ -9,36 +9,207 @@ This current register supersedes earlier ambiguous references to two different
 limma-rust projects. Historical source findings remain explicitly scoped in the
 [backend audit](methylation-backend-audit.md).
 
-| Aspect | Decision | Reason and evidence |
-| --- | --- | --- |
-| Dependency-ordered execution | Adopt | Complete prerequisites before their consumers; T07 selected-method acceptance precedes T02, with task-level dependencies in Conductor |
-| Initial track completion | Record actual bounded results | All 29 registered accessions catalogued through source APIs; fork LM01a/LM02a complete and archived; scientific, historical-identity and device gates remain visible |
-| Multiple languages | Rust > Julia > Python > R among suitable choices | Prefer established capabilities and preserve independent oracles; no mandatory multi-language runtime bundle |
-| Arrow/Parquet | Adopt for actual tabular boundaries | Existing engines avoid custom transport; cross-language semantic equality still requires a consumer test |
-| Dense assay storage | Preserve labelled/chunked matrix representation | Avoid a huge long-form table solely for Parquet |
-| Medallion | Adopt logical Bronze/Silver/Gold | Low-cost provenance and admission boundaries; no automatic release permissions |
-| Service-backed lakehouse | Defer | No demonstrated need for Delta/Iceberg, distributed catalogue or orchestration |
-| Conductor | Reuse pinned source and project context in both repos | Source actually installed; host auto-activation remains unobserved |
-| Central standards/templates | Reuse applicable policy, no estate-wide changes | Existing scientific-native and Rust standards cover this work; no unrelated starter/runtime |
-| Actual limma fork | Continue qualifying the MassDynamics-derived owner fork | Historical 104-test baseline; LM01a added 30,840 fresh R comparisons with 110-test suites; merged LM02a has 113-test suites. These are successive evidence snapshots, not methylation admission |
-| Fork improvements | Retain completed reference/harness work; qualify the production consumer next | Shared ambiguous-ID rejection and exact fresh named alignment are implemented; seven historical positional cases, production consumption and actual-device qualification remain open |
-| faer/statrs | Conditional new-dependency experiment in the actual fork | Neither is installed there; preserve rank/pivot/tail semantics and qualify affected callers |
-| SeSAMe2 | Qualify existing C CLI before a rewrite | Author R comparisons already exist; resolve source terms, annotation and real export precision |
-| SeSAMe-rust | Optional bounded roadmap, not initial prerequisite | Reader/adapter work has bounded conformance batches; a full preprocessing ecosystem has multiple separately validated stages |
-| IDAT reader candidate | Hold adoption pending parser/provenance qualification | Source findings and copied-routine attribution require reproduction/clarification, not assumed equivalence |
-| HPO/ontology/interval libraries | Use needed existing functions | Preserve complete source annotations; do not replace missing metadata by inventing phenotypes |
-| Polars/petgraph | Use for actual table/graph consumers | One representation per stage; avoid a new framework or package collection |
-| DMR/probe-aware enrichment | Retain exact validated method until equivalent replacement passes | Generic intervals/GSEA do not reproduce regional inference or probe-opportunity correction |
-| Python | Optional specialist role | MOFA or a needed existing exporter may avoid custom science; no general orchestration requirement |
-| Experimental Rust AD/GPU | Defer to a specific model need | Enzyme or a GPU alone is not a publication claim; compare model-level accuracy and total cost |
-| 450K/EPIC comparisons | Supporting qualification by default | Exact proposed cohorts have prior joint reuse; test a specific transfer/uncertainty issue |
-| Clinical paper bundle | E0 + E2 + E3 first, technical work in support | Stronger than one manuscript per capability; change scope when novelty or data changes |
-| Cross-disease/multi-omics | Conditional later extension or one coherent study | Native controls, molecular mechanisms, pairing, independence and held-out outcomes first |
-| Journals | Clinical fit and achievable scope | Molecular Syndromology/EJMG first where appropriate; OJRD, paediatric, JIMD Reports/JIMD or bioinformatics routes depend on the actual claim |
-| Continual literature mapping | Existing weekly automation plus N0–N3 | PubMed/OpenAlex/Europe PMC/Crossref and repository evidence; no custom crawler/service |
-| GEO rights | Positive source evidence, not blanket unknown | Separate research use, distribution, article licence and institutional/hosting decision per artifact |
-| Hugging Face | Reviewed metadata subset published; raw mirroring pending | Publication used the Hub UI, not an observed GitHub workflow run; the three archives, 3,828,981,760 bytes, remain local. See the [publication receipt](qualification/hf-metadata-publication-2026-11-22.json) |
-| Official local runners | Actual owner-device evidence required | Fork has a real manually invoked workflow; cloud test does not meet this gate |
+1. Aspect: Dependency-ordered execution
+
+   Decision: Adopt
+
+   Reason and evidence: Complete prerequisites before their consumers; T07
+   selected-method acceptance precedes T02, with task-level dependencies in
+   Conductor
+
+2. Aspect: Initial track completion
+
+   Decision: Record actual bounded results
+
+   Reason and evidence: All 29 registered accessions catalogued through source
+   APIs; fork LM01a/LM02a complete and archived; scientific, historical-identity
+   and device gates remain visible
+
+3. Aspect: Multiple languages
+
+   Decision: Rust > Julia > Python > R among suitable choices
+
+   Reason and evidence: Prefer established capabilities and preserve independent
+   oracles; no mandatory multi-language runtime bundle
+
+4. Aspect: Arrow/Parquet
+
+   Decision: Adopt for actual tabular boundaries
+
+   Reason and evidence: Existing engines avoid custom transport; cross-language
+   semantic equality still requires a consumer test
+
+5. Aspect: Dense assay storage
+
+   Decision: Preserve labelled/chunked matrix representation
+
+   Reason and evidence: Avoid a huge long-form table solely for Parquet
+
+6. Aspect: Medallion
+
+   Decision: Adopt logical Bronze/Silver/Gold
+
+   Reason and evidence: Low-cost provenance and admission boundaries; no
+   automatic release permissions
+
+7. Aspect: Service-backed lakehouse
+
+   Decision: Defer
+
+   Reason and evidence: No demonstrated need for Delta/Iceberg, distributed
+   catalogue or orchestration
+
+8. Aspect: Conductor
+
+   Decision: Reuse pinned source and project context in both repos
+
+   Reason and evidence: Source actually installed; host auto-activation remains
+   unobserved
+
+9. Aspect: Central standards/templates
+
+   Decision: Reuse applicable policy, no estate-wide changes
+
+   Reason and evidence: Existing scientific-native and Rust standards cover this
+   work; no unrelated starter/runtime
+
+10. Aspect: Actual limma fork
+
+    Decision: Continue qualifying the MassDynamics-derived owner fork
+
+    Reason and evidence: Historical 104-test baseline; LM01a added 30,840 fresh
+    R comparisons with 110-test suites; merged LM02a has 113-test suites. These
+    are successive evidence snapshots, not methylation admission
+
+11. Aspect: Fork improvements
+
+    Decision: Retain completed reference/harness work; qualify the production
+    consumer next
+
+    Reason and evidence: Shared ambiguous-ID rejection and exact fresh named
+    alignment are implemented; seven historical positional cases, production
+    consumption and actual-device qualification remain open
+
+12. Aspect: faer/statrs
+
+    Decision: Conditional new-dependency experiment in the actual fork
+
+    Reason and evidence: Neither is installed there; preserve rank/pivot/tail
+    semantics and qualify affected callers
+
+13. Aspect: SeSAMe2
+
+    Decision: Qualify existing C CLI before a rewrite
+
+    Reason and evidence: Author R comparisons already exist; resolve source
+    terms, annotation and real export precision
+
+14. Aspect: SeSAMe-rust
+
+    Decision: Optional bounded roadmap, not initial prerequisite
+
+    Reason and evidence: Reader/adapter work has bounded conformance batches; a
+    full preprocessing ecosystem has multiple separately validated stages
+
+15. Aspect: IDAT reader candidate
+
+    Decision: Hold adoption pending parser/provenance qualification
+
+    Reason and evidence: Source findings and copied-routine attribution require
+    reproduction/clarification, not assumed equivalence
+
+16. Aspect: HPO/ontology/interval libraries
+
+    Decision: Use needed existing functions
+
+    Reason and evidence: Preserve complete source annotations; do not replace
+    missing metadata by inventing phenotypes
+
+17. Aspect: Polars/petgraph
+
+    Decision: Use for actual table/graph consumers
+
+    Reason and evidence: One representation per stage; avoid a new framework or
+    package collection
+
+18. Aspect: DMR/probe-aware enrichment
+
+    Decision: Retain exact validated method until equivalent replacement passes
+
+    Reason and evidence: Generic intervals/GSEA do not reproduce regional
+    inference or probe-opportunity correction
+
+19. Aspect: Python
+
+    Decision: Optional specialist role
+
+    Reason and evidence: MOFA or a needed existing exporter may avoid custom
+    science; no general orchestration requirement
+
+20. Aspect: Experimental Rust AD/GPU
+
+    Decision: Defer to a specific model need
+
+    Reason and evidence: Enzyme or a GPU alone is not a publication claim;
+    compare model-level accuracy and total cost
+
+21. Aspect: 450K/EPIC comparisons
+
+    Decision: Supporting qualification by default
+
+    Reason and evidence: Exact proposed cohorts have prior joint reuse; test a
+    specific transfer/uncertainty issue
+
+22. Aspect: Clinical paper bundle
+
+    Decision: E0 + E2 + E3 first, technical work in support
+
+    Reason and evidence: Stronger than one manuscript per capability; change
+    scope when novelty or data changes
+
+23. Aspect: Cross-disease/multi-omics
+
+    Decision: Conditional later extension or one coherent study
+
+    Reason and evidence: Native controls, molecular mechanisms, pairing,
+    independence and held-out outcomes first
+
+24. Aspect: Journals
+
+    Decision: Clinical fit and achievable scope
+
+    Reason and evidence: Molecular Syndromology/EJMG first where appropriate;
+    OJRD, paediatric, JIMD Reports/JIMD or bioinformatics routes depend on the
+    actual claim
+
+25. Aspect: Continual literature mapping
+
+    Decision: Existing weekly automation plus N0–N3
+
+    Reason and evidence: PubMed/OpenAlex/Europe PMC/Crossref and repository
+    evidence; no custom crawler/service
+
+26. Aspect: GEO rights
+
+    Decision: Positive source evidence, not blanket unknown
+
+    Reason and evidence: Separate research use, distribution, article licence
+    and institutional/hosting decision per artifact
+
+27. Aspect: Hugging Face
+
+    Decision: Reviewed metadata subset published; raw mirroring pending
+
+    Reason and evidence: Publication used the Hub UI, not an observed GitHub
+    workflow run; the three archives, 3,828,981,760 bytes, remain local. See the
+    [publication receipt](qualification/hf-metadata-publication-2026-11-22.json)
+
+28. Aspect: Official local runners
+
+    Decision: Actual owner-device evidence required
+
+    Reason and evidence: Fork has a real manually invoked workflow; cloud test
+    does not meet this gate
 
 ## Review procedure
 
@@ -155,7 +326,8 @@ observed beta/M loss and endpoints; do not choose a scientific tolerance from
 those same observations. Qualify a higher-precision export or accept a declared
 scientific error budget only for its actual future consumer.
 
-Reuse the existing sample contract for [cohort-source curation](qualification/t01-cohort-curation-2026-11-23.md).
+Reuse the existing sample contract for [cohort-source
+curation](qualification/t01-cohort-curation-2026-11-23.md).
 The 341-record inventory retains 257 held declarations and 84 explicit KMT2D
 review-scope exclusions. Source-control labels, historical classifier splits and
 array keys do not assign new analysis controls, independent participants or
@@ -165,7 +337,8 @@ covariates in parallel before jointly freezing the analysis manifest.
 ## QC receiving and scanner reconciliation — 23 November 2026
 
 Retain the existing C producer and source-level R oracle. The
-[bounded QC receiver](qc-qualification.md) extends existing Atlas helpers with no
+[bounded QC receiver](qc-qualification.md) extends existing Atlas helpers with
+no
 new package, language bridge or numerical implementation. Native R's 65-field
 panel and separately labelled published-list GCT arithmetic are distinct
 contracts. Actual p-value serialization passes; four QC fields differ at minimum
@@ -179,9 +352,11 @@ for malformed compressed/CSV inputs. The portable test-oracle bead replay also
 uses explicit failure checks under Python -O. These are concrete correctness
 requirements identified by independent review, not speculative infrastructure.
 
-Advance the native hook and hosted privacy action to the reviewed central scanner
+Advance the native hook and hosted privacy action to the reviewed central
+scanner
 and explicitly include merge diffs in the strict native history scan. The actual
-merge-only/then-deleted canary regression demonstrates the prior gap. Keep central
+merge-only/then-deleted canary regression demonstrates the prior gap. Keep
+central
 standards authoritative and preserve all existing severity and coverage policy;
 the latest standards registry edit is separate maintenance. Limma numerical code
 and its existing Atlas producer pin remain unchanged.
@@ -205,7 +380,8 @@ original v1 failure immutable.
 The [complete successor run](qualification/t07-native-qc-2026-11-23.md) passes
 all 66 QC fields, 1,945,708 p-value comparisons and 1,945,708 raw/Q preservation
 comparisons. The real C regression fails on the original source and passes on
-the patch. Reuse the existing receiver/helpers and require every complete ordered
+the patch. Reuse the existing receiver/helpers and require every complete
+ordered
 row; no tolerance changes or metric exemptions are introduced.
 
 24 November scope reset: the original P1 study is E0+E2+E3, within-study

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "reviewer_context": "/root",
+  "status": "accepted_exact_retained_review_snapshots",
+  "reviewed_snapshot_count": 7,
+  "files": [
+    {
+      "path": "research/qualification/pr192-wave6-main-receiving-2026-12-10.md",
+      "sha256": "6bb7b538b9986ac58729c44ca238d936378b2830b5c5c6add8c9cfb2c550b7fe",
+      "existing_binding_receipts": [
+        "research/qualification/pr194-current-evidence-integration-agentic-review-v2-2026-12-10.json"
+      ]
+    },
+    {
+      "path": "research/qualification/pr194-wave6-canonicalization-agentic-review-v2-2026-12-10.md",
+      "sha256": "012efb5e88cce2f25dd5cb6cd241577f8bcfade4fefab081645d02350482bf0e",
+      "existing_binding_receipts": [
+        "research/qualification/pr194-current-evidence-integration-agentic-review-v2-2026-12-10.json"
+      ]
+    },
+    {
+      "path": "research/qualification/selected40-component-assay-adjudication-addendum-v2-2026-12-10.md",
+      "sha256": "9094cab4bcb3f1bb3577c22fe68936ac72b3a8b3f7a6fc392a091ff9bc19b5ed",
+      "existing_binding_receipts": [
+        "research/qualification/pr194-current-evidence-integration-agentic-review-v2-2026-12-10.json"
+      ]
+    },
+    {
+      "path": "research/qualification/selected40-initial-assay-adjudication-v2-2026-12-10.md",
+      "sha256": "945e9296df83735a9beb7a659ef3484a3a9f480008ba31422df0da771492f216",
+      "existing_binding_receipts": [
+        "research/qualification/pr194-current-evidence-integration-agentic-review-v2-2026-12-10.json",
+        "research/qualification/pr194-wave6-canonicalization-agentic-review-v2-2026-12-10.json"
+      ]
+    },
+    {
+      "path": "research/qualification/selected40-post-qc-design-independent-review-v2-2026-12-10.md",
+      "sha256": "f1b16fed8c38f92d2a9516ebd048ce140a4bbf24dfe7772af12dad2a13870338",
+      "existing_binding_receipts": [
+        "research/qualification/pr194-current-evidence-integration-agentic-review-v2-2026-12-10.json"
+      ]
+    },
+    {
+      "path": "research/qualification/source-registration-integration-agentic-review-v2-2026-12-10.md",
+      "sha256": "335d857241d4bbbebcfadfeb9b8f0ac5551d6362238371c4a4af79c8aa9a75e3",
+      "existing_binding_receipts": [
+        "research/qualification/pr194-current-evidence-integration-agentic-review-v2-2026-12-10.json",
+        "research/qualification/pr194-wave6-canonicalization-agentic-review-v2-2026-12-10.json"
+      ]
+    },
+    {
+      "path": "research/qualification/t07-private-m-receiver-2026-12-10/independent-source-review.md",
+      "sha256": "b898e07f6f6e45a3e01ba33b06f387183b3517fc6246131e6c4974114a7e3ee9",
+      "existing_binding_receipts": [
+        "research/qualification/t07-private-m-receiver-2026-12-10.json"
+      ]
+    }
+  ],
+  "classification_basis": "These are dated actual independent review/receiving snapshots whose exact pre-existing bytes are bound by accepted integration receipts. They are retained evidence, not editable current policy or analysis instructions. Reformatting them would invalidate those existing byte-bound receipt chains.",
+  "scope": "Only exact Markdown style applicability; report not linted, never a style pass. All other applicable source/security/link/spelling checks continue. No folder patterns or general hash-based exemption.",
+  "excluded_from_this_disposition": [
+    "conductor/tracks/t07-backend-qualification/n1.md",
+    "conductor/tracks/t07-backend-qualification/plan.md",
+    "research/qualification/pr194-current-evidence-integration-agentic-review-v2-2026-12-10.md"
+  ],
+  "source_check": "Root independently rehashed all seven current files and examined their actual binding objects in the prior JSON receipts."
+}

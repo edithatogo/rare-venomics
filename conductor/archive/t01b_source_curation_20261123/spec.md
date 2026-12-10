@@ -4,7 +4,8 @@ Reconcile the three original public GEO sample sources to the existing
 341-assay catalogue. Preserve original roles, molecular source categories,
 variant/sample crosswalk limits, array links, native controls, available
 covariates and explicit historical study reuse. Write a source-bound KMT2D
-review inventory with unknown participant/specimen/partition/independence fields.
+review inventory with unknown participant/specimen/partition/independence
+fields.
 
 Reuse the existing Rust sample-contract CLI. Do not infer participants from
 array keys, new molecular eligibility from methylation predictions, or new

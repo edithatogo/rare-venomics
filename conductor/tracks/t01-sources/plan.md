@@ -113,14 +113,117 @@ synthetic and CLI tests, independent review and all 34 combined strict checks
 passed before archive. The actual input is entirely held. T01.03b and T01.02b
 retain their scientific/consumer scope and remain open.
 
-| Batch / existing tasks | Inputs and action | Output and acceptance |
-| --- | --- | --- |
-| A: T01.01b / .03b, resolve the selected analysis declarations | Receive the [T01a source receipt](../../../research/qualification/t01-sample-contract-2026-11-22.md), the committed catalogue, rights register and original study supplements. Start with GSE97362 11+11 native discovery; published Table S2a independently establishes all 11 source molecular diagnoses by exact study-label joins. Use the [versioned source molecular decision replay](../../../research/qualification/t01-molecular-decision.md), including source classification, exact evidence locator, original input and decision hashes. No new variant adjudication is needed. Use published recruitment/provenance when adequate, without seeking extra private identifiers; resolve material specimen/family/overlap and control-origin uncertainty or specify a defensible restriction/sensitivity. Review GSE116300 and GSE218186 separately only as candidate replication. See [24 November first-science receipt](../../../research/qualification/t01-first-science-2026-11-24.md). Review evidence for donor–specimen–assay links, molecular subset, native controls and available covariates. Preserve exact source references and unknowns; do not derive participants from assay counts or infer private identities. | Local `data/silver/cohort-admission/<analysis-id>/declared-samples.json` using the implemented contract, with source-bound covariate/exclusion evidence as required by the chosen analysis. Unknown identities remain null and unresolved declarations remain held. Every curated value must have an actual source; assay-set agreement alone cannot resolve participant reuse. |
-| B: T01.02b / .03b, run the implemented structural review | Run `cargo +1.95.0 run --locked --manifest-path tools/catalogue/Cargo.toml --bin sample-contract -- --input data/silver/cohort-admission/<analysis-id>/declared-samples.json`. Preserve stdout and exit status locally. Inspect repeated participant/specimen and cross-partition/role reasons; source URL/hash syntax is a declaration, not verification. The T01a tests already exercise negative and synthetic boundaries; extend only for a concrete new supported case. | Deterministic `ready_for_review` / `held` / `excluded` report with public assay identifiers and reasons. Exit 1 rejects invalid input; exit 2 holds unresolved or entirely excluded inputs; exit 0 means structural readiness for source review. Every result keeps scientific admission false and participant count unknown. Code changes require the existing Rust tests and full strict entry point. Clinical/source review continues independently of structural success. |
-| C1 (complete): T01.09a, public catalogue context | Accepted in PR #23; repeat this bounded qualification only when its inputs or code change. Consume the committed assay catalogue, `research/registries/initial-disease-crosswalk.tsv` and curated source-bound Uberon/CL mappings with `ontology-context` in the existing Rust crate. Verify the exact selected term IDs, active/obsolete status, source literals and mapping predicates. Test ambiguous/unmapped/unreported inputs, duplicate/conflicting mappings and deterministic output. | Separate context report with input/source hashes, disease reference dictionary, tissue/cell mappings and coverage. All patient phenotype/admission claims remain false and independent-participant counts unknown. Record actual CLI/tests, strict checks and limitations before marking complete; a source-qualified mapping does not establish statistical benefit. |
-| C2: T01.02b / .08b / .09b, selected analysis references | Use the implemented bounded five-gene HGNC binding through the existing [`ontology-context` CLI](../../../tools/catalogue/README.md), whose historical mode is preserved. Require exact Approved HGNC ID/current-symbol joins; retain aliases and Entrez/Ensembl crossrefs as source assertions. Subsequently qualify only the platform/build/transcript and pathway or regulatory assets required by the selected consumer. | The [HGNC receipt](../../../research/qualification/hgnc-context-2026-11-25.md) records byte-qualified 2026-10-06 archives, passed focused tests and actual five-gene replay with unchanged historical output; its receiving section records the separate strict/hook/hosted acceptance status. The reference-only component does not complete T01.09b, qualify Ensembl transcripts/builds or gene mechanisms, assign patient phenotypes, or admit an analysis. Later selected annotations retain mapping coverage, retired IDs and update diffs; unneeded references remain deferred. |
-| D: T01.05b / .06b, admission | Use the owner-confirmed institutional determination for current use and receive the exact preprocessing/QC contract from T07.02. Execute that qualified technical QC on the selected authorised local inputs, recording command, feature/sample exclusion reasons and input/output hashes. Reserve clinical replication effects as specified at N1. | Local sample/probe QC tables and a cleared admission decision: selected / held / excluded per cohort, with exact remaining reasons. Molecular subset, independence, estimability, rights and QC must satisfy the specification. The institutional requirement is satisfied for current use; no additional institutional document request blocks this batch. Scientific admission and N1 still require their own evidence. |
-| E: T01.07b, hand off to T07.02b | Repeat the analysis-specific sources/queries required by `research/novelty-priority-protocol.md`; combine batch A–D evidence with the chosen method contract. | One immutable versioned N1 receipt in the consuming track, naming discovery/replication roles, contrasts, features, covariates, negative controls and decision. This prepares T07 qualification; it does not run T02. |
+1. Batch / existing tasks: A: T01.01b / .03b, resolve the selected analysis
+   declarations
+
+   Inputs and action: Receive the [T01a source
+   receipt](../../../research/qualification/t01-sample-contract-2026-11-22.md),
+   the committed catalogue, rights register and original study supplements.
+   Start with GSE97362 11+11 native discovery; published Table S2a independently
+   establishes all 11 source molecular diagnoses by exact study-label joins. Use
+   the [versioned source molecular decision
+   replay](../../../research/qualification/t01-molecular-decision.md), including
+   source classification, exact evidence locator, original input and decision
+   hashes. No new variant adjudication is needed. Use published
+   recruitment/provenance when adequate, without seeking extra private
+   identifiers; resolve material specimen/family/overlap and control-origin
+   uncertainty or specify a defensible restriction/sensitivity. Review GSE116300
+   and GSE218186 separately only as candidate replication. See [24 November
+   first-science
+   receipt](../../../research/qualification/t01-first-science-2026-11-24.md).
+   Review evidence for donor–specimen–assay links, molecular subset, native
+   controls and available covariates. Preserve exact source references and
+   unknowns; do not derive participants from assay counts or infer private
+   identities.
+
+   Output and acceptance: Local
+   `data/silver/cohort-admission/<analysis-id>/declared-samples.json` using the
+   implemented contract, with source-bound covariate/exclusion evidence as
+   required by the chosen analysis. Unknown identities remain null and
+   unresolved declarations remain held. Every curated value must have an actual
+   source; assay-set agreement alone cannot resolve participant reuse.
+
+2. Batch / existing tasks: B: T01.02b / .03b, run the implemented structural
+   review
+
+   Inputs and action: Run `cargo +1.95.0 run --locked --manifest-path
+   tools/catalogue/Cargo.toml --bin sample-contract -- --input
+   data/silver/cohort-admission/<analysis-id>/declared-samples.json`. Preserve
+   stdout and exit status locally. Inspect repeated participant/specimen and
+   cross-partition/role reasons; source URL/hash syntax is a declaration, not
+   verification. The T01a tests already exercise negative and synthetic
+   boundaries; extend only for a concrete new supported case.
+
+   Output and acceptance: Deterministic `ready_for_review` / `held` / `excluded`
+   report with public assay identifiers and reasons. Exit 1 rejects invalid
+   input; exit 2 holds unresolved or entirely excluded inputs; exit 0 means
+   structural readiness for source review. Every result keeps scientific
+   admission false and participant count unknown. Code changes require the
+   existing Rust tests and full strict entry point. Clinical/source review
+   continues independently of structural success.
+
+3. Batch / existing tasks: C1 (complete): T01.09a, public catalogue context
+
+   Inputs and action: Accepted in PR #23; repeat this bounded qualification only
+   when its inputs or code change. Consume the committed assay catalogue,
+   `research/registries/initial-disease-crosswalk.tsv` and curated source-bound
+   Uberon/CL mappings with `ontology-context` in the existing Rust crate. Verify
+   the exact selected term IDs, active/obsolete status, source literals and
+   mapping predicates. Test ambiguous/unmapped/unreported inputs,
+   duplicate/conflicting mappings and deterministic output.
+
+   Output and acceptance: Separate context report with input/source hashes,
+   disease reference dictionary, tissue/cell mappings and coverage. All patient
+   phenotype/admission claims remain false and independent-participant counts
+   unknown. Record actual CLI/tests, strict checks and limitations before
+   marking complete; a source-qualified mapping does not establish statistical
+   benefit.
+
+4. Batch / existing tasks: C2: T01.02b / .08b / .09b, selected analysis
+   references
+
+   Inputs and action: Use the implemented bounded five-gene HGNC binding through
+   the existing [`ontology-context` CLI](../../../tools/catalogue/README.md),
+   whose historical mode is preserved. Require exact Approved HGNC
+   ID/current-symbol joins; retain aliases and Entrez/Ensembl crossrefs as
+   source assertions. Subsequently qualify only the platform/build/transcript
+   and pathway or regulatory assets required by the selected consumer.
+
+   Output and acceptance: The [HGNC
+   receipt](../../../research/qualification/hgnc-context-2026-11-25.md) records
+   byte-qualified 2026-10-06 archives, passed focused tests and actual five-gene
+   replay with unchanged historical output; its receiving section records the
+   separate strict/hook/hosted acceptance status. The reference-only component
+   does not complete T01.09b, qualify Ensembl transcripts/builds or gene
+   mechanisms, assign patient phenotypes, or admit an analysis. Later selected
+   annotations retain mapping coverage, retired IDs and update diffs; unneeded
+   references remain deferred.
+
+5. Batch / existing tasks: D: T01.05b / .06b, admission
+
+   Inputs and action: Use the owner-confirmed institutional determination for
+   current use and receive the exact preprocessing/QC contract from T07.02.
+   Execute that qualified technical QC on the selected authorised local inputs,
+   recording command, feature/sample exclusion reasons and input/output hashes.
+   Reserve clinical replication effects as specified at N1.
+
+   Output and acceptance: Local sample/probe QC tables and a cleared admission
+   decision: selected / held / excluded per cohort, with exact remaining
+   reasons. Molecular subset, independence, estimability, rights and QC must
+   satisfy the specification. The institutional requirement is satisfied for
+   current use; no additional institutional document request blocks this batch.
+   Scientific admission and N1 still require their own evidence.
+
+6. Batch / existing tasks: E: T01.07b, hand off to T07.02b
+
+   Inputs and action: Repeat the analysis-specific sources/queries required by
+   `research/novelty-priority-protocol.md`; combine batch A–D evidence with the
+   chosen method contract.
+
+   Output and acceptance: One immutable versioned N1 receipt in the consuming
+   track, naming discovery/replication roles, contrasts, features, covariates,
+   negative controls and decision. This prepares T07 qualification; it does not
+   run T02.
 
 The validator's exact fields, exit codes, tests and actual held source replay
 are in the [T01a
@@ -181,22 +284,26 @@ available. Independent preprocessing/QC qualification may continue.
 
 ### Identity and covariate increment — 23 November 2026
 
-The [new aggregate source receipt](../../../research/qualification/t01-identity-covariates-2026-11-23.md)
+The [new aggregate source
+receipt](../../../research/qualification/t01-identity-covariates-2026-11-23.md)
 retains three fresh official series texts and exactly reconciles all 341 assay
 IDs. GSE116300 explicitly describes 27 probands plus two clinic recruits later
-dropped as non-KS; the two are still not named in an assay crosswalk. Ten existing
+dropped as non-KS; the two are still not named in an assay crosswalk. Ten
+existing
 exact GSE97362 Table 2/GEO description joins gained inheritance provenance (two
 de novo, eight inherited), with no new participant/parent/specimen link.
 
 Covariate availability is now recorded by existing review role: 68 candidate
 cases have 37 numeric ages and 61 recorded sexes; 189 source controls have 124
 numeric ages, one explicit missing age and 134 recorded sexes. The native
-GSE97362 11-case/11-control discovery comparison has age and sex supplied for all
+GSE97362 11-case/11-control discovery comparison has age and sex supplied for
+all
 22 assays, while molecular eligibility, identity, independence and design remain
 held. No values were imputed or inferred from methylation.
 
 The declarations remain 257 held, 84 review-scope exclusions and zero
-ready/admitted. First receive the selected GSE97362 discovery comparison using the
+ready/admitted. First receive the selected GSE97362 discovery comparison using
+the
 source molecular and design evidence; resolve material control provenance and
 independence, then apply batch A/B's existing structural review. No contemporary
 variant reclassification is an analysis requirement. See [receiving
@@ -333,7 +440,15 @@ ignored local directory with HM450 and EPIC subdirectories, use the existing
 development environment:
 
 ```sh
-PYTHONPATH=scripts uv run --project tools/hf-release --frozen --python 3.15.2 python -c 'import json; from pathlib import Path; from qualify_preprocessing import cross_platform_reference; print(json.dumps(cross_platform_reference(Path("data/bronze/annotation"), json.loads(Path("research/qualification/t01-hm450-epic-reference-preflight-2026-11-30.json").read_text())["platforms"]), indent=2))'
+PYTHONPATH=scripts uv run --project tools/hf-release --frozen --python \
+  3.15.2 python -c 'import json; from pathlib '\
+'import Path; from qualify_preprocessing '\
+'import cross_platform_reference; print(json.dumps(cross_platform_refe'\
+'rence(Path("data/'\
+'bronze/annotation"), json.loads(Path("research/'\
+'qualification/t01-hm450-epic-reference-preflight-2026-11-30.json").re'\
+'ad_text())["platforms"]), '\
+'indent=2))'
 ```
 
 Synthetic red/green tests only; actual source-scale census, native EPIC
@@ -345,7 +460,8 @@ touching their frozen-protocol decisions.
 ### 5 December — hosted historical reference census candidate
 
 The owner has directed free standard GitHub-hosted execution where eligible.
-The [bounded reference execution candidate](../../../research/qualification/t01-hosted-reference-census-2026-12-05.md)
+The [bounded reference execution
+candidate](../../../research/qualification/t01-hosted-reference-census-2026-12-05.md)
 reuses the existing historical HM450/EPIC v1 checksum-pinned comparator
 and four explicitly published reference tables. Use the focused free
 hosted workflow rather than waiting for an owner device or rerunning
@@ -394,12 +510,16 @@ clinical processing or outcome-derived labels.
 ### 7 December — bounded molecular Silver projection (Phenopackets v2)
 
 Reuse the existing sample-contract and ontology-context consumers, not a new
-identity service. The [Phenopackets v2 documentation](https://phenopacket-schema.readthedocs.io/en/stable/phenopacket.html),
-[phenotypic features](https://phenopacket-schema.readthedocs.io/en/stable/phenotype.html),
+identity service. The [Phenopackets v2
+documentation](https://phenopacket-schema.readthedocs.io/en/stable/phenopacket.html),
+[phenotypic
+features](https://phenopacket-schema.readthedocs.io/en/stable/phenotype.html),
 [biosample](https://phenopacket-schema.readthedocs.io/en/stable/biosample.html)
-and [metadata/resource definitions](https://phenopacket-schema.readthedocs.io/en/stable/metadata.html)
+and [metadata/resource
+definitions](https://phenopacket-schema.readthedocs.io/en/stable/metadata.html)
 distinguish individual observations, explicitly excluded features, physical
-biosamples and ontology versions. The [bounded synthetic receiving function](../../../scripts/molecular_silver.py)
+biosamples and ontology versions. The [bounded synthetic receiving
+function](../../../scripts/molecular_silver.py)
 projects only declared synthetic individual observations with exact reviewed
 HPO mappings and explicitly present/excluded assertions. Disease-reference
 annotations are not individual observations. Uncertain, unmatched,
@@ -414,7 +534,8 @@ interpretation, variants, diagnosis, clinical identities, input data loader
 or scientific admission is generated.
 
 This increment prepares T01.02b and a future T05 consumer without changing
-their existing milestones. The existing [ontology-source receipt](../../../research/qualification/ontology-source-receipt.md)
+their existing milestones. The existing [ontology-source
+receipt](../../../research/qualification/ontology-source-receipt.md)
 continues to own the actual HPO/MONDO/HPOA reference pins. A production
 Phenopacket export will require actual admitted observations, the official
 v2 protobuf/schema validation route and exact source/reference acceptance.
@@ -426,7 +547,8 @@ Actual local TDD: missing-module RED, then six focused regression tests
 passed, including contradictory assertions, disease-reference separation,
 unknown mappings, mismatched subject, duplicate evidence/specimens and
 bad pins. Python 3.13.5, coverage 7.13.3, command
-`PYTHONPATH=scripts python -m coverage run --branch --source=molecular_silver -m unittest discover -s scripts/tests -p test_molecular_silver.py -q`
+`PYTHONPATH=scripts python -m coverage run --branch --source=molecular_silver -m
+unittest discover -s scripts/tests -p test_molecular_silver.py -q`
 followed by `python -m coverage report -m`: 66/66 statements and 28/28
 branch outcomes. Only invented individual/specimen fixtures and a fixture
 term subset were processed, not the actual HPO release or patient data.
@@ -440,9 +562,11 @@ cohort count, source rights, N1 or publication status.
 
 ### 7 December — synthetic fixture history correction
 
-The current-base [Strict CI failure for #142](https://github.com/edithatogo/rare-venomics/actions/runs/47810552731)
+The current-base [Strict CI failure
+for #142](https://github.com/edithatogo/rare-venomics/actions/runs/47810552731)
 reported generic-api-key at test_molecular_silver.py line 93. The
-[shared history diagnostic](https://github.com/edithatogo/rare-venomics/actions/runs/47811350309)
+[shared history
+diagnostic](https://github.com/edithatogo/rare-venomics/actions/runs/47811350309)
 identified exactly one finding, rule generic-api-key, commit
 `062456ec3c64ca9c25827e7c88c33bd8eb7acfaf`, line 93; path SHA-256
 f2f8f72da099c9b2174bfa49a23387b58c295634b03c8d8fb63464eda27a6269
@@ -469,7 +593,8 @@ and receiving main; no scientific or schema-conformance claim.
 
 ### 7 December — molecular Silver receiving record
 
-The [bounded engineering archive](../../archive/engineering_receiving_20261207/index.md)
+The [bounded engineering
+archive](../../archive/engineering_receiving_20261207/index.md)
 is the receiving record for #142's synthetic molecular projection and its
 consolidated V02 context payload. The final main tree matches the qualified
 candidate and receiving CI passed; the earlier source, fixture correction
@@ -481,7 +606,8 @@ remain open; no patient or production Phenopacket acceptance is implied.
 
 ## 8 December — actual selected cohort/covariate receiving candidate
 
-[Fresh five-source replay and prospective source policy](../../../research/qualification/t01-cohort-resolution-2026-12-08.md)
+[Fresh five-source replay and prospective source
+policy](../../../research/qualification/t01-cohort-resolution-2026-12-08.md)
 receives all 279 HM450 source-assay dispositions, 40 selected held candidates,
 20 molecular-source case joins, 20 native control roles and 11 explicit
 case blood-collection age joins. Nine discovery GEO ages disagree; nine

@@ -46,12 +46,51 @@ catalogue/publisher tools. Use only the real backend commands frozen by T07.02
 and N1. The receiving T02 owner records them verbatim in each receipt, with
 source and input hashes.
 
-| Order / tasks | Input and executable action | Output / pass criterion |
-| --- | --- | --- |
-| A: .01–.03, receive | Read T01's local participant/assay/exclusion manifests, selected T07 contract and acceptance, and actual workload-specific execution qualification on the eligible hosted or required approved route. Match the source revisions, molecular subset, roles and covariates to frozen N1. Run the existing strict code gate before any code change. | `admission.md` in this track plus a hash-bound local analysis manifest. Pass only if every required receipt and selected row is accepted; a mismatch or unknown required field holds execution. |
-| B: .04, E2 | Run the selected within-study command on discovery data with each study's native controls; preserve the full feature universe, M-value units and scaled uncertainty. Fit any feature/module choices on discovery only. | Local `data/gold/t02-kabuki/e2/` effect, uncertainty, feature-coverage and QC tables; cleared execution receipt naming command, hashes and counts. Pass the frozen numerical/consumer checks; do not inspect replication effects to tune choices. |
-| C: .04, E3 | Freeze and hash the discovery definitions, then run the independent replication command with its own controls. Calculate the prespecified direction/magnitude/coverage metrics and uncertainty using the same feature/build semantics. | Local `data/gold/t02-kabuki/e3/` transfer tables and a cleared receipt, including negative results and EPIC-only exploratory labels. Independence and protocol compliance are required; significance is not a completion criterion. |
-| D: .05 / optional .06, decision | Execute N2 searches and compare the observed contribution to the frozen question. Add E1 or T03 only for a documented remaining uncertainty/contribution. | `n2.md` records publish / combine / benchmark / hold / stop, sources and rationale; N3 only when submission is actually selected. No paper, clinical validity or publication acceptance is presumed. |
+1. Order / tasks: A: .01–.03, receive
+
+   Input and executable action: Read T01's local participant/assay/exclusion
+   manifests, selected T07 contract and acceptance, and actual workload-specific
+   execution qualification on the eligible hosted or required approved route.
+   Match the source revisions, molecular subset, roles and covariates to frozen
+   N1. Run the existing strict code gate before any code change.
+
+   Output / pass criterion: `admission.md` in this track plus a hash-bound local
+   analysis manifest. Pass only if every required receipt and selected row is
+   accepted; a mismatch or unknown required field holds execution.
+
+2. Order / tasks: B: .04, E2
+
+   Input and executable action: Run the selected within-study command on
+   discovery data with each study's native controls; preserve the full feature
+   universe, M-value units and scaled uncertainty. Fit any feature/module
+   choices on discovery only.
+
+   Output / pass criterion: Local `data/gold/t02-kabuki/e2/` effect,
+   uncertainty, feature-coverage and QC tables; cleared execution receipt naming
+   command, hashes and counts. Pass the frozen numerical/consumer checks; do not
+   inspect replication effects to tune choices.
+
+3. Order / tasks: C: .04, E3
+
+   Input and executable action: Freeze and hash the discovery definitions, then
+   run the independent replication command with its own controls. Calculate the
+   prespecified direction/magnitude/coverage metrics and uncertainty using the
+   same feature/build semantics.
+
+   Output / pass criterion: Local `data/gold/t02-kabuki/e3/` transfer tables and
+   a cleared receipt, including negative results and EPIC-only exploratory
+   labels. Independence and protocol compliance are required; significance is
+   not a completion criterion.
+
+4. Order / tasks: D: .05 / optional .06, decision
+
+   Input and executable action: Execute N2 searches and compare the observed
+   contribution to the frozen question. Add E1 or T03 only for a documented
+   remaining uncertainty/contribution.
+
+   Output / pass criterion: `n2.md` records publish / combine / benchmark / hold
+   / stop, sources and rationale; N3 only when submission is actually selected.
+   No paper, clinical validity or publication acceptance is presumed.
 
 T01 owns missing cohort evidence; T07 owns missing method evidence; the selected
 execution-route owner supplies actual workload-specific evidence; an
@@ -120,15 +159,18 @@ frozen protocol or optional EPIC blocker.
 
 ### 5 December — actual technical readiness, remaining admission
 
-[#102 and #104 bounded technical reception](../../archive/t07_qc_named_scale_20261205/index.md)
+[#102 and #104 bounded technical
+reception](../../archive/t07_qc_named_scale_20261205/index.md)
 passed exact-tree and receiving-main verification, including full
 408966-feature invented 22/36-sample matrices and both complete
 statistical families. This removes the named exchange/scale
 uncertainty for the tested scope; it does not admit any subjects.
-The [updated handoff](../../../research/qualification/t02-qc-admission-handoff-2026-12-05.md)
+The [updated
+handoff](../../../research/qualification/t02-qc-admission-handoff-2026-12-05.md)
 records actual QC failure decomposition, the required source and
 policy decisions, current prior art and the existing revised
-[determination packet](../../../research/source-access-ethics.md#5-december--current-written-determination-routing-still-draft).
+[determination
+packet](../../../research/source-access-ethics.md#5-december--current-written-determination-routing-still-draft).
 Proceed only after source/independence, appropriate approved
 environment and institutional, sample/QC and post-QC design
 receipts, then N1. No outcome-derived cohort or covariate selection;
@@ -149,7 +191,11 @@ For a dedicated, stable, already safely extracted **synthetic** export, with
 `SYNTHETIC_EXPORT_ROOT` and `OBSERVED_SUMMARY_SHA256` supplied independently:
 
 ```sh
-PYTHONPATH=scripts python -c 'from pathlib import Path; import sys; from named_artifact_receiving import verify_named_artifacts; print(verify_named_artifacts(Path(sys.argv[1]), sys.argv[2]))' "$SYNTHETIC_EXPORT_ROOT" "$OBSERVED_SUMMARY_SHA256"
+PYTHONPATH=scripts python -c 'from pathlib import Path; import sys; '\
+'from named_artifact_receiving import verify_named_artifacts; '\
+'print(verify_named_artifacts(Path(sys.argv[1]), '\
+''\
+'sys.argv[2]))' "$SYNTHETIC_EXPORT_ROOT" "$OBSERVED_SUMMARY_SHA256"
 ```
 
 The candidate reuses the existing model_eval.verify_artifact implementation
@@ -165,7 +211,8 @@ remain unchanged.
 
 ### 7 December — bounded named-artifact receiver received
 
-The [engineering receiving archive](../../archive/engineering_receiving_20261207/index.md)
+The [engineering receiving
+archive](../../archive/engineering_receiving_20261207/index.md)
 records #136 at main `c86ddda6755d2441bd7bfe986a4b912f88e352b8`,
 passing receiving run 47800698893 and the separately observed exact-byte
 replay of all 26 synthetic payloads. #140 subsequently extends the same
@@ -178,7 +225,8 @@ E2/E3 have not been executed.
 ## 8 December — selected transportability study and executed source preparation
 
 The owner selects the question and the [N0 direction review](n0-2026-12-08.md)
-records proceed/narrow. The [T01 source replay](../../../research/qualification/t01-cohort-resolution-2026-12-08.md)
+records proceed/narrow. The [T01 source
+replay](../../../research/qualification/t01-cohort-resolution-2026-12-08.md)
 resolves the 20 source-molecular case joins, 20 native control roles, array
 keys and distinct age semantics; 40 candidates remain held for actual QC,
 post-QC design, production-method acceptance and N1. Use the current
