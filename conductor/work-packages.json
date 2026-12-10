@@ -396,7 +396,7 @@
       ],
       "integrator": "root",
       "branch": "maintenance/a01-a08-consolidated-20261211",
-      "pull_request": null,
+      "pull_request": 211,
       "acceptance": [
         "PR207 exact protected candidate and receiving-main evidence are verified and retained.",
         "Applicable remaining assurance controls have exact-source implementation, actual execution, independent review and explicit findings, applicability and external-dependency dispositions.",
@@ -521,7 +521,11 @@
             "research/qualification/assurance-2026-12-11/review-fair-refresh34-checks.json",
             "research/qualification/assurance-2026-12-11/review-release-constants-final.json",
             "research/qualification/assurance-2026-12-11/review-staged-privacy-final.json",
-            "research/qualification/assurance-2026-12-11/health-final-local.json"
+            "research/qualification/assurance-2026-12-11/health-final-local.json",
+            "research/qualification/assurance-2026-12-11/hosted-preflight-repair.json",
+            "research/qualification/assurance-2026-12-11/hosted-strict-initial.json",
+            "research/qualification/assurance-2026-12-11/review-integration-initial.json",
+            "research/qualification/assurance-2026-12-11/review-hosted-preflight-repair.json"
           ]
         }
       ],
@@ -535,7 +539,25 @@
         {
           "kind": "execution",
           "path": "research/qualification/assurance-2026-12-11/independent-review.json",
-          "sha256": "7f43648c268240b65f7fdda86d628f9312eed520d8794cced1be019a4e16bc0a"
+          "sha256": "3518bf93775988344fa3be292fefbcf2f25a1c9089fb0538071ad86a8c24e36d"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/assurance-2026-12-11/hosted-preflight-repair.json",
+          "sha256": "810a454e878ff1677d5044ca2a28ec212abafc77babe7743c825e7dede969f1f",
+          "source_sha": "6b67dde82c752ccf569266558fb1b2357c6b4c9f"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/assurance-2026-12-11/hosted-strict-initial.json",
+          "sha256": "34c42245ea20f694f9711da6c76c2c4c23cdc181652b15d4d11c25ce2e458704",
+          "source_sha": "6b67dde82c752ccf569266558fb1b2357c6b4c9f"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/assurance-2026-12-11/review-integration-initial.json",
+          "sha256": "74a1408e0f56cf9fc065f925a0006ab800aebc24a5c76571c69b54755a943a49",
+          "source_sha": "6b67dde82c752ccf569266558fb1b2357c6b4c9f"
         }
       ],
       "exclusions": [

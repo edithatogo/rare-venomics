@@ -71,6 +71,9 @@ jobs:
     permissions:
       contents: read
       actions: read
+    env:
+      # Qualify all analysed code, including on pull requests.
+      CODEQL_ACTION_DIFF_INFORMED_QUERIES: 'false'
     strategy:
       fail-fast: false
       matrix:
@@ -150,6 +153,7 @@ jobs:
           uv sync --project tools/hf-release --frozen --python 3.15.2
           uv run --project tools/hf-release --frozen python tools/hf-release/publisher.py \
             --manifest research/releases/2026-12-11-assurance-metadata/manifest.json --root . \
+            --data-root "$RUNNER_TEMP/metadata-unused-cache" \
             --source-revision "$SOURCE_REVISION" --receipt "$RUNNER_TEMP/metadata-local-validation.json"
           uv run --project tools/hf-release --frozen python tools/hf-release/pipeline.py publish-inputs \
             --config research/releases/2026-12-11-assurance-metadata/publication-plan.json --root . \

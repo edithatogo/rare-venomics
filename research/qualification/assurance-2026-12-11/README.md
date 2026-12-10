@@ -121,6 +121,16 @@ The release preserves source-specific rights and disabled Dataset Viewer and
 introduces no model loader or scientific admission. BioCroissant remains
 unimplemented at the inspected upstream source.
 
+The [first hosted attempt and repair](hosted-preflight-repair.json) retain
+the missing publisher argument failure and the corrected exact preflight.
+The [initial native-hook artifact](hosted-strict-initial.json) passed all
+44 full checks and its 64 members were independently verified. Its 55 staged
+privacy advisories are separate from the earlier local delta counts. The
+[initial integration review](review-integration-initial.json) requested the
+actual preflight and stale-scope repairs, which remain recorded.
+The original-source hosted FAIR assessment completed at 3/5. Current-head
+hosted gates and receiving remain required after the repair.
+
 ## Integration and receiving
 
 The [component execution record](integration.json) retains 525 harness tests

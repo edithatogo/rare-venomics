@@ -20,9 +20,9 @@ candidate checks and successful receiving-main Strict. The last retained
 ruleset observation enforces current-base PR checks with no bypass and zero
 required human approvals, but review-thread resolution is false. Owner
 recovery procedure is documented; account MFA, effective collaborator grants
-and recovery readiness are unobserved. A07 owns the remaining effective
-Renovate inheritance gate. This package needs its own exact-current-base hook,
-checks and receiving evidence.
+and recovery readiness are unobserved. A07 owns post-removal continuity and
+central registry reconciliation. This package needs its own exact-current-base
+hook, checks and receiving evidence.
 
 ## A02 — security supply chain
 
