@@ -1,0 +1,233 @@
+{
+  "receiving_base": "96ae0ae13795ef8fd5e5fc49adb0c4c6b0b112c2",
+  "preserved_input_releases": 25,
+  "registered_input_releases": 29,
+  "core_accessions": 29,
+  "selected_core_accessions": 25,
+  "source_original_objects": 14,
+  "source_original_bytes": 20842755452,
+  "notice_binding_amendments": [
+    {
+      "path": "research/releases/2026-12-10-rare-disease-processed-originals/NOTICE.md",
+      "original_binding": {
+        "size_bytes": 3517,
+        "sha256": "14a7b89c50b2c7a2217fb89bf951d39691d78f22d4650d2d922083f6af8dea25"
+      },
+      "current_binding": {
+        "size_bytes": 3705,
+        "sha256": "d6daf71af420aef7be66b72cd078123c617e552f577aadb98f46fca4b9afe04e"
+      },
+      "reason": "Markdown formatting only; original source payload and qualification receipt unchanged."
+    },
+    {
+      "path": "research/releases/2026-12-10-rare-disease-array-chromatin-originals/NOTICE.md",
+      "original_binding": {
+        "size_bytes": 3742,
+        "sha256": "6e7b3cecdb9180f0e1f3674026cabc1567c226bffdb0f3191c1670a259c7f1d8"
+      },
+      "current_binding": {
+        "size_bytes": 3749,
+        "sha256": "488436687e72e9fc8a73e2f65783dcde06ad9bf691de4dbfcd8c7e894a6e63e8"
+      },
+      "reason": "Markdown formatting only; original source payload and qualification receipt unchanged."
+    },
+    {
+      "path": "research/releases/2026-12-10-kabuki-neural-chip-original/NOTICE.md",
+      "original_binding": {
+        "size_bytes": 4118,
+        "sha256": "5a57c1c544117077ea0ebba12f6f61ca50a003258730d1d070b30466e5cf4f83"
+      },
+      "current_binding": {
+        "size_bytes": 4126,
+        "sha256": "7c4261d39ade4f187ef7851d86959d18a65366a4b15717b283440c4c37a78c41"
+      },
+      "reason": "Markdown formatting only; original source payload and qualification receipt unchanged."
+    }
+  ],
+  "new_registration_ids": [
+    "2026-12-10-methylation-matrices-wave7",
+    "2026-12-10-rare-disease-processed-originals",
+    "2026-12-10-rare-disease-array-chromatin-originals",
+    "2026-12-10-kabuki-neural-chip-original"
+  ],
+  "scientific_stage_definitions_unchanged": true,
+  "new_scientific_consumers": [],
+  "schema_version": 1,
+  "record_type": "source_delivery_integration_candidate",
+  "recorded_on": "2026-12-10",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 200,
+  "initial_staged_head": "32f0848cdcc01e88b1fe6509f0f8a4c136ff1b10",
+  "delivery_contract": "research/experiments/source-delivery.md",
+  "registration_status": "registered_candidate_pending_protected_integration_and_actual_publication",
+  "new_registrations": [
+    {
+      "id": "2026-12-10-methylation-matrices-wave7",
+      "manifest": "research/releases/2026-12-10-methylation-matrices-wave7/manifest.json",
+      "manifest_sha256": "835e64048be49efdfc369611a64c1895d8b4cd38f7a2bddbac9e619bafb78aa4",
+      "mode": "publish",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": []
+    },
+    {
+      "id": "2026-12-10-rare-disease-processed-originals",
+      "manifest": "research/releases/2026-12-10-rare-disease-processed-originals/manifest.json",
+      "manifest_sha256": "e73e7f922cdaad478531cbc2f75a6910ea2aa5e83302d45f0a31110b17d72540",
+      "mode": "publish",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": []
+    },
+    {
+      "id": "2026-12-10-rare-disease-array-chromatin-originals",
+      "manifest": "research/releases/2026-12-10-rare-disease-array-chromatin-originals/manifest.json",
+      "manifest_sha256": "5cef0da56693f71b45e1fef304cb513af847bc55228299a1048492bb529e5b2f",
+      "mode": "publish",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": []
+    },
+    {
+      "id": "2026-12-10-kabuki-neural-chip-original",
+      "manifest": "research/releases/2026-12-10-kabuki-neural-chip-original/manifest.json",
+      "manifest_sha256": "1d101c73cbb3e86759d16d41fac5f0b788b059c6f1d873f51180075e6f3874b7",
+      "mode": "publish",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": []
+    }
+  ],
+  "readiness": {
+    "milestones": 62,
+    "ids_statuses_dependencies_unchanged": true,
+    "scope_changes": [
+      "V01.source_metadata",
+      "V01.event_source_bytes"
+    ],
+    "scientific_admission_granted_by_this_package": false,
+    "N1_frozen_by_this_package": false,
+    "disease_effects_fit_by_this_package": false
+  },
+  "source_qualification": {
+    "newly_qualified_originals": 12,
+    "newly_qualified_bytes": 15030060621,
+    "prior_qualified_wave7_originals": 2,
+    "prior_qualified_wave7_bytes": 5812694831,
+    "locally_retained_new_small_originals": 7,
+    "locally_retained_new_small_bytes": 19494824,
+    "new_large_streams_qualified_without_payload_retention": 5,
+    "new_large_stream_bytes": 15010565797
+  },
+  "initial_hosted_qualification": {
+    "source_head": "32f0848cdcc01e88b1fe6509f0f8a4c136ff1b10",
+    "run_id": 48481509535,
+    "artifact_id": 16370503079,
+    "artifact_bytes": 295248,
+    "artifact_sha256": "a1ec13ec210bb65a8c650c625da367367691046e0c4d6cb73938b7be3bcef7ca",
+    "artifact_members": 64,
+    "all_member_crc_passed": true,
+    "native_hook": {
+      "base": "3d020177ae3ba74d5ff5b0b47017ca581f3b7176",
+      "candidate": "eecd1cf3bce7ae923cd3df62e78ba87bf84d38e6",
+      "tree": "1c24ae686cbbb973ee5612aeeb914255f7bb455e",
+      "replay_commit": "7a07b780235bcdb042c41903031218e9d8250c59",
+      "hook_passed": true
+    },
+    "strict_status": "passed",
+    "strict_checks_passed": 44,
+    "strict_checks_total": 44,
+    "four_app_bound_required_checks": [
+      {
+        "name": "strict-verification",
+        "app_id": 15368,
+        "conclusion": "success"
+      },
+      {
+        "name": "privacy-and-secrets",
+        "app_id": 15368,
+        "conclusion": "success"
+      },
+      {
+        "name": "dependency-review",
+        "app_id": 15368,
+        "conclusion": "success"
+      },
+      {
+        "name": "codecov/patch",
+        "app_id": 254,
+        "conclusion": "success"
+      }
+    ]
+  },
+  "local_final_checks": {
+    "contracts": "passed; local links, JSON and 62 milestones",
+    "all29_manifests_and_retained_metadata_pins": "passed",
+    "markdown": "Six new files passed pinned markdownlint-cli2 v0.23.2/markdownlint v0.41.1 with default rules; no rule weakened.",
+    "earlier_local_full_strict": "Baseline missing-tools failure and later interrupted130 retained separately; hosted success does not rewrite them."
+  },
+  "initial_assurance_findings": {
+    "strict_and_required_checks": "passed",
+    "opengrep": "Two findings observed both on initial candidate and its base; individual equality not established by aggregate comparison.",
+    "repository_health": "Initial candidate added74 Markdown diagnostics; affected unpublished Markdown was reformatted and focused six-file pinned lint passed. Whole-repository assurance is not declared passed."
+  },
+  "agent_context_delivery": {
+    "entry_path": [
+      "AGENTS.md",
+      "research/experiments/README.md",
+      "research/experiments/source-delivery.md"
+    ],
+    "decision": "Use the existing agent entry point and its executable-plan link; add the source-delivery contract there. Direct AGENTS/index/editorial changes remain with separately held PR198 and are not prerequisites of source preservation."
+  },
+  "separate_owners": {
+    "received": [
+      {
+        "pr": 195,
+        "merge": "3d020177ae3ba74d5ff5b0b47017ca581f3b7176"
+      },
+      {
+        "pr": 194,
+        "merge": "96ae0ae13795ef8fd5e5fc49adb0c4c6b0b112c2",
+        "preserved": "All25 previous registrations, actual cohort-QC/AIHW/source receipts and unchanged scientific definitions."
+      }
+    ],
+    "remaining": [
+      {
+        "pr": 198,
+        "scope": "Explicit held whole-health/SAST editorial qualification; do not merge through this source package."
+      },
+      {
+        "pr": 201,
+        "scope": "Separate guarded R inference qualification; no production numerical files changed here."
+      },
+      {
+        "pr": 188,
+        "scope": "Separate unresolved limma numerical reference contract."
+      },
+      {
+        "pr": 197,
+        "scope": "Separate T06 ClinPGx source receiving."
+      }
+    ]
+  },
+  "measurements": {
+    "delivery_prs_created": 1,
+    "source_originals_selected": 14,
+    "source_bytes_selected": 20842755452,
+    "observed_new_hub_publications_by_this_package": 0,
+    "observed_live_cache_reclamation": null,
+    "throughput_or_ci_savings_claimed": false
+  },
+  "remaining_receiving": [
+    "Final independent registry/source review",
+    "Exact current-base installed native-hook replay and all required checks for final candidate",
+    "Protected integration after previous exact-main publisher completes",
+    "Actual matching source fetch, immutable publication/read-back and per-release cleanup receipts"
+  ],
+  "received_parent_publication": {
+    "source_revision": "96ae0ae13795ef8fd5e5fc49adb0c4c6b0b112c2",
+    "strict_run": 48482397734,
+    "publisher_run": 48482397692,
+    "conclusion": "success",
+    "aihw_receipt": "research/qualification/v01-aihw-published-receiving-2026-12-10.json",
+    "aihw_receipt_sha256": "24388e0e49ba7531422bdad3f0b1e70dece2cb78b0fed4c7aa0761d0b86c2344",
+    "hub_revision": "c0c1c8816aa0f101a3cc147c472592c884ad8210",
+    "independently_verified_objects": 5
+  }
+}

@@ -889,3 +889,72 @@ production named M/selected-method qualification, disease-conditioned D/E and
 final N1 keep their existing order. No new generic identity, institution,
 owner-device or accelerator prerequisite is added. This increment leaves actual
 selected-cohort execution and the T01/T02/T07 scientific parents open.
+
+## 10 December — private selected40 execution received
+
+The previously described next private invocation is complete. The [aggregate
+execution
+receipt](../../../research/qualification/t01-selected40-qc-execution-2026-12-10.json)
+records 40 native completions, zero failed attempts and the exact
+runtime/source/output bindings. The independently qualified private runtime
+reproduced all seven unrelated native reference outputs byte for byte before
+the actual cohort run. Official owner-device acceptance remains a separate
+unobserved route; it is not a new prerequisite for this completed private
+workload.
+
+The [initial independent assay
+review](../../../research/qualification/selected40-initial-assay-adjudication-v2-2026-12-10.md)
+records 23 technical retentions, 17 holds and zero exclusions. The [initial
+structural design
+review](../../../research/qualification/t01-initial-post-qc-design-2026-12-10.json)
+completed with held status. The control-component supplement and any revised
+assay decision remain separately bound. Neither high usable-probe coverage nor
+successful process exit waives a flag; no 95% combined-valid-M sample
+threshold is adopted.
+
+The next receiving boundary is the private M/design consumer, after final
+assay adjudication and a matching design receipt. Preserve complete feature/NA
+families and separate study models; candidate receiving must perform no effect
+fitting. Production consumer qualification, disease-conditioned D/E, N1 and
+T01/T02/T07 scientific admission remain open. Optional Rust admission is
+separate from the qualified native fallback.
+
+The separate [control-component
+export](../../../research/qualification/selected-qc-2026-12-10-control-components-aggregate.json)
+is also complete: all 40 assays, all 848 canonical control rows per assay, all
+200 screening-score comparisons with zero residual, and byte-identical
+original screening files. The unchanged flags and thresholds remain in force.
+One launcher setup failure occurred before R and is retained; there were zero
+failed assay exports. Independent adjudication of these component signals is a
+separate decision.
+
+## 10 December — control-informed adjudication and actual design received
+
+The [separately frozen assay addendum](../../../research/qualification/selected40-component-assay-adjudication-addendum-v2-2026-12-10.md)
+now retains all 40 assays for subsequent technical/design review, with zero
+holds or exclusions. All 17 original numerical flags and the initial 23/17
+review remain preserved. The independent decision uses native control
+responses and background separation, not a new numeric override, a 95%
+combined-valid-M gate or disease/design/effect consequences.
+
+The [direct original staining supplement](../../../research/qualification/selected-qc-2026-12-10-raw-staining-aggregate.json)
+received all 320 address-channel rows. All 44 native unavailable staining cells
+map to original Mean=0/NBeads=0; positive controls remain explicitly unavailable
+for 13 assays. No zero was imputed as a measured signal or conversion fraction.
+
+The [actual subsequent design invocation](../../../research/qualification/t01-component-post-qc-design-2026-12-10.json)
+exited zero. [Independent source and matrix receiving](../../../research/qualification/selected40-post-qc-design-independent-review-v2-2026-12-10.md)
+reconstructed all 126 full and leave-one-out matrices and matched every reported
+field. The 11+11 and 9+9 primary models have rank/residual-df 7/15 and 6/12;
+all 22 and 18 primary leave-one-out checks pass. Both Brazilian position
+sensitivities are full-sample ready but each retains one nonestimable omission
+out of 18. This limitation remains in the prospective method review.
+
+[PR #195](https://github.com/edithatogo/rare-venomics/pull/195) is the sole
+private M/design implementation path after identical duplicate #196 was closed.
+Recreate the actual design against its integrated helper using the unchanged
+frozen assay decisions before one actual private M-family receiving run.
+Preserve all fixed-family rows and literal M/NA tokens in separate study
+bundles, with no effect fitting. Selected-method qualification, final dated N1
+and scientific/sample admission remain open. Initial adjudication and held
+design receipts are historical evidence, not overwritten decisions.

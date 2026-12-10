@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "record_type": "independent_candidate_review_binding",
+  "review_id": "pr190-exact-candidate-binding-2026-12-10",
+  "observed_at": "2026-12-10T03:52:45.580397+00:00",
+  "reviewer_context": "/root/design_review",
+  "repository": "edithatogo/rare-venomics",
+  "candidate_revision": "e25126f2bdbfd3aca56e09755942926b07c081e0",
+  "tree": "3cc9213856167a6335347da0ba9045a08084cb93",
+  "parents": [
+    "1e5a69bf63b6ec3cd36975b0fcd0a9a714f59e65"
+  ],
+  "files": [
+    {
+      "path": "research/experiments/pipeline.json",
+      "git_blob": "18ec89f351df579932f085e02f792ecfcb02a7db",
+      "status": "modified",
+      "sha256": "4ca6a0795952af5c06b906f841db1f626677cb7976684ae2a900a967b3351a11"
+    },
+    {
+      "path": "research/experiments/source-dispositions.json",
+      "git_blob": "0b14f1ee25e5070ec2fed8829420bd8b9d288f6e",
+      "status": "modified",
+      "sha256": "ab408715d179f6c9d1eedee3e38cbe0d97723ef297b9911988dd88f686126f74"
+    },
+    {
+      "path": "research/qualification/bronze-large-originals-review-2026-12-10.json",
+      "git_blob": "36f47a8409ead54b308bf25496e0ad767e71f198",
+      "status": "added",
+      "sha256": "1c95ba86ea4e2cf8627cd7a19f34b3dd875b1e71f6cb2c02c461593d3b0c70c4"
+    },
+    {
+      "path": "research/qualification/pr189-independent-review-v2-2026-12-10.json",
+      "git_blob": "3f51c9e6b9aa338bb637fb70397081fa117d50c1",
+      "status": "added",
+      "sha256": "270362bb209e669647387740f3640b34295e64b703787a3e96f62158253f35f5"
+    },
+    {
+      "path": "research/qualification/pr189-independent-review-v2-2026-12-10.md",
+      "git_blob": "675d2c408a20b86894cfdb5ee32e25d8b80d71be",
+      "status": "added",
+      "sha256": "30832ec8516f02c481b73d3a0c475429085a7e812fed9cb330665f586213af00"
+    },
+    {
+      "path": "research/qualification/source-disk-budget-qualification-2026-12-10.json",
+      "git_blob": "289d69805e47c03e4ce9417d4e113644080c7d90",
+      "status": "added",
+      "sha256": "fcba3b7d3da0b72be15f677d34afe5e745fbaeb5d2d44870d99355d893a520d0"
+    },
+    {
+      "path": "research/qualification/wave5-agentic-review-v2-2026-12-10.json",
+      "git_blob": "4af12734efff853de6cfcdd25828d79980fad081",
+      "status": "added",
+      "sha256": "2740abed2d46d84ba78f04e8cb32bbcc0405c734b79f7901909087eedf3527d8"
+    },
+    {
+      "path": "research/qualification/wave5-agentic-review-v2-2026-12-10.md",
+      "git_blob": "10b4989cafa40c643439de53ae7e19a31e67cb02",
+      "status": "added",
+      "sha256": "19935c30a6dd47283f9bda742c86e671f846e3004e165cb51d38fe29f0e584d4"
+    },
+    {
+      "path": "research/releases/2026-12-10-methylation-originals-wave5/NOTICE.md",
+      "git_blob": "97fcb9577ca3787020be54a8e10910448762e2c2",
+      "status": "added",
+      "sha256": "b6c89d005648dc65d28fa3d2c305ee54dd66313408275b7e7c3a5c60ff31682b"
+    },
+    {
+      "path": "research/releases/2026-12-10-methylation-originals-wave5/manifest.json",
+      "git_blob": "543117f516faa06f44a99d46cfe671ea9059dca8",
+      "status": "added",
+      "sha256": "7c43a2934248eacb255aaebb42432e26c257a5458996380f1d4a50661ed93fb2"
+    },
+    {
+      "path": "tools/hf-release/pipeline.py",
+      "git_blob": "479123cc19013a2948d8745bf45b1cb73f12f765",
+      "status": "modified",
+      "sha256": "4d07db35868e4705cfa4cde78b62bce3a50b51301c5826b4e4a3931aed60090f"
+    },
+    {
+      "path": "tools/hf-release/tests/test_pipeline.py",
+      "git_blob": "ee7d05a9eef021191e55813f45a38dc445fa9ad1",
+      "status": "modified",
+      "sha256": "010831163571283feccafacfea734cc2e830e8bde54c09d280eb54b631a66ce4"
+    }
+  ],
+  "decision": "previous_scoped_review_binds_exact_candidate",
+  "checks": {
+    "all12_git_blobs_match_remote_candidate": true,
+    "disk_guard_matches_reviewed_479123cc_blob": true,
+    "disk_tests_match_reviewed_ee7d05a9_blob": true,
+    "old22_pipeline_entries_unchanged": true,
+    "old22_disposition_registrations_unchanged": true,
+    "all29_original_dataset_identities_and_readiness_milestones_preserved": true,
+    "new_wave5_manifest_and_retained_artifact_pins_match": true,
+    "new_wave5_source_archive_pin_matches_prior_source_review": true,
+    "rights_registry_current_base_sha256_and_git_blob_match": true,
+    "wave5_has_no_consumer_stages": true,
+    "all_stages_unchanged_except_current_use_institution_hold_reason_reconciliation": true,
+    "wave6_wave7_not_activated": true
+  },
+  "publication_scope": {
+    "source_objects": 1,
+    "source_bytes": 4478484480,
+    "manifest_sha256": "7c43a2934248eacb255aaebb42432e26c257a5458996380f1d4a50661ed93fb2",
+    "scientific_admission": false,
+    "protected_publication_pending": true
+  },
+  "prior_review_scope": "Independent minimal disk guard review, five focused disk tests previously executed, source-specific Wave5/6/7 review, canonical NOTICE repair verified, and actual paired PR189 v2 records. No tests rerun for this exact-blob binding.",
+  "limits": [
+    "Root owns hosted qualification and main integration; this receipt does not claim hosted checks or publication success.",
+    "The only new original registered here is GSE269416_RAW.tar. GSE132181 metadata, clinical linkages and scientific consumers are not activated."
+  ],
+  "new_tests_run": false,
+  "repository_or_remote_mutations": false
+}
