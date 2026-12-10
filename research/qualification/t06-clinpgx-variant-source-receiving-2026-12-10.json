@@ -1,0 +1,423 @@
+{
+  "schema_version": 1,
+  "record_type": "clinpgx_variant_annotation_source_receiving",
+  "assessed_on": "2026-12-10",
+  "time_zone": "Australia/Brisbane",
+  "assessment_base": "c61f5d8684912f8171c34d9f56336f117dab5284",
+  "scope": "Actual public ClinPGx annotation source bytes, archive integrity, literal table schema and linkage receiving for bounded human pharmacogenomic reference qualification. No individual genotype processing, prescribing, molecular modelling or scientific inference.",
+  "decision": "source_bytes_and_literal_structure_received_public_payload_not_registered",
+  "source": {
+    "status": "received",
+    "observed_at_utc": "2026-12-10T05:19:38.692132+00:00",
+    "source_page": "https://www.clinpgx.org/downloads",
+    "source_url": "https://api.clinpgx.org/v1/download/file/data/variantAnnotations.zip",
+    "transport": "official visible download link then explicit Skip Survey & Download; no identity or institution supplied",
+    "size_bytes": 4332334,
+    "sha256": "26d19d72d9c2542bed65c92a3773f08e4cd28b46aa30fcb8397d8b935a4d55fa",
+    "zip_crc": "passed",
+    "members": [
+      {
+        "name": "LICENSE.txt",
+        "size_bytes": 1052,
+        "compressed_bytes": 575,
+        "sha256": "7156ee5b3c97870160e13ab5adde94c2e45ea965f6f5339a09be3d0ed0169b38"
+      },
+      {
+        "name": "CREATED_2026-12-05.txt",
+        "size_bytes": 39,
+        "compressed_bytes": 41,
+        "sha256": "3b886a76b4bb40171aa2f695e20da78538c5433b5b9cd5b88d0389aaef01ce06"
+      },
+      {
+        "name": "var_pheno_ann.tsv",
+        "size_bytes": 8894673,
+        "compressed_bytes": 1613954,
+        "sha256": "080d97183ce815a9746cf1c9f93dc1372f1188207f0b24ca20e5a7b20968ee8b"
+      },
+      {
+        "name": "var_drug_ann.tsv",
+        "size_bytes": 7211449,
+        "compressed_bytes": 1323841,
+        "sha256": "a697c2a38e3bcad68943348253b5cbcfe6801bffa7592b3fd02fe6286c98890c"
+      },
+      {
+        "name": "var_fa_ann.tsv",
+        "size_bytes": 1133754,
+        "compressed_bytes": 189496,
+        "sha256": "77ab29da425c6bcfa9f2efff6bfc88ee7ed04c2426c217e7d266f632b6125377"
+      },
+      {
+        "name": "study_parameters.tsv",
+        "size_bytes": 5642646,
+        "compressed_bytes": 1186006,
+        "sha256": "f3bce4b9710ba25507b5be87b9ffa7b651a0ef1bac6eceea093dc51e2e21fdff"
+      },
+      {
+        "name": "README.pdf",
+        "size_bytes": 20926,
+        "compressed_bytes": 17353,
+        "sha256": "cc2cedd5113853673ef75a3d4fb9e125ed8c6f1f6c1f5f3a1e080e51a7134553"
+      }
+    ]
+  },
+  "source_version": {
+    "creation_member": "CREATED_2026-12-05.txt",
+    "creation_literal": "Created on 12/05/2026 at 00:52:03 PST.",
+    "source_url_is_mutable": true,
+    "immutable_upstream_release_established": false,
+    "original_archive_retained_privately": true
+  },
+  "transport_history": [
+    {
+      "method": "public web retrieval",
+      "outcome": "Official usage-policy page returned JavaScript-only placeholder; PharmVar pages returned no readable text. This did not establish absent terms."
+    },
+    {
+      "method": "connected browser extension",
+      "outcome": "Originating browser context unavailable; no source read."
+    },
+    {
+      "method": "public cloud browser",
+      "outcome": "Official usage-policy, downloads and archive-help pages fully rendered. Automatic security verification completed; no CAPTCHA interaction."
+    },
+    {
+      "method": "direct standard-library HTTPS",
+      "requested_url": "https://api.clinpgx.org/v1/download/file/data/variantAnnotations.zip",
+      "observed_at_utc": "2026-12-10T05:18:04.656265+00:00",
+      "outcome": "HTTP 403; no original archive bytes received by this method."
+    },
+    {
+      "method": "official visible download UI",
+      "outcome": "Initial download wait timed out because the site presented an optional survey. Selected the visible Skip Survey & Download action, submitted no role/institution/reason, and received the exact ZIP. No account or permission change."
+    }
+  ],
+  "terms_receiving": {
+    "policy_url": "https://www.clinpgx.org/page/dataUsagePolicy",
+    "policy_observation": "Live rendered official page on 10 December 2026; last-modified literal 11/06/2026, not reinterpreted as a date format.",
+    "policy_summary": [
+      "ClinPGx/PharmGKB data are described as CC BY-SA 4.0, with attribution, notice of changes, share-alike and research-purpose/no-commercial-sale wording.",
+      "CPIC curated content is separately described as CC0, with requested attribution, source/date/version and current-content checks, and logo/service-mark limitations.",
+      "The downloads page explicitly excludes Related Projects data from the ClinPGx data-use agreement."
+    ],
+    "bundled_license_member": "LICENSE.txt",
+    "bundled_license_sha256": "7156ee5b3c97870160e13ab5adde94c2e45ea965f6f5339a09be3d0ed0169b38",
+    "bundled_license_summary": "The CC BY-SA 4.0 notice additionally states that recipients of redistributed changed/reused products must first agree to that licence, proof be available to ClinPGx, and data not be sold. These literal source-specific conditions are retained, not silently replaced by the licence label or the differently worded web summary.",
+    "public_payload_disposition": "Not registered or uploaded. Exact bundled conditions, downstream compatibility, attribution and distribution mechanism require independent source-specific review before any public payload release.",
+    "code_license_inherited": false,
+    "cpic_license_applied_to_clinpgx_archive": false
+  },
+  "readme_receiving": {
+    "member": "README.pdf",
+    "size_bytes": 20926,
+    "sha256": "cc2cedd5113853673ef75a3d4fb9e125ed8c6f1f6c1f5f3a1e080e51a7134553",
+    "pages": 5,
+    "all_pages_inspected": true,
+    "extraction_runtime": {
+      "python": "3.12.16",
+      "pypdf": "6.21.4"
+    },
+    "official_help_url": "https://www.clinpgx.org/page/downloadVariantAnnotationsHelp",
+    "scope": "Three different annotation templates and cross-referenced study parameters. The source describes selective literature curation; no exhaustive census is inferred."
+  },
+  "literal_structure": {
+    "archive_sha256": "26d19d72d9c2542bed65c92a3773f08e4cd28b46aa30fcb8397d8b935a4d55fa",
+    "profiles": {
+      "var_pheno_ann.tsv": {
+        "bytes": 8894673,
+        "sha256": "080d97183ce815a9746cf1c9f93dc1372f1188207f0b24ca20e5a7b20968ee8b",
+        "header_count": 25,
+        "headers": [
+          "Variant Annotation ID",
+          "Variant/Haplotypes",
+          "Gene",
+          "Drug(s)",
+          "PMID",
+          "Phenotype Category",
+          "Significance",
+          "Notes",
+          "Sentence",
+          "Alleles",
+          "Specialty Population",
+          "Metabolizer types",
+          "isPlural",
+          "Is/Is Not associated",
+          "Direction of effect",
+          "Side effect/efficacy/other",
+          "Phenotype",
+          "Multiple phenotypes And/or",
+          "When treated with/exposed to/when assayed with",
+          "Multiple drugs And/or",
+          "Population types",
+          "Population Phenotypes or diseases",
+          "Multiple phenotypes or diseases And/or",
+          "Comparison Allele(s) or Genotype(s)",
+          "Comparison Metabolizer types"
+        ],
+        "rows": 14609,
+        "unique_ids": 14609,
+        "duplicate_id_groups": 0,
+        "blank_ids": 0,
+        "malformed_row_width_count": 0,
+        "blank_pmids": 0,
+        "non_numeric_pmid_rows": 0
+      },
+      "var_drug_ann.tsv": {
+        "bytes": 7211449,
+        "sha256": "a697c2a38e3bcad68943348253b5cbcfe6801bffa7592b3fd02fe6286c98890c",
+        "header_count": 22,
+        "headers": [
+          "Variant Annotation ID",
+          "Variant/Haplotypes",
+          "Gene",
+          "Drug(s)",
+          "PMID",
+          "Phenotype Category",
+          "Significance",
+          "Notes",
+          "Sentence",
+          "Alleles",
+          "Specialty Population",
+          "Metabolizer types",
+          "isPlural",
+          "Is/Is Not associated",
+          "Direction of effect",
+          "PD/PK terms",
+          "Multiple drugs And/or",
+          "Population types",
+          "Population Phenotypes or diseases",
+          "Multiple phenotypes or diseases And/or",
+          "Comparison Allele(s) or Genotype(s)",
+          "Comparison Metabolizer types"
+        ],
+        "rows": 13096,
+        "unique_ids": 13096,
+        "duplicate_id_groups": 0,
+        "blank_ids": 0,
+        "malformed_row_width_count": 0,
+        "blank_pmids": 0,
+        "non_numeric_pmid_rows": 0
+      },
+      "var_fa_ann.tsv": {
+        "bytes": 1133754,
+        "sha256": "77ab29da425c6bcfa9f2efff6bfc88ee7ed04c2426c217e7d266f632b6125377",
+        "header_count": 23,
+        "headers": [
+          "Variant Annotation ID",
+          "Variant/Haplotypes",
+          "Gene",
+          "Drug(s)",
+          "PMID",
+          "Phenotype Category",
+          "Significance",
+          "Notes",
+          "Sentence",
+          "Alleles",
+          "Specialty Population",
+          "Assay type",
+          "Metabolizer types",
+          "isPlural",
+          "Is/Is Not associated",
+          "Direction of effect",
+          "Functional terms",
+          "Gene/gene product",
+          "When treated with/exposed to/when assayed with",
+          "Multiple drugs And/or",
+          "Cell type",
+          "Comparison Allele(s) or Genotype(s)",
+          "Comparison Metabolizer types"
+        ],
+        "rows": 2198,
+        "unique_ids": 2198,
+        "duplicate_id_groups": 0,
+        "blank_ids": 0,
+        "malformed_row_width_count": 0,
+        "blank_pmids": 0,
+        "non_numeric_pmid_rows": 0
+      },
+      "study_parameters.tsv": {
+        "bytes": 5642646,
+        "sha256": "f3bce4b9710ba25507b5be87b9ffa7b651a0ef1bac6eceea093dc51e2e21fdff",
+        "header_count": 17,
+        "headers": [
+          "Study Parameters ID",
+          "Variant Annotation ID",
+          "Study Type",
+          "Study Cases",
+          "Study Controls",
+          "Characteristics",
+          "Characteristics Type",
+          "Frequency In Cases",
+          "Allele Of Frequency In Cases",
+          "Frequency In Controls",
+          "Allele Of Frequency In Controls",
+          "P Value",
+          "Ratio Stat Type",
+          "Ratio Stat",
+          "Confidence Interval Start",
+          "Confidence Interval Stop",
+          "Biogeographical Groups"
+        ],
+        "rows": 36209,
+        "unique_ids": 36209,
+        "duplicate_id_groups": 0,
+        "blank_ids": 0,
+        "malformed_row_width_count": 0,
+        "distinct_referenced_annotation_ids": 28631
+      }
+    },
+    "annotation_rows": 29903,
+    "annotation_unique_ids": 29903,
+    "annotation_duplicate_id_groups_across_files": 0,
+    "distinct_literal_pmids": 9247,
+    "distinct_literal_gene_fields": 2084,
+    "study_parameter_rows": 36209,
+    "study_annotation_refs_missing": 0,
+    "annotations_without_study_parameters": 1272,
+    "study_rows_with_unresolved_annotation": 0,
+    "scientific_admission": false,
+    "interpretation": "Literal structural source receiving only. Annotation or study-parameter counts are not independent studies, participants, clinical validity or completeness of literature."
+  },
+  "pinned_runtime_replay": {
+    "python": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]",
+    "status": "passed",
+    "scope": "Reparsed all four complete TSV members with strict csv.DictReader; checked original headers, row widths, unique nonblank IDs, exact counts and complete annotation-reference resolution. No new production parser or dependency."
+  },
+  "cpic_overlap": {
+    "cpic_pinned_gene_count": 15,
+    "cpic_register_git_blob": "8fd175f12dc369f81a2e847a0e032421cc67b76f",
+    "gene_scope_overlap": [
+      {
+        "gene": "ABCG2",
+        "annotation_rows": 303,
+        "distinct_literal_pmids": 175
+      },
+      {
+        "gene": "CACNA1S",
+        "annotation_rows": 16,
+        "distinct_literal_pmids": 10
+      },
+      {
+        "gene": "CYP2B6",
+        "annotation_rows": 677,
+        "distinct_literal_pmids": 295
+      },
+      {
+        "gene": "CYP2C19",
+        "annotation_rows": 1700,
+        "distinct_literal_pmids": 779
+      },
+      {
+        "gene": "CYP2C9",
+        "annotation_rows": 1155,
+        "distinct_literal_pmids": 545
+      },
+      {
+        "gene": "CYP2D6",
+        "annotation_rows": 1657,
+        "distinct_literal_pmids": 893
+      },
+      {
+        "gene": "CYP3A5",
+        "annotation_rows": 1010,
+        "distinct_literal_pmids": 633
+      },
+      {
+        "gene": "DPYD",
+        "annotation_rows": 836,
+        "distinct_literal_pmids": 210
+      },
+      {
+        "gene": "G6PD",
+        "annotation_rows": 169,
+        "distinct_literal_pmids": 115
+      },
+      {
+        "gene": "NAT2",
+        "annotation_rows": 287,
+        "distinct_literal_pmids": 150
+      },
+      {
+        "gene": "NUDT15",
+        "annotation_rows": 129,
+        "distinct_literal_pmids": 74
+      },
+      {
+        "gene": "RYR1",
+        "annotation_rows": 513,
+        "distinct_literal_pmids": 149
+      },
+      {
+        "gene": "SLCO1B1",
+        "annotation_rows": 569,
+        "distinct_literal_pmids": 276
+      },
+      {
+        "gene": "TPMT",
+        "annotation_rows": 302,
+        "distinct_literal_pmids": 178
+      },
+      {
+        "gene": "UGT1A1",
+        "annotation_rows": 432,
+        "distinct_literal_pmids": 216
+      }
+    ],
+    "scope": "Exact whole Gene-field equality to the received CPIC workbook gene set. This measures lexical source coverage only, not row equivalence, shared studies, biological independence or clinical agreement."
+  },
+  "received_existing_cpic_publication": {
+    "source_revision": "be722d5e4e6ead79a0169af1bccd9f1f9e9de180",
+    "publisher_run": 48476135659,
+    "artifact": {
+      "id": 16369118251,
+      "size_bytes": 80958,
+      "sha256": "f6d77fe8b2694188bcdafb041faa0eb0d3fdb7d048a852013cfd1d26b00aa917",
+      "zip_members": 26
+    },
+    "inventory_receipt": {
+      "size_bytes": 179828,
+      "sha256": "e9d450619763834701bc9ac9fdd2a5340c9e8a1f106775e7ac5d97d06d7045d5"
+    },
+    "releases": [
+      {
+        "release_id": "2026-12-08-cpic-change-history",
+        "status": "remote_verified",
+        "hub_revision": "53d72b8aff5ebf4cb7a3e1b278d4120f304e56a8",
+        "manifest_sha256": "0df8f9c829dbed21fd103e58706979aacad07178855eb645156a52d2e000bb8a",
+        "source_object_count": 3,
+        "verified_remote_objects": 4,
+        "consumer_stages": [],
+        "verification_methods": {
+          "download_sha256": 4
+        }
+      },
+      {
+        "release_id": "2026-12-08-cpic-diplotypes",
+        "status": "remote_verified",
+        "hub_revision": "53d72b8aff5ebf4cb7a3e1b278d4120f304e56a8",
+        "manifest_sha256": "5d2c6394c514557f0c3e2a00dd9d48b4fbb73f3a5d99d86f63c022fe96eab956",
+        "source_object_count": 16,
+        "verified_remote_objects": 17,
+        "consumer_stages": [],
+        "verification_methods": {
+          "download_sha256": 14,
+          "lfs_sha256": 3
+        }
+      }
+    ],
+    "independent_readback": "Both manifests were read through the official Hub connector at the exact immutable revision and their complete UTF-8 byte lengths and SHA-256 were recomputed. No new CPIC workbook download or clinical validation is claimed.",
+    "historical_receiving": "PR132 is actually merged at 0047cc0de54858d6018d44a43940c722a013665a. Earlier native-replay receipts and original failed formatting/source-transfer attempts remain historical; no gene-by-gene adapter or repeat implementation is proposed."
+  },
+  "scientific_limits": [
+    "Annotation IDs, parameter rows and distinct PMID strings are distinct source record types, not independent participants, cohorts or studies.",
+    "Multiple annotation records can derive from one publication, and publications can reuse participants. Source-level event/cohort overlap is not resolved here.",
+    "The 1,272 annotations without a parameter row are retained as observed missing coverage; no imputation or automatic rejection is applied.",
+    "CPIC gene-name overlap does not establish table equality, shared study provenance, independent replication or clinical agreement.",
+    "The functional-analysis table remains a source-provenance family. No toxin function, potency, target, structure or sequence workflow is created."
+  ],
+  "next_bounded_work": "Independent receiving review of this exact archive and aggregate receipt; source-specific distribution compatibility, version-preserving retention and a named evidence-provenance consumer before a public release or additional implementation. V02 remains independently held on source-supported biological units and event identification.",
+  "scientific_admission": false,
+  "n1_frozen": false,
+  "public_payload_registered": false,
+  "production_consumer_added": false,
+  "milestone_status_or_dependencies_changed": false
+}
