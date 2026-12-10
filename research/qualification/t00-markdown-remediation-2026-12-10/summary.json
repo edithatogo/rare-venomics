@@ -104,7 +104,7 @@
     "Two OpenGrep findings remain blocking; no scanner suppression added"
   ],
   "current_candidate": {
-    "base": "2774763f569f4fcfb0026cac12739c381834b149",
+    "base": "7007811eab870dcc61aef0c093045e79de93a59d",
     "central_producer": {
       "pr": 407,
       "head": "9c60ae26a520ac896c17cc4daa008caa3db10945",
@@ -122,13 +122,13 @@
       "receiving_checks_conditional_skip": 2,
       "receiving_checks_failed": 0
     },
-    "whole_health_passed": false,
-    "markdown_scanned": 246,
+    "whole_health_passed": true,
+    "markdown_scanned": 250,
     "immutable_style_objects": 37,
-    "markdown_findings": 15,
-    "all_markdown_findings_path": "conductor/tracks/t07-backend-qualification/n1.md",
+    "markdown_findings": 0,
+    "all_markdown_findings_path": null,
     "spelling_findings": 0,
-    "spelling_native_file_paths": 919,
+    "spelling_native_file_paths": 948,
     "spelling_binary_bodies_not_checked": 1,
     "spelling_native_config_bodies_not_checked": 7,
     "filename_dictionary_types": 6,
@@ -143,7 +143,7 @@
     "sast_review": "https://github.com/edithatogo/rare-venomics/pull/198#issuecomment-7577295221",
     "immutable_review": "https://github.com/edithatogo/rare-venomics/pull/198#issuecomment-7577470778",
     "table_replay": {
-      "scope": "Implementer replay of unchanged independent checker on freshly rendered before/after source; final independent receiving review required",
+      "scope": "Independent receiving reviewer regenerated both current source renderings and repeated the unchanged checker after N1 restoration",
       "renderer": "micromark 4.0.2 with GFM tables and autolink literals on both sides",
       "tables": 270,
       "passed": 270,
@@ -154,14 +154,53 @@
       "summary_sha256": "312e5fc335efd7d9d77248ee2e7e631c169b11031d5d44159ebe33e154fdad6e",
       "prior_table_only_render_replay_passed": 269,
       "prior_table_only_render_replay_total": 270,
-      "resolved_difference": "GFM autolink rendering of one retained plain source URL; no source data change"
+      "resolved_difference": "GFM autolink rendering of one retained plain source URL; no source data change",
+      "independent_receiving_completed": true,
+      "reviewer_context": "/root",
+      "independently_observed_index_tree": "d7661fb759f255204d48d8edf99dd6add9690f13",
+      "renderer_source_sha256": "ecfe4168adc4e02a0d1d431b0ab3f318362e911edf50566dfb670c354ef447e1",
+      "n1_in_scope": false,
+      "current_base_files_rehashed": 123
     },
-    "whole_health_log_sha256": "c50b084adef12713d4881ec917bef123f04550bcc36ffdaae60672c3ba35f0e1",
+    "whole_health_log_sha256": "2fa65118f17cf55b953191ef254f3e43a65c93644295c6edd89a0fe6f6504387",
     "qualification_holds": [
-      "Root-owned prospective N1 integration from PR201; no N1 edit or style exemption in PR198",
-      "Current-base native-hook, full Strict and actual whole-health/SAST hosted execution",
+      "Final current-base native-hook, full Strict and actual whole-health/SAST hosted execution",
       "Final exact-head independent review and protected receiving"
-    ]
+    ],
+    "n1_intermediate_formatting_findings": 15,
+    "n1_scope_correction": {
+      "commit": "0fb0c49b951f443a3a02c1f981f8cf6bac645555",
+      "original_main_blob": "6583921df0587ea8dcaeb2bf581399f8184c503f",
+      "original_main_sha256": "eab1c0a9195aca11132450dce84732f10f4dca4005f82b895b0b109a578dcdbe",
+      "description": "Original API staging had retained a formatting-only N1 blob despite its stated exclusion. Exact main bytes restored; no net N1 change and no edit to the scientific owner prospective source."
+    },
+    "dictionary_independent_review_completed": true,
+    "whole_health_observed_input_tree": "91b962de47cd13296fa40e50cf8d8d90d917010a",
+    "scientific_source_preservation": {
+      "source_pr": 201,
+      "source_head": "6b6f951a1f4a2fc1d44a5b7aa8afd7bf19e3ea2b",
+      "source_tree": "72bb3a86d248faed22ec05f0c35faab99ab2a2bc",
+      "source_merge": "7007811eab870dcc61aef0c093045e79de93a59d",
+      "exact_source_and_evidence_blobs_preserved": 24,
+      "n1_sha256": "5b3bb321969a6391a1ccafc2d705045de0a1c02e0e6921a7b4f850fba8d6e548",
+      "net_n1_change": false
+    },
+    "supplemental_advisory": {
+      "rules_revision": "ef50bd41b9200455901676fa816c9597e5b3b3a0",
+      "manifest_sha256": "a004b78f0f7cbe4594fdfeed85e6238e5fb3b405a9d7df4b71e42f2db0ea532b",
+      "rules_loaded": 68,
+      "tracked_python_files": 7,
+      "scanned_python_files": 7,
+      "advisory_findings": 6,
+      "analysis_errors": 0,
+      "historical_registry_parity": "unavailable",
+      "covered_by_two_finding_disposition": false,
+      "static_review_sha256": "e4285fb74635ccca1404b099b085a5ef80d58e42b3163628d01700bb4ae2c559",
+      "independent_review_sha256": "f1ae9a9388492e75b43fbe45fa445086004cc3f0101d792d2adab9864dcb1e27",
+      "material_defect_evidenced_at_reviewed_sites": false,
+      "raw_findings_retained": true,
+      "source_or_gate_changes": false
+    }
   },
   "optional_exchange_hold": {
     "run": 48480336146,
@@ -182,5 +221,92 @@
     ],
     "warnings_waived": false,
     "production_R_qualification_implied": false
+  },
+  "observed_corrected_head_receiving": {
+    "head": "0fb0c49b951f443a3a02c1f981f8cf6bac645555",
+    "base": "2774763f569f4fcfb0026cac12739c381834b149",
+    "synthetic_merge": "6b3ca5b15591f29231bd6016c475df7133310f4f",
+    "tree": "2eee81330ea86c551810b708e11f556bc9962847",
+    "strict_run": 48489632722,
+    "strict_checks_passed": 44,
+    "strict_checks_failed": 0,
+    "strict_artifact_id": 16375040469,
+    "strict_artifact_bytes": 297275,
+    "strict_artifact_sha256": "60044c327a8a49b523af0c7a525e30cc7d5c00bb517f074378a3379ce54cb547",
+    "strict_artifact_crc_passed": true,
+    "native_hook_passed": true,
+    "native_hook_replay_commit": "304ce0df7c80088a55d8f5eeff2182ca2abbff75",
+    "merge_parents_independently_checked": true,
+    "assurance_run": 48489633143,
+    "sast_job": 148957061026,
+    "sast_conclusion": "success",
+    "workflow_security_job": 148957060607,
+    "workflow_security_conclusion": "success",
+    "health_job": 148957060985,
+    "health_conclusion": "failure",
+    "final_current_base_receiving": false,
+    "sast_raw_findings": 2,
+    "sast_reviewed_not_applicable": 2,
+    "sast_undisposed": 0,
+    "supplemental_advisory": {
+      "rules_revision": "ef50bd41b9200455901676fa816c9597e5b3b3a0",
+      "manifest_sha256": "a004b78f0f7cbe4594fdfeed85e6238e5fb3b405a9d7df4b71e42f2db0ea532b",
+      "rules_loaded": 68,
+      "tracked_python_files": 7,
+      "scanned_python_files": 7,
+      "advisory_findings": 6,
+      "analysis_errors": 0,
+      "historical_registry_parity": "unavailable",
+      "covered_by_two_finding_disposition": false
+    }
+  },
+  "observed_combined_preview": {
+    "scope": "Actual static whole-health on combined final201 and corrected198 preview, before protected201 integration",
+    "head_198": "0fb0c49b951f443a3a02c1f981f8cf6bac645555",
+    "head_201": "6b6f951a1f4a2fc1d44a5b7aa8afd7bf19e3ea2b",
+    "candidate_tree": "8cd124acc01cbd5ba1ced4b2da86126c83d005e3",
+    "central_merge": "fa7e62a63b4b703fd98df248b8c226c163ec709c",
+    "whole_health_exit_code": 0,
+    "log_sha256": "d2e053f02fa777c023e13b3ccb7b502f4fbada5c3fdbc2b4708cdd5b362fa0e3",
+    "coverage_lines": [
+      "markdownlint coverage: 250 scanned, 37 reviewed immutable (not linted)",
+      "Summary: 0 issues in 0 files",
+      "typos coverage: 946 native file paths, 1 binary bodies not spellchecked, 7 native configuration bodies not spellchecked"
+    ],
+    "table_receiving_files_rehashed": 123,
+    "table_receiving_changed_files": [],
+    "dictionary_source_files_rehashed": 7,
+    "dictionary_changed_files": [],
+    "n1_sha256": "5b3bb321969a6391a1ccafc2d705045de0a1c02e0e6921a7b4f850fba8d6e548",
+    "publisher_sha256": "1d93d8a647e15114994d63d8b5224ee43072bdac368eee85f448973a99dff0e1",
+    "workflows": 32,
+    "shell_files": 9,
+    "yaml_files": 35,
+    "final_current_main_acceptance": false
+  },
+  "before_scientific_source_integration": {
+    "base": "2774763f569f4fcfb0026cac12739c381834b149",
+    "whole_health_passed": false,
+    "markdown_scanned": 246,
+    "immutable_style_objects": 37,
+    "markdown_findings": 46,
+    "all_markdown_findings_path": "conductor/tracks/t07-backend-qualification/n1.md",
+    "spelling_findings": 0,
+    "spelling_native_file_paths": 919,
+    "spelling_binary_bodies_not_checked": 1,
+    "spelling_native_config_bodies_not_checked": 7,
+    "whole_health_log_sha256": "653b5523357406eab5d7281c32ff54ca061ee7afd6ad819ae361f3d6ff104d65",
+    "qualification_holds": [
+      "Root-owned prospective N1 integration from PR201; no N1 edit or style exemption in PR198",
+      "Current-base native-hook, full Strict and actual whole-health/SAST hosted execution",
+      "Final exact-head independent review and protected receiving"
+    ],
+    "n1_intermediate_formatting_findings": 15,
+    "n1_scope_correction": {
+      "commit": "0fb0c49b951f443a3a02c1f981f8cf6bac645555",
+      "original_main_blob": "6583921df0587ea8dcaeb2bf581399f8184c503f",
+      "original_main_sha256": "eab1c0a9195aca11132450dce84732f10f4dca4005f82b895b0b109a578dcdbe",
+      "description": "Original API staging had retained a formatting-only N1 blob despite its stated exclusion. Exact main bytes restored; no net N1 change and no edit to the scientific owner prospective source."
+    }
   }
 }
