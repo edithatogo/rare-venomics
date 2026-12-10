@@ -1,0 +1,85 @@
+{
+  "schema_version": 2,
+  "review_id": "t07-streaming-m-reader-independent-source-review-20261210",
+  "candidate_revision": "46f250de85e37b5834226ada1bef36b2eca0f317 plus the exact two-file local proposal",
+  "scope": "Independent source review before invented native qualification; no actual cohort execution authorization",
+  "execution_mode": "Actual separate root review of numerical-agent-authored source; relevant R05/R06 perspectives assessed in this one reviewer context, not separate human reviewers",
+  "reviewed_at_utc": "2026-12-10T08:30:46.569505+00:00",
+  "reviewers": [
+    {
+      "context": "root",
+      "roles": [
+        "R05",
+        "R06"
+      ],
+      "relationship": "Separate from numerical source author"
+    }
+  ],
+  "source_sha256": {
+    "scripts/native_named_consumer.R": "e8dc8ce1c2d224480b49ba486d22f86a3ce353b08986b6454f79968881915d77",
+    "scripts/tests/test_native_named_consumer.R": "8abf7f78f503ef78bd1a00957a9926e09b8145e3fbb5d1f977b458620e554161"
+  },
+  "patch_sha256": "eb98da9477423e62073d7ce27d25baef2e1a9814a4ba2f5630ea74472a85bbf1",
+  "findings": [
+    {
+      "id": "STREAM-R05-01",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Bounded ingestion preserves the existing numerical and named-axis contract",
+      "evidence": [
+        "scripts/native_named_consumer.R: atlas_read_m and atlas_read_named_study",
+        "scripts/tests/test_native_named_consumer.R: atlas_test_streaming_m"
+      ],
+      "observation": "The proposed reader preallocates one numeric M matrix and reads at most 8,192 data rows per block. It retains atlas_numeric, exact header/width/UTF-8/blank-line checks, complete expected axes, within-block and across-block duplicate rejection, and before/after full-file hashes. Metadata reader and whole-family fitting/moderation/BH remain unchanged from the received PR202 proposal.",
+      "interpretation": "No source-level blocker to the bounded invented qualification was found. Ingestion blocks are not separate statistical families. Runtime equivalence is not inferred from inspection.",
+      "recommended_action": "Run exact binary-value/axis and malformed-input comparisons, full-width retained-output equality, and full-width high-cardinality parser receiving.",
+      "status": "open"
+    },
+    {
+      "id": "STREAM-R06-01",
+      "role_id": "R06",
+      "severity": "blocking",
+      "claim_or_check": "Changed source requires successor qualification, protected source integration and explicit technical amendment",
+      "evidence": [
+        "Frozen original protocol SHA-256 86911df6d17efa330ac4fc02f20f94bde9b8a86fc5756ab03a38c80929df0417",
+        "Actual original approval SHA-256 9d94b4e91f1c7950019e404385f1e8c00cb4ccf7c900ecea479e6f0504d144d9",
+        "PR202 expected admission/N1/launcher binding contract"
+      ],
+      "observation": "Existing N1/qualification records bind the earlier reader. The GC0-only amendment permits unchanged scientific source and cannot qualify this proposed source change.",
+      "interpretation": "Actual cohort refits remain held. Successful invented tests alone will not authorize science.",
+      "recommended_action": "Receive the combined source through PR202, retain original immutable N1 and failures, issue separately dated successor source/qualification/review/runtime records, independently receive the new machine chain, then require original-primary full-export replay equality before completing discovery.",
+      "status": "held"
+    }
+  ],
+  "adversarial_findings": [
+    {
+      "challenge": "A chunked reader could reorder columns, silently omit or duplicate rows, accept malformed numeric tokens or split empirical-Bayes/BH families.",
+      "observation": "The code uses fixed expected axes and unchanged numeric conversion, rejects unseen/duplicate/missing rows, and chunks only ingestion. No statistical-function diff is present in this proposal.",
+      "remaining_check": "Actual native tests and full-width outputs remain required."
+    }
+  ],
+  "strongest_alternative_explanation": "Exit137 may be caused by an external resource limit or other runtime condition. Reducing parser allocations is a bounded implementation improvement, not proof of the failure cause or a memory guarantee.",
+  "attempted_falsification": [
+    {
+      "type": "Source inspection",
+      "executed": true,
+      "result": "Checked one-row final block, duplicate rows across blocks, permuted columns, literal NA and +/-zero treatment, final newline behavior, empty input and preservation of whole-family calls."
+    },
+    {
+      "type": "Native execution",
+      "executed": false,
+      "result": "Assigned to the numerical owner after this review."
+    }
+  ],
+  "decision": "Accept exact proposal for invented qualification only; no actual inference or source integration accepted yet",
+  "decision_impact": "Keep all original scientific choices and completed/failed receipts; require a separately qualified and received technical successor before actual execution.",
+  "limitations": [
+    "Source inspection does not measure memory or prove output equality.",
+    "No independent empirical-Bayes reimplementation is proposed.",
+    "The original full scientific N1 and cohort selection are unchanged; all replication remains held."
+  ],
+  "evidence": [
+    "https://github.com/edithatogo/rare-venomics/pull/202#issuecomment-7579871298",
+    "https://github.com/edithatogo/rare-venomics/pull/202#issuecomment-7579966016"
+  ]
+}
