@@ -24,7 +24,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Verify exact independent reference bytes without publishing them
-        uses: ./.github/actions/acquisition-runtime
+        uses: edithatogo/rare-venomics/.github/actions/acquisition-runtime@f6132f158116f554a0725d6ca86b339ea933ea7f
         with:
           batch: research/acquisition-batches/geo-platform.json
           output: artifacts/platform-reference

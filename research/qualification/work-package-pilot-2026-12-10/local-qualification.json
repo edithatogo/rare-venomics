@@ -13,8 +13,8 @@
     "scripts/tests/test_repo_context.py": "edc3ad7700ef990e9422d6983b6205740129f1ae6985ecbcfb54a495056ba604",
     "scripts/tests/test_acquisition_batch.py": "516692ca5468d059fefd4e41f23c3ad07a6e57a85985b300ed120e26583a9093",
     ".github/actions/acquisition-runtime/action.yml": "af404fcf194ee241b16943c4f0d843720be67287d09ea0892d65930c45dbf80c",
-    ".github/workflows/bronze-methylation-intake.yml": "8c18a1c4651e9cf1af3357ffc1be96452dd769c288e225079921d48cd29b075e",
-    ".github/workflows/bronze-platform-reference-check.yml": "c0a5bccba35d16e42a6b5c5b6c48ee1cd7355077dac480498ccd37b60d873611"
+    ".github/workflows/bronze-methylation-intake.yml": "e3d561b9c5f07a11c788c34c8c32ebfe5e9bc90c1416d0662d3956813dd441e6",
+    ".github/workflows/bronze-platform-reference-check.yml": "24037ec88966059f36f2c8515c352a6385578fd25c34d8cfe31cabe588940fcd"
   },
   "central_dependency": {
     "repository": "edithatogo/repository-standards",
@@ -166,6 +166,35 @@
         "32d1520b4ad781fd02de1f2736556c2d5478c5cb",
         "724261d54dbcf4ccd5f4c61b1266002d1590224a"
       ]
+    },
+    "workflow_action_resolution": {
+      "status": "passed locally; current hosted replay pending",
+      "action_revision": "f6132f158116f554a0725d6ca86b339ea933ea7f",
+      "action_sha256": "af404fcf194ee241b16943c4f0d843720be67287d09ea0892d65930c45dbf80c",
+      "actionlint": "1.7.12 passed",
+      "zizmor": "1.33.1 offline passed, unchanged default persona; no new suppressions",
+      "reviewer": "renderer_review",
+      "review_result": "Exact two-line caller delta; component bytes match pin, checkout remains current-candidate, acquisition source/manifests unchanged.",
+      "reason": "Hosted Zizmor rejected workspace-relative uses. GitHub self-repository syntax is supported by GitHub but not by the pinned Actionlint. Exact immutable own-repository action pin satisfies both checks without changing policy/tool pins.",
+      "references": [
+        "https://docs.zizmor.sh/audits/#self-repository",
+        "https://github.blog/changelog/2026-07-30-reference-same-repository-actions-with-self-repository-syntax/"
+      ]
+    },
+    "first_hosted_candidate": {
+      "head": "f6132f158116f554a0725d6ca86b339ea933ea7f",
+      "strict_run": 48483819414,
+      "privacy": "passed",
+      "dependency_review": "passed",
+      "strict_native_hook": "in progress when action-reference repair was prepared",
+      "platform_run": 48483819468,
+      "platform_reference": "passed actual execution",
+      "source_batch_run": 48483819475,
+      "source_batch": "partially completed; no whole-batch pass claimed",
+      "assurance_run": 48483820060,
+      "workflow_security": "failed two workspace-relative references; repaired in the same candidate",
+      "repository_health": "failed, 2595 findings in185 unchanged files; all13 package Markdown files independently pass",
+      "publisher_sast": "failed two findings in unchanged source; hold retained"
     }
   },
   "contributors": [

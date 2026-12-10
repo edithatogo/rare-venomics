@@ -39,7 +39,7 @@ jobs:
           persist-credentials: false
           submodules: false
       - name: Qualify the reviewed source batch without retaining cohort data
-        uses: ./.github/actions/acquisition-runtime
+        uses: edithatogo/rare-venomics/.github/actions/acquisition-runtime@f6132f158116f554a0725d6ca86b339ea933ea7f
         with:
           batch: research/acquisition-batches/geo-series.json
           accession: ${{ matrix.accession }}
