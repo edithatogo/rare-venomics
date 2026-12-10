@@ -7,7 +7,7 @@
 PubMed connector, relevance sort, max 50 results, no date restriction; repeated queries returned the following bibliographic IDs. The first query reported 17 hits but hydrated 16 with no next offset; coverage is therefore incomplete. Results include unrelated papers, reviews and studies already in the ledger. No assertion of exhaustive literature coverage.
 
 | Query (literal) | Reported / returned | Returned PMIDs |
-|---|---:|---|
+| --- | ---: | --- |
 | `Irukandji[Title/Abstract] AND (hospital*[Title/Abstract] OR admission[Title/Abstract] OR length of stay[Title/Abstract] OR intensive care[Title/Abstract] OR economic*[Title/Abstract] OR cost*[Title/Abstract] OR retrieval[Title/Abstract])` | 17 / 16 | 35925949, 27770113, 32604451, 37272501, 21878023, 23508658, 15588216, 10615756, 28711467, 35638940, 12492390, 24182899, 23258458, 19409658, 11837877, 23039299 |
 | `Irukandji[Title/Abstract] AND (review[Publication Type] OR epidemiology[Title/Abstract] OR burden[Title/Abstract])` | 19 / 19 | 24275176, 34040609, 27770113, 37272501, 22361384, 23508658, 16451431, 21824077, 9613803, 10688264, 27748058, 24318773, 23258458, 26598636, 16928389, 2888220, 19135019, 12492389, 25694497 |
 | `Irukandji[Title/Abstract] AND (cost of illness[Title/Abstract] OR economic evaluation[Title/Abstract] OR cost effectiveness[Title/Abstract] OR health economics[Title/Abstract] OR medical costs[Title/Abstract])` | 1 / 1 | 35925949 |
@@ -17,7 +17,7 @@ Supplementary targeted web searches covered original MJA hospital studies, Iruka
 ## Published utilisation evidence (source-specific; not pooled)
 
 | Report | Setting and denominator | Reported utilisation | Qualification |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | [Little & Mulcahy 1998, PMID 9887916](https://www.mja.com.au/journal/1998/169/11/years-experience-irukandji-envenomation-far-north-queensland), methods/results | Two Cairns EDs, 1996, 62 people | 60 discharged within 24.5 h; two needed high-dependence care | Authors explicitly state 30 cases appeared in an earlier report; same site/time window may overlap PMID 23508658. No overall admitted proportion inferred. |
 | [Huynh et al. 2003, PMID 12492390](https://www.mja.com.au/journal/2003/178/1/severity-irukandji-syndrome-and-nematocyst-identification-skin-scrapings), hospital admissions subsection | Cairns, 2001–02, 116 syndrome cases within 128 marine presentations | ED discharge 42; observation ward 54; CCU 8; general/paediatric ward 11; interhospital ICU transfer 1. Reported admission mean 1.6 days, maximum 5 days. | Disposition categories sum to 116. Do not equate observation with admitted episodes or multiply the mean by all cases. Mean's precise denominator requires verification; subsequent facility stays not measured here. Potential overlap with longer Cairns series. |
 | [Macrokanis et al. 2004, PMID 15588216](https://www.mja.com.au/journal/2004/181/11/irukandji-syndrome-northern-western-australia-emerging-health-problem), results | Broome, Jan 2001–July 2003, 88 syndrome cases from 111 marine-sting presentations | 15 admissions (17% as reported); median stay 1 day; one interhospital evacuation | Retrospective chart analysis of prospectively identified presentations; different eligibility and facility context. No independent person-level crosswalk. |
@@ -30,7 +30,7 @@ Supplementary targeted web searches covered original MJA hospital studies, Iruka
 Do not treat repeated statements as independently measured costs. Retain geography, perspective, resource types, time horizon, currency/price year and whether a figure is a measured observation, extrapolation or contextual assertion.
 
 | Source | Reported amount / construct | Disposition |
-|---|---|---|
+| --- | --- | --- |
 | [Fenner 1999, PMID 10376041](https://pubmed.ncbi.nlm.nih.gov/10376041/) | Historical letter, cited in Carrette et al. 2012 as the basis for annual direct retrieval/treatment estimates | Exact bibliographic identity verified; original cost table/text not retrieved. Distinguish [Fenner & Carney 1999, PMID 10615756](https://pubmed.ncbi.nlm.nih.gov/10615756/), whose abstract also mentions economic costs. |
 | [Carrette et al. 2012, PMID 23258458](https://pubmed.ncbi.nlm.nih.gov/23258458/) | Historical northern Australian annual direct-care/retrieval estimate AUD 1–3 million, cited to ref. 27 (Fenner letter) | Secondary estimate in review's cost section (HTML text rendering at https://paperzz.com/doc/9296633/review-article---diving-and-hyperbaric-medicine-journal); no contemporary cost inputs or primary table verification. |
 | [Rowley et al. 2022, DOI 10.1371/journal.pone.0272359](https://doi.org/10.1371/journal.pone.0272359) | Abstract: AUD 3 billion annual combined medical/tourism burden. Introduction: AUD 1–3 million in annual direct treatment cost, citing Gershwin et al. 2014, DOI 10.1098/rsif.2013.1168. | Distinct constructs within the same ecology article; not a new economic analysis. Primary cost calculation, price year and the aggregate tourism component not verified. Do not use either amount as current hospital cost. |
@@ -51,7 +51,7 @@ Ponytail: extend the existing study-level ledger and plan with this dated eviden
 Source qualification only. Existing V01.01/04 scope and earlier search receipt are retained. No new clinical data, workbook bytes, cost estimate or scientific freeze.
 
 | Official source | Observed capability and disposition |
-|---|---|
+| --- | --- |
 | [AIHW Injury in Australia: Contact with people, plants and animals](https://www.aihw.gov.au/reports/injury/contact-with-living-things), 2024–25; [data page](https://www.aihw.gov.au/reports/injury/injury-in-australia/data) | Supplementary Table H16 is the relevant cause-specific activity target. Headline ranking excludes causes with at most 100 hospitalisations; absence is not zero. The broader category's severity measures are not Irukandji measures. Retrieved data-page text did not expose an XLSX link; current syndrome-specific count and workbook unverified. Preserve 2016–17/2017–18 series break. |
 | [AIHW Contact with animals technical notes](https://www.aihw.gov.au/reports/injury/contact-with-animals/contents/technical-notes), Table 17 | Published classification identifies X26.01 as Irukandji within X26.0 jellyfish. Confirm coding edition and completeness by year. An external-cause code is not a DRG or independently validated syndrome diagnosis. |
 | [AIHW disease expenditure database 2024–25](https://www.aihw.gov.au/reports/health-welfare-expenditure/health-system-spending-disease-injury-2024-25/data) | Machine-readable 2013–14 to 2024–25 estimates by condition, spending area, jurisdiction and current/constant prices, including cost per service. [Latest edition](https://www.aihw.gov.au/reports/health-welfare-expenditure/health-system-spending-disease-injury-2024-25/report-editions) supersedes earlier estimates. Broader comparator only until actual condition mapping establishes syndrome-level resolution; no workbook inspected. |
@@ -80,7 +80,7 @@ Actual primary-report tables were inspected in the browser (not downloaded workb
 Source: IHACPA, [NHCDC Public Sector Report 2023–24, June 2026](https://www.ihacpa.gov.au/sites/default/files/2026-05/nhcdc_public_sector_report_2023-24.pdf), CC BY 4.0 subject to stated exclusions. Read extracted text and actual rendered pp. 12, 16, 17, 29, 30, 31 (page indices 11,15,16,28,29,30). Table 9 (p. 17), Table 19 (p. 29), nominal reported AUD and in-scope activity.
 
 | Financial year | Acute separations | Acute total cost (AUD) | Acute mean | Same-day mean | Overnight mean | ED presentations | ED total cost (AUD) | ED mean |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2021–22 | 6224642 | 36146820513 | 5807 | 1611 | 11926 | 8270175 | 7364697013 | 891 |
 | 2022–23 | 6506233 | 40586906814 | 6238 | 1744 | 12825 | 8574940 | 8400444207 | 980 |
 | 2023–24 | 6964697 | 44681494799 | 6415 | 1840 | 13126 | 9056784 | 9557416686 | 1055 |
@@ -90,7 +90,7 @@ Six independent arithmetic checks: each total divided by the matching stream cou
 Queensland, 2023–24 (Tables 10 and 20, pp. 17 and 30):
 
 | Stream | In-scope NHCDC records | In-scope ABF activity | Reported costed activity | Recomputed percentage |
-|---|---:|---:|---:|---:|
+| --- | ---: | ---: | ---: | ---: |
 | Admitted acute | 1719193 | 1744346 | 99% | 98.56% |
 | ED | 2345430 | 2429414 | 97% | 96.54% |
 
@@ -119,7 +119,7 @@ Owner clarification: use Queensland's IHACPA-derived ABF model rather than an in
 Use the existing approved casemix/costing environment and the same clinically validated cohort. Prefer a disclosure-reviewed aggregate table by financial year, ABF eligibility, care stream and approved geography, with counts for availability and match quality. Do not place event identifiers or confidential records in Git/HF.
 
 | Quantity | Definition and acceptance |
-|---|---|
+| --- | --- |
 | Hospital utilisation | Actual ED presentations, admitted separations, bed-days and linked spells only where supported; use the source-specific denominator. |
 | State-weighted activity | Sum of observed QWAU within a documented common model phase and care stream; report coverage and phase. Do not pool unlike phases without an evidenced common revaluation. |
 | Modelled state ABF value | Sum of source GENWAU funding dollars for eligible activity. If independently reconciling, use each applicable QWAU × QEP, with documented phase and any included adjustments. Preserve source amount and investigate discrepancies rather than assume all values are simple unadjusted weights. |
@@ -142,7 +142,7 @@ Sections 3.2.1–3.3.2 (pp. 10–11) confirm national classifications and pricin
 ### Emergency department ascertainment and source overlap
 
 | Source (published report / public metadata) | Observation | Qualification / disposition |
-|---|---|---|
+| --- | --- | --- |
 | [AIHW Injury in Australia: data sources](https://www.aihw.gov.au/reports/injury/injury-in-australia/contents/technical-notes/data-sources), updated 27 November 2026 | National ED injury data lack standardised external-cause information; the report does not analyse the relevant free-text fields. | National admitted injury code and ED diagnosis are different ascertainment systems. No national Irukandji ED count inferred. |
 | [AIHW principal diagnosis data cubes](https://www.aihw.gov.au/reports/hospitals/principal-diagnosis-data-cubes/contents/technical-notes), updated 5 August 2026; [cube listings](https://www.aihw.gov.au/getmedia/13a16c08-194d-4df6-b3c2-4f672de453a6/principal-diagnosis-data-cubes.pdf?inline=true&v=20250714095204) | Separation-level principal-diagnosis aggregates, available by ICD-10-AM edition and year through 2024–25. | Principal diagnosis is not the external-cause field. The cubes cannot establish X26.01 cohort membership, index incidents or a linked cost cohort. Suppression applies; never reconstruct suppressed values. No workbook bytes acquired. |
 | Queensland Injury Surveillance Unit (QISU), [Bulletin 64, Bites and Stings](https://metronorth.health.qld.gov.au/qisu/wp-content/uploads/sites/22/2020/09/bulletin-64.pdf), February 2001 | Participating EDs, 1998–2000; 3,708 bite/sting presentations, including eight described as Irukandji. | Reported labels, not confirmed syndrome diagnoses. Text inspected; page images unavailable. Earlier interval is nested in the later QISU bulletin and hospitals overlap; not an additional independent cohort. |
@@ -181,7 +181,7 @@ The unchanged bibliographic job on run 47593228851 succeeded: actual artifact 15
 After the source-access hold, prioritise report-level clinical evidence reconciliation, not patient-level linkage or another model. This is a bounded source review, no treatment recommendation, N1 freeze, comparative-effect estimate or economic result.
 
 | Source | Verified observation and implication |
-|---|---|
+| --- | --- |
 | [McCullagh et al. 2012, PMID 23039299](https://doi.org/10.1111/j.1742-6723.2012.01602.x) | Publisher abstract identifies a single-site randomised trial, November 2003–May 2007, 39 enrolled; resource-use outcome was length of stay. Authors report no statistically significant between-group difference in length of stay; this is not evidence of equivalence or an established cost effect. The JCU repository's full text is restricted. A search-indexed PDF text extract (TAPNA) describes 121 eligible-era ED presentations before trial exclusions, but direct document access led to login and page-image retrieval failed. Do not use that number as an admitted denominator or infer arm-specific length-of-stay estimates from inaccessible tables. |
 | [Isman et al. 2022, PMID 35638940](https://doi.org/10.1111/1742-6723.14017) | The methods explicitly include historical Magnesium in Irukandji Study Trial participants together with cases from March 2016–April 2020; reference 1 is the McCullagh trial. This strengthens the report-level reuse edge to PMID 23039299 from a name-only candidate to a well-supported candidate; exact historical subset, linked patient identity and unique contemporary count remain unknown. Do not add 39 to 114 or subtract 39 to infer the modern cohort. Published data-availability statement restricts source data for privacy/ethics and directs enquiries to the authors. No request or patient data acquired. Retrospective medication utilisation is not episode cost, causal effectiveness or safety proof. |
 | [McGee et al. 2023, PMID 37272501](https://doi.org/10.1002/14651858.CD009688.pub3) | Cochrane review searched to 27 October 2022; includes nine trials, 574 participants across jellyfish types, only one relevant parenteral Irukandji trial with 39 participants and no outcome data relevant to its specified synthesis. Do not count the review or its 2013 predecessor as new independent cases; no pooled Irukandji comparative-effect or length-of-stay input for cost-effectiveness established. |

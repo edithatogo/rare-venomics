@@ -1,36 +1,120 @@
 # T01 — initial intake and remaining admission work
 
-- [x] **T01.01a:** Build an initial accession register, including paired platform references and explicit prior-use edges. This is a seed inventory, not an exhaustive count of rare-disease cohorts.
-- [ ] **T01.01b:** Extend and qualify the inventory as each additional disease is selected.
-- [x] **T01.02a:** Qualify five initial gene-defined MONDO/OMIM disease mappings and pinned HPO/HPOA coverage from actual source bytes; see [ontology receipt](../../../research/qualification/ontology-source-receipt.md).
-- [ ] **T01.02b:** Apply those mappings to eligible participant/assay records and validate the actual selected library/consumer semantics; preserve original diagnosis/mechanism, exact/broader predicates, obsolete IDs and explicit unmapped status. Disease-level HPO remains separate from participant observations. A reference dictionary or tissue/cell context report does not complete patient-level qualification.
-- [x] **T01.03a:** Retrieve initial three series/sample metadata and record aggregate diagnostic/control/assay categories.
-- [x] **T01.03c:** Curate source roles, molecular categories/crosswalk limits, native controls, technical array links, missing covariates and explicit study-data reuse; replay the 341-record KMT2D review inventory through the existing contract. [Actual source receipt](../../../research/qualification/t01-cohort-curation-2026-11-23.md): 257 held, 84 review-scope exclusions, zero admitted. This does not close T01.03b.
-- [ ] **T01.03b:** Freeze the actual molecular subset, participant/control independence and covariate-complete analysis manifest. No blanket acceptance of all clinically labelled Kabuki cases.
-- [x] **T01.04:** Map verified prior studies to datasets and revise the platform/network novelty claims; retain unverified edges explicitly.
-- [x] **T01.05a:** Download GSE97362, GSE116300 and GSE218186 raw archives; record exact byte counts/SHA-256, TAR structure, paired channels and IDAT headers.
-- [ ] **T01.05b:** Perform scientific sample/probe QC with the selected qualified preprocessing route; qualify new sources when selected.
-- [x] **T01.06a:** Review source use/distribution notices and document the institutional exemption/review route.
-- [x] **T01.06b:** Record the owner's 8 December confirmation that an institutional determination exists and current use is to continue. The [current-use confirmation](../../../research/source-access-ethics.md#8-december--owner-confirmation-for-current-use) satisfies this institutional requirement for existing use without another document or reference request. Scientific admission, source conditions and N1 remain separate; changed uses are not automatically included.
-- [x] **T01.07a:** Execute a bounded PubMed/OpenAlex/Europe PMC prior-art review and create the weekly literature watch.
-- [ ] **T01.07b:** Execute and freeze analysis-specific N1 immediately before E2/E3. The current source review is not a frozen scientific protocol.
-- [x] **T01.08a:** Reuse the existing HF full MONDO snapshot and official HPO/HPOA release; actual bytes and hashes match official release metadata.
-- [ ] **T01.08b:** Qualify selected Orphadata/MedGen or other products when an actual crosswalk or analytical consumer needs them; retain product/release/hash, rights and primary assertion provenance. Existing MONDO/HPO Orphanet crossrefs are not independent Orphadata qualification. Do not make optional references universal prerequisites.
-- [x] **T01.09a:** Qualified the bounded `ontology-context` consumer in [PR #23](https://github.com/edithatogo/rare-omics-atlas/pull/23): actual deterministic replay of 2,532 public catalogue memberships, five disease references and 17 curated mappings to eight active Uberon/CL terms. Source hashes, exact/broader/related/ambiguous/unmapped/unreported coverage, negative tests, strict/hook/hosted checks and independent review passed. The original catalogue is unchanged; no assay diagnoses or participant phenotypes are assigned. See the [receiving receipt](../../../research/qualification/ontology-context-2026-11-24.md); parent admission remains open.
-- [ ] **T01.09b:** Qualify only the selected analysis's required manifest/build and gene/region reference joins, then pathway, transcript, SO or regulatory annotations when a concrete consuming estimand requires them. The bounded five-gene HGNC binding is implemented and tested through the existing `ontology-context` consumer; batch C2 links its actual evidence and remaining receiving gates. It does not complete platform/build/transcript qualification or this parent task. Follow the [resource priorities](../../../research/resources-hosting-reuse.md#ontology-and-annotation-priorities) for evidence, protein, reaction/metabolite and cross-species extensions. Each selected source needs a consumer, rights/version/hash receipt and actual mapping/coverage test; more sources alone are not scientific acceptance.
-- [x] **T01.10a:** Assess per-source and per-artifact HF eligibility in the rights register.
-- [ ] **T01.10b:** When an actual release is selected, complete file-specific notices/disclosure/hosting review. The three source-bound public GEO original archives have now been preserved and verified under T09; this is not an admitted human-data analysis or a blanket future release decision. See the [8 December reconciliation](../../../research/qualification/acquisition-admission-2026-12-08/README.md).
+- [x] **T01.01a:** Build an initial accession register, including paired
+  platform references and explicit prior-use edges. This is a seed inventory,
+  not an exhaustive count of rare-disease cohorts.
+- [ ] **T01.01b:** Extend and qualify the inventory as each additional disease
+  is selected.
+- [x] **T01.02a:** Qualify five initial gene-defined MONDO/OMIM disease mappings
+  and pinned HPO/HPOA coverage from actual source bytes; see [ontology
+  receipt](../../../research/qualification/ontology-source-receipt.md).
+- [ ] **T01.02b:** Apply those mappings to eligible participant/assay records
+  and validate the actual selected library/consumer semantics; preserve original
+  diagnosis/mechanism, exact/broader predicates, obsolete IDs and explicit
+  unmapped status. Disease-level HPO remains separate from participant
+  observations. A reference dictionary or tissue/cell context report does not
+  complete patient-level qualification.
+- [x] **T01.03a:** Retrieve initial three series/sample metadata and record
+  aggregate diagnostic/control/assay categories.
+- [x] **T01.03c:** Curate source roles, molecular categories/crosswalk limits,
+  native controls, technical array links, missing covariates and explicit
+  study-data reuse; replay the 341-record KMT2D review inventory through the
+  existing contract. [Actual source
+  receipt](../../../research/qualification/t01-cohort-curation-2026-11-23.md):
+  257 held, 84 review-scope exclusions, zero admitted. This does not close
+  T01.03b.
+- [ ] **T01.03b:** Freeze the actual molecular subset, participant/control
+  independence and covariate-complete analysis manifest. No blanket acceptance
+  of all clinically labelled Kabuki cases.
+- [x] **T01.04:** Map verified prior studies to datasets and revise the
+  platform/network novelty claims; retain unverified edges explicitly.
+- [x] **T01.05a:** Download GSE97362, GSE116300 and GSE218186 raw archives;
+  record exact byte counts/SHA-256, TAR structure, paired channels and IDAT
+  headers.
+- [ ] **T01.05b:** Perform scientific sample/probe QC with the selected
+  qualified preprocessing route; qualify new sources when selected.
+- [x] **T01.06a:** Review source use/distribution notices and document the
+  institutional exemption/review route.
+- [x] **T01.06b:** Record the owner's 8 December confirmation that an
+  institutional determination exists and current use is to continue. The
+  [current-use
+  confirmation](../../../research/source-access-ethics.md#8-december--owner-confirmation-for-current-use)
+  satisfies this institutional requirement for existing use without another
+  document or reference request. Scientific admission, source conditions and N1
+  remain separate; changed uses are not automatically included.
+- [x] **T01.07a:** Execute a bounded PubMed/OpenAlex/Europe PMC prior-art review
+  and create the weekly literature watch.
+- [ ] **T01.07b:** Execute and freeze analysis-specific N1 immediately before
+  E2/E3. The current source review is not a frozen scientific protocol.
+- [x] **T01.08a:** Reuse the existing HF full MONDO snapshot and official
+  HPO/HPOA release; actual bytes and hashes match official release metadata.
+- [ ] **T01.08b:** Qualify selected Orphadata/MedGen or other products when an
+  actual crosswalk or analytical consumer needs them; retain
+  product/release/hash, rights and primary assertion provenance. Existing
+  MONDO/HPO Orphanet crossrefs are not independent Orphadata qualification. Do
+  not make optional references universal prerequisites.
+- [x] **T01.09a:** Qualified the bounded `ontology-context` consumer in
+  [PR #23](https://github.com/edithatogo/rare-omics-atlas/pull/23): actual
+  deterministic replay of 2,532 public catalogue memberships, five disease
+  references and 17 curated mappings to eight active Uberon/CL terms. Source
+  hashes, exact/broader/related/ambiguous/unmapped/unreported coverage, negative
+  tests, strict/hook/hosted checks and independent review passed. The original
+  catalogue is unchanged; no assay diagnoses or participant phenotypes are
+  assigned. See the [receiving
+  receipt](../../../research/qualification/ontology-context-2026-11-24.md);
+  parent admission remains open.
+- [ ] **T01.09b:** Qualify only the selected analysis's required manifest/build
+  and gene/region reference joins, then pathway, transcript, SO or regulatory
+  annotations when a concrete consuming estimand requires them. The bounded
+  five-gene HGNC binding is implemented and tested through the existing
+  `ontology-context` consumer; batch C2 links its actual evidence and remaining
+  receiving gates. It does not complete platform/build/transcript qualification
+  or this parent task. Follow the [resource
+  priorities](../../../research/resources-hosting-reuse.md#ontology-and-annotation-priorities)
+  for evidence, protein, reaction/metabolite and cross-species extensions. Each
+  selected source needs a consumer, rights/version/hash receipt and actual
+  mapping/coverage test; more sources alone are not scientific acceptance.
+- [x] **T01.10a:** Assess per-source and per-artifact HF eligibility in the
+  rights register.
+- [ ] **T01.10b:** When an actual release is selected, complete file-specific
+  notices/disclosure/hosting review. The three source-bound public GEO original
+  archives have now been preserved and verified under T09; this is not an
+  admitted human-data analysis or a blanket future release decision. See the [8
+  December
+  reconciliation](../../../research/qualification/acquisition-admission-2026-12-08/README.md).
 
-The [ontology-context receipt, updated 25 November](../../../research/qualification/ontology-context-2026-11-24.md) records verified Uberon/CL/Reactome source bytes, accepted Rust catalogue replay and the separately received native synthetic Reactome operation. T01.09a is complete for metadata context; T01.02b/.09b remain open for qualified participant and selected scientific consumers. Merged-main verification is recorded separately in the receipt. No clinical admission or demonstrated ontology benefit follows from source or synthetic tests. T01.05b remains held for actual scientific cohort QC. The bounded canonical negative-control correction in [PR #24](https://github.com/edithatogo/rare-omics-atlas/pull/24) passed technical qualification; the unrelated fixture still fails the prospective 95% rule. No clinical or device acceptance follows.
+The [ontology-context receipt, updated 25
+November](../../../research/qualification/ontology-context-2026-11-24.md)
+records verified Uberon/CL/Reactome source bytes, accepted Rust catalogue replay
+and the separately received native synthetic Reactome operation. T01.09a is
+complete for metadata context; T01.02b/.09b remain open for qualified
+participant and selected scientific consumers. Merged-main verification is
+recorded separately in the receipt. No clinical admission or demonstrated
+ontology benefit follows from source or synthetic tests. T01.05b remains held
+for actual scientific cohort QC. The bounded canonical negative-control
+correction in [PR #24](https://github.com/edithatogo/rare-omics-atlas/pull/24)
+passed technical qualification; the unrelated fixture still fails the
+prospective 95% rule. No clinical or device acceptance follows.
 
 ## Next executable batches
 
-The T01 owner takes these in order, using the [shared execution rule](../../tracks.md#executing-one-ready-batch). Continue current use under the [owner-confirmed institutional determination](../../../research/source-access-ethics.md#8-december--owner-confirmation-for-current-use). Source reconciliation, scientific QC and protocol qualification retain their own evidence requirements. None of these rows admits a patient cohort by implication.
+The T01 owner takes these in order, using the [shared execution
+rule](../../tracks.md#executing-one-ready-batch). Continue current use under the
+[owner-confirmed institutional
+determination](../../../research/source-access-ethics.md#8-december--owner-confirmation-for-current-use).
+Source reconciliation, scientific QC and protocol qualification retain their own
+evidence requirements. None of these rows admits a patient cohort by
+implication.
 
-**Completed bounded increment, 23 November 2026 Australia/Brisbane:** [T01a](../../archive/t01a_sample_contract_20261123/index.md) reconciles all 341 public assay IDs and provides the strict local declaration command. Its synthetic and CLI tests, independent review and all 34 combined strict checks passed before archive. The actual input is entirely held. T01.03b and T01.02b retain their scientific/consumer scope and remain open.
+**Completed bounded increment, 23 November 2026 Australia/Brisbane:**
+[T01a](../../archive/t01a_sample_contract_20261123/index.md) reconciles all 341
+public assay IDs and provides the strict local declaration command. Its
+synthetic and CLI tests, independent review and all 34 combined strict checks
+passed before archive. The actual input is entirely held. T01.03b and T01.02b
+retain their scientific/consumer scope and remain open.
 
 | Batch / existing tasks | Inputs and action | Output and acceptance |
-|---|---|---|
+| --- | --- | --- |
 | A: T01.01b / .03b, resolve the selected analysis declarations | Receive the [T01a source receipt](../../../research/qualification/t01-sample-contract-2026-11-22.md), the committed catalogue, rights register and original study supplements. Start with GSE97362 11+11 native discovery; published Table S2a independently establishes all 11 source molecular diagnoses by exact study-label joins. Use the [versioned source molecular decision replay](../../../research/qualification/t01-molecular-decision.md), including source classification, exact evidence locator, original input and decision hashes. No new variant adjudication is needed. Use published recruitment/provenance when adequate, without seeking extra private identifiers; resolve material specimen/family/overlap and control-origin uncertainty or specify a defensible restriction/sensitivity. Review GSE116300 and GSE218186 separately only as candidate replication. See [24 November first-science receipt](../../../research/qualification/t01-first-science-2026-11-24.md). Review evidence for donor–specimen–assay links, molecular subset, native controls and available covariates. Preserve exact source references and unknowns; do not derive participants from assay counts or infer private identities. | Local `data/silver/cohort-admission/<analysis-id>/declared-samples.json` using the implemented contract, with source-bound covariate/exclusion evidence as required by the chosen analysis. Unknown identities remain null and unresolved declarations remain held. Every curated value must have an actual source; assay-set agreement alone cannot resolve participant reuse. |
 | B: T01.02b / .03b, run the implemented structural review | Run `cargo +1.95.0 run --locked --manifest-path tools/catalogue/Cargo.toml --bin sample-contract -- --input data/silver/cohort-admission/<analysis-id>/declared-samples.json`. Preserve stdout and exit status locally. Inspect repeated participant/specimen and cross-partition/role reasons; source URL/hash syntax is a declaration, not verification. The T01a tests already exercise negative and synthetic boundaries; extend only for a concrete new supported case. | Deterministic `ready_for_review` / `held` / `excluded` report with public assay identifiers and reasons. Exit 1 rejects invalid input; exit 2 holds unresolved or entirely excluded inputs; exit 0 means structural readiness for source review. Every result keeps scientific admission false and participant count unknown. Code changes require the existing Rust tests and full strict entry point. Clinical/source review continues independently of structural success. |
 | C1 (complete): T01.09a, public catalogue context | Accepted in PR #23; repeat this bounded qualification only when its inputs or code change. Consume the committed assay catalogue, `research/registries/initial-disease-crosswalk.tsv` and curated source-bound Uberon/CL mappings with `ontology-context` in the existing Rust crate. Verify the exact selected term IDs, active/obsolete status, source literals and mapping predicates. Test ambiguous/unmapped/unreported inputs, duplicate/conflicting mappings and deterministic output. | Separate context report with input/source hashes, disease reference dictionary, tissue/cell mappings and coverage. All patient phenotype/admission claims remain false and independent-participant counts unknown. Record actual CLI/tests, strict checks and limitations before marking complete; a source-qualified mapping does not establish statistical benefit. |
@@ -38,23 +122,60 @@ The T01 owner takes these in order, using the [shared execution rule](../../trac
 | D: T01.05b / .06b, admission | Use the owner-confirmed institutional determination for current use and receive the exact preprocessing/QC contract from T07.02. Execute that qualified technical QC on the selected authorised local inputs, recording command, feature/sample exclusion reasons and input/output hashes. Reserve clinical replication effects as specified at N1. | Local sample/probe QC tables and a cleared admission decision: selected / held / excluded per cohort, with exact remaining reasons. Molecular subset, independence, estimability, rights and QC must satisfy the specification. The institutional requirement is satisfied for current use; no additional institutional document request blocks this batch. Scientific admission and N1 still require their own evidence. |
 | E: T01.07b, hand off to T07.02b | Repeat the analysis-specific sources/queries required by `research/novelty-priority-protocol.md`; combine batch A–D evidence with the chosen method contract. | One immutable versioned N1 receipt in the consuming track, naming discovery/replication roles, contrasts, features, covariates, negative controls and decision. This prepares T07 qualification; it does not run T02. |
 
-The validator's exact fields, exit codes, tests and actual held source replay are in the [T01a receipt](../../../research/qualification/t01-sample-contract-2026-11-22.md). Reuse that boundary; no new database, orchestration service, scoring framework or generic model API is needed.
+The validator's exact fields, exit codes, tests and actual held source replay
+are in the [T01a
+receipt](../../../research/qualification/t01-sample-contract-2026-11-22.md).
+Reuse that boundary; no new database, orchestration service, scoring framework
+or generic model API is needed.
 
 ### Catalogue replay or refresh, only when the batch requires it
 
-Run the existing catalogue command from `tools/catalogue/README.md` with `--offline` and an integrity-valid local cache for a replay. For a new source snapshot, choose a **new dated output directory** and use `--refresh`; never overwrite the 2026-11-22 snapshot. Require zero failed records and inspect the summary's series memberships versus distinct assay accessions. Neither value is an independent-participant count. A missing cache is not an offline pass, and catalogue success does not satisfy batch D.
+Run the existing catalogue command from `tools/catalogue/README.md` with
+`--offline` and an integrity-valid local cache for a replay. For a new source
+snapshot, choose a **new dated output directory** and use `--refresh`; never
+overwrite the 2026-11-22 snapshot. Require zero failed records and inspect the
+summary's series memberships versus distinct assay accessions. Neither value is
+an independent-participant count. A missing cache is not an offline pass, and
+catalogue success does not satisfy batch D.
 
 ### Blocker ownership
 
-The T01 owner resolves source/identity/annotation questions through the cited records; the owner's confirmation records the existing institutional determination for current use; the T07 owner owns the selected numerical/QC contract. Record a hold against only the affected accession or analysis. The optional T09 raw mirror and any unneeded ontology/port are not admission prerequisites.
+The T01 owner resolves source/identity/annotation questions through the cited
+records; the owner's confirmation records the existing institutional
+determination for current use; the T07 owner owns the selected numerical/QC
+contract. Record a hold against only the affected accession or analysis. The
+optional T09 raw mirror and any unneeded ontology/port are not admission
+prerequisites.
 
 ### Source follow-up — 23 November 2026
 
-The [aggregate follow-up receipt](../../../research/qualification/t01-source-followup-2026-11-23.json) records six bounded public retrieval attempts for the original GSE97362/GSE116300/GSE218186 publication material: **zero usable new supplement/PDF files and zero new named assay-to-paper joins**. API/server errors, two browser-challenge HTML responses and a publisher HTTP 403 were retained locally. One candidate publisher download URL remains unverified; its HTTP 503 does not establish file existence or access policy. The aggregate projection retains the original receipt SHA-256 and primary URLs without publishing response files or ephemeral tool citation IDs.
+The [aggregate follow-up
+receipt](../../../research/qualification/t01-source-followup-2026-11-23.json)
+records six bounded public retrieval attempts for the original
+GSE97362/GSE116300/GSE218186 publication material: **zero usable new
+supplement/PDF files and zero new named assay-to-paper joins**. API/server
+errors, two browser-challenge HTML responses and a publisher HTTP 403 were
+retained locally. One candidate publisher download URL remains unverified; its
+HTTP 503 does not establish file existence or access policy. The aggregate
+projection retains the original receipt SHA-256 and primary URLs without
+publishing response files or ephemeral tool citation IDs.
 
-The GSE116300 article distinguishes **27 sequenced probands, 36 described case/control arrays and 38 QC-passing samples used for ancestry principal components**; not all 38 belong to the analytical set. GEO contains 29 case-labelled assays, 9 controls and 6 case-parent assays. Agreement between the 38 nonparent assay count and the paper's QC count does not establish a named join or identify the two additional case-labelled assays. The `KS`/`PAT` crosswalk remains unresolved.
+The GSE116300 article distinguishes **27 sequenced probands, 36 described
+case/control arrays and 38 QC-passing samples used for ancestry principal
+components**; not all 38 belong to the analytical set. GEO contains 29
+case-labelled assays, 9 controls and 6 case-parent assays. Agreement between the
+38 nonparent assay count and the paper's QC count does not establish a named
+join or identify the two additional case-labelled assays. The `KS`/`PAT`
+crosswalk remains unresolved.
 
-The prior declaration and structural-review files were rechecked against their recorded hashes: **257 held, 84 KMT2D-review-scope exclusions and 0 ready for review remain unchanged**. No participant count, molecular eligibility, biological independence or scientific admission was inferred. T01.03b stays open. The T01 curator resumes the affected joins when valid original source material supplies an explicit sample/variant bridge; participant/specimen, overlap and required-covariate holds remain until their own evidence is available. Independent preprocessing/QC qualification may continue.
+The prior declaration and structural-review files were rechecked against their
+recorded hashes: **257 held, 84 KMT2D-review-scope exclusions and 0 ready for
+review remain unchanged**. No participant count, molecular eligibility,
+biological independence or scientific admission was inferred. T01.03b stays
+open. The T01 curator resumes the affected joins when valid original source
+material supplies an explicit sample/variant bridge; participant/specimen,
+overlap and required-covariate holds remain until their own evidence is
+available. Independent preprocessing/QC qualification may continue.
 
 ## Receiving record
 
@@ -78,44 +199,148 @@ The declarations remain 257 held, 84 review-scope exclusions and zero
 ready/admitted. First receive the selected GSE97362 discovery comparison using the
 source molecular and design evidence; resolve material control provenance and
 independence, then apply batch A/B's existing structural review. No contemporary
-variant reclassification is an analysis requirement. See [receiving issue #15](https://github.com/edithatogo/rare-omics-atlas/issues/15). The separate native QC v2 technical pass does not
+variant reclassification is an analysis requirement. See [receiving
+issue #15](https://github.com/edithatogo/rare-omics-atlas/issues/15). The
+separate native QC v2 technical pass does not
 clear those identity, covariate or institutional requirements.
 
-Owner/integrator: ChatGPT with parallel source and literature review under Ponytail. **In progress; initial public intake complete, scientific admission pending.**
+Owner/integrator: ChatGPT with parallel source and literature review under
+Ponytail. **In progress; initial public intake complete, scientific admission
+pending.**
 
-Evidence: [initial source checks](../../../research/qualification/initial-source-receipt.md), [T01a source/contract checks](../../../research/qualification/t01-sample-contract-2026-11-22.md), [rights](../../../research/dataset-rights.md), [literature receipts](../../../research/literature/README.md), [platform review](../../../research/platform-comparison-review.md). All source/header and structural declaration checks are distinct from statistical QC, cohort independence and institutional approval.
+Evidence: [initial source
+checks](../../../research/qualification/initial-source-receipt.md), [T01a
+source/contract
+checks](../../../research/qualification/t01-sample-contract-2026-11-22.md),
+[rights](../../../research/dataset-rights.md), [literature
+receipts](../../../research/literature/README.md), [platform
+review](../../../research/platform-comparison-review.md). All source/header and
+structural declaration checks are distinct from statistical QC, cohort
+independence and institutional approval.
 
 ### 24 November contribution and cohort-extension receiving rule
 
-Apply the [dated analytical gap review](../../../research/experiment-publication-plan.md#24-november-2026--analytical-gap-and-contribution-review-pre-n1) under existing T01.01b/.03b/.04/.07b, not a new track. Search for later assays/phenotypes on existing cohorts as actively as genuinely new cohorts. Maintain source-established identity and pairing evidence, specimen/time/tissue, family/reuse, original assay/processing level and original analytical role in the existing local manifest/source receipt. Separate actual measured/deposited inputs, source estimates/results, Atlas operations and additional external data; count participants, specimens and assays separately. Same-person new data may support paired/longitudinal/cross-modal inference after admission; use grouped dependence-aware designs, not independent replication. Hold unresolved pairings only for the claim requiring them. The Sotos 6 exact-title candidates and ADNP 36+57 assay-label mismatch are actual aggregate metadata findings, not admission. Candidate GSE199836 and additional model/request-only sources are in [dataset inventory](../../../research/datasets.md#additional-measurements-and-cohort-reuse--24-november-review); reconcile the existing rights/edge registers only when source-specific conditions and roles are evidenced. No new mandatory modality or human-data cloud access. Current T01 source/control/family/overlap, institutional and post-QC holds remain; N1 stays draft until required gates are received.
+Apply the [dated analytical gap
+review](../../../research/experiment-publication-plan.md#24-november-2026--analytical-gap-and-contribution-review-pre-n1)
+under existing T01.01b/.03b/.04/.07b, not a new track. Search for later
+assays/phenotypes on existing cohorts as actively as genuinely new cohorts.
+Maintain source-established identity and pairing evidence, specimen/time/tissue,
+family/reuse, original assay/processing level and original analytical role in
+the existing local manifest/source receipt. Separate actual measured/deposited
+inputs, source estimates/results, Atlas operations and additional external data;
+count participants, specimens and assays separately. Same-person new data may
+support paired/longitudinal/cross-modal inference after admission; use grouped
+dependence-aware designs, not independent replication. Hold unresolved pairings
+only for the claim requiring them. The Sotos 6 exact-title candidates and ADNP
+36+57 assay-label mismatch are actual aggregate metadata findings, not
+admission. Candidate GSE199836 and additional model/request-only sources are in
+[dataset
+inventory](../../../research/datasets.md#additional-measurements-and-cohort-reuse--24-november-review);
+reconcile the existing rights/edge registers only when source-specific
+conditions and roles are evidenced. No new mandatory modality or human-data
+cloud access. Current T01 source/control/family/overlap, institutional and
+post-QC holds remain; N1 stays draft until required gates are received.
 
 ## 25 November — source and institutional preparation
 
-The [primary-study receipt](../../../research/qualification/t01-identity-covariates-2026-11-23.md#25-november--primary-study-recruitment-and-reuse-reconciliation) establishes same-center control provenance for the Brazilian study and publication-level reuse of seven Danish cases, not exact molecular or participant joins. Retain native contrasts and no double counting. Resolve material identity/dependence and age semantics, without reidentification or assumed unrelatedness. The [P1 written-determination packet](../../../research/source-access-ethics.md#25-november--p1-written-determination-packet-draft-not-submitted) specifies the candidate review scope and safeguards; no application submitted. T01.03b, .05b, .06b, .07b stay open. Existing official runner workflow needs an actual registered target and observed job; no connected Desktop Commander device was returned at review, and the connector cannot establish runner registration from the runners endpoint. No new infrastructure or human cohort processing authorized here.
+The [primary-study
+receipt](../../../research/qualification/t01-identity-covariates-2026-11-23.md#25-november--primary-study-recruitment-and-reuse-reconciliation)
+establishes same-center control provenance for the Brazilian study and
+publication-level reuse of seven Danish cases, not exact molecular or
+participant joins. Retain native contrasts and no double counting. Resolve
+material identity/dependence and age semantics, without reidentification or
+assumed unrelatedness. The [P1 written-determination
+packet](../../../research/source-access-ethics.md#25-november--p1-written-determination-packet-draft-not-submitted)
+specifies the candidate review scope and safeguards; no application submitted.
+T01.03b, .05b, .06b, .07b stay open. Existing official runner workflow needs an
+actual registered target and observed job; no connected Desktop Commander device
+was returned at review, and the connector cannot establish runner registration
+from the runners endpoint. No new infrastructure or human cohort processing
+authorized here.
 
 ### 27 November — selected reference consumer
 
-T01.09b receives the T07.03h reference-only candidate in the [native receiving receipt](../../../research/qualification/t07-native-reference-candidate.md#27-november--pr-27-receiving-reconciliation-and-full-eligible-reference-candidate): full native HM450 hg38 coordinate and region census, exact historical release comparison by ID, native hg19 gene-background mapping with absent/unmapped/multi-gene coverage retained, and a checked native bounded-memory mapping comparison. No new transcript-level claim, array outcome or cohort admission. T01.09b remains open until actual output and appropriate reference review. Existing #28 study-level provenance, institutional draft and unresolved participant/family/control overlap are unchanged. Rare Disease and V01 retain distinct scientific gates.
+T01.09b receives the T07.03h reference-only candidate in the [native receiving
+receipt](../../../research/qualification/t07-native-reference-candidate.md#27-november--pr-27-receiving-reconciliation-and-full-eligible-reference-candidate):
+full native HM450 hg38 coordinate and region census, exact historical release
+comparison by ID, native hg19 gene-background mapping with
+absent/unmapped/multi-gene coverage retained, and a checked native
+bounded-memory mapping comparison. No new transcript-level claim, array outcome
+or cohort admission. T01.09b remains open until actual output and appropriate
+reference review. Existing #28 study-level provenance, institutional draft and
+unresolved participant/family/control overlap are unchanged. Rare Disease and
+V01 retain distinct scientific gates.
 
 ### 27 November — receive source-only #44 handoff and actual reference findings
 
-[PR #44](https://github.com/edithatogo/rare-venomics/pull/44) owns the separate source receipt/ledger, not these plan paths. Its actual secondary-source bridge supports nine molecular case descriptions and control-study context, not participant/specimen/family or cross-study independence. Retained workbook age is diagnosis age; no sampling-age substitution. Reconcile historical and current discovery design/covariate semantics and prospective array-position sensitivity as specified in [N1](../t07-backend-qualification/n1.md). T01.09b receives the passing bounded 408966-ID coordinate and native gene-mapping result and pending historical-field audit successor under T07.03h. Retain duplicate anchors, unmapped and multiply mapped IDs; no inferred transcript mapping or patient phenotype. Actual admission/QC, institution and official device remain held. Do not mark T01.09b complete from this reference result or stage unrelated ontology work.
+[PR #44](https://github.com/edithatogo/rare-venomics/pull/44) owns the separate
+source receipt/ledger, not these plan paths. Its actual secondary-source bridge
+supports nine molecular case descriptions and control-study context, not
+participant/specimen/family or cross-study independence. Retained workbook age
+is diagnosis age; no sampling-age substitution. Reconcile historical and current
+discovery design/covariate semantics and prospective array-position sensitivity
+as specified in [N1](../t07-backend-qualification/n1.md). T01.09b receives the
+passing bounded 408966-ID coordinate and native gene-mapping result and pending
+historical-field audit successor under T07.03h. Retain duplicate anchors,
+unmapped and multiply mapped IDs; no inferred transcript mapping or patient
+phenotype. Actual admission/QC, institution and official device remain held. Do
+not mark T01.09b complete from this reference result or stage unrelated ontology
+work.
 
 ### 29 November — receive discovery age reconciliation
 
-The [dated source reconciliation](../../../research/qualification/t01-identity-covariates-2026-11-23.md#29-november--discovery-age-snapshot-reconciliation) resolves the historical/current discovery variance-factor discrepancy: all 235 assay accessions and the selected 22-assay set agree; role, sex, chip and position agree, while nine case-age values differ. Both original factors reproduce from their pinned inputs; replacing only historical ages with current values reproduces the current design exactly. Preserve the historical receipt and pin both inputs for any metadata design replay; no source age is selected for scientific adjustment by this receipt. Current discovery primary/row/row-plus-column factors are 0.391511539540 / 1.089515830162 / 1.119292623927, with 22/22 leave-one-assay-out contrasts estimable for each.
+The [dated source
+reconciliation](../../../research/qualification/t01-identity-covariates-2026-11-23.md#29-november--discovery-age-snapshot-reconciliation)
+resolves the historical/current discovery variance-factor discrepancy: all 235
+assay accessions and the selected 22-assay set agree; role, sex, chip and
+position agree, while nine case-age values differ. Both original factors
+reproduce from their pinned inputs; replacing only historical ages with current
+values reproduces the current design exactly. Preserve the historical receipt
+and pin both inputs for any metadata design replay; no source age is selected
+for scientific adjustment by this receipt. Current discovery
+primary/row/row-plus-column factors are 0.391511539540 / 1.089515830162 /
+1.119292623927, with 22/22 leave-one-assay-out contrasts estimable for each.
 
-Primary Table S4 explicitly labels blood-collection age for the discovery cases and all 11 public case labels join exactly, but its numbers match only 2/11 current GEO ages and 10/11 historical ages. T01.03b therefore still requires reconciliation of these values with the primary collection-age field, control timing and material dependence/control provenance before scientific admission. The reason for the source-age differences is unknown; no values are substituted. T01.05b/.06b/.07b remain open. This source-only receipt changes no declarations, QC or admission decisions and does not freeze N1. T07 consumes the dated source evidence through its existing owner; no T07 method or shared dependency changes are made here.
+Primary Table S4 explicitly labels blood-collection age for the discovery cases
+and all 11 public case labels join exactly, but its numbers match only 2/11
+current GEO ages and 10/11 historical ages. T01.03b therefore still requires
+reconciliation of these values with the primary collection-age field, control
+timing and material dependence/control provenance before scientific admission.
+The reason for the source-age differences is unknown; no values are substituted.
+T01.05b/.06b/.07b remain open. This source-only receipt changes no declarations,
+QC or admission decisions and does not freeze N1. T07 consumes the dated source
+evidence through its existing owner; no T07 method or shared dependency changes
+are made here.
 
 ### 30 November — historical HM450/EPIC reference preflight candidate
 
-The [reference pin and test receipt](../../../research/qualification/t01-hm450-epic-reference-preflight-2026-11-30.json) selects EPIC v1 for GSE218186 (GPL21145), using the same immutable InfiniumAnnotation revision as the accepted historical HM450 assets. Provider checksums, declared byte sizes and ordering/coordinate schemas are reconciled, not a new archive transfer. The existing Python technical qualifier now has a small reference-only `cross_platform_reference` callable: validate both positional companion pairs against pins before/after reading, exact unique CpG identities across platforms, distinguish unavailable anchors, coordinate/strand conflicts and duplicate anchors. It returns aggregate counts, never scientific eligibility. Preserve the existing native R reference and its masks separately; equal historical coordinates do not prove probe equivalence, platform interoperability, QC or participant independence. Source licence is not established; no reference redistribution or assay transfer authorised here. Once appropriate reference use and actual four file bytes are available under an ignored local directory with HM450 and EPIC subdirectories, use the existing development environment:
+The [reference pin and test
+receipt](../../../research/qualification/t01-hm450-epic-reference-preflight-2026-11-30.json)
+selects EPIC v1 for GSE218186 (GPL21145), using the same immutable
+InfiniumAnnotation revision as the accepted historical HM450 assets. Provider
+checksums, declared byte sizes and ordering/coordinate schemas are reconciled,
+not a new archive transfer. The existing Python technical qualifier now has a
+small reference-only `cross_platform_reference` callable: validate both
+positional companion pairs against pins before/after reading, exact unique CpG
+identities across platforms, distinguish unavailable anchors, coordinate/strand
+conflicts and duplicate anchors. It returns aggregate counts, never scientific
+eligibility. Preserve the existing native R reference and its masks separately;
+equal historical coordinates do not prove probe equivalence, platform
+interoperability, QC or participant independence. Source licence is not
+established; no reference redistribution or assay transfer authorised here. Once
+appropriate reference use and actual four file bytes are available under an
+ignored local directory with HM450 and EPIC subdirectories, use the existing
+development environment:
 
 ```sh
 PYTHONPATH=scripts uv run --project tools/hf-release --frozen --python 3.15.2 python -c 'import json; from pathlib import Path; from qualify_preprocessing import cross_platform_reference; print(json.dumps(cross_platform_reference(Path("data/bronze/annotation"), json.loads(Path("research/qualification/t01-hm450-epic-reference-preflight-2026-11-30.json").read_text())["platforms"]), indent=2))'
 ```
 
-Synthetic red/green tests only; actual source-scale census, native EPIC annotations/masks, transcript mappings, full pinned verification and applicable device/scientific admission remain open. No changed milestones or new workflow/dependencies. T01.09b remains open. This prepares T02/T03 without touching their frozen-protocol decisions.
+Synthetic red/green tests only; actual source-scale census, native EPIC
+annotations/masks, transcript mappings, full pinned verification and applicable
+device/scientific admission remain open. No changed milestones or new
+workflow/dependencies. T01.09b remains open. This prepares T02/T03 without
+touching their frozen-protocol decisions.
 
 ### 5 December — hosted historical reference census candidate
 
@@ -140,12 +365,31 @@ remain open; this is not selection of a scientific probe set.
 
 ### 5 December — selected HM450 replication first
 
-Use the [bounded route and prior-art decision](../../../research/qualification/t02-replication-route-2026-12-05.md). GSE97362 and GSE116300 are both GPL13534 HM450; prioritise the latter's source eligibility as a potential independent same-platform E3. GSE218186 EPIC remains a conditional next arm. No blanket EPIC/native mask/transcript qualification is required for an HM450-only admitted contrast. Receive #55's accepted HM450 reference within its scope; #98 is supplementary, not proof of measured equivalence. Manifest revision plausibly accounts for the 640-shared-site discrepancy; no new harmonisation engine or historical reconstruction. Resolve the selected arms' age semantics, control origin, molecular/source assay mapping, biological units and independent cohort evidence first; all existing institutional/QC/post-QC and N1 gates hold. T01.09b remains open for actual selected-use evidence, not a requirement to qualify all future reference resources.
+Use the [bounded route and prior-art
+decision](../../../research/qualification/t02-replication-route-2026-12-05.md).
+GSE97362 and GSE116300 are both GPL13534 HM450; prioritise the latter's source
+eligibility as a potential independent same-platform E3. GSE218186 EPIC remains
+a conditional next arm. No blanket EPIC/native mask/transcript qualification is
+required for an HM450-only admitted contrast. Receive #55's accepted HM450
+reference within its scope; #98 is supplementary, not proof of measured
+equivalence. Manifest revision plausibly accounts for the 640-shared-site
+discrepancy; no new harmonisation engine or historical reconstruction. Resolve
+the selected arms' age semantics, control origin, molecular/source assay
+mapping, biological units and independent cohort evidence first; all existing
+institutional/QC/post-QC and N1 gates hold. T01.09b remains open for actual
+selected-use evidence, not a requirement to qualify all future reference
+resources.
 
 ### 5 December — selected molecular and independence handoff
 
-The [dated QC/admission handoff](../../../research/qualification/t02-qc-admission-handoff-2026-12-05.md) consolidates existing evidence and outstanding collection-age, source-case/assay, participant/specimen/family, native-control and cross-study independence decisions. No row-level data acquired, declarations changed or independent replication inferred. The existing written-determination packet remains unsubmitted; require the actual authorised institutional decision. No clinical processing or outcome-derived labels.
-
+The [dated QC/admission
+handoff](../../../research/qualification/t02-qc-admission-handoff-2026-12-05.md)
+consolidates existing evidence and outstanding collection-age,
+source-case/assay, participant/specimen/family, native-control and cross-study
+independence decisions. No row-level data acquired, declarations changed or
+independent replication inferred. The existing written-determination packet
+remains unsubmitted; require the actual authorised institutional decision. No
+clinical processing or outcome-derived labels.
 
 ### 7 December — bounded molecular Silver projection (Phenopackets v2)
 
@@ -194,7 +438,6 @@ native hook, strict/privacy/dependency/provider checks, independent review
 and receiving-main verification. No change to scientific eligibility,
 cohort count, source rights, N1 or publication status.
 
-
 ### 7 December — synthetic fixture history correction
 
 The current-base [Strict CI failure for #142](https://github.com/edithatogo/rare-venomics/actions/runs/47810552731)
@@ -215,8 +458,10 @@ Because full-history scanning includes unmerged remote branches, a simple
 follow-up commit would retain the flagged ancestor. The initial offending
 commit is not an ancestor of main and no other open PR uses this owned branch.
 Re-author the exact current three-path #142 candidate on observed main
-`a5c9426b3f347f12f4e146195fe3eb4e8c48c869`, with this one fixture correction and receipt. Preserve the
-original head `b63e6530869fc496aad00f005b6c8e3149f31ae0` and original CI records in the PR history;
+`a5c9426b3f347f12f4e146195fe3eb4e8c48c869`, with this one fixture correction and
+receipt. Preserve the
+original head `b63e6530869fc496aad00f005b6c8e3149f31ae0` and original CI records
+in the PR history;
 replace only the unmerged PR ref using an expected-head guarded update.
 No rewrite of main, other branches, secret rule, ignore list or scan scope.
 Require actual clean history and staged privacy gates on the replacement
@@ -252,28 +497,98 @@ public storage. Exact-head hosted acceptance is still required for the new code.
 
 ## 8 December — source identity and developmental evidence follow-up
 
-[Age/QC panel and actual source preflight](../../../research/qualification/t02-age-qc-panel-2026-12-08.md): five source hashes and 80 channel references verified; no verified longitudinal participant/timepoint linkage. Private full gzip/IDAT integrity preflight candidate, exact byte duplicates flagged for adjudication, no inference of identity. Preserve source-reported age matching and uncertainty; additional cohorts require source access and separate role/independence decisions. No admission.
+[Age/QC panel and actual source
+preflight](../../../research/qualification/t02-age-qc-panel-2026-12-08.md): five
+source hashes and 80 channel references verified; no verified longitudinal
+participant/timepoint linkage. Private full gzip/IDAT integrity preflight
+candidate, exact byte duplicates flagged for adjudication, no inference of
+identity. Preserve source-reported age matching and uncertainty; additional
+cohorts require source access and separate role/independence decisions. No
+admission.
 
 ## 8 December — maximalist Bronze source wave
 
-[Twenty candidate source series and 33 exact proposed files](../../../research/qualification/bronze-methylation-acquisition-2026-12-08.json) (six extra catalogue accessions, fourteen earlier sources), existing three original archives retained. Run existing Rust catalogue with explicit extras; bounded hosted read-only exact public-source byte qualification, then separate reviewed rights/hosting decision and exact manifests. [Cross-measurement integration](../../../research/qualification/cross-measurement-integration-2026-12-08.md) preserves original counts and coordinate/chemistry provenance. No scientific admission or unreviewed raw publication. All 40 primary candidates remain held.
+[Twenty candidate source series and 33 exact proposed
+files](../../../research/qualification/bronze-methylation-acquisition-2026-12-08.json)
+(six extra catalogue accessions, fourteen earlier sources), existing three
+original archives retained. Run existing Rust catalogue with explicit extras;
+bounded hosted read-only exact public-source byte qualification, then separate
+reviewed rights/hosting decision and exact manifests. [Cross-measurement
+integration](../../../research/qualification/cross-measurement-integration-2026-12-08.md)
+preserves original counts and coordinate/chemistry provenance. No scientific
+admission or unreviewed raw publication. All 40 primary candidates remain held.
 
 ## 8 December — receive exact 33-file acquisition
 
-[Normalized receiving](../../../research/qualification/bronze-methylation-receiving-2026-12-08.json) verifies 20 source series and 33 files, 27.825 GB of ephemeral source transfer; actual output publication separate. [Ponytail receiving](../../../research/qualification/ponytail-bronze-receiving-2026-12-08.md) and [first-wave exact notice](../../../research/releases/2026-12-08-methylation-originals-wave1/NOTICE.md) register only two source-specific unchanged original archives; other 31 pending exact release review. No N1 or production QC change. Do not refetch the complete portfolio merely to regenerate hashes.
+[Normalized
+receiving](../../../research/qualification/bronze-methylation-receiving-2026-12-08.json)
+verifies 20 source series and 33 files, 27.825 GB of ephemeral source transfer;
+actual output publication separate. [Ponytail
+receiving](../../../research/qualification/ponytail-bronze-receiving-2026-12-08.md)
+and [first-wave exact
+notice](../../../research/releases/2026-12-08-methylation-originals-wave1/NOTICE.md)
+register only two source-specific unchanged original archives; other 31 pending
+exact release review. No N1 or production QC change. Do not refetch the complete
+portfolio merely to regenerate hashes.
 
 ## 9 December — received platform ancillary identity and next bounded archive wave
 
-[Source-specific receiving and release review](../../../research/qualification/bronze-platform-source-release-review-2026-12-09.json): all 6 independent official GEO platform objects match all 45 ancillary occurrences in 18 TARs. Select four exact original source archives (3.347 GB) using [wave 3 notice](../../../research/releases/2026-12-09-methylation-originals-wave3/NOTICE.md), stacked after actual wave 2 receipt. No separate manufacturer-only rehosting, inferred linkage, scientific admission or N1 change. Remaining source files have explicit dispositions and serial resource bounds.
+[Source-specific receiving and release
+review](../../../research/qualification/bronze-platform-source-release-review-2026-12-09.json):
+all 6 independent official GEO platform objects match all 45 ancillary
+occurrences in 18 TARs. Select four exact original source archives (3.347 GB)
+using [wave 3
+notice](../../../research/releases/2026-12-09-methylation-originals-wave3/NOTICE.md),
+stacked after actual wave 2 receipt. No separate manufacturer-only rehosting,
+inferred linkage, scientific admission or N1 change. Remaining source files have
+explicit dispositions and serial resource bounds.
 
 ## 9 December - next bounded original source release
 
-[Wave-four exact source review](../../../research/qualification/bronze-originals-wave4-review-2026-12-09.json) rechecks nine individual public GEO listings, prior source rights and original byte/ancillary receipts. Register the nine unchanged archives (3.471 GB) through the existing publisher and [notice](../../../research/releases/2026-12-09-methylation-originals-wave4/NOTICE.md), after actual wave-three receiving publication. Two larger archives, two GSE132181 matrices and three vendor-only archives retain separate dispositions. No new linkage, consumer, scientific admission or N1 change.
+[Wave-four exact source
+review](../../../research/qualification/bronze-originals-wave4-review-2026-12-09.json)
+rechecks nine individual public GEO listings, prior source rights and original
+byte/ancillary receipts. Register the nine unchanged archives (3.471 GB) through
+the existing publisher and
+[notice](../../../research/releases/2026-12-09-methylation-originals-wave4/NOTICE.md),
+after actual wave-three receiving publication. Two larger archives, two
+GSE132181 matrices and three vendor-only archives retain separate dispositions.
+No new linkage, consumer, scientific admission or N1 change.
 
 ## 9 December — source publication and bounded method diagnostics received
 
-[#167 receiving](https://github.com/edithatogo/rare-venomics/pull/167#issuecomment-7530754541) and [#166 receiving](https://github.com/edithatogo/rare-venomics/pull/166#issuecomment-7532893971) satisfy the preceding publisher and wave-three prerequisites. [#172](https://github.com/edithatogo/rare-venomics/pull/172#issuecomment-7548428964) now preserves all nine wave-four original archives, 3,471,267,840 bytes, at immutable HF `394b1313d1b3195da5df742bd852919ef8a2b1a0`; all 13 release objects and 21 registered inputs were verified. [#165 receiving](https://github.com/edithatogo/rare-venomics/pull/165#issuecomment-7548747094) qualifies independent byte/SHA-256/full-gzip identity for six official platform objects matching all 45 ancillary occurrences in 18 TARs. Manufacturer rights and each source's release disposition retain their existing scope; neither reference identity nor storage supplies scientific admission.
+[#167
+receiving](https://github.com/edithatogo/rare-venomics/pull/167#issuecomment-7530754541)
+and [#166
+receiving](https://github.com/edithatogo/rare-venomics/pull/166#issuecomment-7532893971)
+satisfy the preceding publisher and wave-three prerequisites.
+[#172](https://github.com/edithatogo/rare-venomics/pull/172#issuecomment-7548428964)
+now preserves all nine wave-four original archives, 3,471,267,840 bytes, at
+immutable HF `394b1313d1b3195da5df742bd852919ef8a2b1a0`; all 13 release objects
+and 21 registered inputs were verified. [#165
+receiving](https://github.com/edithatogo/rare-venomics/pull/165#issuecomment-7548747094)
+qualifies independent byte/SHA-256/full-gzip identity for six official platform
+objects matching all 45 ancillary occurrences in 18 TARs. Manufacturer rights
+and each source's release disposition retain their existing scope; neither
+reference identity nor storage supplies scientific admission.
 
-The [8 December source replay](../../../research/qualification/t01-cohort-resolution-2026-12-08.md) has received all 20 molecular-source case joins, 20 native-control roles and selected array/channel references. The current-use institutional determination and source-reported distinct recruitment/no-known-overlap assessment are received. Preserve unknown person/specimen/family fields and the stated evidence tier; no generic private-ID requirement is added.
+The [8 December source
+replay](../../../research/qualification/t01-cohort-resolution-2026-12-08.md) has
+received all 20 molecular-source case joins, 20 native-control roles and
+selected array/channel references. The current-use institutional determination
+and source-reported distinct recruitment/no-known-overlap assessment are
+received. Preserve unknown person/specimen/family fields and the stated evidence
+tier; no generic private-ID requirement is added.
 
-The [#161 current-base diagnostic](https://github.com/edithatogo/rare-venomics/actions/runs/48284863007) checked all 279 HM450 pairs/558 complete channel streams with zero exact decompressed channel or pair duplicates. This supersedes the earlier unexecuted full-archive integrity statement only. The [bounded receiving archive](../../archive/source_method_receiving_20261209/index.md) records the qualified candidate, unchanged receiving tree and actual receiving checks. The diagnostic did not consume the private selected manifest or perform assay/probe QC. All 40 selected candidates remain held for the manifest-bound production QC invocation, actual QC/exclusion and post-QC design receipts, selected-method/workload acceptance and final N1. T01.03b/.05b/.07b and parent status remain open.
+The [#161 current-base
+diagnostic](https://github.com/edithatogo/rare-venomics/actions/runs/48284863007)
+checked all 279 HM450 pairs/558 complete channel streams with zero exact
+decompressed channel or pair duplicates. This supersedes the earlier unexecuted
+full-archive integrity statement only. The [bounded receiving
+archive](../../archive/source_method_receiving_20261209/index.md) records the
+qualified candidate, unchanged receiving tree and actual receiving checks. The
+diagnostic did not consume the private selected manifest or perform assay/probe
+QC. All 40 selected candidates remain held for the manifest-bound production QC
+invocation, actual QC/exclusion and post-QC design receipts,
+selected-method/workload acceptance and final N1. T01.03b/.05b/.07b and parent
+status remain open.

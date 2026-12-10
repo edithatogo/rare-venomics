@@ -11,7 +11,7 @@ increment, not completed N0/N1, model execution or clinical acceptance.
 ## Portfolio disposition
 
 | Owner and milestone | Candidate and decision |
-|---|---|
+| --- | --- |
 | V01.03 / V01.model_reference | Reconcile original MedGemma 1 checkpoint and branch; repository main searches found no named implementation. Do not assume original checkpoint or prior results. Complete the structured-only, deterministic and MedGemma 1 reference on eligible evidence. |
 | V01.03 / V01.model_successor | Compare MedGemma 1.5 (intermediate) and MedGemma 2 E4B (primary) on locked units. Consider 26B MoE only if meaningful and affordable. Separate matched general Gemma comparator, tool-use and quantisation arms. |
 | V01.06 / V01.therapeutic_evidence_model | TxGemma after the successor comparison: begin with grounded assessment of published treatment and safety evidence; a separate ordinary non-hazardous therapeutic safety benchmark is conditional on a supported task and independently verified labels. No drug/biomolecule design or experimental intervention. |

@@ -34,7 +34,7 @@ the 770-gene NanoString PanCancer Immune Profiling Panel, not single-cell UMI
 sequencing. Its two expression cohorts are:
 
 | Expression cohort | C3 glomerulopathy biopsies | Other glomerular-disease controls | Assays |
-|---|---:|---:|---:|
+| --- | ---: | ---: | ---: |
 | Native-biopsy discovery | 18: 11 C3GN, 7 DDD | 36 | 54 |
 | Allograft-biopsy testing | 13 recurrent C3G | 41 | 54 |
 
@@ -73,7 +73,7 @@ accessions. Three raw filenames and declared sizes overlap; payload identity
 has not been checked.
 
 | Deposit | Inspected file metadata | Declared bytes | Payloads read |
-|---|---|---:|---:|
+| --- | --- | ---: | ---: |
 | PXD003403 | 3 RAW, 3 SEARCH, 1 OTHER | 2,988,039,396 | 0 |
 | MSV000079351 / PXD004160 | 129 raw, 106 peak, 1 result | 39,011,223,423 | 0 |
 
@@ -93,7 +93,7 @@ This is an input-compatibility map, not a fitted parameter table. No numerical
 value is imported into a biological model.
 
 | Needed quantity | Species / compartment / unit | Evidence inspected | Disposition |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Targeted expression | Human, bulk kidney biopsy; assay counts or normalized expression | GSE261305 design and file metadata | Descriptive pathway context; numeric matrix and participant independence unqualified. Not plasma protein concentration. |
 | Exact genotype and functional consequence | Human allele/transcript and linked person; activity change with defined units | Aggregate clinical genetics only | No eligible allele–assay linkage or quantified functional effect established. An AG2/AlphaMissense score cannot supply it. |
 | CVF identity | Reported *O. hannah*, pooled venom; protein accession | Native result in the original paper | Presence supported at paper level; exact sequence/proteoform and activity not qualified as executable inputs. |
@@ -105,7 +105,7 @@ value is imported into a biological model.
 ## Existing models before choosing a solver
 
 | Reference | Useful scope | Validation and implementation limits | Decision |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | [Sagar et al., 2017](https://doi.org/10.1371/journal.pone.0187373) | Reduced lectin/alternative complement model; 18 ODEs, 28 parameters; C3a/C5a | Fits and held-out conditions come from the same experimental study. Authors explicitly report underdetermined parameter estimation and imperfect kinetics. Factor B/D assumed non-limiting; no MAC. [Original Julia repository](https://github.com/varnerlab/Complement_model_repository/tree/0b05998085bb19b3cf5633b5cb169b2e4be4c622) is MIT licensed; runtime/reproduction not tested here. | Smallest inspectable reference for a later justified reproducibility task; no parameter transfer from the candidate sources. |
 | [Bansal et al., 2022](https://doi.org/10.3389/fphar.2022.855743) | Alternative/terminal pathways in plasma and erythrocyte surface; 311 states, 139 kinetic parameters | MATLAB/SimBiology. Comparisons include human complement and guinea-pig erythrocyte lysis; some rates were adjusted to comparison data. Patient variability deferred. Article is CC BY; downloadable executable contents/licence not verified. | Observable/compartment reference, not a justified present runtime or CVF/kidney model. |
 | [Caruso et al., 2020](https://doi.org/10.1371/journal.pcbi.1008139) | Fluid/surface complement, haemolysis and PNH; 226 reactions, 121 parameters | MATLAB/SimBiology, distinct estimation/verification evidence with remaining mismatches. Local sensitivity is not proof of identifiability. Article CC BY; indexed [BioModels record](https://www.ebi.ac.uk/biomodels/MODEL2206230002) and executable licence/content were not successfully retrieved. | Revisit only for an actual haemolysis consumer. Do not mislabel reaction count as ODE count. |
@@ -156,7 +156,7 @@ patient-level table, model weight or inference output was acquired.
 ### What changed from the initial plan
 
 | Source | Actual metadata now verified | Decision and next missing input |
-|---|---|---|
+| --- | --- | --- |
 | **PXD041548** | PRIDE project, complete 61-file API inventory and matching public directory: 60 RAW and one SEARCH object, **52,750,107,582 declared bytes**. The project explicitly declares **CC0**. The linked checksum manifest covers all 61 file basenames. | Retain a narrower observed urinary host-injury candidate at V01. The authoritative person/specimen/group/technical-repeat crosswalk is not supplied by the inspected inventory; original T06 and CellGemma use stay held. |
 | **GSE126575 / PRJNA522424 / SRP185906** | GEO and SRA independently connect **192 assay/BioSample/experiment/run records** and 192 individual count filenames. The observed deposit has 150 venom-labelled assays, 24 water controls and 18 untreated controls, with two assays in each of 75 treatment/time strata. | Strongest metadata identity mapping of these RNA leads. Actual count semantics, biological repeat structure, source-description discrepancies, independent reference and a supported model task remain unqualified. A processed-count consumer need not wait for an unrelated raw-read workflow. |
 | **PRJNA855360 / SRP384752** | Public project XML and **25 bulk RNA experiments/runs**, all linked to the same BioSample. Twenty libraries have four condition series across five time labels; the other five have control/intervention labels. | A small tissue-response case-study lead. The two donors described in the paper cannot be assigned to the deposited RNA libraries from these records. An existing donor/biopsy/library/control/endpoint crosswalk is the next missing input. |
@@ -291,7 +291,7 @@ and independent checks. Raw matrices, assay rows, peptide rows and source machin
 paths are excluded from this public projection.
 
 | Source | Observed input evidence | Current consumer and limit |
-|---|---|---|
+| --- | --- | --- |
 | VenomSeq processed counts | Gzip **3,039,015 bytes**, full CRC/UTF-8 pass; **25,132 × 192** rectangular nonnegative-integer matrix. All 192 columns join uniquely to GEO after explicit well-number zero-padding normalization. Author map resolves **25,000/25,040** numeric IDs; 40 unresolved and 92 ERCC separate. | Structure and recorded assay linkage qualified. Provisionally select conventional within-deposit reproducibility/robustness at [N0](n0.md). Biological repeat semantics, control/QC/design and N1 remain; no raw-read requirement for this consumer. |
 | PXD041548 published workbooks | Two official PLOS workbooks; S001 has **2,168** identification loci. S002's three Total sheets contain **740/616/532** loci with identical 30-column order; coherent union **863 × 30**, with **11,733** positive numeric strings and **14,157** empty strings. | Limited published-result audit feasible. Keep blanks missing. The **863 represented / 1,190 paper-reported quantified / 2,168 identified** scopes remain unexplained; do not claim a recovered complete quantified matrix. V01 owns any clinical analysis. |
 | PXD041548 selected SEARCH | One complete **21,493,014-byte** Comet text object, **134,023** PSM rows with 20 fields. Computed SHA-1 equals its unique named provider entry. No additional sample/group/repeat dictionary. | Only this acquired SEARCH object's integrity is verified; 60 RAW files remain unchecked. One RAW stem is linked, but study-wide person/technical-pair mapping and exact reference bytes are absent. It does not resolve the workbook scope. |

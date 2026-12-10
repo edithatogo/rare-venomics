@@ -21,7 +21,7 @@ command helpers and Python's standard library. No production package, Rust port,
 R embedding or new service is added. R remains an independent test oracle.
 
 | Boundary | Required comparison |
-|---|---|
+| --- | --- |
 | Source and data | Exact clean C/YAME revisions and all existing raw/Q input hashes; exact QC references, R revision, recipe path/scope and recipe bytes |
 | Annotation | All 486,427 ordered HM450 probe IDs and the previously pinned annotation contract; no intersection or discarded mismatch |
 | Native QC | All 65 independently calculated R fields, joined by name to the exact C header; 26 integer counts remain integers, including values beyond binary64's exact range |

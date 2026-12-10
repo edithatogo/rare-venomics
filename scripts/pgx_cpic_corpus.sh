@@ -10,10 +10,6 @@ api='https://api.cpicpgx.org/v1/file_status'
 pins="$root/research/registries/t06-cpic-corpus-pins-2026-12-06.json"
 jq -n --arg revision "$GITHUB_SHA" --arg date "$(date -u +%FT%TZ)" --arg api "$api" \
   '{schema_version:1,status:"held_catalogue",source_revision:$revision,retrieved_at:$date,api:$api,publication:false,scientific_acceptance:false,live_database_version_unverified:true,pages:[],files:[]}' > "$receipt"
-update() {
-  jq "$@" "$receipt" > "$work/receipt.json"
-  mv "$work/receipt.json" "$receipt"
-}
 offset=0
 total=0
 pages=0
@@ -30,14 +26,16 @@ while :; do
   start=${BASH_REMATCH[1]}; end=${BASH_REMATCH[2]}; reported=${BASH_REMATCH[3]}
   if (( offset == 0 )); then total=$reported; fi
   if (( total < 1 || total > 5000 || reported != total || start != offset || end != offset + rows - 1 || end >= total )); then exit 2; fi
-  update --arg range "$range" --arg hash "$(sha256sum "$page" | cut -d ' ' -f 1)" '.pages += [{content_range:$range,sha256:$hash}]'
+  jq --arg range "$range" --arg hash "$(sha256sum "$page" | cut -d ' ' -f 1)" '.pages += [{content_range:$range,sha256:$hash}]' "$receipt" > "$work/receipt.json"
+  mv "$work/receipt.json" "$receipt"
   offset=$((end + 1)); pages=$((pages + 1))
   if (( offset == total )); then break; fi
 done
 jq -s 'add' "$work"/page-*.json > "$work/catalogue.json"
 test "$(jq 'length' "$work/catalogue.json")" -eq "$total"
 jq -e -f "$root/scripts/pgx_cpic_catalogue.jq" "$work/catalogue.json" > "$work/selection.json"
-update --argjson count "$total" --slurpfile files "$work/selection.json" '.status="catalogue_complete_at_retrieval" | .catalogue_count=$count | .files=$files[0]'
+jq --argjson count "$total" --slurpfile files "$work/selection.json" '.status="catalogue_complete_at_retrieval" | .catalogue_count=$count | .files=$files[0]' "$receipt" > "$work/receipt.json"
+mv "$work/receipt.json" "$receipt"
 # ponytail: sequential bounded downloads; expand only for a measured source budget need.
 bytes=0
 attempted=0
@@ -45,14 +43,16 @@ while IFS= read -r item; do
   id=$(jq -er '.id' <<< "$item")
   url=$(jq -er '.url' <<< "$item")
   if (( attempted >= 128 || bytes >= 33554432 - 2097152 )); then
-    update --argjson id "$id" '(.files[]|select(.id==$id)).status="held_batch_budget"'
+    jq --argjson id "$id" '(.files[]|select(.id==$id)).status="held_batch_budget"' "$receipt" > "$work/receipt.json"
+    mv "$work/receipt.json" "$receipt"
     continue
   fi
   attempted=$((attempted + 1))
   path="$work/source.xlsx"
   rm -f "$path" "$work/literal-reference.json" "$work/fidelity.json" "$work/native-replay.json"
   if ! http=$(curl --fail --silent --show-error --proto '=https' --connect-timeout 15 --max-time 60 --max-filesize 2097152 --output "$path" --write-out '%{http_code}' "$url") || [[ $http != 200 ]]; then
-    update --argjson id "$id" '(.files[]|select(.id==$id)).status="held_transfer"'
+    jq --argjson id "$id" '(.files[]|select(.id==$id)).status="held_transfer"' "$receipt" > "$work/receipt.json"
+    mv "$work/receipt.json" "$receipt"
     continue
   fi
   size=$(wc -c < "$path")
@@ -182,7 +182,9 @@ PYPROFILE
       mv "$work/profile.json" "$work/file.json"
     fi
   fi
-  update --argjson id "$id" --slurpfile result "$work/file.json" '(.files[]|select(.id==$id)) += $result[0]'
+  jq --argjson id "$id" --slurpfile result "$work/file.json" '(.files[]|select(.id==$id)) += $result[0]' "$receipt" > "$work/receipt.json"
+  mv "$work/receipt.json" "$receipt"
 done < <(jq -c '.[] | select(.status=="eligible_reference_workbook")' "$work/selection.json")
-update --argjson attempted "$attempted" --argjson bytes "$bytes" '.status="corpus_acquisition_observed" | .attempted=$attempted | .downloaded_bytes=$bytes | .status_counts=(.files|group_by(.status)|map({key:.[0].status,value:length})|from_entries) | .profile_counts=([.files[]|.source_profile.status // empty]|group_by(.)|map({key:.[0],value:length})|from_entries) | .fidelity_counts=([.files[]|.reference_fidelity.status // empty]|group_by(.)|map({key:.[0],value:length})|from_entries) | .native_replay_counts=([.files[]|.native_reference_replay.status // empty]|group_by(.)|map({key:.[0],value:length})|from_entries)'
+jq --argjson attempted "$attempted" --argjson bytes "$bytes" '.status="corpus_acquisition_observed" | .attempted=$attempted | .downloaded_bytes=$bytes | .status_counts=(.files|group_by(.status)|map({key:.[0].status,value:length})|from_entries) | .profile_counts=([.files[]|.source_profile.status // empty]|group_by(.)|map({key:.[0],value:length})|from_entries) | .fidelity_counts=([.files[]|.reference_fidelity.status // empty]|group_by(.)|map({key:.[0],value:length})|from_entries) | .native_replay_counts=([.files[]|.native_reference_replay.status // empty]|group_by(.)|map({key:.[0],value:length})|from_entries)' "$receipt" > "$work/receipt.json"
+mv "$work/receipt.json" "$receipt"
 jq '{status,catalogue_count,attempted,downloaded_bytes,status_counts,profile_counts,fidelity_counts,native_replay_counts}' "$receipt"
