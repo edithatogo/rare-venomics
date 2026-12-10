@@ -1,0 +1,525 @@
+{
+  "schema_version": 1,
+  "gate": "N1",
+  "date_local": "2026-12-10 Australia/Brisbane",
+  "decision": "narrow_to_separate_source_cohort_effect_transport_benchmark",
+  "scope": "Bounded targeted prospective update, not an exhaustive systematic review; no disease effects used.",
+  "queries": [
+    {
+      "source": "pubmed-disease",
+      "query": "(Kabuki OR KMT2D OR MLL2) AND (methylation OR episignature)",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28Kabuki+OR+KMT2D+OR+MLL2%29+AND+%28methylation+OR+episignature%29&retmode=json&retmax=200&sort=pub_date",
+      "final_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28Kabuki+OR+KMT2D+OR+MLL2%29+AND+%28methylation+OR+episignature%29&retmode=json&retmax=200&sort=pub_date",
+      "started_at": "2026-12-10T05:10:08.828609+00:00",
+      "status": 200,
+      "bytes": 3671,
+      "sha256": "00f9454037f98d5d5c7ad5d566f5a3b286064279ab13e40150bee4af6ea416d4",
+      "hit_count": "355",
+      "elapsed_seconds": 4.721196945999509,
+      "retained_response": "pubmed-disease.json",
+      "response_scope": "Raw API response retained privately; only query metadata and selected bibliography published."
+    },
+    {
+      "source": "europepmc-disease",
+      "query": "(Kabuki OR KMT2D OR MLL2) AND (methylation OR episignature)",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28Kabuki+OR+KMT2D+OR+MLL2%29+AND+%28methylation+OR+episignature%29&format=json&resultType=core&pageSize=100&sort_date=y",
+      "final_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28Kabuki+OR+KMT2D+OR+MLL2%29+AND+%28methylation+OR+episignature%29&format=json&resultType=core&pageSize=100&sort_date=y",
+      "started_at": "2026-12-10T05:10:08.830218+00:00",
+      "status": 200,
+      "bytes": 911115,
+      "sha256": "ae4c0bee7db82b6ca612c6a3603b94722cd7c6e0d8dae5f7a240e70d42378ebb",
+      "hit_count": 6083,
+      "elapsed_seconds": 8.388758877000328,
+      "retained_response": "europepmc-disease.json",
+      "response_scope": "Raw API response retained privately; only query metadata and selected bibliography published."
+    },
+    {
+      "source": "pubmed-accessions",
+      "query": "GSE97362 OR GSE116300",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=GSE97362+OR+GSE116300&retmode=json&retmax=200&sort=pub_date",
+      "final_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=GSE97362+OR+GSE116300&retmode=json&retmax=200&sort=pub_date",
+      "started_at": "2026-12-10T05:10:08.831141+00:00",
+      "status": 200,
+      "bytes": 269,
+      "sha256": "7af2b4e51597c6bde1804122fc52c5cf98e44568e11a51f87faf637ca8ce34a6",
+      "hit_count": "2",
+      "elapsed_seconds": 4.61587185999997,
+      "retained_response": "pubmed-accessions.json",
+      "response_scope": "Raw API response retained privately; only query metadata and selected bibliography published."
+    },
+    {
+      "source": "europepmc-accessions",
+      "query": "GSE97362 OR GSE116300",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=GSE97362+OR+GSE116300&format=json&resultType=core&pageSize=100&sort_date=y",
+      "final_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=GSE97362+OR+GSE116300&format=json&resultType=core&pageSize=100&sort_date=y",
+      "started_at": "2026-12-10T05:10:08.832550+00:00",
+      "status": 200,
+      "bytes": 399642,
+      "sha256": "dff4d05006d48dff18ccf9e73b060e2e1501b27b5e8091d1474329eaa229dcf6",
+      "hit_count": 31,
+      "elapsed_seconds": 7.896898730999965,
+      "retained_response": "europepmc-accessions.json",
+      "response_scope": "Raw API response retained privately; only query metadata and selected bibliography published."
+    },
+    {
+      "source": "crossref",
+      "query": "Kabuki KMT2D methylation episignature",
+      "url": "https://api.crossref.org/works?query=Kabuki+KMT2D+methylation+episignature&rows=100&sort=published&order=desc",
+      "final_url": "https://api.crossref.org/works?query=Kabuki+KMT2D+methylation+episignature&rows=100&sort=published&order=desc",
+      "started_at": "2026-12-10T05:10:13.447054+00:00",
+      "status": 200,
+      "bytes": 2145090,
+      "sha256": "9741ff3df81c082cf110a5d58b4acf32971a61988f9be9ce9807322502e62c12",
+      "hit_count": 83928,
+      "elapsed_seconds": 4.269609959000263,
+      "retained_response": "crossref.json",
+      "original_query_label": "Kabuki methylation",
+      "response_scope": "Raw API response retained privately; only query metadata and selected bibliography published."
+    },
+    {
+      "source": "openalex",
+      "query": "Kabuki methylation",
+      "url": "https://api.openalex.org/works?search=Kabuki+methylation&per-page=100&sort=publication_date%3Adesc",
+      "final_url": "https://api.openalex.org/works?search=Kabuki+methylation&per-page=100&sort=publication_date%3Adesc",
+      "started_at": "2026-12-10T05:10:13.549921+00:00",
+      "status": 200,
+      "bytes": 3402043,
+      "sha256": "41cdf8ddb6730c5bc1b3ef44a76a5b9602f52bdd770cae8603a4f3f8025ddabe",
+      "hit_count": 1712,
+      "elapsed_seconds": 4.132888383000136,
+      "retained_response": "openalex.json",
+      "response_scope": "Raw API response retained privately; only query metadata and selected bibliography published."
+    },
+    {
+      "source": "Europe PMC",
+      "query": "(Kabuki OR KMT2D OR MLL2) AND (methylation OR episignature) AND (replication OR reproducibility OR effect OR limma OR transportability)",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28Kabuki+OR+KMT2D+OR+MLL2%29+AND+%28methylation+OR+episignature%29+AND+%28replication+OR+reproducibility+OR+effect+OR+limma+OR+transportability%29&format=json&resultType=lite&pageSize=100",
+      "started_at": "2026-12-10T05:35:58.995270+00:00",
+      "pagination": "first100; bounded targeted search",
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "source": "Europe PMC",
+      "query": "(Kabuki OR KMT2D) AND (methylation OR episignature) AND (pathway OR network OR multiomics OR prediction)",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28Kabuki+OR+KMT2D%29+AND+%28methylation+OR+episignature%29+AND+%28pathway+OR+network+OR+multiomics+OR+prediction%29&format=json&resultType=lite&pageSize=100",
+      "started_at": "2026-12-10T05:35:58.996576+00:00",
+      "pagination": "first100; bounded targeted search",
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "source": "Europe PMC",
+      "query": "(Kabuki OR KMT2D) AND (methylation OR episignature) AND SRC:PPR",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28Kabuki+OR+KMT2D%29+AND+%28methylation+OR+episignature%29+AND+SRC%3APPR&format=json&resultType=lite&pageSize=100",
+      "started_at": "2026-12-10T05:35:59.000004+00:00",
+      "pagination": "first100; bounded targeted search",
+      "error": "TimeoutError: The read operation timed out"
+    }
+  ],
+  "web_fallback": {
+    "reason": "Three additional targeted Europe PMC API queries timed out; retained rather than converted into zero hits.",
+    "queries": [
+      "Kabuki KMT2D methylation effect replication limma GSE97362 GSE116300",
+      "Kabuki methylation episignature pathway network multiomics prediction",
+      "Kabuki KMT2D methylation EpiSignaLR 2026 preprint"
+    ],
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5420353/",
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE97362",
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE116300",
+      "https://academic.oup.com/hmg/article/32/13/2251/7114662",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11658816/",
+      "https://www.medrxiv.org/content/10.64898/2026.10.21.26366070v1.full.pdf"
+    ],
+    "observation": "Primary search results and retained Cuvertino full text confirm prior accession/method reuse. This fallback has no claimed exhaustive hit count."
+  },
+  "selected_bibliography": [
+    {
+      "id": "PPR1349170",
+      "source": "PPR",
+      "pmid": null,
+      "pmcid": null,
+      "doi": "10.64898/2026.10.21.26366070",
+      "title": "EpiSignaLR: an open resource for genome-wide episignature analysis from methylation-aware short- and long-read sequencing",
+      "firstPublicationDate": "2026-10-23",
+      "implication": "Preprint posted 23 October 2026; sequencing episignature resource constrains cross-platform novelty. Not peer reviewed.",
+      "url": "https://doi.org/10.64898/2026.10.21.26366070"
+    },
+    {
+      "id": "42827301",
+      "source": "MED",
+      "pmid": "42827301",
+      "pmcid": "PMC13633427",
+      "doi": "10.1002/mgg3.70319",
+      "title": "Clinical Epigenomics in Rare Diseases: Interpreting DNA Methylation Episignatures.",
+      "firstPublicationDate": "2026-10-01",
+      "implication": "Current interpretive background for rare-disease episignatures.",
+      "url": "https://doi.org/10.1002/mgg3.70319"
+    },
+    {
+      "id": "42134323",
+      "source": "MED",
+      "pmid": "42134323",
+      "pmcid": "PMC13277684",
+      "doi": "10.1016/j.ajhg.2026.04.010",
+      "title": "A next-generation episignature for Kabuki syndrome enables fine mapping of the impact of KMT2D variants to inform precision medicine.",
+      "firstPublicationDate": "2026-05-13",
+      "implication": "Expanded next-generation KMT2D signature and validation; current work does not claim a new diagnostic classifier.",
+      "url": "https://doi.org/10.1016/j.ajhg.2026.04.010"
+    },
+    {
+      "id": "43089442",
+      "source": "MED",
+      "pmid": "43089442",
+      "pmcid": "PMC13805162",
+      "doi": "10.3390/genes17111446",
+      "title": "Calibrating Evidence from Negative DNA Methylation Episignatures.",
+      "firstPublicationDate": "2026-11-17",
+      "implication": "Negative episignature calibration; an absent or uncertain effect is not exclusion of a diagnosis.",
+      "url": "https://doi.org/10.3390/genes17111446"
+    },
+    {
+      "id": "38528056",
+      "source": "MED",
+      "pmid": "38528056",
+      "pmcid": "PMC11220151",
+      "doi": "10.1038/s41431-024-01597-9",
+      "title": "DNA methylation profiling in Kabuki syndrome: reclassification of germline KMT2D VUS and sensitivity in validating postzygotic mosaicism.",
+      "firstPublicationDate": "2024-03-25",
+      "implication": "Prior Kabuki signature comparison, VUS/mosaic assessment and independent validation.",
+      "url": "https://doi.org/10.1038/s41431-024-01597-9"
+    },
+    {
+      "id": "37872275",
+      "source": "MED",
+      "pmid": "37872275",
+      "pmcid": "PMC10853222",
+      "doi": "10.1038/s41431-023-01474-x",
+      "title": "Episignatures in practice: independent evaluation of published episignatures for the molecular diagnostics of ten neurodevelopmental disorders.",
+      "firstPublicationDate": "2023-10-23",
+      "implication": "Prior independent evaluation of episignatures and reproducibility limits.",
+      "url": "https://doi.org/10.1038/s41431-023-01474-x"
+    },
+    {
+      "id": "39701600",
+      "source": "MED",
+      "pmid": "39701600",
+      "pmcid": "PMC11658816",
+      "doi": "10.1093/bib/bbae667",
+      "title": "Higher order interaction analysis quantifies coordination in the epigenome revealing novel biological relationships in Kabuki syndrome.",
+      "firstPublicationDate": "2024-11-01",
+      "implication": "Full text explicitly reuses GSE97362 and GSE116300 and an EPIC cohort; pooling/coordination differs from separately adjusted effect and uncertainty estimation.",
+      "url": "https://doi.org/10.1093/bib/bbae667"
+    },
+    {
+      "id": "28933623",
+      "source": "MED",
+      "pmid": "28933623",
+      "pmcid": "PMC5788422",
+      "doi": "10.1080/15592294.2017.1381807",
+      "title": "The defining DNA methylation signature of Kabuki syndrome enables functional assessment of genetic variants of unknown clinical significance.",
+      "firstPublicationDate": "2017-11-07",
+      "implication": "Prior signature and external GSE97362 reuse; excludes a first-validation claim.",
+      "url": "https://doi.org/10.1080/15592294.2017.1381807"
+    },
+    {
+      "id": "28475860",
+      "source": "MED",
+      "pmid": "28475860",
+      "pmcid": "PMC5420353",
+      "doi": "10.1016/j.ajhg.2017.04.004",
+      "title": "CHARGE and Kabuki Syndromes: Gene-Specific DNA Methylation Signatures Identify Epigenetic Mechanisms Linking These Clinically Overlapping Conditions.",
+      "firstPublicationDate": "2017-05-01",
+      "implication": "Original GSE97362 discovery and signature study; different age/sex and feature-selection rules.",
+      "url": "https://doi.org/10.1016/j.ajhg.2017.04.004"
+    }
+  ],
+  "accession_query_results": [
+    {
+      "id": "39424669",
+      "source": "MED",
+      "pmid": "39424669",
+      "pmcid": "PMC11606972",
+      "doi": "10.1038/s41431-024-01702-y",
+      "title": "Epigenomic and phenotypic characterization of DEGCAGS syndrome."
+    },
+    {
+      "id": "39701600",
+      "source": "MED",
+      "pmid": "39701600",
+      "pmcid": "PMC11658816",
+      "doi": "10.1093/bib/bbae667",
+      "title": "Higher order interaction analysis quantifies coordination in the epigenome revealing novel biological relationships in Kabuki syndrome."
+    },
+    {
+      "id": "40659676",
+      "source": "MED",
+      "pmid": "40659676",
+      "pmcid": "PMC12260098",
+      "doi": "10.1038/s41597-025-05538-z",
+      "title": "MethAgingDB: a comprehensive DNA methylation database for aging biology."
+    },
+    {
+      "id": "38412861",
+      "source": "MED",
+      "pmid": "38412861",
+      "pmcid": "PMC10940049",
+      "doi": "10.1016/j.ajhg.2024.01.013",
+      "title": "Haploinsufficiency of ZFHX3, encoding a key player in neuronal development, causes syndromic intellectual disability."
+    },
+    {
+      "id": "42633081",
+      "source": "MED",
+      "pmid": "42633081",
+      "pmcid": "PMC13498852",
+      "doi": "10.1155/humu/7869246",
+      "title": "Multiomic Investigation of Shared Genetic Pathways in Paediatric Congenital Heart Disease and Neurodevelopmental Disorders."
+    },
+    {
+      "id": "39549198",
+      "source": "MED",
+      "pmid": "39549198",
+      "pmcid": "PMC11979089",
+      "doi": "10.1007/s11357-024-01414-7",
+      "title": "The Multi-State Epigenetic Pacemaker enables the identification of combinations of factors that influence DNA methylation."
+    },
+    {
+      "id": "36797465",
+      "source": "MED",
+      "pmid": "36797465",
+      "pmcid": "PMC10400603",
+      "doi": "10.1038/s41431-023-01313-z",
+      "title": "Identification of a DNA methylation signature for Renpenning syndrome (RENS1), a spliceopathy."
+    },
+    {
+      "id": "38751117",
+      "source": "MED",
+      "pmid": "38751117",
+      "pmcid": "PMC11216013",
+      "doi": "10.1016/j.xhgg.2024.100309",
+      "title": "DNA methylation analysis in patients with neurodevelopmental disorders improves variant interpretation and reveals complexity."
+    },
+    {
+      "id": "37865086",
+      "source": "MED",
+      "pmid": "37865086",
+      "pmcid": "PMC10645556",
+      "doi": "10.1016/j.ajhg.2023.09.014",
+      "title": "Identification of a robust DNA methylation signature for Fanconi anemia."
+    },
+    {
+      "id": "33498634",
+      "source": "MED",
+      "pmid": "33498634",
+      "pmcid": "PMC7865843",
+      "doi": "10.3390/ijms22031111",
+      "title": "Detection of a DNA Methylation Signature for the Intellectual Developmental Disorder, X-Linked, Syndromic, Armfield Type."
+    },
+    {
+      "id": "39824190",
+      "source": "MED",
+      "pmid": "39824190",
+      "pmcid": "PMC11866970",
+      "doi": "10.1016/j.ajhg.2024.12.020",
+      "title": "Discovery of a DNA methylation profile in individuals with Sifrim-Hitz-Weiss syndrome."
+    },
+    {
+      "id": "37889307",
+      "source": "MED",
+      "pmid": "37889307",
+      "pmcid": "PMC10676303",
+      "doi": "10.1007/s00439-023-02609-2",
+      "title": "Comprehensive evaluation of the implementation of episignatures for diagnosis of neurodevelopmental disorders (NDDs)."
+    },
+    {
+      "id": "32109418",
+      "source": "MED",
+      "pmid": "32109418",
+      "pmcid": "PMC7058829",
+      "doi": "10.1016/j.ajhg.2020.01.019",
+      "title": "Evaluation of DNA Methylation Episignatures for Diagnosis and Phenotype Correlations in 42 Mendelian Neurodevelopmental Disorders."
+    },
+    {
+      "id": "30929737",
+      "source": "MED",
+      "pmid": "30929737",
+      "pmcid": "PMC6451739",
+      "doi": "10.1016/j.ajhg.2019.03.008",
+      "title": "Diagnostic Utility of Genome-wide DNA Methylation Testing in Genetically Unsolved Individuals with Suspected Hereditary Conditions."
+    },
+    {
+      "id": "34341706",
+      "source": "MED",
+      "pmid": "34341706",
+      "pmcid": "PMC8279523",
+      "doi": "10.14336/ad.2020.1202",
+      "title": "DeepMAge: A Methylation Aging Clock Developed with Deep Learning."
+    },
+    {
+      "id": "31409373",
+      "source": "MED",
+      "pmid": "31409373",
+      "pmcid": "PMC6693144",
+      "doi": "10.1186/s13059-019-1753-9",
+      "title": "Screening for genes that accelerate the epigenetic aging clock in humans reveals a role for the H3K36 methyltransferase NSD1."
+    },
+    {
+      "id": "35269389",
+      "source": "MED",
+      "pmid": "35269389",
+      "pmcid": "PMC8909670",
+      "doi": "10.3390/cells11050767",
+      "title": "Pseudotime Analysis Reveals Exponential Trends in DNA Methylation Aging with Mortality Associated Timescales."
+    },
+    {
+      "id": "38815585",
+      "source": "MED",
+      "pmid": "38815585",
+      "pmcid": "PMC11267526",
+      "doi": "10.1016/j.ajhg.2024.05.001",
+      "title": "MSL2 variants lead to a neurodevelopmental syndrome with lack of coordination, epilepsy, specific dysmorphisms, and a distinct episignature."
+    },
+    {
+      "id": "31029150",
+      "source": "MED",
+      "pmid": "31029150",
+      "pmcid": "PMC6487024",
+      "doi": "10.1186/s13148-019-0658-5",
+      "title": "Gene domain-specific DNA methylation episignatures highlight distinct molecular entities of ADNP syndrome."
+    },
+    {
+      "id": "35163737",
+      "source": "MED",
+      "pmid": "35163737",
+      "pmcid": "PMC8836705",
+      "doi": "10.3390/ijms23031815",
+      "title": "Clinical Utility of a Unique Genome-Wide DNA Methylation Signature for <i>KMT2A</i>-Related Syndrome."
+    },
+    {
+      "id": "37409354",
+      "source": "MED",
+      "pmid": "37409354",
+      "pmcid": "PMC10327521",
+      "doi": "10.1080/15592294.2023.2230670",
+      "title": "Epimutation detection in the clinical context: guidelines and a use case from a new Bioconductor package."
+    },
+    {
+      "id": "33937763",
+      "source": "MED",
+      "pmid": "33937763",
+      "pmcid": "PMC8061458",
+      "doi": "10.1093/nargab/lqab025",
+      "title": "Human methylome variation across Infinium 450K data on the Gene Expression Omnibus."
+    },
+    {
+      "id": "29456765",
+      "source": "MED",
+      "pmid": "29456765",
+      "pmcid": "PMC5813334",
+      "doi": "10.1186/s13148-018-0453-8",
+      "title": "Peripheral blood epi-signature of Claes-Jensen syndrome enables sensitive and specific identification of patients and healthy carriers with pathogenic mutations in <i>KDM5C</i>."
+    },
+    {
+      "id": "28933623",
+      "source": "MED",
+      "pmid": "28933623",
+      "pmcid": "PMC5788422",
+      "doi": "10.1080/15592294.2017.1381807",
+      "title": "The defining DNA methylation signature of Kabuki syndrome enables functional assessment of genetic variants of unknown clinical significance."
+    },
+    {
+      "id": "30678737",
+      "source": "MED",
+      "pmid": "30678737",
+      "pmcid": "PMC6346546",
+      "doi": "10.1186/s13148-019-0615-3",
+      "title": "Improved filtering of DNA methylation microarray data by detection p values and its impact on downstream analyses."
+    },
+    {
+      "id": "33916664",
+      "source": "MED",
+      "pmid": "33916664",
+      "pmcid": "PMC8038329",
+      "doi": "10.3390/ijms22073735",
+      "title": "Interplay between Histone and DNA Methylation Seen through Comparative Methylomes in Rare Mendelian Disorders."
+    },
+    {
+      "id": "31278258",
+      "source": "MED",
+      "pmid": "31278258",
+      "pmcid": "PMC6611863",
+      "doi": "10.1038/s41467-019-11059-2",
+      "title": "Clinically-relevant postzygotic mosaicism in parents and children with developmental disorders in trio exome sequencing data."
+    },
+    {
+      "id": "32600298",
+      "source": "MED",
+      "pmid": "32600298",
+      "pmcid": "PMC7325236",
+      "doi": "10.1186/s12859-020-03592-5",
+      "title": "Methylation data imputation performances under different representations and missingness patterns."
+    },
+    {
+      "id": "31160375",
+      "source": "MED",
+      "pmid": "31160375",
+      "pmcid": "PMC6633263",
+      "doi": "10.1101/gr.243584.118",
+      "title": "Growth disrupting mutations in epigenetic regulatory molecules are associated with abnormalities of epigenetic aging."
+    },
+    {
+      "id": "29304373",
+      "source": "MED",
+      "pmid": "29304373",
+      "pmcid": "PMC5777983",
+      "doi": "10.1016/j.ajhg.2017.12.008",
+      "title": "Genomic DNA Methylation Signatures Enable Concurrent Diagnosis and Clinical Genetic Variant Classification in Neurodevelopmental Syndromes."
+    },
+    {
+      "id": "28475860",
+      "source": "MED",
+      "pmid": "28475860",
+      "pmcid": "PMC5420353",
+      "doi": "10.1016/j.ajhg.2017.04.004",
+      "title": "CHARGE and Kabuki Syndromes: Gene-Specific DNA Methylation Signatures Identify Epigenetic Mechanisms Linking These Clinically Overlapping Conditions."
+    }
+  ],
+  "fulltext_receiving": {
+    "received_at": "2026-12-10T05:24:22.461173+00:00",
+    "records": [
+      {
+        "pmcid": "PMC5420353",
+        "error": "The read operation timed out"
+      },
+      {
+        "pmcid": "PMC5865196",
+        "error": "The read operation timed out"
+      },
+      {
+        "pmcid": "PMC11658816",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11658816/fullTextXML",
+        "status": 200,
+        "sha256": "db829f38d978c048179f37eeb396c7c60dadd8b621be536146620b970b59a5aa",
+        "paragraphs": [
+          "All statistical analyses were performed in R 3.4.1 ( www.r-project.org ) [ 37 ]. The studies reported by Butcher  et al . ( GSE97362 ) and Sobreira  et al.  ( GSE116300 ) were performed using Illumina Human Methylation 450 K (hereafter called 450 K arrays) [ 35 , 36 ] and Cuvertino  et al.  used Infinium Methylation EPIC bead chip (Illumina) [ 34 ]. In order to make the datasets comparable we removed all non-matching probes between the EPIC and 450 K arrays using the Bioconductor package  minfi  [ 38 ]. Distribution of cell types within the whole blood samples were estimated and adjusted using the established Houseman method for each individual [ 39 ]. Initial data quality was measured by removing the methylated and unmethylated background signal levels exceeding the detection threshold of P > 0.01. In addition, to minimize the differences between the samples, we excluded cross-reactive probes [ 40 ], probes on sex chromosomes and those that are age-associated [ 41–43 ]. Raw beta values were logit transformed to M values following functional and quantile, within array, normalizations (SWAN) [ 44 ]. We used a z score to normalize data for the study."
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "Europe PMC sort_date parameter did not establish that returned results were the latest 100.",
+    "Crossref and OpenAlex broad hit totals are retrieval counts, not a relevant-study census.",
+    "Cuvertino metadata has different online/index/issue dates; preserve literal dates instead of selecting one silently.",
+    "Previously received source reconstruction remains authoritative where fresh original full-text API requests timed out.",
+    "No absence-of-literature or unpublished-dataset claim follows from bounded searches."
+  ],
+  "provisional_journal_fit": {
+    "European Journal of Medical Genetics": "Conditional on substantive methods/omics contribution at N2.",
+    "Molecular Syndromology": "Conditional on useful syndrome interpretation at N2.",
+    "sources": [
+      "https://academic.oup.com/molecularsyndromology/pages/about",
+      "https://www.sciencedirect.com/journal/european-journal-of-medical-genetics/about/aims-and-scope"
+    ],
+    "submission": "None authorised or promised; N3 required if selected."
+  },
+  "dependency_decision": "retain established R for first science; defer optional Rust replacement pending source-owned numerical contract"
+}

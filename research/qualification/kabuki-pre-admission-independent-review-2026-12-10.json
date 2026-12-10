@@ -1,0 +1,384 @@
+{
+  "schema_version": 1,
+  "workflow_id": "rare-venomics-agentic-panel-v2",
+  "review_id": "kabuki-pre-admission-independent-review-2026-12-10",
+  "reviewed_at_utc": "2026-12-10T07:00:58.394269+00:00",
+  "user_date": "2026-12-10",
+  "user_timezone": "Australia/Brisbane",
+  "execution_mode": "actual scoped independent evidence review; no simulated reviewers",
+  "scope": "Aggregate scientific, method and source-evidence receiving before actual protected integration and final freeze. No individual identities, methylation values or disease effects are exposed.",
+  "reviewer": {
+    "context": "/root/numerical",
+    "author_of_N1_or_root_actual_M_receiving": false,
+    "prior_work_disclosed": "Authored the first blinded assay-component addendum and production R entry; executed invented qualification. Those have separate independent contexts and source review. Current independent scope is root N1, actual receiving chain, source integration and pre-admission decisions, not independent self-approval.",
+    "original_component_information_boundary_preserved": true
+  },
+  "decision": "Scientific/source/method evidence is ready for final source receiving and pre-fit freeze. Accept revised prospective choices and resolved design clarification. Final scientific admission is not granted by this report.",
+  "scientific_admission": false,
+  "sample_admission": false,
+  "n1_frozen": false,
+  "actual_cohort_effects_fitted": false,
+  "revised_protocol": {
+    "path": "conductor/tracks/t07-backend-qualification/n1.md",
+    "sha256": "5b3bb321969a6391a1ccafc2d705045de0a1c02e0e6921a7b4f850fba8d6e548",
+    "bytes": 16818
+  },
+  "prior_prospective_protocol_sha256": "7c4a9cb737023b068e84e50dcf1787e0f313e4b43e46c752b59a1617063423d6",
+  "actual_private_receiving": {
+    "receipt_sha256": "4ae65f4c757359addfd4cb0d2ab64d436c4b4f22fa2bd3f6e4acfece64a85641",
+    "hash_checks": 418,
+    "qc_output_files": 280,
+    "qc_logs": 40,
+    "candidate_receipts": 3,
+    "study_bundles_and_native_receiving_sets": 6,
+    "design_method": "NumPy 2.3.5 SVD on declared numeric design only, absolute singular-value threshold 1e-12; no outcome fit.",
+    "started_at_utc": "2026-12-10T06:56:59.412324+00:00",
+    "finished_at_utc": "2026-12-10T06:57:15.346883+00:00",
+    "limitations": "Hashes do not rerun original assays. Family logic was independently recomputed from no-fit audits; methylation and per-probe QC signals were only byte-hashed. Original raw CRC execution is received through its exact receipt, not rerun here."
+  },
+  "original_input_sha256": {
+    "manifest": "c620c6da1ababa074154a38e7a7bef02400aab2e82a9155830d44624f4aca826",
+    "source": "3eea2866ff4aff423e26b41a43cfe9e9a0b06df78270fc9e4700fc4e552e3a07",
+    "integrity": "61f7e909fbf0e7fe752e58bbec15278cfac2658f1c7954ab465872fd0f303b81",
+    "qc": "717f2be14d6789434913969d270d8828fdaa3fa59a70650f258b93dfc28457d1",
+    "adjudication": "2c115de664f91c089a923c9a509dcd4ebc7876a3a1d4e75741ef4e1105b3dfb5",
+    "design_receipt": "b58b8edaae38fa0a3826af2d11bbc64f93ede4d99d97d3166c5254cf9f646403",
+    "coordinates": "e467bbbcd75aed82a41a1de47a8e41f443f8d58ea7ff311b6244bc532faf556f"
+  },
+  "gates": [
+    {
+      "id": "A01",
+      "gate": "Source identity and exact selected inputs",
+      "status": "received",
+      "decision": "The same seven original inputs bind all three successful no-fit candidate receipts. Source manifest, source receipt, original QC/integrity, frozen assay decisions, post-QC design and coordinate reference rehashed exactly. No array-key duplication or substituted source join.",
+      "evidence": [
+        "research/qualification/t01-cohort-resolution-2026-12-08.json",
+        "research/qualification/t07-selected40-m-receiving-2026-12-10.json"
+      ]
+    },
+    {
+      "id": "A02",
+      "gate": "Research-use rights and institutional current use",
+      "status": "received_at_owner_confirmed_scope",
+      "decision": "Existing owner confirmations cover the current registered project research use. Missing institution metadata or unseen permission documents are not recreated as permission blockers. This review neither inspected original permission documents nor extends redistribution, controlled-access or clinical scope.",
+      "evidence": [
+        "research/qualification/acquisition-admission-2026-12-08/institutional-current-use.json",
+        "research/qualification/t00-rights-reconciliation-2026-12-10.json"
+      ]
+    },
+    {
+      "id": "A03",
+      "gate": "Actual original-channel integrity and native QC",
+      "status": "received",
+      "decision": "Actual prior execution completed 40 assays and 80 selected channels. Current review rehashed all 280 native QC output files and 40 logs. Both duplicate-channel and duplicate-pair counts are zero. This was integrity receiving, not a new QC run.",
+      "evidence": [
+        "research/qualification/t01-selected40-component-adjudication-2026-12-10.json"
+      ],
+      "actual_qc_sha256": "717f2be14d6789434913969d270d8828fdaa3fa59a70650f258b93dfc28457d1",
+      "actual_integrity_sha256": "61f7e909fbf0e7fe752e58bbec15278cfac2658f1c7954ab465872fd0f303b81"
+    },
+    {
+      "id": "A04",
+      "gate": "Assay-only adjudication and control limitations",
+      "status": "received_with_retained_limits",
+      "decision": "Frozen addendum retains 40, excludes 0 and holds 0. The original 23 retain / 17 hold, 17 flags (14 HC-only, 3 BS+HC), unchanged thresholds and rejected 95% combined-valid-M rule remain. Missing 22 staining rows across 14 assays and 44 original zero-bead/mean/SD cells do not constitute a staining pass or equal precision.",
+      "evidence": [
+        "research/qualification/t01-selected40-component-adjudication-2026-12-10.json",
+        "research/qualification/selected40-independent-review-reconciliation-2026-12-10.json"
+      ],
+      "decision_sha256": "2c115de664f91c089a923c9a509dcd4ebc7876a3a1d4e75741ef4e1105b3dfb5"
+    },
+    {
+      "id": "A05",
+      "gate": "Biological independence and covariate meaning",
+      "status": "received_at_source_reported_evidence_tier",
+      "decision": "Distinct source-reported recruitment and no known overlap support the specified separate-cohort comparison; parental controls were excluded. Genetic relatedness and direct person-level overlap remain unverified. Forty assays are not newly certified 40 independent participants. Collection-age ambiguities, diagnosis-age non-substitution and blood-composition confounding remain explicit.",
+      "evidence": [
+        "research/qualification/t01-cohort-resolution-2026-12-08.json",
+        "conductor/tracks/t07-backend-qualification/n1.md"
+      ]
+    },
+    {
+      "id": "A06",
+      "gate": "Post-QC design and fixed-column fragility",
+      "status": "received_clarification_resolved",
+      "decision": "Independent NumPy SVD reproduced all six full ranks/df and case estimability. It found a real distinction between fixed-column and rebuilt-level leave-one-out readiness. Revised exact prospective N1 receives both conventions and additional discovery fragility. All full designs pass; per-feature fixed-column rank/df checks remain unchanged.",
+      "evidence": [
+        "research/qualification/t01-selected40-component-adjudication-2026-12-10.json",
+        "conductor/tracks/t07-backend-qualification/n1.md"
+      ],
+      "finding_id": "ADMIT-LOO-01"
+    },
+    {
+      "id": "A07",
+      "gate": "Actual no-fit M/design receiving for all three models",
+      "status": "received",
+      "decision": "Three candidate receipts and six study bundles/native inventories rehashed exactly. Each has 408,966 features, 22 or 18 assays, R 4.5.2, successful exit and unchanged false inference/admission flags. Audit-derived family counts and threshold logic agree with aggregate receiving. Signals were hashed, not parsed or fitted.",
+      "evidence": [
+        "research/qualification/t07-selected40-m-receiving-2026-12-10.json",
+        "research/qualification/t07-private-m-receiver-2026-12-10.json"
+      ]
+    },
+    {
+      "id": "A08",
+      "gate": "Native production method, source and private runtime qualification",
+      "status": "received_with_stated_scope",
+      "decision": "Exact source and launcher match actual full-width invented qualification under R 4.5.2 / limma 3.66.0. Native tests reject 36 invalid inputs before fitting and 48 in total; 818 common regions qualify shared engine behavior only. Private actual CLI discovery-to-receiving-to-replication-to-receiving-to-E3 completed without denominator/source overrides. Source has separate independent review. No actual disease fits, clinical validation or owner-device acceptance is inferred.",
+      "evidence": [
+        "research/qualification/t07-production-hosted-receiving-2026-12-10.json",
+        "research/qualification/t07-production-private-pipeline-2026-12-10.json"
+      ],
+      "native_qualification_sha256": "f5560f19604799e10f7098f056d159158735865e3d41149009ce0afa9c2c794a",
+      "private_full_pipeline_sha256": "f7630eec54c5885dfef6e8ee6f83b23dc39f8dcbdf37c79aa12e3b13647b3591"
+    },
+    {
+      "id": "A09",
+      "gate": "Independent export arithmetic and E3 qualification",
+      "status": "received_with_stated_scope",
+      "decision": "Actual NumPy/SciPy full-width ordinary fit, probability, CI and BH checks pass unchanged 1e-10 fit / 1e-12 arithmetic bounds. Native empirical-Bayes prior estimation is not independently reimplemented. Exact E3 executes at full width with empty selections; nonempty behavior has 12 bounded tests plus independent 408,966-probability BH and correlation vectors. These scopes stay separate.",
+      "evidence": [
+        "research/qualification/t07-production-private-pipeline-2026-12-10.json",
+        "research/qualification/t02-transfer-arithmetic-2026-12-10.json",
+        "research/qualification/t02-export-receiver-qualification-2026-12-10.json"
+      ]
+    },
+    {
+      "id": "A10",
+      "gate": "Prospective scientific N1 choices and dated novelty assessment",
+      "status": "accepted_at_exact_revised_draft",
+      "decision": "Revised protocol preserves the narrow effect-transport benchmark, primary sex/chip complete-observation cell, all five prespecified sensitivity cells, complete-family moderation/BH and global discovery-before-replication receiving. ADMIT-LOO-01 is resolved in the stated protocol hash without data, source, threshold or method changes. Existing independent dated search review remains received. This is not final freeze.",
+      "evidence": [
+        "research/qualification/kabuki-n1-prospective-independent-review-2026-12-10.json",
+        "conductor/tracks/t07-backend-qualification/n1-search-2026-12-10.json",
+        "conductor/tracks/t07-backend-qualification/n1.md"
+      ]
+    },
+    {
+      "id": "A11",
+      "gate": "Protected current-base production source integration and receiving main",
+      "status": "pending",
+      "decision": "Root must provide the actual PR #201 protected merge, exact receiving source tree and applicable successful current checks/native-hook replay. Prior exact-source qualification does not supply this integration evidence. No receiving-main commit is invented.",
+      "pull_request": 201,
+      "receiving_main_commit": null
+    },
+    {
+      "id": "A12",
+      "gate": "Final pre-fit protocol/admission/environment records and freeze",
+      "status": "pending",
+      "decision": "After A11, bind final protocol/review/source/runtime/qualification/bundles and original seven inputs in three actual N1 and admission record pairs, with a real pre-fit timestamp. Receive exact final bytes and check their continuity before any actual cohort fit. This report leaves final admission and freeze false.",
+      "final_protocol_sha256": null,
+      "actual_freeze_timestamp": null
+    }
+  ],
+  "model_study_matrix": [
+    {
+      "model": "primary",
+      "series": "GSE97362",
+      "samples": 22,
+      "full_rank": 7,
+      "columns": 7,
+      "residual_df": 15,
+      "case_estimable": true,
+      "fixed_column_loo_case_estimable": 22,
+      "fixed_column_loo_ready": 21,
+      "stored_rebuilt_level_loo_ready": 22,
+      "complete_case_family": 385605,
+      "per_arm_80_percent_family": 401271,
+      "features": 408966,
+      "candidate_sha256": "b43a6bb5797ee19f8820134104c6b97b924adb5b4cb69a8b8464365ba6c582e1",
+      "manifest_sha256": "6ab170dd209c6547cd7daa7b8ca4059599ad36c0be273c0fea1417cc77fc246c"
+    },
+    {
+      "model": "primary",
+      "series": "GSE116300",
+      "samples": 18,
+      "full_rank": 6,
+      "columns": 6,
+      "residual_df": 12,
+      "case_estimable": true,
+      "fixed_column_loo_case_estimable": 18,
+      "fixed_column_loo_ready": 18,
+      "stored_rebuilt_level_loo_ready": 18,
+      "complete_case_family": 397004,
+      "per_arm_80_percent_family": 403830,
+      "features": 408966,
+      "candidate_sha256": "b43a6bb5797ee19f8820134104c6b97b924adb5b4cb69a8b8464365ba6c582e1",
+      "manifest_sha256": "d1002aef1d36170917e3f368758dc1629b400ef56d1eb77b01f66e77fb01cc82"
+    },
+    {
+      "model": "array_row",
+      "series": "GSE97362",
+      "samples": 22,
+      "full_rank": 12,
+      "columns": 12,
+      "residual_df": 10,
+      "case_estimable": true,
+      "fixed_column_loo_case_estimable": 22,
+      "fixed_column_loo_ready": 20,
+      "stored_rebuilt_level_loo_ready": 22,
+      "complete_case_family": 385605,
+      "per_arm_80_percent_family": 400579,
+      "features": 408966,
+      "candidate_sha256": "6cec636873e4780a4e9cdace79198a377517c4b9de3f4362077612da18258e41",
+      "manifest_sha256": "b4c8d3c46166118712ce0319c1d3540f59f09dd1eb0208a8977e88353f09d067"
+    },
+    {
+      "model": "array_row",
+      "series": "GSE116300",
+      "samples": 18,
+      "full_rank": 11,
+      "columns": 11,
+      "residual_df": 7,
+      "case_estimable": true,
+      "fixed_column_loo_case_estimable": 17,
+      "fixed_column_loo_ready": 17,
+      "stored_rebuilt_level_loo_ready": 17,
+      "complete_case_family": 397004,
+      "per_arm_80_percent_family": 403652,
+      "features": 408966,
+      "candidate_sha256": "6cec636873e4780a4e9cdace79198a377517c4b9de3f4362077612da18258e41",
+      "manifest_sha256": "5d21841b770cf8d929f84fd0afc3fd45eb50ab829a65d6e205ce3deeaf9c513a"
+    },
+    {
+      "model": "array_row_column",
+      "series": "GSE97362",
+      "samples": 22,
+      "full_rank": 13,
+      "columns": 13,
+      "residual_df": 9,
+      "case_estimable": true,
+      "fixed_column_loo_case_estimable": 22,
+      "fixed_column_loo_ready": 20,
+      "stored_rebuilt_level_loo_ready": 22,
+      "complete_case_family": 385605,
+      "per_arm_80_percent_family": 400579,
+      "features": 408966,
+      "candidate_sha256": "af423028291132e829a01d78e58712f8a07eac5a513df7de4cd9447a69a144b9",
+      "manifest_sha256": "89d3aa004fe490da0ec0db56e95d532b72eab0ae451cd554e00a09ccd85aae74"
+    },
+    {
+      "model": "array_row_column",
+      "series": "GSE116300",
+      "samples": 18,
+      "full_rank": 12,
+      "columns": 12,
+      "residual_df": 6,
+      "case_estimable": true,
+      "fixed_column_loo_case_estimable": 17,
+      "fixed_column_loo_ready": 17,
+      "stored_rebuilt_level_loo_ready": 17,
+      "complete_case_family": 397004,
+      "per_arm_80_percent_family": 403188,
+      "features": 408966,
+      "candidate_sha256": "af423028291132e829a01d78e58712f8a07eac5a513df7de4cd9447a69a144b9",
+      "manifest_sha256": "fc1f836a87ba56ba70ec19bc4f3eed449c39a7e616d276e9efc0a090ffa5ad22"
+    }
+  ],
+  "design_finding": {
+    "id": "ADMIT-LOO-01",
+    "status": "resolved_in_revised_prospective_N1",
+    "cause": "post_qc_design.audit calls design on each deleted subset; design_matrix rebuilds observed categorical levels. The production family checker retains every column of the received full design.",
+    "exact_counts": "Discovery fixed-column full-rank readiness 21/22, 20/22, 20/22; rebuilt-level readiness 22/22 for all; case estimability 22/22 for all. Replication fixed-column and rebuilt readiness 18/18, 17/18, 17/18; corresponding case estimability 18/18, 17/18, 17/18.",
+    "scientific_implication": "Full-cohort first CpG analyses can proceed after the two pending gates. Full designs are valid and the qualified engine already rejects per-feature fixed-column rank deficiency or residual df below 5. Structural fragility limits robustness and does not justify dropping assays or altering model columns.",
+    "source_or_qualification_change_required": false,
+    "original_design_receipt_changed": false,
+    "post_effect_adaptation": false
+  },
+  "qualified_source_sha256": {
+    "cohort_archive_preflight.py": "8f66ba27e802aa7ee2d616cf9539b0a0ca09c50eda34936572493b0d3e42a924",
+    "cohort_inference.py": "34e788b6d33356ed557522d0be659d9a15b4f7f01676aecbeac9ccbc1a59c677",
+    "cohort_m_receive.py": "667ed66e09ec9f2abd40a51870fad8f8e76dca2ca397f207a8ecbbd4aeefd25b",
+    "cohort_native_qc.py": "7ef70bf2bba3c5bb367e2906a80c37fab080fb9843fd3d850d3cf55556920815",
+    "native_cohort_inference.R": "cdb873e906dea148e2342c9059cb15f0299b0bcfbfd0696fd3847ddd35c4ecfd",
+    "native_named_consumer.R": "f59ec6526b1966c6acefa4b6fbe1034d67840bae6864a9c3c5b1a18619b67545",
+    "post_qc_design.py": "b9bbad7e63a77db15f498d73ea1cc3ecadfe8b654e2c7c140ec0b40f478d78d9",
+    "private-cohort-rscript.py": "d66ecf98ce10e26b68a039793ac62b3b57f6ccbc5592037dc53999448c27fa1c",
+    "kabuki-export-receiver-2026-12-10.py": "fa93f5e018459d4a31d2a76c8731707cfbbc43f551b4799041bc2b91bdd002ca",
+    "cohort_transfer.py": "7d423a280f910bfe3973712ceafce97e6d006fbcd96b0637b13a16526832a518"
+  },
+  "public_evidence": {
+    "research/qualification/t01-cohort-resolution-2026-12-08.json": {
+      "sha256": "3eea2866ff4aff423e26b41a43cfe9e9a0b06df78270fc9e4700fc4e552e3a07",
+      "bytes": 10924
+    },
+    "research/qualification/acquisition-admission-2026-12-08/institutional-current-use.json": {
+      "sha256": "6e123e10d068c0ceffec0f2b13aae16a0c26b09441203bcbd672c482df4e16d8",
+      "bytes": 1311
+    },
+    "research/qualification/t00-rights-reconciliation-2026-12-10.json": {
+      "sha256": "93dd657d85f8fd41bd18a0574d36f46a587b4cd195a0be1d118e249e5ad1c7c6",
+      "bytes": 5751
+    },
+    "research/qualification/t01-selected40-component-adjudication-2026-12-10.json": {
+      "sha256": "ddf46e295bf45b5aa39b69bad5ddc3bde73af6654e42823a9cecbdaea0ad1b1d",
+      "bytes": 6999
+    },
+    "research/qualification/selected40-independent-review-reconciliation-2026-12-10.json": {
+      "sha256": "f1b92042222025f0ea9285d2f6277f30d681e3f513ab1022300c788a30b573c3",
+      "bytes": 1937
+    },
+    "research/qualification/t07-selected40-m-receiving-2026-12-10.json": {
+      "sha256": "3f3eeb35d9a6d62212859c69f8d3a114602a4cf175781c7fc8219936e41d1bdc",
+      "bytes": 5251
+    },
+    "research/qualification/t07-private-m-receiver-2026-12-10.json": {
+      "sha256": "dbc15c491f32f3ea657cca5d7652f6e0fbf09b68c76fa352bcb45ddb6cb63ccc",
+      "bytes": 7386
+    },
+    "research/qualification/t07-production-hosted-receiving-2026-12-10.json": {
+      "sha256": "d6728a71c0aba7a94427657e9f60c015420128d3827214adbb3fc382b09cfeb2",
+      "bytes": 5446
+    },
+    "research/qualification/t07-production-private-pipeline-2026-12-10.json": {
+      "sha256": "69b5264c78e743e15ce719d21b92c93af49f8033849a0f681ff4955ac677e388",
+      "bytes": 9136
+    },
+    "research/qualification/t02-transfer-arithmetic-2026-12-10.json": {
+      "sha256": "7f531cbba1a0c89e919e9a6d1991094fcf96e0ffc80995c9c26c10e65dff0f8d",
+      "bytes": 1730
+    },
+    "research/qualification/t02-export-receiver-qualification-2026-12-10.json": {
+      "sha256": "f1771176a0f053f0942fa27268e837f9adbaf90f69408f8705180a1ce957879a",
+      "bytes": 3834
+    },
+    "research/qualification/kabuki-n1-prospective-independent-review-2026-12-10.json": {
+      "sha256": "7ef9fcb7e9830196a1581e15a35ecb6a2dec20b6afdc343bdfbc2ff2bd2982d7",
+      "bytes": 9120
+    },
+    "conductor/tracks/t07-backend-qualification/n1-search-2026-12-10.json": {
+      "sha256": "30ad5c14d249a8c79932f8be05e787776028849789be3974bf2a9e34620744d8",
+      "bytes": 24759
+    },
+    "conductor/tracks/t07-backend-qualification/n1.md": {
+      "sha256": "5b3bb321969a6391a1ccafc2d705045de0a1c02e0e6921a7b4f850fba8d6e548",
+      "bytes": 16818
+    }
+  },
+  "post_freeze_execution_requirements": [
+    "Run all six discovery cells before any replication; preserve all held/failed cells and source-bound output inventories.",
+    "Freeze discovery BH<=0.05 selections, including empty selections; independently receive actual ordinary fits, SE/df, intervals, probabilities and full-family BH before replication.",
+    "Receive replication exports independently, then execute the exact qualified E3 consumer with both reviews and complete output pins.",
+    "Retain both whole-family and selected-family replication BH, missing/discordant/no-significance outcomes and undefined correlations; do not select the best model.",
+    "Run serial full-width native jobs, capture actual R process RSS and runtime, preserve failures, and perform N2 without editing frozen N1."
+  ],
+  "retained_limitations": [
+    "Seventeen original screen flags remain; lower control amplitudes and incomplete staining do not establish equal measurement precision.",
+    "Twenty-two staining-control rows across 14 assays remain missing; original 44 zero-bead/mean/SD cells do not count as passed controls.",
+    "No verified genetic unrelatedness or direct person-level overlap check; source-reported recruitment is the accepted evidence tier.",
+    "No collection-age adjustment: source age conflicts, unknown control timing and replication diagnosis ages remain unresolved. Whole-blood cellular-composition confounding remains.",
+    "Discovery fixed-column deletion fragility and replication position-model fragility remain; structural leave-one-out checks are not effect robustness analyses.",
+    "Selected discovery effects have winner's curse; pointwise confidence intervals are not simultaneous or post-selection intervals. No clinical M-value equivalence threshold is justified.",
+    "Within-cell BH does not adjust a search across six cells. Correlations across genomic sites are descriptive, not independent-CpG inference.",
+    "Qualified reference R is the selected first-science route. The separate full-scale limma-rust/cross-runtime relative-t challenge remains unaccepted; canonical bounded runtime acceptance does not replace it.",
+    "Regional, pathway, prediction, diagnostic, cross-platform and causal/cell-intrinsic claims are not admitted in this first CpG analysis.",
+    "Original failures remain: no-executable/namespace attempts, concurrent exit 137 with unproven cause, historical failed fixture and incomplete full-width attempt. Serial successful receipts are distinct."
+  ],
+  "adversarial_review": {
+    "attempted_falsification": "Rehashed actual original inputs and every candidate output; independently recomputed all six design ranks and deletion structures; challenged unchanged flags, missing control data, biological independence, model multiplicity and empty-selection qualification scope. The design convention discrepancy was found and corrected prospectively without outcome access.",
+    "strongest_remaining_alternative": "Observed cohort associations may reflect source-specific age, composition, variant mixture, technical variability or selection bias. Source-reported separate recruitment and numerical acceptance alone do not establish causal disease biology or diagnostic transport.",
+    "unresolved_required_gates": [
+      "A11",
+      "A12"
+    ]
+  }
+}
