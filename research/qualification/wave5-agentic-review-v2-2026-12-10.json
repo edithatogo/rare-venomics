@@ -1,0 +1,484 @@
+{
+  "schema_version": 2,
+  "workflow_id": "rare-venomics-agentic-panel-v2",
+  "review_id": "wave5-source-preservation-disk-preflight-2026-12-10",
+  "record_type": "retention_of_actual_source_and_independent_implementation_reviews",
+  "reviewed_on": "2026-12-10",
+  "timezone": "Australia/Brisbane",
+  "candidate_revision": null,
+  "candidate_revision_status": "No final Wave5 commit exists at this evidence cutoff; exact reviewed blobs below bind the uncommitted candidate. Do not substitute the base SHA as a tested final PR revision.",
+  "integration_base_revision": "1e5a69bf63b6ec3cd36975b0fcd0a9a714f59e65",
+  "implementation_test_base_revision": "985cd311cbeca72ede592275b3ede97a5ab07803",
+  "scope": "Proportional engineering/source-preservation review. Four large public GEO originals are reviewed; only Wave5 GSE269416 original TAR activation plus measured source-disk preflight is intended in the next PR. Wave6 and Wave7 remain unregistered proposals until actual preceding immutable publication.",
+  "execution_mode": "Two actual agent contexts: capability_audit implemented the guard, prepared source review and checked current activation; design_review independently read the proposed sources/code and reran five focused tests. R05/R06 are combined in those contexts. No six-specialist panel, separate model-family replication, human expert review, dedicated third red-team context or final hosted-candidate pass is claimed.",
+  "reviewers": [
+    {
+      "id": "capability_audit",
+      "agent_path": "/root/capability_audit",
+      "role_ids": [
+        "R05",
+        "R06"
+      ],
+      "model_as_exposed": "GPT-6 Astra Pro",
+      "actual_separate_agent_context": true,
+      "independent_from_own_implementation": false,
+      "scope": "Original source/rights/resource audit; isolated guard implementation and RED/GREEN/full-Strict attempts; synthesis and Wave5-only registry read-back."
+    },
+    {
+      "id": "design_review",
+      "agent_path": "/root/design_review",
+      "role_ids": [
+        "R05",
+        "R06"
+      ],
+      "model_as_exposed": "GPT-6 Astra Pro",
+      "actual_independent_agent": true,
+      "independent_from_implementation_agent": "/root/capability_audit",
+      "independent_between_assigned_roles": false,
+      "scope": "Independent exact-source/rights/ancillary review, NOTICE destination challenge, final exact-code/cache/failure-contract review, and frozen-runtime five-test replay. Attribution is to actual direct messages E06/E07."
+    }
+  ],
+  "reviewed_code": [
+    {
+      "path": "tools/hf-release/pipeline.py",
+      "size_bytes": 37526,
+      "sha256": "4d07db35868e4705cfa4cde78b62bce3a50b51301c5826b4e4a3931aed60090f",
+      "git_blob": "479123cc19013a2948d8745bf45b1cb73f12f765"
+    },
+    {
+      "path": "tools/hf-release/tests/test_pipeline.py",
+      "size_bytes": 56516,
+      "sha256": "010831163571283feccafacfea734cc2e830e8bde54c09d280eb54b631a66ce4",
+      "git_blob": "ee7d05a9eef021191e55813f45a38dc445fa9ad1"
+    }
+  ],
+  "activation_registry_snapshot": [
+    {
+      "path": "research/experiments/pipeline.json",
+      "size_bytes": 24539,
+      "sha256": "4ca6a0795952af5c06b906f841db1f626677cb7976684ae2a900a967b3351a11",
+      "git_blob": "18ec89f351df579932f085e02f792ecfcb02a7db"
+    },
+    {
+      "path": "research/experiments/source-dispositions.json",
+      "size_bytes": 67147,
+      "sha256": "ab408715d179f6c9d1eedee3e38cbe0d97723ef297b9911988dd88f686126f74",
+      "git_blob": "0b14f1ee25e5070ec2fed8829420bd8b9d288f6e"
+    }
+  ],
+  "proposal_files": [
+    {
+      "path": "research/qualification/bronze-large-originals-review-2026-12-10.json",
+      "size_bytes": 13742,
+      "sha256": "1c95ba86ea4e2cf8627cd7a19f34b3dd875b1e71f6cb2c02c461593d3b0c70c4",
+      "git_blob": "36f47a8409ead54b308bf25496e0ad767e71f198"
+    },
+    {
+      "path": "research/releases/2026-12-10-methylation-originals-wave5/manifest.json",
+      "size_bytes": 1830,
+      "sha256": "7c43a2934248eacb255aaebb42432e26c257a5458996380f1d4a50661ed93fb2",
+      "git_blob": "543117f516faa06f44a99d46cfe671ea9059dca8"
+    },
+    {
+      "path": "research/releases/2026-12-10-methylation-originals-wave5/NOTICE.md",
+      "size_bytes": 2418,
+      "sha256": "b6c89d005648dc65d28fa3d2c305ee54dd66313408275b7e7c3a5c60ff31682b",
+      "git_blob": "97fcb9577ca3787020be54a8e10910448762e2c2"
+    },
+    {
+      "path": "research/releases/2026-12-10-methylation-originals-wave6/manifest.json",
+      "size_bytes": 1830,
+      "sha256": "6fdd60823dfd1c3e4d822d9fe8315b165f57e5061135676f27fc14314dff7012",
+      "git_blob": "ec10e152906ddfcb1050cb659f4603ff13ecc7c1"
+    },
+    {
+      "path": "research/releases/2026-12-10-methylation-originals-wave6/NOTICE.md",
+      "size_bytes": 2342,
+      "sha256": "7a547cec2f2b4cf1069bff14648ae6e1729202b7ab1cff3d8a7c470f8682383f",
+      "git_blob": "b89ef3be16bb499dc7de52c6572a4fd093b2e33a"
+    },
+    {
+      "path": "research/releases/2026-12-10-methylation-matrices-wave7/manifest.json",
+      "size_bytes": 2492,
+      "sha256": "9160eff702b36691cb21a15b6decfa23c9036c5d11d59a3f2f42c68e7158030e",
+      "git_blob": "c83729fad028894ad5c8d62ffccc4045de1299d4"
+    },
+    {
+      "path": "research/releases/2026-12-10-methylation-matrices-wave7/NOTICE.md",
+      "size_bytes": 2449,
+      "sha256": "9e8eb875d4db5503e2f24ed5fa949246fab4c0d4c87aaf33e42b3d07714c942d",
+      "git_blob": "31a2f92913107cd7e4efd2c2b00a470fb5354866"
+    }
+  ],
+  "intended_activation": {
+    "release_id": "2026-12-10-methylation-originals-wave5",
+    "pipeline_entry": {
+      "id": "2026-12-10-methylation-originals-wave5",
+      "manifest": "research/releases/2026-12-10-methylation-originals-wave5/manifest.json",
+      "manifest_sha256": "7c43a2934248eacb255aaebb42432e26c257a5458996380f1d4a50661ed93fb2",
+      "mode": "publish",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": []
+    },
+    "source_dispositions_registered_entry": {
+      "id": "2026-12-10-methylation-originals-wave5",
+      "manifest": "research/releases/2026-12-10-methylation-originals-wave5/manifest.json",
+      "manifest_sha256": "7c43a2934248eacb255aaebb42432e26c257a5458996380f1d4a50661ed93fb2",
+      "mode": "publish"
+    },
+    "source_files": 1,
+    "source_bytes": 4478484480,
+    "minimum_uncached_source_free_bytes": 6478484480,
+    "registered_release_count_after_local_edit": 23,
+    "dataset_denominator": 29,
+    "scientific_consumer_stages": [],
+    "actual_publication_observed": false
+  },
+  "deferred_proposals": [
+    {
+      "release_id": "2026-12-10-methylation-originals-wave6",
+      "manifest_sha256": "6fdd60823dfd1c3e4d822d9fe8315b165f57e5061135676f27fc14314dff7012",
+      "source_bytes": 5923256320,
+      "activation_status": "not_registered; only after actual preceding immutable publication"
+    },
+    {
+      "release_id": "2026-12-10-methylation-matrices-wave7",
+      "manifest_sha256": "9160eff702b36691cb21a15b6decfa23c9036c5d11d59a3f2f42c68e7158030e",
+      "source_bytes": 5812694831,
+      "activation_status": "not_registered; only after actual preceding immutable publication"
+    }
+  ],
+  "findings": [
+    {
+      "id": "W5-R05-01",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Reject insufficient source disk before any download",
+      "evidence": [
+        "E04",
+        "E05",
+        "E06"
+      ],
+      "observation": "Before implementation, five tests produced one failure and three errors. The repaired guard validates selected local paths, counts only remotely missing uncached source files, measures the data-root volume and rejects below source bytes plus 2,000,000,000 bytes. All five focused tests now pass.",
+      "interpretation": "The concrete pretransfer source-byte gap is repaired. It is not a guarantee of SDK peak storage or future free space.",
+      "recommended_action": "Retain measured per-release budget and serial receiving; do not assert a peak SDK bound.",
+      "status": "resolved",
+      "repair_git_blob": "479123cc19013a2948d8745bf45b1cb73f12f765",
+      "verification_git_blob": "ee7d05a9eef021191e55813f45a38dc445fa9ad1"
+    },
+    {
+      "id": "W5-R05-02",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Preserve cache, dry-run, failure and remote-verification contracts",
+      "evidence": [
+        "E04",
+        "E05",
+        "E06"
+      ],
+      "observation": "Tests cover exact reserve boundary, partially cached release, metadata-only/no-fetch/warm/remote replay, dry-run and failed-publication cache retention, and post-publication disk-measurement OSError. Independent reviewer reran all five in 0.030 s.",
+      "interpretation": "No blocking contract defect found in the bounded change. The guard does not delete cache files or weaken immutable read-back.",
+      "recommended_action": "Use unchanged cache behavior and only record after-publication free space following successful immutable verification.",
+      "status": "resolved",
+      "resolution_kind": "Completed exact-code review and tests; no further repair required"
+    },
+    {
+      "id": "W5-R06-01",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Source scope and unchanged-original preservation",
+      "evidence": [
+        "E02",
+        "E03",
+        "E07",
+        "E08"
+      ],
+      "observation": "All four originals have retained prior full-byte and ancillary evidence. All four normal HEAD requests returned 200 with exact lengths; no bulk bodies were downloaded by this audit. Both reviewers accept the source-specific preservation scope. Only Wave5 is in both current local registries; 29 dataset rows remain.",
+      "interpretation": "The current-use determination and reviewed unchanged-original scope do not introduce another general user permission. Registration is planned publication; it is not an actual new acquisition, public read-back or scientific admission.",
+      "recommended_action": "Stage only Wave5. Preserve source notices and exclusions, keep consumer_stages empty, and retain Wave6/7 until preceding publication is received.",
+      "status": "resolved",
+      "resolution_kind": "Completed bounded source/registry check; no blanket dataset licence or clinical approval inferred"
+    },
+    {
+      "id": "W5-R06-02",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "NOTICE review link must survive the Hub release path",
+      "evidence": [
+        "E03",
+        "E07",
+        "E09"
+      ],
+      "observation": "Independent review found that the original relative qualification link resolved in Git but broke after upload. All three notices now use the canonical absolute GitHub review link; notices/manifests/activation pins were regenerated and independently rechecked.",
+      "interpretation": "The documentation-delivery defect is repaired without changing source bytes or rights decisions.",
+      "recommended_action": "Use the final manifest pins recorded here; discard earlier proposal manifest hashes.",
+      "status": "resolved",
+      "repair": "Canonical review URL in each NOTICE; all six retained object size/SHA checks pass"
+    },
+    {
+      "id": "W5-R05-03",
+      "role_id": "R05",
+      "severity": "blocking",
+      "claim_or_check": "Existing full Strict, actual installed hooks and final candidate receiving",
+      "evidence": [
+        "E05",
+        "E10"
+      ],
+      "observation": "Both full local Strict attempts fail the same 35 check names/exit codes. Final publisher suite 103/103, Pyright 0/0, Ruff, contracts and Python advisories pass; 387 harness tests include one gitleaks-dependent failure. Cargo/Rust/scanner tools and Rust coverage XML are absent; hook installation lacks required privacy/scanner arguments. Root also actually ran full Strict on the integrated Wave5 worktree: 48 checks, 13 passed, 35 failed with the same failure name/exit-code pairs. This run preceded the two later V01 wording-only corrections and this review pair; final hosted acceptance remains pending.",
+      "interpretation": "This is bounded local Python evidence. Mandatory hosted verification and installed-hook acceptance are not waived or implied by independent review.",
+      "recommended_action": "Root must retain the existing exact-final-candidate hosted Strict/hooks/provider results and receiving-main result. No new approval mechanism is added.",
+      "status": "held"
+    },
+    {
+      "id": "W5-R06-03",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Actual Wave5 acquisition/publication is still pending",
+      "evidence": [
+        "E02",
+        "E03",
+        "E08"
+      ],
+      "observation": "At this cutoff Wave5 is an uncommitted local registration. No new full-source transfer, immutable Hub revision or per-release production disk receipt is claimed by this review.",
+      "interpretation": "The source can proceed through existing protected publication; completion cannot be inferred from manifest or test success.",
+      "recommended_action": "After the actual job, retain source size/hash, measured free space, immutable Hub revision and read-back. Only then activate Wave6.",
+      "status": "held"
+    },
+    {
+      "id": "W5-R06-04",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Final Wave5-only registration and current-use institutional wording",
+      "evidence": [
+        "E08"
+      ],
+      "observation": "Read-only comparison of final parent-written registries to integration HEAD found exactly 23 matching unique registration tuples, only Wave5 newly registered, 29 dataset rows, and empty Wave5 consumer_stages. Only V01Extraction.hold_reason and the V01 clinical-source reason additionally change wording to acknowledge the received current-use determination. No statuses or requires fields changed.",
+      "interpretation": "The ledger and plan now retain real event-byte/access/QC/annotation/N1 needs without repeating a satisfied general institutional prerequisite. This audit is independent of root's registry edits, not independent of capability_audit's own proposed source review.",
+      "recommended_action": "Retain exact final registry blobs and receive actual source-publication evidence before later-wave activation.",
+      "status": "resolved"
+    },
+    {
+      "id": "W5-SCI-NA",
+      "role_id": "R01",
+      "severity": "observation",
+      "claim_or_check": "New scientific, clinical, longitudinal, assay-admission or statistical acceptance",
+      "evidence": [
+        "E02",
+        "E03"
+      ],
+      "observation": "This increment performs no new participant linkage, age inference, native assay QC, disease-effect analysis, cohort adjudication or N1 freeze.",
+      "interpretation": "Dedicated R01/R02/R03/R04 scientific evaluations are not applicable to this engineering-only claim; none is counted as a passed scientific gate.",
+      "recommended_action": "Preserve all existing scientific holds and evaluate them against their own future actual evidence.",
+      "status": "not_applicable",
+      "role_ids_not_applicable": [
+        "R01",
+        "R02",
+        "R03",
+        "R04"
+      ]
+    }
+  ],
+  "adversarial_findings": [
+    {
+      "id": "W5-A01",
+      "originating_contexts": [
+        "capability_audit",
+        "design_review"
+      ],
+      "challenge": "A per-object test could allow the first source transfer before discovering the release cannot fit.",
+      "actual_attempt": "Two-source mocked free space set to total pending bytes plus reserve minus1; assert no fetch or commit. Original code failed; final code passed.",
+      "disposition": "Whole-release guard precedes all source fetches.",
+      "status": "resolved"
+    },
+    {
+      "id": "W5-A02",
+      "originating_contexts": [
+        "capability_audit",
+        "design_review"
+      ],
+      "challenge": "A disk guard might create new cache deletion or turn successful immutable publication into a reported failure.",
+      "actual_attempt": "Focused dry-run/failure cache-retention tests and post-publication OSError test; independent exact-code review and five-test replay.",
+      "disposition": "No cache deletion introduced; successful publication stays verified while measurement error type is retained.",
+      "status": "resolved"
+    },
+    {
+      "id": "W5-A03",
+      "originating_contexts": [
+        "design_review",
+        "capability_audit"
+      ],
+      "challenge": "A notice link that works in the source tree may fail in the uploaded release.",
+      "actual_attempt": "Independent destination-path inspection found the broken relative link; canonical URL repair followed by all retained hash/pin checks.",
+      "disposition": "Repaired and independently rechecked.",
+      "status": "resolved"
+    },
+    {
+      "id": "W5-A04",
+      "originating_contexts": [
+        "capability_audit",
+        "design_review"
+      ],
+      "challenge": "Source bytes plus the reserve could still understate storage needed by SDK caches or concurrent disk use.",
+      "actual_attempt": "Read actual cache/fetch/publication sequence and qualify only measured source budget. No bulk SDK peak-footprint experiment was run.",
+      "disposition": "Retain explicit limitation and actual production disk receipt; three serial increments remain selected.",
+      "status": "held",
+      "claim_impact": "No SDK peak-capacity guarantee is accepted."
+    }
+  ],
+  "strongest_alternative_explanation": "The passing mocked guard tests demonstrate the programmed budget rule, while a real transfer may still fail because SDK/cache overhead, another process or transfer behavior consumes additional space. Prior source SHA receipts and HEAD lengths also do not replace the next job's full-byte verification.",
+  "attempted_falsification": {
+    "actual": [
+      "Five focused RED/GREEN boundary and failure-path tests; independent frozen-runtime rerun",
+      "Full103-test publisher suite; strict Python typing/lint/format",
+      "Current validator accepts both TAR proposals; isolated exact two-URL extension accepts Wave7 and rejects three unreviewed variants",
+      "Independent NOTICE destination challenge and regenerated retained-object checks",
+      "Both local full-Strict attempts preserved, including failures",
+      "Root actual integrated full-Strict attempt retained: 48 checks, 13 passed and the same 35 baseline failures; final read-only registry/V01 wording reconciliation performed without repeating code tests."
+    ],
+    "not_executed": [
+      "Bulk Wave5 transfer/upload and immutable read-back",
+      "SDK peak disk or concurrency stress test",
+      "Final integrated candidate hosted Strict/native-hook/provider execution",
+      "New scientific admission or native cohort analysis"
+    ],
+    "separate_red_team_context": false
+  },
+  "decision_impact": "Accept the exact bounded guard and source-preservation review for parent integration, subject to existing mandatory verification. Activate Wave5 only; hold completion/publication claims and later-wave activation until actual receiving. Existing scientific gates remain unchanged.",
+  "decision": {
+    "bounded_implementation_review": "accepted_on_exact_reviewed_blobs",
+    "source_preservation_scope": "eligible_for_Wave5_only_activation",
+    "final_candidate_revision": "pending",
+    "mandatory_hosted_gates": "pending_not_waived",
+    "actual_Wave5_publication": "pending",
+    "Wave6_Wave7_activation": "deferred_until_preceding_publication",
+    "scientific_admission": false,
+    "n1_frozen": false,
+    "new_user_permission_required_by_this_review": false,
+    "new_approval_gate_added": false
+  },
+  "limitations": [
+    "capability_audit is the implementation/source-proposal author, not independent of its own changes. Only design_review supplies independent code/source review here.",
+    "Relevant R05/R06 checks are combined within actual contexts; no independent reviewer is invented for R01-R04 or adversarial roles.",
+    "Final integrated candidate commit/tree and hosted results are not yet available; exact inspected file SHA-256 and Git blob IDs bind this cutoff.",
+    "Local Python qualification is not a full Strict/native-hook pass. Full failures and incomplete production execution remain held.",
+    "Prior source receipts are reused; HEAD is transport metadata, not a replacement content hash. No new bulk source bodies were fetched by this audit.",
+    "Free-space tests use mocked measurements. The next actual publisher run must retain real per-release measurements; reserve is not a measured SDK peak.",
+    "Local logs referenced by disk-budget-qualification.json are retained in the capability-audit workspace; final provider artifacts and receiving evidence must be retained separately by the integrator.",
+    "Root integrated Strict receipt predates two final V01 reason-only corrections and this paired review. Code/test hashes are unchanged; final registry changes were independently inspected. No exact-final-commit hosted pass is inferred."
+  ],
+  "evidence": [
+    {
+      "id": "E01",
+      "path": "research/contracts/agentic-panel-review-v2.json",
+      "size_bytes": 5853,
+      "sha256": "1802ed1efc41e45e1caf9cb95e3b4dd74aee905a3a7b3a610a8478c930abfe53",
+      "git_blob": "21962fd1bf29b8194bd88aa2a5a09d2df4962865"
+    },
+    {
+      "id": "E02",
+      "path": "research/qualification/bronze-large-originals-review-2026-12-10.json",
+      "size_bytes": 13742,
+      "sha256": "1c95ba86ea4e2cf8627cd7a19f34b3dd875b1e71f6cb2c02c461593d3b0c70c4",
+      "git_blob": "36f47a8409ead54b308bf25496e0ad767e71f198",
+      "source_receipts": "Exact prior acquisition/ancillary source paths and SHA values are indexed within the review; no new hashes substituted."
+    },
+    {
+      "id": "E03",
+      "type": "exact_proposal_file_pins",
+      "files_pointer": "/proposal_files"
+    },
+    {
+      "id": "E04",
+      "type": "exact_implemented_code",
+      "files_pointer": "/reviewed_code"
+    },
+    {
+      "id": "E05",
+      "path": "disk-budget-qualification.json",
+      "size_bytes": 6943,
+      "sha256": "fcba3b7d3da0b72be15f677d34afe5e745fbaeb5d2d44870d99355d893a520d0",
+      "git_blob": "289d69805e47c03e4ce9417d4e113644080c7d90",
+      "locator_scope": "Existing local evidence supplement; retain once with the owning review bundle if needed, do not duplicate its raw test report.",
+      "summary": {
+        "red": {
+          "tests": 5,
+          "failures": 1,
+          "errors": 3,
+          "expected_missing_behavior_observed": true
+        },
+        "green": {
+          "focused_tests": 5,
+          "focused_passed": 5,
+          "final_publisher_tests": 103,
+          "final_publisher_passed": 103,
+          "pyright_errors": 0,
+          "pyright_warnings": 0,
+          "ruff_lint": "passed",
+          "ruff_format": "passed",
+          "contracts": "passed",
+          "python_advisories": "passed",
+          "python_changed_code_diff_cover": {
+            "comparison_revision": "985cd311cbeca72ede592275b3ede97a5ab07803",
+            "reported_lines": 23,
+            "missing_lines": 0,
+            "percent": 100,
+            "branch_coverage_flag": true,
+            "scope": "Python-only focused evidence; not the full repository patch-coverage gate"
+          }
+        },
+        "full_strict_same_failure_set": true,
+        "full_strict_failed_check_count": 35,
+        "full_strict_passed": false,
+        "native_hooks_installed": false
+      }
+    },
+    {
+      "id": "E06",
+      "type": "actual_direct_agent_message",
+      "sender": "/root/design_review",
+      "attribution": "Received directly by capability_audit in this conversation; no tool-run or message timestamp was exposed.",
+      "content": "Independent disk-preflight review passed with no blocking findings. Exact pipeline SHA256 4d07db35868e4705cfa4cde78b62bce3a50b51301c5826b4e4a3931aed60090f (Git blob 479123cc19013a2948d8745bf45b1cb73f12f765); tests SHA256 010831163571283feccafacfea734cc2e830e8bde54c09d280eb54b631a66ce4 (Git blob ee7d05a9eef021191e55813f45a38dc445fa9ad1). Independently ran the five disk tests with frozen Python 3.15.2: all passed in 0.030 s. Checked whole-release accounting before fetch, warm/remote/no-fetch paths, retained caches on dry-run/failure, and post-verification measurement OSError handling. It remains a source-byte preflight/reserve, not proof of SDK peak disk usage. NOTICE fix and all three regenerated retained-payload pins independently match; earlier link finding resolved. No edits."
+    },
+    {
+      "id": "E07",
+      "type": "actual_direct_agent_message",
+      "sender": "/root/design_review",
+      "attribution": "Original source-review finding before repair; direct received message preserved, not a separately invented review context.",
+      "content": "Read-only independent source review of proposedwave5/6/7 passes exact source, rights and ancillary correspondence. One doc delivery note for your owned proposal: NOTICE ../../qualification/bronze-large-originals-review-2026-12-10.json works in Git but breaks at HF releases/<wave>/NOTICE.md; uploaded review is bronze/reference/methylation/2026-12-10/large-originals-review.json. Root informed. Consider canonical absolute GitHub link or explicit correct HF link, then recompute NOTICE/manifests/activation pins. No source permission blocker identified, no edits made."
+    },
+    {
+      "id": "E08",
+      "type": "read_only_current_local_activation_snapshot",
+      "base_revision": "1e5a69bf63b6ec3cd36975b0fcd0a9a714f59e65",
+      "observed": "Final Wave5-only exact23 unique registration tuples match; 29 original dataset rows; Wave6/7 absent; consumer_stages empty. Final V01 reason-only changes acknowledge received institutional determination and preserve actual event bytes, source-specific authority, clinical QC, independent annotation and method/N1 requirements. No status/requires change or remote publication claimed.",
+      "files_pointer": "/activation_registry_snapshot"
+    },
+    {
+      "id": "E09",
+      "path": "local-structural-checks.json",
+      "size_bytes": 1353,
+      "sha256": "1bdaaa925f8a42b57f6ce8180ca92ebf87a2b43cf8873418e3a4141f0ba55797",
+      "git_blob": "9cf074b85b158a43d4e65cb50c382277ce841894",
+      "locator_scope": "Local proposal validation evidence; final manifest and retained pins are also embedded in this review."
+    },
+    {
+      "id": "E10",
+      "path": "wave5-integrated-strict-receipt.json",
+      "size_bytes": 20328,
+      "sha256": "e03f40899f5a5224d29b399b2d1ad237ca79136acb780675692746caf85d8925",
+      "performed_by": "/root",
+      "independently_read_and_hash_checked_by": "/root/capability_audit",
+      "quality_level": "strict",
+      "status": "failed",
+      "source_revision": "1e5a69bf63b6ec3cd36975b0fcd0a9a714f59e65",
+      "source_tree_sha256": "5215a147c50583c87913d635fc7d155dd8d460fcd482c3a1acb708db508065fb",
+      "started_at": "2026-12-10T03:43:30.688323+00:00",
+      "completed_at": "2026-12-10T03:44:14.542308+00:00",
+      "checks": 48,
+      "passed": 13,
+      "failed": 35,
+      "failed_check_names_and_exit_codes_match_isolated_baseline_and_after": true,
+      "cutoff": "Before two later V01 reason-only corrections and this review pair; not final committed-candidate acceptance."
+    }
+  ]
+}

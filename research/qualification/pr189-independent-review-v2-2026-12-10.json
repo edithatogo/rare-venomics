@@ -1,0 +1,652 @@
+{
+  "schema_version": 2,
+  "workflow_id": "rare-venomics-agentic-panel-v2",
+  "review_id": "pr189-post-qc-design-and-reconciliation-2026-12-10",
+  "record_type": "retention_of_actual_independent_reviews",
+  "reviewed_on": "2026-12-10",
+  "timezone": "Australia/Brisbane",
+  "candidate_revision": "985cd311cbeca72ede592275b3ede97a5ab07803",
+  "candidate_tree": "78fd99f79a50254cd7fe7261d4a4afe1d811c38c",
+  "base_revision": "bd60dde635b0332a26b45f8c09d43689d4352f67",
+  "protected_merge_revision": "1e5a69bf63b6ec3cd36975b0fcd0a9a714f59e65",
+  "scope": "PR189 bounded post-QC structural design receiver and source/Conductor reconciliation. Preserve reviews actually performed; no new test/review loop, scientific evaluation, admission or approval gate.",
+  "execution_mode": "Actual independently scoped agent contexts. R04 and R05 are combined in one design_review context; R06 is a separate reconcile_audit context. They are not six separate discipline reviewers, separate model families, human experts or journal peer review.",
+  "reviewers": [
+    {
+      "id": "design_review",
+      "agent_path": "/root/design_review",
+      "role_ids": [
+        "R04",
+        "R05"
+      ],
+      "actual_independent_agent": true,
+      "independent_from_implementation_agent": "/root",
+      "independent_between_assigned_roles": false,
+      "model_as_exposed": "GPT-6 Astra Pro",
+      "scope": "Independent code, design, malformed-input, real producer integration and later exact-blob/reconciliation cross-review.",
+      "source": "Actual tools and messages in this conversation."
+    },
+    {
+      "id": "reconcile_audit",
+      "agent_path": "/root/reconcile_audit",
+      "role_ids": [
+        "R06"
+      ],
+      "actual_independent_agent": true,
+      "model_version_not_separately_reported": true,
+      "scope": "Independent live-main source/registration/Conductor and retained publisher artifact audit.",
+      "attribution": "Direct authored message from /root/reconcile_audit; evidence E08. design_review does not claim authorship of that separate audit."
+    }
+  ],
+  "findings": [
+    {
+      "id": "PQD-R04-01",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Correct categorical design rank, case estimability and held accounting.",
+      "evidence": [
+        "E02",
+        "E03",
+        "E04"
+      ],
+      "observation": "All twelve original tests and 3,075 independent design comparisons passed; amended thirteen-test run passed. Held decisions hold primary readiness; studies remain separate; observed factor levels rebuild after subsetting.",
+      "interpretation": "No blocking structural-readiness defect found within the declared no-inference scope. This check does not certify floating-point conditioning or sample admission.",
+      "recommended_action": "Retain bounded scope and require actual assay/post-QC and per-feature receiving later.",
+      "status": "resolved",
+      "resolution_kind": "completed bounded check; no repair required"
+    },
+    {
+      "id": "PQD-R05-01",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Compatibility with actual manifest, integrity and native QC producers.",
+      "evidence": [
+        "E02",
+        "E04",
+        "E11"
+      ],
+      "observation": "Actual producer fields are role/sex/chip/array_position; native qc keys enumerate integrity order. Complete upstream modules were used independently.",
+      "interpretation": "The receiver identity and covariate contracts match the existing producers.",
+      "recommended_action": "Use the same exact receipt chain for actual private execution.",
+      "status": "resolved",
+      "resolution_kind": "completed bounded check; no repair required"
+    },
+    {
+      "id": "PQD-R05-02",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "Receiver code/runtime provenance in the output.",
+      "evidence": [
+        "E04",
+        "E05",
+        "E01"
+      ],
+      "observation": "Original output bound five input hashes but not receiver code/runtime. Root added receiver.script_sha256 and receiver.python_version, with a test that failed before the addition and passed afterward. Independent amended review passed all thirteen tests.",
+      "interpretation": "The original nonblocking provenance omission is repaired for this bounded receipt.",
+      "recommended_action": "Retain exact code/runtime identity with each actual execution.",
+      "status": "resolved",
+      "repair_git_blob": "c3060fe03102219956388a7f352385e938afd121",
+      "verification_git_blob": "2398835436f8386b69b738326cc9e0b2ac9f6b72"
+    },
+    {
+      "id": "PQD-R05-03",
+      "role_id": "R05",
+      "severity": "blocking",
+      "claim_or_check": "Actual native-hook and full required verification before integration.",
+      "evidence": [
+        "E06",
+        "E07",
+        "E01"
+      ],
+      "observation": "Initial strict run failed formatting and hook. Formatter repair and successor actual installed-hook replay passed on the exact candidate tree; required provider checks were observed by root before protected merge.",
+      "interpretation": "Initial failure remains evidence; successor qualification supports the bounded engineering merge.",
+      "recommended_action": "Do not relabel the initial failed run as successful; receive main separately.",
+      "status": "resolved",
+      "repair": "Pinned formatter correction; actual current-base hosted replay"
+    },
+    {
+      "id": "PQD-R06-01",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Ledger agrees with actual registered and published inventory.",
+      "evidence": [
+        "E08",
+        "E09",
+        "E01"
+      ],
+      "observation": "Separate R06 audit found one missing diagnostic registration (21 ledger entries versus 22 pipeline inputs), eleven stale conditional originals plus one wave1 pending row, and five additional-source stale descriptions. Final ledger agrees with actual observed publication; original29-row denominator retained.",
+      "interpretation": "This repairs documentation/registration correspondence. It does not imply a previously missing raw transfer or new scientific admission.",
+      "recommended_action": "Use the retained publisher receipt and exact manifest pins; preserve historical failures.",
+      "status": "resolved",
+      "originating_agent": "/root/reconcile_audit"
+    },
+    {
+      "id": "PQD-R06-02",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Conductor distinguishes accepted technical scopes from pending science.",
+      "evidence": [
+        "E08",
+        "E09",
+        "E11"
+      ],
+      "observation": "Exactly six scope descriptions were updated for received source resolution, PR181 technical QC and unfrozen N1v0.3. All62 statuses and dependencies remain unchanged.",
+      "interpretation": "No technical success was promoted into actual selected40 QC, scientific admission or protocol freeze.",
+      "recommended_action": "Keep actual selected-cohort execution, adjudication, production M receiving and N1 pending until their own evidence.",
+      "status": "resolved",
+      "originating_agent": "/root/reconcile_audit"
+    },
+    {
+      "id": "PQD-R06-03",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Preserve GSE120428 controlled-companion exclusion.",
+      "evidence": [
+        "E09",
+        "E01"
+      ],
+      "observation": "Initial reconciliation wording replaced the explicit controlled-EGA exclusion with a generic preservation statement. design_review flagged this; root restored the exact source-specific exclusion in the final ledger.",
+      "interpretation": "Public GEO archive preservation does not release associated controlled sequencing.",
+      "recommended_action": "Preserve the restored exclusion in subsequent ledger updates.",
+      "status": "resolved",
+      "originating_agent": "/root/design_review",
+      "role_note": "Cross-disciplinary provenance challenge by the actual R04/R05 reviewer, not a third R06 agent.",
+      "repair_git_blob": "ec0f5e49c90099f33863452436514f8d7e8f9247"
+    },
+    {
+      "id": "PQD-R06-04",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Receiving-main verification after protected merge.",
+      "evidence": [
+        "E10"
+      ],
+      "observation": "Protected merge matches reviewed/tested tree; receiving-main run48465386853 was pending at the root-provided evidence cutoff.",
+      "interpretation": "A receiving-main pass is not yet claimed in this retention record.",
+      "recommended_action": "Root to retain the actual receiving outcome separately; no new approval cycle is introduced.",
+      "status": "held"
+    },
+    {
+      "id": "PQD-R01-NA",
+      "role_id": "R01",
+      "severity": "observation",
+      "claim_or_check": "New clinical genetics or molecular-admission evaluation.",
+      "evidence": [
+        "E11"
+      ],
+      "observation": "No new variant classification, participant identity inference, clinical interpretation or biological admission is performed by this engineering increment.",
+      "interpretation": "A new clinical-genetics evaluation is outside this bounded review. Existing source decisions and unknowns are preserved.",
+      "recommended_action": "Apply scientific admission review when actual selected-cohort evidence is ready.",
+      "status": "not_applicable"
+    },
+    {
+      "id": "PQD-R02-NA",
+      "role_id": "R02",
+      "severity": "observation",
+      "claim_or_check": "New age/longitudinal inference.",
+      "evidence": [
+        "E11"
+      ],
+      "observation": "Primary design remains the existing sex/chip candidate; no age values or repeated-person links are introduced.",
+      "interpretation": "This increment cannot resolve collection-age semantics or qualify longitudinal effects.",
+      "recommended_action": "Retain age-specific uncertainties and separate qualification where those claims are later selected.",
+      "status": "not_applicable"
+    },
+    {
+      "id": "PQD-R03-NA",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Actual assay QC/adjudication and new native-measurement validation.",
+      "evidence": [
+        "E02",
+        "E04",
+        "E11"
+      ],
+      "observation": "These review tests use invented metadata and receipts; actual native output read-back and cohort adjudication are expressly deferred.",
+      "interpretation": "Structural readiness is not assay-science acceptance.",
+      "recommended_action": "Actual selected-cohort QC, independent assay-only adjudication and per-feature native receiving remain required at their own boundary.",
+      "status": "not_applicable"
+    },
+    {
+      "id": "PQD-NOVELTY-NA",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Analysis-specific N0/N1 novelty or journal-fit evaluation.",
+      "evidence": [
+        "E11"
+      ],
+      "observation": "No disease-effect analysis, scientific claim, new cohort selection or journal submission is conducted by PR189; N1v0.3 remains unfrozen.",
+      "interpretation": "This engineering review is not an N0/N1 search or a protocol freeze.",
+      "recommended_action": "Perform actual analysis-specific novelty/protocol checks before the later scientific execution.",
+      "status": "not_applicable"
+    }
+  ],
+  "decision": {
+    "bounded_engineering_review": "accepted_on_exact_reviewed_blobs",
+    "protected_merge": "observed_same_tree",
+    "receiving_main": "pending_at_evidence_cutoff",
+    "scientific_admission": false,
+    "selected_cohort_qc_accepted": false,
+    "n1_frozen": false,
+    "disease_effects_fitted": false,
+    "additional_user_permission_required_by_this_review": false,
+    "new_approval_gate_added": false
+  },
+  "limitations": [
+    "R04/R05 were reviewed in one actual independent context, not independently from each other.",
+    "R06 attribution is retained from its actual separate authored message; overlapping design_review checks are separately identified.",
+    "Adversarial challenges were performed within these review contexts; no additional dedicated red-team agent or human panel is claimed.",
+    "No real selected-cohort outcomes were loaded or effects estimated during the reviewed tests.",
+    "Declared reviewer independence is checked structurally, not independently proved by software.",
+    "Native per-feature output verification and numerical conditioning remain later scientific/production boundaries.",
+    "Historical publisher artifact verification is not a new download of all original/Hub objects; small ordinary objects retain pre-PR187 Git-blob verification limits.",
+    "Receiving-main run outcome is pending at this evidence cutoff; the record does not reopen successful premerge checks."
+  ],
+  "evidence": [
+    {
+      "id": "E01",
+      "kind": "candidate_identity",
+      "pull_request": "https://github.com/edithatogo/rare-venomics/pull/189",
+      "original_candidate_revision": "aa2c8f37a811c2f87cc687372a29d6a208649ee0",
+      "candidate_revision": "985cd311cbeca72ede592275b3ede97a5ab07803",
+      "base_revision": "bd60dde635b0332a26b45f8c09d43689d4352f67",
+      "protected_merge_revision": "1e5a69bf63b6ec3cd36975b0fcd0a9a714f59e65",
+      "candidate_tree": "78fd99f79a50254cd7fe7261d4a4afe1d811c38c",
+      "protected_merge_tree": "78fd99f79a50254cd7fe7261d4a4afe1d811c38c",
+      "reviewed_git_blobs": {
+        "conductor/dependencies.json": "70a49e4a6cc5d0ccbfb86e0c9ebbfa713eea81cb",
+        "research/experiments/source-dispositions.json": "ec0f5e49c90099f33863452436514f8d7e8f9247",
+        "research/qualification/acquisition-admission-reconciliation-2026-12-10.json": "698197fa270d04aded02a7e259bedeb3896191fd",
+        "research/qualification/t01-post-qc-design-candidate-2026-12-10.md": "84f7ed52db1f31185eda97f55a2854102c33abdc",
+        "scripts/post_qc_design.py": "c3060fe03102219956388a7f352385e938afd121",
+        "scripts/tests/test_post_qc_design.py": "2398835436f8386b69b738326cc9e0b2ac9f6b72"
+      },
+      "observation": "Reviewed blobs match exact candidate and protected-merge tree; this retention record does not add another acceptance gate."
+    },
+    {
+      "id": "E02",
+      "kind": "actual_independent_test_execution",
+      "performed_by": "/root/design_review",
+      "runtime": "Python 3.12.16",
+      "command": "python -m unittest discover -s scripts/tests -p test_post_qc_design.py -v",
+      "tests": 12,
+      "outcome": "passed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.816,
+      "source_scope": "Original PR189 files with complete exact cohort_native_qc.py and cohort_archive_preflight.py modules, not helper excerpts. Invented fixtures only.",
+      "retained_trace": {
+        "location": "Conversation tool outputs",
+        "tool": "exec_command",
+        "chunk_id": "90608f"
+      },
+      "upstream_git_blobs": {
+        "scripts/cohort_native_qc.py": "d53cb3e9ac3bace3ac53ba147f92a12aadad2212",
+        "scripts/cohort_archive_preflight.py": "1b5cb734a8b0c7cb4e19f372e6e10947efebecc1"
+      }
+    },
+    {
+      "id": "E03",
+      "kind": "actual_independent_numerical_comparison",
+      "performed_by": "/root/design_review",
+      "runtime": "Python 3.12.16",
+      "numpy_version": "2.3.5",
+      "command_form": "Python heredoc importing post_qc_design.design and MODELS; independently constructed dummy-coded NumPy matrices and nuisance matrices.",
+      "case_generation": {
+        "sample_counts_inclusive": [
+          0,
+          40
+        ],
+        "draws_per_count": 25,
+        "models": [
+          "primary",
+          "array_row",
+          "array_row_column"
+        ],
+        "seed": 189,
+        "numpy_svd_rank_tolerance": 1e-10
+      },
+      "comparisons": 3075,
+      "outcome": "All exact-rank, case-estimability and structural-readiness values matched independently constructed SVD designs.",
+      "exit_code": 0,
+      "retained_trace": {
+        "location": "Conversation tool outputs",
+        "tool": "write_stdin",
+        "chunk_id": "b7fde4"
+      },
+      "limitations": [
+        "Invented categorical metadata, not real cohort execution.",
+        "Rank agreement is not floating-point conditioning or numerical-fit qualification."
+      ]
+    },
+    {
+      "id": "E04",
+      "kind": "actual_independent_amended_test_execution",
+      "performed_by": "/root/design_review",
+      "runtime": "Python 3.15.2 from the frozen hf-release project",
+      "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python -m unittest discover -s scripts/tests -p test_post_qc_design.py -v",
+      "tests": 13,
+      "outcome": "passed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.829,
+      "code_git_blob": "c3060fe03102219956388a7f352385e938afd121",
+      "tests_git_blob": "2398835436f8386b69b738326cc9e0b2ac9f6b72",
+      "retained_trace": {
+        "location": "Conversation tool outputs",
+        "tools": [
+          "exec_command",
+          "write_stdin"
+        ],
+        "chunk_ids": [
+          "573eaa",
+          "53d217"
+        ]
+      },
+      "scope": "Complete real upstream modules in full clone; original twelve cases plus receiver provenance contract. Blobs checked unchanged before/after. No repeat randomized test because rank/design/audit code was unchanged."
+    },
+    {
+      "id": "E05",
+      "kind": "root_implementation_repair_evidence",
+      "performed_by": "/root",
+      "provenance": "Implementation report and committed candidate qualification note; not claimed as independently executed by design_review.",
+      "provenance_test_red": "KeyError for missing receiver field before repair",
+      "provenance_test_green": {
+        "tests": 13,
+        "runtime": "Python 3.15.2",
+        "elapsed_seconds": 0.81,
+        "statement_outcomes": "126/127",
+        "branch_outcomes": "45/46",
+        "rounded_combined_coverage_percent": 99
+      },
+      "static_checks": [
+        "Pinned Ruff format passed",
+        "Pinned Ruff lint passed",
+        "Strict Pyright passed"
+      ],
+      "qualified_note": "https://github.com/edithatogo/rare-venomics/blob/985cd311cbeca72ede592275b3ede97a5ab07803/research/qualification/t01-post-qc-design-candidate-2026-12-10.md"
+    },
+    {
+      "id": "E06",
+      "kind": "retained_initial_failed_strict",
+      "run_id": 48462375965,
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48462375965",
+      "artifact_id": 16361587697,
+      "artifact_bytes": 217364,
+      "artifact_sha256": "3e4757ceee42273e8f907b073c29ad354e180e2eec4fba1e6e873bd429f419db",
+      "unique_crc_valid_members": 62,
+      "checks_passed": 43,
+      "checks_total": 44,
+      "failed_checks": [
+        "python-format"
+      ],
+      "harness_tests": 386,
+      "publisher_tests": 98,
+      "patch_coverage_percent": 98.4,
+      "native_hook_passed": false,
+      "observation": "Failure preserved; initial API staging was not accepted. Artifact identities, CRC and recorded outcomes were inspected independently by design_review."
+    },
+    {
+      "id": "E07",
+      "kind": "retained_successor_strict_and_native_hook",
+      "run_id": 48464372260,
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48464372260",
+      "artifact_id": 16363073652,
+      "artifact_bytes": 293474,
+      "artifact_sha256": "9c8862264840cd319139cf6f30913499a48078df9db6abecf7c1971492915309",
+      "members": 64,
+      "checks_passed": 44,
+      "checks_total": 44,
+      "failed_checks": [],
+      "harness_tests": 387,
+      "publisher_tests": 98,
+      "patch_coverage_percent": 98.4,
+      "strict_elapsed_seconds": 228.077,
+      "receipt_started_at_utc": "2026-12-10T03:27:15.486320+00:00",
+      "receipt_completed_at_utc": "2026-12-10T03:31:03.563235+00:00",
+      "receipt_source_revision": "bd60dde635b0332a26b45f8c09d43689d4352f67",
+      "coverage_base_revision": "bd60dde635b0332a26b45f8c09d43689d4352f67",
+      "receipt_source_tree_sha256": "85aff44aafe6cfe675bce69a897c93db6c1cc9aaa123380763cb58f5c723a16a",
+      "staged_paths": [
+        "conductor/dependencies.json",
+        "research/experiments/source-dispositions.json",
+        "research/qualification/acquisition-admission-reconciliation-2026-12-10.json",
+        "research/qualification/t01-post-qc-design-candidate-2026-12-10.md",
+        "scripts/post_qc_design.py",
+        "scripts/tests/test_post_qc_design.py"
+      ],
+      "native_hook": {
+        "base": "bd60dde635b0332a26b45f8c09d43689d4352f67",
+        "candidate": "21f263dd4626f3c0189ccb881fa0e744e574e5a7",
+        "tree": "78fd99f79a50254cd7fe7261d4a4afe1d811c38c",
+        "replay_commit": "e395d387c78ca6ba6db0cf65817d9ea859ffe2de",
+        "hook_passed": true
+      },
+      "required_provider_checks": {
+        "source": "Root-reported observed exact-head provider checks, retained here without a new poll.",
+        "checks": [
+          "strict-verification",
+          "privacy-and-secrets",
+          "dependency-review",
+          "codecov/patch"
+        ],
+        "all_passed": true
+      },
+      "observation": "Actual installed-hook replay of six staged paths over base bd60; not a clean-checkout receipt. The receipt source revision is the pre-commit base; Git tree and source-content SHA-256 are different identities. During serialization, design_review read the retained artifact identity, receipt metadata and native-hook.json without rerunning verification."
+    },
+    {
+      "id": "E08",
+      "kind": "actual_separate_r06_audit",
+      "performed_by": "/root/reconcile_audit",
+      "source": "Direct agent message to design_review during retention of the already-completed review.",
+      "reviewed_main": "bd60dde635b0332a26b45f8c09d43689d4352f67",
+      "run_id": 48307129016,
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48307129016",
+      "artifact_id": 16285498908,
+      "artifact_bytes": 33939,
+      "artifact_sha256": "97e189d4131fa75b854adafe5aedd25a408e69345aa79ef7d1853ba778340c59",
+      "unique_crc_valid_members": 6,
+      "plan_sha256": "59479272fabbb521a71b5e76532392135d916e7de71f74e221bec3e735a49257",
+      "diagnostic_manifest_sha256": "4d22fddd313fe21fb07f66dfd3d1a378cc0a0f5515197ae07cb2a34a5c87b7f7",
+      "registered_releases": 22,
+      "remote_verified_releases": 22,
+      "remote_object_entries": 197,
+      "publication_dispositions": {
+        "already_published_verified": 18,
+        "remote_verified": 4
+      },
+      "reused_output_hub_revision": "7e2d3cd8cd7f6cf069b9709a49572b6bb64f6fe7",
+      "actual_checks": [
+        "Independently downloaded and hashed the retained publisher ZIP; checked six unique CRC-valid members.",
+        "Compared all twenty-two release IDs, manifest paths/hashes and consumer lists with current pipeline.",
+        "Read current Conductor/source/N1 scopes and identified stale ledger registrations and publication reasons.",
+        "Checked separate PR185/188 ownership before proposing unowned JSON changes."
+      ],
+      "limitations": [
+        "No fresh download of the 197 Hub objects or original archives.",
+        "Pre-PR187 small ordinary objects used historical Git-blob SHA-1 verification.",
+        "No scientific/QC execution in this audit."
+      ]
+    },
+    {
+      "id": "E09",
+      "kind": "design_review_cross_check_of_reconciliation",
+      "performed_by": "/root/design_review",
+      "artifact_reference": "E08",
+      "actual_checks": [
+        "Independently checked shared publisher ZIP SHA-256 and six-member CRC integrity.",
+        "Confirmed twenty-two ledger registrations, current pipeline entries and actual inventory release IDs/manifest identities agree.",
+        "Independently hashed all twenty-two committed manifests.",
+        "Confirmed 176 declared object entries versus 197 remote verification entries.",
+        "Matched all twelve updated archive accession/release/path/size/SHA-256 declarations to committed manifests and retained inventory; their remote LFS observed hashes/sizes match.",
+        "Confirmed all twenty-nine source rows and all sixty-two milestone statuses/requires remain unchanged. Exactly six milestone scopes changed semantically.",
+        "Observed restored controlled-EGA exclusion in GSE120428.",
+        "Fetched live changed-file lists for PR185 (133 paths) and PR188 (seven paths); neither intersects these six candidate paths."
+      ],
+      "historical_verification_methods": {
+        "git_blob_sha1": 130,
+        "lfs_sha256": 48,
+        "download_sha256": 19
+      },
+      "scientific_state": "No admission, N1 freeze, effect fitting or actual selected-cohort QC claimed by the reconciliation."
+    },
+    {
+      "id": "E10",
+      "kind": "receiving_main_status_at_cutoff",
+      "protected_merge_revision": "1e5a69bf63b6ec3cd36975b0fcd0a9a714f59e65",
+      "tree": "78fd99f79a50254cd7fe7261d4a4afe1d811c38c",
+      "run_id": 48465386853,
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48465386853",
+      "status": "pending_at_root_reported_cutoff",
+      "main_receiving_pass_claimed": false,
+      "observation": "Root monitors the receiving run separately. This serialization does not poll, reopen or add a review gate."
+    },
+    {
+      "id": "E11",
+      "kind": "accepted_scope_references",
+      "paths": [
+        "https://github.com/edithatogo/rare-venomics/blob/985cd311cbeca72ede592275b3ede97a5ab07803/AGENTS.md",
+        "https://github.com/edithatogo/rare-venomics/blob/985cd311cbeca72ede592275b3ede97a5ab07803/conductor/workflow.md",
+        "https://github.com/edithatogo/rare-venomics/blob/985cd311cbeca72ede592275b3ede97a5ab07803/conductor/capability-crosswalk.md",
+        "https://github.com/edithatogo/rare-venomics/blob/985cd311cbeca72ede592275b3ede97a5ab07803/conductor/tracks/t01-sources/spec.md",
+        "https://github.com/edithatogo/rare-venomics/blob/985cd311cbeca72ede592275b3ede97a5ab07803/conductor/tracks/t07-backend-qualification/spec.md",
+        "https://github.com/edithatogo/rare-venomics/blob/985cd311cbeca72ede592275b3ede97a5ab07803/conductor/tracks/t07-backend-qualification/n1.md",
+        "https://github.com/edithatogo/rare-venomics/blob/985cd311cbeca72ede592275b3ede97a5ab07803/research/qualification/t01-cohort-resolution-2026-12-08.json",
+        "https://github.com/edithatogo/rare-venomics/blob/985cd311cbeca72ede592275b3ede97a5ab07803/research/contracts/agentic-panel-review-v2.json"
+      ],
+      "source_manifest_expected_sha256": "c620c6da1ababa074154a38e7a7bef02400aab2e82a9155830d44624f4aca826",
+      "source_manifest_used_in_these_review_tests": false
+    }
+  ],
+  "trace": {
+    "claim_or_actual_result": "Bounded structural receiver correctness and reconciliation of observed publication/technical evidence.",
+    "complete_tested_family_and_all_dispositions": [
+      "E02:12 original tests passed",
+      "E03:3075 invented design comparisons passed",
+      "E04:13 amended tests passed",
+      "E06:initial43/44strict,formatfailed,hookfailed",
+      "E07:successor44/44strict,387harness98publisher,actualhookpass",
+      "E10:mainpending"
+    ],
+    "frozen_protocol_and_selection_rules": "Existing outcome-blind sex/chip plus row/row-column candidate; N1v0.3 NOT FROZEN; no scientific selection rule changed by this review.",
+    "admitted_cohort_and_exclusions": "No cohort admitted. Existing40heldselected,279source-assay and341historical-ledger scopes remain distinct.",
+    "original_input_bytes_or_governed_locator_with_hash": [
+      "E01 exact source/test/reconciliation blobs",
+      "E08 publisher ZIP and manifest identities",
+      "E11 accepted source-receipt locator and expected manifest hash; no private rows included"
+    ],
+    "exact_commands_and_runtime_dependency_reference_identity": [
+      "E02",
+      "E03",
+      "E04",
+      "E07"
+    ],
+    "retained_run_and_outputs": [
+      "E06",
+      "E07",
+      "E08",
+      "E10"
+    ]
+  },
+  "adversarial_findings": [
+    {
+      "id": "ADV01",
+      "reviewer": "design_review",
+      "challenge": "False structural readiness under chip confounding, nuisance aliasing, missing roles, low df, empty or sparse designs.",
+      "evidence": [
+        "E02",
+        "E03",
+        "E04"
+      ],
+      "outcome": "No false readiness observed within the tested bounded categorical family.",
+      "finding_refs": [
+        "PQD-R04-01"
+      ]
+    },
+    {
+      "id": "ADV02",
+      "reviewer": "design_review",
+      "challenge": "Duplicate/missing/unknown QC keys, incomplete decisions, changed receipts and held decisions silently discarded.",
+      "evidence": [
+        "E02",
+        "E04"
+      ],
+      "outcome": "Malformed or changed inputs rejected; held decision retains held result.",
+      "finding_refs": [
+        "PQD-R05-01"
+      ]
+    },
+    {
+      "id": "ADV03",
+      "reviewer": "design_review",
+      "challenge": "Ready status mistaken for independent adjudication or scientific admission.",
+      "evidence": [
+        "E01",
+        "E11"
+      ],
+      "outcome": "False admission/freeze/effect flags and documentation retain the narrow boundary; adjudicator independence is not proved.",
+      "finding_refs": [
+        "PQD-R03-NA"
+      ]
+    },
+    {
+      "id": "ADV04",
+      "reviewer": "reconcile_audit",
+      "challenge": "Registered/published counts mistaken for full acquisition or scientific completion; stale graph introduces new unsupported requirements.",
+      "evidence": [
+        "E08",
+        "E09"
+      ],
+      "outcome": "Missing ledger registration and stale descriptions repaired without changing statuses/requires or historical denominators.",
+      "finding_refs": [
+        "PQD-R06-01",
+        "PQD-R06-02"
+      ]
+    },
+    {
+      "id": "ADV05",
+      "reviewer": "design_review",
+      "challenge": "Generic publication wording loses accession-specific controlled-data exclusion.",
+      "evidence": [
+        "E09"
+      ],
+      "outcome": "GSE120428 EGA companion exclusion restored before candidate staging.",
+      "finding_refs": [
+        "PQD-R06-03"
+      ]
+    }
+  ],
+  "strongest_alternative_explanation": "Structural readiness can coexist with unqualified assay outputs, merely declared reviewer independence or an unstable floating-point fit. Likewise, verified original storage can coexist with zero scientifically admitted cohorts. The candidate explicitly preserves these alternatives and does not convert its engineering pass into scientific acceptance.",
+  "attempted_falsification": [
+    {
+      "method": "Actual invented-fixture unit/integration tests",
+      "family": "Original12 then amended13tests; these counts are successive runs, not25distincttestcases.",
+      "evidence": [
+        "E02",
+        "E04"
+      ],
+      "executed": true
+    },
+    {
+      "method": "Independent NumPy SVD comparison",
+      "family": "41samplesizes x25draws x3models=3075; seed189; tol1e-10",
+      "evidence": [
+        "E03"
+      ],
+      "executed": true
+    },
+    {
+      "method": "Exact source/receipt/manifest/object comparison and unchanged-state diff",
+      "family": "22registeredreleases,12updatedarchive mappings,29source rows,62milestones,6scope changes",
+      "evidence": [
+        "E08",
+        "E09"
+      ],
+      "executed": true
+    },
+    {
+      "method": "Actual cohort outcomes, new clinical literature review, independent biological adjudication",
+      "executed": false,
+      "reason": "Not part of bounded engineering increment; no pass inferred."
+    }
+  ],
+  "decision_impact": "Supports the already-observed protected engineering merge of exact tree78fd99f79a50254cd7fe7261d4a4afe1d811c38c. Initial failed formatting/hook is preserved, provenance and controlled-source wording findings resolved, source counts reconciled. Scientific admission/N1 and receiving-main outcome remain separately recorded; retention adds no approval step."
+}
