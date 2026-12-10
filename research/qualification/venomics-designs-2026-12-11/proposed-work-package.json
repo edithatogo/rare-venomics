@@ -43,7 +43,8 @@
           "research/qualification/venomics-designs-2026-12-11/verification-baseline.json",
           "research/qualification/venomics-designs-2026-12-11/verification-after.json",
           "research/qualification/venomics-designs-2026-12-11/joint/",
-          "research/qualification/venomics-designs-2026-12-11/verification-after-attempt1.json"
+          "research/qualification/venomics-designs-2026-12-11/verification-after-attempt1.json",
+          "_typos.toml"
         ]
       },
       {
@@ -109,6 +110,17 @@
       "conductor/tracks/t00-work-packages/plan.md: Ownership and existing work",
       "research/ci-plan.md: Hosted and official-device lanes"
     ],
-    "independent_assessment": "Read-only /root/v02_design inspected exact main and PR211 register and policy; no canonical file edited."
+    "independent_assessment": "Read-only /root/v02_design inspected exact main and PR211 register and policy; no canonical file edited.",
+    "unreserved_dictionary_scope_extension": {
+      "path": "_typos.toml",
+      "main_register_blob": "f5fe6b4c72891bd87c1eb32062b9579bbf0c0106",
+      "pr211_register_blob": "2f55d3799430023ba59cf5b152b69eb4bd7ddd71",
+      "main_reserved_paths_checked": 5,
+      "pr211_assurance_reserved_paths_checked": 99,
+      "pr211_colab_retained_paths_checked": 4,
+      "covered_by_active_reservation": false,
+      "reviewer": "/root/v02_design",
+      "reason": "Preserve the exact original GSE248215 group prefix in two source receipts through the existing native spelling dictionary, after six false-positive hosted findings. No canonical register or source label changes."
+    }
   }
 }

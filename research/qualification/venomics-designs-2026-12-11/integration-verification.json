@@ -64,6 +64,12 @@
       "exit_code": 0,
       "result": "6 files checked, 0 issues; no rule suppressions. Runtime package/package-lock matched central pins, npm ci used --ignore-scripts outside repository.",
       "central_action_revision": "fa7e62a63b4b703fd98df248b8c226c163ec709c"
+    },
+    {
+      "command": "Central-pinned typos1.36.2 --force-exclude --no-ignore --hidden <complete explicit tracked/untracked source file inventory>",
+      "exit_code": 0,
+      "result": "1145 explicit source paths supplied to the native checker; no spelling findings. Native binary/config-file handling is retained, not a claim that those bodies were spellchecked. The source-literal exception is limited to the two currently unique receipt filenames.",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
   ],
   "source_replays": "Per-stream receipts and independently bound review records retain actual commands, all pinned originals, aggregate counts, failure history and private output hashes. No original downloaded script executed.",
@@ -131,7 +137,9 @@
     "local_native_hook": "Not installed/executed: required isolated central scanner/gitleaks paths are unavailable. No local implementation commit or bypass was made.",
     "api_staging": "Existing repository policy permits isolated draft staging and exact hosted installed-hook replay; staging alone does not establish acceptance.",
     "merge": "Held pending real serial path handoff/canonical registration plus all exact current-base protected checks and receiving verification.",
-    "shared_paths_changed": []
+    "shared_paths_changed": [
+      "_typos.toml (independently confirmed unreserved; two-filename literal-source dictionary)"
+    ]
   },
   "limitations": [
     "No raw assay reprocessing, independent biological validation, population inference or scientific method acceptance.",
@@ -154,5 +162,53 @@
     "science_code_or_result_changes": false,
     "full_strict_timing": "Stable local strict attempt preceded only these documentation/review rebinds and receipt attachment. Final explicit Markdown and local contract checks cover repairs; exact full hosted candidate remains required."
   },
-  "evidence_index_sha256": "918c7dfce7ffa9a080b3471ce46863f3d029b5882e0b23ce741f548d2fde1e2b"
+  "evidence_index_sha256": "688e87cd7cdf3e5968b0edf196b8c25098e2a0d8af476f89f6490ee395af05dc",
+  "spelling_receipt_repair": {
+    "first_hosted_head": "05836bf6174054f1224c09104433c1612751662c",
+    "job_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48673609186/job/149605775069",
+    "status": "failed_before_repair",
+    "findings": 6,
+    "cause": "Spelling checker treats the original GSE248215 group prefix as a common-word typo in three group labels, each present in the current and retained historical receipt.",
+    "disposition": "Retain original labels. Extend the existing dictionary only for those two unique receipt filenames; all other checks remain active.",
+    "initial_path_glob_attempt": {
+      "exit_code": 2,
+      "interpretation": "Full path globs did not match native file types; six original findings remained. Basename matching was used consistently with existing dictionary types after inventory confirmed the two exact files."
+    },
+    "configuration_sha256": "5b5ce62b2a48c8d76e5bb14967f0e10ee6f35015b40f6739b4b5343518eea935",
+    "actual_controls": {
+      "original_two_receipts_exit": 0,
+      "unrelated_misspelling_in_private_matching_filename_exit": 2,
+      "same_prefix_in_private_nonmatching_filename_exit": 2
+    },
+    "private_proof_sha256": "e103d1ef2572b1d2d1648efc7afd83c451cc0a86f5f5589ffa8c3d7eadece37b",
+    "scientific_code_or_source_receipt_changed": false,
+    "scope_handoff": "The dictionary is unreserved; the separate canonical Conductor registration/merge hold is unchanged.",
+    "independent_review": {
+      "reviewer": "/root/v02_design",
+      "execution_mode": "Actual separate read-only context",
+      "decision": "Accepted bounded dictionary correction, no blocking finding. Canonical-register and merge holds unchanged.",
+      "reviewed_configuration_sha256": "5b5ce62b2a48c8d76e5bb14967f0e10ee6f35015b40f6739b4b5343518eea935",
+      "reviewed_control_proof_sha256": "e103d1ef2572b1d2d1648efc7afd83c451cc0a86f5f5589ffa8c3d7eadece37b",
+      "independent_repeats": {
+        "original_two_receipts_exit": 0,
+        "unrelated_misspelling_in_matching_filename_exit": 2,
+        "same_prefix_in_nonmatching_filename_exit": 2
+      },
+      "limit": "Native file types match the two unique basenames, not full paths; inventory confirms only the intended two files currently match."
+    }
+  },
+  "hosted_initial_candidate": {
+    "head": "05836bf6174054f1224c09104433c1612751662c",
+    "pr": "https://github.com/edithatogo/rare-venomics/pull/212",
+    "exact_remote_blobs_verified": 32,
+    "strict_ci_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48673608606",
+    "strict_verification": "success",
+    "privacy_and_secrets": "success",
+    "dependency_review": "success",
+    "workflow_security": "success",
+    "opengrep": "success",
+    "universal_health": "failure_on_literal_source_identifier",
+    "fair_advisory": "failure_three_of_five_metadata_categories",
+    "limit": "Historical initial head only. Dictionary repair requires exact updated-head hosted qualification; these outcomes do not grant merge or receiving acceptance."
+  }
 }

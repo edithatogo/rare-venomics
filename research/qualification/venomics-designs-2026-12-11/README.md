@@ -82,8 +82,11 @@ The [proposed work package](proposed-work-package.json) records objective,
 existing milestone IDs, disjoint writers and the observed ownership dependency.
 It is not canonical registration or another readiness ledger. At the recorded
 observation, draft PR #211 owns the serial handoff of the shared Conductor
-registers. All changes here are confined to this new qualification directory;
-the 104 paths in PR #211 and seven in PR #188 do not overlap it.
+registers. Scientific changes are confined to this new qualification directory;
+the 104 paths in PR #211 and seven in PR #188 do not overlap it. The existing
+spelling dictionary also receives one source-literal identifier entry, scoped
+to the two affected response receipts. Its path was independently checked as
+unreserved in both main and PR #211; original source labels remain exact.
 
 The repository's existing work-package plan permits an isolated draft to run
 hosted qualification while an explicit ownership hold remains. This candidate

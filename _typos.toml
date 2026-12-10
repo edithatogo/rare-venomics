@@ -67,3 +67,12 @@ extend-glob = ['aihw-animals-2021-22-aggregate-cells.csv']
 extend-glob = ['pr201-invocation-repair-qualification-v2-2026-12-10.md']
 [type.retained_invocation_qualification.extend-identifiers]
 'e35c70896ba1' = 'e35c70896ba1'
+
+# Literal GSE248215 experiment-group prefix retained in the two source receipts.
+[type.venomics_response_source_groups]
+extend-glob = [
+  'design-qualification.json',
+  'execution-attempts.json',
+]
+[type.venomics_response_source_groups.extend-identifiers]
+'BA' = 'BA'
