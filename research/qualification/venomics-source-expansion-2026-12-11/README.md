@@ -104,3 +104,18 @@ Published releases preserve the author's original source formats. No downloaded
 source script is executed. Structural/source checks, source-table equivalence
 and prospective eligibility review are the analyses performed in this package;
 no new biological differential-expression, clinical-outcome or causal fit has run.
+
+The [local validation record](local-validation.json) preserves the actual failed
+full-strict attempts and passing focused checks. The first candidate's operational
+publisher pin and source-order fixture mismatch were repaired. Complete local
+verification remains unavailable because the scratch checkout/toolchain lacks
+required Rust and isolated hook prerequisites, and its partial Git objects cannot
+satisfy the historical-clone test fixtures. These are not waived; the existing
+API-staging route requires actual full-history hosted verification.
+
+[Independent source/integration review](integration-review-v01.json) and
+[follow-up context review](integration-review-v02-followup.json) retain findings
+and resolutions. [The actual SAST review](publisher-sast-independent-review.json)
+binds the unchanged SHA1 Git-identity uses to complete fresh findings and exact
+source bytes. Earlier root notices are reused at a verified immutable revision,
+so the new notice update cannot invalidate historical release verification.
