@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import re
+import sys
 from fractions import Fraction
 from pathlib import Path
 from typing import Any, cast
@@ -196,7 +197,12 @@ def receive(root: Path, manifest: Path, qc_dir: Path, decisions: Path, out: Path
         or q["scope"] != "private_selected_hm450_qc_execution"
         or any(
             q[k] is not False
-            for k in ("scientific_admission", "sample_admission", "n1_frozen", "disease_effects_fitted")
+            for k in (
+                "scientific_admission",
+                "sample_admission",
+                "n1_frozen",
+                "disease_effects_fitted",
+            )
         )
         or i["scientific_admission"] is not False
         or i["duplicate_channel_groups"] != 0
@@ -219,6 +225,10 @@ def receive(root: Path, manifest: Path, qc_dir: Path, decisions: Path, out: Path
         "integrity": integrity_hash,
         "qc": qc_hash,
         "adjudication": decisions_hash,
+    }
+    result["receiver"] = {
+        "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "python_version": sys.version.split()[0],
     }
     # Existing exclusive private writer; no stdout, no publication, no overwrite.
     out.parent.mkdir(parents=True, mode=0o700, exist_ok=True)

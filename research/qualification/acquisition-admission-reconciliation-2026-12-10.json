@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "record_type": "acquisition_admission_reconciliation",
+  "reviewed_on": "2026-12-10",
+  "timezone": "Australia/Brisbane",
+  "reviewed_main": "bd60dde635b0332a26b45f8c09d43689d4352f67",
+  "scope": "Reconcile existing observed publication and scientific readiness; no new acquisition, publication or cohort execution in this receipt.",
+  "publisher_evidence": {
+    "run_id": 48307129016,
+    "artifact_id": 16285498908,
+    "bytes": 33939,
+    "sha256": "97e189d4131fa75b854adafe5aedd25a408e69345aa79ef7d1853ba778340c59",
+    "members": 6,
+    "crc_valid": true,
+    "source_revision": "dbb85da7dc597812ff1b22da594122394c9297d5",
+    "plan_sha256": "59479272fabbb521a71b5e76532392135d916e7de71f74e221bec3e735a49257",
+    "hub_revision": "7e2d3cd8cd7f6cf069b9709a49572b6bb64f6fe7",
+    "registered_inputs": 22,
+    "remote_verified": 22,
+    "publication_dispositions": {
+      "already_published_verified": 18,
+      "remote_verified": 4
+    },
+    "new_computation": false,
+    "skip_analysis_id": "119ae10751427e1372105e9fec0fe2c92ccbc77c5efa84d1ab950f5d584e6048",
+    "scientific_admission": false,
+    "N1_frozen": false
+  },
+  "verification": {
+    "retained_artifact_sha256_and_crc_verified": true,
+    "current_pipeline_matches_observed_plan": true,
+    "registered_releases_before": 21,
+    "registered_releases_after": 22,
+    "remote_object_entries": 197,
+    "registered_dataset_rows": 29,
+    "dataset_originals_rows_reconciled": 12,
+    "milestone_statuses_or_requires_changed": false,
+    "declared_object_entries": 176
+  },
+  "verification_limitations": [
+    "This audit reverified retained publisher artifact integrity and receipt correspondence, not a new network download of every original archive or a new selected-cohort run.",
+    "This historical publisher run predates PR187: small ordinary Hub objects used git_blob_sha1. It is not a fresh per-object SHA-256 download receipt. PR187 separately strengthens current publisher read-back."
+  ],
+  "missing_registration_received": {
+    "id": "2026-12-09-native-method-diagnostics",
+    "manifest": "research/releases/2026-12-09-native-method-diagnostics/manifest.json",
+    "manifest_sha256": "4d22fddd313fe21fb07f66dfd3d1a378cc0a0f5515197ae07cb2a34a5c87b7f7",
+    "mode": "publish"
+  },
+  "dataset_originals_receiving": {
+    "GSE191276": {
+      "release_id": "2026-12-08-methylation-originals-wave1",
+      "manifest_sha256": "ae782b4863ebead696337aa44aff5979b593d18ededb450aed7bc5d95cc791ab",
+      "path_in_repo": "bronze/geo/GSE191276/GSE191276_RAW.tar",
+      "size_bytes": 103802880,
+      "sha256": "1ce0e9293bc87be606766ac3ae3b2c29d80e8f7864637cfb7ae6f08162853e40"
+    },
+    "GSE125367": {
+      "release_id": "2026-12-09-methylation-originals-wave3",
+      "manifest_sha256": "1f52f5906145571b67fc2576e12bc89bb27a0ebed00b9dd44d8a9604278c51ea",
+      "path_in_repo": "bronze/geo/GSE125367/GSE125367_RAW.tar",
+      "size_bytes": 815953920,
+      "sha256": "ea2a9b9c9ab7d95253f3a5ddcfc02af0492a2490e3a829eccd8967820efd1a76"
+    },
+    "GSE74432": {
+      "release_id": "2026-12-09-methylation-originals-wave3",
+      "manifest_sha256": "1f52f5906145571b67fc2576e12bc89bb27a0ebed00b9dd44d8a9604278c51ea",
+      "path_in_repo": "bronze/geo/GSE74432/GSE74432_RAW.tar",
+      "size_bytes": 1230653440,
+      "sha256": "5d6722ffd3b71178d44e93866389c2912e9e0d51599260a64a65719c1a3010c8"
+    },
+    "GSE120428": {
+      "release_id": "2026-12-09-methylation-originals-wave4",
+      "manifest_sha256": "107634c1797d06085b57c0394b6e03f85e8d01f9e50141c1ae96a665839e0c39",
+      "path_in_repo": "bronze/geo/GSE120428/GSE120428_RAW.tar",
+      "size_bytes": 359188480,
+      "sha256": "c8ed76201fa5dfd87549bdefb8e4e700d71fcc1f8bec1f6f97f7e0aa5619f6b2"
+    },
+    "GSE128801": {
+      "release_id": "2026-12-09-methylation-originals-wave4",
+      "manifest_sha256": "107634c1797d06085b57c0394b6e03f85e8d01f9e50141c1ae96a665839e0c39",
+      "path_in_repo": "bronze/geo/GSE128801/GSE128801_RAW.tar",
+      "size_bytes": 295854080,
+      "sha256": "b791cfcfa98426e22a7fb2d0791657f23c11df75c651cb011f5bfd6a4f527e50"
+    },
+    "GSE167230": {
+      "release_id": "2026-12-09-methylation-originals-wave4",
+      "manifest_sha256": "107634c1797d06085b57c0394b6e03f85e8d01f9e50141c1ae96a665839e0c39",
+      "path_in_repo": "bronze/geo/GSE167230/GSE167230_RAW.tar",
+      "size_bytes": 283719680,
+      "sha256": "2390b6d2118cca77758e731fd29d339ae2defd583ebd33200e2aa23cde3a3bb6"
+    },
+    "GSE221644": {
+      "release_id": "2026-12-09-methylation-originals-wave4",
+      "manifest_sha256": "107634c1797d06085b57c0394b6e03f85e8d01f9e50141c1ae96a665839e0c39",
+      "path_in_repo": "bronze/geo/GSE221644/GSE221644_RAW.tar",
+      "size_bytes": 418908160,
+      "sha256": "cdb995dc509e04663fb1f5e8bb61687489eb809414b1154a43fa7b74f3795db3"
+    },
+    "GSE66552": {
+      "release_id": "2026-12-09-methylation-originals-wave4",
+      "manifest_sha256": "107634c1797d06085b57c0394b6e03f85e8d01f9e50141c1ae96a665839e0c39",
+      "path_in_repo": "bronze/geo/GSE66552/GSE66552_RAW.tar",
+      "size_bytes": 575457280,
+      "sha256": "09836f37518d14b83e0ca743acd3bfa08ef552d05f4658103bb7ab3c2dd31e7f"
+    },
+    "GSE86829": {
+      "release_id": "2026-12-09-methylation-originals-wave4",
+      "manifest_sha256": "107634c1797d06085b57c0394b6e03f85e8d01f9e50141c1ae96a665839e0c39",
+      "path_in_repo": "bronze/geo/GSE86829/GSE86829_RAW.tar",
+      "size_bytes": 319406080,
+      "sha256": "ea76a1b24b728be3ad7cd06e4c670c35b3e9422abbf63601ed0e556d2e2ca6a1"
+    },
+    "GSE86831": {
+      "release_id": "2026-12-09-methylation-originals-wave4",
+      "manifest_sha256": "107634c1797d06085b57c0394b6e03f85e8d01f9e50141c1ae96a665839e0c39",
+      "path_in_repo": "bronze/geo/GSE86831/GSE86831_RAW.tar",
+      "size_bytes": 390850560,
+      "sha256": "eaa4d4d7ea11392961abd8d5d1a2c7022e553d59aae7aef6868c3ad98d474e00"
+    },
+    "GSE92577": {
+      "release_id": "2026-12-09-methylation-originals-wave4",
+      "manifest_sha256": "107634c1797d06085b57c0394b6e03f85e8d01f9e50141c1ae96a665839e0c39",
+      "path_in_repo": "bronze/geo/GSE92577/GSE92577_RAW.tar",
+      "size_bytes": 293478400,
+      "sha256": "6f26490cb86285f7ccb6dff6c26becfb88b4fc030914fd331f1da8290c82c33d"
+    },
+    "GSE92579": {
+      "release_id": "2026-12-09-methylation-originals-wave4",
+      "manifest_sha256": "107634c1797d06085b57c0394b6e03f85e8d01f9e50141c1ae96a665839e0c39",
+      "path_in_repo": "bronze/geo/GSE92579/GSE92579_RAW.tar",
+      "size_bytes": 534405120,
+      "sha256": "4e75e77a6121e9e96bf441be993ce41ddde0ef4c9657c387d2044f98fd42e0c2"
+    }
+  },
+  "milestone_scopes_reconciled": [
+    "T01.analysis_admission",
+    "T07.selected_contract",
+    "T07.technical_preprocessing",
+    "T07.protocol_freeze",
+    "T07.consumer_contract",
+    "T09.hf_publication"
+  ],
+  "scientific_state": {
+    "current_use_institutional_determination": "received",
+    "selected_candidates": 40,
+    "selected_study_counts": [
+      22,
+      18
+    ],
+    "selected_cohort_qc_executed": false,
+    "admitted_selected_candidates": 0,
+    "n1_version": "0.3",
+    "n1_frozen": false,
+    "production_m_consumer_qualified": false,
+    "disease_effects_fitted": false,
+    "full_dataset_acquisition_completed": false
+  },
+  "ownership": "Conductor/track Markdown paths owned by PR185 and PR188 are unchanged; existing JSON graph, source-disposition ledger and this receipt carry the bounded reconciliation.",
+  "evidence_urls": [
+    "https://github.com/edithatogo/rare-venomics/actions/runs/48307129016",
+    "https://github.com/edithatogo/rare-venomics/pull/181",
+    "https://github.com/edithatogo/rare-venomics/pull/187"
+  ],
+  "independent_review": {
+    "agent_role": "reconcile_audit",
+    "actual_independent_agent": true,
+    "reviewed_main": "bd60dde635b0332a26b45f8c09d43689d4352f67",
+    "scope": "Source disposition, registration and accepted technical versus pending scientific boundaries; actual artifact inspection."
+  }
+}

@@ -10,6 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import post_qc_design
 from post_qc_design import audit, design, main, receive
 
 
@@ -199,6 +200,15 @@ class PrivateReceiving(unittest.TestCase):
             self.assertNotIn("invented-", self.out.read_text())
             with self.assertRaises(FileExistsError):
                 self.run_receive()
+
+    def test_private_receipt_identifies_executed_receiver_and_runtime(self):
+        with patch.dict(os.environ, {"GITHUB_ACTIONS": "false"}):
+            result = self.run_receive()
+        self.assertEqual(
+            result["receiver"]["script_sha256"],
+            hashlib.sha256(Path(post_qc_design.__file__).read_bytes()).hexdigest(),
+        )
+        self.assertEqual(result["receiver"]["python_version"], sys.version.split()[0])
 
     def test_mismatched_receipt_bytes_and_path_rejected(self):
         with patch.dict(os.environ, {"GITHUB_ACTIONS": "false"}):
