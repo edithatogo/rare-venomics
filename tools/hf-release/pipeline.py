@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -23,6 +24,7 @@ from huggingface_hub.hf_api import RepoFile
 Record = dict[str, Any]
 MAX_RECORD = 2 * 1024 * 1024
 MAX_BUNDLE = 64 * 1024 * 1024
+SOURCE_DISK_RESERVE = 2_000_000_000
 TOP_OUTPUTS = {
     "config.json",
     "plan.json",
@@ -407,6 +409,27 @@ def publish_input(
             manifest_sha256=digest(release.content),
         )
         return result
+    source_disk_budget: Record | None = None
+    if fetch:
+        pending_sources: dict[Path, int] = {}
+        for obj in release.manifest["objects"]:
+            if obj["path_in_repo"] not in occupied and (
+                obj["kind"] == "source_archive" or obj["kind"] == "external_source"
+            ):
+                path = pub.local_path(data_root, obj["cache_path"])
+                if not path.exists():
+                    pending_sources[path] = max(pending_sources.get(path, 0), obj["size_bytes"])
+        if pending_sources:
+            data_root.mkdir(parents=True, exist_ok=True)
+            source_disk_budget = {
+                "pending_source_bytes": sum(pending_sources.values()),
+                "reserve_bytes": SOURCE_DISK_RESERVE,
+            }
+            result["source_disk_budget"] = source_disk_budget
+            free = shutil.disk_usage(data_root).free
+            source_disk_budget["free_bytes_before"] = free
+            if free < source_disk_budget["pending_source_bytes"] + SOURCE_DISK_RESERVE:
+                raise pub.ReleaseError("insufficient disk space for source download and reserve")
     payloads: list[pub.Payload] = []
     for obj, expected_object in zip(release.manifest["objects"], expected, strict=False):
         if expected_object.path_in_repo not in occupied and (
@@ -432,6 +455,13 @@ def publish_input(
         pub.commit_verified_payloads(
             write_api, pub.HUB_REPOSITORY, release.id, parent, additions, payloads, result
         )
+        if source_disk_budget is not None:
+            try:
+                source_disk_budget["free_bytes_after_publication"] = shutil.disk_usage(
+                    data_root
+                ).free
+            except OSError as exc:
+                source_disk_budget["after_measurement_error"] = type(exc).__name__
     return result
 
 

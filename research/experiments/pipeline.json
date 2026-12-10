@@ -195,6 +195,14 @@
       "owner_milestone": "T09.hf_publication",
       "consumer_stages": [],
       "mode": "publish"
+    },
+    {
+      "id": "2026-12-10-methylation-originals-wave5",
+      "manifest": "research/releases/2026-12-10-methylation-originals-wave5/manifest.json",
+      "manifest_sha256": "7c43a2934248eacb255aaebb42432e26c257a5458996380f1d4a50661ed93fb2",
+      "mode": "publish",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": []
     }
   ],
   "stages": [
@@ -582,7 +590,7 @@
         ],
         "model_rule": "No model weights, patients or runtime are selected by these draft baseline labels."
       },
-      "hold_reason": "Event/source bytes, clinical QC, institutional disposition, independent annotation and analysis-specific N1 are required. Published V01 aggregates are not event-level extraction inputs."
+      "hold_reason": "The institutional determination for current use is received. Actual event/source bytes with source-specific processing authority, clinical QC, independent annotation and analysis-specific N1 remain required. Published V01 aggregates are not event-level extraction inputs."
     },
     {
       "id": "V02Linkage",
