@@ -488,6 +488,7 @@ class TransportTests(unittest.TestCase):
         self.hub.seed({"README.md": b"unexpected notice"})
         with self.assertRaisesRegex(pub.ReleaseError, "preimage"):
             self.publish()
+
         self.assertEqual(self.hub.calls, [])
         self.hub.seed({"README.md": old})
         self.assertEqual(self.publish()["status"], "published_verified")
@@ -502,6 +503,150 @@ class TransportTests(unittest.TestCase):
         ):
             with self.subTest(changes=changes), self.assertRaises(pub.ReleaseError):
                 pub.validate_manifest({**self.manifest, "objects": [{**self.row, **changes}]})
+
+    def test_source_disk_budget_rejects_whole_release_before_any_fetch(self):
+        row = self.external()
+        self.manifest["objects"].append(
+            {
+                **row,
+                "cache_path": "external/second.tsv",
+                "local_path": "native-named/second.tsv",
+                "path_in_repo": "bronze/test/second.tsv",
+            }
+        )
+        self.sync()
+        required = 2 * len(self.data)
+        free = 2_000_000_000 + required - 1
+        receipt = {}
+        with (
+            patch("shutil.disk_usage", return_value=SimpleNamespace(free=free)) as usage,
+            patch.object(pub, "fetch_archive") as fetch,
+            self.assertRaisesRegex(pub.ReleaseError, "disk space"),
+        ):
+            self.publish(fetch=True, receipt=receipt)
+        self.assertEqual(
+            receipt["source_disk_budget"],
+            {
+                "pending_source_bytes": required,
+                "reserve_bytes": 2_000_000_000,
+                "free_bytes_before": free,
+            },
+        )
+        self.assertTrue(self.cache.is_dir())
+        usage.assert_called_once_with(self.cache)
+        fetch.assert_not_called()
+        self.assertEqual(self.hub.calls, [])
+
+    def test_source_disk_budget_counts_only_uncached_files_and_retains_them(self):
+        row = self.external()
+        cached = self.cache / row["cache_path"]
+        cached.parent.mkdir(parents=True)
+        cached.write_bytes(self.data)
+        second = {
+            **row,
+            "cache_path": "external/second.tsv",
+            "local_path": "native-named/second.tsv",
+            "path_in_repo": "bronze/test/second.tsv",
+        }
+        self.manifest["objects"].append(second)
+        self.sync()
+        original_fetch = pub.fetch_archive
+
+        def fetch(path, obj):
+            if path.exists():
+                return original_fetch(path, obj)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(self.data)
+
+        free = 2_000_000_000 + len(self.data)
+        with (
+            patch(
+                "shutil.disk_usage",
+                side_effect=[SimpleNamespace(free=free), SimpleNamespace(free=2_000_000_000)],
+            ) as usage,
+            patch.object(pub, "fetch_archive", side_effect=fetch),
+        ):
+            result = self.publish(fetch=True)
+        self.assertEqual(result["status"], "published_verified")
+        self.assertEqual(
+            result["source_disk_budget"],
+            {
+                "pending_source_bytes": len(self.data),
+                "reserve_bytes": 2_000_000_000,
+                "free_bytes_before": free,
+                "free_bytes_after_publication": 2_000_000_000,
+            },
+        )
+        self.assertEqual(usage.call_count, 2)
+        self.assertEqual(cached.read_bytes(), self.data)
+        self.assertEqual((self.cache / second["cache_path"]).read_bytes(), self.data)
+
+    def test_source_disk_budget_leaves_no_fetch_and_warm_paths_unchanged(self):
+        with patch("shutil.disk_usage", side_effect=AssertionError("unexpected disk query")):
+            metadata = self.publish(fetch=True, upload=False)
+            row = self.external()
+            path = self.cache / row["cache_path"]
+            path.parent.mkdir(parents=True)
+            path.write_bytes(self.data)
+            no_fetch = self.publish(upload=False)
+            cached = self.publish(fetch=True)
+            remote = self.publish(fetch=True)
+        for receipt in (metadata, no_fetch, cached, remote):
+            self.assertNotIn("source_disk_budget", receipt)
+        self.assertEqual(cached["status"], "published_verified")
+        self.assertEqual(remote["status"], "already_published_verified")
+        self.assertEqual(path.read_bytes(), self.data)
+
+    def test_source_disk_budget_retains_dry_run_and_failed_publication_cache(self):
+        row = self.external()
+
+        def fetch(path, _obj):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(self.data)
+
+        with (
+            patch(
+                "shutil.disk_usage",
+                return_value=SimpleNamespace(free=2_000_000_000 + len(self.data)),
+            ) as usage,
+            patch.object(pub, "fetch_archive", side_effect=fetch),
+        ):
+            result = self.publish(fetch=True, upload=False)
+            self.assertEqual(result["status"], "dry_run_verified")
+            self.assertNotIn("free_bytes_after_publication", result["source_disk_budget"])
+            self.assertEqual((self.cache / row["cache_path"]).read_bytes(), self.data)
+            self.assertEqual(self.hub.calls, [])
+            self.cache = self.work / "failed-publication-cache"
+            self.hub.conflict = True
+            receipt = {}
+            with self.assertRaisesRegex(pub.ReleaseError, "parent"):
+                self.publish(fetch=True, receipt=receipt)
+            self.assertNotIn("free_bytes_after_publication", receipt["source_disk_budget"])
+            self.assertEqual((self.cache / row["cache_path"]).read_bytes(), self.data)
+            self.assertEqual(usage.call_count, 2)
+
+    def test_post_publication_disk_measurement_failure_preserves_verified_result(self):
+        row = self.external()
+
+        def fetch(path, _obj):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(self.data)
+
+        with (
+            patch(
+                "shutil.disk_usage",
+                side_effect=[
+                    SimpleNamespace(free=2_000_000_000 + len(self.data)),
+                    OSError("disk measurement unavailable"),
+                ],
+            ),
+            patch.object(pub, "fetch_archive", side_effect=fetch),
+        ):
+            result = self.publish(fetch=True)
+        self.assertEqual(result["status"], "published_verified")
+        self.assertEqual(result["source_disk_budget"]["after_measurement_error"], "OSError")
+        self.assertNotIn("free_bytes_after_publication", result["source_disk_budget"])
+        self.assertEqual((self.cache / row["cache_path"]).read_bytes(), self.data)
 
     def test_small_non_lfs_download_checks_expected_size_hash_and_blob(self):
         row = self.external(zenodo=True)

@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-10",
+  "source_revision": "bd60dde635b0332a26b45f8c09d43689d4352f67",
+  "scope": "Four already byte-qualified public GEO originals for unchanged Bronze preservation; no new cohort metadata, linkage, scientific analysis or admission.",
+  "review_status": "prepared_for_independent_review_and_protected_receiving",
+  "existing_authority": "Owner-directed eligible maximalist original-byte acquisition/publication and received institutional determination for current use. No additional general institutional document or author-consent request is introduced.",
+  "source_evidence": [
+    {
+      "path": "research/qualification/bronze-methylation-receiving-2026-12-08.json",
+      "sha256": "a6d69aa2996285a3c932fccecd27737fed1b456b48b27ac6c6218ad63888063e"
+    },
+    {
+      "path": "research/qualification/bronze-platform-source-release-review-2026-12-09.json",
+      "sha256": "3cc0f331217597c2881bec2b7e0659b0320ff966d86ed0235e5e9cbe49e302d1"
+    },
+    {
+      "path": "research/qualification/remaining-methylation-originals-review-2026-12-08.json",
+      "sha256": "00637d43634c6e29d3f8ae46336285eb095dd564ec36fec4b55fd923c2de17d5"
+    },
+    {
+      "path": "research/qualification/bronze-originals-wave4-review-2026-12-09.json",
+      "sha256": "68a14be1e1169b434bec2014bb84d4ac339c2b341b07881b7529ce5d6c832290"
+    },
+    {
+      "path": "research/registries/dataset-rights.json",
+      "sha256": "d07604c04b5f027c1be78642b13cf15c444166828410815972a0b6e7226d0aff"
+    }
+  ],
+  "prior_acquisition": {
+    "run_id": 48029519236,
+    "candidate_revision": "755de5937de762aa70c1000befc4d5f9d268e7ab",
+    "merged_revision": "2bbf9da2e01233991cf78f79d067cff941b9c74e",
+    "verified_files": 33,
+    "verified_series": 20,
+    "source_bytes": 27825071893
+  },
+  "source_policy": {
+    "url": "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+    "reviewed_on": "2026-12-10",
+    "basis": "GEO supports public data use and distribution, subject to actual submitter/manufacturer intellectual-property conditions. Preserve original attribution and embedded notices; no universal licence or article-to-manufacturer licence extension. No contrary condition identified in the reviewed source-specific evidence.",
+    "retrieval_limits": "Direct policy open returned a browser-check page; the official indexed disclaimer and both series listings were separately retrieved. HEAD requests observed HTTP 200, exact Content-Length and no redirect for all four files, without downloading bodies. These observations do not replace full byte verification."
+  },
+  "source_specific_decisions": [
+    {
+      "accession": "GSE269416",
+      "selected_scope": "Public original RAW TAR: 580 IDAT members and one exact GPL21145 reference.",
+      "source_scope": "290 deposited assay records are distinct from the larger article cohort. Mixed source tissues and diagnoses are not admitted or pooled.",
+      "rights_basis": "Retained source-specific registry records affirmative public GEO distribution, no contrary notice, reported parent/guardian consent and approvals; article CC BY 4.0 is not assigned to vendor content. Preserve unchanged original public archive and source notices.",
+      "excluded_scope": "Separate normalized matrix, expanded source metadata, controlled/unpublished sequencing, photographs, added participant linkage and clinical interpretation."
+    },
+    {
+      "accession": "GSE132181",
+      "selected_scope": "Public original RAW TAR plus its two separately deposited numerical gzip matrices. TAR contains 784 IDAT members and one exact GPL21145 reference.",
+      "source_scope": "Source-described longitudinal birth/age-7 EPIC measurements from 196 children represented by 392 assays. Related assays are not independent participants.",
+      "rights_basis": "Explicit public GEO file listings and retained source-specific public distribution review. No contrary restriction identified. Article licence and specific consent wording are not newly inferred.",
+      "excluded_scope": "GSE132181_metadata.txt.gz, additional pairing/demographic/race/clinical crosswalks, derived predictions and scientific inference."
+    }
+  ],
+  "selected_files": 4,
+  "selected_source_bytes": 16214435631,
+  "files": [
+    {
+      "accession": "GSE269416",
+      "file": "GSE269416_RAW.tar",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE269nnn/GSE269416/suppl/GSE269416_RAW.tar",
+      "size_bytes": 4478484480,
+      "sha256": "a3b61f85a589acee644ca9c6f0a7f2c341124e31dea747906c51602e91133353",
+      "artifact_id": 16153612338,
+      "artifact_sha256": "7613d7cc4d1a1b97d87f23c09ec4ec77c822c65dbcbdad1294252926d2615099",
+      "format": {
+        "kind": "tar_headers_and_member_bounds_only",
+        "files": 581,
+        "idat": 580,
+        "coverage": 0,
+        "nested_gzip_crc_checked": false
+      },
+      "source_listing": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE269416",
+      "head_recheck": {
+        "observed_on": "2026-12-10",
+        "method": "HEAD",
+        "http_status": 200,
+        "redirected": false,
+        "content_length": 4478484480,
+        "body_downloaded": false,
+        "new_content_hash_claimed": false
+      },
+      "received_ancillary_identity": {
+        "artifact_id": 16173686535,
+        "artifact_sha256": "e272bfa9f40cead3f815fd409d23ec00aa056e9cf599057472da6af317543164",
+        "archive_sha256": "a3b61f85a589acee644ca9c6f0a7f2c341124e31dea747906c51602e91133353",
+        "archive_bytes": 4478484480,
+        "regular_members": 581,
+        "idat_members": 580,
+        "ancillary_hashes": [
+          "bcb11dc3de47b509864238ca2f2d24a505684624b4a18e362597756da6f3bea1"
+        ]
+      },
+      "preservation_decision": "eligible_unchanged_public_original_pending_protected_receiving",
+      "scientific_admission": false
+    },
+    {
+      "accession": "GSE132181",
+      "file": "GSE132181_RAW.tar",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132181/suppl/GSE132181_RAW.tar",
+      "size_bytes": 5923256320,
+      "sha256": "e3a273769ff0addc39c36e188ea1f5a2a3ac81c11cf7f81981baa737ef1059f8",
+      "artifact_id": 16153873292,
+      "artifact_sha256": "44cc629d9267964c14c0eddf7e5fca8142ae3c05b8b69c768d611deb16be8499",
+      "format": {
+        "kind": "tar_headers_and_member_bounds_only",
+        "files": 785,
+        "idat": 784,
+        "coverage": 0,
+        "nested_gzip_crc_checked": false
+      },
+      "source_listing": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE132181",
+      "head_recheck": {
+        "observed_on": "2026-12-10",
+        "method": "HEAD",
+        "http_status": 200,
+        "redirected": false,
+        "content_length": 5923256320,
+        "body_downloaded": false,
+        "new_content_hash_claimed": false
+      },
+      "received_ancillary_identity": {
+        "artifact_id": 16173975072,
+        "artifact_sha256": "09d9d879fa2869eab05231a0175a22a5842c6987dbb62aef7b20b931d5e88629",
+        "archive_sha256": "e3a273769ff0addc39c36e188ea1f5a2a3ac81c11cf7f81981baa737ef1059f8",
+        "archive_bytes": 5923256320,
+        "regular_members": 785,
+        "idat_members": 784,
+        "ancillary_hashes": [
+          "bcb11dc3de47b509864238ca2f2d24a505684624b4a18e362597756da6f3bea1"
+        ]
+      },
+      "preservation_decision": "eligible_unchanged_public_original_pending_protected_receiving",
+      "scientific_admission": false
+    },
+    {
+      "accession": "GSE132181",
+      "file": "GSE132181_BetaValues.csv.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132181/suppl/GSE132181_BetaValues.csv.gz",
+      "size_bytes": 2226632425,
+      "sha256": "0a2a77fc4cb9ef03c1840bf4c92d324a3d9b9dd7e231324857c448f9ec39ad78",
+      "artifact_id": 16153873292,
+      "artifact_sha256": "44cc629d9267964c14c0eddf7e5fca8142ae3c05b8b69c768d611deb16be8499",
+      "format": {
+        "kind": "complete_gzip_crc",
+        "rows_inspected": false
+      },
+      "source_listing": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE132181",
+      "head_recheck": {
+        "observed_on": "2026-12-10",
+        "method": "HEAD",
+        "http_status": 200,
+        "redirected": false,
+        "content_length": 2226632425,
+        "body_downloaded": false,
+        "new_content_hash_claimed": false
+      },
+      "preservation_decision": "eligible_unchanged_public_original_pending_protected_receiving",
+      "scientific_admission": false
+    },
+    {
+      "accession": "GSE132181",
+      "file": "GSE132181_MethUnmeth.csv.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132181/suppl/GSE132181_MethUnmeth.csv.gz",
+      "size_bytes": 3586062406,
+      "sha256": "aebbf47ffba26895d56e09ff3e84a08f410a2b1aaf56cde4d9881224c027b9df",
+      "artifact_id": 16153873292,
+      "artifact_sha256": "44cc629d9267964c14c0eddf7e5fca8142ae3c05b8b69c768d611deb16be8499",
+      "format": {
+        "kind": "complete_gzip_crc",
+        "rows_inspected": false
+      },
+      "source_listing": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE132181",
+      "head_recheck": {
+        "observed_on": "2026-12-10",
+        "method": "HEAD",
+        "http_status": 200,
+        "redirected": false,
+        "content_length": 3586062406,
+        "body_downloaded": false,
+        "new_content_hash_claimed": false
+      },
+      "preservation_decision": "eligible_unchanged_public_original_pending_protected_receiving",
+      "scientific_admission": false
+    }
+  ],
+  "platform_reference_identity": {
+    "platform": "GPL21145",
+    "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL21nnn/GPL21145/suppl/GPL21145_MethylationEPIC_15073387_v-1-0.csv.gz",
+    "size_bytes": 169013044,
+    "sha256": "bcb11dc3de47b509864238ca2f2d24a505684624b4a18e362597756da6f3bea1",
+    "comparison_run_id": 48080638529,
+    "comparison_artifact_id": 16177121388,
+    "comparison_artifact_sha256": "76b5aef6170a5136792deaae585bf92384dadf1463e178cdab023f3ce6434373",
+    "decision": "Reuse the received exact content match for both embedded ancillary objects. Preserve each complete archive and original notices; no new platform download or separate manufacturer-only mirror."
+  },
+  "resource_plan": {
+    "route": "Existing free standard ubuntu-24.04 hosted-pipeline in publish-hf.yml, protected main, successful exact-main Strict and existing Trusted Publisher identity.",
+    "implementation_observed": "publisher.py streams 8 MiB blocks, rejects redirects/non-200/oversize/hash mismatch and exclusively creates final cache files. Finalization hard-links then unlinks .part, without another full-file copy. pipeline.py fetches all missing objects for one release before commit and retains cache across releases.",
+    "all_at_once_source_bytes": 16214435631,
+    "all_at_once_activation": "Do not activate all three releases together with the unchanged retained-cache implementation. Nominal 14 GB hosted disk is not evidence that 16.214 GB of cumulative source cache plus environment fits.",
+    "phases": [
+      {
+        "release_id": "2026-12-10-methylation-originals-wave5",
+        "files": [
+          "GSE269416_RAW.tar"
+        ],
+        "source_bytes": 4478484480,
+        "minimum_proposed_free_bytes_after_setup": 6478484480
+      },
+      {
+        "release_id": "2026-12-10-methylation-originals-wave6",
+        "files": [
+          "GSE132181_RAW.tar"
+        ],
+        "source_bytes": 5923256320,
+        "minimum_proposed_free_bytes_after_setup": 7923256320
+      },
+      {
+        "release_id": "2026-12-10-methylation-matrices-wave7",
+        "files": [
+          "GSE132181_BetaValues.csv.gz",
+          "GSE132181_MethUnmeth.csv.gz"
+        ],
+        "source_bytes": 5812694831,
+        "minimum_proposed_free_bytes_after_setup": 7812694831
+      }
+    ],
+    "activation_order": "With unchanged publisher cache retention, receive and immutably publish one phase before registering the next; existing remote-verified objects are not fetched on the next fresh runner.",
+    "reserve_bytes": 2000000000,
+    "reserve_interpretation": "Proposed operational free-space reserve after environment setup, not a measured upper bound on SDK cache. Actual free space, cache footprint and duration must be observed; do not claim fit from this arithmetic alone.",
+    "run_timeout_minutes": 90,
+    "source_fetch_socket_timeout_seconds": 90,
+    "total_transfer_bound": "Inherited 90-minute hosted job timeout; no new throughput or whole-file transfer time is claimed.",
+    "cleanup_alternative": "For a single protected increment, first qualify an explicit option that discards only newly fetched cache files after their own release passes actual immutable remote verification. Preserve pre-existing caches, failed uploads/verification and dry-run inputs. Add a measured free-space guard and retain per-release receipts.",
+    "public_evidence": "Aggregate receipts only; no signal rows, archive members, private cohort selection or raw data in Actions evidence artifacts."
+  },
+  "required_user_permissions_missing": [],
+  "required_technical_receiving": [
+    "Independent exact-candidate review",
+    "Current-base native-hook/full Strict/provider gates",
+    "Two literal matrix URLs accepted by the existing external-source allowlist with focused tests",
+    "Measured free-space and source-cache bounds before large transfer",
+    "Actual protected-main publication and immutable object verification with failed outcomes retained"
+  ],
+  "unselected_vendor_only_accessions": [
+    "GSE27097",
+    "GSE83334",
+    "GSE152427"
+  ],
+  "publication_verified": false,
+  "scientific_admission": false,
+  "N1_frozen": false,
+  "disease_effects_estimated": false
+}

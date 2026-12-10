@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "qualification_date": "2026-12-10",
+  "status": "local_python_checks_passed_full_strict_environment_blocked",
+  "scope": "Minimal per-release free-space guard and receipt before missing source fetch; no cleanup, source bulk download, workflow change or remote mutation",
+  "source_revision": "985cd311cbeca72ede592275b3ede97a5ab07803",
+  "publisher_baseline_revision": "bd60dde635b0332a26b45f8c09d43689d4352f67",
+  "python": "3.15.2",
+  "dependency_environment": "Reused root pinned tools/hf-release/.venv via local symlink; no dependency lock edits",
+  "changed_files": [
+    {
+      "path": "tools/hf-release/pipeline.py",
+      "size_bytes": 37526,
+      "sha256": "4d07db35868e4705cfa4cde78b62bce3a50b51301c5826b4e4a3931aed60090f"
+    },
+    {
+      "path": "tools/hf-release/tests/test_pipeline.py",
+      "size_bytes": 56516,
+      "sha256": "010831163571283feccafacfea734cc2e830e8bde54c09d280eb54b631a66ce4"
+    }
+  ],
+  "patch": {
+    "path": "disk-budget.patch",
+    "size_bytes": 9810,
+    "sha256": "fc105201b0362ee2e75a71c37bfb20af23e49a999e309a406c5495f3595df4fd"
+  },
+  "behavior": {
+    "reserve_bytes": 2000000000,
+    "pending_source_bytes": "Sum of remotely missing, locally uncached source files; validated cache paths counted once",
+    "measurement": "shutil.disk_usage of actual data_root volume before any source transfer",
+    "insufficient_space": "Raises existing ReleaseError before source fetch or Hub commit; retains pending bytes, reserve, and measured free bytes in result",
+    "successful_publication": "Records free_bytes_after_publication only after existing immutable remote verification succeeds; OSError records its type without changing actual publication status",
+    "unchanged_contracts": [
+      "metadata-only and no-fetch paths",
+      "warm local cache and already-published replay",
+      "cache retention after dry run or failed publication",
+      "safe local paths, exact byte verification and no-overwrite behavior"
+    ],
+    "peak_sdk_bound_claimed": false
+  },
+  "red": {
+    "tests": 5,
+    "failures": 1,
+    "errors": 3,
+    "expected_missing_behavior_observed": true
+  },
+  "green": {
+    "focused_tests": 5,
+    "focused_passed": 5,
+    "final_publisher_tests": 103,
+    "final_publisher_passed": 103,
+    "pyright_errors": 0,
+    "pyright_warnings": 0,
+    "ruff_lint": "passed",
+    "ruff_format": "passed",
+    "contracts": "passed",
+    "python_advisories": "passed",
+    "python_changed_code_diff_cover": {
+      "comparison_revision": "985cd311cbeca72ede592275b3ede97a5ab07803",
+      "reported_lines": 23,
+      "missing_lines": 0,
+      "percent": 100,
+      "branch_coverage_flag": true,
+      "scope": "Python-only focused evidence; not the full repository patch-coverage gate"
+    }
+  },
+  "full_strict": {
+    "baseline_status": "failed",
+    "after_status": "failed",
+    "same_failed_check_names_and_exit_codes": true,
+    "failed_checks": {
+      "rust-version": 127,
+      "cargo-llvm-cov-version": 127,
+      "cargo-audit-version": 127,
+      "gitleaks-version": 127,
+      "actionlint-version": 127,
+      "workflow-lint": 127,
+      "rust-format": 127,
+      "rust-clippy": 127,
+      "rust-test-debug": 127,
+      "rust-test-release": 127,
+      "rust-doctests": 127,
+      "rust-docs": 127,
+      "sesame-rust-format": 127,
+      "sesame-rust-clippy": 127,
+      "sesame-rust-test-debug": 127,
+      "sesame-rust-test-release": 127,
+      "sesame-rust-doctests": 127,
+      "sesame-rust-docs": 127,
+      "harness-tests": 1,
+      "limma-consumer-contract": 1,
+      "rust-coverage": 127,
+      "rust-advisories": 127,
+      "rust-coverage-xml": 127,
+      "sesame-rust-coverage": 127,
+      "sesame-rust-advisories": 127,
+      "sesame-rust-coverage-xml": 127,
+      "sesame-rust-dependency-inventory": 127,
+      "patch-coverage": 1,
+      "rust-dependency-inventory": 127,
+      "source-secrets": 127,
+      "history-secrets": 127,
+      "artifact-rust-lcov.info": 1,
+      "artifact-rust-coverage.xml": 1,
+      "artifact-sesame-rust-lcov.info": 1,
+      "artifact-sesame-rust-coverage.xml": 1
+    },
+    "harness_tests": {
+      "ran": 387,
+      "failures": 1,
+      "specific_failure": "test_history_gate_detects_a_merge_only_secret_after_its_removal requires unavailable gitleaks; actual command exit127"
+    },
+    "limma_contract_error": "FileNotFoundError: cargo unavailable",
+    "patch_coverage_error": "Required Rust coverage XML unavailable",
+    "passed_full_strict": false
+  },
+  "native_hooks": {
+    "installation_attempt_exit_code": 2,
+    "installation_status": "not_installed",
+    "missing_arguments": [
+      "--privacy-root",
+      "--privacy-python",
+      "--gitleaks"
+    ],
+    "actual_installed_hook_pass_claimed": false,
+    "hosted_gate_still_required": true
+  },
+  "ownership_check": {
+    "pr": 185,
+    "head_revision": "bc8f323be21203dcac06cdbe977e0e80d29eb26b",
+    "changed_paths_checked": 133,
+    "workflow_owned_by_pr185": ".github/workflows/publish-hf.yml",
+    "pipeline_or_publisher_or_publisher_tests_overlap": false,
+    "remote_branch_edited": false
+  },
+  "independent_review": {
+    "status": "passed_no_blocking_findings",
+    "reviewer": "design_review",
+    "scope": "Exact final source hashes; source/cache/failure/receipt contracts and focused tests",
+    "reviewed_pipeline_sha256": "4d07db35868e4705cfa4cde78b62bce3a50b51301c5826b4e4a3931aed60090f",
+    "reviewed_test_sha256": "010831163571283feccafacfea734cc2e830e8bde54c09d280eb54b631a66ce4",
+    "independent_focused_tests": 5,
+    "independent_focused_passed": 5,
+    "independent_seconds": 0.03,
+    "proposal_NOTICE_and_retained_payload_pins": "Independently match all three regenerated releases; prior link finding resolved",
+    "remaining_gate": "Existing hosted full Strict and installed-hook qualification still required"
+  },
+  "evidence_files": [
+    {
+      "path": "preflight-baseline.log",
+      "sha256": "85ff7255533f6c17504b4835485675b7af71b49f7d4a93935b10c7bb5514eb63"
+    },
+    {
+      "path": "preflight-baseline-receipt.json",
+      "sha256": "ece33d7b3f987682c51803bb78e1b4807879c1829938e43d37c9f5370133a27c"
+    },
+    {
+      "path": "preflight-red.log",
+      "sha256": "5e7ffaa27c951a6254ef8230703692f84e860a8b8d16f64f33186b85dae65bec"
+    },
+    {
+      "path": "preflight-green.log",
+      "sha256": "6cd2a7863d10eecbfde274c5ba235ccf5b9b12cb04f5c245b825d0719b17a6aa"
+    },
+    {
+      "path": "preflight-after.log",
+      "sha256": "85ff7255533f6c17504b4835485675b7af71b49f7d4a93935b10c7bb5514eb63"
+    },
+    {
+      "path": "preflight-after-receipt.json",
+      "sha256": "2e5a3fe6f98486ecb017058ff8aad90638f6139153095bb656fae403e64e1e61"
+    },
+    {
+      "path": "preflight-python-patch-coverage.log",
+      "sha256": "48d7ba5e13d1e1df6fe3a6a287d2f7685715413a66349185f1106ae1230618e7"
+    }
+  ],
+  "publication_claimed": false,
+  "scientific_admission_claimed": false,
+  "committed": false
+}

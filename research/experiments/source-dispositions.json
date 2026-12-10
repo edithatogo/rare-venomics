@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "record_type": "source_artifact_dispositions",
-  "source_revision": "bd60dde635b0332a26b45f8c09d43689d4352f67",
+  "source_revision": "1e5a69bf63b6ec3cd36975b0fcd0a9a714f59e65",
   "purpose": "Finite object/publication decisions for the reviewed engineering pipeline, not a second scientific readiness or licence registry.",
   "rights_registry": {
     "path": "research/registries/dataset-rights.json",
@@ -11,6 +11,7 @@
   "readiness_source": "conductor/dependencies.json",
   "execution_plan": "research/experiments/pipeline.json",
   "interpretation": [
+    "10 December owner confirmation: research-use rights are resolved for all 29 accessions in the pinned rights register. See research/qualification/t00-rights-reconciliation-2026-12-10.json. Historical source-level licence assessments, exact artifact distribution decisions, file receipt and scientific admission remain distinct.",
     "Publication selection, actual byte receipt, immutable Hub read-back and scientific admission are separate evidence.",
     "Registered publish is an authorised planned action, not an assertion that upload already succeeded. Runtime receipts record the observed outcome.",
     "Registered reuse binds a known immutable public snapshot; generated analysis outputs have role output and cannot create an input-release registration.",
@@ -153,6 +154,12 @@
       "id": "2026-12-09-native-method-diagnostics",
       "manifest": "research/releases/2026-12-09-native-method-diagnostics/manifest.json",
       "manifest_sha256": "4d22fddd313fe21fb07f66dfd3d1a378cc0a0f5515197ae07cb2a34a5c87b7f7",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-10-methylation-originals-wave5",
+      "manifest": "research/releases/2026-12-10-methylation-originals-wave5/manifest.json",
+      "manifest_sha256": "7c43a2934248eacb255aaebb42432e26c257a5458996380f1d4a50661ed93fb2",
       "mode": "publish"
     }
   ],
@@ -352,7 +359,7 @@
     },
     {
       "accession": "GSE221644",
-      "source_context": "Aicardi-Goutières PBMC EPIC",
+      "source_context": "Aicardi-Gouti\u00e8res PBMC EPIC",
       "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE221644",
       "rights_registry_pointer": "/datasets/11",
       "metadata_release": "2026-11-22-metadata-subset",
@@ -376,9 +383,10 @@
       "metadata_release": "2026-11-22-metadata-subset",
       "metadata_scope": "Allowlisted public factual catalogue projection only",
       "originals": {
-        "selection": "conditional_source_linked",
-        "release_id": null,
-        "reason": "GEO public-data policy supports a source-bound release with actual file notices. The bounded current plan retains source links; a new mirror needs exact required objects, full hashes and the applicable object-specific disclosure decision, not a new blanket author-consent requirement."
+        "selection": "registered_publish",
+        "release_id": "2026-12-10-methylation-originals-wave5",
+        "reason": "The exact unchanged public original archive is selected after source-specific review and prior full-byte verification. Protected current-main acquisition and immutable remote publication are pending; no added participant linkage or scientific admission.",
+        "source_review": "research/qualification/bronze-large-originals-review-2026-12-10.json"
       },
       "scientific_readiness_milestones": [
         "T01.analysis_admission",
@@ -981,7 +989,7 @@
       "source_id": "V01_clinical_event_or_narrative_sources",
       "artifact_scope": "Human event-level data or patient narratives",
       "release_selection": "held_source_access_and_admission",
-      "reason": "Public metadata/aggregate publication does not provide these bytes or their processing/disclosure permission. Source access, clinical QC, institutional disposition and independently annotated method/N1 must be satisfied for the concrete workload.",
+      "reason": "The institutional determination for current use is received. Public metadata/aggregate publication does not provide the selected clinical-event bytes or source-specific processing/disclosure authority. Actual source access, clinical QC, independent annotation and method/N1 evidence remain required for the concrete workload.",
       "source_evidence": [
         {
           "path": "conductor/tracks/v01-toxinology/acquisition.md"
@@ -1246,6 +1254,28 @@
       "aggregate_projections": 1,
       "aggregate_projection_bytes": 2894,
       "publication_evidence": "research/qualification/acquisition-admission-reconciliation-2026-12-10.json"
+    },
+    {
+      "source_id": "Methylation_originals_wave5",
+      "artifact_scope": "One exact unchanged public GSE269416 original EPIC measurement-bearing archive",
+      "release_selection": "registered_publish",
+      "reason": "Source-specific rights, original byte identity and exact embedded platform reference received. This first of three serial source increments is registered; actual protected acquisition and immutable publication remain pending.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/bronze-large-originals-review-2026-12-10.json",
+          "sha256": "1c95ba86ea4e2cf8627cd7a19f34b3dd875b1e71f6cb2c02c461593d3b0c70c4"
+        },
+        {
+          "path": "research/releases/2026-12-10-methylation-originals-wave5/NOTICE.md"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission"
+      ],
+      "registered_release": "2026-12-10-methylation-originals-wave5",
+      "original_files": 1,
+      "original_bytes": 4478484480,
+      "scientific_admission": false
     }
   ],
   "publication_receipt": "research/qualification/acquisition-admission-2026-12-08/receipt.json",
