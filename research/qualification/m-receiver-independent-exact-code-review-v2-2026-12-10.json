@@ -1,0 +1,286 @@
+{
+  "adversarial_findings": [
+    {
+      "challenge": "Scope metadata alone prevents direct private fitting.",
+      "disposition": "resolved",
+      "result": "Falsified in the retained pre-fix native RED. Exact sample-axis guard now rejects before limma; GREEN and unchanged synthetic harness support repair."
+    },
+    {
+      "challenge": "Excluded or held rows can disappear during assembly, leaving an apparently ready family.",
+      "disposition": "resolved",
+      "result": "Source/audit binding covers all 40 decisions; any hold prevents assembly and all native attempts are validated including exclusions. Strict per-stream zip and fixed denominator reject silent omissions."
+    },
+    {
+      "challenge": "A parser/assembler can normalize M tokens, drop NA rows or recode missing design levels.",
+      "disposition": "resolved",
+      "result": "Literal row[4] copies preserve signed-zero/NA tokens; full denominator remains. Native tests compare exact invented matrices/families and retain fixed-column rank loss under missingness."
+    },
+    {
+      "challenge": "Invented qualification constitutes actual scientific admission.",
+      "disposition": "resolved",
+      "result": "All qualification inputs are explicitly invented/reference and all admission flags remain false; actual assembly is not claimed."
+    }
+  ],
+  "attempted_falsification": {
+    "implementer_executed": "Bound to the retained test artifacts listed in evidence; not represented as reviewer reruns.",
+    "reviewer_executed": [
+      "Read and traced the actual no-fit entry and direct-fit guard in source.",
+      "Compared all six file SHA256/Git blobs with the owner identity record.",
+      "Checked strict axis and literal-token loops, before/after source pins, all-attempt validation and fail/interrupt retention.",
+      "Read actual owner RED/GREEN, native full-harness, invented roundtrip/full-width and failed local Strict evidence."
+    ],
+    "reviewer_not_executed": [
+      "No repeated numerical suite, native execution, real M assembly, effect model or source-role join."
+    ]
+  },
+  "candidate_revision": {
+    "base": "1e5a69bf63b6ec3cd36975b0fcd0a9a714f59e65",
+    "files": [
+      {
+        "bytes": 11081,
+        "git_blob": "612f56380945883613cf5ee5098cb7031eecade1",
+        "path": "scripts/post_qc_design.py",
+        "sha256": "b9bbad7e63a77db15f498d73ea1cc3ecadfe8b654e2c7c140ec0b40f478d78d9"
+      },
+      {
+        "bytes": 11131,
+        "git_blob": "08532a72990bd624c3ca5ae93f57d8d992cc5cf3",
+        "path": "scripts/tests/test_post_qc_design.py",
+        "sha256": "9dfb3c0c5a34316c50305925a8f1b194e45abd3c4f34f00315c5abe7392c8d5b"
+      },
+      {
+        "bytes": 15854,
+        "git_blob": "dd357f7bfb4028d858e6ade39208bf8bce612bcd",
+        "path": "scripts/native_named_consumer.R",
+        "sha256": "561225ad5da4b1c3ff72c39977fd69da1defcb4c747b3364cdad2af2e2f1c9de"
+      },
+      {
+        "bytes": 25787,
+        "git_blob": "71a7a0c12fee6cf2ef7852c57917357fea6cee72",
+        "path": "scripts/tests/test_native_named_consumer.R",
+        "sha256": "2d4c8a62cfeff77fd78e8061deb500caf8f44eb6eef0b446fb2764a8900d5111"
+      },
+      {
+        "bytes": 14902,
+        "git_blob": "a11f22b8579423377777022a40ac1a19d39afb23",
+        "path": "scripts/cohort_m_receive.py",
+        "sha256": "667ed66e09ec9f2abd40a51870fad8f8e76dca2ca397f207a8ecbbd4aeefd25b"
+      },
+      {
+        "bytes": 16724,
+        "git_blob": "8974de5f199ec3050e03038ba6a3269fd37b01ca",
+        "path": "scripts/tests/test_cohort_m_receive.py",
+        "sha256": "3c9eb45e2a98448636b7f592b56a4a3aac0aadbf6ea9ff6dbca686289e79f5b6"
+      }
+    ],
+    "patch_sha256": "d686889085d1357644e2b8bf9a491b3e33230e33e8638272086ededcec2d1fa4",
+    "uncommitted_six_file_candidate": true
+  },
+  "decision": {
+    "actual_private_assembly": "not executed by this reviewer; unresolved assay/design holds remain effective",
+    "code_review": "accepted_for_root_integration",
+    "disease_effects_fitted": false,
+    "existing_hosted_and_hook_gates": "still required; not claimed received by this review",
+    "material_blocking_findings_remaining": 0,
+    "n1_frozen": false,
+    "sample_admission": false,
+    "scientific_admission": false
+  },
+  "decision_impact": "The exact six-file candidate is independently reviewed and ready for root integration under existing gates. The earlier private fit-boundary defect is repaired. Actual unresolved assay/design holds remain in force; this adds no scientific or institutional waiver.",
+  "evidence": [
+    {
+      "bytes": 4371,
+      "executed_by": "/root/capability_audit",
+      "name": "m-receiver-python-green.log",
+      "reviewer_inspection": "read retained evidence; not a reviewer rerun",
+      "sha256": "7087810150410119954136ec269954d7e6fb25e95a89268efb4080d3f3fc544f"
+    },
+    {
+      "bytes": 257,
+      "executed_by": "/root/capability_audit",
+      "name": "m-receiver-native-red.log",
+      "reviewer_inspection": "read retained evidence; not a reviewer rerun",
+      "sha256": "7e42c7af618a2f44db0bc37c6bddc1da67f8ebb44f95e1e445a51b624f9234d2"
+    },
+    {
+      "bytes": 110,
+      "executed_by": "/root/capability_audit",
+      "name": "m-receiver-native-green.log",
+      "reviewer_inspection": "read retained evidence; not a reviewer rerun",
+      "sha256": "1e22e6a8c346445eda8888f7ce1ec62d1af9c4a0908595ce3919c3fdc041a21c"
+    },
+    {
+      "bytes": 921,
+      "executed_by": "/root/capability_audit",
+      "name": "m-receiver-native-full.log",
+      "reviewer_inspection": "read retained evidence; not a reviewer rerun",
+      "sha256": "3a602ac97012070cbf755f46785f742f5e6ead8a925b0673ca496b79ce7bb484"
+    },
+    {
+      "bytes": 941,
+      "executed_by": "/root/capability_audit",
+      "name": "m-receiver-invented-roundtrip.json",
+      "reviewer_inspection": "read retained evidence; not a reviewer rerun",
+      "sha256": "43ebf62638d12ced621605fd18cc800a356c3d53814d250dbfc84fb445c81f2e"
+    },
+    {
+      "bytes": 2290,
+      "executed_by": "/root/capability_audit",
+      "name": "m-receiver-full-width.json",
+      "reviewer_inspection": "read retained evidence; not a reviewer rerun",
+      "sha256": "d8f2a1759db3767d1aa2332c00a2abff6cfc2134ae7c41cd03c14c44bd4b1b36"
+    },
+    {
+      "bytes": 1496,
+      "executed_by": "/root/capability_audit",
+      "name": "m-receiver-focused-diff-coverage.json",
+      "reviewer_inspection": "read retained evidence; not a reviewer rerun",
+      "sha256": "5c229085a6b37fe21d5ddcd6c991f8bc504e3a46e99738a2fc690ec39adce5fe"
+    },
+    {
+      "bytes": 65904,
+      "executed_by": "/root/capability_audit",
+      "name": "m-receiver-final-harness-tests.log",
+      "reviewer_inspection": "read retained evidence; not a reviewer rerun",
+      "sha256": "3e2301f6169e140c3277819ceec273a5309bef7cf9e1315140d2426de9652299"
+    },
+    {
+      "bytes": 24038,
+      "executed_by": "/root/capability_audit",
+      "name": "m-receiver-final-publisher-tests.log",
+      "reviewer_inspection": "read retained evidence; not a reviewer rerun",
+      "sha256": "52b9fe654bcb6475029d9e49bbaa56a3b3d3d5b3c19c2abdfbcae3627ddc3323"
+    },
+    {
+      "bytes": 20636,
+      "executed_by": "/root/capability_audit",
+      "name": "m-receiver-strict-after-receipt.json",
+      "reviewer_inspection": "read retained evidence; not a reviewer rerun",
+      "sha256": "cbdf155a122d3d7f31a9491206be112f4192583aca3ebb108be5234fe9a7a88e"
+    },
+    {
+      "bytes": 27351,
+      "executed_by": "/root/capability_audit",
+      "name": "m-receiver-agentic-review-v2-2026-12-10.json",
+      "reviewer_inspection": "read retained evidence; not a reviewer rerun",
+      "sha256": "c7eb771053a9370259d256b636a698e69f9a8e3372708f962429fae6c8d53577"
+    }
+  ],
+  "execution_mode": "One actual independent agent context reviewed the six fixed source/test files and retained implementer evidence. Earlier preimplementation fit-boundary challenge and current final review are from the same context, not separate reviewers.",
+  "findings": [
+    {
+      "claim_or_check": "Private candidate matrices must reject before entering a numerical fit.",
+      "evidence": [
+        "scripts/native_named_consumer.R:166-177",
+        "scripts/tests/test_native_named_consumer.R:21-28",
+        "m-receiver-native-red.log",
+        "m-receiver-native-green.log",
+        "m-receiver-native-full.log"
+      ],
+      "id": "M01",
+      "interpretation": "The original material boundary finding is repaired on the exact native source blob. This prevents accidental private use through the accepted API; it is not an information-security or tamper-proof control.",
+      "observation": "The earlier bare-matrix fitting boundary could reach limma with private-shaped sample axes. The candidate now validates synthetic sample axes in both Y columns and X rows before limma::lmFit. The retained traced RED reached limma; GREEN rejects first; existing synthetic region fits remain supported because feature-row names are not constrained to synthetic CpGs.",
+      "recommended_action": "Retain the explicit fit guard and trace regression test.",
+      "role_id": "R05",
+      "severity": "blocking",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Bind all selected assays, decisions, source bytes, producer and post-QC design before assembly.",
+      "evidence": [
+        "scripts/cohort_m_receive.py:172-245",
+        "scripts/cohort_m_receive.py:300-318",
+        "scripts/post_qc_design.py:188-232",
+        "scripts/tests/test_cohort_m_receive.py"
+      ],
+      "id": "M02",
+      "interpretation": "Declared exclusions cannot silently skip original output receiving, and stale or altered decisions/designs cannot produce an accepted bundle. The current assay holds do not become automatic exclusions or retentions.",
+      "observation": "The wrapper reuses existing input/audit rules, requires exact QC producer hashes, exact source/adjudication/design input pins and design-receiver script identity, rejects any held study and unsupported model/arm domain, receives all native attempts including excluded assays, and rechecks inputs/outputs/source after execution.",
+      "recommended_action": "Use only a genuinely ready receipt from the exact deployed design helper when actual assembly is later authorized by existing evidence.",
+      "role_id": "R05",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Preserve categorical coding, fixed design columns and complete feature/missingness family.",
+      "evidence": [
+        "scripts/post_qc_design.py:43-90",
+        "scripts/cohort_m_receive.py:54-115",
+        "scripts/native_named_consumer.R:119-164",
+        "scripts/tests/test_post_qc_design.py"
+      ],
+      "id": "M03",
+      "interpretation": "No new sample-level 95% M threshold, imputation, M recomputation, feature filtering or rank repair is introduced. Native family masks remain reports and do not freeze selection.",
+      "observation": "The shared helper returns the same observed-level coding and exact-rank summary as before. The assembler copies literal native M/NA tokens by strict ordered CpG identity across the pinned native hg38 coordinates and every selected stream. It writes all fixed-denominator rows. The native audit retains the existing complete-case primary, 80%-per-arm sensitivity, fixed-column rank and residual-df rules, with at least two samples per arm at reader entry.",
+      "recommended_action": "Preserve complete audit rows and existing downstream family/protocol gates.",
+      "role_id": "R04",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Keep the private candidate path validation-only with retained attempts and explicit scope.",
+      "evidence": [
+        "scripts/native_named_consumer.R:110-164",
+        "scripts/native_named_consumer.R:299-330",
+        "scripts/cohort_m_receive.py:164-168",
+        "scripts/cohort_m_receive.py:224-335",
+        "scripts/tests/test_native_named_consumer.R"
+      ],
+      "id": "M04",
+      "interpretation": "The increment is assembly/validation capability and does not admit actual cohort science. Scope assertions and no-fit tests match that claim.",
+      "observation": "The existing public read/family functions retain synthetic_only defaults. Private candidate entry requires explicit scope, CpG IDs and bounded opaque sample axes; it only reads and audits, calls no fit/common-region/E3 function, and reports all admission/fitting/N1 flags false. Python routes outputs below ignored data/silver with private files/directories, exclusive writes and failed/interrupted attempt receipts.",
+      "recommended_action": "Do not present invented qualification or input-validation status as actual cohort or scientific admission.",
+      "role_id": "R06",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "State test evidence and remaining integration gates honestly.",
+      "evidence": [
+        "m-receiver-python-green.log",
+        "m-receiver-native-red.log",
+        "m-receiver-native-green.log",
+        "m-receiver-native-full.log",
+        "m-receiver-invented-roundtrip.json",
+        "m-receiver-full-width.json",
+        "m-receiver-focused-diff-coverage.json",
+        "m-receiver-final-harness-tests.log",
+        "m-receiver-final-publisher-tests.log",
+        "m-receiver-strict-after-receipt.json",
+        "m-receiver-agentic-review-v2-2026-12-10.json"
+      ],
+      "id": "M05",
+      "interpretation": "These are actual bounded engineering observations, inspected independently but not rerun by this reviewer. They do not replace root exact-candidate hosted/hook qualification or actual-scale cohort resource/measurement receiving.",
+      "observation": "Retained implementer evidence shows 26 focused Python tests pass; new native guard/audit and full existing native harness pass; real invented Python-to-R roundtrip passes; 408,966 x 8 invented assembly/native audit preserves all rows and 40 NA tokens. Changed-line coverage is 171/185 (92.43%). Full local Strict remains failed; the local 400-test harness has one missing-scanner failure, and the base checkout publisher suite passes 98 tests.",
+      "recommended_action": "Integrate under existing exact hosted and installed-hook gates; retain all failed local attempts.",
+      "role_id": "R06",
+      "severity": "observation",
+      "status": "resolved"
+    }
+  ],
+  "limitations": [
+    "The reviewer inspected retained owner-executed tests rather than repeating them. No new tests or source edits were performed.",
+    "The native candidate-output Python receiver binds the audit bytes and declared dimensions to the exact native producer; it does not independently recompute each native rank/family decision. Actual downstream receiving must not confuse byte identity with an independent numerical implementation.",
+    "The 408,966-row invented qualification uses eight samples and does not measure isolated R process-tree peak memory. Existing larger native qualification remains separate; no new actual cohort resource claim is made.",
+    "No source/role mapping or actual selected40 M matrix was opened for this code review. Separate assay-only work and prior source knowledge are not claimed absent.",
+    "No additional clinical/novelty/journal-fit judgment is made for this no-inference engineering increment. Existing scientific protocols remain controlling."
+  ],
+  "review_id": "m-receiver-independent-exact-code-review-v2-2026-12-10",
+  "reviewed_at": "2026-12-10T14:46:47.596139+10:00",
+  "reviewers": [
+    {
+      "agent_context": "/root/design_review",
+      "id": "design_review",
+      "independent_from_implementation": true,
+      "role_ids": [
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "work": "Read complete new Python assembler, refactored design helper, native reader/family/fit guards, all new tests and retained native/roundtrip/scale evidence; rehashed all six exact blobs."
+    }
+  ],
+  "schema_version": 2,
+  "scope": "Independent read-only exact-source review of explicit private HM450 M/design assembly and native validation without inference. Invented/reference tests only; no actual cohort M assembly or disease-effect execution.",
+  "strongest_alternative_explanation": "A wrapper could report no inference while a direct bare-matrix fit bypasses metadata, or a reduced/relabelled dataset could pass shape checks after dropping holds. The candidate prevents those accidental accepted-path behaviors through pre-fit sample-axis checks, exact upstream receipt binding and complete row receiving."
+}

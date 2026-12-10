@@ -40,8 +40,10 @@ def rank(matrix: list[list[int]]) -> int:
     return pivot
 
 
-def design(rows: list[Record], model: str) -> Record:
-    """Rebuild observed factor levels; do not drop aliased design columns."""
+def design_matrix(
+    rows: list[Record], model: str
+) -> tuple[list[list[int]], list[str], dict[str, list[str]]]:
+    """One categorical coding for the rank audit and named matrix exporter."""
     factors = ("sex", "chip", *MODELS[model])
     levels: dict[str, list[str]] = {name: [] for name in factors}
     normalized: list[Record] = []
@@ -63,11 +65,18 @@ def design(rows: list[Record], model: str) -> Record:
         [1, int(row["role"] == "case"), *(int(row[f] == level) for f, level in columns)]
         for row in normalized
     ]
+    names = ["intercept", "case", *(f"{f}_{levels[f].index(level)}" for f, level in columns)]
+    return matrix, names, levels
+
+
+def design(rows: list[Record], model: str) -> Record:
+    """Rebuild observed factor levels; do not drop aliased design columns."""
+    matrix, columns, _ = design_matrix(rows, model)
     full_rank = rank(matrix)
     nuisance_rank = rank([[row[0], *row[2:]] for row in matrix])
-    cases = sum(row["role"] == "case" for row in normalized)
+    cases = sum(row["role"] == "case" for row in rows)
     controls = len(rows) - cases
-    width = 2 + len(columns)
+    width = len(columns)
     df = len(rows) - full_rank
     estimable = full_rank > nuisance_rank
     return {
@@ -176,15 +185,10 @@ def read_json(path: Path) -> tuple[Record, str]:
     return cast(Record, json.loads(raw)), hashlib.sha256(raw).hexdigest()
 
 
-def receive(root: Path, manifest: Path, qc_dir: Path, decisions: Path, out: Path) -> Record:
-    """Bind actual private receipt bytes; use the established private-route guard."""
-    from cohort_native_qc import execution_route, private_json
-
-    execution_route()
-    root, out = root.resolve(), out.absolute()
-    silver = root / "data" / "silver"
-    if out.resolve() != out or out == silver or not out.is_relative_to(silver):
-        raise ValueError("private review output must be under ignored data/silver")
+def read_inputs(
+    root: Path, manifest: Path, qc_dir: Path, decisions: Path
+) -> tuple[Record, Record, Record, list[Record], dict[str, str]]:
+    """Reuse the exact private source/QC/adjudication receipt binding."""
     source, source_hash = read_json(
         root / "research/qualification/t01-cohort-resolution-2026-12-08.json"
     )
@@ -218,14 +222,28 @@ def receive(root: Path, manifest: Path, qc_dir: Path, decisions: Path, out: Path
         or d["manifest_sha256"] != manifest_hash
     ):
         raise ValueError("private source, QC or adjudication binding differs")
-    result = audit(m, i, q, cast(list[Record], d["decisions"]))
-    result["input_sha256"] = {
+    pins = {
         "manifest": manifest_hash,
         "source": source_hash,
         "integrity": integrity_hash,
         "qc": qc_hash,
         "adjudication": decisions_hash,
     }
+    return m, i, q, cast(list[Record], d["decisions"]), pins
+
+
+def receive(root: Path, manifest: Path, qc_dir: Path, decisions: Path, out: Path) -> Record:
+    """Bind actual private receipt bytes; use the established private-route guard."""
+    from cohort_native_qc import execution_route, private_json
+
+    execution_route()
+    root, out = root.resolve(), out.absolute()
+    silver = root / "data" / "silver"
+    if out.resolve() != out or out == silver or not out.is_relative_to(silver):
+        raise ValueError("private review output must be under ignored data/silver")
+    m, i, q, d, pins = read_inputs(root, manifest, qc_dir, decisions)
+    result = audit(m, i, q, d)
+    result["input_sha256"] = pins
     result["receiver"] = {
         "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "python_version": sys.version.split()[0],

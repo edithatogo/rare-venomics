@@ -1,0 +1,550 @@
+{
+  "schema_version": 2,
+  "workflow_id": "rare-venomics-agentic-panel-v2",
+  "review_id": "private-no-fit-m-design-assembly-2026-12-10",
+  "reviewed_on": "2026-12-10",
+  "timezone": "Australia/Brisbane",
+  "candidate_revision": null,
+  "candidate_revision_status": "Uncommitted isolated six-file candidate; base is not a tested final PR SHA. Exact blobs and patch bind this qualification.",
+  "implementation_base_revision": "1e5a69bf63b6ec3cd36975b0fcd0a9a714f59e65",
+  "patch": {
+    "path": "m-receiver.patch",
+    "sha256": "d686889085d1357644e2b8bf9a491b3e33230e33e8638272086ededcec2d1fa4",
+    "bytes": 55358
+  },
+  "scope": "Assembly and native receiving of an explicit private_hm450_candidate_no_inference exchange. This qualification uses invented/reference inputs only; no actual selected40 outputs, retained decisions, disease effects, scientific admission or N1 freeze are received here.",
+  "execution_mode": "Actual separate design_review context supplied a preimplementation fit-boundary challenge. capability_audit implemented and verified the candidate. Final exact-candidate independent review is pending because design_review was reassigned to completed selected40 assay-only adjudication. No independent final acceptance, six-specialist panel or third red-team context is claimed.",
+  "reviewers": [
+    {
+      "id": "capability_audit",
+      "agent_path": "/root/capability_audit",
+      "role_ids": [
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "model_as_exposed": "GPT-6 Astra Pro",
+      "independent_from_own_implementation": false,
+      "scope": "Isolated implementation, exact input/design checks, RED/GREEN, native reference and synthetic scale tests; author synthesis, not self-approval."
+    },
+    {
+      "id": "design_review",
+      "agent_path": "/root/design_review",
+      "role_ids": [
+        "R05",
+        "R06"
+      ],
+      "model_as_exposed": "GPT-6 Astra Pro",
+      "actual_separate_agent_context": true,
+      "independent_from_implementation": true,
+      "scope": "Actual preimplementation finding that bare private M/design matrices could reach atlas_fit_family; proposed sample-axis guard. Explicitly has not accepted final candidate blobs."
+    }
+  ],
+  "code": [
+    {
+      "path": "scripts/post_qc_design.py",
+      "bytes": 11081,
+      "sha256": "b9bbad7e63a77db15f498d73ea1cc3ecadfe8b654e2c7c140ec0b40f478d78d9",
+      "git_blob": "612f56380945883613cf5ee5098cb7031eecade1"
+    },
+    {
+      "path": "scripts/tests/test_post_qc_design.py",
+      "bytes": 11131,
+      "sha256": "9dfb3c0c5a34316c50305925a8f1b194e45abd3c4f34f00315c5abe7392c8d5b",
+      "git_blob": "08532a72990bd624c3ca5ae93f57d8d992cc5cf3"
+    },
+    {
+      "path": "scripts/native_named_consumer.R",
+      "bytes": 15854,
+      "sha256": "561225ad5da4b1c3ff72c39977fd69da1defcb4c747b3364cdad2af2e2f1c9de",
+      "git_blob": "dd357f7bfb4028d858e6ade39208bf8bce612bcd"
+    },
+    {
+      "path": "scripts/tests/test_native_named_consumer.R",
+      "bytes": 25787,
+      "sha256": "2d4c8a62cfeff77fd78e8061deb500caf8f44eb6eef0b446fb2764a8900d5111",
+      "git_blob": "71a7a0c12fee6cf2ef7852c57917357fea6cee72"
+    },
+    {
+      "path": "scripts/cohort_m_receive.py",
+      "bytes": 14902,
+      "sha256": "667ed66e09ec9f2abd40a51870fad8f8e76dca2ca397f207a8ecbbd4aeefd25b",
+      "git_blob": "a11f22b8579423377777022a40ac1a19d39afb23"
+    },
+    {
+      "path": "scripts/tests/test_cohort_m_receive.py",
+      "bytes": 16724,
+      "sha256": "3c9eb45e2a98448636b7f592b56a4a3aac0aadbf6ea9ff6dbca686289e79f5b6",
+      "git_blob": "8974de5f199ec3050e03038ba6a3269fd37b01ca"
+    }
+  ],
+  "changes": [
+    "Share the existing post-QC categorical design coding and exact input binding between rank auditing and assembly.",
+    "Stream the fixed 408966 ordered coordinates and exact native M/NA tokens into separate study bundles with opaque qc-* sample keys; no imputation, source selection or M-validity threshold.",
+    "Require hash-bound complete declared adjudication, the current design receipt, exact native QC producers/reference, revalidated native outputs and the existing named-reader domain; preserve exclusive private outputs and failed attempts.",
+    "Keep atlas_read_study and atlas_feature_families synthetic-only by default; add an explicit private no-fit reader/audit entry using the same family-readiness arithmetic.",
+    "Guard atlas_fit_family sample axes before limma, preserving genomic feature/region row IDs and all existing synthetic/common-region numerical behavior."
+  ],
+  "validation": {
+    "python_red": {
+      "exit_code": 1,
+      "observed": "Two errors: missing shared design helper and missing assembler module; retained log E01."
+    },
+    "python_green": {
+      "tests": 26,
+      "failures": 0,
+      "errors": 0,
+      "elapsed_seconds": 6.197,
+      "runtime": "CPython 3.15.2, frozen tools/hf-release environment"
+    },
+    "full_python_harness": {
+      "tests": 400,
+      "passed": 399,
+      "failures": 1,
+      "elapsed_seconds": 38.265,
+      "failed_test": "test_history_gate_detects_a_merge_only_secret_after_its_removal",
+      "cause": "gitleaks command exits 127; same baseline environment failure"
+    },
+    "base_publisher_harness": {
+      "tests": 98,
+      "failures": 0,
+      "errors": 0,
+      "elapsed_seconds": 6.256,
+      "scope": "Frozen implementation base 1e5a69b; later root-owned source-wave publisher changes are outside this checkout"
+    },
+    "focused_patch_coverage": {
+      "covered_changed_executable_lines": 171,
+      "changed_executable_lines": 185,
+      "branch_aware_percent": 92.4324,
+      "unchanged_required_percent": 90,
+      "initial_attempt_percent": 88,
+      "repair": "Added meaningful producer-substitution, undeclared-native-output and interruption-retention rejection cases; no gate changed."
+    },
+    "native_red": {
+      "exit_code": 1,
+      "observed": "An invented qc-* sample axis reached a traced limma::lmFit entry on baseline; the trace stopped before fitting. The added guard now rejects before that entry."
+    },
+    "native_new_tests": {
+      "scope": "invented_candidate_schema_only",
+      "status": "passed",
+      "features": "8",
+      "samples": "12",
+      "rejections": "12",
+      "fit_calls": "0",
+      "family_arithmetic_matches_synthetic": "true",
+      "scientific_admission": "false",
+      "disease_effects_fitted": "false"
+    },
+    "native_full_preexisting_and_new_harness": {
+      "scope": "synthetic_only",
+      "status": "passed",
+      "clinical_inference": "false",
+      "scientific_admission": "false",
+      "n1_frozen": "false",
+      "R_version": "4.5.2",
+      "limma_version": "3.66.0",
+      "single_study_permutations": "20",
+      "original_invalid_file_cases": "18",
+      "stale_file_hash_rejections": "1",
+      "common_study_permutations": "1",
+      "integrated_duplicate_anchor_cases": "1",
+      "all_held_region_cases": "1",
+      "overwrite_cleanup_checks": "2",
+      "mutated_study_rejections": "10",
+      "missing_measurement_recheck": "1",
+      "primary_features": "13",
+      "sensitivity_features": "15",
+      "frozen_regions": "5",
+      "tested_common_regions": "2",
+      "common_member_probes": "6",
+      "accepted_manifest_sha256": "741527fbb8dcc0306e94567dcb84e94d8d436066cc73d19bc76bf1ef25dc0809",
+      "discovery_manifest_sha256": "3678b4bc8d58bddbc6cb6c9ae91f777e0639f290f5055a383354760187e09f6b",
+      "replication_manifest_sha256": "7807fa953f98bf33c18dd35d1d27cd1f6822590ca4683b1da644dfec05e2f225",
+      "frozen_membership_sha256": "cc9c483624cbbd2c703a529b6aeb89b7652d13b4191d37cbe79f6289e6f8d216",
+      "output_inventory_sha256": "ea1ddfaf41ace2e67d51a686c6d22f8e748e6055cb1a2f5c2be93b96e99df03c"
+    },
+    "invented_python_to_R_roundtrip": {
+      "scope": "invented_eight_probe_python_to_native_no_fit_qualification",
+      "input_provenance": "Existing invented QC process-double fixtures; no actual cohort measurements or adjudication",
+      "status": "passed",
+      "tests": {
+        "studies_remain_separate": true,
+        "retained_invented_sample_counts": [
+          20,
+          18
+        ],
+        "R_version": "4.5.2",
+        "features_each": 8,
+        "complete_literal_M_rows_primary_and_sensitivity": 2,
+        "literal_NA_rows_reported_held": 6,
+        "all_admission_and_fit_flags_false": true
+      },
+      "elapsed_seconds": 1.939,
+      "receipt_sha256": "33a994df08c852ae7d6aa8b1eca4d8725353bd1fafca7665ec2a2ed43b948460",
+      "launcher_sha256": "7a2a3e9fb81248f2d2769bd3403ed07f9d278b0117e4d6d3a8cd3fc957e929b6",
+      "retained_output": "/workspace/scratch/5bf26052b7a6/capability-audit/m-receiver-worktree/artifacts/m-invented-roundtrip",
+      "scientific_admission": false,
+      "actual_selected40_read_or_processed": false
+    },
+    "invented_fixed_feature_width": {
+      "scope": "invented_full_feature_width_assembly_and_native_no_fit",
+      "status": "passed",
+      "features": 408966,
+      "samples": 8,
+      "literal_NA_preserved": 40,
+      "report_only_family_ready_features": 408926,
+      "report_only_held_features": 40,
+      "all_feature_rows_retained": true,
+      "runtime_seconds": 47.507,
+      "free_bytes_before": 6434324480,
+      "free_bytes_after": 6039941120,
+      "retained_file_bytes": 138112210,
+      "manifest_sha256": "f7daaf413f7249584cf45e02b73d2867854e15aadfdd2303e89cdc7c4be3679a",
+      "native": {
+        "output_sha256": {
+          "receipt.tsv": "8fba37d24e0be332ffc5e936c30359c7cfde91d2518655de26b9f9581adcfbb8",
+          "audit.tsv": "c94a1ed30d67666092038648d2f908bf04b4264733f16bfa06cc2aafb6422533",
+          "session-info.txt": "db41b2223fca9571d0f51cb0f14f270bf526d0c9346740180b206137c5d82c7a"
+        },
+        "R_version": "4.5.2"
+      },
+      "command": [
+        "/workspace/scratch/5bf26052b7a6/capability-audit/m-receiver-native-launch.py",
+        "--vanilla",
+        "/workspace/scratch/5bf26052b7a6/capability-audit/m-receiver-worktree/scripts/native_named_consumer.R",
+        "candidate-preflight",
+        "/workspace/scratch/5bf26052b7a6/capability-audit/m-receiver-worktree/artifacts/m-invented-full-width-green/bundle",
+        "f7daaf413f7249584cf45e02b73d2867854e15aadfdd2303e89cdc7c4be3679a",
+        "/workspace/scratch/5bf26052b7a6/capability-audit/m-receiver-worktree/artifacts/m-invented-full-width-green/bundle/native"
+      ],
+      "scientific_admission": false,
+      "actual_selected40_read_or_processed": false,
+      "limitations": [
+        "Coordinates and measurements are invented; this does not validate actual assay data or adjudication.",
+        "Direct fixed-width assembler/native boundary qualification complements the eight-probe full 40-input orchestration test; it is not actual cohort receiving.",
+        "Launcher child ru_maxrss does not capture the isolated R process tree peak; native peak memory is not qualified by this observation. Free-space differences include other activity on the shared volume."
+      ],
+      "launcher_child_ru_maxrss_bytes": 25329664,
+      "raw_execution_record_sha256": "223b6d1170b13373cc267402b93b9e8086ca37b7fa1018392492b8eb9c312e3d",
+      "annotation": "The observed child ru_maxrss field is relabelled as launcher-child only; no isolated R process-tree peak is inferred."
+    },
+    "strict": {
+      "before": {
+        "exit_code": 1,
+        "checks": 48,
+        "failed": 35,
+        "elapsed_seconds": 60.33
+      },
+      "after": {
+        "exit_code": 1,
+        "checks": 48,
+        "failed": 35,
+        "elapsed_seconds": 57.686,
+        "source_tree_sha256": "c9377a8b8f0883aca8344fbf4ee35ada32e541f8cbc3582b5aba8ea84fd07e0d"
+      },
+      "new_failed_check_names": [],
+      "same_failed_check_exit_pairs": true,
+      "retained_limitations": "Rust/cargo, actionlint and gitleaks are absent; the corresponding rust, limma-rust consumer, scan and combined patch-coverage gates fail. The existing history-scan harness test also fails because gitleaks exits 127. No full Strict or owner-device acceptance is claimed.",
+      "passing_checks": [
+        "python-version",
+        "uv-version",
+        "diff",
+        "python-lock",
+        "contracts",
+        "python-lint",
+        "python-format",
+        "python-types",
+        "publisher-tests",
+        "python-coverage",
+        "python-coverage-summary",
+        "python-advisories",
+        "complete-history"
+      ]
+    },
+    "hooks": {
+      "exit_code": 2,
+      "status": "not_installed",
+      "observed": "Installer required explicit --privacy-root, --privacy-python and --gitleaks. No commit was attempted. Existing hosted replay qualification remains required for a staged PR candidate."
+    },
+    "retained_nonpassing_attempts": [
+      "Initial bwrap launcher failed because a requested mountpoint was absent on the read-only image; the separate launcher now mounts the read-only library below its own writable directory.",
+      "First native GREEN attempt exposed a fixture assertion comparing different data-frame row-name labels; the assertion now maps the known invented ID correspondence, with numerical arithmetic unchanged.",
+      "First full-width invented fixture omitted array_position; assembly rejected. The corrected fixture supplies the existing source covariate schema. No production code was relaxed.",
+      "Initial focused diff-cover discovery attempted to read the reused environment symlink as a file. Final coverage uses the exact six-file patch, including both new files, and the same branch-aware 90% gate."
+    ]
+  },
+  "runtime_and_reference": {
+    "native_route": "Separate local bubblewrap launcher: image and added R library read-only; only the isolated worktree bound writable. Active QC cache, parent runtime and actual selected40 outputs were not bound.",
+    "R_version": "4.5.2",
+    "limma_version": "3.66.0",
+    "Bioconductor_series": "3.22",
+    "launcher_sha256": "7a2a3e9fb81248f2d2769bd3403ed07f9d278b0117e4d6d3a8cd3fc957e929b6",
+    "image_config_sha256": "7da6175410ad783fab92656b46c247ce6b72473e485e4aca0c176703fb381c63",
+    "public_reference_source": {
+      "scope": "Four unchanged public invented native-reference exports only",
+      "source_zip_sha256": "ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936",
+      "source_zip_bytes": 53089906,
+      "source_run_id_reported_by_runtime_owner": 48306234909,
+      "source_artifact_id_reported_by_runtime_owner": 16289190101,
+      "selected_CRC_checked": true,
+      "unique_member_names_checked": true,
+      "files": [
+        {
+          "path": "synthetic-n1-design.tsv",
+          "bytes": 456,
+          "sha256": "a3e1a8ca692ace2d0cb167be49014a64b49216eb8ce272c115a390a69cfcc8e6"
+        },
+        {
+          "path": "synthetic-n1-probe-audit.tsv",
+          "bytes": 5599,
+          "sha256": "b508ea938c6d277f4a81177e04fe67a10deff63d3df81d01abd6a322e9e07e62"
+        },
+        {
+          "path": "synthetic-n1-primary.tsv",
+          "bytes": 3966,
+          "sha256": "3c34c28c856a3b09765051589ac4f1e69493138def0ca708e70f38d721582f10"
+        },
+        {
+          "path": "synthetic-n1-sensitivity.tsv",
+          "bytes": 4313,
+          "sha256": "be55ec8d98bc6f3fd23dc5c1390b3f229bec44bde735bc05677167f28e926d54"
+        }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "M-R05-01",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "A private reader must not silently enable disease-effect fitting.",
+      "evidence": [
+        "E03",
+        "E04",
+        "E05",
+        "M01"
+      ],
+      "observation": "Independent preimplementation inspection found bare matrices could reach atlas_fit_family. An actual baseline trace reproduced entry into lmFit before stopping. The repaired sample-axis checks reject qc-* before fitting; the complete original synthetic/common-region harness passes.",
+      "interpretation": "The concrete accidental fit-entry gap is repaired without changing numerical fitting methods. This is an API-contract guard, not a tamper-proof security boundary.",
+      "recommended_action": "Retain the synthetic default and explicit no-inference private entry; obtain final independent exact-code review.",
+      "status": "resolved"
+    },
+    {
+      "id": "M-R04-01",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Design and feature readiness must preserve prospective rules.",
+      "evidence": [
+        "E02",
+        "E06",
+        "E07"
+      ],
+      "observation": "Shared treatment coding reproduces existing exact rank/design logic. Existing primary/sensitivity family arithmetic is shared unchanged and report-only. One-arm-under-two remains an explicit unsupported consumer domain; no 95% M threshold, sample retention, imputation or feature selection is introduced.",
+      "interpretation": "Qualification concerns executable preparation only. Actual assay adjudication, post-QC design and N1 remain separate.",
+      "recommended_action": "Use only after the actual source-bound adjudication/design receipt exists; do not treat report-only readiness as a frozen testing family.",
+      "status": "resolved"
+    },
+    {
+      "id": "M-R06-01",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Inputs, native outputs and preserved literals must remain bound through receiving.",
+      "evidence": [
+        "E02",
+        "E06",
+        "E07"
+      ],
+      "observation": "Actual invented roundtrip and full-width execution pass. Rejections cover changed/corrupt QC bytes, stale/rebound receipts, wrong producers, swapped reference axes, wrong no-inference fields, extra outputs, unavailable runtime, public hosted route, interrupted/native failures and no-overwrite. The final receipt rechecks source/code and output hashes.",
+      "interpretation": "No actual cohort bytes were processed. The full-width run confirms all 408966 rows and literal NA retention at the new assembler/native boundary; the 40-input orchestration is qualified with the explicitly reduced eight-probe fixture.",
+      "recommended_action": "Receive actual outputs only on the qualified private route with exact current source/design identities; retain failures.",
+      "status": "resolved"
+    },
+    {
+      "id": "M-R06-02",
+      "role_id": "R06",
+      "severity": "blocking",
+      "claim_or_check": "The exact proposed integration must pass independent review and its applicable hosted gates.",
+      "evidence": [
+        "E08",
+        "E09",
+        "E10",
+        "M02"
+      ],
+      "observation": "Local before/after full Strict fails the same required checks because tools are absent. Exact-candidate independent review was deferred to the actual assay adjudication priority. No final PR revision or protected merge replay exists for these six files.",
+      "interpretation": "This package is ready for independent review/integration; it does not self-approve merge or actual scientific use. Missing tools and review evidence are not a missing institutional current-use permission.",
+      "recommended_action": "Complete exact-code review and required hosted candidate/replay gates; bind receiving main before actual use.",
+      "status": "held"
+    },
+    {
+      "id": "M-R01-R03-NA",
+      "role_id": "R01/R02/R03",
+      "severity": "observation",
+      "claim_or_check": "Clinical eligibility, longitudinal inference and actual assay adjudication.",
+      "evidence": [
+        "E06",
+        "E07"
+      ],
+      "observation": "Only invented/reference inputs were inspected or processed in this assignment.",
+      "interpretation": "Those scientific decisions are not applicable to this engineering-only review and are not counted as passes.",
+      "recommended_action": "Retain separate actual cohort adjudication and N1 evidence at their existing owner.",
+      "status": "not_applicable"
+    }
+  ],
+  "adversarial_findings": [
+    {
+      "id": "A01",
+      "context": "Actual separate design_review context",
+      "challenge": "No-inference metadata alone did not stop bare private matrices entering the existing fitter.",
+      "outcome": "Substantive traced RED, sample-axis repair and real native GREEN; final independent code review pending."
+    },
+    {
+      "id": "A02",
+      "context": "Implementer executed tests; not a second independent context",
+      "challenge": "A hash-consistent yet wrong scope, producer, axis, output inventory or held adjudication could falsely appear usable.",
+      "outcome": "Actual malformed-input rejections retained in 26 Python and 12 native rejection cases."
+    },
+    {
+      "id": "A03",
+      "context": "Implementer executed real native reference and scale runs",
+      "challenge": "Small fixtures could hide a full-width truncation or inadvertent fit.",
+      "outcome": "408966-row invented execution retains every row and 40 NA tokens; no fit is invoked, all admission flags false. This does not establish the actual selected40 outcome."
+    }
+  ],
+  "strongest_alternative_explanation": "Passing invented/reference checks can coexist with an inadmissible or structurally unusable actual cohort. It can also coexist with failures in an untested final merge tree. This qualification therefore establishes only the bounded no-fit implementation behavior and leaves actual adjudication, source-bound design, N1, final independent review and integration gates explicit.",
+  "attempted_falsification": [
+    {
+      "actual": true,
+      "test": "Trace baseline private-shaped fit entry before any numerical fit",
+      "outcome": "Failed as intended before guard; rejects before limma after repair."
+    },
+    {
+      "actual": true,
+      "test": "Run unchanged synthetic fitting/common-region acceptance harness with new fit guard",
+      "outcome": "Pass; original numerical reference and family behavior retained."
+    },
+    {
+      "actual": true,
+      "test": "Run malformed/rebound/private-route/interrupt and no-overwrite cases",
+      "outcome": "Pass; attempted invalid receiving remains rejected or retained failed."
+    },
+    {
+      "actual": true,
+      "test": "Use actual isolated R for invented Python orchestration and full 408966-feature assembly",
+      "outcome": "Pass; no actual cohort or fitted private effects."
+    },
+    {
+      "actual": false,
+      "test": "Actual selected40 assembly or disease-effect inference",
+      "outcome": "Not performed or admitted by this assignment."
+    }
+  ],
+  "decision": "Implementation qualification complete on the stated invented/reference scope; ready for exact independent review and root-owned integration. No final merge acceptance or actual cohort admission is claimed.",
+  "decision_impact": "Provides the smallest existing-consumer bridge needed once actual adjudication/design are received. It does not change any retention threshold, prospectively freeze N1, invoke a scientific consumer, require optional Rust PR188, or add a new blanket institutional permission.",
+  "limitations": [
+    "Final exact-candidate independent code review remains pending; preimplementation challenge is not final acceptance.",
+    "Full local Strict and local hook setup do not pass; final hosted candidate, replay and receiving evidence must be retained by root.",
+    "Actual selected40 measurements, adjudication and design were not inspected or processed; all clinical/scientific acceptance remains with their existing gates.",
+    "The fixed-width run uses eight invented samples; current actual cohort sample count and resource peak are not established here. Launcher child ru_maxrss is not the isolated R process-tree peak.",
+    "The private fit guard prevents accidental use through the accepted API and makes no tamper-proof or information-security claim."
+  ],
+  "evidence": [
+    {
+      "id": "E01",
+      "path": "m-receiver-python-red.log",
+      "size_bytes": 2045,
+      "sha256": "04f62b366d54b3487b51eceeac2b2acf506b462cda890ac4123a15e147f79f2e",
+      "purpose": "Actual initial Python RED"
+    },
+    {
+      "id": "E02",
+      "path": "m-receiver-python-green.log",
+      "size_bytes": 4371,
+      "sha256": "7087810150410119954136ec269954d7e6fb25e95a89268efb4080d3f3fc544f",
+      "purpose": "Final 26 Python tests"
+    },
+    {
+      "id": "E03",
+      "path": "m-receiver-native-red.log",
+      "size_bytes": 257,
+      "sha256": "7e42c7af618a2f44db0bc37c6bddc1da67f8ebb44f95e1e445a51b624f9234d2",
+      "purpose": "Actual traced pre-guard native RED"
+    },
+    {
+      "id": "E04",
+      "path": "m-receiver-native-green.log",
+      "size_bytes": 110,
+      "sha256": "1e22e6a8c346445eda8888f7ce1ec62d1af9c4a0908595ce3919c3fdc041a21c",
+      "purpose": "New native receiving tests"
+    },
+    {
+      "id": "E05",
+      "path": "m-receiver-native-full.log",
+      "size_bytes": 921,
+      "sha256": "3a602ac97012070cbf755f46785f742f5e6ead8a925b0673ca496b79ce7bb484",
+      "purpose": "Full existing and new native harness"
+    },
+    {
+      "id": "E06",
+      "path": "m-receiver-invented-roundtrip.json",
+      "size_bytes": 941,
+      "sha256": "43ebf62638d12ced621605fd18cc800a356c3d53814d250dbfc84fb445c81f2e",
+      "purpose": "Actual invented Python-to-R orchestration"
+    },
+    {
+      "id": "E07",
+      "path": "m-receiver-full-width.json",
+      "size_bytes": 2290,
+      "sha256": "d8f2a1759db3767d1aa2332c00a2abff6cfc2134ae7c41cd03c14c44bd4b1b36",
+      "purpose": "Actual fixed-width invented streaming and native receiving"
+    },
+    {
+      "id": "E08",
+      "path": "m-receiver-baseline-receipt.json",
+      "size_bytes": 20383,
+      "sha256": "c4b35c4029b199cd4c98c4d21a49d6d3a0de7d6c9b1cb5b87105713a866b388c",
+      "purpose": "Strict before"
+    },
+    {
+      "id": "E09",
+      "path": "m-receiver-strict-after-receipt.json",
+      "size_bytes": 20636,
+      "sha256": "cbdf155a122d3d7f31a9491206be112f4192583aca3ebb108be5234fe9a7a88e",
+      "purpose": "Strict after"
+    },
+    {
+      "id": "E10",
+      "path": "m-receiver-hooks-install.log",
+      "size_bytes": 83,
+      "sha256": "0ba0c3263ad2b8ee2a40a458251a8ea84d49a9ae659748a9cd2f3c06626313f4",
+      "purpose": "Actual unsuccessful hook setup"
+    },
+    {
+      "id": "E11",
+      "path": "m-receiver-focused-diff-coverage.json",
+      "size_bytes": 1496,
+      "sha256": "5c229085a6b37fe21d5ddcd6c991f8bc504e3a46e99738a2fc690ec39adce5fe",
+      "purpose": "Exact-patch branch-aware Python coverage"
+    },
+    {
+      "id": "E12",
+      "path": "m-receiver-code-identities.json",
+      "size_bytes": 1318,
+      "sha256": "7d744c835fb9e3e893eaaeb5dda5aab7c90a29f9272543517adaa9fe42edad4f",
+      "purpose": "Six candidate source/test file identities"
+    },
+    {
+      "id": "M01",
+      "kind": "actual_agent_message",
+      "from": "/root/design_review",
+      "to": "/root/capability_audit",
+      "observation": "Before implementation, reviewer identified the bare-matrix fit boundary and recommended existing synthetic sample-axis validation while preserving region row names."
+    },
+    {
+      "id": "M02",
+      "kind": "actual_agent_message",
+      "from": "/root/design_review",
+      "to": "/root/capability_audit",
+      "observation": "Reviewer explicitly deferred the final six-file review to root's completed selected40 assay-only adjudication priority and stated final blobs were not yet accepted."
+    }
+  ]
+}
