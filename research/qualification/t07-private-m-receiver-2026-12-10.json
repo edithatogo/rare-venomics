@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-10",
+  "timezone": "Australia/Brisbane",
+  "scope": "private_hm450_candidate_no_inference",
+  "implementation_base": "1e5a69bf63b6ec3cd36975b0fcd0a9a714f59e65",
+  "receiving_base": "b1ba6a67cafe9b7c668d32f58a2e2151c6a72e6f",
+  "source_files": [
+    {
+      "path": "scripts/post_qc_design.py",
+      "bytes": 11081,
+      "sha256": "b9bbad7e63a77db15f498d73ea1cc3ecadfe8b654e2c7c140ec0b40f478d78d9",
+      "git_blob": "612f56380945883613cf5ee5098cb7031eecade1"
+    },
+    {
+      "path": "scripts/tests/test_post_qc_design.py",
+      "bytes": 11131,
+      "sha256": "9dfb3c0c5a34316c50305925a8f1b194e45abd3c4f34f00315c5abe7392c8d5b",
+      "git_blob": "08532a72990bd624c3ca5ae93f57d8d992cc5cf3"
+    },
+    {
+      "path": "scripts/native_named_consumer.R",
+      "bytes": 15854,
+      "sha256": "561225ad5da4b1c3ff72c39977fd69da1defcb4c747b3364cdad2af2e2f1c9de",
+      "git_blob": "dd357f7bfb4028d858e6ade39208bf8bce612bcd"
+    },
+    {
+      "path": "scripts/tests/test_native_named_consumer.R",
+      "bytes": 25787,
+      "sha256": "2d4c8a62cfeff77fd78e8061deb500caf8f44eb6eef0b446fb2764a8900d5111",
+      "git_blob": "71a7a0c12fee6cf2ef7852c57917357fea6cee72"
+    },
+    {
+      "path": "scripts/cohort_m_receive.py",
+      "bytes": 14902,
+      "sha256": "667ed66e09ec9f2abd40a51870fad8f8e76dca2ca397f207a8ecbbd4aeefd25b",
+      "git_blob": "a11f22b8579423377777022a40ac1a19d39afb23"
+    },
+    {
+      "path": "scripts/tests/test_cohort_m_receive.py",
+      "bytes": 16724,
+      "sha256": "3c9eb45e2a98448636b7f592b56a4a3aac0aadbf6ea9ff6dbca686289e79f5b6",
+      "git_blob": "8974de5f199ec3050e03038ba6a3269fd37b01ca"
+    }
+  ],
+  "prior_exact_candidate_review": {
+    "kind": "actual_independent_agent_source_review",
+    "file": "m-receiver-independent-exact-code-review-v2-2026-12-10.md",
+    "sha256": "b898e07f6f6e45a3e01ba33b06f387183b3517fc6246131e6c4974114a7e3ee9",
+    "decision": "No material blocking source finding; exact hosted/native-hook integration remains required."
+  },
+  "current_verification": {
+    "python_version": "3.15.2",
+    "focused_python": {
+      "cohort_receiver_tests": 12,
+      "cohort_receiver_seconds": 8.435,
+      "post_qc_design_tests": 14,
+      "post_qc_design_seconds": 0.893,
+      "passed": true
+    },
+    "native_tests": {
+      "R": "4.5.2",
+      "limma": "3.66.0",
+      "status": "passed",
+      "summary_sha256": "c9dc7a19c36f86faa0d1858b74c36c69790dc83efbae3a64825dabce17afdd19",
+      "single_study_permutations": 20,
+      "invalid_file_cases": 18,
+      "mutated_study_cases": 10,
+      "private_fit_guard_checked": true,
+      "scope": "invented/reference data only"
+    },
+    "native_launch_attempts": [
+      {
+        "attempt": 1,
+        "exit_code": 1,
+        "reason": "Test CLI invoked without its required four arguments; no cohort fitting or source change."
+      },
+      {
+        "attempt": 2,
+        "exit_code": 0,
+        "reason": "Required existing module, reference, OLS expected file and fresh output arguments supplied."
+      }
+    ],
+    "strict_before": {
+      "status": "failed",
+      "checks": 48,
+      "failed_checks": [
+        "rust-version",
+        "cargo-llvm-cov-version",
+        "cargo-audit-version",
+        "gitleaks-version",
+        "actionlint-version",
+        "workflow-lint",
+        "rust-format",
+        "rust-clippy",
+        "rust-test-debug",
+        "rust-test-release",
+        "rust-doctests",
+        "rust-docs",
+        "sesame-rust-format",
+        "sesame-rust-clippy",
+        "sesame-rust-test-debug",
+        "sesame-rust-test-release",
+        "sesame-rust-doctests",
+        "sesame-rust-docs",
+        "harness-tests",
+        "limma-consumer-contract",
+        "rust-coverage",
+        "rust-advisories",
+        "rust-coverage-xml",
+        "sesame-rust-coverage",
+        "sesame-rust-advisories",
+        "sesame-rust-coverage-xml",
+        "sesame-rust-dependency-inventory",
+        "patch-coverage",
+        "rust-dependency-inventory",
+        "source-secrets",
+        "history-secrets",
+        "artifact-rust-lcov.info",
+        "artifact-rust-coverage.xml",
+        "artifact-sesame-rust-lcov.info",
+        "artifact-sesame-rust-coverage.xml"
+      ],
+      "receipt_sha256": "ac1dbf37a8751e7026061915038071e2b07eae5a8bb7b52b156096336f5fc677"
+    },
+    "strict_after": {
+      "status": "failed",
+      "checks": 48,
+      "failed_checks": [
+        "rust-version",
+        "cargo-llvm-cov-version",
+        "cargo-audit-version",
+        "gitleaks-version",
+        "actionlint-version",
+        "workflow-lint",
+        "rust-format",
+        "rust-clippy",
+        "rust-test-debug",
+        "rust-test-release",
+        "rust-doctests",
+        "rust-docs",
+        "sesame-rust-format",
+        "sesame-rust-clippy",
+        "sesame-rust-test-debug",
+        "sesame-rust-test-release",
+        "sesame-rust-doctests",
+        "sesame-rust-docs",
+        "harness-tests",
+        "limma-consumer-contract",
+        "rust-coverage",
+        "rust-advisories",
+        "rust-coverage-xml",
+        "sesame-rust-coverage",
+        "sesame-rust-advisories",
+        "sesame-rust-coverage-xml",
+        "sesame-rust-dependency-inventory",
+        "patch-coverage",
+        "rust-dependency-inventory",
+        "source-secrets",
+        "history-secrets",
+        "artifact-rust-lcov.info",
+        "artifact-rust-coverage.xml",
+        "artifact-sesame-rust-lcov.info",
+        "artifact-sesame-rust-coverage.xml"
+      ],
+      "receipt_sha256": "558a884d2ec099ce4881fc9e4947deb1a782ff7ab04f84645afcc09afa1d661f"
+    },
+    "same_failed_check_names": true,
+    "python_lint_format_strict_types": "passed",
+    "harness": {
+      "tests": 400,
+      "failures": 1,
+      "reason": "Existing real scanner regression cannot invoke missing Gitleaks (exit127)."
+    },
+    "publisher": "passed at receiving base; no source publisher change",
+    "local_native_hook_install": {
+      "exit_code": 2,
+      "reason": "Required external privacy checkout, scanner Python and Gitleaks paths not configured. No local commit attempted."
+    }
+  },
+  "prior_invented_qualification": {
+    "full_feature_width": 408966,
+    "invented_samples": 8,
+    "literal_NA_preserved": 40,
+    "native_report_only_ready": 408926,
+    "native_report_only_held": 40,
+    "elapsed_seconds": 47.507,
+    "qualifier_receipt_sha256": "d8f2a1759db3767d1aa2332c00a2abff6cfc2134ae7c41cd03c14c44bd4b1b36",
+    "changed_line_branch_coverage": {
+      "covered": 171,
+      "total": 185,
+      "percent": 92.4324
+    }
+  },
+  "integration_requirements": [
+    "Successful current-base hosted Strict and actual installed native-hook replay on exact merge tree",
+    "Applicable app-bound privacy/dependency/Codecov checks",
+    "Receiving-main source identity and successful applicable checks"
+  ],
+  "limits": [
+    "Actual selected-cohort matrix receiving waits for source-bound completed assay adjudication and ready design.",
+    "Any design receipt must be regenerated with this refactored receiver hash, using the same frozen assay decisions.",
+    "No effect fitting, common-region clinical operation, N1 freeze, cohort admission, numerical-bound change or Rust prerequisite is introduced."
+  ],
+  "sample_admission": false,
+  "scientific_admission": false,
+  "n1_frozen": false,
+  "disease_effects_fitted": false
+}
