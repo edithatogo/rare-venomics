@@ -434,27 +434,11 @@ def main() -> int:
                 ],
             )
             if checks[-1]["exit_code"] == 0:
-                # Emit only finding location metadata; never the match, secret, or path.
-                template = scan_root / "history-report.tmpl"
-                template.write_text(
-                    "{{range .}}rule={{.RuleID}} commit={{.Commit}} line={{.StartLine}} "
-                    "path_sha256={{sha256sum .File}}\n{{end}}",
-                    encoding="utf-8",
-                )
+                # The pinned central wrapper owns exact nonsecret review decisions.
+                # The adapter preserves full history and value/path-free native logs.
                 check(
                     "history-secrets",
-                    [
-                        "gitleaks",
-                        "git",
-                        ".",
-                        "--log-opts=--all --full-history --diff-merges=first-parent "
-                        "--no-ext-diff --no-textconv",
-                        *secret_flags,
-                        "--report-format=template",
-                        "--report-template",
-                        str(template),
-                        "--report-path=-",
-                    ],
+                    [python, "scripts/hooks.py", "scan-history"],
                 )
     if source_hash(ROOT) != receipt["source_tree_sha256"]:
         checks.append({"name": "source-unchanged", "status": "failed", "exit_code": 1})

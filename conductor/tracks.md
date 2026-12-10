@@ -1,8 +1,10 @@
 # Dependency-ordered tracks
 
-Updated 8 December 2026. **Bounded executable work is recorded; complete
-scientific tracks are not claimed.** Stable track IDs are retained, but T07
-selection/qualification moves ahead of every consuming analysis.
+Updated 10 December 2026. **Canonical first-CpG admission and N1 are
+received; primary discovery is complete, and the full scientific programme
+remains in progress.** Stable track IDs and dependencies are retained.
+Completion is bound to the exact accepted source and protocol; later source
+changes require their own qualification.
 
 1. Execution stage: 1
 
@@ -40,7 +42,8 @@ selection/qualification moves ahead of every consuming analysis.
 
    Current state: Fork corpus, bounded native HM450/limma/enrichment, full HM450
    reference/historical fields and synthetic named/common-region consumer
-   received; governed production and scientific-method qualification remain open
+   received. The canonical main `7007811e` first-CpG route is qualified;
+   later PR202 source qualification remains separate
 
 5. Execution stage: 2d
 
@@ -62,10 +65,10 @@ selection/qualification moves ahead of every consuming analysis.
 
    Current state: Bounded native/reference checks, actual selected40 QC,
    independent technical adjudication and primary no-fit M receiving are
-   complete at their stated scopes. Scientific method/admission, wider
-   platform/consumer qualification and N1 remain open; device acceptance is
-   required only for a workload that selects that route. Prior failures remain
-   preserved
+   complete at their stated scopes. Canonical first-CpG preprocessing and
+   admission are received; wider platform/consumer work and later source
+   qualification remain separate. Device acceptance is required only for a
+   workload that selects that route. Prior failures remain preserved
 
 7. Execution stage: 3
 
@@ -74,7 +77,9 @@ selection/qualification moves ahead of every consuming analysis.
    Requires: Exact cohort, controls, overlap, covariates, accepted technical
    preprocessing and applicable institutional determination
 
-   Current state: Pending; no dataset accepted for inference yet
+   Current state: Complete for the canonical selected40 first-CpG route;
+   exact admission was independently received at 07:26:00 UTC on 10 December.
+   New sources or methods repeat their applicable admission checks
 
 8. Execution stage: 4a
 
@@ -82,8 +87,9 @@ selection/qualification moves ahead of every consuming analysis.
 
    Requires: Data admission + selected method/independent reference contract
 
-   Current state: Pending; freeze N1 and protect clinical replication before
-   numerical qualification
+   Current state: Complete for protocol `86911df6`, frozen at 07:25:28 UTC
+   on 10 December and independently received before the first discovery fit.
+   The six-cell discovery gate still protects replication
 
 9. Execution stage: 4b
 
@@ -92,8 +98,9 @@ selection/qualification moves ahead of every consuming analysis.
    Requires: Frozen protocol, independent consumer-contract evidence and actual
    selected-route workload qualification
 
-   Current state: Pending; qualify reference or Rust route using
-   technical/discovery evidence
+   Current state: Accepted for the exact main `7007811e` native first-CpG
+   route and qualified private environment. PR202 repairs do not inherit that
+   source qualification or retroactively change the old acceptance
 
 10. Execution stage: 5
 
@@ -101,9 +108,11 @@ selection/qualification moves ahead of every consuming analysis.
 
     Requires: T01 admission + T07 accepted route + confirmation of frozen N1
 
-    Current state: Lead question selected; source/covariate preparation,
-    selected40 QC/adjudication and primary no-fit M receiving completed.
-    Scientific method/admission, E2/E3 production effects and N1 remain pending
+    Current state: In progress. Canonical primary discovery completed and
+    was independently received. Two array-row discovery attempts failed with
+    unknown partial-fit state; remaining discovery cells and replication are
+    incomplete at the received cutoff. See the
+    [canonical history][canonical-history]
 
 11. Execution stage: 6
 
@@ -166,7 +175,8 @@ eAtlas archive and historical public-service projection have completed
 Original October 2017 workbook bytes and separate forecasting inputs remain unresolved;
 record counts do not establish independent people/events. Current-use
 institutional determination is received; method qualification, clinical-unit
-QC, N0/N1 and applicable workload evidence still precede inference. T06 remains the existing cross-stream
+QC, N0/N1 and applicable workload evidence still precede inference. T06 remains
+the existing cross-stream
 bridge, not a duplicate. T00/T08/T09 shared capabilities apply where relevant;
 no dependency on the rare-disease methylation-specific scientific gates. Keep
 existing execution priority for T01/T07/T02. Machine-readable V01 entries retain
@@ -204,8 +214,8 @@ V01 prerequisites, animal evidence and appropriate device acceptance. See the
 - [x] [T01a — source/sample declaration
   boundary](archive/t01a_sample_contract_20261123/index.md): public 341-assay
   reconciliation and strict local CLI passed independent review and combined
-  verification. Archived; actual identities/independence and scientific
-  admission remain held.
+  verification. Archived; its identity/independence and admission holds
+  describe that historical cutoff, before the later selected40 admission.
 - [x] [T07a — pinned synthetic numerical
   exchange](archive/t07a_named_exchange_20261123/index.md): actual immutable
   producer/receiver exchanges and all 34 strict gates passed. Archived for the
@@ -220,8 +230,9 @@ V01 prerequisites, animal evidence and appropriate device acceptance. See the
 - [x] [T01b — cohort-source
   curation](archive/t01b_source_curation_20261123/index.md): original-source
   roles, molecular categories, technical links, covariates and study reuse
-  reconciled; actual validator holds 257 declarations and excludes 84 by review
-  scope. Independently reviewed and archived; parent admission remains open.
+  reconciled; its historical validator held 257 declarations and excluded
+  84 by review scope. That archived ledger is not the current selected40
+  admission decision; broader T01 work remains open.
 
 - [x] [T07c — HM450 QC and detection
   receiver](archive/t07c_qc_20261123/index.md): implemented, executed,
@@ -266,22 +277,29 @@ V01 prerequisites, animal evidence and appropriate device acceptance. See the
   the parent method remain open.
 - Completed: [T08 API catalogue](archive/t08_catalogue_20261122/index.md),
   independently reviewed and archived before T09.
-- Next: receive the remaining selected-method/scientific admission and N1
-  decisions from the completed source, selected40 QC/adjudication, design and
-  [primary no-fit M evidence](../research/qualification/selected40-primary-m-independent-review-v2-2026-12-10.json).
-  Preserve the `b86587b0` / `0fa72b4d` lineage, its interrupted primary attempt
-  and [array-row exit 137](../research/qualification/selected40-array-row-M-failed-attempt-2026-12-10.json);
-  no row-plus-column job ran on it. Separately declared PR #201 candidates keep
-  `2c115de6` / `b58b8eda`; PR #201 has merged as `7007811e`, but existing
-  method/admission and N1 gates still precede effects. All 17 flags remain.
-  The [separate fixed-column review](../research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.json)
+- Current scientific receiving, 10 December: the [canonical history]
+  [canonical-history] receives the `2c115de6` / `b58b8eda` lineage's three
+  no-fit candidates, selected40 admission, protocol `86911df6` freeze and
+  independently received primary discovery under exact main `7007811e`.
+  All six discovery cells must pass independent export receiving before
+  replication. Two array-row discovery failures retain unknown partial-fit
+  state. Row-plus-column discovery was not observed at the metadata cutoff.
+  Coordinate remaining execution with its existing owner.
+
+  The separate [primary no-fit M evidence][primary-m]
+  retains `b86587b0` / `0fa72b4d`, its interrupted primary attempt and
+  [array-row exit 137][failed-row].
+  No row-plus-column M job ran on that lineage, and its false admission/fit
+  flags remain unchanged. These are distinct from canonical discovery failures.
+
+  The [fixed-column review][fixed-column]
   records discovery readiness 21/22, 20/22, 20/22 and replication readiness
-  18/18, 17/18, 17/18; the original rebuilt-level diagnostics remain historical.
-  Discovery case estimability stays 22/22 in each model; no assay exclusion follows.
-  E2/E3 are the first scientific priority;
-  optional ports and unneeded additional sources do not block it. The historical
-  341-assay dispositions remain 257 held / 84 scope-excluded / zero scientifically
-  admitted; selected technical retention does not rewrite that admission ledger.
+  18/18, 17/18, 17/18; original rebuilt-level diagnostics remain historical.
+  All 17 flags and the assay decisions are preserved. The 341-assay source
+  ledger's 257 held / 84 scope-excluded / zero admitted describes its earlier
+  cutoff, not the later selected40 scientific decision. PR202 exact-source
+  qualification remains separate from the completed canonical admission.
+  Broader T01/T07 work, remaining E2/E3 execution and N2 remain open.
 
 The published metadata and source-linked Bronze are usable independently of the
 optional mirror. A raw-upload transport failure does not block eligible local
@@ -831,3 +849,8 @@ decision document or reference. Scientific admission, source identity/rights, QC
 and unfrozen N1 remain distinct.
 
 [backend-receiving-history]: ../research/qualification/t07-native-reference-candidate.md#receiving-history-reconciliation
+
+[canonical-history]: ../research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json
+[primary-m]: ../research/qualification/selected40-primary-m-independent-review-v2-2026-12-10.json
+[failed-row]: ../research/qualification/selected40-array-row-M-failed-attempt-2026-12-10.json
+[fixed-column]: ../research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.json

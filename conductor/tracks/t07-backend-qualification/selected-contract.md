@@ -1,9 +1,10 @@
 # Selected method contracts and receiving limits
 
-Updated 29 November 2026 Australia/Brisbane. **Native R/Bioconductor is the
-first-science candidate; scientific cohort inference remains unaccepted.** This
-document consolidates its implemented qualification boundary and retains the
-separately accepted synthetic Rust contract. The [N1 draft](n1.md) is not frozen.
+Updated 10 December 2026 Australia/Brisbane. **The exact main `7007811e`
+native first-CpG route is qualified and admitted under protocol `86911df6`.**
+The [N1 status index](n1.md) identifies its preserved governing protocol.
+Earlier candidate and synthetic contracts below retain their original scopes;
+changed sources and broader scientific consumers require separate receiving.
 
 **10 December current receiving:** the [qualified private selected40 QC
 execution](../../../research/qualification/t01-selected40-qc-execution-2026-12-10.json),
@@ -13,11 +14,14 @@ Merged PR #195 supplies the accepted receipt-bound no-fit cohort M consumer;
 has independently checked the complete fixed-family M/NA inputs and native
 audits. The `b86587b0` / `0fa72b4d` lineage retains its interrupted primary
 attempt, separate array-row exit 137 and never-started row-plus-column run.
-PR #201's `2c115de6` / `b58b8eda` candidates remain separately identified;
-its inferential entrypoint has merged as `7007811e`. Remaining source-review
-repairs and exact-source qualification are separate from implementation presence;
-scientific and inferential acceptance remain open.
-These technical receipts do not supply scientific admission, N1 or effects.
+The [canonical history][canonical-history] separately receives all three
+`2c115de6` / `b58b8eda` candidates, actual selected40 admission and the
+three-model protocol freeze at 07:25:28 UTC. Primary discovery under the
+qualified old source completed and was independently received. Two array-row
+discovery attempts failed with unknown partial-fit state; the global discovery
+gate and replication remain incomplete at the receipt cutoff. The original
+no-fit receipts keep their false admission/effect flags. Later PR202 guards
+require their own exact-source qualification and execution binding.
 The original 126-configuration design diagnostic rebuilt factor levels after
 each omission. Production keeps full-design columns fixed; the [separate
 fixed-column review](../../../research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.json)
@@ -183,7 +187,8 @@ sample/probe/control policies and exact qualified ingestion/output commands.
 The selected40 run already has its current-use institutional basis and actual
 qualified private-route evidence; official-device acceptance applies only when
 the selected workload requires that route. T01 separately assesses scientific
-admission from source eligibility, received cohort QC and post-QC design. Freeze N1 before disease-conditioned qualification or
+admission from source eligibility, received cohort QC and post-QC design. Freeze
+N1 before disease-conditioned qualification or
 inference, with real production design/output commands and supported cases. A
 generic local strict run does not by itself exercise this installed native
 route. The fixed 1 kb hg38 score implementation is received for PR #27's
@@ -242,7 +247,7 @@ outcomes. The second makes that receiving operation a mandatory gate alongside
 the rest of the local/hosted checks. Nonzero commands, unavailable source or
 malformed/incorrect output fail.
 
-### Remaining selection work
+### Historical selection work — 29 November cutoff
 
 The [HM450 raw/Q contract](../../../research/preprocessing-qualification.md)
 now specifies one bounded SeSAMe2 technical fixture, exact array assets,
@@ -456,3 +461,5 @@ is scoped to the temporary retained artifact, pending actual
 candidate and receiving verification. Production raw/QC, named
 multi-sample exchange, justified sample/feature policies and
 scientific acceptance stay open.
+
+[canonical-history]: ../../../research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json

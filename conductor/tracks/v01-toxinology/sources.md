@@ -142,7 +142,8 @@ Toxicon/Toxicon: X, methods/resource journals only if distinct. Report new
 contributions with relevant reproduction, uncertainty and negative results.
 Recheck N0/N1/N2/N3 rather than asserting absence of prior work.
 
-Historical 25 November intake: [programmatic bibliographic retrieval and aggregate metadata
+Historical 25 November intake: [programmatic bibliographic retrieval and
+aggregate metadata
 release](acquisition.md). Original 2017 catalogue reviewed, public-source
 attribution retained; expanded direct endpoint returned HTTP 403 on 25 November.
 AIHW benchmark 91 Irukandji hospitalisations and 121 all jellyfish

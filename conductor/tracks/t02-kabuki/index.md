@@ -4,20 +4,32 @@
 - [Bounded implementation plan](plan.md)
 - [Project tracks registry](../../tracks.md)
 
-Status: **planned, not executed** for scientific E2/E3; preparation and
-technical receiving are active. The current agent integrator owns T02 receiving
-and protocol integration, with T01 source/cohort evidence and T07 method
-qualification. Selected 11+11 discovery and 9+9 replication assays have completed
-native QC, independent assay adjudication and post-QC design review. Their
-current-use institutional and research-use determinations are received.
+**Status: discovery in progress.** The [canonical history][canonical-history]
+receives actual selected40 admission, protocol `86911df6` frozen at 07:25:28
+UTC on 10 December and independently received primary discovery under exact
+main `7007811e`. Its `2c115de6` / `b58b8eda` decision/design lineage has
+three successful no-fit candidates and three actual N1/admission record pairs.
+Current-use institutional and research-use determinations are received.
 
-[Primary no-fit M receiving](../../../research/qualification/selected40-primary-m-independent-review-v2-2026-12-10.json)
-is complete on the `b86587b0` / `0fa72b4d` lineage. Interrupted/failed attempts
-remain preserved; the canonical `2c115de6` / `b58b8eda` candidates stay separate.
-The [fixed-column design addendum](../../../research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.json)
+Two array-row discovery attempts failed with native exit 137 and unknown
+partial-fit state. Row-plus-column discovery was not observed at the receipt
+cutoff. The existing owner retains execution responsibility. All six discovery
+cells and selections must be independently received before replication; the
+global gate remains incomplete. E3 and N2 are not claimed complete.
+
+The separate [primary no-fit M receiving][primary-m]
+on `b86587b0` / `0fa72b4d` remains unchanged, including its original false
+admission and effect flags and preserved interrupted/failed M attempts. The
+[fixed-column design addendum][fixed-column]
 distinguishes production-column readiness from earlier rebuilt-level checks.
-The governing [canonical prospective N1 version 1](../t07-backend-qualification/n1.md)
-is merged and **NOT FROZEN**; earlier alternative proposals are not substitutes.
-PR #201's merged implementation does not close source-review repair and exact
-qualification findings, scientific admission or the recorded N1 freeze. No
-disease effect or E2/E3 result has been produced by these technical stages.
+All 17 assay flags and both diagnostic conventions remain preserved.
+
+The [N1 status index](../t07-backend-qualification/n1.md) points to the exact
+governing protocol; earlier unfrozen drafts are historical. Later PR202 source
+repairs require separate exact-source qualification and execution binding.
+They do not retrospectively amend the frozen protocol or relabel old results.
+This index reports control metadata and does not interpret effects or selection.
+
+[canonical-history]: ../../../research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json
+[primary-m]: ../../../research/qualification/selected40-primary-m-independent-review-v2-2026-12-10.json
+[fixed-column]: ../../../research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.json

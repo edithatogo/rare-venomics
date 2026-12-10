@@ -4,7 +4,8 @@
 workbook are acquired and privately preserved. Expanded-source structural
 receiving and the historical public-service projection are received; original
 October 2017 workbook bytes, event-level source QC, annotation benchmark,
-scientific admission and analyses remain open. Owner direction 25 November 2026. Tracking
+scientific admission and analyses remain open. Owner direction 25 November 2026.
+Tracking
 [issue #30](https://github.com/edithatogo/rare-omics-atlas/issues/30).
 
 - [Specification](spec.md)
@@ -20,7 +21,8 @@ scientific admission and analyses remain open. Owner direction 25 November 2026.
 - [Subsequent structural and source-version receiving](../../../research/qualification/v01-eatlas-event-source-2026-12-10.json)
   — 1,081 expanded CSV records/51 fields and 265 historical-service records/48
   fields, with 265 shared identifiers and 816 expanded-only identifiers. These
-  are source records, not independent people/events; original October 2017 workbook bytes
+  are source records, not independent people/events; original October 2017
+  workbook bytes
   and clinical-unit QC remain unresolved.
 - [Project tracks](../../tracks.md)
 - [Shared workflow](../../workflow.md)

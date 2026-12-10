@@ -1,4 +1,39 @@
 {
+  "publication_provenance": {
+    "status": "explicit_reversible_publication_projection",
+    "original": {
+      "revision": "46f250de85e37b5834226ada1bef36b2eca0f317",
+      "repository_path": "research/qualification/pr198-active-plan-graph-independent-review-v2-2026-12-10.json",
+      "git_blob": "a67e62a19477457639e8d204ecd7597eae1b4847",
+      "bytes": 28165,
+      "sha256": "f5616b71834311d634694898b86024734c57415e106c9a97bb93cd35bf24eeb4",
+      "immutable_url": "https://github.com/edithatogo/rare-venomics/blob/46f250de85e37b5834226ada1bef36b2eca0f317/research/qualification/pr198-active-plan-graph-independent-review-v2-2026-12-10.json"
+    },
+    "transformation": {
+      "original_property_name": "key",
+      "published_property_name": "evidence_id",
+      "object_pointers": [
+        "/evidence/0",
+        "/evidence/1",
+        "/evidence/2",
+        "/evidence/3",
+        "/evidence/4",
+        "/evidence/5",
+        "/evidence/6",
+        "/evidence/7",
+        "/evidence/8",
+        "/evidence/9",
+        "/evidence/10",
+        "/evidence/11",
+        "/evidence/12"
+      ],
+      "all_original_data_values_and_conclusions_unchanged": true,
+      "original_serialization_preserved_outside_the_enumerated_property_names": true
+    },
+    "inverse_rule": "Remove this leading publication_provenance member and restore only the enumerated category property names. The original UTF-8 bytes and SHA-256 must be reproduced exactly.",
+    "scope_note": "The frozen original remains historical review evidence at its exact cutoff. This projection is not its original bytes and does not qualify a later source tree or supersede the canonical scientific history receiving.",
+    "superseding_canonical_history_sha256": "830160bf08f77ef635d086bb4bb7770cff29dac629581ff4db7625810defb33e"
+  },
   "schema_version": 2,
   "workflow_id": "rare-venomics-agentic-panel-v2",
   "review_id": "pr198-active-plan-graph-independent-review-v2-2026-12-10",
@@ -291,63 +326,63 @@
   },
   "evidence": [
     {
-      "key": "primary_M_independent",
+      "evidence_id": "primary_M_independent",
       "repository_path": "research/qualification/selected40-primary-m-independent-review-v2-2026-12-10.json",
       "bytes": 18334,
       "sha256": "11d301c0dfa2d98d43ac76e78026fd3d6944f70cea267e1ab904c094a2ab5e83",
       "actual_hash_and_size_match": true
     },
     {
-      "key": "failed_array_row",
+      "evidence_id": "failed_array_row",
       "repository_path": "research/qualification/selected40-array-row-M-failed-attempt-2026-12-10.json",
       "bytes": 2032,
       "sha256": "56ef09a238bba16c86fdade040791aafe23611aec419135959bc3e2ac94cc9ef",
       "actual_hash_and_size_match": true
     },
     {
-      "key": "PR200_receiving",
+      "evidence_id": "PR200_receiving",
       "repository_path": "research/qualification/pr200-main-publication-independent-receiving-2026-12-10.json",
       "bytes": 24550,
       "sha256": "a7f056b02a0f8afc61f8e3903d76a688d0242622f563b14d863632c3f959651b",
       "actual_hash_and_size_match": true
     },
     {
-      "key": "component_adjudication",
+      "evidence_id": "component_adjudication",
       "repository_path": "research/qualification/selected40-component-assay-adjudication-addendum-v2-2026-12-10.json",
       "bytes": 15927,
       "sha256": "14417864b5a450aa49fc433513c98567774a6a1fe76854b7675dc89b34209d25",
       "actual_hash_and_size_match": true
     },
     {
-      "key": "QC_execution",
+      "evidence_id": "QC_execution",
       "repository_path": "research/qualification/t01-selected40-qc-execution-2026-12-10.json",
       "bytes": 3447,
       "sha256": "7f3615a696002a25b37e476c5d95f3c2aa4fb6e3a70ed6e94a9655de3ffa06c9",
       "actual_hash_and_size_match": true
     },
     {
-      "key": "design_review",
+      "evidence_id": "design_review",
       "repository_path": "research/qualification/selected40-post-qc-design-independent-review-v2-2026-12-10.json",
       "bytes": 12766,
       "sha256": "98373532e3ff43a3a7e46bb99f4c04cf207ca35beb181e425f8790eeef9cd6d6",
       "actual_hash_and_size_match": true
     },
     {
-      "key": "current_use",
+      "evidence_id": "current_use",
       "repository_path": "research/qualification/acquisition-admission-2026-12-08/institutional-current-use.json",
       "bytes": 1311,
       "sha256": "6e123e10d068c0ceffec0f2b13aae16a0c26b09441203bcbd672c482df4e16d8",
       "actual_hash_and_size_match": true
     },
     {
-      "key": "T09_completion",
+      "evidence_id": "T09_completion",
       "repository_path": "research/qualification/t09-estate-schedule-2026-12-08.json",
       "bytes": 13874,
       "sha256": "8e3b9b9a8e9f42ea5a988e75fc4fea5edf1c2a5bc83634cb1b64a3d13f25e13a",
       "actual_hash_and_size_match": true
     },
     {
-      "key": "canonical_PR201",
+      "evidence_id": "canonical_PR201",
       "repository_path": "research/qualification/t07-selected40-m-receiving-2026-12-10.json",
       "bytes": 5251,
       "sha256": "3f3eeb35d9a6d62212859c69f8d3a114602a4cf175781c7fc8219936e41d1bdc",
@@ -356,7 +391,7 @@
       "actual_hash_and_size_match": true
     },
     {
-      "key": "V01_PR197",
+      "evidence_id": "V01_PR197",
       "repository_path": "research/qualification/v01-eatlas-event-source-2026-12-10.json",
       "bytes": 14093,
       "sha256": "eb81cf3ad1eb290dcb81eb8ff16c399786201f696ae6d61f94d2be21b5137531",
@@ -365,21 +400,21 @@
       "actual_hash_and_size_match": true
     },
     {
-      "key": "PR195_main_receiving",
+      "evidence_id": "PR195_main_receiving",
       "repository_path": "verification-evidence/pr195-main-strict-receiving-2026-12-10.json",
       "bytes": 1172,
       "sha256": "e87718f286f7349ff8da32daa9bfe86d2cc0295a29b9d6fc11a947643ab785ac",
       "actual_hash_and_size_match": true
     },
     {
-      "key": "fixed_column_LOO",
+      "evidence_id": "fixed_column_LOO",
       "repository_path": "research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.json",
       "bytes": 16148,
       "sha256": "099e137b8c6ea020abe83e65a7938f46d7559bb669e9346ddd79635c4ccbcafa",
       "actual_hash_and_size_match": true
     },
     {
-      "key": "merged_N1",
+      "evidence_id": "merged_N1",
       "repository_path": "conductor/tracks/t07-backend-qualification/n1.md",
       "source_revision": "7007811eab870dcc61aef0c093045e79de93a59d",
       "bytes": 16818,

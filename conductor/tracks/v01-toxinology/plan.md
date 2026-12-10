@@ -131,7 +131,8 @@ reconciliation](../../../research/literature/2026-11-26-v01-reconciliation.json)
 The expanded source bytes, historical service projection and bounded structural
 reconciliation are now received. Continue the specified clinical/source QC;
 historical workbook and separate forecasting-input holds do not reopen those
-completed public transfers. The fixed metadata release is published through native OIDC
+completed public transfers. The fixed metadata release is published through
+native OIDC
 and all six remote objects verified at HF
 `f1d26042e9b1c4d087b84ef709ba5bbab3811e94`; see the [8 December
 receipt](../../../research/qualification/hf-trusted-publisher-2026-12-08/README.md).

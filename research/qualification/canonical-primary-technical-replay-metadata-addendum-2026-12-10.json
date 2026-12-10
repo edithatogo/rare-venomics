@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "review_id": "canonical-primary-technical-replay-metadata-addendum-2026-12-10",
+  "received_at_utc": "2026-12-10T08:28:26.551163+00:00",
+  "timezone": "UTC",
+  "execution_inventory_cutoff_utc": "2026-12-10T08:25:04.262809+00:00",
+  "execution_mode": "Read-only control metadata receiving by /root/reconcile_audit; no numerical or scientific re-review.",
+  "supersedes_original_history": false,
+  "original_history_sha256": "830160bf08f77ef635d086bb4bb7770cff29dac629581ff4db7625810defb33e",
+  "scope": "Additional failed primary technical replay under separately received GC0 runtime resumption; original accepted primary, scientific protocol, admission and prior failures remain preserved.",
+  "observed_replay": {
+    "receipt": {
+      "role": "failed_primary_technical_replay",
+      "bytes": 7614,
+      "sha256": "5c6115b8f3d8f9bfcb35c88406cdf3f32f3b0386350cebb6d73b45e605d998ea"
+    },
+    "status": "failed",
+    "model": "primary",
+    "role": "discovery",
+    "driver": {
+      "role": "replay_driver",
+      "bytes": 1403,
+      "sha256": "5af23ee96cf6f34f58729edfbe65fc32488524513d771c31d507ef31cc0b7687"
+    },
+    "driver_completion": {
+      "role": "replay_driver_completion",
+      "bytes": 875,
+      "sha256": "e01d425664a9beb7ef26725866b8e20f0566c5f2590924c478f0626eb32ac47f"
+    },
+    "started_at_utc": "2026-12-10T08:14:27.873012+00:00",
+    "finished_at_utc": "2026-12-10T08:16:23.953501+00:00",
+    "wrapper_exit_code": 1,
+    "native_command_status": [
+      {
+        "role": "discovery",
+        "status": "failed",
+        "exit_code": 137,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "producer_elapsed_seconds": 114.99470475099952,
+    "driver_elapsed_seconds": 116.0793132650033,
+    "disease_effects_fitted": null,
+    "partial_fit_state": "unknown",
+    "failure_cause": "not established by this metadata receiving",
+    "new_successful_output_or_equality_acceptance_received": false
+  },
+  "governing_technical_resumption": {
+    "acceptance": {
+      "role": "post_discovery_technical_acceptance",
+      "bytes": 32256,
+      "sha256": "308ac9021df60838f8ee0a24a40f1e4fdf4f4aba54842cfcb06717985e12495e"
+    },
+    "acceptance_status": "runtime_accepted_and_exact_resumption_record_creation_approved_pending_independent_record_receiving",
+    "accepted_at_utc": "2026-12-10T08:08:28.444009+00:00",
+    "actual_record_receiving": {
+      "role": "independent_actual_resumption_record_receiving",
+      "bytes": 24150,
+      "sha256": "c67e5eba33c5776c89741b989c658522d84ad1557a62d954c0bc2fa4372efa82"
+    },
+    "record_receiving_status": "exact_actual_gc0_resumption_admissions_independently_received",
+    "records_received_at_utc": "2026-12-10T08:11:46.332368+00:00",
+    "runtime_resumption_authorized_by_existing_independent_record": true,
+    "authorized_first_step": "Labelled primary discovery technical replay using its new exact admission and qualified GC0 launcher; require full equality to accepted original primary and fresh independent receiving before downstream consumption.",
+    "only_admission_fields_changed_by_existing_resumption": [
+      "environment_path",
+      "environment_sha256",
+      "review_path",
+      "review_sha256"
+    ],
+    "new_primary_admission_sha256": "e3b9a68e1b35a4ddf341e309bba98281cd2a19dea625e9dc7c076b95a2a72d12",
+    "retained_primary_n1_sha256": "312ec5ff409a70e87fcec88d96f71e00e9e0fbdefb91a1f9f166a73096edf877",
+    "environment": {
+      "role": "additive_gc0_environment",
+      "bytes": 3876,
+      "sha256": "35fae88f065b660926972a3a91e483c2b08cb6929408fd22aa3525e5a02dfc1f"
+    },
+    "launcher_sha256": "272e2bf941d85854ec808e3356331312fac4dd13e5454d63e52bca336e02a944",
+    "recorded_additive_qualification_sha256": "43b50f3ee55a765f8230cebc93110548e75b01ffdee0845a067c922d48ec73cb",
+    "recorded_independent_runtime_receiving_sha256": "535ef812e184f9fc6182184c1ae1a3f1570ca42155fe4225c28fd5b8b93c9e0d",
+    "original_protocol_sha256": "86911df6d17efa330ac4fc02f20f94bde9b8a86fc5756ab03a38c80929df0417",
+    "original_scientific_decision_sha256": "9d94b4e91f1c7950019e404385f1e8c00cb4ccf7c900ecea479e6f0504d144d9",
+    "original_method_qualification_sha256": "0c28fd106a8d23b2c6a0516a28648a0c033c297208fbc8b16aa202785a8dd603",
+    "replication_execution_authorized": false
+  },
+  "recorded_source_bindings": {
+    "native_consumer": {
+      "recorded_sha256": "f59ec6526b1966c6acefa4b6fbe1034d67840bae6864a9c3c5b1a18619b67545",
+      "matches_original_frozen_source": true
+    },
+    "native_inference": {
+      "recorded_sha256": "cdb873e906dea148e2342c9059cb15f0299b0bcfbfd0696fd3847ddd35c4ecfd",
+      "matches_original_frozen_source": true
+    },
+    "orchestrator": {
+      "recorded_sha256": "34e788b6d33356ed557522d0be659d9a15b4f7f01676aecbeac9ccbc1a59c677",
+      "matches_original_frozen_source": true
+    },
+    "candidate_receiver": {
+      "recorded_sha256": "667ed66e09ec9f2abd40a51870fad8f8e76dca2ca397f207a8ecbbd4aeefd25b",
+      "matches_original_frozen_source": true
+    },
+    "qc_receiver": {
+      "recorded_sha256": "7ef70bf2bba3c5bb367e2906a80c37fab080fb9843fd3d850d3cf55556920815",
+      "matches_original_frozen_source": true
+    },
+    "design_receiver": {
+      "recorded_sha256": "b9bbad7e63a77db15f498d73ea1cc3ecadfe8b654e2c7c140ec0b40f478d78d9",
+      "matches_original_frozen_source": true
+    },
+    "archive_preflight": {
+      "recorded_sha256": "8f66ba27e802aa7ee2d616cf9539b0a0ca09c50eda34936572493b0d3e42a924",
+      "matches_original_frozen_source": true
+    }
+  },
+  "original_six_governance_records_rehashed_unchanged": [
+    {
+      "logical_role": "primary_admission.tsv",
+      "bytes": 1873,
+      "sha256": "a4eee2c428670ed56e864f8bfbb00a1dab74ec3d4362afc176ac3ada7203c8ea",
+      "matches_original": true
+    },
+    {
+      "logical_role": "primary_n1.tsv",
+      "bytes": 2304,
+      "sha256": "312ec5ff409a70e87fcec88d96f71e00e9e0fbdefb91a1f9f166a73096edf877",
+      "matches_original": true
+    },
+    {
+      "logical_role": "array_row_admission.tsv",
+      "bytes": 1875,
+      "sha256": "3c7cb0d15e2c4d832c4cf177a6a628d87ad314b13892315a19486057f974b596",
+      "matches_original": true
+    },
+    {
+      "logical_role": "array_row_n1.tsv",
+      "bytes": 2310,
+      "sha256": "bbcf50ce65d57996af0b78c478f7b603488d37df2df77a125178405c368122d9",
+      "matches_original": true
+    },
+    {
+      "logical_role": "array_row_column_admission.tsv",
+      "bytes": 1882,
+      "sha256": "b768c7c12f9c4de643e59473460ac61207301775e9e755e70abe80f57b0b5b30",
+      "matches_original": true
+    },
+    {
+      "logical_role": "array_row_column_n1.tsv",
+      "bytes": 2322,
+      "sha256": "24a9f420caa6b01d05c341dbe5d5d6bf10e3808adb735f162eb1df813fb683dc",
+      "matches_original": true
+    }
+  ],
+  "original_success_and_failures": {
+    "primary_receipt_sha256": "91212dc581ac1343dbbeff688cdc1a1c155f56bdee0580093fe27347224edb6f",
+    "primary_independent_receiving_sha256": "bdc570bb3646b43102c949ff9b54fc8150cb8a43839185a8d20201417fd43c60",
+    "prior_array_row_failure_sha256": [
+      "8a17da9ac30dd6ffe44aeaae889de1535295a610f85ab7cc185e54755ba532b2",
+      "f28b83e5a6afa56faa8a6d5127e946ae3f6a37ab022486b8c9142b76a38a1ef9"
+    ],
+    "all_original_execution_receipts_rehashed_unchanged": true,
+    "primary_independent_receipt_rehashed_unchanged": true,
+    "original_primary_acceptance_not_overwritten": true
+  },
+  "remaining_scope": {
+    "global_discovery_gate_passed": false,
+    "replication_authorized": false,
+    "row_plus_column_or_replication_attempt_observed_at_inventory_cutoff": false,
+    "existing_execution_owner_retained": true,
+    "new_execution_started_by_this_receiver": false
+  },
+  "projection": {
+    "source_paths_removed": true,
+    "sample_or_covariate_rows": false,
+    "M_or_effect_tables_opened": false,
+    "effect_or_selection_values_or_counts_included": false,
+    "private_receipt_log_text_included": false,
+    "credentials_or_signed_URLs": false
+  },
+  "limits": [
+    "Runtime acceptance and source equality are reported from their exact existing control records; additive qualification and scientific calculations were not rerun.",
+    "Seven invocation source digests match the original frozen source pins. This is not qualification or admission of PR202 changed sources.",
+    "Original six N1/admission files and original execution receipts were rehashed; no M/effect/selection tables were opened.",
+    "Native exit137 establishes process failure, not its cause or a clean no-fit state.",
+    "No newly successful replay or replacement primary acceptance is inferred.",
+    "The observed attempt inventory is scoped to the known canonical root at its stated cutoff."
+  ],
+  "source_outputs_or_governance_modified": false,
+  "new_scientific_admission_or_freeze_issued": false
+}
