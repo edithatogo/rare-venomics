@@ -87,7 +87,11 @@ Venomous Jellyfish Database (NESP 2.2.3, CSIRO), under CC BY 3.0 Australia and
 its mandatory accompanying conditions. The complete supplied metadata is
 included byte for byte as `qualification/v01/expanded-accompanying-metadata.txt`
 and must accompany derivative products. Its original character encoding and
-line endings are preserved. The original catalogue XML is also retained.
+line endings are preserved. The historical catalogue XML is an exact source
+snapshot. The expanded catalogue is a labelled scientific projection; its
+full original is retained privately with an exact source hash. The projection
+omits nonessential extent geometry, contact and service metadata while
+retaining factual identity, description and legal constraints.
 
 Mandatory acknowledgement and disclaimer:
 

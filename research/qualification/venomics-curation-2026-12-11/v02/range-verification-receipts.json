@@ -16,7 +16,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 0-2097151/9387984",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 0,
+          "end_inclusive": 2097151,
+          "total_source_bytes": 9387984
+        },
         "etag": "\"8f3fd0-5ffaf3ad5c0c0\"",
         "accepted": true
       },
@@ -32,7 +37,12 @@
         "attempt": 2,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 2097152-4194303/9387984",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 2097152,
+          "end_inclusive": 4194303,
+          "total_source_bytes": 9387984
+        },
         "etag": "\"8f3fd0-5ffaf3ad5c0c0\"",
         "accepted": true
       },
@@ -42,7 +52,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 4194304-6291455/9387984",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 4194304,
+          "end_inclusive": 6291455,
+          "total_source_bytes": 9387984
+        },
         "etag": "\"8f3fd0-5ffaf3ad5c0c0\"",
         "accepted": true
       },
@@ -52,7 +67,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 6291456-8388607/9387984",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 6291456,
+          "end_inclusive": 8388607,
+          "total_source_bytes": 9387984
+        },
         "etag": "\"8f3fd0-5ffaf3ad5c0c0\"",
         "accepted": true
       },
@@ -62,7 +82,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 999376,
-        "content_range": "bytes 8388608-9387983/9387984",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 8388608,
+          "end_inclusive": 9387983,
+          "total_source_bytes": 9387984
+        },
         "etag": "\"8f3fd0-5ffaf3ad5c0c0\"",
         "accepted": true
       }
@@ -85,7 +110,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 0-2097151/9866326",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 0,
+          "end_inclusive": 2097151,
+          "total_source_bytes": 9866326
+        },
         "etag": "\"968c56-5ffaf43a80dc0\"",
         "accepted": true
       },
@@ -95,7 +125,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 1703725,
-        "content_range": "bytes 2097152-4194303/9866326",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 2097152,
+          "end_inclusive": 4194303,
+          "total_source_bytes": 9866326
+        },
         "etag": "\"968c56-5ffaf43a80dc0\"",
         "error": "Range or byte validation failed"
       },
@@ -105,7 +140,12 @@
         "attempt": 2,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 2097152-4194303/9866326",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 2097152,
+          "end_inclusive": 4194303,
+          "total_source_bytes": 9866326
+        },
         "etag": "\"968c56-5ffaf43a80dc0\"",
         "accepted": true
       },
@@ -115,7 +155,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 4194304-6291455/9866326",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 4194304,
+          "end_inclusive": 6291455,
+          "total_source_bytes": 9866326
+        },
         "etag": "\"968c56-5ffaf43a80dc0\"",
         "accepted": true
       },
@@ -125,7 +170,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 6291456-8388607/9866326",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 6291456,
+          "end_inclusive": 8388607,
+          "total_source_bytes": 9866326
+        },
         "etag": "\"968c56-5ffaf43a80dc0\"",
         "accepted": true
       },
@@ -135,7 +185,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 1477718,
-        "content_range": "bytes 8388608-9866325/9866326",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 8388608,
+          "end_inclusive": 9866325,
+          "total_source_bytes": 9866326
+        },
         "etag": "\"968c56-5ffaf43a80dc0\"",
         "accepted": true
       }
@@ -158,7 +213,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 0-2097151/9502169",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 0,
+          "end_inclusive": 2097151,
+          "total_source_bytes": 9502169
+        },
         "etag": "\"90fdd9-5ffaf31c66ac0\"",
         "accepted": true
       },
@@ -168,7 +228,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 2097152-4194303/9502169",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 2097152,
+          "end_inclusive": 4194303,
+          "total_source_bytes": 9502169
+        },
         "etag": "\"90fdd9-5ffaf31c66ac0\"",
         "accepted": true
       },
@@ -178,7 +243,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 4194304-6291455/9502169",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 4194304,
+          "end_inclusive": 6291455,
+          "total_source_bytes": 9502169
+        },
         "etag": "\"90fdd9-5ffaf31c66ac0\"",
         "accepted": true
       },
@@ -188,7 +258,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 6291456-8388607/9502169",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 6291456,
+          "end_inclusive": 8388607,
+          "total_source_bytes": 9502169
+        },
         "etag": "\"90fdd9-5ffaf31c66ac0\"",
         "accepted": true
       },
@@ -198,7 +273,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 1113561,
-        "content_range": "bytes 8388608-9502168/9502169",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 8388608,
+          "end_inclusive": 9502168,
+          "total_source_bytes": 9502169
+        },
         "etag": "\"90fdd9-5ffaf31c66ac0\"",
         "accepted": true
       }
@@ -221,7 +301,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 0-2097151/10688831",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 0,
+          "end_inclusive": 2097151,
+          "total_source_bytes": 10688831
+        },
         "etag": "\"a3193f-5ffaf37cb8e00\"",
         "accepted": true
       },
@@ -231,7 +316,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 2097152-4194303/10688831",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 2097152,
+          "end_inclusive": 4194303,
+          "total_source_bytes": 10688831
+        },
         "etag": "\"a3193f-5ffaf37cb8e00\"",
         "accepted": true
       },
@@ -241,7 +331,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 4194304-6291455/10688831",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 4194304,
+          "end_inclusive": 6291455,
+          "total_source_bytes": 10688831
+        },
         "etag": "\"a3193f-5ffaf37cb8e00\"",
         "accepted": true
       },
@@ -251,7 +346,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 6291456-8388607/10688831",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 6291456,
+          "end_inclusive": 8388607,
+          "total_source_bytes": 10688831
+        },
         "etag": "\"a3193f-5ffaf37cb8e00\"",
         "accepted": true
       },
@@ -261,7 +361,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 8388608-10485759/10688831",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 8388608,
+          "end_inclusive": 10485759,
+          "total_source_bytes": 10688831
+        },
         "etag": "\"a3193f-5ffaf37cb8e00\"",
         "accepted": true
       },
@@ -271,7 +376,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 203071,
-        "content_range": "bytes 10485760-10688830/10688831",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 10485760,
+          "end_inclusive": 10688830,
+          "total_source_bytes": 10688831
+        },
         "etag": "\"a3193f-5ffaf37cb8e00\"",
         "accepted": true
       }
@@ -294,7 +404,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 0-2097151/9760334",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 0,
+          "end_inclusive": 2097151,
+          "total_source_bytes": 9760334
+        },
         "etag": "\"94ee4e-5ffaf45070180\"",
         "accepted": true
       },
@@ -304,7 +419,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 2097152-4194303/9760334",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 2097152,
+          "end_inclusive": 4194303,
+          "total_source_bytes": 9760334
+        },
         "etag": "\"94ee4e-5ffaf45070180\"",
         "accepted": true
       },
@@ -314,7 +434,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 4194304-6291455/9760334",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 4194304,
+          "end_inclusive": 6291455,
+          "total_source_bytes": 9760334
+        },
         "etag": "\"94ee4e-5ffaf45070180\"",
         "accepted": true
       },
@@ -324,7 +449,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 6291456-8388607/9760334",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 6291456,
+          "end_inclusive": 8388607,
+          "total_source_bytes": 9760334
+        },
         "etag": "\"94ee4e-5ffaf45070180\"",
         "accepted": true
       },
@@ -334,7 +464,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 1371726,
-        "content_range": "bytes 8388608-9760333/9760334",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 8388608,
+          "end_inclusive": 9760333,
+          "total_source_bytes": 9760334
+        },
         "etag": "\"94ee4e-5ffaf45070180\"",
         "accepted": true
       }
@@ -357,7 +492,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 0-2097151/9778823",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 0,
+          "end_inclusive": 2097151,
+          "total_source_bytes": 9778823
+        },
         "etag": "\"953687-5ffaf449c31c0\"",
         "accepted": true
       },
@@ -367,7 +507,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 2097152-4194303/9778823",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 2097152,
+          "end_inclusive": 4194303,
+          "total_source_bytes": 9778823
+        },
         "etag": "\"953687-5ffaf449c31c0\"",
         "accepted": true
       },
@@ -377,7 +522,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 4194304-6291455/9778823",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 4194304,
+          "end_inclusive": 6291455,
+          "total_source_bytes": 9778823
+        },
         "etag": "\"953687-5ffaf449c31c0\"",
         "accepted": true
       },
@@ -387,7 +537,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 6291456-8388607/9778823",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 6291456,
+          "end_inclusive": 8388607,
+          "total_source_bytes": 9778823
+        },
         "etag": "\"953687-5ffaf449c31c0\"",
         "accepted": true
       },
@@ -397,7 +552,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 1390215,
-        "content_range": "bytes 8388608-9778822/9778823",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 8388608,
+          "end_inclusive": 9778822,
+          "total_source_bytes": 9778823
+        },
         "etag": "\"953687-5ffaf449c31c0\"",
         "accepted": true
       }
@@ -420,7 +580,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 0-2097151/9057650",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 0,
+          "end_inclusive": 2097151,
+          "total_source_bytes": 9057650
+        },
         "etag": "\"8a3572-5ffaf47c4e900\"",
         "accepted": true
       },
@@ -430,7 +595,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 2097152-4194303/9057650",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 2097152,
+          "end_inclusive": 4194303,
+          "total_source_bytes": 9057650
+        },
         "etag": "\"8a3572-5ffaf47c4e900\"",
         "accepted": true
       },
@@ -440,7 +610,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 4194304-6291455/9057650",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 4194304,
+          "end_inclusive": 6291455,
+          "total_source_bytes": 9057650
+        },
         "etag": "\"8a3572-5ffaf47c4e900\"",
         "accepted": true
       },
@@ -450,7 +625,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 6291456-8388607/9057650",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 6291456,
+          "end_inclusive": 8388607,
+          "total_source_bytes": 9057650
+        },
         "etag": "\"8a3572-5ffaf47c4e900\"",
         "accepted": true
       },
@@ -460,7 +640,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 669042,
-        "content_range": "bytes 8388608-9057649/9057650",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 8388608,
+          "end_inclusive": 9057649,
+          "total_source_bytes": 9057650
+        },
         "etag": "\"8a3572-5ffaf47c4e900\"",
         "accepted": true
       }
@@ -483,7 +668,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 0-2097151/10297850",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 0,
+          "end_inclusive": 2097151,
+          "total_source_bytes": 10297850
+        },
         "etag": "\"9d21fa-5ffaf390bfd40\"",
         "accepted": true
       },
@@ -493,7 +683,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 2097152-4194303/10297850",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 2097152,
+          "end_inclusive": 4194303,
+          "total_source_bytes": 10297850
+        },
         "etag": "\"9d21fa-5ffaf390bfd40\"",
         "accepted": true
       },
@@ -503,7 +698,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 4194304-6291455/10297850",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 4194304,
+          "end_inclusive": 6291455,
+          "total_source_bytes": 10297850
+        },
         "etag": "\"9d21fa-5ffaf390bfd40\"",
         "accepted": true
       },
@@ -513,7 +713,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 6291456-8388607/10297850",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 6291456,
+          "end_inclusive": 8388607,
+          "total_source_bytes": 10297850
+        },
         "etag": "\"9d21fa-5ffaf390bfd40\"",
         "accepted": true
       },
@@ -523,7 +728,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 1909242,
-        "content_range": "bytes 8388608-10297849/10297850",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 8388608,
+          "end_inclusive": 10297849,
+          "total_source_bytes": 10297850
+        },
         "etag": "\"9d21fa-5ffaf390bfd40\"",
         "accepted": true
       }
@@ -546,7 +756,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 0-2097151/9407440",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 0,
+          "end_inclusive": 2097151,
+          "total_source_bytes": 9407440
+        },
         "etag": "\"8f8bd0-5ffaf387366c0\"",
         "accepted": true
       },
@@ -556,7 +771,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 2097152-4194303/9407440",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 2097152,
+          "end_inclusive": 4194303,
+          "total_source_bytes": 9407440
+        },
         "etag": "\"8f8bd0-5ffaf387366c0\"",
         "accepted": true
       },
@@ -566,7 +786,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 4194304-6291455/9407440",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 4194304,
+          "end_inclusive": 6291455,
+          "total_source_bytes": 9407440
+        },
         "etag": "\"8f8bd0-5ffaf387366c0\"",
         "accepted": true
       },
@@ -576,7 +801,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 6291456-8388607/9407440",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 6291456,
+          "end_inclusive": 8388607,
+          "total_source_bytes": 9407440
+        },
         "etag": "\"8f8bd0-5ffaf387366c0\"",
         "accepted": true
       },
@@ -586,7 +816,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 1018832,
-        "content_range": "bytes 8388608-9407439/9407440",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 8388608,
+          "end_inclusive": 9407439,
+          "total_source_bytes": 9407440
+        },
         "etag": "\"8f8bd0-5ffaf387366c0\"",
         "accepted": true
       }
@@ -609,7 +844,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 0-2097151/9815398",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 0,
+          "end_inclusive": 2097151,
+          "total_source_bytes": 9815398
+        },
         "etag": "\"95c566-5ffaf35e34600\"",
         "accepted": true
       },
@@ -619,7 +859,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 2097152-4194303/9815398",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 2097152,
+          "end_inclusive": 4194303,
+          "total_source_bytes": 9815398
+        },
         "etag": "\"95c566-5ffaf35e34600\"",
         "accepted": true
       },
@@ -629,7 +874,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 4194304-6291455/9815398",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 4194304,
+          "end_inclusive": 6291455,
+          "total_source_bytes": 9815398
+        },
         "etag": "\"95c566-5ffaf35e34600\"",
         "accepted": true
       },
@@ -639,7 +889,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 6291456-8388607/9815398",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 6291456,
+          "end_inclusive": 8388607,
+          "total_source_bytes": 9815398
+        },
         "etag": "\"95c566-5ffaf35e34600\"",
         "accepted": true
       },
@@ -649,7 +904,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 1426790,
-        "content_range": "bytes 8388608-9815397/9815398",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 8388608,
+          "end_inclusive": 9815397,
+          "total_source_bytes": 9815398
+        },
         "etag": "\"95c566-5ffaf35e34600\"",
         "accepted": true
       }
@@ -672,7 +932,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 0-2097151/9344059",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 0,
+          "end_inclusive": 2097151,
+          "total_source_bytes": 9344059
+        },
         "etag": "\"8e943b-5ffaf3d475d00\"",
         "accepted": true
       },
@@ -682,7 +947,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 2097152-4194303/9344059",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 2097152,
+          "end_inclusive": 4194303,
+          "total_source_bytes": 9344059
+        },
         "etag": "\"8e943b-5ffaf3d475d00\"",
         "accepted": true
       },
@@ -692,7 +962,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 4194304-6291455/9344059",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 4194304,
+          "end_inclusive": 6291455,
+          "total_source_bytes": 9344059
+        },
         "etag": "\"8e943b-5ffaf3d475d00\"",
         "accepted": true
       },
@@ -702,7 +977,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 6291456-8388607/9344059",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 6291456,
+          "end_inclusive": 8388607,
+          "total_source_bytes": 9344059
+        },
         "etag": "\"8e943b-5ffaf3d475d00\"",
         "accepted": true
       },
@@ -712,7 +992,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 955451,
-        "content_range": "bytes 8388608-9344058/9344059",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 8388608,
+          "end_inclusive": 9344058,
+          "total_source_bytes": 9344059
+        },
         "etag": "\"8e943b-5ffaf3d475d00\"",
         "accepted": true
       }
@@ -735,7 +1020,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 0-2097151/9854107",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 0,
+          "end_inclusive": 2097151,
+          "total_source_bytes": 9854107
+        },
         "etag": "\"965c9b-5ffaf3d28d880\"",
         "accepted": true
       },
@@ -745,7 +1035,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 2097152-4194303/9854107",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 2097152,
+          "end_inclusive": 4194303,
+          "total_source_bytes": 9854107
+        },
         "etag": "\"965c9b-5ffaf3d28d880\"",
         "accepted": true
       },
@@ -755,7 +1050,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 4194304-6291455/9854107",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 4194304,
+          "end_inclusive": 6291455,
+          "total_source_bytes": 9854107
+        },
         "etag": "\"965c9b-5ffaf3d28d880\"",
         "accepted": true
       },
@@ -765,7 +1065,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 6291456-8388607/9854107",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 6291456,
+          "end_inclusive": 8388607,
+          "total_source_bytes": 9854107
+        },
         "etag": "\"965c9b-5ffaf3d28d880\"",
         "accepted": true
       },
@@ -775,7 +1080,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 1465499,
-        "content_range": "bytes 8388608-9854106/9854107",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 8388608,
+          "end_inclusive": 9854106,
+          "total_source_bytes": 9854107
+        },
         "etag": "\"965c9b-5ffaf3d28d880\"",
         "accepted": true
       }
@@ -798,7 +1108,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 0-2097151/10278452",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 0,
+          "end_inclusive": 2097151,
+          "total_source_bytes": 10278452
+        },
         "etag": "\"9cd634-5ffaf3a002140\"",
         "accepted": true
       },
@@ -808,7 +1123,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 2097152-4194303/10278452",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 2097152,
+          "end_inclusive": 4194303,
+          "total_source_bytes": 10278452
+        },
         "etag": "\"9cd634-5ffaf3a002140\"",
         "accepted": true
       },
@@ -818,7 +1138,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 4194304-6291455/10278452",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 4194304,
+          "end_inclusive": 6291455,
+          "total_source_bytes": 10278452
+        },
         "etag": "\"9cd634-5ffaf3a002140\"",
         "accepted": true
       },
@@ -828,7 +1153,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 6291456-8388607/10278452",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 6291456,
+          "end_inclusive": 8388607,
+          "total_source_bytes": 10278452
+        },
         "etag": "\"9cd634-5ffaf3a002140\"",
         "accepted": true
       },
@@ -838,7 +1168,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 1889844,
-        "content_range": "bytes 8388608-10278451/10278452",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 8388608,
+          "end_inclusive": 10278451,
+          "total_source_bytes": 10278452
+        },
         "etag": "\"9cd634-5ffaf3a002140\"",
         "accepted": true
       }
@@ -861,7 +1196,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 0-2097151/8240418",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 0,
+          "end_inclusive": 2097151,
+          "total_source_bytes": 8240418
+        },
         "etag": "\"7dbd22-5ffaf31f43180\"",
         "accepted": true
       },
@@ -877,7 +1217,12 @@
         "attempt": 2,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 2097152-4194303/8240418",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 2097152,
+          "end_inclusive": 4194303,
+          "total_source_bytes": 8240418
+        },
         "etag": "\"7dbd22-5ffaf31f43180\"",
         "accepted": true
       },
@@ -887,7 +1232,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 4194304-6291455/8240418",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 4194304,
+          "end_inclusive": 6291455,
+          "total_source_bytes": 8240418
+        },
         "etag": "\"7dbd22-5ffaf31f43180\"",
         "accepted": true
       },
@@ -897,7 +1247,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 1948962,
-        "content_range": "bytes 6291456-8240417/8240418",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 6291456,
+          "end_inclusive": 8240417,
+          "total_source_bytes": 8240418
+        },
         "etag": "\"7dbd22-5ffaf31f43180\"",
         "accepted": true
       }
@@ -920,7 +1275,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 0-2097151/8919144",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 0,
+          "end_inclusive": 2097151,
+          "total_source_bytes": 8919144
+        },
         "etag": "\"881868-5ffaf3b8cdbc0\"",
         "accepted": true
       },
@@ -930,7 +1290,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 2097152-4194303/8919144",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 2097152,
+          "end_inclusive": 4194303,
+          "total_source_bytes": 8919144
+        },
         "etag": "\"881868-5ffaf3b8cdbc0\"",
         "accepted": true
       },
@@ -946,7 +1311,12 @@
         "attempt": 2,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 4194304-6291455/8919144",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 4194304,
+          "end_inclusive": 6291455,
+          "total_source_bytes": 8919144
+        },
         "etag": "\"881868-5ffaf3b8cdbc0\"",
         "accepted": true
       },
@@ -956,7 +1326,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 6291456-8388607/8919144",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 6291456,
+          "end_inclusive": 8388607,
+          "total_source_bytes": 8919144
+        },
         "etag": "\"881868-5ffaf3b8cdbc0\"",
         "accepted": true
       },
@@ -966,7 +1341,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 530536,
-        "content_range": "bytes 8388608-8919143/8919144",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 8388608,
+          "end_inclusive": 8919143,
+          "total_source_bytes": 8919144
+        },
         "etag": "\"881868-5ffaf3b8cdbc0\"",
         "accepted": true
       }
@@ -989,7 +1369,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 0-2097151/9406510",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 0,
+          "end_inclusive": 2097151,
+          "total_source_bytes": 9406510
+        },
         "etag": "\"8f882e-5ffaf49ad3100\"",
         "accepted": true
       },
@@ -999,7 +1384,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 2097152-4194303/9406510",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 2097152,
+          "end_inclusive": 4194303,
+          "total_source_bytes": 9406510
+        },
         "etag": "\"8f882e-5ffaf49ad3100\"",
         "accepted": true
       },
@@ -1009,7 +1399,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 4194304-6291455/9406510",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 4194304,
+          "end_inclusive": 6291455,
+          "total_source_bytes": 9406510
+        },
         "etag": "\"8f882e-5ffaf49ad3100\"",
         "accepted": true
       },
@@ -1019,7 +1414,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 6291456-8388607/9406510",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 6291456,
+          "end_inclusive": 8388607,
+          "total_source_bytes": 9406510
+        },
         "etag": "\"8f882e-5ffaf49ad3100\"",
         "accepted": true
       },
@@ -1029,7 +1429,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 1017902,
-        "content_range": "bytes 8388608-9406509/9406510",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 8388608,
+          "end_inclusive": 9406509,
+          "total_source_bytes": 9406510
+        },
         "etag": "\"8f882e-5ffaf49ad3100\"",
         "accepted": true
       }
@@ -1052,7 +1457,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 0-2097151/8669066",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 0,
+          "end_inclusive": 2097151,
+          "total_source_bytes": 8669066
+        },
         "etag": "\"84478a-5ffaf44c9f880\"",
         "accepted": true
       },
@@ -1062,7 +1472,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 2097152-4194303/8669066",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 2097152,
+          "end_inclusive": 4194303,
+          "total_source_bytes": 8669066
+        },
         "etag": "\"84478a-5ffaf44c9f880\"",
         "accepted": true
       },
@@ -1072,7 +1487,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 4194304-6291455/8669066",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 4194304,
+          "end_inclusive": 6291455,
+          "total_source_bytes": 8669066
+        },
         "etag": "\"84478a-5ffaf44c9f880\"",
         "accepted": true
       },
@@ -1082,7 +1502,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 6291456-8388607/8669066",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 6291456,
+          "end_inclusive": 8388607,
+          "total_source_bytes": 8669066
+        },
         "etag": "\"84478a-5ffaf44c9f880\"",
         "accepted": true
       },
@@ -1092,7 +1517,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 280458,
-        "content_range": "bytes 8388608-8669065/8669066",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 8388608,
+          "end_inclusive": 8669065,
+          "total_source_bytes": 8669066
+        },
         "etag": "\"84478a-5ffaf44c9f880\"",
         "accepted": true
       }
@@ -1115,7 +1545,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 0-2097151/9167569",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 0,
+          "end_inclusive": 2097151,
+          "total_source_bytes": 9167569
+        },
         "etag": "\"8be2d1-5ffaf43c69240\"",
         "accepted": true
       },
@@ -1125,7 +1560,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 2097152-4194303/9167569",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 2097152,
+          "end_inclusive": 4194303,
+          "total_source_bytes": 9167569
+        },
         "etag": "\"8be2d1-5ffaf43c69240\"",
         "accepted": true
       },
@@ -1135,7 +1575,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 4194304-6291455/9167569",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 4194304,
+          "end_inclusive": 6291455,
+          "total_source_bytes": 9167569
+        },
         "etag": "\"8be2d1-5ffaf43c69240\"",
         "accepted": true
       },
@@ -1145,7 +1590,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 6291456-8388607/9167569",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 6291456,
+          "end_inclusive": 8388607,
+          "total_source_bytes": 9167569
+        },
         "etag": "\"8be2d1-5ffaf43c69240\"",
         "accepted": true
       },
@@ -1155,7 +1605,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 778961,
-        "content_range": "bytes 8388608-9167568/9167569",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 8388608,
+          "end_inclusive": 9167568,
+          "total_source_bytes": 9167569
+        },
         "etag": "\"8be2d1-5ffaf43c69240\"",
         "accepted": true
       }
@@ -1178,7 +1633,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 0-2097151/9737783",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 0,
+          "end_inclusive": 2097151,
+          "total_source_bytes": 9737783
+        },
         "etag": "\"949637-5ffaf377f42c0\"",
         "accepted": true
       },
@@ -1188,7 +1648,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 2097152-4194303/9737783",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 2097152,
+          "end_inclusive": 4194303,
+          "total_source_bytes": 9737783
+        },
         "etag": "\"949637-5ffaf377f42c0\"",
         "accepted": true
       },
@@ -1198,7 +1663,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 4194304-6291455/9737783",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 4194304,
+          "end_inclusive": 6291455,
+          "total_source_bytes": 9737783
+        },
         "etag": "\"949637-5ffaf377f42c0\"",
         "accepted": true
       },
@@ -1208,7 +1678,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 6291456-8388607/9737783",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 6291456,
+          "end_inclusive": 8388607,
+          "total_source_bytes": 9737783
+        },
         "etag": "\"949637-5ffaf377f42c0\"",
         "accepted": true
       },
@@ -1218,7 +1693,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 1349175,
-        "content_range": "bytes 8388608-9737782/9737783",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 8388608,
+          "end_inclusive": 9737782,
+          "total_source_bytes": 9737783
+        },
         "etag": "\"949637-5ffaf377f42c0\"",
         "accepted": true
       }
@@ -1241,7 +1721,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 0-2097151/10341847",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 0,
+          "end_inclusive": 2097151,
+          "total_source_bytes": 10341847
+        },
         "etag": "\"9dcdd7-5ffaf497f6a40\"",
         "accepted": true
       },
@@ -1251,7 +1736,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 2097152-4194303/10341847",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 2097152,
+          "end_inclusive": 4194303,
+          "total_source_bytes": 10341847
+        },
         "etag": "\"9dcdd7-5ffaf497f6a40\"",
         "accepted": true
       },
@@ -1261,7 +1751,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 4194304-6291455/10341847",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 4194304,
+          "end_inclusive": 6291455,
+          "total_source_bytes": 10341847
+        },
         "etag": "\"9dcdd7-5ffaf497f6a40\"",
         "accepted": true
       },
@@ -1271,7 +1766,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 6291456-8388607/10341847",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 6291456,
+          "end_inclusive": 8388607,
+          "total_source_bytes": 10341847
+        },
         "etag": "\"9dcdd7-5ffaf497f6a40\"",
         "accepted": true
       },
@@ -1281,7 +1781,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 1953239,
-        "content_range": "bytes 8388608-10341846/10341847",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 8388608,
+          "end_inclusive": 10341846,
+          "total_source_bytes": 10341847
+        },
         "etag": "\"9dcdd7-5ffaf497f6a40\"",
         "accepted": true
       }
@@ -1304,7 +1809,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 0-2097151/9807537",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 0,
+          "end_inclusive": 2097151,
+          "total_source_bytes": 9807537
+        },
         "etag": "\"95a6b1-5ffaf42f0f2c0\"",
         "accepted": true
       },
@@ -1314,7 +1824,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 2097152-4194303/9807537",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 2097152,
+          "end_inclusive": 4194303,
+          "total_source_bytes": 9807537
+        },
         "etag": "\"95a6b1-5ffaf42f0f2c0\"",
         "accepted": true
       },
@@ -1324,7 +1839,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 4194304-6291455/9807537",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 4194304,
+          "end_inclusive": 6291455,
+          "total_source_bytes": 9807537
+        },
         "etag": "\"95a6b1-5ffaf42f0f2c0\"",
         "accepted": true
       },
@@ -1334,7 +1854,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 6291456-8388607/9807537",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 6291456,
+          "end_inclusive": 8388607,
+          "total_source_bytes": 9807537
+        },
         "etag": "\"95a6b1-5ffaf42f0f2c0\"",
         "accepted": true
       },
@@ -1344,7 +1869,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 1418929,
-        "content_range": "bytes 8388608-9807536/9807537",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 8388608,
+          "end_inclusive": 9807536,
+          "total_source_bytes": 9807537
+        },
         "etag": "\"95a6b1-5ffaf42f0f2c0\"",
         "accepted": true
       }
@@ -1367,7 +1897,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 0-2097151/10071259",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 0,
+          "end_inclusive": 2097151,
+          "total_source_bytes": 10071259
+        },
         "etag": "\"99acdb-5ffaf4145b3c0\"",
         "accepted": true
       },
@@ -1377,7 +1912,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 2097152-4194303/10071259",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 2097152,
+          "end_inclusive": 4194303,
+          "total_source_bytes": 10071259
+        },
         "etag": "\"99acdb-5ffaf4145b3c0\"",
         "accepted": true
       },
@@ -1387,7 +1927,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 4194304-6291455/10071259",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 4194304,
+          "end_inclusive": 6291455,
+          "total_source_bytes": 10071259
+        },
         "etag": "\"99acdb-5ffaf4145b3c0\"",
         "accepted": true
       },
@@ -1397,7 +1942,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 6291456-8388607/10071259",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 6291456,
+          "end_inclusive": 8388607,
+          "total_source_bytes": 10071259
+        },
         "etag": "\"99acdb-5ffaf4145b3c0\"",
         "accepted": true
       },
@@ -1407,7 +1957,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 1682651,
-        "content_range": "bytes 8388608-10071258/10071259",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 8388608,
+          "end_inclusive": 10071258,
+          "total_source_bytes": 10071259
+        },
         "etag": "\"99acdb-5ffaf4145b3c0\"",
         "accepted": true
       }
@@ -1430,7 +1985,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 0-2097151/9734462",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 0,
+          "end_inclusive": 2097151,
+          "total_source_bytes": 9734462
+        },
         "etag": "\"94893e-5ffaf499deec0\"",
         "accepted": true
       },
@@ -1440,7 +2000,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 2097152-4194303/9734462",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 2097152,
+          "end_inclusive": 4194303,
+          "total_source_bytes": 9734462
+        },
         "etag": "\"94893e-5ffaf499deec0\"",
         "accepted": true
       },
@@ -1450,7 +2015,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 4194304-6291455/9734462",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 4194304,
+          "end_inclusive": 6291455,
+          "total_source_bytes": 9734462
+        },
         "etag": "\"94893e-5ffaf499deec0\"",
         "accepted": true
       },
@@ -1460,7 +2030,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 6291456-8388607/9734462",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 6291456,
+          "end_inclusive": 8388607,
+          "total_source_bytes": 9734462
+        },
         "etag": "\"94893e-5ffaf499deec0\"",
         "accepted": true
       },
@@ -1470,7 +2045,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 1345854,
-        "content_range": "bytes 8388608-9734461/9734462",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 8388608,
+          "end_inclusive": 9734461,
+          "total_source_bytes": 9734462
+        },
         "etag": "\"94893e-5ffaf499deec0\"",
         "accepted": true
       }
@@ -1493,7 +2073,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 0-2097151/8705767",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 0,
+          "end_inclusive": 2097151,
+          "total_source_bytes": 8705767
+        },
         "etag": "\"84d6e7-5ffaf31e4ef40\"",
         "accepted": true
       },
@@ -1503,7 +2088,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 2097152-4194303/8705767",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 2097152,
+          "end_inclusive": 4194303,
+          "total_source_bytes": 8705767
+        },
         "etag": "\"84d6e7-5ffaf31e4ef40\"",
         "accepted": true
       },
@@ -1513,7 +2103,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 4194304-6291455/8705767",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 4194304,
+          "end_inclusive": 6291455,
+          "total_source_bytes": 8705767
+        },
         "etag": "\"84d6e7-5ffaf31e4ef40\"",
         "accepted": true
       },
@@ -1523,7 +2118,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 6291456-8388607/8705767",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 6291456,
+          "end_inclusive": 8388607,
+          "total_source_bytes": 8705767
+        },
         "etag": "\"84d6e7-5ffaf31e4ef40\"",
         "accepted": true
       },
@@ -1533,7 +2133,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 317159,
-        "content_range": "bytes 8388608-8705766/8705767",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 8388608,
+          "end_inclusive": 8705766,
+          "total_source_bytes": 8705767
+        },
         "etag": "\"84d6e7-5ffaf31e4ef40\"",
         "accepted": true
       }
@@ -1556,7 +2161,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 0-2097151/9392498",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 0,
+          "end_inclusive": 2097151,
+          "total_source_bytes": 9392498
+        },
         "etag": "\"8f5172-5ffaf44e87d00\"",
         "accepted": true
       },
@@ -1566,7 +2176,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 2097152-4194303/9392498",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 2097152,
+          "end_inclusive": 4194303,
+          "total_source_bytes": 9392498
+        },
         "etag": "\"8f5172-5ffaf44e87d00\"",
         "accepted": true
       },
@@ -1576,7 +2191,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 4194304-6291455/9392498",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 4194304,
+          "end_inclusive": 6291455,
+          "total_source_bytes": 9392498
+        },
         "etag": "\"8f5172-5ffaf44e87d00\"",
         "accepted": true
       },
@@ -1586,7 +2206,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 6291456-8388607/9392498",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 6291456,
+          "end_inclusive": 8388607,
+          "total_source_bytes": 9392498
+        },
         "etag": "\"8f5172-5ffaf44e87d00\"",
         "accepted": true
       },
@@ -1596,7 +2221,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 1003890,
-        "content_range": "bytes 8388608-9392497/9392498",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 8388608,
+          "end_inclusive": 9392497,
+          "total_source_bytes": 9392498
+        },
         "etag": "\"8f5172-5ffaf44e87d00\"",
         "accepted": true
       }
@@ -1619,7 +2249,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 0-2097151/9626799",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 0,
+          "end_inclusive": 2097151,
+          "total_source_bytes": 9626799
+        },
         "etag": "\"92e4af-5ffaf379dc740\"",
         "accepted": true
       },
@@ -1629,7 +2264,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 2097152-4194303/9626799",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 2097152,
+          "end_inclusive": 4194303,
+          "total_source_bytes": 9626799
+        },
         "etag": "\"92e4af-5ffaf379dc740\"",
         "accepted": true
       },
@@ -1639,7 +2279,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 4194304-6291455/9626799",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 4194304,
+          "end_inclusive": 6291455,
+          "total_source_bytes": 9626799
+        },
         "etag": "\"92e4af-5ffaf379dc740\"",
         "accepted": true
       },
@@ -1649,7 +2294,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 6291456-8388607/9626799",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 6291456,
+          "end_inclusive": 8388607,
+          "total_source_bytes": 9626799
+        },
         "etag": "\"92e4af-5ffaf379dc740\"",
         "accepted": true
       },
@@ -1659,7 +2309,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 1238191,
-        "content_range": "bytes 8388608-9626798/9626799",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 8388608,
+          "end_inclusive": 9626798,
+          "total_source_bytes": 9626799
+        },
         "etag": "\"92e4af-5ffaf379dc740\"",
         "accepted": true
       }
@@ -1682,7 +2337,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 0-2097151/10147388",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 0,
+          "end_inclusive": 2097151,
+          "total_source_bytes": 10147388
+        },
         "etag": "\"9ad63c-5ffaf44bab640\"",
         "accepted": true
       },
@@ -1692,7 +2352,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 2097152-4194303/10147388",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 2097152,
+          "end_inclusive": 4194303,
+          "total_source_bytes": 10147388
+        },
         "etag": "\"9ad63c-5ffaf44bab640\"",
         "accepted": true
       },
@@ -1702,7 +2367,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 4194304-6291455/10147388",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 4194304,
+          "end_inclusive": 6291455,
+          "total_source_bytes": 10147388
+        },
         "etag": "\"9ad63c-5ffaf44bab640\"",
         "accepted": true
       },
@@ -1712,7 +2382,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 6291456-8388607/10147388",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 6291456,
+          "end_inclusive": 8388607,
+          "total_source_bytes": 10147388
+        },
         "etag": "\"9ad63c-5ffaf44bab640\"",
         "accepted": true
       },
@@ -1722,7 +2397,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 1758780,
-        "content_range": "bytes 8388608-10147387/10147388",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 8388608,
+          "end_inclusive": 10147387,
+          "total_source_bytes": 10147388
+        },
         "etag": "\"9ad63c-5ffaf44bab640\"",
         "accepted": true
       }
@@ -1745,7 +2425,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 0-2097151/9653782",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 0,
+          "end_inclusive": 2097151,
+          "total_source_bytes": 9653782
+        },
         "etag": "\"934e16-5ffaf3a1ea5c0\"",
         "accepted": true
       },
@@ -1755,7 +2440,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 2097152-4194303/9653782",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 2097152,
+          "end_inclusive": 4194303,
+          "total_source_bytes": 9653782
+        },
         "etag": "\"934e16-5ffaf3a1ea5c0\"",
         "accepted": true
       },
@@ -1765,7 +2455,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 4194304-6291455/9653782",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 4194304,
+          "end_inclusive": 6291455,
+          "total_source_bytes": 9653782
+        },
         "etag": "\"934e16-5ffaf3a1ea5c0\"",
         "accepted": true
       },
@@ -1775,7 +2470,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 6291456-8388607/9653782",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 6291456,
+          "end_inclusive": 8388607,
+          "total_source_bytes": 9653782
+        },
         "etag": "\"934e16-5ffaf3a1ea5c0\"",
         "accepted": true
       },
@@ -1785,7 +2485,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 1265174,
-        "content_range": "bytes 8388608-9653781/9653782",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 8388608,
+          "end_inclusive": 9653781,
+          "total_source_bytes": 9653782
+        },
         "etag": "\"934e16-5ffaf3a1ea5c0\"",
         "accepted": true
       }
@@ -1808,7 +2513,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 0-2097151/10580458",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 0,
+          "end_inclusive": 2097151,
+          "total_source_bytes": 10580458
+        },
         "etag": "\"a171ea-5ffaf36c827c0\"",
         "accepted": true
       },
@@ -1818,7 +2528,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 2097152-4194303/10580458",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 2097152,
+          "end_inclusive": 4194303,
+          "total_source_bytes": 10580458
+        },
         "etag": "\"a171ea-5ffaf36c827c0\"",
         "accepted": true
       },
@@ -1828,7 +2543,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 4194304-6291455/10580458",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 4194304,
+          "end_inclusive": 6291455,
+          "total_source_bytes": 10580458
+        },
         "etag": "\"a171ea-5ffaf36c827c0\"",
         "accepted": true
       },
@@ -1838,7 +2558,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 6291456-8388607/10580458",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 6291456,
+          "end_inclusive": 8388607,
+          "total_source_bytes": 10580458
+        },
         "etag": "\"a171ea-5ffaf36c827c0\"",
         "accepted": true
       },
@@ -1848,7 +2573,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 8388608-10485759/10580458",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 8388608,
+          "end_inclusive": 10485759,
+          "total_source_bytes": 10580458
+        },
         "etag": "\"a171ea-5ffaf36c827c0\"",
         "accepted": true
       },
@@ -1858,7 +2588,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 94698,
-        "content_range": "bytes 10485760-10580457/10580458",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 10485760,
+          "end_inclusive": 10580457,
+          "total_source_bytes": 10580458
+        },
         "etag": "\"a171ea-5ffaf36c827c0\"",
         "accepted": true
       }
@@ -1881,7 +2616,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 0-2097151/9330801",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 0,
+          "end_inclusive": 2097151,
+          "total_source_bytes": 9330801
+        },
         "etag": "\"8e6071-5ffaf3854e240\"",
         "accepted": true
       },
@@ -1891,7 +2631,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 2097152-4194303/9330801",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 2097152,
+          "end_inclusive": 4194303,
+          "total_source_bytes": 9330801
+        },
         "etag": "\"8e6071-5ffaf3854e240\"",
         "accepted": true
       },
@@ -1901,7 +2646,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 4194304-6291455/9330801",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 4194304,
+          "end_inclusive": 6291455,
+          "total_source_bytes": 9330801
+        },
         "etag": "\"8e6071-5ffaf3854e240\"",
         "accepted": true
       },
@@ -1911,7 +2661,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 2097152,
-        "content_range": "bytes 6291456-8388607/9330801",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 6291456,
+          "end_inclusive": 8388607,
+          "total_source_bytes": 9330801
+        },
         "etag": "\"8e6071-5ffaf3854e240\"",
         "accepted": true
       },
@@ -1921,7 +2676,12 @@
         "attempt": 1,
         "status": 206,
         "bytes": 942193,
-        "content_range": "bytes 8388608-9330800/9330801",
+        "content_range": {
+          "unit": "bytes",
+          "start_inclusive": 8388608,
+          "end_inclusive": 9330800,
+          "total_source_bytes": 9330801
+        },
         "etag": "\"8e6071-5ffaf3854e240\"",
         "accepted": true
       }

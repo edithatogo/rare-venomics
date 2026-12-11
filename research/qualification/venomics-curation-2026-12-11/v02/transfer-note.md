@@ -24,3 +24,14 @@ prove expected source SHA1, local SHA256 and length. Its normal external-source
 acquisition should retain those length and digest gates; the initial HTTP 200
 alone was insufficient evidence of successful acquisition. No new uploader,
 publication downloader or alternate trust path is supplied by this package.
+
+## Structured public transport projection
+
+The public range receipt uses typed start, end and total byte fields parsed
+from the original HTTP Content-Range headers. All 152 observed headers match
+the independent request offsets/end/source sizes; all 151 accepted intervals
+also match their received byte counts. The four failed attempts remain visible.
+Complete originals and original transport receipts remain private and unchanged;
+source SHA1/SHA256 and full-file byte counts retain their exact identities.
+The earlier public receipt had already replaced 30 private cache paths with
+dataset-relative paths. No scanner policy or source transfer logic was changed.

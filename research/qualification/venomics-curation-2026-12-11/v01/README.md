@@ -64,8 +64,11 @@ use; it does not alter those cells, fit an antivenom effect or merge sources.
 The exact [accompanying metadata](expanded-accompanying-metadata.txt) is supplied
 with the aggregate projection, including its full required acknowledgment,
 disclaimer, privacy and no-direct-marketing conditions. It retains the source's
-original encoding and bytes. The original catalogue XMLs are metadata snapshots,
-not original historical clinical-workbook bytes.
+original encoding and bytes. The historical catalogue XML is an original metadata snapshot. The expanded
+catalogue is an explicitly derived scientific JSON projection omitting its
+geographic geometry, contact and service metadata, with original source hash
+and exact supplied metadata retained. Neither is original historical
+clinical-workbook bytes.
 
 For a private replay, place the pinned originals and these protocol/script
 snapshots together in a new directory outside the repository, then execute

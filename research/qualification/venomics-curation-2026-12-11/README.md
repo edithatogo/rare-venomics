@@ -15,7 +15,7 @@ create that link.
 
 | Stream | Additional completed work | Supported use | Remaining limit |
 |---|---|---|---|
-| V01 clinical and event sources | Private, protocol-bound eAtlas version/timing QC; original catalogue metadata and mandatory accompanying terms preserved | Aggregate source quality and coverage description | Historical 2017 workbook is still unrecovered; source records are not unique patients or independent sting events |
+| V01 clinical and event sources | Private, protocol-bound eAtlas version/timing QC; catalogue provenance and mandatory accompanying terms preserved | Aggregate source quality and coverage description | Historical 2017 workbook is still unrecovered; source records are not unique patients or independent sting events |
 | V01 Australian burden | Source-specific case-unit correction and exact AIHW/AVIP numerator reconciliation | Separate published aggregate burden questions | Different selectors and unresolved source discrepancies prevent a single pooled count |
 | V02 five reference snakes | 30 complete Comet search files and original checksum manifest, with animal, gland-library, aliquot and run mapping | Provenance and measurement qualification | Accepted abundance tables remain inaccessible; search hits are not validated abundance estimates |
 | V02 jellyfish references | Morbakka library/pool mapping, two Chironex article originals and an additional versioned Morbakka mitochondrial reference | Animal identification and reference provenance | Pooling, reused specimens and accession/version discrepancies limit biological comparisons |
@@ -24,7 +24,7 @@ create that link.
 The static acquisition selection contains 91 complete originals totalling
 408,300,158 bytes: 31 PXD043541 files (288,579,838 bytes), 59 GSE92866 CEL files
 (117,520,824 bytes) and the GSE248215 article supplement ZIP (2,199,496 bytes).
-Small immutable metadata, source XML and GenBank snapshots are additional
+Small immutable metadata, labelled projections, source XML and GenBank snapshots are additional
 manifest objects. Acquisition, repository delivery, scientific execution and
 Hugging Face publication have separate receipts; a local acquisition does not
 by itself establish remote publication.
@@ -53,6 +53,9 @@ do not establish exact clinical timing. No row-level narratives, individual
 dates, coordinates, demographic subgroups or stable row fingerprints are
 selected for the public projection. The exact source acknowledgement,
 disclaimer and accompanying metadata travel with the aggregate projection.
+The expanded catalogue is an explicitly derived factual projection; its
+nonessential geographic-extent geometry is omitted, while the full original
+XML remains privately preserved with its source URL and hash.
 
 The original `eAtlas_extract_event_20171018.xlsx` remains unrecovered. The
 current historical catalogue points to the expanded archive, which contains
