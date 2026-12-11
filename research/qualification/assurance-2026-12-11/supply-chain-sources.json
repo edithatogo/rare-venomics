@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-12-10T20:40:54Z",
+  "local_date": "2026-12-11",
+  "local_timezone": "Australia/Brisbane",
+  "repository": {
+    "name": "edithatogo/rare-venomics",
+    "revision": "97cdfe1d05c004f2b516219c934961b84e823315"
+  },
+  "central": {
+    "repository": "edithatogo/repository-standards",
+    "revision": "57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf",
+    "files": [
+      {
+        "path": "profiles/archetype-profiles.json",
+        "bytes": 7349,
+        "sha256": "23cb0eac548b1fe42a28423109ea7eb608b6fa4a5e84b89e6b55d726512ab211"
+      },
+      {
+        "path": "registry/repositories.json",
+        "bytes": 225227,
+        "sha256": "501789d9a98bf53b68e0018bfc24cd1656e8f0e6e53108f8f1083510f4cbaf99"
+      },
+      {
+        "path": "registry/assurance-controls.json",
+        "bytes": 1788,
+        "sha256": "b5aab2901664042ca0062b47b25edfe18c809359a17cfd385b99743e0aba343d"
+      },
+      {
+        "path": "docs/assurance-scorecards.md",
+        "bytes": 1528,
+        "sha256": "6f52005565bb72038037122cd4130ac50e666f3c851e7a47a081bd696cc175b7"
+      },
+      {
+        "path": ".github/actions/grype-scan/action.yml",
+        "bytes": 3553,
+        "sha256": "57a66ef1a14f0a11b49acce7d4c6cbac6596def6bef5bc5d4f6a20be7beff97a"
+      },
+      {
+        "path": "scripts/grype_scan.py",
+        "bytes": 20172,
+        "sha256": "08d5cf680b975edb7b139f1164728bb11a9022f09cbfb34c1812599eae5ba7dc"
+      },
+      {
+        "path": ".github/workflows/estate-conformance.yml",
+        "bytes": 6763,
+        "sha256": "a6d90ea1800d308d1a587e89e3035aadd9662963796a01a79af9dcdccacae5e1"
+      },
+      {
+        "path": "scripts/attested_evidence.py",
+        "bytes": 8337,
+        "sha256": "1595d42195c217f49d89e935a455db763b40ebcdd4e432d3e305c28cdc407ed5"
+      }
+    ]
+  },
+  "osps": {
+    "repository": "ossf/security-baseline",
+    "revision": "4fde524604151efa4f5bbe5a08e49e866d2c7af9",
+    "version": "2026.08.28",
+    "file": {
+      "path": "docs/versions/2026-08-28.md",
+      "bytes": 115570,
+      "sha256": "2a43dfd1412b4b5dbf8a45bacc9ac6e72f3b7918420020103039e7926255e7d0"
+    },
+    "level_one_control_ids": [
+      "OSPS-AC-01.01",
+      "OSPS-AC-02.01",
+      "OSPS-AC-03.01",
+      "OSPS-AC-03.02",
+      "OSPS-BR-01.01",
+      "OSPS-BR-01.03",
+      "OSPS-BR-03.01",
+      "OSPS-BR-03.02",
+      "OSPS-BR-07.01",
+      "OSPS-DO-01.01",
+      "OSPS-DO-02.01",
+      "OSPS-GV-02.01",
+      "OSPS-GV-03.01",
+      "OSPS-LE-02.01",
+      "OSPS-LE-02.02",
+      "OSPS-LE-03.01",
+      "OSPS-LE-03.02",
+      "OSPS-QA-01.01",
+      "OSPS-QA-01.02",
+      "OSPS-QA-02.01",
+      "OSPS-QA-04.01",
+      "OSPS-QA-05.01",
+      "OSPS-QA-05.02",
+      "OSPS-VM-02.01"
+    ],
+    "url": "https://github.com/ossf/security-baseline/blob/4fde524604151efa4f5bbe5a08e49e866d2c7af9/docs/versions/2026-08-28.md"
+  },
+  "security_insights": {
+    "repository": "ossf/security-insights",
+    "release": "v2.2.0",
+    "revision": "701ac2a02ef17fc8b316f5df685428773c51372a",
+    "upstream_schema_path": "spec/schema.cue",
+    "retained_schema": {
+      "path": "research/qualification/assurance-2026-12-11/supply-chain-security-insights-v2.2.0.cue",
+      "bytes": 16577,
+      "sha256": "4e4b61470b5484fc8969f2a8a77ffbe0712a7c8a870c2079188f246c14cd58b1"
+    },
+    "retained_license": {
+      "path": "research/qualification/assurance-2026-12-11/supply-chain-security-insights-LICENSE.txt",
+      "bytes": 789,
+      "sha256": "d5aacd695705474626cb91df8c2b4b9d0c82061547cf44deedfa154d36d50a1c"
+    },
+    "license_notice": "Community Specification License1.0 for specifications; MIT for source code unless otherwise designated; upstream conflict rule retained verbatim.",
+    "not_relicensed_as": "Apache-2.0",
+    "main_branch_not_used_as_schema_authority": true
+  },
+  "cue": {
+    "url": "https://github.com/cue-lang/cue/releases/download/v0.18.0/cue_v0.18.0_linux_amd64.tar.gz",
+    "bytes": 10364639,
+    "sha256": "6f763cc20c42174344fbead70737714d63a50c3fa7ec71179e67974c4f9c5f81",
+    "binary_sha256": "602b58e9e6573f5b0523dd7584027341ce70c6d397b75cb8b50913f4c008e296",
+    "binary_bytes": 25788576,
+    "elapsed_seconds": 9.916,
+    "outcome": "verified_archive_and_regular_binary"
+  },
+  "github_codeql_documentation": {
+    "url": "https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/configure-code-scanning/configure-code-scanning",
+    "observed_on": "2026-12-11",
+    "scope": "Default setup administrative role; supported Rust none mode and Python, provider-managed versus advanced upload interaction."
+  },
+  "inherited_community_files": {
+    "security": "https://github.com/edithatogo/.github/blob/main/SECURITY.md",
+    "contributing": "https://github.com/edithatogo/.github/blob/main/CONTRIBUTING.md",
+    "observed_readable": true,
+    "scope": "Read for generic policy reuse, not proof of provider private-reporting enablement."
+  },
+  "alint": {
+    "requested_source": "https://github.com/asamarts/alint",
+    "documentation": "https://alint.org/docs/getting-started/installation/",
+    "observations": [
+      {
+        "method": "GitHub connector repository fetch",
+        "outcome": "301 moved to repository ID1214597864; repository-ID path unavailable to connector"
+      },
+      {
+        "method": "Unauthenticated direct public API GET",
+        "outcome": "404 Not Found"
+      },
+      {
+        "method": "git clone --depth1 exact requested repository",
+        "outcome": "exit128; authentication prompt unavailable"
+      },
+      {
+        "method": "Official documentation search",
+        "outcome": "Cached upstream documentation readable; no exact live source/binary qualification"
+      },
+      {
+        "method": "Native GitHub repository search and candidate read",
+        "outcome": "alint-dev/alint ID1271297528 describes a different intent-driven ESLint-like project; not substituted"
+      }
+    ],
+    "adopted": false,
+    "source_pin": null,
+    "binary_checksum": null,
+    "negative_fixture_executed": false,
+    "disposition": "deferred_exact_upstream_qualification_unavailable",
+    "coverage_overlap": [
+      "OSS baseline and repository structure",
+      "CI workflow immutable pins",
+      "toolchain pin consistency"
+    ],
+    "existing_controls_retained": true
+  }
+}

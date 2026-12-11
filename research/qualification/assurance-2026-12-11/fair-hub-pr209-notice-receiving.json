@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "record_type": "pr209_notice_immutable_receiving",
+  "observed_at_utc": "2026-12-10T21:27:05.293902+00:00",
+  "source_revision": "4fe932bbf3e5baf8d86bbac39d33de197232cd33",
+  "hub_revision": "6a06925be55689c2f6e4992dfc2975b851f617ad",
+  "release_id": "2026-12-11-venomics-notices",
+  "status": "remote_verified",
+  "input_receipt": {
+    "schema_version": 1,
+    "record_type": "verified_pipeline_input",
+    "role": "input",
+    "status": "remote_verified",
+    "dataset_repo_id": "edithatogo/rare-omics-atlas",
+    "release_id": "2026-12-11-venomics-notices",
+    "consumer_stages": [],
+    "source_revision": "4fe932bbf3e5baf8d86bbac39d33de197232cd33",
+    "plan_sha256": "aca63685402762364fc145115f16a6fb049d07e624de1eb83a0bf25d52205908",
+    "manifest_sha256": "df436677166ab4106254de99edb7b84639b4a393dcd9d9fafd972a6d93744c01",
+    "manifest_path": "research/releases/2026-12-11-venomics-notices/manifest.json",
+    "source_manifest": {
+      "path": "research/releases/2026-12-11-venomics-notices/manifest.json",
+      "sha256": "df436677166ab4106254de99edb7b84639b4a393dcd9d9fafd972a6d93744c01"
+    },
+    "hub_revision": "6a06925be55689c2f6e4992dfc2975b851f617ad",
+    "objects": [
+      {
+        "path_in_repo": "README.md",
+        "relative_path": "README.md",
+        "size_bytes": 9428,
+        "sha256": "c88f3a977feaf8eb6f05ad35d1081ab6bc13babe7388a1a646af4713e9c50a08"
+      },
+      {
+        "path_in_repo": "LICENSES.md",
+        "relative_path": "LICENSES.md",
+        "size_bytes": 8687,
+        "sha256": "7ac55eb74b3b3ffca17466972500ca524ae5a44e163c06feacd968e5a15cf566"
+      }
+    ],
+    "remote_objects": [
+      {
+        "path_in_repo": "README.md",
+        "size_bytes": 9428,
+        "local_sha256": "c88f3a977feaf8eb6f05ad35d1081ab6bc13babe7388a1a646af4713e9c50a08",
+        "verification_method": "download_sha256",
+        "observed_hash": "c88f3a977feaf8eb6f05ad35d1081ab6bc13babe7388a1a646af4713e9c50a08",
+        "status": "verified"
+      },
+      {
+        "path_in_repo": "LICENSES.md",
+        "size_bytes": 8687,
+        "local_sha256": "7ac55eb74b3b3ffca17466972500ca524ae5a44e163c06feacd968e5a15cf566",
+        "verification_method": "download_sha256",
+        "observed_hash": "7ac55eb74b3b3ffca17466972500ca524ae5a44e163c06feacd968e5a15cf566",
+        "status": "verified"
+      },
+      {
+        "path_in_repo": "releases/2026-12-11-venomics-notices/manifest.json",
+        "size_bytes": 1506,
+        "local_sha256": "df436677166ab4106254de99edb7b84639b4a393dcd9d9fafd972a6d93744c01",
+        "verification_method": "download_sha256",
+        "observed_hash": "df436677166ab4106254de99edb7b84639b4a393dcd9d9fafd972a6d93744c01",
+        "status": "verified"
+      }
+    ]
+  },
+  "provenance": {
+    "path_in_repo": "releases/2026-12-11-venomics-notices/provenance.json",
+    "size_bytes": 1230,
+    "sha256": "7066d8fef6787f09bee860944c2f319bcf7bc481b8e098e6459946e054690ab2",
+    "source_revision": "4fe932bbf3e5baf8d86bbac39d33de197232cd33",
+    "source_commit_url": "https://github.com/edithatogo/rare-omics-atlas/commit/4fe932bbf3e5baf8d86bbac39d33de197232cd33",
+    "publisher_sha256": "090fea7cf335b68a042c7aeb127ce7576d5a6d4e2cff7f54a5458bd01018a751"
+  },
+  "publication_performed": false,
+  "purpose": "Establish the genuine notice-publication revision for canonical-plan historical reuse before the separately reviewed metadata card replacement. No inventory of the full34-release plan was run here."
+}

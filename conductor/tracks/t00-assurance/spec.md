@@ -38,8 +38,9 @@ reason to suppress a scanner.
 - A06–A07: real release subject checksums, verifiable attestation/builder/source
   identity, verified consumer read-back, recovery and operational metrics. Do
   not attest arbitrary unbuilt path or use signed SBOM as proof of scientific
-  accuracy. Keep current publisher ownership, #167 and remaining releases in
-  their existing PRs.
+  accuracy. Reuse the received #167 publisher and existing trusted publication
+  route. Consolidate review repairs, evidence and the new metadata release in
+  WP-ASSURANCE-01; a control or receipt does not require its own PR.
 - A08: separate public Hub access, card/rights and citation, immutable
   exact-release files and schema/lineage, archive/model security, clinical
   privacy and reproducibility. Prefer existing pinned manifest validator and

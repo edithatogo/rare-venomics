@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "reviewer": "fair_hub",
+  "author": "supply_chain",
+  "independent_agent_context": true,
+  "independent_human_review": false,
+  "reviewed_at_utc": "2026-12-10T20:53:11.586296+00:00",
+  "source_revision": "97cdfe1d05c004f2b516219c934961b84e823315",
+  "binding_checks": [
+    {
+      "kind": "source_bindings",
+      "path": "AGENTS.md",
+      "sha256": "4e947bf0fd225d7f86a4d7f7e1b084268c8a2220867990a53b3b367f4087a107",
+      "match": true
+    },
+    {
+      "kind": "source_bindings",
+      "path": "conductor/policy/current.md",
+      "sha256": "af3f1973cc7139259627ef38fc8c631dac970397c63c0090cd6aaeef527f4778",
+      "match": true
+    },
+    {
+      "kind": "source_bindings",
+      "path": "conductor/workflow.md",
+      "sha256": "2bc69d93c512258380fa9f79bd46e4543106cfe4b6c120fecf982aa4246f5797",
+      "match": true
+    },
+    {
+      "kind": "source_bindings",
+      "path": "research/ci-plan.md",
+      "sha256": "8aedb0373e38b836054945200bd2dfcc0033e34c1ab001cf1b38f51e9fc5b387",
+      "match": true
+    },
+    {
+      "kind": "source_bindings",
+      "path": ".github/workflows/ci.yml",
+      "sha256": "4330968de23a8b8dea2410df356e5a2f7220b5e13f645ccd9b20c3ff81f06bb5",
+      "match": true
+    },
+    {
+      "kind": "source_bindings",
+      "path": ".github/workflows/publish-hf.yml",
+      "sha256": "eda0882435d8127aadbece0bee1c2510ae42d0c5eec4b687530fc6560eee385e",
+      "match": true
+    },
+    {
+      "kind": "source_bindings",
+      "path": ".github/workflows/repository-assurance.yml",
+      "sha256": "a6f88e8b516d20be72ff67f7e530fe2ab18226fa1dbd46e2396d8dcc29fd36b6",
+      "match": true
+    },
+    {
+      "kind": "source_bindings",
+      "path": ".github/workflows/scorecard.yml",
+      "sha256": "a3e09faf6576b878ecc65600e62f26fbe8eb58f6551c79a92abe21c749e63199",
+      "match": true
+    },
+    {
+      "kind": "source_bindings",
+      "path": ".github/opengrep-reviewed-findings.json",
+      "sha256": "accbfffc270b81d46265377597ece82cb6862b0c60e20faeeb1b07ed58f8fb8f",
+      "match": true
+    },
+    {
+      "kind": "source_bindings",
+      "path": "tools/hf-release/pyproject.toml",
+      "sha256": "e5eb1600387118869f6a60fa19ec3be591acb65d03eb053a3cc0af4dcf8a8c47",
+      "match": true
+    },
+    {
+      "kind": "source_bindings",
+      "path": "tools/hf-release/uv.lock",
+      "sha256": "eff88a13687236d03614d7c3288b67850b4cd3a560b8a8c2dd89a328c86d996a",
+      "match": true
+    },
+    {
+      "kind": "candidate_bindings",
+      "path": "SECURITY.md",
+      "sha256": "d983536a717400b4c8b225ada069c1d6f6059d30f5af47e7c60aa5eb7f0b7308",
+      "match": true
+    },
+    {
+      "kind": "candidate_bindings",
+      "path": "CONTRIBUTING.md",
+      "sha256": "18f3a19c1872048c87d094dd7d5ecf61f02e40afbffdf10479223e0d4f734f20",
+      "match": true
+    },
+    {
+      "kind": "candidate_bindings",
+      "path": "security-insights.yml",
+      "sha256": "49819c4658faebafb9c141a052adab5ef9615517952f3a7762b3e25c5921f9f4",
+      "match": true
+    },
+    {
+      "kind": "candidate_bindings",
+      "path": "research/security-assurance.md",
+      "sha256": "2388b2686074612a40c1785685b3ca5f271dfda11d066f6be0b9dfd1dee50fb3",
+      "match": true
+    },
+    {
+      "kind": "official_source_retrieval",
+      "path": "research/qualification/assurance-2026-12-11/supply-chain-security-insights-v2.2.0.cue",
+      "sha256": "4e4b61470b5484fc8969f2a8a77ffbe0712a7c8a870c2079188f246c14cd58b1",
+      "match": true
+    },
+    {
+      "kind": "official_source_retrieval",
+      "path": "research/qualification/assurance-2026-12-11/supply-chain-security-insights-LICENSE.txt",
+      "sha256": "d5aacd695705474626cb91df8c2b4b9d0c82061547cf44deedfa154d36d50a1c",
+      "match": true
+    }
+  ],
+  "schema_replay": [
+    {
+      "case": "positive",
+      "exit_code": 0,
+      "matches_expected": true,
+      "input_sha256": "49819c4658faebafb9c141a052adab5ef9615517952f3a7762b3e25c5921f9f4",
+      "diagnostic_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "invalid_review_date",
+      "exit_code": 1,
+      "matches_expected": true,
+      "input_sha256": "403a7073f7fb486468eb0905ed458c0acceb7dc1ff30202c3248102e7b174d61",
+      "diagnostic_sha256": "5ec34b942b9bc8a4a4833adf4c98b1ef39ddd4b6b63c1c6ece198903b0fc5bac"
+    },
+    {
+      "case": "missing_schema_version",
+      "exit_code": 1,
+      "matches_expected": true,
+      "input_sha256": "2d3391f84b15c541b69a0e0ef05b78552ffa08847b79a2625c1bed27fd417980",
+      "diagnostic_sha256": "6d220988c4878fc616f63ca913fa213ceb33f3f0e55e74ca8da6824b46a13417"
+    },
+    {
+      "case": "missing_administrator",
+      "exit_code": 1,
+      "matches_expected": true,
+      "input_sha256": "9830593091f286cae6b8658d3ae2a768855170853f8d9fb18d9726c8fb6fdbe4",
+      "diagnostic_sha256": "daaa95e465df4a14bc10b889d9669b999ac4187f577615218caa7032952cee2a"
+    },
+    {
+      "case": "missing_core_team",
+      "exit_code": 1,
+      "matches_expected": true,
+      "input_sha256": "ac1d0ad493d225ce7fdcd7f64927c33b698924d82527fc6cad02bc29cb64047f",
+      "diagnostic_sha256": "f33ddd41f7f26fc36980b7e7144380f361f8c4339cbfd52d29c509f9f5703641"
+    },
+    {
+      "case": "invalid_repository_status",
+      "exit_code": 1,
+      "matches_expected": true,
+      "input_sha256": "db7d17a1df3de8282470fc3a9c73308d5f6797aa7287d3fa35819dd3fd70020e",
+      "diagnostic_sha256": "ebefc434bc9abd3ee9c7601b650580fa1219db89be99ed1834a5b0e99c4b0b3a"
+    },
+    {
+      "case": "invalid_contact_primary_type",
+      "exit_code": 1,
+      "matches_expected": true,
+      "input_sha256": "69c57a8b93f287af67025590482e27377b30bca1d7e4962d3c3f2904748d2c80",
+      "diagnostic_sha256": "ebdeb60e4a7ad1e248d77a21c153907739115d4882174f40fec768a65eee6bf2"
+    },
+    {
+      "case": "invalid_repository_url",
+      "exit_code": 1,
+      "matches_expected": true,
+      "input_sha256": "89ad38bd7ba310a477b7d3040f45a643ac4be7b06b5ca2d480c2eb92d21d9854",
+      "diagnostic_sha256": "195c33db1301971a6dca60c2e2c1700ff21fceabf64b543f6626c6af3a2a006a"
+    },
+    {
+      "case": "unknown_repository_field",
+      "exit_code": 1,
+      "matches_expected": true,
+      "input_sha256": "09208df9367ca1bb3fa4501b68e6ea8159b5350e7a90959b6ebeda55ecfcbcc5",
+      "diagnostic_sha256": "b83b6a9904e3e7bec8f6578b2c4336d7e2a812be22cafca989b1acb2c6ebee7c"
+    }
+  ],
+  "qualification_source": "Security Insights official v2.2.0, exact released commit701ac2a02ef17fc8b316f5df685428773c51372a; local retained files byte-matched independently",
+  "osps_official_source_sha256": "2a43dfd1412b4b5dbf8a45bacc9ac6e72f3b7918420020103039e7926255e7d0",
+  "osps": {
+    "official_version": "2026.08.28",
+    "official_control_count": 24,
+    "candidate_control_ids_match_exactly": true,
+    "dispositions_reviewed": 24,
+    "whole_conformity_claim": false
+  },
+  "inventory_replay": {
+    "tracked": 1076,
+    "own_regular_files": 1075,
+    "binary_candidates": [
+      {
+        "path": "research/qualification/hf-metadata-publication-2026-11-22.jpg",
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "c402211d60b3359d0e91c0a8306873f2bb9f1338",
+        "bytes": 110599,
+        "sha256": "2d2de039b18d9a0f63de298a742f184ac9038bb300fba0ed83ffb026fa3f168f"
+      }
+    ],
+    "executable_mode_files": [
+      {
+        "path": ".githooks/pre-commit",
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "d01e3069335bf690eb572d59e29b77ad722042b0",
+        "bytes": 110,
+        "sha256": "bfdfa037539fa918a8c4c6f98dcb0f8444faa9bb9813eb99ec353a4b5027f46e",
+        "source_shebang": true
+      }
+    ],
+    "generated_executable_magic_candidates": [],
+    "external_gitlinks": [
+      {
+        "path": ".agents/plugins/conductor",
+        "mode": "160000",
+        "kind": "commit",
+        "oid": "6e8f9a860bcdd6a2c423473c12e745200688c633"
+      }
+    ]
+  },
+  "reviewed_files": [
+    {
+      "path": "SECURITY.md",
+      "bytes": 2722,
+      "sha256": "d983536a717400b4c8b225ada069c1d6f6059d30f5af47e7c60aa5eb7f0b7308"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "bytes": 3198,
+      "sha256": "18f3a19c1872048c87d094dd7d5ecf61f02e40afbffdf10479223e0d4f734f20"
+    },
+    {
+      "path": "security-insights.yml",
+      "bytes": 3598,
+      "sha256": "49819c4658faebafb9c141a052adab5ef9615517952f3a7762b3e25c5921f9f4"
+    },
+    {
+      "path": "research/security-assurance.md",
+      "bytes": 11331,
+      "sha256": "2388b2686074612a40c1785685b3ca5f271dfda11d066f6be0b9dfd1dee50fb3"
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/supply-chain-assessment.json",
+      "bytes": 26650,
+      "sha256": "f572590bea21b21c1e36fa67bad5fd7d152dae3010328c4e9dba600f1cce001b"
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/supply-chain-security-insights-LICENSE.txt",
+      "bytes": 789,
+      "sha256": "d5aacd695705474626cb91df8c2b4b9d0c82061547cf44deedfa154d36d50a1c"
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/supply-chain-security-insights-v2.2.0.cue",
+      "bytes": 16577,
+      "sha256": "4e4b61470b5484fc8969f2a8a77ffbe0712a7c8a870c2079188f246c14cd58b1"
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/supply-chain-sources.json",
+      "bytes": 6308,
+      "sha256": "8c8c023c17c9397a36932962cacfc1e13ae54a682dfa2bbd08fda90e7ff454ab"
+    }
+  ],
+  "decision": "No blocking contribution defects found within the bounded A01-A03 assessment; integration and listed provider/release holds remain.",
+  "blocking_findings": [],
+  "semantic_review": [
+    {
+      "area": "OSPS mapping",
+      "finding": "All 24 Level 1 controls match the independently fetched exact official release. Unobserved account controls and pending software-asset licence evidence are not marked met. No whole-level conformity claim."
+    },
+    {
+      "area": "Security contacts",
+      "finding": "Names the actual maintainer and documents a safe route to request a private contact; does not invent enabled provider private reporting, a private email address, SLA or second human approver."
+    },
+    {
+      "area": "Existing CI scope",
+      "finding": "Bounded source references preserve read-only PR execution, trusted-main publication and explicit Codecov OIDC. Scope-limited OpenGrep coverage and remaining findings are retained; no full-repository clean scan claim."
+    },
+    {
+      "area": "Schema qualification",
+      "finding": "Independently retrieved released CUE schema and licence exactly match the retained bytes. Verified CUE binary digest before actual replay: positive accepted and all eight pinned invalid cases rejected. This validates structure, not truth."
+    },
+    {
+      "area": "Tracked binary inventory",
+      "finding": "Independent full tracked blob inventory at97cdfe reproduced1076records,1075own regular files, one historical JPEG, source-text executable hook and one excluded gitlink. No generated executable magic found; no malware-clearance claim."
+    },
+    {
+      "area": "Optional tool applicability",
+      "finding": "Alint is explicitly deferred for unavailable exact upstream qualification, not declared inapplicable or passed. CodeQL remains applicable with unknown provider state; R semantic checks remain separate. Grype reserved for an actual release subject."
+    },
+    {
+      "area": "Recovery and release conditions",
+      "finding": "Owner recovery is a documented procedure, not a performed drill. Actual release licences, attestation, current-base checks and receiving-main evidence remain pending."
+    }
+  ],
+  "review_limits": [
+    "Separate agent-context review; no independent human certification.",
+    "No authenticated account settings or provider mutation performed.",
+    "Reviewed the eight source files and bound historical evidence; root must assess any later integration modifications and actual candidate checks.",
+    "OSPS source and schema were independently fetched; provider observations are assessed as historical records, not newly observed provider state."
+  ]
+}

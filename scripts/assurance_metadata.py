@@ -1,0 +1,184 @@
+"""Project received release metadata without admitting data or publishing anything."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools/hf-release"))
+import pipeline
+import publisher as pub
+
+Record = dict[str, Any]
+HUB = "https://huggingface.co/datasets/" + pub.HUB_REPOSITORY
+# mlcroissant 1.1.1, source 5d3c11907c9264a1bc4d2d37b5c38b21c99dfa18.
+CONTEXT: Record = {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "data": {"@id": "cr:data", "@type": "@json"},
+    "dataType": {"@id": "cr:dataType", "@type": "@vocab"},
+    "dct": "http://purl.org/dc/terms/",
+    "description": {"@container": "@language"},
+    "equivalentProperty": "cr:equivalentProperty",
+    "examples": {"@id": "cr:examples", "@type": "@json"},
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "name": {"@container": "@language"},
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "samplingRate": "cr:samplingRate",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+}
+
+
+def inventory(root: Path, receipt: Record) -> Record:
+    """Validate a prior read-only pipeline receipt against its unchanged registry.
+
+    This binds supplied evidence; it does not authenticate a provider or re-download
+    original objects. The existing pipeline is responsible for actual read-back.
+    """
+    plan = pipeline.read_plan(root, "research/experiments/pipeline.json")
+    if (
+        receipt.get("record_type") != "pipeline_inventory"
+        or receipt.get("status") != "complete"
+        or receipt.get("plan_sha256") != plan.sha256
+    ):
+        raise pub.ReleaseError("complete matching pipeline inventory required")
+    source = pipeline.hex_value(receipt.get("source_revision"), 40)
+    revision = pipeline.hex_value(receipt.get("hub_revision"), 40)
+    received = pipeline.records(receipt.get("releases"))
+    by_id = {row.get("release_id"): row for row in received}
+    if len(by_id) != len(received) or set(by_id) != {item.id for item in plan.releases}:
+        raise pub.ReleaseError("release evidence is duplicated, missing or extra")
+    rows: list[Record] = []
+    for item in sorted(plan.releases, key=lambda release: release.id):
+        observed = by_id[item.id]
+        selected = item.manifest["objects"]
+        expected = pipeline.input_receipt(plan, item, item.revision or revision, source)
+        if any(observed.get(key) != value for key, value in expected.items()):
+            raise pub.ReleaseError("release evidence differs from the exact source contract")
+        rows.append(
+            {
+                "release_id": item.id,
+                "manifest_sha256": pipeline.digest(item.content),
+                "manifest_url": f"{pub.REPOSITORY}/blob/{source}/{item.path}",
+                "hub_revision": item.revision or revision,
+                "object_count": len(selected),
+                "declared_bytes": sum(obj["size_bytes"] for obj in selected),
+                "rights": "source-specific; consult the manifest and retained notices",
+                "scientific_admission": "not established by transfer or this inventory",
+            }
+        )
+    return {
+        "schema_version": 1,
+        "record_type": "received_release_metadata_projection",
+        "source_revision": source,
+        "plan_sha256": plan.sha256,
+        "hub_revision": revision,
+        "release_count": len(rows),
+        "declared_object_count": sum(row["object_count"] for row in rows),
+        "count_unit": "manifest entries; repeated paths are not unique files or people",
+        "readback_receipt_sha256": pipeline.digest(
+            json.dumps(receipt, sort_keys=True, separators=(",", ":")).encode()
+        ),
+        "readback_receipt_digest_encoding": "parsed JSON, sorted keys, compact UTF-8",
+        "releases": rows,
+    }
+
+
+def croissant(value: Record) -> Record:
+    """Emit an inline metadata RecordSet; no raw data URL or loader is introduced."""
+    fields = (
+        ("release_id", "Text"),
+        ("manifest_sha256", "Text"),
+        ("manifest_url", "URL"),
+        ("hub_revision", "Text"),
+        ("object_count", "Integer"),
+        ("declared_bytes", "Integer"),
+        ("rights", "Text"),
+        ("scientific_admission", "Text"),
+    )
+    return {
+        "@context": CONTEXT,
+        "@type": "sc:Dataset",
+        "name": "Rare Omics Atlas release metadata",
+        "description": (
+            "Metadata-only inventory of received source-bound releases. Counts are "
+            "manifest entries, not distinct files, assays or people. Source data and "
+            "clinical or scientific admission are outside this metadata projection."
+        ),
+        "url": HUB + "/tree/" + value["hub_revision"],
+        "identifier": value["hub_revision"],
+        "citeAs": "Rare Omics Atlas release metadata; consume the cited immutable Hub revision.",
+        "license": HUB + "/blob/" + value["hub_revision"] + "/LICENSES.md",
+        "conformsTo": "http://mlcommons.org/croissant/1.1",
+        "recordSet": [
+            {
+                "@type": "cr:RecordSet",
+                "@id": "releases",
+                "name": "releases",
+                "description": "Exact registered release metadata; no raw observations.",
+                "field": [
+                    {
+                        "@type": "cr:Field",
+                        "@id": "releases/" + name,
+                        "name": name,
+                        "dataType": "sc:" + kind,
+                    }
+                    for name, kind in fields
+                ],
+                "data": [
+                    {"releases/" + key: item for key, item in row.items()}
+                    for row in value["releases"]
+                ],
+            }
+        ],
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, required=True)
+    parser.add_argument("--receipt", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+    value = inventory(args.root, pipeline.load_json(args.receipt.read_bytes()))
+    args.out.mkdir(parents=True, exist_ok=False)
+    for name, document in (
+        ("release-inventory.json", value),
+        ("croissant.json", croissant(value)),
+    ):
+        (args.out / name).write_text(json.dumps(document, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    main()

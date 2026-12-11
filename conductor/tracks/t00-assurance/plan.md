@@ -1,134 +1,181 @@
 # A01–A08 execution plan
 
-Status: initial implementation in progress. Each bounded milestone has an
-exact-source receipt, actual checks and independent review before closure. The
-baseline is historical evidence at its stated source revision, not the
-candidate's pass.
+WP-ASSURANCE-01 consolidates the remaining A01–A08 work in one candidate.
+PR #207 is received at `6074b9fb3fa28931b7521069782aab98ae49dde1`.
+Received predecessor controls and independently qualified contributions are
+separate from this candidate's hosted execution, external observations and
+receiving-main acceptance. The [evidence index][evidence] records those limits;
+[Conductor dependencies](../../dependencies.json) remains the readiness record.
 
-1. ID: A01
+## A01 — registry policy
 
-   Work / existing owner: Central registry and ruleset (T00/central)
+Received classification and required checks; provider/account observations and
+package receiving remain.
 
-   Acceptance and next step: Reconcile canonical ID, data-pipeline profile,
-   high-risk status, actual Codecov upload, explicit FAIR request; independently
-   read back settings. Establish owner recovery and stable checks; review-thread
-   resolution remains a separate settings operation requiring authorised access.
+Canonical repository ID 1467227964, central data-pipeline/high_risk
+classification, real Codecov OIDC upload and advisory FAIR opt-in are received
+through central PR #392; they are no longer unresolved. PR #207 is received at
+6074b9fb3fa28931b7521069782aab98ae49dde1 with four successful app-bound
+candidate checks and successful receiving-main Strict. The last retained
+ruleset observation enforces current-base PR checks with no bypass and zero
+required human approvals, but review-thread resolution is false. Owner
+recovery procedure is documented; account MFA, effective collaborator grants
+and recovery readiness are unobserved. A07 owns post-removal continuity and
+central registry reconciliation. This package needs its own exact-current-base
+hook, checks and receiving evidence.
 
-   State: In progress
+## A02 — security supply chain
 
-2. ID: A02
+Received existing scoped scanners; new map/schema and scan routes qualified
+locally or staged, with actual new scans pending.
 
-   Work / existing owner: Supply-chain (T00/central)
+Received Scorecard, Zizmor and the scoped Python OpenGrep disposition remain
+valid at their exact sources; the two retained findings are not erased and the
+two-file pilot is not whole-repository SAST. The candidate maps all 24 OSPS
+v2026.08.28 Level 1 controls and qualifies official Security Insights v2.2.0
+with actual positive/eight-negative CUE checks and independent review. No
+blanket OSPS conformity follows from unobserved account/access controls or
+applicable release-asset conditions. Read-only CodeQL query execution and
+central Grype on a genuine resolved publisher-runtime inventory are staged for
+hosted qualification; no successful new scan, provider default-setup change or
+alert enforcement is claimed. Require actual coverage, findings, operational
+failures, independent review and receiving evidence.
 
-   Acceptance and next step: Adopt central Scorecard, pin Zizmor, qualify
-   existing Python OpenGrep pilot. Receive actual scan coverage/finding
-   receipts. Map current OSPS v2026.08.28 Level 1 to evidence (higher levels
-   only applicable); resolve CodeQL default setup capability, Security Insights
-   schema, Grype and dependency policies. Do not mark unexecuted scanner as pass
-   or require numeric Scorecard score.
+## A03 — universal health
 
-   State: Initial workflows staged
+Existing six-tool route qualified; optional alint deferred; integrated
+candidate qualification pending.
 
-3. ID: A03
+The accepted central six-tool universal-health route and exact consumer
+applicability passed on observed main; retain its pins, immutable-object
+boundaries and actionlint/ShellCheck coverage. The optional alint assessment
+found overlapping controls and could not resolve the exact requested live
+upstream or a verifiable binary. Preserve the redirect/404/clone failures and
+record alint as deferred, not adopted or passed. A checksum, negative canary
+or alint installation is not an outstanding mandatory prerequisite for the
+already-qualified six-tool route. Fresh health and strict execution are still
+required for the integrated candidate; no duplicate lint gate or broad waiver
+is introduced.
 
-   Work / existing owner: Universal health (T00/central)
+## A04 — fair research software
 
-   Acceptance and next step: Execute pinned shared six-tool action; inspect each
-   failing category (including ShellCheck on workflow scripts), prefer common
-   config. Evaluate alint exact upstream, ruleset scopes
-   (oss-baseline/toolchain-pins/CI), licence, checksum and negative fixture
-   before adopting central shared control. Avoid running duplicated checks twice
-   in strict.
+Opt-in and metadata received; local advisory/schema/checklist review
+completed; hosted successor assessment pending.
 
-   State: Initial workflow staged
+Central advisory FAIR opt-in and PR #207 CFF/CodeMeta/workflow are received.
+Official CFF schema and pinned CodeMeta JSON-LD checks, ARDC question-by-
+question review and pyOpenSci component applicability are independently
+reviewed. ARDC i:q1 release-version increment remains explicitly unassessed;
+immutable Git identity is not release-version evidence. Exact-source local
+howfairis 0.14.2 assessed receiving commit
+6074b9fb3fa28931b7521069782aab98ae49dde1 at 3/5 with raw exit 1 for the
+missing badge call-to-action. The receiving hosted run failed HTTP 403 before
+assessment and is retained as failed; require the repaired hosted exact-source
+route and package receiving. No external registry, DOI, software-distribution
+release, FAIR badge or peer-review acceptance is invented.
 
-4. ID: A04
+## A05 — advanced verification
 
-   Work / existing owner: FAIR research software (T00/central)
+Bounded property/mutation/recovery component qualification independently
+passed; integration and receiving pending.
 
-   Acceptance and next step: Explicit central registry opt-in requested; once
-   received run pinned howfairis advisory; assess ARDC and pyOpenSci
-   packaging/docs/tests against actual components, project-specific CITATION.cff
-   and CodeMeta, verifiable citations and registry; no invented DOI or claim of
-   acceptance.
+The candidate adds seeded bounded path, manifest, transport, archive,
+duplicate, complete-family BH and transfer properties using existing
+production functions and invented inputs. Fourteen property/accounting tests
+pass; all eleven isolated in-memory faults are killed with zero survivors or
+execution errors. Independent replay confirms the result and the BH
+expectation against SciPy; source identities, initial fixture failures and
+exact example counts are retained. Existing thresholds, scientific reference
+contracts and production bytes are unchanged. Offline post-commit readback
+failure/retry qualification is not a live provider outage or rollback. No new
+Hypothesis/proptest/mutation framework is necessary. Require the integrated
+full suite, actual installed hook and receiving-main evidence before programme
+closure.
 
-   State: Pending
+## A06 — release assurance
 
-5. ID: A05
+Existing immutable publisher received; genuine new metadata subject and
+attestation/scan integration staged, not yet executed.
 
-   Work / existing owner: Advanced verification (existing test owners)
+PR #167 is received and its original HTTP 429 and repair evidence remain
+immutable. Existing release manifests/readback are received; the A05 offline
+recovery exercise is locally executed and independently reviewed, with package
+receiving still pending. The new subject is the reviewed 2026-12-11-assurance-
+metadata manifest, eligible only after the existing trusted publisher verifies
+its exact immutable Hub bytes. Central Grype on the resolved publisher
+runtime, attestation production and independent
+source/builder/digest/revision/run verification are staged; actual signed
+subject, positive/negative verification, scan findings and resource receipts
+remain pending hosted receiving-main execution. Do not attest absent
+scientific outputs or relabel the metadata manifest as an SBOM. Classify
+released-software licence controls against actual subject contents; record an
+explicit scoped non-applicability for metadata-only subjects where
+appropriate.
 
-   Acceptance and next step: Inventory existing tests; select
-   archive/path/manifest/duplicate/transport invariants and numerical
-   metamorphic controls. Qualify Hypothesis or Rust proptest only if needed;
-   mutation tools targeted to high-value logic; seed, example count,
-   survivor/error and full test evidence.
+## A07 — operational maturity
 
-   State: Pending
+The bounded operational projection and repair review are complete. The
+[current Renovate review][renovate] establishes successful first run, shared
+policy inheritance and appropriate manager coverage using accepted provider
+evidence. A provider configuration log is not a mandatory evidence form.
+This candidate removes only duplicate Dependabot; normal receiving, continuity
+and central row reconciliation remain. Source-bound timestamp and storage
+limits and the existing collection/scheduling owners are preserved.
 
-6. ID: A06
+## A08 — Hub assurance
 
-   Work / existing owner: Release assurance (T09 publisher + central)
+The [34-release refresh][refresh] receives actual PR #209 publication and the
+canonical immutable-notice pin at clean source
+`fe6f237465c66da48860420be4fb95d8df7671f4`.
+It preserves the original 30-release evidence as historical. Current results
+are 286 declared entries, 273 distinct payload paths and 319 hash observations.
+All 34 Croissant metadata records load offline. The exact received source
+notices and the actual README preimage are preserved in the guarded release.
 
-   Acceptance and next step: Preserve #167 repair and 429 evidence first.
-   Qualify genuine release artifact subject, central attestation/Grype routes,
-   independent verification of source URI, builder, digest and revision,
-   rollback/recovery without rewriting immutable objects.
+Fresh provider scan states are 245 safe, seven unscanned, 19 queued and two
+unknown. Those gaps remain open. BioCroissant's absent implementation and
+optional F-UJI are explicit; no new model-loader or scientific claim follows.
+Actual trusted publication, attestation/independent verification and receiving
+still require this integrated candidate's hosted execution.
 
-   State: Pending
+## Consolidated receiving boundary
 
-7. ID: A07
+- [x] Receive PR #207, its exact eleven changed blobs, protected merge and
+  successful receiving-main Strict artifact with independent verification.
+- [x] Receive central classification, actual Codecov and advisory FAIR opt-in,
+  with exact prior Scorecard, Zizmor, scoped OpenGrep and six-tool outcomes.
+- [x] Qualify and independently review the bounded source contributions,
+  preserving initial failures, counterexamples, repairs and unknowns.
+- [ ] Receive this candidate's current-base installed hook, full Strict,
+  privacy, dependency, Codecov, new scans and exact-source FAIR assessment.
+- [ ] Receive independent final-head review, ordinary protected integration
+  and actual receiving-main outcomes for this same package.
+- [ ] Execute the reviewed metadata release through the existing trusted
+  publisher; receive immutable objects, actual scan/attestation, independent
+  read-only positive and negative verification, and resource evidence.
 
-   Work / existing owner: Operational health (T00/central)
+Provider settings remain dated observations: the last ruleset read-back has
+review-thread resolution disabled, and the available default CodeQL setup
+endpoint was rejected. These observations do not prove CodeQL is absent or
+that another authorised access route cannot change settings. Account MFA,
+effective collaborator access and recovery readiness are unobserved. No new
+approval count, required check, scheduler, token or paid service is introduced.
 
-   Acceptance and next step: Reconcile Renovate first successful effective
-   inheritance; remove competing Dependabot only after proof. RepoHealth/central
-   conformance read-only longitudinal metrics, workflow freshness,
-   queue/duration/MTTR, rate-limit classification, storage/expiry and sampled
-   resource budgets. No more overlapping schedulers or autonomous merge writer.
+The optional alint and BioCroissant upstream limitations are recorded without
+claiming qualification. F-UJI/external certification and a new model loader
+are not required for this metadata-only increment. Current unscanned, queued
+and unknown provider objects remain real A08 coverage gaps. Source-specific
+rights, disabled
+Viewer, immutable historical releases and scientific admission remain intact.
 
-   State: Pending
+PR #209 and its source policy are received as the updated base. The genuine
+34-release readback precedes the new metadata guard; the prior notice is
+pinned to its verified immutable Hub revision so future inventories remain
+valid after the next card replacement. No source arrays or consumer stages
+change. Shared Conductor reservations are transferred serially in the package
+manifest while the predecessor's publication evidence remains preserved.
 
-8. ID: A08
-
-   Work / existing owner: Hub assurance (T08/T09; model/method owners)
-
-   Acceptance and next step: Receive
-   [baseline](../../../research/qualification/repository-hub-assurance-2026-12-09.md).
-   Reconcile card release inventory from actual manifest/readback, retain mixed
-   source-specific rights and disabled Viewer; qualify metadata-only
-   Croissant/BioCroissant projection and optional F-UJI assessment; validate
-   cards, pinned lineages and safe model loading. Compare native provider scan
-   coverage, bounded archive scan for oversized objects, actual release object
-   and provenance checks. Preserve reviewed receipts in existing trusted release
-   pipeline, no new write path.
-
-   State: Baseline observed; implementation pending
-
-## First increment
-
-- [x] Read live repository tree, exact four-context ruleset, central registry
-  and central assurance/health definitions; inspect Hub public metadata, exact
-  card and root inventory.
-- [x] Prepare shared programme/graph and candidate workflows using central
-  sources and upstream pinned action inputs.
-- [ ] Actual current-base installed hook and full
-  Strict/privacy/dependency/Codecov; independent final-head review.
-- [ ] Review first actual Zizmor, OpenGrep and universal-health findings and
-  evidence coverage; remediate genuine defects in bounded owner paths. New
-  contexts are not yet server-required.
-- [ ] Receive Scorecard on exact public main; evidence-only numeric score.
-  Verify actual central registry PR before claiming FAIR opted in or publishing
-  badges.
-- [ ] Reconcile receiving main and preserve failed attempts. Keep #167,
-  \#163/#166, #165 and #161 ownership and publication sequence intact.
-
-Current external capability limits: code-scanning default setup/analysis APIs
-and ruleset updates are unavailable in the current connector; no GitHub setting
-change is claimed. Do not infer absence of provider-configured CodeQL. Do not
-interpret unavailable Hub Dataset Viewer as failed data quality or turn it on
-for heterogeneous raw archives. No paid compute, permission expansion or
-third-party assessment submission in the initial increment.
+[evidence]: ../../../research/qualification/assurance-2026-12-11/README.md
 
 ## Observed first qualification failures — 9 December
 
@@ -380,3 +427,6 @@ external links. The six-tool entrypoint and full hosted native-hook and
 Strict checks must run on the integrated candidate. Keep this PR a
 qualification draft while actual consumer health fails; these component
 repairs do not establish policy adoption or clear the separate SAST hold.
+
+[renovate]: ../../../research/qualification/assurance-2026-12-11/review-renovate-gate.json
+[refresh]: ../../../research/qualification/assurance-2026-12-11/fair-hub-refresh34.json

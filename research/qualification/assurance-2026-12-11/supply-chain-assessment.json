@@ -1,0 +1,756 @@
+{
+  "schema_version": 1,
+  "package_id": "WP-ASSURANCE-01",
+  "contribution": "A01-A03 security and supply chain",
+  "date": "2026-12-11",
+  "timezone": "Australia/Brisbane",
+  "observed_at_utc": "2026-12-10T20:40:54Z",
+  "source_revision": "97cdfe1d05c004f2b516219c934961b84e823315",
+  "sources_file": {
+    "path": "research/qualification/assurance-2026-12-11/supply-chain-sources.json",
+    "bytes": 6308,
+    "sha256": "8c8c023c17c9397a36932962cacfc1e13ae54a682dfa2bbd08fda90e7ff454ab"
+  },
+  "actual_contributor": {
+    "agent": "supply_chain",
+    "role": "implementation and first assessment",
+    "independent_review": false,
+    "external_human_review": false
+  },
+  "provider_observation": {
+    "observed_at_utc": "2026-12-10T20:40:54Z",
+    "repository": "edithatogo/rare-venomics",
+    "revision": "97cdfe1d05c004f2b516219c934961b84e823315",
+    "ruleset": {
+      "id": 28329335,
+      "name": "main-required-checks",
+      "enforcement": "active",
+      "conditions": {
+        "ref_name": {
+          "exclude": [],
+          "include": [
+            "refs/heads/main"
+          ]
+        }
+      },
+      "rules": [
+        {
+          "type": "deletion"
+        },
+        {
+          "type": "non_fast_forward"
+        },
+        {
+          "type": "pull_request",
+          "parameters": {
+            "required_approving_review_count": 0,
+            "dismiss_stale_reviews_on_push": false,
+            "required_reviewers": [],
+            "require_code_owner_review": false,
+            "require_last_push_approval": false,
+            "required_review_thread_resolution": false,
+            "require_extra_approval_for_unattributed_changes": true,
+            "allowed_merge_methods": [
+              "merge",
+              "squash",
+              "rebase"
+            ]
+          }
+        },
+        {
+          "type": "required_status_checks",
+          "parameters": {
+            "strict_required_status_checks_policy": true,
+            "do_not_enforce_on_create": false,
+            "required_status_checks": [
+              {
+                "context": "strict-verification",
+                "integration_id": 15368
+              },
+              {
+                "context": "privacy-and-secrets",
+                "integration_id": 15368
+              },
+              {
+                "context": "dependency-review",
+                "integration_id": 15368
+              },
+              {
+                "context": "codecov/patch",
+                "integration_id": 254
+              }
+            ]
+          }
+        }
+      ],
+      "bypass_actors": [],
+      "current_user_can_bypass": "never",
+      "url": "https://github.com/edithatogo/rare-venomics/rules/28329335"
+    },
+    "checks": [
+      {
+        "name": "hosted-pipeline",
+        "id": 149490978392,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48640245897/job/149490978392",
+        "app_id": 15368
+      },
+      {
+        "name": "hosted-v01",
+        "id": 149490978307,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48640245897/job/149490978307",
+        "app_id": 15368
+      },
+      {
+        "name": "hosted-estate",
+        "id": 149490978150,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48640245897/job/149490978150",
+        "app_id": 15368
+      },
+      {
+        "name": "publish",
+        "id": 149487533367,
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48640245897/job/149487533367",
+        "app_id": 15368
+      },
+      {
+        "name": "dependency-review",
+        "id": 149487533134,
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48640245893/job/149487533134",
+        "app_id": 15368
+      },
+      {
+        "name": "Python SAST qualification / OpenGrep SAST (Python)",
+        "id": 149487532545,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48640246531/job/149487532545",
+        "app_id": 15368
+      },
+      {
+        "name": "Universal repository health qualification",
+        "id": 149487532292,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48640246531/job/149487532292",
+        "app_id": 15368
+      },
+      {
+        "name": "Workflow security qualification",
+        "id": 149487531699,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48640246531/job/149487531699",
+        "app_id": 15368
+      },
+      {
+        "name": "strict-verification",
+        "id": 149487530971,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48640245893/job/149487530971",
+        "app_id": 15368
+      },
+      {
+        "name": "strict-gate",
+        "id": 149487530847,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48640245897/job/149487530847",
+        "app_id": 15368
+      },
+      {
+        "name": "privacy-and-secrets",
+        "id": 149487530406,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48640245893/job/149487530406",
+        "app_id": 15368
+      },
+      {
+        "name": "analysis",
+        "id": 149487529672,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48640245837/job/149487529672",
+        "app_id": 15368
+      }
+    ],
+    "codeql_default_setup_attempt": {
+      "url": "https://api.github.com/repos/edithatogo/rare-venomics/code-scanning/default-setup",
+      "outcome": "connector_endpoint_rejected",
+      "error_code": "INVALID_ARGUMENT",
+      "http_status": 400,
+      "implication": "Provider configuration remains unknown; no absence inferred."
+    },
+    "codeql_workflow_list_attempt": {
+      "url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/workflows",
+      "outcome": "connector_endpoint_rejected",
+      "http_status": 400
+    },
+    "bounded_actions_sample": {
+      "url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/runs?per_page=50",
+      "sample_count": 50,
+      "codeql_named_runs": 0,
+      "scope": "Name-based inspection of one page; no all-history or provider-status inference."
+    }
+  },
+  "source_bindings": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 4493,
+      "sha256": "4e947bf0fd225d7f86a4d7f7e1b084268c8a2220867990a53b3b367f4087a107"
+    },
+    {
+      "path": "conductor/policy/current.md",
+      "bytes": 9616,
+      "sha256": "af3f1973cc7139259627ef38fc8c631dac970397c63c0090cd6aaeef527f4778"
+    },
+    {
+      "path": "conductor/workflow.md",
+      "bytes": 8569,
+      "sha256": "2bc69d93c512258380fa9f79bd46e4543106cfe4b6c120fecf982aa4246f5797"
+    },
+    {
+      "path": "research/ci-plan.md",
+      "bytes": 13356,
+      "sha256": "8aedb0373e38b836054945200bd2dfcc0033e34c1ab001cf1b38f51e9fc5b387"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 6220,
+      "sha256": "4330968de23a8b8dea2410df356e5a2f7220b5e13f645ccd9b20c3ff81f06bb5"
+    },
+    {
+      "path": ".github/workflows/publish-hf.yml",
+      "bytes": 33113,
+      "sha256": "eda0882435d8127aadbece0bee1c2510ae42d0c5eec4b687530fc6560eee385e"
+    },
+    {
+      "path": ".github/workflows/repository-assurance.yml",
+      "bytes": 2410,
+      "sha256": "a6f88e8b516d20be72ff67f7e530fe2ab18226fa1dbd46e2396d8dcc29fd36b6"
+    },
+    {
+      "path": ".github/workflows/scorecard.yml",
+      "bytes": 1428,
+      "sha256": "a3e09faf6576b878ecc65600e62f26fbe8eb58f6551c79a92abe21c749e63199"
+    },
+    {
+      "path": ".github/opengrep-reviewed-findings.json",
+      "bytes": 1391,
+      "sha256": "accbfffc270b81d46265377597ece82cb6862b0c60e20faeeb1b07ed58f8fb8f"
+    },
+    {
+      "path": "tools/hf-release/pyproject.toml",
+      "bytes": 499,
+      "sha256": "e5eb1600387118869f6a60fa19ec3be591acb65d03eb053a3cc0af4dcf8a8c47"
+    },
+    {
+      "path": "tools/hf-release/uv.lock",
+      "bytes": 252266,
+      "sha256": "eff88a13687236d03614d7c3288b67850b4cd3a560b8a8c2dd89a328c86d996a"
+    }
+  ],
+  "candidate_bindings": [
+    {
+      "path": "SECURITY.md",
+      "bytes": 2722,
+      "sha256": "d983536a717400b4c8b225ada069c1d6f6059d30f5af47e7c60aa5eb7f0b7308"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "bytes": 3198,
+      "sha256": "18f3a19c1872048c87d094dd7d5ecf61f02e40afbffdf10479223e0d4f734f20"
+    },
+    {
+      "path": "security-insights.yml",
+      "bytes": 3598,
+      "sha256": "49819c4658faebafb9c141a052adab5ef9615517952f3a7762b3e25c5921f9f4"
+    },
+    {
+      "path": "research/security-assurance.md",
+      "bytes": 11331,
+      "sha256": "2388b2686074612a40c1785685b3ca5f271dfda11d066f6be0b9dfd1dee50fb3"
+    }
+  ],
+  "osps": {
+    "version": "2026.08.28",
+    "level": 1,
+    "control_count": 24,
+    "controls": [
+      {
+        "id": "OSPS-AC-01.01",
+        "disposition": "unobserved",
+        "rationale": "Provider/account MFA enforcement not exposed; no account secrets collected.",
+        "evidence": []
+      },
+      {
+        "id": "OSPS-AC-02.01",
+        "disposition": "unobserved",
+        "rationale": "Effective collaborator assignment and privilege inventory not exposed.",
+        "evidence": []
+      },
+      {
+        "id": "OSPS-AC-03.01",
+        "disposition": "observed_enforcement",
+        "rationale": "Active pull-request rule, no bypass actors, four strict app-bound required contexts.",
+        "evidence": [
+          "ruleset28329335"
+        ]
+      },
+      {
+        "id": "OSPS-AC-03.02",
+        "disposition": "observed_enforcement",
+        "rationale": "Active deletion prohibition on refs/heads/main.",
+        "evidence": [
+          "ruleset28329335"
+        ]
+      },
+      {
+        "id": "OSPS-BR-01.01",
+        "disposition": "bounded_implementation_evidence",
+        "rationale": "Fixed consumers and typed workflow gates; no whole-program proof.",
+        "evidence": [
+          ".github/workflows/publish-hf.yml",
+          "scripts/publisher_strict_gate.py",
+          ".github/workflows/repository-assurance.yml"
+        ]
+      },
+      {
+        "id": "OSPS-BR-01.03",
+        "disposition": "bounded_implementation_evidence",
+        "rationale": "Hosted untrusted PR checks; trusted-main publication and least-privilege jobs; Codecov OIDC explicit.",
+        "evidence": [
+          ".github/workflows/ci.yml",
+          ".github/workflows/publish-hf.yml"
+        ]
+      },
+      {
+        "id": "OSPS-BR-03.01",
+        "disposition": "observed_documented_channels",
+        "rationale": "Official project URLs use HTTPS.",
+        "evidence": [
+          "README.md",
+          "conductor/policy/current.md"
+        ]
+      },
+      {
+        "id": "OSPS-BR-03.02",
+        "disposition": "observed_documented_channels",
+        "rationale": "GitHub and Hub source/release routes use HTTPS with immutable verification.",
+        "evidence": [
+          "tools/hf-release/publisher.py",
+          "tools/hf-release/README.md"
+        ]
+      },
+      {
+        "id": "OSPS-BR-07.01",
+        "disposition": "bounded_implementation_evidence",
+        "rationale": "Staged/source/history secret and privacy controls; known unscanned formats remain.",
+        "evidence": [
+          "scripts/hooks.py",
+          "scripts/verify.py",
+          "research/ci-plan.md"
+        ]
+      },
+      {
+        "id": "OSPS-DO-01.01",
+        "disposition": "documented",
+        "rationale": "Public tools have usage guides; private science has separate admission.",
+        "evidence": [
+          "README.md",
+          "tools/catalogue/README.md",
+          "tools/hf-release/README.md",
+          "research/experiments/README.md"
+        ]
+      },
+      {
+        "id": "OSPS-DO-02.01",
+        "disposition": "implemented_candidate",
+        "rationale": "Local defect guide retains inherited policy and exact reproduction scope.",
+        "evidence": [
+          "CONTRIBUTING.md",
+          "SECURITY.md"
+        ]
+      },
+      {
+        "id": "OSPS-GV-02.01",
+        "disposition": "observed_public_mechanism",
+        "rationale": "Public issues and PRs support proposed changes and usage discussion.",
+        "evidence": [
+          "CONTRIBUTING.md"
+        ]
+      },
+      {
+        "id": "OSPS-GV-03.01",
+        "disposition": "implemented_candidate",
+        "rationale": "Local contribution process and automated acceptance are documented.",
+        "evidence": [
+          "CONTRIBUTING.md",
+          "AGENTS.md",
+          "conductor/workflow.md"
+        ]
+      },
+      {
+        "id": "OSPS-LE-02.01",
+        "disposition": "observed_source_license",
+        "rationale": "Original code Apache-2.0; source-specific imported rights retained.",
+        "evidence": [
+          "LICENSE",
+          "research/dataset-rights.md"
+        ]
+      },
+      {
+        "id": "OSPS-LE-02.02",
+        "disposition": "pending_release_subject_evidence",
+        "rationale": "Original code licence is not a receipt for every released software asset.",
+        "evidence": [
+          "LICENSE",
+          "tools/hf-release/README.md"
+        ]
+      },
+      {
+        "id": "OSPS-LE-03.01",
+        "disposition": "observed_source_license",
+        "rationale": "Root LICENSE contains Apache-2.0.",
+        "evidence": [
+          "LICENSE"
+        ]
+      },
+      {
+        "id": "OSPS-LE-03.02",
+        "disposition": "pending_release_subject_evidence",
+        "rationale": "A06 actual subject must include applicable licences and notices.",
+        "evidence": [
+          "LICENSE",
+          "tools/hf-release/README.md"
+        ]
+      },
+      {
+        "id": "OSPS-QA-01.01",
+        "disposition": "observed_public_source",
+        "rationale": "Canonical source repository is public.",
+        "evidence": [
+          "https://github.com/edithatogo/rare-venomics"
+        ]
+      },
+      {
+        "id": "OSPS-QA-01.02",
+        "disposition": "observed_public_source",
+        "rationale": "Retained Git history and attributed commits readable; history rewriting not performed.",
+        "evidence": [
+          "https://github.com/edithatogo/rare-venomics/commits/main"
+        ]
+      },
+      {
+        "id": "OSPS-QA-02.01",
+        "disposition": "observed_dependency_inventory",
+        "rationale": "Both Cargo workspaces and Python project locked; reference R runtime separate.",
+        "evidence": [
+          "tools/catalogue/Cargo.toml",
+          "tools/catalogue/Cargo.lock",
+          "tools/sesame-rs/Cargo.toml",
+          "tools/sesame-rs/Cargo.lock",
+          "tools/hf-release/pyproject.toml",
+          "tools/hf-release/uv.lock"
+        ]
+      },
+      {
+        "id": "OSPS-QA-04.01",
+        "disposition": "documented",
+        "rationale": "Integration guide and crosswalk identify codebases and separate owners.",
+        "evidence": [
+          "research/repository-integration.md",
+          "conductor/capability-crosswalk.md",
+          "security-insights.yml"
+        ]
+      },
+      {
+        "id": "OSPS-QA-05.01",
+        "disposition": "bounded_source_inventory",
+        "rationale": "No generated executable binary detected in own tracked regular files; gitlink not recursed.",
+        "evidence": [
+          "tracked_inventory"
+        ]
+      },
+      {
+        "id": "OSPS-QA-05.02",
+        "disposition": "bounded_manual_review",
+        "rationale": "Only detected own tracked binary is a visually readable historical Hub screenshot; no malware claim.",
+        "evidence": [
+          "research/qualification/hf-metadata-publication-2026-11-22.jpg",
+          "research/qualification/hf-metadata-publication-2026-11-22.md"
+        ]
+      },
+      {
+        "id": "OSPS-VM-02.01",
+        "disposition": "implemented_candidate",
+        "rationale": "Named maintainer and safe route to request private contact; provider private-reporting state unknown.",
+        "evidence": [
+          "SECURITY.md"
+        ]
+      }
+    ],
+    "whole_level_conformity_claim": false
+  },
+  "security_insights_schema_qualification": {
+    "schema_version": 1,
+    "tool": "cue",
+    "tool_version": "cue version v0.18.0",
+    "tool_binary_sha256": "602b58e9e6573f5b0523dd7584027341ce70c6d397b75cb8b50913f4c008e296",
+    "schema_sha256": "4e4b61470b5484fc8969f2a8a77ffbe0712a7c8a870c2079188f246c14cd58b1",
+    "candidate_path": "security-insights.yml",
+    "candidate_sha256": "49819c4658faebafb9c141a052adab5ef9615517952f3a7762b3e25c5921f9f4",
+    "positive_exit_code": 0,
+    "mutation_generation": {
+      "python": "3.12.16",
+      "yaml_version": "6.0.3",
+      "changes": "one named field mutation to the positive candidate per case"
+    },
+    "negative_cases": [
+      {
+        "case": "invalid_review_date",
+        "candidate_sha256": "403a7073f7fb486468eb0905ed458c0acceb7dc1ff30202c3248102e7b174d61",
+        "exit_code": 1,
+        "rejected": true,
+        "diagnostic_sha256": "376a8a53d7dee1172a9c37756ede88eaa2a475a2c34e4987026fedf3734b3b97"
+      },
+      {
+        "case": "missing_schema_version",
+        "candidate_sha256": "2d3391f84b15c541b69a0e0ef05b78552ffa08847b79a2625c1bed27fd417980",
+        "exit_code": 1,
+        "rejected": true,
+        "diagnostic_sha256": "f02d27d569d1b9682da7d2f6ee3f66e2619e12800bbad0ceca4c44c0c40c4e05"
+      },
+      {
+        "case": "missing_administrator",
+        "candidate_sha256": "9830593091f286cae6b8658d3ae2a768855170853f8d9fb18d9726c8fb6fdbe4",
+        "exit_code": 1,
+        "rejected": true,
+        "diagnostic_sha256": "3f0807841a8a5bb59b6d5b70e9f0c7a359de3f9badd92feef1e24424d0f65c1e"
+      },
+      {
+        "case": "missing_core_team",
+        "candidate_sha256": "ac1d0ad493d225ce7fdcd7f64927c33b698924d82527fc6cad02bc29cb64047f",
+        "exit_code": 1,
+        "rejected": true,
+        "diagnostic_sha256": "3d8fe2002206c0f478a41bde53e0c96544c0a7ae319cb3947e3df6abff6decba"
+      },
+      {
+        "case": "invalid_repository_status",
+        "candidate_sha256": "db7d17a1df3de8282470fc3a9c73308d5f6797aa7287d3fa35819dd3fd70020e",
+        "exit_code": 1,
+        "rejected": true,
+        "diagnostic_sha256": "265279174e2da00831d2be6cd4da18981d098577814010eeb5f5387f991fb727"
+      },
+      {
+        "case": "invalid_contact_primary_type",
+        "candidate_sha256": "69c57a8b93f287af67025590482e27377b30bca1d7e4962d3c3f2904748d2c80",
+        "exit_code": 1,
+        "rejected": true,
+        "diagnostic_sha256": "4914a9af76b5b98957d9b6d0eb6343f01bf252ed7ef994912631c5bff3f17804"
+      },
+      {
+        "case": "invalid_repository_url",
+        "candidate_sha256": "89ad38bd7ba310a477b7d3040f45a643ac4be7b06b5ca2d480c2eb92d21d9854",
+        "exit_code": 1,
+        "rejected": true,
+        "diagnostic_sha256": "fe8e475d72efe408fc26fd8350f594477ab1303ddc0862864fc85e8f03a89faf"
+      },
+      {
+        "case": "unknown_repository_field",
+        "candidate_sha256": "09208df9367ca1bb3fa4501b68e6ea8159b5350e7a90959b6ebeda55ecfcbcc5",
+        "exit_code": 1,
+        "rejected": true,
+        "diagnostic_sha256": "2b35db193584c61fd5db46b1ecb229063037929bba4fadf71ae0a3aab894bbac"
+      }
+    ],
+    "all_eight_invalid_cases_rejected": true,
+    "qualified": true,
+    "limitations": [
+      "Schema validation does not verify truth of self-reported claims.",
+      "These structural cases do not prove all schema branches or document fields.",
+      "Integrated hosted verification and independent contribution review remain separate."
+    ]
+  },
+  "no_installed_hook_or_full_suite_claim_from_contribution": true,
+  "local_baseline": "Root reported initial strict baseline failures for missing Rust/actionlint/context engine; hosted installed-hook route retained.",
+  "provider_codeql": {
+    "applicable": [
+      "Python",
+      "Rust",
+      "GitHub Actions"
+    ],
+    "not_covered_by_codeql_claim": [
+      "R statistical semantics",
+      "biological interpretation",
+      "scientific validity"
+    ],
+    "default_setup": "unknown",
+    "provider_alerts_read": false,
+    "actual_queries_executed_in_this_contribution": false,
+    "new_workflow_created": false
+  },
+  "grype": {
+    "central_action": "edithatogo/repository-standards/.github/actions/grype-scan@57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf",
+    "applicability": "Actual built resolved dependency SBOM or immutable image under A06",
+    "scan_executed_in_this_contribution": false,
+    "operational_errors_must_fail": true,
+    "advisory_findings_are_not_clean": true
+  },
+  "alint": {
+    "requested_source": "https://github.com/asamarts/alint",
+    "documentation": "https://alint.org/docs/getting-started/installation/",
+    "observations": [
+      {
+        "method": "GitHub connector repository fetch",
+        "outcome": "301 moved to repository ID1214597864; repository-ID path unavailable to connector"
+      },
+      {
+        "method": "Unauthenticated direct public API GET",
+        "outcome": "404 Not Found"
+      },
+      {
+        "method": "git clone --depth1 exact requested repository",
+        "outcome": "exit128; authentication prompt unavailable"
+      },
+      {
+        "method": "Official documentation search",
+        "outcome": "Cached upstream documentation readable; no exact live source/binary qualification"
+      },
+      {
+        "method": "Native GitHub repository search and candidate read",
+        "outcome": "alint-dev/alint ID1271297528 describes a different intent-driven ESLint-like project; not substituted"
+      }
+    ],
+    "adopted": false,
+    "source_pin": null,
+    "binary_checksum": null,
+    "negative_fixture_executed": false,
+    "disposition": "deferred_exact_upstream_qualification_unavailable",
+    "coverage_overlap": [
+      "OSS baseline and repository structure",
+      "CI workflow immutable pins",
+      "toolchain pin consistency"
+    ],
+    "existing_controls_retained": true
+  },
+  "owner_recovery": {
+    "procedure": "research/security-assurance.md#owner-recovery-procedure",
+    "documented": true,
+    "account_recovery_tested": false,
+    "live_settings_changed": false,
+    "credential_values_observed": false,
+    "immutable_objects_rewritten": false
+  },
+  "inventory": {
+    "source_revision": "97cdfe1d05c004f2b516219c934961b84e823315",
+    "tracked_records": 1076,
+    "own_regular_files": 1075,
+    "external_or_nonregular": [
+      {
+        "path": ".agents/plugins/conductor",
+        "git_oid": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+        "mode": "160000"
+      }
+    ],
+    "binary_detection": "NUL in first65536bytes; known executable magic prefix additionally inspected; not a malware scanner.",
+    "binary_candidates": [
+      {
+        "path": "research/qualification/hf-metadata-publication-2026-11-22.jpg",
+        "git_oid": "c402211d60b3359d0e91c0a8306873f2bb9f1338",
+        "mode": "100644",
+        "bytes": 110599,
+        "sha256": "2d2de039b18d9a0f63de298a742f184ac9038bb300fba0ed83ffb026fa3f168f"
+      }
+    ],
+    "executable_mode_files": [
+      {
+        "path": ".githooks/pre-commit",
+        "git_oid": "d01e3069335bf690eb572d59e29b77ad722042b0",
+        "source_shebang": true,
+        "bytes": 110,
+        "sha256": "bfdfa037539fa918a8c4c6f98dcb0f8444faa9bb9813eb99ec353a4b5027f46e"
+      }
+    ],
+    "executable_magic_candidates": [],
+    "manual_image_review": {
+      "path": "research/qualification/hf-metadata-publication-2026-11-22.jpg",
+      "method": "Actual visual inspection",
+      "observed": "Readable historical public Hub page, dataset card and disabled Viewer message.",
+      "claim": "Reviewable historical image, not current provider-state proof or malware clearance."
+    }
+  },
+  "remaining_requirements": [
+    {
+      "control": "A01.registry_policy",
+      "requirement": "Effective inherited Renovate successful run before Dependabot removal",
+      "owner": "root/A07",
+      "status": "not_established_by_this_contribution"
+    },
+    {
+      "control": "A01.registry_policy",
+      "requirement": "Review-thread resolution provider setting readback",
+      "owner": "root/provider",
+      "status": "observed_false"
+    },
+    {
+      "control": "OSPS-AC-01.01",
+      "requirement": "Provider/account MFA enforcement evidence",
+      "owner": "owner/provider",
+      "status": "unobserved"
+    },
+    {
+      "control": "OSPS-AC-02.01",
+      "requirement": "Effective collaborator least-privilege assignment",
+      "owner": "owner/provider",
+      "status": "unobserved"
+    },
+    {
+      "control": "A02.security_supply_chain",
+      "requirement": "Actual CodeQL configuration/execution coverage",
+      "owner": "root/provider",
+      "status": "unobserved"
+    },
+    {
+      "control": "A02.security_supply_chain",
+      "requirement": "Actual Grype release subject and findings disposition",
+      "owner": "A06 release integration",
+      "status": "not_executed_here"
+    },
+    {
+      "control": "A03.universal_health",
+      "requirement": "Optional alint exact upstream checksum/negative qualification",
+      "owner": "central candidate tooling",
+      "status": "deferred_source_unavailable"
+    },
+    {
+      "control": "OSPS-LE-02.02/OSPS-LE-03.02",
+      "requirement": "Software release subject licence inventory",
+      "owner": "A06 release integration",
+      "status": "pending_subject_evidence"
+    },
+    {
+      "control": "integrated_package",
+      "requirement": "Current-base installed hook, required checks, independent review and main receiving",
+      "owner": "root",
+      "status": "required"
+    }
+  ],
+  "limitations": [
+    "No account/security-administration access was inferred from public code or contributor identity.",
+    "Inherited community files were readable; local copies make repository-specific scope explicit.",
+    "No third-party message, external questionnaire submission, vulnerability exploitation, paid service, secret, new scheduled writer or data publication occurred.",
+    "No whole-repository security, OSPS conformity, scientific, clinical or external peer-review certification is claimed."
+  ]
+}

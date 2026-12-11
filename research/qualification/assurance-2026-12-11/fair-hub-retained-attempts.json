@@ -1,0 +1,53 @@
+{
+  "croissant-attempt1-outcome.json": {
+    "status": "failed",
+    "sha256": "031e53af13c6ee4091066b4d197fc4dc6b00c30763edf523df6c7bbfc3795d32",
+    "errors": 8,
+    "cause": "inline data missing @json context type, so field sources were considered missing",
+    "warnings": [
+      "nonstandard partial context",
+      "no citeAs",
+      "no datePublished",
+      "non-semver commit identifier"
+    ],
+    "repair": "reuse official complete Croissant1.1 context; retain revision as identifier and avoid claiming software semver"
+  },
+  "croissant-attempt2-outcome.json": {
+    "status": "failed",
+    "sha256": "8dcbe60bb6527a70ba6c1c2f2ddeec5d9b5eefc3c0c829c6e3e9cb5330d4aa1d",
+    "errors": 30,
+    "cause": "inline data keys must equal full field identifiers including recordset prefix",
+    "warnings": [
+      "datePublished absent before publication",
+      "version absent; actual source revision retained as identifier"
+    ]
+  },
+  "howfairis-exact6074.json": {
+    "schema_version": 1,
+    "source_revision": "6074b9fb3fa28931b7521069782aab98ae49dde1",
+    "command": [
+      "uvx",
+      "--python",
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "--from",
+      "howfairis==0.14.2",
+      "howfairis",
+      "--branch",
+      "6074b9fb3fa28931b7521069782aab98ae49dde1",
+      "--ignore-repo-config",
+      "https://github.com/edithatogo/rare-venomics"
+    ],
+    "started_utc": "2026-12-10T20:44:24.928059+00:00",
+    "completed_utc": "2026-12-10T20:44:25.343885+00:00",
+    "exit_code": 1,
+    "credentials_supplied": false,
+    "log_size_bytes": 312,
+    "log_sha256": "8d085ca5df350257fd87277bc27d9ba766fb9fa242a2409718421ade47c88ab0",
+    "mode": "exact branch / ignore repository overrides / default scoring",
+    "hosted_receipt": false
+  },
+  "croissant-negative-fixture-correction": {
+    "status": "initial assertion failed",
+    "observation": "Identical repeated RDF field identifiers normalise to the same node; parser returns unchanged30records. Not falsely labelled rejected. Generator emits8unique field IDs; candidate hash protects reviewedmetadata."
+  }
+}

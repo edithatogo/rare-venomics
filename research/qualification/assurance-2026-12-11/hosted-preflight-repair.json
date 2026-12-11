@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-ASSURANCE-01",
+  "pull_request": 211,
+  "status": "initial_hosted_failure_repaired_current_head_receiving_pending",
+  "reviewed_initial_head": "6b67dde82c752ccf569266558fb1b2357c6b4c9f",
+  "initial_merge_tree": "f46f4d36940560dae99708ea0080eaa40b056444",
+  "initial_failure": {
+    "run_id": 48657054609,
+    "job_id": 149547615567,
+    "step": "Qualify the real reviewed metadata plan without publication credentials",
+    "exit_code": 2,
+    "cause": "The standalone publisher requires --data-root; the new workflow invocation omitted it. Argument parsing failed before a qualification receipt could be produced. Grype was not run; artifact preservation consequently also failed.",
+    "job_log_sha256": "aa8afd114b91a9ce4794e3a3b87a5d2f6ea8296bc69ed315dae53cb149decc10"
+  },
+  "repair": {
+    "path": ".github/workflows/repository-assurance.yml",
+    "sha256": "2bc7d079c847096b928ccf6c7a00252e1a4ec36b2f213989a7e4c31fc682287d",
+    "change": "Supply the required --data-root under RUNNER_TEMP/metadata-unused-cache. No fetch or upload is enabled. Pipeline commands already have their documented default.",
+    "actual_local_preflight": {
+      "exit_code": 0,
+      "log_sha256": "b6921a93d163dfeff09900cc91a983b1d494d1432783fab1767e1a86f98fd127",
+      "checks": [
+        {
+          "path": "metadata-local-validation.json",
+          "sha256": "cf7ac5325d2289a3f9c7d249943810cc6c551d26b848f8035a4755fa8f55cbb0",
+          "bytes": 1912
+        },
+        {
+          "path": "metadata-read-only-validation.json",
+          "sha256": "39100957c35f333198971556444231d9fa34c3c3113cb198737c9665bd2d57d0",
+          "bytes": 997
+        },
+        {
+          "path": "publisher-runtime.cyclonedx.json",
+          "sha256": "24ee8cbd282a1c0482c5379cd0165774f1cacd6d6fe2dbbeed88968c80368c88",
+          "bytes": 8846
+        }
+      ],
+      "local_objects_verified": 6,
+      "pipeline_status": "complete",
+      "actual_runtime_inventory_components": 50,
+      "known_vulnerabilities_reported": 0,
+      "scope": "Local execution of the corrected preflight on the unchanged publisher implementation. This is not a Grype or final hosted receiving result."
+    }
+  },
+  "independent_review_repair": {
+    "paths": [
+      "conductor/dependencies.json",
+      "conductor/tracks/t00-assurance/plan.md"
+    ],
+    "finding": "Stale A01 prose called the Renovate inheritance gate unresolved after A07 had established it. Corrected scope is post-removal continuity and central registry reconciliation. No migration policy or gate was weakened."
+  },
+  "initial_fair": {
+    "run_id": 48657053957,
+    "job_id": 149547612173,
+    "artifact_id": 16460656260,
+    "artifact_sha256": "9ec46c1c40cba31d06a9431362412a5efac3a87019052961fb53bfbb67e9a95b",
+    "artifact_bytes": 2034,
+    "archive_crc": "passed",
+    "source_revision": "6b67dde82c752ccf569266558fb1b2357c6b4c9f",
+    "status": "assessment_completed_advisory",
+    "parts_satisfied": 3,
+    "parts_possible": 5,
+    "categories": {
+      "repository": true,
+      "license": true,
+      "citation": true,
+      "registry": false,
+      "checklist": false
+    },
+    "raw_exit_code": 1,
+    "badge_call_to_action": "missing_badge",
+    "errors": []
+  },
+  "remaining": "Fresh final-head installed-hook and hosted qualification, independent review, protected merge, receiving-main and actual attested publication remain required. Initial successful jobs remain bound to their original head.",
+  "codeql_scope_repair": {
+    "initial_observation": "Initial successful Actions and Python SARIF were explicitly diff-informed with zero reported findings. This does not establish zero repository-wide findings. Initial Rust execution is retained separately.",
+    "change": "Set the pinned upstream CODEQL_ACTION_DIFF_INFORMED_QUERIES environment switch to false for the CodeQL job, requiring ordinary whole-analysis output on the corrected PR as well as main.",
+    "primary_source": "https://github.com/github/codeql-action/blob/915412ff23e8b7659517e607487dbeae018f2934/src/feature-flags.ts",
+    "source_contract": "Feature.DiffInformedQueries defaults true; getOfflineValue explicitly returns false when the named environment value equals false, before provider feature flags.",
+    "qualification": "New actual language artifacts, query execution and coverage are required; changing the switch alone is not evidence of complete extraction or absence of findings."
+  },
+  "derived_receipt_format_repair": {
+    "failed_health_tree": "89611f8c84a42afc7e4b321977e993db995e0466",
+    "actual_entrypoint_exit_code": 2,
+    "cause": "Two CRC32 hexadecimal tokens in the new derived initial-Strict receipt were reported as spelling findings.",
+    "repair": "Serialize all member CRC32 values as unsigned integers, retain the original receipt identity and representation note, and verify an exact byte-for-byte reversal to the original independent receipt. No spelling suppression or change to raw ZIP/source artifacts.",
+    "original_receipt_sha256": "6a4e9bd0a9ab18203558c512f8138db62d391b8a8464abf8b97291d6881be4d0",
+    "exact_reverse_round_trip_passed": true,
+    "actual_failed_log_sha256": "c5a7d8f3834ad35e881ecd15823198f0274db385a860e4f92a93502fa13fd47d"
+  }
+}

@@ -1,0 +1,548 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/rare-venomics",
+  "window_start": "2026-11-26T20:38:55Z",
+  "window_end": "2026-12-10T20:38:55Z",
+  "captured_runs": 302,
+  "selected_runs": 269,
+  "workflows": [
+    {
+      "workflow_id": 426746416,
+      "name": "Publish reviewed medallion release",
+      "path": ".github/workflows/publish-hf.yml",
+      "run_count": 21,
+      "outcomes": {
+        "success": 21
+      },
+      "post_window_outcomes": {},
+      "queue_seconds": {
+        "n": 21,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95_nearest_rank": 0.0,
+        "maximum": 0.0
+      },
+      "elapsed_upper_bound_seconds": {
+        "n": 21,
+        "mean": 556.2380952380952,
+        "median": 479.0,
+        "p95_nearest_rank": 887.0,
+        "maximum": 1943.0
+      },
+      "last_success_updated_at": "2026-12-10T20:34:39+00:00",
+      "success_age_seconds": 256.0,
+      "completed_recovery_proxy_seconds": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p95_nearest_rank": null,
+        "maximum": null
+      },
+      "recovery_pairs": [],
+      "unresolved_failure_episode": null
+    },
+    {
+      "workflow_id": 426826710,
+      "name": "Strict CI",
+      "path": ".github/workflows/ci.yml",
+      "run_count": 153,
+      "outcomes": {
+        "cancelled": 2,
+        "failure": 3,
+        "success": 148
+      },
+      "post_window_outcomes": {},
+      "queue_seconds": {
+        "n": 153,
+        "mean": 6.483660130718954,
+        "median": 0.0,
+        "p95_nearest_rank": 0.0,
+        "maximum": 992.0
+      },
+      "elapsed_upper_bound_seconds": {
+        "n": 153,
+        "mean": 390.3137254901961,
+        "median": 300.0,
+        "p95_nearest_rank": 769.0,
+        "maximum": 1929.0
+      },
+      "last_success_updated_at": "2026-12-10T20:32:45+00:00",
+      "success_age_seconds": 370.0,
+      "completed_recovery_proxy_seconds": {
+        "n": 3,
+        "mean": 9590.0,
+        "median": 1729.0,
+        "p95_nearest_rank": 25607.0,
+        "maximum": 25607.0
+      },
+      "recovery_pairs": [
+        {
+          "first_failed_run": 46206330406,
+          "first_failed_updated_at": "2026-11-29T00:36:19Z",
+          "failed_runs": 1,
+          "prior_success_in_window": true,
+          "recovered_by_run": 46238666091,
+          "seconds": 25607.0
+        },
+        {
+          "first_failed_run": 47520591849,
+          "first_failed_updated_at": "2026-12-05T12:40:51Z",
+          "failed_runs": 1,
+          "prior_success_in_window": true,
+          "recovered_by_run": 47523134590,
+          "seconds": 1729.0
+        },
+        {
+          "first_failed_run": 47793251817,
+          "first_failed_updated_at": "2026-12-07T09:49:47Z",
+          "failed_runs": 1,
+          "prior_success_in_window": true,
+          "recovered_by_run": 47797316048,
+          "seconds": 1434.0
+        }
+      ],
+      "unresolved_failure_episode": null
+    },
+    {
+      "workflow_id": 428950693,
+      "name": "Native reference method qualification",
+      "path": ".github/workflows/native-reference.yml",
+      "run_count": 10,
+      "outcomes": {
+        "success": 10
+      },
+      "post_window_outcomes": {},
+      "queue_seconds": {
+        "n": 10,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95_nearest_rank": 0.0,
+        "maximum": 0.0
+      },
+      "elapsed_upper_bound_seconds": {
+        "n": 10,
+        "mean": 1508.6,
+        "median": 1411.5,
+        "p95_nearest_rank": 1927.0,
+        "maximum": 1927.0
+      },
+      "last_success_updated_at": "2026-12-10T10:30:42+00:00",
+      "success_age_seconds": 36493.0,
+      "completed_recovery_proxy_seconds": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p95_nearest_rank": null,
+        "maximum": null
+      },
+      "recovery_pairs": [],
+      "unresolved_failure_episode": null
+    },
+    {
+      "workflow_id": 429096302,
+      "name": "Bounded merged branch cleanup 2026-12-07",
+      "path": ".github/workflows/prune-merged-20261124.yml",
+      "run_count": 4,
+      "outcomes": {
+        "success": 4
+      },
+      "post_window_outcomes": {},
+      "queue_seconds": {
+        "n": 4,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95_nearest_rank": 0.0,
+        "maximum": 0.0
+      },
+      "elapsed_upper_bound_seconds": {
+        "n": 4,
+        "mean": 118.0,
+        "median": 92.0,
+        "p95_nearest_rank": 269.0,
+        "maximum": 269.0
+      },
+      "last_success_updated_at": "2026-12-10T04:50:05+00:00",
+      "success_age_seconds": 56930.0,
+      "completed_recovery_proxy_seconds": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p95_nearest_rank": null,
+        "maximum": null
+      },
+      "recovery_pairs": [],
+      "unresolved_failure_episode": null
+    },
+    {
+      "workflow_id": 434585260,
+      "name": "Bounded model reference coverage replay",
+      "path": ".github/workflows/model-reference-replay.yml",
+      "run_count": 4,
+      "outcomes": {
+        "success": 4
+      },
+      "post_window_outcomes": {},
+      "queue_seconds": {
+        "n": 4,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95_nearest_rank": 0.0,
+        "maximum": 0.0
+      },
+      "elapsed_upper_bound_seconds": {
+        "n": 4,
+        "mean": 22.75,
+        "median": 23.0,
+        "p95_nearest_rank": 25.0,
+        "maximum": 25.0
+      },
+      "last_success_updated_at": "2026-12-10T04:49:32+00:00",
+      "success_age_seconds": 56963.0,
+      "completed_recovery_proxy_seconds": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p95_nearest_rank": null,
+        "maximum": null
+      },
+      "recovery_pairs": [],
+      "unresolved_failure_episode": null
+    },
+    {
+      "workflow_id": 437935504,
+      "name": "T06 synthetic benchmark qualification",
+      "path": ".github/workflows/t06-benchmark.yml",
+      "run_count": 3,
+      "outcomes": {
+        "success": 3
+      },
+      "post_window_outcomes": {},
+      "queue_seconds": {
+        "n": 3,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95_nearest_rank": 0.0,
+        "maximum": 0.0
+      },
+      "elapsed_upper_bound_seconds": {
+        "n": 3,
+        "mean": 74.0,
+        "median": 81.0,
+        "p95_nearest_rank": 85.0,
+        "maximum": 85.0
+      },
+      "last_success_updated_at": "2026-12-10T04:50:28+00:00",
+      "success_age_seconds": 56907.0,
+      "completed_recovery_proxy_seconds": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p95_nearest_rank": null,
+        "maximum": null
+      },
+      "recovery_pairs": [],
+      "unresolved_failure_episode": null
+    },
+    {
+      "workflow_id": 441607577,
+      "name": "Historical platform reference qualification",
+      "path": ".github/workflows/historical-platform-reference.yml",
+      "run_count": 4,
+      "outcomes": {
+        "success": 4
+      },
+      "post_window_outcomes": {},
+      "queue_seconds": {
+        "n": 4,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95_nearest_rank": 0.0,
+        "maximum": 0.0
+      },
+      "elapsed_upper_bound_seconds": {
+        "n": 4,
+        "mean": 27.25,
+        "median": 27.0,
+        "p95_nearest_rank": 30.0,
+        "maximum": 30.0
+      },
+      "last_success_updated_at": "2026-12-10T04:49:32+00:00",
+      "success_age_seconds": 56963.0,
+      "completed_recovery_proxy_seconds": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p95_nearest_rank": null,
+        "maximum": null
+      },
+      "recovery_pairs": [],
+      "unresolved_failure_episode": null
+    },
+    {
+      "workflow_id": 441696378,
+      "name": "Bounded native QC export replay",
+      "path": ".github/workflows/native-qc-export-replay.yml",
+      "run_count": 4,
+      "outcomes": {
+        "success": 4
+      },
+      "post_window_outcomes": {},
+      "queue_seconds": {
+        "n": 4,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95_nearest_rank": 0.0,
+        "maximum": 0.0
+      },
+      "elapsed_upper_bound_seconds": {
+        "n": 4,
+        "mean": 23.0,
+        "median": 22.0,
+        "p95_nearest_rank": 28.0,
+        "maximum": 28.0
+      },
+      "last_success_updated_at": "2026-12-10T04:49:27+00:00",
+      "success_age_seconds": 56968.0,
+      "completed_recovery_proxy_seconds": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p95_nearest_rank": null,
+        "maximum": null
+      },
+      "recovery_pairs": [],
+      "unresolved_failure_episode": null
+    },
+    {
+      "workflow_id": 441848548,
+      "name": "Native named full-scale synthetic qualification",
+      "path": ".github/workflows/native-named-scale.yml",
+      "run_count": 7,
+      "outcomes": {
+        "success": 7
+      },
+      "post_window_outcomes": {},
+      "queue_seconds": {
+        "n": 7,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95_nearest_rank": 0.0,
+        "maximum": 0.0
+      },
+      "elapsed_upper_bound_seconds": {
+        "n": 7,
+        "mean": 154.28571428571428,
+        "median": 156.0,
+        "p95_nearest_rank": 178.0,
+        "maximum": 178.0
+      },
+      "last_success_updated_at": "2026-12-10T10:01:18+00:00",
+      "success_age_seconds": 38257.0,
+      "completed_recovery_proxy_seconds": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p95_nearest_rank": null,
+        "maximum": null
+      },
+      "recovery_pairs": [],
+      "unresolved_failure_episode": null
+    },
+    {
+      "workflow_id": 441936482,
+      "name": "Independent HM450 sample QC comparator",
+      "path": ".github/workflows/native-methylaid-qc.yml",
+      "run_count": 3,
+      "outcomes": {
+        "success": 3
+      },
+      "post_window_outcomes": {},
+      "queue_seconds": {
+        "n": 3,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95_nearest_rank": 0.0,
+        "maximum": 0.0
+      },
+      "elapsed_upper_bound_seconds": {
+        "n": 3,
+        "mean": 230.33333333333334,
+        "median": 230.0,
+        "p95_nearest_rank": 237.0,
+        "maximum": 237.0
+      },
+      "last_success_updated_at": "2026-12-10T04:52:51+00:00",
+      "success_age_seconds": 56764.0,
+      "completed_recovery_proxy_seconds": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p95_nearest_rank": null,
+        "maximum": null
+      },
+      "recovery_pairs": [],
+      "unresolved_failure_episode": null
+    },
+    {
+      "workflow_id": 444213212,
+      "name": "Reviewed public catalogue refresh",
+      "path": ".github/workflows/catalogue-source-refresh.yml",
+      "run_count": 4,
+      "outcomes": {
+        "success": 4
+      },
+      "post_window_outcomes": {},
+      "queue_seconds": {
+        "n": 4,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95_nearest_rank": 0.0,
+        "maximum": 0.0
+      },
+      "elapsed_upper_bound_seconds": {
+        "n": 4,
+        "mean": 255.0,
+        "median": 249.5,
+        "p95_nearest_rank": 304.0,
+        "maximum": 304.0
+      },
+      "last_success_updated_at": "2026-12-10T04:53:06+00:00",
+      "success_age_seconds": 56749.0,
+      "completed_recovery_proxy_seconds": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p95_nearest_rank": null,
+        "maximum": null
+      },
+      "recovery_pairs": [],
+      "unresolved_failure_episode": null
+    },
+    {
+      "workflow_id": 445754373,
+      "name": "Repository assurance qualification",
+      "path": ".github/workflows/repository-assurance.yml",
+      "run_count": 24,
+      "outcomes": {
+        "failure": 16,
+        "success": 8
+      },
+      "post_window_outcomes": {},
+      "queue_seconds": {
+        "n": 24,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95_nearest_rank": 0.0,
+        "maximum": 0.0
+      },
+      "elapsed_upper_bound_seconds": {
+        "n": 24,
+        "mean": 41.708333333333336,
+        "median": 42.0,
+        "p95_nearest_rank": 50.0,
+        "maximum": 52.0
+      },
+      "last_success_updated_at": "2026-12-10T20:28:46+00:00",
+      "success_age_seconds": 609.0,
+      "completed_recovery_proxy_seconds": {
+        "n": 1,
+        "mean": 65794.0,
+        "median": 65794.0,
+        "p95_nearest_rank": 65794.0,
+        "maximum": 65794.0
+      },
+      "recovery_pairs": [
+        {
+          "first_failed_run": 48309657780,
+          "first_failed_updated_at": "2026-12-09T13:12:46Z",
+          "failed_runs": 16,
+          "prior_success_in_window": false,
+          "recovered_by_run": 48495939689,
+          "seconds": 65794.0
+        }
+      ],
+      "unresolved_failure_episode": null
+    },
+    {
+      "workflow_id": 446210992,
+      "name": "SRS-01 native reader diagnostics",
+      "path": ".github/workflows/srs01-reader-diagnostics.yml",
+      "run_count": 4,
+      "outcomes": {
+        "success": 4
+      },
+      "post_window_outcomes": {},
+      "queue_seconds": {
+        "n": 4,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95_nearest_rank": 0.0,
+        "maximum": 0.0
+      },
+      "elapsed_upper_bound_seconds": {
+        "n": 4,
+        "mean": 335.25,
+        "median": 332.0,
+        "p95_nearest_rank": 394.0,
+        "maximum": 394.0
+      },
+      "last_success_updated_at": "2026-12-10T04:53:50+00:00",
+      "success_age_seconds": 56705.0,
+      "completed_recovery_proxy_seconds": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p95_nearest_rank": null,
+        "maximum": null
+      },
+      "recovery_pairs": [],
+      "unresolved_failure_episode": null
+    },
+    {
+      "workflow_id": 446941329,
+      "name": "Scorecard supply-chain security",
+      "path": ".github/workflows/scorecard.yml",
+      "run_count": 24,
+      "outcomes": {
+        "success": 24
+      },
+      "post_window_outcomes": {},
+      "queue_seconds": {
+        "n": 24,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95_nearest_rank": 0.0,
+        "maximum": 0.0
+      },
+      "elapsed_upper_bound_seconds": {
+        "n": 24,
+        "mean": 46.125,
+        "median": 45.5,
+        "p95_nearest_rank": 52.0,
+        "maximum": 55.0
+      },
+      "last_success_updated_at": "2026-12-10T20:28:48+00:00",
+      "success_age_seconds": 607.0,
+      "completed_recovery_proxy_seconds": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p95_nearest_rank": null,
+        "maximum": null
+      },
+      "recovery_pairs": [],
+      "unresolved_failure_episode": null
+    }
+  ],
+  "limitations": [
+    "Read-only main-push observations; excludes PR, scheduled and manual runs.",
+    "Window membership uses creation time; runs begun before the window are excluded.",
+    "The provider returns the latest attempt per run, not every historical retry.",
+    "Updated timestamps are completion upper bounds, not measured CPU or runner billing.",
+    "Recovery pairs are failure-to-next-success proxies, not incident-confirmed MTTR.",
+    "Completion-order timestamps handle overlapping runs; they cannot establish a repair cause.",
+    "Unresolved and left-censored episodes are retained; cancellation is not recovery.",
+    "No causal performance improvement, reliability guarantee or scientific acceptance."
+  ],
+  "input_sha256": "d2c738b643a0c98df7eaba323b925f8a740c1331f4adb939db2823d6d09ee711"
+}

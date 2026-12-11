@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-ASSURANCE-01",
+  "control": "A07",
+  "reviewer": "independent supply-chain reviewer",
+  "reviewed_at_utc": "2026-12-10 21:40:47 UTC",
+  "disposition": "repository_specific_first_success_inheritance_and_current_manager_coverage_gate_satisfied",
+  "current_migration_state": "configuration_removal_and_receiving_not_yet_performed_by_this_review",
+  "source_evidence": {
+    "path": "renovate-gate-source-observations.json",
+    "size_bytes": 103359,
+    "sha256": "80b4002404a36ad87024943396e1c7a22aa3d7e910128cc2f6542dc2f4cf9e4f"
+  },
+  "source_identities": {
+    "consumer_main": "4fe932bbf3e5baf8d86bbac39d33de197232cd33",
+    "unchanged_dependency_comparison_base": "6074b9fb3fa28931b7521069782aab98ae49dde1",
+    "central_main": "57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf",
+    "central_registry_sha256": "501789d9a98bf53b68e0018bfc24cd1656e8f0e6e53108f8f1083510f4cbaf99",
+    "shared_preset_main": "1625f6f5e8af9de00ca2ce9be929249a7dc6a3b1",
+    "consumer_config_sha256": "f19f875ad06496437fb181452834cd058446bd4cf526490af808b45d9197c59e",
+    "dependabot_config_sha256": "eada67e1b7f73d16a4c240ede6193c4852a2b0887e678a23dc7a3462810502e7"
+  },
+  "correction": {
+    "previous_proposal": "assurance-status-reconciliation-proposal.json",
+    "previous_sha256": "1eb540532ea3ff9d32aa42d18fab9f9b71af99cf84e776f9808217bc3f465d06",
+    "superseded_interpretation": "Provider effective-config log is required before Dependabot can be retired.",
+    "corrected_interpretation": "Central issue #2 explicitly admits a bot-authored dashboard or actual-update PR as first-run evidence, with inherited policy, appropriate manager coverage and resolved onboarding/configuration errors. It does not prescribe an effective-config/debug log. The current repo has stronger combined evidence than a configuration-only claim.",
+    "retained_history": "Preserve the earlier hold and the 7 December central checkpoint as historical observations; append this new dated assessment."
+  },
+  "gate_checks": [
+    {
+      "gate": "Actual repository-specific first successful run",
+      "status": "satisfied",
+      "evidence": [
+        "https://github.com/edithatogo/rare-venomics/pull/133",
+        "https://github.com/edithatogo/rare-venomics/pull/134",
+        "https://github.com/edithatogo/rare-venomics/issues/18"
+      ],
+      "reason": "Bot-authored dependency updates, not onboarding: #133 changed pyright in pyproject.toml and uv.lock and merged at 2026-12-06T18:48:05Z; #134 changed the catalogue Cargo.lock and merged at 2026-12-07T01:56:20Z. Dashboard refreshed at 2026-12-10T20:41:37Z."
+    },
+    {
+      "gate": "Inherited shared preset",
+      "status": "satisfied_by_source_and_observed_behavior",
+      "reason": "Consumer extends only local>edithatogo/renovate-config. Official documentation makes local> equivalent to github> on github.com. Generated bot PR configuration exhibits the shared preset's Australia/Sydney Monday-before-06:00 schedule, behind-base rebasing, enabled patch automerge; grouped Actions PR #131 and current dashboard exhibit the shared github-actions group, major approval, enabled git-submodule manager and both consumer-specific approval overrides. No provider log is represented as observed."
+    },
+    {
+      "gate": "Appropriate current manager coverage",
+      "status": "satisfied",
+      "reason": "The dashboard covers all 34 current GitHub Actions files, the sole ecosystem configured in Dependabot. Complete detected inventory also includes two Cargo roots, one pep621 project, one git-submodules file and one Rust toolchain file. All reviewed dependency/config/lock bytes are unchanged between the latest dashboard-era source and current main."
+    },
+    {
+      "gate": "Resolved onboarding/configuration errors",
+      "status": "no_current_onboarding_or_configuration_error_observed",
+      "reason": "Dashboard contains no onboarding/configuration-error section and continues to enumerate pending approvals and scheduled updates. One specific FAIR-action digest lookup warning remains and is recorded separately; it is not misreported as a clean dependency lookup or as an onboarding failure."
+    },
+    {
+      "gate": "Existing Dependabot PR disposition",
+      "status": "no_open_prs_to_dispose",
+      "reason": "Complete current state=open&per_page=100 query returned one PR (#188, owner-authored); zero Dependabot and zero Renovate open PRs. No closing or superseding action is necessary at this observation."
+    }
+  ],
+  "manager_coverage": {
+    "scope": "Current main's Renovate-detectable declared dependency manifests and the retiring Dependabot github-actions ecosystem; not a claim that every inline installer or arbitrary scientific source receives automatic updates.",
+    "total_detected_package_files": 39,
+    "total_reported_declaration_occurrences": 203,
+    "managers": [
+      {
+        "manager": "cargo",
+        "files": 2,
+        "declaration_occurrences": 6,
+        "paths": [
+          "tools/catalogue/Cargo.toml",
+          "tools/sesame-rs/Cargo.toml"
+        ]
+      },
+      {
+        "manager": "git-submodules",
+        "files": 1,
+        "declaration_occurrences": 1,
+        "paths": [
+          ".gitmodules"
+        ]
+      },
+      {
+        "manager": "github-actions",
+        "files": 34,
+        "declaration_occurrences": 187,
+        "paths": [
+          ".github/actions/acquisition-runtime/action.yml",
+          ".github/workflows/bronze-ancillary-review.yml",
+          ".github/workflows/bronze-methylation-intake.yml",
+          ".github/workflows/bronze-platform-reference-check.yml",
+          ".github/workflows/catalogue-source-refresh.yml",
+          ".github/workflows/ci.yml",
+          ".github/workflows/colab-qualification-preflight.yml",
+          ".github/workflows/fair-software.yml",
+          ".github/workflows/historical-platform-reference.yml",
+          ".github/workflows/local-qualification.yml",
+          ".github/workflows/model-reference-replay.yml",
+          ".github/workflows/molecular-source.yml",
+          ".github/workflows/native-method-qualification.yml",
+          ".github/workflows/native-methylaid-qc.yml",
+          ".github/workflows/native-named-scale.yml",
+          ".github/workflows/native-qc-export-replay.yml",
+          ".github/workflows/native-reference.yml",
+          ".github/workflows/prune-merged-20261124.yml",
+          ".github/workflows/publish-hf.yml",
+          ".github/workflows/publish-v01-public-metadata.yml",
+          ".github/workflows/repository-assurance.yml",
+          ".github/workflows/scorecard.yml",
+          ".github/workflows/sesame-rs-exchange-qualification.yml",
+          ".github/workflows/srs01-reader-diagnostics.yml",
+          ".github/workflows/t01-cellosaurus-reference.yml",
+          ".github/workflows/t01-lysosomal-design-reconciliation.yml",
+          ".github/workflows/t01-lysosomal-metadata-search.yml",
+          ".github/workflows/t01-lysosomal-primary-screen.yml",
+          ".github/workflows/t01-lysosomal-project-preflight.yml",
+          ".github/workflows/t01-lysosomal-source-followup.yml",
+          ".github/workflows/t01-lysosomal-workbook-structure.yml",
+          ".github/workflows/t06-benchmark.yml",
+          ".github/workflows/t06-cpic-source.yml",
+          ".github/workflows/v01-public-source.yml"
+        ]
+      },
+      {
+        "manager": "pep621",
+        "files": 1,
+        "declaration_occurrences": 8,
+        "paths": [
+          "tools/hf-release/pyproject.toml"
+        ]
+      },
+      {
+        "manager": "rust-toolchain",
+        "files": 1,
+        "declaration_occurrences": 1,
+        "paths": [
+          "rust-toolchain.toml"
+        ]
+      }
+    ],
+    "github_actions_exact_path_set_match": true,
+    "additional_reviewed_paths": [
+      {
+        "path": "pyproject.toml",
+        "disposition": "Tool-only Ruff, Pyright and coverage configuration; no project/dependency declaration to update."
+      },
+      {
+        "path": "tools/sesame-rs/crates/meth-io/Cargo.toml",
+        "disposition": "Only flate2.workspace=true; its external version is declared and detected in the workspace root."
+      },
+      {
+        "path": "tools/sesame-rs/crates/meth-types/Cargo.toml",
+        "disposition": "No external dependencies."
+      },
+      {
+        "path": "tools/catalogue/Cargo.lock",
+        "disposition": "Lockfile paired with detected Cargo manifest; actual #134 updates it."
+      },
+      {
+        "path": "tools/sesame-rs/Cargo.lock",
+        "disposition": "Lockfile paired with detected workspace Cargo manifest."
+      },
+      {
+        "path": "tools/hf-release/uv.lock",
+        "disposition": "Lockfile paired with detected pep621 project; actual #133 updates it."
+      },
+      {
+        "path": "renovate.json",
+        "disposition": "Shared preset and two local review overrides, retained."
+      },
+      {
+        "path": ".github/dependabot.yml",
+        "disposition": "Single weekly github-actions entry; eligible for ordered removal."
+      }
+    ],
+    "submodule_identity": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+    "unchanged_selected_paths_count": 47,
+    "selected_paths_changed_6074_to_4fe": []
+  },
+  "remaining_warning": {
+    "manager": "github-actions",
+    "package": "fair-software/howfairis-github-action",
+    "file": ".github/workflows/fair-software.yml",
+    "warning": "Could not determine new digest for update",
+    "disposition": "Current warning retained. Consolidated candidate replaces this action with the reviewed hash-locked CLI route. Do not claim a provider recheck of that replacement before the candidate is received.",
+    "effect_on_retirement_gate": "Not a configuration/onboarding failure or loss introduced by deleting the duplicate updater. Actual-update PR and complete existing Actions-manager detection evidence satisfy the configured prerequisite."
+  },
+  "ordered_remaining_actions": [
+    "Root may remove only .github/dependabot.yml within the existing consolidated consumer package; preserve renovate.json, the shared preset and historical hold evidence.",
+    "Qualify and receive the consolidated candidate through its existing required checks and normal merge. Record the exact consumer PR, receiving SHA and absent-config readback.",
+    "Read back Renovate continuity after receiving, including the changed/new workflow and requirements files; retain any new lookup or configuration findings instead of inferring success from static source.",
+    "Refresh only the rare-venomics central registry row and append the migration chronology under existing F01 issue #2 after actual consumer receiving. Do not close whole-estate F01 or account entitlement/installation gates."
+  ],
+  "suggested_consumer_current_wording": "Renovate first-run, inherited-policy and existing manager-coverage prerequisites are verified by actual bot updates and the current dashboard. Dependabot configuration retirement is included in WP-ASSURANCE-01; receiving, post-removal continuity and central registry reconciliation remain pending until their exact receipts exist.",
+  "central_ownership": {
+    "repository": "edithatogo/repository-standards",
+    "canonical_issue": "https://github.com/edithatogo/repository-standards/issues/2",
+    "track": "conductor/tracks/frontier_01_evidence_inventory_20261113",
+    "target_file": "registry/repositories.json",
+    "issue_assignees": [],
+    "maintainer_policy": {
+      "maintainers": 1,
+      "mandatory_human_approvals": 0
+    },
+    "observed_open_pr_numbers": [
+      405,
+      397,
+      396,
+      395,
+      393
+    ],
+    "compatible_open_renovate_or_registry_pr_found": false,
+    "route": "Use the existing F01 #2 receiving/chronology ownership. No current open central PR is a Renovate-registry migration package: #393 concerns F03/F06 documentation and Hub alignment, while others concern separate F03/F04 work. Do not append this change to an unrelated candidate merely to avoid a separate control PR. Root will decide central receiving after consumer merge; no new PR or bot writer was initiated."
+  },
+  "conditional_central_registry_projection": {
+    "applies_only_after": "Actual consumer removal has been received and absence/continuity read back; retain pending status before that event.",
+    "preserve_unchanged": [
+      "repository identity and ID",
+      "target",
+      "canonical_preset",
+      "removal_gate",
+      "all non-Renovate classifications and observations"
+    ],
+    "set_current": "hosted_app_verified",
+    "set_dependabot_detected": false,
+    "hosted_observation_fields": {
+      "observed_on": "Use actual post-receiving observation date",
+      "dashboard": "https://github.com/edithatogo/rare-venomics/issues/18",
+      "dashboard_updated_at": "Use exact new provider readback; prior reviewed observation is 2026-12-10T20:41:37Z",
+      "merged_dependency_prs": [
+        130,
+        133,
+        134
+      ],
+      "source_commit": "Use exact receiving main",
+      "removal_pull_request": "Use actual consolidated consumer PR URL",
+      "removal_commit": "Use actual receiving main containing the deletion",
+      "manager_coverage_evidence": "Reference this source-bound assessment plus actual post-receiving readback",
+      "scope": "Public rare-venomics only: first successful dependency updates and inherited policy verified; configured duplicate updater removed afterward, no unresolved open Dependabot PRs, and manager continuity read back. No whole-estate or account entitlement acceptance."
+    },
+    "history": "Retain existing historical checkpoint and old hosted_observation in the migration receipt/addendum; replace current registry fields only with observed post-receiving facts.",
+    "field_convention": "hosted_app_verified is an existing registry value; target remains hosted_app_plus_inherited_config. Repository schema allows extra properties, so receipt provenance can be added without inventing a new current-state enum."
+  },
+  "explicit_nonclaims": [
+    "No provider configuration or bot scheduling changed.",
+    "No remote writes or repository edits performed by this review.",
+    "No full estate installation, authenticated inventory, private repository coverage or entitlement acceptance.",
+    "No post-removal continuity or final A07 completion before receiving."
+  ]
+}

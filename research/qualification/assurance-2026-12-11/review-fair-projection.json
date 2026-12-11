@@ -1,0 +1,143 @@
+{
+  "record_type": "independent_fair_projection_review",
+  "reviewer": "/root/supply_chain",
+  "source_revision": "97cdfe1d05c004f2b516219c934961b84e823315",
+  "metadata_source_sha256": "9efa42524a9e0ba6911180e8b8c2834bfab236d4cef69c4a2c5a6ae0e41909f0",
+  "test_source_sha256": "ab42e6f3fa053e1d4e107ac1a73255703a857349adc45b0e637ac3feadbf836f",
+  "readback_receipt_sha256": "1c7ccb96bb23591a86df62d4960e8d49f748493adc598f18d7f447cdc73a2cac",
+  "projection_replay": [
+    {
+      "path": "research/releases/2026-12-11-assurance-metadata/release-inventory.json",
+      "sha256": "b788073278113803d1a78619c73ee6731d75ddc60f26b4238b4796e4a924384d",
+      "bytes_equal": true
+    },
+    {
+      "path": "research/releases/2026-12-11-assurance-metadata/croissant.json",
+      "sha256": "6b9ffcc0f18513c988880c0002e29a3c74e205b64212052ea69c2065623680d0",
+      "bytes_equal": true
+    }
+  ],
+  "release_order_invariance": true,
+  "private_unknown_fields_omitted": true,
+  "raw_download_urls_absent": true,
+  "negative_receipts_rejected": [
+    "missing-last-release",
+    "duplicated-first-release",
+    "wrong-plan"
+  ],
+  "payload_bindings": [
+    {
+      "path_in_repo": "README.md",
+      "sha256": "9406e9514eddc3fe5d15d1fbc79deb90b4984bee958be2593fb1562524ff0982",
+      "size_bytes": 7631
+    },
+    {
+      "path_in_repo": "metadata/assurance/2026-12-11/release-inventory.json",
+      "sha256": "b788073278113803d1a78619c73ee6731d75ddc60f26b4238b4796e4a924384d",
+      "size_bytes": 19453
+    },
+    {
+      "path_in_repo": "metadata/assurance/2026-12-11/croissant.json",
+      "sha256": "6b9ffcc0f18513c988880c0002e29a3c74e205b64212052ea69c2065623680d0",
+      "size_bytes": 26016
+    },
+    {
+      "path_in_repo": "metadata/assurance/2026-12-11/NOTICE.md",
+      "sha256": "c0e31ff23fa62c3017ee3e67f68d3f94f511ca8774f8915b11188b60bb671d2f",
+      "size_bytes": 1443
+    }
+  ],
+  "guarded_preimage": {
+    "sha256": "aaa8a8852f0f86be5b7532bfd94f05339b36ea6994da77ec38e81dc681d6dbb4",
+    "size_bytes": 7098
+  },
+  "standalone_publisher_rejected_before_api_access": true,
+  "publication_plan_one_release_no_consumers": true,
+  "registered_release_count": 30,
+  "declared_object_entry_count": 220,
+  "unique_declared_current_paths": 209,
+  "remote_observations": {
+    "download_sha256": 171,
+    "lfs_sha256": 78
+  },
+  "provider_antivirus_status_counts": {
+    "safe": 201,
+    "unscanned": 8
+  },
+  "provider_unscanned_paths": [
+    {
+      "path": "bronze/geo/GSE132181/GSE132181_BetaValues.csv.gz",
+      "size_bytes": 2226632425
+    },
+    {
+      "path": "bronze/geo/GSE132181/GSE132181_MethUnmeth.csv.gz",
+      "size_bytes": 3586062406
+    },
+    {
+      "path": "bronze/geo/GSE132181/GSE132181_RAW.tar",
+      "size_bytes": 5923256320
+    },
+    {
+      "path": "bronze/geo/GSE199836/GSE199836_RAW.tar",
+      "size_bytes": 3776665600
+    },
+    {
+      "path": "bronze/geo/GSE269416/GSE269416_290n.DEE.metharray.normalized.beta.geo.txt.gz",
+      "size_bytes": 1950493825
+    },
+    {
+      "path": "bronze/geo/GSE269416/GSE269416_RAW.tar",
+      "size_bytes": 4478484480
+    },
+    {
+      "path": "bronze/geo/GSE289158/GSE289158_RAW.tar",
+      "size_bytes": 13139374080
+    },
+    {
+      "path": "bronze/geo/GSE97362/GSE97362_RAW.tar",
+      "size_bytes": 2181539840
+    }
+  ],
+  "retained_source_pins_rechecked": [
+    {
+      "path": "cff-schema.json",
+      "sha256": "0b8d22140da702d766df318dcff3a91af2f39521298dcf36d76315fd99cc169b",
+      "size_bytes": 63763
+    },
+    {
+      "path": "codemeta-context.json",
+      "sha256": "ecf6cfff1f701f5b6b188b9925707c44e6c86134f47aecc6663baf7f6757473f",
+      "size_bytes": 4910
+    },
+    {
+      "path": "hub-README-before.md",
+      "sha256": "aaa8a8852f0f86be5b7532bfd94f05339b36ea6994da77ec38e81dc681d6dbb4",
+      "size_bytes": 7098
+    },
+    {
+      "path": "catalogue-summary.json",
+      "sha256": "bc73786e1fc98c36df7fcd637bf0d628dff51bbc1c8d1b373ff055df61098bee",
+      "size_bytes": 1142
+    },
+    {
+      "path": "catalogue-datasets.jsonl",
+      "sha256": "335fb8d01e2cbc1358992cced5bb6ec3af57537970e449f1a5a3661f70c1c465",
+      "size_bytes": 45302
+    },
+    {
+      "path": "CITATION.cff",
+      "sha256": "6ef2acae64dc664936f910467a505758d194cbec4d466116540353ab5d24347d",
+      "size_bytes": 328
+    },
+    {
+      "path": "codemeta.json",
+      "sha256": "c8bae59f6b2686b95a8b90ac477ecc760d4cc518f33378ca4c4acf665f228622",
+      "size_bytes": 633
+    }
+  ],
+  "limits": [
+    "This verifies retained evidence and deterministic projection; no independent download of original datasets or fresh whole-collection antivirus scan was performed.",
+    "Private scientific values were not read. No publication API or filesystem mutation in the author worktree was performed.",
+    "Exact publication source checkout, current-main hosted gates and verified new Hub publication remain integrator tasks."
+  ]
+}

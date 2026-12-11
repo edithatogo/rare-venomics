@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "record_type": "independent_metadata_card_link_repair_review",
+  "reviewer": "/root/supply_chain",
+  "status": "accepted_bounded_same_candidate_repair",
+  "exact_repair_files": [
+    {
+      "source": "/workspace/scratch/7436c39a8b56/assurance-fair/research/releases/2026-12-11-assurance-metadata/README.md",
+      "destination": "research/releases/2026-12-11-assurance-metadata/README.md",
+      "size_bytes": 7877,
+      "sha256": "f08ed01cba08a700b82108308121a8c0adefcd87fa76ec12aa2fb4d91c6a5045"
+    },
+    {
+      "source": "/workspace/scratch/7436c39a8b56/assurance-fair/research/releases/2026-12-11-assurance-metadata/manifest.json",
+      "destination": "research/releases/2026-12-11-assurance-metadata/manifest.json",
+      "size_bytes": 2340,
+      "sha256": "29d5836548e954828e6e6aac2beb59139400a9d13cbc904f1be60cfe6a273fb7"
+    },
+    {
+      "source": "/workspace/scratch/7436c39a8b56/assurance-fair/research/releases/2026-12-11-assurance-metadata/publication-plan.json",
+      "destination": "research/releases/2026-12-11-assurance-metadata/publication-plan.json",
+      "size_bytes": 646,
+      "sha256": "e2a254f72a0b4c5df90ebdfcaebcbf6f2aa5d17e323777aa5d4f25ca7767526c"
+    },
+    {
+      "source": "/workspace/scratch/7436c39a8b56/assurance-fair/research/qualification/assurance-2026-12-11/fair-hub-link-repair.json",
+      "destination": "research/qualification/assurance-2026-12-11/fair-hub-link-repair.json",
+      "size_bytes": 7518,
+      "sha256": "8f82435a6aa94490d80a583f253b19c94b10a53132f15648525a240bf164670b"
+    }
+  ],
+  "before_card_sha256": "9406e9514eddc3fe5d15d1fbc79deb90b4984bee958be2593fb1562524ff0982",
+  "three_exact_destination_substitutions_only": true,
+  "replacement_destinations": [
+    {
+      "before": "[LICENSES.md](LICENSES.md)",
+      "after": "[LICENSES.md](https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/c6087dabbe1b82aa214d73f6dab1fb4985c90521/LICENSES.md)"
+    },
+    {
+      "before": "[inventory]: metadata/assurance/2026-12-11/release-inventory.json",
+      "after": "[inventory]: https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/main/metadata/assurance/2026-12-11/release-inventory.json"
+    },
+    {
+      "before": "[croissant]: metadata/assurance/2026-12-11/croissant.json",
+      "after": "[croissant]: https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/main/metadata/assurance/2026-12-11/croissant.json"
+    }
+  ],
+  "manifest_only_readme_hash_and_size_changed": true,
+  "publication_plan_only_manifest_digest_changed": true,
+  "readme_preimage_guard_unchanged": {
+    "replace_if_sha256": "aaa8a8852f0f86be5b7532bfd94f05339b36ea6994da77ec38e81dc681d6dbb4",
+    "replace_if_size_bytes": 7098
+  },
+  "other_payloads_unchanged": [
+    {
+      "path": "release-inventory.json",
+      "size_bytes": 19453,
+      "sha256": "b788073278113803d1a78619c73ee6731d75ddc60f26b4238b4796e4a924384d"
+    },
+    {
+      "path": "croissant.json",
+      "size_bytes": 26016,
+      "sha256": "6b9ffcc0f18513c988880c0002e29a3c74e205b64212052ea69c2065623680d0"
+    },
+    {
+      "path": "NOTICE.md",
+      "size_bytes": 1443,
+      "sha256": "c0e31ff23fa62c3017ee3e67f68d3f94f511ca8774f8915b11188b60bb671d2f"
+    }
+  ],
+  "fixed_plan_one_release_no_consumers": true,
+  "integrated_workflow_manifest_constants_match_twice": true,
+  "integrated_workflow_plan_constant_matches": true,
+  "publisher_workflow": {
+    "path": "/workspace/scratch/7436c39a8b56/assurance-integration/.github/workflows/publish-hf.yml",
+    "sha256": "5ae31296109b2514375df220ef6b92a6bd34d64798a71c1f93e4eb7a8df73289",
+    "size_bytes": 48005
+  },
+  "scope": "Hash/preservation addendum to prior full A04/A08 independent review; no new scan, schema test, production upload or network request performed.",
+  "limitations": [
+    "Two new metadata destination URLs are prospective fixed paths on Hub main; actual publication and immutable receiving remain pending.",
+    "The immutable licence link retains the inspected existing Hub revision.",
+    "The author earlier full check_contracts failure remains evidence; root reports a later integrated pass, not independently rerun here.",
+    "This does not replace the separate publisher-workflow review or establish signed attestation."
+  ]
+}

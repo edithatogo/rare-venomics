@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-12-10T20:48:35Z",
+  "reviewer": "supply_chain",
+  "role": "actual independent read-only receiving of root A07 source and repaired projection",
+  "disposition": "accepted_bounded_operational_projection",
+  "source": {
+    "path": "scripts/operational_health.py",
+    "bytes": 8189,
+    "sha256": "26fa7b7f41f3a57f088f5cd16f2da0717c631092dd30cfff059f859ba7bd5b3d"
+  },
+  "tests": {
+    "path": "scripts/tests/test_operational_health.py",
+    "bytes": 7556,
+    "sha256": "689ada3fbf0162e14ad92468ddc4f3b169a563e651f84024e57a845fb09cd628"
+  },
+  "input": {
+    "path": "research/qualification/assurance-2026-12-11/operations-input.json",
+    "bytes": 174876,
+    "sha256": "d2c738b643a0c98df7eaba323b925f8a740c1331f4adb939db2823d6d09ee711"
+  },
+  "received_result": {
+    "path": "research/qualification/assurance-2026-12-11/operations.json",
+    "bytes": 15252,
+    "sha256": "2269b4bdf8023413460055d3744b2938870f5e5bdf77c845fc3c0fcc26d1f69c"
+  },
+  "original_result_preserved": {
+    "path": "receipts/operations-v1.json",
+    "bytes": 14590,
+    "sha256": "a86ae4771bf0c4fc60db56b0e069350634259b0e71dcb1bf673f66c2b7e200a5"
+  },
+  "original_source_sha256": "5dc09ae8a68a01219db89e3004708da1a520bb5387c9be667b557fb4b0de003a",
+  "prior_reviews": [
+    {
+      "path": "independent-review-a05-a07-v1.json",
+      "bytes": 8440,
+      "sha256": "df3372a6e434330ca0521e3bd5cc6c220c00d325096e4863f22fd0dd7ebd5997"
+    },
+    {
+      "path": "independent-review-a07-v2.json",
+      "bytes": 1712,
+      "sha256": "3aaf3ec72839a6370d2031cf65830b924ec98997bb3493bcc54b5df988212cdd"
+    }
+  ],
+  "actual_receiving": {
+    "input_unchanged": true,
+    "captured_runs": 302,
+    "selected_runs": 269,
+    "workflow_groups": 14,
+    "exact_semantic_replay": true,
+    "input_digest_matches_result": true,
+    "source_unchanged_during_receiving": true,
+    "prior_workflow_metric_differences": [],
+    "new_post_window_counts": [
+      {
+        "workflow_id": 426746416,
+        "counts": {}
+      },
+      {
+        "workflow_id": 426826710,
+        "counts": {}
+      },
+      {
+        "workflow_id": 428950693,
+        "counts": {}
+      },
+      {
+        "workflow_id": 429096302,
+        "counts": {}
+      },
+      {
+        "workflow_id": 434585260,
+        "counts": {}
+      },
+      {
+        "workflow_id": 437935504,
+        "counts": {}
+      },
+      {
+        "workflow_id": 441607577,
+        "counts": {}
+      },
+      {
+        "workflow_id": 441696378,
+        "counts": {}
+      },
+      {
+        "workflow_id": 441848548,
+        "counts": {}
+      },
+      {
+        "workflow_id": 441936482,
+        "counts": {}
+      },
+      {
+        "workflow_id": 444213212,
+        "counts": {}
+      },
+      {
+        "workflow_id": 445754373,
+        "counts": {}
+      },
+      {
+        "workflow_id": 446210992,
+        "counts": {}
+      },
+      {
+        "workflow_id": 446941329,
+        "counts": {}
+      }
+    ]
+  },
+  "targeted_probe_receiving": {
+    "basis": "Actual v2 execution of seven tests and four independent probes reused at identical source and test hashes; no repeated full A05 tests.",
+    "test_methods_passed": 7,
+    "probes": {
+      "last_success_uses_latest_completion": true,
+      "failure_episode_uses_completion_order": true,
+      "invalid_chronology_rejected": true,
+      "post_window_censoring": true
+    },
+    "closed_findings": [
+      "A07-R1 completion-order freshness/recovery",
+      "A07-R2 invalid timestamp chronology",
+      "A07-R3 explicit post-window outcome censoring"
+    ]
+  },
+  "limits": [
+    "Read-only selected main-push creation cohort; not scheduled/manual/PR workflow reliability.",
+    "Latest provider attempt metadata; not every historical retry.",
+    "Elapsed/queue/recovery metrics retain their documented metadata/proxy limitations and are not billing or incident-confirmed MTTR.",
+    "Account MFA, collaborator grants and provider required settings are separate evidence.",
+    "Code coverage is not independently recalculated in this receiving; root retains initial failed coverage invocation.",
+    "No scientific analyses, provider mutations or repository file edits occurred."
+  ]
+}

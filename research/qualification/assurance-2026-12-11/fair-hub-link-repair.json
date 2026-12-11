@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "record_type": "same_candidate_publication_card_link_repair",
+  "date": "2026-12-11",
+  "timezone": "Australia/Brisbane",
+  "reviewed_at_utc": "2026-12-10T21:12:29.244520+00:00",
+  "release_id": "2026-12-11-assurance-metadata",
+  "change_reason": "Integrated check_contracts found a staging-relative LICENSES.md link whose target is a Hub object; two metadata reference links also used Hub-relative target paths. Replace exactly these three destinations with explicit Hub URLs.",
+  "new_release": false,
+  "publication_performed": false,
+  "before": {
+    "README.md": {
+      "size_bytes": 7631,
+      "sha256": "9406e9514eddc3fe5d15d1fbc79deb90b4984bee958be2593fb1562524ff0982"
+    },
+    "manifest.json": {
+      "size_bytes": 2340,
+      "sha256": "bb9d3ca1feec0a16ad8ea977e96702eedaf76740a0118b4c06e1dfd7b0dc07f8"
+    },
+    "publication-plan.json": {
+      "size_bytes": 646,
+      "sha256": "e3f2d847194645d497499b6f7d46cd6effcf60233f2c86feae2e237bf4e681a9"
+    },
+    "release-inventory.json": {
+      "size_bytes": 19453,
+      "sha256": "b788073278113803d1a78619c73ee6731d75ddc60f26b4238b4796e4a924384d"
+    },
+    "croissant.json": {
+      "size_bytes": 26016,
+      "sha256": "6b9ffcc0f18513c988880c0002e29a3c74e205b64212052ea69c2065623680d0"
+    },
+    "NOTICE.md": {
+      "size_bytes": 1443,
+      "sha256": "c0e31ff23fa62c3017ee3e67f68d3f94f511ca8774f8915b11188b60bb671d2f"
+    }
+  },
+  "after": {
+    "README.md": {
+      "size_bytes": 7877,
+      "sha256": "f08ed01cba08a700b82108308121a8c0adefcd87fa76ec12aa2fb4d91c6a5045"
+    },
+    "manifest.json": {
+      "size_bytes": 2340,
+      "sha256": "29d5836548e954828e6e6aac2beb59139400a9d13cbc904f1be60cfe6a273fb7"
+    },
+    "publication-plan.json": {
+      "size_bytes": 646,
+      "sha256": "e2a254f72a0b4c5df90ebdfcaebcbf6f2aa5d17e323777aa5d4f25ca7767526c"
+    },
+    "release-inventory.json": {
+      "size_bytes": 19453,
+      "sha256": "b788073278113803d1a78619c73ee6731d75ddc60f26b4238b4796e4a924384d"
+    },
+    "croissant.json": {
+      "size_bytes": 26016,
+      "sha256": "6b9ffcc0f18513c988880c0002e29a3c74e205b64212052ea69c2065623680d0"
+    },
+    "NOTICE.md": {
+      "size_bytes": 1443,
+      "sha256": "c0e31ff23fa62c3017ee3e67f68d3f94f511ca8774f8915b11188b60bb671d2f"
+    }
+  },
+  "link_replacements": [
+    {
+      "before": "[LICENSES.md](LICENSES.md)",
+      "after": "[LICENSES.md](https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/c6087dabbe1b82aa214d73f6dab1fb4985c90521/LICENSES.md)"
+    },
+    {
+      "before": "[inventory]: metadata/assurance/2026-12-11/release-inventory.json",
+      "after": "[inventory]: https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/main/metadata/assurance/2026-12-11/release-inventory.json"
+    },
+    {
+      "before": "[croissant]: metadata/assurance/2026-12-11/croissant.json",
+      "after": "[croissant]: https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/main/metadata/assurance/2026-12-11/croissant.json"
+    }
+  ],
+  "preserved": {
+    "text_except_three_destinations_byte_identical": true,
+    "inventory_croissant_notice_bytes_identical": true,
+    "manifest_except_readme_digest_size_identical": true,
+    "plan_except_manifest_digest_identical": true,
+    "readme_preimage_guard": {
+      "replace_if_sha256": "aaa8a8852f0f86be5b7532bfd94f05339b36ea6994da77ec38e81dc681d6dbb4",
+      "replace_if_size_bytes": 7098
+    },
+    "release_id_and_object_targets_unchanged": true,
+    "consumer_stages": [],
+    "scientific_admission": false
+  },
+  "actual_validation": {
+    "publisher_prepare": {
+      "completed_at": "2026-12-10T21:11:03.206586+00:00",
+      "elapsed_seconds": 0.004124341999158787,
+      "local_objects": [
+        {
+          "path_in_repo": "README.md",
+          "sha256": "f08ed01cba08a700b82108308121a8c0adefcd87fa76ec12aa2fb4d91c6a5045",
+          "size_bytes": 7877,
+          "status": "verified"
+        },
+        {
+          "path_in_repo": "metadata/assurance/2026-12-11/release-inventory.json",
+          "sha256": "b788073278113803d1a78619c73ee6731d75ddc60f26b4238b4796e4a924384d",
+          "size_bytes": 19453,
+          "status": "verified"
+        },
+        {
+          "path_in_repo": "metadata/assurance/2026-12-11/croissant.json",
+          "sha256": "6b9ffcc0f18513c988880c0002e29a3c74e205b64212052ea69c2065623680d0",
+          "size_bytes": 26016,
+          "status": "verified"
+        },
+        {
+          "path_in_repo": "metadata/assurance/2026-12-11/NOTICE.md",
+          "sha256": "c0e31ff23fa62c3017ee3e67f68d3f94f511ca8774f8915b11188b60bb671d2f",
+          "size_bytes": 1443,
+          "status": "verified"
+        },
+        {
+          "path_in_repo": "releases/2026-12-11-assurance-metadata/manifest.json",
+          "sha256": "29d5836548e954828e6e6aac2beb59139400a9d13cbc904f1be60cfe6a273fb7",
+          "size_bytes": 2340,
+          "status": "verified"
+        },
+        {
+          "path_in_repo": "releases/2026-12-11-assurance-metadata/provenance.json",
+          "sha256": "47d31aba90e39e204366dc1abf819fa7d735e6161477f63b5c37f7d90953df53",
+          "size_bytes": 1526,
+          "status": "verified"
+        }
+      ],
+      "manifest_sha256": "29d5836548e954828e6e6aac2beb59139400a9d13cbc904f1be60cfe6a273fb7",
+      "mode": "dry_run",
+      "python_version": "3.15.2",
+      "release_id": "2026-12-11-assurance-metadata",
+      "repo_id": "edithatogo/rare-omics-atlas",
+      "schema_version": 1,
+      "source_repository": "https://github.com/edithatogo/rare-omics-atlas",
+      "source_revision": null,
+      "started_at": "2026-12-10T21:11:03.202473+00:00",
+      "status": "dry_run_verified"
+    },
+    "plan_read": {
+      "status": "passed",
+      "release_count": 1,
+      "sha256": "e2a254f72a0b4c5df90ebdfcaebcbf6f2aa5d17e323777aa5d4f25ca7767526c",
+      "manifest_sha256": "29d5836548e954828e6e6aac2beb59139400a9d13cbc904f1be60cfe6a273fb7"
+    },
+    "markdown_inline_and_reference_links": {
+      "status": "passed",
+      "links_checked": 6
+    },
+    "immutable_license_target": {
+      "request_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/resolve/c6087dabbe1b82aa214d73f6dab1fb4985c90521/LICENSES.md",
+      "http_status": 200,
+      "size_bytes": 6884,
+      "sha256": "acc7eda558668aef1a24fb2bd8176a70fba8b8cb3ba601b052c7eaf111d93d1c"
+    },
+    "full_check_contracts": {
+      "exit_code": 1,
+      "passed_before_failure": [
+        "tracked_and_untracked_json_syntax",
+        "local_markdown_links",
+        "dependency_graph"
+      ],
+      "failed_stage": "validate_repository context engine resolution",
+      "error": "Pinned context engine missing; run scripts/repo_context.py bootstrap",
+      "full_pass_claimed": false
+    }
+  },
+  "supersession": "Prior payload/manifest/plan identities and earlier preparation remain retained as historical candidate evidence. This receipt identifies the three-link repair and current replacement bundle; integrated workflow constants and current-source hosted qualification must use the after identities.",
+  "limitations": [
+    "The two metadata links point at fixed reviewed output paths on Hub main; publication and remote readback have not occurred for this candidate.",
+    "Local publisher preparation verifies bytes and manifest consistency; guarded publication uses pipeline publish-inputs and still requires a clean current source plus trusted hosted gates.",
+    "Independent review of this link repair and integrated receiving remain required."
+  ]
+}
