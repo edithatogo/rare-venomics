@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "gate": "N1",
+  "date_local": "2026-12-11",
+  "timezone": "Australia/Brisbane",
+  "executor": "/root/v01_results",
+  "mode": "Actual targeted primary-source web searches and Europe PMC REST queries before new first24h transition execution",
+  "web_searches": [
+    {
+      "engine": "system1_search_query",
+      "recency_days": 365,
+      "queries": [
+        "\"North-West China\" snakebite \"24753265\"",
+        "\"s41597-026-08250-8\" coagulation reanalysis",
+        "snakebite \"Gansu\" longitudinal coagulation site:medrxiv.org OR site:biorxiv.org",
+        "site:aihw.gov.au \"contact with animals\" \"2021–22\" venomous"
+      ],
+      "material_results": [
+        {"url": "https://www.nature.com/articles/s41597-026-08250-8", "reference": "turn682647343search0"},
+        {"url": "https://zenodo.org/records/21861821", "reference": "turn682647343search1"},
+        {"url": "https://www.aihw.gov.au/reports/injury/contact-with-animals/contents/where-are-people-injured", "reference": "turn682647343search4"},
+        {"url": "https://www.aihw.gov.au/reports/injury/contact-with-animals/contents/types-of-injuries", "reference": "turn682647343search5"}
+      ]
+    },
+    {
+      "engine": "system2_search_query",
+      "queries": [
+        "\"snakebite\" \"coagulation\" \"ascertainment\" repeated measurement missingness",
+        "\"10.1371/journal.pntd.0013763\"",
+        "\"snakebite\" \"Gansu\" site:medrxiv.org OR site:biorxiv.org",
+        "site:zenodo.org \"116\" snakebite"
+      ],
+      "material_results": [
+        {"url": "https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0013763", "reference": "turn604586153search0"},
+        {"url": "https://pubmed.ncbi.nlm.nih.gov/41397028/", "reference": "turn604586153search1"}
+      ],
+      "screening": "General coagulation reviews were context, not new source reuse. Irrelevant integer116 and similar DOI hits were excluded. No exact-title preprint reuse surfaced in this bounded return."
+    },
+    {
+      "engine": "system1_search_query",
+      "recency_days": 90,
+      "queries": ["\"10.1371/journal.pntd.0014897\"", "\"43056409\" snakebite records"],
+      "material_results": [
+        {"url": "https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0014897", "reference": "turn269931371search0"},
+        {"url": "https://pubmed.ncbi.nlm.nih.gov/43056409/", "reference": "turn269931371search1"}
+      ],
+      "full_text_open": {"url": "https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0014897", "reference": "turn269931371view0", "outcome": "Read primary article and data-availability statement"}
+    }
+  ],
+  "europe_pmc": {
+    "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+    "parameters": {"format": "json", "pageSize": 25, "resultType": "core"},
+    "retrieval_date_utc": "2026-12-11; exact start/end seconds were not separately captured",
+    "queries": [
+      {"query": "DOI:10.1038/s41597-026-08250-8", "hitCount": 0, "nextCursorMark": null, "result_ids": []},
+      {"query": "\"North-West China\" AND snakebite", "hitCount": 0, "nextCursorMark": null, "result_ids": []},
+      {"query": "\"24753265\" AND snakebite", "hitCount": 0, "nextCursorMark": null, "result_ids": []},
+      {
+        "query": "snakebite AND (coagulation OR fibrinogen) AND (ascertainment OR \"sampling frequency\")",
+        "hitCount": 20,
+        "nextCursorMark": null,
+        "result_ids": ["MED:42784313", "MED:43030712", "MED:43056409", "MED:41412613", "MED:42928320", "MED:40550712", "MED:43080478", "MED:38450179", "MED:41501744", "MED:33290400", "MED:31439028", "MED:34383742", "MED:42747330", "MED:26058967", "PMC:PMC7419731", "MED:42855639", "MED:32116991", "PMC:PMC9997681", "MED:29508161", "MED:26602099"],
+        "material_primary_hit": {"pmid": "43056409", "doi": "10.1371/journal.pntd.0014897", "firstPublicationDate": "2026-11-19"},
+        "other_stream_context": {"pmid": "42928320", "doi": "10.1186/s12915-026-02699-0", "firstPublicationDate": "2026-07-25", "action": "Passed to root as potential V02 context; not included as V01 data"}
+      },
+      {"query": "snakebite AND Gansu AND SRC:PPR", "hitCount": 0, "nextCursorMark": null, "result_ids": []},
+      {"query": "DOI:10.1371/journal.pntd.0013763", "hitCount": 1, "nextCursorMark": null, "result_ids": ["MED:41397028"], "doi": "10.1371/journal.pntd.0013763", "firstPublicationDate": "2025-12-15"}
+    ],
+    "coverage": "Each response fit the requested25-row first page and returned no next cursor. This is a census of returned results for these exact queries only. Official China article retrieval despite zero Europe PMC DOI/title results demonstrates indexing coverage limits."
+  },
+  "overlap_decisions": [
+    {
+      "source": "10.1038/s41597-026-08250-8 and Zenodo10.5281/zenodo.24753265",
+      "original_data": "68 source-reported patients, expanded by48 while retaining the original people in v2; CSVs and workbook are the same measurements.",
+      "original_analyses": "Published record-level descriptions and derived operational inpatient categories; longitudinal and treatment-timing reuse already proposed.",
+      "new_analysis": "Patient-weighted first24h versus cumulative inpatient ascertainment with explicit missing/interval states; known inpatient source totals are disclosed before execution.",
+      "decision": "Proceed as a narrow data-quality benchmark, not independent replication or new clinical mechanism."
+    },
+    {
+      "source": "AIHW2021-22 projection and AVIP DOI10.1371/journal.pntd.0013763",
+      "original_data": "Already-published NHMD aggregate tables with differing financial/calendar years and case definitions.",
+      "new_analysis": "Reproducible marginal-table presentation and definition/denominator audit; preserve published rates and suppressed cells.",
+      "decision": "Benchmark only, no pooled population, independent recruitment or new epidemiological trend claim."
+    },
+    {
+      "source": "PMID43056409; DOI10.1371/journal.pntd.0014897",
+      "short_label": "West Bank hospital-record reconstruction with nested chart review, 2021-2025",
+      "method_overlap": "Separates administrative rows, encounters, people and algorithmic episodes; demonstrates why hospital-record counts need explicit units. This is methodological overlap with our source-unit audit, not use of the Chinese cohort.",
+      "data_status": "Primary article says patient-level data are restricted; public code, invented fixtures and aggregate supplements exist. None was executed or acquired for this analysis, and no custodian was contacted.",
+      "decision": "Cite as close methodological context. Do not claim first demonstration of snakebite record-unit problems, or use its episode rules to redefine our patient units."
+    }
+  ],
+  "negative_and_uncertain_findings": [
+    "Zero search results mean none returned for that exact query and index, not proof of absence of reuse.",
+    "Web batch results do not provide complete per-query counts. Only Europe PMC responses have recorded hit counts.",
+    "No participant overlap with unrelated studies is assumed solely from similar clinical topics; no new external dataset is admitted.",
+    "No material competing result changes the frozen finite-cohort question. Sampling, discharge and source-timestamp semantics remain the strongest alternative to biological progression."
+  ],
+  "decision": "narrow_descriptive_and_benchmark_only",
+  "provisional_journal": "Clinical Toxicology subject fit within the wider programme; no submission, fee or article-type acceptance claimed",
+  "N2": "Refresh the same source/method/preprint questions after actual results and retain this N1 unchanged"
+}

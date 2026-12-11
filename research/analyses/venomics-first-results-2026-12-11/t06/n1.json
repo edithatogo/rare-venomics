@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "gate": "N1",
+  "date": "2026-12-11",
+  "timezone": "Australia/Brisbane",
+  "status": "ready_for_immutable_freeze_before_real_execution",
+  "accession": "GSE287744",
+  "question": "Within the four deposited donor-derived neural stem-cell contexts, how consistent are each recorded exposure versus same-donor same-time vehicle expression differences, and how sensitive are their finite-deposit summaries to omitting one donor?",
+  "decision": "benchmark_only",
+  "provisional_journal": "Toxins, only if N2 supports a combined reproducibility contribution; no standalone paper or submission is selected.",
+  "source": {
+    "manifest": "research/releases/2026-12-11-t06-response-originals/manifest.json",
+    "manifest_sha256": "b89c15defc292aac3f080c052c1572cae3a70e0ffce393941195a4246ffaefeb",
+    "hub_revision": "5d6bc611a16e39b061c670f60611a05a3b187afe",
+    "selected_originals": [
+      "GSE287744_NSC-MRV-mRNA_rawcounts.txt.gz",
+      "GSE287744_gsm_2026-12-11.txt",
+      "GSE287744_series_2026-12-11.txt"
+    ],
+    "qualifier": "research/qualification/venomics-designs-2026-12-11/t06/qualify_designs.py",
+    "qualifier_sha256": "7955a39f38b23e0fd1ec9d88433699aaa7d8f81cdc69391ab79f3a8a15328ebd",
+    "qualification": "research/qualification/venomics-designs-2026-12-11/t06/design-qualification.json",
+    "qualification_sha256": "7f7edff3427a842d07585b7a96a6c14693c91f56dea161115f67e06d725900e4"
+  },
+  "units": {
+    "target": "These four source-reported donor contexts and this deposited experiment; finite target, not a population estimand.",
+    "libraries": 24,
+    "donors": 4,
+    "cells_per_donor": 6,
+    "unit": "donor",
+    "technical_replicates_per_cell": "One deposited library; independent cultured replicate structure unknown.",
+    "relatedness": "MAFS/SAFHS provenance does not demonstrate unrelatedness; no population standard errors are estimated.",
+    "platform": "Bulk stranded mRNA, NovaSeq 6000, hg38 RefSeq, StrandNGS v4.1, as source-reported.",
+    "batch": "Culture, plate, extraction, library and lane allocations unavailable. No invented batch, adjustment or public-date proxy."
+  },
+  "known_before_freeze": {
+    "deposited_features": 53826,
+    "distinct_symbols": 53701,
+    "fractional_values": 339901,
+    "all_zero_feature_rows": 29834,
+    "design": "24 rows, 9 columns, rank 9, residual df 15; complete four-donor by six-cell design.",
+    "prior_results_seen": "The original paper's published response/pathway results and prior structural qualification were inspected. This freeze is prospective to this consumer's new effect summaries, not blinded to the original publication.",
+    "new_response_effects_seen": false
+  },
+  "measurement": {
+    "original_key": "First source column; never collapse distinct source keys sharing a symbol.",
+    "values": "Preserve finite nonnegative decimal quantities without integer rounding.",
+    "library_total": "L_j = sum over every deposited feature of a_gj, before the expression filter.",
+    "relative_unit": "r_gj = 1000000 * a_gj / L_j; source-quantified allocated signal per million.",
+    "transform": "z_gj = log2(1 + r_gj). This is not the authors' normalized-read-count method, absolute molecular abundance, raw read recount, or integer-count likelihood.",
+    "filter": "Keep a feature if r_gj >= 1 in at least 4 of 24 assays. Determine eligibility using exact decimal multiplication a_gj * 1000000 >= L_j, once for the common family.",
+    "decimal_precision": 50,
+    "implementation": "Decimal source values/totals/filter; IEEE binary64 log2 and arithmetic. Preserve source values; no clipping, imputation, winsorization, batch correction or response-based filter.",
+    "zero_tolerance": 1e-12
+  },
+  "contrasts": [
+    {
+      "id": "low_4",
+      "exposure_source_label": "MRV10µg/ml",
+      "time_hours": 4,
+      "reference": "Same donor control at 4 hours"
+    },
+    {
+      "id": "high_4",
+      "exposure_source_label": "MRV30µg/ml",
+      "time_hours": 4,
+      "reference": "Same donor control at 4 hours"
+    },
+    {
+      "id": "low_24",
+      "exposure_source_label": "MRV10µg/ml",
+      "time_hours": 24,
+      "reference": "Same donor control at 24 hours"
+    },
+    {
+      "id": "high_24",
+      "exposure_source_label": "MRV30µg/ml",
+      "time_hours": 24,
+      "reference": "Same donor control at 24 hours"
+    }
+  ],
+  "estimands": {
+    "per_donor": "delta_gdc = z_g,donor(d),exposure(c),time(c) - z_g,donor(d),control,time(c)",
+    "primary": "Equal-weight arithmetic mean of the four observed donor differences for each feature and contrast.",
+    "secondary": [
+      "Median, minimum, maximum and range of four differences.",
+      "Counts of positive, numerical-zero and negative donor differences.",
+      "Minimum/maximum of the four three-donor means; maximum absolute deviation of a three-donor mean from the four-donor mean.",
+      "LOO direction stability: every three-donor mean and the four-donor mean have the same direction category.",
+      "LOO direction reversal: at least one three-donor mean has the opposite nonzero direction from the four-donor mean."
+    ],
+    "aggregate_reporting": [
+      "Complete counts of feature-mean direction categories.",
+      "Complete counts with all four donor differences positive, zero or negative; and with both positive and negative differences.",
+      "Counts of LOO direction stability and reversal.",
+      "Median absolute feature mean, median donor range, and median maximum absolute LOO shift per contrast."
+    ],
+    "interpretation": "All finite-deposit descriptive quantities. A shared library/vehicle contributes dependence; features are not biological replicates. No pooled contrast, dose ranking or time trend is estimated."
+  },
+  "family": {
+    "primary": "Every feature passing the one common expression-only filter, each with all four fixed contrasts.",
+    "exclusions": "Retain every excluded original feature key, symbol, passing-assay count and below-filter reason.",
+    "empty": "Write empty complete-family table and explicit no-feature-passed reason; medians null.",
+    "undefined": "Missing/nonfinite/negative measurements, incomplete donor cells, duplicate keys, changed source/protocol and zero totals fail the run; do not drop affected rows silently.",
+    "multiplicity": "No hypothesis tests, p-values, FDR or population confidence intervals; no significance-selected feature or pathway family."
+  },
+  "covariates": "Donor/time matching as declared. No unobserved covariate imputation or batch correction.",
+  "splits": "No training or test split. All four donors are the finite target. LOO is sensitivity, not independent validation.",
+  "baseline_and_increment": {
+    "baseline": "Zero-change arithmetic reference and equal-weight matched contrast. Because the design is balanced, donor intercepts do not change equal-weight contrast means.",
+    "increment": "Explicit donor heterogeneity and leave-one-donor stability, complete family and reproducible measurement semantics.",
+    "original_analysis": "Kumar et al., DOI 10.3390/biom15030381, already analysed these same deposited measurements. Their original reported normalization/ANOVA/thresholds and pathway interpretations are distinct; this is not independent biological replication."
+  },
+  "negative_controls": {
+    "synthetic": [
+      "Identical compared values yield exactly zero difference.",
+      "Known log-relative shifts, fractional inputs and independent 70-digit Decimal logarithm oracle.",
+      "Column permutation, donor-label renaming and per-assay scaling invariance.",
+      "Exact inclusion boundary; missing/duplicated donor cells; source/axis/protocol changes; negative/nonfinite values; zero totals; unregistered file decoy."
+    ],
+    "biological": "Vehicle is the within-donor/time reference. No additional known-null biological response/control is supplied or invented."
+  },
+  "outputs": {
+    "public": [
+      "feature-response.csv: complete per-feature/per-contrast aggregate summaries without donor labels.",
+      "excluded-features.csv: full excluded key family and frozen reason.",
+      "receipt.json: exact sources, code/protocol/helper identities, original QC, full design, summary, output hashes."
+    ],
+    "private": "Optional donor-differences.csv with four labelled differences and labelled LOO means remains outside Git and outside public artifact collection; directory mode 0700, file mode 0600.",
+    "public_rights": "Received NCBI public-data reuse/distribution basis and original source attribution apply; no accession-specific Creative Commons licence is invented.",
+    "execution": "Free standard trusted hosted route selected by integrator after protected source/N1 receiving. Existing publisher only for reviewed eligible aggregate outputs."
+  },
+  "acceptance": {
+    "method": "Independent source-bound review plus actual invented-input qualification of this exact consumer before real execution.",
+    "numerical_tolerance": "Absolute mean error <= 1e-12 against independent 70-digit Decimal oracle; known shifts and null checked.",
+    "environment": "Pinned existing Python runtime, standard library only; no new dependency, raw source script, GPU or second orchestration service.",
+    "n2": "Refresh searches after execution; preserve this N1, complete effects and nulls. Assess achieved benchmark value and limits without retrospectively selecting outcomes."
+  },
+  "holds": [
+    "No population inference or inference of inherited susceptibility.",
+    "No causal treatment/exposure attribution under unknown batch and culture structure.",
+    "No claim about in vivo envenomation severity or clinical efficacy.",
+    "No new experimental perturbation, toxin optimization, potency ranking or mechanistic prediction.",
+    "GSE248215 platform/code-set/control/batch/QC gaps remain separate; GSE334138 adjusted exposure-date alias and animal-to-library ambiguity remain held; GSE92866 remains a separate allergy-immunotherapy question."
+  ],
+  "search_receipt": "research/analyses/venomics-first-results-2026-12-11/t06/n1-searches.json",
+  "ponytail": {
+    "decision": "retain",
+    "reason": "Use existing source qualifier, exact manifest and pinned standard-library runtime; the bounded arithmetic needs no inference framework, statistical dependency or new service."
+  }
+}

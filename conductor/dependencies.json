@@ -304,11 +304,11 @@
     },
     {
       "id": "V01.clinical_source_qc",
-      "status": "pending",
+      "status": "complete",
       "requires": [
         "V01.public_subset_bytes"
       ],
-      "scope": "Independent event and record provenance, source/first-contact separation, completeness, duplicate and study overlap review; prespecified incremental information feasibility. 27 November metadata-only profile and source-specific prospective QC checklist documented; clinical event-level QC remains pending and no patient data admitted. The 10 December structural profile and historical-service record overlap are received at research/qualification/v01-eatlas-event-source-2026-12-10.json; this closes structural record-count/schema questions at their stated source scope, not event/person deduplication, clinical outcome validity, independent annotation or scientific admission."
+      "scope": "Selected first-results scope only: the 116 source-reported Chinese patient units and 14 source-linked Bothrops exposure pairs are qualified by received PR 212 and the independent reviews in research/analyses/venomics-first-results-2026-12-11/. Exact keys, repeated samples, source clocks, endpoint definitions, censoring and overlap are retained. This does not qualify eAtlas person/event reconstruction, private narratives, species certainty or any unselected clinical dataset; historical-original completeness stays at V01.event_source_bytes."
     },
     {
       "id": "V01.extraction_method",
@@ -329,13 +329,13 @@
     },
     {
       "id": "V01.n1_admission",
-      "status": "pending",
+      "status": "complete",
       "requires": [
         "V01.clinical_source_qc",
         "V01.institutional",
         "T00.hosted_ci"
       ],
-      "scope": "Admit exact event data and selected scientific method; require extraction qualification if used; N0/N1, independent units, estimability and appropriate device acceptance before clinical inference. No methylation-specific dependency. Route: actual workload-specific execution qualification on free standard hosted runner where eligible, otherwise documented approved fallback. Existing admission and scientific evidence requirements unchanged."
+      "scope": "Selected finite-cohort flag ascertainment and the one linked Bothrops exploratory family are frozen at ffc248ac7bd32b1d33c54a4e9ee85fe1ad3738d3; exact implementation/source/search/review bindings are research/analyses/venomics-first-results-2026-12-11/freeze.json. Actual independent method qualification precedes real effects. The fixed current-main hosted consumer still requires exact receiving Strict CI. No treatment causality, population inference, narrative-extraction validation or adjudicated VICC is admitted."
     },
     {
       "id": "V01.results",
@@ -364,11 +364,11 @@
     },
     {
       "id": "V02.animal_evidence",
-      "status": "in_progress",
+      "status": "complete",
       "requires": [
         "V02.source_feasibility"
       ],
-      "scope": "11 December original-source acquisition is recorded in research/qualification/venomics-source-expansion-2026-12-11/v02-acquisition.json. Exact selected animal assemblies and published measurement tables are received; question-specific specimen/replicate identity, assay QC, independent animal units and scientific admission remain open. Clinical linkage is required only when used. Qualify actual selected animal/venom artifacts, research-use and redistribution terms, taxon/specimen identities, repeated and pooled units, measurement context, method QC and documented linkage. Predictions, species context and measured individual exposure remain distinct."
+      "scope": "Selected 14 individual culprit Bothrops venom profiles are qualified by received PR 212: 4 exact original objects, explicit specimen/sample axes, technical duplicates, two spectral representations and 13 disjoint groups; the ambiguous captive Control is excluded. Independent source-method review is in research/analyses/venomics-first-results-2026-12-11/v01/review-bothrops.json. Other acquired animal specimens retain their recorded pool/provenance limitations and are not admitted as replicated animal comparisons."
     },
     {
       "id": "V02.results",
@@ -543,16 +543,16 @@
       "requires": [
         "T00.context"
       ],
-      "scope": "Exact expanded2018 eAtlas CSV and historical2017 service projection privately received with byte identities and structural profiles at research/qualification/v01-eatlas-event-source-2026-12-10.json. Selected subsets can enter their scoped source QC without waiting for the original2017 workbook. No event/person independence, public event mirror, clinical QC or N1 is implied."
+      "scope": "Exact expanded2018 eAtlas CSV and historical2017 service projection privately received with byte identities and structural profiles at research/qualification/v01-eatlas-event-source-2026-12-10.json. Selected subsets can enter their scoped source QC without waiting for the original2017 workbook. No event/person independence, public event mirror, clinical QC or N1 is implied. The selected 11 December Chinese workbook/CSV and 14-pair Bothrops source objects are independently preserved at immutable HF 5d6bc611a16e39b061c670f60611a05a3b187afe with source-specific unit qualification in received PR 212; this additional eligible subset does not supply the missing historical eAtlas original."
     },
     {
       "id": "V01.aggregate_admission",
-      "status": "pending",
+      "status": "complete",
       "requires": [
         "V01.institutional",
         "T00.hosted_ci"
       ],
-      "scope": "Admit a selected published aggregate question: exact eligible source, hospital-separation versus person denominator, overlapping versions/studies, suppression markers, coding changes, applicable method and prospective N0/N1. No dependency on unavailable private narratives or animal molecular evidence."
+      "scope": "Selected AIHW 2021-22 Tables 6, 7 and 9 and separate AVIP definition/denominator audit are admitted to finite published-table summaries under the immutable V01 N1 ffc248ac7bd32b1d33c54a4e9ee85fe1ad3738d3. Independent review verifies category hierarchy, suppression, crude/standardised rate labels and incompatible published totals. No unique-person denominator, community incidence, missing-cell reconstruction, pooled cohorts or local CHHHS estimate is admitted."
     },
     {
       "id": "V01.aggregate_results",
@@ -564,12 +564,12 @@
     },
     {
       "id": "V02.animal_n1_admission",
-      "status": "pending",
+      "status": "complete",
       "requires": [
         "V02.animal_evidence",
         "T00.hosted_ci"
       ],
-      "scope": "Independent animal-only question under 11 December owner direction. Freeze selected originals, taxon/specimen and pool/repeated-unit provenance, actual measurement definitions, comparators, independent units, applicable method and N0/N1. Human events/outcomes are not prerequisites. Species references and predicted annotations remain distinct from measured individual venom."
+      "scope": "The finite 14-animal profile question is frozen at ffc248ac7bd32b1d33c54a4e9ee85fe1ad3738d3, with exact family closure, 11 combined and 13 split representation, 91 dependent Hellinger distances and exclusive-unique measurement sensitivity. All code/source/search/method/review pins are bound in research/analyses/venomics-first-results-2026-12-11/freeze.json. No genotype, age, sex, locality or between-species comparison is admitted."
     },
     {
       "id": "V02.animal_results",
@@ -581,12 +581,12 @@
     },
     {
       "id": "T06.host_response_admission",
-      "status": "pending",
+      "status": "complete",
       "requires": [
         "T00.context",
         "T00.hosted_ci"
       ],
-      "scope": "Admit exact selected existing host-response data and method with organism/tissue, donor/animal, repeated sampling, exposure and platform distinctions, estimability and prospective N0/N1. Public cell/nonhuman data do not require completion of every PGx source or an unrelated clinical or methylation stream; human-source use retains its applicable current-use scope and privacy conditions. The existing VenomSeq protocol is preserved unfrozen."
+      "scope": "Only GSE287744 is admitted to the frozen four-donor finite-deposit descriptive benchmark at ffc248ac7bd32b1d33c54a4e9ee85fe1ad3738d3. Exact three source objects, 24 assays,continuous fractional measurement semantics, common expression-only feature filter, four matched contrasts and independent numerical oracles are bound in research/analyses/venomics-first-results-2026-12-11/freeze.json. Unknown donor relatedness, culture replication and batches prevent population/causal claims. GSE248215, GSE334138 and GSE92866 retain their separate source-specific dispositions; no susceptibility result follows."
     },
     {
       "id": "T06.host_response_results",

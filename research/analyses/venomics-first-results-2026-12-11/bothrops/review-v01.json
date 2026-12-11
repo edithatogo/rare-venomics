@@ -1,0 +1,153 @@
+{
+  "schema_version": 2,
+  "review_id": "bothrops-agent-independent-v01-preexecution-2026-12-11",
+  "candidate_revision": "Current working candidate based on 7a4bf3c4948fe259fce5aae6e06c8542a70acc66; exact files are bound below.",
+  "scope": "V01 N1, clinical ascertainment consumer and Australian published table mapping; no real outcome execution.",
+  "execution_mode": "actual independent agent context; source inspection and independently constructed invented-input challenges",
+  "reviewers": [
+    {
+      "agent": "/root/bothrops_results",
+      "roles": [
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "independence": "Did not author V01 implementation or its tests; no claim of independent human peer review."
+    }
+  ],
+  "evidence": {
+    "sha256": {
+      "scripts/venomics_v01_results.py": "944860b91f47516a9d41fd7d485fff81ea1b7426c5ffc0943c2a7019c64324e2",
+      "scripts/tests/test_venomics_v01_results.py": "64d8c653cbd98b7de1edbccb3b44121d7d144397e382d149af3dd5b9ce14ed22",
+      "research/analyses/venomics-first-results-2026-12-11/v01/n1.json": "f6069678daec2396e5d8259962fb798bf928c55118edd93c0770bb9673361b5e",
+      "research/analyses/venomics-first-results-2026-12-11/v01/n1-searches.json": "4153f41b35a0dccc2ed5d7360e67f274010042fb9f43e51ce8d193c07fe5fb14",
+      "research/qualification/venomics-designs-2026-12-11/v01/qualify.py": "0499c2887f090dee98ac91c241188840e8f7918d8eba872d25eaab043b2abaeb",
+      "research/qualification/venomics-designs-2026-12-11/v01/protocol.json": "5685b7caf9ff7ddcca82dc23a9d04b2863f88d4fd9bf049f01f40e028a043ea5",
+      "research/releases/2026-12-10-v01-aihw-animals/aihw-animals-2021-22-aggregate-cells.csv": "65e5d6a91dd70324223b734247a98312a46554a348d69df8806a22be19a8b349"
+    },
+    "source_readme": {
+      "manifest_path": "bronze/toxinology/ncsbc-24753265-v2/README.txt",
+      "sha256": "3f5fe2e3a3062c45164420ee025effd7e01a47c43a6a3a9c60ac0bc78b149978"
+    },
+    "commands": [
+      {
+        "command": "tools/hf-release/.venv/bin/python -m unittest discover -s scripts/tests -p test_venomics_v01_results.py -v",
+        "exit_code": 0,
+        "tests": 13
+      },
+      {
+        "command": "independent inline Python interval-probe and two-patient boundary oracle; no real sources passed to ascertainment",
+        "exit_code": 0,
+        "interval_cases": 27,
+        "timeline_panel_patients": 2,
+        "protocol_constant_matches": true
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "BR-V01-01",
+      "role_id": "R02",
+      "severity": "observation",
+      "claim_or_check": "Patient timing and cumulative ascertainment",
+      "evidence": [
+        "source README sections6.1/6.2",
+        "v01/n1.json clinical.primary_windows",
+        "scripts/venomics_v01_results.py ascertainment",
+        "independent two-person boundary fixture"
+      ],
+      "observation": "Admission is time zero; first 24 hours excludes exact24h; discharge itself is included. A synthetic positive at exact24h/discharge enters inpatient but not first 24h; a later observation is excluded. Window-start count correctly includes discharge exactly at that start.",
+      "interpretation": "The estimand is cumulative recorded flag ascertainment, not recovery or treatment effectiveness. Patient-shifted clocks and sample receipt semantics remain material limits.",
+      "recommended_action": "Keep these labels and denominators in final reporting.",
+      "status": "resolved"
+    },
+    {
+      "id": "BR-V01-02",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Strict thresholds, censoring, missingness and full transition family",
+      "evidence": [
+        "source README sections5.2/8/11.2",
+        "v01/n1.json measurement_states",
+        "27 independent interval-probe checks",
+        "13 actual author fixture tests"
+      ],
+      "observation": "All strict thresholds match the source. Closed one-sided censoring intervals are deliberately conservative. Equality-to-threshold values are not automatically positive; ambiguous intervals and unavailable numeric values do not become negative. The all-patient 5 by 5 and paired-evaluable 4 by 4 tables preserve unassessable patients and separate denominators.",
+      "interpretation": "The category is a source-defined operational flag count and need not reflect simultaneous abnormalities or adjudicated VICC.",
+      "recommended_action": "Report all complete families and paired-evaluable denominators; no new clinical diagnosis or population uncertainty.",
+      "status": "resolved"
+    },
+    {
+      "id": "BR-V01-03",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Source units and immutable consumer contract",
+      "evidence": [
+        "source README sections4.3/5.2/9/11.2",
+        "pinnedqualifier",
+        "N1 and consumer hashes"
+      ],
+      "observation": "DDU remains distinct from FEU; blank INR unit is intentional; sample/analyte keys remain distinct from patient/analyte/time. Source scripts stay inert. The current N1 hash equals the consumer constant; originals are hashed before calculation. Prior source category counts are disclosed in N1.",
+      "interpretation": "No biological independence is created by repeated assays, workbook/CSV duplication or the 68+48 expansion.",
+      "recommended_action": "Keep source-reported patient units and existing duplicate-time records; do not pool release versions.",
+      "status": "resolved"
+    },
+    {
+      "id": "BR-V01-04",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Australian published table hierarchy, suppression and rate semantics",
+      "evidence": [
+        "pinnedAIHWprojection Table6headersC/D/EandK/L/M",
+        "Table7rows3,14,21,27,29,31,33,39,46,48,50,52",
+        "Table9rows2-7",
+        "authorpartition/suppressionfixture"
+      ],
+      "observation": "Direct header and cell inspection confirms count, crude-rate and age-standardised-rate mapping. Bee allergy 1072 is a separate allergens subrow from 201 hornet/wasp/bee contact. The selected top-level categories plus bee allergy reproduce the published 2887 total without including child rows. Suppressed n.p. including trailing space and blank total percent cells remain unchanged.",
+      "interpretation": "This is a 2021-22 administrative hospitalisation benchmark. Marginal age/remoteness tables are not joint cells; rates need their original denominators; missing injury types are not back-calculated.",
+      "recommended_action": "Retain published literals and stated definition/version discrepancies; no CHHHS burden or unique-person inference.",
+      "status": "resolved"
+    },
+    {
+      "id": "BR-V01-05",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Scientific review is separate from execution and receiving",
+      "evidence": [
+        "N1prior_knowledge",
+        "n1-searches.json",
+        "thisreview"
+      ],
+      "observation": "No new real ascertainment effect was computed by this reviewer. All tests used invented data; original README and published AIHW cells were inspected only to verify definitions. The literature receipt records bounded actual queries and known related methods.",
+      "interpretation": "This is an independent agent pre-execution review, not human peer review, frozen commit acceptance, hosted execution or scientific results acceptance.",
+      "recommended_action": "Freeze exact N1 and implementation, then run approved fixed consumer and perform N2/results review.",
+      "status": "resolved"
+    }
+  ],
+  "adversarial_findings": [
+    "No new blocking or major finding. Tested threshold equality, conservative censor intervals, missingness normalization, exact 24-hour/discharge/post-discharge boundaries, denominator omission and parent/child double counting."
+  ],
+  "strongest_alternative_explanation": "Any additional flag identified later may be caused by longer observation, more frequent testing or sample-receipt timing, not biological worsening; administrative Australian burden also depends on episode/coding definitions. The protocol restricts claims accordingly.",
+  "attempted_falsification": {
+    "actual": [
+      "Compared all 27 combinations of three markers, three censor labels and three threshold-relative boundaries with a separately constructed monotone interval truth oracle.",
+      "Constructed an independent two-person timeline with an exact 24-hour/discharge positive, an immediately post-discharge value, an interval-indeterminate value and measurements absent before 24 hours. The complete transition matrix, evaluable denominator, start count and exclusion count matched hand expectations.",
+      "Ran all 13 author fixtures covering reordered source, duplicate samples, missing keys, absence of private exports, frozen-source/hash rejection and Australian hierarchy/suppression.",
+      "Read original source definitions and pinned AIHW header and parent/child cells without executing actual new cohort ascertainment."
+    ],
+    "not_executed": [
+      "Real patient transition outcomes",
+      "Any original source R script",
+      "Population models or treatment effects"
+    ]
+  },
+  "decision": "accepted_before_execution",
+  "decision_impact": "No user decision required. Accept exact frozen-question and method for bounded planned execution after root source-freeze/hosted gates; retain all interpretation limits.",
+  "limitations": [
+    "Review is bound to listed current hashes; material later changes require recheck.",
+    "Search receipt read but not independently repeated within this cross-review.",
+    "No clinical diagnosis, source authorship, institutional decision, hosted success or receiving-main result is inferred."
+  ]
+}

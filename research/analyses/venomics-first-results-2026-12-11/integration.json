@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "phase": "pre_execution_source_receiving",
+  "date": "2026-12-11",
+  "base_revision": "a8f607ce68b3224c5334d812cee1fccf55070a1d",
+  "n1_revision": "ffc248ac7bd32b1d33c54a4e9ee85fe1ad3738d3",
+  "scientific_questions": [
+    "V01 finite patient ascertainment",
+    "V01 separate Australian published burden",
+    "V02 finite individual venom profiles",
+    "Joint Bothrops complete exploratory family",
+    "T06 finite donor response robustness"
+  ],
+  "actual_qualification": {
+    "author_synthetic_tests": {
+      "v01": 13,
+      "bothrops": 8,
+      "t06": 10,
+      "orchestration": 16
+    },
+    "independent_reviews": [
+      "bothrops/review-v01.json",
+      "v01/review-bothrops.json",
+      "reviews/t06-pre-execution.json",
+      "t06/review-execution.json",
+      "v01/review-bothrops-search-amendment.json"
+    ],
+    "real_effects_calculated": false,
+    "root_orchestration_coverage": {
+      "statements": 207,
+      "missed_statements": 2,
+      "branches": 86,
+      "partial_branches": 2
+    },
+    "root_strict_pyright": {
+      "errors": 0,
+      "warnings": 0,
+      "information": 0
+    },
+    "root_ruff": "passed"
+  },
+  "retained_failures": [
+    {
+      "stage": "full local baseline",
+      "status": "failed",
+      "receipt": "verification-baseline.json",
+      "reason": "Required native tools, scanners and complete source history are absent; not a pass."
+    },
+    {
+      "stage": "local native-hook installation",
+      "exit_code": 2,
+      "reason": "Required privacy-root, privacy-python and gitleaks paths were not supplied; no hook commit accepted."
+    },
+    {
+      "stage": "initial root coverage selection",
+      "status": "invalid measurement",
+      "reason": "A filename was supplied as a module source selector, so no data was collected. Repeated with scripts as source and exact report include; actual measured coverage retained."
+    },
+    {
+      "stage": "root orchestration review",
+      "status": "repaired before execution",
+      "reason": "CLI/parents, fixed workflow context, provider exceptions, dependency closure and validated artifact boundary repaired and independently falsified; full history retained in t06/review-execution.json."
+    },
+    {
+      "stage": "root fixture after workflow pin",
+      "status": "repaired",
+      "reason": "Path validation initially rejected the required .github path; safe leading-dot segment admitted while traversal/absolute/symlink rejections remain tested."
+    },
+    {
+      "stage": "package validation",
+      "status": "repaired",
+      "reason": "Added required null PR field and source-bound acceptance entries for received prior packages; directory reservations retain explicit trailing slashes."
+    },
+    {
+      "stage": "full local after verification",
+      "status": "failed",
+      "receipt": "verification-after.json",
+      "reason": "47 checks attempted; Python lint, format, typing, publisher tests, coverage and audit passed. Required native/scanner/tool and history checks failed or could not produce required artifacts. This is not a repository Strict pass."
+    }
+  ],
+  "hosting": {
+    "route": ".github/workflows/venomics-first-results.yml",
+    "permissions": [
+      "contents:read",
+      "actions:read"
+    ],
+    "source_retrieval": "Existing publisher public_download at immutable Hub revision; no Hub write credential in execution job.",
+    "publication": "Existing trusted manifest pipeline after independent result/N2 review.",
+    "admission": "Exact scoped source/method/N1 only; no real result accepted before execution."
+  },
+  "remaining_before_execution": [
+    "Current full hosted checks and actual installed-hook replay on exact current-base candidate.",
+    "Protected source integration and receiving-main Strict gate."
+  ],
+  "remaining_after_execution": [
+    "Complete output/result review and N2.",
+    "Eligible result release, immutable Hub readback and receiving-main result integration."
+  ],
+  "independent_integration_review": {
+    "path": "reviews/integration-pre-execution.json",
+    "sha256": "71f912be108238e2b44679ed32fd99a5f6705ea550fc4bdcd33f326e6e09cf58"
+  },
+  "initial_base_revision": "7a4bf3c4948fe259fce5aae6e06c8542a70acc66",
+  "serial_reconciliation": {
+    "pr": 214,
+    "receiving_merge": "a8f607ce68b3224c5334d812cee1fccf55070a1d",
+    "science_code_or_frozen_protocol_changed": false,
+    "scientific_field_deltas": [
+      [
+        "V01.clinical_source_qc",
+        "status"
+      ],
+      [
+        "V01.clinical_source_qc",
+        "scope"
+      ],
+      [
+        "V01.n1_admission",
+        "status"
+      ],
+      [
+        "V01.n1_admission",
+        "scope"
+      ],
+      [
+        "V02.animal_evidence",
+        "status"
+      ],
+      [
+        "V02.animal_evidence",
+        "scope"
+      ],
+      [
+        "V01.public_subset_bytes",
+        "scope"
+      ],
+      [
+        "V01.aggregate_admission",
+        "status"
+      ],
+      [
+        "V01.aggregate_admission",
+        "scope"
+      ],
+      [
+        "V02.animal_n1_admission",
+        "status"
+      ],
+      [
+        "V02.animal_n1_admission",
+        "scope"
+      ],
+      [
+        "T06.host_response_admission",
+        "status"
+      ],
+      [
+        "T06.host_response_admission",
+        "scope"
+      ]
+    ],
+    "assurance_narratives_and_existing_pipeline_holds": "preserved exactly from received PR214",
+    "shared_paths_transferred": [
+      "conductor/dependencies.json",
+      "conductor/tracks.md",
+      "conductor/work-packages.json",
+      "research/experiments/pipeline.json"
+    ],
+    "receiving_main_strict": "pending at preparation; must succeed before source delivery"
+  }
+}

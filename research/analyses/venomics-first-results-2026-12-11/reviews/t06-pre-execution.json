@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-11",
+  "reviewer": "root; independent of t06_results author",
+  "review_mode": "actual separate agent authorship and integrator source/numerical review; not human peer review",
+  "roles": [
+    "R01",
+    "R03",
+    "R04",
+    "R05",
+    "R06"
+  ],
+  "decision": "accepted_before_execution",
+  "scope": "Exact four-donor finite-deposit GSE287744 descriptive consumer only; no population, clinical or causal inference.",
+  "reviewed_inputs": {
+    "scripts/venomics_t06_results.py": "49eb84752ac0a4b4e9d926a509a28620ba90d6f48f48ef4a00635b1b63242ebd",
+    "scripts/tests/test_venomics_t06_results.py": "33f6d5f08af4b2b6a1babe87f7e8417369cdca6ec10723c8a531c42b6b40d6b3",
+    "research/analyses/venomics-first-results-2026-12-11/t06/n1.json": "3e9a8ddddecb6c5ea1a2394c94afc9d09d2d2e90f3ca7acd3971058dddcb4baf",
+    "research/analyses/venomics-first-results-2026-12-11/t06/n1-searches.json": "156084c3ab10546ece47fa6175f6e6e1407504366b019e87fcc08bf0f5713db5",
+    "research/analyses/venomics-first-results-2026-12-11/t06/method-qualification.json": "00db6d1f4c2d4092e9de0c245c6fc91bdf8f420a53d384bbe323525a01327a88",
+    "research/qualification/venomics-designs-2026-12-11/t06/qualify_designs.py": "7955a39f38b23e0fd1ec9d88433699aaa7d8f81cdc69391ab79f3a8a15328ebd",
+    "scripts/post_qc_design.py": "b9bbad7e63a77db15f498d73ea1cc3ecadfe8b654e2c7c140ec0b40f478d78d9",
+    "research/releases/2026-12-11-t06-response-originals/manifest.json": "b89c15defc292aac3f080c052c1572cae3a70e0ffce393941195a4246ffaefeb"
+  },
+  "observations": [
+    {
+      "id": "T06-R1",
+      "observation": "All three registered original files independently match their immutable manifest pins. Existing source metadata reader returns exactly 24 donor/cell entries, four source-reported donors and rank9. No real response effect was computed by this reviewer.",
+      "decision_impact": "Admits the selected finite experiment only; does not qualify unrecorded culture replication, unrelatedness or batch allocation."
+    },
+    {
+      "id": "T06-R2",
+      "observation": "The consumer preserves Decimal source values, sums every deposited feature before expression filtering, uses one response-independent common >=1 in >=4 filter, and retains source keys independently of duplicate symbols. Exact fractions are never coerced to an integer likelihood.",
+      "decision_impact": "The transform is a defined relative allocated-signal summary; it is not the original authors normalization or an absolute-abundance contrast."
+    },
+    {
+      "id": "T06-R3",
+      "observation": "Root independently constructed four donor contexts with known logarithmic shifts +1,-1,+2,-2 and constant million-unit library totals. All four target means match analytically with maximum absolute error0; complete output has8 feature/contrast rows and1 exclusion. Deliberate duplicate donor/cell mapping fails.",
+      "decision_impact": "Confirms arithmetic and complete pairing against an independent analytical oracle; author70-digit Decimal oracle and invariance tests add distinct checks."
+    },
+    {
+      "id": "T06-R4",
+      "observation": "All four donor differences determine equal-weight means, medians, ranges and direction counts. Leave-one-donor ranges/sign stability are diagnostics; no standard errors, tests, FDR, population intervals or gene/pathway selection are emitted.",
+      "decision_impact": "Features and repeated libraries do not enlarge biological n beyond the four reported donor contexts."
+    },
+    {
+      "id": "T06-R5",
+      "observation": "Public tables contain feature-level aggregate summaries and every excluded source key/reason. Optional labelled donor differences stay in a separately supplied private path; the fixed hosted wrapper supplies no such path. Source design receipt contains aggregate ranks/counts, not individual response values.",
+      "decision_impact": "The selected output boundary supports complete finite-family inspection while retaining the original source terms and attribution."
+    }
+  ],
+  "adversarial_findings": [],
+  "strongest_alternative_explanation": "A shared relative-abundance shift, culture/plate/lane allocation, differentiation state or other unrecorded experimental condition may explain donor agreement or disagreement. The selected descriptive design cannot separate these from exposure, and MAFS provenance does not establish unrelated population sampling.",
+  "attempted_falsification": {
+    "independent_analytic_null_and_shift_oracle": {
+      "target_means": {
+        "low_4": 1,
+        "high_4": -1,
+        "low_24": 2,
+        "high_24": -2
+      },
+      "maximum_absolute_error": 0.0,
+      "complete_feature_contrast_rows": 8,
+      "excluded_features": 1,
+      "duplicate_donor_cell_rejected": true
+    },
+    "actual_source_structure_only": {
+      "original_files": 3,
+      "libraries": 24,
+      "donors": 4,
+      "rank": 9,
+      "new_real_effects_computed": false
+    }
+  },
+  "remaining_conditions": [
+    "Immutable N1 commit before any real response effect execution.",
+    "Actual fixed current-main hosted run and its full output hashes.",
+    "Independent result interpretation and N2 refresh; keep held alternative studies separate."
+  ]
+}

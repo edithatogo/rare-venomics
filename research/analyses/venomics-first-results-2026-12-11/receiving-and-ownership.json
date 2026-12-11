@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-11",
+  "repository": "edithatogo/rare-venomics",
+  "current_main": "7a4bf3c4948fe259fce5aae6e06c8542a70acc66",
+  "main_tree": "d082913ebe700cf41d3cb603826516fd9e72ebcc",
+  "open_prs": [
+    {
+      "number": 188,
+      "head": "32f8d927ab91eeae7eec357f9f0e639be29adfa9",
+      "preserved_paths": [
+        ".github/workflows/native-method-qualification.yml",
+        "conductor/tracks/t07-backend-qualification/plan.md",
+        "research/contracts/limma-named-v1.json",
+        "research/qualification/limma-canonical-receiving-2026-12-10.json",
+        "scripts/tests/blas_rounding_diagnostic.py",
+        "scripts/tests/blas_rounding_state.c",
+        "scripts/tests/qualify_blas_rounding.R"
+      ]
+    }
+  ],
+  "prior_acceptance": [
+    {
+      "package": "WP-VENOMICS-DESIGNS-01",
+      "pr": 212,
+      "head": "7f6c2ff7731bede3a8b6be128e2900365e71a00e",
+      "merge": "0e2170c1ff0547c3e3ca1aaec64c1c3d4f03711a",
+      "receiving_strict_run": 48680541337,
+      "conclusion": "success",
+      "evidence": "research/qualification/colab-r-qualification-2026-12-11.json",
+      "acceptance_scope": "Bounded source/design qualification only; new N1 and method qualification required before selected first results."
+    },
+    {
+      "package": "WP-COLAB-R-01",
+      "pr": 213,
+      "head": "c811ddfda00f191167ddf8a93fb8a312b8f31265",
+      "merge": "7a4bf3c4948fe259fce5aae6e06c8542a70acc66",
+      "receiving_strict_run": 48683532645,
+      "manual_preflight_run": 48685024409,
+      "conclusion": "success",
+      "evidence": "https://github.com/edithatogo/rare-venomics/pull/213",
+      "acceptance_scope": "Bounded engineering consumer and actual six-suite manual preflight; no scientific or greater-concurrency acceptance."
+    }
+  ],
+  "ownership_decision": "Preserve the initial historical observation and prior bounded receiving above. Later PR214 independently receives those prior packages and the maintenance repair. Integrate its full ten-file tree first, preserve all new narratives/evidence, then serially transfer exactly the four recorded shared paths to this substantive first-results package. The broader assurance package remains active with 99 reservations and all unresolved obligations.",
+  "execution_decision": "Use a fixed credential-free current-main hosted consumer with exact frozen protocol, code and input identities. Reuse the existing manifest publisher after independent result/N2 review; no second uploader, scheduler or runtime dependency.",
+  "scientific_boundary": "Finite-source descriptive work and the complete exploratory Bothrops family. No independent validation, population or causal admission is inferred.",
+  "serial_integration": [
+    {
+      "pr": 214,
+      "head": "eddcaabbf746219d0bd2277e0c5970f026771dbf",
+      "base": "7a4bf3c4948fe259fce5aae6e06c8542a70acc66",
+      "merge": "a8f607ce68b3224c5334d812cee1fccf55070a1d",
+      "tree": "044b67f0287eb89192434d3b303b3adac9a724ab",
+      "strict_pr_run": 48693220896,
+      "strict_artifact_id": 16477228653,
+      "strict_artifact_sha256": "fb9640b4e20e612b325e35d466d5c260a980757002a73842ae48be81d820e297",
+      "actual_native_hook_passed": true,
+      "native_replay_commit": "a2bde6917123a76674124e2fe03fb6ddb84e3b93",
+      "app_bound_required_contexts": "All four succeeded on the exact current-base candidate; ordinary protected merge succeeded.",
+      "changed_blobs_verified": 10,
+      "independent_review_sha256": "8d5674e8a4551713aed672102e4ce9739f0a9ecf3341315ad9e6eff15f805058",
+      "receiving_strict_run": 48695082680,
+      "receiving_status_at_preparation": "in_progress",
+      "receiving_tree_verified": true,
+      "shared_paths_transferred": [
+        "conductor/dependencies.json",
+        "conductor/tracks.md",
+        "conductor/work-packages.json",
+        "research/experiments/pipeline.json"
+      ],
+      "assurance_paths_preserved": 99
+    }
+  ]
+}

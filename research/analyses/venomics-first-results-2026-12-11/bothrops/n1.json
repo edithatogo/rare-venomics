@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "gate": "N1",
+  "analysis_id": "venomics-bothrops-first-results-2026-12-11",
+  "analysis_date_brisbane": "2026-12-11",
+  "owning_milestones": [
+    "V02.animal_n1_admission",
+    "V02.animal_results",
+    "V02.results"
+  ],
+  "freeze_contract": "This exact protocol, source pins, complete family and consumer must be bound to an immutable repository commit and independently qualified before first real execution. The root integration receipt records that commit; this document is not altered after execution.",
+  "scope": "Finite-deposit descriptive animal variation and exploratory linked clinical reproducibility benchmark; no source-control comparison, causal prediction or independent validation.",
+  "prior_information_seen": [
+    "Original 2020 publication, its reported correlations, clinical table and source Methods have been inspected.",
+    "Received source/QC/design receipts establish fourteen paired units, eight source-positive outcomes, six negative outcomes, thirteen source groups and closure/zero counts.",
+    "No new family effect, rank association, adjusted probability, profile dispersion or omitted-case result has been computed before this N1. This is prospective specification for a secondary reanalysis, not a blinded study or independent replication."
+  ],
+  "sources": {
+    "doi": "10.1371/journal.pntd.0008299",
+    "pmid": "32511239",
+    "pmcid": "PMC7302866",
+    "hf_revision": "5d6bc611a16e39b061c670f60611a05a3b187afe",
+    "object_count": 4,
+    "source_directory": "bronze/venomics/bothrops-pairs",
+    "reuse_rights": "Original article and source tables are CC BY4.0; retained source attribution and existing current-use determination apply. The original source scripts are never executed."
+  },
+  "implementation_sha256": {
+    "scripts/venomics_bothrops_results.py": "5135b02e875100120fe1192863e61f4f87de1bbd31d27024079660be1d793d09",
+    "scripts/lysosomal_workbook_design.py": "8b293d18b1a255bb9094bdcafc12cea9081d16945188878d602a3a3db53ea283",
+    "scripts/lysosomal_workbook_structure.py": "60ac73dc82996aa21ed2e9db371d116760d01cd2792170deddfcab4b43df63da",
+    "research/qualification/venomics-designs-2026-12-11/v02/qualify.py": "f1bf3902b1a97d3e32461e6bb637124881081e874c1516f4c8ce4e986813ef18",
+    "research/qualification/venomics-designs-2026-12-11/joint/qualify.py": "0a5ec63fbab6c4f46bb599b67149305d549e4d6da2fe6a129ffb4d833fdce811",
+    "research/qualification/venomics-designs-2026-12-11/v02/qualification.json": "a4e7993a451ebaeee7f57a12147982a921f0f1fb1991674a33900b9ba36fa103",
+    "research/qualification/venomics-designs-2026-12-11/joint/qualification.json": "ec7451d9b8cd53370701f778cc1ca0fb639eb88d921159e809980da4e0bff128",
+    "research/releases/2026-12-11-v02-animal-originals/manifest.json": "23fe41d1bcea192b4caa42b92a45262a4dd2e16420f06fd377ff4fef16bf1864"
+  },
+  "biological_units": {
+    "unit": "One source-reported individual culprit snake and one linked clinical exposure; fourteen in total.",
+    "technical_replicates": "Two LC-MS runs were source-reported; the deposit has one aggregate profile per snake. No technical-run variance is estimable.",
+    "control": "Exclude the source Control column; pool-versus-single-animal description unresolved. No control-derived normalization or comparison is added. Existing upstream normalized spectra are retained.",
+    "overlap": "Independent animal and linked analyses use the same fourteen snakes and are not independent replication. Patient age and gender are not animal covariates.",
+    "selection": "Selected symptomatic patients bringing suitable culprit snakes; dry bites excluded. Not a population sample.",
+    "missingness": "No imputation. Exact four source hashes and complete axes are required. Any changed/missing/nonfinite/negative selected value fails the input contract."
+  },
+  "measurement": {
+    "primary": "Total normalized spectral signal, S1 columns B:O, rows 123–135.",
+    "animal_sensitivity": "Exclusive unique normalized spectral signal, S1 columns R:AE, same thirteen groups.",
+    "closure": "Convert every source literal through Decimal to exact Fraction; divide each animal vector by its actual sum. Require sum within 1e-9 of 6000 or 730 respectively. Zero stays zero; no pseudocount.",
+    "interpretation": "Share of normalized spectral signal, not mass fraction, concentration, venom dose or biological absence.",
+    "source_alias": "Only previously verified BBATX_5 to BATX_5 is corrected by the received source dictionary.",
+    "primary_animal_families": [
+      "CRISP",
+      "CTL",
+      "HYAL",
+      "LAAO",
+      "NGF",
+      "NUC",
+      "PDE",
+      "PLA2",
+      "SVMP",
+      "SVSP",
+      "VEGF"
+    ],
+    "disjoint_source_groups": [
+      "CRISP",
+      "CTL",
+      "HYAL",
+      "LAAO",
+      "NGF",
+      "NUC",
+      "PDE",
+      "PLA2",
+      "SVMP - I",
+      "SVMP - II",
+      "SVMP - III",
+      "SVSP",
+      "VEGF"
+    ],
+    "svmp_rule": "Primary animal family combines classes I/II/III exactly once. S1 redundant row 97 is excluded."
+  },
+  "animal_question": "How variable are observed family-level spectral profiles among these fourteen culprit snakes?",
+  "animal_outputs": {
+    "complete_family": "All eleven combined families and all thirteen disjoint groups for each of the two measurement representations.",
+    "statistics": "Median, first and third quartiles, interquartile range, minimum, maximum and zero count. Quartiles use linear interpolation at position (n-1)*q, Hyndman-Fan type 7.",
+    "distance": "H(p,q)=sqrt(sum((sqrt(p_g)-sqrt(q_g))^2)/2); summarize all 91 unordered pairwise distances without treating them as 91 independent animals.",
+    "baseline": "Identical profiles give H=0; disjoint single-family profiles give H=1. No clustering, subgroup screen or population interval."
+  },
+  "joint_question": "How stable are full-family associations between closed venom signal and source-reported unclottable blood at admission in these fourteen linked cases?",
+  "joint_endpoint": {
+    "name": "Source-reported unclottable blood at admission",
+    "positive_n": 8,
+    "negative_n": 6,
+    "definition": "Preserve the published binary Lee-White-based observation. No imported cutoff, fibrinogen diagnosis, independently confirmed VICC or antivenom-effect endpoint.",
+    "other_clinical_variables": "Existing received descriptive register only; no tests of severity, edema, bleeding, pain, complications, patient age, delay or tourniquet use."
+  },
+  "joint_estimand": {
+    "effect": "Rank-biserial association r=2U/(n_positive*n_negative)-1, with U counting positive-group wins plus half cross-group ties. Positive r means greater spectral share among recorded positive cases.",
+    "statistic": "Absolute deviation |2U-n_positive*n_negative|. One-based average ranks are doubled to exact integers; literal rational equality alone defines ties.",
+    "exact_probability": "Enumerate all choose(14,8)=3003 distinct positive-label allocations, including observed. Numerator counts statistics >= observed; denominator 3003. No Monte Carlo, asymptotic/tie-free shortcut, continuity correction or plus-one adjustment. This absolute-extremeness two-sided definition is not twice the smaller tail.",
+    "null": "Conditional label exchangeability with the observed profiles and fixed group sizes; observational selection and unmeasured confounding may violate the interpretation. Report exploratory probabilities only.",
+    "multiplicity": "Holm step-down across all 13 primary total-spectral comparisons, including constant/null features. Preserve exact rational adjusted values and decimal projections. A constant feature has r=0,p=1.",
+    "threshold": "Holm <= 0.05 is a prespecified descriptive evidence flag, not a clinical claim.",
+    "covariates": "None; no defensible causal adjustment in n=14. Delivered dose, host factors, access delay, treatment and collection/assay effects remain competing explanations.",
+    "uncertainty": "Report full exact conditional probabilities and all omission diagnostics; no population confidence interval is claimed.",
+    "splits": "Use all 14 pairs; no training/validation split, classifier, selected-isoform screen or independent replication.",
+    "robustness": "All 14 leave-one-pair runs, each repeating all 13 groups, effect, exact probability and separate Holm over 13. These are dependent diagnostics; they cannot replace the primary family or create independent corroboration.",
+    "exclusive_unique_joint": "Excluded from the association-testing family; exclusive-unique representation is an animal-only descriptive sensitivity."
+  },
+  "negative_controls": [
+    "Invented equal vectors: every association effect 0 and p=1.",
+    "Invented complete separation: exact 2/3003 two-sided probability and signed unit rank-biserial.",
+    "Invented unequal tied groups: exact absolute-extremeness probability differs from twice-smallest-tail, detecting accidental tail convention change.",
+    "Swapped positive/negative labels reverse effect and preserve absolute probability; row permutation preserves all results.",
+    "Invented constant and disjoint compositions establish Hellinger 0 and 1; scaling before closure preserves profiles."
+  ],
+  "output_boundary": {
+    "public": "Complete per-family aggregates, animal distance summaries, all 13 joint effects/probabilities/Holm values and per-family ranges/counts over all 14 omissions, plus provenance and limitations.",
+    "private": "Optional full labelled profiles, clinical binary axis and all 14 labelled omission families stored outside checkout with restrictive permissions; no such rows in public Git.",
+    "source_preservation": "Already received original publicly licensed tables stay at the immutable Hub revision. New result publication uses the existing trusted publisher after independent review."
+  },
+  "novelty": {
+    "decision": "benchmark-only",
+    "closest_original": "Moura-da-Silva et al. 2020 explicitly reports these same measured venoms and clinical associations; no new cohort or assay.",
+    "increment": "Complete family, exact tie-aware method, Holm multiplicity, stable unit/definition handling and complete omission diagnostics. This is a reanalysis with different inferential conventions, not an exact rerun of unpublished original code.",
+    "search_receipts": [
+      "n1-searches.json",
+      "n1-europepmc.json"
+    ],
+    "reporting_home": "Joint repository reproducibility report; no standalone manuscript currently selected.",
+    "provisional_journal": "PLOS ONE only if N2 identifies a useful coherent reproducibility contribution; PLOS Neglected Tropical Diseases requires meaningful clinical/NTD contribution beyond rerunning its source paper. Scope checked; fees and submission policies require N3 before any submission.",
+    "decision_change_rule": "N2 may retain as benchmark, combine, refocus or stop; it cannot change this frozen outcome/method family."
+  },
+  "ponytail": {
+    "decision": "Reuse existing bounded XLSX reader and qualified animal/clinical dictionaries; small stdlib exact consumer.",
+    "reason": "Fourteen units and 3,003 allocations fit exact enumeration without a new library/runtime/service. Exact rational ties avoid silent floating-point rank merging. No speculative port or generalized inference framework.",
+    "deferred": "Raw spectrum reprocessing, animal phenotype/genotype contrasts, causal models and Control-dependent questions require new qualified inputs or clarified source facts."
+  }
+}
