@@ -265,16 +265,20 @@ register. Scientific protocols, numerical
 consumer code, acquisition, publisher and milestone readiness stay outside this
 contribution.
 
-`WP-COLAB-R-01` is registered for review in this four-file candidate.
-[PR #211](https://github.com/edithatogo/rare-venomics/pull/211) is received at
-`555af36ee85daabaa2c5e3d2e6cfd4b5ade30523`, with successful exact-source
-[receiving Strict](https://github.com/edithatogo/rare-venomics/actions/runs/48676373654)
-and [repository assurance](https://github.com/edithatogo/rare-venomics/actions/runs/48676374386)
-checks. Only `conductor/work-packages.json` transfers serially from
-`WP-ASSURANCE-01` to this package. The assurance package remains active with
-all other reservations and its separate publication, immutable readback,
-attestation, provider-scan and external-account conditions. PR #188's numerical
-paths and PR #212's proposed scientific-design paths remain unchanged.
+`WP-COLAB-R-01` is registered for review in this four-file candidate, refreshed
+onto [PR #212](https://github.com/edithatogo/rare-venomics/pull/212)'s merge
+`0e2170c1ff0547c3e3ca1aaec64c1c3d4f03711a`. The R evidence records the exact
+source and receiving checks for this base. The earlier assurance-to-designs
+handoff and its completed metadata increment remain in the unchanged
+[PR212 handoff receipt](qualification/venomics-designs-2026-12-11/integration-handoff-2026-12-11.json).
+
+Only `conductor/work-packages.json` transfers serially from
+`WP-VENOMICS-DESIGNS-01` to this R package. The designs package retains review
+status, every other reservation and its scientific conditions. The received
+`WP-ASSURANCE-01` entry is preserved exactly, including its acceptance and
+receiving references, active status and unresolved wider scope. PR #188's
+numerical paths and all 34 non-register PR212 paths remain unchanged. The
+previous direct assurance-to-R proposal is retained as superseded history.
 
 Source-integration acceptance requires independent review, an actual installed
 native-hook replay on the current-base candidate, all required hosted checks,

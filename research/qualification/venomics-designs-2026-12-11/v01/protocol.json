@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "status": "design_qualification_and_reviewable_protocol_not_N1_freeze",
+  "date": "2026-12-11",
+  "clinical": {
+    "question": "How complete is recorded inpatient coagulation assessment after admission, and how does a patient-level operational phenotype based on the first 24 admission-hours differ from one based on any inpatient assessment?",
+    "population": "All 116 source-reported hospitalised patients in Zenodo 10.5281/zenodo.24753265 version 2.0. This is one centre's selected admitted cohort, not all community snakebite cases.",
+    "primary_unit": "Patient ID: one source-reported patient with one admission-discharge record in this release. Distinct source keys and declared recruitment support this unit; source EHR identity and readmission deduplication cannot be independently verified.",
+    "hierarchy": [
+      "Patient ID -> one admission record",
+      "Patient ID -> many Sample IDs -> one result per Sample ID/local test code",
+      "Patient ID -> many treatment entries, keyed by Patient ID plus Record ID"
+    ],
+    "cohort_overlap": "The original 68 patients are retained in the expanded 116; the additional 48 are not an independent validation cohort for analyses already developed on this release. Workbook and five CSVs represent the same observations. Do not append versions, CSV and workbook, or count analytes as patients.",
+    "clock": {
+      "primary": "Hours since admission = event's shifted source timestamp minus that same patient's shifted admission timestamp, in hours.",
+      "secondary": "Reported bite-relative hours = admission-relative hours plus reported bite-to-admission delay. Preserve its history/timestamp uncertainty.",
+      "timestamp_meaning": "Laboratory source clock; the added cohort uses sample receipt times in Collection Timestamp. Venepuncture timing is not independently established. No timezone is encoded.",
+      "inpatient_interval": "Admission <= source event time <= discharge. Preserve documented post-discharge follow-up separately.",
+      "fixed_windows_hours": [
+        [
+          0,
+          24
+        ],
+        [
+          24,
+          48
+        ],
+        [
+          48,
+          72
+        ],
+        [
+          72,
+          168
+        ]
+      ],
+      "window_convention": "Left closed, right open, intersected with the closed observed inpatient interval. The window-start count includes discharge exactly at its lower boundary (elapsed stay >= lower bound); it is a point-in-time coverage denominator, not a full-window person-time denominator. Report the number with observations separately. An unobserved or post-discharge window is not a negative result.",
+      "tolerance_seconds": 1,
+      "prohibited_uses": [
+        "Calendar-year incidence from shifted dates",
+        "Seasonality",
+        "Weather linkage",
+        "Cross-patient calendar concurrency",
+        "Reconstructing private date offsets"
+      ]
+    },
+    "selected_measurements": [
+      {
+        "local_code": "FIB",
+        "unit": "g/L",
+        "operational_source_flag": "value below 1.5",
+        "meaning": "Source-defined hypofibrinogenaemia flag, not independent clinical VICC diagnosis"
+      },
+      {
+        "local_code": "INR",
+        "unit": "dimensionless ratio; blank source unit retained",
+        "operational_source_flag": "value above 1.2",
+        "meaning": "Source-defined INR flag"
+      },
+      {
+        "local_code": "DD",
+        "unit": "ug/mL DDU",
+        "operational_source_flag": "value above 1.0",
+        "meaning": "DDU only; do not substitute FEU"
+      }
+    ],
+    "analysis_family_for_review": {
+      "first": "Patient-level measurement availability in the first 24 admission-hours, with separate counts for each of the three markers and all-three coverage; all 116 remain in the denominator. These availability counts were already observed during qualification and are a descriptive audit, not prospective confirmatory outcomes.",
+      "second": "After N1 and method review, compare source-defined flag categories in the first 24 admission-hours with any inpatient measurement in the same patient. Mark a three-marker classification unassessable if any marker is missing or interval-censoring leaves its flag indeterminate. Report the paired evaluable denominator and all omitted/unassessable patients.",
+      "descriptive_extensions": "Fixed-window completeness and patient trajectories may follow the same protocol. Report per-patient observations, not pooled record-level means that weight frequently sampled patients more heavily.",
+      "censoring": "Retain exact values, missing markers and one-sided boundaries separately. Classify a threshold only if the entire permitted measurement interval falls on one side; otherwise flag indeterminate. Never treat the boundary as an exact result for continuous estimation.",
+      "same_time_results": "Retain distinct Sample IDs. A patient/analyte/timestamp is not a unique laboratory key. For continuous first-value summaries, disagreeing earliest ties remain ambiguous unless a prespecified within-time rule is scientifically justified; do not choose the first CSV row or lowest ID. For source any-positive flags, retain both results and label that operational ascertainment rule.",
+      "treatment": "Describe recorded timing and quantities only. Five potential duplicate signature pairs remain; no deletion or package-quantity-to-administered-dose conversion. Treatment indication, recording-scope differences, cointerventions and time-dependent confounding prohibit a comparative antivenom-effectiveness interpretation.",
+      "splits_and_inference": "No train/test split or inferential model in this package. Any later uncertainty/resampling or predictive split must group all records from the same patient. Source cohort membership is a curation stratum, not proof of a clinical or calendar effect.",
+      "covariates": "No adjusted model selected. Age is years and sex is source-coded. Retrospective AKI and adapted local swelling grades are source-defined annotations requiring their documented limitations, not validated severity gold standards.",
+      "negative_controls": "Reject duplicate patient keys; verify both duplicate delay fields agree; verify cross-table age/sex, admission-discharge interval and relative-time consistency; distinguish same-timestamp samples from true identical keys; retain post-discharge follow-up as a deliberate exclusion from inpatient summaries.",
+      "journal_disposition": "Methods/data-quality contribution or part of the wider toxinology paper; not a new clinical treatment recommendation. Clinical Toxicology is a provisional subject fit only, with article type and policy to be checked at N3."
+    },
+    "dictionary": [
+      {
+        "source_fields": [
+          "Patient ID",
+          "patient_id"
+        ],
+        "type": "text",
+        "use": "Cross-table patient key; never parse as a number"
+      },
+      {
+        "source_fields": [
+          "Sample ID"
+        ],
+        "type": "text",
+        "use": "Recorded specimen/panel key; nested in patient, not biological replication"
+      },
+      {
+        "source_fields": [
+          "Record ID"
+        ],
+        "type": "text",
+        "use": "Treatment entry key only within patient"
+      },
+      {
+        "source_fields": [
+          "Standardized Test Code (custom abbreviation)",
+          "Standardized Test Code"
+        ],
+        "type": "text",
+        "use": "Local analyte key linking labs to test_catalog; not itself LOINC"
+      },
+      {
+        "source_fields": [
+          "Admission Timestamp",
+          "Discharge Timestamp",
+          "Collection Timestamp",
+          "Start Timestamp"
+        ],
+        "type": "source-local shifted timestamp",
+        "use": "Within-patient elapsed time only; no clinical calendar interpretation"
+      },
+      {
+        "source_fields": [
+          "Bite-to-Admission Delay (hours)",
+          "Time from bite to admission (hours)"
+        ],
+        "type": "numeric hours",
+        "use": "Exact duplicate legacy representations; retain one analytical quantity"
+      },
+      {
+        "source_fields": [
+          "Relative Bite Time (hours)"
+        ],
+        "type": "numeric hours",
+        "use": "Stored source derivation checked against timestamps and reported delay"
+      },
+      {
+        "source_fields": [
+          "Length of Stay (days)"
+        ],
+        "type": "integer days",
+        "use": "Ceiling elapsed discharge-minus-admission hours divided by 24; also retain unrounded duration"
+      },
+      {
+        "source_fields": [
+          "Value",
+          "Unit",
+          "Reporting Limit / Threshold",
+          "Censoring Type (left/right/none)"
+        ],
+        "type": "field-specific numeric/text",
+        "use": "Laboratory value with censoring boundary or missing marker; treatment Value is a recorded quantity with product/unit, not verified administered dose"
+      },
+      {
+        "source_fields": [
+          "Reference Lower Limit",
+          "Reference Upper Limit"
+        ],
+        "type": "numeric when available",
+        "use": "Use laboratory row-specific interval; catalog reference interval must not silently replace it"
+      },
+      {
+        "source_fields": [
+          "LOINC Code",
+          "LOINC English Name"
+        ],
+        "type": "licensed annotation text",
+        "use": "62 populated mappings, PTA unresolved; preserve separate LOINC terms and source-literal mapping uncertainty"
+      },
+      {
+        "source_fields": [
+          "Sample Type"
+        ],
+        "type": "source label",
+        "use": "Blood is broad; serum/plasma/whole-blood subtype not verified"
+      },
+      {
+        "source_fields": [
+          "NA",
+          "None",
+          "-----",
+          "blank"
+        ],
+        "type": "field-specific markers, not interchangeable values",
+        "use": "NA = unavailable where applicable; None = undocumented in relevant context; ----- = unavailable numeric laboratory result; blank censor metadata does not imply missing result; blank INR/HCT unit does not imply missing measurement"
+      },
+      {
+        "source_fields": [
+          "species_specific_inference_allowed",
+          "species_level_identification_status"
+        ],
+        "type": "source evidence annotation",
+        "use": "One source-reported captured-snake identification, 115 without species evidence; none independently taxonomically validated by this package"
+      }
+    ],
+    "remaining_gates": [
+      "Independent review of this exact source/unit/timing candidate",
+      "Fresh analysis-specific N1 before any inferential fit",
+      "Qualified censoring and repeated-measure method if continuous inference is selected",
+      "No treating source-derived clinical flags as independent adjudication"
+    ]
+  },
+  "australian_aggregate": {
+    "question": "What was the published Australian injury-hospitalisation burden associated with venomous-animal contact in financial year 2021-22, separated by source animal category, recorded toxic-effect injury, age, sex and remoteness, and how sensitive is its interpretation to source definitions and denominators?",
+    "primary_source": "Reviewed AIHW 2021-22 Table1-Table10 cell projection, SHA256 65e5d6a91dd70324223b734247a98312a46554a348d69df8806a22be19a8b349; main question uses Tables 6, 7 and 9.",
+    "unit": "AIHW estimated injury hospitalisation cases selected using its published principal-injury/external-cause and episode exclusions; neither a unique-person cohort nor all ED/community exposures.",
+    "numerators_and_denominators": "Keep cases, proportions of venomous-animal hospitalisations, proportions of all animal hospitalisations, and population rates as separate measures. AIHW uses midpoint-financial-year ERP for crude rates and the 2001 Australian standard population for age standardisation. Preserve the published rates; underlying population cells were not acquired for independent rate recomputation.",
+    "categories": "Use mutually exclusive parent categories in Table7 plus the separate bee-allergy row. Do not sum parents and indented subcategories. The workbook's venomousness subtotal includes bee allergy; it is not a count of confirmed toxic envenomation. Animal labels are administrative categories, not specimen-level species identifications.",
+    "secondary_source": "AVIP DOI 10.1371/journal.pntd.0013763, published 2002-2020 national snake-contact public-hospital acute-separation tables; transfer separations and other care types excluded. Historical context and denominator audit only; no pooling with AIHW 2021-22 or person-level linkage.",
+    "avip_denominator_holds": "Overall total 10763; state rows sum to 10622; remoteness rows sum to 10597; Table4 cases A = 10291. Preserve residual differences without assigning unexplained records to categories. Table3's rate caption conflicts with Number/% cells. Source text/table percentages and some trend reporting disagree; no silent repair or new trend fitting.",
+    "aihw_version_hold": "Pinned workbook has 2887 venomous-animal hospitalisation cases and 2173 poisoning/toxic-effect cases. Current narrative pages display 2867 and 2293. Retain both as a documented source discrepancy; use source-specific frozen cells and do not treat the narrative as a correction without evidence.",
+    "time_comparisons": "Primary is 2021-22 only. Any later Table2 descriptive time series must retain the explicit 2017-18 NSW admission-policy break; never fit one uninterrupted 2012-13 to 2021-22 trend. AVIP calendar years and AIHW financial years are different periods.",
+    "missingness_and_suppression": "Keep n.p. and blank cells distinct from zero. No subtraction to reconstruct suppressed cells. Totals may include missing age, sex or remoteness. Never manufacture cross-tabulations from marginal tables.",
+    "scope_limits": [
+      "No mortality, cost-of-illness or bed-day burden without the applicable measured data",
+      "No Cairns/CHHHS estimate from national data",
+      "No population-incidence or treatment-effect claim",
+      "No 2024-25 update until exact new source bytes are received",
+      "No claim that hospitalisation counts capture all envenomation events"
+    ],
+    "novelty_decision": "Proceed as a reproducible aggregate benchmark and denominator/definition audit. The national burden has already been reported by AIHW and AVIP; republishing those findings is not a novel independent cohort analysis.",
+    "n1_frozen": false,
+    "new_models_fitted": false
+  }
+}

@@ -1,0 +1,364 @@
+{
+  "schema_version": 1,
+  "record_type": "v01_unit_timing_and_aggregate_qualification",
+  "review_date": "2026-12-11",
+  "source_base_revision": "d09702ba4de6bfa8e853c80622bd8f31a471a50e",
+  "python": "3.15.2",
+  "script_sha256": "0499c2887f090dee98ac91c241188840e8f7918d8eba872d25eaab043b2abaeb",
+  "manifest": "research/releases/2026-12-11-v01-public-sources/manifest.json",
+  "manifest_sha256": "0405a864a5fd282011dbbc5d1f9bd3625bb1fcc20cd180d50d06d75405f8b29e",
+  "hub_original_revision": "5d6bc611a16e39b061c670f60611a05a3b187afe",
+  "sources": [
+    {
+      "path_in_repo": "bronze/toxinology/ncsbc-24753265-v2/snakebite_dataset_workbook.xlsx",
+      "size_bytes": 1070047,
+      "sha256": "396c993a545645039b3ef3d0f0dfbf8f5d3568dea2dd94692539d03078b8f465"
+    },
+    {
+      "path_in_repo": "bronze/toxinology/ncsbc-24753265-v2/Data_Revision_Log.txt",
+      "size_bytes": 26086,
+      "sha256": "cd50a7080e66bc9a0425d4e72514b557a4b01adffa816dccc8039e9697cebb9e"
+    },
+    {
+      "path_in_repo": "bronze/toxinology/ncsbc-24753265-v2/descriptive_statistics.csv",
+      "size_bytes": 6886,
+      "sha256": "4435aa1572233ef7dc767bcba1aa5c38e1ef2116a20cb01e948e28cf91d292e7"
+    },
+    {
+      "path_in_repo": "bronze/toxinology/ncsbc-24753265-v2/README.txt",
+      "size_bytes": 39203,
+      "sha256": "3f5fe2e3a3062c45164420ee025effd7e01a47c43a6a3a9c60ac0bc78b149978"
+    },
+    {
+      "path_in_repo": "bronze/toxinology/ncsbc-24753265-v2/test_catalog.csv",
+      "size_bytes": 9340,
+      "sha256": "db14367a2a1f5fec4ca3f0f21c497f106e2fce2c1890d92e6390d7df17be8373"
+    },
+    {
+      "path_in_repo": "bronze/toxinology/ncsbc-24753265-v2/case_authentication_syndrome.csv",
+      "size_bytes": 111878,
+      "sha256": "6d728a3897270a6e0c5e95acae1485647f1d5c2017bb8280225d97be3525c810"
+    },
+    {
+      "path_in_repo": "bronze/toxinology/ncsbc-24753265-v2/combined.csv",
+      "size_bytes": 20031,
+      "sha256": "33a2698c25af1cf2dd40ed079465455b2a1e6c68a1bf40e9641fec8c20d897c6"
+    },
+    {
+      "path_in_repo": "bronze/toxinology/ncsbc-24753265-v2/treatments.csv",
+      "size_bytes": 67795,
+      "sha256": "8252b3049d7cbf191c1dba6be73d8efa3eaf04d66443d52cb46e35809697c5a7"
+    },
+    {
+      "path_in_repo": "bronze/toxinology/ncsbc-24753265-v2/Release_Announcement.txt",
+      "size_bytes": 4244,
+      "sha256": "e9d152dc0a440ab8789e417fdfd42925adf669abb1958012925aa6656584870a"
+    },
+    {
+      "path_in_repo": "bronze/toxinology/ncsbc-24753265-v2/run_validation.R",
+      "size_bytes": 31922,
+      "sha256": "afd399302819a3e0bf54854ec286461d03b75efa070f79d4d9ec4501bcd77609"
+    },
+    {
+      "path_in_repo": "bronze/toxinology/ncsbc-24753265-v2/labs.csv",
+      "size_bytes": 1527746,
+      "sha256": "9d7115a73fed69c589f6bbe531211d60723768c36edb441624f15da4c4a7b565"
+    },
+    {
+      "path_in_repo": "bronze/toxinology/avip-2025/PMC12704875.1.xml",
+      "size_bytes": 125378,
+      "sha256": "aa68d171485cc15e63ebece0d60b9f122bdf13250af6f7c9b268c6c9b181c1bc"
+    },
+    {
+      "path_in_repo": "bronze/toxinology/avip-2025/PMC12704875.1.json",
+      "size_bytes": 2399,
+      "sha256": "0ee626fa0bf067b3996eba52c9ea43caee9daa7a6a72dadd1ba166f751a91e2b"
+    }
+  ],
+  "workbook_csv_equivalence": {
+    "combined": {
+      "rows": 116,
+      "columns": 25,
+      "mismatches": 0,
+      "formula_cells": 0,
+      "maximum_timestamp_display_difference_seconds": 4e-06
+    },
+    "labs": {
+      "rows": 14589,
+      "columns": 15,
+      "mismatches": 0,
+      "formula_cells": 0,
+      "maximum_timestamp_display_difference_seconds": 0.005005
+    },
+    "treatments": {
+      "rows": 774,
+      "columns": 8,
+      "mismatches": 0,
+      "formula_cells": 0,
+      "maximum_timestamp_display_difference_seconds": 4e-06
+    },
+    "test_catalog": {
+      "rows": 63,
+      "columns": 12,
+      "mismatches": 0,
+      "formula_cells": 0,
+      "maximum_timestamp_display_difference_seconds": 0.0
+    },
+    "case_authentication_syndrome": {
+      "rows": 116,
+      "columns": 10,
+      "mismatches": 0,
+      "formula_cells": 0,
+      "maximum_timestamp_display_difference_seconds": 0.0
+    }
+  },
+  "clinical": {
+    "patient_rows": 116,
+    "case_rows": 116,
+    "patients_with_labs": 116,
+    "patients_with_treatments": 116,
+    "source_reported_original_and_added_patients": {
+      "original_68": 68,
+      "added_48": 48
+    },
+    "laboratory_records": 14589,
+    "sample_ids": 831,
+    "treatment_records": 774,
+    "analytes": 63,
+    "keys_unique_and_foreign_keys_complete": true,
+    "age_sex_agree_in_all_lab_records": true,
+    "cohort_record_counts": {
+      "labs": {
+        "original_68": 10361,
+        "added_48": 4228
+      },
+      "treatments": {
+        "original_68": 326,
+        "added_48": 448
+      }
+    },
+    "sample_ids_with_multiple_timestamps": 0,
+    "sample_ids_with_relative_time_spread_gt_one_second": 0,
+    "patient_analyte_time_keys_with_multiple_sample_ids": 38,
+    "same_time_multisample_keys_with_disagreeing_value_unit_or_censor": 13,
+    "same_time_disagreement_keys_for_selected_markers": {
+      "DD": 1,
+      "FIB": 1,
+      "INR": 1
+    },
+    "length_of_stay_matches_ceiling_elapsed_days": true,
+    "legacy_admission_delay_columns_identical": true,
+    "relative_time_tolerance_seconds": 1,
+    "maximum_relative_time_discrepancy_seconds": {
+      "labs": 0.006000000036010533,
+      "treatments": 0.0012000000481293682
+    },
+    "care_window_records": {
+      "labs": {
+        "inpatient": 14557,
+        "after_discharge": 32
+      },
+      "treatments": {
+        "inpatient": 774
+      }
+    },
+    "postdischarge_laboratory_patients": 1,
+    "postdischarge_laboratory_samples": 2,
+    "numeric_lab_records": 14574,
+    "missing_result_records": 15,
+    "selected_coagulation_marker_missing_numeric_records": 0,
+    "censoring_counts": {
+      "metadata_blank": 14429,
+      "left": 86,
+      "right": 74
+    },
+    "censored_values_equal_stated_boundaries": true,
+    "blank_unit_records_by_analyte": {
+      "HCT": 283,
+      "INR": 307
+    },
+    "catalog_populated_loinc_count": 62,
+    "catalog_unmapped_local_codes": [
+      "PTA"
+    ],
+    "potential_duplicate_treatment_signature_groups": 5,
+    "potential_duplicate_treatment_excess_records": 5,
+    "missing_patient_fields_blank_or_NA": {
+      "Comorbidities (comma-separated)": 91,
+      "Body Temperature": 1,
+      "Pulse Rate": 2,
+      "Respiratory Rate": 2,
+      "Systolic Blood Pressure": 4,
+      "Diastolic Blood Pressure": 4,
+      "Acute Kidney Injury Stage (KDIGO 0/1/2/3)": 2
+    },
+    "no_prehospital_intervention_documented_label_count": 54,
+    "coagulation_measurement_availability_by_admission_clock": {
+      "0_24h": {
+        "FIB": 115,
+        "INR": 115,
+        "DD": 108,
+        "all_three_available": 108,
+        "patients_still_inpatient_at_window_start": 116
+      },
+      "24_48h": {
+        "FIB": 46,
+        "INR": 46,
+        "DD": 44,
+        "all_three_available": 44,
+        "patients_still_inpatient_at_window_start": 110
+      },
+      "48_72h": {
+        "FIB": 38,
+        "INR": 38,
+        "DD": 36,
+        "all_three_available": 36,
+        "patients_still_inpatient_at_window_start": 92
+      },
+      "72_168h": {
+        "FIB": 42,
+        "INR": 42,
+        "DD": 42,
+        "all_three_available": 41,
+        "patients_still_inpatient_at_window_start": 66
+      },
+      "inpatient": {
+        "FIB": 116,
+        "INR": 116,
+        "DD": 112,
+        "all_three_available": 112,
+        "patients_still_inpatient_at_window_start": 116
+      }
+    },
+    "patients_with_all_three_markers_at_same_inpatient_timestamp": 112,
+    "source_species_specific_permission_counts_not_independent_validation": {
+      "No": 115,
+      "Yes": 1
+    }
+  },
+  "australian_aggregate": {
+    "published_tables": 6,
+    "unit": "published_NHMD_hospital_separation_aggregate_not_unique_person",
+    "reference_years": [
+      2002,
+      2020
+    ],
+    "table1_cohort_total": 10763,
+    "table2_sex_sum": 10763,
+    "table2_age_sum": 10763,
+    "table3_state_sum": 10622,
+    "table3_state_residual_against_overall_total": 141,
+    "table3_remoteness_sum": 10597,
+    "table3_remoteness_residual_against_overall_total": 166,
+    "table3_caption_rate_vs_columns_count_mismatch": true,
+    "table4_coded_cases_A": 10291,
+    "table4_toxic_effect_B": 4529,
+    "table4_antivenom_C": 1184,
+    "table4_A_residual_against_overall_total": 472,
+    "arithmetic_percent_C_over_A": 11.505198717325818,
+    "arithmetic_percent_C_over_B": 26.1426363435637,
+    "arithmetic_percent_C_over_overall_total": 11.000650376289139,
+    "table6_is_code_dictionary": true,
+    "new_population_rates_or_trend_models_fitted": false,
+    "residuals_are_unexplained_source_denominator_differences_not_imputed_missing_people": true
+  },
+  "aihw_aggregate": {
+    "projection": "research/releases/2026-12-10-v01-aihw-animals/aihw-animals-2021-22-aggregate-cells.csv",
+    "projection_sha256": "65e5d6a91dd70324223b734247a98312a46554a348d69df8806a22be19a8b349",
+    "projection_cells": 1366,
+    "hub_revision": "c0c1c8816aa0f101a3cc147c472592c884ad8210",
+    "financial_year": "2021-22",
+    "unit": "published_injury_hospitalisation_cases_under_AIHW_exclusions_not_unique_people",
+    "venomous_case_count": 2887,
+    "selected_mutually_exclusive_published_categories": [
+      {
+        "source_cell": "Table7!C3",
+        "label": "Contact with venomous snakes and lizards",
+        "count": 539
+      },
+      {
+        "source_cell": "Table7!C14",
+        "label": "Contact with spiders",
+        "count": 474
+      },
+      {
+        "source_cell": "Table7!C21",
+        "label": "Contact with hornets, wasps and bees",
+        "count": 201
+      },
+      {
+        "source_cell": "Table7!C29",
+        "label": "Contact with scorpions",
+        "count": 3
+      },
+      {
+        "source_cell": "Table7!C31",
+        "label": "Contact with centipedes and venomous millipedes (tropical)",
+        "count": 5
+      },
+      {
+        "source_cell": "Table7!C33",
+        "label": "Contact with other venomous arthopods",
+        "count": 280
+      },
+      {
+        "source_cell": "Table7!C39",
+        "label": "Contact with jellyfish",
+        "count": 122
+      },
+      {
+        "source_cell": "Table7!C46",
+        "label": "Contact with stinging fish",
+        "count": 84
+      },
+      {
+        "source_cell": "Table7!C48",
+        "label": "Contact with venomous octopus",
+        "count": 4
+      },
+      {
+        "source_cell": "Table7!C50",
+        "label": "Contact with stingray",
+        "count": 92
+      },
+      {
+        "source_cell": "Table7!C52",
+        "label": "Contact with other specified venomous animals",
+        "count": 11
+      },
+      {
+        "source_cell": "Table7!C27",
+        "label": "Allergy to bees",
+        "count": 1072
+      }
+    ],
+    "source_crude_rate_per_100000": "11.2",
+    "source_poisoning_or_toxic_effect_count": 2173,
+    "suppression_markers_retained_and_never_reconstructed": 25,
+    "scientific_analysis_fitted": false
+  },
+  "self_checks": "passed: relative origin, interval endpoint, follow-up retention, timing mismatch and duplicate-key rejection",
+  "source_scripts_executed": false,
+  "inferential_fits": false,
+  "n1_frozen": false,
+  "private_relative_tables": [
+    {
+      "name": "labs-relative.csv",
+      "rows": 14589,
+      "size_bytes": 1631404,
+      "sha256": "b44cf27e0c2a68593bf3d673156e6796b4e04edc9370a75d8bbc59e8b9c0fc92"
+    },
+    {
+      "name": "treatments-relative.csv",
+      "rows": 774,
+      "size_bytes": 78268,
+      "sha256": "9bf25bb08d6d7d8b21fe0cf0cce94107064c4b66c5bbb70575c4879d5f064be1"
+    },
+    {
+      "name": "patients-relative.csv",
+      "rows": 116,
+      "size_bytes": 10419,
+      "sha256": "821a4ba543596abd4b2f8d118d39829d2fdaa6aa8739f2b047a4c728c39beb26"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "record_kind": "proposed_work_package_not_canonical_registration",
+  "observed_at_utc": "2026-12-10T23:22:13.703566+00:00",
+  "authority": "This is a reviewable proposal and observed integration dependency. conductor/work-packages.json and conductor/dependencies.json remain canonical; this file grants no path lease or milestone readiness.",
+  "current_base": "d09702ba4de6bfa8e853c80622bd8f31a471a50e",
+  "proposal": {
+    "id": "WP-VENOMICS-DESIGNS-01",
+    "objective": "Qualify source-specific biological units, timing, measurements and estimable designs for the selected V01, V02, T06 and linked Bothrops questions before scientific fitting.",
+    "proposed_status_after_registration": "review",
+    "milestones": [
+      "V01.source_metadata",
+      "V01.aggregate_admission",
+      "V01.aggregate_results",
+      "V02.animal_evidence",
+      "V02.animal_n1_admission",
+      "V02.animal_results",
+      "V02.results",
+      "T06.toxicology_sources",
+      "T06.host_response_admission",
+      "T06.host_response_results"
+    ],
+    "integrator": "root",
+    "branch": "qualification/venomics-designs-20261211",
+    "acceptance": [
+      "Establish 116 source-reported patient units, exact sample/treatment relationships, source-literal relative clocks and a separate Australian published aggregate-burden definition audit.",
+      "Record specimen/pool provenance and measurement units for the acquired animal sources; select a descriptive comparison supported by 14 individual culprit snakes rather than pooled/reference assemblies or technical replicates.",
+      "Qualify all four response candidate designs, retain source-specific platform and batch discrepancies, and select the four-donor finite-deposit response benchmark without population or causal admission.",
+      "Verify all 14 direct Bothrops case-animal links, clinical definitions and complete planned family; exclude the ambiguously described captive reference and retain the unresolved source contradiction.",
+      "Receive actual independent reviews and reproducible aggregate receipts. Keep private derived participant/sample tables outside public Git and retain original failures and repairs.",
+      "After canonical path handoff, register the package in this same substantive candidate, refresh exact base and ownership, complete current installed-hook/strict/privacy/dependency/provider checks and verify receiving main before delivery is claimed."
+    ],
+    "writers": [
+      {
+        "owner": "root",
+        "paths": [
+          "research/qualification/venomics-designs-2026-12-11/README.md",
+          "research/qualification/venomics-designs-2026-12-11/proposed-work-package.json",
+          "research/qualification/venomics-designs-2026-12-11/evidence-index.json",
+          "research/qualification/venomics-designs-2026-12-11/review-summary.md",
+          "research/qualification/venomics-designs-2026-12-11/review-t06.json",
+          "research/qualification/venomics-designs-2026-12-11/integration-verification.json",
+          "research/qualification/venomics-designs-2026-12-11/verification-baseline.json",
+          "research/qualification/venomics-designs-2026-12-11/verification-after.json",
+          "research/qualification/venomics-designs-2026-12-11/joint/",
+          "research/qualification/venomics-designs-2026-12-11/verification-after-attempt1.json",
+          "_typos.toml"
+        ]
+      },
+      {
+        "owner": "v01_design",
+        "paths": [
+          "research/qualification/venomics-designs-2026-12-11/v01/"
+        ]
+      },
+      {
+        "owner": "v02_design",
+        "paths": [
+          "research/qualification/venomics-designs-2026-12-11/v02/"
+        ]
+      },
+      {
+        "owner": "t06_design",
+        "paths": [
+          "research/qualification/venomics-designs-2026-12-11/t06/"
+        ]
+      }
+    ],
+    "exclusions": [
+      "Do not edit shared Conductor registers, dependencies, track index, pipeline, shared policy, publisher or numerical/backend paths while another active candidate reserves them.",
+      "No scientific fit, frozen N1, biological result acceptance, original-source script execution, additional raw-data publication, author/custodian messages or clinical deployment.",
+      "No duplicate milestone readiness ledger. Existing scientific parent tracks remain open; a source/design receipt does not mark its parent result milestone complete.",
+      "The V02 and joint pilot share the same 14 snakes and do not constitute independent replication of each other."
+    ]
+  },
+  "observed_external_dependency": {
+    "canonical_main_owner": {
+      "package": "WP-COLAB-RESOURCE-01",
+      "recorded_status": "review",
+      "reserved_path": "conductor/work-packages.json",
+      "source_revision": "d09702ba4de6bfa8e853c80622bd8f31a471a50e"
+    },
+    "active_serial_handoff": {
+      "pull_request": 211,
+      "url": "https://github.com/edithatogo/rare-venomics/pull/211",
+      "state": "open",
+      "draft": true,
+      "head": "1cd424841dfd866950f5cef5c6ce0a1f33a1b57e",
+      "proposed_owner": "WP-ASSURANCE-01",
+      "register_blob": "2f55d3799430023ba59cf5b152b69eb4bd7ddd71",
+      "inspected_changed_paths": 104
+    },
+    "other_active_candidate": {
+      "pull_request": 188,
+      "head": "32f8d927ab91eeae7eec357f9f0e639be29adfa9",
+      "inspected_changed_paths": 7
+    },
+    "observed_qualification_folder_intersections": [],
+    "context_conflicts_attempt": {
+      "command": "tools/hf-release/.venv/bin/python scripts/repo_context.py conflicts WP-VENOMICS-DESIGNS-01 --changed-from origin/main",
+      "exit_code": 1,
+      "message": "changed paths require a valid package and unique path list",
+      "interpretation": "The proposed package is not in the canonical registry. This remains a failed/unknown authorization check, not an ownership pass."
+    },
+    "permitted_current_action": "API-stage this disjoint draft and run hosted qualification; preserve the registration and merge hold.",
+    "release_condition": "Documented serial owner handoff or refreshed nonoverlapping reservation; then register/reconcile this proposal in the same science candidate and recheck the exact current tree.",
+    "policy_sources": [
+      "AGENTS.md: Deliver a work package; Verify and receive",
+      "conductor/workflow.md: sections2,3,5",
+      "conductor/tracks/t00-work-packages/plan.md: Ownership and existing work",
+      "research/ci-plan.md: Hosted and official-device lanes"
+    ],
+    "independent_assessment": "Read-only /root/v02_design inspected exact main and PR211 register and policy; no canonical file edited.",
+    "unreserved_dictionary_scope_extension": {
+      "path": "_typos.toml",
+      "main_register_blob": "f5fe6b4c72891bd87c1eb32062b9579bbf0c0106",
+      "pr211_register_blob": "2f55d3799430023ba59cf5b152b69eb4bd7ddd71",
+      "main_reserved_paths_checked": 5,
+      "pr211_assurance_reserved_paths_checked": 99,
+      "pr211_colab_retained_paths_checked": 4,
+      "covered_by_active_reservation": false,
+      "reviewer": "/root/v02_design",
+      "reason": "Preserve the exact original GSE248215 group prefix in two source receipts through the existing native spelling dictionary, after six false-positive hosted findings. No canonical register or source label changes."
+    }
+  }
+}

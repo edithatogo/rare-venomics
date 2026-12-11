@@ -57,58 +57,355 @@
     "registry_handoff": {
       "status": "source_bound_serial_registry_transfer",
       "path": "conductor/work-packages.json",
-      "previous_owner_package": "WP-ASSURANCE-01",
+      "previous_owner_package": "WP-VENOMICS-DESIGNS-01",
       "current_owner_package": "WP-COLAB-R-01",
-      "previous_owner_pull_request": 211,
-      "previous_owner_reviewed_head": "9b51ca750c2dbf176dd8970f0e2cf27e8d425286",
-      "received_source_commit": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
-      "received_source_tree": "b6485a3c92525b23dfa24cd2892586999c2cabb8",
-      "received_registry_blob": "2f55d3799430023ba59cf5b152b69eb4bd7ddd71",
-      "received_registry_sha256": "4149a7cbde5e8d37b7c7a71fe3996bee193e1d38e8700d6f19f186741cb50274",
-      "receiving_strict": {
-        "run_id": 48676373654,
-        "event": "push",
-        "status": "passed",
-        "source_commit": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523"
-      },
-      "receiving_assurance": {
-        "run_id": 48676374386,
-        "status": "passed",
-        "scope": "Actual current-source repository assurance checks including Rust CodeQL; not Hub publication or external account proof."
-      },
-      "publication_observation": {
-        "run_id": 48676373583,
-        "observed_status": "in_progress",
-        "publish_job_id": 149615376841,
-        "publish_job_conclusion": "skipped",
-        "metadata_publication_accepted": false
-      },
-      "assurance_package_status_preserved": "active",
-      "only_assurance_reservation_released": "conductor/work-packages.json",
-      "assurance_unresolved_scope_preserved": [
-        "actual metadata publication and immutable readback",
-        "release attestation and independent positive/negative verification",
-        "dated provider scan gaps unless superseded by verified evidence",
-        "unobserved account MFA, effective collaborator access and recovery readiness",
-        "source rights, scientific admission and independent numerical qualification"
-      ],
-      "open_pr_snapshot": [
-        {
-          "number": 188,
-          "head": "32f8d927ab91eeae7eec357f9f0e639be29adfa9",
-          "changed_paths_overlap": false
+      "previous_owner_pull_request": 212,
+      "previous_owner_reviewed_head": "7f6c2ff7731bede3a8b6be128e2900365e71a00e",
+      "received_source_commit": "0e2170c1ff0547c3e3ca1aaec64c1c3d4f03711a",
+      "received_source_tree": "7c00e8324cf345958e2389da5885e8fc2391cbc3",
+      "received_registry_blob": "4420b7d569c0ef3a8da1702e08dba9cc69a2105c",
+      "received_registry_sha256": "96e774c1bc869c2ffbb37e90f1635ba419c740d981867541adf9e9d2a5480bf6",
+      "predecessor_receiving_review_sha256": "047be3d07d2e41613b79e8d66009f15340129dd29480a9d1276aa9af0fbd68f1",
+      "predecessor_receiving_review": {
+        "actual_pr_hook": {
+          "archive_file": "pr212-current-strict-48678970317.zip",
+          "archive_sha256": "e391f3636df796a09695524d5130c94ba1d1214db076a2cc127d8ee807618dbf",
+          "artifact_id": 16471476093,
+          "attempt": 1,
+          "base": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+          "candidate": "04bf22d54a79c2e79eccc0b760ce7548ed342f85",
+          "checks_passed": 44,
+          "checks_total": 44,
+          "failed": [],
+          "head": "7f6c2ff7731bede3a8b6be128e2900365e71a00e",
+          "hook_passed": true,
+          "native_hook_receipt_sha256": "69c3e5cb6ba76f086592c379a8d3f1baafa47a31bcf7bed8e9c18094bfb7c8c0",
+          "privacy_advisory_findings": 5,
+          "privacy_blocking_findings": 0,
+          "receipt_sha256": "dd08dcbdbaf38b2f781a354d5aaaf7324091c1ae3ca3989618829d5b6820cbbb",
+          "replay_commit": "2944f65368936f6ac7330191cdb7bbd474d472db",
+          "run_id": 48678970317,
+          "source_content_sha256": "0ad939fbc07b024e5182fed7c0b431c85f66116ff523ee658560e1421c331f33",
+          "tree": "7c00e8324cf345958e2389da5885e8fc2391cbc3"
         },
-        {
-          "number": 212,
-          "head": "bb127583315d6b022d525f6d2c6a06608bdb0fae",
-          "changed_paths_overlap": false,
-          "package_record_noncanonical": true
+        "assurance": {
+          "attempt": 1,
+          "event": "push",
+          "github_conclusion": "success",
+          "jobs": [
+            {
+              "conclusion": "success",
+              "id": 149629928452,
+              "name": "Release inventory and Grype qualification",
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "id": 149629928460,
+              "name": "CodeQL qualification (rust)",
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "id": 149629928464,
+              "name": "CodeQL qualification (actions)",
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "id": 149629928476,
+              "name": "Workflow security qualification",
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "id": 149629928585,
+              "name": "Universal repository health qualification",
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "id": 149629928603,
+              "name": "CodeQL qualification (python)",
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "id": 149629928926,
+              "name": "Python SAST qualification / OpenGrep SAST (Python)",
+              "status": "completed"
+            }
+          ],
+          "jobs_passed": 7,
+          "jobs_total": 7,
+          "run_id": 48680541927,
+          "source_revision": "0e2170c1ff0547c3e3ca1aaec64c1c3d4f03711a",
+          "status": "passed",
+          "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48680541927"
+        },
+        "interpretation": {
+          "existing_scientific_holds_preserved": true,
+          "n1_freeze_qualified": false,
+          "owner_device_accepted": false,
+          "participant_level_publication_accepted": false,
+          "receiving_code_and_integration_qualified": true,
+          "review_actions": "Read-only GitHub and artifact inspection; no trigger, rerun, comment, merge or repository mutation by this reviewer.",
+          "scientific_admission": false,
+          "scientific_fit_performed_by_this_review": false,
+          "shared_register_handoff_source": "0e2170c1ff0547c3e3ca1aaec64c1c3d4f03711a"
+        },
+        "record_type": "independent_pr212_receiving_review",
+        "recorded_at_utc": "2026-12-11T00:26:44.708421+00:00",
+        "schema_version": 1,
+        "source": {
+          "additional_integration_paths": [
+            "conductor/work-packages.json",
+            "research/qualification/venomics-designs-2026-12-11/integration-handoff-2026-12-11.json"
+          ],
+          "all33_authored_blobs_unchanged": true,
+          "all35blobs_verified": true,
+          "authored_source": "bb127583315d6b022d525f6d2c6a06608bdb0fae",
+          "base": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+          "blob_verification_basis": "The receiving Git tree equals the independently qualified head and tested PR merge tree; all 35 changed path/blob/mode entries are preserved, with no additional paths.",
+          "blobs": [
+            {
+              "blob_sha": "c86275dd2182ea2acd81d4c08088bbe4e7541b2c",
+              "mode": "100644",
+              "path": "_typos.toml"
+            },
+            {
+              "blob_sha": "4420b7d569c0ef3a8da1702e08dba9cc69a2105c",
+              "mode": "100644",
+              "path": "conductor/work-packages.json"
+            },
+            {
+              "blob_sha": "da24a2a51d7705f7a9d2413ed1397dcb7a96336b",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/README.md"
+            },
+            {
+              "blob_sha": "5a16cfa053ce1f63ecc5c37234fe2b6ea9bd88cd",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/evidence-index.json"
+            },
+            {
+              "blob_sha": "c68c3193d08fb7904ac64c55e257cd689dea3e20",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/integration-handoff-2026-12-11.json"
+            },
+            {
+              "blob_sha": "cab124256da01dfe1796efe87807e0f559b355e9",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/integration-verification.json"
+            },
+            {
+              "blob_sha": "005efb042ede7bc54767e19a9936f4faa85b3078",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/joint/README.md"
+            },
+            {
+              "blob_sha": "4a1bf350f2dafec5d651838586c4764b7e0d7bb0",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/joint/qualification.json"
+            },
+            {
+              "blob_sha": "06345a76bce4561f3379800f503f5d85b8af39d1",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/joint/qualify.py"
+            },
+            {
+              "blob_sha": "d7fd413bbfa48a6e6fcb1e0a82788232a137d0c7",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/joint/searches.json"
+            },
+            {
+              "blob_sha": "78b51e007b34acb97c2804d36b83ed19bd85b4b1",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/proposed-work-package.json"
+            },
+            {
+              "blob_sha": "1070e5aa883b6eaf6849367cac8595e4ebb05275",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/review-summary.md"
+            },
+            {
+              "blob_sha": "21166bd4fbaa84e737e4a20898edcd0eb2ff0a2d",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/review-t06.json"
+            },
+            {
+              "blob_sha": "0989e0df70628430644ae6154effe9d4c71b5bce",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/t06/README.md"
+            },
+            {
+              "blob_sha": "be81236f68026a0cea5d563fa71e3afe60ffb66b",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/t06/design-qualification.json"
+            },
+            {
+              "blob_sha": "ebc2608f864be4834b7640806bab46dc01cec15d",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/t06/execution-attempts.json"
+            },
+            {
+              "blob_sha": "4df344b597d7854394f3de85c11c4fa250b2b591",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/t06/n0-searches.json"
+            },
+            {
+              "blob_sha": "1e275d23e37fbfc69684312ee80c7b34d94a9e4b",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/t06/qualify_designs.py"
+            },
+            {
+              "blob_sha": "35c7c42d7cff485193de1b509b479e34e9746c91",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/t06/review-v02-joint.json"
+            },
+            {
+              "blob_sha": "31d17972def1e8118417df9bd533a7d387e5c245",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/t06/source-evidence.json"
+            },
+            {
+              "blob_sha": "aae94100a39c9910bc51bfe9ee39c784f6fab33c",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/v01/README.md"
+            },
+            {
+              "blob_sha": "d4111fc36e209e162faadc8c8727084b02b5cb7d",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/v01/n0-searches.json"
+            },
+            {
+              "blob_sha": "9c3133a5168cc96f435f88e5d2a07019790ed097",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/v01/protocol.json"
+            },
+            {
+              "blob_sha": "0cf82e30c80856802ea5cc0a1b428fc3fd0def8c",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/v01/qualification.json"
+            },
+            {
+              "blob_sha": "1c98379fdbbab12a2fde2787884b5982a9890287",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/v01/qualify.py"
+            },
+            {
+              "blob_sha": "746cb5b90283516076393b3bda9b59668d43b9b0",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/v01/review-joint.json"
+            },
+            {
+              "blob_sha": "256e4f9f1260087df92d1cac43cb3405bf853b28",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/v02/README.md"
+            },
+            {
+              "blob_sha": "34fed447fabcb61ec0aeabc54fa5ba0d4dabdb45",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/v02/n0-search.json"
+            },
+            {
+              "blob_sha": "99937d152a7384c4802f0f0042d0cfb5ba310a21",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/v02/qualification.json"
+            },
+            {
+              "blob_sha": "09baab06dc74d3c4dcca18a708c5872d75fcd36a",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/v02/qualify.py"
+            },
+            {
+              "blob_sha": "9bce3d2ea9fc25f2488c2f6298c600b73e85d511",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/v02/review-v01.json"
+            },
+            {
+              "blob_sha": "7aa3370ab9a5881387de7a9c10b25b9dc67b207f",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/v02/units.json"
+            },
+            {
+              "blob_sha": "a499ddc0f06f39b2ca09784a62eb574a3c5c518b",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/verification-after-attempt1.json"
+            },
+            {
+              "blob_sha": "d5aa5aed30e8db120a9cfc0844daed35944611f1",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/verification-after.json"
+            },
+            {
+              "blob_sha": "9751c9a4c8565daf2f9e0510c14bbc41249a9162",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/verification-baseline.json"
+            }
+          ],
+          "changed_paths": 35,
+          "head": "7f6c2ff7731bede3a8b6be128e2900365e71a00e",
+          "main_at_observation": "0e2170c1ff0547c3e3ca1aaec64c1c3d4f03711a",
+          "merge": "0e2170c1ff0547c3e3ca1aaec64c1c3d4f03711a",
+          "merged_at": "2026-12-11T00:19:28Z",
+          "parents": [
+            "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+            "7f6c2ff7731bede3a8b6be128e2900365e71a00e"
+          ],
+          "pull_request": 212,
+          "repository": "edithatogo/rare-venomics",
+          "tree": "7c00e8324cf345958e2389da5885e8fc2391cbc3"
+        },
+        "status": "passed",
+        "strict": {
+          "archive_file": "pr212-receiving-strict-48680541337.zip",
+          "archive_sha256": "d2738e0625fc2f3b08c9095000b281ef6587599e7e5706aa6d3ddd6275339fa0",
+          "artifact_bytes": 301901,
+          "artifact_id": 16472430275,
+          "attempt": 1,
+          "checks_passed": 44,
+          "checks_total": 44,
+          "dirty_paths": [],
+          "event": "push",
+          "failed": [],
+          "github_conclusion": "success",
+          "receipt_sha256": "863d0ebe7f2af83b693473f60cb7beb96cd387f292ea726134877d0e02c36d2f",
+          "run_id": 48680541337,
+          "source_content_sha256": "0ad939fbc07b024e5182fed7c0b431c85f66116ff523ee658560e1421c331f33",
+          "source_revision": "0e2170c1ff0547c3e3ca1aaec64c1c3d4f03711a",
+          "status": "passed",
+          "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48680541337",
+          "verification_scope": "full"
         }
+      },
+      "preceding_assurance_handoff": {
+        "path": "research/qualification/venomics-designs-2026-12-11/integration-handoff-2026-12-11.json",
+        "sha256": "72ceea65835b0a8171aa7e3f3fc0acc2a763ad6dafaa135643f2f8252219c288",
+        "preserved_unchanged": true,
+        "interpretation": "The received PR212 record supersedes the earlier in-progress publication observation and preserves the completed bounded PR211 metadata publication, immutable readback and attestation evidence. Wider assurance conditions remain open."
+      },
+      "serial_order": [
+        "WP-ASSURANCE-01",
+        "WP-VENOMICS-DESIGNS-01",
+        "WP-COLAB-R-01"
       ],
-      "policy_basis": "Conductor workflow section 5 releases corresponding reservations while keeping unresolved scope reserved; mirrors the preceding resource-to-assurance register-only handoff.",
-      "full_assurance_package_acceptance_claimed": false
+      "previous_owner_status_preserved": "review",
+      "only_previous_owner_reservation_released": "conductor/work-packages.json",
+      "assurance_record_preserved_exactly": true,
+      "received_nonregister_paths_preserved": 34,
+      "scientific_readiness_modified": false,
+      "retained_overlap_disposition": {
+        "prior_r_head": "9c33a90066885e4a80e928a685ef4b580d03f2f5",
+        "other_head": "7f6c2ff7731bede3a8b6be128e2900365e71a00e",
+        "overlapping_path": "conductor/work-packages.json",
+        "status": "resolved_by_documented_serial_handoff_and_verified_receiving",
+        "sequence": "PR213 was held as an isolated draft and explicitly yielded its candidate registry turn. PR212 then merged through the ordinary protected route; its exact main receiving evidence was verified before this onward transfer. The earlier conflict check remains a failed historical observation, not a zero-conflict claim."
+      },
+      "policy_basis": "Conductor workflow section 5 permits corresponding reservation release after source-bound receiving while keeping unresolved scope reserved. Preserve all preceding records; transfer only this shared administrative path.",
+      "full_designs_or_assurance_package_closure_claimed": false
     },
-    "integration_base": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+    "integration_base": "0e2170c1ff0547c3e3ca1aaec64c1c3d4f03711a",
     "status": "review",
     "contributor_history": [
       {
@@ -122,7 +419,68 @@
       }
     ],
     "id": "WP-COLAB-R-01",
-    "pull_request": 213
+    "pull_request": 213,
+    "registry_handoff_history": [
+      {
+        "status": "superseded_preparation_snapshot",
+        "source_head": "9c33a90066885e4a80e928a685ef4b580d03f2f5",
+        "evidence_sha256": "a57f8d92003ac26c7661bb8003b907b5b83f46f1b6728a74b06779e8731186ec",
+        "record": {
+          "status": "source_bound_serial_registry_transfer",
+          "path": "conductor/work-packages.json",
+          "previous_owner_package": "WP-ASSURANCE-01",
+          "current_owner_package": "WP-COLAB-R-01",
+          "previous_owner_pull_request": 211,
+          "previous_owner_reviewed_head": "9b51ca750c2dbf176dd8970f0e2cf27e8d425286",
+          "received_source_commit": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+          "received_source_tree": "b6485a3c92525b23dfa24cd2892586999c2cabb8",
+          "received_registry_blob": "2f55d3799430023ba59cf5b152b69eb4bd7ddd71",
+          "received_registry_sha256": "4149a7cbde5e8d37b7c7a71fe3996bee193e1d38e8700d6f19f186741cb50274",
+          "receiving_strict": {
+            "run_id": 48676373654,
+            "event": "push",
+            "status": "passed",
+            "source_commit": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523"
+          },
+          "receiving_assurance": {
+            "run_id": 48676374386,
+            "status": "passed",
+            "scope": "Actual current-source repository assurance checks including Rust CodeQL; not Hub publication or external account proof."
+          },
+          "publication_observation": {
+            "run_id": 48676373583,
+            "observed_status": "in_progress",
+            "publish_job_id": 149615376841,
+            "publish_job_conclusion": "skipped",
+            "metadata_publication_accepted": false
+          },
+          "assurance_package_status_preserved": "active",
+          "only_assurance_reservation_released": "conductor/work-packages.json",
+          "assurance_unresolved_scope_preserved": [
+            "actual metadata publication and immutable readback",
+            "release attestation and independent positive/negative verification",
+            "dated provider scan gaps unless superseded by verified evidence",
+            "unobserved account MFA, effective collaborator access and recovery readiness",
+            "source rights, scientific admission and independent numerical qualification"
+          ],
+          "open_pr_snapshot": [
+            {
+              "number": 188,
+              "head": "32f8d927ab91eeae7eec357f9f0e639be29adfa9",
+              "changed_paths_overlap": false
+            },
+            {
+              "number": 212,
+              "head": "bb127583315d6b022d525f6d2c6a06608bdb0fae",
+              "changed_paths_overlap": false,
+              "package_record_noncanonical": true
+            }
+          ],
+          "policy_basis": "Conductor workflow section 5 releases corresponding reservations while keeping unresolved scope reserved; mirrors the preceding resource-to-assurance register-only handoff.",
+          "full_assurance_package_acceptance_claimed": false
+        }
+      }
+    ]
   },
   "previous_resource_acceptance": {
     "historical_snapshot": "research/qualification/colab-resources-2026-12-11.json",
@@ -1034,6 +1392,49 @@
       ],
       "findings": [],
       "remaining_boundary": "Actual Colab evidence and final candidate integration still require review; this snapshot is not consumer receiving or manual acceptance."
+    },
+    "current_base_refresh": {
+      "status": "prepared_for_independent_current_base_review",
+      "integration_base": "0e2170c1ff0547c3e3ca1aaec64c1c3d4f03711a",
+      "prior_consumer_head": "9c33a90066885e4a80e928a685ef4b580d03f2f5",
+      "prior_consumer_tree": "90f24957bd22c0f9a45e61071fd31bb81f7fd75e",
+      "ordinary_merge_parent_preserved": true,
+      "all_received_nonregister_paths_preserved": 34,
+      "producer_and_colab_evidence_unchanged": true,
+      "workflow_bytes_unchanged_from_reviewed_candidate": true,
+      "earlier_independent_review_boundary": "The independent_review record below describes the earlier source snapshot. The refreshed register, evidence and documentation require their own review, recorded in PR213 before integration.",
+      "receiving_boundary": "The prior successful consumer checks do not qualify this refreshed tree. Its actual installed-hook/current-base checks, receiving-main verification and six-suite manual preflight remain required."
+    },
+    "prior_candidate_checks": {
+      "status": "passed_superseded_by_base_refresh",
+      "head": "9c33a90066885e4a80e928a685ef4b580d03f2f5",
+      "base": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+      "tree": "90f24957bd22c0f9a45e61071fd31bb81f7fd75e",
+      "strict_run_id": 48679523672,
+      "assurance_run_id": 48679524199,
+      "fair_run_id": 48679523698,
+      "artifact_id": 16471808179,
+      "artifact_archive_sha256": "ff99fc42380e1bab08c137851e3a471aff1496edcab85a16ba0d23966c449c08",
+      "receipt_sha256": "701fa002f6b025cc2494f73fea6903a334d1cd44f3a5192f25c4095588b117b9",
+      "source_content_sha256": "5aeeb27929bd41e25ed4db1958f1cdb1794a2fde086c625c9d6aa24d4b63999d",
+      "checks_passed": 44,
+      "checks_total": 44,
+      "failed_checks": [],
+      "native_hook_passed": true,
+      "native_hook_receipt_sha256": "6f8b735d38e64d5cddcd4c95b5a75ee0e4855cc2517c3a0f6473e6c378edb4f2",
+      "tested_merge": "66efbde65620e6d8dd2aed62ebfc686f286d017d",
+      "replay_commit": "55d24f19294c83c8866923686046ec48f13628ab",
+      "retained_repair": {
+        "failure_run_id": 48679058198,
+        "failure_job_id": 149624741344,
+        "failure": "Markdown MD013 line lengths in the consumer documentation",
+        "repair_head": "9c33a90066885e4a80e928a685ef4b580d03f2f5",
+        "local_markdownlint_cli2": "0.23.2",
+        "local_markdownlint": "0.41.1",
+        "local_result": "passed",
+        "independent_semantic_delta_review": "passed",
+        "superseded_strict_attempts": "Cancelled attempts retain incomplete receipts and provide no completed-hook acceptance."
+      }
     }
   },
   "remaining_acceptance": [
