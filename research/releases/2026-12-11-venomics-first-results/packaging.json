@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "operation": "lossless_gzip_transport",
+  "date": "2026-12-11",
+  "python": "3.12.16",
+  "source_artifact": {
+    "repository": "edithatogo/rare-venomics",
+    "run_id": 48696921838,
+    "artifact_id": 16479199845,
+    "source_revision": "17750903c36273f475dd6110828d04b346dcd98e",
+    "archive_size_bytes": 5433357,
+    "archive_sha256": "9491365e656764644fd8b6ad7938d7d28f77826190c469f07a4993571d9f4c5c"
+  },
+  "execution_receipt_unchanged": true,
+  "original_t06_receipt_unchanged": true,
+  "objects": [
+    {
+      "original_path": "t06/excluded-features.csv",
+      "original_size_bytes": 1985043,
+      "original_sha256": "fc7f3f9624dff50d0d84964c40a1f17af40eef5a5d6c5861388a3c14798bc1b5",
+      "original_rows": 38269,
+      "compressed_path": "t06/excluded-features.csv.gz",
+      "compressed_size_bytes": 295654,
+      "compressed_sha256": "46dcf0eecd44be6cb5c07e66701dc9eb3ff22594a9a0bf37c6f1ac9fffad4235",
+      "round_trip_equal": true,
+      "gzip_mtime": 0,
+      "gzip_original_filename": ""
+    },
+    {
+      "original_path": "t06/feature-response.csv",
+      "original_size_bytes": 12266170,
+      "original_sha256": "7df6111b0a47427cf42689a2db63ed971e064f524006b473c96e1b0c0ffe7d81",
+      "original_rows": 62228,
+      "compressed_path": "t06/feature-response.csv.gz",
+      "compressed_size_bytes": 5134805,
+      "compressed_sha256": "3a31b65046c13329acf2048d69cc3d69c5ae7ae0ffc32f35a2f74287f532dfdf",
+      "round_trip_equal": true,
+      "gzip_mtime": 0,
+      "gzip_original_filename": ""
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "gate": "N2",
+  "date": "2026-12-11",
+  "timezone": "Australia/Brisbane",
+  "recorded_at_utc": "2026-12-11T02:41:43.137840+00:00",
+  "scope": "Bounded post-execution refresh of the frozen GSE287744 finite-deposit benchmark question; no new analysis family.",
+  "queries": [
+    {
+      "provider": "web system1",
+      "query": "\"GSE287744\""
+    },
+    {
+      "provider": "web system1",
+      "query": "\"GSE287744\" donor robustness reproducibility"
+    },
+    {
+      "provider": "web system1",
+      "query": "site:biorxiv.org \"GSE287744\" OR (\"Mojave\" \"neural stem\")"
+    },
+    {
+      "provider": "web system1",
+      "query": "site:medrxiv.org \"GSE287744\" OR (\"Mojave\" \"neural stem\")"
+    }
+  ],
+  "retrieved_primary_sources": [
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11940042/",
+      "reference": "turn678645462search0",
+      "doi": "10.3390/biom15030381",
+      "pmid": "40149917",
+      "role": "Original study; same deposited measurements, already analysed and published."
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40149917/",
+      "reference": "turn678645462search1",
+      "publication_date": "2025-03-06",
+      "role": "Original publication identity."
+    },
+    {
+      "url": "https://www.mdpi.com/2218-273X/15/3/381/xml",
+      "reference": "turn678645462search2",
+      "role": "Publisher record and data-accession declaration."
+    },
+    {
+      "url": "https://www.strand-ngs.com/FAQ",
+      "reference": "turn678645462view0",
+      "role": "Vendor documents proportional handling of multimapping reads; supports preserving fractional allocated quantities, but does not prove the exact v4.1 settings used in this experiment."
+    },
+    {
+      "url": "https://www.mdpi.com/journal/toxins/about",
+      "reference": "turn678645462view1",
+      "role": "Scope includes toxinology, animal toxins and reproducible computational detail; a possible combined-report venue, not an acceptance or submission decision."
+    }
+  ],
+  "secondary_result_disposition": "A secondary dataset listing pointing to the same accession was returned; it is not treated as an independent dataset or primary technical evidence.",
+  "direct_api_refresh": [
+    {
+      "type": "accession",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22GSE287744%22&format=json&pageSize=100",
+      "retrieved_at_utc": "2026-12-11T02:37:16.876294+00:00",
+      "error": "The read operation timed out"
+    },
+    {
+      "type": "repository",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE287744&targ=self&form=text&view=full",
+      "retrieved_at_utc": "2026-12-11T02:37:16.877851+00:00",
+      "bytes": 5465,
+      "sha256": "026ce11d577041c91baa6662d8dbaa0615ffc52915d6d56571355598af9be5b0",
+      "selected_metadata": [
+        "^SERIES = GSE287744",
+        "!Series_status = Public on Apr 02 2025",
+        "!Series_last_update_date = Apr 02 2025",
+        "!Series_pubmed_id = 40149917"
+      ]
+    }
+  ],
+  "search_limitations": [
+    "The EuropePMC exact-accession API request timed out; this is not a zero-hit result.",
+    "Web search results do not establish exhaustive coverage of literature or preprints.",
+    "No distinct relevant preprint or independent exact-question reanalysis was identified among the returned results; absence is not established globally."
+  ],
+  "repository_refresh": "The current GEO series response is 5,465 bytes and SHA256 026ce11d577041c91baa6662d8dbaa0615ffc52915d6d56571355598af9be5b0, identical to the frozen series metadata; public and last-update dates remain 2025-04-02.",
+  "novelty_decision": "Retain as a secondary reproducibility benchmark and combine with the wider cross-stream evidence. The increment is complete-family donor heterogeneity and omission sensitivity, not a new biological response discovery.",
+  "journal_decision": "Toxins remains only a conditional scope match for a combined contribution. No standalone T06 paper, manuscript submission, N3 decision, fee commitment or editorial approval is selected."
+}

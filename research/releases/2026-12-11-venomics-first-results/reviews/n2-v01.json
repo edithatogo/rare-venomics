@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "gate": "N2",
+  "date_local": "2026-12-11",
+  "timezone": "Australia/Brisbane",
+  "recorded_at_utc": "2026-12-11T02:31:38.855882+00:00",
+  "reviewer": "/root/bothrops_results",
+  "independence": "Reviewer did not author the V01 consumer or its N1. Independently qualified the method before execution; this review independently reconstructs the actual clinical and published-aggregate results without importing that consumer or its qualification module.",
+  "decision": "accepted_for_bounded_aggregate_publication",
+  "acceptance_scope": "Exact reviewed V01 output as finite patient ascertainment plus a separate Australian aggregate benchmark, with the nonblocking suppression-count wording clarification retained below. No clinical causal, treatment, recovery, population, diagnostic-validation or species-specific inference.",
+  "binding": {
+    "execution_source_revision": "17750903c36273f475dd6110828d04b346dcd98e",
+    "immutable_n1_revision": "ffc248ac7bd32b1d33c54a4e9ee85fe1ad3738d3",
+    "source_hub_revision": "5d6bc611a16e39b061c670f60611a05a3b187afe",
+    "run_id": 48696921838,
+    "artifact_id": 16479199845,
+    "artifact_zip_size_bytes": 5433357,
+    "artifact_zip_sha256": "9491365e656764644fd8b6ad7938d7d28f77826190c469f07a4993571d9f4c5c",
+    "execution_sha256": "56e20128bfddb78c4b8424d409af80f65461e7b83028fe3a530072afc52752c8",
+    "freeze_sha256": "0e27a53c9466e114618d4c80fed246c1d04dec0ac771f14a15e20812bcf3f98a",
+    "output_relative_path": "v01/results.json",
+    "output_size_bytes": 25453,
+    "output_sha256": "9015d19bc0749ce5db4a02915fe3973ea16d481e4c46ae6b7304f58b49d6b4ec",
+    "protocol_sha256": "f6069678daec2396e5d8259962fb798bf928c55118edd93c0770bb9673361b5e",
+    "consumer_sha256": "944860b91f47516a9d41fd7d485fff81ea1b7426c5ffc0943c2a7019c64324e2",
+    "qualified_reader_sha256": "0499c2887f090dee98ac91c241188840e8f7918d8eba872d25eaab043b2abaeb",
+    "source_manifest_sha256": "0405a864a5fd282011dbbc5d1f9bd3625bb1fcc20cd180d50d06d75405f8b29e",
+    "aihw_projection_sha256": "65e5d6a91dd70324223b734247a98312a46554a348d69df8806a22be19a8b349",
+    "previous_independent_method_review_sha256": "fa34a3269eacb344f32ca5aff60491ab88ba7ac39f5bb446db8c21bebbf1573e",
+    "independent_oracle_source_sha256": "cc3ceabe1d36fd300c9b057c31c729330ef0bd2b012784b6705f1a3eee1c205e",
+    "independent_oracle_receipt_sha256": "0d7e9a074e453be7fb2cf4fea7294fe9dd58398eccd24c91c23bdccd5da3b3aa"
+  },
+  "verification": {
+    "source_originals_all_size_and_sha256_verified": 13,
+    "archive_sha256_size_crc_unique_members_verified": true,
+    "output_and_execution_bytes_equal_archive_members": true,
+    "original_source_scripts_executed": false,
+    "production_consumer_imported_by_oracle": false,
+    "clinical_oracle": "Read original combined.csv and labs.csv; identify unique admission units; use datetime/timedelta intervals and independent Decimal interval truth sets, preserving unavailable observations; reconstruct all five availability windows, both complete primary state/category families, 5x5 and paired 4x4 composite transitions, and all three 4x4 marker transition families.",
+    "clinical_families_complete_and_equal": true,
+    "patient_rows": 116,
+    "laboratory_rows": 14589,
+    "first_day_selected_measurement_keys": 398,
+    "inpatient_selected_measurement_keys": 903,
+    "first_day_selected_measurements_are_subset_of_inpatient": true,
+    "all_transition_margins_match_primary_categories": true,
+    "paired_denominators": {
+      "composite": 108,
+      "FIB": 115,
+      "INR": 115,
+      "DD": 108
+    },
+    "positive_marker_states_lost_in_nested_window": 0,
+    "selected_marker_records_after_discharge_excluded": 3,
+    "selected_inpatient_censoring_counts": {
+      "DD:none": 291,
+      "FIB:left": 37,
+      "FIB:none": 269,
+      "INR:none": 289,
+      "INR:right": 17
+    },
+    "selected_measurements_interval_indeterminate": 0,
+    "actual_exact_window_or_discharge_boundary_events": 0,
+    "boundary_verification_limit": "The real selected observations do not lie exactly at the frozen window or discharge boundaries. Equality cases remain covered by the immutable pre-execution independent synthetic review; no claim that real data alone tested them.",
+    "all_168_published_Australian_numeric_or_suppressed_or_blank_literals_match": true,
+    "Australian_frozen_rows": {
+      "Table6": 12,
+      "Table7": 12,
+      "Table9": 4
+    },
+    "AVIP_denominator_audit": "Independently sum named state/remoteness rows, sex counts across the six age rows, and all eight Table 4 snake categories; all counts, residuals and arithmetic percentages match.",
+    "source_rate_values_preserved": true,
+    "suppressed_values_reconstructed": false,
+    "patient_identifier_scalar_matches": 0,
+    "sample_identifier_scalar_matches": 0,
+    "individual_timestamp_scalar_matches": 0,
+    "new_patient_labelled_tables_written": false
+  },
+  "actual_clinical_results": {
+    "primary_categories_order": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "unassessable"
+    ],
+    "first_24h_categories": [
+      62,
+      25,
+      11,
+      10,
+      8
+    ],
+    "inpatient_categories": [
+      56,
+      18,
+      20,
+      18,
+      4
+    ],
+    "first_24h_all_three_evaluable": 108,
+    "inpatient_all_three_evaluable": 112,
+    "paired_evaluable_flag_count_change": {
+      "increased": 23,
+      "same": 85,
+      "decreased": 0,
+      "denominator": 108
+    },
+    "paired_evaluable_additional_flags_percent": 21.296296296296298,
+    "same_paired_evaluable_any_flag": {
+      "first_24h": 46,
+      "inpatient": 54,
+      "denominator": 108,
+      "additional_from_zero_flags": 8
+    },
+    "marker_negative_to_positive": {
+      "FIB": 19,
+      "INR": 8,
+      "DD": 7
+    },
+    "first_day_unassessable_transitions": {
+      "to_0": 2,
+      "to_1": 1,
+      "to_2": 1,
+      "to_3": 0,
+      "remain_unassessable": 4
+    },
+    "later_window_all_three_numeric_present": {
+      "24_48h": 44,
+      "48_72h": 36,
+      "72_168h": 41
+    },
+    "later_window_still_inpatient_at_start": {
+      "24_48h": 110,
+      "48_72h": 92,
+      "72_168h": 66
+    },
+    "nulls_and_absences": "Zero paired flag-count decreases and zero positive-marker losses are required consequences of cumulative nested ascertainment. No selected measurement is interval-indeterminate in these actual files; missing D-dimer still leaves four people unassessable. No formal hypothesis test or population uncertainty interval was fitted.",
+    "incremental_meaning": "The new first-day comparison quantifies how the recorded ascertainment window changes finite patient summaries: 23 of the same 108 evaluable patients gain one or more flags, and 8 move from no flags to at least one. This does not separate additional testing from evolving biology."
+  },
+  "actual_Australian_results": {
+    "AIHW_year": "2021-22",
+    "administrative_venomous_case_total": 2887,
+    "bee_allergy_administrative_cases": 1072,
+    "poisoning_or_toxic_effect_cases": 2173,
+    "independent_stream": "Published hospitalisation/separation aggregates are not patient-level Chinese data and are not linked or pooled with them.",
+    "AVIP_years": [
+      2002,
+      2020
+    ],
+    "AVIP_overall_total": 10763,
+    "AVIP_state_sum": 10622,
+    "AVIP_remoteness_sum": 10597,
+    "AVIP_coded_case_sum": 10291,
+    "AVIP_antivenom_administrative_count": 1184,
+    "AVIP_denominators_for_that_count": {
+      "overall": 10763,
+      "coded_cases_A": 10291,
+      "toxic_effect_B": 4529
+    },
+    "residuals_treated_as_missing_people": false,
+    "population_rates_reestimated": false,
+    "benchmark_value": "The same antivenom-administration count gives 11.0%, 11.5% or 26.1% under three published denominators. These arithmetic distinctions are a denominator audit, not a treatment effect. The administrative venomous subtotal includes bee allergy and is not a confirmed toxic-envenomation count.",
+    "source_conflicts_preserved": "AIHW workbook 2887 vs narrative 2867 and poisoning/toxic-effect 2173 vs narrative 2293 remain unresolved source discrepancies. AVIP Table 3 rate-caption/count-column mismatch remains explicit."
+  },
+  "findings": [
+    {
+      "severity": "nonblocking_reporting_clarification",
+      "field": "australia.selected_table_suppression_cells",
+      "observed": 25,
+      "meaning": "Counts suppressed literals across the three entire selected source sheets, not just the selected result rows. Seven suppressed literals occur in the retained result rows. All are copied unchanged; none are reconstructed.",
+      "disposition": "Explain this distinction in N2/result prose. Preserve the executed output bytes."
+    }
+  ],
+  "strongest_alternative": {
+    "clinical": "Informative testing frequency, length of inpatient observation, discharge selection, and source collection-versus-receipt timestamp semantics can explain the difference in cumulative flags. Patient-specific date shifting preserves within-person intervals but cannot establish real calendar comparisons. This analysis does not estimate untreated progression or separate those mechanisms.",
+    "Australian": "Different administrative inclusion rules, injury types, hospital-episode definitions, years and denominators account for apparent discrepancies. They are not additional independent cohorts, direct measures of unique people, or proof that suppressed/unexplained cells can be recovered."
+  },
+  "attempted_falsification": [
+    "Rebuilt all clinical categories using independent interval truth sets and exact timedelta windows; every recorded family and denominator matched.",
+    "Checked that every first-day selected sample/analyte key is in the inpatient set; examined all positive-marker transitions and composite margins; no contradiction.",
+    "Verified 37 left-censored FIB and 17 right-censored INR measurements under closed-bound conservative rules; no threshold substitution or interval-indeterminate real record changed the result.",
+    "Reconstructed all declared Australian row sets and all 168 supplied cells, including blank/suppression/zero distinctions; excluded child rows from the parent partition.",
+    "Recomputed AVIP from named rows and component sums rather than the production index selections; denominators and residuals matched.",
+    "Compared exact source patient/sample identifiers and individual timestamps with output scalar strings; no matches."
+  ],
+  "N2_novelty": {
+    "decision": "narrow_descriptive_and_benchmark_only",
+    "original_measured_data": "The China v2 release contains 116 patient/admission units including the original 68; there is no new recruitment or independent validation cohort. The Australian cells are already-published aggregate NHMD evidence.",
+    "original_derived_results": "The source README already reports the inpatient 0/1/2/3/unassessable category counts 56/18/20/18/4. N1 disclosed those counts. The Australian marginals and qualified denominator discrepancies also predate this execution.",
+    "actually_achieved": "A reproducible complete patient-weighted first 24 hours to-cumulative-inpatient comparison with all missingness and transition denominators, plus a reproducible Australian definition/denominator benchmark.",
+    "not_achieved": [
+      "new cohort discovery",
+      "independent clinical validation",
+      "confirmed VICC incidence",
+      "new biological mechanism",
+      "antivenom effect",
+      "recovery trajectory",
+      "new Australian trend"
+    ],
+    "search_refresh_scope": "Repeated exact China DOI/repository and Gansu-preprint queries plus the existing coagulation-ascertainment/missingness method question after real execution. No new source acquisition, author contact or analytic family expansion.",
+    "search_batches": [
+      {
+        "engine": "system1_search_query",
+        "recency_days": 30,
+        "queries": [
+          "\"s41597-026-08250-8\" coagulation reanalysis",
+          "\"North-West China\" snakebite \"24753265\"",
+          "snakebite \"Gansu\" longitudinal coagulation site:medrxiv.org OR site:biorxiv.org"
+        ],
+        "response_sha256": "876177098be023e5ee5f30f7a85d200b3aec10fb9d6c377cd0983ffccc09b2a7",
+        "outcome": "Returned unrelated Gansu/COVID and other preprints, not an exact-source reuse; excluded. No complete per-query count was supplied."
+      },
+      {
+        "engine": "system2_search_query",
+        "queries": [
+          {
+            "q": "\"snakebite\" \"coagulation\" \"ascertainment\" repeated measurement missingness",
+            "domains": [
+              "pubmed.ncbi.nlm.nih.gov",
+              "pmc.ncbi.nlm.nih.gov",
+              "journals.plos.org"
+            ]
+          },
+          {
+            "q": "\"s41597-026-08250-8\"",
+            "domains": [
+              "nature.com"
+            ]
+          },
+          {
+            "q": "\"24753265\" snakebite",
+            "domains": [
+              "zenodo.org"
+            ]
+          }
+        ],
+        "response_sha256": "9220f76a4abd5629e499b03223b2a0dd6868af5e62bce2f45ea645259b10c039",
+        "material_primary_source": {
+          "url": "https://www.nature.com/articles/s41597-026-08250-8",
+          "ref": "turn352725708search0",
+          "published": "2026-09-04",
+          "finding": "Original68-person data descriptor with longitudinal/treatment reuse already proposed; does not turn116-source reuse into new recruitment."
+        },
+        "screening": "Returned reviews and unrelated clinical studies were not used as primary evidence or admitted as new data. No exact additional 116-patient first-day reanalysis surfaced in this bounded returned set."
+      }
+    ],
+    "search_limit": "Search engine returns are incomplete and can miss the newer version-specific repository record. No claim that all reuse or preprints are absent. The acceptance rests on exact-source reproducibility and explicitly narrow incremental/benchmark scope, not a claim of being first.",
+    "closest_context_retained": [
+      "10.1038/s41597-026-08250-8",
+      "10.5281/zenodo.24753265",
+      "10.1371/journal.pntd.0013763",
+      "10.1371/journal.pntd.0014897",
+      "AIHW Contact with animals report"
+    ],
+    "journal_and_priority": "Retain as a component of the wider toxinology methods/data-reuse programme. Clinical Toxicology remains only a provisional subject-fit candidate; these results do not establish a standalone novel cohort or treatment paper. Recheck journal scope, article type and policies at N3 if submission is pursued. Stop expanding this descriptive question after complete publication; any causal, recovery or cross-cohort study needs a separate justified design and N1."
+  },
+  "publication_boundary": "Only the reviewed aggregate output and review/provenance are eligible. No patient/sample keys, shifted individual timestamps, event rows or participant-derived flag tables were written into this review. Wider V01/V02/T06 pipeline holds are unchanged."
+}

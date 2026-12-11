@@ -196,7 +196,7 @@ Prerequisites: `T00.context`, `T00.hosted_ci`.
 
 ## `T06.host_response_results`
 
-Recorded status: planned.
+Recorded status: complete.
 
 Prerequisites: `T06.host_response_admission`.
 
@@ -317,7 +317,7 @@ Prerequisites: `T00.hosted_ci`, `V01.institutional`.
 
 ## `V01.aggregate_results`
 
-Recorded status: planned.
+Recorded status: complete.
 
 Prerequisites: `V01.aggregate_admission`.
 
@@ -384,7 +384,7 @@ Prerequisites: `T00.context`.
 
 ## `V01.results`
 
-Recorded status: planned.
+Recorded status: complete.
 
 Prerequisites: `V01.n1_admission`.
 
@@ -414,13 +414,13 @@ Prerequisites: `T00.hosted_ci`, `V02.animal_evidence`.
 
 ## `V02.animal_results`
 
-Recorded status: planned.
+Recorded status: complete.
 
 Prerequisites: `V02.animal_n1_admission`.
 
 ## `V02.results`
 
-Recorded status: planned.
+Recorded status: complete.
 
 Prerequisites: `V01.results`, `V02.animal_evidence`.
 

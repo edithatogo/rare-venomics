@@ -339,11 +339,11 @@
     },
     {
       "id": "V01.results",
-      "status": "planned",
+      "status": "complete",
       "requires": [
         "V01.n1_admission"
       ],
-      "scope": "Execute frozen admitted clinical comparison only; full analysis family, uncertainty, nulls, incremental information and N2. T06 remains conditional cross-stream bridge."
+      "scope": "Selected frozen first results actually executed by hosted run 48696921838 on received source 17750903c36273f475dd6110828d04b346dcd98e. Complete 116-patient relative-admission flag/availability/transition families independently reconstructed; 23/108 paired-evaluable patients gain recorded flags with extended cumulative ascertainment, without a recovery or treatment-effect claim. The same V01-owned 14-pair Bothrops pilot has 13 exact comparisons and all omission families, with none Holm-significant. N2 and exact output/review bindings: research/releases/2026-12-11-venomics-first-results/N2.json. Publication is separately verified by the trusted publisher; eAtlas and other unselected clinical sources remain open."
     },
     {
       "id": "V01.hf_metadata",
@@ -372,12 +372,12 @@
     },
     {
       "id": "V02.results",
-      "status": "planned",
+      "status": "complete",
       "requires": [
         "V02.animal_evidence",
         "V01.results"
       ],
-      "scope": "Record the animal/venom contribution to the same identified V01-owned question, frozen inputs and single results receipt. Its V01 N1 contract must include applicable animal-input and method qualification; an unrelated V01 result does not satisfy this milestone. Retain full analysis family, uncertainty, nulls, incremental information and N2. No second study count, duplicate release, automatic model, prospective collection or submission."
+      "scope": "Animal contribution to the same single V01-owned 14-pair Bothrops pilot actually executed in run 48696921838. All 13 exact associations, 3003 allocations, Holm family and all14 omission families independently reproduced; none meets the adjusted threshold. This benchmark reuses the original study, without a second study count, independent validation, causal claim or additional release. Shared N2/output/review bindings: research/releases/2026-12-11-venomics-first-results/N2.json."
     },
     {
       "id": "V01.model_reference",
@@ -442,7 +442,7 @@
         "T00.context",
         "T00.strict_code"
       ],
-      "scope": "Issue #117: bulk acquisition/profile (#127\u2013128) and exact corpus fidelity (#129) received, 15 pinned tables and 107328 matched rows. Qualify shared aggregate native replay across simple reference rows with explicit source identity; existing CYP3A5 single-call scope unchanged, literal-only records held. 8 December primary CPIC-specific licensing review establishes CC0 for the 15 exactly identified CPIC-curated workbooks; id 1405723 remains excluded for unresolved source identity. All 15 selected originals have now been published and verified at 8b5a7171c01bce155bcdcdfb62f2c034dd55fd6e by run 47918835046; source-preservation success does not close reference/method qualification. Broader ClinPGx/PharmVar rights/version qualification remains source-specific and open. No clinical inference or expanded mapping claim."
+      "scope": "Issue #117: bulk acquisition/profile (#127–128) and exact corpus fidelity (#129) received, 15 pinned tables and 107328 matched rows. Qualify shared aggregate native replay across simple reference rows with explicit source identity; existing CYP3A5 single-call scope unchanged, literal-only records held. 8 December primary CPIC-specific licensing review establishes CC0 for the 15 exactly identified CPIC-curated workbooks; id 1405723 remains excluded for unresolved source identity. All 15 selected originals have now been published and verified at 8b5a7171c01bce155bcdcdfb62f2c034dd55fd6e by run 47918835046; source-preservation success does not close reference/method qualification. Broader ClinPGx/PharmVar rights/version qualification remains source-specific and open. No clinical inference or expanded mapping claim."
     },
     {
       "id": "T06.toxicology_sources",
@@ -556,11 +556,11 @@
     },
     {
       "id": "V01.aggregate_results",
-      "status": "planned",
+      "status": "complete",
       "requires": [
         "V01.aggregate_admission"
       ],
-      "scope": "Execute the frozen admitted public-aggregate analysis and N2, retaining uncertainty, suppression, nulls and complete families. Do not treat administrative hospital separations as distinct people or infer individual clinical effects."
+      "scope": "Selected frozen AIHW 2021-22 Tables 6, 7 and 9 and separate AVIP denominator audits actually executed in run 48696921838 and independently reconstructed. All 168 output cell literals, suppression, incompatible totals and administrative definitions are retained; whole-selected-sheet suppression count25 is distinguished from seven suppressed output cells. No unique-person count, community incidence, local CHHHS estimate or suppressed-cell reconstruction. N2/output/review bindings: research/releases/2026-12-11-venomics-first-results/N2.json. Broader Australian microdata work remains separate."
     },
     {
       "id": "V02.animal_n1_admission",
@@ -573,11 +573,11 @@
     },
     {
       "id": "V02.animal_results",
-      "status": "planned",
+      "status": "complete",
       "requires": [
         "V02.animal_n1_admission"
       ],
-      "scope": "Independent animal evidence results under the selected frozen question; complete families, uncertainty, negative results and N2. Existing V02.results remains the separately linked V01-owned comparison, with one shared protocol and results receipt."
+      "scope": "Selected frozen finite 14-animal profile question actually executed in run 48696921838 and independently reviewed. Complete 11 combined and 13 split families, both spectral representations and summaries over all 91 dependent Hellinger distances retained. Technical duplicates are aggregated, captive Control excluded and no genotype/sex/age/locality/between-species inference invented. N2/output/review bindings: research/releases/2026-12-11-venomics-first-results/N2.json. Other acquired animal contexts retain their specimen/pool limitations."
     },
     {
       "id": "T06.host_response_admission",
@@ -590,11 +590,11 @@
     },
     {
       "id": "T06.host_response_results",
-      "status": "planned",
+      "status": "complete",
       "requires": [
         "T06.host_response_admission"
       ],
-      "scope": "Independent existing host-response results under their own frozen protocol and N2. Keep cell-line, human-donor, allergy/immunotherapy and nonhuman-host studies distinct. No germline susceptibility, individual toxin dose or causal cross-species extrapolation is supplied by this milestone."
+      "scope": "Only the frozen GSE287744 four-donor finite-deposit descriptive benchmark actually executed in run 48696921838. All53826 source features accounted for:15557 eligible,38269 excluded,62228 response rows; independent alternative arithmetic checks every row and all four aggregate summaries. Complete donor heterogeneity/omission sensitivity retained, with fractional measurements and unknown relatedness/culture/batch limits. N2/output/review bindings: research/releases/2026-12-11-venomics-first-results/N2.json. No population, causal or germline inference. GSE248215,GSE334138 and GSE92866 retain their separate dispositions; T06.results remains conditional."
     }
   ],
   "external_gate_resolution": {
