@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "source": "GSE240503",
+  "representation": "Derived scientific metadata projections; not original response bytes.",
+  "omission": "Eight unnecessary submitter contact headers per GEO record; no scientific values changed.",
+  "originals_retained_privately_unchanged": true,
+  "participant_linkage_inferred": false,
+  "new_person_labelled_response_table": false,
+  "projector_sha256": "982cf492cd57ea6fa1897d08fe9b5f8d93b124149e592bc70076f0404acd3b32",
+  "objects": [
+    {
+      "original_file": "GSE240503_gsm_2026-12-11.txt",
+      "original_bytes": 858179,
+      "original_sha256": "35e1c7a19d4b0457245aa9e4c75e6ab1b3c005a5c7d286ed0a1e875173201749",
+      "projection_file": "GSE240503-gsm-scientific.txt",
+      "projection_bytes": 788054,
+      "projection_sha256": "a4c05ac5a1f4dde04f5fe36dc4549d9b808a2f71c7de3ca78f524d7eac2c9013",
+      "original_line_count": 7854,
+      "retained_line_count": 6358,
+      "removed_header_counts": {
+        "!Sample_contact_address": 187,
+        "!Sample_contact_city": 187,
+        "!Sample_contact_country": 187,
+        "!Sample_contact_department": 187,
+        "!Sample_contact_email": 187,
+        "!Sample_contact_institute": 187,
+        "!Sample_contact_name": 187,
+        "!Sample_contact_zip/postal_code": 187
+      },
+      "all_other_lines_and_line_endings_byte_exact": true
+    },
+    {
+      "original_file": "GSE240503-source-record-2026-12-11.txt",
+      "original_bytes": 12956,
+      "original_sha256": "e6ce2cc45a94928b405493284878493f5cccb1a16595aca928beef34d2f1e6fc",
+      "projection_file": "GSE240503-series-scientific.txt",
+      "projection_bytes": 12581,
+      "projection_sha256": "802fb65b99ca94c8d19281cf3b699fdad7dd8d934288474bdd343fa3760f7edf",
+      "original_line_count": 257,
+      "retained_line_count": 249,
+      "removed_header_counts": {
+        "!Series_contact_address": 1,
+        "!Series_contact_city": 1,
+        "!Series_contact_country": 1,
+        "!Series_contact_department": 1,
+        "!Series_contact_email": 1,
+        "!Series_contact_institute": 1,
+        "!Series_contact_name": 1,
+        "!Series_contact_zip/postal_code": 1
+      },
+      "all_other_lines_and_line_endings_byte_exact": true
+    }
+  ]
+}

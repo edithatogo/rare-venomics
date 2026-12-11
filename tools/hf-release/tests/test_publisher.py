@@ -240,6 +240,42 @@ class Contracts(unittest.TestCase):
             with self.assertRaises(publisher.ReleaseError):
                 publisher.validate_external_source(unselected)
 
+    def test_early_vit_sources_remain_exact_url_and_checksum_bounded(self):
+        urls = (
+            "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE240nnn/GSE240503/suppl/"
+            "GSE240503_SYSTACT_Th2_RNAseq_processed_data_20230801_for_geo_sorted.xlsx",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11599746/fullTextXML",
+            "https://zenodo.org/api/records/13926742/files/systact-code.zip/content",
+        )
+        for url in urls:
+            publisher.validate_external_source(url)
+            for changed in (url + "?unreviewed=1", url.replace("https://", "http://", 1)):
+                with self.subTest(source=changed), self.assertRaises(publisher.ReleaseError):
+                    publisher.validate_external_source(changed)
+        for unselected in (
+            urls[0].replace("GSE240503_", "unreviewed_"),
+            urls[1].replace("fullTextXML", "supplementaryFiles"),
+            urls[2].replace("13926742", "14001917"),
+        ):
+            with self.subTest(source=unselected), self.assertRaises(publisher.ReleaseError):
+                publisher.validate_external_source(unselected)
+        manifest = dict(self.manifest)
+        manifest["objects"] = [
+            {
+                "kind": "external_source",
+                "cache_path": "source/code.zip",
+                "path_in_repo": "bronze/code.zip",
+                "source_url": urls[2],
+                "size_bytes": 55165,
+                "sha256": "90145dbc5cff1cc273e7bd6fcb21e305176d39ed464d2ec64a85f61d10cdfb66",
+                "redistribution_basis": "Source-specific licence notice retained",
+            }
+        ]
+        with self.assertRaises(publisher.ReleaseError):
+            publisher.validate_manifest(manifest)
+        manifest["objects"][0]["md5"] = "35d731cd8baada4bea38ea2498eeeb96"
+        publisher.validate_manifest(manifest)
+
     def test_dry_run_generates_exact_manifest_and_deterministic_provenance(self):
         body = json.dumps(self.manifest).encode()
         payloads = publisher.prepare(self.manifest, body, self.root, self.root, False, None)

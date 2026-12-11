@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "gate": "N2",
+  "date": "2026-12-11",
+  "timezone": "Australia/Brisbane",
+  "status": "completed_bounded_independent_post_execution_refresh",
+  "reviewer": "/root/review_vit",
+  "actual_run_completed_before_search": true,
+  "actual_run_id": 48780946213,
+  "pubmed_queries": [
+    {
+      "query": "\"GSE92866\"[All Fields]",
+      "query_translation": "\"GSE92866\"[All Fields]",
+      "total_count": 0,
+      "returned_count": 0,
+      "offset": 0,
+      "next_offset": null,
+      "has_more": false,
+      "pagination_limited": false
+    },
+    {
+      "query": "\"venom immunotherapy\" AND (transcriptome OR transcriptomics OR \"gene expression\")",
+      "query_translation": "\"venom immunotherapy\"[All Fields] AND (\"gene expression profiling\"[MeSH Terms] OR (\"gene\"[All Fields] AND \"expression\"[All Fields] AND \"profiling\"[All Fields]) OR \"gene expression profiling\"[All Fields] OR \"transcriptomics\"[All Fields] OR \"transcriptom\"[All Fields] OR \"transcriptomal\"[All Fields] OR \"transcriptome\"[MeSH Terms] OR \"transcriptome\"[All Fields] OR \"transcriptomes\"[All Fields] OR \"transcriptomic\"[All Fields] OR \"transcriptomically\"[All Fields] OR (\"gene expression profiling\"[MeSH Terms] OR (\"gene\"[All Fields] AND \"expression\"[All Fields] AND \"profiling\"[All Fields]) OR \"gene expression profiling\"[All Fields] OR \"transcriptomics\"[All Fields] OR \"transcriptom\"[All Fields] OR \"transcriptomal\"[All Fields] OR \"transcriptome\"[MeSH Terms] OR \"transcriptome\"[All Fields] OR \"transcriptomes\"[All Fields] OR \"transcriptomic\"[All Fields] OR \"transcriptomically\"[All Fields]) OR \"gene expression\"[All Fields])",
+      "total_count": 19,
+      "returned_count": 10,
+      "offset": 0,
+      "next_offset": 10,
+      "has_more": true,
+      "pagination_limited": false
+    },
+    {
+      "query": "\"venom immunotherapy\" AND (transcriptome OR transcriptomics OR \"gene expression\")",
+      "query_translation": "\"venom immunotherapy\"[All Fields] AND (\"gene expression profiling\"[MeSH Terms] OR (\"gene\"[All Fields] AND \"expression\"[All Fields] AND \"profiling\"[All Fields]) OR \"gene expression profiling\"[All Fields] OR \"transcriptomics\"[All Fields] OR \"transcriptom\"[All Fields] OR \"transcriptomal\"[All Fields] OR \"transcriptome\"[MeSH Terms] OR \"transcriptome\"[All Fields] OR \"transcriptomes\"[All Fields] OR \"transcriptomic\"[All Fields] OR \"transcriptomically\"[All Fields] OR (\"gene expression profiling\"[MeSH Terms] OR (\"gene\"[All Fields] AND \"expression\"[All Fields] AND \"profiling\"[All Fields]) OR \"gene expression profiling\"[All Fields] OR \"transcriptomics\"[All Fields] OR \"transcriptom\"[All Fields] OR \"transcriptomal\"[All Fields] OR \"transcriptome\"[MeSH Terms] OR \"transcriptome\"[All Fields] OR \"transcriptomes\"[All Fields] OR \"transcriptomic\"[All Fields] OR \"transcriptomically\"[All Fields]) OR \"gene expression\"[All Fields])",
+      "total_count": 19,
+      "returned_count": 9,
+      "offset": 10,
+      "next_offset": null,
+      "has_more": false,
+      "pagination_limited": false
+    },
+    {
+      "query": "\"Multiomics approaches disclose very-early\"",
+      "query_translation": "(\"multiomic\"[All Fields] OR \"multiomics\"[MeSH Terms] OR \"multiomics\"[All Fields]) AND (\"approach\"[All Fields] OR \"approach s\"[All Fields] OR \"approachability\"[All Fields] OR \"approachable\"[All Fields] OR \"approache\"[All Fields] OR \"approached\"[All Fields] OR \"approaches\"[All Fields] OR \"approaching\"[All Fields] OR \"approachs\"[All Fields]) AND (\"disclose\"[All Fields] OR \"disclosed\"[All Fields] OR \"discloser\"[All Fields] OR \"discloser s\"[All Fields] OR \"disclosers\"[All Fields] OR \"discloses\"[All Fields] OR \"disclosing\"[All Fields]) AND \"very early\"[All Fields]",
+      "total_count": 1,
+      "returned_count": 1,
+      "offset": 0,
+      "next_offset": null,
+      "has_more": false,
+      "pagination_limited": false
+    }
+  ],
+  "exact_prior_metadata_request_pmids": [
+    "30312636",
+    "38542470",
+    "31290545",
+    "30183661"
+  ],
+  "topic_query_records_retrieved_and_screened": 19,
+  "topic_query_pages": [
+    0,
+    10
+  ],
+  "web_queries": [
+    {
+      "q": "\"GSE92866\""
+    },
+    {
+      "q": "\"GSE92866\"",
+      "recency": 365
+    },
+    {
+      "q": "\"GSE92866\" (paired OR reanalysis OR stability OR \"leave-one-out\")"
+    },
+    {
+      "q": "\"venom immunotherapy\" (\"blood transcriptomics\" OR \"gene expression\")",
+      "recency": 730
+    },
+    {
+      "q": "\"GSE92866\" site:biorxiv.org"
+    },
+    {
+      "q": "\"GSE92866\" site:medrxiv.org"
+    },
+    {
+      "q": "\"venom immunotherapy\" transcriptome site:ncbi.nlm.nih.gov/geo"
+    },
+    {
+      "q": "\"venom immunotherapy\" transcriptome site:ebi.ac.uk/biostudies"
+    },
+    {
+      "q": "\"rs-3846482\""
+    },
+    {
+      "q": "\"Multiomics approaches disclose very-early\""
+    },
+    {
+      "q": "\"GSE240503\""
+    },
+    {
+      "q": "\"10.21203/rs.3.rs-3846482\""
+    },
+    {
+      "q": "\"Distinctive inflammasome\" \"preprint\""
+    },
+    {
+      "q": "\"GSE92866\" \"leave-one-out\""
+    }
+  ],
+  "web_count_limit": "Web responses combine ranked results from queries; no per-query zero-hit or exhaustive-coverage claim is inferred.",
+  "primary_source_assessments": [
+    {
+      "doi": "10.1016/j.imlet.2018.10.005",
+      "pmid": "30312636",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30312636/",
+      "evidence": "Original primary abstract retrieved through PubMed connector; primary publisher search preview refreshed.",
+      "relationship": "Original paired analysis of the same deposit. Original whole-blood null and cell-specific analyses were known before freeze; the present descriptive family does not repeat those tests.",
+      "limit": "Full publisher article unavailable; reported 12 paired people versus 11 complete deposited pairs remains unresolved."
+    },
+    {
+      "doi": "10.1093/database/baz066",
+      "pmid": "31290545",
+      "url": "https://academic.oup.com/database/article/doi/10.1093/database/baz066/5530355",
+      "evidence": "Primary collection table and PubMed abstract inspected.",
+      "relationship": "Curated collection explicitly includes GSE92866; same underlying dataset, no new cohort."
+    },
+    {
+      "doi": "10.5935/2526-5393.20230086-en",
+      "url": "https://aaai-asbai.org.br/imagebank/pdf/en_v8n2.pdf",
+      "evidence": "Fresh primary publisher PDF search extract and retained N1 primary-source review.",
+      "relationship": "Explicit allergic-versus-nonallergic GEO2R/EnrichR reuse of GSE92866. Its separate experimental donors are not the paired deposit.",
+      "limit": "Fresh direct PDF open failed; not represented as successful new full-PDF retrieval."
+    },
+    {
+      "doi": "10.21203/rs.3.rs-3846482/v1",
+      "posted_date": "2024-01-16",
+      "url": "https://assets-eu.researchsquare.com/files/rs-3846482/v1/7b60cdd7-d5ef-42a5-8d00-6e8451803c89.pdf?c=1705687672",
+      "evidence": "Primary PDF opened; title, authors, Methods and Results inspected.",
+      "relationship": "Explicit prior GSE92866 reuse. Overlap with the later inflammasome publication suggests a predecessor, but formal version linkage is unverified. Not independent replication.",
+      "limit": "Methods give 10/10 and Results 12/12 for its comparison; those labels are not used to infer this benchmark's pairs. The zero accession-preprint query demonstrably missed this preprint."
+    },
+    {
+      "doi": "10.3390/ijms25063499",
+      "pmid": "38542470",
+      "url": "https://www.mdpi.com/1422-0067/25/6/3499",
+      "evidence": "Primary article/search text and PubMed abstract inspected.",
+      "relationship": "Separate prospective RNA-seq study with 19 patients, nine controls, different visits and sting-challenge endpoints. Not pooled or admitted as replication."
+    },
+    {
+      "doi": "10.18176/jiaci.0303",
+      "pmid": "30183661",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30183661/",
+      "evidence": "Primary abstract retrieved through PubMed connector.",
+      "relationship": "Related miRNA modality and investigators; participant overlap is not resolved and biological independence is not assumed."
+    },
+    {
+      "doi": "10.1038/s41467-024-54684-2",
+      "pmid": "39592626",
+      "pmcid": "PMC11599746",
+      "url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1003930",
+      "accessions": [
+        "GSE240503",
+        "PRJNA1003930"
+      ],
+      "evidence": "Primary BioProject opened, source GEO text record received, PubMed abstract and first 20000 characters of rights-eligible PMC text retrieved.",
+      "relationship": "Separate early-AIT multiomics source with sorted Th2 RNA-seq and longitudinal comparators. A source-acquisition candidate, not part of the frozen benchmark or an admitted validation cohort.",
+      "limit": "Nominal cohort totals do not establish the assay-level donor/visit subset, measurement semantics or batch structure. Paper CC BY 4.0 does not by itself establish a workbook-specific licence."
+    }
+  ],
+  "author_refresh_separately_received": {
+    "queries_and_counts_verified": [
+      {
+        "query": "\"GSE92866\"",
+        "hit_count": 1,
+        "returned": 1,
+        "raw_sha256": "9cc2098404d4f93b63ba96b009eb3c55c3fd1246e34606eba8bd415ad82098fd"
+      },
+      {
+        "query": "\"GSE92866\" AND (paired OR batch OR reanalysis OR stability)",
+        "hit_count": 1,
+        "returned": 1,
+        "raw_sha256": "48b8e6bb0b22dc20429ca7ba132346d55b9b5bd4cc557452aa53bd8c3a86e746"
+      },
+      {
+        "query": "\"venom immunotherapy\" AND (\"gene expression\" OR transcriptome)",
+        "hit_count": 125,
+        "returned": 125,
+        "raw_sha256": "79f4a19ffd3649bcd2c1f3ddc398ac1c60a9822df9169ed1d43a41bb36ea8da3"
+      },
+      {
+        "query": "\"GSE92866\" AND SRC:PPR",
+        "hit_count": 0,
+        "returned": 0,
+        "raw_sha256": "97fc974e0eea79117e1b59c888c4b39ab732b2ba3987e7c71ce46ab2965c320c"
+      },
+      {
+        "query": "\"10.1016/j.imlet.2018.10.005\"",
+        "hit_count": 1,
+        "returned": 1,
+        "raw_sha256": "5e777e13ef9afecd24bba5ea2cd7a54bd659b7644c64cc5bb4d646d350048e71"
+      }
+    ],
+    "broad_full_identifier_tuple_sets_match_N1": true,
+    "broad_records": [
+      125,
+      125
+    ],
+    "raw_hashes_checked": true,
+    "claim_limit": "These searches were executed by the author; this reviewer verified their retained source bytes, counts and identifier comparison. All 125 full texts were not reviewed."
+  },
+  "limitations_and_failures": [
+    "Exact accession PubMed search returned zero although primary original/reuse sources are known. Accession indexing is incomplete.",
+    "Author Europe PMC accession-preprint query returned zero although an explicit Research Square reuse preprint was directly observed.",
+    "No claim to exhaustive literature, repository or preprint coverage, first reuse or absence of intervening work.",
+    "The 2024 preprint and GSE240503 study were newly identified during N2 but predate N1 publication-wise; historical N1 was not rewritten.",
+    "Direct opens of some PubMed, GEO and PMC pages showed browser checks; ScienceDirect, publisher PDF, Research Square landing page and FTP-directory web opens failed. Primary search extracts, official PubMed/PMC connectors and a public GEO text endpoint were used with each route identified.",
+    "One PMC full-text request failed argument binding because the key pmcids was incorrect. The corrected pmc_ids request succeeded and returned the first 20000 of 94568 text characters. This is not a claim to have read the entire new source article.",
+    "Author retained four Europe PMC core-request timeouts and four successful lite-metadata retries; these are not hidden or converted into successful initial requests.",
+    "Some web recency filters returned older sources; publication dates were taken from primary metadata, not relative crawl labels.",
+    "Secondary aggregator/ResearchGate results were discovery leads only; conclusions rely on primary publications, original repositories and retained source bytes."
+  ],
+  "raw_evidence_private": [
+    {
+      "file": "n2-pubmed_accession.json",
+      "bytes": 1124,
+      "sha256": "72cda890d5bd78efc62f25db131dc7239816c35855df17d5f9b66cde8ee2cbed"
+    },
+    {
+      "file": "n2-pubmed_related_transcriptomics.json",
+      "bytes": 75840,
+      "sha256": "47cb2ad429139e92b8889af51688f72fdd2df3aa734d503fb43fbe409924dd32"
+    },
+    {
+      "file": "n2-pubmed_related_transcriptomics-page2.json",
+      "bytes": 68582,
+      "sha256": "297dfeaeb7a3bea3e3053e54406c65eac0f0351943abcffb4cf6b5926afeb3e4"
+    },
+    {
+      "file": "n2-pubmed_early_multiomics.json",
+      "bytes": 11602,
+      "sha256": "b8d8c51539ece1a0096f7224a2965ba754230ed37ea93195dabdfe06c9e22bd2"
+    },
+    {
+      "file": "n2-pubmed_prior_primary_articles.json",
+      "bytes": 30257,
+      "sha256": "eda257cfb7268dcac4a3751fbc01ebb7340192cd60b2e7379604afb2f58d2881"
+    },
+    {
+      "file": "n2-web-search-1.json",
+      "bytes": 22944,
+      "sha256": "7f5fa1a4af81b4e38e343ec6b83c4e5434d9d8e9dd2de4ba9fe2f6178e458afc"
+    },
+    {
+      "file": "n2-web-search-2.json",
+      "bytes": 16856,
+      "sha256": "f4cd0ad4163a8ca1e361c8accd21a9ae4f9d85a0c94dde347ede17c49c999ae7"
+    },
+    {
+      "file": "n2-web-search-3.json",
+      "bytes": 31873,
+      "sha256": "ddabea7cc72051c218cee513fb7c04a89817192a9cca7eea9b0930602afc5b33"
+    },
+    {
+      "file": "n2-web-search-4.json",
+      "bytes": 30649,
+      "sha256": "c01c0742142bfc82fa1ace85fe7741a2517d6961571f046e1066930edb88cf56"
+    },
+    {
+      "file": "n2-new-source-primary-records.json",
+      "bytes": 1666,
+      "sha256": "a288b5428cdbdb61f7083360e5f6cc31831abbf057a891c53dd9ed2bdd6443c9"
+    },
+    {
+      "file": "n2-new-source-publication-rights.json",
+      "bytes": 3837,
+      "sha256": "37a35adab3e7c74da4a182042fef3ad2c4e97961cc763727aa1a9cd9aca9406a"
+    },
+    {
+      "file": "n2-new-source-publication-fulltext.json",
+      "bytes": 794,
+      "sha256": "94ad1c7762527312d330662026a47f0ce275543ba1c8de33de9350503529b8f7"
+    },
+    {
+      "file": "n2-new-source-publication-fulltext-retry.json",
+      "bytes": 48244,
+      "sha256": "2abaf72392d576b195b0e841915c40e98d8736c3d05aa706f76006d57376fb87"
+    },
+    {
+      "file": "GSE240503-source-record-2026-12-11.txt",
+      "bytes": 12956,
+      "sha256": "e6ce2cc45a94928b405493284878493f5cccb1a16595aca928beef34d2f1e6fc"
+    },
+    {
+      "file": "GSE240503-source-record-retrieval.json",
+      "bytes": 624,
+      "sha256": "253c3bfcb0e86c03fa5dc30507a9753c62f86f873db7a38f7937c439a01c6ca1"
+    }
+  ],
+  "public_payload": "Bibliographic identities, query metadata, paraphrases and hashes only; raw article/search content remains private.",
+  "decision": "retain_supporting_reproducibility_and_sensitivity_benchmark_only"
+}

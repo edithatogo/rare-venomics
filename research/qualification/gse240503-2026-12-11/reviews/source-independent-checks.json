@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/review_sources",
+  "decision": "source_integrity_and_aggregate_unit_claims_reproduced_no_effects",
+  "source": "GSE240503",
+  "source_objects": [
+    {
+      "file": "GSE240503_SYSTACT_Th2_RNAseq_processed_data_20230801_for_geo_sorted.xlsx",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE240nnn/GSE240503/suppl/GSE240503_SYSTACT_Th2_RNAseq_processed_data_20230801_for_geo_sorted.xlsx",
+      "bytes": 45365446,
+      "sha256": "26ed4e564a8530e7dd6de3c7fdd6725f20d8913468693b77eaa5fb3a00605c92"
+    },
+    {
+      "file": "PMC11599746.xml",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11599746/fullTextXML",
+      "bytes": 251976,
+      "sha256": "50f270d0266cd5d4580d3dc6a61496029015e675e2de7112c637909d4fd9af97"
+    },
+    {
+      "file": "GSE240503_gsm_2026-12-11.txt",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE240503&targ=gsm&form=text&view=full",
+      "bytes": 858179,
+      "sha256": "35e1c7a19d4b0457245aa9e4c75e6ab1b3c005a5c7d286ed0a1e875173201749"
+    },
+    {
+      "file": "GSE240503-source-record-2026-12-11.txt",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE240503&targ=self&form=text&view=full",
+      "bytes": 12956,
+      "sha256": "e6ce2cc45a94928b405493284878493f5cccb1a16595aca928beef34d2f1e6fc"
+    }
+  ],
+  "author_qualification_sha256": "9e71161a1a6736e683e200de8ffaef47bc695f1203cf0a10590b0bb08f91b874",
+  "independent_checker_sha256": "77ced2d64d056a3ee4fa716a42bcdcf5b590e0aea5b97ce6a13e08006d7a4eee",
+  "implementation_independence": "Standard-library direct OpenXML and GEO SOFT parsing; no author qualification function or repository workbook reader imported.",
+  "workbook": {
+    "zip_crc_passed": true,
+    "zip_member_count": 10,
+    "zip_expanded_bytes": 154278254,
+    "sheets": [
+      "SYSTACT_Th2_RNAseq_preprocessed"
+    ],
+    "sample_columns": 187,
+    "feature_rows": 18763,
+    "unique_feature_keys": 18763,
+    "complete_finite_numeric_cells": 3508681,
+    "negative_numeric_cells": 1063856,
+    "zero_numeric_cells": 0,
+    "positive_numeric_cells": 2444825,
+    "noninteger_numeric_cells": 3508681,
+    "numeric_minimum": "-6.6729922955385597",
+    "numeric_maximum": "14.116630266146",
+    "missing_or_nonfinite_cells": 0,
+    "duplicate_feature_keys": 0,
+    "formula_cells": 0,
+    "all_sample_headers_exactly_match_GEO_description": true,
+    "sample_header_order_matches_GEO_record_order": true
+  },
+  "source_labelled_people": 38,
+  "groups": {
+    "Healthy controls": {
+      "source_labelled_donors": 10,
+      "assays": 70,
+      "timepoint_counts": {
+        "0h": 10,
+        "12W": 10,
+        "24h": 10,
+        "2W": 10,
+        "6W": 10,
+        "8h": 10,
+        "D7": 10
+      },
+      "visit_count_distribution": {
+        "7": 10
+      }
+    },
+    "Pollen allergy patients": {
+      "source_labelled_donors": 14,
+      "assays": 65,
+      "timepoint_counts": {
+        "0h": 14,
+        "12W": 12,
+        "24h": 14,
+        "2W": 13,
+        "6W": 12
+      },
+      "visit_count_distribution": {
+        "2": 1,
+        "4": 2,
+        "5": 11
+      }
+    },
+    "Venom allergy patients": {
+      "source_labelled_donors": 14,
+      "assays": 52,
+      "timepoint_counts": {
+        "0h": 14,
+        "24h": 12,
+        "8h": 14,
+        "D7": 12
+      },
+      "visit_count_distribution": {
+        "2": 2,
+        "4": 12
+      }
+    }
+  },
+  "group_time_code_to_declared_time": {
+    "Healthy controls": {
+      "0": [
+        "0h"
+      ],
+      "1": [
+        "8h"
+      ],
+      "2": [
+        "24h"
+      ],
+      "3": [
+        "D7"
+      ],
+      "4": [
+        "2W"
+      ],
+      "5": [
+        "6W"
+      ],
+      "6": [
+        "12W"
+      ]
+    },
+    "Pollen allergy patients": {
+      "0": [
+        "0h"
+      ],
+      "1": [
+        "24h"
+      ],
+      "2": [
+        "2W"
+      ],
+      "3": [
+        "6W"
+      ],
+      "4": [
+        "12W"
+      ]
+    },
+    "Venom allergy patients": {
+      "0": [
+        "0h"
+      ],
+      "1": [
+        "8h"
+      ],
+      "2": [
+        "24h"
+      ],
+      "3": [
+        "D7"
+      ]
+    }
+  },
+  "sample_to_series_set_equal": true,
+  "unique_BioSample_accessions": 187,
+  "unique_SRA_experiments": 187,
+  "no_duplicate_source_donor_time_cell": true,
+  "same_donor_label_never_crosses_groups": true,
+  "batch_prefix_checks": {
+    "filename_prefix_distinct_count": 20,
+    "filename_prefix_sample_count_distribution": {
+      "1": 1,
+      "9": 4,
+      "10": 15
+    },
+    "prefixes_containing_multiple_disease_groups": 15
+  },
+  "unnecessary_submitter_contact_header_counts": {
+    "contact_name": 187,
+    "contact_email": 187,
+    "contact_department": 187,
+    "contact_institute": 187,
+    "contact_address": 187,
+    "contact_city": 187,
+    "contact_zip/postal_code": 187,
+    "contact_country": 187
+  },
+  "paper_license": "Explicit CC BY 4.0; third-party credit-line exceptions retained.",
+  "NCBI_basis": "Existing public molecular-data redistribution policy and contributor rights; do not invent an accession-specific CC license.",
+  "export_boundary": "No sample-labelled or participant-labelled derived rows, dates, contacts or individual measurements exported by this review.",
+  "scientific_admission": false,
+  "new_effects_computed": false,
+  "strongest_alternative": "Treating 187 columns as independent people, universal T codes as elapsed time, or negative continuous data as raw counts would give a materially different analysis.",
+  "attempted_falsification": [
+    "Full-byte SHA256/length and complete ZIP CRC checks.",
+    "Independent complete rectangular parse of all 3,508,681 measurement cells.",
+    "Exact all-column comparison with source sample descriptions and source sample-set comparison with series metadata.",
+    "Compared repeated donor labels against independent filename donor components, checked all donor/time cells and group-specific visit codes.",
+    "Checked whether filename batch candidates equal established analytical batches; source evidence does not establish that equivalence."
+  ],
+  "decision_impact": "Retain as a separate source-qualified intake only. Exact transformed export, weights/raw counts, batch map and absent donor/visit explanations remain unresolved before any scientific admission. Public metadata selection remains pending final projection/manifest review."
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "baseline_revision": "768335fe6474e935ce1ab3e185dafd4bc4c64a6f",
+  "production_AST_equal_after_removing_only_reviewed_retry_extension": true,
+  "reviewed_additions": [
+    "import socket",
+    "import ssl",
+    "import time",
+    "from http.client import IncompleteRead",
+    "from urllib.error import URLError",
+    "SOURCE_FETCH_ATTEMPTS = 3",
+    "function transient_source_error",
+    "function fetch_source"
+  ],
+  "single_call_restored": 1,
+  "freeze_sha256": "24b6b45d3a0c50900d7d7f538e2466d37ce5129664a3458d262bdedf61f4c016",
+  "freeze_unchanged": true,
+  "tools/hf-release/publisher.py": {
+    "sha256": "6b5ed58dad428184a4a4867ee23fc93fee8edaabdc5704043c6a308ffd1ccbbe",
+    "unchanged_from_executed_source": true
+  },
+  ".github/workflows/publish-hf.yml": {
+    "sha256": "26ecf41e4bf454212e449ab9f6d0f0214c598daf9978a5f46c50e74c69667819",
+    "unchanged_from_executed_source": true
+  },
+  ".github/workflows/venomics-vit-results.yml": {
+    "sha256": "6a746d03585b0dab6e911748617354a1313aea7a72bb24aea20b6a466e51fe6d",
+    "unchanged_from_executed_source": true
+  },
+  "scripts/venomics_vit_run.py": {
+    "sha256": "8c9b70f22a039688afadffec519ba700b838ed701476bb827b331d0e90193945",
+    "unchanged_from_executed_source": true
+  }
+}

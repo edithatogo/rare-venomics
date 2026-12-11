@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/review_sources",
+  "publisher_sha256": "9a45820730808641b0a87438cbd2f86436253e2f3a8c378b0dddcf87ca8ea413",
+  "exact_new_urls": [
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE240nnn/GSE240503/suppl/GSE240503_SYSTACT_Th2_RNAseq_processed_data_20230801_for_geo_sorted.xlsx",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11599746/fullTextXML",
+    "https://zenodo.org/api/records/13926742/files/systact-code.zip/content"
+  ],
+  "accepted_new_urls": 3,
+  "rejected_adjacent_variants": 24,
+  "required_provider_MD5_absence_rejected": true,
+  "wrong_provider_MD5_with_correct_SHA256_rejected": true,
+  "archive_SHA256": "90145dbc5cff1cc273e7bd6fcb21e305176d39ed464d2ec64a85f61d10cdfb66",
+  "provider_MD5_verified": "35d731cd8baada4bea38ea2498eeeb96",
+  "archive": {
+    "members": 58,
+    "expanded_bytes": 441550,
+    "CRC_all_passed": true,
+    "separate_license_file": false
+  },
+  "code_licence_statements": {
+    "official_record": "CC BY 4.0",
+    "archive_README": "MIT License",
+    "not_harmonised": true
+  },
+  "metadata_projections": [
+    {
+      "projection": "GSE240503-gsm-scientific.txt",
+      "sha256": "a4c05ac5a1f4dde04f5fe36dc4549d9b808a2f71c7de3ca78f524d7eac2c9013",
+      "original_sha256": "35e1c7a19d4b0457245aa9e4c75e6ab1b3c005a5c7d286ed0a1e875173201749",
+      "removed_header_lines": 1496,
+      "all_other_bytes_exact": true
+    },
+    {
+      "projection": "GSE240503-series-scientific.txt",
+      "sha256": "802fb65b99ca94c8d19281cf3b699fdad7dd8d934288474bdd343fa3760f7edf",
+      "original_sha256": "e6ce2cc45a94928b405493284878493f5cccb1a16595aca928beef34d2f1e6fc",
+      "removed_header_lines": 8,
+      "all_other_bytes_exact": true
+    }
+  ],
+  "projector_sha256": "982cf492cd57ea6fa1897d08fe9b5f8d93b124149e592bc70076f0404acd3b32",
+  "qualification_four_files_byte_exact_private_copies": true,
+  "new_effects": false,
+  "source_code_executed": false,
+  "scope": "Exact source-list validation, complete original archive/metadata checks, and contact-header projection proof only; final release manifest/publication remain separate."
+}

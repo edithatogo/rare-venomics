@@ -1,0 +1,231 @@
+{
+  "schema_version": 2,
+  "review_id": "venomics-vit-canonical-integration-2026-12-11",
+  "date": "2026-12-11",
+  "timezone": "Australia/Brisbane",
+  "candidate_revision": "768335fe6474e935ce1ab3e185dafd4bc4c64a6f",
+  "candidate_revision_role": "Base of an uncommitted exact-file candidate; acceptance is limited to the five SHA256-bound canonical files, not an unobserved future PR or merged revision.",
+  "scope": "Read-only independent canonical integration review of dependencies, generated tracks, T06 index, work-package continuation and publication registry against received the received main revision and previously accepted VIT/source evidence.",
+  "execution_mode": "actual_independent_agent_context; one reviewer covering relevant R02/R04/R05/R06 roles; no simulated extra reviewers",
+  "reviewers": [
+    {
+      "agent": "/root/review_vit",
+      "roles": [
+        "R02",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "independent_from_integrator": true,
+      "shared_source_authorship": false
+    }
+  ],
+  "findings": [
+    {
+      "id": "CI01",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "The new complete milestone corresponds only to executed independently accepted VIT results.",
+      "evidence": [
+        "canonical-integration-checks.json"
+      ],
+      "observation": "Across 71 unchanged milestone identities, only T06.allergy_response_results changes status, planned to complete. Its scope binds the received main revision, actual run 48780946213, all 18,487 features, 11 complete people, zero exclusions and independent N2. Exact copies of this reviewer's prior full-family oracle/N2/manifest reviews match.",
+      "interpretation": "Completion is supported for the narrow finite-source descriptive benchmark, without admitting clinical, population, causal, germline or natural-envenomation claims.",
+      "recommended_action": "Preserve this boundary through current-candidate checks and actual receiving.",
+      "status": "resolved"
+    },
+    {
+      "id": "CI02",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Historical T09 completion must not imply receipt of the new releases.",
+      "evidence": [
+        "canonical-integration-checks.json"
+      ],
+      "observation": "T09 status and prerequisites are unchanged; its entire prior scope is preserved as a prefix. The addendum retains two failed curation attempts and states that retry/new releases need protected-main publication and immutable receiving. The work package remains active.",
+      "interpretation": "Historical acceptance and currently pending delivery are distinguished.",
+      "recommended_action": "Preserve this boundary through current-candidate checks and actual receiving.",
+      "status": "resolved"
+    },
+    {
+      "id": "CI03",
+      "role_id": "R02",
+      "severity": "observation",
+      "claim_or_check": "A new early-VIT source must not become a newly admitted analysis.",
+      "evidence": [
+        "canonical-integration-checks.json"
+      ],
+      "observation": "T06.toxicology_sources remains in_progress, with source-census, measurement, missingness and batch caveats. GSE240503 qualification and independent source checks both explicitly retain scientific_admission=false and new_effects_computed=false; source-labelled38 people/187 assays do not become VIT validation participants.",
+      "interpretation": "Source intake is bounded; no new analysis or cross-study linkage is admitted.",
+      "recommended_action": "Preserve this boundary through current-candidate checks and actual receiving.",
+      "status": "resolved"
+    },
+    {
+      "id": "CI04",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Registry additions must preserve existing scientific consumers and exact manifests.",
+      "evidence": [
+        "canonical-integration-checks.json"
+      ],
+      "observation": "The only registry additions are the two exact source/results manifests, both mode=publish with empty consumer_stages. Every prior input and every non-registry pipeline field is unchanged; manifest hashes match.",
+      "interpretation": "Publication registration does not start a new consumer, alter a stage or refreeze an earlier analysis.",
+      "recommended_action": "Preserve this boundary through current-candidate checks and actual receiving.",
+      "status": "resolved"
+    },
+    {
+      "id": "CI05",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Canonical edits must preserve historical records and other owners.",
+      "evidence": [
+        "canonical-integration-checks.json"
+      ],
+      "observation": "All 69 tracked files under both frozen venomics analysis bundles and the prior first-results/curation release directories are byte-identical to the received main revision. All seven dated PR188 paths are unchanged or still absent; tracked diff is empty. Only the intended work package changes; its original seven evidence entries remain in order and five exact valid bindings are appended.",
+      "interpretation": "No prior freeze, curation manifest, first-results source/result or PR188 numerical path is rewritten. Later publisher operations still require historical analysis reproduction at its execution revision.",
+      "recommended_action": "Preserve this boundary through current-candidate checks and actual receiving.",
+      "status": "resolved"
+    },
+    {
+      "id": "CI06",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Acquisition root-cause wording must match retained failure evidence.",
+      "evidence": [
+        "canonical-integration-checks.json"
+      ],
+      "observation": "Initial review observed \u201cobserved transient acquisition failures\u201d in the objective. Root changed it to \u201cobserved acquisition failures\u201d; the final objective has no transient-cause claim. The implementation's classified transient retry cases do not establish the original URLError cause.",
+      "interpretation": "The unsupported attribution is removed; original cause remains unknown.",
+      "recommended_action": "Retain the unknown original cause and failed-attempt receipts.",
+      "status": "resolved"
+    },
+    {
+      "id": "CI07",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Canonical summaries and supporting links must be internally consistent.",
+      "evidence": [
+        "canonical-integration-checks.json"
+      ],
+      "observation": "The generated track summary changes only the expected status line; all 16 inspected relative Markdown links resolve inside the repository. All 12 work-package evidence pins match, including five appended execution/review references. The exact N2 publication_status remains prepared_requires_actual_trusted_publisher_and_immutable_readback.",
+      "interpretation": "Canonical status is reviewable without falsely claiming delivery of this continuation.",
+      "recommended_action": "Preserve this boundary through current-candidate checks and actual receiving.",
+      "status": "resolved"
+    }
+  ],
+  "decision": "accepted_canonical_integration_pending_current_candidate_and_receiving",
+  "evidence": {
+    "files": [
+      {
+        "path": "conductor/dependencies.json",
+        "bytes": 94011,
+        "sha256": "036885995518f50931f269813a94ab0e9401cd021017c97be0f0ef893d167d4b",
+        "base_sha256": "2f478486fbdd7b4f9cd7aff2091fecca84a8221a04bbf99567798032d9b60e9e"
+      },
+      {
+        "path": "conductor/tracks.md",
+        "bytes": 8060,
+        "sha256": "1a8c231445fc08100dcdb1665f1c9dac87816efa0e48c0d71d4fd51900663c4e",
+        "base_sha256": "cd8acdd8fc10a2954e9336ee0d2bd2abe7a3a00b7f16a1fd0d29b7e32e7c6bc2"
+      },
+      {
+        "path": "conductor/tracks/t06-toxin/index.md",
+        "bytes": 2530,
+        "sha256": "9f21357ec2f73f630ad6caead72b339d51f6ad79e3e62686b67c831b7fe60c81",
+        "base_sha256": "a6d02bdab3e75936b3faff01793a469f7f64868ebbdc40f2068f8ea74dcf05c3"
+      },
+      {
+        "path": "conductor/work-packages.json",
+        "bytes": 73392,
+        "sha256": "0b900e09cb98e2691ff9f2af525d71bab6c7ffc8bba1205ba329b01ca82ddc22",
+        "base_sha256": "e0af73a4bacca62b3f0e2b3a545da2cdd4f12b5b328dc69d363b901f157e2a73"
+      },
+      {
+        "path": "research/experiments/pipeline.json",
+        "bytes": 31196,
+        "sha256": "148be242337221ca6135810b4d416e20243a8ad821f4994c62a4ad15000190d5",
+        "base_sha256": "a72631dd8870214b4a58b7534f7f82e6aedfbc5c2b8311afc4c086fa690f2f1e"
+      }
+    ],
+    "checks": {
+      "file": "canonical-integration-checks.json",
+      "sha256": "c18dbe8732aad7315f3edeb0145ce58d41312018c83527ad6c2ed12bd5e5e858",
+      "bytes": 45939
+    },
+    "work_package_evidence_count": 12,
+    "new_exact_evidence_bindings": 5,
+    "N2_sha256": "9ca5bbc5bea2c92ff75f8f27e108b86c4af23cb6564a1f44203bb42ec9971742",
+    "previous_review_exact_copy_bindings": [
+      {
+        "shared_path": "research/releases/2026-12-11-venomics-vit-results/reviews/n2-independent-review.json",
+        "private_review_name": "n2-independent-review.json",
+        "sha256": "e747f5e4e3b07451e5fb2d760aad1763e2f698a64a4ea2fb2d24bef7919ba149",
+        "same_bytes": true
+      },
+      {
+        "shared_path": "research/releases/2026-12-11-venomics-vit-results/reviews/independent-oracle-results.json",
+        "private_review_name": "full-oracle-actual-receipt.json",
+        "sha256": "830a6dbba7d39b5f6c97c9073b323c99f929a76bf4e8b2ca9583060ad4246df6",
+        "same_bytes": true
+      },
+      {
+        "shared_path": "research/releases/2026-12-11-venomics-vit-results/reviews/final-release-review.json",
+        "private_review_name": "final-release-review.json",
+        "sha256": "8008d96a96089231788ff1569d03a0e9c4eda2c6d3b7084cfa3b7bf97c444f9d",
+        "same_bytes": true
+      }
+    ],
+    "protected_scientific_or_prior_release_files": 69,
+    "PR188_protected_path_count": 7,
+    "actual_methods": [
+      "Fresh git diff and exact byte comparisons against the received main revision.",
+      "Standard-library JSON semantic comparison of all 71 milestone identities/statuses/prerequisites, every prior registry entry, all pipeline stages and work-package records.",
+      "Fresh SHA256 verification of all 12 work-package evidence bindings and both new manifest pins.",
+      "Read-only comparison of exact accepted own prior oracle/N2/release-review bytes; no numerical recomputation.",
+      "Relative-link existence and repository-boundary checks."
+    ]
+  },
+  "limitations": [
+    "This is an exact working-file canonical review, not current-candidate native-hook, hosted CI, protected-main receiving or Hub readback acceptance.",
+    "New source manifest/content/code and transport/SAST review remain separately owned by review_sources; their receipts are bound and scope-checked, not claimed as newly executed by this reviewer.",
+    "GSE240503 remains scientifically unadmitted. Existing source-specific, clinical, population, causal, genetic and batch/composition limits are unchanged.",
+    "The PR188 path list is reused from the dated independently retrieved inventory, with fresh preservation checks against the received main revision; no new PR188 provider request was made.",
+    "No new expression calculation, fit, selection, source download, public upload or shared-code edit was performed.",
+    "During handoff the integrator reported a local native privacy-gate failure involving generated SVG numeric coordinates. It is not waived here and is under separate review. Proposed exact source-byte Git attributes and approved false-positive dispositions are outside these five reviewed canonical files. No native receiving success is asserted."
+  ],
+  "adversarial_findings": [
+    {
+      "challenge": "Conflation of a complete results milestone with new-source scientific admission or already completed publication.",
+      "result": "Not supported: only the bounded result status moves, source admission remains false, both input additions are publication-only, work package active and actual readback remains required.",
+      "status": "resolved"
+    },
+    {
+      "challenge": "Unsupported transient-cause attribution in the work-package objective.",
+      "result": "Observed on first read, repaired by root and independently re-read in the final exact bytes.",
+      "status": "resolved"
+    },
+    {
+      "challenge": "Silent changes to earlier freezes, prior publication inventory or PR188 numerical scope.",
+      "result": "No such changes found by direct comparisons;69 retained analysis/release files and all seven protected paths are preserved.",
+      "status": "resolved"
+    }
+  ],
+  "strongest_alternative_explanation": "The complete labels could conceal an overly broad programme-completion claim or a source-preservation entry could accidentally trigger unqualified analysis. This interpretation is rejected only for the exact reviewed delta: unchanged parent holds/prerequisites, explicit false scientific admission, empty consumer stages, retained historical T09 scope and separate pending publication receipts prevent that expansion.",
+  "attempted_falsification": {
+    "actually_executed": [
+      "Compared every milestone status and prerequisite against the base, rather than only checking the desired T06 entry.",
+      "Compared all prior registry entries and every stage, not only the two new entries.",
+      "Checked new-source scientific/effect flags and read the remaining measurement/unit/batch limits.",
+      "Compared entire historical T09 scope prefix and active work-package status.",
+      "Rehashed12 evidence bindings, both manifest pins,69 prior scientific/release files and seven reserved PR188 paths.",
+      "Checked unsupported cause wording and verified root's repair."
+    ],
+    "not_executed": [
+      "No expression effects, scientific fit, source workbook replay, operational transport test, hosted job or publication was newly run for this canonical review."
+    ]
+  },
+  "decision_impact": "Accept the canonical integration and the single bounded results status transition. Preserve active delivery state and every source-specific scientific hold. Current-candidate/native/receiving checks and actual immutable publication remain required; they cannot be inferred from this receipt.",
+  "new_scientific_effects_run": false,
+  "shared_files_edited": false,
+  "public_payload": "Aggregate repository/source counts and evidence identities only; no individual-labelled derived data."
+}

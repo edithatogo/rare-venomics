@@ -8,14 +8,18 @@ import hashlib
 import json
 import re
 import shutil
+import socket
+import ssl
 import stat
 import subprocess
 import sys
 import tempfile
+import time
 from dataclasses import dataclass
+from http.client import IncompleteRead
 from pathlib import Path
 from typing import Any, cast
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 
 import publisher as pub
 from huggingface_hub import HfApi
@@ -26,6 +30,7 @@ Record = dict[str, Any]
 MAX_RECORD = 2 * 1024 * 1024
 MAX_BUNDLE = 64 * 1024 * 1024
 SOURCE_DISK_RESERVE = 2_000_000_000
+SOURCE_FETCH_ATTEMPTS = 3
 TOP_OUTPUTS = {
     "config.json",
     "plan.json",
@@ -58,6 +63,52 @@ def record_http_status(receipt: Record, exc: Exception) -> None:
         status = exc.response.status_code
     if type(status) is int and 100 <= status <= 599:
         receipt["http_status"] = status
+
+
+def transient_source_error(exc: Exception) -> bool:
+    """Only known public-download transport failures can consume a retry."""
+    if isinstance(exc, HTTPError):
+        return exc.code in {429, 500, 502, 503, 504}
+    reason = exc.reason if isinstance(exc, URLError) else exc
+    if isinstance(reason, ssl.SSLError):
+        return False
+    if isinstance(reason, socket.gaierror):
+        return reason.errno == socket.EAI_AGAIN
+    return isinstance(reason, (TimeoutError, ConnectionError, IncompleteRead))
+
+
+def fetch_source(path: Path, obj: pub.ArchiveObject | pub.ExternalObject, receipt: Record) -> bool:
+    """Retry the existing verified downloader; never retry publication or integrity failures."""
+    attempts: list[Record] = []
+    receipt.setdefault("source_fetches", []).append(
+        {"cache_path": obj["cache_path"], "attempts": attempts}
+    )
+    attempt = 1
+    while True:
+        entry: Record = {"attempt": attempt}
+        attempts.append(entry)
+        try:
+            created = pub.fetch_archive(path, obj)
+        except Exception as exc:
+            entry.update(status="failed", failure_type=type(exc).__name__)
+            record_http_status(entry, exc)
+            reason = exc.reason if isinstance(exc, URLError) else exc
+            if reason is not exc:
+                entry["reason_type"] = type(reason).__name__
+            if isinstance(reason, OSError) and type(reason.errno) is int:
+                entry["errno"] = reason.errno
+            retry = attempt < SOURCE_FETCH_ATTEMPTS and transient_source_error(exc)
+            entry["retry_scheduled"] = retry
+            if not retry:
+                raise
+            entry["retry_delay_seconds"] = attempt
+            if isinstance(exc, HTTPError):
+                exc.close()
+            time.sleep(attempt)
+            attempt += 1
+        else:
+            entry.update(status="verified", created_cache_file=created)
+            return created
 
 
 def digest(data: bytes) -> str:
@@ -482,7 +533,7 @@ def publish_input(
             obj["kind"] == "source_archive" or obj["kind"] == "external_source"
         ):
             path = pub.local_path(data_root, obj["cache_path"])
-            created = pub.fetch_archive(path, obj) if fetch else False
+            created = fetch_source(path, obj, result) if fetch else False
             expected_object = pub.verify_file(path, obj)
             if created and cleanup is not None:
                 created_sources[obj["cache_path"]] = cache_identity(path)

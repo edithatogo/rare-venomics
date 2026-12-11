@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "phase": "actual_local_installed_native_staged_hook_before_deep_verification",
+  "exit_code": 1,
+  "native_log_sha256": "7d4a3ed423155250778855dbf153861e5aaad03d4a0f6882ce2ed07e8439123f",
+  "gitleaks_status": "clean",
+  "secret_findings": 0,
+  "privacy_status": "blocking_findings",
+  "blocking_findings": 20,
+  "blocking_files": [
+    {
+      "path": "figures/summary.svg",
+      "generated_original_sha256": "b556fbeae5e8f0417983c269b57a2c3384d60e8d7435b7b8245f694e856b1973",
+      "findings": [
+        {
+          "count": 1,
+          "entity": "CREDIT_CARD",
+          "line": 192,
+          "path": "research/releases/2026-12-11-venomics-vit-results/figures/summary.svg",
+          "severity": "blocking"
+        },
+        {
+          "count": 1,
+          "entity": "AU_TFN",
+          "line": 298,
+          "path": "research/releases/2026-12-11-venomics-vit-results/figures/summary.svg",
+          "severity": "blocking"
+        },
+        {
+          "count": 1,
+          "entity": "CREDIT_CARD",
+          "line": 342,
+          "path": "research/releases/2026-12-11-venomics-vit-results/figures/summary.svg",
+          "severity": "blocking"
+        },
+        {
+          "count": 1,
+          "entity": "CREDIT_CARD",
+          "line": 359,
+          "path": "research/releases/2026-12-11-venomics-vit-results/figures/summary.svg",
+          "severity": "blocking"
+        },
+        {
+          "count": 1,
+          "entity": "CREDIT_CARD",
+          "line": 386,
+          "path": "research/releases/2026-12-11-venomics-vit-results/figures/summary.svg",
+          "severity": "blocking"
+        },
+        {
+          "count": 1,
+          "entity": "CREDIT_CARD",
+          "line": 408,
+          "path": "research/releases/2026-12-11-venomics-vit-results/figures/summary.svg",
+          "severity": "blocking"
+        },
+        {
+          "count": 1,
+          "entity": "CREDIT_CARD",
+          "line": 414,
+          "path": "research/releases/2026-12-11-venomics-vit-results/figures/summary.svg",
+          "severity": "blocking"
+        },
+        {
+          "count": 1,
+          "entity": "CREDIT_CARD",
+          "line": 451,
+          "path": "research/releases/2026-12-11-venomics-vit-results/figures/summary.svg",
+          "severity": "blocking"
+        },
+        {
+          "count": 1,
+          "entity": "CREDIT_CARD",
+          "line": 492,
+          "path": "research/releases/2026-12-11-venomics-vit-results/figures/summary.svg",
+          "severity": "blocking"
+        },
+        {
+          "count": 1,
+          "entity": "CREDIT_CARD",
+          "line": 527,
+          "path": "research/releases/2026-12-11-venomics-vit-results/figures/summary.svg",
+          "severity": "blocking"
+        },
+        {
+          "count": 1,
+          "entity": "CREDIT_CARD",
+          "line": 602,
+          "path": "research/releases/2026-12-11-venomics-vit-results/figures/summary.svg",
+          "severity": "blocking"
+        },
+        {
+          "count": 1,
+          "entity": "CREDIT_CARD",
+          "line": 617,
+          "path": "research/releases/2026-12-11-venomics-vit-results/figures/summary.svg",
+          "severity": "blocking"
+        },
+        {
+          "count": 1,
+          "entity": "CREDIT_CARD",
+          "line": 633,
+          "path": "research/releases/2026-12-11-venomics-vit-results/figures/summary.svg",
+          "severity": "blocking"
+        },
+        {
+          "count": 1,
+          "entity": "CREDIT_CARD",
+          "line": 775,
+          "path": "research/releases/2026-12-11-venomics-vit-results/figures/summary.svg",
+          "severity": "blocking"
+        },
+        {
+          "count": 1,
+          "entity": "CREDIT_CARD",
+          "line": 884,
+          "path": "research/releases/2026-12-11-venomics-vit-results/figures/summary.svg",
+          "severity": "blocking"
+        },
+        {
+          "count": 1,
+          "entity": "CREDIT_CARD",
+          "line": 1582,
+          "path": "research/releases/2026-12-11-venomics-vit-results/figures/summary.svg",
+          "severity": "blocking"
+        },
+        {
+          "count": 1,
+          "entity": "CREDIT_CARD",
+          "line": 3323,
+          "path": "research/releases/2026-12-11-venomics-vit-results/figures/summary.svg",
+          "severity": "blocking"
+        },
+        {
+          "count": 1,
+          "entity": "CREDIT_CARD",
+          "line": 3691,
+          "path": "research/releases/2026-12-11-venomics-vit-results/figures/summary.svg",
+          "severity": "blocking"
+        },
+        {
+          "count": 1,
+          "entity": "CREDIT_CARD",
+          "line": 4146,
+          "path": "research/releases/2026-12-11-venomics-vit-results/figures/summary.svg",
+          "severity": "blocking"
+        },
+        {
+          "count": 1,
+          "entity": "CREDIT_CARD",
+          "line": 4467,
+          "path": "research/releases/2026-12-11-venomics-vit-results/figures/summary.svg",
+          "severity": "blocking"
+        }
+      ]
+    }
+  ],
+  "advisory_findings": 75,
+  "scanner_coverage_complete": false,
+  "deep_verification_executed": false,
+  "interpretation": "Native gate remains authoritative. No rule, profile, scanner pin, exception registry or permissions change. The optional SVG is omitted from publication, not re-encoded; the previously reviewed PNG and complete scientific outputs remain byte-identical.",
+  "prior_candidate_manifest_sha256": "2034f2024e2bebc915c9de1cdd439e8637883618cf5203d41b0b9c5969d25f2b",
+  "prior_candidate_N2_sha256": "9ca5bbc5bea2c92ff75f8f27e108b86c4af23cb6564a1f44203bb42ec9971742",
+  "original_candidate_artifacts_retained_privately": true
+}

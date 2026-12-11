@@ -1,0 +1,206 @@
+{
+  "schema_version": 2,
+  "review_id": "2026-12-11-GSE92866-final-release-review",
+  "date": "2026-12-11",
+  "timezone": "Australia/Brisbane",
+  "candidate_revision": "768335fe6474e935ce1ab3e185dafd4bc4c64a6f",
+  "candidate_revision_role": "Historical execution and current integration base; final working-tree release is bound by exact manifest and N2 hashes, not represented as already committed.",
+  "scope": "Final VIT release N2.json, NOTICE, release-specific dataset card, complete 37-object manifest, exact evidence bindings and its publication-only registry entry. Additive to accepted scientific N2 and presentation/packaging reviews.",
+  "execution_mode": "actual_independent_agent",
+  "reviewers": [
+    {
+      "id": "/root/review_vit",
+      "roles": [
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "independence": "Separate read-only reviewer context; did not author the release metadata, manifest or registry. Wrote only private checks and review receipts.",
+      "limit": "One agent covering relevant roles, not human peer review or a separate legal/institutional authorisation."
+    }
+  ],
+  "findings": [
+    {
+      "id": "FINAL-01",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Final manifest and nested evidence bindings",
+      "evidence": [
+        "manifest.json",
+        "N2.json",
+        "final-release-checks.json"
+      ],
+      "observation": "All 37 object paths, byte sizes and SHA256 values match; total 2147028 bytes. The 36 N2-bound files equal the manifest family excluding N2.json itself. All 30 previously accepted integrated files remain exact. No extra, duplicated or unregistered object is included.",
+      "interpretation": "The manifest preserves the exact accepted complete result and evidence family.",
+      "recommended_action": "Accept this exact manifest hash.",
+      "status": "resolved"
+    },
+    {
+      "id": "FINAL-02",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Scientific scope in N2 metadata, NOTICE and release card",
+      "evidence": [
+        "N2.json",
+        "NOTICE.md",
+        "dataset-card.md",
+        "reviews/n2-independent-review.json"
+      ],
+      "observation": "Eleven people, 22 paired arrays, 18487 features, zero exclusions and all frozen aggregate values agree with the accepted receipt. Metadata retain denominator, composition, scan/processing, prior-use and clinical-interpretation limits. The card separates clinical, animal and response streams and does not join GSE240503 to the Bothrops pilot.",
+      "interpretation": "No contradictory or expanded biological, clinical, population, causal or novelty claim was found.",
+      "recommended_action": "Preserve benchmark-only interpretation and the inherited holds.",
+      "status": "resolved"
+    },
+    {
+      "id": "FINAL-03",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Attribution, distribution and historical execution",
+      "evidence": [
+        "NOTICE.md",
+        "N2.json",
+        "reviews/source-publication-attempt1-independent.json",
+        "reviews/source-publication-attempt2-independent.json"
+      ],
+      "observation": "The notice retains original investigators, accession, source revision and existing source-policy qualifications, with license other and no blanket relicensing. Historical execution remains bound to main 768335fe6474e935ce1ab3e185dafd4bc4c64a6f. Both actual failed curation attempts are retained; the metadata do not claim those sources were published or infer an unrecorded URL-error cause. Later operational publisher changes are distinguished from the frozen historical analysis.",
+      "interpretation": "Source intake, scientific admission and actual publication remain separate.",
+      "recommended_action": "Use the existing trusted publisher and retain later immutable readback as its own evidence.",
+      "status": "resolved"
+    },
+    {
+      "id": "FINAL-04",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Registry, relative publication paths and disclosure scope",
+      "evidence": [
+        "research/experiments/pipeline.json",
+        "manifest.json",
+        "dataset-card.md",
+        "final-release-checks.json"
+      ],
+      "observation": "One publication-only input_releases entry binds the exact manifest, owner T06.allergy_response_results and empty consumer_stages. All targets preserve relative paths below releases/2026-12-11-venomics-vit-results/. Every relative Markdown link checked resolves to a manifested file. The root card is not targeted. Payloads are the accepted feature aggregates, with no person-labelled derived response table.",
+      "interpretation": "Publishing this release does not schedule a new analysis or overwrite dataset-wide attribution; public links remain valid in both repository layouts.",
+      "recommended_action": "Keep final reviewer receipts outside the manifest under the explicitly excluded filenames to avoid a self-reference.",
+      "status": "resolved"
+    }
+  ],
+  "decision": "accepted_for_publication_manifest",
+  "scientific_disposition": "supporting_reproducibility_and_sensitivity_benchmark_only_unchanged",
+  "manifest_sha256": "2034f2024e2bebc915c9de1cdd439e8637883618cf5203d41b0b9c5969d25f2b",
+  "N2_sha256": "9ca5bbc5bea2c92ff75f8f27e108b86c4af23cb6564a1f44203bb42ec9971742",
+  "object_count": 37,
+  "object_size_bytes": 2147028,
+  "publication_mapping": "All object relative paths preserved beneath releases/2026-12-11-venomics-vit-results/; no dataset-root README replacement.",
+  "excluded_from_manifest": [
+    "manifest.json",
+    "reviews/final-release-review.json",
+    "reviews/final-release-review.md"
+  ],
+  "exclusion_reason": "The publisher separately receives the manifest. Final reviewer files bind the manifest hash and are retained in Git outside its object family, avoiding self-reference and changing none of the 37 objects.",
+  "evidence": {
+    "reviewed_metadata": [
+      {
+        "file": "manifest.json",
+        "bytes": 23114,
+        "sha256": "2034f2024e2bebc915c9de1cdd439e8637883618cf5203d41b0b9c5969d25f2b"
+      },
+      {
+        "file": "N2.json",
+        "bytes": 11718,
+        "sha256": "9ca5bbc5bea2c92ff75f8f27e108b86c4af23cb6564a1f44203bb42ec9971742"
+      },
+      {
+        "file": "NOTICE.md",
+        "bytes": 3758,
+        "sha256": "5f0a34cfbf1e20439029357665b2263a8da68ba3cffb050b8427a4e21f46f602"
+      },
+      {
+        "file": "dataset-card.md",
+        "bytes": 2435,
+        "sha256": "b3ffd02d2c70b7b06dfcd6bd3c73da3f8d626a35a40c82ed61576027203bd914"
+      }
+    ],
+    "checks": {
+      "file": "final-release-checks.json",
+      "bytes": 25297,
+      "sha256": "67ad22ccb89c840aa6eb6e7fab35568efa455c7996410253d381c0761ade366b"
+    },
+    "prior_scientific_N2": {
+      "file": "n2-independent-review.json",
+      "bytes": 19947,
+      "sha256": "e747f5e4e3b07451e5fb2d760aad1763e2f698a64a4ea2fb2d24bef7919ba149"
+    },
+    "prior_integration_review": {
+      "file": "release-integration-review.json",
+      "bytes": 11981,
+      "sha256": "bdf89fc192105058871282e1489c13cae8cf3e7d34b36ac65fbae84308e0f53e"
+    },
+    "independent_complete_family_oracle": {
+      "file": "full-oracle-actual-receipt.json",
+      "bytes": 4887,
+      "sha256": "830a6dbba7d39b5f6c97c9073b323c99f929a76bf4e8b2ca9583060ad4246df6"
+    },
+    "registry_snapshot": {
+      "file": "research/experiments/pipeline.json",
+      "sha256": "60bf294f65d52ac6b18384b4e8039150f695f2c626dbe2e5b86a47dd71d5135c",
+      "registry_key": "input_releases",
+      "entry": {
+        "id": "2026-12-11-venomics-vit-results",
+        "manifest": "research/releases/2026-12-11-venomics-vit-results/manifest.json",
+        "manifest_sha256": "2034f2024e2bebc915c9de1cdd439e8637883618cf5203d41b0b9c5969d25f2b",
+        "owner_milestone": "T06.allergy_response_results",
+        "consumer_stages": [],
+        "mode": "publish"
+      },
+      "scope": "This exact VIT entry is accepted; unrelated later source entries require their own relevant review."
+    },
+    "old_Bothrops_scope_confirmation": {
+      "file": "research/releases/2026-12-11-venomics-first-results/N2.md",
+      "sha256": "73a0af9bb54451fbb6e415de488af2d3bc525ac91952f9507a2d1ad8445df2ea",
+      "use": "Confirmed only that the existing separate pilot links the same fourteen snakes and clinical cases; no Bothrops reanalysis performed."
+    },
+    "relative_links_verified": 15,
+    "all_object_hashes_sizes_and_bindings_passed": true,
+    "new_effects_run": false
+  },
+  "limitations": [
+    "Earlier clinical/source/measurement limitations and stronger-claim holds remain unchanged.",
+    "This review verifies release content and registry intent; it does not replace current-candidate native/hosted checks, protected receiving-main acceptance, operational publisher review or actual immutable Hub readback.",
+    "Historical analysis should be reproduced at its retained execution revision because later operational publisher changes may correctly fail the historical whole-file freeze pin.",
+    "The separate GSE240503 source-only qualification does not provide new validation participants or admit a biological model here.",
+    "No expression calculation, numerical model, new selection or additional literature analysis was run during this final metadata review."
+  ],
+  "adversarial_findings": [
+    "Tried to find missing/extra object bytes, duplicate or traversing paths, inconsistent N2 bindings or a changed accepted file; none found.",
+    "Challenged publication mapping for broken relative links and root-card replacement; all checked links resolve within the manifested tree and the root card is untouched.",
+    "Compared every N2 aggregate field with the accepted consumer receipt and checked nominal people versus assay/feature counts; no altered result or denominator found.",
+    "Checked for conflation of completed analysis, partial source acquisition and publication. Both failed attempts remain failed and later operational code is explicitly distinguished.",
+    "Checked whether the registry would trigger an additional consumer or introduce self-reference; consumer_stages is empty and the final reviewer filenames are outside the object family."
+  ],
+  "strongest_alternative_explanation": "Metadata could overstate a source-acquisition or presentation success as new biological validation, or imply the latest operational publisher produced the historical frozen analysis. The reviewed release instead preserves exact old execution identities, failed source attempts and benchmark-only scope.",
+  "attempted_falsification": {
+    "executed": [
+      "All 37 source/destination path, size and SHA256 checks",
+      "Complete N2 binding and aggregate-value comparison",
+      "Unchanged accepted 30-file integration check",
+      "All relative Markdown links within the manifested tree",
+      "Registry diff against receiving main and exact publication-only entry",
+      "Exact copied historical attempt receipts and no-success-claim check",
+      "Read all final N2/NOTICE/card interpretation text"
+    ],
+    "not_executed": [
+      "New expression effect run",
+      "New hypothesis tests or selected-feature analysis",
+      "Current-candidate full CI",
+      "Publisher upload",
+      "Immutable remote readback"
+    ]
+  },
+  "decision_impact": "No scientific, content, disclosure or manifest blocker remains for this exact VIT release. Proceed through the already required current-source publication route and record actual receiving/publisher/readback outcomes; no new user decision is required by this review.",
+  "remaining_delivery": [
+    "Current integrated candidate receiving checks and operational publisher acceptance",
+    "Actual trusted publisher run",
+    "Immutable remote object readback"
+  ],
+  "public_payload": "Aggregate findings, file identities, checks and retained limitations only."
+}

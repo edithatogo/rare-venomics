@@ -1,0 +1,276 @@
+{
+  "schema_version": 2,
+  "review_id": "2026-12-11-GSE92866-release-integration-addendum",
+  "date": "2026-12-11",
+  "timezone": "Australia/Brisbane",
+  "candidate_revision": "768335fe6474e935ce1ab3e185dafd4bc4c64a6f",
+  "candidate_revision_role": "Receiving-main base only; this working-tree release delta is bound by the per-file hashes below.",
+  "scope": "Root N2 narrative delta, complete-family figures, deterministic compression and copied evidence. N2.json, NOTICE, release card and final manifest are not covered by this additive stage.",
+  "execution_mode": "actual_independent_agent",
+  "reviewers": [
+    {
+      "id": "/root/review_vit",
+      "roles": [
+        "R03",
+        "R04",
+        "R05"
+      ],
+      "independence": "Read-only shared code and data; private replay/checks only. Did not author integrated report, plots or packaging."
+    }
+  ],
+  "findings": [
+    {
+      "id": "INT-01",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Root report versus exact accepted author report",
+      "evidence": [
+        "N2.md",
+        "reviews/N2-author.md",
+        "reviews/n2-independent-review.json"
+      ],
+      "observation": "Reviewed the complete textual delta: updated acceptance status, links, compressed-file description and complete-family figure. Frozen results, units, measurement, prior-use interpretation and all limitations are unchanged.",
+      "interpretation": "No expansion of the accepted scientific claim.",
+      "recommended_action": "Accept the exact integrated narrative.",
+      "status": "resolved"
+    },
+    {
+      "id": "INT-02",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Complete-family figure data and rendering",
+      "evidence": [
+        "figures/plot.py",
+        "figures/provenance.json",
+        "figures/visual-review.json",
+        "release-integration-checks.json"
+      ],
+      "observation": "Private replay of the exact plot script reproduced PNG, SVG and provenance byte-for-byte. Independent histogram and hexbin counts each total 18487; observed ranges lie inside the axes. Rendered PNG labels and legend were visually inspected and are legible without clipping.",
+      "interpretation": "Display-only use of the accepted aggregate table, with no new effect fit, feature selection or omitted tails. Log colour indicates bin counts, not effect significance.",
+      "recommended_action": "Accept both complete-family figure formats with the stated descriptive caption.",
+      "status": "resolved"
+    },
+    {
+      "id": "INT-03",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Deterministic payload and evidence retention",
+      "evidence": [
+        "packaging.json",
+        "release-packaging-checks.json",
+        "release-integration-checks.json"
+      ],
+      "observation": "Both gzip payloads reproduce the exact executed CSV bytes. Fresh compression with empty filename, zero mtime and level nine is byte-identical. Sixteen copied evidence files match private originals. The additional historical source-publication summary matches its actual failed artifact and raw receipts.",
+      "interpretation": "Packaging preserves the complete admitted measurements and failures without rewriting numerical content.",
+      "recommended_action": "Accept these exact payloads and provenance; keep final publisher/readback records separate.",
+      "status": "resolved"
+    }
+  ],
+  "decision": "accepted_release_integration_delta",
+  "scientific_disposition": "benchmark_only_unchanged",
+  "limitations": [
+    "The earlier biological/source/N2 holds remain unchanged.",
+    "No expression effect was recomputed; the plotting replay uses the already accepted aggregate CSV.",
+    "The SVG was not separately viewed through an interactive renderer; its bytes exactly match the private replay of the same figure as the inspected PNG.",
+    "Final N2 metadata, NOTICE, card, manifest and actual publication/readback require their subsequent bounded review.",
+    "The historical first source-publication attempt is recorded as failed; no root cause is inferred from a later successful direct public HEAD request."
+  ],
+  "evidence": {
+    "prior_independent_N2_review": {
+      "file": "n2-independent-review.json",
+      "bytes": 19947,
+      "sha256": "e747f5e4e3b07451e5fb2d760aad1763e2f698a64a4ea2fb2d24bef7919ba149"
+    },
+    "actual_full_family_oracle": {
+      "file": "full-oracle-actual-receipt.json",
+      "bytes": 4887,
+      "sha256": "830a6dbba7d39b5f6c97c9073b323c99f929a76bf4e8b2ca9583060ad4246df6"
+    },
+    "checks": {
+      "file": "release-integration-checks.json",
+      "bytes": 7877,
+      "sha256": "dca1ab0aa2c8f06fa4064c41fdebb6b9d7ca7d73a23521df8089ef574e9813e6"
+    },
+    "packaging_checks": {
+      "file": "release-packaging-checks.json",
+      "bytes": 690,
+      "sha256": "3b0f05d981776e2e49cd66e61184e701e48647bb4b6d15fe918680cc7b8aae33"
+    },
+    "reviewed_files": [
+      {
+        "file": "N2.md",
+        "bytes": 18142,
+        "sha256": "06a55fb468c51b050ca50c9a66a5bbe1033d5e2c0a44591bcf67c38dd05c53cd"
+      },
+      {
+        "file": "artifact-provenance.json",
+        "bytes": 958,
+        "sha256": "efc0c300a8458473a03e03d70a686b73a038df30dfde44be4f6100a48d6d78a8"
+      },
+      {
+        "file": "execution.json",
+        "bytes": 2173,
+        "sha256": "61569b4eb88febb5dd79bf879bfdc03665c8ce4e4cf31d29645b1f6bb087b656"
+      },
+      {
+        "file": "figures/plot.py",
+        "bytes": 4665,
+        "sha256": "51a9900e513eaf475d9477ca77c4e8cff3fdcdd9ad8c74094de2c4ad05c7a7b1"
+      },
+      {
+        "file": "figures/provenance.json",
+        "bytes": 1051,
+        "sha256": "f0a112be987fdb94141db2ce40694fff67429b9465629f79dbbfaf154e4a3467"
+      },
+      {
+        "file": "figures/summary.png",
+        "bytes": 263599,
+        "sha256": "0a32fcf3c62fc005ef06c49c9c2adb1bf3b478da8eb50f45545681aea0559e28"
+      },
+      {
+        "file": "figures/summary.svg",
+        "bytes": 209659,
+        "sha256": "b556fbeae5e8f0417983c269b57a2c3384d60e8d7435b7b8245f694e856b1973"
+      },
+      {
+        "file": "figures/visual-review.json",
+        "bytes": 1193,
+        "sha256": "bcdfdad0adc5016fb7bc47a2d957adfa65c9573b61837f0e1d22401168c0498f"
+      },
+      {
+        "file": "packaging.json",
+        "bytes": 1569,
+        "sha256": "1c8df108b0c4426ce766ffafec0552ec800c2e975e07352a247b10bda2dd04c5"
+      },
+      {
+        "file": "payloads/excluded-features.csv.gz",
+        "bytes": 39,
+        "sha256": "2ec9a8f121049088ce6e369fae9be17b2a853a1cc7d76fdca915894031665882"
+      },
+      {
+        "file": "payloads/feature-response.csv.gz",
+        "bytes": 1387754,
+        "sha256": "09bf1bdac8d18ef05d1f33f503e06b5a5dc1cc0c3a299a748381eb874353fa65"
+      },
+      {
+        "file": "payloads/receipt.json",
+        "bytes": 2828,
+        "sha256": "990234485e9f17de0ebdcbf9501d391292dcd4f862e04c3a9427c345ff5661d1"
+      },
+      {
+        "file": "reviews/N2-author-findings.json",
+        "bytes": 7570,
+        "sha256": "a91f4f645c5fbf22ac2bb86f9b37e5ab37911ead94308ac10fa802d470bab3de"
+      },
+      {
+        "file": "reviews/N2-author-searches.json",
+        "bytes": 29961,
+        "sha256": "8318fe62c855ef70bc2e17e64d3afdab17a9d8a93fe9ce03db9eee6991b82786"
+      },
+      {
+        "file": "reviews/N2-author.md",
+        "bytes": 17296,
+        "sha256": "5e05f1fee9da4e4addf5811a2be7375447cb14992a2d54292b1efc5655fbe974"
+      },
+      {
+        "file": "reviews/artifact-receiving.json",
+        "bytes": 2150,
+        "sha256": "417d0122ec268cdc2e83fcb9f2bd98d9e1da5859d1d697acd9d24488b8195d16"
+      },
+      {
+        "file": "reviews/independent-oracle-results.json",
+        "bytes": 4887,
+        "sha256": "830a6dbba7d39b5f6c97c9073b323c99f929a76bf4e8b2ca9583060ad4246df6"
+      },
+      {
+        "file": "reviews/independent-oracle-synthetic.json",
+        "bytes": 328,
+        "sha256": "5eac9a9fa3446ee0945ee509c5739015a6b351a6a288cdf2262716eeba3fd2f0"
+      },
+      {
+        "file": "reviews/independent-oracle.py",
+        "bytes": 25623,
+        "sha256": "930f0f752a21ad0f26f0939ee0f8b481604fba22021f674b45b6296b513bfcf0"
+      },
+      {
+        "file": "reviews/n2-independent-review.json",
+        "bytes": 19947,
+        "sha256": "e747f5e4e3b07451e5fb2d760aad1763e2f698a64a4ea2fb2d24bef7919ba149"
+      },
+      {
+        "file": "reviews/n2-independent-review.md",
+        "bytes": 8418,
+        "sha256": "81f707c1ae1ba96275e03d02b94535df42baa7c78f7220606cf9cb534e8a6df6"
+      },
+      {
+        "file": "reviews/n2-independent-searches.json",
+        "bytes": 14962,
+        "sha256": "1821a5732dab96a6cfc98b09fcc49ed27ea116962b3e701c36dedc842fd992e1"
+      },
+      {
+        "file": "reviews/publisher-sast-disposition-review.json",
+        "bytes": 9206,
+        "sha256": "d757a056ca9eb01d111bd8c0dc5750e759a9067c80b2a2aa07a29212fd80a244"
+      },
+      {
+        "file": "reviews/source-main217-git-receiving.json",
+        "bytes": 861,
+        "sha256": "c110e0c2f10bfb4211657b0d457cf0d3e29cff089ad0f599c2cd0dabd165ba1e"
+      },
+      {
+        "file": "reviews/source-main217-receiving.json",
+        "bytes": 4703,
+        "sha256": "928f6e7eb6ff1dd760d6fa92244a65e0dd51b70966945dc3c89a0a87c3e4d158"
+      },
+      {
+        "file": "reviews/source-main217-receiving.md",
+        "bytes": 1714,
+        "sha256": "b2af3040047b8984ce7562ca0fff3e3fc029f46b7af46a17d30e99cd7c4fdb80"
+      },
+      {
+        "file": "reviews/source-pr217-receiving.json",
+        "bytes": 53308,
+        "sha256": "3198c9296653dccd66ce3ad740d2296f93c8a9c2be0941dd19ad212134a6afa9"
+      },
+      {
+        "file": "reviews/source-pr217-receiving.md",
+        "bytes": 5182,
+        "sha256": "59c4a52d1b3d6b830dc9971d1404fcb1852b9d8b0cf1f7e03a7fff21a0ae65ff"
+      },
+      {
+        "file": "reviews/source-publication-attempt1.json",
+        "bytes": 1778,
+        "sha256": "61009ab2b88146c8677a0efce37e948b7d5a70d2b3d9b1b1a1323c383e1ae529"
+      },
+      {
+        "file": "vit-strict-gate.json",
+        "bytes": 234,
+        "sha256": "4d3a9d8a4a422add1c3a00704580cdf4e0cf335887e8cadca8af71e75337e6ab"
+      }
+    ]
+  },
+  "adversarial_findings": [
+    "Challenged whether compressed outputs rewrote or omitted rows: exact round trips and recompression passed.",
+    "Challenged hidden feature selection or clipped ranges in histograms/hexagons: both full-family totals and complete ranges passed.",
+    "Challenged whether the release report expanded N2 acceptance into clinical efficacy or completed publication: the delta preserves the limits and separates delivery records.",
+    "Distinguished sixteen byte-copied evidence objects from one newly composed historical-failure summary and verified the latter against original receipts."
+  ],
+  "strongest_alternative_explanation": "Clinical/biological alternatives in the accepted N2 review remain viable. Presentation could otherwise exaggerate effects through feature selection, range clipping or unlabelled count scales; those display risks were checked and not found.",
+  "attempted_falsification": {
+    "executed": [
+      "Exact author/root report diff",
+      "Private byte-identical figure replay",
+      "Independent complete histogram/hexbin totals and range checks",
+      "Rendered PNG inspection",
+      "Original artifact roundtrip and deterministic recompression",
+      "Copied-evidence hash comparison and historical failure raw-receipt check"
+    ],
+    "not_executed": [
+      "New biological effect model",
+      "New feature selection",
+      "Final publisher execution"
+    ]
+  },
+  "decision_impact": "No blocking finding for the exact narrative/figure/packaging integration. This receipt is additive and does not replace or broaden scientific N2 admission. Proceed to the final metadata/manifest review.",
+  "public_payload": "Aggregate presentation, exact file hashes and verification outcomes only."
+}

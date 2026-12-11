@@ -1,0 +1,430 @@
+{
+  "schema_version": 2,
+  "review_id": "VENOMICS-EARLY-VIT-FINAL-SOURCE-RELEASE-INDEPENDENT-2026-12-11",
+  "candidate_revision": {
+    "base": "768335fe6474e935ce1ab3e185dafd4bc4c64a6f",
+    "state": "Final exact source-release working candidate with independently read staged GEO bytes; complete native/integrated receiving is separate."
+  },
+  "scope": "Final GSE240503 early-VIT original-source release selection, full-byte identities, rights, minimal metadata, aggregate units, additive static-code qualification and two-path Git byte-fidelity repair. The VIT results selection and numerical interpretation are reviewed separately.",
+  "execution_mode": "actual_independent_agent_read_only_full_source_replay_static_text_review_and_no_fetch_no_upload_preparation",
+  "reviewers": [
+    {
+      "agent": "/root/review_sources",
+      "roles": [
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ],
+      "author_of_reviewed_files": false,
+      "model_identity": "GPT-6 Astra Pro as exposed in session; build/version not exposed",
+      "tools": "Independent full OpenXML/SOFT parsing, complete hashes/CRCs/provider checksums, exact projection reconstruction, static archive/member review, source manifest prepare, Git staged-byte/filter/attribute checks."
+    }
+  ],
+  "decision": "accepted_for_exact_source_release",
+  "decision_scope": "Source selection and byte-fidelity acceptance for manifest 16646f0a only. This does not claim a new scientific admission, a clean full candidate/native gate, a hosted acquisition success or a Hub publication.",
+  "reviewed_file_identities": [
+    {
+      "path": "research/releases/2026-12-11-t06-early-vit-originals/manifest.json",
+      "size_bytes": 23194,
+      "sha256": "16646f0ae838308c74d6675135ee8ca2763ded3dc16f88ab2f7ed3311532974a"
+    },
+    {
+      "path": ".gitattributes",
+      "size_bytes": 275,
+      "sha256": "8d3afe23cff2afb6283c2714749c8c309096b371a3b81dcb30abfbfe063cf0d6"
+    },
+    {
+      "path": "research/releases/2026-12-11-t06-early-vit-originals/NOTICE.md",
+      "size_bytes": 4365,
+      "sha256": "4e0aaaac35565f5cca76de936ad49a4e8898bdefcff0553c8c1b8588adf90072"
+    },
+    {
+      "path": "research/releases/2026-12-11-t06-early-vit-originals/dataset-card.md",
+      "size_bytes": 2787,
+      "sha256": "e6d50c56fd3c37422d3bc3ef127693d5be82b81d966002e5777f7365b348608d"
+    }
+  ],
+  "selected_payload_identities": [
+    {
+      "path_in_repo": "bronze/geo/GSE240503/GSE240503_SYSTACT_Th2_RNAseq_processed_data_20230801_for_geo_sorted.xlsx",
+      "kind": "external_source",
+      "size_bytes": 45365446,
+      "sha256": "26ed4e564a8530e7dd6de3c7fdd6725f20d8913468693b77eaa5fb3a00605c92"
+    },
+    {
+      "path_in_repo": "bronze/geo/GSE240503/PMC11599746.xml",
+      "kind": "external_source",
+      "size_bytes": 251976,
+      "sha256": "50f270d0266cd5d4580d3dc6a61496029015e675e2de7112c637909d4fd9af97"
+    },
+    {
+      "path_in_repo": "bronze/zenodo/13926742/systact-code.zip",
+      "kind": "external_source",
+      "size_bytes": 55165,
+      "sha256": "90145dbc5cff1cc273e7bd6fcb21e305176d39ed464d2ec64a85f61d10cdfb66"
+    },
+    {
+      "path_in_repo": "releases/2026-12-11-t06-early-vit-originals/qualification/README.md",
+      "kind": "metadata",
+      "size_bytes": 8892,
+      "sha256": "1b26ecb6fb3355ef7ec878254febc2278e55122ab5ad8298d76a452f770f904d"
+    },
+    {
+      "path_in_repo": "releases/2026-12-11-t06-early-vit-originals/qualification/code-source/code-qualification.json",
+      "kind": "metadata",
+      "size_bytes": 15952,
+      "sha256": "fe7e8c039fcc02201931a6f55628c28b21d3ee6bc74509e2d87df3b319993bd1"
+    },
+    {
+      "path_in_repo": "releases/2026-12-11-t06-early-vit-originals/qualification/code-source/code-qualification.md",
+      "kind": "metadata",
+      "size_bytes": 6313,
+      "sha256": "f6c8bb95db57f51e2696d9ae04971407cb1509b421e5b68c1fc4969a30e2632c"
+    },
+    {
+      "path_in_repo": "releases/2026-12-11-t06-early-vit-originals/qualification/code-source/followup-receipt.json",
+      "kind": "metadata",
+      "size_bytes": 3784,
+      "sha256": "4a21b78fd6feba146ce60cc834471e2dcbf0a0799b4e680d3f343ec03f334eb1"
+    },
+    {
+      "path_in_repo": "releases/2026-12-11-t06-early-vit-originals/qualification/code-source/receipt.json",
+      "kind": "metadata",
+      "size_bytes": 724,
+      "sha256": "d234ea877f0bc1344767142de9d4f6d4ad386f40442cf086427f746e728999f0"
+    },
+    {
+      "path_in_repo": "releases/2026-12-11-t06-early-vit-originals/qualification/code-source/zenodo-record-scientific.json",
+      "kind": "metadata",
+      "size_bytes": 1513,
+      "sha256": "0b4ad8701737e0ff39cd1d631a4eb28d5c03e63830f0d422caaa74898b14c4cc"
+    },
+    {
+      "path_in_repo": "releases/2026-12-11-t06-early-vit-originals/qualification/project_metadata.py",
+      "kind": "metadata",
+      "size_bytes": 3080,
+      "sha256": "982cf492cd57ea6fa1897d08fe9b5f8d93b124149e592bc70076f0404acd3b32"
+    },
+    {
+      "path_in_repo": "releases/2026-12-11-t06-early-vit-originals/qualification/project_zenodo.py",
+      "kind": "metadata",
+      "size_bytes": 2503,
+      "sha256": "3d45fea78f67c969352fec23f0bf2d3d40683b0802e7fc0a768873351a2b5b51"
+    },
+    {
+      "path_in_repo": "releases/2026-12-11-t06-early-vit-originals/qualification/qualification.json",
+      "kind": "metadata",
+      "size_bytes": 10287,
+      "sha256": "9e71161a1a6736e683e200de8ffaef47bc695f1203cf0a10590b0bb08f91b874"
+    },
+    {
+      "path_in_repo": "releases/2026-12-11-t06-early-vit-originals/qualification/qualify_gse240503.py",
+      "kind": "metadata",
+      "size_bytes": 15017,
+      "sha256": "fa6dc90fec8bf8e1fdbf705ef80dbf2635c6e0e147d74450a2ea49b73e64b68a"
+    },
+    {
+      "path_in_repo": "releases/2026-12-11-t06-early-vit-originals/qualification/retrieval.json",
+      "kind": "metadata",
+      "size_bytes": 1517,
+      "sha256": "e45228c01ee89e924cdeac61e5268e787493f640047e9f25372bd20b6a400840"
+    },
+    {
+      "path_in_repo": "releases/2026-12-11-t06-early-vit-originals/qualification/reviews/early-vit-publisher-sast-review.json",
+      "kind": "metadata",
+      "size_bytes": 12150,
+      "sha256": "b46cb4d02d2f3524bb695ae39482ce842ffc0b05021427c8a3fbdac60bc37ef1"
+    },
+    {
+      "path_in_repo": "releases/2026-12-11-t06-early-vit-originals/qualification/reviews/early-vit-publisher-sast-review.md",
+      "kind": "metadata",
+      "size_bytes": 2250,
+      "sha256": "a73110196bd732d7b364c96bfef8e5775d635b147bcc80fa0b5f438c518b3a3e"
+    },
+    {
+      "path_in_repo": "releases/2026-12-11-t06-early-vit-originals/qualification/reviews/n2-opengrep-current-scan.json",
+      "kind": "metadata",
+      "size_bytes": 1561,
+      "sha256": "52e8ad167456aa7764eef88056a18183a6b2a81e177c0003e4f20e088e28cac3"
+    },
+    {
+      "path_in_repo": "releases/2026-12-11-t06-early-vit-originals/qualification/reviews/n2-publisher-ast-and-sast-checks.json",
+      "kind": "metadata",
+      "size_bytes": 1714,
+      "sha256": "618cda7101809184cbbff80cc804960a9e71627190ab31b0b07a6d9ff412d2f7"
+    },
+    {
+      "path_in_repo": "releases/2026-12-11-t06-early-vit-originals/qualification/reviews/n2-source-literal-and-projection-checks.json",
+      "kind": "metadata",
+      "size_bytes": 2124,
+      "sha256": "f7fafbf3155ec3ecf4982a63637cfea694cf74516db2060502897dfa4beafa31"
+    },
+    {
+      "path_in_repo": "releases/2026-12-11-t06-early-vit-originals/qualification/reviews/n2-zenodo-projection-checks.json",
+      "kind": "metadata",
+      "size_bytes": 688,
+      "sha256": "a334a09dd1e4a66800d9e34cd4bc03a1a53720469a2e5c9901e3d5094af9a994"
+    },
+    {
+      "path_in_repo": "releases/2026-12-11-t06-early-vit-originals/qualification/reviews/source-independent-checks.json",
+      "kind": "metadata",
+      "size_bytes": 6423,
+      "sha256": "992e2c7773c543b8c7e3c9a38406f6773eb2e87c4038350aabec95e1aacfc0ad"
+    },
+    {
+      "path_in_repo": "releases/2026-12-11-t06-early-vit-originals/qualification/reviews/source-retry-ast-checks.json",
+      "kind": "metadata",
+      "size_bytes": 1272,
+      "sha256": "c054ab0751b3df76cd480a987e44a00e5063d7237dc89933a2610d3edab46039"
+    },
+    {
+      "path_in_repo": "releases/2026-12-11-t06-early-vit-originals/qualification/reviews/source-retry-author-receipt.json",
+      "kind": "metadata",
+      "size_bytes": 4884,
+      "sha256": "373ed53b08416f9ba72328ca768134a3a20f43f1ce38e36e43b22e4ec253f7ae"
+    },
+    {
+      "path_in_repo": "releases/2026-12-11-t06-early-vit-originals/qualification/reviews/source-retry-final-regression.json",
+      "kind": "metadata",
+      "size_bytes": 1247,
+      "sha256": "98c3e7c9cd315380df24d38383bd9b26a52db3e5e56117fc0834c11012b9176a"
+    },
+    {
+      "path_in_repo": "releases/2026-12-11-t06-early-vit-originals/qualification/reviews/source-retry-independent-checks.json",
+      "kind": "metadata",
+      "size_bytes": 9525,
+      "sha256": "27bd072eed59e798c98af6a0a4ee50eaa14834bb44f01887661ef86494dae931"
+    },
+    {
+      "path_in_repo": "releases/2026-12-11-t06-early-vit-originals/qualification/reviews/source-retry-review.json",
+      "kind": "metadata",
+      "size_bytes": 9498,
+      "sha256": "8bca567a43c674559beb49b6095be9cf65f6d9c69765f9f33a271f290a2a7697"
+    },
+    {
+      "path_in_repo": "releases/2026-12-11-t06-early-vit-originals/qualification/reviews/source-retry-review.md",
+      "kind": "metadata",
+      "size_bytes": 2034,
+      "sha256": "8ac9b7705878f1e7393c63359ca5c06164f63f15c4a46d207f48618a78eec28f"
+    },
+    {
+      "path_in_repo": "releases/2026-12-11-t06-early-vit-originals/NOTICE.md",
+      "kind": "metadata",
+      "size_bytes": 4365,
+      "sha256": "4e0aaaac35565f5cca76de936ad49a4e8898bdefcff0553c8c1b8588adf90072"
+    },
+    {
+      "path_in_repo": "releases/2026-12-11-t06-early-vit-originals/dataset-card.md",
+      "kind": "metadata",
+      "size_bytes": 2787,
+      "sha256": "e6d50c56fd3c37422d3bc3ef127693d5be82b81d966002e5777f7365b348608d"
+    },
+    {
+      "path_in_repo": "releases/2026-12-11-t06-early-vit-originals/metadata/GSE240503-gsm-scientific.txt",
+      "kind": "metadata",
+      "size_bytes": 788054,
+      "sha256": "a4c05ac5a1f4dde04f5fe36dc4549d9b808a2f71c7de3ca78f524d7eac2c9013"
+    },
+    {
+      "path_in_repo": "releases/2026-12-11-t06-early-vit-originals/metadata/GSE240503-series-scientific.txt",
+      "kind": "metadata",
+      "size_bytes": 12581,
+      "sha256": "802fb65b99ca94c8d19281cf3b699fdad7dd8d934288474bdd343fa3760f7edf"
+    },
+    {
+      "path_in_repo": "releases/2026-12-11-t06-early-vit-originals/metadata/projection-receipt.json",
+      "kind": "metadata",
+      "size_bytes": 2261,
+      "sha256": "1d96cb1e05409cf1abd29069c0fcbe2d69da8725948b3e50f78acb6be1857f8e"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "early-vit-final-manifest-checks.json",
+      "size_bytes": 18534,
+      "sha256": "2ae8a6ed1e967ca5b90f08bcd282650e5b2b803f3bd3279b589b1e02266d6c9c"
+    },
+    {
+      "path": "gse240503-source-independent-checks.json",
+      "size_bytes": 6423,
+      "sha256": "992e2c7773c543b8c7e3c9a38406f6773eb2e87c4038350aabec95e1aacfc0ad"
+    },
+    {
+      "path": "gse240503-static-code-independent-checks.json",
+      "size_bytes": 2002,
+      "sha256": "1ce2fa1a3e70f4bd49595656672d8c6b8dfa4d18667858ec0dc8678e0724bb8b"
+    },
+    {
+      "path": "n2-source-literal-and-projection-checks.json",
+      "size_bytes": 2124,
+      "sha256": "f7fafbf3155ec3ecf4982a63637cfea694cf74516db2060502897dfa4beafa31"
+    },
+    {
+      "path": "n2-zenodo-projection-checks.json",
+      "size_bytes": 688,
+      "sha256": "a334a09dd1e4a66800d9e34cd4bc03a1a53720469a2e5c9901e3d5094af9a994"
+    },
+    {
+      "path": "source-byte-fidelity-and-svg-boundary-review.json",
+      "size_bytes": 7478,
+      "sha256": "dd4576c91ac3ed33895662a161f7b0e26beb61a7020e65c716131d6dd0e8db18"
+    },
+    {
+      "path": "source-retry-review.json",
+      "size_bytes": 9498,
+      "sha256": "8bca567a43c674559beb49b6095be9cf65f6d9c69765f9f33a271f290a2a7697"
+    },
+    {
+      "path": "early-vit-publisher-sast-review.json",
+      "size_bytes": 12150,
+      "sha256": "b46cb4d02d2f3524bb695ae39482ce842ffc0b05021427c8a3fbdac60bc37ef1"
+    }
+  ],
+  "findings": [
+    {
+      "id": "FS-001",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Complete selected source identity and local preparation",
+      "observation": "All 32 declared objects were read in full and matched length/SHA256: 46,607,587 bytes, including three original sources totalling 45,672,587 bytes. The existing publisher locally prepared all 32 plus two generated objects (34 payloads, 46,639,026 bytes), with fetch disabled, no network and no upload. The original Zenodo archive also passes provider MD5 and all 58 ZIP CRCs.",
+      "interpretation": "Exact local source preparation is established; it is distinct from remote acquisition and publication.",
+      "recommended_action": "Publish only the reviewed manifest through the existing gated mechanism and verify actual immutable readback.",
+      "status": "resolved",
+      "evidence": [
+        "early-vit-final-manifest-checks.json",
+        "n2-source-literal-and-projection-checks.json"
+      ]
+    },
+    {
+      "id": "FS-002",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Biological units and temporal interpretation",
+      "observation": "Independent direct parsing reproduced 18,763 unique feature rows, 187 sample columns and all 3,508,681 finite measurement cells. All headers match source metadata and series membership. Repeated source donor labels, independently corroborated by filename tokens, identify 38 people: 10 healthy, 14 venom-allergic and 14 pollen-allergic. Group-specific visit codes and missing visits are retained; no duplicate donor/time cell appears. This differs from nominal enrolled cohort counts and the whole-blood one-year benchmark.",
+      "interpretation": "Assays, source-labelled people and enrolled participants remain distinct. The source supports early sorted-Th2 intake, not 187 independent people, natural-envenomation outcomes or linkage to GSE92866.",
+      "recommended_action": "Retain the source-specific unit/timing map and qualify a separate estimable question before analysis.",
+      "status": "resolved",
+      "evidence": [
+        "gse240503-source-independent-checks.json"
+      ]
+    },
+    {
+      "id": "FS-003",
+      "role_id": "R02",
+      "severity": "observation",
+      "claim_or_check": "Static code clarifies provenance without establishing a runnable design",
+      "observation": "Seven exact archived members and all 14 cited line-bound findings were independently checked. The code labels the leading filename token batch; all 20 directory-token families correspond to GEO prefixes after one explicit pilot-study suffix removal. It documents filtering, normalisation, voom expression and a plain expression matrix entering the shown repeated-person fit. Counts/outlier workspaces, covariates and exact export/weight binding are absent. Its 188-assay/39-person and 18,345-feature stages differ from the deposited 187-assay/38-person/18,763-feature matrix. targets.txt is generated from missing covariates, not another independent original input.",
+      "interpretation": "Filename-batch naming is resolved at the source-code level; complete preparation batches, successful adjustment, exact workbook reconstruction and a new biological design remain unqualified. No archived R/shell code was executed.",
+      "recommended_action": "Keep this as an additive source qualification, preserve stage differences and do not use absent dependencies or weights as if observed.",
+      "status": "resolved",
+      "evidence": [
+        "gse240503-static-code-independent-checks.json"
+      ]
+    },
+    {
+      "id": "FS-004",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Source-specific attribution and rights",
+      "observation": "The NOTICE retains the NCBI public molecular-data basis and contributor qualifications without inventing a GEO accession licence. The exact article retains explicit CC BY 4.0, attribution and third-party credit-line exceptions. The official Zenodo record declares CC BY 4.0 and the archived README declares MIT without separate full licence text; both statements remain unchanged and their priority is not invented. CyTOF is separately restricted and not acquired. Failed supplementary-file accesses remain failed.",
+      "interpretation": "The selected source originals and accompanying qualification retain their specific rights and access boundaries.",
+      "recommended_action": "Keep NOTICE and original source identities with the mirrored objects; do not extend this basis to restricted modalities or unacquired supplements.",
+      "status": "resolved",
+      "evidence": [
+        "n2-source-literal-and-projection-checks.json",
+        "n2-zenodo-projection-checks.json",
+        "gse240503-static-code-independent-checks.json"
+      ]
+    },
+    {
+      "id": "FS-005",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Metadata minimisation and exact disclosure",
+      "observation": "The GEO sample/series scientific projections omit only eight submitter contact headers per record: 1,496 sample lines and eight series lines. Every remaining byte and line ending equals the exact original. The Zenodo projection retains exact credited/source/file/licence fields and original hash, excluding owner IDs, usage stats and service metadata. Each is labelled derived, not original response bytes; original private source hashes remain documented. No new participant-labelled derived response table or cross-study join is produced.",
+      "interpretation": "Scientific source facts remain available without mirroring unnecessary contact or account metadata.",
+      "recommended_action": "Preserve explicit projection/original distinction and the exact transformation receipts.",
+      "status": "resolved",
+      "evidence": [
+        "n2-source-literal-and-projection-checks.json",
+        "n2-zenodo-projection-checks.json"
+      ]
+    },
+    {
+      "id": "FS-006",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Git preserves the source projection bytes",
+      "observation": "The actual first staged attempt normalised CRLF and therefore did not retain the reviewed projections. Two exact path-specific -text rules now preserve them. Independent current worktree/staged reads and filtered/unfiltered Git object hashes are equal at 788,054 and 12,581 bytes, with 6,358 and 249 CRLF lines. Git still treats both as text diffs; no scanner exclusion or global attribute change was introduced.",
+      "interpretation": "The repaired candidate preserves the reviewed metadata bytes through Git rather than changing the scientific source projection.",
+      "recommended_action": "Keep the two exact byte-fidelity rules and confirm actual candidate receiving bytes at integration.",
+      "status": "resolved",
+      "evidence": [
+        "source-byte-fidelity-and-svg-boundary-review.json"
+      ]
+    },
+    {
+      "id": "FS-007",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Publication-only registration and historical analysis identity",
+      "observation": "The pipeline has 38 registered input releases. The original 36 entries and all stages are unchanged; the two new entries have empty consumer lists and publication mode. No root README replacement or guarded preimage change is selected. Existing curation manifest 14b337eb remains exact. The VIT freeze/N1 are unchanged, and all 30 historical bindings match executed source 768335fe; only current publisher bytes differ, deliberately and without refreshing the historical freeze.",
+      "interpretation": "This source intake remains separate from admitted analyses and preserves the historical results source.",
+      "recommended_action": "Keep source-only entries unconnected until a later independently qualified design is accepted.",
+      "status": "resolved",
+      "evidence": [
+        "early-vit-final-manifest-checks.json"
+      ]
+    },
+    {
+      "id": "FS-008",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Actual native failure and optional SVG boundary remain explicit",
+      "observation": "The actual first native staged guard reported 20 blocks solely in optional SVG path geometry (19 CREDIT_CARD, one AU_TFN), with a clean secret scan. Exact committed-blob nonidentifier dispositions do not apply to staged content at the pinned scanner. The optional SVG is omitted from public selection while original/failed evidence remains private and accepted PNG/data/plot source remains unchanged under separate scientific review. No coordinate rewriting, new binary encoding, rule/threshold/pin/registry waiver or hypothetical gate success is claimed.",
+      "interpretation": "A narrower public rendering selection is legitimate; the failed native evidence remains a real failure until the unchanged gate is rerun.",
+      "recommended_action": "Retain the additive selection disclosure and require actual subsequent native/hosted success.",
+      "status": "resolved",
+      "evidence": [
+        "source-byte-fidelity-and-svg-boundary-review.json"
+      ]
+    }
+  ],
+  "actual_checks": {
+    "source_originals": 3,
+    "metadata_objects": 29,
+    "all_objects_full_byte_verified": 32,
+    "selected_bytes": 46607587,
+    "local_prepared_payloads": 34,
+    "local_prepared_bytes": 46639026,
+    "independent_workbook_cells": 3508681,
+    "sample_headers_and_series_records_matched": 187,
+    "static_code_member_identities": 7,
+    "static_findings_checked": 14,
+    "GEO_projections_byte_exact_after_contact_omission": 2,
+    "exact_new_git_attribute_paths": 2,
+    "new_effects": false,
+    "archive_code_executed": false,
+    "network_or_upload_in_final_prepare": false
+  },
+  "adversarial_findings": [],
+  "strongest_alternative_explanation": "A complete deposited workbook and archived analysis scripts could be mistaken for a fully reproducible, analysis-ready cohort. Full source inspection finds differing source stages, missing covariate/count/workspace/weight inputs and no exact workbook export binding. This supports source preservation while keeping scientific admission false.",
+  "attempted_falsification": [
+    "Recomputed all source hashes/lengths, workbook rectangle cells, metadata joins and archive CRCs rather than trusting acquisition receipts.",
+    "Looked for an exact workbook export, weights and missing input objects across all 35 text archive members; found no literal/common export binding and retained the limits of this bounded search.",
+    "Compared all minimal projection facts against exact private originals and checked omitted field types.",
+    "Checked actual staged CRLF bytes and Git filters after the byte-fidelity repair.",
+    "Compared pipeline registration and historical frozen source bindings against immutable accepted source.",
+    "Examined every actual SVG block in original path-geometry context without exporting matched values or changing recognition policy."
+  ],
+  "limitations": [
+    "Fresh full-candidate native hook/required CI and actual remote publication are pending and not claimed.",
+    "Final VIT numerical result-selection acceptance belongs to the independent scientific review.",
+    "No new biological design, clinical outcome, genetic susceptibility or cross-study linkage is admitted.",
+    "Exact private original GEO/API responses remain retained for provenance; public projections are clearly derived.",
+    "This final review is intentionally outside the release manifest to avoid a circular hash."
+  ],
+  "decision_impact": "Proceed to exact integrated native/hosted receiving and then gated publication of this source selection. Preserve prior failures, the untouched original curation manifest and executed analysis source. Only actual successful publisher/readback evidence may establish completion.",
+  "reviewed_at_utc": "2026-12-11T13:18:16.254242+00:00"
+}

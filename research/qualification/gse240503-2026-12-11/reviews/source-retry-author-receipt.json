@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "role": "implementation_author",
+  "agent": "transport_repair",
+  "base_source": "768335fe6474e935ce1ab3e185dafd4bc4c64a6f",
+  "scope": "Bounded public source acquisition retry within existing input publication; no Hub-write retry or downloader replacement.",
+  "changed_files": {
+    "tools/hf-release/pipeline.py": {
+      "size_bytes": 42266,
+      "sha256": "85c14e70247c0433bf1c7d740c28e297609df11e944e2ece292961096602de4e"
+    },
+    "tools/hf-release/tests/test_pipeline.py": {
+      "size_bytes": 78227,
+      "sha256": "df2305856cc04f3d8dd763786e4bf5bc6d877288e58aad2df178edefc73f9899"
+    }
+  },
+  "implementation": {
+    "max_attempts_per_source": 3,
+    "retry_delays_seconds": [
+      1,
+      2
+    ],
+    "http_retry_statuses": [
+      429,
+      500,
+      502,
+      503,
+      504
+    ],
+    "transport_retry_classes": [
+      "TimeoutError",
+      "ConnectionError subclasses",
+      "IncompleteRead",
+      "gaierror with EAI_AGAIN"
+    ],
+    "wrapped_reason_policy": "URLError is unwrapped once for typed transport classification. Unknown string reasons remain terminal.",
+    "terminal_errors": [
+      "TLS including certificate failures",
+      "HTTP redirects, authentication, forbidden, missing or other nonlisted status",
+      "integrity and size mismatch",
+      "URL/path/manifest rejection",
+      "local filesystem errors",
+      "existing partial or mismatched destination"
+    ],
+    "receipt_fields": "cache_path, attempt, status, failure_type, reason_type, errno, http_status, retry_scheduled, retry_delay_seconds, created_cache_file",
+    "exception_text_headers_bodies_logged": false,
+    "publisher_fetch_archive_ast_unchanged_from_base": true,
+    "publisher_fetch_archive_ast_sha256": "d4de8b5b16f2fe6882766706b2ce4f16c16698e3d5efd1c5c78a413445ac9dfe",
+    "source_creation_boolean_preserved": true,
+    "retry_applies_to_hub_writes": false,
+    "no_fetch_behavior_preserved": true
+  },
+  "validation": [
+    {
+      "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python -m unittest discover -s tools/hf-release/tests -p test_pipeline.py",
+      "phase": "baseline",
+      "tests": 53,
+      "result": "pass",
+      "seconds": 0.493
+    },
+    {
+      "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python -m unittest discover -s tools/hf-release/tests -p test_pipeline.py",
+      "phase": "after",
+      "tests": 59,
+      "result": "pass",
+      "seconds": 0.546
+    },
+    {
+      "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python -m coverage run --data-file PRIVATE/coverage --branch --source tools/hf-release -m unittest discover -s tools/hf-release/tests",
+      "phase": "after_lint_repair",
+      "tests": 122,
+      "result": "pass",
+      "seconds": 4.069
+    },
+    {
+      "command": "uv run --project tools/hf-release --frozen --python 3.15.2 pyright tools/hf-release/pipeline.py",
+      "result": "pass",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "command": "uv run --project tools/hf-release --frozen --python 3.15.2 ruff check tools/hf-release/pipeline.py tools/hf-release/tests/test_pipeline.py",
+      "result": "pass"
+    },
+    {
+      "command": "uv run --project tools/hf-release --frozen --python 3.15.2 ruff format --check tools/hf-release/pipeline.py tools/hf-release/tests/test_pipeline.py",
+      "result": "pass"
+    }
+  ],
+  "retained_repair": {
+    "tool": "Ruff",
+    "finding": "B023 loop variable in test closure",
+    "repair": "Bind the current failure as a default argument; final lint and all 122 tests pass."
+  },
+  "new_function_coverage": {
+    "transient_source_error": {
+      "covered_lines": 8,
+      "num_statements": 8,
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100",
+      "num_branches": 6,
+      "num_partial_branches": 0,
+      "covered_branches": 6,
+      "missing_branches": 0,
+      "percent_branches_covered": 100.0,
+      "percent_branches_covered_display": "100"
+    },
+    "fetch_source": {
+      "covered_lines": 27,
+      "num_statements": 27,
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100",
+      "num_branches": 8,
+      "num_partial_branches": 0,
+      "covered_branches": 8,
+      "missing_branches": 0,
+      "percent_branches_covered": 100.0,
+      "percent_branches_covered_display": "100"
+    }
+  },
+  "not_claimed": [
+    "Independent review acceptance",
+    "Integrated full repository verification",
+    "Hosted execution of the repaired publisher",
+    "Hugging Face publication"
+  ]
+}

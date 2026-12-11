@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "timezone": "Australia/Brisbane",
+  "work_package": "WP-VENOMICS-CURATION-02",
+  "base_main": "768335fe6474e935ce1ab3e185dafd4bc4c64a6f",
+  "base_tree": "4af76b13a34fdd7ee2156f5b3e9eee28f01a5826",
+  "scope": "Continuation after received PR217: accepted complete VIT results/N2, separate early-VIT source qualification and bounded repair of actual source publication failures.",
+  "releases": [
+    {
+      "id": "2026-12-11-venomics-curation",
+      "manifest": "research/releases/2026-12-11-venomics-curation/manifest.json",
+      "manifest_sha256": "14b337ebf4e2e3c37154d72543a2135805eccc051a8efe6c0d5c662e7d52fbb9",
+      "objects": 164,
+      "bytes": 411489657
+    },
+    {
+      "id": "2026-12-11-venomics-vit-results",
+      "manifest": "research/releases/2026-12-11-venomics-vit-results/manifest.json",
+      "manifest_sha256": "44e101f19f9373deb1cefa1ed06739d47cbb236b0a7a1af52dfc9534cb13edf3",
+      "objects": 38,
+      "bytes": 1945595
+    },
+    {
+      "id": "2026-12-11-t06-early-vit-originals",
+      "manifest": "research/releases/2026-12-11-t06-early-vit-originals/manifest.json",
+      "manifest_sha256": "16646f0ae838308c74d6675135ee8ca2763ded3dc16f88ab2f7ed3311532974a",
+      "objects": 32,
+      "bytes": 46607587
+    }
+  ],
+  "new_source_originals": {
+    "curation_count": 91,
+    "curation_bytes": 408300158,
+    "early_vit_count": 3,
+    "early_vit_bytes": 45672587,
+    "unique_combined_count": 94,
+    "unique_combined_bytes": 453972745,
+    "all_acquired_and_whole_byte_verified_locally": true,
+    "bulk_raw_archives_indexed_only_remain_separate": true
+  },
+  "science": {
+    "VIT_actual_run": 48780946213,
+    "VIT_independent_N2_accepted": true,
+    "VIT_N2_path": "research/releases/2026-12-11-venomics-vit-results/N2.json",
+    "VIT_N2_sha256": "930b03af99f58f683167f15ecc8808984d914122e5b4c18a35e378f0b9a662c5",
+    "VIT_final_release_review": "research/releases/2026-12-11-venomics-vit-results/reviews/final-release-repair-review.json",
+    "early_vit_scientific_admission": false,
+    "early_vit_archived_code_executed": false,
+    "new_cross_study_linkage": false,
+    "VIT_prior_release_review_retained": "research/releases/2026-12-11-venomics-vit-results/reviews/final-release-review.json"
+  },
+  "transport_repair": {
+    "failure_run": 48780946123,
+    "failed_attempts": 2,
+    "attempt2_new_files": 9,
+    "attempt2_new_bytes": 87187439,
+    "attempts_created_Hub_commit": false,
+    "original_error_reason": "Not captured; no unsupported TLS/DNS diagnosis",
+    "existing_pipeline_sha256": "85c14e70247c0433bf1c7d740c28e297609df11e944e2ece292961096602de4e",
+    "existing_publisher_sha256": "9a45820730808641b0a87438cbd2f86436253e2f3a8c378b0dddcf87ca8ea413",
+    "change": "At most three attempts for typed transient public-source failures, delays1/2seconds; safe attempt receipts. Existing TLS/redirect/path/integrity/partial cleanup and Hub write semantics unchanged. Three exact new source URL literals; original PRIDE URLs retained.",
+    "author_review": "reviews/source-retry-author-receipt.json",
+    "independent_review": "reviews/source-retry-review.json",
+    "full_regression_tests_passed": 123,
+    "independent_adversarial_cases_passed": 39
+  },
+  "exact_sast_review": {
+    "engine": "OpenGrep1.33.1",
+    "unreviewed_scan_exit_code": 1,
+    "same_reviewed_Git_SHA1_findings": 2,
+    "pipeline_findings": 0,
+    "analysis_errors": 0,
+    "review": "reviews/early-vit-publisher-sast-review.json",
+    "scope": "Exact file/finding identities refreshed; no scanner rule/threshold/engine relaxation."
+  },
+  "preserved_history": {
+    "curation_manifest_unchanged": true,
+    "VIT_freeze_sha256": "24b6b45d3a0c50900d7d7f538e2466d37ce5129664a3458d262bdedf61f4c016",
+    "VIT_protocol_and_consumer_unchanged": true,
+    "first_results_and_N1_unchanged": true,
+    "PR188_seven_paths_unchanged_required": true,
+    "older_whole_publisher_freezes": "Retained; reproduce historical analyses at their immutable execution revisions. Operational extensions do not silently refreeze them."
+  },
+  "delivery": {
+    "status": "prepared_pending_current_candidate_native_gates_and_protected_receiving",
+    "route": "Existing protected PR/current-base native hook, app-bound required checks, actual receiving-main Strict, trusted publisher and immutable Hub readback.",
+    "source_receiving_reviews": "Existing substantive PR body and actual CI/publisher artifacts; no receipt-only follow-up PR.",
+    "root_Hub_card_replacement": "Existing curation manifest only; the new results and early-VIT cards are release-specific."
+  },
+  "decisions_requiring_user_input": [],
+  "no_third_party_communications": true,
+  "no_paid_compute": true,
+  "local_native_initial_failure": {
+    "exit_code": 1,
+    "deep_verification_executed": false,
+    "secret_findings": 0,
+    "blocking_privacy_findings": 20,
+    "blocking_path": "research/releases/2026-12-11-venomics-vit-results/figures/summary.svg",
+    "receipt": "research/releases/2026-12-11-venomics-vit-results/reviews/local-native-publication-block.json",
+    "repair": "Withhold optional SVG from publication; previously reviewed PNG, full aggregate data and plot source unchanged. Exact generated SVG/initial manifest/N2 retained privately. No alternative encoding, scanner pin/rule/threshold/profile/exception change."
+  },
+  "source_byte_fidelity": {
+    "change": "Two exact -text Git attributes preserve the GEO projections original CRLF line endings; no content-scan suppression.",
+    "working_and_staged_bytes_match": true,
+    "source_projection_hashes_unchanged": true
+  }
+}

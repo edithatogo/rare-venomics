@@ -1,0 +1,228 @@
+{
+  "schema_version": 2,
+  "review_id": "VENOMICS-EARLY-VIT-PUBLISHER-SAST-INDEPENDENT-2026-12-11",
+  "candidate_revision": {
+    "base": "768335fe6474e935ce1ab3e185dafd4bc4c64a6f",
+    "state": "Exact working candidate publisher/source-operation files; final manifests and integrated receiving are separate."
+  },
+  "scope": "Three exact source URL additions, one active operational verifier pin, exact regression update, and eligibility to preserve two unchanged Git-object SHA1 finding dispositions at the actual current source bytes.",
+  "execution_mode": "actual_independent_agent_read_only_source_AST_review_complete_byte_checks_and_real_pinned_OpenGrep_scan",
+  "reviewers": [
+    {
+      "agent": "/root/review_sources",
+      "roles": [
+        "R05",
+        "R06"
+      ],
+      "author_of_reviewed_files": false,
+      "model_identity": "GPT-6 Astra Pro as exposed in session; build/version not exposed",
+      "tools": "Complete AST comparison, independent 24 URL mutations, exact-source hash/MD5/ZIP/projection checks, actual OpenGrep 1.33.1, final 123-test suite."
+    }
+  ],
+  "decision": "accepted_before_execution",
+  "decision_scope": "Exact current publisher/pin/test change and eligibility for an exact finding-disposition refresh only. This is not final source manifest acceptance or hosted source publication success.",
+  "reviewed_file_identities": [
+    {
+      "path": "tools/hf-release/publisher.py",
+      "size_bytes": 52598,
+      "sha256": "9a45820730808641b0a87438cbd2f86436253e2f3a8c378b0dddcf87ca8ea413"
+    },
+    {
+      "path": "tools/hf-release/tests/test_publisher.py",
+      "size_bytes": 45058,
+      "sha256": "5d375df414b36b058316f62dcbb542f847fd4b7849ce709a207d284b19de8686"
+    },
+    {
+      "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+      "size_bytes": 12085,
+      "sha256": "b62d62841ca70526c0b5e35a222ffdc0de259e230957baeb1742769bb195509d"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "n2-publisher-ast-and-sast-checks.json",
+      "size_bytes": 1714,
+      "sha256": "618cda7101809184cbbff80cc804960a9e71627190ab31b0b07a6d9ff412d2f7"
+    },
+    {
+      "path": "n2-source-literal-and-projection-checks.json",
+      "size_bytes": 2124,
+      "sha256": "f7fafbf3155ec3ecf4982a63637cfea694cf74516db2060502897dfa4beafa31"
+    },
+    {
+      "path": "n2-opengrep-current-scan.json",
+      "size_bytes": 1561,
+      "sha256": "52e8ad167456aa7764eef88056a18183a6b2a81e177c0003e4f20e088e28cac3"
+    },
+    {
+      "path": "n2-zenodo-projection-checks.json",
+      "size_bytes": 688,
+      "sha256": "a334a09dd1e4a66800d9e34cd4bc03a1a53720469a2e5c9901e3d5094af9a994"
+    },
+    {
+      "path": "source-retry-final-regression.json",
+      "size_bytes": 1247,
+      "sha256": "98c3e7c9cd315380df24d38383bd9b26a52db3e5e56117fc0834c11012b9176a"
+    },
+    {
+      "path": "gse240503-source-independent-checks.json",
+      "size_bytes": 6423,
+      "sha256": "992e2c7773c543b8c7e3c9a38406f6773eb2e87c4038350aabec95e1aacfc0ad"
+    }
+  ],
+  "findings": [
+    {
+      "id": "EP-001",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Closed exact source additions",
+      "observation": "Whole publisher AST equals accepted source after neutralising only ZENODO_SOURCES and REVIEWED_DATA_SOURCES. The former adds one exact SysTACT content URL (18 to 19); the latter adds exactly the GSE240503 workbook and PMC11599746 full-text XML URLs (193 to 195). Every prior literal, including all PRIDE URLs, remains. No transport, TLS, redirect, upload, credential or permissions logic changes.",
+      "interpretation": "This admits three individually reviewed sources, not a general host/path or alternative PRIDE transport route.",
+      "recommended_action": "Retain exact URL membership and immutable object byte pins.",
+      "status": "resolved",
+      "evidence": [
+        "n2-publisher-ast-and-sast-checks.json"
+      ]
+    },
+    {
+      "id": "EP-002",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Full-byte provenance and checksum boundary",
+      "observation": "Original workbook, article XML and code archive identities were checked. The code archive is 55,165 bytes, SHA256 90145dbc5cff1cc273e7bd6fcb21e305176d39ed464d2ec64a85f61d10cdfb66; provider MD5 matches and all 58 ZIP CRCs pass. The existing Zenodo provider-MD5 requirement applies to the new URL: absence is rejected and an incorrect MD5 fails even when SHA256 is correct. All 24 adjacent URL variants are rejected.",
+      "interpretation": "The original source identity and established secondary provider-checksum requirement remain enforced.",
+      "recommended_action": "Use these exact source identities in the forthcoming source manifest.",
+      "status": "resolved",
+      "evidence": [
+        "n2-source-literal-and-projection-checks.json",
+        "gse240503-source-independent-checks.json"
+      ]
+    },
+    {
+      "id": "EP-003",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Operational versus historical publisher identity",
+      "observation": "The active verifier AST changes only REVIEWED_PUBLISHER_SHA256 to the reviewed publisher. BASELINE_PUBLISHER_SHA256, historical freezes and accepted executed source are preserved. Final complete suite passes 123 tests.",
+      "interpretation": "Current operational verification is updated without rewriting historical execution evidence. The old whole-file publisher binding does not become a current-main execution permission.",
+      "recommended_action": "Keep historical analysis source and execution receipts explicit; do not silently refresh the executed freeze.",
+      "status": "resolved",
+      "evidence": [
+        "n2-publisher-ast-and-sast-checks.json",
+        "source-retry-final-regression.json"
+      ]
+    },
+    {
+      "id": "EP-004",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Actual SAST findings and exact disposition",
+      "observation": "Pinned OpenGrep 1.33.1 scanned both current pipeline and publisher using p/python, WARNING/ERROR, strict/error mode. There are zero analysis errors and exactly the same two SHA1 findings; no pipeline finding. Complete finding objects equal the prior actual scan after removing only source locations. The whole publisher AST proves unchanged hash/verification semantics.",
+      "interpretation": "The existing rationale remains valid at the new exact source/finding identities: usedforsecurity=False SHA1 implements Git object formatting while complete SHA256/length and immutable remote readback remain independent. Scanner exit 1 is preserved before reviewed disposition; it is not represented as a clean scan.",
+      "recommended_action": "Refresh only the exact source SHA256 and two full-finding fingerprints. Preserve the rule, threshold, rationale, future-drift rejection and all other findings.",
+      "status": "resolved",
+      "evidence": [
+        "n2-opengrep-current-scan.json",
+        "n2-publisher-ast-and-sast-checks.json"
+      ]
+    },
+    {
+      "id": "EP-005",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Source-specific attribution and metadata minimisation",
+      "observation": "The article XML explicitly declares CC BY 4.0 with third-party credit-line exceptions. The official code record declares CC BY 4.0 while its archive README declares MIT and supplies no separate LICENSE file; both statements are retained without harmonisation. GEO projections omit only eight submitter contact headers per record (1,496 sample-header lines and eight series-header lines), with every remaining byte exact. The Zenodo projection preserves credited source/file/licence facts and original hash while excluding owners, stats and service metadata.",
+      "interpretation": "Source originals and explicitly derived projections retain distinct provenance; no new accession-specific GEO licence or analysis admission is invented.",
+      "recommended_action": "Bind the final NOTICE, minimal projections and original hashes in the source manifest. Do not claim supplement or restricted CyTOF acquisition.",
+      "status": "resolved",
+      "evidence": [
+        "n2-source-literal-and-projection-checks.json",
+        "n2-zenodo-projection-checks.json"
+      ]
+    }
+  ],
+  "actual_sast": {
+    "scanner_version": "1.33.1",
+    "scanner_sha256": "46e8133cc490f9f50518061590ce2f6be5a08afaeda034471c0ceda4b3899808",
+    "command": [
+      "opengrep",
+      "scan",
+      "--json",
+      "--strict",
+      "--error",
+      "--config",
+      "p/python",
+      "--severity",
+      "WARNING",
+      "--severity",
+      "ERROR",
+      "tools/hf-release"
+    ],
+    "report_sha256": "d63436a4f6e1e1ae76836e2a89b9dd156c30102371cf3773a7fa52daadaab65b",
+    "analysis_errors": 0,
+    "scanner_exit_code": 1,
+    "source_sha256": "9a45820730808641b0a87438cbd2f86436253e2f3a8c378b0dddcf87ca8ea413",
+    "findings": [
+      {
+        "fingerprint": "acfb054a27bd381f35b25d64a66ed9a6334a198fc1d04f96073314c9c560a208",
+        "check_id": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+        "path": "tools/hf-release/publisher.py",
+        "start": {
+          "line": 515,
+          "col": 9,
+          "offset": 33821
+        },
+        "end": {
+          "line": 515,
+          "col": 71,
+          "offset": 33883
+        }
+      },
+      {
+        "fingerprint": "8df5a345d97c90b770cd88a306261a2ed12583912e472450ab1e5818affae619",
+        "check_id": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+        "path": "tools/hf-release/publisher.py",
+        "start": {
+          "line": 601,
+          "col": 9,
+          "offset": 37462
+        },
+        "end": {
+          "line": 603,
+          "col": 10,
+          "offset": 37564
+        }
+      }
+    ],
+    "existing_disposition_rationale_independently_accepted": true,
+    "rule_or_threshold_change": false
+  },
+  "actual_checks": {
+    "full_publisher_AST_isolated": true,
+    "active_verifier_AST_isolated": true,
+    "new_exact_URLs": 3,
+    "old_URLs_removed": 0,
+    "independent_URL_rejections": 24,
+    "final_full_regression_tests": 123,
+    "original_archive_CRC_members": 58,
+    "original_source_code_executed": false,
+    "new_effects": false
+  },
+  "strongest_alternative_explanation": "A broad URL or cryptographic-policy change could explain the new file/finding hashes. Full AST equivalence outside three URL literals and complete finding equivalence outside locations falsify that alternative. Real scans still report the two known findings; exact source/finding disposition must not be replaced by a blanket suppression.",
+  "attempted_falsification": [
+    "Challenged scheme, query, fragment, explicit port, userinfo, sibling path, wrong host and noncanonical paths.",
+    "Removed or corrupted the required provider MD5 while preserving source SHA256.",
+    "Compared complete publisher and verifier ASTs against the executed accepted source.",
+    "Ran the actual verified OpenGrep binary on both changed production modules and compared every finding field except source locations.",
+    "Reconstructed both GEO projections from exact private originals and all retained Zenodo fields from its exact original record."
+  ],
+  "adversarial_findings": [],
+  "limitations": [
+    "Final early-VIT manifest and static-code addendum are not bound by this receipt.",
+    "Fresh integrated receiving, native guard and required hosted checks remain necessary.",
+    "Actual source acquisition/publication remains failed until a later authenticated successful receipt and immutable Hub readback establish completion.",
+    "Source-unit and measurement qualification remains distinct from a new response analysis or natural-envenomation claim."
+  ],
+  "decision_impact": "Proceed with this bounded source-operation change and exact SAST disposition refresh. Preserve prior failure evidence, all source-specific rights and historical analysis identity; final manifest/publication acceptance remains separate.",
+  "reviewed_at_utc": "2026-12-11T12:58:57.451391+00:00"
+}

@@ -1,0 +1,25 @@
+[
+  {
+    "name": "zenodo-code-api.json",
+    "url": "https://zenodo.org/api/records/13926742",
+    "status": 200,
+    "bytes": 3904,
+    "final_url": "https://zenodo.org/api/records/13926742",
+    "sha256": "60370d48968817f13f65b7a240c855acec7d832897aa58662ee260b7c71658c0",
+    "result": "retrieved"
+  },
+  {
+    "name": "pmc-oa.xml",
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/utils/oa/oa.fcgi?id=PMC11599746",
+    "result": "failed",
+    "failure_type": "HTTPError",
+    "http_status": 404
+  },
+  {
+    "name": "epmc-supplement.zip",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11599746/supplementaryFiles",
+    "result": "failed",
+    "failure_type": "TimeoutError",
+    "http_status": null
+  }
+]

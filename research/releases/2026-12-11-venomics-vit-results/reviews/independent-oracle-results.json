@@ -1,0 +1,126 @@
+{
+  "absolute_tolerance": "1e-12",
+  "actual_hosted_resources": {
+    "elapsed_seconds": 3.121574,
+    "max_child_peak_rss_bytes": 307052544,
+    "rss_interpretation": "Maximum child peak RSS, not summed memory; platform-qualified units."
+  },
+  "aggregate_numeric_error_by_field": {
+    "median_absolute_mean": 6.0260620952331835e-18,
+    "median_loo_max_absolute_shift": 1.633509036806076e-18,
+    "median_person_range": 6.094355347158853e-17
+  },
+  "all_discrete_and_aggregate_checks_passed": true,
+  "all_source_finite_cells_verified": 1090733,
+  "artifact_files": [
+    {
+      "bytes": 19,
+      "file": "excluded-features.csv",
+      "sha256": "50afe534fa56f73b3055806c7616deb22d74d05657674cae4a22ae7190dc5b9d"
+    },
+    {
+      "bytes": 2173,
+      "file": "execution.json",
+      "sha256": "61569b4eb88febb5dd79bf879bfdc03665c8ce4e4cf31d29645b1f6bb087b656"
+    },
+    {
+      "bytes": 3738047,
+      "file": "feature-response.csv",
+      "sha256": "a8880524e1ab82aa7c47324e62f8702307be7a2b4c531a33b429b9403480c9a1"
+    },
+    {
+      "bytes": 2828,
+      "file": "receipt.json",
+      "sha256": "990234485e9f17de0ebdcbf9501d391292dcd4f862e04c3a9427c345ff5661d1"
+    },
+    {
+      "bytes": 234,
+      "file": "vit-strict-gate.json",
+      "sha256": "4d3a9d8a4a422add1c3a00704580cdf4e0cf335887e8cadca8af71e75337e6ab"
+    }
+  ],
+  "authority_limit": "Local artifact bytes and receiving revision/Strict IDs supplied by integrator are cross-checked. External hosted run/artifact authentication is separately retained by integrator.",
+  "complete_exact_feature_order_and_key_set": true,
+  "complete_pairs_verified": 11,
+  "consumer_sha256": "87019c23d0ba0895b30438a94a2a99d63c5321bcd89b5d840080412505f96b60",
+  "discrete_feature_comparisons": 92435,
+  "exclusions": 0,
+  "feature_near_direction_boundary_count": 0,
+  "features_verified": 18487,
+  "freeze_sha256": "24b6b45d3a0c50900d7d7f538e2466d37ce5129664a3458d262bdedf61f4c016",
+  "maximum_once_rounded_target_error_by_field": {
+    "loo_max_absolute_shift": 7.60847418811202e-17,
+    "loo_mean_maximum": 1.0482146808553807e-16,
+    "loo_mean_minimum": 8.676634256162288e-17,
+    "maximum": 1.7591908675967716e-16,
+    "mean": 6.46966982131992e-17,
+    "median": 5.024739366490394e-17,
+    "minimum": 4.255441170244012e-16,
+    "range": 8.334391788375797e-16
+  },
+  "maximum_source_exact_error_by_field": {
+    "loo_max_absolute_shift": 7.545454545454546e-17,
+    "loo_mean_maximum": 1e-16,
+    "loo_mean_minimum": 1e-16,
+    "maximum": 0.0,
+    "mean": 5.454545454545454e-17,
+    "median": 0.0,
+    "minimum": 0.0,
+    "range": 1e-15
+  },
+  "method": "Independent original-metadata pairing and streaming matrix parse; exact Fraction source-decimal arithmetic, exact Fraction summaries and once-rounded binary64 direction oracle. All features and every registered summary are checked.",
+  "n1_revision": "de6fec78eaeb24da8d2e4dc916df235b82d74ff3",
+  "once_rounded_difference_numeric_comparisons": 147896,
+  "oracle_elapsed_seconds": 7.149141,
+  "oracle_sha256": "930f0f752a21ad0f26f0939ee0f8b481604fba22021f674b45b6296b513bfcf0",
+  "population_or_causal_inference": false,
+  "production_code_imported": false,
+  "protocol_sha256": "d4fc5acc031f62c3a8b6831634b70db156bc9ea3e1f1085e741d472f3af95d0a",
+  "public_artifact_has_no_person_labelled_payload": true,
+  "python": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]",
+  "review_phase": "N2_actual_hosted_artifact",
+  "schema_version": 1,
+  "selected_feature_reporting": false,
+  "source_exact_numeric_comparisons": 147896,
+  "source_inputs": [
+    {
+      "bytes": 8675215,
+      "relative_path": "GSE92866/GSE92866_series_matrix.txt.gz",
+      "sha256": "cdc6ec7d12e65503bbf63dea55dfa0a2a674dab3b239c57e548689fd11011727"
+    },
+    {
+      "bytes": 214988,
+      "relative_path": "GSE92866/GSE92866_gsm_2026-12-11.txt",
+      "sha256": "2ec3626d975975a17c5547a4cc6367f18d639384c5cae0e1bb1a7aeace3e310f"
+    },
+    {
+      "bytes": 4127,
+      "relative_path": "GSE92866/GSE92866_series_2026-12-11.txt",
+      "sha256": "69d884e4f0f8b802a1f5c11901a6ff7db81dd8e2ca4aaf56e77eda7abd62ded0"
+    }
+  ],
+  "source_revision": "768335fe6474e935ce1ab3e185dafd4bc4c64a6f",
+  "status": "passed",
+  "strict_run_attempt": 1,
+  "strict_run_id": 48780946121,
+  "verified_aggregate_results": {
+    "all_eleven_negative": 5,
+    "all_eleven_positive": 2,
+    "all_eleven_zero": 0,
+    "both_positive_and_negative_people": 18477,
+    "contrast": "after12months_minus_prior",
+    "deposited_features": 18487,
+    "eligible_features": 18487,
+    "excluded_features": 0,
+    "loo_sign_reversal": 8943,
+    "loo_sign_stable": 9543,
+    "mean_direction_counts": {
+      "negative": 10879,
+      "positive": 7608,
+      "zero": 0
+    },
+    "median_absolute_mean": 0.0381506347722191,
+    "median_loo_max_absolute_shift": 0.042309159147667544,
+    "median_person_range": 0.7387771206288201
+  }
+}

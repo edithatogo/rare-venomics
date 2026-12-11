@@ -1,0 +1,378 @@
+{
+  "schema_version": 2,
+  "review_id": "2026-12-11-GSE92866-independent-N2",
+  "date": "2026-12-11",
+  "timezone": "Australia/Brisbane",
+  "candidate_revision": "768335fe6474e935ce1ab3e185dafd4bc4c64a6f",
+  "scope": "Actual complete 18487-feature, eleven-person, after-minus-prior author-RMA descriptive benchmark and exact author N2 interpretation; no additional model or cohort admission.",
+  "execution_mode": "actual_independent_agent",
+  "reviewers": [
+    {
+      "id": "/root/review_vit",
+      "roles": [
+        "R02",
+        "R03",
+        "R04",
+        "R05"
+      ],
+      "model": "GPT-6 Astra Pro, developer-declared; runtime model build not exposed",
+      "independence": "Separate read-only reviewer context. Did not author production consumer, frozen N1 or author N2. Authored only private independent oracle and review artifacts.",
+      "limitation": "One agent covers four relevant roles; not four human specialists or journal peer review."
+    }
+  ],
+  "findings": [
+    {
+      "id": "N2-01",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Complete numerical and discrete family",
+      "evidence": [
+        "full-oracle-actual-receipt.json",
+        "full_result_oracle.py"
+      ],
+      "observation": "All 18487 keys and every registered field pass independent source-decimal and once-rounded calculations: 295792 numerical feature comparisons, 92435 discrete fields and every aggregate. Maximum exact-source error is 1e-15 against 1e-12. No direction-boundary-near feature was found.",
+      "interpretation": "The actual artifact implements the frozen descriptive arithmetic within its accepted numerical bound.",
+      "recommended_action": "Receive the whole output family with exact hashes; retain the empty exclusion table.",
+      "status": "resolved"
+    },
+    {
+      "id": "N2-02",
+      "role_id": "R02",
+      "severity": "major",
+      "claim_or_check": "Biological denominator and observed timing",
+      "evidence": [
+        "review-v2.json",
+        "full-oracle-actual-receipt.json",
+        "N2.md"
+      ],
+      "observation": "Eleven complete source-reported people, 22 paired assays and 37 inventory-only assays remain. The publication's 12 paired people do not supply a missing deposited baseline or its exclusion reason.",
+      "interpretation": "This is a finite eleven-person contrast. Other study groups are not untreated longitudinal visits and feature counts are not biological replication.",
+      "recommended_action": "Accept only the finite observed paired target; retain the unresolved denominator discrepancy.",
+      "status": "held"
+    },
+    {
+      "id": "N2-03",
+      "role_id": "R03",
+      "severity": "major",
+      "claim_or_check": "Measurement, composition and processing limits",
+      "evidence": [
+        "independent-design-receipt.json",
+        "review-v2.json",
+        "N2.md"
+      ],
+      "observation": "Original log2-RMA/BrainArray20 keys are unchanged. All 11 pairs share scan day; post arrays were scanned earlier in nine and later in two pairs. Paired blood-count values, collection timing and complete extraction/labelling/hybridisation allocations are missing. Joint author-normalisation scope remains unspecified.",
+      "interpretation": "Scan-day nesting preserves the mathematical paired contrast but does not isolate treatment, cell-specific response or all batch effects.",
+      "recommended_action": "Keep composition-adjusted, mechanistic and causal interpretations held. Raw headers are source qualification, not a new intensity QC or reprocessing analysis.",
+      "status": "held"
+    },
+    {
+      "id": "N2-04",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Heterogeneity and omission sensitivity",
+      "evidence": [
+        "full-oracle-actual-receipt.json",
+        "N2.md",
+        "N2-author-findings.json"
+      ],
+      "observation": "18477 features contain both positive and negative person differences. Two are all-positive and five all-negative. LOO signs are stable for 9543 and reverse for 8943; one remaining feature has a zero-category omission without opposite nonzero sign. Median absolute mean, person range and maximum LOO shift are 0.0381506347722191, 0.7387771206288201 and 0.042309159147667544 log2-RMA units.",
+      "interpretation": "The complete finite deposit shows substantial person heterogeneity and sensitivity of mean direction. Small means or sign reversals are not clinical equivalence, treatment failure or population uncertainty.",
+      "recommended_action": "Keep all summaries together. Do not select concordant features or treat non-partition flags as complements.",
+      "status": "resolved"
+    },
+    {
+      "id": "N2-05",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Prior use and achieved contribution",
+      "evidence": [
+        "n2-independent-searches.json",
+        "N2-searches.json"
+      ],
+      "observation": "Original paired work, collection reuse and published/preprint GSE92866 reanalysis precede this benchmark. The preprint's group-size inconsistency is retained. Separate later whole-blood and early-AIT Th2 datasets do not validate this exact contrast.",
+      "interpretation": "Achieved value is reproducible denominator/measurement qualification and complete-family person sensitivity. No first-use, novel mechanism or independent replication claim is supported.",
+      "recommended_action": "Retain as a supporting benchmark within a possible combined reproducibility contribution; no standalone submission promise.",
+      "status": "held"
+    },
+    {
+      "id": "N2-06",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Exact author N2 report and search receipt",
+      "evidence": [
+        "n2-author-receiving-checks.json",
+        "N2.md",
+        "N2-author-findings.json",
+        "N2-searches.json"
+      ],
+      "observation": "The exact four author files were read and hashed. Machine-readable results match the independent oracle. Five retained Europe PMC source responses match their reported hashes/counts; the complete identifier tuples of the 125-record query match N1. Prose preserves missingness, scan order, measurement semantics, non-partition counts and the benchmark-only scope.",
+      "interpretation": "The exact author interpretation is supported by the actual outputs and does not expand the frozen claim.",
+      "recommended_action": "Accept these exact author files; changes to results or interpretation require review of changed content.",
+      "status": "resolved"
+    },
+    {
+      "id": "N2-07",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Actual receiving and disclosure boundary",
+      "evidence": [
+        "full-oracle-actual-receipt.json",
+        "receiving-main-217.json",
+        "vit-artifact-provenance.json"
+      ],
+      "observation": "Artifact ZIP size/hash, CRC and all five extracted file bytes were independently checked. Actual main/Strict/consumer bindings agree, source pins are unchanged, and the public artifact has no person-labelled payload. The qualified oracle uses no production import.",
+      "interpretation": "Exact local bytes are independently received. Hosted API identity is separately established by root and the receiving-source reviewer; this agent does not represent that work as its own external API inspection.",
+      "recommended_action": "Root may proceed through existing exact release/publisher/readback gates; this receipt does not claim publication is already complete.",
+      "status": "resolved"
+    }
+  ],
+  "decision": "accepted_after_execution",
+  "scientific_disposition": "retain_supporting_reproducibility_and_sensitivity_benchmark_only",
+  "accepted_author_files": [
+    {
+      "file": "N2.md",
+      "bytes": 17296,
+      "sha256": "5e05f1fee9da4e4addf5811a2be7375447cb14992a2d54292b1efc5655fbe974"
+    },
+    {
+      "file": "N2-author-findings.json",
+      "bytes": 7570,
+      "sha256": "a91f4f645c5fbf22ac2bb86f9b37e5ab37911ead94308ac10fa802d470bab3de"
+    },
+    {
+      "file": "N2-searches.json",
+      "bytes": 29961,
+      "sha256": "8318fe62c855ef70bc2e17e64d3afdab17a9d8a93fe9ce03db9eee6991b82786"
+    },
+    {
+      "file": "artifact-receiving.json",
+      "bytes": 2150,
+      "sha256": "417d0122ec268cdc2e83fcb9f2bd98d9e1da5859d1d697acd9d24488b8195d16"
+    }
+  ],
+  "accepted_output_files": [
+    {
+      "bytes": 19,
+      "file": "excluded-features.csv",
+      "sha256": "50afe534fa56f73b3055806c7616deb22d74d05657674cae4a22ae7190dc5b9d"
+    },
+    {
+      "bytes": 2173,
+      "file": "execution.json",
+      "sha256": "61569b4eb88febb5dd79bf879bfdc03665c8ce4e4cf31d29645b1f6bb087b656"
+    },
+    {
+      "bytes": 3738047,
+      "file": "feature-response.csv",
+      "sha256": "a8880524e1ab82aa7c47324e62f8702307be7a2b4c531a33b429b9403480c9a1"
+    },
+    {
+      "bytes": 2828,
+      "file": "receipt.json",
+      "sha256": "990234485e9f17de0ebdcbf9501d391292dcd4f862e04c3a9427c345ff5661d1"
+    },
+    {
+      "bytes": 234,
+      "file": "vit-strict-gate.json",
+      "sha256": "4d3a9d8a4a422add1c3a00704580cdf4e0cf335887e8cadca8af71e75337e6ab"
+    }
+  ],
+  "result_summary": {
+    "all_eleven_negative": 5,
+    "all_eleven_positive": 2,
+    "all_eleven_zero": 0,
+    "both_positive_and_negative_people": 18477,
+    "contrast": "after12months_minus_prior",
+    "deposited_features": 18487,
+    "eligible_features": 18487,
+    "excluded_features": 0,
+    "loo_sign_reversal": 8943,
+    "loo_sign_stable": 9543,
+    "mean_direction_counts": {
+      "negative": 10879,
+      "positive": 7608,
+      "zero": 0
+    },
+    "median_absolute_mean": 0.0381506347722191,
+    "median_loo_max_absolute_shift": 0.042309159147667544,
+    "median_person_range": 0.7387771206288201
+  },
+  "held_claims": [
+    "population generalisation or uncertainty",
+    "causal VIT efficacy",
+    "clinical equivalence or treatment failure",
+    "cell-specific or composition-adjusted response",
+    "natural-envenomation injury",
+    "inherited susceptibility",
+    "independent biological replication",
+    "novel mechanism, first reuse or exhaustive literature coverage"
+  ],
+  "limitations": [
+    "Eleven observed complete pairs versus twelve reported; missing baseline and reason unknown.",
+    "No untreated repeated comparator, clinical efficacy endpoint or paired blood composition.",
+    "Scan day is nested in person, but within-day order is imbalanced and other processing variables remain unmeasured.",
+    "Author-normalised deposited matrix is accepted as supplied; raw headers do not qualify independent raw-intensity analysis and external annotation was not revalidated.",
+    "The full original publisher article remains unavailable. Search failures, index gaps and bounded retrieval are retained.",
+    "GSE240503 is a separate source candidate. Its donor/assay/visit units, available modalities, measurement and batch structure are not admitted by this review.",
+    "Actual independent numerical checking does not replace investigator accountability or journal peer review."
+  ],
+  "evidence": {
+    "actual_hosted_run": {
+      "run_id": 48780946213,
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48780946213",
+      "source_revision": "768335fe6474e935ce1ab3e185dafd4bc4c64a6f",
+      "strict_run_id": 48780946121,
+      "zip_bytes": 1383365,
+      "zip_sha256": "a9522dbdd85fb773e60a604739205776b80971632e07555460d964762261a743",
+      "zip_crc_and_extracted_bytes_independently_checked": true
+    },
+    "frozen_bindings": {
+      "n1_revision": "de6fec78eaeb24da8d2e4dc916df235b82d74ff3",
+      "freeze_sha256": "24b6b45d3a0c50900d7d7f538e2466d37ce5129664a3458d262bdedf61f4c016",
+      "protocol_sha256": "d4fc5acc031f62c3a8b6831634b70db156bc9ea3e1f1085e741d472f3af95d0a",
+      "consumer_sha256": "87019c23d0ba0895b30438a94a2a99d63c5321bcd89b5d840080412505f96b60"
+    },
+    "original_sources": [
+      {
+        "bytes": 8675215,
+        "relative_path": "GSE92866/GSE92866_series_matrix.txt.gz",
+        "sha256": "cdc6ec7d12e65503bbf63dea55dfa0a2a674dab3b239c57e548689fd11011727"
+      },
+      {
+        "bytes": 214988,
+        "relative_path": "GSE92866/GSE92866_gsm_2026-12-11.txt",
+        "sha256": "2ec3626d975975a17c5547a4cc6367f18d639384c5cae0e1bb1a7aeace3e310f"
+      },
+      {
+        "bytes": 4127,
+        "relative_path": "GSE92866/GSE92866_series_2026-12-11.txt",
+        "sha256": "69d884e4f0f8b802a1f5c11901a6ff7db81dd8e2ca4aaf56e77eda7abd62ded0"
+      }
+    ],
+    "private_local_receipts": [
+      {
+        "file": "review-v2.json",
+        "bytes": 21056,
+        "sha256": "817138b379d27f703a27bc78fc7b14c7b0c6c6c6a106fad5526066ec0027ad82"
+      },
+      {
+        "file": "independent-design-receipt.json",
+        "bytes": 1460,
+        "sha256": "3278712a727609ad0440f1dee6a2be5b03532157fc282ce39497627e47a6025b"
+      },
+      {
+        "file": "full_result_oracle.py",
+        "bytes": 25623,
+        "sha256": "930f0f752a21ad0f26f0939ee0f8b481604fba22021f674b45b6296b513bfcf0"
+      },
+      {
+        "file": "full-oracle-synthetic-receipt.json",
+        "bytes": 328,
+        "sha256": "5eac9a9fa3446ee0945ee509c5739015a6b351a6a288cdf2262716eeba3fd2f0"
+      },
+      {
+        "file": "full-oracle-actual-receipt.json",
+        "bytes": 4887,
+        "sha256": "830a6dbba7d39b5f6c97c9073b323c99f929a76bf4e8b2ca9583060ad4246df6"
+      },
+      {
+        "file": "n2-author-receiving-checks.json",
+        "bytes": 2003,
+        "sha256": "a24d1de7a809d4b9673a0144c927d213277558d11cc070b49a4aa13f875ed8ae"
+      },
+      {
+        "file": "n2-independent-searches.json",
+        "bytes": 14962,
+        "sha256": "1821a5732dab96a6cfc98b09fcc49ed27ea116962b3e701c36dedc842fd992e1"
+      }
+    ],
+    "separate_receiving_provenance": [
+      {
+        "file": "vit-artifact-provenance.json",
+        "bytes": 958,
+        "sha256": "efc0c300a8458473a03e03d70a686b73a038df30dfde44be4f6100a48d6d78a8"
+      },
+      {
+        "file": "receiving-main-217.json",
+        "bytes": 4703,
+        "sha256": "928f6e7eb6ff1dd760d6fa92244a65e0dd51b70966945dc3c89a0a87c3e4d158"
+      }
+    ],
+    "actual_oracle_command": "tools/hf-release/.venv/bin/python <private-review>/full_result_oracle.py --actual-hosted-artifact-received --source-root <original-geo-sources> --repo-root <received-checkout> --artifact-dir <actual-artifact> --expected-source-revision 768335fe6474e935ce1ab3e185dafd4bc4c64a6f --expected-strict-run-id 48780946121 --output <private-review>/full-oracle-actual-receipt.json",
+    "actual_numeric_checks": {
+      "features_verified": 18487,
+      "complete_pairs_verified": 11,
+      "all_source_finite_cells_verified": 1090733,
+      "source_exact_numeric_comparisons": 147896,
+      "once_rounded_difference_numeric_comparisons": 147896,
+      "discrete_feature_comparisons": 92435,
+      "maximum_source_exact_error_by_field": {
+        "loo_max_absolute_shift": 7.545454545454546e-17,
+        "loo_mean_maximum": 1e-16,
+        "loo_mean_minimum": 1e-16,
+        "maximum": 0.0,
+        "mean": 5.454545454545454e-17,
+        "median": 0.0,
+        "minimum": 0.0,
+        "range": 1e-15
+      },
+      "maximum_once_rounded_target_error_by_field": {
+        "loo_max_absolute_shift": 7.60847418811202e-17,
+        "loo_mean_maximum": 1.0482146808553807e-16,
+        "loo_mean_minimum": 8.676634256162288e-17,
+        "maximum": 1.7591908675967716e-16,
+        "mean": 6.46966982131992e-17,
+        "median": 5.024739366490394e-17,
+        "minimum": 4.255441170244012e-16,
+        "range": 8.334391788375797e-16
+      },
+      "aggregate_numeric_error_by_field": {
+        "median_absolute_mean": 6.0260620952331835e-18,
+        "median_loo_max_absolute_shift": 1.633509036806076e-18,
+        "median_person_range": 6.094355347158853e-17
+      },
+      "feature_near_direction_boundary_count": 0,
+      "python": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]"
+    }
+  },
+  "adversarial_findings": [
+    "All eleven source pairs and all feature axes were rebuilt independently; no label, direction, omission, count or family discrepancy survived the complete check.",
+    "The stronger alternative of longitudinal cell-mixture/processing change remains viable; recorded scan-day nesting cannot falsify it.",
+    "Preprint-index negative evidence was falsified by direct primary PDF reuse. The author retained this limitation and did not claim no prior use.",
+    "Apparently near-exhaustive direction categories were challenged: all-person agreement and LOO stable/reversed are not exhaustive partitions. Exact residual categories are explained without dropping a feature.",
+    "A larger number of measured features was not allowed to increase the eleven-person biological denominator or support a standalone biological discovery claim."
+  ],
+  "strongest_alternative_explanation": "Observed temporal whole-blood differences can arise from changing cell mixture, unmeasured collection/processing conditions, within-day scan order and other elapsed-time exposures; author normalisation can also depend on arrays outside the downstream paired subset. The uncontrolled finite deposit does not isolate a treatment effect.",
+  "attempted_falsification": {
+    "executed": [
+      "Verified source/protocol/code/output identities before real arithmetic; rechecked artifact ZIP CRC and extracted byte equality.",
+      "Reconstructed pairing independently and recomputed all feature summaries using exact rational arithmetic without production imports.",
+      "Checked each discrete count/flag and every aggregate, including complete-family/non-partition reconciliation.",
+      "Reviewed exact author N2 narrative and verified retained metadata queries, counts and original N1 identifier comparison.",
+      "Reran independent PubMed, primary web, preprint, repository and accession/method searches after the actual hosted run."
+    ],
+    "prior_executed_synthetic_challenges": "Frozen pre-execution malformed, label/column/offset/visit-reversal and rational-oracle evidence remains bound. New post-receipt oracle passed known-case, threshold and corrupted-output checks before the real artifact arrived.",
+    "not_executed_or_claimed": [
+      "population tests or confidence intervals",
+      "new biological validation",
+      "raw-intensity reprocessing",
+      "cell-composition adjustment",
+      "causal negative-control experiment",
+      "unfrozen feature/pathway selection",
+      "analysis of GSE240503"
+    ]
+  },
+  "decision_impact": "No blocking finding remains for the exact complete descriptive family or the exact author N2 report. Accept benchmark-only output, retain held stronger claims, and proceed through the existing publication/readback route without altering historical N1. New source acquisition remains separate from analysis admission.",
+  "ponytail": {
+    "decision": "retain",
+    "reason": "The bounded standard-library numerical consumer completed the actual hosted workload in 3.121574 seconds with maximum child peak RSS 307052544 bytes. Exact arithmetic is independently verified, and no new analysis dependency, framework or speculative port is justified by this workload.",
+    "resource_limit": "Reported wrapper workload elapsed time and maximum child peak RSS; not total workflow duration, summed memory or a speed comparison."
+  },
+  "journal_disposition": "Supporting benchmark within a possible combined reproducibility contribution. Toxins/Toxicon:X remain provisional N1 options; no standalone submission promise and no N3 submission check claimed.",
+  "public_payload": "Aggregate results, bibliographic/source identities and hashes only; no person-labelled differences or scan maps.",
+  "remaining_non_scientific_delivery": [
+    "Root exact release integration/checks",
+    "Existing trusted publisher",
+    "Immutable remote readback"
+  ]
+}

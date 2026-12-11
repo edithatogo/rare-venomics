@@ -1,0 +1,352 @@
+{
+  "schema_version": 2,
+  "review_id": "venomics-vit-final-release-repair-2026-12-11",
+  "date": "2026-12-11",
+  "timezone": "Australia/Brisbane",
+  "candidate_revision": "768335fe6474e935ce1ab3e185dafd4bc4c64a6f",
+  "candidate_revision_role": "Received base; this additive decision binds exact current file hashes. All 38 selected objects match staged bytes; the final work-package evidence-only addendum still requires staging before native replay. No future commit or native success is assumed.",
+  "scope": "Independent read-only review of optional SVG omission, exact publication-selection/failure receipts, NOTICE/N2/manifest changes and necessary canonical/.gitattributes deltas. Prior source, numerical, N2 and scientific decisions are unchanged.",
+  "execution_mode": "actual_independent_agent_context; one scientific/reproducibility reviewer covering relevant R04/R05/R06 roles",
+  "reviewers": [
+    {
+      "agent": "/root/review_vit",
+      "roles": [
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "independent_from_integrator": true,
+      "shared_source_authorship": false
+    },
+    {
+      "agent": "/root/review_sources",
+      "role": "Separate attributed geometry, pinned scanner-boundary and source-byte-fidelity review; not a second execution by review_vit.",
+      "evidence_sha256": "dd4576c91ac3ed33895662a161f7b0e26beb61a7020e65c716131d6dd0e8db18"
+    }
+  ],
+  "findings": [
+    {
+      "id": "FRR01",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "The publication repair must not discard numerical results or alter scientific interpretation.",
+      "evidence": [
+        "final-release-repair-checks.json"
+      ],
+      "observation": "Only the optional SVG is removed. All 34 unchanged common manifest objects retain exact prior identities, including the complete feature table, exclusion table, N2.md, PNG, plot source, generated-artifact provenance, visual review and underlying execution/review evidence. N2 changes only presentation text and bound_files.",
+      "interpretation": "All 18,487 features, 11-person scope, omission summaries, limitations and supporting-benchmark interpretation remain unchanged; the omitted representation is not an omitted scientific result.",
+      "recommended_action": "Retain these exact bytes and boundaries through native and receiving checks.",
+      "status": "resolved"
+    },
+    {
+      "id": "FRR02",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "The omitted artifact and failed gate must remain auditable.",
+      "evidence": [
+        "final-release-repair-checks.json"
+      ],
+      "observation": "The exact prior manifest, N2.json and 209,659-byte SVG are retained privately at their accepted hashes. The new failure receipt matches all 20 blocking rows in the actual log, with 19 CREDIT_CARD and one AU_TFN finding in the SVG, zero secret findings, 75 advisories and incomplete scanner coverage. The existing provenance remains historical generation evidence; the new selection receipt states which artifact is public.",
+      "interpretation": "History is retained without inventing a successful gate or rewriting the blocked coordinates. The source reviewer independently located every block in SVG path geometry; that review does not authorize a staged override.",
+      "recommended_action": "Retain these exact bytes and boundaries through native and receiving checks.",
+      "status": "resolved"
+    },
+    {
+      "id": "FRR03",
+      "role_id": "R05",
+      "severity": "blocking",
+      "claim_or_check": "Withholding must apply to both selected publication objects and the staged repository candidate.",
+      "evidence": [
+        "final-release-repair-checks.json"
+      ],
+      "observation": "An intermediate read found the absent working-file SVG still staged as blob e4a3b2aad4da76239e4bf44ec37c8aa0e89f5272. Root then explicitly staged its deletion. A fresh check confirms absence from worktree and index; all 38 selected objects now match their staged bytes.",
+      "interpretation": "The concrete staging defect is resolved before native replay.",
+      "recommended_action": "Retain the deletion in the final staged and received candidate.",
+      "status": "resolved"
+    },
+    {
+      "id": "FRR04",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "The new manifest and N2 evidence family must be exact and closed.",
+      "evidence": [
+        "final-release-repair-checks.json"
+      ],
+      "observation": "Manifest 44e101f19f9373deb1cefa1ed06739d47cbb236b0a7a1af52dfc9534cb13edf3 has 38 objects totalling 1,945,595 bytes. N2 930b03af99f58f683167f15ecc8808984d914122e5b4c18a35e378f0b9a662c5 binds all other 37 objects exactly. All paths preserve release-relative mapping; the 15 Markdown links and selection-to-failure link resolve. NOTICE contains exactly one 611-byte insertion; removing it reproduces the accepted prior NOTICE hash.",
+      "interpretation": "The public selection is explicit and verifiable. Original final-review files remain historical pre-gate evidence; this additive review applies to the repaired public family.",
+      "recommended_action": "Retain these exact bytes and boundaries through native and receiving checks.",
+      "status": "resolved"
+    },
+    {
+      "id": "FRR05",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "The repair must not relax scanning or silently change source bytes.",
+      "evidence": [
+        "final-release-repair-checks.json"
+      ],
+      "observation": "The .gitattributes delta contains only two exact GEO metadata -text rules. Both staged CRLF streams equal their worktree and source qualification hashes. The separate source reviewer inspected scanner eligibility and confirmed no staged waiver from the committed-blob registry. The existing PNG predates the gate at its accepted hash; no new rendering or encoding was performed.",
+      "interpretation": "The repair preserves source bytes and omits an optional artifact. It does not rewrite data into an alternate format to clear the scanner or change a rule, threshold, profile or pin.",
+      "recommended_action": "Retain these exact bytes and boundaries through native and receiving checks.",
+      "status": "resolved"
+    },
+    {
+      "id": "FRR06",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Canonical status and evidence must remain bounded after publication selection.",
+      "evidence": [
+        "final-release-repair-checks.json"
+      ],
+      "observation": "Dependency graph, generated tracks and T06 index remain byte-identical to the accepted canonical review. The work package adds .gitattributes ownership, two explicit repair exclusions, the new N2 pin and two exact final source/byte-fidelity review bindings. Reversing these additions reconstructs the prior accepted hashes. The registry changes only the VIT manifest pin and order of the two new publish-only entries. All 14 evidence bindings verify; new-source scientific admission remains false. The final evidence-only WP addendum was not yet staged at this check.",
+      "interpretation": "The existing single results-completion transition is unchanged. No additional milestone, consumer, source or scientific admission is introduced.",
+      "recommended_action": "Stage the final work package and both final review receipts before actual native replay; retain unchanged statuses, scope and source-admission limits.",
+      "status": "resolved"
+    },
+    {
+      "id": "FRR07",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Manifest acceptance must not imply actual native or publication receiving success.",
+      "evidence": [
+        "final-release-repair-checks.json"
+      ],
+      "observation": "No successful post-repair native replay has been observed by this reviewer. The actual failed run remains retained. Protected-main checks, trusted publication and immutable readback have not been supplied for this repaired candidate.",
+      "interpretation": "This decision accepts the exact repaired release content and canonical delta only.",
+      "recommended_action": "Run the unchanged native gates on the final staged candidate, then obtain current protected-main and immutable publication receiving evidence.",
+      "status": "held"
+    }
+  ],
+  "decision": "accepted_repaired_publication_manifest_pending_actual_native_and_receiving",
+  "manifest_sha256": "44e101f19f9373deb1cefa1ed06739d47cbb236b0a7a1af52dfc9534cb13edf3",
+  "N2_sha256": "930b03af99f58f683167f15ecc8808984d914122e5b4c18a35e378f0b9a662c5",
+  "object_count": 38,
+  "object_size_bytes": 1945595,
+  "supersession_scope": "Replaces the earlier public manifest selection only. Retains all prior numerical/scientific/N2 acceptance and the prior pre-gate manifest review as historical evidence.",
+  "excluded_from_manifest": [
+    "reviews/final-release-repair-review.json",
+    "reviews/final-release-repair-review.md"
+  ],
+  "exclusion_reason": "Additive exact-manifest review must stay outside the manifest it binds; no self-reference. Prior final-release-review.json/md are also retained outside the object family.",
+  "evidence": {
+    "checks": {
+      "file": "final-release-repair-checks.json",
+      "bytes": 26834,
+      "sha256": "49cd67e00b14a50af82a74f8c316acb7cb4cc73c922eda8b6558d4c5f47502be"
+    },
+    "current_publication_metadata": [
+      {
+        "file": "manifest.json",
+        "bytes": 23775,
+        "sha256": "44e101f19f9373deb1cefa1ed06739d47cbb236b0a7a1af52dfc9534cb13edf3"
+      },
+      {
+        "file": "N2.json",
+        "bytes": 12086,
+        "sha256": "930b03af99f58f683167f15ecc8808984d914122e5b4c18a35e378f0b9a662c5"
+      },
+      {
+        "file": "NOTICE.md",
+        "bytes": 4369,
+        "sha256": "7df4757d35092d185b5d088954693bef61689845faa2426f8b48b86a49b5d968"
+      },
+      {
+        "file": "figures/publication-selection.json",
+        "bytes": 1536,
+        "sha256": "278ddca3011abc308372d00eb28645159bad1e8fdd753e8c26802218035b4449"
+      },
+      {
+        "file": "reviews/local-native-publication-block.json",
+        "bytes": 5711,
+        "sha256": "568e15258594d24033916bc476117b2731318c807dfa21128a4ed0cc8e33ceaf"
+      }
+    ],
+    "canonical_files": [
+      {
+        "file": "conductor/dependencies.json",
+        "bytes": 94011,
+        "sha256": "036885995518f50931f269813a94ab0e9401cd021017c97be0f0ef893d167d4b",
+        "index_equals_worktree": true,
+        "same_as_prior_canonical_review": true
+      },
+      {
+        "file": "conductor/tracks.md",
+        "bytes": 8060,
+        "sha256": "1a8c231445fc08100dcdb1665f1c9dac87816efa0e48c0d71d4fd51900663c4e",
+        "index_equals_worktree": true,
+        "same_as_prior_canonical_review": true
+      },
+      {
+        "file": "conductor/tracks/t06-toxin/index.md",
+        "bytes": 2530,
+        "sha256": "9f21357ec2f73f630ad6caead72b339d51f6ad79e3e62686b67c831b7fe60c81",
+        "index_equals_worktree": true,
+        "same_as_prior_canonical_review": true
+      },
+      {
+        "file": "conductor/work-packages.json",
+        "bytes": 74561,
+        "sha256": "8efa335ae1ceee6567444eed45861f583f923431134294fc0d40fd9f872facc8",
+        "index_equals_worktree": false,
+        "same_as_prior_canonical_review": false
+      },
+      {
+        "file": "research/experiments/pipeline.json",
+        "bytes": 31196,
+        "sha256": "089654ec890061f78437266f4d9a74e05f587e43c732d43c30dc192d1a75da4c",
+        "index_equals_worktree": true,
+        "same_as_prior_canonical_review": false
+      }
+    ],
+    "attributes": {
+      "file": ".gitattributes",
+      "bytes": 275,
+      "sha256": "8d3afe23cff2afb6283c2714749c8c309096b371a3b81dcb30abfbfe063cf0d6",
+      "only_additions": [
+        "research/releases/2026-12-11-t06-early-vit-originals/metadata/GSE240503-gsm-scientific.txt -text",
+        "research/releases/2026-12-11-t06-early-vit-originals/metadata/GSE240503-series-scientific.txt -text"
+      ],
+      "index_equals_worktree": true,
+      "source_metadata": [
+        {
+          "path": "research/releases/2026-12-11-t06-early-vit-originals/metadata/GSE240503-gsm-scientific.txt",
+          "bytes": 788054,
+          "sha256": "a4c05ac5a1f4dde04f5fe36dc4549d9b808a2f71c7de3ca78f524d7eac2c9013",
+          "index_equals_worktree": true,
+          "CRLF_lines": 6358
+        },
+        {
+          "path": "research/releases/2026-12-11-t06-early-vit-originals/metadata/GSE240503-series-scientific.txt",
+          "bytes": 12581,
+          "sha256": "802fb65b99ca94c8d19281cf3b699fdad7dd8d934288474bdd343fa3760f7edf",
+          "index_equals_worktree": true,
+          "CRLF_lines": 249
+        }
+      ]
+    },
+    "historical_artifacts": [
+      {
+        "file": "vit-held-svg/manifest.json",
+        "bytes": 23114,
+        "sha256": "2034f2024e2bebc915c9de1cdd439e8637883618cf5203d41b0b9c5969d25f2b"
+      },
+      {
+        "file": "vit-held-svg/N2.json",
+        "bytes": 11718,
+        "sha256": "9ca5bbc5bea2c92ff75f8f27e108b86c4af23cb6564a1f44203bb42ec9971742"
+      },
+      {
+        "file": "vit-held-svg/figures/summary.svg",
+        "bytes": 209659,
+        "sha256": "b556fbeae5e8f0417983c269b57a2c3384d60e8d7435b7b8245f694e856b1973"
+      }
+    ],
+    "actual_failure_log": {
+      "file": "vit-results-local-native.log",
+      "bytes": 16596,
+      "sha256": "7d4a3ed423155250778855dbf153861e5aaad03d4a0f6882ce2ed07e8439123f",
+      "gitleaks_status": "clean",
+      "secret_count": 0,
+      "privacy_status": "blocking_findings",
+      "blocking_findings": 20,
+      "blocking_entity_counts": {
+        "CREDIT_CARD": 19,
+        "AU_TFN": 1
+      },
+      "all_blockers_one_svg": true,
+      "files_selected": 82,
+      "files_scanned": 79,
+      "advisory_findings": 75,
+      "coverage_complete": false,
+      "skipped_count": 3,
+      "failure_projection_exact_for_all_blocking_rows": true
+    },
+    "source_boundary_review": {
+      "file": "review-sources/source-byte-fidelity-and-svg-boundary-review.json",
+      "bytes": 7478,
+      "sha256": "dd4576c91ac3ed33895662a161f7b0e26beb61a7020e65c716131d6dd0e8db18",
+      "decision": "exact_byte_fidelity_repair_and_additive_optional_SVG_omission_supported",
+      "attribution": "Geometry classification and pinned staged-registry eligibility were executed by review_sources, not rerun here."
+    },
+    "prior_canonical_review": {
+      "file": "canonical-integration-review.json",
+      "bytes": 14584,
+      "sha256": "28e9d82963298e61c410737a750a19490a22a4a8cf1060020da7c1fd398bb3bc"
+    },
+    "prior_final_manifest_review": {
+      "file": "final-release-review.json",
+      "bytes": 11968,
+      "sha256": "8008d96a96089231788ff1569d03a0e9c4eda2c6d3b7084cfa3b7bf97c444f9d"
+    },
+    "canonical_WP_final_addendum": {
+      "current_sha256": "8efa335ae1ceee6567444eed45861f583f923431134294fc0d40fd9f872facc8",
+      "bytes": 74561,
+      "additional_exact_bindings": [
+        {
+          "kind": "acceptance",
+          "path": "research/qualification/gse240503-2026-12-11/reviews/final-source-release-review.json",
+          "sha256": "5d39f170b7ac9a661911e7f8744cec4fd28f2a936e018940f710018b8de5faab"
+        },
+        {
+          "kind": "acceptance",
+          "path": "research/qualification/gse240503-2026-12-11/reviews/source-byte-fidelity-and-svg-boundary-review.json",
+          "sha256": "dd4576c91ac3ed33895662a161f7b0e26beb61a7020e65c716131d6dd0e8db18"
+        }
+      ],
+      "remove_two_bindings_reconstructs_pre_addendum_sha256": "eeb8cf564150150d405af18c61a6aadb2cbf22276850226c6837e61a9815650e",
+      "status_and_other_fields_unchanged": true,
+      "fresh_native_success_claimed": false
+    }
+  },
+  "limitations": [
+    "Actual post-repair native success, current hosted checks, protected-main receiving and immutable Hub readback remain unobserved here and are required separately.",
+    "The baseline privacy scanner skips binary artifacts and does not cover all clinical or reidentification risks. Earlier exact aggregate data and visual/source review remain the basis for those unchanged artifacts; no claim of exhaustive automated coverage is made.",
+    "SVG geometry and staged-registry policy findings are attributed to the independent source reviewer; this reviewer independently verified the log projection, artifact identities, selection and staging.",
+    "The public figure is the existing PNG. Optional vector bytes remain private with original generation provenance. This review does not authorize a future SVG upload or scanner waiver.",
+    "No new rendering, source/production-code mutation, scientific model, numerical analysis, source download or publication was performed by this reviewer.",
+    "GSE240503 source intake remains scientifically unadmitted; broader T06 and other source-specific clinical, causal, population, genetic, measurement, batch and missingness holds remain unchanged.",
+    "The final work-package source-review addendum is accepted at SHA256 8efa335ae1ceee6567444eed45861f583f923431134294fc0d40fd9f872facc8. It was not yet staged at final inspection; stage it with the final review receipts before running the unchanged native gate. All 38 selected release objects already matched staged bytes."
+  ],
+  "adversarial_findings": [
+    {
+      "challenge": "A new binary encoding could conceal the blocked artifact or selected numerical outcomes.",
+      "result": "Rejected for this delta: the PNG, complete aggregate outputs and plot source predate the gate at identical hashes; only optional SVG publication is removed, with full historical bytes retained.",
+      "status": "resolved"
+    },
+    {
+      "challenge": "An omitted working-file SVG could still be committed or scanned from the index.",
+      "result": "Confirmed in the intermediate state, reported, then repaired by root. Fresh index and worktree checks show the SVG absent and all selected objects byte-equal.",
+      "status": "resolved"
+    },
+    {
+      "challenge": "Historical provenance and review files could contradict the selected public family.",
+      "result": "Explicit selection/failure receipts and NOTICE distinguish generated artifacts and pre-gate review from the current public family; the old manifest/N2 hashes are preserved privately.",
+      "status": "resolved"
+    },
+    {
+      "challenge": "Source byte-fidelity attributes could be a broad scanning exclusion.",
+      "result": "Only two exact -text rules were added; staged source bytes match declared CRLF hashes, with no global text, scanner profile or exception change. Native replay is still required.",
+      "status": "resolved"
+    }
+  ],
+  "strongest_alternative_explanation": "Dropping a text vector while retaining a binary image could be an attempt to evade the scanner or hide a selected result. That explanation is not supported by the retained chronology and exact hashes: the already-reviewed PNG and full feature table existed before the gate and remain unchanged; no conversion, rendering or numerical selection occurred. The blocked optional SVG and failure are preserved, the public selection is explicit, and the authoritative staged gate remains required.",
+  "attempted_falsification": {
+    "actually_executed": [
+      "Compared old and repaired complete object families, hashes, sizes, relative targets and all 37 N2 bindings.",
+      "Verified the existing PNG/source/data/interpretation identities against prior accepted artifacts.",
+      "Matched the failure projection to every actual blocking log row and retained original candidate/SVG hashes.",
+      "Checked actual Git index state, found stale staged SVG, reported it and freshly verified deletion plus all 38 staged object bytes.",
+      "Reconstructed the prior NOTICE and canonical hashes after reversing only declared additions.",
+      "Verified the exact two-path attribute delta and staged/worktree CRLF identities.",
+      "Reverified 69 earlier analysis/release identities and all seven protected PR188 paths."
+    ],
+    "not_executed": [
+      "No post-repair native run, hosted verification, publication, numerical effect run or image rendering is claimed."
+    ]
+  },
+  "decision_impact": "The repaired public release and bounded canonical delta may proceed to the unchanged actual native and receiving gates. No scientific acceptance is expanded, no failed gate is waived, and current publication completion is not asserted.",
+  "new_effects_run": false,
+  "new_rendering_or_encoding": false,
+  "shared_files_edited": false,
+  "public_payload": "Aggregate release counts, artifact/code hashes, safe scanner finding metadata and scope only; no raw match values or person-labelled derived data."
+}
