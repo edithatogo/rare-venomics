@@ -1,16 +1,26 @@
 # A01–A08 execution plan
 
-WP-ASSURANCE-01 consolidates the remaining A01–A08 work in one candidate.
-PR #207 is received at `6074b9fb3fa28931b7521069782aab98ae49dde1`.
-Received predecessor controls and independently qualified contributions are
-separate from this candidate's hosted execution, external observations and
-receiving-main acceptance. The [evidence index][evidence] records those limits;
-[Conductor dependencies](../../dependencies.json) remains the readiness record.
+## Current boundary — 11 December 2026
+
+WP-ASSURANCE-01 continues the received PR #211 increment on
+`maintenance/assurance-continuity-20261211`, based on accepted main
+`7a4bf3c4948fe259fce5aae6e06c8542a70acc66`. Its prior 98 path reservations
+remain; the shared register returns after the completed PR #212 source/design
+and PR #213 Colab R packages are reconciled as received. Four new evidence
+paths and the register bring the reservation union to 103. The two requirement
+files transfer internally to the receiving integrator for the bounded repair.
+
+The [receiving reconciliation][receiving] records exact source, installed-hook,
+receiving-main, immutable publication and actual manual consumer execution.
+The [continuation evidence][continuity] records the newly observed dependency
+discovery gap and its repair boundary. The [prior assurance evidence][evidence],
+[Renovate observation][renovate] and [Hub refresh][refresh] retain their dated
+source boundaries. [Conductor dependencies](../../dependencies.json)
+remains the sole milestone readiness record. No milestone status or dependency
+edge changes here; scientific source/design acceptance remains distinct from
+scientific admission and result acceptance.
 
 ## A01 — registry policy
-
-Received classification and required checks; provider/account observations and
-package receiving remain.
 
 Canonical repository ID 1467227964, central data-pipeline/high_risk
 classification, real Codecov OIDC upload and advisory FAIR opt-in are received
@@ -26,25 +36,19 @@ hook, checks and receiving evidence.
 
 ## A02 — security supply chain
 
-Received existing scoped scanners; new map/schema and scan routes qualified
-locally or staged, with actual new scans pending.
-
-Received Scorecard, Zizmor and the scoped Python OpenGrep disposition remain
-valid at their exact sources; the two retained findings are not erased and the
-two-file pilot is not whole-repository SAST. The candidate maps all 24 OSPS
-v2026.08.28 Level 1 controls and qualifies official Security Insights v2.2.0
-with actual positive/eight-negative CUE checks and independent review. No
-blanket OSPS conformity follows from unobserved account/access controls or
-applicable release-asset conditions. Read-only CodeQL query execution and
-central Grype on a genuine resolved publisher-runtime inventory are staged for
-hosted qualification; no successful new scan, provider default-setup change or
-alert enforcement is claimed. Require actual coverage, findings, operational
-failures, independent review and receiving evidence.
+PR #211 receives the 24-control OSPS v2026.08.28 Level 1 applicability map and
+official Security Insights v2.2.0 positive/eight-negative CUE qualification,
+alongside existing Scorecard, Zizmor and the scoped Python OpenGrep
+disposition. Actual read-only CodeQL query execution covers the Actions,
+Python and Rust routes; central Grype inspected a genuine 50-package resolved
+publisher-runtime inventory with zero matches or blockers. Exact-source
+receiving assurance run 48676374386 passed. The retained two OpenGrep findings
+and two-file pilot limit remain; no whole-repository SAST or blanket OSPS
+conformity is inferred. Account/access controls and applicable release-asset
+conditions remain open. No provider default-setup or alert-enforcement change
+is claimed.
 
 ## A03 — universal health
-
-Existing six-tool route qualified; optional alint deferred; integrated
-candidate qualification pending.
 
 The accepted central six-tool universal-health route and exact consumer
 applicability passed on observed main; retain its pins, immutable-object
@@ -59,123 +63,130 @@ is introduced.
 
 ## A04 — fair research software
 
-Opt-in and metadata received; local advisory/schema/checklist review
-completed; hosted successor assessment pending.
-
-Central advisory FAIR opt-in and PR #207 CFF/CodeMeta/workflow are received.
-Official CFF schema and pinned CodeMeta JSON-LD checks, ARDC question-by-
-question review and pyOpenSci component applicability are independently
-reviewed. ARDC i:q1 release-version increment remains explicitly unassessed;
-immutable Git identity is not release-version evidence. Exact-source local
-howfairis 0.14.2 assessed receiving commit
-6074b9fb3fa28931b7521069782aab98ae49dde1 at 3/5 with raw exit 1 for the
-missing badge call-to-action. The receiving hosted run failed HTTP 403 before
-assessment and is retained as failed; require the repaired hosted exact-source
-route and package receiving. No external registry, DOI, software-distribution
-release, FAIR badge or peer-review acceptance is invented.
+Central advisory FAIR opt-in and the CFF/CodeMeta route are received. Official
+CFF schema and pinned CodeMeta JSON-LD checks, ARDC question-by-question
+review and pyOpenSci component applicability are independently reviewed.
+PR #211 receives the repaired hosted exact-source howfairis 0.14.2 advisory
+assessment at 3/5; the initial HTTP 403 remains a failed historical attempt.
+ARDC i:q1 release-version increment remains explicitly unassessed; immutable
+Git identity is not release-version evidence. No external registry, DOI,
+software-distribution release, FAIR badge or peer-review acceptance is
+invented. Fresh qualification applies to this continuation.
 
 ## A05 — advanced verification
 
-Bounded property/mutation/recovery component qualification independently
-passed; integration and receiving pending.
-
-The candidate adds seeded bounded path, manifest, transport, archive,
+PR #211 receives the seeded bounded path, manifest, transport, archive,
 duplicate, complete-family BH and transfer properties using existing
 production functions and invented inputs. Fourteen property/accounting tests
 pass; all eleven isolated in-memory faults are killed with zero survivors or
-execution errors. Independent replay confirms the result and the BH
-expectation against SciPy; source identities, initial fixture failures and
-exact example counts are retained. Existing thresholds, scientific reference
-contracts and production bytes are unchanged. Offline post-commit readback
-failure/retry qualification is not a live provider outage or rollback. No new
-Hypothesis/proptest/mutation framework is necessary. Require the integrated
-full suite, actual installed hook and receiving-main evidence before programme
-closure.
+execution errors. Independent replay confirms the BH expectation against
+SciPy; original fixture failures, exact counts and source identities remain
+retained. Actual installed native-hook and receiving-main Strict each passed
+all 44 checks. Existing thresholds, scientific reference contracts and
+production bytes remain unchanged. Offline post-commit readback failure/retry
+qualification is not a live provider outage or rollback. No new property or
+mutation framework is required. The current continuation still needs its own
+integrated qualification and receiving evidence.
 
 ## A06 — release assurance
 
-Existing immutable publisher received; genuine new metadata subject and
-attestation/scan integration staged, not yet executed.
-
-PR #167 is received and its original HTTP 429 and repair evidence remain
-immutable. Existing release manifests/readback are received; the A05 offline
-recovery exercise is locally executed and independently reviewed, with package
-receiving still pending. The new subject is the reviewed 2026-12-11-assurance-
-metadata manifest, eligible only after the existing trusted publisher verifies
-its exact immutable Hub bytes. Central Grype on the resolved publisher
-runtime, attestation production and independent
-source/builder/digest/revision/run verification are staged; actual signed
-subject, positive/negative verification, scan findings and resource receipts
-remain pending hosted receiving-main execution. Do not attest absent
-scientific outputs or relabel the metadata manifest as an SBOM. Classify
-released-software licence controls against actual subject contents; record an
-explicit scoped non-applicability for metadata-only subjects where
-appropriate.
+PR #167 and its original HTTP 429 and repair evidence remain received and
+immutable. PR #211 receives the reviewed 2026-12-11-assurance-metadata release
+through existing publisher run 48676373583. Independent readback verifies all
+six metadata objects at immutable Hub revision
+2d950e9df47000e35efdaa61681150156bc25805. Attestation 79565255 binds manifest
+SHA-256 76560d15344decfc637dbaec2bf942b05dc77223e2ba0cd35880d34472a74f48 to
+actual main 555af36ee85daabaa2c5e3d2e6cfd4b5ade30523 and its trusted
+workflow/run; positive and four negative verification controls passed. The
+genuine 50-package publisher-runtime inventory has zero Grype matches or
+blockers. The metadata subject is not an SBOM or an absent scientific output.
+Applicable released-software licence and external account conditions retain
+their subject-specific limits; the current continuation has separate receiving
+gates.
 
 ## A07 — operational maturity
 
-The bounded operational projection and repair review are complete. The
-[current Renovate review][renovate] establishes successful first run, shared
-policy inheritance and appropriate manager coverage using accepted provider
-evidence. A provider configuration log is not a mandatory evidence form.
-This candidate removes only duplicate Dependabot; normal receiving, continuity
-and central row reconciliation remain. Source-bound timestamp and storage
-limits and the existing collection/scheduling owners are preserved.
+The received operational report selects 269 runs in 14 workflow families from
+302 returned main-push records, with independently repaired completion
+ordering and window semantics. Timestamp bounds and recovery proxies remain
+distinct from queue CPU and incident MTTR. PR #211 removes duplicate
+Dependabot after actual merged Renovate updates and shared-policy inheritance
+were verified. Dashboard #18 updated at 2026-12-10T23:54:11Z after removal and
+reflects the changed FAIR, publisher and assurance workflows: 34 applicable
+Actions paths, 39 dependency files and 231 declarations. It omits the two
+newly added FAIR requirements files with 17+1 same-line hash pins. The current
+continuation repairs their formatting with preserved pip requirements and
+bounded pinned-extractor evidence; integrated qualification, actual receiving
+and provider discovery readback remain pending. The separate central registry
+row still records migration held and requires reconciliation. Preserve
+historical holds, source observations, HTTP 429 history, existing schedules
+and incomplete storage samples; no new scheduler or estate-wide claim.
 
 ## A08 — Hub assurance
 
-The [34-release refresh][refresh] receives actual PR #209 publication and the
-canonical immutable-notice pin at clean source
-`fe6f237465c66da48860420be4fb95d8df7671f4`.
-It preserves the original 30-release evidence as historical. Current results
-are 286 declared entries, 273 distinct payload paths and 319 hash observations.
-All 34 Croissant metadata records load offline. The exact received source
-notices and the actual README preimage are preserved in the guarded release.
+The qualified 34-release refresh retains 286 manifest entries, 273 distinct
+paths, 223 downloaded SHA-256 and 96 LFS SHA-256 observations at its exact
+input revision, with original 30-release receipts preserved. PR #211 publishes
+the reviewed metadata, Croissant, card and notice through the existing trusted
+publisher and independently verifies six objects at Hub revision
+2d950e9df47000e35efdaa61681150156bc25805, including actual attestation
+verification. The 34 offline records and exact PR209 V01/V02/T06/LOINC notices
+remain preserved, as does the guarded 9,428-byte README preimage and prior
+immutable notice. Dated native provider observations of 245 safe, seven
+unscanned, 19 queued and two unknown paths remain real coverage gaps.
+BioCroissant is unimplemented; optional F-UJI, new model loading, Viewer
+activation, new source rights and new scientific admission are not claimed.
+Unobserved provider coverage and the current continuation remain open.
 
-Fresh provider scan states are 245 safe, seven unscanned, 19 queued and two
-unknown. Those gaps remain open. BioCroissant's absent implementation and
-optional F-UJI are explicit; no new model-loader or scientific claim follows.
-Actual trusted publication, attestation/independent verification and receiving
-still require this integrated candidate's hosted execution.
+## Continuation acceptance
 
-## Consolidated receiving boundary
+- [x] Retain exact PR #211 source, installed-hook, receiving-main, actual
+  publisher, immutable six-object readback and attestation verification.
+- [x] Reconcile the completed PR #212 source/design package using its exact
+  independent review, 44/44 installed-hook and receiving checks.
+- [x] Reconcile PR #213 using its 44/44 receiving checks and actual first-attempt
+  main-only manual consumer preflight: six suites and 145 tests.
+- [x] Observe actual post-removal Renovate workflow continuity and retain the
+  newly detected gap for 17 runtime pins and one build pin.
+- [x] Preserve the existing Kabuki CpG completion and all scientific holds;
+  the E0/E2/E3 narrative now distinguishes the received work from inactive
+  generic adapters and unadmitted extensions.
+- [ ] Receive the bounded requirement formatting repair with current-base
+  installed-hook, full Strict, privacy, dependency, coverage and applicable
+  assurance checks, changed-blob readback and actual receiving-main evidence.
+- [ ] Observe the repaired 17+1 pins through the actual provider dashboard.
+- [ ] Reconcile this consumer's central registry row using that source-bound
+  evidence and the central repository's own review and receiving gates.
 
-- [x] Receive PR #207, its exact eleven changed blobs, protected merge and
-  successful receiving-main Strict artifact with independent verification.
-- [x] Receive central classification, actual Codecov and advisory FAIR opt-in,
-  with exact prior Scorecard, Zizmor, scoped OpenGrep and six-tool outcomes.
-- [x] Qualify and independently review the bounded source contributions,
-  preserving initial failures, counterexamples, repairs and unknowns.
-- [ ] Receive this candidate's current-base installed hook, full Strict,
-  privacy, dependency, Codecov, new scans and exact-source FAIR assessment.
-- [ ] Receive independent final-head review, ordinary protected integration
-  and actual receiving-main outcomes for this same package.
-- [ ] Execute the reviewed metadata release through the existing trusted
-  publisher; receive immutable objects, actual scan/attestation, independent
-  read-only positive and negative verification, and resource evidence.
+Root's separate [repair receipt][repair] records actual identical pip
+requirement/hash semantics for all 18 pins and exact pinned-extractor
+qualification from 0+0 to 17+1 discoveries. The bounded harness is distinct
+from full Renovate execution and hosted provider readback.
 
-Provider settings remain dated observations: the last ruleset read-back has
-review-thread resolution disabled, and the available default CodeQL setup
-endpoint was rejected. These observations do not prove CodeQL is absent or
-that another authorised access route cannot change settings. Account MFA,
-effective collaborator access and recovery readiness are unobserved. No new
-approval count, required check, scheduler, token or paid service is introduced.
+The exact-base local full Strict baseline failed in this executor, including
+missing native tools; its retained SHA-256 and check dispositions are in the
+receiving reconciliation. This is a failed baseline, not a current-source
+pass. Actual hosted installed-hook execution must qualify the integrated
+candidate. Predecessor checks do not satisfy that fresh boundary.
 
-The optional alint and BioCroissant upstream limitations are recorded without
-claiming qualification. F-UJI/external certification and a new model loader
-are not required for this metadata-only increment. Current unscanned, queued
-and unknown provider objects remain real A08 coverage gaps. Source-specific
-rights, disabled
-Viewer, immutable historical releases and scientific admission remain intact.
+Account MFA, effective collaborator grants, recovery readiness and applicable
+external release controls remain unobserved. The last ruleset observation has
+review-thread resolution disabled; no setting change is inferred. The dated
+Hub observations of seven unscanned, 19 queued and two unknown paths remain
+coverage gaps. Optional alint, BioCroissant and external certification limits
+are preserved. No new publisher, scheduler, allocator, token, paid service,
+required check or human approval count is introduced.
 
-PR #209 and its source policy are received as the updated base. The genuine
-34-release readback precedes the new metadata guard; the prior notice is
-pinned to its verified immutable Hub revision so future inventories remain
-valid after the next card replacement. No source arrays or consumer stages
-change. Shared Conductor reservations are transferred serially in the package
-manifest while the predecessor's publication evidence remains preserved.
+## Historical qualification record
+
+The dated entries below retain their original pending states and failures.
+The current boundary above supersedes their status descriptions without
+rewriting their evidence.
 
 [evidence]: ../../../research/qualification/assurance-2026-12-11/README.md
+[continuity]: ../../../research/qualification/assurance-continuity-2026-12-11/README.md
+[receiving]: ../../../research/qualification/assurance-continuity-2026-12-11/receiving-reconciliation.json
+[repair]: ../../../research/qualification/assurance-continuity-2026-12-11/requirements-repair.json
 
 ## Observed first qualification failures — 9 December
 

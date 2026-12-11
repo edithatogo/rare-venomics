@@ -1,0 +1,420 @@
+{
+  "schema_version": 1,
+  "record_type": "accepted_predecessors_reconciled_at_next_substantive_continuation",
+  "recorded_on": "2026-12-11",
+  "repository": "edithatogo/rare-venomics",
+  "source_base": "7a4bf3c4948fe259fce5aae6e06c8542a70acc66",
+  "interpretation": "This record closes completed bounded source/design and synthetic Colab consumer packages using their actual acceptance and receiving evidence. It continues WP-ASSURANCE-01 with the released register. It does not receive this new continuation or change scientific milestone readiness.",
+  "assurance_predecessor": {
+    "package_id": "WP-ASSURANCE-01",
+    "pull_request": 211,
+    "accepted_source_head": "9b51ca750c2dbf176dd8970f0e2cf27e8d425286",
+    "base_sha": "d09702ba4de6bfa8e853c80622bd8f31a471a50e",
+    "tested_merge_sha": "a92f3662577ac805d1bb9af15c620744f70957c9",
+    "accepted_tree": "b6485a3c92525b23dfa24cd2892586999c2cabb8",
+    "merge_commit": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+    "source_bound_record": {
+      "path": "research/qualification/venomics-designs-2026-12-11/integration-handoff-2026-12-11.json",
+      "sha256": "72ceea65835b0a8171aa7e3f3fc0acc2a763ad6dafaa135643f2f8252219c288",
+      "json_pointer": "/predecessor"
+    },
+    "actual_native_hook": {
+      "run_id": 48674977567,
+      "checks_passed": 44,
+      "checks_total": 44
+    },
+    "receiving_main": {
+      "strict_run_id": 48676373654,
+      "checks_passed": 44,
+      "checks_total": 44,
+      "assurance_run_id": 48676374386,
+      "publisher_run_id": 48676373583,
+      "status": "passed"
+    },
+    "publication": {
+      "release_id": "2026-12-11-assurance-metadata",
+      "hub_revision": "2d950e9df47000e35efdaa61681150156bc25805",
+      "verified_metadata_objects": 6,
+      "manifest_sha256": "76560d15344decfc637dbaec2bf942b05dc77223e2ba0cd35880d34472a74f48",
+      "attestation_id": 79565255,
+      "positive_verification": "passed",
+      "negative_controls_passed": 4,
+      "runtime_inventory_packages": 50,
+      "grype_matches": 0,
+      "grype_blockers": 0
+    },
+    "disposition": "Bounded PR211 increment received. The parent assurance package remains active for unresolved controls and the current continuation."
+  },
+  "source_design_predecessor": {
+    "package_id": "WP-VENOMICS-DESIGNS-01",
+    "pull_request": 212,
+    "accepted_source_head": "7f6c2ff7731bede3a8b6be128e2900365e71a00e",
+    "authored_source_head": "bb127583315d6b022d525f6d2c6a06608bdb0fae",
+    "base_sha": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+    "accepted_tree": "7c00e8324cf345958e2389da5885e8fc2391cbc3",
+    "merge_commit": "0e2170c1ff0547c3e3ca1aaec64c1c3d4f03711a",
+    "source_bound_record": {
+      "path": "research/qualification/colab-r-qualification-2026-12-11.json",
+      "sha256": "8bd7d11fdedeacc0daed2cb914b645e5e8646d51e68bbb17c6e9f744e07468d2",
+      "json_pointer": "/package_context/registry_handoff/predecessor_receiving_review"
+    },
+    "evidence": [
+      {
+        "path": "research/qualification/venomics-designs-2026-12-11/evidence-index.json",
+        "sha256": "688e87cd7cdf3e5968b0edf196b8c25098e2a0d8af476f89f6490ee395af05dc"
+      },
+      {
+        "path": "research/qualification/venomics-designs-2026-12-11/integration-verification.json",
+        "sha256": "90e086565090ae7efa779db6b904b22b7f566df823b8e465b4265c22963fc88c"
+      },
+      {
+        "path": "research/qualification/venomics-designs-2026-12-11/review-summary.md",
+        "sha256": "9cc4653b6421f1aeb3625d737175270989efcc8f53b7a68411be8445687774cf"
+      }
+    ],
+    "actual_native_hook": {
+      "run_id": 48678970317,
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48678970317",
+      "checks_passed": 44,
+      "checks_total": 44,
+      "all_current_head_checks_passed": 12,
+      "tested_merge": "04bf22d54a79c2e79eccc0b760ce7548ed342f85",
+      "replay_commit": "2944f65368936f6ac7330191cdb7bbd474d472db",
+      "artifact_id": 16471476093,
+      "artifact_zip_sha256": "e391f3636df796a09695524d5130c94ba1d1214db076a2cc127d8ee807618dbf",
+      "receipt_sha256": "dd08dcbdbaf38b2f781a354d5aaaf7324091c1ae3ca3989618829d5b6820cbbb"
+    },
+    "receiving_main": {
+      "strict_run_id": 48680541337,
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48680541337",
+      "checks_passed": 44,
+      "checks_total": 44,
+      "dirty_paths": [],
+      "artifact_id": 16472430275,
+      "artifact_zip_sha256": "d2738e0625fc2f3b08c9095000b281ef6587599e7e5706aa6d3ddd6275339fa0",
+      "receipt_sha256": "863d0ebe7f2af83b693473f60cb7beb96cd387f292ea726134877d0e02c36d2f",
+      "assurance_run_id": 48680541927,
+      "assurance_successful_jobs": 7,
+      "publisher_run_id": 48680541553,
+      "publisher_conclusion": "success"
+    },
+    "changed_blob_verification": {
+      "accepted_blobs": 35,
+      "authored_source_blobs_unchanged": 33
+    },
+    "acceptance_mapping": [
+      "The V01 source record establishes 116 reported patient units, treatment/sample links and distinct source-literal clocks; the Australian aggregate-burden definitions are separately audited.",
+      "The V02 record qualifies specimen/pool provenance, measurement units and the 14 individual culprit-snake descriptive design without treating pooled/reference assemblies as individuals.",
+      "The T06 record qualifies four response candidate designs and the four-donor finite-deposit benchmark with retained source contradictions, platform and batch limits.",
+      "The joint source record verifies 14 direct case-animal links and the complete planned family, excludes the ambiguous captive reference and retains the source contradiction.",
+      "Independent reviews and aggregate reproducibility receipts are retained in the evidence index and review summary; derived participant/sample rows remain outside public Git.",
+      "Exact source registration, current-base native hook, 12 candidate checks and receiving-main checks completed on the identities above."
+    ],
+    "status": "received",
+    "scientific_boundary": "This closes source/design qualification only. V01, V02, T06 and joint N1 admission, fitting, result acceptance and independent replication remain separate. The V02 and joint pilots share the same 14 snakes."
+  },
+  "colab_r_predecessor": {
+    "package_id": "WP-COLAB-R-01",
+    "pull_request": 213,
+    "accepted_source_head": "c811ddfda00f191167ddf8a93fb8a312b8f31265",
+    "base_sha": "0e2170c1ff0547c3e3ca1aaec64c1c3d4f03711a",
+    "accepted_tree": "d082913ebe700cf41d3cb603826516fd9e72ebcc",
+    "merge_commit": "7a4bf3c4948fe259fce5aae6e06c8542a70acc66",
+    "source_bound_record": {
+      "path": "research/qualification/colab-r-qualification-2026-12-11.json",
+      "sha256": "8bd7d11fdedeacc0daed2cb914b645e5e8646d51e68bbb17c6e9f744e07468d2"
+    },
+    "actual_native_hook": {
+      "run_id": 48682597998,
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48682597998",
+      "checks_passed": 44,
+      "checks_total": 44,
+      "all_current_head_checks_passed": 12,
+      "tested_merge": "db401cc0ac9ce6093a9eb8991497998dfb17500b",
+      "replay_commit": "0e47560f5f61e0390fedce1683bbb1da79315090",
+      "source_tree_sha256": "477d4cbc2b16bd3625e9ce471d612978e158c8c9fea740d070302decef8e1422",
+      "artifact_id": 16472238135,
+      "artifact_zip_sha256": "c3c5b24e264482caea955973974f97a1d26394553734c52a56e7eccd358b9cf0",
+      "receipt_sha256": "e3ac271d8b3a13f4dbfeac4801c3fc4faea638b99d68f443afd7b8fc2448e6e2"
+    },
+    "receiving_main": {
+      "strict_run_id": 48683532645,
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48683532645",
+      "source_revision": "7a4bf3c4948fe259fce5aae6e06c8542a70acc66",
+      "source_tree_sha256": "477d4cbc2b16bd3625e9ce471d612978e158c8c9fea740d070302decef8e1422",
+      "status": "passed",
+      "checks_passed": 44,
+      "checks_total": 44,
+      "dirty_paths": [],
+      "elapsed_seconds": 246.206,
+      "artifact_id": 16472507362,
+      "artifact_bytes": 301858,
+      "artifact_zip_sha256": "1356e90726af2a35a65d9e63c71b695f7d4a49f945cf7baea14502b7240ed7ee",
+      "receipt_sha256": "82a085fbf1b9d4dd32dec4f0447f16d31c9ef5f1d8e2a9ac9d5ed17105984b55",
+      "assurance_run_id": 48683533232,
+      "assurance_successful_jobs": 7,
+      "fair_run_id": 48683532812,
+      "scorecard_run_id": 48683532590,
+      "publisher_run_id": 48683532658,
+      "other_conclusions": "success"
+    },
+    "changed_blob_verification": {
+      "accepted_blobs": 4,
+      "all_match": true
+    },
+    "manual_preflight": {
+      "run_id": 48685024409,
+      "job_id": 149645423142,
+      "head_sha": "7a4bf3c4948fe259fce5aae6e06c8542a70acc66",
+      "head_branch": "main",
+      "run_attempt": 1,
+      "event": "workflow_dispatch",
+      "conclusion": "success",
+      "producer_commit": "0c7653ba757720dff7d7f375595aca2d3798fa60",
+      "python": "3.12.16",
+      "suites": [
+        {
+          "tests": 53,
+          "seconds": 70.308
+        },
+        {
+          "tests": 21,
+          "seconds": 0.143
+        },
+        {
+          "tests": 18,
+          "seconds": 0.016
+        },
+        {
+          "tests": 15,
+          "seconds": 0.144
+        },
+        {
+          "tests": 30,
+          "seconds": 0.41
+        },
+        {
+          "tests": 8,
+          "seconds": 0.555
+        }
+      ],
+      "tests_total": 145,
+      "ok_lines": 6,
+      "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48685024409",
+      "log_sha256": "299a83ceebb350fd99bcfee0b1257ea1defc784c15a97dc556eeac328a5ad1bc",
+      "verification_record_sha256": "aecb41684f6ff5fa827eb08ba440c74354038a3ef7daed517681ca28bd2e3e5d",
+      "allocation_performed": false
+    },
+    "acceptance_mapping": [
+      "Both manual consumer references use received producer 0c7653ba757720dff7d7f375595aca2d3798fa60; existing opt-in, first-attempt, repository, trust, concurrency, timeout and environment controls were retained.",
+      "The original immutable qualification record retains actual fixed R environment, serial and two-worker synthetic whole-family runs, stage checkpoints, observed host budget and verified release of the owned runtime.",
+      "Complete empirical-Bayes and BH families remain synthetic and bounded to the observed two-worker workload.",
+      "The serial register transfer and actual resource receiving are retained in the original qualification record. Source/design receiving is reconciled separately above.",
+      "Independent review, actual installed hook, 12 candidate checks, exact four changed blobs and receiving-main checks completed on the identities above.",
+      "Main-only manual run 48685024409, attempt 1, actually passed six suites with 145 tests using the exact received producer, after receiving main."
+    ],
+    "status": "received",
+    "scientific_boundary": "Synthetic two-worker qualification establishes neither a provider concurrency maximum nor private-cohort scientific admission, independent empirical-Bayes-prior validation or durable cross-runtime restart."
+  },
+  "kabuki_cpg_existing_acceptance": {
+    "package_id": "WP-KABUKI-CPG-01",
+    "pull_request": 206,
+    "accepted_source_head": "d570fbb91eae4138b54c66fd1332a06d8701f44f",
+    "merge_commit": "98cbcbd768c1ce62edde1b8490f603f2cdfac888",
+    "source_bound_records": [
+      {
+        "path": "research/qualification/kabuki-cpg-completion-2026-12-10.json",
+        "sha256": "ac79f9c9486bad98ccb956e7e3f1f68529e8ae8dfb6118cfccede987ade6fa89"
+      },
+      {
+        "path": "research/qualification/kabuki-cpg-receiving-main-2026-12-11.json",
+        "sha256": "dd7400542d7cfd3be1ff0c814044a28cd304c2ad6f7e366876682a635f724134"
+      }
+    ],
+    "boundary": "The frozen three discovery models, three replication models, six discovery-selected CpG transfer families, N2 and aggregate reporting are received. T02.results remains in progress for its wider scope; conditional cohorts, regional/pathway/classifier extensions and P1 are not admitted by this record."
+  },
+  "continuation": {
+    "package_id": "WP-ASSURANCE-01",
+    "branch": "maintenance/assurance-continuity-20261211",
+    "status": "active",
+    "integrator": "root",
+    "pull_request": null,
+    "source_base": "7a4bf3c4948fe259fce5aae6e06c8542a70acc66",
+    "register_transfer": [
+      "WP-ASSURANCE-01",
+      "WP-VENOMICS-DESIGNS-01",
+      "WP-COLAB-R-01",
+      "WP-ASSURANCE-01"
+    ],
+    "prior_assurance_path_reservations_preserved": 98,
+    "released_predecessor_packages": [
+      "WP-VENOMICS-DESIGNS-01",
+      "WP-COLAB-R-01"
+    ],
+    "new_scope": [
+      "Repair the 17+1 pinned Python requirements discovery gap while preserving versions, digests and pip semantics.",
+      "Reconcile accepted package receipts, current assurance descriptions and the existing CpG acceptance without changing milestone statuses or activating planned-science adapters.",
+      "Qualify the integrated current-base candidate and receiving main, then obtain actual provider coverage readback and reconcile the separate central consumer registry row."
+    ],
+    "acceptance": "pending",
+    "receiving": "pending",
+    "provider_readback": "pending",
+    "central_row_receiving": "pending",
+    "baseline": {
+      "source_revision": "7a4bf3c4948fe259fce5aae6e06c8542a70acc66",
+      "status": "failed",
+      "receipt_sha256": "4a857100080cbc4d23d2e86c514ea4a26eb07a0957bb333aaa6566e2c81f6ab8",
+      "elapsed_seconds": 70.519,
+      "failed_checks": [
+        {
+          "name": "rust-version",
+          "exit_code": 127
+        },
+        {
+          "name": "cargo-llvm-cov-version",
+          "exit_code": 127
+        },
+        {
+          "name": "cargo-audit-version",
+          "exit_code": 127
+        },
+        {
+          "name": "gitleaks-version",
+          "exit_code": 127
+        },
+        {
+          "name": "actionlint-version",
+          "exit_code": 127
+        },
+        {
+          "name": "workflow-lint",
+          "exit_code": 127
+        },
+        {
+          "name": "rust-format",
+          "exit_code": 127
+        },
+        {
+          "name": "rust-clippy",
+          "exit_code": 127
+        },
+        {
+          "name": "rust-test-debug",
+          "exit_code": 127
+        },
+        {
+          "name": "rust-test-release",
+          "exit_code": 127
+        },
+        {
+          "name": "rust-doctests",
+          "exit_code": 127
+        },
+        {
+          "name": "rust-docs",
+          "exit_code": 127
+        },
+        {
+          "name": "sesame-rust-format",
+          "exit_code": 127
+        },
+        {
+          "name": "sesame-rust-clippy",
+          "exit_code": 127
+        },
+        {
+          "name": "sesame-rust-test-debug",
+          "exit_code": 127
+        },
+        {
+          "name": "sesame-rust-test-release",
+          "exit_code": 127
+        },
+        {
+          "name": "sesame-rust-doctests",
+          "exit_code": 127
+        },
+        {
+          "name": "sesame-rust-docs",
+          "exit_code": 127
+        },
+        {
+          "name": "harness-tests",
+          "exit_code": 1
+        },
+        {
+          "name": "limma-consumer-contract",
+          "exit_code": 1
+        },
+        {
+          "name": "rust-coverage",
+          "exit_code": 127
+        },
+        {
+          "name": "rust-advisories",
+          "exit_code": 127
+        },
+        {
+          "name": "rust-coverage-xml",
+          "exit_code": 127
+        },
+        {
+          "name": "sesame-rust-coverage",
+          "exit_code": 127
+        },
+        {
+          "name": "sesame-rust-advisories",
+          "exit_code": 127
+        },
+        {
+          "name": "sesame-rust-coverage-xml",
+          "exit_code": 127
+        },
+        {
+          "name": "sesame-rust-dependency-inventory",
+          "exit_code": 127
+        },
+        {
+          "name": "patch-coverage",
+          "exit_code": 1
+        },
+        {
+          "name": "rust-dependency-inventory",
+          "exit_code": 127
+        },
+        {
+          "name": "source-secrets",
+          "exit_code": 127
+        },
+        {
+          "name": "history-secrets",
+          "exit_code": 2
+        },
+        {
+          "name": "artifact-rust-lcov.info",
+          "exit_code": 1
+        },
+        {
+          "name": "artifact-rust-coverage.xml",
+          "exit_code": 1
+        },
+        {
+          "name": "artifact-sesame-rust-lcov.info",
+          "exit_code": 1
+        },
+        {
+          "name": "artifact-sesame-rust-coverage.xml",
+          "exit_code": 1
+        }
+      ],
+      "interpretation": "The exact-base local full Strict run failed in this executor, including missing native tools. It remains a failed baseline. The actual hosted installed-hook route must qualify the integrated candidate; historical predecessor passes are not a current candidate pass."
+    }
+  },
+  "unchanged_boundaries": [
+    "All 69 canonical milestone statuses and dependency edges remain unchanged.",
+    "All historical preparation, failure, source and receiving records remain unchanged.",
+    "Scientific inputs, source releases, model parameters, axes, adapter selection and privacy boundaries remain unchanged.",
+    "Every PR188 path remains outside this contribution.",
+    "Account MFA, effective collaborator access, recovery readiness, applicable external controls and provider coverage gaps remain open."
+  ]
+}
