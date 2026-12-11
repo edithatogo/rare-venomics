@@ -280,8 +280,9 @@ Source-integration acceptance requires independent review, an actual installed
 native-hook replay on the current-base candidate, all required hosted checks,
 exact changed-blob read-back and receiving-main verification. The new actual
 main-only manual preflight must then execute all six suites at the new immutable
-pin. New consumer acceptance remains explicitly pending in the R evidence. Local tests,
-the previous 97-test manual run and a source merge cannot replace those results.
+pin. New consumer acceptance remains explicitly pending in the R evidence.
+Local tests, the previous 97-test manual run and a source merge cannot replace
+those results.
 
 ### Unchanged manual controls
 
@@ -355,14 +356,32 @@ BLAS/OpenMP thread. Complete primary and sensitivity families contain 388,717
 and 396,817 features; moderation and BH adjustment remain within each complete
 family.
 
-| Actual execution | Observed result | Boundary |
-| --- | --- | --- |
-| Local clean environment bootstrap | 171.034 seconds; 324,091,280 verified download bytes; exact four versions | Development helper install, followed by checks of later guards; no Colab execution |
-| Local 16-feature test | 7.843 seconds; 96,522,240-byte process peak RSS; 58 rejection checks | Existing local environment; fixed synthetic consumer |
-| Local serial full-size test | 100.686 seconds; 998,797,312-byte process peak RSS | Whole primary and sensitivity families; no pair qualification |
-| Producer PR fresh serial qualification | 103.461 seconds total, including 29.425-second bootstrap, 5.216-second small test and 67.844-second full-size test; 966,500,352-byte serial peak RSS | Actual standard hosted CPU execution; exact reviewed producer tree; one qualified worker |
-| Producer receiving fresh serial qualification | 89.886 seconds total, including 25.646-second bootstrap, 4.213-second small test and 58.725-second full-size test; 964,923,392-byte serial peak RSS | Actual push on the immutable merged source; completed-stage replay and tamper rejection passed; one qualified worker |
-| Protected high-memory Colab R qualification | 211.486 seconds total; 31.258-second bootstrap, 3.912-second small test, 86.291-second serial test and 88.881 seconds for two full-size tests together | Actual high-memory CPU host; two workers qualified; four completed checkpoints replayed without rerunning R; tamper rejection and both inventory cleanup boundaries passed |
+| Actual execution | Total seconds | Peak R-process RSS, bytes |
+| --- | ---: | ---: |
+| Local clean bootstrap | 171.034 | — |
+| Local 16-feature test | 7.843 | 96,522,240 |
+| Local serial full-size test | 100.686 | 998,797,312 |
+| Producer PR fresh serial | 103.461 | 966,500,352 |
+| Producer receiving fresh serial | 89.886 | 964,923,392 |
+| Protected high-memory Colab R | 211.486 | See measurements below |
+
+The local development helper install verified 324,091,280 download bytes and
+all four exact versions, followed by checks of later guards. It was not a
+Colab execution. The local 16-feature synthetic test used that existing
+environment and passed 58 rejection checks. The local full-size serial test
+retained the whole primary and sensitivity families; it did not qualify a pair.
+
+The producer PR ran on standard hosted CPU with the exact reviewed tree. Its
+bootstrap, small test and full-size test took 29.425, 5.216 and 67.844 seconds.
+The receiving execution ran on the immutable merged source; its corresponding
+stages took 25.646, 4.213 and 58.725 seconds. Completed-stage replay and tamper
+rejection passed. Each hosted execution qualified one worker.
+
+The protected Colab execution used an actual high-memory CPU host. Its
+bootstrap, small test and serial full-size test took 31.258, 3.912 and 86.291
+seconds; two full-size tests together took 88.881 seconds. Two workers
+qualified, all four completed checkpoints replayed without rerunning R, and
+tamper rejection and both inventory cleanup boundaries passed.
 
 The [R evidence](qualification/colab-r-qualification-2026-12-11.json) records
 exact measurements, hashes, retained failures and their source boundaries.
