@@ -474,7 +474,6 @@
         {
           "owner": "root",
           "paths": [
-            "conductor/work-packages.json",
             "conductor/dependencies.json",
             "conductor/tracks.md",
             "conductor/tracks/t00-assurance/plan.md",
@@ -567,6 +566,18 @@
           "path": "research/qualification/assurance-2026-12-11/runtime-inventory-qualification.json",
           "sha256": "2ce907fe37c1ad0c28252fea41c7aba33a170ee34415518842424945a2171ece",
           "source_sha": "5dead6b9dbdf4675a89a19016b532d83e18afe7a"
+        },
+        {
+          "kind": "acceptance",
+          "path": "research/qualification/venomics-designs-2026-12-11/integration-handoff-2026-12-11.json",
+          "sha256": "72ceea65835b0a8171aa7e3f3fc0acc2a763ad6dafaa135643f2f8252219c288",
+          "source_sha": "9b51ca750c2dbf176dd8970f0e2cf27e8d425286"
+        },
+        {
+          "kind": "receiving",
+          "path": "research/qualification/venomics-designs-2026-12-11/integration-handoff-2026-12-11.json",
+          "sha256": "72ceea65835b0a8171aa7e3f3fc0acc2a763ad6dafaa135643f2f8252219c288",
+          "source_sha": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523"
         }
       ],
       "exclusions": [
@@ -574,7 +585,8 @@
         "No new publisher, scheduler, autonomous merge writer, paid service, token, third-party submission or communication. The Irukandji email remains unsent.",
         "Existing four app-bound required contexts and zero required human approvals remain; browser-unavailable settings and unobserved account recovery stay explicit.",
         "Only the current-source qualified bounded increment may be received; wider A01\u2013A08 controls with absent external evidence remain unresolved.",
-        "Preserve received PR209 source and policy changes at4fe932bbf3e5baf8d86bbac39d33de197232cd33. The shared Conductor paths are integrated serially here; refreshed Hub card/inventory must receive all registered releases at actual immutable revisions."
+        "Preserve received PR209 source and policy changes at4fe932bbf3e5baf8d86bbac39d33de197232cd33. The shared Conductor paths are integrated serially here; refreshed Hub card/inventory must receive all registered releases at actual immutable revisions.",
+        "PR211's bounded maintenance and immutable assurance-metadata increment is received at 555af36ee85daabaa2c5e3d2e6cfd4b5ade30523, with release revision 2d950e9df47000e35efdaa61681150156bc25805. Only conductor/work-packages.json transfers serially to WP-VENOMICS-DESIGNS-01; source-bound acceptance and receiving are recorded in research/qualification/venomics-designs-2026-12-11/integration-handoff-2026-12-11.json. The assurance package remains active with all other path reservations and unresolved external, scientific and Colab conditions preserved."
       ]
     },
     {
@@ -631,6 +643,116 @@
         "No new billing, purchases, quota circumvention, unattended retry loop, unrestricted runner or duplicate allocator. Resource limits are observed qualification bounds, not a guaranteed provider billing cap.",
         "The prior package receiving receipt closes its acquisition boundary only; it does not pre-accept this Colab consumer package.",
         "After PR210 merged at d09702ba4de6bfa8e853c80622bd8f31a471a50e, the shared conductor/work-packages.json reservation transfers serially to WP-ASSURANCE-01. This handoff preserves the Colab package review status and its pending actual main preflight/receiving conditions; its remaining paths stay reserved."
+      ]
+    },
+    {
+      "id": "WP-VENOMICS-DESIGNS-01",
+      "objective": "Qualify source-specific biological units, timing, measurements and estimable designs for the selected V01, V02, T06 and linked Bothrops questions before scientific fitting.",
+      "milestones": [
+        "V01.source_metadata",
+        "V01.aggregate_admission",
+        "V01.aggregate_results",
+        "V02.animal_evidence",
+        "V02.animal_n1_admission",
+        "V02.animal_results",
+        "V02.results",
+        "T06.toxicology_sources",
+        "T06.host_response_admission",
+        "T06.host_response_results"
+      ],
+      "integrator": "root",
+      "branch": "qualification/venomics-designs-20261211",
+      "acceptance": [
+        "Establish 116 source-reported patient units, exact sample/treatment relationships, source-literal relative clocks and a separate Australian published aggregate-burden definition audit.",
+        "Record specimen/pool provenance and measurement units for the acquired animal sources; select a descriptive comparison supported by 14 individual culprit snakes rather than pooled/reference assemblies or technical replicates.",
+        "Qualify all four response candidate designs, retain source-specific platform and batch discrepancies, and select the four-donor finite-deposit response benchmark without population or causal admission.",
+        "Verify all 14 direct Bothrops case-animal links, clinical definitions and complete planned family; exclude the ambiguously described captive reference and retain the unresolved source contradiction.",
+        "Receive actual independent reviews and reproducible aggregate receipts. Keep private derived participant/sample tables outside public Git and retain original failures and repairs.",
+        "After canonical path handoff, register the package in this same substantive candidate, refresh exact base and ownership, complete current installed-hook/strict/privacy/dependency/provider checks and verify receiving main before delivery is claimed."
+      ],
+      "writers": [
+        {
+          "owner": "root",
+          "paths": [
+            "research/qualification/venomics-designs-2026-12-11/README.md",
+            "research/qualification/venomics-designs-2026-12-11/proposed-work-package.json",
+            "research/qualification/venomics-designs-2026-12-11/evidence-index.json",
+            "research/qualification/venomics-designs-2026-12-11/review-summary.md",
+            "research/qualification/venomics-designs-2026-12-11/review-t06.json",
+            "research/qualification/venomics-designs-2026-12-11/integration-verification.json",
+            "research/qualification/venomics-designs-2026-12-11/verification-baseline.json",
+            "research/qualification/venomics-designs-2026-12-11/verification-after.json",
+            "research/qualification/venomics-designs-2026-12-11/joint/",
+            "research/qualification/venomics-designs-2026-12-11/verification-after-attempt1.json",
+            "_typos.toml",
+            "conductor/work-packages.json",
+            "research/qualification/venomics-designs-2026-12-11/integration-handoff-2026-12-11.json"
+          ]
+        },
+        {
+          "owner": "v01_design",
+          "paths": [
+            "research/qualification/venomics-designs-2026-12-11/v01/"
+          ]
+        },
+        {
+          "owner": "v02_design",
+          "paths": [
+            "research/qualification/venomics-designs-2026-12-11/v02/"
+          ]
+        },
+        {
+          "owner": "t06_design",
+          "paths": [
+            "research/qualification/venomics-designs-2026-12-11/t06/"
+          ]
+        }
+      ],
+      "exclusions": [
+        "Do not edit shared Conductor registers, dependencies, track index, pipeline, shared policy, publisher or numerical/backend paths while another active candidate reserves them.",
+        "No scientific fit, frozen N1, biological result acceptance, original-source script execution, additional raw-data publication, author/custodian messages or clinical deployment.",
+        "No duplicate milestone readiness ledger. Existing scientific parent tracks remain open; a source/design receipt does not mark its parent result milestone complete.",
+        "The V02 and joint pilot share the same 14 snakes and do not constitute independent replication of each other.",
+        "Only conductor/work-packages.json transfers from WP-ASSURANCE-01 through the source-bound serial handoff. The assurance package remains active; Colab remains in review with its four nonshared reservations and pending actual preflight conditions. Prior dated proposal and execution records remain unchanged; this registration does not accept scientific results."
+      ],
+      "status": "review",
+      "pull_request": 212,
+      "context": [
+        "AGENTS.md",
+        "conductor/policy/current.md",
+        "conductor/workflow.md",
+        "conductor/tracks/v01-toxinology/spec.md",
+        "conductor/tracks/v02-comparative-venomics/spec.md",
+        "conductor/tracks/t06-toxin/spec.md",
+        "research/qualification/venomics-designs-2026-12-11/README.md",
+        "research/qualification/venomics-designs-2026-12-11/review-summary.md",
+        "research/qualification/venomics-designs-2026-12-11/integration-handoff-2026-12-11.json"
+      ],
+      "evidence": [
+        {
+          "kind": "execution",
+          "path": "research/qualification/venomics-designs-2026-12-11/evidence-index.json",
+          "sha256": "688e87cd7cdf3e5968b0edf196b8c25098e2a0d8af476f89f6490ee395af05dc",
+          "source_sha": "bb127583315d6b022d525f6d2c6a06608bdb0fae"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/venomics-designs-2026-12-11/integration-verification.json",
+          "sha256": "90e086565090ae7efa779db6b904b22b7f566df823b8e465b4265c22963fc88c",
+          "source_sha": "bb127583315d6b022d525f6d2c6a06608bdb0fae"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/venomics-designs-2026-12-11/review-summary.md",
+          "sha256": "9cc4653b6421f1aeb3625d737175270989efcc8f53b7a68411be8445687774cf",
+          "source_sha": "bb127583315d6b022d525f6d2c6a06608bdb0fae"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/venomics-designs-2026-12-11/integration-handoff-2026-12-11.json",
+          "sha256": "72ceea65835b0a8171aa7e3f3fc0acc2a763ad6dafaa135643f2f8252219c288",
+          "source_sha": "bb127583315d6b022d525f6d2c6a06608bdb0fae"
+        }
       ]
     }
   ]

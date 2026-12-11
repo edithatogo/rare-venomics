@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "record_type": "analysis_selection_search",
+  "analysis_date_brisbane": "2026-12-11",
+  "scope": "Bothrops joint clinical-variable/control clarification and dataset-question overlap before any inferential fit",
+  "executed_search_batches": [
+    {
+      "provider": "web search system2",
+      "queries": [
+        "\"10.1371/journal.pntd.0008299\"",
+        "\"Bothrops atrox\" \"fourteen\" venom clinical 2020 control"
+      ],
+      "retrieved_primary": [
+        "https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0008299",
+        "https://pubmed.ncbi.nlm.nih.gov/32511239/"
+      ],
+      "decision": "Original study explicitly already relates 14 culprit venoms to patient signs; same-deposit work is reanalysis, not independent replication."
+    },
+    {
+      "provider": "web search system1",
+      "queries": [
+        {
+          "q": "\"10.1371/journal.pntd.0008299\" correction control",
+          "recency_days": 730
+        },
+        {
+          "q": "\"Bothrops atrox\" \"BATX\" \"reanalysis\"",
+          "recency_days": 730
+        },
+        {
+          "q": "\"The relationship between clinics\" venom \"correction\"",
+          "recency_days": 3650
+        }
+      ],
+      "retrieved_primary": [
+        "https://pubmed.ncbi.nlm.nih.gov/32511239/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7302866/"
+      ],
+      "decision": "No specific indexed correction resolving the pool/single-animal conflict was identified in this bounded result set. This is not proof of no correction, clarification or unindexed reanalysis."
+    },
+    {
+      "provider": "web search system2",
+      "queries": [
+        "\"Accuracy of the Lee-White Clotting Time\" \"20\"",
+        "\"10.1371/journal.pntd.0008299\" \"reanalysis\"",
+        "site:biorxiv.org \"Bothrops\" \"clinical\" venom proteomics",
+        "site:medrxiv.org \"Bothrops\" venom composition"
+      ],
+      "retrieved_primary": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5953394/",
+        "https://www.medrxiv.org/content/10.64898/2026.01.02.26343340v1",
+        "https://www.medrxiv.org/content/10.1101/2025.08.26.25334415v1"
+      ],
+      "decision": "Related preprints address clinical coagulopathy or venom assay detection; retrieved metadata did not establish reuse of this 14-pair deposit. Not an exhaustive citation or participant-overlap census."
+    }
+  ],
+  "full_text_checks": [
+    {
+      "url": "https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0008299",
+      "locations": [
+        "Patients",
+        "Data analyses",
+        "Patients signs and symptoms",
+        "Characterization of venom composition",
+        "Figure 3",
+        "Table 1"
+      ],
+      "observation": "Pool vs single-animal conflict persists on publisher page. Patient endpoint and selection wording reviewed against acquired original JATS."
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5953394/",
+      "locations": [
+        "Participants and data collection",
+        "Introduction"
+      ],
+      "observation": "2014\u20132016 diagnostic cohort is not the 2017 source cohort. Lee\u2013White and WBCT20 are distinguished. Exact 2017 per-case clotting times and laboratory validation are absent."
+    }
+  ],
+  "access_failures": [
+    {
+      "url": "https://doi.org/10.4269/ajtmh.17-0992",
+      "provider": "web open",
+      "outcome": "not accessible"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5953394/",
+      "provider": "later web find",
+      "outcome": "challenge page returned instead of full article; no bypass attempted"
+    }
+  ],
+  "n0_decision": "narrow_to_reproducibility_benchmark",
+  "incremental_contribution": "Explicit biological units, preserved source conflicts, full primary family, multiplicity and sensitivity accounting; no new cohort or molecular measurement.",
+  "provisional_reporting_home": "Repository joint reproducibility report; independent manuscript decision deferred to N2.",
+  "n1_status": "not_frozen",
+  "results_examined": "Published original narrative/tables for source definition; no new fitted association.",
+  "limitations": [
+    "Bounded web/provider searches are not exhaustive systematic searches.",
+    "No author/custodian message sent.",
+    "No source ambiguity is resolved merely by a zero search result.",
+    "N1 refresh and exact method qualification remain necessary before inference."
+  ]
+}

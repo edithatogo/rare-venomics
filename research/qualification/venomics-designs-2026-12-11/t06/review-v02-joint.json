@@ -1,0 +1,427 @@
+{
+  "schema_version": 2,
+  "review_id": "t06-independent-v02-joint-2026-12-11",
+  "candidate_revision": "d09702ba4de6bfa8e853c80622bd8f31a471a50e plus exact working-file SHA256 bindings below",
+  "scope": "Read-only independent R03/R04/R05 review of V02 authored qualification and joint Bothrops pilot; T06 own contribution excluded.",
+  "execution_mode": "Actual separate agent context; one agent covering three relevant roles, not three separate human or model reviewers.",
+  "reviewers": [
+    {
+      "agent": "/root/t06_design",
+      "roles": [
+        "R03",
+        "R04",
+        "R05"
+      ],
+      "model": "Inherited model; precise service/model revision not independently exposed",
+      "independence": "Did not author or modify V02/joint candidate files."
+    }
+  ],
+  "findings": [
+    {
+      "id": "T06-REVIEW-V02-01",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Biological units and spectral measurement semantics",
+      "evidence": [
+        "v02/README.md",
+        "v02/units.json",
+        "Bothrops original Methods: Proteomic characterization",
+        "v02/qualification.json"
+      ],
+      "observation": "Original Methods identify technical duplicate LC-MS acquisitions. The selected S1 export contains 14 individually labelled profiles, with 13 disjoint family/subclass rows; the source total/exclusive-unique representations close at 6000 and 730. The candidate excludes the combined SVMP total from sums that already include its three subclasses.",
+      "interpretation": "Fourteen animal units are supported for the selected finite series. Spectral signals are relative assay measurements, not absolute abundance, delivered dose, independent replicate acquisitions or population sampling.",
+      "recommended_action": "Retain finite-series target, source keys, disjoint family contract and separate measurement representations.",
+      "status": "resolved"
+    },
+    {
+      "id": "T06-REVIEW-V02-02",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "Complete isoform family versus the source caption",
+      "evidence": [
+        "Original S2 workbook XML sheet census",
+        "v02/qualify.py",
+        "v02/qualification.json"
+      ],
+      "observation": "Independent ZIP/XML census found 94 worksheets including Index, hence 93 isoform sheets. Executed candidate replay verifies 93 matching S1 identities and all 1302 animal-by-isoform cells per metric; the source caption says 92.",
+      "interpretation": "The observed workbook family is complete and the caption discrepancy is explicitly preserved. Selecting the prominent article isoforms would lose the complete family.",
+      "recommended_action": "Keep the 93-identity census and discrepancy statement; do not recode it to match the caption.",
+      "status": "resolved"
+    },
+    {
+      "id": "T06-REVIEW-JOINT-01",
+      "role_id": "R03",
+      "severity": "major",
+      "claim_or_check": "Ambiguous captive reference",
+      "evidence": [
+        "Original article Results paragraph on captive venom pool",
+        "Original article Figure3 caption",
+        "v02/README.md",
+        "joint/README.md"
+      ],
+      "observation": "The original article describes the reference as a pool in Results and a single animal in Figure3. The candidate preserves both descriptions and excludes the reference from every selected comparison.",
+      "interpretation": "Biological identity is unresolved. This blocks a captive-versus-culprit analysis or treating Control as a fifteenth independent unit; it does not block the narrowed 14-case comparison.",
+      "recommended_action": "Retain the scoped hold. Any later use of the reference requires source clarification or a newly justified question; no message was sent.",
+      "status": "held"
+    },
+    {
+      "id": "T06-REVIEW-JOINT-02",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "One-to-one clinical linkage and complete planned analysis family",
+      "evidence": [
+        "Independent clinicalTable1 XML census",
+        "joint/qualification.json",
+        "joint/README.md",
+        "math.comb(14,8)"
+      ],
+      "observation": "Independently read 224 clinical cells across 16 variables and 14 codes, with no empty cells; unclottable blood has 8 positive and 6 negative. Executed replay matches all four venom axes with the exact BBATX_5 correction. The prospective joint protocol retains 13 family/subclass comparisons, all 14 leave-one-pair sensitivities and Holm correction only if inference is subsequently admitted. Exact 8/6 label allocations number 3,003.",
+      "interpretation": "Source linkage and full planned family are coherent. Closed spectral components, observational ascertainment and unmeasured confounding prevent causal or independent-validation claims. The numerical permutation implementation/statistic is not yet frozen or qualified.",
+      "recommended_action": "Accept source/design qualification only; preserve N1 and method gates, all-null/held cells, and a complete family. No fit now.",
+      "status": "resolved"
+    },
+    {
+      "id": "T06-REVIEW-JOINT-03",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Clinical measurement definitions",
+      "evidence": [
+        "Original clinicalTable1 and Methods",
+        "joint/README.md"
+      ],
+      "observation": "Candidate separates patient gender/age from animal traits, preserves source ordinal grades and mixed complication categories, labels any-complication as a new derivation, and keeps recorded unclottable blood distinct from independently established VICC or treatment response.",
+      "interpretation": "The relevant measurement and timing definitions are sufficiently explicit for prospective source-bound analysis. Exact clotting times, delivered dose and original unpublished complication coding remain unavailable.",
+      "recommended_action": "Retain these endpoint-specific limits; never backfill this cohort using diagnostic data from another study.",
+      "status": "resolved"
+    },
+    {
+      "id": "T06-REVIEW-CODE-01",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Executable receipt binding",
+      "evidence": [
+        "Independent v02/joint replay commands",
+        "Bound authored files and shared-reader hashes",
+        "Independent XML censuses"
+      ],
+      "observation": "Both author scripts were executed read-only against retained originals. Apart from runtime metadata and the optional private projection, every receipt field exactly matched the authored receipts. V02 verifies 33 complete original files; joint verifies the four source objects and named axes. Existing source-reader hashes match the recorded V02 qualification.",
+      "interpretation": "The structural findings reproduce at the bound files. This is not full repository CI, raw-spectrum reprocessing, an independent scientific fit, or proof of numerical statistical methods.",
+      "recommended_action": "Carry these exact file bindings into integration; recheck material repairs, and preserve the distinct repository receiving gate.",
+      "status": "resolved"
+    },
+    {
+      "id": "T06-REVIEW-CODE-02",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "Explicit-path Ruff finding and affected source/receipt rebind",
+      "evidence": [
+        "Parent-reported explicit-path E402/format result",
+        "Final v02/qualify.py and qualification.json hashes",
+        "Actual Ruff0.15.13 and Python3.15.2 affected replay"
+      ],
+      "observation": "The author moved the existing sys.path insertion and shared-reader import from module scope into qualify(), and applied formatting. Independent AST comparison confirmed that removing this two-statement relocation makes the entire before/after AST identical. Explicit Ruff check and format --check pass. The affected complete source replay exactly matches the final receipt; all source/scientific fields remain identical to the retained original.",
+      "interpretation": "This is a resolved integration repair with no scientific-method change. Initial source qualification remains evidence under its original hashes; current acceptance is rebound to the repaired files.",
+      "recommended_action": "Use the current bound_files identities in integration. Preserve the original bindings and this repair record; do not broaden scientific tests or reinterpret unchanged results.",
+      "status": "resolved"
+    },
+    {
+      "id": "T06-REVIEW-DOCS-01",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "MD013 repair with preservation of scientific dictionaries",
+      "evidence": [
+        "Actual before/after README diffs",
+        "Independent cell-value preservation check",
+        "Pinned markdownlint-cli2 v0.23.2 isolated run"
+      ],
+      "observation": "V02 replaces two wide tables with labelled wrapped entries; all 40 data cells and five column labels are retained. Joint replaces its clinical dictionary table with labelled entries; all 51 data cells and three column labels are retained. Additional joint line wraps preserve the same words and DOI URL. Independent diff inspection found no scientific changes. Both exact current docs pass the pinned Markdown lint command, exit 0.",
+      "interpretation": "Documentation-only representation repair; source definitions, units, comparisons and limitations remain unchanged. Scripts, scientific receipts, searches and original inputs retain their previously reviewed hashes.",
+      "recommended_action": "Use the amended active README bindings; preserve prior hashes and repair evidence. No scientific replay is necessary for these formatting-only changes.",
+      "status": "resolved"
+    }
+  ],
+  "decision": "Accept bounded source and design qualification with the captive-reference claim held; scientific N1, actual method and inference remain unadmitted.",
+  "limitations": [
+    "Animal genome/transcriptome source narratives were read in the bound V02 curation register; this review did not independently re-curate every original genome-study Methods section.",
+    "No raw mass spectra or independent assay technical replicates were available for reprocessing.",
+    "No association, Hellinger-distance summary, biological hypothesis test or source script was run.",
+    "Repository full strict/native hook/privacy/provider receiving remains integrator-owned."
+  ],
+  "adversarial_findings": [
+    "An apparently replicated 15-animal captive comparison fails because the Control identity is unresolved and not a clinical control.",
+    "Counting technical duplicate acquisitions, pairwise distances or protein rows as independent biological units would exaggerate sample size.",
+    "Selecting only prominent/significant source isoforms would produce a selected confirmation family; candidate instead retains the full source family.",
+    "Closed spectral signals may shift because another component changes, and collection/technical differences may explain observed profile variation."
+  ],
+  "strongest_alternative_explanation": "Apparent venom-clinical differences could reflect selected patient ascertainment, delivered dose, host factors, time to care, collection route or measurement error; the deposited profiles do not identify genetic or causal mechanisms.",
+  "attempted_falsification": [
+    {
+      "check": "Executed both source qualifiers and their built-in malformed-input checks",
+      "outcome": "Pass; complete aggregate receipt fields reproduced."
+    },
+    {
+      "check": "Independent original Table 1 XML census and binary endpoint count",
+      "outcome": "16 variables × 14 cases = 224 nonempty cells; 8/6 endpoint verified without patient-row export."
+    },
+    {
+      "check": "Independent S2 workbook XML sheet census",
+      "outcome": "93 isoform worksheets plus Index; the 92-caption rejected as a full-family count."
+    },
+    {
+      "check": "Read original Results and Figure3 for a consistent captive unit",
+      "outcome": "Contradiction remains; analytical exclusion is warranted."
+    },
+    {
+      "check": "Verify exact allocation count rather than assume independence of 14 leave-one-out runs",
+      "outcome": "3003 label allocations; sensitivity runs not biological replicates."
+    }
+  ],
+  "decision_impact": "The source/measurement/paired-unit scope can proceed to independent integration and prospective N1 qualification. No vote or source reinterpretation clears the reference or causal-analysis holds.",
+  "evidence": {
+    "bound_files": [
+      {
+        "path": "research/qualification/venomics-designs-2026-12-11/v02/README.md",
+        "sha256": "0c56e92b8c323c7a26f6adab7ec56505901088e4d1c24e1e4381cd46f470ea4a",
+        "bytes": 14523
+      },
+      {
+        "path": "research/qualification/venomics-designs-2026-12-11/v02/n0-search.json",
+        "sha256": "15e782e2f1b1b8d0dd176d6ba065fcd0b1015872025a31ad92ff8d87130d2f3e",
+        "bytes": 33352
+      },
+      {
+        "path": "research/qualification/venomics-designs-2026-12-11/v02/qualification.json",
+        "sha256": "a4e7993a451ebaeee7f57a12147982a921f0f1fb1991674a33900b9ba36fa103",
+        "bytes": 9229
+      },
+      {
+        "path": "research/qualification/venomics-designs-2026-12-11/v02/qualify.py",
+        "sha256": "f1bf3902b1a97d3e32461e6bb637124881081e874c1516f4c8ce4e986813ef18",
+        "bytes": 9126
+      },
+      {
+        "path": "research/qualification/venomics-designs-2026-12-11/v02/units.json",
+        "sha256": "7f8d3376c7f058e980823f1aeba2108e778b3e9a72e4537e87eadd4e5ba1eab8",
+        "bytes": 17510
+      },
+      {
+        "path": "research/qualification/venomics-designs-2026-12-11/joint/README.md",
+        "sha256": "e684931cf32e8924edc1645e9c2993309f9df8239133ff7fce6e59583c415c09",
+        "bytes": 13287
+      },
+      {
+        "path": "research/qualification/venomics-designs-2026-12-11/joint/qualification.json",
+        "sha256": "ec7451d9b8cd53370701f778cc1ca0fb639eb88d921159e809980da4e0bff128",
+        "bytes": 3961
+      },
+      {
+        "path": "research/qualification/venomics-designs-2026-12-11/joint/qualify.py",
+        "sha256": "0a5ec63fbab6c4f46bb599b67149305d549e4d6da2fe6a129ffb4d833fdce811",
+        "bytes": 10538
+      },
+      {
+        "path": "research/qualification/venomics-designs-2026-12-11/joint/searches.json",
+        "sha256": "031b8ddded7d40d359ac13e2d4de4db01177cec4d71d85409b7f1016975c48ee",
+        "bytes": 4447
+      }
+    ],
+    "primary_bothrops_inputs": [
+      {
+        "name": "PMC7302866.1.json",
+        "bytes": 1821,
+        "sha256": "072aefac57b5c3d0c6734817fd57116fd93f94a9da4dba801684e43943ce106e"
+      },
+      {
+        "name": "PMC7302866.1.xml",
+        "bytes": 189860,
+        "sha256": "f3d001581491cc5a9e44666990dbe0b0500ac039b84eb558214575982bb3ee4c"
+      },
+      {
+        "name": "pntd.0008299.s001.xlsx",
+        "bytes": 52383,
+        "sha256": "c9af36cb6cca128e02b548ed29ae256e1ebf98a3b1cf21fb872bc4ff9908afa9"
+      },
+      {
+        "name": "pntd.0008299.s002.xlsx",
+        "bytes": 4506432,
+        "sha256": "59f3cf57e13a9316b9c346bf28b5cd6b7b334b81754a006cb40c624b45259259"
+      }
+    ],
+    "commands": [
+      "python research/qualification/venomics-designs-2026-12-11/v02/qualify.py --sources /workspace/scratch/69160ffc2ae8/acquisition/v02 --out PRIVATE/review-v02-replay.json",
+      "python research/qualification/venomics-designs-2026-12-11/joint/qualify.py --source /workspace/scratch/69160ffc2ae8/acquisition/v02/bothrops-pairs --out PRIVATE/review-joint-replay.json"
+    ],
+    "python_version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "replay_files": [
+      {
+        "name": "review-v02-replay.json",
+        "sha256": "10614f4336ff27f9cc1744832768a8dc0dedc2e5815dbe1eac554e7dbd3ec273",
+        "exit_code": 0
+      },
+      {
+        "name": "review-joint-replay.json",
+        "sha256": "ab125aae7a5b56f530cb4028542f1f4bb6c0962c1ab5673a15013c6cc76d8374",
+        "exit_code": 0
+      },
+      {
+        "name": "review-v02-repaired-replay.json",
+        "sha256": "a4e7993a451ebaeee7f57a12147982a921f0f1fb1991674a33900b9ba36fa103",
+        "exit_code": 0,
+        "runtime": "Python 3.15.2"
+      }
+    ],
+    "receipt_comparisons": {
+      "v02": "all fields equal except runtime metadata, which was separately recorded",
+      "joint": "all fields equal except runtime metadata and optional private_projection, omitted intentionally in read-only review",
+      "v02_repaired": "Exact complete JSON equality with the final authored receipt under Python3.15.2; previous scientific/source fields unchanged except replay_sha256 and python_version."
+    },
+    "shared_readers": [
+      {
+        "path": "scripts/lysosomal_workbook_design.py",
+        "sha256": "8b293d18b1a255bb9094bdcafc12cea9081d16945188878d602a3a3db53ea283"
+      },
+      {
+        "path": "scripts/lysosomal_workbook_structure.py",
+        "sha256": "60ac73dc82996aa21ed2e9db371d116760d01cd2792170deddfcab4b43df63da"
+      }
+    ],
+    "retained_original_bound_files": [
+      {
+        "path": "research/qualification/venomics-designs-2026-12-11/v02/README.md",
+        "sha256": "8375a91a223f9f2126600eda5e14efb85f52053f61640428d10749c464fc5ec4",
+        "bytes": 13722
+      },
+      {
+        "path": "research/qualification/venomics-designs-2026-12-11/v02/n0-search.json",
+        "sha256": "15e782e2f1b1b8d0dd176d6ba065fcd0b1015872025a31ad92ff8d87130d2f3e",
+        "bytes": 33352
+      },
+      {
+        "path": "research/qualification/venomics-designs-2026-12-11/v02/qualification.json",
+        "sha256": "10614f4336ff27f9cc1744832768a8dc0dedc2e5815dbe1eac554e7dbd3ec273",
+        "bytes": 9230
+      },
+      {
+        "path": "research/qualification/venomics-designs-2026-12-11/v02/qualify.py",
+        "sha256": "49f615da670f65e6ec4331ec500fdbe06bfbad04674991eaa312cdc98924b778",
+        "bytes": 9095
+      },
+      {
+        "path": "research/qualification/venomics-designs-2026-12-11/v02/units.json",
+        "sha256": "7f8d3376c7f058e980823f1aeba2108e778b3e9a72e4537e87eadd4e5ba1eab8",
+        "bytes": 17510
+      },
+      {
+        "path": "research/qualification/venomics-designs-2026-12-11/joint/README.md",
+        "sha256": "95cce67616e9d1c8a8ba7a493cbfd5c99b76838395bb7a7bc919d933a41b7c68",
+        "bytes": 12196
+      },
+      {
+        "path": "research/qualification/venomics-designs-2026-12-11/joint/qualification.json",
+        "sha256": "ec7451d9b8cd53370701f778cc1ca0fb639eb88d921159e809980da4e0bff128",
+        "bytes": 3961
+      },
+      {
+        "path": "research/qualification/venomics-designs-2026-12-11/joint/qualify.py",
+        "sha256": "0a5ec63fbab6c4f46bb599b67149305d549e4d6da2fe6a129ffb4d833fdce811",
+        "bytes": 10538
+      },
+      {
+        "path": "research/qualification/venomics-designs-2026-12-11/joint/searches.json",
+        "sha256": "031b8ddded7d40d359ac13e2d4de4db01177cec4d71d85409b7f1016975c48ee",
+        "bytes": 4447
+      }
+    ],
+    "retained_original_review_sha256": "db67557ac02d4824527b25fb4f9951629c5064fdcd34e24e710a2f19ddc2e190"
+  },
+  "amendments": [
+    {
+      "id": "v02-import-format-rebind-2026-12-11",
+      "scope": "V02 import placement and formatting only; joint files unchanged",
+      "original_review_sha256": "db67557ac02d4824527b25fb4f9951629c5064fdcd34e24e710a2f19ddc2e190",
+      "changed_bindings": [
+        {
+          "path": "research/qualification/venomics-designs-2026-12-11/v02/qualification.json",
+          "before_sha256": "10614f4336ff27f9cc1744832768a8dc0dedc2e5815dbe1eac554e7dbd3ec273",
+          "after_sha256": "a4e7993a451ebaeee7f57a12147982a921f0f1fb1991674a33900b9ba36fa103"
+        },
+        {
+          "path": "research/qualification/venomics-designs-2026-12-11/v02/qualify.py",
+          "before_sha256": "49f615da670f65e6ec4331ec500fdbe06bfbad04674991eaa312cdc98924b778",
+          "after_sha256": "f1bf3902b1a97d3e32461e6bb637124881081e874c1516f4c8ce4e986813ef18"
+        }
+      ],
+      "commands": [
+        {
+          "command": "ruff --version",
+          "observed": "ruff 0.15.13",
+          "exit_code": 0
+        },
+        {
+          "command": "ruff check research/qualification/venomics-designs-2026-12-11/v02/qualify.py",
+          "observed": "All checks passed",
+          "exit_code": 0
+        },
+        {
+          "command": "ruff format --check research/qualification/venomics-designs-2026-12-11/v02/qualify.py",
+          "observed": "1 file already formatted",
+          "exit_code": 0
+        },
+        {
+          "command": "Python3.15.2 research/qualification/venomics-designs-2026-12-11/v02/qualify.py --sources ORIGINAL_V02 --out PRIVATE/review-v02-repaired-replay.json",
+          "exit_code": 0
+        }
+      ],
+      "independent_checks": {
+        "whole_ast_equal_after_permitted_two_statement_relocation": true,
+        "final_receipt_exactly_reproduced": true,
+        "source_scientific_receipt_fields_unchanged": true,
+        "joint_bindings_unchanged": true
+      },
+      "decision": "Accept repaired implementation and receipt at current file hashes; earlier scientific limitations and captive-reference hold unchanged."
+    },
+    {
+      "id": "v02-joint-markdown-rebind-2026-12-11",
+      "scope": "README tables and line wrapping only; no scientific change",
+      "previous_review_sha256": "6480846dcef64edd8487f703f676e16e29bc32baa74dedbff26001a3aab63036",
+      "changed_bindings": [
+        {
+          "path": "research/qualification/venomics-designs-2026-12-11/v02/README.md",
+          "before_sha256": "8375a91a223f9f2126600eda5e14efb85f52053f61640428d10749c464fc5ec4",
+          "after_sha256": "0c56e92b8c323c7a26f6adab7ec56505901088e4d1c24e1e4381cd46f470ea4a"
+        },
+        {
+          "path": "research/qualification/venomics-designs-2026-12-11/joint/README.md",
+          "before_sha256": "95cce67616e9d1c8a8ba7a493cbfd5c99b76838395bb7a7bc919d933a41b7c68",
+          "after_sha256": "e684931cf32e8924edc1645e9c2993309f9df8239133ff7fce6e59583c415c09"
+        }
+      ],
+      "independent_checks": {
+        "v02_data_cells_preserved": 40,
+        "v02_column_labels_preserved": 5,
+        "joint_data_cells_preserved": 51,
+        "joint_column_labels_preserved": 3,
+        "actual_diffs_read": true,
+        "table_cell_equality": "Exact text modulo wrapping whitespace",
+        "other_reviewed_file_hashes_unchanged": true,
+        "scientific_replay": "Not rerun; code and scientific receipt hashes unchanged"
+      },
+      "command": {
+        "executable": "/workspace/scratch/69160ffc2ae8/health-lint-tools/node_modules/.bin/markdownlint-cli2",
+        "version": "0.23.2; markdownlint 0.41.1",
+        "arguments": [
+          "research/qualification/venomics-designs-2026-12-11/v02/README.md",
+          "research/qualification/venomics-designs-2026-12-11/joint/README.md"
+        ],
+        "exit_code": 0,
+        "observed": "Linting: 2 files; Summary: 0 issues in 0 files"
+      },
+      "retained_originals": [
+        "Private v02/markdown-repair-before/README.md",
+        "Private markdown-before/joint/README.md",
+        "Private t06/review-v02-joint-before-markdown-rebind.json"
+      ],
+      "decision": "Accept exact amended documentation; previous bounded qualification and all scoped holds remain unchanged."
+    }
+  ]
+}

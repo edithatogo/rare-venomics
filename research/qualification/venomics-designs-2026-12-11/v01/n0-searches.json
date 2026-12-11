@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "gate": "N0_design_selection",
+  "date_local": "2026-12-11",
+  "timezone": "Australia/Brisbane",
+  "execution_mode": "Actual primary-source web queries and local inspection of pinned source documentation by /root/v01_design; no independent peer review claimed here",
+  "search_batches": [
+    {
+      "engine": "system2_search_query",
+      "queries": [
+        "\"10.1038/s41597-026-08250-8\"",
+        "\"North-West China\" \"Snakebite\" longitudinal dataset 116",
+        "\"10.1371/journal.pntd.0013763\""
+      ],
+      "material_hits": [
+        "https://www.nature.com/articles/s41597-026-08250-8",
+        "https://pubmed.ncbi.nlm.nih.gov/41397028/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12704875/"
+      ],
+      "tool_references": [
+        "turn960876961search1",
+        "turn960876961search2",
+        "turn960876961search3"
+      ]
+    },
+    {
+      "engine": "system1_search_query",
+      "recency_days": 365,
+      "queries": [
+        "\"24753265\" snakebite",
+        "\"21861821\" snakebite longitudinal",
+        "\"North-West China Snakebite\" reanalysis longitudinal coagulation",
+        "\"North-West China Snakebite\" site:medrxiv.org OR site:biorxiv.org"
+      ],
+      "material_hits": [
+        "https://www.nature.com/articles/s41597-026-08250-8",
+        "https://zenodo.org/records/21861821",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13119834/"
+      ],
+      "tool_references": [
+        "turn252769154search0",
+        "turn252769154search1",
+        "turn252769154search8"
+      ],
+      "irrelevant_identifier_hits": "The unqualified integers also matched unrelated PubMed identifiers. These were excluded, not treated as accession reuse."
+    },
+    {
+      "engine": "system1_search_query",
+      "recency_days": 365,
+      "queries": [
+        "snakebite Australia hospitalisation burden AVIP 2002 2020 NHMD 0013763",
+        "snakebite Australia PAVLOVA linked hospital poison envenoming repeated events",
+        "\"snakebite\" \"Gansu\" \"longitudinal\" site:medrxiv.org"
+      ],
+      "material_hits": [
+        "https://pubmed.ncbi.nlm.nih.gov/41397028/",
+        "https://journals.plos.org/plosntds/article?id=10.1371%2Fjournal.pntd.0013763",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12704875/"
+      ],
+      "tool_references": [
+        "turn833200957search0",
+        "turn833200957search1",
+        "turn833200957search2"
+      ]
+    },
+    {
+      "engine": "system2_search_query",
+      "queries": [
+        "\"PAVLOVA\" \"animal\" \"plant\" envenoming cohort",
+        "\"North-West China Snakebite\" site:biorxiv.org",
+        "\"North-West China Snakebite\" site:medrxiv.org",
+        "\"24753265\" \"snakebite\" site:zenodo.org"
+      ],
+      "material_hits": [
+        "https://pubmed.ncbi.nlm.nih.gov/39350754/",
+        "https://www.tandfonline.com/doi/full/10.1080/15563650.2024.2398119"
+      ],
+      "tool_references": [
+        "turn907327940search0",
+        "turn907327940search1"
+      ]
+    },
+    {
+      "engine": "system1_search_query",
+      "queries": [
+        "site:aihw.gov.au \"contact with animals\" \"2,887\"",
+        "\"venomous animals\" \"2021–22\" \"hospitalisations\" Australia reanalysis"
+      ],
+      "material_hits": [
+        "https://www.aihw.gov.au/reports/injury/contact-with-animals/contents/types-of-animals/wildlife-and-venomous-animals",
+        "https://www.aihw.gov.au/reports/injury/contact-with-animals/contents/where-are-people-injured",
+        "https://www.aihw.gov.au/reports/injury/contact-with-animals/contents/types-of-injuries"
+      ],
+      "tool_references": [
+        "turn812445777search0",
+        "turn812445777search1",
+        "turn812445777search3"
+      ]
+    }
+  ],
+  "direct_open_attempts": [
+    {
+      "url": "https://zenodo.org/records/24753265",
+      "outcome": "web open unavailable; exact already-acquired official API metadata and original README/revision log inspected locally",
+      "tool_reference": "turn833200957view0"
+    },
+    {
+      "url": "https://www.nature.com/articles/s41597-026-08250-8",
+      "outcome": "web open unavailable; primary search result and already-acquired article text/PDF inspected",
+      "tool_reference": "turn833200957view1"
+    },
+    {
+      "url": "https://www.aihw.gov.au/reports/injury/contact-with-animals/contents/technical-notes",
+      "outcome": "received and inspected",
+      "tool_reference": "turn812445777view0"
+    }
+  ],
+  "overlap_and_contribution": [
+    {
+      "source": "10.1038/s41597-026-08250-8",
+      "original_data": "68-patient single-centre longitudinal clinical cohort, original 2023-2025 encounters; v2 source declares extension through 2026",
+      "original_derived_analyses": "Record-level laboratory descriptions and derived local-swelling/AKI and operational syndrome annotations; trajectories and treatment timing already proposed as reuse",
+      "new_source": "10.5281/zenodo.24753265 v2 adds 48 patients and correction metadata, retaining the original 68",
+      "atlas_increment": "Patient-unit and temporal ascertainment audit, complete-case/unequal-follow-up denominators, corrected v2 variable semantics and transparent discordance; no new clinical superiority or mechanism claim",
+      "decision": "proceed_narrow_descriptive"
+    },
+    {
+      "source": "AIHW Contact with animals 2024 report and pinned 2021-22 workbook",
+      "original_data": "Already published NHMD injury-hospitalisation aggregate cells and rates",
+      "atlas_increment": "Reproducible category hierarchy, denominator/definition audit and scoped integration with independent animal evidence; not new cohort recruitment or novel national burden estimates",
+      "decision": "benchmark_only_within_wider_programme"
+    },
+    {
+      "source": "10.1371/journal.pntd.0013763; PMID 41397028",
+      "original_data": "2002-2020 NHMD snake-contact public-hospital acute separations; transfers and other care types excluded",
+      "original_derived_analyses": "Demographic/geographic rates and time-trend regressions already published",
+      "atlas_increment": "Published-table consistency and denominator reconciliation, with no refitting or pooling of overlapping NHMD source contexts",
+      "decision": "historical_benchmark_and_denominator_audit"
+    },
+    {
+      "source": "10.1080/15563650.2024.2398119; PMID 39350754",
+      "original_data": "PAVLOVA links person and event records across NSW care settings, 2011-2020",
+      "overlap": "Potentially overlaps NHMD periods and people, but exact overlap is unobserved. Broad poisoning, adverse-reaction and animal/plant exposure cohort, not a snake-only independent population",
+      "access": "Article says data cannot be shared outside named PAVLOVA investigators; no records acquired and no custodian contact made",
+      "decision": "context_for_event_person_and_care_record_distinction"
+    }
+  ],
+  "coverage_limits": [
+    "Combined web-engine responses do not provide database result counts or complete query-by-query hit attribution. No zero-result count or exhaustive absence of reanalysis is claimed.",
+    "No relevant exact-title preprint reanalysis surfaced in the recorded returned results; this does not establish that none exists.",
+    "No PubMed/Europe PMC/Crossref/OpenAlex API pagination census was run; this is a bounded N0 source/overlap screen, not the final fresh N1 search.",
+    "Primary studies and official data sources support the design. Unrelated papers and secondary index pages are not used as evidence of source reuse.",
+    "No scientific effect fit, new prediction, source-script execution, clinical advice or author message occurred."
+  ],
+  "N1_status": "not_frozen",
+  "N2_status": "not_applicable_no_inferential_fit",
+  "N3_status": "not_submission_work",
+  "journal_fit": "Retain a data-quality/methods contribution within the toxinology programme. Clinical Toxicology is a provisional subject route only; no fee, indexing, article-type eligibility or acceptance claim is made."
+}

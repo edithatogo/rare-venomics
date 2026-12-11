@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "base_commit": "d09702ba4de6bfa8e853c80622bd8f31a471a50e",
+  "scope": "Observed source/design contribution checks and local integration. Exact hosted candidate and receiving-main outcomes remain attached to the eventual PR; this receipt does not mark canonical readiness.",
+  "scientific_fit_run": false,
+  "n1_frozen": false,
+  "private_derived_rows_committed": false,
+  "canonical_register_changed": false,
+  "review_binding_check": [
+    {
+      "review": "v02/review-v01.json",
+      "sha256": "00d4e58a7f06a12607cdb83e176966d8949d29f5c847a91be0542c256fa8e004",
+      "exact_current_authored_bindings": 5,
+      "all_match": true
+    },
+    {
+      "review": "v01/review-joint.json",
+      "sha256": "2b970a43b26a3aedd0e0b9510ce998e5ca514e8d6a1d52a833d88a349f4e65dd",
+      "exact_current_authored_bindings": 4,
+      "all_match": true
+    },
+    {
+      "review": "t06/review-v02-joint.json",
+      "sha256": "ce1f11d4f263e5d42e88c6f12cc4e9c3ab002ee01d5d145c98867b2cd4b543c6",
+      "exact_current_authored_bindings": 9,
+      "all_match": true
+    },
+    {
+      "review": "review-t06.json",
+      "sha256": "0cdfce749731da2911fdf3d594fb05a3e482e0cddd9f41cb1f996c146be081cc",
+      "exact_current_authored_bindings": 6,
+      "all_match": true
+    }
+  ],
+  "local_successes": [
+    {
+      "command": "tools/hf-release/.venv/bin/ruff check <four explicit qualification script paths>",
+      "exit_code": 0,
+      "result": "All four scripts checked; all checks passed. Directory discovery does not include research/ and was not counted as validation."
+    },
+    {
+      "command": "tools/hf-release/.venv/bin/ruff format --check <four explicit qualification script paths>",
+      "exit_code": 0,
+      "result": "4 files already formatted."
+    },
+    {
+      "command": "tools/hf-release/.venv/bin/python -m py_compile <four explicit qualification script paths>",
+      "exit_code": 0
+    },
+    {
+      "command": "tools/hf-release/.venv/bin/python scripts/check_contracts.py",
+      "exit_code": 0,
+      "result": "After evidence index creation, local links, JSON, canonical work packages and all 69 existing milestones pass. This does not register the proposed package."
+    },
+    {
+      "command": "tools/hf-release/.venv/bin/python research/qualification/venomics-designs-2026-12-11/t06/qualify_designs.py --source-root SOURCE --private-output PRIVATE/root-t06-review-final --receipt PRIVATE/root-t06-review-final.json",
+      "exit_code": 0,
+      "result": "Final independent root T06 replay byte-matches author receipt 7f7edff3427a842d07585b7a96a6c14693c91f56dea161115f67e06d725900e4."
+    },
+    {
+      "command": "Exact central-pinned markdownlint-cli2 --no-globs <all six candidate Markdown files in isolated markdown-only directory>",
+      "version": "markdownlint-cli2 0.23.2 / markdownlint 0.41.1",
+      "exit_code": 0,
+      "result": "6 files checked, 0 issues; no rule suppressions. Runtime package/package-lock matched central pins, npm ci used --ignore-scripts outside repository.",
+      "central_action_revision": "fa7e62a63b4b703fd98df248b8c226c163ec709c"
+    },
+    {
+      "command": "Central-pinned typos1.36.2 --force-exclude --no-ignore --hidden <complete explicit tracked/untracked source file inventory>",
+      "exit_code": 0,
+      "result": "1145 explicit source paths supplied to the native checker; no spelling findings. Native binary/config-file handling is retained, not a claim that those bodies were spellchecked. The source-literal exception is limited to the two currently unique receipt filenames.",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "source_replays": "Per-stream receipts and independently bound review records retain actual commands, all pinned originals, aggregate counts, failure history and private output hashes. No original downloaded script executed.",
+  "strict_attempts": [
+    {
+      "receipt": "verification-baseline.json",
+      "exit_code": 1,
+      "status": "failed",
+      "interpretation": "Pre-edit full strict baseline: unavailable native/Rust/privacy tooling, initially missing context engine, shallow history and dependent artifacts. No baseline success claimed."
+    },
+    {
+      "receipt": "verification-after-attempt1.json",
+      "exit_code": 1,
+      "status": "failed",
+      "interpretation": "First after-change attempt retained. In addition to native tooling/history limits, evidence-index link was not yet attached and an independent review rebind occurred during execution, so contracts/source-unchanged failed. Index was attached, contract check passed, and final reviews are stable. A stable follow-up is required before treating the local after-change evidence as current."
+    },
+    {
+      "receipt": "verification-after.json",
+      "exit_code": 1,
+      "status": "failed",
+      "interpretation": "Stable after-change attempt: contracts, explicit source snapshot stability, Python lint/format/types, publisher tests, Python coverage and Python advisory checks completed without the first-attempt link/concurrent-change failures. Native Rust/scanner/hook tooling and complete Git history remain unavailable; dependent native/coverage gates remain failed. No strict or local native-hook acceptance claimed.",
+      "elapsed_seconds": 55.154,
+      "source_tree_sha256": "09cf6c8465c69c5e51a94901b549f7cea10870e2a2e8f0b38d85806ee6c89688",
+      "failed_checks": [
+        "rust-version",
+        "cargo-llvm-cov-version",
+        "cargo-audit-version",
+        "gitleaks-version",
+        "actionlint-version",
+        "workflow-lint",
+        "rust-format",
+        "rust-clippy",
+        "rust-test-debug",
+        "rust-test-release",
+        "rust-doctests",
+        "rust-docs",
+        "sesame-rust-format",
+        "sesame-rust-clippy",
+        "sesame-rust-test-debug",
+        "sesame-rust-test-release",
+        "sesame-rust-doctests",
+        "sesame-rust-docs",
+        "harness-tests",
+        "limma-consumer-contract",
+        "rust-coverage",
+        "rust-advisories",
+        "rust-coverage-xml",
+        "sesame-rust-coverage",
+        "sesame-rust-advisories",
+        "sesame-rust-coverage-xml",
+        "sesame-rust-dependency-inventory",
+        "patch-coverage",
+        "rust-dependency-inventory",
+        "source-secrets",
+        "complete-history",
+        "artifact-rust-lcov.info",
+        "artifact-rust-coverage.xml",
+        "artifact-sesame-rust-lcov.info",
+        "artifact-sesame-rust-coverage.xml"
+      ]
+    }
+  ],
+  "integration_boundary": {
+    "canonical_conflict_check": "Failed/unknown because WP-VENOMICS-DESIGNS-01 is a proposed unregistered package; see proposed-work-package.json.",
+    "local_native_hook": "Not installed/executed: required isolated central scanner/gitleaks paths are unavailable. No local implementation commit or bypass was made.",
+    "api_staging": "Existing repository policy permits isolated draft staging and exact hosted installed-hook replay; staging alone does not establish acceptance.",
+    "merge": "Held pending real serial path handoff/canonical registration plus all exact current-base protected checks and receiving verification.",
+    "shared_paths_changed": [
+      "_typos.toml (independently confirmed unreserved; two-filename literal-source dictionary)"
+    ]
+  },
+  "limitations": [
+    "No raw assay reprocessing, independent biological validation, population inference or scientific method acceptance.",
+    "Review roles are actual model contexts, not human peer review or distinct verified model families.",
+    "Successful structural qualification and stored source bytes do not imply complete scientific readiness."
+  ],
+  "documentation_repair": {
+    "initial_gate": {
+      "exit_code": 1,
+      "issues": 59,
+      "files_with_issues": 5,
+      "rules": [
+        "MD013",
+        "MD038"
+      ],
+      "log_sha256": "984581fba921ba253676a057892c72feec5133d5b414307efd8ae3b033a6099f"
+    },
+    "repair": "Wide narrative tables converted to wrapped labelled entries with all cell text preserved; compact numeric table kept with equivalent header legend; literal trailing-space marker explained; reproduction command directory shortened. Independent reviews inspect and bind current documentation.",
+    "final_log_sha256": "750847e79fa38901eeadc279b858b4963f73f6f82eb4b3ee5d8ea093a5f48c58",
+    "science_code_or_result_changes": false,
+    "full_strict_timing": "Stable local strict attempt preceded only these documentation/review rebinds and receipt attachment. Final explicit Markdown and local contract checks cover repairs; exact full hosted candidate remains required."
+  },
+  "evidence_index_sha256": "688e87cd7cdf3e5968b0edf196b8c25098e2a0d8af476f89f6490ee395af05dc",
+  "spelling_receipt_repair": {
+    "first_hosted_head": "05836bf6174054f1224c09104433c1612751662c",
+    "job_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48673609186/job/149605775069",
+    "status": "failed_before_repair",
+    "findings": 6,
+    "cause": "Spelling checker treats the original GSE248215 group prefix as a common-word typo in three group labels, each present in the current and retained historical receipt.",
+    "disposition": "Retain original labels. Extend the existing dictionary only for those two unique receipt filenames; all other checks remain active.",
+    "initial_path_glob_attempt": {
+      "exit_code": 2,
+      "interpretation": "Full path globs did not match native file types; six original findings remained. Basename matching was used consistently with existing dictionary types after inventory confirmed the two exact files."
+    },
+    "configuration_sha256": "5b5ce62b2a48c8d76e5bb14967f0e10ee6f35015b40f6739b4b5343518eea935",
+    "actual_controls": {
+      "original_two_receipts_exit": 0,
+      "unrelated_misspelling_in_private_matching_filename_exit": 2,
+      "same_prefix_in_private_nonmatching_filename_exit": 2
+    },
+    "private_proof_sha256": "e103d1ef2572b1d2d1648efc7afd83c451cc0a86f5f5589ffa8c3d7eadece37b",
+    "scientific_code_or_source_receipt_changed": false,
+    "scope_handoff": "The dictionary is unreserved; the separate canonical Conductor registration/merge hold is unchanged.",
+    "independent_review": {
+      "reviewer": "/root/v02_design",
+      "execution_mode": "Actual separate read-only context",
+      "decision": "Accepted bounded dictionary correction, no blocking finding. Canonical-register and merge holds unchanged.",
+      "reviewed_configuration_sha256": "5b5ce62b2a48c8d76e5bb14967f0e10ee6f35015b40f6739b4b5343518eea935",
+      "reviewed_control_proof_sha256": "e103d1ef2572b1d2d1648efc7afd83c451cc0a86f5f5589ffa8c3d7eadece37b",
+      "independent_repeats": {
+        "original_two_receipts_exit": 0,
+        "unrelated_misspelling_in_matching_filename_exit": 2,
+        "same_prefix_in_nonmatching_filename_exit": 2
+      },
+      "limit": "Native file types match the two unique basenames, not full paths; inventory confirms only the intended two files currently match."
+    }
+  },
+  "hosted_initial_candidate": {
+    "head": "05836bf6174054f1224c09104433c1612751662c",
+    "pr": "https://github.com/edithatogo/rare-venomics/pull/212",
+    "exact_remote_blobs_verified": 32,
+    "strict_ci_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48673608606",
+    "strict_verification": "success",
+    "privacy_and_secrets": "success",
+    "dependency_review": "success",
+    "workflow_security": "success",
+    "opengrep": "success",
+    "universal_health": "failure_on_literal_source_identifier",
+    "fair_advisory": "failure_three_of_five_metadata_categories",
+    "limit": "Historical initial head only. Dictionary repair requires exact updated-head hosted qualification; these outcomes do not grant merge or receiving acceptance."
+  }
+}

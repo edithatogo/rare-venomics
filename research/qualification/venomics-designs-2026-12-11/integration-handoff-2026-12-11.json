@@ -1,0 +1,565 @@
+{
+  "schema_version": 1,
+  "record_kind": "serial_package_registration_and_handoff",
+  "status": "predecessor_increment_received_current_package_acceptance_pending",
+  "repository": "edithatogo/rare-venomics",
+  "package_id": "WP-VENOMICS-DESIGNS-01",
+  "pull_request": 212,
+  "source_head": "bb127583315d6b022d525f6d2c6a06608bdb0fae",
+  "source_proposal": "research/qualification/venomics-designs-2026-12-11/proposed-work-package.json",
+  "current_base": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+  "integration_method": "ordinary_no_commit_merge_of_current_main_into_existing_source",
+  "pre_registration_merge_tree": "88022a32d40682cded1f7ae287655340c15fbd37",
+  "predecessor": {
+    "package_id": "WP-ASSURANCE-01",
+    "pull_request": 211,
+    "accepted_source_head": "9b51ca750c2dbf176dd8970f0e2cf27e8d425286",
+    "base_sha": "d09702ba4de6bfa8e853c80622bd8f31a471a50e",
+    "tested_merge_sha": "a92f3662577ac805d1bb9af15c620744f70957c9",
+    "accepted_tree": "b6485a3c92525b23dfa24cd2892586999c2cabb8",
+    "merge_commit": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+    "merge_parents": [
+      "d09702ba4de6bfa8e853c80622bd8f31a471a50e",
+      "9b51ca750c2dbf176dd8970f0e2cf27e8d425286"
+    ],
+    "actual_native_hook": {
+      "verified_by_integrator": true,
+      "run_id": 48674977567,
+      "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48674977567",
+      "artifact_id": 16469133232,
+      "artifact_zip_sha256": "4a11be46adead9a6c5811cc250151680154ca31ec55b372992d2510d2191c383",
+      "replay_commit": "db95246fdb7968b0ca79a24bf810ffd21f6ec95a",
+      "hook_passed": true,
+      "strict_checks_passed": 44,
+      "strict_checks_nonzero_exit": 0
+    },
+    "receiving_main_qualification": {
+      "status": "bounded_increment_receiving_verified",
+      "strict_run_id": 48676373654,
+      "assurance_run_id": 48676374386,
+      "publisher_run_id": 48676373583,
+      "publisher_receiving": {
+        "status": "published_verified",
+        "release_id": "2026-12-11-assurance-metadata",
+        "dataset_repository": "edithatogo/rare-omics-atlas",
+        "hub_revision": "2d950e9df47000e35efdaa61681150156bc25805",
+        "hub_commit_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/commit/2d950e9df47000e35efdaa61681150156bc25805",
+        "manifest_sha256": "76560d15344decfc637dbaec2bf942b05dc77223e2ba0cd35880d34472a74f48",
+        "subject": {
+          "hub_revision": "2d950e9df47000e35efdaa61681150156bc25805",
+          "manifest_sha256": "76560d15344decfc637dbaec2bf942b05dc77223e2ba0cd35880d34472a74f48",
+          "original_provenance_sha256": "49fe260c772fc50e2d2053b463ed2722300cc20d103cd261cfc3464f0dda72e8",
+          "original_release_source_revision": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+          "path_in_repo": "releases/2026-12-11-assurance-metadata/manifest.json",
+          "producer_run_attempt": "1",
+          "producer_run_id": "48676373583",
+          "publication_disposition": "published_verified",
+          "scientific_admission": false,
+          "verification_and_attestation_source_revision": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523"
+        },
+        "producer_file_sha256": {
+          "attestation-bundle.jsonl": "eae29e8a7a777ade185d1996e66de19bd02c4dfeda43ffcf83e050439152d2e6",
+          "immutable-readback.json": "0b55f8b62091cafd5dfe6d100c6bf973f419a533a30cba6d8e2775348d2bed57",
+          "original-release-provenance.json": "49fe260c772fc50e2d2053b463ed2722300cc20d103cd261cfc3464f0dda72e8",
+          "publication.json": "636ea56592f22145c5fe6a45101025046a3ccd013db2ed0c797b06a81bb9d159",
+          "release-manifest.json": "76560d15344decfc637dbaec2bf942b05dc77223e2ba0cd35880d34472a74f48",
+          "subject.json": "4f193ab09b0e6a4e1b1f541fa2b2dc0295c072cd8be3d791bbeb1e0c3dbc108a"
+        },
+        "verifier_file_sha256": {
+          "attestation-verified.json": "b898010c2cb0d683cc530fdd775a65124c73dffd71320e17bcb6f751fd824eaf",
+          "reject-changed-subject.json": "0713ca103328ca91d6de56bdb2de8a9ca162c2bf1beb3dfc07aa4d620aa82e6d",
+          "reject-wrong-run.json": "42d2b6b62e1dd389ffd08c38b6867d1eedfc3534ad3c320753c01e3e00ae6f9a",
+          "reject-wrong-source.json": "a92c79d96f5aa225d75fccac140322305e26979afee2e0d9947fd4dfc3e12f8f",
+          "reject-wrong-workflow.json": "a92c79d96f5aa225d75fccac140322305e26979afee2e0d9947fd4dfc3e12f8f"
+        },
+        "independent_immutable_readback": {
+          "dataset_repository": "edithatogo/rare-omics-atlas",
+          "hub_revision": "2d950e9df47000e35efdaa61681150156bc25805",
+          "manifest_sha256": "76560d15344decfc637dbaec2bf942b05dc77223e2ba0cd35880d34472a74f48",
+          "objects": [
+            {
+              "bytes": 10010,
+              "git_blob": "77183b87517aae52f9c17b5f70242979d87612d0",
+              "path": "README.md",
+              "sha256": "289f3c6272a3527f2cfc044233139aacf214e8da86b4b110ae61278020d467c2",
+              "status": "verified",
+              "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/2d950e9df47000e35efdaa61681150156bc25805/README.md"
+            },
+            {
+              "bytes": 21941,
+              "git_blob": "2bf9a9733ade15c29651d3513a7b7037e50f61a4",
+              "path": "metadata/assurance/2026-12-11/release-inventory.json",
+              "sha256": "a341a56fc82fca757355aa2ded33b6ff521014d132d406fd2ed6c9a1e4ced34e",
+              "status": "verified",
+              "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/2d950e9df47000e35efdaa61681150156bc25805/metadata/assurance/2026-12-11/release-inventory.json"
+            },
+            {
+              "bytes": 28952,
+              "git_blob": "a466df01d7c4ac9a823490c8583d2d0711fd2afb",
+              "path": "metadata/assurance/2026-12-11/croissant.json",
+              "sha256": "eb28d984e2538ca063d15eda1a5f462ea60758ee17641dd37d8e63365760cd6b",
+              "status": "verified",
+              "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/2d950e9df47000e35efdaa61681150156bc25805/metadata/assurance/2026-12-11/croissant.json"
+            },
+            {
+              "bytes": 2000,
+              "git_blob": "b1ea303c164c3098e2d3810801a78ef2e1a5f090",
+              "path": "metadata/assurance/2026-12-11/NOTICE.md",
+              "sha256": "3f130f7f99a39e8ccd2ad3bbafa2a9c9dba018fb6eb7317222438c324b8cda18",
+              "status": "verified",
+              "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/2d950e9df47000e35efdaa61681150156bc25805/metadata/assurance/2026-12-11/NOTICE.md"
+            },
+            {
+              "bytes": 2341,
+              "git_blob": "ae8456776d1f85452436061f0789ae42f5ba8b9a",
+              "path": "releases/2026-12-11-assurance-metadata/manifest.json",
+              "sha256": "76560d15344decfc637dbaec2bf942b05dc77223e2ba0cd35880d34472a74f48",
+              "status": "verified",
+              "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/2d950e9df47000e35efdaa61681150156bc25805/releases/2026-12-11-assurance-metadata/manifest.json"
+            },
+            {
+              "bytes": 1657,
+              "git_blob": "d62dbfc980cbd0f7e9dce6d36bcb4f76f41f0469",
+              "path": "releases/2026-12-11-assurance-metadata/provenance.json",
+              "sha256": "49fe260c772fc50e2d2053b463ed2722300cc20d103cd261cfc3464f0dda72e8",
+              "status": "verified",
+              "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/2d950e9df47000e35efdaa61681150156bc25805/releases/2026-12-11-assurance-metadata/provenance.json"
+            }
+          ],
+          "observed_at_utc": "2026-12-11T00:02:44.819189+00:00",
+          "schema_version": 1,
+          "scientific_admission": false,
+          "source": "Hugging Face connector exact-revision full text reads; independent SHA-256, Git blob SHA-1 and byte-length comparisons against actual publisher receipt",
+          "source_revision": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+          "status": "all_six_immutable_objects_independently_verified"
+        },
+        "independent_immutable_readback_sha256": "aa6736c05a67ba0e620cb2ed1376f8aa4d6264705979b5eb89208c0008d1953b",
+        "attestation_url": "https://github.com/edithatogo/rare-venomics/attestations/79565255",
+        "attestation_statement": {
+          "_type": "https://in-toto.io/Statement/v1",
+          "predicate": {
+            "buildDefinition": {
+              "buildType": "https://actions.github.io/buildtypes/workflow/v1",
+              "externalParameters": {
+                "workflow": {
+                  "path": ".github/workflows/publish-hf.yml",
+                  "ref": "refs/heads/main",
+                  "repository": "https://github.com/edithatogo/rare-venomics"
+                }
+              },
+              "internalParameters": {
+                "github": {
+                  "event_name": "push",
+                  "repository_id": "1467227964",
+                  "repository_owner_id": "15080672",
+                  "runner_environment": "github-hosted"
+                }
+              },
+              "resolvedDependencies": [
+                {
+                  "digest": {
+                    "gitCommit": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523"
+                  },
+                  "uri": "git+https://github.com/edithatogo/rare-venomics@refs/heads/main"
+                }
+              ]
+            },
+            "runDetails": {
+              "builder": {
+                "id": "https://github.com/edithatogo/rare-venomics/.github/workflows/publish-hf.yml@refs/heads/main"
+              },
+              "metadata": {
+                "invocationId": "https://github.com/edithatogo/rare-venomics/actions/runs/48676373583/attempts/1"
+              }
+            }
+          },
+          "predicateType": "https://slsa.dev/provenance/v1",
+          "subject": [
+            {
+              "digest": {
+                "sha256": "76560d15344decfc637dbaec2bf942b05dc77223e2ba0cd35880d34472a74f48"
+              },
+              "name": "release-manifest.json"
+            }
+          ]
+        },
+        "attestation_verification": {
+          "attestation-verified.json": {
+            "artifact_sha256": "76560d15344decfc637dbaec2bf942b05dc77223e2ba0cd35880d34472a74f48",
+            "producer_attestation_verified": true,
+            "producer_run_verified": true,
+            "snapshot_verified": false,
+            "write_authorized": false
+          },
+          "reject-changed-subject.json": {
+            "producer_attestation_verified": false,
+            "producer_run_verified": false,
+            "reason": "digest_mismatch",
+            "snapshot_verified": false,
+            "write_authorized": false
+          },
+          "reject-wrong-run.json": {
+            "producer_attestation_verified": false,
+            "producer_run_verified": false,
+            "reason": "attestation_run_mismatch",
+            "snapshot_verified": false,
+            "write_authorized": false
+          },
+          "reject-wrong-source.json": {
+            "producer_attestation_verified": false,
+            "producer_run_verified": false,
+            "reason": "attestation_unverified",
+            "snapshot_verified": false,
+            "write_authorized": false
+          },
+          "reject-wrong-workflow.json": {
+            "producer_attestation_verified": false,
+            "producer_run_verified": false,
+            "reason": "attestation_unverified",
+            "snapshot_verified": false,
+            "write_authorized": false
+          }
+        },
+        "historical_source_repository_alias": {
+          "canonical_api_url": "https://api.github.com/repositories/1467227964/commits/555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+          "github_response": "Moved Permanently",
+          "repository_id": 1467227964,
+          "url": "https://github.com/edithatogo/rare-omics-atlas/commit/555af36ee85daabaa2c5e3d2e6cfd4b5ade30523"
+        },
+        "original_provenance_preserved": true
+      },
+      "strict": {
+        "status": "passed",
+        "source_sha": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+        "event": "push",
+        "branch": "main",
+        "run_id": 48676373654,
+        "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48676373654",
+        "artifact_id": 16468953516,
+        "artifact_zip_sha256": "012b8d6f688ceeae89d666c0bba871f43698d30c31f3fecc2e52cf3d583857ad",
+        "receipt_sha256": "d0ff5144e4a1edd8e1307845d459ee0a13b08401270485eb40b1ad196a17fe71",
+        "strict_checks_passed": 44,
+        "strict_checks_nonzero_exit": 0,
+        "not_applicable_checks": [],
+        "dirty_paths": [],
+        "source_tree_sha256": "3561f0386f845a5b54fe662b6f76c65dc2d91a44664b295bbc83f0fffa61197f",
+        "verification": "Actual receipt independently verified by rare_211_review; source-tree digest matches the qualified candidate."
+      },
+      "runs": [
+        {
+          "attempt": 1,
+          "conclusion": "success",
+          "event": "push",
+          "head_branch": "main",
+          "head_sha": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+          "id": 48676373654,
+          "name": "Strict CI",
+          "status": "completed",
+          "updated_at": "2026-12-10T23:57:08Z",
+          "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48676373654"
+        },
+        {
+          "attempt": 1,
+          "conclusion": "success",
+          "event": "push",
+          "head_branch": "main",
+          "head_sha": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+          "id": 48676374386,
+          "name": "Repository assurance qualification",
+          "status": "completed",
+          "updated_at": "2026-12-10T23:58:22Z",
+          "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48676374386"
+        },
+        {
+          "attempt": 1,
+          "conclusion": "success",
+          "event": "push",
+          "head_branch": "main",
+          "head_sha": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+          "id": 48676373583,
+          "name": "Publish reviewed medallion release",
+          "status": "completed",
+          "updated_at": "2026-12-10T23:59:47Z",
+          "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48676373583"
+        },
+        {
+          "attempt": 1,
+          "conclusion": "success",
+          "event": "push",
+          "head_branch": "main",
+          "head_sha": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+          "id": 48676373549,
+          "name": "FAIR software advisory assessment",
+          "status": "completed",
+          "updated_at": "2026-12-10T23:52:07Z",
+          "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48676373549"
+        },
+        {
+          "attempt": 1,
+          "conclusion": "success",
+          "event": "push",
+          "head_branch": "main",
+          "head_sha": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+          "id": 48676373547,
+          "name": "Scorecard supply-chain security",
+          "status": "completed",
+          "updated_at": "2026-12-10T23:52:30Z",
+          "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48676373547"
+        }
+      ],
+      "artifacts": [
+        {
+          "download_sha256_verified": true,
+          "head_sha": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+          "id": 16468953516,
+          "name": "strict-verification-555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+          "size_bytes": 302052,
+          "workflow_run_id": 48676373654,
+          "zip_crc_verified": true,
+          "zip_sha256": "012b8d6f688ceeae89d666c0bba871f43698d30c31f3fecc2e52cf3d583857ad"
+        },
+        {
+          "download_sha256_verified": true,
+          "head_sha": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+          "id": 16470475323,
+          "name": "codeql-actions-555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+          "size_bytes": 24495,
+          "workflow_run_id": 48676374386,
+          "zip_crc_verified": true,
+          "zip_sha256": "c98810068360941161e9e420546e3eb7e75598cfbe4d125658a530f9cf49d195"
+        },
+        {
+          "download_sha256_verified": true,
+          "head_sha": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+          "id": 16469917117,
+          "name": "grype-publisher-runtime-555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+          "size_bytes": 28797,
+          "workflow_run_id": 48676374386,
+          "zip_crc_verified": true,
+          "zip_sha256": "6e5df8556c0a5a7d5dc970826a9d66226e7d9740b040da7979b8cbf8e2af8824"
+        },
+        {
+          "download_sha256_verified": true,
+          "head_sha": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+          "id": 16469407993,
+          "name": "codeql-python-555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+          "size_bytes": 48768,
+          "workflow_run_id": 48676374386,
+          "zip_crc_verified": true,
+          "zip_sha256": "3f3d2dd703d1266076cceaa0043b3b49a6afe7bcbaf2a0025a2b4ba098dc5f44"
+        },
+        {
+          "download_sha256_verified": true,
+          "head_sha": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+          "id": 16468953624,
+          "name": "codeql-rust-555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+          "size_bytes": 28479,
+          "workflow_run_id": 48676374386,
+          "zip_crc_verified": true,
+          "zip_sha256": "287b4fde190c7bc880061b87e24b389db4656c6afbd91d399fc19e9605e4a969"
+        },
+        {
+          "download_sha256_verified": true,
+          "head_sha": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+          "id": 16468384531,
+          "name": "metadata-release-qualification-555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+          "size_bytes": 29229,
+          "workflow_run_id": 48676374386,
+          "zip_crc_verified": true,
+          "zip_sha256": "8dabfe57e80d317fb08257302993195e3899ee1d13486b50327ee796f93892c5"
+        },
+        {
+          "download_sha256_verified": true,
+          "head_sha": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+          "id": 16470221223,
+          "name": "assurance-attestation-verification-555af36ee85daabaa2c5e3d2e6cfd4b5ade30523-48676373583-1",
+          "size_bytes": 3076,
+          "workflow_run_id": 48676373583,
+          "zip_crc_verified": true,
+          "zip_sha256": "9ea79a8727d6ced7015818bb54f6541b82777dc9ac8c7ff991a75ca2bd0c34bf"
+        },
+        {
+          "download_sha256_verified": true,
+          "head_sha": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+          "id": 16469433357,
+          "name": "publisher-strict-gate-555af36ee85daabaa2c5e3d2e6cfd4b5ade30523-48676373583",
+          "size_bytes": 374,
+          "workflow_run_id": 48676373583,
+          "zip_crc_verified": true,
+          "zip_sha256": "d4dda31175c13288c8b5dd8d8234afd212f68455413a56e17e43da4bdb812481"
+        },
+        {
+          "download_sha256_verified": true,
+          "head_sha": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+          "id": 16469369365,
+          "name": "assurance-metadata-release-555af36ee85daabaa2c5e3d2e6cfd4b5ade30523-48676373583-1",
+          "size_bytes": 69775,
+          "workflow_run_id": 48676373583,
+          "zip_crc_verified": true,
+          "zip_sha256": "2a3d50d13802420e2079a474440b319021c4ce73fba69d1eba010d312ac64140"
+        }
+      ]
+    },
+    "bounded_acceptance": {
+      "status": "received",
+      "boundary": "The qualified PR211 maintenance and immutable assurance-metadata release increment only.",
+      "whole_assurance_package_closed": false,
+      "unresolved_scope": [
+        "This receipt accepts the bounded PR211 maintenance and metadata-release increment only; unresolved wider A01-A08 controls, account settings and external evidence remain open.",
+        "Scientific admission and owner-device acceptance remain false. PR188 numerical ownership and existing scientific/source holds remain unchanged.",
+        "Rust CodeQL has eight missing-manifest semantic-analysis limits and macro diagnostics; zero findings does not establish exhaustive coverage.",
+        "The Colab package retains its distinct pending manual main preflight and receiving conditions; no closure is inferred here.",
+        "Read-only attestation verification reports snapshot_verified=false and write_authorized=false by design; it verifies the attestation and producer run, not downstream writes."
+      ],
+      "independent_reviewer": "rare_211_review",
+      "consolidated_receipt_sha256": "6c33843c0e12d9fa5dc6a3c0e9b95d52e09eb0892fd6a736404246a654763674",
+      "consolidated_receipt_bytes": 62780,
+      "observed_at_utc": "2026-12-11T00:04:11.639886+00:00"
+    }
+  },
+  "path_handoff": {
+    "path": "conductor/work-packages.json",
+    "from_package": "WP-ASSURANCE-01",
+    "to_package": "WP-VENOMICS-DESIGNS-01",
+    "writer": "root",
+    "other_assurance_reservations_preserved": true,
+    "assurance_status": "active",
+    "colab_status": "review",
+    "colab_remaining_paths": [
+      ".github/workflows/colab-qualification-preflight.yml",
+      "research/local-development.md",
+      "research/qualification/venomics-source-expansion-2026-12-11/receiving-reconciliation-2026-12-11.json",
+      "research/qualification/colab-resources-2026-12-11.json"
+    ],
+    "local_configuration_owner": {
+      "path": "_typos.toml",
+      "package": "WP-VENOMICS-DESIGNS-01",
+      "writer": "root"
+    },
+    "predecessor_receiving_verified": true,
+    "bounded_reservation_release_supported": true,
+    "canonical_change_is_current_candidate_only": true,
+    "current_package_receiving_asserted": false
+  },
+  "preservation": {
+    "source_changed_files": 33,
+    "source_changed_files_preserved_byte_for_byte": true,
+    "prior_dated_receipts_preserved": true,
+    "dependencies_sha256": "d8cae9741bc61fbee55f74a1c46befc09c3f1e35bf4ef884b44b1db6b71bfe75",
+    "dependencies_unchanged_from_current_base": true,
+    "colab_package_unchanged_from_current_base": true
+  },
+  "local_validation": {
+    "full_strict_baseline": {
+      "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py --deep",
+      "status": "failed",
+      "failed_checks": [
+        "rust-version",
+        "cargo-llvm-cov-version",
+        "cargo-audit-version",
+        "gitleaks-version",
+        "actionlint-version",
+        "contracts",
+        "workflow-lint",
+        "rust-format",
+        "rust-clippy",
+        "rust-test-debug",
+        "rust-test-release",
+        "rust-doctests",
+        "rust-docs",
+        "sesame-rust-format",
+        "sesame-rust-clippy",
+        "sesame-rust-test-debug",
+        "sesame-rust-test-release",
+        "sesame-rust-doctests",
+        "sesame-rust-docs",
+        "harness-tests",
+        "publisher-tests",
+        "limma-consumer-contract",
+        "rust-coverage",
+        "rust-advisories",
+        "rust-coverage-xml",
+        "sesame-rust-coverage",
+        "sesame-rust-advisories",
+        "sesame-rust-coverage-xml",
+        "sesame-rust-dependency-inventory",
+        "patch-coverage",
+        "rust-dependency-inventory",
+        "source-secrets",
+        "history-secrets",
+        "artifact-rust-lcov.info",
+        "artifact-rust-coverage.xml",
+        "artifact-sesame-rust-lcov.info",
+        "artifact-sesame-rust-coverage.xml"
+      ],
+      "receipt_sha256": "14833683d5f4e5c743c63e111d4e25a63a02fc2b08451fe0178615a349d83023",
+      "limitation": "The current environment lacks the required native toolchain and scanners. This outcome is retained as a failure and does not qualify the candidate."
+    },
+    "context_validation": {
+      "status": "passed",
+      "errors": [],
+      "engine_revision": "71a715290062489467f625d87ee887336133e411",
+      "engine_sha256": "ba01981263bf4aa628922dd8a6ed38fc277200697c5b13a73ee5aa9f63e60231",
+      "package_packet_deterministic": true,
+      "evidence_entries_verified": 4,
+      "local_links_json_and_69_milestone_graph_contracts": "passed",
+      "scientific_milestone_statuses_changed": false
+    },
+    "path_conflicts": {
+      "status": "passed",
+      "errors": [],
+      "changed_paths": 35,
+      "comparison_base": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+      "snapshot_open_prs": [
+        188,
+        212
+      ],
+      "snapshot_observed_at": "2026-12-10 23:55:43 UTC",
+      "all_changed_paths_have_one_declared_writer": true
+    },
+    "integrated_independent_review": {
+      "reviewer": "root",
+      "status": "passed",
+      "reviewed_prepared_tree": "b5f8afc5981a813a212a72329c0624fa749f76b6",
+      "source_head": "bb127583315d6b022d525f6d2c6a06608bdb0fae",
+      "receiving_base": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+      "scope": "The prepared two-file administrative overlay and unchanged author source; this review precedes final predecessor receiving fields and does not accept the future hosted candidate.",
+      "observations": [
+        "All 33 author source paths are byte-identical to the current source head.",
+        "Only WP-ASSURANCE-01 changes among prior package records; Colab and dependencies are exact.",
+        "All four package evidence hashes match the staged bytes.",
+        "There are no unstaged changes and git diff --check passes."
+      ]
+    },
+    "typos": {
+      "version": "1.36.2",
+      "binary_sha256": "96963a6469aaf4c23053ee122fa12d6a70877e9115c608377aa49465b14772f3",
+      "config_sha256": "5b5ce62b2a48c8d76e5bb14967f0e10ee6f35015b40f6739b4b5343518eea935",
+      "controlled_cases_passed": 8,
+      "tracked_paths_checked": 1239,
+      "tracked_scan_exit_code": 0,
+      "scoped_matching_paths": [
+        "research/qualification/venomics-designs-2026-12-11/t06/design-qualification.json",
+        "research/qualification/venomics-designs-2026-12-11/t06/execution-attempts.json"
+      ],
+      "limits": "Uppercase literal source keys pass only in the two declared filenames; lowercase variants, unrelated errors and other filenames still fail."
+    }
+  },
+  "candidate_acceptance": {
+    "status": "pending",
+    "actual_native_hook_replay": null,
+    "required_hosted_checks": null,
+    "receiving_main": null
+  },
+  "scientific_boundaries": {
+    "source_and_design_qualification_only": true,
+    "scientific_fit_run": false,
+    "n1_frozen": false,
+    "scientific_result_acceptance": false,
+    "source_contradictions_or_scientific_holds_cleared": false,
+    "independent_replication_claimed_for_shared_v02_joint_snakes": false,
+    "pr188_numerical_boundary_changed": false
+  },
+  "source_snapshot_observed_at": "2026-12-10 23:55:43 UTC",
+  "updated_at": "2026-12-11T00:05:40.100156+00:00"
+}
