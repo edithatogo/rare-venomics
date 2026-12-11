@@ -1,0 +1,292 @@
+{
+  "schema_version": 2,
+  "review_id": "VENOMICS-SOURCE-RELEASE-FINAL-INDEPENDENT-2026-12-11",
+  "candidate_revision": {
+    "base": "9a2fdc8c91ea3e9e141748a4011129e5a47a37ea",
+    "state": "working release candidate; exact final manifest and every selected payload verified",
+    "manifest_sha256": "faa829284cdb8ebf827429e869d35812d21d3281f16abe10f5196c7fbba79770"
+  },
+  "scope": "Final exact source-release manifest, source-specific rights/disclosure, all selected source and metadata bytes, and additional T06/Morbakka source-unit qualification. This review does not claim hosted execution/publication or admit new biological effects.",
+  "execution_mode": "actual_independent_agent_read_only_source_review_and_structural_QC",
+  "reviewers": [
+    {
+      "agent": "/root/review_sources",
+      "roles": [
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ],
+      "author_of_reviewed_author_files": false,
+      "prior_reviewer_receipts_in_manifest": "This reviewer authored earlier review receipts that are retained as evidence; their transport identity is rechecked, not presented as an independent review of the reviewer own conclusions.",
+      "model_identity": "GPT-6 Astra Pro as exposed in session; build/version not exposed",
+      "tools": "Full source hashing, primary XML/CSV/GenBank/workbook inspection, independent source-table reconstruction, rational design-rank checks, exact byte projection comparison and native publisher manifest validation"
+    }
+  ],
+  "findings": [
+    {
+      "id": "RF-001",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Every declared object matches the final exact manifest",
+      "observation": "Manifest faa829284cdb8ebf827429e869d35812d21d3281f16abe10f5196c7fbba79770 declares 164 objects and 411,526,609 bytes. All 91 external sources and all 73 metadata/snapshot objects were independently read in full and matched by byte length and SHA256. Native publisher manifest validation passes. The external URL set is exactly the previously reviewed 91-source selection.",
+      "interpretation": "This establishes the current prepared payload identities, not a hosted transfer or publication receipt.",
+      "recommended_action": "Use the exact candidate in ordinary trusted-source/Strict CI/publisher/readback gates; treat any changed payload as a new review identity.",
+      "status": "resolved",
+      "evidence": [
+        "source-release-manifest-checks.json"
+      ]
+    },
+    {
+      "id": "RF-002",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "eAtlas mandatory metadata, attribution and aggregate disclosure",
+      "observation": "The unchanged aggregate projection and byte-exact CP1252 accompanying metadata are declared objects. Metadata SHA256 remains c6faa30126644d587f2a7a9c418b5da67d88389b83a4450c148c2be74954fb0e. The complete mandatory acknowledgment/disclaimer matches the release NOTICE verbatim, including privacy/no-direct-marketing conditions. Public source event extracts, narratives, individual dates/coordinates and row fingerprints are not selected.",
+      "interpretation": "The original source/aggregate review conditions are satisfied by this exact package. Required public professional contact metadata is retained as part of the mandatory source metadata, not as a new clinical contact record.",
+      "recommended_action": "Keep required metadata and acknowledgment with derivative products and retain source-record rather than independent-person/event labels.",
+      "status": "resolved",
+      "evidence": [
+        "review.json",
+        "independent-checks.json",
+        "source-release-manifest-checks.json"
+      ]
+    },
+    {
+      "id": "RF-003",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "T06 platform contact minimisation and original/derived distinction",
+      "observation": "The initial four full GPL SOFT proposals carried contact headers. Final GPL22841/GPL31258/GPL33158/GPL36322 projections remove exactly 8/9/10/10 contact lines respectively. Independent reconstruction verifies every other byte, including all annotation table bytes, is unchanged. Provenance declares the transformation and both original/projection hashes. All 16 BioSample projections exactly match their selected source fields and omit account/contact/service fields; original response hashes remain explicit.",
+      "interpretation": "The accepted objects preserve scientific provenance without relabelling a minimised projection as an unchanged source response. GPL31258 remains the declared human-platform conflict; other mouse platforms are reference comparisons and are not silently substituted.",
+      "recommended_action": "Keep raw contact-bearing GPL responses and full BioSample JSON private; retain the explicit projection provenance.",
+      "status": "resolved",
+      "evidence": [
+        "t06-initial-source-inspection.json",
+        "t06-projection-checks.json"
+      ]
+    },
+    {
+      "id": "RF-004",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Small original source rights and exclusion of unqualified abstract material",
+      "observation": "Five additional exact T06 originals total 1,682,821 bytes: two primary article XMLs, a PLOS companion image PDF and two public run tables. Both XMLs explicitly identify CC BY 4.0; the PLOS supplement is source-linked to that article. Original and retained bytes match. The Elsevier abstract response, vendor catalogue, raw BioSample responses and complete contact-bearing GPL originals remain excluded. PRIDE/NCBI/MDPI/Chironex/Morbakka source-specific conditions and license:other remain visible.",
+      "interpretation": "NCBI molecular-data terms do not license an Elsevier abstract or give all included material a blanket Creative Commons licence.",
+      "recommended_action": "Retain object-specific rights and the final NOTICE; do not import excluded reference material into future public source releases without its own review.",
+      "status": "resolved",
+      "evidence": [
+        "t06-projection-checks.json",
+        "source-release-manifest-checks.json"
+      ]
+    },
+    {
+      "id": "RF-005",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "GSE248215 platform, scale and control gap",
+      "observation": "Independent workbook/GEO reconstruction confirms 760 endogenous mouse-panel features, ten internal references, and all 15,200 raw values identical. All 15,200 normalised values agree with the log2-normalised source sheet within 4.998101488240536e-9. The ten trailing empty GEO padding fields and repeated AB assay-label annotation are excluded from the 20-assay measurement rectangle. Two control columns remain versus 21 reported blocks; 200 housekeeping values do not identify the selected five normalisers or their own explicit scale.",
+      "interpretation": "The processed export is already on a log2 scale. Source agreement does not reconstruct normalisation, explain the third control or establish independent animal/cartridge units.",
+      "recommended_action": "Keep new biological contrasts held pending the original animal/control/normaliser/batch evidence; no second logarithm or invented control is warranted.",
+      "status": "resolved",
+      "evidence": [
+        "t06-independent-curation-checks.json"
+      ]
+    },
+    {
+      "id": "RF-006",
+      "role_id": "R02",
+      "severity": "observation",
+      "claim_or_check": "GSE334138 library mapping and group/date design",
+      "observation": "All 16 GEO/ENA/SRA/BioSample crosswalks match, including the count-matrix axis. Independent full-table QC confirms 51,826 unique feature rows, 16 assay columns, nonnegative integer counts and 19,621 all-zero rows. Subject/sex fields remain blank; structured BioSample collection dates are missing. Rational row reduction independently gives rank 4 for six group/date columns and non-estimable exposure-control contrasts. C12-minus-C6 is algebraically estimable only as a library contrast.",
+      "interpretation": "Separate accessions are library identities, not proof of independent animals or a selection/pooling map. A perfectly aliased date cannot be repaired by statistical adjustment. Protocol/pipeline and biological-unit questions remain unresolved.",
+      "recommended_action": "Retain the held contrast status and avoid new animal-level or causal response estimates from these metadata alone.",
+      "status": "resolved",
+      "evidence": [
+        "t06-independent-curation-checks.json"
+      ]
+    },
+    {
+      "id": "RF-007",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Additional Morbakka exact record versions and biological unit",
+      "observation": "The 48,404-byte GenBank snapshot matches original SHA256 9b4a0c25aca59334f65aa9d032dac6aaa5dd539e6332264280ad5ab8e3cd3910. All eight record lengths match their source sequence lengths. The qualification preserves one reported DNA-animal context, conflicting voucher/date/collector fields, partial PV987728.2 and PV987729.2 length 2,083 bp versus article Table 1 length 702 bp. Current records total 17,989 bp versus table total 16,608 bp. Minimal BioSample provenance matches exact source fields; the CC BY-NC article and full BioSample XML are not selected.",
+      "interpretation": "Eight chromosomes are not eight animals; these records establish no individual linkage to the older Japanese reference, venom specimens or patients. The length discrepancy remains unexplained.",
+      "recommended_action": "Preserve both source descriptions and exact accession versions; hold additional sequence/animal comparisons until identity/version questions are resolved.",
+      "status": "resolved",
+      "evidence": [
+        "mitogenome-source-checks.json",
+        "source-release-manifest-checks.json"
+      ]
+    },
+    {
+      "id": "RF-008",
+      "role_id": "R02",
+      "severity": "observation",
+      "claim_or_check": "Final Australian aggregate wording",
+      "observation": "The final administrative addendum explicitly treats Y37.61 as the official page source literal, not independently validated ICD-10-AM. Z50 remains an additional diagnosis and the 2,173/2,292 external-cause selectors remain distinct. No earlier frozen count, analysis endpoint or denominator was silently replaced.",
+      "interpretation": "The display correction clarifies evidence provenance while retaining the original unresolved administrative/code issues.",
+      "recommended_action": "Retain source-specific index-case labels and do not infer a clinical venom-toxicity definition from administrative categories.",
+      "status": "resolved",
+      "evidence": [
+        "review.json",
+        "source-release-manifest-checks.json"
+      ]
+    },
+    {
+      "id": "RF-009",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Receiving version and provenance boundaries",
+      "observation": "The original 12,878-byte root dataset card is an exact prefix of the proposed card; replacement is guarded by its original size/SHA256. The reviewed runner, publisher, verifier and test bytes remain unchanged from their independent receipts. The final review is excluded from the manifest it binds, avoiding a circular hash. Legacy source_repository naming is explicitly disclosed with the actual implementation repository.",
+      "interpretation": "This candidate preserves historical records and separates current operational trust from frozen analysis identities. Publication completion still needs actual trusted-source execution and immutable remote readback.",
+      "recommended_action": "Preserve exact historical pins and the reviewed candidate; publish this final review with a later evidence release if desired.",
+      "status": "resolved",
+      "evidence": [
+        "publisher-extension-review.json",
+        "execution-review.json",
+        "source-release-manifest-checks.json"
+      ]
+    }
+  ],
+  "decision": "accepted_for_exact_source_release",
+  "decision_scope": "Exact reviewed 164-object source-release candidate only. Ordinary receiving-source/Strict CI/actual publisher/readback gates remain; no new biological effect or unreviewed source is admitted.",
+  "reviewed_file_identities": {
+    "research/releases/2026-12-11-venomics-curation/manifest.json": {
+      "size_bytes": 131843,
+      "sha256": "faa829284cdb8ebf827429e869d35812d21d3281f16abe10f5196c7fbba79770"
+    },
+    "research/releases/2026-12-11-venomics-curation/NOTICE.md": {
+      "size_bytes": 7456,
+      "sha256": "cf7fb7f31b84973fec00f09d2fa7578d49a59987a66938711fb625bfb08b148a"
+    },
+    "research/releases/2026-12-11-venomics-curation/packaging.json": {
+      "size_bytes": 1348,
+      "sha256": "d89229731588340769f19e9d4f09a543d8b3e7c3cdb760baa315c618f8eb235c"
+    },
+    "research/releases/2026-12-11-venomics-curation/dataset-card.md": {
+      "size_bytes": 15378,
+      "sha256": "18b00bc27a0aecb73c39e2cdcaff2d6d21b29a20eb88c8fbf1e7de7f8e6839ee"
+    },
+    "research/qualification/venomics-curation-2026-12-11/README.md": {
+      "size_bytes": 14997,
+      "sha256": "e46487ec13bd801dd2b2d0d155d38b3489af24216f4ebfb65060a9cf38e3da33"
+    },
+    "research/qualification/venomics-curation-2026-12-11/v01/administrative-unit-addendum.md": {
+      "size_bytes": 7957,
+      "sha256": "fc778f803edad1ede29718519672b8773bcfcb2017cd89939d350d69669b1340"
+    },
+    "research/qualification/venomics-curation-2026-12-11/t06/README.md": {
+      "size_bytes": 5814,
+      "sha256": "f50e58285dafb6115c438665a49ba9be28a8122a81f99aa5537192cb4d4ddf7b"
+    }
+  },
+  "evidence": [
+    {
+      "path": "source-release-manifest-checks.json",
+      "size_bytes": 48493,
+      "sha256": "5c2e2d90255a6dc2f20899e017ec4ec216a14e091791f65dbe11f9514fe259ed"
+    },
+    {
+      "path": "t06-independent-curation-checks.json",
+      "size_bytes": 3926,
+      "sha256": "6bee92d0d1050c960f847468a2657c0a7592fa449b3782f77496637d7651c295"
+    },
+    {
+      "path": "t06-projection-checks.json",
+      "size_bytes": 3341,
+      "sha256": "ab456f320c8dfd064ebdad0e78c7304c5b2b49f2bdf7f52063eb3d7422404b9a"
+    },
+    {
+      "path": "mitogenome-source-checks.json",
+      "size_bytes": 5025,
+      "sha256": "469e0bd0c50d65612e454bf9e82697f7018fb51eb58bfce635f0e2561a089fd3"
+    },
+    {
+      "path": "review.json",
+      "size_bytes": 11714,
+      "sha256": "149079a2010eef2f7d5fd20166d3dd52dbc4dfd898fbd89202b16e756440780f"
+    },
+    {
+      "path": "independent-checks.json",
+      "size_bytes": 20826,
+      "sha256": "e4ea3c8c57b454c4c2ea300f9c478eee57c4056ae0a7c862a13398362690f384"
+    },
+    {
+      "path": "publisher-extension-review.json",
+      "size_bytes": 10377,
+      "sha256": "f447be13fa87f2c38fd20e297e412fc1c1e5ec758a07947c0db53779bf083c2b"
+    },
+    {
+      "path": "publisher-extension-checks.json",
+      "size_bytes": 11226,
+      "sha256": "9003d4d68228ecb757135e5a63fcdb8125425da36040aa12fb9fdc0b65402d29"
+    },
+    {
+      "path": "publisher-verification.json",
+      "size_bytes": 1037,
+      "sha256": "a3926e83ed1c6d0c2047d29b7f27bda4a4427ebb44b7b7e58345cfd23ee187a7"
+    },
+    {
+      "path": "execution-review.json",
+      "size_bytes": 13132,
+      "sha256": "ae25b694697029a45b9aaa75071e59fbff9fa95ddaa24b4a6a98ae11927bfbd8"
+    }
+  ],
+  "adversarial_findings": [
+    {
+      "challenge": "A successful request or an original-looking filename could conceal truncated/challenge content or altered snapshots",
+      "actual_test": "Full byte-length/SHA256 checks for every selected object, source CRC checks and exact snapshot equality",
+      "outcome": "All selected bytes match; known truncated/HTML attempts stay excluded."
+    },
+    {
+      "challenge": "Minimised platform files could silently change annotation or be called unchanged originals",
+      "actual_test": "Reconstruct each file by removing only complete contact lines and compare all remaining bytes plus table bytes",
+      "outcome": "Exactly 37 contact lines removed across four files; scientific bytes and explicit derived labels verified."
+    },
+    {
+      "challenge": "Administrative selectors, library accessions or chromosomes could inflate the biological denominator",
+      "actual_test": "Original source definitions, exact 16-way archive crosswalk and one-DNA-context/eight-record inspection",
+      "outcome": "Source-specific denominators and unresolved mappings are preserved; extra independent people/animals are not inferred."
+    },
+    {
+      "challenge": "Additional source metadata could resolve the mouse control or date-confounding questions",
+      "actual_test": "All source workbook/GEO measurement cells and rational group/date rank comparison",
+      "outcome": "Source/scale agreement strengthens provenance; the control gap and non-estimable exposure-control designs remain."
+    },
+    {
+      "challenge": "Public retention could drop required eAtlas terms or carry private clinical/contact responses",
+      "actual_test": "Manifest membership, exact required metadata/NOTICE acknowledgment, projection comparison and excluded-path checks",
+      "outcome": "Required metadata included; private eAtlas rows, contact-bearing raw metadata and unqualified abstract/vendor content excluded."
+    }
+  ],
+  "strongest_alternative_explanation": "The remaining apparent clinical, animal or response differences may reflect source versions, administrative selectors, technical searches, tissue mixture, pooling or perfectly confounded processing/collection structures. Additional deposited bytes alone cannot establish independent biological units or causal effects. A correct local release also does not establish a completed hosted publication.",
+  "attempted_falsification": {
+    "executed": [
+      "All 164 full-byte identities and native manifest validation",
+      "All 91 static URL/source identities",
+      "Exact eAtlas required metadata and NOTICE acknowledgment",
+      "Four complete GPL projection reconstructions and 16 BioSample source comparisons",
+      "Independent 15,200 raw and 15,200 normalised mouse-source comparisons",
+      "Independent 16-library identity/count-matrix and rational design-rank reconstruction",
+      "Eight exact GenBank version/length records and article/BioSample discrepancy review",
+      "Exact root-card preimage and reviewed-code hash rechecks"
+    ],
+    "not_executed": [
+      "No new effect fitting, sequence functional analysis or biological experiment",
+      "No author/custodian message",
+      "No new source expansion",
+      "No hosted run, Hub write or immutable remote publication readback"
+    ]
+  },
+  "limitations": [
+    "This acceptance binds a working candidate by exact hashes; final receiving commit/Strict CI and actual remote readback have not yet been observed.",
+    "Scientific VIT consumer mathematics, N0/N1 freeze and results need their separate independent scientific and execution reviews.",
+    "Previously stated source gaps remain: original 2017 workbook, validated five-animal abundance export, captive Control definition, mouse control/animal/batch details, source protocol conflicts and Morbakka aliases/versions.",
+    "No institutional clinical-data approval, controlled-source permission or unrestricted redistribution right is inferred from public molecular-data availability.",
+    "Reviewer diagnostic scripts initially required explicit handling of ten all-empty normalised-export padding fields and the count matrix blank feature-key header; final checks validate those structures before comparison. No author-data defect was inferred from those parser assumptions."
+  ],
+  "decision_impact": "No unresolved source identity, disclosure or redistribution block remains for the exact declared package. Proceed through already authorised trusted publication and readback gates. Preserve the source-specific holds on unsupported analyses; no further source expansion or user confirmation is required by this review.",
+  "reviewed_at_utc": "2026-12-11T11:36:02.160147+00:00"
+}

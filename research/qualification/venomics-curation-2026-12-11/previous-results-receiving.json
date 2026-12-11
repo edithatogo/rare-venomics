@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "record_type": "work_package_receiving_reconciliation",
+  "package_id": "WP-VENOMICS-RESULTS-01",
+  "status": "accepted_and_received",
+  "observed_at_utc": "2026-12-11T10:34:28.808361+00:00",
+  "scope": "Reconcile only the completed bounded first-results package at the start of this substantive source-curation and paired-benchmark package. Frozen scientific records remain unchanged.",
+  "merged_pr": {
+    "number": 216,
+    "merged": true,
+    "merged_at": "2026-12-11T03:04:58Z",
+    "merge_commit_sha": "9a2fdc8c91ea3e9e141748a4011129e5a47a37ea",
+    "head": "df88aed3397867a6f292282a65027502d1d5de3c",
+    "base": "17750903c36273f475dd6110828d04b346dcd98e",
+    "url": "https://github.com/edithatogo/rare-venomics/pull/216"
+  },
+  "receiving": {
+    "commit": "9a2fdc8c91ea3e9e141748a4011129e5a47a37ea",
+    "tree": "94825ccd0636cbe5b6d712db986281f2eb86ff86",
+    "source_tree_sha256": "2a7d36ecf6353fe5abefccc86f23239b854a934687f50745f07cbf77420a706f",
+    "strict_run_id": 48703091716,
+    "strict_conclusion": "success",
+    "strict_run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48703091716",
+    "retained_full_checks": 44,
+    "receipt_sha256": "7d824e1c1a3c24ccbb19abd6cbba9b0a63a393731066a2c39590061328e587a4",
+    "verification_basis": "Fresh merged PR, main tree, completed receiving run and previously accepted actual44-check artifact bound in PR216; no new rerun claimed."
+  },
+  "publication": {
+    "run_id": 48703091741,
+    "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48703091741",
+    "artifact_id": 16483465128,
+    "artifact_size_bytes": 98648,
+    "artifact_sha256": "8c689ff5d2743f19232255124ad6636e095865cc75f18b1f421caf8b1a7dd8ce",
+    "actual_artifact_redownload_verified": true,
+    "actual_receipt_sha256": "777815434453e041ba294685e50090544c2be8c620b61d746d9ef742be86632f",
+    "source_revision": "9a2fdc8c91ea3e9e141748a4011129e5a47a37ea",
+    "hub_revision": "818bc2bee80a0619b8d4659830e5cdb9d0ea7e00",
+    "manifest_sha256": "6fd1a0825985e16a644ab398bc7fbd113925d84df48ea23b9157582fd390679d",
+    "status": "published_verified",
+    "objects": 25,
+    "bytes": 6270823,
+    "verification_methods": {
+      "download_sha256": 22,
+      "lfs_sha256": 3
+    },
+    "verification_basis": "Actual retained publisher artifact downloaded and hash-verified this turn; earlier independent remote readback remains in PR216. No repeated binary downloads or new publication claimed."
+  },
+  "ownership": "Release every reservation from the accepted first-results package. Assign the four shared integration files serially to WP-VENOMICS-CURATION-02. Preserve all active assurance paths and PR188.",
+  "scientific_limits": "Selected first results remain complete; eAtlas historical originals, unresolved specimen/control/batch contexts, later methods and germline susceptibility remain open."
+}

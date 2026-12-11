@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "source_title": "AIHW Contact with animals, Types of injuries, Table8",
+  "source_url": "https://www.aihw.gov.au/reports/injury/contact-with-animals/contents/types-of-injuries",
+  "source_web_reference": "turn147215272view3",
+  "source_retrieved_on": "2026-12-11",
+  "source_page_last_updated": "2024-03-13",
+  "capture_method": "Manual structured transcription from official webpage text retrieved by search/open; original HTTP HTML retrieval returned403. No origin-byte hash claimed.",
+  "table_title": "Number of injury hospitalisations with a principal diagnosis of toxic effect of contact with venomous animals,2021-22",
+  "columns": {
+    "A": "Contact with animals: external cause in report scope",
+    "B": "Other external cause: excluded from main report scope",
+    "total": "A+B"
+  },
+  "rows": [
+    {
+      "principal_diagnosis": "Venom of other arthropods",
+      "code_as_printed": "T63.4",
+      "A": 1595,
+      "B": 28,
+      "total": 1623
+    },
+    {
+      "principal_diagnosis": "Venom of spider",
+      "code_as_printed": "T63.3",
+      "A": 341,
+      "B": 0,
+      "total": 341
+    },
+    {
+      "principal_diagnosis": "Snake venom",
+      "code_as_printed": "T63.0",
+      "A": 167,
+      "B": 1,
+      "total": 168
+    },
+    {
+      "principal_diagnosis": "Toxic effect of contact with fish or other marine animals",
+      "code_as_printed": "T63.5 or T63.66",
+      "A": 167,
+      "B": 40,
+      "total": 207
+    },
+    {
+      "principal_diagnosis": "Other or unspecified venomous animals,other reptiles or scorpions",
+      "code_as_printed": "T63.8,T63.1,T63.2 or T63.9",
+      "A": 22,
+      "B": 12,
+      "total": 34
+    }
+  ],
+  "source_total": {
+    "A": 2292,
+    "B": 81,
+    "total": 2373
+  },
+  "validation": {
+    "sum_A": 2292,
+    "sum_B": 81,
+    "sum_total": 2373,
+    "row_totals_equal_A_plus_B": true
+  },
+  "source_scope_limit": "T63 principal-diagnosis table across report-scope animal external causes, not equal by definition to workbook Table9's poisoning/toxic-effect category restricted to venomous-animal external causes.",
+  "literal_code_policy": "Codes retained as printed, including T63.66; no inferred typo correction.",
+  "rights_status": "Published aggregate candidate for parent rights/provenance review; existing AIHW table-only source boundary remains. No microdata.",
+  "scientific_analysis": false,
+  "publicly_uploaded": false
+}

@@ -215,6 +215,31 @@ class Contracts(unittest.TestCase):
             with self.subTest(unselected=unselected), self.assertRaises(publisher.ReleaseError):
                 publisher.validate_external_source(unselected)
 
+    def test_venomics_curation_sources_reject_adjacent_unreviewed_urls(self):
+        urls = [
+            url
+            for url in publisher.REVIEWED_DATA_SOURCES
+            if "/PXD043541/" in url
+            or ("/geo/samples/" in url and url.endswith(".CEL.gz"))
+            or "biomolecules-14-00278-s001.zip" in url
+        ]
+        self.assertEqual(len(urls), 91)
+        for url in urls:
+            publisher.validate_external_source(url)
+            for changed in (
+                url + ".unreviewed",
+                url + "?unreviewed=1",
+                url.replace("https://", "http://", 1),
+            ):
+                with self.subTest(source=changed), self.assertRaises(publisher.ReleaseError):
+                    publisher.validate_external_source(changed)
+        for unselected in (
+            "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/07/PXD043541/ATX_F24_5xdil_Rep03_Run_01.raw",
+            "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438963/suppl/unreviewed.CEL.gz",
+        ):
+            with self.assertRaises(publisher.ReleaseError):
+                publisher.validate_external_source(unselected)
+
     def test_dry_run_generates_exact_manifest_and_deterministic_provenance(self):
         body = json.dumps(self.manifest).encode()
         payloads = publisher.prepare(self.manifest, body, self.root, self.root, False, None)

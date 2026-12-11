@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "source_audit_sha256": "1a02a7ad18b1c5c7ded2e72178274cb167b5b8f14cccdcbc1fbce47baa0450ed",
+  "paired_design": {
+    "rows": 22,
+    "columns": 12,
+    "rank": 12,
+    "residual_df": 10,
+    "visit_estimable": true
+  },
+  "with_observed_scan_day": {
+    "rows": 22,
+    "columns": 13,
+    "rank": 12,
+    "residual_df": 10,
+    "visit_estimable": true,
+    "scan_day_nested_in_person": true
+  },
+  "with_hypothetical_visit_aligned_batch": {
+    "rows": 22,
+    "columns": 13,
+    "rank": 12,
+    "visit_estimable": false,
+    "hypothetical_not_observed": true
+  },
+  "scan_order": {
+    "same_day_pairs": 11,
+    "post_earlier": 9,
+    "post_later": 2,
+    "signed_post_minus_prior_minutes_minimum": -25.783333333333335,
+    "signed_post_minus_prior_minutes_maximum": 6.483333333333333
+  },
+  "paired_original_day_counts": {
+    "2015-01-22": 5,
+    "2015-01-29": 6
+  },
+  "blood_cell_composition": {
+    "paired_assays_with_value": 0,
+    "other_assays_with_value": 24,
+    "missingness_literal": "NA"
+  },
+  "annotation": {
+    "source_sha256": "69a6d757658fccbfbb6e601fac99be85b658cd1af5db7307fad5d87cadc066ef",
+    "source_features": 18487,
+    "exact_ID_matches": 18487,
+    "distinct_source_Entrez_identifiers": 18487,
+    "reannotation_performed": false
+  },
+  "real_expression_effects_run": false,
+  "method": "independent exact Fraction Gauss-Jordan ranks; raw Calvin parent header parser; no author parser/rank code used"
+}

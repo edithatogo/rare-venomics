@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/review_sources",
+  "GPL_projection_checks": [
+    {
+      "accession": "GPL22841",
+      "source_role": "Declared GSE92866 BrainArray Entrez20 platform",
+      "removed_contact_lines": 8,
+      "every_other_byte_unchanged": true,
+      "original_sha256": "69a6d757658fccbfbb6e601fac99be85b658cd1af5db7307fad5d87cadc066ef",
+      "projection_sha256": "0ea637f7a27e577c9e5704f4dfc36804914e8aaa0b1dd8d2278787ab75988398"
+    },
+    {
+      "accession": "GPL31258",
+      "source_role": "Declared GSE248215 human panel; retained source conflict with actual mouse study panel",
+      "removed_contact_lines": 9,
+      "every_other_byte_unchanged": true,
+      "original_sha256": "53850e9a7a5f5a17e0653f07836af8c947b319ca6ec221a48a92c92ec4033ee9",
+      "projection_sha256": "16800e53faa580fcc3f57815d8e27387604f4c81786c150f8f49654a8d917257"
+    },
+    {
+      "accession": "GPL33158",
+      "source_role": "Mouse-panel reference comparison; not silently substituted for declared study platform",
+      "removed_contact_lines": 10,
+      "every_other_byte_unchanged": true,
+      "original_sha256": "cd3457a14b6664729f37e1164b635c46c50b3774dab4cf62009d3b77487c8688",
+      "projection_sha256": "0c84c3c147f91c4b47529380fbd8225323180f7a8d01db6886de4b1cbda8190c"
+    },
+    {
+      "accession": "GPL36322",
+      "source_role": "Mouse-panel reference comparison; not silently substituted for declared study platform",
+      "removed_contact_lines": 10,
+      "every_other_byte_unchanged": true,
+      "original_sha256": "ea0a069d4696fa301d2aeb965e8c68a48a37827a4a666c6e93aa5125818b6657",
+      "projection_sha256": "e35354eff9174e180af682f511095fc5b67904e35f785fa199604801b483af81"
+    }
+  ],
+  "BioSample_selected_fields_match_all_16_originals": true,
+  "BioSample_contacts_service_accounts_and_technical_fields_removed": true,
+  "source_original_snapshots": [
+    {
+      "name": "GSE334138-paper.xml",
+      "bytes": 116471,
+      "sha256": "53568e4f395d8bc050914bc1f4a03a9a560e30c241f66d55c79ecd6018545e39",
+      "exact_original_bytes": true,
+      "license_attributes": [
+        {
+          "{http://www.w3.org/1999/xlink}href": "http://creativecommons.org/licenses/by/4.0/",
+          "{http://www.w3.org/1999/xlink}type": "simple"
+        }
+      ],
+      "CC_BY_4_0": true
+    },
+    {
+      "name": "GSE334138-raw-images.pdf",
+      "bytes": 1412842,
+      "sha256": "f45ab9ab6570843bf54a93218c0de87b3efad7fb8748a33f240a8bc0c6aea78e",
+      "exact_original_bytes": true
+    },
+    {
+      "name": "GSE334138-runs.tsv",
+      "bytes": 6830,
+      "sha256": "f1b1621e086260ad2ab1639b62defea2bc040505226baf2b98034b6f6a1b7667",
+      "exact_original_bytes": true
+    },
+    {
+      "name": "GSE334138-sra-runinfo.csv",
+      "bytes": 9736,
+      "sha256": "eb18bdc2f44f31672d62c5fbe01a0e4b600cf2a962f20981eb46c5f86d0050ca",
+      "exact_original_bytes": true
+    },
+    {
+      "name": "PMC10967929.xml",
+      "bytes": 136942,
+      "sha256": "6d90f8726e6a9b71e05443b2b7227bc22a7965efadce48148ef46f7af6a40cf3",
+      "exact_original_bytes": true,
+      "license_attributes": [
+        {}
+      ],
+      "CC_BY_4_0": true
+    }
+  ],
+  "small_original_count": 5,
+  "small_original_bytes": 1682821,
+  "unneeded_private_paths_and_signed_transport_links_absent": true,
+  "no_effects_executed": true
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/review_sources",
+  "initial_failure": {
+    "tests": 116,
+    "failures": 4,
+    "errors": 22,
+    "cause": "Active operational publisher whole-file hash had not yet been updated; initial failure preserved privately.",
+    "record": "publisher-initial-validation.json"
+  },
+  "repair": "Only the active REVIEWED_PUBLISHER_SHA256 value advanced; historical BASELINE_PUBLISHER_SHA256 and historical first-results freeze unchanged.",
+  "actual_validation": {
+    "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python -m unittest discover -s tools/hf-release/tests -q",
+    "chunk_id": "f30623",
+    "wall_time_seconds": 3.859825122,
+    "exit_code": 0,
+    "original_token_count": 56,
+    "output": "WARN `pyproject.toml` does not contain a `project` table: /workspace/scratch/69160ffc2ae8/rare-venomics-next/pyproject.toml\n----------------------------------------------------------------------\nRan 116 tests in 3.551s\n\nOK\n"
+  },
+  "publication_performed": false
+}

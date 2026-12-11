@@ -1,0 +1,96 @@
+{
+  "study": "GSE334138",
+  "libraries": 16,
+  "distinct_GSMs": 16,
+  "distinct_biosamples": 16,
+  "distinct_experiments": 16,
+  "distinct_runs": 16,
+  "GEO_ENA_SRA_BioSample_identity_crosswalk": "all sixteen exact matches",
+  "source_column_axis_matches": true,
+  "count_matrix_qc": {
+    "features": 51826,
+    "assays": 16,
+    "unique_feature_keys": 51826,
+    "secondary_annotation_distinct": 0,
+    "secondary_annotation_na": 0,
+    "fractional_values": 0,
+    "negative_values": 0,
+    "nonfinite_values": 0,
+    "nonnegative_scale_required": true,
+    "all_zero_feature_rows": 19621,
+    "blank_trailing_columns": 0,
+    "sum_min": "29069098",
+    "sum_max": "54344765",
+    "encoding": "utf-8",
+    "lossless_encoding_round_trip": true
+  },
+  "groups": {
+    "C12": 4,
+    "C24": 4,
+    "C6": 4,
+    "control": 4
+  },
+  "collection_date_by_group": {
+    "C12": {
+      "2025-06-25": 4
+    },
+    "C24": {
+      "2025-06-26": 4
+    },
+    "C6": {
+      "2025-06-25": 4
+    },
+    "control": {
+      "2025-06-28": 4
+    }
+  },
+  "group_plus_date_model": {
+    "rows": 16,
+    "columns": 6,
+    "rank": 4,
+    "residual_df": 12,
+    "full_column_rank": false,
+    "contrasts_estimable": {
+      "C12_minus_control": false,
+      "C24_minus_control": false,
+      "C6_minus_control": false,
+      "C12_minus_C6": true
+    }
+  },
+  "all_archive_libraries_paired_RNAseq_cDNA": true,
+  "average_bases_per_pair": [
+    300.0
+  ],
+  "all_sra_subject_ID_and_sex_blank": true,
+  "all_BioSample_structured_collection_date_missing": true,
+  "BioSample_characteristic_field_coverage": {
+    "External Id": 16,
+    "INSDC center name": 16,
+    "INSDC first public": 16,
+    "INSDC last update": 16,
+    "INSDC secondary accession": 16,
+    "INSDC status": 16,
+    "NCBI submission model": 16,
+    "NCBI submission package": 16,
+    "SRA accession": 16,
+    "collection_date": 16,
+    "geo_loc_name": 16,
+    "organism": 16,
+    "source_name": 16,
+    "tissue": 16,
+    "title": 16,
+    "treatment": 16
+  },
+  "raw_fastq_objects_advertised": 32,
+  "raw_fastq_bytes_advertised": 59834525801,
+  "raw_fastq_acquired": false,
+  "interpretations": [
+    "Distinct BioSamples and runs establish deposited library identity, not a one-animal-per-library mapping.",
+    "Paper reports ten animals per group; no selection/exclusion/pooling map is supplied in the inspected sixteen BioSample records.",
+    "Paired reads with 300 bases per pair corroborate paired150 sequencing length, but cDNA selection does not distinguish the GEO small-RNA preparation wording from article poly-A mRNA wording.",
+    "GEO reports CLC11.0.1 while paper reports HISAT2/featureCounts; pipeline provenance remains unresolved.",
+    "Exposure-control contrasts are not identifiable after recorded collection-date adjustment; no batch correction can resolve perfect aliasing.",
+    "C12-minus-C6 is algebraically estimable after date adjustment but remains a library-level contrast with unresolved biological units and time-of-day differences. It is not admitted for new effects."
+  ],
+  "expression_effects_calculated": false
+}

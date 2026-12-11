@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "base_revision": "9a2fdc8c91ea3e9e141748a4011129e5a47a37ea",
+  "catalogue_snapshots": [
+    {
+      "file": "original-metadata.xml",
+      "source_url": "https://catalogue.eatlas.org.au/geonetwork/srv/api/records/09311b48-e6f1-484f-945b-8a5b5bfba232/formatters/xml",
+      "size_bytes": 64412,
+      "sha256": "657665c2b10871bdafb9f11b66db85daf782a496595645dd89303967f820d0ff",
+      "role": "Original catalogue metadata, not clinical event rows or historical workbook bytes",
+      "redistribution_basis": "Source metadata CC BY3.0 AU; exact accompanying metadata and required acknowledgement retained."
+    },
+    {
+      "file": "expanded-metadata.xml",
+      "source_url": "https://catalogue.eatlas.org.au/geonetwork/srv/api/records/16904861-53e6-4123-a7bb-781f2429629f/formatters/xml",
+      "size_bytes": 66498,
+      "sha256": "d728d687a88c44abfe84d1458834fd46a4d8f9b1df657cb10343138089f066e7",
+      "role": "Original catalogue metadata, not clinical event rows or historical workbook bytes",
+      "redistribution_basis": "Source metadata CC BY3.0 AU; exact accompanying metadata and required acknowledgement retained."
+    }
+  ],
+  "existing_sources_reverified": {
+    "expanded_zip": {
+      "bytes": 1391675,
+      "sha256": "0e6964eebcf4afe5296ddf1afdff60a7ea314d11065a71a3f51f40a34b469515"
+    },
+    "historical_service_csv": {
+      "bytes": 137849,
+      "sha256": "1434a0b6c68b4295b0787624c30bf3bc7381a31f0a7de916461b1b4d36a26946"
+    },
+    "AVIP_JATS": {
+      "bytes": 113065,
+      "sha256": "da0f0b3b7161946b0a98aed4bc99163d665de636d70d1a0cb153a2c71ce48dbd"
+    }
+  },
+  "original_workbook": "eAtlas_extract_event_20171018.xlsx remains unrecovered; current historical catalogue points to expanded2018 archive with no workbook member. The original and expanded datasets must not be summed.",
+  "private_only": [
+    "Expanded event archive",
+    "Historical service event projection",
+    "Detailed private structured-QC outputs",
+    "Project final report pending whole-object third-party cover-image rights assessment"
+  ],
+  "failed_access": [
+    "Current24November2026 AIHW supplementary and machine-readable workbooks: ordinary HTTPS403",
+    "Older Contact with animals PDF: ordinary HTTPS403",
+    "RDA historical catalogue: ordinary HTTPS403"
+  ],
+  "corrections": "See administrative-unit-addendum.md and exact published Table8 cells. Neither frozen result values nor N1 were changed.",
+  "no_external_contact": true
+}

@@ -1,0 +1,195 @@
+{
+  "schema_version": 2,
+  "review_id": "VENOMICS-PUBLISHER-EXTENSION-INDEPENDENT-2026-12-11",
+  "candidate_revision": {
+    "base": "9a2fdc8c91ea3e9e141748a4011129e5a47a37ea",
+    "state": "working candidate; exact code identities below"
+  },
+  "scope": "Additive 91-URL static source allowlist, its rejection regression, and the one-value active operational verifier pin repair. Final release manifest and hosted publication remain outside this receipt.",
+  "execution_mode": "actual_independent_agent_read_only_review_and_synthetic_regressions",
+  "reviewers": [
+    {
+      "agent": "/root/review_sources",
+      "roles": [
+        "R05",
+        "R06"
+      ],
+      "author_of_reviewed_files": false,
+      "model_identity": "GPT-6 Astra Pro as exposed in session; build/version not exposed",
+      "tools": "Full diff and independent AST comparison, 116-test suite, 728 independent URL-rejection challenges, original source size/hash/format checks"
+    }
+  ],
+  "findings": [
+    {
+      "id": "RP-001",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "No downloader, credential or permission expansion",
+      "observation": "The complete publisher AST is unchanged after replacing the REVIEWED_DATA_SOURCES literal value with a neutral marker. All 102 previous URLs remain and exactly 91 reviewed static URLs are added. No wildcard host/path, command, downloader, upload or authentication logic changes.",
+      "interpretation": "This extends a closed source list and does not create a generic source-fetch route.",
+      "recommended_action": "Bind the final reviewed publisher bytes in the new VIT freeze and retain the closed URL checks.",
+      "status": "resolved",
+      "evidence": [
+        "publisher-extension-checks.json"
+      ]
+    },
+    {
+      "id": "RP-002",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Exact source set and immutable local source identities",
+      "observation": "The new URL set exactly matches 31 independently verified PXD043541 static originals, 59 complete GSE92866 CEL files and one publisher supplement ZIP. Total static source size is 408,300,158 bytes. The CEL URLs also match all 59 original sample-metadata file URLs.",
+      "interpretation": "Raw molecular sources are retained as source records; 59 CEL files do not establish 59 independent people, and 30 PRIDE search files do not establish 30 animals or validated abundance estimates.",
+      "recommended_action": "Use the exact reviewed sizes/hashes in the forthcoming release manifest and retain source/unit distinctions.",
+      "status": "resolved",
+      "evidence": [
+        "independent-checks.json",
+        "publisher-t06-source-precheck.json",
+        "publisher-extension-checks.json"
+      ]
+    },
+    {
+      "id": "RP-003",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Adjacent source URLs remain rejected",
+      "observation": "Every new exact URL validates. Independent challenges reject all 728 variants across HTTP scheme, query, fragment, sibling filename, explicit port, userinfo, wrong host and noncanonical path. The author regression independently covers the 91 additions and unselected raw/sibling files.",
+      "interpretation": "Access to an accepted host or neighboring study path does not admit an unreviewed object.",
+      "recommended_action": "Retain the explicit source list and source-size/hash enforcement.",
+      "status": "resolved",
+      "evidence": [
+        "publisher-extension-checks.json",
+        "tools/hf-release/tests/test_publisher.py"
+      ]
+    },
+    {
+      "id": "RP-004",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "Active metadata verifier follows the reviewed implementation",
+      "observation": "The first full 116-test run recorded four failures and 22 errors after the publisher changed because the active metadata verifier still rejected the previous whole-file hash. The repaired verifier changes only REVIEWED_PUBLISHER_SHA256 to the reviewed publisher hash. Independent AST comparison confirms no other executable change; BASELINE_PUBLISHER_SHA256 and the historical first-results freeze remain unchanged. All 116 tests then pass.",
+      "interpretation": "Operational trust and historical publication identity are deliberately separate. The repair restores current validation without rewriting historical evidence.",
+      "recommended_action": "Keep the historical first-results exact-source reproduction warning and preserve its old freeze.",
+      "status": "resolved",
+      "evidence": [
+        "publisher-verification.json",
+        "publisher-extension-checks.json"
+      ]
+    },
+    {
+      "id": "RP-005",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Source-specific distribution basis",
+      "observation": "Existing independent review verifies PRIDE CC0. NCBI current molecular-data policy permits distribution by NCBI while retaining submitter rights; no accession-specific CC0 claim is made for the CEL sources. The exact MDPI article/XML states CC BY 4.0 and identifies the five supplement members. Complete ZIP CRC checks pass.",
+      "interpretation": "Source-specific notices and attribution remain necessary; the aggregate dataset must not imply one blanket licence covers all originals.",
+      "recommended_action": "Retain source notices, original-versus-derived labels and the required eAtlas metadata/acknowledgment in final packaging.",
+      "status": "resolved",
+      "evidence": [
+        "publisher-t06-source-precheck.json",
+        "https://www.ncbi.nlm.nih.gov/home/about/policies/",
+        "https://www.mdpi.com/2218-273X/14/3/278"
+      ]
+    }
+  ],
+  "decision": "accepted_before_execution",
+  "decision_scope": "The exact publisher/operational-pin/test extension only. This does not claim final manifest acceptance, hosted full-fetch success or publication completion.",
+  "reviewed_file_identities": {
+    "tools/hf-release/publisher.py": {
+      "size_bytes": 52294,
+      "sha256": "6b5ed58dad428184a4a4867ee23fc93fee8edaabdc5704043c6a308ffd1ccbbe"
+    },
+    "tools/hf-release/tests/test_publisher.py": {
+      "size_bytes": 43181,
+      "sha256": "89cfd3db24846f19d59dc8f290f9da45741eb029b08ec4abbe89a3727753755c"
+    },
+    "research/releases/2026-11-22/hub-staging/verify-metadata.py": {
+      "size_bytes": 12085,
+      "sha256": "25da48ce058151904ad005b3b54607ac5def0fb67d45588d778eeec78bb7e272"
+    }
+  },
+  "evidence": [
+    {
+      "path": "publisher-extension-checks.json",
+      "size_bytes": 11226,
+      "sha256": "9003d4d68228ecb757135e5a63fcdb8125425da36040aa12fb9fdc0b65402d29"
+    },
+    {
+      "path": "publisher-verification.json",
+      "size_bytes": 1037,
+      "sha256": "a3926e83ed1c6d0c2047d29b7f27bda4a4427ebb44b7b7e58345cfd23ee187a7"
+    },
+    {
+      "path": "publisher-t06-source-precheck.json",
+      "size_bytes": 34168,
+      "sha256": "6783466bd206afe9b366eefefad9855f59c89166b14ed95c8588819e7d8685ad"
+    }
+  ],
+  "actual_checks": [
+    {
+      "check": "Publisher AST except the reviewed literal tuple equals the base AST",
+      "passed": true
+    },
+    {
+      "check": "Active verifier AST except the operational hash value equals base; historical baseline unchanged",
+      "passed": true
+    },
+    {
+      "check": "91-source set equality and 728 independent adjacent URL rejections",
+      "passed": true
+    },
+    {
+      "check": "116 affected publisher/transport/verifier unit tests",
+      "passed": true,
+      "initial_failure_preserved": true
+    },
+    {
+      "check": "59 CEL SHA256/length/gzip CRC/Calvin magic and original metadata URL equality; supplement SHA256/length/ZIP CRC",
+      "passed": true
+    }
+  ],
+  "adversarial_findings": [
+    {
+      "challenge": "A constants-only extension might hide changes to fetching or credentials",
+      "actual_test": "Normalised full-module AST comparison",
+      "outcome": "No code difference outside the reviewed literal tuple."
+    },
+    {
+      "challenge": "Acceptance of a source host might accept adjacent unreviewed files",
+      "actual_test": "728 independent URL perturbations",
+      "outcome": "All rejected."
+    },
+    {
+      "challenge": "Updating the operational publisher could rewrite historical publication identity",
+      "actual_test": "Separate active/baseline AST comparison and historical-freeze git comparison",
+      "outcome": "Only active implementation trust changes; historical identities remain exact."
+    },
+    {
+      "challenge": "HTTP success or local file existence might imply complete originals",
+      "actual_test": "Full source size/hash checks, PRIDE source SHA1 cross-checks, CEL gzip CRC and ZIP CRC",
+      "outcome": "Complete selected files verified; prior truncated/HTML attempts stay excluded."
+    }
+  ],
+  "strongest_alternative_explanation": "Correct local hashes and literal URL validation do not prove a later provider response or hosted publication will succeed. Source providers can change bytes or networking can truncate them; the existing length/hash readback must reject such differences rather than relabel them as the reviewed originals.",
+  "attempted_falsification": {
+    "executed": [
+      "AST scope comparison",
+      "Exact source-list equality",
+      "728 adjacent URL challenges",
+      "Initial failing and repaired full 116-test runs",
+      "Source completeness and licensing inspection"
+    ],
+    "not_executed": [
+      "No source fetching by the new publisher",
+      "No Hub write or publication",
+      "No new biological effect"
+    ]
+  },
+  "limitations": [
+    "Final release manifest, source checkout pins, integrated Strict CI and actual HF readback have not yet been observed.",
+    "The additional Morbakka GenBank snapshot is assessed separately as retained source metadata; it is not one of the 91 static URL additions.",
+    "No scientific consumer mathematics or effect claims are accepted by this publisher review."
+  ],
+  "decision_impact": "The exact additive publisher extension and operational pin repair may enter the integrated candidate. Final manifest and ordinary source/CI/readback gates remain required. No new user permission is indicated for the already authorised bounded source acquisition.",
+  "reviewed_at_utc": "2026-12-11T11:09:38.202790+00:00"
+}
