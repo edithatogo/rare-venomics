@@ -6,7 +6,6 @@
   "status": "producer_and_colab_qualified_consumer_in_review",
   "scope": "Fixed synthetic R engineering qualification and credential-free consumer adoption; no scientific admission",
   "package_context": {
-    "proposed_id": "WP-COLAB-R-01",
     "registered_in_consumer": true,
     "received_in_consumer": false,
     "objective": "Receive the fixed daemon-free R environment and whole-family synthetic workload contracts through the existing six-suite manual preflight, and retain actual host execution evidence separately.",
@@ -121,7 +120,9 @@
           "research/qualification/colab-r-qualification-2026-12-11.json"
         ]
       }
-    ]
+    ],
+    "id": "WP-COLAB-R-01",
+    "pull_request": 213
   },
   "previous_resource_acceptance": {
     "historical_snapshot": "research/qualification/colab-resources-2026-12-11.json",
@@ -865,19 +866,26 @@
       "test_cpu_qualification.py"
     ],
     "independent_review": {
-      "status": "passed_pre_execution_draft_review",
+      "status": "passed_four_path_candidate_review",
       "reviewer": "r_workload",
-      "reviewed_workflow_sha256": "a4253cc8d509eda36e4932126cea9aef2cacbd0ac37e03a2ea7a62b4dec53bd1",
-      "reviewed_document_sha256": "bd74ed266aeb3fd5065e0f84f00d845eae2704ddcdcfac7795e31cace53c8549",
-      "reviewed_evidence_snapshot_sha256": "3ee1d3782ff87e9ddfe9e0db91af074a9c1155a40dbe9fb40621f5177e8c59c3",
+      "integration_base": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+      "reviewed_snapshot_before_pr_self_binding": {
+        ".github/workflows/colab-qualification-preflight.yml": "a4253cc8d509eda36e4932126cea9aef2cacbd0ac37e03a2ea7a62b4dec53bd1",
+        "research/local-development.md": "bb6bc749438cde4b6db40cf3c6d9c8353e786b70855275c21f097f675e9b13c3",
+        "research/qualification/colab-r-qualification-2026-12-11.json": "9e08127c3e3f687d7bf9254d4cd187ab224c40f7f4562a910b0921e2ce2a324f",
+        "conductor/work-packages.json": "96e17672d7f47530d72a95c3b13c9d8156eb3f3243703459c7cf82d4d47c592e"
+      },
       "verified": [
-        "Only the two producer references and suite list changed in the workflow.",
-        "Dispatch, identity, opt-in, attempt, concurrency, timeout, action pins and environment controls are preserved.",
-        "Source, lock, local receipts and both hosted serial artifact identities match retained evidence.",
-        "Historical resource evidence and competing owner paths are unchanged."
+        "Exact Colab artifact and embedded report, all three complete families and shared input hashes.",
+        "Timing, overlap, throughput, sampled-process memory and numerical-error claims match the actual receipt.",
+        "Request-only source diff and authentication restoration match the accepted producer tree.",
+        "Only the register reservation transfers; assurance remains active with all 98 other paths.",
+        "Other historical packages and the original resource evidence are unchanged.",
+        "Manual controls and scientific boundaries remain intact."
       ],
       "findings": [],
-      "remaining_boundary": "Actual Colab evidence and final candidate integration still require review; this snapshot is not consumer receiving or manual acceptance."
+      "subsequent_change_boundary": "The assigned PR213 number and this review record are bound in the final candidate; execution controls and scientific source are unchanged.",
+      "remaining_acceptance": "Actual installed-hook/current-base checks, receiving-main verification and the new six-suite manual run remain required."
     },
     "installed_hook_and_current_base_checks": {
       "status": "pending",
@@ -1011,10 +1019,25 @@
       ],
       "execution_and_workflow_gates_evaluated": false
     },
-    "integration_base": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523"
+    "integration_base": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+    "pre_execution_draft_review": {
+      "status": "passed_pre_execution_draft_review",
+      "reviewer": "r_workload",
+      "reviewed_workflow_sha256": "a4253cc8d509eda36e4932126cea9aef2cacbd0ac37e03a2ea7a62b4dec53bd1",
+      "reviewed_document_sha256": "bd74ed266aeb3fd5065e0f84f00d845eae2704ddcdcfac7795e31cace53c8549",
+      "reviewed_evidence_snapshot_sha256": "3ee1d3782ff87e9ddfe9e0db91af074a9c1155a40dbe9fb40621f5177e8c59c3",
+      "verified": [
+        "Only the two producer references and suite list changed in the workflow.",
+        "Dispatch, identity, opt-in, attempt, concurrency, timeout, action pins and environment controls are preserved.",
+        "Source, lock, local receipts and both hosted serial artifact identities match retained evidence.",
+        "Historical resource evidence and competing owner paths are unchanged."
+      ],
+      "findings": [],
+      "remaining_boundary": "Actual Colab evidence and final candidate integration still require review; this snapshot is not consumer receiving or manual acceptance."
+    }
   },
   "remaining_acceptance": [
-    "Complete final independent consumer review and exact current-base installed native-hook/hosted checks.",
+    "Complete exact current-base installed native-hook replay and all required hosted checks.",
     "Observe consumer receiving-main checks and exact changed-blob identity.",
     "Execute the new six-suite main-only manual preflight once and retain the actual result in the existing PR/CI record."
   ],
