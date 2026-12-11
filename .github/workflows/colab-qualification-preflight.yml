@@ -30,7 +30,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           repository: edithatogo/liquid-finetune
-          ref: 1ad7c7795cf367d88acd0b0da1cd6d98d1f10126
+          ref: 0c7653ba757720dff7d7f375595aca2d3798fa60
           path: colab-qualification
           persist-credentials: false
           submodules: false
@@ -44,10 +44,10 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          test "$(git rev-parse HEAD)" = '1ad7c7795cf367d88acd0b0da1cd6d98d1f10126'
+          test "$(git rev-parse HEAD)" = '0c7653ba757720dff7d7f375595aca2d3798fa60'
           printf 'Qualification source: %s\n' "$(git rev-parse HEAD)"
           python --version
-          for suite in test_colab_ci.py test_public_lifecycle.py test_colab_resources.py test_cpu_qualification.py; do
+          for suite in test_colab_ci.py test_public_lifecycle.py test_colab_resources.py test_colab_r_environment.py test_colab_r_qualification.py test_cpu_qualification.py; do
             env -i PATH="$PATH" HOME="$RUNNER_TEMP" TMPDIR="$RUNNER_TEMP" PYTHONNOUSERSITE=1 \
               timeout --kill-after=10s 180s python -B "fork-qualification/$suite" -v
           done
