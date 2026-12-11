@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "release_id": "2026-12-11-venomics-vit-results",
+  "date": "2026-12-11",
+  "source_revision": "768335fe6474e935ce1ab3e185dafd4bc4c64a6f",
+  "source_run_id": 48780946213,
+  "complete_feature_family": 18487,
+  "excluded_features": 0,
+  "compression": "Deterministic gzip with empty filename, mtime zero and level nine; decompression exactly reproduces executed CSV bytes. No data selection or numerical rewriting.",
+  "files": [
+    {
+      "executed_filename": "feature-response.csv",
+      "executed_bytes": 3738047,
+      "executed_sha256": "a8880524e1ab82aa7c47324e62f8702307be7a2b4c531a33b429b9403480c9a1",
+      "public_filename": "payloads/feature-response.csv.gz",
+      "public_bytes": 1387754,
+      "public_sha256": "09bf1bdac8d18ef05d1f33f503e06b5a5dc1cc0c3a299a748381eb874353fa65",
+      "gzip_mtime": 0,
+      "compression_level": 9,
+      "round_trip_byte_equal": true
+    },
+    {
+      "executed_filename": "excluded-features.csv",
+      "executed_bytes": 19,
+      "executed_sha256": "50afe534fa56f73b3055806c7616deb22d74d05657674cae4a22ae7190dc5b9d",
+      "public_filename": "payloads/excluded-features.csv.gz",
+      "public_bytes": 39,
+      "public_sha256": "2ec9a8f121049088ce6e369fae9be17b2a853a1cc7d76fdca915894031665882",
+      "gzip_mtime": 0,
+      "compression_level": 9,
+      "round_trip_byte_equal": true
+    }
+  ],
+  "source_artifact_sha256": "a9522dbdd85fb773e60a604739205776b80971632e07555460d964762261a743",
+  "publication_status": "prepared_requires_complete_independent_N2_and_actual_trusted_publisher"
+}

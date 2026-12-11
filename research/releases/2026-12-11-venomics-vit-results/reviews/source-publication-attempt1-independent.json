@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/review_sources",
+  "decision": "source_publication_attempt1_failed_before_new_source_acquisition",
+  "source_revision": "768335fe6474e935ce1ab3e185dafd4bc4c64a6f",
+  "run_id": 48780946123,
+  "run_attempt": 1,
+  "workflow_id": 426746416,
+  "artifact": {
+    "id": 16521322217,
+    "name": "hf-experiment-pipeline-768335fe6474e935ce1ab3e185dafd4bc4c64a6f-48780946123",
+    "size_in_bytes": 41780,
+    "url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16521322217",
+    "archive_download_url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16521322217/zip",
+    "expired": false,
+    "created_at": "2026-12-11T12:23:40Z",
+    "expires_at": "2026-12-25T12:23:40Z",
+    "updated_at": "2026-12-11T12:23:40Z",
+    "digest": "sha256:c409ef6c578be776c25023913179d12a4f67be3afd7e3cc4ec9dc59c44913a59",
+    "workflow_run": {
+      "id": 48780946123,
+      "repository_id": 1467227964,
+      "head_repository_id": 1467227964,
+      "head_branch": "main",
+      "head_sha": "768335fe6474e935ce1ab3e185dafd4bc4c64a6f"
+    }
+  },
+  "artifact_SHA256_and_ZIP_CRC_verified": true,
+  "input_receipt_sha256": "c94169c408609fa7732fa9fb6a71c1803bad8a58241e5dbb1f5a0c08a9d21c53",
+  "plan_sha256": "a72631dd8870214b4a58b7534f7f82e6aedfbc5c2b8311afc4c086fa690f2f1e",
+  "target_release": {
+    "failure_type": "URLError",
+    "hub_parent_commit": "46721f972503d093d174da967cc95d25ffb62f53",
+    "release_id": "2026-12-11-venomics-curation",
+    "role": "input",
+    "source_cache_cleanup": {
+      "newly_fetched_bytes": 0,
+      "newly_fetched_files": 0,
+      "removed_bytes": 0,
+      "removed_files": 0,
+      "retained": [],
+      "status": "retained_until_verified"
+    },
+    "source_disk_budget": {
+      "free_bytes_before": 93906292736,
+      "pending_source_bytes": 408300158,
+      "reserve_bytes": 2000000000
+    },
+    "status": "failed"
+  },
+  "prior_releases_verified": 35,
+  "hub_revision": "46721f972503d093d174da967cc95d25ffb62f53",
+  "curation_publication_claimed": false,
+  "cause": "URLError is recorded without underlying exception text. This receipt does not identify DNS, TLS, proxy, provider or transient cause.",
+  "resource_observation": "Free disk exceeded the pending source bytes plus declared reserve. This was not a recorded disk-space failure.",
+  "scope": "Only the new curation input failed; the immutable prior VIT input release was among the verified prior sources. Clinical/scientific/result acceptance is separate.",
+  "unchanged_boundary": "No source URL, transport, TLS verification, publisher, workflow, scanner, protocol or freeze changed for the one integrator-authorised bounded failed-job retry.",
+  "next_step": "Observe actual attempt2 outcome; if acquisition repeats the URL failure, classify before another retry."
+}

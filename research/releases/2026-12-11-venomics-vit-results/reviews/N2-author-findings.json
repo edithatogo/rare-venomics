@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "gate": "N2",
+  "date": "2026-12-11",
+  "timezone": "Australia/Brisbane",
+  "recorded_utc": "2026-12-11T12:31:01.119220+00:00",
+  "status": "author_report_ready_pending_independent_N2_acceptance_and_release",
+  "analysis_id": "2026-12-11-venomics-vit-pilot",
+  "decision": "retain_supporting_reproducibility_and_sensitivity_benchmark_only",
+  "author_actions": {
+    "read_authenticated_hosted_outputs": true,
+    "checked_hashes_and_full_family": true,
+    "computed_additional_effects": false,
+    "selected_features": false,
+    "changed_frozen_protocol_or_code": false,
+    "modified_shared_files": false,
+    "published_results": false
+  },
+  "source_revision": "768335fe6474e935ce1ab3e185dafd4bc4c64a6f",
+  "N1_revision": "de6fec78eaeb24da8d2e4dc916df235b82d74ff3",
+  "protocol_sha256": "d4fc5acc031f62c3a8b6831634b70db156bc9ea3e1f1085e741d472f3af95d0a",
+  "consumer_sha256": "87019c23d0ba0895b30438a94a2a99d63c5321bcd89b5d840080412505f96b60",
+  "hub_source_revision": "5d6bc611a16e39b061c670f60611a05a3b187afe",
+  "actual_execution": {
+    "run_id": 48780946213,
+    "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48780946213",
+    "strict_run_id": 48780946121,
+    "strict_run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48780946121",
+    "exit_code": 0,
+    "elapsed_seconds": 3.121574,
+    "max_child_peak_rss_bytes": 307052544,
+    "memory_interpretation": "Maximum child peak RSS, not summed memory; platform-qualified units."
+  },
+  "inventory": {
+    "assays": 59,
+    "complete_pairs": 11,
+    "group_counts": {
+      "after12monthsVIT": 12,
+      "after1MonthVIT": 12,
+      "beekeeper": 12,
+      "control": 12,
+      "priorVIT": 11
+    },
+    "inventory_only_arrays": 37,
+    "other_group_arrays": 36,
+    "paired_assays": 22,
+    "reported_participants": 48,
+    "unmatched_after_arrays": 1
+  },
+  "design": {
+    "columns": 12,
+    "contrasts_estimable": {
+      "after_minus_prior": true
+    },
+    "full_column_rank": true,
+    "rank": 12,
+    "residual_df": 10,
+    "rows": 22
+  },
+  "complete_frozen_results": {
+    "all_eleven_negative": 5,
+    "all_eleven_positive": 2,
+    "all_eleven_zero": 0,
+    "both_positive_and_negative_people": 18477,
+    "contrast": "after12months_minus_prior",
+    "deposited_features": 18487,
+    "eligible_features": 18487,
+    "excluded_features": 0,
+    "loo_sign_reversal": 8943,
+    "loo_sign_stable": 9543,
+    "mean_direction_counts": {
+      "negative": 10879,
+      "positive": 7608,
+      "zero": 0
+    },
+    "median_absolute_mean": 0.0381506347722191,
+    "median_loo_max_absolute_shift": 0.042309159147667544,
+    "median_person_range": 0.7387771206288201
+  },
+  "author_interpretation": [
+    "Almost all features contain both positive and negative person differences in these supplied measurements; only two have all eleven positive and five all eleven negative.",
+    "The mean nonzero direction reverses after at least one omission for 8,943 of 18,487 features. This is finite-person sensitivity, not population uncertainty or clinical efficacy.",
+    "Median absolute mean is 0.0381506347722191 log2-RMA units, median person range 0.7387771206288201 and median maximum LOO shift 0.042309159147667544. Comparing these medians does not make a per-feature or majority assertion.",
+    "Person agreement categories do not partition the family. LOO stable and reversed flags are not complements; one feature has an omission in the numerical-zero direction category without opposite nonzero direction.",
+    "The original whole-blood hypothesis-testing null is not re-tested or contradicted by nonzero descriptive means. No cell-specific model or blood-composition adjustment was reconstructed.",
+    "The deliverable adds source-verified denominator and processing evidence plus complete-family person sensitivity. Existing paired analysis and explicit later reuse preclude a first-use or standalone biological novelty claim."
+  ],
+  "numerical_independence": {
+    "reviewer": "/root/review_vit",
+    "receipt_sha256": "830a6dbba7d39b5f6c97c9073b323c99f929a76bf4e8b2ca9583060ad4246df6",
+    "production_code_imported": false,
+    "features_verified": 18487,
+    "source_exact_numeric_comparisons": 147896,
+    "once_rounded_difference_numeric_comparisons": 147896,
+    "discrete_feature_comparisons": 92435,
+    "all_discrete_and_aggregate_checks_passed": true,
+    "maximum_source_exact_error": 1e-15,
+    "absolute_tolerance": "1e-12",
+    "feature_near_direction_boundary_count": 0
+  },
+  "search_refresh": {
+    "receipt": "N2-searches.json",
+    "sha256": "8318fe62c855ef70bc2e17e64d3afdab17a9d8a93fe9ce03db9eee6991b82786",
+    "actual_post_execution": true,
+    "query_hit_counts": [
+      1,
+      1,
+      125,
+      0,
+      1
+    ],
+    "initial_timeouts": 4,
+    "successful_lite_retries": 4,
+    "newly_identified_explicit_reuse_preprint": "10.21203/rs.3.rs-3846482/v1",
+    "preprint_relation": "Overlapping predecessor/reuse with shared study context; formal journal-version linkage unverified; not independent replication.",
+    "separate_related_source": "GSE240503 / PRJNA1003930; not analysed or admitted into this result.",
+    "first_reuse_or_exhaustive_search_claim": false
+  },
+  "material_limits": [
+    "Eleven observed pairs versus twelve reported; missing baseline/reason unresolved.",
+    "All pairs share scan day, but post array scan order is earlier in nine and later in two; unknown collection, extraction, labelling and hybridisation structure persists.",
+    "No paired blood-count data for composition adjustment; unknown author joint-normalisation scope.",
+    "Whole-blood temporal changes cannot isolate treatment from elapsed time, cell mixture or unobserved processing.",
+    "No untreated longitudinal comparator, no sting-tolerance/symptom endpoint, no natural-envenomation injury or inherited susceptibility claim.",
+    "No population inference, significance thresholds, confidence intervals, enrichment or new feature-selection criteria.",
+    "Original full publisher article and some refreshed page/PDF opens remain unavailable; the exact preprint query missed a directly observed preprint."
+  ],
+  "report": {
+    "path": "N2.md",
+    "sha256": "5e05f1fee9da4e4addf5811a2be7375447cb14992a2d54292b1efc5655fbe974",
+    "bytes": 17296
+  },
+  "author_receiving": {
+    "path": "artifact-receiving.json",
+    "sha256": "417d0122ec268cdc2e83fcb9f2bd98d9e1da5859d1d697acd9d24488b8195d16"
+  },
+  "exact_output_objects": [
+    {
+      "path": "excluded-features.csv",
+      "sha256": "50afe534fa56f73b3055806c7616deb22d74d05657674cae4a22ae7190dc5b9d",
+      "size_bytes": 19
+    },
+    {
+      "path": "feature-response.csv",
+      "sha256": "a8880524e1ab82aa7c47324e62f8702307be7a2b4c531a33b429b9403480c9a1",
+      "size_bytes": 3738047
+    },
+    {
+      "path": "receipt.json",
+      "sha256": "990234485e9f17de0ebdcbf9501d391292dcd4f862e04c3a9427c345ff5661d1",
+      "size_bytes": 2828
+    },
+    {
+      "path": "execution.json",
+      "sha256": "61569b4eb88febb5dd79bf879bfdc03665c8ce4e4cf31d29645b1f6bb087b656",
+      "size_bytes": 2173
+    }
+  ],
+  "remaining_acceptance": [
+    "Independent complete-family N2 interpretation and author-draft acceptance",
+    "Root release integration and its exact current-main checks",
+    "Existing trusted publisher and immutable remote readback"
+  ],
+  "journal_disposition": "Supporting benchmark within a possible combined reproducibility contribution. No standalone submission selected or promised; future submission checks remain separate."
+}

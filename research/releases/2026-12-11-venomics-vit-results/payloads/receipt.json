@@ -1,0 +1,92 @@
+{
+  "causal_claim": false,
+  "cell_composition_adjustment": false,
+  "clinical_efficacy_estimate": false,
+  "consumer_sha256": "87019c23d0ba0895b30438a94a2a99d63c5321bcd89b5d840080412505f96b60",
+  "inventory": {
+    "assays": 59,
+    "complete_pairs": 11,
+    "group_counts": {
+      "after12monthsVIT": 12,
+      "after1MonthVIT": 12,
+      "beekeeper": 12,
+      "control": 12,
+      "priorVIT": 11
+    },
+    "inventory_only_arrays": 37,
+    "other_group_arrays": 36,
+    "paired_assays": 22,
+    "reported_participants": 48,
+    "unmatched_after_arrays": 1
+  },
+  "natural_envenomation_estimate": false,
+  "new_RMA_normalisation": false,
+  "paired_design": {
+    "columns": 12,
+    "contrasts_estimable": {
+      "after_minus_prior": true
+    },
+    "full_column_rank": true,
+    "rank": 12,
+    "residual_df": 10,
+    "rows": 22
+  },
+  "population_inference": false,
+  "private_object": null,
+  "protocol_sha256": "d4fc5acc031f62c3a8b6831634b70db156bc9ea3e1f1085e741d472f3af95d0a",
+  "public_objects": [
+    {
+      "bytes": 3738047,
+      "file": "feature-response.csv",
+      "rows": 18487,
+      "sha256": "a8880524e1ab82aa7c47324e62f8702307be7a2b4c531a33b429b9403480c9a1"
+    },
+    {
+      "bytes": 19,
+      "file": "excluded-features.csv",
+      "rows": 0,
+      "sha256": "50afe534fa56f73b3055806c7616deb22d74d05657674cae4a22ae7190dc5b9d"
+    }
+  ],
+  "qualifier_sha256": "7955a39f38b23e0fd1ec9d88433699aaa7d8f81cdc69391ab79f3a8a15328ebd",
+  "rank_helper_sha256": "b9bbad7e63a77db15f498d73ea1cc3ecadfe8b654e2c7c140ec0b40f478d78d9",
+  "results": {
+    "all_eleven_negative": 5,
+    "all_eleven_positive": 2,
+    "all_eleven_zero": 0,
+    "both_positive_and_negative_people": 18477,
+    "contrast": "after12months_minus_prior",
+    "deposited_features": 18487,
+    "eligible_features": 18487,
+    "excluded_features": 0,
+    "loo_sign_reversal": 8943,
+    "loo_sign_stable": 9543,
+    "mean_direction_counts": {
+      "negative": 10879,
+      "positive": 7608,
+      "zero": 0
+    },
+    "median_absolute_mean": 0.0381506347722191,
+    "median_loo_max_absolute_shift": 0.042309159147667544,
+    "median_person_range": 0.7387771206288201
+  },
+  "schema_version": 1,
+  "scope": "finite_deposit_paired_venom_allergy_immunotherapy_RMA_benchmark",
+  "source_pins": [
+    {
+      "bytes": 8675215,
+      "relative_path": "GSE92866/GSE92866_series_matrix.txt.gz",
+      "sha256": "cdc6ec7d12e65503bbf63dea55dfa0a2a674dab3b239c57e548689fd11011727"
+    },
+    {
+      "bytes": 214988,
+      "relative_path": "GSE92866/GSE92866_gsm_2026-12-11.txt",
+      "sha256": "2ec3626d975975a17c5547a4cc6367f18d639384c5cae0e1bb1a7aeace3e310f"
+    },
+    {
+      "bytes": 4127,
+      "relative_path": "GSE92866/GSE92866_series_2026-12-11.txt",
+      "sha256": "69d884e4f0f8b802a1f5c11901a6ff7db81dd8e2ca4aaf56e77eda7abd62ded0"
+    }
+  ]
+}

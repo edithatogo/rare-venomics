@@ -98,6 +98,7 @@ ZENODO_SOURCES = (
     "https://zenodo.org/records/13905094/files/Key%20Resource%20Table.xlsx?download=1",
     "https://zenodo.org/records/19193703/files/Key%20Resource%20Table_20260409.xlsx?download=1",
     "https://zenodo.org/records/19193703/files/SourceDataFile_20260503.xlsx?download=1",
+    "https://zenodo.org/api/records/13926742/files/systact-code.zip/content",
 )
 CPIC_PREFIX = (
     "https://raw.githubusercontent.com/cpicpgx/cpic-data/bb3fe1ff0513e1bd3aac396ef273ccfeb1601137/"
@@ -315,6 +316,8 @@ REVIEWED_DATA_SOURCES = (
     "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/07/PXD043541/ATX_O16_5xdil_Rep04_Run_03.yada.ctxt",
     "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/07/PXD043541/checksum.txt",
     "https://mdpi-res.com/d_attachment/biomolecules/biomolecules-14-00278/article_deploy/biomolecules-14-00278-s001.zip",
+    "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE240nnn/GSE240503/suppl/GSE240503_SYSTACT_Th2_RNAseq_processed_data_20230801_for_geo_sorted.xlsx",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11599746/fullTextXML",
 )
 
 

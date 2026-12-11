@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "source_revision_baseline": "768335fe6474e935ce1ab3e185dafd4bc4c64a6f",
+  "publisher_sha256": "9a45820730808641b0a87438cbd2f86436253e2f3a8c378b0dddcf87ca8ea413",
+  "whole_publisher_AST_equal_except_exact_lists": true,
+  "all_old_literals_retained": true,
+  "added": {
+    "ZENODO_SOURCES": [
+      "https://zenodo.org/api/records/13926742/files/systact-code.zip/content"
+    ],
+    "REVIEWED_DATA_SOURCES": [
+      "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE240nnn/GSE240503/suppl/GSE240503_SYSTACT_Th2_RNAseq_processed_data_20230801_for_geo_sorted.xlsx",
+      "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11599746/fullTextXML"
+    ]
+  },
+  "url_counts_before": {
+    "ZENODO_SOURCES": 18,
+    "REVIEWED_DATA_SOURCES": 193
+  },
+  "url_counts_after": {
+    "ZENODO_SOURCES": 19,
+    "REVIEWED_DATA_SOURCES": 195
+  },
+  "active_verifier_AST_equal_except_active_pin": true,
+  "historical_baseline_pin_unchanged": true,
+  "pins": {
+    "REVIEWED_PUBLISHER_SHA256": "9a45820730808641b0a87438cbd2f86436253e2f3a8c378b0dddcf87ca8ea413",
+    "BASELINE_PUBLISHER_SHA256": "1641709238710f6496b3fed1d8983aa9fa3f867cc50cd68753df69a85a447aea"
+  },
+  "actual_new_scan_complete_findings_equal_to_prior_after_removing_only_locations": true,
+  "new_scan_analysis_errors": 0,
+  "new_scan_finding_count": 2,
+  "no_pipeline_findings": true,
+  "sast_rationale_accepted": "Both SHA1 calls implement Git object identity with usedforsecurity=False; complete payload SHA256/size and remote readback continue independently. All statement semantics and checks are unchanged. Exact whole-file/source/finding identities must still be rebound; no global rule suppression or threshold change is justified."
+}

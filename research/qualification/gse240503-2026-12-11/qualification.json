@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "source": "GSE240503",
+  "scope": "Original-source acquisition and workbook/metadata qualification only; no new design admission or effects.",
+  "scientific_admission": false,
+  "new_effects_computed": false,
+  "originals_unchanged_and_hash_verified": true,
+  "original_objects": [
+    {
+      "file": "GSE240503_SYSTACT_Th2_RNAseq_processed_data_20230801_for_geo_sorted.xlsx",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE240nnn/GSE240503/suppl/GSE240503_SYSTACT_Th2_RNAseq_processed_data_20230801_for_geo_sorted.xlsx",
+      "bytes": 45365446,
+      "sha256": "26ed4e564a8530e7dd6de3c7fdd6725f20d8913468693b77eaa5fb3a00605c92"
+    },
+    {
+      "file": "PMC11599746.xml",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11599746/fullTextXML",
+      "bytes": 251976,
+      "sha256": "50f270d0266cd5d4580d3dc6a61496029015e675e2de7112c637909d4fd9af97"
+    },
+    {
+      "file": "GSE240503_gsm_2026-12-11.txt",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE240503&targ=gsm&form=text&view=full",
+      "bytes": 858179,
+      "sha256": "35e1c7a19d4b0457245aa9e4c75e6ab1b3c005a5c7d286ed0a1e875173201749"
+    },
+    {
+      "file": "GSE240503-source-record-2026-12-11.txt",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE240503&targ=self&form=text&view=full",
+      "bytes": 12956,
+      "sha256": "e6ce2cc45a94928b405493284878493f5cccb1a16595aca928beef34d2f1e6fc"
+    }
+  ],
+  "workbook": {
+    "zip_crc_passed": true,
+    "zip_member_count": 10,
+    "zip_expanded_bytes": 154278254,
+    "sheets": [
+      "SYSTACT_Th2_RNAseq_preprocessed"
+    ],
+    "header_row": 1,
+    "identifier_column_header": "Gene symbol",
+    "sample_columns": 187,
+    "feature_rows": 18763,
+    "unique_feature_keys": 18763,
+    "complete_finite_numeric_cells": 3508681,
+    "negative_numeric_cells": 1063856,
+    "zero_numeric_cells": 0,
+    "positive_numeric_cells": 2444825,
+    "noninteger_numeric_cells": 3508681,
+    "numeric_minimum": "-6.6729922955385597",
+    "numeric_maximum": "14.116630266146",
+    "missing_or_nonfinite_cells": 0,
+    "duplicate_feature_keys": 0,
+    "formula_cells": 0,
+    "all_sample_headers_exactly_match_GEO_description": true,
+    "sample_header_order_matches_GEO_record_order": true,
+    "first_feature_key": "A1BG",
+    "last_feature_key": "ZZZ3"
+  },
+  "identity": {
+    "GEO_samples": 187,
+    "series_sample_set_equals_GSM_set": true,
+    "unique_BioSample_accessions": 187,
+    "unique_SRA_experiment_accessions": 187,
+    "source_labelled_donors": 38,
+    "source_title_description_donor_matches": 187,
+    "time_code_to_declared_time": {
+      "0": [
+        "0h"
+      ],
+      "1": [
+        "24h",
+        "8h"
+      ],
+      "2": [
+        "24h",
+        "2W"
+      ],
+      "3": [
+        "6W",
+        "D7"
+      ],
+      "4": [
+        "12W",
+        "2W"
+      ],
+      "5": [
+        "6W"
+      ],
+      "6": [
+        "12W"
+      ]
+    },
+    "group_time_code_to_declared_time": {
+      "Healthy controls": {
+        "0": [
+          "0h"
+        ],
+        "1": [
+          "8h"
+        ],
+        "2": [
+          "24h"
+        ],
+        "3": [
+          "D7"
+        ],
+        "4": [
+          "2W"
+        ],
+        "5": [
+          "6W"
+        ],
+        "6": [
+          "12W"
+        ]
+      },
+      "Pollen allergy patients": {
+        "0": [
+          "0h"
+        ],
+        "1": [
+          "24h"
+        ],
+        "2": [
+          "2W"
+        ],
+        "3": [
+          "6W"
+        ],
+        "4": [
+          "12W"
+        ]
+      },
+      "Venom allergy patients": {
+        "0": [
+          "0h"
+        ],
+        "1": [
+          "8h"
+        ],
+        "2": [
+          "24h"
+        ],
+        "3": [
+          "D7"
+        ]
+      }
+    },
+    "time_code_caution": "Filename T codes are visit indices, not a universal elapsed-time scale. For example, T1 is 8h in venom-allergic/healthy groups and 24h in the pollen-allergic group. Use the exact source-declared time with group context.",
+    "duplicate_donor_time_cells": 0,
+    "donor_evidence": "Exact repeated source title labels, corroborated by filename donor components. These are source-reported identities, not genetic unrelatedness evidence.",
+    "groups": {
+      "Healthy controls": {
+        "source_labelled_donors": 10,
+        "assays": 70,
+        "timepoint_counts": {
+          "0h": 10,
+          "12W": 10,
+          "24h": 10,
+          "2W": 10,
+          "6W": 10,
+          "8h": 10,
+          "D7": 10
+        },
+        "visit_count_distribution": {
+          "7": 10
+        }
+      },
+      "Pollen allergy patients": {
+        "source_labelled_donors": 14,
+        "assays": 65,
+        "timepoint_counts": {
+          "0h": 14,
+          "12W": 12,
+          "24h": 14,
+          "2W": 13,
+          "6W": 12
+        },
+        "visit_count_distribution": {
+          "2": 1,
+          "4": 2,
+          "5": 11
+        }
+      },
+      "Venom allergy patients": {
+        "source_labelled_donors": 14,
+        "assays": 52,
+        "timepoint_counts": {
+          "0h": 14,
+          "24h": 12,
+          "8h": 14,
+          "D7": 12
+        },
+        "visit_count_distribution": {
+          "2": 2,
+          "4": 12
+        }
+      }
+    },
+    "declared_assay_facts": {
+      "cell type": {
+        "CD4 Th2 cells": 187
+      },
+      "instrument_model": {
+        "NextSeq 500": 187
+      },
+      "library_selection": {
+        "cDNA": 187
+      },
+      "library_source": {
+        "transcriptomic": 187
+      },
+      "library_strategy": {
+        "RNA-Seq": 187
+      },
+      "molecule": {
+        "total RNA": 187
+      },
+      "organism": {
+        "Homo sapiens": 187
+      },
+      "platform_id": {
+        "GPL18573": 187
+      },
+      "tissue": {
+        "PBMC": 187
+      },
+      "treatment": {
+        "no any AIT treatment": 70,
+        "Venom allergy AIT": 52,
+        "Pollen allergy AIT": 65
+      }
+    }
+  },
+  "processing": {
+    "source_declared_pipeline": [
+      "FastQC 0.11.7",
+      "Rsubread 1.32.4 and hg38 gene counts",
+      "low/zero-expression filtering with edgeR 3.24.3",
+      "TMM normalisation",
+      "voom transformation",
+      "limma 3.38.3 analysis in the original study"
+    ],
+    "source_file_description": "GEO describes normalized read counts; paper and GSM protocols describe voom-transformed normalized data.",
+    "measurement_caution": "Observed negative, noninteger numeric values exclude a raw-count interpretation. They are compatible with transformed expression, but exact export stage, units and voom weights are not established by the workbook label alone. Do not apply a count model or a second logarithm from this receipt.",
+    "present_work": "No renormalisation, filtering, expression effects, tests or model fitting."
+  },
+  "batch": {
+    "explicit_batch_field_in_GSM": false,
+    "filename_prefix_distinct_count": 20,
+    "filename_prefix_sample_count_distribution": {
+      "1": 1,
+      "9": 4,
+      "10": 15
+    },
+    "prefixes_containing_multiple_disease_groups": 15,
+    "interpretation": "Twenty raw-filename leading tokens are candidates for sequencing-run/flowcell provenance only. No unverified token-to-batch equivalence or complete extraction/library batch assignment is asserted. The paper describes batch-coloured PCA, not a deposited sample-level batch map."
+  },
+  "paper_vs_assay_subset": {
+    "paper_total_people": 44,
+    "paper_group_people": {
+      "Healthy controls": 10,
+      "Venom allergy patients": 18,
+      "Pollen allergy patients": 16
+    },
+    "assay_subset_people": 38,
+    "paper_missingness_explanation": "The paper states that the first three venom-allergic participants were not used for RNA-seq because of sorting issues, other samples were mainly lost through extraction failures, and one sample was excluded for missing CD127 staining. These general explanations do not individually resolve all absent donor/visit cells.",
+    "detailed_missingness_map": "Not inferred; source-data supplement remains a locator for subsequent source-only review."
+  },
+  "supplement_locators": [
+    {
+      "label": "Supplementary Information",
+      "source_xml_href": "41467_2024_54684_MOESM1_ESM.pdf",
+      "acquired_in_this_check": false
+    },
+    {
+      "label": "Reporting Summary",
+      "source_xml_href": "41467_2024_54684_MOESM2_ESM.pdf",
+      "acquired_in_this_check": false
+    },
+    {
+      "label": "Transparent Peer Review file",
+      "source_xml_href": "41467_2024_54684_MOESM3_ESM.pdf",
+      "acquired_in_this_check": false
+    },
+    {
+      "label": "Source Data",
+      "source_xml_href": "41467_2024_54684_MOESM4_ESM.xlsx",
+      "acquired_in_this_check": false
+    }
+  ],
+  "rights": {
+    "paper_XML": {
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "evidence": "Explicit license text in exact PMC11599746 XML; third-party credit-line exceptions preserved.",
+      "attribution": "Pogorelov and colleagues, Nature Communications 2024, DOI 10.1038/s41467-024-54684-2."
+    },
+    "GEO_workbook_and_metadata": {
+      "basis": "Public NCBI molecular-database redistribution basis and attribution, consistent with the received project source policy. No accession-specific Creative Commons licence is asserted.",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE240503"
+    },
+    "other_modalities": "Paper states raw CyTOF FCS access is restricted to academic non-commercial research through a request route. Public RNA-seq acquisition does not grant access or redistribution rights for that restricted material."
+  },
+  "privacy": "This aggregate qualification exports no participant-labelled derived table. All original files remain unchanged. No cross-study participant linkage is inferred.",
+  "qualifier": {
+    "file": "qualify_gse240503.py",
+    "sha256": "fa6dc90fec8bf8e1fdbf705ef80dbf2635c6e0e147d74450a2ea49b73e64b68a",
+    "reused_helpers": {
+      "lysosomal_workbook_design.py": "8b293d18b1a255bb9094bdcafc12cea9081d16945188878d602a3a3db53ea283",
+      "lysosomal_workbook_structure.py": "60ac73dc82996aa21ed2e9db371d116760d01cd2792170deddfcab4b43df63da"
+    }
+  }
+}

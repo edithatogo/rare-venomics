@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/review_sources",
+  "scope": "Independent synthetic adversarial source-retry boundary checks; no real network, publication or biological effects.",
+  "accepted_source_revision": "768335fe6474e935ce1ab3e185dafd4bc4c64a6f",
+  "accepted_pipeline_sha256": "b85a8060b42aeb068891863915a07490490d187a87b5af3349830177ccecbd57",
+  "accepted_publisher_sha256": "6b5ed58dad428184a4a4867ee23fc93fee8edaabdc5704043c6a308ffd1ccbbe",
+  "reviewed_file_identities": {
+    "tools/hf-release/pipeline.py": {
+      "bytes": 42266,
+      "sha256": "85c14e70247c0433bf1c7d740c28e297609df11e944e2ece292961096602de4e"
+    },
+    "tools/hf-release/publisher.py": {
+      "bytes": 52294,
+      "sha256": "6b5ed58dad428184a4a4867ee23fc93fee8edaabdc5704043c6a308ffd1ccbbe"
+    },
+    "tools/hf-release/tests/test_pipeline.py": {
+      "bytes": 78227,
+      "sha256": "df2305856cc04f3d8dd763786e4bf5bc6d877288e58aad2df178edefc73f9899"
+    },
+    ".github/workflows/publish-hf.yml": {
+      "bytes": 48389,
+      "sha256": "26ecf41e4bf454212e449ab9f6d0f0214c598daf9978a5f46c50e74c69667819"
+    }
+  },
+  "checker_sha256": "304973cec0cf390a81be89e1f2571885db1663770e1119c788215fb6f8ab9c0c",
+  "cases": [
+    {
+      "case": "transient_http_429",
+      "attempts": 2,
+      "delays": [
+        1
+      ],
+      "outcome": "verified",
+      "error_details_omitted": true
+    },
+    {
+      "case": "transient_http_500",
+      "attempts": 2,
+      "delays": [
+        1
+      ],
+      "outcome": "verified",
+      "error_details_omitted": true
+    },
+    {
+      "case": "transient_http_502",
+      "attempts": 2,
+      "delays": [
+        1
+      ],
+      "outcome": "verified",
+      "error_details_omitted": true
+    },
+    {
+      "case": "transient_http_503",
+      "attempts": 2,
+      "delays": [
+        1
+      ],
+      "outcome": "verified",
+      "error_details_omitted": true
+    },
+    {
+      "case": "transient_http_504",
+      "attempts": 2,
+      "delays": [
+        1
+      ],
+      "outcome": "verified",
+      "error_details_omitted": true
+    },
+    {
+      "case": "nonretry_http_301",
+      "attempts": 1,
+      "delays": [],
+      "outcome": "HTTPError",
+      "error_details_omitted": true
+    },
+    {
+      "case": "nonretry_http_302",
+      "attempts": 1,
+      "delays": [],
+      "outcome": "HTTPError",
+      "error_details_omitted": true
+    },
+    {
+      "case": "nonretry_http_307",
+      "attempts": 1,
+      "delays": [],
+      "outcome": "HTTPError",
+      "error_details_omitted": true
+    },
+    {
+      "case": "nonretry_http_308",
+      "attempts": 1,
+      "delays": [],
+      "outcome": "HTTPError",
+      "error_details_omitted": true
+    },
+    {
+      "case": "nonretry_http_400",
+      "attempts": 1,
+      "delays": [],
+      "outcome": "HTTPError",
+      "error_details_omitted": true
+    },
+    {
+      "case": "nonretry_http_401",
+      "attempts": 1,
+      "delays": [],
+      "outcome": "HTTPError",
+      "error_details_omitted": true
+    },
+    {
+      "case": "nonretry_http_403",
+      "attempts": 1,
+      "delays": [],
+      "outcome": "HTTPError",
+      "error_details_omitted": true
+    },
+    {
+      "case": "nonretry_http_404",
+      "attempts": 1,
+      "delays": [],
+      "outcome": "HTTPError",
+      "error_details_omitted": true
+    },
+    {
+      "case": "nonretry_http_418",
+      "attempts": 1,
+      "delays": [],
+      "outcome": "HTTPError",
+      "error_details_omitted": true
+    },
+    {
+      "case": "nonretry_http_501",
+      "attempts": 1,
+      "delays": [],
+      "outcome": "HTTPError",
+      "error_details_omitted": true
+    },
+    {
+      "case": "nonretry_http_505",
+      "attempts": 1,
+      "delays": [],
+      "outcome": "HTTPError",
+      "error_details_omitted": true
+    },
+    {
+      "case": "timeout_exhaustion",
+      "attempts": 3,
+      "delays": [
+        1,
+        2
+      ],
+      "outcome": "URLError",
+      "error_details_omitted": true
+    },
+    {
+      "case": "connection_reset_then_verified",
+      "attempts": 2,
+      "delays": [
+        1
+      ],
+      "outcome": "verified",
+      "error_details_omitted": true
+    },
+    {
+      "case": "direct_timeout_then_verified",
+      "attempts": 2,
+      "delays": [
+        1
+      ],
+      "outcome": "verified",
+      "error_details_omitted": true
+    },
+    {
+      "case": "incomplete_read_then_verified",
+      "attempts": 2,
+      "delays": [
+        1
+      ],
+      "outcome": "verified",
+      "error_details_omitted": true
+    },
+    {
+      "case": "temporary_dns_exhaustion",
+      "attempts": 3,
+      "delays": [
+        1,
+        2
+      ],
+      "outcome": "URLError",
+      "error_details_omitted": true
+    },
+    {
+      "case": "permanent_dns",
+      "attempts": 1,
+      "delays": [],
+      "outcome": "URLError",
+      "error_details_omitted": true
+    },
+    {
+      "case": "wrapped_certificate_failure",
+      "attempts": 1,
+      "delays": [],
+      "outcome": "URLError",
+      "error_details_omitted": true
+    },
+    {
+      "case": "direct_certificate_failure",
+      "attempts": 1,
+      "delays": [],
+      "outcome": "SSLCertVerificationError",
+      "error_details_omitted": true
+    },
+    {
+      "case": "wrapped_other_tls_failure",
+      "attempts": 1,
+      "delays": [],
+      "outcome": "URLError",
+      "error_details_omitted": true
+    },
+    {
+      "case": "unclassified_string_urlerror",
+      "attempts": 1,
+      "delays": [],
+      "outcome": "URLError",
+      "error_details_omitted": true
+    },
+    {
+      "case": "integrity_release_error",
+      "attempts": 1,
+      "delays": [],
+      "outcome": "ReleaseError",
+      "error_details_omitted": true
+    },
+    {
+      "case": "disk_full",
+      "attempts": 1,
+      "delays": [],
+      "outcome": "OSError",
+      "error_details_omitted": true
+    },
+    {
+      "case": "permission_denied",
+      "attempts": 1,
+      "delays": [],
+      "outcome": "PermissionError",
+      "error_details_omitted": true
+    },
+    {
+      "case": "unexpected_valueerror",
+      "attempts": 1,
+      "delays": [],
+      "outcome": "ValueError",
+      "error_details_omitted": true
+    },
+    {
+      "case": "already_verified_cache",
+      "attempts": 1,
+      "delays": [],
+      "outcome": "verified",
+      "error_details_omitted": true
+    },
+    {
+      "case": "midstream_reset_cleans_own_partial",
+      "real_downloader_called": true,
+      "attempts": 2,
+      "network_open_calls": 2,
+      "delays": [
+        1
+      ],
+      "outcome": "verified",
+      "source_file_and_partial_integrity_passed": true,
+      "original_TLS_and_NoRedirect_entry_point_retained": true,
+      "no_authorization_header_added": true
+    },
+    {
+      "case": "read_incomplete_cleans_own_partial",
+      "real_downloader_called": true,
+      "attempts": 2,
+      "network_open_calls": 2,
+      "delays": [
+        1
+      ],
+      "outcome": "verified",
+      "source_file_and_partial_integrity_passed": true,
+      "original_TLS_and_NoRedirect_entry_point_retained": true,
+      "no_authorization_header_added": true
+    },
+    {
+      "case": "same_size_checksum_failure_no_retry",
+      "real_downloader_called": true,
+      "attempts": 1,
+      "network_open_calls": 1,
+      "delays": [],
+      "outcome": "ReleaseError",
+      "source_file_and_partial_integrity_passed": true,
+      "original_TLS_and_NoRedirect_entry_point_retained": true,
+      "no_authorization_header_added": true
+    },
+    {
+      "case": "oversize_failure_no_retry",
+      "real_downloader_called": true,
+      "attempts": 1,
+      "network_open_calls": 1,
+      "delays": [],
+      "outcome": "ReleaseError",
+      "source_file_and_partial_integrity_passed": true,
+      "original_TLS_and_NoRedirect_entry_point_retained": true,
+      "no_authorization_header_added": true
+    },
+    {
+      "case": "short_complete_stream_no_retry",
+      "real_downloader_called": true,
+      "attempts": 1,
+      "network_open_calls": 1,
+      "delays": [],
+      "outcome": "ReleaseError",
+      "source_file_and_partial_integrity_passed": true,
+      "original_TLS_and_NoRedirect_entry_point_retained": true,
+      "no_authorization_header_added": true
+    },
+    {
+      "case": "preexisting_partial_untouched",
+      "real_downloader_called": true,
+      "attempts": 1,
+      "network_open_calls": 0,
+      "delays": [],
+      "outcome": "ReleaseError",
+      "source_file_and_partial_integrity_passed": true,
+      "original_TLS_and_NoRedirect_entry_point_retained": true,
+      "no_authorization_header_added": true
+    },
+    {
+      "case": "preexisting_final_mismatch_untouched",
+      "real_downloader_called": true,
+      "attempts": 1,
+      "network_open_calls": 0,
+      "delays": [],
+      "outcome": "ReleaseError",
+      "source_file_and_partial_integrity_passed": true,
+      "original_TLS_and_NoRedirect_entry_point_retained": true,
+      "no_authorization_header_added": true
+    },
+    {
+      "case": "unreviewed_url_rejected",
+      "real_downloader_called": true,
+      "attempts": 1,
+      "network_open_calls": 0,
+      "delays": [],
+      "outcome": "ReleaseError",
+      "source_file_and_partial_integrity_passed": true,
+      "original_TLS_and_NoRedirect_entry_point_retained": true,
+      "no_authorization_header_added": true
+    }
+  ],
+  "case_count": 39,
+  "all_passed": true,
+  "bounds": {
+    "attempts_per_object": 3,
+    "delay_sequence_seconds": [
+      1,
+      2
+    ]
+  },
+  "real_network_requests": 0,
+  "shared_repository_edits": 0,
+  "new_effects": false
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/review_sources",
+  "decision": "source_publication_attempt2_failed_after_partial_verified_acquisition",
+  "source_revision": "768335fe6474e935ce1ab3e185dafd4bc4c64a6f",
+  "run_id": 48780946123,
+  "run_attempt": 2,
+  "workflow_id": 426746416,
+  "job_id": 149974218098,
+  "artifact": {
+    "id": 16520483314,
+    "name": "hf-experiment-pipeline-768335fe6474e935ce1ab3e185dafd4bc4c64a6f-48780946123",
+    "size_in_bytes": 41796,
+    "url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16520483314",
+    "archive_download_url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16520483314/zip",
+    "expired": false,
+    "created_at": "2026-12-11T12:32:05Z",
+    "expires_at": "2026-12-25T12:32:03Z",
+    "updated_at": "2026-12-11T12:32:05Z",
+    "digest": "sha256:44e21559a7e0b2f61d46c280583050721d3cfa79392cf30f82b974f89fd1511a",
+    "workflow_run": {
+      "id": 48780946123,
+      "repository_id": 1467227964,
+      "head_repository_id": 1467227964,
+      "head_branch": "main",
+      "head_sha": "768335fe6474e935ce1ab3e185dafd4bc4c64a6f"
+    }
+  },
+  "artifact_SHA256_and_ZIP_CRC_verified": true,
+  "input_receipt_sha256": "a290f75ebc179e3f2584571fd0db39b5a74b3319b4a738e66b97598cce3a2816",
+  "inventory_receipt_sha256": "3364a19d4d535f38fd9b0ccd6cd715a59d1814ff6cbc3c11a1c0c78afa0a68ae",
+  "authentication_receipt_sha256": "9b2cee9c1a7d8fd6b01bc31116db9b9455719550c2af0706d86d8e79264e78bd",
+  "plan_sha256": "a72631dd8870214b4a58b7534f7f82e6aedfbc5c2b8311afc4c086fa690f2f1e",
+  "target_release": {
+    "failure_type": "URLError",
+    "hub_parent_commit": "46721f972503d093d174da967cc95d25ffb62f53",
+    "release_id": "2026-12-11-venomics-curation",
+    "role": "input",
+    "source_cache_cleanup": {
+      "newly_fetched_bytes": 87187439,
+      "newly_fetched_files": 9,
+      "removed_bytes": 0,
+      "removed_files": 0,
+      "retained": [],
+      "status": "retained_until_verified"
+    },
+    "source_disk_budget": {
+      "free_bytes_before": 90466820096,
+      "pending_source_bytes": 408300158,
+      "reserve_bytes": 2000000000
+    },
+    "status": "failed"
+  },
+  "prior_release_status_counts": {
+    "already_published_verified": 28,
+    "remote_verified": 7,
+    "failed": 1
+  },
+  "prior_releases_verified": 35,
+  "hub_revision": "46721f972503d093d174da967cc95d25ffb62f53",
+  "curation_publication_claimed": false,
+  "continued_failure_interpretation": "The acquire-and-publish step is reported as conclusion success by the normalized job API, but its command exited 1 and the authenticated publication receipt is failed. The workflow preserved the partial-release failure; later inventory failed and downstream experiment/result steps were skipped.",
+  "cause": "The receipt records URLError without underlying exception text. No DNS, TLS, proxy, provider or transient cause is established.",
+  "resource_observation": "Free disk exceeded all pending source bytes plus the declared reserve. No disk-space failure was recorded.",
+  "prior_attempt_preserved": {
+    "artifact_id": 16521322217,
+    "sha256": "c409ef6c578be776c25023913179d12a4f67be3afd7e3cc4ec9dc59c44913a59",
+    "review_file": "source-publication-217-attempt1.json"
+  },
+  "scope": "This finding concerns additional-source acquisition/publication. The previously published immutable VIT numerical inputs, accepted source, N1, protocol and freeze remain separate.",
+  "unchanged_boundary": "The one bounded failed-job retry used the same source commit, plan, URLs, publisher, workflow, TLS verification, privacy/security gates and credentials boundary.",
+  "decision_impact": "No curation publication claim. Do not perform another blind retry. Review any exact official source URL extension and still-unpublished manifest as a separate bounded change; keep both failed attempts and the executed immutable analysis source.",
+  "strongest_alternative": "Successful acquisition of nine objects shows progress but does not establish complete acquisition or publication. A normalized continued-success step label cannot override the failed authenticated receipt and unchanged Hub revision.",
+  "attempted_falsification": [
+    "Authenticated exact run/attempt/source and artifact metadata independently.",
+    "Rehashed the complete downloaded ZIP and passed every member CRC.",
+    "Compared both extracted receipt byte strings to ZIP members.",
+    "Counted all older verified releases and inspected the sole new failed release.",
+    "Checked current inventory, Hub parent revision and job failure lines for any evidence of successful curation publication; none appears."
+  ]
+}

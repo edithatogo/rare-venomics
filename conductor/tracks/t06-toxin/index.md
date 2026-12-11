@@ -23,6 +23,15 @@ genetic-susceptibility and clinical claims remain conditional.
   `T06.allergy_response_admission` and `T06.allergy_response_results`; its
   [new protocol](../../../research/analyses/venomics-vit-pilot-2026-12-11/t06/n1.json)
   preserves the eleven-person denominator and the author-RMA measurement scale.
+- Its [complete executed results and independent N2](../../../research/releases/2026-12-11-venomics-vit-results/N2.md)
+  now retain all 18,487 features, zero exclusions and full person-omission
+  sensitivity. The original-study and later reuse evidence support a
+  reproducibility benchmark; clinical and population claims remain held.
+- The [GSE240503 early-immunotherapy intake](../../../research/releases/2026-12-11-t06-early-vit-originals/dataset-card.md)
+  is a separate sorted Th2-cell RNA-seq source: 187 assays from 38
+  source-labelled people. The processed workbook, article and linked original
+  code are acquired; source-specific measurement, missingness and batch
+  qualification precede any new analysis.
 - [Remaining source and batch curation](../../../research/qualification/venomics-curation-2026-12-11/README.md)
   narrows resolved questions while retaining the mouse control, biological-unit,
   normalization, processing and clinical-interpretation limits.

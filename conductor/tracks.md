@@ -190,7 +190,7 @@ Prerequisites: `T00.context`, `T00.hosted_ci`.
 
 ## `T06.allergy_response_results`
 
-Recorded status: planned.
+Recorded status: complete.
 
 Prerequisites: `T06.allergy_response_admission`.
 

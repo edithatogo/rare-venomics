@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "phase": "N2_author_receiving_existing_hosted_outputs",
+  "status": "passed",
+  "new_effects_computed": false,
+  "additional_feature_selection": false,
+  "source_revision": "768335fe6474e935ce1ab3e185dafd4bc4c64a6f",
+  "run_id": 48780946213,
+  "strict_run_id": 48780946121,
+  "archive": {
+    "bytes": 1383365,
+    "sha256": "a9522dbdd85fb773e60a604739205776b80971632e07555460d964762261a743",
+    "CRC_passed": true
+  },
+  "objects": [
+    {
+      "path": "excluded-features.csv",
+      "sha256": "50afe534fa56f73b3055806c7616deb22d74d05657674cae4a22ae7190dc5b9d",
+      "size_bytes": 19
+    },
+    {
+      "path": "feature-response.csv",
+      "sha256": "a8880524e1ab82aa7c47324e62f8702307be7a2b4c531a33b429b9403480c9a1",
+      "size_bytes": 3738047
+    },
+    {
+      "path": "receipt.json",
+      "sha256": "990234485e9f17de0ebdcbf9501d391292dcd4f862e04c3a9427c345ff5661d1",
+      "size_bytes": 2828
+    },
+    {
+      "path": "execution.json",
+      "sha256": "61569b4eb88febb5dd79bf879bfdc03665c8ce4e4cf31d29645b1f6bb087b656",
+      "size_bytes": 2173
+    },
+    {
+      "path": "vit-strict-gate.json",
+      "sha256": "4d3a9d8a4a422add1c3a00704580cdf4e0cf335887e8cadca8af71e75337e6ab",
+      "size_bytes": 234
+    },
+    {
+      "path": "vit-artifact-provenance.json",
+      "sha256": "efc0c300a8458473a03e03d70a686b73a038df30dfde44be4f6100a48d6d78a8",
+      "size_bytes": 958
+    },
+    {
+      "path": "receiving-main-217.json",
+      "sha256": "928f6e7eb6ff1dd760d6fa92244a65e0dd51b70966945dc3c89a0a87c3e4d158",
+      "size_bytes": 4703
+    },
+    {
+      "path": "full-oracle-actual-receipt.json",
+      "sha256": "830a6dbba7d39b5f6c97c9073b323c99f929a76bf4e8b2ca9583060ad4246df6",
+      "size_bytes": 4887
+    }
+  ],
+  "complete_feature_rows": 18487,
+  "unique_original_keys": 18487,
+  "fixed_contrast": true,
+  "exclusions": 0,
+  "all_public_numeric_values_finite": true,
+  "all_person_direction_counts_sum_to_11": true,
+  "public_person_labels_absent": true,
+  "private_payload_generated": false,
+  "numerical_recalculation": "None by author. Separate independent full-family oracle receipt is bound above."
+}

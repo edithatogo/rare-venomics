@@ -1,0 +1,161 @@
+{
+  "schema_version": 2,
+  "review_id": "VENOMICS-BOUNDED-SOURCE-RETRY-INDEPENDENT-2026-12-11",
+  "candidate_revision": {
+    "base": "768335fe6474e935ce1ab3e185dafd4bc4c64a6f",
+    "state": "Working candidate; exact pipeline/test identities below. Final integrated candidate/CI separately required."
+  },
+  "scope": "Bounded retry around the existing input-publication source fetch call only; no source expansion, Hub write retry or new biological analysis is accepted by this receipt.",
+  "execution_mode": "actual_independent_agent_read_only_review_and_synthetic_adversarial_execution",
+  "reviewers": [
+    {
+      "agent": "/root/review_sources",
+      "roles": [
+        "R05",
+        "R06"
+      ],
+      "author_of_reviewed_files": false,
+      "model_identity": "GPT-6 Astra Pro as exposed in session; build/version not exposed",
+      "tools": "Complete production diff/AST isolation, 39 independent negative/positive cases including real downloader with synthetic responses, independent 59-test and final 123-test suites."
+    }
+  ],
+  "decision": "accepted_before_execution",
+  "decision_scope": "The exact bounded pipeline retry implementation and regression only. Actual new hosted acquisition/publication and final release source selection remain unobserved by this acceptance.",
+  "reviewed_file_identities": [
+    {
+      "path": "tools/hf-release/pipeline.py",
+      "size_bytes": 42266,
+      "sha256": "85c14e70247c0433bf1c7d740c28e297609df11e944e2ece292961096602de4e"
+    },
+    {
+      "path": "tools/hf-release/tests/test_pipeline.py",
+      "size_bytes": 78227,
+      "sha256": "ebab3730a1369d68eb1dc25c147d2ebb8615dbcec744946533e1392ed313de97"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "source-retry-independent-checks.json",
+      "size_bytes": 9525,
+      "sha256": "27bd072eed59e798c98af6a0a4ee50eaa14834bb44f01887661ef86494dae931"
+    },
+    {
+      "path": "source-retry-ast-checks.json",
+      "size_bytes": 1272,
+      "sha256": "c054ab0751b3df76cd480a987e44a00e5063d7237dc89933a2610d3edab46039"
+    },
+    {
+      "path": "source-retry-final-regression.json",
+      "size_bytes": 1247,
+      "sha256": "98c3e7c9cd315380df24d38383bd9b26a52db3e5e56117fc0834c11012b9176a"
+    },
+    {
+      "path": "source-publication-217-attempt1.json",
+      "size_bytes": 2845,
+      "sha256": "a2f02dd9a9f5cc9007cd5f15919ef22044aefcb570e95ed24b8c0a1cd3954315"
+    },
+    {
+      "path": "source-publication-217-attempt2.json",
+      "size_bytes": 4656,
+      "sha256": "539a7378262e2099222af75d08531e85ac2a9939a5d6a65e236cf2cda7a99b29"
+    }
+  ],
+  "findings": [
+    {
+      "id": "TR-001",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Finite, source-only retry boundary",
+      "observation": "Exactly three attempts and literal 1/2-second waits surround one pub.fetch_archive call. Whole pipeline AST is unchanged after removing the two helpers, supporting imports, literal attempt count and restoring that one original call. There is no Hub-write retry, configuration-controlled bound, new endpoint, credential or transport fallback.",
+      "interpretation": "The change provides a bounded resilience improvement without broadening publication authority.",
+      "recommended_action": "Retain these exact bounds and the original source endpoints.",
+      "status": "resolved",
+      "evidence": [
+        "source-retry-ast-checks.json",
+        "source-retry-independent-checks.json"
+      ]
+    },
+    {
+      "id": "TR-002",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Typed temporary failures only",
+      "observation": "HTTP 429/500/502/503/504, timeout/connection/incomplete-read errors and EAI_AGAIN DNS failures can retry. All examined TLS/certificate, redirect/auth/permanent HTTP, permanent DNS, string-reason URLError, integrity, file-existence and local-disk/permission failures stop on the first attempt. HTTPError is classified before URLError.",
+      "interpretation": "A retry does not relax certificate, redirect, source validation, integrity or local ownership requirements.",
+      "recommended_action": "Do not widen the classification from a future opaque error without evidence.",
+      "status": "resolved",
+      "evidence": [
+        "source-retry-independent-checks.json"
+      ]
+    },
+    {
+      "id": "TR-003",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Partial ownership and complete-byte identity",
+      "observation": "Independent real-downloader tests interrupted streams after a partial write, then verified cleanup of only the owned partial before successful retry. Same-size wrong checksum, short/oversize streams, pre-existing partial/final mismatch and unreviewed URLs failed without retry or overwrite. Original 90-second timeout, User-Agent, NoRedirect handler, no Authorization header and complete SHA256/size verification were preserved. Author integration tests also exercised cleanup after immutable remote readback and terminal Hub-write failure.",
+      "interpretation": "The retry wrapper preserves source ownership, exclusive final creation and complete-byte verification.",
+      "recommended_action": "Keep verified-source cache cleanup downstream of actual immutable remote verification.",
+      "status": "resolved",
+      "evidence": [
+        "source-retry-independent-checks.json",
+        "source-retry-final-regression.json"
+      ]
+    },
+    {
+      "id": "TR-004",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Failure evidence and disclosure",
+      "observation": "Every attempted source fetch records ordinal, safe error class/status/errno, scheduling and final outcome. Synthetic private exception text, partial bytes, URL messages and headers never entered the receipt. Exhaustion preserved the original exception and finite attempts.",
+      "interpretation": "Future failure evidence will distinguish eligible temporary errors without exposing error body content.",
+      "recommended_action": "Retain both original failed publication attempts and do not claim their underlying cause is now known.",
+      "status": "resolved",
+      "evidence": [
+        "source-retry-independent-checks.json",
+        "source-publication-217-attempt1.json",
+        "source-publication-217-attempt2.json"
+      ]
+    },
+    {
+      "id": "TR-005",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Actual independent validation and historical source preservation",
+      "observation": "The exact retry logic passed 39 independent adversarial cases and all 59 pipeline tests. An overlapping full-suite run encountered the new publisher constants before the corresponding active pin/count completed updating (5 failures, 21 errors); that failure is retained. Once the three source URLs, active pin and exact count were final, all 123 tests passed. The executed VIT freeze and N1 were not changed.",
+      "interpretation": "The scoped code review is accepted; final integrated receiving and hosted execution must still use actual exact candidate evidence.",
+      "recommended_action": "Keep historical execution at immutable source 768335fe and do not silently refresh its freeze to the new publisher bytes.",
+      "status": "resolved",
+      "evidence": [
+        "source-retry-final-regression.json",
+        "source-retry-ast-checks.json"
+      ]
+    }
+  ],
+  "actual_checks": {
+    "independent_adversarial_cases": 39,
+    "independent_pipeline_tests": 59,
+    "independent_final_publisher_pipeline_tests": 123,
+    "final_exit_code": 0,
+    "real_network_requests_in_adversarial_checks": 0,
+    "new_effects": false,
+    "shared_author_files_modified_by_reviewer": false
+  },
+  "strongest_alternative_explanation": "The original URLError may have a reason outside the deliberately narrow retry classes. The two failed original receipts contain no underlying exception detail; this patch cannot be represented as a proven repair of a specific TLS/DNS/provider cause or a guarantee of publication.",
+  "attempted_falsification": [
+    "Forced redirects, certificate failures, authentication errors, permanent DNS, opaque URLError, local disk errors and corrupt complete bytes; none retried.",
+    "Exhausted repeated transient failures; observed exactly three calls and two waits.",
+    "Interrupted real downloader streams and inspected final/partial ownership; no stale partial or overwritten pre-existing data.",
+    "Injected private error messages/headers/partial bytes; output remained type/status/errno only.",
+    "Compared the complete production AST with the accepted source after isolating only the declared wrapper addition.",
+    "Ran final full suite after the exact source-list/count/pin integration completed."
+  ],
+  "adversarial_findings": [],
+  "limitations": [
+    "No new hosted acquisition success is claimed.",
+    "Source release manifests, three new URL rights/source identities and final SAST registry binding are reviewed separately.",
+    "No actual biological source computation, model fitting or scientific admission was performed."
+  ],
+  "decision_impact": "Proceed to exact integrated review/required CI with unchanged publisher transport, TLS, redirect, source-byte and publication gates. Preserve the two failed attempts; only a subsequent authenticated publication receipt and immutable Hub readback can establish source delivery.",
+  "reviewed_at_utc": "2026-12-11T12:55:02.194095+00:00"
+}
