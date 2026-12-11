@@ -1,0 +1,752 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "timezone": "Australia/Brisbane",
+  "scope": "GSE92866 separate paired venom-allergy immunotherapy descriptive benchmark",
+  "queries": [
+    {
+      "provider": "Europe PMC REST",
+      "query": "\"GSE92866\"",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22GSE92866%22&format=json&resultType=core&pageSize=1000",
+      "attempted_at_utc": "2026-12-11T10:29:11.756820+00:00",
+      "status": "acquired",
+      "hit_count": 1,
+      "returned_records": 1,
+      "all_returned_for_exact_query": true,
+      "raw_bytes": 7125,
+      "raw_sha256": "edfbacb59f167ea53f09a572a3af94c9fca7661bca8e3ce676ed83020d76ab8f",
+      "record_identifiers": [
+        {
+          "pmid": "31290545",
+          "doi": "10.1093/database/baz066",
+          "title": "A curated collection of transcriptome datasets to investigate the molecular mechanisms of immunoglobulin E-mediated atopic diseases."
+        }
+      ]
+    },
+    {
+      "provider": "Europe PMC REST",
+      "query": "\"GSE92866\" AND (paired OR batch OR reanalysis OR stability)",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22GSE92866%22%20AND%20%28paired%20OR%20batch%20OR%20reanalysis%20OR%20stability%29&format=json&resultType=core&pageSize=1000",
+      "attempted_at_utc": "2026-12-11T10:29:11.757174+00:00",
+      "status": "acquired",
+      "hit_count": 1,
+      "returned_records": 1,
+      "all_returned_for_exact_query": true,
+      "raw_bytes": 7174,
+      "raw_sha256": "344da6719fbe80383814e7ea0e0a279e3595d429c535077b132c70a7739b590c",
+      "record_identifiers": [
+        {
+          "pmid": "31290545",
+          "doi": "10.1093/database/baz066",
+          "title": "A curated collection of transcriptome datasets to investigate the molecular mechanisms of immunoglobulin E-mediated atopic diseases."
+        }
+      ]
+    },
+    {
+      "provider": "Europe PMC REST",
+      "query": "\"venom immunotherapy\" AND (\"gene expression\" OR transcriptome)",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22venom%20immunotherapy%22%20AND%20%28%22gene%20expression%22%20OR%20transcriptome%29&format=json&resultType=core&pageSize=1000",
+      "attempted_at_utc": "2026-12-11T10:29:11.757561+00:00",
+      "status": "acquired",
+      "hit_count": 125,
+      "returned_records": 125,
+      "all_returned_for_exact_query": true,
+      "raw_bytes": 1187261,
+      "raw_sha256": "c353dcd43694246f5ef9b6eb0c0977a2e575525964094582f545c0e3d43ffdb9",
+      "record_identifiers": [
+        {
+          "pmid": "38542470",
+          "doi": "10.3390/ijms25063499",
+          "title": "Blood Transcriptomics Identifies Multiple Gene Expression Pathways Associated with the Clinical Efficacy of <i>Hymenoptera</i> Venom Immunotherapy."
+        },
+        {
+          "pmid": "42188601",
+          "doi": "10.3390/toxins18050198",
+          "title": "Transcriptome-Metabolome Integration Deciphers the Metabolic and Transcriptional Reprogramming in Mice Due to &lt;i&gt;Vespa mandarinia&lt;/i&gt; Venom."
+        },
+        {
+          "pmid": "41790624",
+          "doi": "10.1097/md.0000000000047952",
+          "title": "Research hotspots and trends on bee venom therapy: A bibliometric and visualization analysis from 2004 to 2024."
+        },
+        {
+          "pmid": "39935189",
+          "doi": "10.1002/iid3.70132",
+          "title": "Omalizumab Treated Urticaria Patients Display T Cell and Thrombocyte-Associated Gene Regulation."
+        },
+        {
+          "pmid": "40588688",
+          "doi": "10.1007/s12016-025-09069-8",
+          "title": "Towards a Multi-omics Understanding of Anaphylaxis: Insights into Pathogenesis and Biomarker Identification."
+        },
+        {
+          "pmid": "42113370",
+          "doi": "10.1007/s11882-026-01279-0",
+          "title": "MicroRNAs as current diagnostic biomarkers and potential therapeutic targets in allergic and non-allergic rhinitis - A functional characterization."
+        },
+        {
+          "pmid": "42111357",
+          "doi": "10.5414/alx02600e",
+          "title": "Decoding allergy in vitro: Challenges and clinical use of humoral and cellular methods."
+        },
+        {
+          "pmid": "42493475",
+          "doi": "10.1097/cm9.0000000000004189",
+          "title": "Recent advances in allergen immunotherapy."
+        },
+        {
+          "pmid": "37386045",
+          "doi": "10.1038/s41598-023-37593-0",
+          "title": "Time-dependent cytokines changes in ultra-rush wasp venom immunotherapy."
+        },
+        {
+          "pmid": "32559011",
+          "doi": "10.1002/jgm.3243",
+          "title": "COMMD8 changes expression during initial phase of wasp venom immunotherapy."
+        },
+        {
+          "pmid": "41596548",
+          "doi": "10.3390/ijms27020902",
+          "title": "MicroRNAs-Are They Possible Markers of Allergic Diseases and Efficient Immunotherapy?"
+        },
+        {
+          "pmid": "41097424",
+          "doi": "10.3390/molecules30194003",
+          "title": "Therapeutic Bioactivity Exerted by the &lt;i&gt;Apis mellifera&lt;/i&gt; Bee Venom and Its Major Protein Melittin: A Scoping Review."
+        },
+        {
+          "pmid": "42426927",
+          "doi": "10.1186/s13223-026-01031-3",
+          "title": "2025 abstracts from the 80th Annual Scientific Meeting of the Canadian Society of Allergy and Clinical Immunology."
+        },
+        {
+          "pmid": "31122084",
+          "doi": "10.1080/08820139.2019.1617303",
+          "title": "Changing microRNA Expression during Three-Month Wasp Venom Immunotherapy."
+        },
+        {
+          "pmid": "41357525",
+          "doi": "10.3389/fmed.2025.1716614",
+          "title": "Multisystem injury after wasp stings in the Qinling range, Shaanxi, China: clinical profile and independent predictors of poor outcome."
+        },
+        {
+          "pmid": "30312636",
+          "doi": "10.1016/j.imlet.2018.10.005",
+          "title": "Genome-wide analysis of gene expression after one year of venom immunotherapy."
+        },
+        {
+          "pmid": "32994784",
+          "doi": "10.5114/ada.2019.83655",
+          "title": "Expression of eosinophils, RANTES and IL-25 in the first phase of Hymenoptera venom immunotherapy."
+        },
+        {
+          "pmid": "40976355",
+          "doi": "10.1016/j.jaip.2025.09.012",
+          "title": "Preparing Allergists to Practice in 2050 Using Artificial Intelligence."
+        },
+        {
+          "pmid": "30183661",
+          "doi": "10.18176/jiaci.0303",
+          "title": "Limited Long-Term Impact of Insect Venom Immunotherapy on the Micro-RNA Landscape in Whole Blood."
+        },
+        {
+          "pmid": "37999519",
+          "doi": "10.3390/toxins15110656",
+          "title": "Structural Similarities, in Relation with the Cross-Reactivity, of Hymenoptera Allergenic Dipeptidyl Peptidases IV-An Overall Comparison Including a New Dipeptidyl Peptidase IV Sequence from <i>Vespa velutina</i>."
+        },
+        {
+          "pmid": "27441833",
+          "doi": "10.1159/000447637",
+          "title": "Changes in the Expression of MicroRNA in the Buildup Phase of Wasp Venom Immunotherapy: A Pilot Study."
+        },
+        {
+          "pmid": "40106030",
+          "doi": "10.1007/s10787-025-01685-2",
+          "title": "Exploring the anti-anaphylaxis potential of natural products: A Review."
+        },
+        {
+          "pmid": "40612956",
+          "doi": "10.3389/fimmu.2025.1613719",
+          "title": "Tumor necrosis factor receptor 2 in allergen tolerance: a perspective view."
+        },
+        {
+          "pmid": "31290545",
+          "doi": "10.1093/database/baz066",
+          "title": "A curated collection of transcriptome datasets to investigate the molecular mechanisms of immunoglobulin E-mediated atopic diseases."
+        },
+        {
+          "pmid": "34079922",
+          "doi": "10.5414/alx02234e",
+          "title": "Precision medicine reaching out to the patients in allergology - a German-Japanese workshop report."
+        },
+        {
+          "pmid": "24160178",
+          "doi": "10.1186/2045-7022-3-35",
+          "title": "Gene expression analysis in allergology: the prediction of Hymenoptera venom allergy severity and treatment efficacy."
+        },
+        {
+          "pmid": "33020697",
+          "doi": "10.1186/s12948-020-00134-5",
+          "title": "Management of the patient with allergic and immunological disorders in the pandemic COVID-19 era."
+        },
+        {
+          "pmid": "33920429",
+          "doi": "10.3390/ijerph18084011",
+          "title": "New Biomarkers of <i>Hymenoptera</i> Venom Allergy in a Group of Inflammation Factors."
+        },
+        {
+          "pmid": "37755421",
+          "doi": "10.1097/aci.0000000000000943",
+          "title": "Atopic manifestations of inborn errors of immunity."
+        },
+        {
+          "pmid": "42907891",
+          "doi": "10.1186/s12919-026-00404-1",
+          "title": "Abstracts from the 3rd International BeSafeBeeHoney Conference - BeeForward: building a safe European value chain in beekeeping products."
+        },
+        {
+          "pmid": "25004111",
+          "doi": "10.1016/j.molimm.2014.06.023",
+          "title": "Expression of Th1, Th2, lymphocyte trafficking and activation markers on CD4+ T-cells of Hymenoptera allergic subjects and after venom immunotherapy."
+        },
+        {
+          "pmid": "37104204",
+          "doi": "10.3390/toxins15040266",
+          "title": "Proteomics of <i>Vespa velutina nigrithorax</i> Venom Sac Queens and Workers: A Quantitative SWATH-MS Analysis."
+        },
+        {
+          "pmid": "37638034",
+          "doi": "10.3389/fimmu.2023.1224092",
+          "title": "Immunomodulatory effects of inulin and its intestinal metabolites."
+        },
+        {
+          "pmid": "31947554",
+          "doi": "10.3390/toxins12010047",
+          "title": "Characterization of Venom Components and Their Phylogenetic Properties in Some Aculeate Bumblebees and Wasps."
+        },
+        {
+          "pmid": "34476503",
+          "doi": "10.3892/mmr.2021.12393",
+          "title": "MicroRNA\u2011502\u20113p promotes <i>Mycobacterium\u00a0tuberculosis</i> survival in macrophages by modulating the inflammatory response by targeting ROCK1."
+        },
+        {
+          "pmid": "32983092",
+          "doi": "10.3389/fimmu.2020.01826",
+          "title": "Predicting Success of Allergen-Specific Immunotherapy."
+        },
+        {
+          "pmid": "27086366",
+          "doi": "10.1007/s00005-016-0397-7",
+          "title": "The Role of TRAF4 and B3GAT1 Gene Expression in the Food Hypersensitivity and Insect Venom Allergy in Mastocytosis."
+        },
+        {
+          "pmid": "36172292",
+          "doi": "10.3389/falgy.2022.993937",
+          "title": "Role of microRNAs in type 2 diseases and allergen-specific immunotherapy."
+        },
+        {
+          "pmid": "23450838",
+          "doi": "10.1002/cyto.b.21084",
+          "title": "Basophilic histamine content and release during venom immunotherapy: insights by flow cytometry."
+        },
+        {
+          "pmid": "28342911",
+          "doi": "10.1016/j.jaci.2016.12.989",
+          "title": "Basophils, high-affinity IgE receptors, and CCL2 in human anaphylaxis."
+        },
+        {
+          "pmid": "23066930",
+          "doi": "10.1111/all.12044",
+          "title": "Short-term venom immunotherapy induces desensitization of Fc\u03b5RI-mediated basophil response."
+        },
+        {
+          "pmid": "21624750",
+          "doi": "10.1016/j.anai.2011.01.007",
+          "title": "Changes in gene expression caused by insect venom immunotherapy responsible for the long-term protection of insect venom-allergic patients."
+        },
+        {
+          "pmid": "26229493",
+          "doi": "10.2147/jaa.s62288",
+          "title": "Stinging insect allergy: current perspectives on venom immunotherapy."
+        },
+        {
+          "pmid": "20334904",
+          "doi": "10.1016/j.jaci.2010.01.021",
+          "title": "Gene expression analysis in predicting the effectiveness of insect venom immunotherapy."
+        },
+        {
+          "pmid": "22023772",
+          "doi": null,
+          "title": "The adhesion molecule ICAM-1 is overexpressed in patients with Hymenoptera venom allergy and decreases after ultrarush venom immunotherapy."
+        },
+        {
+          "pmid": "20584008",
+          "doi": "10.1111/j.1398-9995.2010.02430.x",
+          "title": "Early markers for protective mechanisms during rush venom immunotherapy."
+        },
+        {
+          "pmid": "27909577",
+          "doi": "10.12688/f1000research.9565.1",
+          "title": "Advances in the understanding and clinical management of mastocytosis and clonal mast cell activation syndromes."
+        },
+        {
+          "pmid": null,
+          "doi": null,
+          "title": "92\u2003Serum CTLA-4 AND IL-10 in Hymenoptera Venom Immunotherapy: Equivalence of Different Induction Regimens"
+        },
+        {
+          "pmid": null,
+          "doi": null,
+          "title": "Abstracts from the 56th European Society of Human Genetics (ESHG) Conference: Hybrid Posters"
+        },
+        {
+          "pmid": "33688482",
+          "doi": "10.22088/ijmcm.bums.9.4.246",
+          "title": "Aberrant Expression of Immune-related MicroRNAs in Pediatric Patients with Asthma."
+        },
+        {
+          "pmid": "29507554",
+          "doi": "10.5114/ada.2017.71105",
+          "title": "The role of regulatory T cells and genes involved in their differentiation in pathogenesis of selected inflammatory and neoplastic skin diseases. Part II: The Treg role in skin diseases pathogenesis."
+        },
+        {
+          "pmid": "17130676",
+          "doi": "10.2332/allergolint.55.355",
+          "title": "Osteopontin: a potential biomarker for successful bee venom immunotherapy and a potential molecule for inhibiting IgE-mediated allergic responses."
+        },
+        {
+          "pmid": "39092234",
+          "doi": "10.3389/fphar.2024.1412245",
+          "title": "Harnessing the power of bee venom for therapeutic and regenerative medical applications: an updated review."
+        },
+        {
+          "pmid": null,
+          "doi": null,
+          "title": "2023 CSACI annual scientific meeting book of abstracts"
+        },
+        {
+          "pmid": "30042313",
+          "doi": "10.3390/toxins10080305",
+          "title": "Current Advances in Immunological Studies on the Vespidae Venom Antigen 5: Therapeutic and Prophylaxis to Hypersensitivity Responses."
+        },
+        {
+          "pmid": "24484850",
+          "doi": "10.1186/1710-1492-9-40",
+          "title": "Impact of allergic rhinitis and specific subcutaneous immunotherapy on peripheral blood basophils of patients sensitized to Dermatophagoides pteronyssinus."
+        },
+        {
+          "pmid": "26131770",
+          "doi": "10.3390/toxins7072413",
+          "title": "Therapeutic Effects of Bee Venom on Immunological and Neurological Diseases."
+        },
+        {
+          "pmid": "26184309",
+          "doi": "10.3390/toxins7072551",
+          "title": "Facing Hymenoptera Venom Allergy: From Natural to Recombinant Allergens."
+        },
+        {
+          "pmid": "33292572",
+          "doi": "10.1186/s13601-020-00366-3",
+          "title": "Highlights and recent developments in allergic diseases in EAACI journals (2019)."
+        },
+        {
+          "pmid": "33745886",
+          "doi": "10.1016/j.jaci.2021.03.008",
+          "title": "Proceedings from the Inaugural American Initiative in Mast Cell Diseases (AIM) Investigator Conference."
+        },
+        {
+          "pmid": "29431885",
+          "doi": "10.1111/cea.13117",
+          "title": "Important and specific role for basophils in acute allergic reactions."
+        },
+        {
+          "pmid": "36238572",
+          "doi": "10.3389/fphar.2022.1001553",
+          "title": "Pharmacological effects and mechanisms of bee venom and its main components: Recent progress and perspective."
+        },
+        {
+          "pmid": "26131769",
+          "doi": "10.3390/toxins7072385",
+          "title": "Venom Proteins from Parasitoid Wasps and Their Biological Functions."
+        },
+        {
+          "pmid": "26525001",
+          "doi": "10.1186/s40413-015-0080-1",
+          "title": "2015 update of the evidence base: World Allergy Organization anaphylaxis guidelines."
+        },
+        {
+          "pmid": "34681933",
+          "doi": "10.3390/ijms222011270",
+          "title": "Mastocytosis and Mast Cell Activation Disorders: Clearing the Air."
+        },
+        {
+          "pmid": "41496885",
+          "doi": null,
+          "title": "Abstracts of the Annual Meeting of the Iuliu Ha\u0163ieganuUniversity of Medicine and Pharmacy: 8&lt;sup&gt;th&lt;/sup&gt; - 13&lt;sup&gt;th&lt;/sup&gt; December 2025, Cluj-Napoca."
+        },
+        {
+          "pmid": "38017537",
+          "doi": "10.1186/s12951-023-02223-4",
+          "title": "Recent advances in melittin-based nanoparticles for antitumor treatment: from mechanisms to targeted delivery strategies."
+        },
+        {
+          "pmid": "29569506",
+          "doi": "10.2217/imt-2017-0138",
+          "title": "Impact of allergen immunotherapy in allergic asthma."
+        },
+        {
+          "pmid": null,
+          "doi": null,
+          "title": "Proceedings of the Canadian Society of Allergy and Clinical Immunology Annual Scientific Meeting 2017"
+        },
+        {
+          "pmid": "32186703",
+          "doi": "10.1042/bsr20200256",
+          "title": "Mechanisms of allergen-specific immunotherapy for allergic rhinitis and food allergies."
+        },
+        {
+          "pmid": "9770332",
+          "doi": "10.1006/cyto.1998.0348",
+          "title": "Early modifications of chemokine production and mRNA expression during rush venom immunotherapy."
+        },
+        {
+          "pmid": "34145601",
+          "doi": "10.1111/imr.12991",
+          "title": "Immunoregulation by antibody secreting cells in inflammation, infection, and cancer."
+        },
+        {
+          "pmid": "32128023",
+          "doi": "10.1016/j.waojou.2019.100080",
+          "title": "IgE allergy diagnostics and other relevant tests in allergy, a World Allergy Organization position paper."
+        },
+        {
+          "pmid": "8675214",
+          "doi": "10.1046/j.1365-2567.1996.506585.x",
+          "title": "Venom immunotherapy modulates interleukin-4 and interferon-gamma messenger RNA expression of peripheral T lymphocytes."
+        },
+        {
+          "pmid": "27942432",
+          "doi": "10.1007/s40521-016-0103-3",
+          "title": "Mast Cell Clonal Disorders: Classification, Diagnosis and Management."
+        },
+        {
+          "pmid": "20525130",
+          "doi": "10.1186/1710-1492-4-3-95",
+          "title": "Chitosan Interferon-gamma Nanogene Therapy for Lung Disease: Modulation of T-Cell and Dendritic Cell Immune Responses."
+        },
+        {
+          "pmid": "30884251",
+          "doi": "10.1080/1744666x.2019.1596800",
+          "title": "Recent advances in our understanding of mast cell activation - or should it be mast cell mediator disorders?"
+        },
+        {
+          "pmid": "24733549",
+          "doi": "10.1371/journal.pone.0094762",
+          "title": "Down-regulation of Fc\u03b5RI-mediated CD63 basophil response during short-term VIT determined venom-nonspecific desensitization."
+        },
+        {
+          "pmid": "22824368",
+          "doi": "10.1186/1476-511x-11-93",
+          "title": "Bioactivity of Samsum ant (Pachycondyla sennaarensis) venom against lipopolysaccharides through antioxidant and upregulation of Akt1 signaling in rats."
+        },
+        {
+          "pmid": null,
+          "doi": null,
+          "title": "Presentations"
+        },
+        {
+          "pmid": "21731687",
+          "doi": "10.1371/journal.pone.0021267",
+          "title": "Expression of enzymatically inactive wasp venom phospholipase A1 in Pichia pastoris."
+        },
+        {
+          "pmid": "19494498",
+          "doi": "10.1159/000210647",
+          "title": "Effects of corticosteroids on osteopontin expression in a murine model of allergic asthma."
+        },
+        {
+          "pmid": "26500679",
+          "doi": "10.1186/s40409-015-0042-7",
+          "title": "Arthropod venom Hyaluronidases: biochemical properties and potential applications in medicine and biotechnology."
+        },
+        {
+          "pmid": null,
+          "doi": null,
+          "title": "Oral Abstract Session OAS"
+        },
+        {
+          "pmid": null,
+          "doi": null,
+          "title": "Proceedings of the Canadian society of allergy and clinical immunology annual scientific meeting 2015"
+        },
+        {
+          "pmid": null,
+          "doi": null,
+          "title": "Proceedings of AllerGen 2019 Research Conference"
+        },
+        {
+          "pmid": "26863539",
+          "doi": "10.1371/journal.pone.0148838",
+          "title": "Allergen-Specific Immunotherapy Alters the Frequency, as well as the FcR and CLR Expression Profiles of Human Dendritic Cell Subsets."
+        },
+        {
+          "pmid": "22816003",
+          "doi": "10.1371/journal.pntd.0001740",
+          "title": "TNF-\u03b1 involvement in insulin resistance induced by experimental scorpion envenomation."
+        },
+        {
+          "pmid": "27059726",
+          "doi": "10.1016/j.jaci.2016.02.004",
+          "title": "Molecular and cellular mechanisms of food allergy and food tolerance."
+        },
+        {
+          "pmid": "15203549",
+          "doi": "10.1080/09629350410001688468",
+          "title": "Age-related differentiations of Th1/Th2 cytokines in newborn infants."
+        },
+        {
+          "pmid": "25155177",
+          "doi": "10.1111/all.12491",
+          "title": "Abstracts from the European Academy of Allergy and Clinical Immunology Congress, 7-11 June, 2014, Copenhagen, Denmark."
+        },
+        {
+          "pmid": "24666588",
+          "doi": "10.1111/cea.12312",
+          "title": "The regulatory T cells induction by epicutaneous immunotherapy is sustained and mediates long-term protection from eosinophilic disorders in peanut-sensitized mice."
+        },
+        {
+          "pmid": "18691071",
+          "doi": "10.2174/156652408785160907",
+          "title": "Role of IL-10 in the resolution of airway inflammation."
+        },
+        {
+          "pmid": null,
+          "doi": null,
+          "title": "7th International Symposium on Molecular Allergology (ISMA 2017)"
+        },
+        {
+          "pmid": "14613519",
+          "doi": "10.1186/1479-0556-1-3",
+          "title": "Chitosan IFN-gamma-pDNA Nanoparticle (CIN) Therapy for Allergic Asthma."
+        },
+        {
+          "pmid": "19577283",
+          "doi": "10.1016/j.jaci.2009.05.022",
+          "title": "Clinical efficacy and immune regulation with peanut oral immunotherapy."
+        },
+        {
+          "pmid": "20008129",
+          "doi": "10.2353/ajpath.2010.090488",
+          "title": "Antigen-specific induction of osteopontin contributes to the chronification of allergic contact dermatitis."
+        },
+        {
+          "pmid": null,
+          "doi": null,
+          "title": "Poster Discussion Session PDS"
+        },
+        {
+          "pmid": null,
+          "doi": null,
+          "title": "Abstracts TPS"
+        },
+        {
+          "pmid": "23121771",
+          "doi": "10.1186/2045-7022-2-21",
+          "title": "Research needs in allergy: an EAACI position paper, in collaboration with EFA."
+        },
+        {
+          "pmid": null,
+          "doi": null,
+          "title": "Poster Sessions 2"
+        },
+        {
+          "pmid": "32745248",
+          "doi": "10.1111/all.13539",
+          "title": "Abstracts from the European Academy of Allergy and Clinical Immunology Congress, 26-30 May 2018, Munich, Germany."
+        },
+        {
+          "pmid": null,
+          "doi": null,
+          "title": "Poster Sessions"
+        },
+        {
+          "pmid": "26120532",
+          "doi": "10.1007/s40629-014-0026-0",
+          "title": "Abstracts, 9th German Allergy Congress, Wiesbaden, 2-4 October 2014."
+        },
+        {
+          "pmid": "20558236",
+          "doi": "10.1016/j.pneurobio.2010.06.006",
+          "title": "The nociceptive and anti-nociceptive effects of bee venom injection and therapy: a double-edged sword."
+        },
+        {
+          "pmid": "11405550",
+          "doi": "10.1080/09629350120054518",
+          "title": "Anti-inflammatory cytokines in asthma and allergy: interleukin-10, interleukin-12, interferon-gamma."
+        },
+        {
+          "pmid": "26228472",
+          "doi": "10.13918/j.issn.2095-8137.2015.4.183",
+          "title": "Why do we study animal toxins?"
+        },
+        {
+          "pmid": null,
+          "doi": null,
+          "title": "WAO International Scientific Conference (WISC 2016) Abstracts : Jerusalem, Israel. 6\u20139 December 2016"
+        },
+        {
+          "pmid": null,
+          "doi": null,
+          "title": "Abstracts of the XXII World Allergy Congress, 4-8 December, 2011 Canc\u00fan, M\u00e9xico"
+        },
+        {
+          "pmid": null,
+          "doi": null,
+          "title": "POSTER SESSIONS"
+        },
+        {
+          "pmid": "24679069",
+          "doi": "10.1186/1939-4551-7-6",
+          "title": "Sublingual immunotherapy: World Allergy Organization position paper 2013 update."
+        },
+        {
+          "pmid": null,
+          "doi": null,
+          "title": "Scientific Abstract Sessions"
+        },
+        {
+          "pmid": "34212158",
+          "doi": "10.4274/tao.2021.suppl.1",
+          "title": "Turkish Guideline for Diagnosis and Treatment of Allergic Rhinitis (ART)."
+        },
+        {
+          "pmid": "21484580",
+          "doi": "10.1007/s12072-010-9241-z",
+          "title": "The 21st conference of the asian pacific association for the study of the liver : oral presentations 17 february, 2011 (thursday)."
+        },
+        {
+          "pmid": null,
+          "doi": null,
+          "title": "Poster Session Group I"
+        },
+        {
+          "pmid": null,
+          "doi": null,
+          "title": null
+        },
+        {
+          "pmid": null,
+          "doi": null,
+          "title": "Scientific Abstract Sessions"
+        },
+        {
+          "pmid": "14760932",
+          "doi": "10.1080/09629350310001619717",
+          "title": "Cytokine expression in allergic inflammation: systematic review of in vivo challenge studies."
+        },
+        {
+          "pmid": "7764477",
+          "doi": "10.1016/0958-1669(93)90063-3",
+          "title": "Pharmaceutical applications."
+        },
+        {
+          "pmid": null,
+          "doi": null,
+          "title": "5th Pediatric Allergy and Asthma Meeting (PAAM)"
+        },
+        {
+          "pmid": null,
+          "doi": null,
+          "title": "Abstracts from the Food Allergy and Anaphylaxis Meeting 2016"
+        },
+        {
+          "pmid": "10963033",
+          "doi": null,
+          "title": "Maintaining Lung Health from Cradle to Grave. Annual scientific meeting of the Thoracic Society of Australia and New Zealand. Melbourne, Australia, 7-12 April 2000. Abstracts."
+        },
+        {
+          "pmid": null,
+          "doi": null,
+          "title": "Poster Session Group III"
+        },
+        {
+          "pmid": null,
+          "doi": null,
+          "title": "Abstracts of the XX World Allergy CongressTM 2007 December 2\u20136, 2007, Bangkok, Thailand"
+        },
+        {
+          "pmid": null,
+          "doi": null,
+          "title": "Poster Sessions"
+        }
+      ]
+    },
+    {
+      "provider": "Europe PMC REST",
+      "query": "\"GSE92866\" AND SRC:PPR",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22GSE92866%22%20AND%20SRC%3APPR&format=json&resultType=core&pageSize=1000",
+      "attempted_at_utc": "2026-12-11T10:29:11.759611+00:00",
+      "status": "acquired",
+      "hit_count": 0,
+      "returned_records": 0,
+      "all_returned_for_exact_query": true,
+      "raw_bytes": 189,
+      "raw_sha256": "93c1b514296e9e6dc2748c015899bd24fda1f210ed5c9ea9e3440183cf7d6af1",
+      "record_identifiers": []
+    },
+    {
+      "provider": "Europe PMC REST",
+      "query": "\"10.1016/j.imlet.2018.10.005\"",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%2210.1016%2Fj.imlet.2018.10.005%22&format=json&resultType=core&pageSize=1000",
+      "attempted_at_utc": "2026-12-11T10:29:32.513773+00:00",
+      "status": "acquired",
+      "hit_count": 1,
+      "returned_records": 1,
+      "all_returned_for_exact_query": true,
+      "raw_bytes": 9463,
+      "raw_sha256": "25431db82f49e907bbf08a3b153d706585ad70149c6dd1d12c87ebaf57b4b6f4",
+      "record_identifiers": [
+        {
+          "pmid": "30312636",
+          "doi": "10.1016/j.imlet.2018.10.005",
+          "title": "Genome-wide analysis of gene expression after one year of venom immunotherapy."
+        }
+      ]
+    }
+  ],
+  "additional_executed_web_queries": [
+    "\"GSE92866\" reanalysis paired stability",
+    "\"venom immunotherapy\" \"gene expression\" paired year",
+    "site.bioconductor.org \"rma\" \"log2\" \"affy\"",
+    "\"Distinctive inflammasome activation in individuals allergic to Hymenoptera venoms\" DOI",
+    "\"GSE92866\" -researchgate -omicsdi -usebiotransfer"
+  ],
+  "primary_source_assessments": [
+    {
+      "doi": "10.1016/j.imlet.2018.10.005",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30312636/",
+      "role": "Original paired study; publisher preview and primary abstract inspected. It reports twelve paired people and no whole-blood differential genes under its original tests. GEO supplies eleven complete pairs; missing baseline remains unexplained. Full publisher article not obtained."
+    },
+    {
+      "doi": "10.1093/database/baz066",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6616200/fullTextXML",
+      "role": "Published curated collection includes GSE92866 and provides example data views; not evidence of first use by this project."
+    },
+    {
+      "doi": "10.5935/2526-5393.20230086",
+      "url": "https://aaai-asbai.org.br/imageBank/pdf/v8n2a06.pdf",
+      "role": "Publisher PDF Methods and Figure 2 explicitly reanalyse GSE92866 via GEO2R/EnrichR as allergic-versus-healthy comparison. Its separate experimental cohort is not this paired dataset."
+    },
+    {
+      "doi": "10.3390/ijms25063499",
+      "url": "https://www.mdpi.com/1422-0067/25/6/3499",
+      "role": "Related later prospective VIT transcriptomics study with different people/time points and sting-challenge endpoints; not merged into GSE92866."
+    }
+  ],
+  "coverage_limits": [
+    "Exact-accession Europe PMC search returns one indexed article and misses known original/2024 reuse papers; DOI and web checks are therefore retained.",
+    "All 125 metadata records returned for the broad transcriptomic query were preserved; this is not a claim of full-text review of every record.",
+    "The exact-accession preprint query returned zero. This bounded query does not establish that no other reuse exists."
+  ],
+  "new_response_effects_seen": false
+}

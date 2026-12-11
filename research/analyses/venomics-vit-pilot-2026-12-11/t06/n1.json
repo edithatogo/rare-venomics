@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "gate": "N1",
+  "date": "2026-12-11",
+  "timezone": "Australia/Brisbane",
+  "status": "pending_independent_method_design_review_and_immutable_freeze",
+  "accession": "GSE92866",
+  "question": "How consistent are the observed prior-to-12-month whole-blood expression differences across the eleven complete people in the GSE92866 deposit, and how sensitive are complete-family summaries to omitting one person?",
+  "decision": "benchmark_only",
+  "provisional_journal": "Toxins or Toxicon:X only if N2 supports a combined reproducibility contribution; no standalone submission selected.",
+  "source": {
+    "original_manifest": "research/releases/2026-12-11-t06-response-originals/manifest.json",
+    "original_manifest_sha256": "b89c15defc292aac3f080c052c1572cae3a70e0ffce393941195a4246ffaefeb",
+    "hub_revision": "5d6bc611a16e39b061c670f60611a05a3b187afe",
+    "pins": [
+      {
+        "relative_path": "GSE92866/GSE92866_series_matrix.txt.gz",
+        "bytes": 8675215,
+        "sha256": "cdc6ec7d12e65503bbf63dea55dfa0a2a674dab3b239c57e548689fd11011727"
+      },
+      {
+        "relative_path": "GSE92866/GSE92866_gsm_2026-12-11.txt",
+        "bytes": 214988,
+        "sha256": "2ec3626d975975a17c5547a4cc6367f18d639384c5cae0e1bb1a7aeace3e310f"
+      },
+      {
+        "relative_path": "GSE92866/GSE92866_series_2026-12-11.txt",
+        "bytes": 4127,
+        "sha256": "69d884e4f0f8b802a1f5c11901a6ff7db81dd8e2ca4aaf56e77eda7abd62ded0"
+      }
+    ],
+    "qualifier": "research/qualification/venomics-designs-2026-12-11/t06/qualify_designs.py",
+    "qualifier_sha256": "7955a39f38b23e0fd1ec9d88433699aaa7d8f81cdc69391ab79f3a8a15328ebd",
+    "rank_helper_sha256": "b9bbad7e63a77db15f498d73ea1cc3ecadfe8b654e2c7c140ec0b40f478d78d9",
+    "additional_source_qualification": "research/qualification/venomics-curation-2026-12-11/t06/receipt.json",
+    "raw_CEL_role": "Source/platform/scan-date qualification only. No raw CEL reprocessing or new RMA normalization in this consumer.",
+    "annotation_role": "GPL22841 independently matches all 18,487 original keys to distinct Entrez identifiers. Numerical consumer preserves original keys and does not reannotate or merge genes."
+  },
+  "units": {
+    "target": "The eleven complete source-reported people and the author-processed deposited arrays; finite target only.",
+    "unit": "person",
+    "arrays_in_deposit": 59,
+    "reported_people_in_deposit": 48,
+    "paired_people": 11,
+    "paired_arrays": 22,
+    "inventory_only_arrays": 37,
+    "inventory_only_breakdown": {
+      "unmatched_12month": 1,
+      "healthy_controls": 12,
+      "early_VIT_different_people": 12,
+      "beekeepers_different_people": 12
+    },
+    "paired_model": "22 rows, 12 columns, rank 12, residual df 10. Degrees of freedom describe this design, not a population-inference licence.",
+    "measurement_context": "Whole blood before VIT and after 12 months; blood obtained before venom injections according to GSM protocol.",
+    "scan_batch": "All 11 complete pairs share instrument scan day within person. Five pairs scanned on 22 January 2015; six pairs on 29 January 2015. Adding scan day gives 13 columns, rank 12; visit contrast remains estimable because day is nested within person.",
+    "unmeasured_batch": "Blood collection calendar dates, extraction, labelling and hybridisation batches are not recovered. Source scan timestamps are not substitutes for these variables.",
+    "within_day_scan_order": "Post array scanned earlier in 9/11 pairs and later in 2/11 pairs; signed post-minus-prior gaps ranged -25.7833 to +6.4833 minutes. Same-day nesting does not remove order effects or other unmeasured processing."
+  },
+  "known_before_freeze": {
+    "features": 18487,
+    "GPL22841_exact_key_matches": 18487,
+    "finite_expression_values": 1090733,
+    "paired_blood_count_rows": 0,
+    "original_published_results_seen": true,
+    "prior_results_scope": "Original abstract/preview describes no significant whole-blood differential genes under its tests and reports cell-specific findings. Other primary reuse/related study publications were inspected. This plan is prospective to our new summaries, not blinded to original publications.",
+    "new_response_effects_seen": false,
+    "missing_baseline": "Paper says 12 paired participants; deposit has 11 complete pairs and one unmatched post array. No missing baseline or exclusion reason is invented."
+  },
+  "measurement": {
+    "values": "Already author-processed RMA expression from affy with primeviewhsentrezgcdf version 20. RMA is on log2 scale per official affy documentation.",
+    "transform": "None. In particular, no log2(x+1), count rounding, library-size normalization, expression filter, winsorization, clipping, imputation, or batch correction.",
+    "feature_key": "Literal original ID_REF. Preserve all 18,487 unique keys; no symbol or Entrez collapse.",
+    "processing_scope": "Exact set of arrays jointly normalised by authors is not explicitly reported. Summaries are conditional on the provided matrix. Other arrays can affect upstream author normalization; they are excluded only from this downstream paired contrast.",
+    "arithmetic": "Parse source decimal strings as Decimal; subtract within person at 50-digit local precision; convert each difference once to binary64 for statistics.fmean, median and leave-one-person-out summaries.",
+    "zero_tolerance": 1e-12
+  },
+  "contrast": {
+    "id": "after12months_minus_prior",
+    "reference": "Same source-reported person prior to VIT",
+    "per_person": "delta_gp = source_RMA(g,p,after12months) - source_RMA(g,p,prior)",
+    "primary": "Equal-weight arithmetic mean of eleven person differences.",
+    "secondary": [
+      "Median, minimum, maximum and range of eleven differences.",
+      "Counts of positive, numerical-zero and negative person differences using absolute tolerance 1e-12.",
+      "All eleven leave-one-person-out means, each based on ten people, are summarized by minimum, maximum and maximum absolute shift from the full mean.",
+      "LOO sign stability requires all ten-person means and the full eleven-person mean to have the same direction category.",
+      "LOO sign reversal means at least one ten-person mean has the opposite nonzero direction to the full mean."
+    ],
+    "interpretation": "Observed within-person temporal differences during VIT; not an isolated treatment effect or a clinical efficacy estimate."
+  },
+  "family": {
+    "eligible": "All 18,487 source features, each with the one fixed paired contrast. No response-selected family or significance threshold.",
+    "excluded": "No feature exclusions are planned. Empty excluded-features.csv contains the fixed schema only.",
+    "invalid": "Changed source/protocol, missing/nonfinite measurements, incomplete/duplicated participant visits, inconsistent groups, changed all-assay axis or missing/duplicated source keys fail the run before publication; do not silently drop rows.",
+    "multiplicity": "No hypothesis tests, p-values, FDR, population confidence intervals or enrichment analysis."
+  },
+  "covariates": "Person/visit matching only. No sex, age, blood-composition or unobserved-batch imputation/adjustment. Scan-day nesting qualifies the design but is not a separate estimable additive coefficient alongside person intercepts.",
+  "splits": "No train/test split. All eleven complete people are the finite target. Leave-one-out is sensitivity, not independent validation.",
+  "aggregate_reporting": [
+    "Full mean-direction counts over 18,487 features.",
+    "Counts with all eleven person differences positive, negative, zero, or with both positive and negative differences.",
+    "Counts of LOO sign stability and reversal.",
+    "Median absolute feature mean, median person range and median maximum absolute LOO shift."
+  ],
+  "baseline_and_increment": {
+    "baseline": "Zero-change arithmetic reference and equal-weight matched difference. In this balanced paired subset, person intercepts do not change the mean contrast.",
+    "increment": "A source-verified 11-person denominator, raw-CEL scan-day structure, fixed complete 18,487-feature family and transparent person heterogeneity/leave-one-out sensitivity.",
+    "prior_use": "Original 2018 paired analysis and 2019 collection plus 2024 explicit GSE92866 reuse already exist. No claim to discover VIT response mechanisms or first reuse."
+  },
+  "negative_controls": {
+    "synthetic": [
+      "All paired values equal yields exact zeros.",
+      "Known positive/negative and heterogeneous differences checked against independent rational arithmetic.",
+      "Column permutation and participant-label renaming leave aggregate summaries unchanged.",
+      "A common offset to both visits of a person cancels; changing any of 37 inventory-only arrays cannot change this downstream contrast.",
+      "Exchanging paired visits negates location summaries and reverses direction counts.",
+      "Missing/duplicated person cells, wrong source axis, source/protocol mutation, nonfinite values and mismatched source feature/axis identities fail closed."
+    ],
+    "biological": "No known-null longitudinal untreated comparison exists in the paired deposit. Cross-sectional controls and beekeepers are not invented untreated follow-up visits."
+  },
+  "outputs": {
+    "public": [
+      "feature-response.csv: complete per-feature aggregate summaries, original feature key and fixed contrast; no person-labelled effects.",
+      "excluded-features.csv: schema-only empty exclusion family.",
+      "receipt.json: exact source/code/protocol/helper identities, inventory counts, design, complete aggregate result summary and output hashes."
+    ],
+    "private": "Optional person-differences.csv with labelled differences and LOO values remains outside checkout/public collection, with a 0700 directory and a 0600 file. Private scan maps and pair metadata likewise remain outside Git.",
+    "rights": "Existing NCBI public molecular-database distribution basis and source attribution; no accession-specific Creative Commons licence asserted.",
+    "execution": "Root-owned fixed trusted wrapper after independent review and immutable code/N1 freeze; existing publisher only."
+  },
+  "acceptance": {
+    "method": "Independent source-bound review plus executed invented-input tests of this exact consumer before new effects.",
+    "numeric": "Absolute error <=1e-12 versus independent rational or 70-digit Decimal summaries for invented realistic log2-scale inputs.",
+    "runtime": "Existing pinned Python standard library only; no R model, no new dependency, no GPU, no second orchestration service.",
+    "n2": "Refresh searches after execution; assess achieved benchmark value without changing the frozen endpoints or selecting features retrospectively."
+  },
+  "holds": [
+    "No population generalisation or inference of inherited venom susceptibility.",
+    "No causal VIT efficacy claim, cell-specific response or blood-composition-adjusted claim.",
+    "No acute natural-envenomation injury, severity or patient treatment-effect endpoint.",
+    "No pooled clinical/neural/mouse expression fit or cross-study claim of biological replication.",
+    "No new experimental perturbation or optimisation."
+  ],
+  "search_receipt": "research/analyses/venomics-vit-pilot-2026-12-11/t06/n1-searches.json",
+  "ponytail": {
+    "decision": "retain",
+    "reason": "Reuse pinned source metadata/rank helpers and existing result-consumer conventions; one bounded stdlib consumer, no new service or inference framework."
+  }
+}
