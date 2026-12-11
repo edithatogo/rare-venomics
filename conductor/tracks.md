@@ -190,7 +190,7 @@ Prerequisites: `T06.pgx_benchmark`.
 
 ## `T06.host_response_admission`
 
-Recorded status: pending.
+Recorded status: complete.
 
 Prerequisites: `T00.context`, `T00.hosted_ci`.
 
@@ -311,7 +311,7 @@ Prerequisites: `T00.hosted_ci`, `T01.initial_intake`,
 
 ## `V01.aggregate_admission`
 
-Recorded status: pending.
+Recorded status: complete.
 
 Prerequisites: `T00.hosted_ci`, `V01.institutional`.
 
@@ -323,7 +323,7 @@ Prerequisites: `V01.aggregate_admission`.
 
 ## `V01.clinical_source_qc`
 
-Recorded status: pending.
+Recorded status: complete.
 
 Prerequisites: `V01.public_subset_bytes`.
 
@@ -372,7 +372,7 @@ Prerequisites: `V01.model_successor`.
 
 ## `V01.n1_admission`
 
-Recorded status: pending.
+Recorded status: complete.
 
 Prerequisites: `T00.hosted_ci`, `V01.clinical_source_qc`, `V01.institutional`.
 
@@ -402,13 +402,13 @@ Prerequisites: `T00.hosted_ci`, `V01.institutional`, `V01.model_successor`.
 
 ## `V02.animal_evidence`
 
-Recorded status: in_progress.
+Recorded status: complete.
 
 Prerequisites: `V02.source_feasibility`.
 
 ## `V02.animal_n1_admission`
 
-Recorded status: pending.
+Recorded status: complete.
 
 Prerequisites: `T00.hosted_ci`, `V02.animal_evidence`.
 

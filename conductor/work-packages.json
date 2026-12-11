@@ -337,7 +337,7 @@
       "acceptance": [
         "All eleven reviewed blobs, exact current-base native-hook replay, four required provider checks and independent Codex review received.",
         "Receiving main6074b9fb3fa28931b7521069782aab98ae49dde1 preserves the exact accepted tree and passes all44Strict checks.",
-        "FAIR tool failures and remaining A01–A08 requirements remain explicit; this bounded package does not complete them."
+        "FAIR tool failures and remaining A01\u2013A08 requirements remain explicit; this bounded package does not complete them."
       ],
       "context": [
         "AGENTS.md",
@@ -382,7 +382,7 @@
     },
     {
       "id": "WP-ASSURANCE-01",
-      "objective": "Receive PR207 and qualify the remaining A01–A08 repository and Hub assurance as one consolidated maintenance work package, preserving external settings, scientific and source boundaries.",
+      "objective": "Continue the received PR211 assurance increment by repairing newly uncovered requirement discovery, reconciling completed source/design and Colab receiving, and qualifying the integrated candidate while retaining unresolved A01\u2013A08 controls.",
       "status": "active",
       "milestones": [
         "A01.registry_policy",
@@ -395,21 +395,25 @@
         "A08.hub_assurance"
       ],
       "integrator": "root",
-      "branch": "maintenance/a01-a08-consolidated-20261211",
-      "pull_request": 211,
+      "branch": "maintenance/assurance-continuity-20261211",
+      "pull_request": 214,
       "acceptance": [
         "PR207 exact protected candidate and receiving-main evidence are verified and retained.",
         "Applicable remaining assurance controls have exact-source implementation, actual execution, independent review and explicit findings, applicability and external-dependency dispositions.",
         "One current-base candidate receives actual installed native-hook replay, full Strict/privacy/dependency/Codecov and applicable assurance checks, followed by changed-blob and main receiving verification.",
         "Existing trusted publisher alone receives the reviewed bounded metadata release, authenticates its actual release artifact, and verifies immutable readback without changing historical objects.",
-        "No invented FAIR certification, release DOI, scan coverage, account-setting proof, biological independence or scientific admission; unresolved controls remain open."
+        "No invented FAIR certification, release DOI, scan coverage, account-setting proof, biological independence or scientific admission; unresolved controls remain open.",
+        "Preserve all 18 exact FAIR requirement versions and hashes while making both files discoverable by the pinned requirements extractor; qualify actual pip semantics and retain the separate provider readback gate.",
+        "Reconcile accepted PR212 source/design and PR213 synthetic Colab packages from exact receiving evidence without changing scientific milestone statuses or activating planned-science adapters.",
+        "Observe actual post-repair provider coverage and reconcile only this consumer's stale central registry row in the separately governed central repository."
       ],
       "context": [
         "AGENTS.md",
         "conductor/workflow.md",
         "conductor/tracks/t00-assurance/spec.md",
         "conductor/tracks/t00-assurance/plan.md",
-        "research/ci-plan.md"
+        "research/ci-plan.md",
+        "research/qualification/assurance-continuity-2026-12-11/README.md"
       ],
       "writers": [
         {
@@ -445,8 +449,6 @@
             "research/qualification/assurance-2026-12-11/fair-hub-source-pins.json",
             "scripts/assurance_fair.py",
             "scripts/tests/test_assurance_fair.py",
-            "tools/assurance-fair/requirements.txt",
-            "tools/assurance-fair/build-requirements.txt",
             "research/qualification/assurance-2026-12-11/fair-cli-capture-qualification.json",
             "research/qualification/assurance-2026-12-11/fair-hub-link-repair.json",
             "research/qualification/assurance-2026-12-11/fair-hub-pr209-notice-receiving.json",
@@ -474,8 +476,6 @@
         {
           "owner": "root",
           "paths": [
-            "conductor/dependencies.json",
-            "conductor/tracks.md",
             "conductor/tracks/t00-assurance/plan.md",
             "conductor/tracks/t00-assurance/index.md",
             ".github/workflows/repository-assurance.yml",
@@ -509,7 +509,6 @@
             "research/qualification/assurance-2026-12-11/review-fair-cli.json",
             "research/qualification/assurance-2026-12-11/review-card-links.json",
             "research/qualification/assurance-2026-12-11/review-staged-privacy.json",
-            "research/experiments/pipeline.json",
             ".github/dependabot.yml",
             "research/qualification/assurance-2026-12-11/a05-mutation-execution-current.json",
             "research/qualification/assurance-2026-12-11/a05-current-replay.json",
@@ -527,7 +526,13 @@
             "research/qualification/assurance-2026-12-11/review-hosted-preflight-repair.json",
             ".github/actions/publisher-runtime-sbom/",
             "research/qualification/assurance-2026-12-11/runtime-inventory-qualification.json",
-            "research/qualification/assurance-2026-12-11/review-runtime-inventory.json"
+            "research/qualification/assurance-2026-12-11/review-runtime-inventory.json",
+            "tools/assurance-fair/requirements.txt",
+            "tools/assurance-fair/build-requirements.txt",
+            "research/qualification/assurance-continuity-2026-12-11/README.md",
+            "research/qualification/assurance-continuity-2026-12-11/receiving-reconciliation.json",
+            "research/qualification/assurance-continuity-2026-12-11/renovate-observation.json",
+            "research/qualification/assurance-continuity-2026-12-11/requirements-repair.json"
           ]
         }
       ],
@@ -578,15 +583,29 @@
           "path": "research/qualification/venomics-designs-2026-12-11/integration-handoff-2026-12-11.json",
           "sha256": "72ceea65835b0a8171aa7e3f3fc0acc2a763ad6dafaa135643f2f8252219c288",
           "source_sha": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/assurance-continuity-2026-12-11/receiving-reconciliation.json",
+          "sha256": "c2777b9e75a6d327dd12c34f742357a85e4c51d2ef287a63e9365cdd50124394",
+          "source_sha": "7a4bf3c4948fe259fce5aae6e06c8542a70acc66"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/assurance-continuity-2026-12-11/renovate-observation.json",
+          "sha256": "b951e2176cce18d44d42c9f45d5775a1072b90911bdadc99664bb7e911cc0ae8",
+          "source_sha": "7a4bf3c4948fe259fce5aae6e06c8542a70acc66"
         }
       ],
       "exclusions": [
         "Preserve the seven numerical/backend paths independently owned by PR188 and all frozen scientific sources, protocols, results and private exports.",
         "No new publisher, scheduler, autonomous merge writer, paid service, token, third-party submission or communication. The Irukandji email remains unsent.",
         "Existing four app-bound required contexts and zero required human approvals remain; browser-unavailable settings and unobserved account recovery stay explicit.",
-        "Only the current-source qualified bounded increment may be received; wider A01–A08 controls with absent external evidence remain unresolved.",
+        "Only the current-source qualified bounded increment may be received; wider A01\u2013A08 controls with absent external evidence remain unresolved.",
         "Preserve received PR209 source and policy changes at4fe932bbf3e5baf8d86bbac39d33de197232cd33. The shared Conductor paths are integrated serially here; refreshed Hub card/inventory must receive all registered releases at actual immutable revisions.",
-        "PR211's bounded maintenance and immutable assurance-metadata increment is received at 555af36ee85daabaa2c5e3d2e6cfd4b5ade30523, with release revision 2d950e9df47000e35efdaa61681150156bc25805. Only conductor/work-packages.json transfers serially to WP-VENOMICS-DESIGNS-01; source-bound acceptance and receiving are recorded in research/qualification/venomics-designs-2026-12-11/integration-handoff-2026-12-11.json. The assurance package remains active with all other path reservations and unresolved external, scientific and Colab conditions preserved."
+        "PR211's bounded maintenance and immutable assurance-metadata increment is received at 555af36ee85daabaa2c5e3d2e6cfd4b5ade30523, with release revision 2d950e9df47000e35efdaa61681150156bc25805. Only conductor/work-packages.json transfers serially to WP-VENOMICS-DESIGNS-01; source-bound acceptance and receiving are recorded in research/qualification/venomics-designs-2026-12-11/integration-handoff-2026-12-11.json. The assurance package remains active with all other path reservations and unresolved external, scientific and Colab conditions preserved.",
+        "At the 11 December continuity start, PR212 source/design and PR213 synthetic Colab acceptance are complete and their packages are received. The shared register returns serially from WP-COLAB-R-01 to this existing continuation. All 98 previous assurance path reservations remain in its union; the two requirements paths transfer internally to root for the bounded repair. Four new evidence paths and the register make 103 reservations. Historical PR211 source and receiving identities remain above; the current branch and eventual PR require fresh qualification. Scientific, external-account, provider readback and central registry conditions remain unresolved.",
+        "After PR214 protected integration at a8f607ce68b3224c5334d812cee1fccf55070a1d, the owner-directed first-results package serially receives only conductor/work-packages.json, conductor/dependencies.json, conductor/tracks.md and research/experiments/pipeline.json. The remaining 99 assurance reservations, all evidence, provider-readback and external obligations remain active. This is a selected scientific increment and does not close assurance."
       ]
     },
     {
@@ -725,9 +744,10 @@
         "No duplicate milestone readiness ledger. Existing scientific parent tracks remain open; a source/design receipt does not mark its parent result milestone complete.",
         "The V02 and joint pilot share the same 14 snakes and do not constitute independent replication of each other.",
         "Historical PR212 registration transferred only conductor/work-packages.json from WP-ASSURANCE-01 and preserved the then-current Colab review state. Its dated proposal, execution and handoff records remain unchanged. This later R package reconciles the completed resource package from actual receiving/manual receipts; no scientific results are accepted.",
-        "PR212 source/design preparation and its register are received at 0e2170c1ff0547c3e3ca1aaec64c1c3d4f03711a, with exact source, installed-hook and receiving-main evidence. Only conductor/work-packages.json transfers serially to WP-COLAB-R-01. WP-VENOMICS-DESIGNS-01 retains review status, every other reservation, all existing evidence and all scientific conditions; no package-wide closure is inferred from this administrative transfer."
+        "PR212 source/design preparation and its register are received at 0e2170c1ff0547c3e3ca1aaec64c1c3d4f03711a, with exact source, installed-hook and receiving-main evidence. Only conductor/work-packages.json transfers serially to WP-COLAB-R-01. WP-VENOMICS-DESIGNS-01 retains review status, every other reservation, all existing evidence and all scientific conditions; no package-wide closure is inferred from this administrative transfer.",
+        "Later reconciliation on 11 December supersedes only the earlier pending administrative status: the bounded package acceptance and receiving evidence are complete and all package reservations are released. Dated preparation and receiving records above remain unchanged. The shared register returns to WP-ASSURANCE-01; no scientific parent milestone is closed and all scientific exclusions remain in force."
       ],
-      "status": "review",
+      "status": "received",
       "pull_request": 212,
       "context": [
         "AGENTS.md",
@@ -770,13 +790,25 @@
           "path": "research/qualification/colab-r-qualification-2026-12-11.json",
           "sha256": "8bd7d11fdedeacc0daed2cb914b645e5e8646d51e68bbb17c6e9f744e07468d2",
           "source_sha": "0e2170c1ff0547c3e3ca1aaec64c1c3d4f03711a"
+        },
+        {
+          "kind": "acceptance",
+          "path": "research/qualification/assurance-continuity-2026-12-11/receiving-reconciliation.json",
+          "sha256": "c2777b9e75a6d327dd12c34f742357a85e4c51d2ef287a63e9365cdd50124394",
+          "source_sha": "7f6c2ff7731bede3a8b6be128e2900365e71a00e"
+        },
+        {
+          "kind": "receiving",
+          "path": "research/qualification/assurance-continuity-2026-12-11/receiving-reconciliation.json",
+          "sha256": "c2777b9e75a6d327dd12c34f742357a85e4c51d2ef287a63e9365cdd50124394",
+          "source_sha": "0e2170c1ff0547c3e3ca1aaec64c1c3d4f03711a"
         }
       ]
     },
     {
       "id": "WP-COLAB-R-01",
       "objective": "Adopt the received fixed Colab R environment and two-worker whole-family synthetic qualification through the existing optional consumer preflight, preserve actual runtime evidence and reconcile prior resource receiving without changing scientific readiness.",
-      "status": "review",
+      "status": "received",
       "milestones": [
         "T00.context",
         "T00.strict_code",
@@ -821,14 +853,135 @@
           "path": "research/qualification/colab-r-qualification-2026-12-11.json",
           "sha256": "8bd7d11fdedeacc0daed2cb914b645e5e8646d51e68bbb17c6e9f744e07468d2",
           "source_sha": "0c7653ba757720dff7d7f375595aca2d3798fa60"
+        },
+        {
+          "kind": "acceptance",
+          "path": "research/qualification/assurance-continuity-2026-12-11/receiving-reconciliation.json",
+          "sha256": "c2777b9e75a6d327dd12c34f742357a85e4c51d2ef287a63e9365cdd50124394",
+          "source_sha": "c811ddfda00f191167ddf8a93fb8a312b8f31265"
+        },
+        {
+          "kind": "receiving",
+          "path": "research/qualification/assurance-continuity-2026-12-11/receiving-reconciliation.json",
+          "sha256": "c2777b9e75a6d327dd12c34f742357a85e4c51d2ef287a63e9365cdd50124394",
+          "source_sha": "7a4bf3c4948fe259fce5aae6e06c8542a70acc66"
         }
       ],
       "exclusions": [
         "No milestone-readiness, scientific protocol, numerical source, source-acquisition, publisher or dependency-graph changes. Preserve every PR188 path and all 34 non-register PR212 paths after the documented register-only handoff.",
         "Two workers are qualified only for this fixed invented-input workload on the observed host. Independent eBayes-prior validation, durable cross-runtime restart and actual-cohort scientific admission remain separate.",
         "The serial register chain is WP-ASSURANCE-01 to WP-VENOMICS-DESIGNS-01 to WP-COLAB-R-01. Preserve the received assurance entry exactly and keep the designs package in review with every other reservation and all scientific conditions. This transfer does not claim package-wide assurance or designs closure.",
-        "This is the pre-integration review snapshot. Actual later consumer installed-hook, receiving-main and six-suite manual execution remain required and are recorded in the existing PR/CI before later substantive Conductor closure."
+        "This is the pre-integration review snapshot. Actual later consumer installed-hook, receiving-main and six-suite manual execution remain required and are recorded in the existing PR/CI before later substantive Conductor closure.",
+        "Later reconciliation on 11 December supersedes only the earlier pending administrative status: the bounded package acceptance and receiving evidence are complete and all package reservations are released. Dated preparation and receiving records above remain unchanged. The shared register returns to WP-ASSURANCE-01; no scientific parent milestone is closed and all scientific exclusions remain in force."
       ]
+    },
+    {
+      "id": "WP-VENOMICS-RESULTS-01",
+      "objective": "Freeze and execute the first bounded V01 patient and Australian aggregate, V02 animal, T06 donor response and joint Bothrops analyses; independently review complete results and publish eligible outputs through the existing trusted manifest publisher.",
+      "status": "review",
+      "milestones": [
+        "V01.clinical_source_qc",
+        "V01.n1_admission",
+        "V01.results",
+        "V01.aggregate_admission",
+        "V01.aggregate_results",
+        "V02.animal_evidence",
+        "V02.animal_n1_admission",
+        "V02.animal_results",
+        "V02.results",
+        "T06.host_response_admission",
+        "T06.host_response_results",
+        "T09.hf_publication"
+      ],
+      "integrator": "root",
+      "branch": "analysis/venomics-first-results-20261211",
+      "acceptance": [
+        "Dated source-specific N1 and actual independent numerical/source review precede any new real-data effects; immutable protocol and source pins bind execution.",
+        "The exact fixed eligible hosted workload retains full families, nulls, exclusions, failures, independent units and measured resources.",
+        "Complete result/N2 review qualifies only finite-source descriptive and exploratory findings with unresolved clinical, specimen and batch definitions retained.",
+        "Eligible reviewed aggregate outputs and full feature families reach immutable Hugging Face readback through the existing trusted publisher.",
+        "Current-base installed-hook replay, full required CI, changed-blob verification and receiving-main checks establish repository delivery; no unrelated parent or held source is silently closed."
+      ],
+      "context": [
+        "AGENTS.md",
+        "conductor/policy/current.md",
+        "conductor/capability-crosswalk.md",
+        "research/novelty-priority-protocol.md",
+        "research/qualification/venomics-designs-2026-12-11/README.md"
+      ],
+      "writers": [
+        {
+          "owner": "root",
+          "paths": [
+            "research/analyses/venomics-first-results-2026-12-11/README.md",
+            "research/analyses/venomics-first-results-2026-12-11/receiving-and-ownership.json",
+            "research/analyses/venomics-first-results-2026-12-11/verification-baseline.json",
+            "research/analyses/venomics-first-results-2026-12-11/verification-after.json",
+            "research/analyses/venomics-first-results-2026-12-11/freeze.json",
+            "research/analyses/venomics-first-results-2026-12-11/integration.json",
+            "research/analyses/venomics-first-results-2026-12-11/reviews/",
+            "research/analyses/venomics-first-results-2026-12-11/results/",
+            "scripts/venomics_first_results.py",
+            "scripts/tests/test_venomics_first_results.py",
+            ".github/workflows/venomics-first-results.yml",
+            "conductor/work-packages.json",
+            "conductor/dependencies.json",
+            "conductor/tracks.md",
+            "research/experiments/pipeline.json",
+            "research/releases/2026-12-11-venomics-first-results/"
+          ]
+        },
+        {
+          "owner": "v01_results",
+          "paths": [
+            "research/analyses/venomics-first-results-2026-12-11/v01/",
+            "scripts/venomics_v01_results.py",
+            "scripts/tests/test_venomics_v01_results.py"
+          ]
+        },
+        {
+          "owner": "bothrops_results",
+          "paths": [
+            "research/analyses/venomics-first-results-2026-12-11/bothrops/",
+            "scripts/venomics_bothrops_results.py",
+            "scripts/tests/test_venomics_bothrops_results.py"
+          ]
+        },
+        {
+          "owner": "t06_results",
+          "paths": [
+            "research/analyses/venomics-first-results-2026-12-11/t06/",
+            "scripts/venomics_t06_results.py",
+            "scripts/tests/test_venomics_t06_results.py"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "receiving",
+          "path": "research/analyses/venomics-first-results-2026-12-11/receiving-and-ownership.json",
+          "sha256": "cd9a9bb0aef89046ff78724a8597b9769675d0177a7fac8d1da683cc96ef2ef9",
+          "source_sha": "a8f607ce68b3224c5334d812cee1fccf55070a1d"
+        },
+        {
+          "kind": "execution",
+          "path": "research/analyses/venomics-first-results-2026-12-11/freeze.json",
+          "sha256": "0e27a53c9466e114618d4c80fed246c1d04dec0ac771f14a15e20812bcf3f98a"
+        },
+        {
+          "kind": "execution",
+          "path": "research/analyses/venomics-first-results-2026-12-11/integration.json",
+          "sha256": "6723235a43bc3add2b6619bb305ba28e20438fd7ffa6b58cff3ccfb5d0ef84ee"
+        }
+      ],
+      "exclusions": [
+        "Preserve every PR188 path and unrelated active assurance reservations.",
+        "Keep prior qualification and frozen N1 history immutable; later N2 cannot change preselected outcomes or feature families.",
+        "No original downloaded script execution, toxin optimisation, new perturbation, causal treatment claim, germline susceptibility claim, external communication, paid compute, clinical deployment or journal submission.",
+        "No participant/donor-labelled derived tables in public Git or result artifacts; no captive Control or invented replication.",
+        "A prerequisite execution-source merge may precede result interpretation and publication because only trusted current main may run the eligible fixed hosted consumer. Both increments belong to this package; the second contains substantive results/N2, not a receipt-only PR."
+      ],
+      "pull_request": 215
     }
   ]
 }

@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "reviewer": "/root/t06_results",
+  "review_type": "actual_independent_agent_review_of_root_orchestration",
+  "roles": [
+    "R05 bioinformatics",
+    "R06 reproducibility governance"
+  ],
+  "decision": "accepted_before_execution",
+  "scope": "Fixed hosted orchestration, current-main Strict gate, source/freeze/code binding, output admission, independent-stream failure handling and bounded package ownership. Not an independent review of this reviewer's T06 numerical consumer.",
+  "reviewed_sha256": {
+    "scripts/venomics_first_results.py": "8bf4bae43079689cc9c60a6d9c42c39eb22368caf524853816a672b4a3c1e010",
+    "scripts/tests/test_venomics_first_results.py": "873a0167e2f237bc5fdd3907e9575169dc6e9a1c6a50e6cfedf4e5850647d61f",
+    ".github/workflows/venomics-first-results.yml": "ff3d89748fad77ea9e68a56d335b3f8b1376310b738445649d93886f9ae1863e",
+    "scripts/publisher_strict_gate.py": "e5ec1f66f75efc9989742de69bb7c5d8a904faa4246eed183869a6a8d893295c",
+    "research/analyses/venomics-first-results-2026-12-11/receiving-and-ownership.json": "8ec287299e000d28af34bd3592878a8329312daf661a29663493efac52084786",
+    "conductor/work-packages.json": "676fa62e672525ed1cb8e3da40fe5aa81a2c3b7124383ce462584b5747de2e50"
+  },
+  "findings": [
+    {
+      "id": "EX01",
+      "severity": "blocking_before_repair",
+      "observation": "Initial orchestrator passed a flag absent from the then-current Bothrops CLI and did not create the V01/Bothrops output parents.",
+      "interpretation": "A clean hosted run would fail independently of scientific validity.",
+      "action": "Bothrops now accepts the frozen-protocol alias; wrapper creates only the V01/Bothrops parents and leaves T06 fresh.",
+      "status": "resolved",
+      "evidence": "Inspected current CLI and wrapper; updated execute_mock asserts existing file-output parents, 16 tests pass."
+    },
+    {
+      "id": "EX02",
+      "severity": "blocking_before_repair",
+      "observation": "Initial workflow called the credential-bearing publisher gate, whose fixed workflow-context identity belongs to publish-hf.yml.",
+      "interpretation": "The new workflow would be rejected by the unchanged publisher guard.",
+      "action": "Root added a fixed consumer-context adapter reusing read_command, require_current_source and successful_run, preserving the original publisher guard and no environment spoofing.",
+      "status": "resolved",
+      "evidence": "Current own-context success plus wrong publisher context, pull-request event, mismatched SHA and timeout rejection tests pass."
+    },
+    {
+      "id": "EX03",
+      "severity": "blocking_before_repair",
+      "observation": "Initial independent-stream handler did not normalize provider-specific exceptions from public_download.",
+      "interpretation": "A provider exception could stop subsequent streams and leave a running receipt.",
+      "action": "Normalize exceptions only at the public-download boundary, omit provider text and retain a failed stream before attempting others.",
+      "status": "resolved",
+      "evidence": "Independent RuntimeError probe: status failed, eight download attempts, Bothrops and T06 executed, four valid output objects retained, injected private-text sentinel absent."
+    },
+    {
+      "id": "EX04",
+      "severity": "required_binding_repair",
+      "observation": "Initial mandatory code closure omitted the workflow/gate and four imported source qualifiers.",
+      "interpretation": "Those dependencies needed explicit current-byte binding at the frozen execution boundary.",
+      "action": "Root added all these paths to REQUIRED_CODE.",
+      "status": "resolved",
+      "evidence": "Inspected full REQUIRED_CODE and read_freeze; changed source/code/protocol/history/review/manifest negative tests pass."
+    },
+    {
+      "id": "EX05",
+      "severity": "required_output_boundary_repair",
+      "observation": "output_inventory rejects unexpected/symlink files, but workflow always-upload still selects allowed filenames irrespective of that rejection.",
+      "interpretation": "An allowed-name symlink or unadmitted partial output can still be selected by the artifact step; inventory rejection alone is not an upload boundary.",
+      "action": "Root creates a fresh separate validated artifact directory, copies only hash-rechecked admitted regular files, preserves execution.json there, and uploads that directory plus the Strict receipt. Working outputs are never uploaded.",
+      "status": "resolved",
+      "evidence": "Independent allowed-name symlink injection in a full invented run: failed receipt, zero admitted outputs, validated directory contains execution.json only and no symlink. Provider-failure replay retains the four valid Bothrops/T06 files plus execution receipt in that directory."
+    }
+  ],
+  "execution_checks": [
+    {
+      "command": "tools/hf-release/.venv/bin/python -m unittest scripts.tests.test_venomics_first_results -v",
+      "tests": 16,
+      "exit_code": 0,
+      "scope": "Invented sources/metadata and mocked consumers only."
+    },
+    {
+      "description": "Independent provider-error falsification outside the test suite",
+      "status": "passed_repaired_boundary",
+      "remaining_streams": [
+        "bothrops",
+        "t06"
+      ],
+      "status_recorded": "failed",
+      "provider_error_detail_copied": false
+    },
+    {
+      "description": "Independent allowed-name symlink falsification",
+      "status": "gap_confirmed",
+      "inventory_rejected": true,
+      "allowed_upload_path_remained": true
+    },
+    {
+      "command": "tools/hf-release/.venv/bin/python -m unittest scripts.tests.test_venomics_first_results -v after final output projection repair",
+      "tests": 16,
+      "exit_code": 0,
+      "scope": "Invented sources and consumers only; no real outcomes."
+    }
+  ],
+  "live_receiving_checks": [
+    {
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48680541337",
+      "head": "0e2170c1ff0547c3e3ca1aaec64c1c3d4f03711a",
+      "workflow": "Strict CI",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48683532645",
+      "head": "7a4bf3c4948fe259fce5aae6e06c8542a70acc66",
+      "workflow": "Strict CI",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48685024409",
+      "head": "7a4bf3c4948fe259fce5aae6e06c8542a70acc66",
+      "workflow": "Optional Colab qualification preflight",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "adversarial_findings": [
+    "Source artifacts cannot supply executable commands or import paths; all three consumers and original selection are fixed repository code.",
+    "Public downloads use token=False through the existing publisher, immutable HF revision and length/hash verification.",
+    "The trusted workflow is main-only, checks exact repository identity, uses read-only permissions and no OIDC publisher credential.",
+    "The freeze checks exact historical N1 bytes by immutable Git revision and current code/evidence/manifests; absence or unaccepted review fails closed.",
+    "Validated artifact projection repaired the upload-boundary gap; both independent full-run adversarial probes passed their expected rejection/retention behavior."
+  ],
+  "strongest_alternative_explanation": "A successful infrastructure run can still produce scientifically invalid inference or unadmitted outputs. This review therefore accepts no science from CI, excludes self-review of the T06 consumer, and requires actual source-specific N1/method review plus later N2.",
+  "attempted_falsification": "Read root implementations independently; ran all 16 invented-input orchestration tests; injected a provider exception with a sensitive-detail sentinel; constructed an allowed-name symlink pointing outside output; independently fetched prior current-source receiving runs. After repair, repeated the allowed-name symlink through a complete invented run and separately repeated provider failure; verified the precise validated artifact contents and stable source hashes.",
+  "decision_impact": "Accept this exact fixed orchestration and validated-artifact boundary for pre-execution integration. Actual immutable N1/source receiving, required current-main Strict CI, independent scientific reviews and hosted run remain enforced requirements. This is not a result/N2 or public-Hub publication acceptance.",
+  "limitations": [
+    "No real source outcomes calculated by this review.",
+    "The actual immutable N1 commit, protected receiving/Strict result, final freeze identity and hosted workload remain future observed receipts at this pre-execution review.",
+    "One first ad-hoc probe overlapped active root edits and stopped before any execution receipt; it contributes no accepted boundary evidence. The later stable-source probes above supply the actual checks."
+  ],
+  "initial_repair_snapshot_sha256": {
+    "scripts/venomics_first_results.py": "e89a9ce668cdfa16c8478f57a7965d81b642cdff6f6fca3b2b22526c2be8e229",
+    "scripts/tests/test_venomics_first_results.py": "c7d865c3dffd80ec3536c0570001da3c805facce161de2ee7d4005fa49963cc1",
+    ".github/workflows/venomics-first-results.yml": "ea29ef6217c54e0a138f8a86088617aa62327973e8cdd9c6b3a0f1a680a43e8c",
+    "scripts/publisher_strict_gate.py": "e5ec1f66f75efc9989742de69bb7c5d8a904faa4246eed183869a6a8d893295c",
+    "research/analyses/venomics-first-results-2026-12-11/receiving-and-ownership.json": "8ec287299e000d28af34bd3592878a8329312daf661a29663493efac52084786",
+    "conductor/work-packages.json": "676fa62e672525ed1cb8e3da40fe5aa81a2c3b7124383ce462584b5747de2e50"
+  },
+  "final_independent_probes": [
+    {
+      "probe": "provider_failure",
+      "status": "failed",
+      "streams_executed": [
+        "bothrops",
+        "t06"
+      ],
+      "validated_files": [
+        "bothrops/results.json",
+        "execution.json",
+        "t06/excluded-features.csv",
+        "t06/feature-response.csv",
+        "t06/receipt.json"
+      ],
+      "outputs_admitted": 4,
+      "sensitive_error_copied": false,
+      "symlinks_in_validated": false
+    },
+    {
+      "probe": "allowed_name_symlink",
+      "status": "failed",
+      "streams_executed": [
+        "v01",
+        "bothrops",
+        "t06"
+      ],
+      "validated_files": [
+        "execution.json"
+      ],
+      "outputs_admitted": 0,
+      "sensitive_error_copied": false,
+      "symlinks_in_validated": false
+    }
+  ]
+}

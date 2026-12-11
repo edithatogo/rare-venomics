@@ -1,0 +1,389 @@
+{
+  "schema_version": 1,
+  "record_type": "source_bound_post_removal_renovate_observation",
+  "observed_on": "2026-12-11",
+  "repository": "edithatogo/rare-venomics",
+  "source_base": "7a4bf3c4948fe259fce5aae6e06c8542a70acc66",
+  "status": "post_removal_workflow_continuity_observed_requirements_repair_requires_integration_and_provider_readback",
+  "read_only_observation": true,
+  "first_success": {
+    "updates": [
+      {
+        "number": 130,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/130",
+        "title": "chore(deps): update dependency diff-cover to v11.0.5",
+        "author": "renovate[bot]",
+        "merged": true,
+        "merged_at": "2026-12-06T13:17:47Z",
+        "accepted_head": "88e21604530a60aa3774b36eee20ab54c17bff45",
+        "merge_commit": "24d620a85530dad97e7226227a419cf3309e203c"
+      },
+      {
+        "number": 133,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/133",
+        "title": "chore(deps): update dependency pyright to v1.1.414",
+        "author": "renovate[bot]",
+        "merged": true,
+        "merged_at": "2026-12-06T18:48:05Z",
+        "accepted_head": "59c9929b3048d43db8a27d65a8784f35c40c3333",
+        "merge_commit": "bc6c24cce111a02b8814c74e075a9ade54a848cf"
+      },
+      {
+        "number": 134,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/134",
+        "title": "chore(deps): update rust crate clap to v4.6.10",
+        "author": "renovate[bot]",
+        "merged": true,
+        "merged_at": "2026-12-07T01:56:20Z",
+        "accepted_head": "fe7346e646af6011606558bca4dda7de83d3e760",
+        "merge_commit": "8a0d944282d26d3021e37019c04aafa970c1f1f3"
+      }
+    ],
+    "interpretation": "Actual merged dependency updates by renovate[bot], not merely onboarding or a positive dashboard."
+  },
+  "removal": {
+    "pull_request": 211,
+    "accepted_head": "9b51ca750c2dbf176dd8970f0e2cf27e8d425286",
+    "merge_commit": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+    "merged_at": "2026-12-10T23:51:42Z",
+    "path": ".github/dependabot.yml",
+    "removed_lines": 6,
+    "scope": "Only the duplicate weekly GitHub Actions Dependabot configuration was removed.",
+    "source_tree_complete": true,
+    "absent_on_source_base": true
+  },
+  "dashboard": {
+    "url": "https://github.com/edithatogo/rare-venomics/issues/18",
+    "number": 18,
+    "author": "renovate[bot]",
+    "state": "open",
+    "updated_at": "2026-12-10T23:54:11Z",
+    "body_sha256": "2d859bb592fcdac4f821f4fa1daf27bf691ed8b7cfd64129f81311bdaca02b1f",
+    "source_sha_exposed": false,
+    "provider_renovate_version_exposed": false,
+    "after_dependabot_removal": true,
+    "detected_files": 39,
+    "detected_declarations": 231,
+    "managers": [
+      {
+        "name": "cargo",
+        "count": 2
+      },
+      {
+        "name": "git-submodules",
+        "count": 1
+      },
+      {
+        "name": "github-actions",
+        "count": 34
+      },
+      {
+        "name": "pep621",
+        "count": 1
+      },
+      {
+        "name": "rust-toolchain",
+        "count": 1
+      }
+    ],
+    "files": [
+      {
+        "name": "tools/catalogue/Cargo.toml",
+        "count": 5
+      },
+      {
+        "name": "tools/sesame-rs/Cargo.toml",
+        "count": 1
+      },
+      {
+        "name": ".gitmodules",
+        "count": 1
+      },
+      {
+        "name": ".github/actions/acquisition-runtime/action.yml",
+        "count": 2
+      },
+      {
+        "name": ".github/workflows/bronze-ancillary-review.yml",
+        "count": 4
+      },
+      {
+        "name": ".github/workflows/bronze-methylation-intake.yml",
+        "count": 4
+      },
+      {
+        "name": ".github/workflows/bronze-platform-reference-check.yml",
+        "count": 4
+      },
+      {
+        "name": ".github/workflows/catalogue-source-refresh.yml",
+        "count": 4
+      },
+      {
+        "name": ".github/workflows/ci.yml",
+        "count": 15
+      },
+      {
+        "name": ".github/workflows/colab-qualification-preflight.yml",
+        "count": 5
+      },
+      {
+        "name": ".github/workflows/fair-software.yml",
+        "count": 6
+      },
+      {
+        "name": ".github/workflows/historical-platform-reference.yml",
+        "count": 6
+      },
+      {
+        "name": ".github/workflows/local-qualification.yml",
+        "count": 5
+      },
+      {
+        "name": ".github/workflows/model-reference-replay.yml",
+        "count": 4
+      },
+      {
+        "name": ".github/workflows/molecular-source.yml",
+        "count": 3
+      },
+      {
+        "name": ".github/workflows/native-method-qualification.yml",
+        "count": 16
+      },
+      {
+        "name": ".github/workflows/native-methylaid-qc.yml",
+        "count": 4
+      },
+      {
+        "name": ".github/workflows/native-named-scale.yml",
+        "count": 4
+      },
+      {
+        "name": ".github/workflows/native-qc-export-replay.yml",
+        "count": 6
+      },
+      {
+        "name": ".github/workflows/native-reference.yml",
+        "count": 4
+      },
+      {
+        "name": ".github/workflows/prune-merged-20261124.yml",
+        "count": 2
+      },
+      {
+        "name": ".github/workflows/publish-hf.yml",
+        "count": 40
+      },
+      {
+        "name": ".github/workflows/publish-v01-public-metadata.yml",
+        "count": 2
+      },
+      {
+        "name": ".github/workflows/repository-assurance.yml",
+        "count": 20
+      },
+      {
+        "name": ".github/workflows/scorecard.yml",
+        "count": 5
+      },
+      {
+        "name": ".github/workflows/sesame-rs-exchange-qualification.yml",
+        "count": 12
+      },
+      {
+        "name": ".github/workflows/srs01-reader-diagnostics.yml",
+        "count": 6
+      },
+      {
+        "name": ".github/workflows/t01-cellosaurus-reference.yml",
+        "count": 2
+      },
+      {
+        "name": ".github/workflows/t01-lysosomal-design-reconciliation.yml",
+        "count": 2
+      },
+      {
+        "name": ".github/workflows/t01-lysosomal-metadata-search.yml",
+        "count": 1
+      },
+      {
+        "name": ".github/workflows/t01-lysosomal-primary-screen.yml",
+        "count": 2
+      },
+      {
+        "name": ".github/workflows/t01-lysosomal-project-preflight.yml",
+        "count": 4
+      },
+      {
+        "name": ".github/workflows/t01-lysosomal-source-followup.yml",
+        "count": 2
+      },
+      {
+        "name": ".github/workflows/t01-lysosomal-workbook-structure.yml",
+        "count": 1
+      },
+      {
+        "name": ".github/workflows/t06-benchmark.yml",
+        "count": 2
+      },
+      {
+        "name": ".github/workflows/t06-cpic-source.yml",
+        "count": 13
+      },
+      {
+        "name": ".github/workflows/v01-public-source.yml",
+        "count": 3
+      },
+      {
+        "name": "tools/hf-release/pyproject.toml",
+        "count": 8
+      },
+      {
+        "name": "rust-toolchain.toml",
+        "count": 1
+      }
+    ],
+    "warning_sections": [],
+    "interpretation": "This provider readback postdates removal and reflects changed publisher, FAIR and assurance workflows. It establishes observed continuity for these dependencies, not complete coverage of every new requirement."
+  },
+  "actions_coverage": {
+    "source_yaml_paths": 35,
+    "detected_actions_paths": 34,
+    "changed_files": [
+      {
+        "path": ".github/workflows/fair-software.yml",
+        "detected_declarations": 6
+      },
+      {
+        "path": ".github/workflows/publish-hf.yml",
+        "detected_declarations": 40
+      },
+      {
+        "path": ".github/workflows/repository-assurance.yml",
+        "detected_declarations": 20
+      }
+    ],
+    "appropriate_omission": {
+      "path": ".github/actions/publisher-runtime-sbom/action.yml",
+      "reason": "The composite action contains no external uses dependency or runs-on image for the GitHub Actions manager to update."
+    }
+  },
+  "open_pull_requests": {
+    "observed_on": "2026-12-11",
+    "numbers": [
+      188
+    ],
+    "renovate_open_count": 0,
+    "dependabot_open_count": 0,
+    "scope": "Observed complete open-PR response, separate from dashboard approvals and update schedules."
+  },
+  "configuration": {
+    "path": "renovate.json",
+    "sha256": "f19f875ad06496437fb181452834cd058446bd4cf526490af808b45d9197c59e",
+    "extends": [
+      "local>edithatogo/renovate-config"
+    ],
+    "shared_repository": "edithatogo/renovate-config",
+    "shared_revision": "1625f6f5e8af9de00ca2ce9be929249a7dc6a3b1",
+    "shared_file": "default.json",
+    "shared_file_sha256": "4566c05b15c2bf13ff4f77b72ce0a9a7171a51fbed766c68e9457c2e66595467",
+    "enabled_managers_restriction": false,
+    "consumer_approval_boundaries": [
+      "reviewed molecular source workflow",
+      "reviewed publication workflow"
+    ],
+    "settings_changed": false
+  },
+  "coverage_gap": {
+    "status": "observed_in_received_source",
+    "files": [
+      {
+        "path": "tools/assurance-fair/requirements.txt",
+        "pins": 17,
+        "sha256": "aae974a4da9962262178e3400302da7c68fbb67b7eb445d32072ff6856037f76"
+      },
+      {
+        "path": "tools/assurance-fair/build-requirements.txt",
+        "pins": 1,
+        "sha256": "05cafceb4327a0f1d8141b3cc5dc6b00ec623280e59a2e12c8f2fab019fdb8d5"
+      }
+    ],
+    "dashboard_detected_files": 0,
+    "format": "Each received requirement places its --hash option on the same physical line as the exact version.",
+    "default_file_pattern_matches_both": true,
+    "interpretation": "Actions continuity does not cover these 18 new pinned Python requirements. Pinned source inspection identifies a parser-compatible repair; it does not identify the hosted provider deployment version."
+  },
+  "upstream_inspection": {
+    "repository": "renovatebot/renovate",
+    "revision": "6d9f102be45443b657a80a505693eb1593b24422",
+    "files": [
+      {
+        "path": "lib/modules/manager/pip_requirements/extract.ts",
+        "sha256": "0c751f5ef3ba1da40ffb0b55c7dbb43214bbc6e0ab3215da6db49800cc60fcf1"
+      },
+      {
+        "path": "lib/modules/manager/pip_requirements/common.ts",
+        "sha256": "835e2c3c7a8710cd49e73a53484aefcf99d97fd141c36d10bd75ec52eab03001"
+      },
+      {
+        "path": "lib/modules/manager/pip_requirements/extract.spec.ts",
+        "sha256": "13c0b42b872d07eb78e521294e34b99ed11738a1c42ad99295df880f88c51b54"
+      }
+    ],
+    "url": "https://github.com/renovatebot/renovate/tree/6d9f102be45443b657a80a505693eb1593b24422/lib/modules/manager/pip_requirements",
+    "finding": "The pinned extractor splits a requirement at a space followed by a backslash before applying an anchored package/version expression. Same-line --hash options remain in that expression and fail to match; conventional backslash-newline hash continuation removes them from the parsed package/version line.",
+    "provider_version_inference": false
+  },
+  "repair_successor": {
+    "path": "research/qualification/assurance-continuity-2026-12-11/requirements-repair.json",
+    "sha256": "67ee1e914e92021ad9fbb17a95688430a2806a6cab2ab159dc034f7cd30f4c4a",
+    "owner": "root",
+    "status": "local_bounded_pip_semantics_and_pinned_upstream_extractor_passed_in_separate_contribution",
+    "observed_original_extractor_counts": [
+      0,
+      0
+    ],
+    "observed_repaired_extractor_counts": [
+      17,
+      1
+    ],
+    "pip_names_versions_hashes_preserved": 18,
+    "method_limit": "Exact pinned extractor and flag-parser bodies in an isolated harness with official @renovatebot/pep440 6.0.1; not a full Renovate or hosted provider execution.",
+    "integrated_candidate_qualification": "pending",
+    "receiving_main": "pending",
+    "provider_dashboard_readback": "pending"
+  },
+  "central_registry": {
+    "repository": "edithatogo/repository-standards",
+    "source_main": "57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf",
+    "path": "registry/repositories.json",
+    "blob_sha": "576875dfd2f81669bd5a6d19dde0886164b5449e",
+    "rows": 183,
+    "generated_at": "2026-07-31T09:11:33.4485417Z",
+    "repository_id": 1467227964,
+    "observed_renovate": {
+      "current": "migrate_from_dependabot_after_renovate_first_run",
+      "target": "hosted_app_plus_inherited_config",
+      "canonical_preset": "github>edithatogo/renovate-config",
+      "dependabot_detected": true,
+      "removal_gate": "Renovate first successful run",
+      "hosted_observation": {
+        "observed_on": "2026-12-07",
+        "dashboard": "https://github.com/edithatogo/rare-venomics/issues/18",
+        "dashboard_updated_at": "2026-12-07T01:50:09Z",
+        "scope": "Positive dashboard with competing config; migration held"
+      }
+    },
+    "status": "stale_consumer_row_separate_central_receiving_required",
+    "proposed_scope": "Only this repository's Renovate row and its F01 evidence addendum; retain the other 182 rows, all non-Renovate fields, generation timestamp and estate-level holds.",
+    "next_step": "After receiving the repair, reconcile this consumer's removal and coverage status using actual provider readback. Do not claim the 18 pins are provider-detected before observing them."
+  },
+  "limits": [
+    "No settings, schedule, credential or entitlement change was made by this observation.",
+    "No account-wide or estate-wide Renovate completion is inferred.",
+    "The shared preset is observed at a revision; the consumer's local preset reference remains unchanged.",
+    "The historical pre-removal and initial qualification failures remain retained.",
+    "Source/design and synthetic Colab receiving do not admit a scientific analysis."
+  ]
+}

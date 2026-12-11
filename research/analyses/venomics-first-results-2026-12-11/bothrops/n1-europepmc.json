@@ -1,0 +1,846 @@
+{
+  "analysis_date_brisbane": "2026-12-11",
+  "gate": "N1",
+  "provider": "Europe PMC REST search",
+  "queries": [
+    {
+      "query": "DOI:10.1371/journal.pntd.0008299",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A10.1371%2Fjournal.pntd.0008299&format=json&pageSize=50&resultType=lite",
+      "retrieved_at_utc": "2026-12-11T01:36:35.119062+00:00",
+      "failure": "TimeoutError: The read operation timed out"
+    },
+    {
+      "query": "\"Bothrops atrox\" AND (proteom* OR \"venom composition\") AND (patient* OR clinic*)",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22Bothrops+atrox%22+AND+%28proteom%2A+OR+%22venom+composition%22%29+AND+%28patient%2A+OR+clinic%2A%29&format=json&pageSize=50&resultType=lite",
+      "retrieved_at_utc": "2026-12-11T01:36:35.119772+00:00",
+      "response_sha256": "3ecd13b5110bbab86c4f7d7e9b0379a8d2825c6977813ea7f91b8612aab54945",
+      "bytes": 46796,
+      "hit_count": 203,
+      "returned": 50,
+      "next_cursor": "AoIIQB3jQig0NjY0NDI2Nw==",
+      "pagination_complete": false,
+      "results": [
+        {
+          "id": "42526768",
+          "source": "MED",
+          "pmid": "42526768",
+          "doi": "10.1016/j.toxicon.2026.109245",
+          "firstPublicationDate": "2026-07-29"
+        },
+        {
+          "id": "43008040",
+          "source": "MED",
+          "pmid": "43008040",
+          "pmcid": "PMC13766601",
+          "doi": "10.1371/journal.pntd.0014873",
+          "firstPublicationDate": "2026-11-10"
+        },
+        {
+          "id": "42646766",
+          "source": "MED",
+          "pmid": "42646766",
+          "pmcid": "PMC13517361",
+          "doi": "10.3390/toxins18080338",
+          "firstPublicationDate": "2026-08-02"
+        },
+        {
+          "id": "40864039",
+          "source": "MED",
+          "pmid": "40864039",
+          "pmcid": "PMC12390567",
+          "doi": "10.3390/toxins17080363",
+          "firstPublicationDate": "2025-07-24"
+        },
+        {
+          "id": "43083719",
+          "source": "MED",
+          "pmid": "43083719",
+          "pmcid": "PMC13808677",
+          "doi": "10.3390/toxins18110478",
+          "firstPublicationDate": "2026-11-01"
+        },
+        {
+          "id": "42340042",
+          "source": "MED",
+          "pmid": "42340042",
+          "pmcid": "PMC13286605",
+          "doi": "10.1590/0037-8682-0462-2025",
+          "firstPublicationDate": "2026-06-22"
+        },
+        {
+          "id": "42535473",
+          "source": "MED",
+          "pmid": "42535473",
+          "pmcid": "PMC13427344",
+          "doi": "10.7554/elife.110419",
+          "firstPublicationDate": "2026-07-31"
+        },
+        {
+          "id": "41994102",
+          "source": "MED",
+          "pmid": "41994102",
+          "pmcid": "PMC13080577",
+          "doi": "10.1016/j.toxrep.2026.102227",
+          "firstPublicationDate": "2026-02-20"
+        },
+        {
+          "id": "42589486",
+          "source": "MED",
+          "pmid": "42589486",
+          "pmcid": "PMC13466466",
+          "doi": "10.3390/ijms27156830",
+          "firstPublicationDate": "2026-07-30"
+        },
+        {
+          "id": "41670116",
+          "source": "MED",
+          "pmid": "41670116",
+          "pmcid": "PMC12879973",
+          "doi": "10.17843/rpmesp.2025.424.15158",
+          "firstPublicationDate": "2025-11-01"
+        },
+        {
+          "id": "42784329",
+          "source": "MED",
+          "pmid": "42784329",
+          "pmcid": "PMC13611731",
+          "doi": "10.3390/toxins18090405",
+          "firstPublicationDate": "2026-09-21"
+        },
+        {
+          "id": "42667056",
+          "source": "MED",
+          "pmid": "42667056",
+          "pmcid": "PMC13524441",
+          "doi": "10.1590/1678-9199-jvatitd-2026-0022",
+          "firstPublicationDate": "2026-08-28"
+        },
+        {
+          "id": "42737917",
+          "source": "MED",
+          "pmid": "42737917",
+          "pmcid": "PMC13564837",
+          "doi": "10.3390/biology15171485",
+          "firstPublicationDate": "2026-09-02"
+        },
+        {
+          "id": "41440175",
+          "source": "MED",
+          "pmid": "41440175",
+          "pmcid": "PMC12730704",
+          "doi": "10.3390/biotech14040096",
+          "firstPublicationDate": "2025-12-04"
+        },
+        {
+          "id": "38393161",
+          "source": "MED",
+          "pmid": "38393161",
+          "pmcid": "PMC10891915",
+          "doi": "10.3390/toxins16020083",
+          "firstPublicationDate": "2024-02-04"
+        },
+        {
+          "id": "40362190",
+          "source": "MED",
+          "pmid": "40362190",
+          "pmcid": "PMC12071312",
+          "doi": "10.3390/ijms26093950",
+          "firstPublicationDate": "2025-04-22"
+        },
+        {
+          "id": "40001458",
+          "source": "MED",
+          "pmid": "40001458",
+          "pmcid": "PMC11852464",
+          "doi": "10.3390/biom15020154",
+          "firstPublicationDate": "2025-01-21"
+        },
+        {
+          "id": "42389377",
+          "source": "MED",
+          "pmid": "42389377",
+          "pmcid": "PMC13318912",
+          "doi": "10.1155/bri/1756413",
+          "firstPublicationDate": "2026-06-30"
+        },
+        {
+          "id": "41683856",
+          "source": "MED",
+          "pmid": "41683856",
+          "pmcid": "PMC12898025",
+          "doi": "10.3390/ijms27031431",
+          "firstPublicationDate": "2026-01-31"
+        },
+        {
+          "id": "41647688",
+          "source": "MED",
+          "pmid": "41647688",
+          "pmcid": "PMC12867852",
+          "doi": "10.3389/fvets.2026.1750963",
+          "firstPublicationDate": "2026-01-21"
+        },
+        {
+          "id": "42506706",
+          "source": "MED",
+          "pmid": "42506706",
+          "pmcid": "PMC13416636",
+          "doi": "10.3390/toxins18070286",
+          "firstPublicationDate": "2026-06-30"
+        },
+        {
+          "id": "41915134",
+          "source": "MED",
+          "pmid": "41915134",
+          "pmcid": "PMC13037691",
+          "doi": "10.1002/cmdc.202501099",
+          "firstPublicationDate": "2026-04-01"
+        },
+        {
+          "id": "40423307",
+          "source": "MED",
+          "pmid": "40423307",
+          "pmcid": "PMC12115765",
+          "doi": "10.3390/toxins17050224",
+          "firstPublicationDate": "2025-05-02"
+        },
+        {
+          "id": "39591216",
+          "source": "MED",
+          "pmid": "39591216",
+          "pmcid": "PMC11598150",
+          "doi": "10.3390/toxins16110461",
+          "firstPublicationDate": "2024-10-28"
+        },
+        {
+          "id": "40084034",
+          "source": "MED",
+          "pmid": "40084034",
+          "pmcid": "PMC11904508",
+          "doi": "10.1016/j.heliyon.2025.e42779",
+          "firstPublicationDate": "2025-02-19"
+        },
+        {
+          "id": "41594114",
+          "source": "MED",
+          "pmid": "41594114",
+          "pmcid": "PMC12837634",
+          "doi": "10.3390/antibiotics15010077",
+          "firstPublicationDate": "2026-01-12"
+        },
+        {
+          "id": "36854042",
+          "source": "MED",
+          "pmid": "36854042",
+          "pmcid": "PMC9974124",
+          "doi": "10.1371/journal.pntd.0011083",
+          "firstPublicationDate": "2023-02-28"
+        },
+        {
+          "id": "38536893",
+          "source": "MED",
+          "pmid": "38536893",
+          "pmcid": "PMC11020875",
+          "doi": "10.1371/journal.pntd.0012072",
+          "firstPublicationDate": "2024-03-27"
+        },
+        {
+          "id": "41843617",
+          "source": "MED",
+          "pmid": "41843617",
+          "pmcid": "PMC13004525",
+          "doi": "10.1371/journal.pntd.0014119",
+          "firstPublicationDate": "2026-03-17"
+        },
+        {
+          "id": "40137909",
+          "source": "MED",
+          "pmid": "40137909",
+          "pmcid": "PMC11945783",
+          "doi": "10.3390/toxins17030136",
+          "firstPublicationDate": "2025-03-14"
+        },
+        {
+          "id": "37888645",
+          "source": "MED",
+          "pmid": "37888645",
+          "pmcid": "PMC10611193",
+          "doi": "10.3390/toxins15100614",
+          "firstPublicationDate": "2023-10-16"
+        },
+        {
+          "id": "41343481",
+          "source": "MED",
+          "pmid": "41343481",
+          "pmcid": "PMC12677522",
+          "doi": "10.1371/journal.pntd.0013789",
+          "firstPublicationDate": "2025-12-04"
+        },
+        {
+          "id": "38276526",
+          "source": "MED",
+          "pmid": "38276526",
+          "pmcid": "PMC10818703",
+          "doi": "10.3390/toxins16010002",
+          "firstPublicationDate": "2023-12-19"
+        },
+        {
+          "id": "39330858",
+          "source": "MED",
+          "pmid": "39330858",
+          "pmcid": "PMC11435654",
+          "doi": "10.3390/toxins16090400",
+          "firstPublicationDate": "2024-09-18"
+        },
+        {
+          "id": "42833308",
+          "source": "MED",
+          "pmid": "42833308",
+          "pmcid": "PMC13813930",
+          "doi": "10.1016/j.mcpro.2026.101675",
+          "firstPublicationDate": "2026-10-05"
+        },
+        {
+          "id": "41893541",
+          "source": "MED",
+          "pmid": "41893541",
+          "pmcid": "PMC13030222",
+          "doi": "10.3390/toxins18030118",
+          "firstPublicationDate": "2026-02-25"
+        },
+        {
+          "id": "41988517",
+          "source": "MED",
+          "pmid": "41988517",
+          "pmcid": "PMC13076241",
+          "doi": "10.3389/fphar.2026.1769550",
+          "firstPublicationDate": "2026-03-31"
+        },
+        {
+          "id": "41066512",
+          "source": "MED",
+          "pmid": "41066512",
+          "pmcid": "PMC12527186",
+          "doi": "10.1371/journal.pntd.0013579",
+          "firstPublicationDate": "2025-10-09"
+        },
+        {
+          "id": "34822598",
+          "source": "MED",
+          "pmid": "34822598",
+          "pmcid": "PMC8618853",
+          "doi": "10.3390/toxins13110814",
+          "firstPublicationDate": "2021-11-18"
+        },
+        {
+          "id": "42451765",
+          "source": "MED",
+          "pmid": "42451765",
+          "pmcid": "PMC13363293",
+          "doi": "10.3390/molecules31132398",
+          "firstPublicationDate": "2026-07-07"
+        },
+        {
+          "id": "39582926",
+          "source": "MED",
+          "pmid": "39582926",
+          "pmcid": "PMC11583806",
+          "doi": "10.1016/j.toxrep.2024.101795",
+          "firstPublicationDate": "2024-11-01"
+        },
+        {
+          "id": "40864074",
+          "source": "MED",
+          "pmid": "40864074",
+          "pmcid": "PMC12390293",
+          "doi": "10.3390/toxins17080398",
+          "firstPublicationDate": "2025-08-08"
+        },
+        {
+          "id": "40749023",
+          "source": "MED",
+          "pmid": "40749023",
+          "pmcid": "PMC12327661",
+          "doi": "10.1371/journal.pntd.0013296",
+          "firstPublicationDate": "2025-08-01"
+        },
+        {
+          "id": "39677040",
+          "source": "MED",
+          "pmid": "39677040",
+          "pmcid": "PMC11638828",
+          "doi": "10.3389/fcvm.2024.1421911",
+          "firstPublicationDate": "2024-11-28"
+        },
+        {
+          "id": "38791221",
+          "source": "MED",
+          "pmid": "38791221",
+          "pmcid": "PMC11121450",
+          "doi": "10.3390/ijms25105181",
+          "firstPublicationDate": "2024-05-09"
+        },
+        {
+          "id": "39330854",
+          "source": "MED",
+          "pmid": "39330854",
+          "pmcid": "PMC11436208",
+          "doi": "10.3390/toxins16090396",
+          "firstPublicationDate": "2024-09-14"
+        },
+        {
+          "id": "32511239",
+          "source": "MED",
+          "pmid": "32511239",
+          "pmcid": "PMC7302866",
+          "doi": "10.1371/journal.pntd.0008299",
+          "firstPublicationDate": "2020-06-08"
+        },
+        {
+          "id": "38333815",
+          "source": "MED",
+          "pmid": "38333815",
+          "pmcid": "PMC10850593",
+          "doi": "10.1016/j.heliyon.2024.e25531",
+          "firstPublicationDate": "2024-01-30"
+        },
+        {
+          "id": "32550592",
+          "source": "MED",
+          "pmid": "32550592",
+          "pmcid": "PMC7285970",
+          "doi": "10.1016/j.toxcx.2020.100037",
+          "firstPublicationDate": "2020-04-23"
+        },
+        {
+          "id": "36006204",
+          "source": "MED",
+          "pmid": "36006204",
+          "pmcid": "PMC9414272",
+          "doi": "10.3390/toxins14080543",
+          "firstPublicationDate": "2022-08-08"
+        }
+      ]
+    },
+    {
+      "query": "\"Bothrops atrox\" AND (permutation OR reanalysis OR reproducib*)",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22Bothrops+atrox%22+AND+%28permutation+OR+reanalysis+OR+reproducib%2A%29&format=json&pageSize=50&resultType=lite",
+      "retrieved_at_utc": "2026-12-11T01:36:35.120460+00:00",
+      "response_sha256": "4ece1d4f1bf563cc2b764ed5af85b2dc68cb951de86cfaecc3c6d78d2c3209c2",
+      "bytes": 47820,
+      "hit_count": 84,
+      "returned": 50,
+      "next_cursor": "AoIIP1ZvJCg0Nzk4NzA1OQ==",
+      "pagination_complete": false,
+      "results": [
+        {
+          "id": "42646766",
+          "source": "MED",
+          "pmid": "42646766",
+          "pmcid": "PMC13517361",
+          "doi": "10.3390/toxins18080338",
+          "firstPublicationDate": "2026-08-02"
+        },
+        {
+          "id": "39724013",
+          "source": "MED",
+          "pmid": "39724013",
+          "pmcid": "PMC11670982",
+          "doi": "10.1371/journal.pntd.0012704",
+          "firstPublicationDate": "2024-12-26"
+        },
+        {
+          "id": "42589486",
+          "source": "MED",
+          "pmid": "42589486",
+          "pmcid": "PMC13466466",
+          "doi": "10.3390/ijms27156830",
+          "firstPublicationDate": "2026-07-30"
+        },
+        {
+          "id": "42330010",
+          "source": "MED",
+          "pmid": "42330010",
+          "pmcid": "PMC13309027",
+          "doi": "10.1371/journal.pntd.0014462",
+          "firstPublicationDate": "2026-06-22"
+        },
+        {
+          "id": "38536893",
+          "source": "MED",
+          "pmid": "38536893",
+          "pmcid": "PMC11020875",
+          "doi": "10.1371/journal.pntd.0012072",
+          "firstPublicationDate": "2024-03-27"
+        },
+        {
+          "id": "42784329",
+          "source": "MED",
+          "pmid": "42784329",
+          "pmcid": "PMC13611731",
+          "doi": "10.3390/toxins18090405",
+          "firstPublicationDate": "2026-09-21"
+        },
+        {
+          "id": "41683856",
+          "source": "MED",
+          "pmid": "41683856",
+          "pmcid": "PMC12898025",
+          "doi": "10.3390/ijms27031431",
+          "firstPublicationDate": "2026-01-31"
+        },
+        {
+          "id": "42546063",
+          "source": "MED",
+          "pmid": "42546063",
+          "pmcid": "PMC13432097",
+          "doi": "10.1371/journal.pntd.0014612",
+          "firstPublicationDate": "2026-08-03"
+        },
+        {
+          "id": "35712351",
+          "source": "MED",
+          "pmid": "35712351",
+          "pmcid": "PMC9196937",
+          "doi": "10.3389/fmolb.2022.831293",
+          "firstPublicationDate": "2022-05-30"
+        },
+        {
+          "id": "41066512",
+          "source": "MED",
+          "pmid": "41066512",
+          "pmcid": "PMC12527186",
+          "doi": "10.1371/journal.pntd.0013579",
+          "firstPublicationDate": "2025-10-09"
+        },
+        {
+          "id": "42506706",
+          "source": "MED",
+          "pmid": "42506706",
+          "pmcid": "PMC13416636",
+          "doi": "10.3390/toxins18070286",
+          "firstPublicationDate": "2026-06-30"
+        },
+        {
+          "id": "42166482",
+          "source": "MED",
+          "pmid": "42166482",
+          "pmcid": "PMC13193456",
+          "doi": "10.1371/journal.pntd.0014030",
+          "firstPublicationDate": "2026-05-21"
+        },
+        {
+          "id": "42091718",
+          "source": "MED",
+          "pmid": "42091718",
+          "pmcid": "PMC13315165",
+          "doi": "10.1007/s00253-026-13850-w",
+          "firstPublicationDate": "2026-05-07"
+        },
+        {
+          "id": "41622820",
+          "source": "MED",
+          "pmid": "41622820",
+          "pmcid": "PMC13244238",
+          "doi": "10.1017/s0031182026101668",
+          "firstPublicationDate": "2026-02-02"
+        },
+        {
+          "id": "42942201",
+          "source": "MED",
+          "pmid": "42942201",
+          "pmcid": "PMC13706296",
+          "doi": "10.3390/life16101615",
+          "firstPublicationDate": "2026-09-26"
+        },
+        {
+          "id": "41915134",
+          "source": "MED",
+          "pmid": "41915134",
+          "pmcid": "PMC13037691",
+          "doi": "10.1002/cmdc.202501099",
+          "firstPublicationDate": "2026-04-01"
+        },
+        {
+          "id": "41296748",
+          "source": "MED",
+          "pmid": "41296748",
+          "pmcid": "PMC12654886",
+          "doi": "10.1371/journal.pone.0332753",
+          "firstPublicationDate": "2025-11-26"
+        },
+        {
+          "id": "40392118",
+          "source": "MED",
+          "pmid": "40392118",
+          "pmcid": "PMC12152936",
+          "doi": "10.1021/acs.biomac.5c00125",
+          "firstPublicationDate": "2025-05-20"
+        },
+        {
+          "id": "42152245",
+          "source": "MED",
+          "pmid": "42152245",
+          "pmcid": "PMC13184368",
+          "doi": "10.1111/cbdd.70314",
+          "firstPublicationDate": "2026-05-01"
+        },
+        {
+          "id": "35358190",
+          "source": "MED",
+          "pmid": "35358190",
+          "pmcid": "PMC8970366",
+          "doi": "10.1371/journal.pntd.0010270",
+          "firstPublicationDate": "2022-03-31"
+        },
+        {
+          "id": "34851989",
+          "source": "MED",
+          "pmid": "34851989",
+          "pmcid": "PMC8635378",
+          "doi": "10.1371/journal.pone.0260496",
+          "firstPublicationDate": "2021-12-01"
+        },
+        {
+          "id": "42278550",
+          "source": "MED",
+          "pmid": "42278550",
+          "pmcid": "PMC13256390",
+          "doi": "10.3390/ijms27115027",
+          "firstPublicationDate": "2026-06-02"
+        },
+        {
+          "id": "30521617",
+          "source": "MED",
+          "pmid": "30521617",
+          "pmcid": "PMC6283637",
+          "doi": "10.1371/journal.pone.0208532",
+          "firstPublicationDate": "2018-12-06"
+        },
+        {
+          "id": "41325381",
+          "source": "MED",
+          "pmid": "41325381",
+          "pmcid": "PMC12677774",
+          "doi": "10.1371/journal.pntd.0013777",
+          "firstPublicationDate": "2025-12-01"
+        },
+        {
+          "id": "41843617",
+          "source": "MED",
+          "pmid": "41843617",
+          "pmcid": "PMC13004525",
+          "doi": "10.1371/journal.pntd.0014119",
+          "firstPublicationDate": "2026-03-17"
+        },
+        {
+          "id": "34339410",
+          "source": "MED",
+          "pmid": "34339410",
+          "pmcid": "PMC8360524",
+          "doi": "10.1371/journal.pntd.0009589",
+          "firstPublicationDate": "2021-08-02"
+        },
+        {
+          "id": "42030365",
+          "source": "MED",
+          "pmid": "42030365",
+          "pmcid": "PMC13128130",
+          "doi": "10.1371/journal.pntd.0013831",
+          "firstPublicationDate": "2026-04-24"
+        },
+        {
+          "id": "42599392",
+          "source": "MED",
+          "pmid": "42599392",
+          "pmcid": "PMC13488446",
+          "doi": "10.1021/acsinfecdis.6c00394",
+          "firstPublicationDate": "2026-08-01"
+        },
+        {
+          "id": "37093856",
+          "source": "MED",
+          "pmid": "37093856",
+          "pmcid": "PMC10159357",
+          "doi": "10.1371/journal.pntd.0011242",
+          "firstPublicationDate": "2023-04-24"
+        },
+        {
+          "id": "32927702",
+          "source": "MED",
+          "pmid": "32927702",
+          "pmcid": "PMC7551701",
+          "doi": "10.3390/toxins12090583",
+          "firstPublicationDate": "2020-09-10"
+        },
+        {
+          "id": "41043030",
+          "source": "MED",
+          "pmid": "41043030",
+          "pmcid": "PMC12494218",
+          "doi": "10.1093/bib/bbaf519",
+          "firstPublicationDate": "2025-08-01"
+        },
+        {
+          "id": "40485951",
+          "source": "MED",
+          "pmid": "40485951",
+          "pmcid": "PMC12143639",
+          "doi": "10.1590/1678-9199-jvatitd-2024-0068",
+          "firstPublicationDate": "2025-05-30"
+        },
+        {
+          "id": "32971366",
+          "source": "MED",
+          "pmid": "32971366",
+          "pmcid": "PMC8174749",
+          "doi": "10.1016/j.jchromb.2020.122352",
+          "firstPublicationDate": "2020-09-17"
+        },
+        {
+          "id": "42451765",
+          "source": "MED",
+          "pmid": "42451765",
+          "pmcid": "PMC13363293",
+          "doi": "10.3390/molecules31132398",
+          "firstPublicationDate": "2026-07-07"
+        },
+        {
+          "id": "36101812",
+          "source": "MED",
+          "pmid": "36101812",
+          "pmcid": "PMC9440837",
+          "doi": "10.1155/2022/5369001",
+          "firstPublicationDate": "2022-08-27"
+        },
+        {
+          "id": "38333815",
+          "source": "MED",
+          "pmid": "38333815",
+          "pmcid": "PMC10850593",
+          "doi": "10.1016/j.heliyon.2024.e25531",
+          "firstPublicationDate": "2024-01-30"
+        },
+        {
+          "id": "41266304",
+          "source": "MED",
+          "pmid": "41266304",
+          "pmcid": "PMC12811378",
+          "doi": "10.1038/s41419-025-08187-7",
+          "firstPublicationDate": "2025-11-20"
+        },
+        {
+          "id": "41955197",
+          "source": "MED",
+          "pmid": "41955197",
+          "pmcid": "PMC13065029",
+          "doi": "10.1371/journal.pone.0346930",
+          "firstPublicationDate": "2026-04-09"
+        },
+        {
+          "id": "41124675",
+          "source": "MED",
+          "pmid": "41124675",
+          "pmcid": "PMC12628330",
+          "doi": "10.1021/acsabm.5c01222",
+          "firstPublicationDate": "2025-10-22"
+        },
+        {
+          "id": "35727836",
+          "source": "MED",
+          "pmid": "35727836",
+          "pmcid": "PMC9249236",
+          "doi": "10.1371/journal.pntd.0010523",
+          "firstPublicationDate": "2022-06-21"
+        },
+        {
+          "id": "36828475",
+          "source": "MED",
+          "pmid": "36828475",
+          "pmcid": "PMC9963137",
+          "doi": "10.3390/toxins15020161",
+          "firstPublicationDate": "2023-02-15"
+        },
+        {
+          "id": "30692577",
+          "source": "MED",
+          "pmid": "30692577",
+          "pmcid": "PMC6349910",
+          "doi": "10.1038/s41598-018-37435-4",
+          "firstPublicationDate": "2019-01-28"
+        },
+        {
+          "id": "37513786",
+          "source": "MED",
+          "pmid": "37513786",
+          "pmcid": "PMC10383258",
+          "doi": "10.3390/pathogens12070939",
+          "firstPublicationDate": "2023-07-15"
+        },
+        {
+          "id": "34499643",
+          "source": "MED",
+          "pmid": "34499643",
+          "pmcid": "PMC8454940",
+          "doi": "10.1371/journal.pntd.0009758",
+          "firstPublicationDate": "2021-09-09"
+        },
+        {
+          "id": "39438719",
+          "source": "MED",
+          "pmid": "39438719",
+          "pmcid": "PMC11521997",
+          "doi": "10.1038/s41564-024-01825-4",
+          "firstPublicationDate": "2024-10-22"
+        },
+        {
+          "id": "41155192",
+          "source": "MED",
+          "pmid": "41155192",
+          "pmcid": "PMC12564739",
+          "doi": "10.3390/ijms26209895",
+          "firstPublicationDate": "2025-10-11"
+        },
+        {
+          "id": "36469516",
+          "source": "MED",
+          "pmid": "36469516",
+          "pmcid": "PMC9754599",
+          "doi": "10.1371/journal.pntd.0010963",
+          "firstPublicationDate": "2022-12-05"
+        },
+        {
+          "id": "39455963",
+          "source": "MED",
+          "pmid": "39455963",
+          "pmcid": "PMC11515141",
+          "doi": "10.1186/s12951-024-02900-y",
+          "firstPublicationDate": "2024-10-26"
+        },
+        {
+          "id": "39423239",
+          "source": "MED",
+          "pmid": "39423239",
+          "pmcid": "PMC11524477",
+          "doi": "10.1371/journal.pntd.0012570",
+          "firstPublicationDate": "2024-10-18"
+        },
+        {
+          "id": "36897928",
+          "source": "MED",
+          "pmid": "36897928",
+          "pmcid": "PMC10047533",
+          "doi": "10.1371/journal.pntd.0011172",
+          "firstPublicationDate": "2023-03-10"
+        }
+      ]
+    },
+    {
+      "query": "\"Bothrops atrox\" AND SRC:PPR",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22Bothrops+atrox%22+AND+SRC%3APPR&format=json&pageSize=50&resultType=lite",
+      "retrieved_at_utc": "2026-12-11T01:36:35.121319+00:00",
+      "failure": "TimeoutError: The read operation timed out"
+    }
+  ],
+  "limitation": "Bounded first-page search; no assertion of absent reuse. Earlier serial attempt returned original DOI and broadquery but reanalysis and preprint queries timed out.",
+  "projection": "Each returned record retains its exact provider ID, source, PMID, PMCID, DOI and first-publication date when present. Complete unchanged provider responses, including titles, were saved outside the checkout and are bound by response_sha256. This public index is not the full provider payload."
+}

@@ -1,0 +1,198 @@
+{
+  "schema_version": 2,
+  "review_id": "v01-independent-bothrops-N1-method-review-20261211",
+  "candidate_revision": "Uncommitted candidate on 7a4bf3c4948fe259fce5aae6e06c8542a70acc66. Exact final file hashes follow; the integrator binds the immutable owning commit before execution.",
+  "scope": "Independent R02/R03/R04/R05/R06 review of Bothrops animal and linked finite-deposit N1, actual methods, source units and output claims before real effects.",
+  "execution_mode": "Actual independent /root/v01_results context reviewing /root/bothrops_results work; no human peer review claimed and no new real effect calculation",
+  "reviewers": [
+    {
+      "agent": "/root/v01_results",
+      "roles": [
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "independent_from_author": true,
+      "model": "Not separately exposed in this child context"
+    }
+  ],
+  "findings": [
+    {
+      "id": "B01",
+      "role_id": "R06",
+      "severity": "low",
+      "claim_or_check": "Durable omission-family retention must not be asserted when optional private export is omitted",
+      "evidence": "Original consumer e28e6dafaab6114094dfa36605e04b8367052c169f7ee0273f1baa1923e3315f emitted all_omission_families_retained=14 unconditionally",
+      "observation": "All families were calculated, but without private_output only per-group summaries survived in output",
+      "interpretation": "This overstated retained evidence, while numerical family evaluation itself was complete",
+      "corrective_action": "Author renamed count to all_omission_families_evaluated and records full_labelled_omission_families_retained=false unless actual private file is written",
+      "decision": "resolved",
+      "repair_recheck": "Final consumer 5135b02e875100120fe1192863e61f4f87de1bbd31d27024079660be1d793d09 and tests c4f8594588973cbc768f14b0e7c8a214db6284c64e436901021a5ffbb0f6844a replayed: eight tests passed, including both private export dispositions."
+    }
+  ],
+  "accepted_checks": [
+    {
+      "id": "B02",
+      "scope": "Units and source",
+      "evidence": "Four original files independently match registered hashes. The qualified clinical dictionary requires 14 unique linked identifiers and matches both metric axes. The source Control is excluded by selecting only the 14 clinical columns.",
+      "decision": "Accepted for 14 finite source-reported pairs, not population replication."
+    },
+    {
+      "id": "B03",
+      "scope": "Clinical endpoint and source Control",
+      "evidence": "Read original JATS Methods for the admission Lee-White observation. Results describes a captive pool; Figure 3 describes one captive specimen.",
+      "decision": "Control identity and the exact clinical threshold remain unresolved. Neither is filled from another study; the selected within-pair analysis excludes Control."
+    },
+    {
+      "id": "B04",
+      "scope": "Measurements and families",
+      "evidence": "Pinned reader converts literals through Decimal and exact Fraction closure. Rows 123 to 135 define 13 disjoint groups. SVMP is combined once for 11 animal families. Both representations are descriptive; only total spectra enters the 13-group joint family.",
+      "decision": "Accepted as shares of normalized signal, not mass, dose or biological absence."
+    },
+    {
+      "id": "B05",
+      "scope": "Exact association method",
+      "evidence": "Independent direct-pair oracle on 243 exhaustive five-unit tied signal vectors agrees exactly with doubled U, extreme allocations and denominator. Source group sizes 8 and 6 yield 3003 allocations. Author complete-separation and unequal-tie fixtures also passed.",
+      "decision": "Accepted for the explicitly frozen absolute-extremeness conditional permutation convention."
+    },
+    {
+      "id": "B06",
+      "scope": "Multiplicity and robustness",
+      "evidence": "Independent 13-hypothesis tied Holm fixture gives 13/3003, 13/3003, 22/3003 then ten ones. A complete constant family and all 14 omissions return effect zero, p one and Holm one. Author tests retain 182 omission-group results with denominators 1287 or 1716.",
+      "decision": "Accepted as dependent diagnostics, not independent validation or a selected family."
+    },
+    {
+      "id": "B07",
+      "scope": "Descriptive methods",
+      "evidence": "Author fixtures confirm type-7 quantiles, Hellinger endpoints zero and one, and scale invariance after closure. Reviewer constant profiles produce zero distance across the complete family.",
+      "decision": "Accepted for finite profiles. The 91 distances are dependent; biological n remains 14."
+    },
+    {
+      "id": "B08",
+      "scope": "Novelty and claims",
+      "evidence": "Read dated searches and N1. Incomplete Europe PMC pages and timeouts remain explicit, with successful web fallback. The same 2020 cohort and original correlations are acknowledged.",
+      "decision": "Benchmark only; no new mechanism or independent cohort claim."
+    }
+  ],
+  "attempted_falsification": [
+    {
+      "target": "Ties and two-sided extremeness",
+      "method": "Independent Cartesian signal grid and direct positive-negative pair comparisons, without ranks.",
+      "actual_cases": 243,
+      "outcome": "All exact matches."
+    },
+    {
+      "target": "Holm multiplicity or omitted nulls",
+      "method": "Thirteen hypotheses with tied small rational probabilities and ten nulls; hand-calculated adjusted vector.",
+      "outcome": "All exact matches."
+    },
+    {
+      "target": "Spurious association or dispersion from constants",
+      "method": "Fourteen invented identical 13-component profiles; complete primary and 14 omission families.",
+      "outcome": "All effects zero, probabilities one and Hellinger distances zero."
+    },
+    {
+      "target": "Control or unit misinterpretation",
+      "method": "Read original Methods and Figure 3; inspect source-axis reader and independently hash all four original files.",
+      "outcome": "Contradiction retained; Control excluded; no fifteenth animal or 91-replicate claim."
+    },
+    {
+      "target": "Output evidence overstatement",
+      "method": "Compare the path without private export against the retained-family label.",
+      "outcome": "B01 found, repaired and independently rechecked."
+    }
+  ],
+  "strongest_alternative_explanation": "Symptomatic-case selection, clinical observation, time to care, delivered venom dose, host factors, treatment and technical variation can explain associations. Compositional closure couples families. Conditional label exchangeability is an analytical assumption, not randomisation; no causal interpretation follows.",
+  "decision": "accepted_before_execution",
+  "decision_impact": "The exact current N1 and consumer can proceed to immutable freeze and eligible hosted execution. Root still records the owning commit, actual execution, complete outputs and independent N2/result review. This review does not accept unseen results.",
+  "limitations": [
+    "No real profiles, effects, probabilities or omission results were computed by the reviewer.",
+    "No source author was contacted; Control identity and clinical threshold remain unresolved.",
+    "Scientific claims remain exploratory, finite-deposit and benchmark only.",
+    "No actual hosted execution or receiving is claimed by this method review."
+  ],
+  "evidence": {
+    "files": [
+      {
+        "path": "scripts/venomics_bothrops_results.py",
+        "sha256": "5135b02e875100120fe1192863e61f4f87de1bbd31d27024079660be1d793d09"
+      },
+      {
+        "path": "scripts/tests/test_venomics_bothrops_results.py",
+        "sha256": "c4f8594588973cbc768f14b0e7c8a214db6284c64e436901021a5ffbb0f6844a"
+      },
+      {
+        "path": "research/analyses/venomics-first-results-2026-12-11/bothrops/n1.json",
+        "sha256": "8bf12cbd7c9688e36265337c13512e5353656d990a3f333ac83330f5e9363cfc"
+      },
+      {
+        "path": "research/analyses/venomics-first-results-2026-12-11/bothrops/n1-searches.json",
+        "sha256": "ee0a69ed46778a96cf210b02a7d16237b7d890c6358b05a32e456f2bf2c57b0b"
+      },
+      {
+        "path": "research/analyses/venomics-first-results-2026-12-11/bothrops/n1-europepmc.json",
+        "sha256": "d61754b8ecede9ca9e4472115b79e98536274ec564b82ef31b5e53d9286e6d9b"
+      },
+      {
+        "path": "research/qualification/venomics-designs-2026-12-11/v02/qualify.py",
+        "sha256": "f1bf3902b1a97d3e32461e6bb637124881081e874c1516f4c8ce4e986813ef18"
+      },
+      {
+        "path": "research/qualification/venomics-designs-2026-12-11/joint/qualify.py",
+        "sha256": "0a5ec63fbab6c4f46bb599b67149305d549e4d6da2fe6a129ffb4d833fdce811"
+      },
+      {
+        "path": "scripts/lysosomal_workbook_design.py",
+        "sha256": "8b293d18b1a255bb9094bdcafc12cea9081d16945188878d602a3a3db53ea283"
+      },
+      {
+        "path": "scripts/lysosomal_workbook_structure.py",
+        "sha256": "60ac73dc82996aa21ed2e9db371d116760d01cd2792170deddfcab4b43df63da"
+      },
+      {
+        "path": "research/releases/2026-12-11-v02-animal-originals/manifest.json",
+        "sha256": "23fe41d1bcea192b4caa42b92a45262a4dd2e16420f06fd377ff4fef16bf1864"
+      }
+    ],
+    "independently_hashed_originals": [
+      {
+        "path_in_repo": "bronze/venomics/bothrops-pairs/pntd.0008299.s001.xlsx",
+        "sha256": "c9af36cb6cca128e02b548ed29ae256e1ebf98a3b1cf21fb872bc4ff9908afa9",
+        "bytes": 52383
+      },
+      {
+        "path_in_repo": "bronze/venomics/bothrops-pairs/PMC7302866.1.json",
+        "sha256": "072aefac57b5c3d0c6734817fd57116fd93f94a9da4dba801684e43943ce106e",
+        "bytes": 1821
+      },
+      {
+        "path_in_repo": "bronze/venomics/bothrops-pairs/PMC7302866.1.xml",
+        "sha256": "f3d001581491cc5a9e44666990dbe0b0500ac039b84eb558214575982bb3ee4c",
+        "bytes": 189860
+      },
+      {
+        "path_in_repo": "bronze/venomics/bothrops-pairs/pntd.0008299.s002.xlsx",
+        "sha256": "59f3cf57e13a9316b9c346bf28b5cd6b7b334b81754a006cb40c624b45259259",
+        "bytes": 4506432
+      }
+    ],
+    "commands": [
+      {
+        "command": "tools/hf-release/.venv/bin/python -m unittest discover -s scripts/tests -p test_venomics_bothrops_results.py -v",
+        "exit_code": 0,
+        "tests": 8,
+        "final_replay_tool_chunk": "a20406"
+      },
+      {
+        "command": "Independent Python direct-pair/tied-Holm/constant-family fixture in read-only review",
+        "exit_code": 0,
+        "tool_chunk": "215845"
+      }
+    ]
+  },
+  "adversarial_findings": [
+    "B01 evidence-retention overstatement repaired. No unresolved mandatory method/source flaw identified for this bounded contract."
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "schema_version": 2,
+  "review_id": "v01-independent-bothrops-search-projection-amendment-20261211",
+  "date_local": "2026-12-11",
+  "timezone": "Australia/Brisbane",
+  "candidate_revision": "N1 immutable commit ffc248ac7bd32b1d33c54a4e9ee85fe1ad3738d3; current implementation and projection hashes below",
+  "scope": "Amend only the public Europe PMC metadata projection binding in the accepted independent Bothrops N1/method review. Preserve that historical review unchanged.",
+  "execution_mode": "Actual independent read-only comparison by /root/v01_results of both complete retained provider responses, final public index and reconstructed historical index; no new search or biological calculation",
+  "reviewers": [
+    {
+      "agent": "/root/v01_results",
+      "roles": [
+        "R05",
+        "R06"
+      ],
+      "independent_from_author": true
+    }
+  ],
+  "historical_review": {
+    "path": "research/analyses/venomics-first-results-2026-12-11/v01/review-bothrops.json",
+    "sha256": "07276d2dbcfd685a6e27c9a50c96ad471a13f2d6ad90af9fd23a3e5fa53d0f13"
+  },
+  "projection": {
+    "path": "research/analyses/venomics-first-results-2026-12-11/bothrops/n1-europepmc.json",
+    "previous_sha256": "d61754b8ecede9ca9e4472115b79e98536274ec564b82ef31b5e53d9286e6d9b",
+    "current_sha256": "516d8650f8a67eda52154ffd23a384b6be7375a70a5618b86a2d2b932ebac1f0"
+  },
+  "original_responses": [
+    {
+      "locator": "retained original n1-query-2.json in the acquisition working area",
+      "response_sha256": "3ecd13b5110bbab86c4f7d7e9b0379a8d2825c6977813ea7f91b8612aab54945",
+      "bytes": 46796,
+      "hit_count": 203,
+      "projected_rows": 50,
+      "next_cursor": "AoIIQB3jQig0NjY0NDI2Nw=="
+    },
+    {
+      "locator": "retained original n1-query-3.json in the acquisition working area",
+      "response_sha256": "4ece1d4f1bf563cc2b764ed5af85b2dc68cb951de86cfaecc3c6d78d2c3209c2",
+      "bytes": 47820,
+      "hit_count": 84,
+      "projected_rows": 50,
+      "next_cursor": "AoIIP1ZvJCg0Nzk4NzA1OQ=="
+    }
+  ],
+  "findings": [
+    {
+      "id": "B09",
+      "role_id": "R06",
+      "severity": "low",
+      "claim_or_check": "Historical independent review bound the title-containing projection, while current execution freeze bound a later identifier-only projection.",
+      "observation": "The scientific question, consumer, tests, search queries, dates, response identities, counts, pagination limits and both recorded timeouts are unchanged. Only titles were omitted from the public result records and a projection explanation was added.",
+      "interpretation": "The stale nested hash required explicit amendment; it does not identify a scientific change or new search evidence.",
+      "corrective_action": "This independent amendment accepts the current exact projection and supersedes only that file binding in the historical review.",
+      "evidence": "Both raw responses were independently hashed and each of the 100 projected rows compared field by field. Reintroducing the original title fields and removing the projection note reconstructs the historical SHA-256 exactly.",
+      "decision": "resolved"
+    }
+  ],
+  "attempted_falsification": [
+    {
+      "check": "Full raw response byte identities",
+      "outcome": "Both SHA-256 and byte lengths match the receipt."
+    },
+    {
+      "check": "Each public record is an exact projection",
+      "fields": [
+        "id",
+        "source",
+        "pmid",
+        "pmcid",
+        "doi",
+        "firstPublicationDate"
+      ],
+      "rows_compared": 100,
+      "outcome": "All retained values and row orders match the provider responses exactly."
+    },
+    {
+      "check": "Query result counts and pagination are not upgraded",
+      "outcome": "Hit counts 203 and 84, 50 returned records each, next cursors and incomplete-pagination flags remain exact."
+    },
+    {
+      "check": "Historic accepted index can be recovered from originals",
+      "outcome": "Adding the original title fields and removing only the projection note yields historical hash d61754b8ecede9ca9e4472115b79e98536274ec564b82ef31b5e53d9286e6d9b exactly."
+    },
+    {
+      "check": "Scientific definitions and implementation remain unchanged",
+      "outcome": "Bothrops N1 matches its immutable Git content and the previously reviewed N1, consumer and test hashes below."
+    }
+  ],
+  "unchanged_scientific_bindings": {
+    "research/analyses/venomics-first-results-2026-12-11/bothrops/n1.json": "8bf12cbd7c9688e36265337c13512e5353656d990a3f333ac83330f5e9363cfc",
+    "scripts/venomics_bothrops_results.py": "5135b02e875100120fe1192863e61f4f87de1bbd31d27024079660be1d793d09",
+    "scripts/tests/test_venomics_bothrops_results.py": "c4f8594588973cbc768f14b0e7c8a214db6284c64e436901021a5ffbb0f6844a"
+  },
+  "adversarial_findings": [
+    "One stale nested evidence binding, resolved by an explicit independently verified projection amendment. No change to scientific interpretation or numerical qualification."
+  ],
+  "strongest_alternative_explanation": "Dropping titles could hide screening context if full provider evidence were absent. Here both original payloads are retained and the historical title-containing index was reconstructed byte for byte; bounded-search and incomplete-pagination limitations remain explicit.",
+  "decision": "accepted_before_execution",
+  "decision_impact": "Accept current public metadata projection for the existing frozen Bothrops benchmark. This does not extend search completeness, qualify unseen real results or change any outcome or method.",
+  "limitations": [
+    "No new searches were run; this is a format and evidence-binding amendment.",
+    "The two search failures and incomplete pages remain limitations of the original N1 search.",
+    "No biological consumer was executed during this review."
+  ],
+  "evidence": {
+    "comparison_tool_chunk": "bb6f37",
+    "historical_reconstruction_tool_chunk": "81c0ed"
+  }
+}

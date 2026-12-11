@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "decision": "numerical_checks_passed_pending_independent_review",
+  "source_base": "7a4bf3c4948fe259fce5aae6e06c8542a70acc66",
+  "test_data": "Invented four-donor measurement values and synthetic metadata only. No real response effects evaluated.",
+  "real_response_analysis_run": false,
+  "python": "3.15.2",
+  "source_sha256": {
+    "scripts/venomics_t06_results.py": "49eb84752ac0a4b4e9d926a509a28620ba90d6f48f48ef4a00635b1b63242ebd",
+    "scripts/tests/test_venomics_t06_results.py": "33f6d5f08af4b2b6a1babe87f7e8417369cdca6ec10723c8a531c42b6b40d6b3",
+    "research/analyses/venomics-first-results-2026-12-11/t06/n1.json": "3e9a8ddddecb6c5ea1a2394c94afc9d09d2d2e90f3ca7acd3971058dddcb4baf",
+    "research/analyses/venomics-first-results-2026-12-11/t06/n1-searches.json": "156084c3ab10546ece47fa6175f6e6e1407504366b019e87fcc08bf0f5713db5",
+    "research/qualification/venomics-designs-2026-12-11/t06/qualify_designs.py": "7955a39f38b23e0fd1ec9d88433699aaa7d8f81cdc69391ab79f3a8a15328ebd",
+    "scripts/post_qc_design.py": "b9bbad7e63a77db15f498d73ea1cc3ecadfe8b654e2c7c140ec0b40f478d78d9",
+    "research/releases/2026-12-11-t06-response-originals/manifest.json": "b89c15defc292aac3f080c052c1572cae3a70e0ffce393941195a4246ffaefeb"
+  },
+  "commands": [
+    {
+      "command": "tools/hf-release/.venv/bin/ruff check scripts/venomics_t06_results.py scripts/tests/test_venomics_t06_results.py",
+      "exit_code": 0
+    },
+    {
+      "command": "tools/hf-release/.venv/bin/pyright scripts/venomics_t06_results.py",
+      "exit_code": 0,
+      "result": {
+        "errors": 0,
+        "warnings": 0,
+        "information_messages": 0
+      }
+    },
+    {
+      "command": "tools/hf-release/.venv/bin/python -m unittest scripts.tests.test_venomics_t06_results -v",
+      "exit_code": 0,
+      "tests_run": 10
+    },
+    {
+      "command": "COVERAGE_FILE=<private>/t06-method-data.sqlite tools/hf-release/.venv/bin/python -m coverage run --branch --source=scripts -m unittest scripts.tests.test_venomics_t06_results",
+      "exit_code": 0,
+      "tests_run": 10
+    },
+    {
+      "command": "COVERAGE_FILE=<private>/t06-method-data.sqlite tools/hf-release/.venv/bin/python -m coverage json --include=*/venomics_t06_results.py -o <private>/t06-method-final-report.json",
+      "exit_code": 0
+    },
+    {
+      "command": "markdownlint-cli2 README.md in isolated Markdown-only directory",
+      "exit_code": 0,
+      "result": "0 issues"
+    },
+    {
+      "command": "typos research/analyses/venomics-first-results-2026-12-11/t06 scripts/venomics_t06_results.py scripts/tests/test_venomics_t06_results.py",
+      "exit_code": 0
+    }
+  ],
+  "numerical_oracle": {
+    "independent_implementation": "70-digit Decimal natural logarithms divided by Decimal ln(2), separately accumulated matched contrasts; analytical shifts of 1 and 2 and exact zero independently known.",
+    "comparisons": 8,
+    "maximum_absolute_mean_error": 6.320627615047369e-16,
+    "absolute_tolerance": 1e-12,
+    "passed": true
+  },
+  "coverage": {
+    "covered_lines": 175,
+    "num_statements": 176,
+    "percent_covered": 99.12280701754386,
+    "percent_covered_display": "99",
+    "missing_lines": 1,
+    "excluded_lines": 0,
+    "percent_statements_covered": 99.43181818181819,
+    "percent_statements_covered_display": "99",
+    "num_branches": 52,
+    "num_partial_branches": 1,
+    "covered_branches": 51,
+    "missing_branches": 1,
+    "percent_branches_covered": 98.07692307692308,
+    "percent_branches_covered_display": "98"
+  },
+  "uncovered": "Only the __main__ entry dispatch branch/line; main() success/failure paths are directly tested. Hosted script entry execution remains separate.",
+  "actual_checks": [
+    "Complete 2-feature by 4-contrast synthetic output, 1 excluded key and all 32 optional private donor rows.",
+    "Distinct primary keys sharing one symbol retained.",
+    "Column order, donor-label renaming and assay-specific multiplicative scale invariance.",
+    "Four-donor mixed-sign fixture with full mean 0.75 and an opposite-direction LOO mean -1.",
+    "Exact expression-filter inclusion at one relative unit per million in four assays; a decimal just below the fourth boundary stays excluded.",
+    "Empty eligible family retained with null medians and explicit reason.",
+    "Missing/duplicated assay/donor cells, empty/duplicate feature keys, ragged matrix, negative/nonfinite values and zero totals rejected.",
+    "Unregistered extra source ignored; changed exact source, manifest, helper, rank helper and N1 hashes rejected.",
+    "Frozen and consumed measurement axes must agree.",
+    "Public CSV excludes donor labels; optional private rows outside checkout with 0600 file mode; immutable public output readback and no-overwrite verified."
+  ],
+  "attempts_retained": [
+    {
+      "attempt": "Initial focused lint",
+      "outcome": "failed",
+      "reason": "Four zip calls in tests lacked explicit strict; repaired with strict=True and rerun passed."
+    },
+    {
+      "attempt": "Second focused coverage report",
+      "outcome": "warning_retained",
+      "reason": "Earlier JSON report shared the coverage-data prefix and was encountered by automatic combine as non-SQLite; test and report still completed. A distinct data basename and final report path produced a clean successful replay."
+    },
+    {
+      "attempt": "Focused prose lint",
+      "outcome": "failed_then_repaired",
+      "reason": "The literal type-checker output used a nonstandard plural. Replaced the quotation with structured zero error/warning/information-message counts; no source data or runtime result altered."
+    }
+  ],
+  "limits": [
+    "This is actual local mathematical and input/export qualification, not biological or hosted resource acceptance.",
+    "Independent source/method review and immutable N1 receiving must precede the real consumer.",
+    "No population confidence intervals, significance testing, pathway discovery, model transportability or causal exposure claim.",
+    "Standard binary64 computations are qualified at the stated tolerance for this fixed source scale; exact source values and filter boundaries remain Decimal."
+  ]
+}

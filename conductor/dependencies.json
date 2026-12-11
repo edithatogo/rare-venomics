@@ -304,11 +304,11 @@
     },
     {
       "id": "V01.clinical_source_qc",
-      "status": "pending",
+      "status": "complete",
       "requires": [
         "V01.public_subset_bytes"
       ],
-      "scope": "Independent event and record provenance, source/first-contact separation, completeness, duplicate and study overlap review; prespecified incremental information feasibility. 27 November metadata-only profile and source-specific prospective QC checklist documented; clinical event-level QC remains pending and no patient data admitted. The 10 December structural profile and historical-service record overlap are received at research/qualification/v01-eatlas-event-source-2026-12-10.json; this closes structural record-count/schema questions at their stated source scope, not event/person deduplication, clinical outcome validity, independent annotation or scientific admission."
+      "scope": "Selected first-results scope only: the 116 source-reported Chinese patient units and 14 source-linked Bothrops exposure pairs are qualified by received PR 212 and the independent reviews in research/analyses/venomics-first-results-2026-12-11/. Exact keys, repeated samples, source clocks, endpoint definitions, censoring and overlap are retained. This does not qualify eAtlas person/event reconstruction, private narratives, species certainty or any unselected clinical dataset; historical-original completeness stays at V01.event_source_bytes."
     },
     {
       "id": "V01.extraction_method",
@@ -329,13 +329,13 @@
     },
     {
       "id": "V01.n1_admission",
-      "status": "pending",
+      "status": "complete",
       "requires": [
         "V01.clinical_source_qc",
         "V01.institutional",
         "T00.hosted_ci"
       ],
-      "scope": "Admit exact event data and selected scientific method; require extraction qualification if used; N0/N1, independent units, estimability and appropriate device acceptance before clinical inference. No methylation-specific dependency. Route: actual workload-specific execution qualification on free standard hosted runner where eligible, otherwise documented approved fallback. Existing admission and scientific evidence requirements unchanged."
+      "scope": "Selected finite-cohort flag ascertainment and the one linked Bothrops exploratory family are frozen at ffc248ac7bd32b1d33c54a4e9ee85fe1ad3738d3; exact implementation/source/search/review bindings are research/analyses/venomics-first-results-2026-12-11/freeze.json. Actual independent method qualification precedes real effects. The fixed current-main hosted consumer still requires exact receiving Strict CI. No treatment causality, population inference, narrative-extraction validation or adjudicated VICC is admitted."
     },
     {
       "id": "V01.results",
@@ -364,11 +364,11 @@
     },
     {
       "id": "V02.animal_evidence",
-      "status": "in_progress",
+      "status": "complete",
       "requires": [
         "V02.source_feasibility"
       ],
-      "scope": "11 December original-source acquisition is recorded in research/qualification/venomics-source-expansion-2026-12-11/v02-acquisition.json. Exact selected animal assemblies and published measurement tables are received; question-specific specimen/replicate identity, assay QC, independent animal units and scientific admission remain open. Clinical linkage is required only when used. Qualify actual selected animal/venom artifacts, research-use and redistribution terms, taxon/specimen identities, repeated and pooled units, measurement context, method QC and documented linkage. Predictions, species context and measured individual exposure remain distinct."
+      "scope": "Selected 14 individual culprit Bothrops venom profiles are qualified by received PR 212: 4 exact original objects, explicit specimen/sample axes, technical duplicates, two spectral representations and 13 disjoint groups; the ambiguous captive Control is excluded. Independent source-method review is in research/analyses/venomics-first-results-2026-12-11/v01/review-bothrops.json. Other acquired animal specimens retain their recorded pool/provenance limitations and are not admitted as replicated animal comparisons."
     },
     {
       "id": "V02.results",
@@ -485,7 +485,7 @@
       "requires": [
         "A01.registry_policy"
       ],
-      "scope": "Received Scorecard, Zizmor and the scoped Python OpenGrep disposition remain valid at their exact sources; the two retained findings are not erased and the two-file pilot is not whole-repository SAST. The candidate maps all 24 OSPS v2026.08.28 Level 1 controls and qualifies official Security Insights v2.2.0 with actual positive/eight-negative CUE checks and independent review. No blanket OSPS conformity follows from unobserved account/access controls or applicable release-asset conditions. Read-only CodeQL query execution and central Grype on a genuine resolved publisher-runtime inventory are staged for hosted qualification; no successful new scan, provider default-setup change or alert enforcement is claimed. Require actual coverage, findings, operational failures, independent review and receiving evidence."
+      "scope": "PR #211 receives the 24-control OSPS v2026.08.28 Level 1 applicability map and official Security Insights v2.2.0 positive/eight-negative CUE qualification, alongside existing Scorecard, Zizmor and the scoped Python OpenGrep disposition. Actual read-only CodeQL query execution covers the Actions, Python and Rust routes; central Grype inspected a genuine 50-package resolved publisher-runtime inventory with zero matches or blockers. Exact-source receiving assurance run 48676374386 passed. The retained two OpenGrep findings and two-file pilot limit remain; no whole-repository SAST or blanket OSPS conformity is inferred. Account/access controls and applicable release-asset conditions remain open. No provider default-setup or alert-enforcement change is claimed."
     },
     {
       "id": "A03.universal_health",
@@ -501,7 +501,7 @@
       "requires": [
         "A01.registry_policy"
       ],
-      "scope": "Central advisory FAIR opt-in and PR #207 CFF/CodeMeta/workflow are received. Official CFF schema and pinned CodeMeta JSON-LD checks, ARDC question-by-question review and pyOpenSci component applicability are independently reviewed. ARDC i:q1 release-version increment remains explicitly unassessed; immutable Git identity is not release-version evidence. Exact-source local howfairis 0.14.2 assessed receiving commit 6074b9fb3fa28931b7521069782aab98ae49dde1 at 3/5 with raw exit 1 for the missing badge call-to-action. The receiving hosted run failed HTTP 403 before assessment and is retained as failed; require the repaired hosted exact-source route and package receiving. No external registry, DOI, software-distribution release, FAIR badge or peer-review acceptance is invented."
+      "scope": "Central advisory FAIR opt-in and the CFF/CodeMeta route are received. Official CFF schema and pinned CodeMeta JSON-LD checks, ARDC question-by-question review and pyOpenSci component applicability are independently reviewed. PR #211 receives the repaired hosted exact-source howfairis 0.14.2 advisory assessment at 3/5; the initial HTTP 403 remains a failed historical attempt. ARDC i:q1 release-version increment remains explicitly unassessed; immutable Git identity is not release-version evidence. No external registry, DOI, software-distribution release, FAIR badge or peer-review acceptance is invented. Fresh qualification applies to this continuation."
     },
     {
       "id": "A05.advanced_verification",
@@ -510,7 +510,7 @@
         "A03.universal_health",
         "T00.strict_code"
       ],
-      "scope": "The candidate adds seeded bounded path, manifest, transport, archive, duplicate, complete-family BH and transfer properties using existing production functions and invented inputs. Fourteen property/accounting tests pass; all eleven isolated in-memory faults are killed with zero survivors or execution errors. Independent replay confirms the result and the BH expectation against SciPy; source identities, initial fixture failures and exact example counts are retained. Existing thresholds, scientific reference contracts and production bytes are unchanged. Offline post-commit readback failure/retry qualification is not a live provider outage or rollback. No new Hypothesis/proptest/mutation framework is necessary. Require the integrated full suite, actual installed hook and receiving-main evidence before programme closure."
+      "scope": "PR #211 receives the seeded bounded path, manifest, transport, archive, duplicate, complete-family BH and transfer properties using existing production functions and invented inputs. Fourteen property/accounting tests pass; all eleven isolated in-memory faults are killed with zero survivors or execution errors. Independent replay confirms the BH expectation against SciPy; original fixture failures, exact counts and source identities remain retained. Actual installed native-hook and receiving-main Strict each passed all 44 checks. Existing thresholds, scientific reference contracts and production bytes remain unchanged. Offline post-commit readback failure/retry qualification is not a live provider outage or rollback. No new property or mutation framework is required. The current continuation still needs its own integrated qualification and receiving evidence."
     },
     {
       "id": "A06.release_assurance",
@@ -518,7 +518,7 @@
       "requires": [
         "A02.security_supply_chain"
       ],
-      "scope": "PR #167 is received and its original HTTP 429 and repair evidence remain immutable. Existing release manifests/readback are received; the A05 offline recovery exercise is locally executed and independently reviewed, with package receiving still pending. The new subject is the reviewed 2026-12-11-assurance-metadata manifest, eligible only after the existing trusted publisher verifies its exact immutable Hub bytes. Central Grype on the resolved publisher runtime, attestation production and independent source/builder/digest/revision/run verification are staged; actual signed subject, positive/negative verification, scan findings and resource receipts remain pending hosted receiving-main execution. Do not attest absent scientific outputs or relabel the metadata manifest as an SBOM. Classify released-software licence controls against actual subject contents; record an explicit scoped non-applicability for metadata-only subjects where appropriate."
+      "scope": "PR #167 and its original HTTP 429 and repair evidence remain received and immutable. PR #211 receives the reviewed 2026-12-11-assurance-metadata release through existing publisher run 48676373583. Independent readback verifies all six metadata objects at immutable Hub revision 2d950e9df47000e35efdaa61681150156bc25805. Attestation 79565255 binds manifest SHA-256 76560d15344decfc637dbaec2bf942b05dc77223e2ba0cd35880d34472a74f48 to actual main 555af36ee85daabaa2c5e3d2e6cfd4b5ade30523 and its trusted workflow/run; positive and four negative verification controls passed. The genuine 50-package publisher-runtime inventory has zero Grype matches or blockers. The metadata subject is not an SBOM or an absent scientific output. Applicable released-software licence and external account conditions retain their subject-specific limits; the current continuation has separate receiving gates."
     },
     {
       "id": "A07.operational_maturity",
@@ -526,7 +526,7 @@
       "requires": [
         "A01.registry_policy"
       ],
-      "scope": "The actual captured-input operational report selects 269 runs in 14 workflow families from 302 returned main-push records, with independently repaired completion ordering and window semantics. Timestamp bounds and recovery proxies remain distinct from queue CPU and incident MTTR. Current Renovate evidence at 4fe932 satisfies central issue #2 first-success, inheritance and manager-coverage requirements: real merged updates, dashboard and all 34 Actions paths. The earlier demand for a provider configuration log is withdrawn; this candidate removes only duplicate Dependabot. Preserve original holds, shared configuration, HTTP 429 history, existing collector and schedules, and incomplete storage samples. Receive the candidate, actual release resource evidence, post-removal continuity and central row reconciliation; no new scheduler or estate-wide claim."
+      "scope": "The received operational report selects 269 runs in 14 workflow families from 302 returned main-push records, with independently repaired completion ordering and window semantics. Timestamp bounds and recovery proxies remain distinct from queue CPU and incident MTTR. PR #211 removes duplicate Dependabot after actual merged Renovate updates and shared-policy inheritance were verified. Dashboard #18 updated at 2026-12-10T23:54:11Z after removal and reflects the changed FAIR, publisher and assurance workflows: 34 applicable Actions paths, 39 dependency files and 231 declarations. It omits the two newly added FAIR requirements files with 17+1 same-line hash pins. The current continuation repairs their formatting with preserved pip requirements and bounded pinned-extractor evidence; integrated qualification, actual receiving and provider discovery readback remain pending. The separate central registry row still records migration held and requires reconciliation. Preserve historical holds, source observations, HTTP 429 history, existing schedules and incomplete storage samples; no new scheduler or estate-wide claim."
     },
     {
       "id": "A08.hub_assurance",
@@ -535,7 +535,7 @@
         "A01.registry_policy",
         "T00.strict_code"
       ],
-      "scope": "After actual PR209 publication and the canonical notice reuse pin, clean source fe6f237 receives 34 registered releases at immutable Hub revision 87298337: 286 manifest entries, 273 distinct paths, 223 downloaded SHA-256 and 96 LFS SHA-256 observations. Original 30-release receipts remain historical. Current metadata inventory, Croissant, card and notice are qualified with 34 offline records and exact PR209 V01/V02/T06/LOINC notices preserved. The actual 9,428-byte README preimage is guarded; the prior notice remains available at its immutable revision for future pipeline inventory. Native provider observations of 245 safe, seven unscanned, 19 queued and two unknown paths retain coverage gaps. BioCroissant remains unimplemented; optional F-UJI and new model loading are not claimed. Existing trusted publication, actual attestation/readback and integrated receiving remain pending. No scientific admission, new source rights, Viewer activation or second writer follows."
+      "scope": "The qualified 34-release refresh retains 286 manifest entries, 273 distinct paths, 223 downloaded SHA-256 and 96 LFS SHA-256 observations at its exact input revision, with original 30-release receipts preserved. PR #211 publishes the reviewed metadata, Croissant, card and notice through the existing trusted publisher and independently verifies six objects at Hub revision 2d950e9df47000e35efdaa61681150156bc25805, including actual attestation verification. The 34 offline records and exact PR209 V01/V02/T06/LOINC notices remain preserved, as does the guarded 9,428-byte README preimage and prior immutable notice. Dated native provider observations of 245 safe, seven unscanned, 19 queued and two unknown paths remain real coverage gaps. BioCroissant is unimplemented; optional F-UJI, new model loading, Viewer activation, new source rights and new scientific admission are not claimed. Unobserved provider coverage and the current continuation remain open."
     },
     {
       "id": "V01.public_subset_bytes",
@@ -543,16 +543,16 @@
       "requires": [
         "T00.context"
       ],
-      "scope": "Exact expanded2018 eAtlas CSV and historical2017 service projection privately received with byte identities and structural profiles at research/qualification/v01-eatlas-event-source-2026-12-10.json. Selected subsets can enter their scoped source QC without waiting for the original2017 workbook. No event/person independence, public event mirror, clinical QC or N1 is implied."
+      "scope": "Exact expanded2018 eAtlas CSV and historical2017 service projection privately received with byte identities and structural profiles at research/qualification/v01-eatlas-event-source-2026-12-10.json. Selected subsets can enter their scoped source QC without waiting for the original2017 workbook. No event/person independence, public event mirror, clinical QC or N1 is implied. The selected 11 December Chinese workbook/CSV and 14-pair Bothrops source objects are independently preserved at immutable HF 5d6bc611a16e39b061c670f60611a05a3b187afe with source-specific unit qualification in received PR 212; this additional eligible subset does not supply the missing historical eAtlas original."
     },
     {
       "id": "V01.aggregate_admission",
-      "status": "pending",
+      "status": "complete",
       "requires": [
         "V01.institutional",
         "T00.hosted_ci"
       ],
-      "scope": "Admit a selected published aggregate question: exact eligible source, hospital-separation versus person denominator, overlapping versions/studies, suppression markers, coding changes, applicable method and prospective N0/N1. No dependency on unavailable private narratives or animal molecular evidence."
+      "scope": "Selected AIHW 2021-22 Tables 6, 7 and 9 and separate AVIP definition/denominator audit are admitted to finite published-table summaries under the immutable V01 N1 ffc248ac7bd32b1d33c54a4e9ee85fe1ad3738d3. Independent review verifies category hierarchy, suppression, crude/standardised rate labels and incompatible published totals. No unique-person denominator, community incidence, missing-cell reconstruction, pooled cohorts or local CHHHS estimate is admitted."
     },
     {
       "id": "V01.aggregate_results",
@@ -564,12 +564,12 @@
     },
     {
       "id": "V02.animal_n1_admission",
-      "status": "pending",
+      "status": "complete",
       "requires": [
         "V02.animal_evidence",
         "T00.hosted_ci"
       ],
-      "scope": "Independent animal-only question under 11 December owner direction. Freeze selected originals, taxon/specimen and pool/repeated-unit provenance, actual measurement definitions, comparators, independent units, applicable method and N0/N1. Human events/outcomes are not prerequisites. Species references and predicted annotations remain distinct from measured individual venom."
+      "scope": "The finite 14-animal profile question is frozen at ffc248ac7bd32b1d33c54a4e9ee85fe1ad3738d3, with exact family closure, 11 combined and 13 split representation, 91 dependent Hellinger distances and exclusive-unique measurement sensitivity. All code/source/search/method/review pins are bound in research/analyses/venomics-first-results-2026-12-11/freeze.json. No genotype, age, sex, locality or between-species comparison is admitted."
     },
     {
       "id": "V02.animal_results",
@@ -581,12 +581,12 @@
     },
     {
       "id": "T06.host_response_admission",
-      "status": "pending",
+      "status": "complete",
       "requires": [
         "T00.context",
         "T00.hosted_ci"
       ],
-      "scope": "Admit exact selected existing host-response data and method with organism/tissue, donor/animal, repeated sampling, exposure and platform distinctions, estimability and prospective N0/N1. Public cell/nonhuman data do not require completion of every PGx source or an unrelated clinical or methylation stream; human-source use retains its applicable current-use scope and privacy conditions. The existing VenomSeq protocol is preserved unfrozen."
+      "scope": "Only GSE287744 is admitted to the frozen four-donor finite-deposit descriptive benchmark at ffc248ac7bd32b1d33c54a4e9ee85fe1ad3738d3. Exact three source objects, 24 assays,continuous fractional measurement semantics, common expression-only feature filter, four matched contrasts and independent numerical oracles are bound in research/analyses/venomics-first-results-2026-12-11/freeze.json. Unknown donor relatedness, culture replication and batches prevent population/causal claims. GSE248215, GSE334138 and GSE92866 retain their separate source-specific dispositions; no susceptibility result follows."
     },
     {
       "id": "T06.host_response_results",
