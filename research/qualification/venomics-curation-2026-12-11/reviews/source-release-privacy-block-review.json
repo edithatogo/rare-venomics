@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/review_sources",
+  "review_kind": "actual independent read-only source and scanner-boundary review",
+  "head": "19b6635bd68787cb9fd2ad394880a106bcce4227",
+  "scanner_revision": "57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf",
+  "scanner_sha256": "f8537c9f3c78168075904e60b372784ff3f633bc77f2f7243075631b87d81834",
+  "original_failure_artifact_sha256": "ef9961cc30873739d2dd9c8dfd839d59f43bdb1fe1402f3bd9d1bfaff992082f",
+  "findings": [
+    {
+      "path": "research/qualification/venomics-curation-2026-12-11/v01/expanded-metadata.xml",
+      "blob": "6c1f9f3c51b4b44a85973d40c6c71877fa7ef25a",
+      "bytes": 66498,
+      "sha256": "d728d687a88c44abfe84d1458834fd46a4d8f9b1df657cb10343138089f066e7",
+      "reason": "Two numeric fragments cross coordinate delimiters inside the dataset-level GML geographic bounding polygon; 31 pairs form one closed metadata extent, not individual clinical coordinates.",
+      "structural_checks": {
+        "coordinate_pairs": 31,
+        "closed": true,
+        "dataset_extent": true,
+        "cross_coordinate_delimiters": true
+      },
+      "identities": [
+        {
+          "blob": "6c1f9f3c51b4b44a85973d40c6c71877fa7ef25a",
+          "path": "research/qualification/venomics-curation-2026-12-11/v01/expanded-metadata.xml",
+          "entity": "CREDIT_CARD",
+          "line": 789,
+          "start": 47634,
+          "end": 47648,
+          "value_sha256": "d7176f6c03cc94f33a0bc138a64c682a6345077929098ad87be6b99fb9a3d1be",
+          "profile": "repository"
+        },
+        {
+          "blob": "6c1f9f3c51b4b44a85973d40c6c71877fa7ef25a",
+          "path": "research/qualification/venomics-curation-2026-12-11/v01/expanded-metadata.xml",
+          "entity": "CREDIT_CARD",
+          "line": 789,
+          "start": 48111,
+          "end": 48125,
+          "value_sha256": "2bb1963c9660a6e2768a379f6a00921b20fc4c293fb703d68fde00654ac8a4f2",
+          "profile": "repository"
+        }
+      ],
+      "hypothetical_exact_registry": {
+        "committed_reviewed_count": 2,
+        "staged_blocking_count": 2,
+        "sensitive_reviewed_count": 0
+      }
+    },
+    {
+      "path": "research/qualification/venomics-curation-2026-12-11/v02/range-verification-receipts.json",
+      "blob": "fdcdbb23276d4e5757ee90c960a29b457d802809",
+      "bytes": 57931,
+      "sha256": "46dfdda6e6ed34196d7407c2df49285bc051f794e116c99a022242d69a567827",
+      "reason": "The recognized numeric token is the start-end byte interval of an HTTP Content-Range receipt; separate offset/end/length fields and the full checksum-verified source file reproduce it.",
+      "structural_checks": {
+        "parsed_content_range": true,
+        "offset_end_total_consistent": true,
+        "accepted_chunk_length_consistent": true,
+        "full_source_size_sha256_verified": true
+      },
+      "identities": [
+        {
+          "blob": "fdcdbb23276d4e5757ee90c960a29b457d802809",
+          "path": "research/qualification/venomics-curation-2026-12-11/v02/range-verification-receipts.json",
+          "entity": "CREDIT_CARD",
+          "line": 900,
+          "start": 27039,
+          "end": 27054,
+          "value_sha256": "2dd1db991dab6c480c7fe0af162c783b6da449010e94064a3099d99d73e7ada5",
+          "profile": "repository"
+        }
+      ],
+      "hypothetical_exact_registry": {
+        "committed_reviewed_count": 1,
+        "staged_blocking_count": 1,
+        "sensitive_reviewed_count": 0
+      }
+    }
+  ],
+  "decision": "numeric_nonidentifiers_confirmed_but_current_staged_gate_remains_blocking",
+  "policy": "Exact trusted registry dispositions apply only to committed repository-profile blobs. The scanner passes blob_oid=None for staged content. No local consumer override or change was made.",
+  "attempted_falsification": [
+    "Parsed the XML ancestry and closed polygon rather than inferring meaning from decimal formatting.",
+    "Reconstructed Content-Range identity from separate receipt fields and verified full original source size/SHA256.",
+    "Used the actual unchanged Presidio recognizers to reproduce every blocking span.",
+    "Applied an in-memory exact identity set to show committed review succeeds, but staged and sensitive profiles retain normal blocking behavior."
+  ],
+  "strongest_alternative": "Retain original evidence in private source storage and create a documented minimal public scientific projection that omits unnecessary full geometry and raw transport-header strings, with hashes and provenance preserved. Any original-source release transport change must receive separate manifest review; do not silently alter original response bytes or evade the staged gate.",
+  "decision_impact": "PR217 at the stated head remains held. Exact registry additions alone are insufficient under the existing native staged policy. Source identity and biological/scientific qualification are unaffected."
+}

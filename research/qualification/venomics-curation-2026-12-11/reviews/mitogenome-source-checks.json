@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/review_sources",
+  "review_mode": "source identity, structural completeness and rights only; no sequence effects",
+  "source_identities": [
+    {
+      "file": "article.xml",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13112870/fullTextXML",
+      "bytes": 63636,
+      "sha256": "0a271143e128c75d351d862dd0280ddff501f3de5fee5f7a81e580d6a5197dca",
+      "public_candidate": false
+    },
+    {
+      "file": "genbank.gb",
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=PV987722,PV987723,PV987724,PV987725,PV987726,PV987727,PV987728,PV987729&rettype=gb&retmode=text",
+      "bytes": 48404,
+      "sha256": "9b4a0c25aca59334f65aa9d032dac6aaa5dd539e6332264280ad5ab8e3cd3910",
+      "public_candidate": true
+    },
+    {
+      "file": "biosample.xml",
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=biosample&id=SAMN49478967&retmode=xml",
+      "bytes": 2688,
+      "sha256": "ee4acbf872cfe625af4afdd442a0c7435bee1526d0adccffef4cc2e6cff2139d",
+      "public_candidate": false
+    }
+  ],
+  "genbank_records": [
+    {
+      "accession": "PV987722",
+      "version": "PV987722.1",
+      "chromosome": "1",
+      "declared_length_bp": 3248,
+      "sequence_length_matches": true,
+      "record_partial_sequence": false
+    },
+    {
+      "accession": "PV987723",
+      "version": "PV987723.2",
+      "chromosome": "2",
+      "declared_length_bp": 1021,
+      "sequence_length_matches": true,
+      "record_partial_sequence": false
+    },
+    {
+      "accession": "PV987724",
+      "version": "PV987724.1",
+      "chromosome": "3",
+      "declared_length_bp": 2689,
+      "sequence_length_matches": true,
+      "record_partial_sequence": false
+    },
+    {
+      "accession": "PV987725",
+      "version": "PV987725.1",
+      "chromosome": "4",
+      "declared_length_bp": 1753,
+      "sequence_length_matches": true,
+      "record_partial_sequence": false
+    },
+    {
+      "accession": "PV987726",
+      "version": "PV987726.1",
+      "chromosome": "5",
+      "declared_length_bp": 1837,
+      "sequence_length_matches": true,
+      "record_partial_sequence": false
+    },
+    {
+      "accession": "PV987727",
+      "version": "PV987727.1",
+      "chromosome": "6",
+      "declared_length_bp": 3790,
+      "sequence_length_matches": true,
+      "record_partial_sequence": false
+    },
+    {
+      "accession": "PV987728",
+      "version": "PV987728.2",
+      "chromosome": "7",
+      "declared_length_bp": 1568,
+      "sequence_length_matches": true,
+      "record_partial_sequence": true
+    },
+    {
+      "accession": "PV987729",
+      "version": "PV987729.2",
+      "chromosome": "8",
+      "declared_length_bp": 2083,
+      "sequence_length_matches": true,
+      "record_partial_sequence": false
+    }
+  ],
+  "record_count": 8,
+  "one_dna_context_not_eight_animals": true,
+  "current_record_total_declared_bases": 17989,
+  "article_table_total_declared_bases": 16608,
+  "article_doi": "10.1080/23802359.2026.2657115",
+  "article_accessions": [
+    "PRJNA1279356",
+    "SAMN49478967",
+    "SRR34067441"
+  ],
+  "article_licence": "CC BY-NC 4.0; article XML remains private",
+  "genbank_redistribution_basis": "NCBI molecular-data distribution policy; submitter rights retained; no accession-specific CC0 license asserted",
+  "policy_url": "https://www.ncbi.nlm.nih.gov/home/about/policies/",
+  "discrepancies": {
+    "voucher": {
+      "genbank": "MJU-CUB-MVDNA",
+      "article_specimen": "MJU-CUB-1",
+      "article_extracted_DNA": "CUB-DNA-MV1",
+      "article_voucher_series": "MJU-CUB-1-3",
+      "resolved_equivalence": false
+    },
+    "collection_date": {
+      "genbank": "22-Mar-2023",
+      "biosample": "2023-03-23",
+      "article": "23 March 2023",
+      "resolved_equivalence": false
+    },
+    "collector": {
+      "genbank": "Konglin Zhou",
+      "biosample": "Shuo Zheng",
+      "resolved_equivalence": false
+    },
+    "chr8_length": {
+      "genbank_version": "PV987729.2",
+      "genbank_bp": 2083,
+      "article_table_bp": 702,
+      "resolved_explanation": false
+    }
+  },
+  "public_projection_requirements": [
+    "Exact original GenBank snapshot bytes and original source URL/hash/size; snapshot retrieval is mutable while the retained bytes are immutable",
+    "Keep all accession versions and source-specific conflicting identifiers/date/length; do not silently correct or collapse",
+    "No article XML or BioSample XML in this bounded public retention proposal",
+    "Do not reproduce unnecessary author email/contact fields in a derived provenance projection",
+    "Retain eight sequence records as chromosome records of one study DNA context, not eight biological replicates or a new linkage to the 2019 Japanese reference/pools",
+    "No sequence-effect, toxin-function or animal comparison claim"
+  ],
+  "publication_performed": false,
+  "decision": "eligible_for_exact_genbank_snapshot_and_minimal_provenance_subject_to_final_manifest"
+}

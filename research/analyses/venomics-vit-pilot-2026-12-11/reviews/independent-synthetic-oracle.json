@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "execution": "actual independent synthetic-only oracle; no real response effects",
+  "consumer_sha256": "87019c23d0ba0895b30438a94a2a99d63c5321bcd89b5d840080412505f96b60",
+  "oracle_sha256": "7b06c450a2b8a248a1e390efb42645994a539a8cd665d097f78f4f6142c4c752",
+  "cases": 506,
+  "numeric_comparisons": 8096,
+  "discrete_comparisons": 5060,
+  "maximum_absolute_error": 1.7763568394002505e-15,
+  "tolerance": 1e-12,
+  "metamorphic_passes": [
+    "column permutation",
+    "participant relabelling and design reordering",
+    "paired common offset",
+    "all37 inventory-only arrays changed",
+    "visit reversal"
+  ],
+  "rejected_malformed_fixtures": [
+    "missing assay",
+    "duplicated assay",
+    "title-person mismatch",
+    "missing visit",
+    "duplicate paired cell",
+    "duplicate feature",
+    "short array axis",
+    "nonfinite NaN",
+    "nonfinite Infinity",
+    "nonfinite -Infinity"
+  ],
+  "zero_boundary_checks_passed": true,
+  "result": "passed",
+  "real_expression_effects_run": false
+}

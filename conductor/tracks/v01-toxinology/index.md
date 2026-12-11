@@ -1,10 +1,11 @@
 # V01: Toxinology — incremental clinical information and evidence reconciliation
 
-**Status:** in progress. The expanded November2018 eAtlas archive and AIHW
-workbook are acquired and privately preserved. Expanded-source structural
-receiving and the historical public-service projection are received; original
-October 2017 workbook bytes, event-level source QC, annotation benchmark,
-scientific admission and analyses remain open. Owner direction 25 November 2026.
+**Status:** the selected 116-patient relative-admission analysis, separate
+Australian published-table audit and one linked 14-pair Bothrops pilot have
+executed and reached immutable publication. Their
+[complete first results](../../../research/releases/2026-12-11-venomics-first-results/N2.md)
+retain their original finite-source scope. The broader clinical stream remains
+open. Original October 2017 eAtlas workbook bytes, person/event linkage,+narrative annotation and additional analyses remain separate unresolved work.
 Tracking
 [issue #30](https://github.com/edithatogo/rare-omics-atlas/issues/30).
 
@@ -45,3 +46,8 @@ The
 [integrated V01/V02/T06 source package](../../../research/qualification/venomics-source-expansion-2026-12-11/README.md)
 records selected actual originals, specific remaining access needs and separate
 aggregate/event admission.
+
+The [source-curation follow-up](../../../research/qualification/venomics-curation-2026-12-11/v01/README.md)
+adds independently reproduced private structural timing QC, source-version
+limitations and the administrative-unit/selector addendum for interpreting the
+Australian first results. It publishes no event rows and changes no frozen N1.

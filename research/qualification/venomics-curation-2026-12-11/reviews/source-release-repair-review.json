@@ -1,0 +1,160 @@
+{
+  "schema_version": 2,
+  "panel_protocol": "panel-v2",
+  "review_id": "source-release-privacy-repair-2026-12-11",
+  "reviewer": "/root/review_sources",
+  "independence": "Actual independent reviewer; no author/source/gate edits. Independent source receipt, exact source transformations, full-byte hashes and unchanged recognizers were checked.",
+  "reviewed_at_utc": "2026-12-11T11:58:30.496438+00:00",
+  "scope": [
+    "R02 source identity and provenance",
+    "R03 measurement/units preserved across projections",
+    "R05 rights and disclosure",
+    "R06 public/private boundary and exact release identity",
+    "Engineering effect of the source-only repair on the unchanged native privacy gate"
+  ],
+  "decision": "accepted_for_exact_repaired_source_release_pending_native_receiving_gates",
+  "manifest": {
+    "manifest_path": "research/releases/2026-12-11-venomics-curation/manifest.json",
+    "manifest_sha256": "14b337ebf4e2e3c37154d72543a2135805eccc051a8efe6c0d5c662e7d52fbb9",
+    "manifest_bytes": 131888,
+    "objects": 164,
+    "selected_bytes": 411489657
+  },
+  "supersedes_only_manifest_acceptance": "The original source-release-review remains historical evidence for manifest faa829284cdb8ebf827429e869d35812d21d3281f16abe10f5196c7fbba79770. This addendum accepts the stated changed source manifest, without rewriting the original review or failed hosted gate.",
+  "findings": [
+    {
+      "severity": "resolved_source_projection",
+      "finding": "Two exact numeric matches crossed dataset-extent coordinate delimiters. The public scientific projection removes unnecessary geometry/contact/service fields, names the private original identity, and reproduces all six retained XML facts after whitespace normalisation.",
+      "checks": {
+        "source_sha256": "d728d687a88c44abfe84d1458834fd46a4d8f9b1df657cb10343138089f066e7",
+        "projection_sha256": "422ca09a55f56e85e7605b23a097ac2c91a0fe1803acb3202b1a5abc2211498e",
+        "selected_fields_reproduced": [
+          "catalogue_uuid",
+          "title",
+          "abstract",
+          "source_citation_dates",
+          "source_keywords",
+          "source_legal_constraints"
+        ],
+        "no_geometry_or_contact_records": true,
+        "source_literal_description": true,
+        "original_bytes_unchanged": true
+      }
+    },
+    {
+      "severity": "resolved_structured_provenance",
+      "finding": "A Content-Range byte interval resembled a formatted identifier. Typed numeric fields losslessly reconstruct every original header; failed attempts, all non-header fields and original full-file checksum identities remain exact.",
+      "checks": {
+        "private_original_sha256": "5c391ef73f46eb62d7e9c4898de6aabf9d0a7b576110ebb64d76d0ff5ffe0b45",
+        "prior_public_sha256": "46dfdda6e6ed34196d7407c2df49285bc051f794e116c99a022242d69a567827",
+        "projection_sha256": "e82f5ee1b156d267e04be6f64e8626e24c8353a5a6d65c8e97efa3131b58c2a2",
+        "header_intervals_reconstructed_exactly": 152,
+        "accepted_lengths_verified": 151,
+        "all_failed_attempts_preserved": 4,
+        "all_other_fields_and_full_file_hashes_unchanged": true,
+        "prior_public_only_minimised_30_private_paths": true
+      }
+    },
+    {
+      "severity": "preserved_rights_condition",
+      "finding": "Exact supplied CP1252 metadata remains a declared object, including source conditions and the required public CSIRO contact. Required acknowledgement is verbatim in the final NOTICE; derived catalogue facts are not labelled original response bytes.",
+      "checks": {
+        "sha256": "c6faa30126644d587f2a7a9c418b5da67d88389b83a4450c148c2be74954fb0e",
+        "byte_exact": true,
+        "acknowledgement_verbatim_in_NOTICE": true,
+        "ccby3au_and_privacy_no_direct_marketing_conditions_preserved": true
+      }
+    },
+    {
+      "severity": "preserved_execution_boundary",
+      "finding": "The native hook, scanner pin/registry/policy, CI workflow, publisher transport/URL extension, numerical source manifest, N1, protocol, consumer, freeze and its 30 code/evidence bindings are unchanged.",
+      "freeze_sha256": "24b6b45d3a0c50900d7d7f538e2466d37ce5129664a3458d262bdedf61f4c016"
+    },
+    {
+      "severity": "open_receiving_gate",
+      "finding": "Actual hosted native-hook success for the repaired current-base merge tree and required application-bound checks have not yet been received by this review. The two source objects pass actual unchanged recognizers with no registry identity, zero blocking matches and zero advisories; this targeted preflight is not a full hook receipt."
+    },
+    {
+      "severity": "retained_coverage_limit",
+      "finding": "The binary raw-image PDF and original CP1252 metadata remain outside this scanner baseline. Their source/rights/manual reviews and explicit coverage limitations remain; no automated privacy coverage is claimed."
+    }
+  ],
+  "actual_checks": {
+    "full_selected_payload_hashes": 164,
+    "static_originals_unchanged": 91,
+    "static_original_bytes": 408300158,
+    "unaffected_manifest_objects": 156,
+    "changed_existing_manifest_objects": [
+      "releases/2026-12-11-venomics-curation/NOTICE.md",
+      "releases/2026-12-11-venomics-curation/packaging.json",
+      "releases/2026-12-11-venomics-curation/qualification/README.md",
+      "releases/2026-12-11-venomics-curation/qualification/v01/README.md",
+      "releases/2026-12-11-venomics-curation/qualification/v01/source-evidence.json",
+      "releases/2026-12-11-venomics-curation/qualification/v02/range-verification-receipts.json",
+      "releases/2026-12-11-venomics-curation/qualification/v02/transfer-note.md"
+    ],
+    "removed_manifest_objects": [
+      "releases/2026-12-11-venomics-curation/qualification/v01/expanded-metadata.xml"
+    ],
+    "added_manifest_objects": [
+      "releases/2026-12-11-venomics-curation/qualification/v01/expanded-metadata.scientific-projection.json"
+    ],
+    "native_publisher_read_manifest_passed": true,
+    "targeted_recognizer_preflight": [
+      {
+        "path": "research/qualification/venomics-curation-2026-12-11/v01/expanded-metadata.scientific-projection.json",
+        "sha256": "422ca09a55f56e85e7605b23a097ac2c91a0fe1803acb3202b1a5abc2211498e",
+        "counts": {
+          "blocking": 0,
+          "advisory": 0,
+          "reviewed_nonidentifier": 0
+        }
+      },
+      {
+        "path": "research/qualification/venomics-curation-2026-12-11/v02/range-verification-receipts.json",
+        "sha256": "e82f5ee1b156d267e04be6f64e8626e24c8353a5a6d65c8e97efa3131b58c2a2",
+        "counts": {
+          "blocking": 0,
+          "advisory": 0,
+          "reviewed_nonidentifier": 0
+        }
+      }
+    ]
+  },
+  "strongest_alternative": "Preserve the original full catalogue XML and raw header strings as Git-visible source, then seek a separately reviewed central staged-policy change. The current exact registry deliberately cannot admit staged findings; expanding that mechanism would change the guard boundary. The selected source-only projection is sufficient for this question, preserves underlying original bytes and avoids changing shared gates.",
+  "attempted_falsification": [
+    "Compared the repaired typed structure after reconstructing every header against the independently received original PR blob, rather than trusting counts in the author repair receipt.",
+    "Matched all prior public fields to the private original, establishing that only the 30 cache paths had been minimised before this repair.",
+    "Selected XML facts independently by namespace-independent ancestry and reproduced normalized text.",
+    "Rehashed all 164 selected payloads and compared all 91 external-source manifest records verbatim to the accepted initial manifest.",
+    "Compared N1, freeze and every bound code/evidence hash against the immutable initial candidate; no silent refreeze was accepted.",
+    "Ran the unchanged installed Presidio recognizers with blob_oid=None and no registry identities on both repaired public objects."
+  ],
+  "dissent": "No unresolved source/rights/unit objection to these exact projections. Receiving remains held until the actual gates pass.",
+  "decision_impact": "The source-only repair can progress to exact candidate staging and normal native/hosted receiving without a new user decision. It grants neither biological-effect execution before trusted-main acceptance nor remote publication.",
+  "evidence": [
+    {
+      "file": "privacy-block-review.json",
+      "size_bytes": 4902,
+      "sha256": "63a4f6827331cf2d2141efcd28f53967111e9bc3f56073bc025c33c2b18f9168"
+    },
+    {
+      "file": "source-release-repair-checks.json",
+      "size_bytes": 50764,
+      "sha256": "fc25ee58d16090a07201d750a3c9f90cd813bb27d7ebc698e97d91936d958bc3"
+    },
+    {
+      "file": "source-release-repair-privacy-preflight.json",
+      "size_bytes": 950,
+      "sha256": "2c882de2f62c8e6f926f3fd63e16650e1af25217e25f4201259a9e4ad35c564d"
+    },
+    {
+      "file": "receiving-217-initial-source.json",
+      "size_bytes": 47270,
+      "sha256": "d0855c1a4eeae6e158f0e0654aa8af673c8bbd7e59c951f5894715495d5828b4"
+    }
+  ],
+  "public_output_policy": "No matched values, individual event rows, narratives, patient identifiers, individual dates or private response tables are included in this report.",
+  "publication_performed": false,
+  "real_effects_executed": false
+}

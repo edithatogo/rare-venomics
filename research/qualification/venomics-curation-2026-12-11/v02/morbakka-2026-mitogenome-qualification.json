@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "record_type": "source_identity_and_version_qualification",
+  "status": "source_acquired_comparison_held",
+  "question": "Additional mitochondrial reference for independent venomous-animal identification; no envenomation or venom-function endpoint",
+  "article": {
+    "doi": "10.1080/23802359.2026.2657115",
+    "pmcid": "PMC13112870",
+    "private_source_sha256": "0a271143e128c75d351d862dd0280ddff501f3de5fee5f7a81e580d6a5197dca",
+    "redistributed": false,
+    "reason": "CC BY-NC 4.0 and publisher repository clause; whole-article redistribution not selected"
+  },
+  "genbank_snapshot": {
+    "file": "source-snapshots/Morbakka2026-GenBank-2026-12-11.gb",
+    "bytes": 48404,
+    "sha256": "9b4a0c25aca59334f65aa9d032dac6aaa5dd539e6332264280ad5ab8e3cd3910",
+    "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=PV987722,PV987723,PV987724,PV987725,PV987726,PV987727,PV987728,PV987729&rettype=gb&retmode=text",
+    "rights_basis": "NCBI public molecular-database use/distribution policy with source-submitter rights and attribution retained"
+  },
+  "records": [
+    {
+      "version": "PV987722.1",
+      "chromosome": "1",
+      "length_bp": 3248,
+      "source_specimen_voucher": "MJU-CUB-MVDNA",
+      "source_collection_date": "22-Mar-2023",
+      "source_completeness": "complete sequence as labelled by source"
+    },
+    {
+      "version": "PV987723.2",
+      "chromosome": "2",
+      "length_bp": 1021,
+      "source_specimen_voucher": "MJU-CUB-MVDNA",
+      "source_collection_date": "22-Mar-2023",
+      "source_completeness": "complete sequence as labelled by source"
+    },
+    {
+      "version": "PV987724.1",
+      "chromosome": "3",
+      "length_bp": 2689,
+      "source_specimen_voucher": "MJU-CUB-MVDNA",
+      "source_collection_date": "22-Mar-2023",
+      "source_completeness": "complete sequence as labelled by source"
+    },
+    {
+      "version": "PV987725.1",
+      "chromosome": "4",
+      "length_bp": 1753,
+      "source_specimen_voucher": "MJU-CUB-MVDNA",
+      "source_collection_date": "22-Mar-2023",
+      "source_completeness": "complete sequence as labelled by source"
+    },
+    {
+      "version": "PV987726.1",
+      "chromosome": "5",
+      "length_bp": 1837,
+      "source_specimen_voucher": "MJU-CUB-MVDNA",
+      "source_collection_date": "22-Mar-2023",
+      "source_completeness": "complete sequence as labelled by source"
+    },
+    {
+      "version": "PV987727.1",
+      "chromosome": "6",
+      "length_bp": 3790,
+      "source_specimen_voucher": "MJU-CUB-MVDNA",
+      "source_collection_date": "22-Mar-2023",
+      "source_completeness": "complete sequence as labelled by source"
+    },
+    {
+      "version": "PV987728.2",
+      "chromosome": "7",
+      "length_bp": 1568,
+      "source_specimen_voucher": "MJU-CUB-MVDNA",
+      "source_collection_date": "22-Mar-2023",
+      "source_completeness": "partial sequence"
+    },
+    {
+      "version": "PV987729.2",
+      "chromosome": "8",
+      "length_bp": 2083,
+      "source_specimen_voucher": "MJU-CUB-MVDNA",
+      "source_collection_date": "22-Mar-2023",
+      "source_completeness": "complete sequence as labelled by source"
+    }
+  ],
+  "biological_unit": {
+    "reported_voucher_series": "MJU-CUB-1 through MJU-CUB-3",
+    "article_DNA_animal": "MJU-CUB-1",
+    "article_DNA_sample": "CUB-DNA-MV1",
+    "BioSample": "SAMN49478967",
+    "BioProject": "PRJNA1279356",
+    "reported_independent_DNA_animals": 1,
+    "chromosomes_are_not_animals": true,
+    "sex": "not established from retained evidence",
+    "link_to_OIST_Japan_genome": "none established",
+    "link_to_venom_or_patient_samples": "none established"
+  },
+  "unresolved": [
+    {
+      "field": "specimen alias",
+      "article_and_BioSample": "MJU-CUB-1; article DNA alias CUB-DNA-MV1",
+      "GenBank": "MJU-CUB-MVDNA",
+      "resolution": "retain both; source custodian clarification required before asserting exact specimen alias equivalence"
+    },
+    {
+      "field": "collection date",
+      "article_and_BioSample": "2023-03-23",
+      "GenBank": "22-Mar-2023",
+      "resolution": "retain discrepancy; do not harmonize silently"
+    },
+    {
+      "field": "chromosome8 length",
+      "article_Table1_bp": 702,
+      "current_GenBank_PV987729_2_bp": 2083,
+      "resolution": "current version differs from published table; archived versions/source correction needed before sequence-comparison freeze"
+    },
+    {
+      "field": "collector attribution",
+      "difference": "GenBank collector differs from BioSample collected_by; personal names omitted from this derived summary",
+      "resolution": "retain source conflict; do not infer different or identical collection events from names alone"
+    }
+  ],
+  "new_numerical_biological_analysis_executed": false,
+  "selection": "Preserve source bytes and identity/version metadata. Raw reads and article excluded from this public release; no venom optimization or functional translation.",
+  "current_record_total_bp": 17989,
+  "article_Table1_total_bp": 16608
+}

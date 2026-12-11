@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "scope": "Additional original-source and biological-unit/platform/assay-QC/scan-day qualification; no new expression effects",
+  "source_proposal": "research/qualification/venomics-curation-2026-12-11/t06/source-proposal.json",
+  "qualifications": [
+    {
+      "path": "research/qualification/venomics-curation-2026-12-11/t06/GSE248215-supplement-qualification.json",
+      "bytes": 3347,
+      "sha256": "c73b840493a93e859934aac8b5f91ac18be46f21e224b82968d2e12f31252b63"
+    },
+    {
+      "path": "research/qualification/venomics-curation-2026-12-11/t06/GSE334138-archive-qualification.json",
+      "bytes": 3092,
+      "sha256": "bc09d57728627ca3961a322867b10eed73079543bf008bc260ddc1aebc5db334"
+    },
+    {
+      "path": "research/qualification/venomics-curation-2026-12-11/t06/GSE92866-batch-qualification.json",
+      "bytes": 1371,
+      "sha256": "13f21e99a667e040b19cd9bde4c8c8b6603ca5e824f81098ff9c3f0c1522ea2d"
+    },
+    {
+      "path": "research/qualification/venomics-curation-2026-12-11/t06/GSE92866-matrix-platform-qualification.json",
+      "bytes": 686,
+      "sha256": "4ef6e60e9bfb1a0a57c45487ff000ebe5d8d76fdcbc83b348a3e0e9fd4b74ae5"
+    }
+  ],
+  "GSE248215": "All 760 feature keys map to author mouse probes; 770 endogenous/reference probe records match the vendor reference; 15,200 raw values agree exactly, 15,200 log2 values agree within 5e-9 export rounding; 200 housekeeping values recovered. Third control, cartridges, RCC files and the selected five housekeepers remain unresolved.",
+  "GSE334138": "All 16 GEO/ENA/SRA/BioSample identities match; animal selection/pooling is not established. Exposure-control differences are non-estimable after collection-date adjustment; GEO/paper processing conflict remains.",
+  "GSE92866": "All 59 raw CELs acquired; 11 complete pairs share scan day within person, with four scan days across the full deposit. All 18,487 feature keys match GPL22841. Scan-order imbalance and unobserved processing/cell composition remain.",
+  "private_outputs": "Person-labelled scan and pair maps and detailed curation outputs remain outside Git. No new person-labelled expression effect has been computed.",
+  "new_effects_run": false,
+  "prior_results_or_N1_changed": false,
+  "consumer_method_review": "Pending independent exact-source review and immutable freeze.",
+  "BioSample_publication": "Only the minimal 16-record factual projection is public. Full raw responses remain private; original source URLs, byte sizes and hashes are retained in the projection.",
+  "public_original_selection": {
+    "static_objects": 60,
+    "static_bytes": 119720320,
+    "retained_small_originals": 5,
+    "retained_small_original_bytes": 1682821
+  },
+  "source_proposal_sha256": "d09f6c8a10976c5b15ba07da658c6a9d2c552f7cabb7c84481e94f5a0da3935d",
+  "GPL_publication": "Four explicitly derived scientific SOFT projections remove contact headers. Exact scientific table bytes are preserved, with hashes of original and projected objects."
+}

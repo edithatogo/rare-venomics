@@ -1,0 +1,853 @@
+LOCUS       PV987722                3248 bp    DNA     linear   INV 05-FEB-2026
+DEFINITION  Morbakka virulenta chromosome 1 mitochondrion, complete sequence.
+ACCESSION   PV987722
+VERSION     PV987722.1
+KEYWORDS    .
+SOURCE      mitochondrion Morbakka virulenta
+  ORGANISM  Morbakka virulenta
+            Eukaryota; Metazoa; Cnidaria; Cubozoa; Carybdeida; Carukiidae;
+            Morbakka.
+REFERENCE   1  (bases 1 to 3248)
+  AUTHORS   Tian,J., Zhou,K. and Zheng,P.
+  TITLE     The Fragmented Mitochondrial Genome of Morbakka virulenta
+            (Cnidaria: Cubozoa: Carybdeida)
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 3248)
+  AUTHORS   Tian,J., Zhou,K. and Zheng,P.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (22-JUL-2025) College of Geography and Oceanography,
+            Minjiang University, No. 200, xiyuangong Road, Fuzhou, Fujian
+            350108, China
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: SPAdes v. v3.15.4; Getorganelle v.
+                                     v1.7.7.1; NOVOPlasty v. v4.3.1
+            Sequencing Technology :: Illumina
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..3248
+                     /organism="Morbakka virulenta"
+                     /organelle="mitochondrion"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="MJU-CUB-MVDNA"
+                     /db_xref="taxon:686327"
+                     /chromosome="1"
+                     /geo_loc_name="China"
+                     /lat_lon="26.36 N 119.95 E"
+                     /collection_date="22-Mar-2023"
+                     /collected_by="Konglin Zhou"
+     gene            5..1399
+                     /gene="ND2"
+     CDS             5..1399
+                     /gene="ND2"
+                     /codon_start=1
+                     /transl_table=4
+                     /product="NADH dehydrogenase subunit 2"
+                     /protein_id="XYE63789.1"
+                     /translation="MNIIFYPLIQVRTPQRVSIMSALIILGLIGSLLVIVSLWKSVWS
+                     IITAGLLLVPILLYWIESSVMEFSYCVTPWSLFVGLMVVIFYLYVHFWTKEERGDLLV
+                     LWGFVLLGTLVLLFSDSWVLVYLALEIQSLSLFIIICNPGVLVSRAEASLKYFVMAAI
+                     SSGLFLLGVFGVLVETGSLSISSCSYYLLPGSSLSWFYGLILCSLMFKLAAAPFHMWL
+                     PDVYQGASPLVVMLLSSTPKIGAWFLIVRLCEDQSILGLITISSFIVGAIGAVNQTSI
+                     LRLIAYSSVAHMGFILWGLLFFSSYGSSVSCFYLVLYLISALGALGVLIGSSIKHWNL
+                     VELSSLCSTSPVIAFSLLVFILSMAGIPPLGGFVGKWWIIQLGVIEGQLITPLIAVFT
+                     TIVGGFYYLRVIRFSYFEKPNSLITWNQALSYKPPFNSFQGLFIGGFVFLMIFLVLGP
+                     NSFVSLLFWLLNTG"
+     gene            1375..3210
+                     /gene="ND5"
+     CDS             1375..3210
+                     /gene="ND5"
+                     /codon_start=1
+                     /transl_table=4
+                     /product="NADH dehydrogenase subunit 5"
+                     /protein_id="XYE63790.1"
+                     /translation="MLVVKHGVMLIIILFLPLISFVVNLLFGRLVGQRGACIISSSLI
+                     GISCLISWLVFVKFSLLGQEEWVSAWFWLDLKELGIGVNLVGDKLSYSMLTIVTLVSF
+                     LVHTYSSSYMWGDPHLPRFMSYLSLFTFFMVLLVESENILLMFVGWEGVGLCSYLLIN
+                     FWFTRLLANTSAIKAMVVNRIGDFGLILAMALMWKMTGSLNWSSYSICGGYSPVLVNI
+                     LGLLLLLGAMGKSAQIGLHTWLPDAMEGPTPVSALIHAATMVTAGVFLIIRSAPIFEA
+                     SSTTLWITLLVGAITALFAATTGLFQTDIKKIIAYSTTSQLGYMVASCGLSQFNLSLS
+                     HLINHAYFKALLFLSAGALIHANIDQQDIRKFGALWNQTPISYIGITIGSISLMGFPF
+                     LTGFYSKDLIIEWSSQIKSFSISVLLISGAALTAAYSTKILLWSYINPPSNNRAQTST
+                     SDSNLWSSLIPLIVLSVGSILGGFVLQDFINSPTPHPLVNSWIKMFPLVFSIAGVILY
+                     YFTTGLRPTYKNKIAVGVSSFFFNAWYFNPLFNKWITSKVWDFSHHKFYKLIDRGIIE
+                     NIIPHSSSRVVVSLTQSLSKIQSGSLYNYILATVLFFLLVVNITY"
+ORIGIN      
+        1 ctaaatgaac atcatctttt atcccttaat tcaagtaaga actcctcaga gagttagtat
+       61 aatgagcgct ctaatcattt taggactaat aggttctctt ctagtaatag tgtccctatg
+      121 aaaatctgtc tgaagtatta taacggctgg tttgttgttg gttccaatac tactctattg
+      181 aattgaatca tctgtaatgg agttttctta ctgtgtaaca ccatggtctt tgtttgtggg
+      241 attaatggtt gttatttttt acctttacgt tcatttttgg acgaaagaag agagaggaga
+      301 ccttttagtt ttgtggggtt ttgttcttct tgggactttg gttctccttt tttctgatag
+      361 ttgggtttta gtttatttag ccttggaaat tcaatctctt tccttattca taattatttg
+      421 taatccgggg gttttggttt ctagggcaga ggctagctta aagtattttg ttatggcagc
+      481 tatatcttct ggtttgtttt tgttgggggt gtttggggta ttggttgaga ctggttcttt
+      541 atctatttct tcttgttctt actacttgct tccagggtct tctctatctt ggttttatgg
+      601 gcttatatta tgttctttga tgtttaagtt ggcggctgct ccgttccata tgtggctccc
+      661 tgatgtttac caaggagctt cacccttagt ggttatgctt ttgtctagca ccccaaaaat
+      721 tggtgcctgg tttcttattg tacgtctgtg tgaagatcaa tctattcttg gtctcatcac
+      781 aattagttct tttattgtgg gtgcaatagg ggctgtaaac caaacttcca tattgagatt
+      841 aatagcttat tcatcagttg ctcatatggg ttttatactt tggggtcttc tctttttttc
+      901 ttcttacggg agttctgttt cctgttttta cttggttctt tacctaatct ctgctttagg
+      961 tgccttaggg gttttaatag ggagctcaat aaagcattga aatttagttg agctgtcttc
+     1021 tctgtgttca actagtcccg ttattgcatt ttctcttctt gtatttattt tatcaatggc
+     1081 aggtatccct cccctggggg gtttcgtagg aaagtggtgg attattcaac ttggggttat
+     1141 agaaggacaa cttattaccc cgcttattgc cgtattcact acaatagtag ggggatttta
+     1201 ttatttaagg gttatcaggt tctcttactt tgagaagcct aattccttaa taacctggaa
+     1261 tcaagcctta agttataaac ccccatttaa ctcttttcag ggattattta ttgggggttt
+     1321 tgtgtttctt atgatatttt tggtcttggg ccctaactct tttgtttctt tactattctg
+     1381 gttgttaaac acggggtaat gttaataata atccttttcc ttcctcttat tagttttgtt
+     1441 gtaaacctct tatttgggag acttgttggg caaagggggg cctgcataat ttcctctagc
+     1501 ttaataggga taagctgtct tatatcttgg ttggtttttg ttaagttctc cctattaggt
+     1561 caagaggagt gagtttcagc ctgattttgg ttagatttga aagaattggg gataggagta
+     1621 aacttagtag gggataaatt aagttactca atgcttacta ttgtaaccct ggtttccttt
+     1681 ttagttcaca cttactcttc ttcctacatg tgaggagatc ctcacctccc tagatttatg
+     1741 agttatttgt cgttatttac cttttttatg gttctacttg tagagtcaga aaacatccta
+     1801 ttgatgttcg taggatggga aggagtagga ttatgttctt acttattgat taatttctgg
+     1861 tttactcgtt tactagctaa tacttcggcc ataaaagcta tggtagtcaa tagaattggc
+     1921 gattttggtt tgatattagc tatggccctt atgtgaaaga tgacgggatc ccttaattgg
+     1981 tcttcttatt ccatttgtgg tgggtattct cccgtattag taaatatttt aggattgctc
+     2041 ttattactgg gggcaatggg aaaatcagcc caaataggac ttcacacatg attacccgat
+     2101 gcaatggaag gcccaactcc cgtgtcagct ttaattcatg ctgctactat ggtaacagca
+     2161 ggggtatttt taataatcag atctgctcct atatttgagg cttcctcgac aaccttatga
+     2221 ataactcttc ttgtgggagc aattacagcc ctgtttgctg caacaacagg gctatttcaa
+     2281 acagacatta aaaaaataat cgcttattct accacaagtc aattggggta tatggtggct
+     2341 tcatgtgggt tatctcagtt taatttaagt cttagtcact taattaatca cgcatacttt
+     2401 aaggcacttc tttttctatc tgctggagct ttaattcacg caaatataga tcaacaagac
+     2461 atcaggaaat ttggggcctt gtgaaaccag acccctatca gttatatagg tatcactata
+     2521 gggtctattt cattaatggg ttttccattc cttactggtt tttattccaa agaccttata
+     2581 atagagtgat caagccagat aaagtcattt tcaatatctg tgctcttaat ttcaggggca
+     2641 gccttgaccg ctgcttattc aacaaaaata cttctgtgga gctatattaa cccccccagt
+     2701 aacaacaggg cacaaacttc aacatctgac tctaatttgt ggtcttccct gattccacta
+     2761 atagtactat ccgtgggtag tatattgggg ggcttcgttc ttcaagattt tataaactcc
+     2821 ccaacacctc acccattagt gaacagctga atcaagatgt tcccccttgt gttctccatt
+     2881 gcgggggtta ttttatacta ttttactaca ggtctaagac caacctacaa aaacaaaata
+     2941 gcagtgggtg taagctcttt ctttttcaat gcttgatatt tcaatcctct ttttaataaa
+     3001 tgaattactt caaaggtgtg ggatttttcc catcataaat tttacaaact aatagacaga
+     3061 gggataatag aaaacataat cccccactct tcttcaaggg tagttgtgag tttaactcaa
+     3121 tcattatcaa aaatacaatc aggttccctc tacaactata ttttagctac agtcctcttc
+     3181 tttcttctag tggttaatat tacttactaa tagagctcct ctcgtgatag cgggaggagt
+     3241 tcttactt
+//
+
+LOCUS       PV987723                1021 bp    DNA     linear   INV 05-FEB-2026
+DEFINITION  Morbakka virulenta chromosome 2 mitochondrion, complete sequence.
+ACCESSION   PV987723
+VERSION     PV987723.2
+KEYWORDS    .
+SOURCE      mitochondrion Morbakka virulenta
+  ORGANISM  Morbakka virulenta
+            Eukaryota; Metazoa; Cnidaria; Cubozoa; Carybdeida; Carukiidae;
+            Morbakka.
+REFERENCE   1  (bases 1 to 1021)
+  AUTHORS   Tian,J., Zhou,K. and Zheng,P.
+  TITLE     The Fragmented Mitochondrial Genome of Morbakka virulenta
+            (Cnidaria: Cubozoa: Carybdeida)
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 1021)
+  AUTHORS   Tian,J., Zhou,K. and Zheng,P.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (22-JUL-2025) College of Geography and Oceanography,
+            Minjiang University, No. 200, xiyuangong Road, Fuzhou, Fujian
+            350108, China
+COMMENT     On Feb 5, 2026 this sequence version replaced PV987723.1.
+            
+            ##Assembly-Data-START##
+            Assembly Method       :: SPAdes v. v3.15.4; Getorganelle v.
+                                     v1.7.7.1; NOVOPlasty v. v4.3.1
+            Sequencing Technology :: Illumina
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..1021
+                     /organism="Morbakka virulenta"
+                     /organelle="mitochondrion"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="MJU-CUB-MVDNA"
+                     /db_xref="taxon:686327"
+                     /chromosome="2"
+                     /geo_loc_name="China"
+                     /lat_lon="26.36 N 119.95 E"
+                     /collection_date="22-Mar-2023"
+                     /collected_by="Konglin Zhou"
+     gene            complement(111..1004)
+                     /gene="rns"
+     rRNA            complement(111..1004)
+                     /gene="rns"
+                     /product="12S ribosomal RNA"
+ORIGIN      
+        1 atcgactaaa tgaacatcat cttttatccc ttaattcaag taagaactcc tcagagagtt
+       61 agtataatga gcgctctgta gttccaggag taataaaggg ttaggttaaa gtaaatacat
+      121 gctaatttac agtacagagg tgagtttctc tttgcttgaa aaaagagata gtaattaggt
+      181 tggtttgatt ttattcttat cgacttaaga ttttaagcat tagccacact tcaaaggaag
+      241 ttatgaaggg ctccagcagt agagaatatt ggtcccttgg ctaacgccgg aaccaggaat
+      301 aaccgaccag cctgtcaaaa caagtgccag cagacgcggt tacacttgta ggcttctctt
+      361 tataacgttt ggtttagaac attaattttt aaaagtgggg gaacaaacac aactaatccc
+      421 tggtaaaata ggattattta tcaacttctt tttccccgtg tgtaagaaat gtgaaggctt
+      481 gataataaaa taggattaga taccctagta ttcaagctgc taattgttaa atattaagat
+      541 atagaaatca ccggataagt acaaccttgg gttgaaattc aaagaacttg gctgtttagt
+      601 gtatcaatta gaggagtctg tagcttaatt cgatacccca cggtaaacct taccctgact
+      661 agattcacag gagttgcatg tccgttgcca gagaatcaat tactacgatt gttcttttac
+      721 ttttgcaagc tgacaacagg ttatatgacc cttatgtcag ggggaactat gtactacagt
+      781 acaaacaaac aaaaaccgtc tgttcggatg gggggttgta aaaccccttt gaagctgaat
+      841 ttaacagtaa ttgaggagga ttgtgcccca atgaaaagat aaaactataa gtacaaattg
+      901 cccgtcacct ttttcctagg ttgtaaaacg tgctaaagca ggttcgactt ctcctagaga
+      961 gaaagcaagt cgtaacatag tgagagtagg ggaacctgtt cttgataata ttacttacta
+     1021 a
+//
+
+LOCUS       PV987724                2689 bp    DNA     linear   INV 05-FEB-2026
+DEFINITION  Morbakka virulenta chromosome 3 mitochondrion, complete sequence.
+ACCESSION   PV987724
+VERSION     PV987724.1
+KEYWORDS    .
+SOURCE      mitochondrion Morbakka virulenta
+  ORGANISM  Morbakka virulenta
+            Eukaryota; Metazoa; Cnidaria; Cubozoa; Carybdeida; Carukiidae;
+            Morbakka.
+REFERENCE   1  (bases 1 to 2689)
+  AUTHORS   Tian,J., Zhou,K. and Zheng,P.
+  TITLE     The Fragmented Mitochondrial Genome of Morbakka virulenta
+            (Cnidaria: Cubozoa: Carybdeida)
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 2689)
+  AUTHORS   Tian,J., Zhou,K. and Zheng,P.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (22-JUL-2025) College of Geography and Oceanography,
+            Minjiang University, No. 200, xiyuangong Road, Fuzhou, Fujian
+            350108, China
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: SPAdes v. v3.15.4; Getorganelle v.
+                                     v1.7.7.1; NOVOPlasty v. v4.3.1
+            Sequencing Technology :: Illumina
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..2689
+                     /organism="Morbakka virulenta"
+                     /organelle="mitochondrion"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="MJU-CUB-MVDNA"
+                     /db_xref="taxon:686327"
+                     /chromosome="3"
+                     /geo_loc_name="China"
+                     /lat_lon="26.36 N 119.95 E"
+                     /collection_date="22-Mar-2023"
+                     /collected_by="Konglin Zhou"
+     gene            25..804
+                     /gene="COX2"
+     CDS             25..804
+                     /gene="COX2"
+                     /codon_start=1
+                     /transl_table=4
+                     /product="cytochrome c oxidase subunit II"
+                     /protein_id="XYE63791.1"
+                     /translation="MNIIFYPLIQVRTPQRVSIMSALIILGDSPQSWQLSFQDSASPV
+                     SEGIVFFHDRVMFILTVITVVVLWLIVRALTNKFYYKFLVEGTTIEVVWTLIPAVILI
+                     FIAFPSLRLLYLMDEIIEPALTVKAVGHQWYWSYEYSDYGDDSIEFDSYMIPVDDLRE
+                     GDLRLLEVDNHFVVPAQCNIRVLVTGADVLHSFAVPSLGIKIDAVPGRLNQTSFFSKR
+                     AGVFYGQCSEICGANHSFMPIVIEAVSLDRYLSWLSSKLSE"
+     gene            823..1014
+                     /gene="ATP8"
+     CDS             823..1014
+                     /gene="ATP8"
+                     /codon_start=1
+                     /transl_table=4
+                     /product="ATP synthase F0 subunit 8"
+                     /protein_id="XYE63792.1"
+                     /translation="MTFLSQYVWLTFSLLFVFVLVGGYVYPSVVKAIVLREEISSSSD
+                     SEGAGHPSSINLVKKMWNS"
+     gene            1016..1720
+                     /gene="ATP6"
+     CDS             1016..1720
+                     /gene="ATP6"
+                     /codon_start=1
+                     /transl_table=4
+                     /product="ATP synthase F0 subunit 6"
+                     /protein_id="XYE63793.1"
+                     /translation="MASYFDQFNVISLMGSWFTNMSVGVLVFFVIVLLMGPSSRLIPS
+                     RLDIIWAYITDHWKEVVKDNIGRNGYVFIPSLLGLFSLLLVVNLLGFFPYVYTIAAQV
+                     VITFTLSFTIVLSVTLMGIVRFRSSFFSMWVPSGAPMPLVPLLVIIETLSYFSRALSL
+                     GLRLAANLSAGHLLMVILGSFTFQLACSGVLSLTSIALSIALFVVVLEIAVAVIQAYV
+                     FCLLTAVYISDAFNLH"
+     gene            1720..2505
+                     /gene="COX3"
+     CDS             1720..2505
+                     /gene="COX3"
+                     /codon_start=1
+                     /transl_table=4
+                     /product="cytochrome c oxidase subunit III"
+                     /protein_id="XYE63794.1"
+                     /translation="MSKYYHPYHLVDPSPWPYFGGTSALLLTVGSVLYFHYSQIWLLN
+                     LGLLGLLITMVVWWRDVIREASYLGLHTRIVQRGLKYGMLLFIVSEVCFFFSFFWAFF
+                     HSSLSPTVELGAVWPPTGIFVLNPFAVPLLNTAILLSSGATVTWAHHAIISGQRKESV
+                     IGLSITVALGIIFTALQAMEYFEAPFSIADSIYGSTFFMATGFHGFHVIIGTSFLAVC
+                     LWRLINHQFTRFHHLGFEAASWYWHFVDVVWLFLYVCIYWWGS"
+     gene            2524..2596
+                     /gene="trnM(cat)"
+     tRNA            2524..2596
+                     /gene="trnM(cat)"
+                     /product="tRNA-Met"
+ORIGIN      
+        1 tttgcgcggg ggggtatcga ctaaatgaac atcatctttt atcccttaat tcaagtaaga
+       61 actcctcaga gagttagtat aatgagcgct ctaatcattt taggagattc tcctcaaagt
+      121 tggcaacttt cttttcaaga tagtgcttct cctgtgtcgg agggaatagt attctttcat
+      181 gatagggtta tgtttattct tacagtgatc actgtggttg ttttgtggtt aatagtgagg
+      241 gctttaacta ataagtttta ttataagttt ttagttgaag ggacaacaat agaggttgta
+      301 tgaaccctta ttcctgctgt tatacttatt tttatagctt ttccttcttt gaggcttctt
+      361 tatttgatgg atgaaataat tgagccagct ttaaccgtta aggctgttgg acatcagtgg
+      421 tattggagtt atgaatattc tgattatggt gatgactcca ttgagtttga ttcttatatg
+      481 attccggttg atgatcttag agaaggggac ctaagacttt tggaggtaga taatcacttt
+      541 gttgttccag cccaatgtaa tataagggtt ttagtcacag gtgctgatgt tcttcattct
+      601 tttgcagtcc cctctctagg gattaagatt gatgctgtcc caggcagatt aaaccaaact
+      661 agcttttttt ctaagagggc aggggtattt tatggtcagt gttcagaaat atgcggagcc
+      721 aatcattctt ttatgcccat agttatagaa gcggtttctt tagacaggta cttgagctgg
+      781 ctttcttcaa aactttcaga ataggtgcca caactagatg ttatgacctt cctttctcaa
+      841 tatgtttgat taactttttc tcttctattt gtttttgtat tggtgggggg ctatgtttat
+      901 ccctctgtag tgaaagctat tgtccttaga gaggaaatat cctcttcttc cgattctgag
+      961 ggtgcaggtc acccttcttc tattaattta gtgaaaaaga tgtgaaatag ctaacatggc
+     1021 ttcttatttt gatcaattca acgttatttc actaatggga tcttggttta ccaatatgag
+     1081 tgtaggggtt ctggttttct ttgtaattgt tcttcttatg ggtccttctt ctcgcttaat
+     1141 tcctagcagg ttagacataa tttgggcata tataacagac cactgaaaag aggtagtcaa
+     1201 ggataatata ggtaggaacg ggtatgtttt tattccctct ctgttaggtt tatttagtct
+     1261 tttgttggta gtaaatctat tagggttttt cccctacgtc tacacgatag ctgctcaagt
+     1321 ggtaattact tttaccttgt catttactat tgttctatct gtgacactaa tgggaatagt
+     1381 aagattcagg tcttctttct ttagtatgtg ggtcccttct ggggccccaa tgcccttagt
+     1441 gcctttgctt gtaattatag aaactctaag ttatttttct agagcattgt ctttgggtct
+     1501 aagattagca gctaatttgt ctgctggtca tcttttgatg gtaatcttag ggagttttac
+     1561 ttttcagtta gcgtgcagtg gtgttttatc cttaacctct atagccctat ccattgcttt
+     1621 atttgttgtt gttctagaaa tagcggtagc tgtaatccaa gcatatgtgt tttgtctcct
+     1681 tacagctgtt tatatatcag atgcatttaa tctccactaa tgtccaagta ttaccacccc
+     1741 tatcacttag tagaccctag tccttgaccc tattttgggg gaacttctgc cctgttgtta
+     1801 actgtgggct ctgttttata ttttcattac agccagattt ggttactaaa tttaggatta
+     1861 cttggattat taataaccat ggtagtttgg tgaagagatg tcataagaga agcctcttac
+     1921 ttaggccttc ataccagaat agtacaaaga ggattaaaat atgggatgct tttatttatt
+     1981 gtgtctgaag tatgcttctt cttttccttt ttctgggctt tttttcacag tagcctatcc
+     2041 cccactgtag agctgggagc cgtatggccc cccacaggca tatttgttct taatccattt
+     2101 gctgtccctc tcctaaacac tgctatactt cttagttcag gagcaaccgt gacttgagcc
+     2161 caccacgcta tcataagcgg ccagagaaaa gaatctgtta taggcctctc tataactgta
+     2221 gcactgggga ttatattcac tgcactccaa gctatggagt atttcgaggc ccccttttct
+     2281 atagcagatt caatatacgg gtctacgttt tttatggcaa caggatttca tggatttcat
+     2341 gtaatcatag ggacatcatt tttggctgtg tgcctgtgaa gattaatcaa ccaccaattt
+     2401 accagattcc accacttagg gtttgaagca gctagttggt attggcactt cgtagacgtg
+     2461 gtctggttat ttttatatgt gtgtatatac tggtgagggt cttagcatgg ggaatcccgt
+     2521 gcgagtagag aaagcactag ggagtgcgat tagactcata atctaagaga aggaagttcg
+     2581 actcttccct ctacaactat attttagcta cagtcctctt ctttcttcta gtggttaata
+     2641 ttacttacta atagagctcc tctcgtgata gcgggaggag ttcttactt
+//
+
+LOCUS       PV987725                1753 bp    DNA     linear   INV 05-FEB-2026
+DEFINITION  Morbakka virulenta chromosome 4 mitochondrion, complete sequence.
+ACCESSION   PV987725
+VERSION     PV987725.1
+KEYWORDS    .
+SOURCE      mitochondrion Morbakka virulenta
+  ORGANISM  Morbakka virulenta
+            Eukaryota; Metazoa; Cnidaria; Cubozoa; Carybdeida; Carukiidae;
+            Morbakka.
+REFERENCE   1  (bases 1 to 1753)
+  AUTHORS   Tian,J., Zhou,K. and Zheng,P.
+  TITLE     The Fragmented Mitochondrial Genome of Morbakka virulenta
+            (Cnidaria: Cubozoa: Carybdeida)
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 1753)
+  AUTHORS   Tian,J., Zhou,K. and Zheng,P.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (22-JUL-2025) College of Geography and Oceanography,
+            Minjiang University, No. 200, xiyuangong Road, Fuzhou, Fujian
+            350108, China
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: SPAdes v. v3.15.4; Getorganelle v.
+                                     v1.7.7.1; NOVOPlasty v. v4.3.1
+            Sequencing Technology :: Illumina
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..1753
+                     /organism="Morbakka virulenta"
+                     /organelle="mitochondrion"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="MJU-CUB-MVDNA"
+                     /db_xref="taxon:686327"
+                     /chromosome="4"
+                     /geo_loc_name="China"
+                     /lat_lon="26.36 N 119.95 E"
+                     /collection_date="22-Mar-2023"
+                     /collected_by="Konglin Zhou"
+     gene            28..1659
+                     /gene="COX1"
+     CDS             28..1659
+                     /gene="COX1"
+                     /codon_start=1
+                     /transl_table=4
+                     /product="cytochrome c oxidase subunit I"
+                     /protein_id="XYE63795.1"
+                     /translation="MNIIFYPLIQVRTPQRVSIMSALIRWVCSTNHKDIGTLYLVFGA
+                     FSGMVGTSFSMLIRLELSSPGAMLGDDQLYNVIVTAHAFVMIFFLVMPVLIGGFGNWM
+                     VPLYLGSPDMAFPRLNNISFWLLPPSLFLLLSSSLVEQGAGTGWTVYPPLSSIQFHSG
+                     GSVDLAIFSLHLAGASSLLGAMNFITTIFNMRAPGITLDRMPLFVWSVLITAFLLLLS
+                     LPVLAGAITMLLTDRNFNTTFFDPAGGGDPILFQHLFWFFGHPEVYILILPGFGIISQ
+                     IVPAFSSKKQVFGYLGMVYAMLAIGLLGFIVWAHHMFTVGMDVDTRAYFTAATMIIAV
+                     PTGIKIFSWLATIYGGKVRMDAPMLWAVGFIFLFTMGGLTGVVLANGSLDIALHDTYY
+                     VVAHFHYVLSMGAIFAIFAGVYFWFGKITGYCYNELYGRAHFWIMFIGVNLTFFPQHF
+                     LGLAGLPRRYSDFPDAFTGWNIISSLGSSLSIIAVLWFVFIIYDAYKSEIRFLGWIED
+                     NGAYASLEWVESSPPAHHTYNELPFVFLSKGSRSW"
+ORIGIN      
+        1 aaatttgcgc gggggggtat cgactaaatg aacatcatct tttatccctt aattcaagta
+       61 agaactcctc agagagttag tataatgagc gctctaatca gatgggtgtg ttccaccaat
+      121 cataaggata ttggtacact gtatttagta tttggtgctt tctctggtat ggtaggcact
+      181 tctttttcta tgttaataag gttggagctt tcttctccgg gggctatgtt aggagatgat
+      241 caattgtata atgtaatagt cactgctcat gcttttgtaa tgatattttt ccttgttatg
+      301 cctgtattaa ttggggggtt tgggaattgg atggttcccc tctatctcgg ttccccagat
+      361 atggcttttc ccagattgaa caacatatct ttttggcttc ttcctccttc cttatttctt
+      421 cttctgtctt cttctcttgt ggagcaagga gctgggactg gttgaacagt ttacccacct
+      481 ctttcttcca ttcaatttca ttcgggtggt tctgttgatt tagctatatt tagtcttcac
+      541 ctagcagggg cttcttctct tttaggggca atgaatttta ttaccactat atttaatatg
+      601 agggccccag ggataacact agatagaatg cctctgtttg tttggtctgt tttaattaca
+      661 gctttcttgc ttcttctttc tcttcctgtt ctagcaggtg ctataaccat gcttctaaca
+      721 gatagaaatt ttaacaccac cttttttgat ccagcaggag ggggagaccc aatcctattc
+      781 caacatttgt tttggttttt tggtcaccct gaagtctata tccttattct tcctggtttt
+      841 ggaattattt cccagattgt gccagcattt tcttctaaga aacaggtttt tgggtacttg
+      901 gggatggtat atgccatgtt agctattggt ttgttggggt ttattgtatg ggctcaccat
+      961 atgttcaccg ttgggatgga cgtagatacc agagcatact ttacagcagc taccatgatt
+     1021 attgccgttc ccaccggaat aaaaatattt agttggttag ccactatcta tggaggaaag
+     1081 gtaagaatgg atgcccctat gctttgggct gtcggtttta tatttctgtt taccatgggg
+     1141 gggctgaccg gggtagttct tgctaacggg tcactagata tagcccttca cgacacctat
+     1201 tatgtagttg cccattttca ctatgtttta agtatggggg ctatatttgc tatattcgct
+     1261 ggtgtgtatt tctggtttgg taaaataaca ggttactgtt acaatgagct atacggaaga
+     1321 gcccacttct gaataatgtt tattggggta aatctaacat tcttccccca acacttccta
+     1381 ggattagcag gacttccaag gagatactct gactttcctg atgcattcac aggatggaat
+     1441 atcattagtt cactgggatc ttctctatct ataatagcag ttttgtggtt tgtatttatt
+     1501 atctatgatg cctacaaatc tgagataagg ttcttagggt gaattgaaga taacggagcc
+     1561 tatgcttctc ttgagtgggt ggaaagtagt ccaccagcgc accacacata caacgaatta
+     1621 ccatttgttt tcttgtctaa gggttctcgt tcttgataat attacttact aatagagctc
+     1681 ctctcgtgat agcgggagga gttcttactt gaattaaggg ataaaagatg atgttcattt
+     1741 agtcgatacc ccc
+//
+
+LOCUS       PV987726                1837 bp    DNA     linear   INV 05-FEB-2026
+DEFINITION  Morbakka virulenta chromosome 5 mitochondrion, complete sequence.
+ACCESSION   PV987726
+VERSION     PV987726.1
+KEYWORDS    .
+SOURCE      mitochondrion Morbakka virulenta
+  ORGANISM  Morbakka virulenta
+            Eukaryota; Metazoa; Cnidaria; Cubozoa; Carybdeida; Carukiidae;
+            Morbakka.
+REFERENCE   1  (bases 1 to 1837)
+  AUTHORS   Tian,J., Zhou,K. and Zheng,P.
+  TITLE     The Fragmented Mitochondrial Genome of Morbakka virulenta
+            (Cnidaria: Cubozoa: Carybdeida)
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 1837)
+  AUTHORS   Tian,J., Zhou,K. and Zheng,P.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (22-JUL-2025) College of Geography and Oceanography,
+            Minjiang University, No. 200, xiyuangong Road, Fuzhou, Fujian
+            350108, China
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: SPAdes v. v3.15.4; Getorganelle v.
+                                     v1.7.7.1; NOVOPlasty v. v4.3.1
+            Sequencing Technology :: Illumina
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..1837
+                     /organism="Morbakka virulenta"
+                     /organelle="mitochondrion"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="MJU-CUB-MVDNA"
+                     /db_xref="taxon:686327"
+                     /chromosome="5"
+                     /geo_loc_name="China"
+                     /lat_lon="26.36 N 119.95 E"
+                     /collection_date="22-Mar-2023"
+                     /collected_by="Konglin Zhou"
+     gene            164..1672
+                     /gene="rnl"
+     rRNA            164..1672
+                     /gene="rnl"
+                     /product="16S ribosomal RNA"
+ORIGIN      
+        1 gggggggtat cgactaaatg aacatcatct tttatccctt aattcaagta agaactcctc
+       61 ccgctatcac gagaggagct ctattagtaa gtaatattaa ccactcttat ttcagttcag
+      121 agaaggatta ataggaatgc tgcttactca gtgcattcta gtatcttttt cctttcgtac
+      181 taaagtacct gaactattca catttggttt tgaaagatag aaaccttcct gtctttcaac
+      241 ggaatgaact caaatcaagt acagctttaa tggtcgaaca gaccaaccct tgaaagcttc
+      301 tgcaccttca ggatgctgct attcaacatc gaggtggcaa actcaatctt cgatatgaac
+      361 tctgggattg aataaccctg ttatccccgt ggtaactttt atctattatc gcccccagca
+      421 ggaggcgggt ccctataact taagaattgt tcttagctag ctaatacatc tatctactag
+      481 taaagcttca tttattacaa aaaacctttg tgtacccaag tttcgtctat ttgggtggtc
+      541 gccccaacca aactatcccc tctcttttga gggtttattc ttctattaaa ccctgaataa
+      601 aagaagatca agtaaagctc aacggggtct tctcgtctta tcaaaaatga tttgagtctt
+      661 gacaaatcgc tcaatttcac ttattctgta accgagacag ggaaaaactc gtttaaccct
+      721 tcattccagc catcaattaa atggcgattg attatgctac cttagcacgg tcagagttac
+      781 cgcggctctt aaatttctat tagtttattt attaaaaatc agtgagcagg cttcaccgac
+      841 tatacaataa aagttttagc agtcggctat gtttttggta aacagtcggt ttttcatctt
+      901 ctttataaat aagcttgccg agttccttag ttacagttaa atctctatac tctcactagg
+      961 ttagtagacg gtaaaaggga agatatttcc tgttgatctt attcctcctt tcctcttggg
+     1021 cacccctgaa ggtccgactc ttctttgttt aagatctagg agaataaaag ttacttatgg
+     1081 tggccttatt tctagttaag ggtttctcct tctctataac tacactctgt tacctgtgtg
+     1141 aaagaacaac ctaatcacgt aatattaaat aaattggttg tttataggtc aggctattac
+     1201 gcccttttaa agggatggct gcttccaagc ccacctatca ctactcaaaa ctaacccact
+     1261 tattatcact tagtgtaagg tttttcttgt caaaaaagct tgttcactta tagcccataa
+     1321 accttatcgc ccatggactc aaattctcta ttcaataaag ggataagact cctcccccat
+     1381 aatatataag agactcttta cttaaataaa tttcacagag aaccagctat tactaagttc
+     1441 gattaacgtt tcatccctat tcccccctct tcctagagtt ttgcaacact caccggttag
+     1501 ttcacatact ggggaggaat agatcactta gtttcgggat ccctggctcc ttgatcatta
+     1561 ggtttaaaac ttgccagggc ttgacttacc accccctaat acaagaggta actaagttat
+     1621 taatctaatc atttatttcc taaattcctt cacagtactt tctctatagg tttccctcat
+     1681 taatttcaga tttttaatta ttcttctctg attcttacct atcgttcgcc actacacagt
+     1741 aagaaaactc cattacagat gattcaattc aatagagtag tattggaacc aacaacaaac
+     1801 cagccgttat aatacttcag acagattttc ataggga
+//
+
+LOCUS       PV987727                3790 bp    DNA     linear   INV 05-FEB-2026
+DEFINITION  Morbakka virulenta chromosome 6 mitochondrion, complete sequence.
+ACCESSION   PV987727
+VERSION     PV987727.1
+KEYWORDS    .
+SOURCE      mitochondrion Morbakka virulenta
+  ORGANISM  Morbakka virulenta
+            Eukaryota; Metazoa; Cnidaria; Cubozoa; Carybdeida; Carukiidae;
+            Morbakka.
+REFERENCE   1  (bases 1 to 3790)
+  AUTHORS   Tian,J., Zhou,K. and Zheng,P.
+  TITLE     The Fragmented Mitochondrial Genome of Morbakka virulenta
+            (Cnidaria: Cubozoa: Carybdeida)
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 3790)
+  AUTHORS   Tian,J., Zhou,K. and Zheng,P.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (22-JUL-2025) College of Geography and Oceanography,
+            Minjiang University, No. 200, xiyuangong Road, Fuzhou, Fujian
+            350108, China
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: SPAdes v. v3.15.4; Getorganelle v.
+                                     v1.7.7.1; NOVOPlasty v. v4.3.1
+            Sequencing Technology :: Illumina
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..3790
+                     /organism="Morbakka virulenta"
+                     /organelle="mitochondrion"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="MJU-CUB-MVDNA"
+                     /db_xref="taxon:686327"
+                     /chromosome="6"
+                     /geo_loc_name="China"
+                     /lat_lon="26.36 N 119.95 E"
+                     /collection_date="22-Mar-2023"
+                     /collected_by="Konglin Zhou"
+     gene            32..628
+                     /gene="ND6"
+     CDS             32..628
+                     /gene="ND6"
+                     /codon_start=1
+                     /transl_table=4
+                     /product="NADH dehydrogenase subunit 6"
+                     /protein_id="XYE63796.1"
+                     /translation="MNIIFYPLIQVRTPQRVSIMSALISALVLLVSSTMVITSFNPVY
+                     GVVWLVISFVSGASLFWQFGAQFLALLFIVVYVGAIAVLFLFVIMMLPTSLRPLRVDL
+                     TRFILVLFVIPIVVLSGGVGVYDLGLGEIGDFGSWEVLAKSPVSSISSLFYGSFNSCF
+                     MFCGFVLLSSLIGALVITLEKGFTPIGKRQNLFQQHSR"
+     gene            628..978
+                     /gene="ND3"
+     CDS             628..978
+                     /gene="ND3"
+                     /codon_start=1
+                     /transl_table=4
+                     /product="NADH dehydrogenase subunit 3"
+                     /protein_id="XYE63797.1"
+                     /translation="MEVYILIVFLLLSFVISLIIGVAAWVLSDRSPDKEKLSPYECGF
+                     DPFGQPGHPISIKFFLVAILFLIFDLEVVLLLPWAVSFGQCTLFSQGFVWVFLFLLVL
+                     GLVYEWVSGGLEWE"
+     gene            979..1269
+                     /gene="ND4L"
+     CDS             979..1269
+                     /gene="ND4L"
+                     /codon_start=1
+                     /transl_table=4
+                     /product="NADH dehydrogenase subunit 4L"
+                     /protein_id="XYE63798.1"
+                     /translation="MVMTIVFSSFLIAIVGIIVNRTSLILILMSLELMLLSVSILLVV
+                     SSGVVDLIDGQLLVVSILTVAACESAMGLAIMVTYYRITGHIAIKMINMLRG"
+     gene            1271..2263
+                     /gene="ND1"
+     CDS             1271..2263
+                     /gene="ND1"
+                     /codon_start=1
+                     /transl_table=4
+                     /product="NADH dehydrogenase subunit 1"
+                     /protein_id="XYE63799.1"
+                     /translation="MVLLSYLIVWIIKWLSLIVPVLISVAYLTLAERKIIGYIQTRKG
+                     PNVVGVFGLLQPLADGLKLFSKESVIPSQSELILYFFSPVVALFLALGAWSIVPIGSR
+                     SLISDIDLAILILLAISSISVYAILMSGWSSHSKYSFIGSIRAAAQMISYEVSMGLII
+                     ISVVVCVGSFSLVEVVKCQSNTGLLLWALWPAFLMFFVSSLAETNRAPFDLTEGESEL
+                     VSGFNVEYASMSFALFFLAEYSHIILSCVIVTILFLGGWWFPIKLWGLGSSFIIAVKS
+                     VPLIVLFVWVRASYPRIRYDQLMALLWKTYLPGSISLVCLVSGILWGINSLPVF"
+     gene            2263..3711
+                     /gene="ND4"
+     CDS             2263..3711
+                     /gene="ND4"
+                     /codon_start=1
+                     /transl_table=4
+                     /product="NADH dehydrogenase subunit 4"
+                     /protein_id="XYE63800.1"
+                     /translation="MLMVCIIFPLLAILRVSSIPSTSPEKLWSSSLRFSTFSFVLVAL
+                     LWSSQGWSFIGKPVCFSLVEPLLNALPLGPLEAISLEIDSLSCSLIVLSYFLIPLCII
+                     ISKDSIKVLIKEFCIILFLTEIILGVVFSVSDLILFYIFFEGTLIPLFIIIGVWGSRE
+                     EKIKAAFYFFIFTLVGSLFMLLSIFKIYSLTGVSSLSTLSSLSIPAEWELWIASGLVL
+                     GLAIKVPMFPAHIWLPQAHVEAPVAGSVLLAGIMLKLGGYGLIKFCWGIVPVGMSSLS
+                     PLLITVSVLGVLYGGLLTCRQSDMKRLIAYSSVAHMGIVTASIFNEDLISRLGGIFMM
+                     LAHGVVSSSLFIAVTFLYSRSGSRLIRFHRGVAAGMPLFCSAFIILNLANMALPLSSN
+                     FIAEFISIVGVFREHPLITVLLASGVVISAVYSLLLVNRVCFGSPNKFLISVRDTNRL
+                     EFITLVIFLIPAYQLGIFPSWVLNQLQSSSFF"
+ORIGIN      
+        1 gtgaaaattt gcgcgggggg gtatcgacta aatgaacatc atcttttatc ccttaattca
+       61 agtaagaact cctcagagag ttagtataat gagcgctcta atcagtgcgt tagttttatt
+      121 agtctcttca actatggtca ttactagttt taatcccgtt tatggggttg tttgattagt
+      181 gatttctttc gtttcggggg ctagtctttt ttggcaattt ggtgctcaat ttttagccct
+      241 tctttttata gttgtttatg ttggtgctat agcagttcta tttttatttg ttattatgat
+      301 gcttcctact tctttaaggc ctctaagagt tgatttaact aggttcattt tggttttatt
+      361 tgttatccct attgtggttc ttagtggggg agtaggggtt tatgatttag gtttagggga
+      421 gataggtgat tttggttctt gggaagtttt agctaagagc cctgtttcct ctatttcttc
+      481 tctattttat ggtagcttca actcttgttt tatgttttgt ggatttgtcc ttttatcttc
+      541 actaattggt gctttggtta ttaccttaga gaaggggttt acgcctattg gaaagagaca
+      601 aaacttattt cagcagcatt ctaggtagtg gaggtctata ttttgattgt ttttttatta
+      661 ttaagctttg ttatttcttt aattataggg gttgctgctt gagtgctgtc tgacaggtcc
+      721 ccagataaag agaaactatc cccctacgag tgtggatttg acccttttgg tcagccaggt
+      781 catcctattt ctattaagtt ttttcttgta gccattttat ttcttatatt tgatttggag
+      841 gtggttcttt tacttccttg agcagtttct tttggtcagt gtactctttt ttctcagggg
+      901 tttgtttggg tgtttttatt tctcttagta ttagggttag tatatgagtg ggtctctgga
+      961 ggacttgaat gagaatagat ggttatgact attgtttttt cctctttttt aatagctatt
+     1021 gtaggaatta ttgttaatag aacaagcctg attttaattt taatgagttt agagttgatg
+     1081 cttctctctg ttagtatttt gttagtggtt tcttctgggg ttgtggatct aatagatggt
+     1141 cagcttttag ttgtttctat cttaacggta gctgcttgtg agtctgcgat gggtttagcc
+     1201 ataatggtta cttactatag aataactggc catatagcaa taaaaatgat aaacatgctt
+     1261 agagggtaat atggtattgt tgtcttatct aattgtctga ataattaagt ggctttcttt
+     1321 aattgtccct gttcttatat ctgttgctta tctaacgcta gctgagagaa aaataattgg
+     1381 ttatattcag actaggaagg gccccaatgt cgtgggggtt tttggcttgt tacagccttt
+     1441 ggccgatgga ttaaagcttt ttagtaaaga gagtgtaatt ccctcgcagt ctgagttaat
+     1501 attatatttc ttttccccgg tggttgcttt gtttttggca ttaggggctt gaagtatagt
+     1561 tcctataggg agtaggtctt tgatttctga tatagacctg gctattttaa ttttacttgc
+     1621 tatatcttct ataagtgttt atgctatatt aatgtccggg tggtcgagtc actctaaata
+     1681 ctcgtttata gggtctataa gagccgctgc tcagatgatt agttacgagg tttctatggg
+     1741 gttgataata atttctgtag ttgtgtgtgt agggtctttc agtttagttg aagtagttaa
+     1801 gtgtcagtca aatactggtt tacttctgtg ggccctatgg cctgcttttt taatgttttt
+     1861 tgtttcttct ctagcagaaa ccaatagggc tccctttgat ttaacagaag gagaatcaga
+     1921 attagtctct ggatttaatg tagaatatgc ctctatgtcg ttcgccttgt tttttctggc
+     1981 cgagtatagc catattatat tatcttgtgt gattgttact attttgtttt tggggggttg
+     2041 atgattccct ataaaattat ggggtttggg aagtagtttt ataattgctg tcaagtctgt
+     2101 tcctctaatt gttttatttg tgtgggtgag agcttcttac cctagaataa ggtacgacca
+     2161 gctaatggca ctcttgtgaa aaacatatct tcctggaagt atatctttgg tttgtctggt
+     2221 aagtggtata ctatgaggaa ttaattcttt acctgtgttt taatgttgat ggtttgtatt
+     2281 atttttccct tattagctat tttgagggtt tcttctattc ctagtacctc tccagaaaaa
+     2341 ctttggtctt cttcattaag gttttctacc ttttcatttg ttttggttgc ccttttgtga
+     2401 tcttctcaag gctggtcatt tatagggaag cccgtatgtt tttcgcttgt agagccctta
+     2461 cttaatgctt tgccattagg tccccttgaa gccataagtc tggaaatcga ttctctttct
+     2521 tgctcactca ttgttttatc atatttttta atccccttgt gtattattat tagtaaggat
+     2581 tctattaaag tattaataaa agaattttgc ataattttgt ttctaacaga aataattctt
+     2641 ggggtggtgt tctcagtatc agatttgatc ttattttaca ttttcttcga ggggacacta
+     2701 atacccttgt ttattattat aggagtctga ggctctagag aagaaaaaat aaaggcagcc
+     2761 ttctacttct ttatatttac attggtgggg tctttattta tgctattatc gatatttaag
+     2821 atttattctc tcactggggt gagcagccta tcaaccctca gttccctaag tattccagcc
+     2881 gagtgagaac tgtggattgc gtcaggcttg gtattaggtc tagcaataaa ggttccaatg
+     2941 tttccagcac acatttggct cccacaagcc catgttgaag ctccagttgc tggatcagtc
+     3001 cttctagctg gtataatgtt aaaactaggt gggtatggtt taataaagtt ctgttgggga
+     3061 attgtacccg taggtatgtc atctctaagc ccccttctta ttacagtaag tgtattaggg
+     3121 gttttatatg gtggcttact gacctgcaga cagagtgata tgaaaagatt aatagcttat
+     3181 tcatcagttg ctcatatggg gatagtgacc gcttccatat ttaatgaaga cctaatatca
+     3241 agattagggg gaatatttat gatgttagca cacggggtag taagctcttc tctgtttatt
+     3301 gctgtcactt ttctatactc acgctcagga agtagattaa ttaggtttca taggggagta
+     3361 gctgcaggga tgcctttatt ttgctcagcg tttataatcc tgaacttagc aaacatggca
+     3421 ctccccctaa gttcaaactt tatcgcagaa tttataagta tagtgggggt cttcagagaa
+     3481 caccccctaa taacagtgtt attggcgtct ggcgttgtaa tatcagcagt ttattctctt
+     3541 ctcttagtaa acagagtatg tttcgggtcc ccgaataagt tcttgatatc agtaagagac
+     3601 actaacagat tagaatttat tactttagtt attttcctaa ttccggccta tcagctggga
+     3661 atatttccct catgggtatt aaatcagcta cagtcctctt ctttcttcta gtggttaata
+     3721 ttacttacta atagagctcc tctcgtgata gcgggaggag ttcttacttg aattaaggga
+     3781 taaaagatga
+//
+
+LOCUS       PV987728                1568 bp    DNA     linear   INV 05-FEB-2026
+DEFINITION  Morbakka virulenta chromosome 7 mitochondrion, partial sequence.
+ACCESSION   PV987728
+VERSION     PV987728.2
+KEYWORDS    .
+SOURCE      mitochondrion Morbakka virulenta
+  ORGANISM  Morbakka virulenta
+            Eukaryota; Metazoa; Cnidaria; Cubozoa; Carybdeida; Carukiidae;
+            Morbakka.
+REFERENCE   1  (bases 1 to 1568)
+  AUTHORS   Tian,J., Zhou,K. and Zheng,P.
+  TITLE     The Fragmented Mitochondrial Genome of Morbakka virulenta
+            (Cnidaria: Cubozoa: Carybdeida)
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 1568)
+  AUTHORS   Tian,J., Zhou,K. and Zheng,P.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (22-JUL-2025) College of Geography and Oceanography,
+            Minjiang University, No. 200, xiyuangong Road, Fuzhou, Fujian
+            350108, China
+COMMENT     On Feb 5, 2026 this sequence version replaced PV987728.1.
+            
+            ##Assembly-Data-START##
+            Assembly Method       :: SPAdes v. v3.15.4; Getorganelle v.
+                                     v1.7.7.1; NOVOPlasty v. v4.3.1
+            Sequencing Technology :: Illumina
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..1568
+                     /organism="Morbakka virulenta"
+                     /organelle="mitochondrion"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="MJU-CUB-MVDNA"
+                     /db_xref="taxon:686327"
+                     /chromosome="7"
+                     /geo_loc_name="China"
+                     /lat_lon="26.36 N 119.95 E"
+                     /collection_date="22-Mar-2023"
+                     /collected_by="Konglin Zhou"
+     gene            46..354
+                     /gene="orf314"
+     CDS             46..354
+                     /gene="orf314"
+                     /codon_start=1
+                     /transl_table=4
+                     /product="hypothetical protein"
+                     /protein_id="XYE63802.2"
+                     /translation="MSALISALVLFRLDSQLNEEILGLFLRRFLSDLNNQRYRCIVSI
+                     EDGDGRFFSLGPSFFVSPKSIECSYLISSIFSFYEKLLSNYSFNPILRQITIKYEIIN
+                     "
+     gene            338..>1568
+                     /gene="dnaB"
+     CDS             338..>1568
+                     /gene="dnaB"
+                     /codon_start=1
+                     /transl_table=4
+                     /product="replication helicase subunit"
+                     /protein_id="XYE63801.1"
+                     /translation="MKLLIKPSVRDLFWQGVEPGGFVSFVEVVDSGSNWSWFIRVRKG
+                     GYFPLKKILSLINKKLPYVKEAEGCIPIGKKLFFIKAEYSSVNKSPPGYPYNRKPAYF
+                     KSTQHVLSSEISLNLKQSYWGDLVSIGANRAKKVYAYDINSLYPFSSLNRLPLKFEGW
+                     DYSKDCWDCFGFVEIQVPKSWFPLVKSIKLQEGNRVMVFSEELKSILEDYPFVKPLRA
+                     MRFSSVINSDINFILNSFYLRKENHTSYNRLKLILNYWYGRLSYDAGSIIDLSKTGLI
+                     WAIAITSYSRMLLRVVKKRMNCKILYSDIDSLFINKTMPSHLLGEGIGLWKNLLKDKN
+                     WSPAEDHKYWIDEAIWASPKCYKIRTNLVNQGKRGIINKSWSDLRALVKRGNSSGTLV
+                     RKEKDTRMHWVSSIPINP"
+ORIGIN      
+        1 ttttatccct taattcaagt aagaactcct cagagagtta gtataatgag cgctctaatc
+       61 agtgcgttag ttttatttag gttggacagc cagctcaatg aggaaatatt agggttgttt
+      121 ttgagaaggt ttttaagtga ccttaataac caaagatata ggtgtattgt gtctatagaa
+      181 gatggggatg ggaggttttt ttcactgggt ccctcttttt ttgtttcccc taaatcaata
+      241 gaatgcagct atttgatctc ttctattttt tctttttatg agaagcttct ttctaattat
+      301 tcgtttaatc ctatcctgag gcagattact ataaaatatg aaattattaa ttaagccttc
+      361 agtgagggat ttattttggc agggggtaga gccggggggt ttcgtatcct ttgtagaagt
+      421 ggtggattcg ggttctaatt ggtcttggtt tattagggtt agaaaagggg gctattttcc
+      481 cctgaagaaa atactctctc ttataaacaa gaagctcccc tatgtaaagg aagcagaggg
+      541 ttgtatcccg attgggaaaa aactgttttt tataaaagct gaatattcct ccgtgaataa
+      601 gtccccccca ggttacccct ataacagaaa acctgcttat ttcaagtcta ctcaacatgt
+      661 gttatcttcg gagatttctc ttaatttgaa gcaatcttat tggggagact tggtctctat
+      721 aggggcaaac cgagctaaaa aagtatatgc gtatgatatt aattcactat atccatttag
+      781 tagtttaaac aggctccccc ttaaattcga ggggtgagat tactcaaaag actgctgaga
+      841 ttgctttggt tttgtagaaa ttcaggtacc taagagctga tttccgttag ttaaaagtat
+      901 taaattacaa gagggcaaca gggttatggt tttttctgaa gaattaaaaa gtatactgga
+      961 ggattatccc tttgtaaaac ccttaagagc aatgaggttt tcttctgtta ttaatagcga
+     1021 tataaatttt atcctgaact ctttctattt gagaaaagaa aatcatacaa gctataaccg
+     1081 attgaaactt attttaaact actgatacgg taggttaagt tatgatgcgg gttcaataat
+     1141 agatctatca aaaacagggc ttatttgggc tatagcaatt acttcttact caagaatgct
+     1201 cctaagagtt gttaaaaaaa ggatgaactg taagatctta tactctgata tagatagcct
+     1261 atttattaat aaaacgatgc cttctcactt actgggggaa ggaatagggc tatgaaaaaa
+     1321 cctactaaaa gacaaaaact gatctcctgc ggaagaccac aaatattgga tagatgaggc
+     1381 tatatgagcc tctcctaagt gctataaaat aagaactaat cttgttaacc aaggaaaaag
+     1441 gggaataata aacaagtcgt ggtctgatct aagggcgttg gtgaaaagag ggaatagttc
+     1501 aggtacttta gtacgaaagg aaaaagatac tagaatgcac tgagtaagca gcattcctat
+     1561 taatcctt
+//
+
+LOCUS       PV987729                2083 bp    DNA     linear   INV 05-FEB-2026
+DEFINITION  Morbakka virulenta chromosome 8 mitochondrion, complete sequence.
+ACCESSION   PV987729
+VERSION     PV987729.2
+KEYWORDS    .
+SOURCE      mitochondrion Morbakka virulenta
+  ORGANISM  Morbakka virulenta
+            Eukaryota; Metazoa; Cnidaria; Cubozoa; Carybdeida; Carukiidae;
+            Morbakka.
+REFERENCE   1  (bases 1 to 2083)
+  AUTHORS   Tian,J., Zhou,K. and Zheng,P.
+  TITLE     The Fragmented Mitochondrial Genome of Morbakka virulenta
+            (Cnidaria: Cubozoa: Carybdeida)
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 2083)
+  AUTHORS   Tian,J., Zhou,K. and Zheng,P.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (22-JUL-2025) College of Geography and Oceanography,
+            Minjiang University, No. 200, xiyuangong Road, Fuzhou, Fujian
+            350108, China
+COMMENT     On Feb 5, 2026 this sequence version replaced PV987729.1.
+            
+            ##Assembly-Data-START##
+            Assembly Method       :: SPAdes v. v3.15.4; Getorganelle v.
+                                     v1.7.7.1; NOVOPlasty v. v4.3.1
+            Sequencing Technology :: Illumina
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..2083
+                     /organism="Morbakka virulenta"
+                     /organelle="mitochondrion"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="MJU-CUB-MVDNA"
+                     /db_xref="taxon:686327"
+                     /chromosome="8"
+                     /geo_loc_name="China"
+                     /lat_lon="26.36 N 119.95 E"
+                     /collection_date="22-Mar-2023"
+                     /collected_by="Konglin Zhou"
+     gene            1327..1989
+                     /gene="CYTB"
+     CDS             1327..1989
+                     /gene="CYTB"
+                     /codon_start=1
+                     /transl_table=4
+                     /product="cytochrome b"
+                     /protein_id="XYE63803.1"
+                     /translation="MFIFTFIYIVVLNISWNNLFPFVLAALVVVHLISLHERGSNNPT
+                     GLRSDIDKLPFHIYFSAKDVFGFVALGVLLAGVVYFAPNVLNDPENFISANPLVTPKH
+                     IQPEWYFLFAYAILRSIPNKLGGVVAMVASIAVLFLMPILHTSKIRNLTFKPIGKVMY
+                     WVFCANFILLTWIGSQPVEDPFIMVGQISGLLYFLYFLVIIPTIGVLEDRLLLERKQV
+                     VT"
+ORIGIN      
+        1 acacacacac actctctctc tctctctctc tctctctctc tctctctctc tctctctctc
+       61 tctctctctc tctctcactc actctagcca ttggctgtct taaaaagctg atggttttgt
+      121 tttccctgta aaaggaagtt tcaatattat acttattcta gctgtacacg atatcttgag
+      181 acgtagtagt aaaagcagat cactgctact tttattcttt atttaacttt gttgtctctt
+      241 gctcaggtcg caagtagaag aaaattcatg acaaagttgt caaaaagtcc atttctattg
+      301 cctactgaaa ttttgaaaac cgttttgtgt ggttttaacg gttattaaaa acccaaactt
+      361 ttctttaatt tcatgaatgt ttcatgcgtt tgataataca attctccaaa ttacttacgg
+      421 cccacatctt caagttggtt ttcttcacaa attatgttac accaaaacgg aaacatggcc
+      481 gtacaaatca atcagccgct aataccactc agtttttaca actttttcca ttctgtgaac
+      541 atttagcagc atttacattt tatgcaaaga aaaatactga gcaacagtag actgtgatac
+      601 ctccacataa aaacatactg acgttgggac caaaggtact gttcaaagtg gctcatttcg
+      661 aagacacctt catttttaac aacggaatgc caaaaccttt gaaatgggag taaggtcgac
+      721 aaaagaaatt ggtactgctc gtaacaagtg tgccagctaa tttccttatt ttctatttgt
+      781 aaacatatac caccagtttt aagaccattt ccaaaacctg tcaattttaa tggggttttt
+      841 tttctctgta ggataaaagt actcctgttt ttggttcatc aataacaaat gatatatacc
+      901 tcacgatttt tcgaacatac atatcttttt ctgataaaac taaagtgtac ttctacccaa
+      961 atgaaaattt aacaaatatt acaaacaaat aatcaaaagt tgcagaatat cctcctggga
+     1021 tttttttttg cttgttcaag gtttctaatt aacgatgaca ttaatattac agacgtgcta
+     1081 gaatattcag ccgtagtcta tctaatctaa tctaatctct atagtaaact tatcaccaga
+     1141 tttgctgaat tactgccgac ttataaatca tcagttttga ttttcggtgg tcttggcgtt
+     1201 atttattgct cgtgtagcat acgactttag acataagtag ccgtcaaaaa ttattgttca
+     1261 tacactcagt agtttggaac attactaaaa caaccaactc ctttaaggta ttatggcctg
+     1321 tttcagatat tcatttttac atttatttac atagtggttt tgaatattag ctgaaataac
+     1381 ttatttcctt ttgtcctagc cgctttggtt gttgttcacc taatcagctt acacgagaga
+     1441 ggttccaata atcccactgg tttaagatct gatatagata agctaccttt tcacatttat
+     1501 ttctctgcta aagatgtatt tgggtttgtt gccttagggg ttcttttagc tggggtggtc
+     1561 tactttgccc ccaatgtatt aaatgatccc gaaaacttca tctcagcaaa tccattagta
+     1621 acacctaaac acatacaacc tgaatgatac tttctatttg cttatgcaat tctaagatct
+     1681 atccctaaca aattgggggg tgtggtagct atggtagcaa gcatagccgt attattcctc
+     1741 atgcctattc ttcacactag caaaataagg aacttaacat tcaaacccat aggaaaggtt
+     1801 atgtattgag tgttttgtgc taactttatt cttttgactt gaataggttc tcaacctgta
+     1861 gaagacccat ttattatggt gggacagatc tccggacttt tgtattttct ttatttcctg
+     1921 gtaatcattc ctaccatagg ggtgttggaa gaccgacttc tcctagagag aaagcaagtc
+     1981 gtaacatagt gagagtaggg gaacctgttc ttgataatat tacttactaa tagagctcct
+     2041 ctcgtgatag cgggaggagt tcttacttga attaagggat aaa
+//
+

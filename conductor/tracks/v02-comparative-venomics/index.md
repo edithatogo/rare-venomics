@@ -3,8 +3,12 @@
 The owner authorised this third scientific stream on 29 November 2026. The
 source-feasibility assessment and bounded metadata replay are
 [accepted and archived](../../archive/v02_source_feasibility_20261129/index.md).
-The V02 scientific parent remains open. Animal evidence, clinical associations
-and scientific analyses have not been admitted.
+The V02 scientific parent remains open. The selected 14-animal descriptive
+comparison and its contribution to the same single 14-pair clinical pilot have
+executed and reached immutable publication; see the
+[complete first results](../../../research/releases/2026-12-11-venomics-first-results/N2.md).
+Other animal comparisons retain their source-specific replication and
+measurement requirements.
 
 - [Scientific scope, evidence distinctions and candidate sources](spec.md)
 - [Execution plan and first-study decision](plan.md)
@@ -30,3 +34,9 @@ The [independent-stream acquisition package](../../../research/qualification/ven
 records exact new originals, rights, unresolved sources and publication evidence.
 Use `V02.animal_n1_admission` / `V02.animal_results` for the independent route;
 the existing `V02.results` remains the jointly owned clinical endpoint.
+
+The [additional source curation](../../../research/qualification/venomics-curation-2026-12-11/v02/README.md)
+maps five individually named reference snakes and their nested technical assays,
+and clarifies Morbakka pools and Chironex source reuse. The newly acquired Comet
+search files are not an accepted protein-abundance matrix. These five animals
+do not add clinical pairs to the existing pilot.

@@ -182,6 +182,18 @@ Recorded status: conditional.
 
 Prerequisites: `T00.context`, `T00.strict_code`.
 
+## `T06.allergy_response_admission`
+
+Recorded status: complete.
+
+Prerequisites: `T00.context`, `T00.hosted_ci`.
+
+## `T06.allergy_response_results`
+
+Recorded status: planned.
+
+Prerequisites: `T06.allergy_response_admission`.
+
 ## `T06.clinical_susceptibility_feasibility`
 
 Recorded status: conditional.

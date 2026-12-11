@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "scope": "Reviewed aggregate-only eAtlas structured qualification; source record and timing limitations retained",
+  "status": "accepted_for_public_preservation_not_yet_published",
+  "protocol_id": "V01-EATLAS-STRUCTURED-QC-2026-12-11-AMENDMENT-1",
+  "protocol_sha256": "b6a8cc3989325e2f29f3f5f5a10a8ec90889518d94a72e0705a566faad12f510",
+  "source_hashes": {
+    "expanded_zip": "0e6964eebcf4afe5296ddf1afdff60a7ea314d11065a71a3f51f40a34b469515",
+    "historical_service_csv": "1434a0b6c68b4295b0787624c30bf3bc7381a31f0a7de916461b1b4d36a26946"
+  },
+  "units": "Source records only; no unique person/event/animal claim",
+  "aggregate": {
+    "expanded_source_records": 1081,
+    "expanded_sting_records": 1013,
+    "expanded_specimen_records": 61,
+    "expanded_salp_records": 7,
+    "historical_service_records": 265,
+    "shared_source_keys": 265,
+    "expanded_additional_source_keys": 816,
+    "shared_records_day_field_differs": 15,
+    "shared_records_time_field_differs": 122,
+    "shared_records_with_day_change_marked_not_exact_in_expanded": 15,
+    "shared_records_blank_historical_clock_became_expanded_zero_clock_marked_not_exact": 117,
+    "expanded_sting_date_precision": {
+      "negative": 421,
+      "blank_unknown": 592
+    },
+    "expanded_sting_time_precision": {
+      "negative": 712,
+      "blank_unknown": 301
+    },
+    "expanded_sting_zero_clock_records": 699,
+    "expanded_sting_zero_clock_and_blank_precision_records": 40
+  },
+  "disclosure_projection": "Aggregate-only; no IDs, individual dates, clock values, coordinates, demographic subgroups, narratives, rare categorical transitions or stable row fingerprints. All selected positive aggregate counts exceed 4. No suppressed-cell derivation attempted.",
+  "interpretation": [
+    "Source-key overlap does not imply value equivalence or independence.",
+    "Blank precision flags remain unknown; zero clocks are not confirmed midnight events.",
+    "Syntactically valid calendar tuples are not proof of exact event timing.",
+    "No event/person deduplication, clinical-effect analysis or scientific admission."
+  ],
+  "original_2017_workbook_recovered": false,
+  "rights": {
+    "license": "CC BY3.0 Australia",
+    "required_accompanying_file": "expanded-accompanying-metadata.txt",
+    "metadata_sha256": "c6faa30126644d587f2a7a9c418b5da67d88389b83a4450c148c2be74954fb0e",
+    "attribution": "Based on or contains data provided by Dr Lisa-ann Gershwin (Australian Marine Stinger Advisory Services) and CSIRO.",
+    "additional_conditions": "Full source acknowledgement/disclaimer, accompanying metadata, privacy and no-direct-marketing conditions must be retained."
+  }
+}

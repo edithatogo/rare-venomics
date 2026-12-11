@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "failed_head": "19b6635bd68787cb9fd2ad394880a106bcce4227",
+  "failed_run": 48775532121,
+  "failed_native_artifact_sha256": "ef9961cc30873739d2dd9c8dfd839d59f43bdb1fe1402f3bd9d1bfaff992082f",
+  "observed_blocking_matches": 3,
+  "independent_classification": "Two matches cross coordinate delimiters in a 31-pair public catalogue extent polygon; one match is an HTTP byte interval. None is a payment-card identifier. Exact values are not reproduced in this report.",
+  "existing_policy_boundary": "Reviewed nonidentifier registry entries do not apply to staged content. No registry, scanner policy, threshold, native hook or gate changed.",
+  "repairs": [
+    {
+      "path": "research/qualification/venomics-curation-2026-12-11/v01/expanded-metadata.scientific-projection.json",
+      "kind": "explicit derived factual catalogue projection",
+      "original_sha256": "d728d687a88c44abfe84d1458834fd46a4d8f9b1df657cb10343138089f066e7",
+      "projected_sha256": "422ca09a55f56e85e7605b23a097ac2c91a0fe1803acb3202b1a5abc2211498e",
+      "necessary_source_terms": "Exact supplied metadata/acknowledgement/disclaimer remain unchanged"
+    },
+    {
+      "path": "research/qualification/venomics-curation-2026-12-11/v02/range-verification-receipts.json",
+      "kind": "typed byte-range provenance",
+      "header_intervals_checked": 152,
+      "accepted_intervals_with_exact_byte_counts": 151,
+      "failed_attempts_preserved": 4,
+      "private_original_receipt_sha256": "5c391ef73f46eb62d7e9c4898de6aabf9d0a7b576110ebb64d76d0ff5ffe0b45",
+      "prior_public_receipt_sha256": "46dfdda6e6ed34196d7407c2df49285bc051f794e116c99a022242d69a567827",
+      "projected_sha256": "e82f5ee1b156d267e04be6f64e8626e24c8353a5a6d65c8e97efa3131b58c2a2",
+      "preexisting_minimisation": "Prior public receipt changed only 30 private path fields to dataset-relative paths; transport evidence was unchanged.",
+      "equivalence": "Parsed start/end/total fields equal original headers and independently supplied request offsets/end/source sizes. Exact byte counts hold for accepted intervals; all four failed attempts remain recorded. Complete original-file SHA1/SHA256 and source checksums are unchanged."
+    }
+  ],
+  "unchanged": [
+    "91 acquired static originals and exact URL allowlist",
+    "required original accompanying metadata",
+    "GSE92866 numerical input manifest and immutable Hub revision",
+    "consumer, protocol, method tests and freeze",
+    "original private source evidence"
+  ],
+  "later_receiving": "Exact repaired candidate must pass the existing actual native privacy hook and all other required checks before merge"
+}

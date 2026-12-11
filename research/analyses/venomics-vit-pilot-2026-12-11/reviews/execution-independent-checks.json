@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/review_sources",
+  "execution": "synthetic_only",
+  "checks": [
+    {
+      "check": "valid_revision_failure_receipt",
+      "passed": true,
+      "consumer_called": false,
+      "sensitive_error_text_retained": false,
+      "return_code": 1
+    },
+    {
+      "check": "invalid_revision_failure_receipt",
+      "passed": true,
+      "consumer_called": false,
+      "sensitive_error_text_retained": false,
+      "return_code": 1
+    },
+    {
+      "check": "symlink_output_rejected_before_read",
+      "passed": true
+    },
+    {
+      "check": "source_receive_failure_receipt",
+      "passed": true,
+      "consumer_called": false,
+      "sensitive_error_text_retained": false,
+      "validated_objects": [
+        "execution.json"
+      ]
+    }
+  ],
+  "file_identities": {
+    "scripts/venomics_vit_run.py": {
+      "sha256": "8c9b70f22a039688afadffec519ba700b838ed701476bb827b331d0e90193945",
+      "bytes": 13998
+    },
+    "scripts/tests/test_venomics_vit_run.py": {
+      "sha256": "a13fd8ade7348b0c5946f7d6b6117edbb1e8e74a8d90bad63a8ee120f1d6ed98",
+      "bytes": 14606
+    },
+    ".github/workflows/venomics-vit-results.yml": {
+      "sha256": "6a746d03585b0dab6e911748617354a1313aea7a72bb24aea20b6a466e51fe6d",
+      "bytes": 2641
+    },
+    "scripts/publisher_strict_gate.py": {
+      "sha256": "e5ec1f66f75efc9989742de69bb7c5d8a904faa4246eed183869a6a8d893295c",
+      "bytes": 8150
+    },
+    "scripts/venomics_first_results.py": {
+      "sha256": "8bf4bae43079689cc9c60a6d9c42c39eb22368caf524853816a672b4a3c1e010",
+      "bytes": 16578
+    },
+    "tools/hf-release/publisher.py": {
+      "sha256": "090fea7cf335b68a042c7aeb127ce7576d5a6d4e2cff7f54a5458bd01018a751",
+      "bytes": 42483
+    },
+    "tools/hf-release/tests/test_publisher.py": {
+      "sha256": "27c959bf3f252669bab030450dbfd32198a983729f62325d402c486f04e9f5d1",
+      "bytes": 42020
+    },
+    "tools/hf-release/pyproject.toml": {
+      "sha256": "e5eb1600387118869f6a60fa19ec3be591acb65d03eb053a3cc0af4dcf8a8c47",
+      "bytes": 499
+    },
+    "tools/hf-release/uv.lock": {
+      "sha256": "eff88a13687236d03614d7c3288b67850b4cd3a560b8a8c2dd89a328c86d996a",
+      "bytes": 252266
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "work_package": "WP-VENOMICS-CURATION-02",
+  "starting_main": "9a2fdc8c91ea3e9e141748a4011129e5a47a37ea",
+  "starting_tree": "94825ccd0636cbe5b6d712db986281f2eb86ff86",
+  "starting_source_fingerprint": "2a7d36ecf6353fe5abefccc86f23239b854a934687f50745f07cbf77420a706f",
+  "prior_package": {
+    "id": "WP-VENOMICS-RESULTS-01",
+    "status": "received",
+    "pull_request": 216,
+    "source_main": "9a2fdc8c91ea3e9e141748a4011129e5a47a37ea",
+    "immutable_results_hub_revision": "818bc2bee80a0619b8d4659830e5cdb9d0ea7e00",
+    "evidence": "previous-results-receiving.json"
+  },
+  "preserved_unrelated_pull_request": {
+    "number": 188,
+    "head": "32f8d927ab91eeae7eec357f9f0e639be29adfa9",
+    "draft": true,
+    "path_count": 7,
+    "all_seven_paths_unchanged_required": true
+  },
+  "baseline": {
+    "status": "43_passed_1_environment_failure",
+    "receipt": "verification-baseline.json",
+    "receipt_sha256": "032991b063dbe931af00ef608cbe5bdcc684f84ed0881e1d0300368b1fd5395d",
+    "failure": "limma-consumer-contract; interrupted initial setup left incomplete checkout of already-pinned source",
+    "repair": "Fetch and detach exact existing limma c08c53943a7acb9c6a1152df8d79e27cffe7199b; no dependency/source/reference/threshold change",
+    "repair_receipt": "reviews/environment-limma-repair.json",
+    "repair_receipt_sha256": "4a26e8c5ce1002519b0f536c5c1d40d875c490f92fef3976b93105115f0a602b",
+    "repair_status": "passed",
+    "scientific_admission": false
+  },
+  "publisher": {
+    "path": "tools/hf-release/publisher.py",
+    "sha256": "6b5ed58dad428184a4a4867ee23fc93fee8edaabdc5704043c6a308ffd1ccbbe",
+    "change": "91 exact source URL additions only; unchanged download/upload/authentication/validation logic",
+    "review": "reviews/publisher-extension-review.json",
+    "operational_verifier": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+    "historical_baseline_and_first_results_freeze": "unchanged",
+    "historical_replay_consequence": "Old first-results freeze correctly rejects changed current publisher whole-file identity. Reproduce old analysis at its retained immutable source revision; new VIT freeze independently pins new implementation."
+  },
+  "source_and_science": {
+    "static_original_count": 91,
+    "static_original_bytes": 408300158,
+    "eAtlas_event_rows_public": false,
+    "person_labelled_derived_results_public": false,
+    "animal_reference_runs_are_clinical_pairs": false,
+    "new_VIT_effects_executed_at_preparation": false,
+    "VIT_fresh_N1_and_independent_review_required_before_effects": true,
+    "old_results_changed": false,
+    "manifest_sha256": "14b337ebf4e2e3c37154d72543a2135805eccc051a8efe6c0d5c662e7d52fbb9"
+  },
+  "delivery": {
+    "source_release": "research/releases/2026-12-11-venomics-curation/manifest.json",
+    "new_analysis": "research/analyses/venomics-vit-pilot-2026-12-11",
+    "route": "Existing protected PR and exact app-bound CI, installed native-hook replay, trusted-main source publisher and fixed read-only VIT workflow; complete N2 and result release follow actual execution",
+    "status": "source_repair_independently_accepted_pending_repaired_head_native_receiving",
+    "receiving_evidence_location": "Existing substantive PR body and actual CI artifacts; later canonical closure belongs to a substantive increment, not a receipt-only PR",
+    "pull_request": 217
+  },
+  "no_external_communications": true,
+  "no_paid_compute": true,
+  "candidate_verification": {
+    "receipt": "verification-after.json",
+    "status": "passed",
+    "checks": 44,
+    "source_fingerprint": "0a5c94f33702fc2768299fd5fd2ee6289d68d163eb4b97fc66a6151947f8ac3c",
+    "scope": "Exact code/source selection at verification; later final review receipt packaging and immutable freeze require hosted exact-tree replay. No code changed after this run."
+  },
+  "source_release_review": {
+    "path": "reviews/source-release-review.json",
+    "decision": "accepted_for_exact_source_release",
+    "sha256": "03d328277c00fccc8d8d6e919e6c823cb28b369ce79572f97afbb46b0978d57e",
+    "manifest_sha256": "faa829284cdb8ebf827429e869d35812d21d3281f16abe10f5196c7fbba79770",
+    "declared_objects": 164,
+    "declared_bytes": 411526609,
+    "status": "historical_initial_manifest_acceptance_preserved"
+  },
+  "vit_freeze": {
+    "path": "research/analyses/venomics-vit-pilot-2026-12-11/freeze.json",
+    "sha256": "24b6b45d3a0c50900d7d7f538e2466d37ce5129664a3458d262bdedf61f4c016",
+    "n1_revision": "de6fec78eaeb24da8d2e4dc916df235b82d74ff3",
+    "protocol_sha256": "d4fc5acc031f62c3a8b6831634b70db156bc9ea3e1f1085e741d472f3af95d0a",
+    "decision": "scientifically_and_numerically_accepted_before_execution",
+    "effects_executed": false
+  },
+  "source_release_repair_review": {
+    "path": "reviews/source-release-repair-review.json",
+    "sha256": "a391aebcb5460a8e006ae16bc2a132ea3f2f4d694fc6df3df58f343a55b48492",
+    "decision": "accepted_for_exact_repaired_source_release_pending_native_receiving_gates",
+    "manifest_sha256": "14b337ebf4e2e3c37154d72543a2135805eccc051a8efe6c0d5c662e7d52fbb9",
+    "declared_objects": 164,
+    "declared_bytes": 411489657
+  },
+  "privacy_repair": {
+    "actual_initial_failed_run": 48775532121,
+    "initial_head": "19b6635bd68787cb9fd2ad394880a106bcce4227",
+    "failure_evidence": "reviews/source-release-privacy-block-review.json",
+    "repair": "Derived scientific catalogue projection and lossless typed HTTP byte intervals; no scanner policy, registry, hook, threshold or CI change",
+    "repair_evidence": "reviews/source-release-privacy-repair.json",
+    "full_native_receiving_status": "pending",
+    "frozen_analysis_inputs_and_method_unchanged": true
+  }
+}

@@ -1,0 +1,753 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/review_sources",
+  "selected_originals": 60,
+  "cel_count": 59,
+  "cel_bytes": 117520824,
+  "zip_bytes": 2199496,
+  "all_sha256_and_length_pass": true,
+  "all_cel_gzip_crc_and_calvin_magic_pass": true,
+  "cel_urls_match_exact_original_sample_metadata": true,
+  "sample_metadata_identity": {
+    "sha256": "2ec3626d975975a17c5547a4cc6367f18d639384c5cae0e1bb1a7aeace3e310f",
+    "bytes": 214988
+  },
+  "supplement_crc_pass": true,
+  "supplement_members": [
+    "Supplementary Figure S1.jpg",
+    "Supplementary_Table-S1_Mouse_Fibrosis_V2_Panel.xlsx",
+    "Supplementary_Table-S2-Raw Counts-Log2 Normalized Counts.xlsx",
+    "Supplementary_Table-S3 - Differential Analysis.xlsx",
+    "Supplementary_Table-S4-GSA-Pathway-Analysis.xlsx"
+  ],
+  "article_identity": {
+    "sha256": "6d90f8726e6a9b71e05443b2b7227bc22a7965efadce48148ef46f7af6a40cf3",
+    "bytes": 136942
+  },
+  "article_licenses": [
+    {
+      "attributes": {},
+      "text": "Licensee MDPI, Basel, Switzerland. This article is an open access article distributed under the terms and conditions of the Creative Commons Attribution (CC BY) license (https://creativecommons.org/licenses/by/4.0/)."
+    }
+  ],
+  "objects": [
+    {
+      "name": "articles/biomolecules-14-00278-s001-publisher.zip",
+      "url": "https://mdpi-res.com/d_attachment/biomolecules/biomolecules-14-00278/article_deploy/biomolecules-14-00278-s001.zip",
+      "bytes": 2199496,
+      "sha256": "8f8cc4e680f237e63a07ad221b4a38082e15a008fe5ff1f4b7db809e3a76b9bb",
+      "rights": "CC BY 4.0 per PMC10967929 article licence"
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438963_RS-361_0002.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438963/suppl/GSM2438963_RS-361_0002.CEL.gz",
+      "bytes": 2075773,
+      "sha256": "04d37af2f31cc742c23183fc3907b77a106b97822d12dd57bbccf64f2a783709",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438964_RS-361_0003.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438964/suppl/GSM2438964_RS-361_0003.CEL.gz",
+      "bytes": 2066031,
+      "sha256": "913b678a6a4392f8d519fe30ade25b72d76de3c6c0a01a8ae9acde0553b6835f",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438965_RS-361_0004.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438965/suppl/GSM2438965_RS-361_0004.CEL.gz",
+      "bytes": 2074680,
+      "sha256": "80a478f81e3d4b36de9f72f3f8a8769f3b2f9cc2b0ab438e67c1d068a8927dbb",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438966_RS-361_0005.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438966/suppl/GSM2438966_RS-361_0005.CEL.gz",
+      "bytes": 2113718,
+      "sha256": "c84d8f24d9b019f98e14ae5924c6ca0acf0be8ebeb9f36555ba43cc27f0e1772",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438967_RS-361_0006.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438967/suppl/GSM2438967_RS-361_0006.CEL.gz",
+      "bytes": 2157265,
+      "sha256": "9d036e7d328dc42beee81bd0a980b5d8f7204ecb248fca18f38f98312471be54",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438968_RS-361_0007.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438968/suppl/GSM2438968_RS-361_0007.CEL.gz",
+      "bytes": 2069357,
+      "sha256": "d1ecaefe5d589e5eeb33d8a8b44fa095eb79712f7979655d444d589b9c697b4d",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438969_RS-361_0008.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438969/suppl/GSM2438969_RS-361_0008.CEL.gz",
+      "bytes": 2053484,
+      "sha256": "2c0e1dae0edbe3ae0ee4747d934645d1105156e63bc23b612ac36de145092295",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438970_RS-361_0010.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438970/suppl/GSM2438970_RS-361_0010.CEL.gz",
+      "bytes": 2092122,
+      "sha256": "33c7916225199663eaa61946ebc30affe4b538002bc221266b8dc8153ba65637",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438971_RS-361_0011.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438971/suppl/GSM2438971_RS-361_0011.CEL.gz",
+      "bytes": 2031147,
+      "sha256": "5639b911397674e88a2f2b96c2b649d21038ec1858bdb4c47490341294cf34ec",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438972_RS-361_0012.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438972/suppl/GSM2438972_RS-361_0012.CEL.gz",
+      "bytes": 2092132,
+      "sha256": "bdd089ead244519ab0032b8e1cffc252e134ecc4ff66456e345b1d17cec4ca13",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438973_RS-361_0013.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438973/suppl/GSM2438973_RS-361_0013.CEL.gz",
+      "bytes": 2060154,
+      "sha256": "6f1a29b5debc4c39708239846697ce58fef757dc8fa426b9d3a4ec68a9e2a626",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438974_RS-361_0014.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438974/suppl/GSM2438974_RS-361_0014.CEL.gz",
+      "bytes": 2109583,
+      "sha256": "a71de2f16b7fdca3957122dded46bdfac94cc075f736dfc1295e42af53e171eb",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438975_RS-361_0015.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438975/suppl/GSM2438975_RS-361_0015.CEL.gz",
+      "bytes": 2009207,
+      "sha256": "d7d58f5ee6b1cf500198fec62afe8217b33db1da4cb95f470e5859a6fa821d79",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438976_RS-361_0016.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438976/suppl/GSM2438976_RS-361_0016.CEL.gz",
+      "bytes": 2121952,
+      "sha256": "97d182f7c03015c9f3458a917e05b2bfc6a3602fe4cf6a14f7059466ddb09d6e",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438977_RS-361_0017.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438977/suppl/GSM2438977_RS-361_0017.CEL.gz",
+      "bytes": 2053427,
+      "sha256": "36245b2d00d3b1e7907aa1652c32eea41131fe66c5b03c331ce6817fe0717bd2",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438978_RS-361_0018.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438978/suppl/GSM2438978_RS-361_0018.CEL.gz",
+      "bytes": 2003051,
+      "sha256": "6e09a3a01d536ccfd9c220f88014605eba0ef6221bc5cbb9d2aef861c2e889c3",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438979_RS-361_0019.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438979/suppl/GSM2438979_RS-361_0019.CEL.gz",
+      "bytes": 2061360,
+      "sha256": "244b1eca63ce956f4587f38f42b25b52e16475addf3142f013dcce01fbc4dbe1",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438980_RS-361_0020.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438980/suppl/GSM2438980_RS-361_0020.CEL.gz",
+      "bytes": 2063221,
+      "sha256": "0b1057790dfff8bdad8e140a2ffad85b8b3c711981a7d610e76ea2dc63d0774d",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438981_RS-361_0021.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438981/suppl/GSM2438981_RS-361_0021.CEL.gz",
+      "bytes": 2105601,
+      "sha256": "e2e7b29c1e4ee64c5cb729edd33f2881951317d8e6899c51e40f0c28117df6f7",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438982_RS-361_0022.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438982/suppl/GSM2438982_RS-361_0022.CEL.gz",
+      "bytes": 2092591,
+      "sha256": "5f6584b039cba3158be4dde987d4a92e7b5d91948ce312e8a52218b9e1cdd178",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438983_RS-361_0023.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438983/suppl/GSM2438983_RS-361_0023.CEL.gz",
+      "bytes": 2044480,
+      "sha256": "090544041c3f03cf6f161584dbf88e58a292ab5eba8c8f19f813b5e037667b1d",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438984_RS-361_0024.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438984/suppl/GSM2438984_RS-361_0024.CEL.gz",
+      "bytes": 2145462,
+      "sha256": "98e3ebf627c392bcd7cbd73877355c2aadb03d45daa2f1619b66ce5bfa0f0b17",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438985_RS-361_0025.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438985/suppl/GSM2438985_RS-361_0025.CEL.gz",
+      "bytes": 2122532,
+      "sha256": "d1c55ae0e9fa8ca61699a97b903e5e28ca0170f47b98e60b65ebae5a3fa851d5",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438986_RS-361_0026.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438986/suppl/GSM2438986_RS-361_0026.CEL.gz",
+      "bytes": 2114893,
+      "sha256": "814c67051b0a8d07a8802b325a19ca189ef0434f0cdc98aaa01ead64f7fe96c7",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438987_RS-361_0027.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438987/suppl/GSM2438987_RS-361_0027.CEL.gz",
+      "bytes": 2063313,
+      "sha256": "23a65be2bd7c9dd3f9f19be011a743dc1b5ff9e5e73d093089bb41856d37b376",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438988_RS-361_0028.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438988/suppl/GSM2438988_RS-361_0028.CEL.gz",
+      "bytes": 2082149,
+      "sha256": "862924c09918b275a2aac248d14a25c855466e38eaf527ac6b7daf17088a16d4",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438989_RS-361_0029.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438989/suppl/GSM2438989_RS-361_0029.CEL.gz",
+      "bytes": 2130924,
+      "sha256": "768facee62a02f51d10d4ccf666a510504f5d375df1f5ef4336fa259b366b33f",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438991_RS-361_0031.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438991/suppl/GSM2438991_RS-361_0031.CEL.gz",
+      "bytes": 2116976,
+      "sha256": "57e1ddbf3488925f51db883e3f0e72cb3aeb89833a69441628ffe75fc9a0aa6b",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438992_RS-361_0032.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438992/suppl/GSM2438992_RS-361_0032.CEL.gz",
+      "bytes": 2110552,
+      "sha256": "22ea66d54cf30d3ded89f6bc97c79ebc02eb0327cc096f3528bc249d7ca5a12e",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438993_RS-361_0033.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438993/suppl/GSM2438993_RS-361_0033.CEL.gz",
+      "bytes": 2103710,
+      "sha256": "1d47d84dd22aea13274f778ca14cadf87d4c476fb014ab5996fa9485ab832345",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438994_RS-361_0034.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438994/suppl/GSM2438994_RS-361_0034.CEL.gz",
+      "bytes": 2065791,
+      "sha256": "4648e5d9c3af8668522d7423ff887c1557b0a65e4df69e92b29a17d3a29fdc78",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438995_RS-361_0035.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438995/suppl/GSM2438995_RS-361_0035.CEL.gz",
+      "bytes": 2116589,
+      "sha256": "2080016f43a942008c40b57b2a9266b99a467d2873d8c92060bfc2de70768b6f",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438996_RS-361_0036.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438996/suppl/GSM2438996_RS-361_0036.CEL.gz",
+      "bytes": 2096964,
+      "sha256": "fc7eb0490d0ebd2395ce49ecf1a9e321d4ce784060586a54c7f0181870ac039c",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438997_RS-393_0001.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438997/suppl/GSM2438997_RS-393_0001.CEL.gz",
+      "bytes": 1951590,
+      "sha256": "a0af71e9076e86c2b484574fc849aa50ae38a150782051c75c40351040292009",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438998_RS-393_0002.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438998/suppl/GSM2438998_RS-393_0002.CEL.gz",
+      "bytes": 1868783,
+      "sha256": "943fb14d8a9cb4494050a1022af5f75257fe7dd62de4ee8920516ab75d19be63",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438999_RS-393_0003.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438999/suppl/GSM2438999_RS-393_0003.CEL.gz",
+      "bytes": 1894619,
+      "sha256": "135cc76579b87fbcd1033068e4b92ad95b730c7e13aa9df02e9885d47c054db9",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2439000_RS-393_0004.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2439nnn/GSM2439000/suppl/GSM2439000_RS-393_0004.CEL.gz",
+      "bytes": 1872994,
+      "sha256": "94acbdbaec0de8bf9eca9ce236e40aaa014a9f6381f681f2485cf2a93c0e62df",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2439001_RS-393_0005.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2439nnn/GSM2439001/suppl/GSM2439001_RS-393_0005.CEL.gz",
+      "bytes": 1930183,
+      "sha256": "b59da7f1487331c4e5acb0bc5cca3ae0cd7672e3d193ed26ad777d0394bcd78b",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2439002_RS-393_0006.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2439nnn/GSM2439002/suppl/GSM2439002_RS-393_0006.CEL.gz",
+      "bytes": 1963574,
+      "sha256": "8f783e5bf01382655cf5922e5b0bb6d99e22109208e5bb36fec0a2a107ebd9e7",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2439003_RS-393_0007.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2439nnn/GSM2439003/suppl/GSM2439003_RS-393_0007.CEL.gz",
+      "bytes": 1895281,
+      "sha256": "8fcb5f82e65db5ff93a87ec981f2e3226d8705bf17441d6d34f40120e454d24a",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2439004_RS-393_0008.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2439nnn/GSM2439004/suppl/GSM2439004_RS-393_0008.CEL.gz",
+      "bytes": 1907730,
+      "sha256": "7e113c02e1e3c70cdc25978a9b6baf1f5d0e4e5b06e8916898fede6eeffe3988",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2439005_RS-393_0009.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2439nnn/GSM2439005/suppl/GSM2439005_RS-393_0009.CEL.gz",
+      "bytes": 1949701,
+      "sha256": "c181071d75e2839a0ef42a2ccd94b1785ff36301acbb60cdb803a43761a99621",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2439006_RS-393_0010.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2439nnn/GSM2439006/suppl/GSM2439006_RS-393_0010.CEL.gz",
+      "bytes": 1879264,
+      "sha256": "633b0e43f1b51a8971d57b69cec83300f0008cc962e60b22abc424045cfd2048",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2439007_RS-393_0011.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2439nnn/GSM2439007/suppl/GSM2439007_RS-393_0011.CEL.gz",
+      "bytes": 1866309,
+      "sha256": "6f5e609845b9d20b4b95bacfbab647fc91854a7a083e8cc5009424ea6daeeb11",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2439008_RS-393_0012.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2439nnn/GSM2439008/suppl/GSM2439008_RS-393_0012.CEL.gz",
+      "bytes": 1913269,
+      "sha256": "52d4d690ae0802f1ea23e4ed6a37b42ddccedda66b2829aad28d62223b314d0e",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2439009_RS-393_0016.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2439nnn/GSM2439009/suppl/GSM2439009_RS-393_0016.CEL.gz",
+      "bytes": 1840674,
+      "sha256": "452769713226b6f3b32089fe32571322b8f5f9a277dd29e450d7dd264f68d31e",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2439010_RS-393_0017.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2439nnn/GSM2439010/suppl/GSM2439010_RS-393_0017.CEL.gz",
+      "bytes": 1849051,
+      "sha256": "a60d975a5a8775d30635ac2cede514542d0399842a1d90f078dc0427a0a5f2a5",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2439011_RS-393_0018.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2439nnn/GSM2439011/suppl/GSM2439011_RS-393_0018.CEL.gz",
+      "bytes": 1841316,
+      "sha256": "b659105b221fe4e71870f76d6a1f24e7a2c9c5b017928e1003fc650b32a1536d",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2439012_RS-393_0019.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2439nnn/GSM2439012/suppl/GSM2439012_RS-393_0019.CEL.gz",
+      "bytes": 1814979,
+      "sha256": "2e7616bfe6cbb3030a14650383bd1daa43f1d8e398ad9c85f2362c9aa5617eab",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2439013_RS-393_0022.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2439nnn/GSM2439013/suppl/GSM2439013_RS-393_0022.CEL.gz",
+      "bytes": 1810435,
+      "sha256": "d011d4d95a65ddcd341528633cc8cb46fab0215d0087329e8f4e9a5801cb38d4",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2439014_RS-393_0023.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2439nnn/GSM2439014/suppl/GSM2439014_RS-393_0023.CEL.gz",
+      "bytes": 1862286,
+      "sha256": "ec3cb7701fc9c4959de4117173d1e419463efafdb265c16b0bdae63565c4db1b",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2439015_RS-393_0024.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2439nnn/GSM2439015/suppl/GSM2439015_RS-393_0024.CEL.gz",
+      "bytes": 1783207,
+      "sha256": "abf03c840f0a3e902fa1adf4cbdf5f2f01e5fb0d655002a1893d9507658e10e6",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2439016_RS-393_0028.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2439nnn/GSM2439016/suppl/GSM2439016_RS-393_0028.CEL.gz",
+      "bytes": 1706519,
+      "sha256": "750ad2e36a22f23a6f90125ab951b9bb6ac705acae2ea7e8619382cce70163ed",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2439017_RS-393_0029.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2439nnn/GSM2439017/suppl/GSM2439017_RS-393_0029.CEL.gz",
+      "bytes": 1791864,
+      "sha256": "aadf887b3f2088e3eecd2dae0bb3c9f32de3701dd65d139e6eab9b4d839fe2cd",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2439018_RS-393_0030.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2439nnn/GSM2439018/suppl/GSM2439018_RS-393_0030.CEL.gz",
+      "bytes": 1810583,
+      "sha256": "d94b325f234e8dbb8d394b39e5c6fe5786871e0b3455003e3c8af9c097ab1e67",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2439019_RS-393_0032.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2439nnn/GSM2439019/suppl/GSM2439019_RS-393_0032.CEL.gz",
+      "bytes": 1784239,
+      "sha256": "bc86cb44a72820fb45015656d1c6ec3da748b5ea2f126a859cc779604b1b38a9",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2439020_RS-393_0033.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2439nnn/GSM2439020/suppl/GSM2439020_RS-393_0033.CEL.gz",
+      "bytes": 1780453,
+      "sha256": "3d297b5087812e2bfc7e714d2a9aedc78e749a83466432d3e6cbb6eb12787094",
+      "rights": "NCBI molecular-database public distribution policy; contributor rights and attribution retained; no accession-specific CC license asserted",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438962_RS-361_0001.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438962/suppl/GSM2438962_RS-361_0001.CEL.gz",
+      "bytes": 2057937,
+      "sha256": "df1c59b2652ec84aad4ec00bba6320a2c9308110515a184ff5f6561a27d25ea1",
+      "rights": "NCBI public molecular database distribution policy; submitter rights retained",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    },
+    {
+      "name": "geo/GSE92866/raw/GSM2438990_RS-361_0030.CEL.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438990/suppl/GSM2438990_RS-361_0030.CEL.gz",
+      "bytes": 2073793,
+      "sha256": "b9f484d03f3ce315ccb442f5d35a66aaa06235b4b97143f0a3feef72753f9cf2",
+      "rights": "NCBI public molecular database distribution policy; submitter rights retained",
+      "gzip_crc_passed": true,
+      "calvin_magic_version": [
+        59,
+        1
+      ]
+    }
+  ],
+  "ncbi_policy": "https://www.ncbi.nlm.nih.gov/home/about/policies/",
+  "publisher_article": "https://www.mdpi.com/2218-273X/14/3/278",
+  "real_effects_executed": false
+}
