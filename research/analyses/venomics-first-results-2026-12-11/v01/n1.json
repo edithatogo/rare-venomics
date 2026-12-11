@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "gate": "N1",
+  "date_local": "2026-12-11",
+  "timezone": "Australia/Brisbane",
+  "status": "prospective_contract_pending_immutable_commit_and_independent_method_review",
+  "source_qualification": "research/qualification/venomics-designs-2026-12-11/v01/qualification.json",
+  "source_protocol": "research/qualification/venomics-designs-2026-12-11/v01/protocol.json",
+  "source_manifest": "research/releases/2026-12-11-v01-public-sources/manifest.json",
+  "source_manifest_sha256": "0405a864a5fd282011dbbc5d1f9bd3625bb1fcc20cd180d50d06d75405f8b29e",
+  "prior_knowledge": [
+    "The prior source qualification disclosed patient counts, marker availability, missingness, follow-up exclusions and duplicate-time observations. These are an already observed audit, not blinded confirmatory outcomes.",
+    "The source README publishes any-inpatient operational category counts: 18 with three flags, 20 with two, 18 with one, 56 with none and four without D-dimer. The new first-24-hours transition calculation has not been executed when this contract is written.",
+    "AIHW and AVIP already publish all Australian aggregates. Their totals and denominator discrepancies were inspected during source qualification. Reproducing them is a benchmark, not a prospective discovery."
+  ],
+  "clinical": {
+    "question": "Among the 116 deposited hospitalised patients, how do recorded measurement availability and operational coagulation-flag ascertainment differ between the first 24 admission-hours and any inpatient observation?",
+    "estimand": "Finite-deposit patient counts and proportions in the complete category-transition table, conditional on the observed measurement process; the paired evaluable denominator is reported alongside all 116 patients.",
+    "population": "All 116 source-reported patient/admission units in Zenodo 10.5281/zenodo.24753265 version 2.0, comprising the retained original 68 plus 48 additions.",
+    "unit": "One patient/admission record. Samples, analytes, repeated results and multiple treatment entries are nested observations, not independent people.",
+    "primary_windows": {
+      "first_24h": "0 <= recorded laboratory hours since admission < 24, intersected with admission <= event <= discharge",
+      "inpatient": "admission <= recorded laboratory event <= discharge"
+    },
+    "secondary_windows": [
+      [24, 48],
+      [48, 72],
+      [72, 168]
+    ],
+    "secondary_window_use": "Measurement-availability audit only; left-closed, right-open and intersected with the closed inpatient interval. The count still admitted at each start is a point-time denominator, not person-time or complete further follow-up.",
+    "clock_limits": "Patient-specific shifted dates preserve within-person intervals only. Added-cohort Collection Timestamp may record sample receipt. Do not infer venepuncture timing, true calendar dates, seasonal incidence, concurrent events or precise treatment effects.",
+    "thresholds": {
+      "FIB": {"direction": "below", "threshold": "1.5", "unit": "g/L"},
+      "INR": {"direction": "above", "threshold": "1.2", "unit": "dimensionless, source blank unit retained"},
+      "DD": {"direction": "above", "threshold": "1.0", "unit": "ug/mL DDU, never substituted by FEU"}
+    },
+    "measurement_states": {
+      "exact": "Apply the strict threshold to the recorded decimal value.",
+      "left": "Use the conservative closed interval (-infinity, boundary]; classify only when the entire interval satisfies or fails the strict threshold, otherwise indeterminate.",
+      "right": "Use the conservative closed interval [boundary, infinity); classify only when the entire interval satisfies or fails the strict threshold, otherwise indeterminate.",
+      "missing_numeric": "A literal unavailable numeric result is not zero, normality or absence of testing. Preserve its unavailable state.",
+      "invalid": "Reject non-finite values, unexpected censoring labels, mismatched boundary/value and unexpected units. Blank INR unit is expected."
+    },
+    "marker_window_state": "Positive if any recorded measurement is definitely positive. Otherwise indeterminate if any interval-indeterminate or unavailable numeric entry coexists with a numeric observation. Otherwise negative if at least one measured result is definitely negative. No numeric observations gives unmeasured. All-negative results plus any interval-indeterminate result remain indeterminate.",
+    "ties_and_duplicates": "Retain different sample IDs at the same patient/analyte/time. Any-positive ascertainment uses all of them; do not select a CSV row or average conflicting values. Reject duplicate sample/analyte keys. Reordering or adding an identical-valued distinct sample cannot change patient-level flag states.",
+    "composite_category": "When all three marker states are positive or negative, count positive markers (0, 1, 2 or 3). Otherwise report unassessable, with separate missing-marker and interval/unavailable-result reasons. The flags need not occur simultaneously. Counts are dataset-defined flags, not independently confirmed VICC.",
+    "full_families": [
+      "For each primary window: all four states for each of FIB, INR and DD, all-three evaluability and all five composite categories, including zero counts.",
+      "Full 5 by 5 composite transition table across all 116 patients, plus the 4 by 4 paired-evaluable subtable and its denominator.",
+      "For each marker: all 4 by 4 state transitions, including unmeasured and indeterminate, plus its paired-evaluable denominator and negative-to-positive count.",
+      "Per-marker availability and all-three measurement availability for all five declared windows; retain all 116 as the cohort denominator and the separate window-start count."
+    ],
+    "comparisons": "First24h is the simplest fixed-time baseline. Any-inpatient extends ascertainment within the same people. Report numbers with increased/equal/decreased positive-flag count among paired-evaluable patients and all changes involving unassessability. This is cumulative ascertainment, not a recovery trajectory.",
+    "null_and_controls": "No hypothesis test. Hand-calculated invented panels, strict-threshold boundaries, interval censoring, same-time discordance, row permutation, repeated-sample invariance, exact24h exclusion, discharge inclusion and post-discharge exclusion qualify the actual implementation. Positive-to-negative within a marker across nested windows must be zero.",
+    "uncertainty": "No population confidence intervals, p-values, bootstrap or imputation. State finite cohort denominators, clinically selected sampling and residual source uncertainty.",
+    "covariates": "None. No treatment, age, sex, species, genetic or release-membership effect model.",
+    "splits": "None. This is one expanded cohort with no independent validation group.",
+    "clinical_limits": "No antivenom effectiveness, biological recovery, incidence, independently adjudicated VICC or species-specific conclusion. Documented post-discharge measurements remain excluded. Original source scripts remain inert."
+  },
+  "australian_aggregate": {
+    "question": "How are published Australian 2021-22 venomous-animal injury hospitalisations distributed by administrative animal category, age, sex, remoteness and recorded injury type, and which definition differences limit interpretation?",
+    "estimand": "Published marginal case counts, published percentages, and published crude or age-standardised rates as separately labelled measures; optional count shares divide visible counts only by their declared visible total.",
+    "source": "research/releases/2026-12-10-v01-aihw-animals/aihw-animals-2021-22-aggregate-cells.csv",
+    "source_sha256": "65e5d6a91dd70324223b734247a98312a46554a348d69df8806a22be19a8b349",
+    "families": {
+      "Table6": "All six age groups, five remoteness groups and total; venomous male/female/person cases C/D/E and published crude rates K/L/M.",
+      "Table7": "Exclusive top-level animal rows 3,14,21,29,31,33,39,46,48,50,52 plus bee-allergy row27; retain case counts, published shares, crude rates and age-standardised rates separately. Never add parent and child categories.",
+      "Table9": "All three displayed injury types and total, by male/female/person; preserve published percentages. Rows below one percent are not displayed in the source and are not reconstructed."
+    },
+    "source_labels": "Display labels use clear spelling; every row retains its original sheet/coordinate. Original source spelling and suppression literals remain preserved in the pinned projection.",
+    "baseline": "Direct published cells, with the already-qualified source total 2887. The administrative venomousness subtotal includes 1072 bee-allergy admissions; it is not confirmed toxic envenomation.",
+    "suppression": "Keep the literal n.p. with its trailing space and blank separately from numeric zero. Do not reconstruct suppressed values, unpublished injury categories or marginal cross-tabulations.",
+    "rates": "Never recompute population rates without original population denominators; crude and age-standardised rates remain distinct. No new time trend is fitted.",
+    "AVIP": "Preserve the separately qualified 2002-2020 public-hospital acute-separation denominator audit. No pooling with AIHW or China, person-level linking, new rate estimate or re-fit of published trend regressions.",
+    "discrepancies": "Retain workbook 2887 versus narrative2867 and poisoning/toxic-effect2173 versus narrative2293. No evidence establishes a correction. Keep AVIP residual denominator differences as source uncertainty.",
+    "scope": "Hospitalisation cases under source episode exclusions, not unique people, all envenomations, current2024-25 burden or CHHHS local burden. No new covariate model, split or hypothesis test."
+  },
+  "source_and_output_disposition": {
+    "inputs": "Already reviewed public sources and accepted AIHW projection under existing source terms and current-use institutional determination. No new sensitive source acquisition or permission is implied.",
+    "outputs": "Only aggregate summaries, method/source identities and complete finite analysis families in public Git and eligible trusted Hub release. No patient/sample keys, dates, event rows, participant-level derived flags or individual treatment details are exported.",
+    "reproducibility": "Use the exact existing source cache and pinned repository qualification reader. Independent review binds N1 and consumer before real execution. Root records the immutable owning commit and hosted execution separately rather than rewriting this historical contract."
+  },
+  "novelty_and_journal": {
+    "decision": "narrow_descriptive_and_benchmark_only",
+    "increment": "Reproducible patient-weighted fixed-window ascertainment with explicit missingness and v2 provenance. Australian work is a definition/denominator benchmark of published evidence.",
+    "provisional_target": "Clinical Toxicology subject scope as one contribution within the wider toxinology programme, not a claimed standalone novel cohort paper. Actual article type and journal policies require N3 if submission is pursued.",
+    "closest_work": ["10.1038/s41597-026-08250-8", "10.5281/zenodo.24753265", "10.1371/journal.pntd.0013763", "AIHW Contact with animals 2024 report"],
+    "search_receipt": "research/analyses/venomics-first-results-2026-12-11/v01/n1-searches.json"
+  },
+  "ponytail": "Retain the already-qualified Python stdlib source reader and existing publisher/hosted workflow. Simple decimal predicates and finite tables need no new statistics library, framework, R execution or speculative language port."
+}
