@@ -219,50 +219,76 @@ This consumer originated with the central [optional Colab
 preflight](https://github.com/edithatogo/repository-standards/blob/e741eac136357241582eb059de755d9da7ea64b4/.github/workflows/colab-qualification-preflight.yml)
 in [PR #389](https://github.com/edithatogo/repository-standards/pull/389). The
 [local workflow](../.github/workflows/colab-qualification-preflight.yml) remains
-manual and credential-free. The owner-directed resource extension now pins
-`edithatogo/liquid-finetune@1ad7c7795cf367d88acd0b0da1cd6d98d1f10126`, the merged
-source from [producer PR #12](https://github.com/edithatogo/liquid-finetune/pull/12).
-Its reviewed tree is `326b3ca8953c04b0b3198b2591e29e258cb2efc8`.
+manual and credential-free. The R extension pins
+`edithatogo/liquid-finetune@0c7653ba757720dff7d7f375595aca2d3798fa60`, merged by
+[producer PR #13](https://github.com/edithatogo/liquid-finetune/pull/13), with
+tree `d2141a44106113e58c282bd350325df575fb7df2`. Its six focused suites cover
+53 protected-command, 21 public-lifecycle, 18 resource-contract, 15 environment,
+30 R-workload and eight exact-source CPU tests: 145 tests in total.
+The [PR CPU qualification](https://github.com/edithatogo/liquid-finetune/actions/runs/48674325079)
+and [pre-commit checks](https://github.com/edithatogo/liquid-finetune/actions/runs/48674325159)
+passed. The separate [producer receiving-push run](https://github.com/edithatogo/liquid-finetune/actions/runs/48675037383)
+also passed both mandatory CPU jobs on the merged source, including a fresh
+native R serial qualification. The separate [protected Colab execution](https://github.com/edithatogo/liquid-finetune/actions/runs/48675665494)
+passed the exact environment, complete families, actual two-worker test,
+checkpoint controls and verified cleanup. The consumer adds
+`test_colab_r_environment.py` and `test_colab_r_qualification.py` to the four
+existing fixed suites; these credential-free tests simulate provider and
+installation boundaries.
 
-The producer's 97 credential-free tests passed: 53 protected-command, 18 public
-lifecycle, 18 resource-contract and eight exact-source CPU qualification tests.
-Its [PR CPU qualification](https://github.com/edithatogo/liquid-finetune/actions/runs/48649824530)
-and [pre-commit checks](https://github.com/edithatogo/liquid-finetune/actions/runs/48649824517)
-passed. The separate [receiving CPU run](https://github.com/edithatogo/liquid-finetune/actions/runs/48650450596)
-also passed all 97 focused tests, 316 existing regressions and the native CPU
-controls. The focused source tests use simulated provider boundaries; actual
-Colab observations are recorded separately below.
-The consumer adds `test_colab_resources.py` to its three existing fixed suites.
+### Previous resource preflight received
 
-### Consumer scope and acceptance
+[Consumer PR #210](https://github.com/edithatogo/rare-venomics/pull/210) received
+the earlier producer source `1ad7c7795cf367d88acd0b0da1cd6d98d1f10126` on main
+at `d09702ba4de6bfa8e853c80622bd8f31a471a50e`. Its separate
+[receiving-main Strict run](https://github.com/edithatogo/rare-venomics/actions/runs/48656332413)
+passed all 44 checks. The actual main-only
+[manual preflight](https://github.com/edithatogo/rare-venomics/actions/runs/48657879293)
+then executed all four suites, with 97 tests passing on Python 3.12.16 in its
+first attempt. This closes the earlier resource package's execution boundary;
+this substantive package reconciles it as received in Conductor. The
+[dated resource evidence](qualification/colab-resources-2026-12-11.json) remains
+unchanged as the original preparation snapshot. The later receiving and manual
+outcomes are reconciled in the new [R qualification evidence](qualification/colab-r-qualification-2026-12-11.json).
+Those earlier passes do not qualify the new producer source or six-suite loop.
 
-The objective is to receive the producer's resource-discovery and measurement
-contracts through the existing manual preflight. Existing milestone references
-are `T00.context`, `T00.strict_code` and `T00.hosted_ci`; no readiness state or
-scientific admission changes. The root integrator owns five changed paths:
-`.github/workflows/colab-qualification-preflight.yml`, this document,
-`conductor/work-packages.json`, the [resource evidence](qualification/colab-resources-2026-12-11.json),
-and the [prior-package receiving receipt](qualification/venomics-source-expansion-2026-12-11/receiving-reconciliation-2026-12-11.json).
-The serial Conductor update closes only the completed PR #209 acquisition and
-immutable-preservation boundary and registers `WP-COLAB-RESOURCE-01` for review.
-All 69 milestone states are retained. Scientific protocols, publisher,
-acquisition code and the dependency graph remain outside this change. The
-producer retains its own integration boundary and protected credentials.
+### R consumer scope and acceptance
 
-Source-integration acceptance requires independent review, the actual
-installed-hook/current-base hosted checks, exact changed-blob read-back and
-receiving-main verification. Record those outcomes in this consumer's PR/CI
-evidence. `WP-COLAB-RESOURCE-01` remains in review until the additional actual
-main-only manual preflight succeeds. Its execution receipt is distinct from
-local replay or PR checks. This source-preparation snapshot claims no live
-consumer workflow execution or scientific workload.
+The objective is to receive the fixed R environment and workload contracts
+through the existing manual preflight, while recording actual runtime
+qualification separately. Existing milestone references are `T00.context`,
+`T00.strict_code` and `T00.hosted_ci`. Root integrates the contribution; the
+environment contributor prepared the workflow, this document and the new R
+evidence file in an isolated consumer worktree, then released all three paths
+to root. Root is the sole current writer of those paths and the serial package
+register. Scientific protocols, numerical
+consumer code, acquisition, publisher and milestone readiness stay outside this
+contribution.
+
+`WP-COLAB-R-01` is registered for review in this four-file candidate.
+[PR #211](https://github.com/edithatogo/rare-venomics/pull/211) is received at
+`555af36ee85daabaa2c5e3d2e6cfd4b5ade30523`, with successful exact-source
+[receiving Strict](https://github.com/edithatogo/rare-venomics/actions/runs/48676373654)
+and [repository assurance](https://github.com/edithatogo/rare-venomics/actions/runs/48676374386)
+checks. Only `conductor/work-packages.json` transfers serially from
+`WP-ASSURANCE-01` to this package. The assurance package remains active with
+all other reservations and its separate publication, immutable readback,
+attestation, provider-scan and external-account conditions. PR #188's numerical
+paths and PR #212's proposed scientific-design paths remain unchanged.
+
+Source-integration acceptance requires independent review, an actual installed
+native-hook replay on the current-base candidate, all required hosted checks,
+exact changed-blob read-back and receiving-main verification. The new actual
+main-only manual preflight must then execute all six suites at the new immutable
+pin. New consumer acceptance remains explicitly pending in the R evidence. Local tests,
+the previous 97-test manual run and a source merge cannot replace those results.
 
 ### Unchanged manual controls
 
 The workflow requires an explicit repository opt-in. For this owner-authorised
 implementation, `COLAB_PREFLIGHT_ENABLED=true` was saved and verified in GitHub.
 After source integration, dispatch **Optional Colab qualification preflight**
-on main to complete the package execution requirement. The stable repository
+on main to complete the new consumer execution requirement. The stable repository
 ID/current slug, main-only dispatch,
 first-attempt check, serial concurrency, eight-minute timeout, action pins and
 sanitized test environment are preserved. Remove the variable to disable.
@@ -270,14 +296,14 @@ There is no PR or scheduled trigger, Google credential, provider call, runtime
 allocation, quota expenditure, package installation or scientific input in this
 consumer. The exact source SHA and observed Python version are printed.
 
-Successful execution qualifies only the four credential-free contract suites.
+Successful execution qualifies only the six credential-free contract suites.
 It does not install or qualify the live CLI, accelerator, cohort preprocessing
 or any scientific result. The actual allocator remains at its existing producer;
 this repository adds no second client, credential store, allocator or scheduler.
 
 ### Separately qualified resource use
 
-The [pinned producer instructions](https://github.com/edithatogo/liquid-finetune/blob/1ad7c7795cf367d88acd0b0da1cd6d98d1f10126/fork-qualification/README.md#resource-discovery-and-measurement-11-december-2026)
+The [pinned producer instructions](https://github.com/edithatogo/liquid-finetune/blob/0c7653ba757720dff7d7f375595aca2d3798fa60/fork-qualification/README.md#resource-discovery-and-measurement-11-december-2026)
 describe read-only `resource-discovery` and explicit standard/high-memory
 resource requests. They retain protected authorization, one owned runtime,
 eligible exact shapes, bounded execution, no automatic fallback/retry and
@@ -307,20 +333,90 @@ The request file was returned to authentication-only mode after the probes.
 The [final authentication run](https://github.com/edithatogo/liquid-finetune/actions/runs/48653300963)
 passed with zero active runtimes and empty public inventory.
 
-### Workload qualification still required
+### Qualified R environment and workload
 
-High-memory CPU is the first measured candidate for the existing R/limma work.
-Moving an admitted scientific job requires its exact pinned environment,
-input/output and numerical contract to be qualified on the observed host.
-Preserve each complete empirical-Bayes/multiple-testing family and all source,
-institutional and N1 conditions. This preflight does not send private cohort
-manifests or patient data to Colab or replace the existing eligible
-hosted/local scientific route. The exact R 4.5.2, limma 3.66.0 and jsonlite
-2.0.0 environment still needs a qualified daemon-free installation on Colab.
-The next bounded engineering checks are the existing 16-feature invented
-cohort test and then the complete 408,966-feature by 22-sample invented
-named-consumer test. Resource measurement alone does not establish their
-numerical results.
+The producer now supplies a daemon-free bootstrap for exact R 4.5.2, limma
+3.66.0, jsonlite 2.0.0 and statmod 1.5.2. It reuses the unchanged 111-package
+environment lock and pins the size and SHA256 of all 115 downloaded archives,
+including micromamba and the three R source packages. Packages install offline
+after byte verification; the native entry checks the exact versions and isolated
+library. The environment deadline is 420 seconds. The protected R request keeps
+one owned runtime, a 780-second remote limit, a 900-second probe and a 30-minute
+job envelope. Its five-CU monitored estimate covers the whole job envelope and
+cleanup, and remains an observed rate estimate rather than a provider billing
+cap.
+
+The fixed source manifest pins nine unchanged public consumer/test files at
+`rare-venomics@d09702ba4de6bfa8e853c80622bd8f31a471a50e`. The stages are the
+existing 16-feature invented cohort test, the complete 408,966-feature by
+22-sample named-consumer test, and two concurrent independent copies of that
+full-size test after a fresh memory-headroom check. Each R process has one
+BLAS/OpenMP thread. Complete primary and sensitivity families contain 388,717
+and 396,817 features; moderation and BH adjustment remain within each complete
+family.
+
+| Actual execution | Observed result | Boundary |
+| --- | --- | --- |
+| Local clean environment bootstrap | 171.034 seconds; 324,091,280 verified download bytes; exact four versions | Development helper install, followed by checks of later guards; no Colab execution |
+| Local 16-feature test | 7.843 seconds; 96,522,240-byte process peak RSS; 58 rejection checks | Existing local environment; fixed synthetic consumer |
+| Local serial full-size test | 100.686 seconds; 998,797,312-byte process peak RSS | Whole primary and sensitivity families; no pair qualification |
+| Producer PR fresh serial qualification | 103.461 seconds total, including 29.425-second bootstrap, 5.216-second small test and 67.844-second full-size test; 966,500,352-byte serial peak RSS | Actual standard hosted CPU execution; exact reviewed producer tree; one qualified worker |
+| Producer receiving fresh serial qualification | 89.886 seconds total, including 25.646-second bootstrap, 4.213-second small test and 58.725-second full-size test; 964,923,392-byte serial peak RSS | Actual push on the immutable merged source; completed-stage replay and tamper rejection passed; one qualified worker |
+| Protected high-memory Colab R qualification | 211.486 seconds total; 31.258-second bootstrap, 3.912-second small test, 86.291-second serial test and 88.881 seconds for two full-size tests together | Actual high-memory CPU host; two workers qualified; four completed checkpoints replayed without rerunning R; tamper rejection and both inventory cleanup boundaries passed |
+
+The [R evidence](qualification/colab-r-qualification-2026-12-11.json) records
+exact measurements, hashes, retained failures and their source boundaries.
+Local serial effect differences were at most `1.33226762955019e-15`; residual
+degrees of freedom, BH values and confidence-interval comparisons matched their
+reference checks exactly. The hosted serial preflight qualifies one worker.
+Independent empirical-Bayes oracle qualification remains outside these
+synthetic executions.
+The local pair was not run because fresh usable memory after the required
+reserve was below 4 GiB; the resource hold remains recorded.
+The [actual Colab run](https://github.com/edithatogo/liquid-finetune/actions/runs/48675665494)
+used eight effective CPUs and 50.99 GiB RAM. The serial R process peaked at
+1,000,300,544 bytes; the two workers overlapped for 87.375 seconds and their
+summed RSS, sampled every 0.1 seconds, peaked at 1,851,564,032 bytes (1.72 GiB).
+This sampled process measurement is distinct from whole-VM memory use. The
+observed pair completed in 88.881 seconds, compared with 86.291 seconds for
+one serial job: about 1.94 times the throughput in this single comparison.
+It is not a repeated performance estimate or a provider concurrency maximum.
+
+The qualified initial configuration is two independent full-family workers,
+with one BLAS/OpenMP/MKL thread each. Admission preserves the larger of 2 GiB
+and 20% of effective RAM as reserve, then requires two workers' worth of the
+larger of 2 GiB and twice the fresh serial R-process peak RSS. On this host the
+reserve was 10.20 GiB. Fresh CPU, memory and disk checks remain mandatory;
+worker counts above two have not been qualified.
+
+All three Colab full-size tests preserved the same complete families and input
+hashes. Maximum effect error was `1.77635683940025e-15`, ordinary-SE error
+`2.22044604925031e-16` and p-value arithmetic error `4.44089209850063e-16`;
+residual-df, BH and confidence-interval errors were zero. Completed-stage
+checkpoints bind fixed commands, helpers, lock, source, environment, thread
+settings and retained output bytes. All four checkpoints replayed with zero R
+processes and rejected actual output tampering. Partial empirical-Bayes/BH
+resume and durable recovery after loss of an ephemeral runtime remain
+unqualified.
+
+The single owned runtime was released and both public and legacy inventories
+were verified empty. The observed account rate was 0.26 CU/hour; its estimate
+over the complete 30-minute envelope was 0.13 CU, not a measured final debit.
+The rounded account debit observed in the log was 0.01 CU; billing finality is
+not established by that observation. The request was returned to
+authentication-only mode after the successful run. The [final authentication
+run](https://github.com/edithatogo/liquid-finetune/actions/runs/48676780378)
+passed on the unchanged accepted source tree, with zero active runtimes,
+empty public inventory and idle account usage.
+
+High-memory CPU remains the first measured Colab candidate for this R/limma
+work. Moving an admitted scientific job still requires its exact environment,
+input/output and numerical contract on the observed host. Preserve all source,
+institutional and frozen N1 conditions. This engineering qualification uses
+invented inputs; it does not send private cohort manifests or patient data to
+Colab, admit a scientific analysis or replace the existing eligible hosted/local
+route. Maximum provider concurrency and acceptance of scientific workloads on
+Colab remain unestablished.
 
 The central [adoption contract](https://github.com/edithatogo/repository-standards/blob/e741eac136357241582eb059de755d9da7ea64b4/docs/optional-colab-qualification.md)
 and the applicable local scientific/source gates remain separate from the
