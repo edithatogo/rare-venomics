@@ -1,0 +1,233 @@
+{
+  "batch_adjustment": false,
+  "causal_or_mechanism_claim": false,
+  "consumer_sha256": "49eb84752ac0a4b4e9d926a509a28620ba90d6f48f48ef4a00635b1b63242ebd",
+  "design": {
+    "columns": 9,
+    "contrasts_estimable": {
+      "high_24_versus_matched_vehicle": true,
+      "high_4_versus_matched_vehicle": true,
+      "low_24_versus_matched_vehicle": true,
+      "low_4_versus_matched_vehicle": true
+    },
+    "donor_cell_counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "full_column_rank": true,
+    "hypothetical_condition_batch": {
+      "columns": 15,
+      "contrasts_estimable": {
+        "high_24_versus_matched_vehicle": false,
+        "high_4_versus_matched_vehicle": false,
+        "low_24_versus_matched_vehicle": false,
+        "low_4_versus_matched_vehicle": false
+      },
+      "full_column_rank": false,
+      "rank": 9,
+      "residual_df": 15,
+      "rows": 24
+    },
+    "leave_one_donor_out": [
+      {
+        "columns": 8,
+        "contrasts_estimable": {},
+        "full_column_rank": true,
+        "rank": 8,
+        "residual_df": 10,
+        "rows": 18
+      },
+      {
+        "columns": 8,
+        "contrasts_estimable": {},
+        "full_column_rank": true,
+        "rank": 8,
+        "residual_df": 10,
+        "rows": 18
+      },
+      {
+        "columns": 8,
+        "contrasts_estimable": {},
+        "full_column_rank": true,
+        "rank": 8,
+        "residual_df": 10,
+        "rows": 18
+      },
+      {
+        "columns": 8,
+        "contrasts_estimable": {},
+        "full_column_rank": true,
+        "rank": 8,
+        "residual_df": 10,
+        "rows": 18
+      }
+    ],
+    "paired_contrast_df_under_independent_donor_errors": 3,
+    "rank": 9,
+    "residual_df": 15,
+    "rows": 24,
+    "source_reported_donors": 4
+  },
+  "independent_external_validation": false,
+  "manifest_sha256": "b89c15defc292aac3f080c052c1572cae3a70e0ffce393941195a4246ffaefeb",
+  "population_inference": false,
+  "private_object": null,
+  "protocol_sha256": "3e9a8ddddecb6c5ea1a2394c94afc9d09d2d2e90f3ca7acd3971058dddcb4baf",
+  "public_objects": [
+    {
+      "bytes": 12266170,
+      "file": "feature-response.csv",
+      "rows": 62228,
+      "sha256": "7df6111b0a47427cf42689a2db63ed971e064f524006b473c96e1b0c0ffe7d81"
+    },
+    {
+      "bytes": 1985043,
+      "file": "excluded-features.csv",
+      "rows": 38269,
+      "sha256": "fc7f3f9624dff50d0d84964c40a1f17af40eef5a5d6c5861388a3c14798bc1b5"
+    }
+  ],
+  "qualifier_sha256": "7955a39f38b23e0fd1ec9d88433699aaa7d8f81cdc69391ab79f3a8a15328ebd",
+  "rank_helper_sha256": "b9bbad7e63a77db15f498d73ea1cc3ecadfe8b654e2c7c140ec0b40f478d78d9",
+  "results": {
+    "assays": 24,
+    "contrasts": {
+      "high_24": {
+        "all_four_negative": 2491,
+        "all_four_positive": 2561,
+        "all_four_zero": 0,
+        "both_positive_and_negative_donors": 10475,
+        "empty_family_reason": null,
+        "features": 15557,
+        "loo_sign_reversal": 4510,
+        "loo_sign_stable": 11034,
+        "mean_direction_counts": {
+          "negative": 8230,
+          "positive": 7327,
+          "zero": 0
+        },
+        "median_absolute_mean": 0.20523383843679432,
+        "median_donor_range": 0.6638051593979482,
+        "median_loo_max_absolute_shift": 0.1289828477070494
+      },
+      "high_4": {
+        "all_four_negative": 3564,
+        "all_four_positive": 2993,
+        "all_four_zero": 0,
+        "both_positive_and_negative_donors": 8954,
+        "empty_family_reason": null,
+        "features": 15557,
+        "loo_sign_reversal": 3630,
+        "loo_sign_stable": 11922,
+        "mean_direction_counts": {
+          "negative": 8577,
+          "positive": 6980,
+          "zero": 0
+        },
+        "median_absolute_mean": 0.1536450205230957,
+        "median_donor_range": 0.3891998033663673,
+        "median_loo_max_absolute_shift": 0.07517961896587452
+      },
+      "low_24": {
+        "all_four_negative": 3092,
+        "all_four_positive": 2549,
+        "all_four_zero": 0,
+        "both_positive_and_negative_donors": 9869,
+        "empty_family_reason": null,
+        "features": 15557,
+        "loo_sign_reversal": 4193,
+        "loo_sign_stable": 11350,
+        "mean_direction_counts": {
+          "negative": 8517,
+          "positive": 7040,
+          "zero": 0
+        },
+        "median_absolute_mean": 0.1923358583273529,
+        "median_donor_range": 0.5792523290716725,
+        "median_loo_max_absolute_shift": 0.11166743478230878
+      },
+      "low_4": {
+        "all_four_negative": 1891,
+        "all_four_positive": 2286,
+        "all_four_zero": 0,
+        "both_positive_and_negative_donors": 11343,
+        "empty_family_reason": null,
+        "features": 15557,
+        "loo_sign_reversal": 5093,
+        "loo_sign_stable": 10459,
+        "mean_direction_counts": {
+          "negative": 7863,
+          "positive": 7694,
+          "zero": 0
+        },
+        "median_absolute_mean": 0.1015061541535815,
+        "median_donor_range": 0.37557242607475194,
+        "median_loo_max_absolute_shift": 0.0727100619171513
+      }
+    },
+    "deposited_features": 53826,
+    "eligible_features": 15557,
+    "excluded_features": 38269,
+    "source_reported_donors": 4,
+    "source_total_maximum": "68873487.976220672",
+    "source_total_minimum": "13823656.988262521"
+  },
+  "schema_version": 1,
+  "scope": "finite_deposit_donor_response_descriptive_benchmark",
+  "source_pins": [
+    {
+      "bytes": 2568044,
+      "name": "GSE287744_NSC-MRV-mRNA_rawcounts.txt.gz",
+      "sha256": "28b88931c79d32cfe45d531d5fc2193966cdcfb997b037cfc3ef80551fa8f9b1"
+    },
+    {
+      "bytes": 143463,
+      "name": "GSE287744_gsm_2026-12-11.txt",
+      "sha256": "97b82cead8a5fa1003cb348c2941ed3d3b952458eec85404b8e5d28004a8d5c7"
+    },
+    {
+      "bytes": 5465,
+      "name": "GSE287744_series_2026-12-11.txt",
+      "sha256": "026ce11d577041c91baa6662d8dbaa0615ffc52915d6d56571355598af9be5b0"
+    }
+  ],
+  "source_qc": {
+    "all_zero_feature_rows": 29834,
+    "assays": 24,
+    "blank_trailing_columns": 0,
+    "encoding": "cp1252",
+    "features": 53826,
+    "fractional_values": 339901,
+    "lossless_encoding_round_trip": true,
+    "negative_values": 0,
+    "nonfinite_values": 0,
+    "nonnegative_scale_required": true,
+    "secondary_annotation_distinct": 53701,
+    "secondary_annotation_na": 0,
+    "sum_max": "68873487.976220672",
+    "sum_min": "13823656.988262521",
+    "unique_feature_keys": 53826
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "purpose": "Presentation-only spacing repair of complete reviewed aggregate panels",
+  "matplotlib": "3.10.8",
+  "python": "3.12.16",
+  "input_sha256": {
+    "v01/results.json": "9015d19bc0749ce5db4a02915fe3973ea16d481e4c46ae6b7304f58b49d6b4ec",
+    "bothrops/results.json": "33d7aebf0033b94e9e4ed577907ad87da99b390a9fdac9ee7061da0081c3f7b1",
+    "t06/receipt.json": "6e5188c0f711b57498333e1d034990e0c71e3685c8cc94a9132ec4d3c52ad9f6"
+  },
+  "script_sha256": "352629bee7726876f31be4972ba69e8c69eea723919c4d1c60f3f2e2fa7ab2a4",
+  "panels": {
+    "A": "All 25 transition cells, 116 patients",
+    "B": "All 11 families in both representations, 14 animals",
+    "C": "All 13 effects and 14-omission ranges per effect, same 14 pairs",
+    "D": "All four contrasts, all 15557 eligible features; retained/reversed/other categories"
+  },
+  "intervals": "B: between-animal IQR. C: omission influence range, not confidence interval.",
+  "layout": "Dedicated axis-label space, legend row and caption row in every panel; no legend covers a caption.",
+  "statistical_reanalysis": false,
+  "outputs": {
+    "summary.png": {
+      "bytes": 516076,
+      "sha256": "3a1930e5aefa328626580df5e1288990a3d9a0a9654285e98a0395393a57a0a0"
+    },
+    "summary.svg": {
+      "bytes": 83608,
+      "sha256": "ce39b652e205c32fd22bcaaca5b460b45a6edcfa5d62c05d303c9a7661ae1ef7"
+    }
+  }
+}

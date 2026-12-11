@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "status": "executed_pending_N2",
+  "observed_at": "2026-12-11T02:22:16.734091+00:00",
+  "source_revision": "17750903c36273f475dd6110828d04b346dcd98e",
+  "n1_revision": "ffc248ac7bd32b1d33c54a4e9ee85fe1ad3738d3",
+  "freeze_sha256": "0e27a53c9466e114618d4c80fed246c1d04dec0ac771f14a15e20812bcf3f98a",
+  "hub_revision": "5d6bc611a16e39b061c670f60611a05a3b187afe",
+  "python": "3.15.2",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "github_run_id": "48696921838",
+  "source_scripts_executed": false,
+  "participant_labelled_outputs": false,
+  "publication_status": "awaiting_independent_results_review",
+  "commands": [
+    {
+      "stream": "v01",
+      "command": [
+        "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+        "/home/runner/work/rare-venomics/rare-venomics/scripts/venomics_v01_results.py",
+        "--cache",
+        "/home/runner/work/_temp/venomics-inputs",
+        "--out",
+        "/home/runner/work/_temp/venomics-results/v01/results.json",
+        "--frozen-protocol-sha256",
+        "f6069678daec2396e5d8259962fb798bf928c55118edd93c0770bb9673361b5e"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.927
+    },
+    {
+      "stream": "bothrops",
+      "command": [
+        "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+        "/home/runner/work/rare-venomics/rare-venomics/scripts/venomics_bothrops_results.py",
+        "--source-root",
+        "/home/runner/work/_temp/venomics-inputs/bothrops",
+        "--out",
+        "/home/runner/work/_temp/venomics-results/bothrops/results.json",
+        "--frozen-protocol-sha256",
+        "8bf12cbd7c9688e36265337c13512e5353656d990a3f333ac83330f5e9363cfc"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.071
+    },
+    {
+      "stream": "t06",
+      "command": [
+        "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+        "/home/runner/work/rare-venomics/rare-venomics/scripts/venomics_t06_results.py",
+        "--source-root",
+        "/home/runner/work/_temp/venomics-inputs/t06",
+        "--public-output",
+        "/home/runner/work/_temp/venomics-results/t06",
+        "--frozen-protocol-sha256",
+        "3e9a8ddddecb6c5ea1a2394c94afc9d09d2d2e90f3ca7acd3971058dddcb4baf"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 5.113
+    }
+  ],
+  "inputs": [
+    {
+      "stream": "v01",
+      "path_in_repo": "bronze/toxinology/ncsbc-24753265-v2/snakebite_dataset_workbook.xlsx",
+      "size_bytes": 1070047,
+      "sha256": "396c993a545645039b3ef3d0f0dfbf8f5d3568dea2dd94692539d03078b8f465"
+    },
+    {
+      "stream": "v01",
+      "path_in_repo": "bronze/toxinology/ncsbc-24753265-v2/Data_Revision_Log.txt",
+      "size_bytes": 26086,
+      "sha256": "cd50a7080e66bc9a0425d4e72514b557a4b01adffa816dccc8039e9697cebb9e"
+    },
+    {
+      "stream": "v01",
+      "path_in_repo": "bronze/toxinology/ncsbc-24753265-v2/descriptive_statistics.csv",
+      "size_bytes": 6886,
+      "sha256": "4435aa1572233ef7dc767bcba1aa5c38e1ef2116a20cb01e948e28cf91d292e7"
+    },
+    {
+      "stream": "v01",
+      "path_in_repo": "bronze/toxinology/ncsbc-24753265-v2/README.txt",
+      "size_bytes": 39203,
+      "sha256": "3f5fe2e3a3062c45164420ee025effd7e01a47c43a6a3a9c60ac0bc78b149978"
+    },
+    {
+      "stream": "v01",
+      "path_in_repo": "bronze/toxinology/ncsbc-24753265-v2/test_catalog.csv",
+      "size_bytes": 9340,
+      "sha256": "db14367a2a1f5fec4ca3f0f21c497f106e2fce2c1890d92e6390d7df17be8373"
+    },
+    {
+      "stream": "v01",
+      "path_in_repo": "bronze/toxinology/ncsbc-24753265-v2/case_authentication_syndrome.csv",
+      "size_bytes": 111878,
+      "sha256": "6d728a3897270a6e0c5e95acae1485647f1d5c2017bb8280225d97be3525c810"
+    },
+    {
+      "stream": "v01",
+      "path_in_repo": "bronze/toxinology/ncsbc-24753265-v2/combined.csv",
+      "size_bytes": 20031,
+      "sha256": "33a2698c25af1cf2dd40ed079465455b2a1e6c68a1bf40e9641fec8c20d897c6"
+    },
+    {
+      "stream": "v01",
+      "path_in_repo": "bronze/toxinology/ncsbc-24753265-v2/treatments.csv",
+      "size_bytes": 67795,
+      "sha256": "8252b3049d7cbf191c1dba6be73d8efa3eaf04d66443d52cb46e35809697c5a7"
+    },
+    {
+      "stream": "v01",
+      "path_in_repo": "bronze/toxinology/ncsbc-24753265-v2/Release_Announcement.txt",
+      "size_bytes": 4244,
+      "sha256": "e9d152dc0a440ab8789e417fdfd42925adf669abb1958012925aa6656584870a"
+    },
+    {
+      "stream": "v01",
+      "path_in_repo": "bronze/toxinology/ncsbc-24753265-v2/run_validation.R",
+      "size_bytes": 31922,
+      "sha256": "afd399302819a3e0bf54854ec286461d03b75efa070f79d4d9ec4501bcd77609"
+    },
+    {
+      "stream": "v01",
+      "path_in_repo": "bronze/toxinology/ncsbc-24753265-v2/labs.csv",
+      "size_bytes": 1527746,
+      "sha256": "9d7115a73fed69c589f6bbe531211d60723768c36edb441624f15da4c4a7b565"
+    },
+    {
+      "stream": "v01",
+      "path_in_repo": "bronze/toxinology/avip-2025/PMC12704875.1.xml",
+      "size_bytes": 125378,
+      "sha256": "aa68d171485cc15e63ebece0d60b9f122bdf13250af6f7c9b268c6c9b181c1bc"
+    },
+    {
+      "stream": "v01",
+      "path_in_repo": "bronze/toxinology/avip-2025/PMC12704875.1.json",
+      "size_bytes": 2399,
+      "sha256": "0ee626fa0bf067b3996eba52c9ea43caee9daa7a6a72dadd1ba166f751a91e2b"
+    },
+    {
+      "stream": "bothrops",
+      "path_in_repo": "bronze/venomics/bothrops-pairs/pntd.0008299.s001.xlsx",
+      "size_bytes": 52383,
+      "sha256": "c9af36cb6cca128e02b548ed29ae256e1ebf98a3b1cf21fb872bc4ff9908afa9"
+    },
+    {
+      "stream": "bothrops",
+      "path_in_repo": "bronze/venomics/bothrops-pairs/PMC7302866.1.json",
+      "size_bytes": 1821,
+      "sha256": "072aefac57b5c3d0c6734817fd57116fd93f94a9da4dba801684e43943ce106e"
+    },
+    {
+      "stream": "bothrops",
+      "path_in_repo": "bronze/venomics/bothrops-pairs/PMC7302866.1.xml",
+      "size_bytes": 189860,
+      "sha256": "f3d001581491cc5a9e44666990dbe0b0500ac039b84eb558214575982bb3ee4c"
+    },
+    {
+      "stream": "bothrops",
+      "path_in_repo": "bronze/venomics/bothrops-pairs/pntd.0008299.s002.xlsx",
+      "size_bytes": 4506432,
+      "sha256": "59f3cf57e13a9316b9c346bf28b5cd6b7b334b81754a006cb40c624b45259259"
+    },
+    {
+      "stream": "t06",
+      "path_in_repo": "bronze/geo/GSE287744/GSE287744_NSC-MRV-mRNA_rawcounts.txt.gz",
+      "size_bytes": 2568044,
+      "sha256": "28b88931c79d32cfe45d531d5fc2193966cdcfb997b037cfc3ef80551fa8f9b1"
+    },
+    {
+      "stream": "t06",
+      "path_in_repo": "bronze/geo/GSE287744/GSE287744_series_2026-12-11.txt",
+      "size_bytes": 5465,
+      "sha256": "026ce11d577041c91baa6662d8dbaa0615ffc52915d6d56571355598af9be5b0"
+    },
+    {
+      "stream": "t06",
+      "path_in_repo": "bronze/geo/GSE287744/GSE287744_gsm_2026-12-11.txt",
+      "size_bytes": 143463,
+      "sha256": "97b82cead8a5fa1003cb348c2941ed3d3b952458eec85404b8e5d28004a8d5c7"
+    }
+  ],
+  "failures": [],
+  "outputs": [
+    {
+      "path": "bothrops/results.json",
+      "size_bytes": 40371,
+      "sha256": "33d7aebf0033b94e9e4ed577907ad87da99b390a9fdac9ee7061da0081c3f7b1"
+    },
+    {
+      "path": "t06/excluded-features.csv",
+      "size_bytes": 1985043,
+      "sha256": "fc7f3f9624dff50d0d84964c40a1f17af40eef5a5d6c5861388a3c14798bc1b5"
+    },
+    {
+      "path": "t06/feature-response.csv",
+      "size_bytes": 12266170,
+      "sha256": "7df6111b0a47427cf42689a2db63ed971e064f524006b473c96e1b0c0ffe7d81"
+    },
+    {
+      "path": "t06/receipt.json",
+      "size_bytes": 6602,
+      "sha256": "6e5188c0f711b57498333e1d034990e0c71e3685c8cc94a9132ec4d3c52ad9f6"
+    },
+    {
+      "path": "v01/results.json",
+      "size_bytes": 25453,
+      "sha256": "9015d19bc0749ce5db4a02915fe3973ea16d481e4c46ae6b7304f58b49d6b4ec"
+    }
+  ],
+  "elapsed_seconds": 9.149,
+  "maximum_child_peak_rss_bytes_linux": 325533696
+}

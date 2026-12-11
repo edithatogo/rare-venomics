@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/bothrops_results",
+  "date_local": "2026-12-11",
+  "timezone": "Australia/Brisbane",
+  "observed_at_utc": "2026-12-11T02:53:40.695876+00:00",
+  "decision": "accepted_reviewed_release_for_existing_trusted_publisher",
+  "scope": "Independent read-only content, complete-family, privacy, packaging, public-path, card-preimage, N2 and registry-scope review of the integrated release. No scientific effects replayed; no shared files, publisher or Git state mutated.",
+  "bindings": {
+    "manifest_sha256": "6fd1a0825985e16a644ab398bc7fbd113925d84df48ea23b9157582fd390679d",
+    "N2_acceptance_sha256": "2d51cbcaaafe30c659873eff5fcabff9bc1841b0d34bb0516f366c3ef2306182",
+    "N2_report_sha256": "73a0af9bb54451fbb6e415de488af2d3bc525ac91952f9507a2d1ad8445df2ea",
+    "NOTICE_sha256": "1868b8ffd26ed6ee4f9038f52a168b2660fb0b88b4af48667d43bb6f3a1b6557",
+    "dataset_card_sha256": "b9ddadbeb99e2714c8c18ab24e40928de554dc943b74afd88ea7780a6b44aad7",
+    "pipeline_sha256": "bc2442faea7774dae3b8209d4d5be1226c0b0c17b5d8a713e62af62293f62494",
+    "dependencies_sha256": "965c8a7e32a8aab701055e7650b89dc9f67572329d20a7788de4d58beafe4551",
+    "packaging_sha256": "d2e80dcbfcdb5fafb2a53ef672db54e73d6ac43de06474ce5de2952a882227c8",
+    "previous_stage_review_sha256": "38f9a80822705200e2236d9080cc625fbe23dcb5d237e3f2171a3c679335cc73"
+  },
+  "complete_payload_checks": {
+    "aggregate_JSON_and_execution_bytes_unchanged_from_hosted_outputs": true,
+    "complete_response_rows_retained_in_gzip": 62228,
+    "complete_excluded_rows_retained_in_gzip": 38269,
+    "both_gzip_hashes_sizes_and_uncompressed_bytes_equal_reviewed_originals": true,
+    "both_gzip_mtime_zero_and_original_filename_absent": true,
+    "all_23_manifest_object_paths_unique": true,
+    "all_local_manifest_object_hashes_and_sizes_match": true,
+    "all_N2_bound_file_hashes_and_sizes_match": true,
+    "original_T06_receipt_uncompressed_identities_retained": true,
+    "source_scripts_or_new_patient_donor_labelled_tables_published": false,
+    "full_labelled_Bothrops_omission_retention_flag_remains_false": true
+  },
+  "content_review": {
+    "V01": "Paired denominator108, all116 category and transition accounting, unavailable D-dimer, cumulative ascertainment, conservative censoring and observation-process alternatives accurately represented.",
+    "Australia": "Administrative episode units, separate periods, suppressed cells, source numerical conflicts and alternative denominators accurately retained. Seven displayed suppression literals versus25 in complete selected sheets explicitly distinguished.",
+    "V02": "Fourteen biological animals, technical repeats, combined11/split13 family accounting and total/exclusive spectral representations distinguished. All91 distances are summarized as dependent distribution summaries, without claiming the individual distances are public.",
+    "joint": "The same14 source-linked pairs, recorded unclottable endpoint, excluded ambiguous Control, all13 comparisons and exact/Holm results accurately reported. Omission families were evaluated and complete per-group sensitivity summaries retained; private labelled omission values are not claimed public. Failure to meet threshold is not equated with equivalence or proof of no association.",
+    "T06": "Four donor contexts,24 assays, common feature family, all62228 response rows and38269 exclusions remain distinct. Exact complete-table numerical acceptance is separately evidenced. Unknown batch/culture/relatedness and finite descriptive interpretation retained.",
+    "figure": "Actual PNG inspected; all25 clinical cells,11 animal families in two representations,13 linked effects and4 complete response stacks visible and readable. Between-animal IQR and omission influence ranges appropriately distinguished from confidence intervals.",
+    "review_receiving": "Copied V01 and independent T06 numerical reviews retain previously accepted hashes. Execution-source-receiving review consistently binds receiving17750903, treea803cf5 and44/44 checks without confusing source tests with scientific validity.",
+    "rights": "NOTICE and card preserve source-specific attribution and rights, NCBI contributor qualifications and LOINC notice; license other remains unchanged. No broad relicensing asserted."
+  },
+  "card_checks": {
+    "previous_card_bytes": 10010,
+    "previous_card_sha256": "289f3c6272a3527f2cfc044233139aacf214e8da86b4b110ae61278020d467c2",
+    "previous_card_exact_prefix_preserved": true,
+    "replacement_limited_to_reviewed_hash_and_size": true,
+    "observed_remote_preimage_evidence": "N2.root_card_preimage records immutable Hub1aa3cc28731c6386079c7bb7abb4b38b03d83de3; this review verifies its exact matching local prior-card bytes, not a new remote readback."
+  },
+  "registration_checks": {
+    "release_count": 35,
+    "prior34_entries_semantically_unchanged": true,
+    "all_prior_stages_hold_reasons_and_other_plan_fields_semantically_unchanged": true,
+    "new_entry": {
+      "id": "2026-12-11-venomics-first-results",
+      "mode": "publish",
+      "consumer_stages": [],
+      "owner_milestone": "T09.hf_publication"
+    },
+    "only_selected_five_result_milestones_changed": [
+      "T06.host_response_results",
+      "V01.aggregate_results",
+      "V01.results",
+      "V02.animal_results",
+      "V02.results"
+    ],
+    "prior_dependency_requirements_unchanged": true,
+    "other_milestones_including_T06_results_unchanged": true,
+    "no_new_uploader_adapter_scheduler_or_workflow": true
+  },
+  "public_path_checks": [
+    {
+      "source": "N2.md",
+      "target": "figures/summary.png",
+      "resolved_Hub_path": "releases/2026-12-11-venomics-first-results/figures/summary.png"
+    },
+    {
+      "source": "N2.md",
+      "target": "execution.json",
+      "resolved_Hub_path": "releases/2026-12-11-venomics-first-results/execution.json"
+    },
+    {
+      "source": "N2.md",
+      "target": "reviews/n2-v01.json",
+      "resolved_Hub_path": "releases/2026-12-11-venomics-first-results/reviews/n2-v01.json"
+    },
+    {
+      "source": "N2.md",
+      "target": "reviews/n2-bothrops.json",
+      "resolved_Hub_path": "releases/2026-12-11-venomics-first-results/reviews/n2-bothrops.json"
+    },
+    {
+      "source": "N2.md",
+      "target": "reviews/t06-independent.json",
+      "resolved_Hub_path": "releases/2026-12-11-venomics-first-results/reviews/t06-independent.json"
+    },
+    {
+      "source": "N2.md",
+      "target": "reviews/n2-t06.json",
+      "resolved_Hub_path": "releases/2026-12-11-venomics-first-results/reviews/n2-t06.json"
+    },
+    {
+      "source": "N2.md",
+      "target": "reviews/n2-t06-searches.json",
+      "resolved_Hub_path": "releases/2026-12-11-venomics-first-results/reviews/n2-t06-searches.json"
+    },
+    {
+      "source": "N2.md",
+      "target": "packaging.json",
+      "resolved_Hub_path": "releases/2026-12-11-venomics-first-results/packaging.json"
+    },
+    {
+      "source": "N2.md",
+      "target": "NOTICE.md",
+      "resolved_Hub_path": "releases/2026-12-11-venomics-first-results/NOTICE.md"
+    },
+    {
+      "source": "N2.md",
+      "target": "N2.json",
+      "resolved_Hub_path": "releases/2026-12-11-venomics-first-results/N2.json"
+    },
+    {
+      "source": "N2.md",
+      "target": "gold/venomics/2026-12-11-first-results/v01/results.json",
+      "resolved_Hub_path": "gold/venomics/2026-12-11-first-results/v01/results.json"
+    },
+    {
+      "source": "N2.md",
+      "target": "gold/venomics/2026-12-11-first-results/bothrops/results.json",
+      "resolved_Hub_path": "gold/venomics/2026-12-11-first-results/bothrops/results.json"
+    },
+    {
+      "source": "N2.md",
+      "target": "gold/venomics/2026-12-11-first-results/t06/receipt.json",
+      "resolved_Hub_path": "gold/venomics/2026-12-11-first-results/t06/receipt.json"
+    },
+    {
+      "source": "N2.md",
+      "target": "gold/venomics/2026-12-11-first-results/t06/feature-response.csv.gz",
+      "resolved_Hub_path": "gold/venomics/2026-12-11-first-results/t06/feature-response.csv.gz"
+    },
+    {
+      "source": "N2.md",
+      "target": "gold/venomics/2026-12-11-first-results/t06/excluded-features.csv.gz",
+      "resolved_Hub_path": "gold/venomics/2026-12-11-first-results/t06/excluded-features.csv.gz"
+    },
+    {
+      "source": "NOTICE.md",
+      "target": "N2.md",
+      "resolved_Hub_path": "releases/2026-12-11-venomics-first-results/N2.md"
+    },
+    {
+      "source": "NOTICE.md",
+      "target": "packaging.json",
+      "resolved_Hub_path": "releases/2026-12-11-venomics-first-results/packaging.json"
+    },
+    {
+      "source": "NOTICE.md",
+      "target": "execution.json",
+      "resolved_Hub_path": "releases/2026-12-11-venomics-first-results/execution.json"
+    },
+    {
+      "source": "dataset-card.md",
+      "target": "releases/2026-12-11-venomics-first-results/N2.md",
+      "resolved_Hub_path": "releases/2026-12-11-venomics-first-results/N2.md"
+    },
+    {
+      "source": "dataset-card.md",
+      "target": "releases/2026-12-11-venomics-first-results/execution.json",
+      "resolved_Hub_path": "releases/2026-12-11-venomics-first-results/execution.json"
+    },
+    {
+      "source": "dataset-card.md",
+      "target": "releases/2026-12-11-venomics-first-results/NOTICE.md",
+      "resolved_Hub_path": "releases/2026-12-11-venomics-first-results/NOTICE.md"
+    },
+    {
+      "source": "dataset-card.md",
+      "target": "releases/2026-12-11-venomics-first-results/figures/summary.png",
+      "resolved_Hub_path": "releases/2026-12-11-venomics-first-results/figures/summary.png"
+    }
+  ],
+  "resolved_findings": [
+    {
+      "item": "Historical T06 path names",
+      "resolution": "N2.md and N2.json explicitly map the preserved author search and acceptance paths to the two public records; record hashes match."
+    },
+    {
+      "item": "Distance retention wording",
+      "resolution": "Dependency scope and N2 acceptance now say summaries over all91 dependent distances rather than individual distance values retained."
+    },
+    {
+      "item": "Adjusted-association null wording",
+      "resolution": "N2 acceptance states none meets the adjusted threshold and describes the complete multiplicity-adjusted family; N2.md retains non-equivalence caveat."
+    }
+  ],
+  "unresolved_issues": [],
+  "user_decision_required": false,
+  "remaining_publication_boundary": "This acceptance covers these prepared bytes and scoped registration. Publication is not yet claimed; the existing trusted publisher must run on the accepted receiving revision and retain immutable object readback. Root still owns final source/CI acceptance and actual publication."
+}

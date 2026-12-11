@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/t06_results",
+  "observed_at_utc": "2026-12-11T02:41:43.137840+00:00",
+  "decision": "accepted_receiving_source_proof",
+  "receiving_revision": "17750903c36273f475dd6110828d04b346dcd98e",
+  "receiving_tree": "a803cf5e0f52dfd31b0aed1229b27e4822b63d4a",
+  "strict_run_id": 48696921855,
+  "artifact_id": 16479857350,
+  "artifact_bytes": 305075,
+  "artifact_sha256": "1fa2c3a95eae30eb45bc2ad20e154797db32105097f4a0adc0a137fbd5edb12f",
+  "receipt_sha256": "9b800485544173c403c2f6ddfb6423b9ba2d7111db93d0dfac64eea149456565",
+  "verification_scope": "full",
+  "receipt_status": "passed",
+  "dirty_paths": [],
+  "not_applicable_checks": [],
+  "full_check_count": 44,
+  "passed_check_count": 44,
+  "check_evidence": [
+    {
+      "name": "rust-version",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+    },
+    {
+      "name": "python-version",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "b01b5da7ac6a0ecc5ff1aee7998c4ad10df616dc53585c5e44d3c6b916cfaf11"
+    },
+    {
+      "name": "uv-version",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "e417f4b457156216cccc36800b3a66200831337d3696ff9ab63dbd6186792035"
+    },
+    {
+      "name": "cargo-llvm-cov-version",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "35c027b707427b0becc406096c32bd507961068f5d869735d7997da10bf44fd7"
+    },
+    {
+      "name": "cargo-audit-version",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "099b5e31c557b0bcbf0fc8152869301670c0fac7bf23306539fb83030a46ec54"
+    },
+    {
+      "name": "gitleaks-version",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "c9fd9ccb6682c54b5fcb0363757b6c6873564e7c067f70b3b5581b611528b9f4"
+    },
+    {
+      "name": "actionlint-version",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "9d34cdaec053c6005199c08f2bac628bd8c087303faa26fd8ab58c3e22216ff5"
+    },
+    {
+      "name": "diff",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "python-lock",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "2ef471f4597768aa48a6ba7ced0900814d9c2a4ae24b7529487ea480489f1efe"
+    },
+    {
+      "name": "contracts",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "7bd0f45e0afb42b724a58e49f8ce54490efddbb6527bad0e0299abd2eb53475b"
+    },
+    {
+      "name": "workflow-lint",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "rust-format",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "rust-clippy",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "5898be058b258e7ba6136ac4d59bd7bde87338791272b25908f704770818398d"
+    },
+    {
+      "name": "rust-test-debug",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "d90c91c497fe73bd8d863f2146cb89201d33278dacf5ffcddc9799cd378a646d"
+    },
+    {
+      "name": "rust-test-release",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "932150869bc261d52ea528191d8e8df07f447401a556010b4e3f6a979b3d0ede"
+    },
+    {
+      "name": "rust-doctests",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "a8d31cad264f5db9cff54b4e1c4d1f8683b415f7e5dd43c4a7ee5d8396b7c8ad"
+    },
+    {
+      "name": "rust-docs",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "3f0c8360c52e1d75c542092c734513dbb93c22618b6a27e27b2fbb3ddf7785be"
+    },
+    {
+      "name": "sesame-rust-format",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "sesame-rust-clippy",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "fda21ebe1e0f62c18d85e4363fe5e392e682de6b148eaca7bd2dc1f4bf83ca1e"
+    },
+    {
+      "name": "sesame-rust-test-debug",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "6909a7e2dc80a1ee85ca5b0c2aba5002dc3b977da91141ac84903f8d79b58736"
+    },
+    {
+      "name": "sesame-rust-test-release",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "dca332899c19afa0367ec22deeea54929326f55ddca43161aa738041a4ff8bda"
+    },
+    {
+      "name": "sesame-rust-doctests",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "68772345a02b84fbb1924601011152350ca603a4b2acf5109e038d9216a4fe17"
+    },
+    {
+      "name": "sesame-rust-docs",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "4acec1446140e6520513ac61ea92642d87f1d52c903b932859f93ebc86d40009"
+    },
+    {
+      "name": "python-lint",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "name": "python-format",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "cf764d22188c7061651e8acb52e5167813c88ad8a67aa79ac2a57b241c6d5f0b"
+    },
+    {
+      "name": "python-types",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "6d88a1b220adb7a3d62092b6e38431f0b3fe8babe9864fab90e5849766260332"
+    },
+    {
+      "name": "harness-tests",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "43f0866e44ad41d80958c68280cfb8874cc46c863277a8c18668dea8393eb6c3"
+    },
+    {
+      "name": "publisher-tests",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "47c4261f5f4652c326602eaf3e122f1d42dd9770be567af769e470314e50fc55"
+    },
+    {
+      "name": "limma-consumer-contract",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "3cff194a7dbe46b8d839c3b47f2f333cfc62793e757d193fe6b18dd95ec61af7"
+    },
+    {
+      "name": "python-coverage",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "48623901940c3819e2e49920acd0346ba3aee28f550d9032202e6899fa98efc4"
+    },
+    {
+      "name": "python-coverage-summary",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "427993a152653509872f5eecf785a3f33f2f61cf439dde194772fd9c99828fd4"
+    },
+    {
+      "name": "rust-coverage",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "fd2f30456fa91fc3c75631dea7964765298ff517e31a3cecba4c143dda7dd660"
+    },
+    {
+      "name": "rust-advisories",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "59c02477dc6a7f858c3db21fb3fadc074f18c2d0b9c156bebdef1c178468040e"
+    },
+    {
+      "name": "rust-coverage-xml",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "7106f04d5b464f871f6fe77a69f0014879f5c4c329e6e2d497c5ca83f1672582"
+    },
+    {
+      "name": "sesame-rust-coverage",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "789a3cee87967611ca3e9aca70ff751451b68495b1d0e0591d7e320e5e58906c"
+    },
+    {
+      "name": "sesame-rust-advisories",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "e8ed43778bdf25a52761bc8372eb353e548de37fe06824f26cf9ad9caa7b6ed5"
+    },
+    {
+      "name": "sesame-rust-coverage-xml",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "15ae6446a112c4aba467ac3e68d14096cbd3eec727c7a2267a4b6b97bd148507"
+    },
+    {
+      "name": "sesame-rust-dependency-inventory",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "c76ff3c9480a3e328fb4b02d406cbc7b620aac442fc474204ecc2e4dbfad80be"
+    },
+    {
+      "name": "patch-coverage",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "5101d69f8bb201a0b5ca85579c1e654d6bbf440d9cdea70c9abf10ed96ff11ad"
+    },
+    {
+      "name": "python-advisories",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "15950a68a7ed99c59779717acefdceb3f69cfd31bde67d2c954f2a3cea4d7955"
+    },
+    {
+      "name": "rust-dependency-inventory",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "47afe6232a66c950c732773b2991e7dce284cc698056aef9312b209fd76415ca"
+    },
+    {
+      "name": "source-secrets",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "28a7e2aa2cb9fcc726f146913f8836ce29a02cc5536c902837b1a3d101d61ed7"
+    },
+    {
+      "name": "complete-history",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "history-secrets",
+      "status": "passed",
+      "exit_code": 0,
+      "unique_log_present": true,
+      "log_sha256": "1bfb39fd323d0d3dbef4231dce9e61f2d941ba8fa643183683ec456b7b4524f6"
+    }
+  ],
+  "source_fingerprint_sha256": "74eeab97781172e1332cfb461ebc4ac32aef312d16b481c622da69e307c30c62",
+  "matches_candidate_receipt_fingerprint": true,
+  "pr_native_artifact": {
+    "artifact_id": 16479171426,
+    "bytes": 307626,
+    "sha256": "3861888f7a709b2c816f03f6111016721c2670b6295d813e02b5aeb515acfb50",
+    "native_hook": {
+      "base": "a8f607ce68b3224c5334d812cee1fccf55070a1d",
+      "candidate": "4c4bd689ccd7d8ad306b2fb2e0507547b35a0584",
+      "tree": "a803cf5e0f52dfd31b0aed1229b27e4822b63d4a",
+      "replay_commit": "48aedc519179b638de2b4df125367240a2dbe545",
+      "hook_passed": true
+    },
+    "receipt_full_checks": 44,
+    "receipt_all_passed": true,
+    "receipt_source_revision": "a8f607ce68b3224c5334d812cee1fccf55070a1d",
+    "source_identity_note": "The PR native replay receipt records the base revision; the native-hook candidate/tree and complete source fingerprint bind the tested replay to the exact candidate. The receiving-main receipt directly records the merged source revision."
+  },
+  "prior_evidence": [
+    "initial-observation.json",
+    "ruleset-and-freeze-readback.json"
+  ],
+  "push_context_note": "Receiving Strict and privacy succeeded; dependency review is correctly skipped for the push event, as reported by the integration owner. This artifact proof evaluates the actual full Strict receipt rather than treating that skip as a pass.",
+  "limits": [
+    "No source mutation, source rebuild, or additional real-data execution was performed for this receipt.",
+    "Hosted code gates do not confer owner-device acceptance or scientific validity.",
+    "Scientific numeric acceptance is separately recorded by the independent T06 reviewer."
+  ]
+}

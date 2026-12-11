@@ -1,0 +1,50 @@
+{
+  "reviewer": "/root/v01_results",
+  "date_local": "2026-12-11",
+  "scope": "Actual visual inspection of regenerated PNG plus SVG text-position inspection from the same Matplotlib figure.",
+  "decision": "accepted_presentation_repair",
+  "visual_findings": [
+    "Final panel D legend is a single row between the x-axis label and the caption, with clear separation.",
+    "All 25 cells in panel A, 11 families in each of two representations in B, 13 effects with omission ranges in C, and four complete stacked contrasts in D remain visible.",
+    "All panel titles, tick labels, units, captions and footer are readable without clipping or overlap.",
+    "The small other/near-zero category is retained at its true width and its exact counts 5, 5, 14, 13 are printed in the caption; no visual inflation."
+  ],
+  "original_issue": "Panel D legend overlapped the bottom caption.",
+  "repair_iterations": "An initial private render cleared the caption but crowded the D axis label; the final render reserves more axis-label space and a single-row legend.",
+  "png_sha256": "3a1930e5aefa328626580df5e1288990a3d9a0a9654285e98a0395393a57a0a0",
+  "svg_sha256": "ce39b652e205c32fd22bcaaca5b460b45a6edcfa5d62c05d303c9a7661ae1ef7",
+  "svg_D_text_positions": [
+    {
+      "text": "Proportion of all 15,557 eligible features",
+      "x": "1009.231579",
+      "y": "983.573013"
+    },
+    {
+      "text": "Mean direction retained",
+      "x": "791.863158",
+      "y": "1010.224098"
+    },
+    {
+      "text": "Direction reversed",
+      "x": "954.98972",
+      "y": "1010.224098"
+    },
+    {
+      "text": "Other / near zero",
+      "x": "1091.27097",
+      "y": "1010.224098"
+    },
+    {
+      "text": "Four donor omissions per feature and contrast; 24 assays.",
+      "x": null,
+      "y": null
+    }
+  ],
+  "source_values_or_families_changed": false,
+  "checks": [
+    "Exact three payload SHA-256 checks during each render.",
+    "Dimension/count assertions cover 116 patients, 11 families, 13 comparisons with 14 omissions, and four contrasts with 15,557 features.",
+    "Ruff check and formatting passed."
+  ],
+  "limitation": "SVG was inspected structurally from its text positions and exported from the visually inspected Matplotlib figure; no separate SVG rasterizer is installed."
+}

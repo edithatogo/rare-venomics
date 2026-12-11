@@ -1,0 +1,774 @@
+{
+  "schema_version": 2,
+  "gate": "N2",
+  "review_id": "v01-independent-bothrops-n2-20261211",
+  "date_local": "2026-12-11",
+  "timezone": "Australia/Brisbane",
+  "observed_at_utc": "2026-12-11 02:31:01 UTC",
+  "reviewer": {
+    "agent": "/root/v01_results",
+    "roles": [
+      "R05",
+      "R06"
+    ],
+    "independent_from_consumer_author": true,
+    "actual_review": true,
+    "simulation": false
+  },
+  "analysis_id": "venomics-bothrops-first-results-2026-12-11",
+  "decision": "accepted_for_complete_benchmark_reporting",
+  "novelty_decision": "benchmark-only",
+  "bindings": {
+    "execution_source_revision": "17750903c36273f475dd6110828d04b346dcd98e",
+    "n1_revision": "ffc248ac7bd32b1d33c54a4e9ee85fe1ad3738d3",
+    "hub_source_revision": "5d6bc611a16e39b061c670f60611a05a3b187afe",
+    "n1_sha256": "8bf12cbd7c9688e36265337c13512e5353656d990a3f333ac83330f5e9363cfc",
+    "freeze_sha256": "0e27a53c9466e114618d4c80fed246c1d04dec0ac771f14a15e20812bcf3f98a",
+    "consumer_sha256": "5135b02e875100120fe1192863e61f4f87de1bbd31d27024079660be1d793d09",
+    "source_manifest_sha256": "23fe41d1bcea192b4caa42b92a45262a4dd2e16420f06fd377ff4fef16bf1864",
+    "output_sha256": "33d7aebf0033b94e9e4ed577907ad87da99b390a9fdac9ee7061da0081c3f7b1",
+    "output_bytes": 40371,
+    "execution_receipt_sha256": "56e20128bfddb78c4b8424d409af80f65461e7b83028fe3a530072afc52752c8",
+    "hosted_run_id": 48696921838,
+    "hosted_run_status": "completed/success",
+    "hosted_event": "push",
+    "hosted_artifact_id": 16479199845,
+    "hosted_artifact_sha256": "9491365e656764644fd8b6ad7938d7d28f77826190c469f07a4993571d9f4c5c",
+    "hosted_artifact_bytes": 5433357,
+    "source_objects": [
+      {
+        "path": "bronze/venomics/bothrops-pairs/pntd.0008299.s001.xlsx",
+        "sha256": "c9af36cb6cca128e02b548ed29ae256e1ebf98a3b1cf21fb872bc4ff9908afa9",
+        "bytes": 52383
+      },
+      {
+        "path": "bronze/venomics/bothrops-pairs/PMC7302866.1.json",
+        "sha256": "072aefac57b5c3d0c6734817fd57116fd93f94a9da4dba801684e43943ce106e",
+        "bytes": 1821
+      },
+      {
+        "path": "bronze/venomics/bothrops-pairs/PMC7302866.1.xml",
+        "sha256": "f3d001581491cc5a9e44666990dbe0b0500ac039b84eb558214575982bb3ee4c",
+        "bytes": 189860
+      },
+      {
+        "path": "bronze/venomics/bothrops-pairs/pntd.0008299.s002.xlsx",
+        "sha256": "59f3cf57e13a9316b9c346bf28b5cd6b7b334b81754a006cb40c624b45259259",
+        "bytes": 4506432
+      }
+    ],
+    "frozen_implementation_pins_verified": {
+      "scripts/venomics_bothrops_results.py": "5135b02e875100120fe1192863e61f4f87de1bbd31d27024079660be1d793d09",
+      "scripts/lysosomal_workbook_design.py": "8b293d18b1a255bb9094bdcafc12cea9081d16945188878d602a3a3db53ea283",
+      "scripts/lysosomal_workbook_structure.py": "60ac73dc82996aa21ed2e9db371d116760d01cd2792170deddfcab4b43df63da",
+      "research/qualification/venomics-designs-2026-12-11/v02/qualify.py": "f1bf3902b1a97d3e32461e6bb637124881081e874c1516f4c8ce4e986813ef18",
+      "research/qualification/venomics-designs-2026-12-11/joint/qualify.py": "0a5ec63fbab6c4f46bb599b67149305d549e4d6da2fe6a129ffb4d833fdce811",
+      "research/qualification/venomics-designs-2026-12-11/v02/qualification.json": "a4e7993a451ebaeee7f57a12147982a921f0f1fb1991674a33900b9ba36fa103",
+      "research/qualification/venomics-designs-2026-12-11/joint/qualification.json": "ec7451d9b8cd53370701f778cc1ca0fb639eb88d921159e809980da4e0bff128",
+      "research/releases/2026-12-11-v02-animal-originals/manifest.json": "23fe41d1bcea192b4caa42b92a45262a4dd2e16420f06fd377ff4fef16bf1864"
+    }
+  },
+  "verification": {
+    "source_parsing": "Standalone stdlib XLSX/JATS parsing, exact original bytes, raw numeric literals through Decimal/Fraction, both 14-key source axes checked; only the documented BBATX_5 alias used. Control columns P/AF and redundant SVMP row 97 excluded.",
+    "numerical_oracle": "Direct cross-group pair wins and ties for every fixed-size allocation; Holm computed by the step-down maximum formula. No production consumer, source qualifier or rank helper imported. Hellinger independently evaluated through the Bhattacharyya-coefficient identity.",
+    "primary_comparisons": 13,
+    "allocations_per_primary_comparison": 3003,
+    "omission_runs": 14,
+    "comparisons_per_omission": 13,
+    "omission_allocation_counts": [
+      1287,
+      1716
+    ],
+    "animal_family_summaries": 48,
+    "dependent_distance_summaries": 4,
+    "scalar_comparisons": 1031,
+    "max_float_difference": 7.008282842946301e-16,
+    "absolute_float_tolerance": 1e-12,
+    "exact_integer_probability_discrepancies": 0,
+    "source_closure_max_absolute_errors": {
+      "total_spectra": 7.25e-13,
+      "exclusive_unique_spectra": 1.1417e-13
+    },
+    "script_sha256": "65b455d00d608e84b721bae8af2fe6bc2e11bf400dee3053a02b538b6a6284d5",
+    "oracle_receipt_sha256": "4c75422651affa985e8609094f7bb45caa5679ab1be69bf80f9a89b60e2a4125",
+    "original_hosted_omission_retention": false,
+    "retention_interpretation": "Production evaluated all 14 families and exported their complete per-group aggregates. Optional labelled omission rows were not requested; the output correctly reports false. Independent reviewer retained its complete recomputation privately with mode 0600.",
+    "reviewer_private_omission_sha256": "18c7b8f981f7f850632609bdc31d6b5983ddec1a010653a0436e13abfe88bb83"
+  },
+  "results": {
+    "biological_units": 14,
+    "positive_n": 8,
+    "negative_n": 6,
+    "primary_holm_le_0_05": 0,
+    "omission_holm_le_0_05_across_182": 0,
+    "complete_primary_family": [
+      {
+        "group": "CRISP",
+        "doubled_u": 48,
+        "rank_biserial": 0.0,
+        "extreme_allocations": 3003,
+        "allocations": 3003,
+        "p_exact": 1.0,
+        "holm_exact": 1.0,
+        "holm_numerator": 1,
+        "holm_denominator": 1,
+        "ties_present": false,
+        "omission_effect_range": [
+          -0.15,
+          0.2
+        ],
+        "omission_exact_p_range": [
+          0.6216006216006216,
+          1.0
+        ],
+        "omission_holm_range": [
+          1.0,
+          1.0
+        ],
+        "omission_positive_negative_zero": [
+          5,
+          7,
+          2
+        ],
+        "omission_holm_le_0_05_runs": 0
+      },
+      {
+        "group": "CTL",
+        "doubled_u": 56,
+        "rank_biserial": 0.16666666666666666,
+        "extreme_allocations": 1988,
+        "allocations": 3003,
+        "p_exact": 0.662004662004662,
+        "holm_exact": 1.0,
+        "holm_numerator": 1,
+        "holm_denominator": 1,
+        "ties_present": false,
+        "omission_effect_range": [
+          0.047619047619047616,
+          0.35
+        ],
+        "omission_exact_p_range": [
+          0.3543123543123543,
+          0.9452214452214452
+        ],
+        "omission_holm_range": [
+          1.0,
+          1.0
+        ],
+        "omission_positive_negative_zero": [
+          14,
+          0,
+          0
+        ],
+        "omission_holm_le_0_05_runs": 0
+      },
+      {
+        "group": "HYAL",
+        "doubled_u": 61,
+        "rank_biserial": 0.2708333333333333,
+        "extreme_allocations": 1280,
+        "allocations": 3003,
+        "p_exact": 0.42624042624042624,
+        "holm_exact": 1.0,
+        "holm_numerator": 1,
+        "holm_denominator": 1,
+        "ties_present": true,
+        "omission_effect_range": [
+          0.15,
+          0.525
+        ],
+        "omission_exact_p_range": [
+          0.1320901320901321,
+          0.7233877233877234
+        ],
+        "omission_holm_range": [
+          1.0,
+          1.0
+        ],
+        "omission_positive_negative_zero": [
+          14,
+          0,
+          0
+        ],
+        "omission_holm_le_0_05_runs": 0
+      },
+      {
+        "group": "LAAO",
+        "doubled_u": 20,
+        "rank_biserial": -0.5833333333333334,
+        "extreme_allocations": 244,
+        "allocations": 3003,
+        "p_exact": 0.08125208125208125,
+        "holm_exact": 0.975024975024975,
+        "holm_numerator": 976,
+        "holm_denominator": 1001,
+        "ties_present": false,
+        "omission_effect_range": [
+          -0.8,
+          -0.5
+        ],
+        "omission_exact_p_range": [
+          0.018648018648018648,
+          0.17094017094017094
+        ],
+        "omission_holm_range": [
+          0.24242424242424243,
+          1.0
+        ],
+        "omission_positive_negative_zero": [
+          0,
+          14,
+          0
+        ],
+        "omission_holm_le_0_05_runs": 0
+      },
+      {
+        "group": "NGF",
+        "doubled_u": 28,
+        "rank_biserial": -0.4166666666666667,
+        "extreme_allocations": 652,
+        "allocations": 3003,
+        "p_exact": 0.21711621711621712,
+        "holm_exact": 1.0,
+        "holm_numerator": 1,
+        "holm_denominator": 1,
+        "ties_present": true,
+        "omission_effect_range": [
+          -0.6,
+          -0.3
+        ],
+        "omission_exact_p_range": [
+          0.08857808857808858,
+          0.41181041181041184
+        ],
+        "omission_holm_range": [
+          1.0,
+          1.0
+        ],
+        "omission_positive_negative_zero": [
+          0,
+          14,
+          0
+        ],
+        "omission_holm_le_0_05_runs": 0
+      },
+      {
+        "group": "NUC",
+        "doubled_u": 38,
+        "rank_biserial": -0.20833333333333334,
+        "extreme_allocations": 1720,
+        "allocations": 3003,
+        "p_exact": 0.5727605727605728,
+        "holm_exact": 1.0,
+        "holm_numerator": 1,
+        "holm_denominator": 1,
+        "ties_present": false,
+        "omission_effect_range": [
+          -0.45,
+          -0.05
+        ],
+        "omission_exact_p_range": [
+          0.2222222222222222,
+          0.9432789432789432
+        ],
+        "omission_holm_range": [
+          1.0,
+          1.0
+        ],
+        "omission_positive_negative_zero": [
+          0,
+          14,
+          0
+        ],
+        "omission_holm_le_0_05_runs": 0
+      },
+      {
+        "group": "PDE",
+        "doubled_u": 44,
+        "rank_biserial": -0.08333333333333333,
+        "extreme_allocations": 2558,
+        "allocations": 3003,
+        "p_exact": 0.8518148518148518,
+        "holm_exact": 1.0,
+        "holm_numerator": 1,
+        "holm_denominator": 1,
+        "ties_present": false,
+        "omission_effect_range": [
+          -0.23809523809523808,
+          0.047619047619047616
+        ],
+        "omission_exact_p_range": [
+          0.5337995337995338,
+          1.0
+        ],
+        "omission_holm_range": [
+          1.0,
+          1.0
+        ],
+        "omission_positive_negative_zero": [
+          3,
+          9,
+          2
+        ],
+        "omission_holm_le_0_05_runs": 0
+      },
+      {
+        "group": "PLA2",
+        "doubled_u": 46,
+        "rank_biserial": -0.041666666666666664,
+        "extreme_allocations": 2852,
+        "allocations": 3003,
+        "p_exact": 0.9497169497169498,
+        "holm_exact": 1.0,
+        "holm_numerator": 1,
+        "holm_denominator": 1,
+        "ties_present": false,
+        "omission_effect_range": [
+          -0.25,
+          0.15
+        ],
+        "omission_exact_p_range": [
+          0.5236985236985237,
+          1.0
+        ],
+        "omission_holm_range": [
+          1.0,
+          1.0
+        ],
+        "omission_positive_negative_zero": [
+          5,
+          8,
+          1
+        ],
+        "omission_holm_le_0_05_runs": 0
+      },
+      {
+        "group": "SVMP - I",
+        "doubled_u": 42,
+        "rank_biserial": -0.125,
+        "extreme_allocations": 2266,
+        "allocations": 3003,
+        "p_exact": 0.7545787545787546,
+        "holm_exact": 1.0,
+        "holm_numerator": 1,
+        "holm_denominator": 1,
+        "ties_present": false,
+        "omission_effect_range": [
+          -0.2857142857142857,
+          0.0
+        ],
+        "omission_exact_p_range": [
+          0.44522144522144524,
+          1.0
+        ],
+        "omission_holm_range": [
+          1.0,
+          1.0
+        ],
+        "omission_positive_negative_zero": [
+          0,
+          10,
+          4
+        ],
+        "omission_holm_le_0_05_runs": 0
+      },
+      {
+        "group": "SVMP - II",
+        "doubled_u": 80,
+        "rank_biserial": 0.6666666666666666,
+        "extreme_allocations": 128,
+        "allocations": 3003,
+        "p_exact": 0.042624042624042624,
+        "holm_exact": 0.5541125541125541,
+        "holm_numerator": 128,
+        "holm_denominator": 231,
+        "ties_present": false,
+        "omission_effect_range": [
+          0.6,
+          0.8
+        ],
+        "omission_exact_p_range": [
+          0.018648018648018648,
+          0.09324009324009325
+        ],
+        "omission_holm_range": [
+          0.24242424242424243,
+          1.0
+        ],
+        "omission_positive_negative_zero": [
+          14,
+          0,
+          0
+        ],
+        "omission_holm_le_0_05_runs": 0
+      },
+      {
+        "group": "SVMP - III",
+        "doubled_u": 50,
+        "rank_biserial": 0.041666666666666664,
+        "extreme_allocations": 2852,
+        "allocations": 3003,
+        "p_exact": 0.9497169497169498,
+        "holm_exact": 1.0,
+        "holm_numerator": 1,
+        "holm_denominator": 1,
+        "ties_present": false,
+        "omission_effect_range": [
+          -0.09523809523809523,
+          0.19047619047619047
+        ],
+        "omission_exact_p_range": [
+          0.6282051282051282,
+          1.0
+        ],
+        "omission_holm_range": [
+          1.0,
+          1.0
+        ],
+        "omission_positive_negative_zero": [
+          5,
+          3,
+          6
+        ],
+        "omission_holm_le_0_05_runs": 0
+      },
+      {
+        "group": "SVSP",
+        "doubled_u": 40,
+        "rank_biserial": -0.16666666666666666,
+        "extreme_allocations": 1988,
+        "allocations": 3003,
+        "p_exact": 0.662004662004662,
+        "holm_exact": 1.0,
+        "holm_numerator": 1,
+        "holm_denominator": 1,
+        "ties_present": false,
+        "omission_effect_range": [
+          -0.3,
+          0.0
+        ],
+        "omission_exact_p_range": [
+          0.43512043512043513,
+          1.0
+        ],
+        "omission_holm_range": [
+          1.0,
+          1.0
+        ],
+        "omission_positive_negative_zero": [
+          0,
+          13,
+          1
+        ],
+        "omission_holm_le_0_05_runs": 0
+      },
+      {
+        "group": "VEGF",
+        "doubled_u": 52,
+        "rank_biserial": 0.08333333333333333,
+        "extreme_allocations": 2558,
+        "allocations": 3003,
+        "p_exact": 0.8518148518148518,
+        "holm_exact": 1.0,
+        "holm_numerator": 1,
+        "holm_denominator": 1,
+        "ties_present": false,
+        "omission_effect_range": [
+          -0.1,
+          0.2
+        ],
+        "omission_exact_p_range": [
+          0.6216006216006216,
+          0.9452214452214452
+        ],
+        "omission_holm_range": [
+          1.0,
+          1.0
+        ],
+        "omission_positive_negative_zero": [
+          10,
+          4,
+          0
+        ],
+        "omission_holm_le_0_05_runs": 0
+      }
+    ],
+    "animal_distance_summaries": {
+      "total_spectra": {
+        "primary_11_families": {
+          "n": 91,
+          "minimum": 0.04791807999607307,
+          "q1": 0.09665187647358298,
+          "median": 0.12320142317688597,
+          "q3": 0.1674078614502898,
+          "maximum": 0.24965323843986512,
+          "iqr": 0.07075598497670682,
+          "zero_count": 0
+        },
+        "secondary_13_groups": {
+          "n": 91,
+          "minimum": 0.07116746512930501,
+          "q1": 0.1345376978221105,
+          "median": 0.17066481403926892,
+          "q3": 0.20796201370287537,
+          "maximum": 0.27454078347386685,
+          "iqr": 0.07342431588076487,
+          "zero_count": 0
+        }
+      },
+      "exclusive_unique_spectra": {
+        "primary_11_families": {
+          "n": 91,
+          "minimum": 0.03693140947878531,
+          "q1": 0.08854445131590265,
+          "median": 0.10564534760140194,
+          "q3": 0.1365005710875455,
+          "maximum": 0.20729806709711143,
+          "iqr": 0.047956119771642866,
+          "zero_count": 0
+        },
+        "secondary_13_groups": {
+          "n": 91,
+          "minimum": 0.058306939811663475,
+          "q1": 0.09846338996274101,
+          "median": 0.12288106235927186,
+          "q3": 0.15241895883823423,
+          "maximum": 0.24174581381461274,
+          "iqr": 0.053955568875493215,
+          "zero_count": 0
+        }
+      }
+    },
+    "animal_primary_total_all11_families": [
+      {
+        "group": "CRISP",
+        "n": 14,
+        "minimum": 0.01444564824846515,
+        "q1": 0.018601384157657812,
+        "median": 0.021074878281599402,
+        "q3": 0.025160302218646225,
+        "maximum": 0.02784264415304473,
+        "iqr": 0.006558918060988413,
+        "zero_count": 0
+      },
+      {
+        "group": "CTL",
+        "n": 14,
+        "minimum": 0.12323596980636693,
+        "q1": 0.19724637150213575,
+        "median": 0.2811283601832722,
+        "q3": 0.2858123186038959,
+        "maximum": 0.37618664521319384,
+        "iqr": 0.08856594710176013,
+        "zero_count": 0
+      },
+      {
+        "group": "HYAL",
+        "n": 14,
+        "minimum": 0.0,
+        "q1": 0.0012138026703658747,
+        "median": 0.005740682775705088,
+        "q3": 0.007353693437976195,
+        "maximum": 0.012451361867704281,
+        "iqr": 0.00613989076761032,
+        "zero_count": 4
+      },
+      {
+        "group": "LAAO",
+        "n": 14,
+        "minimum": 0.01335478680611424,
+        "q1": 0.022954631813237782,
+        "median": 0.03676194295767902,
+        "q3": 0.0644455939825543,
+        "maximum": 0.07889286386744493,
+        "iqr": 0.04149096216931651,
+        "zero_count": 0
+      },
+      {
+        "group": "NGF",
+        "n": 14,
+        "minimum": 0.0,
+        "q1": 0.002310078892877231,
+        "median": 0.00332079227084667,
+        "q3": 0.008794695960735937,
+        "maximum": 0.018075691960082848,
+        "iqr": 0.006484617067858706,
+        "zero_count": 2
+      },
+      {
+        "group": "NUC",
+        "n": 14,
+        "minimum": 0.0026529597081744317,
+        "q1": 0.005690192632060154,
+        "median": 0.008750897570489777,
+        "q3": 0.011098513917742723,
+        "maximum": 0.022992635171546615,
+        "iqr": 0.0054083212856825685,
+        "zero_count": 0
+      },
+      {
+        "group": "PDE",
+        "n": 14,
+        "minimum": 0.012141967621419678,
+        "q1": 0.016206950088822763,
+        "median": 0.018038423649067555,
+        "q3": 0.02084949998081078,
+        "maximum": 0.024446646845061114,
+        "iqr": 0.0046425498919880175,
+        "zero_count": 0
+      },
+      {
+        "group": "PLA2",
+        "n": 14,
+        "minimum": 0.04427126513016084,
+        "q1": 0.05362399074194173,
+        "median": 0.06524696108246264,
+        "q3": 0.06967758715301259,
+        "maximum": 0.1722651338243219,
+        "iqr": 0.01605359641107086,
+        "zero_count": 0
+      },
+      {
+        "group": "SVMP",
+        "n": 14,
+        "minimum": 0.4162026225974492,
+        "q1": 0.4642738334143004,
+        "median": 0.48854447039878646,
+        "q3": 0.5226818359389496,
+        "maximum": 0.6381686905152609,
+        "iqr": 0.05840800252464917,
+        "zero_count": 0
+      },
+      {
+        "group": "SVSP",
+        "n": 14,
+        "minimum": 0.05467459530888667,
+        "q1": 0.06166199957112106,
+        "median": 0.06494038193561419,
+        "q3": 0.0727051996187342,
+        "maximum": 0.12322615412250765,
+        "iqr": 0.011043200047613139,
+        "zero_count": 0
+      },
+      {
+        "group": "VEGF",
+        "n": 14,
+        "minimum": 0.0,
+        "q1": 0.004115070396386612,
+        "median": 0.0069266394018539425,
+        "q3": 0.011086787340064776,
+        "maximum": 0.01618764453254047,
+        "iqr": 0.006971716943678164,
+        "zero_count": 1
+      }
+    ],
+    "animal_interpretation": "Observed variation among the 14 culprit snakes is described; SVMP and CTL dominate total-spectral shares. Exclusive-unique measurement changes quantitative shares and distance summaries. These are two representations of the same observations, not independent replication.",
+    "joint_interpretation": "SVMP-II has the strongest raw association (r=2/3,128/3003), retaining positive direction in all 14 omissions. Its Holm value128/231 does not meet the frozen 0.05 flag. No group meets that flag in the primary family or any omitted family. This is not evidence of equivalence or absence of biologically relevant association."
+  },
+  "findings": [
+    {
+      "id": "N2-B01",
+      "severity": "none",
+      "finding": "Complete frozen family and both animal representations reproduced independently. No numerical, unit-axis, control-inclusion or multiplicity discrepancy found.",
+      "decision": "accepted"
+    },
+    {
+      "id": "N2-B02",
+      "severity": "interpretation",
+      "finding": "Highlighting raw SVMP-II p=0.0426 alone would omit the frozen 13-group family; adjusted p=0.5541 and complete omission diagnostics must accompany it.",
+      "decision": "report_complete_family"
+    },
+    {
+      "id": "N2-B03",
+      "severity": "interpretation",
+      "finding": "No adjusted flag in 14 selected pairs does not prove no venom-clinical relation. Omission ranges are dependent influence diagnostics, not population confidence intervals.",
+      "decision": "retain_uncertainty"
+    },
+    {
+      "id": "N2-B04",
+      "severity": "none",
+      "finding": "All14 omission families were evaluated, while the optional full labelled production export was not requested. The explicit false retention field is accurate.",
+      "decision": "no_repair_required"
+    }
+  ],
+  "strongest_alternative_explanation": "Relative spectral association can reflect compositional closure, unmeasured delivered dose, host susceptibility, access delay, selection of symptomatic snake-bringing patients, venom collection or assay effects. Conditional label exchangeability is not established; no adjusted causal or predictive interpretation is available.",
+  "claim_limits": [
+    "Fourteen source-reported individual snakes and their linked exposures are the units; technical LC-MS duplicates are collapsed and do not increase n.",
+    "The 91 pairwise distances are dependent and do not represent 91 animals.",
+    "The endpoint remains source-reported Lee-White unclottable blood at admission; the exact cutoff is not deposited and this is not an independently adjudicated VICC diagnosis.",
+    "The captive Control pool-versus-single description remains unresolved and Control is excluded.",
+    "Spectral shares are not mass fractions, toxin concentrations, delivered doses or biological absence; exact zero signal is retained without imputation.",
+    "No animal age, sex, genotype, locality, between-species, isoform-selected, alternate-clinical-outcome or exclusive-unique joint test has been added.",
+    "No causal, population, clinical deployment, treatment or antivenom conclusion follows."
+  ],
+  "novelty": {
+    "original_data": "Original 2020 measured/deposited spectral tables and same 14 clinical pairs; no new participant, animal, specimen or assay.",
+    "original_derived_analysis": "The source already reports family/isoform clinical correlations, including PII-class SVMP and unclottable blood. Its selected Spearman analyses are not the same frozen statistical procedure.",
+    "current_secondary_analysis": "Complete closed-family animal descriptions, exact tie-aware label enumeration, all 13 Holm comparisons and all 14 influence diagnostics. This is a transparent same-data benchmark, not an exact rerun of the original unpublished code.",
+    "additional_external_data": "None admitted or analysed. The source-data catalogue hit is the same S2 dataset.",
+    "achieved_increment": "Numerical reproducibility and a clear multiplicity/influence assessment; no independently replicated or newly discovered clinical mechanism.",
+    "next_action": "Retain complete reviewed aggregate results in the joint repository reproducibility report; preserve independent animal and clinical views without treating them as independent validation.",
+    "new_hypotheses_selected": false,
+    "standalone_manuscript_selected": false,
+    "journal_decision": "No standalone submission is supported by this pilot alone. PLOS ONE remains only the frozen provisional possibility if a coherent wider reproducibility contribution later justifies a manuscript; this N2 result does not establish a new PLOS Neglected Tropical Diseases clinical contribution.",
+    "N3": "Not entered. Any future submission or transfer requires a fresh N3 scope/policy/fee and competing-work assessment and separate submission authority."
+  },
+  "search_refresh": {
+    "date_local": "2026-12-11",
+    "timezone": "Australia/Brisbane",
+    "observed_at_utc": "2026-12-11 02:31:01 UTC",
+    "purpose": "Bounded same-question N2 literature/preprint/repository/method refresh; no broader hypothesis or dataset search.",
+    "provider": "web system1 search and official-source opens",
+    "queries": [
+      "\"10.1371/journal.pntd.0008299\" correction reanalysis",
+      "\"Bothrops atrox\" unclottable proteomic site:biorxiv.org OR site:medrxiv.org",
+      "\"pntd.0008299\" site:ebi.ac.uk/pride OR site:ebi.ac.uk/biostudies",
+      "mannwhitneyu exact ties permutation_test; domain docs.scipy.org"
+    ],
+    "primary_sources_inspected": [
+      {
+        "url": "https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0008299",
+        "doi": "10.1371/journal.pntd.0008299",
+        "pmid": "32511239",
+        "pmcid": "PMC7302866",
+        "relationship": "Same fourteen animal-patient units, same original measurements. Published 2020 family-level association already highlights PII-class SVMP with unclottable blood."
+      },
+      {
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mannwhitneyu.html",
+        "relationship": "Official documentation still distinguishes tie-free exact U from permutation handling. SciPy was not run or introduced as a dependency."
+      }
+    ],
+    "other_returned_metadata": [
+      {
+        "url": "https://datasetcatalog.nlm.nih.gov/dataset?q=0000975055",
+        "doi": "10.1371/journal.pntd.0008299.s002",
+        "relationship": "Same S2 source dataset metadata, not new animals. Search snippet only; subsequent open failed."
+      }
+    ],
+    "result": "The returned batch established no intervening correction, independently replicated fourteen-pair analysis or new source resolving the captive reference. Original-source and method interpretation remain unchanged.",
+    "limitations": [
+      "Search output is a ranked bounded combined batch, not exhaustive coverage or a claim of zero database hits.",
+      "No preprint or repository result in the returned batch established additional independent units; absence of such work is not proven.",
+      "NLM catalogue open failed and is retained as inaccessible, not treated as an inspected full record.",
+      "Original N1 search timeouts and incomplete pagination remain limitations; historical N1 is unchanged."
+    ],
+    "private_raw_evidence": {
+      "n2-search-response-private.json": "df9cf38941ca61035f7b440da8864725db3e92408120fcf71961d9f64b6c53f5",
+      "n2-open-response-private.json": "7b43204c9e1a26c0d3624c95a6f84126dd74e8ede79c0f549e88e4fbc2743821"
+    }
+  },
+  "publication_boundary": {
+    "eligible": "Complete original aggregate results plus this reviewed interpretation, retaining source attribution and through the existing trusted publisher.",
+    "excluded": "Reviewer-labelled omission table, source-coded working data and raw private review logs are not public result artifacts.",
+    "production_outputs_modified": false,
+    "historical_N1_modified": false
+  },
+  "unresolved_scientific_decisions_requiring_owner_input": [],
+  "evidence_chunks": [
+    "3f7643",
+    "f423d9",
+    "dbf727",
+    "fa9d02",
+    "71912d"
+  ]
+}
