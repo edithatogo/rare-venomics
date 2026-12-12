@@ -483,7 +483,6 @@
             "conductor/tracks/t00-assurance/plan.md",
             "conductor/tracks/t00-assurance/index.md",
             ".github/workflows/repository-assurance.yml",
-            ".github/workflows/publish-hf.yml",
             ".github/workflows/fair-software.yml",
             "scripts/operational_health.py",
             "scripts/tests/test_operational_health.py",
@@ -610,7 +609,8 @@
         "PR211's bounded maintenance and immutable assurance-metadata increment is received at 555af36ee85daabaa2c5e3d2e6cfd4b5ade30523, with release revision 2d950e9df47000e35efdaa61681150156bc25805. Only conductor/work-packages.json transfers serially to WP-VENOMICS-DESIGNS-01; source-bound acceptance and receiving are recorded in research/qualification/venomics-designs-2026-12-11/integration-handoff-2026-12-11.json. The assurance package remains active with all other path reservations and unresolved external, scientific and Colab conditions preserved.",
         "At the 11 December continuity start, PR212 source/design and PR213 synthetic Colab acceptance are complete and their packages are received. The shared register returns serially from WP-COLAB-R-01 to this existing continuation. All 98 previous assurance path reservations remain in its union; the two requirements paths transfer internally to root for the bounded repair. Four new evidence paths and the register make 103 reservations. Historical PR211 source and receiving identities remain above; the current branch and eventual PR require fresh qualification. Scientific, external-account, provider readback and central registry conditions remain unresolved.",
         "After PR214 protected integration at a8f607ce68b3224c5334d812cee1fccf55070a1d, the owner-directed first-results package serially receives only conductor/work-packages.json, conductor/dependencies.json, conductor/tracks.md and research/experiments/pipeline.json. The remaining 99 assurance reservations, all evidence, provider-readback and external obligations remain active. This is a selected scientific increment and does not close assurance.",
-        "On 12 December only research/releases/2026-12-11-assurance-metadata/publication-plan.json transfers serially to WP-VENOMICS-SOURCE-FOLLOWTHROUGH-03 for immutable reuse at the already published2d950e9df47000e35efdaa61681150156bc25805. Other assurance ownership and unresolved controls remain active; the original release manifest and objects are unchanged."
+        "On 12 December only research/releases/2026-12-11-assurance-metadata/publication-plan.json transfers serially to WP-VENOMICS-SOURCE-FOLLOWTHROUGH-03 for immutable reuse at the already published2d950e9df47000e35efdaa61681150156bc25805. Other assurance ownership and unresolved controls remain active; the original release manifest and objects are unchanged.",
+        "12 December: the existing publication workflow path transfers serially to WP-EVIDENCE-PUBLICATION-05 for the reviewed evidence-preservation step. All remaining assurance reservations and acceptance rules are unchanged."
       ]
     },
     {
@@ -1474,6 +1474,12 @@
           "source_sha": "51d9249943a6aa2b147dfb59b64cbffe029e3177"
         },
         {
+          "kind": "receiving",
+          "path": "research/qualification/evidence-publication-2026-12-12/prior-source-receiving.json",
+          "sha256": "bb0c5021e3ce24512c985ee8499bba39980902b306613bb38d6fd08718b17d83",
+          "source_sha": "85c2ffd6813320e1e331358db0dfab1ea88cf8bb"
+        },
+        {
           "kind": "acceptance",
           "path": "research/qualification/pr188-follow-on-2026-12-12/prior-package-receiving.json",
           "sha256": "bb0c5021e3ce24512c985ee8499bba39980902b306613bb38d6fd08718b17d83",
@@ -1490,9 +1496,120 @@
         "No third-party communications, journal submission, new perturbation, toxin optimization or clinical deployment is authorised by this package.",
         "No public event or person-level derivative mirror; exact reviewed public originals retain source-specific terms. Clinical narratives remain outside current processing.",
         "No new uploader, scheduler, paid compute or numerical-backend modification. Root is the only integration/shared-path writer; contributors use disjoint new qualification paths.",
+        "The bounded source increment is received through PR220. Newly selected Hub preservation is owned by WP-EVIDENCE-PUBLICATION-05; source-specific scientific holds and the separate PR188 numerical hold remain unchanged.",
         "Received bounded source/code scope through PR220 at 85c2ffd6813320e1e331358db0dfab1ea88cf8bb, with exact native/head/main tree identity, actual 44/44 checks in each execution context, all required app-bound head checks, main assurance and normal existing publisher completion. No new source release or biological admission; affected source-specific holds remain in the unchanged dependency graph."
       ],
       "pull_request": 220
+    },
+    {
+      "id": "WP-EVIDENCE-PUBLICATION-05",
+      "objective": "Publish the received four-stream source qualification and complete failed synthetic limma replay through the existing trusted Hugging Face publisher, with exact source identity, independent disclosure and implementation review, and immutable receiving evidence.",
+      "status": "received",
+      "milestones": [
+        "T09.hf_publication",
+        "T00.hosted_ci"
+      ],
+      "integrator": "root",
+      "branch": "publish/venomics-evidence-20261212",
+      "pull_request": 221,
+      "acceptance": [
+        "The four-stream metadata selection matches received main bytes and preserves its source, unit, QC and scientific holds.",
+        "The six original synthetic provider ZIPs and full numerical dispositions retain exact measurement revision, failed outcomes, source rights and disclosure review; no scientific or production acceptance is inferred.",
+        "Reuse the current official publisher, exact current-main Strict prerequisite, scoped trusted identity, explicit artifact and object pins, guarded parent, no overwrite, and immutable verification. No new scientific consumer is enabled.",
+        "Actual installed-hook candidate verification, current hosted checks, independent source readback and receiving-main evidence precede eligible publication; actual immutable Hub records establish delivery."
+      ],
+      "context": [
+        "AGENTS.md",
+        "conductor/policy/current.md",
+        "conductor/workflow.md",
+        "tools/hf-release/README.md",
+        "research/qualification/evidence-publication-2026-12-12/README.md"
+      ],
+      "writers": [
+        {
+          "owner": "root",
+          "paths": [
+            "conductor/work-packages.json",
+            "research/qualification/evidence-publication-2026-12-12/README.md",
+            "research/qualification/evidence-publication-2026-12-12/bootstrap.json",
+            "research/qualification/evidence-publication-2026-12-12/verification-baseline.json",
+            "research/qualification/evidence-publication-2026-12-12/prior-source-receiving.json",
+            "research/qualification/evidence-publication-2026-12-12/native-workflow-completion.json",
+            "research/qualification/evidence-publication-2026-12-12/native-array-integrity.json",
+            "research/qualification/evidence-publication-2026-12-12/integration.json",
+            "research/qualification/evidence-publication-2026-12-12/metadata-author-validation.json",
+            "research/qualification/evidence-publication-2026-12-12/synthetic-author-validation.json",
+            "research/qualification/evidence-publication-2026-12-12/candidate-verification-attempt-1.json",
+            "research/qualification/evidence-publication-2026-12-12/candidate-validation-repair.json",
+            "scripts/tests/test_publisher_workdir.py"
+          ]
+        },
+        {
+          "owner": "venom_scope",
+          "paths": [
+            "research/releases/2026-12-12-venomics-evidence-resolution/",
+            "research/experiments/pipeline.json",
+            "research/qualification/evidence-publication-2026-12-12/reviews/synthetic-publisher-independent.json",
+            "research/qualification/evidence-publication-2026-12-12/reviews/synthetic-publisher-independent.md"
+          ]
+        },
+        {
+          "owner": "verification_setup",
+          "paths": [
+            ".github/workflows/publish-hf.yml",
+            "scripts/publish_limma_replay_evidence.py",
+            "scripts/tests/test_publish_limma_replay_evidence.py",
+            "research/releases/2026-12-12-limma-replay-evidence/"
+          ]
+        },
+        {
+          "owner": "source_opportunities",
+          "paths": [
+            "research/qualification/evidence-publication-2026-12-12/reviews/public-selection-independent.json",
+            "research/qualification/evidence-publication-2026-12-12/reviews/public-selection-independent.md",
+            "research/qualification/evidence-publication-2026-12-12/reviews/metadata-release-independent.json",
+            "research/qualification/evidence-publication-2026-12-12/reviews/metadata-release-independent.md"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "execution",
+          "path": "research/qualification/evidence-publication-2026-12-12/verification-baseline.json",
+          "sha256": "e7981dbb2ba34df7eca65aac49c033cc403f1a336415f1ba43b8099c252ca1f0",
+          "source_sha": "85c2ffd6813320e1e331358db0dfab1ea88cf8bb"
+        },
+        {
+          "kind": "receiving",
+          "path": "research/qualification/evidence-publication-2026-12-12/prior-source-receiving.json",
+          "sha256": "bb0c5021e3ce24512c985ee8499bba39980902b306613bb38d6fd08718b17d83",
+          "source_sha": "85c2ffd6813320e1e331358db0dfab1ea88cf8bb"
+        },
+        {
+          "kind": "implementation",
+          "path": "research/qualification/evidence-publication-2026-12-12/integration.json",
+          "sha256": "3c3b6812004acbb39ecae1dfd761b41486ef684e9d7cd963bf4f1dee6f7d6933",
+          "source_sha": "85c2ffd6813320e1e331358db0dfab1ea88cf8bb"
+        },
+        {
+          "kind": "acceptance",
+          "path": "research/qualification/pr188-follow-on-2026-12-12/pr221-publication-receiving.json",
+          "sha256": "a57264ef48d22312766c6a3be43e663279f7f05aef07c6599a84dd592fea8545",
+          "source_sha": "cfaf051b482ec33a141e38f62b9d361dea752768"
+        },
+        {
+          "kind": "receiving",
+          "path": "research/qualification/pr188-follow-on-2026-12-12/pr221-publication-receiving.json",
+          "sha256": "a57264ef48d22312766c6a3be43e663279f7f05aef07c6599a84dd592fea8545",
+          "source_sha": "cfaf051b482ec33a141e38f62b9d361dea752768"
+        }
+      ],
+      "exclusions": [
+        "No raw clinical records, human linkage tables or third-party publisher workbooks are selected for this increment. The complete private CI/log archive is not the public payload.",
+        "No numerical comparator, tolerance, producer pin, biological admission, source collection or experimental perturbation changes. Preserve draft PR188 and all prior failures.",
+        "No second uploader, scheduler, paid execution, credential handoff or third-party communication. Publication uses only the existing reviewed dataset destination.",
+        "The workflow path is transferred serially from WP-ASSURANCE-01; other active reservations are preserved. Contributors own disjoint paths and root owns integration."
+      ]
     },
     {
       "id": "WP-LIMMA-FOLLOWON-01",
@@ -1531,7 +1648,8 @@
           "owner": "root",
           "paths": [
             "conductor/work-packages.json",
-            "research/qualification/pr188-follow-on-2026-12-12/prior-package-receiving.json"
+            "research/qualification/pr188-follow-on-2026-12-12/prior-package-receiving.json",
+            "research/qualification/pr188-follow-on-2026-12-12/pr221-publication-receiving.json"
           ]
         },
         {
@@ -1599,7 +1717,8 @@
         "Retain the original 761/20 relative-t failures, earlier 762/18 and 722/20 observations, both complete 408,966-feature families and all 12 comparison fields. No tolerance relaxation, zero snapping, oracle substitution, selection of a favorable runtime or scientific acceptance.",
         "The existing draft-PR workflow receives the new bounded full synthetic exchange artifacts through its existing read-only hosted route and 14-day retention. No new runner, scheduler, publisher, private-human execution, clinical deployment, paid service or third-party communication.",
         "Root is the integrator and sole shared-register writer. Source contributors use this isolated worktree. The numerical/retention and integration reviewers use separate actual read-only contexts and author only their registered review files.",
-        "Original full-scale numerical acceptance remains failed. Successful diagnostic execution, source repair, small-fixture qualification or upstream producer/guard merges cannot clear that separate compatibility requirement; keep the PR draft and preserve the main producer pins until it is actually met."
+        "Original full-scale numerical acceptance remains failed. Successful diagnostic execution, source repair, small-fixture qualification or upstream producer/guard merges cannot clear that separate compatibility requirement; keep the PR draft and preserve the main producer pins until it is actually met.",
+        "The subsequent PR221 base reconciliation targets received main cfaf051b482ec33a141e38f62b9d361dea752768 while preserving measured PR188 head 7e936062d68ea519d38e05f86b78418335260c60. Earlier 85c2ffd preparation and receipts remain historical; the new combined candidate requires its own installed-hook and hosted source qualification. Publication of the failed 761/20 results does not satisfy numerical compatibility, change the producer pin or release the draft hold."
       ]
     }
   ]

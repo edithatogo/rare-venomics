@@ -1,0 +1,911 @@
+{
+  "base_revision": "85c2ffd6813320e1e331358db0dfab1ea88cf8bb",
+  "comparator": {
+    "bytes": 16058,
+    "path": "scripts/qualify_limma.py",
+    "sha256": "66f827035684b7ab665ad7f02cb82467820994e7d350867d57a851feaf7de765",
+    "source_revision": "7e936062d68ea519d38e05f86b78418335260c60"
+  },
+  "complete_receiving": true,
+  "current_all_existing_tolerances_met": false,
+  "draft_status_changed": false,
+  "families": {
+    "18": {
+      "axes_and_inputs": {
+        "contrast_ids": [
+          "case"
+        ],
+        "design_ids": [
+          "intercept",
+          "case",
+          "sex",
+          "chip2",
+          "chip3",
+          "chip4"
+        ],
+        "feature_axis_sha256": "baeb824140e264ca5a7b8c7de4c123cb0af8531000b2cbcf5da3b111f0693d2a",
+        "feature_rows": 408966,
+        "missing_values_by_sample": [
+          4050,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "original_input_bytes_equal": {
+          "contrasts.csv": true,
+          "design.csv": true,
+          "input_log2.csv": true
+        },
+        "sample_ids": [
+          "synthetic-s01",
+          "synthetic-s02",
+          "synthetic-s03",
+          "synthetic-s04",
+          "synthetic-s05",
+          "synthetic-s06",
+          "synthetic-s07",
+          "synthetic-s08",
+          "synthetic-s09",
+          "synthetic-s10",
+          "synthetic-s11",
+          "synthetic-s12",
+          "synthetic-s13",
+          "synthetic-s14",
+          "synthetic-s15",
+          "synthetic-s16",
+          "synthetic-s17",
+          "synthetic-s18"
+        ]
+      },
+      "comparison": {
+        "all_existing_tolerances_met": false,
+        "complete_dispositions": {
+          "bytes": 613452,
+          "bytes_per_field": 51121,
+          "distribution": {
+            "encoding": "gzip; decompression reproduces the unchanged bitmap bytes and SHA-256 recorded above",
+            "path": "results/n18-all-field-dispositions.bin.gz",
+            "sha256": "e3e26ef9c4811f16133cd5ce1786a3dc53d6ce184895a9c12ff1d42581ae7213",
+            "size_bytes": 696
+          },
+          "encoding": "field-major bitmap; row index i is bit i%8 of byte i//8, least significant bit first; 1=failed, 0=passed; trailing padding bits are zero",
+          "feature_axis": "synthetic-f000001 through synthetic-f408966, in order",
+          "fields_in_order": [
+            "estimate",
+            "stdev_unscaled",
+            "s2_post",
+            "ordinary_se",
+            "moderated_se",
+            "df_residual",
+            "df_total",
+            "t",
+            "p_value",
+            "adj_p_value",
+            "ci_lower",
+            "ci_upper"
+          ],
+          "path": "all-field-dispositions.bin",
+          "rows_per_field": 408966,
+          "sha256": "864c74cb48d9b46a1c6d1961ffbb4d1cd99ea95f67383b81ed90d458535b954b"
+        },
+        "failed_values_retained": {
+          "bytes": 727,
+          "distribution_path": "results/n18-all-field-failures.csv.gz",
+          "path": "all-field-failures.csv.gz",
+          "rows": 20,
+          "sha256": "f0aa172fa38555454f40860b024c75982b93afaf82a5b43ffd3af9196c61374c"
+        },
+        "fields": {
+          "adj_p_value": {
+            "failed": 0,
+            "max_absolute_delta": 1.4193091146808001e-12,
+            "max_relative_delta_nonzero_reference": 3.5884584942439817e-11,
+            "nonfinite_actual": 0,
+            "nonfinite_reference": 0,
+            "passed": 408966,
+            "reference_zero_count": 0
+          },
+          "ci_lower": {
+            "failed": 0,
+            "max_absolute_delta": 2.4857893521357255e-13,
+            "max_relative_delta_nonzero_reference": 2.8787802838177644e-08,
+            "nonfinite_actual": 0,
+            "nonfinite_reference": 0,
+            "passed": 408966,
+            "reference_zero_count": 0
+          },
+          "ci_upper": {
+            "failed": 0,
+            "max_absolute_delta": 2.487038353038429e-13,
+            "max_relative_delta_nonzero_reference": 3.6475709624670544e-09,
+            "nonfinite_actual": 0,
+            "nonfinite_reference": 0,
+            "passed": 408966,
+            "reference_zero_count": 0
+          },
+          "df_residual": {
+            "failed": 0,
+            "max_absolute_delta": 0.0,
+            "max_relative_delta_nonzero_reference": 0.0,
+            "nonfinite_actual": 0,
+            "nonfinite_reference": 0,
+            "passed": 408966,
+            "reference_zero_count": 0
+          },
+          "df_total": {
+            "failed": 0,
+            "max_absolute_delta": 1.4210854715202004e-14,
+            "max_relative_delta_nonzero_reference": 1.0931118566451546e-15,
+            "nonfinite_actual": 0,
+            "nonfinite_reference": 0,
+            "passed": 408966,
+            "reference_zero_count": 0
+          },
+          "estimate": {
+            "failed": 0,
+            "max_absolute_delta": 5.773159728050814e-15,
+            "max_relative_delta_nonzero_reference": 8.999999999999995,
+            "nonfinite_actual": 0,
+            "nonfinite_reference": 0,
+            "passed": 408966,
+            "reference_zero_count": 2
+          },
+          "moderated_se": {
+            "failed": 0,
+            "max_absolute_delta": 1.149150219426076e-13,
+            "max_relative_delta_nonzero_reference": 2.792160312542865e-12,
+            "nonfinite_actual": 0,
+            "nonfinite_reference": 0,
+            "passed": 408966,
+            "reference_zero_count": 0
+          },
+          "ordinary_se": {
+            "failed": 0,
+            "max_absolute_delta": 7.216449660063518e-16,
+            "max_relative_delta_nonzero_reference": 6.3364850664224636e-15,
+            "nonfinite_actual": 0,
+            "nonfinite_reference": 0,
+            "passed": 408966,
+            "reference_zero_count": 0
+          },
+          "p_value": {
+            "failed": 0,
+            "max_absolute_delta": 1.2449485886634193e-12,
+            "max_relative_delta_nonzero_reference": 3.668096220218776e-11,
+            "nonfinite_actual": 0,
+            "nonfinite_reference": 0,
+            "passed": 408966,
+            "reference_zero_count": 0
+          },
+          "s2_post": {
+            "failed": 0,
+            "max_absolute_delta": 3.2057689836051395e-14,
+            "max_relative_delta_nonzero_reference": 5.58490551677263e-12,
+            "nonfinite_actual": 0,
+            "nonfinite_reference": 0,
+            "passed": 408966,
+            "reference_zero_count": 0
+          },
+          "stdev_unscaled": {
+            "failed": 0,
+            "max_absolute_delta": 4.440892098500626e-16,
+            "max_relative_delta_nonzero_reference": 8.812122068928303e-16,
+            "nonfinite_actual": 0,
+            "nonfinite_reference": 0,
+            "passed": 408966,
+            "reference_zero_count": 0
+          },
+          "t": {
+            "failed": 20,
+            "max_absolute_delta": 6.973266408749623e-11,
+            "max_relative_delta_nonzero_reference": 8.99999999999904,
+            "nonfinite_actual": 0,
+            "nonfinite_reference": 0,
+            "passed": 408946,
+            "reference_zero_count": 2
+          }
+        },
+        "hosted_receipt_discrepancies": [],
+        "numeric_fields": 4907592,
+        "rows": 408966,
+        "t_failure_membership_vs_previous": {
+          "current": 20,
+          "current_only": 0,
+          "hosted_exact_zero_count_reconciled_but_not_newly_recomputed": 20,
+          "original_failure_file": {
+            "bytes": 5301,
+            "sha256": "d0a61869100f7ea9772bf7dc22892cdb8bc2f4eb28e06c0c1d61351271732899"
+          },
+          "previous": 20,
+          "previous_only": 0,
+          "shared": 20
+        }
+      },
+      "current_all_existing_tolerances_met": false,
+      "elapsed_seconds": 9.364841930000694,
+      "hosted_receipt": {
+        "all_existing_tolerances_met": false,
+        "limma_rust_revision": "11c603d61bf3ee581f8c0dffd83d0fec4ff3088a",
+        "max_absolute_deltas": {
+          "adj_p_value": 1.4193091146808001e-12,
+          "ci_lower": 2.4857893521357255e-13,
+          "ci_upper": 2.487038353038429e-13,
+          "df_residual": 0.0,
+          "df_total": 1.4210854715202004e-14,
+          "estimate": 5.773159728050814e-15,
+          "moderated_se": 1.149150219426076e-13,
+          "ordinary_se": 7.216449660063518e-16,
+          "p_value": 1.2449485886634193e-12,
+          "s2_post": 3.2057689836051395e-14,
+          "stdev_unscaled": 4.440892098500626e-16,
+          "t": 6.973266408749623e-11
+        },
+        "mismatches": {
+          "adj_p_value": 0,
+          "ci_lower": 0,
+          "ci_upper": 0,
+          "df_residual": 0,
+          "df_total": 0,
+          "estimate": 0,
+          "moderated_se": 0,
+          "ordinary_se": 0,
+          "p_value": 0,
+          "s2_post": 0,
+          "stdev_unscaled": 0,
+          "t": 20
+        },
+        "numeric_fields": 4907592,
+        "output_sha256": {
+          "estimates.csv": "d65fe344dade99b45fbd170903680f0ee38b372cf80a8270594cc4e488bb4a83",
+          "metadata.json": "af32e011cb6a9d9ac77a7346e1637c03cb2671389ff605c4b13654565a53806d"
+        },
+        "production_accepted": false,
+        "rows": 408966,
+        "samples": 18,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "scope": "invented full-sized named exchange, not production ingestion",
+        "source_revision": "2c36b661e39cf8685e32af026e79bb1958b8f32e",
+        "status": "comparison_observed",
+        "t_failure_diagnostic_sha256": "3b395cbd805d80c85306da464d01ea0b23cf895c54fd1ef757b9d200107696d5",
+        "t_failure_exact_zero_count": 20
+      },
+      "inner_files": {
+        "fixture/contrasts.csv": {
+          "bytes": 74,
+          "sha256": "e15a02334fcee5a6daaa35f1d63acd4078c6a45e4905cbcf46220f9861b40c82"
+        },
+        "fixture/design.csv": {
+          "bytes": 559,
+          "sha256": "d12dc73348636d0ce96989db180b22778b336c06b0f1e4bd195704bb7c2c2361"
+        },
+        "fixture/input_log2.csv": {
+          "bytes": 73067869,
+          "sha256": "66eea7fcf0bcd29d740aedf84ae9e4a08bc7c2020d547ef3fbe7b72f2883de68"
+        },
+        "fixture/oracle.csv": {
+          "bytes": 91572153,
+          "sha256": "5f043cbea310ec6e8b3a374ef1bc38d3809331d315a8696dd80a60a75081042a"
+        },
+        "received/estimates.csv": {
+          "bytes": 112140579,
+          "sha256": "d65fe344dade99b45fbd170903680f0ee38b372cf80a8270594cc4e488bb4a83"
+        },
+        "received/metadata.json": {
+          "bytes": 10225509,
+          "sha256": "af32e011cb6a9d9ac77a7346e1637c03cb2671389ff605c4b13654565a53806d"
+        }
+      },
+      "original_versus_new_file_identities": {
+        "fixture/contrasts.csv": {
+          "current_sha256": "e15a02334fcee5a6daaa35f1d63acd4078c6a45e4905cbcf46220f9861b40c82",
+          "equal": true,
+          "previous_sha256": "e15a02334fcee5a6daaa35f1d63acd4078c6a45e4905cbcf46220f9861b40c82"
+        },
+        "fixture/design.csv": {
+          "current_sha256": "d12dc73348636d0ce96989db180b22778b336c06b0f1e4bd195704bb7c2c2361",
+          "equal": true,
+          "previous_sha256": "d12dc73348636d0ce96989db180b22778b336c06b0f1e4bd195704bb7c2c2361"
+        },
+        "fixture/input_log2.csv": {
+          "current_sha256": "66eea7fcf0bcd29d740aedf84ae9e4a08bc7c2020d547ef3fbe7b72f2883de68",
+          "equal": true,
+          "previous_sha256": "66eea7fcf0bcd29d740aedf84ae9e4a08bc7c2020d547ef3fbe7b72f2883de68"
+        },
+        "fixture/oracle.csv": {
+          "current_sha256": "5f043cbea310ec6e8b3a374ef1bc38d3809331d315a8696dd80a60a75081042a",
+          "equal": false,
+          "previous_sha256": "54a0fb2ddabf0dc41da09b646e0037a12bda495a99268d1279cbd494d563f11a"
+        },
+        "received/estimates.csv": {
+          "current_sha256": "d65fe344dade99b45fbd170903680f0ee38b372cf80a8270594cc4e488bb4a83",
+          "equal": true,
+          "previous_sha256": "d65fe344dade99b45fbd170903680f0ee38b372cf80a8270594cc4e488bb4a83"
+        },
+        "received/metadata.json": {
+          "current_sha256": "af32e011cb6a9d9ac77a7346e1637c03cb2671389ff605c4b13654565a53806d",
+          "equal": true,
+          "previous_sha256": "af32e011cb6a9d9ac77a7346e1637c03cb2671389ff605c4b13654565a53806d"
+        }
+      },
+      "outer_archive": {
+        "all_members_crc_checked": true,
+        "artifact_id": 16599157588,
+        "bytes": 86995794,
+        "member_count": 10,
+        "members": {
+          "container.txt": {
+            "bytes": 181,
+            "sha256": "bca9eed95c9ca5e323129f7cf6b7047f333e146542391648f12cc802740977e1"
+          },
+          "full-exchange-retention.json": {
+            "bytes": 2269,
+            "sha256": "2ca43f31e6f6d1d83943c6d6a386f779dfb92b7009b285c12ad8bce155f29d80"
+          },
+          "full-exchange.zip": {
+            "bytes": 86979114,
+            "sha256": "2c8a45c6196a8fefd0043a18bcde184e26dd588b722ccf30ff4f370b740eb653"
+          },
+          "input-oracle-sha256.txt": {
+            "bytes": 618,
+            "sha256": "88f7236ad0a957d318ea94423b628dd8c334f2bc5f61a9cabc5a901f4aae51c7"
+          },
+          "oracle.log": {
+            "bytes": 2260,
+            "sha256": "ed59b4f02bd005caaf317a5f2dbb66ebdd56e8a2efca6b675b74c7cb551969e5"
+          },
+          "receipt.json": {
+            "bytes": 1536,
+            "sha256": "7784705ab5f27b9ce089762cb815519107261a62806f16d3870edc39940996f9"
+          },
+          "rust-version.txt": {
+            "bytes": 196,
+            "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+          },
+          "rust.log": {
+            "bytes": 2211,
+            "sha256": "f39d7383b4c8800137a711d226d17dee7173edc6d5516a6d53a2e842fe3b14af"
+          },
+          "session-info.txt": {
+            "bytes": 916,
+            "sha256": "858a594b45959f71c7786fe136e812f5af26ffb1baaccd0e2d9ee4edd7a3f65f"
+          },
+          "t-failures.json": {
+            "bytes": 5235,
+            "sha256": "3b395cbd805d80c85306da464d01ea0b23cf895c54fd1ef757b9d200107696d5"
+          }
+        },
+        "path": "artifacts/scale18.zip",
+        "sha256": "24453878bf495ad10bc3d9aea649f1a0094679742b33ba617f1965503169ea02"
+      },
+      "production_accepted": false,
+      "runtime_evidence": {
+        "container.txt": {
+          "boundary": "Exact retained runtime sidecar identity; does not independently identify CPU dispatch",
+          "current": {
+            "bytes": 181,
+            "sha256": "bca9eed95c9ca5e323129f7cf6b7047f333e146542391648f12cc802740977e1"
+          },
+          "identical_to_previous": true,
+          "previous": {
+            "bytes": 181,
+            "sha256": "bca9eed95c9ca5e323129f7cf6b7047f333e146542391648f12cc802740977e1"
+          }
+        },
+        "rust-version.txt": {
+          "boundary": "Exact retained runtime sidecar identity; does not independently identify CPU dispatch",
+          "current": {
+            "bytes": 196,
+            "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+          },
+          "identical_to_previous": true,
+          "previous": {
+            "bytes": 196,
+            "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+          }
+        },
+        "session-info.txt": {
+          "boundary": "Exact retained runtime sidecar identity; does not independently identify CPU dispatch",
+          "current": {
+            "bytes": 916,
+            "sha256": "858a594b45959f71c7786fe136e812f5af26ffb1baaccd0e2d9ee4edd7a3f65f"
+          },
+          "identical_to_previous": true,
+          "previous": {
+            "bytes": 916,
+            "sha256": "858a594b45959f71c7786fe136e812f5af26ffb1baaccd0e2d9ee4edd7a3f65f"
+          }
+        }
+      },
+      "samples": 18,
+      "scientific_admission": false,
+      "source_revision": "2c36b661e39cf8685e32af026e79bb1958b8f32e",
+      "status": "complete_receiving"
+    },
+    "22": {
+      "axes_and_inputs": {
+        "contrast_ids": [
+          "case"
+        ],
+        "design_ids": [
+          "intercept",
+          "case",
+          "sex",
+          "chip2",
+          "chip3",
+          "chip4",
+          "chip5"
+        ],
+        "feature_axis_sha256": "baeb824140e264ca5a7b8c7de4c123cb0af8531000b2cbcf5da3b111f0693d2a",
+        "feature_rows": 408966,
+        "missing_values_by_sample": [
+          4050,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "original_input_bytes_equal": {
+          "contrasts.csv": true,
+          "design.csv": true,
+          "input_log2.csv": true
+        },
+        "sample_ids": [
+          "synthetic-s01",
+          "synthetic-s02",
+          "synthetic-s03",
+          "synthetic-s04",
+          "synthetic-s05",
+          "synthetic-s06",
+          "synthetic-s07",
+          "synthetic-s08",
+          "synthetic-s09",
+          "synthetic-s10",
+          "synthetic-s11",
+          "synthetic-s12",
+          "synthetic-s13",
+          "synthetic-s14",
+          "synthetic-s15",
+          "synthetic-s16",
+          "synthetic-s17",
+          "synthetic-s18",
+          "synthetic-s19",
+          "synthetic-s20",
+          "synthetic-s21",
+          "synthetic-s22"
+        ]
+      },
+      "comparison": {
+        "all_existing_tolerances_met": false,
+        "complete_dispositions": {
+          "bytes": 613452,
+          "bytes_per_field": 51121,
+          "distribution": {
+            "encoding": "gzip; decompression reproduces the unchanged bitmap bytes and SHA-256 recorded above",
+            "path": "results/n22-all-field-dispositions.bin.gz",
+            "sha256": "390ebc3825325338c891d043604f698cc296cb4651ca714e398d8f4254d87520",
+            "size_bytes": 920
+          },
+          "encoding": "field-major bitmap; row index i is bit i%8 of byte i//8, least significant bit first; 1=failed, 0=passed; trailing padding bits are zero",
+          "feature_axis": "synthetic-f000001 through synthetic-f408966, in order",
+          "fields_in_order": [
+            "estimate",
+            "stdev_unscaled",
+            "s2_post",
+            "ordinary_se",
+            "moderated_se",
+            "df_residual",
+            "df_total",
+            "t",
+            "p_value",
+            "adj_p_value",
+            "ci_lower",
+            "ci_upper"
+          ],
+          "path": "all-field-dispositions.bin",
+          "rows_per_field": 408966,
+          "sha256": "e509b91aa1086d51ccfedba4ea65d23d7e69d334abc4a5bec5b3f9afdc7bfb4b"
+        },
+        "failed_values_retained": {
+          "bytes": 30171,
+          "distribution_path": "results/n22-all-field-failures.csv.gz",
+          "path": "all-field-failures.csv.gz",
+          "rows": 761,
+          "sha256": "c96e1a5b6cfffeae6e2aaf6d48616132769dd8565fe5933d8c0e3cb1cee68bf4"
+        },
+        "fields": {
+          "adj_p_value": {
+            "failed": 0,
+            "max_absolute_delta": 4.664602037962595e-13,
+            "max_relative_delta_nonzero_reference": 1.493809120800727e-11,
+            "nonfinite_actual": 0,
+            "nonfinite_reference": 0,
+            "passed": 408966,
+            "reference_zero_count": 0
+          },
+          "ci_lower": {
+            "failed": 0,
+            "max_absolute_delta": 6.550315845288424e-14,
+            "max_relative_delta_nonzero_reference": 3.7789946375721635e-10,
+            "nonfinite_actual": 0,
+            "nonfinite_reference": 0,
+            "passed": 408966,
+            "reference_zero_count": 0
+          },
+          "ci_upper": {
+            "failed": 0,
+            "max_absolute_delta": 6.522560269672795e-14,
+            "max_relative_delta_nonzero_reference": 7.97827092881282e-09,
+            "nonfinite_actual": 0,
+            "nonfinite_reference": 0,
+            "passed": 408966,
+            "reference_zero_count": 0
+          },
+          "df_residual": {
+            "failed": 0,
+            "max_absolute_delta": 0.0,
+            "max_relative_delta_nonzero_reference": 0.0,
+            "nonfinite_actual": 0,
+            "nonfinite_reference": 0,
+            "passed": 408966,
+            "reference_zero_count": 0
+          },
+          "df_total": {
+            "failed": 0,
+            "max_absolute_delta": 1.4210854715202004e-14,
+            "max_relative_delta_nonzero_reference": 8.881580776996629e-16,
+            "nonfinite_actual": 0,
+            "nonfinite_reference": 0,
+            "passed": 408966,
+            "reference_zero_count": 0
+          },
+          "estimate": {
+            "failed": 0,
+            "max_absolute_delta": 5.551115123125783e-15,
+            "max_relative_delta_nonzero_reference": 163.64729178767598,
+            "nonfinite_actual": 0,
+            "nonfinite_reference": 0,
+            "passed": 408966,
+            "reference_zero_count": 3
+          },
+          "moderated_se": {
+            "failed": 0,
+            "max_absolute_delta": 3.064909437355823e-14,
+            "max_relative_delta_nonzero_reference": 9.496913958757637e-13,
+            "nonfinite_actual": 0,
+            "nonfinite_reference": 0,
+            "passed": 408966,
+            "reference_zero_count": 0
+          },
+          "ordinary_se": {
+            "failed": 0,
+            "max_absolute_delta": 6.106226635438361e-16,
+            "max_relative_delta_nonzero_reference": 6.371171618680134e-15,
+            "nonfinite_actual": 0,
+            "nonfinite_reference": 0,
+            "passed": 408966,
+            "reference_zero_count": 0
+          },
+          "p_value": {
+            "failed": 0,
+            "max_absolute_delta": 4.065636716177323e-13,
+            "max_relative_delta_nonzero_reference": 1.526288717926693e-11,
+            "nonfinite_actual": 0,
+            "nonfinite_reference": 0,
+            "passed": 408966,
+            "reference_zero_count": 0
+          },
+          "s2_post": {
+            "failed": 0,
+            "max_absolute_delta": 9.547918011776346e-15,
+            "max_relative_delta_nonzero_reference": 1.9003515254680252e-12,
+            "nonfinite_actual": 0,
+            "nonfinite_reference": 0,
+            "passed": 408966,
+            "reference_zero_count": 0
+          },
+          "stdev_unscaled": {
+            "failed": 0,
+            "max_absolute_delta": 2.7755575615628914e-16,
+            "max_relative_delta_nonzero_reference": 6.237289866329937e-16,
+            "nonfinite_actual": 0,
+            "nonfinite_reference": 0,
+            "passed": 408966,
+            "reference_zero_count": 0
+          },
+          "t": {
+            "failed": 761,
+            "max_absolute_delta": 2.842881485776161e-11,
+            "max_relative_delta_nonzero_reference": 163.6472917876621,
+            "nonfinite_actual": 0,
+            "nonfinite_reference": 0,
+            "passed": 408205,
+            "reference_zero_count": 3
+          }
+        },
+        "hosted_receipt_discrepancies": [],
+        "numeric_fields": 4907592,
+        "rows": 408966,
+        "t_failure_membership_vs_previous": {
+          "current": 761,
+          "current_only": 0,
+          "hosted_exact_zero_count_reconciled_but_not_newly_recomputed": 761,
+          "original_failure_file": {
+            "bytes": 201589,
+            "sha256": "18e85f4c6329d48d29b71127e24fc55f23378404f465f00868d49270278b09f7"
+          },
+          "previous": 761,
+          "previous_only": 0,
+          "shared": 761
+        }
+      },
+      "current_all_existing_tolerances_met": false,
+      "elapsed_seconds": 10.007921222000732,
+      "hosted_receipt": {
+        "all_existing_tolerances_met": false,
+        "limma_rust_revision": "11c603d61bf3ee581f8c0dffd83d0fec4ff3088a",
+        "max_absolute_deltas": {
+          "adj_p_value": 4.664602037962595e-13,
+          "ci_lower": 6.550315845288424e-14,
+          "ci_upper": 6.522560269672795e-14,
+          "df_residual": 0.0,
+          "df_total": 1.4210854715202004e-14,
+          "estimate": 5.551115123125783e-15,
+          "moderated_se": 3.064909437355823e-14,
+          "ordinary_se": 6.106226635438361e-16,
+          "p_value": 4.065636716177323e-13,
+          "s2_post": 9.547918011776346e-15,
+          "stdev_unscaled": 2.7755575615628914e-16,
+          "t": 2.842881485776161e-11
+        },
+        "mismatches": {
+          "adj_p_value": 0,
+          "ci_lower": 0,
+          "ci_upper": 0,
+          "df_residual": 0,
+          "df_total": 0,
+          "estimate": 0,
+          "moderated_se": 0,
+          "ordinary_se": 0,
+          "p_value": 0,
+          "s2_post": 0,
+          "stdev_unscaled": 0,
+          "t": 761
+        },
+        "numeric_fields": 4907592,
+        "output_sha256": {
+          "estimates.csv": "3e9a7c6d91decfd357247109b7878093b67550147dfcabd7b5490290aefa7f95",
+          "metadata.json": "0c56607aba956769a5593e9c8233f927385475fb8c2adade9d568a9ee3793f67"
+        },
+        "production_accepted": false,
+        "rows": 408966,
+        "samples": 22,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "scope": "invented full-sized named exchange, not production ingestion",
+        "source_revision": "2c36b661e39cf8685e32af026e79bb1958b8f32e",
+        "status": "comparison_observed",
+        "t_failure_diagnostic_sha256": "18e85f4c6329d48d29b71127e24fc55f23378404f465f00868d49270278b09f7",
+        "t_failure_exact_zero_count": 761
+      },
+      "inner_files": {
+        "fixture/contrasts.csv": {
+          "bytes": 84,
+          "sha256": "4762e8c89ead5ca5d1820345efbef9ffe929614e41f0c39218e2f2af5de3b371"
+        },
+        "fixture/design.csv": {
+          "bytes": 723,
+          "sha256": "0a03ed7f1918fdb73a8f80d973da3db9b43fea3c93e8e78cd5408efbcdef4789"
+        },
+        "fixture/input_log2.csv": {
+          "bytes": 87342354,
+          "sha256": "7abdf6cdc5e626892ee57f5f510325d27450d2efa6eeb00c31b1d381a699ba02"
+        },
+        "fixture/oracle.csv": {
+          "bytes": 92102331,
+          "sha256": "a825b2946e24a9b8a696f91248be9e21a84518f2e0bbe3f5c5a9a9e587f7da81"
+        },
+        "received/estimates.csv": {
+          "bytes": 112879482,
+          "sha256": "3e9a7c6d91decfd357247109b7878093b67550147dfcabd7b5490290aefa7f95"
+        },
+        "received/metadata.json": {
+          "bytes": 10225606,
+          "sha256": "0c56607aba956769a5593e9c8233f927385475fb8c2adade9d568a9ee3793f67"
+        }
+      },
+      "original_versus_new_file_identities": {
+        "fixture/contrasts.csv": {
+          "current_sha256": "4762e8c89ead5ca5d1820345efbef9ffe929614e41f0c39218e2f2af5de3b371",
+          "equal": true,
+          "previous_sha256": "4762e8c89ead5ca5d1820345efbef9ffe929614e41f0c39218e2f2af5de3b371"
+        },
+        "fixture/design.csv": {
+          "current_sha256": "0a03ed7f1918fdb73a8f80d973da3db9b43fea3c93e8e78cd5408efbcdef4789",
+          "equal": true,
+          "previous_sha256": "0a03ed7f1918fdb73a8f80d973da3db9b43fea3c93e8e78cd5408efbcdef4789"
+        },
+        "fixture/input_log2.csv": {
+          "current_sha256": "7abdf6cdc5e626892ee57f5f510325d27450d2efa6eeb00c31b1d381a699ba02",
+          "equal": true,
+          "previous_sha256": "7abdf6cdc5e626892ee57f5f510325d27450d2efa6eeb00c31b1d381a699ba02"
+        },
+        "fixture/oracle.csv": {
+          "current_sha256": "a825b2946e24a9b8a696f91248be9e21a84518f2e0bbe3f5c5a9a9e587f7da81",
+          "equal": true,
+          "previous_sha256": "a825b2946e24a9b8a696f91248be9e21a84518f2e0bbe3f5c5a9a9e587f7da81"
+        },
+        "received/estimates.csv": {
+          "current_sha256": "3e9a7c6d91decfd357247109b7878093b67550147dfcabd7b5490290aefa7f95",
+          "equal": true,
+          "previous_sha256": "3e9a7c6d91decfd357247109b7878093b67550147dfcabd7b5490290aefa7f95"
+        },
+        "received/metadata.json": {
+          "current_sha256": "0c56607aba956769a5593e9c8233f927385475fb8c2adade9d568a9ee3793f67",
+          "equal": true,
+          "previous_sha256": "0c56607aba956769a5593e9c8233f927385475fb8c2adade9d568a9ee3793f67"
+        }
+      },
+      "outer_archive": {
+        "all_members_crc_checked": true,
+        "artifact_id": 16599017900,
+        "bytes": 90531620,
+        "member_count": 10,
+        "members": {
+          "container.txt": {
+            "bytes": 181,
+            "sha256": "bca9eed95c9ca5e323129f7cf6b7047f333e146542391648f12cc802740977e1"
+          },
+          "full-exchange-retention.json": {
+            "bytes": 2269,
+            "sha256": "96ad0a0bb7e6a14f8b6d79d78ca574abef9badcb67eee45ae4078ad89679b1fe"
+          },
+          "full-exchange.zip": {
+            "bytes": 90318587,
+            "sha256": "1941a84ab53892fc80a6effecfb2eaee495cb59e17e42bdd89eb767b81ba6a22"
+          },
+          "input-oracle-sha256.txt": {
+            "bytes": 618,
+            "sha256": "689a50ba4cb7d318b347426fd181dd06927348b6e55d23350a63807b2313ce92"
+          },
+          "oracle.log": {
+            "bytes": 2260,
+            "sha256": "85b3f9ac65e871ca94918c36708d779ababe955754e5fe0da42d331e0988009c"
+          },
+          "receipt.json": {
+            "bytes": 1535,
+            "sha256": "0fc80b34a78b45a034efd1465f72cd45478b7ea95752a8f04fbd2de52fb8fb13"
+          },
+          "rust-version.txt": {
+            "bytes": 196,
+            "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+          },
+          "rust.log": {
+            "bytes": 2211,
+            "sha256": "c3be195fed109e621c2829ee40ee58c6b5e4ad81a55ab175c1a96981e6b2a1a1"
+          },
+          "session-info.txt": {
+            "bytes": 916,
+            "sha256": "858a594b45959f71c7786fe136e812f5af26ffb1baaccd0e2d9ee4edd7a3f65f"
+          },
+          "t-failures.json": {
+            "bytes": 201589,
+            "sha256": "18e85f4c6329d48d29b71127e24fc55f23378404f465f00868d49270278b09f7"
+          }
+        },
+        "path": "artifacts/scale22.zip",
+        "sha256": "0df9bd51bea95c750e7fafcb5cddc30feabbf731d40d7a4794d881f5cdd51490"
+      },
+      "production_accepted": false,
+      "runtime_evidence": {
+        "container.txt": {
+          "boundary": "Exact retained runtime sidecar identity; does not independently identify CPU dispatch",
+          "current": {
+            "bytes": 181,
+            "sha256": "bca9eed95c9ca5e323129f7cf6b7047f333e146542391648f12cc802740977e1"
+          },
+          "identical_to_previous": true,
+          "previous": {
+            "bytes": 181,
+            "sha256": "bca9eed95c9ca5e323129f7cf6b7047f333e146542391648f12cc802740977e1"
+          }
+        },
+        "rust-version.txt": {
+          "boundary": "Exact retained runtime sidecar identity; does not independently identify CPU dispatch",
+          "current": {
+            "bytes": 196,
+            "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+          },
+          "identical_to_previous": true,
+          "previous": {
+            "bytes": 196,
+            "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+          }
+        },
+        "session-info.txt": {
+          "boundary": "Exact retained runtime sidecar identity; does not independently identify CPU dispatch",
+          "current": {
+            "bytes": 916,
+            "sha256": "858a594b45959f71c7786fe136e812f5af26ffb1baaccd0e2d9ee4edd7a3f65f"
+          },
+          "identical_to_previous": true,
+          "previous": {
+            "bytes": 916,
+            "sha256": "858a594b45959f71c7786fe136e812f5af26ffb1baaccd0e2d9ee4edd7a3f65f"
+          }
+        }
+      },
+      "samples": 22,
+      "scientific_admission": false,
+      "source_revision": "2c36b661e39cf8685e32af026e79bb1958b8f32e",
+      "status": "complete_receiving"
+    }
+  },
+  "original_historical_failures_retained": {
+    "18": 20,
+    "22": 761
+  },
+  "peak_rss_bytes_linux": 72962048,
+  "production_accepted": false,
+  "projection": {
+    "omitted_local_path_fields": [
+      "comparator.path",
+      "families.22.outer_archive.path",
+      "families.18.outer_archive.path"
+    ],
+    "provider_confirmation": "The separate source-acceptance.json records the completed independent provider and checkout checks; the earlier provisional statement below is preserved as original history.",
+    "rule": "Preserve every original numerical value and acceptance flag. Replace reviewer and three local path labels with public labels; add relative distribution identities. No source observations are recomputed.",
+    "source_identity": {
+      "sha256": "82f85ddd61ec2dba12d1d1d4e85f6b233f5db4c90d70a15ffd69c0f461543398",
+      "size_bytes": 32327
+    }
+  },
+  "provider_identity_confirmation": "Run/head/artifact metadata supplied by integrator; independently verify provider evidence before final acceptance",
+  "pull_request_head": "7e936062d68ea519d38e05f86b78418335260c60",
+  "python": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]",
+  "receiver": {
+    "bytes": 34102,
+    "sha256": "905dd925bdda46a85315ef0ae30f1e1ae2779047a0300cf0a0d7596f9e993038"
+  },
+  "reviewer": "independent receiving agent",
+  "run_id": 48934076361,
+  "schema_version": 1,
+  "scientific_admission": false,
+  "scope": "Actual full-artifact and all-field independent receiving on invented inputs; no numerical producer execution",
+  "source_revision": "2c36b661e39cf8685e32af026e79bb1958b8f32e",
+  "supplied_provider_config": {
+    "bytes": 822,
+    "sha256": "75786f70de451ad19e06ae47d0605965d0d3f186f504a4dffd01f58272d2fe9a"
+  }
+}
