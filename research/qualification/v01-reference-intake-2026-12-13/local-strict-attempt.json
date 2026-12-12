@@ -1,0 +1,21 @@
+{
+  "stage": "after_annotation_intake_implementation",
+  "started_at_utc": "2026-12-12T14:28:10.235639+00:00",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "tools/hf-release",
+    "--frozen",
+    "--python",
+    "3.15.2",
+    "python",
+    "scripts/verify.py",
+    "--deep"
+  ],
+  "source_base": "ca0a2f5932c50c8886309634e608ba3cdac1f57a",
+  "reused_ignored_pinned_python_environment": "/workspace/scratch/18b18f1a523c/rare-venomics-issue30/tools/hf-release/.venv",
+  "status": "failed",
+  "returncode": 1,
+  "output_tail": "WARN `pyproject.toml` does not contain a `project` table: /workspace/scratch/18b18f1a523c/rare-venomics-disclosure/pyproject.toml\nrust-version: FAILED (127)\npython-version: passed (0)\nuv-version: passed (0)\ncargo-llvm-cov-version: FAILED (127)\ncargo-audit-version: FAILED (127)\ngitleaks-version: FAILED (127)\nactionlint-version: FAILED (127)\ndiff: passed (0)\npython-lock: passed (0)\ncontracts: FAILED (1)\nworkflow-lint: FAILED (127)\nrust-format: FAILED (127)\nrust-clippy: FAILED (127)\nrust-test-debug: FAILED (127)\nrust-test-release: FAILED (127)\nrust-doctests: FAILED (127)\nrust-docs: FAILED (127)\nsesame-rust-format: FAILED (127)\nsesame-rust-clippy: FAILED (127)\nsesame-rust-test-debug: FAILED (127)\nsesame-rust-test-release: FAILED (127)\nsesame-rust-doctests: FAILED (127)\nsesame-rust-docs: FAILED (127)\npython-lint: passed (0)\npython-format: passed (0)\npython-types: passed (0)\nharness-tests: FAILED (1)\npublisher-tests: FAILED (1)\nlimma-consumer-contract: FAILED (1)\npython-coverage: passed (0)\npython-coverage-summary: passed (0)\nrust-coverage: FAILED (127)\nrust-advisories: FAILED (127)\nrust-coverage-xml: FAILED (127)\nsesame-rust-coverage: FAILED (127)\nsesame-rust-advisories: FAILED (127)\nsesame-rust-coverage-xml: FAILED (127)\nsesame-rust-dependency-inventory: FAILED (127)\npatch-coverage: FAILED (1)\npython-advisories: passed (0)\nrust-dependency-inventory: FAILED (127)\nsource-secrets: FAILED (127)\ncomplete-history: passed (0)\nhistory-secrets: passed (0)\nStrict verification failed: /workspace/scratch/18b18f1a523c/rare-venomics-disclosure/artifacts/verification/latest/receipt.json\n"
+}

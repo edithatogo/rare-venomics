@@ -1,0 +1,139 @@
+{
+  "schema": "v01-reference-intake-independent-interpretation-review-v1",
+  "reviewed_on": "2026-12-13",
+  "timezone": "Australia/Brisbane",
+  "reviewer": "/root/v01_remaining_evidence; independent AI software/scientific-interpretation review, not human clinical annotation",
+  "base_commit": "ca0a2f5932c50c8886309634e608ba3cdac1f57a",
+  "scope": "Source selection and dictionary fidelity; document/evidence semantics; coverage and grouping; clinical-interpretation boundaries; proposed reviewer protocol and closure requirements. No candidate edits, raw clinical CSV reads, extractor execution, real packet preparation, actual human-reference intake, source reidentification or third-party contact.",
+  "disposition": "accepted_for_bounded_software_preparation_and_proposed_protocol_with_limits",
+  "unresolved_blocking_findings": [],
+  "reviewed_files": [
+    {
+      "path": "scripts/clinical_annotation_intake.py",
+      "bytes": 26440,
+      "sha256": "3f7b02998c5065144c9623b8966b44b99999b88621fb62b7faac1b3d8f372d23"
+    },
+    {
+      "path": "scripts/tests/test_clinical_annotation_intake.py",
+      "bytes": 29055,
+      "sha256": "5cab23bb18cdcba06e259b5d86bd8605503c9da052faf2c7771987d1a10b5903"
+    },
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/README.md",
+      "bytes": 11750,
+      "sha256": "35a3e9d1ca416a7ac5c3306a6956fcca8192ff72019ea15fc7f3b05c45b0d5f2"
+    },
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/reviewer-instructions.md",
+      "bytes": 10001,
+      "sha256": "9743ddbbcb3570d91672a382314bfa43e90028d1e854cc2121b0aa1bc87b81c1"
+    },
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/protocol-draft.json",
+      "bytes": 7113,
+      "sha256": "24c363c4888ca188f6201726ef97610f787ce039977d61c62005d0071fd35332"
+    },
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/closure-requirements.json",
+      "bytes": 5621,
+      "sha256": "4c001ff17abf15d20114dc3be43d8588673f7bf0f3d9cfc08add70b268bb82a1"
+    },
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/source-origin-care-template.json",
+      "bytes": 1960,
+      "sha256": "a5f19ace715d4596e2f1ddc6c81f71f608d02431382219d85c87b8c1e31fc416"
+    }
+  ],
+  "historical_findings_and_repairs": [
+    {
+      "id": "V01-INTAKE-SCI-01",
+      "finding": "The first draft retained only emitted documents and silently omitted otherwise eligible sting records with both comment fields blank.",
+      "risk": "Loss of the selection denominator and coverage, especially when difficult or empty records disappear.",
+      "repair": "Private source_coverage now preserves source/sting/eligible counts, records with/without comments and exact-field document counts; intake conserves counts and the selected source-key/field inventory.",
+      "verified_locations": [
+        "scripts/clinical_annotation_intake.py:246-254",
+        "scripts/clinical_annotation_intake.py:337-404"
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "V01-INTAKE-SCI-02",
+      "finding": "The first draft allowed reviewed_source without a report/event identity or clear conservative-overlap meaning; it could conceal unknown linkage behind record-level singleton labels.",
+      "risk": "Unsupported dependence groups and inappropriate development/evaluation separation.",
+      "repair": "Allowed bases are reviewed_event, reviewed_report and conservative_possible_overlap only. The first two require their separate known IDs; the latter requires explicit reason and uncertainty. Unknown disposition or unsupported grouping blocks export. Instructions and protocol were aligned.",
+      "verified_locations": [
+        "scripts/clinical_annotation_intake.py:439-485",
+        "research/qualification/v01-reference-intake-2026-12-13/reviewer-instructions.md:128-147",
+        "research/qualification/v01-reference-intake-2026-12-13/protocol-draft.json#/linkage"
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "V01-INTAKE-SCI-03",
+      "finding": "The next draft raised before persisting coverage when zero eligible comments existed.",
+      "risk": "A valid negative preparation outcome could lose exact source pins and denominator evidence while sample feasibility remains unknown.",
+      "repair": "Zero-document preparation preserves private-index.json with exact pins, complete private coverage and documents: []. It returns no_eligible_documents, creates no annotation forms and remains inadmissible as an empty benchmark. Both zero eligible records and eligible records without comments are tested.",
+      "verified_locations": [
+        "scripts/clinical_annotation_intake.py:265-267",
+        "scripts/tests/test_clinical_annotation_intake.py:540-574",
+        "research/qualification/v01-reference-intake-2026-12-13/README.md:114-118"
+      ],
+      "status": "resolved"
+    }
+  ],
+  "affirmative_checks": [
+    "The question is explicit documented sweating in exact source-reported sting records; it does not treat the category as confirmed Irukandji diagnosis or documented statements as symptom truth.",
+    "EVENT_TYPE uses exact literal sting. SWEATING eligibility is exterior-whitespace blank only; nonempty placeholders do not become absent or eligible.",
+    "All nonblank EVENT_COMMENTS and PATIENT_COMMENTS are retained without symptom keyword selection. CSV CP1252 decoding preserves exact Unicode strings and embedded line endings.",
+    "One field is one document. Opaque document IDs are private pseudonyms and source IDs remain record identifiers, not event/person identities.",
+    "Blank structured SWEATING observations remain omitted: exported structured_observations is empty, never fabricated as explicit null observations.",
+    "No nominated fact, explicit denial, source uncertainty, reviewer ambiguity and exclusion remain distinct. Final ambiguous/pending decisions fail; exclusions never enter gold as null.",
+    "Exact span validation reuses the existing decoder and benchmark contract. Documents are unchanged and offsets are Unicode code points. Semantic correctness is not inferred from exact string matches.",
+    "The one-fact limitation is explicit. Incompatible or unsupported conditional/future meanings are unresolved or excluded with coverage reasons, not silently flattened.",
+    "Known shared source/report/event/person identities cannot cross groups; groups cannot cross partitions. Conservative possible-overlap groups do not prove shared event identity or biological independence.",
+    "All returned inputs are independently hash-pinned and preserved. Both first passes, development labels, exclusions, reasons and declared time remain available privately; only evaluation gold enters reference facts.",
+    "Different declared reviewer/person IDs, human-kind, expertise, independence and timestamps are checked as declarations. Software does not certify actual people, qualification, independence, elapsed time or source truth.",
+    "Instructions keep rule development away from evaluation text/labels and require frozen groups, prospective thresholds and clinical review. No third human adjudicator is invented as a universal mechanical gate.",
+    "The explicit-null versus omitted-prediction paired-scoring distinction is documented; correct-empty agreement is not called recovered clinical information.",
+    "Group-deletion range is described as sensitivity, not a confidence interval. No clinical threshold, novel scorer, model runtime or performance estimate is invented.",
+    "The blank origin/care ledger is explicitly supporting manual documentation, not a parsed validator input or completed source evidence.",
+    "The wider issue requirements and current-use institutional determination are retained; this package does not claim issue closure or impose a complete person roster as a universal prerequisite."
+  ],
+  "independent_execution": {
+    "receipt": "annotation-interpretation-tests.json",
+    "log": "annotation-interpretation-tests.log",
+    "python_version": "Python 3.15.2",
+    "test_count": 19,
+    "passed": 19,
+    "exit_code": 0,
+    "nature": "Independent replay of implementation-author tests using invented data; not independently authored tests, human clinical validation or a real-source run.",
+    "script_and_test_hashes_unchanged_during_replay": true,
+    "full_native_or_hosted_gate_run_by_this_reviewer": false
+  },
+  "prior_art_component": {
+    "receipt": "v01-sweating-prior-art-triage.json",
+    "sha256": "40746d40ef128605cc242236e6bc26c11d23f20bd0a50b6ad44cae4528054790",
+    "disposition": "Dated bounded prior-art component complete. No comprehensive novelty, actual sample feasibility, full N0 or N1 approval."
+  },
+  "remaining_dependencies": [
+    "Qualified clinical lead approval of the proposed nomination rules, boundary examples, reviewer training and task eligibility before annotation.",
+    "Approved private preparation against the exact received source files; actual eligibility and grouping evidence are still unknown.",
+    "Two actual independent qualified human first passes and adjudication with verifiable provenance and observed review effort.",
+    "Substantive acceptance of source/report/event relationships, possible overlaps and locked development/evaluation groups; declarations alone are insufficient.",
+    "Investigator full N0/N1 decisions on clinical value, comparison inventory, meaningful error/workload criteria and uncertainty; actual frozen evaluation and N2 disposition.",
+    "Applicable wider origin/care-pathway and historical-source requirements or an explicit scientific scope/hold/stop decision.",
+    "Exact candidate native-hook replay, full hosted checks, byte read-back and receiving-main verification owned by the integrator."
+  ],
+  "limits": {
+    "reviewed_candidate_not_yet_received": true,
+    "real_source_preparation_executed": false,
+    "raw_clinical_rows_read": false,
+    "real_annotation_received": false,
+    "human_reviewers_verified": false,
+    "clinical_semantics_validated": false,
+    "N1_accepted": false,
+    "clinical_performance_estimated": false,
+    "public_patient_data_release_approved": false,
+    "issue30_closed": false
+  }
+}

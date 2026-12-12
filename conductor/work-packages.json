@@ -337,7 +337,7 @@
       "acceptance": [
         "All eleven reviewed blobs, exact current-base native-hook replay, four required provider checks and independent Codex review received.",
         "Receiving main6074b9fb3fa28931b7521069782aab98ae49dde1 preserves the exact accepted tree and passes all44Strict checks.",
-        "FAIR tool failures and remaining A01\u2013A08 requirements remain explicit; this bounded package does not complete them."
+        "FAIR tool failures and remaining A01–A08 requirements remain explicit; this bounded package does not complete them."
       ],
       "context": [
         "AGENTS.md",
@@ -382,7 +382,7 @@
     },
     {
       "id": "WP-ASSURANCE-01",
-      "objective": "Continue the received PR211 assurance increment by repairing newly uncovered requirement discovery, reconciling completed source/design and Colab receiving, and qualifying the integrated candidate while retaining unresolved A01\u2013A08 controls.",
+      "objective": "Continue the received PR211 assurance increment by repairing newly uncovered requirement discovery, reconciling completed source/design and Colab receiving, and qualifying the integrated candidate while retaining unresolved A01–A08 controls.",
       "status": "active",
       "milestones": [
         "A01.registry_policy",
@@ -604,7 +604,7 @@
         "Preserve the seven numerical/backend paths independently owned by PR188 and all frozen scientific sources, protocols, results and private exports.",
         "No new publisher, scheduler, autonomous merge writer, paid service, token, third-party submission or communication. The Irukandji email remains unsent.",
         "Existing four app-bound required contexts and zero required human approvals remain; browser-unavailable settings and unobserved account recovery stay explicit.",
-        "Only the current-source qualified bounded increment may be received; wider A01\u2013A08 controls with absent external evidence remain unresolved.",
+        "Only the current-source qualified bounded increment may be received; wider A01–A08 controls with absent external evidence remain unresolved.",
         "Preserve received PR209 source and policy changes at4fe932bbf3e5baf8d86bbac39d33de197232cd33. The shared Conductor paths are integrated serially here; refreshed Hub card/inventory must receive all registered releases at actual immutable revisions.",
         "PR211's bounded maintenance and immutable assurance-metadata increment is received at 555af36ee85daabaa2c5e3d2e6cfd4b5ade30523, with release revision 2d950e9df47000e35efdaa61681150156bc25805. Only conductor/work-packages.json transfers serially to WP-VENOMICS-DESIGNS-01; source-bound acceptance and receiving are recorded in research/qualification/venomics-designs-2026-12-11/integration-handoff-2026-12-11.json. The assurance package remains active with all other path reservations and unresolved external, scientific and Colab conditions preserved.",
         "At the 11 December continuity start, PR212 source/design and PR213 synthetic Colab acceptance are complete and their packages are received. The shared register returns serially from WP-COLAB-R-01 to this existing continuation. All 98 previous assurance path reservations remain in its union; the two requirements paths transfer internally to root for the bounded repair. Four new evidence paths and the register make 103 reservations. Historical PR211 source and receiving identities remain above; the current branch and eventual PR require fresh qualification. Scientific, external-account, provider readback and central registry conditions remain unresolved.",
@@ -2075,7 +2075,7 @@
     {
       "id": "WP-T07-SESAME-SRS02-01",
       "objective": "Implement the bounded SeSAMe.rs SRS-02 observed raw-signal and raw-beta boundary across meth-types and meth-io with zero new external dependencies, reconcile prior merged WP-V01-ISSUE30-01 receiving evidence, and preserve all numerical and scientific holds.",
-      "status": "active",
+      "status": "received",
       "milestones": [
         "T07.hm450_raw_q",
         "T07.technical_preprocessing",
@@ -2083,7 +2083,7 @@
       ],
       "integrator": "root",
       "branch": "feat/t07-sesame-srs02-raw-signals",
-      "pull_request": null,
+      "pull_request": 225,
       "acceptance": [
         "Add versioned CellFlags (rejecting unknown bits) and ValueOrigin to meth-types with zero new external dependencies and zero unsafe code.",
         "Add validated ProbeManifest, paired Green/Red extract_raw_signals (preserving in-band, out-of-band, bead counts and independent flags), exact max(M, 1)/max(M + U, 2) raw_beta and zero-copy DenseRef views to meth-io.",
@@ -2125,12 +2125,150 @@
           "path": "research/qualification/v01-issue30-2026-12-12/pr224-receiving.json",
           "sha256": "3e76e0a936e715c9d2162730f7941d12423b8818119389b27d683546c30c7c69",
           "source_sha": "c3f0bed2351aa9849c738cdf03bac13011d03896"
+        },
+        {
+          "kind": "receiving",
+          "path": "research/qualification/v01-reference-intake-2026-12-13/pr225-main-receiving.json",
+          "sha256": "1b78a1d2ab64109ee5a243e878bb33a4c4e53f230445750fd34f7463a4e723b6",
+          "source_sha": "ca0a2f5932c50c8886309634e608ba3cdac1f57a"
+        },
+        {
+          "kind": "acceptance",
+          "path": "research/qualification/v01-reference-intake-2026-12-13/pr225-main-receiving.json",
+          "sha256": "1b78a1d2ab64109ee5a243e878bb33a4c4e53f230445750fd34f7463a4e723b6",
+          "source_sha": "ca0a2f5932c50c8886309634e608ba3cdac1f57a"
         }
       ],
       "exclusions": [
         "Refs https://github.com/edithatogo/rare-venomics/issues/15; synthetic and archived invented IDAT fixtures only.",
         "No real-array IDAT compatibility, HM450/EPIC manifest loading, QCDPB normalization, faer/Arrow/Parquet integration, new external dependencies, tolerance changes, consumer-pin edits or scientific cohort admission.",
-        "Preserve all conductor/dependencies.json milestone statuses and dependency edges unchanged."
+        "Preserve all conductor/dependencies.json milestone statuses and dependency edges unchanged.",
+        "Received repair head fad1d554582dc0a80de0716c690cefed0c7b2e73 on main ca0a2f5932c50c8886309634e608ba3cdac1f57a, tree 65e07c1babcbad650de7b3c4b4ec1e3ed43ea73d. Actual full main Strict run 48984477166 passed 44/44; all 19 contexts completed (16 success, 3 expected skips); candidate/main source fingerprints match. The reviewed missing-signal repair preserves unknown platform absence. Release accepted package reservations for serial registry integration; retain scientific and actual-array holds. See research/qualification/v01-reference-intake-2026-12-13/pr225-main-receiving.json."
+      ]
+    },
+    {
+      "id": "WP-V01-REFERENCE-01",
+      "objective": "Make the missing issue #30 clinical reference evidence collectable and auditable through a source-bound private preparation/return adapter, precise reviewer protocol and source/care supporting ledger; preserve real clinical and scientific acceptance requirements.",
+      "status": "active",
+      "milestones": [
+        "V01.clinical_source_qc",
+        "V01.extraction_method",
+        "V01.model_reference",
+        "V01.n1_admission"
+      ],
+      "integrator": "root",
+      "branch": "issue30/v01-reference-intake-20261213",
+      "pull_request": null,
+      "acceptance": [
+        "Reuse exact received source validation and existing evidence/evaluator interfaces, without new runtime dependencies, scoring engine, model or public patient-text workflow.",
+        "Create complete blank independent first-pass packets for the proposed exact sweating-documentation task; preserve all eligible no-text denominators and a negative no-document outcome.",
+        "Receive immutable hash-bound first passes, complete mappings and adjudication; reject changed inputs, incomplete/extra units, bad spans, duplicate declared people, unresolved decisions and cross-partition dependence groups.",
+        "Keep reviewer declarations, source-record/group identity, clinical correctness, scientific admission and public-release approval distinct; only qualified human/source evidence supplies the missing clinical reference.",
+        "Record independently reviewed protocol, privacy/linkage and bounded primary-source prior-art triage; keep broader origin/care and source-specific workbook questions explicit.",
+        "Receive the complete candidate through actual current-base native-hook replay, all full hosted checks, exact blob read-back and actual receiving-main verification; retain local tool failures and substantive review repairs."
+      ],
+      "context": [
+        "AGENTS.md",
+        "conductor/policy/current.md",
+        "conductor/workflow.md",
+        "conductor/capability-crosswalk.md",
+        "conductor/tracks/v01-toxinology/spec.md",
+        "conductor/tracks/v01-toxinology/plan.md",
+        "research/qualification/v01-issue30-2026-12-12/protocol.json",
+        "research/qualification/v01-reference-intake-2026-12-13/README.md",
+        "research/qualification/v01-reference-intake-2026-12-13/protocol-draft.json"
+      ],
+      "writers": [
+        {
+          "owner": "root",
+          "paths": [
+            "conductor/work-packages.json",
+            "conductor/tracks/v01-toxinology/index.md",
+            "conductor/tracks/v01-toxinology/plan.md",
+            "research/qualification/v01-reference-intake-2026-12-13/"
+          ]
+        },
+        {
+          "owner": "v01_release_validation",
+          "paths": [
+            "scripts/clinical_annotation_intake.py",
+            "scripts/tests/test_clinical_annotation_intake.py"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-reference-intake-2026-12-13/protocol-draft.json",
+          "sha256": "24c363c4888ca188f6201726ef97610f787ce039977d61c62005d0071fd35332"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-reference-intake-2026-12-13/closure-requirements.json",
+          "sha256": "4c001ff17abf15d20114dc3be43d8588673f7bf0f3d9cfc08add70b268bb82a1"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-reference-intake-2026-12-13/v01-sweating-prior-art-triage.json",
+          "sha256": "40746d40ef128605cc242236e6bc26c11d23f20bd0a50b6ad44cae4528054790"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-reference-intake-2026-12-13/pr225-main-receiving.json",
+          "sha256": "1b78a1d2ab64109ee5a243e878bb33a4c4e53f230445750fd34f7463a4e723b6"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-reference-intake-2026-12-13/baseline-attempt.json",
+          "sha256": "3743559b3b2b7ea2b2e532a0c797ef5c21e525bd54065f7da80a5c470f7f01a2"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-reference-intake-2026-12-13/panel-review.json",
+          "sha256": "c271c6b50f6fa736434f4e2712e92b4bf33a55d6667a4f5873bb393996c41ce0"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-reference-intake-2026-12-13/reviews/engineering.json",
+          "sha256": "a6b4e8a050fa08c6dac30a9cfaac3327320f6938bfc73d2ddeffcb1e39e5c7d6"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-reference-intake-2026-12-13/reviews/scientific-interpretation.json",
+          "sha256": "f251976eb27e64e66a5c4346084aa6fa58ff6bd4cf3119dfe778ad8cdde0b7a6"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-reference-intake-2026-12-13/reviews/scientific-amendment.json",
+          "sha256": "e6d7bbef62d1b51ec16e18699dec7196c7329a52f54954c9b442694829e80e1d"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-reference-intake-2026-12-13/reviews/privacy-linkage.json",
+          "sha256": "4cb32c18f6c1cc04bf746af5998fc69d009c4fe60fc756fe86643f18bef731a3"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-reference-intake-2026-12-13/local-strict-receipt.json",
+          "sha256": "dfc2a741664b7aee7fb08727b9f3be6c30c56e02a322bee68af19cfaf31516a1"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-reference-intake-2026-12-13/retained-attempts.json",
+          "sha256": "00f474c99aabbd293119b60f40f92f18464a4ba2bdc4981e65d468ec4c7c8350"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-reference-intake-2026-12-13/local-focused.json",
+          "sha256": "74a1e2d181ec8fda66ef07ed43b4195cf61ea29598f016b6ac75ade8f21bdf1c"
+        }
+      ],
+      "exclusions": [
+        "No actual patient text, source keys, record-level fingerprints, reviewer identities, event/person mappings, labels or predictions in public GitHub/Hub; no real narrative execution in this executor or public CI.",
+        "No fabricated human reviews, observed time, source independence, clinical validity, N1, model performance or scientific issue closure. The owner confirmed no existing adjudicated mapping/reference in their holdings.",
+        "Current-use institutional determination remains accepted; approved private/local processing and actual reviewers are separate operational/evidence requirements. No third-party communications or new blanket determination request.",
+        "No change to any conductor/dependencies.json milestone status/edge, numerical tolerances, producer/consumer pins, existing result families, frozen protocols or publisher configuration.",
+        "Software package acceptance does not close issue #30. Historical workbook properties and the 1268-record crosswalk are source-specific; a complete person roster or optional model is not a universal prerequisite."
       ]
     }
   ]

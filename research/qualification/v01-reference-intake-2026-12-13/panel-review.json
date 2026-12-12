@@ -1,0 +1,135 @@
+{
+  "schema": "v01-reference-panel-review-v1",
+  "date": "2026-12-13",
+  "repository": "edithatogo/rare-venomics",
+  "package": "WP-V01-REFERENCE-01",
+  "base": "ca0a2f5932c50c8886309634e608ba3cdac1f57a",
+  "integrator": "root",
+  "independent_reviews_actual": true,
+  "simulated_panel": false,
+  "roles": [
+    {
+      "agent": "v01_release_validation",
+      "role": "implementation and contribution qualification",
+      "paths": [
+        "scripts/clinical_annotation_intake.py",
+        "scripts/tests/test_clinical_annotation_intake.py"
+      ]
+    },
+    {
+      "agent": "v01_remaining_evidence",
+      "role": "independent clinical/source interpretation, primary-source prior-art triage and final integration amendment",
+      "mode": "read-only no clinical annotation"
+    },
+    {
+      "agent": "v01_disclosure_audit",
+      "role": "independent privacy/linkage review, adversarial input probes and prior-PR receiving",
+      "mode": "read-only no clinical annotation"
+    },
+    {
+      "agent": "root",
+      "role": "integration, protocol/docs/registry, combined checks and GitHub receiving"
+    }
+  ],
+  "core_files": [
+    {
+      "path": "scripts/clinical_annotation_intake.py",
+      "sha256": "3f7b02998c5065144c9623b8966b44b99999b88621fb62b7faac1b3d8f372d23"
+    },
+    {
+      "path": "scripts/tests/test_clinical_annotation_intake.py",
+      "sha256": "5cab23bb18cdcba06e259b5d86bd8605503c9da052faf2c7771987d1a10b5903"
+    },
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/README.md",
+      "sha256": "32e0a7eb628b5fc621025852c9d743644dff7aacd8780ce30a01de1037c12add"
+    },
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/reviewer-instructions.md",
+      "sha256": "9743ddbbcb3570d91672a382314bfa43e90028d1e854cc2121b0aa1bc87b81c1"
+    },
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/protocol-draft.json",
+      "sha256": "24c363c4888ca188f6201726ef97610f787ce039977d61c62005d0071fd35332"
+    },
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/closure-requirements.json",
+      "sha256": "4c001ff17abf15d20114dc3be43d8588673f7bf0f3d9cfc08add70b268bb82a1"
+    },
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/source-origin-care-template.json",
+      "sha256": "a5f19ace715d4596e2f1ddc6c81f71f608d02431382219d85c87b8c1e31fc416"
+    }
+  ],
+  "reviews": [
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/reviews/engineering-initial-tests.json",
+      "sha256": "f07941fa80b4f99634850d71215d2218bb017b6e853121343089d1dd9cfe5f60"
+    },
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/reviews/engineering.json",
+      "sha256": "a6b4e8a050fa08c6dac30a9cfaac3327320f6938bfc73d2ddeffcb1e39e5c7d6"
+    },
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/reviews/privacy-independent-probes.json",
+      "sha256": "b3bfe157c2c2a9015f8fedddbe6b53a945cb0d50a17a0a38d3192a22f8349d3f"
+    },
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/reviews/privacy-linkage-initial.json",
+      "sha256": "b9fa9acec7803d6bab26771cb5f54f0747875ae2264e160421fd963e06fe60ad"
+    },
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/reviews/privacy-linkage.json",
+      "sha256": "4cb32c18f6c1cc04bf746af5998fc69d009c4fe60fc756fe86643f18bef731a3"
+    },
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/reviews/scientific-amendment.json",
+      "sha256": "e6d7bbef62d1b51ec16e18699dec7196c7329a52f54954c9b442694829e80e1d"
+    },
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/reviews/scientific-independent-tests.json",
+      "sha256": "824e8fb46f8f3f70fc326f99adac4c8d812725979493065ca15a5a576ace0cd7"
+    },
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/reviews/scientific-interpretation.json",
+      "sha256": "f251976eb27e64e66a5c4346084aa6fa58ff6bd4cf3119dfe778ad8cdde0b7a6"
+    }
+  ],
+  "findings_and_resolutions": [
+    {
+      "finding": "eligible records without comments disappeared from coverage",
+      "resolution": "retain full source/eligible/no-text denominators and enforce conservation"
+    },
+    {
+      "finding": "source grouping could be confused with established independent events",
+      "resolution": "retain event/report evidence and explicit conservative possible-overlap groups; remove ambiguous reviewed_source basis"
+    },
+    {
+      "finding": "legitimate zero-document selection lost its negative evidence",
+      "resolution": "preserve private source-pinned index and coverage, without forms or empty reference"
+    },
+    {
+      "finding": "malformed enum/huge timing values could raise unmanaged exceptions",
+      "resolution": "strict types and finite numeric validation;384 input mutations independently checked"
+    },
+    {
+      "finding": "private output could be placed in a different Git worktree",
+      "resolution": "reject output beneath any detected Git worktree plus symlink/overwrite restrictions"
+    },
+    {
+      "finding": "readme described384 mutations as all malformed",
+      "resolution": "state363 rejections and21 format-valid acceptances"
+    },
+    {
+      "finding": "copied report link and canonical evidence-kind schema errors",
+      "resolution": "restore original JSON basename; use supported execution evidence kind and source-bound acceptance/receiving pair; independent contract recheck passed"
+    }
+  ],
+  "no_unresolved_blocking_findings_for_bounded_software_scope": true,
+  "declared_human_reference_received": false,
+  "real_clinical_rows_processed": false,
+  "clinical_acceptance": false,
+  "issue30_closed": false,
+  "remaining_receiving": "Full exact-head hosted native-hook/Strict/provider/security and actual main receiving are required after this candidate preparation. Later evidence belongs in its PR/CI record.",
+  "limits": "AI engineering reviews and invented-fixture tests do not replace qualified human clinical annotations, actual source linkage, measured clinical workload or N0/N1."
+}

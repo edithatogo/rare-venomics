@@ -1,0 +1,147 @@
+{
+  "schema": "v01-reference-intake-interpretation-amendment-v1",
+  "reviewed_on": "2026-12-13",
+  "timezone": "Australia/Brisbane",
+  "reviewer": "/root/v01_remaining_evidence",
+  "scope": "Read-only final README claims, linked qualification evidence and canonical registry serial handoff. No repeated test suite, source rows, candidate edits or external writes.",
+  "status": "accepted_scoped_amendment_no_open_blocking_findings",
+  "preserves_prior_review": {
+    "path": "annotation-interpretation-review.json",
+    "bytes": 10232,
+    "sha256": "f251976eb27e64e66a5c4346084aa6fa58ff6bd4cf3119dfe778ad8cdde0b7a6"
+  },
+  "reviewed_files": [
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/README.md",
+      "bytes": 13168,
+      "sha256": "32e0a7eb628b5fc621025852c9d743644dff7aacd8780ce30a01de1037c12add"
+    },
+    {
+      "path": "conductor/work-packages.json",
+      "bytes": 144655,
+      "sha256": "23a3f865db834d33e854e06a23ed07bfd9a660acd1d88efd8149027d5cac299c"
+    },
+    {
+      "path": "conductor/tracks/v01-toxinology/index.md",
+      "bytes": 6526,
+      "sha256": "b459830f0788bc1ff10fbbd21eca0206de0f429de5769421f0a81d36ddaf6cf9"
+    },
+    {
+      "path": "conductor/tracks/v01-toxinology/plan.md",
+      "bytes": 32420,
+      "sha256": "1529e8b3bf83a01b4c825952c8c27385a700108ff715809d658e5e03c111b98f"
+    },
+    {
+      "path": "conductor/dependencies.json",
+      "bytes": 95228,
+      "sha256": "efba81e97800e0a5df939bd1bc26852f743d736d132c654192c73029bc408d74"
+    },
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/pr225-main-receiving.json",
+      "bytes": 9061,
+      "sha256": "1b78a1d2ab64109ee5a243e878bb33a4c4e53f230445750fd34f7463a4e723b6"
+    },
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/reviews/engineering.json",
+      "bytes": 6056,
+      "sha256": "a6b4e8a050fa08c6dac30a9cfaac3327320f6938bfc73d2ddeffcb1e39e5c7d6"
+    },
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/local-strict-attempt.json",
+      "bytes": 2182,
+      "sha256": "0182e75f079af34be13c74d15058111386fcd6b0930066b8bc7f7053ece1448e"
+    },
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/local-strict-receipt.json",
+      "bytes": 19966,
+      "sha256": "dfc2a741664b7aee7fb08727b9f3be6c30c56e02a322bee68af19cfaf31516a1"
+    },
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/prior-art-triage.md",
+      "bytes": 2768,
+      "sha256": "ed343308f25b0e08cd0067e82451b96b458b4685723ac9267bed6d0b5ae6c7d9"
+    },
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/v01-sweating-prior-art-triage.json",
+      "bytes": 12444,
+      "sha256": "40746d40ef128605cc242236e6bc26c11d23f20bd0a50b6ad44cae4528054790"
+    }
+  ],
+  "unchanged_scientific_and_code_files": [
+    "scripts/clinical_annotation_intake.py",
+    "scripts/tests/test_clinical_annotation_intake.py",
+    "research/qualification/v01-reference-intake-2026-12-13/reviewer-instructions.md",
+    "research/qualification/v01-reference-intake-2026-12-13/protocol-draft.json",
+    "research/qualification/v01-reference-intake-2026-12-13/closure-requirements.json",
+    "research/qualification/v01-reference-intake-2026-12-13/source-origin-care-template.json"
+  ],
+  "repaired_finding": {
+    "original_readme_sha256": "25d4c926a1b6dcb47c36ef9ac184a7e093704f102b7afc7d5370c19139c3dc68",
+    "location": "README.md, formerly lines 218-219",
+    "finding": "384 malformed-input mutations overstated the invalidity of the whole matrix; the actual independent probes include 21 format-legal acceptances.",
+    "repair": "Current README states 384 input mutations, with 363 rejections and 21 format-valid acceptances.",
+    "evidence": {
+      "path": "/workspace/scratch/18b18f1a523c/v01-disclosure-review/intake-independent-probes.json",
+      "bytes": 3707,
+      "sha256": "b3bfe157c2c2a9015f8fedddbe6b53a945cb0d50a17a0a38d3192a22f8349d3f"
+    },
+    "status": "resolved"
+  },
+  "verified_amendment_claims": [
+    "The bounded prior-art wording claims no matching benchmark among retrieved results only; global absence, method novelty, sample feasibility and full N0/N1 are not claimed.",
+    "PR225 receiving claims match the pinned independent main receipt: repaired head fad1d554582dc0a80de0716c690cefed0c7b2e73, received main ca0a2f5932c50c8886309634e608ba3cdac1f57a, tree 65e07c1babcbad650de7b3c4b4ec1e3ed43ea73d, 44/44 strict checks, 19 completed contexts (16 successes and 3 skips). This amendment inspects that received evidence; it does not claim a fresh independent GitHub download.",
+    "Engineering receipt supports 19/19 invented-fixture tests, Ruff lint/format, strict Pyright, 315/327 statement and 140/152 branch coverage, and the distinct branch-aware patch measure 92.6605504587156% against 90%. These are software measurements, not clinical validation.",
+    "Independent privacy probe receipt supports 384 total mutations, 363 generic rejections, 21 format-legal acceptances and zero unexpected outcomes; it does not assert all inputs were malformed.",
+    "The full local after-change attempt is explicitly failed. README retains missing native tools, the Limma checkout issue, publisher disk reserve and the one scanner-related harness failure (655 tests, one failure, five skips). Full Python lint/format/types passed. No full local verification success is inferred.",
+    "The broken copied prior-art JSON link is repaired by preserving the original JSON filename and updating the registry path; the reviewer JSON/Markdown contents are byte-identical to the prior-art deliverable.",
+    "Reviewer instructions, protocol, closure requirements, supporting source/care template and both code/test files retain their prior reviewed hashes. No scientific acceptance, issue closure or actual human evidence was added."
+  ],
+  "registry_handoff": {
+    "existing_packages_semantically_changed": [
+      "WP-T07-SESAME-SRS02-01"
+    ],
+    "new_packages": [
+      "WP-V01-REFERENCE-01"
+    ],
+    "removed_packages": [],
+    "received_package_status": "received",
+    "received_package_pull_request": 225,
+    "new_package_status": "active",
+    "active_registry_writers": [
+      {
+        "package": "WP-V01-REFERENCE-01",
+        "owner": "root"
+      }
+    ],
+    "dependencies_byte_identical_to_HEAD": true,
+    "other_existing_package_values_unchanged": true,
+    "scientific_holds_retained": true
+  },
+  "snapshot_note": "The supplied final-core-snapshot.json predates the repaired README wording, added local-failure explanation and prior-art filename correction. This amendment binds the actual reviewed file bytes above. Subsequent appended panel/evidence entries are outside this byte snapshot and remain integrator-owned.",
+  "remaining_gates": [
+    "Final integrated candidate identity, actual native-hook replay, full current hosted checks and receiving-main verification.",
+    "Actual private preparation, qualified human first passes/adjudication, substantive linkage and clinical acceptance, full N0/N1 and the parent issue requirements."
+  ],
+  "tests_rerun_for_this_amendment": false,
+  "clinical_admission": false,
+  "issue30_closed": false,
+  "open_findings": [],
+  "final_mechanical_registry_repairs": {
+    "unrecognized_qualification_kind": "Replaced the new package evidence kind qualification with supported execution; no acceptance flag or milestone was thereby promoted.",
+    "received_package_evidence_pair": "Added acceptance beside receiving for already received PR225, both bound to actual ca0a2f5932c50c8886309634e608ba3cdac1f57a and the same independent main receipt SHA256 1b78a1d2ab64109ee5a243e878bb33a4c4e53f230445750fd34f7463a4e723b6.",
+    "independent_contract_check": {
+      "command": [
+        "/workspace/scratch/18b18f1a523c/rare-venomics-issue30/tools/hf-release/.venv/bin/python",
+        "scripts/check_contracts.py"
+      ],
+      "exit_code": 0,
+      "output": "Local links, JSON, work packages and 71 milestones passed",
+      "scope": "Schema/link/readiness consistency check only; no clinical acceptance and no repeated 19-test suite."
+    },
+    "targeted_harness_recheck_inspected": {
+      "path": "/workspace/scratch/18b18f1a523c/v01-reference-validation/harness-scanner-path-recheck.json",
+      "sha256": "139c0ec551893c5919c55520b58549334d4aa2352ca944acba4e8a9ae987e3b8",
+      "outcome": "Integrator reran the single scanner-dependent failing test with the installed pinned scanner on PATH; one test passed. This does not turn the preserved earlier full attempt into a full pass."
+    }
+  }
+}

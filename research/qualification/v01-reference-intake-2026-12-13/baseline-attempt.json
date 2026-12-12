@@ -1,0 +1,19 @@
+{
+  "stage": "before_annotation_intake_code_changes",
+  "started_at_utc": "2026-12-12T14:11:25.986373+00:00",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "tools/hf-release",
+    "--frozen",
+    "--python",
+    "3.15.2",
+    "python",
+    "scripts/verify.py",
+    "--deep"
+  ],
+  "status": "failed",
+  "error_type": "TimeoutExpired",
+  "error": "Command '['uv', 'run', '--project', 'tools/hf-release', '--frozen', '--python', '3.15.2', 'python', 'scripts/verify.py', '--deep']' timed out after 45 seconds"
+}

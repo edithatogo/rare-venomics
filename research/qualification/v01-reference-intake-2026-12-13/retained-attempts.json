@@ -1,0 +1,36 @@
+{
+  "schema": "v01-reference-local-attempts-v1",
+  "date": "2026-12-13",
+  "baseline": {
+    "receipt": "baseline-attempt.json",
+    "status": "failed_timeout_45_seconds"
+  },
+  "after_change_full": {
+    "receipt": "local-strict-receipt.json",
+    "command_receipt": "local-strict-attempt.json",
+    "status": "failed",
+    "passed": 12,
+    "total": 48,
+    "full_local_pass": false
+  },
+  "observed_local_causes": [
+    "Missing Cargo/native Rust utilities and actionlint; pinned Gitleaks existed outside PATH during full attempt.",
+    "A copied prior-art Markdown link expected the original JSON basename. Repaired by restoring that filename without rewriting source-review bytes.",
+    "Subsequent contract check exposed unsupported generic evidence kind and missing explicit source-bound acceptance entry for received PR225; corrected to existing execution kind and acceptance/receiving pair. No evidence or scientific gates were weakened.",
+    "The 655-test harness had one scanner-path-dependent failure, five documented skips; targeted installed-scanner rerun passed the exact failed test.",
+    "Publisher suite had six failures and39 subtest errors after the existing disk-reserve guard; observed free space2305945600bytes. No publisher policy/test changes made.",
+    "Local Limma checkout lacked a usable HEAD; qualified consumer pin unchanged.",
+    "Missing Rust coverage artifacts prevented local combined patch gate; the actual independent new-module branch-aware patch gate passed92.66percent."
+  ],
+  "minor_document_attempts": [
+    {
+      "check": "markdown",
+      "initial_issues": 15,
+      "repair_recheck_issues": 3,
+      "subsequent_core_result": "passed; added receiving/verification prose checked again before staging"
+    }
+  ],
+  "bounded_engineering": "19/19 module tests and independent replays; Ruff and strict Pyright passed; initial test-sentinel failure preserved in reviews/engineering-initial-tests.json.",
+  "required_next": "Actual exact-current-base native-hook hosted replay and all required checks before protected merge; actual receiving main before delivery.",
+  "no_real_clinical_processing": true
+}

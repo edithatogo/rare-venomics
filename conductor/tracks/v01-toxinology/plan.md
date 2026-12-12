@@ -530,3 +530,31 @@ review](../../../research/qualification/engineering-acceptance-2026-12-07.md)
 records this present-day assurance while preserving the unverified original
 premerge chronology. It admits no clinical source, annotation, schema, model,
 scientific result or N1; those remain with V01's existing owners and gates.
+
+### 13 December — executable clinical reference preparation for issue #30
+
+The [reference package](../../../research/qualification/v01-reference-intake-2026-12-13/README.md)
+implements the missing private preparation and return path using the existing
+source validator, evidence decoder and evaluator. The proposed first task uses
+source-reported sting records with literal-blank structured `SWEATING` and every
+nonblank exact `EVENT_COMMENTS`/`PATIENT_COMMENTS` field. Source-field documents
+remain distinct from people, events and reports; all otherwise eligible no-text
+records remain in coverage accounting.
+
+Prepare separate blank first passes in approved private processing, receive
+original hash-bound returns, preserve disagreements and declared actual review
+effort, and admit a mechanical reference only after complete mapping and
+adjudication checks. Qualified source review can supply linkage; a finished
+custodian roster is not the only route. Conservative possible-overlap groups
+may prevent leakage without claiming same-event identity. Unknown relationships
+must not become invented independent singleton events. Actual human reviewer
+qualification and independence remain substantive evidence requirements.
+
+The [draft protocol](../../../research/qualification/v01-reference-intake-2026-12-13/protocol-draft.json)
+retains prospective clinical decisions and the complete metric interpretation.
+Empty structured observations in this deliberately blank-field stratum remain
+omitted. Additional supported non-null facts, false assertions and review
+effort are distinct from correct-empty agreement. No model or new scorer is
+needed for the first deterministic comparison. Software qualification does not
+establish clinical performance or N1. The broader source-origin/care-pathway
+requirements, scientific interpretation and parent issue remain open.

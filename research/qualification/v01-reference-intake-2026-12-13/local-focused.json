@@ -1,0 +1,112 @@
+{
+  "schema": "v01-reference-focused-integration-v1",
+  "date": "2026-12-13",
+  "base": "ca0a2f5932c50c8886309634e608ba3cdac1f57a",
+  "checks": [
+    {
+      "name": "contracts",
+      "command": [
+        "/workspace/scratch/18b18f1a523c/rare-venomics-disclosure/tools/hf-release/.venv/bin/python",
+        "-B",
+        "scripts/check_contracts.py"
+      ],
+      "exit_code": 0,
+      "output": "Local links, JSON, work packages and 71 milestones passed\n"
+    },
+    {
+      "name": "context",
+      "command": [
+        "/workspace/scratch/18b18f1a523c/rare-venomics-disclosure/tools/hf-release/.venv/bin/python",
+        "-B",
+        "scripts/repo_context.py",
+        "validate"
+      ],
+      "exit_code": 0,
+      "output": "{\n  \"authority\": {\n    \"remote_state_verified\": false,\n    \"scientific_acceptance\": false,\n    \"status_mutation\": false,\n    \"write_authorized\": false\n  },\n  \"errors\": []\n}\n"
+    },
+    {
+      "name": "ownership",
+      "command": [
+        "/workspace/scratch/18b18f1a523c/rare-venomics-disclosure/tools/hf-release/.venv/bin/python",
+        "-B",
+        "scripts/repo_context.py",
+        "conflicts",
+        "WP-V01-REFERENCE-01",
+        "--changed-from",
+        "ca0a2f5932c50c8886309634e608ba3cdac1f57a"
+      ],
+      "exit_code": 0,
+      "output": "{\n  \"authority\": {\n    \"remote_state_verified\": false,\n    \"scientific_acceptance\": false,\n    \"status_mutation\": false,\n    \"write_authorized\": false\n  },\n  \"errors\": []\n}\n"
+    },
+    {
+      "name": "reconcile",
+      "command": [
+        "/workspace/scratch/18b18f1a523c/rare-venomics-disclosure/tools/hf-release/.venv/bin/python",
+        "-B",
+        "scripts/repo_context.py",
+        "reconcile",
+        "WP-V01-REFERENCE-01"
+      ],
+      "exit_code": 0,
+      "output": "{\n  \"authority\": {\n    \"remote_state_verified\": false,\n    \"scientific_acceptance\": false,\n    \"status_mutation\": false,\n    \"write_authorized\": false\n  },\n  \"errors\": [],\n  \"evidence\": [\n    {\n      \"integrity\": \"match\",\n      \"kind\": \"execution\",\n      \"observed_sha256\": \"3743559b3b2b7ea2b2e532a0c797ef5c21e525bd54065f7da80a5c470f7f01a2\",\n      \"package_id\": \"WP-V01-REFERENCE-01\",\n      \"path\": \"research/qualification/v01-reference-intake-2026-12-13/baseline-attempt.json\",\n      \"sha256\": \"3743559b3b2b7ea2b2e532a0c797ef5c21e525bd54065f7da80a5c470f7f01a2\",\n      \"source_binding\": \"unknown\"\n    },\n    {\n      \"integrity\": \"match\",\n      \"kind\": \"execution\",\n      \"observed_sha256\": \"4c001ff17abf15d20114dc3be43d8588673f7bf0f3d9cfc08add70b268bb82a1\",\n      \"package_id\": \"WP-V01-REFERENCE-01\",\n      \"path\": \"research/qualification/v01-reference-intake-2026-12-13/closure-requirements.json\",\n      \"sha256\": \"4c001ff17abf15d20114dc3be43d8588673f7bf0f3d9cfc08add70b268bb82a1\",\n      \"source_binding\": \"unknown\"\n    },\n    {\n      \"integrity\": \"match\",\n      \"kind\": \"execution\",\n      \"observed_sha256\": \"1b78a1d2ab64109ee5a243e878bb33a4c4e53f230445750fd34f7463a4e723b6\",\n      \"package_id\": \"WP-V01-REFERENCE-01\",\n      \"path\": \"research/qualification/v01-reference-intake-2026-12-13/pr225-main-receiving.json\",\n      \"sha256\": \"1b78a1d2ab64109ee5a243e878bb33a4c4e53f230445750fd34f7463a4e723b6\",\n      \"source_binding\": \"unknown\"\n    },\n    {\n      \"integrity\": \"match\",\n      \"kind\": \"execution\",\n      \"observed_sha256\": \"24c363c4888ca188f6201726ef97610f787ce039977d61c62005d0071fd35332\",\n      \"package_id\": \"WP-V01-REFERENCE-01\",\n      \"path\": \"research/qualification/v01-reference-intake-2026-12-13/protocol-draft.json\",\n      \"sha256\": \"24c363c4888ca188f6201726ef97610f787ce039977d61c62005d0071fd35332\",\n      \"source_binding\": \"unknown\"\n    },\n    {\n      \"integrity\": \"match\",\n      \"kind\": \"execution\",\n      \"observed_sha256\": \"40746d40ef128605cc242236e6bc26c11d23f20bd0a50b6ad44cae4528054790\",\n      \"package_id\": \"WP-V01-REFERENCE-01\",\n      \"path\": \"research/qualification/v01-reference-intake-2026-12-13/v01-sweating-prior-art-triage.json\",\n      \"sha256\": \"40746d40ef128605cc242236e6bc26c11d23f20bd0a50b6ad44cae4528054790\",\n      \"source_binding\": \"unknown\"\n    }\n  ],\n  \"meaning\": \"integrity observations; acceptance remains external\",\n  \"proposed_status_transitions\": [],\n  \"repository\": \"edithatogo/rare-venomics\",\n  \"schema_version\": 1,\n  \"snapshot\": {\n    \"freshness\": \"unknown\",\n    \"observation\": null,\n    \"status\": \"not_supplied\"\n  }\n}\n"
+    },
+    {
+      "name": "markdown",
+      "command": [
+        "node",
+        "/workspace/scratch/18b18f1a523c/verification-tools/markdownlint/node_modules/markdownlint-cli2/markdownlint-cli2-bin.mjs",
+        "--no-globs",
+        "research/qualification/v01-reference-intake-2026-12-13/README.md",
+        "research/qualification/v01-reference-intake-2026-12-13/reviewer-instructions.md",
+        "research/qualification/v01-reference-intake-2026-12-13/prior-art-triage.md",
+        "conductor/tracks/v01-toxinology/index.md",
+        "conductor/tracks/v01-toxinology/plan.md"
+      ],
+      "exit_code": 0,
+      "output": "markdownlint-cli2 v0.23.2 (markdownlint v0.41.1)\nFinding: research/qualification/v01-reference-intake-2026-12-13/README.md research/qualification/v01-reference-intake-2026-12-13/reviewer-instructions.md research/qualification/v01-reference-intake-2026-12-13/prior-art-triage.md conductor/tracks/v01-toxinology/index.md conductor/tracks/v01-toxinology/plan.md\nLinting: 5 files\nSummary: 0 issues in 0 files\n"
+    },
+    {
+      "name": "typos",
+      "command": [
+        "/workspace/scratch/18b18f1a523c/verification-tools/health-runner/universal-health.TWXHD00e/bin/typos",
+        "--force-exclude",
+        "--no-ignore",
+        "--hidden",
+        "research/qualification/v01-reference-intake-2026-12-13/",
+        "scripts/clinical_annotation_intake.py",
+        "scripts/tests/test_clinical_annotation_intake.py",
+        "conductor/work-packages.json",
+        "conductor/tracks/v01-toxinology/index.md",
+        "conductor/tracks/v01-toxinology/plan.md"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "name": "diff",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "name": "milestones-unchanged",
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "ca0a2f5932c50c8886309634e608ba3cdac1f57a",
+        "--",
+        "conductor/dependencies.json"
+      ],
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "all_focused_passed": true,
+  "full_local_verification_passed": false,
+  "real_clinical_data_processed": false
+}

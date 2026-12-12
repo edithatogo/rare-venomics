@@ -1,0 +1,164 @@
+{
+  "schema": "v01-sweating-prior-art-triage-v1",
+  "checked_on": "2026-12-13",
+  "timezone": "Australia/Brisbane",
+  "clock_observed_utc": "2026-12-12 14:23:25 UTC",
+  "status": "bounded_N0_prior_art_component_completed_not_full_N0_or_N1",
+  "reviewer": "independent AI research/software reviewer; not a human clinical annotator",
+  "question": "Among the exact expanded eAtlas source-reported sting records with literally blank SWEATING, can prespecified deterministic rules recover explicit sweating documentation from unchanged EVENT_COMMENTS and PATIENT_COMMENTS, with correct assertion/time/subject and observed review effort?",
+  "scope": "Dated targeted web search and primary-source triage. No source CSV rows, patient notes, annotations, model outputs or actual eligibility counts were inspected. No systematic review, comprehensive novelty clearance or sample feasibility conclusion.",
+  "reused_received_evidence": [
+    {
+      "path": "research/qualification/v01-annotation-reference-sources-2026-12-06.md",
+      "sha256": "f7bb3e689165ec87fcb6b6440590f7073371b31553d51046b7628ad9b85aa0ca",
+      "role": "Existing bounded assessment of PriMock57, ACI-BENCH, governed i2b2/VA assertion labels and reviewer-workload literature; external corpora remain unadmitted. No repeated corpus acquisition."
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/primary-publication-reconciliation.json",
+      "sha256": "59edcd47bff62d8c35d748fe9394dee60a58d3ddcefdf9b21183d7c451d4dd83",
+      "role": "Already received study-level reconciliation of the three Cairns clinical publications, dependent recruitment and missing measurement denominators. No record-to-eAtlas crosswalk or independent annotation supplied."
+    },
+    {
+      "path": "research/qualification/venomics-curation-2026-12-11/v01/expanded-accompanying-metadata.txt",
+      "sha256": "c6faa30126644d587f2a7a9c418b5da67d88389b83a4450c148c2be74954fb0e",
+      "role": "Exact received provider field definitions and source-version context; metadata only."
+    },
+    {
+      "path": "research/novelty-priority-protocol.md",
+      "sha256": "1a87ce4f85892458b3f831b1d84079f0ef996b949116f0235f7d0a3b518eb55a",
+      "role": "Governing N0/N1 boundary. A targeted literature component does not decide independence, sample feasibility, journal fit or clinical acceptance."
+    }
+  ],
+  "searches": [
+    {"engine": "system2", "query": "Irukandji eAtlas sweating extraction annotation clinical records"},
+    {"engine": "system2", "query": "Irukandji \"natural language processing\""},
+    {"engine": "system2", "query": "eAtlas Irukandji \"SWEATING\""},
+    {"engine": "system2", "query": "Irukandji \"text mining\" OR \"information extraction\" OR \"annotation\""},
+    {"engine": "system1", "query": "\"Irukandji\" (\"natural language processing\" OR \"text mining\" OR \"information extraction\" OR \"annotation\")"},
+    {"engine": "system1", "query": "\"eAtlas\" \"jellyfish\" (\"extraction\" OR \"annotation\" OR \"sweating\")"},
+    {"engine": "system1", "query": "\"Irukandji\" \"sweating\" \"database\""},
+    {
+      "engine": "system1",
+      "query": "\"Irukandji\" (\"natural language\" OR \"machine learning\" OR \"text extraction\")",
+      "domains": ["pubmed.ncbi.nlm.nih.gov", "pmc.ncbi.nlm.nih.gov", "arxiv.org", "biorxiv.org", "medrxiv.org"]
+    },
+    {"engine": "system1", "query": "\"ConText\" \"Negation\" \"temporality\" \"experiencer\" Harkema"},
+    {"engine": "system1", "query": "\"Irukandji\" (\"annotation\" OR \"extraction\") (\"github\" OR \"huggingface\")"},
+    {
+      "engine": "system2",
+      "query": "\"ConText\" \"10.1016/j.jbi.2009.05.002\"",
+      "domains": ["pubmed.ncbi.nlm.nih.gov"]
+    },
+    {
+      "engine": "system2",
+      "query": "\"The consensus-based CINEX guideline for reporting clinical information extraction studies\"",
+      "domains": ["academic.oup.com", "pmc.ncbi.nlm.nih.gov", "pubmed.ncbi.nlm.nih.gov"]
+    }
+  ],
+  "search_result_interpretation": {
+    "retrieved_direct_matching_task": false,
+    "supported_statement": "No directly matching eAtlas blank-SWEATING independent annotation/extraction benchmark was identified among the results returned by these bounded searches.",
+    "unsupported_statement": "No such study or dataset exists, or this is the first such study.",
+    "limitations": [
+      "Search engines combine results from batched queries; no per-query exhaustive result count is claimed.",
+      "Search retrieval can be incomplete, poorly indexed or broadened beyond exact terms. The initial general engine returned many unrelated clinical extraction or first-aid pages.",
+      "The repository/preprint query is a web-index search, not exhaustive API inspection of every repository or preprint.",
+      "No citation-network search, subscription database search or systematic screening was performed.",
+      "Absence from retrieved results cannot establish novelty or corpus nonexistence."
+    ]
+  },
+  "primary_sources": [
+    {
+      "title": "Early warning systems to minimize the risk of box jellyfish stings by empowering stakeholders",
+      "authors": "Condie et al.",
+      "year": 2018,
+      "url": "https://nesptropical.edu.au/wp-content/uploads/2019/01/NESP-TWQ-Project-2.2.3-Final-Report.pdf",
+      "reviewed_locations": "Section 2.2, printed pp. 3-4; Appendix 1, printed pp. 40-43; document table of contents and study scope.",
+      "access": "Official primary PDF text retrieved through the web service; no original-byte acquisition or new numerical extraction claimed.",
+      "supports": "The AVJD combines curated reports from several source types and preserves free text where practical. Its published dictionary includes SWEATING and both selected comment fields. The study describes forecasting/ecological uses and expert source checking.",
+      "limits": "Provider curation is not two independent task annotations or a received event/person membership file. The report's release descriptions do not establish a crosswalk to the exact received CSV snapshots. No new source-record or clinical extraction performance is inferred.",
+      "task_relation": "Same source lineage; proposed delta is a narrowly defined documentation-reference comparison, not first construction or first use of the database."
+    },
+    {
+      "title": "ConText: an algorithm for determining negation, experiencer, and temporal status from clinical reports",
+      "authors": "Harkema et al.",
+      "year": 2009,
+      "doi": "10.1016/j.jbi.2009.05.002",
+      "pmid": "19435614",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19435614/",
+      "fulltext_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2757457/",
+      "access": "Primary article indexed content and PubMed abstract/identifiers retrieved by search. Direct PMC open returned a browser challenge.",
+      "supports": "Lexical rules for clinical negation, temporal status and experiencer are established prior methods. The report also discusses hypothetical meanings and limitations of surface clues for temporal interpretation.",
+      "limits": "Neither its clinical source nor its temporal schema is the proposed eAtlas task. Its results do not validate local rules, supply a reference, or justify silently mapping hypothetical statements to a supported category.",
+      "task_relation": "Closest basic method family; no claim of a new assertion/time/subject extraction method."
+    },
+    {
+      "title": "Human Evaluation and Correlation with Automatic Metrics in Consultation Note Generation",
+      "authors": "Moramarco et al.",
+      "year": 2022,
+      "doi": "10.18653/v1/2022.acl-long.394",
+      "url": "https://aclanthology.org/2022.acl-long.394/",
+      "access": "Primary ACL publication page and abstract opened; detailed workload evidence reused from the received 6 December report.",
+      "supports": "Human review and post-editing of simulated consultation notes can be studied separately from automatic metrics.",
+      "limits": "Note generation/post-editing is a different task and source. Its timings and errors are not eAtlas extraction outcomes or acceptance thresholds. No individual reviewer data were accessed.",
+      "task_relation": "Relevant workload-design precedent; observed timing must still be collected for this task."
+    },
+    {
+      "title": "The consensus-based CINEX guideline for reporting clinical information extraction studies",
+      "authors": "Reichenpfader et al.",
+      "year": 2026,
+      "published_online": "2026-08-08",
+      "doi": "10.1093/jamia/ocag136",
+      "pmid": "42570314",
+      "url": "https://academic.oup.com/jamia/article/33/10/2040/8756974",
+      "access": "Publisher indexed text and PubMed metadata retrieved by search; direct publisher open unavailable and direct PMC open returned a browser challenge. Existing 12 December detailed reconciliation reused.",
+      "supports": "Clinical IE reporting should specify information model, data, annotation and evaluation methods.",
+      "limits": "A reporting guideline does not establish an extractor's clinical validity, novelty, thresholds or source permissions.",
+      "task_relation": "Reporting reference; no substitution for completed human annotation or scientific admission."
+    }
+  ],
+  "screened_nonmatching_primary_hit": {
+    "title": "Clinical Concept Embeddings Learned from Massive Sources of Multimodal Medical Data",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6922053/",
+    "basis": "Returned indexed primary abstract describes concept embeddings and uses jellyfish sting/Irukandji as an example concept relation.",
+    "disposition": "Does not establish an eAtlas comment annotation benchmark or evaluate this blank-SWEATING task. No underlying clinical corpus was opened."
+  },
+  "unusable_direct_lookups": [
+    {
+      "url": "https://eatlas.org.au/data/uuid/64fbe2b9-a363-4c16-a5da-c0aab96bb1cd",
+      "result": "Initial unqualified locator attempt returned inaccessible; it was not present in the received metadata and was discarded as a lookup error. No evidence inferred."
+    },
+    {
+      "url": "https://eatlas.org.au/data/uuid/16904861-53e6-4123-a7bb-781f2429629f",
+      "result": "Correct received metadata locator also inaccessible through direct web open; use the pinned received provider metadata, not an inferred replacement source."
+    }
+  ],
+  "scoped_triage_decision": {
+    "recommendation": "Continue bounded private reference preparation as a source-specific documentation benchmark candidate. Do not claim method novelty or start evaluation from this triage alone.",
+    "plausible_incremental_contribution": "Determine the recoverable documented sweating facts and corresponding false assertions, ambiguities and observed review burden within a prespecified blank-structured subset of one exact source release.",
+    "impact_limit": "A symptom-documentation benchmark does not establish symptom incidence, diagnostic validity, causal effects, population completeness, deployment safety or completion of broader source/care questions.",
+    "feasibility_unknowns": [
+      "Actual eligible comments, usable groups and distributions of supported/absent/uncertain/null facts.",
+      "Qualified independent human reviewers, training agreement and accepted nomination boundaries.",
+      "Evidence-backed dependence grouping and defensible development/evaluation separation.",
+      "Observed review/adjudication burden and acceptable error/workload criteria."
+    ],
+    "investigator_decisions_remaining": [
+      "Confirm the exact question, eligibility, nomination conventions and substantive source/clinical QC.",
+      "Assess the actual inventory and whether the narrow documentation endpoint has useful scientific impact and publication fit.",
+      "Freeze the complete N1 estimand/metrics/comparison family, thresholds, uncertainty method and rules before evaluation.",
+      "Resolve or explicitly scope/hold the parent issue's broader origin/care and historical-source questions."
+    ],
+    "journal_fit_assessed": false,
+    "sample_feasibility_assessed": false,
+    "comprehensive_novelty_clearance": false,
+    "full_N0_accepted": false,
+    "N1_frozen": false,
+    "independent_annotation_received": false,
+    "clinical_performance_estimated": false,
+    "issue30_closed": false
+  },
+  "external_contact": false,
+  "raw_clinical_rows_read": false,
+  "repository_files_modified_by_reviewer": false
+}
