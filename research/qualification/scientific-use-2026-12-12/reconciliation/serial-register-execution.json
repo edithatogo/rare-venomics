@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "record_date": "2026-12-12",
+  "date_timezone": "Australia/Brisbane",
+  "record_type": "actual_expected_head_serial_register_handoff",
+  "observed_at_utc": "2026-12-12T07:56:06.374Z",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 188,
+  "main_sha": "cfaf051b482ec33a141e38f62b9d361dea752768",
+  "before_head": "b995c97ccc324e2a8cebbb0fd4bd5afcfdb6cc25",
+  "before_tree": "8d299a448a9699c5202bcaec514ea7bccf6b3dcc",
+  "after_head": "30afabf603d61d017db8ec90d3def3c2eeeb65cd",
+  "after_tree": "fb09f00a6d19a2b1238a949797b1df3bcec6d85e",
+  "expected_head_update": {
+    "expected_sha": "b995c97ccc324e2a8cebbb0fd4bd5afcfdb6cc25",
+    "force": false,
+    "success": true
+  },
+  "single_parent": "b995c97ccc324e2a8cebbb0fd4bd5afcfdb6cc25",
+  "changed_tracked_leaf_count": 1,
+  "changed_path": "conductor/work-packages.json",
+  "register_before_git_blob": "063f2eda134e965567764ae4d426e5e997cbe9c9",
+  "register_after_git_blob": "7186de0e2fe2104e9d79cbb495b4110229131625",
+  "register_after_exact_current_main": true,
+  "all_other_tracked_leaves_unchanged": true,
+  "before_changed_paths": 19,
+  "after_changed_paths": 18,
+  "preserved_changed_files": [
+    {
+      "path": ".github/workflows/native-method-qualification.yml",
+      "git_blob": "8dff6f05ecd73bac7efa0ffb5dbf8d4b7c7bb5f5",
+      "status": "modified"
+    },
+    {
+      "path": "conductor/tracks/t07-backend-qualification/plan.md",
+      "git_blob": "45329cdbacd69fc1a631e44b5cf7b15168102eac",
+      "status": "modified"
+    },
+    {
+      "path": "research/contracts/limma-named-v1.json",
+      "git_blob": "bcdd1296788c153ba292888e24f29c506ffd3539",
+      "status": "modified"
+    },
+    {
+      "path": "research/qualification/limma-canonical-receiving-2026-12-10.json",
+      "git_blob": "1480a248b4e7c08a48592fd1d19bcbf66ff3fd9f",
+      "status": "added"
+    },
+    {
+      "path": "research/qualification/pr188-follow-on-2026-12-12/README.md",
+      "git_blob": "8a351b38c27ef9ef7f444ffcf8a5aecb58a83cd3",
+      "status": "added"
+    },
+    {
+      "path": "research/qualification/pr188-follow-on-2026-12-12/artifact-retention-validation.json",
+      "git_blob": "d999943369feeaef26cd99ef2273d4893dc729f6",
+      "status": "added"
+    },
+    {
+      "path": "research/qualification/pr188-follow-on-2026-12-12/integration-status.json",
+      "git_blob": "3ad4957c052abe7ae13733b8895c515b6855b45b",
+      "status": "added"
+    },
+    {
+      "path": "research/qualification/pr188-follow-on-2026-12-12/pr221-publication-receiving.json",
+      "git_blob": "fc544dc2eafb2e7e6393134129eefdab0aa78ed4",
+      "status": "added"
+    },
+    {
+      "path": "research/qualification/pr188-follow-on-2026-12-12/prior-package-receiving.json",
+      "git_blob": "0af6ce1f87dd5c805eb4ab38b135badd8c7cad3d",
+      "status": "added"
+    },
+    {
+      "path": "research/qualification/pr188-follow-on-2026-12-12/reviews/integration-independent.json",
+      "git_blob": "462723febe459f3a218fde5749769237b9538740",
+      "status": "added"
+    },
+    {
+      "path": "research/qualification/pr188-follow-on-2026-12-12/reviews/integration-independent.md",
+      "git_blob": "249e854906fcd43152874d8dc7dd7152cdde8355",
+      "status": "added"
+    },
+    {
+      "path": "research/qualification/pr188-follow-on-2026-12-12/reviews/numerical-independent.json",
+      "git_blob": "c6eeb815167df4af8555be07bd9a7c7c764650f0",
+      "status": "added"
+    },
+    {
+      "path": "research/qualification/pr188-follow-on-2026-12-12/reviews/numerical-independent.md",
+      "git_blob": "73fcf211a632c0f52029c81008bed6de4922545d",
+      "status": "added"
+    },
+    {
+      "path": "scripts/retain_limma_scale_exchange.py",
+      "git_blob": "c0cac209c74db60e2c1a18269681edd9ae47294c",
+      "status": "added"
+    },
+    {
+      "path": "scripts/tests/blas_rounding_diagnostic.py",
+      "git_blob": "191bea8f57ca8e6ab36e2718bf5a3911bd91b9c9",
+      "status": "added"
+    },
+    {
+      "path": "scripts/tests/blas_rounding_state.c",
+      "git_blob": "01b4b23f0947bd165c862bbc1a14b69d2c6c0ffb",
+      "status": "added"
+    },
+    {
+      "path": "scripts/tests/qualify_blas_rounding.R",
+      "git_blob": "0c16df71527926eb9759c5b26f5f2768ba378337",
+      "status": "added"
+    },
+    {
+      "path": "scripts/tests/test_retain_limma_scale_exchange.py",
+      "git_blob": "497ee10012e19e4b642cb9d8a306909f4831e257",
+      "status": "added"
+    }
+  ],
+  "original_five_source_evidence_files_unchanged": true,
+  "pr_still_open_and_draft": true,
+  "numerical_code_criteria_or_producer_pin_changes": false,
+  "scientific_receiving_status": "pending_independent_candidate_actual_repository_gates",
+  "scope": "Metadata-only transfer of the shared registry. Existing PR188 numerical and production holds remain unchanged.",
+  "links": {
+    "pull_request": "https://github.com/edithatogo/rare-venomics/pull/188",
+    "commit": "https://github.com/edithatogo/rare-venomics/commit/30afabf603d61d017db8ec90d3def3c2eeeb65cd"
+  }
+}

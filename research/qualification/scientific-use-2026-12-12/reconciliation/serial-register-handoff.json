@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "record_date": "2026-12-12",
+  "date_timezone": "Australia/Brisbane",
+  "record_type": "prepared_serial_register_handoff",
+  "state": "prepared_not_remote_execution",
+  "repository": "edithatogo/rare-venomics",
+  "receiving_main": "cfaf051b482ec33a141e38f62b9d361dea752768",
+  "science_package": "WP-SCIENTIFIC-USE-06",
+  "science_status": "active_pending_actual_repository_receiving",
+  "limma_package": "WP-LIMMA-FOLLOWON-01",
+  "limma_status": "active_numerical_and_production_holds_preserved",
+  "pr188": {
+    "number": 188,
+    "branch": "qualification/t07-limma-canonical-receiving-20261210",
+    "expected_head": "b995c97ccc324e2a8cebbb0fd4bd5afcfdb6cc25",
+    "draft_must_remain": true,
+    "register_before": {
+      "path": "conductor/work-packages.json",
+      "bytes": 110296,
+      "sha256": "b5cc5a5b8b159cf42875d898d996a3c48f36d43ea6f04f14fd16ab28a65ea0f2",
+      "git_blob": "063f2eda134e965567764ae4d426e5e997cbe9c9"
+    },
+    "register_handoff_target": {
+      "path": "conductor/work-packages.json",
+      "source_commit": "cfaf051b482ec33a141e38f62b9d361dea752768",
+      "bytes": 100628,
+      "sha256": "421b8d6b9f3417dbf5a8a0340dc21f4f30899d5b556a0e77f5c72e6f2c723600",
+      "git_blob": "7186de0e2fe2104e9d79cbb495b4110229131625"
+    },
+    "normal_single_parent_commit_only": true,
+    "expected_head_compare_and_swap_required": true,
+    "force_push_allowed": false,
+    "non_register_changed_blobs_to_preserve": [
+      {
+        "path": ".github/workflows/native-method-qualification.yml",
+        "git_blob": "8dff6f05ecd73bac7efa0ffb5dbf8d4b7c7bb5f5"
+      },
+      {
+        "path": "conductor/tracks/t07-backend-qualification/plan.md",
+        "git_blob": "45329cdbacd69fc1a631e44b5cf7b15168102eac"
+      },
+      {
+        "path": "research/contracts/limma-named-v1.json",
+        "git_blob": "bcdd1296788c153ba292888e24f29c506ffd3539"
+      },
+      {
+        "path": "research/qualification/limma-canonical-receiving-2026-12-10.json",
+        "git_blob": "1480a248b4e7c08a48592fd1d19bcbf66ff3fd9f"
+      },
+      {
+        "path": "research/qualification/pr188-follow-on-2026-12-12/README.md",
+        "git_blob": "8a351b38c27ef9ef7f444ffcf8a5aecb58a83cd3"
+      },
+      {
+        "path": "research/qualification/pr188-follow-on-2026-12-12/artifact-retention-validation.json",
+        "git_blob": "d999943369feeaef26cd99ef2273d4893dc729f6"
+      },
+      {
+        "path": "research/qualification/pr188-follow-on-2026-12-12/integration-status.json",
+        "git_blob": "3ad4957c052abe7ae13733b8895c515b6855b45b"
+      },
+      {
+        "path": "research/qualification/pr188-follow-on-2026-12-12/pr221-publication-receiving.json",
+        "git_blob": "fc544dc2eafb2e7e6393134129eefdab0aa78ed4"
+      },
+      {
+        "path": "research/qualification/pr188-follow-on-2026-12-12/prior-package-receiving.json",
+        "git_blob": "0af6ce1f87dd5c805eb4ab38b135badd8c7cad3d"
+      },
+      {
+        "path": "research/qualification/pr188-follow-on-2026-12-12/reviews/integration-independent.json",
+        "git_blob": "462723febe459f3a218fde5749769237b9538740"
+      },
+      {
+        "path": "research/qualification/pr188-follow-on-2026-12-12/reviews/integration-independent.md",
+        "git_blob": "249e854906fcd43152874d8dc7dd7152cdde8355"
+      },
+      {
+        "path": "research/qualification/pr188-follow-on-2026-12-12/reviews/numerical-independent.json",
+        "git_blob": "c6eeb815167df4af8555be07bd9a7c7c764650f0"
+      },
+      {
+        "path": "research/qualification/pr188-follow-on-2026-12-12/reviews/numerical-independent.md",
+        "git_blob": "73fcf211a632c0f52029c81008bed6de4922545d"
+      },
+      {
+        "path": "scripts/retain_limma_scale_exchange.py",
+        "git_blob": "c0cac209c74db60e2c1a18269681edd9ae47294c"
+      },
+      {
+        "path": "scripts/tests/blas_rounding_diagnostic.py",
+        "git_blob": "191bea8f57ca8e6ab36e2718bf5a3911bd91b9c9"
+      },
+      {
+        "path": "scripts/tests/blas_rounding_state.c",
+        "git_blob": "01b4b23f0947bd165c862bbc1a14b69d2c6c0ffb"
+      },
+      {
+        "path": "scripts/tests/qualify_blas_rounding.R",
+        "git_blob": "0c16df71527926eb9759c5b26f5f2768ba378337"
+      },
+      {
+        "path": "scripts/tests/test_retain_limma_scale_exchange.py",
+        "git_blob": "497ee10012e19e4b642cb9d8a306909f4831e257"
+      }
+    ]
+  },
+  "register_reservation": {
+    "during_science_receiving": "WP-SCIENTIFIC-USE-06:root",
+    "remaining_limma_reservations": 18,
+    "return_condition": "Actual science receiving main, source-bound acceptance/receiving closure, refreshed live identities and fresh conflict checks."
+  },
+  "evidence_imports": [
+    {
+      "source_repository": "edithatogo/rare-venomics",
+      "source_commit": "b995c97ccc324e2a8cebbb0fd4bd5afcfdb6cc25",
+      "source_path": "research/qualification/pr188-follow-on-2026-12-12/prior-package-receiving.json",
+      "import_path": "research/qualification/evidence-publication-2026-12-12/prior-source-receiving.json",
+      "bytes": 17611,
+      "sha256": "bb0c5021e3ce24512c985ee8499bba39980902b306613bb38d6fd08718b17d83",
+      "git_blob": "0af6ce1f87dd5c805eb4ab38b135badd8c7cad3d",
+      "byte_identical_to_source": true,
+      "handling": "reuse_existing_byte_identical_current_main_file_without_modification"
+    },
+    {
+      "source_repository": "edithatogo/rare-venomics",
+      "source_commit": "b995c97ccc324e2a8cebbb0fd4bd5afcfdb6cc25",
+      "source_path": "research/qualification/pr188-follow-on-2026-12-12/pr221-publication-receiving.json",
+      "import_path": "research/qualification/scientific-use-2026-12-12/reconciliation/pr188-source/pr221-publication-receiving.json",
+      "bytes": 30317,
+      "sha256": "a57264ef48d22312766c6a3be43e663279f7f05aef07c6599a84dd592fea8545",
+      "git_blob": "fc544dc2eafb2e7e6393134129eefdab0aa78ed4",
+      "byte_identical_to_source": true,
+      "handling": "copy_exact_source_into_science_reconciliation_area"
+    },
+    {
+      "source_repository": "edithatogo/rare-venomics",
+      "source_commit": "b995c97ccc324e2a8cebbb0fd4bd5afcfdb6cc25",
+      "source_path": "research/qualification/pr188-follow-on-2026-12-12/integration-status.json",
+      "import_path": "research/qualification/scientific-use-2026-12-12/reconciliation/pr188-source/integration-status.json",
+      "bytes": 8921,
+      "sha256": "ed92977991116c3486c5a3c0c65e87b42bc856a90a1f649349db4cfb7148ee89",
+      "git_blob": "3ad4957c052abe7ae13733b8895c515b6855b45b",
+      "byte_identical_to_source": true,
+      "handling": "copy_exact_source_into_science_reconciliation_area"
+    },
+    {
+      "source_repository": "edithatogo/rare-venomics",
+      "source_commit": "b995c97ccc324e2a8cebbb0fd4bd5afcfdb6cc25",
+      "source_path": "research/qualification/pr188-follow-on-2026-12-12/artifact-retention-validation.json",
+      "import_path": "research/qualification/scientific-use-2026-12-12/reconciliation/pr188-source/artifact-retention-validation.json",
+      "bytes": 11679,
+      "sha256": "347fb9ca8f594ae1cd58119f5184d7ca1f7cdf7d135b0200715fb32c7910923d",
+      "git_blob": "d999943369feeaef26cd99ef2273d4893dc729f6",
+      "byte_identical_to_source": true,
+      "handling": "copy_exact_source_into_science_reconciliation_area"
+    },
+    {
+      "source_repository": "edithatogo/rare-venomics",
+      "source_commit": "b995c97ccc324e2a8cebbb0fd4bd5afcfdb6cc25",
+      "source_path": "research/qualification/pr188-follow-on-2026-12-12/reviews/numerical-independent.json",
+      "import_path": "research/qualification/scientific-use-2026-12-12/reconciliation/pr188-source/reviews/numerical-independent.json",
+      "bytes": 28436,
+      "sha256": "ea846c11589160a2e4daeadb475c56d2fc3e06f090c7d3b52cdbd9d5aba0a435",
+      "git_blob": "c6eeb815167df4af8555be07bd9a7c7c764650f0",
+      "byte_identical_to_source": true,
+      "handling": "copy_exact_source_into_science_reconciliation_area"
+    }
+  ],
+  "preserved_prior_evidence_additions": [
+    "WP-VENOMICS-EVIDENCE-04 acceptance and receiving plus its appended exclusion; its receiving identity is already present at the canonical current-main path and is deduplicated only because kind/path/SHA256/source_sha are identical",
+    "WP-EVIDENCE-PUBLICATION-05 independent PR188 publication acceptance and receiving, alongside the already selected independent publication receipt"
+  ],
+  "source_alias_semantics": "Only evidence path aliases change. Four receipts are copied exactly; prior-package-receiving.json reuses the byte-identical current-main prior-source-receiving.json without editing or duplicating its historical workspace locators. Exact bytes, SHA256, evidence kind and source_sha remain bound to their original source. Only an identical kind/path/SHA256/source_sha entry may be deduplicated. Importing an active package and its historical acceptance receipt does not receive its unmet numerical or production scope.",
+  "execution_order": [
+    "Review the complete independent scientific candidate with this union and exact source copies; retain the original pre-live-change reviews as historical exact-subject reviews.",
+    "Immediately re-read current main, PR188 head and all open PRs. Stop and reconstruct on any changed expected identity; do not force.",
+    "Use a normal single-parent expected-head commit on PR188 to restore only conductor/work-packages.json to the exact current-main blob. Preserve the other 18 changed blobs and draft state; retain the old PR188 head and these exact five evidence files.",
+    "Read back the actual new PR188 head/tree/path list and draft state. Require an 18-path diff with no register. Run current official snapshot-aware validation/conflicts on the complete science candidate. A projected check is not this actual check.",
+    "Qualify and receive the independent science candidate through its own actual installed-hook, full hosted, protected integration and receiving-main checks.",
+    "Re-read PR188 and receiving main. Incorporate current main without overwriting any numerical/code work, close WP-SCIENTIFIC-USE-06 using actual source-bound acceptance and receiving evidence, and return only the register reservation to active WP-LIMMA-FOLLOWON-01. Keep the draft and all numerical/production holds until their own requirements pass."
+  ],
+  "permission_scope": "Existing owner authorization to reconcile the repository/Conductor and continue work, with the root integrator performing the explicitly authorized normal metadata-only expected-head transition. No new institutional permission or numerical acceptance is implied.",
+  "remote_actions_performed_by_this_preparation": false,
+  "actual_current_snapshot_conflict_cleared": false,
+  "scientific_admission_changed": false,
+  "numerical_or_producer_pin_changes": false
+}

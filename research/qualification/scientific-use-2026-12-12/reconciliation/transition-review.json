@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "record_date": "2026-12-12",
+  "date_timezone": "Australia/Brisbane",
+  "observed_at_utc": "2026-12-12T07:51:05.915884+00:00",
+  "decision": "serial_transition_internally_consistent_actual_transition_and_fresh_checks_required",
+  "source_main": "cfaf051b482ec33a141e38f62b9d361dea752768",
+  "source_pr188_head": "b995c97ccc324e2a8cebbb0fd4bd5afcfdb6cc25",
+  "current_remote_mutation": false,
+  "current_candidate_modified": false,
+  "overlay_file_count": 6,
+  "projected_total_science_paths": 21,
+  "overlay_files": [
+    {
+      "path": "conductor/work-packages.json",
+      "bytes": 116325,
+      "sha256": "556c7008d08749e487f5959930b9715d283b707bce75779b7f73b91e71fd4ed4",
+      "git_blob": "1f0f07b14157d5ceff924df1d8ea1cb5fbf2a864"
+    },
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/reconciliation/pr188-source/artifact-retention-validation.json",
+      "bytes": 11679,
+      "sha256": "347fb9ca8f594ae1cd58119f5184d7ca1f7cdf7d135b0200715fb32c7910923d",
+      "git_blob": "d999943369feeaef26cd99ef2273d4893dc729f6"
+    },
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/reconciliation/pr188-source/integration-status.json",
+      "bytes": 8921,
+      "sha256": "ed92977991116c3486c5a3c0c65e87b42bc856a90a1f649349db4cfb7148ee89",
+      "git_blob": "3ad4957c052abe7ae13733b8895c515b6855b45b"
+    },
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/reconciliation/pr188-source/pr221-publication-receiving.json",
+      "bytes": 30317,
+      "sha256": "a57264ef48d22312766c6a3be43e663279f7f05aef07c6599a84dd592fea8545",
+      "git_blob": "fc544dc2eafb2e7e6393134129eefdab0aa78ed4"
+    },
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/reconciliation/pr188-source/reviews/numerical-independent.json",
+      "bytes": 28436,
+      "sha256": "ea846c11589160a2e4daeadb475c56d2fc3e06f090c7d3b52cdbd9d5aba0a435",
+      "git_blob": "c6eeb815167df4af8555be07bd9a7c7c764650f0"
+    },
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/reconciliation/serial-register-handoff.json",
+      "bytes": 10806,
+      "sha256": "8cb33883ad6e8b1140f2658dee909bb92fcc3bb1ce4e7534dbdc3759e5e6426f",
+      "git_blob": "552ba15d7dc62351e62b42107323490a6d55f847"
+    }
+  ],
+  "source_registry_exact_raw": {
+    "bytes": 110296,
+    "sha256": "b5cc5a5b8b159cf42875d898d996a3c48f36d43ea6f04f14fd16ab28a65ea0f2",
+    "git_blob": "063f2eda134e965567764ae4d426e5e997cbe9c9"
+  },
+  "supplied_registry_parsed_identity_matches_raw": true,
+  "official_engine_sha256": "ba01981263bf4aa628922dd8a6ed38fc277200697c5b13a73ee5aa9f63e60231",
+  "official_current_snapshot_union_errors": [
+    "WP-SCIENTIFIC-USE-06: open PR 188 overlaps conductor/work-packages.json",
+    "open PR 188: unowned changed path conductor/work-packages.json"
+  ],
+  "official_projected_post_handoff_validation_errors": [],
+  "official_projected_all_21_changed_path_conflict_errors": [],
+  "projection_limit": "The post-handoff path set is a counterfactual test only. The PR188 head in this local projection identifies its pre-handoff source; it is not a claimed post-commit head. Replace with actual fresh provider observations after expected-head execution.",
+  "immutable_constraints": {
+    "non_register_pr188_blobs": 18,
+    "source_evidence_files": 5,
+    "exact_source_copies": 4,
+    "reused_unchanged_current_main_receipts": 1,
+    "milestone_status_or_edges_changed": false,
+    "limma_status": "active",
+    "science_status": "active",
+    "original_numerical_hold": "retained",
+    "producer_pin_changed": false,
+    "other_candidate_bytes_changed": false
+  }
+}

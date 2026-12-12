@@ -1,0 +1,336 @@
+{
+  "schema_version": 1,
+  "record_date": "2026-12-12",
+  "date_timezone": "Australia/Brisbane",
+  "record_type": "independent_actual_serial_register_handoff_and_focused_candidate_delta_review",
+  "observed_at_utc": "2026-12-12T07:57:49.852404+00:00",
+  "reviewer": "/root/morbakka_science; actual read-only review of root integration and independently fetched public provider state",
+  "decision": "actual_metadata_handoff_and_union_verified_pending_science_repository_gates",
+  "blocking_findings": [],
+  "source_main": "cfaf051b482ec33a141e38f62b9d361dea752768",
+  "review_subject_checkpoints": [
+    {
+      "name": "initial_independent_core_review",
+      "files": 11,
+      "manifest_sha256": "f89c50d025bc4aa84db0a32723ed3aec711df274304e30fb26232a08ccb55913",
+      "meaning": "Historical exact source subject; its immutable review was not rewritten."
+    },
+    {
+      "name": "original_public_staging_selection",
+      "files": 16,
+      "bytes": 4555,
+      "sha256": "1bac83ad7334c7653fe84600e8ee287aa01d80a815f12ee5f4f360de21f9b3f4",
+      "meaning": "Historical original core plus four public review files and integration index."
+    },
+    {
+      "name": "prepared_overlay_projection",
+      "files": 21,
+      "meaning": "Historical projection with the union register, four exact evidence copies and one handoff record; not the final staging total."
+    },
+    {
+      "name": "pre_execution_root_amendment",
+      "files": 22,
+      "meaning": "Projection review receipt added and current wording qualified; original adjudication fields remain blank."
+    },
+    {
+      "name": "this_actual_post_transition_review",
+      "files": 23,
+      "meaning": "Exact current source subject listed in candidate_files, including the actual execution receipt."
+    }
+  ],
+  "final_staging_scope": "These are explicit historical/source checkpoints. Adding this review and updating the integration index requires the final staging manifest and complete actual candidate gates; no fixed 21-file or 23-file final total is claimed.",
+  "candidate_files": [
+    {
+      "path": "conductor/dependencies.json",
+      "bytes": 94146,
+      "sha256": "6eb9ca0ba98727d4c02b9a9cfe70dd21e086716ddbbf524de65c8c95347d9837",
+      "git_blob": "8bd0499c4ca38eaf5288d8912651049b507aa426"
+    },
+    {
+      "path": "conductor/tracks/t02-kabuki/index.md",
+      "bytes": 4182,
+      "sha256": "f9a1270fa51c3eda2463b525679def64096fe1f1a4a0f3e0e21e58565d5b45f7",
+      "git_blob": "9e053d3e684fb92a64f2fd5d6ae3267d58d29396"
+    },
+    {
+      "path": "conductor/tracks/t02-kabuki/plan.md",
+      "bytes": 27854,
+      "sha256": "bd2dc00e65d437873417d4b0e0c12f1fa864ead3f9e8798ab46b250832868e00",
+      "git_blob": "c5fd670d5e399fe005080a3bf5e2f56d48938152"
+    },
+    {
+      "path": "conductor/tracks/t06-toxin/index.md",
+      "bytes": 5206,
+      "sha256": "90efa26aa66b0a89a1b3c12463d3aedf313feff5eec4d2f405f3eb6eeac34edc",
+      "git_blob": "8b19a022df9bc78de85052a110e2f64cb1476582"
+    },
+    {
+      "path": "conductor/tracks/t06-toxin/plan.md",
+      "bytes": 33890,
+      "sha256": "88dec3123823bf672e072c112d6d75214c5245cf7dba5956d20788f1bedde022",
+      "git_blob": "c1e82dbe4b326ccb1bca0391f8c0b902cf681226"
+    },
+    {
+      "path": "conductor/tracks/v02-comparative-venomics/index.md",
+      "bytes": 5181,
+      "sha256": "0bfc041171ed84ff42a913fa1a6b0f299129f64dd842d9c819f02efae7c2f894",
+      "git_blob": "30d380dedff1d29021990eda34c934ff02c070c3"
+    },
+    {
+      "path": "conductor/tracks/v02-comparative-venomics/plan.md",
+      "bytes": 13588,
+      "sha256": "25ccb14b09818670cc2f1e2a75666a6cc58631c1234e55a34b2fe9a0fecabeed",
+      "git_blob": "1eab24832265f446995e0e0f1b5ab9ea0bcc90ef"
+    },
+    {
+      "path": "conductor/work-packages.json",
+      "bytes": 116435,
+      "sha256": "142e623e26cf84262c8e36db56d0fdc588e8191321b374aaa394f8ea0bc4a147",
+      "git_blob": "770e035770b319849211644bf0ebc6a611b30688"
+    },
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/README.md",
+      "bytes": 8601,
+      "sha256": "c9497e2ff5277f17cd857bd958f970d7078c98e8747f18f119143c178083eb3c",
+      "git_blob": "c0dc990b7dcb097b825e992872cf0abd4d151ae0"
+    },
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/integration.json",
+      "bytes": 6106,
+      "sha256": "549e95ee11eeba48045e0cd1fc78f5dd753ac8fe4be643ceef505dee977b2cf1",
+      "git_blob": "24dea402b077154646e7f2590622af6a7e3042e4"
+    },
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/prior-publication-receiving.json",
+      "bytes": 8206,
+      "sha256": "1e0eb03fa10525b406bfd197c10127df47688554b05f3a6f814fd6b0e5245f34",
+      "git_blob": "4dde06c59f865de5452cf6e2f7745613472640c5"
+    },
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/receiving.json",
+      "bytes": 26048,
+      "sha256": "6591465362eeb97197cb3a5383e59a29ac4f511e81be72d35abf992d53bf0a35",
+      "git_blob": "4ddce87f4e73f61a1a82d646c6882f46d8203592"
+    },
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/reconciliation/pr188-source/artifact-retention-validation.json",
+      "bytes": 11679,
+      "sha256": "347fb9ca8f594ae1cd58119f5184d7ca1f7cdf7d135b0200715fb32c7910923d",
+      "git_blob": "d999943369feeaef26cd99ef2273d4893dc729f6"
+    },
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/reconciliation/pr188-source/integration-status.json",
+      "bytes": 8921,
+      "sha256": "ed92977991116c3486c5a3c0c65e87b42bc856a90a1f649349db4cfb7148ee89",
+      "git_blob": "3ad4957c052abe7ae13733b8895c515b6855b45b"
+    },
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/reconciliation/pr188-source/pr221-publication-receiving.json",
+      "bytes": 30317,
+      "sha256": "a57264ef48d22312766c6a3be43e663279f7f05aef07c6599a84dd592fea8545",
+      "git_blob": "fc544dc2eafb2e7e6393134129eefdab0aa78ed4"
+    },
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/reconciliation/pr188-source/reviews/numerical-independent.json",
+      "bytes": 28436,
+      "sha256": "ea846c11589160a2e4daeadb475c56d2fc3e06f090c7d3b52cdbd9d5aba0a435",
+      "git_blob": "c6eeb815167df4af8555be07bd9a7c7c764650f0"
+    },
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/reconciliation/serial-register-execution.json",
+      "bytes": 4993,
+      "sha256": "858619db54fc68ba356b1f15d01d940c3a5aeecd8b78fe27348d16adfe29916b",
+      "git_blob": "30727efda4cffbbc14340cd1ab644c49c2e2f790"
+    },
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/reconciliation/serial-register-handoff.json",
+      "bytes": 10806,
+      "sha256": "8cb33883ad6e8b1140f2658dee909bb92fcc3bb1ce4e7534dbdc3759e5e6426f",
+      "git_blob": "552ba15d7dc62351e62b42107323490a6d55f847"
+    },
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/reconciliation/transition-review.json",
+      "bytes": 3650,
+      "sha256": "347c51331b9dc2dbf14ee09830d2f0f19ccb180d80f311c5365e855d9996622d",
+      "git_blob": "6f33a29ad6f7579377b2baa85c8b5c20f567d98d"
+    },
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/reviews/conductor-integration.json",
+      "bytes": 43063,
+      "sha256": "e39bf662f5c02a02c84879d980ee4c345df052f91ede356aca85be3b18cf96ea",
+      "git_blob": "0186ae9254e58955f042afd5f81d44cae7af4e69"
+    },
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/reviews/scientific-selection-checks.json",
+      "bytes": 23503,
+      "sha256": "4f90d563df77e80af3780fdb7a8f9cbde83ba3d3586c9a053a2a1cd875576599",
+      "git_blob": "280b7c6b7cc27b1268978d76677a398c3f77c249"
+    },
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/reviews/scientific-selection.json",
+      "bytes": 10593,
+      "sha256": "61dfb2e87397d36f6e264e39256c15b13651287b74c3e56eada6e8d97ad3f5f9",
+      "git_blob": "796f7d4b54d925496807521c69adca77c23b0879"
+    },
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/reviews/scientific-selection.md",
+      "bytes": 6751,
+      "sha256": "7d68785955ce9dae5b926b57d182d424f8357c3ba0e765f6f668cde22556e063",
+      "git_blob": "9363ed333f1f7cb2ff87456a97d7188e1ade140a"
+    }
+  ],
+  "actual_transition": {
+    "pull_request": 188,
+    "before_head": "b995c97ccc324e2a8cebbb0fd4bd5afcfdb6cc25",
+    "before_tree": "8d299a448a9699c5202bcaec514ea7bccf6b3dcc",
+    "after_head": "30afabf603d61d017db8ec90d3def3c2eeeb65cd",
+    "after_tree": "fb09f00a6d19a2b1238a949797b1df3bcec6d85e",
+    "parents": [
+      "b995c97ccc324e2a8cebbb0fd4bd5afcfdb6cc25"
+    ],
+    "entire_tracked_leaf_comparison": {
+      "complete_untruncated_provider_trees": true,
+      "leaf_count_each": 1635,
+      "changed_leaf_count": 1,
+      "changed_path": "conductor/work-packages.json",
+      "before_git_blob": "063f2eda134e965567764ae4d426e5e997cbe9c9",
+      "after_git_blob": "7186de0e2fe2104e9d79cbb495b4110229131625",
+      "after_identical_to_current_main": true,
+      "all_other_tracked_leaves_identical": true
+    },
+    "pr_diff_before": 19,
+    "pr_diff_after": 18,
+    "preserved_non_register_diff_blobs": 18,
+    "original_source_evidence_files_unchanged": 5,
+    "open": true,
+    "draft": true,
+    "branch": "qualification/t07-limma-canonical-receiving-20261210",
+    "base_branch": "main",
+    "fresh_open_pr_numbers": [
+      188
+    ],
+    "expected_head_operation_record": {
+      "path": "research/qualification/scientific-use-2026-12-12/reconciliation/serial-register-execution.json",
+      "bytes": 4993,
+      "sha256": "858619db54fc68ba356b1f15d01d940c3a5aeecd8b78fe27348d16adfe29916b",
+      "recorded_expected_head": "b995c97ccc324e2a8cebbb0fd4bd5afcfdb6cc25",
+      "recorded_force": false,
+      "recorded_success": true
+    },
+    "independent_operation_limit": "The root execution receipt records the expected-head update operation. This reviewer independently verifies its resulting immutable commit parent, complete tree delta and fresh public PR state; the private provider call log is not republished."
+  },
+  "union_review": {
+    "original_sixteen_file_delta": [
+      "conductor/work-packages.json",
+      "research/qualification/scientific-use-2026-12-12/README.md",
+      "research/qualification/scientific-use-2026-12-12/receiving.json",
+      "research/qualification/scientific-use-2026-12-12/integration.json"
+    ],
+    "original_review_files_byte_identical": 4,
+    "all_other_original_staged_files_byte_identical": true,
+    "milestone_ids_statuses_and_prerequisites_unchanged": 71,
+    "generated_tracks_byte_unchanged": true,
+    "work_packages": {
+      "WP-VENOMICS-EVIDENCE-04": "received; source-equivalent acceptance added and identical canonical receiving identity deduplicated; PR188 appended exclusion retained",
+      "WP-EVIDENCE-PUBLICATION-05": "received; both independently sourced publication receipt sets preserved",
+      "WP-SCIENTIFIC-USE-06": "active; sole root reservation for shared register; exact revised execution-receipt hash",
+      "WP-LIMMA-FOLLOWON-01": "active; all 18 non-register reservations, original source criteria, branch, draft and numerical/production holds retained"
+    },
+    "four_imported_receipts_byte_identical": true,
+    "one_canonical_prior_receipt_reused_unchanged": true,
+    "canonical_prior_receipt": {
+      "path": "research/qualification/evidence-publication-2026-12-12/prior-source-receiving.json",
+      "sha256": "bb0c5021e3ce24512c985ee8499bba39980902b306613bb38d6fd08718b17d83"
+    },
+    "unqualified_pr188_unchanged_wording_corrected": true,
+    "receiving_sha256": "6591465362eeb97197cb3a5383e59a29ac4f511e81be72d35abf992d53bf0a35",
+    "registry_sha256": "142e623e26cf84262c8e36db56d0fdc588e8191321b374aaa394f8ea0bc4a147",
+    "kabuki_bothrops_morbakka_subobjects_unchanged": true,
+    "all_preexisting_pgx_fields_unchanged": true,
+    "pgx_packet_delta": "One separately received private blank adjudication-packet descriptor is added. No original result, label, score or hold changes; independent packet-source receiving is owned by its separate focused scientific reviewer."
+  },
+  "actual_checks": {
+    "independent_checks_passed": 83,
+    "independent_checks_failed": 0,
+    "official_engine_sha256": "ba01981263bf4aa628922dd8a6ed38fc277200697c5b13a73ee5aa9f63e60231",
+    "validation_errors": [],
+    "all_23_subject_path_conflict_errors": [],
+    "snapshot": "Independently fetched complete live open-PR list and PR files after actual transition; no projected path omission.",
+    "candidate_stable_during_review": true
+  },
+  "repository_evidence": [
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/reconciliation/serial-register-handoff.json",
+      "bytes": 10806,
+      "sha256": "8cb33883ad6e8b1140f2658dee909bb92fcc3bb1ce4e7534dbdc3759e5e6426f",
+      "scope": "Prepared plan remains historical and exact."
+    },
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/reconciliation/transition-review.json",
+      "bytes": 3650,
+      "sha256": "347c51331b9dc2dbf14ee09830d2f0f19ccb180d80f311c5365e855d9996622d",
+      "scope": "Earlier projection remains historical and exact."
+    },
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/reviews/conductor-integration.json",
+      "bytes": 43063,
+      "sha256": "e39bf662f5c02a02c84879d980ee4c345df052f91ede356aca85be3b18cf96ea",
+      "scope": "Original independent eleven-file subject remains historical and exact."
+    }
+  ],
+  "independent_provider_record_identities": [
+    {
+      "source_url": "https://api.github.com/repos/edithatogo/rare-venomics/git/ref/heads/main",
+      "bytes": 346,
+      "sha256": "c5128e26dd7ffbf0c23d921c134c1803375e735e7b4a6402ebc9b36f6152b9ef"
+    },
+    {
+      "source_url": "https://api.github.com/repos/edithatogo/rare-venomics/git/commits/30afabf603d61d017db8ec90d3def3c2eeeb65cd",
+      "bytes": 1588,
+      "sha256": "68b86fd22f87e552476a50514c3397863ec3f8467cdc86f5faa3290f9ae0905e"
+    },
+    {
+      "source_url": "https://api.github.com/repos/edithatogo/rare-venomics/git/commits/b995c97ccc324e2a8cebbb0fd4bd5afcfdb6cc25",
+      "bytes": 1511,
+      "sha256": "394cf613e17a1f85e3d9f56031f8bd713a7a0f8cfb5112da51ff03ab4bcde15d"
+    },
+    {
+      "source_url": "https://api.github.com/repos/edithatogo/rare-venomics/git/trees/8d299a448a9699c5202bcaec514ea7bccf6b3dcc?recursive=1",
+      "bytes": 518901,
+      "sha256": "7fe04760e112461d1a84ad3904fa6e9280e60c55404e7d59b09d5ef2f9c1ebcf"
+    },
+    {
+      "source_url": "https://api.github.com/repos/edithatogo/rare-venomics/git/trees/fb09f00a6d19a2b1238a949797b1df3bcec6d85e?recursive=1",
+      "bytes": 518901,
+      "sha256": "e3be1f5ce1fe2589b39bb3e145fb7bfb17cfb0339b27fa34cfe0f80ba5978b84"
+    },
+    {
+      "source_url": "https://api.github.com/repos/edithatogo/rare-venomics/pulls/188",
+      "bytes": 43566,
+      "sha256": "fc1c834ec1af46b9133178835e079b4a1e3caf905bad408517ac3a12303b407e"
+    },
+    {
+      "source_url": "https://api.github.com/repos/edithatogo/rare-venomics/pulls/188/files?per_page=100",
+      "bytes": 245807,
+      "sha256": "9747caf6008f6b6128ff9c32d0446fe18f378288c49c9fdd708865e0a6c8ef17"
+    },
+    {
+      "source_url": "https://api.github.com/repos/edithatogo/rare-venomics/pulls?state=open&per_page=100",
+      "bytes": 43346,
+      "sha256": "b7b129262ac7703eaee81b6fd0e349ddc10e4d807d1fef7e68780aae037518e0"
+    }
+  ],
+  "private_reproducibility": {
+    "complete_check_report_sha256": "e5db54acbc0cfed3eb690f633177d6683d1e5c6310658908dda3e841e4849e9f",
+    "checker_sha256": "7c56b894464e8aa3f0e3f91d1a2d880197f71c686e664c38e727432c1d28d5ee",
+    "runtime": "3.15.2",
+    "details_retained_privately": true
+  },
+  "remaining_gates": [
+    "Final expanded candidate manifest, actual current-base installed-hook replay, complete hosted checks, protected integration and receiving-main verification.",
+    "WP06 remains active until actual receiving. Its subsequent source-bound closure and register return to the active limma package require fresh identities and checks.",
+    "PR188 remains draft; numerical compatibility, producer-pin and production holds remain unchanged."
+  ],
+  "reviewer_remote_mutations": false,
+  "reviewer_source_mutations": false
+}

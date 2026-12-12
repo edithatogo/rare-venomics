@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "record_date": "2026-12-12",
+  "date_timezone": "Australia/Brisbane",
+  "record_type": "independent_focused_formatting_repair_review",
+  "reviewer": "/root/morbakka_science; actual read-only review",
+  "decision": "formatting_only_repair_accepted_pending_fresh_candidate_gates",
+  "initial_head": "39a9aee72e609c2fe2a528773e09d88b17a07787",
+  "initial_merge_candidate": "680c0337ddd97af3493fe4a3551d3eb4f2ee487d",
+  "initial_failure": {
+    "run_id": 48949941291,
+    "job_id": 150554491572,
+    "job_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48949941291/job/150554491572",
+    "rule": "MD013",
+    "findings": 31,
+    "log_sha256": "1d7c4b483f86ce4769860535ebcbbc0c2426f53d1782c4eba3d8f8a3612afa4f",
+    "findings_by_original_path": {
+      "conductor/tracks/t06-toxin/index.md": 1,
+      "conductor/tracks/t06-toxin/plan.md": 1,
+      "research/qualification/scientific-use-2026-12-12/README.md": 4,
+      "research/qualification/scientific-use-2026-12-12/reviews/scientific-selection.md": 25
+    }
+  },
+  "pre_repair_staging_manifest_sha256": "95c31cd87a9e8ba867200b0a1e9887a26b7c3949ff27bf5fcf6bc5b8668020ec",
+  "reviewed_formatted_files": [
+    {
+      "path": "conductor/tracks/t06-toxin/index.md",
+      "before": {
+        "bytes": 5206,
+        "sha256": "90efa26aa66b0a89a1b3c12463d3aedf313feff5eec4d2f405f3eb6eeac34edc",
+        "git_blob": "8b19a022df9bc78de85052a110e2f64cb1476582"
+      },
+      "after": {
+        "bytes": 5206,
+        "sha256": "ee964eb94d06e0f17e3b45a802ef9131a38aca6f0141b809c2a07478f8d5fa48",
+        "git_blob": "e7fc6171cf5c52b5f34c50897b3150567a3a8613"
+      },
+      "prose_tokens": 555,
+      "table_rows": 0,
+      "table_cells": 0
+    },
+    {
+      "path": "conductor/tracks/t06-toxin/plan.md",
+      "before": {
+        "bytes": 33890,
+        "sha256": "88dec3123823bf672e072c112d6d75214c5245cf7dba5956d20788f1bedde022",
+        "git_blob": "c1e82dbe4b326ccb1bca0391f8c0b902cf681226"
+      },
+      "after": {
+        "bytes": 33890,
+        "sha256": "c53563aa91976f2dda9922f107059c0eb96c2f5f0aa58680847baa1006141fde",
+        "git_blob": "c2bff3af10c5132d0992a93c28586268a534384b"
+      },
+      "prose_tokens": 3933,
+      "table_rows": 0,
+      "table_cells": 0
+    },
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/README.md",
+      "before": {
+        "bytes": 8601,
+        "sha256": "c9497e2ff5277f17cd857bd958f970d7078c98e8747f18f119143c178083eb3c",
+        "git_blob": "c0dc990b7dcb097b825e992872cf0abd4d151ae0"
+      },
+      "after": {
+        "bytes": 8505,
+        "sha256": "f1358664f65b1186ca83c9f004a5d7f2ccc325d609ca16f3aa6e82cbe48fe647",
+        "git_blob": "ed4c11ad1a6d00b76bee6308304bbed38a4d3f22"
+      },
+      "prose_tokens": 969,
+      "table_rows": 13,
+      "table_cells": 63
+    }
+  ],
+  "immutable_original_review": {
+    "original_path": "research/qualification/scientific-use-2026-12-12/reviews/scientific-selection.md",
+    "current_alias": "research/qualification/scientific-use-2026-12-12/reviews/scientific-selection-original.md.txt",
+    "bytes": 6751,
+    "sha256": "7d68785955ce9dae5b926b57d182d424f8357c3ba0e765f6f668cde22556e063",
+    "git_blob": "9363ed333f1f7cb2ff87456a97d7188e1ade140a",
+    "bytes_unchanged": true,
+    "markdown_selector_behavior": "Existing pinned health action selects *.md and *.markdown; the exact retained historical review now uses .md.txt. No health configuration or rule changed."
+  },
+  "other_original_staged_paths_byte_identical": 20,
+  "integration_index": {
+    "path": "research/qualification/scientific-use-2026-12-12/integration.json",
+    "reviewed_change": "Update only the exact immutable-review alias and append the observed repair record.",
+    "finalizing_change": "Attach this review identity and the final repair receipt; its changing index pin is deliberately excluded from this review subject.",
+    "review_receipts_rewritten": false
+  },
+  "content_preservation": {
+    "all_plain_prose_tokens_exact": true,
+    "all_markdown_table_cells_exact": true,
+    "scientific_numbers_and_labels_changed": false,
+    "source_result_receiving_registry_or_code_changed": false,
+    "original_review_bytes_changed": false,
+    "new_rule_exclusion_or_threshold_relaxation": false
+  },
+  "targeted_actual_lint": {
+    "cli_version": "markdownlint-cli2 0.23.2",
+    "library_version": "markdownlint 0.41.1",
+    "upstream_action_revision": "21c1be1b93ad9ed58fa840aacc3f279cde2a72ff",
+    "package_git_blob": "32d1520b4ad781fd02de1f2736556c2d5478c5cb",
+    "lock_git_blob": "724261d54dbcf4ccd5f4c61b1266002d1590224a",
+    "scope": "Only the three mutable Markdown files, isolated bytes and the same default rules. Historical review alias checked by exact byte identity and unchanged selector.",
+    "exit_code": 0,
+    "findings": 0,
+    "log_sha256": "a0c14bcf96c806de94e07070f521fd96510bbe8712c32af7e5f7cc437b61754d",
+    "full_hosted_health_replay": false
+  },
+  "checks_passed": 43,
+  "checks_failed": 0,
+  "blocking_findings": [],
+  "remaining_gates": [
+    "Fresh actual full-head native-hook, hosted health and all other required checks on the complete repaired candidate.",
+    "Protected integration and actual receiving-main verification before WP06 repository delivery."
+  ],
+  "reviewer_source_or_remote_mutations": false
+}

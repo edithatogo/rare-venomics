@@ -589,3 +589,21 @@ and allergy/immunotherapy distinctions, repeated donors and batch confounding.
 Existing VenomSeq, skin and urinary-proteomics sources are reused. Qualified
 joint germline/exposure/outcome data remain absent; no genetic susceptibility
 inference or newly frozen N1 is asserted.
+
+## 12 December bounded scientific use
+
+Independent ClinPGx source receiving and a fixed PGxCorpus modality benchmark
+are complete at their stated scope. The full 945-document/911-PMID source was
+acquired; 2,835 of 2,871 relations were scored and 36 relations in nine
+documents remain
+held. Cue accuracy is 65.71% versus 71.08% always-affirmed, with an
+independently
+verified complete disposition ledger. This is not relation detection or
+independently adjudicated ADR eligibility. Broader PGx and clinical gates stay
+open; T06.pgx_reference remains in_progress and T06.pgx_benchmark conditional.
+
+[Aggregate results and limits](../../../research/qualification/scientific-use-2026-12-12/README.md)
+and [source/result/review identities](../../../research/qualification/scientific-use-2026-12-12/receiving.json)
+record this increment. Full source-derived outputs remain private.
+WP-SCIENTIFIC-USE-06 owns repository receiving of this candidate; scientific
+execution does not replace native-hook, hosted and receiving-main checks.

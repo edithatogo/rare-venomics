@@ -1,0 +1,182 @@
+{
+  "candidate_native_hook": {
+    "artifact_id": 16604305540,
+    "base": "85c2ffd6813320e1e331358db0dfab1ea88cf8bb",
+    "candidate": "6675612877496ba2cc3076c1e481d1790ee23bb8",
+    "hook_passed": true,
+    "native_receipt": {
+      "bytes": 235,
+      "file_name": "16604305540-native-hook.json",
+      "sha256": "2b192cb33f6fbbeb738c4eead5de5ccf66092c3d6fbe3b859d98ddf410199b0e"
+    },
+    "receipt_source_interpretation": "The staged native receipt reports the base revision plus37 staged paths; native-hook.json binds the actual candidate merge tree. Its source fingerprint matches clean receiving main.",
+    "replay_commit": "8fefc4da2df5a089e3f756cb101b35c93d9451be",
+    "run_id": 48943249548,
+    "strict_checks_failed": 0,
+    "strict_checks_passed": 44,
+    "strict_receipt": {
+      "bytes": 21273,
+      "file_name": "16604305540-receipt.json",
+      "sha256": "9a7280e1e49aaa009a36226e91122b2f9f0acd549440c46ecb4179f7ffcfe061"
+    },
+    "tree": "50b24c1a480287d015f5409a6866777b725f4018",
+    "zip_bytes": 310085,
+    "zip_sha256": "34f24280b4f70eb34f2458f4632e8d3c3a6a2dd14a6384e2810704c186dfa3e1"
+  },
+  "date_timezone": "Australia/Brisbane",
+  "decision": "received_bounded_publication_scope",
+  "legacy_source_repository": {
+    "actual_repository": "edithatogo/rare-venomics",
+    "exact_commit": "cfaf051b482ec33a141e38f62b9d361dea752768",
+    "exact_tree": "50b24c1a480287d015f5409a6866777b725f4018",
+    "observations": [
+      {
+        "final_url": "https://api.github.com/repositories/1467227964",
+        "full_name": "edithatogo/rare-venomics",
+        "id": 1467227964,
+        "input_url": "https://api.github.com/repos/edithatogo/rare-omics-atlas",
+        "sha": null,
+        "status": 200,
+        "tree": {}
+      },
+      {
+        "final_url": "https://api.github.com/repositories/1467227964/commits/cfaf051b482ec33a141e38f62b9d361dea752768",
+        "full_name": null,
+        "id": null,
+        "input_url": "https://api.github.com/repos/edithatogo/rare-omics-atlas/commits/cfaf051b482ec33a141e38f62b9d361dea752768",
+        "sha": "cfaf051b482ec33a141e38f62b9d361dea752768",
+        "status": 200,
+        "tree": {
+          "sha": "50b24c1a480287d015f5409a6866777b725f4018",
+          "url": "https://api.github.com/repos/edithatogo/rare-venomics/git/trees/50b24c1a480287d015f5409a6866777b725f4018"
+        }
+      },
+      {
+        "final_url": "https://github.com/edithatogo/rare-venomics/commit/cfaf051b482ec33a141e38f62b9d361dea752768",
+        "input_url": "https://github.com/edithatogo/rare-omics-atlas/commit/cfaf051b482ec33a141e38f62b9d361dea752768",
+        "status": 200
+      }
+    ],
+    "owning_constant": "tools/hf-release/publisher.py: REPOSITORY",
+    "repository_id": 1467227964,
+    "resolution": "Documented legacy source alias resolves to the exact actual repository and commit. No source-identity defect or code repair is established by this receiving.",
+    "source_repository_literal": "https://github.com/edithatogo/rare-omics-atlas",
+    "working_redirects_verified": true
+  },
+  "limits": [
+    "This receives the two exact prior publication payloads and source/verification bindings, not all Hub history or all repository milestones.",
+    "Six retained source ZIPs and four compressed numerical files were independently checked through immutable LFS SHA-256 metadata; they were not redownloaded in this receiving.",
+    "The failed synthetic numerical outcomes, production rejection and PR188 hold remain unchanged.",
+    "New privately executed scientific work requires its own public selection, candidate qualification and receiving-main evidence.",
+    "No signed URLs, private source paths, raw clinical/publisher records or raw logs are included."
+  ],
+  "publication": {
+    "artifact_id": 16603998120,
+    "artifact_zip_bytes": 137773,
+    "artifact_zip_sha256": "87a1589ebe54e0a2a024d307e7122278ceb87a9433d6fb4b4702359f67841d78",
+    "consumer_stages": [],
+    "direct_download_sha256_and_git_blob_checks": 56,
+    "immutable_lfs_sha256_checks": 10,
+    "independent_receiving": {
+      "bytes": 25865,
+      "file_name": "independent-immutable-receiving.json",
+      "sha256": "296dc2dba40a84c41dc121b82089af596e243b3b142e9c5624de4245d63403c0"
+    },
+    "input_publication_receipt": {
+      "bytes": 90372,
+      "file_name": "input-publication.json",
+      "sha256": "c0a2be37b3d80cd29f6ceb8e869e7ddb27bcf01743920a2e72a09225cb27c53b"
+    },
+    "objects_verified": 66,
+    "production_accepted": false,
+    "releases": [
+      {
+        "complete_remote_objects": 50,
+        "exact_immutable_file_set_matches_publisher_receipt": true,
+        "manifest_and_source_objects_match_main": true,
+        "manifest_sha256": "770043d6684543a98a317574279b6bc80af7a123354b68e68319c6bffe6f6796",
+        "release_id": "2026-12-12-venomics-evidence-resolution",
+        "revision": "ba40428d3c4d8c65b9c8326c01758085e4ca04c6",
+        "selected_objects": 48,
+        "source_revision": "cfaf051b482ec33a141e38f62b9d361dea752768",
+        "total_bytes": 718423
+      },
+      {
+        "complete_remote_objects": 16,
+        "exact_immutable_file_set_matches_publisher_receipt": true,
+        "manifest_and_source_objects_match_main": true,
+        "manifest_sha256": "94905dd3936e18739e59d9a867cb5bdfd62e3fb7099569ed7a780bbfd9c00614",
+        "release_id": "2026-12-12-limma-replay-evidence",
+        "revision": "10ae5549d9e6c2b279ff159e308908b351aaf5b5",
+        "selected_objects": 14,
+        "source_revision": "cfaf051b482ec33a141e38f62b9d361dea752768",
+        "total_bytes": 177819287
+      }
+    ],
+    "run_id": 48944045133,
+    "scientific_admission": false,
+    "source_revision": "cfaf051b482ec33a141e38f62b9d361dea752768",
+    "synthetic_publication_receipt": {
+      "bytes": 13876,
+      "file_name": "limma-replay-publication.json",
+      "sha256": "4dfd461da646f59145fa7566ce6b78623fe6d1093afbdf4fc999f5d711dcbeee"
+    },
+    "zip_crc_passed": true
+  },
+  "pull_request": {
+    "base_sha": "85c2ffd6813320e1e331358db0dfab1ea88cf8bb",
+    "changed_files": 37,
+    "draft": false,
+    "head_sha": "23f9a71b63e51d5ef4098bc7146cfdd19031f4a4",
+    "merge_commit_sha": "cfaf051b482ec33a141e38f62b9d361dea752768",
+    "merged": true,
+    "merged_at": "2026-12-12T06:54:11Z",
+    "number": 221,
+    "state": "closed",
+    "url": "https://github.com/edithatogo/rare-venomics/pull/221"
+  },
+  "receiving_main": {
+    "artifact_id": 16604471813,
+    "dirty_paths": 0,
+    "native_hook_on_push": "skipped; actual candidate hook is independently received above",
+    "privacy_and_secrets_job": "completed_success",
+    "python": "3.15.2",
+    "quality_level": "strict",
+    "run_id": 48944045094,
+    "source_revision": "cfaf051b482ec33a141e38f62b9d361dea752768",
+    "strict_checks_failed": 0,
+    "strict_checks_passed": 44,
+    "strict_receipt": {
+      "bytes": 18086,
+      "file_name": "16604471813-receipt.json",
+      "sha256": "0d4510adac929a3b1b8eecae604973c3ba159b757e283e85b8c86f0458954950"
+    },
+    "verification_scope": "full",
+    "zip_bytes": 307348,
+    "zip_sha256": "744b2a79e22ef19b2037728b1fe28b043ebd7e567280b6c1261cc67f7599e370"
+  },
+  "recommended_reconciliation": {
+    "independent_new_scientific_package": "WP-SCIENTIFIC-USE-06",
+    "new_scientific_results_received_by_this_record": false,
+    "package_status": "received",
+    "preserve_historical_receipts": true,
+    "pull_request": 221,
+    "release_historical_writer_reservations": true
+  },
+  "record_date": "2026-12-12",
+  "record_type": "independent_prior_publication_receiving",
+  "reviewer": "/root/morbakka_science; actual independent read-only context",
+  "schema_version": 1,
+  "source_snapshot_verification": {
+    "checked_files": 1619,
+    "mismatch_count": 0,
+    "missing_count": 0,
+    "receipt_sha256": "16aeff9ae8ae9079fd20cd9e13cd9785847434a9eeca893890a4f0a4125e00c7",
+    "review_owner": "root",
+    "source_commit": "cfaf051b482ec33a141e38f62b9d361dea752768",
+    "tree": "50b24c1a480287d015f5409a6866777b725f4018"
+  },
+  "source_tree": "50b24c1a480287d015f5409a6866777b725f4018",
+  "source_tree_sha256": "146732cd8b98ba5ece4dac47290542b9c2ccff4a16fec9d94fd6c2104538f76b",
+  "work_package": "WP-EVIDENCE-PUBLICATION-05"
+}
