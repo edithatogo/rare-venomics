@@ -1,0 +1,390 @@
+{
+  "consumer_stages": [],
+  "later_workflow_completion": {
+    "interpretation": "The later overall workflow completion does not alter the failed numerical criterion or the earlier source-bound receiving snapshot.",
+    "record": {
+      "array_artifact": {
+        "aggregate_receipt_sha256": "edc737fdcd8e0f62f4b76ad6ebf245097641d000b90114d0761cefbbb6ee175f",
+        "bytes": 689,
+        "id": 16600241938,
+        "sha256": "53757b0c7afb75ddc056b058b50e60809d902ac36c15035f13d9683608b54aad"
+      },
+      "earlier_pending_observations_preserved": true,
+      "jobs": [
+        {
+          "conclusion": "success",
+          "id": 150503049149,
+          "name": "array-integrity",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 150503049380,
+          "name": "sequencing-smoke",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 150503049402,
+          "name": "sesame-full",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 150503049462,
+          "name": "blas-rounding-observation (22)",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 150503049465,
+          "name": "rust-named-scale (22)",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 150503049486,
+          "name": "blas-rounding-observation (18)",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "id": 150503049501,
+          "name": "rust-named-scale (18)",
+          "status": "completed"
+        }
+      ],
+      "numerical_compatibility_accepted": false,
+      "production_accepted": false,
+      "run": {
+        "conclusion": "success",
+        "head_sha": "7e936062d68ea519d38e05f86b78418335260c60",
+        "html_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48934076361",
+        "id": 48934076361,
+        "run_started_at": "2026-12-12T05:03:07Z",
+        "status": "completed",
+        "updated_at": "2026-12-12T05:32:52Z"
+      },
+      "schema_version": 1,
+      "scientific_admission": false,
+      "scope": "Later observed provider completion; no numerical or scientific admission",
+      "source_revision": "2c36b661e39cf8685e32af026e79bb1958b8f32e"
+    },
+    "source_record": {
+      "repository_path": "research/qualification/evidence-publication-2026-12-12/native-workflow-completion.json",
+      "sha256": "9f9a7bfa9a76fe4ff0a65e5cdb41e5e3d62ddf2403d424d67ca734b74d319153",
+      "size_bytes": 1889
+    }
+  },
+  "objects": [
+    {
+      "kind": "retained_artifact",
+      "path_in_repo": "releases/2026-12-12-limma-replay-evidence/artifacts/scale22.zip",
+      "redistribution_basis": "Owner-directed preservation of original public GitHub Actions artifacts containing invented synthetic input, reference/native output and factual runtime/diagnostic receipts. No participant or animal assay records and no third-party software source/binary distribution. Original notices and numerical failures remain intact.",
+      "sha256": "0df9bd51bea95c750e7fafcb5cddc30feabbf731d40d7a4794d881f5cdd51490",
+      "size_bytes": 90531620,
+      "source_path": "artifacts/scale22.zip"
+    },
+    {
+      "kind": "retained_artifact",
+      "path_in_repo": "releases/2026-12-12-limma-replay-evidence/artifacts/scale18.zip",
+      "redistribution_basis": "Owner-directed preservation of original public GitHub Actions artifacts containing invented synthetic input, reference/native output and factual runtime/diagnostic receipts. No participant or animal assay records and no third-party software source/binary distribution. Original notices and numerical failures remain intact.",
+      "sha256": "24453878bf495ad10bc3d9aea649f1a0094679742b33ba617f1965503169ea02",
+      "size_bytes": 86995794,
+      "source_path": "artifacts/scale18.zip"
+    },
+    {
+      "kind": "retained_artifact",
+      "path_in_repo": "releases/2026-12-12-limma-replay-evidence/artifacts/historical-scale22.zip",
+      "redistribution_basis": "Owner-directed preservation of original public GitHub Actions artifacts containing invented synthetic input, reference/native output and factual runtime/diagnostic receipts. No participant or animal assay records and no third-party software source/binary distribution. Original notices and numerical failures remain intact.",
+      "sha256": "1142da42285f1a84955e292856efc9b7f32d5cedd3889b7cdb0a521bd1451f8f",
+      "size_bytes": 30038,
+      "source_path": "artifacts/historical-scale22.zip"
+    },
+    {
+      "kind": "retained_artifact",
+      "path_in_repo": "releases/2026-12-12-limma-replay-evidence/artifacts/historical-scale18.zip",
+      "redistribution_basis": "Owner-directed preservation of original public GitHub Actions artifacts containing invented synthetic input, reference/native output and factual runtime/diagnostic receipts. No participant or animal assay records and no third-party software source/binary distribution. Original notices and numerical failures remain intact.",
+      "sha256": "8472622024fa00c38c66a6de0100879309a8e402d1cc6261a166a66bef432371",
+      "size_bytes": 5214,
+      "source_path": "artifacts/historical-scale18.zip"
+    },
+    {
+      "kind": "retained_artifact",
+      "path_in_repo": "releases/2026-12-12-limma-replay-evidence/artifacts/historical-blas22.zip",
+      "redistribution_basis": "Owner-directed preservation of original public GitHub Actions artifacts containing invented synthetic input, reference/native output and factual runtime/diagnostic receipts. No participant or animal assay records and no third-party software source/binary distribution. Original notices and numerical failures remain intact.",
+      "sha256": "feacb56ced2fa7b0021b04c721dd2f658dbefe3be2ad8d2c067af9abcfe81d4b",
+      "size_bytes": 124474,
+      "source_path": "artifacts/historical-blas22.zip"
+    },
+    {
+      "kind": "retained_artifact",
+      "path_in_repo": "releases/2026-12-12-limma-replay-evidence/artifacts/historical-blas18.zip",
+      "redistribution_basis": "Owner-directed preservation of original public GitHub Actions artifacts containing invented synthetic input, reference/native output and factual runtime/diagnostic receipts. No participant or animal assay records and no third-party software source/binary distribution. Original notices and numerical failures remain intact.",
+      "sha256": "ebe028699f80171c3e9491f1b6a7e604c27a2d4ea617a6799c2d7cbc9ca2ba10",
+      "size_bytes": 17599,
+      "source_path": "artifacts/historical-blas18.zip"
+    },
+    {
+      "git_blob": "27ab0d05bfd34350c74b6275ed6e9e21c1101bc9",
+      "kind": "metadata",
+      "path_in_repo": "releases/2026-12-12-limma-replay-evidence/README.md",
+      "redistribution_basis": "Owner-authored public synthetic receiving evidence and disclosure. Numerical observations and failed criteria are preserved; upstream software licences are unchanged. See this release NOTICE.md.",
+      "sha256": "b7dd1618b667aa72293d9e2c69cd15901513e91c2e72bacdd70069ece5b05614",
+      "size_bytes": 6395,
+      "source_path": "research/releases/2026-12-12-limma-replay-evidence/README.md"
+    },
+    {
+      "git_blob": "9269a058f272c6c2855a7ef7a4066650b58ce19c",
+      "kind": "metadata",
+      "path_in_repo": "releases/2026-12-12-limma-replay-evidence/NOTICE.md",
+      "redistribution_basis": "Owner-authored public synthetic receiving evidence and disclosure. Numerical observations and failed criteria are preserved; upstream software licences are unchanged. See this release NOTICE.md.",
+      "sha256": "41faf31520f6403111a1d49b5459d03e00b137d62de671c6cb9e6096605d3df4",
+      "size_bytes": 4060,
+      "source_path": "research/releases/2026-12-12-limma-replay-evidence/NOTICE.md"
+    },
+    {
+      "git_blob": "d9b6eca1399d813a2b8653415a3707958cd85b32",
+      "kind": "metadata",
+      "path_in_repo": "releases/2026-12-12-limma-replay-evidence/receiving-summary.json",
+      "redistribution_basis": "Owner-authored public synthetic receiving evidence and disclosure. Numerical observations and failed criteria are preserved; upstream software licences are unchanged. See this release NOTICE.md.",
+      "sha256": "f3ac1828e06cb01904ecafa37b0f74350b1b1a06f5656bea23b66dea026547d0",
+      "size_bytes": 33720,
+      "source_path": "research/releases/2026-12-12-limma-replay-evidence/receiving-summary.json"
+    },
+    {
+      "git_blob": "031ad0318ef788168fb9634f50d9ed6041cd6245",
+      "kind": "metadata",
+      "path_in_repo": "releases/2026-12-12-limma-replay-evidence/source-acceptance.json",
+      "redistribution_basis": "Owner-authored public synthetic receiving evidence and disclosure. Numerical observations and failed criteria are preserved; upstream software licences are unchanged. See this release NOTICE.md.",
+      "sha256": "49a727a7b50bd68e2555ed9ec785c9efab620c75a304f0a4a763f6f165224e01",
+      "size_bytes": 14632,
+      "source_path": "research/releases/2026-12-12-limma-replay-evidence/source-acceptance.json"
+    },
+    {
+      "git_blob": "49436cc95153e9989982eed7aeb7a05c3034a0eb",
+      "kind": "metadata",
+      "path_in_repo": "releases/2026-12-12-limma-replay-evidence/results/n18-all-field-dispositions.bin.gz",
+      "redistribution_basis": "Owner-authored public synthetic receiving evidence and disclosure. Numerical observations and failed criteria are preserved; upstream software licences are unchanged. See this release NOTICE.md.",
+      "sha256": "e3e26ef9c4811f16133cd5ce1786a3dc53d6ce184895a9c12ff1d42581ae7213",
+      "size_bytes": 696,
+      "source_path": "research/releases/2026-12-12-limma-replay-evidence/results/n18-all-field-dispositions.bin.gz"
+    },
+    {
+      "git_blob": "1d793a0d5220907ba2e65a79fb47a0347b904567",
+      "kind": "metadata",
+      "path_in_repo": "releases/2026-12-12-limma-replay-evidence/results/n18-all-field-failures.csv.gz",
+      "redistribution_basis": "Owner-authored public synthetic receiving evidence and disclosure. Numerical observations and failed criteria are preserved; upstream software licences are unchanged. See this release NOTICE.md.",
+      "sha256": "f0aa172fa38555454f40860b024c75982b93afaf82a5b43ffd3af9196c61374c",
+      "size_bytes": 727,
+      "source_path": "research/releases/2026-12-12-limma-replay-evidence/results/n18-all-field-failures.csv.gz"
+    },
+    {
+      "git_blob": "6723bc5b4e8703436f35ee5f46789db1983d0767",
+      "kind": "metadata",
+      "path_in_repo": "releases/2026-12-12-limma-replay-evidence/results/n22-all-field-dispositions.bin.gz",
+      "redistribution_basis": "Owner-authored public synthetic receiving evidence and disclosure. Numerical observations and failed criteria are preserved; upstream software licences are unchanged. See this release NOTICE.md.",
+      "sha256": "390ebc3825325338c891d043604f698cc296cb4651ca714e398d8f4254d87520",
+      "size_bytes": 920,
+      "source_path": "research/releases/2026-12-12-limma-replay-evidence/results/n22-all-field-dispositions.bin.gz"
+    },
+    {
+      "git_blob": "ce79468deff0b04d8d569dcb9f18b3eb27d66f6f",
+      "kind": "metadata",
+      "path_in_repo": "releases/2026-12-12-limma-replay-evidence/results/n22-all-field-failures.csv.gz",
+      "redistribution_basis": "Owner-authored public synthetic receiving evidence and disclosure. Numerical observations and failed criteria are preserved; upstream software licences are unchanged. See this release NOTICE.md.",
+      "sha256": "c96e1a5b6cfffeae6e2aaf6d48616132769dd8565fe5933d8c0e3cb1cee68bf4",
+      "size_bytes": 30171,
+      "source_path": "research/releases/2026-12-12-limma-replay-evidence/results/n22-all-field-failures.csv.gz"
+    }
+  ],
+  "production_accepted": false,
+  "purpose": "Immutable preservation of complete synthetic PR188 exchange families, original failure history and independent all-field receiving; no production or scientific admission.",
+  "release_id": "2026-12-12-limma-replay-evidence",
+  "repo_id": "edithatogo/rare-omics-atlas",
+  "schema_version": 1,
+  "scientific_admission": false,
+  "source_artifacts": [
+    {
+      "artifact_id": 16599017900,
+      "artifact_name": "rust-named-scale-22-2c36b661e39cf8685e32af026e79bb1958b8f32e",
+      "checkout_revision": "2c36b661e39cf8685e32af026e79bb1958b8f32e",
+      "head_revision": "7e936062d68ea519d38e05f86b78418335260c60",
+      "repository": "edithatogo/rare-venomics",
+      "repository_id": 1467227964,
+      "run_id": 48934076361,
+      "sha256": "0df9bd51bea95c750e7fafcb5cddc30feabbf731d40d7a4794d881f5cdd51490",
+      "size_bytes": 90531620,
+      "source_path": "artifacts/scale22.zip",
+      "zip_members": {
+        "container.txt": 181,
+        "full-exchange-retention.json": 2269,
+        "full-exchange.zip": 90318587,
+        "input-oracle-sha256.txt": 618,
+        "oracle.log": 2260,
+        "receipt.json": 1535,
+        "rust-version.txt": 196,
+        "rust.log": 2211,
+        "session-info.txt": 916,
+        "t-failures.json": 201589
+      }
+    },
+    {
+      "artifact_id": 16599157588,
+      "artifact_name": "rust-named-scale-18-2c36b661e39cf8685e32af026e79bb1958b8f32e",
+      "checkout_revision": "2c36b661e39cf8685e32af026e79bb1958b8f32e",
+      "head_revision": "7e936062d68ea519d38e05f86b78418335260c60",
+      "repository": "edithatogo/rare-venomics",
+      "repository_id": 1467227964,
+      "run_id": 48934076361,
+      "sha256": "24453878bf495ad10bc3d9aea649f1a0094679742b33ba617f1965503169ea02",
+      "size_bytes": 86995794,
+      "source_path": "artifacts/scale18.zip",
+      "zip_members": {
+        "container.txt": 181,
+        "full-exchange-retention.json": 2269,
+        "full-exchange.zip": 86979114,
+        "input-oracle-sha256.txt": 618,
+        "oracle.log": 2260,
+        "receipt.json": 1536,
+        "rust-version.txt": 196,
+        "rust.log": 2211,
+        "session-info.txt": 916,
+        "t-failures.json": 5235
+      }
+    },
+    {
+      "artifact_id": 16314663577,
+      "artifact_name": "rust-named-scale-22-5f2c267088314a814512781eea532f026090e0d8",
+      "checkout_revision": "5f2c267088314a814512781eea532f026090e0d8",
+      "head_revision": "32f8d927ab91eeae7eec357f9f0e639be29adfa9",
+      "repository": "edithatogo/rare-venomics",
+      "repository_id": 1467227964,
+      "run_id": 48366741842,
+      "sha256": "1142da42285f1a84955e292856efc9b7f32d5cedd3889b7cdb0a521bd1451f8f",
+      "size_bytes": 30038,
+      "source_path": "artifacts/historical-scale22.zip",
+      "zip_members": {
+        "container.txt": 181,
+        "input-oracle-sha256.txt": 618,
+        "oracle.log": 2260,
+        "receipt.json": 1535,
+        "rust-version.txt": 196,
+        "rust.log": 2211,
+        "session-info.txt": 916,
+        "t-failures.json": 201589
+      }
+    },
+    {
+      "artifact_id": 16313389968,
+      "artifact_name": "rust-named-scale-18-5f2c267088314a814512781eea532f026090e0d8",
+      "checkout_revision": "5f2c267088314a814512781eea532f026090e0d8",
+      "head_revision": "32f8d927ab91eeae7eec357f9f0e639be29adfa9",
+      "repository": "edithatogo/rare-venomics",
+      "repository_id": 1467227964,
+      "run_id": 48366741842,
+      "sha256": "8472622024fa00c38c66a6de0100879309a8e402d1cc6261a166a66bef432371",
+      "size_bytes": 5214,
+      "source_path": "artifacts/historical-scale18.zip",
+      "zip_members": {
+        "container.txt": 181,
+        "input-oracle-sha256.txt": 618,
+        "oracle.log": 2260,
+        "receipt.json": 1535,
+        "rust-version.txt": 196,
+        "rust.log": 2210,
+        "session-info.txt": 916,
+        "t-failures.json": 5301
+      }
+    },
+    {
+      "artifact_id": 16315790647,
+      "artifact_name": "blas-rounding-observation-22-5f2c267088314a814512781eea532f026090e0d8",
+      "checkout_revision": "5f2c267088314a814512781eea532f026090e0d8",
+      "head_revision": "32f8d927ab91eeae7eec357f9f0e639be29adfa9",
+      "repository": "edithatogo/rare-venomics",
+      "repository_id": 1467227964,
+      "run_id": 48366741842,
+      "sha256": "feacb56ced2fa7b0021b04c721dd2f658dbefe3be2ad8d2c067af9abcfe81d4b",
+      "size_bytes": 124474,
+      "source_path": "artifacts/historical-blas22.zip",
+      "zip_members": {
+        "Cooperlake/blas-state-after.tsv": 466,
+        "Cooperlake/blas-state.tsv": 466,
+        "Cooperlake/coefficients.csv": 104431,
+        "Cooperlake/exit.txt": 2,
+        "Cooperlake/run.log": 0,
+        "Cooperlake/session-info.txt": 916,
+        "Cooperlake/symbol-libraries-after.tsv": 1227,
+        "Cooperlake/symbol-libraries.tsv": 1227,
+        "Cooperlake/verification.txt": 136,
+        "Haswell/blas-state-after.tsv": 460,
+        "Haswell/blas-state.tsv": 460,
+        "Haswell/coefficients.csv": 103871,
+        "Haswell/exit.txt": 2,
+        "Haswell/run.log": 0,
+        "Haswell/session-info.txt": 916,
+        "Haswell/symbol-libraries-after.tsv": 1227,
+        "Haswell/symbol-libraries.tsv": 1227,
+        "Haswell/verification.txt": 136,
+        "capabilities.json": 2124,
+        "coefficient-differences.json": 503150,
+        "compile.log": 446,
+        "container.txt": 181,
+        "feature-numbers.txt": 5207,
+        "fixture/contrasts.csv": 74,
+        "fixture/design.csv": 686,
+        "fixture/input_log2.csv": 165873,
+        "receipt.json": 16039,
+        "run-cores.txt": 19,
+        "selection.json": 10917,
+        "setup.log": 2260
+      }
+    },
+    {
+      "artifact_id": 16313174120,
+      "artifact_name": "blas-rounding-observation-18-5f2c267088314a814512781eea532f026090e0d8",
+      "checkout_revision": "5f2c267088314a814512781eea532f026090e0d8",
+      "head_revision": "32f8d927ab91eeae7eec357f9f0e639be29adfa9",
+      "repository": "edithatogo/rare-venomics",
+      "repository_id": 1467227964,
+      "run_id": 48366741842,
+      "sha256": "ebe028699f80171c3e9491f1b6a7e604c27a2d4ea617a6799c2d7cbc9ca2ba10",
+      "size_bytes": 17599,
+      "source_path": "artifacts/historical-blas18.zip",
+      "zip_members": {
+        "Cooperlake/blas-state-after.tsv": 466,
+        "Cooperlake/blas-state.tsv": 466,
+        "Cooperlake/coefficients.csv": 4538,
+        "Cooperlake/exit.txt": 2,
+        "Cooperlake/run.log": 0,
+        "Cooperlake/session-info.txt": 916,
+        "Cooperlake/symbol-libraries-after.tsv": 1227,
+        "Cooperlake/symbol-libraries.tsv": 1227,
+        "Cooperlake/verification.txt": 136,
+        "Haswell/blas-state-after.tsv": 460,
+        "Haswell/blas-state.tsv": 460,
+        "Haswell/coefficients.csv": 4583,
+        "Haswell/exit.txt": 2,
+        "Haswell/run.log": 0,
+        "Haswell/session-info.txt": 916,
+        "Haswell/symbol-libraries-after.tsv": 1227,
+        "Haswell/symbol-libraries.tsv": 1227,
+        "Haswell/verification.txt": 136,
+        "capabilities.json": 2124,
+        "coefficient-differences.json": 17146,
+        "compile.log": 446,
+        "container.txt": 181,
+        "feature-numbers.txt": 185,
+        "fixture/contrasts.csv": 65,
+        "fixture/design.csv": 528,
+        "fixture/input_log2.csv": 6514,
+        "receipt.json": 16027,
+        "run-cores.txt": 19,
+        "selection.json": 2140,
+        "setup.log": 2260
+      }
+    }
+  ],
+  "source_repository": "https://github.com/edithatogo/rare-omics-atlas"
+}

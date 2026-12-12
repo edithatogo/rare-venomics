@@ -1,0 +1,680 @@
+{
+  "schema_version": 2,
+  "review_id": "evidence-publication-2026-12-12-public-selection-independent",
+  "candidate_revision": {
+    "base_revision": "85c2ffd6813320e1e331358db0dfab1ea88cf8bb",
+    "state": "uncommitted exact publication selection; identities below",
+    "subjects": [
+      {
+        "path": "research/releases/2026-12-12-limma-replay-evidence/manifest.json",
+        "size_bytes": 19244,
+        "sha256": "94905dd3936e18739e59d9a867cb5bdfd62e3fb7099569ed7a780bbfd9c00614"
+      },
+      {
+        "path": "research/releases/2026-12-12-limma-replay-evidence/README.md",
+        "size_bytes": 6395,
+        "sha256": "b7dd1618b667aa72293d9e2c69cd15901513e91c2e72bacdd70069ece5b05614"
+      },
+      {
+        "path": "research/releases/2026-12-12-limma-replay-evidence/NOTICE.md",
+        "size_bytes": 4060,
+        "sha256": "41faf31520f6403111a1d49b5459d03e00b137d62de671c6cb9e6096605d3df4"
+      },
+      {
+        "path": "research/releases/2026-12-12-limma-replay-evidence/receiving-summary.json",
+        "size_bytes": 33720,
+        "sha256": "f3ac1828e06cb01904ecafa37b0f74350b1b1a06f5656bea23b66dea026547d0"
+      },
+      {
+        "path": "research/releases/2026-12-12-limma-replay-evidence/source-acceptance.json",
+        "size_bytes": 14632,
+        "sha256": "49a727a7b50bd68e2555ed9ec785c9efab620c75a304f0a4a763f6f165224e01"
+      },
+      {
+        "path": "research/releases/2026-12-12-limma-replay-evidence/results/n18-all-field-dispositions.bin.gz",
+        "size_bytes": 696,
+        "sha256": "e3e26ef9c4811f16133cd5ce1786a3dc53d6ce184895a9c12ff1d42581ae7213"
+      },
+      {
+        "path": "research/releases/2026-12-12-limma-replay-evidence/results/n18-all-field-failures.csv.gz",
+        "size_bytes": 727,
+        "sha256": "f0aa172fa38555454f40860b024c75982b93afaf82a5b43ffd3af9196c61374c"
+      },
+      {
+        "path": "research/releases/2026-12-12-limma-replay-evidence/results/n22-all-field-dispositions.bin.gz",
+        "size_bytes": 920,
+        "sha256": "390ebc3825325338c891d043604f698cc296cb4651ca714e398d8f4254d87520"
+      },
+      {
+        "path": "research/releases/2026-12-12-limma-replay-evidence/results/n22-all-field-failures.csv.gz",
+        "size_bytes": 30171,
+        "sha256": "c96e1a5b6cfffeae6e2aaf6d48616132769dd8565fe5933d8c0e3cb1cee68bf4"
+      },
+      {
+        "path": "research/qualification/evidence-publication-2026-12-12/native-workflow-completion.json",
+        "size_bytes": 1889,
+        "sha256": "9f9a7bfa9a76fe4ff0a65e5cdb41e5e3d62ddf2403d424d67ca734b74d319153"
+      }
+    ],
+    "private_preservation_source": {
+      "bytes": 179239773,
+      "sha256": "5e581c44e76eed3d3293c74e1796a968bcfacb7e55c1cf804eb4452e8b0f55d2",
+      "members": 105
+    }
+  },
+  "scope": "Independent public eligibility, exact selected source/result identities, finite scanner dispositions and disclosure review. Excludes publisher implementation acceptance, numerical refitting, biological admission and remote delivery.",
+  "execution_mode": "Independent read-only agent context; direct source-byte, JSON projection, generated-axis and exact recognizer-span inspection. One reviewer applies the named technical/governance lenses; no external human panel is claimed.",
+  "reviewers": [
+    {
+      "id": "source_opportunities",
+      "roles": [
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "independence": "Did not author the public selection, public projections or numerical receiver. Previously received source/native/hosted delivery and authored T06 source work; this review does not independently reapprove that scientific source."
+    }
+  ],
+  "findings": [
+    {
+      "id": "PUB-01",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Whole-bundle versus exact public selection",
+      "evidence": [
+        "outer-members.json",
+        "nested-members.json",
+        "public-numeric-independent-checks.json"
+      ],
+      "observation": "The private preservation archive is 179239773 bytes, SHA-256 5e581c44e76eed3d3293c74e1796a968bcfacb7e55c1cf804eb4452e8b0f55d2, with 105 safe unique outer members. This release selects six original provider ZIPs and eight project metadata/result objects, totalling 177796060 bytes, plus publisher-generated manifest/provenance.",
+      "interpretation": "Approve only the declared public selection. The private bundle also preserves incidental CI/security reports, command traces and packaging context outside this release review; it is not a public deliverable under this decision. No clinical original, publisher workbook or genuine credential was identified in the inspected archive.",
+      "recommended_action": "Retain this bound scope and its stated limitations.",
+      "status": "resolved"
+    },
+    {
+      "id": "PUB-02",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Synthetic source and complete axes",
+      "evidence": [
+        "scripts/tests/qualify_rust_scale_oracle.R",
+        "synthetic-complete-axes.json",
+        "synthetic-provider-evidence.json"
+      ],
+      "observation": "The exact source generator creates values by deterministic arithmetic and fixed missingness. Both original metadata arrays exactly equal all 408966 generated feature IDs and the 22/18 generated sample IDs. Six provider archive identities and original full exchange inventories are preserved.",
+      "interpretation": "The selected numerical payloads are invented engineering fixtures and outputs, not person-level or animal assay data. This conclusion uses source provenance and full identifier arrays, not the absence of recognizer matches.",
+      "recommended_action": "Retain this bound scope and its stated limitations.",
+      "status": "resolved"
+    },
+    {
+      "id": "PUB-03",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Actual secret scan and finite source dispositions",
+      "evidence": [
+        "gitleaks-archive-receipt.json",
+        "gitleaks-archive.json",
+        "gitleaks-exact-dispositions.json"
+      ],
+      "observation": "Pinned Gitleaks 8.30.1 scanned the exact archive with archive depth 4 and decode depth 5, reporting approximately 604210910 expanded bytes. Exit code was 1 with five generic-key findings. Every original span resolves exactly to the already independently received public Git head or tree identity; none occurs in the six selected provider ZIPs.",
+      "interpretation": "Five source-bound nonsecret dispositions are accepted. The result remains five findings and exit 1; this is not a zero-findings scanner pass or a rule exemption.",
+      "recommended_action": "Retain this bound scope and its stated limitations.",
+      "status": "resolved"
+    },
+    {
+      "id": "PUB-04",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Actual privacy scan, exact hit semantics and coverage",
+      "evidence": [
+        "presidio-public-numeric.json",
+        "presidio-public-numeric-receipt.json",
+        "presidio-exact-dispositions.json",
+        "public-numeric-scan-selection.json",
+        "synthetic-complete-axes.json"
+      ],
+      "observation": "Presidio scanned all 102 selected text leaves, 21985776 bytes, and exited 1 with 882 blocking-pattern findings: 440 phone patterns, 440 card patterns and two tax-number patterns. Unchanged recognizers exactly reproduced all original line/entity counts and character spans in the 13 hit files. Every hit falls in a finite typed synthetic number, generated feature index, numeric representation or the two fixed archive-size limits.",
+      "interpretation": "All 882 reported candidates are source-verified nonidentifiers. The original scanner failure is retained without suppressions. Six full input/oracle/output CSVs exceed the unchanged 10 MiB text limit and the two disposition bitmaps are binary; this review does not claim equal automated scanning coverage for them.",
+      "recommended_action": "Retain this bound scope and its stated limitations.",
+      "status": "resolved"
+    },
+    {
+      "id": "PUB-05",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Failure preservation and unchanged numerical decision",
+      "evidence": [
+        "public-numeric-independent-checks.json",
+        "public-projection-diffs.json",
+        "receiving-summary.json",
+        "source-acceptance.json"
+      ],
+      "observation": "All six selected ZIP hashes match the exact original archive members. Both failure gzip files are byte-identical to the original receiver output. Both new gzip bitmaps decompress to the complete original 613452-byte bitmaps. Selected public JSON fields preserve every numerical value, 9815184-comparison count, 761/20 failure totals and false acceptance flags.",
+      "interpretation": "The full result family and failed criterion remain observable. Later seven-job workflow success does not establish numerical compatibility, production acceptance or a biological result. No comparison or model was rerun for this selection review.",
+      "recommended_action": "Retain this bound scope and its stated limitations.",
+      "status": "resolved"
+    },
+    {
+      "id": "PUB-06",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Source-specific publication rights and disclosure",
+      "evidence": [
+        "research/releases/2026-12-12-limma-replay-evidence/NOTICE.md",
+        "conductor/policy/current.md",
+        "research/source-access-ethics.md",
+        "research/repository-integration.md"
+      ],
+      "observation": "The release NOTICE covers owner-authored synthetic fixtures/results, factual runtime records and project metadata, retains upstream R/limma/limma-rust attribution, and does not distribute their program source or binaries. Public projections remove only declared private labels/packaging and add distribution identities. No original human-source table, copyrighted publisher workbook, source-code archive or correspondence is selected.",
+      "interpretation": "The reviewed project-owned selection is eligible for the requested public preservation. This decision does not extend any article or database licence to excluded clinical sources or third-party workbooks, and does not grant a new common licence to them.",
+      "recommended_action": "Retain this bound scope and its stated limitations.",
+      "status": "resolved"
+    },
+    {
+      "id": "PUB-07",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Observed execution history and pending publication",
+      "evidence": [
+        "research/qualification/evidence-publication-2026-12-12/native-workflow-completion.json",
+        "research/releases/2026-12-12-limma-replay-evidence/manifest.json"
+      ],
+      "observation": "The exact later completion record embedded in the manifest matches its root source bytes and records all seven jobs completed successfully. Earlier pending-at-snapshot receipts remain intact. No publication upload, immutable Hub receiving, integrated native commit or hosted acceptance of this new publication candidate has been observed by this review.",
+      "interpretation": "Accept source selection and disclosure only. The trusted current-main route and immutable complete receiving remain separate required delivery evidence.",
+      "recommended_action": "Retain this bound scope and its stated limitations.",
+      "status": "resolved"
+    }
+  ],
+  "decision": {
+    "status": "accepted_for_exact_public_preservation_selection",
+    "whole_private_bundle_approved": false,
+    "selected_objects": 14,
+    "selected_object_bytes": 177796060,
+    "generated_publication_records": 2,
+    "required_repairs": [],
+    "numerical_compatibility_accepted": false,
+    "production_accepted": false,
+    "scientific_admission": false,
+    "upload_or_remote_receiving_claimed": false
+  },
+  "limitations": [
+    "The full private archive is inventoried and secret-scanned, but public approval is restricted to this exact selection and its NOTICE; incidental CI/SARIF/log publication is outside scope.",
+    "Gitleaks exit 1/five findings and Presidio exit 1/882 findings remain actual outcomes. Source-bound finite dispositions do not convert either raw report into a clean scan.",
+    "Presidio coverage is 102 selected text leaves only. Six large CSV files exceed 10 MiB and the two bitmaps are binary. Recognizers do not cover names, addresses, clinical narratives or general re-identification risk.",
+    "The first broad temporary-index attempt failed with disk exhaustion before Presidio ran. A review wrapper then failed its byte assertion after newline normalization; both attempts are retained, and the successful exact-span check preserved raw bytes and CRLF.",
+    "Historical scale artifacts contain the retained old diagnostics, not full historical oracle/native tables. The two new full archives supply the complete exchanges.",
+    "Source provenance and numerical receiving are separate. This review did not rerun R/Rust, change a tolerance, filter a row, infer participant identities or execute downloaded content.",
+    "Publisher implementation, integrated current-main security gates, native commit, hosted checks, upload and immutable Hub receiving are root-owned and are not asserted here."
+  ],
+  "evidence": {
+    "eligible_file_list": [
+      {
+        "path_in_repo": "releases/2026-12-12-limma-replay-evidence/artifacts/scale22.zip",
+        "source_path": "artifacts/scale22.zip",
+        "bytes": 90531620,
+        "sha256": "0df9bd51bea95c750e7fafcb5cddc30feabbf731d40d7a4794d881f5cdd51490",
+        "origin": "private_preservation_archive_original_provider_member",
+        "original_identity_source": "pr188-numerical/sources/scale22.zip"
+      },
+      {
+        "path_in_repo": "releases/2026-12-12-limma-replay-evidence/artifacts/scale18.zip",
+        "source_path": "artifacts/scale18.zip",
+        "bytes": 86995794,
+        "sha256": "24453878bf495ad10bc3d9aea649f1a0094679742b33ba617f1965503169ea02",
+        "origin": "private_preservation_archive_original_provider_member",
+        "original_identity_source": "pr188-numerical/sources/scale18.zip"
+      },
+      {
+        "path_in_repo": "releases/2026-12-12-limma-replay-evidence/artifacts/historical-scale22.zip",
+        "source_path": "artifacts/historical-scale22.zip",
+        "bytes": 30038,
+        "sha256": "1142da42285f1a84955e292856efc9b7f32d5cedd3889b7cdb0a521bd1451f8f",
+        "origin": "private_preservation_archive_original_provider_member",
+        "original_identity_source": "historical/pr188-scale22.zip"
+      },
+      {
+        "path_in_repo": "releases/2026-12-12-limma-replay-evidence/artifacts/historical-scale18.zip",
+        "source_path": "artifacts/historical-scale18.zip",
+        "bytes": 5214,
+        "sha256": "8472622024fa00c38c66a6de0100879309a8e402d1cc6261a166a66bef432371",
+        "origin": "private_preservation_archive_original_provider_member",
+        "original_identity_source": "historical/pr188-scale18.zip"
+      },
+      {
+        "path_in_repo": "releases/2026-12-12-limma-replay-evidence/artifacts/historical-blas22.zip",
+        "source_path": "artifacts/historical-blas22.zip",
+        "bytes": 124474,
+        "sha256": "feacb56ced2fa7b0021b04c721dd2f658dbefe3be2ad8d2c067af9abcfe81d4b",
+        "origin": "private_preservation_archive_original_provider_member",
+        "original_identity_source": "historical/pr188-blas22.zip"
+      },
+      {
+        "path_in_repo": "releases/2026-12-12-limma-replay-evidence/artifacts/historical-blas18.zip",
+        "source_path": "artifacts/historical-blas18.zip",
+        "bytes": 17599,
+        "sha256": "ebe028699f80171c3e9491f1b6a7e604c27a2d4ea617a6799c2d7cbc9ca2ba10",
+        "origin": "private_preservation_archive_original_provider_member",
+        "original_identity_source": "historical/pr188-blas18.zip"
+      },
+      {
+        "path_in_repo": "releases/2026-12-12-limma-replay-evidence/README.md",
+        "source_path": "research/releases/2026-12-12-limma-replay-evidence/README.md",
+        "bytes": 6395,
+        "sha256": "b7dd1618b667aa72293d9e2c69cd15901513e91c2e72bacdd70069ece5b05614",
+        "origin": "new_public_metadata",
+        "original_identity_source": "research/releases/2026-12-12-limma-replay-evidence/README.md"
+      },
+      {
+        "path_in_repo": "releases/2026-12-12-limma-replay-evidence/NOTICE.md",
+        "source_path": "research/releases/2026-12-12-limma-replay-evidence/NOTICE.md",
+        "bytes": 4060,
+        "sha256": "41faf31520f6403111a1d49b5459d03e00b137d62de671c6cb9e6096605d3df4",
+        "origin": "new_public_metadata",
+        "original_identity_source": "research/releases/2026-12-12-limma-replay-evidence/NOTICE.md"
+      },
+      {
+        "path_in_repo": "releases/2026-12-12-limma-replay-evidence/receiving-summary.json",
+        "source_path": "research/releases/2026-12-12-limma-replay-evidence/receiving-summary.json",
+        "bytes": 33720,
+        "sha256": "f3ac1828e06cb01904ecafa37b0f74350b1b1a06f5656bea23b66dea026547d0",
+        "origin": "new_public_metadata",
+        "original_identity_source": "research/releases/2026-12-12-limma-replay-evidence/receiving-summary.json"
+      },
+      {
+        "path_in_repo": "releases/2026-12-12-limma-replay-evidence/source-acceptance.json",
+        "source_path": "research/releases/2026-12-12-limma-replay-evidence/source-acceptance.json",
+        "bytes": 14632,
+        "sha256": "49a727a7b50bd68e2555ed9ec785c9efab620c75a304f0a4a763f6f165224e01",
+        "origin": "new_public_metadata",
+        "original_identity_source": "research/releases/2026-12-12-limma-replay-evidence/source-acceptance.json"
+      },
+      {
+        "path_in_repo": "releases/2026-12-12-limma-replay-evidence/results/n18-all-field-dispositions.bin.gz",
+        "source_path": "research/releases/2026-12-12-limma-replay-evidence/results/n18-all-field-dispositions.bin.gz",
+        "bytes": 696,
+        "sha256": "e3e26ef9c4811f16133cd5ce1786a3dc53d6ce184895a9c12ff1d42581ae7213",
+        "origin": "deterministic_compression_of_exact_original_bitmap",
+        "original_identity_source": "pr188-numerical/results/n18-all-field-dispositions.bin"
+      },
+      {
+        "path_in_repo": "releases/2026-12-12-limma-replay-evidence/results/n18-all-field-failures.csv.gz",
+        "source_path": "research/releases/2026-12-12-limma-replay-evidence/results/n18-all-field-failures.csv.gz",
+        "bytes": 727,
+        "sha256": "f0aa172fa38555454f40860b024c75982b93afaf82a5b43ffd3af9196c61374c",
+        "origin": "exact_original_failure_gzip",
+        "original_identity_source": "pr188-numerical/results/n18-all-field-failures.csv.gz"
+      },
+      {
+        "path_in_repo": "releases/2026-12-12-limma-replay-evidence/results/n22-all-field-dispositions.bin.gz",
+        "source_path": "research/releases/2026-12-12-limma-replay-evidence/results/n22-all-field-dispositions.bin.gz",
+        "bytes": 920,
+        "sha256": "390ebc3825325338c891d043604f698cc296cb4651ca714e398d8f4254d87520",
+        "origin": "deterministic_compression_of_exact_original_bitmap",
+        "original_identity_source": "pr188-numerical/results/n22-all-field-dispositions.bin"
+      },
+      {
+        "path_in_repo": "releases/2026-12-12-limma-replay-evidence/results/n22-all-field-failures.csv.gz",
+        "source_path": "research/releases/2026-12-12-limma-replay-evidence/results/n22-all-field-failures.csv.gz",
+        "bytes": 30171,
+        "sha256": "c96e1a5b6cfffeae6e2aaf6d48616132769dd8565fe5933d8c0e3cb1cee68bf4",
+        "origin": "exact_original_failure_gzip",
+        "original_identity_source": "pr188-numerical/results/n22-all-field-failures.csv.gz"
+      }
+    ],
+    "all_exact_selected_source_identities_match": true,
+    "all_full_original_bitmap_bytes_preserved": true,
+    "all_original_failure_gzip_bytes_preserved": true,
+    "projection_diffs": {
+      "receiving-summary.json": {
+        "original_archive_member": "pr188-numerical/results/receiving-summary.json",
+        "original_sha256": "82f85ddd61ec2dba12d1d1d4e85f6b233f5db4c90d70a15ffd69c0f461543398",
+        "source_bytes": 32327,
+        "changed_json_paths": [
+          "/comparator/path",
+          "/comparator/source_revision",
+          "/families/18/comparison/complete_dispositions/distribution",
+          "/families/18/comparison/failed_values_retained/distribution_path",
+          "/families/18/outer_archive/path",
+          "/families/22/comparison/complete_dispositions/distribution",
+          "/families/22/comparison/failed_values_retained/distribution_path",
+          "/families/22/outer_archive/path",
+          "/reviewer"
+        ]
+      },
+      "source-acceptance.json": {
+        "original_archive_member": "pr188-numerical/ACCEPTANCE.json",
+        "original_sha256": "d71da35c7b8e2d9daa23ed3ad6a6530f0b975270fb48af4ae3a5efb8866bbefd",
+        "source_bytes": 16918,
+        "changed_json_paths": [
+          "/actual_execution/command",
+          "/preservation",
+          "/provider_artifacts",
+          "/replay_adapter",
+          "/reviewer"
+        ]
+      }
+    },
+    "synthetic_generator": {
+      "path": "scripts/tests/qualify_rust_scale_oracle.R",
+      "size_bytes": 2648,
+      "sha256": "fca29f73e45225691bf3a4de2a2c598b6382896915b388bf62e0e07846736506"
+    },
+    "complete_axes": [
+      {
+        "samples": 22,
+        "source_sha256": "0c56607aba956769a5593e9c8233f927385475fb8c2adade9d568a9ee3793f67",
+        "features": 408966,
+        "all_feature_ids_exact_generated_axis": true,
+        "all_sample_ids_exact_generated_axis": true,
+        "purpose": "synthetic_qualification",
+        "axes_only_no_numerical_fit": true
+      },
+      {
+        "samples": 18,
+        "source_sha256": "af32e011cb6a9d9ac77a7346e1637c03cb2671389ff605c4b13654565a53806d",
+        "features": 408966,
+        "all_feature_ids_exact_generated_axis": true,
+        "all_sample_ids_exact_generated_axis": true,
+        "purpose": "synthetic_qualification",
+        "axes_only_no_numerical_fit": true
+      }
+    ],
+    "gitleaks": {
+      "version": "8.30.1",
+      "binary_sha256": "88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509",
+      "config_sha256": "5af3992cf320cebbc933af0680ca9fee2053967c909d11c41b3e77f3c358e330",
+      "command": [
+        "gitleaks",
+        "dir",
+        "exact-private-archive",
+        "--config",
+        "unchanged-upstream-baseline",
+        "--max-archive-depth",
+        "4",
+        "--max-decode-depth",
+        "5",
+        "--ignore-gitleaks-allow",
+        "--redact=100",
+        "--report-format",
+        "json",
+        "--timeout",
+        "180"
+      ],
+      "exit_code": 1,
+      "reported_findings": 5,
+      "exact_public_git_identity_dispositions": 5,
+      "genuine_credential_identified": false
+    },
+    "presidio": {
+      "scanner_sha256": "f8537c9f3c78168075904e60b372784ff3f633bc77f2f7243075631b87d81834",
+      "runtime": "Python 3.15.2",
+      "command": [
+        "python",
+        "privacy_scan.py",
+        "--root",
+        "exact-selected-text-leaves",
+        "--staged",
+        "--profile",
+        "sensitive",
+        "--report",
+        "original-report.json"
+      ],
+      "exit_code": 1,
+      "selected_files": 102,
+      "selected_text_bytes": 21985776,
+      "reported_findings": 882,
+      "hit_files": 13,
+      "entity_counts": {
+        "AU_TFN": 2,
+        "PHONE_NUMBER": 440,
+        "CREDIT_CARD": 440
+      },
+      "exact_source_disposed": 882,
+      "raw_report_or_config_changed": false,
+      "large_unscanned_csvs": [
+        {
+          "archive_path": "rare-venomics-pr188-replay-48934076361.zip!/pr188-numerical/sources/scale22.zip!/full-exchange.zip!/fixture/input_log2.csv",
+          "bytes": 87342354,
+          "scan_status": "not_materialized_above_existing_privacy_scan_limit",
+          "source_type": "complete synthetic numeric table"
+        },
+        {
+          "archive_path": "rare-venomics-pr188-replay-48934076361.zip!/pr188-numerical/sources/scale22.zip!/full-exchange.zip!/fixture/oracle.csv",
+          "bytes": 92102331,
+          "scan_status": "not_materialized_above_existing_privacy_scan_limit",
+          "source_type": "complete synthetic numeric table"
+        },
+        {
+          "archive_path": "rare-venomics-pr188-replay-48934076361.zip!/pr188-numerical/sources/scale22.zip!/full-exchange.zip!/received/estimates.csv",
+          "bytes": 112879482,
+          "scan_status": "not_materialized_above_existing_privacy_scan_limit",
+          "source_type": "complete synthetic numeric table"
+        },
+        {
+          "archive_path": "rare-venomics-pr188-replay-48934076361.zip!/pr188-numerical/sources/scale18.zip!/full-exchange.zip!/fixture/input_log2.csv",
+          "bytes": 73067869,
+          "scan_status": "not_materialized_above_existing_privacy_scan_limit",
+          "source_type": "complete synthetic numeric table"
+        },
+        {
+          "archive_path": "rare-venomics-pr188-replay-48934076361.zip!/pr188-numerical/sources/scale18.zip!/full-exchange.zip!/fixture/oracle.csv",
+          "bytes": 91572153,
+          "scan_status": "not_materialized_above_existing_privacy_scan_limit",
+          "source_type": "complete synthetic numeric table"
+        },
+        {
+          "archive_path": "rare-venomics-pr188-replay-48934076361.zip!/pr188-numerical/sources/scale18.zip!/full-exchange.zip!/received/estimates.csv",
+          "bytes": 112140579,
+          "scan_status": "not_materialized_above_existing_privacy_scan_limit",
+          "source_type": "complete synthetic numeric table"
+        }
+      ],
+      "binary_disposition_files": 2
+    },
+    "retained_review_records": [
+      {
+        "retained_name": "outer-members.json",
+        "size_bytes": 13839,
+        "sha256": "da85dcd431b59a5757b132460a23e7204f094a367c9b201368be153a3a0b1934",
+        "location": "private review evidence; original result retained"
+      },
+      {
+        "retained_name": "nested-members.json",
+        "size_bytes": 27638,
+        "sha256": "8ea3e2109acc9ea517dfea044c18c0ffb81f56fc7c09b0933f340e2f64105bbf",
+        "location": "private review evidence; original result retained"
+      },
+      {
+        "retained_name": "synthetic-provider-evidence.json",
+        "size_bytes": 3774,
+        "sha256": "26f932849111f9e01ad35538b0e81f524c7f50fee2270d1e76a2984018c65779",
+        "location": "private review evidence; original result retained"
+      },
+      {
+        "retained_name": "synthetic-complete-axes.json",
+        "size_bytes": 645,
+        "sha256": "5ff74847596660e42247f06eaedbf87a3861f707e8714368126c5bc3208297dd",
+        "location": "private review evidence; original result retained"
+      },
+      {
+        "retained_name": "eligible-numeric-objects.json",
+        "size_bytes": 2880,
+        "sha256": "4b599b9a924fa0c5efa27f4659b035c58123340555ebdb7112f791ebce26c192",
+        "location": "private review evidence; original result retained"
+      },
+      {
+        "retained_name": "public-numeric-independent-checks.json",
+        "size_bytes": 7187,
+        "sha256": "df2acb5b4bfd8f80c009ae1ad2327f5f3428a58a6328081c91fa642dda5be414",
+        "location": "private review evidence; original result retained"
+      },
+      {
+        "retained_name": "public-projection-diffs.json",
+        "size_bytes": 1101,
+        "sha256": "ec77be76b5bec8cbacc48e5a48375c1d38947b760cb45148822922aeb148b4ec",
+        "location": "private review evidence; original result retained"
+      },
+      {
+        "retained_name": "gitleaks-archive-receipt.json",
+        "size_bytes": 952,
+        "sha256": "46512671e88e37241d8ec78e5e0f55bf0e719667b211561f2f3486443714279e",
+        "location": "private review evidence; original result retained"
+      },
+      {
+        "retained_name": "gitleaks-archive.json",
+        "size_bytes": 3794,
+        "sha256": "8faa2c4df918700f24749cfcff9301e7c54e46e09246383183079a987953d1fd",
+        "location": "private review evidence; original result retained"
+      },
+      {
+        "retained_name": "gitleaks-exact-dispositions.json",
+        "size_bytes": 3448,
+        "sha256": "183cee364a04e5dd73a1067504c8fa8fc9d4b7b4ffbf871b7dc5a5e94f710fbf",
+        "location": "private review evidence; original result retained"
+      },
+      {
+        "retained_name": "presidio-initial-index-failure.json",
+        "size_bytes": 425,
+        "sha256": "96c70b34704311968394a2a58db855fc45f0e14ef8251ea9654091ba319976b6",
+        "location": "private review evidence; original result retained"
+      },
+      {
+        "retained_name": "presidio-public-numeric-receipt.json",
+        "size_bytes": 803,
+        "sha256": "9dc0f8c174195b40ecbfb595593281056fe62f3083839a54562998ad3a46a788",
+        "location": "private review evidence; original result retained"
+      },
+      {
+        "retained_name": "presidio-public-numeric.json",
+        "size_bytes": 89856,
+        "sha256": "b6cd0837b23c04c309b2b2aadaa9cd535f45024ea817d20e00ada500b2b1071c",
+        "location": "private review evidence; original result retained"
+      },
+      {
+        "retained_name": "presidio-exact-dispositions.json",
+        "size_bytes": 619213,
+        "sha256": "25bbc86dff90c71fc3854c5d41c24365f02fa5411577a6ef073d6fdd9452fd6e",
+        "location": "private review evidence; original result retained"
+      },
+      {
+        "retained_name": "public-numeric-scan-selection.json",
+        "size_bytes": 35783,
+        "sha256": "08679620bcee1db3ae53e94d2b75a3e005628009e42d79e5da81aad111a739e6",
+        "location": "private review evidence; original result retained"
+      },
+      {
+        "retained_name": "review_exact_presidio.py",
+        "size_bytes": 10178,
+        "sha256": "8fb4f1c24cd73ca2368cb8dbb44af36c4f817a3c78a1dd9982fe9f3ac5d7e827",
+        "location": "private review evidence; original result retained"
+      }
+    ]
+  },
+  "adversarial_findings": [
+    {
+      "challenge": "The synthetic label may hide real subject axes or records.",
+      "actual_check": "Read the source generator and independently compare both complete feature/sample arrays; verify provider hashes and known schema.",
+      "result": "All axes are exactly generated and source values are invented; no cohort substitution identified."
+    },
+    {
+      "challenge": "Pattern hits could be actual personal identifiers or credentials rather than numeric coincidences.",
+      "actual_check": "Resolve each of five secret patterns to a known public Git identity and reproduce/dispose every one of the 882 original privacy spans in its exact typed source field.",
+      "result": "All reported candidates have exact source-supported nonidentifier explanations; raw failures and scanning limits remain."
+    },
+    {
+      "challenge": "A smaller release could conceal failed rows or reinterpret workflow success as acceptance.",
+      "actual_check": "Compare every selected projected field, all original provider hashes, original failure gzip bytes and decompressed full disposition bitmaps; bind later completion independently.",
+      "result": "No numerical field/decision change, filtering or failure loss; 761/20 criterion remains failed."
+    }
+  ],
+  "strongest_alternative_explanation": "A clean-looking selected report could conceal real rows, software outputs with inherited third-party content, credential-bearing traces, or omitted failures. Direct synthetic-generator/complete-axis proof, exact original ZIP/result identities, source-specific notices, declared projections and finite scanner dispositions support this selected publication; they do not support publishing the whole private archive by default.",
+  "attempted_falsification": {
+    "execution": "actual",
+    "checks": [
+      "Full selected original byte/hash comparison",
+      "Complete synthetic feature and sample array comparison",
+      "Exact JSON field difference comparison",
+      "Original failed-pair gzip equality",
+      "Original complete bitmap decompression equality",
+      "Five exact secret-hit source spans",
+      "All 882 privacy-hit source spans and original line/entity count equality",
+      "Manifest-embedded later completion equality"
+    ],
+    "unexecuted": [
+      "No new R/Rust fitting",
+      "No broad clinical-source access or person mapping",
+      "No further full privacy scan of the six oversized CSV files",
+      "No upload or remote publication read-back"
+    ]
+  },
+  "decision_impact": "Eligibility is accepted only for the exact 14 selected objects and the generated manifest/provenance through the established trusted route. Numerical, scientific and production holds remain unchanged; publication completion requires later actual delivery evidence.",
+  "review_document_validation": {
+    "scope": "Only the two independent-review Markdown files",
+    "earlier_invocation": {
+      "entrypoint": "markdownlint-cli2.mjs",
+      "exit_code": 0,
+      "interpretation": "Package import module only; this did not execute the CLI and is not lint evidence."
+    },
+    "actual_cli": {
+      "entrypoint": "markdownlint-cli2-bin.mjs",
+      "package_version": "0.23.2",
+      "markdownlint_version": "0.41.1",
+      "command": [
+        "node",
+        "pinned-markdownlint-cli2-bin.mjs",
+        "research/qualification/evidence-publication-2026-12-12/reviews/public-selection-independent.md",
+        "research/qualification/evidence-publication-2026-12-12/reviews/metadata-release-independent.md"
+      ]
+    },
+    "failure": {
+      "exit_code": 1,
+      "rule": "MD013",
+      "lines": [
+        36,
+        37,
+        39
+      ],
+      "lengths": [
+        95,
+        96,
+        92
+      ],
+      "only_affected_file": "research/qualification/evidence-publication-2026-12-12/reviews/public-selection-independent.md",
+      "log_sha256": "fbf80f1d6404c1753808c9dabc9986c4951d63ad0802b40b0c9559c4689e7a9a"
+    },
+    "repair": {
+      "three_table_rows_shortened": true,
+      "all_detailed_findings_preserved": true,
+      "metadata_review_markdown_unchanged": true,
+      "no_source_scientific_or_policy_changes": true
+    },
+    "final": {
+      "exit_code": 0,
+      "files_linted": 2,
+      "issues": 0,
+      "log_sha256": "13f099c9bae44dcabdb14c5762433bfdfd89a05312b9d8c1f8712845466d0298"
+    },
+    "previous_review_identities": [
+      {
+        "name": "public-selection-independent.json",
+        "size_bytes": 32790,
+        "sha256": "66b5eabd748374f40e4d069482928759a672b0b22637b30d6be5433a32166aff"
+      },
+      {
+        "name": "public-selection-independent.md",
+        "size_bytes": 6123,
+        "sha256": "2790615d95224249fc42d15231818044ffc3abef47eb0967429090e53e81ee92"
+      },
+      {
+        "name": "metadata-release-independent.json",
+        "size_bytes": 31127,
+        "sha256": "a5926bdaf7a243135c2e6eb7a1ed735bcc3236424257f566a774209eb4430c25"
+      },
+      {
+        "name": "metadata-release-independent.md",
+        "size_bytes": 4684,
+        "sha256": "b144a53270dad38f700f5d3c2a6e47b125d332ca957d72c2335bae114b64ee3c"
+      }
+    ]
+  }
+}

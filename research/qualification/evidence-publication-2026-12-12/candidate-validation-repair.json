@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "record_date": "2026-12-12",
+  "date_timezone": "Australia/Brisbane",
+  "status": "independent_repair_review_accepted_full_native_replay_pending",
+  "failed_attempt": {
+    "path": "research/qualification/evidence-publication-2026-12-12/candidate-verification-attempt-1.json",
+    "size_bytes": 21210,
+    "sha256": "81425096358fe40f8848f53e87a605bcfe7aafce60f445f0645a975d66b3ac63"
+  },
+  "actual_failed_checks": [
+    "harness-tests"
+  ],
+  "actual_total_checks": 44,
+  "candidate_native_commit_created": false,
+  "cause": "The pre-existing structural work-directory test asserted eight PIPELINE_WORK steps. The reviewed fixed synthetic-preservation step adds exactly one, so the unchanged test correctly reported9!=8.",
+  "repair": "Change only the expected count to nine and add an explanatory comment. Preserve the per-step exact runner-local binding assertion and the prohibition on GITHUB_ENV. The helper, workflow and both manifests are unchanged.",
+  "repaired_subject": {
+    "path": "scripts/tests/test_publisher_workdir.py",
+    "size_bytes": 1024,
+    "sha256": "24bd837afb9623f003e758b7bfadeba29f6339c75f63b99f9795fff56fdf8c68"
+  },
+  "targeted_command": [
+    "uv",
+    "run",
+    "--project",
+    "tools/hf-release",
+    "--frozen",
+    "--python",
+    "3.15.2",
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "scripts/tests",
+    "-p",
+    "test_publisher_workdir.py",
+    "-v"
+  ],
+  "targeted_exit_code": 0,
+  "targeted_tests": 1,
+  "remaining_gate": "Actual installed-hook full verification of the complete repaired candidate; no failed result is relabelled.",
+  "independent_review": {
+    "reviewer": "source_opportunities",
+    "exact_repaired_test_sha256": "24bd837afb9623f003e758b7bfadeba29f6339c75f63b99f9795fff56fdf8c68",
+    "observed_prior_steps_unchanged": 8,
+    "observed_new_steps": 1,
+    "exact_runner_local_binding_verified_for_all_steps": 9,
+    "github_env_absent": true,
+    "only_executable_test_change": "expected_count8_to9",
+    "actual_independent_tests": 1,
+    "actual_independent_exit_code": 0,
+    "decision": "accepted_no_binding_assertion_weakened"
+  }
+}

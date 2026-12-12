@@ -1,0 +1,727 @@
+{
+  "schema_version": 2,
+  "review_id": "evidence-publication-2026-12-12-metadata-release-independent",
+  "candidate_revision": {
+    "base_revision": "85c2ffd6813320e1e331358db0dfab1ea88cf8bb",
+    "state": "exact repaired metadata release, uncommitted at review",
+    "subjects": [
+      {
+        "path": "research/releases/2026-12-12-venomics-evidence-resolution/manifest.json",
+        "size_bytes": 35761,
+        "sha256": "770043d6684543a98a317574279b6bc80af7a123354b68e68319c6bffe6f6796"
+      },
+      {
+        "path": "research/releases/2026-12-12-venomics-evidence-resolution/NOTICE.md",
+        "size_bytes": 5475,
+        "sha256": "5b51f0e5ab5fbd2377a0a7580a0cc9905418bf94b4c1b067b2f21aa895274077"
+      },
+      {
+        "path": "research/releases/2026-12-12-venomics-evidence-resolution/dataset-card.md",
+        "size_bytes": 4632,
+        "sha256": "1d2d6b4864d512a1a688d0ea8ddb03841d83d4efbf1337298b62fb5f18628b4d"
+      },
+      {
+        "path": "research/releases/2026-12-12-venomics-evidence-resolution/packaging.json",
+        "size_bytes": 5561,
+        "sha256": "c01a5a8284cfaf92eec2eabae02832a43481ac96556a0f5eb491b40c0bec2313"
+      },
+      {
+        "path": "research/experiments/pipeline.json",
+        "size_bytes": 31772,
+        "sha256": "a6750bda47aee0d03b96e1992d52688f9efeb414faf2c7ac0381d1fcd05e52d5"
+      }
+    ]
+  },
+  "scope": "Independent review of new four-stream metadata selection, source-specific rights, new overview/notice, exact unchanged source bytes and append-only pipeline registration. It does not independently repeat original scientific qualification or assess separate publisher-code changes.",
+  "execution_mode": "Separate read-only agent context; direct Git blob/working-byte comparison and exact JSON/link-delta inspection. One reviewer applies the listed lenses; no independent human panel is implied.",
+  "reviewers": [
+    {
+      "id": "source_opportunities",
+      "roles": [
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "independence": "Did not author the new metadata release or its pipeline registration. Authored earlier T06 qualification and earlier integration/Morbakka reviews; those original scientific claims are not self-approved here. Their existing independent acceptance, including the separate venom_scope T06 review, is preserved and relied upon."
+    }
+  ],
+  "findings": [
+    {
+      "id": "META-01",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Exact source selection, exclusions and byte identities",
+      "evidence": [
+        "metadata-independent-checks.json",
+        "research/releases/2026-12-12-venomics-evidence-resolution/manifest.json",
+        "research/releases/2026-12-12-venomics-evidence-resolution/packaging.json"
+      ],
+      "observation": "All 45 selected source metadata files match their complete Git85c bytes. Their total is 654789 bytes. The six Git-linked exclusions exactly complete the 51-file source package: five replay/test code files and the unsent clarification draft. Their source byte counts, digests and Git blob IDs also match. Three new packaging objects bring the selection to 48 objects and 670457 bytes.",
+      "interpretation": "The manifest preserves accepted historical metadata rather than a rewritten or newly inferred source result. Excluded code is reproducible from exact Git links; no underlying source payload is selected.",
+      "recommended_action": "Preserve exact source identities, attribution and claim-specific holds; complete delivery through the existing trusted route.",
+      "status": "resolved"
+    },
+    {
+      "id": "META-02",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Underlying source rights and disclosure",
+      "evidence": [
+        "research/releases/2026-12-12-venomics-evidence-resolution/NOTICE.md",
+        "research/source-access-ethics.md",
+        "conductor/policy/current.md",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/source-index.json"
+      ],
+      "observation": "The NOTICE keeps Elsevier Bothrops supplements source-linked, distinguishes PRIDE terms, retains eAtlas/CSIRO conditions separately, distinguishes Nature article terms from NCBI/ENA/code policies, and retains Morbakka article terms. It selects project-authored aggregate qualification and review metadata, not source CSV/XLSX, narratives, source-code archives, article/figure/workbook bytes, full sequences or complete measurement tables.",
+      "interpretation": "The requested metadata preservation is supported without extending source licences or publishing original clinical/publisher records. Existing ethics and rights conditions remain source-specific.",
+      "recommended_action": "Preserve exact source identities, attribution and claim-specific holds; complete delivery through the existing trusted route.",
+      "status": "resolved"
+    },
+    {
+      "id": "META-03",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Scientific holds and source-versus-result meaning",
+      "evidence": [
+        "research/releases/2026-12-12-venomics-evidence-resolution/dataset-card.md",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/t06-independent.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/bothrops-independent.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/v01-independent.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/morbakka-independent.json"
+      ],
+      "observation": "The new card accurately reports accepted source qualification and explicit limits: Bothrops finite column qualification without a frozen N1/effect; V01 source keys without patient/event independence; T06 estimable Day7 without resolved measurement/QC/physical batch or a new response fit; Morbakka orientation resolution with annotation/reference/voucher/date contradictions retained.",
+      "interpretation": "Packaging does not admit a biological effect, endpoint, identity join, production backend or scientific consumer. Historical pending-at-review statements remain historical; final source acceptance is supported by the preserved independent reviews.",
+      "recommended_action": "Preserve exact source identities, attribution and claim-specific holds; complete delivery through the existing trusted route.",
+      "status": "resolved"
+    },
+    {
+      "id": "META-04",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Append-only registration and existing publisher contract",
+      "evidence": [
+        "metadata-independent-checks.json",
+        "research/experiments/pipeline.json",
+        "research/releases/2026-12-12-venomics-evidence-resolution/packaging.json"
+      ],
+      "observation": "The existing 39 input-release entries compare exactly equal to received main. Every other pipeline value is unchanged. The only appended entry is this release, mode publish, owner T09.hf_publication, with no consumer stages and the exact final manifest digest. Existing publisher.py and pipeline.py bytes match main.",
+      "interpretation": "This metadata registration adds a bounded preservation target. It changes no established source route, root dataset card, consumer or scientific admission. Separate root-owned publication-workflow work is outside this metadata review.",
+      "recommended_action": "Preserve exact source identities, attribution and claim-specific holds; complete delivery through the existing trusted route.",
+      "status": "resolved"
+    },
+    {
+      "id": "META-05",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Actual repository link failure and exact repair",
+      "evidence": [
+        "metadata-independent-checks.json",
+        "author-validation.json",
+        "contracts-current.log"
+      ],
+      "observation": "The repository contract check rejected six new release-relative qualification links. Only those six destinations in NOTICE/card now use immutable Git85c URLs. Reversing that exact mapping restores both previous documents byte-for-byte. All 45 source files and packaging.json are unchanged; only two selected object identities and the manifest pin changed. The failed log and previous author receipt remain retained.",
+      "interpretation": "The actual defect is resolved without modifying scientific text or history. Historical internal relative commands/links in unchanged receipts remain interpreted in their pinned Git checkout; the new navigation supplies that canonical context.",
+      "recommended_action": "Preserve exact source identities, attribution and claim-specific holds; complete delivery through the existing trusted route.",
+      "status": "resolved"
+    },
+    {
+      "id": "META-06",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Dry-run and delivery scope",
+      "evidence": [
+        "dry-run-link-repair.json",
+        "author-validation.json",
+        "metadata-independent-checks.json"
+      ],
+      "observation": "The final author dry-run on the current formatted manifest reports 48 selected objects plus generated manifest/provenance, 50 locally verified objects, zero remote objects, and exit 0. The actual Markdown CLI binary reports three files and zero issues after one whitespace-only card repair; the prior module-import exit0 was not lint evidence. Author plan parsing also succeeds. This review independently checked every current object identity and the exact formatting/pin delta.",
+      "interpretation": "Local preparation is accepted. The new publication candidate still requires actual integrated native/hosted receiving, trusted current-main upload and immutable complete Hub read-back. No remote completion is claimed here.",
+      "recommended_action": "Preserve exact source identities, attribution and claim-specific holds; complete delivery through the existing trusted route.",
+      "status": "resolved"
+    }
+  ],
+  "decision": {
+    "status": "accepted_for_exact_metadata_preservation",
+    "selected_objects": 48,
+    "selected_object_bytes": 670457,
+    "unchanged_source_metadata_objects": 45,
+    "unchanged_source_metadata_bytes": 654789,
+    "generated_publication_records": 2,
+    "required_repairs": [],
+    "scientific_execution_admitted": false,
+    "consumer_activation": false,
+    "upload_or_remote_receiving_claimed": false
+  },
+  "limitations": [
+    "This is a release-selection and disclosure review, not a new N0/N1 review, original-source admission, biological analysis or numerical backend acceptance.",
+    "The reviewer authored T06 source work. The separate existing T06 independent review supplies its scientific acceptance; this review checks exact preservation and the new release claims.",
+    "No underlying original clinical, publisher, sequence or assay payload was reacquired or inspected for new analysis. The selected files are exact already-received metadata.",
+    "Historical source receipts retain their observation-time statuses and relative commands/links. Reproduction uses the pinned Git source and linked code; unchanged historical receipts are not reformatted for a new filesystem location.",
+    "Author dry-run/plan/check receipts were inspected, while exact bytes and pipeline/link deltas were independently checked. This review does not label author execution as an independently rerun publisher command.",
+    "Separate publication-helper/workflow edits, integrated native and hosted gates, actual upload and immutable remote receiving remain root-owned."
+  ],
+  "evidence": {
+    "all_selected_source_metadata": [
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/README.md",
+        "sha256": "b23a237d568bd21a5fd58be7f341b7b72041f378eca4ad886d2dfe5c1ae150c0",
+        "bytes": 7549,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/bothrops/README.md",
+        "sha256": "7dff849a951f12f0bc8c0a12c7f6c5f494032d4b9253723c1976feec942ee712",
+        "bytes": 8937,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/bothrops/acquisition-attempts.json",
+        "sha256": "8e1e5614e92349a1c91846a6a326c3758cd2142c0cb6d6d3dd433cb23adf5499",
+        "bytes": 16272,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/bothrops/author-validation.json",
+        "sha256": "a385ac0081cc168ebb1cdaf9ef1fe3dbf1df8b420cdb0a5bd0a5ff97d4705a80",
+        "bytes": 2680,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/bothrops/biological-units.json",
+        "sha256": "8d0b79d38b75e414211ab17b2ddf4534b6d98690d9e9f97531ae2518794a56ab",
+        "bytes": 6049,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/bothrops/literature-search.json",
+        "sha256": "780438eb7ec9c045ab66d5aac362a8adb25c24c86a22bdea02671b95d1065ce7",
+        "bytes": 33759,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/bothrops/n0-n1-proposal.json",
+        "sha256": "f26bb1a6d8e884e1efd1de865dc16049411d8f2d5273278abb24dbde7ea7c3d9",
+        "bytes": 7184,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/bothrops/qualification.json",
+        "sha256": "092cc72ab757bc23678f13a596493f0a2e2e0f8b3f5eddb0bc29b1e5fe474b62",
+        "bytes": 5052,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/bothrops/repository-inventory.json",
+        "sha256": "94ccd8c6517ee767457a5e43a15245dc4344661dcc6499a16ef8462bea7fcb87",
+        "bytes": 1768,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/bothrops/source-qc.json",
+        "sha256": "b673061c25bc48a45d01439fe0b13eccd54ca3141c4c28a5cb2b92d0a319192b",
+        "bytes": 10492,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/bothrops/sources.json",
+        "sha256": "e5b1f7fcf87c87500d4e9ff0a18f25c8a2492b478d3f7e45241a42e27c0b6fbe",
+        "bytes": 8152,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/health-qualification.json",
+        "sha256": "1600b0f2ac21b6f05a82ea7947d6721877441375066202daaa89c6788badea7a",
+        "bytes": 5867,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/integration.json",
+        "sha256": "fd091a5ebb3b3ffafffcfe31f8354154ecec4d81e2a8a304942b2a365bd5bde4",
+        "bytes": 7230,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/README.md",
+        "sha256": "82298a444a998dc69b3ed27fa6455edbed8cb3d52e6c1f88dd88cde4ca4cf368",
+        "bytes": 8937,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/qualification.json",
+        "sha256": "f87106a19cc6f5f6d10e48e61442d3027a844d80a728275d8e88c948d2aa6780",
+        "bytes": 11510,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/reference-context.json",
+        "sha256": "7677cbf8c86f9f720a33942bb80160227d3e61e0501b4ac8fcc5b95ce68f1213",
+        "bytes": 12942,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/sequence-audit.json",
+        "sha256": "7d0845b6f2743e9304646275fea170fff7088ee73f9bc707052f103e3f9cdd31",
+        "bytes": 29044,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/sources.json",
+        "sha256": "836e542e133e830208bca82d359353151983c7b44d69eff1e17f38a998ef3c17",
+        "bytes": 17165,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/prior-package-receiving.json",
+        "sha256": "48ac2a4a130970f7712d5d1158af468131e721ea111e68d191bd417c68d41c6a",
+        "bytes": 31076,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/bothrops-independent.json",
+        "sha256": "2b441d440ac4f88450ccfa95c3242edcc898435530c78d33c1c8c3883a0cb133",
+        "bytes": 31727,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/bothrops-independent.md",
+        "sha256": "c140a6dde8cf4efc224dca1d7af1d73176e4ad6e7000b919918ab31c2a8e4010",
+        "bytes": 9481,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/integration.json",
+        "sha256": "f8276c704fe383bca5a0c99e3460a7ad2636ca179e44bf73f5d60d2f4c6cd4ec",
+        "bytes": 69487,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/integration.md",
+        "sha256": "29d3de2e44f592d39d2cd72d9076ae71452238c561f1afb79916b3291f297d72",
+        "bytes": 8923,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/morbakka-independent.json",
+        "sha256": "0d40127ad17004573cfb60044d41840257364ab66abef16e79cfdc0be98d2f13",
+        "bytes": 23113,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/morbakka-independent.md",
+        "sha256": "b7dac9783f59f2e7a10906a9bd393dec2df5f804128ea381000432488399c41a",
+        "bytes": 5146,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/prior-publication-receiving.json",
+        "sha256": "4d943dcb6b5f1ed267449c24274eafdd10f8dbbcddcf40c271e2e957a2b5c65e",
+        "bytes": 7591,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/t06-independent.json",
+        "sha256": "7aae2f207e9121ba4afcba4849baa08adf57f0e7be059d5ea11423131e4cc955",
+        "bytes": 43868,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/t06-independent.md",
+        "sha256": "c003efa212d625670c75686809d6f6d59b1474727e863cbac40d9497d6523530",
+        "bytes": 9078,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/v01-independent.json",
+        "sha256": "9202589edd6fb41ee399fc08ff7f8ce67d12b79d0c5a62f7c7ea8723c8219f16",
+        "bytes": 27400,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/v01-independent.md",
+        "sha256": "0dfad9a6fd3b83207c4e538c7c494db55e217173dcdc08fe6eb8ab4b0300993c",
+        "bytes": 7687,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/source-index.json",
+        "sha256": "81c5ee3a57513e878454452643769a4c0ce0083f171f93ec4668957d504b4451",
+        "bytes": 11551,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/t06/README.md",
+        "sha256": "c19770ad96f09f59db3650d7048b27a0afe5b5a0ea049a61d609723ee2d3029d",
+        "bytes": 10281,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/t06/acquisition.json",
+        "sha256": "2d0731e897a995b44db7564af4b6ae0e00486d4ada5f01482f2c60c20a1fb669",
+        "bytes": 16101,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/t06/prospective-protocol.md",
+        "sha256": "34e0423b0dd492ac418f40b7ef86ec8562e28c37fd70989530902d29be5b4923",
+        "bytes": 10169,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/t06/qualification.json",
+        "sha256": "13cd8032383e31599c50c937560805b6d4b0f8203fae5141e2ae861e83e1487b",
+        "bytes": 21165,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/t06/searches.json",
+        "sha256": "dde8e6097c779cbb503098541943d79db9bcef7917de971e8dcb5652cde552ef",
+        "bytes": 38207,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/t06/sources.json",
+        "sha256": "c33c2fc8387656a3af5eadb3d59a08808803c8a105d14fe5fd4f3eb873dbd5b6",
+        "bytes": 9963,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/v01/README.md",
+        "sha256": "31324ec29eaf2c7791ade7d32ca55767565934dee6979c51f8c59aa29e8cc214",
+        "bytes": 5297,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/v01/execution.json",
+        "sha256": "1cbad94e197f6f2c39fe2864a50ad43e4deb546c5d3438d4c4e899f997d78ffb",
+        "bytes": 3577,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/v01/linkage-protocol-amendment-1.json",
+        "sha256": "19a9f0da6463c2313156ff46309a2ae3a8a9323a1e91d4c5d510d90c2c8b7a51",
+        "bytes": 4429,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/v01/linkage-protocol.json",
+        "sha256": "8bab9dfa1cef99f5100dcb921c3c5c5c0d736f15b5f72ef7cc1338b1c8a601f2",
+        "bytes": 3410,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/v01/qualification.json",
+        "sha256": "ce73a5d6466592772da21cd014b6320d8befae6746e15824992927949b97363a",
+        "bytes": 12054,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/v01/source-recovery.json",
+        "sha256": "2081907292d71d10ae943e7f8e837681582eb5a87873fbb5a63a718c473f0c7c",
+        "bytes": 11966,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/v01/unit-mapping.json",
+        "sha256": "ea1c3e436abddbd7f3e49c04ff9fa14f101032ba0153ad1ead8c853c85d4960f",
+        "bytes": 1730,
+        "matches_main": true
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/verification-baseline.json",
+        "sha256": "399da9b0a7c418efa1bef06d87934b8ff04ba18331eb7998677c0e0d42d5ebb0",
+        "bytes": 19723,
+        "matches_main": true
+      },
+      {
+        "path": "research/releases/2026-12-12-venomics-evidence-resolution/NOTICE.md",
+        "sha256": "5b51f0e5ab5fbd2377a0a7580a0cc9905418bf94b4c1b067b2f21aa895274077",
+        "bytes": 5475,
+        "matches_main": false
+      },
+      {
+        "path": "research/releases/2026-12-12-venomics-evidence-resolution/dataset-card.md",
+        "sha256": "1d2d6b4864d512a1a688d0ea8ddb03841d83d4efbf1337298b62fb5f18628b4d",
+        "bytes": 4632,
+        "matches_main": false
+      },
+      {
+        "path": "research/releases/2026-12-12-venomics-evidence-resolution/packaging.json",
+        "sha256": "c01a5a8284cfaf92eec2eabae02832a43481ac96556a0f5eb491b40c0bec2313",
+        "bytes": 5561,
+        "matches_main": false
+      }
+    ],
+    "excluded_exact_git_paths": [
+      "research/qualification/venomics-evidence-resolution-2026-12-12/bothrops/qualify.py",
+      "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/audit.py",
+      "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/test_audit.py",
+      "research/qualification/venomics-evidence-resolution-2026-12-12/source-clarification-drafts.md",
+      "research/qualification/venomics-evidence-resolution-2026-12-12/t06/qualify.py",
+      "research/qualification/venomics-evidence-resolution-2026-12-12/v01/qualify.py"
+    ],
+    "source_package_files": 51,
+    "source_package_bytes": 727926,
+    "pipeline_prior_entries": 39,
+    "pipeline_added": {
+      "id": "2026-12-12-venomics-evidence-resolution",
+      "manifest": "research/releases/2026-12-12-venomics-evidence-resolution/manifest.json",
+      "manifest_sha256": "770043d6684543a98a317574279b6bc80af7a123354b68e68319c6bffe6f6796",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    "pipeline_other_values_unchanged": true,
+    "historical_publisher_tools_unchanged": {
+      "tools/hf-release/publisher.py": true,
+      "tools/hf-release/pipeline.py": true
+    },
+    "link_repair": {
+      "actual_failed_contract_log_sha256": "3b1a753f241241c2d6edd306ce479aaf06efb891122bfdbbc61d14aa07706420",
+      "six_exact_destination_changes_only": true,
+      "inverse_mapping_restores_prior_notice_and_card": true,
+      "historical_45_source_files_unchanged": true,
+      "packaging_unchanged": true,
+      "only_two_selected_metadata_identities_changed": [
+        "research/releases/2026-12-12-venomics-evidence-resolution/NOTICE.md",
+        "research/releases/2026-12-12-venomics-evidence-resolution/dataset-card.md"
+      ],
+      "final_author_validation_sha256": "e682e1a06e8ff6403a1c0d1212c552931f64b324b5e3e25fb828fe7051674790"
+    },
+    "retained_review_records": [
+      {
+        "retained_name": "metadata-independent-checks-before-final-format.json",
+        "size_bytes": 14052,
+        "sha256": "794cb562faae6050d83f9c7a14af036360f523a2a5ac4a7ba8712a9d6c30a1df"
+      },
+      {
+        "retained_name": "metadata-independent-checks-before-link-repair.json",
+        "size_bytes": 13402,
+        "sha256": "49493ade3842ab6a5be8038b4fa372007ddd3c794f60947c8123c69eab285d0a"
+      },
+      {
+        "retained_name": "author-validation-before-final-format.json",
+        "size_bytes": 20955,
+        "sha256": "e682e1a06e8ff6403a1c0d1212c552931f64b324b5e3e25fb828fe7051674790"
+      },
+      {
+        "retained_name": "dry-run-link-repair.json",
+        "size_bytes": 13665,
+        "sha256": "a02c5b42002bd9ef956c63a83398614b47b909a3d87e186c3709ce9c695bb92e"
+      },
+      {
+        "retained_name": "contracts-current.log",
+        "size_bytes": 617,
+        "sha256": "3b1a753f241241c2d6edd306ce479aaf06efb891122bfdbbc61d14aa07706420"
+      },
+      {
+        "retained_name": "metadata-independent-checks.json",
+        "size_bytes": 16166,
+        "sha256": "474bbb5bdd57c5119ba782bbd18a48756377e467b250a54cd28bbfc4327dc67b"
+      },
+      {
+        "retained_name": "author-validation.json",
+        "size_bytes": 24500,
+        "sha256": "8e8f1d5893b00414c26708f09e17a4c4cbd9293e7b0383bf37902d31255c050c"
+      },
+      {
+        "retained_name": "dry-run-markdown-repair.json",
+        "size_bytes": 13665,
+        "sha256": "704f82dc0f81c16294ad721058d1e36c3062f623769e8afbd645910108ea72d6"
+      }
+    ],
+    "prior_author_receipt_sha256": "083623be9de05fed25b4ec36f49a5c194b2c4796209d01b637f7df0f6889a971",
+    "author_first_reporting_wrapper_failure": {
+      "command_scope": "First staged read_plan reporting harness",
+      "exit_code": 1,
+      "exception": "AttributeError: Release object has no attribute identity",
+      "interpretation": "The existing read_plan call returned successfully, then the author reporting harness used the wrong attribute. The report used manifest.release_id on retry; the installed check uses the actual Release.id field. No candidate source or acceptance rule changed."
+    },
+    "author_final_dry_run": {
+      "exit_code": 0,
+      "status": "dry_run_verified",
+      "selected_objects": 48,
+      "locally_verified_with_generated": 50,
+      "remotely_verified": 0,
+      "receipt_sha256": "704f82dc0f81c16294ad721058d1e36c3062f623769e8afbd645910108ea72d6"
+    }
+  },
+  "adversarial_findings": [
+    {
+      "challenge": "Metadata may conceal copied source workbooks or individual clinical records.",
+      "actual_check": "Enumerate the complete source package; compare every selected and excluded file to exact Git85c identities; inspect new scope/rights statements and the existing source/review boundaries.",
+      "result": "The 45 selected source files are unchanged project metadata; source payload exclusions remain explicit and no new original data is introduced."
+    },
+    {
+      "challenge": "A metadata mirror may silently expand licences or transform held proposals into accepted science.",
+      "actual_check": "Compare the new card and NOTICE to all four source qualification boundaries and separate prior reviews.",
+      "result": "Source-specific rights and every claim-specific scientific hold remain; no consumer or result admission appears."
+    },
+    {
+      "challenge": "Publication registration might change an existing source or executable consumer.",
+      "actual_check": "Compare all JSON values against main, including ordered prior entries, and pin existing publisher tool bytes.",
+      "result": "Exactly one appended no-consumer publish entry; all prior values unchanged."
+    },
+    {
+      "challenge": "Link repair could change substantive source meaning or hide the failed check.",
+      "actual_check": "Reverse only the six immutable destination replacements and compare complete previous notice/card bytes; compare all affected manifest records.",
+      "result": "Only six new link destinations and corresponding object/pin identities changed; failed log and previous receipt retained."
+    }
+  ],
+  "strongest_alternative_explanation": "The release could appear harmless because its underlying files were already public, while new packaging silently widens licences, rewrites historical claims, excludes inconvenient failures or activates a consumer. Complete source selection/exclusion accounting, all-object byte checks, source-specific notices, preserved failed/held outcomes and an exact append-only registration falsify that explanation within this bounded release.",
+  "attempted_falsification": {
+    "execution": "actual",
+    "checks": [
+      "45 complete source file byte comparisons to received Git",
+      "Six excluded byte/digest/Git-blob comparisons",
+      "48 object size/SHA comparisons",
+      "Complete prior39 pipeline entry and other-value comparison",
+      "Existing publisher and pipeline source equality",
+      "Six-link inverse transformation and manifest delta comparison",
+      "Four-stream claim/rights cross-review against retained independent reviews"
+    ],
+    "unexecuted": [
+      "No fresh biological analysis",
+      "No original clinical data access",
+      "No independent re-run of author publisher dry-run",
+      "No remote upload or immutable read-back"
+    ]
+  },
+  "decision_impact": "Accept the exact metadata preservation release and its one appended no-consumer registration. No original source, scientific, numerical, production or delivery condition is waived.",
+  "review_document_validation": {
+    "scope": "Only the two independent-review Markdown files",
+    "earlier_invocation": {
+      "entrypoint": "markdownlint-cli2.mjs",
+      "exit_code": 0,
+      "interpretation": "Package import module only; this did not execute the CLI and is not lint evidence."
+    },
+    "actual_cli": {
+      "entrypoint": "markdownlint-cli2-bin.mjs",
+      "package_version": "0.23.2",
+      "markdownlint_version": "0.41.1",
+      "command": [
+        "node",
+        "pinned-markdownlint-cli2-bin.mjs",
+        "research/qualification/evidence-publication-2026-12-12/reviews/public-selection-independent.md",
+        "research/qualification/evidence-publication-2026-12-12/reviews/metadata-release-independent.md"
+      ]
+    },
+    "failure": {
+      "exit_code": 1,
+      "rule": "MD013",
+      "lines": [
+        36,
+        37,
+        39
+      ],
+      "lengths": [
+        95,
+        96,
+        92
+      ],
+      "only_affected_file": "research/qualification/evidence-publication-2026-12-12/reviews/public-selection-independent.md",
+      "log_sha256": "fbf80f1d6404c1753808c9dabc9986c4951d63ad0802b40b0c9559c4689e7a9a"
+    },
+    "repair": {
+      "three_table_rows_shortened": true,
+      "all_detailed_findings_preserved": true,
+      "metadata_review_markdown_unchanged": true,
+      "no_source_scientific_or_policy_changes": true
+    },
+    "final": {
+      "exit_code": 0,
+      "files_linted": 2,
+      "issues": 0,
+      "log_sha256": "13f099c9bae44dcabdb14c5762433bfdfd89a05312b9d8c1f8712845466d0298"
+    },
+    "previous_review_identities": [
+      {
+        "name": "public-selection-independent.json",
+        "size_bytes": 32790,
+        "sha256": "66b5eabd748374f40e4d069482928759a672b0b22637b30d6be5433a32166aff"
+      },
+      {
+        "name": "public-selection-independent.md",
+        "size_bytes": 6123,
+        "sha256": "2790615d95224249fc42d15231818044ffc3abef47eb0967429090e53e81ee92"
+      },
+      {
+        "name": "metadata-release-independent.json",
+        "size_bytes": 31127,
+        "sha256": "a5926bdaf7a243135c2e6eb7a1ed735bcc3236424257f566a774209eb4430c25"
+      },
+      {
+        "name": "metadata-release-independent.md",
+        "size_bytes": 4684,
+        "sha256": "b144a53270dad38f700f5d3c2a6e47b125d332ca957d72c2335bae114b64ee3c"
+      }
+    ]
+  },
+  "metadata_format_amendment": {
+    "reason": "Actual Markdown CLI correction found one MD013 in the new card after a previous module-import-only invocation.",
+    "previous_review": {
+      "path": "metadata-release-independent.json",
+      "size_bytes": 33456,
+      "sha256": "e3aecf67877e93e71a91905bbfa93aeaf6d3260398627d2b0c22e56e9e5fbb7c"
+    },
+    "previous_markdown": {
+      "path": "metadata-release-independent.md",
+      "size_bytes": 4684,
+      "sha256": "b144a53270dad38f700f5d3c2a6e47b125d332ca957d72c2335bae114b64ee3c"
+    },
+    "previous_root_subjects": [
+      {
+        "path": "research/releases/2026-12-12-venomics-evidence-resolution/manifest.json",
+        "size_bytes": 35761,
+        "sha256": "2834ab71836f7df56453bb2bd740fcf781c4cc0f6e10064646573d5888dad30b"
+      },
+      {
+        "path": "research/releases/2026-12-12-venomics-evidence-resolution/NOTICE.md",
+        "size_bytes": 5475,
+        "sha256": "5b51f0e5ab5fbd2377a0a7580a0cc9905418bf94b4c1b067b2f21aa895274077"
+      },
+      {
+        "path": "research/releases/2026-12-12-venomics-evidence-resolution/dataset-card.md",
+        "size_bytes": 4632,
+        "sha256": "362aab4dce2f4386b3619862c3c42024832838752f599f0db80b71e3e0d538f7"
+      },
+      {
+        "path": "research/releases/2026-12-12-venomics-evidence-resolution/packaging.json",
+        "size_bytes": 5561,
+        "sha256": "c01a5a8284cfaf92eec2eabae02832a43481ac96556a0f5eb491b40c0bec2313"
+      },
+      {
+        "path": "research/experiments/pipeline.json",
+        "size_bytes": 31772,
+        "sha256": "d6b873fcf2ff986b792669d64ad1fde91ce59c86c6f7e45ebedee3c01d01c30e"
+      }
+    ],
+    "actual_author_failure_and_repair": {
+      "initial_nonqualifying_command": "node .../markdownlint-cli2/markdownlint-cli2.mjs",
+      "initial_exit_code": 0,
+      "meaning": "Module import only; no Markdown files were linted. This observation is not a qualifying Markdown pass.",
+      "first_actual_cli_command": "node .../markdownlint-cli2/markdownlint-cli2-bin.mjs NOTICE.md dataset-card.md synthetic-publisher-independent.md",
+      "first_actual_exit_code": 1,
+      "first_actual_version": "markdownlint-cli2 0.23.2; markdownlint 0.41.1",
+      "first_actual_outcome": "Linting 3 files; one MD013 issue: dataset-card.md line 13 expected 80 actual 213. Other two files had no issues.",
+      "observed_tool_chunk": "7a62eb",
+      "repair": "Wrap the package-overview link onto its own line in the owned dataset card only. Exact whitespace-collapsed text is unchanged.",
+      "source_science_or_notice_changes": false,
+      "prior_author_receipt_sha256": "e682e1a06e8ff6403a1c0d1212c552931f64b324b5e3e25fb828fe7051674790",
+      "prior_synthetic_review_sha256": "d0248add9433815e0ed704e5b5aa396f731afdf44a0f28e21ff935f20f52b44b",
+      "actual_final_cli_exit_code": 0,
+      "actual_final_cli_output": "markdownlint-cli2 v0.23.2 (markdownlint v0.41.1); Linting: 3 files; Summary: 0 issues in 0 files",
+      "actual_final_tool_chunk": "a21d38",
+      "notice_and_all_45_source_objects_unchanged": true,
+      "only_card_whitespace_and_manifest_pipeline_hashes_changed": true
+    },
+    "independent_checks": [
+      "Exact whitespace-token equality of old/new card",
+      "Only one manifest object digest changed; object size/count and all45originals unchanged",
+      "Only appended manifest digest changed in pipeline",
+      "All48 current object size/digest identities verified"
+    ],
+    "reviewer_wrapper_attempt": "First amendment wrapper had a syntax error before execution and changed no file; corrected wrapper completed the checks and binding below.",
+    "decision_unchanged": true,
+    "current_author_receipt_sha256": "8e8f1d5893b00414c26708f09e17a4c4cbd9293e7b0383bf37902d31255c050c"
+  }
+}

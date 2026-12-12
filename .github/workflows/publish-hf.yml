@@ -357,6 +357,19 @@ jobs:
           finally:
               pub.write_receipt(receipt_path, receipt)
           PY
+      - name: Preserve exact synthetic replay artifacts using existing publisher
+        if: always() && steps.environment.outcome == 'success' && steps.inputs.outcome == 'success'
+        env:
+          PIPELINE_WORK: ${{ runner.temp }}/atlas-pipeline
+          HF_OIDC_RESOURCE: datasets/edithatogo/rare-omics-atlas
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: tools/hf-release
+        shell: bash
+        run: >-
+          uv run --project tools/hf-release --frozen python scripts/publish_limma_replay_evidence.py
+          --source-revision "$SOURCE_REVISION"
+          --work "$PIPELINE_WORK/limma-replay-evidence"
+          --receipt "$PIPELINE_WORK/receipts/limma-replay-publication.json"
       - name: Preserve pipeline evidence and allowlisted outputs
         if: always() && steps.gate.outcome == 'success'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2

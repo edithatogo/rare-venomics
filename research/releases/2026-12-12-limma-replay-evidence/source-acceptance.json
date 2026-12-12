@@ -1,0 +1,348 @@
+{
+  "actual_execution": {
+    "config": {
+      "bytes": 822,
+      "sha256": "75786f70de451ad19e06ae47d0605965d0d3f186f504a4dffd01f58272d2fe9a"
+    },
+    "elapsed_seconds_by_family": {
+      "18": 9.364841930000694,
+      "22": 10.007921222000732
+    },
+    "exit_code": 0,
+    "log": {
+      "bytes": 855,
+      "sha256": "c9763ac62f0ff69c5efaccd6bd750ebe3b80088b30d61bd7ef0d385d85a3b261"
+    },
+    "peak_rss_bytes_linux": 72962048,
+    "python": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]",
+    "receiver": {
+      "bytes": 34102,
+      "sha256": "905dd925bdda46a85315ef0ae30f1e1ae2779047a0300cf0a0d7596f9e993038"
+    },
+    "summary": {
+      "bytes": 32327,
+      "sha256": "82f85ddd61ec2dba12d1d1d4e85f6b233f5db4c90d70a15ffd69c0f461543398"
+    }
+  },
+  "date_timezone": "Australia/Brisbane",
+  "decision": {
+    "complete_artifact_receiving": true,
+    "independent_provider_and_checkout_binding": true,
+    "keep_draft": true,
+    "numerical_compatibility_accepted": false,
+    "production_accepted": false,
+    "scientific_admission": false
+  },
+  "families": {
+    "18": {
+      "all_field_failure_counts": {
+        "adj_p_value": 0,
+        "ci_lower": 0,
+        "ci_upper": 0,
+        "df_residual": 0,
+        "df_total": 0,
+        "estimate": 0,
+        "moderated_se": 0,
+        "ordinary_se": 0,
+        "p_value": 0,
+        "s2_post": 0,
+        "stdev_unscaled": 0,
+        "t": 20
+      },
+      "changed_binary64_values_among_retained_failed_rows": {
+        "R_estimate": 19,
+        "R_t": 19,
+        "rust_estimate": 0,
+        "rust_t": 0
+      },
+      "checkout_log": {
+        "bytes": 65812,
+        "sha256": "b1d3b8dc61e8ab4cc97c284360e8c54be9d26ca55a1036c3cf41c4f887aca947"
+      },
+      "complete_family_max_absolute_deltas": {
+        "adj_p_value": 1.4193091146808001e-12,
+        "ci_lower": 2.4857893521357255e-13,
+        "ci_upper": 2.487038353038429e-13,
+        "df_residual": 0.0,
+        "df_total": 1.4210854715202004e-14,
+        "estimate": 5.773159728050814e-15,
+        "moderated_se": 1.149150219426076e-13,
+        "ordinary_se": 7.216449660063518e-16,
+        "p_value": 1.2449485886634193e-12,
+        "s2_post": 3.2057689836051395e-14,
+        "stdev_unscaled": 4.440892098500626e-16,
+        "t": 6.973266408749623e-11
+      },
+      "complete_feature_family": 408966,
+      "complete_numeric_comparisons": 4907592,
+      "failed_feature_set": {
+        "count": 20,
+        "current_only": 0,
+        "full_field_bitmap_agrees": true,
+        "identical_to_previous": true,
+        "previous_only": 0,
+        "sha256_of_sorted_newline_terminated_ids": "d02b4fee62dbc3470499ed97d0b2ed5d586061a8af5bfb76628eb5f2bd3d2d0e"
+      },
+      "failed_t_only_absolute_deltas": {
+        "maximum": 1.6232185159941776e-15,
+        "median": 4.089942801167954e-16,
+        "minimum": 8.712120085787559e-17
+      },
+      "original_versus_current_file_identities": {
+        "fixture/contrasts.csv": {
+          "current_sha256": "e15a02334fcee5a6daaa35f1d63acd4078c6a45e4905cbcf46220f9861b40c82",
+          "equal": true,
+          "previous_sha256": "e15a02334fcee5a6daaa35f1d63acd4078c6a45e4905cbcf46220f9861b40c82"
+        },
+        "fixture/design.csv": {
+          "current_sha256": "d12dc73348636d0ce96989db180b22778b336c06b0f1e4bd195704bb7c2c2361",
+          "equal": true,
+          "previous_sha256": "d12dc73348636d0ce96989db180b22778b336c06b0f1e4bd195704bb7c2c2361"
+        },
+        "fixture/input_log2.csv": {
+          "current_sha256": "66eea7fcf0bcd29d740aedf84ae9e4a08bc7c2020d547ef3fbe7b72f2883de68",
+          "equal": true,
+          "previous_sha256": "66eea7fcf0bcd29d740aedf84ae9e4a08bc7c2020d547ef3fbe7b72f2883de68"
+        },
+        "fixture/oracle.csv": {
+          "current_sha256": "5f043cbea310ec6e8b3a374ef1bc38d3809331d315a8696dd80a60a75081042a",
+          "equal": false,
+          "previous_sha256": "54a0fb2ddabf0dc41da09b646e0037a12bda495a99268d1279cbd494d563f11a"
+        },
+        "received/estimates.csv": {
+          "current_sha256": "d65fe344dade99b45fbd170903680f0ee38b372cf80a8270594cc4e488bb4a83",
+          "equal": true,
+          "previous_sha256": "d65fe344dade99b45fbd170903680f0ee38b372cf80a8270594cc4e488bb4a83"
+        },
+        "received/metadata.json": {
+          "current_sha256": "af32e011cb6a9d9ac77a7346e1637c03cb2671389ff605c4b13654565a53806d",
+          "equal": true,
+          "previous_sha256": "af32e011cb6a9d9ac77a7346e1637c03cb2671389ff605c4b13654565a53806d"
+        }
+      },
+      "provider_job_id": 150503049501,
+      "runtime_sidecars": {
+        "container.txt": {
+          "boundary": "Exact retained runtime sidecar identity; does not independently identify CPU dispatch",
+          "current": {
+            "bytes": 181,
+            "sha256": "bca9eed95c9ca5e323129f7cf6b7047f333e146542391648f12cc802740977e1"
+          },
+          "identical_to_previous": true,
+          "previous": {
+            "bytes": 181,
+            "sha256": "bca9eed95c9ca5e323129f7cf6b7047f333e146542391648f12cc802740977e1"
+          }
+        },
+        "rust-version.txt": {
+          "boundary": "Exact retained runtime sidecar identity; does not independently identify CPU dispatch",
+          "current": {
+            "bytes": 196,
+            "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+          },
+          "identical_to_previous": true,
+          "previous": {
+            "bytes": 196,
+            "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+          }
+        },
+        "session-info.txt": {
+          "boundary": "Exact retained runtime sidecar identity; does not independently identify CPU dispatch",
+          "current": {
+            "bytes": 916,
+            "sha256": "858a594b45959f71c7786fe136e812f5af26ffb1baaccd0e2d9ee4edd7a3f65f"
+          },
+          "identical_to_previous": true,
+          "previous": {
+            "bytes": 916,
+            "sha256": "858a594b45959f71c7786fe136e812f5af26ffb1baaccd0e2d9ee4edd7a3f65f"
+          }
+        }
+      },
+      "zero_census_reconciliation": {
+        "method": "Current complete-output failed-ID set equals the prior failed-ID set exactly; the hash-bound previous exact-rational full-family audit established membership for every such ID; all current full input CSV hashes equal the originals.",
+        "new_failed_features_in_that_census": 20,
+        "new_model_fitting_or_projection_performed": false,
+        "retained_complete_census_axis_sha256": "d02b4fee62dbc3470499ed97d0b2ed5d586061a8af5bfb76628eb5f2bd3d2d0e",
+        "retained_complete_census_count": 20,
+        "source_reported_zero_flags_agree": true,
+        "zero_census_features_passing_current_t_rule": 0
+      }
+    },
+    "22": {
+      "all_field_failure_counts": {
+        "adj_p_value": 0,
+        "ci_lower": 0,
+        "ci_upper": 0,
+        "df_residual": 0,
+        "df_total": 0,
+        "estimate": 0,
+        "moderated_se": 0,
+        "ordinary_se": 0,
+        "p_value": 0,
+        "s2_post": 0,
+        "stdev_unscaled": 0,
+        "t": 761
+      },
+      "changed_binary64_values_among_retained_failed_rows": {
+        "R_estimate": 0,
+        "R_t": 0,
+        "rust_estimate": 0,
+        "rust_t": 0
+      },
+      "checkout_log": {
+        "bytes": 65576,
+        "sha256": "e68d05b99c41b3d928ee3dd4ad9ed6f3adced143fd4b2096af16f12ea4c90d59"
+      },
+      "complete_family_max_absolute_deltas": {
+        "adj_p_value": 4.664602037962595e-13,
+        "ci_lower": 6.550315845288424e-14,
+        "ci_upper": 6.522560269672795e-14,
+        "df_residual": 0.0,
+        "df_total": 1.4210854715202004e-14,
+        "estimate": 5.551115123125783e-15,
+        "moderated_se": 3.064909437355823e-14,
+        "ordinary_se": 6.106226635438361e-16,
+        "p_value": 4.065636716177323e-13,
+        "s2_post": 9.547918011776346e-15,
+        "stdev_unscaled": 2.7755575615628914e-16,
+        "t": 2.842881485776161e-11
+      },
+      "complete_feature_family": 408966,
+      "complete_numeric_comparisons": 4907592,
+      "failed_feature_set": {
+        "count": 761,
+        "current_only": 0,
+        "full_field_bitmap_agrees": true,
+        "identical_to_previous": true,
+        "previous_only": 0,
+        "sha256_of_sorted_newline_terminated_ids": "f8b49aaa9c729d95485d0beeac37ee0576ed2301e6448bff047908e018005195"
+      },
+      "failed_t_only_absolute_deltas": {
+        "maximum": 4.244972074749527e-15,
+        "median": 4.0977716285431435e-16,
+        "minimum": 6.394723675157639e-18
+      },
+      "original_versus_current_file_identities": {
+        "fixture/contrasts.csv": {
+          "current_sha256": "4762e8c89ead5ca5d1820345efbef9ffe929614e41f0c39218e2f2af5de3b371",
+          "equal": true,
+          "previous_sha256": "4762e8c89ead5ca5d1820345efbef9ffe929614e41f0c39218e2f2af5de3b371"
+        },
+        "fixture/design.csv": {
+          "current_sha256": "0a03ed7f1918fdb73a8f80d973da3db9b43fea3c93e8e78cd5408efbcdef4789",
+          "equal": true,
+          "previous_sha256": "0a03ed7f1918fdb73a8f80d973da3db9b43fea3c93e8e78cd5408efbcdef4789"
+        },
+        "fixture/input_log2.csv": {
+          "current_sha256": "7abdf6cdc5e626892ee57f5f510325d27450d2efa6eeb00c31b1d381a699ba02",
+          "equal": true,
+          "previous_sha256": "7abdf6cdc5e626892ee57f5f510325d27450d2efa6eeb00c31b1d381a699ba02"
+        },
+        "fixture/oracle.csv": {
+          "current_sha256": "a825b2946e24a9b8a696f91248be9e21a84518f2e0bbe3f5c5a9a9e587f7da81",
+          "equal": true,
+          "previous_sha256": "a825b2946e24a9b8a696f91248be9e21a84518f2e0bbe3f5c5a9a9e587f7da81"
+        },
+        "received/estimates.csv": {
+          "current_sha256": "3e9a7c6d91decfd357247109b7878093b67550147dfcabd7b5490290aefa7f95",
+          "equal": true,
+          "previous_sha256": "3e9a7c6d91decfd357247109b7878093b67550147dfcabd7b5490290aefa7f95"
+        },
+        "received/metadata.json": {
+          "current_sha256": "0c56607aba956769a5593e9c8233f927385475fb8c2adade9d568a9ee3793f67",
+          "equal": true,
+          "previous_sha256": "0c56607aba956769a5593e9c8233f927385475fb8c2adade9d568a9ee3793f67"
+        }
+      },
+      "provider_job_id": 150503049465,
+      "runtime_sidecars": {
+        "container.txt": {
+          "boundary": "Exact retained runtime sidecar identity; does not independently identify CPU dispatch",
+          "current": {
+            "bytes": 181,
+            "sha256": "bca9eed95c9ca5e323129f7cf6b7047f333e146542391648f12cc802740977e1"
+          },
+          "identical_to_previous": true,
+          "previous": {
+            "bytes": 181,
+            "sha256": "bca9eed95c9ca5e323129f7cf6b7047f333e146542391648f12cc802740977e1"
+          }
+        },
+        "rust-version.txt": {
+          "boundary": "Exact retained runtime sidecar identity; does not independently identify CPU dispatch",
+          "current": {
+            "bytes": 196,
+            "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+          },
+          "identical_to_previous": true,
+          "previous": {
+            "bytes": 196,
+            "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+          }
+        },
+        "session-info.txt": {
+          "boundary": "Exact retained runtime sidecar identity; does not independently identify CPU dispatch",
+          "current": {
+            "bytes": 916,
+            "sha256": "858a594b45959f71c7786fe136e812f5af26ffb1baaccd0e2d9ee4edd7a3f65f"
+          },
+          "identical_to_previous": true,
+          "previous": {
+            "bytes": 916,
+            "sha256": "858a594b45959f71c7786fe136e812f5af26ffb1baaccd0e2d9ee4edd7a3f65f"
+          }
+        }
+      },
+      "zero_census_reconciliation": {
+        "method": "Current complete-output failed-ID set equals the prior failed-ID set exactly; the hash-bound previous exact-rational full-family audit established membership for every such ID; all current full input CSV hashes equal the originals.",
+        "new_failed_features_in_that_census": 761,
+        "new_model_fitting_or_projection_performed": false,
+        "retained_complete_census_axis_sha256": "287dae516f52f0973b6c205ce34109763dec13e5f022cc2f10796f85275b8cc9",
+        "retained_complete_census_count": 768,
+        "source_reported_zero_flags_agree": true,
+        "zero_census_features_passing_current_t_rule": 7
+      }
+    }
+  },
+  "interpretation": "The fresh complete-output comparison independently confirms all twelve fields over both full families. The failure IDs are the same prior 761/20 sets, so their exact-zero membership follows from unchanged inputs and the earlier source-bound census. The n18 oracle has a new full-file identity despite identical retained version/container sidecars; this observation does not identify CPU dispatch or a particular rounding primitive. The prior controlled-BLAS explanation remains separate supporting evidence. No tolerance, oracle, row family, producer pin or admission flag was changed.",
+  "prior_exact_audit": {
+    "bytes": 7195,
+    "sha256": "a0c85c65bf6502bdd01944f894319b1dba37fb5bdf379dd6cf08cd15aa1998c9"
+  },
+  "projection": {
+    "omission_reason": "Local command paths, private preservation packaging and redundant provider records are omitted; all source, numerical, exact-zero and admission decisions in the selected fields are unchanged.",
+    "selected_top_level_fields": [
+      "schema_version",
+      "record_date",
+      "date_timezone",
+      "scope",
+      "decision",
+      "source",
+      "families",
+      "total_numeric_comparisons",
+      "prior_exact_audit",
+      "interpretation"
+    ],
+    "source_identity": {
+      "sha256": "d71da35c7b8e2d9daa23ed3ad6a6530f0b975270fb48af4ae3a5efb8866bbefd",
+      "size_bytes": 16918
+    }
+  },
+  "record_date": "2026-12-12",
+  "schema_version": 1,
+  "scope": "Actual two-family artifact receiving and every numerical field comparison; no R or Rust producer launched locally",
+  "source": {
+    "base": "85c2ffd6813320e1e331358db0dfab1ea88cf8bb",
+    "both_scale_jobs_completed_successfully": true,
+    "checkout_merge": "2c36b661e39cf8685e32af026e79bb1958b8f32e",
+    "event": "pull_request",
+    "head": "7e936062d68ea519d38e05f86b78418335260c60",
+    "overall_native_run_at_metadata_snapshot": "in_progress",
+    "overall_native_run_scope": "Other native jobs are handled separately by the integrator; this receipt accepts only the two complete scale artifacts.",
+    "run_attempt": 1,
+    "run_id": 48934076361,
+    "tree": "4938f1a6865240149993a2da551b53e79e5993fd"
+  },
+  "total_numeric_comparisons": 9815184
+}

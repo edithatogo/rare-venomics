@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "scope": "Actual local setup and clean-base verification before candidate changes",
+  "initial_hook_install": {
+    "exit_code": 2,
+    "reason": "Missing explicit --privacy-root, --privacy-python and --gitleaks arguments; no implementation changed"
+  },
+  "initial_baseline": {
+    "initial_baseline": "interrupted_with_partial_receipt",
+    "observed_causes": [
+      "Fresh worktree lacked pinned context-engine cache",
+      "Rebuildable Cargo caches exhausted scratch disk during verification",
+      "Outer observer could not parse the resulting truncated receipt"
+    ],
+    "remedies": [
+      "Copied the existing exact pinned context-engine bytes after size and SHA256 verification",
+      "Removed only six known untracked Cargo target caches, preserving all source and evidence files"
+    ],
+    "context_engine": {
+      "bytes": 22234,
+      "sha256": "ba01981263bf4aa628922dd8a6ed38fc277200697c5b13a73ee5aa9f63e60231"
+    },
+    "rerun": "completed; corrected_baseline records the actual later success"
+  },
+  "initial_log_sha256": "2e85175ef3f62f5d1fedff66ba1a01d2b76c87e12dd431ae5ba06b3a2f68053a",
+  "initial_incomplete_receipt_sha256": "9266221ded0574074e18fe86547ec9cc0cc8b00979f96291e6db65587dafd5a4",
+  "corrected_baseline": {
+    "command": [
+      "uv",
+      "run",
+      "--project",
+      "tools/hf-release",
+      "--frozen",
+      "--python",
+      "3.15.2",
+      "python",
+      "scripts/verify.py",
+      "--deep",
+      "--base",
+      "85c2ffd6813320e1e331358db0dfab1ea88cf8bb"
+    ],
+    "exit_code": 0,
+    "log_sha256": "5dafea542e5f876bb88dce4629f2d365a2a59b534a78cecc7d434f69c837194c",
+    "status": "passed",
+    "source_tree_sha256": "82368effaad9611f57496503972d7fa8b46c668237e7a046b2d4766e56f9f692",
+    "checks": 44,
+    "failed_checks": [],
+    "elapsed_seconds": 183.732,
+    "receipt_sha256": "e7981dbb2ba34df7eca65aac49c033cc403f1a336415f1ba43b8099c252ca1f0"
+  },
+  "rebuildable_cache_recovery": {
+    "removed_paths_count": 6,
+    "bytes_freed": 8066003616,
+    "source_and_evidence_preserved": true
+  }
+}
