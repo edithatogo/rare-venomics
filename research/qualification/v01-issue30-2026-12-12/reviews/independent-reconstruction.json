@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "reviewer": "v01_acceptance_audit",
+  "started_at_utc": "2026-12-12T12:30:34.752372+00:00",
+  "finished_at_utc": "2026-12-12T12:30:34.786493+00:00",
+  "elapsed_seconds": 0.034125062004022766,
+  "status": "passed",
+  "method": "Independent stdlib CSV reader with sets of source keys per field; counts and transitions use set intersections, without importing the production implementation.",
+  "protocol_sha256": "fb9d3087f8cfc87adf2c2dc4e5de60ff722634afada49cd1d73a2958a91bb267",
+  "received_output": {
+    "bytes": 66230,
+    "sha256": "cd65ad9070739f6721de9694ba88464e04a573bf375de6a437eccb8134224379"
+  },
+  "independent_equalities": {
+    "complete_json_object_equal": true,
+    "fields": 52,
+    "source_partitions": 4,
+    "presence_state_counts": 624,
+    "shared_transition_counts": 468,
+    "literal_fractions": 208,
+    "original_source_records": 265,
+    "expanded_source_records": 1081,
+    "source_metadata_and_header_bindings": true,
+    "all_shared_closed_event_categories": true,
+    "all_interpretation_and_false_admission_flags": true
+  },
+  "disclosure_checks": {
+    "fixed_aggregate_schema_exact": true,
+    "no_source_key_among_output_string_leaves": true,
+    "no_category_conditioned_presence_cube": true,
+    "no_individual_rows_examples_lengths_or_fingerprints": true,
+    "no_raw_source_values_emitted_to_output_or_tool_log": true,
+    "source_values_processed_only_for_presence_key_and_closed_category": true
+  },
+  "falsification_controls": [
+    {
+      "control": "changed_count",
+      "different_output_rejected": true
+    },
+    {
+      "control": "changed_transition",
+      "different_output_rejected": true
+    },
+    {
+      "control": "extra_source_key_output",
+      "different_output_rejected": true
+    }
+  ],
+  "clinical_admission": false,
+  "issue30_complete": false
+}

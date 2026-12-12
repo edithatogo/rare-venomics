@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "review_id": "V01-ISSUE30-FINAL-SOURCE-BINDING-INDEPENDENT-20261212",
+  "reviewer": "v01_acceptance_audit",
+  "created_at_utc": "2026-12-12T12:27:42.576692+00:00",
+  "prior_source_sha256": "546bcba46a11cd1d9ba1a77e0c5fbf6d7e82def6cb6a1f6f2d879b9beb4df303",
+  "final_source": {
+    "path": "scripts/v01_source_presence.py",
+    "bytes": 16956,
+    "sha256": "d3c88718c487454fe04a7c49a0de02f782212e0a5d773856e46ce7be8cdf19b7"
+  },
+  "protocol_sha256": "fb9d3087f8cfc87adf2c2dc4e5de60ff722634afada49cd1d73a2958a91bb267",
+  "method_sha256": "565a7968e5c8c6f0d0500e7d3b294c2616773df7613a54996d060ba0e0b52465",
+  "tests_sha256": "fb199d40815e40be530faa76833a44c3b1418d6fdbabbfe7340d35bf70b7e9fb",
+  "actual_checks": {
+    "replacing_only_module_docstring_reconstructs_exact_previously_reviewed_source_hash": true,
+    "all_executable_AST_nodes_identical": true,
+    "candidate_copy_byte_identical_to_staging": true,
+    "docstring_now_accurately_declares_closed_event_type_retention": true,
+    "new_raw_source_data_access": false,
+    "tests_rerun_in_this_doc_only_binding": false
+  },
+  "retained_evidence": {
+    "review": "pre-execution-repair-review.json",
+    "sha256": "1779af5cb8eebe32a50b2c63e472f0634ce000444a6e7f2875d4551ea4828e84"
+  },
+  "decision": {
+    "exact_final_source_private_execution": "accepted_bounded",
+    "public_aggregate_projection_accepted": false,
+    "clinical_admission": false,
+    "issue30_complete": false
+  },
+  "limitations": [
+    "The earlier four targeted independent tests attest byte-identical executable behavior; only the module docstring changed.",
+    "Full repository and actual-source output receiving remain separate."
+  ]
+}

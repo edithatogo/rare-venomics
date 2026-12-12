@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "source": {
+    "file": "carrette-seymour-2013.pdf",
+    "bytes": 997716,
+    "sha256": "eced4f1f9cbe02a94462de43ab277b5cb10fb432bb111c6669f15bdab13c7129"
+  },
+  "source_url": "https://www.dhmjournal.com/images/IndividArticles/43March/Carrette_dhm.43.1.9-15.pdf",
+  "renderer": "pdftoppm version 26.05.0",
+  "rendering": "pdftoppm -f N -l N -scale-to 1600 -png -singlefile",
+  "pages": [
+    {
+      "pdf_page_number_1based": 2,
+      "printed_page": 10,
+      "render": {
+        "file": "carrette-2013-page10.png",
+        "bytes": 512657,
+        "sha256": "0b436d71a35281ee62c226a77218a621ec6978cf1098007c53f972d8e5cf7441"
+      },
+      "visual_checks": [
+        "Hospital envenomations 347 confirmed.",
+        "Barnes dates 1942-1967 added for occurrence analysis.",
+        "Per-analysis exclusion for missing fields and pretransfer/magnesium-trial conditions confirmed."
+      ]
+    },
+    {
+      "pdf_page_number_1based": 4,
+      "printed_page": 12,
+      "render": {
+        "file": "carrette-2013-page12.png",
+        "bytes": 307311,
+        "sha256": "af572ca8ae3d10f8199b131fab52b71014366d26b50789fbf86e2587cd5bec33"
+      },
+      "visual_checks": [
+        "Table 1 denominators 264/251/249/204/189/265 confirmed in declared field order.",
+        "Figures 5 and 6 denominator 143 confirmed."
+      ]
+    }
+  ],
+  "actual_visual_review": true,
+  "source_or_images_publicly_redistributed": false,
+  "scope": "Table counts and study-method text only; no patient-level vignettes or new statistical estimates."
+}

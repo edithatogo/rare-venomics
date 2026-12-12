@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "review_id": "V01-ISSUE30-PREEXECUTION-REPAIR-INDEPENDENT-20261212",
+  "reviewer": "v01_acceptance_audit",
+  "review_kind": "actual_independent_agent_source_and_targeted_test_review",
+  "created_at_utc": "2026-12-12T12:26:59.688777+00:00",
+  "source_revision": "2d911eb5244b5a973a4a065752ddb5bd63de6590",
+  "source_bindings": [
+    {
+      "path": "protocol.json",
+      "bytes": 3471,
+      "sha256": "fb9d3087f8cfc87adf2c2dc4e5de60ff722634afada49cd1d73a2958a91bb267"
+    },
+    {
+      "path": "protocol-method.md",
+      "bytes": 6902,
+      "sha256": "565a7968e5c8c6f0d0500e7d3b294c2616773df7613a54996d060ba0e0b52465"
+    },
+    {
+      "path": "scripts/v01_source_presence.py",
+      "bytes": 16926,
+      "sha256": "546bcba46a11cd1d9ba1a77e0c5fbf6d7e82def6cb6a1f6f2d879b9beb4df303"
+    },
+    {
+      "path": "scripts/tests/test_v01_source_presence.py",
+      "bytes": 21880,
+      "sha256": "fb199d40815e40be530faa76833a44c3b1418d6fdbabbfe7340d35bf70b7e9fb"
+    }
+  ],
+  "prior_review": {
+    "path": "pre-execution-protocol-review.json",
+    "sha256": "3168a0f8ae809a38b21f1affc85e1cd86a8ed60a2ab16131a6a8f167fc8f91b2"
+  },
+  "finding_resolution": {
+    "id": "PREEXEC-01",
+    "status": "resolved",
+    "evidence": "_Presence privately retains the already allowed closed EVENT_TYPE enum; compare_presence rejects shared-key type differences before generating results. Independent execution of the invented swapped-type fixture passed."
+  },
+  "execution": {
+    "started_at_utc": "2026-12-12T12:26:59.602512+00:00",
+    "command": [
+      "/workspace/scratch/18b18f1a523c/rare-venomics-follow-on-188/tools/hf-release/.venv/bin/python",
+      "-m",
+      "unittest",
+      "-v",
+      "test_v01_source_presence.SourcePresenceTests.test_exact_aggregate_counts_and_all_nine_transitions",
+      "test_v01_source_presence.SourcePresenceTests.test_output_contains_no_record_values_keys_lengths_or_category_cube",
+      "test_v01_source_presence.SourcePresenceTests.test_export_conservation_guard_rejects_inconsistent_aggregates",
+      "test_v01_source_presence.SourcePresenceTests.test_shared_type_swap_preserving_whole_source_totals_fails"
+    ],
+    "pythonpath": "/workspace/scratch/18b18f1a523c/v01-issue30-code-staging/scripts:/workspace/scratch/18b18f1a523c/v01-issue30-code-staging/scripts/tests:/workspace/scratch/18b18f1a523c/rare-venomics-issue30/scripts",
+    "exit_code": 0,
+    "elapsed_seconds": 0.08582410599774448,
+    "focused_tests": 4,
+    "scope": "Invented fixtures only; no original-source row execution",
+    "log": {
+      "path": "pre-execution-repair-tests.log",
+      "bytes": 800,
+      "sha256": "8e47cb7ff9faf56980c08eff5bc14810834168895b72900f8d715af1a44c985e"
+    }
+  },
+  "actual_code_findings": [
+    "Original source and protocol hashes checked before parsing; a second byte check prevents read-after-verification source substitution.",
+    "JSON rejects duplicate/unknown schema keys; exact headers and source kind/encoding/counts remain pinned.",
+    "Only temporary raw source bytes, keys, closed event types and presence booleans are used locally; no source values or identity keys are emitted.",
+    "Field states are schema-absent, present-blank and present-literal without aliases or semantic label interpretation.",
+    "All 52 union fields and all nine transition cells are retained; runtime guard enforces count nonnegativity, cohort/state/fraction consistency, transition inventories and all margins.",
+    "No category-conditioned presence outputs, demographic/geographic values, examples, lengths or per-record fingerprints are generated.",
+    "Errors concerning source content are generic and do not include source values.",
+    "The prospective protocol-method document is consistent with the exact source and intended finite-source question."
+  ],
+  "limits": [
+    "Focused invented-data replay is separate from full Strict/native-hook/current-source repository qualification.",
+    "This review gives no acceptance of unseen actual-source output or its public projection.",
+    "No clinical inference, source-origin classification, person/event linkage, narrative extraction accuracy or broader issue closure follows."
+  ],
+  "decision": {
+    "exact_candidate_bounded_private_execution": "accepted",
+    "pre_execution_finding_resolved": true,
+    "actual_source_data_read_by_reviewer": false,
+    "actual_source_results_received": false,
+    "public_projection_accepted": false,
+    "clinical_admission": false,
+    "issue30_complete": false
+  }
+}

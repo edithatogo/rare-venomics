@@ -19,11 +19,15 @@ the confirmation.
 
 1. Batch: V01.01 source intake
 
-   Input and action: Reuse the received expanded November2018 archive and
-   265-record historical public-service projection, with their exact version,
-   dictionary and rights receipts. The original October2017 workbook bytes
-   remain unrecovered; the service projection is not a substitute byte identity.
-   Separate forecasting inputs and OBIS coverage retain their own source holds.
+   Input and action: Reuse the recovered original October2017 published CSV
+   (265 records/46 fields), its provider conversion README, and the expanded
+   November2018 CSV (1,081 records/51 fields). The 265-record/48-field historical
+   public-service projection is a separate representation. Exact source and
+   header identities are in the [issue #30 source
+   audit](../../../research/qualification/v01-issue30-2026-12-12/README.md).
+   Native XLSX bytes remain unavailable for workbook-property questions; that
+   does not block a supported comparison of the received published CSVs.
+   Separate forecasting inputs and unverified OBIS products retain their holds.
 
    Acceptance / output: Actual byte/hash/format receipts, release mapping and
    source rights under the recorded current-use institutional basis; unresolved
@@ -32,14 +36,18 @@ the confirmation.
 
 2. Batch: V01.02 record and publication reconciliation
 
-   Input and action: Receive the [completed structural/version
-   profile](../../../research/qualification/v01-eatlas-event-source-2026-12-10.json)
-   before extending clinical QC. The expanded CSV has 1,081 records/51 fields;
-   the historical service has 265 records/48 fields, all 265 identifiers shared
-   with the expanded version and 816 additional identifiers. These are not
-   independent cohorts or verified people/events. Next assess source literals,
-   date precision, first contact/transfer/outcome, duplicate-event uncertainty
-   and publication overlap under the existing private source-review scope.
+   Input and action: Reuse the completed structural/version profile and
+   [original-to-expanded literal-presence
+   audit](../../../research/qualification/v01-issue30-2026-12-12/README.md).
+   Separate schema changes, changes within the same 265 records and the 816
+   additional records. Source-version/membership strata are not hospital,
+   lifesaving or media provenance strata. These are not independent cohorts or
+   verified people/events. The [primary-publication
+   reconciliation](../../../research/qualification/v01-issue30-2026-12-12/primary-publication-reconciliation.json)
+   qualifies study-level reported reuse and differing measurement denominators;
+   it supplies no individual eAtlas membership. Next qualify actual provenance,
+   first contact/transfer/outcome semantics and duplicate-event uncertainty
+   under the existing private source-review scope.
 
    Acceptance / output: Source-stratified counts and completeness, overlap
    uncertainty, comparison feasibility, structured-only baseline and N0

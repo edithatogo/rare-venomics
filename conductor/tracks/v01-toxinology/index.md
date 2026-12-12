@@ -8,7 +8,7 @@ retain their original finite-source scope. The broader clinical stream remains
 open. Original October 2017 eAtlas workbook bytes, person/event linkage,
 narrative annotation and additional analyses remain separate unresolved work.
 Tracking
-[issue #30](https://github.com/edithatogo/rare-omics-atlas/issues/30).
+[issue #30](https://github.com/edithatogo/rare-venomics/issues/30).
 
 - [Specification](spec.md)
 - [Bounded execution plan](plan.md)
@@ -74,3 +74,16 @@ same expanded source-key set. These are multiple representations of overlapping
 records, not additional independent cohorts. Original XLSX bytes and an
 adjudicated event/person crosswalk remain unavailable. No clinical narratives
 or individual date/location fields are processed by this increment.
+
+## Issue #30 source-completeness and publication reconciliation
+
+The [12 December issue package](../../../research/qualification/v01-issue30-2026-12-12/README.md)
+adds the prospective 52-field literal-presence comparison of the exact original
+and expanded CSVs. It distinguishes absent columns, blank cells, changed
+availability among 265 shared records and 816 additional records. It emits no
+clinical values, identifiers or category-conditioned presence vectors.
+Full-text review also resolves the three Cairns series' study-level coverage,
+reported reuse and measurement denominators. Neither increment establishes
+record-to-person/event linkage or independently validates clinical extraction.
+The acceptance matrix keeps those remaining issue #30 requirements explicit;
+separately completed Chinese/Bothrops/AIHW results do not satisfy them.

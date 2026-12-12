@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-12T12:28:39.298105+00:00",
+  "date": "2026-12-12",
+  "timezone": "Australia/Brisbane",
+  "scope": "N0 and prospective source-documentation contract; no clinical N1 admission",
+  "decision": "benchmark_only_documentation_feasibility",
+  "question": "How do exact-header literal availability and matched-record presence change between the published October 2017 and November 2018 CSVs?",
+  "analysis_unit": "exact source record, not an adjudicated event or person",
+  "complete_family": "All 52 exact header names, four broad source partitions, all three presence states and all nine paired transitions; no significance testing or clinical effects.",
+  "protocol_sha256": "fb9d3087f8cfc87adf2c2dc4e5de60ff722634afada49cd1d73a2958a91bb267",
+  "prospective_method_sha256": "565a7968e5c8c6f0d0500e7d3b294c2616773df7613a54996d060ba0e0b52465",
+  "independent_pre_execution_review": "reviews/final-source-binding-review.json",
+  "queries": [
+    {
+      "provider": "web search system2",
+      "query": "\"Irukandji\" \"eAtlas\" \"1081\" data completeness"
+    },
+    {
+      "provider": "web search system2",
+      "query": "\"Irukandji\" \"clinical information extraction\""
+    },
+    {
+      "provider": "web search system2",
+      "query": "\"CINEX\" \"ocag136\" reporting guideline",
+      "domains": [
+        "academic.oup.com",
+        "pubmed.ncbi.nlm.nih.gov",
+        "pmc.ncbi.nlm.nih.gov"
+      ]
+    }
+  ],
+  "selected_primary_results": [
+    {
+      "url": "https://maps.eatlas.org.au/index.html?intro=false&l0=ea_nesp2%3AAU_NESP-TWQ-2-2-3_CSIRO_Venomous-Jellyfish-DB_extract_20181130",
+      "use": "Source metadata and coverage limitations; exact byte receipts supersede advertised row-grain wording."
+    },
+    {
+      "url": "https://academic.oup.com/jamia/article/33/10/2040/8756974",
+      "doi": "10.1093/jamia/ocag136",
+      "use": "Reporting framework for subsequent independently annotated extraction; not an acceptance result."
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42570314/",
+      "use": "CINEX bibliographic identity."
+    }
+  ],
+  "literature_comparison": "primary-publication-reconciliation.json",
+  "search_limits": "Bounded targeted discovery and exact-source review; not a systematic search or proof that no comparable audit exists. No positive novelty claim.",
+  "prior_work": "Existing 10 December profile describes expanded-only literal availability; 12 December source reconciliation verifies key overlap and selected fields. This increment distinguishes whole-source expansion from changes in the same records.",
+  "rights_institutional": "Existing source-specific public-intake and private structural-review scope; 8 December current-use institutional determination retained. No new raw mirror or patient-text disclosure.",
+  "independence": "The two exports overlap and are not independent clinical cohorts.",
+  "uncertainty": "Source-wide arithmetic counts, no sampling confidence interval or population estimate. Clinical semantics and source membership remain unknown.",
+  "publication_plan": "Combine with the existing V01 source reconciliation. No standalone manuscript, journal submission or new Hub release is selected.",
+  "reuse_decision": "Extend existing typed Python local-source receiving and verify_artifact boundary without new runtime dependencies or a new extraction framework.",
+  "clinical_n1_frozen": false,
+  "clinical_inference_admitted": false,
+  "independent_annotation_received": false,
+  "actual_source_presence_execution_started": false
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "timezone": "Australia/Brisbane",
+  "record_type": "issue30_current_base_reconciliation",
+  "initial_base": "2d911eb5244b5a973a4a065752ddb5bd63de6590",
+  "receiving_base": "6522c4f65fa9b22f9954aba9424b586e144e10e1",
+  "predecessor_pr": 223,
+  "predecessor_head": "7d7c88219374be3029d8605ad848c55e034ebbb3",
+  "expected_tested_tree": "6688c6273e7e328635272306ac9dce37d4dcd1df",
+  "predecessor_hook": "rv223-native-hook.json",
+  "predecessor_full_verification": "rv223-strict-receipt.json",
+  "predecessor_check_run": "https://github.com/edithatogo/rare-venomics/actions/runs/48974536162",
+  "predecessor_checks": {
+    "all_completed_success": 12,
+    "unresolved_review_threads": 0,
+    "full_verification_checks_passed": 44
+  },
+  "main_receiving_verified": false,
+  "initial_context": "integration-context.json",
+  "scope": "Preserve complete received PR223 pin restoration and regression test. Original pre-PR223 registry handoff plan is superseded. Reconcile the same V01 package with current main without changing milestone status, dependencies, numerical tolerances or any non-V01 source blob.",
+  "registry_handoff": "Only conductor/work-packages.json transfers serially from root-owned WP-LIMMA-PIN-REPAIR-01 to root-owned WP-V01-ISSUE30-01; all other repair reservations remain until receiving-main acceptance.",
+  "clinical_admission": false,
+  "numerical_scale_acceptance": false
+}

@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "review_id": "V01-ISSUE30-DOCUMENTATION-FINAL-INDEPENDENT-20261212",
+  "reviewer": "v01_extraction_review",
+  "created_at_utc": "2026-12-12T12:44:12.815413+00:00",
+  "base_sha": "2d911eb5244b5a973a4a065752ddb5bd63de6590",
+  "scope": "Independent root-authored documentation review and transcription-to-already-independently-accepted-aggregate check. This reviewer authored the new production source-presence implementation and tests; neither is independently approved here.",
+  "reviewed_files": [
+    {
+      "path": "conductor/dependencies.json",
+      "bytes": 95228,
+      "sha256": "efba81e97800e0a5df939bd1bc26852f743d736d132c654192c73029bc408d74"
+    },
+    {
+      "path": "conductor/tracks/v01-toxinology/index.md",
+      "bytes": 5278,
+      "sha256": "f038c73d6864163373c3a6de8c53756967960665b80ad313b55d88e217b7f79e"
+    },
+    {
+      "path": "conductor/tracks/v01-toxinology/plan.md",
+      "bytes": 30553,
+      "sha256": "33d322002d563164c335e17b36cb7a90676a86cdf0cf2fbf05a39df06ae078fd"
+    },
+    {
+      "path": "conductor/tracks/v01-toxinology/sources.md",
+      "bytes": 11287,
+      "sha256": "15558fc1b852038fe2dd8fb914e97dc20e2e107cecb15fdd2348501555c2c971"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/README.md",
+      "bytes": 7695,
+      "sha256": "3b14e7632e784508f36314db3397f942ccfb83ef0d5971e542c686bddabdb87e"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/acceptance.json",
+      "bytes": 5652,
+      "sha256": "1f8ef7782446a1a5e8d895ef0675ae012b77ff22a3c0e5a67b872049681ca3da"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/annotation-handoff.md",
+      "bytes": 5364,
+      "sha256": "18c8dbba83f8ede2c8cf8fc597efce3abcf545f94330391ad7d011a166990cd1"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/prospective-decision.json",
+      "bytes": 3575,
+      "sha256": "beea3a6c1f15c6bffe4c059b44fd2633d7b5feb3bfd4b1ce5bae5bd099aa5279"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/source-notice.md",
+      "bytes": 2817,
+      "sha256": "209869255cf2c551f3f157d9c6d06c8b3d72585bbd5e7a82bc8e2dd5d6b08439"
+    }
+  ],
+  "supporting_evidence": [
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/protocol.json",
+      "bytes": 3471,
+      "sha256": "fb9d3087f8cfc87adf2c2dc4e5de60ff722634afada49cd1d73a2958a91bb267"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/protocol-method.md",
+      "bytes": 6902,
+      "sha256": "565a7968e5c8c6f0d0500e7d3b294c2616773df7613a54996d060ba0e0b52465"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/execution.json",
+      "bytes": 2524,
+      "sha256": "34a43447d3e0a335db59baf07e5e8000f6eed3ee09a46c53daf3348139676594"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/presence-result.json",
+      "bytes": 66230,
+      "sha256": "cd65ad9070739f6721de9694ba88464e04a573bf375de6a437eccb8134224379"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/reviews/public-aggregate-review.json",
+      "bytes": 4528,
+      "sha256": "5c7e55321f6bc03619b8694b9487d1c30293ae2fbb80a3959a73369943dcd540"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/reviews/independent-reconstruction.json",
+      "bytes": 1839,
+      "sha256": "0920e05b9d7a91eff89ff4b43f902da50b0f4d540929913524d06ffe1c4b930c"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/reviews/final-source-binding-review.json",
+      "bytes": 1696,
+      "sha256": "74473c8043c1d2e6d26e0ed426e8692d0536d660184cd2ac4204a04e58cf86c8"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/original-accompanying-metadata.txt",
+      "bytes": 119,
+      "sha256": "a4511905140972a8b2b57d32836b42107b93eba9e09a86c2116aa61db2592fe6"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/original-conversion-readme.txt",
+      "bytes": 136,
+      "sha256": "fc43a2a211819ba5a7385d6f62efb972894a19050cb24a38c980e327e6202099"
+    }
+  ],
+  "prior_review": {
+    "path": "initial-review.json",
+    "sha256": "ada3f3005d472f73af115068a152bac5e2e73a53637c0f9920858262a059abb2"
+  },
+  "resolved_findings": [
+    "DOC-01",
+    "DOC-02",
+    "DOC-03"
+  ],
+  "actual_checks": {
+    "DOC_01_handoff_path_repaired": true,
+    "DOC_02_n0_n1_before_benchmark": true,
+    "DOC_03_field_only_scorer_limit": true,
+    "issue_remains_open": true,
+    "independent_annotation_remains_unreceived": true,
+    "clinical_inference_remains_unadmitted": true,
+    "current_institutional_basis_retained": true,
+    "unrelated_selected_studies_not_used_as_eatlas_acceptance": true,
+    "relative_link_count": 100,
+    "missing_relative_links": [],
+    "public_review_output_identity_matches": true,
+    "independent_reconstruction_output_identity_matches": true,
+    "public_review_execution_identity_matches": true,
+    "reconstruction_receipt_identity_matches": true,
+    "expanded_metadata_identity_matches_review": true,
+    "public_review_accepted_exact_output": true,
+    "execution_pending_flag_preserved": true,
+    "source_notice_explains_later_acceptance": true,
+    "source_notice_links_complete_metadata": true,
+    "readme_presence_cells_compared": 52,
+    "readme_presence_table_errors": [],
+    "complete_changed_field_table_matches": true,
+    "readme_change_summary_matches": true,
+    "dependency_count_before": 71,
+    "dependency_count_after": 71,
+    "milestone_ids_statuses_edges_unchanged": true,
+    "changed_milestone_objects": [
+      "V01.source_metadata",
+      "V01.event_source_bytes",
+      "V01.public_subset_bytes"
+    ],
+    "other_dependency_top_level_unchanged": true,
+    "reviewed_file_identities_stable_during_check": true
+  },
+  "remaining_material_findings": [],
+  "disposition": "accepted_documentation_scope_with_registry_rebind_deferred",
+  "deferred_registry_rebind": {
+    "files_observed_now": [
+      {
+        "path": "conductor/work-packages.json",
+        "bytes": 125358,
+        "sha256": "3763c05d11b166ede78984f5e5799c19928d44756b38a6a149a32c344b12b57b"
+      },
+      {
+        "path": "research/qualification/v01-issue30-2026-12-12/integration-context.json",
+        "bytes": 6000,
+        "sha256": "82c4277b232335d1de2bf03d742112d9fa1105b948cf5515cc5ff9351ce4df06"
+      }
+    ],
+    "reason": "Root is separately reconciling work-packages.json and integration-context.json with live PR223. Their upcoming mutation is excluded from this final approval and requires a fresh rebind. The corrected current handoff locator was observed."
+  },
+  "boundaries": [
+    "No private original CSV or clinical source value read.",
+    "No own-code self-approval, source reanalysis, full-suite execution or new publication.",
+    "Independent aggregate correctness/disclosure is supplied by v01_acceptance_audit and exact receipt hashes, not newly asserted from this documentation check.",
+    "Full current-base hosted/native/receiving-main qualification remains separate.",
+    "Issue30 scientific parent remains incomplete; current institutional authority is retained."
+  ]
+}

@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""Compare original public header metadata without decoding clinical records."""
+
+import argparse
+import csv
+import hashlib
+import io
+import json
+import subprocess
+import zipfile
+from pathlib import Path
+
+
+REVISION = "2d911eb5244b5a973a4a065752ddb5bd63de6590"
+ARCHIVE_HASH = "3e52eb989b7bd9e9bb9536664cfe587dbc49a0bccd2a70b5ff2a44f5a982bc3c"
+CSV_HASH = "6bcae337a48217149f217455d656a77fa1c40b671102eeca817ce5ebc3dde42f"
+CSV_MEMBER = "AU_NESP-TWQ-2-2-3_CSIRO_Venomous-Jellyfish-DB_extract_20171018.csv"
+REPORT = "research/qualification/v01-eatlas-original-dictionary-2026-11-30.json"
+EXPANDED = "research/qualification/v01-eatlas-event-source-2026-12-10.json"
+PINS = {
+    REPORT: (9254, "0b85d258733cec9f0f72a7d41ed443867ff3586bc252ec91390f27f080e644b9"),
+    EXPANDED: (14093, "eb81cf3ad1eb290dcb81eb8ff16c399786201f696ae6d61f94d2be21b5137531"),
+}
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def received_json(repo, path):
+    data = subprocess.check_output(["git", "show", f"{REVISION}:{path}"], cwd=repo)
+    size, sha256 = PINS[path]
+    if len(data) != size or digest(data) != sha256:
+        raise ValueError("Received metadata byte identity mismatch")
+    return json.loads(data)
+
+
+def run(repo, archive):
+    if archive.is_symlink():
+        raise ValueError("Source symlink is not accepted")
+    raw = archive.read_bytes()
+    if len(raw) != 1305845 or digest(raw) != ARCHIVE_HASH:
+        raise ValueError("Archive identity mismatch")
+    with zipfile.ZipFile(io.BytesIO(raw)) as handle:
+        members = [member for member in handle.infolist() if member.filename.endswith(".csv")]
+        if len(members) != 1 or members[0].filename != CSV_MEMBER:
+            raise ValueError("Unexpected original CSV member")
+        if handle.testzip() is not None:
+            raise ValueError("Archive CRC failure")
+        csv_bytes = handle.read(CSV_MEMBER)
+    if len(csv_bytes) != 117462 or digest(csv_bytes) != CSV_HASH:
+        raise ValueError("CSV identity mismatch")
+    # Only the first physical line is decoded. No row or clinical string is decoded.
+    header_bytes = csv_bytes.split(b"\n", 1)[0].rstrip(b"\r")
+    header = next(csv.reader([header_bytes.decode("cp1252")]))
+    if len(header) != 46 or len(set(header)) != 46:
+        raise ValueError("Unexpected or repeated header field")
+    report = received_json(repo, REPORT)
+    expanded = received_json(repo, EXPANDED)
+    report_header = [field["name"] for field in report["report_dictionary"]]
+    expanded_header = expanded["structural_profile"]["columns"]
+    return {
+        "schema_version": 1,
+        "date": "2026-12-12",
+        "timezone": "Australia/Brisbane",
+        "repository_revision": REVISION,
+        "scope": "Header metadata only; no clinical row, identifier or narrative decoding.",
+        "source": {
+            "archive_sha256": ARCHIVE_HASH,
+            "archive_bytes": len(raw),
+            "member": CSV_MEMBER,
+            "member_sha256": CSV_HASH,
+            "member_bytes": len(csv_bytes),
+            "header_sha256": digest(header_bytes),
+            "header_bytes_excluding_line_ending": len(header_bytes),
+            "header_encoding": "cp1252",
+            "archive_crc": "passed",
+            "url": "https://nextcloud.eatlas.org.au/s/6irRBbjdSLJTYPF/download",
+        },
+        "comparison_inputs": [
+            {"path": path, "bytes": pin[0], "sha256": pin[1]}
+            for path, pin in PINS.items()
+        ],
+        "original_header": header,
+        "original_field_count": len(header),
+        "published_report_dictionary_field_count": len(report_header),
+        "expanded_field_count": len(expanded_header),
+        "report_only": sorted(set(report_header) - set(header)),
+        "original_only_vs_report": sorted(set(header) - set(report_header)),
+        "original_only_vs_expanded": sorted(set(header) - set(expanded_header)),
+        "expanded_only_vs_original": sorted(set(expanded_header) - set(header)),
+        "original_expanded_shared_names": len(set(header) & set(expanded_header)),
+        "original_blood_pressure_field": "BLOOD_PRESSURE",
+        "interpretation": [
+            "Actual original CSV names resolve header-name uncertainty; database types and original workbook cell properties remain unverified.",
+            "Set differences identify literal fields only, not a validated rename, equivalent meaning, original-value preservation or source provenance crosswalk.",
+            "REFERENCE and PUBLIC_REFERENCE remain distinct fields; the five other expanded-only names are new headers, not verified new observations.",
+            "The literal BLOOD_PRESSUREL in expanded map metadata is not the actual CSV header in either original or expanded metadata receipts.",
+        ],
+        "original_workbook_recovered": False,
+        "clinical_narratives_processed": False,
+        "scientific_admission": False,
+    }
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--repo", type=Path, required=True)
+    parser.add_argument("--archive", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    options = parser.parse_args()
+    options.output.write_text(
+        json.dumps(run(options.repo, options.archive), indent=2) + "\n", encoding="utf-8"
+    )

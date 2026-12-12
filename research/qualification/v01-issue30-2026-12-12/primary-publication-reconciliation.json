@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "timezone": "Australia/Brisbane",
+  "repository_revision": "2d911eb5244b5a973a4a065752ddb5bd63de6590",
+  "issue": 30,
+  "scope": "Study-level reconciliation of the three specified Cairns publications. Source text, clinical records and case narratives are not redistributed. No meta-analysis, new clinical estimate or scientific admission.",
+  "supersedes_evidence_depth_only": "research/literature/2026-11-26-v01-reconciliation.json",
+  "studies": [
+    {
+      "pmid": "9887916",
+      "doi": "10.5694/j.1326-5377.1998.tb123443.x",
+      "source_url": "https://www.mja.com.au/journal/1998/169/11/years-experience-irukandji-envenomation-far-north-queensland",
+      "evidence": "Full publisher HTML inspected through search-service retrieval; ordinary local HTTP returned 403. No original HTML byte receipt.",
+      "locations": [
+        "Introduction, paragraph naming the prior 30 cases; reference 5",
+        "Methods, first paragraph",
+        "Results, Retrievals and Outcome",
+        "Discussion, discharge and representation paragraphs"
+      ],
+      "period": "1996",
+      "source_population": "Cairns Base Hospital ED and private Calvary Emergency Centre; chart-reviewed possible marine envenomations.",
+      "case_rule": "At least two qualifying signs or symptoms; not species-confirmed surveillance.",
+      "reported_patients": 62,
+      "known_publication_reuse": "Thirty cases were previously reported by Mulcahy/Little 1997, reference 5; explicitly a subset of this 62-case series.",
+      "reported_care_counts": {
+        "aeromedical_transfers_to_cairns_base": 6,
+        "admitted": 35,
+        "repeat_presentation_described": 1
+      },
+      "interpretation": "Two-facility scope differs from the later Base-Hospital-only series. A repeat presentation is not an additional independent person. Published 27/28 discharge summaries use different descriptions; preserve their contexts, not a deduplicated roster. Complete first-contact chains and linkage to eAtlas are unavailable.",
+      "individual_membership_known": false
+    },
+    {
+      "pmid": "12492390",
+      "doi": "10.5694/j.1326-5377.2003.tb05041.x",
+      "source_url": "https://www.mja.com.au/journal/2003/178/1/severity-irukandji-syndrome-and-nematocyst-identification-skin-scrapings",
+      "evidence": "Full publisher HTML inspected through search-service retrieval; ordinary local HTTP returned 403. No original HTML byte receipt.",
+      "locations": [
+        "Methods, Retrospective case series and Prospective case series",
+        "Results, General clinical findings and Cardiac findings",
+        "Results, Hospital admissions and Skin scrapings"
+      ],
+      "period": "2001-07-01/2002-06-30",
+      "source_population": "Cairns Base ED discharge code T63.6, then clinical assessment; 128 marine-sting patients, 116 with syndrome-consistent symptoms.",
+      "scraping_component": "Same-period selected 50 patients: 46 syndrome and 4 local-only. Distressed children, face/breast stings and unidentifiable sites were excluded from scraping. Microscopy was blinded and matched to clinical data; 50 must not be added to 128.",
+      "measurement_selection": "Troponin was measured in 103 patients whose pain persisted after one parenteral opioid dose; 25 elevated. Echocardiography covered 18 of 25, with 6 abnormal. These are selected measured subsets.",
+      "reported_disposition_counts": {
+        "direct_ED_discharge": 42,
+        "observation_ward_discharge_next_day": 54,
+        "coronary_care_transfer": 8,
+        "medical_or_paediatric_ward_transfer": 11,
+        "Townsville_ICU_transfer": 1
+      },
+      "interpretation": "Dispositions sum to 116, not 116 plus transfers. No independent first-contact roster or eAtlas linkage. Narrative outcome/severity and selected-testing results cannot be treated as complete population measurements. The article's 39 C. barnesi-positive scrapings comprise 37 syndrome and 2 local-only cases.",
+      "individual_membership_known": false
+    },
+    {
+      "pmid": "23508658",
+      "doi": null,
+      "source_url": "https://www.dhmjournal.com/images/IndividArticles/43March/Carrette_dhm.43.1.9-15.pdf",
+      "evidence": "Official seven-page PDF received; printed pp. 10/12 visually checked against screenshots.",
+      "source_bytes": 997716,
+      "source_sha256": "eced4f1f9cbe02a94462de43ab277b5cb10fb432bb111c6669f15bdab13c7129",
+      "locations": [
+        "Printed pp. 9-10, Patient records and Additional historic data inclusion",
+        "Printed p. 10, Data collected",
+        "Printed p. 12, Table 1 and Figures 5-6"
+      ],
+      "hospital_period": "1995-2007",
+      "hospital_envenomations": 347,
+      "historical_component": "Barnes 1942-1967 dates added for temporal-occurrence analysis; total historical persons not established here.",
+      "case_rule": "Recent seawater exposure, delayed systemic symptoms and at least one listed symptom; major chirodropid/Physalia presentations excluded.",
+      "missingness": "Pretransfer treatment and magnesium-trial participation can leave required fields unavailable; affected cases were excluded per analysis.",
+      "Table1_available_denominators": {
+        "morphine_equivalent_dose": 264,
+        "peak_blood_pressure": 251,
+        "peak_MAP": 249,
+        "peak_heart_rate": 204,
+        "troponin": 189,
+        "length_of_stay": 265
+      },
+      "figures5_and6_symptom_denominator": 143,
+      "timing": "Length of stay starts at first admission; complete first-contact and interfacility timelines are not supplied.",
+      "interpretation": "347 is the selected hospital series, not a combined Barnes/hospital total or the denominator for every outcome. Earlier Cairns periods overlap, but different facilities, rules and missingness prevent exact membership inference. No eAtlas crosswalk is supplied.",
+      "individual_membership_known": false
+    }
+  ],
+  "publication_relationships": [
+    {
+      "from": "Mulcahy/Little 1997",
+      "doi": "10.1111/j.1442-2026.1997.tb00458.x",
+      "bibliography_source": "https://researchonline.jcu.edu.au/39473/",
+      "to_pmid": "9887916",
+      "relation": "Explicitly reported 30-case subset of 62",
+      "basis": "1998 publisher Introduction/reference 5; JCU confirms 1997 article identity.",
+      "membership_file_received": false
+    },
+    {
+      "from_pmid": "9887916",
+      "to_pmid": "23508658",
+      "relation": "Period/site overlap; exact shared patients unknown",
+      "limitation": "1998 includes private Calvary as well as Cairns Base and uses a different symptom threshold. No claim that all 62 are contained in 347."
+    },
+    {
+      "from_pmid": "12492390",
+      "to_pmid": "23508658",
+      "relation": "Period/site overlap; exact shared patients unknown",
+      "limitation": "Shared Base Hospital recruitment and nested period do not identify included or excluded individuals. No pooling as independent cohorts."
+    },
+    {
+      "from": "Three reviewed Cairns series",
+      "to": "eAtlas 2017/eAtlas 2018",
+      "relation": "Unknown source-record membership",
+      "limitation": "No inspected article supplies CSIRO_ID or a publication-to-release crosswalk. No eAtlas narrative/reference values were inspected in this review."
+    }
+  ],
+  "cinex": {
+    "doi": "10.1093/jamia/ocag136",
+    "pmid": "42570314",
+    "pmcid": "PMC13630295",
+    "source_urls": [
+      "https://academic.oup.com/jamia/article/33/10/2040/8756974",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13630295/"
+    ],
+    "evidence": "Publisher/PMC fulltext inspected through search retrieval. Direct PMC returned 203 challenge HTML, not received article bytes.",
+    "locations": "Introduction and Table 2",
+    "published_online": "2026-08-08",
+    "scope": "29 reporting items across information model, architecture, data, annotation and outcomes. Reporting compliance does not validate an extractor.",
+    "implementation_consequences": [
+      "Define extraction units and semantic handling; report model/prompt/preprocessing/runtime versions.",
+      "Document source flow, exclusions and leakage-safe split units.",
+      "Record annotators, training, guidelines, tools, agreement and disagreement resolution.",
+      "Report per-type and aggregate metrics, formulas, errors, baselines, statistical validation and external-validation limitations.",
+      "Retain data/code availability and applicable ethics references; do not infer approvals from the checklist."
+    ],
+    "narrative_benchmark_validated": false
+  },
+  "clinical_corpus_received": false,
+  "independent_annotation_received": false,
+  "scientific_admission_changed": false,
+  "frozen_analysis_changed": false,
+  "source_text_redistributed": false,
+  "external_contact": false,
+  "conclusion": "Fulltext reconciliation advances source coverage, measurement denominators and publication-overlap evidence. It does not supply event/person membership, independent annotation or incremental clinical extraction validity."
+}

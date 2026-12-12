@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "review_id": "V01-ISSUE30-SOURCE-INTEGRATION-20261212",
+  "reviewer": "v01_source_resolution",
+  "review_kind": "actual_source_contributor_cross_review_of_integrator_documentation",
+  "reviewed_at_utc": "2026-12-12T12:44:33.304606+00:00",
+  "reviewed_files": [
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/README.md",
+      "bytes": 7695,
+      "sha256": "3b14e7632e784508f36314db3397f942ccfb83ef0d5971e542c686bddabdb87e"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/source-notice.md",
+      "bytes": 2817,
+      "sha256": "209869255cf2c551f3f157d9c6d06c8b3d72585bbd5e7a82bc8e2dd5d6b08439"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/primary-publication-reconciliation.json",
+      "bytes": 9033,
+      "sha256": "59edcd47bff62d8c35d748fe9394dee60a58d3ddcefdf9b21183d7c451d4dd83"
+    },
+    {
+      "path": "conductor/tracks/v01-toxinology/sources.md",
+      "bytes": 11287,
+      "sha256": "15558fc1b852038fe2dd8fb914e97dc20e2e107cecb15fdd2348501555c2c971"
+    },
+    {
+      "path": "conductor/tracks/v01-toxinology/plan.md",
+      "bytes": 30553,
+      "sha256": "33d322002d563164c335e17b36cb7a90676a86cdf0cf2fbf05a39df06ae078fd"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/original-accompanying-metadata.txt",
+      "bytes": 119,
+      "sha256": "a4511905140972a8b2b57d32836b42107b93eba9e09a86c2116aa61db2592fe6"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/original-conversion-readme.txt",
+      "bytes": 136,
+      "sha256": "fc43a2a211819ba5a7385d6f62efb972894a19050cb24a38c980e327e6202099"
+    },
+    {
+      "path": "research/qualification/venomics-curation-2026-12-11/v01/original-metadata.xml",
+      "bytes": 64412,
+      "sha256": "657665c2b10871bdafb9f11b66db85daf782a496595645dd89303967f820d0ff"
+    },
+    {
+      "path": "research/qualification/venomics-curation-2026-12-11/v01/expanded-accompanying-metadata.txt",
+      "bytes": 8595,
+      "sha256": "c6faa30126644d587f2a7a9c418b5da67d88389b83a4450c148c2be74954fb0e"
+    }
+  ],
+  "scope": "Full package README, source notice and unchanged primary-publication receipt; current amended intake/reconciliation sections and surrounding source register/plan context. Historical implementation notes are retained but not newly requalified.",
+  "independence_limit": "Reviewer prepared header and primary-source receipts; this confirms their faithful integration and independently reviews integrator-written interpretation. It is not a second independent primary-source extraction.",
+  "execution": "Read-only candidate-file inspection, current diff inspection, metadata XML parsing and exact-byte hashing. No new searches, raw clinical source processing, code tests or repository writes.",
+  "checks": [
+    {
+      "claim": "Original 265/46 versus expanded 1081/51 and shared 265/additional 816",
+      "result": "passed",
+      "evidence": "README and current source/plan distinguish source records, historical 48-field service representation and clinical units."
+    },
+    {
+      "claim": "Native workbook unavailable yet received CSV comparison remains supported",
+      "result": "passed",
+      "evidence": "CSV conversion README and exact source receipts support the published table scope; no workbook/formula/hidden-sheet equivalence is inferred."
+    },
+    {
+      "claim": "Presence changes are documentation cells, not clinical gains",
+      "result": "passed",
+      "evidence": "All 52 union headers and all partitions retained; 141 blank-to-literal and 83 literal-to-blank cells explicitly are not patients or additional validated clinical information. Different reference names remain distinct."
+    },
+    {
+      "claim": "Primary study counts and care transitions",
+      "result": "passed",
+      "evidence": "Unchanged receipt 59edcd47 preserves 62 reported 1998 patients plus described re-presentation; selected 50 scraping component;347 hospital envenomations and outcome-specific denominators. No added transfer counts or all-study pooled denominator."
+    },
+    {
+      "claim": "Study-to-eAtlas membership and independence",
+      "result": "passed",
+      "evidence": "No person-level or CSIRO_ID publication crosswalk is claimed. Exact common place/period, biological labels and record-key equality are not treated as person identity."
+    },
+    {
+      "claim": "Primary fulltext receipt versus acquisition failures",
+      "result": "passed",
+      "evidence": "Actual 2013 PDF and visual proofs are distinguished from MJA search fulltext/direct 403 and CINEX search fulltext/direct 203 challenge. No full articles or patient vignettes appear in candidate."
+    },
+    {
+      "claim": "Required source attribution and metadata accompaniment",
+      "result": "passed_for_current_linked_repository_package",
+      "evidence": "Exact acknowledgement/privacy/disclaimer is reproduced. Complete original-release catalogue XML, original archive notice/conversion README and complete expanded supplied metadata are present at linked paths."
+    },
+    {
+      "claim": "Reporting guideline versus scientific acceptance",
+      "result": "passed",
+      "evidence": "CINEX is a reporting framework; STROBE/RECORD applicability is conditional. Existing engineering checks and unrelated admitted studies do not close Irukandji clinical extraction."
+    }
+  ],
+  "attempted_disconfirmation": [
+    {
+      "alternative": "Treat all repeated releases or overlapping hospital series as independent observations.",
+      "outcome": "Rejected by explicit record-unit limits, two-facility 1998 scope, different case definitions and unknown membership; no pooling is proposed."
+    },
+    {
+      "alternative": "Treat the new records or nonblank text as proven incremental clinical information.",
+      "outcome": "Rejected by whole-source literal-presence estimand, retained losses/zeros/schema absence and unresolved annotation/semantic acceptance."
+    },
+    {
+      "alternative": "Require native XLSX before any analysis, or treat CSV as full native-workbook recovery.",
+      "outcome": "Both extremes are rejected: received publisher CSV supports bounded comparison; workbook properties remain unknown."
+    },
+    {
+      "alternative": "A licence link alone satisfies derivative conditions.",
+      "outcome": "The current package contains and links the complete applicable metadata and acknowledgement. Any standalone later export must retain those companions; no automatic future-publication acceptance."
+    }
+  ],
+  "blocking_findings": [],
+  "nonblocking_caveats": [
+    "Original-release catalogue XML is the current received record, including a 2026 revision and successor-release pointer; it is not claimed as byte-identical 2017 metadata or native workbook content.",
+    "No new raw-data redistribution or clinical processing permission follows from aggregate preservation.",
+    "Parent issue 30 remains open; source/report/event reconciliation and independently annotated clinical extraction are still required.",
+    "Review binds these exact files only; hosted/native/current-base and receiving-main qualification remain separate."
+  ],
+  "decision": "source_integration_accepted_with_existing_scientific_and_delivery_boundaries",
+  "issue30_complete": false,
+  "clinical_admission": false,
+  "repository_writes_by_reviewer": false
+}

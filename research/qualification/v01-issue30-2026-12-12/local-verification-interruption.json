@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "timezone": "Australia/Brisbane",
+  "record_type": "local_verification_interruption",
+  "after_receipt": "issue30-after-interrupted.json",
+  "preserved_receipt_status": "running",
+  "observed_events": [
+    "Full after-change verification started with CARGO_BUILD_JOBS=1 and configured pinned Gitleaks.",
+    "Executor disconnected; session collection failed with transport recovery timeout.",
+    "A later read attempt returned HTTP502 BadGateway.",
+    "Executor subsequently reconnected; original candidate and exact accepted aggregate checksum remained present."
+  ],
+  "successful_full_local_qualification": false,
+  "cause_established": false,
+  "next_receiving": "Exact-source GitHub API staging, installed native-hook replay, complete hosted checks and receiving-main verification; no gate waiver."
+}

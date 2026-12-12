@@ -1,0 +1,239 @@
+{
+  "schema": "v01-field-presence-final-contributor-check-v1",
+  "scope": "Only invented CSV fixtures were executed; original and expanded clinical sources were not read by this contributor.",
+  "source_head": "2d911eb5244b5a973a4a065752ddb5bd63de6590",
+  "files": [
+    {
+      "path": "scripts/v01_source_presence.py",
+      "bytes": 16956,
+      "sha256": "d3c88718c487454fe04a7c49a0de02f782212e0a5d773856e46ce7be8cdf19b7",
+      "staging_identity_equal": true
+    },
+    {
+      "path": "scripts/tests/test_v01_source_presence.py",
+      "bytes": 21880,
+      "sha256": "fb199d40815e40be530faa76833a44c3b1418d6fdbabbfe7340d35bf70b7e9fb",
+      "staging_identity_equal": true
+    }
+  ],
+  "commands": [
+    {
+      "name": "tests",
+      "argv": [
+        "/workspace/scratch/18b18f1a523c/rare-venomics-issue30/tools/hf-release/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--branch",
+        "--data-file=/workspace/scratch/18b18f1a523c/v01-issue30-code-staging/final-check-20261212/.coverage-final",
+        "--include=*/v01_source_presence.py",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_v01_source_presence.py",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/18b18f1a523c/rare-venomics-issue30",
+      "started_at_utc": "2026-12-12T12:27:41.639293+00:00",
+      "duration_seconds": 0.4252696269977605,
+      "returncode": 0,
+      "logs": {
+        "stdout": {
+          "path": "/workspace/scratch/18b18f1a523c/v01-issue30-code-staging/final-check-20261212/tests.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "/workspace/scratch/18b18f1a523c/v01-issue30-code-staging/final-check-20261212/tests.stderr.log",
+          "bytes": 3495,
+          "sha256": "047e90bfd6880a9b6551489e3a83f0e7325148037ef1d489ba88d8c7cdc553db"
+        }
+      }
+    },
+    {
+      "name": "ruff",
+      "argv": [
+        "/workspace/scratch/18b18f1a523c/rare-venomics-issue30/tools/hf-release/.venv/bin/ruff",
+        "check",
+        "scripts/v01_source_presence.py",
+        "scripts/tests/test_v01_source_presence.py"
+      ],
+      "cwd": "/workspace/scratch/18b18f1a523c/rare-venomics-issue30",
+      "started_at_utc": "2026-12-12T12:27:41.639547+00:00",
+      "duration_seconds": 0.03224117600620957,
+      "returncode": 0,
+      "logs": {
+        "stdout": {
+          "path": "/workspace/scratch/18b18f1a523c/v01-issue30-code-staging/final-check-20261212/ruff.stdout.log",
+          "bytes": 19,
+          "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+        },
+        "stderr": {
+          "path": "/workspace/scratch/18b18f1a523c/v01-issue30-code-staging/final-check-20261212/ruff.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "name": "ruff-format",
+      "argv": [
+        "/workspace/scratch/18b18f1a523c/rare-venomics-issue30/tools/hf-release/.venv/bin/ruff",
+        "format",
+        "--check",
+        "scripts/v01_source_presence.py",
+        "scripts/tests/test_v01_source_presence.py"
+      ],
+      "cwd": "/workspace/scratch/18b18f1a523c/rare-venomics-issue30",
+      "started_at_utc": "2026-12-12T12:27:41.640318+00:00",
+      "duration_seconds": 0.03158061300200643,
+      "returncode": 0,
+      "logs": {
+        "stdout": {
+          "path": "/workspace/scratch/18b18f1a523c/v01-issue30-code-staging/final-check-20261212/ruff-format.stdout.log",
+          "bytes": 26,
+          "sha256": "3bc53bf3e981a98a34a852e175bf9b77af841edea74fca595d9aedcbaf9a4938"
+        },
+        "stderr": {
+          "path": "/workspace/scratch/18b18f1a523c/v01-issue30-code-staging/final-check-20261212/ruff-format.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "name": "pyright",
+      "argv": [
+        "/workspace/scratch/18b18f1a523c/rare-venomics-issue30/tools/hf-release/.venv/bin/pyright",
+        "--project",
+        "/workspace/scratch/18b18f1a523c/rare-venomics-issue30/pyproject.toml",
+        "scripts/v01_source_presence.py"
+      ],
+      "cwd": "/workspace/scratch/18b18f1a523c/rare-venomics-issue30",
+      "started_at_utc": "2026-12-12T12:27:41.640467+00:00",
+      "duration_seconds": 1.0499156049991143,
+      "returncode": 0,
+      "logs": {
+        "stdout": {
+          "path": "/workspace/scratch/18b18f1a523c/v01-issue30-code-staging/final-check-20261212/pyright.stdout.log",
+          "bytes": 37,
+          "sha256": "6d88a1b220adb7a3d62092b6e38431f0b3fe8babe9864fab90e5849766260332"
+        },
+        "stderr": {
+          "path": "/workspace/scratch/18b18f1a523c/v01-issue30-code-staging/final-check-20261212/pyright.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "name": "coverage-report",
+      "argv": [
+        "/workspace/scratch/18b18f1a523c/rare-venomics-issue30/tools/hf-release/.venv/bin/python",
+        "-m",
+        "coverage",
+        "report",
+        "--data-file=/workspace/scratch/18b18f1a523c/v01-issue30-code-staging/final-check-20261212/.coverage-final",
+        "--show-missing"
+      ],
+      "cwd": "/workspace/scratch/18b18f1a523c/rare-venomics-issue30",
+      "started_at_utc": "2026-12-12T12:27:42.691151+00:00",
+      "duration_seconds": 0.39953731399873504,
+      "returncode": 0,
+      "logs": {
+        "stdout": {
+          "path": "/workspace/scratch/18b18f1a523c/v01-issue30-code-staging/final-check-20261212/coverage-report.stdout.log",
+          "bytes": 6306,
+          "sha256": "c4c0d38ff3166409b7fe6ebebaf048b0557f33f35f819ad55bf96adafe9698ac"
+        },
+        "stderr": {
+          "path": "/workspace/scratch/18b18f1a523c/v01-issue30-code-staging/final-check-20261212/coverage-report.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "name": "coverage-json",
+      "argv": [
+        "/workspace/scratch/18b18f1a523c/rare-venomics-issue30/tools/hf-release/.venv/bin/python",
+        "-m",
+        "coverage",
+        "json",
+        "--data-file=/workspace/scratch/18b18f1a523c/v01-issue30-code-staging/final-check-20261212/.coverage-final",
+        "-o",
+        "/workspace/scratch/18b18f1a523c/v01-issue30-code-staging/final-check-20261212/coverage.json"
+      ],
+      "cwd": "/workspace/scratch/18b18f1a523c/rare-venomics-issue30",
+      "started_at_utc": "2026-12-12T12:27:43.090952+00:00",
+      "duration_seconds": 0.5234192850039108,
+      "returncode": 0,
+      "logs": {
+        "stdout": {
+          "path": "/workspace/scratch/18b18f1a523c/v01-issue30-code-staging/final-check-20261212/coverage-json.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "/workspace/scratch/18b18f1a523c/v01-issue30-code-staging/final-check-20261212/coverage-json.stderr.log",
+          "bytes": 113,
+          "sha256": "6a539a166e60078569bc30c770c36face3b81f208efb775a75701aa23275fc65"
+        }
+      }
+    },
+    {
+      "name": "python-version",
+      "argv": [
+        "/workspace/scratch/18b18f1a523c/rare-venomics-issue30/tools/hf-release/.venv/bin/python",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/18b18f1a523c/rare-venomics-issue30",
+      "started_at_utc": "2026-12-12T12:27:43.614608+00:00",
+      "duration_seconds": 0.0021858260006411,
+      "returncode": 0,
+      "logs": {
+        "stdout": {
+          "path": "/workspace/scratch/18b18f1a523c/v01-issue30-code-staging/final-check-20261212/python-version.stdout.log",
+          "bytes": 14,
+          "sha256": "b01b5da7ac6a0ecc5ff1aee7998c4ad10df616dc53585c5e44d3c6b916cfaf11"
+        },
+        "stderr": {
+          "path": "/workspace/scratch/18b18f1a523c/v01-issue30-code-staging/final-check-20261212/python-version.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  ],
+  "prior_check_preserved": {
+    "path": "/workspace/scratch/18b18f1a523c/v01-issue30-code-staging/contributor-check.json",
+    "sha256": "8a78300647d0fcb7ab3e8403a37d4f676501ff401b82c99bf24588a8cae1c421"
+  },
+  "change_after_prior_check": "Module docstring now accurately includes retained closed event-type categories. No executable behavior or test change.",
+  "coverage": {
+    "covered_lines": 245,
+    "num_statements": 8755,
+    "percent_covered": 2.757461118116856,
+    "percent_covered_display": "3",
+    "missing_lines": 8510,
+    "excluded_lines": 17,
+    "percent_statements_covered": 2.7984009137635635,
+    "percent_statements_covered_display": "3",
+    "num_branches": 3140,
+    "num_partial_branches": 3,
+    "covered_branches": 83,
+    "missing_branches": 3057,
+    "percent_branches_covered": 2.643312101910828,
+    "percent_branches_covered_display": "3"
+  },
+  "coverage_limits": "Subprocess CLI tests passed but isolated parent coverage excludes those subprocesses; codec roundtrip-failure branch unexecuted.",
+  "actual_source_execution": false,
+  "scientific_admission": false,
+  "integrated_paths": [
+    "scripts/v01_source_presence.py",
+    "scripts/tests/test_v01_source_presence.py"
+  ]
+}

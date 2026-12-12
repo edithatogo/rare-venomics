@@ -1,0 +1,251 @@
+"""Independently receive the frozen aggregate using private set-based counting.
+
+This driver never imports the production receiver. It emits check counts only,
+not source keys, rows, narrative values, examples or per-record fingerprints.
+"""
+
+from __future__ import annotations
+
+import argparse
+import copy
+import csv
+import hashlib
+import io
+import json
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+from time import perf_counter
+
+
+PROTOCOL_SHA256 = "fb9d3087f8cfc87adf2c2dc4e5de60ff722634afada49cd1d73a2958a91bb267"
+RESULT_SHA256 = "cd65ad9070739f6721de9694ba88464e04a573bf375de6a437eccb8134224379"
+STATES = ("absent_column", "present_blank", "present_literal")
+FLAGS = (
+    "scientific_admission",
+    "clinical_effects_fitted",
+    "public_row_redistribution",
+    "clinical_values_interpreted",
+    "raw_values_exported",
+)
+INTERPRETATION = (
+    "Exact-header source-record literal presence only. Exterior whitespace is stripped; "
+    "placeholders, zero, negation and unknown tokens are not interpreted. Column absence "
+    "differs from a present blank. Presence does not establish measured clinical findings, "
+    "usable narrative, first contact, independent people/events or reporting-source membership. "
+    "No header aliases, value equivalence, person/event linkage or clinical inference."
+)
+
+
+def require(condition: bool) -> None:
+    if not condition:
+        raise ValueError("independent structural receiving failed")
+
+
+def identity(path: Path, size: int, digest: str) -> bytes:
+    data = path.read_bytes()
+    require(len(data) == size and hashlib.sha256(data).hexdigest() == digest)
+    return data
+
+
+def unique(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    result: dict[str, object] = {}
+    for key, value in pairs:
+        require(key not in result)
+        result[key] = value
+    return result
+
+
+def read_private_source(path: Path, snapshot: dict) -> tuple[set, dict, dict]:
+    data = identity(path, snapshot["bytes"], snapshot["sha256"])
+    text = data.decode("cp1252", errors="strict")
+    require(text.encode("cp1252", errors="strict") == data)
+    reader = csv.reader(io.StringIO(text, newline=""), strict=True)
+    headers = next(reader)
+    require(headers == snapshot["ordered_headers"] and len(headers) == len(set(headers)))
+    key_column = headers.index("CSIRO_ID")
+    type_column = headers.index("EVENT_TYPE")
+    keys: set[str] = set()
+    categories: dict[str, str] = {}
+    present = {header: set() for header in headers}
+    for cells in reader:
+        require(len(cells) == len(headers))
+        key = cells[key_column].strip()
+        require(bool(key) and key not in keys)
+        category = cells[type_column]
+        require(category in {"sting", "specimen", "salp"})
+        keys.add(key)
+        categories[key] = category
+        for header, cell in zip(headers, cells, strict=True):
+            if cell.strip():
+                present[header].add(key)
+        del cells, cell
+    require(len(keys) == snapshot["row_count"])
+    require(dict(Counter(categories.values())) == {
+        key: value for key, value in snapshot["source_event_type_counts"].items() if value
+    })
+    return keys, present, categories
+
+
+def state_sets(keys: set, present: dict, field: str) -> dict[str, set]:
+    if field not in present:
+        return {"absent_column": keys, "present_blank": set(), "present_literal": set()}
+    return {
+        "absent_column": set(),
+        "present_blank": keys - present[field],
+        "present_literal": keys & present[field],
+    }
+
+
+def derive(protocol: dict, original: tuple, expanded: tuple) -> dict:
+    old_keys, old_present, old_types = original
+    new_keys, new_present, new_types = expanded
+    shared = old_keys & new_keys
+    additional = new_keys - old_keys
+    require(old_keys <= new_keys)
+    require(all(old_types[key] == new_types[key] for key in shared))
+    comparison = {
+        "shared_record_identifiers": len(shared),
+        "original_only_record_identifiers": len(old_keys - new_keys),
+        "expanded_only_record_identifiers": len(additional),
+    }
+    require(comparison == protocol["source_version_comparison"])
+    fields = sorted(set(old_present) | set(new_present))
+    require(len(fields) == 52)
+    partitions = {
+        "original": (old_keys, old_present),
+        "expanded_total": (new_keys, new_present),
+        "expanded_shared": (shared, new_present),
+        "expanded_additional": (additional, new_present),
+    }
+    segments = {}
+    for name, (keys, present) in partitions.items():
+        field_results = {}
+        for field in fields:
+            groups = state_sets(keys, present, field)
+            counts = {state: len(groups[state]) for state in STATES}
+            require(sum(counts.values()) == len(keys))
+            field_results[field] = {
+                **counts,
+                "literal_fraction_of_source_records": counts["present_literal"] / len(keys)
+                if keys else None,
+            }
+        segments[name] = {"source_records": len(keys), "fields": field_results}
+    transitions = {}
+    for field in fields:
+        old_groups = state_sets(shared, old_present, field)
+        new_groups = state_sets(shared, new_present, field)
+        transitions[field] = {
+            before: {after: len(old_groups[before] & new_groups[after]) for after in STATES}
+            for before in STATES
+        }
+    return {
+        "schema": "v01-eatlas-field-presence-receipt-v1",
+        "status": "passed",
+        "protocol_sha256": PROTOCOL_SHA256,
+        "snapshots": {
+            name: {
+                "kind": spec["kind"],
+                "bytes": spec["bytes"],
+                "sha256": spec["sha256"],
+                "encoding": spec["encoding"],
+                "ordered_headers": spec["ordered_headers"],
+                "source_records": spec["row_count"],
+                "source_event_type_counts": spec["source_event_type_counts"],
+            }
+            for name, spec in protocol["snapshots"].items()
+        },
+        "source_version_comparison": comparison,
+        "segments": segments,
+        "shared_record_presence_transitions": {"source_records": len(shared), "fields": transitions},
+        "interpretation": INTERPRETATION,
+        **{flag: False for flag in FLAGS},
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--private-inputs", type=Path, required=True)
+    parser.add_argument("--protocol", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    started = datetime.now(timezone.utc).isoformat()
+    begin = perf_counter()
+    protocol = json.loads(identity(args.protocol, 3471, PROTOCOL_SHA256), object_pairs_hook=unique)
+    received_bytes = identity(args.private_inputs / "presence-result.json", 66230, RESULT_SHA256)
+    received = json.loads(received_bytes, object_pairs_hook=unique)
+    original = read_private_source(
+        args.private_inputs / "original.csv", protocol["snapshots"]["original_2017_csv"]
+    )
+    expanded = read_private_source(
+        args.private_inputs / "expanded.csv", protocol["snapshots"]["expanded_2018_csv"]
+    )
+    expected = derive(protocol, original, expanded)
+    require(received == expected)
+    controls = []
+    for control in ("changed_count", "changed_transition", "extra_source_key_output"):
+        modified = copy.deepcopy(received)
+        if control == "changed_count":
+            modified["segments"]["original"]["fields"]["EVENT_COMMENTS"]["present_literal"] += 1
+        elif control == "changed_transition":
+            modified["shared_record_presence_transitions"]["fields"]["EVENT_COMMENTS"][
+                "present_blank"
+            ]["present_literal"] += 1
+        else:
+            modified["unapproved_record_key_output"] = "entirely-invented-marker"
+        require(modified != expected)
+        controls.append({"control": control, "different_output_rejected": True})
+    source_keys = original[0] | expanded[0]
+    def string_leaves(value):
+        if isinstance(value, str):
+            yield value
+        elif isinstance(value, dict):
+            for key, child in value.items():
+                yield key
+                yield from string_leaves(child)
+        elif isinstance(value, list):
+            for child in value:
+                yield from string_leaves(child)
+    require(not source_keys.intersection(string_leaves(received)))
+    receipt = {
+        "schema_version": 1,
+        "reviewer": "v01_acceptance_audit",
+        "started_at_utc": started,
+        "finished_at_utc": datetime.now(timezone.utc).isoformat(),
+        "elapsed_seconds": perf_counter() - begin,
+        "status": "passed",
+        "method": "Independent stdlib CSV reader with sets of source keys per field; counts and transitions use set intersections, without importing the production implementation.",
+        "protocol_sha256": PROTOCOL_SHA256,
+        "received_output": {"bytes": len(received_bytes), "sha256": RESULT_SHA256},
+        "independent_equalities": {
+            "complete_json_object_equal": True,
+            "fields": 52,
+            "source_partitions": 4,
+            "presence_state_counts": 624,
+            "shared_transition_counts": 468,
+            "literal_fractions": 208,
+            "original_source_records": len(original[0]),
+            "expanded_source_records": len(expanded[0]),
+            "source_metadata_and_header_bindings": True,
+            "all_shared_closed_event_categories": True,
+            "all_interpretation_and_false_admission_flags": True,
+        },
+        "disclosure_checks": {
+            "fixed_aggregate_schema_exact": True,
+            "no_source_key_among_output_string_leaves": True,
+            "no_category_conditioned_presence_cube": True,
+            "no_individual_rows_examples_lengths_or_fingerprints": True,
+            "no_raw_source_values_emitted_to_output_or_tool_log": True,
+            "source_values_processed_only_for_presence_key_and_closed_category": True,
+        },
+        "falsification_controls": controls,
+        "clinical_admission": False,
+        "issue30_complete": False,
+    }
+    require(not args.output.exists())
+    args.output.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({"status": "passed", "state_counts": 624, "transition_counts": 468, "fractions": 208, "falsification_controls": len(controls)}))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "review_id": "V01-ISSUE30-AGGREGATE-INDEPENDENT-20261212",
+  "reviewer": "v01_acceptance_audit",
+  "review_kind": "actual_independent_reconstruction_and_public_projection_review",
+  "created_at_utc": "2026-12-12T12:33:17.436612+00:00",
+  "source_revision": "2d911eb5244b5a973a4a065752ddb5bd63de6590",
+  "reviewed_output": {
+    "path": "presence-result.json",
+    "bytes": 66230,
+    "sha256": "cd65ad9070739f6721de9694ba88464e04a573bf375de6a437eccb8134224379"
+  },
+  "actual_execution_receipt": {
+    "path": "execution.json",
+    "bytes": 2524,
+    "sha256": "34a43447d3e0a335db59baf07e5e8000f6eed3ee09a46c53daf3348139676594",
+    "note": "The pre-receiving public_projection_accepted=false flag is preserved as its actual observation time; this later review records separate acceptance."
+  },
+  "independent_reconstruction": {
+    "path": "independent-reconstruction.json",
+    "bytes": 1839,
+    "sha256": "0920e05b9d7a91eff89ff4b43f902da50b0f4d540929913524d06ffe1c4b930c"
+  },
+  "source_bindings": {
+    "protocol_sha256": "fb9d3087f8cfc87adf2c2dc4e5de60ff722634afada49cd1d73a2958a91bb267",
+    "production_code_sha256": "d3c88718c487454fe04a7c49a0de02f782212e0a5d773856e46ce7be8cdf19b7",
+    "original_csv_sha256": "6bcae337a48217149f217455d656a77fa1c40b671102eeca817ce5ebc3dde42f",
+    "expanded_csv_sha256": "df52a028be50de80035cfceda427716b56c0ffaaeb4caa65606a77b44af7f61d"
+  },
+  "independently_received": {
+    "all_624_presence_state_counts": true,
+    "all_468_transition_cells": true,
+    "all_208_fractions": true,
+    "all_count_types_are_integer_not_boolean": true,
+    "all_fraction_types_are_float": true,
+    "all_52_exact_header_names": true,
+    "all_four_partition_denominators": true,
+    "source_key_containment_and_shared_category_equality": true,
+    "source_metadata_hash_size_and_schema": true,
+    "complete_output_matches_independent_set_based_reconstruction": true,
+    "three_changed_output_controls_detected": true
+  },
+  "public_projection_review": {
+    "scope": "Whole-source and broad source-membership literal-presence aggregates only",
+    "counts_retain_mixed_source_record_unit": true,
+    "no_narratives_values_names_coordinates_or_individual_dates": true,
+    "no_source_ids_or_per_record_fingerprints_or_presence_vectors": true,
+    "no_category_conditioned_or_clinical_value_subgroup_table": true,
+    "no_reporting_origin_or_person_event_labels_inferred": true,
+    "original_reference_and_expanded_public_reference_remain_distinct": true,
+    "all_decreases_zeroes_unchanged_fields_and_schema_absences_retained": true,
+    "small_transition_counts_do_not_label_rare_clinical_values_or_single_record_strata": true,
+    "universal_cell_threshold_or_irreversible_anonymity_claimed": false,
+    "interpretation_is_explicitly_limited_to_documentary_availability": true
+  },
+  "source_terms": {
+    "basis": "Existing separately received eAtlas source-specific CC BY 3.0 Australia notices, attribution and metadata-accompaniment/privacy conditions; no new licence or hosting authority inferred.",
+    "attribution": "Based on or contains data provided by Dr Lisa-ann Gershwin (Australian Marine Stinger Advisory Services) and CSIRO.",
+    "existing_full_accompanying_metadata": {
+      "path": "research/qualification/venomics-curation-2026-12-11/v01/expanded-accompanying-metadata.txt",
+      "bytes": 8595,
+      "sha256": "c6faa30126644d587f2a7a9c418b5da67d88389b83a4450c148c2be74954fb0e"
+    },
+    "delivery_requirement": "Accompany the derivative with the full source metadata and acknowledgement using the established source-specific bundle; preserve the separately received original2017 notice. No raw mirror is selected."
+  },
+  "remaining_boundaries": [
+    "No native XLSX equivalence or report1268-to-release crosswalk.",
+    "No adjudicated person/event identity, reporting-source category or first-contact chronology.",
+    "No independently annotated clinical extraction baseline or clinical N1.",
+    "Selected Chinese/Bothrops and aggregate results do not admit eAtlas inference.",
+    "Repository delivery still requires actual full hosted/native/current-base checks and receiving-main evidence."
+  ],
+  "decision": {
+    "aggregate_content": "accepted_for_public_preservation_with_existing_required_source_metadata",
+    "source_presence_comparison": "independently_accepted",
+    "new_raw_source_publication": false,
+    "clinical_extraction_baseline_validated": false,
+    "clinical_admission": false,
+    "issue30_complete": false
+  }
+}

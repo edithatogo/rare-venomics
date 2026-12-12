@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "review_id": "V01-ISSUE30-DOCUMENTATION-INDEPENDENT-20261212",
+  "reviewer": "v01_extraction_review",
+  "created_at_utc": "2026-12-12T12:35:34.702168+00:00",
+  "base_sha": "2d911eb5244b5a973a4a065752ddb5bd63de6590",
+  "scope": "Independent review of root-authored documentation and Conductor edits only. Reviewer authored v01_source_presence.py and its tests; those files are explicitly excluded from independent approval.",
+  "excluded": [
+    "Own implementation and tests",
+    "Private original CSVs and clinical source values",
+    "Independent scientific validation of primary publications",
+    "Independent numeric reconstruction or disclosure acceptance of aggregate presence output"
+  ],
+  "reviewed_files": [
+    {
+      "path": "conductor/dependencies.json",
+      "bytes": 95228,
+      "sha256": "efba81e97800e0a5df939bd1bc26852f743d736d132c654192c73029bc408d74"
+    },
+    {
+      "path": "conductor/work-packages.json",
+      "bytes": 124421,
+      "sha256": "7376dea57fc3ed4f12c3e0b510b955dfb3ca1a84036ba041ce05451e65a2a6df"
+    },
+    {
+      "path": "conductor/tracks/v01-toxinology/index.md",
+      "bytes": 5278,
+      "sha256": "f038c73d6864163373c3a6de8c53756967960665b80ad313b55d88e217b7f79e"
+    },
+    {
+      "path": "conductor/tracks/v01-toxinology/plan.md",
+      "bytes": 30553,
+      "sha256": "33d322002d563164c335e17b36cb7a90676a86cdf0cf2fbf05a39df06ae078fd"
+    },
+    {
+      "path": "conductor/tracks/v01-toxinology/sources.md",
+      "bytes": 11287,
+      "sha256": "15558fc1b852038fe2dd8fb914e97dc20e2e107cecb15fdd2348501555c2c971"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/README.md",
+      "bytes": 7267,
+      "sha256": "b14a761911dd784b0a1386a8a2976e806cdddd691bf877d9d8097e087221a89a"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/acceptance.json",
+      "bytes": 5494,
+      "sha256": "46ed6431cc55510616fdd4212e8d4eb8c97b0175cec55a4004e6f368a4a73118"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/annotation-handoff.md",
+      "bytes": 5076,
+      "sha256": "7da455bd714d6bfd6eb874f4e610274c53034e9faf9fdb37e0a33d8ad0ad4616"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/prospective-decision.json",
+      "bytes": 3575,
+      "sha256": "beea3a6c1f15c6bffe4c059b44fd2633d7b5feb3bfd4b1ce5bae5bd099aa5279"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/integration-context.json",
+      "bytes": 6000,
+      "sha256": "82c4277b232335d1de2bf03d742112d9fa1105b948cf5515cc5ff9351ce4df06"
+    }
+  ],
+  "actual_checks": {
+    "dependency_count_before": 71,
+    "dependency_count_after": 71,
+    "milestone_ids_unchanged": true,
+    "all_milestone_statuses_and_edges_unchanged": true,
+    "changed_milestone_objects": [
+      "V01.source_metadata",
+      "V01.event_source_bytes",
+      "V01.public_subset_bytes"
+    ],
+    "dependency_other_top_level_fields_unchanged": true,
+    "prior_work_package_count": 15,
+    "current_work_package_count": 16,
+    "added_packages": [
+      "WP-V01-ISSUE30-01"
+    ],
+    "removed_packages": [],
+    "changed_prior_package_objects": [
+      "WP-LIMMA-FOLLOWON-01"
+    ],
+    "all_nonlimma_prior_package_objects_semantically_identical": true,
+    "limma_prior_exclusions_retained": true,
+    "limma_other_fields_unchanged": true,
+    "limma_only_register_reservation_removed": true,
+    "active_path_overlaps": [],
+    "new_package_evidence_hashes_match": true,
+    "decision_before_actual_source_execution": true,
+    "independent_protocol_code_review_before_actual_execution": true,
+    "decision_protocol_and_method_hashes_match": true
+  },
+  "findings": [
+    {
+      "id": "DOC-01",
+      "severity": "medium",
+      "path": "conductor/work-packages.json",
+      "finding": "Serial register-transfer evidence locator contains v01-issue #30-2026-12-12 rather than the existing v01-issue30-2026-12-12 directory.",
+      "requested_repair": "Correct the exact evidence path; preserve the actual source-bound transfer and historical package state."
+    },
+    {
+      "id": "DOC-02",
+      "severity": "medium",
+      "path": "research/qualification/v01-issue30-2026-12-12/annotation-handoff.md",
+      "finding": "Final section orders delivery of benchmark execution/results before the instruction to make N0/N1 admission. Earlier freeze language is correct but this later instruction is contradictory.",
+      "requested_repair": "State N0/N1 and source-specific admission precede real benchmark execution; N2 follows complete results."
+    },
+    {
+      "id": "DOC-03",
+      "severity": "medium",
+      "path": "research/qualification/v01-issue30-2026-12-12/annotation-handoff.md",
+      "finding": "Existing exact-span evaluator is described as reporting field/source metrics; current baseline implementation groups output only by field.",
+      "requested_repair": "Distinguish existing field-level scoring from future prespecified source-stratified evaluation using independently justified labels and locked units."
+    }
+  ],
+  "disposition": "changes_requested_for_three_documentation_findings",
+  "delivery_conditions": [
+    "Complete independent aggregate reconstruction/disclosure review and add the bound presence-result.json before public delivery; current execution receipt correctly says projection acceptance false.",
+    "Keep issue30 open for source event/report semantics, applicable person linkage and independent clinical annotation/extraction acceptance.",
+    "Preserve institution-confirmed current use; do not create a blanket new institutional hold.",
+    "Full verifier/native-hook/current-head/receiving checks remain independent engineering requirements."
+  ],
+  "no_source_processing": true,
+  "no_external_writes": true
+}

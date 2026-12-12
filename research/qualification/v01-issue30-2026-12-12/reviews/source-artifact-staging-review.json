@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "reviewer": "v01_extraction_review",
+  "reviewed_at_utc": "2026-12-12T12:58:57.820661+00:00",
+  "scope": "Only two exact original archive notices, their narrow Git attributes, and source-artifact-staging.json. Production code, other evidence bindings and full qualification are excluded.",
+  "archive": {
+    "path": "/workspace/scratch/18b18f1a523c/evidence-resolution-sources/v01/historical-original-20171018.zip",
+    "bytes": 1305845,
+    "sha256": "3e52eb989b7bd9e9bb9536664cfe587dbc49a0bccd2a70b5ff2a44f5a982bc3c"
+  },
+  "files": [
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/original-accompanying-metadata.txt",
+      "archive_member": "metadata.txt",
+      "bytes": 119,
+      "sha256": "a4511905140972a8b2b57d32836b42107b93eba9e09a86c2116aa61db2592fe6",
+      "archive_worktree_staged_identical": true,
+      "crlf_sequences": 2,
+      "trailing_space_present": false,
+      "final_newline": false,
+      "receipt_matches": true
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/original-conversion-readme.txt",
+      "archive_member": "README.txt",
+      "bytes": 136,
+      "sha256": "fc43a2a211819ba5a7385d6f62efb972894a19050cb24a38c980e327e6202099",
+      "archive_worktree_staged_identical": true,
+      "crlf_sequences": 0,
+      "trailing_space_present": true,
+      "final_newline": false,
+      "receipt_matches": true
+    }
+  ],
+  "attributes": {
+    "path": ".gitattributes",
+    "sha256": "e598f190360842f492a04b2a69d19274bce30c1bb5a7107a89618c4c1b6d8070",
+    "previous_reviewed_sha256": "ee9a669e9fb830f2e98f9d509d5105f230a782698655f3f4c940718d58a3ab88",
+    "delta": "One explanatory comment; add -diff to each of the two existing exact -text notice rules. All prior attribute lines unchanged."
+  },
+  "staging_receipt": {
+    "path": "research/qualification/v01-issue30-2026-12-12/source-artifact-staging.json",
+    "sha256": "438df5480fea1b1e553c2353d6d7115607eb231df09ce8960806ddb6337da1c4"
+  },
+  "actual_checks": {
+    "archive_identity": true,
+    "both_exact_archive_worktree_index_bytes": true,
+    "exact_prior_attribute_delta": true,
+    "both_index_attributes_unset": true,
+    "actual_remaining_whitespace_check_passes": true,
+    "no_qualification_or_clinical_promotion": true,
+    "files_stable": true,
+    "isolated_default_text_reproduces_provider_whitespace": true
+  },
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--text",
+        "--check",
+        "--",
+        "research/qualification/v01-issue30-2026-12-12/original-accompanying-metadata.txt",
+        "research/qualification/v01-issue30-2026-12-12/original-conversion-readme.txt"
+      ],
+      "exit_code": 0,
+      "whitespace_findings": 0,
+      "diagnostic_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "purpose": "Initial insufficient reproduction: active -diff attributes retained. Preserved as method history, not a product failure."
+    }
+  ],
+  "findings": [],
+  "decision": "accept_exact_provider_artifact_staging",
+  "limits": [
+    "Only archive metadata.txt and README.txt were decompressed; no clinical CSV member or record value was read.",
+    "The attribute change suppresses text diff/whitespace handling for these two exact source artifacts only. Raw, working and staged bytes remain independently identical.",
+    "No full suite, rebuild or fresh review of production code/protocol/results was performed."
+  ],
+  "reproduction": {
+    "method": "Copied the two unchanged public archive notices into an isolated temporary directory outside the worktree; default no-index text whitespace checking identified two original metadata CRLF endings and one original README trailing space. Temporary files were removed. No root or index mutation.",
+    "checks": [
+      {
+        "path": "research/qualification/v01-issue30-2026-12-12/original-accompanying-metadata.txt",
+        "exit_code": 3,
+        "whitespace_findings": 2,
+        "diagnostic_sha256": "049554c0a9ffed084bc03ad6568a918e5b358a478ed5cf9a0cc397988e1183b7",
+        "stderr_bytes": 0
+      },
+      {
+        "path": "research/qualification/v01-issue30-2026-12-12/original-conversion-readme.txt",
+        "exit_code": 3,
+        "whitespace_findings": 1,
+        "diagnostic_sha256": "2fad30af024de10fee8cd57382881d2e97fa465ce51655be6fe6377ea2ee321c",
+        "stderr_bytes": 0
+      }
+    ]
+  },
+  "verification_method_amendment": {
+    "initial_attempt_path": "/workspace/scratch/18b18f1a523c/v01-issue30-code-staging/docs-review/source-artifact-staging-review-attempt1.json",
+    "sha256": "ca7dee478a8da9e0f2cbf334c8c0e19a19f594be77c1485692a811fb1786c0ef",
+    "reason": "The first attempt used --text on the worktree index while -diff attributes were active. Git still suppressed whitespace diagnostics for these paths; this could not reproduce the former default-text result. The isolated no-index check corrects the verification method without altering source or acceptance criteria. The initial attempt remains preserved."
+  }
+}

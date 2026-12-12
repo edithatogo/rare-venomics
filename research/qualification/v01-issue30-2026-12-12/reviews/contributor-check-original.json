@@ -1,0 +1,63 @@
+{
+  "schema": "v01-field-presence-contributor-check-v1",
+  "scope": "Invented fixtures and source-code/protocol metadata only; no original or expanded clinical CSV was read by this contributor.",
+  "files": [
+    {
+      "path": "scripts/v01_source_presence.py",
+      "bytes": 16926,
+      "sha256": "546bcba46a11cd1d9ba1a77e0c5fbf6d7e82def6cb6a1f6f2d879b9beb4df303"
+    },
+    {
+      "path": "scripts/tests/test_v01_source_presence.py",
+      "bytes": 21880,
+      "sha256": "fb199d40815e40be530faa76833a44c3b1418d6fdbabbfe7340d35bf70b7e9fb"
+    },
+    {
+      "path": "protocol.json",
+      "bytes": 3471,
+      "sha256": "fb9d3087f8cfc87adf2c2dc4e5de60ff722634afada49cd1d73a2958a91bb267"
+    }
+  ],
+  "runtime": "Python 3.15.2",
+  "tests": {
+    "command": "PYTHONPATH=staging/scripts:receiving-worktree/scripts receiving-worktree/tools/hf-release/.venv/bin/python -m coverage run --branch --include='*/v01_source_presence.py' -m unittest discover -s scripts/tests -p test_v01_source_presence.py -v",
+    "tests": 18,
+    "failed": 0,
+    "reported_seconds": 0.181,
+    "exit_code": 0,
+    "record_basis": "Actual tool output; not a reconstructed original test log."
+  },
+  "ruff": {
+    "format": "Repository pyproject.toml; completed",
+    "check_exit_code": 0
+  },
+  "pyright": {
+    "project": "Receiving-worktree pyproject.toml strict configuration",
+    "errors": 0,
+    "warnings": 0,
+    "information": 0,
+    "exit_code": 0
+  },
+  "coverage": {
+    "covered_lines": 209,
+    "num_statements": 223,
+    "percent_covered": 94.71947194719472,
+    "percent_covered_display": "95",
+    "missing_lines": 14,
+    "excluded_lines": 0,
+    "percent_statements_covered": 93.72197309417041,
+    "percent_statements_covered_display": "94",
+    "num_branches": 80,
+    "num_partial_branches": 2,
+    "covered_branches": 78,
+    "missing_branches": 2,
+    "percent_branches_covered": 97.5,
+    "percent_branches_covered_display": "98"
+  },
+  "coverage_limit": "CLI subprocess execution passed but is not included in the isolated parent coverage; codec roundtrip-failure branch is also unexecuted.",
+  "independent_review_repair": "Retain closed EVENT_TYPE enums privately and reject shared-key category mismatch, including swaps that preserve whole-source totals. Add aggregate conservation guard and invented tampered-output tests.",
+  "actual_source_execution": false,
+  "scientific_admission": false,
+  "repo_files_modified": false,
+  "integration_owner": "root"
+}

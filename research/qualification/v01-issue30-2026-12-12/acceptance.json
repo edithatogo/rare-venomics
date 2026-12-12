@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "timezone": "Australia/Brisbane",
+  "repository": "edithatogo/rare-venomics",
+  "issue": 30,
+  "issue_complete": false,
+  "scope": "Evidence-based acceptance of the source-completeness increment; broader clinical requirements remain open.",
+  "items": [
+    {
+      "requirement": "Exact published 2017 and 2018 source files, hashes and terms",
+      "status": "met_for_published_csv",
+      "evidence": [
+        "../venomics-evidence-resolution-2026-12-12/v01/source-recovery.json",
+        "protocol.json",
+        "header-audit.json"
+      ],
+      "limitation": "Native XLSX properties and unreleased database inputs remain outside the received CSV scope."
+    },
+    {
+      "requirement": "Source-record version mapping",
+      "status": "met",
+      "evidence": [
+        "../venomics-evidence-resolution-2026-12-12/v01/unit-mapping.json",
+        "execution.json"
+      ],
+      "limitation": "265 original keys are contained in 1081 expanded keys; records are not independently established people or events."
+    },
+    {
+      "requirement": "Quantified original-to-expanded field availability",
+      "status": "met_for_independently_reconstructed_literal_presence",
+      "evidence": [
+        "protocol.json",
+        "protocol-method.md",
+        "execution.json",
+        "presence-result.json",
+        "reviews/independent-reconstruction.json",
+        "reviews/public-aggregate-review.json",
+        "source-notice.md"
+      ],
+      "limitation": "All 52 exact headers; literal presence only, no clinical semantic missingness or information-value claim."
+    },
+    {
+      "requirement": "Published Cairns source and denominator reconciliation",
+      "status": "met_at_study_level",
+      "evidence": [
+        "primary-publication-reconciliation.json",
+        "primary-visual-verification.json"
+      ],
+      "limitation": "Individual membership in eAtlas or shared membership among hospital series remains unknown."
+    },
+    {
+      "requirement": "Adjudicated record/report/event/person mapping and duplicate handling",
+      "status": "held_missing_evidence",
+      "evidence": [
+        "../venomics-evidence-resolution-2026-12-12/v01/unit-mapping.json"
+      ],
+      "needed": "Permitted source-record-to-report/event crosswalk with adjudication and uncertain/excluded cases. Person key only where the selected question requires repeated-person identity.",
+      "owner": "Source custodian and qualified clinical source reviewer"
+    },
+    {
+      "requirement": "Hospital/lifesaving/media membership and first-contact/transfer/outcome semantics",
+      "status": "held_missing_evidence",
+      "evidence": [
+        "primary-publication-reconciliation.json",
+        "annotation-handoff.md"
+      ],
+      "needed": "Evidence-backed source attribution and clinical semantic review; HOSPITAL, RETRIEVAL and PATROL do not substitute.",
+      "owner": "V01 clinical source reviewer"
+    },
+    {
+      "requirement": "Independent annotation and validated real-source extraction baseline",
+      "status": "held_missing_evidence",
+      "evidence": [
+        "annotation-handoff.md",
+        "../../../scripts/clinical_extraction_baselines.py",
+        "../../../scripts/clinical_extraction_eval.py"
+      ],
+      "needed": "Double-annotated adjudicated reference, locked event/report-separated evaluation, actual complete field/source errors, abstention and reviewer time; clinically justified thresholds frozen before performance.",
+      "owner": "V01 investigator and independent qualified annotators"
+    },
+    {
+      "requirement": "Prior-art, estimand and explicit disposition",
+      "status": "met_for_bounded_documentation_audit",
+      "evidence": [
+        "prospective-decision.json",
+        "protocol-method.md",
+        "primary-publication-reconciliation.json"
+      ],
+      "limitation": "Benchmark/documentation-only; hold event/person clinical inference and unvalidated extraction. No standalone novelty or clinical N1 claim."
+    },
+    {
+      "requirement": "Current-use institutional basis",
+      "status": "already_met",
+      "evidence": [
+        "../../source-access-ethics.md#8-december--owner-confirmation-for-current-use"
+      ],
+      "limitation": "Owner-confirmed8December scope retained; no new determination or changed-use permission inferred."
+    },
+    {
+      "requirement": "Historical workbook and report1268-to-release265/1081 reconciliation",
+      "status": "held_source_specific",
+      "evidence": [
+        "workbook-search-receipt.json",
+        "../venomics-evidence-resolution-2026-12-12/v01/README.md"
+      ],
+      "needed": "Original workbook only for workbook-specific preservation questions; custodian release inclusion/exclusion crosswalk for1268reportedrecords. Neither gap invalidates exact receivedCSVfacts.",
+      "owner": "Source custodian"
+    }
+  ],
+  "unchanged_milestone_scopes": "V01.clinical_source_qc, V01.n1_admission and V01.results are complete only for separately selected Chinese/Bothrops results, not eAtlas narrative acceptance. V01.aggregate_results is a separate published-table result.",
+  "clinical_inference_admitted": false,
+  "independent_annotation_received": false,
+  "source_record_counts_are_people": false,
+  "models_required_for_deterministic_baseline": false,
+  "external_messages_sent": false,
+  "closure_rule": "Keep the parent issue open until remaining event/report and independently validated extraction requirements are accepted, or the investigator explicitly concludes that scientific scope; do not substitute synthetic fixtures or unrelated completed studies."
+}

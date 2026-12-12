@@ -337,7 +337,7 @@
       "acceptance": [
         "All eleven reviewed blobs, exact current-base native-hook replay, four required provider checks and independent Codex review received.",
         "Receiving main6074b9fb3fa28931b7521069782aab98ae49dde1 preserves the exact accepted tree and passes all44Strict checks.",
-        "FAIR tool failures and remaining A01–A08 requirements remain explicit; this bounded package does not complete them."
+        "FAIR tool failures and remaining A01\u2013A08 requirements remain explicit; this bounded package does not complete them."
       ],
       "context": [
         "AGENTS.md",
@@ -382,7 +382,7 @@
     },
     {
       "id": "WP-ASSURANCE-01",
-      "objective": "Continue the received PR211 assurance increment by repairing newly uncovered requirement discovery, reconciling completed source/design and Colab receiving, and qualifying the integrated candidate while retaining unresolved A01–A08 controls.",
+      "objective": "Continue the received PR211 assurance increment by repairing newly uncovered requirement discovery, reconciling completed source/design and Colab receiving, and qualifying the integrated candidate while retaining unresolved A01\u2013A08 controls.",
       "status": "active",
       "milestones": [
         "A01.registry_policy",
@@ -604,7 +604,7 @@
         "Preserve the seven numerical/backend paths independently owned by PR188 and all frozen scientific sources, protocols, results and private exports.",
         "No new publisher, scheduler, autonomous merge writer, paid service, token, third-party submission or communication. The Irukandji email remains unsent.",
         "Existing four app-bound required contexts and zero required human approvals remain; browser-unavailable settings and unobserved account recovery stay explicit.",
-        "Only the current-source qualified bounded increment may be received; wider A01–A08 controls with absent external evidence remain unresolved.",
+        "Only the current-source qualified bounded increment may be received; wider A01\u2013A08 controls with absent external evidence remain unresolved.",
         "Preserve received PR209 source and policy changes at4fe932bbf3e5baf8d86bbac39d33de197232cd33. The shared Conductor paths are integrated serially here; refreshed Hub card/inventory must receive all registered releases at actual immutable revisions.",
         "PR211's bounded maintenance and immutable assurance-metadata increment is received at 555af36ee85daabaa2c5e3d2e6cfd4b5ade30523, with release revision 2d950e9df47000e35efdaa61681150156bc25805. Only conductor/work-packages.json transfers serially to WP-VENOMICS-DESIGNS-01; source-bound acceptance and receiving are recorded in research/qualification/venomics-designs-2026-12-11/integration-handoff-2026-12-11.json. The assurance package remains active with all other path reservations and unresolved external, scientific and Colab conditions preserved.",
         "At the 11 December continuity start, PR212 source/design and PR213 synthetic Colab acceptance are complete and their packages are received. The shared register returns serially from WP-COLAB-R-01 to this existing continuation. All 98 previous assurance path reservations remain in its union; the two requirements paths transfer internally to root for the bounded repair. Four new evidence paths and the register make 103 reservations. Historical PR211 source and receiving identities remain above; the current branch and eventual PR require fresh qualification. Scientific, external-account, provider readback and central registry conditions remain unresolved.",
@@ -1837,7 +1837,7 @@
     {
       "id": "WP-LIMMA-PIN-REPAIR-01",
       "objective": "Restore research/contracts/limma-named-v1.json to the previously qualified consumer pin c08c53943a7acb9c6a1152df8d79e27cffe7199b while full-scale compatibility receiving remains failed, add a regression test preventing premature pin activation, and reconcile PR188 receiving evidence.",
-      "status": "active",
+      "status": "received",
       "milestones": [
         "T07.synthetic_consumer",
         "T07.consumer_contract",
@@ -1845,7 +1845,7 @@
       ],
       "integrator": "root",
       "branch": "repair/t07-restore-limma-consumer-pin-20261212",
-      "pull_request": null,
+      "pull_request": 223,
       "acceptance": [
         "Restore research/contracts/limma-named-v1.json to c08c53943a7acb9c6a1152df8d79e27cffe7199b (SHA-256 bd3b5c667459851559f9da3a6248af9b0a52a965e4101d4cdbe5d21014cd4e48) so Strict verification exercises the qualified consumer pin until full-scale receiving passes.",
         "Add a regression test in scripts/tests/test_limma_integration.py verifying that the default consumer manifest does not advance to held candidate 11c603d61bf3ee581f8c0dffd83d0fec4ff3088a while full-exchange-receiving.json reports current_all_existing_tolerances_met=false.",
@@ -1866,7 +1866,6 @@
         {
           "owner": "root",
           "paths": [
-            "conductor/work-packages.json",
             "conductor/tracks/t07-backend-qualification/plan.md",
             "research/contracts/limma-named-v1.json",
             "research/qualification/pr188-follow-on-2026-12-12/pr188-receiving-and-pin-repair-2026-12-12.json",
@@ -1880,12 +1879,184 @@
           "path": "research/qualification/pr188-follow-on-2026-12-12/pr188-receiving-and-pin-repair-2026-12-12.json",
           "sha256": "69d2e9b752425b9a20b8b84aa92025382919ebc6edbece931d14d24de4926ba8",
           "source_sha": "2d911eb5244b5a973a4a065752ddb5bd63de6590"
+        },
+        {
+          "kind": "acceptance",
+          "path": "research/qualification/v01-issue30-2026-12-12/pr223-receiving.json",
+          "sha256": "eeb313be75072df6b3f808ca58ec0478acea120402ee9ea570da997e31b3dd9a",
+          "source_sha": "6522c4f65fa9b22f9954aba9424b586e144e10e1"
+        },
+        {
+          "kind": "receiving",
+          "path": "research/qualification/v01-issue30-2026-12-12/pr223-receiving.json",
+          "sha256": "eeb313be75072df6b3f808ca58ec0478acea120402ee9ea570da997e31b3dd9a",
+          "source_sha": "6522c4f65fa9b22f9954aba9424b586e144e10e1"
         }
       ],
       "exclusions": [
         "Refs https://github.com/edithatogo/rare-venomics/issues/15 and https://github.com/edithatogo/rare-venomics/pull/188.",
         "No tolerance change, oracle substitution, workflow modification, milestone promotion, data publication or scientific admission.",
-        "Scale workflow .github/workflows/native-method-qualification.yml continues to test candidate 11c603d61bf3ee581f8c0dffd83d0fec4ff3088a independently with six-file retention intact."
+        "Scale workflow .github/workflows/native-method-qualification.yml continues to test candidate 11c603d61bf3ee581f8c0dffd83d0fec4ff3088a independently with six-file retention intact.",
+        "After PR223 merge at 6522c4f65fa9b22f9954aba9424b586e144e10e1, only conductor/work-packages.json transfers serially to WP-V01-ISSUE30-01. All other repair paths, evidence, numerical holds and acceptance remain intact. See research/qualification/v01-issue30-2026-12-12/base-reconciliation.json; the original pre-PR223 V01 register-handoff plan is superseded.",
+        "Current-source repair received on main6522c4f65fa9b22f9954aba9424b586e144e10e1 with exact tested-tree equality and actual44/44full verification; evidence in research/qualification/v01-issue30-2026-12-12/pr223-receiving.json preserves every observed check, including any publisher continuation still pending at that observation. This closes only the consumer-pin repair package; numerical-scale compatibility remains false. The serial handoff recorded previously was prepared before this receiving observation."
+      ]
+    },
+    {
+      "id": "WP-V01-ISSUE30-01",
+      "objective": "Complete the original-to-expanded eAtlas documentation audit and primary Cairns source reconciliation for issue #30, retaining explicit event/report linkage and independent clinical extraction requirements.",
+      "status": "active",
+      "milestones": [
+        "V01.source_metadata",
+        "V01.public_subset_bytes",
+        "V01.event_source_bytes",
+        "V01.extraction_method"
+      ],
+      "integrator": "root",
+      "branch": "issue30/v01-completion-20261212",
+      "pull_request": 224,
+      "acceptance": [
+        "Bind the exact recovered 2017 and expanded 2018 published CSVs, full 52-field family and pre-execution independent review before the actual presence comparison.",
+        "Independently reconstruct every aggregate state, transition and denominator; release no raw rows, keys, clinical values or category-conditioned presence vectors.",
+        "Reconcile the three requested Cairns studies from primary full text and keep reported reuse, unknown person/event overlap and outcome-specific denominators distinct.",
+        "Update current V01 plan/source/dependency scope and issue #30 acceptance without promoting synthetic engineering or unrelated Chinese/Bothrops/AIHW work to Irukandji clinical validation.",
+        "Preserve local verification failures and receive exact current-base installed-hook replay, full required checks, protected merge and actual main verification.",
+        "Preserve exact original archive metadata/README bytes through Git checkout; narrowly mark these two text companions -text in .gitattributes so line-ending normalization cannot change source hashes."
+      ],
+      "context": [
+        "AGENTS.md",
+        "conductor/policy/current.md",
+        "conductor/workflow.md",
+        "conductor/capability-crosswalk.md",
+        "conductor/tracks/v01-toxinology/spec.md",
+        "conductor/tracks/v01-toxinology/plan.md",
+        "research/qualification/v01-issue30-2026-12-12/README.md",
+        "research/qualification/v01-issue30-2026-12-12/protocol.json",
+        "research/qualification/v01-issue30-2026-12-12/protocol-method.md"
+      ],
+      "writers": [
+        {
+          "owner": "root",
+          "paths": [
+            "conductor/work-packages.json",
+            "conductor/dependencies.json",
+            "conductor/tracks.md",
+            "conductor/tracks/v01-toxinology/index.md",
+            "conductor/tracks/v01-toxinology/plan.md",
+            "conductor/tracks/v01-toxinology/sources.md",
+            "research/qualification/v01-issue30-2026-12-12/",
+            ".gitattributes"
+          ]
+        },
+        {
+          "owner": "v01_extraction_review",
+          "paths": [
+            "scripts/v01_source_presence.py",
+            "scripts/tests/test_v01_source_presence.py"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-issue30-2026-12-12/protocol.json",
+          "sha256": "fb9d3087f8cfc87adf2c2dc4e5de60ff722634afada49cd1d73a2958a91bb267"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-issue30-2026-12-12/prospective-decision.json",
+          "sha256": "beea3a6c1f15c6bffe4c059b44fd2633d7b5feb3bfd4b1ce5bae5bd099aa5279"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-issue30-2026-12-12/execution.json",
+          "sha256": "34a43447d3e0a335db59baf07e5e8000f6eed3ee09a46c53daf3348139676594"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-issue30-2026-12-12/primary-publication-reconciliation.json",
+          "sha256": "59edcd47bff62d8c35d748fe9394dee60a58d3ddcefdf9b21183d7c451d4dd83"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-issue30-2026-12-12/integration-context.json",
+          "sha256": "82c4277b232335d1de2bf03d742112d9fa1105b948cf5515cc5ff9351ce4df06"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-issue30-2026-12-12/presence-result.json",
+          "sha256": "cd65ad9070739f6721de9694ba88464e04a573bf375de6a437eccb8134224379"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-issue30-2026-12-12/reviews/independent-reconstruction.json",
+          "sha256": "0920e05b9d7a91eff89ff4b43f902da50b0f4d540929913524d06ffe1c4b930c"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-issue30-2026-12-12/reviews/public-aggregate-review.json",
+          "sha256": "5c7e55321f6bc03619b8694b9487d1c30293ae2fbb80a3959a73369943dcd540"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-issue30-2026-12-12/source-notice.md",
+          "sha256": "209869255cf2c551f3f157d9c6d06c8b3d72585bbd5e7a82bc8e2dd5d6b08439"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-issue30-2026-12-12/reviews/final-docs-review.json",
+          "sha256": "22a556fd8c8a31da5b4628c115d428d6a4f10562cd1f68069d4f226ce1911ec6"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-issue30-2026-12-12/reviews/final-integration-review.json",
+          "sha256": "5b6b5cfa4abeac70cf689505bd267d2dde9426fd507561783b040aca12868f5a"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-issue30-2026-12-12/reviews/source-integration-review.json",
+          "sha256": "8aee0330146908e0114a17133520a6c6e724def0a321eeefc5551f2d08fc41e8"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-issue30-2026-12-12/base-reconciliation.json",
+          "sha256": "64a701fb540037c99c600a9fbcf6975e1845485196ba508bef32d78d37716538"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-issue30-2026-12-12/local-verification-interruption.json",
+          "sha256": "eb9cf89ed06b051847948881e98c8ca02522614be4d9dcfbad9b06cb27b77892"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-issue30-2026-12-12/panel-review.json",
+          "sha256": "ad5fd10c8c196d9205de37879afeda7556a8e2dd73a29f17f71261611ef04008"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-issue30-2026-12-12/reviews/serial-reconciliation-review.json",
+          "sha256": "f70a93189be416b0e6afd5391ecea6983265a38668c7a37fbd79bd52012987da"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-issue30-2026-12-12/owner-evidence-confirmation.json",
+          "sha256": "afa4516382587cea2bd71937e8d136058cc569f21e306f2bd78fa1a4f68af847"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-issue30-2026-12-12/pr223-receiving.json",
+          "sha256": "eeb313be75072df6b3f808ca58ec0478acea120402ee9ea570da997e31b3dd9a"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-issue30-2026-12-12/rv223-main-strict-receipt.json",
+          "sha256": "8f4b2edb2a5ad13971d801276b2894e9daaca16238d31fc588b9d5c784e28d16"
+        }
+      ],
+      "exclusions": [
+        "No native workbook claim, raw clinical-row mirror, patient-text disclosure, person reidentification, fuzzy linkage, model inference, new dependencies, clinical deployment, paid execution, third-party communication or journal submission.",
+        "No changes to other scientific milestones, dependency edges, frozen clinical protocols, numerical tolerances, producer pins or publisher configuration.",
+        "The original XLSX gap is source-specific; received CSVs and the owner-confirmed current-use institutional determination remain accepted.",
+        "Issue #30 remains open until its missing event/report and independent clinical extraction evidence is accepted or its scientific scope is explicitly concluded. Optional models do not block deterministic baseline validation."
       ]
     }
   ]

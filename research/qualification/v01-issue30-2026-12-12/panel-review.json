@@ -1,0 +1,218 @@
+{
+  "schema_version": 2,
+  "review_id": "v01-issue30-integration-panel-20261212",
+  "candidate_revision": {
+    "base": "6522c4f65fa9b22f9954aba9424b586e144e10e1",
+    "original_base": "2d911eb5244b5a973a4a065752ddb5bd63de6590",
+    "binding": "Exact per-file identities in the independent reviews; actual Git candidate/tree will be bound by the installed-hook replay and receiving records."
+  },
+  "scope": "Original-to-expanded documentation availability, primary Cairns source reconciliation and proportional engineering review. No clinical extraction validation, numerical scale acceptance or clinical admission.",
+  "execution_mode": "Actual separate agent contexts, with integrator synthesis; not human clinical peer review.",
+  "reviewers": [
+    {
+      "agent": "/root/v01_acceptance_audit",
+      "roles": [
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "independence": "Did not author the production comparison; authored a separate reconstruction and reviewed exact source/output and public disclosure.",
+      "model": "Inherited session model; separate runtime model identifier not exposed."
+    },
+    {
+      "agent": "/root/v01_extraction_review",
+      "roles": [
+        "R06"
+      ],
+      "independence": "Production code contributor independently reviewed integrator-authored documentation only; own code excluded from approval.",
+      "model": "Inherited session model; separate runtime model identifier not exposed."
+    },
+    {
+      "agent": "/root/v01_source_resolution",
+      "roles": [
+        "R02",
+        "R06"
+      ],
+      "independence": "Primary/header evidence contributor cross-reviewed integrator interpretation and source accompaniment; not a second independent extraction of those same source receipts.",
+      "model": "Inherited session model; separate runtime model identifier not exposed."
+    }
+  ],
+  "findings": [
+    {
+      "id": "V01-I30-F01",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Shared-key closed event-category conservation",
+      "evidence": [
+        "reviews/pre-execution-protocol-review.json",
+        "reviews/pre-execution-repair-review.json"
+      ],
+      "observation": "Independent pre-execution review found that equal whole-source category counts did not establish matched-key category equality.",
+      "interpretation": "A swapped category could pass aggregate counts without the claimed source consistency check.",
+      "recommended_action": "Retain only the private closed category and compare it on shared keys; reject invented category swaps while preserving overall totals.",
+      "status": "resolved"
+    },
+    {
+      "id": "V01-I30-F02",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Complete source-presence result and interpretation",
+      "evidence": [
+        "reviews/independent-reconstruction.json",
+        "reviews/final-integration-review.json",
+        "presence-result.json"
+      ],
+      "observation": "A separate set-based receiver reproduced all 624 state counts, 468 transitions, 208 fractions and all output metadata. The full 52-field family includes schema absences, decreases and unchanged fields.",
+      "interpretation": "Literal documentation availability is established for these exact source files; clinical information value, semantic missingness and population prevalence are not.",
+      "recommended_action": "Preserve the entire result and the stated source-record denominators; do not promote nonblank values to clinical facts.",
+      "status": "resolved"
+    },
+    {
+      "id": "V01-I30-F03",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Documentation path, admission ordering and evaluator capability",
+      "evidence": [
+        "reviews/initial-docs-review.json",
+        "reviews/final-docs-review.json"
+      ],
+      "observation": "Independent docs review found one incorrect integration-context path, N0/N1 incorrectly placed after benchmark results, and source-stratified metrics incorrectly attributed to a field-level scorer. All three actual files were repaired and rebound.",
+      "interpretation": "The repaired handoff preserves source-specific prospective admission and accurately identifies the remaining source-stratum contract.",
+      "recommended_action": "Retain original dissent and final repair checks together.",
+      "status": "resolved"
+    },
+    {
+      "id": "V01-I30-F04",
+      "role_id": "R02",
+      "severity": "blocking",
+      "claim_or_check": "Irukandji event/report/person and independent extraction acceptance",
+      "evidence": [
+        "acceptance.json",
+        "annotation-handoff.md",
+        "primary-publication-reconciliation.json",
+        "reviews/source-integration-review.json"
+      ],
+      "observation": "Exact source-key containment and study-level overlap are established, but no independently adjudicated event/report/person crosswalk or double-annotated real-source reference has been received.",
+      "interpretation": "The broader clinical issue cannot be closed using source-record counts, engineering fixtures or separately admitted Chinese/Bothrops/AIHW studies.",
+      "recommended_action": "Keep the affected clinical claims held; receive applicable linkage, justified reporting-source labels and independent annotations before source-specific admission and actual evaluation.",
+      "status": "held"
+    },
+    {
+      "id": "V01-I30-F05",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Public aggregate, attribution and metadata accompaniment",
+      "evidence": [
+        "reviews/public-aggregate-review.json",
+        "reviews/final-integration-review.json",
+        "reviews/source-integration-review.json",
+        "source-notice.md"
+      ],
+      "observation": "The exact aggregate contains no source keys, narrative values, individual dates/geography or category-conditioned presence vectors. Full acknowledgement and required metadata companions are included or linked; their actual identities were checked.",
+      "interpretation": "The reviewed public aggregate is acceptable within this scope. It is not an irreversible-anonymisation claim or permission for changed processing.",
+      "recommended_action": "Preserve the complete source notice and metadata with derivatives. Keep the original pending-acceptance execution flag as historical evidence.",
+      "status": "resolved"
+    },
+    {
+      "id": "V01-I30-F06",
+      "role_id": "R06",
+      "severity": "blocking",
+      "claim_or_check": "Final repository delivery",
+      "evidence": [
+        "issue30-baseline.json",
+        "issue30-baseline-repaired.json",
+        "issue30-after-interrupted.json",
+        "local-verification-interruption.json",
+        "base-reconciliation.json"
+      ],
+      "observation": "Local full attempts retain real tooling/cache failures, a Rust coverage linker resource failure and an interrupted after-change run. Focused source tests, typing/lint and independent aggregate reconstruction passed. Final exact-current-base hosted receiving has not yet occurred in this pre-publication receipt.",
+      "interpretation": "Scientific/source review and focused tests do not establish full engineering delivery.",
+      "recommended_action": "Use the authorised API-staging route, receive actual installed-hook/full hosted checks, merge with expected-head protection, then verify receiving main and tree identity. Record the observed outcome in the PR/issue without rewriting prior failures.",
+      "status": "held"
+    },
+    {
+      "id": "V01-I30-F07",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Assay, molecular and biological-independence qualification",
+      "evidence": [
+        "protocol-method.md",
+        "prospective-decision.json"
+      ],
+      "observation": "This increment compares source-document availability, not assays, molecular effects or eligible clinical cohorts.",
+      "interpretation": "Assay/platform and molecular-eligibility checks are not applicable to this comparison and do not count as scientific passes.",
+      "recommended_action": "Retain independent source-specific gates for any later clinical or assay analysis.",
+      "status": "not_applicable"
+    }
+  ],
+  "decision": {
+    "source_presence_and_documentation": "accepted_with_stated_scope",
+    "clinical_inference": "held",
+    "broader_issue_30_complete": false,
+    "engineering_delivery": "pending_actual_hosted_and_receiving_main",
+    "integrator": "/root"
+  },
+  "limitations": [
+    "These are actual independent agent contexts, not independent qualified human clinical annotators.",
+    "The two exact source files form a finite documentation comparison, not independent clinical cohorts.",
+    "The final engineering and clinical holds cannot be overridden by reviewer agreement.",
+    "The initial integration-context record remains historical; base-reconciliation supersedes its pre-PR223 registry handoff plan."
+  ],
+  "evidence": [
+    {
+      "path": "reviews/pre-execution-protocol-review.json",
+      "sha256": "3168a0f8ae809a38b21f1affc85e1cd86a8ed60a2ab16131a6a8f167fc8f91b2"
+    },
+    {
+      "path": "reviews/pre-execution-repair-review.json",
+      "sha256": "1779af5cb8eebe32a50b2c63e472f0634ce000444a6e7f2875d4551ea4828e84"
+    },
+    {
+      "path": "reviews/final-source-binding-review.json",
+      "sha256": "74473c8043c1d2e6d26e0ed426e8692d0536d660184cd2ac4204a04e58cf86c8"
+    },
+    {
+      "path": "reviews/independent-reconstruction.json",
+      "sha256": "0920e05b9d7a91eff89ff4b43f902da50b0f4d540929913524d06ffe1c4b930c"
+    },
+    {
+      "path": "reviews/public-aggregate-review.json",
+      "sha256": "5c7e55321f6bc03619b8694b9487d1c30293ae2fbb80a3959a73369943dcd540"
+    },
+    {
+      "path": "reviews/initial-docs-review.json",
+      "sha256": "ada3f3005d472f73af115068a152bac5e2e73a53637c0f9920858262a059abb2"
+    },
+    {
+      "path": "reviews/final-docs-review.json",
+      "sha256": "22a556fd8c8a31da5b4628c115d428d6a4f10562cd1f68069d4f226ce1911ec6"
+    },
+    {
+      "path": "reviews/source-integration-review.json",
+      "sha256": "8aee0330146908e0114a17133520a6c6e724def0a321eeefc5551f2d08fc41e8"
+    },
+    {
+      "path": "reviews/final-integration-review.json",
+      "sha256": "5b6b5cfa4abeac70cf689505bd267d2dde9426fd507561783b040aca12868f5a"
+    }
+  ],
+  "adversarial_findings": [
+    "Matched-key category swaps defeat marginal-count checks; implementation repaired before real-source execution.",
+    "A larger release can lose fields within matched records; all twelve changing common fields and all unchanged fields retained.",
+    "Clinical-study overlap and selected outcome denominators defeat naive pooling; no pooled person count was produced.",
+    "Field-level metrics do not automatically provide justified reporting-source evaluation."
+  ],
+  "strongest_alternative_explanation": "More filled cells primarily reflect changed source coverage, curation and formatting, not additional accurate clinical information. Source-record overlap need not represent unique events or people.",
+  "attempted_falsification": {
+    "actually_executed": [
+      "Invented matched-key category swap preserving whole-source totals rejected.",
+      "Independent complete output reconstruction matched exactly.",
+      "Three altered-output controls rejected a changed count, transition and unapproved extra key-output field.",
+      "Final README tables, link targets, evidence hashes and metadata acknowledgement checked against exact accepted objects."
+    ],
+    "not_executed": [
+      "No independent clinical annotation, event/person adjudication, model inference or actual clinical-performance benchmark."
+    ]
+  },
+  "decision_impact": "Accept only the finite source-presence and documentary increment. Preserve clinical holds and require exact-source engineering receiving before delivery."
+}
