@@ -30,7 +30,8 @@
   out-of-band intensities from the opposite colour channel alongside in-band
   intensities and bead counts. Low bead counts (`beads < min_beads`) set
   `CellFlags::QC_HELD` without overwriting observed intensities or raw betas;
-  missing addresses retain `SIGNAL_MISSING | PROBE_ABSENT`. Zero-copy
+  missing addresses retain `SIGNAL_MISSING`; platform absence requires
+  independent evidence that this bounded manifest does not contain. Zero-copy
   `DenseRef<f64>` and `DenseRef<CellFlags>` views share validated `AxesRef`.
 
 ## Local verification (TDD RED then GREEN)
@@ -60,3 +61,24 @@
   remain unchanged.
 - Hosted native-hook replay, full `Strict CI`, coverage and repository
   assurance checks on the exact PR candidate remain mandatory before merge.
+
+## Independent receiving repair, 12 December
+
+A separate reviewer identified that missing signal lookups were assigning
+`PROBE_ABSENT` without platform evidence, including a fixture with an observed
+M signal and missing U. The receiver now emits `SIGNAL_MISSING` alone for that
+unknown cause. The independent `QC_HELD` flag and all observed intensities,
+bead counts, out-of-band values and missing raw betas are retained.
+
+A regression covers observed-M/missing-U, observed-U/missing-M, an unreceived
+Type II address and an unknown mapping. Existing low-bead tests also require
+missingness and QC status without an inferred platform-absence flag. The
+`PROBE_ABSENT` bit remains available for a future evidence-backed consumer.
+
+The original head's hosted installed-hook artifact passed all 44 checks and
+100% patch coverage. This supplied the actual pre-change baseline. The repair
+was independently reviewed; the local Rust test attempt could not start
+because Cargo is unavailable in the current executor. No local Rust pass or
+RED execution is claimed. The authorised API-staged repair requires fresh
+installed-hook replay and all hosted checks at its exact head before merge,
+then separate receiving-main verification. Actual receipts remain with PR225.

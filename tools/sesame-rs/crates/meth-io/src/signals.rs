@@ -200,6 +200,7 @@ fn index_channel(idat: &Idat<'_>) -> HashMap<u32, ChannelObs> {
 
 /// Assemble observed raw M/U/OOB intensities, raw betas and independent status
 /// flags from paired Green/Red IDAT channels without overwriting raw readings.
+/// Missing lookups do not establish that a probe is absent from the platform.
 pub fn extract_raw_signals(
     green: &Idat<'_>,
     red: &Idat<'_>,
@@ -258,7 +259,7 @@ pub fn extract_raw_signals(
 
         let mut cell_flags = match (m_obs, u_obs) {
             (Some(_), Some(_)) => CellFlags::MEASURED,
-            _ => CellFlags::SIGNAL_MISSING.union(CellFlags::PROBE_ABSENT),
+            _ => CellFlags::SIGNAL_MISSING,
         };
         if m_beads.is_some_and(|b| b < min_beads) || u_beads.is_some_and(|b| b < min_beads) {
             cell_flags = cell_flags.union(CellFlags::QC_HELD);

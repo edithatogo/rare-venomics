@@ -216,7 +216,7 @@ fn extracts_type_i_green_red_and_type_ii_with_oob_and_zero_copy_views() {
                 oob_u: None,
                 m_beads: None,
                 u_beads: None,
-                flags: CellFlags::SIGNAL_MISSING.union(CellFlags::PROBE_ABSENT),
+                flags: CellFlags::SIGNAL_MISSING,
             },
             RawProbeSignal {
                 channel: ProbeChannel::Green,
@@ -226,7 +226,7 @@ fn extracts_type_i_green_red_and_type_ii_with_oob_and_zero_copy_views() {
                 oob_u: None,
                 m_beads: Some(0),
                 u_beads: None,
-                flags: CellFlags::SIGNAL_MISSING.union(CellFlags::PROBE_ABSENT),
+                flags: CellFlags::SIGNAL_MISSING,
             },
         ]
     );
@@ -305,14 +305,9 @@ fn min_beads_marks_qc_held_without_erasing_raw_intensities_or_betas() {
     assert_eq!(min1.flags()[1], CellFlags::MEASURED);
     assert_eq!(
         min1.flags()[2],
-        CellFlags::SIGNAL_MISSING
-            .union(CellFlags::PROBE_ABSENT)
-            .union(CellFlags::QC_HELD)
+        CellFlags::SIGNAL_MISSING.union(CellFlags::QC_HELD)
     );
-    assert_eq!(
-        min1.flags()[3],
-        CellFlags::SIGNAL_MISSING.union(CellFlags::PROBE_ABSENT)
-    );
+    assert_eq!(min1.flags()[3], CellFlags::SIGNAL_MISSING);
 
     let min5 = extract_raw_signals(&green, &red, &manifest, 5).unwrap();
     assert_eq!(
@@ -321,10 +316,51 @@ fn min_beads_marks_qc_held_without_erasing_raw_intensities_or_betas() {
     );
     assert_eq!(
         min5.flags()[3],
-        CellFlags::SIGNAL_MISSING
-            .union(CellFlags::PROBE_ABSENT)
-            .union(CellFlags::QC_HELD)
+        CellFlags::SIGNAL_MISSING.union(CellFlags::QC_HELD)
     );
+}
+
+#[test]
+fn missing_signals_do_not_establish_platform_absence() {
+    let (green_bytes, red_bytes) = green_red_pair();
+    let green = Idat::parse(&green_bytes, Limits::default()).unwrap();
+    let red = Idat::parse(&red_bytes, Limits::default()).unwrap();
+    let manifest = ProbeManifest::try_new(vec![
+        ProbeSpec {
+            probe_id: "cg_partial_m_observed".to_string(),
+            m_address: Some(11),
+            u_address: None,
+            channel: ProbeChannel::Green,
+        },
+        ProbeSpec {
+            probe_id: "cg_partial_u_observed".to_string(),
+            m_address: None,
+            u_address: Some(23),
+            channel: ProbeChannel::Red,
+        },
+        ProbeSpec {
+            probe_id: "cg_address_not_received".to_string(),
+            m_address: None,
+            u_address: Some(999),
+            channel: ProbeChannel::TypeII,
+        },
+        ProbeSpec {
+            probe_id: "cg_mapping_unknown".to_string(),
+            m_address: None,
+            u_address: None,
+            channel: ProbeChannel::Green,
+        },
+    ])
+    .unwrap();
+    let signals = extract_raw_signals(&green, &red, &manifest, 0).unwrap();
+    for (flags, beta) in signals.flags().iter().zip(signals.raw_betas()) {
+        assert!(flags.contains(CellFlags::SIGNAL_MISSING));
+        assert!(!flags.contains(CellFlags::PROBE_ABSENT));
+        assert!(!flags.contains(CellFlags::MEASURED));
+        assert!(beta.is_nan());
+    }
+    assert_eq!(signals.rows()[0].m_signal, Some(0));
+    assert_eq!(signals.rows()[1].u_signal, Some(500));
 }
 
 #[test]
