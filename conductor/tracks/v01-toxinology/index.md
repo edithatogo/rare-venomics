@@ -62,3 +62,15 @@ establish a unique-person roster or a mapping to the distinct 265-record and
 mapping remain required. The source-linked report and bounded qualification are
 recorded in [the follow-through](../../../research/qualification/venomics-source-followthrough-2026-12-12/v01/README.md).
 Existing received clinical and aggregate results retain their separate scope.
+
+## Original published extract recovered, 12 December 2026
+
+The [historical-source recovery](../../../research/qualification/venomics-evidence-resolution-2026-12-12/v01/README.md)
+locates the actual official October 2017 archive. Its README documents the
+original Excel-to-CSV conversion. All 265 CSV keys equal the historical service
+keys and occur in the 1,081-record expanded extract, with exact selected
+category/year/month agreement. Three CSIRO occurrence versions preserve the
+same expanded source-key set. These are multiple representations of overlapping
+records, not additional independent cohorts. Original XLSX bytes and an
+adjudicated event/person crosswalk remain unavailable. No clinical narratives
+or individual date/location fields are processed by this increment.

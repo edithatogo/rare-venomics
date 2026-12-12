@@ -1,0 +1,699 @@
+{
+  "archive_QC": {
+    "GEO_records_with_nominal_75bp_protocol": 187,
+    "assays": 187,
+    "author_prefix_families": 20,
+    "explicit_key_agreements": {
+      "BioSample": 187,
+      "GEO_SRA_experiment": 187,
+      "GSM_library_name": 187
+    },
+    "limits": [
+      "Read depth is assay linked; quality scores, alignment rates, contamination and eligibility are not established.",
+      "Bases divided by reads is an archive-metadata mean, not a FASTQ inspection or an explanation of the 75/85 discrepancy.",
+      "Constant read-length strata within prefixes do not identify extraction, library-preparation or physical sequencing batches."
+    ],
+    "mean_bases_per_read_by_group_time": [
+      {
+        "assays": 9,
+        "group": "HC",
+        "mean_bases_per_read": 75,
+        "time": "0h"
+      },
+      {
+        "assays": 1,
+        "group": "HC",
+        "mean_bases_per_read": 85,
+        "time": "0h"
+      },
+      {
+        "assays": 9,
+        "group": "HC",
+        "mean_bases_per_read": 75,
+        "time": "12W"
+      },
+      {
+        "assays": 1,
+        "group": "HC",
+        "mean_bases_per_read": 85,
+        "time": "12W"
+      },
+      {
+        "assays": 10,
+        "group": "HC",
+        "mean_bases_per_read": 75,
+        "time": "24h"
+      },
+      {
+        "assays": 1,
+        "group": "HC",
+        "mean_bases_per_read": 75,
+        "time": "2W"
+      },
+      {
+        "assays": 9,
+        "group": "HC",
+        "mean_bases_per_read": 85,
+        "time": "2W"
+      },
+      {
+        "assays": 7,
+        "group": "HC",
+        "mean_bases_per_read": 75,
+        "time": "6W"
+      },
+      {
+        "assays": 3,
+        "group": "HC",
+        "mean_bases_per_read": 85,
+        "time": "6W"
+      },
+      {
+        "assays": 10,
+        "group": "HC",
+        "mean_bases_per_read": 75,
+        "time": "8h"
+      },
+      {
+        "assays": 8,
+        "group": "HC",
+        "mean_bases_per_read": 75,
+        "time": "D7"
+      },
+      {
+        "assays": 2,
+        "group": "HC",
+        "mean_bases_per_read": 85,
+        "time": "D7"
+      },
+      {
+        "assays": 12,
+        "group": "PAP",
+        "mean_bases_per_read": 75,
+        "time": "0h"
+      },
+      {
+        "assays": 2,
+        "group": "PAP",
+        "mean_bases_per_read": 85,
+        "time": "0h"
+      },
+      {
+        "assays": 4,
+        "group": "PAP",
+        "mean_bases_per_read": 75,
+        "time": "12W"
+      },
+      {
+        "assays": 8,
+        "group": "PAP",
+        "mean_bases_per_read": 85,
+        "time": "12W"
+      },
+      {
+        "assays": 14,
+        "group": "PAP",
+        "mean_bases_per_read": 75,
+        "time": "24h"
+      },
+      {
+        "assays": 13,
+        "group": "PAP",
+        "mean_bases_per_read": 75,
+        "time": "2W"
+      },
+      {
+        "assays": 12,
+        "group": "PAP",
+        "mean_bases_per_read": 75,
+        "time": "6W"
+      },
+      {
+        "assays": 11,
+        "group": "VAP",
+        "mean_bases_per_read": 75,
+        "time": "0h"
+      },
+      {
+        "assays": 3,
+        "group": "VAP",
+        "mean_bases_per_read": 85,
+        "time": "0h"
+      },
+      {
+        "assays": 12,
+        "group": "VAP",
+        "mean_bases_per_read": 75,
+        "time": "24h"
+      },
+      {
+        "assays": 14,
+        "group": "VAP",
+        "mean_bases_per_read": 75,
+        "time": "8h"
+      },
+      {
+        "assays": 10,
+        "group": "VAP",
+        "mean_bases_per_read": 75,
+        "time": "D7"
+      },
+      {
+        "assays": 2,
+        "group": "VAP",
+        "mean_bases_per_read": 85,
+        "time": "D7"
+      }
+    ],
+    "mean_bases_per_read_counts": {
+      "75": 156,
+      "85": 31
+    },
+    "one_run_per_experiment": true,
+    "prefix_families_with_one_mean_read_length": 20,
+    "prefix_read_length_patterns": [
+      {
+        "mean_bases_per_read_and_assays": [
+          [
+            75,
+            9
+          ]
+        ],
+        "prefix_families": 4
+      },
+      {
+        "mean_bases_per_read_and_assays": [
+          [
+            75,
+            10
+          ]
+        ],
+        "prefix_families": 12
+      },
+      {
+        "mean_bases_per_read_and_assays": [
+          [
+            85,
+            1
+          ]
+        ],
+        "prefix_families": 1
+      },
+      {
+        "mean_bases_per_read_and_assays": [
+          [
+            85,
+            10
+          ]
+        ],
+        "prefix_families": 3
+      }
+    ],
+    "published_anonymous_read_count_comparison": {
+      "archive_only_entries": 1,
+      "archive_runs": 187,
+      "exact_multiset_equal": false,
+      "exact_multiset_intersection": 186,
+      "row_order_or_person_correspondence_inferred": false,
+      "source_cells": 187,
+      "source_minus_archive_total_reads": "1892855",
+      "source_only_entries": 1
+    },
+    "raw_FASTQ_metadata": {
+      "files": 187,
+      "provider_MD5_entries": 187,
+      "raw_files_acquired": 0,
+      "total_compressed_bytes": 438251560744
+    },
+    "read_count_range": [
+      23730170,
+      78693014
+    ],
+    "read_count_ranges_by_group": [
+      {
+        "assays": 52,
+        "group": "VAP",
+        "maximum": 68366975,
+        "minimum": 32687868
+      },
+      {
+        "assays": 70,
+        "group": "HC",
+        "maximum": 76616841,
+        "minimum": 23730170
+      },
+      {
+        "assays": 65,
+        "group": "PAP",
+        "maximum": 78693014,
+        "minimum": 29995568
+      }
+    ],
+    "run_properties": {
+      "instrument_model": {
+        "NextSeq 500": 187
+      },
+      "instrument_platform": {
+        "ILLUMINA": 187
+      },
+      "library_layout": {
+        "SINGLE": 187
+      },
+      "library_strategy": {
+        "RNA-Seq": 187
+      },
+      "secondary_study_accession": {
+        "SRP454308": 187
+      },
+      "study_accession": {
+        "PRJNA1003930": 187
+      }
+    }
+  },
+  "availability": [
+    {
+      "absent_slots_within_deposited_people": 4,
+      "deposited_assays": 52,
+      "deposited_assays_by_time": {
+        "0h": 14,
+        "24h": 12,
+        "8h": 14,
+        "D7": 12
+      },
+      "group": "VAP",
+      "nominal_enrolled_person_visit_slots": 72,
+      "reported_enrolled_people": 18,
+      "scheduled_visits": [
+        "0h",
+        "8h",
+        "24h",
+        "D7"
+      ],
+      "slots_without_deposited_assays": 20,
+      "source_labelled_people": 14
+    },
+    {
+      "absent_slots_within_deposited_people": 5,
+      "deposited_assays": 65,
+      "deposited_assays_by_time": {
+        "0h": 14,
+        "12W": 12,
+        "24h": 14,
+        "2W": 13,
+        "6W": 12
+      },
+      "group": "PAP",
+      "nominal_enrolled_person_visit_slots": 80,
+      "reported_enrolled_people": 16,
+      "scheduled_visits": [
+        "0h",
+        "24h",
+        "2W",
+        "6W",
+        "12W"
+      ],
+      "slots_without_deposited_assays": 15,
+      "source_labelled_people": 14
+    },
+    {
+      "absent_slots_within_deposited_people": 0,
+      "deposited_assays": 70,
+      "deposited_assays_by_time": {
+        "0h": 10,
+        "12W": 10,
+        "24h": 10,
+        "2W": 10,
+        "6W": 10,
+        "8h": 10,
+        "D7": 10
+      },
+      "group": "HC",
+      "nominal_enrolled_person_visit_slots": 70,
+      "reported_enrolled_people": 10,
+      "scheduled_visits": [
+        "0h",
+        "8h",
+        "24h",
+        "D7",
+        "2W",
+        "6W",
+        "12W"
+      ],
+      "slots_without_deposited_assays": 0,
+      "source_labelled_people": 10
+    }
+  ],
+  "availability_limit": "Nominal schedule arithmetic, not an inferred collection, exclusion or missingness-reason ledger.",
+  "code_history": {
+    "author_scripts_executed": false,
+    "files": [
+      {
+        "bytes": 14340,
+        "git_blob_sha1": "8e4ce368d757e4e72de24d3a4473824a18edd5b4",
+        "path": ".DS_Store",
+        "sha256": "e1e944bd026b45a5f82b0b8a5a2306f2242380578f1510c981aa44f269b330a0"
+      },
+      {
+        "bytes": 25646,
+        "git_blob_sha1": "cb0fc46355fe7adb4da97320d197598d2d482219",
+        "path": "DEG_combined_ranking/DEG_combined_ranking.R",
+        "sha256": "837e50321e17ec74e06758cd3ed1fcfe371cbcf2a1dc341f24496bc252574206"
+      },
+      {
+        "bytes": 331,
+        "git_blob_sha1": "bca9634e49e1462228ad32c4740cfb29c452d254",
+        "path": "QC/QC.sh",
+        "sha256": "7ea3c137555d3864235a790b51dea4b5fb210725b97d88e704b9c713eeb0ba6e"
+      },
+      {
+        "bytes": 3742,
+        "git_blob_sha1": "bda5c2e8f3b5e133644c4f016a8dd2b4d9eee77e",
+        "path": "README.md",
+        "sha256": "14b73de9196146ad8668e19171be7c6dd05c93d1c3c4e0ac2f7fb742840e9a11"
+      },
+      {
+        "bytes": 4378,
+        "git_blob_sha1": "33a7494c604d88c75a602ab84256d740dfb78dba",
+        "path": "batch_effects/batch_effects.R",
+        "sha256": "1e65125ad3ad9e58f633835b68bc3d695b7c852f50b3d2aa6bf9ae2404702d8b"
+      },
+      {
+        "bytes": 12960,
+        "git_blob_sha1": "a4f778db97fb3878f1fc85a356fa4784e0d8005a",
+        "path": "boxplots_DEGs/boxplots_DEG.R",
+        "sha256": "d3358a7f2b12e3fceafab1955c71e85dae60c854f169c3b62e145da14808c9a0"
+      },
+      {
+        "bytes": 1030,
+        "git_blob_sha1": "c34ac06207afdba3d80275af9a23bc59f236324c",
+        "path": "boxplots_DEGs/boxplots_DEG_venom_pollen.R",
+        "sha256": "c52d450d5d8812030bcf8e24cc9880756be566148f7fb57f34df4d5f78c12d55"
+      },
+      {
+        "bytes": 1148,
+        "git_blob_sha1": "adf6b7da01fea2b94fb5a3cddf21d66f64d81476",
+        "path": "boxplots_DEGs/boxplots_DEG_venom_pollen_control.R",
+        "sha256": "ef6c99f6ccc51719de26b4e6967fe431f3d865b0f12f54f2b814a2991e8dd8dd"
+      },
+      {
+        "bytes": 7952,
+        "git_blob_sha1": "c10579b610861d38766e512c5e9bf879c9dff875",
+        "path": "confounders/check_confounders.R",
+        "sha256": "05c59ca8c7dffedf1d27ca72dc768e5d2d8a3875393585bd1768db3ccd6c02aa"
+      },
+      {
+        "bytes": 6148,
+        "git_blob_sha1": "5008ddfcf53c02e82d7eee2e57c38e5672ef89f6",
+        "path": "exon_level_analysis/.DS_Store",
+        "sha256": "d65165279105ca6773180500688df4bdc69a2c7b771752f0a46ef120b7fd8ec3"
+      },
+      {
+        "bytes": 38947,
+        "git_blob_sha1": "efe8ffaa73397e086c4dcd6600985020568afef5",
+        "path": "exon_level_analysis/limma_exon.R",
+        "sha256": "c0e85ad5fe208afc8d2f33ab18977bade242031b74e9cfa9d6fd7acce4719445"
+      },
+      {
+        "bytes": 23974,
+        "git_blob_sha1": "08f57e3fa9b622b72370af7ab2774809140f3757",
+        "path": "heat_maps/heatmaps.R",
+        "sha256": "0c9816d275cbb6ae79e0c766c2129ab92891425fc1a6b12e96a0fc08ac1b18d0"
+      },
+      {
+        "bytes": 15192,
+        "git_blob_sha1": "8838c6a968b7731da8119252b0aba67a632ae09f",
+        "path": "limma/limma.R",
+        "sha256": "85d9f9b5adb3d9e56bcb5659cbc3f203df3c6f45868a02ccc7fb0be400f82bc2"
+      },
+      {
+        "bytes": 3176,
+        "git_blob_sha1": "865c2169577be5173de677323a114a318bf1254e",
+        "path": "limma/limma_venom_pollen.R",
+        "sha256": "e441248f1d449c84c8229c25f82503f9892b042ebfa6957a379d6934929eb3f7"
+      },
+      {
+        "bytes": 13892,
+        "git_blob_sha1": "3c1c06d651103f51adb2e6b5ec14e12e8cac46e3",
+        "path": "limma/select_high_expressed.R",
+        "sha256": "ada4af22c660cec2ff5b8e7fc980e2f113522840b7b9327dada72a77ec53c7c5"
+      },
+      {
+        "bytes": 15109,
+        "git_blob_sha1": "86ae30d83920a4caa51490b9a9a1e45006aac73a",
+        "path": "limma_females_only/limma.R",
+        "sha256": "e5d212c7d2070ca10e76a7e87951f5b71554b1c7bade21d70b0c0211ae4b0c84"
+      },
+      {
+        "bytes": 15580,
+        "git_blob_sha1": "2721e008bbb9536eb0c7aa0be6e3d42cf5438269",
+        "path": "limma_withoutXY/limma_withoutXY.R",
+        "sha256": "0b9a7f46dd44ca7c9ab06d7cb290940fdc2e7092aebfe73347c65267bbf89a81"
+      },
+      {
+        "bytes": 15120,
+        "git_blob_sha1": "d7d4ffabce87fe4dd1e4fe39e811328cf5feeb32",
+        "path": "limma_without_gender_correction/limma.R",
+        "sha256": "855475350f0d922b453ad994f1a6fd3e910fc4a64dbe4f7c5ee3c8e783458fbe"
+      },
+      {
+        "bytes": 522,
+        "git_blob_sha1": "6e9642a620b11d40ed4fc20d846198672db6ccef",
+        "path": "outlier_detection/outliers.R",
+        "sha256": "a3f8437769c8e3baa2303d6738f38cd1bc644979327e6d9f4973a69eb0efb08b"
+      },
+      {
+        "bytes": 11807,
+        "git_blob_sha1": "605a62bd7a8a8c9c2827fcc2a49ff3b60ef25351",
+        "path": "paper_mouse_DEG_to_compare/significance_intersections.R",
+        "sha256": "30b4dc6a6ed94ad5e363724551b90deaccca643025ca49473565d25d337574b1"
+      },
+      {
+        "bytes": 3909,
+        "git_blob_sha1": "9b8631df2f9a66217b3bc819ec058f0bfcd6370e",
+        "path": "read_summarization/read_summarization.R",
+        "sha256": "43e840ecfbc78cbfc8fce35065a356f3a60261f3c0c0bfa141dc33178bf3c1d1"
+      },
+      {
+        "bytes": 247,
+        "git_blob_sha1": "bc528fda43e7b1db905d45dd9724b5fb707cc847",
+        "path": "read_summarization/read_summarization.sh",
+        "sha256": "3268e1b140c6e24e83dcc1f253172fe92da9847df1d079410a1b0e20cf999df8"
+      },
+      {
+        "bytes": 6148,
+        "git_blob_sha1": "5008ddfcf53c02e82d7eee2e57c38e5672ef89f6",
+        "path": "read_summarization_exon/.DS_Store",
+        "sha256": "d65165279105ca6773180500688df4bdc69a2c7b771752f0a46ef120b7fd8ec3"
+      },
+      {
+        "bytes": 4136,
+        "git_blob_sha1": "9e5b7706c597f4385f32dad04dc5a46f0da738d3",
+        "path": "read_summarization_exon/read_summarization.R",
+        "sha256": "ea373b1f14f7bffccd2ab553a460ac84fbc468ac3c1de232685dd976239734c4"
+      },
+      {
+        "bytes": 256,
+        "git_blob_sha1": "33181cca029cd594b250de9aef7f9a2a4abe5d50",
+        "path": "read_summarization_exon/read_summarization.sh",
+        "sha256": "c02c0e2c37d8f328bedf1256e988e83adce26bc09daa056f0f40aa99c3a46e14"
+      },
+      {
+        "bytes": 2141,
+        "git_blob_sha1": "f437310e2e9f392145560bef411d5944b58c1605",
+        "path": "support_vector_machines/boxplots_top10_svm.R",
+        "sha256": "f3ccbb715f436c75750ea9e3de4cba54f0f78d8bcd7d06d5c74392bbbfbf1c41"
+      },
+      {
+        "bytes": 2814,
+        "git_blob_sha1": "3988f9aac8a2e9771f7839bbd02559e1cbc585d1",
+        "path": "support_vector_machines/lin_svm.R",
+        "sha256": "7eee422f196b206e348831e690cc4fb69dff3cd43183d3e4027b5fd15705a9e2"
+      },
+      {
+        "bytes": 1849,
+        "git_blob_sha1": "b30b0c351c0fbeee747d15a784c8f028d566fc6f",
+        "path": "trend_analysis_STEM/input_STEM_pollen_control.R",
+        "sha256": "30fab672242fe7cc06b43b0a87a2470ba8e57ec5a2c5136f14dcc9bf1f309f1d"
+      },
+      {
+        "bytes": 1606,
+        "git_blob_sha1": "9ebe2b207c8fd599bf7598a821b3f97a813888e1",
+        "path": "trend_analysis_STEM/input_STEM_venom_control.R",
+        "sha256": "cf6c78540addfbc719a181f844c011c49c221eebb2a4c57ff6dc17368a09c213"
+      },
+      {
+        "bytes": 3011,
+        "git_blob_sha1": "72902ad5f7e39e3c2512ac16e9a9f934fa54f6e6",
+        "path": "trend_analysis_STEM/settings_pollen_control",
+        "sha256": "ff7666ff448907504c7f50b7ed5d91c05fa5a4dffe20dee5b665248da571503f"
+      },
+      {
+        "bytes": 3011,
+        "git_blob_sha1": "cda3f3c183c6f0936e8fd79bd5dad8e97bfc5a6f",
+        "path": "trend_analysis_STEM/settings_venom_control",
+        "sha256": "7ee906538c70ea22152a1a1352bfc5556eb14c7f0f37b7529817e5d4be4515ec"
+      },
+      {
+        "bytes": 85160,
+        "git_blob_sha1": "608625cb85c484966deaae23196ccef081253449",
+        "path": "trend_analysis_STEM_v2/fc_patterns_pollen.R",
+        "sha256": "ad02a70c22817f9d1fd3e194d8cf049dc672fb77286df7835cb2673bbbc635ce"
+      },
+      {
+        "bytes": 65138,
+        "git_blob_sha1": "548b423940c9ee2dc1d7c666b8f93eb33c956959",
+        "path": "trend_analysis_STEM_v2/fc_patterns_venom.R",
+        "sha256": "6569da340b196f6e4accd51df51e61c7a06e11cf273dd4033700b07e0378d19f"
+      },
+      {
+        "bytes": 1849,
+        "git_blob_sha1": "b30b0c351c0fbeee747d15a784c8f028d566fc6f",
+        "path": "trend_analysis_STEM_v2/input_STEM_pollen_control.R",
+        "sha256": "30fab672242fe7cc06b43b0a87a2470ba8e57ec5a2c5136f14dcc9bf1f309f1d"
+      },
+      {
+        "bytes": 1606,
+        "git_blob_sha1": "9ebe2b207c8fd599bf7598a821b3f97a813888e1",
+        "path": "trend_analysis_STEM_v2/input_STEM_venom_control.R",
+        "sha256": "cf6c78540addfbc719a181f844c011c49c221eebb2a4c57ff6dc17368a09c213"
+      },
+      {
+        "bytes": 3013,
+        "git_blob_sha1": "b6fea48145e44e2ffbae00f0da434a98ebd33b12",
+        "path": "trend_analysis_STEM_v2/settings_pollen_control_2",
+        "sha256": "55bc0a2c369230939ebc23276de72cdaa6aa94c6dc638f12025011b4d6a1bfee"
+      },
+      {
+        "bytes": 3012,
+        "git_blob_sha1": "35d225fc9e51bdbdb81ed590b04d073283917313",
+        "path": "trend_analysis_STEM_v2/settings_venom_control",
+        "sha256": "701d407810abb470f10297978c8290e6b730c1d05cb9f96228d96a4ae741b10a"
+      },
+      {
+        "bytes": 21650,
+        "git_blob_sha1": "0c99eab4a699e493dab68184cd1722edaea23330",
+        "path": "volcano_plots/volcano_plots.R",
+        "sha256": "98569c79fa9501964f583194d0634cde611eba86a3119265c800f61f1f40a64d"
+      }
+    ],
+    "history": [
+      {
+        "blobs": 38,
+        "changed_shared_paths": [],
+        "commit": "5749d35a5fe191e3e3d4aaab0db37890d0a7b887",
+        "committed_date": "2024-08-06T11:10:55.000+00:00",
+        "parents": [
+          "6ea64989f6f24b86859d810322108510a0266ff9"
+        ],
+        "paths_additional_to_zenodo": [],
+        "tree_entries": 57,
+        "zenodo_files_identical": 38
+      },
+      {
+        "blobs": 38,
+        "changed_shared_paths": [
+          "README.md"
+        ],
+        "commit": "6ea64989f6f24b86859d810322108510a0266ff9",
+        "committed_date": "2024-08-06T11:09:15.000+00:00",
+        "parents": [
+          "898d782f69726291a9011c9d8f7dce28edb4dc77"
+        ],
+        "paths_additional_to_zenodo": [],
+        "tree_entries": 57,
+        "zenodo_files_identical": 37
+      },
+      {
+        "blobs": 38,
+        "changed_shared_paths": [
+          "README.md"
+        ],
+        "commit": "898d782f69726291a9011c9d8f7dce28edb4dc77",
+        "committed_date": "2024-08-06T11:07:19.000+00:00",
+        "parents": [
+          "254d7bd162c20f0daf15287a0f03ee690582b5b6"
+        ],
+        "paths_additional_to_zenodo": [],
+        "tree_entries": 57,
+        "zenodo_files_identical": 37
+      },
+      {
+        "blobs": 38,
+        "changed_shared_paths": [
+          "README.md"
+        ],
+        "commit": "254d7bd162c20f0daf15287a0f03ee690582b5b6",
+        "committed_date": "2024-08-06T12:55:25.000+02:00",
+        "parents": [
+          "4e069b51b1afe2d825216adc05ff35f039e51693"
+        ],
+        "paths_additional_to_zenodo": [],
+        "tree_entries": 57,
+        "zenodo_files_identical": 37
+      },
+      {
+        "blobs": 1,
+        "changed_shared_paths": [
+          "README.md"
+        ],
+        "commit": "4e069b51b1afe2d825216adc05ff35f039e51693",
+        "committed_date": "2024-08-06T10:42:28.000+00:00",
+        "parents": [],
+        "paths_additional_to_zenodo": [],
+        "tree_entries": 1,
+        "zenodo_files_identical": 0
+      }
+    ],
+    "observed_main_commits": 5,
+    "observed_public_branches": 1,
+    "observed_releases": 0,
+    "observed_tags": 0,
+    "scope": "The public branch and returned complete API pages only; no claim about private or deleted history.",
+    "zenodo_versions_returned": 1
+  },
+  "date": "2026-12-12",
+  "new_biological_effects_computed": false,
+  "participant_or_assay_rows_exported": false,
+  "prospective_complete_pair_Day7_design": {
+    "Day7_minus_baseline_estimable": true,
+    "author_prefixes": 6,
+    "columns": 18,
+    "complete_pairs": 12,
+    "group": "VAP",
+    "nuisance_rank": 15,
+    "rank": 16,
+    "residual_df": 8,
+    "rows": 24,
+    "scope": "Prospective subset design only. Exact rational rank using received helper; no outcome matrix or fit."
+  },
+  "public_i3Dare": {
+    "data_sources_including_parameters": 2,
+    "datasource_metadata_RNA_RIN_GSM_SRX_tokens": {
+      "GSM": 0,
+      "RIN": 0,
+      "RNA": 0,
+      "SRX": 0
+    },
+    "extract_rows_read": false,
+    "gating_strategy_field": true,
+    "hyper_extracts": 1,
+    "percent_living_field": true,
+    "role": "Public processed CyTOF workbook metadata; no RNA measurement or QC join recovered.",
+    "workbook_xml_bytes": 1074108,
+    "workbook_xml_sha256": "a4029a6a1ed5d86a78c69665e59120a00144da1e5c3d3298639335ea9de8304c",
+    "worksheets": 37,
+    "zip_members": 21
+  },
+  "qualifier_sha256": "635b8eaaa8e0f97f272491902cac189a80e1c6faa194adf1d5548c512c51178e",
+  "received_helper": {
+    "path": "research/qualification/venomics-source-followthrough-2026-12-12/t06/qualify.py",
+    "sha256": "ef675baf4fc4e7911b3cecb0a143484ffcfc2100f0cb56d12d0f5574ec64292b"
+  },
+  "schema_version": 1,
+  "scientific_admission": false,
+  "source": "GSE240503",
+  "source_objects_verified": 30,
+  "source_register_sha256": "c33c2fc8387656a3af5eadb3d59a08808803c8a105d14fe5fd4f3eb873dbd5b6",
+  "status": "source_qualification_only",
+  "timezone": "Australia/Brisbane"
+}

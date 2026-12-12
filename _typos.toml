@@ -287,7 +287,12 @@ extend-glob = ['Chironex2015-transcriptome.xml']
 'signficant' = 'signficant'
 
 [type.venomics_retained_morbakka_genes]
-extend-glob = ['Morbakka2026-GenBank-2026-12-11.gb']
+# The two JSON projections preserve these same literal GenBank gene labels.
+extend-glob = [
+  'Morbakka2026-GenBank-2026-12-11.gb',
+  'reference-context.json',
+  'sequence-audit.json',
+]
 [type.venomics_retained_morbakka_genes.extend-identifiers]
 'ND1' = 'ND1'
 'ND2' = 'ND2'

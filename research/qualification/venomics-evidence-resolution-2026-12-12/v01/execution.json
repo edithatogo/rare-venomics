@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "qualifier_sha256": "fca86b717b195cdca2105c8fd1f62fcd933a7eb71fb0fe477e79da865692681f",
+  "protocol_sha256": "19a9f0da6463c2313156ff46309a2ae3a8a9323a1e91d4c5d510d90c2c8b7a51",
+  "output_sha256": "ce73a5d6466592772da21cd014b6320d8befae6746e15824992927949b97363a",
+  "command": "python qualify.py --repo-root <receiving-repo> --source-root <private-originals> --output <aggregate-output>",
+  "exit_code": 0,
+  "checks": {
+    "actual_source_projection": "passed",
+    "invented_positive_fixture": "passed",
+    "malformed_control_rows": "entirely_invented",
+    "rejected_mutations": [
+      "duplicate_key",
+      "row_width",
+      "schema",
+      "external_xml",
+      "extra_member",
+      "wrong_hash"
+    ],
+    "clinical_values_or_identifiers_emitted": false
+  },
+  "retained_failure": {
+    "error": "Missing or duplicate source fields",
+    "cause": "Version 1.0 has 57 columns and lacks two optional fields present in the later 66-column versions.",
+    "repair": "Absent optional fields are null with present=false and excluded from comparable-field counts; mandatory keys/schema remain strict.",
+    "replay": "Actual source projection and six malformed-source controls passed."
+  },
+  "clinical_effects": false,
+  "runtime": "CPython3.15.2 through existing frozen uv project",
+  "pinned_replay_sha256": "ce73a5d6466592772da21cd014b6320d8befae6746e15824992927949b97363a",
+  "lint": "Explicit-file isolated E,F,I,B,UP checks passed after import ordering and long-string formatting repairs.",
+  "retained_review_finding": {
+    "reviewer": "/root/verification_setup",
+    "finding": "Initial malformed-source fixtures copied original occurrence rows, contrary to the prospective invented-values-only control protocol.",
+    "previous_qualifier_sha256": "c9834c4a526bb81270a0916180dbbed7e287c86f0a87e95d1a69c94e74128eeb",
+    "previous_output_sha256": "dc1b6c68fe70ea97cc84220e4e2a0fb087c0f4113e779b26d975063c818af43b",
+    "repair": "Retain source-positive projection separately. Build two entirely invented rows under observed metadata schema for positive and all malformed-source controls.",
+    "status": "repaired_and_replayed_pending_independent_acceptance",
+    "source_rows_or_identifiers_emitted": false
+  },
+  "retained_native_gate_repair": {
+    "failed_commit_exit_code": 1,
+    "failure_log_sha256": "4a6ee9acd8a35b4ce87fca17cbec38a89361c372168e9845107aac37b4b72c5c",
+    "scanner": "Gitleaks 8.30.1, unchanged central installed-hook policy",
+    "finding_rule": "generic-api-key",
+    "finding_location": "v01/qualify.py synthetic fixture assignment",
+    "old_qualifier_sha256": "9c3141c819e8748d131e02e89e02be59e25e6d96a0ed2a8271f1589df3ded6db",
+    "cause": "A generic source-record variable name beside the fixed Darwin Core record-type literal matched the credential heuristic; there was no credential or source-data value in that fixture.",
+    "repair": "Rename the invented-row variable to synthetic_id and retain the explicit field assignments. No detector rule, ignore or allowlist changed.",
+    "source_result_sha256": "ce73a5d6466592772da21cd014b6320d8befae6746e15824992927949b97363a",
+    "source_result_identical": true,
+    "six_malformed_controls": "passed",
+    "targeted_default_scanner_exit_code": 0,
+    "targeted_scanner_report_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "whole_native_retry": "pending",
+    "presidio_advisories": "Four byte-count numerals, zero blocking findings; inspected as metadata lengths, not phone/contact fields."
+  }
+}

@@ -1,0 +1,467 @@
+{
+  "schema_version": 2,
+  "date": "2026-12-12",
+  "timezone": "Australia/Brisbane",
+  "reviewer": "source_opportunities",
+  "author": "verification_setup",
+  "verdict": "accepted_as_bounded_source_and_annotation_audit",
+  "review_independence": "Reviewer did not author these seven current files. Sources were independently inspected and their identities checked, not independently reacquired. Separate arithmetic and sequence extraction did not call the author's audit functions.",
+  "reviewed_files": {
+    "README.md": {
+      "bytes": 8937,
+      "sha256": "82298a444a998dc69b3ed27fa6455edbed8cb3d52e6c1f88dd88cde4ca4cf368"
+    },
+    "audit.py": {
+      "bytes": 16061,
+      "sha256": "a98d4605fbfe65da454355e91c8a53a6b179273ef122d3a44b111f3a03828bf8"
+    },
+    "qualification.json": {
+      "bytes": 11510,
+      "sha256": "f87106a19cc6f5f6d10e48e61442d3027a844d80a728275d8e88c948d2aa6780"
+    },
+    "reference-context.json": {
+      "bytes": 12942,
+      "sha256": "7677cbf8c86f9f720a33942bb80160227d3e61e0501b4ac8fcc5b95ce68f1213"
+    },
+    "sequence-audit.json": {
+      "bytes": 29044,
+      "sha256": "7d0845b6f2743e9304646275fea170fff7088ee73f9bc707052f103e3f9cdd31"
+    },
+    "sources.json": {
+      "bytes": 17165,
+      "sha256": "836e542e133e830208bca82d359353151983c7b44d69eff1e17f38a998ef3c17"
+    },
+    "test_audit.py": {
+      "bytes": 3929,
+      "sha256": "c13c850c9ab95f0830329c0e8bcc425adf091d4462673c252af8cf8eefbb14bd"
+    }
+  },
+  "source_objects_verified": 22,
+  "replay": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/audit.py SOURCE_DIRECTORY",
+    "runtime": "CPython 3.12.16",
+    "exit_code": 0,
+    "semantic_equal": true,
+    "byte_equal": true,
+    "stdout_sha256": "7d0845b6f2743e9304646275fea170fff7088ee73f9bc707052f103e3f9cdd31",
+    "production_author_runtime_separately_reported": "CPython 3.15.2; this review uses a distinct available runtime."
+  },
+  "controls": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest -v test_audit.py",
+    "working_directory": "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka",
+    "exit_code": 0,
+    "passed_groups": 6,
+    "coverage": [
+      "reverse complement versus equality and reversal",
+      "changed same-length sequence",
+      "empty, ambiguous and invalid DNA",
+      "fuzzy and malformed coordinates",
+      "positive direct/inverted terminal matches and window controls",
+      "changed source bytes rejected"
+    ]
+  },
+  "independent_recomputation": {
+    "source_identities_verified": 22,
+    "candidate_file_identities_verified": 7,
+    "replay_semantic_equal": true,
+    "replay_stdout_sha256": "7d0845b6f2743e9304646275fea170fff7088ee73f9bc707052f103e3f9cdd31",
+    "runtime": "3.12.16",
+    "pairs": [
+      {
+        "accession": "PV987723",
+        "bases": 1021,
+        "reverse_complement_equal": true,
+        "same_orientation_equal": false,
+        "plain_reversal_equal": false,
+        "sha256_current_bases": "ba5f2111dc6b20489961cc3234d72de0d4bbed679c200144a512e4fc660bb18b"
+      },
+      {
+        "accession": "PV987728",
+        "bases": 1568,
+        "reverse_complement_equal": true,
+        "same_orientation_equal": false,
+        "plain_reversal_equal": false,
+        "sha256_current_bases": "552da0028d52737e97e35251ba8ae0c09567282794e1370ad87e2e5eb1f40d34"
+      },
+      {
+        "accession": "PV987729",
+        "bases": 2083,
+        "reverse_complement_equal": true,
+        "same_orientation_equal": false,
+        "plain_reversal_equal": false,
+        "sha256_current_bases": "bab787e019da1bbd7748b2eaa8bb2680a2b9e5dffe522df97d08d7fe6c4ab15d"
+      }
+    ],
+    "chr8": {
+      "length": 2083,
+      "AT_count": 1340,
+      "AT_percent": "64.33029284685549687950072012",
+      "CDS_length": 663,
+      "CDS_AT_count": 417,
+      "full_CDS_windows": 40,
+      "full_CDS_window_AT_counts": [
+        437,
+        442
+      ],
+      "full_CDS_window_matches": 0,
+      "all_window_matches": 10,
+      "terminal_exact_direct": 1,
+      "terminal_exact_inverted": 0
+    },
+    "total_current_bases": 17989
+  },
+  "features": {
+    "method": "Read original feature blocks independently; transform coordinates by N+1-end and N+1-start and invert orientation. Compare deposited locations and protein versions without interpreting function.",
+    "rns": {
+      "old": "18..911",
+      "expected_and_actual": "complement(111..1004)",
+      "exact": true
+    },
+    "CYTB": {
+      "old": "complement(95..757)",
+      "expected_and_actual": "1327..1989",
+      "exact": true
+    },
+    "dnaB": {
+      "old": "complement(<2..1231)",
+      "expected": "338..>1567",
+      "actual": "338..>1568",
+      "extra_endpoint_position": 1,
+      "protein_id_unchanged": true
+    },
+    "orf314": {
+      "old": "1330..1566",
+      "expected": "complement(3..239)",
+      "actual": "46..354",
+      "old_nominal_span": 237,
+      "new_nominal_span": 309,
+      "protein_version_changed": true,
+      "literal_old_and_current_locations_both_forward": true
+    },
+    "limit": "Nominal spans and source protein identifiers do not establish complete biological products or function."
+  },
+  "original_artifact_checks": {
+    "manifest_sha256": "92284fa9c5c97baa93c01d679097f7ebdba6296e4fe3d013ced70613cdc1e10a",
+    "provider_MD5_verified": [
+      {
+        "source": "article-original.pdf",
+        "md5": "57225b752c7b1a0d648133cafcee668d"
+      },
+      {
+        "source": "figure2-original.jpg",
+        "md5": "312ed6161b47cba239a87ffe5bb02d5c"
+      },
+      {
+        "source": "figure3-original.jpg",
+        "md5": "d296fff36389e99f52100e48b11d0350"
+      },
+      {
+        "source": "supplement-original.docx",
+        "md5": "11d6865e250efff13aca2e83c388ed58"
+      }
+    ],
+    "PDF_table1": "Read extracted PDF text and visually inspected page 2; chromosome 8 is printed as 702 bp and 61.3% AT.",
+    "first_seven_paper_length_and_AT_pairs_match": true,
+    "paper_total_bp": 16608,
+    "deposited_total_bp": 17989,
+    "difference_bp": 1381,
+    "original_figure2": "Visually inspected original image: phylogenetic tree; this study's labels are PV987722, PV987724, PV987725, not chromosome 8.",
+    "original_figure3": "Visually inspected original image: genome map with chromosome 7 polB/orf314 and chromosome 8 cob labels. No functional equivalence to deposited labels asserted.",
+    "XML_alternate_descriptions_swapped": true,
+    "method_citation_ids_and_reported_DOI_literals_checked": 18,
+    "supplement": "DOCX container and text independently read. Figure S1 is the previously reviewed coverage image, with no accession-version or raw reference/coverage arrays supplied by the document.",
+    "limit": "Figure labels and gene labels do not identify the exact aligned/trimmed sequence matrix or prove the published phylogeny."
+  },
+  "specimen_checks": {
+    "explicit_run_experiment_sample_project_chain_verified": true,
+    "run": "SRR34067441",
+    "experiment": "SRX29262482",
+    "sra_sample": "SRS25522739",
+    "biosample": "SAMN49478967",
+    "sample_alias": "MJU-CUB-1",
+    "project": "PRJNA1279356",
+    "study": "SRP593213",
+    "library": "genomic WGS; paired-end; Illumina NovaSeq 6000",
+    "provider_spots": 36301919,
+    "provider_bases": 10890575700,
+    "article_DNA_alias_link_present": true,
+    "genbank_voucher_alias_not_established": true,
+    "genbank_date": "2023-03-22",
+    "biosample_and_SRA_date": "2023-03-23",
+    "date_difference_days": 1,
+    "official_conventions_support_both_date_notations": true,
+    "source_collection_time_or_timezone_absent": true,
+    "project_representation": "Partial; six chromosomes; 1,373–3,790 bp. Distinct source wording, not an identified explanation of 702 bp.",
+    "bounded_negative_queries": "Verified exact voucher query Count 0 and empty requested assembly/link results without provider ERROR. These are bounded returned outcomes, not proof of global absence.",
+    "raw_reads_processed": false,
+    "additional_animal_independence_inferred": false
+  },
+  "observations": [
+    {
+      "severity": "nonblocking_clarification",
+      "topic": "orf314 orientation wording",
+      "explanation": "The README's 'changes strand/context' should be read relative to the orientation-only expectation. Both literal source locations are forward in their own deposited orientations; the new annotation is not the reverse-complement transform of the old annotation. The exact source coordinates and substantive annotation-change conclusion are correct."
+    }
+  ],
+  "acceptance_limits": [
+    "No exact published 702 bp reference is identified.",
+    "No direct or inverted-repeat completeness conclusion beyond exact boundary-anchored tests.",
+    "No same-animal alias/date reconciliation follows from shared article, taxon or archive links.",
+    "No raw-read reassembly, toxin-function claim, new biological comparison or scientific admission.",
+    "Earlier source receipts and frozen results were not changed by this review."
+  ],
+  "scientific_admission": false,
+  "new_biological_comparison_executed": false,
+  "author_files_modified": false,
+  "review_id": "venomics-evidence-resolution-2026-12-12-morbakka-independent-v2",
+  "candidate_revision": {
+    "base_commit": "51d9249943a6aa2b147dfb59b64cbffe029e3177",
+    "state": "Uncommitted scoped candidate; exact seven-file identity is bound by reviewed_files.",
+    "scope_path": "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka",
+    "exact_bindings": "reviewed_files"
+  },
+  "scope": "Proportional source and annotation audit of the exact seven-file Morbakka candidate; sequence identity, bounded chromosome 8 falsifications, printed figure/reference context, specimen/date provenance and reproducibility. No biological comparison or scientific admission.",
+  "execution_mode": "Actual separate read-only reviewer agent context, independent of the current author, with combined R03/R05/R06 checks. Not six separate specialist agents or simulated additional reviewers.",
+  "reviewers": [
+    {
+      "reviewer_id": "source_opportunities",
+      "role_ids": [
+        "R03",
+        "R05",
+        "R06"
+      ],
+      "context": "actual independent read-only agent",
+      "authored_current_candidate": false,
+      "independence_and_limits": "Reviewer did not author these seven current files. Sources were independently inspected and their identities checked, not independently reacquired. Separate arithmetic and sequence extraction did not call the author's audit functions."
+    }
+  ],
+  "findings": [
+    {
+      "id": "MORBAKKA-R05-01",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Exact version identity and coordinate transforms",
+      "evidence": [
+        "independent_recomputation.pairs",
+        "features",
+        "reviewed_files.sequence-audit.json"
+      ],
+      "observation": "All three full sequence pairs are exact reverse complements; original orientation and plain reversal fail. Two feature transforms are exact; chromosome 7 has additional coding annotation changes.",
+      "interpretation": "Accept the bounded identity and annotation findings. No functional equivalence follows.",
+      "recommended_action": "Retain exact accession versions and annotations. No author repair required for these checked claims.",
+      "status": "resolved"
+    },
+    {
+      "id": "MORBAKKA-R03-02",
+      "role_id": "R03",
+      "severity": "major",
+      "claim_or_check": "Exact published chromosome 8 reference",
+      "evidence": [
+        "independent_recomputation.chr8",
+        "original_artifact_checks.PDF_table1",
+        "original_artifact_checks.provider_MD5_verified"
+      ],
+      "observation": "The PDF prints 702 bp/61.3% AT. Both inspected sequences are 2,083 bp. All 40 full-CDS-containing 702 bp windows fail the paper AT percentage, and exact terminal tests do not identify a missing reference.",
+      "interpretation": "Specific explanations are falsified, but the actual paper reference remains unreceived. This limits the future biological comparison, not acceptance of the source audit.",
+      "recommended_action": "Retain the claim-level hold pending an exact primary reference or correction and a source-to-figure/table mapping.",
+      "status": "held"
+    },
+    {
+      "id": "MORBAKKA-R05-03",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Figure and analysis-reference contexts",
+      "evidence": [
+        "original_artifact_checks.original_figure2",
+        "original_artifact_checks.original_figure3",
+        "original_artifact_checks.XML_alternate_descriptions_swapped",
+        "reviewed_files.reference-context.json"
+      ],
+      "observation": "Original images support the stated three-accession phylogeny subset and genome-map identity; XML alternate descriptions are swapped. Coverage image supplies no exact reference file.",
+      "interpretation": "Accept the source context crosswalk; do not treat it as a reproduced alignment or phylogeny.",
+      "recommended_action": "Retain printed captions and original images as the mapping evidence. No author repair required.",
+      "status": "resolved"
+    },
+    {
+      "id": "MORBAKKA-R06-04",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Reverse trace, actual runtime, sources and replay",
+      "evidence": [
+        "reviewed_files",
+        "replay",
+        "controls",
+        "original_artifact_checks.provider_MD5_verified"
+      ],
+      "observation": "All 22 source and seven author-file identities match. Independent replay under CPython 3.12.16 is byte-identical; all six control groups pass.",
+      "interpretation": "The source audit is reproducible in this reviewed environment. The author production runtime and full integration gates remain separately scoped.",
+      "recommended_action": "Accept these checked source-only results; retain exact hashes and commands. No source rerun is needed for this metadata amendment.",
+      "status": "resolved"
+    },
+    {
+      "id": "MORBAKKA-R06-05",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Specimen alias and collection-date provenance",
+      "evidence": [
+        "specimen_checks",
+        "original_artifact_checks",
+        "reviewed_files.reference-context.json"
+      ],
+      "observation": "Run/sample/project identifiers agree, but no explicit GenBank-voucher crosswalk is supplied. Valid date formats normalize to two different dates one day apart; no collection time or timezone is supplied.",
+      "interpretation": "Archive links and date-format normalization do not establish the missing same-specimen alias/date reconciliation.",
+      "recommended_action": "Retain both literals and the affected comparison hold pending explicit primary evidence.",
+      "status": "held"
+    },
+    {
+      "id": "MORBAKKA-R05-06",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "orf314 prose orientation nuance",
+      "evidence": [
+        "features.orf314",
+        "observations"
+      ],
+      "observation": "Both literal old and current locations are forward; the new annotation differs from the reverse-complement coordinate expectation.",
+      "interpretation": "The exact source coordinates and annotation-change conclusion are correct. The README phrase about strand/context can be misunderstood as a literal sign switch.",
+      "recommended_action": "Optional future prose clarification: describe change relative to the orientation-only map. The review already supplies that exact interpretation.",
+      "status": "open"
+    }
+  ],
+  "decision": {
+    "source_audit": "accept_bounded_source_and_annotation_audit",
+    "future_biological_comparison": "held_not_admitted",
+    "blocking_repairs_to_source_audit": [],
+    "nonblocking_open_finding_ids": [
+      "MORBAKKA-R05-06"
+    ],
+    "held_claim_finding_ids": [
+      "MORBAKKA-R03-02",
+      "MORBAKKA-R06-05"
+    ],
+    "prior_substantive_verdict_unchanged": true
+  },
+  "limitations": [
+    "No exact published 702 bp reference is identified.",
+    "No direct or inverted-repeat completeness conclusion beyond exact boundary-anchored tests.",
+    "No same-animal alias/date reconciliation follows from shared article, taxon or archive links.",
+    "No raw-read reassembly, toxin-function claim, new biological comparison or scientific admission.",
+    "Earlier source receipts and frozen results were not changed by this review.",
+    "One actual reviewer context covered the proportional R03/R05/R06 checks; role labels do not represent additional specialist agents.",
+    "Source originals were independently inspected and hash checked, not freshly reacquired.",
+    "This is not a full integrated candidate, CI, native receiving or publication review."
+  ],
+  "evidence": {
+    "exact_candidate_bindings": "reviewed_files",
+    "original_source_register": {
+      "path": "../morbakka/sources.json",
+      "sha256": "836e542e133e830208bca82d359353151983c7b44d69eff1e17f38a998ef3c17",
+      "objects": 22
+    },
+    "actual_commands_and_runtime": "replay and controls",
+    "independent_source_checks": [
+      "independent_recomputation",
+      "features",
+      "original_artifact_checks",
+      "specimen_checks"
+    ],
+    "prior_author_receipt": {
+      "path": "../morbakka/qualification.json",
+      "sha256": "f87106a19cc6f5f6d10e48e61442d3027a844d80a728275d8e88c948d2aa6780"
+    },
+    "prior_scoped_review_original": {
+      "private_locator": "evidence-resolution-sources/morbakka/review-originals/morbakka-independent.pre-v2.json",
+      "sha256": "df7303d0c930dfff92634a98936e87772ab1e5fad1d536ca549c5ac56474a2a5"
+    }
+  },
+  "strongest_alternative_explanation": "The apparent source discrepancies could be explained entirely by sequence orientation/version, a coding-only or simple terminal representation, an XML transcription error, or alternative date notation/shared specimen aliases.",
+  "attempted_falsification": {
+    "execution": "Actual checks completed before this metadata amendment; no new source runs claimed.",
+    "checks": [
+      {
+        "check": "Whole-record identities",
+        "method": "Independent extraction and reverse-complement calculation against equality and plain-reversal alternatives.",
+        "result": "All three exact reverse complements hold, but chromosome 7 annotation content also changes."
+      },
+      {
+        "check": "702bp representation",
+        "method": "Independent integer/Decimal composition of every 702 bp window; inspect all 40 full-CDS-containing windows; exact endpoint-repeat comparisons; PDF/image inspection.",
+        "result": "No full-CDS-containing window matches the printed AT percentage. The PDF confirms the source numbers; ten other coincident matches cannot identify the paper reference."
+      },
+      {
+        "check": "Alias/date explanation",
+        "method": "Inspect explicit NCBI/ENA cross-references, exact returned provider queries and official date conventions.",
+        "result": "The archive chain is explicit; the additional voucher/date reconciliation is not. Date normalization preserves a one-day difference."
+      },
+      {
+        "check": "Replay and malformed inputs",
+        "method": "Hash checks, full source replay and the six documented synthetic/malformed-input control groups.",
+        "result": "Passed; source audit reproducible with the stated limits."
+      }
+    ]
+  },
+  "adversarial_findings": [
+    {
+      "id": "MORBAKKA-ADV-01",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Orientation alone explains all annotation differences",
+      "evidence": [
+        "features",
+        "independent_recomputation.pairs"
+      ],
+      "observation": "Whole-base content matches after reverse complement, but chromosome 7 coding annotations do not both follow the orientation-only transformation.",
+      "interpretation": "Reject the stronger claim of annotation identity.",
+      "recommended_action": "Preserve exact feature and protein versions; keep the narrower whole-sequence identity conclusion.",
+      "status": "resolved"
+    },
+    {
+      "id": "MORBAKKA-ADV-02",
+      "role_id": "R03",
+      "severity": "major",
+      "claim_or_check": "A convenient matching 702 bp window or repeat can stand in for the missing paper reference",
+      "evidence": [
+        "independent_recomputation.chr8",
+        "original_artifact_checks.PDF_table1"
+      ],
+      "observation": "The complete-CDS family has zero matching AT windows; other chance matches are not source identification. Exact boundary checks are deliberately limited.",
+      "interpretation": "The missing reference is not repaired by selecting a convenient window.",
+      "recommended_action": "Do not admit the affected biological comparison or relabel a selected subsequence as the paper input.",
+      "status": "held"
+    },
+    {
+      "id": "MORBAKKA-ADV-03",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Shared labels and date-format conventions establish the same specimen/date",
+      "evidence": [
+        "specimen_checks"
+      ],
+      "observation": "The GenBank alias lacks an explicit crosswalk and normalized dates differ by one day.",
+      "interpretation": "Reject inferred reconciliation and unsupported chronology.",
+      "recommended_action": "Retain the source-literal discrepancy until primary mapping/correction evidence is obtained.",
+      "status": "held"
+    }
+  ],
+  "decision_impact": {
+    "accepted_scope": "Source identity, bounded annotation/composition falsifications, reference-context mapping and documented archive sample chain.",
+    "claims_remaining_held": "Exact published 702 bp reference and GenBank voucher/date reconciliation; no new biological comparison or scientific admission.",
+    "review_amendment_impact": "Receipt fields now map the same actual review to agentic-panel-review-v2. No substantive decision, source result or author file changed.",
+    "nonblocking_nuance": "The open minor prose observation is recorded without delaying source-audit acceptance."
+  },
+  "amendment": {
+    "date": "2026-12-12",
+    "kind": "review_contract_metadata_mapping",
+    "contract_path": "research/contracts/agentic-panel-review-v2.json",
+    "contract_sha256": "1802ed1efc41e45e1caf9cb95e3b4dd74aee905a3a7b3a610a8478c930abfe53",
+    "original_json_sha256": "df7303d0c930dfff92634a98936e87772ab1e5fad1d536ca549c5ac56474a2a5",
+    "original_json_bytes": 9170,
+    "original_json_private_locator": "evidence-resolution-sources/morbakka/review-originals/morbakka-independent.pre-v2.json",
+    "original_markdown_sha256": "0b5d5f6b86c8ce8ba1f4cd783ff54cf3a00b7ec7c3746fe46db8d6da816949d4",
+    "original_markdown_private_locator": "evidence-resolution-sources/morbakka/review-originals/morbakka-independent.pre-v2.md",
+    "prior_content_preserved": true,
+    "source_reruns": 0,
+    "author_files_modified": false,
+    "substantive_decision_changed": false
+  }
+}

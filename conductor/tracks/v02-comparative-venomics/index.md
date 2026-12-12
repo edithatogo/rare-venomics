@@ -49,3 +49,20 @@ digests differ, and source specimen/date context remains unresolved. Re-received
 PXD043541 inventory still supplies no accepted quantitative abundance export.
 Read [the exact source qualification](../../../research/qualification/venomics-source-followthrough-2026-12-12/v02/README.md).
 This adds source metadata, with no new animal comparison or functional claim.
+
+## Quantitative export and reference resolution, 12 December 2026
+
+The [Bothrops source recovery](../../../research/qualification/venomics-evidence-resolution-2026-12-12/bothrops/README.md)
+now receives the original 2018 Table 2: 152 features, 16 groups, five
+source-labelled animal columns and four complete measurement blocks. This
+resolves the missing published quantitative-export question. It remains
+distinct from the later PRIDE search results. Source aggregation and Table 3
+conflicts are preserved; new population or clinical inference is not admitted.
+
+The [Morbakka reference audit](../../../research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/README.md)
+shows that all three changed accession digests represent exact full reverse
+complements. Chromosome 7 annotation changes remain separate. The original PDF,
+figure images and explicit SRA/BioSample chain narrow the remaining questions
+to the paper's exact chromosome 8 reference, specimen aliases and collection
+date. Earlier observations are retained as history, with current
+interpretations supplied by the new source checks.

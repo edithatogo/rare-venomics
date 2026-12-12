@@ -1,0 +1,565 @@
+{
+  "schema_version": 2,
+  "review_id": "BOTHROPS-EVIDENCE-RESOLUTION-INDEPENDENT-2026-12-12",
+  "candidate_revision": {
+    "base": "51d9249943a6aa2b147dfb59b64cbffe029e3177",
+    "scope": "Exact Bothrops author files listed below; the clarification draft was inspected separately at its recorded hash. Integrated candidate verification remains the integrator scope.",
+    "directory": "research/qualification/venomics-evidence-resolution-2026-12-12/bothrops",
+    "files": {
+      "README.md": {
+        "bytes": 8937,
+        "sha256": "7dff849a951f12f0bc8c0a12c7f6c5f494032d4b9253723c1976feec942ee712"
+      },
+      "acquisition-attempts.json": {
+        "bytes": 16272,
+        "sha256": "8e1e5614e92349a1c91846a6a326c3758cd2142c0cb6d6d3dd433cb23adf5499"
+      },
+      "author-validation.json": {
+        "bytes": 2680,
+        "sha256": "a385ac0081cc168ebb1cdaf9ef1fe3dbf1df8b420cdb0a5bd0a5ff97d4705a80"
+      },
+      "biological-units.json": {
+        "bytes": 6049,
+        "sha256": "8d0b79d38b75e414211ab17b2ddf4534b6d98690d9e9f97531ae2518794a56ab"
+      },
+      "literature-search.json": {
+        "bytes": 33759,
+        "sha256": "780438eb7ec9c045ab66d5aac362a8adb25c24c86a22bdea02671b95d1065ce7"
+      },
+      "n0-n1-proposal.json": {
+        "bytes": 7184,
+        "sha256": "f26bb1a6d8e884e1efd1de865dc16049411d8f2d5273278abb24dbde7ea7c3d9"
+      },
+      "qualification.json": {
+        "bytes": 5052,
+        "sha256": "092cc72ab757bc23678f13a596493f0a2e2e0f8b3f5eddb0bc29b1e5fe474b62"
+      },
+      "qualify.py": {
+        "bytes": 12317,
+        "sha256": "243133f0353607e911697406a2f5e62f5903dcccb7e67b82953796a18c16a28e"
+      },
+      "repository-inventory.json": {
+        "bytes": 1768,
+        "sha256": "94ccd8c6517ee767457a5e43a15245dc4344661dcc6499a16ef8462bea7fcb87"
+      },
+      "source-qc.json": {
+        "bytes": 10492,
+        "sha256": "b673061c25bc48a45d01439fe0b13eccd54ca3141c4c28a5cb2b92d0a319192b"
+      },
+      "sources.json": {
+        "bytes": 8152,
+        "sha256": "e5b1f7fcf87c87500d4e9ff0a18f25c8a2492b478d3f7e45241a42e27c0b6fbe"
+      }
+    }
+  },
+  "scope": "Independent original-export recovery, exact source-unit and processing provenance, source-QC, prospective finite-N1 suitability, rights and unsent clarification accuracy. No compositions or biological effects executed.",
+  "execution_mode": "Actual separate reviewer agent context; one reviewer covers the relevant roles; not simulated independent reviewers.",
+  "reviewers": [
+    {
+      "id": "/root/verification_setup",
+      "roles": [
+        "R02",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "model": "GPT-6 Astra Pro as described by the session; exact model build not exposed",
+      "independence": "Did not author the Bothrops source candidate or its repairs. Reviewer authored only the separate Morbakka contribution and independent review outputs."
+    }
+  ],
+  "findings": [
+    {
+      "id": "BOTHROPS-R1",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "The original quantitative export and feature axis are recoverable.",
+      "evidence": [
+        "Original mmc5.xlsx and mmc6.xlsx; independent-source-qc.json",
+        "source-qc.json; actual pinned replay"
+      ],
+      "observation": "Table2 has 152 unique features, 16 source groups and four five-column blocks. All 3040 numeric cells are present, finite and nonnegative. Table1 and Table2 feature order agrees exactly. The independent complete value-axis digest is 5b56fc77a4b7d57328d93d69f3aa8d1245698d5b82ca5a85cf8840e03f23deb7.",
+      "interpretation": "The earlier missing-export condition is resolved for these exact publisher bytes. This accepts the source representation, not the original experiment or a new biological result.",
+      "recommended_action": "Accept exact source-export qualification with every feature, zero and measurement block retained.",
+      "status": "resolved"
+    },
+    {
+      "id": "BOTHROPS-R2",
+      "role_id": "R02",
+      "severity": "major",
+      "claim_or_check": "Source-labelled animal columns must remain separate from technical records.",
+      "evidence": [
+        "Main article sections 2.1, 2.3, 2.4, printed pages 61–62",
+        "biological-units.json; Table 2 row 4; Table 3 sample labels"
+      ],
+      "observation": "The article reports five adult female animals from two sites. It says preparations were replicates and each digest was measured in triplicate, without specifying exactly two preparations. It explicitly combines left/right gland counts into five RNA profiles. Table3 contains ten Rep03/Rep04 labels; no preparation log or injection-to-protein-column aggregation map was received.",
+      "interpretation": "The five labels support a source-specific nominal animal crosswalk. Ten technical labels and thirty later run records do not increase biological sample count. The stated RNA combination does not establish how protein values were combined.",
+      "recommended_action": "Accept the five source-labelled columns; retain the protein preparation/aggregation map as unresolved and exclude population or independent-replication claims.",
+      "status": "held"
+    },
+    {
+      "id": "BOTHROPS-R3",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Fractional protein measurements and normalization cannot be converted to invented raw counts.",
+      "evidence": [
+        "Table2 M5:V156; independent-source-qc.json; n0-n1-proposal.json"
+      ],
+      "observation": "The exclusive block contains 633 integer cells and 127 fractional halves. The normalized-total block has 267 noninteger cells. The table and received methods do not establish a source aggregation or normalization formula.",
+      "interpretation": "These are source-reported values. Neither doubling halves nor matching representative peptide rows can recover original spectrum counts, technical variance, concentrations or potency. Finite arithmetic conditional on the values remains well defined.",
+      "recommended_action": "Retain exact fractions and measurement separation; do not infer averaging rules or reconstruct raw counts.",
+      "status": "held"
+    },
+    {
+      "id": "BOTHROPS-R4",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Table3 is not a complete, unambiguous abundance reconstruction source.",
+      "evidence": [
+        "Original mmc7.xlsx Index!A1 and all 94 feature sheets",
+        "independent-source-qc.json; Table2 positive-feature audit"
+      ],
+      "observation": "The caption describes pooling, four habitats and 86 isoforms, whereas the workbook has 94 feature sheets and the paper/Table2 describe five individuals from two sites. It specifies representative spectra. The complete audit finds 30,608 peptide rows, 64 literal feature-name matches and 30 candidate namespace aliases. One of 95 positive Table2 features, BATXSVSP15, lacks a sheet after that provisional mapping. Twenty-five peptide probability cells are at or below 0.99 despite the literal strict threshold in the caption.",
+      "interpretation": "A carried-over caption is plausible but unproven. Candidate aliases are naming reconciliation, not proof of molecular identity. The probability audit is not an FDR estimate. Representative row counts are not abundance and cannot resolve the discrepancy.",
+      "recommended_action": "Preserve all contradictions and all 152 Table2 features. Do not silently correct the caption, remove flagged features or use Table3 to reconstruct counts.",
+      "status": "held"
+    },
+    {
+      "id": "BOTHROPS-R5",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "The repository file-count discrepancy does not hide a quantitative table.",
+      "evidence": [
+        "Original pride-files.json, proteomexchange.xml and pride-project.json",
+        "independent-inventory.json; repository-inventory.json"
+      ],
+      "observation": "Independent basename comparison reproduces 61 PRIDE entries and 62 exchange entries; checksum.txt is the only additional exchange name. The deposited processing description names PatternLab/Comet, distinct from the 2018 article workflow.",
+      "interpretation": "The recovered 2018 publisher table is outside the PRIDE inventory. The later search representation cannot be substituted for its accepted quantitative values.",
+      "recommended_action": "Accept the inventory reconciliation and retain separate processing provenance.",
+      "status": "resolved"
+    },
+    {
+      "id": "BOTHROPS-R6",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "The finite-source N1 draft is suitable only as a prospective arithmetic benchmark.",
+      "evidence": [
+        "Final n0-n1-proposal.json; source-qc.json; independent denominator-positivity check"
+      ],
+      "observation": "The draft fixes all 152 features, all 16 groups and all five columns for both distinct protein blocks. It preserves zero-only features and exact fractions, assigns each feature once, avoids double-counting the three source SVMP classes, and excludes null tests, resampling, biological uncertainty and population contrasts. All ten protein columns contain positive source entries.",
+      "interpretation": "The proposed conditional within-column arithmetic is defensible despite unresolved upstream aggregation. It would establish representation and reproducibility of this finite table only. Suitability does not freeze or execute the protocol.",
+      "recommended_action": "Keep the draft prospective. Any later execution requires root acceptance of the exact N1 after the stated targeted refresh; public result artifacts require their own rights decision.",
+      "status": "resolved"
+    },
+    {
+      "id": "BOTHROPS-R7",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "The reproducibility contribution must not be sold as new biological discovery.",
+      "evidence": [
+        "Main article Figure 5 and Table2",
+        "literature-search.json; final n0-n1-proposal.json"
+      ],
+      "observation": "The source paper already reports the individual composition analysis. The author receipt documents targeted literature queries and comparators, distinguishes 107 returned broad-query records from full-text screening, and treats a zero accession search as an indexing limitation.",
+      "interpretation": "The worthwhile increment is exact input recovery, complete-feature representation and independently checked provenance. It is not independent replication, a new mechanism or a basis for a standalone clinical claim. The search is not an exhaustive novelty certification.",
+      "recommended_action": "Accept benchmark-only N0 framing; retain the prospective targeted refresh before any later analysis.",
+      "status": "resolved"
+    },
+    {
+      "id": "BOTHROPS-R8",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Lawful source access does not imply permission to mirror complete supplements or adapted profiles.",
+      "evidence": [
+        "sources.json; publisher source locators",
+        "Elsevier end-user reuse policy, footnote 3; research-data FAQ"
+      ],
+      "observation": "The publisher policy permits bounded noncommercial mining of lawfully accessed material while restricting sharing of adaptations. Its general research-data policy excludes data/material included in the journal article. The separate PRIDE license does not automatically cover publisher supplements. The received original workbooks and article remain outside Git.",
+      "interpretation": "The proposed local source qualification has a bounded rights basis. Full original tables and adapted complete profiles are not cleared for public mirroring by this review. No API/subscriber agreement or author permission is presumed.",
+      "recommended_action": "Keep source-linked originals and adapted full tables outside Git/Hub; assess any later public artifact on its own contents and applicable rights.",
+      "status": "held"
+    },
+    {
+      "id": "BOTHROPS-R9",
+      "role_id": "R02",
+      "severity": "minor",
+      "claim_or_check": "The qualification receipt must not promote technical labels to demonstrated preparations.",
+      "evidence": [
+        "Pre-repair qualification.json SHA-256 307fc4ae8e9d3af65cac5f2cf42b31334825d18c1ac213811fa98361bd5eca3d",
+        "Final qualification.json and biological-units.json"
+      ],
+      "observation": "The earlier receipt called the ten Table3 labels preparation labels. The reviewer requested technical labels. The author made that exact semantic repair; the detailed biological-unit limits were already correct.",
+      "interpretation": "The repaired wording matches the evidence and removes an unsupported implication without changing the accepted source data.",
+      "recommended_action": "Accept the repaired final receipt and preserve the earlier identity in review lineage.",
+      "status": "resolved"
+    },
+    {
+      "id": "BOTHROPS-R10",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "The formatted exact candidate must preserve source behavior and reject changed source identities.",
+      "evidence": [
+        "candidate-replay-receipt.json; three entirely invented same-size ZIP fixtures",
+        "Pre-format qualifier; final qualifier; final source-qc.json"
+      ],
+      "observation": "Independent Python 3.15.2 replay exits 0 and reproduces the source-QC bytes exactly. AST comparison to the retained pre-format code is identical. The N1 changes only its qualifier pin and an explicit checked formatting-lineage object. Each invented same-size ZIP is rejected by the exact source SHA check. Original source hashes remain unchanged.",
+      "interpretation": "The formatting transition and source-binding behavior are verified on the final candidate. The invented controls contain no copied sequence, specimen or measurement values.",
+      "recommended_action": "Accept this source replay; integrated native/CI receiving remains the integrator scope.",
+      "status": "resolved"
+    },
+    {
+      "id": "BOTHROPS-R11",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Unsent clarification drafts should request minimum missing source evidence.",
+      "evidence": [
+        "source-clarification-drafts.md Bothrops and historical clinical sections at the recorded evidence hash",
+        "V01 independent review; prior aggregate-only clinical source receipts"
+      ],
+      "observation": "The Bothrops draft requests aggregation, preparation/injection linkage, caption and feature/probability reconciliation, and distinct 2018/2023 processing provenance. The clinical draft requests the absent workbook, source-to-event/person adjudication and version/filter crosswalks while preserving unknown linkage and excluding identifying material.",
+      "interpretation": "Both sections accurately distinguish established observations from missing evidence. Earlier day/time discrepancies are already documented aggregate findings; this review did not parse new individual day/time data.",
+      "recommended_action": "Retain as unsent drafts. No communication was performed or authorized by this review.",
+      "status": "resolved"
+    }
+  ],
+  "decision": {
+    "source_export_recovery": "accepted for the exact three original publisher workbooks",
+    "source_labelled_unit_crosswalk": "accepted with explicit technical and pooling limitations",
+    "source_qc_and_repaired_candidate": "accepted after actual independent parsing and pinned replay",
+    "prospective_finite_n1_suitability": "suitable as a bounded local source-table reproducibility benchmark, subject to separate future root N1 acceptance",
+    "n1_frozen": false,
+    "compositions_or_biological_effects_executed": false,
+    "scientific_admission": false,
+    "raw_count_reconstruction": "held",
+    "population_or_clinical_inference": "held",
+    "full_source_or_adapted_profile_public_mirroring": "not admitted",
+    "integrated_native_ci_or_main_receiving": "not assessed by this review",
+    "communication": "none; clarification drafts remain unsent"
+  },
+  "limitations": [
+    "One independent reviewer agent covers several roles; this is not multiple independent specialist reviews.",
+    "Publisher source bytes, nominal labels and arithmetic integrity do not establish original experiment integrity or biological independence.",
+    "No raw-spectrum conversion, new FDR calculation, source sequence analysis, composition profile, clinical join or new biological analysis was performed.",
+    "No pooling, replicate aggregation, normalization or missing-feature correction is inferred.",
+    "The independent openpyxl 3.1.5 read on Python 3.12.16 warned about an unsupported extension. It was read-only; no workbook was saved. Exact serialized numeric XML was independently checked, and the repository qualifier replay used Python 3.15.2.",
+    "A first reviewer-only protocol-delta check rejected the added formatting-lineage field because the comparison had allowed only the qualifier pin. The source replay and three invented controls had already passed. The exact metadata difference was inspected, the comparator was repaired narrowly, and the successful rerun plus initial failure are retained. This was not an author source or scientific-gate failure.",
+    "The literature receipt is targeted rather than exhaustive; no current N1 freeze or complete new novelty claim is made.",
+    "Private source and independent-reader receipts are outside Git. Public review contents are provenance and aggregate QC only."
+  ],
+  "evidence": {
+    "original_source_directory": "/workspace/scratch/18b18f1a523c/evidence-resolution-sources/bothrops",
+    "original_sources": {
+      "article-author.pdf": {
+        "bytes": 2748749,
+        "sha256": "472f6ab3a112bb587955d08525f358dd3a2d42d3f10c05284265f1a597e4033d"
+      },
+      "author-osu.pdf": {
+        "bytes": 2748747,
+        "sha256": "0812430f772b4f30c286f2adc017d6ab5f2298d68a398ceca87b57223e9c0d0d"
+      },
+      "1-s2.0-S1874391918301398-mmc5.xlsx": {
+        "bytes": 76278,
+        "sha256": "1d468e4d883ae79a3f5a2f1c325187957c917763844b04ccb4c1d7152cb54d31"
+      },
+      "1-s2.0-S1874391918301398-mmc6.xlsx": {
+        "bytes": 37208,
+        "sha256": "fc463d72e350927337fb5013fb87733e4460cff8404ba72884d41221f686e530"
+      },
+      "1-s2.0-S1874391918301398-mmc7.xlsx": {
+        "bytes": 1540760,
+        "sha256": "2f8f0946c46b881ab5c06375e508f053b0324f30378acc106cf3e0a727ee1836"
+      },
+      "pride-files.json": {
+        "bytes": 72163,
+        "sha256": "efe9dc937fef5705ff985afbf4330628ed197f20194050b1a4b79e60fbcb1b90"
+      },
+      "proteomexchange.xml": {
+        "bytes": 25844,
+        "sha256": "06b9988843301d1d9199ac2efe2010a43c0df957f6553c42f4b9ffc25e6e7ffb"
+      },
+      "pride-project.json": {
+        "bytes": 9029,
+        "sha256": "96a735f663c6084096d118b67e2584cdbde9369c4900e10687e66541026eba56"
+      },
+      "pride-checksum.txt": {
+        "bytes": 7327,
+        "sha256": "f0d4a2aa61fd91e2e6104916085a41f88b308af2356a80d8b5152c27f83424d7"
+      }
+    },
+    "article_url": "https://doi.org/10.1016/j.jprot.2018.03.032",
+    "article_pdf_url": "https://drokyta.com/wp-content/uploads/2019/08/43_amazonas_jprot_2018.pdf",
+    "publisher_supplement_urls": [
+      "https://ars.els-cdn.com/content/image/1-s2.0-S1874391918301398-mmc5.xlsx",
+      "https://ars.els-cdn.com/content/image/1-s2.0-S1874391918301398-mmc6.xlsx",
+      "https://ars.els-cdn.com/content/image/1-s2.0-S1874391918301398-mmc7.xlsx"
+    ],
+    "independent_receipt_directory": "/workspace/scratch/18b18f1a523c/evidence-resolution-sources/bothrops-independent-review",
+    "independent_receipts": {
+      "independent_reader.py": {
+        "bytes": 7210,
+        "sha256": "202fc4904564128fda66b1ec18f2ff9c4bb5e3141fd1e1b86a429d868f42c1fa"
+      },
+      "independent-source-qc.json": {
+        "bytes": 2094,
+        "sha256": "3610b46bde93812dc87b341c8b7ea6328226ecdb8f0f9526966b833b3477f74b"
+      },
+      "independent-inventory.json": {
+        "bytes": 418,
+        "sha256": "6b7b0783478228b276f9e2424f30485008aed901b8c752e2038c1bca02c9baa2"
+      },
+      "replay_candidate.py": {
+        "bytes": 4759,
+        "sha256": "2d253f39aff8245f3cfeb924c8f666dc12942d3dc470c0151bcaca534219fb32"
+      },
+      "candidate-replay-receipt.json": {
+        "bytes": 2223,
+        "sha256": "03190191f6e07bef8c47f0c4adcf411095cfbaf83a3a54eb581c37ebbb02e00f"
+      },
+      "initial-reviewer-check-failure.json": {
+        "bytes": 888,
+        "sha256": "ad0039ecbac6f0a66207aec55796932d2edd23782ec9484a02d5918dabb57056"
+      },
+      "replay_candidate_initial.py": {
+        "bytes": 4453,
+        "sha256": "3a1a04272fffa0b6e4f2541f33497ddb8ac1d88ca4695cf103d40ace5668f7c9"
+      }
+    },
+    "independent_structural_result": {
+      "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+      "openpyxl": "3.1.5",
+      "inputs": {
+        "mmc5.xlsx": {
+          "bytes": 76278,
+          "sha256": "1d468e4d883ae79a3f5a2f1c325187957c917763844b04ccb4c1d7152cb54d31"
+        },
+        "mmc6.xlsx": {
+          "bytes": 37208,
+          "sha256": "fc463d72e350927337fb5013fb87733e4460cff8404ba72884d41221f686e530"
+        },
+        "mmc7.xlsx": {
+          "bytes": 1540760,
+          "sha256": "2f8f0946c46b881ab5c06375e508f053b0324f30378acc106cf3e0a727ee1836"
+        }
+      },
+      "table2_features": 152,
+      "source_groups": 16,
+      "family_counts": {
+        "BPP": 13,
+        "CRISP": 1,
+        "CTL": 55,
+        "HYAL": 1,
+        "KUNITZ": 3,
+        "LAAO": 2,
+        "NGF": 1,
+        "NUC": 1,
+        "PDE": 1,
+        "PLA2": 6,
+        "SVMP_I": 6,
+        "SVMP_II": 8,
+        "SVMP_III": 28,
+        "SVSP": 20,
+        "VEGF": 5,
+        "WAP": 1
+      },
+      "animal_axis": [
+        "ATXF24",
+        "ATXF30",
+        "ATXF31",
+        "ATXO15",
+        "ATXO16"
+      ],
+      "numeric_cells_compared_to_serialized_values": 3040,
+      "source_value_axis_sha256": "5b56fc77a4b7d57328d93d69f3aa8d1245698d5b82ca5a85cf8840e03f23deb7",
+      "noninteger_cells_by_block": [
+        0,
+        716,
+        267,
+        127
+      ],
+      "exclusive_denominators": {
+        "1": 633,
+        "2": 127
+      },
+      "all_ten_protein_column_denominators_provably_positive": true,
+      "table1_axis_exact": true,
+      "positive_exclusive_features": 95,
+      "table3_feature_sheets": 94,
+      "table3_peptide_rows": 30608,
+      "table3_technical_labels": 10,
+      "sample_label_rows": {
+        "F24_Rep_03": 2861,
+        "F24_Rep_04": 2707,
+        "F30_Rep_03": 2514,
+        "F31_Rep_03": 3229,
+        "O15_Rep_03": 3420,
+        "O16_Rep_03": 3806,
+        "F30_Rep_04": 2970,
+        "F31_Rep_04": 2459,
+        "O15_Rep_04": 3979,
+        "O16_Rep_04": 2663
+      },
+      "table3_caption_sha256": "2482e886f26877d3948918433565eebe87a8eb77c602c68b9407f33c76589b4a",
+      "candidate_aliases": 30,
+      "positive_table2_features_without_table3_sheet": [
+        "BATXSVSP15"
+      ],
+      "literal_probability_cells_at_or_below_099": 25,
+      "flagged_coordinates_match_author": true,
+      "no_sequences_or_source_matrix_exported": true,
+      "compositions_or_effects_computed": false
+    },
+    "pinned_candidate_replay": {
+      "python": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]",
+      "command": [
+        "/workspace/scratch/18b18f1a523c/venom-evidence-candidate/tools/hf-release/.venv/bin/python",
+        "/workspace/scratch/18b18f1a523c/venom-evidence-candidate/research/qualification/venomics-evidence-resolution-2026-12-12/bothrops/qualify.py",
+        "--source-root",
+        "/workspace/scratch/18b18f1a523c/evidence-resolution-sources/bothrops",
+        "--repo-root",
+        "/workspace/scratch/18b18f1a523c/venom-evidence-candidate"
+      ],
+      "exit_code": 0,
+      "qualifier_sha256": "243133f0353607e911697406a2f5e62f5903dcccb7e67b82953796a18c16a28e",
+      "pre_format_qualifier_sha256": "a11388c08d37fd121455e2d1c2555869eeed9546c46bcc41f116179b15b455a5",
+      "format_only_ast_equal": true,
+      "proposal_semantics_unchanged_except_qualifier_pin_and_exact_lineage": true,
+      "source_qc_sha256": "b673061c25bc48a45d01439fe0b13eccd54ca3141c4c28a5cb2b92d0a319192b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "negative_controls": [
+        {
+          "source_suffix": "mmc5.xlsx",
+          "fixture": "entirely invented ZIP",
+          "same_size_as_qualified_source": true,
+          "fixture_sha256": "110436577eeb3ab89bd0c83463d12144232575f78a0084a0f10a812cbd4a93ba",
+          "rejected": true,
+          "message": "source size or SHA-256 differs from the qualified input"
+        },
+        {
+          "source_suffix": "mmc6.xlsx",
+          "fixture": "entirely invented ZIP",
+          "same_size_as_qualified_source": true,
+          "fixture_sha256": "a09cd919ee6315cce9202be92ac7177d48adcd80a46a51d7369419b121db3c5c",
+          "rejected": true,
+          "message": "source size or SHA-256 differs from the qualified input"
+        },
+        {
+          "source_suffix": "mmc7.xlsx",
+          "fixture": "entirely invented ZIP",
+          "same_size_as_qualified_source": true,
+          "fixture_sha256": "ff1f47edd7bae165799de2ca38a5c1ff6265e1136624a88d3601549eb6618a44",
+          "rejected": true,
+          "message": "source size or SHA-256 differs from the qualified input"
+        }
+      ],
+      "original_inputs_unchanged": true,
+      "no_compositions_or_effects_computed": true,
+      "replay_program_sha256": "2d253f39aff8245f3cfeb924c8f666dc12942d3dc470c0151bcaca534219fb32"
+    },
+    "received_helpers": {
+      "scripts/lysosomal_workbook_design.py": {
+        "bytes": 9078,
+        "sha256": "8b293d18b1a255bb9094bdcafc12cea9081d16945188878d602a3a3db53ea283"
+      },
+      "scripts/lysosomal_workbook_structure.py": {
+        "bytes": 9448,
+        "sha256": "60ac73dc82996aa21ed2e9db371d116760d01cd2792170deddfcab4b43df63da"
+      }
+    },
+    "rights_primary_pages_read": [
+      {
+        "url": "https://www.elsevier.com/about/policies-and-standards/open-access-licenses",
+        "anchor": "Subscription reuse table and footnote 3; lawful access, noncommercial mining and adaptation-sharing restriction."
+      },
+      {
+        "url": "https://www.elsevier.com/about/policies-and-standards/research-data/faq",
+        "anchor": "Article text and article-included data/material are outside the general research-data policy."
+      },
+      {
+        "url": "https://www.elsevier.com/about/policies-and-standards/text-and-data-mining/license",
+        "anchor": "Separate subscriber/API terms inspected; no entitlement or acceptance presumed."
+      }
+    ],
+    "clarification_draft": {
+      "path": "research/qualification/venomics-evidence-resolution-2026-12-12/source-clarification-drafts.md",
+      "bytes": 8807,
+      "sha256": "ead3311d002081aeebd0c3ccac53b118ace4acf4c85f1c2f9e6832bc95884c7a",
+      "sections_reviewed": [
+        "Bothrops proteomics",
+        "Historical clinical sting records"
+      ]
+    },
+    "scope_preservation": {
+      "originals_modified": false,
+      "source_values_or_sequences_exported": false,
+      "full_matrix_or_profiles_publicly_copied": false,
+      "source_code_from_downloads_executed": false,
+      "remote_mutations_or_communications": false
+    }
+  },
+  "adversarial_findings": [
+    {
+      "alternative": "An internally complete Table2 proves coherent specimen processing.",
+      "test": "Compare main methods with all Table3 labels and its caption.",
+      "observed": "Unsupported: source caption, preparation map and protein aggregation remain unresolved.",
+      "impact": "Source export accepted; independent biological replication and population interpretation held."
+    },
+    {
+      "alternative": "Peptide rows or doubled halves reproduce raw abundance.",
+      "test": "Inspect the representative-spectrum statement and complete exact numeric types.",
+      "observed": "Rejected: 127 halves and representative-only rows do not identify an aggregation formula.",
+      "impact": "No raw-count reconstruction or inferred technical uncertainty."
+    },
+    {
+      "alternative": "Table3 is a complete independent acceptance audit of Table2.",
+      "test": "Compare every sheet name and all source probability cells.",
+      "observed": "Rejected: 30 provisional aliases, one unmatched positive feature and 25 literal threshold discrepancies.",
+      "impact": "Preserve the complete Table2 family and all source conflicts; no new FDR claim."
+    },
+    {
+      "alternative": "Reproducing the table creates a new biological finding.",
+      "test": "Read Figure 5 and the proposed N0 increment.",
+      "observed": "The source paper already reports the same composition context.",
+      "impact": "Only a prospective reproducibility benchmark is supported."
+    },
+    {
+      "alternative": "A dataset license clears every linked publisher artifact.",
+      "test": "Read artifact-specific publisher terms and research-data exclusions.",
+      "observed": "Not established; the publisher supplements retain a separate rights boundary.",
+      "impact": "Originals and adapted full profiles remain outside public mirroring."
+    }
+  ],
+  "strongest_alternative_explanation": "Table2 may be a faithful, internally coherent publisher export while the biological specimen and technical aggregation history is incomplete or partly conflated with an older pooled analysis. Exact replay would verify representation of those reported values, not prove the original experiment, resolve the caption or establish independent animals. A caption carryover is plausible but unproven.",
+  "attempted_falsification": [
+    {
+      "execution": "actual",
+      "test": "Independent openpyxl reader plus exact serialized numeric XML and complete feature/group axis digest.",
+      "outcome": "All 3,040 values and source axes match; no composition computed."
+    },
+    {
+      "execution": "actual",
+      "test": "Full Table3 caption, names, labels and probability-column audit; no sequence export.",
+      "outcome": "All reported conflicts reproduced rather than explained away."
+    },
+    {
+      "execution": "actual",
+      "test": "Independent complete repository inventory basename comparison.",
+      "outcome": "61 versus 62 differs only by checksum.txt."
+    },
+    {
+      "execution": "actual",
+      "test": "Pinned Python 3.15.2 replay, AST equality and exact protocol-delta comparison.",
+      "outcome": "Final replay exits 0; QC bytes unchanged; only code pin and explicit formatting lineage change in N1."
+    },
+    {
+      "execution": "actual",
+      "test": "Three entirely invented valid ZIPs of the expected source sizes.",
+      "outcome": "Each rejected by source SHA identity; no source values used as malformed fixtures."
+    },
+    {
+      "execution": "not executed",
+      "test": "Compositions, raw-run reconstruction, biological effects or clinical linkage.",
+      "outcome": "Outside this source-only package; no freeze or scientific admission claimed."
+    }
+  ],
+  "decision_impact": "Resolve the missing quantitative-export condition and accept the bounded source/unit evidence. Retain all unknown processing and Table3 issues at the affected claim level. Recommend only prospective finite-N1 suitability, with no freeze, effects or public full-profile admission. The current package can complete its source-only scope without composition calculations."
+}
