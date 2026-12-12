@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "review_id": "V01-ISSUE30-SERIAL-RECONCILIATION-INDEPENDENT-20261212",
+  "reviewer": "v01_extraction_review",
+  "created_at_utc": "2026-12-12T12:49:45.201694+00:00",
+  "receiving_base": "6522c4f65fa9b22f9954aba9424b586e144e10e1",
+  "receiving_tree": "6688c6273e7e328635272306ac9dce37d4dcd1df",
+  "scope": "Current-base serial registry, exact tracked-blob preservation and two source-notice Git attributes only. Reviewer-authored new production code/tests are excluded from independent approval.",
+  "reviewed_files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 445,
+      "sha256": "ee9a669e9fb830f2e98f9d509d5105f230a782698655f3f4c940718d58a3ab88"
+    },
+    {
+      "path": "conductor/work-packages.json",
+      "bytes": 131578,
+      "sha256": "2080f5f0c9c5f93662ec6a637a3365c47c21a9037d550b3f60c77946b666ad7d"
+    },
+    {
+      "path": "conductor/dependencies.json",
+      "bytes": 95228,
+      "sha256": "efba81e97800e0a5df939bd1bc26852f743d736d132c654192c73029bc408d74"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/base-reconciliation.json",
+      "bytes": 1444,
+      "sha256": "64a701fb540037c99c600a9fbcf6975e1845485196ba508bef32d78d37716538"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/integration-context.json",
+      "bytes": 6000,
+      "sha256": "82c4277b232335d1de2bf03d742112d9fa1105b948cf5515cc5ff9351ce4df06"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/rv223-native-hook.json",
+      "bytes": 235,
+      "sha256": "fe0c404c49f22095a40a10adcb1f91bfe5169c7d8a0780e020f59aaf15af32f9"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/rv223-strict-receipt.json",
+      "bytes": 18436,
+      "sha256": "32e7b9419d0556eddba260626a3884e003cc995510d07920694859d7c620cca2"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/original-accompanying-metadata.txt",
+      "bytes": 119,
+      "sha256": "a4511905140972a8b2b57d32836b42107b93eba9e09a86c2116aa61db2592fe6"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/original-conversion-readme.txt",
+      "bytes": 136,
+      "sha256": "fc43a2a211819ba5a7385d6f62efb972894a19050cb24a38c980e327e6202099"
+    }
+  ],
+  "registered_evidence_bindings": [
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/protocol.json",
+      "expected_sha256": "fb9d3087f8cfc87adf2c2dc4e5de60ff722634afada49cd1d73a2958a91bb267",
+      "observed_sha256": "fb9d3087f8cfc87adf2c2dc4e5de60ff722634afada49cd1d73a2958a91bb267"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/prospective-decision.json",
+      "expected_sha256": "beea3a6c1f15c6bffe4c059b44fd2633d7b5feb3bfd4b1ce5bae5bd099aa5279",
+      "observed_sha256": "beea3a6c1f15c6bffe4c059b44fd2633d7b5feb3bfd4b1ce5bae5bd099aa5279"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/execution.json",
+      "expected_sha256": "34a43447d3e0a335db59baf07e5e8000f6eed3ee09a46c53daf3348139676594",
+      "observed_sha256": "34a43447d3e0a335db59baf07e5e8000f6eed3ee09a46c53daf3348139676594"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/primary-publication-reconciliation.json",
+      "expected_sha256": "59edcd47bff62d8c35d748fe9394dee60a58d3ddcefdf9b21183d7c451d4dd83",
+      "observed_sha256": "59edcd47bff62d8c35d748fe9394dee60a58d3ddcefdf9b21183d7c451d4dd83"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/integration-context.json",
+      "expected_sha256": "82c4277b232335d1de2bf03d742112d9fa1105b948cf5515cc5ff9351ce4df06",
+      "observed_sha256": "82c4277b232335d1de2bf03d742112d9fa1105b948cf5515cc5ff9351ce4df06"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/presence-result.json",
+      "expected_sha256": "cd65ad9070739f6721de9694ba88464e04a573bf375de6a437eccb8134224379",
+      "observed_sha256": "cd65ad9070739f6721de9694ba88464e04a573bf375de6a437eccb8134224379"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/reviews/independent-reconstruction.json",
+      "expected_sha256": "0920e05b9d7a91eff89ff4b43f902da50b0f4d540929913524d06ffe1c4b930c",
+      "observed_sha256": "0920e05b9d7a91eff89ff4b43f902da50b0f4d540929913524d06ffe1c4b930c"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/reviews/public-aggregate-review.json",
+      "expected_sha256": "5c7e55321f6bc03619b8694b9487d1c30293ae2fbb80a3959a73369943dcd540",
+      "observed_sha256": "5c7e55321f6bc03619b8694b9487d1c30293ae2fbb80a3959a73369943dcd540"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/source-notice.md",
+      "expected_sha256": "209869255cf2c551f3f157d9c6d06c8b3d72585bbd5e7a82bc8e2dd5d6b08439",
+      "observed_sha256": "209869255cf2c551f3f157d9c6d06c8b3d72585bbd5e7a82bc8e2dd5d6b08439"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/reviews/final-docs-review.json",
+      "expected_sha256": "22a556fd8c8a31da5b4628c115d428d6a4f10562cd1f68069d4f226ce1911ec6",
+      "observed_sha256": "22a556fd8c8a31da5b4628c115d428d6a4f10562cd1f68069d4f226ce1911ec6"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/reviews/final-integration-review.json",
+      "expected_sha256": "5b6b5cfa4abeac70cf689505bd267d2dde9426fd507561783b040aca12868f5a",
+      "observed_sha256": "5b6b5cfa4abeac70cf689505bd267d2dde9426fd507561783b040aca12868f5a"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/reviews/source-integration-review.json",
+      "expected_sha256": "8aee0330146908e0114a17133520a6c6e724def0a321eeefc5551f2d08fc41e8",
+      "observed_sha256": "8aee0330146908e0114a17133520a6c6e724def0a321eeefc5551f2d08fc41e8"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/base-reconciliation.json",
+      "expected_sha256": "64a701fb540037c99c600a9fbcf6975e1845485196ba508bef32d78d37716538",
+      "observed_sha256": "64a701fb540037c99c600a9fbcf6975e1845485196ba508bef32d78d37716538"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/local-verification-interruption.json",
+      "expected_sha256": "eb9cf89ed06b051847948881e98c8ca02522614be4d9dcfbad9b06cb27b77892",
+      "observed_sha256": "eb9cf89ed06b051847948881e98c8ca02522614be4d9dcfbad9b06cb27b77892"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/panel-review.json",
+      "expected_sha256": "ad5fd10c8c196d9205de37879afeda7556a8e2dd73a29f17f71261611ef04008",
+      "observed_sha256": "ad5fd10c8c196d9205de37879afeda7556a8e2dd73a29f17f71261611ef04008"
+    }
+  ],
+  "actual_checks": {
+    "git_head_matches_base": true,
+    "git_base_tree_matches": true,
+    "all_prior_package_ids_retained": true,
+    "added_package_ids": [
+      "WP-V01-ISSUE30-01"
+    ],
+    "changed_prior_package_objects": [
+      "WP-LIMMA-PIN-REPAIR-01"
+    ],
+    "received_followon_object_unchanged": true,
+    "all_other_prior_objects_unchanged": true,
+    "repair_only_register_reservation_removed": true,
+    "repair_prior_exclusions_retained": true,
+    "repair_other_fields_unchanged": true,
+    "work_package_other_top_level_unchanged": true,
+    "active_path_overlaps": [],
+    "attributes_reserved_to_root": true,
+    "registered_evidence_count": 15,
+    "all_registered_evidence_hashes_match": true,
+    "milestones_before": 71,
+    "milestones_after": 71,
+    "all_milestone_ids_statuses_edges_unchanged": true,
+    "changed_milestone_objects": [
+      "V01.source_metadata",
+      "V01.event_source_bytes",
+      "V01.public_subset_bytes"
+    ],
+    "other_dependency_top_level_unchanged": true,
+    "attributes_exactly_two_new_literal_minus_text_rules": true,
+    "source_notice_byte_preservation": [
+      {
+        "path": "research/qualification/v01-issue30-2026-12-12/original-accompanying-metadata.txt",
+        "bytes": 119,
+        "sha256": "a4511905140972a8b2b57d32836b42107b93eba9e09a86c2116aa61db2592fe6",
+        "expected_identity_matches": true,
+        "crlf_count": 2,
+        "expected_crlf_count_matches": true,
+        "ends_in_newline": false,
+        "effective_text_attribute": "research/qualification/v01-issue30-2026-12-12/original-accompanying-metadata.txt: text: unset",
+        "text_normalization_disabled": true,
+        "raw_git_blob_sha": "18860b69f485497ac88222faf4c4e1ef333dbc36",
+        "git_clean_filtered_blob_sha": "18860b69f485497ac88222faf4c4e1ef333dbc36",
+        "git_preserves_exact_bytes": true
+      },
+      {
+        "path": "research/qualification/v01-issue30-2026-12-12/original-conversion-readme.txt",
+        "bytes": 136,
+        "sha256": "fc43a2a211819ba5a7385d6f62efb972894a19050cb24a38c980e327e6202099",
+        "expected_identity_matches": true,
+        "crlf_count": 0,
+        "expected_crlf_count_matches": true,
+        "ends_in_newline": false,
+        "effective_text_attribute": "research/qualification/v01-issue30-2026-12-12/original-conversion-readme.txt: text: unset",
+        "text_normalization_disabled": true,
+        "raw_git_blob_sha": "697138ef601fd8caf1e83d538b1d75bf5fda74b1",
+        "git_clean_filtered_blob_sha": "697138ef601fd8caf1e83d538b1d75bf5fda74b1",
+        "git_preserves_exact_bytes": true
+      }
+    ],
+    "base_tracked_blobs": 1655,
+    "byte_identical_tracked_blobs": 1649,
+    "changed_tracked_blobs": [
+      ".gitattributes",
+      "conductor/dependencies.json",
+      "conductor/tracks/v01-toxinology/index.md",
+      "conductor/tracks/v01-toxinology/plan.md",
+      "conductor/tracks/v01-toxinology/sources.md",
+      "conductor/work-packages.json"
+    ],
+    "only_six_reviewed_tracked_blobs_changed": true,
+    "reconciliation_base_and_tree_match": true,
+    "initial_handoff_explicitly_superseded": true,
+    "predecessor_installed_hook_passed": true,
+    "predecessor_tested_tree_matches_receiving_base": true,
+    "predecessor_replay_base_matches": true,
+    "predecessor_full_checks": 44,
+    "predecessor_all_44_checks_passed": true,
+    "predecessor_full_scope_not_narrowed": true,
+    "predecessor_five_changed_paths_match_replay": true,
+    "main_receiving_not_invented": true,
+    "scientific_and_numerical_admission_false": true,
+    "watched_inputs_stable": true
+  },
+  "tracked_blob_inventory": {
+    "path": "tracked-blob-preservation-final.json",
+    "bytes": 426476,
+    "sha256": "edb56a131a67c88b258fa45c3b872b30ae0b4d510262578cd78f6b3899ea82ee"
+  },
+  "gitlinks_not_executed": [
+    {
+      "path": ".agents/plugins/conductor",
+      "gitlink": "6e8f9a860bcdd6a2c423473c12e745200688c633"
+    }
+  ],
+  "predecessor_receipt_interpretation": {
+    "hook_candidate": "28bc007c11394f49bcb24d78b47664f2c88d587c",
+    "replay_commit": "7f75749688a6789cfb56d8aec85e3e509712fcac",
+    "tested_tree": "6688c6273e7e328635272306ac9dce37d4dcd1df",
+    "strict_source_revision": "2d911eb5244b5a973a4a065752ddb5bd63de6590",
+    "dirty_paths": [
+      "M  conductor/tracks/t07-backend-qualification/plan.md",
+      "M  conductor/work-packages.json",
+      "M  research/contracts/limma-named-v1.json",
+      "A  research/qualification/pr188-follow-on-2026-12-12/pr188-receiving-and-pin-repair-2026-12-12.json",
+      "M  scripts/tests/test_limma_integration.py"
+    ],
+    "interpretation": "Actual installed-hook replay on old base with the exact five staged PR223 changes; tested tree matches current receiving base. Source_revision is not relabelled as the remote PR head."
+  },
+  "preserved_attempt": "The first finalization stopped when source-stability checking detected the concurrent register/attribute repair. No stale final receipt was emitted. This pass rechecks the held final snapshot.",
+  "remaining_material_findings": [],
+  "decision": {
+    "serial_registry_reconciliation": "accepted",
+    "source_notice_byte_preservation": "accepted",
+    "other_current_base_tracked_source_blobs": "preserved",
+    "v01_full_current_base_engineering_receiving": "still_required",
+    "predecessor_main_receiving_verified_by_this_review": false,
+    "clinical_admission": false,
+    "numerical_scale_acceptance": false,
+    "issue30_complete": false
+  },
+  "limits": [
+    "The original integration-context is preserved as historical; base-reconciliation explicitly supersedes its old registry handoff.",
+    "The inspected predecessor main-receiving flag remains pending; this review does not invent a completed main run.",
+    "All 1655 tracked base blobs were hashed; 1649 match and exactly six intended attributes/Conductor blobs differ. The conductor gitlink is recorded, not executed.",
+    "No private original clinical source, full suite, new numerical experiment, own-code approval or external publication occurred in this review.",
+    "Subsequent substantive source or registry changes require fresh qualification."
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "timezone": "Australia/Brisbane",
+  "repository_revision": "2d911eb5244b5a973a4a065752ddb5bd63de6590",
+  "scope": "Header metadata only; no clinical row, identifier or narrative decoding.",
+  "source": {
+    "archive_sha256": "3e52eb989b7bd9e9bb9536664cfe587dbc49a0bccd2a70b5ff2a44f5a982bc3c",
+    "archive_bytes": 1305845,
+    "member": "AU_NESP-TWQ-2-2-3_CSIRO_Venomous-Jellyfish-DB_extract_20171018.csv",
+    "member_sha256": "6bcae337a48217149f217455d656a77fa1c40b671102eeca817ce5ebc3dde42f",
+    "member_bytes": 117462,
+    "header_sha256": "7389b81aa2b181d18dd6b586b59cefa34dde2170a4fb8ab2e5c6aec2e0e9351b",
+    "header_bytes_excluding_line_ending": 516,
+    "header_encoding": "cp1252",
+    "archive_crc": "passed",
+    "url": "https://nextcloud.eatlas.org.au/s/6irRBbjdSLJTYPF/download"
+  },
+  "comparison_inputs": [
+    {
+      "path": "research/qualification/v01-eatlas-original-dictionary-2026-11-30.json",
+      "bytes": 9254,
+      "sha256": "0b85d258733cec9f0f72a7d41ed443867ff3586bc252ec91390f27f080e644b9"
+    },
+    {
+      "path": "research/qualification/v01-eatlas-event-source-2026-12-10.json",
+      "bytes": 14093,
+      "sha256": "eb81cf3ad1eb290dcb81eb8ff16c399786201f696ae6d61f94d2be21b5137531"
+    }
+  ],
+  "original_header": [
+    "CSIRO_ID",
+    "EVENT_TYPE",
+    "STATE",
+    "REGION",
+    "LOCAL_GOV_AREA",
+    "MAIN_LOCALITY",
+    "SITE_INFO",
+    "YEAR",
+    "MONTH",
+    "DAY",
+    "TIME",
+    "EVENT_RECORDED",
+    "EVENT_COMMENTS",
+    "LAT",
+    "LON",
+    "LOCATION_ACCURACY",
+    "EVENT_ONSHORE_OFFSHORE",
+    "LOCATION_COMMENTS",
+    "WATER_DEPTH_M",
+    "AGE",
+    "SEX",
+    "HOME",
+    "HOSPITAL",
+    "STING_SITE_REPORTED",
+    "STING_SITE_BODY",
+    "NUMBER_STINGS",
+    "VISIBLE_STING",
+    "PPE_WORN",
+    "PATIENT_COMMENTS",
+    "TIME_TO_ONSET",
+    "PATIENT_CONDITION",
+    "BLOOD_PRESSURE",
+    "NAUSEA_VOMITING",
+    "PAIN",
+    "SWEATING",
+    "TREATMENT",
+    "DISCHARGED",
+    "ONGOING_SYMPTOMS",
+    "NEMATO_SAMPLES",
+    "SPECIES_NAME",
+    "PATROL",
+    "CURATOR",
+    "DATA_CODE",
+    "REFERENCE",
+    "ENTERED_BY",
+    "ENTERED_DATE"
+  ],
+  "original_field_count": 46,
+  "published_report_dictionary_field_count": 46,
+  "expanded_field_count": 51,
+  "report_only": [
+    "EVENT_OFFSHORE_ONSHORE",
+    "EVENT_TIME",
+    "LOCATION_PRECISION",
+    "NAUSEA"
+  ],
+  "original_only_vs_report": [
+    "EVENT_ONSHORE_OFFSHORE",
+    "LOCATION_ACCURACY",
+    "NAUSEA_VOMITING",
+    "TIME"
+  ],
+  "original_only_vs_expanded": [
+    "REFERENCE"
+  ],
+  "expanded_only_vs_original": [
+    "DATE_RANGE",
+    "EXACT_DATE",
+    "EXACT_TIME",
+    "PUBLIC_REFERENCE",
+    "RETRIEVAL",
+    "TIME_REPORTED"
+  ],
+  "original_expanded_shared_names": 45,
+  "original_blood_pressure_field": "BLOOD_PRESSURE",
+  "interpretation": [
+    "Actual original CSV names resolve header-name uncertainty; database types and original workbook cell properties remain unverified.",
+    "Set differences identify literal fields only, not a validated rename, equivalent meaning, original-value preservation or source provenance crosswalk.",
+    "REFERENCE and PUBLIC_REFERENCE remain distinct fields; the five other expanded-only names are new headers, not verified new observations.",
+    "The literal BLOOD_PRESSUREL in expanded map metadata is not the actual CSV header in either original or expanded metadata receipts."
+  ],
+  "original_workbook_recovered": false,
+  "clinical_narratives_processed": false,
+  "scientific_admission": false
+}

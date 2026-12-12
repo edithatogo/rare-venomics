@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "review_id": "V01-ISSUE30-FINAL-CANDIDATE-INDEPENDENT-20261212",
+  "reviewer": "v01_acceptance_audit",
+  "review_kind": "actual_independent_final_source_aggregate_and_document_integration_review",
+  "created_at_utc": "2026-12-12T12:44:37.560627+00:00",
+  "base_revision": "2d911eb5244b5a973a4a065752ddb5bd63de6590",
+  "reviewed_bindings": [
+    {
+      "path": "scripts/v01_source_presence.py",
+      "bytes": 16956,
+      "sha256": "d3c88718c487454fe04a7c49a0de02f782212e0a5d773856e46ce7be8cdf19b7"
+    },
+    {
+      "path": "scripts/tests/test_v01_source_presence.py",
+      "bytes": 21880,
+      "sha256": "fb199d40815e40be530faa76833a44c3b1418d6fdbabbfe7340d35bf70b7e9fb"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/protocol.json",
+      "bytes": 3471,
+      "sha256": "fb9d3087f8cfc87adf2c2dc4e5de60ff722634afada49cd1d73a2958a91bb267"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/protocol-method.md",
+      "bytes": 6902,
+      "sha256": "565a7968e5c8c6f0d0500e7d3b294c2616773df7613a54996d060ba0e0b52465"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/presence-result.json",
+      "bytes": 66230,
+      "sha256": "cd65ad9070739f6721de9694ba88464e04a573bf375de6a437eccb8134224379"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/source-notice.md",
+      "bytes": 2817,
+      "sha256": "209869255cf2c551f3f157d9c6d06c8b3d72585bbd5e7a82bc8e2dd5d6b08439"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/README.md",
+      "bytes": 7695,
+      "sha256": "3b14e7632e784508f36314db3397f942ccfb83ef0d5971e542c686bddabdb87e"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/acceptance.json",
+      "bytes": 5652,
+      "sha256": "1f8ef7782446a1a5e8d895ef0675ae012b77ff22a3c0e5a67b872049681ca3da"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/execution.json",
+      "bytes": 2524,
+      "sha256": "34a43447d3e0a335db59baf07e5e8000f6eed3ee09a46c53daf3348139676594"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/original-accompanying-metadata.txt",
+      "bytes": 119,
+      "sha256": "a4511905140972a8b2b57d32836b42107b93eba9e09a86c2116aa61db2592fe6"
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/original-conversion-readme.txt",
+      "bytes": 136,
+      "sha256": "fc43a2a211819ba5a7385d6f62efb972894a19050cb24a38c980e327e6202099"
+    },
+    {
+      "path": "research/qualification/venomics-curation-2026-12-11/v01/original-metadata.xml",
+      "bytes": 64412,
+      "sha256": "657665c2b10871bdafb9f11b66db85daf782a496595645dd89303967f820d0ff"
+    },
+    {
+      "path": "research/qualification/venomics-curation-2026-12-11/v01/expanded-accompanying-metadata.txt",
+      "bytes": 8595,
+      "sha256": "c6faa30126644d587f2a7a9c418b5da67d88389b83a4450c148c2be74954fb0e"
+    }
+  ],
+  "actual_checks": {
+    "production_source_and_tests_match_previously_accepted_exact_bytes": true,
+    "protocol_and_prospective_method_match_frozen_exact_bytes": true,
+    "aggregate_matches_independently_reconstructed_exact_bytes": true,
+    "immutable_prior_independent_review_and_driver_copies": 13,
+    "readme_coverage_table_cells_verified_against_aggregate": 52,
+    "readme_complete_common_field_change_table_verified": true,
+    "common_fields": 45,
+    "changed_common_fields": 12,
+    "unchanged_common_fields": 33,
+    "blank_to_literal_total_verified": 141,
+    "literal_to_blank_total_verified": 83,
+    "source_notice_local_link_targets_verified": 8,
+    "readme_local_link_targets_verified": 15,
+    "acceptance_evidence_paths_verified": 26,
+    "unresolved_local_link_targets": 0,
+    "full_acknowledgement_disclaimer_privacy_quote_present_in_both_complete_metadata_sources": true,
+    "exact_original_archive_notice_and_conversion_readme_accompany_current_catalogue_xml": true,
+    "historical_execution_receipt_byte_identity_and_pending_flag_preserved": true,
+    "issue_complete_false_clinical_inference_false_and_annotation_received_false_preserved": true,
+    "private_source_files_reexecuted_in_this_final_review": false,
+    "full_suites_rerun_in_this_final_review": false
+  },
+  "interpretation": [
+    "README table denominators are all source records in each broad partition, not patients with findings.",
+    "All prespecified aggregate fields remain available; the smaller README table does not discard source output.",
+    "Original REFERENCE and expanded PUBLIC_REFERENCE remain separate, and equal coverage does not prove content equivalence.",
+    "The complete original catalogue XML is the received current catalogue for the original release; it is not native workbook evidence or a claim of original2017 metadata-byte equivalence.",
+    "The acceptance matrix distinguishes received institutional current-use authority from missing event/person and independent annotation evidence.",
+    "Source notice and actual aggregate are accepted within existing source-specific attribution and metadata-accompaniment conditions."
+  ],
+  "engineering_receiving_requirement": {
+    "workflow": ".github/workflows/ci.yml",
+    "bytes": 6220,
+    "sha256": "4330968de23a8b8dea2410df356e5a2f7220b5e13f645ccd9b20c3ff81f06bb5",
+    "source_revision": "2d911eb5244b5a973a4a065752ddb5bd63de6590",
+    "required_route": "Actual installed native-hook commit replay on exact current-base PR merge tree, full applicable Strict checks, separate privacy/dependency/coverage-provider and applicable specialised checks, then changed-blob and receiving-main verification.",
+    "expected_replay_artifact": "artifacts/verification/ci/native-hook.json",
+    "replay_identity_fields": [
+      "base",
+      "candidate",
+      "tree",
+      "replay_commit",
+      "hook_passed"
+    ],
+    "API_staging_alone_is_acceptance": false,
+    "local_resource_failure_or_interruption_is_success": false,
+    "current_receiving_main_observed_by_this_review": false
+  },
+  "decision": {
+    "exact_candidate_source_document_and_aggregate_review": "accepted_bounded",
+    "new_raw_source_publication": false,
+    "clinical_extraction_qualified": false,
+    "clinical_inference_admitted": false,
+    "issue30_complete": false,
+    "repository_delivery_complete": false
+  },
+  "remaining_receiving_scope": "Full exact-candidate hosted/native and separate receiving-main execution remain with root integrator. This review does not attest the independently owned primary-publication facts beyond the preserved scope of the README and acceptance wording."
+}

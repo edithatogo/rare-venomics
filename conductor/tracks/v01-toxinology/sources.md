@@ -1,4 +1,6 @@
-# V01 — preliminary source and opportunity register (25 November 2026)
+# V01 — source and opportunity register
+
+Initial review: 25 November 2026. Current source reconciliation: 12 December 2026.
 
 Source review remains preliminary N0 input, not a completed systematic search
 or scientific admission. Scoped byte and structural receipts now exist for the
@@ -12,11 +14,15 @@ Each source retains its exact file/version/rights and field/unit limits.
    media compilation; dictionary includes event type, narrative comments,
    hospital, age, site and source context.
 
-   Status / next decision: The [historical public-service
-   projection](../../../research/qualification/v01-eatlas-event-source-2026-12-10.json)
-   is received: 265 records/48 fields with source identifiers. The original
-   October2017 workbook bytes remain unrecovered; source keys do not establish
-   unique people/events or original narrative precision.
+   Status / next decision: The [original published CSV and conversion
+   README](../../../research/qualification/venomics-evidence-resolution-2026-12-12/v01/README.md)
+   are received: 265 records/46 fields. The 265-record/48-field historical service
+   is a separate representation. The [header and presence
+   audit](../../../research/qualification/v01-issue30-2026-12-12/README.md)
+   retains exact names and distinguishes schema absence from blank cells.
+   Native XLSX bytes remain unavailable for workbook-property questions; they
+   do not block this received-CSV scope. Source keys do not establish unique
+   people/events or clinical semantic equivalence.
 
 2. Source: [Expanded eAtlas
    record](https://eatlas.org.au/data/uuid/16904861-53e6-4123-a7bb-781f2429629f),
@@ -30,16 +36,22 @@ Each source retains its exact file/version/rights and field/unit limits.
    Status / next decision: Ordinary public access has received the exact
    expanded archive and its CSV: 1,081 records/51 fields. The historical service's
    265 identifiers all occur here, with 816 additional identifiers. These versions
-   are not independent cohorts; clinical-unit QC and the original-workbook byte
-   comparison remain open. The earlier 403 is retained as a historical attempt.
+   are not independent cohorts; clinical-unit and semantic QC remain open.
+   The [matched-source comparison](../../../research/qualification/v01-issue30-2026-12-12/README.md)
+   separates schema changes, shared records and additional records. The earlier
+   403 remains a historical attempt; native-workbook recovery is a separate gap.
 
 3. Source: [OBIS](https://obis.org/dataset/a70a7d6c-3e01-4891-9530-1f2e3a283dab)
 
    Verified or candidate scope: Public biodiversity representation of same
    source; metadata says 1998–2017, unlike expanded map.
 
-   Status / next decision: Reconcile date/record coverage and rights; not
-   independent clinical data.
+   Status / next decision: The [three exact CSIRO occurrence
+   versions](../../../research/qualification/venomics-evidence-resolution-2026-12-12/v01/README.md)
+   1.0, 1.10 and 1.11 retain the expanded source's 1,081 keys. Event/person
+   identifiers remain unpopulated. This verifies those provider representations,
+   not every OBIS product or an independent clinical cohort. Retain product-
+   specific date coverage and rights.
 
 4. Source: [Forecasting
    code](https://researchdata.edu.au/r-code-analysis-223-csiro/1360980)
@@ -60,8 +72,11 @@ Each source retains its exact file/version/rights and field/unit limits.
 
    Verified or candidate scope: 62 ED patients in 1996.
 
-   Status / next decision: Study-level overlap plausible with later hospital
-   series; exact membership unknown.
+   Status / next decision: [Full-text
+   reconciliation](../../../research/qualification/v01-issue30-2026-12-12/primary-publication-reconciliation.json)
+   establishes two-facility recruitment and explicitly reported reuse of 30
+   earlier published cases. Exact membership in later series or eAtlas remains
+   unknown; retain the published 62-patient count and separate re-presentation.
 
 6. Source: [Huynh et al. 2003](https://pubmed.ncbi.nlm.nih.gov/12492390/)
 
@@ -69,8 +84,10 @@ Each source retains its exact file/version/rights and field/unit limits.
    cases, 50 skin-scraping participants from 2001–02; species and clinical
    findings.
 
-   Status / next decision: Important benchmark; overlaps calendar of 2013
-   series, exact membership unknown.
+   Status / next decision: Full text resolves selected scraping/testing and
+   care-disposition denominators in the reconciliation above. The 50-person
+   component is not an additional cohort. Calendar/site overlap with 2013 is
+   supported; individual membership remains unknown.
 
 7. Source: [Carrette and Seymour
    2013](https://pubmed.ncbi.nlm.nih.gov/23508658/)
@@ -78,8 +95,11 @@ Each source retains its exact file/version/rights and field/unit limits.
    Verified or candidate scope: Historical Barnes accounts 1942–67 and Cairns ED
    1995–2007; prior seasonality and severity analysis.
 
-   Status / next decision: Not an independent cohort by default. Reconcile
-   methods/outcomes against actual eAtlas data.
+   Status / next decision: Official full text identifies 347 selected hospital
+   envenomations; Barnes dates contribute to temporal analysis. Outcome-specific
+   measurement denominators differ. The reconciliation above retains those
+   counts and visual verification. Do not pool with earlier Cairns studies or
+   infer eAtlas membership from common place, period or cited publications.
 
 8. Source: SLSQ incident data; AIHW aggregate marine injury statistics; APSI
    poisoning surveillance; original hospital/retrieval cohorts

@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "review_id": "V01-ISSUE30-PREEXECUTION-INDEPENDENT-20261212",
+  "reviewer": "v01_acceptance_audit",
+  "review_kind": "actual_independent_agent_protocol_review",
+  "created_at_utc": "2026-12-12T12:25:22.635590+00:00",
+  "repository_revision": "2d911eb5244b5a973a4a065752ddb5bd63de6590",
+  "protocol": {
+    "path": "research/qualification/v01-issue30-2026-12-12/protocol.json",
+    "bytes": 3471,
+    "sha256": "fb9d3087f8cfc87adf2c2dc4e5de60ff722634afada49cd1d73a2958a91bb267"
+  },
+  "evidence": [
+    {
+      "path": "header-audit.json",
+      "bytes": 3514,
+      "sha256": "bda6823a45227cf91d2b12c169d9dc24821d84fddd16932e9cb15692ba80845c",
+      "role": "independent_source_header_only_review"
+    },
+    {
+      "path": "research/qualification/v01-eatlas-event-source-2026-12-10.json",
+      "bytes": 14093,
+      "sha256": "eb81cf3ad1eb290dcb81eb8ff16c399786201f696ae6d61f94d2be21b5137531",
+      "source_revision": "2d911eb5244b5a973a4a065752ddb5bd63de6590",
+      "role": "received_expanded_source_structure"
+    }
+  ],
+  "actual_checks": {
+    "protocol_digest_matched": true,
+    "original_header_hash_size_matched_header_audit": true,
+    "expanded_header_hash_size_rows_categories_matched_received_source_profile": true,
+    "exact_header_union_preserves_reference_name_difference": true,
+    "presence_rule_does_not_interpret_unknown_negated_or_zero_literals": true,
+    "source_key_rule_exact_after_exterior_whitespace_only": true,
+    "all_source_and_scientific_admission_flags_false": true,
+    "raw_source_rows_read_by_this_reviewer": false,
+    "source_data_execution_performed_by_this_reviewer": false,
+    "new_institutional_permission_required_for_existing_use": false
+  },
+  "scientific_scope": {
+    "accepted_question": "How do literal field availability and blankness differ between the exact published source versions, the matched source records and expanded-only source records?",
+    "unit": "Source records only",
+    "eligible_segments": [
+      "original_265",
+      "expanded_1081",
+      "expanded_shared_265",
+      "expanded_additional_816"
+    ],
+    "schema_states": [
+      "absent_column",
+      "present_blank",
+      "present_literal"
+    ],
+    "inference": false,
+    "excludes": [
+      "Clinical missingness interpretation",
+      "Person/event linkage",
+      "Reporting-origin classification",
+      "Narrative or clinical value interpretation",
+      "Native workbook equivalence",
+      "Clinical extraction validation"
+    ]
+  },
+  "disclosure_scope": {
+    "category_conditioned_presence_allowed": false,
+    "raw_source_keys_or_row_fingerprints_allowed": false,
+    "literal_examples_or_lengths_allowed": false,
+    "date_location_demographic_value_subgroups_allowed": false,
+    "separate_whole_source_existing_category_counts_allowed": true,
+    "public_projection_independently_reviewed_after_execution": false,
+    "blanket_minimum_cell_threshold_invented": false
+  },
+  "findings": [
+    {
+      "id": "PREEXEC-01",
+      "severity": "blocking_for_claimed_check",
+      "status": "reported_to_integrator_and_code_contributor",
+      "finding": "The observed staging implementation retained only presence booleans and did not compare EVENT_TYPE on shared keys; overall category totals cannot detect swaps.",
+      "required_resolution": "Privately retain and compare the closed allowed category on shared keys with generic errors and an invented swapped-type negative control, or explicitly remove any claim of a newly executed shared-type comparison and bind the prior exact-source evidence.",
+      "scope": "Implementation observation, not a defect in the exact protocol or evidence of a raw-source discrepancy."
+    }
+  ],
+  "execution_requirements": [
+    "The implementation must satisfy its actual claimed checks and focused invented-data qualification before real-source execution.",
+    "The integrator freezes the finite-source question and interpretation before execution.",
+    "Require cohort state-count conservation, shared transition totals and margins, and expanded total equals shared plus additional.",
+    "No raw field values, identifiers or unexpected source strings may appear in outputs or validation failures.",
+    "Treat later aggregate-output publication review separately from this private-execution protocol acceptance."
+  ],
+  "decision": {
+    "protocol_private_structural_execution": "accepted_bounded",
+    "current_implementation_acceptance": "pending_repair_or_explicit_scope_correction",
+    "actual_source_results_received": false,
+    "clinical_extraction_baseline_qualified": false,
+    "clinical_analysis_admitted": false,
+    "issue30_complete": false,
+    "public_output_release_accepted": false
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-12-12T12:28:54.940801+00:00",
+  "finished_at": "2026-12-12T12:28:54.999715+00:00",
+  "elapsed_seconds": 0.058475,
+  "exit_code": 0,
+  "command": [
+    "/workspace/scratch/18b18f1a523c/rare-venomics-issue30/tools/hf-release/.venv/bin/python",
+    "/workspace/scratch/18b18f1a523c/rare-venomics-issue30/scripts/v01_source_presence.py",
+    "--protocol",
+    "/workspace/scratch/18b18f1a523c/rare-venomics-issue30/research/qualification/v01-issue30-2026-12-12/protocol.json",
+    "--expected-protocol-sha256",
+    "fb9d3087f8cfc87adf2c2dc4e5de60ff722634afada49cd1d73a2958a91bb267",
+    "--original-csv",
+    "/workspace/scratch/18b18f1a523c/v01-issue30-private-inputs/original.csv",
+    "--expanded-csv",
+    "/workspace/scratch/18b18f1a523c/v01-issue30-private-inputs/expanded.csv"
+  ],
+  "source_revision": "2d911eb5244b5a973a4a065752ddb5bd63de6590",
+  "code_sha256": "d3c88718c487454fe04a7c49a0de02f782212e0a5d773856e46ce7be8cdf19b7",
+  "protocol_sha256": "fb9d3087f8cfc87adf2c2dc4e5de60ff722634afada49cd1d73a2958a91bb267",
+  "prospective_decision_sha256": "beea3a6c1f15c6bffe4c059b44fd2633d7b5feb3bfd4b1ce5bae5bd099aa5279",
+  "independent_pre_execution_review_sha256": "74473c8043c1d2e6d26e0ed426e8692d0536d660184cd2ac4204a04e58cf86c8",
+  "sources": [
+    {
+      "snapshot": "original_2017_csv",
+      "archive_bytes": 1305845,
+      "archive_sha256": "3e52eb989b7bd9e9bb9536664cfe587dbc49a0bccd2a70b5ff2a44f5a982bc3c",
+      "member": "AU_NESP-TWQ-2-2-3_CSIRO_Venomous-Jellyfish-DB_extract_20171018.csv",
+      "bytes": 117462,
+      "sha256": "6bcae337a48217149f217455d656a77fa1c40b671102eeca817ce5ebc3dde42f",
+      "crc": "passed"
+    },
+    {
+      "snapshot": "expanded_2018_csv",
+      "archive_bytes": 1391675,
+      "archive_sha256": "0e6964eebcf4afe5296ddf1afdff60a7ea314d11065a71a3f51f40a34b469515",
+      "member": "AU_NESP-TWQ-2-2-3_Venomous-Jellyfish-DB-20181130/data-download/AU_NESP-TWQ-2-2-3_CSIRO_Venomous-Jellyfish-DB_extract_20181130.csv",
+      "bytes": 523416,
+      "sha256": "df52a028be50de80035cfceda427716b56c0ffaaeb4caa65606a77b44af7f61d",
+      "crc": "passed"
+    }
+  ],
+  "output_bytes": 66230,
+  "output_sha256": "cd65ad9070739f6721de9694ba88464e04a573bf375de6a437eccb8134224379",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "public_projection_accepted": false,
+  "clinical_values_interpreted": false,
+  "clinical_inference_admitted": false,
+  "raw_row_redistribution": false
+}
