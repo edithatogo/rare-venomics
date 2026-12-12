@@ -1,0 +1,421 @@
+{
+  "actual_payload_preparation": {
+    "all_declared_payload_sizes_and_sha256_verified": true,
+    "all_outer_zip_inventories_and_crcs_verified": true,
+    "declared_objects": 14,
+    "elapsed_seconds": 0.20434821000162628,
+    "generated_objects": 2,
+    "manifest_sha256": "94905dd3936e18739e59d9a867cb5bdfd62e3fb7099569ed7a780bbfd9c00614",
+    "objects": [
+      {
+        "path": "releases/2026-12-12-limma-replay-evidence/artifacts/scale22.zip",
+        "sha256": "0df9bd51bea95c750e7fafcb5cddc30feabbf731d40d7a4794d881f5cdd51490",
+        "size_bytes": 90531620
+      },
+      {
+        "path": "releases/2026-12-12-limma-replay-evidence/artifacts/scale18.zip",
+        "sha256": "24453878bf495ad10bc3d9aea649f1a0094679742b33ba617f1965503169ea02",
+        "size_bytes": 86995794
+      },
+      {
+        "path": "releases/2026-12-12-limma-replay-evidence/artifacts/historical-scale22.zip",
+        "sha256": "1142da42285f1a84955e292856efc9b7f32d5cedd3889b7cdb0a521bd1451f8f",
+        "size_bytes": 30038
+      },
+      {
+        "path": "releases/2026-12-12-limma-replay-evidence/artifacts/historical-scale18.zip",
+        "sha256": "8472622024fa00c38c66a6de0100879309a8e402d1cc6261a166a66bef432371",
+        "size_bytes": 5214
+      },
+      {
+        "path": "releases/2026-12-12-limma-replay-evidence/artifacts/historical-blas22.zip",
+        "sha256": "feacb56ced2fa7b0021b04c721dd2f658dbefe3be2ad8d2c067af9abcfe81d4b",
+        "size_bytes": 124474
+      },
+      {
+        "path": "releases/2026-12-12-limma-replay-evidence/artifacts/historical-blas18.zip",
+        "sha256": "ebe028699f80171c3e9491f1b6a7e604c27a2d4ea617a6799c2d7cbc9ca2ba10",
+        "size_bytes": 17599
+      },
+      {
+        "path": "releases/2026-12-12-limma-replay-evidence/README.md",
+        "sha256": "b7dd1618b667aa72293d9e2c69cd15901513e91c2e72bacdd70069ece5b05614",
+        "size_bytes": 6395
+      },
+      {
+        "path": "releases/2026-12-12-limma-replay-evidence/NOTICE.md",
+        "sha256": "41faf31520f6403111a1d49b5459d03e00b137d62de671c6cb9e6096605d3df4",
+        "size_bytes": 4060
+      },
+      {
+        "path": "releases/2026-12-12-limma-replay-evidence/receiving-summary.json",
+        "sha256": "f3ac1828e06cb01904ecafa37b0f74350b1b1a06f5656bea23b66dea026547d0",
+        "size_bytes": 33720
+      },
+      {
+        "path": "releases/2026-12-12-limma-replay-evidence/source-acceptance.json",
+        "sha256": "49a727a7b50bd68e2555ed9ec785c9efab620c75a304f0a4a763f6f165224e01",
+        "size_bytes": 14632
+      },
+      {
+        "path": "releases/2026-12-12-limma-replay-evidence/results/n18-all-field-dispositions.bin.gz",
+        "sha256": "e3e26ef9c4811f16133cd5ce1786a3dc53d6ce184895a9c12ff1d42581ae7213",
+        "size_bytes": 696
+      },
+      {
+        "path": "releases/2026-12-12-limma-replay-evidence/results/n18-all-field-failures.csv.gz",
+        "sha256": "f0aa172fa38555454f40860b024c75982b93afaf82a5b43ffd3af9196c61374c",
+        "size_bytes": 727
+      },
+      {
+        "path": "releases/2026-12-12-limma-replay-evidence/results/n22-all-field-dispositions.bin.gz",
+        "sha256": "390ebc3825325338c891d043604f698cc296cb4651ca714e398d8f4254d87520",
+        "size_bytes": 920
+      },
+      {
+        "path": "releases/2026-12-12-limma-replay-evidence/results/n22-all-field-failures.csv.gz",
+        "sha256": "c96e1a5b6cfffeae6e2aaf6d48616132769dd8565fe5933d8c0e3cb1cee68bf4",
+        "size_bytes": 30171
+      },
+      {
+        "path": "releases/2026-12-12-limma-replay-evidence/manifest.json",
+        "sha256": "94905dd3936e18739e59d9a867cb5bdfd62e3fb7099569ed7a780bbfd9c00614",
+        "size_bytes": 19244
+      },
+      {
+        "path": "releases/2026-12-12-limma-replay-evidence/provenance.json",
+        "sha256": "956e9db446011d7b54016dad0e6f5f4dc3ace01eca73a013ca438091fa3df6f8",
+        "size_bytes": 3853
+      }
+    ],
+    "production_accepted": false,
+    "reason": "Uncommitted author preparation does not claim a publication source revision.",
+    "schema_version": 1,
+    "scientific_admission": false,
+    "scope": "All actual six pinned original provider ZIPs and eight reviewed metadata objects; no upload, provider API call or R/Rust execution.",
+    "source_revision": null,
+    "status": "prepared_verified"
+  },
+  "base_revision": "85c2ffd6813320e1e331358db0dfab1ea88cf8bb",
+  "consumer_stages": [],
+  "control_count": 13,
+  "control_scope": "Entirely invented small fixtures exercise fixed release/source boundaries, provider artifact/run/head identity, expiry and strict types, exact transfer byte/time limits, CRC/inventory/symlinks, corrupt bytes, stale source, occupied/partial release, metadata integrity, no-overwrite behaviour and held admission. No production credential or live write API is used.",
+  "coverage": {
+    "covered_branches": 27,
+    "covered_lines": 193,
+    "excluded_lines": 0,
+    "missing_branches": 1,
+    "missing_lines": 1,
+    "num_branches": 28,
+    "num_partial_branches": 1,
+    "num_statements": 194,
+    "percent_branches_covered": 96.42857142857143,
+    "percent_branches_covered_display": "96",
+    "percent_covered": 99.09909909909909,
+    "percent_covered_display": "99",
+    "percent_statements_covered": 99.48453608247422,
+    "percent_statements_covered_display": "99"
+  },
+  "date_timezone": "Australia/Brisbane",
+  "final_markdownlint": {
+    "exit_code": 0,
+    "log_bytes": 226,
+    "log_sha256": "9fdccbc027f36b3bdecf1e889064cb3704cfe90e1e1310569bd77477ea5fac2b"
+  },
+  "final_pinned_actionlint": {
+    "command": [
+      "<workspace>/rare-venomics-follow-on-188/artifacts/tools/bin/actionlint",
+      ".github/workflows/publish-hf.yml"
+    ],
+    "executable_sha256": "c872d6db8c6bf83a8eaa704fc93999f027d55dffbc63b8a6abdccb47df5f4cd4",
+    "exit_code": 0,
+    "log_bytes": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "version": "1.7.12"
+  },
+  "initial_findings": [
+    {
+      "check": "initial Ruff",
+      "exit_code": 1,
+      "finding": "Three unused imports and B023 fixture-loop capture were repaired before the recorded final lint/control run. The original command output remains in the session; no clean result is substituted."
+    },
+    {
+      "check": "initial Pyright",
+      "exit_code": 1,
+      "finding": "An unknown dictionary type at the ZIP inventory len call was repaired with an explicit cast after type validation."
+    },
+    {
+      "check": "initial Markdown",
+      "exit_code": 1,
+      "finding": "Six README table rows exceeded the unchanged 80-character rule. The labels were shortened without changing artifact identities or meaning. The failed log is retained.",
+      "log": {
+        "sha256": "cc68797a36fea3ffd89320be9a6167d9e40ece356275ba044fb59b984ecf972e",
+        "size_bytes": 1007
+      }
+    },
+    {
+      "check": "actionlint advisory",
+      "disposition": "Recorded only as an advisory observation; it does not replace required1.7.12. The actual pinned1.7.12 check passed separately.",
+      "exit_code": 0,
+      "version": "1.7.11"
+    }
+  ],
+  "production_accepted": false,
+  "publication_status": "not_attempted",
+  "record_date": "2026-12-12",
+  "recorded_validation_attempt": [
+    {
+      "check": "format",
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "python",
+        "-m",
+        "ruff",
+        "format",
+        "scripts/publish_limma_replay_evidence.py",
+        "scripts/tests/test_publish_limma_replay_evidence.py"
+      ],
+      "exit_code": 0,
+      "log_bytes": 154,
+      "log_sha256": "b0b810a1c267a4666e4f30512ee6af90875d3f19464ddc9e05dee27806f0c8ec"
+    },
+    {
+      "check": "lint",
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "python",
+        "-m",
+        "ruff",
+        "check",
+        "scripts/publish_limma_replay_evidence.py",
+        "scripts/tests/test_publish_limma_replay_evidence.py"
+      ],
+      "exit_code": 0,
+      "log_bytes": 150,
+      "log_sha256": "53165e65c0b3dcb1496d0e676034a9f92bd8c47ee3a3bd844c996ebf02bd73ba"
+    },
+    {
+      "check": "types",
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "python",
+        "-m",
+        "pyright",
+        "scripts/publish_limma_replay_evidence.py"
+      ],
+      "exit_code": 0,
+      "log_bytes": 168,
+      "log_sha256": "838f57249f2e255403d6b801e64041433df83567cf2898815837866b8104a2ad"
+    },
+    {
+      "check": "controls",
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "python",
+        "-m",
+        "coverage",
+        "run",
+        "--branch",
+        "--source=scripts",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_publish_limma_replay_evidence.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log_bytes": 2571,
+      "log_sha256": "67a3179ad451d987e1c70a02c0cddd4aaba847119d3fbcacebbab06115a098c3"
+    },
+    {
+      "check": "coverage",
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "python",
+        "-m",
+        "coverage",
+        "report",
+        "--include=*/publish_limma_replay_evidence.py",
+        "--fail-under=90"
+      ],
+      "exit_code": 0,
+      "log_bytes": 552,
+      "log_sha256": "148f999cdabf023d5c10741346fb1e87d8c27cef27d8b1ba35d8890626cb3d11"
+    },
+    {
+      "check": "coverage-json",
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "python",
+        "-m",
+        "coverage",
+        "json",
+        "--include=*/publish_limma_replay_evidence.py",
+        "-o",
+        "<workspace>/publication-preparation/verification_setup/validation/coverage.json"
+      ],
+      "exit_code": 0,
+      "log_bytes": 252,
+      "log_sha256": "09c51b6877b263884e39e07a13f9b6891df0b0bd048c5fd9ea72c92ff49e2d2a"
+    },
+    {
+      "check": "actionlint",
+      "command": [
+        "<workspace>/verification-tools/health-runner/universal-health.n1sxuM7o/bin/actionlint",
+        ".github/workflows/publish-hf.yml"
+      ],
+      "exit_code": 0,
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "check": "markdownlint",
+      "command": [
+        "<workspace>/verification-tools/markdownlint/node_modules/.bin/markdownlint-cli2",
+        "research/releases/2026-12-12-limma-replay-evidence/README.md",
+        "research/releases/2026-12-12-limma-replay-evidence/NOTICE.md"
+      ],
+      "exit_code": 1,
+      "log_bytes": 1007,
+      "log_sha256": "cc68797a36fea3ffd89320be9a6167d9e40ece356275ba044fb59b984ecf972e"
+    }
+  ],
+  "remaining_gates": "Independent source-bound publisher/disclosure review, complete installed native-hook/current-base verification, protected GitHub receiving, current-main Strict prerequisite, actual trusted publication and immutable readback.",
+  "role": "actual implementation author; independent publisher and disclosure review are separate",
+  "schema_version": 1,
+  "scientific_admission": false,
+  "source_fetch_status": "Only already-received original provider ZIPs were read for offline preparation; the hosted helper will separately verify live provider metadata and download through gh api.",
+  "status": "candidate_prepared_and_targeted_checks_passed",
+  "subjects": {
+    ".github/workflows/publish-hf.yml": {
+      "sha256": "0071124f648182b225339c0aa11a0f2719b866c807b274871b0a68c53a3eb770",
+      "size_bytes": 49102
+    },
+    "research/releases/2026-12-12-limma-replay-evidence/NOTICE.md": {
+      "sha256": "41faf31520f6403111a1d49b5459d03e00b137d62de671c6cb9e6096605d3df4",
+      "size_bytes": 4060
+    },
+    "research/releases/2026-12-12-limma-replay-evidence/README.md": {
+      "sha256": "b7dd1618b667aa72293d9e2c69cd15901513e91c2e72bacdd70069ece5b05614",
+      "size_bytes": 6395
+    },
+    "research/releases/2026-12-12-limma-replay-evidence/manifest.json": {
+      "sha256": "94905dd3936e18739e59d9a867cb5bdfd62e3fb7099569ed7a780bbfd9c00614",
+      "size_bytes": 19244
+    },
+    "research/releases/2026-12-12-limma-replay-evidence/receiving-summary.json": {
+      "sha256": "f3ac1828e06cb01904ecafa37b0f74350b1b1a06f5656bea23b66dea026547d0",
+      "size_bytes": 33720
+    },
+    "research/releases/2026-12-12-limma-replay-evidence/results/n18-all-field-dispositions.bin.gz": {
+      "sha256": "e3e26ef9c4811f16133cd5ce1786a3dc53d6ce184895a9c12ff1d42581ae7213",
+      "size_bytes": 696
+    },
+    "research/releases/2026-12-12-limma-replay-evidence/results/n18-all-field-failures.csv.gz": {
+      "sha256": "f0aa172fa38555454f40860b024c75982b93afaf82a5b43ffd3af9196c61374c",
+      "size_bytes": 727
+    },
+    "research/releases/2026-12-12-limma-replay-evidence/results/n22-all-field-dispositions.bin.gz": {
+      "sha256": "390ebc3825325338c891d043604f698cc296cb4651ca714e398d8f4254d87520",
+      "size_bytes": 920
+    },
+    "research/releases/2026-12-12-limma-replay-evidence/results/n22-all-field-failures.csv.gz": {
+      "sha256": "c96e1a5b6cfffeae6e2aaf6d48616132769dd8565fe5933d8c0e3cb1cee68bf4",
+      "size_bytes": 30171
+    },
+    "research/releases/2026-12-12-limma-replay-evidence/source-acceptance.json": {
+      "sha256": "49a727a7b50bd68e2555ed9ec785c9efab620c75a304f0a4a763f6f165224e01",
+      "size_bytes": 14632
+    },
+    "scripts/publish_limma_replay_evidence.py": {
+      "sha256": "c0904dcc4309536c314a5ea5a40c022236a643ea29515759ae0254689520bf2c",
+      "size_bytes": 14434
+    },
+    "scripts/tests/test_publish_limma_replay_evidence.py": {
+      "sha256": "bbcd5547c89ae6db658307da1e0926f8eb543229d728907bbca4fd1820784108",
+      "size_bytes": 16155
+    }
+  },
+  "unchanged_components": {
+    "research/contracts/limma-named-v1.json": {
+      "sha256": "bd3b5c667459851559f9da3a6248af9b0a52a965e4101d4cdbe5d21014cd4e48",
+      "size_bytes": 207
+    },
+    "scripts/qualify_limma.py": {
+      "sha256": "66f827035684b7ab665ad7f02cb82467820994e7d350867d57a851feaf7de765",
+      "size_bytes": 16058
+    },
+    "tools/hf-release/pipeline.py": {
+      "sha256": "85c14e70247c0433bf1c7d740c28e297609df11e944e2ece292961096602de4e",
+      "size_bytes": 42266
+    },
+    "tools/hf-release/publisher.py": {
+      "sha256": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+      "size_bytes": 52881
+    },
+    "tools/hf-release/pyproject.toml": {
+      "sha256": "e5eb1600387118869f6a60fa19ec3be591acb65d03eb053a3cc0af4dcf8a8c47",
+      "size_bytes": 499
+    },
+    "tools/hf-release/uv.lock": {
+      "sha256": "eff88a13687236d03614d7c3288b67850b4cd3a560b8a8c2dd89a328c86d996a",
+      "size_bytes": 252266
+    }
+  },
+  "workflow_preservation": {
+    "candidate_workflow_sha256": "0071124f648182b225339c0aa11a0f2719b866c807b274871b0a68c53a3eb770",
+    "new_step": {
+      "env": {
+        "GH_TOKEN": "${{ github.token }}",
+        "HF_OIDC_RESOURCE": "datasets/edithatogo/rare-omics-atlas",
+        "PIPELINE_WORK": "${{ runner.temp }}/atlas-pipeline",
+        "PYTHONPATH": "tools/hf-release"
+      },
+      "if": "always() && steps.environment.outcome == 'success' && steps.inputs.outcome == 'success'",
+      "name": "Preserve exact synthetic replay artifacts using existing publisher",
+      "run": "uv run --project tools/hf-release --frozen python scripts/publish_limma_replay_evidence.py --source-revision \"$SOURCE_REVISION\" --work \"$PIPELINE_WORK/limma-replay-evidence\" --receipt \"$PIPELINE_WORK/receipts/limma-replay-publication.json\"",
+      "shell": "bash"
+    },
+    "parsed_equal_after_removing_only_new_step": true,
+    "source_workflow_sha256": "26ecf41e4bf454212e449ab9f6d0f0214c598daf9978a5f46c50e74c69667819"
+  }
+}

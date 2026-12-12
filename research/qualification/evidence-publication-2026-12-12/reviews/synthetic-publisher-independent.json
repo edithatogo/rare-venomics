@@ -1,0 +1,431 @@
+{
+  "schema_version": 2,
+  "review_id": "EVIDENCE-PUBLICATION-2026-12-12-SYNTHETIC-PUBLISHER-INDEPENDENT",
+  "candidate_revision": {
+    "base": "85c2ffd6813320e1e331358db0dfab1ea88cf8bb",
+    "state": "Uncommitted isolated publication candidate; exact review subjects below.",
+    "branch": "publish/venomics-evidence-20261212",
+    "files": {
+      "scripts/publish_limma_replay_evidence.py": {
+        "size_bytes": 14434,
+        "sha256": "c0904dcc4309536c314a5ea5a40c022236a643ea29515759ae0254689520bf2c"
+      },
+      "scripts/tests/test_publish_limma_replay_evidence.py": {
+        "size_bytes": 16155,
+        "sha256": "bbcd5547c89ae6db658307da1e0926f8eb543229d728907bbca4fd1820784108"
+      },
+      ".github/workflows/publish-hf.yml": {
+        "size_bytes": 49102,
+        "sha256": "0071124f648182b225339c0aa11a0f2719b866c807b274871b0a68c53a3eb770"
+      },
+      "research/releases/2026-12-12-limma-replay-evidence/NOTICE.md": {
+        "size_bytes": 4060,
+        "sha256": "41faf31520f6403111a1d49b5459d03e00b137d62de671c6cb9e6096605d3df4"
+      },
+      "research/releases/2026-12-12-limma-replay-evidence/README.md": {
+        "size_bytes": 6395,
+        "sha256": "b7dd1618b667aa72293d9e2c69cd15901513e91c2e72bacdd70069ece5b05614"
+      },
+      "research/releases/2026-12-12-limma-replay-evidence/author-validation.json": {
+        "size_bytes": 16122,
+        "sha256": "0c0c6b491dd37c9bf2aabe664a8724ace68123629cd5dce21f186573069c694d"
+      },
+      "research/releases/2026-12-12-limma-replay-evidence/manifest.json": {
+        "size_bytes": 19244,
+        "sha256": "94905dd3936e18739e59d9a867cb5bdfd62e3fb7099569ed7a780bbfd9c00614"
+      },
+      "research/releases/2026-12-12-limma-replay-evidence/receiving-summary.json": {
+        "size_bytes": 33720,
+        "sha256": "f3ac1828e06cb01904ecafa37b0f74350b1b1a06f5656bea23b66dea026547d0"
+      },
+      "research/releases/2026-12-12-limma-replay-evidence/results/n18-all-field-dispositions.bin.gz": {
+        "size_bytes": 696,
+        "sha256": "e3e26ef9c4811f16133cd5ce1786a3dc53d6ce184895a9c12ff1d42581ae7213"
+      },
+      "research/releases/2026-12-12-limma-replay-evidence/results/n18-all-field-failures.csv.gz": {
+        "size_bytes": 727,
+        "sha256": "f0aa172fa38555454f40860b024c75982b93afaf82a5b43ffd3af9196c61374c"
+      },
+      "research/releases/2026-12-12-limma-replay-evidence/results/n22-all-field-dispositions.bin.gz": {
+        "size_bytes": 920,
+        "sha256": "390ebc3825325338c891d043604f698cc296cb4651ca714e398d8f4254d87520"
+      },
+      "research/releases/2026-12-12-limma-replay-evidence/results/n22-all-field-failures.csv.gz": {
+        "size_bytes": 30171,
+        "sha256": "c96e1a5b6cfffeae6e2aaf6d48616132769dd8565fe5933d8c0e3cb1cee68bf4"
+      },
+      "research/releases/2026-12-12-limma-replay-evidence/source-acceptance.json": {
+        "size_bytes": 14632,
+        "sha256": "49a727a7b50bd68e2555ed9ec785c9efab620c75a304f0a4a763f6f165224e01"
+      }
+    }
+  },
+  "scope": "Independent engineering review of the six-artifact synthetic evidence publisher, its single workflow step and source/numerical preservation contract. The reviewer did not author these paths. The separately authored four-stream metadata release is outside this review.",
+  "execution_mode": "Actual independent agent context with source inspection, 13-control replay, seven additional bounded check groups, actual retained ZIP/hash/CRC inspection and fresh read-only GitHub provider metadata. Publication transport controls use explicitly invented fixtures and an in-memory API; no live write or large numerical fit.",
+  "reviewers": [
+    {
+      "agent": "/root/venom_scope",
+      "independent_of_author": "/root/verification_setup",
+      "actual_model": "GPT-6 Astra Pro",
+      "roles": [
+        "R05",
+        "R06",
+        "R04"
+      ],
+      "role_limit": "One actual independent reviewer covers these proportional perspectives; this is not three specialist reviewers or external human peer review."
+    }
+  ],
+  "findings": [
+    {
+      "id": "SYN-PUB-R06-01",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Fixed provider/run/head and original byte identity",
+      "evidence": [
+        "live-provider-artifacts.json",
+        "independent-checks.json",
+        "research/releases/2026-12-12-limma-replay-evidence/manifest.json"
+      ],
+      "observation": "Fresh read-only GitHub artifact listings contain all six selected IDs. The helper accepts their exact repository/run/head/name/size/SHA256/expiry metadata. All six retained originals independently match full-byte SHA256, declared size, outer member inventory and CRC; total 177,704,739 bytes.",
+      "interpretation": "The selection binds the revised two complete families and the four historical artifacts. The measured merge 2c36 and head 7e936 remain distinct from later trusted-main publication.",
+      "recommended_action": "Keep the fixed selection and actual publication/read-back gate.",
+      "status": "resolved"
+    },
+    {
+      "id": "SYN-PUB-R05-02",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Bounded transfer and inert archive handling",
+      "evidence": [
+        "scripts/publish_limma_replay_evidence.py",
+        "independent-checks.json",
+        "workflow-and-controls.json"
+      ],
+      "observation": "Only six constant artifact IDs are permitted. Downloads enforce exact bytes with a 180-second bound; each ZIP is at most 100 MiB with declared unpacked inventory at most 110 MiB. Exact hashes precede archive inspection. No artifact member is extracted or executed. Author controls and independent duplicate/traversal/symlink cases reject malformed input.",
+      "interpretation": "The helper is a fixed preservation adapter. Archive contents do not become executable code or analysis inputs.",
+      "recommended_action": "Retain source/run/hash and archive bounds without adding consumers.",
+      "status": "resolved"
+    },
+    {
+      "id": "SYN-PUB-R06-03",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Current source, Strict CI and credential boundary",
+      "evidence": [
+        "workflow-and-controls.json",
+        "independent-checks.json",
+        ".github/workflows/publish-hf.yml",
+        "scripts/publisher_strict_gate.py"
+      ],
+      "observation": "Parsed workflow equals main 85c after removing exactly the one new preservation step. Repository identity, main-only event/ref checks, successful exact-source Strict prerequisite and repository-scoped OIDC remain inherited. The helper rechecks trusted/current source and tracked clean selected files before preparation and publication. Independent actual guard-function cases reject PR context, wrong workflow/source/repository, stale local HEAD and stale remote main.",
+      "interpretation": "No PR workflow or artifact content receives publication credentials. Integrated qualification remains required for the changed trusted-main code.",
+      "recommended_action": "Run the existing complete candidate gates and publish only from the received current main.",
+      "status": "resolved"
+    },
+    {
+      "id": "SYN-PUB-R05-04",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Parent guard, changed bytes and immutable existing-release behavior",
+      "evidence": [
+        "independent-checks.json",
+        "scripts/publish_limma_replay_evidence.py",
+        "tools/hf-release/publisher.py",
+        "tools/hf-release/pipeline.py"
+      ],
+      "observation": "Independent invented fixtures exercised the actual prepare, official CommitOperationAdd hash view, commit_verified_payloads, verify_remote and existing_provenance functions with an in-memory API transport. A complete first publication verified nine fixture objects; exact replay at a later publication revision retained original provenance without another download/write. Partial occupied release, a payload changed after prepare and a concurrent parent change all rejected without a successful write.",
+      "interpretation": "The helper reuses the established parent-bound commit and full immutable verification route; it does not replace or repair partial remote releases. These are actual local controls, not a live Hub transaction.",
+      "recommended_action": "Retain original provenance on exact reuse and surface any failed publication/read-back receipt.",
+      "status": "resolved"
+    },
+    {
+      "id": "SYN-PUB-R04-05",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Preserve complete numerical family, projection and failed acceptance",
+      "evidence": [
+        "projection-checks.json",
+        "research/releases/2026-12-12-limma-replay-evidence/receiving-summary.json",
+        "research/releases/2026-12-12-limma-replay-evidence/source-acceptance.json",
+        "research/releases/2026-12-12-limma-replay-evidence/README.md"
+      ],
+      "observation": "The public receiving summary differs from the original only in four declared local/reviewer labels and added relative distribution/projection metadata. Every selected source-acceptance field equals its original. Both compressed disposition bitmaps decompress to the original bytes. Both families retain 408,966 rows and 4,907,592 comparisons each, with 761/20 t failures and eleven other fields at zero mismatches. Scientific admission, production acceptance and all-tolerances-met remain false.",
+      "interpretation": "Preservation and successful workflow execution do not turn the compatibility hold into backend or scientific admission. No numerical fit or new comparison was performed in this review.",
+      "recommended_action": "Keep PR188 draft and its numerical hold until the separately required acceptance evidence changes.",
+      "status": "resolved"
+    },
+    {
+      "id": "SYN-PUB-R06-06",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Observed validation and remaining delivery boundary",
+      "evidence": [
+        "workflow-and-controls.json",
+        "research/releases/2026-12-12-limma-replay-evidence/author-validation.json"
+      ],
+      "observation": "All 13 author controls passed in an actual independent replay. Required actionlint 1.7.12 passed; the exact binary digest matches the author receipt. The underlying publisher, pipeline, lockfile, project dependency file and Strict gate are byte-identical to main 85c. No live upload or immutable Hub read-back has been executed by this reviewer.",
+      "interpretation": "The bounded implementation is acceptable. Integrated native/Strict/privacy/provider gates and actual publication remain separate, unwaived receiving conditions.",
+      "recommended_action": "Receive the complete candidate and inspect the actual publication outcome before claiming delivery.",
+      "status": "held"
+    }
+  ],
+  "decision": {
+    "implementation": "accepted_bounded_synthetic_evidence_preservation",
+    "required_author_repairs": [],
+    "selected_data_scope": "Six exact synthetic original ZIPs and eight bound project metadata/result objects; source-specific eligibility review remains separately recorded.",
+    "scientific_admission": false,
+    "production_accepted": false,
+    "numerical_hold": "Retained: 761/20 t failures under unchanged criteria.",
+    "integrated_candidate_receiving": "Root-owned and still required; not established by this review.",
+    "publication": "No live Hub publication or read-back claimed."
+  },
+  "limitations": [
+    "Actual retained ZIP bytes were inspected and rehashed; no fresh ZIP re-download was performed. Fresh provider metadata was independently retrieved for the six selected objects, not a claim about an exhaustive repository inventory.",
+    "The seven additional groups use tiny invented fixtures for negative/publication cases and a fake API transport; no live OIDC token exchange, Hub commit or remote race was attempted.",
+    "The numerical compatibility decision is preserved by exact projection/source checks. This reviewer did not rerun R/Rust fits or repeat the complete 9.8-million-field arithmetic replay.",
+    "The root integrator owns full native/Strict/privacy/provider acceptance, receiving main and actual immutable remote inventory.",
+    "One independent reviewer agent performed the listed roles; scientific eligibility, institutional decisions and external human peer review are not supplied by this engineering review."
+  ],
+  "evidence": {
+    "private_replay_root": "/workspace/scratch/18b18f1a523c/publication-preparation/venom_scope/synthetic-review",
+    "actual_commands": [
+      {
+        "command": "PYTHONDONTWRITEBYTECODE=1 tools/hf-release/.venv/bin/python -m unittest discover -s scripts/tests -p test_publish_limma_replay_evidence.py -v",
+        "actual_exit_code": 0,
+        "tests_passed": 13,
+        "observed_tool_chunk": "21a9f8",
+        "python": "3.15.2"
+      },
+      {
+        "command": "/workspace/scratch/18b18f1a523c/venom-evidence-candidate/artifacts/tools/bin/actionlint .github/workflows/publish-hf.yml",
+        "exit_code": 0,
+        "version": "1.7.12",
+        "binary_sha256": "c872d6db8c6bf83a8eaa704fc93999f027d55dffbc63b8a6abdccb47df5f4cd4"
+      },
+      {
+        "command": "PYTHONDONTWRITEBYTECODE=1 tools/hf-release/.venv/bin/python /workspace/scratch/18b18f1a523c/publication-preparation/venom_scope/synthetic-review/independent_checks.py",
+        "exit_code": 0,
+        "groups": 7,
+        "all_passed": true,
+        "warning": "The invented duplicate-member negative case intentionally emitted Python zipfile duplicate-name warning."
+      }
+    ],
+    "private_files": {
+      "independent-checks.json": {
+        "size_bytes": 3827,
+        "sha256": "93c304d5cf0348973d7a9742bad72cf2f8963ab2f06114fce894d4cfb138b7b9"
+      },
+      "independent_checks.py": {
+        "size_bytes": 15429,
+        "sha256": "1669debbf01fb0ab8f8e37c1b66fc37160384d1249a65686867ab930b583f8cf"
+      },
+      "live-provider-artifacts.json": {
+        "size_bytes": 5727,
+        "sha256": "b85261b41b8526e036eeb777ef4eb202c82b3e76f64d6af73f7bf2d54cf23e0b"
+      },
+      "projection-checks.json": {
+        "size_bytes": 2509,
+        "sha256": "3c562ff9be0a3187a082c0d93d365b032f81b1349de630dbe0facf1d2a7d16e6"
+      },
+      "workflow-and-controls.json": {
+        "size_bytes": 1820,
+        "sha256": "94866f0ea4d7b9ddabe76c3ab468c8d06f088a39e4fb8375390d3457241e344d"
+      }
+    },
+    "shared_sources_unchanged": {
+      "tools/hf-release/publisher.py": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+      "tools/hf-release/pipeline.py": "85c14e70247c0433bf1c7d740c28e297609df11e944e2ece292961096602de4e",
+      "tools/hf-release/pyproject.toml": "e5eb1600387118869f6a60fa19ec3be591acb65d03eb053a3cc0af4dcf8a8c47",
+      "tools/hf-release/uv.lock": "eff88a13687236d03614d7c3288b67850b4cd3a560b8a8c2dd89a328c86d996a",
+      "scripts/publisher_strict_gate.py": "e5ec1f66f75efc9989742de69bb7c5d8a904faa4246eed183869a6a8d893295c"
+    },
+    "source_artifacts": [
+      {
+        "id": 16599017900,
+        "run_id": 48934076361,
+        "head": "7e936062d68ea519d38e05f86b78418335260c60",
+        "checkout": "2c36b661e39cf8685e32af026e79bb1958b8f32e",
+        "bytes": 90531620,
+        "sha256": "0df9bd51bea95c750e7fafcb5cddc30feabbf731d40d7a4794d881f5cdd51490"
+      },
+      {
+        "id": 16599157588,
+        "run_id": 48934076361,
+        "head": "7e936062d68ea519d38e05f86b78418335260c60",
+        "checkout": "2c36b661e39cf8685e32af026e79bb1958b8f32e",
+        "bytes": 86995794,
+        "sha256": "24453878bf495ad10bc3d9aea649f1a0094679742b33ba617f1965503169ea02"
+      },
+      {
+        "id": 16314663577,
+        "run_id": 48366741842,
+        "head": "32f8d927ab91eeae7eec357f9f0e639be29adfa9",
+        "checkout": "5f2c267088314a814512781eea532f026090e0d8",
+        "bytes": 30038,
+        "sha256": "1142da42285f1a84955e292856efc9b7f32d5cedd3889b7cdb0a521bd1451f8f"
+      },
+      {
+        "id": 16313389968,
+        "run_id": 48366741842,
+        "head": "32f8d927ab91eeae7eec357f9f0e639be29adfa9",
+        "checkout": "5f2c267088314a814512781eea532f026090e0d8",
+        "bytes": 5214,
+        "sha256": "8472622024fa00c38c66a6de0100879309a8e402d1cc6261a166a66bef432371"
+      },
+      {
+        "id": 16315790647,
+        "run_id": 48366741842,
+        "head": "32f8d927ab91eeae7eec357f9f0e639be29adfa9",
+        "checkout": "5f2c267088314a814512781eea532f026090e0d8",
+        "bytes": 124474,
+        "sha256": "feacb56ced2fa7b0021b04c721dd2f658dbefe3be2ad8d2c067af9abcfe81d4b"
+      },
+      {
+        "id": 16313174120,
+        "run_id": 48366741842,
+        "head": "32f8d927ab91eeae7eec357f9f0e639be29adfa9",
+        "checkout": "5f2c267088314a814512781eea532f026090e0d8",
+        "bytes": 17599,
+        "sha256": "ebe028699f80171c3e9491f1b6a7e604c27a2d4ea617a6799c2d7cbc9ca2ba10"
+      }
+    ]
+  },
+  "adversarial_findings": [
+    {
+      "challenge": "Substitute a wrong source/head/run, expired artifact, wrong bytes or traversing/duplicate/symlink member.",
+      "actual_evidence": "Fresh provider/retained-byte checks plus author 13 controls and independent archive/context groups.",
+      "outcome": "Pinned sources passed; invented incorrect metadata/bytes/archive cases rejected."
+    },
+    {
+      "challenge": "Publish from stale source, race Hub parent, change a file after preparation or silently overwrite a partial release.",
+      "actual_evidence": "Guard-function cases and actual core publisher functions with invented transport.",
+      "outcome": "No successful write in rejected cases; exact complete replay preserves original provenance."
+    },
+    {
+      "challenge": "Use preservation, current workflow green status or receipt projection to relabel failed numerical compatibility as accepted.",
+      "actual_evidence": "Exact projection comparison and every preserved family/acceptance flag.",
+      "outcome": "761/20 failures, full-family counts and false acceptance remain unchanged."
+    }
+  ],
+  "strongest_alternative_explanation": "A complete artifact transfer and green diagnostic workflow could be mistaken for corrected numerical behavior, or a newer publication revision could obscure the PR measurement source. Exact source/artifact binding and unchanged numerical/projection fields falsify that interpretation for this release; preservation leaves the compatibility gate failed.",
+  "attempted_falsification": [
+    {
+      "case": "actual_retained_zip_bytes_live_provider_and_metadata",
+      "passed": true,
+      "detail": {
+        "artifacts": [
+          {
+            "artifact_id": 16599017900,
+            "size_bytes": 90531620,
+            "sha256": "0df9bd51bea95c750e7fafcb5cddc30feabbf731d40d7a4794d881f5cdd51490",
+            "members": 10,
+            "live_provider_matches": true,
+            "retained_full_bytes_and_crc_match": true
+          },
+          {
+            "artifact_id": 16599157588,
+            "size_bytes": 86995794,
+            "sha256": "24453878bf495ad10bc3d9aea649f1a0094679742b33ba617f1965503169ea02",
+            "members": 10,
+            "live_provider_matches": true,
+            "retained_full_bytes_and_crc_match": true
+          },
+          {
+            "artifact_id": 16314663577,
+            "size_bytes": 30038,
+            "sha256": "1142da42285f1a84955e292856efc9b7f32d5cedd3889b7cdb0a521bd1451f8f",
+            "members": 8,
+            "live_provider_matches": true,
+            "retained_full_bytes_and_crc_match": true
+          },
+          {
+            "artifact_id": 16313389968,
+            "size_bytes": 5214,
+            "sha256": "8472622024fa00c38c66a6de0100879309a8e402d1cc6261a166a66bef432371",
+            "members": 8,
+            "live_provider_matches": true,
+            "retained_full_bytes_and_crc_match": true
+          },
+          {
+            "artifact_id": 16315790647,
+            "size_bytes": 124474,
+            "sha256": "feacb56ced2fa7b0021b04c721dd2f658dbefe3be2ad8d2c067af9abcfe81d4b",
+            "members": 30,
+            "live_provider_matches": true,
+            "retained_full_bytes_and_crc_match": true
+          },
+          {
+            "artifact_id": 16313174120,
+            "size_bytes": 17599,
+            "sha256": "ebe028699f80171c3e9491f1b6a7e604c27a2d4ea617a6799c2d7cbc9ca2ba10",
+            "members": 30,
+            "live_provider_matches": true,
+            "retained_full_bytes_and_crc_match": true
+          }
+        ],
+        "selected_artifact_bytes": 177704739,
+        "metadata_objects_verified": 8,
+        "disposition_bitmaps_preserve_original_bytes": true,
+        "new_producer_executions": 0
+      }
+    },
+    {
+      "case": "actual_prepare_commit_verify_and_immutable_reuse_with_fake_transport",
+      "passed": true,
+      "detail": {
+        "real_prepare_commit_and_verify_functions": true,
+        "first_remote_objects": 9,
+        "repeat_downloads": 0,
+        "writes_total": 1,
+        "original_publication_provenance_preserved": true,
+        "publication_and_measurement_revisions_distinct": true
+      }
+    },
+    {
+      "case": "partial_existing_release_rejects_without_write",
+      "passed": true,
+      "rejection": "ReleaseError"
+    },
+    {
+      "case": "payload_change_after_prepare_rejects_before_commit",
+      "passed": true,
+      "rejection": "ReleaseError"
+    },
+    {
+      "case": "concurrent_hub_parent_rejects_without_write",
+      "passed": true,
+      "rejection": "RuntimeError"
+    },
+    {
+      "case": "actual_trusted_context_and_current_source_guard_branches",
+      "passed": true,
+      "detail": {
+        "context_negatives": 5,
+        "stale_local_or_remote_negatives": 2
+      }
+    },
+    {
+      "case": "duplicate_traversing_and_symlink_archives_reject",
+      "passed": true,
+      "detail": {
+        "negative_zip_cases": 3,
+        "extracted_members": 0
+      }
+    }
+  ],
+  "decision_impact": "Accept the frozen bounded helper/workflow and selected preservation contract without an author repair. Retain numerical/scientific holds and require the actual integrated source and trusted publication/read-back evidence before delivery.",
+  "record_date": "2026-12-12",
+  "timezone": "Australia/Brisbane",
+  "validation_harness_amendment": {
+    "original_review_sha256": "d0248add9433815e0ed704e5b5aa396f731afdf44a0f28e21ff935f20f52b44b",
+    "original_review_retained": "/workspace/scratch/18b18f1a523c/publication-preparation/venom_scope/validation-harness-history/synthetic-publisher-independent.json",
+    "earlier_markdown_observation": "node .../markdownlint-cli2.mjs exited 0 by importing the module; it did not lint and is not counted as a qualifying pass.",
+    "actual_command": "node /workspace/scratch/18b18f1a523c/verification-tools/health-runner/universal-health.TWXHD00e/npm/node_modules/markdownlint-cli2/markdownlint-cli2-bin.mjs research/releases/2026-12-12-venomics-evidence-resolution/NOTICE.md research/releases/2026-12-12-venomics-evidence-resolution/dataset-card.md research/qualification/evidence-publication-2026-12-12/reviews/synthetic-publisher-independent.md",
+    "actual_cli_version": "0.23.2 (markdownlint 0.41.1)",
+    "actual_final_exit_code": 0,
+    "files_linted": 3,
+    "issues": 0,
+    "scope_note": "The synthetic review Markdown had no issue on either actual-bin run. The first actual run found one line-length issue in the separate four-stream card; its author repaired only whitespace. No synthetic helper, workflow, manifest, author receipt or selected synthetic metadata changed.",
+    "scientific_or_implementation_decision_changed": false
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "record_date": "2026-12-12",
+  "date_timezone": "Australia/Brisbane",
+  "work_package": "WP-EVIDENCE-PUBLICATION-05",
+  "status": "independent_source_reviews_accepted_native_and_hosted_receiving_pending",
+  "base_revision": "85c2ffd6813320e1e331358db0dfab1ea88cf8bb",
+  "destination": "hf://datasets/edithatogo/rare-omics-atlas",
+  "releases": [
+    {
+      "release_id": "2026-12-12-venomics-evidence-resolution",
+      "manifest": {
+        "path": "research/releases/2026-12-12-venomics-evidence-resolution/manifest.json",
+        "size_bytes": 35761,
+        "sha256": "770043d6684543a98a317574279b6bc80af7a123354b68e68319c6bffe6f6796"
+      },
+      "selected_objects": 48,
+      "selected_bytes": 670457,
+      "generated_records": 2,
+      "consumer_stages": []
+    },
+    {
+      "release_id": "2026-12-12-limma-replay-evidence",
+      "manifest": {
+        "path": "research/releases/2026-12-12-limma-replay-evidence/manifest.json",
+        "size_bytes": 19244,
+        "sha256": "94905dd3936e18739e59d9a867cb5bdfd62e3fb7099569ed7a780bbfd9c00614"
+      },
+      "selected_objects": 14,
+      "selected_bytes": 177796060,
+      "generated_records": 2,
+      "consumer_stages": []
+    }
+  ],
+  "authors": [
+    {
+      "path": "research/qualification/evidence-publication-2026-12-12/metadata-author-validation.json",
+      "size_bytes": 24500,
+      "sha256": "8e8f1d5893b00414c26708f09e17a4c4cbd9293e7b0383bf37902d31255c050c"
+    },
+    {
+      "path": "research/releases/2026-12-12-limma-replay-evidence/author-validation.json",
+      "size_bytes": 16122,
+      "sha256": "0c0c6b491dd37c9bf2aabe664a8724ace68123629cd5dce21f186573069c694d"
+    }
+  ],
+  "independent_reviews": [
+    {
+      "path": "research/qualification/evidence-publication-2026-12-12/reviews/metadata-release-independent.json",
+      "size_bytes": 37958,
+      "sha256": "a99400bdc7bab0dd8dd69093f8dd16c1067e8d467a6f95d17d37da88fe73c2cd"
+    },
+    {
+      "path": "research/qualification/evidence-publication-2026-12-12/reviews/public-selection-independent.json",
+      "size_bytes": 35119,
+      "sha256": "bbbc99e0f0402d85c282945dc3f142209ed3300f34cd855094b7ec10091f69dd"
+    },
+    {
+      "path": "research/qualification/evidence-publication-2026-12-12/reviews/synthetic-publisher-independent.json",
+      "size_bytes": 23708,
+      "sha256": "5c1f32108c7bc55064e5d0d2e4b0436e698827aaaaff659269e91e4de3cfe567"
+    }
+  ],
+  "implementation_subjects": [
+    {
+      "path": "scripts/publish_limma_replay_evidence.py",
+      "size_bytes": 14434,
+      "sha256": "c0904dcc4309536c314a5ea5a40c022236a643ea29515759ae0254689520bf2c"
+    },
+    {
+      "path": "scripts/tests/test_publish_limma_replay_evidence.py",
+      "size_bytes": 16155,
+      "sha256": "bbcd5547c89ae6db658307da1e0926f8eb543229d728907bbca4fd1820784108"
+    },
+    {
+      "path": ".github/workflows/publish-hf.yml",
+      "size_bytes": 49102,
+      "sha256": "0071124f648182b225339c0aa11a0f2719b866c807b274871b0a68c53a3eb770"
+    },
+    {
+      "path": "research/experiments/pipeline.json",
+      "size_bytes": 31772,
+      "sha256": "a6750bda47aee0d03b96e1992d52688f9efeb414faf2c7ac0381d1fcd05e52d5"
+    },
+    {
+      "path": "scripts/tests/test_publisher_workdir.py",
+      "size_bytes": 1024,
+      "sha256": "24bd837afb9623f003e758b7bfadeba29f6339c75f63b99f9795fff56fdf8c68"
+    }
+  ],
+  "scope_decisions": {
+    "metadata_source_files_unchanged": 45,
+    "prior_pipeline_registrations_unchanged": 39,
+    "new_metadata_pipeline_registrations": 1,
+    "new_synthetic_preservation_steps": 1,
+    "new_provider_zip_pins": 6,
+    "provider_zip_bytes": 177704739,
+    "comparison_count": 9815184,
+    "n22_failed_t_comparisons": 761,
+    "n18_failed_t_comparisons": 20,
+    "numerical_criterion_changed": false,
+    "producer_pin_changed": false,
+    "scientific_admission": false,
+    "production_accepted": false,
+    "clinical_or_publisher_raw_records_selected": false,
+    "whole_private_archive_selected": false,
+    "new_scheduler": false,
+    "new_paid_execution": false
+  },
+  "execution_history_retained": [
+    "bootstrap.json",
+    "verification-baseline.json",
+    "metadata-author-validation.json",
+    "reviews/metadata-release-independent.json",
+    "reviews/public-selection-independent.json",
+    "reviews/synthetic-publisher-independent.json",
+    "candidate-verification-attempt-1.json",
+    "candidate-validation-repair.json"
+  ],
+  "validation_interpretation": "The corrected unchanged-main baseline passed all44checks. Author and independent source controls qualify this selection and implementation. Actual installed-hook candidate validation, protected source integration and immutable Hub publication are separate later receipts; no outcome is preclaimed. Earlier setup failures, Markdown module-only invocations, genuine lint failures and scanner nonzero outcomes retain their exact dispositions."
+}

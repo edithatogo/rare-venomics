@@ -13,7 +13,8 @@ class PublisherWorkdirTests(unittest.TestCase):
         steps = job.split("\n      - ")[1:]
         consumers = [step for step in steps if "PIPELINE_WORK" in step]
         binding = "\n          PIPELINE_WORK: ${{ runner.temp }}/atlas-pipeline\n"
-        self.assertEqual(len(consumers), 8)
+        # Include the fixed synthetic replay preservation step.
+        self.assertEqual(len(consumers), 9)
         self.assertNotIn("$GITHUB_ENV", job)
         for step in consumers:
             with self.subTest(step=step.splitlines()[0]):
