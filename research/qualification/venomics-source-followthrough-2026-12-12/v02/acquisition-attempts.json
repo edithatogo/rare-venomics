@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "record_type": "actual_read_only_source_access_attempts",
+  "date": "2026-12-12",
+  "attempts": [
+    {
+      "name": "crossref.json",
+      "url": "https://api.crossref.org/works/10.1016/j.jprot.2018.03.032",
+      "attempted_at": "2026-12-12T01:10:50.812883+00:00",
+      "status": 200,
+      "final_url": "https://api.crossref.org/works/10.1016/j.jprot.2018.03.032",
+      "content_type": "application/json",
+      "bytes": 30660,
+      "sha256": "d421b4791a6f22bb7332f0f7d101b23a6d70f430bf9c1f5885b2975f241e4566",
+      "disposition": "accepted_source_bytes"
+    },
+    {
+      "name": "pride-files.json",
+      "url": "https://www.ebi.ac.uk/pride/ws/archive/v2/files/byProject?accession=PXD043541&pageSize=100",
+      "attempted_at": "2026-12-12T01:10:50.813717+00:00",
+      "status": 200,
+      "final_url": "https://www.ebi.ac.uk/pride/ws/archive/v2/files/byProject?accession=PXD043541&pageSize=100",
+      "content_type": "application/json",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "disposition": "rejected_empty_http200_response"
+    },
+    {
+      "name": "publisher.html",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1874391918301398",
+      "attempted_at": "2026-12-12T01:10:50.814427+00:00",
+      "error": "HTTP Error 403: Forbidden",
+      "disposition": "not_received"
+    },
+    {
+      "name": "publisher-api.xml",
+      "url": "https://api.elsevier.com/content/article/pii/S1874391918301398?httpAccept=text/xml",
+      "attempted_at": "2026-12-12T01:10:50.814922+00:00",
+      "error": "HTTP Error 403: Forbidden",
+      "disposition": "not_received"
+    },
+    {
+      "name": "prior-mmc2.xls",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S1874391918301398-mmc2.xls",
+      "attempted_at": "2026-12-12T01:10:50.815449+00:00",
+      "error": "HTTP Error 404: Not Found",
+      "disposition": "not_received"
+    },
+    {
+      "name": "pride-files-corrected.json",
+      "url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD043541/files?pageSize=200&page=0",
+      "attempted_at": "2026-12-12T01:11:20.668309+00:00",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 72163,
+      "sha256": "efe9dc937fef5705ff985afbf4330628ed197f20194050b1a4b79e60fbcb1b90",
+      "final_url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD043541/files?pageSize=200&page=0",
+      "disposition": "accepted_source_bytes"
+    },
+    {
+      "name": "publisher-crossref-api.xml",
+      "url": "https://api.elsevier.com/content/article/PII:S1874391918301398?httpAccept=text/xml",
+      "attempted_at": "2026-12-12T01:11:20.669069+00:00",
+      "error": "HTTP Error 403: Forbidden",
+      "disposition": "not_received"
+    },
+    {
+      "name": "publisher-linking.html",
+      "url": "https://linkinghub.elsevier.com/retrieve/pii/S1874391918301398",
+      "attempted_at": "2026-12-12T01:11:20.669475+00:00",
+      "error": "HTTP Error 403: Forbidden",
+      "disposition": "not_received"
+    },
+    {
+      "name": "morbakka-historical-versions.gb",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=PV987723.1,PV987728.1,PV987729.1&rettype=gb&retmode=text",
+      "attempted_at": "2026-12-12T01:11:20.669826+00:00",
+      "status": 200,
+      "content_type": "text/plain",
+      "bytes": 13531,
+      "sha256": "1074b2c3bd4de4e9b84664ec9eede1608428136b84710696e10fc2d4026336e8",
+      "final_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=PV987723.1,PV987728.1,PV987729.1&rettype=gb&retmode=text",
+      "disposition": "accepted_source_bytes"
+    },
+    {
+      "name": "morbakka-current-versions.gb",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=PV987723.2,PV987728.2,PV987729.2&rettype=gb&retmode=text",
+      "attempted_at": "2026-12-12T01:11:20.670537+00:00",
+      "status": 200,
+      "content_type": "text/plain",
+      "bytes": 13533,
+      "sha256": "ca39176bfff9953a6ce5760ca560b51030c3e0b8e87f2be6876d1bca254e51fe",
+      "final_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=PV987723.2,PV987728.2,PV987729.2&rettype=gb&retmode=text",
+      "disposition": "accepted_source_bytes"
+    },
+    {
+      "name": "candidate-mmc1.xlsx",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S1874391918301398-mmc1.xlsx",
+      "attempted_at": "2026-12-12T01:12:03.793256+00:00",
+      "locator_evidence": "bounded unconfirmed publisher-CDN candidates, not verified links",
+      "error": "HTTP Error 404: Not Found",
+      "disposition": "not_received"
+    },
+    {
+      "name": "candidate-mmc2.xlsx",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S1874391918301398-mmc2.xlsx",
+      "attempted_at": "2026-12-12T01:12:03.794194+00:00",
+      "locator_evidence": "bounded unconfirmed publisher-CDN candidates, not verified links",
+      "error": "HTTP Error 404: Not Found",
+      "disposition": "not_received"
+    },
+    {
+      "name": "candidate-mmc3.xlsx",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S1874391918301398-mmc3.xlsx",
+      "attempted_at": "2026-12-12T01:12:03.794636+00:00",
+      "locator_evidence": "bounded unconfirmed publisher-CDN candidates, not verified links",
+      "error": "HTTP Error 404: Not Found",
+      "disposition": "not_received"
+    },
+    {
+      "name": "candidate-mmc1.zip",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S1874391918301398-mmc1.zip",
+      "attempted_at": "2026-12-12T01:12:03.795261+00:00",
+      "locator_evidence": "bounded unconfirmed publisher-CDN candidates, not verified links",
+      "error": "HTTP Error 404: Not Found",
+      "disposition": "not_received"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13112870/fullTextXML",
+      "attempted_at": "2026-12-12T01:12:24.733366+00:00",
+      "status": 200,
+      "bytes": 63636,
+      "sha256": "0a271143e128c75d351d862dd0280ddff501f3de5fee5f7a81e580d6a5197dca",
+      "xml_parse": true,
+      "disposition": "accepted_source_bytes",
+      "name": "morbakka-article.xml"
+    }
+  ]
+}

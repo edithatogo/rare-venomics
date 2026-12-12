@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "record_type": "independent_source_and_design_review",
+  "date": "2026-12-12",
+  "timezone": "Australia/Brisbane",
+  "reviewer": "venom-scope subagent; separate from T06 candidate author",
+  "status": "accepted_for_source_qualification_only",
+  "scope": "Actual original-source replay and independent reconstruction of the aggregate GSE240503 supplement fidelity and categorical-design audit.",
+  "reviewed_files": [
+    {
+      "path": "t06/README.md",
+      "bytes": 9921,
+      "sha256": "469598cc86fa7f4ab602befa93981e281a303fe643cc9003a32c422ef0e0120f"
+    },
+    {
+      "path": "t06/acquisition.json",
+      "bytes": 6700,
+      "sha256": "ee7631b03d71cc38248e0dba667197d89c006a5888918dcf4cb4a4c8a9bc2fdb"
+    },
+    {
+      "path": "t06/source-objects.json",
+      "bytes": 4616,
+      "sha256": "8666c2c37b4acfc744699835ebaee04229e8d14ab7aaeb17e44c370b0d4f27ad"
+    },
+    {
+      "path": "t06/qualify.py",
+      "bytes": 15762,
+      "sha256": "ef675baf4fc4e7911b3cecb0a143484ffcfc2100f0cb56d12d0f5574ec64292b"
+    },
+    {
+      "path": "t06/qualification.json",
+      "bytes": 54784,
+      "sha256": "7e2c2f6daceb305404ebcd6c12146b9eaa476a7793317ef9ccf87c5e4b2915a4"
+    }
+  ],
+  "raw_source_checks": {
+    "source_register": "../t06/source-objects.json",
+    "verified_objects": 9,
+    "verified_bytes": 70145399,
+    "verification": "Independently recomputed byte lengths and SHA-256 for all nine original local source objects; five provider MD5 values agree with actual bytes and official PMC object manifest.",
+    "source_handling": "Originals remained outside public Git; original author R code was read as inert ZIP text and never executed.",
+    "replay": "Imported the candidate qualifier using python -B, called audit(source_root, repo_root), canonicalised JSON and compared the complete result to the authored qualification.json. Exact equality passed.",
+    "self_test": {
+      "status": "passed",
+      "estimability_controls": 2,
+      "source_fidelity_controls": 3
+    },
+    "duplicate_literal_dictionary_keys": 0,
+    "helper_identity_check": "All four received repository helper hashes matched before replay.",
+    "source_rights": "Read actual PMC XML CC BY 4.0 notice with third-party exceptions and transparent-review PDF notice. Existing NCBI and code notices remain separate; this review is not an upload receipt."
+  },
+  "independent_reconstruction": {
+    "methods": [
+      "Parsed the original full GSM SOFT text independently into 187 unique source assay names and unique person/time pairs; source title, characteristic time and filename donor suffix agree.",
+      "Rebuilt person, categorical-time and author-prefix batch indicators independently. Used Fraction Gaussian elimination instead of the repository rank helper.",
+      "Checked estimability both by appended-contrast row rank and by dropping the named time column; independently checked redundant full-batch coding.",
+      "Verified each direct alias as an exact integer vector identity over the complete group, rather than inferring aliasing solely from rank deficiency.",
+      "Parsed source and GEO OOXML independently with zipfile and ElementTree, retaining Decimal numeric tokens. Reconstructed all 111 panel/time multiset comparisons and obtained exact equality to the full reported family list.",
+      "Inspected source section headers and gene/group/time labels for the 25 panels in Figure 4k-l, Figure 5f-h and Supplementary Figure 7.",
+      "Read the original batch_effects.R filename splitting and metadata-column naming statements as source text; prefix labels match the authors' batch convention."
+    ],
+    "all_source_people_have_baseline": true,
+    "alternative_batch_coding_estimates_agree": true,
+    "design": [
+      {
+        "group": "VAP",
+        "assays": 52,
+        "source_labelled_people": 14,
+        "author_batches": 11,
+        "person_time_columns": 17,
+        "person_time_rank": 17,
+        "person_time_residual_df": 35,
+        "person_batch_time_columns": 27,
+        "person_batch_time_rank": 25,
+        "nuisance_rank": 24,
+        "person_batch_time_residual_df": 27,
+        "contrasts": [
+          {
+            "time": "8h",
+            "complete_pairs": 14,
+            "same_batch_pairs": 0,
+            "estimable": false,
+            "exclusive_batches": 3,
+            "containing_batches": 3,
+            "direct_alias": true
+          },
+          {
+            "time": "24h",
+            "complete_pairs": 12,
+            "same_batch_pairs": 0,
+            "estimable": false,
+            "exclusive_batches": 2,
+            "containing_batches": 2,
+            "direct_alias": true
+          },
+          {
+            "time": "D7",
+            "complete_pairs": 12,
+            "same_batch_pairs": 3,
+            "estimable": true,
+            "exclusive_batches": 2,
+            "containing_batches": 4,
+            "direct_alias": false
+          }
+        ]
+      },
+      {
+        "group": "HC",
+        "assays": 70,
+        "source_labelled_people": 10,
+        "author_batches": 14,
+        "person_time_columns": 16,
+        "person_time_rank": 16,
+        "person_time_residual_df": 54,
+        "person_batch_time_columns": 29,
+        "person_batch_time_rank": 29,
+        "nuisance_rank": 23,
+        "person_batch_time_residual_df": 41,
+        "all_reported_time_coefficients_estimable": true
+      },
+      {
+        "group": "PAP",
+        "assays": 65,
+        "source_labelled_people": 14,
+        "author_batches": 12,
+        "person_time_columns": 18,
+        "person_time_rank": 18,
+        "person_time_residual_df": 47,
+        "person_batch_time_columns": 29,
+        "person_batch_time_rank": 29,
+        "nuisance_rank": 25,
+        "person_batch_time_residual_df": 36,
+        "all_reported_time_coefficients_estimable": true
+      }
+    ],
+    "source_workbook": {
+      "worksheets": 12,
+      "zip_members": 37,
+      "populated_cells": 18130,
+      "formula_cells": 0,
+      "anonymous_QC": {
+        "RIN": 201,
+        "RNA_concentration": 201,
+        "read_count": 187
+      }
+    },
+    "fidelity": {
+      "genes": 20,
+      "gene_group_panels": 25,
+      "panel_time_families": 111,
+      "source_cells": 1311,
+      "exact_decimal_families": 11,
+      "exact_family_gene": "BCL3",
+      "six_decimal_equal_families_including_exact": 63,
+      "different_count_families": [
+        {
+          "gene": "SOCS3",
+          "group": "VAP",
+          "time": "0h",
+          "source_cells": 13,
+          "GEO_cells": 14
+        },
+        {
+          "gene": "S1PR1",
+          "group": "VAP",
+          "time": "0h",
+          "source_cells": 13,
+          "GEO_cells": 14
+        },
+        {
+          "gene": "JAK1",
+          "group": "VAP",
+          "time": "0h",
+          "source_cells": 13,
+          "GEO_cells": 14
+        },
+        {
+          "gene": "STAT3",
+          "group": "VAP",
+          "time": "0h",
+          "source_cells": 13,
+          "GEO_cells": 14
+        },
+        {
+          "gene": "SLC29A1",
+          "group": "VAP",
+          "time": "0h",
+          "source_cells": 13,
+          "GEO_cells": 14
+        }
+      ],
+      "full_family_comparison": "All 111 exact/rounded/count/difference records reproduced independently; no source value or participant correspondence exported.",
+      "rounding_interpretation": "Diagnostic only; no acceptance tolerance, source mutation, missing-cell fill or exact equivalence claim."
+    }
+  },
+  "privacy": {
+    "original_person_level_sources_committed": false,
+    "participant_join_created": false,
+    "sex_join_created": false,
+    "donor_or_assay_tokens_in_five_candidate_files": 0,
+    "output_scope": "Aggregated counts, gene/group/time fidelity summaries and anonymous batch-pattern counts; no raw expression arrays or donor, assay or batch-token identifiers.",
+    "caveat": "Published workbook is still person-level source material. Absence of explicit assay IDs does not make it an anonymised aggregate or automatically authorise redistribution."
+  },
+  "attempted_falsification": [
+    {
+      "alternative": "Aliasing is a floating-point threshold, reference-level choice or parser artifact.",
+      "test": "Independent exact rational elimination, two estimability criteria, redundant full-batch coding and integer alias identities from independently parsed raw SOFT.",
+      "result": "Rejected for the reported within-group design. VAP 8h and 24h remain non-estimable; D7 remains algebraically estimable."
+    },
+    {
+      "alternative": "Pair counts alone make early VAP changes identifiable after author-batch adjustment.",
+      "test": "Checked complete and same-batch pairs plus full design row space.",
+      "result": "Rejected: 14 and 12 paired source observations coexist with exact time/batch aliasing. Pairing alone cannot identify those separate coefficients."
+    },
+    {
+      "alternative": "The full-rank healthy or pollen groups automatically rescue venom-only coefficients.",
+      "test": "Examined the separate design interpretation and shared-batch alternative.",
+      "result": "Not an automatic repair. A pooled common-batch effect would be a different scientific/model assumption requiring its own reviewed protocol; no pooled outcome analysis was run."
+    },
+    {
+      "alternative": "Six-decimal agreement is sufficient proof that the deposited expression matrix is the published measurement export.",
+      "test": "Reconstructed all original panel cells with exact Decimal comparison and retained count mismatches.",
+      "result": "Rejected: only 11/111 exact families, five 13-versus-14 baseline mismatches, and unresolved other discrepancies. Partial correspondence is the supported conclusion."
+    },
+    {
+      "alternative": "Day 7 estimability and the new QC arrays clear scientific admission.",
+      "test": "Checked anonymity of QC arrays, source batch meaning and unresolved measurement/weight/count/missingness boundaries.",
+      "result": "Rejected. Algebraic estimability establishes only a property of this metadata design; no verified assay-QC join or exact export history was recovered."
+    }
+  ],
+  "repair_requests": [],
+  "decision": "Accept this bounded source qualification and its negative/partial findings. No scientific model, causal effect, new benchmark or clinical admission is approved.",
+  "limitations": [
+    "Reviewer verified actual local originals and the official object-manifest relationship; no independent second network reacquisition of all nine source objects is claimed.",
+    "No source participant mapping, response effect, voom transformation, biological inference or third-party code execution was performed.",
+    "Batch is the author's sequencing-filename convention, not a verified extraction or library-preparation assignment.",
+    "QC array positions and source sex labels remain unjoined. Missingness reasons, exact exported workspace, full-family feature correspondence, raw counts, library sizes and voom weights remain unresolved.",
+    "No new N0/N1, immutable scientific freeze, native-hook success, current Strict success, receiving-main success or actual source publication is asserted by this review.",
+    "The candidate uses pinned explicit panel coordinates, which this review checked against these exact source bytes; extension to another source version needs new qualification."
+  ],
+  "repository_files_changed_by_reviewer": false,
+  "formatting_recheck": {
+    "status": "accepted",
+    "previous_README_identity": {
+      "path": "t06/README.md",
+      "bytes": 10014,
+      "sha256": "74a18af292bc29f6f8e82f9614c547f0a26da5cf66af9dc82160304ea14e77c8"
+    },
+    "scope": "Bounded original-versus-integrated README diff: shorter table labels, source roles retained in adjacent prose and equivalent cd-based commands. No source, analysis, rank, admission or privacy claim changed. The other four reviewed files are byte-identical.",
+    "documented_command_check": "Executed python qualify.py --repo-root ../../../.. --self-test from the documented t06 directory with bytecode writes disabled; two estimability and three fidelity controls passed. Four parent levels resolve to the repository root."
+  }
+}

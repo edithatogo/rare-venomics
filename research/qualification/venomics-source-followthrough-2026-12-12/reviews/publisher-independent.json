@@ -1,0 +1,902 @@
+{
+  "schema_version": 2,
+  "review_id": "venomics-source-followthrough-2026-12-12-publisher-independent",
+  "date": "2026-12-12",
+  "timezone": "Australia/Brisbane",
+  "candidate_revision": null,
+  "candidate_base_revision": "8a157bacaa2b7a7f04728c8a6f11e9524f45c644",
+  "candidate_state": "Uncommitted candidate independently bound by exact file hashes; no final commit or upload is claimed.",
+  "candidate_files": {
+    "tools/hf-release/publisher.py": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+    "tools/hf-release/pipeline.py": "85c14e70247c0433bf1c7d740c28e297609df11e944e2ece292961096602de4e",
+    "research/releases/2026-11-22/hub-staging/verify-metadata.py": "a46fc9f2965173e9bf983b70d5bb88bbc1363f4f45354a7e1c43ece3a5b1c5a0",
+    "tools/hf-release/tests/test_publisher.py": "20dc01a04ef9492b650fdfe4c769080e989ef9a0b8aca7a53e75a2845ae62d67",
+    "tools/hf-release/tests/test_pipeline.py": "32534eaa05ca067d4e11a61e31d31fdcfdb6a77621484ec953c3bbfb4b6b2497",
+    "research/releases/2026-12-12-venomics-source-followthrough/manifest.json": "7afcf4e51ff4f2591a49dcb07b459298752ddef82379b7586b33149c58818f16",
+    "research/releases/2026-12-12-venomics-source-followthrough/NOTICE.md": "32018f75b9b5f26b71e75a7cb55201262f4222d7e63aef8f306c3912e8664afc",
+    "research/releases/2026-12-12-venomics-source-followthrough/dataset-card.md": "0ca64473c09aa523d8207aacf91689187b777c5b934e288c6b5e786a0919f5e6",
+    "research/experiments/pipeline.json": "a527851c24365fde815889c925383153b700e7249514334bc344cf347029c7fd"
+  },
+  "scope": "Independent publisher allowlist, exact current OpenGrep findings, corrected regression fixtures, original supplement rights/disclosure and exact 25-object source-release selection. No production implementation or registry edits by reviewer.",
+  "execution_mode": "Actual separate reviewer agent context; one reviewer performs the proportional R05/R06 review, not two independent reviewers or journal peer review.",
+  "reviewers": [
+    {
+      "id": "verification_setup",
+      "agent_path": "/root/verification_setup",
+      "model": "GPT-6 Astra Pro (session-reported)",
+      "roles": [
+        "R05",
+        "R06"
+      ],
+      "independence": "Not the author of publisher, tests, operational verifier, release manifest/notice or registry edits. Wrote only these independent review files in the tracked repository."
+    }
+  ],
+  "acceptance_boundary": {
+    "review_acceptance": "Accept the exact narrow source-list change, repaired fixtures, exact two finding dispositions and source-preservation selection.",
+    "delivery_acceptance": "Pending actual candidate native/hosted/receiving/publication evidence.",
+    "scientific_acceptance": "Not evaluated or granted; no analysis consumer added."
+  },
+  "commands_actually_run": [
+    {
+      "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python -m unittest discover -s tools/hf-release/tests -v",
+      "first_result": "124 tests, 2 failures in index-coupled negative URL fixtures",
+      "corrected_result": "124 tests, 0 failures, exit 0"
+    },
+    {
+      "command": "opengrep scan --json --strict --error --config p/python --severity WARNING --severity ERROR tools/hf-release",
+      "scope": "Actual candidate and separately materialized baseline publisher/pipeline bytes, with identical relative paths",
+      "result": "Each exit 1, exactly 2 warnings, 0 errors, 2 scanned files"
+    },
+    {
+      "command": "opengrep scan --quiet --strict --error --pattern eval(...) --lang python CONTROL",
+      "result": "Synthetic unsafe control exit 1; safe control exit 0"
+    },
+    {
+      "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python verification-tools/opengrep-sast/independent_checks.py",
+      "locator_note": "Script actually resides in the sibling session verification workspace.",
+      "result": "Exact AST/hash deltas, 46 URL rejections, original negative tuple equivalence and four integrity rejections passed"
+    },
+    {
+      "command": "python3 verification-tools/opengrep-standards/opengrep/scan_qodana.py --engine ABSOLUTE_OPENGREP --engine-version 1.33.1 --engine-sha256 46e8133cc490f9f50518061590ce2f6be5a08afaeda034471c0ceda4b3899808 --source tools/hf-release",
+      "result": "Central qualified supplement exit 0; 68 rules, 7/7 files, 6 advisories, 0 analysis errors. Second retained-report run uses the same qualified functions."
+    },
+    {
+      "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python verification-tools/opengrep-sast/review_manifest.py",
+      "locator_note": "Script actually resides in the sibling session verification workspace.",
+      "result": "All 25 object hashes/sizes matched; exact local prepare returned 27 payloads, no fetch or upload"
+    }
+  ],
+  "scanner": {
+    "central_workflow_revision": "fa7e62a63b4b703fd98df248b8c226c163ec709c",
+    "engine_version": "1.33.1",
+    "engine_sha256": "46e8133cc490f9f50518061590ce2f6be5a08afaeda034471c0ceda4b3899808",
+    "engine_bytes": 46517648,
+    "engine_source": "https://github.com/opengrep/opengrep/releases/download/v1.33.1/opengrep_manylinux_x86",
+    "configuration": "p/python; WARNING and ERROR; strict; error-on-findings",
+    "configuration_limit": "The central workflow and engine are immutable pins. p/python is the central live registry configuration, not a separately immutable rule-bundle pin. Actual report identity and baseline/current finding equality are recorded; no rule, severity or engine was changed.",
+    "raw_scan": {
+      "command": [
+        "/workspace/scratch/18b18f1a523c/verification-tools/opengrep-sast/opengrep",
+        "scan",
+        "--json",
+        "--strict",
+        "--error",
+        "--config",
+        "p/python",
+        "--severity",
+        "WARNING",
+        "--severity",
+        "ERROR",
+        "tools/hf-release"
+      ],
+      "exit_code": 1,
+      "before": {
+        "tools/hf-release/publisher.py": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+        "tools/hf-release/pipeline.py": "85c14e70247c0433bf1c7d740c28e297609df11e944e2ece292961096602de4e"
+      },
+      "after": {
+        "tools/hf-release/publisher.py": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+        "tools/hf-release/pipeline.py": "85c14e70247c0433bf1c7d740c28e297609df11e944e2ece292961096602de4e"
+      },
+      "same_source_through_scan": true,
+      "report_sha256": "37cf7c4c95f4db368e453f0dd3c6a380e015265a05cb3ae45df7c536f3d97a90",
+      "version": "1.33.1",
+      "scanned_paths": [
+        "tools/hf-release/pipeline.py",
+        "tools/hf-release/publisher.py"
+      ],
+      "errors": [],
+      "findings": [
+        {
+          "path": "tools/hf-release/publisher.py",
+          "check_id": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+          "start": {
+            "line": 518,
+            "col": 9,
+            "offset": 34104
+          },
+          "end": {
+            "line": 518,
+            "col": 71,
+            "offset": 34166
+          },
+          "finding_sha256": "df06b0c83f905d05b5c6e3dd406530b8a4cd51a094c49f563d49af902b11c613"
+        },
+        {
+          "path": "tools/hf-release/publisher.py",
+          "check_id": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+          "start": {
+            "line": 604,
+            "col": 9,
+            "offset": 37745
+          },
+          "end": {
+            "line": 606,
+            "col": 10,
+            "offset": 37847
+          },
+          "finding_sha256": "431d26f14cbf03b26e08e897c8956e1261aa35de6c8cbcc4fa7796fad9e2cff2"
+        }
+      ]
+    },
+    "baseline_current_comparison": {
+      "baseline_revision": "8a157bacaa2b7a7f04728c8a6f11e9524f45c644",
+      "exit_code": 1,
+      "version": "1.33.1",
+      "errors": [],
+      "scanned_paths": [
+        "tools/hf-release/pipeline.py",
+        "tools/hf-release/publisher.py"
+      ],
+      "baseline_report_sha256": "d63436a4f6e1e1ae76836e2a89b9dd156c30102371cf3773a7fa52daadaab65b",
+      "finding_comparison": [
+        {
+          "baseline_fingerprint": "acfb054a27bd381f35b25d64a66ed9a6334a198fc1d04f96073314c9c560a208",
+          "candidate_fingerprint": "df06b0c83f905d05b5c6e3dd406530b8a4cd51a094c49f563d49af902b11c613",
+          "same_except_start_end": true,
+          "baseline_start": {
+            "line": 515,
+            "col": 9,
+            "offset": 33821
+          },
+          "baseline_end": {
+            "line": 515,
+            "col": 71,
+            "offset": 33883
+          },
+          "candidate_start": {
+            "line": 518,
+            "col": 9,
+            "offset": 34104
+          },
+          "candidate_end": {
+            "line": 518,
+            "col": 71,
+            "offset": 34166
+          }
+        },
+        {
+          "baseline_fingerprint": "8df5a345d97c90b770cd88a306261a2ed12583912e472450ab1e5818affae619",
+          "candidate_fingerprint": "431d26f14cbf03b26e08e897c8956e1261aa35de6c8cbcc4fa7796fad9e2cff2",
+          "same_except_start_end": true,
+          "baseline_start": {
+            "line": 601,
+            "col": 9,
+            "offset": 37462
+          },
+          "baseline_end": {
+            "line": 603,
+            "col": 10,
+            "offset": 37564
+          },
+          "candidate_start": {
+            "line": 604,
+            "col": 9,
+            "offset": 37745
+          },
+          "candidate_end": {
+            "line": 606,
+            "col": 10,
+            "offset": 37847
+          }
+        }
+      ]
+    },
+    "finding_identity_method": "SHA256 of each whole actual finding serialized with sort_keys=True, separators=(comma,colon), ensure_ascii=False and allow_nan=False.",
+    "independent_disposition": "Both exact findings are format-required Git blob SHA1 identities, separately accompanied by complete SHA256. No additional primary finding is present.",
+    "registry_state": "Integrator must update exact source/finding identities and a real anchored PR/issue review URL. This review did not edit the registry or claim the final registry gate passed."
+  },
+  "qodana_supplement": {
+    "central_action_revision": "d96a4678761f7170560a323cab8185a17e3c199c",
+    "receipt": {
+      "accepted_option_notices": 1,
+      "advisory_findings": 6,
+      "analysis_errors": 0,
+      "compatibility_transforms": [
+        {
+          "derived_git_blob_sha1": "2b44d5e6a9d1db67b7613e726966ad8b9a0dbc05",
+          "derived_sha256": "1af468e26295af00a2d736207de6550d972f9c031471832772e67cc713f71b5e",
+          "name": "python-wildcard-call-selector",
+          "original_git_blob_sha1": "aa774d89ce7d7419d8970148fc6b1c47eecbc215",
+          "original_sha256": "c78b58400f82dfb4b16f6d84549d0a587fc7ee00323159fdbee87e7991deb045",
+          "rule_id": "python_exec_rule-linux-command-wildcard-injection"
+        }
+      ],
+      "engine_sha256": "46e8133cc490f9f50518061590ce2f6be5a08afaeda034471c0ceda4b3899808",
+      "engine_version": "1.33.1",
+      "historical_registry_parity": "unavailable",
+      "manifest_sha256": "a004b78f0f7cbe4594fdfeed85e6238e5fb3b405a9d7df4b71e42f2db0ea532b",
+      "mode": "supplemental-advisory",
+      "rules_loaded": 68,
+      "rules_revision": "ef50bd41b9200455901676fa816c9597e5b3b3a0",
+      "scanned_python_files": 7,
+      "tracked_python_files": 7
+    },
+    "retained_report_sha256": "ada2e861396127a2759d7238d0283fe8fb78d1c09acbcbe1578f96675a0786db",
+    "disposition": "Six advisories: production provider MD5 cross-check, two production Git blob SHA1 identities, corresponding MD5/SHA1 test fixtures, and a mocked /tmp/pinned-cache return value with no filesystem write. All are unchanged executable expressions; no new vulnerable source behavior was identified.",
+    "scope_limit": "Supplemental advisory findings do not replace the primary registry gate. Historical registry parity is unavailable, as the central receipt states."
+  },
+  "independent_checks": {
+    "baseline_revision": "8a157bacaa2b7a7f04728c8a6f11e9524f45c644",
+    "status": "passed",
+    "publisher_delta": {
+      "added_exact_urls": [
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC11599746.1/41467_2024_54684_MOESM1_ESM.pdf",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC11599746.1/41467_2024_54684_MOESM2_ESM.pdf",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC11599746.1/41467_2024_54684_MOESM4_ESM.xlsx"
+      ],
+      "retained_urls_unchanged_in_order": true,
+      "rest_of_publisher_AST_identical": true,
+      "baseline_sha256": "9a45820730808641b0a87438cbd2f86436253e2f3a8c378b0dddcf87ca8ea413",
+      "candidate_sha256": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1"
+    },
+    "operational_verifier_delta": {
+      "only_current_publisher_pin_changed": true,
+      "current_pin_matches_candidate": true,
+      "historical_pin_unchanged": true
+    },
+    "pipeline_byte_identical_to_base": true,
+    "negative_regression_fix": {
+      "intended_rejected_URL_tuple_identical_to_baseline": true,
+      "case_count": 5
+    },
+    "url_boundary": {
+      "accepted_exact_originals": 3,
+      "rejected_mutants_and_unselected_source": 46,
+      "mutation_kinds": [
+        "case_changed",
+        "different_host",
+        "dot_segment",
+        "double_slash",
+        "encoded_character",
+        "extension_suffix",
+        "fragment",
+        "host_suffix",
+        "http",
+        "parent_segment",
+        "port",
+        "query",
+        "source_version",
+        "trailing_slash",
+        "unselected_MOESM3",
+        "userinfo"
+      ]
+    },
+    "integrity_challenges": {
+      "valid_file_passed": true,
+      "Git_blob_identity_independently_matches_git_hash_object": true,
+      "mismatches_rejected": [
+        "sha256",
+        "size_bytes",
+        "md5",
+        "git_blob"
+      ]
+    },
+    "source_hashes": {
+      "tools/hf-release/publisher.py": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+      "tools/hf-release/pipeline.py": "85c14e70247c0433bf1c7d740c28e297609df11e944e2ece292961096602de4e",
+      "research/releases/2026-11-22/hub-staging/verify-metadata.py": "a46fc9f2965173e9bf983b70d5bb88bbc1363f4f45354a7e1c43ece3a5b1c5a0",
+      "tools/hf-release/tests/test_publisher.py": "20dc01a04ef9492b650fdfe4c769080e989ef9a0b8aca7a53e75a2845ae62d67",
+      "tools/hf-release/tests/test_pipeline.py": "32534eaa05ca067d4e11a61e31d31fdcfdb6a77621484ec953c3bbfb4b6b2497"
+    }
+  },
+  "source_release": {
+    "status": "passed",
+    "manifest_path": "research/releases/2026-12-12-venomics-source-followthrough/manifest.json",
+    "manifest_sha256": "7afcf4e51ff4f2591a49dcb07b459298752ddef82379b7586b33149c58818f16",
+    "manifest_bytes": 19509,
+    "declared_object_count": 25,
+    "original_object_count": 3,
+    "original_total_bytes": 23202946,
+    "metadata_object_count": 22,
+    "metadata_total_bytes": 193257,
+    "source_objects": [
+      {
+        "name": "41467_2024_54684_MOESM1_ESM.pdf",
+        "bytes": 21376372,
+        "sha256": "291ce2a1386f937feb7fa5bf4951008f76dbc11150fea354e9d3d29939a1798b",
+        "provider_md5": "f0a8227affa25632f0ca3fefce8578b0",
+        "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11599746.1/41467_2024_54684_MOESM1_ESM.pdf",
+        "cache_is_ignored_untracked": true,
+        "exact_match_to_acquired_original": true
+      },
+      {
+        "name": "41467_2024_54684_MOESM2_ESM.pdf",
+        "bytes": 1612963,
+        "sha256": "20357323d3ae7094616e1c8a4d36101a4f5f998357f6777df7f91dd54b9162bf",
+        "provider_md5": "67549072e3c385665c9bc75e460f48b1",
+        "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11599746.1/41467_2024_54684_MOESM2_ESM.pdf",
+        "cache_is_ignored_untracked": true,
+        "exact_match_to_acquired_original": true
+      },
+      {
+        "name": "41467_2024_54684_MOESM4_ESM.xlsx",
+        "bytes": 213611,
+        "sha256": "ab7c3d37969e017cc07fd8d3941327442dae3d918d59f484752129fbd6ff86c9",
+        "provider_md5": "fef91b2a75eae5e1e45ace17382bc376",
+        "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11599746.1/41467_2024_54684_MOESM4_ESM.xlsx",
+        "cache_is_ignored_untracked": true,
+        "exact_match_to_acquired_original": true
+      }
+    ],
+    "metadata_files": [
+      {
+        "path": "research/qualification/venomics-source-followthrough-2026-12-12/README.md",
+        "bytes": 6141,
+        "sha256": "0686e0a86cd57a7b14b249b797d1706bfa9fb056745e0e72b7839aad47557ce3"
+      },
+      {
+        "path": "research/qualification/venomics-source-followthrough-2026-12-12/v01/README.md",
+        "bytes": 1460,
+        "sha256": "b90623fdacb22c669dc4e948dee85550c911b45c821f6525d38411d5c5382732"
+      },
+      {
+        "path": "research/qualification/venomics-source-followthrough-2026-12-12/v01/bounded-recovery.json",
+        "bytes": 9147,
+        "sha256": "0df0dc5632edae34e109c337540e017adfb187344be3edf0481a7ab2a561f456"
+      },
+      {
+        "path": "research/qualification/venomics-source-followthrough-2026-12-12/v01/qualification.json",
+        "bytes": 3707,
+        "sha256": "c4828b612cc7d6fa9a26f0faacc3a8281cdf0fc9d46d91c2eef3a969227fdde2"
+      },
+      {
+        "path": "research/qualification/venomics-source-followthrough-2026-12-12/v02/README.md",
+        "bytes": 7651,
+        "sha256": "9073eab0b61ffdafedaf21898e8eb97bd1cc71cdbb8db478f860a517b0034f4e"
+      },
+      {
+        "path": "research/qualification/venomics-source-followthrough-2026-12-12/v02/acquisition-attempts.json",
+        "bytes": 6197,
+        "sha256": "85be188cc32c9bcfdb89c1db5460998a27ca4fa5b5c33e31fa243f25a99ab3e4"
+      },
+      {
+        "path": "research/qualification/venomics-source-followthrough-2026-12-12/v02/metadata-projection.json",
+        "bytes": 4625,
+        "sha256": "604a1ae058f5348c1c923723b1434346294066571bb63b47c0c3714375f98784"
+      },
+      {
+        "path": "research/qualification/venomics-source-followthrough-2026-12-12/v02/qualification.json",
+        "bytes": 9468,
+        "sha256": "dbd77136c23df7413cf44edf02980abbc5ed356d38ac3e32abc3d0589e4a0e5c"
+      },
+      {
+        "path": "research/qualification/venomics-source-followthrough-2026-12-12/v02/qualify.py",
+        "bytes": 6918,
+        "sha256": "9c0d3fa547247051fed52fca596ae346f44e987391f87aea5689b4de1bff678e"
+      },
+      {
+        "path": "research/qualification/venomics-source-followthrough-2026-12-12/v02/supplement-followthrough.json",
+        "bytes": 3045,
+        "sha256": "622def1623302b99ebcea50a19a604fee4ead4b13dc7067d87d726c5a1ad2110"
+      },
+      {
+        "path": "research/qualification/venomics-source-followthrough-2026-12-12/v02/test_qualify.py",
+        "bytes": 1307,
+        "sha256": "15ce6d075f05b87687dc2d2c31cf25c4db0816300f40c5fdfa8c7b989fddd78e"
+      },
+      {
+        "path": "research/qualification/venomics-source-followthrough-2026-12-12/t06/README.md",
+        "bytes": 9921,
+        "sha256": "469598cc86fa7f4ab602befa93981e281a303fe643cc9003a32c422ef0e0120f"
+      },
+      {
+        "path": "research/qualification/venomics-source-followthrough-2026-12-12/t06/acquisition.json",
+        "bytes": 6700,
+        "sha256": "ee7631b03d71cc38248e0dba667197d89c006a5888918dcf4cb4a4c8a9bc2fdb"
+      },
+      {
+        "path": "research/qualification/venomics-source-followthrough-2026-12-12/t06/qualification.json",
+        "bytes": 54784,
+        "sha256": "7e2c2f6daceb305404ebcd6c12146b9eaa476a7793317ef9ccf87c5e4b2915a4"
+      },
+      {
+        "path": "research/qualification/venomics-source-followthrough-2026-12-12/t06/qualify.py",
+        "bytes": 15762,
+        "sha256": "ef675baf4fc4e7911b3cecb0a143484ffcfc2100f0cb56d12d0f5574ec64292b"
+      },
+      {
+        "path": "research/qualification/venomics-source-followthrough-2026-12-12/t06/source-objects.json",
+        "bytes": 4616,
+        "sha256": "8666c2c37b4acfc744699835ebaee04229e8d14ab7aaeb17e44c370b0d4f27ad"
+      },
+      {
+        "path": "research/qualification/venomics-source-followthrough-2026-12-12/reviews/v02-v01-independent.md",
+        "bytes": 6011,
+        "sha256": "ad4df0c01af7a4701ba8bb3a1f7ef17ba433c7f8cb954b5655139d851419a567"
+      },
+      {
+        "path": "research/qualification/venomics-source-followthrough-2026-12-12/reviews/v02-v01-independent.json",
+        "bytes": 12471,
+        "sha256": "7c740cfbbde04ee6b2d66de4caeecc82bf21ffc386305230837444193658c77e"
+      },
+      {
+        "path": "research/qualification/venomics-source-followthrough-2026-12-12/reviews/t06-independent.md",
+        "bytes": 6611,
+        "sha256": "19f8dd1e8bae55f7237db1350b8c741cc8e68812fd24f236b424f58a105eb87b"
+      },
+      {
+        "path": "research/qualification/venomics-source-followthrough-2026-12-12/reviews/t06-independent.json",
+        "bytes": 12238,
+        "sha256": "9f8a561346b31fd659d820f3f47cae583a7f6ee185e5f8eea7d2b6a319465045"
+      },
+      {
+        "path": "research/releases/2026-12-12-venomics-source-followthrough/NOTICE.md",
+        "bytes": 2337,
+        "sha256": "32018f75b9b5f26b71e75a7cb55201262f4222d7e63aef8f306c3912e8664afc"
+      },
+      {
+        "path": "research/releases/2026-12-12-venomics-source-followthrough/dataset-card.md",
+        "bytes": 2140,
+        "sha256": "0ca64473c09aa523d8207aacf91689187b777c5b934e288c6b5e786a0919f5e6"
+      }
+    ],
+    "all_metadata_utf8": true,
+    "exact_local_prepare": {
+      "fetch_sources": false,
+      "source_revision": null,
+      "upload_performed": false,
+      "payload_count": 27,
+      "generated_manifest_matches": true,
+      "generated_provenance_object_count": 26,
+      "generated_provenance_sha256": "423268c427222276a9fdf4ebfac0f09de4a3c0f6fffb287e737152f05ca86855",
+      "caveat": "Dry run only; generated provenance has null source revision. Trusted-main upload must bind actual source revision and immutable readback."
+    },
+    "pipeline_registration": {
+      "exact_single_input_added": true,
+      "no_consumer_stages": true,
+      "other_pipeline_configuration_unchanged": true
+    },
+    "selection": {
+      "source_notice_and_card_in_same_release": true,
+      "peer_review_source_linked_only": true,
+      "review_receipt_dependency_cycle_absent": true,
+      "no_replacement_permissions": true,
+      "legacy_source_repository": "https://github.com/edithatogo/rare-omics-atlas",
+      "qualification_source_repository": "https://github.com/edithatogo/rare-venomics"
+    }
+  },
+  "metadata_projection_recheck": {
+    "status": "passed",
+    "original_receipt_sha256": "a799e154bddbf48af57209520b53bd7587bb1d7518b66c1166d96eceb4fafafd",
+    "candidate_sha256": "0df0dc5632edae34e109c337540e017adfb187344be3edf0481a7ab2a561f456",
+    "candidate_bytes": 9147,
+    "removed_provider_body_fields": [
+      {
+        "http_attempt_index": 2,
+        "field": "preview"
+      },
+      {
+        "http_attempt_index": 3,
+        "field": "error_body"
+      },
+      {
+        "http_attempt_index": 5,
+        "field": "error_body"
+      },
+      {
+        "http_attempt_index": 9,
+        "field": "preview"
+      },
+      {
+        "http_attempt_index": 10,
+        "field": "preview"
+      },
+      {
+        "http_attempt_index": 12,
+        "field": "readme"
+      }
+    ],
+    "all_other_original_observations_preserved": true,
+    "added_fields": [
+      "record_type",
+      "projection",
+      "original_receipt_sha256"
+    ],
+    "interpretation": "Explicit derived metadata projection omits copied provider prose/error bodies without altering original source bytes or observed statuses. No new patient or event data selected."
+  },
+  "release_selection_amendment": {
+    "first_manifest_sha256": "86845ecf23ea8d87bd41a76c0e76fa8f98b25b5426c78349b0df8d279c0be6d3",
+    "current_manifest_sha256": "7afcf4e51ff4f2591a49dcb07b459298752ddef82379b7586b33149c58818f16",
+    "changed_declared_object": "v01/bounded-recovery.json only",
+    "reason": "Removed unnecessary copied provider README prose and explicitly identified the source-metadata projection. Original source bytes/statuses are preserved.",
+    "recheck": "All 25 current objects reverified and prepare rerun after this amendment."
+  },
+  "workbook_structure": {
+    "file_sha256": "ab7c3d37969e017cc07fd8d3941327442dae3d918d59f484752129fbd6ff86c9",
+    "zip_members": 37,
+    "crc_error": null,
+    "worksheets": [
+      {
+        "name": "Figure 2",
+        "state": "visible"
+      },
+      {
+        "name": "Figure 3",
+        "state": "visible"
+      },
+      {
+        "name": "Figure 4",
+        "state": "visible"
+      },
+      {
+        "name": "Figure 5",
+        "state": "visible"
+      },
+      {
+        "name": "Figure 6",
+        "state": "visible"
+      },
+      {
+        "name": "Supplementary Fig 2",
+        "state": "visible"
+      },
+      {
+        "name": "Supplementary Fig.3",
+        "state": "visible"
+      },
+      {
+        "name": "Supplementary Fig. 4",
+        "state": "visible"
+      },
+      {
+        "name": "Supplementary Fig. 6",
+        "state": "visible"
+      },
+      {
+        "name": "Supplementary Fig.7",
+        "state": "visible"
+      },
+      {
+        "name": "Supplementary Fig.8",
+        "state": "visible"
+      },
+      {
+        "name": "Supplementary Fig.9",
+        "state": "visible"
+      }
+    ],
+    "formula_count": 0,
+    "active_or_external_members": []
+  },
+  "rights_and_disclosure": {
+    "article_doi": "10.1038/s41467-024-54684-2",
+    "original_article_xml": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11599746.1/PMC11599746.1.xml",
+      "sha256": "af75fc1396790a0ff85ee891b1c30b2ca89d66445a22a56e79d22744c2548d37",
+      "bytes": 290962
+    },
+    "basis": "Inspected original PMC article licence explicitly provides CC BY 4.0 and the original third-party credit-line qualifications. Original files and attribution are preserved unchanged.",
+    "biorender": {
+      "observed_credit_ids": [
+        "g57p989",
+        "x44j225"
+      ],
+      "preserved_unchanged": true,
+      "official_reuse_guidance": [
+        "https://help.biorender.com/hc/en-gb/articles/29469723801117-Attributing-CC-BY-licensed-BioRender-figures",
+        "https://help.biorender.com/hc/en-gb/articles/17605511350685-How-to-cite-your-BioRender-figure",
+        "https://help.biorender.com/hc/en-gb/articles/21283116932765-CC-BY-publishing-and-reader-permissions"
+      ],
+      "review_date": "2026-12-12",
+      "interpretation": "Whole published CC BY figures may be redistributed with their attribution; this release neither extracts icons nor asserts separate third-party adaptation rights.",
+      "limit": "Individual figure permission landing pages could not be retrieved. No separately inspected licence from those pages is claimed; the complete article/supplement credit lines and bounded official reuse guidance support unchanged preservation."
+    },
+    "person_level_status": "The Source Data workbook contains original public individual measurement values and source labels. This review does not call it anonymised aggregate data, create correspondence, infer participant sex or publish a new person-labelled derivative.",
+    "excluded_material": "MOESM3 transparent peer review remains source-linked; restricted raw CyTOF FCS is not selected. Public RNA/supplement rights do not authorize access to restricted CyTOF data.",
+    "metadata_scope": "All selected metadata bytes were hash/size checked. The source and scientific reviewers retain responsibility for their detailed V01/V02/T06 source findings; full candidate native/privacy gates remain separate."
+  },
+  "findings": [
+    {
+      "id": "PUB-01",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "The source allowlist delta leaves transport and integrity behavior intact.",
+      "evidence": [
+        "independent-checks.json",
+        "current-summary.json",
+        "tools/hf-release/publisher.py",
+        "tools/hf-release/pipeline.py"
+      ],
+      "observation": "The candidate prepends exactly three complete PMC source URLs and retains every previous tuple entry in order. After normalizing this one assignment, the entire publisher AST equals the baseline AST. Pipeline executable bytes equal baseline. Operational verification changes only the current publisher hash; the historical baseline hash is unchanged.",
+      "interpretation": "No new URL family, redirect, authentication, retry, overwrite or checksum behavior is introduced.",
+      "recommended_action": "Accept only these exact source bytes and maintain current-source hash binding.",
+      "status": "resolved"
+    },
+    {
+      "id": "SAST-01",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "OpenGrep SHA1 finding in verify_file represents insecure content verification.",
+      "evidence": [
+        "df06b0c83f905d05b5c6e3dd406530b8a4cd51a094c49f563d49af902b11c613",
+        "baseline-current-comparison.json",
+        "independent-checks.json"
+      ],
+      "observation": "The call constructs Git blob identity with the required blob header and usedforsecurity=False. The same function independently enforces exact size and complete SHA256, and provider MD5 when declared. The positive control matches git hash-object; four altered integrity fields are rejected.",
+      "interpretation": "The cryptographic-security warning is not applicable to this format-compatibility SHA1 use. Changing it to SHA256 would produce an invalid Git object identity.",
+      "recommended_action": "Independently dispose only the exact observed finding and current publisher hash; preserve scanner rules and severity.",
+      "status": "not_applicable"
+    },
+    {
+      "id": "SAST-02",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "OpenGrep SHA1 finding in bytes_payload replaces secure generated-payload integrity.",
+      "evidence": [
+        "431d26f14cbf03b26e08e897c8956e1261aa35de6c8cbcc4fa7796fad9e2cff2",
+        "baseline-current-comparison.json",
+        "tools/hf-release/publisher.py"
+      ],
+      "observation": "bytes_payload computes full SHA256 as the content digest and SHA1 over the Git blob header plus bytes solely as the Git identity. The function is unchanged from the reviewed baseline.",
+      "interpretation": "The warning is not applicable to this format-required compatibility identity.",
+      "recommended_action": "Bind the second exact finding to the same independently reviewed candidate. Do not suppress other SHA1 uses.",
+      "status": "not_applicable"
+    },
+    {
+      "id": "REG-01",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "The original negative-URL regressions remain valid after adding sources.",
+      "evidence": [
+        "publisher-regressions-initial-failed.log",
+        "publisher-regressions-corrected.log",
+        "independent-checks.json"
+      ],
+      "observation": "The first candidate run actually failed two of 124 tests: index-based negative fixtures became unchanged allowed URLs after the prepend. The author replaced the intended old GEO/MDPI negative cases with explicit literals. Independent AST evaluation confirms the five-case rejected tuple is exactly equal to the baseline tuple. The corrected full suite passed all 124 tests.",
+      "interpretation": "This was a real regression in test fixture construction, repaired without dropping a negative case or changing production acceptance.",
+      "recommended_action": "Retain both failed and corrected outcomes; retain the added exact supplement-neighbor tests.",
+      "status": "resolved"
+    },
+    {
+      "id": "SRC-01",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "The release preserves only the reviewed original supplements and bounded metadata.",
+      "evidence": [
+        "manifest-review.json",
+        "workbook-structure.json",
+        "research/releases/2026-12-12-venomics-source-followthrough/NOTICE.md"
+      ],
+      "observation": "All three complete original byte streams match declared SHA256, size and provider MD5. The source cache matches those originals and is ignored and untracked. All 22 metadata files match their exact manifest hashes. Local prepare produces 27 payloads: 25 declared objects, manifest and generated provenance. MOESM3 is not selected.",
+      "interpretation": "The exact release selection is suitable for the existing trusted publication route after mandatory delivery gates. This is preservation of an original public person-level source, not anonymisation.",
+      "recommended_action": "Preserve attribution, explicit person-level status, whole-figure BioRender credits and restricted-data distinctions through publication and immutable receiving checks.",
+      "status": "resolved"
+    },
+    {
+      "id": "PROV-01",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Source-repository labels identify the current venomics qualification without rewriting established publisher semantics.",
+      "evidence": [
+        "manifest-review.json",
+        "tools/hf-release/publisher.py"
+      ],
+      "observation": "The existing publisher still emits the legacy rare-omics-atlas source_repository label. The new manifest separately records qualification_source_repository as rare-venomics. The dry-run source revision is null, as no committed upload was attempted.",
+      "interpretation": "These labels must not be represented as a fresh validation of a legacy URL or as an upload receipt. The exact source file hashes and later real trusted-main revision are the candidate bindings.",
+      "recommended_action": "Keep the legacy-label limitation explicit and require actual source revision plus immutable readback for delivery.",
+      "status": "resolved"
+    },
+    {
+      "id": "GATE-01",
+      "role_id": "R06",
+      "severity": "blocking",
+      "claim_or_check": "Code/source review alone establishes candidate integration and publication.",
+      "evidence": [
+        "current-summary.json",
+        "manifest-review.json"
+      ],
+      "observation": "The raw primary scanner exits 1 for two observed warnings. The exact reviewed-finding registry and real PR/issue review anchor still require integration. This reviewer has not observed this candidate native-hook commit, final staged central-health pass, receiving-main gates or new remote publication.",
+      "interpretation": "Acceptance here is limited to reviewed code, exact finding dispositions, rights/disclosure and selected source payload. Required execution and receiving gates remain pending, not passed.",
+      "recommended_action": "Finish the real review reference and registry, installed native hook, full current-candidate Strict and applicable assurance checks, protected integration and immutable remote receiving verification.",
+      "status": "held"
+    },
+    {
+      "id": "SCI-01",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Source preservation admits a new biological or clinical response analysis.",
+      "evidence": [
+        "research/experiments/pipeline.json",
+        "research/releases/2026-12-12-venomics-source-followthrough/dataset-card.md"
+      ],
+      "observation": "The only pipeline configuration addition is the exact input release, with an empty consumer_stages list. Existing source/design holds remain explicit.",
+      "interpretation": "R01-R04 scientific admission, new response fitting, clinical efficacy and replication claims are outside this engineering/source-preservation review.",
+      "recommended_action": "Retain separate scientific source/method admission and all existing parent-track holds.",
+      "status": "not_applicable"
+    }
+  ],
+  "adversarial_findings": [
+    {
+      "id": "A-01",
+      "challenge": "Could a tuple prepend silently weaken URL guards or invalidate negative tests?",
+      "result": "It exposed two real fixture failures. Exact original negative cases were restored and independently shown unchanged; 46 additional mutated URLs/unselected source were rejected.",
+      "disposition": "Resolved by actual repair and rerun."
+    },
+    {
+      "id": "A-02",
+      "challenge": "Could unchanged-looking SHA1 warnings conceal a changed rule or new security use?",
+      "result": "Actual baseline scan recreates both old registry fingerprints. Whole baseline/current finding objects are identical except start/end positions. Entire publisher AST is unchanged except the three URL constants.",
+      "disposition": "Exact findings are not applicable to cryptographic-security use; other warnings remain undisposed."
+    },
+    {
+      "id": "A-03",
+      "challenge": "Could public availability be mistaken for unrestricted new person-level derivatives or third-party icon rights?",
+      "result": "Original bytes are preserved outside Git and the Notice explicitly retains person-level status, CC BY qualifications and whole-figure BioRender credits. MOESM3 and restricted raw CyTOF are unselected.",
+      "disposition": "Accept bounded original-source preservation only."
+    },
+    {
+      "id": "A-04",
+      "challenge": "Could preparation or code review be counted as successful publication?",
+      "result": "prepare used fetch_sources=False and source_revision=None and made no upload. Final native/hosted/source-revision/readback evidence is explicitly pending.",
+      "disposition": "Delivery gate held separately."
+    }
+  ],
+  "strongest_alternative_explanation": "The apparent small source-list change could conceal a generic source expansion, stale security dispositions, weakened integrity checks or publication of a new identifiable derivative. Exact AST equality, baseline/current full-finding comparison, malformed URL/checksum challenges, exact manifest selection and original-byte/Notice review jointly disconfirm that interpretation for this bounded candidate. They cannot establish final hosted execution or scientific validity.",
+  "attempted_falsification": {
+    "actual": [
+      "Full initial and corrected regression suites",
+      "Pinned scanner controls and actual baseline/current scans",
+      "Forty-six hostile or unselected URL variants",
+      "Four corrupted integrity declarations against a valid synthetic file",
+      "Direct original/cached byte equality plus SHA256, size and provider MD5",
+      "All 25 selected source/metadata objects checked and prepare executed",
+      "Exact pipeline JSON comparison after removing the sole new release entry"
+    ],
+    "not_performed": [
+      "No unauthorised source access, reidentification or source mutation",
+      "No live adversarial production upload",
+      "No scientific response fitting, consent re-evaluation or institutional determination",
+      "No final candidate native/hosted/remote receiving claim"
+    ],
+    "reviewer_method_correction": "The first scratch integrity checker used the wrong Payload attribute name, git_blob instead of git_blob_sha1. It was corrected in reviewer-only tooling before the successful integrity check; this was not a production defect."
+  },
+  "decision": {
+    "code_and_exact_dispositions": "accepted",
+    "source_rights_disclosure_and_selection": "accepted_with_recorded_limits",
+    "mandatory_delivery_gate": "held_pending_execution_and_receiving_evidence",
+    "scientific_admission": "not_applicable"
+  },
+  "decision_impact": "The integrator may bind the two exact observed finding identities to the real independent review reference and continue the existing mandatory native/hosted/trusted-publisher route for this exact manifest. This review authorizes no broader source list, new analysis consumer, scientific admission, restricted source acquisition or gate waiver.",
+  "limitations": [
+    "This is one actual independent agent review combining proportional R05/R06 roles, not external human peer review.",
+    "Candidate revision is not yet a committed final source identity; exact reviewed bytes are bound above. Any material source, manifest, Notice or test change requires affected recheck.",
+    "Raw primary scanner exit 1 is retained. Exact registry integration and its anchored review URL remain separate and may not be inferred from these dispositions.",
+    "p/python is the central live registry profile. Immutable engine and workflow pins do not imply that the remote profile is itself immutable.",
+    "Original binary files are checked directly here; a general Git text scanner cannot establish their entire disclosure status. Source-specific rights and disclosure remain explicit.",
+    "Metadata hash verification does not independently reproduce every scientific source conclusion; separate source reviews and their held findings remain authoritative.",
+    "The local prepare uses null source revision and performs no upload. It is not an immutable publication or receiving receipt.",
+    "Legacy rare-omics-atlas provenance labels persist in the unchanged publisher; the manifest records rare-venomics separately as the qualification source.",
+    "R01-R04 clinical/assay/statistical admission is not evaluated by this review. Full candidate native hook, Strict, assurance, protected integration and remote readback were pending when written."
+  ],
+  "evidence": [
+    {
+      "locator": "verification-tools/opengrep-sast/manifest-review-first-candidate.json",
+      "storage": "session verification workspace; essential outcomes embedded in this tracked review",
+      "bytes": 7613,
+      "sha256": "582e871f7dd89302c8bf801b363d0a2c8454e29a7d347922d6e9c1db28471298"
+    },
+    {
+      "locator": "verification-tools/opengrep-sast/projection-review.json",
+      "storage": "session verification workspace; essential outcomes embedded in this tracked review",
+      "bytes": 1046,
+      "sha256": "1dc6bdf28c8e7c11b8d6e1685ab86187c8b570b62848f517840bc936b1dfe522"
+    },
+    {
+      "locator": "verification-tools/opengrep-sast/controls.json",
+      "storage": "session verification workspace; essential outcomes embedded in this tracked review",
+      "bytes": 142,
+      "sha256": "e03cf491bb1247e2fbf71e54b4eaafe430b18a6c5e6f2b3481c55cea2c5ecb7b"
+    },
+    {
+      "locator": "verification-tools/opengrep-sast/current-report.json",
+      "storage": "session verification workspace; essential outcomes embedded in this tracked review",
+      "bytes": 5268,
+      "sha256": "37cf7c4c95f4db368e453f0dd3c6a380e015265a05cb3ae45df7c536f3d97a90"
+    },
+    {
+      "locator": "verification-tools/opengrep-sast/current-diagnostics.txt",
+      "storage": "session verification workspace; essential outcomes embedded in this tracked review",
+      "bytes": 667,
+      "sha256": "4e30e9ab6eea0d42424a3ed79c05ce3682e677c83a6387fac32ae58e55b41f58"
+    },
+    {
+      "locator": "verification-tools/opengrep-sast/current-summary.json",
+      "storage": "session verification workspace; essential outcomes embedded in this tracked review",
+      "bytes": 1879,
+      "sha256": "a41087d766a0180374e191b08bf7cc0e25b7f9a28202ffaead225ea6e90d840b"
+    },
+    {
+      "locator": "verification-tools/opengrep-sast/baseline-report.json",
+      "storage": "session verification workspace; essential outcomes embedded in this tracked review",
+      "bytes": 5268,
+      "sha256": "d63436a4f6e1e1ae76836e2a89b9dd156c30102371cf3773a7fa52daadaab65b"
+    },
+    {
+      "locator": "verification-tools/opengrep-sast/baseline-current-comparison.json",
+      "storage": "session verification workspace; essential outcomes embedded in this tracked review",
+      "bytes": 1627,
+      "sha256": "8c3551d1d612e3a340d4f93422ba9cdac0f416ca7f4808c470ea99152b45c343"
+    },
+    {
+      "locator": "verification-tools/opengrep-sast/publisher-regressions-initial-failed.log",
+      "storage": "session verification workspace; essential outcomes embedded in this tracked review",
+      "bytes": 22454,
+      "sha256": "4d064f62d6b72f0a1c7cf148ecd39673b130969262f57a38a01e25add431bad7"
+    },
+    {
+      "locator": "verification-tools/opengrep-sast/publisher-regressions-corrected.log",
+      "storage": "session verification workspace; essential outcomes embedded in this tracked review",
+      "bytes": 20363,
+      "sha256": "05ed4d8dda9ed8c37036df4bad3e19f71d119ffe1c4dded132668f3cd3ffc743"
+    },
+    {
+      "locator": "verification-tools/opengrep-sast/independent_checks.py",
+      "storage": "session verification workspace; essential outcomes embedded in this tracked review",
+      "bytes": 6267,
+      "sha256": "d38c98d3603d20a9f6e3de17ac2edff7bb64cdbb95cb588460a4a5ed1620f5ba"
+    },
+    {
+      "locator": "verification-tools/opengrep-sast/independent-checks.json",
+      "storage": "session verification workspace; essential outcomes embedded in this tracked review",
+      "bytes": 2357,
+      "sha256": "9c1aa03e1f6f3985ef839a9d83b4b966d632205d307c2aaf33cabe5349e01370"
+    },
+    {
+      "locator": "verification-tools/opengrep-sast/qodana-receipt.json",
+      "storage": "session verification workspace; essential outcomes embedded in this tracked review",
+      "bytes": 940,
+      "sha256": "a1f8afdc9acac0daf531b4a5b30ebea475109858726c50d65f51fdfe6ca542c9"
+    },
+    {
+      "locator": "verification-tools/opengrep-sast/qodana-full-report.json",
+      "storage": "session verification workspace; essential outcomes embedded in this tracked review",
+      "bytes": 19253,
+      "sha256": "ada2e861396127a2759d7238d0283fe8fb78d1c09acbcbe1578f96675a0786db"
+    },
+    {
+      "locator": "verification-tools/opengrep-sast/qodana-full-summary.json",
+      "storage": "session verification workspace; essential outcomes embedded in this tracked review",
+      "bytes": 9962,
+      "sha256": "0d6b1bea1bd6efe3405e8f1fef79d3a40ed614154775c73628099268b577b116"
+    },
+    {
+      "locator": "verification-tools/opengrep-sast/workbook-structure.json",
+      "storage": "session verification workspace; essential outcomes embedded in this tracked review",
+      "bytes": 1057,
+      "sha256": "b6203a990924989d697aac4675226fc60cc554867b7ee8409a7ba2310eb593da"
+    },
+    {
+      "locator": "verification-tools/opengrep-sast/review_manifest.py",
+      "storage": "session verification workspace; essential outcomes embedded in this tracked review",
+      "bytes": 5186,
+      "sha256": "e424442c218618e25b93e265773103b1c690ea1c540a3cde94859ad8aabe5cb2"
+    },
+    {
+      "locator": "verification-tools/opengrep-sast/manifest-review.json",
+      "storage": "session verification workspace; essential outcomes embedded in this tracked review",
+      "bytes": 7612,
+      "sha256": "c5e62001c5ec4548b608f2709b93a103a7432b3d9fa0b775b357467284247a9e"
+    }
+  ]
+}

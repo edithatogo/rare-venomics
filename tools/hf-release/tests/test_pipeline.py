@@ -437,9 +437,11 @@ class TransportTests(unittest.TestCase):
         for url in (
             pub.CPIC_TABLE_PREFIX + "CYP4F2_Diplotype_Phenotype_Table.xlsx",
             pub.CPIC_WORKBOOK_SOURCES[0].replace("2026-10-26", "2026-10-27"),
-            pub.REVIEWED_DATA_SOURCES[0].replace("GSE126575", "GSE126576"),
-            pub.REVIEWED_DATA_SOURCES[1].replace("view=brief", "view=full"),
-            pub.REVIEWED_DATA_SOURCES[2] + "/other",
+            "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE126nnn/GSE126576/suppl/"
+            "GSE126576_venomseq_25venoms-vs-imr32_counts.csv.gz",
+            "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?"
+            "acc=GSE126575&targ=gsm&form=text&view=full",
+            "https://www.mdpi.com/article/10.3390/toxins16060276/s1/other",
         ):
             with self.subTest(url=url), self.assertRaises(pub.ReleaseError):
                 pub.validate_external_source(url)

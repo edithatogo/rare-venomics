@@ -40,3 +40,12 @@ maps five individually named reference snakes and their nested technical assays,
 and clarifies Morbakka pools and Chironex source reuse. The newly acquired Comet
 search files are not an accepted protein-abundance matrix. These five animals
 do not add clinical pairs to the existing pilot.
+
+## Exact-version follow-through, 12 December 2026
+
+Archived and current Morbakka GenBank versions are both received. The named
+chromosome is 2,083 bp in both versions while the article says 702 bp; sequence
+digests differ, and source specimen/date context remains unresolved. Re-received
+PXD043541 inventory still supplies no accepted quantitative abundance export.
+Read [the exact source qualification](../../../research/qualification/venomics-source-followthrough-2026-12-12/v02/README.md).
+This adds source metadata, with no new animal comparison or functional claim.

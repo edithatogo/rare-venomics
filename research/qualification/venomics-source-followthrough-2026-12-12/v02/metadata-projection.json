@@ -1,0 +1,126 @@
+{
+  "inputs": {
+    "morbakka-article.xml": {
+      "bytes": 63636,
+      "sha256": "0a271143e128c75d351d862dd0280ddff501f3de5fee5f7a81e580d6a5197dca"
+    },
+    "morbakka-current-versions.gb": {
+      "bytes": 13533,
+      "sha256": "ca39176bfff9953a6ce5760ca560b51030c3e0b8e87f2be6876d1bca254e51fe"
+    },
+    "morbakka-historical-versions.gb": {
+      "bytes": 13531,
+      "sha256": "1074b2c3bd4de4e9b84664ec9eede1608428136b84710696e10fc2d4026336e8"
+    },
+    "morbakka-prior-current.gb": {
+      "bytes": 48404,
+      "sha256": "9b4a0c25aca59334f65aa9d032dac6aaa5dd539e6332264280ad5ab8e3cd3910"
+    },
+    "pride-files-corrected.json": {
+      "bytes": 72163,
+      "sha256": "efe9dc937fef5705ff985afbf4330628ed197f20194050b1a4b79e60fbcb1b90"
+    }
+  },
+  "morbakka": {
+    "article_doi": "10.1080/23802359.2026.2657115",
+    "article_table1_length_bp": {
+      "Chr1": 3248,
+      "Chr2": 1021,
+      "Chr3": 2689,
+      "Chr4": 1753,
+      "Chr5": 1837,
+      "Chr6": 3790,
+      "Chr7": 1568,
+      "Chr8": 702
+    },
+    "article_table1_total_bp": 16608,
+    "current_chr8_matches_article_length": false,
+    "historical_chr8_matches_article_length": false,
+    "version_pairs": [
+      {
+        "accession": "PV987723",
+        "current": {
+          "chromosome": "2",
+          "collection_date": "22-Mar-2023",
+          "definition": "Morbakka virulenta chromosome 2 mitochondrion, complete sequence.",
+          "length_bp": 1021,
+          "sequence_sha256_lowercase_bases": "ba5f2111dc6b20489961cc3234d72de0d4bbed679c200144a512e4fc660bb18b",
+          "specimen_voucher": "MJU-CUB-MVDNA",
+          "version": "PV987723.2"
+        },
+        "current_matches_prior_projection": true,
+        "historical": {
+          "chromosome": "2",
+          "collection_date": "22-Mar-2023",
+          "definition": "Morbakka virulenta chromosome 2 mitochondrion, complete sequence.",
+          "length_bp": 1021,
+          "sequence_sha256_lowercase_bases": "b298e93c6c76bbba44f292851b69bcb2b1ca22f8b99c831da55ac2944ccac384",
+          "specimen_voucher": "MJU-CUB-MVDNA",
+          "version": "PV987723.1"
+        },
+        "length_unchanged": true,
+        "sequence_hash_unchanged": false
+      },
+      {
+        "accession": "PV987728",
+        "current": {
+          "chromosome": "7",
+          "collection_date": "22-Mar-2023",
+          "definition": "Morbakka virulenta chromosome 7 mitochondrion, partial sequence.",
+          "length_bp": 1568,
+          "sequence_sha256_lowercase_bases": "552da0028d52737e97e35251ba8ae0c09567282794e1370ad87e2e5eb1f40d34",
+          "specimen_voucher": "MJU-CUB-MVDNA",
+          "version": "PV987728.2"
+        },
+        "current_matches_prior_projection": true,
+        "historical": {
+          "chromosome": "7",
+          "collection_date": "22-Mar-2023",
+          "definition": "Morbakka virulenta chromosome 7 mitochondrion, complete sequence.",
+          "length_bp": 1568,
+          "sequence_sha256_lowercase_bases": "0a1aa6293b0b45db51eae1c916bb9094096ccaff092a8772631d1e39f91ac80c",
+          "specimen_voucher": "MJU-CUB-MVDNA",
+          "version": "PV987728.1"
+        },
+        "length_unchanged": true,
+        "sequence_hash_unchanged": false
+      },
+      {
+        "accession": "PV987729",
+        "current": {
+          "chromosome": "8",
+          "collection_date": "22-Mar-2023",
+          "definition": "Morbakka virulenta chromosome 8 mitochondrion, complete sequence.",
+          "length_bp": 2083,
+          "sequence_sha256_lowercase_bases": "bab787e019da1bbd7748b2eaa8bb2680a2b9e5dffe522df97d08d7fe6c4ab15d",
+          "specimen_voucher": "MJU-CUB-MVDNA",
+          "version": "PV987729.2"
+        },
+        "current_matches_prior_projection": true,
+        "historical": {
+          "chromosome": "8",
+          "collection_date": "22-Mar-2023",
+          "definition": "Morbakka virulenta chromosome 8 mitochondrion, complete sequence.",
+          "length_bp": 2083,
+          "sequence_sha256_lowercase_bases": "0a27a13071c00f2247bbb5cec6be9b5404b0addb2b7dc2e446868f36b6d1d182",
+          "specimen_voucher": "MJU-CUB-MVDNA",
+          "version": "PV987729.1"
+        },
+        "length_unchanged": true,
+        "sequence_hash_unchanged": false
+      }
+    ]
+  },
+  "pride": {
+    "accession": "PXD043541",
+    "categories": {
+      "FASTA": 1,
+      "RAW": 30,
+      "SEARCH": 30
+    },
+    "files": 61,
+    "identical_to_previous_response_sha256": "efe9dc937fef5705ff985afbf4330628ed197f20194050b1a4b79e60fbcb1b90"
+  },
+  "record_type": "derived_source_identity_projection_not_original_response_bytes",
+  "schema_version": 1
+}
