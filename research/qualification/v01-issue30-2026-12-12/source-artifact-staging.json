@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "record_type": "exact_provider_artifact_staging",
+  "cause": "Default text diff whitespace checking reported the unchanged provider metadata CRLF and original conversion README trailing space. Normalizing either would invalidate the source-byte identity.",
+  "repair": "Two exact provider artifact paths retain -text and add -diff; all code and other documentation whitespace checks remain unchanged. Source companions remain readable as raw files and are bound by exact byte/hash checks.",
+  "scope": "Only the two pinned original archive metadata companions; no generic pattern or source-code exclusion.",
+  "files": [
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/original-accompanying-metadata.txt",
+      "bytes": 119,
+      "sha256": "a4511905140972a8b2b57d32836b42107b93eba9e09a86c2116aa61db2592fe6",
+      "staged_bytes_identical": true,
+      "crlf_sequences": 2,
+      "trailing_space_present": false
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/original-conversion-readme.txt",
+      "bytes": 136,
+      "sha256": "fc43a2a211819ba5a7385d6f62efb972894a19050cb24a38c980e327e6202099",
+      "staged_bytes_identical": true,
+      "crlf_sequences": 0,
+      "trailing_space_present": true
+    }
+  ],
+  "staged_diff_check_exit_code": 0,
+  "clinical_admission": false,
+  "full_qualification": false
+}

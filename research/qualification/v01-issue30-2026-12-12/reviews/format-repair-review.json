@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "review_id": "V01-ISSUE30-FORMAT-REPAIR-INDEPENDENT-20261212",
+  "reviewer": "v01_acceptance_audit",
+  "created_at_utc": "2026-12-12T13:01:38.165683+00:00",
+  "scope": "Narrow post-CI formatting repair only; no source data execution or test suite rerun.",
+  "amendment": {
+    "path": "research/qualification/v01-issue30-2026-12-12/markdown-formatting-amendment.json",
+    "bytes": 3063,
+    "sha256": "80e1ef021979eecbfdca3a238e9167c9d6579afa947393dc3400ce170bce8c39"
+  },
+  "failed_observation_preserved": {
+    "head": "fff6d4d5d1bdef42bfcf4711e29723a0efcad47c",
+    "run": "https://github.com/edithatogo/rare-venomics/actions/runs/48976665990/job/150639605613",
+    "basis": "Existing root-observed CI failure bound by the unchanged amendment; no new CI outcome asserted."
+  },
+  "changes_independently_verified": [
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/reviews/initial-docs-review.md",
+      "original_preserved": "research/qualification/v01-issue30-2026-12-12/reviews/format-originals/initial-docs-review.md.txt",
+      "before_bytes": 1417,
+      "before_sha256": "3fcac181e40f18619e11889d50ea939afd3279e6df12363255ebed5d37db8210",
+      "after_bytes": 1417,
+      "after_sha256": "215eb5e96f1322dd2d4e04d9ed35f74e7f5c9d424786ed0baddb3655c1a52793",
+      "preserved_original_matches_pre_repair_index": true,
+      "whitespace_token_sequence_unchanged": true,
+      "longest_repaired_line_characters": 79
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/reviews/final-docs-review.md",
+      "original_preserved": "research/qualification/v01-issue30-2026-12-12/reviews/format-originals/final-docs-review.md.txt",
+      "before_bytes": 1805,
+      "before_sha256": "95a5fecb65957a7816e182989b99b8b805d87444e76b982640842625c265d8aa",
+      "after_bytes": 1805,
+      "after_sha256": "557efbaf0c1c2c5777553cf5061aa78aa7367a2c93ff06f3b791d4a78a77a044",
+      "preserved_original_matches_pre_repair_index": true,
+      "whitespace_token_sequence_unchanged": true,
+      "longest_repaired_line_characters": 79
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/reviews/serial-reconciliation-review.md",
+      "original_preserved": "research/qualification/v01-issue30-2026-12-12/reviews/format-originals/serial-reconciliation-review.md.txt",
+      "before_bytes": 2094,
+      "before_sha256": "6eb420b4e1aa9c18b6b1c9ba9d81dac059796528bcd503febc0066adc07db78a",
+      "after_bytes": 2094,
+      "after_sha256": "00b24c3a8714b22c32b173598552a21a466ed5e6df62b55c5d3afdf9c70cef23",
+      "preserved_original_matches_pre_repair_index": true,
+      "whitespace_token_sequence_unchanged": true,
+      "longest_repaired_line_characters": 79
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/reviews/receiving-amendment-review.md",
+      "original_preserved": "research/qualification/v01-issue30-2026-12-12/reviews/format-originals/receiving-amendment-review.md.txt",
+      "before_bytes": 2579,
+      "before_sha256": "947f575308f07927011a1a53fcbf8f0f234b6c00624cc5b37f51b9a82aaf81f2",
+      "after_bytes": 2579,
+      "after_sha256": "37b577a18da6ec8997d7a45d89b3ac02e417511ed7032af670d00c83d29f4b41",
+      "preserved_original_matches_pre_repair_index": true,
+      "whitespace_token_sequence_unchanged": true,
+      "longest_repaired_line_characters": 79
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/README.md",
+      "original_preserved": "research/qualification/v01-issue30-2026-12-12/reviews/format-originals/package-README.md.txt",
+      "before_bytes": 7695,
+      "before_sha256": "3b14e7632e784508f36314db3397f942ccfb83ef0d5971e542c686bddabdb87e",
+      "after_bytes": 7730,
+      "after_sha256": "bd13de379cf8ceed0003d8fb64b1bd4ba3983f849e2e1bbadb894a6670c46b24",
+      "preserved_original_matches_pre_repair_index": true,
+      "only_three_labels_and_explicit_expanded_source_sentence_changed": true
+    }
+  ],
+  "machine_reviews_unchanged": [
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/reviews/initial-docs-review.json",
+      "bytes": 5800,
+      "sha256": "ada3f3005d472f73af115068a152bac5e2e73a53637c0f9920858262a059abb2",
+      "unchanged_from_pre_repair_index": true
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/reviews/final-docs-review.json",
+      "bytes": 7177,
+      "sha256": "22a556fd8c8a31da5b4628c115d428d6a4f10562cd1f68069d4f226ce1911ec6",
+      "unchanged_from_pre_repair_index": true
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/reviews/serial-reconciliation-review.json",
+      "bytes": 12809,
+      "sha256": "f70a93189be416b0e6afd5391ecea6983265a38668c7a37fbd79bd52012987da",
+      "unchanged_from_pre_repair_index": true
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/reviews/receiving-amendment-review.json",
+      "bytes": 22766,
+      "sha256": "b3dbdb337368f1149d52b3961b0b01680714074d3a7925f0eaaa0939f9f28341",
+      "unchanged_from_pre_repair_index": true
+    }
+  ],
+  "prior_source_protocol_and_aggregate_bindings_preserved": [
+    {
+      "path": "scripts/v01_source_presence.py",
+      "bytes": 16956,
+      "sha256": "d3c88718c487454fe04a7c49a0de02f782212e0a5d773856e46ce7be8cdf19b7",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/tests/test_v01_source_presence.py",
+      "bytes": 21880,
+      "sha256": "fb199d40815e40be530faa76833a44c3b1418d6fdbabbfe7340d35bf70b7e9fb",
+      "unchanged": true
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/protocol.json",
+      "bytes": 3471,
+      "sha256": "fb9d3087f8cfc87adf2c2dc4e5de60ff722634afada49cd1d73a2958a91bb267",
+      "unchanged": true
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/protocol-method.md",
+      "bytes": 6902,
+      "sha256": "565a7968e5c8c6f0d0500e7d3b294c2616773df7613a54996d060ba0e0b52465",
+      "unchanged": true
+    },
+    {
+      "path": "research/qualification/v01-issue30-2026-12-12/presence-result.json",
+      "bytes": 66230,
+      "sha256": "cd65ad9070739f6721de9694ba88464e04a573bf375de6a437eccb8134224379",
+      "unchanged": true
+    }
+  ],
+  "readme_checks": {
+    "coverage_cells_verified": 52,
+    "all_data_cells_and_denominators_unchanged": true,
+    "three_shortened_column_labels_still_explicitly_refer_to_expanded_source": true,
+    "all_other_readme_text_byte_identical": true,
+    "blanket_lint_suppression_added": false
+  },
+  "operations": {
+    "private_source_data_reexecuted": false,
+    "optional_testing_or_full_suite_rerun": false,
+    "source_attribute_amendment_reaudited": false,
+    "owner_confirmation_reinterpreted": false
+  },
+  "decision": {
+    "format_repair": "accepted",
+    "prior_independent_content_acceptance_preserved": true,
+    "fresh_hosted_current_head_required": true,
+    "repository_receiving_complete": false,
+    "clinical_inference_admitted": false,
+    "issue30_complete": false
+  }
+}

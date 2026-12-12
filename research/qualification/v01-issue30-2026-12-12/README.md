@@ -37,8 +37,9 @@ The following counts are nonblank literals among **all source records** in each
 partition. They are not numbers of patients with the named clinical finding.
 The complete family, including unchanged fields, schema absences and zero
 cells, is retained in the [aggregate result](presence-result.json).
+The shared, added and total columns refer to the expanded extract.
 
-| Exact field | Original (265) | Expanded shared (265) | Expanded additional (816) | Expanded total (1,081) |
+| Exact field | Original (265) | Shared (265) | Added (816) | Total (1,081) |
 | --- | ---: | ---: | ---: | ---: |
 | `EVENT_COMMENTS` | 107 | 106 | 509 | 615 |
 | `PATIENT_COMMENTS` | 76 | 78 | 244 | 322 |

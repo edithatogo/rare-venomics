@@ -6,5 +6,6 @@
 *.pdf -text
 research/releases/2026-12-11-t06-early-vit-originals/metadata/GSE240503-gsm-scientific.txt -text
 research/releases/2026-12-11-t06-early-vit-originals/metadata/GSE240503-series-scientific.txt -text
-research/qualification/v01-issue30-2026-12-12/original-accompanying-metadata.txt -text
-research/qualification/v01-issue30-2026-12-12/original-conversion-readme.txt -text
+# Preserve frozen provider artifacts, including original CRLF and trailing spaces.
+research/qualification/v01-issue30-2026-12-12/original-accompanying-metadata.txt -text -diff
+research/qualification/v01-issue30-2026-12-12/original-conversion-readme.txt -text -diff
