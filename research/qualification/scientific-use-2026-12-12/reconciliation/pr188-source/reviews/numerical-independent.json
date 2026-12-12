@@ -1,0 +1,556 @@
+{
+  "schema_version": 2,
+  "review_id": "PR188-FOLLOWON-NUMERICAL-AND-RETENTION-INDEPENDENT-2026-12-12",
+  "candidate_revision": {
+    "base": "85c2ffd6813320e1e331358db0dfab1ea88cf8bb",
+    "original_pr_head": "32f8d927ab91eeae7eec357f9f0e639be29adfa9",
+    "state": "Uncommitted reviewed subjects; final integrated commit and native/hosted gates are the integrator boundary.",
+    "files": {
+      "scripts/retain_limma_scale_exchange.py": {
+        "bytes": 7935,
+        "sha256": "441b36d8919fd81004283dfa4fd33fc90543eb722f913772344bb035f190e78e"
+      },
+      "scripts/tests/test_retain_limma_scale_exchange.py": {
+        "bytes": 11080,
+        "sha256": "41b0f74e82f96fee4c9d51bf17f2b963b40b743d4832a57ee8f0306511c09fa7"
+      },
+      ".github/workflows/native-method-qualification.yml": {
+        "bytes": 50011,
+        "sha256": "7adc934682bdb05d0b57ac80094675b8d1335dc235223e98b49a2f93f4319eb7"
+      }
+    }
+  },
+  "scope": "Read-only original full-family numerical diagnosis and proportional source review of six-member synthetic exchange retention. No new numerical runtime, tolerance, scientific analysis or admission.",
+  "execution_mode": "Actual separate reviewer context. One independent agent covers R04/R05/R06; no simulated multiple reviewers.",
+  "reviewers": [
+    {
+      "id": "/root/verification_setup",
+      "roles": [
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "independence": "Did not author the retention helper, tests, workflow or producer numerics. Authored separate private reconstruction and challenge programs."
+    }
+  ],
+  "findings": [
+    {
+      "id": "PR188-R1",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "The original complete-family compatibility requirement remains intentional and unmet.",
+      "evidence": [
+        "original receiving JSON",
+        "pinned producer 11c603d and guard 275289c",
+        "original scale receipts"
+      ],
+      "observation": "Both 408966-feature attempts report comparison_observed but all_existing_tolerances_met=false: 761 t failures at n22 and 20 at n18. The original receiving record and guard documentation preserve this OpenBLAS requirement. Guard #10 changes no Rust source or Cargo bytes.",
+      "interpretation": "Merged upstream dependencies and successful diagnostic execution do not clear this distinct compatibility requirement. The historical oracle is not an obsolete comparator that may silently be replaced.",
+      "recommended_action": "Preserve every original failure and the same complete family, runtime and all 12 comparison rules. Any canonical-profile challenge remains a separate prospective investigation.",
+      "status": "held"
+    },
+    {
+      "id": "PR188-R2",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Near-zero t discrepancy and strongest competing explanations.",
+      "evidence": [
+        "retained-audit.json",
+        "implicit-se-diagnostic.json",
+        "four verified original ZIPs"
+      ],
+      "observation": "The unchanged comparator reproduces all 781 retained failures. Independent exact FWL projection of all 817932 feature rows finds 768 and 20 zero case contrasts; every failed row is among them and has all observations. Controlled BLAS profiles alter 759/780 and 26/34 selected coefficient bit patterns. Serialized estimate/t pairs imply much smaller SE differences, at most 9.13e-13 and 1.24e-13 relative.",
+      "interpretation": "Floating-point QR/BLAS evaluation order near exact-zero numerators is strongly supported. Missingness, rank loss, changed inputs or a dominant empirical-Bayes/BH error do not explain the observed pattern. The exact internal primitive and every original CPU dispatch are not established.",
+      "recommended_action": "Retain the numerical hold. Do not snap estimates to zero, add an absolute floor, filter these rows or infer a portable producer fix from this diagnosis.",
+      "status": "held"
+    },
+    {
+      "id": "PR188-R3",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Historical complete output tables are absent.",
+      "evidence": [
+        "original scale ZIP member inventories",
+        "six recovered input identities",
+        "new fixed retention member list"
+      ],
+      "observation": "All six original input CSVs were independently reconstructed with exact historical hashes. Original full oracle.csv, estimates.csv and metadata.json bytes are not present in the eight-member scale artifacts; hashes and retained failures are available.",
+      "interpretation": "The remaining 11 passing-field totals are actual source-bound receipts, not a fresh independent complete-output comparison. The new helper repairs future retention but cannot recreate lost historical floating-point outputs.",
+      "recommended_action": "Receive the next authorized unchanged-runtime workflow artifacts, check all six full files and repeat all 12 comparisons without replacing the old observations.",
+      "status": "held"
+    },
+    {
+      "id": "PR188-R4",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Bounded full-exchange retention and partial-copy accounting.",
+      "evidence": [
+        "exact three candidate subjects",
+        "retention-independent-execution.json",
+        "independent-large-input-readback.json"
+      ],
+      "observation": "All 13 author controls pass on Python 3.15.2. Seven independent artifact challenges pass. A growth interruption retains six bytes under a seven-byte total and rejects later two-byte files; a read interruption retains a two-byte prefix plus two later two-byte members. Every actual partial ZIP member has its own hash/size and consumes the total budget. Actual large-input ZIP readback matches all six reconstructed input hashes and remains explicitly incomplete for the three missing outputs.",
+      "interpretation": "The integrator-reported preliminary partial-copy undercount is repaired in the frozen source. Fixed safe member names, 512 MiB per file, 1 GiB total, streaming, CRC readback, changed-source/incomplete states and refusal to overwrite prior attempts are adequate for the reviewed synthetic exchange.",
+      "recommended_action": "Accept this source retention repair only. Require actual hosted receiving before claiming the next full exchange was retained.",
+      "status": "resolved"
+    },
+    {
+      "id": "PR188-R5",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Retention does not modify numerical semantics or admission.",
+      "evidence": [
+        "independent-source-preservation.json",
+        "frozen workflow",
+        "seven independent artifact challenges"
+      ],
+      "observation": "Seven contract/receiving/comparator/oracle/diagnostic files equal the original PR head byte for byte. The original scale job is text-identical after removal of only the new retention step, upload compression setting and three inherited action-comment space changes. All challenged original receipt.json files remain unchanged; the retention manifest keeps numerical_acceptance_inferred, scientific_admission and production_accepted false.",
+      "interpretation": "The new always-run step and uncompressed outer upload improve evidence availability. They do not alter the historical 761/20 failures, thresholds, producer pin or original reference image.",
+      "recommended_action": "Keep retention completeness and numerical compatibility as separate decisions. Complete native and hosted source gates on the final integrated candidate.",
+      "status": "resolved"
+    }
+  ],
+  "decision": {
+    "exact_retention_source_repair_accepted": true,
+    "original_full_family_numerical_compatibility_accepted": false,
+    "numerical_fix_established": false,
+    "historical_failure_counts_preserved": {
+      "22": 761,
+      "18": 20
+    },
+    "new_complete_hosted_exchange_received": false,
+    "canonical_profile_prospective_only": true,
+    "scientific_admission": false,
+    "production_accepted": false,
+    "final_integrated_native_and_hosted_receiving": "pending integrator verification"
+  },
+  "evidence": {
+    "original_artifacts": {
+      "pr188-scale22": {
+        "zip_bytes": 30038,
+        "sha256": "1142da42285f1a84955e292856efc9b7f32d5cedd3889b7cdb0a521bd1451f8f",
+        "members": 8,
+        "CRC_unique_safe_members_and_extracted_bytes_verified": true
+      },
+      "pr188-scale18": {
+        "zip_bytes": 5214,
+        "sha256": "8472622024fa00c38c66a6de0100879309a8e402d1cc6261a166a66bef432371",
+        "members": 8,
+        "CRC_unique_safe_members_and_extracted_bytes_verified": true
+      },
+      "pr188-blas22": {
+        "zip_bytes": 124474,
+        "sha256": "feacb56ced2fa7b0021b04c721dd2f658dbefe3be2ad8d2c067af9abcfe81d4b",
+        "members": 30,
+        "CRC_unique_safe_members_and_extracted_bytes_verified": true
+      },
+      "pr188-blas18": {
+        "zip_bytes": 17599,
+        "sha256": "ebe028699f80171c3e9491f1b6a7e604c27a2d4ea617a6799c2d7cbc9ca2ba10",
+        "members": 30,
+        "CRC_unique_safe_members_and_extracted_bytes_verified": true
+      }
+    },
+    "artifact_ids": {
+      "pr188-scale22": 16314663577,
+      "pr188-scale18": 16313389968,
+      "pr188-blas22": 16315790647,
+      "pr188-blas18": 16313174120
+    },
+    "original_scale_source_revision": "5f2c267088314a814512781eea532f026090e0d8",
+    "producer_revision": "11c603d61bf3ee581f8c0dffd83d0fec4ff3088a",
+    "runtime_guard_revision": "275289c30e3f86c8504bc1bb8a7f6c1424c4ca84",
+    "original_observed_runtime": "R 4.5.2; limma 3.66.0; OpenBLAS 0.3.26; one thread",
+    "families": {
+      "22": {
+        "scale_receipt_sha256": "8df42aaab1505aa40a442f2660d072a8c5d413d9d00f93eba5114fe1f1f6afb9",
+        "failure_file_sha256": "18e85f4c6329d48d29b71127e24fc55f23378404f465f00868d49270278b09f7",
+        "complete_feature_family": 408966,
+        "full_receipt_numeric_fields": 4907592,
+        "retained_t_failures_replayed": 761,
+        "remaining_eleven_fields_failed_per_full_receipt": 0,
+        "exact_fwl_case_zero_count_entire_family": 768,
+        "failed_rows_exact_zero_reproduced": 761,
+        "nonfailed_exact_zero_rows": 7,
+        "missing_pattern_failures": 0,
+        "failure_abs_t_difference": {
+          "min": 6.394723675157639e-18,
+          "median": 4.0977716285431435e-16,
+          "max": 4.244972074749527e-15
+        },
+        "failure_relative_t_difference_nonzero_reference": {
+          "min": 0.005806942093177314,
+          "median": 0.7935812461551294,
+          "max": 163.6472917876621
+        },
+        "reference_zero_failures": 3,
+        "rust_zero_failures": 38,
+        "opposite_sign_failures": 158,
+        "recovered_input_files": {
+          "input_log2.csv": {
+            "bytes": 87342354,
+            "sha256": "7abdf6cdc5e626892ee57f5f510325d27450d2efa6eeb00c31b1d381a699ba02",
+            "retained_sha256": "7abdf6cdc5e626892ee57f5f510325d27450d2efa6eeb00c31b1d381a699ba02",
+            "identical": true
+          },
+          "design.csv": {
+            "bytes": 723,
+            "sha256": "0a03ed7f1918fdb73a8f80d973da3db9b43fea3c93e8e78cd5408efbcdef4789",
+            "retained_sha256": "0a03ed7f1918fdb73a8f80d973da3db9b43fea3c93e8e78cd5408efbcdef4789",
+            "identical": true
+          },
+          "contrasts.csv": {
+            "bytes": 84,
+            "sha256": "4762e8c89ead5ca5d1820345efbef9ffe929614e41f0c39218e2f2af5de3b371",
+            "retained_sha256": "4762e8c89ead5ca5d1820345efbef9ffe929614e41f0c39218e2f2af5de3b371",
+            "identical": true
+          }
+        },
+        "blas_selected_rows": 780,
+        "blas_changed_coefficient_bits": 759,
+        "original_full_outputs_hashes_only": {
+          "oracle.csv": "a825b2946e24a9b8a696f91248be9e21a84518f2e0bbe3f5c5a9a9e587f7da81",
+          "estimates.csv": "3e9a7c6d91decfd357247109b7878093b67550147dfcabd7b5490290aefa7f95",
+          "metadata.json": "0c56607aba956769a5593e9c8233f927385475fb8c2adade9d568a9ee3793f67"
+        }
+      },
+      "18": {
+        "scale_receipt_sha256": "97ed8c2ab88f1099fb4c2063a33e43257ae1daa19a14c7452daa78e751ff3521",
+        "failure_file_sha256": "d0a61869100f7ea9772bf7dc22892cdb8bc2f4eb28e06c0c1d61351271732899",
+        "complete_feature_family": 408966,
+        "full_receipt_numeric_fields": 4907592,
+        "retained_t_failures_replayed": 20,
+        "remaining_eleven_fields_failed_per_full_receipt": 0,
+        "exact_fwl_case_zero_count_entire_family": 20,
+        "failed_rows_exact_zero_reproduced": 20,
+        "nonfailed_exact_zero_rows": 0,
+        "missing_pattern_failures": 0,
+        "failure_abs_t_difference": {
+          "min": 7.436259638480096e-17,
+          "median": 3.71812981924337e-16,
+          "max": 8.179885602337731e-16
+        },
+        "failure_relative_t_difference_nonzero_reference": {
+          "min": 0.10000000000010797,
+          "median": 0.6388888888889317,
+          "max": 10.999999999998563
+        },
+        "reference_zero_failures": 0,
+        "rust_zero_failures": 0,
+        "opposite_sign_failures": 4,
+        "recovered_input_files": {
+          "input_log2.csv": {
+            "bytes": 73067869,
+            "sha256": "66eea7fcf0bcd29d740aedf84ae9e4a08bc7c2020d547ef3fbe7b72f2883de68",
+            "retained_sha256": "66eea7fcf0bcd29d740aedf84ae9e4a08bc7c2020d547ef3fbe7b72f2883de68",
+            "identical": true
+          },
+          "design.csv": {
+            "bytes": 559,
+            "sha256": "d12dc73348636d0ce96989db180b22778b336c06b0f1e4bd195704bb7c2c2361",
+            "retained_sha256": "d12dc73348636d0ce96989db180b22778b336c06b0f1e4bd195704bb7c2c2361",
+            "identical": true
+          },
+          "contrasts.csv": {
+            "bytes": 74,
+            "sha256": "e15a02334fcee5a6daaa35f1d63acd4078c6a45e4905cbcf46220f9861b40c82",
+            "retained_sha256": "e15a02334fcee5a6daaa35f1d63acd4078c6a45e4905cbcf46220f9861b40c82",
+            "identical": true
+          }
+        },
+        "blas_selected_rows": 34,
+        "blas_changed_coefficient_bits": 26,
+        "original_full_outputs_hashes_only": {
+          "oracle.csv": "54a0fb2ddabf0dc41da09b646e0037a12bda495a99268d1279cbd494d563f11a",
+          "estimates.csv": "d65fe344dade99b45fbd170903680f0ee38b372cf80a8270594cc4e488bb4a83",
+          "metadata.json": "af32e011cb6a9d9ac77a7346e1637c03cb2671389ff605c4b13654565a53806d"
+        }
+      }
+    },
+    "private_record_locator": "follow-on-188-evidence/numerical-review/ in the retained task workspace; these are original review evidence, not portable hosted run claims",
+    "private_records": {
+      "independent-numerical-review.json": {
+        "bytes": 15889,
+        "sha256": "81326a49785f58bb928553f20803464000608f9c3e3870d8c19e47f8765e64e8"
+      },
+      "retained-audit.json": {
+        "bytes": 7195,
+        "sha256": "a0c85c65bf6502bdd01944f894319b1dba37fb5bdf379dd6cf08cd15aa1998c9"
+      },
+      "audit_retained.py": {
+        "bytes": 12798,
+        "sha256": "84cc651150e29c94b4e09a6532f655b096c76c1a90e83b9bdcbe068d6a98c30b"
+      },
+      "artifact-verification.json": {
+        "bytes": 863,
+        "sha256": "89ca4e356d6bbdc8ff9cf24cc05537fc3420938a45b424b5fe333f1d9e5fd6a6"
+      },
+      "implicit-se-diagnostic.json": {
+        "bytes": 686,
+        "sha256": "72b205d8e56e07fe72b6f77d753f0df85d0e3fc9fad29f4a6b7064aefc5c0a4e"
+      },
+      "review_retention.py": {
+        "bytes": 8689,
+        "sha256": "7aff6e2ded4630e7376853adf8760ef2ea5f0f39cea9afe3d46c2cd58cb888a1"
+      },
+      "retention-independent-execution.json": {
+        "bytes": 2993,
+        "sha256": "5b77e058dff22d10dd872aaf797c90bc5aef5013087174db3cefaa38b99ed144"
+      },
+      "independent-source-preservation.json": {
+        "bytes": 2255,
+        "sha256": "d200151f4acb8eb091f6c6ddfb8f816dc3aecc5a8b562c190c2b4009a29edb00"
+      },
+      "independent-large-input-readback.json": {
+        "bytes": 3892,
+        "sha256": "11363b44fdf42575c122cccf7c8a06588ac2897b8abefb228596acab5265469c"
+      }
+    },
+    "source_preservation": {
+      "reviewer": "/root/verification_setup",
+      "original_pr_revision": "32f8d927ab91eeae7eec357f9f0e639be29adfa9",
+      "independent_exact_job_comparison_after_only_documented_retention_additions_and_comment_spacing": true,
+      "comparison_note": "Initial strict textual equality was false solely for three existing action-version comment-space changes; reviewed diff contains no other difference after removing the new retention step and upload compression setting.",
+      "action_version_comments_with_one_added_space": 3,
+      "original_job_bytes": 9324,
+      "original_job_sha256": "220b2678100162e147013985a67314abec16ca0f0d7fb479e7d8442aae3060cc",
+      "retention_step_sha256": "5ffe97782462cb9644423a0ce2a881dfd0412875a669f7dc05b639ecf33fdec2",
+      "unchanged_source_files": [
+        {
+          "path": "research/contracts/limma-named-v1.json",
+          "bytes": 207,
+          "sha256": "f2500e7f95025bfafb600dcfe8f8cdd585ef6b62068aca3571dcc81f310b3879",
+          "identical_to_original": true
+        },
+        {
+          "path": "research/qualification/limma-canonical-receiving-2026-12-10.json",
+          "bytes": 11369,
+          "sha256": "872cebfd7f2e1427fd95f2f2b24f4342a257f92c2991102bb476e1d9d4f3195c",
+          "identical_to_original": true
+        },
+        {
+          "path": "scripts/tests/blas_rounding_diagnostic.py",
+          "bytes": 15596,
+          "sha256": "2842c0560150e93cc7fb220b12ea8cd57b3d6eb879cdbbfcd6c178346740ec7b",
+          "identical_to_original": true
+        },
+        {
+          "path": "scripts/tests/blas_rounding_state.c",
+          "bytes": 2198,
+          "sha256": "eee64f4a0068136fd464668cb835df2b93b71fa316885721a86a385f2cf012cb",
+          "identical_to_original": true
+        },
+        {
+          "path": "scripts/tests/qualify_blas_rounding.R",
+          "bytes": 4846,
+          "sha256": "71e66900c3a692428c6acef92f24cc756ad30a363f297d046dc133f018827050",
+          "identical_to_original": true
+        },
+        {
+          "path": "scripts/tests/qualify_rust_scale_oracle.R",
+          "bytes": 2648,
+          "sha256": "fca29f73e45225691bf3a4de2a2c598b6382896915b388bf62e0e07846736506",
+          "identical_to_original": true
+        },
+        {
+          "path": "scripts/qualify_limma.py",
+          "bytes": 16058,
+          "sha256": "66f827035684b7ab665ad7f02cb82467820994e7d350867d57a851feaf7de765",
+          "identical_to_original": true
+        }
+      ]
+    },
+    "author_controls_independently_rerun": {
+      "python": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]",
+      "command": "python -m unittest discover -s scripts/tests -p test_retain_limma_scale_exchange.py -v",
+      "interpreter": "Existing frozen hf-release Python 3.15.2 environment",
+      "tests": 13,
+      "exit_code": 0
+    },
+    "independent_retention_challenges": [
+      {
+        "case": "complete_fixed_members_and_extra_exclusion",
+        "passed": true,
+        "status": "complete",
+        "uncompressed_bytes": 12,
+        "members": 6,
+        "archive_sha256": "2385166d3e51be5554e951d09b0a80e2dcda9b2c9486a6046500a0c76a902fb5",
+        "receipt_sha256": "88d488eb9cc6b93d0ec48329eb5a63db45e2e44bba45b9afbea10d320344336b"
+      },
+      {
+        "case": "missing_native_output_is_incomplete",
+        "passed": true,
+        "status": "incomplete",
+        "uncompressed_bytes": 10,
+        "members": 5,
+        "archive_sha256": "73aa857e404428f3e4319908e901ee160e0499c1f1a8e9696206e932e8839431",
+        "receipt_sha256": "f32db810c7444c23f779cec3bad3762f1b0943afd33f213c65cff2e837096b21"
+      },
+      {
+        "case": "external_symlink_is_excluded",
+        "passed": true,
+        "status": "incomplete",
+        "uncompressed_bytes": 10,
+        "members": 5,
+        "archive_sha256": "3dc1b3d98a6f0f3293b360207324301d354cbef0b590ba8a8e7d03c7a2ee2833",
+        "receipt_sha256": "e6e4a4c1e7031aef8c0cf14c86d7288bfd66c1c332649231e59fa7697ca70ecb"
+      },
+      {
+        "case": "partial_growth_consumes_remaining_budget",
+        "passed": true,
+        "status": "incomplete",
+        "uncompressed_bytes": 6,
+        "members": 1,
+        "archive_sha256": "5a5e5a84762b1c41a90078ac20c2e8d4b6d8a0fa5a757b60964c2ab244eb66ad",
+        "receipt_sha256": "7f2d08ccc5dceed0bfcf9d3ca66f6680eecdeaa9fcfbcffda9b22c6ed2150c90"
+      },
+      {
+        "case": "partial_read_error_consumes_remaining_budget",
+        "passed": true,
+        "status": "incomplete",
+        "uncompressed_bytes": 6,
+        "members": 3,
+        "archive_sha256": "3beefa6ae5f30a72fc04f6a758e0046a92bfba13930ea30e17c80ca1dd02509d",
+        "receipt_sha256": "88921c979bf7bd4b56e366a88d0b68f2b221416c8287b43b19d7972ddd2b4069"
+      },
+      {
+        "case": "unchanged_bytes_changed_mtime_is_incomplete",
+        "passed": true,
+        "status": "incomplete",
+        "uncompressed_bytes": 14,
+        "members": 6,
+        "archive_sha256": "573728d9f3dd7b84de32f701a1f96ad3cbe98af279d0a194c74448026547b250",
+        "receipt_sha256": "2a68ccbee85e7f084dc45e14b07bb59002e44a2342bd710947ce5640b1bcbe10"
+      },
+      {
+        "case": "previous_attempt_is_not_overwritten",
+        "passed": true,
+        "status": "complete",
+        "uncompressed_bytes": 12,
+        "members": 6,
+        "archive_sha256": "2385166d3e51be5554e951d09b0a80e2dcda9b2c9486a6046500a0c76a902fb5",
+        "receipt_sha256": "88d488eb9cc6b93d0ec48329eb5a63db45e2e44bba45b9afbea10d320344336b"
+      }
+    ],
+    "large_input_archive_readback": {
+      "22": {
+        "manifest_sha256": "d12305a60d88879b11627ee41ff10f2e271ce64f83d2b325f7065cb85899530c",
+        "archive_sha256": "507e3ed2455008c7c451ea67243b876e7e20fd93fcfcb08fbafdea716554e56d",
+        "archive_bytes": 17657350,
+        "uncompressed_bytes": 87343161,
+        "status": "incomplete",
+        "all_actual_original_input_bytes_match": true
+      },
+      "18": {
+        "manifest_sha256": "04f075d22602f7b93d90c6190df16489982528b10512d748c8c5e79af2f46bf4",
+        "archive_sha256": "758ce1abf9181f00ac589082a6cdd31b3a0ef0da6a3e6483fbf71bcbbfa114bd",
+        "archive_bytes": 14776906,
+        "uncompressed_bytes": 73068502,
+        "status": "incomplete",
+        "all_actual_original_input_bytes_match": true
+      }
+    }
+  },
+  "limitations": [
+    "No fresh full floating-point family replay is claimed. The local environment has no Rscript or container runtime; historical full oracle and native output bytes were not retained.",
+    "Eleven-field passing totals derive from the actual original full-comparison receipts. The independent replay covers every retained failed comparison and exact full-family inputs/zero contrasts, not absent full output tables.",
+    "Controlled profile sensitivity does not identify every original CPU dispatch or a single internal kernel; nearest serialized coefficients cannot establish that identity.",
+    "The large-input retention exercise has three real inputs only and correctly exits incomplete. It does not fabricate oracle/native outputs or qualify a fresh complete exchange.",
+    "Engineering source acceptance does not replace final integrated native-hook, hosted assurance, complete artifact receiving or the still-failed numerical contract."
+  ],
+  "adversarial_findings": [
+    {
+      "alternative": "Input substitution or truncation",
+      "test": "Reconstruct every complete input CSV and check all six historical hashes.",
+      "result": "All six match exactly."
+    },
+    {
+      "alternative": "Missingness or rank loss",
+      "test": "Independent exact FWL projection of both full families and both missingness designs.",
+      "result": "All failed rows are complete and exact-zero contrasts; all four case residual sums of squares are positive."
+    },
+    {
+      "alternative": "Empirical-Bayes/BH implementation dominates failures",
+      "test": "Original field totals plus independent implicit-SE ratios.",
+      "result": "Unsupported by the observed t-only failures and far smaller denominator differences."
+    },
+    {
+      "alternative": "A zero snap repairs the comparisons",
+      "test": "Count nonzero reference t values in all retained failures.",
+      "result": "At least 778 of 781 would still fail. No snap was applied."
+    },
+    {
+      "alternative": "Partial ZIP members evade the total budget",
+      "test": "Actual interrupted-growth and mid-read OSError challenges with fixed small budgets.",
+      "result": "Both consume the actual retained prefix bytes, reject excess later files and bind every partial hash."
+    },
+    {
+      "alternative": "Retention completeness or upstream merge transfers numerical acceptance",
+      "test": "Exact original-source comparison and all false admission flags; original receipt preservation in every challenge.",
+      "result": "No semantics or acceptance change observed."
+    }
+  ],
+  "strongest_alternative_explanation": "The exact-zero case contrast leaves different tiny floating-point coefficient residuals under different QR/BLAS evaluation orders. A relative-only t rule compares those residuals. This is a supported mechanism, not proof of a particular primitive or a reason to redefine the current contract.",
+  "attempted_falsification": {
+    "actual": [
+      "All four original artifact SHA/CRC/path/extracted-byte checks",
+      "All 781 retained failed t comparisons with the unchanged matching function",
+      "All 817932 feature rows audited with independent exact FWL projection",
+      "All six complete original input CSV byte hashes",
+      "Controlled BLAS coefficient-bit recount and exact producer/guard source comparison",
+      "13 existing retention controls plus seven independent invented-input artifact challenges",
+      "Every byte of the three actual input members in each large-input retained ZIP",
+      "Exact original scale-job and seven source-file preservation checks"
+    ],
+    "not_executed": [
+      "Fresh canonical or historical R full-family run",
+      "New numerical implementation or threshold",
+      "New hosted complete-exchange receiving"
+    ]
+  },
+  "decision_impact": "Accept the bounded retention source repair; retain original numerical compatibility and missing-full-output holds. The next unchanged-runtime attempt can supply complete replay evidence. A canonical-profile idea remains prospective and cannot erase the historical OpenBLAS requirement.",
+  "review_amendments": [
+    {
+      "scope": "Three YAML action-version comment spaces only, following the actual strict health formatting finding.",
+      "prior_review_preserved_at": "follow-on-188-evidence/numerical-review/pre-comment-format-amendment/",
+      "prior_review_identities": {
+        "numerical-independent.json": {
+          "bytes": 26498,
+          "sha256": "87e72d2d9ce929b68cca48d1d8333438c601884429b9d8abc130c0ff91888ee7"
+        },
+        "numerical-independent.md": {
+          "bytes": 7098,
+          "sha256": "be41bb8281135827cdd6e225386dd1ae66e4f108c642fe60fe09f078f75b0b2c"
+        }
+      },
+      "workflow_before": {
+        "bytes": 50008,
+        "sha256": "acb64937ebeff87eedaf18dc597535ce8a046814d1a2a16d919085234b097289"
+      },
+      "workflow_after": {
+        "bytes": 50011,
+        "sha256": "7adc934682bdb05d0b57ac80094675b8d1335dc235223e98b49a2f93f4319eb7"
+      },
+      "changed_lines": [
+        760,
+        763,
+        810
+      ],
+      "change": "Exactly one additional space before each existing action-version comment; no value, action pin, command, condition or runtime change.",
+      "independent_parsed_yaml_equality": true,
+      "parser": "PyYAML 6.0.3",
+      "independent_proof": {
+        "path": "follow-on-188-evidence/numerical-review/comment-format-independent-proof.json",
+        "bytes": 1607,
+        "sha256": "e82145196d5987bce87c07f0d080d7e2c10458923ad060e0897aaa63a52a8d11"
+      },
+      "repaired_author_validation": {
+        "bytes": 11679,
+        "sha256": "347fb9ca8f594ae1cd58119f5184d7ca1f7cdf7d135b0200715fb32c7910923d"
+      },
+      "helper_and_test_subjects_unchanged": true,
+      "numerical_or_retention_tests_repeated": false,
+      "decision_unchanged": "Accept exact retention source repair; preserve original 761/20 numerical compatibility hold. Full integrated health/native/hosted receiving remains the integrator boundary."
+    }
+  ]
+}

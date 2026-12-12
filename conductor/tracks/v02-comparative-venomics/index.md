@@ -66,3 +66,18 @@ figure images and explicit SRA/BioSample chain narrow the remaining questions
 to the paper's exact chromosome 8 reference, specimen aliases and collection
 date. Earlier observations are retained as history, with current
 interpretations supplied by the new source checks.
+
+## 12 December bounded scientific use
+
+The separate 2018 five-column Bothrops Table 2 replay now has complete exact
+receiving: 160 group rows, 1,520 feature rows and 10 closures across both protein
+blocks. The eight-chromosome Morbakka TPA source family has also been received
+and compared with the existing PV family. Its SRR7983773 lineage is already
+catalogued and adds no independent animal. Existing 14-animal results, linked
+clinical scope, source uncertainties and parent milestones are unchanged.
+
+[Aggregate results and limits](../../../research/qualification/scientific-use-2026-12-12/README.md)
+and [source/result/review identities](../../../research/qualification/scientific-use-2026-12-12/receiving.json)
+record this increment. Full source-derived outputs remain private.
+WP-SCIENTIFIC-USE-06 owns repository receiving of this candidate; scientific
+execution does not replace native-hook, hosted and receiving-main checks.

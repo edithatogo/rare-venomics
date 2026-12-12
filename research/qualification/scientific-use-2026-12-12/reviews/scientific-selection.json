@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-12",
+  "date_timezone": "Australia/Brisbane",
+  "completed_at_utc": "2026-12-12T07:38:36.137503+00:00",
+  "reviewer": "/root/venom_science",
+  "review_type": "actual_read_only_scientific_and_disclosure_review_of_public_metadata_selection",
+  "decision": "accept_for_public_aggregate_metadata_selection",
+  "base_revision": "cfaf051b482ec33a141e38f62b9d361dea752768",
+  "candidate_manifest_sha256": "f89c50d025bc4aa84db0a32723ed3aec711df274304e30fb26232a08ccb55913",
+  "candidate_files": [
+    {
+      "path": "conductor/dependencies.json",
+      "bytes": 94146,
+      "sha256": "6eb9ca0ba98727d4c02b9a9cfe70dd21e086716ddbbf524de65c8c95347d9837",
+      "git_blob": "8bd0499c4ca38eaf5288d8912651049b507aa426",
+      "status": "modified"
+    },
+    {
+      "path": "conductor/tracks/t02-kabuki/index.md",
+      "bytes": 4182,
+      "sha256": "f9a1270fa51c3eda2463b525679def64096fe1f1a4a0f3e0e21e58565d5b45f7",
+      "git_blob": "9e053d3e684fb92a64f2fd5d6ae3267d58d29396",
+      "status": "modified"
+    },
+    {
+      "path": "conductor/tracks/t02-kabuki/plan.md",
+      "bytes": 27854,
+      "sha256": "bd2dc00e65d437873417d4b0e0c12f1fa864ead3f9e8798ab46b250832868e00",
+      "git_blob": "c5fd670d5e399fe005080a3bf5e2f56d48938152",
+      "status": "modified"
+    },
+    {
+      "path": "conductor/tracks/t06-toxin/index.md",
+      "bytes": 5206,
+      "sha256": "90efa26aa66b0a89a1b3c12463d3aedf313feff5eec4d2f405f3eb6eeac34edc",
+      "git_blob": "8b19a022df9bc78de85052a110e2f64cb1476582",
+      "status": "modified"
+    },
+    {
+      "path": "conductor/tracks/t06-toxin/plan.md",
+      "bytes": 33890,
+      "sha256": "88dec3123823bf672e072c112d6d75214c5245cf7dba5956d20788f1bedde022",
+      "git_blob": "c1e82dbe4b326ccb1bca0391f8c0b902cf681226",
+      "status": "modified"
+    },
+    {
+      "path": "conductor/tracks/v02-comparative-venomics/index.md",
+      "bytes": 5181,
+      "sha256": "0bfc041171ed84ff42a913fa1a6b0f299129f64dd842d9c819f02efae7c2f894",
+      "git_blob": "30d380dedff1d29021990eda34c934ff02c070c3",
+      "status": "modified"
+    },
+    {
+      "path": "conductor/tracks/v02-comparative-venomics/plan.md",
+      "bytes": 13588,
+      "sha256": "25ccb14b09818670cc2f1e2a75666a6cc58631c1234e55a34b2fe9a0fecabeed",
+      "git_blob": "1eab24832265f446995e0e0f1b5ab9ea0bcc90ef",
+      "status": "modified"
+    },
+    {
+      "path": "conductor/work-packages.json",
+      "bytes": 105170,
+      "sha256": "d0b627350b76557ffcbbb0da7ceb576c8b4d9060c813403693d83a4d235df073",
+      "git_blob": "09852be91cecd56a27e89322b5eb1efb7154154f",
+      "status": "modified"
+    },
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/README.md",
+      "bytes": 7818,
+      "sha256": "6a095ab2af865a6397ad4bb906c790540d37e2f53217578aa689b4a7220e389b",
+      "git_blob": "87e16fce2ac75a34e97adf98625cd9a56c455ce0",
+      "status": "added"
+    },
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/prior-publication-receiving.json",
+      "bytes": 8206,
+      "sha256": "1e0eb03fa10525b406bfd197c10127df47688554b05f3a6f814fd6b0e5245f34",
+      "git_blob": "4dde06c59f865de5452cf6e2f7745613472640c5",
+      "status": "added"
+    },
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/receiving.json",
+      "bytes": 24543,
+      "sha256": "b8fc335a970daa7f74aa48e8aa3e0dea5d63a6787d50629bd9b89ff643e97c33",
+      "git_blob": "a778496adab327269f50df567d7e6277519a9e14",
+      "status": "added"
+    }
+  ],
+  "candidate_file_count": 11,
+  "candidate_modified_by_reviewer": false,
+  "material_findings": [],
+  "required_repairs": [],
+  "independence": {
+    "public_candidate_author": "root",
+    "reviewer_authored_public_candidate": false,
+    "kabuki_original_review": "This reviewer independently reviewed the prospective regional protocol and reconstructed the complete produced family in a distinct implementation.",
+    "bothrops_role": "This reviewer authored the Bothrops finite-table producer. This selection review is not an additional independent validation of that computation. Its public receiving claim was checked against the separately authored root independent original-XML/exact-arithmetic receiving and the actual matching retained bytes.",
+    "other_streams": "PGx and Morbakka claims were compared with their distinct retained independent receiving records and source/result pins; their complete scientific computations were not rerun in this metadata review."
+  },
+  "actual_checks": {
+    "executed_comparisons": 96,
+    "passed": 96,
+    "failed": 0,
+    "retained_public_artifact_bindings": 33,
+    "candidate_identity_checks": "All 11 actual byte lengths, SHA256 and Git blob identities match the final UTF-8-preserving candidate manifest.",
+    "all71_milestone_statuses_and_requires_unchanged": true,
+    "only_existing_milestone_changes": "Scope text in T02.results, V02.animal_evidence, V02.animal_results, T06.pgx_reference and T06.pgx_benchmark.",
+    "generated_tracks_byte_identical": true,
+    "checks_file": {
+      "file_name": "scientific-selection-checks.json",
+      "bytes": 23503,
+      "sha256": "4f90d563df77e80af3780fdb7a8f9cbde83ba3d3586c9a053a2a1cd875576599"
+    },
+    "checker_sha256": "bcca25404068f511f95de8e6b72353c07070e47123088f22488c4ea510370079"
+  },
+  "scientific_findings": [
+    {
+      "stream": "Kabuki",
+      "disposition": "faithful",
+      "finding": "All six panel aggregates and complete cross-model dispositions exactly match the received results. All 43,399 complete-observation bins retain identical membership across models. The 1,182,234 dispositions, 2,339,642 memberships, 531,894 means and 197,039 cross-model rows agree with independent receiving. Conditional effects, model sensitivity and differing sensitivity-family observations are disclosed; no DMR, causal, pathway, clinical or wider T02 completion claim is added."
+    },
+    {
+      "stream": "PGx",
+      "disposition": "faithful",
+      "finding": "All primary metric objects exactly match producer and independent reviewer. The 945 documents, 911 PMIDs, 2,871 relations, 2,835 scored relations, 9 held documents, 36 held relations and 19 noncanonical notes are retained. All 2,914 actual reviewer comparisons and 22 controls are substantiated. Both prediction files have the same pinned bytes; the first zero-scored attempt remains. The seven-member ClinPGx source has 29,903 unique annotations, 36,209 parameter rows, zero unresolved references and 1,272 annotations without parameters. Complete acquisition is separated from the incomplete benchmark and unresolved clinical/ADR validation."
+    },
+    {
+      "stream": "Bothrops",
+      "disposition": "faithful",
+      "finding": "All three reacquired original workbook pins match. Five source-labelled columns, 152 features, 16 groups and two distinct protein blocks account for 160 group rows, 1,520 feature rows and 10 exact closures. Root independent receiving reports zero mismatches. The separate original 14-animal analysis is not enlarged; aggregation, normalization and Table 3 uncertainties remain, and no biological replication is claimed."
+    },
+    {
+      "stream": "Morbakka",
+      "disposition": "faithful",
+      "finding": "All eight TPA versions and retained source bytes match the frozen comparison. The 27,688 TPA bases, 17,989 PV bases, 16 records, 8 labelled pairs and 88 independently checked features match. All pairs have different lengths and no exact whole-sequence equality in either orientation. SRR7983773 is an existing catalogue lineage and adds zero independent animals. The chromosome 8 length of 2,195 bases and 1,167-base cob span do not resolve the missing 702-base paper reference. Orthology, specimen/date and clinical/function holds remain."
+    }
+  ],
+  "disclosure": {
+    "reviewed_selection": "The11 selected metadata files and their new/changed text, including the entire3new evidence files.",
+    "public_content": "Aggregate summaries, accession/source identifiers, source/review/result hashes, public repository/run identities and bounded narrative.",
+    "private_person_probe_assay_values_selected": false,
+    "corpus_sentences_or_raw_annotation_notes_selected": false,
+    "publisher_workbooks_or_complete_feature_profiles_selected": false,
+    "raw_sequence_payloads_selected": false,
+    "signed_urls_or_private_filesystem_paths_selected": false,
+    "source_use_scope_expanded": false,
+    "standard_privacy_gate_replaced": false
+  },
+  "prior_publication_reconciliation": {
+    "independent_projection_matches_original": true,
+    "actual_candidate_hook_identity_and44passed_strict_checks_verified": true,
+    "actual_receiving_main44passed_strict_checks_verified": true,
+    "all66immutable_receiving_dispositions_verified": true,
+    "download_scope_preserved": "56 direct SHA256/Git-blob readbacks and 10 immutable LFS metadata checks; no claim of redownloading the 10 objects.",
+    "new_package_remains_active": true,
+    "new_candidate_delivery_not_claimed": true
+  },
+  "preserved_boundaries": [
+    "Current institutional determination and existing authorized research use; no new blanket permission gate.",
+    "Original scientific protocols/numerical criteria, all prior failed attempts and PR188 hold remain unchanged.",
+    "No new native scientific consumer, publisher workflow, clinical deployment, source redistribution, manuscript submission or experimental perturbation.",
+    "Full privately received families remain retained; public aggregates are an evidence selection rather than replacement data.",
+    "N2 retains bounded reproducibility, source-quality and negative-baseline contributions; no standalone novelty claim.",
+    "Configured hosted replay is not an executed gate for this candidate. Exact current-base native-hook replay, required hosted checks, independent integration review and receiving-main verification remain necessary before repository delivery."
+  ],
+  "review_limits": [
+    "Acceptance covers only the exact 11 listed metadata payloads and their stated scope; materially changed files require receiving again.",
+    "The wider no-other-ready-consumer statement matches the separate bounded reconciliation audit of the inspected snapshot; it does not prove that no future source or newly admitted question can be useful.",
+    "No source download or full scientific rerun was performed during this selection review; retained original bytes and actual independent receiving were inspected.",
+    "No native-hook, full Strict, provider or merge acceptance is supplied by this review."
+  ]
+}

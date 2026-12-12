@@ -1,0 +1,1439 @@
+{
+  "schema_version": 1,
+  "record_date": "2026-12-12",
+  "date_timezone": "Australia/Brisbane",
+  "observed_at_utc": "2026-12-12T07:38:38.239953+00:00",
+  "reviewer": "/root/morbakka_science; actual independent read-only integration review",
+  "scope": "Exact source-bound metadata candidate; structural and evidence receiving review, not native-hook, hosted, protected-merge or scientific re-execution acceptance.",
+  "decision": "accepted_for_api_staging_pending_actual_repository_gates",
+  "base_commit": "cfaf051b482ec33a141e38f62b9d361dea752768",
+  "candidate_manifest": {
+    "file_name": "candidate-files.json",
+    "bytes": 3043,
+    "sha256": "f89c50d025bc4aa84db0a32723ed3aec711df274304e30fb26232a08ccb55913"
+  },
+  "candidate_files": [
+    {
+      "path": "conductor/dependencies.json",
+      "bytes": 94146,
+      "sha256": "6eb9ca0ba98727d4c02b9a9cfe70dd21e086716ddbbf524de65c8c95347d9837",
+      "git_blob": "8bd0499c4ca38eaf5288d8912651049b507aa426",
+      "status": "modified"
+    },
+    {
+      "path": "conductor/tracks/t02-kabuki/index.md",
+      "bytes": 4182,
+      "sha256": "f9a1270fa51c3eda2463b525679def64096fe1f1a4a0f3e0e21e58565d5b45f7",
+      "git_blob": "9e053d3e684fb92a64f2fd5d6ae3267d58d29396",
+      "status": "modified"
+    },
+    {
+      "path": "conductor/tracks/t02-kabuki/plan.md",
+      "bytes": 27854,
+      "sha256": "bd2dc00e65d437873417d4b0e0c12f1fa864ead3f9e8798ab46b250832868e00",
+      "git_blob": "c5fd670d5e399fe005080a3bf5e2f56d48938152",
+      "status": "modified"
+    },
+    {
+      "path": "conductor/tracks/t06-toxin/index.md",
+      "bytes": 5206,
+      "sha256": "90efa26aa66b0a89a1b3c12463d3aedf313feff5eec4d2f405f3eb6eeac34edc",
+      "git_blob": "8b19a022df9bc78de85052a110e2f64cb1476582",
+      "status": "modified"
+    },
+    {
+      "path": "conductor/tracks/t06-toxin/plan.md",
+      "bytes": 33890,
+      "sha256": "88dec3123823bf672e072c112d6d75214c5245cf7dba5956d20788f1bedde022",
+      "git_blob": "c1e82dbe4b326ccb1bca0391f8c0b902cf681226",
+      "status": "modified"
+    },
+    {
+      "path": "conductor/tracks/v02-comparative-venomics/index.md",
+      "bytes": 5181,
+      "sha256": "0bfc041171ed84ff42a913fa1a6b0f299129f64dd842d9c819f02efae7c2f894",
+      "git_blob": "30d380dedff1d29021990eda34c934ff02c070c3",
+      "status": "modified"
+    },
+    {
+      "path": "conductor/tracks/v02-comparative-venomics/plan.md",
+      "bytes": 13588,
+      "sha256": "25ccb14b09818670cc2f1e2a75666a6cc58631c1234e55a34b2fe9a0fecabeed",
+      "git_blob": "1eab24832265f446995e0e0f1b5ab9ea0bcc90ef",
+      "status": "modified"
+    },
+    {
+      "path": "conductor/work-packages.json",
+      "bytes": 105170,
+      "sha256": "d0b627350b76557ffcbbb0da7ceb576c8b4d9060c813403693d83a4d235df073",
+      "git_blob": "09852be91cecd56a27e89322b5eb1efb7154154f",
+      "status": "modified"
+    },
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/README.md",
+      "bytes": 7818,
+      "sha256": "6a095ab2af865a6397ad4bb906c790540d37e2f53217578aa689b4a7220e389b",
+      "git_blob": "87e16fce2ac75a34e97adf98625cd9a56c455ce0",
+      "status": "added"
+    },
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/prior-publication-receiving.json",
+      "bytes": 8206,
+      "sha256": "1e0eb03fa10525b406bfd197c10127df47688554b05f3a6f814fd6b0e5245f34",
+      "git_blob": "4dde06c59f865de5452cf6e2f7745613472640c5",
+      "status": "added"
+    },
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/receiving.json",
+      "bytes": 24543,
+      "sha256": "b8fc335a970daa7f74aa48e8aa3e0dea5d63a6787d50629bd9b89ff643e97c33",
+      "git_blob": "a778496adab327269f50df567d7e6277519a9e14",
+      "status": "added"
+    }
+  ],
+  "candidate_tree_inventory_sha256": "c62f916f9bede544da8077d87daa5e51409561d066ee925a4f8c09f2d49b8ab2",
+  "baseline_tree_inventory_sha256": "96a23b74eea7ed27bdecaf842632127facb95bd8b060f6f80779799aca3b3fc2",
+  "inventory_algorithm": "Sorted JSON path-to-mode/bytes/SHA256/Git-blob map, compact separators; symlink target bytes, never followed for repository inventory.",
+  "inventory_counts": {
+    "baseline_files_and_symlinks": 1627,
+    "candidate_files_and_symlinks": 1630,
+    "changed": 11,
+    "added": 3,
+    "deleted": 0
+  },
+  "checks_passed": 257,
+  "checks_failed": 0,
+  "blocking_findings": [],
+  "checks": [
+    {
+      "check": "manifest_base",
+      "passed": true
+    },
+    {
+      "check": "manifest_unique_eleven_paths",
+      "passed": true
+    },
+    {
+      "check": "complete_tree_change_set_matches_manifest",
+      "passed": true,
+      "detail": {
+        "observed": [
+          "conductor/dependencies.json",
+          "conductor/tracks/t02-kabuki/index.md",
+          "conductor/tracks/t02-kabuki/plan.md",
+          "conductor/tracks/t06-toxin/index.md",
+          "conductor/tracks/t06-toxin/plan.md",
+          "conductor/tracks/v02-comparative-venomics/index.md",
+          "conductor/tracks/v02-comparative-venomics/plan.md",
+          "conductor/work-packages.json",
+          "research/qualification/scientific-use-2026-12-12/README.md",
+          "research/qualification/scientific-use-2026-12-12/prior-publication-receiving.json",
+          "research/qualification/scientific-use-2026-12-12/receiving.json"
+        ]
+      }
+    },
+    {
+      "check": "no_repository_deletions",
+      "passed": true
+    },
+    {
+      "check": "candidate_identity:conductor/dependencies.json",
+      "passed": true
+    },
+    {
+      "check": "candidate_disposition:conductor/dependencies.json",
+      "passed": true
+    },
+    {
+      "check": "candidate_type_mode:conductor/dependencies.json",
+      "passed": true
+    },
+    {
+      "check": "candidate_identity:conductor/tracks/t02-kabuki/index.md",
+      "passed": true
+    },
+    {
+      "check": "candidate_disposition:conductor/tracks/t02-kabuki/index.md",
+      "passed": true
+    },
+    {
+      "check": "candidate_type_mode:conductor/tracks/t02-kabuki/index.md",
+      "passed": true
+    },
+    {
+      "check": "candidate_identity:conductor/tracks/t02-kabuki/plan.md",
+      "passed": true
+    },
+    {
+      "check": "candidate_disposition:conductor/tracks/t02-kabuki/plan.md",
+      "passed": true
+    },
+    {
+      "check": "candidate_type_mode:conductor/tracks/t02-kabuki/plan.md",
+      "passed": true
+    },
+    {
+      "check": "candidate_identity:conductor/tracks/t06-toxin/index.md",
+      "passed": true
+    },
+    {
+      "check": "candidate_disposition:conductor/tracks/t06-toxin/index.md",
+      "passed": true
+    },
+    {
+      "check": "candidate_type_mode:conductor/tracks/t06-toxin/index.md",
+      "passed": true
+    },
+    {
+      "check": "candidate_identity:conductor/tracks/t06-toxin/plan.md",
+      "passed": true
+    },
+    {
+      "check": "candidate_disposition:conductor/tracks/t06-toxin/plan.md",
+      "passed": true
+    },
+    {
+      "check": "candidate_type_mode:conductor/tracks/t06-toxin/plan.md",
+      "passed": true
+    },
+    {
+      "check": "candidate_identity:conductor/tracks/v02-comparative-venomics/index.md",
+      "passed": true
+    },
+    {
+      "check": "candidate_disposition:conductor/tracks/v02-comparative-venomics/index.md",
+      "passed": true
+    },
+    {
+      "check": "candidate_type_mode:conductor/tracks/v02-comparative-venomics/index.md",
+      "passed": true
+    },
+    {
+      "check": "candidate_identity:conductor/tracks/v02-comparative-venomics/plan.md",
+      "passed": true
+    },
+    {
+      "check": "candidate_disposition:conductor/tracks/v02-comparative-venomics/plan.md",
+      "passed": true
+    },
+    {
+      "check": "candidate_type_mode:conductor/tracks/v02-comparative-venomics/plan.md",
+      "passed": true
+    },
+    {
+      "check": "candidate_identity:conductor/work-packages.json",
+      "passed": true
+    },
+    {
+      "check": "candidate_disposition:conductor/work-packages.json",
+      "passed": true
+    },
+    {
+      "check": "candidate_type_mode:conductor/work-packages.json",
+      "passed": true
+    },
+    {
+      "check": "candidate_identity:research/qualification/scientific-use-2026-12-12/README.md",
+      "passed": true
+    },
+    {
+      "check": "candidate_disposition:research/qualification/scientific-use-2026-12-12/README.md",
+      "passed": true
+    },
+    {
+      "check": "candidate_type_mode:research/qualification/scientific-use-2026-12-12/README.md",
+      "passed": true
+    },
+    {
+      "check": "candidate_identity:research/qualification/scientific-use-2026-12-12/prior-publication-receiving.json",
+      "passed": true
+    },
+    {
+      "check": "candidate_disposition:research/qualification/scientific-use-2026-12-12/prior-publication-receiving.json",
+      "passed": true
+    },
+    {
+      "check": "candidate_type_mode:research/qualification/scientific-use-2026-12-12/prior-publication-receiving.json",
+      "passed": true
+    },
+    {
+      "check": "candidate_identity:research/qualification/scientific-use-2026-12-12/receiving.json",
+      "passed": true
+    },
+    {
+      "check": "candidate_disposition:research/qualification/scientific-use-2026-12-12/receiving.json",
+      "passed": true
+    },
+    {
+      "check": "candidate_type_mode:research/qualification/scientific-use-2026-12-12/receiving.json",
+      "passed": true
+    },
+    {
+      "check": "dag_top_level_fields_unchanged",
+      "passed": true
+    },
+    {
+      "check": "all_milestone_ids_and_order_unchanged",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T00.context",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T00.strict_code",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T00.hosted_ci",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T00.host_integration",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T00.local_runner",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T01.initial_intake",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T01.reference_assets",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T01.ontology_context",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T01.institutional_classification",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T01.analysis_admission",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T07.fork_baseline",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T07.selected_contract",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T07.technical_preprocessing",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T07.consumer_contract",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T07.protocol_freeze",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T07.selected_backend",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T02.ready",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T02.results",
+      "passed": true
+    },
+    {
+      "check": "milestone_scope_only:T02.results",
+      "passed": true
+    },
+    {
+      "check": "milestone_historical_scope_preserved:T02.results",
+      "passed": true
+    },
+    {
+      "check": "milestone_scope_receipt_link:T02.results",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T03.results",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T04.results",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T05.results",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T06.results",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T08.api_catalogue",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T09.hf_publication",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T07.fresh_reference",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T09.metadata_publication",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T09.raw_mirror",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T00.native_hooks",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T01.sample_contract",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T07.synthetic_consumer",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T01.source_curation",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T07.hm450_raw_q",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T07.hm450_qc_receiver",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:V01.source_metadata",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:V01.event_source_bytes",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:V01.clinical_source_qc",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:V01.extraction_method",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:V01.institutional",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:V01.n1_admission",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:V01.results",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:V01.hf_metadata",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:V02.source_feasibility",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:V02.animal_evidence",
+      "passed": true
+    },
+    {
+      "check": "milestone_scope_only:V02.animal_evidence",
+      "passed": true
+    },
+    {
+      "check": "milestone_historical_scope_preserved:V02.animal_evidence",
+      "passed": true
+    },
+    {
+      "check": "milestone_scope_receipt_link:V02.animal_evidence",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:V02.results",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:V01.model_reference",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:V01.model_successor",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:V01.therapeutic_evidence_model",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:V01.model_synthesis",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T05.regulatory_model_eval",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T05.structure_context",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T06.pgx_reference",
+      "passed": true
+    },
+    {
+      "check": "milestone_scope_only:T06.pgx_reference",
+      "passed": true
+    },
+    {
+      "check": "milestone_historical_scope_preserved:T06.pgx_reference",
+      "passed": true
+    },
+    {
+      "check": "milestone_scope_receipt_link:T06.pgx_reference",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T06.toxicology_sources",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T06.pgx_benchmark",
+      "passed": true
+    },
+    {
+      "check": "milestone_scope_only:T06.pgx_benchmark",
+      "passed": true
+    },
+    {
+      "check": "milestone_historical_scope_preserved:T06.pgx_benchmark",
+      "passed": true
+    },
+    {
+      "check": "milestone_scope_receipt_link:T06.pgx_benchmark",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T06.clinical_susceptibility_feasibility",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:A01.registry_policy",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:A02.security_supply_chain",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:A03.universal_health",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:A04.fair_research_software",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:A05.advanced_verification",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:A06.release_assurance",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:A07.operational_maturity",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:A08.hub_assurance",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:V01.public_subset_bytes",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:V01.aggregate_admission",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:V01.aggregate_results",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:V02.animal_n1_admission",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:V02.animal_results",
+      "passed": true
+    },
+    {
+      "check": "milestone_scope_only:V02.animal_results",
+      "passed": true
+    },
+    {
+      "check": "milestone_historical_scope_preserved:V02.animal_results",
+      "passed": true
+    },
+    {
+      "check": "milestone_scope_receipt_link:V02.animal_results",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T06.host_response_admission",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T06.host_response_results",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T06.allergy_response_admission",
+      "passed": true
+    },
+    {
+      "check": "milestone_status_and_prerequisites:T06.allergy_response_results",
+      "passed": true
+    },
+    {
+      "check": "exact_five_scope_extensions",
+      "passed": true
+    },
+    {
+      "check": "work_package_top_level_fields_unchanged",
+      "passed": true
+    },
+    {
+      "check": "existing_package_order_preserved_new_package_appended",
+      "passed": true
+    },
+    {
+      "check": "unrelated_package_exact:WP-MAINT-01",
+      "passed": true
+    },
+    {
+      "check": "unrelated_package_exact:WP-KABUKI-CPG-01",
+      "passed": true
+    },
+    {
+      "check": "unrelated_package_exact:WP-VENOMICS-SOURCES-01",
+      "passed": true
+    },
+    {
+      "check": "unrelated_package_exact:WP-T00-T01-207",
+      "passed": true
+    },
+    {
+      "check": "unrelated_package_exact:WP-ASSURANCE-01",
+      "passed": true
+    },
+    {
+      "check": "unrelated_package_exact:WP-COLAB-RESOURCE-01",
+      "passed": true
+    },
+    {
+      "check": "unrelated_package_exact:WP-VENOMICS-DESIGNS-01",
+      "passed": true
+    },
+    {
+      "check": "unrelated_package_exact:WP-COLAB-R-01",
+      "passed": true
+    },
+    {
+      "check": "unrelated_package_exact:WP-VENOMICS-RESULTS-01",
+      "passed": true
+    },
+    {
+      "check": "unrelated_package_exact:WP-VENOMICS-CURATION-02",
+      "passed": true
+    },
+    {
+      "check": "unrelated_package_exact:WP-VENOMICS-SOURCE-FOLLOWTHROUGH-03",
+      "passed": true
+    },
+    {
+      "check": "unrelated_package_exact:WP-VENOMICS-EVIDENCE-04",
+      "passed": true
+    },
+    {
+      "check": "publication_package_only_expected_fields_changed",
+      "passed": true
+    },
+    {
+      "check": "publication_package_status_and_pr",
+      "passed": true
+    },
+    {
+      "check": "publication_package_history_preserved",
+      "passed": true
+    },
+    {
+      "check": "publication_package_explicit_source_bound_acceptance_and_receiving",
+      "passed": true
+    },
+    {
+      "check": "new_package_exact_scope_active_root_writer",
+      "passed": true
+    },
+    {
+      "check": "active_reservations_collision_free",
+      "passed": true,
+      "detail": {
+        "collision_count": 0
+      }
+    },
+    {
+      "check": "prior_publication_reservations_released",
+      "passed": true
+    },
+    {
+      "check": "changed_path_single_owner:conductor/dependencies.json",
+      "passed": true
+    },
+    {
+      "check": "changed_path_single_owner:conductor/tracks/t02-kabuki/index.md",
+      "passed": true
+    },
+    {
+      "check": "changed_path_single_owner:conductor/tracks/t02-kabuki/plan.md",
+      "passed": true
+    },
+    {
+      "check": "changed_path_single_owner:conductor/tracks/t06-toxin/index.md",
+      "passed": true
+    },
+    {
+      "check": "changed_path_single_owner:conductor/tracks/t06-toxin/plan.md",
+      "passed": true
+    },
+    {
+      "check": "changed_path_single_owner:conductor/tracks/v02-comparative-venomics/index.md",
+      "passed": true
+    },
+    {
+      "check": "changed_path_single_owner:conductor/tracks/v02-comparative-venomics/plan.md",
+      "passed": true
+    },
+    {
+      "check": "changed_path_single_owner:conductor/work-packages.json",
+      "passed": true
+    },
+    {
+      "check": "changed_path_single_owner:research/qualification/scientific-use-2026-12-12/README.md",
+      "passed": true
+    },
+    {
+      "check": "changed_path_single_owner:research/qualification/scientific-use-2026-12-12/prior-publication-receiving.json",
+      "passed": true
+    },
+    {
+      "check": "changed_path_single_owner:research/qualification/scientific-use-2026-12-12/receiving.json",
+      "passed": true
+    },
+    {
+      "check": "new_registry_evidence_hash:WP-EVIDENCE-PUBLICATION-05:acceptance",
+      "passed": true
+    },
+    {
+      "check": "new_registry_evidence_source:WP-EVIDENCE-PUBLICATION-05:acceptance",
+      "passed": true
+    },
+    {
+      "check": "new_registry_evidence_hash:WP-EVIDENCE-PUBLICATION-05:receiving",
+      "passed": true
+    },
+    {
+      "check": "new_registry_evidence_source:WP-EVIDENCE-PUBLICATION-05:receiving",
+      "passed": true
+    },
+    {
+      "check": "new_registry_evidence_hash:WP-SCIENTIFIC-USE-06:execution",
+      "passed": true
+    },
+    {
+      "check": "new_registry_evidence_source:WP-SCIENTIFIC-USE-06:execution",
+      "passed": true
+    },
+    {
+      "check": "new_registry_evidence_hash:WP-SCIENTIFIC-USE-06:receiving",
+      "passed": true
+    },
+    {
+      "check": "new_registry_evidence_source:WP-SCIENTIFIC-USE-06:receiving",
+      "passed": true
+    },
+    {
+      "check": "exact_six_track_pages",
+      "passed": true
+    },
+    {
+      "check": "historical_track_text_preserved:conductor/tracks/t02-kabuki/index.md",
+      "passed": true
+    },
+    {
+      "check": "track_delivery_gate_preserved:conductor/tracks/t02-kabuki/index.md",
+      "passed": true
+    },
+    {
+      "check": "historical_track_text_preserved:conductor/tracks/t02-kabuki/plan.md",
+      "passed": true
+    },
+    {
+      "check": "track_delivery_gate_preserved:conductor/tracks/t02-kabuki/plan.md",
+      "passed": true
+    },
+    {
+      "check": "historical_track_text_preserved:conductor/tracks/t06-toxin/index.md",
+      "passed": true
+    },
+    {
+      "check": "track_delivery_gate_preserved:conductor/tracks/t06-toxin/index.md",
+      "passed": true
+    },
+    {
+      "check": "historical_track_text_preserved:conductor/tracks/t06-toxin/plan.md",
+      "passed": true
+    },
+    {
+      "check": "track_delivery_gate_preserved:conductor/tracks/t06-toxin/plan.md",
+      "passed": true
+    },
+    {
+      "check": "historical_track_text_preserved:conductor/tracks/v02-comparative-venomics/index.md",
+      "passed": true
+    },
+    {
+      "check": "track_delivery_gate_preserved:conductor/tracks/v02-comparative-venomics/index.md",
+      "passed": true
+    },
+    {
+      "check": "historical_track_text_preserved:conductor/tracks/v02-comparative-venomics/plan.md",
+      "passed": true
+    },
+    {
+      "check": "track_delivery_gate_preserved:conductor/tracks/v02-comparative-venomics/plan.md",
+      "passed": true
+    },
+    {
+      "check": "new_relative_link:conductor/tracks/t02-kabuki/index.md:../../../research/qualification/scientific-use-2026-12-12/README.md",
+      "passed": true
+    },
+    {
+      "check": "new_relative_link:conductor/tracks/t02-kabuki/index.md:../../../research/qualification/scientific-use-2026-12-12/receiving.json",
+      "passed": true
+    },
+    {
+      "check": "new_relative_link:conductor/tracks/t02-kabuki/plan.md:../../../research/qualification/scientific-use-2026-12-12/README.md",
+      "passed": true
+    },
+    {
+      "check": "new_relative_link:conductor/tracks/t02-kabuki/plan.md:../../../research/qualification/scientific-use-2026-12-12/receiving.json",
+      "passed": true
+    },
+    {
+      "check": "new_relative_link:conductor/tracks/t06-toxin/index.md:../../../research/qualification/scientific-use-2026-12-12/README.md",
+      "passed": true
+    },
+    {
+      "check": "new_relative_link:conductor/tracks/t06-toxin/index.md:../../../research/qualification/scientific-use-2026-12-12/receiving.json",
+      "passed": true
+    },
+    {
+      "check": "new_relative_link:conductor/tracks/t06-toxin/plan.md:../../../research/qualification/scientific-use-2026-12-12/README.md",
+      "passed": true
+    },
+    {
+      "check": "new_relative_link:conductor/tracks/t06-toxin/plan.md:../../../research/qualification/scientific-use-2026-12-12/receiving.json",
+      "passed": true
+    },
+    {
+      "check": "new_relative_link:conductor/tracks/v02-comparative-venomics/index.md:../../../research/qualification/scientific-use-2026-12-12/README.md",
+      "passed": true
+    },
+    {
+      "check": "new_relative_link:conductor/tracks/v02-comparative-venomics/index.md:../../../research/qualification/scientific-use-2026-12-12/receiving.json",
+      "passed": true
+    },
+    {
+      "check": "new_relative_link:conductor/tracks/v02-comparative-venomics/plan.md:../../../research/qualification/scientific-use-2026-12-12/README.md",
+      "passed": true
+    },
+    {
+      "check": "new_relative_link:conductor/tracks/v02-comparative-venomics/plan.md:../../../research/qualification/scientific-use-2026-12-12/receiving.json",
+      "passed": true
+    },
+    {
+      "check": "new_relative_link:research/qualification/scientific-use-2026-12-12/README.md:receiving.json",
+      "passed": true
+    },
+    {
+      "check": "official_engine_pin_unchanged",
+      "passed": true
+    },
+    {
+      "check": "official_engine_exact_bytes",
+      "passed": true
+    },
+    {
+      "check": "official_wrapper_unchanged",
+      "passed": true
+    },
+    {
+      "check": "official_baseline_validation",
+      "passed": true,
+      "detail": {
+        "exit_code": 0
+      }
+    },
+    {
+      "check": "official_baseline_render",
+      "passed": true,
+      "detail": {
+        "exit_code": 0
+      }
+    },
+    {
+      "check": "official_generated_tracks_match:baseline",
+      "passed": true
+    },
+    {
+      "check": "official_candidate_validation",
+      "passed": true,
+      "detail": {
+        "exit_code": 0
+      }
+    },
+    {
+      "check": "official_candidate_render",
+      "passed": true,
+      "detail": {
+        "exit_code": 0
+      }
+    },
+    {
+      "check": "official_generated_tracks_match:candidate",
+      "passed": true
+    },
+    {
+      "check": "generated_tracks_byte_identical",
+      "passed": true
+    },
+    {
+      "check": "official_candidate_conflict_check",
+      "passed": true,
+      "detail": {
+        "exit_code": 0
+      }
+    },
+    {
+      "check": "private_retained_artifact_pin:kabuki.protocol",
+      "passed": true
+    },
+    {
+      "check": "private_retained_artifact_pin:kabuki.consumer",
+      "passed": true
+    },
+    {
+      "check": "private_retained_artifact_pin:kabuki.prospective_review",
+      "passed": true
+    },
+    {
+      "check": "private_retained_artifact_pin:kabuki.admission",
+      "passed": true
+    },
+    {
+      "check": "private_retained_artifact_pin:kabuki.result",
+      "passed": true
+    },
+    {
+      "check": "private_retained_artifact_pin:kabuki.independent_receiving",
+      "passed": true
+    },
+    {
+      "check": "private_retained_artifact_pin:kabuki.n2",
+      "passed": true
+    },
+    {
+      "check": "private_retained_artifact_pin:kabuki.private_package",
+      "passed": true
+    },
+    {
+      "check": "private_retained_artifact_pin:pgx.clinpgx_source_receiving.independent_review",
+      "passed": true
+    },
+    {
+      "check": "private_retained_artifact_pin:pgx.protocol",
+      "passed": true
+    },
+    {
+      "check": "private_retained_artifact_pin:pgx.admission",
+      "passed": true
+    },
+    {
+      "check": "private_retained_artifact_pin:pgx.format_repair_admission",
+      "passed": true
+    },
+    {
+      "check": "private_retained_artifact_pin:pgx.consumer",
+      "passed": true
+    },
+    {
+      "check": "private_retained_artifact_pin:pgx.result",
+      "passed": true
+    },
+    {
+      "check": "private_retained_artifact_pin:pgx.independent_review",
+      "passed": true
+    },
+    {
+      "check": "private_retained_artifact_pin:pgx.n2",
+      "passed": true
+    },
+    {
+      "check": "private_retained_artifact_pin:pgx.private_package",
+      "passed": true
+    },
+    {
+      "check": "private_retained_artifact_pin:bothrops.protocol",
+      "passed": true
+    },
+    {
+      "check": "private_retained_artifact_pin:bothrops.admission",
+      "passed": true
+    },
+    {
+      "check": "private_retained_artifact_pin:bothrops.result",
+      "passed": true
+    },
+    {
+      "check": "private_retained_artifact_pin:bothrops.independent_receiving",
+      "passed": true
+    },
+    {
+      "check": "private_retained_artifact_pin:bothrops.n2",
+      "passed": true
+    },
+    {
+      "check": "private_retained_artifact_pin:morbakka.protocol",
+      "passed": true
+    },
+    {
+      "check": "private_retained_artifact_pin:morbakka.result",
+      "passed": true
+    },
+    {
+      "check": "private_retained_artifact_pin:morbakka.independent_receiving",
+      "passed": true
+    },
+    {
+      "check": "private_retained_artifact_pin:venomics_private_package",
+      "passed": true
+    },
+    {
+      "check": "private_retained_artifact_pin:prior_publication_receiving",
+      "passed": true
+    },
+    {
+      "check": "kabuki_all_six_panels_exact",
+      "passed": true
+    },
+    {
+      "check": "kabuki_cross_model_exact",
+      "passed": true
+    },
+    {
+      "check": "kabuki_all_bin_dispositions_and_means",
+      "passed": true
+    },
+    {
+      "check": "kabuki_bound_and_source_result_identity",
+      "passed": true
+    },
+    {
+      "check": "kabuki_independent_error_bounds_exact",
+      "passed": true
+    },
+    {
+      "check": "kabuki_scope_does_not_promote_inference",
+      "passed": true
+    },
+    {
+      "check": "pgx_primary_complete_metrics_exact",
+      "passed": true
+    },
+    {
+      "check": "pgx_source_and_all_dispositions",
+      "passed": true
+    },
+    {
+      "check": "pgx_checks_and_predicted_bytes_exact",
+      "passed": true
+    },
+    {
+      "check": "pgx_first_zero_score_and_held_scope_retained",
+      "passed": true
+    },
+    {
+      "check": "clinpgx_archive_and_counts_exact",
+      "passed": true
+    },
+    {
+      "check": "bothrops_full_finite_family_exact",
+      "passed": true
+    },
+    {
+      "check": "bothrops_original_table_source_and_freeze_preserved",
+      "passed": true
+    },
+    {
+      "check": "morbakka_source_exact_versions_and_bytes",
+      "passed": true
+    },
+    {
+      "check": "morbakka_independent_full_source_qa",
+      "passed": true
+    },
+    {
+      "check": "morbakka_no_independence_or_inference_added",
+      "passed": true
+    },
+    {
+      "check": "prior_publication_independent_receipt_byte_identical",
+      "passed": true
+    },
+    {
+      "check": "prior_publication_actual_pr_and_main",
+      "passed": true
+    },
+    {
+      "check": "prior_publication_actual_native_and_full_strict",
+      "passed": true
+    },
+    {
+      "check": "prior_publication_immutable_objects_and_legacy_alias",
+      "passed": true
+    },
+    {
+      "check": "prior_closure_does_not_receive_new_science",
+      "passed": true
+    },
+    {
+      "check": "new_repository_delivery_and_scientific_gates_retained",
+      "passed": true
+    },
+    {
+      "check": "public_selection_scope_retained",
+      "passed": true
+    },
+    {
+      "check": "no_private_absolute_paths_or_signed_download_parameters",
+      "passed": true
+    },
+    {
+      "check": "historical_missing_acceptance_failure_retained",
+      "passed": true
+    },
+    {
+      "check": "author_unicode_cleanup_previous_pins_retained",
+      "passed": true
+    },
+    {
+      "check": "manifest_and_candidate_stable_during_review",
+      "passed": true
+    }
+  ],
+  "milestones": {
+    "count": 71,
+    "status_changes": 0,
+    "prerequisite_changes": 0,
+    "only_scope_extensions": [
+      "T02.results",
+      "T06.pgx_benchmark",
+      "T06.pgx_reference",
+      "V02.animal_evidence",
+      "V02.animal_results"
+    ]
+  },
+  "packages": {
+    "existing": 13,
+    "unchanged_existing": 12,
+    "received_prior_package": "WP-EVIDENCE-PUBLICATION-05",
+    "prior_pr": 221,
+    "new_active_package": "WP-SCIENTIFIC-USE-06",
+    "active_packages": [
+      "WP-ASSURANCE-01",
+      "WP-SCIENTIFIC-USE-06"
+    ],
+    "reservation_collisions": []
+  },
+  "official_engine_pin": {
+    "schema_version": 1,
+    "repository": "edithatogo/repository-standards",
+    "revision": "71a715290062489467f625d87ee887336133e411",
+    "path": "scripts/work_packages.py",
+    "sha256": "ba01981263bf4aa628922dd8a6ed38fc277200697c5b13a73ee5aa9f63e60231",
+    "size_bytes": 22234
+  },
+  "actual_official_commands": [
+    {
+      "operation": "baseline_validation",
+      "command": "python3.15.2 -I -S -B <root>/scripts/repo_context.py --root <root> --engine <pinned-engine> validate",
+      "exit_code": 0,
+      "result": {
+        "authority": {
+          "remote_state_verified": false,
+          "scientific_acceptance": false,
+          "status_mutation": false,
+          "write_authorized": false
+        },
+        "errors": []
+      }
+    },
+    {
+      "operation": "candidate_validation",
+      "command": "python3.15.2 -I -S -B <root>/scripts/repo_context.py --root <root> --engine <pinned-engine> validate",
+      "exit_code": 0,
+      "result": {
+        "authority": {
+          "remote_state_verified": false,
+          "scientific_acceptance": false,
+          "status_mutation": false,
+          "write_authorized": false
+        },
+        "errors": []
+      }
+    },
+    {
+      "operation": "candidate_conflicts",
+      "command": "python3.15.2 -I -S -B <pinned-engine> --manifest conductor/work-packages.json --dag conductor/dependencies.json --root <candidate> [all eleven --changed-path entries] conflicts WP-SCIENTIFIC-USE-06",
+      "exit_code": 0,
+      "result": {
+        "authority": {
+          "remote_state_verified": false,
+          "scientific_acceptance": false,
+          "status_mutation": false,
+          "write_authorized": false
+        },
+        "errors": []
+      }
+    }
+  ],
+  "retained_artifact_bindings": [
+    {
+      "role": "kabuki.protocol",
+      "file_name": "protocol.md",
+      "bytes": 11224,
+      "sha256": "25c8bbb9bad9b9ca7e36eb1c2fa6ca3c3b1bb5daa10643c9357d2d24de31b735"
+    },
+    {
+      "role": "kabuki.consumer",
+      "file_name": "summarize_regions.py",
+      "bytes": 15325,
+      "sha256": "19081b917bda70b5d3b5daf7899301fb9aef4584f108d1df70a48086ab85d505"
+    },
+    {
+      "role": "kabuki.prospective_review",
+      "file_name": "prospective-review.json",
+      "bytes": 5241,
+      "sha256": "3899b7aeaa4c61285c5e35a214692395058d7c471ddeaac2b1a3e7d41a9b2287"
+    },
+    {
+      "role": "kabuki.admission",
+      "file_name": "admission.json",
+      "bytes": 974,
+      "sha256": "8b14fbd22e4a3af3995596625858c4863ea834977cb899edf1398a8ca4e26495"
+    },
+    {
+      "role": "kabuki.result",
+      "file_name": "results.json",
+      "bytes": 10482,
+      "sha256": "6ddd8910a060a858017b5aef119d66aa4099db52db4526af631c24e47b03bf47"
+    },
+    {
+      "role": "kabuki.independent_receiving",
+      "file_name": "independent-receiving.json",
+      "bytes": 8272,
+      "sha256": "800b389dddfb3beeb53016c5432a8b4c2cfa6d0ff65bd1bcc6f532711e035198"
+    },
+    {
+      "role": "kabuki.n2",
+      "file_name": "n2-reappraisal.json",
+      "bytes": 3220,
+      "sha256": "42548dcdfeb611fa767d778d5280e96cc14fd73fd2a752811c1fff90427bbf46"
+    },
+    {
+      "role": "kabuki.private_package",
+      "file_name": "kabuki-regional-scientific-use-2026-12-12.zip",
+      "bytes": 74267091,
+      "sha256": "3bde7077f1ceabadb9627bac4d7c8d9ff89336416fe370ced9c7c24f168d7692"
+    },
+    {
+      "role": "pgx.clinpgx_source_receiving.independent_review",
+      "file_name": "clinpgx-independent-source-review-python3152.json",
+      "bytes": 2404,
+      "sha256": "835e0e20388e49d121668963aa3875c77e1dbf3fd4784a61bb0ee35ea1749485"
+    },
+    {
+      "role": "pgx.protocol",
+      "file_name": "protocol.md",
+      "bytes": 7262,
+      "sha256": "ce4dc2361e2de0a8003768e39a243685cf3574a0b64b64ab0b13d30d28b10b70"
+    },
+    {
+      "role": "pgx.admission",
+      "file_name": "admission.json",
+      "bytes": 889,
+      "sha256": "5b0b36958196065354bbbab6233b693a68fb0df82707297d5e049419cbb71cf5"
+    },
+    {
+      "role": "pgx.format_repair_admission",
+      "file_name": "format-v2-admission.json",
+      "bytes": 611,
+      "sha256": "c24544b2e57fd7ddf79d36f18f6b1a627c5ffc4a19b4a240df186c065aaa59c4"
+    },
+    {
+      "role": "pgx.consumer",
+      "file_name": "benchmark-format-v2.py",
+      "bytes": 15087,
+      "sha256": "8ffb76eb1dfb00c78c016b8010fdc93917f997ced05814ca48f40bd0271d73b1"
+    },
+    {
+      "role": "pgx.result",
+      "file_name": "results.json",
+      "bytes": 63962,
+      "sha256": "a466db0593c2e13d9248b6b64889ccb1493f5ff11d98ea4a9c495464e1aada4a"
+    },
+    {
+      "role": "pgx.independent_review",
+      "file_name": "independent-review.json",
+      "bytes": 300311,
+      "sha256": "e046ef6975da462e1fd15f4fd404aba375f2e1fbf30b7e823073c677a7487af1"
+    },
+    {
+      "role": "pgx.n2",
+      "file_name": "N2.md",
+      "bytes": 6817,
+      "sha256": "c0167d40a198b3fcb797b346a6298ea5aaafb4f49c30c6988f868de9a3b5a7a8"
+    },
+    {
+      "role": "pgx.private_package",
+      "file_name": "pgx-scientific-use-2026-12-12.zip",
+      "bytes": 1684685,
+      "sha256": "8e258e152483aa13094365158a941c74fe2533e295bd508fcc1039082df69b96"
+    },
+    {
+      "role": "bothrops.protocol",
+      "file_name": "protocol.json",
+      "bytes": 8369,
+      "sha256": "95113d76688182e6ae46a4ebe4c3ea1508e1d090d2921e8aec892b05d093c932"
+    },
+    {
+      "role": "bothrops.admission",
+      "file_name": "admission.json",
+      "bytes": 704,
+      "sha256": "528b12526cbeddd759afcc105fc755cad838fe72753b3f9d5892b767571b0693"
+    },
+    {
+      "role": "bothrops.result",
+      "file_name": "complete-results.json",
+      "bytes": 484872,
+      "sha256": "94f383f9baea89e02ab3f1d109547a0c0630b02be2689c3f78de6a56367c1691"
+    },
+    {
+      "role": "bothrops.independent_receiving",
+      "file_name": "root-independent-receiving.json",
+      "bytes": 1569,
+      "sha256": "75fba93330fc850bc9b5a90be36eac142c32e3f3cd7fea62ddd85f2e11979207"
+    },
+    {
+      "role": "bothrops.n2",
+      "file_name": "n2-reappraisal.json",
+      "bytes": 5146,
+      "sha256": "ab18615e3a4b68a7dad726331e964c5459c61b3754e9d20bbb8782edd11e8a16"
+    },
+    {
+      "role": "morbakka.protocol",
+      "file_name": "protocol.json",
+      "bytes": 3805,
+      "sha256": "ba08519465a01188212907371994da85229b6babeff22d22e2fa515343e35b54"
+    },
+    {
+      "role": "morbakka.result",
+      "file_name": "reference-comparison.json",
+      "bytes": 60677,
+      "sha256": "6271a6f70d45061e9e7bc53f1117297f54333a14cfe145ccc6aa53bcb5345449"
+    },
+    {
+      "role": "morbakka.independent_receiving",
+      "file_name": "root-independent-receiving.json",
+      "bytes": 1054,
+      "sha256": "9bcbdc49651c10cb193dfff251fdf970e21e7cc5d7e51927c7f7313fb7eb19d9"
+    },
+    {
+      "role": "venomics_private_package",
+      "file_name": "venomics-scientific-use-2026-12-12.zip",
+      "bytes": 1995852,
+      "sha256": "663b22da34de0784bba658ff137ed452f77eb553d6a0c85e71a0b1dfa760e239"
+    },
+    {
+      "role": "prior_publication_receiving",
+      "file_name": "prior-publication-receiving.json",
+      "bytes": 8206,
+      "sha256": "1e0eb03fa10525b406bfd197c10127df47688554b05f3a6f814fd6b0e5245f34"
+    }
+  ],
+  "historical_author_repair": {
+    "file_name": "candidate-validation-attempt1.json",
+    "bytes": 630,
+    "sha256": "1b2123d1a05885c2b773eb9db9a90d9aa492684fcae1ca3d75ada95161aa97b2",
+    "initial_exit_code": 1,
+    "initial_error": "WP-EVIDENCE-PUBLICATION-05: received package needs source-bound acceptance and receiving evidence",
+    "repair": "Added an acceptance evidence entry, in addition to receiving, both bound to the actual independent prior-publication receipt. No validator or gate was changed.",
+    "independent_rerun": "passed"
+  },
+  "unicode_cleanup_prior_manifest": {
+    "file_name": "candidate-files-before-unicode-preservation.json",
+    "bytes": 3043,
+    "sha256": "4c6f2773206abf18602108bd9c3a0a033f4182d1df9a66fcbc372fca5f6d6ff0"
+  },
+  "checker": {
+    "file_name": "conductor-integration-checker.py",
+    "bytes": 26056,
+    "sha256": "e978c8241204ddbc066ac66423becd701f76134132b685fd9c3403ae65280270"
+  },
+  "runtime": "3.15.2",
+  "review_limits": [
+    "No source edits; candidate builder and scientific producers were not imported or invoked.",
+    "Previously independent full-family scientific receipts were rebound to exact retained bytes; this integration review is not an additional full scientific replay.",
+    "Prior-publication native-hook and 44/44 receipts bind PR221, not this new candidate.",
+    "WP-SCIENTIFIC-USE-06 stays active until its actual current-base installed-hook replay, full hosted checks, protected integration and receiving-main verification.",
+    "Aggregate-only disclosure review does not replace the current candidate's required privacy and security checks.",
+    "PGx remains partial with 36 relations in nine documents held and 19 unrecognized notes; no independent clinical ADR gold.",
+    "Kabuki remains descriptive; Bothrops remains a finite published-table replay; Morbakka preserves source-label, specimen/date, shared lineage and missing paper-reference uncertainty."
+  ]
+}

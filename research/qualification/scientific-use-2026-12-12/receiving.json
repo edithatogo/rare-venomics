@@ -1,0 +1,725 @@
+{
+  "schema_version": 1,
+  "record_date": "2026-12-12",
+  "date_timezone": "Australia/Brisbane",
+  "record_type": "bounded_private_scientific_use_public_aggregate_receipt",
+  "source_main": "cfaf051b482ec33a141e38f62b9d361dea752768",
+  "work_package": "WP-SCIENTIFIC-USE-06",
+  "scientific_use_authority": "Existing institutional determination and owner direction to continue current research use; no new blanket institutional permission required.",
+  "repository_delivery": "Pending this candidate's actual installed-hook, hosted checks, protected integration and receiving-main verification; standalone scientific checks do not supply those gates.",
+  "disclosure": {
+    "selection": "Aggregate findings, source identifiers and artifact hashes only",
+    "private_full_outputs_selected_for_publication": false,
+    "source_sentence_text_selected": false,
+    "per_probe_or_person_level_values_selected": false,
+    "publisher_workbooks_selected": false
+  },
+  "kabuki": {
+    "decision": "received_complete_exploratory_region_summary",
+    "new_model_fit": false,
+    "region_hypothesis_testing": false,
+    "pathway_analysis": false,
+    "clinical_validation": false,
+    "protocol": {
+      "file_name": "protocol.md",
+      "bytes": 11224,
+      "sha256": "25c8bbb9bad9b9ca7e36eb1c2fa6ca3c3b1bb5daa10643c9357d2d24de31b735"
+    },
+    "consumer": {
+      "file_name": "summarize_regions.py",
+      "bytes": 15325,
+      "sha256": "19081b917bda70b5d3b5daf7899301fb9aef4584f108d1df70a48086ab85d505"
+    },
+    "prospective_review": {
+      "file_name": "prospective-review.json",
+      "bytes": 5241,
+      "sha256": "3899b7aeaa4c61285c5e35a214692395058d7c471ddeaac2b1a3e7d41a9b2287"
+    },
+    "admission": {
+      "file_name": "admission.json",
+      "bytes": 974,
+      "sha256": "8b14fbd22e4a3af3995596625858c4863ea834977cb899edf1398a8ca4e26495"
+    },
+    "result": {
+      "file_name": "results.json",
+      "bytes": 10482,
+      "sha256": "6ddd8910a060a858017b5aef119d66aa4099db52db4526af631c24e47b03bf47"
+    },
+    "independent_receiving": {
+      "file_name": "independent-receiving.json",
+      "bytes": 8272,
+      "sha256": "800b389dddfb3beeb53016c5432a8b4c2cfa6d0ff65bd1bcc6f532711e035198"
+    },
+    "n2": {
+      "file_name": "n2-reappraisal.json",
+      "bytes": 3220,
+      "sha256": "42548dcdfeb611fa767d778d5280e96cc14fd73fd2a752811c1fff90427bbf46"
+    },
+    "original_n1_sha256": "86911df6d17efa330ac4fc02f20f94bde9b8a86fc5756ab03a38c80929df0417",
+    "coordinate_sha256": "99ac866343ed2ffada21041a74c972445ac86ed9db5c2ad9b6d8c57bad5d74d7",
+    "candidate_bins_per_panel": 197039,
+    "duplicate_anchor_probes_excluded": 2,
+    "panels": [
+      {
+        "candidate_bins": 197039,
+        "correlations": {
+          "pearson": 0.490167859377216,
+          "spearman": 0.37651080833643125,
+          "status": "descriptive_only"
+        },
+        "counts": {
+          "common_probes_all_bins": 380924,
+          "common_probes_summarized_bins": 214963,
+          "discovery_mixed_sign_bins": 31894,
+          "held_insufficient_common": 153640,
+          "opposite": 16452,
+          "replication_mixed_sign_bins": 32243,
+          "same": 26947,
+          "summarized": 43399
+        },
+        "discovery_fitted_features": 385605,
+        "median_absolute_difference": 0.09241988225707778,
+        "median_absolute_discovery_mean": 0.09360982663614527,
+        "median_absolute_replication_mean": 0.06817925623647204,
+        "median_replication_minus_discovery": 0.023395315307089166,
+        "panel": "primary__primary",
+        "region_hypothesis_testing": false,
+        "replication_fitted_features": 397004,
+        "same_direction_nonzero": {
+          "denominator": 43399,
+          "numerator": 26947,
+          "value": 0.6209129242609277
+        }
+      },
+      {
+        "candidate_bins": 197039,
+        "correlations": {
+          "pearson": 0.4763698698945556,
+          "spearman": 0.36259189209724774,
+          "status": "descriptive_only"
+        },
+        "counts": {
+          "common_probes_all_bins": 399581,
+          "common_probes_summarized_bins": 227326,
+          "discovery_mixed_sign_bins": 33399,
+          "held_insufficient_common": 151715,
+          "opposite": 17297,
+          "replication_mixed_sign_bins": 33728,
+          "same": 28027,
+          "summarized": 45324
+        },
+        "discovery_fitted_features": 401271,
+        "median_absolute_difference": 0.09415863857737741,
+        "median_absolute_discovery_mean": 0.09477889004880186,
+        "median_absolute_replication_mean": 0.06879899370179918,
+        "median_replication_minus_discovery": 0.021893416573854824,
+        "panel": "primary__sensitivity",
+        "region_hypothesis_testing": false,
+        "replication_fitted_features": 403830,
+        "same_direction_nonzero": {
+          "denominator": 45324,
+          "numerator": 28027,
+          "value": 0.618369958520872
+        }
+      },
+      {
+        "candidate_bins": 197039,
+        "correlations": {
+          "pearson": 0.24657034611906242,
+          "spearman": 0.2033381899617077,
+          "status": "descriptive_only"
+        },
+        "counts": {
+          "common_probes_all_bins": 380924,
+          "common_probes_summarized_bins": 214963,
+          "discovery_mixed_sign_bins": 32903,
+          "held_insufficient_common": 153640,
+          "opposite": 18747,
+          "replication_mixed_sign_bins": 34167,
+          "same": 24652,
+          "summarized": 43399
+        },
+        "discovery_fitted_features": 385605,
+        "median_absolute_difference": 0.15447084119902205,
+        "median_absolute_discovery_mean": 0.12199752366045997,
+        "median_absolute_replication_mean": 0.12096918799898149,
+        "median_replication_minus_discovery": 0.00182824096703667,
+        "panel": "array_row__primary",
+        "region_hypothesis_testing": false,
+        "replication_fitted_features": 397004,
+        "same_direction_nonzero": {
+          "denominator": 43399,
+          "numerator": 24652,
+          "value": 0.5680315214636282
+        }
+      },
+      {
+        "candidate_bins": 197039,
+        "correlations": {
+          "pearson": 0.2488158219614977,
+          "spearman": 0.2103165800044971,
+          "status": "descriptive_only"
+        },
+        "counts": {
+          "common_probes_all_bins": 398759,
+          "common_probes_summarized_bins": 226640,
+          "discovery_mixed_sign_bins": 34325,
+          "held_insufficient_common": 151816,
+          "opposite": 19445,
+          "replication_mixed_sign_bins": 35678,
+          "same": 25778,
+          "summarized": 45223
+        },
+        "discovery_fitted_features": 400579,
+        "median_absolute_difference": 0.1568239299459268,
+        "median_absolute_discovery_mean": 0.12420578412169732,
+        "median_absolute_replication_mean": 0.12139985102516898,
+        "median_replication_minus_discovery": 0.000691844431006703,
+        "panel": "array_row__sensitivity",
+        "region_hypothesis_testing": false,
+        "replication_fitted_features": 403652,
+        "same_direction_nonzero": {
+          "denominator": 45223,
+          "numerator": 25778,
+          "value": 0.5700196802511996
+        }
+      },
+      {
+        "candidate_bins": 197039,
+        "correlations": {
+          "pearson": 0.08975839097702137,
+          "spearman": -0.02466997957161338,
+          "status": "descriptive_only"
+        },
+        "counts": {
+          "common_probes_all_bins": 380924,
+          "common_probes_summarized_bins": 214963,
+          "discovery_mixed_sign_bins": 32813,
+          "held_insufficient_common": 153640,
+          "opposite": 22699,
+          "replication_mixed_sign_bins": 33268,
+          "same": 20700,
+          "summarized": 43399
+        },
+        "discovery_fitted_features": 385605,
+        "median_absolute_difference": 0.2459763322349816,
+        "median_absolute_discovery_mean": 0.1281686635279064,
+        "median_absolute_replication_mean": 0.19251973334028527,
+        "median_replication_minus_discovery": -0.04061331530136422,
+        "panel": "array_row_column__primary",
+        "region_hypothesis_testing": false,
+        "replication_fitted_features": 397004,
+        "same_direction_nonzero": {
+          "denominator": 43399,
+          "numerator": 20700,
+          "value": 0.47696951542662275
+        }
+      },
+      {
+        "candidate_bins": 197039,
+        "correlations": {
+          "pearson": 0.08437438099701218,
+          "spearman": -0.03001899313628377,
+          "status": "descriptive_only"
+        },
+        "counts": {
+          "common_probes_all_bins": 398530,
+          "common_probes_summarized_bins": 226473,
+          "discovery_mixed_sign_bins": 34241,
+          "held_insufficient_common": 151836,
+          "opposite": 23710,
+          "replication_mixed_sign_bins": 34731,
+          "same": 21493,
+          "summarized": 45203
+        },
+        "discovery_fitted_features": 400579,
+        "median_absolute_difference": 0.24980655551150902,
+        "median_absolute_discovery_mean": 0.1302595026041902,
+        "median_absolute_replication_mean": 0.19464608463731434,
+        "median_replication_minus_discovery": -0.04059735917317717,
+        "panel": "array_row_column__sensitivity",
+        "region_hypothesis_testing": false,
+        "replication_fitted_features": 403188,
+        "same_direction_nonzero": {
+          "denominator": 45203,
+          "numerator": 21493,
+          "value": 0.47547729133022143
+        }
+      }
+    ],
+    "cross_model": {
+      "direction_counts": {
+        "primary_vs_array_row__discovery__opposite": 9099,
+        "primary_vs_array_row__discovery__same": 34300,
+        "primary_vs_array_row__replication__opposite": 18938,
+        "primary_vs_array_row__replication__same": 24461,
+        "primary_vs_array_row_column__discovery__opposite": 9258,
+        "primary_vs_array_row_column__discovery__same": 34141,
+        "primary_vs_array_row_column__replication__opposite": 20867,
+        "primary_vs_array_row_column__replication__same": 22532
+      },
+      "dispositions": {
+        "comparable": 43399,
+        "held_not_summarized_in_all_models": 153640
+      }
+    },
+    "independent_checks": {
+      "bin_dispositions": 1182234,
+      "common_membership_rows": 2339642,
+      "means": 531894,
+      "cross_model_dispositions": 197039,
+      "maximum_absolute_mean_error": 8.881784197001252e-16,
+      "maximum_absolute_pearson_error": 5.551115123125783e-17,
+      "new_arithmetic_bound": 1e-12,
+      "original_cpg_or_pr188_bound_changed": false
+    },
+    "limits": [
+      "Descriptive conditional M-value effect averages; no DMR, significance, uncertainty, pathway or clinical claim",
+      "Prior CpG results were known; new extension frozen before its regional outcomes only",
+      "All original assay, staining, age, cell-composition, recruitment and sample-size limitations retained",
+      "Sensitivity panels can combine effects fitted to different observations; model sensitivity does not identify causality"
+    ],
+    "private_package": {
+      "file_name": "kabuki-regional-scientific-use-2026-12-12.zip",
+      "bytes": 74267091,
+      "sha256": "3bde7077f1ceabadb9627bac4d7c8d9ff89336416fe370ced9c7c24f168d7692"
+    }
+  },
+  "pgx": {
+    "decision": "verified_partial_research_modality_benchmark",
+    "corpus_source": {
+      "repository": "https://github.com/practikpharma/PGxCorpus",
+      "revision": "067513c1ed0ad55c28e62aef5a5bc14b6945595e",
+      "tar_sha256": "615d2a3b33c2d86b78b2e833b586e53280cb91736c359796f772b92d519c5462",
+      "license": "CC BY-NC 4.0",
+      "documents": 945,
+      "pmids": 911,
+      "relations": 2871
+    },
+    "clinpgx_source_receiving": {
+      "archive_sha256": "26d19d72d9c2542bed65c92a3773f08e4cd28b46aa30fcb8397d8b935a4d55fa",
+      "archive_bytes": 4332334,
+      "members": 7,
+      "annotations": 29903,
+      "study_parameter_rows": 36209,
+      "unresolved_parameter_references": 0,
+      "annotations_without_parameters": 1272,
+      "independent_review": {
+        "file_name": "clinpgx-independent-source-review-python3152.json",
+        "bytes": 2404,
+        "sha256": "835e0e20388e49d121668963aa3875c77e1dbf3fd4784a61bb0ee35ea1749485"
+      }
+    },
+    "received_documents": 936,
+    "held_documents": 9,
+    "scored_relations": 2835,
+    "held_relations": 36,
+    "noncanonical_notes": 19,
+    "protocol": {
+      "file_name": "protocol.md",
+      "bytes": 7262,
+      "sha256": "ce4dc2361e2de0a8003768e39a243685cf3574a0b64b64ab0b13d30d28b10b70"
+    },
+    "admission": {
+      "file_name": "admission.json",
+      "bytes": 889,
+      "sha256": "5b0b36958196065354bbbab6233b693a68fb0df82707297d5e049419cbb71cf5"
+    },
+    "format_repair_admission": {
+      "file_name": "format-v2-admission.json",
+      "bytes": 611,
+      "sha256": "c24544b2e57fd7ddf79d36f18f6b1a627c5ffc4a19b4a240df186c065aaa59c4"
+    },
+    "consumer": {
+      "file_name": "benchmark-format-v2.py",
+      "bytes": 15087,
+      "sha256": "8ffb76eb1dfb00c78c016b8010fdc93917f997ced05814ca48f40bd0271d73b1"
+    },
+    "result": {
+      "file_name": "results.json",
+      "bytes": 63962,
+      "sha256": "a466db0593c2e13d9248b6b64889ccb1493f5ff11d98ea4a9c495464e1aada4a"
+    },
+    "independent_review": {
+      "file_name": "independent-review.json",
+      "bytes": 300311,
+      "sha256": "e046ef6975da462e1fd15f4fd404aba375f2e1fbf30b7e823073c677a7487af1"
+    },
+    "n2": {
+      "file_name": "N2.md",
+      "bytes": 6817,
+      "sha256": "c0167d40a198b3fcb797b346a6298ea5aaafb4f49c30c6988f868de9a3b5a7a8"
+    },
+    "predictions_v1_v2_identical_sha256": "cbb1fb424d32acf5e78915b6303ed3e9d916840005d98379a5538f834a7c681e",
+    "first_zero_scored_attempt_retained": true,
+    "primary": {
+      "all_affirmed": {
+        "accuracy": {
+          "denominator": 2835,
+          "numerator": 2015,
+          "value": 0.7107583774250441
+        },
+        "confusion_gold_rows_prediction_columns": {
+          "affirmed": {
+            "affirmed": 2015,
+            "hypothetical": 0,
+            "hypothetical_negated": 0,
+            "negated": 0
+          },
+          "hypothetical": {
+            "affirmed": 645,
+            "hypothetical": 0,
+            "hypothetical_negated": 0,
+            "negated": 0
+          },
+          "hypothetical_negated": {
+            "affirmed": 8,
+            "hypothetical": 0,
+            "hypothetical_negated": 0,
+            "negated": 0
+          },
+          "negated": {
+            "affirmed": 167,
+            "hypothetical": 0,
+            "hypothetical_negated": 0,
+            "negated": 0
+          }
+        },
+        "false_affirmed_given_nonaffirmed": {
+          "denominator": 820,
+          "numerator": 820,
+          "value": 1.0
+        },
+        "per_class": {
+          "affirmed": {
+            "f1": {
+              "denominator": 4850,
+              "numerator": 4030,
+              "value": 0.8309278350515464
+            },
+            "precision": {
+              "denominator": 2835,
+              "numerator": 2015,
+              "value": 0.7107583774250441
+            },
+            "recall": {
+              "denominator": 2015,
+              "numerator": 2015,
+              "value": 1.0
+            }
+          },
+          "hypothetical": {
+            "f1": {
+              "denominator": 645,
+              "numerator": 0,
+              "value": 0.0
+            },
+            "precision": {
+              "denominator": 0,
+              "numerator": 0,
+              "value": null
+            },
+            "recall": {
+              "denominator": 645,
+              "numerator": 0,
+              "value": 0.0
+            }
+          },
+          "hypothetical_negated": {
+            "f1": {
+              "denominator": 8,
+              "numerator": 0,
+              "value": 0.0
+            },
+            "precision": {
+              "denominator": 0,
+              "numerator": 0,
+              "value": null
+            },
+            "recall": {
+              "denominator": 8,
+              "numerator": 0,
+              "value": 0.0
+            }
+          },
+          "negated": {
+            "f1": {
+              "denominator": 167,
+              "numerator": 0,
+              "value": 0.0
+            },
+            "precision": {
+              "denominator": 0,
+              "numerator": 0,
+              "value": null
+            },
+            "recall": {
+              "denominator": 167,
+              "numerator": 0,
+              "value": 0.0
+            }
+          }
+        },
+        "pmid_macro_accuracy": {
+          "exact_fraction": "1800639/2493568",
+          "value": 0.7221134534931472
+        },
+        "pmids_with_relations": 880,
+        "relations": 2835
+      },
+      "sentence_cues": {
+        "accuracy": {
+          "denominator": 2835,
+          "numerator": 1863,
+          "value": 0.6571428571428571
+        },
+        "confusion_gold_rows_prediction_columns": {
+          "affirmed": {
+            "affirmed": 1572,
+            "hypothetical": 217,
+            "hypothetical_negated": 29,
+            "negated": 197
+          },
+          "hypothetical": {
+            "affirmed": 463,
+            "hypothetical": 162,
+            "hypothetical_negated": 11,
+            "negated": 9
+          },
+          "hypothetical_negated": {
+            "affirmed": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 3,
+            "negated": 5
+          },
+          "negated": {
+            "affirmed": 11,
+            "hypothetical": 3,
+            "hypothetical_negated": 27,
+            "negated": 126
+          }
+        },
+        "false_affirmed_given_nonaffirmed": {
+          "denominator": 820,
+          "numerator": 474,
+          "value": 0.5780487804878048
+        },
+        "per_class": {
+          "affirmed": {
+            "f1": {
+              "denominator": 4061,
+              "numerator": 3144,
+              "value": 0.7741935483870968
+            },
+            "precision": {
+              "denominator": 2046,
+              "numerator": 1572,
+              "value": 0.7683284457478006
+            },
+            "recall": {
+              "denominator": 2015,
+              "numerator": 1572,
+              "value": 0.7801488833746898
+            }
+          },
+          "hypothetical": {
+            "f1": {
+              "denominator": 1027,
+              "numerator": 324,
+              "value": 0.3154819863680623
+            },
+            "precision": {
+              "denominator": 382,
+              "numerator": 162,
+              "value": 0.42408376963350786
+            },
+            "recall": {
+              "denominator": 645,
+              "numerator": 162,
+              "value": 0.25116279069767444
+            }
+          },
+          "hypothetical_negated": {
+            "f1": {
+              "denominator": 78,
+              "numerator": 6,
+              "value": 0.07692307692307693
+            },
+            "precision": {
+              "denominator": 70,
+              "numerator": 3,
+              "value": 0.04285714285714286
+            },
+            "recall": {
+              "denominator": 8,
+              "numerator": 3,
+              "value": 0.375
+            }
+          },
+          "negated": {
+            "f1": {
+              "denominator": 504,
+              "numerator": 252,
+              "value": 0.5
+            },
+            "precision": {
+              "denominator": 337,
+              "numerator": 126,
+              "value": 0.37388724035608306
+            },
+            "recall": {
+              "denominator": 167,
+              "numerator": 126,
+              "value": 0.7544910179640718
+            }
+          }
+        },
+        "pmid_macro_accuracy": {
+          "exact_fraction": "386938999/561052800",
+          "value": 0.6896659262728927
+        },
+        "pmids_with_relations": 880,
+        "relations": 2835
+      }
+    },
+    "independent_checks": 2914,
+    "constructed_controls": 22,
+    "adverse_vocabulary_is_independent_adr_eligibility": false,
+    "limits": [
+      "Supplied gold relations; not entity or relation detection",
+      "No model fitting or tuning; no clinical extraction admission",
+      "Every relation in nine affected documents held without guessing note meaning",
+      "PMID dependence retained; no population confidence interval or clinical actionability claim"
+    ],
+    "private_package": {
+      "file_name": "pgx-scientific-use-2026-12-12.zip",
+      "bytes": 1684685,
+      "sha256": "8e258e152483aa13094365158a941c74fe2533e295bd508fcc1039082df69b96"
+    },
+    "held_relation_adjudication_packet": {
+      "file_name": "pgx-held-relations-adjudication-2026-12-12.zip",
+      "bytes": 783916,
+      "sha256": "4c5727ccdb6278396fb762fab1366dca3c007e0b4746d8a4f60df413e282b828",
+      "held_documents": 9,
+      "held_relations": 36,
+      "source_note_occurrences": 31,
+      "noncanonical_notes": 19,
+      "other_relations_held_by_document_policy": 17,
+      "proposed_and_adjudicated_label_cells_blank": 72,
+      "adjudication_and_reviewer_cells_blank": 288,
+      "core_manifest_sha256": "19984c1f1cef30aa3851b5fd18d8dff37113b6d934d94df59e060bbdbd142783",
+      "independent_receiving_sha256": "3628593b9b0b8aefead79f9b088f060ec19d282ea58837b05c57ff1c25c6c065",
+      "scientific_disposition": "Prepared and independently received for separate adjudication; no labels assigned, no rescoring, and the nine-document hold remains unchanged."
+    }
+  },
+  "bothrops": {
+    "decision": "received_complete_finite_table_replay",
+    "source_doi": "10.1016/j.jprot.2018.03.032",
+    "target_workbook_sha256": "fc463d72e350927337fb5013fb87733e4460cff8404ba72884d41221f686e530",
+    "source_workbooks_reacquired_exact": 3,
+    "features": 152,
+    "groups": 16,
+    "source_labelled_columns": 5,
+    "protein_blocks": 2,
+    "group_result_rows": 160,
+    "feature_audit_rows": 1520,
+    "exact_closures": 10,
+    "independent_mismatches": 0,
+    "protocol": {
+      "file_name": "protocol.json",
+      "bytes": 8369,
+      "sha256": "95113d76688182e6ae46a4ebe4c3ea1508e1d090d2921e8aec892b05d093c932"
+    },
+    "admission": {
+      "file_name": "admission.json",
+      "bytes": 704,
+      "sha256": "528b12526cbeddd759afcc105fc755cad838fe72753b3f9d5892b767571b0693"
+    },
+    "result": {
+      "file_name": "complete-results.json",
+      "bytes": 484872,
+      "sha256": "94f383f9baea89e02ab3f1d109547a0c0630b02be2689c3f78de6a56367c1691"
+    },
+    "independent_receiving": {
+      "file_name": "root-independent-receiving.json",
+      "bytes": 1569,
+      "sha256": "75fba93330fc850bc9b5a90be36eac142c32e3f3cd7fea62ddd85f2e11979207"
+    },
+    "n2": {
+      "file_name": "n2-reappraisal.json",
+      "bytes": 5146,
+      "sha256": "ab18615e3a4b68a7dad726331e964c5459c61b3754e9d20bbb8782edd11e8a16"
+    },
+    "limits": [
+      "Finite published-table reproduction; no biological replication or population inference",
+      "Fractional values and zeros retained exactly; measurement blocks separate",
+      "Upstream aggregation/normalization and Table 3 discrepancies unresolved",
+      "Distinct from prior14-animal analysis; no inferred animal overlap or extra independence"
+    ]
+  },
+  "morbakka": {
+    "decision": "received_bounded_accession_reference_source_qa",
+    "tpa_versions": [
+      "BK067245.1",
+      "BK067246.1",
+      "BK067247.1",
+      "BK067248.1",
+      "BK067249.1",
+      "BK067250.1",
+      "BK067251.1",
+      "BK067252.1"
+    ],
+    "tpa_source_sha256": "89a73ef6eb3e2a5ee810d502c8226092af6e6a1b65ae188a9232a952f2085683",
+    "tpa_source_bytes": 62749,
+    "tpa_total_bp": 27688,
+    "received_pv_total_bp": 17989,
+    "records": 16,
+    "source_features_independently_checked": 88,
+    "source_label_pairs": 8,
+    "exact_whole_sequence_equal_pairs_either_orientation": 0,
+    "source_run": "SRR7983773",
+    "new_independent_animals": 0,
+    "protocol": {
+      "file_name": "protocol.json",
+      "bytes": 3805,
+      "sha256": "ba08519465a01188212907371994da85229b6babeff22d22e2fa515343e35b54"
+    },
+    "result": {
+      "file_name": "reference-comparison.json",
+      "bytes": 60677,
+      "sha256": "6271a6f70d45061e9e7bc53f1117297f54333a14cfe145ccc6aa53bcb5345449"
+    },
+    "independent_receiving": {
+      "file_name": "root-independent-receiving.json",
+      "bytes": 1054,
+      "sha256": "9bcbdc49651c10cb193dfff251fdf970e21e7cc5d7e51927c7f7313fb7eb19d9"
+    },
+    "limits": [
+      "Source chromosome labels are not validated orthology",
+      "No sequence alignment, function, phylogeny or population inference",
+      "Missing702bp paper reference, specimen/date and shared BioSample issues remain",
+      "No linked clinical case or genetic susceptibility claim"
+    ]
+  },
+  "venomics_private_package": {
+    "file_name": "venomics-scientific-use-2026-12-12.zip",
+    "bytes": 1995852,
+    "sha256": "663b22da34de0784bba658ff137ed452f77eb553d6a0c85e71a0b1dfa760e239"
+  },
+  "n2_disposition": "Bounded reproducibility/source-quality/negative-baseline contributions only; no standalone novelty or manuscript submission claim.",
+  "milestone_status_or_requires_changed": false,
+  "scientific_or_publisher_consumers_enabled": false,
+  "prior_publication_receiving": {
+    "file_name": "prior-publication-receiving.json",
+    "bytes": 8206,
+    "sha256": "1e0eb03fa10525b406bfd197c10127df47688554b05f3a6f814fd6b0e5245f34"
+  },
+  "pr188_numerical_code_and_criteria_changed": false,
+  "shared_register_reconciliation": {
+    "prepared_record": "reconciliation/serial-register-handoff.json",
+    "execution_record": "reconciliation/serial-register-execution.json",
+    "execution_record_sha256": "858619db54fc68ba356b1f15d01d940c3a5aeecd8b78fe27348d16adfe29916b",
+    "status": "actual_expected_head_metadata_handoff_executed_readback_verified",
+    "scope": "Only the shared Conductor work-package register was transferred serially; every other tracked leaf, all 18 remaining PR188 changed blobs, draft state, producer pins and failed criteria remain unchanged."
+  }
+}
