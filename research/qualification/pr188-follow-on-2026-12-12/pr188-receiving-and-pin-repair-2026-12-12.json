@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "record_date": "2026-12-12",
+  "date_timezone": "UTC",
+  "record_type": "pr188_receiving_reconciliation_and_consumer_pin_repair",
+  "repository": "edithatogo/rare-venomics",
+  "predecessor_work_package": "WP-LIMMA-FOLLOWON-01",
+  "repair_work_package": "WP-LIMMA-PIN-REPAIR-01",
+  "predecessor_pull_request": 188,
+  "predecessor_head_sha": "4a326740161d0e1e0d753027199f8eca266ee00b",
+  "receiving_main_commit": "2d911eb5244b5a973a4a065752ddb5bd63de6590",
+  "receiving_main_parent": "7adef2faec1abc12fbdc69f6b449e1d7d2e97d4b",
+  "receiving_main_tree": "b123ee77360036d67c188cf1c3b011b16d8e2ce5",
+  "merged_at_utc": "2026-12-12T12:11:50Z",
+  "receiving_main_workflows": {
+    "strict_ci": {
+      "run_id": 48972703124,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48972703124",
+      "jobs": {
+        "strict-verification": {
+          "job_id": 150626943654,
+          "conclusion": "success"
+        },
+        "privacy-and-secrets": {
+          "job_id": 150626943906,
+          "conclusion": "success"
+        },
+        "dependency-review": {
+          "job_id": 150626945331,
+          "conclusion": "skipped"
+        }
+      }
+    },
+    "repository_assurance": {
+      "run_id": 48972703393,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48972703393"
+    },
+    "fair_software": {
+      "run_id": 48972703180,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48972703180"
+    },
+    "scorecard": {
+      "run_id": 48972703105,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48972703105"
+    },
+    "publish_reviewed_medallion_release": {
+      "run_id": 48972703111,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48972703111"
+    }
+  },
+  "post_merge_review_finding": {
+    "provider": "chatgpt-codex-connector[bot]",
+    "comment_id": 4898440730,
+    "created_at_utc": "2026-12-12T12:13:48Z",
+    "severity": "P1",
+    "path": "research/contracts/limma-named-v1.json",
+    "line": 5,
+    "summary": "PR188 advanced the default named-v1 consumer manifest to held producer 11c603d61bf3ee581f8c0dffd83d0fec4ff3088a while full-scale compatibility receiving remained failed (722 n22 and 20 n18 relative-t failures)."
+  },
+  "pin_repair": {
+    "manifest_path": "research/contracts/limma-named-v1.json",
+    "reverted_from_revision": "11c603d61bf3ee581f8c0dffd83d0fec4ff3088a",
+    "restored_qualified_revision": "c08c53943a7acb9c6a1152df8d79e27cffe7199b",
+    "restored_manifest_sha256": "bd3b5c667459851559f9da3a6248af9b0a52a965e4101d4cdbe5d21014cd4e48",
+    "scale_workflow_candidate_preserved": true,
+    "scale_workflow_candidate_revision": "11c603d61bf3ee581f8c0dffd83d0fec4ff3088a",
+    "retention_and_diagnostic_code_preserved": true,
+    "regression_test_path": "scripts/tests/test_limma_integration.py",
+    "regression_test_name": "PinnedSource.test_default_contract_retains_qualified_pin_while_scale_receiving_fails"
+  },
+  "numerical_scale_acceptance": false,
+  "producer_pin_accepted": false,
+  "scientific_admitted": false,
+  "production_accepted": false,
+  "local_contract_replay": {
+    "command": "scripts/qualify_limma.py --output artifacts/verification/pin-repair",
+    "status": "passed",
+    "source_revision": "c08c53943a7acb9c6a1152df8d79e27cffe7199b",
+    "rust_toolchain": "1.95.0",
+    "cases_passed": 3,
+    "numeric_comparisons": 6912,
+    "nonfinite_values_preserved": 54
+  },
+  "notes": [
+    "PR188 merged into main while full-scale numerical compatibility remained false (722 n22 and 20 n18 relative-t failures recorded in full-exchange-receiving.json).",
+    "This repair restores research/contracts/limma-named-v1.json to the previously qualified consumer pin c08c53943a7acb9c6a1152df8d79e27cffe7199b and adds a regression guard so Strict verification does not silently activate a held candidate.",
+    "The accepted six-file exchange retention helper, BLAS rounding diagnostics, evidence receipts and scale workflow testing of candidate 11c603d61bf3ee581f8c0dffd83d0fec4ff3088a are preserved unchanged.",
+    "No milestone status, dependency edge, tolerance threshold, scientific freeze or publication scope is changed."
+  ]
+}
