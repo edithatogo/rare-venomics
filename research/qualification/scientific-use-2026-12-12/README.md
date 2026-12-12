@@ -22,14 +22,14 @@ both cohorts, and requires at least three probes to summarize a bin. There
 is no CpG significance selection, new fitting or regional hypothesis test.
 All 197,039 candidate bins have a disposition in each of six panels.
 
-| Model | Observation family | Summarized bins | Same mean direction | Pearson | Spearman |
-| --- | --- | ---: | ---: | ---: | ---: |
-| Primary | Complete | 43,399 | 62.09% | 0.490168 | 0.376511 |
-| Primary | At least 80% valid per arm | 45,324 | 61.84% | 0.476370 | 0.362592 |
-| Array row | Complete | 43,399 | 56.80% | 0.246570 | 0.203338 |
-| Array row | At least 80% valid per arm | 45,223 | 57.00% | 0.248816 | 0.210317 |
-| Array row and column | Complete | 43,399 | 47.70% | 0.089758 | -0.024670 |
-| Array row and column | At least 80% valid per arm | 45,203 | 47.55% | 0.084374 | -0.030019 |
+|Model|Observation family|Summarized bins|Same mean direction|Pearson|Spearman|
+|---|---|---:|---:|---:|---:|
+|Primary|Complete|43,399|62.09%|0.490168|0.376511|
+|Primary|At least 80% valid per arm|45,324|61.84%|0.476370|0.362592|
+|Array row|Complete|43,399|56.80%|0.246570|0.203338|
+|Array row|At least 80% valid per arm|45,223|57.00%|0.248816|0.210317|
+|Array row and column|Complete|43,399|47.70%|0.089758|-0.024670|
+|Array row and column|At least 80% valid per arm|45,203|47.55%|0.084374|-0.030019|
 
 All 43,399 complete-observation bins have identical common memberships across
 models. Their sensitivity therefore is not explained by changing probe
@@ -139,5 +139,6 @@ shared-register overlap was addressed through the separately documented
 [actual expected-head execution](reconciliation/serial-register-execution.json)
 changed only that register and preserved all 18 other PR188 changed blobs.
 Fresh snapshot-aware validation and the candidate's own repository gates remain
-separate evidence requirements. The selected original source, methods, full output families and
+separate evidence requirements. The selected original source, methods, full
+output families and
 separate reviews remain retained; this public report is not their replacement.

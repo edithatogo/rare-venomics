@@ -594,8 +594,10 @@ inference or newly frozen N1 is asserted.
 
 Independent ClinPGx source receiving and a fixed PGxCorpus modality benchmark
 are complete at their stated scope. The full 945-document/911-PMID source was
-acquired; 2,835 of 2,871 relations were scored and 36 relations in nine documents remain
-held. Cue accuracy is 65.71% versus 71.08% always-affirmed, with an independently
+acquired; 2,835 of 2,871 relations were scored and 36 relations in nine
+documents remain
+held. Cue accuracy is 65.71% versus 71.08% always-affirmed, with an
+independently
 verified complete disposition ledger. This is not relation detection or
 independently adjudicated ADR eligibility. Broader PGx and clinical gates stay
 open; T06.pgx_reference remains in_progress and T06.pgx_benchmark conditional.

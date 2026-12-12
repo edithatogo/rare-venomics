@@ -11,9 +11,11 @@
       "sha256": "61dfb2e87397d36f6e264e39256c15b13651287b74c3e56eada6e8d97ad3f5f9"
     },
     {
-      "path": "reviews/scientific-selection.md",
+      "path": "reviews/scientific-selection-original.md.txt",
       "bytes": 6751,
-      "sha256": "7d68785955ce9dae5b926b57d182d424f8357c3ba0e765f6f668cde22556e063"
+      "sha256": "7d68785955ce9dae5b926b57d182d424f8357c3ba0e765f6f668cde22556e063",
+      "original_published_path": "reviews/scientific-selection.md",
+      "alias_reason": "Exact immutable review text retained under plain-text extension after observed Markdown MD013 failure; review bytes and SHA256 unchanged."
     },
     {
       "path": "reviews/scientific-selection-checks.json",
@@ -170,15 +172,15 @@
     {
       "path": "conductor/tracks/t06-toxin/index.md",
       "bytes": 5206,
-      "sha256": "90efa26aa66b0a89a1b3c12463d3aedf313feff5eec4d2f405f3eb6eeac34edc",
-      "git_blob": "8b19a022df9bc78de85052a110e2f64cb1476582",
+      "sha256": "ee964eb94d06e0f17e3b45a802ef9131a38aca6f0141b809c2a07478f8d5fa48",
+      "git_blob": "e7fc6171cf5c52b5f34c50897b3150567a3a8613",
       "status": "modified"
     },
     {
       "path": "conductor/tracks/t06-toxin/plan.md",
       "bytes": 33890,
-      "sha256": "88dec3123823bf672e072c112d6d75214c5245cf7dba5956d20788f1bedde022",
-      "git_blob": "c1e82dbe4b326ccb1bca0391f8c0b902cf681226",
+      "sha256": "c53563aa91976f2dda9922f107059c0eb96c2f5f0aa58680847baa1006141fde",
+      "git_blob": "c2bff3af10c5132d0992a93c28586268a534384b",
       "status": "modified"
     },
     {
@@ -197,16 +199,16 @@
     },
     {
       "path": "conductor/work-packages.json",
-      "bytes": 116435,
-      "sha256": "142e623e26cf84262c8e36db56d0fdc588e8191321b374aaa394f8ea0bc4a147",
-      "git_blob": "770e035770b319849211644bf0ebc6a611b30688",
+      "bytes": 116434,
+      "sha256": "8f55fdeddd26a3d68b251898ceaebdd8225516d8a267f8d47ef5a9a0f738d7df",
+      "git_blob": "ef2efa50b5b317a908b38616d84ceb0a8bf77dc8",
       "status": "modified"
     },
     {
       "path": "research/qualification/scientific-use-2026-12-12/README.md",
-      "bytes": 8601,
-      "sha256": "c9497e2ff5277f17cd857bd958f970d7078c98e8747f18f119143c178083eb3c",
-      "git_blob": "c0dc990b7dcb097b825e992872cf0abd4d151ae0",
+      "bytes": 8505,
+      "sha256": "f1358664f65b1186ca83c9f004a5d7f2ccc325d609ca16f3aa6e82cbe48fe647",
+      "git_blob": "ed4c11ad1a6d00b76bee6308304bbed38a4d3f22",
       "status": "added"
     },
     {
@@ -280,6 +282,13 @@
       "status": "added"
     },
     {
+      "path": "research/qualification/scientific-use-2026-12-12/reviews/formatting-repair.json",
+      "bytes": 5330,
+      "sha256": "a82f2b7ccae09acd9bbca47a4a8379f826c492f17d9b43c6fc121601ca300196",
+      "git_blob": "b38bdf3159f8994427cba0068640089b1c6f1346",
+      "status": "added"
+    },
+    {
       "path": "research/qualification/scientific-use-2026-12-12/reviews/scientific-selection-checks.json",
       "bytes": 23503,
       "sha256": "4f90d563df77e80af3780fdb7a8f9cbde83ba3d3586c9a053a2a1cd875576599",
@@ -287,17 +296,17 @@
       "status": "added"
     },
     {
+      "path": "research/qualification/scientific-use-2026-12-12/reviews/scientific-selection-original.md.txt",
+      "bytes": 6751,
+      "sha256": "7d68785955ce9dae5b926b57d182d424f8357c3ba0e765f6f668cde22556e063",
+      "git_blob": "9363ed333f1f7cb2ff87456a97d7188e1ade140a",
+      "status": "added"
+    },
+    {
       "path": "research/qualification/scientific-use-2026-12-12/reviews/scientific-selection.json",
       "bytes": 10593,
       "sha256": "61dfb2e87397d36f6e264e39256c15b13651287b74c3e56eada6e8d97ad3f5f9",
       "git_blob": "796f7d4b54d925496807521c69adca77c23b0879",
-      "status": "added"
-    },
-    {
-      "path": "research/qualification/scientific-use-2026-12-12/reviews/scientific-selection.md",
-      "bytes": 6751,
-      "sha256": "7d68785955ce9dae5b926b57d182d424f8357c3ba0e765f6f668cde22556e063",
-      "git_blob": "9363ed333f1f7cb2ff87456a97d7188e1ade140a",
       "status": "added"
     },
     {
@@ -315,6 +324,35 @@
       "status": "added"
     }
   ],
-  "final_stage_path_count": 25,
-  "final_scope": "One reviewed aggregate scientific-results and Conductor package; unchanged original reviews are historical, focused reviews bind later exact metadata. Full current candidate ownership validation includes these two additional review files and this summary."
+  "final_stage_path_count": 26,
+  "final_scope": "One reviewed aggregate scientific-results and Conductor package; unchanged original reviews are historical, focused reviews bind later exact metadata. Full current candidate ownership validation includes these two additional review files and this summary.",
+  "formatting_repair": {
+    "initial_head": "39a9aee72e609c2fe2a528773e09d88b17a07787",
+    "failed_job": 150554491572,
+    "failed_run": 48949941291,
+    "rule": "MD013",
+    "findings": 31,
+    "change": "Wrap only affected track/report prose, remove presentation padding from the existing regional table, and rename the exact original review text to .md.txt. All words, table cells, scientific values and original review bytes remain unchanged.",
+    "independent_review": {
+      "path": "reviews/formatting-repair.json",
+      "bytes": 5330,
+      "sha256": "a82f2b7ccae09acd9bbca47a4a8379f826c492f17d9b43c6fc121601ca300196",
+      "checks_passed": 43,
+      "targeted_same_version_markdownlint_findings": 0
+    },
+    "actual_fresh_hosted_gates_required": true
+  },
+  "focused_reviews_scope": "The two focused scientific/serial reviews bind their exact pre-formatting 23-path checkpoint. The independent formatting review qualifies only later presentation, exact review alias and integration-index repairs; original scientific values and machine receipts remain unchanged. A subsequent routine provider-number binding changes only WP06.pull_request from null to actual PR222, separately evidenced below.",
+  "actual_pull_request_binding": {
+    "pull_request": 222,
+    "url": "https://github.com/edithatogo/rare-venomics/pull/222",
+    "observed_head": "39a9aee72e609c2fe2a528773e09d88b17a07787",
+    "branch": "science/bounded-use-20261212",
+    "before_registry_sha256": "142e623e26cf84262c8e36db56d0fdc588e8191321b374aaa394f8ea0bc4a147",
+    "after_registry_sha256": "8f55fdeddd26a3d68b251898ceaebdd8225516d8a267f8d47ef5a9a0f738d7df",
+    "only_registry_json_change": "WP-SCIENTIFIC-USE-06.pull_request: null -> 222",
+    "reason": "Bind the package to its actual newly created PR so snapshot-aware ownership distinguishes its own candidate from competing work. No package status, reservation, evidence, milestone, criterion or other field changed.",
+    "change_after_focused_formatting_review": true,
+    "source": "Actual GitHub open-PR observation and official pinned conflict validator; no validator or snapshot omission used."
+  }
 }
