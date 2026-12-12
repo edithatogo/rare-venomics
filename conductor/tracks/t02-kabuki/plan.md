@@ -440,3 +440,18 @@ invalidate or retroactively relabel the already completed primary run.
 
 [delivery-pr]: https://github.com/edithatogo/rare-venomics/pull/206
 [delivery]: ../../../research/qualification/kabuki-cpg-receiving-main-2026-12-11.json
+
+## 12 December bounded scientific use
+
+All six separately frozen descriptive regional panels have executed and passed
+complete independent reconstruction. The complete-observation primary, row and
+row-plus-column models show Pearson correlations of 0.490168, 0.246570 and
+0.089758 across the same 43,399 common-member bins. These describe conditional
+effect/model sensitivity; no regional test, pathway or clinical claim is added.
+The broader T02.results milestone remains in_progress.
+
+[Aggregate results and limits](../../../research/qualification/scientific-use-2026-12-12/README.md)
+and [source/result/review identities](../../../research/qualification/scientific-use-2026-12-12/receiving.json)
+record this increment. Full source-derived outputs remain private.
+WP-SCIENTIFIC-USE-06 owns repository receiving of this candidate; scientific
+execution does not replace native-hook, hosted and receiving-main checks.

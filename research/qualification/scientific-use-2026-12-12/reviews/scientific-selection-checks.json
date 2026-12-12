@@ -1,0 +1,810 @@
+{
+  "schema_version": 1,
+  "candidate_manifest_sha256": "f89c50d025bc4aa84db0a32723ed3aec711df274304e30fb26232a08ccb55913",
+  "candidate_files": [
+    {
+      "path": "conductor/dependencies.json",
+      "bytes": 94146,
+      "sha256": "6eb9ca0ba98727d4c02b9a9cfe70dd21e086716ddbbf524de65c8c95347d9837",
+      "git_blob": "8bd0499c4ca38eaf5288d8912651049b507aa426",
+      "status": "modified"
+    },
+    {
+      "path": "conductor/tracks/t02-kabuki/index.md",
+      "bytes": 4182,
+      "sha256": "f9a1270fa51c3eda2463b525679def64096fe1f1a4a0f3e0e21e58565d5b45f7",
+      "git_blob": "9e053d3e684fb92a64f2fd5d6ae3267d58d29396",
+      "status": "modified"
+    },
+    {
+      "path": "conductor/tracks/t02-kabuki/plan.md",
+      "bytes": 27854,
+      "sha256": "bd2dc00e65d437873417d4b0e0c12f1fa864ead3f9e8798ab46b250832868e00",
+      "git_blob": "c5fd670d5e399fe005080a3bf5e2f56d48938152",
+      "status": "modified"
+    },
+    {
+      "path": "conductor/tracks/t06-toxin/index.md",
+      "bytes": 5206,
+      "sha256": "90efa26aa66b0a89a1b3c12463d3aedf313feff5eec4d2f405f3eb6eeac34edc",
+      "git_blob": "8b19a022df9bc78de85052a110e2f64cb1476582",
+      "status": "modified"
+    },
+    {
+      "path": "conductor/tracks/t06-toxin/plan.md",
+      "bytes": 33890,
+      "sha256": "88dec3123823bf672e072c112d6d75214c5245cf7dba5956d20788f1bedde022",
+      "git_blob": "c1e82dbe4b326ccb1bca0391f8c0b902cf681226",
+      "status": "modified"
+    },
+    {
+      "path": "conductor/tracks/v02-comparative-venomics/index.md",
+      "bytes": 5181,
+      "sha256": "0bfc041171ed84ff42a913fa1a6b0f299129f64dd842d9c819f02efae7c2f894",
+      "git_blob": "30d380dedff1d29021990eda34c934ff02c070c3",
+      "status": "modified"
+    },
+    {
+      "path": "conductor/tracks/v02-comparative-venomics/plan.md",
+      "bytes": 13588,
+      "sha256": "25ccb14b09818670cc2f1e2a75666a6cc58631c1234e55a34b2fe9a0fecabeed",
+      "git_blob": "1eab24832265f446995e0e0f1b5ab9ea0bcc90ef",
+      "status": "modified"
+    },
+    {
+      "path": "conductor/work-packages.json",
+      "bytes": 105170,
+      "sha256": "d0b627350b76557ffcbbb0da7ceb576c8b4d9060c813403693d83a4d235df073",
+      "git_blob": "09852be91cecd56a27e89322b5eb1efb7154154f",
+      "status": "modified"
+    },
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/README.md",
+      "bytes": 7818,
+      "sha256": "6a095ab2af865a6397ad4bb906c790540d37e2f53217578aa689b4a7220e389b",
+      "git_blob": "87e16fce2ac75a34e97adf98625cd9a56c455ce0",
+      "status": "added"
+    },
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/prior-publication-receiving.json",
+      "bytes": 8206,
+      "sha256": "1e0eb03fa10525b406bfd197c10127df47688554b05f3a6f814fd6b0e5245f34",
+      "git_blob": "4dde06c59f865de5452cf6e2f7745613472640c5",
+      "status": "added"
+    },
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/receiving.json",
+      "bytes": 24543,
+      "sha256": "b8fc335a970daa7f74aa48e8aa3e0dea5d63a6787d50629bd9b89ff643e97c33",
+      "git_blob": "a778496adab327269f50df567d7e6277519a9e14",
+      "status": "added"
+    }
+  ],
+  "check_count": 96,
+  "passed": 96,
+  "failed": [],
+  "checks": [
+    {
+      "name": "selected_identity:conductor/dependencies.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "selected_metadata_extension:conductor/dependencies.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "selected_identity:conductor/tracks/t02-kabuki/index.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "selected_metadata_extension:conductor/tracks/t02-kabuki/index.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "selected_identity:conductor/tracks/t02-kabuki/plan.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "selected_metadata_extension:conductor/tracks/t02-kabuki/plan.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "selected_identity:conductor/tracks/t06-toxin/index.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "selected_metadata_extension:conductor/tracks/t06-toxin/index.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "selected_identity:conductor/tracks/t06-toxin/plan.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "selected_metadata_extension:conductor/tracks/t06-toxin/plan.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "selected_identity:conductor/tracks/v02-comparative-venomics/index.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "selected_metadata_extension:conductor/tracks/v02-comparative-venomics/index.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "selected_identity:conductor/tracks/v02-comparative-venomics/plan.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "selected_metadata_extension:conductor/tracks/v02-comparative-venomics/plan.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "selected_identity:conductor/work-packages.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "selected_metadata_extension:conductor/work-packages.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "selected_identity:research/qualification/scientific-use-2026-12-12/README.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "selected_metadata_extension:research/qualification/scientific-use-2026-12-12/README.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "selected_identity:research/qualification/scientific-use-2026-12-12/prior-publication-receiving.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "selected_metadata_extension:research/qualification/scientific-use-2026-12-12/prior-publication-receiving.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "selected_identity:research/qualification/scientific-use-2026-12-12/receiving.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "selected_metadata_extension:research/qualification/scientific-use-2026-12-12/receiving.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retained_binding:receiving.kabuki.protocol",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retained_binding:receiving.kabuki.consumer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retained_binding:receiving.kabuki.prospective_review",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retained_binding:receiving.kabuki.admission",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retained_binding:receiving.kabuki.result",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retained_binding:receiving.kabuki.independent_receiving",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retained_binding:receiving.kabuki.n2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retained_binding:receiving.kabuki.private_package",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retained_binding:receiving.pgx.clinpgx_source_receiving.independent_review",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retained_binding:receiving.pgx.protocol",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retained_binding:receiving.pgx.admission",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retained_binding:receiving.pgx.format_repair_admission",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retained_binding:receiving.pgx.consumer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retained_binding:receiving.pgx.result",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retained_binding:receiving.pgx.independent_review",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retained_binding:receiving.pgx.n2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retained_binding:receiving.pgx.private_package",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retained_binding:receiving.bothrops.protocol",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retained_binding:receiving.bothrops.admission",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retained_binding:receiving.bothrops.result",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retained_binding:receiving.bothrops.independent_receiving",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retained_binding:receiving.bothrops.n2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retained_binding:receiving.morbakka.protocol",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retained_binding:receiving.morbakka.result",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retained_binding:receiving.morbakka.independent_receiving",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retained_binding:receiving.venomics_private_package",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retained_binding:receiving.prior_publication_receiving",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retained_binding:prior_publication.candidate_native_hook.native_receipt",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retained_binding:prior_publication.candidate_native_hook.strict_receipt",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retained_binding:prior_publication.publication.independent_receiving",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retained_binding:prior_publication.publication.input_publication_receipt",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retained_binding:prior_publication.publication.synthetic_publication_receipt",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retained_binding:prior_publication.receiving_main.strict_receipt",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "pgx_original_tar",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "pgx_original_author_revision",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "clinpgx_original_archive",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morbakka_original_source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "bothrops_target_original",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "bothrops_original:1-s2.0-S1874391918301398-mmc5.xlsx",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "bothrops_original:1-s2.0-S1874391918301398-mmc6.xlsx",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "bothrops_original:1-s2.0-S1874391918301398-mmc7.xlsx",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "kabuki_complete_panel_summaries_exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "kabuki_cross_model_exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "kabuki_bin_and_duplicate_counts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "kabuki_independent_count:bin_dispositions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "kabuki_independent_count:common_membership_rows",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "kabuki_independent_count:means",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "kabuki_independent_count:cross_model_dispositions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "kabuki_mean_bound_exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "kabuki_pearson_bound_exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "kabuki_arithmetic_boundary",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "pgx_all_primary_metrics_exact_producer_and_reviewer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "pgx_source_and_disposition_counts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "pgx_independent_checks_and_controls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "pgx_frozen_predictions_both_attempts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "pgx_first_zero_scored_attempt",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "clinpgx_independent_counts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "bothrops_independent_counts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "bothrops_independent_review_scope",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "bothrops_complete_dimensional_accounting",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morbakka_complete_families_and_lengths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morbakka_all_paired_sequence_dispositions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morbakka_independent_counts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "prior_publication_original_independent_projection_exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "prior_actual_hook_fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "prior_actual_strict:candidate_native_hook",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "prior_actual_strict:receiving_main",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "prior_publication_complete_dispositions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all_milestone_ids_statuses_and_requires_unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "generated_tracks_unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only_five_existing_scopes_change",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all_selected_paths_are_named_metadata_only",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_selected_exposure_markers",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate_unchanged_during_read_only_review",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "retained_artifact_bindings": [
+    {
+      "field": "receiving.kabuki.protocol",
+      "file_name": "protocol.md",
+      "bytes": 11224,
+      "sha256": "25c8bbb9bad9b9ca7e36eb1c2fa6ca3c3b1bb5daa10643c9357d2d24de31b735",
+      "retained_exact_matches": 1
+    },
+    {
+      "field": "receiving.kabuki.consumer",
+      "file_name": "summarize_regions.py",
+      "bytes": 15325,
+      "sha256": "19081b917bda70b5d3b5daf7899301fb9aef4584f108d1df70a48086ab85d505",
+      "retained_exact_matches": 1
+    },
+    {
+      "field": "receiving.kabuki.prospective_review",
+      "file_name": "prospective-review.json",
+      "bytes": 5241,
+      "sha256": "3899b7aeaa4c61285c5e35a214692395058d7c471ddeaac2b1a3e7d41a9b2287",
+      "retained_exact_matches": 1
+    },
+    {
+      "field": "receiving.kabuki.admission",
+      "file_name": "admission.json",
+      "bytes": 974,
+      "sha256": "8b14fbd22e4a3af3995596625858c4863ea834977cb899edf1398a8ca4e26495",
+      "retained_exact_matches": 1
+    },
+    {
+      "field": "receiving.kabuki.result",
+      "file_name": "results.json",
+      "bytes": 10482,
+      "sha256": "6ddd8910a060a858017b5aef119d66aa4099db52db4526af631c24e47b03bf47",
+      "retained_exact_matches": 1
+    },
+    {
+      "field": "receiving.kabuki.independent_receiving",
+      "file_name": "independent-receiving.json",
+      "bytes": 8272,
+      "sha256": "800b389dddfb3beeb53016c5432a8b4c2cfa6d0ff65bd1bcc6f532711e035198",
+      "retained_exact_matches": 1
+    },
+    {
+      "field": "receiving.kabuki.n2",
+      "file_name": "n2-reappraisal.json",
+      "bytes": 3220,
+      "sha256": "42548dcdfeb611fa767d778d5280e96cc14fd73fd2a752811c1fff90427bbf46",
+      "retained_exact_matches": 1
+    },
+    {
+      "field": "receiving.kabuki.private_package",
+      "file_name": "kabuki-regional-scientific-use-2026-12-12.zip",
+      "bytes": 74267091,
+      "sha256": "3bde7077f1ceabadb9627bac4d7c8d9ff89336416fe370ced9c7c24f168d7692",
+      "retained_exact_matches": 1
+    },
+    {
+      "field": "receiving.pgx.clinpgx_source_receiving.independent_review",
+      "file_name": "clinpgx-independent-source-review-python3152.json",
+      "bytes": 2404,
+      "sha256": "835e0e20388e49d121668963aa3875c77e1dbf3fd4784a61bb0ee35ea1749485",
+      "retained_exact_matches": 1
+    },
+    {
+      "field": "receiving.pgx.protocol",
+      "file_name": "protocol.md",
+      "bytes": 7262,
+      "sha256": "ce4dc2361e2de0a8003768e39a243685cf3574a0b64b64ab0b13d30d28b10b70",
+      "retained_exact_matches": 1
+    },
+    {
+      "field": "receiving.pgx.admission",
+      "file_name": "admission.json",
+      "bytes": 889,
+      "sha256": "5b0b36958196065354bbbab6233b693a68fb0df82707297d5e049419cbb71cf5",
+      "retained_exact_matches": 1
+    },
+    {
+      "field": "receiving.pgx.format_repair_admission",
+      "file_name": "format-v2-admission.json",
+      "bytes": 611,
+      "sha256": "c24544b2e57fd7ddf79d36f18f6b1a627c5ffc4a19b4a240df186c065aaa59c4",
+      "retained_exact_matches": 1
+    },
+    {
+      "field": "receiving.pgx.consumer",
+      "file_name": "benchmark-format-v2.py",
+      "bytes": 15087,
+      "sha256": "8ffb76eb1dfb00c78c016b8010fdc93917f997ced05814ca48f40bd0271d73b1",
+      "retained_exact_matches": 1
+    },
+    {
+      "field": "receiving.pgx.result",
+      "file_name": "results.json",
+      "bytes": 63962,
+      "sha256": "a466db0593c2e13d9248b6b64889ccb1493f5ff11d98ea4a9c495464e1aada4a",
+      "retained_exact_matches": 1
+    },
+    {
+      "field": "receiving.pgx.independent_review",
+      "file_name": "independent-review.json",
+      "bytes": 300311,
+      "sha256": "e046ef6975da462e1fd15f4fd404aba375f2e1fbf30b7e823073c677a7487af1",
+      "retained_exact_matches": 2
+    },
+    {
+      "field": "receiving.pgx.n2",
+      "file_name": "N2.md",
+      "bytes": 6817,
+      "sha256": "c0167d40a198b3fcb797b346a6298ea5aaafb4f49c30c6988f868de9a3b5a7a8",
+      "retained_exact_matches": 1
+    },
+    {
+      "field": "receiving.pgx.private_package",
+      "file_name": "pgx-scientific-use-2026-12-12.zip",
+      "bytes": 1684685,
+      "sha256": "8e258e152483aa13094365158a941c74fe2533e295bd508fcc1039082df69b96",
+      "retained_exact_matches": 1
+    },
+    {
+      "field": "receiving.bothrops.protocol",
+      "file_name": "protocol.json",
+      "bytes": 8369,
+      "sha256": "95113d76688182e6ae46a4ebe4c3ea1508e1d090d2921e8aec892b05d093c932",
+      "retained_exact_matches": 1
+    },
+    {
+      "field": "receiving.bothrops.admission",
+      "file_name": "admission.json",
+      "bytes": 704,
+      "sha256": "528b12526cbeddd759afcc105fc755cad838fe72753b3f9d5892b767571b0693",
+      "retained_exact_matches": 1
+    },
+    {
+      "field": "receiving.bothrops.result",
+      "file_name": "complete-results.json",
+      "bytes": 484872,
+      "sha256": "94f383f9baea89e02ab3f1d109547a0c0630b02be2689c3f78de6a56367c1691",
+      "retained_exact_matches": 1
+    },
+    {
+      "field": "receiving.bothrops.independent_receiving",
+      "file_name": "root-independent-receiving.json",
+      "bytes": 1569,
+      "sha256": "75fba93330fc850bc9b5a90be36eac142c32e3f3cd7fea62ddd85f2e11979207",
+      "retained_exact_matches": 1
+    },
+    {
+      "field": "receiving.bothrops.n2",
+      "file_name": "n2-reappraisal.json",
+      "bytes": 5146,
+      "sha256": "ab18615e3a4b68a7dad726331e964c5459c61b3754e9d20bbb8782edd11e8a16",
+      "retained_exact_matches": 1
+    },
+    {
+      "field": "receiving.morbakka.protocol",
+      "file_name": "protocol.json",
+      "bytes": 3805,
+      "sha256": "ba08519465a01188212907371994da85229b6babeff22d22e2fa515343e35b54",
+      "retained_exact_matches": 1
+    },
+    {
+      "field": "receiving.morbakka.result",
+      "file_name": "reference-comparison.json",
+      "bytes": 60677,
+      "sha256": "6271a6f70d45061e9e7bc53f1117297f54333a14cfe145ccc6aa53bcb5345449",
+      "retained_exact_matches": 1
+    },
+    {
+      "field": "receiving.morbakka.independent_receiving",
+      "file_name": "root-independent-receiving.json",
+      "bytes": 1054,
+      "sha256": "9bcbdc49651c10cb193dfff251fdf970e21e7cc5d7e51927c7f7313fb7eb19d9",
+      "retained_exact_matches": 1
+    },
+    {
+      "field": "receiving.venomics_private_package",
+      "file_name": "venomics-scientific-use-2026-12-12.zip",
+      "bytes": 1995852,
+      "sha256": "663b22da34de0784bba658ff137ed452f77eb553d6a0c85e71a0b1dfa760e239",
+      "retained_exact_matches": 1
+    },
+    {
+      "field": "receiving.prior_publication_receiving",
+      "file_name": "prior-publication-receiving.json",
+      "bytes": 8206,
+      "sha256": "1e0eb03fa10525b406bfd197c10127df47688554b05f3a6f814fd6b0e5245f34",
+      "retained_exact_matches": 1
+    },
+    {
+      "field": "prior_publication.candidate_native_hook.native_receipt",
+      "bytes": 235,
+      "file_name": "16604305540-native-hook.json",
+      "sha256": "2b192cb33f6fbbeb738c4eead5de5ccf66092c3d6fbe3b859d98ddf410199b0e",
+      "retained_exact_matches": 1
+    },
+    {
+      "field": "prior_publication.candidate_native_hook.strict_receipt",
+      "bytes": 21273,
+      "file_name": "16604305540-receipt.json",
+      "sha256": "9a7280e1e49aaa009a36226e91122b2f9f0acd549440c46ecb4179f7ffcfe061",
+      "retained_exact_matches": 1
+    },
+    {
+      "field": "prior_publication.publication.independent_receiving",
+      "bytes": 25865,
+      "file_name": "independent-immutable-receiving.json",
+      "sha256": "296dc2dba40a84c41dc121b82089af596e243b3b142e9c5624de4245d63403c0",
+      "retained_exact_matches": 1
+    },
+    {
+      "field": "prior_publication.publication.input_publication_receipt",
+      "bytes": 90372,
+      "file_name": "input-publication.json",
+      "sha256": "c0a2be37b3d80cd29f6ceb8e869e7ddb27bcf01743920a2e72a09225cb27c53b",
+      "retained_exact_matches": 1
+    },
+    {
+      "field": "prior_publication.publication.synthetic_publication_receipt",
+      "bytes": 13876,
+      "file_name": "limma-replay-publication.json",
+      "sha256": "4dfd461da646f59145fa7566ce6b78623fe6d1093afbdf4fc999f5d711dcbeee",
+      "retained_exact_matches": 1
+    },
+    {
+      "field": "prior_publication.receiving_main.strict_receipt",
+      "bytes": 18086,
+      "file_name": "16604471813-receipt.json",
+      "sha256": "0d4510adac929a3b1b8eecae604973c3ba159b757e283e85b8c86f0458954950",
+      "retained_exact_matches": 1
+    }
+  ],
+  "disclosure_markers": [],
+  "milestone_scopes_changed": [
+    "T02.results",
+    "V02.animal_evidence",
+    "T06.pgx_reference",
+    "T06.pgx_benchmark",
+    "V02.animal_results"
+  ],
+  "review_script_sha256": "bcca25404068f511f95de8e6b72353c07070e47123088f22488c4ea510370079"
+}
