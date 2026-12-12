@@ -303,13 +303,13 @@
   "source_release": {
     "status": "passed",
     "manifest_path": "research/releases/2026-12-12-venomics-source-followthrough/manifest.json",
-    "manifest_sha256": "86845ecf23ea8d87bd41a76c0e76fa8f98b25b5426c78349b0df8d279c0be6d3",
-    "manifest_bytes": 19510,
+    "manifest_sha256": "7afcf4e51ff4f2591a49dcb07b459298752ddef82379b7586b33149c58818f16",
+    "manifest_bytes": 19509,
     "declared_object_count": 25,
     "original_object_count": 3,
     "original_total_bytes": 23202946,
     "metadata_object_count": 22,
-    "metadata_total_bytes": 194276,
+    "metadata_total_bytes": 193257,
     "source_objects": [
       {
         "name": "41467_2024_54684_MOESM1_ESM.pdf",
@@ -352,8 +352,8 @@
       },
       {
         "path": "research/qualification/venomics-source-followthrough-2026-12-12/v01/bounded-recovery.json",
-        "bytes": 10166,
-        "sha256": "bc615274a35351750c32d9264fdf08890ee3a2fea9a64c61dbd6e99f9f295778"
+        "bytes": 9147,
+        "sha256": "0df0dc5632edae34e109c337540e017adfb187344be3edf0481a7ab2a561f456"
       },
       {
         "path": "research/qualification/venomics-source-followthrough-2026-12-12/v01/qualification.json",
@@ -459,7 +459,7 @@
       "payload_count": 27,
       "generated_manifest_matches": true,
       "generated_provenance_object_count": 26,
-      "generated_provenance_sha256": "4c76418e2ba0dc22a0edec0ea0a4db0c0ff0dbee2ae4a472a0949e7be49e5f7d",
+      "generated_provenance_sha256": "423268c427222276a9fdf4ebfac0f09de4a3c0f6fffb287e737152f05ca86855",
       "caveat": "Dry run only; generated provenance has null source revision. Trusted-main upload must bind actual source revision and immutable readback."
     },
     "pipeline_registration": {
@@ -475,6 +475,52 @@
       "legacy_source_repository": "https://github.com/edithatogo/rare-omics-atlas",
       "qualification_source_repository": "https://github.com/edithatogo/rare-venomics"
     }
+  },
+  "metadata_projection_recheck": {
+    "status": "passed",
+    "original_receipt_sha256": "a799e154bddbf48af57209520b53bd7587bb1d7518b66c1166d96eceb4fafafd",
+    "candidate_sha256": "0df0dc5632edae34e109c337540e017adfb187344be3edf0481a7ab2a561f456",
+    "candidate_bytes": 9147,
+    "removed_provider_body_fields": [
+      {
+        "http_attempt_index": 2,
+        "field": "preview"
+      },
+      {
+        "http_attempt_index": 3,
+        "field": "error_body"
+      },
+      {
+        "http_attempt_index": 5,
+        "field": "error_body"
+      },
+      {
+        "http_attempt_index": 9,
+        "field": "preview"
+      },
+      {
+        "http_attempt_index": 10,
+        "field": "preview"
+      },
+      {
+        "http_attempt_index": 12,
+        "field": "readme"
+      }
+    ],
+    "all_other_original_observations_preserved": true,
+    "added_fields": [
+      "record_type",
+      "projection",
+      "original_receipt_sha256"
+    ],
+    "interpretation": "Explicit derived metadata projection omits copied provider prose/error bodies without altering original source bytes or observed statuses. No new patient or event data selected."
+  },
+  "release_selection_amendment": {
+    "first_manifest_sha256": "86845ecf23ea8d87bd41a76c0e76fa8f98b25b5426c78349b0df8d279c0be6d3",
+    "current_manifest_sha256": "7afcf4e51ff4f2591a49dcb07b459298752ddef82379b7586b33149c58818f16",
+    "changed_declared_object": "v01/bounded-recovery.json only",
+    "reason": "Removed unnecessary copied provider README prose and explicitly identified the source-metadata projection. Original source bytes/statuses are preserved.",
+    "recheck": "All 25 current objects reverified and prepare rerun after this amendment."
   },
   "workbook_structure": {
     "file_sha256": "ab7c3d37969e017cc07fd8d3941327442dae3d918d59f484752129fbd6ff86c9",
@@ -745,6 +791,18 @@
   ],
   "evidence": [
     {
+      "locator": "verification-tools/opengrep-sast/manifest-review-first-candidate.json",
+      "storage": "session verification workspace; essential outcomes embedded in this tracked review",
+      "bytes": 7613,
+      "sha256": "582e871f7dd89302c8bf801b363d0a2c8454e29a7d347922d6e9c1db28471298"
+    },
+    {
+      "locator": "verification-tools/opengrep-sast/projection-review.json",
+      "storage": "session verification workspace; essential outcomes embedded in this tracked review",
+      "bytes": 1046,
+      "sha256": "1dc6bdf28c8e7c11b8d6e1685ab86187c8b570b62848f517840bc936b1dfe522"
+    },
+    {
       "locator": "verification-tools/opengrep-sast/controls.json",
       "storage": "session verification workspace; essential outcomes embedded in this tracked review",
       "bytes": 142,
@@ -832,13 +890,13 @@
       "locator": "verification-tools/opengrep-sast/review_manifest.py",
       "storage": "session verification workspace; essential outcomes embedded in this tracked review",
       "bytes": 5186,
-      "sha256": "28592d3edd38c6637e633f9ac017e20ee2361b5d3241b9e5b1eb93ac3f38b9b6"
+      "sha256": "e424442c218618e25b93e265773103b1c690ea1c540a3cde94859ad8aabe5cb2"
     },
     {
       "locator": "verification-tools/opengrep-sast/manifest-review.json",
       "storage": "session verification workspace; essential outcomes embedded in this tracked review",
-      "bytes": 7613,
-      "sha256": "582e871f7dd89302c8bf801b363d0a2c8454e29a7d347922d6e9c1db28471298"
+      "bytes": 7612,
+      "sha256": "c5e62001c5ec4548b608f2709b93a103a7432b3d9fa0b775b357467284247a9e"
     }
   ]
 }

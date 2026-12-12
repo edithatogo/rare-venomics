@@ -1,0 +1,365 @@
+{
+  "schema_version": 2,
+  "review_id": "venomics-source-followthrough-2026-12-12-native-metadata",
+  "date": "2026-12-12",
+  "timezone": "Australia/Brisbane",
+  "candidate_revision": null,
+  "candidate_binding": "Exact failed staged integration bytes and proposed rename-only bytes below; final committed candidate has not been accepted by this review.",
+  "scope": "Independent investigation of the single final-native Gitleaks finding in integration metadata; verify public Git object identity and the minimum semantic field-name correction without changing source values or scanner policy.",
+  "execution_mode": "Actual independent verification_setup agent context, separate from integration author. Reviewer did not edit integration.json, scanner configuration, registries, exclusions or thresholds.",
+  "reviewers": [
+    {
+      "id": "verification_setup",
+      "agent_path": "/root/verification_setup",
+      "model": "GPT-6 Astra Pro (session-reported)",
+      "roles": [
+        "R05",
+        "R06"
+      ]
+    }
+  ],
+  "observed_finding": {
+    "file": "research/qualification/venomics-source-followthrough-2026-12-12/integration.json",
+    "line": 15,
+    "rule_id": "generic-api-key",
+    "field_name": "api_staged_commit",
+    "meaning": "Metadata recording the already published branch revision; not a credential setting or authentication input.",
+    "failed_native_outcome": "Original final-native invocation returned exit 1, as reported by the integrator. Reviewer read the full retained log and independently reproduced the same finding with the unchanged staged central scanner.",
+    "gitleaks_detected": 1,
+    "gitleaks_blocking": 1,
+    "gitleaks_reviewed_nonsecret": 0,
+    "presidio_blocking": 0,
+    "presidio_advisories": 5,
+    "privacy_limit": "The zero Presidio blocking count is a recorded bounded scanner result, not proof of general anonymity or dismissal of other advisories."
+  },
+  "failed_input": {
+    "bytes": 2421,
+    "sha256": "3dd45aa1391e2d3c999f8dc571b7e3df919ab00f10c5bf85fb855888842f6612",
+    "staged_blob_equals_worktree": true,
+    "retained_snapshot": "verification-tools/native-metadata/failed-integration.json"
+  },
+  "failed_native_log": {
+    "original_locator": "native-commit-final.log",
+    "retained_snapshot": "verification-tools/native-metadata/failed-native.log",
+    "bytes": 2238,
+    "sha256": "8a6277703f406048afe3913df359cdba53a1c51a83fdf3305bb427976abe050a",
+    "status": "Retained failed outcome; never relabeled as passed."
+  },
+  "independent_public_identity": {
+    "method": "Fresh unauthenticated HTTPS GET to GitHub public repository, Git commit and PR endpoints; no supplied credential or authentication attempt.",
+    "revision": "2ff5fe08f1410e14f8f259c5283047efb538720d",
+    "tree": "4b285a73f4bb29a31a2e90877dfe396906533fb7",
+    "parent": "8a157bacaa2b7a7f04728c8a6f11e9524f45c644",
+    "commit_url": "https://github.com/edithatogo/rare-venomics/commit/2ff5fe08f1410e14f8f259c5283047efb538720d",
+    "pull_request": 219,
+    "pull_request_head_matches": true,
+    "public_repository": true,
+    "branch": "qualification/venomics-source-followthrough-20261212",
+    "local_comparison_commit": "61fac8e1abe784f30c7d13527ab62ec344f9e8ee",
+    "local_tree_matches_public_tree": true,
+    "local_comparison_method": "git show -s --format=%H%n%T%n%P on the existing native commit. The public branch commit was not initially present in local objects; authoritative public readback supplied its identity.",
+    "source_readbacks": [
+      {
+        "name": "public-commit",
+        "url": "https://api.github.com/repos/edithatogo/rare-venomics/git/commits/2ff5fe08f1410e14f8f259c5283047efb538720d",
+        "status": 200,
+        "final_url": "https://api.github.com/repos/edithatogo/rare-venomics/git/commits/2ff5fe08f1410e14f8f259c5283047efb538720d",
+        "response_bytes": 1475,
+        "response_sha256": "313295bebba149aa2bb0115211169d9af21e5ed2c3608543d5822a84cfc7fe99",
+        "summary": {
+          "sha": "2ff5fe08f1410e14f8f259c5283047efb538720d",
+          "tree": "4b285a73f4bb29a31a2e90877dfe396906533fb7",
+          "parents": [
+            "8a157bacaa2b7a7f04728c8a6f11e9524f45c644"
+          ],
+          "html_url": "https://github.com/edithatogo/rare-venomics/commit/2ff5fe08f1410e14f8f259c5283047efb538720d"
+        }
+      },
+      {
+        "name": "pull-request",
+        "url": "https://api.github.com/repos/edithatogo/rare-venomics/pulls/219",
+        "status": 200,
+        "final_url": "https://api.github.com/repos/edithatogo/rare-venomics/pulls/219",
+        "response_bytes": 20447,
+        "response_sha256": "5c302d2ad07c1024d3fe6aaaba6e4bbef77b43e019e2b3173b4d32e82cfa0961",
+        "summary": {
+          "number": 219,
+          "state": "open",
+          "head_sha": "2ff5fe08f1410e14f8f259c5283047efb538720d",
+          "head_ref": "qualification/venomics-source-followthrough-20261212",
+          "base_sha": "8a157bacaa2b7a7f04728c8a6f11e9524f45c644",
+          "repo": "edithatogo/rare-venomics",
+          "private": false,
+          "html_url": "https://github.com/edithatogo/rare-venomics/pull/219"
+        }
+      },
+      {
+        "name": "repository",
+        "url": "https://api.github.com/repos/edithatogo/rare-venomics",
+        "status": 200,
+        "final_url": "https://api.github.com/repos/edithatogo/rare-venomics",
+        "response_bytes": 5468,
+        "response_sha256": "a205b9ace1220acab83ac0725c6395ca372372b9330b342c12a2c947e01ed92b",
+        "summary": {
+          "full_name": "edithatogo/rare-venomics",
+          "private": false,
+          "html_url": "https://github.com/edithatogo/rare-venomics"
+        }
+      }
+    ],
+    "secret_or_person_identifier_evidence": "The complete flagged value exactly identifies an already public Git commit and its recorded tree. The integration field is provenance metadata, with no credential use, personal name, contact detail or person-record content in the matched value. No finding of an actual secret or personal identifier is supported for this specific value.",
+    "bounded_claim": "This does not approve arbitrary credential-looking values, dismiss other scanner findings or certify unrelated repository content."
+  },
+  "proposed_minimum_correction": {
+    "field_name": "published_branch_revision",
+    "operation": "Rename exactly one JSON member key; retain the complete existing value and every other JSON value.",
+    "bytes": 2429,
+    "sha256": "1de47780febe108fc46003dace0f2149e4297f1555dc240797c8534b9461e891",
+    "semantic_comparison": "Parsing original and proposed JSON, then reversing only the key rename, produces exact object equality. The proposed bytes differ only in the single quoted key.",
+    "consumer_check": "Before writing this review, repository search over scripts, tools, workflows, Conductor and this qualification found the old/new names only in the integration field; no executable consumer of the old field was found.",
+    "why_appropriate": "The new name directly describes the public Git revision being recorded. Evidence establishes a nonsecret before the naming correction; a clean scan is not used to decide whether a real credential is safe.",
+    "reviewer_applied_to_repository": false
+  },
+  "scanner_challenge": {
+    "engine_version": "8.30.1",
+    "central_revision": "57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf",
+    "central_config_sha256": "5af3992cf320cebbc933af0680ca9fee2053967c909d11c41b3e77f3c358e330",
+    "original_sha256": "3dd45aa1391e2d3c999f8dc571b7e3df919ab00f10c5bf85fb855888842f6612",
+    "proposed_sha256": "1de47780febe108fc46003dace0f2149e4297f1555dc240797c8534b9461e891",
+    "proposed_bytes": 2429,
+    "only_key_renamed": true,
+    "complete_public_revision_retained": true,
+    "cases": [
+      {
+        "case": "original",
+        "command": [
+          "/workspace/scratch/18b18f1a523c/verification-tools/privacy-guard/venv/bin/python",
+          "/workspace/scratch/18b18f1a523c/verification-tools/privacy-source/scripts/secrets_scan.py",
+          "--root",
+          "/workspace/scratch/18b18f1a523c/verification-tools/native-metadata/fixture-original",
+          "--staged",
+          "--binary",
+          "/workspace/scratch/18b18f1a523c/verification-tools/privacy-guard/bin/gitleaks"
+        ],
+        "exit_code": 1,
+        "summary": [
+          {
+            "counts_by_rule": {
+              "generic-api-key": 1
+            },
+            "detected_finding_count": 1,
+            "finding_count": 1,
+            "findings": [
+              {
+                "file": "research/qualification/venomics-source-followthrough-2026-12-12/integration.json",
+                "line": 15,
+                "rule_id": "generic-api-key"
+              }
+            ],
+            "mode": "staged",
+            "reviewed_nonsecret_count": 0,
+            "scanner": "gitleaks",
+            "status": "findings",
+            "summary_truncated": false
+          }
+        ],
+        "log_sha256": "d8f1c4767bf2cb8ad98d456f48e1ba000b02831bfed7b9612f0570d06e0efe0f"
+      },
+      {
+        "case": "renamed",
+        "command": [
+          "/workspace/scratch/18b18f1a523c/verification-tools/privacy-guard/venv/bin/python",
+          "/workspace/scratch/18b18f1a523c/verification-tools/privacy-source/scripts/secrets_scan.py",
+          "--root",
+          "/workspace/scratch/18b18f1a523c/verification-tools/native-metadata/fixture-renamed",
+          "--staged",
+          "--binary",
+          "/workspace/scratch/18b18f1a523c/verification-tools/privacy-guard/bin/gitleaks"
+        ],
+        "exit_code": 0,
+        "summary": [
+          {
+            "counts_by_rule": {},
+            "detected_finding_count": 0,
+            "finding_count": 0,
+            "findings": [],
+            "mode": "staged",
+            "reviewed_nonsecret_count": 0,
+            "scanner": "gitleaks",
+            "status": "clean",
+            "summary_truncated": false
+          }
+        ],
+        "log_sha256": "f9bb7d0411f82054a3864ad70f33702e781dd23ca216dacfc5dc8e56da7db001"
+      },
+      {
+        "case": "renamed-with-positive-control",
+        "command": [
+          "/workspace/scratch/18b18f1a523c/verification-tools/privacy-guard/venv/bin/python",
+          "/workspace/scratch/18b18f1a523c/verification-tools/privacy-source/scripts/secrets_scan.py",
+          "--root",
+          "/workspace/scratch/18b18f1a523c/verification-tools/native-metadata/fixture-renamed-with-positive-control",
+          "--staged",
+          "--binary",
+          "/workspace/scratch/18b18f1a523c/verification-tools/privacy-guard/bin/gitleaks"
+        ],
+        "exit_code": 1,
+        "summary": [
+          {
+            "counts_by_rule": {
+              "generic-api-key": 1
+            },
+            "detected_finding_count": 1,
+            "finding_count": 1,
+            "findings": [
+              {
+                "file": "synthetic-positive-control.json",
+                "line": 1,
+                "rule_id": "generic-api-key"
+              }
+            ],
+            "mode": "staged",
+            "reviewed_nonsecret_count": 0,
+            "scanner": "gitleaks",
+            "status": "findings",
+            "summary_truncated": false
+          }
+        ],
+        "log_sha256": "c0cb783f12bbbe780b144d4c8119a8507cf94559970cd1a23ba899ea1b015b2a"
+      }
+    ],
+    "boundary": "These are isolated staged Git fixtures using the unchanged central scanner; the real candidate native hook must still rerun."
+  },
+  "findings": [
+    {
+      "id": "NATIVE-01",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "The blocked metadata value is a secret or personal identifier.",
+      "evidence": [
+        "failed_native_log",
+        "independent_public_identity"
+      ],
+      "observation": "Independent anonymous GitHub readback identifies the full value as the current public PR head and gives the same tree as the local native commit. The metadata has no authentication or person-data use.",
+      "interpretation": "This specific contextual generic-key match is a nonsecret public source identifier. No claim is made about unrelated warnings.",
+      "recommended_action": "Preserve the full original failure and identifier, and use the accurate published-branch field name.",
+      "status": "resolved"
+    },
+    {
+      "id": "NATIVE-02",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "The proposed correction hides a value or weakens scanning.",
+      "evidence": [
+        "proposed_minimum_correction",
+        "scanner_challenge"
+      ],
+      "observation": "Only the key changes; all values remain equal. The original exact fixture reproduces exit 1; the renamed fixture exits 0; adding a synthetic credential-shaped positive control restores exit 1 on the control. All three use unchanged central staged scanning, version, configuration and suppression handling.",
+      "interpretation": "The minimum semantic metadata correction is acceptable. No scanner rule, scope, threshold, exclusion, inline suppression or finding allowlist was changed.",
+      "recommended_action": "Apply only the reviewed rename, then run the real installed hook on the complete staged candidate.",
+      "status": "resolved"
+    },
+    {
+      "id": "NATIVE-03",
+      "role_id": "R06",
+      "severity": "blocking",
+      "claim_or_check": "The original final-native failure can be counted as passed based on this review or isolated fixtures.",
+      "evidence": [
+        "failed_native_log",
+        "scanner_challenge"
+      ],
+      "observation": "The failed native log is preserved. Fixture success applies only to isolated metadata controls; the real complete-candidate native invocation has not been observed by this review.",
+      "interpretation": "Final native acceptance remains pending until a genuine successful rerun and its exact source/tree/log evidence exist.",
+      "recommended_action": "Retain the failed receipt, apply the reviewed repair and rerun the actual native commit gate without bypass.",
+      "status": "held"
+    }
+  ],
+  "adversarial_findings": [
+    {
+      "challenge": "Could the hexadecimal value be an actual credential disguised as a commit?",
+      "result": "It is independently retrievable without authentication as the exact public Git commit and PR head. The remote tree matches local commit evidence and the field has no runtime credential consumer.",
+      "impact": "The bounded nonsecret conclusion rests on provenance, not a weaker scanner."
+    },
+    {
+      "challenge": "Could the rename lose the exact revision or bypass real detections?",
+      "result": "JSON equality after reversing one key confirms no value loss. A new synthetic credential control still blocks under the same central staged scanner.",
+      "impact": "Minimum semantic correction accepted; no generalized renaming or suppression rule introduced."
+    },
+    {
+      "challenge": "Could fixture success erase the failed final native invocation?",
+      "result": "Original log/input hashes are preserved and actual complete-candidate rerun remains mandatory.",
+      "impact": "No native pass is asserted in advance."
+    }
+  ],
+  "strongest_alternative_explanation": "A naming change could be used to conceal a real credential or strip traceability. Independent public object and tree verification, exact value-preserving comparison and the still-blocking synthetic control disconfirm that explanation for this single provenance field. They do not prove the full candidate passes its installed hook.",
+  "attempted_falsification": {
+    "actual": [
+      "Fresh unauthenticated public repository, commit and PR readbacks",
+      "Existing local commit/tree comparison",
+      "Exact staged/worktree byte equality before repair",
+      "Original versus rename-only parsed-object equality",
+      "Unchanged central staged scanner on original, renamed and renamed-plus-positive-control fixtures",
+      "Repository field-reference search"
+    ],
+    "not_performed": [
+      "No authentication use of the flagged value",
+      "No mutation of integration metadata by reviewer",
+      "No scanner relaxation or public finding admission",
+      "No complete-candidate native rerun performed by reviewer"
+    ]
+  },
+  "decision": {
+    "specific_value": "Independently established public Git identifier; no actual secret or PII evidence in this match.",
+    "minimum_semantic_rename": "accepted",
+    "final_native_gate": "held_pending_actual_complete_candidate_rerun"
+  },
+  "decision_impact": "The integrator may rename this one metadata key while retaining its complete unchanged public revision. The original failure remains failed, and the actual installed native hook must accept the full staged candidate. This is not a scanner waiver, exclusion or accepted secret.",
+  "limitations": [
+    "Public readback captures the PR head at review time; future branch movement does not change the independently verified immutable commit object.",
+    "No blanket secret/PII-free claim is made. Existing Presidio advisory findings and baseline limitations remain.",
+    "Fixture checks are isolated staged Git repositories using the exact unchanged central scanner; they do not substitute for final native execution on the real candidate.",
+    "The review accepts only the specific field rename bound by the proposed file hash. Other integration changes require their own source review or affected check."
+  ],
+  "evidence": [
+    {
+      "locator": "verification-tools/native-metadata/failed-native.log",
+      "bytes": 2238,
+      "sha256": "8a6277703f406048afe3913df359cdba53a1c51a83fdf3305bb427976abe050a"
+    },
+    {
+      "locator": "verification-tools/native-metadata/failed-integration.json",
+      "bytes": 2421,
+      "sha256": "3dd45aa1391e2d3c999f8dc571b7e3df919ab00f10c5bf85fb855888842f6612"
+    },
+    {
+      "locator": "verification-tools/native-metadata/proposed-integration.json",
+      "bytes": 2429,
+      "sha256": "1de47780febe108fc46003dace0f2149e4297f1555dc240797c8534b9461e891"
+    },
+    {
+      "locator": "verification-tools/native-metadata/public-readback.json",
+      "bytes": 1971,
+      "sha256": "f9ec94afca0380bf3153d35b73c3619a6abd050904eaae98d1b2654c2012e283"
+    },
+    {
+      "locator": "verification-tools/native-metadata/rename-challenge.json",
+      "bytes": 4001,
+      "sha256": "63a501b51cd4e07667e2654e7d4169ad24a624c8c52d3f8661d5b3797e5c5959"
+    },
+    {
+      "locator": "verification-tools/native-metadata/original-scan.log",
+      "bytes": 364,
+      "sha256": "d8f1c4767bf2cb8ad98d456f48e1ba000b02831bfed7b9612f0570d06e0efe0f"
+    },
+    {
+      "locator": "verification-tools/native-metadata/renamed-scan.log",
+      "bytes": 207,
+      "sha256": "f9bb7d0411f82054a3864ad70f33702e781dd23ca216dacfc5dc8e56da7db001"
+    },
+    {
+      "locator": "verification-tools/native-metadata/renamed-with-positive-control-scan.log",
+      "bytes": 314,
+      "sha256": "c0cb783f12bbbe780b144d4c8119a8507cf94559970cd1a23ba899ea1b015b2a"
+    }
+  ]
+}

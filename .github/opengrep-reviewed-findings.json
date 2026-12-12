@@ -9,21 +9,21 @@
     },
     {
       "path": "tools/hf-release/publisher.py",
-      "sha256": "9a45820730808641b0a87438cbd2f86436253e2f3a8c378b0dddcf87ca8ea413"
+      "sha256": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1"
     }
   ],
   "findings": [
     {
       "path": "tools/hf-release/publisher.py",
-      "finding_sha256": "acfb054a27bd381f35b25d64a66ed9a6334a198fc1d04f96073314c9c560a208",
-      "reason": "Independent actual OpenGrep 1.33.1 review of the current publisher and bounded-retry pipeline confirms only the same two format-required Git blob SHA1 identities using usedforsecurity=False, with no pipeline findings. Full finding content differs only in source locations after exact URL additions. Complete payload SHA256 and size remain verified. Exact current source/finding identities are retained; no new finding, scanner rule, engine or threshold is waived.",
-      "review_url": "https://github.com/edithatogo/rare-venomics/pull/218#issue-6945547716"
+      "finding_sha256": "df06b0c83f905d05b5c6e3dd406530b8a4cd51a094c49f563d49af902b11c613",
+      "reason": "Independent actual OpenGrep 1.33.1 candidate and baseline scans confirm the same two format-required Git blob SHA1 identities using usedforsecurity=False. Full finding content changes only in source positions after exactly three reviewed PMC URL additions. Pipeline bytes are unchanged; full payload SHA256 and size remain verified. Exact source/finding review and adversarial controls are bound to PR219; no scanner rule, engine, severity or threshold is waived.",
+      "review_url": "https://github.com/edithatogo/rare-venomics/pull/219#issue-6957907088"
     },
     {
       "path": "tools/hf-release/publisher.py",
-      "finding_sha256": "8df5a345d97c90b770cd88a306261a2ed12583912e472450ab1e5818affae619",
-      "reason": "Independent actual OpenGrep 1.33.1 review of the current publisher and bounded-retry pipeline confirms only the same two format-required Git blob SHA1 identities using usedforsecurity=False, with no pipeline findings. Full finding content differs only in source locations after exact URL additions. Complete payload SHA256 and size remain verified. Exact current source/finding identities are retained; no new finding, scanner rule, engine or threshold is waived.",
-      "review_url": "https://github.com/edithatogo/rare-venomics/pull/218#issue-6945547716"
+      "finding_sha256": "431d26f14cbf03b26e08e897c8956e1261aa35de6c8cbcc4fa7796fad9e2cff2",
+      "reason": "Independent actual OpenGrep 1.33.1 candidate and baseline scans confirm the same two format-required Git blob SHA1 identities using usedforsecurity=False. Full finding content changes only in source positions after exactly three reviewed PMC URL additions. Pipeline bytes are unchanged; full payload SHA256 and size remain verified. Exact source/finding review and adversarial controls are bound to PR219; no scanner rule, engine, severity or threshold is waived.",
+      "review_url": "https://github.com/edithatogo/rare-venomics/pull/219#issue-6957907088"
     }
   ]
 }

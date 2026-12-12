@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "record_type": "independent_finite_source_literal_spelling_review",
+  "date": "2026-12-12",
+  "timezone": "Australia/Brisbane",
+  "reviewer": "venom-scope subagent; separate from spelling-config and author-receipt author",
+  "status": "accepted_for_exact_finite_source_literal_applicability",
+  "reviewed_records": [
+    {
+      "path": "_typos.toml",
+      "bytes": 7756,
+      "sha256": "343a3e977b94ed7030c3b15e1fbe34099b031b02cfeef053db60dc35574c0f4a"
+    },
+    {
+      "path": "research/qualification/venomics-source-followthrough-2026-12-12/spelling-literals.json",
+      "bytes": 316322,
+      "sha256": "d9838b901d51a11717ae054489c4b583c7802b0cac8e26691505c5306159eccc"
+    }
+  ],
+  "source_revision": "8a157bacaa2b7a7f04728c8a6f11e9524f45c644",
+  "tool": {
+    "version": "typos-cli 1.36.2",
+    "bytes": 29978240,
+    "sha256": "96963a6469aaf4c23053ee122fa12d6a70877e9115c608377aa49465b14772f3",
+    "binary_identity_independently_verified": true
+  },
+  "configuration_review": {
+    "entire_previous_config_byte_prefix_preserved": true,
+    "previous_config_sha256": "5b5ce62b2a48c8d76e5bb14967f0e10ee6f35015b40f6739b4b5343518eea935",
+    "added_native_types": 11,
+    "scoped_identifier_mappings": 178,
+    "distinct_literal_strings": 165,
+    "current_tracked_matches": 11,
+    "extra_current_basename_matches": 0,
+    "type_keys_only": [
+      "extend-glob",
+      "extend-identifiers"
+    ],
+    "mapping_values_equal_keys": true,
+    "complete_native_identifiers_and_case_preserved": true,
+    "new_global_words_or_identifiers": 0,
+    "new_regular_expressions": 0,
+    "new_file_exclusions": 0,
+    "new_check_disabling_flags": 0,
+    "scope_boundary": "Native exact-basename file types with finite exact identifiers. This is not a hash-enforced exemption; future files reusing one of these basenames inherit the same finite mappings and need normal review. Current tracked matches are exactly the eleven listed originals."
+  },
+  "original_source_verification": {
+    "files": [
+      {
+        "path": "research/qualification/venomics-curation-2026-12-11/t06/GSE248215-supplement-qualification.json",
+        "bytes": 3347,
+        "sha256": "c73b840493a93e859934aac8b5f91ac18be46f21e224b82968d2e12f31252b63",
+        "native_type": "venomics_retained_supplement_groups",
+        "basename": "GSE248215-supplement-qualification.json",
+        "mappings": 1,
+        "native_literal_occurrences": 9,
+        "equals_receiving_main_bytes": true,
+        "native_identifier_counts_and_all_source_offsets_independently_verified": true
+      },
+      {
+        "path": "research/qualification/venomics-curation-2026-12-11/t06/source-projections/GPL22841.scientific.soft.txt",
+        "bytes": 414674,
+        "sha256": "0ea637f7a27e577c9e5704f4dfc36804914e8aaa0b1dd8d2278787ab75988398",
+        "native_type": "venomics_retained_gpl22841_symbols",
+        "basename": "GPL22841.scientific.soft.txt",
+        "mappings": 123,
+        "native_literal_occurrences": 125,
+        "equals_receiving_main_bytes": true,
+        "native_identifier_counts_and_all_source_offsets_independently_verified": true
+      },
+      {
+        "path": "research/qualification/venomics-curation-2026-12-11/t06/source-projections/GPL31258.scientific.soft.txt",
+        "bytes": 35884,
+        "sha256": "16800e53faa580fcc3f57815d8e27387604f4c81786c150f8f49654a8d917257",
+        "native_type": "venomics_retained_gpl31258_symbols",
+        "basename": "GPL31258.scientific.soft.txt",
+        "mappings": 5,
+        "native_literal_occurrences": 10,
+        "equals_receiving_main_bytes": true,
+        "native_identifier_counts_and_all_source_offsets_independently_verified": true
+      },
+      {
+        "path": "research/qualification/venomics-curation-2026-12-11/t06/source-projections/GPL33158.scientific.soft.txt",
+        "bytes": 66077,
+        "sha256": "0c84c3c147f91c4b47529380fbd8225323180f7a8d01db6886de4b1cbda8190c",
+        "native_type": "venomics_retained_gpl33158_symbols",
+        "basename": "GPL33158.scientific.soft.txt",
+        "mappings": 26,
+        "native_literal_occurrences": 39,
+        "equals_receiving_main_bytes": true,
+        "native_identifier_counts_and_all_source_offsets_independently_verified": true
+      },
+      {
+        "path": "research/qualification/venomics-curation-2026-12-11/t06/source-projections/GPL36322.scientific.soft.txt",
+        "bytes": 14842,
+        "sha256": "e35354eff9174e180af682f511095fc5b67904e35f785fa199604801b483af81",
+        "native_type": "venomics_retained_gpl36322_symbols",
+        "basename": "GPL36322.scientific.soft.txt",
+        "mappings": 5,
+        "native_literal_occurrences": 10,
+        "equals_receiving_main_bytes": true,
+        "native_identifier_counts_and_all_source_offsets_independently_verified": true
+      },
+      {
+        "path": "research/qualification/venomics-curation-2026-12-11/t06/source-snapshots/GSE334138-paper.xml",
+        "bytes": 116471,
+        "sha256": "53568e4f395d8bc050914bc1f4a03a9a560e30c241f66d55c79ecd6018545e39",
+        "native_type": "venomics_retained_gse334138_paper",
+        "basename": "GSE334138-paper.xml",
+        "mappings": 1,
+        "native_literal_occurrences": 1,
+        "equals_receiving_main_bytes": true,
+        "native_identifier_counts_and_all_source_offsets_independently_verified": true
+      },
+      {
+        "path": "research/qualification/venomics-curation-2026-12-11/t06/source-snapshots/PMC10967929.xml",
+        "bytes": 136942,
+        "sha256": "6d90f8726e6a9b71e05443b2b7227bc22a7965efadce48148ef46f7af6a40cf3",
+        "native_type": "venomics_retained_pmc10967929_paper",
+        "basename": "PMC10967929.xml",
+        "mappings": 4,
+        "native_literal_occurrences": 11,
+        "equals_receiving_main_bytes": true,
+        "native_identifier_counts_and_all_source_offsets_independently_verified": true
+      },
+      {
+        "path": "research/qualification/venomics-curation-2026-12-11/v02/source-snapshots/Chironex2015-proteome.xml",
+        "bytes": 102799,
+        "sha256": "2573898714b8d8903f255d56056b431db28909c620aab1506176ec02666e75e7",
+        "native_type": "venomics_retained_chironex_proteome",
+        "basename": "Chironex2015-proteome.xml",
+        "mappings": 2,
+        "native_literal_occurrences": 4,
+        "equals_receiving_main_bytes": true,
+        "native_identifier_counts_and_all_source_offsets_independently_verified": true
+      },
+      {
+        "path": "research/qualification/venomics-curation-2026-12-11/v02/source-snapshots/Chironex2015-transcriptome.xml",
+        "bytes": 136364,
+        "sha256": "f0008fbb264645ed058f95b13f15a890e9335af165e3c2e622f448f0f9a03ff7",
+        "native_type": "venomics_retained_chironex_transcriptome",
+        "basename": "Chironex2015-transcriptome.xml",
+        "mappings": 3,
+        "native_literal_occurrences": 8,
+        "equals_receiving_main_bytes": true,
+        "native_identifier_counts_and_all_source_offsets_independently_verified": true
+      },
+      {
+        "path": "research/qualification/venomics-curation-2026-12-11/v02/source-snapshots/Morbakka2026-GenBank-2026-12-11.gb",
+        "bytes": 48404,
+        "sha256": "9b4a0c25aca59334f65aa9d032dac6aaa5dd539e6332264280ad5ab8e3cd3910",
+        "native_type": "venomics_retained_morbakka_genes",
+        "basename": "Morbakka2026-GenBank-2026-12-11.gb",
+        "mappings": 7,
+        "native_literal_occurrences": 14,
+        "equals_receiving_main_bytes": true,
+        "native_identifier_counts_and_all_source_offsets_independently_verified": true
+      },
+      {
+        "path": "research/releases/2026-12-11-venomics-vit-results/reviews/n2-independent-searches.json",
+        "bytes": 14962,
+        "sha256": "1821a5732dab96a6cfc98b09fcc49ed27ea116962b3e701c36dedc842fd992e1",
+        "native_type": "venomics_retained_pubmed_translation",
+        "basename": "n2-independent-searches.json",
+        "mappings": 1,
+        "native_literal_occurrences": 1,
+        "equals_receiving_main_bytes": true,
+        "native_identifier_counts_and_all_source_offsets_independently_verified": true
+      }
+    ],
+    "source_files": 11,
+    "all_equal_receiving_revision": true,
+    "source_identifier_mappings_verified": 178,
+    "native_occurrences_verified": 232,
+    "all_byte_offsets_verified": true,
+    "method": "For each mapping, checked lexical ordinal and token SHA-256; independently called the pinned native --identifiers mode and reconciled every occurrence count; verified every recorded line and byte offset starts the full original identifier. Compared all eleven complete source files with git show at receiving main."
+  },
+  "actual_source_spelling_replay": {
+    "baseline_config_exit_code": 2,
+    "baseline_error_records": 232,
+    "candidate_config_exit_code": 0,
+    "candidate_stdout_empty": true,
+    "candidate_stderr_empty": true,
+    "method": "Pinned binary with --isolated --config and --format json on the eleven real tracked source paths; original and proposed configs tested separately."
+  },
+  "independent_controls": {
+    "status": "passed",
+    "failed_controls": 0,
+    "direct_controls": 534,
+    "named_exact": {
+      "cases": 178,
+      "expected_and_observed_exit": 0
+    },
+    "other_filename": {
+      "cases": 178,
+      "expected_and_observed_exit": 2
+    },
+    "named_other_typo": {
+      "cases": 178,
+      "expected_and_observed_exit": 2,
+      "unrelated_error_detected_in_every_case": true
+    },
+    "variant_comparisons": 356,
+    "case_variants": {
+      "compared": 178,
+      "baseline_flagged_and_still_flagged": 149,
+      "already_accepted_by_baseline": 29
+    },
+    "near_misses": {
+      "compared": 178,
+      "baseline_flagged_and_still_flagged": 140,
+      "already_accepted_by_baseline": 38
+    },
+    "all_289_baseline_detected_variants_remain_rejected": true,
+    "variant_interpretation": "Only a variant detected by the original/base configuration can test whether the new exception is too broad. The 67 variants already accepted by the baseline are explicitly not counted as exception evidence.",
+    "fixture_handling": "Created temporary exact-basename and unrelated-filename fixtures outside the repository and deleted them at completion. No original source or test oracle was edited.",
+    "command_template": [
+      "typos",
+      "--isolated",
+      "--config",
+      "BASE_OR_CANDIDATE_CONFIG",
+      "--format",
+      "json",
+      "TEMPORARY_FILE"
+    ],
+    "identifier_reference": "Type and lexical ordinal refer to the mappings in the reviewed config; complete source spellings are not duplicated into this new review file."
+  },
+  "attempted_falsification": [
+    {
+      "alternative": "The repair hides inherited errors through broad dictionaries, stem mappings or skipped files.",
+      "test": "Compared the complete previous configuration, allowed type fields, exact current basename inventory and full native identifiers; ran exact, wrong-file and unrelated-error controls for every mapping.",
+      "result": "No global/stem/regex/exclusion expansion found. All 534 direct controls behaved as required."
+    },
+    {
+      "alternative": "Case variants or nearby unlisted identifiers inherit acceptance accidentally.",
+      "test": "Compared 178 case variants and 178 appended-character near misses under both base and candidate configurations.",
+      "result": "Every one of the 289 baseline-detected variants remains flagged. The 67 already accepted baseline variants are not presented as proof of new scope."
+    },
+    {
+      "alternative": "The mappings were manufactured by altering the scientific originals or omitting their failing lines.",
+      "test": "Compared all complete source bytes with the immutable receiving revision and checked native occurrence counts plus all 232 recorded source offsets.",
+      "result": "All eleven originals are unchanged; all mappings point to complete actual source literals."
+    },
+    {
+      "alternative": "The old-source repair expands to a new V01 recovery projection.",
+      "test": "Inspected added native basenames and the receipt describing the separately omitted unnecessary current-source quotation.",
+      "result": "No mapping covers the current recovery projection or current README."
+    }
+  ],
+  "repair_requests": [],
+  "decision": "Accept the exact reviewed finite identifier configuration. It preserves original scientific/source text and ordinary detection of unrelated or unlisted spelling errors. Complete current native/health/Strict and protected-main receiving remain the integrator gates; this review records only its own bounded actual checks.",
+  "limitations": [
+    "These native types scope by exact basename and full identifier, not immutable source hash or directory. A future matching basename inherits the finite list; no broader file or directory exclusion is approved.",
+    "This review independently reproduced source checks and controls, not the full central health action, OpenGrep, native hooks or receiving-main workflow. Reports of those gates remain separate actual receipts.",
+    "The old health failure and source records remain unchanged; a newly successful spelling replay does not relabel an earlier run.",
+    "No scientific result, source acquisition, source-rights conclusion or privacy approval is created by a spelling applicability decision."
+  ],
+  "repository_files_changed_by_reviewer": false
+}
