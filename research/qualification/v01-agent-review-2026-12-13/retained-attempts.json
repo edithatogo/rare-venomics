@@ -1,0 +1,22 @@
+{
+  "schema": "v01-agent-review-retained-attempts-v1",
+  "baseline": "Exact before-change strict command timed out at45 seconds; preserve baseline log and unavailable native tools.",
+  "post_change": "Exact after-change strict command returned1 in38.748 seconds; full original receipt/log retained; no local full pass.",
+  "initial_review": "AR-01 mapping-session reuse flag was incorrect; request-changes report retained and repaired bytes independently rechecked.",
+  "scope_repairs": [
+    "Registry receiving/ownership reconciled",
+    "Exact-match FP distinguished from semantic unsupportedness"
+  ],
+  "patch_application": "One multi-file apply_patch attempt rejected an unmatched README context atomically; reissued with correct context.",
+  "coverage_warning": "Initial coverage JSON command attempted to combine a sibling XML whose prefix matched the data file. Report command exited0 but warning retained; files moved to a separate archive directory, then JSON/XML/diff coverage rechecked without warning.",
+  "coverage_warning_log_sha256": "bac4b9245fe6eda27b060ffd5b2fc282071d29d6ddcb1a9d4414c96aaa9e584e",
+  "recheck_logs": {
+    "coverage-json-recheck.log": "d43e15e694b332d03b6e0a0698204fa324e6ea7b0b71a44d544899c76c276644",
+    "coverage-xml-recheck.log": "0286299b81da364dcad5f06ea03ae0e2522526440b2c69eb15c48d60889fc0be",
+    "patch-coverage.log": "a4fb8b92c96110a9f7e49bace62e3252f2dfcfc43e2be25085f7edd7a35e10be"
+  },
+  "native_hook_local": "Not run: missing pinned native/privacy tooling. Actual hosted installed-hook replay remains required by the authorised API-staging route.",
+  "real_clinical_rows_processed": false,
+  "hosted_first_attempt": "hosted-attempt-1.json",
+  "payload_transport": "First bulk file read was truncated; reread immutable staged payload in bounded chunks. API tree then exactly matched staged tree."
+}

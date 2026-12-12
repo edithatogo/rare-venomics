@@ -1,0 +1,26 @@
+{
+  "schema": "v01-agent-review-strict-attempt-v1",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "tools/hf-release",
+    "--frozen",
+    "--python",
+    "3.15.2",
+    "python",
+    "scripts/verify.py",
+    "--deep"
+  ],
+  "base": "39706133530d2117cb7dd65ae39f2a2fd73de1f3",
+  "source_files": {
+    "scripts/clinical_annotation_intake.py": "78bd48243a1989308b2602762505147401302624ce93d2ae625c5798acbf5faf",
+    "scripts/tests/test_clinical_annotation_intake.py": "064b6292fb61c479f90ec6930f4ff2cfbde63a42edca94d5cb9d461b70fef269"
+  },
+  "observed_at_utc": "2026-12-12T22:54:10.155468+00:00",
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 38.748,
+  "status": "failed_or_unavailable",
+  "log": "post-change-strict.log"
+}

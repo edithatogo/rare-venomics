@@ -10,6 +10,14 @@ narrative annotation and additional analyses remain separate unresolved work.
 Tracking
 [issue #30](https://github.com/edithatogo/rare-venomics/issues/30).
 
+**Current review direction, 13 December 2026:** the owner requires agents for
+reviews. The [agent-only reference package](../../../research/qualification/v01-agent-review-2026-12-13/README.md)
+supersedes human reviewer nominations for the issue #30 documentation increment.
+It uses isolated agent first passes, source-supported adjudication and explicit
+agent-reference provenance. Agreement with that reference is not independent
+clinical validation or a measure of clinician workload. Actual private source
+reviews, evaluation and broader source/care dispositions remain outstanding.
+
 - [Specification](spec.md)
 - [Bounded execution plan](plan.md)
 - [Source and opportunity register](sources.md)
@@ -89,6 +97,10 @@ The acceptance matrix keeps those remaining issue #30 requirements explicit;
 separately completed Chinese/Bothrops/AIHW results do not satisfy them.
 
 ## Issue #30 clinical reference preparation, 13 December 2026
+
+This received v1 preparation is historical. The later owner-directed
+[agent-only procedure](../../../research/qualification/v01-agent-review-2026-12-13/README.md)
+owns current reviewer requirements; v1 instructions and receipts remain intact.
 
 The owner clarified that the remaining task is satisfying issue #30's closure
 requirements. The [clinical reference

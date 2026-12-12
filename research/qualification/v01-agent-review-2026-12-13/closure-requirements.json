@@ -1,0 +1,107 @@
+{
+  "schema": "v01-issue30-agent-review-closure-requirements-v2",
+  "as_of": "2026-12-13",
+  "timezone": "Australia/Brisbane",
+  "issue": "https://github.com/edithatogo/rare-venomics/issues/30",
+  "interpretation": "Evidence requirements and applicability only; conductor/dependencies.json remains the sole mutable milestone-readiness record.",
+  "owner_clarification": "Resolve the remaining requirements for closing issue #30, rather than treating a public release as closure.",
+  "owner_existing_reference_confirmation": "Owner reports no existing adjudicated eAtlas event/person mapping or independently annotated Irukandji extraction dataset in their holdings.",
+  "requirements": [
+    {
+      "requirement": "Exact original and expanded published CSV source receipt",
+      "disposition": "received",
+      "evidence": [
+        "PR220",
+        "PR222",
+        "PR224"
+      ],
+      "limits": "Native XLSX properties are separate."
+    },
+    {
+      "requirement": "Complete original-to-expanded literal field availability",
+      "disposition": "received",
+      "evidence": [
+        "research/qualification/v01-issue30-2026-12-12/protocol.json",
+        "research/qualification/v01-issue30-2026-12-12/presence-result.json",
+        "research/qualification/v01-issue30-2026-12-12/reviews/independent-reconstruction.json"
+      ],
+      "limits": "Literal presence is not semantic completeness or clinical truth."
+    },
+    {
+      "requirement": "Three Cairns primary studies, reported overlap and denominators",
+      "disposition": "received_at_study_level",
+      "evidence": [
+        "research/qualification/v01-issue30-2026-12-12/primary-publication-reconciliation.json"
+      ],
+      "limits": "Individual event membership was not supplied by published aggregate tables."
+    },
+    {
+      "requirement": "Usable record/report/event mapping, duplicates and applicable person linkage",
+      "disposition": "requires_actual_source_review",
+      "prepared_support": [
+        "scripts/clinical_annotation_intake.py",
+        "reviewer-instructions.md",
+        "source-origin-care-template.json"
+      ],
+      "next_evidence": "Completed private agent source mapping with exact evidence, confirmed/possible/unknown relationships, reasons and defensible dependence groups; no fabricated roster.",
+      "applicability": "Person identity only where the selected claim needs it. Retain unknowns; source-document counts need not assert unique people."
+    },
+    {
+      "requirement": "Reporting origin, first care contact, subsequent transport and outcomes",
+      "disposition": "requires_actual_source_review",
+      "prepared_support": [
+        "source-origin-care-template.json",
+        "reviewer-instructions.md"
+      ],
+      "next_evidence": "Actual agent-reviewed, source-supported origin and care assertions with unknowns and nonexclusive sources; justified denominators or explicit evidence-backed scoped hold/stop.",
+      "applicability": "Required for source/care comparisons; not supplied by source version, HOSPITAL, PATROL or RETRIEVAL alone."
+    },
+    {
+      "requirement": "Two isolated agent first passes and agent-adjudicated documentation reference",
+      "disposition": "agent_mode_implemented_actual_reviews_not_received",
+      "prepared_support": [
+        "scripts/clinical_annotation_intake.py",
+        "scripts/tests/test_clinical_annotation_intake.py",
+        "protocol-draft.json",
+        "reviewer-instructions.md"
+      ],
+      "next_evidence": "Two actual isolated agent sessions, retained prompts/raw execution records, immutable original returns, complete adjudication and observed resources or explicit unavailable timing in approved private processing."
+    },
+    {
+      "requirement": "Source-documentation comparison against the agent reference",
+      "disposition": "requires_accepted_reference_and_prospective_contract",
+      "prepared_support": [
+        "scripts/clinical_extraction_eval.py",
+        "scripts/clinical_extraction_baselines.py",
+        "protocol-draft.json"
+      ],
+      "next_evidence": "Prospective N0/N1 disposition, locked groups/rules, complete actual reference-relative metrics/errors/uncertainty/resources and N2; independent clinical accuracy and clinician workload are outside this bounded claim.",
+      "applicability": "Optional model weights or GPU work are not prerequisites for the deterministic comparison."
+    },
+    {
+      "requirement": "Current-use institutional determination",
+      "disposition": "already_satisfied",
+      "evidence": [
+        "research/source-access-ethics.md#8-december--owner-confirmation-for-current-use"
+      ],
+      "limits": "Does not establish approval for a new public-cloud patient-text route."
+    },
+    {
+      "requirement": "Historical native workbook and reported 1268-record release crosswalk",
+      "disposition": "source_specific_unresolved",
+      "next_evidence": "Actual native workbook or explicit scope disposition for workbook-specific questions; evidence linking the reported release where that release is analysed.",
+      "applicability": "Not universal blockers for received-CSV source documentation or the bounded reference task."
+    }
+  ],
+  "not_substitutes": [
+    "Software CI or agent code review for actual source annotation",
+    "Synthetic test labels for actual source returns",
+    "Agent consensus for independently established clinical truth",
+    "Benchmark digest alone for complete reference provenance",
+    "Aggregate publication or unrelated cohort results for issue-specific evidence",
+    "Invented reviewer people, model revisions, execution IDs or timing"
+  ],
+  "issue_closure_rule": "Keep #30 open until actual applicable source, agent-review, adjudication and reference-relative evaluation requirements are fulfilled or an explicit evidence-backed scientific scope/hold/stop decision concludes them. No human reviewer nomination is required for the amended documentation scope. Broader source/care questions cannot be silently omitted.",
+  "owner_review_direction": "Only use agents for reviews.",
+  "review_evidence_tier": "Agent-adjudicated source documentation; no independent clinical-validation or human-workload claim."
+}

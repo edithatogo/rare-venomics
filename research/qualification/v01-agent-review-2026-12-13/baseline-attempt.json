@@ -1,0 +1,21 @@
+{
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "tools/hf-release",
+    "--frozen",
+    "--python",
+    "3.15.2",
+    "python",
+    "scripts/verify.py",
+    "--deep"
+  ],
+  "source_revision": "39706133530d2117cb7dd65ae39f2a2fd73de1f3",
+  "exit_code": null,
+  "timed_out": true,
+  "elapsed_seconds": 45.016,
+  "observed_at_utc": "2026-12-12T22:36:12.127625+00:00",
+  "status": "failed_or_unavailable",
+  "log": "baseline.log"
+}

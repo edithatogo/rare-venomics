@@ -1,0 +1,44 @@
+{
+  "schema": "v01-agent-review-hosted-attempt-v1",
+  "pull_request": 227,
+  "head": "60a0643baac1ce20f99744f904354243a127f3f6",
+  "tree": "81f88249842604323af24a7357655f928e4633a0",
+  "base": "39706133530d2117cb7dd65ae39f2a2fd73de1f3",
+  "run_id": 49037485333,
+  "status": "failed_before_full_verification",
+  "jobs": {
+    "strict": 150835731011,
+    "privacy": 150835731254
+  },
+  "gitleaks": {
+    "version": "8.30.1",
+    "rule": "generic-api-key",
+    "file": "research/qualification/v01-agent-review-2026-12-13/pr226-main-receiving.json",
+    "line": 118,
+    "staged_findings": 1,
+    "range_findings": 2,
+    "classification": "public_artifact_digest_not_access_credential",
+    "verification": {
+      "artifact_id": 16622154096,
+      "bytes": 83140,
+      "archive_sha256": "0536ef7ecaf7388fffd4c3dec25125255bc37062ce7f92cb809e9717d2ad1cfc",
+      "source_run_id": 48987057115
+    }
+  },
+  "presidio": {
+    "blocking_findings": 0,
+    "advisory_findings": 1,
+    "classification": "public_codecov_status_identifier"
+  },
+  "actual_failure_artifact": {
+    "id": 16643204052,
+    "bytes": 803,
+    "sha256": "bee3dd24196443c4450501cdfffa9f2959eb052821eae8a1fc9ce8c4f92081d7",
+    "member": "native-hook.log",
+    "downloaded_hashed_opened_by_review_agent": true,
+    "full_hook_or_verifier_success": false
+  },
+  "repair": "Use an explicit public receiving-evidence projection with unchanged original receipt/hash, accurate archive digest naming and no irrelevant historical output. Replace only the root-owned unmerged candidate from the same base under an expected-head lease; retain this failed head/run and original receipt source.",
+  "scanner_suppression_or_gate_waiver": false,
+  "native_hook_and_full_hosted_requalification_required": true
+}
