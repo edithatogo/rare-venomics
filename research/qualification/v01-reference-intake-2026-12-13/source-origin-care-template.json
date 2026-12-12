@@ -1,0 +1,53 @@
+{
+  "schema": "v01-source-origin-care-review-template-v1",
+  "status": "blank_manual_supporting_template_not_an_intake_input",
+  "instructions": "Complete privately against exact sources. This supporting ledger is not parsed by clinical_annotation_intake.py and does not by itself qualify source labels. Use separate rows/objects for separate assertions; never infer reporting origin or first contact from a care field alone.",
+  "source_sha256": "df52a028be50de80035cfceda427716b56c0ffaaeb4caa65606a77b44af7f61d",
+  "reviewer": {
+    "reviewer_id": null,
+    "person_id": null,
+    "expertise": null,
+    "completed_at": null
+  },
+  "record_template": {
+    "source_key": null,
+    "report_ids": [],
+    "event_id": null,
+    "person_id": null,
+    "dependence_group_id": null,
+    "relationship_to_other_records": "unknown",
+    "relationship_evidence": [],
+    "unresolved_or_exclusion_reason": null,
+    "assertions": [
+      {
+        "domain": null,
+        "value": null,
+        "status": "unreviewed",
+        "source_field": null,
+        "start": null,
+        "end": null,
+        "literal": null,
+        "publication_or_report_locator": null,
+        "assertion": null,
+        "time_relation": null,
+        "subject": null,
+        "review_reason": null,
+        "seconds": null
+      }
+    ],
+    "domains": [
+      "reporting_origin",
+      "first_care_contact",
+      "subsequent_transport",
+      "emergency_department_attendance",
+      "treatment",
+      "disposition",
+      "clinical_outcome"
+    ],
+    "source_origin_rule": "May be multiple, overlapping or unknown; hospital/lifesaving/media/research are reporting labels only when supported by source evidence.",
+    "care_rule": "Record order only where documented; setting, mode of transport and first contact are distinct. Retain uncertainty and unknown event/person identities."
+  },
+  "completed_records": [],
+  "public_release_approved": false,
+  "clinical_admission": false
+}

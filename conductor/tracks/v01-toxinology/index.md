@@ -87,3 +87,23 @@ reported reuse and measurement denominators. Neither increment establishes
 record-to-person/event linkage or independently validates clinical extraction.
 The acceptance matrix keeps those remaining issue #30 requirements explicit;
 separately completed Chinese/Bothrops/AIHW results do not satisfy them.
+
+## Issue #30 clinical reference preparation, 13 December 2026
+
+The owner clarified that the remaining task is satisfying issue #30's closure
+requirements. The [clinical reference
+package](../../../research/qualification/v01-reference-intake-2026-12-13/README.md)
+adds an offline private packet preparer and return validator for a proposed
+sweating-documentation task. It binds exact source versions and comment fields,
+creates separate blank first-pass forms, retains coverage and observed effort,
+and validates complete adjudication and reviewed dependence groups without
+inventing event or person identities. A supporting manual source/care ledger
+keeps the broader reporting and pathway questions explicit.
+
+Actual qualified first passes, source linkage review and adjudication are still
+required in the existing approved private processing environment. The existing
+institutional determination remains accepted. A complete person roster, native
+workbook properties, optional model weights or a public release are not
+universal prerequisites for a defensible source-documentation comparison.
+Applicable N0/N1, clinical/source QC and evaluation remain required. This
+technical package does not close the parent issue or admit clinical findings.

@@ -1,0 +1,139 @@
+{
+  "schema": "independent-intake-probes-v1",
+  "reviewer": "/root/v01_disclosure_audit",
+  "candidate_sha256": {
+    "scripts/clinical_annotation_intake.py": "3f7b02998c5065144c9623b8966b44b99999b88621fb62b7faac1b3d8f372d23",
+    "scripts/tests/test_clinical_annotation_intake.py": "5cab23bb18cdcba06e259b5d86bd8605503c9da052faf2c7771987d1a10b5903"
+  },
+  "real_clinical_data_read": false,
+  "observations": [
+    {
+      "probe": "bounded malformed-field CLI matrix",
+      "fixture_provenance": "existing tests contain invented examples only; this mutation matrix and assertions are independent",
+      "summary": {
+        "probes": 384,
+        "generic_rejection": 363,
+        "accepted": 21
+      },
+      "format_legal_acceptances": [
+        {
+          "input": "a.reviewer.reviewer_id",
+          "value_case": 7
+        },
+        {
+          "input": "a.reviewer.person_id",
+          "value_case": 7
+        },
+        {
+          "input": "a.reviewer.expertise",
+          "value_case": 7
+        },
+        {
+          "input": "a.units.0.reason",
+          "value_case": 7
+        },
+        {
+          "input": "a.units.0.seconds",
+          "value_case": 2
+        },
+        {
+          "input": "a.independent_first_pass",
+          "value_case": 1
+        },
+        {
+          "input": "mapping.units.0.report_id",
+          "value_case": 0
+        },
+        {
+          "input": "mapping.units.0.report_id",
+          "value_case": 7
+        },
+        {
+          "input": "mapping.units.0.event_id",
+          "value_case": 0
+        },
+        {
+          "input": "mapping.units.0.event_id",
+          "value_case": 7
+        },
+        {
+          "input": "mapping.units.0.person_id",
+          "value_case": 0
+        },
+        {
+          "input": "mapping.units.0.person_id",
+          "value_case": 7
+        },
+        {
+          "input": "mapping.units.0.group_id",
+          "value_case": 7
+        },
+        {
+          "input": "mapping.units.0.reason",
+          "value_case": 7
+        },
+        {
+          "input": "mapping.units.0.uncertainty",
+          "value_case": 7
+        },
+        {
+          "input": "mapping.units.0.seconds",
+          "value_case": 2
+        },
+        {
+          "input": "mapping.locked",
+          "value_case": 1
+        },
+        {
+          "input": "adjudication.units.0.seconds",
+          "value_case": 2
+        },
+        {
+          "input": "adjudication.units.0.reason",
+          "value_case": 7
+        },
+        {
+          "input": "packet.source_coverage.records_without_comments",
+          "value_case": 2
+        },
+        {
+          "input": "packet.documents.0.source_key",
+          "value_case": 7
+        }
+      ],
+      "unexpected": []
+    },
+    {
+      "probe": "valid conservative groups with unknown event and person identities",
+      "passed": true,
+      "originals_preserved_byte_for_byte": 5,
+      "semantic_admission_flags_all_false": true,
+      "public_receipt_contains_no_identifiers_text_paths_or_reasons": true,
+      "structured_observations_omitted": true
+    },
+    {
+      "probe": "known report_id crossing groups",
+      "passed": true
+    },
+    {
+      "probe": "known event_id crossing groups",
+      "passed": true
+    },
+    {
+      "probe": "known person_id crossing groups",
+      "passed": true
+    },
+    {
+      "probe": "all excluded does not create empty successful reference",
+      "passed": true
+    },
+    {
+      "probe": "deep malformed JSON remains private and fails as receipt",
+      "exit": 1,
+      "unhandled_exception": null,
+      "private_sentinel_emitted": false,
+      "output_created": false,
+      "receipt_status": "failed"
+    }
+  ]
+}

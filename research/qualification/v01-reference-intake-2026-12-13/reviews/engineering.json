@@ -1,0 +1,181 @@
+{
+  "schema": "v01-annotation-contribution-engineering-receipt-v1",
+  "observed_at_utc": "2026-12-12T14:26:20.023210+00:00",
+  "base_revision": "ca0a2f5932c50c8886309634e608ba3cdac1f57a",
+  "files": {
+    "scripts/clinical_annotation_intake.py": {
+      "sha256": "3f7b02998c5065144c9623b8966b44b99999b88621fb62b7faac1b3d8f372d23",
+      "bytes": 26440
+    },
+    "scripts/tests/test_clinical_annotation_intake.py": {
+      "sha256": "5cab23bb18cdcba06e259b5d86bd8605503c9da052faf2c7771987d1a10b5903",
+      "bytes": 29055
+    }
+  },
+  "scope": "new annotation module and invented-fixture tests only",
+  "runtime": {
+    "python": "3.15.2",
+    "versions": {
+      "coverage": "7.18.0",
+      "ruff": "0.15.13",
+      "pyright": "1.1.414",
+      "diff-cover": "11.0.5"
+    }
+  },
+  "checks": {
+    "tests-repair": {
+      "name": "tests-repair",
+      "command": [
+        "/workspace/scratch/18b18f1a523c/rare-venomics-issue30/tools/hf-release/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--data-file",
+        "/workspace/scratch/18b18f1a523c/v01-annotation-implementation-validation/.coverage",
+        "--source=clinical_annotation_intake",
+        "--branch",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_clinical_annotation_intake.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "seconds": 0.2025,
+      "output_lines": 24,
+      "log_sha256": "685ab00053e580252198a1d22aa9176cd57ab734d0620d515d8919e099048880"
+    },
+    "ruff-repair": {
+      "name": "ruff-repair",
+      "command": [
+        "/workspace/scratch/18b18f1a523c/rare-venomics-issue30/tools/hf-release/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "scripts/clinical_annotation_intake.py",
+        "scripts/tests/test_clinical_annotation_intake.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.0248,
+      "output_lines": 1,
+      "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "format-repair": {
+      "name": "format-repair",
+      "command": [
+        "/workspace/scratch/18b18f1a523c/rare-venomics-issue30/tools/hf-release/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "scripts/clinical_annotation_intake.py",
+        "scripts/tests/test_clinical_annotation_intake.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.032,
+      "output_lines": 1,
+      "log_sha256": "3bc53bf3e981a98a34a852e175bf9b77af841edea74fca595d9aedcbaf9a4938"
+    },
+    "pyright-repair": {
+      "name": "pyright-repair",
+      "command": [
+        "/workspace/scratch/18b18f1a523c/rare-venomics-issue30/tools/hf-release/.venv/bin/python",
+        "-m",
+        "pyright",
+        "--pythonpath",
+        "/workspace/scratch/18b18f1a523c/rare-venomics-issue30/tools/hf-release/.venv/bin/python",
+        "scripts/clinical_annotation_intake.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.8228,
+      "output_lines": 1,
+      "log_sha256": "6d88a1b220adb7a3d62092b6e38431f0b3fe8babe9864fab90e5849766260332"
+    },
+    "coverage-xml": {
+      "name": "coverage-xml",
+      "command": [
+        "/workspace/scratch/18b18f1a523c/rare-venomics-issue30/tools/hf-release/.venv/bin/python",
+        "-m",
+        "coverage",
+        "xml",
+        "--data-file",
+        "/workspace/scratch/18b18f1a523c/v01-annotation-implementation-validation/.coverage",
+        "--include=scripts/clinical_annotation_intake.py",
+        "-o",
+        "/workspace/scratch/18b18f1a523c/v01-annotation-implementation-validation/python-coverage.xml"
+      ],
+      "returncode": 0,
+      "seconds": 0.1381,
+      "output_lines": 1,
+      "log_sha256": "d73c49c131c6fe326cfcac02ad0848d0f578585acc8602ceb450304da07fb00a"
+    },
+    "patch-coverage": {
+      "name": "patch-coverage",
+      "command": [
+        "/workspace/scratch/18b18f1a523c/rare-venomics-issue30/tools/hf-release/.venv/bin/python",
+        "-m",
+        "diff_cover.diff_cover_tool",
+        "/workspace/scratch/18b18f1a523c/v01-annotation-implementation-validation/python-coverage.xml",
+        "--compare-branch",
+        "ca0a2f5932c50c8886309634e608ba3cdac1f57a",
+        "--include-untracked",
+        "--branch-coverage",
+        "--fail-under",
+        "90",
+        "--include",
+        "scripts/clinical_annotation_intake.py",
+        "--total-percent-float"
+      ],
+      "returncode": 0,
+      "seconds": 0.1207,
+      "output_lines": 11,
+      "log_sha256": "041029069534d9a70d2b5eb4019adc71707628941efaadbfdc94525be1debe75"
+    }
+  },
+  "tests": {
+    "passed": 19,
+    "failed": 0,
+    "clinical_inputs": "invented fixtures only"
+  },
+  "coverage": {
+    "covered_lines": 315,
+    "num_statements": 327,
+    "percent_covered": 94.98956158663883,
+    "percent_covered_display": "95",
+    "missing_lines": 12,
+    "excluded_lines": 0,
+    "percent_statements_covered": 96.3302752293578,
+    "percent_statements_covered_display": "96",
+    "num_branches": 152,
+    "num_partial_branches": 12,
+    "covered_branches": 140,
+    "missing_branches": 12,
+    "percent_branches_covered": 92.10526315789474,
+    "percent_branches_covered_display": "92"
+  },
+  "branch_aware_patch": {
+    "fully_covered_lines": 303,
+    "executable_lines": 327,
+    "percent": 92.6605504587156,
+    "threshold": 90,
+    "passed": true,
+    "includes_untracked": true
+  },
+  "coverage_report_sha256": "cd89599143721f58b2eeb6dbd2cd18afd8659b6295ed5ce53638080b1dfa6884",
+  "preserved_initial_failure": {
+    "log": "tests-initial.log",
+    "reason": "Test sentinel d_ matched fixed admitted_documents receipt key; repaired test checks actual opaque document IDs.",
+    "tests_passed": 17,
+    "tests_failed": 1
+  },
+  "full_repository_strict_qualification": false,
+  "clinical_data_read_or_processed": false,
+  "actual_human_reviews_received": false,
+  "model_evaluation_run": false,
+  "scientific_admission": false,
+  "public_release_approved": false,
+  "independent_review": "awaiting candidate-specific reviewer results"
+}

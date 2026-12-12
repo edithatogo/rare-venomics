@@ -1,0 +1,29 @@
+{
+  "command": [
+    "/workspace/scratch/18b18f1a523c/rare-venomics-issue30/tools/hf-release/.venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "scripts/tests",
+    "-p",
+    "test_clinical_annotation_intake.py",
+    "-v"
+  ],
+  "working_directory": "/workspace/scratch/18b18f1a523c/rare-venomics-disclosure",
+  "python_version": "Python 3.15.2",
+  "exit_code": 0,
+  "duration_seconds": 0.1229,
+  "test_scope": "19 authored invented-fixture tests only; independently executed, not independently authored",
+  "before_sha256": {
+    "scripts/clinical_annotation_intake.py": "3f7b02998c5065144c9623b8966b44b99999b88621fb62b7faac1b3d8f372d23",
+    "scripts/tests/test_clinical_annotation_intake.py": "5cab23bb18cdcba06e259b5d86bd8605503c9da052faf2c7771987d1a10b5903"
+  },
+  "after_sha256": {
+    "scripts/clinical_annotation_intake.py": "3f7b02998c5065144c9623b8966b44b99999b88621fb62b7faac1b3d8f372d23",
+    "scripts/tests/test_clinical_annotation_intake.py": "5cab23bb18cdcba06e259b5d86bd8605503c9da052faf2c7771987d1a10b5903"
+  },
+  "log_sha256": "06d486fa99989ab14b3c57ffc54e6d8d254fc24587c13fb403f78dcb6739eb74",
+  "raw_clinical_rows_read": false,
+  "clinical_admission": false
+}

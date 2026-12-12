@@ -1,0 +1,235 @@
+{
+  "schema": "independent-v01-intake-privacy-linkage-review-v1",
+  "reviewer": "/root/v01_disclosure_audit",
+  "reviewed_at_utc": "2026-12-12T14:32:25.166424+00:00",
+  "review_type": "actual independently scoped agent review of code, local source metadata, documents and invented-fixture execution",
+  "status": "passed_final_core_with_documentation_amendment",
+  "scope": [
+    "Private preparation and technical reference reception",
+    "Record/report/event/person distinction and conservative dependence groups",
+    "Immutable originals and whole-file pin checks",
+    "Blinding to extractor output and other reviewer first passes",
+    "Public technical receipt content and generic error paths",
+    "No mechanical promotion to clinical/scientific/disclosure approval"
+  ],
+  "reviewed_objects": [
+    {
+      "path": "scripts/clinical_annotation_intake.py",
+      "bytes": 26440,
+      "sha256": "3f7b02998c5065144c9623b8966b44b99999b88621fb62b7faac1b3d8f372d23"
+    },
+    {
+      "path": "scripts/tests/test_clinical_annotation_intake.py",
+      "bytes": 29055,
+      "sha256": "5cab23bb18cdcba06e259b5d86bd8605503c9da052faf2c7771987d1a10b5903"
+    },
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/README.md",
+      "bytes": 13168,
+      "sha256": "32e0a7eb628b5fc621025852c9d743644dff7aacd8780ce30a01de1037c12add"
+    },
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/reviewer-instructions.md",
+      "bytes": 10001,
+      "sha256": "9743ddbbcb3570d91672a382314bfa43e90028d1e854cc2121b0aa1bc87b81c1"
+    },
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/protocol-draft.json",
+      "bytes": 7113,
+      "sha256": "24c363c4888ca188f6201726ef97610f787ce039977d61c62005d0071fd35332"
+    },
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/closure-requirements.json",
+      "bytes": 5621,
+      "sha256": "4c001ff17abf15d20114dc3be43d8588673f7bf0f3d9cfc08add70b268bb82a1"
+    },
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/source-origin-care-template.json",
+      "bytes": 1960,
+      "sha256": "a5f19ace715d4596e2f1ddc6c81f71f608d02431382219d85c87b8c1e31fc416"
+    },
+    {
+      "path": "conductor/work-packages.json",
+      "bytes": 144655,
+      "sha256": "23a3f865db834d33e854e06a23ed07bfd9a660acd1d88efd8149027d5cac299c"
+    },
+    {
+      "path": "conductor/tracks/v01-toxinology/index.md",
+      "bytes": 6526,
+      "sha256": "b459830f0788bc1ff10fbbd21eca0206de0f429de5769421f0a81d36ddaf6cf9"
+    },
+    {
+      "path": "conductor/tracks/v01-toxinology/plan.md",
+      "bytes": 32420,
+      "sha256": "1529e8b3bf83a01b4c825952c8c27385a700108ff715809d658e5e03c111b98f"
+    },
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/prior-art-triage.md",
+      "bytes": 2768,
+      "sha256": "ed343308f25b0e08cd0067e82451b96b458b4685723ac9267bed6d0b5ae6c7d9"
+    },
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/v01-sweating-prior-art-triage.json",
+      "bytes": 12444,
+      "sha256": "40746d40ef128605cc242236e6bc26c11d23f20bd0a50b6ad44cae4528054790"
+    },
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/reviews/engineering.json",
+      "bytes": 6056,
+      "sha256": "a6b4e8a050fa08c6dac30a9cfaac3327320f6938bfc73d2ddeffcb1e39e5c7d6"
+    },
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/local-strict-attempt.json",
+      "bytes": 2182,
+      "sha256": "0182e75f079af34be13c74d15058111386fcd6b0930066b8bc7f7053ece1448e"
+    },
+    {
+      "path": "research/qualification/v01-reference-intake-2026-12-13/local-strict-receipt.json",
+      "bytes": 19966,
+      "sha256": "dfc2a741664b7aee7fb08727b9f3be6c30c56e02a322bee68af19cfaf31516a1"
+    }
+  ],
+  "controlling_references": [
+    "AGENTS.md",
+    "conductor/index.md",
+    "conductor/policy/current.md",
+    "conductor/capability-crosswalk.md",
+    "conductor/tracks/v01-toxinology/spec.md",
+    "research/source-access-ethics.md",
+    "research/qualification/v01-issue30-2026-12-12/annotation-handoff.md",
+    "research/qualification/v01-issue30-2026-12-12/protocol.json",
+    "research/qualification/venomics-curation-2026-12-11/v01/expanded-accompanying-metadata.txt",
+    "scripts/clinical_extraction_eval.py",
+    "scripts/clinical_extraction_run.py"
+  ],
+  "checks": {
+    "declared_frozen_script_hash_matches": true,
+    "declared_frozen_test_hash_matches": true,
+    "source_protocol_pin_matches": true,
+    "reviewer_instructions_pin_matches": true,
+    "provided_invented_fixture_suite_independently_rerun": {
+      "tests": 19,
+      "failures": 0,
+      "errors": 0
+    },
+    "independent_probe_matrix": {
+      "cases": 384,
+      "generic_rejections": 363,
+      "format_legal_acceptances": 21,
+      "unhandled_exceptions": 0,
+      "private_sentinel_outputs": 0,
+      "failed_input_output_creations": 0
+    },
+    "additional_focused_probes": [
+      "Five received originals preserved byte for byte and source files unchanged",
+      "Conservative groups with unknown event/person identity accepted without identity assertions",
+      "Known report, event and person relationships cannot cross groups",
+      "All-excluded inventory cannot become an empty successful reference",
+      "Deep malformed JSON yields generic failure without private output",
+      "Private reference contains evaluation gold, separate development labels and omitted structured observations",
+      "All qualification, independence, clinical correctness, admission, performance and publication flags remain false"
+    ],
+    "probe_receipt": {
+      "path": "/workspace/scratch/18b18f1a523c/v01-disclosure-review/intake-independent-probes.json",
+      "sha256": "b3bfe157c2c2a9015f8fedddbe6b53a945cb0d50a17a0a38d3192a22f8349d3f"
+    },
+    "real_clinical_source_rows_read": false,
+    "real_packet_created": false,
+    "active_worktree_edits_by_reviewer": false,
+    "external_mutations_by_reviewer": false
+  },
+  "draft_findings_resolved_before_freeze": [
+    {
+      "finding": "Container-valued enums could raise TypeError",
+      "verified_repair": "Explicit string checks precede membership checks; malformed-field probes reject generically."
+    },
+    {
+      "finding": "Huge numeric elapsed observations could overflow conversion",
+      "verified_repair": "Overflow is converted to generic validation failure; finite nonnegative values required without arbitrary clinical duration threshold."
+    },
+    {
+      "finding": "Private output restriction needed to include other Git worktrees",
+      "verified_repair": "Any ancestor with a .git file or directory is rejected, as are linked parents and pre-existing output directories."
+    },
+    {
+      "finding": "Validation failures must not interpolate private inputs",
+      "verified_repair": "Fixed generic CLI failure receipt; sentinel tests and independent field matrix emit no IDs, text, reasons or input paths."
+    },
+    {
+      "finding": "Copied prior-art Markdown initially linked to a JSON filename absent from the copied package",
+      "verified_repair": "Original JSON receipt filename restored and registry evidence reference aligned; all new Markdown local links now resolve; JSON content unchanged."
+    }
+  ],
+  "open_findings": [],
+  "interpretation": [
+    "A document is an exact source comment field, not an event or person.",
+    "Conservative possible-overlap groups are admissible dependence boundaries only after real source review; they do not prove same-event identity or biological independence.",
+    "Complete person identities, native XLSX properties, a custodian-only roster, model weights and public release are not universal prerequisites for the proposed bounded documentation task.",
+    "Current-use institutional determination remains received. New blanket institutional proof is not introduced. Actual text processing still uses its recorded approved environment.",
+    "Source-origin, first-contact and subsequent-care assertions remain separately supported in the manual template; it is not falsely advertised as parsed or qualified by the intake validator.",
+    "The instructions and protocol remain proposed. Actual expert training, independent human first passes, adjudication, linkage review and justified clinical acceptance must still be supplied.",
+    "Correct-empty agreement or explicit abstention is not recovered clinical information. Structured observations for the deliberately blank stratum remain absent, not invented null truth."
+  ],
+  "limits": [
+    "Caller-supplied whole-file pins bind bytes and must originate from independently preserved originals; the receiver does not authenticate human identity or external provenance.",
+    "Directory permissions and pseudonymous IDs do not de-identify the text or establish processing approval.",
+    "This is software and privacy/linkage review, not human clinical annotation, source adjudication, N1 acceptance, a clinical performance result or issue30 closure.",
+    "Final integrated candidate, installed-hook replay, full hosted verification and receiving-main checks remain integrator responsibilities.",
+    "Documentation hashes reflect the snapshot explicitly listed here; later material amendments require scoped recheck."
+  ],
+  "supersedes_document_snapshot": {
+    "path": "intake-privacy-linkage-review.json",
+    "sha256": "5574a2a385a329aa03f47f1f64733426526350fdcbc45c8153c707244ff660bd",
+    "reason": "Final README evidence section, serial package registry integration and corrected prior-art receipt location reviewed after the first scoped receipt; code/tests and independent-probe evidence unchanged."
+  },
+  "final_core_reconciliation": {
+    "declared_core_snapshot_sha256": "59e2bfcb043da4ccfe0ffb880312601a96008002d9cb02133d67adf330a692f1",
+    "non_registry_core_objects_match_declared_freeze": false,
+    "readme_sha256": "32e0a7eb628b5fc621025852c9d743644dff7aacd8780ce30a01de1037c12add",
+    "registry_at_review_sha256": "f80606086f3ec3308ae96dff3ebf8d2c0e52425f641af0c953f1fdf4075bb393",
+    "registry_difference_from_declared_freeze": "The prior-art JSON evidence path now retains the source receipt filename v01-sweating-prior-art-triage.json, resolving the broken relative link without modifying its bytes.",
+    "only_semantically_changed_existing_package": "WP-T07-SESAME-SRS02-01",
+    "added_package": "WP-V01-REFERENCE-01",
+    "removed_packages": [],
+    "dependencies_json_unchanged": true,
+    "pr225_receiving_matches_independent_actual_evidence": true,
+    "clinical_package_remains_active_and_parent_issue_open": true,
+    "existing_scientific_statuses_not_promoted": true,
+    "new_package_reuses_python_source_evidence_evaluation_apis": true,
+    "new_patient_text_runner_publisher_or_consumer": false,
+    "new_markdown_local_links_resolve": true,
+    "engineering_figures_checked_against_writer_receipt": "19 tests;315/327 lines;140/152 branches;303/327 branch-aware fully covered patch lines,92.6605504587156%;full repository strict qualification remains false in that local receipt.",
+    "bounded_prior_art_claim": "No matching benchmark among retrieved results; explicitly not global absence or methodological novelty; N0/N1 not claimed.",
+    "scoped_postfreeze_amendment": "README only: exact mutation counts and actual full-local failures; inspected and matched against both preserved receipts and selected actual logs. Other non-registry core files unchanged."
+  },
+  "previous_final_core_review": {
+    "path": "intake-privacy-linkage-final-review.json",
+    "sha256": "b9fa9acec7803d6bab26771cb5f54f0747875ae2264e160421fd963e06fe60ad",
+    "amendment": "README now reports the exact384 mutation breakdown and preserves the actual failed full-local attempt. Registry remains unchanged from final core review. No code/test/protocol/instruction changes."
+  },
+  "actual_local_strict_followup": {
+    "performed_by": "integrator; independently inspected preserved result and selected actual logs",
+    "status": "failed",
+    "check_count": 48,
+    "passed": 12,
+    "failed": 36,
+    "not_applicable_checks": [],
+    "harness": {
+      "tests": 655,
+      "failures": 1,
+      "skipped": 5,
+      "observed_failure": "expected only history-secrets failure but also observed missing gitleaks-version/source-secrets"
+    },
+    "publisher": {
+      "tests": 124,
+      "failures": 6,
+      "errors": 39,
+      "observed_error": "insufficient disk space for source download and reserve"
+    },
+    "contracts": "prior-art JSON link failure retained; current target now exists",
+    "limma_contract": "missing usable consumer checkout HEAD",
+    "full_python_lint_format_types": "passed",
+    "full_local_acceptance": false,
+    "full_hosted_and_main_receiving_required": true
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "schema": "independent-pr-receiving-review-v1",
+  "reviewer": "/root/v01_disclosure_audit",
+  "review_mode": "read-only actual GitHub API and downloaded artifact inspection",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": {
+    "number": 225,
+    "merged": true,
+    "state": "closed",
+    "head_sha": "fad1d554582dc0a80de0716c690cefed0c7b2e73",
+    "merge_sha": "ca0a2f5932c50c8886309634e608ba3cdac1f57a",
+    "url": "https://github.com/edithatogo/rare-venomics/pull/225"
+  },
+  "received_commit": {
+    "sha": "ca0a2f5932c50c8886309634e608ba3cdac1f57a",
+    "tree": "65e07c1babcbad650de7b3c4b4ec1e3ed43ea73d",
+    "parents": [
+      "c3f0bed2351aa9849c738cdf03bac13011d03896",
+      "fad1d554582dc0a80de0716c690cefed0c7b2e73"
+    ]
+  },
+  "strict_run": {
+    "id": 48984477166,
+    "head_sha": "ca0a2f5932c50c8886309634e608ba3cdac1f57a",
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "run_attempt": 1,
+    "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48984477166"
+  },
+  "artifact": {
+    "id": 16620569308,
+    "name": "strict-verification-ca0a2f5932c50c8886309634e608ba3cdac1f57a",
+    "bytes": 313041,
+    "sha256": "7d8f1df8fbaaecfe6d5f25c258752149b5b9dedf06db8d264061466f53b2cb8e",
+    "api_digest": "sha256:7d8f1df8fbaaecfe6d5f25c258752149b5b9dedf06db8d264061466f53b2cb8e",
+    "receipt_sha256": "442da949b5a2b7e994ada8229fb96d331b35c5e4b41df5bef812420c41d40c2c"
+  },
+  "candidate_artifact": {
+    "path": "../v01-disclosure-integration/pr225-repair-strict.zip",
+    "bytes": 315173,
+    "sha256": "9f0f9f7898f2975d0a377f305cf1ee8b5f2f1a5adf8bb4690578724f8a18a4d6",
+    "receipt_sha256": "fcb1204c065a48a3ec3ae141c5620a6ce1a00280f61cfdde7ec776d1a44a4910",
+    "native_hook": {
+      "base": "c3f0bed2351aa9849c738cdf03bac13011d03896",
+      "candidate": "fc89809f26f3909c74efe1307bbce62c25cc22c4",
+      "tree": "65e07c1babcbad650de7b3c4b4ec1e3ed43ea73d",
+      "replay_commit": "f3f9eeb7fae9b9c5f05531b4efcf5aa1f59e6cd6",
+      "hook_passed": true
+    }
+  },
+  "verification": {
+    "actual_artifact_read": true,
+    "verification_scope": "full",
+    "strict_checks_passed": 44,
+    "strict_checks_total": 44,
+    "failed_checks": [],
+    "not_applicable_checks": [],
+    "main_dirty_paths": [],
+    "candidate_dirty_paths_count": 12,
+    "candidate_and_main_source_tree_sha256": "78a531192f6fe5c2152b770fa1ee742bf0b9135ffb454d19ce1f8f4d1bc42273",
+    "fingerprints_equal": true,
+    "native_hook_tree_equals_received_git_tree": true,
+    "harness_tests": 636,
+    "harness_skipped": 5,
+    "publisher_tests": 124,
+    "patch_coverage_percent": 100,
+    "patch_lines": 187,
+    "sesame_rust_debug_tests": 23,
+    "sesame_rust_release_tests": 23
+  },
+  "check_contexts": {
+    "total": 19,
+    "success": 16,
+    "skipped": 3,
+    "incomplete": 0,
+    "failed": 0,
+    "checks": [
+      {
+        "id": 150666372715,
+        "name": "verify-assurance-release",
+        "status": "completed",
+        "conclusion": "skipped",
+        "completed_at": "2026-12-12T14:22:24Z",
+        "html_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48984477110/job/150666372715"
+      },
+      {
+        "id": 150666266071,
+        "name": "hosted-estate",
+        "status": "completed",
+        "conclusion": "success",
+        "completed_at": "2026-12-12T14:22:25Z",
+        "html_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48984477110/job/150666266071"
+      },
+      {
+        "id": 150666266061,
+        "name": "hosted-v01",
+        "status": "completed",
+        "conclusion": "success",
+        "completed_at": "2026-12-12T14:22:21Z",
+        "html_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48984477110/job/150666266061"
+      },
+      {
+        "id": 150666266053,
+        "name": "hosted-pipeline",
+        "status": "completed",
+        "conclusion": "success",
+        "completed_at": "2026-12-12T14:23:35Z",
+        "html_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48984477110/job/150666266053"
+      },
+      {
+        "id": 150666266052,
+        "name": "hosted-assurance",
+        "status": "completed",
+        "conclusion": "success",
+        "completed_at": "2026-12-12T14:22:24Z",
+        "html_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48984477110/job/150666266052"
+      },
+      {
+        "id": 150664670779,
+        "name": "Python SAST qualification / OpenGrep SAST (Python)",
+        "status": "completed",
+        "conclusion": "success",
+        "completed_at": "2026-12-12T14:17:16Z",
+        "html_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48984477519/job/150664670779"
+      },
+      {
+        "id": 150664670723,
+        "name": "CodeQL qualification (python)",
+        "status": "completed",
+        "conclusion": "success",
+        "completed_at": "2026-12-12T14:19:42Z",
+        "html_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48984477519/job/150664670723"
+      },
+      {
+        "id": 150664670695,
+        "name": "CodeQL qualification (actions)",
+        "status": "completed",
+        "conclusion": "success",
+        "completed_at": "2026-12-12T14:19:09Z",
+        "html_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48984477519/job/150664670695"
+      },
+      {
+        "id": 150664670645,
+        "name": "CodeQL qualification (rust)",
+        "status": "completed",
+        "conclusion": "success",
+        "completed_at": "2026-12-12T14:23:41Z",
+        "html_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48984477519/job/150664670645"
+      },
+      {
+        "id": 150664670633,
+        "name": "Release inventory and Grype qualification",
+        "status": "completed",
+        "conclusion": "success",
+        "completed_at": "2026-12-12T14:18:19Z",
+        "html_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48984477519/job/150664670633"
+      },
+      {
+        "id": 150664670613,
+        "name": "dependency-review",
+        "status": "completed",
+        "conclusion": "skipped",
+        "completed_at": "2026-12-12T14:16:55Z",
+        "html_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48984477166/job/150664670613"
+      },
+      {
+        "id": 150664670561,
+        "name": "Workflow security qualification",
+        "status": "completed",
+        "conclusion": "success",
+        "completed_at": "2026-12-12T14:17:19Z",
+        "html_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48984477519/job/150664670561"
+      },
+      {
+        "id": 150664670395,
+        "name": "Universal repository health qualification",
+        "status": "completed",
+        "conclusion": "success",
+        "completed_at": "2026-12-12T14:17:45Z",
+        "html_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48984477519/job/150664670395"
+      },
+      {
+        "id": 150664669485,
+        "name": "publish",
+        "status": "completed",
+        "conclusion": "skipped",
+        "completed_at": "2026-12-12T14:16:55Z",
+        "html_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48984477110/job/150664669485"
+      },
+      {
+        "id": 150664668903,
+        "name": "privacy-and-secrets",
+        "status": "completed",
+        "conclusion": "success",
+        "completed_at": "2026-12-12T14:17:27Z",
+        "html_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48984477166/job/150664668903"
+      },
+      {
+        "id": 150664668644,
+        "name": "strict-verification",
+        "status": "completed",
+        "conclusion": "success",
+        "completed_at": "2026-12-12T14:21:51Z",
+        "html_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48984477166/job/150664668644"
+      },
+      {
+        "id": 150664668403,
+        "name": "analysis",
+        "status": "completed",
+        "conclusion": "success",
+        "completed_at": "2026-12-12T14:17:41Z",
+        "html_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48984477129/job/150664668403"
+      },
+      {
+        "id": 150664668332,
+        "name": "strict-gate",
+        "status": "completed",
+        "conclusion": "success",
+        "completed_at": "2026-12-12T14:22:04Z",
+        "html_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48984477110/job/150664668332"
+      },
+      {
+        "id": 150664668233,
+        "name": "FAIR software metadata (advisory)",
+        "status": "completed",
+        "conclusion": "success",
+        "completed_at": "2026-12-12T14:17:20Z",
+        "html_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48984477124/job/150664668233"
+      }
+    ]
+  },
+  "conclusion": "received engineering candidate; all observed check contexts completed without failure",
+  "limits": [
+    "No scientific or clinical admission is inferred.",
+    "Official owner-device acceptance remains false in the strict receipt.",
+    "No GitHub mutations or active-worktree edits performed by reviewer."
+  ]
+}

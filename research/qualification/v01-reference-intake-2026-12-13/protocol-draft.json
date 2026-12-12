@@ -1,0 +1,166 @@
+{
+  "schema": "v01-sweating-reference-protocol-draft-v1",
+  "prepared_on": "2026-12-13",
+  "timezone": "Australia/Brisbane",
+  "status": "proposed_reference_preparation_not_N1",
+  "issue": 30,
+  "work_package": "WP-V01-REFERENCE-01",
+  "question": "Among expanded eAtlas source-reported sting records with literally blank structured SWEATING, what explicit sweating documentation can prespecified deterministic extraction recover from exact comment fields, with what errors and observed review effort?",
+  "source_protocol": {
+    "path": "research/qualification/v01-issue30-2026-12-12/protocol.json",
+    "sha256": "fb9d3087f8cfc87adf2c2dc4e5de60ff722634afada49cd1d73a2958a91bb267"
+  },
+  "sources": [
+    {
+      "snapshot": "original_2017_csv",
+      "bytes": 117462,
+      "sha256": "6bcae337a48217149f217455d656a77fa1c40b671102eeca817ce5ebc3dde42f",
+      "role": "existing source-version identity validation only"
+    },
+    {
+      "snapshot": "expanded_2018_csv",
+      "bytes": 523416,
+      "sha256": "df52a028be50de80035cfceda427716b56c0ffaaeb4caa65606a77b44af7f61d",
+      "role": "only candidate annotation source"
+    }
+  ],
+  "reviewer_instructions": {
+    "path": "research/qualification/v01-reference-intake-2026-12-13/reviewer-instructions.md",
+    "sha256": "9743ddbbcb3570d91672a382314bfa43e90028d1e854cc2121b0aa1bc87b81c1",
+    "clinical_approval_received": false,
+    "instruction_status": "proposed; agree nomination examples and training before first passes"
+  },
+  "selection": {
+    "event_type": "exact EVENT_TYPE == sting",
+    "structured_field": "SWEATING",
+    "blank_rule": "strip exterior whitespace then compare to empty string; no nonempty placeholder recoding",
+    "comment_fields": [
+      "EVENT_COMMENTS",
+      "PATIENT_COMMENTS"
+    ],
+    "comment_rule": "retain every nonblank exact field without keyword filtering",
+    "encoding": "cp1252",
+    "text_normalization": "none",
+    "document_unit": "one unchanged comment field",
+    "source_key_semantics": "source record identifier, not a person or event",
+    "eligible_record_count": null,
+    "selected_document_count": null,
+    "no_text_coverage": "retain all otherwise eligible records without nonblank selected comments in coverage counts"
+  },
+  "reference": {
+    "first_passes": 2,
+    "declared_reviewers": "two distinct human reviewer and person IDs; expertise, independence and completion declarations retained",
+    "qualification_and_independence": "require substantive investigator review; technical validation is not proof",
+    "states": [
+      "pending",
+      "evidence",
+      "no_nominated_fact",
+      "ambiguous",
+      "excluded"
+    ],
+    "ambiguity": "unresolved, incompatible or unrepresentable facts never become reference null",
+    "evidence_attributes": [
+      "start",
+      "end",
+      "literal",
+      "assertion",
+      "time",
+      "subject"
+    ],
+    "offsets": "Python Unicode code points, start inclusive and end exclusive within exact original field",
+    "adjudication": "preserve both original first passes, actual declared effort and reasons; bind complete-file hashes",
+    "third_adjudicator_mandatory": false
+  },
+  "linkage": {
+    "bases": [
+      "reviewed_event",
+      "reviewed_report",
+      "conservative_possible_overlap"
+    ],
+    "unknowns": "retain unknown report/event/person IDs and unsupported grouping; no invented independent singleton",
+    "same_source_record": "both comment fields remain in the same dependence group",
+    "known_shared_ids": "shared report/event/person identities cannot cross groups",
+    "partition": "each group is entirely development or evaluation; justify and lock before rule development",
+    "interpretation": "dependence group does not establish same-event identity, a unique-person count or independent recruitment"
+  },
+  "analysis_adapter": {
+    "modules": [
+      "scripts/clinical_extraction_eval.py",
+      "scripts/clinical_extraction_baselines.py",
+      "scripts/clinical_extraction_run.py"
+    ],
+    "reference_scope": "evaluation gold only, with development labels separately private",
+    "structured_observations": [],
+    "comparison": [
+      "structured_only",
+      "literal_baseline",
+      "supplemented_baseline"
+    ],
+    "primary_descriptive_outputs": [
+      "additional exact-supported non-null facts",
+      "additional false assertions or incorrect evidence objects",
+      "actual observed review and adjudication effort"
+    ],
+    "retain_separately": [
+      "omitted predictions",
+      "explicit abstentions",
+      "correct-empty agreement",
+      "span/assertion/time/subject errors",
+      "TP/FP/FN and precision/recall/F1",
+      "exclusions and unresolved coverage",
+      "source strata only where independently justified"
+    ],
+    "null_interpretation": "paired agreement from explicit null in place of omission is not recovered clinical information",
+    "group_deletion_range": "descriptive sensitivity only, not a confidence interval",
+    "source_truth": "documentation-reference comparison, not symptom truth, incidence, causal effect or clinical deployment"
+  },
+  "decisions_before_evaluation": [
+    {
+      "decision": "clinical eligibility, nomination convention and reviewer training",
+      "status": "pending qualified clinical review"
+    },
+    {
+      "decision": "reviewer qualification, actual independence and source-QC acceptance",
+      "status": "pending completed evidence"
+    },
+    {
+      "decision": "complete inventory, grouping, sampling/source strata and locked partitions",
+      "status": "pending actual private source preparation and review"
+    },
+    {
+      "decision": "dated prior-art delta, defensible estimand and complete N1 analysis family",
+      "status": "pending investigator scientific disposition"
+    },
+    {
+      "decision": "clinically justified error and workload thresholds",
+      "status": "pending investigator and clinical reviewer decision",
+      "value": null
+    },
+    {
+      "decision": "appropriate uncertainty method and downstream extraction-error sensitivity",
+      "status": "pending qualified group/sample evidence",
+      "value": null
+    },
+    {
+      "decision": "frozen deterministic rules and exact evaluation run",
+      "status": "pending reference and N1 acceptance"
+    }
+  ],
+  "authority": {
+    "current_use_institutional_determination": "already satisfied within recorded owner-confirmed scope",
+    "processing": "approved local or specifically approved private environment only",
+    "public_patient_text": false,
+    "automatic_public_aggregate_release": false,
+    "third_party_messages_sent": false
+  },
+  "acceptance": {
+    "actual_private_packet_created": false,
+    "actual_reference_received": false,
+    "human_reviewers_verified": false,
+    "clinical_QC_accepted": false,
+    "N1_frozen": false,
+    "clinical_performance_estimated": false,
+    "issue30_closed": false
+  },
+  "closure_boundary": "This bounded preparation enables missing clinical evidence collection; it does not resolve the broader source-origin/care-pathway questions or itself close issue #30."
+}
