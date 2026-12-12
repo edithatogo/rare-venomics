@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/review_sources",
+  "scope": "independent source-table identity, measurement scale, units and design qualification; no biological effect fitting",
+  "GSE248215": {
+    "source_features": 760,
+    "source_assays": 20,
+    "endogenous_probes": 760,
+    "reference_probes": 10,
+    "all_feature_symbols_match_mouse_panel": true,
+    "uppercase_collisions": 0,
+    "all_770_accessions_and_100nt_annotation_sequences_present": true,
+    "raw_values_compared": 15200,
+    "raw_disagreements": 0,
+    "normalised_values_compared": 15200,
+    "normalised_max_absolute_difference": 4.998101488240536e-09,
+    "normalised_export_label": "Log2-Norrmalized Counts (source sheet spelling)",
+    "GEO_normalised_trailing_blank_padding_columns": 10,
+    "per_assay_offset_range_max": 9.971399705932527e-09,
+    "offset_interpretation": "Processed values equal log2(raw) plus an assay-specific offset within rounding; this does not reconstruct selected normalisers or spike-ins.",
+    "side_annotation_is_repeated_assay_labels": true,
+    "housekeeping_values": 200,
+    "housekeeping_scale_not_explicitly_labelled": true,
+    "observed_control_columns": 2,
+    "reported_tissue_blocks": 21,
+    "third_control_exclusion_not_explained_by_received_tables": true,
+    "new_biological_effects": false
+  },
+  "GSE334138": {
+    "libraries": 16,
+    "GEO_ENA_SRA_BioSample_crosswalk_all_match": true,
+    "no_individual_animal_or_sex_ids_in_runinfo": true,
+    "all_structured_biosample_dates_missing": true,
+    "groups": {
+      "control": 4,
+      "C12": 4,
+      "C24": 4,
+      "C6": 4
+    },
+    "collection_date_by_group": {
+      "control": {
+        "2025-06-28": 4
+      },
+      "C12": {
+        "2025-06-25": 4
+      },
+      "C24": {
+        "2025-06-26": 4
+      },
+      "C6": {
+        "2025-06-25": 4
+      }
+    },
+    "design_rows": 16,
+    "design_columns": 6,
+    "rank": 4,
+    "residual_df": 12,
+    "algebraic_estimability": {
+      "C12_minus_control": false,
+      "C24_minus_control": false,
+      "C6_minus_control": false,
+      "C12_minus_C6": true
+    },
+    "exposure_control_effects_not_admitted": true,
+    "paired_bases_per_sra_spot": [
+      300.0
+    ],
+    "count_matrix_features": 51826,
+    "count_matrix_assays": 16,
+    "matrix_axis_matches_archive_libraries": true,
+    "all_nonnegative_integer_counts": true,
+    "all_zero_feature_rows": 19621,
+    "library_sum_min": 29069098,
+    "library_sum_max": 54344765,
+    "independent_animals_not_established_by_distinct_accessions": true,
+    "new_biological_effects": false
+  },
+  "source_identities": {
+    "articles/biomolecules-14-00278-s001-publisher.zip": {
+      "bytes": 2199496,
+      "sha256": "8f8cc4e680f237e63a07ad221b4a38082e15a008fe5ff1f4b7db809e3a76b9bb"
+    },
+    "articles/PMC10967929.xml": {
+      "bytes": 136942,
+      "sha256": "6d90f8726e6a9b71e05443b2b7227bc22a7965efadce48148ef46f7af6a40cf3"
+    },
+    "geo/GSE248215/GSE248215_raw_counts.txt.gz": {
+      "bytes": 50343,
+      "sha256": "1b32f9cdbec94b0271dc368b98197ce77aab33ef9db1852256bf91090cad857f"
+    },
+    "geo/GSE248215/GSE248215_normalized_data.txt.gz": {
+      "bytes": 91799,
+      "sha256": "ac1ff5f6491262b7cc0e7d4ccff0ca34206b2a97d490ac3c8e2acda1510a53cd"
+    },
+    "ena/GSE334138-runs.tsv": {
+      "bytes": 6830,
+      "sha256": "f1b1621e086260ad2ab1639b62defea2bc040505226baf2b98034b6f6a1b7667"
+    },
+    "ena/GSE334138-sra-runinfo.csv": {
+      "bytes": 9736,
+      "sha256": "eb18bdc2f44f31672d62c5fbe01a0e4b600cf2a962f20981eb46c5f86d0050ca"
+    },
+    "geo/GSE334138/GSE334138_gsm_2026-12-11.txt": {
+      "bytes": 53796,
+      "sha256": "0ecd5e3aee196f03ac634c75991d8afe07a52ab13bda48fd2e7f5c59f6c65632"
+    },
+    "geo/GSE334138/GSE334138_gene_counts.txt.gz": {
+      "bytes": 897696,
+      "sha256": "e5c7f1f5016f854e0428e5fccbe1820f021ad05c3348757412e85d74ff439763"
+    }
+  },
+  "no_effects_executed": true
+}

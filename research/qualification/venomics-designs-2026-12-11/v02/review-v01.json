@@ -1,0 +1,376 @@
+{
+  "schema_version": 2,
+  "review_id": "2026-12-11-v01-independent-review-by-v02",
+  "candidate_revision": {
+    "base_git_revision": "d09702ba4de6bfa8e853c80622bd8f31a471a50e",
+    "candidate_state": "Uncommitted qualification files; identity bound by exact SHA256 rather than a claimed commit",
+    "files_sha256": {
+      "research/qualification/venomics-designs-2026-12-11/v01/README.md": "215a9034464032ed13a679b7ad893736e88aed323e20402cd0e08a6491c7b15d",
+      "research/qualification/venomics-designs-2026-12-11/v01/n0-searches.json": "f9f3965ae36974e9fa85cbab0539530e8adebb9cc5511904a55f36569507c1fd",
+      "research/qualification/venomics-designs-2026-12-11/v01/protocol.json": "5685b7caf9ff7ddcca82dc23a9d04b2863f88d4fd9bf049f01f40e028a043ea5",
+      "research/qualification/venomics-designs-2026-12-11/v01/qualification.json": "5b2f1ad1d42608cd475796d3492ef9120b140d59458294a9e2aded65098e8d36",
+      "research/qualification/venomics-designs-2026-12-11/v01/qualify.py": "0499c2887f090dee98ac91c241188840e8f7918d8eba872d25eaab043b2abaeb"
+    }
+  },
+  "scope": "Independent R01/R02/R06 review of V01 participant/specimen hierarchy, relative clinical clocks, same-time observations, selected descriptive design, Australian aggregate definitions and source trace. Not a review of this agent's authored V02 files.",
+  "execution_mode": "Actual separate read-only agent context. One independent agent examined all three relevant role scopes; these are not three independent human specialists and not simulated multi-agent votes.",
+  "reviewers": [
+    {
+      "agent": "/root/v02_design",
+      "roles": [
+        "R01",
+        "R02",
+        "R06"
+      ],
+      "relationship": "Separate from V01 author /root/v01_design; no V01 edits by reviewer",
+      "model": "Inherited configured model; no independently exposed model-build identifier recorded"
+    }
+  ],
+  "findings": [
+    {
+      "id": "V01-R1",
+      "role_id": "R02",
+      "severity": "minor",
+      "claim_or_check": "Window-start inpatient denominator at 48 hours must match the explicit interval convention and original admission/discharge timestamps.",
+      "evidence": [
+        "combined.csv SHA256 33a2698c25af1cf2dd40ed079465455b2a1e6c68a1bf40e9641fec8c20d897c6",
+        "Independent source recount: >48h=91; ==48h=1; >=48h=92.",
+        "Repaired README measurement-support table and paragraph; protocol clinical.clock.window_convention; existing qualification receipt reports 92."
+      ],
+      "observation": "The initial README said 91 while the existing code/receipt used >= and reported 92. The author changed the README to 92 and explicitly stated the closed inpatient endpoint and boundary-discharge inclusion.",
+      "interpretation": "The repaired figure is consistent with the source and code. A window-start count is point-in-time availability, not complete-window follow-up or person-time.",
+      "recommended_action": "Retain the boundary convention and do not describe these denominators as patients observed for an entire later window.",
+      "status": "resolved"
+    },
+    {
+      "id": "V01-R2",
+      "role_id": "R01",
+      "severity": "minor",
+      "claim_or_check": "AVIP administrative population must state its actual hospital and care-type scope.",
+      "evidence": [
+        "AVIP JATS SHA256 aa68d171485cc15e63ebece0d60b9f122bdf13250af6f7c9b268c6c9b181c1bc; Data source and Data definition sections.",
+        "Repaired README Australian scope and protocol australian_aggregate.secondary_source; n0-searches overlap record."
+      ],
+      "observation": "The original states public-hospital acute admissions/separations, excluding transfer separations and other care types. The initial wording was broader national hospitalisations. Author explicitly narrowed the three deliverables to the original scope.",
+      "interpretation": "This avoids treating the published AVIP population as interchangeable with AIHW broader injury-case data or as a unique-person national incidence census.",
+      "recommended_action": "Keep public-hospital acute separations visible whenever AVIP is used as historical context.",
+      "status": "resolved"
+    },
+    {
+      "id": "V01-R3",
+      "role_id": "R01",
+      "severity": "observation",
+      "claim_or_check": "Participant, sample and analyte levels must not be treated as interchangeable biological units.",
+      "evidence": [
+        "Independent source recount reproduced 116 unique patient keys, 831 sample IDs, no sample belonging to multiple patients, and 14589 lab rows.",
+        "protocol clinical.primary_unit, hierarchy, cohort_overlap and dictionary; original source README and revision log."
+      ],
+      "observation": "The 68 original and 48 added patients are a single expanded release. Alternate workbook/CSV representations are not extra observations. The source reports a single admission row per patient key; real-world identity/readmission verification is not available.",
+      "interpretation": "Patient-level accounting is qualified for this release. The sample and analyte hierarchy is explicit; no evidence supports treating 831 samples as independent patients.",
+      "recommended_action": "Group later summaries, resampling and validation by patient; retain the stated limit on unverified real-world identity.",
+      "status": "resolved"
+    },
+    {
+      "id": "V01-R4",
+      "role_id": "R02",
+      "severity": "observation",
+      "claim_or_check": "Relative clocks, same-time observations and missing/censored values must preserve source semantics.",
+      "evidence": [
+        "Independent source recount: 32 follow-up lab rows, 2 samples, 1 patient; 38 patient/analyte/time multisample keys and 13 disagreeing keys, including one each for FIB/INR/DD.",
+        "Original README documents receipt-time interpretation in added cohort and patient-specific date shifts.",
+        "protocol clock, censoring, same_time_results, treatment and dictionary fields."
+      ],
+      "observation": "Source timestamps cannot establish calendar concurrency or exact venepuncture time. Distinct sample IDs can disagree at the same patient/analyte/time. The candidate retains those samples and does not pick a first CSV row. Follow-up remains separate; units, censor boundaries and field-specific missing tokens remain distinct.",
+      "interpretation": "These choices preserve the uncertainty needed for the selected descriptive ascertainment question. They do not establish recovery, treatment benefit or verified clinical VICC.",
+      "recommended_action": "Before any continuous or flag contrast, freeze an explicit tie/censor rule and paired evaluability definition; do not transform absent later tests into normal results.",
+      "status": "resolved"
+    },
+    {
+      "id": "V01-R5",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Australian aggregate denominators and source disagreements must remain visible without imputation.",
+      "evidence": [
+        "AVIP Tables 1-4: overall 10763, state 10622, remoteness 10597, Table4 A=10291/B=4529/C=1184; discussion 33.5% vs arithmetic C/B=26.1426363435637%.",
+        "AIHW frozen projection: 1366 cells, 25 suppression markers; Table6/7 venomousness count 2887 including bee-allergy 1072; Table9 toxic-effect count 2173.",
+        "README and protocol Australian sections retain residuals and narrative/workbook differences."
+      ],
+      "observation": "The source itself does not reconcile the state/remoteness/Table4 residuals or discussion percentage. The AIHW parent-category partition closes only when its separate bee-allergy row is retained and child categories are not double counted.",
+      "interpretation": "The descriptive aggregate source is usable with explicitly scoped definitions and denominator audit. These measures cannot be pooled into a new person cohort or renamed confirmed envenomation incidence.",
+      "recommended_action": "Keep workbook-specific estimates, case definitions, suppression and unresolved residuals. No subtraction to reconstruct suppressed cells and no new rates without acquired denominators.",
+      "status": "resolved"
+    },
+    {
+      "id": "V01-R6",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Design qualification and observed QC must not be presented as a frozen inferential protocol or completed scientific fit.",
+      "evidence": [
+        "All five exact candidate files bound in reviewed_files_sha256.",
+        "qualification.json inferential_fits=false and n1_frozen=false; README selected design and novelty boundary; n0-searches coverage limits."
+      ],
+      "observation": "The candidate makes the inspected completeness counts explicit and discloses bounded N0 coverage. No inferential model or treatment-effect contrast is represented as executed. No patient-level data were found in the five reviewed public deliverables.",
+      "interpretation": "Accept this source/unit/timing qualification. N1 and method-specific admission remain future conditions for inference, rather than missing prerequisites for these completed structural checks.",
+      "recommended_action": "Preserve the qualification status and require a new exact-candidate review if a scientific model, effect contrast or data export scope changes.",
+      "status": "resolved"
+    },
+    {
+      "id": "V01-R7",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Import/format repair must pass explicit pinned lint and preserve the complete qualified source/scientific result.",
+      "evidence": [
+        "Exact old/current script and receipt hashes in affected_repair_replay",
+        "Independent pinned Ruff check/format exit 0",
+        "Independent original-source qualifier exit 0; replay SHA256 a302cf1108807967396e29afd9d1568f741f722cb10556bb327d06e74cefca1f",
+        "Normalised-AST and complete receipt-field comparison"
+      ],
+      "observation": "Root integration found module-level import E402, assigned-lambda E731 and formatting issues. The author moved the existing reader import into workbook_equivalence, translated two assigned lambdas into equivalent local functions and applied pinned Ruff formatting. Independent review found no further semantic change; all scientific fields and author-produced private table hashes are unchanged.",
+      "interpretation": "The bounded implementation repair is accepted on the new exact candidate. The repository-wide directory lint excludes this research script, so the explicit-file checks are the evidence for its lint acceptance.",
+      "recommended_action": "Retain the old candidate and failed lint history, current exact bindings and future full hosted integration conditions. No new scientific admission follows.",
+      "status": "resolved"
+    },
+    {
+      "id": "V01-R8",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Central Markdown repair must preserve every qualified table value and the literal suppression-marker semantics.",
+      "evidence": [
+        "Original/current README hashes and exact docs-only diff",
+        "Independent full table-cell/row preservation check",
+        "Isolated pinned markdownlint-cli2 v0.23.2 check: exit 0, zero issues"
+      ],
+      "observation": "The six-row units table is now wrapped labelled entries; every entity, count and qualified interpretation remains. The numeric table has shorter headers with an explicit admission-clock and marker-availability legend; all five data rows are exact. Suppression is described as n.p. followed by one trailing space, with source bytes unchanged.",
+      "interpretation": "The current README retains the qualified meaning and now passes the central Markdown check. No code, source data, protocol or scientific receipt changed.",
+      "recommended_action": "Rebind documentation review to this exact README; retain prior evidence and full candidate integration checks. No scientific replay is needed for these presentation-only changes.",
+      "status": "resolved"
+    }
+  ],
+  "decision": {
+    "qualification": "accept_after_source_scope_and_lint_repairs_with_verified_markdown_rebind",
+    "open_blocking_findings": 0,
+    "open_major_findings": 0,
+    "scientific_inference": "held_for_future_analysis_specific_N1_and_method_review",
+    "no_blanket_admission": true
+  },
+  "limitations": [
+    "The initial review used independently implemented targeted source checks. The affected repair review also reran the complete source qualifier, including workbook/CSV equivalence, using the same existing reader; that is execution independence, not a second full reader implementation.",
+    "No real-world identity, hospital record or clinical adjudication access exists for independently verifying the source-reported participants and clinical annotations.",
+    "No complete systematic novelty search, new rate calculation, scientific fit or external validation was performed.",
+    "Public review contains aggregate evidence only. Author-reported private table hashes are evidence of retained outputs, not an independent re-generation by this reviewer."
+  ],
+  "evidence": {
+    "reviewed_files_sha256": {
+      "research/qualification/venomics-designs-2026-12-11/v01/README.md": "215a9034464032ed13a679b7ad893736e88aed323e20402cd0e08a6491c7b15d",
+      "research/qualification/venomics-designs-2026-12-11/v01/n0-searches.json": "f9f3965ae36974e9fa85cbab0539530e8adebb9cc5511904a55f36569507c1fd",
+      "research/qualification/venomics-designs-2026-12-11/v01/protocol.json": "5685b7caf9ff7ddcca82dc23a9d04b2863f88d4fd9bf049f01f40e028a043ea5",
+      "research/qualification/venomics-designs-2026-12-11/v01/qualification.json": "5b2f1ad1d42608cd475796d3492ef9120b140d59458294a9e2aded65098e8d36",
+      "research/qualification/venomics-designs-2026-12-11/v01/qualify.py": "0499c2887f090dee98ac91c241188840e8f7918d8eba872d25eaab043b2abaeb"
+    },
+    "original_files_sha256": {
+      "ncsbc-24753265-v2/combined.csv": "33a2698c25af1cf2dd40ed079465455b2a1e6c68a1bf40e9641fec8c20d897c6",
+      "ncsbc-24753265-v2/labs.csv": "9d7115a73fed69c589f6bbe531211d60723768c36edb441624f15da4c4a7b565",
+      "ncsbc-24753265-v2/treatments.csv": "8252b3049d7cbf191c1dba6be73d8efa3eaf04d66443d52cb46e35809697c5a7",
+      "ncsbc-24753265-v2/README.txt": "3f5fe2e3a3062c45164420ee025effd7e01a47c43a6a3a9c60ac0bc78b149978",
+      "ncsbc-24753265-v2/Data_Revision_Log.txt": "cd50a7080e66bc9a0425d4e72514b557a4b01adffa816dccc8039e9697cebb9e",
+      "avip-2025/PMC12704875.1.xml": "aa68d171485cc15e63ebece0d60b9f122bdf13250af6f7c9b268c6c9b181c1bc"
+    },
+    "source_cache": "Existing acquired originals at acquisition/publisher-cache/sources/toxinology; no new source export or author contact",
+    "immutable_source_revision": "5d6bc611a16e39b061c670f60611a05a3b187afe",
+    "aihw_projection": {
+      "path": "research/releases/2026-12-10-v01-aihw-animals/aihw-animals-2021-22-aggregate-cells.csv",
+      "sha256": "65e5d6a91dd70324223b734247a98312a46554a348d69df8806a22be19a8b349"
+    },
+    "independent_execution": {
+      "runtime": "3.12.16",
+      "command": "python - <<'PY' (read-only stdlib csv, datetime, collections and xml.etree.ElementTree source checks; execution captured in the agent tool log)",
+      "exit_code": 0,
+      "script_scope": "An independent inline reader, not a rerun of the V01 author qualifier. Reads combined.csv, labs.csv and AVIP JATS; emits aggregate counts and source-section text only. No patient keys or individual observations emitted.",
+      "independently_recomputed": {
+        "patient_rows": 116,
+        "unique_patient_keys": 116,
+        "lab_rows": 14589,
+        "sample_ids": 831,
+        "sample_ids_multiple_patients": 0,
+        "postdischarge_lab_rows": 32,
+        "postdischarge_patients": 1,
+        "postdischarge_samples": 2,
+        "patient_analyte_time_multisample_keys": 38,
+        "same_time_disagreement_keys": 13,
+        "same_time_selected_marker_disagreement_keys": {
+          "DD": 1,
+          "FIB": 1,
+          "INR": 1
+        },
+        "stays_strictly_above_48h": 91,
+        "stays_exactly_48h": 1,
+        "stays_at_least_48h": 92
+      }
+    },
+    "source_sections_read": [
+      "China v2 README: date shifting, added-cohort sample receipt clock, follow-up samples, operational coagulation flags, clinical annotation limitations",
+      "China Data_Revision_Log: retained 68 patients and added 48, corrected definitions and recording-scope differences",
+      "AVIP JATS body: Data source; both Data definition sections; Tables 1-4; discussion first paragraph",
+      "AIHW frozen cell projection: Tables 6, 7 and 9; hierarchy, suppression markers and denominators"
+    ],
+    "live_primary_source_crosschecks": [
+      {
+        "url": "https://www.aihw.gov.au/reports/injury/contact-with-animals/contents/types-of-animals/wildlife-and-venomous-animals",
+        "observation": "Page explicitly reports 2021-22 and 2867 venomous-animal hospitalisations; this conflicts with the same-period frozen workbook 2887, rather than being explained by a newer reference year."
+      },
+      {
+        "url": "https://www.aihw.gov.au/reports/injury/contact-with-animals/contents/types-of-injuries",
+        "observation": "Historic 2021-22 injury narrative was consulted as a source reconciliation reference."
+      },
+      {
+        "url": "https://www.aihw.gov.au/reports/injury/contact-with-animals/contents/technical-notes",
+        "observation": "Confirms financial-year midpoint population denominator and distinguishes the broader NHMD hospital coverage from AVIP selected public-hospital scope."
+      }
+    ],
+    "not_independently_rerun": [
+      "V01 private derived-table regeneration",
+      "Repository CI or inferential model execution",
+      "A second independently implemented full-workbook reader; the affected replay executed the existing qualified reader"
+    ],
+    "affected_repair_replay": {
+      "scope": "Import placement and assigned-lambda lint repair plus formatting; no new scientific test family",
+      "prior_script_sha256": "66ac890fe291369fa8660cb86144747bafb42da61a208b1cf380102917953caf",
+      "script_sha256": "0499c2887f090dee98ac91c241188840e8f7918d8eba872d25eaab043b2abaeb",
+      "prior_qualification_sha256": "462e481ba8c65e1af636ec1c5fcbec7fd63b38b7d4c506167ec488c621b4e3d9",
+      "qualification_sha256": "5b2f1ad1d42608cd475796d3492ef9120b140d59458294a9e2aded65098e8d36",
+      "commands": [
+        "uv run --project tools/hf-release --frozen --python 3.15.2 python -m ruff check research/qualification/venomics-designs-2026-12-11/v01/qualify.py",
+        "uv run --project tools/hf-release --frozen --python 3.15.2 python -m ruff format --check research/qualification/venomics-designs-2026-12-11/v01/qualify.py",
+        "uv run --project tools/hf-release --frozen --python 3.15.2 python research/qualification/venomics-designs-2026-12-11/v01/qualify.py --cache /workspace/scratch/69160ffc2ae8/acquisition/publisher-cache --out /workspace/scratch/69160ffc2ae8/design-private/v02/v01-repair-independent-replay.json"
+      ],
+      "exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "ruff_version": "0.15.13",
+      "python_version": "3.15.2",
+      "replay_sha256": "a302cf1108807967396e29afd9d1568f741f722cb10556bb327d06e74cefca1f",
+      "replay_comparison": "Independent replay of the repaired candidate equals every original-source, workbook-equivalence, clinical, Australian and self-check field of the candidate receipt. private_relative_tables is empty because the reviewer did not request individual-table export.",
+      "old_new_receipt_changes": [
+        "python",
+        "script_sha256"
+      ],
+      "all_scientific_fields_equal": true,
+      "old_new_private_output_hashes_equal": true,
+      "private_export_independently_rerun": false,
+      "implementation_check": "Inspected full source diff. ASTs are identical after removing only the moved sys.path insertion/helper import and normalising the two assigned lambdas to equivalent nested return functions. Function bodies, thresholds, axes, source validation, output and failure rules remain unchanged.",
+      "source_scripts_executed": false,
+      "inferential_fits": false
+    },
+    "affected_markdown_repair": {
+      "scope": "README only; table layout, explicit column legend and literal suppression-marker spacing explanation",
+      "prior_readme_sha256": "a25cd73b6fd61ca3f056789a07f1329486631216a9d1aa7a92cdeba0b5cdbc38",
+      "readme_sha256": "215a9034464032ed13a679b7ad893736e88aed323e20402cd0e08a6491c7b15d",
+      "old_table_data_cells_preserved": 18,
+      "old_numeric_table_rows_preserved_exactly": 5,
+      "header_semantics_preserved": true,
+      "suppression_marker_semantics_preserved": true,
+      "all_other_candidate_file_hashes_unchanged": true,
+      "independent_review": "Inspected complete original/current diff, verified every original unit/count/interpretation string after whitespace wrapping, all five numeric rows exactly, and explicit one-trailing-space marker description.",
+      "markdownlint_cli2_version": "0.23.2",
+      "markdownlint_version": "0.41.1",
+      "command": "/workspace/scratch/69160ffc2ae8/health-lint-tools/node_modules/.bin/markdownlint-cli2 README.md",
+      "working_directory": "/workspace/scratch/69160ffc2ae8/design-private/v02/v01-markdown-review-before/lint-isolated",
+      "exit_code": 0,
+      "issues": 0,
+      "scientific_rerun": false
+    }
+  },
+  "adversarial_findings": [
+    {
+      "challenge": "Interpret falling later measurement counts as recovery or treatment response.",
+      "disposition": "Rejected: source-selected testing and discharge alter who is observed; protocol explicitly narrows the question to completeness and ascertainment."
+    },
+    {
+      "challenge": "Interpret different release groups as independent cohorts or new biological batches.",
+      "disposition": "Rejected: retained patients and recording-scope changes establish a versioned expansion, not an independent validation sample."
+    },
+    {
+      "challenge": "Resolve an aggregate mismatch by assigning residual people or changing the published table.",
+      "disposition": "Rejected: no original evidence allocates the residuals. Source-specific denominator holds remain."
+    },
+    {
+      "challenge": "Explain AIHW narrative 2867 vs workbook 2887 merely by different reporting years.",
+      "disposition": "Not supported: the inspected wildlife narrative explicitly reports the same 2021-22 reference period."
+    }
+  ],
+  "strongest_alternative_explanation": "An apparent patient trajectory can be driven by informative sampling, discharge and receipt-time semantics; an Australian burden contrast can instead reflect care scope, code definitions, counting units or denominator inconsistencies. The candidate now makes both alternatives explicit and selects descriptive audits that do not require those causal alternatives to be excluded.",
+  "attempted_falsification": {
+    "executed": [
+      "Independent original-CSV check of patient/sample linkage and same-time disagreement counts",
+      "Independent discharge-boundary count, which found the initial README/code mismatch",
+      "Original AVIP Methods check, which identified the omitted public-hospital scope",
+      "Original AVIP table/paragraph arithmetic and source hierarchy inspection",
+      "Primary AIHW period and denominator-definition crosschecks",
+      "Compared pre/post-repair ASTs under only the declared import move and lambda-to-def normalisation; independently replayed the repaired source qualifier and compared every nonexport field."
+    ],
+    "not_executed": [
+      "Inferential robustness or effect modelling",
+      "Clinical adjudication or reidentification",
+      "Private-table re-generation",
+      "Complete novelty census or repository CI"
+    ]
+  },
+  "decision_impact": "Source-bound presentation repairs, code lint repair and the later Markdown layout repair are accepted on the current exact five-file candidate. Earlier review bytes, bindings and findings remain preserved. No remaining blocker to bounded V01 qualification was found; no inference, causal, population-incidence or additional data-governance approval is granted.",
+  "prior_candidate_reviews": [
+    {
+      "review_sha256": "31f0806ab4fb5002f885bdbe67b782831c9e2ad05f3b762ff6057fd1baef5f2e",
+      "files_sha256": {
+        "research/qualification/venomics-designs-2026-12-11/v01/README.md": "a25cd73b6fd61ca3f056789a07f1329486631216a9d1aa7a92cdeba0b5cdbc38",
+        "research/qualification/venomics-designs-2026-12-11/v01/n0-searches.json": "f9f3965ae36974e9fa85cbab0539530e8adebb9cc5511904a55f36569507c1fd",
+        "research/qualification/venomics-designs-2026-12-11/v01/protocol.json": "5685b7caf9ff7ddcca82dc23a9d04b2863f88d4fd9bf049f01f40e028a043ea5",
+        "research/qualification/venomics-designs-2026-12-11/v01/qualification.json": "462e481ba8c65e1af636ec1c5fcbec7fd63b38b7d4c506167ec488c621b4e3d9",
+        "research/qualification/venomics-designs-2026-12-11/v01/qualify.py": "66ac890fe291369fa8660cb86144747bafb42da61a208b1cf380102917953caf"
+      },
+      "decision": {
+        "qualification": "accept_after_two_verified_repairs",
+        "open_blocking_findings": 0,
+        "open_major_findings": 0,
+        "scientific_inference": "held_for_future_analysis_specific_N1_and_method_review",
+        "no_blanket_admission": true
+      },
+      "preserved_review_path": "design-private/v02/pre-format-repair-2026-12-11/review-v01.json",
+      "retained_finding_ids": [
+        "V01-R1",
+        "V01-R2",
+        "V01-R3",
+        "V01-R4",
+        "V01-R5",
+        "V01-R6"
+      ]
+    },
+    {
+      "review_sha256": "bdb118b0141be2f28a7b0fcded4f224bbeb18a3ba4d07a93f5d4f89a48443418",
+      "files_sha256": {
+        "research/qualification/venomics-designs-2026-12-11/v01/README.md": "a25cd73b6fd61ca3f056789a07f1329486631216a9d1aa7a92cdeba0b5cdbc38",
+        "research/qualification/venomics-designs-2026-12-11/v01/n0-searches.json": "f9f3965ae36974e9fa85cbab0539530e8adebb9cc5511904a55f36569507c1fd",
+        "research/qualification/venomics-designs-2026-12-11/v01/protocol.json": "5685b7caf9ff7ddcca82dc23a9d04b2863f88d4fd9bf049f01f40e028a043ea5",
+        "research/qualification/venomics-designs-2026-12-11/v01/qualification.json": "5b2f1ad1d42608cd475796d3492ef9120b140d59458294a9e2aded65098e8d36",
+        "research/qualification/venomics-designs-2026-12-11/v01/qualify.py": "0499c2887f090dee98ac91c241188840e8f7918d8eba872d25eaab043b2abaeb"
+      },
+      "decision": {
+        "qualification": "accept_after_source_scope_repairs_and_verified_lint_replay",
+        "open_blocking_findings": 0,
+        "open_major_findings": 0,
+        "scientific_inference": "held_for_future_analysis_specific_N1_and_method_review",
+        "no_blanket_admission": true
+      },
+      "preserved_review_path": "design-private/v02/v01-markdown-review-before/review-v01.json",
+      "retained_finding_ids": [
+        "V01-R1",
+        "V01-R2",
+        "V01-R3",
+        "V01-R4",
+        "V01-R5",
+        "V01-R6",
+        "V01-R7"
+      ]
+    }
+  ]
+}

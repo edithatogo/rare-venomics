@@ -1,0 +1,332 @@
+{
+  "date": "2026-12-12",
+  "scope": "Actual bounded read-only source routes; HTTP outcomes are not completeness claims.",
+  "attempts": [
+    {
+      "name": "zenodo-record-current.json",
+      "url": "https://zenodo.org/api/records/13926742",
+      "status": 200,
+      "final_url": "https://zenodo.org/api/records/13926742",
+      "bytes": 3904,
+      "sha256": "60370d48968817f13f65b7a240c855acec7d832897aa58662ee260b7c71658c0",
+      "content_type": "application/json"
+    },
+    {
+      "name": "ena-study-read-runs.tsv",
+      "url": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1003930&result=read_run&fields=run_accession,experiment_accession,sample_accession,study_accession,secondary_study_accession,secondary_sample_accession,sample_alias,experiment_alias,library_name,library_layout,library_strategy,instrument_platform,instrument_model,read_count,base_count,first_public,last_updated,fastq_ftp,fastq_md5,fastq_bytes&format=tsv&download=true",
+      "status": 200,
+      "final_url": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1003930&result=read_run&fields=run_accession,experiment_accession,sample_accession,study_accession,secondary_study_accession,secondary_sample_accession,sample_alias,experiment_alias,library_name,library_layout,library_strategy,instrument_platform,instrument_model,read_count,base_count,first_public,last_updated,fastq_ftp,fastq_md5,fastq_bytes&format=tsv&download=true",
+      "bytes": 56974,
+      "sha256": "136dcdc24ce4eebfe5514087ae85c280f68954ffe7508e84187e9c9220692d30",
+      "content_type": "text/plain"
+    },
+    {
+      "name": "bioproject.xml",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=bioproject&id=1003930",
+      "status": 200,
+      "final_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=bioproject&id=1003930",
+      "bytes": 6404,
+      "sha256": "af678d31dd9e078229e392c26fc89d8784a203e492c7d70d4f30fc87fcac2533",
+      "content_type": "text/xml; charset=UTF-8"
+    },
+    {
+      "name": "gitlab-commits.json",
+      "url": "https://gitlab.com/api/v4/projects/60625523/repository/commits?ref_name=main&per_page=100",
+      "status": 200,
+      "final_url": "https://gitlab.com/api/v4/projects/60625523/repository/commits?ref_name=main&per_page=100",
+      "bytes": 3198,
+      "sha256": "7cc0e34093daac74c690254d65f438f1087d61474511e44f07e29c497999db51",
+      "content_type": "application/json",
+      "next_page": "",
+      "entries": 5
+    },
+    {
+      "name": "gitlab-tree.json",
+      "url": "https://gitlab.com/api/v4/projects/60625523/repository/tree?ref=main&recursive=true&per_page=100",
+      "status": 200,
+      "final_url": "https://gitlab.com/api/v4/projects/60625523/repository/tree?ref=main&recursive=true&per_page=100",
+      "bytes": 8351,
+      "sha256": "fa9aab13505d47cbc2009bd1aea6a8575542c6ab29a5c8cf5abf5601790eb718",
+      "content_type": "application/json",
+      "next_page": "",
+      "entries": 57
+    },
+    {
+      "name": "gitlab-branches.json",
+      "url": "https://gitlab.com/api/v4/projects/60625523/repository/branches?per_page=100",
+      "status": 200,
+      "final_url": "https://gitlab.com/api/v4/projects/60625523/repository/branches?per_page=100",
+      "bytes": 882,
+      "sha256": "c8f7d7f308a33e00d874515d79fab18277ff5a411c54995190ce91949f4ab62e",
+      "content_type": "application/json",
+      "next_page": "",
+      "entries": 1
+    },
+    {
+      "name": "gitlab-tags.json",
+      "url": "https://gitlab.com/api/v4/projects/60625523/repository/tags?per_page=100",
+      "status": 200,
+      "final_url": "https://gitlab.com/api/v4/projects/60625523/repository/tags?per_page=100",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "content_type": "application/json",
+      "next_page": "",
+      "entries": 0
+    },
+    {
+      "name": "gitlab-releases.json",
+      "url": "https://gitlab.com/api/v4/projects/60625523/releases?per_page=100",
+      "status": 200,
+      "final_url": "https://gitlab.com/api/v4/projects/60625523/releases?per_page=100",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "content_type": "application/json",
+      "next_page": "",
+      "entries": 0
+    },
+    {
+      "name": "gitlab-tree-5749d35a5fe191e3e3d4aaab0db37890d0a7b887.json",
+      "method": "GET",
+      "url": "https://gitlab.com/api/v4/projects/60625523/repository/tree?ref=5749d35a5fe191e3e3d4aaab0db37890d0a7b887&recursive=true&per_page=100",
+      "status": 200,
+      "final_url": "https://gitlab.com/api/v4/projects/60625523/repository/tree?ref=5749d35a5fe191e3e3d4aaab0db37890d0a7b887&recursive=true&per_page=100",
+      "bytes": 8351,
+      "sha256": "fa9aab13505d47cbc2009bd1aea6a8575542c6ab29a5c8cf5abf5601790eb718",
+      "content_type": null,
+      "content_length": null,
+      "next_page": null
+    },
+    {
+      "name": "gitlab-tree-6ea64989f6f24b86859d810322108510a0266ff9.json",
+      "method": "GET",
+      "url": "https://gitlab.com/api/v4/projects/60625523/repository/tree?ref=6ea64989f6f24b86859d810322108510a0266ff9&recursive=true&per_page=100",
+      "status": 200,
+      "final_url": "https://gitlab.com/api/v4/projects/60625523/repository/tree?ref=6ea64989f6f24b86859d810322108510a0266ff9&recursive=true&per_page=100",
+      "bytes": 8351,
+      "sha256": "f2b828835770165ee3cd8721b616f8aeed1ce717aaab4c5b813adcb6abcd1535",
+      "content_type": null,
+      "content_length": null,
+      "next_page": null
+    },
+    {
+      "name": "gitlab-tree-898d782f69726291a9011c9d8f7dce28edb4dc77.json",
+      "method": "GET",
+      "url": "https://gitlab.com/api/v4/projects/60625523/repository/tree?ref=898d782f69726291a9011c9d8f7dce28edb4dc77&recursive=true&per_page=100",
+      "status": 200,
+      "final_url": "https://gitlab.com/api/v4/projects/60625523/repository/tree?ref=898d782f69726291a9011c9d8f7dce28edb4dc77&recursive=true&per_page=100",
+      "bytes": 8351,
+      "sha256": "226d103edc28d9bc7ed3175bd67471ad922e64a29596066a003208244d029cd8",
+      "content_type": null,
+      "content_length": null,
+      "next_page": null
+    },
+    {
+      "name": "gitlab-tree-254d7bd162c20f0daf15287a0f03ee690582b5b6.json",
+      "method": "GET",
+      "url": "https://gitlab.com/api/v4/projects/60625523/repository/tree?ref=254d7bd162c20f0daf15287a0f03ee690582b5b6&recursive=true&per_page=100",
+      "status": 200,
+      "final_url": "https://gitlab.com/api/v4/projects/60625523/repository/tree?ref=254d7bd162c20f0daf15287a0f03ee690582b5b6&recursive=true&per_page=100",
+      "bytes": 8351,
+      "sha256": "18362c886c32da38cf45e2be596cca29a4844962366ce2a4edc4170c12c7ab57",
+      "content_type": null,
+      "content_length": null,
+      "next_page": null
+    },
+    {
+      "name": "gitlab-tree-4e069b51b1afe2d825216adc05ff35f039e51693.json",
+      "method": "GET",
+      "url": "https://gitlab.com/api/v4/projects/60625523/repository/tree?ref=4e069b51b1afe2d825216adc05ff35f039e51693&recursive=true&per_page=100",
+      "status": 200,
+      "final_url": "https://gitlab.com/api/v4/projects/60625523/repository/tree?ref=4e069b51b1afe2d825216adc05ff35f039e51693&recursive=true&per_page=100",
+      "bytes": 119,
+      "sha256": "df32198d9895adb57a7dd7ef4a45fe7cdd311208cbd86b6b0a7740284dd5e693",
+      "content_type": null,
+      "content_length": null,
+      "next_page": null
+    },
+    {
+      "name": "zenodo-code-versions.json",
+      "method": "GET",
+      "url": "https://zenodo.org/api/records/13926742/versions",
+      "status": 200,
+      "final_url": "https://zenodo.org/api/records/13926742/versions",
+      "bytes": 4039,
+      "sha256": "e5a6b40b4b1975f2c57800c81148e3f21b4cf23dcc1b5860a825f64019ff8158",
+      "content_type": null,
+      "content_length": null,
+      "next_page": null
+    },
+    {
+      "name": "tableau-download-header.txt",
+      "method": "HEAD",
+      "url": "https://public.tableau.com/workbooks/i3Dare_SYSTACT_Database.twb?showVizHome=no",
+      "status": 200,
+      "final_url": "https://public.tableau.com/workbooks/i3Dare_SYSTACT_Database.twb?showVizHome=no",
+      "bytes": 1018,
+      "sha256": "79660fcc549a0605b247df97903fa6b64fdb5d057195f41e16e3e5781eaede2c",
+      "content_type": null,
+      "content_length": null,
+      "next_page": null
+    },
+    {
+      "name": "ena-example-75-experiment.xml",
+      "method": "GET",
+      "url": "https://www.ebi.ac.uk/ena/browser/api/xml/SRX21319431",
+      "status": 200,
+      "final_url": "https://www.ebi.ac.uk/ena/browser/api/xml/SRX21319431",
+      "bytes": 3989,
+      "sha256": "a7625c48e5f1efbd73a1a787f65a4364dc59f6f9d6c7915caadf264f79cd4031",
+      "content_type": null,
+      "content_length": null,
+      "next_page": null
+    },
+    {
+      "name": "ena-example-75-run.xml",
+      "method": "GET",
+      "url": "https://www.ebi.ac.uk/ena/browser/api/xml/SRR25590935",
+      "status": 200,
+      "final_url": "https://www.ebi.ac.uk/ena/browser/api/xml/SRR25590935",
+      "bytes": 2124,
+      "sha256": "305e752e7219881c7ba62613829ad438e53e8150a532f29b6fc0fb5204a721a9",
+      "content_type": null,
+      "content_length": null,
+      "next_page": null
+    },
+    {
+      "name": "ena-example-85-experiment.xml",
+      "method": "GET",
+      "url": "https://www.ebi.ac.uk/ena/browser/api/xml/SRX21319507",
+      "status": 200,
+      "final_url": "https://www.ebi.ac.uk/ena/browser/api/xml/SRX21319507",
+      "bytes": 3988,
+      "sha256": "34f88f7c1600f5a9db0d2c94ff7a6509b21d02ae5f0d6ec47400823d8ae8ef5c",
+      "content_type": null,
+      "content_length": null,
+      "next_page": null
+    },
+    {
+      "name": "ena-example-85-run.xml",
+      "method": "GET",
+      "url": "https://www.ebi.ac.uk/ena/browser/api/xml/SRR25590959",
+      "status": 200,
+      "final_url": "https://www.ebi.ac.uk/ena/browser/api/xml/SRR25590959",
+      "bytes": 2123,
+      "sha256": "bbacd10ccac5809cfbedbd48484d3fa6b97f93ecfcbfe39a1388263dec75b691",
+      "content_type": null,
+      "content_length": null,
+      "next_page": null
+    },
+    {
+      "name": "tableau-public-workbook.twb",
+      "url": "https://public.tableau.com/workbooks/i3Dare_SYSTACT_Database.twb?showVizHome=no",
+      "status": 200,
+      "final_url": "https://public.tableau.com/workbooks/i3Dare_SYSTACT_Database.twb?showVizHome=no",
+      "bytes": 17141005,
+      "sha256": "fae9bf13aacac671c5324757d343806016cbe12e9e0d32189012e3812eb7c963",
+      "content_type": "application/x-twb",
+      "next_page": null,
+      "total_pages": null
+    },
+    {
+      "name": "literature/medrxiv-preprint-api.json",
+      "url": "https://api.biorxiv.org/details/medrxiv/10.64898/2026.11.19.26368471",
+      "status": 200,
+      "final_url": "https://api.biorxiv.org/details/medrxiv/10.64898/2026.11.19.26368471",
+      "bytes": 2826,
+      "sha256": "0eb91ce9c084e8f7efe277d2f83d6137c4fcd0a3e94ebad6194291fac5e6eb67",
+      "content_type": "application/json",
+      "next_page": null,
+      "total_pages": null
+    },
+    {
+      "name": "literature/PMC10971012.xml",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10971012/fullTextXML",
+      "status": 200,
+      "final_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10971012/fullTextXML",
+      "bytes": 163722,
+      "sha256": "6295cad2017b36731330e42c062dac652021773b3ca7b04a959ab5b42da73ed6",
+      "content_type": "application/xml",
+      "next_page": null,
+      "total_pages": null
+    },
+    {
+      "name": "pagination-5749d35a5fe191e3e3d4aaab0db37890d0a7b887.json",
+      "url": "https://gitlab.com/api/v4/projects/60625523/repository/tree?ref=5749d35a5fe191e3e3d4aaab0db37890d0a7b887&recursive=true&per_page=100",
+      "status": 200,
+      "final_url": "https://gitlab.com/api/v4/projects/60625523/repository/tree?ref=5749d35a5fe191e3e3d4aaab0db37890d0a7b887&recursive=true&per_page=100",
+      "bytes": 8351,
+      "sha256": "fa9aab13505d47cbc2009bd1aea6a8575542c6ab29a5c8cf5abf5601790eb718",
+      "content_type": "application/json",
+      "next_page": "",
+      "total_pages": "1"
+    },
+    {
+      "name": "pagination-6ea64989f6f24b86859d810322108510a0266ff9.json",
+      "url": "https://gitlab.com/api/v4/projects/60625523/repository/tree?ref=6ea64989f6f24b86859d810322108510a0266ff9&recursive=true&per_page=100",
+      "status": 200,
+      "final_url": "https://gitlab.com/api/v4/projects/60625523/repository/tree?ref=6ea64989f6f24b86859d810322108510a0266ff9&recursive=true&per_page=100",
+      "bytes": 8351,
+      "sha256": "f2b828835770165ee3cd8721b616f8aeed1ce717aaab4c5b813adcb6abcd1535",
+      "content_type": "application/json",
+      "next_page": "",
+      "total_pages": "1"
+    },
+    {
+      "name": "pagination-898d782f69726291a9011c9d8f7dce28edb4dc77.json",
+      "url": "https://gitlab.com/api/v4/projects/60625523/repository/tree?ref=898d782f69726291a9011c9d8f7dce28edb4dc77&recursive=true&per_page=100",
+      "status": 200,
+      "final_url": "https://gitlab.com/api/v4/projects/60625523/repository/tree?ref=898d782f69726291a9011c9d8f7dce28edb4dc77&recursive=true&per_page=100",
+      "bytes": 8351,
+      "sha256": "226d103edc28d9bc7ed3175bd67471ad922e64a29596066a003208244d029cd8",
+      "content_type": "application/json",
+      "next_page": "",
+      "total_pages": "1"
+    },
+    {
+      "name": "pagination-254d7bd162c20f0daf15287a0f03ee690582b5b6.json",
+      "url": "https://gitlab.com/api/v4/projects/60625523/repository/tree?ref=254d7bd162c20f0daf15287a0f03ee690582b5b6&recursive=true&per_page=100",
+      "status": 200,
+      "final_url": "https://gitlab.com/api/v4/projects/60625523/repository/tree?ref=254d7bd162c20f0daf15287a0f03ee690582b5b6&recursive=true&per_page=100",
+      "bytes": 8351,
+      "sha256": "18362c886c32da38cf45e2be596cca29a4844962366ce2a4edc4170c12c7ab57",
+      "content_type": "application/json",
+      "next_page": "",
+      "total_pages": "1"
+    },
+    {
+      "name": "pagination-4e069b51b1afe2d825216adc05ff35f039e51693.json",
+      "url": "https://gitlab.com/api/v4/projects/60625523/repository/tree?ref=4e069b51b1afe2d825216adc05ff35f039e51693&recursive=true&per_page=100",
+      "status": 200,
+      "final_url": "https://gitlab.com/api/v4/projects/60625523/repository/tree?ref=4e069b51b1afe2d825216adc05ff35f039e51693&recursive=true&per_page=100",
+      "bytes": 119,
+      "sha256": "df32198d9895adb57a7dd7ef4a45fe7cdd311208cbd86b6b0a7740284dd5e693",
+      "content_type": "application/json",
+      "next_page": "",
+      "total_pages": "1"
+    },
+    {
+      "name": "gitlab-project.json",
+      "url": "https://gitlab.com/api/v4/projects/uniluxembourg%2Flcsb%2Fbiomedical-data-science%2Fbds%2Fsystact",
+      "status": 200,
+      "bytes": 1157,
+      "sha256": "b495f1fbb5fb97b8fba5f90091d16e79acbd2cb0e1ef259ffaceda69703f9b67",
+      "content_type": "application/json",
+      "receipt_note": "Retained body; first acquisition status recorded in session output."
+    },
+    {
+      "name": "tableau-public-page.html",
+      "url": "https://public.tableau.com/app/profile/lihpublicdata/viz/i3Dare_SYSTACT_Database/SYSTACTHome",
+      "status": 200,
+      "bytes": 2537,
+      "sha256": "5bd1b7395eb40ec3845816073af8ec08aaa1129ca56fbe0768da893ece177ef4",
+      "content_type": "text/html",
+      "receipt_note": "Retained body; first acquisition status recorded in session output."
+    }
+  ],
+  "pagination_note": "First historical-tree header capture used incorrect case-sensitive dictionary keys. The five explicit pagination rechecks returned identical body hashes, next_page empty and total_pages 1; those actual rechecks supply the pagination evidence.",
+  "not_recovered": [
+    "An exact author workspace or code path exporting the deposited processed workbook.",
+    "Assay-linked RIN, RNA concentration, sorting purity, alignment metrics, exclusion reasons or physical batch ledger."
+  ],
+  "stop_reason": "The observed one public branch, all five commits, no tags/releases, the single Zenodo version and public i3Dare metadata add no further author RNA workspace/QC resource. No restricted archive or author-contact route is taken."
+}

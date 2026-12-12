@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "scope": "Dependency discovery and installer semantics for 17 FAIR runtime pins and one build pin; no version, hash, installer option or workflow trigger change.",
+  "source_base": "7a4bf3c4948fe259fce5aae6e06c8542a70acc66",
+  "status": "passed_local_bounded_semantics_and_extractor_checks",
+  "change": "Use conventional backslash-newline continuation before each existing --hash option.",
+  "pip": {
+    "version": "26.2.2",
+    "python": "3.12.16",
+    "method": "pip._internal.req.req_file.parse_requirements followed by install_req_from_parsed_requirement; compare parsed requirement and hash options",
+    "files": [
+      {
+        "path": "tools/assurance-fair/requirements.txt",
+        "pins": 17,
+        "before_sha256": "aae974a4da9962262178e3400302da7c68fbb67b7eb445d32072ff6856037f76",
+        "after_sha256": "6292005e241596a83ed0150b6c50347a822933f8cb61090bfc42dec51357f07d",
+        "pip_install_requirement_equal": true,
+        "parsed": [
+          {
+            "requirement": "backoff==1.11.1",
+            "options": {
+              "hashes": {
+                "sha256": [
+                  "61928f8fa48d52e4faa81875eecf308eccfb1016b018bb6bd21e05b5d90a96c5"
+                ]
+              }
+            }
+          },
+          {
+            "requirement": "beautifulsoup4==4.15.0",
+            "options": {
+              "hashes": {
+                "sha256": [
+                  "d6f88de62e1d4e38ecb1077eb9724cd0eff29d2a08ca16a401e9b9e93f117cf9"
+                ]
+              }
+            }
+          },
+          {
+            "requirement": "certifi==2026.11.20",
+            "options": {
+              "hashes": {
+                "sha256": [
+                  "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f"
+                ]
+              }
+            }
+          },
+          {
+            "requirement": "charset-normalizer==3.5.3",
+            "options": {
+              "hashes": {
+                "sha256": [
+                  "96e268b0cbda016ac519513294fcd17032264085b600abaac58b93049477e132"
+                ]
+              }
+            }
+          },
+          {
+            "requirement": "click==7.1.2",
+            "options": {
+              "hashes": {
+                "sha256": [
+                  "dacca89f4bfadd5de3d7489b7c8a566eee0d3676333fbb50030263894c38c0dc"
+                ]
+              }
+            }
+          },
+          {
+            "requirement": "colorama==0.4.6",
+            "options": {
+              "hashes": {
+                "sha256": [
+                  "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6"
+                ]
+              }
+            }
+          },
+          {
+            "requirement": "docutils==0.16",
+            "options": {
+              "hashes": {
+                "sha256": [
+                  "0c5b78adfbf7762415433f5515cd5c9e762339e23369dbe8000d84a4bf4ab3af"
+                ]
+              }
+            }
+          },
+          {
+            "requirement": "howfairis==0.14.2",
+            "options": {
+              "hashes": {
+                "sha256": [
+                  "7433c6061aceebc2126dcf9a8809b501138ca6a42d362c618f094fc1af482b11"
+                ]
+              }
+            }
+          },
+          {
+            "requirement": "idna==3.21",
+            "options": {
+              "hashes": {
+                "sha256": [
+                  "387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7"
+                ]
+              }
+            }
+          },
+          {
+            "requirement": "Pygments==2.21.0",
+            "options": {
+              "hashes": {
+                "sha256": [
+                  "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9"
+                ]
+              }
+            }
+          },
+          {
+            "requirement": "ratelimit==2.2.1",
+            "options": {
+              "hashes": {
+                "sha256": [
+                  "af8a9b64b821529aca09ebaf6d8d279100d766f19e90b5059ac6a718ca6dee42"
+                ]
+              }
+            }
+          },
+          {
+            "requirement": "requests==2.34.2",
+            "options": {
+              "hashes": {
+                "sha256": [
+                  "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0"
+                ]
+              }
+            }
+          },
+          {
+            "requirement": "ruamel.yaml==0.16.13",
+            "options": {
+              "hashes": {
+                "sha256": [
+                  "64b06e7873eb8e1125525ecef7345447d786368cadca92a7cd9b59eae62e95a3"
+                ]
+              }
+            }
+          },
+          {
+            "requirement": "soupsieve==4.1.4",
+            "options": {
+              "hashes": {
+                "sha256": [
+                  "03bbb16915c1e13a4746fdc84a97e5999888aae3208516604d7bfc786aba0aef"
+                ]
+              }
+            }
+          },
+          {
+            "requirement": "typing_extensions==4.16.0",
+            "options": {
+              "hashes": {
+                "sha256": [
+                  "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+                ]
+              }
+            }
+          },
+          {
+            "requirement": "urllib3==2.8.0",
+            "options": {
+              "hashes": {
+                "sha256": [
+                  "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3"
+                ]
+              }
+            }
+          },
+          {
+            "requirement": "voluptuous==0.11.7",
+            "options": {
+              "hashes": {
+                "sha256": [
+                  "2abc341dbc740c5e2302c7f9b8e2e243194fb4772585b991931cb5b22e9bf456"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": "tools/assurance-fair/build-requirements.txt",
+        "pins": 1,
+        "before_sha256": "05cafceb4327a0f1d8141b3cc5dc6b00ec623280e59a2e12c8f2fab019fdb8d5",
+        "after_sha256": "6befe51c44b19df087919e9ee31fa114f257ecc12c5831ea26fb7017990bc11f",
+        "pip_install_requirement_equal": true,
+        "parsed": [
+          {
+            "requirement": "setuptools==84.2.1",
+            "options": {
+              "hashes": {
+                "sha256": [
+                  "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "renovate": {
+    "schema_version": 1,
+    "status": "passed_bounded_upstream_extractor_replay",
+    "upstream_revision": "6d9f102be45443b657a80a505693eb1593b24422",
+    "source_sha256": {
+      "extract": "0c751f5ef3ba1da40ffb0b55c7dbb43214bbc6e0ab3215da6db49800cc60fcf1",
+      "common": "835e2c3c7a8710cd49e73a53484aefcf99d97fd141c36d10bd75ec52eab03001"
+    },
+    "node": "v24.22.3",
+    "pep440": "6.0.1",
+    "files": [
+      {
+        "path": "tools/assurance-fair/requirements.txt",
+        "before_detected": 0,
+        "after_detected": 17,
+        "exact_pins_preserved": true,
+        "dependencies": [
+          {
+            "depName": "backoff",
+            "packageName": "backoff",
+            "currentValue": "==1.11.1",
+            "datasource": "pypi",
+            "currentVersion": "1.11.1"
+          },
+          {
+            "depName": "beautifulsoup4",
+            "packageName": "beautifulsoup4",
+            "currentValue": "==4.15.0",
+            "datasource": "pypi",
+            "currentVersion": "4.15.0"
+          },
+          {
+            "depName": "certifi",
+            "packageName": "certifi",
+            "currentValue": "==2026.11.20",
+            "datasource": "pypi",
+            "currentVersion": "2026.11.20"
+          },
+          {
+            "depName": "charset-normalizer",
+            "packageName": "charset-normalizer",
+            "currentValue": "==3.5.3",
+            "datasource": "pypi",
+            "currentVersion": "3.5.3"
+          },
+          {
+            "depName": "click",
+            "packageName": "click",
+            "currentValue": "==7.1.2",
+            "datasource": "pypi",
+            "currentVersion": "7.1.2"
+          },
+          {
+            "depName": "colorama",
+            "packageName": "colorama",
+            "currentValue": "==0.4.6",
+            "datasource": "pypi",
+            "currentVersion": "0.4.6"
+          },
+          {
+            "depName": "docutils",
+            "packageName": "docutils",
+            "currentValue": "==0.16",
+            "datasource": "pypi",
+            "currentVersion": "0.16"
+          },
+          {
+            "depName": "howfairis",
+            "packageName": "howfairis",
+            "currentValue": "==0.14.2",
+            "datasource": "pypi",
+            "currentVersion": "0.14.2"
+          },
+          {
+            "depName": "idna",
+            "packageName": "idna",
+            "currentValue": "==3.21",
+            "datasource": "pypi",
+            "currentVersion": "3.21"
+          },
+          {
+            "depName": "Pygments",
+            "packageName": "pygments",
+            "currentValue": "==2.21.0",
+            "datasource": "pypi",
+            "currentVersion": "2.21.0"
+          },
+          {
+            "depName": "ratelimit",
+            "packageName": "ratelimit",
+            "currentValue": "==2.2.1",
+            "datasource": "pypi",
+            "currentVersion": "2.2.1"
+          },
+          {
+            "depName": "requests",
+            "packageName": "requests",
+            "currentValue": "==2.34.2",
+            "datasource": "pypi",
+            "currentVersion": "2.34.2"
+          },
+          {
+            "depName": "ruamel.yaml",
+            "packageName": "ruamel-yaml",
+            "currentValue": "==0.16.13",
+            "datasource": "pypi",
+            "currentVersion": "0.16.13"
+          },
+          {
+            "depName": "soupsieve",
+            "packageName": "soupsieve",
+            "currentValue": "==4.1.4",
+            "datasource": "pypi",
+            "currentVersion": "4.1.4"
+          },
+          {
+            "depName": "typing_extensions",
+            "packageName": "typing-extensions",
+            "currentValue": "==4.16.0",
+            "datasource": "pypi",
+            "currentVersion": "4.16.0"
+          },
+          {
+            "depName": "urllib3",
+            "packageName": "urllib3",
+            "currentValue": "==2.8.0",
+            "datasource": "pypi",
+            "currentVersion": "2.8.0"
+          },
+          {
+            "depName": "voluptuous",
+            "packageName": "voluptuous",
+            "currentValue": "==0.11.7",
+            "datasource": "pypi",
+            "currentVersion": "0.11.7"
+          }
+        ]
+      },
+      {
+        "path": "tools/assurance-fair/build-requirements.txt",
+        "before_detected": 0,
+        "after_detected": 1,
+        "exact_pins_preserved": true,
+        "dependencies": [
+          {
+            "depName": "setuptools",
+            "packageName": "setuptools",
+            "currentValue": "==84.2.1",
+            "datasource": "pypi",
+            "currentVersion": "84.2.1"
+          }
+        ]
+      }
+    ],
+    "original_detected_total": 0,
+    "repaired_detected_total": 18,
+    "scope": "Exact upstream extractor and flag-parser function bodies, with TypeScript types stripped by Node. Isolated adapters provide logger, native regex, truth filtering, Python name normalization and datasource labels. Registry/env branches reject use; no ignore directives or Git dependencies are exercised.",
+    "provider_execution": false,
+    "full_renovate_installation": false,
+    "limitations": [
+      "The hosted Renovate version is unobserved.",
+      "Provider dashboard readback on the received repair remains required."
+    ]
+  },
+  "upstream_sources": [
+    "https://github.com/renovatebot/renovate/blob/6d9f102be45443b657a80a505693eb1593b24422/lib/modules/manager/pip_requirements/extract.ts",
+    "https://github.com/renovatebot/renovate/blob/6d9f102be45443b657a80a505693eb1593b24422/lib/modules/manager/pip_requirements/common.ts"
+  ],
+  "pep440_archive": {
+    "package": "@renovatebot/pep440",
+    "version": "6.0.1",
+    "bytes": 10977,
+    "sha256": "e131ba6d30e7773bac535d774f59735583afad17f09cc4cfbee7ac584b92a8dd",
+    "npm_sha1": "0b04d9d136ce3a231efb636927e588f9b23214cc",
+    "npm_integrity": "sha512-+pt8ngwl68ZqsTp5nhNwx3XxgfD+BIL+0tsH9vkEEFzrF5X0B//O7Vd1VInhwmcCjwOMNptjaL9HBA84++ZPrw=="
+  },
+  "isolated_extractor_harness": {
+    "sha256": "474975221eb2d0b61d6328d7d7797fc02b45eb6040124b7e8687ea6dc0f8ce4b",
+    "source": "import assert from 'node:assert/strict';\nimport crypto from 'node:crypto';\nimport fs from 'node:fs';\nimport { createRequire, stripTypeScriptTypes } from 'node:module';\nimport vm from 'node:vm';\n\nconst require = createRequire(import.meta.url);\nconst root = new URL('./', import.meta.url);\nconst read = name => fs.readFileSync(new URL(name, root), 'utf8');\nconst digest = value => crypto.createHash('sha256').update(value).digest('hex');\nconst sources = {\n  extract: read('renovate-extract.ts'),\n  common: read('renovate-common.ts'),\n};\nconst context = vm.createContext({});\nconst moduleFor = (source, identifier) => new vm.SourceTextModule(\n  stripTypeScriptTypes(source, { mode: 'strip', sourceUrl: identifier }),\n  { context, identifier },\n);\nconst extract = moduleFor(sources.extract, 'renovate/pip_requirements/extract.ts');\nconst common = moduleFor(sources.common, 'renovate/pip_requirements/common.ts');\nconst synthetic = exports => new vm.SyntheticModule(Object.keys(exports), function () {\n  for (const [key, value] of Object.entries(exports)) this.setExport(key, value);\n}, { context });\nconst adapters = {\n  '@renovatebot/pep440': require('./pep440-6.0.1/package/index.js'),\n  '@sindresorhus/is': { isTruthy: value => Boolean(value) },\n  '../../../logger/index.ts': { logger: { trace() {} } },\n  '../../../util/ignore.ts': {\n    isSkipComment(comment) {\n      assert(!comment || !/renovate/i.test(comment), 'Ignore directives are outside this bounded harness');\n      return false;\n    },\n  },\n  '../../../util/regex.ts': {\n    newlineRegex: /\\r?\\n/,\n    regEx: (pattern, flags) => new RegExp(pattern, flags),\n  },\n  '../../datasource/git-tags/index.ts': { GitTagsDatasource: { id: 'git-tags' } },\n  '../../datasource/pypi/common.ts': {\n    normalizePythonDepName: name => name.toLowerCase().replace(/[-_.]+/g, '-'),\n  },\n  '../../datasource/pypi/index.ts': { PypiDatasource: { id: 'pypi' } },\n  '../../../config/global.ts': { GlobalConfig: { get() { throw new Error('Registry configuration is outside this harness'); } } },\n  '../../../util/env.ts': { getEnv() { throw new Error('Environment substitution is outside this harness'); } },\n};\nconst modules = new Map();\nawait extract.link(async specifier => {\n  if (specifier === './common.ts') return common;\n  assert(Object.hasOwn(adapters, specifier), `Unexpected import ${specifier}`);\n  if (!modules.has(specifier)) modules.set(specifier, synthetic(adapters[specifier]));\n  return modules.get(specifier);\n});\nawait extract.evaluate();\nconst inputs = JSON.parse(read('requirements-inputs.json'));\nconst expected = JSON.parse(read('pip-semantics.json'));\nconst files = inputs.map((input, index) => {\n  assert(!input.before.includes('\\r') && !input.after.includes('\\r'));\n  const before = extract.namespace.extractPackageFile(input.before);\n  const after = extract.namespace.extractPackageFile(input.after);\n  assert.equal(before, null, 'Original same-line hash omission must reproduce');\n  assert.equal(after.deps.length, expected[index].pins);\n  const actualPins = after.deps.map(dep => {\n    assert.equal(dep.datasource, 'pypi');\n    assert.equal(dep.currentValue, `==${dep.currentVersion}`);\n    return `${dep.depName}==${dep.currentVersion}`;\n  });\n  assert.deepEqual(Array.from(actualPins), expected[index].parsed.map(item => item.requirement));\n  return { path: input.path, before_detected: 0, after_detected: after.deps.length, exact_pins_preserved: true, dependencies: JSON.parse(JSON.stringify(after.deps)) };\n});\nconst report = {\n  schema_version: 1,\n  status: 'passed_bounded_upstream_extractor_replay',\n  upstream_revision: '6d9f102be45443b657a80a505693eb1593b24422',\n  source_sha256: Object.fromEntries(Object.entries(sources).map(([key, value]) => [key, digest(value)])),\n  node: process.version,\n  pep440: '6.0.1',\n  files,\n  original_detected_total: files.reduce((sum, row) => sum + row.before_detected, 0),\n  repaired_detected_total: files.reduce((sum, row) => sum + row.after_detected, 0),\n  scope: 'Exact upstream extractor and flag-parser function bodies, with TypeScript types stripped by Node. Isolated adapters provide logger, native regex, truth filtering, Python name normalization and datasource labels. Registry/env branches reject use; no ignore directives or Git dependencies are exercised.',\n  provider_execution: false,\n  full_renovate_installation: false,\n  limitations: ['The hosted Renovate version is unobserved.', 'Provider dashboard readback on the received repair remains required.'],\n};\nfs.writeFileSync(new URL('renovate-extraction.json', root), `${JSON.stringify(report, null, 2)}\\n`);\nconsole.log(JSON.stringify({ status: report.status, files: files.map(({ dependencies, ...rest }) => rest), source_sha256: report.source_sha256, node: report.node }));\n"
+  },
+  "retained_initial_check": {
+    "status": "failed_raw_string_equality",
+    "cause": "pip ParsedRequirement.requirement retains indentation spaces introduced by continuation. Actual InstallRequirement parsing normalizes them; all 18 parsed names/versions and exact hash options match. No production dependency was changed to make this check pass."
+  },
+  "acceptance_boundary": {
+    "installed_hook": "pending_current_candidate",
+    "receiving_main": "pending",
+    "provider_dashboard_after_receiving": "pending",
+    "scientific_acceptance": false
+  },
+  "limitations": [
+    "This local upstream-source harness is not an execution of the hosted Renovate service.",
+    "Current upstream source is pinned; hosted service version remains unobserved.",
+    "Actual receiving/provider observations remain required and belong in the same PR and CI record."
+  ]
+}

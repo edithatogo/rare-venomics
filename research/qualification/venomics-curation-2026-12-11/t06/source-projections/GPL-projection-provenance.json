@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "scope": "Scientific annotation and platform provenance only; contact headers removed from derived copies, original responses retained privately",
+  "projections": [
+    {
+      "accession": "GPL22841",
+      "source_path": "research/qualification/venomics-curation-2026-12-11/t06/source-projections/GPL22841.scientific.soft.txt",
+      "bytes": 414674,
+      "sha256": "0ea637f7a27e577c9e5704f4dfc36804914e8aaa0b1dd8d2278787ab75988398",
+      "kind": "derived_scientific_SOFT_projection",
+      "original_source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL22841&targ=self&form=text&view=full",
+      "original_bytes": 415039,
+      "original_sha256": "69a6d757658fccbfbb6e601fac99be85b658cd1af5db7307fad5d87cadc066ef",
+      "transformation": "Removed only complete !Platform_contact* header lines; every other byte, including the complete scientific annotation table, is unchanged",
+      "removed_contact_header_lines": 8,
+      "source_role": "Declared GSE92866 BrainArray Entrez20 platform",
+      "redistribution_basis": "NCBI molecular-database public distribution policy with contributor rights and attribution retained; explicit derived metadata projection, no accession-specific CC0 assertion"
+    },
+    {
+      "accession": "GPL31258",
+      "source_path": "research/qualification/venomics-curation-2026-12-11/t06/source-projections/GPL31258.scientific.soft.txt",
+      "bytes": 35884,
+      "sha256": "16800e53faa580fcc3f57815d8e27387604f4c81786c150f8f49654a8d917257",
+      "kind": "derived_scientific_SOFT_projection",
+      "original_source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL31258&targ=self&form=text&view=full",
+      "original_bytes": 36311,
+      "original_sha256": "53850e9a7a5f5a17e0653f07836af8c947b319ca6ec221a48a92c92ec4033ee9",
+      "transformation": "Removed only complete !Platform_contact* header lines; every other byte, including the complete scientific annotation table, is unchanged",
+      "removed_contact_header_lines": 9,
+      "source_role": "Declared GSE248215 human panel; retained source conflict with actual mouse study panel",
+      "redistribution_basis": "NCBI molecular-database public distribution policy with contributor rights and attribution retained; explicit derived metadata projection, no accession-specific CC0 assertion"
+    },
+    {
+      "accession": "GPL33158",
+      "source_path": "research/qualification/venomics-curation-2026-12-11/t06/source-projections/GPL33158.scientific.soft.txt",
+      "bytes": 66077,
+      "sha256": "0c84c3c147f91c4b47529380fbd8225323180f7a8d01db6886de4b1cbda8190c",
+      "kind": "derived_scientific_SOFT_projection",
+      "original_source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL33158&targ=self&form=text&view=full",
+      "original_bytes": 66504,
+      "original_sha256": "cd3457a14b6664729f37e1164b635c46c50b3774dab4cf62009d3b77487c8688",
+      "transformation": "Removed only complete !Platform_contact* header lines; every other byte, including the complete scientific annotation table, is unchanged",
+      "removed_contact_header_lines": 10,
+      "source_role": "Mouse-panel reference comparison; not silently substituted for declared study platform",
+      "redistribution_basis": "NCBI molecular-database public distribution policy with contributor rights and attribution retained; explicit derived metadata projection, no accession-specific CC0 assertion"
+    },
+    {
+      "accession": "GPL36322",
+      "source_path": "research/qualification/venomics-curation-2026-12-11/t06/source-projections/GPL36322.scientific.soft.txt",
+      "bytes": 14842,
+      "sha256": "e35354eff9174e180af682f511095fc5b67904e35f785fa199604801b483af81",
+      "kind": "derived_scientific_SOFT_projection",
+      "original_source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL36322&targ=self&form=text&view=full",
+      "original_bytes": 15259,
+      "original_sha256": "ea0a069d4696fa301d2aeb965e8c68a48a37827a4a666c6e93aa5125818b6657",
+      "transformation": "Removed only complete !Platform_contact* header lines; every other byte, including the complete scientific annotation table, is unchanged",
+      "removed_contact_header_lines": 10,
+      "source_role": "Mouse-panel reference comparison; not silently substituted for declared study platform",
+      "redistribution_basis": "NCBI molecular-database public distribution policy with contributor rights and attribution retained; explicit derived metadata projection, no accession-specific CC0 assertion"
+    }
+  ]
+}

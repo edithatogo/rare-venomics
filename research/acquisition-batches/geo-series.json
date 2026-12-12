@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "batch_id": "geo-methylation-byte-qualification",
+  "adapter": "geo-series",
+  "ledger": "research/qualification/bronze-methylation-acquisition-2026-12-08.json",
+  "ledger_sha256": "f4e1426840c0ca8b7d7d21da7f76dbf38740ba2bfe0471efc3478c44cfcf8517",
+  "limits": {
+    "max_object_bytes": 6500000000,
+    "min_free_bytes": 7000000000,
+    "max_uncompressed_bytes": 65000000000,
+    "max_members": 1000000,
+    "timeout_seconds": 1200,
+    "retries": 1
+  },
+  "publication": false,
+  "scientific_admission": false
+}

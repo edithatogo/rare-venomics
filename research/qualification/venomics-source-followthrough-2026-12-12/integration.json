@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "base_revision": "8a157bacaa2b7a7f04728c8a6f11e9524f45c644",
+  "work_package": "WP-VENOMICS-SOURCE-FOLLOWTHROUGH-03",
+  "stage": "all_independent_reviews_and_local_gates_passed_final_native_and_hosted_pending",
+  "local_full_strict": "44/44passed",
+  "scientific_admission": false,
+  "new_biological_effects": false,
+  "publication": "25declared objects prepared and locally verified; actual publication not yet observed",
+  "native_hook": {
+    "status": "passed",
+    "local_commit": "61fac8e1abe784f30c7d13527ab62ec344f9e8ee",
+    "tree": "4b285a73f4bb29a31a2e90877dfe396906533fb7",
+    "published_branch_revision": "2ff5fe08f1410e14f8f259c5283047efb538720d",
+    "tree_equality_verified": true,
+    "log_sha256": "0e06107068ba4a1d110a4eb91f607a3e74f0bc939c647a95af8b02d82dee2833"
+  },
+  "independent_reviews": [
+    "receiving-independent",
+    "t06-independent",
+    "v02-v01-independent",
+    "health-independent",
+    "publisher-independent",
+    "spelling-independent"
+  ],
+  "remaining_candidate_gates": [
+    "Final installed native hook on the complete candidate",
+    "Exact current-base hosted protected and applicable assurance checks",
+    "Exact protected receiving tree, receiving-main and new immutable publication"
+  ],
+  "pull_request": 219,
+  "current_review_url": "https://github.com/edithatogo/rare-venomics/pull/219#issue-6957907088",
+  "local_central_health": {
+    "status": "passed",
+    "receipt": "verification-tools/health-runner/candidate-source-literals.json",
+    "log_sha256": "e004accae093c0b3dbed0d9b810dbb016a68ab51392149f8037a0693279080e7",
+    "scope": "Actual unchanged central health; previous Markdown and subsequent spelling failures retained; binary content and reviewed immutable Markdown applicability remain explicit."
+  },
+  "local_central_sast": {
+    "status": "passed",
+    "engine": "1.33.1",
+    "report_sha256": "37cf7c4c95f4db368e453f0dd3c6a380e015265a05cb3ae45df7c536f3d97a90",
+    "scanned_files": 2,
+    "raw_findings": 2,
+    "independently_reviewed_not_applicable": 2,
+    "undisposed": 0,
+    "analysis_errors": 0
+  },
+  "finite_source_literals": {
+    "files": 11,
+    "scoped_mappings": 178,
+    "distinct_literals": 165,
+    "actual_occurrences": 232,
+    "independent_exact_file_boundary_and_canary_controls": 534,
+    "baseline_flagged_case_and_near_miss_controls": 289,
+    "source_bytes_unchanged": true
+  }
+}

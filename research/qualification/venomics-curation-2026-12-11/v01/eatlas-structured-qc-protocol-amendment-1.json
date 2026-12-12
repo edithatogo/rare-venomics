@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "protocol_id": "V01-EATLAS-STRUCTURED-QC-2026-12-11-AMENDMENT-1",
+  "status": "frozen_before_execution",
+  "created_at_utc": "2026-12-11T10:24:53.252597+00:00",
+  "source_base": "9a2fdc8c91ea3e9e141748a4011129e5a47a37ea",
+  "authorization": "Current-use institutional determination recorded 2026-12-08 and current conductor V01 acquisition policy permitting scoped QC of acquired public subsets. Parent explicitly authorised private allowlist-only structural QC on 2026-12-11.",
+  "purpose": "Qualify source-record partitions, timing precision, source-key uniqueness and version equality; no effect estimation or clinical admission.",
+  "inputs": [
+    {
+      "path": "expanded-original.zip",
+      "sha256": "0e6964eebcf4afe5296ddf1afdff60a7ea314d11065a71a3f51f40a34b469515",
+      "bytes": 1391675,
+      "member": "AU_NESP-TWQ-2-2-3_Venomous-Jellyfish-DB-20181130/data-download/AU_NESP-TWQ-2-2-3_CSIRO_Venomous-Jellyfish-DB_extract_20181130.csv",
+      "member_sha256": "df52a028be50de80035cfceda427716b56c0ffaaeb4caa65606a77b44af7f61d",
+      "encoding": "cp1252"
+    },
+    {
+      "path": "historical-service.csv",
+      "sha256": "1434a0b6c68b4295b0787624c30bf3bc7381a31f0a7de916461b1b4d36a26946",
+      "bytes": 137849,
+      "encoding": "utf-8-sig",
+      "identity": "2017 public WFS projection; not the original2017 workbook"
+    }
+  ],
+  "allowlist": [
+    "CSIRO_ID",
+    "EVENT_TYPE",
+    "YEAR",
+    "MONTH",
+    "DAY",
+    "TIME",
+    "EXACT_DATE",
+    "EXACT_TIME",
+    "SEX",
+    "NUMBER_STINGS",
+    "LOCATION_ACCURACY",
+    "DATA_CODE"
+  ],
+  "excluded_content": "All other fields discarded immediately after CSV parsing. No free-text date ranges, event/patient/location comments, treatment, home, hospital, public references, names, age, coordinates or geographic identifiers are inspected or exported.",
+  "unit": "Each CSV record is one source record. CSIRO_ID uniqueness does not establish a distinct event, patient, animal or specimen. Event_type is a source category.",
+  "predeclared_checks": [
+    "Exact source hashes, complete CSV widths, source-record count, source-key uniqueness.",
+    "Aggregate event_type categories sting/specimen/salp/blank/other; no unlisted source strings emitted.",
+    "Lexical numeric date components, component range validity and calendar-date validity; no event dates exported.",
+    "Precision flags Y/YES, N/NO, blank, or other; blank is unknown, never an affirmative exact flag.",
+    "TIME lexical clock validity and zero-clock counts; 00:00 is not assumed a real event time.",
+    "Cross-tabulate affirmative/negative/blank exact-date and exact-time flags against syntactic calendar/clock validity.",
+    "NUMBER_STINGS: blank/null-like, zero, positive integer, other; not interpreted as people or event multiplicity.",
+    "SEX and source DATA_CODE: prespecified closed domains, blank, or other; not clinical outcomes.",
+    "Version comparison on shared CSIRO_ID only, with exact same-name fields CSIRO_ID, EVENT_TYPE, YEAR, MONTH, DAY, TIME, SEX, DATA_CODE; no truncated-field mapping.",
+    "Numeric normalization limited to ASCII integer lexical form and trailing .0 for dates; whitespace trimming. Missing is not equal to zero.",
+    "Aggregate collisions of allowlisted structured projections excluding CSIRO_ID; report counts only, never merge records or infer person/event linkage.",
+    "MONTH may map only case-insensitive full English month names or conventional three-letter abbreviations (and Sept); all other values remain unparsed. Report numeric and named-month syntax separately.",
+    "Shared DAY changes are counted by numeric/noninteger class and expanded exact-date flag; shared TIME changes are counted by blank/zero-clock/nonzero-clock class and expanded exact-time flag. Do not claim source corrections or equivalent event timing."
+  ],
+  "outputs": "Private aggregate JSON only, no row lists, source identifiers, individual dates, coordinates, raw strings or stable row fingerprints. Parent must independently review any proposed public aggregate projection.",
+  "non_goals": [
+    "No historical workbook identity closure",
+    "No incidence/risk estimate",
+    "No clinical effect fit",
+    "No clinical text processing",
+    "No personal identity inference",
+    "No unique patient/event denominator",
+    "No public event-row mirror",
+    "No correction of source values"
+  ],
+  "next_consumer": "Private independent structured QC replay and adjudicated protocol for any later event/person review. Frozen first-results and N1 remain unchanged.",
+  "parent_protocol_sha256": "3cc3166e9083b3911ea1a5b8e6407611c9c07c0f0cd6084a2e497ec06183feae",
+  "amendment_reason": "First pass found all MONTH values noninteger. Predeclare closed English month name normalization before a second run; retain first pass and do not change source values. Add categorical DAY/TIME transition counts for shared source keys, without exporting dates or clock values."
+}

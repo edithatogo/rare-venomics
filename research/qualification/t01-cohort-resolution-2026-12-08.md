@@ -10,16 +10,43 @@ and what determines the limits of their transportability?**
 The [aggregate receipt](t01-cohort-resolution-2026-12-08.json) records fresh
 HTTP-200 acquisition and exact-pin verification of the two official GEO
 metadata sources, Butcher supplementary PDF/workbook and the existing pinned
-Brazilian curated metadata. The new [candidate projector](../../scripts/cohort_source_manifest.py)
+Brazilian curated metadata. The new [candidate
+projector](../../scripts/cohort_source_manifest.py)
 reuses both existing molecular source receivers and the bounded standard-library
 workbook reader. It creates a private manifest suitable for the next E0/QC
 consumer; it does not load IDAT contents, fit disease effects or admit a cohort.
 
-| Source | Received scope | Exact selected source component | Remaining scientific decision |
-|---|---|---|---|
-| GSE97362, GPL13534 HM450 | 235 assay records; pinned original S2a and S4 | 11 source-defined KMT2D LOF discovery cases and their 11 native controls; 11 exact collection-age label joins | Raw-assay duplicate review, actual QC and post-QC design |
-| GSE116300, GPL13534 HM450 | 44 assay records; all 29 curated case joins reproduced | Nine explicitly source-pathogenic KMT2D cases and nine native controls, excluding six parental controls and other unselected cases | Raw-assay duplicate review, actual QC and post-QC design |
-| GSE218186, GPL21145 EPIC v1 | Existing 62-assay source receipt only; not rerun in this increment | Conditional seven-case/55-control published cohort | Separate EPIC, source-unit, covariate and QC qualification if selected |
+1. Source: GSE97362, GPL13534 HM450
+
+   Received scope: 235 assay records; pinned original S2a and S4
+
+   Exact selected source component: 11 source-defined KMT2D LOF discovery cases
+   and their 11 native controls; 11 exact collection-age label joins
+
+   Remaining scientific decision: Raw-assay duplicate review, actual QC and
+   post-QC design
+
+2. Source: GSE116300, GPL13534 HM450
+
+   Received scope: 44 assay records; all 29 curated case joins reproduced
+
+   Exact selected source component: Nine explicitly source-pathogenic KMT2D
+   cases and nine native controls, excluding six parental controls and other
+   unselected cases
+
+   Remaining scientific decision: Raw-assay duplicate review, actual QC and
+   post-QC design
+
+3. Source: GSE218186, GPL21145 EPIC v1
+
+   Received scope: Existing 62-assay source receipt only; not rerun in this
+   increment
+
+   Exact selected source component: Conditional seven-case/55-control published
+   cohort
+
+   Remaining scientific decision: Separate EPIC, source-unit, covariate and QC
+   qualification if selected
 
 All 279 HM450 input assays have a disposition: **40 held candidates and 239
 not selected for this comparison**. These scoped dispositions do not rewrite
@@ -36,7 +63,8 @@ post-QC design, method and N1 holds. It emits no individual covariate values
 in its public receipt. Final replay r4 uses the same verified input bytes;
 prior successful attempts remain recorded and their private outputs retained.
 
-The [historical source run](https://github.com/edithatogo/rare-venomics/actions/runs/45902260842/job/140190611289)
+The [historical source
+run](https://github.com/edithatogo/rare-venomics/actions/runs/45902260842/job/140190611289)
 also passed the Brazilian source-receiving step. Thus old text awaiting an
 actual 18-assay source replay is historical. Source molecular eligibility and
 the selected source-assay bridge are now received; this does not supply
@@ -77,10 +105,29 @@ N1 is not frozen by this receipt.
 
 Independent metadata-only rank checks reproduce the shared sex/chip design:
 
-| Source | Assays | Rank / columns | Residual df | Leave-one-assay-out estimable | Minimum LOO df |
-|---|---:|---:|---:|---:|---:|
-| GSE97362 | 22 | 7 / 7 | 15 | 22 / 22 | 14 |
-| GSE116300 | 18 | 6 / 6 | 12 | 18 / 18 | 11 |
+1. Source: GSE97362
+
+   Assays: 22
+
+   Rank / columns: 7 / 7
+
+   Residual df: 15
+
+   Leave-one-assay-out estimable: 22 / 22
+
+   Minimum LOO df: 14
+
+2. Source: GSE116300
+
+   Assays: 18
+
+   Rank / columns: 6 / 6
+
+   Residual df: 12
+
+   Leave-one-assay-out estimable: 18 / 18
+
+   Minimum LOO df: 11
 
 Unused categorical levels were dropped and rebuilt for every subset.
 NumPy 2.3.5 on Python 3.12.16, SVD rank tolerance 1e-10; adding the case
@@ -122,7 +169,8 @@ Use the five source URLs and exact identities in the JSON receipt, in an
 appropriate source-review working directory:
 
 ```sh
-uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/cohort_source_manifest.py \
+uv run --project tools/hf-release --frozen --python 3.15.2 python \
+  scripts/cohort_source_manifest.py \
   --discovery-geo data/bronze/GSE97362.soft \
   --discovery-supplement data/bronze/mmc1.pdf \
   --discovery-workbook data/bronze/mmc2.xlsx \
@@ -140,7 +188,8 @@ Actual local validation: five focused synthetic regression tests passed;
 Ruff check/format and strict Pyright passed. Tests cover duplicate and
 ambiguous assay/label joins, source/IDAT mismatch, diagnosis-versus-collection
 age semantics, unsupported/formula cells, source pins, complete dispositions,
-private output, immutable input snapshots and non-overwrite. Coverage: 168/169 statements and 57/58
+private output, immutable input snapshots and non-overwrite. Coverage: 168/169
+statements and 57/58
 branch outcomes in unit tests; the CLI entrypoint was additionally exercised
 by the actual five-source replay. Actual Python and `pdftotext` versions,
 timings and code/source/output digests are in the JSON receipt.

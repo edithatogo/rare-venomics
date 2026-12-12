@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "panel_protocol": "panel-v2",
+  "reviewer": "/root/review_sources",
+  "decision": "accepted_received_main_source_and_actual_Strict",
+  "recorded_utc": "2026-12-11T12:23:46.282200+00:00",
+  "merged_main": "768335fe6474e935ce1ab3e185dafd4bc4c64a6f",
+  "parent_base": "9a2fdc8c91ea3e9e141748a4011129e5a47a37ea",
+  "accepted_PR_head": "5484fd48ece979bf425decff130896b88ad618ca",
+  "tree": "4af76b13a34fdd7ee2156f5b3e9eee28f01a5826",
+  "all_121_changed_blob_bytes_and_ids_verified": true,
+  "all_seven_PR188_paths_preserved": true,
+  "N1_freeze_and_30_code_evidence_bindings_exact": true,
+  "source_manifest_sha256": "14b337ebf4e2e3c37154d72543a2135805eccc051a8efe6c0d5c662e7d52fbb9",
+  "freeze_sha256": "24b6b45d3a0c50900d7d7f538e2466d37ce5129664a3458d262bdedf61f4c016",
+  "actual_main_Strict": {
+    "run": {
+      "id": 48780946121,
+      "head_sha": "768335fe6474e935ce1ab3e185dafd4bc4c64a6f",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "workflow_id": 426826710,
+      "path": ".github/workflows/ci.yml",
+      "run_attempt": 1,
+      "repository_id": 1467227964,
+      "head_repository_id": 1467227964
+    },
+    "artifact": {
+      "id": 16520916884,
+      "name": "strict-verification-768335fe6474e935ce1ab3e185dafd4bc4c64a6f",
+      "size_in_bytes": 306349,
+      "url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16520916884",
+      "archive_download_url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16520916884/zip",
+      "expired": false,
+      "created_at": "2026-12-11T12:22:13Z",
+      "expires_at": "2026-12-25T12:22:12Z",
+      "updated_at": "2026-12-11T12:22:13Z",
+      "digest": "sha256:1e3adb409794f061175ccad751ed98fa1bcb3a2696694baaf9210bf8bc1c214e",
+      "workflow_run": {
+        "id": 48780946121,
+        "repository_id": 1467227964,
+        "head_repository_id": 1467227964,
+        "head_branch": "main",
+        "head_sha": "768335fe6474e935ce1ab3e185dafd4bc4c64a6f"
+      }
+    },
+    "downloaded_bytes": 306349,
+    "downloaded_sha256": "1e3adb409794f061175ccad751ed98fa1bcb3a2696694baaf9210bf8bc1c214e",
+    "zip_CRC_passed": true,
+    "receipt_sha256": "970c61d6db7022db0bc2343bf7b7a4ad93533fd5f999936cff100a3f0e251318",
+    "checks_passed": 44,
+    "full_scope": true,
+    "failed_checks": [],
+    "not_applicable_checks": [],
+    "source_revision": "768335fe6474e935ce1ab3e185dafd4bc4c64a6f",
+    "coverage_base_revision": "9a2fdc8c91ea3e9e141748a4011129e5a47a37ea",
+    "dirty_paths": [],
+    "source_tree_sha256": "bc23fcce89f294e709d2bc5b74c5c6ed60074be3f7412a68c890ea9d564fb6ee",
+    "source_fingerprint_matches_independently_received_PR_tree": true,
+    "head_ref": "refs/heads/main",
+    "exact_app_checks": [
+      {
+        "name": "strict-verification",
+        "id": 149968899601,
+        "app_id": 15368,
+        "conclusion": "success",
+        "head_sha": "768335fe6474e935ce1ab3e185dafd4bc4c64a6f"
+      },
+      {
+        "name": "privacy-and-secrets",
+        "id": 149968900153,
+        "app_id": 15368,
+        "conclusion": "success",
+        "head_sha": "768335fe6474e935ce1ab3e185dafd4bc4c64a6f"
+      }
+    ],
+    "dependency_review": "Correctly skipped on the push event; the exact required PR dependency check passed before merge."
+  },
+  "boundary": "This is actual clean receiving-main Strict. It qualifies the accepted frozen source for its existing trusted-main consumer and publisher gates; it is not an actual consumer-result, N2 or publication receipt.",
+  "preserved_limits": "Initial failed native artifact, two scanner coverage gaps, source-specific scientific/rights/replication holds and separately classified SAST/Grype/formatting failures remain unchanged.",
+  "source_publication": {
+    "status": "pending_separate_observation",
+    "workflow_run": 48780946123,
+    "claimed_published": false
+  },
+  "VIT_results": {
+    "status": "separate_observation_owned_by_root_and_scientific_reviewer",
+    "workflow_run": 48780946213,
+    "effects_run_by_this_reviewer": false
+  },
+  "reviewer_actions": {
+    "shared_edits": false,
+    "public_comments": false,
+    "merge": false,
+    "publication": false,
+    "biological_effects": false
+  },
+  "supporting_receipts": [
+    {
+      "file": "receiving-217.json",
+      "sha256": "3198c9296653dccd66ce3ad740d2296f93c8a9c2be0941dd19ad212134a6afa9"
+    },
+    {
+      "file": "receiving-main-217-source.json",
+      "sha256": "c110e0c2f10bfb4211657b0d457cf0d3e29cff089ad0f599c2cd0dabd165ba1e"
+    },
+    {
+      "file": "pr217-assurance-disposition-review.json",
+      "sha256": "d757a056ca9eb01d111bd8c0dc5750e759a9067c80b2a2aa07a29212fd80a244"
+    }
+  ]
+}

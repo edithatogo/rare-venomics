@@ -1,0 +1,920 @@
+{
+  "schema_version": 2,
+  "date": "2026-12-12",
+  "timezone": "Australia/Brisbane",
+  "package": "WP-VENOMICS-EVIDENCE-04",
+  "reviewer": "independent receiving reviewer; not author of the reviewed T06 candidate",
+  "decision": {
+    "summary": "approve_source_qualification; no_new_response_analysis_admitted",
+    "source_qualification": "accepted",
+    "alternative_A": "not admitted for execution in this increment; incremental scientific value is not established",
+    "alternative_B": "held at measurement, QC, technical-model and independent N1 gates",
+    "scientific_admission": false,
+    "new_response_effects_computed": false,
+    "source_repairs_required": [],
+    "integrated_native_or_remote_receiving": "Not assessed by this review."
+  },
+  "subject_base_commit": "51d9249943a6aa2b147dfb59b64cbffe029e3177",
+  "exact_subjects": [
+    {
+      "path": "research/qualification/venomics-evidence-resolution-2026-12-12/t06/README.md",
+      "bytes": 10281,
+      "sha256": "c19770ad96f09f59db3650d7048b27a0afe5b5a0ea049a61d609723ee2d3029d"
+    },
+    {
+      "path": "research/qualification/venomics-evidence-resolution-2026-12-12/t06/acquisition.json",
+      "bytes": 16101,
+      "sha256": "2d0731e897a995b44db7564af4b6ae0e00486d4ada5f01482f2c60c20a1fb669"
+    },
+    {
+      "path": "research/qualification/venomics-evidence-resolution-2026-12-12/t06/prospective-protocol.md",
+      "bytes": 10169,
+      "sha256": "34e0423b0dd492ac418f40b7ef86ec8562e28c37fd70989530902d29be5b4923"
+    },
+    {
+      "path": "research/qualification/venomics-evidence-resolution-2026-12-12/t06/qualification.json",
+      "bytes": 21165,
+      "sha256": "13cd8032383e31599c50c937560805b6d4b0f8203fae5141e2ae861e83e1487b"
+    },
+    {
+      "path": "research/qualification/venomics-evidence-resolution-2026-12-12/t06/qualify.py",
+      "bytes": 18220,
+      "sha256": "635b8eaaa8e0f97f272491902cac189a80e1c6faa194adf1d5548c512c51178e"
+    },
+    {
+      "path": "research/qualification/venomics-evidence-resolution-2026-12-12/t06/searches.json",
+      "bytes": 38207,
+      "sha256": "dde8e6097c779cbb503098541943d79db9bcef7917de971e8dcb5652cde552ef"
+    },
+    {
+      "path": "research/qualification/venomics-evidence-resolution-2026-12-12/t06/sources.json",
+      "bytes": 9963,
+      "sha256": "c33c2fc8387656a3af5eadb3d59a08808803c8a105d14fe5fd4f3eb873dbd5b6"
+    }
+  ],
+  "actual_verification": {
+    "all_seven_subject_hashes_and_sizes_match_freeze": true,
+    "all_30_source_object_hashes_and_sizes_independently_verified": true,
+    "source_only_qualifier_replayed": true,
+    "qualifier_self_test_replayed": {
+      "positive_controls": 1,
+      "rejection_controls": 6,
+      "status": "passed"
+    },
+    "actual_replay_equals_qualification_json": true,
+    "actual_replay_sha256": "13cd8032383e31599c50c937560805b6d4b0f8203fae5141e2ae861e83e1487b",
+    "independent_implementation": "Separate SOFT field parser, CSV key joins, openpyxl source-array reader, ZIP/Git blob hashing, XML metadata parsing and Fraction Gaussian elimination; candidate numerical helpers were not used for the independent calculations.",
+    "independent_results": {
+      "status": "pass",
+      "author_code_executed": false,
+      "candidate_qualifier_replayed": true,
+      "source_objects_verified": 30,
+      "assays_joined_by_three_explicit_keys": 187,
+      "raw_mean_bases_per_read_counts": {
+        "75": 156,
+        "85": 31
+      },
+      "prefixes": 20,
+      "prefixes_homogeneous": 20,
+      "anonymous_read_count_comparison": {
+        "source_cells": 187,
+        "exact_intersection": 186,
+        "source_minus_archive_total": "1892855",
+        "individual_matches_inferred": false
+      },
+      "representative_xml_checks": [
+        {
+          "metadata_stratum": 75,
+          "base_count_per_spot": 75,
+          "single_layout": true
+        },
+        {
+          "metadata_stratum": 85,
+          "base_count_per_spot": 85,
+          "single_layout": true
+        }
+      ],
+      "independent_day7_design": {
+        "rows": 24,
+        "pairs": 12,
+        "prefixes": 6,
+        "columns": 18,
+        "nuisance_rank": 15,
+        "rank": 16,
+        "residual_df": 8,
+        "contrast_estimable": true
+      },
+      "independent_all_vap_design": {
+        "rows": 52,
+        "columns": 27,
+        "rank": 25,
+        "contrast_estimability": {
+          "8h": false,
+          "24h": false,
+          "D7": true
+        }
+      },
+      "independent_code_history": [
+        {
+          "commit": "5749d35a5fe191e3e3d4aaab0db37890d0a7b887",
+          "blob_count": 38,
+          "identical_archive_files": 38,
+          "changed_shared_paths": []
+        },
+        {
+          "commit": "6ea64989f6f24b86859d810322108510a0266ff9",
+          "blob_count": 38,
+          "identical_archive_files": 37,
+          "changed_shared_paths": [
+            "README.md"
+          ]
+        },
+        {
+          "commit": "898d782f69726291a9011c9d8f7dce28edb4dc77",
+          "blob_count": 38,
+          "identical_archive_files": 37,
+          "changed_shared_paths": [
+            "README.md"
+          ]
+        },
+        {
+          "commit": "254d7bd162c20f0daf15287a0f03ee690582b5b6",
+          "blob_count": 38,
+          "identical_archive_files": 37,
+          "changed_shared_paths": [
+            "README.md"
+          ]
+        },
+        {
+          "commit": "4e069b51b1afe2d825216adc05ff35f039e51693",
+          "blob_count": 1,
+          "identical_archive_files": 0,
+          "changed_shared_paths": [
+            "README.md"
+          ]
+        }
+      ],
+      "independent_tableau_metadata": {
+        "zip_members": 21,
+        "hyper_files": 1,
+        "worksheets": 37,
+        "metadata_only_rna_tokens": {
+          "RNA": 0,
+          "RIN": 0,
+          "GSM": 0,
+          "SRX": 0
+        },
+        "extract_rows_read": false
+      },
+      "actual_replay_sha256": "f8b84e4150fc21ed33aa37193a3ba0f061371c095b99245b0b10646f75a5ac93",
+      "source_assay_rows_exported": false,
+      "effects_computed": false
+    },
+    "literature_response_files_verified": 9,
+    "all_literature_response_hashes_match": true,
+    "literal_export_filename_found_in_public_code": false,
+    "downloaded_study_scripts_executed": false,
+    "raw_FASTQ_or_Hyper_extract_rows_read": false,
+    "new_effects_or_gene_change_values_computed": false,
+    "participant_or_assay_rows_exported": false,
+    "format_only_recheck": {
+      "kind": "independent_format_only_recheck",
+      "python_version": "3.15.2",
+      "ruff_version": "0.15.13",
+      "original_code": {
+        "bytes": 16767,
+        "sha256": "dbbd9616cd464107702a1551ea9bcbebb2c6b960b8af7db1c6e70f534fd0ce3c"
+      },
+      "current_code": {
+        "bytes": 18220,
+        "sha256": "635b8eaaa8e0f97f272491902cac189a80e1c6faa194adf1d5548c512c51178e"
+      },
+      "original_qualification": {
+        "bytes": 21165,
+        "sha256": "f8b84e4150fc21ed33aa37193a3ba0f061371c095b99245b0b10646f75a5ac93"
+      },
+      "current_qualification": {
+        "bytes": 21165,
+        "sha256": "13cd8032383e31599c50c937560805b6d4b0f8203fae5141e2ae861e83e1487b"
+      },
+      "AST_identical": true,
+      "changed_qualification_fields": [
+        "qualifier_sha256"
+      ],
+      "unchanged_other_five_candidate_files": true,
+      "source_replay_byte_identical_to_current_qualification": true,
+      "source_objects_reverified": 30,
+      "assays": 187,
+      "self_test": {
+        "positive": 1,
+        "rejections": 6,
+        "exit_code": 0
+      },
+      "isolated_lint_exit_code": 0,
+      "isolated_format_check_exit_code": 0,
+      "scientific_results_or_decision_changed": false,
+      "previous_v2_review_json": {
+        "bytes": 37214,
+        "sha256": "4c090c0a83314b8af70ee63905303ee49c4ffdb709d5f4e81ada45dd353bb385"
+      },
+      "previous_v2_review_markdown": {
+        "bytes": 8087,
+        "sha256": "100a943b6d96acd889052f8799ea29a08b21ccab98e2106c1c0ceba0d17b9a60"
+      }
+    },
+    "retained_independent_numerical_result_note": "The separate pre-format SOFT/CSV/openpyxl/rational-rank calculations remain retained with their original replay identity; unchanged AST and input identities support reuse. Current qualifier replay was independently repeated on Python 3.15.2."
+  },
+  "accepted_findings": [
+    "All 187 GEO assays join uniquely to ENA through explicit SRA experiment accessions, with independent BioSample and GSM library-name agreement. This establishes assay identity, not clinical eligibility or a new independent cohort.",
+    "Archive bases/read has two exact metadata strata: 156 assays at 75 and 31 at 85. All 20 filename-prefix families are homogeneous. Representative SINGLE-library XML and run base/spot counts corroborate the metadata ratios; actual FASTQ lengths were not inspected.",
+    "The anonymous published read array and linked archive read counts intersect in 186 of 187 entries. The published array total is 1,892,855 higher. This does not identify the unmatched assay or justify a row-order join.",
+    "The complete-pair VAP Day7 subset has 24 rows, 12 source-labelled people and 6 prefixes. Its 18-column design has nuisance rank 15, full rank 16 and 8 residual degrees of freedom. The Day7 functional is estimable despite redundant nuisance columns.",
+    "A separate full VAP design check has 52 rows, 27 columns and rank 25. The 8h and 24h contrasts remain nonestimable with person and author-prefix terms; Day7 remains estimable. Replacing prefixes with read-length strata would change the technical model.",
+    "All 38 archived files match the current public GitLab tree. The five-commit chain terminates in an initial README-only commit; the three earlier complete trees differ from the archive only in README. This is public-history evidence, not access to private or deleted objects.",
+    "The article-linked Tableau package contains 21 members, one Hyper extract and 37 worksheets. Independently inspecting datasource metadata, including a case-insensitive token check, establishes no RNA/RIN/GSM/SRX fields there. Extract rows remain uninspected; no blanket claim about all extract content is made.",
+    "The 188 script slots and 39-person demographic roster are code constructions. They do not override the 187 assays/38 people in deposited metadata. Published general sorting, staining and extraction exclusions do not supply an assay-level exclusion ledger."
+  ],
+  "novelty_review": {
+    "search_receipts": "Nine actual saved search responses were independently hash-checked. Search limits and same-study preprint overlap are appropriately stated.",
+    "fresh_primary_check": {
+      "url": "https://www.medrxiv.org/content/10.64898/2026.11.19.26368471v1",
+      "doi": "10.64898/2026.11.19.26368471",
+      "observed": "Indexed primary page and received official API agree on a 20 November 2026 preprint, nine wasp-allergic participants sampled at baseline, Day7 and six months, plus five controls; data on reasonable request. Direct page open failed, while primary search retrieval succeeded. No dataset was received or admitted."
+    },
+    "assessment": "The recent study is a competing biological design, not a reason to infer this matrix scale or claim replication. The supporting provenance/benchmark disposition is justified."
+  },
+  "scientific_admission": {
+    "source_audit": {
+      "decision": "accept",
+      "reason": "Explicit accession joins, technical-metadata discrepancies, source-code history and estimability resolve real provenance questions without biological effects."
+    },
+    "alternative_A": {
+      "decision": "do_not_execute_in_this_increment; scientific_value_not_established",
+      "technical_feasibility": "The proposed finite-file differences are mathematically definable. This is not an unavailable-computation, permission or infrastructure hold.",
+      "reason": "Gene-wise mean, median and sign counts in an unidentified source scale have no specified independently observed numerical target and do not resolve the export, measurement or technical-QC question. They would add an opaque change table rather than test an additional reproducibility claim. The completed source and design audit already supplies the useful result.",
+      "required_for_future_admission": "State a concrete additional validation target whose truth can be checked independently, with a justified interpretation in the source units and explicit artifact/disclosure scope, then freeze and review that narrow protocol before calculation. A stable source-file hash alone does not establish scientific value."
+    },
+    "alternative_B": {
+      "decision": "hold; not_admitted",
+      "minimum_unmet_measurement_gate": "Bind the matrix to an exact export, transformation, feature mapping and relevant precision weights, or prospectively qualify a new raw-read measurement pipeline. Current code history and source panels do not establish this binding.",
+      "additional_required_gates": [
+        "Assay-linked eligibility/QC or a defensible source-supported all-assay acceptance contract, including a disposition for sorting/staining exclusions and the 75/85 metadata discrepancy.",
+        "A justified technical model and stated available-assay target; an inferred physical batch ledger is not acceptable.",
+        "Exact post-QC estimability and full feature-family/model/multiplicity specification.",
+        "Independent N1 acceptance with current novelty review before any effect calculation."
+      ],
+      "scope_limit": "An estimable longitudinal coefficient would still not identify treatment causality, efficacy or a general clinical prediction model."
+    }
+  },
+  "strongest_alternative": {
+    "claim": "Because Day7 is estimable and almost every anonymous read count matches, the processed expression values could be accepted as a biological response matrix.",
+    "test": "Check what each new source actually binds: exact assay IDs and depth, public code identities, anonymous-array multiset and model rank.",
+    "disposition": "Rejected. None binds the observed expression workbook to a particular normalization/export or supplies the missing assay-linked QC and physical technical interpretation. The one unmatched read value also prevents claiming exact array equivalence."
+  },
+  "repairs_required_before_source_acceptance": [],
+  "author_files_modified": false,
+  "remote_mutations": false,
+  "limitations": [
+    "This review verifies the received original bytes; it does not claim fresh independent redownload of every source or raw sequencing data.",
+    "Prior full workbook source qualification is reused through its immutable received identity. No new inspection of all 3.5 million expression cells or biological effects was performed.",
+    "Source registration and scientifically meaningful inference remain separate. Local and central integration gates belong to the root receiving process.",
+    "One actual independent reviewer covered the relevant role perspectives; no separately executed reviewer per discipline is claimed. The v2 amendment records existing work and does not add new experiments."
+  ],
+  "review_id": "venomics-evidence-resolution-2026-12-12-t06-independent-v2",
+  "candidate_revision": {
+    "base": "51d9249943a6aa2b147dfb59b64cbffe029e3177",
+    "scope": "Exact seven-file T06 candidate after formatting; integrated native/remote receiving remains separate.",
+    "files": {
+      "README.md": {
+        "bytes": 10281,
+        "sha256": "c19770ad96f09f59db3650d7048b27a0afe5b5a0ea049a61d609723ee2d3029d"
+      },
+      "acquisition.json": {
+        "bytes": 16101,
+        "sha256": "2d0731e897a995b44db7564af4b6ae0e00486d4ada5f01482f2c60c20a1fb669"
+      },
+      "prospective-protocol.md": {
+        "bytes": 10169,
+        "sha256": "34e0423b0dd492ac418f40b7ef86ec8562e28c37fd70989530902d29be5b4923"
+      },
+      "qualification.json": {
+        "bytes": 21165,
+        "sha256": "13cd8032383e31599c50c937560805b6d4b0f8203fae5141e2ae861e83e1487b"
+      },
+      "qualify.py": {
+        "bytes": 18220,
+        "sha256": "635b8eaaa8e0f97f272491902cac189a80e1c6faa194adf1d5548c512c51178e"
+      },
+      "searches.json": {
+        "bytes": 38207,
+        "sha256": "dde8e6097c779cbb503098541943d79db9bcef7917de971e8dcb5652cde552ef"
+      },
+      "sources.json": {
+        "bytes": 9963,
+        "sha256": "c33c2fc8387656a3af5eadb3d59a08808803c8a105d14fe5fd4f3eb873dbd5b6"
+      }
+    }
+  },
+  "scope": {
+    "source_qualification": "GSE240503 explicit assay joins, archive depth/read-length metadata, public code history, anonymous source-array agreement, public workbook metadata and exact complete-pair design.",
+    "prospective_analysis": "N0 assessment and admission review of finite-file Alternative A and conditional biological Alternative B; neither is executed or frozen.",
+    "excluded": "No raw-read processing, study-script execution, Hyper extract rows, inferred participant links, effects, significance tests or public participant-level outputs."
+  },
+  "execution_mode": "Actual separate reviewer agent context; one independent reviewer covers the relevant roles. No simulated independent reviewers or separate disciplinary agents are claimed.",
+  "reviewers": [
+    {
+      "id": "/root/venom_scope",
+      "roles": [
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "model": "GPT-6 Astra Pro as described by the session; exact model build not exposed.",
+      "independence": "Did not author the T06 source candidate. Authored the separate Bothrops contribution and earlier independent T06 receiving review; original study code was read as inert evidence.",
+      "role_execution_limit": "One reviewer performed the listed disciplinary checks in one separate context, not five separately executed reviewers."
+    }
+  ],
+  "findings": [
+    {
+      "id": "T06-F01",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Exact candidate, source and replay binding",
+      "evidence": [
+        "E01",
+        "E02",
+        "E03"
+      ],
+      "observation": "Seven subject identities and 30 source identities match; the actual replay equals the frozen qualification.",
+      "interpretation": "The source-qualification result is reproducible on the observed input family; biological admission is separate.",
+      "recommended_action": "Accept the source qualification and retain exact identities.",
+      "status": "resolved"
+    },
+    {
+      "id": "T06-F02",
+      "role_id": "R02",
+      "severity": "observation",
+      "claim_or_check": "Explicit deposited assay and person/visit structure",
+      "evidence": [
+        "E02",
+        "E04"
+      ],
+      "observation": "Independent SOFT/CSV parsing finds 187 unique agreeing experiment, BioSample and GSM keys, with one deposited person/visit record per assay.",
+      "interpretation": "Archive metadata may be joined to the deposited assays; this does not establish eligibility or an independent participant cohort.",
+      "recommended_action": "Accept the explicit assay join; retain participant-level working records outside public outputs.",
+      "status": "resolved"
+    },
+    {
+      "id": "T06-F03",
+      "role_id": "R03",
+      "severity": "major",
+      "claim_or_check": "Assay-linked technical metadata versus biological QC",
+      "evidence": [
+        "E02",
+        "E04"
+      ],
+      "observation": "156 archive means are 75 and 31 are 85; all 20 prefixes are homogeneous. Representative XML corroborates the metadata ratios.",
+      "interpretation": "Read depth and archive mean length are now linked, but the physical technical factors, quality metrics and eligibility ledger remain incomplete.",
+      "recommended_action": "Keep biological response admission conditional on a justified QC and technical model.",
+      "status": "held"
+    },
+    {
+      "id": "T06-F04",
+      "role_id": "R03",
+      "severity": "minor",
+      "claim_or_check": "Anonymous published read-array correspondence",
+      "evidence": [
+        "E04"
+      ],
+      "observation": "The exact multiset intersection is 186 of 187; the published total exceeds the archive total by 1,892,855.",
+      "interpretation": "Neither exact equality nor assay-level array alignment is established.",
+      "recommended_action": "Retain the discrepancy and do not infer row order, the unmatched assay or a correction.",
+      "status": "held"
+    },
+    {
+      "id": "T06-F05",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Day7 exact estimability and earlier contrasts",
+      "evidence": [
+        "E03",
+        "E04"
+      ],
+      "observation": "Separate Fraction elimination confirms 24 rows, 12 pairs, 18 columns, rank 16 and 8 residual degrees of freedom. Day7 is estimable; 8h and 24h in the full VAP design remain nonestimable.",
+      "interpretation": "The prospective Day7 linear functional is identifiable under the stated source-prefix design; this is not a measurement or QC acceptance.",
+      "recommended_action": "Accept the design calculation only; recompute after any future eligibility or model change.",
+      "status": "resolved"
+    },
+    {
+      "id": "T06-F06",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Public code-history binding and public workbook scope",
+      "evidence": [
+        "E02",
+        "E04"
+      ],
+      "observation": "Five commits form the observed complete public chain; 38 archive files match current blobs. Tableau metadata has 21 members, one extract and 37 worksheets without the checked RNA tokens.",
+      "interpretation": "This bounds the public code and metadata recovery; private history and extract rows remain outside the observation.",
+      "recommended_action": "Accept the bounded public-history and metadata conclusions without claiming a recovered expression export.",
+      "status": "resolved"
+    },
+    {
+      "id": "T06-F07",
+      "role_id": "R05",
+      "severity": "blocking",
+      "claim_or_check": "Processed matrix measurement/export identity for biological Alternative B",
+      "evidence": [
+        "E02",
+        "E04",
+        "E05"
+      ],
+      "observation": "No exact deposited-workbook export binding was established by the archived code; the available workspace, transformation/feature mapping and applicable weights remain unbound.",
+      "interpretation": "The minimum biological-analysis measurement contract is not met. This finding blocks that claim, not the source-qualification increment.",
+      "recommended_action": "Require an exact measurement/export contract or a prospectively qualified new raw-derived route before biological inference.",
+      "status": "held"
+    },
+    {
+      "id": "T06-F08",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Scientific value of finite-file Alternative A",
+      "evidence": [
+        "E01",
+        "E04"
+      ],
+      "observation": "Opaque per-gene differences are computable, but the proposal provides no independently observed numerical validation target and does not resolve the export or technical-QC question.",
+      "interpretation": "The completed source/design audit already supplies the useful reproducibility result; an additional opaque change table has no established incremental value.",
+      "recommended_action": "Retain Alternative A without execution. A future proposal needs a concrete independently checkable target and justified source-unit interpretation.",
+      "status": "held"
+    },
+    {
+      "id": "T06-F09",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Current N0 evidence and output scope",
+      "evidence": [
+        "E05",
+        "E06"
+      ],
+      "observation": "All nine saved search responses match hashes; the current primary preprint/API confirms a related Day7 design with data available on request. No replication data or participant-level outputs were admitted.",
+      "interpretation": "A supporting provenance/benchmark contribution is justified; biological novelty or replication is not established by these sources.",
+      "recommended_action": "Accept the scoped N0 disposition, retaining source, privacy and scientific-admission limits.",
+      "status": "resolved"
+    }
+  ],
+  "evidence": {
+    "E01": {
+      "kind": "frozen_subjects",
+      "files": [
+        {
+          "path": "research/qualification/venomics-evidence-resolution-2026-12-12/t06/README.md",
+          "bytes": 10281,
+          "sha256": "c19770ad96f09f59db3650d7048b27a0afe5b5a0ea049a61d609723ee2d3029d"
+        },
+        {
+          "path": "research/qualification/venomics-evidence-resolution-2026-12-12/t06/acquisition.json",
+          "bytes": 16101,
+          "sha256": "2d0731e897a995b44db7564af4b6ae0e00486d4ada5f01482f2c60c20a1fb669"
+        },
+        {
+          "path": "research/qualification/venomics-evidence-resolution-2026-12-12/t06/prospective-protocol.md",
+          "bytes": 10169,
+          "sha256": "34e0423b0dd492ac418f40b7ef86ec8562e28c37fd70989530902d29be5b4923"
+        },
+        {
+          "path": "research/qualification/venomics-evidence-resolution-2026-12-12/t06/qualification.json",
+          "bytes": 21165,
+          "sha256": "13cd8032383e31599c50c937560805b6d4b0f8203fae5141e2ae861e83e1487b"
+        },
+        {
+          "path": "research/qualification/venomics-evidence-resolution-2026-12-12/t06/qualify.py",
+          "bytes": 18220,
+          "sha256": "635b8eaaa8e0f97f272491902cac189a80e1c6faa194adf1d5548c512c51178e"
+        },
+        {
+          "path": "research/qualification/venomics-evidence-resolution-2026-12-12/t06/searches.json",
+          "bytes": 38207,
+          "sha256": "dde8e6097c779cbb503098541943d79db9bcef7917de971e8dcb5652cde552ef"
+        },
+        {
+          "path": "research/qualification/venomics-evidence-resolution-2026-12-12/t06/sources.json",
+          "bytes": 9963,
+          "sha256": "c33c2fc8387656a3af5eadb3d59a08808803c8a105d14fe5fd4f3eb873dbd5b6"
+        }
+      ],
+      "protocol": "research/qualification/venomics-evidence-resolution-2026-12-12/t06/prospective-protocol.md"
+    },
+    "E02": {
+      "kind": "original_source_register",
+      "path": "research/qualification/venomics-evidence-resolution-2026-12-12/t06/sources.json",
+      "sha256": "c33c2fc8387656a3af5eadb3d59a08808803c8a105d14fe5fd4f3eb873dbd5b6",
+      "objects_verified": 30,
+      "source_locations": "Exact public original URLs in the source register; original bytes retained outside Git."
+    },
+    "E03": {
+      "kind": "actual_source_replay",
+      "output": {
+        "governed_locator": "t06 source workspace / independent-qualification-after-format.json",
+        "bytes": 21165,
+        "sha256": "13cd8032383e31599c50c937560805b6d4b0f8203fae5141e2ae861e83e1487b"
+      },
+      "commands": [
+        "uv run --project tools/hf-release --frozen --python 3.15.2 python research/qualification/venomics-evidence-resolution-2026-12-12/t06/qualify.py --self-test",
+        "uv run --project tools/hf-release --frozen --python 3.15.2 python research/qualification/venomics-evidence-resolution-2026-12-12/t06/qualify.py --repo-root . --source-root <t06-source-workspace> --output <t06-source-workspace>/independent-qualification-after-format.json"
+      ],
+      "command_path_note": "Source-workspace tokens replace the actual private scratch prefix in the recorded command; exit codes were 0.",
+      "runtime": {
+        "python": "3.15.2",
+        "environment": "Existing tools/hf-release frozen uv project; no dependency change."
+      },
+      "positive_control_count": 1,
+      "rejected_control_count": 6,
+      "received_helper": {
+        "path": "research/qualification/venomics-source-followthrough-2026-12-12/t06/qualify.py",
+        "sha256": "ef675baf4fc4e7911b3cecb0a143484ffcfc2100f0cb56d12d0f5574ec64292b"
+      },
+      "original_output": {
+        "governed_locator": "t06 source workspace / independent-qualification-replay.json",
+        "bytes": 21165,
+        "sha256": "f8b84e4150fc21ed33aa37193a3ba0f061371c095b99245b0b10646f75a5ac93"
+      },
+      "original_commands": [
+        "python research/qualification/venomics-evidence-resolution-2026-12-12/t06/qualify.py --self-test",
+        "python research/qualification/venomics-evidence-resolution-2026-12-12/t06/qualify.py --repo-root . --source-root <t06-source-workspace> --output <t06-source-workspace>/independent-qualification-replay.json"
+      ],
+      "original_runtime": {
+        "python": "3.12.16",
+        "reference_workbook_reader": "openpyxl 3.1.5 already installed; no new dependency"
+      }
+    },
+    "E04": {
+      "kind": "independent_recomputation",
+      "source_workspace_files": {
+        "independent_source_check.py": {
+          "bytes": 8536,
+          "sha256": "a0424763379abeae3891baf948bb0aa75f37b2c8e3019ba8330686038d44c97d"
+        },
+        "independent-source-check-results.json": {
+          "bytes": 2492,
+          "sha256": "e565402f7cb3f03c4b372ac18e1382222cca3b612e4d9840ea2a689de66efb6e"
+        }
+      },
+      "method": "Separate SOFT field parser, CSV key joins, openpyxl source-array reader, ZIP/Git blob hashing, XML metadata parsing and Fraction Gaussian elimination; candidate numerical helpers were not used for the independent calculations.",
+      "results": {
+        "status": "pass",
+        "author_code_executed": false,
+        "candidate_qualifier_replayed": true,
+        "source_objects_verified": 30,
+        "assays_joined_by_three_explicit_keys": 187,
+        "raw_mean_bases_per_read_counts": {
+          "75": 156,
+          "85": 31
+        },
+        "prefixes": 20,
+        "prefixes_homogeneous": 20,
+        "anonymous_read_count_comparison": {
+          "source_cells": 187,
+          "exact_intersection": 186,
+          "source_minus_archive_total": "1892855",
+          "individual_matches_inferred": false
+        },
+        "representative_xml_checks": [
+          {
+            "metadata_stratum": 75,
+            "base_count_per_spot": 75,
+            "single_layout": true
+          },
+          {
+            "metadata_stratum": 85,
+            "base_count_per_spot": 85,
+            "single_layout": true
+          }
+        ],
+        "independent_day7_design": {
+          "rows": 24,
+          "pairs": 12,
+          "prefixes": 6,
+          "columns": 18,
+          "nuisance_rank": 15,
+          "rank": 16,
+          "residual_df": 8,
+          "contrast_estimable": true
+        },
+        "independent_all_vap_design": {
+          "rows": 52,
+          "columns": 27,
+          "rank": 25,
+          "contrast_estimability": {
+            "8h": false,
+            "24h": false,
+            "D7": true
+          }
+        },
+        "independent_code_history": [
+          {
+            "commit": "5749d35a5fe191e3e3d4aaab0db37890d0a7b887",
+            "blob_count": 38,
+            "identical_archive_files": 38,
+            "changed_shared_paths": []
+          },
+          {
+            "commit": "6ea64989f6f24b86859d810322108510a0266ff9",
+            "blob_count": 38,
+            "identical_archive_files": 37,
+            "changed_shared_paths": [
+              "README.md"
+            ]
+          },
+          {
+            "commit": "898d782f69726291a9011c9d8f7dce28edb4dc77",
+            "blob_count": 38,
+            "identical_archive_files": 37,
+            "changed_shared_paths": [
+              "README.md"
+            ]
+          },
+          {
+            "commit": "254d7bd162c20f0daf15287a0f03ee690582b5b6",
+            "blob_count": 38,
+            "identical_archive_files": 37,
+            "changed_shared_paths": [
+              "README.md"
+            ]
+          },
+          {
+            "commit": "4e069b51b1afe2d825216adc05ff35f039e51693",
+            "blob_count": 1,
+            "identical_archive_files": 0,
+            "changed_shared_paths": [
+              "README.md"
+            ]
+          }
+        ],
+        "independent_tableau_metadata": {
+          "zip_members": 21,
+          "hyper_files": 1,
+          "worksheets": 37,
+          "metadata_only_rna_tokens": {
+            "RNA": 0,
+            "RIN": 0,
+            "GSM": 0,
+            "SRX": 0
+          },
+          "extract_rows_read": false
+        },
+        "actual_replay_sha256": "f8b84e4150fc21ed33aa37193a3ba0f061371c095b99245b0b10646f75a5ac93",
+        "source_assay_rows_exported": false,
+        "effects_computed": false
+      }
+    },
+    "E05": {
+      "kind": "search_and_export_checks",
+      "search_receipt": "research/qualification/venomics-evidence-resolution-2026-12-12/t06/searches.json",
+      "sha256": "dde8e6097c779cbb503098541943d79db9bcef7917de971e8dcb5652cde552ef",
+      "retained_private_check": {
+        "name": "independent-search-check-results.json",
+        "bytes": 2680,
+        "sha256": "7290196def659dc0789e1a67559290dcfb4264e6673d8ca3e7f4c02bb10841ed"
+      },
+      "search_responses_verified": 9,
+      "exact_GEO_filename_export_found": false
+    },
+    "E06": {
+      "kind": "independent_current_primary_source_check",
+      "url": "https://www.medrxiv.org/content/10.64898/2026.11.19.26368471v1",
+      "date": "2026-12-12",
+      "scope": "Primary indexed page and received official API; direct page opening failed. No raw full-text redownload or replication-data acquisition claimed."
+    },
+    "E07": {
+      "kind": "independent_format_recheck",
+      "governed_locator": "t06 source workspace / independent-format-recheck.json",
+      "bytes": 1366,
+      "sha256": "9c1b526af09513cb17aeac58a1d4e81d4d606564e1ac4f74bfa43733348126d9",
+      "observations": {
+        "kind": "independent_format_only_recheck",
+        "python_version": "3.15.2",
+        "ruff_version": "0.15.13",
+        "original_code": {
+          "bytes": 16767,
+          "sha256": "dbbd9616cd464107702a1551ea9bcbebb2c6b960b8af7db1c6e70f534fd0ce3c"
+        },
+        "current_code": {
+          "bytes": 18220,
+          "sha256": "635b8eaaa8e0f97f272491902cac189a80e1c6faa194adf1d5548c512c51178e"
+        },
+        "original_qualification": {
+          "bytes": 21165,
+          "sha256": "f8b84e4150fc21ed33aa37193a3ba0f061371c095b99245b0b10646f75a5ac93"
+        },
+        "current_qualification": {
+          "bytes": 21165,
+          "sha256": "13cd8032383e31599c50c937560805b6d4b0f8203fae5141e2ae861e83e1487b"
+        },
+        "AST_identical": true,
+        "changed_qualification_fields": [
+          "qualifier_sha256"
+        ],
+        "unchanged_other_five_candidate_files": true,
+        "source_replay_byte_identical_to_current_qualification": true,
+        "source_objects_reverified": 30,
+        "assays": 187,
+        "self_test": {
+          "positive": 1,
+          "rejections": 6,
+          "exit_code": 0
+        },
+        "isolated_lint_exit_code": 0,
+        "isolated_format_check_exit_code": 0,
+        "scientific_results_or_decision_changed": false,
+        "previous_v2_review_json": {
+          "bytes": 37214,
+          "sha256": "4c090c0a83314b8af70ee63905303ee49c4ffdb709d5f4e81ada45dd353bb385"
+        },
+        "previous_v2_review_markdown": {
+          "bytes": 8087,
+          "sha256": "100a943b6d96acd889052f8799ea29a08b21ccab98e2106c1c0ceba0d17b9a60"
+        }
+      }
+    }
+  },
+  "adversarial_findings": [
+    {
+      "id": "T06-A01",
+      "role_id": "R03",
+      "claim_or_check": "Near-complete read-array overlap validates the expression matrix",
+      "actual_challenge": "Independently compared all anonymous read values as a multiset and checked what the three accession keys bind.",
+      "observation": "One mismatch remains; keys bind assay metadata, not the expression scale or anonymous-array order.",
+      "status": "resolved",
+      "decision_impact": "Reject that route to biological admission."
+    },
+    {
+      "id": "T06-A02",
+      "role_id": "R04",
+      "claim_or_check": "Day7 estimability or fewer read-length covariates permit biological response inference",
+      "actual_challenge": "Computed exact rank and contrast membership with person and all author-prefix terms, including the full early-time design.",
+      "observation": "Day7 is estimable; 8h and 24h remain aliased. No physical meaning for reduced technical covariates was established.",
+      "status": "resolved",
+      "decision_impact": "Accept the algebra while retaining measurement/QC holds; do not change technical terms merely to obtain estimability."
+    },
+    {
+      "id": "T06-A03",
+      "role_id": "R05",
+      "claim_or_check": "Public repository history must contain the missing export",
+      "actual_challenge": "Independently reconstructed Git blob identities and all five returned trees, then inspected inert source for exact workbook export naming.",
+      "observation": "All source code is bound, but the observed public history supplies no exact expression-workbook export contract.",
+      "status": "resolved",
+      "decision_impact": "Source-code recovery is complete within its stated public scope; biological measurement gate remains held."
+    },
+    {
+      "id": "T06-A04",
+      "role_id": "R06",
+      "claim_or_check": "Arithmetic over every source gene is sufficient reason to run Alternative A",
+      "actual_challenge": "Compared its proposed outputs to the stated source/export question, completed audit and absence of an independent numerical target.",
+      "observation": "No additional independently checkable reproducibility claim is specified.",
+      "status": "held",
+      "decision_impact": "Retain the proposal without effects; this is a scientific-value decision rather than a technical blocker."
+    }
+  ],
+  "strongest_alternative_explanation": {
+    "claim": "Because Day7 is estimable and almost every anonymous read count matches, the processed expression values could be accepted as a biological response matrix.",
+    "test": "Check what each new source actually binds: exact assay IDs and depth, public code identities, anonymous-array multiset and model rank.",
+    "disposition": "Rejected. None binds the observed expression workbook to a particular normalization/export or supplies the missing assay-linked QC and physical technical interpretation. The one unmatched read value also prevents claiming exact array equivalence."
+  },
+  "attempted_falsification": [
+    {
+      "execution": "actual",
+      "test": "Malformed explicit-key and archive-count controls",
+      "observed": "One positive and six rejection controls reproduced; duplicate keys, incompatible key sets, disagreeing BioSample/GSM, zero depth and nonintegral changed mean rejected.",
+      "evidence": [
+        "E03"
+      ]
+    },
+    {
+      "execution": "actual",
+      "test": "Independent accession join and anonymous-array equality",
+      "observed": "187 explicit joins succeed;186/187 multiset equality rejects the stronger exact-array claim.",
+      "evidence": [
+        "E04"
+      ]
+    },
+    {
+      "execution": "actual",
+      "test": "Independent exact nuisance/contrast rank calculation",
+      "observed": "Day7 rank16/18 and estimability confirmed; early-time contrasts remain nonestimable.",
+      "evidence": [
+        "E04"
+      ]
+    },
+    {
+      "execution": "actual",
+      "test": "Historical source-code and hidden-export alternative",
+      "observed": "Bounded public five-commit chain is fully accounted for; the missing measurement export remains unbound.",
+      "evidence": [
+        "E04",
+        "E05"
+      ]
+    },
+    {
+      "execution": "actual reasoning review, no outcome execution",
+      "test": "Incremental scientific value of opaque source-unit summaries",
+      "observed": "The proposed table has no independently checkable new target and does not resolve a scientific hold.",
+      "evidence": [
+        "E01",
+        "E04"
+      ]
+    },
+    {
+      "execution": "unexecuted",
+      "test": "Raw-read reprocessing, actual FASTQ length/quality inspection and Hyper extract contents",
+      "reason": "Outside this source review and not represented as completed evidence."
+    }
+  ],
+  "decision_impact": {
+    "source_increment": "Accepted on actual independent evidence.",
+    "alternative_A": "Not selected for execution because additional scientific value is unestablished.",
+    "alternative_B": "Held at claim-specific mandatory measurement/QC/N1 gates.",
+    "schema_amendment": "Metadata representation corrected; no observation, source run, scientific decision or author file changed.",
+    "format_amendment": "Formatting only: AST and source results unchanged; exact current subjects and actual replay identities updated. Scientific decisions are unchanged."
+  },
+  "schema_amendment": {
+    "reason": "Parent receiving review required the repository v2 fields and structured role findings.",
+    "contract_path": "research/contracts/agentic-panel-review-v2.json",
+    "contract_sha256": "1802ed1efc41e45e1caf9cb95e3b4dd74aee905a3a7b3a610a8478c930abfe53",
+    "original_review_json": {
+      "private_retained_name": "review-history/t06-independent.before-v2.json",
+      "bytes": 12595,
+      "sha256": "d03de971ed17d47c4dff9b31004b500ef1dee4bc2e1c7085b45b0673e28afe9d"
+    },
+    "original_review_markdown": {
+      "private_retained_name": "review-history/t06-independent.before-v2.md",
+      "bytes": 7305,
+      "sha256": "32a47e30167393b5cd70f74895ba93ca53a1e47a31f17c764a200ae373bd0a8a"
+    },
+    "source_reruns_for_schema_amendment": false,
+    "scientific_decision_changed": false
+  },
+  "reviewer_execution_history": [
+    {
+      "stage": "initial_independent_review",
+      "json_sha256": "d03de971ed17d47c4dff9b31004b500ef1dee4bc2e1c7085b45b0673e28afe9d",
+      "markdown_sha256": "32a47e30167393b5cd70f74895ba93ca53a1e47a31f17c764a200ae373bd0a8a",
+      "decision": "approve_source_qualification; no_new_response_analysis_admitted"
+    },
+    {
+      "stage": "schema_v2_amendment",
+      "source_reruns": false,
+      "semantic_decision_change": false
+    },
+    {
+      "stage": "independent_format_only_recheck",
+      "previous_v2_review_sha256": "4c090c0a83314b8af70ee63905303ee49c4ffdb709d5f4e81ada45dd353bb385",
+      "previous_v2_markdown_sha256": "100a943b6d96acd889052f8799ea29a08b21ccab98e2106c1c0ceba0d17b9a60",
+      "changed_subject_files": [
+        "qualification.json",
+        "qualify.py"
+      ],
+      "source_acquisition_repeated": false,
+      "qualifier_replay_and_controls_repeated": true,
+      "semantic_decision_change": false
+    }
+  ],
+  "previous_candidate_revisions": [
+    {
+      "base": "51d9249943a6aa2b147dfb59b64cbffe029e3177",
+      "scope": "Exact seven-file T06 author candidate; integrated receiving tree and any subsequent formatting repair require their own bounded identity refresh.",
+      "files": {
+        "README.md": {
+          "bytes": 10281,
+          "sha256": "c19770ad96f09f59db3650d7048b27a0afe5b5a0ea049a61d609723ee2d3029d"
+        },
+        "acquisition.json": {
+          "bytes": 16101,
+          "sha256": "2d0731e897a995b44db7564af4b6ae0e00486d4ada5f01482f2c60c20a1fb669"
+        },
+        "prospective-protocol.md": {
+          "bytes": 10169,
+          "sha256": "34e0423b0dd492ac418f40b7ef86ec8562e28c37fd70989530902d29be5b4923"
+        },
+        "qualification.json": {
+          "bytes": 21165,
+          "sha256": "f8b84e4150fc21ed33aa37193a3ba0f061371c095b99245b0b10646f75a5ac93"
+        },
+        "qualify.py": {
+          "bytes": 16767,
+          "sha256": "dbbd9616cd464107702a1551ea9bcbebb2c6b960b8af7db1c6e70f534fd0ce3c"
+        },
+        "searches.json": {
+          "bytes": 38207,
+          "sha256": "dde8e6097c779cbb503098541943d79db9bcef7917de971e8dcb5652cde552ef"
+        },
+        "sources.json": {
+          "bytes": 9963,
+          "sha256": "c33c2fc8387656a3af5eadb3d59a08808803c8a105d14fe5fd4f3eb873dbd5b6"
+        }
+      }
+    }
+  ]
+}

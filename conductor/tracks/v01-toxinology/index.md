@@ -1,12 +1,76 @@
 # V01: Toxinology — incremental clinical information and evidence reconciliation
 
-**Status:** in progress for public bibliographic/source metadata and aggregate benchmark; clinical event-level bytes, annotation benchmark, scientific admission and analyses remain held. Owner direction 25 November 2026. Tracking [issue #30](https://github.com/edithatogo/rare-omics-atlas/issues/30).
+**Status:** the selected 116-patient relative-admission analysis, separate
+Australian published-table audit and one linked 14-pair Bothrops pilot have
+executed and reached immutable publication. Their
+[complete first results](../../../research/releases/2026-12-11-venomics-first-results/N2.md)
+retain their original finite-source scope. The broader clinical stream remains
+open. Original October 2017 eAtlas workbook bytes, person/event linkage,
+narrative annotation and additional analyses remain separate unresolved work.
+Tracking
+[issue #30](https://github.com/edithatogo/rare-omics-atlas/issues/30).
 
 - [Specification](spec.md)
 - [Bounded execution plan](plan.md)
 - [Source and opportunity register](sources.md)
 - [Acquisition, dependency and release record](acquisition.md)
+-
+  [Actual AIHW source and aggregate projection review](../../../research/qualification/v01-aihw-source-rights-projection-review-2026-12-10.json)
+  — original acquired and privately preserved; the reviewed table-only release
+  was published under PR #194 and remains verified in
+  [PR #200 receiving](../../../research/qualification/pr200-main-publication-independent-receiving-2026-12-10.json)
+  .
+  The unchanged logo-bearing workbook is not publicly mirrored.
+-
+  [Expanded eAtlas archive acquisition](../../../research/qualification/v01-eatlas-expanded-acquisition-aggregate.json)
+  — exact archive and metadata received; the acquisition-only cutoff is
+  retained.
+-
+  [Subsequent structural and source-version receiving](../../../research/qualification/v01-eatlas-event-source-2026-12-10.json)
+  — 1,081 expanded CSV records/51 fields and 265 historical-service records/48
+  fields, with 265 shared identifiers and 816 expanded-only identifiers. These
+  are source records, not independent people/events; original October 2017
+  workbook bytes
+  and clinical-unit QC remain unresolved.
 - [Project tracks](../../tracks.md)
 - [Shared workflow](../../workflow.md)
 
-Initial application: Irukandji syndrome. Preserve rare-disease work and cross-stream [T06](../t06-toxin/index.md). Shared tools are used only for applicable contracts; separate datasets, methods, governance and publication decisions. V01 machine-readable milestones are appended in the shared dependency registry; no rare-disease milestone changed.
+Initial application: Irukandji syndrome. Preserve rare-disease work and
+cross-stream [T06](../t06-toxin/index.md). Shared tools are used only for
+applicable contracts; separate datasets, methods, governance and publication
+decisions. V01 machine-readable milestones are appended in the shared dependency
+registry; no rare-disease milestone changed.
+
+## Independent source acquisition — 11 December 2026
+
+The
+[integrated V01/V02/T06 source package](../../../research/qualification/venomics-source-expansion-2026-12-11/README.md)
+records selected actual originals, specific remaining access needs and separate
+aggregate/event admission.
+
+The [source-curation follow-up](../../../research/qualification/venomics-curation-2026-12-11/v01/README.md)
+adds independently reproduced private structural timing QC, source-version
+limitations and the administrative-unit/selector addendum for interpreting the
+Australian first results. It publishes no event rows and changes no frozen N1.
+
+## Source-unit follow-through, 12 December 2026
+
+The original NESP report defines mixed sting/specimen record grain and an
+author-reported duplicate procedure, with 1,268 public records. It does not
+establish a unique-person roster or a mapping to the distinct 265-record and
+1,081-record service snapshots. Historical workbook and independent event/unit
+mapping remain required. The source-linked report and bounded qualification are
+recorded in [the follow-through](../../../research/qualification/venomics-source-followthrough-2026-12-12/v01/README.md).
+Existing received clinical and aggregate results retain their separate scope.
+
+## Original published extract recovered, 12 December 2026
+
+The [historical-source recovery](../../../research/qualification/venomics-evidence-resolution-2026-12-12/v01/README.md)
+locates the actual official October 2017 archive. Its README documents the
+original Excel-to-CSV conversion. All 265 CSV keys equal the historical service
+keys and occur in the 1,081-record expanded extract, with exact selected
+category/year/month agreement. Three CSIRO occurrence versions preserve the
+same expanded source-key set. These are multiple representations of overlapping
+records, not additional independent cohorts. Original XLSX bytes and an
+adjudicated event/person crosswalk remain unavailable. No clinical narratives
+or individual date/location fields are processed by this increment.

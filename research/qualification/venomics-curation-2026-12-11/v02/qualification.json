@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "status": "source-preservation-and-unit-curation-only",
+  "study_context_id": "bothrops-amazonas2018-reference5",
+  "pride_accession": "PXD043541",
+  "source_paper_doi": "10.1016/j.jprot.2018.03.032",
+  "n_animals": 5,
+  "n_animals_by_published_group": {
+    "north": 2,
+    "south": 3
+  },
+  "sex_and_stage": "all adult females",
+  "n_pride_search_files": 30,
+  "n_raw_files_indexed_deferred": 30,
+  "n_sequence_database_files_indexed_deferred": 1,
+  "search_bytes_preserved": 288572511,
+  "technical_structure": "five animals × two Rep codes (03/04) × three Run codes (01/02/03); no extra animal replicates",
+  "rep_code_interpretation": "consistent with repeated preparations plus triplicate injections in source methods; actual preparation independence is not experimentally logged in archive",
+  "rna_structure": "ten gland libraries D/E, two per animal; all share one generic BioSample; published analysis combined paired-gland counts into five animal samples",
+  "source_measurement_meaning": "2023 Comet search-engine hit tables; not the 2018 published validated exclusive-spectral-count matrix",
+  "native_file_schema_fields": 20,
+  "source_published_processing": "2018 Mascot/X!Tandem/Scaffold; 2023 archive says PatternLab/Comet",
+  "not_available": [
+    "2018 Supplementary Table2/3 original measured-abundance matrix",
+    "validated 2023 protein-level abundance export and acceptance/FDR object",
+    "per-animal DNA genotype data",
+    "patient records for the five reference snakes",
+    "fully resolved replicate-preparation/batch log",
+    "literal D/E-to-left/right dictionary"
+  ],
+  "source_conflicts": [
+    "One generic BioSample SAMN03453198 labels all10 libraries Tapajos despite source article assigning ATXO15/16 to Oriximina",
+    "Original study and2023 deposition use different search/processing software; do not silently substitute counts"
+  ],
+  "clinical_linkage": "None at animal/patient level; this5-animal study supplied an identification reference to the separate14-pair2020 study",
+  "cross_study_rule": "dataset-qualified animal IDs; matching numeric suffixes15/24/30 are not identity; no merge into19 clinical cases",
+  "cross_platform_rule": "source-specific measurement semantics; RNA expected counts/FPKM,2018 exclusive spectra and2023 search hits are not interchangeable",
+  "comparison_decision": "conditional next descriptive per-animal profile benchmark only after verified source abundance export and new N0/N1 review; no geography/habitat causal effect from2 sites",
+  "analysis_executed": false,
+  "frozen_first_results_modified": false
+}

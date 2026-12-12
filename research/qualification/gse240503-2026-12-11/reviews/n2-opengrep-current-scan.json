@@ -1,0 +1,60 @@
+{
+  "command": [
+    "../next-private/review-sources/tools/opengrep",
+    "scan",
+    "--json",
+    "--strict",
+    "--error",
+    "--config",
+    "p/python",
+    "--severity",
+    "WARNING",
+    "--severity",
+    "ERROR",
+    "tools/hf-release"
+  ],
+  "exit_code": 1,
+  "elapsed_seconds": 15.409,
+  "scanner_sha256": "46e8133cc490f9f50518061590ce2f6be5a08afaeda034471c0ceda4b3899808",
+  "report_sha256": "d63436a4f6e1e1ae76836e2a89b9dd156c30102371cf3773a7fa52daadaab65b",
+  "diagnostics_sha256": "4e30e9ab6eea0d42424a3ed79c05ce3682e677c83a6387fac32ae58e55b41f58",
+  "findings": [
+    {
+      "fingerprint": "acfb054a27bd381f35b25d64a66ed9a6334a198fc1d04f96073314c9c560a208",
+      "check_id": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+      "path": "tools/hf-release/publisher.py",
+      "start": {
+        "line": 515,
+        "col": 9,
+        "offset": 33821
+      },
+      "end": {
+        "line": 515,
+        "col": 71,
+        "offset": 33883
+      }
+    },
+    {
+      "fingerprint": "8df5a345d97c90b770cd88a306261a2ed12583912e472450ab1e5818affae619",
+      "check_id": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+      "path": "tools/hf-release/publisher.py",
+      "start": {
+        "line": 601,
+        "col": 9,
+        "offset": 37462
+      },
+      "end": {
+        "line": 603,
+        "col": 10,
+        "offset": 37564
+      }
+    }
+  ],
+  "errors": [],
+  "paths": {
+    "scanned": [
+      "tools/hf-release/pipeline.py",
+      "tools/hf-release/publisher.py"
+    ]
+  }
+}

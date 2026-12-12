@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "status": "merged_package_acceptance_and_receiving_reconciled",
+  "package_id": "WP-MAINT-01",
+  "scope": "Reconcile the accepted maintenance package during the next substantive Kabuki package and release its path reservations.",
+  "observed_at_utc": "2026-12-10 13:45:40 UTC",
+  "repository": "edithatogo/rare-venomics",
+  "acceptance": {
+    "source": "https://github.com/edithatogo/rare-venomics/pull/199",
+    "pull_request": 199,
+    "merged": true,
+    "merged_at_utc": "2026-12-10T09:21:32Z",
+    "accepted_head_sha": "0232e2529d20f60ac22c786ba0dcdfce38c6ca22",
+    "reviewed_merge_tree": "ed2a2fae25b26f9da2c0f18f5f771a17052b58c1",
+    "source_receiving_sha256_reported_in_merged_PR": "5f4cc4aca39eeeb77ebc66d366caac90c1b38b914e60a0c4ec60b8e4c457d30e",
+    "candidate_strict_run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48511751160",
+    "native_hook_receipt_sha256_reported_in_merged_PR": "b73f9d0ee8ae926a576f68a28f0afd3943e6f362d2e3d605b197ae7e725585fc",
+    "candidate_strict_receipt_sha256_reported_in_merged_PR": "2b32272e6f030bde46e3e22c219de9f1765409c7f8cdd9aac065117e9937453f"
+  },
+  "receiving": {
+    "commit": "a7d2b29f2136c8817450c51099d0987463c89a12",
+    "tree": "ed2a2fae25b26f9da2c0f18f5f771a17052b58c1",
+    "parents": [
+      "53865d90d6943d323cc68c7b06a48caf86a44eca",
+      "0232e2529d20f60ac22c786ba0dcdfce38c6ca22"
+    ],
+    "changed_paths_from_first_parent": 54,
+    "current_main_at_observation": "fc490de0f6a4613c6054d0c229c7210fb85914f9",
+    "receiving_commit_is_ancestor_of_current_main": true,
+    "run": {
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48514570997",
+      "id": 48514570997,
+      "event": "push",
+      "name": "Strict CI",
+      "path": ".github/workflows/ci.yml",
+      "head_sha": "a7d2b29f2136c8817450c51099d0987463c89a12",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-10T09:26:36Z",
+      "updated_at": "2026-12-10T09:32:47Z"
+    },
+    "checks": [
+      {
+        "name": "hosted-v01",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "a7d2b29f2136c8817450c51099d0987463c89a12",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48514571083/job/149044915868"
+      },
+      {
+        "name": "hosted-pipeline",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "a7d2b29f2136c8817450c51099d0987463c89a12",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48514571083/job/149044915678"
+      },
+      {
+        "name": "hosted-estate",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "a7d2b29f2136c8817450c51099d0987463c89a12",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48514571083/job/149044915472"
+      },
+      {
+        "name": "publish",
+        "status": "completed",
+        "conclusion": "skipped",
+        "head_sha": "a7d2b29f2136c8817450c51099d0987463c89a12",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48514571083/job/149041175262"
+      },
+      {
+        "name": "Python SAST qualification / OpenGrep SAST (Python)",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "a7d2b29f2136c8817450c51099d0987463c89a12",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48514572026/job/149041174177"
+      },
+      {
+        "name": "Workflow security qualification",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "a7d2b29f2136c8817450c51099d0987463c89a12",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48514572026/job/149041173943"
+      },
+      {
+        "name": "Universal repository health qualification",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "a7d2b29f2136c8817450c51099d0987463c89a12",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48514572026/job/149041173834"
+      },
+      {
+        "name": "dependency-review",
+        "status": "completed",
+        "conclusion": "skipped",
+        "head_sha": "a7d2b29f2136c8817450c51099d0987463c89a12",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48514570997/job/149041173051"
+      },
+      {
+        "name": "analysis",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "a7d2b29f2136c8817450c51099d0987463c89a12",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48514571524/job/149041172288"
+      },
+      {
+        "name": "strict-gate",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "a7d2b29f2136c8817450c51099d0987463c89a12",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48514571083/job/149041172010"
+      },
+      {
+        "name": "privacy-and-secrets",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "a7d2b29f2136c8817450c51099d0987463c89a12",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48514570997/job/149041170677"
+      },
+      {
+        "name": "strict-verification",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "a7d2b29f2136c8817450c51099d0987463c89a12",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48514570997/job/149041170246"
+      }
+    ],
+    "successful_checks": 10,
+    "skipped_checks": {
+      "dependency-review": "Push event; candidate acceptance is recorded separately.",
+      "publish": "Publication was not requested."
+    },
+    "artifact_provider_metadata": {
+      "id": 16388038192,
+      "name": "strict-verification-a7d2b29f2136c8817450c51099d0987463c89a12",
+      "size_in_bytes": 297891,
+      "digest": "sha256:09ef27548fc1b0abd929fb6fe55eb4c6c2e01ffebcd0bc4ceef5c97ac5a0e41a",
+      "expired": false,
+      "workflow_run": {
+        "id": 48514570997,
+        "repository_id": 1467227964,
+        "head_repository_id": 1467227964,
+        "head_branch": "main",
+        "head_sha": "a7d2b29f2136c8817450c51099d0987463c89a12"
+      }
+    },
+    "strict_receipt_sha256_reported_in_merged_PR": "9dfbb12dba75237c9e76a23d0e5fcea2e04c824c94581e2682d1544ea621a8b2"
+  },
+  "source_observation_urls": [
+    "https://github.com/edithatogo/rare-venomics/pull/199",
+    "https://api.github.com/repos/edithatogo/rare-venomics/actions/runs/48514570997",
+    "https://api.github.com/repos/edithatogo/rare-venomics/actions/runs/48514570997/artifacts?per_page=100",
+    "https://api.github.com/repos/edithatogo/rare-venomics/commits/a7d2b29f2136c8817450c51099d0987463c89a12/check-runs?per_page=100"
+  ],
+  "preservation": {
+    "existing_package_receipts_unchanged": true,
+    "previous_failures_and_retries_retained": true,
+    "milestone_readiness_changed_by_this_reconciliation": false,
+    "scientific_admission_or_protocol_changed": false,
+    "new_publication_or_compute_authority": false
+  },
+  "limitations": [
+    "This reconciliation reobserved merged-PR metadata, receiving-main run/check/artifact metadata and local exact Git objects. It did not download the historical artifact ZIP again or rerun that historical source.",
+    "Historical native-hook and Strict receipt digests are explicitly attributed to the merged PR199 acceptance record; the provider artifact digest was independently reobserved.",
+    "The earlier local and hosted receipts retain their exact sources and scopes. No longitudinal PR, CI or maintenance saving was measured by this reconciliation.",
+    "This package closure grants no scientific, data-publication or current-candidate delivery acceptance."
+  ]
+}

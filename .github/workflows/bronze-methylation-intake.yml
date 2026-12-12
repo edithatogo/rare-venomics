@@ -5,6 +5,10 @@ on:
     paths:
       - .github/workflows/bronze-methylation-intake.yml
       - research/qualification/bronze-methylation-acquisition-2026-12-08.json
+      - research/acquisition-batches/geo-series.json
+      - scripts/acquisition_batch.py
+      - scripts/tests/test_acquisition_batch.py
+      - .github/actions/acquisition-runtime/action.yml
   workflow_dispatch:
 
 permissions:
@@ -27,109 +31,22 @@ jobs:
       ACCESSION: ${{ matrix.accession }}
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
         with:
           egress-policy: audit
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
           submodules: false
-      - name: Check original publicly listed bytes; never analyse or retain cohort data
-        shell: bash
-        run: |
-          set -euo pipefail
-          umask 077
-          queue=research/qualification/bronze-methylation-acquisition-2026-12-08.json
-          work=$(mktemp -d)
-          trap 'rm -rf "$work"' EXIT
-          receipts="$RUNNER_TEMP/bronze-intake"
-          mkdir -p "$receipts"
-          [[ "$ACCESSION" =~ ^GSE[0-9]{4,}$ ]]
-          jq -e --arg a "$ACCESSION" '[.source_candidates[] | select(.accession==$a)] | length==1' "$queue" >/dev/null
-          mapfile -t files < <(jq -r --arg a "$ACCESSION" '.source_candidates[] | select(.accession==$a) | .objects[]' "$queue")
-          test "${#files[@]}" -gt 0
-          test "${#files[@]}" -le 5
-          status=0
-          for name in "${files[@]}"; do
-            [[ "$name" =~ ^GSE[0-9]+_[A-Za-z0-9._+-]+\.(tar|gz)$ && "$name" == "${ACCESSION}_"* ]]
-            url="https://ftp.ncbi.nlm.nih.gov/geo/series/${ACCESSION:0:-3}nnn/$ACCESSION/suppl/$name"
-            receipt="$receipts/$name.json"
-            target="$work/$name"
-            jq -n --arg source "$url" --arg accession "$ACCESSION" --arg source_revision "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" --arg started "$(date -u +%FT%TZ)" '{schema_version:1,scope:"public_source_byte_qualification_only",accession:$accession,source_url:$source,source_revision:$source_revision,run_id:$run,started_at_utc:$started,status:"not_completed",raw_retained:false,publication:false,scientific_admission:false}' > "$receipt"
-            if test "$(df -PB1 "$work" | awk 'NR==2 {print $4}')" -lt 7000000000; then
-              status=1
-              jq '.status="held_disk_budget"' "$receipt" > "$work/receipt"
-              mv "$work/receipt" "$receipt"
-              continue
-            fi
-            rc=0
-            http=$(curl --proto '=https' --silent --show-error --fail --max-filesize 6500000000 --connect-timeout 30 --max-time 1200 --retry 1 --output "$target" --write-out '%{http_code}' "$url") || rc=$?
-            jq --arg http "$http" --argjson rc "$rc" '.http_status=$http | .curl_exit=$rc' "$receipt" > "$work/receipt"
-            mv "$work/receipt" "$receipt"
-            if test "$rc" -ne 0 || test "$http" != 200 || ! test -s "$target"; then
-              status=1
-              jq '.status="transfer_failed"' "$receipt" > "$work/receipt"
-              mv "$work/receipt" "$receipt"
-              rm -f "$target"
-              continue
-            fi
-            # Never emit member names, payload rows or signals.
-            format=0
-            python3 - "$target" "$receipt" <<'PY' || format=$?
-          import collections
-          import gzip
-          import hashlib
-          import json
-          import pathlib
-          import sys
-          import tarfile
-          from datetime import UTC, datetime
-
-          path, receipt_path = map(pathlib.Path, sys.argv[1:])
-          receipt = json.loads(receipt_path.read_text())
-          receipt["bytes"] = path.stat().st_size
-          with path.open("rb") as f:
-              receipt["sha256"] = hashlib.file_digest(f, "sha256").hexdigest()
-          try:
-              if path.suffix == ".tar":
-                  counts = collections.Counter()
-                  seen = set()
-                  with tarfile.open(path, "r:") as tar:
-                      for member in tar:
-                          name = pathlib.PurePosixPath(member.name)
-                          if name.is_absolute() or ".." in name.parts or str(name) in seen or not (member.isdir() or member.isfile()):
-                              raise ValueError("unsafe or duplicate TAR member")
-                          seen.add(str(name))
-                          if member.isfile():
-                              if member.offset_data + member.size > receipt["bytes"]:
-                                  raise ValueError("truncated TAR member")
-                              counts["files"] += 1
-                              counts["idat"] += int(name.name.lower().endswith((".idat", ".idat.gz")))
-                              counts["coverage"] += int(name.name.lower().endswith((".cov", ".cov.gz")))
-                  if not counts["files"]:
-                      raise ValueError("empty TAR")
-                  receipt["format_check"] = {"kind":"tar_headers_and_member_bounds_only","counts":dict(counts),"nested_gzip_crc_checked":False}
-              else:
-                  with gzip.open(path, "rb") as f:
-                      while f.read(1024 * 1024):
-                          pass
-                  receipt["format_check"] = {"kind":"complete_gzip_crc","rows_inspected":False}
-              receipt["status"] = "download_verified"
-          except Exception as exc:
-              receipt["status"] = "format_failed"
-              receipt["failure_type"] = type(exc).__name__
-          finally:
-              receipt["completed_at_utc"] = datetime.now(UTC).isoformat()
-              receipt_path.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
-          raise SystemExit(0 if receipt["status"] == "download_verified" else 1)
-          PY
-            if test "$format" -ne 0; then status=1; fi
-            rm -f "$target"
-          done
-          exit "$status"
+      - name: Qualify the reviewed source batch without retaining cohort data
+        uses: edithatogo/rare-venomics/.github/actions/acquisition-runtime@f6132f158116f554a0725d6ca86b339ea933ea7f
+        with:
+          batch: research/acquisition-batches/geo-series.json
+          accession: ${{ matrix.accession }}
+          output: ${{ runner.temp }}/bronze-intake
       - name: Retain aggregate byte qualification receipts only
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: bronze-intake-${{ matrix.accession }}-${{ github.sha }}
           path: ${{ runner.temp }}/bronze-intake/*.json

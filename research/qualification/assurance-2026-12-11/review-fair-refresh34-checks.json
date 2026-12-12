@@ -1,0 +1,204 @@
+{
+  "record_type": "independent_fair_hub_refresh34_review",
+  "reviewer": "/root/supply_chain",
+  "source_revision": "fe6f237465c66da48860420be4fb95d8df7671f4",
+  "source_tree": "2ca38c5ac8b2a083b0319e4a8ce1b30722221732",
+  "canonical_plan_sha256": "259dc28f0439aedd411cd06225e2a7855abaabfc0816f671ff3a087a17851d24",
+  "hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+  "reviewed_paths": [
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-cli-summary-spelling-repair.json",
+      "size_bytes": 1200,
+      "sha256": "761b139e2b328b55797f58c56926162fb3423adb70ae661dc22c76b84aa85252"
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-refresh34-card-inputs.json",
+      "size_bytes": 2081,
+      "sha256": "3df135c37c91e4be5c5ee00b3f906d12e8972e52ab275c748aabf543c6d87753"
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-refresh34-croissant-validation.json",
+      "size_bytes": 4174,
+      "sha256": "2d07425836c87faf3c0aa1739f16dc5651b0cc0c627701770442e9a2be105c0d"
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-refresh34-input-readback.json",
+      "size_bytes": 273896,
+      "sha256": "56cd5f5d1be19a8e78012f14270ea8ee049a96bee8a2b1c1b3f8ea972f52c0c3"
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-refresh34-local-checks.json",
+      "size_bytes": 1642,
+      "sha256": "7919327aa956309267a6319da056d1cd566c3d4ac1f548d6724dbdaa2b8e196f"
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-refresh34-provider-scan.json",
+      "size_bytes": 365155,
+      "sha256": "4d1c58363546e750d6d582ad64da1e39ff896e066f8d49b93d4d46d2f2648b99"
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-refresh34-publication-dryrun.json",
+      "size_bytes": 1875,
+      "sha256": "e5e341f2081865177bd989349b10bd1ab5d8ddb884968e5da11f6cbf40022805"
+    },
+    {
+      "path": "research/qualification/assurance-2026-12-11/fair-hub-refresh34.json",
+      "size_bytes": 13808,
+      "sha256": "3d138faed55a4d5ca747ba234f96a90a805b4057349ece3a534e5f407361e2bc"
+    },
+    {
+      "path": "research/releases/2026-12-11-assurance-metadata/NOTICE.md",
+      "size_bytes": 2000,
+      "sha256": "3f130f7f99a39e8ccd2ad3bbafa2a9c9dba018fb6eb7317222438c324b8cda18"
+    },
+    {
+      "path": "research/releases/2026-12-11-assurance-metadata/README.md",
+      "size_bytes": 10010,
+      "sha256": "289f3c6272a3527f2cfc044233139aacf214e8da86b4b110ae61278020d467c2"
+    },
+    {
+      "path": "research/releases/2026-12-11-assurance-metadata/croissant.json",
+      "size_bytes": 28952,
+      "sha256": "eb28d984e2538ca063d15eda1a5f462ea60758ee17641dd37d8e63365760cd6b"
+    },
+    {
+      "path": "research/releases/2026-12-11-assurance-metadata/manifest.json",
+      "size_bytes": 2341,
+      "sha256": "76560d15344decfc637dbaec2bf942b05dc77223e2ba0cd35880d34472a74f48"
+    },
+    {
+      "path": "research/releases/2026-12-11-assurance-metadata/publication-plan.json",
+      "size_bytes": 646,
+      "sha256": "880d7e6c3e1919e5e73674dc8c792eacb1cb655c77b7bfc3adef71f9ed2f1986"
+    },
+    {
+      "path": "research/releases/2026-12-11-assurance-metadata/release-inventory.json",
+      "size_bytes": 21941,
+      "sha256": "a341a56fc82fca757355aa2ded33b6ff521014d132d406fd2ed6c9a1e4ced34e"
+    }
+  ],
+  "checks": {
+    "all_fourteen_declared_and_integrated_bytes_match": true,
+    "projection_byte_exact": true,
+    "offline_croissant_records": 34,
+    "offline_croissant_negative_fixtures_rejected": [
+      "missing-column",
+      "extra-column"
+    ],
+    "croissant_warnings": "Found the following 2 warning(s) during the validation:\n  -  [Metadata(Rare Omics Atlas release metadata)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.\n  -  [Metadata(Rare Omics Atlas release metadata)] Property \"https://schema.org/version\" is recommended, but does not exist.",
+    "local_prepared_payloads": [
+      {
+        "path_in_repo": "README.md",
+        "size_bytes": 10010,
+        "sha256": "289f3c6272a3527f2cfc044233139aacf214e8da86b4b110ae61278020d467c2"
+      },
+      {
+        "path_in_repo": "metadata/assurance/2026-12-11/release-inventory.json",
+        "size_bytes": 21941,
+        "sha256": "a341a56fc82fca757355aa2ded33b6ff521014d132d406fd2ed6c9a1e4ced34e"
+      },
+      {
+        "path_in_repo": "metadata/assurance/2026-12-11/croissant.json",
+        "size_bytes": 28952,
+        "sha256": "eb28d984e2538ca063d15eda1a5f462ea60758ee17641dd37d8e63365760cd6b"
+      },
+      {
+        "path_in_repo": "metadata/assurance/2026-12-11/NOTICE.md",
+        "size_bytes": 2000,
+        "sha256": "3f130f7f99a39e8ccd2ad3bbafa2a9c9dba018fb6eb7317222438c324b8cda18"
+      },
+      {
+        "path_in_repo": "releases/2026-12-11-assurance-metadata/manifest.json",
+        "size_bytes": 2341,
+        "sha256": "76560d15344decfc637dbaec2bf942b05dc77223e2ba0cd35880d34472a74f48"
+      },
+      {
+        "path_in_repo": "releases/2026-12-11-assurance-metadata/provenance.json",
+        "size_bytes": 1527,
+        "sha256": "d126462f8865edc3ace16e7cb3ebf80f66c6cff7217e82744703848143c92de9"
+      }
+    ],
+    "readback_counts": {
+      "releases": 34,
+      "object_entries": 286,
+      "unique_current_paths": 273,
+      "verified_entries": 319,
+      "methods": {
+        "download_sha256": 223,
+        "lfs_sha256": 96
+      }
+    },
+    "scan_reconciliation": {
+      "path_set_complete": true,
+      "status_counts": {
+        "safe": 245,
+        "unscanned": 7,
+        "queued": 19,
+        "unknown": 2
+      },
+      "initial_paths": 273,
+      "single_absent_metadata_followups": 10,
+      "retry_for_safe_status": false
+    },
+    "preserved_notice_LOINC_block": {
+      "size_bytes": 1783,
+      "sha256": "f9e4bbff2e56975079f73adfdc84c54ac09efc3f897ac10d9885b867d32d5d53",
+      "byte_exact": true
+    },
+    "actual_current_preimage": {
+      "size_bytes": 9428,
+      "sha256": "c88f3a977feaf8eb6f05ad35d1081ab6bc13babe7388a1a646af4713e9c50a08"
+    },
+    "immutable_licence_reference_verified_from_retained_notice_receipt": true,
+    "card_table_exactly_matches_projection": true,
+    "unchanged_source_and_initial30_receipts": {
+      "CITATION.cff": {
+        "size_bytes": 328,
+        "sha256": "6ef2acae64dc664936f910467a505758d194cbec4d466116540353ab5d24347d"
+      },
+      "codemeta.json": {
+        "size_bytes": 633,
+        "sha256": "c8bae59f6b2686b95a8b90ac477ecc760d4cc518f33378ca4c4acf665f228622"
+      },
+      "scripts/assurance_metadata.py": {
+        "size_bytes": 7331,
+        "sha256": "9efa42524a9e0ba6911180e8b8c2834bfab236d4cef69c4a2c5a6ae0e41909f0"
+      },
+      "scripts/tests/test_assurance_metadata.py": {
+        "size_bytes": 7057,
+        "sha256": "ab42e6f3fa053e1d4e107ac1a73255703a857349adc45b0e637ac3feadbf836f"
+      },
+      "research/qualification/assurance-2026-12-11/fair-hub-input-readback.json": {
+        "size_bytes": 220268,
+        "sha256": "1c7ccb96bb23591a86df62d4960e8d49f748493adc598f18d7f447cdc73a2cac"
+      },
+      "research/qualification/assurance-2026-12-11/fair-hub-provider-scan-coverage.json": {
+        "size_bytes": 123994,
+        "sha256": "a3306ba800e621afeb5888e37664adf399e724e69c683854a886f8701c3a7d16"
+      },
+      "research/qualification/assurance-2026-12-11/fair-hub-croissant-validation.json": {
+        "size_bytes": 2330,
+        "sha256": "4a9c2cef7598a68fd354fe56258e713ebe78a3140320ec27c83c887e70d8a257"
+      }
+    },
+    "spelling_summary_inverse_exact_bytes_and_all_other_fields_unchanged": true,
+    "integrated_workflow_manifest_pin_count": 2,
+    "integrated_workflow_plan_pin_count": 1
+  },
+  "versions": {
+    "projection_python": "3.15.2",
+    "validator": {
+      "python": "3.12.16",
+      "mlcroissant": "1.1.1"
+    }
+  },
+  "network_connections_blocked_for_projection_validation_preparation": true,
+  "retained_author_failure": "DatasetCardData dict conversion failed during preparation; author receipt preserves it and uses to_dict afterward. No data or scan pass is inferred from that harness error.",
+  "limits": [
+    "This independently reconciles already retained remote readback and provider scan evidence, without new remote downloads.",
+    "319 checks are declared existing transfer-integrity observations; LFS identity metadata is not a full payload download or malware scan.",
+    "7 unscanned,19 queued,2 unknown provider states remain open.",
+    "No publication, full current-source hosted qualification, biological independence, scientific admission, model loader or clinical acceptance is established.",
+    "Original30 receipts and prior independent assessments remain preserved; this addendum binds the updated34-release candidate."
+  ]
+}

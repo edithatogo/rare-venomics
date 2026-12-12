@@ -1,0 +1,167 @@
+{
+  "schema_version": 2,
+  "panel_protocol": "panel-v2",
+  "reviewer": "/root/review_sources",
+  "decision": "existing_SHA1_nonissue_rationale_independently_accepted_at_exact_current_source_and_finding_bytes",
+  "head": "5484fd48ece979bf425decff130896b88ad618ca",
+  "source_sha256": "6b5ed58dad428184a4a4867ee23fc93fee8edaabdc5704043c6a308ffd1ccbbe",
+  "unchanged_pipeline_sha256": "b85a8060b42aeb068891863915a07490490d187a87b5af3349830177ccecbd57",
+  "actual_engine": {
+    "version": "1.33.1",
+    "binary_sha256": "46e8133cc490f9f50518061590ce2f6be5a08afaeda034471c0ceda4b3899808",
+    "configuration": "p/python; WARNING and ERROR; --strict --error; source_path tools/hf-release",
+    "scanned": [
+      "tools/hf-release/pipeline.py",
+      "tools/hf-release/publisher.py"
+    ],
+    "findings": 2,
+    "analysis_errors": 0
+  },
+  "current_findings": [
+    {
+      "path": "tools/hf-release/publisher.py",
+      "rule": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+      "start": {
+        "line": 512,
+        "col": 9,
+        "offset": 33517
+      },
+      "end": {
+        "line": 512,
+        "col": 71,
+        "offset": 33579
+      },
+      "finding_sha256": "fd477f33d0b51667ed9fca9c83f41e8d688853db7f407f9555e2bc3f72127aa5"
+    },
+    {
+      "path": "tools/hf-release/publisher.py",
+      "rule": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+      "start": {
+        "line": 598,
+        "col": 9,
+        "offset": 37158
+      },
+      "end": {
+        "line": 600,
+        "col": 10,
+        "offset": 37260
+      },
+      "finding_sha256": "5446a02f3f563aae485a39149a96ba3e188ddf050fda59f142370883291d0ff2"
+    }
+  ],
+  "baseline_findings_exactly_reproduce_existing_disposition": true,
+  "existing_reasons": [
+    "Independent 11 December actual OpenGrep review confirms unchanged format-required Git blob identity with usedforsecurity=False; complete payload SHA-256 and size remain independently verified. Source allowlist additions shift locations only. Preserve exact whole-finding review and reject new findings.",
+    "Independent 11 December actual OpenGrep review confirms unchanged format-required Git blob identity with usedforsecurity=False; complete payload SHA-256 and size remain independently verified. Source allowlist additions shift locations only. Preserve exact whole-finding review and reject new findings."
+  ],
+  "all_complete_finding_records_identical_except_start_end_locations": true,
+  "entire_publisher_AST_unchanged_except_URL_tuple": true,
+  "independent_rationale": "The two calls construct required Git blob identities from the Git header plus bytes, explicitly using usedforsecurity=False. verify_file independently checks complete payload SHA256 and size, and ordinary remote blobs undergo bounded complete SHA256 readback. Git SHA1 supplements those payload checks; it is not the sole integrity or authentication check. Replacing it would break the Git object-format comparison.",
+  "strongest_alternative": "Reject any SHA1 use mechanically or replace it with SHA256. That would change the Git-format contract without improving the independent full-payload SHA256 checks; preserve the exact reviewed uses and reject any new finding or source drift.",
+  "attempted_falsification": [
+    "Ran the exact SHA256-pinned native engine on current source and a separate baseline snapshot.",
+    "Reproduced both old whole-finding fingerprints exactly before comparing current findings.",
+    "Compared every result field after removing only location coordinates, not rule/message/code or metadata.",
+    "Rechecked all publisher AST nodes after neutralising only the literal reviewed URL tuple.",
+    "Read the surrounding full-file and remote-integrity paths rather than relying on usedforsecurity=False alone."
+  ],
+  "repair_boundary": "Only the stale source SHA and the two exact whole-finding fingerprints need refreshed evidence. No scanner rule, severity, threshold, engine, source logic, finding omission, or broader exception is accepted. The existing automated check remains failed until that metadata repair is actually received.",
+  "grype_observation": {
+    "schema_version": 1,
+    "reviewer": "/root/review_sources",
+    "immutable_hub_revision": "46721f972503d093d174da967cc95d25ffb62f53",
+    "workflow_plan_pipeline_manifest_and_manifest_source_files_unchanged_from_base": true,
+    "base": "9a2fdc8c91ea3e9e141748a4011129e5a47a37ea",
+    "objects": [
+      {
+        "path": "README.md",
+        "expected_size": 10010,
+        "expected_sha256": "289f3c6272a3527f2cfc044233139aacf214e8da86b4b110ae61278020d467c2",
+        "observed_size": 12878,
+        "observed_sha256": "b9ddadbeb99e2714c8c18ab24e40928de554dc943b74afd88ea7780a6b44aad7",
+        "expected_payload_matches": false,
+        "guard_preimage_size": 9428,
+        "guard_preimage_sha256": "c88f3a977feaf8eb6f05ad35d1081ab6bc13babe7388a1a646af4713e9c50a08",
+        "guard_preimage_matches": false
+      },
+      {
+        "path": "metadata/assurance/2026-12-11/release-inventory.json",
+        "expected_size": 21941,
+        "expected_sha256": "a341a56fc82fca757355aa2ded33b6ff521014d132d406fd2ed6c9a1e4ced34e",
+        "observed_size": 21941,
+        "observed_sha256": "a341a56fc82fca757355aa2ded33b6ff521014d132d406fd2ed6c9a1e4ced34e",
+        "expected_payload_matches": true,
+        "guard_preimage_size": null,
+        "guard_preimage_sha256": null,
+        "guard_preimage_matches": null
+      },
+      {
+        "path": "metadata/assurance/2026-12-11/croissant.json",
+        "expected_size": 28952,
+        "expected_sha256": "eb28d984e2538ca063d15eda1a5f462ea60758ee17641dd37d8e63365760cd6b",
+        "observed_size": 28952,
+        "observed_sha256": "eb28d984e2538ca063d15eda1a5f462ea60758ee17641dd37d8e63365760cd6b",
+        "expected_payload_matches": true,
+        "guard_preimage_size": null,
+        "guard_preimage_sha256": null,
+        "guard_preimage_matches": null
+      },
+      {
+        "path": "metadata/assurance/2026-12-11/NOTICE.md",
+        "expected_size": 2000,
+        "expected_sha256": "3f130f7f99a39e8ccd2ad3bbafa2a9c9dba018fb6eb7317222438c324b8cda18",
+        "observed_size": 2000,
+        "observed_sha256": "3f130f7f99a39e8ccd2ad3bbafa2a9c9dba018fb6eb7317222438c324b8cda18",
+        "expected_payload_matches": true,
+        "guard_preimage_size": null,
+        "guard_preimage_sha256": null,
+        "guard_preimage_matches": null
+      }
+    ],
+    "operation": "GET public bytes at the exact failed-job Hub revision; no write credentials or publication call",
+    "interpretation": "The guarded root README differs from both the old assurance release payload and its declared replacement preimage, while the three retained release metadata payloads match. The read-only gate refuses that changed destination. Grype scanning did not execute in the observed failed job."
+  },
+  "grype_artifact": {
+    "file": "pr217-repaired-release-qualification.zip",
+    "size_bytes": 1371,
+    "sha256": "bf068c15f240952c2db3976843ee822b61ef6dfd95a135692d6d4a7192b99c2f"
+  },
+  "grype_conclusion": "No Grype execution or vulnerability result occurred. The unchanged historical assurance plan refused a changed root README outside its guarded old preimage. The three release-specific payloads match at the exact failed-job Hub revision. This is not a source-code regression in the URL-only extension; preserve the failure and qualify an appropriate immutable release independently.",
+  "markdown_health": {
+    "actual_errors": 157,
+    "paths": 16,
+    "frozen_review_files": 3,
+    "frozen_review_errors": 35,
+    "other_exact_independent_receipt_files": 5,
+    "other_exact_independent_receipt_errors": 64,
+    "mutable_authored_files": 6,
+    "mutable_authored_errors": 55,
+    "guarded_root_card_errors": 2,
+    "mandatory_verbatim_NOTICE_errors": 1,
+    "treatment": "Mutable authored prose can be formatted with manifest/hash reconciliation. Preserve frozen review bytes, independent historical receipts, the guarded root-card prefix and required verbatim source acknowledgement. Existing health failure remains an observed limit; no lint rule or threshold was changed."
+  },
+  "integrator_recorded_followup": "Root states that the supported exact SAST disposition refresh will enter the ensuing substantive N2/results increment, while historical notice and formatting limits remain explicit.",
+  "evidence": [
+    {
+      "file": "pr217-opengrep-current-report.private.json",
+      "size_bytes": 5268,
+      "sha256": "b3ceffb0dda0eb796459f649b0411b49f12123f0d6235740388baf2ef7ae7565"
+    },
+    {
+      "file": "pr217-opengrep-baseline-report.private.json",
+      "size_bytes": 5268,
+      "sha256": "10ed58eb1127ba901e08ae6da46090c0845a21935499b2071d2b16b89b56e6cc"
+    },
+    {
+      "file": "pr217-assurance-readback-diagnostic.json",
+      "size_bytes": 2630,
+      "sha256": "c30f4ac971b7879836320c3120ad7620df83ad8549a7f05fa078046f2d964b0b"
+    },
+    {
+      "file": "pr217-markdown-health-findings.json",
+      "size_bytes": 33939,
+      "sha256": "d551dedff454dc8c827e66a0e7586fa66ed4e66c62ea8e4e1c821d59d54f8260"
+    }
+  ],
+  "no_shared_source_edits": true
+}

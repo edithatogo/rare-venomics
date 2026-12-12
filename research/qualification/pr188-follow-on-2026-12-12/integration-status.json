@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "record_type": "current_base_follow_on_preparation",
+  "record_date": "2026-12-12",
+  "date_timezone": "Australia/Brisbane",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 188,
+  "pull_request_url": "https://github.com/edithatogo/rare-venomics/pull/188",
+  "package": "WP-LIMMA-FOLLOWON-01",
+  "original_pr_head": "32f8d927ab91eeae7eec357f9f0e639be29adfa9",
+  "receiving_base": "85c2ffd6813320e1e331358db0dfab1ea88cf8bb",
+  "local_preparation_branch": "repair/t07-limma-follow-on-20261212",
+  "published_branch": "qualification/t07-limma-canonical-receiving-20261210",
+  "published_base_branch": "main",
+  "retarget_required": false,
+  "candidate_committed": false,
+  "remote_updated": false,
+  "numerical_acceptance": "held",
+  "full_original_compatibility_criteria_satisfied": false,
+  "conflict_resolution": {
+    "paths": [
+      "conductor/tracks/t07-backend-qualification/plan.md"
+    ],
+    "main_plan_sha256": "561480e88fec9db122f61d7a45cd7c630b8a62bd9147e9da88655d39a18a8a2f",
+    "current_main_bytes_preserved_as_exact_prefix": true,
+    "original_pr_append_words_preserved": true,
+    "original_append_only_whitespace_rewrapped": true,
+    "resolved_plan_sha256": "205ab52c65060c8fff6ea4e4c2a34d3f2450b2c9c185084df8a61d88cbbf5d13",
+    "separate_current_status_addendum": true
+  },
+  "source_preservation": {
+    "original_pr_head": "32f8d927ab91eeae7eec357f9f0e639be29adfa9",
+    "original_scale_job_semantics_unchanged": true,
+    "unchanged_source_files": [
+      {
+        "path": "research/contracts/limma-named-v1.json",
+        "sha256": "f2500e7f95025bfafb600dcfe8f8cdd585ef6b62068aca3571dcc81f310b3879",
+        "unchanged_from_original_pr_head": true
+      },
+      {
+        "path": "research/qualification/limma-canonical-receiving-2026-12-10.json",
+        "sha256": "872cebfd7f2e1427fd95f2f2b24f4342a257f92c2991102bb476e1d9d4f3195c",
+        "unchanged_from_original_pr_head": true
+      },
+      {
+        "path": "scripts/tests/blas_rounding_diagnostic.py",
+        "sha256": "2842c0560150e93cc7fb220b12ea8cd57b3d6eb879cdbbfcd6c178346740ec7b",
+        "unchanged_from_original_pr_head": true
+      },
+      {
+        "path": "scripts/tests/blas_rounding_state.c",
+        "sha256": "eee64f4a0068136fd464668cb835df2b93b71fa316885721a86a385f2cf012cb",
+        "unchanged_from_original_pr_head": true
+      },
+      {
+        "path": "scripts/tests/qualify_blas_rounding.R",
+        "sha256": "71e66900c3a692428c6acef92f24cc756ad30a363f297d046dc133f018827050",
+        "unchanged_from_original_pr_head": true
+      },
+      {
+        "path": "scripts/tests/qualify_rust_scale_oracle.R",
+        "sha256": "fca29f73e45225691bf3a4de2a2c598b6382896915b388bf62e0e07846736506",
+        "unchanged_from_original_pr_head": true
+      },
+      {
+        "path": "scripts/qualify_limma.py",
+        "sha256": "66f827035684b7ab665ad7f02cb82467820994e7d350867d57a851feaf7de765",
+        "unchanged_from_original_pr_head": true
+      }
+    ]
+  },
+  "original_latest_receiving": {
+    "head": "32f8d927ab91eeae7eec357f9f0e639be29adfa9",
+    "tested_merge": "5f2c267088314a814512781eea532f026090e0d8",
+    "strict_run": 48366741919,
+    "strict_conclusion": "success",
+    "native_run": 48366741842,
+    "native_execution_conclusion": "success",
+    "scale_receipts": [
+      {
+        "samples": 22,
+        "rows": 408966,
+        "numeric_fields": 4907592,
+        "mismatches": {
+          "estimate": 0,
+          "stdev_unscaled": 0,
+          "s2_post": 0,
+          "ordinary_se": 0,
+          "moderated_se": 0,
+          "df_residual": 0,
+          "df_total": 0,
+          "t": 761,
+          "p_value": 0,
+          "adj_p_value": 0,
+          "ci_lower": 0,
+          "ci_upper": 0
+        },
+        "all_existing_tolerances_met": false,
+        "t_failure_exact_zero_count": 761,
+        "scientific_admission": false,
+        "production_accepted": false
+      },
+      {
+        "samples": 18,
+        "rows": 408966,
+        "numeric_fields": 4907592,
+        "mismatches": {
+          "estimate": 0,
+          "stdev_unscaled": 0,
+          "s2_post": 0,
+          "ordinary_se": 0,
+          "moderated_se": 0,
+          "df_residual": 0,
+          "df_total": 0,
+          "t": 20,
+          "p_value": 0,
+          "adj_p_value": 0,
+          "ci_lower": 0,
+          "ci_upper": 0
+        },
+        "all_existing_tolerances_met": false,
+        "t_failure_exact_zero_count": 20,
+        "scientific_admission": false,
+        "production_accepted": false
+      }
+    ],
+    "actual_downloaded_artifacts": [
+      {
+        "id": 16315790647,
+        "name": "blas-rounding-observation-22-5f2c267088314a814512781eea532f026090e0d8",
+        "size_in_bytes": 124474,
+        "digest": "sha256:feacb56ced2fa7b0021b04c721dd2f658dbefe3be2ad8d2c067af9abcfe81d4b",
+        "expired": false
+      },
+      {
+        "id": 16314663577,
+        "name": "rust-named-scale-22-5f2c267088314a814512781eea532f026090e0d8",
+        "size_in_bytes": 30038,
+        "digest": "sha256:1142da42285f1a84955e292856efc9b7f32d5cedd3889b7cdb0a521bd1451f8f",
+        "expired": false
+      },
+      {
+        "id": 16313389968,
+        "name": "rust-named-scale-18-5f2c267088314a814512781eea532f026090e0d8",
+        "size_in_bytes": 5214,
+        "digest": "sha256:8472622024fa00c38c66a6de0100879309a8e402d1cc6261a166a66bef432371",
+        "expired": false
+      },
+      {
+        "id": 16313174120,
+        "name": "blas-rounding-observation-18-5f2c267088314a814512781eea532f026090e0d8",
+        "size_in_bytes": 17599,
+        "digest": "sha256:ebe028699f80171c3e9491f1b6a7e604c27a2d4ea617a6799c2d7cbc9ca2ba10",
+        "expired": false
+      }
+    ],
+    "all_four_zip_hashes_and_CRCs_verified": true,
+    "full_oracle_and_native_exports_received": false,
+    "full_scale_execution_repeated_locally": false
+  },
+  "prior_assurance_outcomes": {
+    "run": 48366742476,
+    "health": "failed before source checks at tracked-directory/submodule applicability",
+    "opengrep": "failed;2findings/0analysis errors; coverage reported2files",
+    "workflow_security": "passed",
+    "current_base": "Received current-main applicability/disposition mechanisms are preserved. Revised-head assurance execution is still required."
+  },
+  "review_service_outcomes": {
+    "inline_threads": 0,
+    "submitted_reviews": 0,
+    "qodo": "subscription unavailable",
+    "codex": "review quota unavailable",
+    "source_findings_in_these_service_failures": false,
+    "owner_draft_hold": "explicitly retains failed761/20 numerical acceptance"
+  },
+  "retention_repair": {
+    "fixed_members": [
+      "fixture/input_log2.csv",
+      "fixture/design.csv",
+      "fixture/contrasts.csv",
+      "fixture/oracle.csv",
+      "received/estimates.csv",
+      "received/metadata.json"
+    ],
+    "separate_manifest": "full-exchange-retention.json",
+    "separate_archive": "full-exchange.zip",
+    "zip_compression_level": 6,
+    "outer_actions_compression_level": 0,
+    "member_names_are_fixed_and_relative": true,
+    "max_file_bytes": 536870912,
+    "max_total_uncompressed_bytes": 1073741824,
+    "buffer_bytes": 1048576,
+    "existing_job_timeout_minutes": 60,
+    "existing_R_container_cpus": 2,
+    "existing_R_container_memory": "10g",
+    "existing_artifact_retention_days": 14,
+    "original_comparison_receipt_rewritten": false,
+    "source_runtime_pin_or_tolerance_changed": false,
+    "independent_full_replay_enabled_after_fresh_artifact_receiving": true
+  },
+  "trigger_route": {
+    "event": "pull_request synchronize on the existing same-repository draft targeting main",
+    "path_filter_additions": [
+      "scripts/retain_limma_scale_exchange.py",
+      "scripts/tests/test_retain_limma_scale_exchange.py"
+    ],
+    "changed_workflow_also_matches_existing_filter": true,
+    "push_trigger_exists": false,
+    "manual_dispatch_needed": false
+  },
+  "next_receiving": [
+    "Complete actual installed native-hook/full candidate checks and independent source/integration reviews.",
+    "Update the existing original PR188 branch through the supported fast-forward route; preserve draft status and both parents.",
+    "Receive both actual new full-family artifacts and independently replay all original criteria; retain failures.",
+    "Keep the original OpenBLAS compatibility hold unless its genuine stated requirements pass. Any canonical-runtime challenge is a separately reviewed prospective profile."
+  ],
+  "scientific_admission": false,
+  "production_accepted": false,
+  "prior_package_receiving": {
+    "path": "research/qualification/pr188-follow-on-2026-12-12/prior-package-receiving.json",
+    "bytes": 17611,
+    "sha256": "bb0c5021e3ce24512c985ee8499bba39980902b306613bb38d6fd08718b17d83",
+    "previous_package": "WP-VENOMICS-EVIDENCE-04",
+    "recorded_status": "received",
+    "follow_on_package": "WP-LIMMA-FOLLOWON-01",
+    "follow_on_status": "active"
+  }
+}

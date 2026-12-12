@@ -3,20 +3,66 @@
 The owner authorised this third scientific stream on 29 November 2026. The
 source-feasibility assessment and bounded metadata replay are
 [accepted and archived](../../archive/v02_source_feasibility_20261129/index.md).
-The V02 scientific parent remains open. Animal evidence, clinical associations
-and scientific analyses have not been admitted.
+The V02 scientific parent remains open. The selected 14-animal descriptive
+comparison and its contribution to the same single 14-pair clinical pilot have
+executed and reached immutable publication; see the
+[complete first results](../../../research/releases/2026-12-11-venomics-first-results/N2.md).
+Other animal comparisons retain their source-specific replication and
+measurement requirements.
 
 - [Scientific scope, evidence distinctions and candidate sources](spec.md)
 - [Execution plan and first-study decision](plan.md)
 - [Executed source-feasibility finding and replay](feasibility.md)
-- [Source availability and linkage register](../../../research/registries/v02-source-feasibility.json)
-- [Metadata and qualification receipt](../../../research/qualification/v02-source-feasibility-2026-11-29.json)
-- [Provenance correction and clinical-source refinement](../../../research/qualification/v02-provenance-reconciliation-2026-11-29.md)
+- [Source availability and linkage
+  register](../../../research/registries/v02-source-feasibility.json)
+- [Metadata and qualification
+  receipt](../../../research/qualification/v02-source-feasibility-2026-11-29.json)
+- [Provenance correction and clinical-source
+  refinement](../../../research/qualification/v02-provenance-reconciliation-2026-11-29.md)
 - [Shared capabilities](../../capability-crosswalk.md)
 - [Milestone status and dependencies](../../dependencies.json)
 
 V02 studies animal identity, phenotype, genotype and measured venom evidence
-where these help explain human envenomation. V01 retains the clinical records
-and outcomes; T06 retains the conditional human-host susceptibility question.
+independently under the owner's 11 December direction. Its separate linked
+route asks how those observations help explain human envenomation. V01 retains
+the clinical records and outcomes; T06 owns independent host-response work and
+the conditional human-host susceptibility question.
 The first application is Irukandji. All three streams use the same repository
 and existing source, method and release tools.
+
+The [independent-stream acquisition package](../../../research/qualification/venomics-source-expansion-2026-12-11/README.md)
+records exact new originals, rights, unresolved sources and publication evidence.
+Use `V02.animal_n1_admission` / `V02.animal_results` for the independent route;
+the existing `V02.results` remains the jointly owned clinical endpoint.
+
+The [additional source curation](../../../research/qualification/venomics-curation-2026-12-11/v02/README.md)
+maps five individually named reference snakes and their nested technical assays,
+and clarifies Morbakka pools and Chironex source reuse. The newly acquired Comet
+search files are not an accepted protein-abundance matrix. These five animals
+do not add clinical pairs to the existing pilot.
+
+## Exact-version follow-through, 12 December 2026
+
+Archived and current Morbakka GenBank versions are both received. The named
+chromosome is 2,083 bp in both versions while the article says 702 bp; sequence
+digests differ, and source specimen/date context remains unresolved. Re-received
+PXD043541 inventory still supplies no accepted quantitative abundance export.
+Read [the exact source qualification](../../../research/qualification/venomics-source-followthrough-2026-12-12/v02/README.md).
+This adds source metadata, with no new animal comparison or functional claim.
+
+## Quantitative export and reference resolution, 12 December 2026
+
+The [Bothrops source recovery](../../../research/qualification/venomics-evidence-resolution-2026-12-12/bothrops/README.md)
+now receives the original 2018 Table 2: 152 features, 16 groups, five
+source-labelled animal columns and four complete measurement blocks. This
+resolves the missing published quantitative-export question. It remains
+distinct from the later PRIDE search results. Source aggregation and Table 3
+conflicts are preserved; new population or clinical inference is not admitted.
+
+The [Morbakka reference audit](../../../research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/README.md)
+shows that all three changed accession digests represent exact full reverse
+complements. Chromosome 7 annotation changes remain separate. The original PDF,
+figure images and explicit SRA/BioSample chain narrow the remaining questions
+to the paper's exact chromosome 8 reference, specimen aliases and collection
+date. Earlier observations are retained as history, with current
+interpretations supplied by the new source checks.

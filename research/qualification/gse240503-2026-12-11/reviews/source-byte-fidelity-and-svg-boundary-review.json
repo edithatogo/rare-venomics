@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/review_sources",
+  "decision": "exact_byte_fidelity_repair_and_additive_optional_SVG_omission_supported",
+  "failed_actual_native_log_sha256": "7d4a3ed423155250778855dbf153861e5aaad03d4a0f6882ce2ed07e8439123f",
+  "failed_actual_native_log_bytes": 16596,
+  "observed_native_guard": {
+    "status": "blocking_findings",
+    "scope": "staged",
+    "profile": "repository",
+    "files_selected": 82,
+    "files_scanned": 79,
+    "blocking_findings": 20,
+    "advisory_findings": 75,
+    "reviewed_nonidentifier_count": 0,
+    "coverage_complete": false,
+    "skipped_count": 3
+  },
+  "secret_scan_clean": true,
+  "blocking_entity_counts": {
+    "CREDIT_CARD": 19,
+    "AU_TFN": 1
+  },
+  "original_SVG_sha256": "b556fbeae5e8f0417983c269b57a2c3384d60e8d7435b7b8245f694e856b1973",
+  "original_SVG_bytes": 209659,
+  "coordinate_contexts": [
+    {
+      "line": 192,
+      "entity": "CREDIT_CARD",
+      "count": 1,
+      "element": "path",
+      "attribute": "d",
+      "meaning": "SVG path geometry; matched numeric values intentionally omitted"
+    },
+    {
+      "line": 298,
+      "entity": "AU_TFN",
+      "count": 1,
+      "element": "path",
+      "attribute": "d",
+      "meaning": "SVG path geometry; matched numeric values intentionally omitted"
+    },
+    {
+      "line": 342,
+      "entity": "CREDIT_CARD",
+      "count": 1,
+      "element": "path",
+      "attribute": "d",
+      "meaning": "SVG path geometry; matched numeric values intentionally omitted"
+    },
+    {
+      "line": 359,
+      "entity": "CREDIT_CARD",
+      "count": 1,
+      "element": "path",
+      "attribute": "d",
+      "meaning": "SVG path geometry; matched numeric values intentionally omitted"
+    },
+    {
+      "line": 386,
+      "entity": "CREDIT_CARD",
+      "count": 1,
+      "element": "path",
+      "attribute": "d",
+      "meaning": "SVG path geometry; matched numeric values intentionally omitted"
+    },
+    {
+      "line": 408,
+      "entity": "CREDIT_CARD",
+      "count": 1,
+      "element": "path",
+      "attribute": "d",
+      "meaning": "SVG path geometry; matched numeric values intentionally omitted"
+    },
+    {
+      "line": 414,
+      "entity": "CREDIT_CARD",
+      "count": 1,
+      "element": "path",
+      "attribute": "d",
+      "meaning": "SVG path geometry; matched numeric values intentionally omitted"
+    },
+    {
+      "line": 451,
+      "entity": "CREDIT_CARD",
+      "count": 1,
+      "element": "path",
+      "attribute": "d",
+      "meaning": "SVG path geometry; matched numeric values intentionally omitted"
+    },
+    {
+      "line": 492,
+      "entity": "CREDIT_CARD",
+      "count": 1,
+      "element": "path",
+      "attribute": "d",
+      "meaning": "SVG path geometry; matched numeric values intentionally omitted"
+    },
+    {
+      "line": 527,
+      "entity": "CREDIT_CARD",
+      "count": 1,
+      "element": "path",
+      "attribute": "d",
+      "meaning": "SVG path geometry; matched numeric values intentionally omitted"
+    },
+    {
+      "line": 602,
+      "entity": "CREDIT_CARD",
+      "count": 1,
+      "element": "path",
+      "attribute": "d",
+      "meaning": "SVG path geometry; matched numeric values intentionally omitted"
+    },
+    {
+      "line": 617,
+      "entity": "CREDIT_CARD",
+      "count": 1,
+      "element": "path",
+      "attribute": "d",
+      "meaning": "SVG path geometry; matched numeric values intentionally omitted"
+    },
+    {
+      "line": 633,
+      "entity": "CREDIT_CARD",
+      "count": 1,
+      "element": "path",
+      "attribute": "d",
+      "meaning": "SVG path geometry; matched numeric values intentionally omitted"
+    },
+    {
+      "line": 775,
+      "entity": "CREDIT_CARD",
+      "count": 1,
+      "element": "path",
+      "attribute": "d",
+      "meaning": "SVG path geometry; matched numeric values intentionally omitted"
+    },
+    {
+      "line": 884,
+      "entity": "CREDIT_CARD",
+      "count": 1,
+      "element": "path",
+      "attribute": "d",
+      "meaning": "SVG path geometry; matched numeric values intentionally omitted"
+    },
+    {
+      "line": 1582,
+      "entity": "CREDIT_CARD",
+      "count": 1,
+      "element": "path",
+      "attribute": "d",
+      "meaning": "SVG path geometry; matched numeric values intentionally omitted"
+    },
+    {
+      "line": 3323,
+      "entity": "CREDIT_CARD",
+      "count": 1,
+      "element": "path",
+      "attribute": "d",
+      "meaning": "SVG path geometry; matched numeric values intentionally omitted"
+    },
+    {
+      "line": 3691,
+      "entity": "CREDIT_CARD",
+      "count": 1,
+      "element": "path",
+      "attribute": "d",
+      "meaning": "SVG path geometry; matched numeric values intentionally omitted"
+    },
+    {
+      "line": 4146,
+      "entity": "CREDIT_CARD",
+      "count": 1,
+      "element": "path",
+      "attribute": "d",
+      "meaning": "SVG path geometry; matched numeric values intentionally omitted"
+    },
+    {
+      "line": 4467,
+      "entity": "CREDIT_CARD",
+      "count": 1,
+      "element": "path",
+      "attribute": "d",
+      "meaning": "SVG path geometry; matched numeric values intentionally omitted"
+    }
+  ],
+  "raw_match_values_exported": false,
+  "privacy_source_pin": "57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf",
+  "staged_disposition_boundary": "Existing reviewed-nonidentifier policy is exact committed-blob scoped; staged content has no eligible blob_oid. The unchanged existing evidence and policy do not authorize a local waiver.",
+  "gitattributes_sha256": "8d3afe23cff2afb6283c2714749c8c309096b371a3b81dcb30abfbfe063cf0d6",
+  "only_new_attribute_rules": [
+    "research/releases/2026-12-11-t06-early-vit-originals/metadata/GSE240503-gsm-scientific.txt -text",
+    "research/releases/2026-12-11-t06-early-vit-originals/metadata/GSE240503-series-scientific.txt -text"
+  ],
+  "GEO_byte_fidelity": [
+    {
+      "path": "research/releases/2026-12-11-t06-early-vit-originals/metadata/GSE240503-gsm-scientific.txt",
+      "bytes": 788054,
+      "sha256": "a4c05ac5a1f4dde04f5fe36dc4549d9b808a2f71c7de3ca78f524d7eac2c9013",
+      "worktree_equals_staged": true,
+      "Git_filter_preserves_original_blob": true,
+      "effective_text": "unset",
+      "effective_eol": "lf (text conversion disabled by explicit -text)",
+      "CRLF_lines": 6358
+    },
+    {
+      "path": "research/releases/2026-12-11-t06-early-vit-originals/metadata/GSE240503-series-scientific.txt",
+      "bytes": 12581,
+      "sha256": "802fb65b99ca94c8d19281cf3b699fdad7dd8d934288474bdd343fa3760f7edf",
+      "worktree_equals_staged": true,
+      "Git_filter_preserves_original_blob": true,
+      "effective_text": "unset",
+      "effective_eol": "lf (text conversion disabled by explicit -text)",
+      "CRLF_lines": 249
+    }
+  ],
+  "scientific_review_reference": "Independent scientific reviewer confirms pre-existing accepted PNG, plot source, aggregate results, N2/report and historical provenance remain byte-exact. This receipt does not rerun numerical science or rendering.",
+  "publication_selection_boundary": "Omit optional SVG from current public selection; retain original SVG and failed native evidence privately, preserve historical generated-SVG provenance, disclose selected public subset, and retain already-existing PNG plus complete aggregate data and plot source unchanged. No new encoding or coordinate rewriting.",
+  "no_privacy_rule_registry_threshold_or_pin_change": true,
+  "future_native_guard_success_claimed": false,
+  "new_effects": false
+}

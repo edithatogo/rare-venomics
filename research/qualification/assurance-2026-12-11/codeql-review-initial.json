@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "reviewer": "independent verification agent; no authorship of workflow",
+  "review_type": "read-only exact-source and official-contract review",
+  "source_path": ".github/workflows/repository-assurance.yml",
+  "source_sha256": "09a8d6d657bdafaef3e2e0de27f28e3a709174484f2161c8ddbfdc35eefe427f",
+  "observed_at": "2026-12-10T20:49:46.508113+00:00",
+  "status": "source_review_requires_checksum_binding",
+  "accepted_design": [
+    "Existing workflow and weekly schedule reused; no additional scheduler.",
+    "Actions/Python/Rust matrix on ephemeral public hosted runner with 30-minute timeout,4096MB,2threads.",
+    "Contents/actions read only; checkout does not persist credentials; submodules false.",
+    "Official immutable init/analyze action915412ff23e8b7659517e607487dbeae018f2934 supports selected inputs.",
+    "Analyze upload never,upload-database false,wait-for-processing false prevents Code Scanning SARIF/database submission; ordinary Actions artifact preserves evidence.",
+    "No conclusion about provider default setup availability or absent configuration follows."
+  ],
+  "finding": {
+    "id": "A02-CODEQL-BUNDLE-01",
+    "severity": "medium",
+    "state": "open",
+    "description": "Explicit tools URL pins a release version but caller does not enforce source-expected size/SHA-256. Inspected pinned tools-download implementation has no digest enforcement.",
+    "requested_repair": "Download exact official release asset with expected size and SHA-256 checks,then provide its local tarball path to init.",
+    "asset": "codeql-bundle-linux64.tar.gz",
+    "version": "2.27.6",
+    "size_bytes": 696152722,
+    "sha256": "89824352b54c92eaff54dfcd27cfada6cb579a4c09d6668eba01a32d5a63745d"
+  },
+  "scope_limits": [
+    "Rust build mode none is supported but rust-analyzer can compile/execute build.rs and procedural macros; hosted untrusted-source execution remains distinct from provider write permissions.",
+    "No CodeQL execution or zero-findings result is claimed by source inspection.",
+    "SARIF findings,extraction failures,query coverage and runtimes must be received from actual runs.",
+    "Local attempted actionlint path did not exist; no local actionlint pass claimed."
+  ],
+  "sources": [
+    "https://github.com/github/codeql-action/blob/915412ff23e8b7659517e607487dbeae018f2934/init/action.yml",
+    "https://github.com/github/codeql-action/blob/915412ff23e8b7659517e607487dbeae018f2934/analyze/action.yml",
+    "https://github.com/github/codeql-action/blob/915412ff23e8b7659517e607487dbeae018f2934/src/tools-download.ts",
+    "https://api.github.com/repos/github/codeql-action/releases/tags/codeql-bundle-v2.27.6",
+    "https://docs.github.com/en/code-security/reference/code-scanning/codeql/build-options-for-compiled-languages"
+  ]
+}

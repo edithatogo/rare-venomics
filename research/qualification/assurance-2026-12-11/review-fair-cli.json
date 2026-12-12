@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "record_type": "independent_fair_cli_workflow_review",
+  "work_package": "WP-ASSURANCE-01",
+  "reviewer": "/root/supply_chain",
+  "author": "/root/fair_hub; integration and review repair by /root",
+  "reviewed_at_utc": "2026-12-10T21:15:58Z",
+  "date": "2026-12-11",
+  "timezone": "Australia/Brisbane",
+  "status": "accepted_bounded_addendum_after_repair",
+  "scope": "Five FAIR CLI addendum files plus integrated .github/workflows/fair-software.yml; separate metadata-link preservation receipt attached.",
+  "reviewed_files": [
+    {
+      "path": "/workspace/scratch/7436c39a8b56/assurance-integration/scripts/assurance_fair.py",
+      "size_bytes": 9005,
+      "sha256": "bfb92ef5415e123c94a428e311decc644e1093c66be915c1d51754d7355eb855"
+    },
+    {
+      "path": "/workspace/scratch/7436c39a8b56/assurance-integration/scripts/tests/test_assurance_fair.py",
+      "size_bytes": 10074,
+      "sha256": "5970299d352479312b6ab291e4f9a8dac2eeb10818963ee79024c449f899cb13"
+    },
+    {
+      "path": "/workspace/scratch/7436c39a8b56/assurance-integration/tools/assurance-fair/requirements.txt",
+      "size_bytes": 1887,
+      "sha256": "aae974a4da9962262178e3400302da7c68fbb67b7eb445d32072ff6856037f76"
+    },
+    {
+      "path": "/workspace/scratch/7436c39a8b56/assurance-integration/tools/assurance-fair/build-requirements.txt",
+      "size_bytes": 184,
+      "sha256": "05cafceb4327a0f1d8141b3cc5dc6b00ec623280e59a2e12c8f2fab019fdb8d5"
+    },
+    {
+      "path": "/workspace/scratch/7436c39a8b56/assurance-integration/research/qualification/assurance-2026-12-11/fair-cli-capture-qualification.json",
+      "size_bytes": 21107,
+      "sha256": "4d91127ac69159ab5627074fd4b1495f8ece671f4c1b9da93ec259b24159d4d9"
+    },
+    {
+      "path": "/workspace/scratch/7436c39a8b56/assurance-integration/.github/workflows/fair-software.yml",
+      "size_bytes": 2461,
+      "sha256": "d631b9cfa6366d1629fa469ccbdce9c07db143031bf53147e2b6ab9e2915843c"
+    }
+  ],
+  "initial_submission": [
+    {
+      "source": "/workspace/scratch/7436c39a8b56/fair-evidence/fair-cli-bundle/scripts/assurance_fair.py",
+      "destination": "scripts/assurance_fair.py",
+      "size_bytes": 8784,
+      "sha256": "27859e00fd8d887f5ca661d176966743dfafcdeb9db62f19e85528d7a3459a46"
+    },
+    {
+      "source": "/workspace/scratch/7436c39a8b56/fair-evidence/fair-cli-bundle/scripts/tests/test_assurance_fair.py",
+      "destination": "scripts/tests/test_assurance_fair.py",
+      "size_bytes": 8756,
+      "sha256": "4060eeb4a00877d7aa2223b8bca7f89afe4d7e1db9a66d36be66a33a1ff5f057"
+    },
+    {
+      "source": "/workspace/scratch/7436c39a8b56/fair-evidence/fair-cli-bundle/tools/assurance-fair/requirements.txt",
+      "destination": "tools/assurance-fair/requirements.txt",
+      "size_bytes": 1887,
+      "sha256": "aae974a4da9962262178e3400302da7c68fbb67b7eb445d32072ff6856037f76"
+    },
+    {
+      "source": "/workspace/scratch/7436c39a8b56/fair-evidence/fair-cli-bundle/tools/assurance-fair/build-requirements.txt",
+      "destination": "tools/assurance-fair/build-requirements.txt",
+      "size_bytes": 184,
+      "sha256": "05cafceb4327a0f1d8141b3cc5dc6b00ec623280e59a2e12c8f2fab019fdb8d5"
+    },
+    {
+      "source": "/workspace/scratch/7436c39a8b56/fair-evidence/fair-cli-capture-qualification.json",
+      "destination": "research/qualification/assurance-2026-12-11/fair-cli-capture-qualification.json",
+      "size_bytes": 21107,
+      "sha256": "4d91127ac69159ab5627074fd4b1495f8ece671f4c1b9da93ec259b24159d4d9"
+    }
+  ],
+  "formatting_repair_receipt": {
+    "path": "/workspace/scratch/7436c39a8b56/receipts/fair-format-repair.json",
+    "size_bytes": 660,
+    "sha256": "cec7bb29350260af9d9d192d02723f6e2e00b669fc10bd685e5547c0eb6bf99e"
+  },
+  "actual_tests": [
+    {
+      "runtime": "repository Python3.15.2",
+      "source": "original submitted runner/test",
+      "command": "/workspace/scratch/7436c39a8b56/rare-venomics/tools/hf-release/.venv/bin/python -m unittest discover -s scripts/tests -p test_assurance_fair.py -v",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "elapsed_seconds": 0.115,
+      "exit_code": 0
+    },
+    {
+      "runtime": "isolated pinned FAIR Python3.12.16",
+      "source": "original submitted runner/test",
+      "command": "/workspace/scratch/7436c39a8b56/fair-evidence/howfairis-locked/bin/python -m unittest discover -s scripts/tests -p test_assurance_fair.py -v",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "elapsed_seconds": 0.097,
+      "exit_code": 0
+    },
+    {
+      "runtime": "isolated pinned FAIR Python3.12.16",
+      "source_runner_sha256": "bfb92ef5415e123c94a428e311decc644e1093c66be915c1d51754d7355eb855",
+      "source_test_sha256": "5970299d352479312b6ab291e4f9a8dac2eeb10818963ee79024c449f899cb13",
+      "command": "/workspace/scratch/7436c39a8b56/fair-evidence/howfairis-locked/bin/python -m unittest discover -s scripts/tests -p test_assurance_fair.py -v",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "elapsed_seconds": 0.102,
+      "exit_code": 0
+    }
+  ],
+  "independent_checks": {
+    "installed_17_runtime_versions_match_exact_lock": true,
+    "all_17_runtime_hashes_match_retained_official_artifact_metadata": true,
+    "runtime_artifact_types": "15 universal wheels; ratelimit2.2.1 and voluptuous0.11.7 source archives",
+    "installed_build_backend": "setuptools84.2.1",
+    "independent_install_or_sdist_rebuild_repeated": false,
+    "upstream_semantics_inspected": [
+      "Explicit --branch prevents default-branch lookup and is used directly for remote raw URLs.",
+      "Exit1 with a known badge recommendation can follow a complete five-category assessment; exceptions remain diagnostics and incomplete assessment."
+    ],
+    "actual_source_bindings": "Real Git HEAD and README/CFF/CodeMeta/absent .howfairis.yml at 6074b9fb3fa28931b7521069782aab98ae49dde1 match the actual retained capture.",
+    "actual_transport_failure_replayed": "operational_failure; rawexit1; no score",
+    "actual_completed_capture_replayed": "assessment_completed_advisory; rawexit1; score3/5",
+    "workflow_pr_head_binding": "SOURCE_REVISION, checkout ref and artifact identity consistently use pull_request.head.sha or github.sha; no synthetic merge-ref/default-branch fallback.",
+    "workflow_permissions": "contents:read only; checkout credentials not persisted; no secret expressions or continue-on-error.",
+    "isolation": "Separate fixed Python3.12.16 venv, uv0.13.13, exact hash locks, pinned build backend, no implicit dependency resolution or build isolation, pip check.",
+    "credentials": "Invented GitHub/GitLab/API credentials, PYTHONPATH and HOME excluded from child; ambient NETRC replaced with an absent path. Standard network transport keys only retained by explicit allowlist.",
+    "artifacts": "Completed process, timeout and repaired launch-failure capture retain stdout/stderr hashes and assessment; workflow uploads capture directory under always().",
+    "score_policy": "No minimum score, badge mutation, external submission, certification or owner acceptance inferred."
+  },
+  "findings": [
+    {
+      "id": "A04-CLI-R1",
+      "severity": "P2",
+      "status": "repaired_and_independently_received",
+      "source_runner_sha256": "96a0a0e348ca60414aa25e8b64d370de7fabc974b5d2e945112ba0f0eb2826e5",
+      "finding": "CLI startup OSError escaped after output directory creation, leaving no structured failure artifact. It failed the job without falsely passing, but violated the capture evidence contract.",
+      "repair": "Catch OSError only around CLI launch; execution_outcome launch_failed, null raw_exit_code, safe exception type, empty stdout and bounded diagnostic stderr; finalize the normal three evidence files. Timeout is separately labelled runner_timeout.",
+      "accepted_runner_sha256": "bfb92ef5415e123c94a428e311decc644e1093c66be915c1d51754d7355eb855",
+      "accepted_tests_sha256": "5970299d352479312b6ab291e4f9a8dac2eeb10818963ee79024c449f899cb13",
+      "independent_recheck": "FileNotFoundError and PermissionError preserve all three files and correct hashes without exception details; command entrypoint returns1. Actual rawexit1 completed-advisory semantics still replay correctly."
+    }
+  ],
+  "retained_review_attempts": [
+    {
+      "path": "/workspace/scratch/7436c39a8b56/supply-chain-audit/independent-review-fair-cli-probes-v1.json",
+      "disposition": "Initial reviewer fault injection also intercepted Git check_output through subprocess.run before capture. Explicitly marked invalid for CLI-launch behavior; no finding inferred from it."
+    },
+    {
+      "path": "/workspace/scratch/7436c39a8b56/supply-chain-audit/independent-review-fair-cli-probes-v2.json",
+      "disposition": "Corrected independent fault injection preserved real Git bindings then intercepted only CLI launch; reproduced the empty artifact directory."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "/workspace/scratch/7436c39a8b56/supply-chain-audit/independent-review-fair-cli-probes-final.json",
+      "size_bytes": 7348,
+      "sha256": "943a42f20fdf8bc8acf5bada406cae337b82537ec0d8a65c7506b2e02c36b2bf"
+    },
+    {
+      "path": "/workspace/scratch/7436c39a8b56/supply-chain-audit/independent-review-fair-cli-probes-v1.json",
+      "size_bytes": 997,
+      "sha256": "d41e024c67748b8286fa06e260fe8a07cc8eba9c5d4466b3b7a2c46eaf302196"
+    },
+    {
+      "path": "/workspace/scratch/7436c39a8b56/supply-chain-audit/independent-review-fair-cli-probes-v2.json",
+      "size_bytes": 532,
+      "sha256": "f5544f310faed0d1816e7f454484b53da390ab7fbbddf567bb152cdd442b0c39"
+    },
+    {
+      "path": "/workspace/scratch/7436c39a8b56/supply-chain-audit/independent-review-fair-card-links.json",
+      "size_bytes": 4283,
+      "sha256": "ce7e18b696e08de5c5571b002103e19d95db1ea5f82408cacd36254a2aee29b1"
+    }
+  ],
+  "limitations": [
+    "No product file edits, fresh remote CLI assessment, installation, provider settings change, remote write, publication or source-data processing performed by this reviewer.",
+    "Actual network assessment and author installation evidence remain bound to their original source and helper identities. This review qualifies the integrated successor through source inspection, exact replay and negative controls, not an invented hosted run.",
+    "Pre-execution source/tool/output guard failures still stop before capture; installer failures remain workflow failures with Actions logs. The repair concerns launch failure after validated preflight.",
+    "Full current-base installed-hook/hosted checks, exact-candidate FAIR run, receiving-main and release publication/attestation remain separate root acceptance steps.",
+    "The original nine-test coverage receipt is historical to the original submission; no new coverage percentage is inferred for the repaired ten-test successor."
+  ]
+}

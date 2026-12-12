@@ -1,0 +1,87 @@
+{
+  "actionlint": "integration_gate_pending",
+  "base_revision": "be722d5e4e6ead79a0169af1bccd9f1f9e9de180",
+  "candidate_code_sha256": "a84b1f875408b2ba1c252590172c2fdc29a74ce1692d73af9958e0b110ebacdb",
+  "candidate_status": "uncommitted_local_implementation",
+  "coverage": {
+    "covered_branches": 104,
+    "covered_lines": 269,
+    "excluded_lines": 0,
+    "missing_branches": 2,
+    "missing_lines": 1,
+    "num_branches": 106,
+    "num_partial_branches": 2,
+    "num_statements": 270,
+    "percent_branches_covered": 98.11320754716981,
+    "percent_branches_covered_display": "98",
+    "percent_covered": 99.20212765957447,
+    "percent_covered_display": "99",
+    "percent_statements_covered": 99.62962962962963,
+    "percent_statements_covered_display": "99"
+  },
+  "coverage_version": "7.18.0",
+  "execution": "actual source reads, byte/hash equality, full gzip CRC and byte-revalidated resume",
+  "focused_test_log": {
+    "path": "focused-tests.log",
+    "sha256": "11b3c2cfef6065b00ee24023dd387aee64ce6a6e9f71cd197bfdaa447d08f3c3"
+  },
+  "focused_test_methods_passed": 15,
+  "historical_candidate_code_sha256": "a03d0de4089f76e9a27294d7877238bf53440f4fda3b69ae0b297b386477569f",
+  "historical_receipts": [
+    {
+      "duration_seconds": 10.999642,
+      "path": "attempt-0001.json",
+      "sha256": "a3c631817ab9391f0a2b28866c1b4f1e48ca994a5161eafd3a606072ffba05bf",
+      "verified_bytes": 6027603,
+      "verified_objects": 2
+    },
+    {
+      "duration_seconds": 9.187818,
+      "path": "attempt-0002.json",
+      "sha256": "a2321fb69b8c9d9f02f7ee0d5f119e3a1cb22c3bc148e192e6de0c919d650802",
+      "verified_bytes": 6027603,
+      "verified_objects": 2
+    }
+  ],
+  "historical_scope": "Earlier byte-qualified local attempts before the HTTP framing exception refinement; not current-candidate qualification.",
+  "limitations": [
+    "Not exact candidate GitHub native-hook, protected integration or receiving-main evidence.",
+    "No private cohort files or scientific analysis executed.",
+    "No public redistribution or scientific admission follows.",
+    "One small public-reference pilot cannot establish a PR-volume or end-to-end CI reduction.",
+    "Resume re-downloads every selected object because originals are discarded. No prior receipt substitutes for new byte checks."
+  ],
+  "performed_on": "2026-12-10",
+  "python": "3.15.2",
+  "receipts": [
+    {
+      "duration_seconds": 9.081852,
+      "path": "attempt-0003.json",
+      "sha256": "6f57b98ee053727676ec54af011dc8c657a22421945875fcf68b499eb3cbfd75",
+      "verified_bytes": 6027603,
+      "verified_objects": 2
+    },
+    {
+      "duration_seconds": 8.108815,
+      "path": "attempt-0004.json",
+      "sha256": "59138725204edc4703d2c35fee2a75340345f570352fbcc39812f492341d46bf",
+      "verified_bytes": 6027603,
+      "verified_objects": 2
+    }
+  ],
+  "record_type": "bounded_acquisition_batch_pilot",
+  "ruff": "passed",
+  "schema_version": 1,
+  "strict_pyright": "passed",
+  "workflow_consolidation": {
+    "caller_lines_after": 92,
+    "caller_lines_before": 240,
+    "callers": 2,
+    "method": "same existing triggers, source-scope checks and raw cleanup; extract inline execution to one tested runner and shared pinned-runtime action",
+    "new_scheduler": false,
+    "permissions_changed": false,
+    "shared_component_lines": 32,
+    "shared_runner_lines": 466
+  },
+  "yaml_parse": "passed"
+}

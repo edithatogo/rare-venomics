@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-11",
+  "scope": "bounded primary-source follow-up and source access; no new scientific N0/N1 frozen",
+  "searches": [
+    {
+      "engine": "system2",
+      "query": "\"10.1371/journal.pntd.0008299\" control pooled captive correction",
+      "outcome": "Current article still contains conflicting Control descriptions; no resolving correction returned."
+    },
+    {
+      "engine": "system1",
+      "query": "\"10.1371/journal.pntd.0008299\" correction OR control OR captive",
+      "domains": [
+        "journals.plos.org",
+        "ncbi.nlm.nih.gov"
+      ],
+      "outcome": "No specific indexed resolution found; this is not evidence of absence."
+    },
+    {
+      "engine": "system1",
+      "query": "\"Morbakka virulenta\" \"gonads\" \"three\" genome",
+      "outcome": "Original Nature paper describes three collected male specimens; OIST describes one genome male. Follow-up NCBI SRA mapping obtained."
+    },
+    {
+      "engine": "system2",
+      "query": "\"PXD043541\"",
+      "outcome": "Official ProteomeXchange deposition located; PRIDE original metadata/files acquired."
+    },
+    {
+      "engine": "system1",
+      "query": "\"Molecular mechanisms underlying intraspecific variation in snake venom\" supplementary",
+      "outcome": "Author-hosted primary article accessed; exact study units recovered. Original accepted-abundance supplements not acquired; access attempts logged separately."
+    },
+    {
+      "engine": "system2",
+      "query": "\"Chironex fleckeri\" ontogenetic venom proteomics data",
+      "outcome": "Additional primary articles located; specimen and dataset reuse checked; no independent population comparison admitted."
+    }
+  ],
+  "primary_sources": [
+    {
+      "url": "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD043541",
+      "web_ref": "turn535774252search0",
+      "role": "original deposition discovery"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD043541",
+      "role": "licence/platform/source release metadata; exact private response hashed in public projection"
+    },
+    {
+      "url": "https://drokyta.com/wp-content/uploads/2019/08/43_amazonas_jprot_2018.pdf",
+      "web_ref": "turn791388009search7",
+      "role": "author-hosted original article; private reading only"
+    },
+    {
+      "url": "https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0008299",
+      "web_ref": "turn195288982search0",
+      "role": "current Control inconsistency and reference-cohort relationship"
+    },
+    {
+      "url": "https://www.nature.com/articles/s41559-019-0853-y",
+      "web_ref": "turn791388009search0",
+      "role": "Morbakka collection statement"
+    },
+    {
+      "url": "https://marinegenomics.oist.jp/morbakka_virulenta/viewer/info?project_id=70",
+      "web_ref": "turn791388009search1",
+      "role": "Morbakka genome description"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4445812/",
+      "web_ref": "turn535774252search9",
+      "role": "Chironex one RNA specimen and prior MS reuse"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4379534/",
+      "web_ref": "turn535774252search14",
+      "role": "Chironex specimen and preparation mapping limitations"
+    }
+  ],
+  "not_done": [
+    "author contact",
+    "new experiments",
+    "effect fitting",
+    "changes to frozen first results",
+    "publication by this source agent"
+  ]
+}

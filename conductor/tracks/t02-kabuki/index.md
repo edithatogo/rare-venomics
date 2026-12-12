@@ -4,4 +4,49 @@
 - [Bounded implementation plan](plan.md)
 - [Project tracks registry](../../tracks.md)
 
-Status: **planned, not executed**. No person or agent currently owns implementation. A future receiving owner must explicitly accept scope.
+**Selected CpG discovery and replication complete; broader T02 in progress.**
+The [aggregate results and limitations][completion-report] and [source-bound
+receiving evidence][completion] record all three frozen discovery models, all
+three replication models, both observation families per model and all three
+E3 summaries. All 12 inference cells were independently accepted. The six
+discovery cells and frozen selections were received before replication.
+
+Result-specific N2 covers all six scientific analyses and the original primary
+run/replay. Its disposition is a transparent reproducibility benchmark; no
+standalone manuscript or clinical signature claim is established. Four
+position-adjusted discovery selections are empty, so their E3 selected-family
+tests and agreement statistics are absent or undefined, as specified. These
+results are retained alongside the primary transfer results.
+
+The [canonical history][canonical-history] preserves selected40 admission,
+protocol `86911df6` frozen at 07:25:28 UTC on 10 December and the original
+primary discovery under exact main `7007811e`. Resumption on exact source
+`fc490de0` has separately received technical bindings and byte-identical
+primary numerical replay. The scientific choices did not change. Both earlier
+array-row exit-137 attempts and their unknown partial-fit state remain recorded.
+
+The separate [primary no-fit M receiving][primary-m]
+on `b86587b0` / `0fa72b4d` remains unchanged, including its original false
+admission and effect flags and preserved interrupted/failed M attempts. The
+[fixed-column design addendum][fixed-column]
+distinguishes production-column readiness from earlier rebuilt-level checks.
+All 17 assay flags and both diagnostic conventions remain preserved.
+
+The [N1 status index](../t07-backend-qualification/n1.md) points to the unchanged
+governing protocol. Regional/pathway inference, clinical validation and the
+wider P1 decision remain outside this completion. `T02.results` stays
+`in_progress` in the canonical dependency graph. `WP-KABUKI-CPG-01` groups this
+bounded work under [issue #15](https://github.com/edithatogo/rare-venomics/issues/15);
+its repository delivery is received through [PR #206][delivery-pr]. The
+[receiving record][delivery] binds the accepted candidate to main `98cbcbd7`,
+all seven passing PR checks and 44/44 receiving Strict checks. The package
+is marked `received`; its historical writer paths are released.
+
+[canonical-history]: ../../../research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json
+[primary-m]: ../../../research/qualification/selected40-primary-m-independent-review-v2-2026-12-10.json
+[fixed-column]: ../../../research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.json
+[completion]: ../../../research/qualification/kabuki-cpg-completion-2026-12-10.json
+[completion-report]: ../../../research/qualification/kabuki-cpg-completion-2026-12-10.md
+
+[delivery-pr]: https://github.com/edithatogo/rare-venomics/pull/206
+[delivery]: ../../../research/qualification/kabuki-cpg-receiving-main-2026-12-11.json

@@ -1,0 +1,455 @@
+{
+  "schema_version": 1,
+  "protocol_sha256": "19a9f0da6463c2313156ff46309a2ae3a8a9323a1e91d4c5d510d90c2c8b7a51",
+  "helper_sha256": "13369e3d0477722f308da6a9107d2efc5866a71c0b0ae2efc29cc4fec7fdbefb",
+  "source_objects": [
+    {
+      "file": "csiro-ipt-current.zip",
+      "bytes": 52224,
+      "sha256": "aaea0cb8c1fb297c6209b890266343c894a56833f4b84ed266fb2f3a1e413ee7"
+    },
+    {
+      "file": "csiro-ipt-v1.0.zip",
+      "bytes": 45632,
+      "sha256": "9774a3b9221775a48d6a958145bc1f7bef165493663a5a9759d3c89174b992fe"
+    },
+    {
+      "file": "csiro-ipt-v1.10.zip",
+      "bytes": 46421,
+      "sha256": "cdd9f0b165d042ace442d8cf16a805c14b16c1f604c47765641d2e68e874a37b"
+    },
+    {
+      "file": "historical-original-20171018.zip",
+      "bytes": 1305845,
+      "sha256": "3e52eb989b7bd9e9bb9536664cfe587dbc49a0bccd2a70b5ff2a44f5a982bc3c",
+      "member": "AU_NESP-TWQ-2-2-3_CSIRO_Venomous-Jellyfish-DB_extract_20171018.csv",
+      "member_bytes": 117462,
+      "member_sha256": "6bcae337a48217149f217455d656a77fa1c40b671102eeca817ce5ebc3dde42f"
+    }
+  ],
+  "original_sources": {
+    "expanded-original.zip": {
+      "rows": 1081,
+      "columns": 51,
+      "source_categories": {
+        "sting": 1013,
+        "specimen": 61,
+        "salp": 7
+      }
+    },
+    "historical-service.csv": {
+      "rows": 265,
+      "columns": 48,
+      "source_categories": {
+        "sting": 228,
+        "specimen": 36,
+        "salp": 1
+      }
+    },
+    "historical-original-20171018.zip": {
+      "rows": 265,
+      "columns": 46,
+      "source_categories": {
+        "sting": 228,
+        "specimen": 36,
+        "salp": 1
+      }
+    }
+  },
+  "historical_original_vs_service": {
+    "shared_keys": 265,
+    "left_only": 0,
+    "right_only": 0,
+    "EVENT_TYPE_disagreements": 0,
+    "YEAR_disagreements": 0,
+    "MONTH_disagreements": 0
+  },
+  "historical_original_vs_expanded": {
+    "shared_keys": 265,
+    "left_only": 0,
+    "right_only": 816,
+    "EVENT_TYPE_disagreements": 0,
+    "YEAR_disagreements": 0,
+    "MONTH_disagreements": 0
+  },
+  "occurrence_sources": {
+    "csiro-ipt-current.zip": {
+      "rows": 1081,
+      "columns": 66,
+      "occurrence_member_sha256": "f0367fe02576c04cf69706561a7d3ad47761bb2cc11cebf4f06d9b58a4a5955e",
+      "metadata_member_sha256": "d0f115a9b6fad908333a48513a5870e52baad230d3f9f033b3e3fa0c6d54494f",
+      "absent_selected_fields": [],
+      "fields": {
+        "id": {
+          "present": true,
+          "nonempty": 1081,
+          "distinct_nonempty": 1081
+        },
+        "occurrenceID": {
+          "present": true,
+          "nonempty": 1081,
+          "distinct_nonempty": 1081
+        },
+        "catalogNumber": {
+          "present": true,
+          "nonempty": 1081,
+          "distinct_nonempty": 1081
+        },
+        "recordNumber": {
+          "present": true,
+          "nonempty": 0,
+          "distinct_nonempty": 0
+        },
+        "basisOfRecord": {
+          "present": true,
+          "nonempty": 1081,
+          "distinct_nonempty": 1
+        },
+        "eventID": {
+          "present": true,
+          "nonempty": 0,
+          "distinct_nonempty": 0
+        },
+        "organismID": {
+          "present": true,
+          "nonempty": 0,
+          "distinct_nonempty": 0
+        },
+        "individualCount": {
+          "present": true,
+          "nonempty": 0,
+          "distinct_nonempty": 0
+        },
+        "organismQuantity": {
+          "present": true,
+          "nonempty": 1081,
+          "distinct_nonempty": 1
+        },
+        "organismQuantityType": {
+          "present": true,
+          "nonempty": 1081,
+          "distinct_nonempty": 1
+        },
+        "associatedOccurrences": {
+          "present": true,
+          "nonempty": 0,
+          "distinct_nonempty": 0
+        },
+        "materialSampleID": {
+          "present": true,
+          "nonempty": 0,
+          "distinct_nonempty": 0
+        },
+        "year": {
+          "present": true,
+          "nonempty": 0,
+          "distinct_nonempty": 0
+        },
+        "month": {
+          "present": true,
+          "nonempty": 0,
+          "distinct_nonempty": 0
+        }
+      },
+      "source_key_intersection": {
+        "id": 1081,
+        "occurrenceID": 1081,
+        "catalogNumber": 1081,
+        "recordNumber": 0
+      },
+      "same_row_identifier_agreement": {
+        "id": 1081,
+        "occurrenceID": 1081,
+        "catalogNumber": 1081,
+        "recordNumber": 0
+      },
+      "source_types_mapped_to_HumanObservation": {
+        "sting": 1013,
+        "specimen": 61,
+        "salp": 7
+      }
+    },
+    "csiro-ipt-v1.0.zip": {
+      "rows": 1081,
+      "columns": 57,
+      "occurrence_member_sha256": "5a6b58e5bc4af6a71cab48094475a8a492103e0e5b9f4efc488f29b55ec198b4",
+      "metadata_member_sha256": "52db34cbfc613e3c2db76d8bb08182fbd35595deb8122b81b76e638417a2567b",
+      "absent_selected_fields": [
+        "associatedOccurrences",
+        "materialSampleID"
+      ],
+      "fields": {
+        "id": {
+          "present": true,
+          "nonempty": 1081,
+          "distinct_nonempty": 1081
+        },
+        "occurrenceID": {
+          "present": true,
+          "nonempty": 1081,
+          "distinct_nonempty": 1081
+        },
+        "catalogNumber": {
+          "present": true,
+          "nonempty": 1081,
+          "distinct_nonempty": 1081
+        },
+        "recordNumber": {
+          "present": true,
+          "nonempty": 0,
+          "distinct_nonempty": 0
+        },
+        "basisOfRecord": {
+          "present": true,
+          "nonempty": 1081,
+          "distinct_nonempty": 1
+        },
+        "eventID": {
+          "present": true,
+          "nonempty": 0,
+          "distinct_nonempty": 0
+        },
+        "organismID": {
+          "present": true,
+          "nonempty": 0,
+          "distinct_nonempty": 0
+        },
+        "individualCount": {
+          "present": true,
+          "nonempty": 0,
+          "distinct_nonempty": 0
+        },
+        "organismQuantity": {
+          "present": true,
+          "nonempty": 1081,
+          "distinct_nonempty": 1
+        },
+        "organismQuantityType": {
+          "present": true,
+          "nonempty": 1081,
+          "distinct_nonempty": 1
+        },
+        "associatedOccurrences": {
+          "present": false,
+          "nonempty": null,
+          "distinct_nonempty": null
+        },
+        "materialSampleID": {
+          "present": false,
+          "nonempty": null,
+          "distinct_nonempty": null
+        },
+        "year": {
+          "present": true,
+          "nonempty": 0,
+          "distinct_nonempty": 0
+        },
+        "month": {
+          "present": true,
+          "nonempty": 0,
+          "distinct_nonempty": 0
+        }
+      },
+      "source_key_intersection": {
+        "id": 1081,
+        "occurrenceID": 1081,
+        "catalogNumber": 1081,
+        "recordNumber": 0
+      },
+      "same_row_identifier_agreement": {
+        "id": 1081,
+        "occurrenceID": 1081,
+        "catalogNumber": 1081,
+        "recordNumber": 0
+      },
+      "source_types_mapped_to_HumanObservation": {
+        "sting": 1013,
+        "specimen": 61,
+        "salp": 7
+      }
+    },
+    "csiro-ipt-v1.10.zip": {
+      "rows": 1081,
+      "columns": 66,
+      "occurrence_member_sha256": "39219dad7586fc4b04d70612caa48c705eb042bf142353cbb0320d6411f5a8ff",
+      "metadata_member_sha256": "5ee7d2a56d34db7a387657befac927f75b292f92d12d13e25f19333cc3a4dbdc",
+      "absent_selected_fields": [],
+      "fields": {
+        "id": {
+          "present": true,
+          "nonempty": 1081,
+          "distinct_nonempty": 1081
+        },
+        "occurrenceID": {
+          "present": true,
+          "nonempty": 1081,
+          "distinct_nonempty": 1081
+        },
+        "catalogNumber": {
+          "present": true,
+          "nonempty": 1081,
+          "distinct_nonempty": 1081
+        },
+        "recordNumber": {
+          "present": true,
+          "nonempty": 0,
+          "distinct_nonempty": 0
+        },
+        "basisOfRecord": {
+          "present": true,
+          "nonempty": 1081,
+          "distinct_nonempty": 1
+        },
+        "eventID": {
+          "present": true,
+          "nonempty": 0,
+          "distinct_nonempty": 0
+        },
+        "organismID": {
+          "present": true,
+          "nonempty": 0,
+          "distinct_nonempty": 0
+        },
+        "individualCount": {
+          "present": true,
+          "nonempty": 0,
+          "distinct_nonempty": 0
+        },
+        "organismQuantity": {
+          "present": true,
+          "nonempty": 1081,
+          "distinct_nonempty": 1
+        },
+        "organismQuantityType": {
+          "present": true,
+          "nonempty": 1081,
+          "distinct_nonempty": 1
+        },
+        "associatedOccurrences": {
+          "present": true,
+          "nonempty": 0,
+          "distinct_nonempty": 0
+        },
+        "materialSampleID": {
+          "present": true,
+          "nonempty": 0,
+          "distinct_nonempty": 0
+        },
+        "year": {
+          "present": true,
+          "nonempty": 0,
+          "distinct_nonempty": 0
+        },
+        "month": {
+          "present": true,
+          "nonempty": 0,
+          "distinct_nonempty": 0
+        }
+      },
+      "source_key_intersection": {
+        "id": 1081,
+        "occurrenceID": 1081,
+        "catalogNumber": 1081,
+        "recordNumber": 0
+      },
+      "same_row_identifier_agreement": {
+        "id": 1081,
+        "occurrenceID": 1081,
+        "catalogNumber": 1081,
+        "recordNumber": 0
+      },
+      "source_types_mapped_to_HumanObservation": {
+        "sting": 1013,
+        "specimen": 61,
+        "salp": 7
+      }
+    }
+  },
+  "occurrence_version_comparison": {
+    "csiro-ipt-current.zip": {
+      "shared_keys": 1081,
+      "archived_only": 0,
+      "current_only": 0,
+      "fields_not_comparable": [],
+      "selected_field_disagreements": {
+        "id": 0,
+        "occurrenceID": 0,
+        "catalogNumber": 0,
+        "recordNumber": 0,
+        "basisOfRecord": 0,
+        "eventID": 0,
+        "organismID": 0,
+        "individualCount": 0,
+        "organismQuantity": 0,
+        "organismQuantityType": 0,
+        "associatedOccurrences": 0,
+        "materialSampleID": 0,
+        "year": 0,
+        "month": 0
+      }
+    },
+    "csiro-ipt-v1.0.zip": {
+      "shared_keys": 1081,
+      "archived_only": 0,
+      "current_only": 0,
+      "fields_not_comparable": [
+        "associatedOccurrences",
+        "materialSampleID"
+      ],
+      "selected_field_disagreements": {
+        "id": 0,
+        "occurrenceID": 0,
+        "catalogNumber": 0,
+        "recordNumber": 0,
+        "basisOfRecord": 0,
+        "eventID": 0,
+        "organismID": 0,
+        "individualCount": 0,
+        "organismQuantity": 0,
+        "organismQuantityType": 0,
+        "year": 0,
+        "month": 0
+      }
+    },
+    "csiro-ipt-v1.10.zip": {
+      "shared_keys": 1081,
+      "archived_only": 0,
+      "current_only": 0,
+      "fields_not_comparable": [],
+      "selected_field_disagreements": {
+        "id": 0,
+        "occurrenceID": 0,
+        "catalogNumber": 0,
+        "recordNumber": 0,
+        "basisOfRecord": 0,
+        "eventID": 0,
+        "organismID": 0,
+        "individualCount": 0,
+        "organismQuantity": 0,
+        "organismQuantityType": 0,
+        "associatedOccurrences": 0,
+        "materialSampleID": 0,
+        "year": 0,
+        "month": 0
+      }
+    }
+  },
+  "scope": "Exact source-record linkage only; no person/event deduplication, clinical text or effect estimation.",
+  "original_excel_bytes_recovered": false,
+  "official_excel_to_csv_export_recovered": true,
+  "scientific_admission": false,
+  "falsification": {
+    "actual_source_projection": "passed",
+    "invented_positive_fixture": "passed",
+    "malformed_control_rows": "entirely_invented",
+    "rejected_mutations": [
+      "duplicate_key",
+      "row_width",
+      "schema",
+      "external_xml",
+      "extra_member",
+      "wrong_hash"
+    ],
+    "clinical_values_or_identifiers_emitted": false
+  }
+}

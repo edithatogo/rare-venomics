@@ -1,4 +1,4 @@
-# T06: Genetic mechanism × toxin perturbation feasibility
+# T06: Host response and conditional genetic susceptibility
 
 - [Specification](spec.md)
 - [Bounded implementation plan](plan.md)
@@ -6,7 +6,57 @@
 - [Prospective N1 protocol and synthetic consumer](n1.md)
 - [Project tracks registry](../../tracks.md)
 
-Status: source/N0 qualification is accepted. The current T06 integration lane owns
-the prospective VenomSeq N1 and bounded synthetic implementation. Run-specific
-scientific freeze and actual-device acceptance remain open; the original
-mechanistic T06.01–.04 milestones and clinical claims remain held.
+Status: the bounded VenomSeq source/N0 qualification is accepted. Its prospective
+N1 and synthetic consumer do not establish a frozen scientific run. The owner's
+11 December instruction also permits independent host-response datasets and
+results, with organism, donor, exposure and measurement distinctions preserved.
+The selected four-donor GSE287744 finite-response benchmark has executed and
+reached immutable publication; see the
+[complete first results](../../../research/releases/2026-12-11-venomics-first-results/N2.md).
+Admission remains specific to each additional workload. The original
+genetic-susceptibility and clinical claims remain conditional.
+
+- [Independent-stream acquisition and source requirements](../../../research/qualification/venomics-source-expansion-2026-12-11/README.md)
+- Independent milestones: `T06.host_response_admission` and `T06.host_response_results`.
+- Linked susceptibility retains `T06.results` and its existing source-specific gates.
+- The separately framed GSE92866 allergy/immunotherapy pilot uses
+  `T06.allergy_response_admission` and `T06.allergy_response_results`; its
+  [new protocol](../../../research/analyses/venomics-vit-pilot-2026-12-11/t06/n1.json)
+  preserves the eleven-person denominator and the author-RMA measurement scale.
+- Its [complete executed results and independent N2](../../../research/releases/2026-12-11-venomics-vit-results/N2.md)
+  now retain all 18,487 features, zero exclusions and full person-omission
+  sensitivity. The original-study and later reuse evidence support a
+  reproducibility benchmark; clinical and population claims remain held.
+- The [GSE240503 early-immunotherapy intake](../../../research/releases/2026-12-11-t06-early-vit-originals/dataset-card.md)
+  is a separate sorted Th2-cell RNA-seq source: 187 assays from 38
+  source-labelled people. The processed workbook, article and linked original
+  code are acquired; source-specific measurement, missingness and batch
+  qualification precede any new analysis.
+- [Remaining source and batch curation](../../../research/qualification/venomics-curation-2026-12-11/README.md)
+  narrows resolved questions while retaining the mouse control, biological-unit,
+  normalization, processing and clinical-interpretation limits.
+
+## Early-VIT supplements and design, 12 December 2026
+
+All four original GSE240503 supplements are received and source-checked. The
+complete 111 published gene/group/time families show partial correspondence
+with GEO, including five baseline-count discrepancies. Person plus author-batch
+plus time has rank 25/27 in the venom group: 8-hour and 24-hour coefficients are
+not estimable. Day 7 is algebraically estimable but measurement/export and QC
+conditions remain unresolved. No new response effects or scientific admission
+follow from this source check. Exact source identities, aggregate diagnostics
+and replay instructions are in [the follow-through](../../../research/qualification/venomics-source-followthrough-2026-12-12/t06/README.md).
+The previously completed GSE287744 and GSE92866 benchmarks retain their own
+frozen source/consumer identities and limited interpretations.
+
+## Assay-linked archive and protocol resolution, 12 December 2026
+
+The [new source audit](../../../research/qualification/venomics-evidence-resolution-2026-12-12/t06/README.md)
+joins all 187 GEO assays to ENA through explicit experiment, BioSample and
+library keys. Read counts are now assay-linked; RNA quality and missingness
+decisions remain unlinked. Archive mean read lengths split into 156 runs at
+75 bases and 31 at 85, conflicting with GEO's uniform nominal protocol.
+Public code history supplies no exact saved export. The prospective protocol
+states an estimable 12-pair Day 7 design and separates a finite-file benchmark
+from a biological analysis requiring a measurement/QC/batch contract. No new
+response effects or biological admission are claimed.

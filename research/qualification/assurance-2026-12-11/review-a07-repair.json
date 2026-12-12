@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "actual_reviewer": "supply_chain",
+  "disposition": "source_repairs_accepted_derived_result_refresh_pending",
+  "supersedes_findings": "independent-review-a05-a07-v1.json",
+  "reviewed_source": {
+    "path": "scripts/operational_health.py",
+    "bytes": 8189,
+    "sha256": "26fa7b7f41f3a57f088f5cd16f2da0717c631092dd30cfff059f859ba7bd5b3d"
+  },
+  "reviewed_tests": {
+    "path": "scripts/tests/test_operational_health.py",
+    "sha256": "689ada3fbf0162e14ad92468ddc4f3b169a563e651f84024e57a845fb09cd628",
+    "methods_passed": 7
+  },
+  "input_sha256": "d2c738b643a0c98df7eaba323b925f8a740c1331f4adb939db2823d6d09ee711",
+  "current_result_sha256": "a86ae4771bf0c4fc60db56b0e069350634259b0e71dcb1bf673f66c2b7e200a5",
+  "real_replay_equal": false,
+  "captured_runs": 302,
+  "selected_runs": 269,
+  "targeted_probes": {
+    "last_success_uses_latest_completion": true,
+    "failure_episode_uses_completion_order": true,
+    "invalid_chronology_rejected": true,
+    "post_window_censoring": true
+  },
+  "source_unchanged_during_review": true,
+  "limitations": [
+    "Same bounded main-push creation cohort; excludes other events.",
+    "Completion ordering is a metadata proxy, not evidence that a particular code change repaired an incident.",
+    "Timestamp and input identities do not prove provider account controls or data authenticity beyond captured source evidence.",
+    "No change to scientific numerical contract or production input data."
+  ],
+  "required_followup": "Preserve original operations.json, regenerate with repaired source from unchanged captured input, and independently receive the new output. Current operations.json still has the original source projection."
+}

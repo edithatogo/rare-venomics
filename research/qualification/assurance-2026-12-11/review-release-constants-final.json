@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "status": "accepted_within_narrow_scope",
+  "observed_at": "2026-12-10T21:50:22.204231+00:00",
+  "staged_tree": "6e4531efe4fc34b235a35effa797cd0c952c5d65",
+  "manifest_sha256": "76560d15344decfc637dbaec2bf942b05dc77223e2ba0cd35880d34472a74f48",
+  "publication_plan_sha256": "880d7e6c3e1919e5e73674dc8c792eacb1cb655c77b7bfc3adef71f9ed2f1986",
+  "publisher_workflow_sha256": "7b4ba3da55d2fa6cd5342f6933311e39ee0b7b14acae2fe807657f223151ecbb",
+  "repository_assurance_workflow_sha256": "75165a8fd7bdc7b5168d2af2be192685f42efab971e4255ee05352de582308a8",
+  "publisher_restored_prior_sha256": "f0f9d6aac3afaefcfbf76cde0e2eaf3bd185b6c25266e51e62110987e4cbd2b9",
+  "checks": {
+    "only_two_manifest_constants_and_one_plan_constant_changed_since_accepted_source": true,
+    "all_four_metadata_payloads_match_manifest": true,
+    "readme_preimage_guard_matches_fresh_owner_readback": true,
+    "standalone_plan_has_one_release_and_no_consumers": true,
+    "repository_assurance_workflow_unchanged": true
+  },
+  "readme_preimage_evidence": {
+    "path": "research/qualification/assurance-2026-12-11/fair-hub-refresh34-card-inputs.json",
+    "sha256": "3df135c37c91e4be5c5ee00b3f906d12e8972e52ab275c748aabf543c6d87753",
+    "hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+    "readme_size_bytes": 9428,
+    "readme_sha256": "c88f3a977feaf8eb6f05ad35d1081ab6bc13babe7388a1a646af4713e9c50a08"
+  },
+  "retained_failed_review_attempt": {
+    "status": "failed_assertion_before_completion",
+    "cause": "The reviewer initially assumed the predecessor 7098-byte README preimage was unchanged after PR209. The current owner readback records a new 9428-byte preimage; the refreshed manifest matches it. No product defect or remote read failure is inferred from that stale assertion.",
+    "repair": "Compare the guard with the refreshed immutable-revision receipt rather than the predecessor guard."
+  },
+  "limitations": [
+    "This verifies fixed digest propagation and preserved workflow logic. Independent 34-release metadata/source qualification is supplied by its owner and separate reviewer.",
+    "No fresh remote read was performed by this narrow review; the preimage was compared with the source-bound owner receipt.",
+    "Actual hosted CodeQL/Grype/publication/signature/verification and receiving results remain distinct."
+  ],
+  "repository_writes": false
+}

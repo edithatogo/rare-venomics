@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "record_type": "owner_research_use_determination_and_t00_reconciliation",
+  "recorded_on": "2026-12-10",
+  "timezone": "Australia/Brisbane",
+  "reviewed_main": "fe7873cb8fd719603496b26f3543a576d923030c",
+  "owner_determination": {
+    "statement": "The rights for each have been resolved and all can be used.",
+    "scope": "All 29 accession records in the existing rights register, for current project research use.",
+    "status": "owner_confirmed",
+    "registered_accessions": [
+      "GSE97362",
+      "GSE116300",
+      "GSE218186",
+      "GSE74432",
+      "GSE191276",
+      "GSE191274",
+      "GSE167230",
+      "GSE66552",
+      "GSE125367",
+      "GSE152427",
+      "GSE152421",
+      "GSE221644",
+      "GSE269416",
+      "GSE261305",
+      "PXD003403",
+      "GSE86829",
+      "GSE86831",
+      "GSE86833",
+      "GSE92580",
+      "GSE92577",
+      "GSE92579",
+      "GSE289159",
+      "GSE289158",
+      "GSE299394",
+      "GSE309381",
+      "GSE128801",
+      "GSE120428",
+      "GSE301386",
+      "GSE154566"
+    ],
+    "registered_accession_count": 29,
+    "original_rights_register": {
+      "path": "research/registries/dataset-rights.json",
+      "git_blob_sha1": "3833dd5cc0068735a5143fd7eed30f3553134385"
+    },
+    "independent_licence_documents_inspected": false,
+    "public_redistribution_scope": "Not separately specified by this statement. Retain exact artifact distribution decisions, source notices, controlled-access and disclosure boundaries.",
+    "institutional_current_use": "Already received on 8 December 2026; see research/qualification/acquisition-admission-2026-12-08/institutional-current-use.json."
+  },
+  "separation": {
+    "research_use_rights_blocker_for_registered_scope": false,
+    "source_access_and_integrity_still_required": true,
+    "public_redistribution_automatically_cleared": false,
+    "scientific_admission": false,
+    "n1_frozen": false,
+    "disease_effects_fitted": false,
+    "controlled_companion_data_newly_authorised": false
+  },
+  "observed": {
+    "registered_releases": 23,
+    "last_reconciled_verified_inputs": 22,
+    "new_wave5": {
+      "pr": 190,
+      "merge_commit": "fe7873cb8fd719603496b26f3543a576d923030c",
+      "receiving_strict_run": 48470172536,
+      "publication_run": 48470172571,
+      "publication_verified_in_this_review": false
+    },
+    "ruleset": {
+      "id": 28329335,
+      "name": "main-required-checks",
+      "enforcement": "active",
+      "ref": "refs/heads/main",
+      "bypass_actors": [],
+      "required_approving_reviews": 0,
+      "strict_current_base": true,
+      "required_contexts": [
+        {
+          "name": "strict-verification",
+          "app_id": 15368
+        },
+        {
+          "name": "privacy-and-secrets",
+          "app_id": 15368
+        },
+        {
+          "name": "dependency-review",
+          "app_id": 15368
+        },
+        {
+          "name": "codecov/patch",
+          "app_id": 254
+        }
+      ],
+      "review_thread_resolution_required": false
+    },
+    "prior_main_strict": {
+      "run": 48465386853,
+      "head": "1e5a69bf63b6ec3cd36975b0fcd0a9a714f59e65",
+      "conclusion": "success"
+    },
+    "current_main_assurance": {
+      "run": 48470172971,
+      "conclusion": "failure"
+    },
+    "current_main_scorecard": {
+      "run": 48470172507,
+      "conclusion": "success"
+    },
+    "renovate": {
+      "dashboard_issue": 18,
+      "last_updated": "2026-12-09T15:55:26Z",
+      "local_config_blob": "63911a612b7884d53e2792ebfd70fcc10e3eee94",
+      "effective_inheritance_verified": false
+    },
+    "central_registry": {
+      "repository": "edithatogo/repository-standards",
+      "path": "registry/repositories.json",
+      "canonical_repository_id": 1467227964,
+      "observed_profile": "python",
+      "observed_supply_chain_profile": "high_risk",
+      "observed_codecov_current": "public_unverified",
+      "fair_software_opt_in_observed": false
+    },
+    "milestone_counts": {
+      "complete": 21,
+      "not_observed": 1,
+      "blocked_external": 2,
+      "in_progress": 10,
+      "pending": 12,
+      "planned": 4,
+      "conditional": 12
+    }
+  },
+  "remaining": {
+    "T00_host_integration": "Optional; no automatic host activation receipt.",
+    "T00_local_runner": "Conditional private fallback; registration and actual workload-specific receipt remain unobserved.",
+    "A01": "Central profile, Codecov upload, FAIR opt-in and recovery/settings reconciliation remain open; exact protected main ruleset re-read successfully.",
+    "A02": "Security qualification findings and applicable control mapping; preserve private finding details.",
+    "A03": "PR #185 owns whole-repository health remediation and exact receiving; do not merge on ordinary Strict alone.",
+    "A04": "Prepare citation/CodeMeta and FAIR assessment only under explicit central opt-in and verified metadata.",
+    "A05": "Risk-led additional verification after A03; do not add an unqualified dependency.",
+    "A06": "Actual release subject, attestation verification and recovery.",
+    "A07": "Verify effective Renovate inheritance before removing competing configuration; operational reliability baseline.",
+    "A08": "Hub card and qualified metadata projection, release/lineage assurance.",
+    "T01_T07_T02": "Selected-40 actual private QC, assay adjudication, design, production M receiving, N1 freeze, admission and first analysis."
+  },
+  "ownership": {
+    "issues": [
+      15,
+      183,
+      30
+    ],
+    "active_prs": [
+      185,
+      188
+    ],
+    "historical_register_and_release_manifests_unchanged": true,
+    "scope": "Administrative reconciliation only; no new scientific consumer, executable code, source transfer, workflow or policy gate."
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "record_type": "actual_private_selected_cohort_qc",
+  "observed_on": "2026-12-10",
+  "timezone": "Australia/Brisbane",
+  "completed_at": "2026-12-10T14:26:48+10:00",
+  "execution_mode": "actual_private_execution_not_public_hosted",
+  "wall_seconds": 2594.17,
+  "current_use_institutional_determination": "received",
+  "source_manifest_sha256": "c620c6da1ababa074154a38e7a7bef02400aab2e82a9155830d44624f4aca826",
+  "private_execution_receipt": {
+    "bytes": 104936,
+    "sha256": "717f2be14d6789434913969d270d8828fdaa3fa59a70650f258b93dfc28457d1"
+  },
+  "raw_integrity_receipt_sha256": "61f7e909fbf0e7fe752e58bbec15278cfac2658f1c7954ab465872fd0f303b81",
+  "aggregate_receipt_sha256": "b0f075635c358e9c1bd4c832ad5fcfd2e24440f3996f9d3004d824fb9802c27c",
+  "runtime_qualification_sha256": "b54df8fd82274df6865f0c4e2ec9872146aee3b1d75a50bacee941a750ed7422",
+  "runtime_image": "bioconductor/bioconductor_docker@sha256:67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f",
+  "runtime_versions": {
+    "Python": "3.15.2",
+    "R": "4.5.2",
+    "Bioconductor": "3.22",
+    "sesame": "1.28.1",
+    "sesameData": "1.28.0",
+    "MethylAid": "1.44.0",
+    "minfi": "1.56.0"
+  },
+  "launcher_sha256": "bf061e26c2dc97a4df57ffe177f76ac3ea181050e486153cb21e1eb585f5220a",
+  "observed_results": {
+    "status": "qc_execution_completed_pending_adjudication",
+    "assays_attempted": 40,
+    "assay_status_counts": {
+      "native_qc_completed": 40
+    },
+    "assay_exit_code_counts": {
+      "0": 40
+    },
+    "failed_attempts": 0,
+    "fixed_denominator_per_assay": 408966,
+    "total_measurement_cells": 16358640,
+    "valid_measurements": {
+      "maximum_per_assay": 408181,
+      "minimum_per_assay": 392981,
+      "sum": 16231745
+    },
+    "invalid_measurements": {
+      "maximum_per_assay": 15985,
+      "minimum_per_assay": 785,
+      "sum": 126895
+    },
+    "flag_pattern_counts": {
+      "BS,HC": 3,
+      "HC": 14,
+      "none": 23
+    },
+    "flagged_assays_by_metric": {
+      "BS": 3,
+      "DP": 0,
+      "HC": 17,
+      "MU": 0,
+      "OP": 0
+    },
+    "attempt_elapsed_seconds": {
+      "maximum": 74.55217823400017,
+      "median": 64.04808400449997,
+      "minimum": 56.16290935100005
+    },
+    "retained_native_output_bytes": 689008907,
+    "retained_native_output_files": 280,
+    "native_output_file_modes": {
+      "0o600": 280
+    },
+    "native_output_directory_modes": {
+      "0o700": 40
+    },
+    "bound_sources_unchanged_after_completion": true,
+    "native_r_peak_rss": "not_measured; proc observer did not see native child processes"
+  },
+  "raw_integrity": {
+    "selected_assays": 40,
+    "duplicate_channel_groups": 0,
+    "duplicate_pair_groups": 0,
+    "status": "raw_integrity_passed"
+  },
+  "adjudication": "Independent assay-only review is pending at this execution cutoff. No flag is automatically waived or converted into exclusion.",
+  "limitations": [
+    "This aggregate record includes no source rows, case/control mapping, per-assay decision or probe values.",
+    "The historical 95% combined-valid-M proposal remains unaccepted. Strong detection or usable-M coverage alone does not waive a flag.",
+    "Actual private execution does not establish official owner-device acceptance, production M-consumer qualification or scientific admission."
+  ],
+  "scientific_admission": false,
+  "sample_admission": false,
+  "n1_frozen": false,
+  "disease_effects_fitted": false
+}

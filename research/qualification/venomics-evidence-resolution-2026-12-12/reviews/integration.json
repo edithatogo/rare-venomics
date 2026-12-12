@@ -1,0 +1,1403 @@
+{
+  "schema_version": 2,
+  "review_id": "venomics-evidence-resolution-2026-12-12-root-integration-independent-v2",
+  "date": "2026-12-12",
+  "timezone": "Australia/Brisbane",
+  "candidate_revision": {
+    "base": "51d9249943a6aa2b147dfb59b64cbffe029e3177",
+    "base_tree": "0ccab4e6d559774a6f49a72936b7ee4ee113e427",
+    "state": "Uncommitted candidate on the received base, bound by the exact root subjects below. The final native and remote candidate are not yet observed.",
+    "subjects": [
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/README.md",
+        "bytes": 7549,
+        "sha256": "b23a237d568bd21a5fd58be7f341b7b72041f378eca4ad886d2dfe5c1ae150c0"
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/source-clarification-drafts.md",
+        "bytes": 8807,
+        "sha256": "ead3311d002081aeebd0c3ccac53b118ace4acf4c85f1c2f9e6832bc95884c7a"
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/source-index.json",
+        "bytes": 11551,
+        "sha256": "81c5ee3a57513e878454452643769a4c0ce0083f171f93ec4668957d504b4451"
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/integration.json",
+        "bytes": 7230,
+        "sha256": "fd091a5ebb3b3ffafffcfe31f8354154ecec4d81e2a8a304942b2a365bd5bde4"
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/prior-package-receiving.json",
+        "bytes": 31076,
+        "sha256": "48ac2a4a130970f7712d5d1158af468131e721ea111e68d191bd417c68d41c6a"
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/verification-baseline.json",
+        "bytes": 19723,
+        "sha256": "399da9b0a7c418efa1bef06d87934b8ff04ba18331eb7998677c0e0d42d5ebb0"
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/health-qualification.json",
+        "bytes": 5867,
+        "sha256": "1600b0f2ac21b6f05a82ea7947d6721877441375066202daaa89c6788badea7a"
+      },
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/prior-publication-receiving.json",
+        "bytes": 7591,
+        "sha256": "4d943dcb6b5f1ed267449c24274eafdd10f8dbbcddcf40c271e2e957a2b5c65e"
+      },
+      {
+        "path": "conductor/dependencies.json",
+        "bytes": 92258,
+        "sha256": "3d8fc171c84895c19e6d87f1b6ebcbdd6e4b06d483805b977580abb53bde9a24"
+      },
+      {
+        "path": "conductor/tracks/t06-toxin/index.md",
+        "bytes": 4178,
+        "sha256": "7cfb8642bfa1cd486458120bdb7b0be8c0720d8ac59e8bd4ad2c5fe38f3ed65c"
+      },
+      {
+        "path": "conductor/tracks/v01-toxinology/index.md",
+        "bytes": 4434,
+        "sha256": "d60d64751d2bcd8c80a31bce26624565dca9e3d49a6d438fa33d0362b40975d8"
+      },
+      {
+        "path": "conductor/tracks/v02-comparative-venomics/index.md",
+        "bytes": 4244,
+        "sha256": "c0f7b29edb16ddce71a2a33f164897fc7f3a9720ccd2db5f8c6385518838883d"
+      },
+      {
+        "path": "conductor/work-packages.json",
+        "bytes": 93992,
+        "sha256": "3ee6af84584c728224e54c922de0fcb8585f3499510c985907f34ea35c6dae7c"
+      },
+      {
+        "path": "research/experiments/pipeline.json",
+        "bytes": 31418,
+        "sha256": "87f89eb5d2d33a9104f896ed255a08070cffc264208720692b6f94f0cd537c04"
+      },
+      {
+        "path": "_typos.toml",
+        "bytes": 7890,
+        "sha256": "a7e4720b14be64cdb85091c3a31be621502bb7a5078ebf82948d56ccb9feddf7"
+      }
+    ],
+    "source_qualification_index": {
+      "path": "research/qualification/venomics-evidence-resolution-2026-12-12/source-index.json",
+      "bytes": 11551,
+      "sha256": "81c5ee3a57513e878454452643769a4c0ce0083f171f93ec4668957d504b4451"
+    }
+  },
+  "scope": "Independent review of root-authored integration claims, receiving reconciliation, current dependency and pipeline wording, path/history preservation, unsent clarification requests and the narrow source-literal spelling repair. This is not a second self-review of T06 or new biological admission.",
+  "execution_mode": "Actual separate read-only reviewer agent context, /root/source_opportunities, covering the proportional role checks below. No simulated independent reviewers, separate disciplinary panels or external human peer review are claimed.",
+  "reviewers": [
+    {
+      "agent": "/root/source_opportunities",
+      "roles": [
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "relationship": "Independent of root integration authorship. This agent authored the T06 source package and previously independently reviewed Morbakka authored by /root/verification_setup.",
+      "independence_limit": "T06 source acceptance is taken from the exact /root/venom_scope independent review; this review only checks that root's synthesis preserves that decision and its limits. The previous Morbakka review is reused, not counted as a new independent review.",
+      "writes": "Only reviews/integration.json and reviews/integration.md; ephemeral invented spelling-control files were removed after testing."
+    }
+  ],
+  "findings": [
+    {
+      "id": "INTEGRATION-01",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "The source index binds the received author and reviewer subjects.",
+      "evidence": [
+        "research/qualification/venomics-evidence-resolution-2026-12-12/source-index.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/integration.json"
+      ],
+      "observation": "All 41 entries match their byte counts and SHA-256 values: 33 author files and eight review files. The separate prior-receiving and baseline references also match. The four final source-review JSON bindings match the integrated receipt.",
+      "interpretation": "The exact source qualifications and their actual reviewers are receivable as one bounded package. Four streams do not mean four independent biological datasets or four specialist panels.",
+      "recommended_action": "Accept this exact source index and authorship/review attribution.",
+      "status": "resolved"
+    },
+    {
+      "id": "INTEGRATION-02",
+      "role_id": "R03",
+      "severity": "major",
+      "claim_or_check": "The early-VIT integration retains measurement and assay admission limits.",
+      "evidence": [
+        "research/qualification/venomics-evidence-resolution-2026-12-12/README.md",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/integration.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/t06-independent.json"
+      ],
+      "observation": "Root reports the 187 explicit archive joins, the 75/85-base strata and the 186/187 anonymous read-count multiset overlap, while retaining missing export/measurement history, assay-linked eligibility and RNA QC, weights and physical batch interpretation. The final independent T06 review accepts source qualification but admits no new response analysis.",
+      "interpretation": "The join and algebraic design results do not qualify the deposited measurements for biological inference. This is review of root's representation of an independent decision, not self-approval of T06.",
+      "recommended_action": "Retain the stated measurement, QC, technical-model and independent N1 conditions.",
+      "status": "held"
+    },
+    {
+      "id": "INTEGRATION-03",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "The prospective T06 alternatives are represented accurately.",
+      "evidence": [
+        "research/qualification/venomics-evidence-resolution-2026-12-12/integration.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/t06-independent.json"
+      ],
+      "observation": "The root receipt does not select the opaque-scale finite gene-difference table and states that its additional validation target is unestablished. Day7 remains algebraically estimable under the stated source-prefix design, with 24 rows, 12 pairs, rank 16 of 18 and eight residual degrees of freedom, but unexecuted.",
+      "interpretation": "Computability is distinct from useful scientific contribution and from measurement acceptance. The prospective biological contrast is not rejected merely because some design columns are aliased.",
+      "recommended_action": "Accept the accurate alternatives summary without freezing or executing a new outcome family.",
+      "status": "resolved"
+    },
+    {
+      "id": "INTEGRATION-04",
+      "role_id": "R02",
+      "severity": "minor",
+      "claim_or_check": "The Bothrops summary must not invent a preparation ledger.",
+      "evidence": [
+        "research/qualification/venomics-evidence-resolution-2026-12-12/README.md",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/bothrops-independent.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/integration.json"
+      ],
+      "observation": "The initially inspected root README called the ten source labels preparation labels. The final independent source review had explicitly repaired that implication to technical labels because exact preparation-to-column aggregation is unreceived. The root README now says ten technical labels; the repair is retained in integration.json.",
+      "interpretation": "Five source-labelled animals, ten technical labels and thirty runs are distinct levels. The wording repair prevents an unsupported technical preparation count from returning through the integration summary.",
+      "recommended_action": "Accept the corrected wording and retain aggregation, caption, feature and probability discrepancies.",
+      "status": "resolved"
+    },
+    {
+      "id": "INTEGRATION-05",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Bothrops source-table availability does not automatically freeze an analysis or expand redistribution rights.",
+      "evidence": [
+        "research/qualification/venomics-evidence-resolution-2026-12-12/integration.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/README.md",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/bothrops-independent.json"
+      ],
+      "observation": "The original complete Table2 export is now reported available. The final review accepts a prospective finite-table benchmark as suitable subject to separate N1 acceptance; no composition or biological effects were executed. Root preserves the source-specific limitations and keeps full original/adapted tables outside public Git/Hub.",
+      "interpretation": "The missing-export condition is resolved, while raw-count reconstruction, technical variance, population/clinical inference and public full-profile mirroring remain unadmitted.",
+      "recommended_action": "Retain these affected holds; do not recreate the obsolete general missing-export claim.",
+      "status": "held"
+    },
+    {
+      "id": "INTEGRATION-06",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Morbakka orientation recovery is not paper-reference or specimen reconciliation.",
+      "evidence": [
+        "research/qualification/venomics-evidence-resolution-2026-12-12/README.md",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/integration.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/morbakka-independent.json"
+      ],
+      "observation": "Root separates the three exact reverse-complement pairs from annotation changes and the unresolved chromosome8 paper/reference discrepancy. It retains voucher alias and date differences without inferring a timezone shift or specimen identity. The unsent draft no longer assigns unsupported chronology to the distinct six-chromosome BioProject description.",
+      "interpretation": "Exact sequence orientation explains changed sequence digests but cannot resolve the separate reference, feature, voucher or collection-date claims.",
+      "recommended_action": "Accept the bounded sequence/reference summary and preserve the named unresolved mappings.",
+      "status": "held"
+    },
+    {
+      "id": "INTEGRATION-07",
+      "role_id": "R02",
+      "severity": "major",
+      "claim_or_check": "V01 record linkage does not establish event or patient denominators.",
+      "evidence": [
+        "research/qualification/venomics-evidence-resolution-2026-12-12/README.md",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/integration.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/v01-independent.json",
+        "research/experiments/pipeline.json"
+      ],
+      "observation": "Root reports the actual official 2017 CSV and exact 265-key match/1081-key containment, limits field agreement to category/year/month and preserves the three occurrence-version source-key mappings. Native XLSX equivalence, adjudicated event/duplicate reporting, repeated-person linkage and the report1268 release mapping remain absent.",
+      "interpretation": "The received CSV can support accepted source work independently of native workbook formatting. Repeated source representations and blank event/person fields cannot supply independent people, events or cohorts.",
+      "recommended_action": "Retain scoped source use and the clinical-unit and N1 requirements; do not restore stale missing-CSV wording.",
+      "status": "held"
+    },
+    {
+      "id": "INTEGRATION-08",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "The prior package's received status is supported by actual retained receiving evidence.",
+      "evidence": [
+        "research/qualification/venomics-evidence-resolution-2026-12-12/prior-package-receiving.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/prior-publication-receiving.json",
+        "conductor/work-packages.json"
+      ],
+      "observation": "The three original retained receiving JSON receipts match the embedded objects exactly and match their recorded hashes. The original Strict ZIP has 62 unique members, passes CRC and contains a source-bound full receipt with 44 passing checks. The publication ZIP has 26 unique members, passes CRC and matches its recorded digest. A fresh read of prior main assurance run48916665632 reports success on the same base and all seven jobs succeeded.",
+      "interpretation": "WP-VENOMICS-SOURCE-FOLLOWTHROUGH-03 can be marked received for its bounded source/publication scope. The 27-object immutable readback is accepted from retained actual receiving evidence; this reviewer did not repeat every remote object download.",
+      "recommended_action": "Accept the prior package reconciliation and preserve its source, run, tree and immutable-revision identities.",
+      "status": "resolved"
+    },
+    {
+      "id": "INTEGRATION-09",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Publisher completion must not be promoted to scientific completion.",
+      "evidence": [
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/prior-publication-receiving.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/prior-package-receiving.json"
+      ],
+      "observation": "The retained previous publication review explicitly records 166 registered cells, two reference/engineering passes, 164 scientific holds and zero failures. Its publisher-complete status refers to evidence transfer, not completed scientific analyses.",
+      "interpretation": "The package reconciliation preserves these different acceptance levels. The current source increment does not activate the held outcome consumers.",
+      "recommended_action": "Keep the historical partial scientific pipeline explicit.",
+      "status": "resolved"
+    },
+    {
+      "id": "INTEGRATION-10",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Current readiness text changes must preserve accepted history and unrelated ownership.",
+      "evidence": [
+        "conductor/dependencies.json",
+        "conductor/work-packages.json",
+        "research/experiments/pipeline.json",
+        "conductor/tracks/t06-toxin/index.md",
+        "conductor/tracks/v01-toxinology/index.md",
+        "conductor/tracks/v02-comparative-venomics/index.md"
+      ],
+      "observation": "The dependency JSON differs only in four scope strings; no milestone status or dependency changes. The pipeline differs only in the V01 hold-reason string; all 39 input releases are identical. All three track indexes retain the complete baseline bytes as a prefix. Only the prior package's received status plus appended evidence/exclusion and the new package registration alter the package inventory. The seven PR188 inventory paths are preserved: three byte-identical present files and four still-absent paths.",
+      "interpretation": "Source-availability updates correct current claims without erasing dated history, changing unrelated scientific readiness or taking PR188 ownership.",
+      "recommended_action": "Accept the scoped wording and serial ownership transfer.",
+      "status": "resolved"
+    },
+    {
+      "id": "INTEGRATION-11",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "The package must not silently select a public raw-data release or new consumer.",
+      "evidence": [
+        "research/experiments/pipeline.json",
+        "conductor/work-packages.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/source-index.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/source-clarification-drafts.md"
+      ],
+      "observation": "The reviewed diff leaves .github, tools/hf-release, research/releases, research/analyses, the prior source-followthrough package, current policy and old T06 N0/N1 unchanged. New tracked package files are Markdown, JSON and Python, with no tracked raw workbook/archive or compiled cache. No new release is selected, no fixed consumer activated and clarification requests remain drafts.",
+      "interpretation": "The public deliverable contains source metadata, aggregate qualifications, code and reviews within the declared boundary. This targeted inspection is not a substitute for the later full privacy/provider gate.",
+      "recommended_action": "Accept the integration scope; retain final privacy/provider verification.",
+      "status": "resolved"
+    },
+    {
+      "id": "INTEGRATION-12",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "The spelling repair must preserve source identifiers without broad checker suppression.",
+      "evidence": [
+        "_typos.toml",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/health-qualification.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/reference-context.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/sequence-audit.json"
+      ],
+      "observation": "Parsed TOML comparison finds only two added exact basenames on the existing seven-identifier rule. All seven labels occur literally in the original GenBank source. The two frozen projections reproduce 15 baseline findings and zero candidate findings. The pinned checker passed 55 direct controls: 14 exact accepts, seven wrong-basename rejects, six other-literal rejects and 28 baseline-detected case-variant rejects.",
+      "interpretation": "The observed repair changes applicability of a finite case-sensitive identifier list, not source values, ordinary dictionary words, regular expressions, global exclusions or scan coverage. Basename matching would also apply to any future same-named file; there are currently exactly the two intended matches.",
+      "recommended_action": "Accept the narrow configuration repair and retain the exact source/configuration/control evidence.",
+      "status": "resolved"
+    },
+    {
+      "id": "INTEGRATION-13",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Health and SAST evidence must describe the actual tested scope.",
+      "evidence": [
+        "research/qualification/venomics-evidence-resolution-2026-12-12/health-qualification.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/integration.json"
+      ],
+      "observation": "Both retained health logs match their SHA-256 values. The receipt preserves the initial exit2 spelling failure and repaired exit0 run with a stable Git index. The SAST statement is explicitly limited to two unchanged publisher files with two reviewed findings and zero undisposed findings; it does not claim coverage of the five new research Python files.",
+      "interpretation": "This is pre-native engineering evidence on the recorded staged source candidate. It cannot stand for the complete final candidate or an unobserved hosted run.",
+      "recommended_action": "Accept the scoped receipt and preserve the final native/hosted checks as separate required evidence.",
+      "status": "resolved"
+    },
+    {
+      "id": "INTEGRATION-14",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Independent source/integration review does not establish delivery of the new candidate.",
+      "evidence": [
+        "research/qualification/venomics-evidence-resolution-2026-12-12/verification-baseline.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/integration.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/health-qualification.json"
+      ],
+      "observation": "The baseline receipt is explicitly tied to main51d9249943a6aa2b147dfb59b64cbffe029e3177. Root integration says full current native, protected remote integration and receiving-main evidence must still be observed. No final-candidate native, hosted or receiving-main pass was observed in this review.",
+      "interpretation": "Review acceptance is bounded to the exact integration subjects. Pending delivery checks remain pending; no self-referential verification-after receipt is required.",
+      "recommended_action": "Proceed to the installed-hook full candidate and hosted/receiving gates, then record the actual outcomes externally or in receiving artifacts.",
+      "status": "held"
+    },
+    {
+      "id": "INTEGRATION-15",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Preserve the initial native failure and accept only the independently checked fixture naming repair.",
+      "evidence": [
+        "research/qualification/venomics-evidence-resolution-2026-12-12/v01/execution.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/v01-independent.json",
+        "/workspace/scratch/18b18f1a523c/evidence-native-commit.log"
+      ],
+      "observation": "The initial installed-hook attempt failed before the full suite on one heuristic credential finding in the entirely invented V01 fixture. The independent V01 amendment confirms a bound-variable rename and formatting only, the exact unchanged qualification output, the existing control outcomes and a zero-finding default Gitleaks scan. The root receipt records the failure and repair without changing scanner policy.",
+      "interpretation": "The affected source naming finding is resolved. The failed native attempt remains a failure; the full installed-hook retry, hosted checks and receiving-main acceptance remain unobserved.",
+      "recommended_action": "Accept these exact amended bindings and run the complete installed native retry.",
+      "status": "resolved"
+    }
+  ],
+  "decision": {
+    "root_integration_claims": "accepted_after_observed_wording_and_spelling_repairs",
+    "source_index": "accepted_for_the_exact_41_entries_and_two_separate_references",
+    "prior_package_receiving": "accepted_for_the_bounded_prior_scope",
+    "spelling_applicability": "accepted_for_the_exact_two_basenames_and_existing_seven_identifiers",
+    "source_repairs_required": [],
+    "new_biological_or_clinical_admission": false,
+    "new_outcome_execution": false,
+    "new_public_raw_release": false,
+    "new_native_hosted_and_main_receiving": "Initial native attempt failed; independently reviewed naming repair accepted; complete native retry, hosted checks and receiving-main acceptance remain pending."
+  },
+  "limitations": [
+    "One actual reviewer context covers the proportional integration roles. This is not an independent reviewer per discipline or external human peer review.",
+    "The reviewer authored T06. Its source claims and execution decisions rely on the exact separate /root/venom_scope review; this review assesses root's integration of those decisions.",
+    "The source audits are reused at their exact final hashes. No new person-level parsing, biological effects, downloaded author-code execution or source-study replication occurred in this integration review.",
+    "The prior full immutable readback is checked against retained original receipts, not repeated as a second complete remote download. The prior assurance run/jobs were freshly read through the repository connector.",
+    "Current tracked source names and file types, reviewed aggregate receipts and unchanged publisher/pipeline inputs support the stated publication scope; full privacy, provider and final candidate verification remain required.",
+    "The two spelling globs match exact basenames, not a full directory. Current inventory contains only the intended two paths; future files with the same basenames would inherit the finite identifier mapping.",
+    "Local health retains its recorded offline-link exclusions and stage identity. Neither its pass nor the clean-base44 receipt qualifies files added afterward.",
+    "Reviewer-only verification assumptions were repaired explicitly: an early PR188 loop assumed all inventory paths existed, then another assumed inventory entries were strings. The final presence-aware dict-path check verifies three present files and four absent paths. These were review-script errors, not candidate failures."
+  ],
+  "evidence": {
+    "policy_and_contract": {
+      "policy": {
+        "path": "conductor/policy/current.md",
+        "bytes": 10427,
+        "sha256": "497e40a334be7512a20cc51fac26ac48c2e1a17d09fee3c4196a0b327b46b520"
+      },
+      "workflow": {
+        "path": "conductor/workflow.md",
+        "bytes": 8569,
+        "sha256": "2bc69d93c512258380fa9f79bd46e4543106cfe4b6c120fecf982aa4246f5797"
+      },
+      "contract": {
+        "path": "research/contracts/agentic-panel-review-v2.json",
+        "bytes": 5853,
+        "sha256": "1802ed1efc41e45e1caf9cb95e3b4dd74aee905a3a7b3a610a8478c930abfe53"
+      },
+      "pr188_inventory": {
+        "path": "research/qualification/gse240503-2026-12-11/reviews/canonical-integration-checks.json",
+        "bytes": 45939,
+        "sha256": "c18dbe8732aad7315f3edeb0145ce58d41312018c83527ad6c2ed12bd5e5e858"
+      }
+    },
+    "source_reviews": {
+      "t06": {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/t06-independent.json",
+        "bytes": 43868,
+        "sha256": "7aae2f207e9121ba4afcba4849baa08adf57f0e7be059d5ea11423131e4cc955"
+      },
+      "bothrops": {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/bothrops-independent.json",
+        "bytes": 31727,
+        "sha256": "2b441d440ac4f88450ccfa95c3242edcc898435530c78d33c1c8c3883a0cb133"
+      },
+      "morbakka": {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/morbakka-independent.json",
+        "bytes": 23113,
+        "sha256": "0d40127ad17004573cfb60044d41840257364ab66abef16e79cfdc0be98d2f13"
+      },
+      "v01": {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/v01-independent.json",
+        "bytes": 27400,
+        "sha256": "9202589edd6fb41ee399fc08ff7f8ce67d12b79d0c5a62f7c7ea8723c8219f16"
+      }
+    },
+    "source_index_recheck": {
+      "stream_entries": 41,
+      "author_files": 33,
+      "review_files": 8,
+      "separate_reference_entries": 2,
+      "byte_or_hash_mismatches": [],
+      "by_stream": {
+        "t06": 9,
+        "bothrops": 13,
+        "morbakka": 9,
+        "v01": 10
+      }
+    },
+    "root_semantic_diffs": {
+      "dependencies": [
+        "/milestones/34/scope",
+        "/milestones/42/scope",
+        "/milestones/51/scope",
+        "/milestones/62/scope"
+      ],
+      "pipeline": [
+        "/stages/9/hold_reason"
+      ],
+      "unchanged_input_releases": 39,
+      "all_three_track_indexes_append_only": true,
+      "existing_package_changed": "WP-VENOMICS-SOURCE-FOLLOWTHROUGH-03",
+      "prior_package_changes": [
+        "status active to received",
+        "append receiving/acceptance evidence",
+        "append completion and serial ownership transfer exclusion"
+      ],
+      "new_package": "WP-VENOMICS-EVIDENCE-04",
+      "removed_packages": [],
+      "preserved_paths": [
+        ".github/",
+        "tools/hf-release/",
+        "research/releases/",
+        "research/analyses/",
+        "research/qualification/venomics-source-followthrough-2026-12-12/",
+        "conductor/policy/current.md",
+        "conductor/tracks/t06-toxin/n0.md",
+        "conductor/tracks/t06-toxin/n1.md"
+      ],
+      "prior_pr188": {
+        "inventory": {
+          "path": "research/qualification/gse240503-2026-12-11/reviews/canonical-integration-checks.json",
+          "bytes": 45939,
+          "sha256": "c18dbe8732aad7315f3edeb0145ce58d41312018c83527ad6c2ed12bd5e5e858"
+        },
+        "path_count": 7,
+        "byte_identical_present": 3,
+        "still_absent": 4,
+        "changed_paths": []
+      }
+    },
+    "retained_receipts": {
+      "strict": {
+        "path": "/workspace/scratch/18b18f1a523c/receiving-evidence/pr219-main-strict/receiving-summary.json",
+        "bytes": 6085,
+        "sha256": "e0db1f356c07284a2f66fc68fe7cae5ba00fe3ab3d577ebf8469a988d54d7c92"
+      },
+      "full_readback": {
+        "path": "/workspace/scratch/18b18f1a523c/receiving-evidence/pr219-hub-full-readback.json",
+        "bytes": 12265,
+        "sha256": "b2605faf7a79cbb902cd78a11940b9444349538695f663622174f9ff2afed5c2"
+      },
+      "publication": {
+        "path": "/workspace/scratch/18b18f1a523c/receiving-evidence/pr219-publication/receiving-summary.json",
+        "bytes": 7591,
+        "sha256": "4d943dcb6b5f1ed267449c24274eafdd10f8dbbcddcf40c271e2e957a2b5c65e"
+      }
+    },
+    "prior_archive_checks": [
+      {
+        "path": "/workspace/scratch/18b18f1a523c/receiving-evidence/pr219-main-strict/strict-verification-48916665296.zip",
+        "bytes": 306603,
+        "sha256": "f934eac46120feb288d3f43f158e16ba197441ec8b4dfa4e5e4c3b9ec5a7d504",
+        "unique_members": 62,
+        "crc_passed": true,
+        "strict_receipt_sha256": "29016bd774322f8745fa6ee5cafd2caeb18bdf44bb9cd7dc09661e8ad9c3b8c7",
+        "verification_scope": "full",
+        "checks_passed": 44,
+        "checks_failed": 0,
+        "source_revision": "51d9249943a6aa2b147dfb59b64cbffe029e3177"
+      },
+      {
+        "path": "/workspace/scratch/18b18f1a523c/receiving-evidence/pr219-publication/pr219-publication.zip",
+        "bytes": 129790,
+        "sha256": "c73e95736fa21d24b77ada7237be917baaeeba05e768c85a988eff9278845af6",
+        "unique_members": 26,
+        "crc_passed": true
+      }
+    ],
+    "fresh_prior_assurance_observation": {
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48916665632",
+      "api_url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/runs/48916665632",
+      "id": 48916665632,
+      "head_sha": "51d9249943a6aa2b147dfb59b64cbffe029e3177",
+      "head_tree": "0ccab4e6d559774a6f49a72936b7ee4ee113e427",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "updated_at": "2026-12-12T02:09:20Z",
+      "jobs": [
+        {
+          "id": 150445236128,
+          "name": "Workflow security qualification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150445236264,
+          "name": "CodeQL qualification (actions)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150445236329,
+          "name": "Universal repository health qualification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150445236355,
+          "name": "CodeQL qualification (rust)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150445236415,
+          "name": "CodeQL qualification (python)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150445236459,
+          "name": "Release inventory and Grype qualification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150445236607,
+          "name": "Python SAST qualification / OpenGrep SAST (Python)",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "method": "Read-only repository connector fetch of the exact prior workflow run and its jobs; no retry, cancellation or mutation."
+    },
+    "spelling_original_source": {
+      "path": "/workspace/scratch/18b18f1a523c/evidence-resolution-sources/morbakka/genbank-current-all.gb",
+      "bytes": 48404,
+      "sha256": "9b4a0c25aca59334f65aa9d032dac6aaa5dd539e6332264280ad5ab8e3cd3910",
+      "source_inventory": "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/sources.json",
+      "all_seven_exact_identifiers_observed": true,
+      "original_gene_qualifier_occurrences": 14,
+      "projection_literal_occurrences": {
+        "reference-context.json": 1,
+        "sequence-audit.json": 14
+      }
+    },
+    "spelling_controls": {
+      "binary": {
+        "path": "/workspace/scratch/18b18f1a523c/verification-tools/health-runner/universal-health.n1sxuM7o/bin/typos",
+        "sha256": "96963a6469aaf4c23053ee122fa12d6a70877e9115c608377aa49465b14772f3",
+        "version": "typos-cli 1.36.2"
+      },
+      "old_configuration_sha256": "343a3e977b94ed7030c3b15e1fbe34099b031b02cfeef053db60dc35574c0f4a",
+      "new_configuration_sha256": "a7e4720b14be64cdb85091c3a31be621502bb7a5078ebf82948d56ccb9feddf7",
+      "only_change": {
+        "type": "venomics_retained_morbakka_genes",
+        "added_exact_basenames": [
+          "reference-context.json",
+          "sequence-audit.json"
+        ],
+        "existing_identifier_count": 7
+      },
+      "current_matching_paths": [
+        "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/reference-context.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/sequence-audit.json"
+      ],
+      "control_counts": {
+        "actual_source": 4,
+        "exact_literal": 14,
+        "other_basename": 7,
+        "other_literal": 6,
+        "case_variant": 28
+      },
+      "actual_source": [
+        {
+          "control": "actual_source",
+          "path": "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/reference-context.json",
+          "configuration": "baseline",
+          "exit_code": 2,
+          "findings": 1
+        },
+        {
+          "control": "actual_source",
+          "path": "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/reference-context.json",
+          "configuration": "candidate",
+          "exit_code": 0,
+          "findings": 0
+        },
+        {
+          "control": "actual_source",
+          "path": "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/sequence-audit.json",
+          "configuration": "baseline",
+          "exit_code": 2,
+          "findings": 14
+        },
+        {
+          "control": "actual_source",
+          "path": "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/sequence-audit.json",
+          "configuration": "candidate",
+          "exit_code": 0,
+          "findings": 0
+        }
+      ],
+      "case_variants_baseline_detected": 28,
+      "controls_failed": [],
+      "records": [
+        {
+          "control": "actual_source",
+          "path": "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/reference-context.json",
+          "configuration": "baseline",
+          "exit_code": 2,
+          "findings": 1
+        },
+        {
+          "control": "actual_source",
+          "path": "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/reference-context.json",
+          "configuration": "candidate",
+          "exit_code": 0,
+          "findings": 0
+        },
+        {
+          "control": "actual_source",
+          "path": "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/sequence-audit.json",
+          "configuration": "baseline",
+          "exit_code": 2,
+          "findings": 14
+        },
+        {
+          "control": "actual_source",
+          "path": "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/sequence-audit.json",
+          "configuration": "candidate",
+          "exit_code": 0,
+          "findings": 0
+        },
+        {
+          "control": "exact_literal",
+          "literal_sha256": "edf5189b07131aeed2449e8aaade84ce4d828fd2a78e25fa7cd7db8c26b8db83",
+          "basename": "reference-context.json",
+          "baseline_exit": 2,
+          "candidate_exit": 0,
+          "passed": true
+        },
+        {
+          "control": "exact_literal",
+          "literal_sha256": "edf5189b07131aeed2449e8aaade84ce4d828fd2a78e25fa7cd7db8c26b8db83",
+          "basename": "sequence-audit.json",
+          "baseline_exit": 2,
+          "candidate_exit": 0,
+          "passed": true
+        },
+        {
+          "control": "other_basename",
+          "literal_sha256": "edf5189b07131aeed2449e8aaade84ce4d828fd2a78e25fa7cd7db8c26b8db83",
+          "candidate_exit": 2,
+          "passed": true
+        },
+        {
+          "control": "exact_literal",
+          "literal_sha256": "2d27b207cf626049d5bd98f69afc0edf7859f33f7fcacce6741fb9f37fa331a9",
+          "basename": "reference-context.json",
+          "baseline_exit": 2,
+          "candidate_exit": 0,
+          "passed": true
+        },
+        {
+          "control": "exact_literal",
+          "literal_sha256": "2d27b207cf626049d5bd98f69afc0edf7859f33f7fcacce6741fb9f37fa331a9",
+          "basename": "sequence-audit.json",
+          "baseline_exit": 2,
+          "candidate_exit": 0,
+          "passed": true
+        },
+        {
+          "control": "other_basename",
+          "literal_sha256": "2d27b207cf626049d5bd98f69afc0edf7859f33f7fcacce6741fb9f37fa331a9",
+          "candidate_exit": 2,
+          "passed": true
+        },
+        {
+          "control": "exact_literal",
+          "literal_sha256": "7c0c421ceb327c25fd815131d2abee22fb682402928023907439146574f15286",
+          "basename": "reference-context.json",
+          "baseline_exit": 2,
+          "candidate_exit": 0,
+          "passed": true
+        },
+        {
+          "control": "exact_literal",
+          "literal_sha256": "7c0c421ceb327c25fd815131d2abee22fb682402928023907439146574f15286",
+          "basename": "sequence-audit.json",
+          "baseline_exit": 2,
+          "candidate_exit": 0,
+          "passed": true
+        },
+        {
+          "control": "other_basename",
+          "literal_sha256": "7c0c421ceb327c25fd815131d2abee22fb682402928023907439146574f15286",
+          "candidate_exit": 2,
+          "passed": true
+        },
+        {
+          "control": "exact_literal",
+          "literal_sha256": "ff41ffc2381116fd244e0093382a36c8fe0b5b6b95f6d14a038af3ec764d732c",
+          "basename": "reference-context.json",
+          "baseline_exit": 2,
+          "candidate_exit": 0,
+          "passed": true
+        },
+        {
+          "control": "exact_literal",
+          "literal_sha256": "ff41ffc2381116fd244e0093382a36c8fe0b5b6b95f6d14a038af3ec764d732c",
+          "basename": "sequence-audit.json",
+          "baseline_exit": 2,
+          "candidate_exit": 0,
+          "passed": true
+        },
+        {
+          "control": "other_basename",
+          "literal_sha256": "ff41ffc2381116fd244e0093382a36c8fe0b5b6b95f6d14a038af3ec764d732c",
+          "candidate_exit": 2,
+          "passed": true
+        },
+        {
+          "control": "exact_literal",
+          "literal_sha256": "97b7684ee500acd0366d95420491b42df3a02fe365f59ba92321d1b1dc8b3864",
+          "basename": "reference-context.json",
+          "baseline_exit": 2,
+          "candidate_exit": 0,
+          "passed": true
+        },
+        {
+          "control": "exact_literal",
+          "literal_sha256": "97b7684ee500acd0366d95420491b42df3a02fe365f59ba92321d1b1dc8b3864",
+          "basename": "sequence-audit.json",
+          "baseline_exit": 2,
+          "candidate_exit": 0,
+          "passed": true
+        },
+        {
+          "control": "other_basename",
+          "literal_sha256": "97b7684ee500acd0366d95420491b42df3a02fe365f59ba92321d1b1dc8b3864",
+          "candidate_exit": 2,
+          "passed": true
+        },
+        {
+          "control": "exact_literal",
+          "literal_sha256": "e279e3c4b6df09c6b7d89c2ceff517826bf033fce252f1606c4dc813ae33b039",
+          "basename": "reference-context.json",
+          "baseline_exit": 2,
+          "candidate_exit": 0,
+          "passed": true
+        },
+        {
+          "control": "exact_literal",
+          "literal_sha256": "e279e3c4b6df09c6b7d89c2ceff517826bf033fce252f1606c4dc813ae33b039",
+          "basename": "sequence-audit.json",
+          "baseline_exit": 2,
+          "candidate_exit": 0,
+          "passed": true
+        },
+        {
+          "control": "other_basename",
+          "literal_sha256": "e279e3c4b6df09c6b7d89c2ceff517826bf033fce252f1606c4dc813ae33b039",
+          "candidate_exit": 2,
+          "passed": true
+        },
+        {
+          "control": "exact_literal",
+          "literal_sha256": "8c71e6b90591c3e6fb99aa04099ed3205bac817c8a81066cbd38d4ff99b6ff7a",
+          "basename": "reference-context.json",
+          "baseline_exit": 2,
+          "candidate_exit": 0,
+          "passed": true
+        },
+        {
+          "control": "exact_literal",
+          "literal_sha256": "8c71e6b90591c3e6fb99aa04099ed3205bac817c8a81066cbd38d4ff99b6ff7a",
+          "basename": "sequence-audit.json",
+          "baseline_exit": 2,
+          "candidate_exit": 0,
+          "passed": true
+        },
+        {
+          "control": "other_basename",
+          "literal_sha256": "8c71e6b90591c3e6fb99aa04099ed3205bac817c8a81066cbd38d4ff99b6ff7a",
+          "candidate_exit": 2,
+          "passed": true
+        },
+        {
+          "control": "other_literal",
+          "literal_sha256": "ce39a4d7eb68dde2c5ce0819e77626f440f4ef9f1ff17c22400b8a1e0e702dde",
+          "basename": "reference-context.json",
+          "baseline_exit": 2,
+          "candidate_exit": 2,
+          "passed": true
+        },
+        {
+          "control": "other_literal",
+          "literal_sha256": "ce39a4d7eb68dde2c5ce0819e77626f440f4ef9f1ff17c22400b8a1e0e702dde",
+          "basename": "sequence-audit.json",
+          "baseline_exit": 2,
+          "candidate_exit": 2,
+          "passed": true
+        },
+        {
+          "control": "other_literal",
+          "literal_sha256": "d8249c83931e4e0f0c34298e83ff1056472bfb849b0cf985d62098d5e1859480",
+          "basename": "reference-context.json",
+          "baseline_exit": 2,
+          "candidate_exit": 2,
+          "passed": true
+        },
+        {
+          "control": "other_literal",
+          "literal_sha256": "d8249c83931e4e0f0c34298e83ff1056472bfb849b0cf985d62098d5e1859480",
+          "basename": "sequence-audit.json",
+          "baseline_exit": 2,
+          "candidate_exit": 2,
+          "passed": true
+        },
+        {
+          "control": "other_literal",
+          "literal_sha256": "02f6c95ab5f2070e3d65675becbd27215b369d2e97458199b4f9ecd6e55247f4",
+          "basename": "reference-context.json",
+          "baseline_exit": 2,
+          "candidate_exit": 2,
+          "passed": true
+        },
+        {
+          "control": "other_literal",
+          "literal_sha256": "02f6c95ab5f2070e3d65675becbd27215b369d2e97458199b4f9ecd6e55247f4",
+          "basename": "sequence-audit.json",
+          "baseline_exit": 2,
+          "candidate_exit": 2,
+          "passed": true
+        },
+        {
+          "control": "case_variant",
+          "literal_sha256": "42c6813b3af2f4e60bcef9fad526a4b64c6ca5813d4a8b6afb14e8ada5b54978",
+          "basename": "reference-context.json",
+          "baseline_exit": 2,
+          "candidate_exit": 2,
+          "baseline_detected": true,
+          "passed": true
+        },
+        {
+          "control": "case_variant",
+          "literal_sha256": "42c6813b3af2f4e60bcef9fad526a4b64c6ca5813d4a8b6afb14e8ada5b54978",
+          "basename": "sequence-audit.json",
+          "baseline_exit": 2,
+          "candidate_exit": 2,
+          "baseline_detected": true,
+          "passed": true
+        },
+        {
+          "control": "case_variant",
+          "literal_sha256": "6987a99be3d8afda731cd3c3e0443051fd5d87c6605f262fb64f93a39808295b",
+          "basename": "reference-context.json",
+          "baseline_exit": 2,
+          "candidate_exit": 2,
+          "baseline_detected": true,
+          "passed": true
+        },
+        {
+          "control": "case_variant",
+          "literal_sha256": "6987a99be3d8afda731cd3c3e0443051fd5d87c6605f262fb64f93a39808295b",
+          "basename": "sequence-audit.json",
+          "baseline_exit": 2,
+          "candidate_exit": 2,
+          "baseline_detected": true,
+          "passed": true
+        },
+        {
+          "control": "case_variant",
+          "literal_sha256": "f29b40ef10f354894bae7340130c20ae74e5acc8bcc5c2bfc84f04b459f03e7d",
+          "basename": "reference-context.json",
+          "baseline_exit": 2,
+          "candidate_exit": 2,
+          "baseline_detected": true,
+          "passed": true
+        },
+        {
+          "control": "case_variant",
+          "literal_sha256": "f29b40ef10f354894bae7340130c20ae74e5acc8bcc5c2bfc84f04b459f03e7d",
+          "basename": "sequence-audit.json",
+          "baseline_exit": 2,
+          "candidate_exit": 2,
+          "baseline_detected": true,
+          "passed": true
+        },
+        {
+          "control": "case_variant",
+          "literal_sha256": "d724efd8c9dfda5f57984f9e92f00ec205375986c028986f9c3be550e6c0b041",
+          "basename": "reference-context.json",
+          "baseline_exit": 2,
+          "candidate_exit": 2,
+          "baseline_detected": true,
+          "passed": true
+        },
+        {
+          "control": "case_variant",
+          "literal_sha256": "d724efd8c9dfda5f57984f9e92f00ec205375986c028986f9c3be550e6c0b041",
+          "basename": "sequence-audit.json",
+          "baseline_exit": 2,
+          "candidate_exit": 2,
+          "baseline_detected": true,
+          "passed": true
+        },
+        {
+          "control": "case_variant",
+          "literal_sha256": "abc7b4668de616c5bca8f78b4380545fbfca0a18725e376c71ae1e4357a68015",
+          "basename": "reference-context.json",
+          "baseline_exit": 2,
+          "candidate_exit": 2,
+          "baseline_detected": true,
+          "passed": true
+        },
+        {
+          "control": "case_variant",
+          "literal_sha256": "abc7b4668de616c5bca8f78b4380545fbfca0a18725e376c71ae1e4357a68015",
+          "basename": "sequence-audit.json",
+          "baseline_exit": 2,
+          "candidate_exit": 2,
+          "baseline_detected": true,
+          "passed": true
+        },
+        {
+          "control": "case_variant",
+          "literal_sha256": "63f98b21bb44499c85f065e02b90116a8402448bb4613a303a87c584f15408ce",
+          "basename": "reference-context.json",
+          "baseline_exit": 2,
+          "candidate_exit": 2,
+          "baseline_detected": true,
+          "passed": true
+        },
+        {
+          "control": "case_variant",
+          "literal_sha256": "63f98b21bb44499c85f065e02b90116a8402448bb4613a303a87c584f15408ce",
+          "basename": "sequence-audit.json",
+          "baseline_exit": 2,
+          "candidate_exit": 2,
+          "baseline_detected": true,
+          "passed": true
+        },
+        {
+          "control": "case_variant",
+          "literal_sha256": "5e86b8accc102a1b7486220f1b0f7b0f94bc2ea9b7afa3ff72b5a9e3d1100f45",
+          "basename": "reference-context.json",
+          "baseline_exit": 2,
+          "candidate_exit": 2,
+          "baseline_detected": true,
+          "passed": true
+        },
+        {
+          "control": "case_variant",
+          "literal_sha256": "5e86b8accc102a1b7486220f1b0f7b0f94bc2ea9b7afa3ff72b5a9e3d1100f45",
+          "basename": "sequence-audit.json",
+          "baseline_exit": 2,
+          "candidate_exit": 2,
+          "baseline_detected": true,
+          "passed": true
+        },
+        {
+          "control": "case_variant",
+          "literal_sha256": "ffacdf0143f84fa0444c7389aa482fda41aad53df504e4dd2e323e15fef14420",
+          "basename": "reference-context.json",
+          "baseline_exit": 2,
+          "candidate_exit": 2,
+          "baseline_detected": true,
+          "passed": true
+        },
+        {
+          "control": "case_variant",
+          "literal_sha256": "ffacdf0143f84fa0444c7389aa482fda41aad53df504e4dd2e323e15fef14420",
+          "basename": "sequence-audit.json",
+          "baseline_exit": 2,
+          "candidate_exit": 2,
+          "baseline_detected": true,
+          "passed": true
+        },
+        {
+          "control": "case_variant",
+          "literal_sha256": "9f0ec7c441629b028f82208e88d3899e508cf8f1ad0d99f28721ba6b906f4230",
+          "basename": "reference-context.json",
+          "baseline_exit": 2,
+          "candidate_exit": 2,
+          "baseline_detected": true,
+          "passed": true
+        },
+        {
+          "control": "case_variant",
+          "literal_sha256": "9f0ec7c441629b028f82208e88d3899e508cf8f1ad0d99f28721ba6b906f4230",
+          "basename": "sequence-audit.json",
+          "baseline_exit": 2,
+          "candidate_exit": 2,
+          "baseline_detected": true,
+          "passed": true
+        },
+        {
+          "control": "case_variant",
+          "literal_sha256": "b15d8b4d0317d3b48171cefca8cfd414d1b7e85586d05630196b52b43bdef188",
+          "basename": "reference-context.json",
+          "baseline_exit": 2,
+          "candidate_exit": 2,
+          "baseline_detected": true,
+          "passed": true
+        },
+        {
+          "control": "case_variant",
+          "literal_sha256": "b15d8b4d0317d3b48171cefca8cfd414d1b7e85586d05630196b52b43bdef188",
+          "basename": "sequence-audit.json",
+          "baseline_exit": 2,
+          "candidate_exit": 2,
+          "baseline_detected": true,
+          "passed": true
+        },
+        {
+          "control": "case_variant",
+          "literal_sha256": "f82020244c4059592d344cbeafb48102f4ea869a8882275d9785675b0ee6f0f5",
+          "basename": "reference-context.json",
+          "baseline_exit": 2,
+          "candidate_exit": 2,
+          "baseline_detected": true,
+          "passed": true
+        },
+        {
+          "control": "case_variant",
+          "literal_sha256": "f82020244c4059592d344cbeafb48102f4ea869a8882275d9785675b0ee6f0f5",
+          "basename": "sequence-audit.json",
+          "baseline_exit": 2,
+          "candidate_exit": 2,
+          "baseline_detected": true,
+          "passed": true
+        },
+        {
+          "control": "case_variant",
+          "literal_sha256": "903e5cce5bfddf7f77dcf08477b23a1a20f0669696418c26e1adcded1bdf3222",
+          "basename": "reference-context.json",
+          "baseline_exit": 2,
+          "candidate_exit": 2,
+          "baseline_detected": true,
+          "passed": true
+        },
+        {
+          "control": "case_variant",
+          "literal_sha256": "903e5cce5bfddf7f77dcf08477b23a1a20f0669696418c26e1adcded1bdf3222",
+          "basename": "sequence-audit.json",
+          "baseline_exit": 2,
+          "candidate_exit": 2,
+          "baseline_detected": true,
+          "passed": true
+        },
+        {
+          "control": "case_variant",
+          "literal_sha256": "a265278f453bb6ab5769d3a79d56b8b1e97502696dd49191c0a1c9cd1f53cf89",
+          "basename": "reference-context.json",
+          "baseline_exit": 2,
+          "candidate_exit": 2,
+          "baseline_detected": true,
+          "passed": true
+        },
+        {
+          "control": "case_variant",
+          "literal_sha256": "a265278f453bb6ab5769d3a79d56b8b1e97502696dd49191c0a1c9cd1f53cf89",
+          "basename": "sequence-audit.json",
+          "baseline_exit": 2,
+          "candidate_exit": 2,
+          "baseline_detected": true,
+          "passed": true
+        },
+        {
+          "control": "case_variant",
+          "literal_sha256": "8fb2927b4c53191068be502414be0f8208b03a0403310361328bd6993bfe272b",
+          "basename": "reference-context.json",
+          "baseline_exit": 2,
+          "candidate_exit": 2,
+          "baseline_detected": true,
+          "passed": true
+        },
+        {
+          "control": "case_variant",
+          "literal_sha256": "8fb2927b4c53191068be502414be0f8208b03a0403310361328bd6993bfe272b",
+          "basename": "sequence-audit.json",
+          "baseline_exit": 2,
+          "candidate_exit": 2,
+          "baseline_detected": true,
+          "passed": true
+        }
+      ]
+    },
+    "health_log_checks": [
+      {
+        "path": "/workspace/scratch/18b18f1a523c/verification-tools/health-runner/evidence-source-candidate.log",
+        "bytes": 38477,
+        "sha256": "9235a382060d11a5d722eaef086468e1e43f46af591ef675929427a72b9a4af8",
+        "receipt_exit_code": 2,
+        "hash_matches": true
+      },
+      {
+        "path": "/workspace/scratch/18b18f1a523c/verification-tools/health-runner/evidence-source-literals-repaired.log",
+        "bytes": 35328,
+        "sha256": "1f79a332b71fda3d515605640618f970e0185ffef8d62fdc8b22c14f435a6725",
+        "receipt_exit_code": 0,
+        "hash_matches": true
+      }
+    ],
+    "actual_check_methods": [
+      "Python standard-library SHA-256/byte comparison for every source-index entry and root review subject.",
+      "git show BASE:path, git ls-tree and recursive parsed-JSON comparison for preservation/readiness; current Git path inventory for basename applicability.",
+      "Original ZIP testzip, unique member checks and exact JSON comparison of retained prior receiving receipts to embedded copies.",
+      "typos --isolated --config CONFIG --format json PATH using the exact binary in spelling_controls; invented one-value JSON fixtures in a removed temporary directory.",
+      "Read-only native GenBank gene-qualifier extraction and exact literal inventory; no source edits or sequence-function analysis.",
+      "Targeted typos check of the final root README, health qualification and integration receipt returned exit0."
+    ],
+    "native_gate_amendment": {
+      "date": "2026-12-12",
+      "scope": "Only the observed failed native attempt, independently reviewed invented-fixture rename and affected integration bindings. No source reacquisition, source replay or unaffected control repetition by this integration reviewer.",
+      "prior_integration_review": {
+        "integration.json": {
+          "path": "/workspace/scratch/18b18f1a523c/evidence-resolution-sources/integration-review/pre-native-amendment/integration.json",
+          "bytes": 59800,
+          "sha256": "14776ec9316e44defd55946a1b924c13da536e6434dfd972aa8806bbb02b9106"
+        },
+        "integration.md": {
+          "path": "/workspace/scratch/18b18f1a523c/evidence-resolution-sources/integration-review/pre-native-amendment/integration.md",
+          "bytes": 7561,
+          "sha256": "cec865d0dcd1af20dc62515303c9d8ae808c52236bbb0fa4840e4d6843061083"
+        }
+      },
+      "affected_root_subjects": [
+        {
+          "before": {
+            "path": "research/qualification/venomics-evidence-resolution-2026-12-12/source-index.json",
+            "bytes": 11551,
+            "sha256": "83f9b6d98ca62ed19c0530686c690a595131a86f55be3d3349bf67bb788dfc16"
+          },
+          "after": {
+            "path": "research/qualification/venomics-evidence-resolution-2026-12-12/source-index.json",
+            "bytes": 11551,
+            "sha256": "81c5ee3a57513e878454452643769a4c0ce0083f171f93ec4668957d504b4451"
+          }
+        },
+        {
+          "before": {
+            "path": "research/qualification/venomics-evidence-resolution-2026-12-12/integration.json",
+            "bytes": 6876,
+            "sha256": "1999287654b42daed710cfdb6785864e91938b24e433a05bf087ac10ebe5db4b"
+          },
+          "after": {
+            "path": "research/qualification/venomics-evidence-resolution-2026-12-12/integration.json",
+            "bytes": 7230,
+            "sha256": "fd091a5ebb3b3ffafffcfe31f8354154ecec4d81e2a8a304942b2a365bd5bde4"
+          }
+        },
+        {
+          "before": {
+            "path": "conductor/work-packages.json",
+            "bytes": 93992,
+            "sha256": "52d647a3139fe939b4d3f9f5e8712576d8d8b03c72718b6e263745583579867a"
+          },
+          "after": {
+            "path": "conductor/work-packages.json",
+            "bytes": 93992,
+            "sha256": "3ee6af84584c728224e54c922de0fcb8585f3499510c985907f34ea35c6dae7c"
+          }
+        }
+      ],
+      "affected_source_index_entries": [
+        {
+          "before": {
+            "path": "research/qualification/venomics-evidence-resolution-2026-12-12/v01/execution.json",
+            "bytes": 2276,
+            "sha256": "16c42e486000117dc50ea3ad72296535507bf330d8c1c104c72fa12bfe8b5acc"
+          },
+          "after": {
+            "path": "research/qualification/venomics-evidence-resolution-2026-12-12/v01/execution.json",
+            "bytes": 3577,
+            "sha256": "1cbad94e197f6f2c39fe2864a50ad43e4deb546c5d3438d4c4e899f997d78ffb"
+          }
+        },
+        {
+          "before": {
+            "path": "research/qualification/venomics-evidence-resolution-2026-12-12/v01/qualify.py",
+            "bytes": 13730,
+            "sha256": "9c3141c819e8748d131e02e89e02be59e25e6d96a0ed2a8271f1589df3ded6db"
+          },
+          "after": {
+            "path": "research/qualification/venomics-evidence-resolution-2026-12-12/v01/qualify.py",
+            "bytes": 13803,
+            "sha256": "fca86b717b195cdca2105c8fd1f62fcd933a7eb71fb0fe477e79da865692681f"
+          }
+        },
+        {
+          "before": {
+            "path": "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/v01-independent.json",
+            "bytes": 15845,
+            "sha256": "eea04414270c98d5cfd80b4604f655c9a568421969deefbefc347a8624177f01"
+          },
+          "after": {
+            "path": "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/v01-independent.json",
+            "bytes": 27400,
+            "sha256": "9202589edd6fb41ee399fc08ff7f8ce67d12b79d0c5a62f7c7ea8723c8219f16"
+          }
+        },
+        {
+          "before": {
+            "path": "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/v01-independent.md",
+            "bytes": 5604,
+            "sha256": "b95a6e01ccb1527bf00550b2beece3c78ed791e27c64beb32d051395aba07507"
+          },
+          "after": {
+            "path": "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/v01-independent.md",
+            "bytes": 7687,
+            "sha256": "0dfad9a6fd3b83207c4e538c7c494db55e217173dcdc08fe6eb8ab4b0300993c"
+          }
+        }
+      ],
+      "unchanged_entries": 37,
+      "failed_native_log": {
+        "path": "/workspace/scratch/18b18f1a523c/evidence-native-commit.log",
+        "bytes": 2067,
+        "sha256": "4a6ee9acd8a35b4ce87fca17cbec38a89361c372168e9845107aac37b4b72c5c",
+        "exit_code_recorded_in_execution_receipt": 1,
+        "gitleaks_findings": {
+          "counts_by_rule": {
+            "generic-api-key": 1
+          },
+          "detected_finding_count": 1,
+          "finding_count": 1,
+          "findings": [
+            {
+              "file": "research/qualification/venomics-evidence-resolution-2026-12-12/v01/qualify.py",
+              "line": 277,
+              "rule_id": "generic-api-key"
+            }
+          ],
+          "mode": "staged",
+          "reviewed_nonsecret_count": 0,
+          "scanner": "gitleaks",
+          "status": "findings",
+          "summary_truncated": false
+        },
+        "full_suite_completed": false
+      },
+      "repair": "One bound invented-fixture variable was renamed to synthetic_id, with formatting changes. The independent V01 amendment verifies AST equivalence after that substitution, exact unchanged qualification output and all existing controls.",
+      "independent_v01_review": {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/v01-independent.json",
+        "bytes": 27400,
+        "sha256": "9202589edd6fb41ee399fc08ff7f8ce67d12b79d0c5a62f7c7ea8723c8219f16"
+      },
+      "independent_scanner": {
+        "version": "8.30.1",
+        "binary_sha256": "88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509",
+        "source_sha256": "fca86b717b195cdca2105c8fd1f62fcd933a7eb71fb0fe477e79da865692681f",
+        "report_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "exit_code": 0,
+        "findings": 0,
+        "rules_or_ignore_changed": false
+      },
+      "unchanged_source_qualification": {
+        "bytes": 12054,
+        "sha256": "ce73a5d6466592772da21cd014b6320d8befae6746e15824992927949b97363a"
+      },
+      "privacy_advisories": {
+        "advisory_findings": 4,
+        "blocking_findings": 0,
+        "reviewed_interpretation": "The independent V01 reviewer inspected the four locations as source-file byte lengths; no clinical content is implicated by these findings. This is not a general anonymity declaration."
+      },
+      "integration_checks": "Read the exact failed native log and verified its bytes/hash; checked all four changed source-index identities; compared the root integration delta to only updated index/V01-review bindings and the appended failure paragraph; work-package delta contains only its two evidence hashes.",
+      "whole_native_retry": "pending; the targeted scan does not replace the complete installed-hook retry",
+      "scientific_decisions_changed": false
+    }
+  },
+  "adversarial_findings": [
+    {
+      "challenge": "Can engineering/source acceptance be mistaken for biological admission?",
+      "result": "The four root summaries, independent decisions, current pipeline wording and dependency diffs preserve affected scientific holds.",
+      "disposition": "Claim-level boundaries retained."
+    },
+    {
+      "challenge": "Do repeated source representations inflate biological independence?",
+      "result": "The integration retains animal/technical distinctions and V01 source-record denominators; no additional cohort or event/person count is admitted.",
+      "disposition": "No inflated independence accepted."
+    },
+    {
+      "challenge": "Did the root summary restore a resolved unit overstatement?",
+      "result": "Yes. The Bothrops preparation-label wording was found, reported and changed to technical labels on the final bound README.",
+      "disposition": "Resolved by an observed repair."
+    },
+    {
+      "challenge": "Does the spelling repair permit ordinary misspellings or wrong-file acceptance?",
+      "result": "No in the tested family: all 41 negative controls remain rejected, while all 14 exact same-basename controls pass. Source values are unchanged.",
+      "disposition": "Bounded configuration repair accepted."
+    },
+    {
+      "challenge": "Does prior publisher complete mean166 scientific analyses completed?",
+      "result": "The retained original explicitly records two reference/engineering passes and164 scientific holds.",
+      "disposition": "False promotion rejected."
+    },
+    {
+      "challenge": "Does the clean-base or pre-native health pass establish the final candidate?",
+      "result": "No. Their exact scope and timing are explicit; the final native/hosted/main checks remain pending.",
+      "disposition": "Delivery success not claimed."
+    },
+    {
+      "challenge": "Can a successful targeted scanner replay be substituted for the failed installed-hook run?",
+      "result": "No. The amended V01 review, root receipt and this review explicitly retain the failed attempt and pending whole-gate retry.",
+      "disposition": "Accept the narrow repair without claiming full native success."
+    }
+  ],
+  "strongest_alternative_explanation": "The newly recovered files can be internally consistent source representations while original processing, biological-unit provenance, paper references or clinical adjudication remain incomplete. Exact byte and source-key replay alone would not eliminate that alternative. The integrated package remains useful as source qualification because it records the actual recoveries and preserves every affected scientific hold rather than claiming those unresolved questions are answered.",
+  "attempted_falsification": [
+    {
+      "test": "Recalculate all source-index file identities and compare final review bindings.",
+      "actual_result": "41/41 stream/review identities and2/2 separate references match.",
+      "executed": true
+    },
+    {
+      "test": "Deep-compare dependency and pipeline JSON to the received base; compare three index byte prefixes.",
+      "actual_result": "Only four scope strings and one hold-reason string changed; all39 input releases unchanged; three append-only indexes.",
+      "executed": true
+    },
+    {
+      "test": "Compare prior original receipts and ZIP payloads against the receiving wrapper.",
+      "actual_result": "Three whole JSON objects match; both archive hashes/CRC/unique member checks pass; full prior Strict receipt has44 passing checks.",
+      "executed": true
+    },
+    {
+      "test": "Read exact prior assurance run and jobs from GitHub.",
+      "actual_result": "Observed completed/success on the received base, with seven successful jobs.",
+      "executed": true
+    },
+    {
+      "test": "Challenge source-unit wording against Bothrops independent findings.",
+      "actual_result": "Found and verified repair of the root preparation-label overstatement.",
+      "executed": true
+    },
+    {
+      "test": "Challenge the proposed spelling applicability with baseline and candidate controls.",
+      "actual_result": "Actual source files reproduce15 baseline errors and zero candidate errors; all55 direct controls pass.",
+      "executed": true
+    },
+    {
+      "test": "Check PR188 protected paths with explicit present/absent handling.",
+      "actual_result": "Three byte-identical present paths and four still-absent paths; two earlier reviewer-script assumptions were corrected.",
+      "executed": true
+    },
+    {
+      "test": "Check frozen prior/publisher/analysis scopes and current release inputs for an unintended consumer or raw mirror.",
+      "actual_result": "No changed protected scope paths and no new release input; final privacy/provider checks remain outside this review.",
+      "executed": true
+    },
+    {
+      "test": "Run the new candidate's final installed-hook full verification or hosted/main checks.",
+      "actual_result": "Not executed or observed by this reviewer; retained as the integrator's next delivery gate.",
+      "executed": false
+    },
+    {
+      "test": "Inspect the failed native log and compare only the affected source-index and root integration bindings.",
+      "actual_result": "Original log hash matches; four changed index entries match; only three root subject bindings change. The independent V01 reviewer supplies the source/control/scanner replay, with unchanged scientific decisions.",
+      "executed": true
+    }
+  ],
+  "decision_impact": "Accept the exact root integration after the observed unit-wording repair and independently checked finite spelling repair. Keep the source qualifications and previous package receiving separate from new biological/clinical admission. Proceed to final candidate verification and receiving; this receipt does not claim those later outcomes.",
+  "review_receipt_validation": {
+    "canonical_v2_required_fields_and_findings": "passed",
+    "exact_root_subjects_rechecked": 15,
+    "typos_binary_version": "1.36.2",
+    "typos_exit_code": 0,
+    "initial_markdown_check": {
+      "tool": "markdownlint-cli2 0.23.2 / markdownlint 0.41.1",
+      "exit_code": 1,
+      "rule": "MD013",
+      "overlength_table_rows": 4,
+      "original_markdown_sha256": "188bff5f49509e33ca8cb84ba281ba2fcd3c882497e557e74acd112bed786b40"
+    },
+    "markdown_repair": "Replaced the four long summary table rows with wrapped paragraphs preserving the same source/admission distinctions.",
+    "final_markdown_check": {
+      "exit_code": 0,
+      "issues": 0
+    }
+  }
+}

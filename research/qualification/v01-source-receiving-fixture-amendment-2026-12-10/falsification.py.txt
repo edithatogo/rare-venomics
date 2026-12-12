@@ -1,0 +1,173 @@
+# Amended invented record-identifier marker; original execution remains retained.
+from pathlib import Path
+import copy,csv,hashlib,io,json,subprocess,sys,time
+from v01_source_receive import receive_snapshots
+import v01_source_receive
+
+ROOT=Path(__file__).parent
+STAGE=Path('/workspace/scratch/b6e742913919/v01-source-receiving-candidate')
+CONTRACT=STAGE/'research/contracts/v01-eatlas-source-snapshots-v1.json'
+BASE=json.loads(CONTRACT.read_text())
+EXP='expanded_2018_csv'; HIST='historical_2017_service_csv'
+NARRATIVE='SYNTHETIC_PRIVATE_NARRATIVE_3972, quoted "text" café – line\nsecond line'
+RECORD_IDENTIFIER_PREFIX='invented-record-ID-3972-'
+
+
+def encoded(headers,rows,encoding):
+    stream=io.StringIO(newline='')
+    out=csv.writer(stream,lineterminator='\r\n')
+    out.writerow(headers);out.writerows(rows)
+    return stream.getvalue().encode(encoding)
+
+
+def freeze(c,path):
+    raw=(json.dumps(c,indent=2)+'\n').encode()
+    path.write_bytes(raw)
+    return hashlib.sha256(raw).hexdigest()
+
+
+def fixture(label):
+    folder=ROOT/label;folder.mkdir()
+    c=copy.deepcopy(BASE)
+    # These are invented files, so never give their test output the real receipt identity.
+    fixture_receipt=b'{"scope":"invented full-shape receiver fixture only"}\n'
+    c['source_receipt']={'path':'invented-fixture-receipt.json','bytes':len(fixture_receipt),'sha256':hashlib.sha256(fixture_receipt).hexdigest()}
+    paths={};rows={}
+    for name in (EXP,HIST):
+        spec=c['snapshots'][name];headers=spec['ordered_headers'];records=[]
+        types=[]
+        for kind,n in spec['source_event_type_counts'].items():types.extend([kind]*n)
+        for i,kind in enumerate(types):
+            values=['']*len(headers)
+            key=RECORD_IDENTIFIER_PREFIX+str(i)
+            values[headers.index('CSIRO_ID')]=key if name==EXP else ' \t'+key+'\t '
+            values[headers.index('EVENT_TYPE')]=kind
+            values[headers.index('EVENT_COMMENTS' if name==EXP else 'EVENT_COMM')]=NARRATIVE
+            records.append(values)
+        path=folder/(name+'.csv');raw=encoded(headers,records,spec['encoding']);path.write_bytes(raw)
+        spec['bytes']=len(raw);spec['sha256']=hashlib.sha256(raw).hexdigest()
+        paths[name]=path;rows[name]=records
+    cp=folder/'contract.json';pin=freeze(c,cp)
+    return c,cp,pin,paths,rows
+
+
+def rewrite_source(c,paths,rows,name,headers=None,raw=None):
+    spec=c['snapshots'][name]
+    if raw is None:raw=encoded(spec['ordered_headers'] if headers is None else headers,rows[name],spec['encoding'])
+    paths[name].write_bytes(raw);spec['bytes']=len(raw);spec['sha256']=hashlib.sha256(raw).hexdigest()
+
+
+def api(cp,pin,paths):
+    return receive_snapshots(cp,paths[EXP],paths[HIST],expected_contract_sha256=pin)
+
+
+def command(cp,pin,paths):
+    return [sys.executable,str(Path(v01_source_receive.__file__)),'--contract',str(cp),'--expected-contract-sha256',pin,'--expanded-csv',str(paths[EXP]),'--historical-csv',str(paths[HIST])]
+
+
+def clean_output(text):
+    for marker in (RECORD_IDENTIFIER_PREFIX,NARRATIVE,'SYNTHETIC_PRIVATE_NARRATIVE_3972','SYNTHETIC_UNKNOWN_TYPE_3972',str(ROOT)):
+        assert marker not in text, 'output leaked an invented value/path marker'
+
+
+def reject(cp,pin,paths,expected):
+    try:api(cp,pin,paths)
+    except ValueError as e:
+        clean_output(str(e));assert expected in str(e),(expected,str(e));return str(e)
+    raise AssertionError('counterexample unexpectedly accepted')
+
+
+results=[];started=time.time();clock=time.monotonic()
+def record(name,action):
+    t=time.monotonic();detail=action();results.append({'check':name,'outcome':'passed','seconds':round(time.monotonic()-t,6),'detail':detail})
+
+
+def positive():
+    c,cp,pin,paths,rows=fixture('positive')
+    out=api(cp,pin,paths);clean_output(json.dumps(out));assert out['status']=='passed'
+    assert out['source_version_comparison']=={'shared_record_identifiers':265,'historical_only_record_identifiers':0,'expanded_only_record_identifiers':816}
+    assert out['snapshots'][EXP]['row_count']==1081 and out['snapshots'][HIST]['row_count']==265
+    for flag in ('scientific_admission','clinical_effects_fitted','n1_frozen','public_row_redistribution'):assert out[flag] is False
+    assert out['source_receipt_sha256']!=BASE['source_receipt']['sha256']
+    p=subprocess.run(command(cp,pin,paths),text=True,capture_output=True)
+    assert p.returncode==0 and not p.stderr;clean_output(p.stdout);assert json.loads(p.stdout)==out
+    return {'api_and_cli':'passed','rows':[1081,265],'fields':[51,48],'multiline_and_cp1252_literals':'invented only; accepted without disclosure','source_receipt_identity':'distinct invented-fixture digest'}
+record('independent_full_shape_positive_and_cli_output_suppression',positive)
+
+
+def changed_contract():
+    c,cp,pin,paths,rows=fixture('changed_contract');c['consumer']='unreviewed replacement';freeze(c,cp)
+    return reject(cp,pin,paths,'identity check failed')
+record('replacement_contract_cannot_replace_independent_pin',changed_contract)
+
+
+def wrong_schema():
+    c,cp,pin,paths,rows=fixture('wrong_schema');c['schema']='v01-eatlas-source-snapshots-v99';pin=freeze(c,cp)
+    return reject(cp,pin,paths,'unexpected source contract schema')
+record('unknown_contract_version_rejected',wrong_schema)
+
+
+def false_workbook():
+    c,cp,pin,paths,rows=fixture('false_workbook');c['snapshots'][HIST]['kind']='historical_original_workbook';pin=freeze(c,cp)
+    return reject(cp,pin,paths,'kind or codec')
+record('service_projection_cannot_be_typed_as_original_workbook',false_workbook)
+
+
+def alias_header():
+    c,cp,pin,paths,rows=fixture('alias_header');headers=list(c['snapshots'][HIST]['ordered_headers']);headers[headers.index('PATIENT__1')]='PATIENT_CONDITION'
+    rewrite_source(c,paths,rows,HIST,headers=headers);pin=freeze(c,cp)
+    return reject(cp,pin,paths,'ordered header mismatch')
+record('truncated_service_header_not_silently_aliased',alias_header)
+
+
+def unknown_type():
+    c,cp,pin,paths,rows=fixture('unknown_type');ix=c['snapshots'][EXP]['ordered_headers'].index('EVENT_TYPE');rows[EXP][0][ix]='SYNTHETIC_UNKNOWN_TYPE_3972'
+    rewrite_source(c,paths,rows,EXP);pin=freeze(c,cp);err=reject(cp,pin,paths,'record or type count mismatch')
+    p=subprocess.run(command(cp,pin,paths),text=True,capture_output=True)
+    assert p.returncode==1 and p.stdout=='';clean_output(p.stderr);assert 'Traceback' not in p.stderr
+    return {'api_error':err,'cli_exit':p.returncode,'cli_stdout':'empty','cli_error_values':'suppressed'}
+record('unknown_type_literal_rejected_and_cli_failure_sanitized',unknown_type)
+
+
+def missing_key():
+    c,cp,pin,paths,rows=fixture('missing_key');ix=c['snapshots'][HIST]['ordered_headers'].index('CSIRO_ID');rows[HIST][-1][ix]=RECORD_IDENTIFIER_PREFIX+'not-in-expanded'
+    rewrite_source(c,paths,rows,HIST);pin=freeze(c,cp)
+    return reject(cp,pin,paths,'identifier containment mismatch')
+record('missing_historical_key_rejected_without_key_disclosure',missing_key)
+
+
+def duplicate_key():
+    c,cp,pin,paths,rows=fixture('duplicate_key');ix=c['snapshots'][HIST]['ordered_headers'].index('CSIRO_ID');rows[HIST][-1][ix]='\t '+rows[HIST][0][ix]+'  '
+    rewrite_source(c,paths,rows,HIST);pin=freeze(c,cp)
+    return reject(cp,pin,paths,'blank or duplicate record identifier')
+record('duplicate_after_trim_rejected_without_key_disclosure',duplicate_key)
+
+
+def case_sensitive():
+    c,cp,pin,paths,rows=fixture('case_sensitive');ix=c['snapshots'][HIST]['ordered_headers'].index('CSIRO_ID');rows[HIST][0][ix]=rows[HIST][0][ix].lower()
+    rewrite_source(c,paths,rows,HIST);pin=freeze(c,cp)
+    return reject(cp,pin,paths,'identifier containment mismatch')
+record('source_key_comparison_does_not_casefold',case_sensitive)
+
+
+def width():
+    c,cp,pin,paths,rows=fixture('width');rows[EXP][0].append(NARRATIVE);rewrite_source(c,paths,rows,EXP);pin=freeze(c,cp)
+    return reject(cp,pin,paths,'row width mismatch')
+record('extra_narrative_column_rejected_without_value_disclosure',width)
+
+
+def codec():
+    c,cp,pin,paths,rows=fixture('codec');raw=paths[EXP].read_bytes()+b'\x81';rewrite_source(c,paths,rows,EXP,raw=raw);pin=freeze(c,cp)
+    return reject(cp,pin,paths,'strict decoding failed')
+record('undefined_cp1252_byte_rejected_without_replacement',codec)
+
+
+def excess():
+    c,cp,pin,paths,rows=fixture('excess');new=list(rows[EXP][0]);new[c['snapshots'][EXP]['ordered_headers'].index('CSIRO_ID')]=RECORD_IDENTIFIER_PREFIX+'new';rows[EXP].append(new)
+    rewrite_source(c,paths,rows,EXP);pin=freeze(c,cp)
+    return reject(cp,pin,paths,'record count mismatch')
+record('excess_record_rejected_at_declared_bound',excess)
+
+report={'status':'passed','checks':len(results),'elapsed_seconds':round(time.monotonic()-clock,6),'started_unix_seconds':started,'python':sys.version,'production_contract_sha256':hashlib.sha256(CONTRACT.read_bytes()).hexdigest(),'candidate_code_sha256':hashlib.sha256(Path(v01_source_receive.__file__).read_bytes()).hexdigest(),'input_scope':'Independently generated invented full-shape 1081x51 and 265x48 CSVs only; no real event data read. Per-case fixture hashes/size pins are separately fixed before invoking the API. Fixture receipt has a distinct invented identity.','results':results}
+(ROOT/'execution.json').write_text(json.dumps(report,indent=2)+'\n')
+print(json.dumps(report,indent=2))

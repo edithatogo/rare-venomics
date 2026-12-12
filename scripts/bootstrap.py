@@ -15,6 +15,8 @@ import zipfile
 from pathlib import Path
 from urllib.request import urlopen
 
+from repo_context import install_engine
+
 RUST = "1.95.0"
 CARGO_TOOLS = {"cargo-llvm-cov": "0.8.7", "cargo-audit": "0.23.0"}
 # Reviewed upstream release assets for the hosted Ubuntu x86_64 lane only.
@@ -172,6 +174,7 @@ def main() -> None:
                     check=True,
                 )
     install_native(args.bin_dir)
+    install_engine(Path(__file__).resolve().parents[1])
     print(f"Native tools: {args.bin_dir.resolve()}")
 
 

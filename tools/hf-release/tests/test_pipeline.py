@@ -3,17 +3,21 @@
 from __future__ import annotations
 
 import copy
+import errno
 import hashlib
 import importlib.util
 import io
 import json
+import socket
+import ssl
 import sys
 import tempfile
 import unittest
+from http.client import IncompleteRead
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import patch
-from urllib.error import HTTPError
+from unittest.mock import call, patch
+from urllib.error import HTTPError, URLError
 
 from httpx2 import Request, Response
 from huggingface_hub.errors import HfHubHTTPError
@@ -183,7 +187,7 @@ class TransportTests(unittest.TestCase):
             self.release.manifest, self.release.content, self.root, self.cache, False, source
         )
 
-    def publish(self, *, source=SOURCE, fetch=False, upload=True, receipt=None):
+    def publish(self, *, source=SOURCE, fetch=False, upload=True, receipt=None, discard=False):
         with patch.object(pub, "assert_source_checkout"):
             return transport.publish_input(
                 self.hub,
@@ -195,7 +199,16 @@ class TransportTests(unittest.TestCase):
                 fetch,
                 upload,
                 receipt,
+                discard_verified_source_cache=discard,
             )
+
+    def fetch_owned(self, path, obj):
+        if path.exists():
+            pub.verify_file(path, obj)
+            return False
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(self.data)
+        return True
 
     def inventory(self):
         return {
@@ -403,7 +416,7 @@ class TransportTests(unittest.TestCase):
             with self.subTest(candidate=candidate), self.assertRaises(pub.ReleaseError):
                 pub.validate_manifest(candidate)
         self.external(zenodo=True)
-        self.assertEqual(len(pub.ZENODO_SOURCES), 18)
+        self.assertEqual(len(pub.ZENODO_SOURCES), 19)
 
     def test_reviewed_source_files_require_exact_url_size_and_sha256(self):
         row = self.external()
@@ -424,9 +437,11 @@ class TransportTests(unittest.TestCase):
         for url in (
             pub.CPIC_TABLE_PREFIX + "CYP4F2_Diplotype_Phenotype_Table.xlsx",
             pub.CPIC_WORKBOOK_SOURCES[0].replace("2026-10-26", "2026-10-27"),
-            pub.REVIEWED_DATA_SOURCES[0].replace("GSE126575", "GSE126576"),
-            pub.REVIEWED_DATA_SOURCES[1].replace("view=brief", "view=full"),
-            pub.REVIEWED_DATA_SOURCES[2] + "/other",
+            "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE126nnn/GSE126576/suppl/"
+            "GSE126576_venomseq_25venoms-vs-imr32_counts.csv.gz",
+            "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?"
+            "acc=GSE126575&targ=gsm&form=text&view=full",
+            "https://www.mdpi.com/article/10.3390/toxins16060276/s1/other",
         ):
             with self.subTest(url=url), self.assertRaises(pub.ReleaseError):
                 pub.validate_external_source(url)
@@ -473,6 +488,176 @@ class TransportTests(unittest.TestCase):
             self.assertEqual(request.full_url, row["source_url"])
             self.assertEqual(opener.return_value.open.call_args.kwargs["timeout"], 90)
 
+    def test_transient_source_failure_restarts_only_its_own_partial_and_preserves_cleanup(self):
+        row = self.external()
+
+        class InterruptedResponse(io.BytesIO):
+            status = 200
+
+            def read(self, size):
+                if self.tell():
+                    raise ConnectionResetError(errno.ECONNRESET, "unsafe-network-detail")
+                return super().read(4)
+
+        broken = InterruptedResponse(self.data)
+        complete = io.BytesIO(self.data)
+        complete.status = 200
+        with (
+            patch.object(pub, "build_opener") as opener,
+            patch.object(transport.time, "sleep") as wait,
+        ):
+            opener.return_value.open.side_effect = [broken, complete]
+            result = self.publish(fetch=True, discard=True)
+        self.assertEqual(result["status"], "published_verified")
+        self.assertEqual(opener.return_value.open.call_count, 2)
+        wait.assert_called_once_with(1)
+        self.assertTrue(broken.closed)
+        self.assertEqual(
+            result["source_fetches"],
+            [
+                {
+                    "cache_path": row["cache_path"],
+                    "attempts": [
+                        {
+                            "attempt": 1,
+                            "status": "failed",
+                            "failure_type": "ConnectionResetError",
+                            "errno": errno.ECONNRESET,
+                            "retry_scheduled": True,
+                            "retry_delay_seconds": 1,
+                        },
+                        {"attempt": 2, "status": "verified", "created_cache_file": True},
+                    ],
+                }
+            ],
+        )
+        self.assertEqual(result["source_cache_cleanup"]["newly_fetched_files"], 1)
+        self.assertEqual(result["source_cache_cleanup"]["removed_files"], 1)
+        self.assertFalse((self.cache / row["cache_path"]).exists())
+        self.assertFalse((self.cache / (row["cache_path"] + ".part")).exists())
+        self.assertEqual(self.hub.snapshots[self.hub.head][row["path_in_repo"]], self.data)
+        self.assertNotIn("unsafe-", json.dumps(result))
+
+    def test_known_transient_source_errors_retry_once_and_return_created_identity(self):
+        self.external()
+        failures = [
+            TimeoutError("unsafe-timeout"),
+            URLError(TimeoutError("unsafe-wrapped-timeout")),
+            URLError(ConnectionRefusedError(errno.ECONNREFUSED, "unsafe-connection")),
+            URLError(socket.gaierror(socket.EAI_AGAIN, "unsafe-dns")),
+            IncompleteRead(b"unsafe-partial"),
+        ]
+        for code in (429, 500, 502, 503, 504):
+            failure = HTTPError(
+                "https://example.invalid/unsafe-url", code, "unsafe-message", {}, None
+            )
+            self.addCleanup(failure.close)
+            failures.append(failure)
+        for number, failure in enumerate(failures):
+            with self.subTest(failure=type(failure).__name__, number=number):
+                self.cache = self.work / f"retry-{number}"
+                attempts = 0
+
+                def fetch(path, obj, failure=failure):
+                    nonlocal attempts
+                    attempts += 1
+                    if attempts == 1:
+                        raise failure
+                    return self.fetch_owned(path, obj)
+
+                with (
+                    patch.object(pub, "fetch_archive", side_effect=fetch),
+                    patch.object(transport.time, "sleep") as wait,
+                ):
+                    result = self.publish(fetch=True, upload=False)
+                self.assertEqual(result["status"], "dry_run_verified")
+                self.assertEqual(attempts, 2)
+                wait.assert_called_once_with(1)
+                self.assertEqual(
+                    result["source_fetches"][0]["attempts"][-1],
+                    {"attempt": 2, "status": "verified", "created_cache_file": True},
+                )
+                self.assertNotIn("unsafe-", json.dumps(result))
+        self.assertEqual(self.hub.calls, [])
+
+    def test_nontransient_source_errors_do_not_retry_or_expose_details(self):
+        self.external()
+        failures = [
+            ssl.SSLCertVerificationError(1, "unsafe-certificate"),
+            URLError(ssl.SSLCertVerificationError(1, "unsafe-wrapped-certificate")),
+            ssl.SSLError(1, "unsafe-tls"),
+            URLError("unsafe-unknown-reason"),
+            URLError(socket.gaierror(socket.EAI_NONAME, "unsafe-dns")),
+            OSError(errno.EIO, "unsafe-local-io"),
+            PermissionError(errno.EACCES, "unsafe-local-permission"),
+            FileExistsError("unsafe-existing-partial"),
+            pub.ReleaseError("unsafe-hash-mismatch"),
+            pub.ReleaseError("unsafe-size-mismatch"),
+            pub.ReleaseError("unsafe-source-url"),
+        ]
+        for code in (301, 302, 400, 401, 403, 404, 501):
+            failure = HTTPError(
+                "https://example.invalid/unsafe-url", code, "unsafe-message", {}, None
+            )
+            self.addCleanup(failure.close)
+            failures.append(failure)
+        for failure in failures:
+            with self.subTest(failure=type(failure).__name__):
+                receipt = {}
+                with (
+                    patch.object(pub, "fetch_archive", side_effect=failure) as fetch,
+                    patch.object(transport.time, "sleep") as wait,
+                    self.assertRaises(type(failure)),
+                ):
+                    self.publish(fetch=True, receipt=receipt)
+                fetch.assert_called_once()
+                wait.assert_not_called()
+                attempts = receipt["source_fetches"][0]["attempts"]
+                self.assertEqual(len(attempts), 1)
+                self.assertFalse(attempts[0]["retry_scheduled"])
+                self.assertNotIn("retry_delay_seconds", attempts[0])
+                self.assertNotIn("unsafe-", json.dumps(receipt))
+        self.assertEqual(self.hub.calls, [])
+
+    def test_source_retries_never_overwrite_an_existing_partial_or_mismatched_cache(self):
+        row = self.external()
+        path = self.cache / row["cache_path"]
+        path.parent.mkdir(parents=True)
+        for candidate in (path.with_name(path.name + ".part"), path):
+            with self.subTest(candidate=candidate.name):
+                candidate.write_bytes(b"existing bytes")
+                receipt = {}
+                with (
+                    patch.object(pub, "build_opener") as opener,
+                    patch.object(transport.time, "sleep") as wait,
+                    self.assertRaises(pub.ReleaseError),
+                ):
+                    self.publish(fetch=True, receipt=receipt)
+                opener.assert_not_called()
+                wait.assert_not_called()
+                self.assertEqual(candidate.read_bytes(), b"existing bytes")
+                self.assertEqual(len(receipt["source_fetches"][0]["attempts"]), 1)
+                candidate.unlink()
+        self.assertEqual(self.hub.calls, [])
+
+    def test_transient_hub_commit_failure_is_never_retried_by_source_retry(self):
+        self.external()
+        failure = HTTPError("https://example.invalid/unsafe-hub", 503, "unsafe-message", {}, None)
+        self.addCleanup(failure.close)
+        receipt = {}
+        with (
+            patch.object(pub, "fetch_archive", side_effect=self.fetch_owned) as fetch,
+            patch.object(self.hub, "create_commit", side_effect=failure) as commit,
+            patch.object(transport.time, "sleep") as wait,
+            self.assertRaises(HTTPError),
+        ):
+            self.publish(fetch=True, receipt=receipt)
+        fetch.assert_called_once()
+        commit.assert_called_once()
+        wait.assert_not_called()
+        self.assertEqual(len(receipt["source_fetches"][0]["attempts"]), 1)
+        self.assertEqual(receipt["source_fetches"][0]["attempts"][0]["status"], "verified")
+
     def test_notice_replacement_requires_exact_reviewed_preimage(self):
         old = b"previous availability notice\n"
         self.row.update(
@@ -488,6 +673,7 @@ class TransportTests(unittest.TestCase):
         self.hub.seed({"README.md": b"unexpected notice"})
         with self.assertRaisesRegex(pub.ReleaseError, "preimage"):
             self.publish()
+
         self.assertEqual(self.hub.calls, [])
         self.hub.seed({"README.md": old})
         self.assertEqual(self.publish()["status"], "published_verified")
@@ -502,6 +688,362 @@ class TransportTests(unittest.TestCase):
         ):
             with self.subTest(changes=changes), self.assertRaises(pub.ReleaseError):
                 pub.validate_manifest({**self.manifest, "objects": [{**self.row, **changes}]})
+
+    def test_source_disk_budget_rejects_whole_release_before_any_fetch(self):
+        row = self.external()
+        self.manifest["objects"].append(
+            {
+                **row,
+                "cache_path": "external/second.tsv",
+                "local_path": "native-named/second.tsv",
+                "path_in_repo": "bronze/test/second.tsv",
+            }
+        )
+        self.sync()
+        required = 2 * len(self.data)
+        free = 2_000_000_000 + required - 1
+        receipt = {}
+        with (
+            patch("shutil.disk_usage", return_value=SimpleNamespace(free=free)) as usage,
+            patch.object(pub, "fetch_archive") as fetch,
+            self.assertRaisesRegex(pub.ReleaseError, "disk space"),
+        ):
+            self.publish(fetch=True, receipt=receipt)
+        self.assertEqual(
+            receipt["source_disk_budget"],
+            {
+                "pending_source_bytes": required,
+                "reserve_bytes": 2_000_000_000,
+                "free_bytes_before": free,
+            },
+        )
+        self.assertTrue(self.cache.is_dir())
+        usage.assert_called_once_with(self.cache)
+        fetch.assert_not_called()
+        self.assertEqual(self.hub.calls, [])
+
+    def test_source_disk_budget_counts_only_uncached_files_and_retains_them(self):
+        row = self.external()
+        cached = self.cache / row["cache_path"]
+        cached.parent.mkdir(parents=True)
+        cached.write_bytes(self.data)
+        second = {
+            **row,
+            "cache_path": "external/second.tsv",
+            "local_path": "native-named/second.tsv",
+            "path_in_repo": "bronze/test/second.tsv",
+        }
+        self.manifest["objects"].append(second)
+        self.sync()
+        original_fetch = pub.fetch_archive
+
+        def fetch(path, obj):
+            if path.exists():
+                return original_fetch(path, obj)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(self.data)
+
+        free = 2_000_000_000 + len(self.data)
+        with (
+            patch(
+                "shutil.disk_usage",
+                side_effect=[SimpleNamespace(free=free), SimpleNamespace(free=2_000_000_000)],
+            ) as usage,
+            patch.object(pub, "fetch_archive", side_effect=fetch),
+        ):
+            result = self.publish(fetch=True)
+        self.assertEqual(result["status"], "published_verified")
+        self.assertEqual(
+            result["source_disk_budget"],
+            {
+                "pending_source_bytes": len(self.data),
+                "reserve_bytes": 2_000_000_000,
+                "free_bytes_before": free,
+                "free_bytes_after_publication": 2_000_000_000,
+            },
+        )
+        self.assertEqual(usage.call_count, 2)
+        self.assertEqual(cached.read_bytes(), self.data)
+        self.assertEqual((self.cache / second["cache_path"]).read_bytes(), self.data)
+
+    def test_source_disk_budget_leaves_no_fetch_and_warm_paths_unchanged(self):
+        with patch("shutil.disk_usage", side_effect=AssertionError("unexpected disk query")):
+            metadata = self.publish(fetch=True, upload=False)
+            row = self.external()
+            path = self.cache / row["cache_path"]
+            path.parent.mkdir(parents=True)
+            path.write_bytes(self.data)
+            no_fetch = self.publish(upload=False)
+            cached = self.publish(fetch=True)
+            remote = self.publish(fetch=True)
+        for receipt in (metadata, no_fetch, cached, remote):
+            self.assertNotIn("source_disk_budget", receipt)
+        self.assertEqual(cached["status"], "published_verified")
+        self.assertEqual(remote["status"], "already_published_verified")
+        self.assertEqual(path.read_bytes(), self.data)
+
+    def test_source_disk_budget_retains_dry_run_and_failed_publication_cache(self):
+        row = self.external()
+
+        def fetch(path, _obj):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(self.data)
+
+        with (
+            patch(
+                "shutil.disk_usage",
+                return_value=SimpleNamespace(free=2_000_000_000 + len(self.data)),
+            ) as usage,
+            patch.object(pub, "fetch_archive", side_effect=fetch),
+        ):
+            result = self.publish(fetch=True, upload=False)
+            self.assertEqual(result["status"], "dry_run_verified")
+            self.assertNotIn("free_bytes_after_publication", result["source_disk_budget"])
+            self.assertEqual((self.cache / row["cache_path"]).read_bytes(), self.data)
+            self.assertEqual(self.hub.calls, [])
+            self.cache = self.work / "failed-publication-cache"
+            self.hub.conflict = True
+            receipt = {}
+            with self.assertRaisesRegex(pub.ReleaseError, "parent"):
+                self.publish(fetch=True, receipt=receipt)
+            self.assertNotIn("free_bytes_after_publication", receipt["source_disk_budget"])
+            self.assertEqual((self.cache / row["cache_path"]).read_bytes(), self.data)
+            self.assertEqual(usage.call_count, 2)
+
+    def test_post_publication_disk_measurement_failure_preserves_verified_result(self):
+        row = self.external()
+
+        def fetch(path, _obj):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(self.data)
+
+        with (
+            patch(
+                "shutil.disk_usage",
+                side_effect=[
+                    SimpleNamespace(free=2_000_000_000 + len(self.data)),
+                    OSError("disk measurement unavailable"),
+                ],
+            ),
+            patch.object(pub, "fetch_archive", side_effect=fetch),
+        ):
+            result = self.publish(fetch=True)
+        self.assertEqual(result["status"], "published_verified")
+        self.assertEqual(result["source_disk_budget"]["after_measurement_error"], "OSError")
+        self.assertNotIn("free_bytes_after_publication", result["source_disk_budget"])
+        self.assertEqual((self.cache / row["cache_path"]).read_bytes(), self.data)
+
+    def test_opt_in_cleanup_preserves_existing_files_and_deduplicates_new_cache(self):
+        row = self.external()
+        cached = self.cache / row["cache_path"]
+        cached.parent.mkdir(parents=True)
+        cached.write_bytes(self.data)
+        for name in ("second", "third"):
+            self.manifest["objects"].append(
+                {
+                    **row,
+                    "cache_path": "external/new.tsv",
+                    "local_path": f"native-named/{name}.tsv",
+                    "path_in_repo": f"bronze/test/{name}.tsv",
+                }
+            )
+        self.sync()
+        with patch.object(pub, "fetch_archive", side_effect=self.fetch_owned):
+            result = self.publish(fetch=True, discard=True)
+        self.assertEqual(result["status"], "published_verified")
+        self.assertEqual(cached.read_bytes(), self.data)
+        self.assertFalse((self.cache / "external/new.tsv").exists())
+        cleanup = result["source_cache_cleanup"]
+        self.assertEqual(cleanup["status"], "complete")
+        self.assertEqual(cleanup["newly_fetched_files"], 1)
+        self.assertEqual(cleanup["removed_files"], 1)
+        self.assertEqual(cleanup["removed_bytes"], len(self.data))
+        self.assertEqual(cleanup["retained"], [])
+        self.assertGreater(cleanup["free_bytes_after_cleanup"], 0)
+        self.assertEqual(len(result["remote_objects"]), 5)
+        self.assertTrue(all(r == self.hub.head for r in self.hub.reads if r != "1" * 40))
+
+    def test_real_bounded_downloader_reports_ownership_for_verified_cleanup(self):
+        row = self.external()
+        response = io.BytesIO(self.data)
+        response.status = 200
+        with patch.object(pub, "build_opener") as opener:
+            opener.return_value.open.return_value = response
+            result = self.publish(fetch=True, discard=True)
+        self.assertEqual(result["status"], "published_verified")
+        self.assertEqual(result["source_cache_cleanup"]["newly_fetched_files"], 1)
+        self.assertEqual(result["source_cache_cleanup"]["removed_files"], 1)
+        self.assertFalse((self.cache / row["cache_path"]).exists())
+        self.assertEqual(self.hub.snapshots[self.hub.head][row["path_in_repo"]], self.data)
+        opener.return_value.open.assert_called_once()
+
+    def test_opt_in_cleanup_retains_dry_run_and_failed_commit_or_readback(self):
+        row = self.external()
+        for outcome in ("dry_run", "conflict", "readback"):
+            with self.subTest(outcome=outcome):
+                self.cache = self.work / outcome
+                self.hub.conflict = outcome == "conflict"
+                self.hub.corrupt_readback = outcome == "readback"
+                receipt = {}
+                with patch.object(pub, "fetch_archive", side_effect=self.fetch_owned):
+                    if outcome == "dry_run":
+                        self.publish(fetch=True, upload=False, discard=True, receipt=receipt)
+                    else:
+                        with self.assertRaises(pub.ReleaseError):
+                            self.publish(fetch=True, discard=True, receipt=receipt)
+                self.assertEqual((self.cache / row["cache_path"]).read_bytes(), self.data)
+                self.assertEqual(receipt["source_cache_cleanup"]["removed_files"], 0)
+                self.assertEqual(receipt["source_cache_cleanup"]["newly_fetched_files"], 1)
+                self.assertNotEqual(receipt["source_cache_cleanup"]["status"], "complete")
+                self.assertNotEqual(receipt["status"], "published_verified")
+
+    def test_cleanup_cli_is_scoped_to_input_publication(self):
+        for command in ("inventory-inputs", "download-input", "publish-bundle"):
+            with self.subTest(command=command):
+                code, receipt = self.invoke(command, "--discard-verified-source-cache")
+                self.assertEqual(code, 1)
+                self.assertEqual(receipt["failure_type"], "ReleaseError")
+                self.assertIn("publish-inputs", receipt["failure_message"])
+        self.external()
+        with patch.object(pub, "fetch_archive", side_effect=self.fetch_owned):
+            code, receipt = self.invoke(
+                "publish-inputs", "--fetch-sources", "--upload", "--discard-verified-source-cache"
+            )
+        self.assertEqual(code, 0)
+        self.assertEqual(receipt["releases"][0]["source_cache_cleanup"]["removed_files"], 1)
+
+    def test_cleanup_retains_changed_files_and_symlinks_after_verified_publication(self):
+        row = self.external()
+        original = pub.commit_verified_payloads
+        for change in ("modified", "replaced", "symlink", "directory", "missing"):
+            with self.subTest(change=change):
+                self.cache = self.work / change
+                self.hub = Hub(self.work / (change + "-hub"))
+                path = self.cache / row["cache_path"]
+
+                def commit(*args, change=change, path=path):
+                    original(*args)
+                    if change == "modified":
+                        path.write_bytes(b"x" * len(self.data))
+                    else:
+                        # Keeping the old inode live prevents inode reuse in this fixture.
+                        path.rename(path.with_suffix(".original"))
+                        if change == "replaced":
+                            path.write_bytes(self.data)
+                        elif change == "symlink":
+                            path.symlink_to(self.root / "input.tsv")
+                        elif change == "directory":
+                            path.mkdir()
+
+                with (
+                    patch.object(pub, "public_download", side_effect=self.hub.download),
+                    patch.object(pub, "fetch_archive", side_effect=self.fetch_owned),
+                    patch.object(pub, "commit_verified_payloads", side_effect=commit),
+                ):
+                    result = self.publish(fetch=True, discard=True)
+                self.assertEqual(result["status"], "published_verified")
+                cleanup = result["source_cache_cleanup"]
+                self.assertEqual(cleanup["status"], "partial")
+                self.assertEqual(cleanup["removed_files"], 0)
+                self.assertEqual(cleanup["retained"][0]["cache_path"], row["cache_path"])
+                if change != "missing":
+                    self.assertTrue(path.exists())
+                self.assertEqual((self.root / "input.tsv").read_bytes(), self.data)
+
+    def test_cleanup_keeps_no_fetch_and_already_published_cache(self):
+        row = self.external()
+        path = self.cache / row["cache_path"]
+        path.parent.mkdir(parents=True)
+        path.write_bytes(self.data)
+        with (
+            patch.object(pub, "fetch_archive", side_effect=AssertionError("unexpected fetch")),
+            patch("shutil.disk_usage", side_effect=AssertionError("unexpected disk query")),
+        ):
+            first = self.publish(discard=True)
+            repeated = self.publish(fetch=True, discard=True)
+        self.assertEqual(first["status"], "published_verified")
+        self.assertEqual(repeated["status"], "already_published_verified")
+        for result in (first, repeated):
+            self.assertEqual(result["source_cache_cleanup"]["status"], "complete")
+            self.assertEqual(result["source_cache_cleanup"]["newly_fetched_files"], 0)
+            self.assertNotIn("source_fetches", result)
+        self.assertEqual(path.read_bytes(), self.data)
+
+    def test_cleanup_unlink_and_measurement_errors_do_not_hide_remote_success(self):
+        row = self.external()
+        original_unlink = Path.unlink
+        path = self.cache / row["cache_path"]
+
+        def unlink(candidate, *args, **kwargs):
+            if candidate == path:
+                raise PermissionError("private filesystem detail")
+            return original_unlink(candidate, *args, **kwargs)
+
+        with (
+            patch.object(pub, "fetch_archive", side_effect=self.fetch_owned),
+            patch.object(Path, "unlink", unlink),
+            patch(
+                "shutil.disk_usage",
+                side_effect=[
+                    SimpleNamespace(free=2_000_000_000 + len(self.data)),
+                    SimpleNamespace(free=2_000_000_000),
+                    OSError("private filesystem detail"),
+                ],
+            ),
+        ):
+            result = self.publish(fetch=True, discard=True)
+        self.assertEqual(result["status"], "published_verified")
+        self.assertEqual(path.read_bytes(), self.data)
+        cleanup = result["source_cache_cleanup"]
+        self.assertEqual(cleanup["status"], "partial")
+        self.assertEqual(cleanup["retained"][0]["failure_type"], "PermissionError")
+        self.assertEqual(cleanup["measurement_error"], "OSError")
+        self.assertNotIn("private filesystem detail", json.dumps(result))
+
+    def test_cleanup_releases_budget_before_the_next_registered_release(self):
+        row = self.external()
+        second = {
+            **self.manifest,
+            "release_id": "second",
+            "objects": [
+                {
+                    **row,
+                    "path_in_repo": "bronze/second/input.tsv",
+                    "cache_path": "external/second.tsv",
+                }
+            ],
+        }
+        (self.root / "second.json").write_bytes(encoded(second))
+        self.config["input_releases"].append(
+            {
+                "id": "second",
+                "manifest": "second.json",
+                "manifest_sha256": transport.digest(encoded(second)),
+                "mode": "publish",
+                "consumer_stages": [],
+            }
+        )
+        self.sync()
+        available = 2_000_000_000 + len(self.data)
+
+        def disk_usage(root):
+            used = sum(p.stat().st_size for p in root.rglob("*") if p.is_file())
+            return SimpleNamespace(free=available - used)
+
+        with (
+            patch.object(pub, "fetch_archive", side_effect=self.fetch_owned),
+            patch("shutil.disk_usage", side_effect=disk_usage),
+        ):
+            code, receipt = self.invoke(
+                "publish-inputs", "--fetch-sources", "--upload", "--discard-verified-source-cache"
+            )
+        self.assertEqual(code, 0)
+        self.assertEqual(len(self.hub.calls), 2)
+        for release in receipt["releases"]:
+            self.assertEqual(release["status"], "published_verified")
+            self.assertEqual(release["source_disk_budget"]["free_bytes_before"], available)
+            self.assertEqual(release["source_cache_cleanup"]["free_bytes_after_cleanup"], available)
+        self.assertFalse(any(p.is_file() for p in self.cache.rglob("*")))
 
     def test_small_non_lfs_download_checks_expected_size_hash_and_blob(self):
         row = self.external(zenodo=True)
@@ -733,6 +1275,59 @@ class TransportTests(unittest.TestCase):
         self.assertEqual(receipt["failure_type"], "HTTPError")
         self.assertEqual(receipt["http_status"], 403)
         self.assertNotIn("unsafe-", json.dumps(receipt))
+
+    def test_source_retry_exhaustion_retains_all_attempts_and_next_release_continues(self):
+        second = {
+            **self.manifest,
+            "release_id": "second",
+            "objects": [{**self.row, "path_in_repo": "bronze/second/input.tsv"}],
+        }
+        (self.root / "second.json").write_bytes(encoded(second))
+        self.config["input_releases"].append(
+            {
+                "id": "second",
+                "manifest": "second.json",
+                "manifest_sha256": transport.digest(encoded(second)),
+                "mode": "publish",
+                "consumer_stages": [],
+            }
+        )
+        row = self.external()
+        failures = [
+            URLError(socket.gaierror(socket.EAI_AGAIN, "unsafe-dns")),
+            HTTPError("https://example.invalid/unsafe-url", 503, "unsafe-message", {}, None),
+            URLError(TimeoutError("unsafe-timeout")),
+        ]
+        self.addCleanup(failures[1].close)
+        with (
+            patch.object(pub, "build_opener") as opener,
+            patch.object(transport.time, "sleep") as wait,
+        ):
+            opener.return_value.open.side_effect = failures
+            code, receipt = self.invoke("publish-inputs", "--fetch-sources", "--upload")
+        self.assertEqual(code, 1)
+        self.assertEqual(receipt["status"], "failed")
+        self.assertEqual(
+            [r["status"] for r in receipt["releases"]], ["failed", "published_verified"]
+        )
+        self.assertEqual(opener.return_value.open.call_count, 3)
+        self.assertEqual(wait.call_args_list, [call(1), call(2)])
+        failed = receipt["releases"][0]
+        self.assertEqual(failed["failure_type"], "URLError")
+        self.assertEqual(failed["source_fetches"][0]["cache_path"], row["cache_path"])
+        attempts = failed["source_fetches"][0]["attempts"]
+        self.assertEqual([a["attempt"] for a in attempts], [1, 2, 3])
+        self.assertEqual([a["retry_scheduled"] for a in attempts], [True, True, False])
+        self.assertEqual(attempts[0]["reason_type"], "gaierror")
+        self.assertEqual(attempts[0]["errno"], socket.EAI_AGAIN)
+        self.assertEqual(attempts[1]["http_status"], 503)
+        self.assertEqual(attempts[2]["reason_type"], "TimeoutError")
+        self.assertNotIn("retry_delay_seconds", attempts[2])
+        self.assertNotIn("unsafe-", json.dumps(receipt))
+        self.assertFalse((self.cache / row["cache_path"]).exists())
+        self.assertFalse((self.cache / (row["cache_path"] + ".part")).exists())
+        self.assertEqual(len(self.hub.calls), 1)
+        self.assertIn("releases/second/provenance.json", self.hub.snapshots[self.hub.head])
 
     def test_cli_reports_selection_errors_and_does_not_overwrite_sources(self):
         code, receipt = self.invoke("publish-inputs", "--release", "unregistered")

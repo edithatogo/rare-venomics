@@ -1,0 +1,218 @@
+{
+  "actual_cohort_effects_fitted": false,
+  "elapsed_seconds": 434.0496981590004,
+  "finished_at_utc": "2026-12-10T06:35:37.825925+00:00",
+  "native_qualification_sha256": "f5560f19604799e10f7098f056d159158735865e3d41149009ce0afa9c2c794a",
+  "production_source_or_denominator_overrides": false,
+  "schema_version": 1,
+  "scientific_admission": false,
+  "scope": "invented_full_width_actual_D_independent_receiving_R_independent_receiving_E3",
+  "selection_sha256": "b42f0caee9fde7f7224bdb2aeeea3fafcfeeaacff77fba0b46af4fe2352922f2",
+  "simulated_admission_and_N1_fixture": true,
+  "stages": [
+    {
+      "admission_sha256": "734fa8084931c23159ad0c9a52ea0c15751e7f51712fcdc844535dbf2a579267",
+      "at_utc": "2026-12-10T06:28:24.182129+00:00",
+      "n1_sha256": "c4c4335f7a4e2d7fe406c0310336442d0515ff2d8c1f9f8d9d045d7b6b1a82ce",
+      "stage": "invented_N1_and_admission_frozen_before_first_fit"
+    },
+    {
+      "at_utc": "2026-12-10T06:28:24.512231+00:00",
+      "stage": "replication_before_receiving_rejected"
+    },
+    {
+      "at_utc": "2026-12-10T06:30:35.771538+00:00",
+      "receipt_sha256": "5a49f9a12b5a1d22ec48b0f96037cd73e8117a6b869134e66b240863ac05a9a5",
+      "resources": {
+        "entry_elapsed_seconds": "109.185",
+        "peak_rss_kib": "1237372",
+        "scope": "native_R_process",
+        "source": "Linux_proc_self_status_VmHWM"
+      },
+      "stage": "discovery_actual_native_completed"
+    },
+    {
+      "at_utc": "2026-12-10T06:31:17.255077+00:00",
+      "families": {
+        "primary": {
+          "max_bh_error": 0.0,
+          "max_ci_error": 2.220446049250313e-16,
+          "max_effect_error": 3.3306690738754696e-16,
+          "max_ordinary_se_error": 2.220446049250313e-16,
+          "max_probability_error": 2.220446049250313e-16,
+          "max_residual_df_error": 0.0,
+          "rows": 408962
+        },
+        "sensitivity": {
+          "max_bh_error": 0.0,
+          "max_ci_error": 2.220446049250313e-16,
+          "max_effect_error": 3.3306690738754696e-16,
+          "max_ordinary_se_error": 2.7755575615628914e-16,
+          "max_probability_error": 4.440892098500626e-16,
+          "max_residual_df_error": 0.0,
+          "rows": 408964
+        }
+      },
+      "review_sha256": "3862eb7137c6ccdb20ae96dbb490da3dcdb44f9aac0e4ae8157ad916e8e6892b",
+      "stage": "discovery_independent_arithmetic_received"
+    },
+    {
+      "at_utc": "2026-12-10T06:34:07.511377+00:00",
+      "receipt_sha256": "b3819889a8f41381db29dcf2e382ea67d629ba1793ab2551e20225416a0e749e",
+      "resources": {
+        "entry_elapsed_seconds": "128.779",
+        "peak_rss_kib": "1146000",
+        "scope": "native_R_process",
+        "source": "Linux_proc_self_status_VmHWM"
+      },
+      "stage": "replication_actual_native_completed"
+    },
+    {
+      "at_utc": "2026-12-10T06:34:43.072886+00:00",
+      "families": {
+        "primary": {
+          "max_bh_error": 0.0,
+          "max_ci_error": 2.220446049250313e-16,
+          "max_effect_error": 5.551115123125783e-16,
+          "max_ordinary_se_error": 2.7755575615628914e-16,
+          "max_probability_error": 3.3306690738754696e-16,
+          "max_residual_df_error": 0.0,
+          "rows": 408962
+        },
+        "sensitivity": {
+          "max_bh_error": 0.0,
+          "max_ci_error": 1.1102230246251565e-16,
+          "max_effect_error": 5.551115123125783e-16,
+          "max_ordinary_se_error": 2.7755575615628914e-16,
+          "max_probability_error": 5.551115123125783e-16,
+          "max_residual_df_error": 0.0,
+          "rows": 408963
+        }
+      },
+      "review_sha256": "5102a9ee6f7ec5fdbfe907512f193ad2dd40fc90b6fb59c9a5de5d370d5592c0",
+      "stage": "replication_independent_arithmetic_received"
+    },
+    {
+      "at_utc": "2026-12-10T06:35:37.823580+00:00",
+      "families": {
+        "primary": {
+          "correlation": {
+            "pairs": 0,
+            "status": "undefined_fewer_than_three_pairs"
+          },
+          "direction_agreement": null,
+          "direction_denominator": 0,
+          "discovery_selected": 0,
+          "discovery_tested": 408962,
+          "opposite_direction": 0,
+          "replication_eligible": 0,
+          "replication_missing": 0,
+          "replication_tested": 408962,
+          "same_direction": 0,
+          "selected_family_bh_le_0_05": 0,
+          "status": "empty_selection_no_selected_family_test",
+          "zero_effect_pairs": 0
+        },
+        "sensitivity": {
+          "correlation": {
+            "pairs": 0,
+            "status": "undefined_fewer_than_three_pairs"
+          },
+          "direction_agreement": null,
+          "direction_denominator": 0,
+          "discovery_selected": 0,
+          "discovery_tested": 408964,
+          "opposite_direction": 0,
+          "replication_eligible": 0,
+          "replication_missing": 0,
+          "replication_tested": 408963,
+          "same_direction": 0,
+          "selected_family_bh_le_0_05": 0,
+          "status": "empty_selection_no_selected_family_test",
+          "zero_effect_pairs": 0
+        }
+      },
+      "stage": "actual_E3_received_pending_independent_summary_review"
+    }
+  ],
+  "started_at_utc": "2026-12-10T06:28:23.776792+00:00",
+  "status": "passed",
+  "transfer_receipt_sha256": "ecc9cca8436eee7c670e54743baacc391263962f323ea704e452af903e936453",
+  "source_sha256": {
+    "cohort_archive_preflight.py": "8f66ba27e802aa7ee2d616cf9539b0a0ca09c50eda34936572493b0d3e42a924",
+    "cohort_inference.py": "34e788b6d33356ed557522d0be659d9a15b4f7f01676aecbeac9ccbc1a59c677",
+    "cohort_m_receive.py": "667ed66e09ec9f2abd40a51870fad8f8e76dca2ca397f207a8ecbbd4aeefd25b",
+    "cohort_native_qc.py": "7ef70bf2bba3c5bb367e2906a80c37fab080fb9843fd3d850d3cf55556920815",
+    "native_cohort_inference.R": "cdb873e906dea148e2342c9059cb15f0299b0bcfbfd0696fd3847ddd35c4ecfd",
+    "native_named_consumer.R": "f59ec6526b1966c6acefa4b6fbe1034d67840bae6864a9c3c5b1a18619b67545",
+    "post_qc_design.py": "b9bbad7e63a77db15f498d73ea1cc3ecadfe8b654e2c7c140ec0b40f478d78d9",
+    "qualify_full_pipeline.py": "828dfa0df339a82a5dc54b87be99ef0d6fb2248a079aa0e43be5b28c6d36d524",
+    "private-cohort-rscript.py": "d66ecf98ce10e26b68a039793ac62b3b57f6ccbc5592037dc53999448c27fa1c",
+    "kabuki-export-receiver-2026-12-10.py": "fa93f5e018459d4a31d2a76c8731707cfbbc43f551b4799041bc2b91bdd002ca",
+    "cohort_transfer.py": "7d423a280f910bfe3973712ceafce97e6d006fbcd96b0637b13a16526832a518"
+  },
+  "private_full_receipt_sha256": "f7630eec54c5885dfef6e8ee6f83b23dc39f8dcbdf37c79aa12e3b13647b3591",
+  "receiving_context": "/root",
+  "receiving_decision": "Accepted as actual full-width invented production pipeline qualification; not biological cohort admission.",
+  "independently_received_file_pins": 37,
+  "arithmetic_receiving": {
+    "discovery": {
+      "features": 408966,
+      "families": {
+        "primary": {
+          "rows": 408962,
+          "max_effect_error": 3.3306690738754696e-16,
+          "max_ordinary_se_error": 2.220446049250313e-16,
+          "max_residual_df_error": 0.0,
+          "max_probability_error": 2.220446049250313e-16,
+          "max_ci_error": 2.220446049250313e-16,
+          "max_bh_error": 0.0
+        },
+        "sensitivity": {
+          "rows": 408964,
+          "max_effect_error": 3.3306690738754696e-16,
+          "max_ordinary_se_error": 2.7755575615628914e-16,
+          "max_residual_df_error": 0.0,
+          "max_probability_error": 4.440892098500626e-16,
+          "max_ci_error": 2.220446049250313e-16,
+          "max_bh_error": 0.0
+        }
+      },
+      "python": "3.12.16",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "review_sha256": "3862eb7137c6ccdb20ae96dbb490da3dcdb44f9aac0e4ae8157ad916e8e6892b"
+    },
+    "replication": {
+      "features": 408966,
+      "families": {
+        "primary": {
+          "rows": 408962,
+          "max_effect_error": 5.551115123125783e-16,
+          "max_ordinary_se_error": 2.7755575615628914e-16,
+          "max_residual_df_error": 0.0,
+          "max_probability_error": 3.3306690738754696e-16,
+          "max_ci_error": 2.220446049250313e-16,
+          "max_bh_error": 0.0
+        },
+        "sensitivity": {
+          "rows": 408963,
+          "max_effect_error": 5.551115123125783e-16,
+          "max_ordinary_se_error": 2.7755575615628914e-16,
+          "max_residual_df_error": 0.0,
+          "max_probability_error": 5.551115123125783e-16,
+          "max_ci_error": 1.1102230246251565e-16,
+          "max_bh_error": 0.0
+        }
+      },
+      "python": "3.12.16",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "review_sha256": "5102a9ee6f7ec5fdbfe907512f193ad2dd40fc90b6fb59c9a5de5d370d5592c0"
+    }
+  },
+  "full_width_nonempty_selection_exercised": false,
+  "nonempty_selection_evidence": "12 bounded E3 behavior tests, independent 408966-p-value BH replay and correlation reference vectors; exact source independent review is separately retained.",
+  "independent_empirical_bayes_prior_implementation": false,
+  "remaining_actual_scientific_gate": "Protected current-base source integration/receiving, final N1 and actual cohort admission remain separate before actual effects."
+}

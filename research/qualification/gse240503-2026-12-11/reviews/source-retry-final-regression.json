@@ -1,0 +1,20 @@
+{
+  "command": "tools/hf-release/.venv/bin/python -m unittest discover -s tools/hf-release/tests",
+  "exit_code": 0,
+  "elapsed_seconds": 4.048,
+  "test_log_sha256": "9c1e1aa000756a49305aa42a3c51e5c229cc4881eb6b330cddde35a93e018c19",
+  "test_log": "source-retry-final-regression.log",
+  "file_sha256": {
+    "tools/hf-release/pipeline.py": "85c14e70247c0433bf1c7d740c28e297609df11e944e2ece292961096602de4e",
+    "tools/hf-release/publisher.py": "9a45820730808641b0a87438cbd2f86436253e2f3a8c378b0dddcf87ca8ea413",
+    "tools/hf-release/tests/test_pipeline.py": "ebab3730a1369d68eb1dc25c147d2ebb8615dbcec744946533e1392ed313de97",
+    "tools/hf-release/tests/test_publisher.py": "5d375df414b36b058316f62dcbb542f847fd4b7849ce709a207d284b19de8686",
+    "research/releases/2026-11-22/hub-staging/verify-metadata.py": "b62d62841ca70526c0b5e35a222ffdc0de259e230957baeb1742769bb195509d"
+  },
+  "prior_overlap_failure": {
+    "tests": 123,
+    "failures": 5,
+    "errors": 21,
+    "cause_observed": "Concurrent publisher URL addition was observed before active pin and exact Zenodo count test completed their update; original transport-specific 59 tests and 39 independent cases passed. This integration failure is retained, not reported as success."
+  }
+}

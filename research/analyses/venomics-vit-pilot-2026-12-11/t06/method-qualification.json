@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "timezone": "Australia/Brisbane",
+  "decision": "numerical_checks_passed_pending_independent_exact_file_review_and_immutable_freeze",
+  "test_data": "Invented 48-person/59-array metadata, 11 paired people, four arithmetic feature fixtures and a separate invented 18,487-feature matrix parser fixture only.",
+  "real_response_analysis_run": false,
+  "python": "3.15.2",
+  "source_sha256": {
+    "scripts/venomics_vit_results.py": "87019c23d0ba0895b30438a94a2a99d63c5321bcd89b5d840080412505f96b60",
+    "scripts/tests/test_venomics_vit_results.py": "561a5965c1e773dfbcffb6b3e2590c94e8805ed55d3a2adc1ac81d18ef8b745a",
+    "research/analyses/venomics-vit-pilot-2026-12-11/t06/n0.json": "7e55a34144b5f308c5e7bb428cc06618b765b1e1c689cf0aa347910f7f8e4313",
+    "research/analyses/venomics-vit-pilot-2026-12-11/t06/n1.json": "d4fc5acc031f62c3a8b6831634b70db156bc9ea3e1f1085e741d472f3af95d0a",
+    "research/analyses/venomics-vit-pilot-2026-12-11/t06/n1-searches.json": "c841be8d285c6bbbf6f367a729bc82bbd937d86c222a596e2a27359baf050559",
+    "research/qualification/venomics-designs-2026-12-11/t06/qualify_designs.py": "7955a39f38b23e0fd1ec9d88433699aaa7d8f81cdc69391ab79f3a8a15328ebd",
+    "scripts/post_qc_design.py": "b9bbad7e63a77db15f498d73ea1cc3ecadfe8b654e2c7c140ec0b40f478d78d9",
+    "research/releases/2026-12-11-t06-response-originals/manifest.json": "b89c15defc292aac3f080c052c1572cae3a70e0ffce393941195a4246ffaefeb"
+  },
+  "commands": [
+    {
+      "command": "tools/hf-release/.venv/bin/ruff check scripts/venomics_vit_results.py scripts/tests/test_venomics_vit_results.py",
+      "exit_code": 0
+    },
+    {
+      "command": "tools/hf-release/.venv/bin/ruff format --check scripts/venomics_vit_results.py scripts/tests/test_venomics_vit_results.py",
+      "exit_code": 0
+    },
+    {
+      "command": "tools/hf-release/.venv/bin/pyright scripts/venomics_vit_results.py",
+      "exit_code": 0,
+      "result": {
+        "errors": 0,
+        "warnings": 0,
+        "information_messages": 0
+      }
+    },
+    {
+      "command": "tools/hf-release/.venv/bin/python -m unittest scripts.tests.test_venomics_vit_results -v",
+      "exit_code": 0,
+      "tests_run": 10
+    },
+    {
+      "command": "COVERAGE_FILE=<private>/vit-method-data.sqlite tools/hf-release/.venv/bin/python -m coverage run --branch --source=scripts -m unittest scripts.tests.test_venomics_vit_results",
+      "exit_code": 0,
+      "tests_run": 10
+    },
+    {
+      "command": "COVERAGE_FILE=<private>/vit-method-data.sqlite tools/hf-release/.venv/bin/python -m coverage json --include=*/venomics_vit_results.py -o <private>/vit-method-coverage.json",
+      "exit_code": 0
+    }
+  ],
+  "numerical_oracle": {
+    "independent_implementation": "Fraction-based exact rational order statistics, sums and eleven leave-one-person-out means for fixed invented integer differences. Consumer uses statistics.fmean and median after Decimal subtraction.",
+    "comparisons": 32,
+    "maximum_absolute_error": 0.0,
+    "tolerance": 1e-12,
+    "passed": true
+  },
+  "coverage": {
+    "covered_lines": 194,
+    "num_statements": 197,
+    "percent_covered": 97.75280898876404,
+    "percent_covered_display": "98",
+    "missing_lines": 3,
+    "excluded_lines": 0,
+    "percent_statements_covered": 98.4771573604061,
+    "percent_statements_covered_display": "98",
+    "num_branches": 70,
+    "num_partial_branches": 3,
+    "covered_branches": 67,
+    "missing_branches": 3,
+    "percent_branches_covered": 95.71428571428571,
+    "percent_branches_covered_display": "96"
+  },
+  "uncovered": "Two defensive inventory branches (strict prior/post subset and unrelated-group overlap after inventory-count checks) and the __main__ entry dispatch. main() success/failure are directly tested. Actual hosted entry execution remains separate.",
+  "independent_preliminary_review": {
+    "status": "Actual independent synthetic oracle passed prior runtime-identical consumer; final reviewer must bind current exact files.",
+    "consumer_sha256": "cf11a1dde505e0dd29c6efd074c5477f3c000cab13282712006751a0d464ee9e",
+    "cases": 506,
+    "numeric_comparisons": 8096,
+    "discrete_comparisons": 5060,
+    "maximum_absolute_error": 1.7763568394002505e-15,
+    "tolerance": 1e-12,
+    "runtime_AST_unchanged_after_formatting_and_type_annotations": true,
+    "receipt_sha256": "78bbc00f6eeb0bccd72e9d830706c6301c3ade28f11457ed63f3cc2c12acfb38"
+  },
+  "actual_checks": [
+    "Complete four-feature aggregate result family, no feature exclusions and all 44 optional private paired difference rows.",
+    "Exact zero, constant positive/negative shifts and a heterogeneous case with mean 10/11, median -1, range 21 and one opposite-direction leave-one-out mean.",
+    "Independent exact rational arithmetic for 32 numerical fields; direction and zero-boundary categories checked.",
+    "Column permutation, numeric participant relabelling, common within-person offsets and all 37 inventory-only array changes leave downstream aggregate summaries unchanged.",
+    "Visit reversal negates location summaries and reverses directions; original source keys remain distinct.",
+    "An invented full 18,487-feature by 59-array file parses without feature selection or additional transformation.",
+    "Invalid axes, duplicate/missing person visits, identity/platform/organism conflicts, malformed/duplicate feature keys, incomplete feature families and nonfinite values are rejected.",
+    "Changed original source, protocol, helper and rank-helper hashes fail closed; fixed source family and source/matrix axes must agree.",
+    "CSV readback matches recorded hashes; public outputs contain no participant labels; optional private directory/file use 0700/0600 modes outside checkout.",
+    "Existing output directories are not overwritten; CLI success and controlled failure paths tested."
+  ],
+  "attempts_retained": [
+    {
+      "attempt": "Initial strict typing after formatting",
+      "outcome": "failed_then_repaired",
+      "reason": "Pyright reported untyped empty containers. Added explicit local container annotations; runtime AST and numerical algorithm unchanged. Final strict typing passed."
+    }
+  ],
+  "limits": [
+    "This is actual local mathematical and receiving/export qualification, not biological or hosted-resource acceptance.",
+    "The source-defined eleven paired people are the finite target; no population tests, efficacy estimate, cell-composition adjustment or natural-envenomation endpoint.",
+    "Scan-day nesting is qualified but within-day order and unmeasured processing remain unresolved; nine post arrays were scanned earlier and two later.",
+    "The numerical consumer uses author RMA values and original feature keys; raw CELs and independent GPL crosswalks support source qualification only.",
+    "Independent exact-file method/design review and an immutable N1/code freeze must precede any new real response summaries."
+  ]
+}

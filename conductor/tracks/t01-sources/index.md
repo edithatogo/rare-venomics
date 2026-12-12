@@ -2,24 +2,108 @@
 
 - [Specification](spec.md)
 - [Execution record](plan.md)
-- [Actual initial source receipt](../../../research/qualification/initial-source-receipt.md)
-- [T01a source/sample contract receipt](../../../research/qualification/t01-sample-contract-2026-11-22.md)
-- [Completed T01a increment](../../archive/t01a_sample_contract_20261123/index.md)
+- [Actual initial source
+  receipt](../../../research/qualification/initial-source-receipt.md)
+- [T01a source/sample contract
+  receipt](../../../research/qualification/t01-sample-contract-2026-11-22.md)
+- [Completed T01a
+  increment](../../archive/t01a_sample_contract_20261123/index.md)
 - [Project tracks](../../tracks.md)
-- [Human lysosomal omics discovery and methylation gap (T01.01b, 5 December 2026)](../../../research/lysosomal-omics-discovery-2026-12-05.md) — bounded source leads; Searchright discovery and scientific admission pending.
-- [T01 lysosomal project metadata preflight](../../../.github/workflows/t01-lysosomal-project-preflight.yml) — bounded free hosted, read-only project/series identity check of the merged 22-accession input. No sample metadata acquisition, source file downloads, rights or scientific promotion; exact-revision receipt pending.
+- [Human lysosomal omics discovery and methylation gap (T01.01b, 5 December
+  2026)](../../../research/lysosomal-omics-discovery-2026-12-05.md) — bounded
+  source leads; Searchright discovery and scientific admission pending.
+- [T01 lysosomal project metadata
+  preflight](../../../.github/workflows/t01-lysosomal-project-preflight.yml) —
+  bounded free hosted, read-only project/series identity check of the merged
+  22-accession input. No sample metadata acquisition, source file downloads,
+  rights or scientific promotion; exact-revision receipt pending.
 
-- [R1/R2 bounded source qualification](../../../research/qualification/lysosomal-metadata-search-2026-12-05.md) — verified declarations, not scientific admission.
-- [Primary GEO screen and first verified model workbook](../../../research/qualification/lysosomal-primary-screen-2026-12-05.md) — 218 lookup records and one verified engineered-cell file; methylation review and source-specific rights pending.
-- [R4 amended source query manifest](../../../research/registries/lysosomal-methylation-query-manifest-2026-12-05-r4.json) — retains prior failed searches via revision provenance; alternative MPS IV queries do not prove absence.
+- [R1/R2 bounded source
+  qualification](../../../research/qualification/lysosomal-metadata-search-2026-12-05.md)
+  — verified declarations, not scientific admission.
+- [Primary GEO screen and first verified model
+  workbook](../../../research/qualification/lysosomal-primary-screen-2026-12-05.md)
+  — 218 lookup records and one verified engineered-cell file; methylation review
+  and source-specific rights pending.
+- [R4 amended source query
+  manifest](../../../research/registries/lysosomal-methylation-query-manifest-2026-12-05-r4.json)
+  — retains prior failed searches via revision provenance; alternative MPS IV
+  queries do not prove absence.
 
-- [Merged worksheet-structure and model-reference evidence (#108)](../../../research/qualification/lysosomal-workbook-structure-receipt-2026-12-05.md) — 18 exact workbooks, 123 sheets; five shared model references; independence held.
-- [nMOST design-reconciliation input](../../../research/registries/lysosomal-nmost-design-input-2026-12-05.json) — exact S2/S5 byte identities for coordinate and sample-axis qualification. See [#109](https://github.com/edithatogo/rare-venomics/pull/109).
+- [Merged worksheet-structure and model-reference evidence
+  (#108)](../../../research/qualification/lysosomal-workbook-structure-receipt-2026-12-05.md)
+  — 18 exact workbooks, 123 sheets; five shared model references; independence
+  held.
+- [nMOST design-reconciliation
+  input](../../../research/registries/lysosomal-nmost-design-input-2026-12-05.json)
+  — exact S2/S5 byte identities for coordinate and sample-axis qualification.
+  See [#109](https://github.com/edithatogo/rare-venomics/pull/109).
 
-- [Observed nMOST duplicate-workbook and paired-axis receipt](../../../research/qualification/lysosomal-nmost-design-receipt-2026-12-05.md) — three identical scientific/phenotype worksheets across S2/S5, 192 matched keys in both modalities, culture independence remains held.
+- [Observed nMOST duplicate-workbook and paired-axis
+  receipt](../../../research/qualification/lysosomal-nmost-design-receipt-2026-12-05.md)
+  — three identical scientific/phenotype worksheets across S2/S5, 192 matched
+  keys in both modalities, culture independence remains held.
 
-- [Cellosaurus 57.0 model-reference reconciliation](../../../research/qualification/lysosomal-cellosaurus-reference-receipt-2026-12-06.md) — 59 exact public model identities; genotype, culture and analytical admission remain held.
+- [Cellosaurus 57.0 model-reference
+  reconciliation](../../../research/qualification/lysosomal-cellosaurus-reference-receipt-2026-12-06.md)
+  — 59 exact public model identities; genotype, culture and analytical admission
+  remain held.
 
-**Status: in progress.** Initial public archive checks, rights review and literature mapping are complete. Initial MONDO/HPO mappings and reference bytes are also complete. Molecular subsets, independence, array annotations/consumer semantics and analysis-specific N1 remain before scientific admission. The owner confirmed the institutional determination for current use on 8 December 2026; that prerequisite is received in the [current-use record](../../../research/qualification/acquisition-admission-2026-12-08/institutional-current-use.json).
+**Current bounded status:** all seven T01 milestones are complete for the
+selected40 first-CpG route. The registered original-file acquisition selection
+is received; PR #203 verifies 30 input releases, with the four remaining
+core-accession dispositions explicit. PR #206 received the complete frozen
+CpG discovery, replication, transfer and N2 benchmark. Additional cohorts,
+references, publication objects and estimands repeat only their applicable
+source and admission gates.
 
-Updated 23 November 2026 Australia/Brisbane: completed T01a reconciles 235 + 44 + 62 public GEO assay records and supplies the tested local declaration-review command. All 341 actual assays remain held, with no independent-participant count inferred. All 34 combined strict checks and independent review passed before archive; the parent admission tasks remain open.
+See the [11 December reconciliation][t00-t01-receiving] and
+[CpG benchmark](../../../research/qualification/kabuki-cpg-completion-2026-12-10.md).
+
+## Historical selected-cohort receiving — 10 December
+
+Selected-source and covariate receiving and the
+current-use institutional determination are complete. The [actual selected40
+QC](../../../research/qualification/t01-selected40-qc-execution-2026-12-10.json)
+completed all 40 native attempts. The [separately frozen component-informed
+adjudication](../../../research/qualification/selected40-component-assay-adjudication-addendum-v2-2026-12-10.md)
+now retains all 40 for technical/design review, with zero holds or exclusions
+and all 17 numerical flags preserved. The [actual subsequent design
+review](../../../research/qualification/selected40-post-qc-design-independent-review-v2-2026-12-10.md)
+independently receives both primary designs and the original rebuilt-level
+leave-one-out checks; those counts are not fixed-column readiness. The Brazilian
+position sensitivities retain one nonestimable omission out of 18. Initial 23/17
+adjudication and held design remain historical evidence.
+The [actual primary no-fit M receiving](../../../research/qualification/selected40-primary-m-independent-review-v2-2026-12-10.json)
+is complete on the `b86587b0` / `0fa72b4d` decision/design lineage. The
+[separate array-row exit 137](../../../research/qualification/selected40-array-row-M-failed-attempt-2026-12-10.json)
+and interrupted primary attempt remain preserved; no row-plus-column job ran
+on this lineage. The [canonical history][canonical-history] now receives
+separate `2c115de6` / `b58b8eda` candidates, selected40 admission and protocol
+`86911df6`, frozen at 07:25:28 UTC before fitting on exact main `7007811e`.
+Its primary discovery was independently received; the six-cell discovery gate
+remains incomplete and replication unauthorized at that cutoff. Later PR202
+source qualification is separate. Broader source acquisition remains open.
+The [separate fixed-column review](../../../research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.json)
+receives discovery readiness 21/22, 20/22, 20/22 and replication readiness
+18/18, 17/18, 17/18 for primary, row and row-plus-column respectively. Discovery
+case estimability remains 22/22 in each model; these structural limits do not
+change the frozen assay decisions.
+
+The [owner-confirmed research-use
+rights](../../../research/qualification/t00-rights-reconciliation-2026-12-10.md)
+cover the existing 29-accession register. The institutional basis for current
+use is received. Source-specific access and public-distribution conditions
+retain their own scope.
+
+Updated 23 November 2026 Australia/Brisbane: completed T01a reconciles 235 +
+44 + 62 public GEO assay records and supplies the tested local
+declaration-review command. At that historical cutoff all 341 assays were
+held, with no independent-participant count inferred. All 34 combined strict
+checks and
+independent review passed before archive; later selected40 admission is
+recorded separately and does not rewrite that original receipt.
+
+[canonical-history]: ../../../research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json
+
+[t00-t01-receiving]: ../../../research/qualification/t00-t01-reconciliation-2026-12-11.md

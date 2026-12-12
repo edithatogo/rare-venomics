@@ -1,0 +1,225 @@
+{
+  "schema_version": 2,
+  "review_id": "VENOMICS-VIT-EXECUTION-BOUNDARY-INDEPENDENT-2026-12-11",
+  "candidate_revision": {
+    "base": "9a2fdc8c91ea3e9e141748a4011129e5a47a37ea",
+    "state": "working candidate; exact reviewed runner/workflow identities below"
+  },
+  "scope": "Fixed VIT runner, its nine synthetic tests, workflow, unchanged gate/path dependencies and private/public execution boundary. Scientific consumer mathematics and the forthcoming publisher/source-release extension have separate reviews.",
+  "execution_mode": "actual_independent_agent_review_with_synthetic_execution_only",
+  "reviewers": [
+    {
+      "agent": "/root/review_sources",
+      "roles": [
+        "R05",
+        "R06"
+      ],
+      "author_of_reviewed_files": false,
+      "model_identity": "GPT-6 Astra Pro as exposed in session; build/version not exposed",
+      "tools": "Complete code/workflow inspection, pinned Python unit tests, independent stdlib/mocked adversarial checks, pinned actionlint"
+    }
+  ],
+  "findings": [
+    {
+      "id": "RE-001",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "Persist a controlled gate failure receipt",
+      "observation": "The initial CLI wrote the gate receipt only after success. The repaired CLI initialises a failed receipt, records only an admissible immutable revision and error type, writes in finally, and retains a nonzero exit.",
+      "interpretation": "A failed pre-execution Strict CI gate is now observable without starting the consumer or exposing provider exception text.",
+      "recommended_action": "Retain the repaired negative CLI regression and fixed upload paths.",
+      "status": "resolved",
+      "evidence": [
+        "scripts/venomics_vit_run.py",
+        "scripts/tests/test_venomics_vit_run.py",
+        "execution-independent-checks.json"
+      ]
+    },
+    {
+      "id": "RE-002",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Frozen protocol, code, reviews and immutable inputs",
+      "observation": "The wrapper requires a forty-hex immutable N1 revision, historical/current protocol equality, all required code hashes, bound accepted independent reviews, the exact source-manifest hash and the fixed Hub revision. Only three declared GSE92866 basenames are received with full byte-length/SHA256 readback.",
+      "interpretation": "The freeze cannot inject a command or expand the source family. Exact code/protocol changes fail admission until separately reviewed and bound.",
+      "recommended_action": "Build the final freeze only from reviewed current bytes; retain separate scientific admission and the publisher-extension review.",
+      "status": "resolved",
+      "evidence": [
+        "scripts/venomics_vit_run.py",
+        "scripts/tests/test_venomics_vit_run.py"
+      ]
+    },
+    {
+      "id": "RE-003",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Exact current-main engineering gate",
+      "observation": "The wrapper checks repository name/numeric identity, main ref, exact SHA, fixed workflow identity and push/manual event. Unchanged shared gate primitives recheck local/current origin main, require the exact trusted successful push Strict CI run, and bound waiting.",
+      "interpretation": "Engineering gate success is explicitly not scientific admission. Wrong context, stale/failed CI or expiry prevents execution.",
+      "recommended_action": "Retain exact-source CI after integration and do not infer hosted success from synthetic tests.",
+      "status": "resolved",
+      "evidence": [
+        "scripts/venomics_vit_run.py",
+        "scripts/publisher_strict_gate.py",
+        ".github/workflows/venomics-vit-results.yml"
+      ]
+    },
+    {
+      "id": "RE-004",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Aggregate-only result boundary and credential scope",
+      "observation": "The fixed command never supplies the consumer private-output option. New work/output directories must be external, non-existing and non-overlapping. The validator accepts only the two expected CSVs and receipt, exact aggregate columns/feature-key syntax/family size, matched digests, no private object and no efficacy/population/natural-envenomation/causal claim. Source-receive and consumer/output failures preserve only error type in the validated execution receipt.",
+      "interpretation": "Only validated aggregate objects and controlled execution/gate receipts enter the workflow artifact. Consumer stdout/stderr remain in private work. The validator is an additional boundary around pinned reviewed code, not a generic sanitizer for arbitrary consumers.",
+      "recommended_action": "Keep raw/private directories outside upload paths and keep the consumer pinned to its independent scientific review.",
+      "status": "resolved",
+      "evidence": [
+        "scripts/venomics_vit_run.py",
+        ".github/workflows/venomics-vit-results.yml",
+        "execution-independent-checks.json"
+      ]
+    },
+    {
+      "id": "RE-005",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Read-only workflow and original execution provenance",
+      "observation": "Workflow permissions are contents:read/actions:read. The read-only token is supplied only to the gate. Checkout uses the exact event SHA, complete history and no persisted credentials. Actions are pinned; the runtime is locked. The analysis step has no publication or Hub-write credential and uploads only validated results and its gate receipt.",
+      "interpretation": "The new consumer does not introduce a downloader, uploader, writable credential or broad artifact/private-data path.",
+      "recommended_action": "Preserve the fixed action pins and disjoint runner-temporary paths.",
+      "status": "resolved",
+      "evidence": [
+        ".github/workflows/venomics-vit-results.yml"
+      ]
+    },
+    {
+      "id": "RE-006",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Publisher dependency versioning across historical analyses",
+      "observation": "The accepted historical first-results freeze hashes the whole publisher module. The planned additive URL constants will therefore make that historical runner reject changed current-main publisher bytes. Its accepted source commit, original freeze and retained results remain unchanged.",
+      "interpretation": "This is a deliberate version boundary, not evidence that the historical results changed. Silent pin replacement would undermine the retained execution identity.",
+      "recommended_action": "Document exact-source historical reproduction and bind final publisher bytes in the new freeze only after the separate additive-extension review.",
+      "status": "resolved_with_explicit_follow_on_review",
+      "evidence": [
+        "scripts/venomics_first_results.py"
+      ]
+    }
+  ],
+  "decision": "accepted_before_execution",
+  "decision_scope": "Runner/workflow engineering and disclosure boundary only. This does not admit an unreviewed scientific consumer, unreviewed publisher extension, final publication manifest or an unbound final freeze.",
+  "reviewed_file_identities": {
+    "scripts/venomics_vit_run.py": {
+      "size_bytes": 13998,
+      "sha256": "8c9b70f22a039688afadffec519ba700b838ed701476bb827b331d0e90193945"
+    },
+    "scripts/tests/test_venomics_vit_run.py": {
+      "size_bytes": 14606,
+      "sha256": "a13fd8ade7348b0c5946f7d6b6117edbb1e8e74a8d90bad63a8ee120f1d6ed98"
+    },
+    ".github/workflows/venomics-vit-results.yml": {
+      "size_bytes": 2641,
+      "sha256": "6a746d03585b0dab6e911748617354a1313aea7a72bb24aea20b6a466e51fe6d"
+    },
+    "scripts/publisher_strict_gate.py": {
+      "size_bytes": 8150,
+      "sha256": "e5ec1f66f75efc9989742de69bb7c5d8a904faa4246eed183869a6a8d893295c"
+    },
+    "scripts/venomics_first_results.py": {
+      "size_bytes": 16578,
+      "sha256": "8bf4bae43079689cc9c60a6d9c42c39eb22368caf524853816a672b4a3c1e010"
+    },
+    "tools/hf-release/pyproject.toml": {
+      "size_bytes": 499,
+      "sha256": "e5eb1600387118869f6a60fa19ec3be591acb65d03eb053a3cc0af4dcf8a8c47"
+    },
+    "tools/hf-release/uv.lock": {
+      "size_bytes": 252266,
+      "sha256": "eff88a13687236d03614d7c3288b67850b4cd3a560b8a8c2dd89a328c86d996a"
+    }
+  },
+  "evidence": [
+    {
+      "path": "execution-independent-checks.json",
+      "size_bytes": 2217,
+      "sha256": "2c614ea64594cd8e4354c6fddc0abffca88db9b14f7b044f89a9b2294a959b0a"
+    },
+    {
+      "path": "execution-verification.json",
+      "size_bytes": 2885,
+      "sha256": "18fbadd130d389ed597cc4592709646bc287f2a4a1575b13544a7105eeface55",
+      "distribution": "private command record; may contain transient local command paths"
+    },
+    {
+      "path": "check_execution_boundary.py",
+      "size_bytes": 4963,
+      "sha256": "85edf40ce41cda40ca0e0a9a763fad8e55a257a7d80f1ac4e522be2ae09ee202",
+      "distribution": "private reviewer test script"
+    }
+  ],
+  "actual_checks": [
+    {
+      "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python -m unittest scripts.tests.test_venomics_vit_run -v",
+      "exit_code": 0,
+      "tests": 9,
+      "result": "passed"
+    },
+    {
+      "command": "artifacts/tools/bin/actionlint .github/workflows/venomics-vit-results.yml",
+      "exit_code": 0,
+      "result": "passed with no findings"
+    },
+    {
+      "command": "private reviewer check_execution_boundary.py with the same locked Python runtime",
+      "exit_code": 0,
+      "checks": 4,
+      "result": "passed; no real source effects"
+    }
+  ],
+  "adversarial_findings": [
+    {
+      "challenge": "A failed gate could silently omit its artifact",
+      "actual_test": "Author negative CLI regression plus independent valid/invalid revision exception checks",
+      "outcome": "Original defect repaired; failed controlled receipt and nonzero exit verified."
+    },
+    {
+      "challenge": "Exception messages or caller-supplied invalid revision could reach the public receipt",
+      "actual_test": "Independent synthetic sentinel in exception text and invalid revision; inspect JSON and stderr",
+      "outcome": "Sentinel absent; invalid revision becomes null and no consumer call occurs."
+    },
+    {
+      "challenge": "A source-receive failure could leave public private data or start the consumer",
+      "actual_test": "Independent mocked receive failure and validated-directory inspection",
+      "outcome": "Only controlled execution.json remains; consumer not called."
+    },
+    {
+      "challenge": "Extra participant files, symlinked outputs or changed frozen bindings could enter the artifact",
+      "actual_test": "Nine runner regressions plus independent output-symlink rejection",
+      "outcome": "Rejected before upload; actual consumer run is still separately gated."
+    }
+  ],
+  "strongest_alternative_explanation": "Passing mocked boundary tests does not prove the hosted CI context, actual network completeness or scientific correctness. Exact repository/workflow admission and full readback are enforced at execution; the fixed consumer needs its own independent scientific review and the complete final source tree needs Strict CI.",
+  "attempted_falsification": {
+    "executed": [
+      "Changed freeze/hash/history/review/input checks",
+      "Wrong-context, retry and timeout checks",
+      "Unexpected output/family/digest/schema checks",
+      "Independent symlink and controlled-error-disclosure challenges",
+      "Actionlint workflow parsing"
+    ],
+    "not_executed": [
+      "No real source-effect calculation",
+      "No hosted CI or consumer execution",
+      "No publisher extension or publication manifest acceptance in this receipt"
+    ]
+  },
+  "limitations": [
+    "Final N1 commit, freeze and hosted current-main Strict CI have not yet been observed.",
+    "The actual scientific consumer, source units/platform/batch interpretation and results belong to a separate independent review.",
+    "A forthcoming additive publisher URL/test change and the source-release manifest require a separate addendum; the old publisher snapshot in reviewer check evidence is not acceptance of future bytes.",
+    "Before execution is admitted, freeze/path failures can reject without creating a consumer execution receipt; the CLI retains nonzero status and the workflow gate artifact/log remain. Source-receive/consumer/output failures after admission and all gate failures are covered by controlled receipts.",
+    "The result validator relies on exact pinned reviewed consumer code for nested receipt content and numeric semantics; it is not intended to admit arbitrary untrusted output."
+  ],
+  "decision_impact": "The repaired fixed runner and workflow are eligible for the planned, independently qualified paired descriptive benchmark when the final freeze binds reviewed bytes, the separate scientific and publisher-extension reviews are complete and exact-current-main Strict CI passes. No additional user confirmation is indicated by this review.",
+  "reviewed_at_utc": "2026-12-11T11:00:33.828609+00:00"
+}

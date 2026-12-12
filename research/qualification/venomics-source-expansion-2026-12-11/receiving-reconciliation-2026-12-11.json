@@ -1,0 +1,444 @@
+{
+  "schema_version": 1,
+  "record_type": "work_package_receiving_reconciliation",
+  "status": "merged_acquisition_package_acceptance_and_receiving_reconciled",
+  "package_id": "WP-VENOMICS-SOURCES-01",
+  "repository": "edithatogo/rare-venomics",
+  "observed_at_utc": "2026-12-10T21:33:15.885496+00:00",
+  "scope": "Close only the completed PR209 source-acquisition, independent-stream policy and immutable preservation boundary while beginning the substantive Colab consumer package. This receipt grants no new scientific admission and does not accept the Colab candidate.",
+  "acceptance": {
+    "pull_request": 209,
+    "url": "https://github.com/edithatogo/rare-venomics/pull/209",
+    "merged": true,
+    "merged_at_utc": "2026-12-10T21:14:12Z",
+    "head_commit": "0f64e43dfb40fee056b8b2b41a79f6a7d8624adb",
+    "base_commit": "6074b9fb3fa28931b7521069782aab98ae49dde1",
+    "synthetic_merge_commit": "a24a22b13ac569cd30fb5f89445948f1a74108d3",
+    "reviewed_tree": "99e36865020a79350d9f2a04654b43b240b0c24a",
+    "strict_run_id": 48646942415,
+    "strict_run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48646942415",
+    "strict_job_id": 149511545056,
+    "strict_artifact": {
+      "id": 16457120102,
+      "name": "strict-verification-a24a22b13ac569cd30fb5f89445948f1a74108d3",
+      "size_bytes": 300850,
+      "sha256": "f3d03bf357ab23b2f76fcca390430073f1c4031ed4e2e47eb804b53b40bebd6b",
+      "receipt_path": "receipt.json",
+      "receipt_sha256": "2d8adb2a59eca7497b8c65ce7ceba092c69394f4bf778235dcdacd82aecd7a4f",
+      "native_hook_path": "native-hook.json",
+      "native_hook_sha256": "808f9a757f806fa24a3d0166a50086810039c7eb730c752d644b1943a5318817"
+    },
+    "native_hook": {
+      "base": "6074b9fb3fa28931b7521069782aab98ae49dde1",
+      "candidate": "a24a22b13ac569cd30fb5f89445948f1a74108d3",
+      "tree": "99e36865020a79350d9f2a04654b43b240b0c24a",
+      "replay_commit": "8f30d9a7465eefdc12d436678934d673442f9a6f",
+      "hook_passed": true
+    },
+    "strict_verification": {
+      "status": "passed",
+      "scope": "full",
+      "passed_checks": 44,
+      "failed_checks": [],
+      "source_tree_sha256": "db52c51b9c838d73593404cfde8b5c857caaa9f7409bdf274ec6cf5728aca3e8",
+      "staged_replay_source_revision": "6074b9fb3fa28931b7521069782aab98ae49dde1",
+      "interpretation": "The installed hook ran with the accepted candidate staged on the current base. native-hook.json binds those staged bytes to the exact synthetic merge tree; the strict receipt source_revision names the base before the hook commit."
+    },
+    "required_checks": [
+      {
+        "name": "strict-verification",
+        "check_id": 149511545056,
+        "app_id": 15368,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "privacy-and-secrets",
+        "check_id": 149511544185,
+        "app_id": 15368,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "dependency-review",
+        "check_id": 149511544717,
+        "app_id": 15368,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "codecov/patch",
+        "check_id": 149516536657,
+        "app_id": 254,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "assurance_checks": [
+      {
+        "name": "Python SAST qualification / OpenGrep SAST (Python)",
+        "check_id": 149511546971,
+        "conclusion": "success"
+      },
+      {
+        "name": "Universal repository health qualification",
+        "check_id": 149511546501,
+        "conclusion": "success"
+      },
+      {
+        "name": "Workflow security qualification",
+        "check_id": 149511546040,
+        "conclusion": "success"
+      }
+    ],
+    "protected_main": {
+      "ruleset_id": 28329335,
+      "enforcement": "active",
+      "strict_current_base": true,
+      "bypass_actors": []
+    },
+    "existing_independent_review_evidence": [
+      {
+        "path": "research/qualification/venomics-source-expansion-2026-12-11/v01-independent-review.json",
+        "sha256": "3f9367453de6dccce04bdad7f0018c92cf42f0e761f419070c58f1dc21712011"
+      },
+      {
+        "path": "research/qualification/venomics-source-expansion-2026-12-11/integration-review-v01.json",
+        "sha256": "1389d57234527b1ffc8c96144fdba068f53d168b472367babb61d0955a3fce7d"
+      },
+      {
+        "path": "research/qualification/venomics-source-expansion-2026-12-11/integration-review-v02-followup.json",
+        "sha256": "d4792b8e5b2e4902d9f5ece860fa277e92be20a6a96b2210f517c69f2f31e4f8"
+      },
+      {
+        "path": "research/qualification/venomics-source-expansion-2026-12-11/publisher-sast-independent-review.json",
+        "sha256": "16dc3641460c3ee3ada1548d603109d41cf846bbe2a8f47b5fc669569031de63"
+      }
+    ]
+  },
+  "receiving": {
+    "commit": "4fe932bbf3e5baf8d86bbac39d33de197232cd33",
+    "tree": "99e36865020a79350d9f2a04654b43b240b0c24a",
+    "parents": [
+      "6074b9fb3fa28931b7521069782aab98ae49dde1",
+      "0f64e43dfb40fee056b8b2b41a79f6a7d8624adb"
+    ],
+    "current_main_at_observation": "4fe932bbf3e5baf8d86bbac39d33de197232cd33",
+    "tree_matches_reviewed_candidate": true,
+    "strict_run_id": 48649043761,
+    "strict_run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48649043761",
+    "strict_job_id": 149519095456,
+    "strict_artifact": {
+      "id": 16458735279,
+      "name": "strict-verification-4fe932bbf3e5baf8d86bbac39d33de197232cd33",
+      "size_bytes": 297762,
+      "sha256": "992cd16f9d4778e2572a561c2ce73e2dfbc936a2f6849467328728b988f140d4",
+      "receipt_path": "receipt.json",
+      "receipt_sha256": "403c3e1868bffabbbefaf3cd77ea29fb39188c264fb19fd3204e8d0edc185075"
+    },
+    "strict_verification": {
+      "status": "passed",
+      "scope": "full",
+      "passed_checks": 44,
+      "failed_checks": [],
+      "source_revision": "4fe932bbf3e5baf8d86bbac39d33de197232cd33",
+      "source_tree_sha256": "db52c51b9c838d73593404cfde8b5c857caaa9f7409bdf274ec6cf5728aca3e8",
+      "dirty_paths": []
+    },
+    "privacy_check": {
+      "check_id": 149519094922,
+      "conclusion": "success"
+    },
+    "assurance_run": {
+      "id": 48649044926,
+      "conclusion": "success"
+    },
+    "scorecard_run": {
+      "id": 48649043650,
+      "conclusion": "success"
+    }
+  },
+  "publication": {
+    "run_id": 48649043835,
+    "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48649043835",
+    "conclusion": "success",
+    "source_revision": "4fe932bbf3e5baf8d86bbac39d33de197232cd33",
+    "strict_gate_job_id": 149519095066,
+    "pipeline_job_id": 149523593074,
+    "artifact": {
+      "id": 16458881090,
+      "name": "hf-experiment-pipeline-4fe932bbf3e5baf8d86bbac39d33de197232cd33-48649043835",
+      "size_bytes": 98147,
+      "sha256": "df713a6eaed979cbe6f80821c6611c08120a75823daf7c13b08b4f8ee75b7113"
+    },
+    "inspected_receipts": [
+      {
+        "path": "receipts/input-publication.json",
+        "sha256": "24e5f7cc15900f37e7fcc669f1dba06871b37af89ed59535fabe162ea4a37329",
+        "status": "complete"
+      },
+      {
+        "path": "receipts/inventory.json",
+        "sha256": "fbd00033ba976da29a960b5e562e533ec6854896ea1c168a725a04a515191780",
+        "status": "complete"
+      },
+      {
+        "path": "receipts/output-publication.json",
+        "sha256": "ecc3ea5a728ccf2e8af02f9adfb09a0dfa4f1dc3e1b5bf0c9eaa266b681247f3",
+        "status": "published_verified"
+      },
+      {
+        "path": "output/central-validation.json",
+        "sha256": "36ad7d7094865a7fa16595709227137520d508a21f26d8b4e633e469e7d10e47",
+        "status": "passed"
+      },
+      {
+        "path": "output/result.json",
+        "sha256": "537eb37aaa2407d5af126a24ec09deb9ed0c4f2e76173acfdc22768a7acb1daf",
+        "scientific_admission": false
+      }
+    ],
+    "verification_basis": "Independently downloaded the actual Actions archives, checked their provider-reported whole-ZIP SHA256 and size, checked ZIP integrity, and inspected exact source-bound hash/size read-back receipts and job logs. Original source bytes were not duplicated for this bookkeeping update.",
+    "dataset_repo_id": "edithatogo/rare-omics-atlas",
+    "new_releases": [
+      {
+        "release_id": "2026-12-11-venomics-notices",
+        "manifest_sha256": "df436677166ab4106254de99edb7b84639b4a393dcd9d9fafd972a6d93744c01",
+        "hub_commit": "6a06925be55689c2f6e4992dfc2975b851f617ad",
+        "hub_parent_commit": "c6087dabbe1b82aa214d73f6dab1fb4985c90521",
+        "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/commit/6a06925be55689c2f6e4992dfc2975b851f617ad",
+        "status": "published_verified",
+        "verified_remote_objects": 4,
+        "newly_acquired_original_objects": 0,
+        "newly_acquired_original_bytes": 0,
+        "source_cache_removed_after_verified_preservation": true,
+        "inventory_status": "remote_verified",
+        "inventory_hub_revision": "5d6bc611a16e39b061c670f60611a05a3b187afe",
+        "consumer_stages": []
+      },
+      {
+        "release_id": "2026-12-11-v01-public-sources",
+        "manifest_sha256": "0405a864a5fd282011dbbc5d1f9bd3625bb1fcc20cd180d50d06d75405f8b29e",
+        "hub_commit": "35ae17a0be2e0fce40f8b9b9e508ccae2b4df76e",
+        "hub_parent_commit": "6a06925be55689c2f6e4992dfc2975b851f617ad",
+        "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/commit/35ae17a0be2e0fce40f8b9b9e508ccae2b4df76e",
+        "status": "published_verified",
+        "verified_remote_objects": 17,
+        "newly_acquired_original_objects": 13,
+        "newly_acquired_original_bytes": 3042955,
+        "source_cache_removed_after_verified_preservation": true,
+        "inventory_status": "remote_verified",
+        "inventory_hub_revision": "5d6bc611a16e39b061c670f60611a05a3b187afe",
+        "consumer_stages": []
+      },
+      {
+        "release_id": "2026-12-11-v02-animal-originals",
+        "manifest_sha256": "23fe41d1bcea192b4caa42b92a45262a4dd2e16420f06fd377ff4fef16bf1864",
+        "hub_commit": "8d0ca9f1002d91f30ddd22b06895afeb89fb3fc9",
+        "hub_parent_commit": "35ae17a0be2e0fce40f8b9b9e508ccae2b4df76e",
+        "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/commit/8d0ca9f1002d91f30ddd22b06895afeb89fb3fc9",
+        "status": "published_verified",
+        "verified_remote_objects": 36,
+        "newly_acquired_original_objects": 33,
+        "newly_acquired_original_bytes": 916021439,
+        "source_cache_removed_after_verified_preservation": true,
+        "inventory_status": "remote_verified",
+        "inventory_hub_revision": "5d6bc611a16e39b061c670f60611a05a3b187afe",
+        "consumer_stages": []
+      },
+      {
+        "release_id": "2026-12-11-t06-response-originals",
+        "manifest_sha256": "b89c15defc292aac3f080c052c1572cae3a70e0ffce393941195a4246ffaefeb",
+        "hub_commit": "5d6bc611a16e39b061c670f60611a05a3b187afe",
+        "hub_parent_commit": "8d0ca9f1002d91f30ddd22b06895afeb89fb3fc9",
+        "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/commit/5d6bc611a16e39b061c670f60611a05a3b187afe",
+        "status": "published_verified",
+        "verified_remote_objects": 17,
+        "newly_acquired_original_objects": 14,
+        "newly_acquired_original_bytes": 13889582,
+        "source_cache_removed_after_verified_preservation": true,
+        "inventory_status": "remote_verified",
+        "inventory_hub_revision": "5d6bc611a16e39b061c670f60611a05a3b187afe",
+        "consumer_stages": []
+      }
+    ],
+    "selected_original_objects": 60,
+    "selected_original_bytes": 932953976,
+    "notices_precede_originals": true,
+    "output_commit": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+    "output_commit_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/commit/872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+    "output_counts": {
+      "failed": 0,
+      "held": 164,
+      "passed": 2
+    },
+    "passed_cells": [
+      {
+        "stage": "CatalogueAudit",
+        "scope": "reference",
+        "adapter": "catalogue-metadata-audit"
+      },
+      {
+        "stage": "T07Receiving",
+        "scope": "engineering",
+        "adapter": "t07-synthetic-native-receiving"
+      }
+    ],
+    "scientific_admission": false
+  },
+  "retained_failures_and_limits": {
+    "local_full_strict_attempts": [
+      {
+        "path": "research/qualification/venomics-source-expansion-2026-12-11/baseline-receipt.json",
+        "sha256": "d924e12023d3e903a9ac5e1ad7d0ff908fb1b6cef8b11650901d439e92b032b5",
+        "status": "failed",
+        "source_revision": "98cbcbd768c1ce62edde1b8490f603f2cdfac888",
+        "failed_checks": [
+          "rust-version",
+          "cargo-llvm-cov-version",
+          "cargo-audit-version",
+          "gitleaks-version",
+          "actionlint-version",
+          "contracts",
+          "workflow-lint",
+          "rust-format",
+          "rust-clippy",
+          "rust-test-debug",
+          "rust-test-release",
+          "rust-doctests",
+          "rust-docs",
+          "sesame-rust-format",
+          "sesame-rust-clippy",
+          "sesame-rust-test-debug",
+          "sesame-rust-test-release",
+          "sesame-rust-doctests",
+          "sesame-rust-docs",
+          "harness-tests",
+          "publisher-tests",
+          "limma-consumer-contract",
+          "rust-coverage",
+          "rust-advisories",
+          "rust-coverage-xml",
+          "sesame-rust-coverage",
+          "sesame-rust-advisories",
+          "sesame-rust-coverage-xml",
+          "sesame-rust-dependency-inventory",
+          "patch-coverage",
+          "rust-dependency-inventory",
+          "source-secrets",
+          "history-secrets",
+          "artifact-rust-lcov.info",
+          "artifact-rust-coverage.xml",
+          "artifact-sesame-rust-lcov.info",
+          "artifact-sesame-rust-coverage.xml"
+        ]
+      },
+      {
+        "path": "research/qualification/venomics-source-expansion-2026-12-11/post-change-receipt.json",
+        "sha256": "0af1de66d4322c6be72420019a34bce2cfea731af1b1545db76befd031d82efb",
+        "status": "failed",
+        "source_revision": "97cdfe1d05c004f2b516219c934961b84e823315",
+        "failed_checks": [
+          "rust-version",
+          "cargo-llvm-cov-version",
+          "cargo-audit-version",
+          "rust-format",
+          "rust-clippy",
+          "rust-test-debug",
+          "rust-test-release",
+          "rust-doctests",
+          "rust-docs",
+          "sesame-rust-format",
+          "sesame-rust-clippy",
+          "sesame-rust-test-debug",
+          "sesame-rust-test-release",
+          "sesame-rust-doctests",
+          "sesame-rust-docs",
+          "harness-tests",
+          "publisher-tests",
+          "limma-consumer-contract",
+          "rust-coverage",
+          "rust-advisories",
+          "rust-coverage-xml",
+          "sesame-rust-coverage",
+          "sesame-rust-advisories",
+          "sesame-rust-coverage-xml",
+          "sesame-rust-dependency-inventory",
+          "patch-coverage",
+          "rust-dependency-inventory",
+          "history-secrets",
+          "artifact-rust-lcov.info",
+          "artifact-rust-coverage.xml",
+          "artifact-sesame-rust-lcov.info",
+          "artifact-sesame-rust-coverage.xml"
+        ]
+      },
+      {
+        "path": "research/qualification/venomics-source-expansion-2026-12-11/final-local-strict.json",
+        "sha256": "4401c55fb9442abc63b190c7ff3b418bbabca6b0eac60b4ae1b4aee50f9bbddf",
+        "status": "failed",
+        "source_revision": "6074b9fb3fa28931b7521069782aab98ae49dde1",
+        "failed_checks": [
+          "rust-version",
+          "cargo-llvm-cov-version",
+          "cargo-audit-version",
+          "rust-format",
+          "rust-clippy",
+          "rust-test-debug",
+          "rust-test-release",
+          "rust-doctests",
+          "rust-docs",
+          "sesame-rust-format",
+          "sesame-rust-clippy",
+          "sesame-rust-test-debug",
+          "sesame-rust-test-release",
+          "sesame-rust-doctests",
+          "sesame-rust-docs",
+          "harness-tests",
+          "publisher-tests",
+          "limma-consumer-contract",
+          "rust-coverage",
+          "rust-advisories",
+          "rust-coverage-xml",
+          "sesame-rust-coverage",
+          "sesame-rust-advisories",
+          "sesame-rust-coverage-xml",
+          "sesame-rust-dependency-inventory",
+          "patch-coverage",
+          "rust-dependency-inventory",
+          "complete-history",
+          "artifact-rust-lcov.info",
+          "artifact-rust-coverage.xml",
+          "artifact-sesame-rust-lcov.info",
+          "artifact-sesame-rust-coverage.xml"
+        ]
+      }
+    ],
+    "fair_advisory_runs": [
+      {
+        "id": 48646942371,
+        "event": "pull_request",
+        "conclusion": "failure",
+        "required": false
+      },
+      {
+        "id": 48649043715,
+        "event": "push",
+        "conclusion": "failure",
+        "required": false
+      }
+    ],
+    "original_pr_body_publication_statement": "The PR body still says publication is not yet observed. This later source-bound receipt records the completed publisher outcome without rewriting the earlier observation or failed attempts.",
+    "scientific_and_source_holds": [
+      "All four new storage releases retain empty scientific consumer stages. Acquisition and code acceptance do not qualify a biological or clinical model, runtime, owner device or scientific result.",
+      "The 164 held pipeline cells remain held. Only the existing catalogue reference audit and synthetic T07 engineering receiving cell passed.",
+      "V01 retains source-specific privacy, event/aggregate units, overlap, missing original-version or controlled inputs, source-specific access and N0/N1 requirements. The actual current AIHW workbook requests remain HTTP 403 failures.",
+      "V02 retains taxon/specimen/pool reconciliation, measurement QC, unresolved Bothrops control units, request-only Carukia and affected legacy-source rights holds, plus independent N0/N1 requirements.",
+      "T06 retains donor/animal/assay joins, repeats, platform and batch qualification. PXD041548 SEARCH disclosure/transport and missing RAW acquisition holds remain. No joint human germline genotype, natural envenomation and clinical-outcome evidence is granted.",
+      "Question-specific N2/results acceptance and qualified linked routes remain separate. Draft PR188 numerical-qualification paths and its unresolved scope remain independently owned."
+    ],
+    "milestone_readiness_changed": false,
+    "dependencies_sha256": "2a985117708484949a89cf4110043828b16903fd7ae59887ee8681fd58508d72",
+    "existing_milestone_count": 69
+  }
+}

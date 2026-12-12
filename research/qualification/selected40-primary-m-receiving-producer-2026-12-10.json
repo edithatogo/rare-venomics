@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "record_type": "actual_private_primary_M_receiving_producer_aggregate",
+  "scope": "private_hm450_candidate_no_inference",
+  "status": "candidate_input_validated_no_inference",
+  "model": "primary",
+  "completed_at_UTC": "2026-12-10T06:09:36.674848+00:00",
+  "completed_at_Australia_Brisbane": "2026-12-10T16:09:36.674848+10:00",
+  "accepted_code": {
+    "repository": "edithatogo/rare-venomics",
+    "PR": 195,
+    "received_main": "3d020177ae3ba74d5ff5b0b47017ca581f3b7176",
+    "received_tree": "8c7c84ff9038863a1afe45957b7dfdedfcd727a1",
+    "execution_checkout": "23ea5fb4d28ecad984b9813e3a626ac918cd700c",
+    "execution_tree": "874993a91711cbd8f552f6efaee9e53985c6d00a",
+    "main_Strict_run": 48481398874,
+    "main_Strict_checks_passed": 44,
+    "main_receiving_receipt_sha256": "e87718f286f7349ff8da32daa9bfe86d2cc0295a29b9d6fc11a947643ab785ac",
+    "native_qualification_run": 48478504802,
+    "source_sha256": {
+      "scripts/post_qc_design.py": "b9bbad7e63a77db15f498d73ea1cc3ecadfe8b654e2c7c140ec0b40f478d78d9",
+      "scripts/tests/test_post_qc_design.py": "9dfb3c0c5a34316c50305925a8f1b194e45abd3c4f34f00315c5abe7392c8d5b",
+      "scripts/native_named_consumer.R": "561225ad5da4b1c3ff72c39977fd69da1defcb4c747b3364cdad2af2e2f1c9de",
+      "scripts/tests/test_native_named_consumer.R": "2d4c8a62cfeff77fd78e8061deb500caf8f44eb6eef0b446fb2764a8900d5111",
+      "scripts/cohort_m_receive.py": "667ed66e09ec9f2abd40a51870fad8f8e76dca2ca397f207a8ecbbd4aeefd25b",
+      "scripts/tests/test_cohort_m_receive.py": "3c9eb45e2a98448636b7f592b56a4a3aac0aadbf6ea9ff6dbca686289e79f5b6"
+    }
+  },
+  "input_sha256": {
+    "adjudication": "b86587b01bffe44e9a71ba930929679d058bc2d9c46634a453af2d556c22a65a",
+    "coordinates": "e467bbbcd75aed82a41a1de47a8e41f443f8d58ea7ff311b6244bc532faf556f",
+    "design_receipt": "0fa72b4dd82e2e66ba2814be1217ae9462d4ad5cce38493c3b2d9bd00b4796a9",
+    "integrity": "61f7e909fbf0e7fe752e58bbec15278cfac2658f1c7954ab465872fd0f303b81",
+    "manifest": "c620c6da1ababa074154a38e7a7bef02400aab2e82a9155830d44624f4aca826",
+    "qc": "717f2be14d6789434913969d270d8828fdaa3fa59a70650f258b93dfc28457d1",
+    "source": "3eea2866ff4aff423e26b41a43cfe9e9a0b06df78270fc9e4700fc4e552e3a07"
+  },
+  "receiver_sha256": {
+    "assembly": "667ed66e09ec9f2abd40a51870fad8f8e76dca2ca397f207a8ecbbd4aeefd25b",
+    "design": "b9bbad7e63a77db15f498d73ea1cc3ecadfe8b654e2c7c140ec0b40f478d78d9",
+    "native": "561225ad5da4b1c3ff72c39977fd69da1defcb4c747b3364cdad2af2e2f1c9de",
+    "producer_archive_preflight": "8f66ba27e802aa7ee2d616cf9539b0a0ca09c50eda34936572493b0d3e42a924",
+    "producer_binding": "7ef70bf2bba3c5bb367e2906a80c37fab080fb9843fd3d850d3cf55556920815",
+    "producer_native_qc": "5763599870037ef98146a552efc4132ae3e4fe2a961f4b4b9bbbc574aaeb07c4",
+    "qc_receiver": "7ef70bf2bba3c5bb367e2906a80c37fab080fb9843fd3d850d3cf55556920815",
+    "rscript": "bf061e26c2dc97a4df57ffe177f76ac3ea181050e486153cb21e1eb585f5220a"
+  },
+  "runtime": {
+    "route": "qualified_private_workspace",
+    "image": "bioconductor/bioconductor_docker@sha256:67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f",
+    "Python": "3.15.2",
+    "Python_binary_sha256": "a7c70ccf838d4e70a0d33ea7227d870d6f5b0d63004e41e8ced94133d3497af4",
+    "R": "4.5.2",
+    "launcher_sha256": "bf061e26c2dc97a4df57ffe177f76ac3ea181050e486153cb21e1eb585f5220a",
+    "actual_native_R_peak_RSS_bytes": null,
+    "memory_measurement_limit": "Unmeasured; no launcher-child RSS substituted for isolated R."
+  },
+  "fresh_design_receipt": {
+    "bytes": 3008,
+    "sha256": "0fa72b4dd82e2e66ba2814be1217ae9462d4ad5cce38493c3b2d9bd00b4796a9"
+  },
+  "prior_design_receipt_sha256": "105f6ced47d41053d0739b3d37d0ec7697a146c5604eaf0a37ac6b04c04193cb",
+  "fresh_design_comparison": "Every field equals the prior design receipt except the required c867-to-b9bb helper source hash; frozen decisions unchanged.",
+  "final_M_receipt": {
+    "bytes": 5248,
+    "sha256": "b62ca3620a8dd9ee58325dd1c97a239fb8d334770a46dee3b38743b056e0b059"
+  },
+  "original_QC_receipt_sha256": "717f2be14d6789434913969d270d8828fdaa3fa59a70650f258b93dfc28457d1",
+  "full_private_output_inventory_sha256": "e72f328ed6ea92b24e0c81555c45ea8d528c5326778285aabddbc38071513c92",
+  "completed_studies": 2,
+  "selected_assays_retained_for_technical_receiving": 40,
+  "fixed_features_per_study": 408966,
+  "total_study_feature_rows": 817932,
+  "M_cell_count": 16358640,
+  "valid_M_cells": 16231745,
+  "NA_M_cells": 126895,
+  "studies": [
+    {
+      "series": "GSE97362",
+      "samples": 22,
+      "features": 408966,
+      "primary_complete_case_features": 385605,
+      "sensitivity_80_percent_per_arm_features": 401271,
+      "valid_M_cells_from_native_audit": 8919889,
+      "NA_M_cells_from_native_audit": 77363,
+      "native_R_version": "4.5.2"
+    },
+    {
+      "series": "GSE116300",
+      "samples": 18,
+      "features": 408966,
+      "primary_complete_case_features": 397004,
+      "sensitivity_80_percent_per_arm_features": 403830,
+      "valid_M_cells_from_native_audit": 7311856,
+      "NA_M_cells_from_native_audit": 49532,
+      "native_R_version": "4.5.2"
+    }
+  ],
+  "family_readiness_report_only": true,
+  "feature_or_sample_rows_dropped_from_exchange": false,
+  "original_screening_flags": {
+    "assays_with_any_flag": 17,
+    "metric_counts": {
+      "MU": 0,
+      "OP": 0,
+      "BS": 3,
+      "HC": 17,
+      "DP": 0
+    },
+    "all_original_flags_preserved": true,
+    "assay_only_technical_retentions": 40,
+    "assay_only_holds": 0,
+    "assay_only_exclusions": 0,
+    "frozen_adjudication_sha256": "b86587b01bffe44e9a71ba930929679d058bc2d9c46634a453af2d556c22a65a"
+  },
+  "unchanged_bindings": {
+    "original_native_QC_files": 280,
+    "original_native_QC_files_all_unchanged": true,
+    "six_accepted_source_test_files_all_unchanged": true,
+    "all_bound_inputs_and_recorded_runtime_files_unchanged": true
+  },
+  "execution": {
+    "successful_attempt": 2,
+    "successful_exit_code": 0,
+    "elapsed_outer_seconds": 357.8974198119995,
+    "elapsed_receiver_seconds": 357.48760404699897,
+    "native_study_exit_codes": [
+      0,
+      0
+    ],
+    "output_file_count": 19,
+    "output_bytes": 386758172,
+    "free_bytes_before": 4658262016,
+    "free_bytes_after": 4255121408,
+    "prior_attempt": {
+      "attempt": 1,
+      "status": "interrupted_execution_session_lost_exit_outcome_unknown",
+      "exit_code": null,
+      "preserved_partial_files": 6,
+      "preserved_partial_bytes": 194275922,
+      "interruption_receipt_sha256": "ad6ecfde33ff1ac3263ca0988eb4755e7cb4eb7e058978334556a9efc018201e",
+      "partial_files_unchanged_after_success": true
+    }
+  },
+  "independent_receiving_status_at_producer_cutoff": "separately_authorized_in_progress",
+  "scientific_admission": false,
+  "sample_admission": false,
+  "n1_frozen": false,
+  "disease_effects_fitted": false,
+  "clinical_replication_effects_exposed": false,
+  "public_cohort_matrix_upload": false
+}

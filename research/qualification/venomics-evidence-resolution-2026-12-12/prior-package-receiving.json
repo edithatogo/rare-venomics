@@ -1,0 +1,620 @@
+{
+  "schema_version": 1,
+  "record_type": "previous_package_actual_receiving",
+  "package": "WP-VENOMICS-SOURCE-FOLLOWTHROUGH-03",
+  "pull_request": 219,
+  "source_revision": "51d9249943a6aa2b147dfb59b64cbffe029e3177",
+  "source_tree": "0ccab4e6d559774a6f49a72936b7ee4ee113e427",
+  "source_fingerprint": "bbd9a54d71547396286a5dcc98c581e6c4b9fa8e9605aba9b7f1269f43a3b33a",
+  "receiving_strict_run": 48916665296,
+  "receiving_strict_passed_checks": 44,
+  "receiving_assurance_run": 48916665632,
+  "publication_run": 48916665574,
+  "publication_artifact": 16592315673,
+  "publication_artifact_sha256": "c73e95736fa21d24b77ada7237be917baaeeba05e768c85a988eff9278845af6",
+  "release_id": "2026-12-12-venomics-source-followthrough",
+  "immutable_revision": "15d5505fe18e0e6eb47f3c01e975196103b6427f",
+  "manifest_sha256": "7afcf4e51ff4f2591a49dcb07b459298752ddef82379b7586b33149c58818f16",
+  "full_remote_objects_verified": 27,
+  "prior_receipts": {
+    "receiving_strict": {
+      "sha256": "e0db1f356c07284a2f66fc68fe7cae5ba00fe3ab3d577ebf8469a988d54d7c92",
+      "receipt": {
+        "schema_version": 1,
+        "review_id": "pr219-actual-main-strict-independent-receiving",
+        "observed_at_utc": "2026-12-12T02:09:04.900515+00:00",
+        "status": "accepted_for_exact_receiving_main",
+        "run": {
+          "id": 48916665296,
+          "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48916665296",
+          "attempt": 1,
+          "event": "push",
+          "conclusion": "success",
+          "head": "51d9249943a6aa2b147dfb59b64cbffe029e3177",
+          "jobs": [
+            {
+              "id": 150445234266,
+              "name": "strict-verification",
+              "conclusion": "success"
+            },
+            {
+              "id": 150445234481,
+              "name": "privacy-and-secrets",
+              "conclusion": "success"
+            },
+            {
+              "id": 150445236461,
+              "name": "dependency-review",
+              "conclusion": "skipped"
+            }
+          ]
+        },
+        "source": {
+          "main": "51d9249943a6aa2b147dfb59b64cbffe029e3177",
+          "base": "8a157bacaa2b7a7f04728c8a6f11e9524f45c644",
+          "pr_head": "07ce6941c07752bb4db6dd1f6b11cb88df5b2419",
+          "tree": "0ccab4e6d559774a6f49a72936b7ee4ee113e427",
+          "fingerprint": "bbd9a54d71547396286a5dcc98c581e6c4b9fa8e9605aba9b7f1269f43a3b33a",
+          "current_main_ref_matches": true,
+          "main_tree_equals_accepted_premerge_tree": true,
+          "receipt_source_revision_matches_main": true,
+          "source_fingerprint_matches_received_tree": true,
+          "dirty_paths": [],
+          "fingerprint_independent_basis": "The exact same immutable Git tree was reconstructed from 1,535 blobs during independent premerge receiving. That preserved receipt and fingerprint match this actual main tree and actual main Strict receipt.",
+          "premerge_summary_path": "/workspace/scratch/18b18f1a523c/receiving-evidence/pr219-hosted-strict/receiving-summary.json",
+          "premerge_summary_sha256": "6f079211900bb3fb0d568725f53b3b6612c782b099ab55060c82e24675cc1db2"
+        },
+        "artifact": {
+          "id": 16591347561,
+          "name": "strict-verification-51d9249943a6aa2b147dfb59b64cbffe029e3177",
+          "path": "/workspace/scratch/18b18f1a523c/receiving-evidence/pr219-main-strict/strict-verification-48916665296.zip",
+          "bytes": 306603,
+          "sha256": "f934eac46120feb288d3f43f158e16ba197441ec8b4dfa4e5e4c3b9ec5a7d504",
+          "digest_matches_provider": true,
+          "zip_members": 62,
+          "crc_check": "passed",
+          "duplicate_names": false,
+          "unsafe_paths": false,
+          "symlinks": false
+        },
+        "verification": {
+          "receipt_sha256": "29016bd774322f8745fa6ee5cafd2caeb18bdf44bb9cd7dc09661e8ad9c3b8c7",
+          "scope": "full",
+          "checks": 44,
+          "passed_checks": 44,
+          "failed_checks": [],
+          "not_applicable_checks": [],
+          "every_check_log_present": true,
+          "complete_check_inventory_matches_accepted_premerge": true,
+          "started_at": "2026-12-12T02:03:02.993547+00:00",
+          "completed_at": "2026-12-12T02:07:09.152094+00:00",
+          "elapsed_seconds": 246.159,
+          "check_names": [
+            "rust-version",
+            "python-version",
+            "uv-version",
+            "cargo-llvm-cov-version",
+            "cargo-audit-version",
+            "gitleaks-version",
+            "actionlint-version",
+            "diff",
+            "python-lock",
+            "contracts",
+            "workflow-lint",
+            "rust-format",
+            "rust-clippy",
+            "rust-test-debug",
+            "rust-test-release",
+            "rust-doctests",
+            "rust-docs",
+            "sesame-rust-format",
+            "sesame-rust-clippy",
+            "sesame-rust-test-debug",
+            "sesame-rust-test-release",
+            "sesame-rust-doctests",
+            "sesame-rust-docs",
+            "python-lint",
+            "python-format",
+            "python-types",
+            "harness-tests",
+            "publisher-tests",
+            "limma-consumer-contract",
+            "python-coverage",
+            "python-coverage-summary",
+            "rust-coverage",
+            "rust-advisories",
+            "rust-coverage-xml",
+            "sesame-rust-coverage",
+            "sesame-rust-advisories",
+            "sesame-rust-coverage-xml",
+            "sesame-rust-dependency-inventory",
+            "patch-coverage",
+            "python-advisories",
+            "rust-dependency-inventory",
+            "source-secrets",
+            "complete-history",
+            "history-secrets"
+          ]
+        },
+        "native_hook_boundary": {
+          "push_run_uses_direct_full_verification": true,
+          "installed_privacy_tooling_step": "success",
+          "native_replay_step": "skipped as specified for push events",
+          "no_duplicate_native_receipt_required": true,
+          "accepted_premerge_replay_commit": "66d0d266a7721811d4057e85591071826826bbde",
+          "accepted_premerge_tree": "0ccab4e6d559774a6f49a72936b7ee4ee113e427",
+          "accepted_premerge_native_log_sha256": "3d74a1acd735275a55b6ecb3b541a566e916977693c3dd8259f4dee6eef18e40",
+          "interpretation": "The accepted native replay already binds this exact tree. Actual receiving-main direct verification and its clean source identity are separately observed; a duplicate push replay is neither performed nor claimed."
+        },
+        "limitations": [
+          "This receives actual main Strict and its successful privacy job; publication, other assurance contexts and external provider status have separate receiving evidence.",
+          "Code checks do not establish scientific admission, source rights, general anonymity or official owner-device acceptance.",
+          "This reviewer made no tracked writes, source changes, workflow reruns or other GitHub mutations."
+        ],
+        "evidence": [
+          {
+            "path": "run.json",
+            "sha256": "a0743db96ace7c51eac9d7f9dcc8861b2a75b439d423f0d518ef4d76c55a9149",
+            "bytes": 13983
+          },
+          {
+            "path": "jobs.json",
+            "sha256": "7d9e20f1ef2a8935129bffebc297116576efe155e7c9da3fe00ec739f5dfa61e",
+            "bytes": 4983
+          },
+          {
+            "path": "artifact.json",
+            "sha256": "aad704f561c49757a65bcf433842cebdd1af0fd87dd50c233cffdb65a59762e9",
+            "bytes": 770
+          },
+          {
+            "path": "commit.json",
+            "sha256": "290557a07f00c4f04a966b4b144cbb36399c762241a48ff8609fb16bb25a61cd",
+            "bytes": 2990
+          },
+          {
+            "path": "main_ref.json",
+            "sha256": "a0423531c78e84d22bf08afaba83495600afa2f27385b3f8ffcb64bfe6106f6a",
+            "bytes": 385
+          },
+          {
+            "path": "extracted/receipt.json",
+            "sha256": "29016bd774322f8745fa6ee5cafd2caeb18bdf44bb9cd7dc09661e8ad9c3b8c7",
+            "bytes": 18083
+          }
+        ]
+      }
+    },
+    "immutable_full_readback": {
+      "sha256": "b2605faf7a79cbb902cd78a11940b9444349538695f663622174f9ff2afed5c2",
+      "receipt": {
+        "schema_version": 1,
+        "record_type": "independent_complete_immutable_release_readback",
+        "source_revision": "51d9249943a6aa2b147dfb59b64cbffe029e3177",
+        "hub_revision": "15d5505fe18e0e6eb47f3c01e975196103b6427f",
+        "manifest_sha256": "7afcf4e51ff4f2591a49dcb07b459298752ddef82379b7586b33149c58818f16",
+        "declared_objects": 25,
+        "verified_objects": 27,
+        "includes_generated_manifest_and_provenance": true,
+        "status": "all_verified",
+        "objects": [
+          {
+            "path_in_repo": "bronze/geo/GSE240503/supplements/41467_2024_54684_MOESM1_ESM.pdf",
+            "bytes": 21376372,
+            "expected_bytes": 21376372,
+            "sha256": "291ce2a1386f937feb7fa5bf4951008f76dbc11150fea354e9d3d29939a1798b",
+            "expected_sha256": "291ce2a1386f937feb7fa5bf4951008f76dbc11150fea354e9d3d29939a1798b",
+            "status": "verified",
+            "method": "complete_immutable_object_download_SHA256"
+          },
+          {
+            "path_in_repo": "bronze/geo/GSE240503/supplements/41467_2024_54684_MOESM2_ESM.pdf",
+            "bytes": 1612963,
+            "expected_bytes": 1612963,
+            "sha256": "20357323d3ae7094616e1c8a4d36101a4f5f998357f6777df7f91dd54b9162bf",
+            "expected_sha256": "20357323d3ae7094616e1c8a4d36101a4f5f998357f6777df7f91dd54b9162bf",
+            "status": "verified",
+            "method": "complete_immutable_object_download_SHA256"
+          },
+          {
+            "path_in_repo": "bronze/geo/GSE240503/supplements/41467_2024_54684_MOESM4_ESM.xlsx",
+            "bytes": 213611,
+            "expected_bytes": 213611,
+            "sha256": "ab7c3d37969e017cc07fd8d3941327442dae3d918d59f484752129fbd6ff86c9",
+            "expected_sha256": "ab7c3d37969e017cc07fd8d3941327442dae3d918d59f484752129fbd6ff86c9",
+            "status": "verified",
+            "method": "complete_immutable_object_download_SHA256"
+          },
+          {
+            "path_in_repo": "releases/2026-12-12-venomics-source-followthrough/qualification/README.md",
+            "bytes": 6141,
+            "expected_bytes": 6141,
+            "sha256": "0686e0a86cd57a7b14b249b797d1706bfa9fb056745e0e72b7839aad47557ce3",
+            "expected_sha256": "0686e0a86cd57a7b14b249b797d1706bfa9fb056745e0e72b7839aad47557ce3",
+            "status": "verified",
+            "method": "complete_immutable_object_download_SHA256"
+          },
+          {
+            "path_in_repo": "releases/2026-12-12-venomics-source-followthrough/qualification/v01/README.md",
+            "bytes": 1460,
+            "expected_bytes": 1460,
+            "sha256": "b90623fdacb22c669dc4e948dee85550c911b45c821f6525d38411d5c5382732",
+            "expected_sha256": "b90623fdacb22c669dc4e948dee85550c911b45c821f6525d38411d5c5382732",
+            "status": "verified",
+            "method": "complete_immutable_object_download_SHA256"
+          },
+          {
+            "path_in_repo": "releases/2026-12-12-venomics-source-followthrough/qualification/v01/bounded-recovery.json",
+            "bytes": 9147,
+            "expected_bytes": 9147,
+            "sha256": "0df0dc5632edae34e109c337540e017adfb187344be3edf0481a7ab2a561f456",
+            "expected_sha256": "0df0dc5632edae34e109c337540e017adfb187344be3edf0481a7ab2a561f456",
+            "status": "verified",
+            "method": "complete_immutable_object_download_SHA256"
+          },
+          {
+            "path_in_repo": "releases/2026-12-12-venomics-source-followthrough/qualification/v01/qualification.json",
+            "bytes": 3707,
+            "expected_bytes": 3707,
+            "sha256": "c4828b612cc7d6fa9a26f0faacc3a8281cdf0fc9d46d91c2eef3a969227fdde2",
+            "expected_sha256": "c4828b612cc7d6fa9a26f0faacc3a8281cdf0fc9d46d91c2eef3a969227fdde2",
+            "status": "verified",
+            "method": "complete_immutable_object_download_SHA256"
+          },
+          {
+            "path_in_repo": "releases/2026-12-12-venomics-source-followthrough/qualification/v02/README.md",
+            "bytes": 7651,
+            "expected_bytes": 7651,
+            "sha256": "9073eab0b61ffdafedaf21898e8eb97bd1cc71cdbb8db478f860a517b0034f4e",
+            "expected_sha256": "9073eab0b61ffdafedaf21898e8eb97bd1cc71cdbb8db478f860a517b0034f4e",
+            "status": "verified",
+            "method": "complete_immutable_object_download_SHA256"
+          },
+          {
+            "path_in_repo": "releases/2026-12-12-venomics-source-followthrough/qualification/v02/acquisition-attempts.json",
+            "bytes": 6197,
+            "expected_bytes": 6197,
+            "sha256": "85be188cc32c9bcfdb89c1db5460998a27ca4fa5b5c33e31fa243f25a99ab3e4",
+            "expected_sha256": "85be188cc32c9bcfdb89c1db5460998a27ca4fa5b5c33e31fa243f25a99ab3e4",
+            "status": "verified",
+            "method": "complete_immutable_object_download_SHA256"
+          },
+          {
+            "path_in_repo": "releases/2026-12-12-venomics-source-followthrough/qualification/v02/metadata-projection.json",
+            "bytes": 4625,
+            "expected_bytes": 4625,
+            "sha256": "604a1ae058f5348c1c923723b1434346294066571bb63b47c0c3714375f98784",
+            "expected_sha256": "604a1ae058f5348c1c923723b1434346294066571bb63b47c0c3714375f98784",
+            "status": "verified",
+            "method": "complete_immutable_object_download_SHA256"
+          },
+          {
+            "path_in_repo": "releases/2026-12-12-venomics-source-followthrough/qualification/v02/qualification.json",
+            "bytes": 9468,
+            "expected_bytes": 9468,
+            "sha256": "dbd77136c23df7413cf44edf02980abbc5ed356d38ac3e32abc3d0589e4a0e5c",
+            "expected_sha256": "dbd77136c23df7413cf44edf02980abbc5ed356d38ac3e32abc3d0589e4a0e5c",
+            "status": "verified",
+            "method": "complete_immutable_object_download_SHA256"
+          },
+          {
+            "path_in_repo": "releases/2026-12-12-venomics-source-followthrough/qualification/v02/qualify.py",
+            "bytes": 6918,
+            "expected_bytes": 6918,
+            "sha256": "9c0d3fa547247051fed52fca596ae346f44e987391f87aea5689b4de1bff678e",
+            "expected_sha256": "9c0d3fa547247051fed52fca596ae346f44e987391f87aea5689b4de1bff678e",
+            "status": "verified",
+            "method": "complete_immutable_object_download_SHA256"
+          },
+          {
+            "path_in_repo": "releases/2026-12-12-venomics-source-followthrough/qualification/v02/supplement-followthrough.json",
+            "bytes": 3045,
+            "expected_bytes": 3045,
+            "sha256": "622def1623302b99ebcea50a19a604fee4ead4b13dc7067d87d726c5a1ad2110",
+            "expected_sha256": "622def1623302b99ebcea50a19a604fee4ead4b13dc7067d87d726c5a1ad2110",
+            "status": "verified",
+            "method": "complete_immutable_object_download_SHA256"
+          },
+          {
+            "path_in_repo": "releases/2026-12-12-venomics-source-followthrough/qualification/v02/test_qualify.py",
+            "bytes": 1307,
+            "expected_bytes": 1307,
+            "sha256": "15ce6d075f05b87687dc2d2c31cf25c4db0816300f40c5fdfa8c7b989fddd78e",
+            "expected_sha256": "15ce6d075f05b87687dc2d2c31cf25c4db0816300f40c5fdfa8c7b989fddd78e",
+            "status": "verified",
+            "method": "complete_immutable_object_download_SHA256"
+          },
+          {
+            "path_in_repo": "releases/2026-12-12-venomics-source-followthrough/qualification/t06/README.md",
+            "bytes": 9921,
+            "expected_bytes": 9921,
+            "sha256": "469598cc86fa7f4ab602befa93981e281a303fe643cc9003a32c422ef0e0120f",
+            "expected_sha256": "469598cc86fa7f4ab602befa93981e281a303fe643cc9003a32c422ef0e0120f",
+            "status": "verified",
+            "method": "complete_immutable_object_download_SHA256"
+          },
+          {
+            "path_in_repo": "releases/2026-12-12-venomics-source-followthrough/qualification/t06/acquisition.json",
+            "bytes": 6700,
+            "expected_bytes": 6700,
+            "sha256": "ee7631b03d71cc38248e0dba667197d89c006a5888918dcf4cb4a4c8a9bc2fdb",
+            "expected_sha256": "ee7631b03d71cc38248e0dba667197d89c006a5888918dcf4cb4a4c8a9bc2fdb",
+            "status": "verified",
+            "method": "complete_immutable_object_download_SHA256"
+          },
+          {
+            "path_in_repo": "releases/2026-12-12-venomics-source-followthrough/qualification/t06/qualification.json",
+            "bytes": 54784,
+            "expected_bytes": 54784,
+            "sha256": "7e2c2f6daceb305404ebcd6c12146b9eaa476a7793317ef9ccf87c5e4b2915a4",
+            "expected_sha256": "7e2c2f6daceb305404ebcd6c12146b9eaa476a7793317ef9ccf87c5e4b2915a4",
+            "status": "verified",
+            "method": "complete_immutable_object_download_SHA256"
+          },
+          {
+            "path_in_repo": "releases/2026-12-12-venomics-source-followthrough/qualification/t06/qualify.py",
+            "bytes": 15762,
+            "expected_bytes": 15762,
+            "sha256": "ef675baf4fc4e7911b3cecb0a143484ffcfc2100f0cb56d12d0f5574ec64292b",
+            "expected_sha256": "ef675baf4fc4e7911b3cecb0a143484ffcfc2100f0cb56d12d0f5574ec64292b",
+            "status": "verified",
+            "method": "complete_immutable_object_download_SHA256"
+          },
+          {
+            "path_in_repo": "releases/2026-12-12-venomics-source-followthrough/qualification/t06/source-objects.json",
+            "bytes": 4616,
+            "expected_bytes": 4616,
+            "sha256": "8666c2c37b4acfc744699835ebaee04229e8d14ab7aaeb17e44c370b0d4f27ad",
+            "expected_sha256": "8666c2c37b4acfc744699835ebaee04229e8d14ab7aaeb17e44c370b0d4f27ad",
+            "status": "verified",
+            "method": "complete_immutable_object_download_SHA256"
+          },
+          {
+            "path_in_repo": "releases/2026-12-12-venomics-source-followthrough/qualification/reviews/v02-v01-independent.md",
+            "bytes": 6011,
+            "expected_bytes": 6011,
+            "sha256": "ad4df0c01af7a4701ba8bb3a1f7ef17ba433c7f8cb954b5655139d851419a567",
+            "expected_sha256": "ad4df0c01af7a4701ba8bb3a1f7ef17ba433c7f8cb954b5655139d851419a567",
+            "status": "verified",
+            "method": "complete_immutable_object_download_SHA256"
+          },
+          {
+            "path_in_repo": "releases/2026-12-12-venomics-source-followthrough/qualification/reviews/v02-v01-independent.json",
+            "bytes": 12471,
+            "expected_bytes": 12471,
+            "sha256": "7c740cfbbde04ee6b2d66de4caeecc82bf21ffc386305230837444193658c77e",
+            "expected_sha256": "7c740cfbbde04ee6b2d66de4caeecc82bf21ffc386305230837444193658c77e",
+            "status": "verified",
+            "method": "complete_immutable_object_download_SHA256"
+          },
+          {
+            "path_in_repo": "releases/2026-12-12-venomics-source-followthrough/qualification/reviews/t06-independent.md",
+            "bytes": 6611,
+            "expected_bytes": 6611,
+            "sha256": "19f8dd1e8bae55f7237db1350b8c741cc8e68812fd24f236b424f58a105eb87b",
+            "expected_sha256": "19f8dd1e8bae55f7237db1350b8c741cc8e68812fd24f236b424f58a105eb87b",
+            "status": "verified",
+            "method": "complete_immutable_object_download_SHA256"
+          },
+          {
+            "path_in_repo": "releases/2026-12-12-venomics-source-followthrough/qualification/reviews/t06-independent.json",
+            "bytes": 12238,
+            "expected_bytes": 12238,
+            "sha256": "9f8a561346b31fd659d820f3f47cae583a7f6ee185e5f8eea7d2b6a319465045",
+            "expected_sha256": "9f8a561346b31fd659d820f3f47cae583a7f6ee185e5f8eea7d2b6a319465045",
+            "status": "verified",
+            "method": "complete_immutable_object_download_SHA256"
+          },
+          {
+            "path_in_repo": "releases/2026-12-12-venomics-source-followthrough/NOTICE.md",
+            "bytes": 2337,
+            "expected_bytes": 2337,
+            "sha256": "32018f75b9b5f26b71e75a7cb55201262f4222d7e63aef8f306c3912e8664afc",
+            "expected_sha256": "32018f75b9b5f26b71e75a7cb55201262f4222d7e63aef8f306c3912e8664afc",
+            "status": "verified",
+            "method": "complete_immutable_object_download_SHA256"
+          },
+          {
+            "path_in_repo": "releases/2026-12-12-venomics-source-followthrough/dataset-card.md",
+            "bytes": 2140,
+            "expected_bytes": 2140,
+            "sha256": "0ca64473c09aa523d8207aacf91689187b777c5b934e288c6b5e786a0919f5e6",
+            "expected_sha256": "0ca64473c09aa523d8207aacf91689187b777c5b934e288c6b5e786a0919f5e6",
+            "status": "verified",
+            "method": "complete_immutable_object_download_SHA256"
+          },
+          {
+            "path_in_repo": "releases/2026-12-12-venomics-source-followthrough/manifest.json",
+            "bytes": 19509,
+            "expected_bytes": 19509,
+            "sha256": "7afcf4e51ff4f2591a49dcb07b459298752ddef82379b7586b33149c58818f16",
+            "expected_sha256": "7afcf4e51ff4f2591a49dcb07b459298752ddef82379b7586b33149c58818f16",
+            "status": "verified",
+            "method": "complete_immutable_object_download_SHA256"
+          },
+          {
+            "path_in_repo": "releases/2026-12-12-venomics-source-followthrough/provenance.json",
+            "bytes": 6686,
+            "expected_bytes": 6686,
+            "sha256": "6b4d80dd697d4eca920d104fb0290531f6840c348c26fa3adff6500233f6db26",
+            "expected_sha256": "6b4d80dd697d4eca920d104fb0290531f6840c348c26fa3adff6500233f6db26",
+            "status": "verified",
+            "method": "complete_immutable_object_download_SHA256"
+          }
+        ],
+        "upload_attempted": false
+      }
+    },
+    "publication_independent": {
+      "sha256": "4d943dcb6b5f1ed267449c24274eafdd10f8dbbcddcf40c271e2e957a2b5c65e",
+      "receipt": {
+        "schema_version": 1,
+        "review_id": "pr219-publication-independent-receiving",
+        "observed_at_utc": "2026-12-12T02:21:04.646711+00:00",
+        "status": "accepted_exact_source_publication_and_engineering_transfer",
+        "workflow": {
+          "id": 48916665574,
+          "html_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48916665574",
+          "head_sha": "51d9249943a6aa2b147dfb59b64cbffe029e3177",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "created_at": "2026-12-12T02:02:21Z",
+          "updated_at": "2026-12-12T02:15:00Z"
+        },
+        "artifact": {
+          "id": 16592315673,
+          "name": "hf-experiment-pipeline-51d9249943a6aa2b147dfb59b64cbffe029e3177-48916665574",
+          "bytes": 129790,
+          "sha256": "c73e95736fa21d24b77ada7237be917baaeeba05e768c85a988eff9278845af6",
+          "provider_digest_matches": true,
+          "members": 26,
+          "crc_paths_duplicates_and_symlinks": "passed",
+          "all_extracted_bytes_equal_original_archive": true
+        },
+        "source_release": {
+          "id": "2026-12-12-venomics-source-followthrough",
+          "status": "published_verified",
+          "source_revision": "51d9249943a6aa2b147dfb59b64cbffe029e3177",
+          "hub_revision": "15d5505fe18e0e6eb47f3c01e975196103b6427f",
+          "manifest_sha256": "7afcf4e51ff4f2591a49dcb07b459298752ddef82379b7586b33149c58818f16",
+          "declared_objects": 25,
+          "verified_objects": 27,
+          "total_verified_bytes": 23422398,
+          "originals": 3,
+          "original_bytes": 23202946,
+          "metadata_objects": 22,
+          "generated_manifest_and_provenance": 2,
+          "source_fetches": "All three original objects fetched and verified on first attempt; only these newly created cache files removed after verification.",
+          "hosted_verification_methods": {
+            "lfs_sha256": 3,
+            "download_sha256": 24
+          },
+          "independent_full_byte_readback": {
+            "receipt_path": "/workspace/scratch/18b18f1a523c/receiving-evidence/pr219-hub-full-readback.json",
+            "receipt_sha256": "b2605faf7a79cbb902cd78a11940b9444349538695f663622174f9ff2afed5c2",
+            "verified_objects": 27,
+            "all_rows_exactly_match_hosted_receipt_and_source_manifest": true,
+            "generated_provenance_sha256": "6b4d80dd697d4eca920d104fb0290531f6840c348c26fa3adff6500233f6db26",
+            "provenance_independently_reconstructed_from_exact_source_and_manifest": true,
+            "review_scope": "Integrator performed all27 complete immutable downloads; this independent reviewer checked every retained readback row against original hosted receipts and exact source expectations, without repeating those downloads."
+          },
+          "final_input_inventory_status": "remote_verified",
+          "inventory_remote_rows": 26,
+          "inventory_row_count_explanation": "inspect_input reports25 declared objects plus manifest; existing_provenance separately verifies the27th object. The publication and full-byte readback receipts both contain all27.",
+          "missing_paths_explanation": "The publication receipt retains its27 pre-upload missing paths; final verified rows and inventory demonstrate completed upload. They are not27 missing objects after publication.",
+          "consumer_stages": []
+        },
+        "historical_reconciliation": {
+          "registered_input_releases": 39,
+          "input_publication_status_counts": {
+            "already_published_verified": 31,
+            "remote_verified": 7,
+            "published_verified": 1
+          },
+          "final_inventory_remote_verified_releases": 39,
+          "previous_output_bundles_received": 28,
+          "previous_output_source_revisions_all_differ_from_current": true,
+          "interpretation": "Existing input releases and historical engineering bundles were verified/reused, not presented as new biological analyses."
+        },
+        "current_output_bundle": {
+          "status": "published_verified",
+          "hub_revision": "07ede99e6b08db6bb85fa90d5dfba24ef1e70f32",
+          "analysis_id": "2b5156557759b20e6770551fe0d66a5435d87fcecce9bc3952e7695a390d341c",
+          "verified_objects": 20,
+          "all_object_hashes_and_sizes_match_archived_output_bytes": true,
+          "central_record_validation": "passed",
+          "execution_status": "partial",
+          "registered_cells": 166,
+          "counts": {
+            "passed": 2,
+            "held": 164,
+            "failed": 0
+          },
+          "passed_cells": [
+            {
+              "stage": "CatalogueAudit",
+              "adapter": "catalogue-metadata-audit",
+              "scope": "reference",
+              "status": "passed"
+            },
+            {
+              "stage": "T07Receiving",
+              "adapter": "t07-synthetic-native-receiving",
+              "scope": "engineering",
+              "status": "passed"
+            }
+          ],
+          "held_by_stage": {
+            "E0": 1,
+            "T06Design": 150,
+            "V01Extraction": 3,
+            "E2": 1,
+            "V02Linkage": 1,
+            "E3": 2,
+            "E4": 1,
+            "E6": 1,
+            "E5": 4
+          },
+          "scientific_admission": false,
+          "scientific_status": "not_assessed",
+          "publisher_outcome": "complete",
+          "publisher_completion_eligible": true,
+          "status_interpretation": "The wider registered pipeline is partial: two reference/engineering receiver cells passed and164 scientific cells remain held. Publisher complete/completion_eligible reflects a fully transferred failure-free evidence bundle, not completion of166 scientific analyses. Held conditions include unimplemented/not-allowlisted generic adapters, prospective protocol/admission conditions, unresolved cohort/design/source conditions and unreceived consumer snapshots across multiple tracks; they are not all venomics or solely missing-source holds.",
+          "publication_order": "The prospective run/interpretation records say not_published because they precede transfer; the separate final output-publication receipt records published_verified."
+        },
+        "limitations": [
+          "The bounded source package is published and all27 objects are verified; wider scientific tracks and164 held cells remain unresolved.",
+          "This independent review reconciles the integrator full-byte readback and hosted observations; it does not claim a second complete remote download of every object.",
+          "Successful transfer, metadata audit and synthetic receiving do not establish new biological effects, scientific admission or clinical validity.",
+          "No repository edits, workflow reruns, new source execution or external mutations were performed."
+        ],
+        "evidence": [
+          {
+            "path": "extracted/receipts/input-publication.json",
+            "bytes": 78298,
+            "sha256": "f62942eff069c0608607ee28b720dd677609f439ba403a09f4c329bd2c022480"
+          },
+          {
+            "path": "extracted/receipts/inventory.json",
+            "bytes": 504369,
+            "sha256": "84065822504f3a5dc5df03e34b47e87fd615989469303a9d624f69cfab7b2a6d"
+          },
+          {
+            "path": "extracted/receipts/output-publication.json",
+            "bytes": 10182,
+            "sha256": "b22c7cbd8df40c44ba5bcce21cb04b28bcbbfa64f5f90b2a20a586b143cd6ad0"
+          },
+          {
+            "path": "extracted/output/receipt.json",
+            "bytes": 322,
+            "sha256": "3c9ae4c9c87fb22a86b5963195dbac5edb12c4f5308996bf1484613513b570d2"
+          },
+          {
+            "path": "extracted/output/result.json",
+            "bytes": 139671,
+            "sha256": "6de0b096208514601cb152bbd3ba326314014a2a5ec83622f6880984a6e16f87"
+          },
+          {
+            "path": "extracted/output/run.json",
+            "bytes": 6685,
+            "sha256": "0aae38acd547382cd12f2793bf13d2c1cca839a93e48ce02b08331d2b9dbeac8"
+          },
+          {
+            "path": "extracted/output/output-manifest.json",
+            "bytes": 4190,
+            "sha256": "b18673cf2d45386ab2241c71a54f80a9c8da78a0239acb13fa35f00efb3f17ad"
+          },
+          {
+            "path": "extracted/output/central-validation.json",
+            "bytes": 416,
+            "sha256": "f8c4fa1982bb6f80ea2d212a2497c6f48218f36b1991eda320b92ff68d1dba9e"
+          }
+        ]
+      }
+    }
+  },
+  "actual_receiving_url": "https://github.com/edithatogo/rare-venomics/pull/219",
+  "interpretation": "Prior bounded source package is received; all scientific holds remain. This uses actual independently received original artifacts, not merge status alone."
+}

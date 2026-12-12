@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "observed_date": "2026-12-11",
+  "integrating_base": "6074b9fb3fa28931b7521069782aab98ae49dde1",
+  "local_status": "not_full_strict_qualified",
+  "checks_completed": [
+    "All 60 acquired original objects and all repository release metadata pass actual whole-file local publisher.prepare; new manifests and registrations match.",
+    "Local links, JSON, work-package ownership and 69 milestones pass.",
+    "Exact strict Python lint, formatting, typing, workflow lint and source-secret scan pass.",
+    "Actual independent OpenGrep1.33.1 scan has two reviewed unchanged Git-identity SHA1 findings and zero analysis errors; complete finding and exact-source pins refreshed from observed output.",
+    "Historical notice payloads, manifest and provenance pass immutable pipeline.inspect_input at c6087dabbe1b82aa214d73f6dab1fb4985c90521 before registering read-only reuse.",
+    "All12 Markdown files flagged by hosted universal health now pass actual markdownlint-cli2 0.23.2 / markdownlint0.41.1; affected notice and registry pins refreshed and actual publisher.prepare repeated."
+  ],
+  "preserved_failures": [
+    "Initial and post-change full strict attempts retained. Rust/Cargo coverage/advisory tools and the isolated native history/privacy hook are unavailable locally.",
+    "The first candidate required operational publisher-pin and allowlist-order repairs; these are applied, with historical baseline pins unchanged.",
+    "Standalone publisher suite now has 14 fixture-setup errors: git clone --no-hardlinks cannot copy missing promisor objects from this partial scratch checkout. That is not a passing suite. Full-history hosted checkout must run the complete suite."
+  ],
+  "receiving_boundary": "API staging is not delivery. Required exact current-base installed-hook replay, complete hosted checks, protected merge, receiving-main strict and immutable HF publication verification remain necessary.",
+  "scientific_fits_executed": false,
+  "hf_publication_observed": false,
+  "advisory_observation": {
+    "run_id": 48645744534,
+    "job_id": 149507279127,
+    "workflow": "FAIR software advisory assessment",
+    "status": "failure",
+    "scope": "Existing whole-repository external advisory reports3/5: repository, licence and citation present; no package-registry or checklist badge. Not a source-acquisition or required branch gate; no false badges or unrelated registration added."
+  }
+}

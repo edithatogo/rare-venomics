@@ -1,0 +1,651 @@
+{
+  "schema_version": 2,
+  "workflow_id": "rare-venomics-agentic-panel-v2",
+  "review_id": "pr194-current-evidence-integration-2026-12-10",
+  "reviewed_on": "2026-12-10",
+  "timezone": "Australia/Brisbane",
+  "candidate_revision": {
+    "base": "c61f5d8684912f8171c34d9f56336f117dab5284",
+    "base_tree": "29435f388cd576370b8576a0023f8756140fe09f",
+    "author_parent": "6d6fc68945258e43ddc99c47fba0db1905c4d78d",
+    "snapshot_sha256": "80a2ddd08e57298d622c745d8e34241c304a3ec50317613dee633a6c717401b5",
+    "payload_files": 36,
+    "definition": "Exact public payload overlay on accepted main c61. Existing root checkout is on the older author parent; four accepted PR193 paths are inherited from c61, never proposed as reversions. This new review pair is excluded from its own identity list."
+  },
+  "base_revision": "c61f5d8684912f8171c34d9f56336f117dab5284",
+  "scope": "Current source preservation, public aggregate QC/adjudication/design receiving and six active-track summaries. No private assay/event rows, signal matrices or source/covariate joins inspected by this integration reviewer.",
+  "execution_mode": "One actual integration reviewer context. capability_audit read the frozen public files, compared exact current-base source identities, checked public receipt chains/registry/graph invariants and identified one stale global Wave6 sentence. Root corrected that sentence; the corrected bytes are bound here. Existing private assay and design reviews are received at their actual contexts and cutoffs, not replayed or counted as new votes. No root files were edited during this review; no new tests, source transfers or inference were executed.",
+  "reviewers": [
+    {
+      "id": "capability_audit",
+      "agent_context": "/root/capability_audit",
+      "role_ids": [
+        "R05",
+        "R06"
+      ],
+      "independent_of_latest_root_edit_batch": true,
+      "prior_authorship": "Authored earlier source/dependency composites and the retained Wave6 receiving record; those are disclosed as prior authored/received evidence, not newly independent review of self."
+    }
+  ],
+  "received_reviews": [
+    {
+      "agent_context": "/root/design_review",
+      "role_ids": [
+        "R03",
+        "R05"
+      ],
+      "record": {
+        "path": "research/qualification/selected40-component-assay-adjudication-addendum-v2-2026-12-10.json",
+        "size_bytes": 15927,
+        "sha256": "14417864b5a450aa49fc433513c98567774a6a1fe76854b7675dc89b34209d25",
+        "git_blob": "ce3e7e660b05a2107a40d031ca525ae1edacf81c"
+      },
+      "scope": "Actual control-informed assay-only addendum by the same independent assay reviewer; explicitly not fully blinded and not a second panel."
+    },
+    {
+      "agent_context": "/root/design_review",
+      "role_ids": [
+        "R04",
+        "R05"
+      ],
+      "record": {
+        "path": "research/qualification/selected40-post-qc-design-independent-review-v2-2026-12-10.json",
+        "size_bytes": 12766,
+        "sha256": "98373532e3ff43a3a7e46bb99f4c04cf207ca35beb181e425f8790eeef9cd6d6",
+        "git_blob": "d5ca83c97bf890d1d051f2b3e010dae3c9c0d461"
+      },
+      "scope": "Actual independent reconstruction after assay decisions were frozen; same real reviewer context, separate from root design execution."
+    }
+  ],
+  "producer_contexts": [
+    {
+      "agent_context": "/root",
+      "scope": "Latest reconciliation author and actual post-QC design executor."
+    },
+    {
+      "agent_context": "/root/reconcile_audit",
+      "scope": "Actual private component/staining exports and expanded eAtlas acquisition; public aggregates are received here without inspecting the private packets."
+    }
+  ],
+  "exact_files": [
+    {
+      "path": "conductor/dependencies.json",
+      "size_bytes": 52237,
+      "sha256": "fbfe41bf8d27ad0c6786d2a852e5810dee105ea83953147aa016eaad526e2e14",
+      "git_blob": "de51c6b65ca74dbd03aaabc4e65c4f9c56f978c3"
+    },
+    {
+      "path": "conductor/tracks/t01-sources/index.md",
+      "size_bytes": 4392,
+      "sha256": "580522020ffa4e982d025653190117bf0ceec484539c11733aa7fcdb07b01601",
+      "git_blob": "87545d14daaf9f4cb227b194ed6854f27fddd7fb"
+    },
+    {
+      "path": "conductor/tracks/t01-sources/plan.md",
+      "size_bytes": 46732,
+      "sha256": "870c88e4032b00126a667897374e25cfed385945cb1c2e366ddaf046e4fd74eb",
+      "git_blob": "35e84a703c7ba5a4afd0ff79d701ac8b7d195977"
+    },
+    {
+      "path": "conductor/tracks/t07-backend-qualification/index.md",
+      "size_bytes": 1347,
+      "sha256": "9010f9d0b2d6402237fd0a0b75bd56796c869feeb89db75a458f16d47a25e39a",
+      "git_blob": "6297e981af0189fce1be91b5b6fc92ef8bf8208d"
+    },
+    {
+      "path": "conductor/tracks/t07-backend-qualification/plan.md",
+      "size_bytes": 63739,
+      "sha256": "aef3e955087c6e52cd295ffc469234a9edcc9b2ff4ab69c3258bff4a6436d047",
+      "git_blob": "a00dcaaac1e2a73f232fc4d4eb204a4faf37e98a"
+    },
+    {
+      "path": "conductor/tracks/v01-toxinology/acquisition.md",
+      "size_bytes": 24898,
+      "sha256": "50f88850d04e183442123a468ddbd1ae91608d08681c81ae01b1f3a79bc64767",
+      "git_blob": "1f51e80b1b3c4f0da28abf55ab293597c25f08fc"
+    },
+    {
+      "path": "conductor/tracks/v01-toxinology/index.md",
+      "size_bytes": 1592,
+      "sha256": "41597480df87be06abcf2de4542ff9f329580289e0921b7b18e59a5ae4c7a3c3",
+      "git_blob": "29cdc80de24514f0df60ede4c32e9980c8af0541"
+    },
+    {
+      "path": "research/experiments/pipeline.json",
+      "size_bytes": 25221,
+      "sha256": "1b8f53c4fed920eb95ccc150be1c8dc296a7d451fe9859472d92254383fe2053",
+      "git_blob": "8319b76d62cce9a060f295d0738c442ecbbed964"
+    },
+    {
+      "path": "research/experiments/source-dispositions.json",
+      "size_bytes": 72819,
+      "sha256": "658bbab2dbd7f4ccf78bb1254ea13e04aed690ef5eecd588b8332f047d6ebed5",
+      "git_blob": "d6397b9c0ba2461af213af0dc61a733faa10420d"
+    },
+    {
+      "path": "research/qualification/methylation-originals-wave5-receiving-2026-12-10.json",
+      "size_bytes": 6614,
+      "sha256": "4ba722b1d349e62ae9f6b684794de5adffc6f3802b49886d23710868e637e8e4",
+      "git_blob": "c4adf490fcf3348c9454f1ae51564c5683a773b9"
+    },
+    {
+      "path": "research/qualification/pr189-main-receiving-2026-12-10.json",
+      "size_bytes": 9368,
+      "sha256": "d9b003c0e55ed75226be3a6979c5449b23b17c7ac533b9839cc7373c3d09b608",
+      "git_blob": "531a235055cd57ca120e8722b39b944439d54878"
+    },
+    {
+      "path": "research/qualification/pr190-exact-candidate-binding-2026-12-10.json",
+      "size_bytes": 5262,
+      "sha256": "0e3bdab3fd73c2108eb42e42e3e5e7cda88cef1cfe823372010bef58098ffd96",
+      "git_blob": "31e492129d1eb7b0c785ba90950bfcd7de3af233"
+    },
+    {
+      "path": "research/qualification/pr190-hosted-qualification-2026-12-10.json",
+      "size_bytes": 6990,
+      "sha256": "908d101d526ee3da4fba2e5b46b8b2fa5317e8deac2c5e05f190ec7556d125be",
+      "git_blob": "ff187cc69b439a8a25c362ed16abf041d134bac7"
+    },
+    {
+      "path": "research/qualification/pr191-main-receiving-2026-12-10.json",
+      "size_bytes": 7350,
+      "sha256": "f7e8164bed56cdee94ede8cac6bbbd9eaf9e3b5c5f2a6812a322e4e13c897a4c",
+      "git_blob": "95fa8105094ff90644e8a3ef2874f7b6fa3217a2"
+    },
+    {
+      "path": "research/qualification/pr192-wave6-main-receiving-2026-12-10.json",
+      "size_bytes": 15578,
+      "sha256": "7250c9ffb33f51c9e08935cee8d6c870dd2045cbeea1873f9e7b5ebe36e8e35c",
+      "git_blob": "819d5f57e9e75efc6594968bb627957dd641edeb"
+    },
+    {
+      "path": "research/qualification/pr192-wave6-main-receiving-2026-12-10.md",
+      "size_bytes": 5152,
+      "sha256": "6bb7b538b9986ac58729c44ca238d936378b2830b5c5c6add8c9cfb2c550b7fe",
+      "git_blob": "7df25bd619f0718e537e14220f1c13847497cf1a"
+    },
+    {
+      "path": "research/qualification/pr194-wave6-canonicalization-agentic-review-v2-2026-12-10.json",
+      "size_bytes": 38035,
+      "sha256": "ab571734cdf01a3a0ee7a755567841456ed9ddce0a17ec4c7dd73b501bd6d311",
+      "git_blob": "733618eacad246384fb332a5b22f16ab30a07218"
+    },
+    {
+      "path": "research/qualification/pr194-wave6-canonicalization-agentic-review-v2-2026-12-10.md",
+      "size_bytes": 6704,
+      "sha256": "012efb5e88cce2f25dd5cb6cd241577f8bcfade4fefab081645d02350482bf0e",
+      "git_blob": "3a519dcf62e87ec6edd95ea75897985f92e9ab47"
+    },
+    {
+      "path": "research/qualification/selected-qc-2026-12-10-control-components-aggregate.json",
+      "size_bytes": 3375,
+      "sha256": "ff5e996b0f7f825a692726498c9f58c53026dabba769ddf19219161c2a8bca4e",
+      "git_blob": "0dcddb2bf4d0c25a07349605ae1097c2b767688a"
+    },
+    {
+      "path": "research/qualification/selected-qc-2026-12-10-raw-staining-aggregate.json",
+      "size_bytes": 2648,
+      "sha256": "4e6ec0cac7188470c7ca35f74c460a711f5badaeffa00694ca2ff0b0ee0cd05b",
+      "git_blob": "85e6dd7b5a598c6c0f4ac39e3e26363478bb9644"
+    },
+    {
+      "path": "research/qualification/selected40-component-assay-adjudication-addendum-v2-2026-12-10.json",
+      "size_bytes": 15927,
+      "sha256": "14417864b5a450aa49fc433513c98567774a6a1fe76854b7675dc89b34209d25",
+      "git_blob": "ce3e7e660b05a2107a40d031ca525ae1edacf81c"
+    },
+    {
+      "path": "research/qualification/selected40-component-assay-adjudication-addendum-v2-2026-12-10.md",
+      "size_bytes": 5606,
+      "sha256": "9094cab4bcb3f1bb3577c22fe68936ac72b3a8b3f7a6fc392a091ff9bc19b5ed",
+      "git_blob": "a060d20e1163967d40c6d5f565582c9128268e7c"
+    },
+    {
+      "path": "research/qualification/selected40-initial-assay-adjudication-v2-2026-12-10.json",
+      "size_bytes": 17041,
+      "sha256": "7806265036aeede497a9ecd5f1433af87f6f5e7ab673afa4f4e0267a58aae2b0",
+      "git_blob": "da23ebe2546aa930f8ff04357f20ca9ef07a7fcd"
+    },
+    {
+      "path": "research/qualification/selected40-initial-assay-adjudication-v2-2026-12-10.md",
+      "size_bytes": 5782,
+      "sha256": "945e9296df83735a9beb7a659ef3484a3a9f480008ba31422df0da771492f216",
+      "git_blob": "39d9b791c1b9fbc28268b1a37d34a3abce55feb2"
+    },
+    {
+      "path": "research/qualification/selected40-post-qc-design-independent-review-v2-2026-12-10.json",
+      "size_bytes": 12766,
+      "sha256": "98373532e3ff43a3a7e46bb99f4c04cf207ca35beb181e425f8790eeef9cd6d6",
+      "git_blob": "d5ca83c97bf890d1d051f2b3e010dae3c9c0d461"
+    },
+    {
+      "path": "research/qualification/selected40-post-qc-design-independent-review-v2-2026-12-10.md",
+      "size_bytes": 4637,
+      "sha256": "f1b16fed8c38f92d2a9516ebd048ce140a4bbf24dfe7772af12dad2a13870338",
+      "git_blob": "35954006cf02248758b765ed4f7f932af5e0f437"
+    },
+    {
+      "path": "research/qualification/source-registration-integration-agentic-review-v2-2026-12-10.json",
+      "size_bytes": 22072,
+      "sha256": "e5cb646a243dbd876885dbfb7728d32bdc5663af689482da0b972975db4a5db7",
+      "git_blob": "745f3fbe0301f32da37bb6ca7fd599fc5e97a994"
+    },
+    {
+      "path": "research/qualification/source-registration-integration-agentic-review-v2-2026-12-10.md",
+      "size_bytes": 4745,
+      "sha256": "335d857241d4bbbebcfadfeb9b8f0ac5551d6362238371c4a4af79c8aa9a75e3",
+      "git_blob": "0ecc45b39e83d2ec649e1192d465c69f2070b2db"
+    },
+    {
+      "path": "research/qualification/t01-component-post-qc-design-2026-12-10.json",
+      "size_bytes": 5230,
+      "sha256": "e6f3a6b0cd6b9e3576a3a0fda7d6e6570278b25f18bfe669f1c8f5b4db1319fa",
+      "git_blob": "5272f2796f6a7e3743b6479243abd19c2296f22b"
+    },
+    {
+      "path": "research/qualification/t01-initial-post-qc-design-2026-12-10.json",
+      "size_bytes": 1938,
+      "sha256": "e415b11cad7d8db357e46aa4dbbc2eb6ebc73ba311464eb1f9df2bab68cea17a",
+      "git_blob": "5fec3e9ca82ef37c22f7631f2b71325da71c94e4"
+    },
+    {
+      "path": "research/qualification/t01-selected40-qc-execution-2026-12-10.json",
+      "size_bytes": 3447,
+      "sha256": "7f3615a696002a25b37e476c5d95f3c2aa4fb6e3a70ed6e94a9655de3ffa06c9",
+      "git_blob": "2ae38c64c086e825e1862522582b45c947c5e188"
+    },
+    {
+      "path": "research/qualification/v01-aihw-source-rights-projection-review-2026-12-10.json",
+      "size_bytes": 10983,
+      "sha256": "337b2c81f9a8c8682064ebeb80daaa2313bcd308cf8ce2d9e81c1a2ac145a02a",
+      "git_blob": "665e39e188208791d75ee360562f966f2df2db88"
+    },
+    {
+      "path": "research/qualification/v01-eatlas-expanded-acquisition-aggregate.json",
+      "size_bytes": 3320,
+      "sha256": "9bf8675e143f0d84d9dc8a827ee24a75ff4be2c729564e1e8d7624a8db8b047d",
+      "git_blob": "4e9e34b4f4a72fed3cb031f6e2130f9213f033a3"
+    },
+    {
+      "path": "research/releases/2026-12-10-v01-aihw-animals/NOTICE.md",
+      "size_bytes": 3612,
+      "sha256": "2c5073541a38fcb9d958437b1399fbdb8a8b268a90c8d090c6f0c2652f2e67f5",
+      "git_blob": "8e335af942329f3532cfb28ae56327b957becb0c"
+    },
+    {
+      "path": "research/releases/2026-12-10-v01-aihw-animals/aihw-animals-2021-22-aggregate-cells.csv",
+      "size_bytes": 46195,
+      "sha256": "65e5d6a91dd70324223b734247a98312a46554a348d69df8806a22be19a8b349",
+      "git_blob": "26676fd3e4b422e2d41347decc57df75f654696f"
+    },
+    {
+      "path": "research/releases/2026-12-10-v01-aihw-animals/manifest.json",
+      "size_bytes": 1788,
+      "sha256": "8203600f3149cb6f98694e80304c13c2d8776f70e4c6c3f672a312a48a7d7c0d",
+      "git_blob": "24b8957c93f4042031fccfab8012b7dc30519fdd"
+    }
+  ],
+  "snapshot_hash_definition": "SHA256 of UTF-8 JSON serialization of exact_files with sorted keys and compact separators.",
+  "accepted_main_inheritance": {
+    "sha": "c61f5d8684912f8171c34d9f56336f117dab5284",
+    "tree": "29435f388cd576370b8576a0023f8756140fe09f",
+    "parents": [
+      "be722d5e4e6ead79a0169af1bccd9f1f9e9de180",
+      "7ae3ecc81c626ff5a2cc4b0538f2448914fa60b6"
+    ],
+    "files": [
+      {
+        "path": "research/qualification/wave7-url-prerequisite-2026-12-10.json",
+        "blob": "6ceeaefaa6ebf30d2a01e85ac3b45ecbe66d4590",
+        "status": "added"
+      },
+      {
+        "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+        "blob": "f865e430a9d2201458f8e9d1e4f978db4d58ed6b",
+        "status": "modified"
+      },
+      {
+        "path": "tools/hf-release/publisher.py",
+        "blob": "87a98ab7d0baa063ad8188f7c80c790b689d13e9",
+        "status": "modified"
+      },
+      {
+        "path": "tools/hf-release/tests/test_publisher.py",
+        "blob": "d015faa32ddd655a770ed22f1e67d3e3f570706c",
+        "status": "modified"
+      }
+    ]
+  },
+  "ownership": {
+    "pr195": {
+      "url": "https://github.com/edithatogo/rare-venomics/pull/195",
+      "head": "3b49a2438aa125b59b5e3574d750804743d031c5",
+      "base": "c61f5d8684912f8171c34d9f56336f117dab5284",
+      "state": "open",
+      "merged": false,
+      "draft": true,
+      "files": [
+        "research/qualification/t07-private-m-receiver-2026-12-10.json",
+        "research/qualification/t07-private-m-receiver-2026-12-10.md",
+        "research/qualification/t07-private-m-receiver-2026-12-10/independent-source-review.md",
+        "research/qualification/t07-private-m-receiver-2026-12-10/native-source-hashes.tsv",
+        "research/qualification/t07-private-m-receiver-2026-12-10/native-summary.tsv",
+        "research/qualification/t07-private-m-receiver-2026-12-10/native-tests.log",
+        "scripts/cohort_m_receive.py",
+        "scripts/native_named_consumer.R",
+        "scripts/post_qc_design.py",
+        "scripts/tests/test_cohort_m_receive.py",
+        "scripts/tests/test_native_named_consumer.R",
+        "scripts/tests/test_post_qc_design.py"
+      ]
+    },
+    "pr196": {
+      "url": "https://github.com/edithatogo/rare-venomics/pull/196",
+      "head": "b7577681fb95c304262bd8bf7f2508706bf03429",
+      "base": "be722d5e4e6ead79a0169af1bccd9f1f9e9de180",
+      "state": "closed",
+      "merged": false,
+      "draft": true
+    },
+    "payload_overlap_with_pr195": [],
+    "interpretation": "PR195 is the sole open M implementation path; PR196 is closed without merge. Current PR195 adds its own qualification files, so this review does not claim current whole-PR identity between195 and196. The reported earlier duplicate closure does not create another implementation path. If195 merges first, inherit its disjoint accepted files and receive the exact new candidate/base gates."
+  },
+  "graph_and_source_register": {
+    "milestones": 62,
+    "all_ids_statuses_requires_equal_current_main": true,
+    "registered_releases": 25,
+    "prior24_inputs_exactly_equal_current_main": true,
+    "pipeline_stages_unchanged": true,
+    "original_accession_denominator": 29,
+    "accession_identity_and_order_unchanged": true,
+    "ledger_source_revision": "c61f5d8684912f8171c34d9f56336f117dab5284",
+    "current_publication_receipt": "research/qualification/pr192-wave6-main-receiving-2026-12-10.json",
+    "only_new_release": "2026-12-10-v01-aihw-animals",
+    "aihw_manifest_sha256": "8203600f3149cb6f98694e80304c13c2d8776f70e4c6c3f672a312a48a7d7c0d",
+    "aihw_publication_status": "registered_pending_actual_transfer_and_immutable_receiving",
+    "wave7_registered": false,
+    "expanded_eatlas_public_release_selected": false,
+    "all_source_evidence_paths_and_given_hashes_match": true,
+    "all_scientific_milestone_references_resolve": true
+  },
+  "cohort_receipt_chain": {
+    "parent_qc_receipt_sha256": "717f2be14d6789434913969d270d8828fdaa3fa59a70650f258b93dfc28457d1",
+    "component_manifest_sha256": "c246419cb5625b79d6cb5bdffd4d42a794ac7a50c57de0ffef882451982193e7",
+    "raw_staining_manifest_sha256": "02bc7972ddeb8bdead02c81468120303cf7176759b6bc416ef145037fa26f9d1",
+    "updated_private_adjudication_sha256": "b86587b01bffe44e9a71ba930929679d058bc2d9c46634a453af2d556c22a65a",
+    "actual_post_qc_receipt_sha256": "105f6ced47d41053d0739b3d37d0ec7697a146c5604eaf0a37ac6b04c04193cb",
+    "actual_source_helper_sha256": "c867516c5b13435e9212b4bd5c280c679c8b98439fb0c8fdf8332749ddcfa799",
+    "actual_design_source_revision": "6d6fc68945258e43ddc99c47fba0db1905c4d78d",
+    "public_design_input_hashes_equal_independent_review": true,
+    "public_study_summaries_equal_independent_review": true,
+    "actual_helper_rehashed_from_its_recorded_git_revision": true,
+    "public_record_bindings": [
+      {
+        "path": "research/qualification/selected-qc-2026-12-10-control-components-aggregate.json",
+        "size_bytes": 3375,
+        "sha256": "ff5e996b0f7f825a692726498c9f58c53026dabba769ddf19219161c2a8bca4e",
+        "git_blob": "0dcddb2bf4d0c25a07349605ae1097c2b767688a"
+      },
+      {
+        "path": "research/qualification/selected-qc-2026-12-10-raw-staining-aggregate.json",
+        "size_bytes": 2648,
+        "sha256": "4e6ec0cac7188470c7ca35f74c460a711f5badaeffa00694ca2ff0b0ee0cd05b",
+        "git_blob": "85e6dd7b5a598c6c0f4ac39e3e26363478bb9644"
+      },
+      {
+        "path": "research/qualification/selected40-component-assay-adjudication-addendum-v2-2026-12-10.json",
+        "size_bytes": 15927,
+        "sha256": "14417864b5a450aa49fc433513c98567774a6a1fe76854b7675dc89b34209d25",
+        "git_blob": "ce3e7e660b05a2107a40d031ca525ae1edacf81c"
+      },
+      {
+        "path": "research/qualification/t01-component-post-qc-design-2026-12-10.json",
+        "size_bytes": 5230,
+        "sha256": "e6f3a6b0cd6b9e3576a3a0fda7d6e6570278b25f18bfe669f1c8f5b4db1319fa",
+        "git_blob": "5272f2796f6a7e3743b6479243abd19c2296f22b"
+      },
+      {
+        "path": "research/qualification/selected40-post-qc-design-independent-review-v2-2026-12-10.json",
+        "size_bytes": 12766,
+        "sha256": "98373532e3ff43a3a7e46bb99f4c04cf207ca35beb181e425f8790eeef9cd6d6",
+        "git_blob": "d5ca83c97bf890d1d051f2b3e010dae3c9c0d461"
+      }
+    ]
+  },
+  "actual_assay_decision": {
+    "retained_for_technical_design_review": 40,
+    "held": 0,
+    "excluded": 0,
+    "original_numerical_flags_retained": 17,
+    "unavailable_positive_staining_control_assays": 13,
+    "native_staining_NA_matched_to_original_zero_mean_and_beads_rows": 44,
+    "new_numeric_override_threshold": false,
+    "sample_level_95_percent_M_gate_applied": false,
+    "scope": "Received actual independent qualitative technical adjudication; not all screens unflagged and not scientific/sample admission."
+  },
+  "actual_structural_design": {
+    "execution_exit_code": 0,
+    "primary_ready_studies": 2,
+    "primary_arms": [
+      [
+        11,
+        11
+      ],
+      [
+        9,
+        9
+      ]
+    ],
+    "primary_rank_residual_df": [
+      [
+        7,
+        15
+      ],
+      [
+        6,
+        12
+      ]
+    ],
+    "primary_loo_ready_total": 40,
+    "independent_reconstruction_count": 126,
+    "reconstruction_attribution": "The existing design_review context reconstructed six full and120 leave-one-out matrices. This integration reviewer verified the bound public receipts and equal study summaries, not private matrices.",
+    "sensitivity_limit": "Both Brazilian array-row and row-plus-column models are full-sample ready but each retains one nonestimable leave-one-out configuration among18.",
+    "next_source_binding": "The completed run uses c867516c5b13435e9212b4bd5c280c679c8b98439fb0c8fdf8332749ddcfa799. PR195 changes the helper to the reviewed b9bbad7e63a77db15f498d73ea1cc3ecadfe8b654e2c7c140ec0b40f478d78d9; execute/receive a new design on integrated source with the unchanged frozen decisions before actual M assembly.",
+    "actual_private_m_family_receiving_completed": false
+  },
+  "wave6_receiving": {
+    "record": {
+      "path": "research/qualification/pr192-wave6-main-receiving-2026-12-10.json",
+      "size_bytes": 15578,
+      "sha256": "7250c9ffb33f51c9e08935cee8d6c870dd2045cbeea1873f9e7b5ebe36e8e35c",
+      "git_blob": "819d5f57e9e75efc6594968bb627957dd641edeb"
+    },
+    "source_revision": "be722d5e4e6ead79a0169af1bccd9f1f9e9de180",
+    "publisher_run": 48476135659,
+    "input_inventory_received": 24,
+    "hub_revision": "53d72b8aff5ebf4cb7a3e1b278d4120f304e56a8",
+    "archive_bytes": 5923256320,
+    "canonical_manifest_sha256": "266c1b9cee479f4010768e55cafdbe7a81225ed282afde3ad279b9d67c1398ec",
+    "actual_remote_readback_received": true,
+    "engineering_counts": {
+      "passed": 2,
+      "held": 164,
+      "failed": 0
+    },
+    "scope": "The actual prior be722 publication is independently received. Later code/main movement does not rewrite this historical cutoff."
+  },
+  "expanded_eatlas_receiving": {
+    "record": {
+      "path": "research/qualification/v01-eatlas-expanded-acquisition-aggregate.json",
+      "size_bytes": 3320,
+      "sha256": "9bf8675e143f0d84d9dc8a827ee24a75ff4be2c729564e1e8d7624a8db8b047d",
+      "git_blob": "4e9e34b4f4a72fed3cb031f6e2130f9213f033a3"
+    },
+    "version": "expanded November2018/20181130",
+    "original_archive_bytes": 1391675,
+    "original_archive_sha256": "0e6964eebcf4afe5296ddf1afdff60a7ea314d11065a71a3f51f40a34b469515",
+    "archive_members": 17,
+    "crc_and_unique_member_receiving": "passed",
+    "private_preservation_received": true,
+    "historical2017_workbook_recovered": false,
+    "metadata_declared_records": 1081,
+    "event_record_count_verified": false,
+    "event_rows_or_narratives_processed": false,
+    "public_event_mirror_selected": false,
+    "source_version_comparison_complete": false,
+    "rights_scope": "Retain source attribution, accompanying metadata and privacy conditions. Existing current-use institutional/research-use determinations are received; no new blanket permission gate is introduced."
+  },
+  "historical_evidence_preserved": [
+    {
+      "path": "research/qualification/selected40-initial-assay-adjudication-v2-2026-12-10.json",
+      "size_bytes": 17041,
+      "sha256": "7806265036aeede497a9ecd5f1433af87f6f5e7ab673afa4f4e0267a58aae2b0",
+      "git_blob": "da23ebe2546aa930f8ff04357f20ca9ef07a7fcd"
+    },
+    {
+      "path": "research/qualification/t01-initial-post-qc-design-2026-12-10.json",
+      "size_bytes": 1938,
+      "sha256": "e415b11cad7d8db357e46aa4dbbc2eb6ebc73ba311464eb1f9df2bab68cea17a",
+      "git_blob": "5fec3e9ca82ef37c22f7631f2b71325da71c94e4"
+    },
+    {
+      "path": "research/qualification/source-registration-integration-agentic-review-v2-2026-12-10.json",
+      "size_bytes": 22072,
+      "sha256": "e5cb646a243dbd876885dbfb7728d32bdc5663af689482da0b972975db4a5db7",
+      "git_blob": "745f3fbe0301f32da37bb6ca7fd599fc5e97a994"
+    },
+    {
+      "path": "research/qualification/pr194-wave6-canonicalization-agentic-review-v2-2026-12-10.json",
+      "size_bytes": 38035,
+      "sha256": "ab571734cdf01a3a0ee7a755567841456ed9ddce0a17ec4c7dd73b501bd6d311",
+      "git_blob": "733618eacad246384fb332a5b22f16ab30a07218"
+    }
+  ],
+  "track_review": {
+    "paths": [
+      "conductor/tracks/t01-sources/index.md",
+      "conductor/tracks/t01-sources/plan.md",
+      "conductor/tracks/t07-backend-qualification/index.md",
+      "conductor/tracks/t07-backend-qualification/plan.md",
+      "conductor/tracks/v01-toxinology/acquisition.md",
+      "conductor/tracks/v01-toxinology/index.md"
+    ],
+    "decision": "All six current index/plan/acquisition edits agree with the received public aggregates, retain dated initial history and remaining method/N1 limitations, distinguish expanded2018 acquisition from the unrecovered2017 artifact, and keep AIHW as the only pending new public release."
+  },
+  "checks": [
+    {
+      "name": "actual public hash-chain and summary comparisons",
+      "status": "passed",
+      "performed_by": "capability_audit",
+      "scope": "QC/component/staining/adjudication/design identities, reported counts, source-helper identity and existing initial receipt hashes."
+    },
+    {
+      "name": "graph/ledger/plan parity",
+      "status": "passed",
+      "performed_by": "capability_audit",
+      "scope": "62 unchanged status/require tuples,29 original accession identities/order,25 manifest pins and exact24-input main prefix, unchanged stages and valid ledger milestone/evidence references."
+    },
+    {
+      "name": "new aggregate identifier check",
+      "status": "passed",
+      "performed_by": "capability_audit",
+      "scope": "The nine new public files have no GSM accession, opaque qc-key or array barcode/position patterns; full aggregate text also inspected. No private packets opened."
+    },
+    {
+      "name": "existing configuration and graph parsers",
+      "status": "passed",
+      "performed_by": "root",
+      "evidence": {
+        "path": "verification-evidence/pr194-latest-parser-receipt.json",
+        "sha256": "ba21fa5a9e6de3b668c15b96c32e74e14ca5e7a486669ea8fec06c223eb177ae"
+      },
+      "result": {
+        "status": "passed",
+        "validation": "existing read_config and milestone_snapshot",
+        "registered_inputs": 25,
+        "milestones": 62,
+        "retained_reporting_attempt": "Initial functions completed but diagnostic print used nonexistent Config.inputs and raised AttributeError; print only corrected, no input/code change."
+      }
+    },
+    {
+      "name": "git diff whitespace check",
+      "status": "passed",
+      "performed_by": "capability_audit"
+    }
+  ],
+  "findings": [
+    {
+      "id": "INT194-01",
+      "severity": "blocking_before_correction",
+      "claim_or_check": "Global publication status agrees with the actual Wave6 receiving record.",
+      "observation": "Initial frozen interpretation still described Wave6 and AIHW as pending transfers although its T09 scopes correctly received Wave6.",
+      "resolution": "Root replaced that one sentence:24 throughWave6 received, AIHW alone pending. The corrected dependency bytes are in exact_files.",
+      "status": "resolved",
+      "role_id": "R06"
+    },
+    {
+      "id": "INT194-02",
+      "severity": "observation",
+      "claim_or_check": "Technical retention/design readiness are not scientific admission.",
+      "observation": "40 technical retentions,17 unchanged flags,13 unavailable-positive-control annotations and explicit sensitivity failures are retained; all admission/effect/N1 flags remain false.",
+      "status": "resolved",
+      "role_id": "R05"
+    },
+    {
+      "id": "INT194-03",
+      "severity": "observation",
+      "claim_or_check": "An earlier design receipt cannot qualify the changed M helper.",
+      "observation": "Actual design source c867 is correctly bound and the new integrated-helper invocation remains explicitly required. No actual cohort M receiving is claimed.",
+      "status": "resolved",
+      "role_id": "R05"
+    },
+    {
+      "id": "INT194-04",
+      "severity": "observation",
+      "claim_or_check": "Expanded source acquisition is not recovery of an older artifact or verified clinical rows.",
+      "observation": "The exact2018 archive is received privately; historical2017, event schema/rows and version comparison remain uncompleted, and1081 is metadata-declared.",
+      "status": "resolved",
+      "role_id": "R06"
+    }
+  ],
+  "adversarial_findings": [
+    {
+      "challenge": "Clear flags or claim all assays scientifically admitted from40 technical retentions.",
+      "actual_check": "Compared addendum decisions, unchanged numerical flag distribution, raw-staining limitations and false admission flags in all public records.",
+      "outcome": "Rejected; technical retention only."
+    },
+    {
+      "challenge": "Treat structural rank/LOO readiness as actual full M-family acceptance.",
+      "actual_check": "Bound c867 source and126-review record; checked preserved Brazilian sensitivity failures and explicit need for refreshed integrated-helper receipt/M receiving.",
+      "outcome": "Rejected; actual M-family/method/N1 remain open."
+    },
+    {
+      "challenge": "Revert accepted PR193 files because the author checkout predates currentmain.",
+      "actual_check": "Received exact c61 commit and its four changed blob IDs; excluded those unintegrated author-checkout differences from the36-file intended payload overlay.",
+      "outcome": "Prevented; inherited current-main code must remain exact."
+    },
+    {
+      "challenge": "Publish expanded eAtlas event data or substitute it for historical2017 workbook recovery.",
+      "actual_check": "Compared aggregate source-version/row-processing flags, ledger release selection and current V01 wording.",
+      "outcome": "No public event release or historical recovery claimed."
+    }
+  ],
+  "strongest_alternative_explanation": "The public summaries can be internally consistent while actual per-feature M/design receiving exposes missingness/estimability limits. This integration review therefore receives technical evidence without changing the remaining method/N1/admission scope or treating source preservation as inference.",
+  "attempted_falsification": [
+    "Compared all public parent/child hashes and summary structures; rehashed the actual design helper at its recorded6d revision and all given source-evidence paths.",
+    "Compared current-main IDs/statuses/requires, source accession order, first24 input entries and all25 manifest hashes.",
+    "Checked immutable initial receipt hashes and dated track history; neither initial23/17 decision nor held design was overwritten.",
+    "Read all new aggregate files and six track diffs without opening private cohort or event files.",
+    "Verified exact accepted c61 four-file PR193 inheritance and zero overlap between the intended36 payload paths and current PR19512 paths.",
+    "Identified one factual global-scope mismatch; independently confirmed the owner correction before computing this final snapshot."
+  ],
+  "decision": "Accept the exact36-file current public evidence overlay for root integration onto acceptedc61 under existing fresh exact-current-base installed-hook/provider gates. This is current repo/Conductor/track reconciliation with AIHW as the sole new registered public transfer; no scientific admission or actual M run is claimed.",
+  "decision_impact": "Received actual Wave6 publication, control-informed40-assay technical retention, the independently checked actual structural design and private expanded eAtlas acquisition. Preserved all62 milestone states/edges,29 original accession identities, initial evidence and pending method/N1 boundaries.",
+  "limitations": [
+    "This review binds a payload overlay, not a future commit/merge-ref or its required check results. If another disjoint change merges first, record the actual base/overlay identities and receive fresh required gates.",
+    "Only public aggregate receipts and source/track files were inspected here. Private assays/control values/design matrices/event rows were not opened or reconstructed by this reviewer.",
+    "Existing actual independent reviews are attributed to their one real reviewer context; no additional clinical panel or complete blinding is invented.",
+    "No full code/native test suite or scientific analysis was rerun. Owner parser reporting initially raised AttributeError after successful parser calls; the corrected reporting receipt is retained, with no code/data change.",
+    "Historical source receiving and integration reviews retain their original source/payload cutoffs and are not relabelled as current-head execution."
+  ]
+}

@@ -1,0 +1,381 @@
+{
+  "biological_outcome_analysis_executed": false,
+  "raw_sequences_or_measurement_matrix_exported": false,
+  "received_helpers": {
+    "scripts/lysosomal_workbook_design.py": "8b293d18b1a255bb9094bdcafc12cea9081d16945188878d602a3a3db53ea283",
+    "scripts/lysosomal_workbook_structure.py": "60ac73dc82996aa21ed2e9db371d116760d01cd2792170deddfcab4b43df63da"
+  },
+  "schema_version": 1,
+  "sources": {
+    "mmc5.xlsx": {
+      "sha256": "1d468e4d883ae79a3f5a2f1c325187957c917763844b04ccb4c1d7152cb54d31",
+      "size_bytes": 76278
+    },
+    "mmc6.xlsx": {
+      "sha256": "fc463d72e350927337fb5013fb87733e4460cff8404ba72884d41221f686e530",
+      "size_bytes": 37208
+    },
+    "mmc7.xlsx": {
+      "sha256": "2f8f0946c46b881ab5c06375e508f053b0324f30378acc106cf3e0a727ee1836",
+      "size_bytes": 1540760
+    }
+  },
+  "status": "source_reported_quantitative_table_recovered_with_explicit_conflicts",
+  "table1": {
+    "feature_order_exactly_matches_table2": true,
+    "feature_rows": 152,
+    "sequence_values_exported": false
+  },
+  "table2": {
+    "all_numeric_cells": 3040,
+    "animal_axis": [
+      "ATXF24",
+      "ATXF30",
+      "ATXF31",
+      "ATXO15",
+      "ATXO16"
+    ],
+    "animal_columns_per_block": 5,
+    "exclusive_value_denominators": {
+      "1": 633,
+      "2": 127
+    },
+    "family_feature_counts": {
+      "BPP": 13,
+      "CRISP": 1,
+      "CTL": 55,
+      "HYAL": 1,
+      "KUNITZ": 3,
+      "LAAO": 2,
+      "NGF": 1,
+      "NUC": 1,
+      "PDE": 1,
+      "PLA2": 6,
+      "SVMP_I": 6,
+      "SVMP_II": 8,
+      "SVMP_III": 28,
+      "SVSP": 20,
+      "VEGF": 5,
+      "WAP": 1
+    },
+    "feature_rows": 152,
+    "fractional_value_interpretation": "Retained exactly; no averaging rule inferred.",
+    "measurement_blocks": {
+      "protein_exclusive_spectra": {
+        "finite_nonnegative_cells": 760,
+        "missing_cells": 0,
+        "noninteger_cells": 127
+      },
+      "protein_normalized_total_spectra": {
+        "finite_nonnegative_cells": 760,
+        "missing_cells": 0,
+        "noninteger_cells": 267
+      },
+      "rna_expected_count": {
+        "finite_nonnegative_cells": 760,
+        "missing_cells": 0,
+        "noninteger_cells": 0
+      },
+      "rna_tmm_fpkm": {
+        "finite_nonnegative_cells": 760,
+        "missing_cells": 0,
+        "noninteger_cells": 716
+      }
+    },
+    "positive_exclusive_feature_count": 95,
+    "sheet": "Plan1",
+    "source_value_axis_sha256": "5b56fc77a4b7d57328d93d69f3aa8d1245698d5b82ca5a85cf8840e03f23deb7"
+  },
+  "table3": {
+    "candidate_aliases_resolve_to_table2": true,
+    "candidate_namespace_aliases": [
+      {
+        "candidate_table2_entry": "BATXSVMPI3",
+        "table3_sheet": "BATXPI3"
+      },
+      {
+        "candidate_table2_entry": "BATXSVMPI5",
+        "table3_sheet": "BATXPI5"
+      },
+      {
+        "candidate_table2_entry": "BATXSVMPI6",
+        "table3_sheet": "BATXPI6"
+      },
+      {
+        "candidate_table2_entry": "BATXSVMPII1",
+        "table3_sheet": "BATXPII1"
+      },
+      {
+        "candidate_table2_entry": "BATXSVMPII2",
+        "table3_sheet": "BATXPII2"
+      },
+      {
+        "candidate_table2_entry": "BATXSVMPII3",
+        "table3_sheet": "BATXPII3"
+      },
+      {
+        "candidate_table2_entry": "BATXSVMPII4",
+        "table3_sheet": "BATXPII4"
+      },
+      {
+        "candidate_table2_entry": "BATXSVMPII5",
+        "table3_sheet": "BATXPII5"
+      },
+      {
+        "candidate_table2_entry": "BATXSVMPII7",
+        "table3_sheet": "BATXPII7"
+      },
+      {
+        "candidate_table2_entry": "BATXSVMPIII1",
+        "table3_sheet": "BATXPIII1"
+      },
+      {
+        "candidate_table2_entry": "BATXSVMPIII2",
+        "table3_sheet": "BATXPIII2"
+      },
+      {
+        "candidate_table2_entry": "BATXSVMPIII3",
+        "table3_sheet": "BATXPIII3"
+      },
+      {
+        "candidate_table2_entry": "BATXSVMPIII4",
+        "table3_sheet": "BATXPIII4"
+      },
+      {
+        "candidate_table2_entry": "BATXSVMPIII5",
+        "table3_sheet": "BATXPIII5"
+      },
+      {
+        "candidate_table2_entry": "BATXSVMPIII8",
+        "table3_sheet": "BATXPIII8"
+      },
+      {
+        "candidate_table2_entry": "BATXSVMPIII9",
+        "table3_sheet": "BATXPIII9"
+      },
+      {
+        "candidate_table2_entry": "BATXSVMPIII10",
+        "table3_sheet": "BATXPIII10"
+      },
+      {
+        "candidate_table2_entry": "BATXSVMPIII12",
+        "table3_sheet": "BATXPIII12"
+      },
+      {
+        "candidate_table2_entry": "BATXSVMPIII14",
+        "table3_sheet": "BATXPIII14"
+      },
+      {
+        "candidate_table2_entry": "BATXSVMPIII15",
+        "table3_sheet": "BATXPIII15"
+      },
+      {
+        "candidate_table2_entry": "BATXSVMPIII16",
+        "table3_sheet": "BATXPIII16"
+      },
+      {
+        "candidate_table2_entry": "BATXSVMPIII17",
+        "table3_sheet": "BATXPIII17"
+      },
+      {
+        "candidate_table2_entry": "BATXSVMPIII18",
+        "table3_sheet": "BATXPIII18"
+      },
+      {
+        "candidate_table2_entry": "BATXSVMPIII19",
+        "table3_sheet": "BATXPIII19"
+      },
+      {
+        "candidate_table2_entry": "BATXSVMPIII21",
+        "table3_sheet": "BATXPIII21"
+      },
+      {
+        "candidate_table2_entry": "BATXSVMPIII24",
+        "table3_sheet": "BATXPIII24"
+      },
+      {
+        "candidate_table2_entry": "BATXSVMPIII25",
+        "table3_sheet": "BATXPIII25"
+      },
+      {
+        "candidate_table2_entry": "BATXSVMPIII26",
+        "table3_sheet": "BATXPIII26"
+      },
+      {
+        "candidate_table2_entry": "BATXSVMPIII27",
+        "table3_sheet": "BATXPIII27"
+      },
+      {
+        "candidate_table2_entry": "BATXSVMPIII28",
+        "table3_sheet": "BATXPIII28"
+      }
+    ],
+    "caption_mentions_86_isoforms": true,
+    "caption_mentions_pooling": true,
+    "caption_mentions_representative_spectra": true,
+    "caption_sha256": "2482e886f26877d3948918433565eebe87a8eb77c602c68b9407f33c76589b4a",
+    "distinct_technical_labels": 10,
+    "exact_table2_feature_matches": 64,
+    "feature_sheets": 94,
+    "header_axis_sha256": "e0b04d3ef789c792436860bc04a605fe863af55185de78327c10ef99e7c93b57",
+    "index_agrees_with_sheet_axis": true,
+    "interpretation": "Caption, namespace and probability checks; no independent FDR estimation.",
+    "literal_probability_at_or_below_99_percent": [
+      {
+        "cell": "C546",
+        "probability": "98799999999999999/100000000000000000",
+        "sheet": "BATXCTL9"
+      },
+      {
+        "cell": "C298",
+        "probability": "98799999999999999/100000000000000000",
+        "sheet": "BATXCTL11"
+      },
+      {
+        "cell": "C662",
+        "probability": "98799999999999999/100000000000000000",
+        "sheet": "BATXCTL12"
+      },
+      {
+        "cell": "C679",
+        "probability": "98799999999999999/100000000000000000",
+        "sheet": "BATXCTL13"
+      },
+      {
+        "cell": "C661",
+        "probability": "98799999999999999/100000000000000000",
+        "sheet": "BATXCTL14"
+      },
+      {
+        "cell": "C657",
+        "probability": "98799999999999999/100000000000000000",
+        "sheet": "BATXCTL15"
+      },
+      {
+        "cell": "C693",
+        "probability": "98799999999999999/100000000000000000",
+        "sheet": "BATXCTL16"
+      },
+      {
+        "cell": "C36",
+        "probability": "98799999999999999/100000000000000000",
+        "sheet": "BATXCTL34"
+      },
+      {
+        "cell": "C21",
+        "probability": "98799999999999999/100000000000000000",
+        "sheet": "BATXCTL36"
+      },
+      {
+        "cell": "C46",
+        "probability": "98799999999999999/100000000000000000",
+        "sheet": "BATXCTL37"
+      },
+      {
+        "cell": "C996",
+        "probability": "98799999999999999/100000000000000000",
+        "sheet": "BATXCTL39"
+      },
+      {
+        "cell": "C1584",
+        "probability": "99/100",
+        "sheet": "BATXCTL39"
+      },
+      {
+        "cell": "C766",
+        "probability": "98799999999999999/100000000000000000",
+        "sheet": "BATXCTL40"
+      },
+      {
+        "cell": "C199",
+        "probability": "98799999999999999/100000000000000000",
+        "sheet": "BATXCTL42"
+      },
+      {
+        "cell": "C905",
+        "probability": "98799999999999999/100000000000000000",
+        "sheet": "BATXCTL43"
+      },
+      {
+        "cell": "C1369",
+        "probability": "99/100",
+        "sheet": "BATXCTL43"
+      },
+      {
+        "cell": "C225",
+        "probability": "98799999999999999/100000000000000000",
+        "sheet": "BATXCTL44"
+      },
+      {
+        "cell": "C791",
+        "probability": "98799999999999999/100000000000000000",
+        "sheet": "BATXCTL53"
+      },
+      {
+        "cell": "C1143",
+        "probability": "99/100",
+        "sheet": "BATXCTL53"
+      },
+      {
+        "cell": "C228",
+        "probability": "98799999999999999/100000000000000000",
+        "sheet": "BATXCTL55"
+      },
+      {
+        "cell": "C75",
+        "probability": "98899999999999999/100000000000000000",
+        "sheet": "BATXPDE1"
+      },
+      {
+        "cell": "C227",
+        "probability": "98799999999999999/100000000000000000",
+        "sheet": "BATXPIII17"
+      },
+      {
+        "cell": "C192",
+        "probability": "98799999999999999/100000000000000000",
+        "sheet": "BATXPIII25"
+      },
+      {
+        "cell": "C99",
+        "probability": "98799999999999999/100000000000000000",
+        "sheet": "BATXPIII26"
+      },
+      {
+        "cell": "C87",
+        "probability": "98799999999999999/100000000000000000",
+        "sheet": "BATXPIII27"
+      }
+    ],
+    "peptide_rows": 30608,
+    "probability_histogram_exact_rational": {
+      "199/200": 3,
+      "249/250": 17,
+      "98799999999999999/100000000000000000": 21,
+      "98899999999999999/100000000000000000": 1,
+      "99/100": 3,
+      "99199999999999999/100000000000000000": 2,
+      "99399999999999999/100000000000000000": 2,
+      "997/1000": 30559
+    },
+    "row_count_is_abundance": false,
+    "sample_label_rows": {
+      "F24_Rep_03": 2861,
+      "F24_Rep_04": 2707,
+      "F30_Rep_03": 2514,
+      "F30_Rep_04": 2970,
+      "F31_Rep_03": 3229,
+      "F31_Rep_04": 2459,
+      "O15_Rep_03": 3420,
+      "O15_Rep_04": 3979,
+      "O16_Rep_03": 3806,
+      "O16_Rep_04": 2663
+    },
+    "source_threshold_discrepancy_count": 25,
+    "table2_positive_without_candidate_table3_match": [
+      "BATXSVSP15"
+    ],
+    "table3_candidate_match_without_positive_table2_value": []
+  },
+  "technical_aggregation_reconstructed": false
+}

@@ -7,13 +7,19 @@ import argparse
 import hashlib
 import json
 import re
+import shutil
+import socket
+import ssl
+import stat
 import subprocess
 import sys
 import tempfile
+import time
 from dataclasses import dataclass
+from http.client import IncompleteRead
 from pathlib import Path
 from typing import Any, cast
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 
 import publisher as pub
 from huggingface_hub import HfApi
@@ -23,6 +29,8 @@ from huggingface_hub.hf_api import RepoFile
 Record = dict[str, Any]
 MAX_RECORD = 2 * 1024 * 1024
 MAX_BUNDLE = 64 * 1024 * 1024
+SOURCE_DISK_RESERVE = 2_000_000_000
+SOURCE_FETCH_ATTEMPTS = 3
 TOP_OUTPUTS = {
     "config.json",
     "plan.json",
@@ -55,6 +63,52 @@ def record_http_status(receipt: Record, exc: Exception) -> None:
         status = exc.response.status_code
     if type(status) is int and 100 <= status <= 599:
         receipt["http_status"] = status
+
+
+def transient_source_error(exc: Exception) -> bool:
+    """Only known public-download transport failures can consume a retry."""
+    if isinstance(exc, HTTPError):
+        return exc.code in {429, 500, 502, 503, 504}
+    reason = exc.reason if isinstance(exc, URLError) else exc
+    if isinstance(reason, ssl.SSLError):
+        return False
+    if isinstance(reason, socket.gaierror):
+        return reason.errno == socket.EAI_AGAIN
+    return isinstance(reason, (TimeoutError, ConnectionError, IncompleteRead))
+
+
+def fetch_source(path: Path, obj: pub.ArchiveObject | pub.ExternalObject, receipt: Record) -> bool:
+    """Retry the existing verified downloader; never retry publication or integrity failures."""
+    attempts: list[Record] = []
+    receipt.setdefault("source_fetches", []).append(
+        {"cache_path": obj["cache_path"], "attempts": attempts}
+    )
+    attempt = 1
+    while True:
+        entry: Record = {"attempt": attempt}
+        attempts.append(entry)
+        try:
+            created = pub.fetch_archive(path, obj)
+        except Exception as exc:
+            entry.update(status="failed", failure_type=type(exc).__name__)
+            record_http_status(entry, exc)
+            reason = exc.reason if isinstance(exc, URLError) else exc
+            if reason is not exc:
+                entry["reason_type"] = type(reason).__name__
+            if isinstance(reason, OSError) and type(reason.errno) is int:
+                entry["errno"] = reason.errno
+            retry = attempt < SOURCE_FETCH_ATTEMPTS and transient_source_error(exc)
+            entry["retry_scheduled"] = retry
+            if not retry:
+                raise
+            entry["retry_delay_seconds"] = attempt
+            if isinstance(exc, HTTPError):
+                exc.close()
+            time.sleep(attempt)
+            attempt += 1
+        else:
+            entry.update(status="verified", created_cache_file=created)
+            return created
 
 
 def digest(data: bytes) -> str:
@@ -334,6 +388,35 @@ def inspect_input(api: HfApi, plan: Plan, release: Release, revision: str, sourc
     return result
 
 
+def cache_identity(path: Path) -> tuple[int, int, int, int, int]:
+    info = path.stat(follow_symlinks=False)
+    if not stat.S_ISREG(info.st_mode):
+        raise pub.ReleaseError("source cache is no longer a regular file")
+    return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns
+
+
+def discard_source_cache(
+    data_root: Path, created: dict[str, tuple[int, int, int, int, int]], receipt: Record
+) -> None:
+    receipt["status"] = "complete"
+    for relative, identity in created.items():
+        try:
+            path = pub.local_path(data_root, relative)
+            if cache_identity(path) != identity:
+                raise pub.ReleaseError("source cache changed after validation")
+            path.unlink()
+            receipt["removed_files"] += 1
+            receipt["removed_bytes"] += identity[2]
+        except (OSError, pub.ReleaseError) as exc:
+            receipt["status"] = "partial"
+            receipt["retained"].append({"cache_path": relative, "failure_type": type(exc).__name__})
+    if created:
+        try:
+            receipt["free_bytes_after_cleanup"] = shutil.disk_usage(data_root).free
+        except OSError as exc:
+            receipt["measurement_error"] = type(exc).__name__
+
+
 def publish_input(
     read_api: HfApi,
     write_api: HfApi,
@@ -344,11 +427,24 @@ def publish_input(
     fetch: bool,
     upload: bool,
     receipt: Record | None = None,
+    *,
+    discard_verified_source_cache: bool = False,
 ) -> Record:
     result: Record = receipt if receipt is not None else {}
     result.update(release_id=release.id, role="input", status="started")
     if release.mode == "reuse":
         return inspect_input(read_api, plan, release, cast(str, release.revision), revision)
+    cleanup: Record | None = None
+    if discard_verified_source_cache:
+        cleanup = {
+            "status": "retained_until_verified",
+            "newly_fetched_files": 0,
+            "newly_fetched_bytes": 0,
+            "removed_files": 0,
+            "removed_bytes": 0,
+            "retained": [],
+        }
+        result["source_cache_cleanup"] = cleanup
     pub.assert_source_checkout(plan.root, plan.root / release.path, release.manifest, revision)
     info = read_api.repo_info(pub.HUB_REPOSITORY, repo_type="dataset")
     parent = hex_value(info.sha, 40)
@@ -406,16 +502,43 @@ def publish_input(
             hub_verified_revision=parent,
             manifest_sha256=digest(release.content),
         )
+        if cleanup is not None:
+            cleanup["status"] = "complete"
         return result
+    source_disk_budget: Record | None = None
+    if fetch:
+        pending_sources: dict[Path, int] = {}
+        for obj in release.manifest["objects"]:
+            if obj["path_in_repo"] not in occupied and (
+                obj["kind"] == "source_archive" or obj["kind"] == "external_source"
+            ):
+                path = pub.local_path(data_root, obj["cache_path"])
+                if not path.exists():
+                    pending_sources[path] = max(pending_sources.get(path, 0), obj["size_bytes"])
+        if pending_sources:
+            data_root.mkdir(parents=True, exist_ok=True)
+            source_disk_budget = {
+                "pending_source_bytes": sum(pending_sources.values()),
+                "reserve_bytes": SOURCE_DISK_RESERVE,
+            }
+            result["source_disk_budget"] = source_disk_budget
+            free = shutil.disk_usage(data_root).free
+            source_disk_budget["free_bytes_before"] = free
+            if free < source_disk_budget["pending_source_bytes"] + SOURCE_DISK_RESERVE:
+                raise pub.ReleaseError("insufficient disk space for source download and reserve")
     payloads: list[pub.Payload] = []
+    created_sources: dict[str, tuple[int, int, int, int, int]] = {}
     for obj, expected_object in zip(release.manifest["objects"], expected, strict=False):
         if expected_object.path_in_repo not in occupied and (
             obj["kind"] == "source_archive" or obj["kind"] == "external_source"
         ):
             path = pub.local_path(data_root, obj["cache_path"])
-            if fetch:
-                pub.fetch_archive(path, obj)
+            created = fetch_source(path, obj, result) if fetch else False
             expected_object = pub.verify_file(path, obj)
+            if created and cleanup is not None:
+                created_sources[obj["cache_path"]] = cache_identity(path)
+                cleanup["newly_fetched_files"] = len(created_sources)
+                cleanup["newly_fetched_bytes"] = sum(s[2] for s in created_sources.values())
         payloads.append(expected_object)
     payloads = pub.release_payloads(release.manifest, release.content, payloads, revision)
     if provenance is not None:
@@ -432,6 +555,17 @@ def publish_input(
         pub.commit_verified_payloads(
             write_api, pub.HUB_REPOSITORY, release.id, parent, additions, payloads, result
         )
+        if source_disk_budget is not None:
+            try:
+                source_disk_budget["free_bytes_after_publication"] = shutil.disk_usage(
+                    data_root
+                ).free
+            except OSError as exc:
+                source_disk_budget["after_measurement_error"] = type(exc).__name__
+        if cleanup is not None:
+            discard_source_cache(data_root, created_sources, cleanup)
+    elif cleanup is not None:
+        cleanup["status"] = "retained_dry_run"
     return result
 
 
@@ -734,6 +868,7 @@ class Arguments(argparse.Namespace):
     receipt: Path
     data_root: Path
     fetch_sources: bool
+    discard_verified_source_cache: bool
     upload: bool
     release: list[str]
     revision: str | None
@@ -755,6 +890,7 @@ def main() -> int:
     parser.add_argument("--receipt", type=Path, required=True)
     parser.add_argument("--data-root", type=Path, default=Path("unused-source-cache"))
     parser.add_argument("--fetch-sources", action="store_true")
+    parser.add_argument("--discard-verified-source-cache", action="store_true")
     parser.add_argument("--upload", action="store_true")
     parser.add_argument("--release", action="append", default=[])
     parser.add_argument("--revision")
@@ -775,6 +911,8 @@ def main() -> int:
         }:
             raise pub.ReleaseError("receipt would overwrite input evidence")
         safe = True
+        if args.discard_verified_source_cache and args.command != "publish-inputs":
+            raise pub.ReleaseError("source cache cleanup is only supported for publish-inputs")
         plan = read_plan(args.root, args.config)
         assert_checkout(plan, args.source_revision)
         read_api, write_api = HfApi(token=False), HfApi()
@@ -811,6 +949,7 @@ def main() -> int:
                             args.fetch_sources,
                             args.upload,
                             item,
+                            discard_verified_source_cache=args.discard_verified_source_cache,
                         )
                     else:
                         item = inspect_input(

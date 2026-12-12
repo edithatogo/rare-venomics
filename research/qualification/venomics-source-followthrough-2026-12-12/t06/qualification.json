@@ -1,0 +1,1982 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "timezone": "Australia/Brisbane",
+  "source": "GSE240503",
+  "scope": "Supplement source fidelity and metadata-only categorical design qualification; no new biological effects or scientific admission.",
+  "scientific_admission": false,
+  "new_effects_computed": false,
+  "participant_mapping_exported": false,
+  "input_register_sha256": "8666c2c37b4acfc744699835ebaee04229e8d14ab7aaeb17e44c370b0d4f27ad",
+  "qualifier_sha256": "ef675baf4fc4e7911b3cecb0a143484ffcfc2100f0cb56d12d0f5574ec64292b",
+  "received_helpers": {
+    "research/qualification/gse240503-2026-12-11/qualify_gse240503.py": "fa6dc90fec8bf8e1fdbf705ef80dbf2635c6e0e147d74450a2ea49b73e64b68a",
+    "scripts/lysosomal_workbook_design.py": "8b293d18b1a255bb9094bdcafc12cea9081d16945188878d602a3a3db53ea283",
+    "scripts/lysosomal_workbook_structure.py": "60ac73dc82996aa21ed2e9db371d116760d01cd2792170deddfcab4b43df63da",
+    "scripts/post_qc_design.py": "b9bbad7e63a77db15f498d73ea1cc3ecadfe8b654e2c7c140ec0b40f478d78d9"
+  },
+  "source_objects_verified": 9,
+  "supplement_workbook": {
+    "zip_members": 37,
+    "zip_expanded_bytes": 1148043,
+    "sheets": [
+      {
+        "name": "Figure 2",
+        "nonempty_rows": 79,
+        "populated_cells": 793,
+        "formula_cells": 0
+      },
+      {
+        "name": "Figure 3",
+        "nonempty_rows": 53,
+        "populated_cells": 1546,
+        "formula_cells": 0
+      },
+      {
+        "name": "Figure 4",
+        "nonempty_rows": 79,
+        "populated_cells": 2187,
+        "formula_cells": 0
+      },
+      {
+        "name": "Figure 5",
+        "nonempty_rows": 201,
+        "populated_cells": 1706,
+        "formula_cells": 0
+      },
+      {
+        "name": "Figure 6",
+        "nonempty_rows": 38,
+        "populated_cells": 637,
+        "formula_cells": 0
+      },
+      {
+        "name": "Supplementary Fig 2",
+        "nonempty_rows": 223,
+        "populated_cells": 3769,
+        "formula_cells": 0
+      },
+      {
+        "name": "Supplementary Fig.3",
+        "nonempty_rows": 24,
+        "populated_cells": 673,
+        "formula_cells": 0
+      },
+      {
+        "name": "Supplementary Fig. 4",
+        "nonempty_rows": 61,
+        "populated_cells": 1709,
+        "formula_cells": 0
+      },
+      {
+        "name": "Supplementary Fig. 6",
+        "nonempty_rows": 211,
+        "populated_cells": 594,
+        "formula_cells": 0
+      },
+      {
+        "name": "Supplementary Fig.7",
+        "nonempty_rows": 81,
+        "populated_cells": 1139,
+        "formula_cells": 0
+      },
+      {
+        "name": "Supplementary Fig.8",
+        "nonempty_rows": 222,
+        "populated_cells": 2819,
+        "formula_cells": 0
+      },
+      {
+        "name": "Supplementary Fig.9",
+        "nonempty_rows": 32,
+        "populated_cells": 558,
+        "formula_cells": 0
+      }
+    ]
+  },
+  "anonymous_source_QC_counts": {
+    "RIN": 201,
+    "RNA_concentration": 201,
+    "read_count": 187
+  },
+  "cell_correspondence": {
+    "method": "Compare sorted decimal value multisets within each original gene/group/time panel; no participant correspondence is inferred. Six-decimal rounding is an additional diagnostic, never source mutation or a biological acceptance tolerance.",
+    "published_genes": 20,
+    "panels_by_gene_and_group": 25,
+    "panel_time_families": 111,
+    "source_cells": 1311,
+    "exact_families": 11,
+    "six_decimal_equal_families": 63,
+    "different_count_families": 5,
+    "families": [
+      {
+        "sheet": "Figure 4",
+        "gene": "CD40LG",
+        "group": "VAP",
+        "time": "0h",
+        "source_cells": 14,
+        "GEO_cells": 14,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.862541898E-7"
+      },
+      {
+        "sheet": "Figure 4",
+        "gene": "CD40LG",
+        "group": "VAP",
+        "time": "8h",
+        "source_cells": 14,
+        "GEO_cells": 14,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.155490503E-7"
+      },
+      {
+        "sheet": "Figure 4",
+        "gene": "CD40LG",
+        "group": "VAP",
+        "time": "24h",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.998271796E-7"
+      },
+      {
+        "sheet": "Figure 4",
+        "gene": "CD40LG",
+        "group": "VAP",
+        "time": "D7",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.871050097E-7"
+      },
+      {
+        "sheet": "Figure 4",
+        "gene": "IL10RA",
+        "group": "VAP",
+        "time": "0h",
+        "source_cells": 14,
+        "GEO_cells": 14,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.741639206E-7"
+      },
+      {
+        "sheet": "Figure 4",
+        "gene": "IL10RA",
+        "group": "VAP",
+        "time": "8h",
+        "source_cells": 14,
+        "GEO_cells": 14,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.947135413E-7"
+      },
+      {
+        "sheet": "Figure 4",
+        "gene": "IL10RA",
+        "group": "VAP",
+        "time": "24h",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.844094210E-7"
+      },
+      {
+        "sheet": "Figure 4",
+        "gene": "IL10RA",
+        "group": "VAP",
+        "time": "D7",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.731640004E-7"
+      },
+      {
+        "sheet": "Figure 4",
+        "gene": "IL10RA",
+        "group": "HC",
+        "time": "0h",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.946967191E-7"
+      },
+      {
+        "sheet": "Figure 4",
+        "gene": "IL10RA",
+        "group": "HC",
+        "time": "8h",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.535615599E-7"
+      },
+      {
+        "sheet": "Figure 4",
+        "gene": "IL10RA",
+        "group": "HC",
+        "time": "24h",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.266705193E-7"
+      },
+      {
+        "sheet": "Figure 4",
+        "gene": "IL10RA",
+        "group": "HC",
+        "time": "D7",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.605638910E-7"
+      },
+      {
+        "sheet": "Figure 4",
+        "gene": "IL10RA",
+        "group": "HC",
+        "time": "2W",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.966927402E-7"
+      },
+      {
+        "sheet": "Figure 4",
+        "gene": "IL10RA",
+        "group": "HC",
+        "time": "6W",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.321834783E-7"
+      },
+      {
+        "sheet": "Figure 4",
+        "gene": "IL10RA",
+        "group": "HC",
+        "time": "12W",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "3.042720316E-7"
+      },
+      {
+        "sheet": "Figure 5",
+        "gene": "SOCS3",
+        "group": "VAP",
+        "time": "0h",
+        "source_cells": 13,
+        "GEO_cells": 14,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": null
+      },
+      {
+        "sheet": "Figure 5",
+        "gene": "SOCS3",
+        "group": "VAP",
+        "time": "8h",
+        "source_cells": 14,
+        "GEO_cells": 14,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0624307117147799"
+      },
+      {
+        "sheet": "Figure 5",
+        "gene": "SOCS3",
+        "group": "VAP",
+        "time": "24h",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0614532460932598"
+      },
+      {
+        "sheet": "Figure 5",
+        "gene": "SOCS3",
+        "group": "VAP",
+        "time": "D7",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0701715866132498"
+      },
+      {
+        "sheet": "Figure 5",
+        "gene": "SOCS3",
+        "group": "HC",
+        "time": "0h",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0665986705238904"
+      },
+      {
+        "sheet": "Figure 5",
+        "gene": "SOCS3",
+        "group": "HC",
+        "time": "8h",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0675612198083096"
+      },
+      {
+        "sheet": "Figure 5",
+        "gene": "SOCS3",
+        "group": "HC",
+        "time": "24h",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0630178693761199"
+      },
+      {
+        "sheet": "Figure 5",
+        "gene": "SOCS3",
+        "group": "HC",
+        "time": "D7",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.06668162520829"
+      },
+      {
+        "sheet": "Figure 5",
+        "gene": "SOCS3",
+        "group": "HC",
+        "time": "2W",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0726082837585302"
+      },
+      {
+        "sheet": "Figure 5",
+        "gene": "SOCS3",
+        "group": "HC",
+        "time": "6W",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0660442491226897"
+      },
+      {
+        "sheet": "Figure 5",
+        "gene": "SOCS3",
+        "group": "HC",
+        "time": "12W",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0688141768395199"
+      },
+      {
+        "sheet": "Figure 5",
+        "gene": "S1PR1",
+        "group": "VAP",
+        "time": "0h",
+        "source_cells": 13,
+        "GEO_cells": 14,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": null
+      },
+      {
+        "sheet": "Figure 5",
+        "gene": "S1PR1",
+        "group": "VAP",
+        "time": "8h",
+        "source_cells": 14,
+        "GEO_cells": 14,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0619411545906115"
+      },
+      {
+        "sheet": "Figure 5",
+        "gene": "S1PR1",
+        "group": "VAP",
+        "time": "24h",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0657655840534699"
+      },
+      {
+        "sheet": "Figure 5",
+        "gene": "S1PR1",
+        "group": "VAP",
+        "time": "D7",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0695573862914394"
+      },
+      {
+        "sheet": "Figure 5",
+        "gene": "S1PR1",
+        "group": "HC",
+        "time": "0h",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0645726805480798"
+      },
+      {
+        "sheet": "Figure 5",
+        "gene": "S1PR1",
+        "group": "HC",
+        "time": "8h",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0676555875087885"
+      },
+      {
+        "sheet": "Figure 5",
+        "gene": "S1PR1",
+        "group": "HC",
+        "time": "24h",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0661836459987703"
+      },
+      {
+        "sheet": "Figure 5",
+        "gene": "S1PR1",
+        "group": "HC",
+        "time": "D7",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0659888264805294"
+      },
+      {
+        "sheet": "Figure 5",
+        "gene": "S1PR1",
+        "group": "HC",
+        "time": "2W",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0723482514928401"
+      },
+      {
+        "sheet": "Figure 5",
+        "gene": "S1PR1",
+        "group": "HC",
+        "time": "6W",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0688036048423404"
+      },
+      {
+        "sheet": "Figure 5",
+        "gene": "S1PR1",
+        "group": "HC",
+        "time": "12W",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0646968119262592"
+      },
+      {
+        "sheet": "Figure 5",
+        "gene": "BCL3",
+        "group": "VAP",
+        "time": "0h",
+        "source_cells": 14,
+        "GEO_cells": 14,
+        "decimal_multiset_equal": true,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "0E-16"
+      },
+      {
+        "sheet": "Figure 5",
+        "gene": "BCL3",
+        "group": "VAP",
+        "time": "8h",
+        "source_cells": 14,
+        "GEO_cells": 14,
+        "decimal_multiset_equal": true,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "0E-16"
+      },
+      {
+        "sheet": "Figure 5",
+        "gene": "BCL3",
+        "group": "VAP",
+        "time": "24h",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": true,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "0E-16"
+      },
+      {
+        "sheet": "Figure 5",
+        "gene": "BCL3",
+        "group": "VAP",
+        "time": "D7",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": true,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "0E-16"
+      },
+      {
+        "sheet": "Figure 5",
+        "gene": "BCL3",
+        "group": "HC",
+        "time": "0h",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": true,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "0E-16"
+      },
+      {
+        "sheet": "Figure 5",
+        "gene": "BCL3",
+        "group": "HC",
+        "time": "8h",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": true,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "0E-16"
+      },
+      {
+        "sheet": "Figure 5",
+        "gene": "BCL3",
+        "group": "HC",
+        "time": "24h",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": true,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "0E-14"
+      },
+      {
+        "sheet": "Figure 5",
+        "gene": "BCL3",
+        "group": "HC",
+        "time": "D7",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": true,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "0E-16"
+      },
+      {
+        "sheet": "Figure 5",
+        "gene": "BCL3",
+        "group": "HC",
+        "time": "2W",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": true,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "0E-16"
+      },
+      {
+        "sheet": "Figure 5",
+        "gene": "BCL3",
+        "group": "HC",
+        "time": "6W",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": true,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "0E-16"
+      },
+      {
+        "sheet": "Figure 5",
+        "gene": "BCL3",
+        "group": "HC",
+        "time": "12W",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": true,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "0E-16"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "NR1D1",
+        "group": "VAP",
+        "time": "0h",
+        "source_cells": 14,
+        "GEO_cells": 14,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.911986498E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "NR1D1",
+        "group": "VAP",
+        "time": "8h",
+        "source_cells": 14,
+        "GEO_cells": 14,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.638118001E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "NR1D1",
+        "group": "VAP",
+        "time": "24h",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.249302398E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "NR1D1",
+        "group": "VAP",
+        "time": "D7",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.778359397E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "PER3",
+        "group": "HC",
+        "time": "0h",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.879741002E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "PER3",
+        "group": "HC",
+        "time": "8h",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.801166699E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "PER3",
+        "group": "HC",
+        "time": "24h",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.560070499E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "PER3",
+        "group": "HC",
+        "time": "D7",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.383833599E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "PER3",
+        "group": "HC",
+        "time": "2W",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.392113699E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "PER3",
+        "group": "HC",
+        "time": "6W",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.604731201E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "PER3",
+        "group": "HC",
+        "time": "12W",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.975155701E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "JAK1",
+        "group": "VAP",
+        "time": "0h",
+        "source_cells": 13,
+        "GEO_cells": 14,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": null
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "JAK1",
+        "group": "VAP",
+        "time": "8h",
+        "source_cells": 14,
+        "GEO_cells": 14,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0591719616707209"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "JAK1",
+        "group": "VAP",
+        "time": "24h",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0588443017150398"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "JAK1",
+        "group": "VAP",
+        "time": "D7",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0677306979608896"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "JAK1",
+        "group": "HC",
+        "time": "0h",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0688513876489696"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "JAK1",
+        "group": "HC",
+        "time": "8h",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0686839870278605"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "JAK1",
+        "group": "HC",
+        "time": "24h",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0666001172286301"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "JAK1",
+        "group": "HC",
+        "time": "D7",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0707889121155191"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "JAK1",
+        "group": "HC",
+        "time": "2W",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0745752924507807"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "JAK1",
+        "group": "HC",
+        "time": "6W",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0664201029942802"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "JAK1",
+        "group": "HC",
+        "time": "12W",
+        "source_cells": 10,
+        "GEO_cells": 10,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0666423861295599"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "STAT3",
+        "group": "VAP",
+        "time": "0h",
+        "source_cells": 13,
+        "GEO_cells": 14,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": null
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "STAT3",
+        "group": "VAP",
+        "time": "8h",
+        "source_cells": 14,
+        "GEO_cells": 14,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0598261844144597"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "STAT3",
+        "group": "VAP",
+        "time": "24h",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0628304100197695"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "STAT3",
+        "group": "VAP",
+        "time": "D7",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0708902286872101"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "CCR7",
+        "group": "VAP",
+        "time": "0h",
+        "source_cells": 14,
+        "GEO_cells": 14,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.664268900E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "CCR7",
+        "group": "VAP",
+        "time": "8h",
+        "source_cells": 14,
+        "GEO_cells": 14,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.428504008E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "CCR7",
+        "group": "VAP",
+        "time": "24h",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.794342799E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "CCR7",
+        "group": "VAP",
+        "time": "D7",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.959634392E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "SLC29A1",
+        "group": "VAP",
+        "time": "0h",
+        "source_cells": 13,
+        "GEO_cells": 14,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": null
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "SLC29A1",
+        "group": "VAP",
+        "time": "8h",
+        "source_cells": 14,
+        "GEO_cells": 14,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.06336625686153"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "SLC29A1",
+        "group": "VAP",
+        "time": "24h",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0650372551171099"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "SLC29A1",
+        "group": "VAP",
+        "time": "D7",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.06983696125489199"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "PIM3",
+        "group": "VAP",
+        "time": "0h",
+        "source_cells": 14,
+        "GEO_cells": 14,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.942525500E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "PIM3",
+        "group": "VAP",
+        "time": "8h",
+        "source_cells": 14,
+        "GEO_cells": 14,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.350029608E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "PIM3",
+        "group": "VAP",
+        "time": "24h",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.519583401E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "PIM3",
+        "group": "VAP",
+        "time": "D7",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.562882401E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "PIM2",
+        "group": "VAP",
+        "time": "0h",
+        "source_cells": 14,
+        "GEO_cells": 14,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.866189407E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "PIM2",
+        "group": "VAP",
+        "time": "8h",
+        "source_cells": 14,
+        "GEO_cells": 14,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.124758686E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "PIM2",
+        "group": "VAP",
+        "time": "24h",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.088451391E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "PIM2",
+        "group": "VAP",
+        "time": "D7",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.781509793E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "OSM",
+        "group": "VAP",
+        "time": "0h",
+        "source_cells": 14,
+        "GEO_cells": 14,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.918020000E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "OSM",
+        "group": "VAP",
+        "time": "8h",
+        "source_cells": 14,
+        "GEO_cells": 14,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.580151702E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "OSM",
+        "group": "VAP",
+        "time": "24h",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.611040696E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "OSM",
+        "group": "VAP",
+        "time": "D7",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.972197400E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "TTLL12",
+        "group": "VAP",
+        "time": "0h",
+        "source_cells": 14,
+        "GEO_cells": 14,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.780521401E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "TTLL12",
+        "group": "VAP",
+        "time": "24h",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.835333805E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "MYC",
+        "group": "VAP",
+        "time": "0h",
+        "source_cells": 14,
+        "GEO_cells": 14,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.680070998E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "MYC",
+        "group": "VAP",
+        "time": "8h",
+        "source_cells": 14,
+        "GEO_cells": 14,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.759698094E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "MYC",
+        "group": "VAP",
+        "time": "24h",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.734087398E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "MYC",
+        "group": "VAP",
+        "time": "D7",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.926302398E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "DUSP7",
+        "group": "VAP",
+        "time": "0h",
+        "source_cells": 14,
+        "GEO_cells": 14,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.429294398E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "DUSP7",
+        "group": "VAP",
+        "time": "24h",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.970073899E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "MAPKAPK3",
+        "group": "VAP",
+        "time": "0h",
+        "source_cells": 14,
+        "GEO_cells": 14,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.419265495E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "MAPKAPK3",
+        "group": "VAP",
+        "time": "24h",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": true,
+        "maximum_absolute_sorted_difference": "4.523838104E-7"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "IER3",
+        "group": "VAP",
+        "time": "0h",
+        "source_cells": 14,
+        "GEO_cells": 14,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0000047494459406"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "IER3",
+        "group": "VAP",
+        "time": "24h",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.00000475325251303"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "IER3",
+        "group": "VAP",
+        "time": "D7",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.00000487595385101"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "FGF18",
+        "group": "VAP",
+        "time": "0h",
+        "source_cells": 14,
+        "GEO_cells": 14,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0000047494459406"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "FGF18",
+        "group": "VAP",
+        "time": "8h",
+        "source_cells": 14,
+        "GEO_cells": 14,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0000047267674299"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "FGF18",
+        "group": "VAP",
+        "time": "24h",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0000048391181000"
+      },
+      {
+        "sheet": "Supplementary Fig.7",
+        "gene": "FGF18",
+        "group": "VAP",
+        "time": "D7",
+        "source_cells": 12,
+        "GEO_cells": 12,
+        "decimal_multiset_equal": false,
+        "six_decimal_multiset_equal": false,
+        "maximum_absolute_sorted_difference": "0.0000042655933799"
+      }
+    ]
+  },
+  "author_batch_design": [
+    {
+      "group": "VAP",
+      "assays": 52,
+      "source_labelled_people": 14,
+      "author_batches": 11,
+      "per_person_batch_count_distribution": {
+        "2": 2,
+        "3": 3,
+        "4": 9
+      },
+      "pairs": [
+        {
+          "visit": "24h",
+          "complete_pairs": 12,
+          "pairs_sharing_author_batch": 0,
+          "contrast_estimable_with_person_and_author_batch": false
+        },
+        {
+          "visit": "8h",
+          "complete_pairs": 14,
+          "pairs_sharing_author_batch": 0,
+          "contrast_estimable_with_person_and_author_batch": false
+        },
+        {
+          "visit": "D7",
+          "complete_pairs": 12,
+          "pairs_sharing_author_batch": 3,
+          "contrast_estimable_with_person_and_author_batch": true
+        }
+      ],
+      "person_plus_time": {
+        "columns": 17,
+        "rank": 17,
+        "residual_df": 35
+      },
+      "person_plus_author_batch_plus_time": {
+        "columns": 27,
+        "rank": 25,
+        "nuisance_rank": 24,
+        "residual_df": 27
+      },
+      "batch_cross_tab": {
+        "times": [
+          "0h",
+          "24h",
+          "8h",
+          "D7"
+        ],
+        "patterns": [
+          {
+            "assays_by_time": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "number_of_author_batches": 1
+          },
+          {
+            "assays_by_time": [
+              0,
+              0,
+              0,
+              8
+            ],
+            "number_of_author_batches": 1
+          },
+          {
+            "assays_by_time": [
+              0,
+              0,
+              2,
+              0
+            ],
+            "number_of_author_batches": 2
+          },
+          {
+            "assays_by_time": [
+              0,
+              0,
+              10,
+              0
+            ],
+            "number_of_author_batches": 1
+          },
+          {
+            "assays_by_time": [
+              0,
+              5,
+              0,
+              0
+            ],
+            "number_of_author_batches": 1
+          },
+          {
+            "assays_by_time": [
+              0,
+              7,
+              0,
+              0
+            ],
+            "number_of_author_batches": 1
+          },
+          {
+            "assays_by_time": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "number_of_author_batches": 1
+          },
+          {
+            "assays_by_time": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "number_of_author_batches": 1
+          },
+          {
+            "assays_by_time": [
+              2,
+              0,
+              0,
+              2
+            ],
+            "number_of_author_batches": 1
+          },
+          {
+            "assays_by_time": [
+              10,
+              0,
+              0,
+              0
+            ],
+            "number_of_author_batches": 1
+          }
+        ],
+        "privacy": "Pattern counts only; no donor, assay or batch-token identifiers."
+      },
+      "direct_alias_checks": [
+        {
+          "time": "24h",
+          "batches_containing_time": 2,
+          "batches_exclusive_to_time": 2,
+          "time_indicator_equals_sum_of_exclusive_batch_indicators": true
+        },
+        {
+          "time": "8h",
+          "batches_containing_time": 3,
+          "batches_exclusive_to_time": 3,
+          "time_indicator_equals_sum_of_exclusive_batch_indicators": true
+        },
+        {
+          "time": "D7",
+          "batches_containing_time": 4,
+          "batches_exclusive_to_time": 2,
+          "time_indicator_equals_sum_of_exclusive_batch_indicators": false
+        }
+      ]
+    },
+    {
+      "group": "HC",
+      "assays": 70,
+      "source_labelled_people": 10,
+      "author_batches": 14,
+      "per_person_batch_count_distribution": {
+        "6": 4,
+        "7": 6
+      },
+      "pairs": [
+        {
+          "visit": "12W",
+          "complete_pairs": 10,
+          "pairs_sharing_author_batch": 1,
+          "contrast_estimable_with_person_and_author_batch": true
+        },
+        {
+          "visit": "24h",
+          "complete_pairs": 10,
+          "pairs_sharing_author_batch": 0,
+          "contrast_estimable_with_person_and_author_batch": true
+        },
+        {
+          "visit": "2W",
+          "complete_pairs": 10,
+          "pairs_sharing_author_batch": 0,
+          "contrast_estimable_with_person_and_author_batch": true
+        },
+        {
+          "visit": "6W",
+          "complete_pairs": 10,
+          "pairs_sharing_author_batch": 0,
+          "contrast_estimable_with_person_and_author_batch": true
+        },
+        {
+          "visit": "8h",
+          "complete_pairs": 10,
+          "pairs_sharing_author_batch": 0,
+          "contrast_estimable_with_person_and_author_batch": true
+        },
+        {
+          "visit": "D7",
+          "complete_pairs": 10,
+          "pairs_sharing_author_batch": 0,
+          "contrast_estimable_with_person_and_author_batch": true
+        }
+      ],
+      "person_plus_time": {
+        "columns": 16,
+        "rank": 16,
+        "residual_df": 54
+      },
+      "person_plus_author_batch_plus_time": {
+        "columns": 29,
+        "rank": 29,
+        "nuisance_rank": 23,
+        "residual_df": 41
+      },
+      "batch_cross_tab": {
+        "times": [
+          "0h",
+          "12W",
+          "24h",
+          "2W",
+          "6W",
+          "8h",
+          "D7"
+        ],
+        "patterns": [
+          {
+            "assays_by_time": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              8
+            ],
+            "number_of_author_batches": 1
+          },
+          {
+            "assays_by_time": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              3,
+              0
+            ],
+            "number_of_author_batches": 1
+          },
+          {
+            "assays_by_time": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              6,
+              0
+            ],
+            "number_of_author_batches": 1
+          },
+          {
+            "assays_by_time": [
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              2
+            ],
+            "number_of_author_batches": 1
+          },
+          {
+            "assays_by_time": [
+              0,
+              0,
+              0,
+              7,
+              3,
+              0,
+              0
+            ],
+            "number_of_author_batches": 1
+          },
+          {
+            "assays_by_time": [
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "number_of_author_batches": 1
+          },
+          {
+            "assays_by_time": [
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            "number_of_author_batches": 1
+          },
+          {
+            "assays_by_time": [
+              0,
+              0,
+              5,
+              0,
+              0,
+              0,
+              0
+            ],
+            "number_of_author_batches": 1
+          },
+          {
+            "assays_by_time": [
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "number_of_author_batches": 1
+          },
+          {
+            "assays_by_time": [
+              0,
+              3,
+              0,
+              0,
+              7,
+              0,
+              0
+            ],
+            "number_of_author_batches": 1
+          },
+          {
+            "assays_by_time": [
+              0,
+              5,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            "number_of_author_batches": 1
+          },
+          {
+            "assays_by_time": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "number_of_author_batches": 1
+          },
+          {
+            "assays_by_time": [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "number_of_author_batches": 1
+          },
+          {
+            "assays_by_time": [
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "number_of_author_batches": 1
+          }
+        ],
+        "privacy": "Pattern counts only; no donor, assay or batch-token identifiers."
+      },
+      "direct_alias_checks": [
+        {
+          "time": "12W",
+          "batches_containing_time": 4,
+          "batches_exclusive_to_time": 0,
+          "time_indicator_equals_sum_of_exclusive_batch_indicators": false
+        },
+        {
+          "time": "24h",
+          "batches_containing_time": 4,
+          "batches_exclusive_to_time": 2,
+          "time_indicator_equals_sum_of_exclusive_batch_indicators": false
+        },
+        {
+          "time": "2W",
+          "batches_containing_time": 3,
+          "batches_exclusive_to_time": 0,
+          "time_indicator_equals_sum_of_exclusive_batch_indicators": false
+        },
+        {
+          "time": "6W",
+          "batches_containing_time": 2,
+          "batches_exclusive_to_time": 0,
+          "time_indicator_equals_sum_of_exclusive_batch_indicators": false
+        },
+        {
+          "time": "8h",
+          "batches_containing_time": 3,
+          "batches_exclusive_to_time": 2,
+          "time_indicator_equals_sum_of_exclusive_batch_indicators": false
+        },
+        {
+          "time": "D7",
+          "batches_containing_time": 2,
+          "batches_exclusive_to_time": 1,
+          "time_indicator_equals_sum_of_exclusive_batch_indicators": false
+        }
+      ]
+    },
+    {
+      "group": "PAP",
+      "assays": 65,
+      "source_labelled_people": 14,
+      "author_batches": 12,
+      "per_person_batch_count_distribution": {
+        "2": 2,
+        "4": 4,
+        "5": 8
+      },
+      "pairs": [
+        {
+          "visit": "12W",
+          "complete_pairs": 12,
+          "pairs_sharing_author_batch": 2,
+          "contrast_estimable_with_person_and_author_batch": true
+        },
+        {
+          "visit": "24h",
+          "complete_pairs": 14,
+          "pairs_sharing_author_batch": 1,
+          "contrast_estimable_with_person_and_author_batch": true
+        },
+        {
+          "visit": "2W",
+          "complete_pairs": 13,
+          "pairs_sharing_author_batch": 1,
+          "contrast_estimable_with_person_and_author_batch": true
+        },
+        {
+          "visit": "6W",
+          "complete_pairs": 12,
+          "pairs_sharing_author_batch": 0,
+          "contrast_estimable_with_person_and_author_batch": true
+        }
+      ],
+      "person_plus_time": {
+        "columns": 18,
+        "rank": 18,
+        "residual_df": 47
+      },
+      "person_plus_author_batch_plus_time": {
+        "columns": 29,
+        "rank": 29,
+        "nuisance_rank": 25,
+        "residual_df": 36
+      },
+      "batch_cross_tab": {
+        "times": [
+          "0h",
+          "12W",
+          "24h",
+          "2W",
+          "6W"
+        ],
+        "patterns": [
+          {
+            "assays_by_time": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "number_of_author_batches": 1
+          },
+          {
+            "assays_by_time": [
+              0,
+              0,
+              0,
+              0,
+              9
+            ],
+            "number_of_author_batches": 1
+          },
+          {
+            "assays_by_time": [
+              0,
+              0,
+              0,
+              5,
+              0
+            ],
+            "number_of_author_batches": 2
+          },
+          {
+            "assays_by_time": [
+              0,
+              0,
+              4,
+              0,
+              0
+            ],
+            "number_of_author_batches": 1
+          },
+          {
+            "assays_by_time": [
+              0,
+              0,
+              8,
+              0,
+              0
+            ],
+            "number_of_author_batches": 1
+          },
+          {
+            "assays_by_time": [
+              0,
+              6,
+              0,
+              0,
+              0
+            ],
+            "number_of_author_batches": 1
+          },
+          {
+            "assays_by_time": [
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "number_of_author_batches": 1
+          },
+          {
+            "assays_by_time": [
+              1,
+              0,
+              2,
+              2,
+              0
+            ],
+            "number_of_author_batches": 1
+          },
+          {
+            "assays_by_time": [
+              1,
+              4,
+              0,
+              0,
+              2
+            ],
+            "number_of_author_batches": 1
+          },
+          {
+            "assays_by_time": [
+              2,
+              2,
+              0,
+              0,
+              0
+            ],
+            "number_of_author_batches": 1
+          },
+          {
+            "assays_by_time": [
+              9,
+              0,
+              0,
+              0,
+              0
+            ],
+            "number_of_author_batches": 1
+          }
+        ],
+        "privacy": "Pattern counts only; no donor, assay or batch-token identifiers."
+      },
+      "direct_alias_checks": [
+        {
+          "time": "12W",
+          "batches_containing_time": 3,
+          "batches_exclusive_to_time": 1,
+          "time_indicator_equals_sum_of_exclusive_batch_indicators": false
+        },
+        {
+          "time": "24h",
+          "batches_containing_time": 3,
+          "batches_exclusive_to_time": 2,
+          "time_indicator_equals_sum_of_exclusive_batch_indicators": false
+        },
+        {
+          "time": "2W",
+          "batches_containing_time": 4,
+          "batches_exclusive_to_time": 2,
+          "time_indicator_equals_sum_of_exclusive_batch_indicators": false
+        },
+        {
+          "time": "6W",
+          "batches_containing_time": 3,
+          "batches_exclusive_to_time": 2,
+          "time_indicator_equals_sum_of_exclusive_batch_indicators": false
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Anonymous QC and figure rows supply no verified assay IDs, missingness reasons or participant-sex join.",
+    "Exact exported workspace, full-family gene mapping, raw counts, library sizes and voom weights remain unbound.",
+    "Author sequencing-filename batches are not extraction/library-preparation batch assignments.",
+    "Algebraic estimability is not source measurement, technical-QC or causal acceptance.",
+    "All historical freezes, results and source receipts remain unchanged."
+  ]
+}

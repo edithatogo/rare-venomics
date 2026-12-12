@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "engine_version": "1.33.1",
+  "source_path": "tools/hf-release",
+  "files": [
+    {
+      "path": "tools/hf-release/pipeline.py",
+      "sha256": "85c14e70247c0433bf1c7d740c28e297609df11e944e2ece292961096602de4e"
+    },
+    {
+      "path": "tools/hf-release/publisher.py",
+      "sha256": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1"
+    }
+  ],
+  "findings": [
+    {
+      "path": "tools/hf-release/publisher.py",
+      "finding_sha256": "df06b0c83f905d05b5c6e3dd406530b8a4cd51a094c49f563d49af902b11c613",
+      "reason": "Independent actual OpenGrep 1.33.1 candidate and baseline scans confirm the same two format-required Git blob SHA1 identities using usedforsecurity=False. Full finding content changes only in source positions after exactly three reviewed PMC URL additions. Pipeline bytes are unchanged; full payload SHA256 and size remain verified. Exact source/finding review and adversarial controls are bound to PR219; no scanner rule, engine, severity or threshold is waived.",
+      "review_url": "https://github.com/edithatogo/rare-venomics/pull/219#issue-6957907088"
+    },
+    {
+      "path": "tools/hf-release/publisher.py",
+      "finding_sha256": "431d26f14cbf03b26e08e897c8956e1261aa35de6c8cbcc4fa7796fad9e2cff2",
+      "reason": "Independent actual OpenGrep 1.33.1 candidate and baseline scans confirm the same two format-required Git blob SHA1 identities using usedforsecurity=False. Full finding content changes only in source positions after exactly three reviewed PMC URL additions. Pipeline bytes are unchanged; full payload SHA256 and size remain verified. Exact source/finding review and adversarial controls are bound to PR219; no scanner rule, engine, severity or threshold is waived.",
+      "review_url": "https://github.com/edithatogo/rare-venomics/pull/219#issue-6957907088"
+    }
+  ]
+}

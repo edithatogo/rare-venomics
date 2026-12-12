@@ -1,0 +1,398 @@
+{
+  "schema_version": 1,
+  "record_type": "t06_additional_source_acquisition",
+  "observed_date_brisbane": "2026-12-11",
+  "sources": [
+    {
+      "source_accession": "GSE248215",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE248nnn/GSE248215/suppl/GSE248215_normalized_data.txt.gz",
+      "kind": "source_original",
+      "retrieved_at_utc": "2026-12-10T20:26:13.657637+00:00",
+      "local_path": "acquisition/t06/GSE248215/GSE248215_normalized_data.txt.gz",
+      "research_use_basis": "Affirmative GEO/NCBI public-use policy, source attribution required; do not infer accession-specific CC licence",
+      "scientific_admission": false,
+      "http_status": 200,
+      "content_type": "application/x-gzip",
+      "status": "acquired_original_bytes",
+      "size_bytes": 91799,
+      "sha256": "ac1ff5f6491262b7cc0e7d4ccff0ca34206b2a97d490ac3c8e2acda1510a53cd",
+      "structural_qc": {
+        "gzip_crc_passed": true,
+        "uncompressed_bytes": 245940,
+        "tabular_lines": 761,
+        "header_fields": 34,
+        "row_width_counts": {
+          "34": 761
+        },
+        "analysis_run": false
+      }
+    },
+    {
+      "source_accession": "GSE248215",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE248nnn/GSE248215/suppl/GSE248215_raw_counts.txt.gz",
+      "kind": "source_original",
+      "retrieved_at_utc": "2026-12-10T20:26:13.658925+00:00",
+      "local_path": "acquisition/t06/GSE248215/GSE248215_raw_counts.txt.gz",
+      "research_use_basis": "Affirmative GEO/NCBI public-use policy, source attribution required; do not infer accession-specific CC licence",
+      "scientific_admission": false,
+      "http_status": 200,
+      "content_type": "application/x-gzip",
+      "status": "acquired_original_bytes",
+      "size_bytes": 50343,
+      "sha256": "1b32f9cdbec94b0271dc368b98197ce77aab33ef9db1852256bf91090cad857f",
+      "structural_qc": {
+        "gzip_crc_passed": true,
+        "uncompressed_bytes": 108670,
+        "tabular_lines": 761,
+        "header_fields": 24,
+        "row_width_counts": {
+          "24": 761
+        },
+        "analysis_run": false
+      }
+    },
+    {
+      "source_accession": "GSE248215",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE248215&targ=self&form=text&view=full",
+      "kind": "source_metadata",
+      "retrieved_at_utc": "2026-12-10T20:26:13.660356+00:00",
+      "local_path": "acquisition/t06/GSE248215/GSE248215_series_2026-12-11.txt",
+      "research_use_basis": "Affirmative GEO/NCBI public-use policy, source attribution required; do not infer accession-specific CC licence",
+      "scientific_admission": false,
+      "http_status": 200,
+      "content_type": "geo/text",
+      "status": "acquired_original_bytes",
+      "size_bytes": 3145,
+      "sha256": "2a8a9f4b99672107d7f1368e1ff6986f6434b57bbd3387172ff41707197a83c1",
+      "structural_qc": {
+        "looks_like_geo_text": true,
+        "analysis_run": false
+      }
+    },
+    {
+      "source_accession": "GSE248215",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE248215&targ=gsm&form=text&view=full",
+      "kind": "source_metadata",
+      "retrieved_at_utc": "2026-12-10T20:26:13.661338+00:00",
+      "local_path": "acquisition/t06/GSE248215/GSE248215_gsm_2026-12-11.txt",
+      "research_use_basis": "Affirmative GEO/NCBI public-use policy, source attribution required; do not infer accession-specific CC licence",
+      "scientific_admission": false,
+      "http_status": 200,
+      "content_type": "geo/text",
+      "status": "acquired_original_bytes",
+      "size_bytes": 86825,
+      "sha256": "f406d2d24b89c78177e6b368a66de551b62f56ba795537d2087951d7da785709",
+      "structural_qc": {
+        "looks_like_geo_text": true,
+        "analysis_run": false
+      }
+    },
+    {
+      "source_accession": "GSE334138",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE334nnn/GSE334138/suppl/GSE334138_gene_counts.txt.gz",
+      "kind": "source_original",
+      "retrieved_at_utc": "2026-12-10T20:26:20.124155+00:00",
+      "local_path": "acquisition/t06/GSE334138/GSE334138_gene_counts.txt.gz",
+      "research_use_basis": "Affirmative GEO/NCBI public-use policy, source attribution required; do not infer accession-specific CC licence",
+      "scientific_admission": false,
+      "http_status": 200,
+      "content_type": "application/x-gzip",
+      "status": "acquired_original_bytes",
+      "size_bytes": 897696,
+      "sha256": "e5c7f1f5016f854e0428e5fccbe1820f021ad05c3348757412e85d74ff439763",
+      "structural_qc": {
+        "gzip_crc_passed": true,
+        "uncompressed_bytes": 3318061,
+        "tabular_lines": 51827,
+        "header_fields": 17,
+        "row_width_counts": {
+          "17": 51827
+        },
+        "analysis_run": false
+      }
+    },
+    {
+      "source_accession": "GSE334138",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE334nnn/GSE334138/suppl/GSE334138_gene_tpm.txt.gz",
+      "kind": "source_original",
+      "retrieved_at_utc": "2026-12-10T20:26:20.603312+00:00",
+      "local_path": "acquisition/t06/GSE334138/GSE334138_gene_tpm.txt.gz",
+      "research_use_basis": "Affirmative GEO/NCBI public-use policy, source attribution required; do not infer accession-specific CC licence",
+      "scientific_admission": false,
+      "http_status": 200,
+      "content_type": "application/x-gzip",
+      "status": "acquired_original_bytes",
+      "size_bytes": 1091433,
+      "sha256": "b1cd5c91f25490cf7002d7e55d90107aabd3a19b3c483880910172d0671f5fd2",
+      "structural_qc": {
+        "gzip_crc_passed": true,
+        "uncompressed_bytes": 4878027,
+        "tabular_lines": 51827,
+        "header_fields": 17,
+        "row_width_counts": {
+          "17": 51827
+        },
+        "analysis_run": false
+      }
+    },
+    {
+      "source_accession": "GSE334138",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE334138&targ=self&form=text&view=full",
+      "kind": "source_metadata",
+      "retrieved_at_utc": "2026-12-10T20:26:21.476066+00:00",
+      "local_path": "acquisition/t06/GSE334138/GSE334138_series_2026-12-11.txt",
+      "research_use_basis": "Affirmative GEO/NCBI public-use policy, source attribution required; do not infer accession-specific CC licence",
+      "scientific_admission": false,
+      "http_status": 200,
+      "content_type": "geo/text",
+      "status": "acquired_original_bytes",
+      "size_bytes": 3243,
+      "sha256": "b9bdd44c657282575d845ffe95b7169c4c6539503b17b0804e37194802ce81b5",
+      "structural_qc": {
+        "looks_like_geo_text": true,
+        "analysis_run": false
+      }
+    },
+    {
+      "source_accession": "GSE334138",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE334138&targ=gsm&form=text&view=full",
+      "kind": "source_metadata",
+      "retrieved_at_utc": "2026-12-10T20:26:21.819992+00:00",
+      "local_path": "acquisition/t06/GSE334138/GSE334138_gsm_2026-12-11.txt",
+      "research_use_basis": "Affirmative GEO/NCBI public-use policy, source attribution required; do not infer accession-specific CC licence",
+      "scientific_admission": false,
+      "http_status": 200,
+      "content_type": "geo/text",
+      "status": "acquired_original_bytes",
+      "size_bytes": 53796,
+      "sha256": "0ecd5e3aee196f03ac634c75991d8afe07a52ab13bda48fd2e7f5c59f6c65632",
+      "structural_qc": {
+        "looks_like_geo_text": true,
+        "analysis_run": false
+      }
+    },
+    {
+      "source_accession": "GSE287744",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE287nnn/GSE287744/suppl/GSE287744_NSC-MRV-mRNA_rawcounts.txt.gz",
+      "kind": "source_original",
+      "retrieved_at_utc": "2026-12-10T20:29:05.450990+00:00",
+      "local_path": "acquisition/t06/GSE287744/GSE287744_NSC-MRV-mRNA_rawcounts.txt.gz",
+      "research_use_basis": "Affirmative NCBI molecular database public use/distribution policy with contributor rights caveat; public GEO human source; no accession-specific Creative Commons licence inferred",
+      "scientific_admission": false,
+      "http_status": 200,
+      "content_type": "application/x-gzip",
+      "status": "acquired_original_bytes",
+      "size_bytes": 2568044,
+      "sha256": "28b88931c79d32cfe45d531d5fc2193966cdcfb997b037cfc3ef80551fa8f9b1",
+      "initial_structural_attempt": {
+        "status": "failed",
+        "error_type": "UnicodeDecodeError",
+        "message": "'utf-8' codec can't decode byte 0xb5 in position 55: invalid start byte",
+        "reason": "Original uses a non-UTF-8 micro symbol; source bytes unchanged."
+      },
+      "structural_qc": {
+        "gzip_crc_passed": true,
+        "uncompressed_bytes": 6916462,
+        "text_encoding": "cp1252 lossless decode/roundtrip; no original-byte transformation",
+        "tabular_lines": 53827,
+        "header_fields": 28,
+        "row_width_counts": {
+          "28": 53827
+        },
+        "analysis_run": false
+      }
+    },
+    {
+      "source_accession": "GSE92866",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE92nnn/GSE92866/matrix/GSE92866_series_matrix.txt.gz",
+      "kind": "source_original",
+      "retrieved_at_utc": "2026-12-10T20:29:05.452111+00:00",
+      "local_path": "acquisition/t06/GSE92866/GSE92866_series_matrix.txt.gz",
+      "research_use_basis": "Affirmative NCBI molecular database public use/distribution policy with contributor rights caveat; public GEO human source; no accession-specific Creative Commons licence inferred",
+      "scientific_admission": false,
+      "http_status": 200,
+      "content_type": "application/x-gzip",
+      "status": "acquired_original_bytes",
+      "size_bytes": 8675215,
+      "sha256": "cdc6ec7d12e65503bbf63dea55dfa0a2a674dab3b239c57e548689fd11011727",
+      "structural_qc": {
+        "gzip_crc_passed": true,
+        "uncompressed_bytes": 18785133,
+        "tabular_lines": 18488,
+        "header_fields": 60,
+        "row_width_counts": {
+          "60": 18488
+        },
+        "analysis_run": false
+      }
+    },
+    {
+      "source_accession": "GSE287744",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE287744&targ=self&form=text&view=full",
+      "kind": "source_metadata",
+      "retrieved_at_utc": "2026-12-10T20:29:05.452972+00:00",
+      "local_path": "acquisition/t06/GSE287744/GSE287744_series_2026-12-11.txt",
+      "research_use_basis": "Affirmative NCBI molecular database public use/distribution policy with contributor rights caveat; public GEO human source; no accession-specific Creative Commons licence inferred",
+      "scientific_admission": false,
+      "http_status": 200,
+      "content_type": "geo/text",
+      "status": "acquired_original_bytes",
+      "size_bytes": 5465,
+      "sha256": "026ce11d577041c91baa6662d8dbaa0615ffc52915d6d56571355598af9be5b0",
+      "structural_qc": {
+        "looks_like_geo_text": true,
+        "analysis_run": false
+      }
+    },
+    {
+      "source_accession": "GSE287744",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE287744&targ=gsm&form=text&view=brief",
+      "kind": "source_metadata",
+      "retrieved_at_utc": "2026-12-10T20:29:05.455163+00:00",
+      "local_path": "acquisition/t06/GSE287744/GSE287744_gsm_2026-12-11.txt",
+      "research_use_basis": "Affirmative NCBI molecular database public use/distribution policy with contributor rights caveat; public GEO human source; no accession-specific Creative Commons licence inferred",
+      "scientific_admission": false,
+      "http_status": 200,
+      "content_type": "geo/text",
+      "status": "acquired_original_bytes",
+      "size_bytes": 143463,
+      "sha256": "97b82cead8a5fa1003cb348c2941ed3d3b952458eec85404b8e5d28004a8d5c7",
+      "structural_qc": {
+        "looks_like_geo_text": true,
+        "analysis_run": false
+      }
+    },
+    {
+      "source_accession": "GSE92866",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE92866&targ=self&form=text&view=full",
+      "kind": "source_metadata",
+      "retrieved_at_utc": "2026-12-10T20:29:10.374313+00:00",
+      "local_path": "acquisition/t06/GSE92866/GSE92866_series_2026-12-11.txt",
+      "research_use_basis": "Affirmative NCBI molecular database public use/distribution policy with contributor rights caveat; public GEO human source; no accession-specific Creative Commons licence inferred",
+      "scientific_admission": false,
+      "http_status": 200,
+      "content_type": "geo/text",
+      "status": "acquired_original_bytes",
+      "size_bytes": 4127,
+      "sha256": "69d884e4f0f8b802a1f5c11901a6ff7db81dd8e2ca4aaf56e77eda7abd62ded0",
+      "structural_qc": {
+        "looks_like_geo_text": true,
+        "analysis_run": false
+      }
+    },
+    {
+      "source_accession": "GSE92866",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE92866&targ=gsm&form=text&view=brief",
+      "kind": "source_metadata",
+      "retrieved_at_utc": "2026-12-10T20:29:11.199376+00:00",
+      "local_path": "acquisition/t06/GSE92866/GSE92866_gsm_2026-12-11.txt",
+      "research_use_basis": "Affirmative NCBI molecular database public use/distribution policy with contributor rights caveat; public GEO human source; no accession-specific Creative Commons licence inferred",
+      "scientific_admission": false,
+      "http_status": 200,
+      "content_type": "geo/text",
+      "status": "acquired_original_bytes",
+      "size_bytes": 214988,
+      "sha256": "2ec3626d975975a17c5547a4cc6367f18d639384c5cae0e1bb1a7aeace3e310f",
+      "structural_qc": {
+        "looks_like_geo_text": true,
+        "analysis_run": false
+      }
+    }
+  ],
+  "scope": "Original public processed human cell, human immunotherapy, and murine host-response observations plus public GEO metadata. No new perturbations, no biological inference, no patient linkage, and no human genotype or clinical susceptibility claims.",
+  "upstream_policy_urls": [
+    "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+    "https://www.ncbi.nlm.nih.gov/home/about/policies/"
+  ],
+  "source_policy_observations": [
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+      "local_path": "acquisition/t06/geo-disclaimer.html",
+      "size_bytes": 21499,
+      "sha256": "43380cc7604bd2d5f8898f281b3437366f8dea8be0899f3ea3a65517e238768f",
+      "title": "Checking your browser - reCAPTCHA",
+      "status": "blocked_browser_challenge_not_policy_evidence"
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/home/about/policies/",
+      "local_path": "acquisition/t06/ncbi-policies.html",
+      "size_bytes": 38974,
+      "sha256": "c99a36bb9daa8c6d14dc505a11a860a8a9cca7a5c94bf5c3961542decf563dad",
+      "title": "Policies and Disclaimers - NCBI",
+      "status": "retrieved_policy"
+    }
+  ],
+  "study_inventory": [
+    {
+      "accession": "GSE248215",
+      "host_organism": "Mus musculus",
+      "platform_organism_metadata": "Homo sapiens; do not treat platform label as study organism",
+      "source_assay_records": 20,
+      "features": 760,
+      "assay_columns": 20,
+      "control_assays": 2,
+      "exposed_assays": 18,
+      "raw_matrix_annotation_columns": 4,
+      "normalized_matrix_additional_trailing_unnamed_fields": 10,
+      "biological_independence": "not yet qualified",
+      "linkage": "existing animal host tissue response to source-labelled venoms; no human participants or germline susceptibility",
+      "scientific_admission": false
+    },
+    {
+      "accession": "GSE334138",
+      "host_organism": "Mus musculus",
+      "source_assay_records": 16,
+      "features": 51826,
+      "assay_columns": 16,
+      "control_assays": 4,
+      "exposed_assays": 12,
+      "counts_tpm_header_identity": true,
+      "calendar_batch_caveat": "Controls have a later reported collection date than all treated observations; do not equate deposited groups with unconfounded causal comparison.",
+      "biological_independence": "not yet qualified",
+      "linkage": "existing animal host skin response; no human participants or germline susceptibility",
+      "scientific_admission": false
+    },
+    {
+      "accession": "GSE287744",
+      "host_organism": "Homo sapiens",
+      "source_assay_records": 24,
+      "features": 53826,
+      "assay_columns": 24,
+      "source_reported_individuals": 4,
+      "individuals_are_repeated_across_conditions": true,
+      "biological_independence": "Four source-reported donor contexts; relatedness and detailed cell-line provenance not yet qualified",
+      "linkage": "Source-reported human iPSC cell-culture response; not actual snakebite patients or measured inherited susceptibility",
+      "scientific_admission": false
+    },
+    {
+      "accession": "GSE92866",
+      "host_organism": "Homo sapiens",
+      "source_assay_records": 59,
+      "features": 18487,
+      "assay_columns": 59,
+      "biological_independence": "Pre-VIT and12-month VIT contain paired patients; early-VIT cohort stated unrelated to paired cohort.59assays is not59independent people.",
+      "study_groups": {
+        "pre_VIT": 11,
+        "after_12_month_VIT": 12,
+        "early_VIT": 12,
+        "negative_skin_test_controls": 12,
+        "beekeepers": 12
+      },
+      "linkage": "Human venom-hypersensitivity/immunotherapy response; separate from direct toxic envenomation and unmeasured germline susceptibility",
+      "scientific_admission": false
+    }
+  ],
+  "acquired_source_objects": 14,
+  "acquired_source_bytes": 13889582,
+  "processed_observation_objects": 6,
+  "processed_observation_bytes": 13374530,
+  "rights_review": "The actual NCBI policies page affirms no NCBI restrictions on use/distribution of molecular database data and no submitted reuse restrictions, while retaining contributor intellectual-property caveats. No accession-specific Creative Commons licence is asserted. These public source records are public GEO deposits. Attribute source authors and accessions with NCBI notice.",
+  "not_executed": [
+    "scientific differential expression",
+    "causal mechanism modelling",
+    "gene-target or toxin optimisation",
+    "human susceptibility inference",
+    "new experimental perturbations",
+    "HF publication"
+  ]
+}

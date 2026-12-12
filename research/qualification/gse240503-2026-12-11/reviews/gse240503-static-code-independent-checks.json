@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/review_sources",
+  "source_code_executed": false,
+  "new_effects": false,
+  "qualification_sha256": "fe7e8c039fcc02201931a6f55628c28b21d3ee6bc74509e2d87df3b319993bd1",
+  "archive_sha256": "90145dbc5cff1cc273e7bd6fcb21e305176d39ed464d2ec64a85f61d10cdfb66",
+  "seven_member_identities_and_line_counts_exact": true,
+  "fourteen_evidence_member_hashes_and_line_spans_valid": true,
+  "all_14_statements_independently_read_against_original_text": true,
+  "text_members_independently_scanned": 35,
+  "no_literal_workbook_basename_explicit_weights_or_common_xlsx_export_found": true,
+  "absent_workspace_data_and_lock_files_confirmed": true,
+  "source_authored_prefix_batch_convention_supported": true,
+  "code_and_GEO_token_families": 20,
+  "only_normalisation_is_one_literal_pilot_study_suffix": true,
+  "no_participant_batch_rows_exported": true,
+  "targets_file_is_generated_from_missing_covariates": true,
+  "plain_v_E_matrix_enters_shown_correlation_and_fit_without_explicit_weights": true,
+  "source_stage_counts_retained": {
+    "code_assays": 188,
+    "code_person_covariates": 39,
+    "code_PCA_expression_columns": 18345,
+    "GEO_assays": 187,
+    "GEO_source_labelled_people": 38,
+    "GEO_features": 18763
+  },
+  "reviewer_harness_note": "Initial independent string assertion guessed the second source column-name literal as sample_ID. The actual original is sample; correcting that reviewer assertion did not alter author files or any scientific finding.",
+  "limitations": [
+    "Static source defines the authors' filename batch convention; it does not recover preparation batches or prove adjustment.",
+    "Absent count/outlier workspaces and demographics prevent exact workbook/export/weight binding.",
+    "Approximate code time 0.3 does not redefine source-declared 8-hour sampling.",
+    "No exact branch replay, additional donor or cross-study link is admitted."
+  ],
+  "decision": "accepted_as_additive_static_source_qualification_only"
+}

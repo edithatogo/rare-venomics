@@ -1,0 +1,904 @@
+{
+  "chr8_bounded_tests": {
+    "all_windows_matching_article_at_to_one_decimal": 10,
+    "article_at_percent": 61.3,
+    "candidate_window_bp": 702,
+    "cds_at_percent": 62.89592760180995,
+    "cds_span_bp": 663,
+    "full_cds_window_at_percent_max": 62.96296296296296,
+    "full_cds_window_at_percent_min": 62.25071225071225,
+    "full_cds_windows_matching_article_at_to_one_decimal": 0,
+    "maximum_exact_terminal_direct_repeat_bp": 1,
+    "maximum_exact_terminal_inverted_repeat_bp": 0,
+    "paper_sequence_identified": false,
+    "scope": "exact boundary-anchored nonoverlapping terminal matches; no imperfect/internal-repeat search",
+    "windows_containing_complete_annotated_cds": 40
+  },
+  "fresh_eight_record_response_equals_prior_bytes": true,
+  "genbank_feature_inventory": [
+    {
+      "at_bases": 2031,
+      "chromosome": "1",
+      "collection_date": "22-Mar-2023",
+      "dblink_present": false,
+      "definition": "Morbakka virulenta chromosome 1 mitochondrion, complete sequence.",
+      "features": [
+        {
+          "kind": "source",
+          "location": "1..3248",
+          "mol_type": "genomic DNA",
+          "span_bp": 3248
+        },
+        {
+          "gene": "ND2",
+          "kind": "gene",
+          "location": "5..1399",
+          "span_bp": 1395
+        },
+        {
+          "codon_start": "1",
+          "gene": "ND2",
+          "kind": "CDS",
+          "location": "5..1399",
+          "product": "NADH dehydrogenase subunit 2",
+          "protein_id": "XYE63789.1",
+          "source_translation_length": 464,
+          "source_translation_sha256": "177e33e6d4ccf5588570ed89dc0abd204157eab1af287a7043949eba7996118a",
+          "span_bp": 1395,
+          "transl_table": "4"
+        },
+        {
+          "gene": "ND5",
+          "kind": "gene",
+          "location": "1375..3210",
+          "span_bp": 1836
+        },
+        {
+          "codon_start": "1",
+          "gene": "ND5",
+          "kind": "CDS",
+          "location": "1375..3210",
+          "product": "NADH dehydrogenase subunit 5",
+          "protein_id": "XYE63790.1",
+          "source_translation_length": 611,
+          "source_translation_sha256": "09605909adf43783eea9949d027c6e294fa0452bdcf7c73fdab141dfc2121cd4",
+          "span_bp": 1836,
+          "transl_table": "4"
+        }
+      ],
+      "length_bp": 3248,
+      "sequence_sha256_lowercase_bases": "893af8d61c2252d91feb1627f0a5215c625ed3edd4c0e3407470e8a792a4d212",
+      "specimen_voucher": "MJU-CUB-MVDNA",
+      "version": "PV987722.1"
+    },
+    {
+      "at_bases": 634,
+      "chromosome": "2",
+      "collection_date": "22-Mar-2023",
+      "dblink_present": false,
+      "definition": "Morbakka virulenta chromosome 2 mitochondrion, complete sequence.",
+      "features": [
+        {
+          "kind": "source",
+          "location": "1..1021",
+          "mol_type": "genomic DNA",
+          "span_bp": 1021
+        },
+        {
+          "gene": "rns",
+          "kind": "gene",
+          "location": "complement(111..1004)",
+          "span_bp": 894
+        },
+        {
+          "gene": "rns",
+          "kind": "rRNA",
+          "location": "complement(111..1004)",
+          "product": "12S ribosomal RNA",
+          "span_bp": 894
+        }
+      ],
+      "length_bp": 1021,
+      "sequence_sha256_lowercase_bases": "ba5f2111dc6b20489961cc3234d72de0d4bbed679c200144a512e4fc660bb18b",
+      "specimen_voucher": "MJU-CUB-MVDNA",
+      "version": "PV987723.2"
+    },
+    {
+      "at_bases": 1645,
+      "chromosome": "3",
+      "collection_date": "22-Mar-2023",
+      "dblink_present": false,
+      "definition": "Morbakka virulenta chromosome 3 mitochondrion, complete sequence.",
+      "features": [
+        {
+          "kind": "source",
+          "location": "1..2689",
+          "mol_type": "genomic DNA",
+          "span_bp": 2689
+        },
+        {
+          "gene": "COX2",
+          "kind": "gene",
+          "location": "25..804",
+          "span_bp": 780
+        },
+        {
+          "codon_start": "1",
+          "gene": "COX2",
+          "kind": "CDS",
+          "location": "25..804",
+          "product": "cytochrome c oxidase subunit II",
+          "protein_id": "XYE63791.1",
+          "source_translation_length": 259,
+          "source_translation_sha256": "cc6a5589901fc389e51f0289a6be208d88fde9af4609f271c1bda9200d4b1330",
+          "span_bp": 780,
+          "transl_table": "4"
+        },
+        {
+          "gene": "ATP8",
+          "kind": "gene",
+          "location": "823..1014",
+          "span_bp": 192
+        },
+        {
+          "codon_start": "1",
+          "gene": "ATP8",
+          "kind": "CDS",
+          "location": "823..1014",
+          "product": "ATP synthase F0 subunit 8",
+          "protein_id": "XYE63792.1",
+          "source_translation_length": 63,
+          "source_translation_sha256": "3bbbc132efcb23225a2e711c5eeb3f392d1f22536830c5761ae735e08f752e8b",
+          "span_bp": 192,
+          "transl_table": "4"
+        },
+        {
+          "gene": "ATP6",
+          "kind": "gene",
+          "location": "1016..1720",
+          "span_bp": 705
+        },
+        {
+          "codon_start": "1",
+          "gene": "ATP6",
+          "kind": "CDS",
+          "location": "1016..1720",
+          "product": "ATP synthase F0 subunit 6",
+          "protein_id": "XYE63793.1",
+          "source_translation_length": 234,
+          "source_translation_sha256": "dcfee42f9998f8e87321a4bc7664c2ebd3e58c81e30b37b2716e95727190ac06",
+          "span_bp": 705,
+          "transl_table": "4"
+        },
+        {
+          "gene": "COX3",
+          "kind": "gene",
+          "location": "1720..2505",
+          "span_bp": 786
+        },
+        {
+          "codon_start": "1",
+          "gene": "COX3",
+          "kind": "CDS",
+          "location": "1720..2505",
+          "product": "cytochrome c oxidase subunit III",
+          "protein_id": "XYE63794.1",
+          "source_translation_length": 261,
+          "source_translation_sha256": "820b1be87da0204c2e369bd2e46052840b4a0780530e1efada53b8d47cfba44f",
+          "span_bp": 786,
+          "transl_table": "4"
+        },
+        {
+          "gene": "trnM(cat)",
+          "kind": "gene",
+          "location": "2524..2596",
+          "span_bp": 73
+        },
+        {
+          "gene": "trnM(cat)",
+          "kind": "tRNA",
+          "location": "2524..2596",
+          "product": "tRNA-Met",
+          "span_bp": 73
+        }
+      ],
+      "length_bp": 2689,
+      "sequence_sha256_lowercase_bases": "22db6ff829035d04f6dc7a431b1e773d93443098f75ccf90017bcc1c52c4449c",
+      "specimen_voucher": "MJU-CUB-MVDNA",
+      "version": "PV987724.1"
+    },
+    {
+      "at_bases": 1045,
+      "chromosome": "4",
+      "collection_date": "22-Mar-2023",
+      "dblink_present": false,
+      "definition": "Morbakka virulenta chromosome 4 mitochondrion, complete sequence.",
+      "features": [
+        {
+          "kind": "source",
+          "location": "1..1753",
+          "mol_type": "genomic DNA",
+          "span_bp": 1753
+        },
+        {
+          "gene": "COX1",
+          "kind": "gene",
+          "location": "28..1659",
+          "span_bp": 1632
+        },
+        {
+          "codon_start": "1",
+          "gene": "COX1",
+          "kind": "CDS",
+          "location": "28..1659",
+          "product": "cytochrome c oxidase subunit I",
+          "protein_id": "XYE63795.1",
+          "source_translation_length": 543,
+          "source_translation_sha256": "cc503dbe7e8380ba8217e9f4a02321b292e16bd6e75d980966641230e10784f1",
+          "span_bp": 1632,
+          "transl_table": "4"
+        }
+      ],
+      "length_bp": 1753,
+      "sequence_sha256_lowercase_bases": "b1a2731034e631fd9c95cb307ff40250974cdf77a15d873dd11ebc7e15dd7fa8",
+      "specimen_voucher": "MJU-CUB-MVDNA",
+      "version": "PV987725.1"
+    },
+    {
+      "at_bases": 1139,
+      "chromosome": "5",
+      "collection_date": "22-Mar-2023",
+      "dblink_present": false,
+      "definition": "Morbakka virulenta chromosome 5 mitochondrion, complete sequence.",
+      "features": [
+        {
+          "kind": "source",
+          "location": "1..1837",
+          "mol_type": "genomic DNA",
+          "span_bp": 1837
+        },
+        {
+          "gene": "rnl",
+          "kind": "gene",
+          "location": "164..1672",
+          "span_bp": 1509
+        },
+        {
+          "gene": "rnl",
+          "kind": "rRNA",
+          "location": "164..1672",
+          "product": "16S ribosomal RNA",
+          "span_bp": 1509
+        }
+      ],
+      "length_bp": 1837,
+      "sequence_sha256_lowercase_bases": "e0b5a08a4fda15048ff4f2038fd50caf8ef39158e02cabefce998876261c4ce2",
+      "specimen_voucher": "MJU-CUB-MVDNA",
+      "version": "PV987726.1"
+    },
+    {
+      "at_bases": 2393,
+      "chromosome": "6",
+      "collection_date": "22-Mar-2023",
+      "dblink_present": false,
+      "definition": "Morbakka virulenta chromosome 6 mitochondrion, complete sequence.",
+      "features": [
+        {
+          "kind": "source",
+          "location": "1..3790",
+          "mol_type": "genomic DNA",
+          "span_bp": 3790
+        },
+        {
+          "gene": "ND6",
+          "kind": "gene",
+          "location": "32..628",
+          "span_bp": 597
+        },
+        {
+          "codon_start": "1",
+          "gene": "ND6",
+          "kind": "CDS",
+          "location": "32..628",
+          "product": "NADH dehydrogenase subunit 6",
+          "protein_id": "XYE63796.1",
+          "source_translation_length": 198,
+          "source_translation_sha256": "f9055e7204ed0894425c477c735f698398bf6021c2be0c318cac4a91390ba960",
+          "span_bp": 597,
+          "transl_table": "4"
+        },
+        {
+          "gene": "ND3",
+          "kind": "gene",
+          "location": "628..978",
+          "span_bp": 351
+        },
+        {
+          "codon_start": "1",
+          "gene": "ND3",
+          "kind": "CDS",
+          "location": "628..978",
+          "product": "NADH dehydrogenase subunit 3",
+          "protein_id": "XYE63797.1",
+          "source_translation_length": 116,
+          "source_translation_sha256": "34139b06710d1fc60075aa376c3b0e3f91852da395019b0c98355ec52ab344f4",
+          "span_bp": 351,
+          "transl_table": "4"
+        },
+        {
+          "gene": "ND4L",
+          "kind": "gene",
+          "location": "979..1269",
+          "span_bp": 291
+        },
+        {
+          "codon_start": "1",
+          "gene": "ND4L",
+          "kind": "CDS",
+          "location": "979..1269",
+          "product": "NADH dehydrogenase subunit 4L",
+          "protein_id": "XYE63798.1",
+          "source_translation_length": 96,
+          "source_translation_sha256": "c04e6bb2808363c13fbe24abce85099d714ca6bf8d9ac1d3c969288e13d08676",
+          "span_bp": 291,
+          "transl_table": "4"
+        },
+        {
+          "gene": "ND1",
+          "kind": "gene",
+          "location": "1271..2263",
+          "span_bp": 993
+        },
+        {
+          "codon_start": "1",
+          "gene": "ND1",
+          "kind": "CDS",
+          "location": "1271..2263",
+          "product": "NADH dehydrogenase subunit 1",
+          "protein_id": "XYE63799.1",
+          "source_translation_length": 330,
+          "source_translation_sha256": "1767e37933284009265829b14693a04b0c4138e43255c93d30e87767ab3511cd",
+          "span_bp": 993,
+          "transl_table": "4"
+        },
+        {
+          "gene": "ND4",
+          "kind": "gene",
+          "location": "2263..3711",
+          "span_bp": 1449
+        },
+        {
+          "codon_start": "1",
+          "gene": "ND4",
+          "kind": "CDS",
+          "location": "2263..3711",
+          "product": "NADH dehydrogenase subunit 4",
+          "protein_id": "XYE63800.1",
+          "source_translation_length": 482,
+          "source_translation_sha256": "494c3353c312befa0990676d47298a72a276fb45968eff86688ff5099a6ac1a3",
+          "span_bp": 1449,
+          "transl_table": "4"
+        }
+      ],
+      "length_bp": 3790,
+      "sequence_sha256_lowercase_bases": "2cd844b897a390f37aa95160620cb496fbc9d84ac8487d3766aa201857f446dc",
+      "specimen_voucher": "MJU-CUB-MVDNA",
+      "version": "PV987727.1"
+    },
+    {
+      "at_bases": 1004,
+      "chromosome": "7",
+      "collection_date": "22-Mar-2023",
+      "dblink_present": false,
+      "definition": "Morbakka virulenta chromosome 7 mitochondrion, partial sequence.",
+      "features": [
+        {
+          "kind": "source",
+          "location": "1..1568",
+          "mol_type": "genomic DNA",
+          "span_bp": 1568
+        },
+        {
+          "gene": "orf314",
+          "kind": "gene",
+          "location": "46..354",
+          "span_bp": 309
+        },
+        {
+          "codon_start": "1",
+          "gene": "orf314",
+          "kind": "CDS",
+          "location": "46..354",
+          "product": "hypothetical protein",
+          "protein_id": "XYE63802.2",
+          "source_translation_length": 102,
+          "source_translation_sha256": "1d85a597fc3e1384ef38d05d61a958deac56d42bb8dfdb8bd6f5369a1fd3014a",
+          "span_bp": 309,
+          "transl_table": "4"
+        },
+        {
+          "gene": "dnaB",
+          "kind": "gene",
+          "location": "338..>1568",
+          "span_bp": 1231
+        },
+        {
+          "codon_start": "1",
+          "gene": "dnaB",
+          "kind": "CDS",
+          "location": "338..>1568",
+          "product": "replication helicase subunit",
+          "protein_id": "XYE63801.1",
+          "source_translation_length": 410,
+          "source_translation_sha256": "e3d61dbe36aeb8effb2a7f403905a2b86fdc4d96a0ca9fd9f22402e0b014efca",
+          "span_bp": 1231,
+          "transl_table": "4"
+        }
+      ],
+      "length_bp": 1568,
+      "sequence_sha256_lowercase_bases": "552da0028d52737e97e35251ba8ae0c09567282794e1370ad87e2e5eb1f40d34",
+      "specimen_voucher": "MJU-CUB-MVDNA",
+      "version": "PV987728.2"
+    },
+    {
+      "at_bases": 1340,
+      "chromosome": "8",
+      "collection_date": "22-Mar-2023",
+      "dblink_present": false,
+      "definition": "Morbakka virulenta chromosome 8 mitochondrion, complete sequence.",
+      "features": [
+        {
+          "kind": "source",
+          "location": "1..2083",
+          "mol_type": "genomic DNA",
+          "span_bp": 2083
+        },
+        {
+          "gene": "CYTB",
+          "kind": "gene",
+          "location": "1327..1989",
+          "span_bp": 663
+        },
+        {
+          "codon_start": "1",
+          "gene": "CYTB",
+          "kind": "CDS",
+          "location": "1327..1989",
+          "product": "cytochrome b",
+          "protein_id": "XYE63803.1",
+          "source_translation_length": 220,
+          "source_translation_sha256": "ba000033bbaaed463486113e7f982268c9052447943d8de64aa1eec26449c0f2",
+          "span_bp": 663,
+          "transl_table": "4"
+        }
+      ],
+      "length_bp": 2083,
+      "sequence_sha256_lowercase_bases": "bab787e019da1bbd7748b2eaa8bb2680a2b9e5dffe522df97d08d7fe6c4ab15d",
+      "specimen_voucher": "MJU-CUB-MVDNA",
+      "version": "PV987729.2"
+    },
+    {
+      "at_bases": 634,
+      "chromosome": "2",
+      "collection_date": "22-Mar-2023",
+      "dblink_present": false,
+      "definition": "Morbakka virulenta chromosome 2 mitochondrion, complete sequence.",
+      "features": [
+        {
+          "kind": "source",
+          "location": "1..1021",
+          "mol_type": "genomic DNA",
+          "span_bp": 1021
+        },
+        {
+          "gene": "rns",
+          "kind": "gene",
+          "location": "18..911",
+          "span_bp": 894
+        },
+        {
+          "gene": "rns",
+          "kind": "rRNA",
+          "location": "18..911",
+          "product": "12S ribosomal RNA",
+          "span_bp": 894
+        }
+      ],
+      "length_bp": 1021,
+      "sequence_sha256_lowercase_bases": "b298e93c6c76bbba44f292851b69bcb2b1ca22f8b99c831da55ac2944ccac384",
+      "specimen_voucher": "MJU-CUB-MVDNA",
+      "version": "PV987723.1"
+    },
+    {
+      "at_bases": 1004,
+      "chromosome": "7",
+      "collection_date": "22-Mar-2023",
+      "dblink_present": false,
+      "definition": "Morbakka virulenta chromosome 7 mitochondrion, complete sequence.",
+      "features": [
+        {
+          "kind": "source",
+          "location": "1..1568",
+          "mol_type": "genomic DNA",
+          "span_bp": 1568
+        },
+        {
+          "gene": "dnaB",
+          "kind": "gene",
+          "location": "complement(<2..1231)",
+          "span_bp": 1230
+        },
+        {
+          "codon_start": "1",
+          "gene": "dnaB",
+          "kind": "CDS",
+          "location": "complement(<2..1231)",
+          "product": "replication helicase subunit",
+          "protein_id": "XYE63801.1",
+          "source_translation_length": 410,
+          "source_translation_sha256": "e3d61dbe36aeb8effb2a7f403905a2b86fdc4d96a0ca9fd9f22402e0b014efca",
+          "span_bp": 1230,
+          "transl_table": "4"
+        },
+        {
+          "gene": "orf314",
+          "kind": "gene",
+          "location": "1330..1566",
+          "span_bp": 237
+        },
+        {
+          "codon_start": "1",
+          "gene": "orf314",
+          "kind": "CDS",
+          "location": "1330..1566",
+          "product": "hypothetical protein",
+          "protein_id": "XYE63802.1",
+          "source_translation_length": 78,
+          "source_translation_sha256": "90232cfa937896a59d05fc7c77e7cc645ebe5559dc25d5535b81d3c94d94ca02",
+          "span_bp": 237,
+          "transl_table": "4"
+        }
+      ],
+      "length_bp": 1568,
+      "sequence_sha256_lowercase_bases": "0a1aa6293b0b45db51eae1c916bb9094096ccaff092a8772631d1e39f91ac80c",
+      "specimen_voucher": "MJU-CUB-MVDNA",
+      "version": "PV987728.1"
+    },
+    {
+      "at_bases": 1340,
+      "chromosome": "8",
+      "collection_date": "22-Mar-2023",
+      "dblink_present": false,
+      "definition": "Morbakka virulenta chromosome 8 mitochondrion, complete sequence.",
+      "features": [
+        {
+          "kind": "source",
+          "location": "1..2083",
+          "mol_type": "genomic DNA",
+          "span_bp": 2083
+        },
+        {
+          "gene": "CYTB",
+          "kind": "gene",
+          "location": "complement(95..757)",
+          "span_bp": 663
+        },
+        {
+          "codon_start": "1",
+          "gene": "CYTB",
+          "kind": "CDS",
+          "location": "complement(95..757)",
+          "product": "cytochrome b",
+          "protein_id": "XYE63803.1",
+          "source_translation_length": 220,
+          "source_translation_sha256": "ba000033bbaaed463486113e7f982268c9052447943d8de64aa1eec26449c0f2",
+          "span_bp": 663,
+          "transl_table": "4"
+        }
+      ],
+      "length_bp": 2083,
+      "sequence_sha256_lowercase_bases": "0a27a13071c00f2247bbb5cec6be9b5404b0addb2b7dc2e446868f36b6d1d182",
+      "specimen_voucher": "MJU-CUB-MVDNA",
+      "version": "PV987729.1"
+    }
+  ],
+  "inputs": {
+    "article-original.pdf": {
+      "bytes": 910983,
+      "sha256": "561fdc2df018ca4ea1447dca19d153c4ff3469aa73543b7e8c443fe801a02564"
+    },
+    "bioproject-assembly-links.xml": {
+      "bytes": 314,
+      "sha256": "171052c5ca61056abcced67b274cc005068854bd6b7922cb4542ca80a7c6331f"
+    },
+    "bioproject.xml": {
+      "bytes": 2977,
+      "sha256": "d6c2d8cf7ccc62d1860daa05c66abc3f84970306f5f97ec515db9dd2561a1384"
+    },
+    "biosample-date-conventions.html": {
+      "bytes": 335180,
+      "sha256": "cc5007e322dbd29e978bafc57eaaf88d3f23600f09235ae07998384969d33b48"
+    },
+    "biosample-voucher-query.xml": {
+      "bytes": 498,
+      "sha256": "7bcf2eebc1bd8232f0566f13fa5700905a901e1175623caec557dd6606ef1a6c"
+    },
+    "biosample.xml": {
+      "bytes": 2688,
+      "sha256": "ee4acbf872cfe625af4afdd442a0c7435bee1526d0adccffef4cc2e6cff2139d"
+    },
+    "crossref.json": {
+      "bytes": 9991,
+      "sha256": "a932fa0d5b60fa5aac74fcaa93541d875980471b639a4c73bfe0d8ddbde7d0fe"
+    },
+    "ena-experiment.xml": {
+      "bytes": 2456,
+      "sha256": "8e93f3e08881446ff828ffb3326e993f8f2d9abc58929aa85aa6abbc157edeef"
+    },
+    "ena-sample.xml": {
+      "bytes": 3826,
+      "sha256": "a5465e74bd33975442765811f503d63ce85d26162854ece4a97cf0b767f7b18e"
+    },
+    "ena-srr34067441.xml": {
+      "bytes": 2165,
+      "sha256": "c67050a36b9f36abbf3fab67eb4f2690784500bbe2848f3b60b9667e71ed4385"
+    },
+    "figure2-original.jpg": {
+      "bytes": 85127,
+      "sha256": "932789f2c1fad429063a880a4c12860f979070f8d20165b27b1a9708d8622093"
+    },
+    "figure3-original.jpg": {
+      "bytes": 81492,
+      "sha256": "b654acc789fd86320bd92224ef26ab39490bd5d79c7eb5d1da9003c33dbe198e"
+    },
+    "genbank-current-all.gb": {
+      "bytes": 48404,
+      "sha256": "9b4a0c25aca59334f65aa9d032dac6aaa5dd539e6332264280ad5ab8e3cd3910"
+    },
+    "genbank-date-conventions.html": {
+      "bytes": 32050,
+      "sha256": "bd9e25d157f1ad1af28cb398e81212aa0ebb8ea032a6b1de7389673b8a27b58f"
+    },
+    "genbank-elinks.xml": {
+      "bytes": 496,
+      "sha256": "5bada5c86b32d56ceea887478152998caa485ed55916541460e983fbdc94df70"
+    },
+    "morbakka-article.xml": {
+      "bytes": 63636,
+      "sha256": "0a271143e128c75d351d862dd0280ddff501f3de5fee5f7a81e580d6a5197dca"
+    },
+    "morbakka-current-versions.gb": {
+      "bytes": 13533,
+      "sha256": "ca39176bfff9953a6ce5760ca560b51030c3e0b8e87f2be6876d1bca254e51fe"
+    },
+    "morbakka-historical-versions.gb": {
+      "bytes": 13531,
+      "sha256": "1074b2c3bd4de4e9b84664ec9eede1608428136b84710696e10fc2d4026336e8"
+    },
+    "morbakka-prior-current.gb": {
+      "bytes": 48404,
+      "sha256": "9b4a0c25aca59334f65aa9d032dac6aaa5dd539e6332264280ad5ab8e3cd3910"
+    },
+    "pmc-original-manifest.json": {
+      "bytes": 1202,
+      "sha256": "92284fa9c5c97baa93c01d679097f7ebdba6296e4fe3d013ced70613cdc1e10a"
+    },
+    "sra.xml": {
+      "bytes": 8717,
+      "sha256": "90bdac2646a8a876d121a948ecee0af6d06a4803a14b35db0e4adbedc2ae69dc"
+    },
+    "supplement-original.docx": {
+      "bytes": 246379,
+      "sha256": "a288d507348252dbe910855350bf594e5dd56b0284578f7c67979db8c1b4f5d9"
+    }
+  },
+  "new_biological_comparison_executed": false,
+  "record_type": "derived_nonfunctional_source_provenance_audit",
+  "reused_receiver_sha256": "9c0d3fa547247051fed52fca596ae346f44e987391f87aea5689b4de1bff678e",
+  "sample_chain": {
+    "bioproject": "PRJNA1279356",
+    "bioproject_description_chromosomes": 6,
+    "bioproject_description_completeness": "partial",
+    "bioproject_description_length_range_bp": [
+      1373,
+      3790
+    ],
+    "biosample": "SAMN49478967",
+    "biosample_date_literal": "2023-03-23",
+    "collection_time_or_timezone_provided": false,
+    "date_difference_days": 1,
+    "development_stage": "adult",
+    "ena_identifier_confirmation": true,
+    "experiment": "SRX29262482",
+    "genbank_date_literal": "22-Mar-2023",
+    "genbank_voucher_alias_equivalence_established": false,
+    "genbank_voucher_literal": "MJU-CUB-MVDNA",
+    "instrument_model": "Illumina NovaSeq 6000",
+    "library_source": "GENOMIC",
+    "library_strategy": "WGS",
+    "paired": true,
+    "raw_reads_received_or_reassembled": false,
+    "reported_bases": 10890575700,
+    "reported_spots": 36301919,
+    "run": "SRR34067441",
+    "sample_alias": "MJU-CUB-1",
+    "sra_sample": "SRS25522739",
+    "study": "SRP593213",
+    "tissue": "Tentacle"
+  },
+  "schema_version": 1,
+  "scientific_admission": false,
+  "sequence_function_inferred": false,
+  "table_comparison": [
+    {
+      "at_equal_to_paper_precision": true,
+      "chromosome": "1",
+      "deposited_at_percent": 62.5307881773399,
+      "deposited_length_bp": 3248,
+      "length_equal": true,
+      "paper_at_percent": 62.5,
+      "paper_length_bp": 3248,
+      "version": "PV987722.1"
+    },
+    {
+      "at_equal_to_paper_precision": true,
+      "chromosome": "2",
+      "deposited_at_percent": 62.09598432908913,
+      "deposited_length_bp": 1021,
+      "length_equal": true,
+      "paper_at_percent": 62.1,
+      "paper_length_bp": 1021,
+      "version": "PV987723.2"
+    },
+    {
+      "at_equal_to_paper_precision": true,
+      "chromosome": "3",
+      "deposited_at_percent": 61.175158051320196,
+      "deposited_length_bp": 2689,
+      "length_equal": true,
+      "paper_at_percent": 61.2,
+      "paper_length_bp": 2689,
+      "version": "PV987724.1"
+    },
+    {
+      "at_equal_to_paper_precision": true,
+      "chromosome": "4",
+      "deposited_at_percent": 59.612093553907584,
+      "deposited_length_bp": 1753,
+      "length_equal": true,
+      "paper_at_percent": 59.6,
+      "paper_length_bp": 1753,
+      "version": "PV987725.1"
+    },
+    {
+      "at_equal_to_paper_precision": true,
+      "chromosome": "5",
+      "deposited_at_percent": 62.00326619488296,
+      "deposited_length_bp": 1837,
+      "length_equal": true,
+      "paper_at_percent": 62.0,
+      "paper_length_bp": 1837,
+      "version": "PV987726.1"
+    },
+    {
+      "at_equal_to_paper_precision": true,
+      "chromosome": "6",
+      "deposited_at_percent": 63.13984168865435,
+      "deposited_length_bp": 3790,
+      "length_equal": true,
+      "paper_at_percent": 63.1,
+      "paper_length_bp": 3790,
+      "version": "PV987727.1"
+    },
+    {
+      "at_equal_to_paper_precision": true,
+      "chromosome": "7",
+      "deposited_at_percent": 64.03061224489795,
+      "deposited_length_bp": 1568,
+      "length_equal": true,
+      "paper_at_percent": 64.0,
+      "paper_length_bp": 1568,
+      "version": "PV987728.2"
+    },
+    {
+      "at_equal_to_paper_precision": false,
+      "chromosome": "8",
+      "deposited_at_percent": 64.3302928468555,
+      "deposited_length_bp": 2083,
+      "length_equal": false,
+      "paper_at_percent": 61.3,
+      "paper_length_bp": 702,
+      "version": "PV987729.2"
+    }
+  ],
+  "version_pairs": [
+    {
+      "current_sequence_sha256": "ba5f2111dc6b20489961cc3234d72de0d4bbed679c200144a512e4fc660bb18b",
+      "current_version": "PV987723.2",
+      "features": [
+        {
+          "coordinate_transform_only": true,
+          "current_location": "complement(111..1004)",
+          "current_protein_id": null,
+          "current_span_bp": 894,
+          "expected_after_orientation_reversal": "complement(111..1004)",
+          "gene_label": "rns",
+          "kind": "rRNA",
+          "old_location": "18..911",
+          "old_protein_id": null,
+          "old_span_bp": 894,
+          "source_translation_unchanged": null
+        }
+      ],
+      "historical_version": "PV987723.1",
+      "length_bp": 1021,
+      "plain_reversal_equal": false,
+      "reverse_complement_equal": true,
+      "reverse_complement_sha256": "ba5f2111dc6b20489961cc3234d72de0d4bbed679c200144a512e4fc660bb18b",
+      "same_orientation_equal": false
+    },
+    {
+      "current_sequence_sha256": "552da0028d52737e97e35251ba8ae0c09567282794e1370ad87e2e5eb1f40d34",
+      "current_version": "PV987728.2",
+      "features": [
+        {
+          "coordinate_transform_only": false,
+          "current_location": "338..>1568",
+          "current_protein_id": "XYE63801.1",
+          "current_span_bp": 1231,
+          "expected_after_orientation_reversal": "338..>1567",
+          "gene_label": "dnaB",
+          "kind": "CDS",
+          "old_location": "complement(<2..1231)",
+          "old_protein_id": "XYE63801.1",
+          "old_span_bp": 1230,
+          "source_translation_unchanged": true
+        },
+        {
+          "coordinate_transform_only": false,
+          "current_location": "46..354",
+          "current_protein_id": "XYE63802.2",
+          "current_span_bp": 309,
+          "expected_after_orientation_reversal": "complement(3..239)",
+          "gene_label": "orf314",
+          "kind": "CDS",
+          "old_location": "1330..1566",
+          "old_protein_id": "XYE63802.1",
+          "old_span_bp": 237,
+          "source_translation_unchanged": false
+        }
+      ],
+      "historical_version": "PV987728.1",
+      "length_bp": 1568,
+      "plain_reversal_equal": false,
+      "reverse_complement_equal": true,
+      "reverse_complement_sha256": "552da0028d52737e97e35251ba8ae0c09567282794e1370ad87e2e5eb1f40d34",
+      "same_orientation_equal": false
+    },
+    {
+      "current_sequence_sha256": "bab787e019da1bbd7748b2eaa8bb2680a2b9e5dffe522df97d08d7fe6c4ab15d",
+      "current_version": "PV987729.2",
+      "features": [
+        {
+          "coordinate_transform_only": true,
+          "current_location": "1327..1989",
+          "current_protein_id": "XYE63803.1",
+          "current_span_bp": 663,
+          "expected_after_orientation_reversal": "1327..1989",
+          "gene_label": "CYTB",
+          "kind": "CDS",
+          "old_location": "complement(95..757)",
+          "old_protein_id": "XYE63803.1",
+          "old_span_bp": 663,
+          "source_translation_unchanged": true
+        }
+      ],
+      "historical_version": "PV987729.1",
+      "length_bp": 2083,
+      "plain_reversal_equal": false,
+      "reverse_complement_equal": true,
+      "reverse_complement_sha256": "bab787e019da1bbd7748b2eaa8bb2680a2b9e5dffe522df97d08d7fe6c4ab15d",
+      "same_orientation_equal": false
+    }
+  ]
+}

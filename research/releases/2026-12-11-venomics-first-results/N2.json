@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "gate": "N2",
+  "date": "2026-12-11",
+  "timezone": "Australia/Brisbane",
+  "work_package": "WP-VENOMICS-RESULTS-01",
+  "decision": "accepted_for_bounded_aggregate_publication",
+  "publication_status": "prepared_requires_actual_trusted_publisher_and_immutable_readback",
+  "source_execution_pull_request": 215,
+  "source_repository": "https://github.com/edithatogo/rare-venomics",
+  "source_revision": "17750903c36273f475dd6110828d04b346dcd98e",
+  "source_tree": "a803cf5e0f52dfd31b0aed1229b27e4822b63d4a",
+  "immutable_n1_revision": "ffc248ac7bd32b1d33c54a4e9ee85fe1ad3738d3",
+  "freeze_path": "research/analyses/venomics-first-results-2026-12-11/freeze.json",
+  "freeze_sha256": "0e27a53c9466e114618d4c80fed246c1d04dec0ac771f14a15e20812bcf3f98a",
+  "source_hub_revision": "5d6bc611a16e39b061c670f60611a05a3b187afe",
+  "actual_execution": {
+    "run_id": 48696921838,
+    "artifact_id": 16479199845,
+    "artifact_size_bytes": 5433357,
+    "artifact_sha256": "9491365e656764644fd8b6ad7938d7d28f77826190c469f07a4993571d9f4c5c",
+    "receipt": "execution.json",
+    "all_three_consumers_succeeded": true,
+    "complete_scientific_outputs": 5,
+    "source_objects_used": 20,
+    "additional_pinned_aihw_projection": true,
+    "elapsed_seconds_including_retrieval": 9.149,
+    "maximum_child_peak_rss_bytes": 325533696,
+    "rss_semantics": "Linux maximum child-process peak, not cumulative memory.",
+    "historic_executed_pending_N2_status_retained": true
+  },
+  "source_receiving": {
+    "strict_run_id": 48696921855,
+    "full_checks_passed": 44,
+    "full_checks_total": 44,
+    "native_hook_run_id": 48695463123,
+    "review": "reviews/execution-source-receiving.json",
+    "same_reviewed_and_received_tree": true,
+    "source_fingerprint_sha256": "74eeab97781172e1332cfb461ebc4ac32aef312d16b481c622da69e307c30c62"
+  },
+  "complete_reviewed_scopes": {
+    "V01.results": "116-person relative-admission ascertainment, full windows/markers/transition families; 14-pair linked pilot shared with V02.results.",
+    "V01.aggregate_results": "Selected AIHW Tables 6, 7 and 9 and AVIP published denominator audits; suppression and incompatible totals retained.",
+    "V02.animal_results": "Fourteen individual culprit venom profiles, both spectral representations, 11 combined/13 split families and complete summaries over all 91 dependent distances.",
+    "V02.results": "The same single linked pilot: 13 exact rank associations, 3003 allocations, Holm family and all 14 omission families; none meets the adjusted threshold.",
+    "T06.host_response_results": "Four deposited donor contexts, all 53826 input features accounted for, 15557 eligible, 38269 excluded and 62228 response rows."
+  },
+  "independent_review_records": [
+    "reviews/n2-v01.json",
+    "reviews/n2-bothrops.json",
+    "reviews/t06-independent.json",
+    "reviews/n2-t06.json",
+    "reviews/n2-t06-searches.json"
+  ],
+  "historical_review_path_mapping": {
+    "reviews/n2-t06.json:novelty.search_receipt": "reviews/n2-t06-searches.json",
+    "reviews/n2-t06.json:independent_acceptance.path": "reviews/t06-independent.json"
+  },
+  "transport": "packaging.json binds deterministic gzip to unchanged executed CSVs; round-trip byte equality verified.",
+  "presentation": "figures/provenance.json and figures/visual-review.json bind the standard plotting script and observed PNG review.",
+  "increment": "Finite-source benchmark: ascertainment-window accounting, complete animal representations, complete multiplicity-adjusted association family, and donor heterogeneity/omission sensitivity.",
+  "novelty_limits": "Original studies and structural QC were known at N1. Bounded N2 searches support no priority or exhaustive absence claim. No standalone mechanistic or clinical paper selected.",
+  "unchanged_boundaries": [
+    "Frozen N1, source objects, consumer implementation and executed result bytes remain unchanged.",
+    "Clinical, animal, response and Australian aggregate questions retain distinct units; only the 14 source-defined Bothrops pairs form the selected direct join.",
+    "No patient/donor-labelled derived values, private omission families or source scripts are included in public outputs.",
+    "Captive Control is excluded; no invented animal covariates, controls, replication, biological effect or missing suppressed cell.",
+    "No causal treatment effect, clinical deployment, germline susceptibility, population inference or journal submission.",
+    "GSE248215, GSE334138, GSE92866, other animal contexts and eAtlas retain their distinct limitations and open work.",
+    "Existing trusted publisher and source-specific rights apply; no new uploader, workflow, scheduler, paid compute or correspondence."
+  ],
+  "root_card_preimage": {
+    "observed_hub_revision": "1aa3cc28731c6386079c7bb7abb4b38b03d83de3",
+    "size_bytes": 10010,
+    "sha256": "289f3c6272a3527f2cfc044233139aacf214e8da86b4b110ae61278020d467c2",
+    "all_existing_content_preserved_as_prefix": true,
+    "license_other_unchanged": true
+  },
+  "decisions_requiring_user_input": [],
+  "bound_files": [
+    {
+      "path": "N2.md",
+      "size_bytes": 19570,
+      "sha256": "73a0af9bb54451fbb6e415de488af2d3bc525ac91952f9507a2d1ad8445df2ea"
+    },
+    {
+      "path": "NOTICE.md",
+      "size_bytes": 5938,
+      "sha256": "1868b8ffd26ed6ee4f9038f52a168b2660fb0b88b4af48667d43bb6f3a1b6557"
+    },
+    {
+      "path": "dataset-card.md",
+      "size_bytes": 12878,
+      "sha256": "b9ddadbeb99e2714c8c18ab24e40928de554dc943b74afd88ea7780a6b44aad7"
+    },
+    {
+      "path": "execution.json",
+      "size_bytes": 7866,
+      "sha256": "56e20128bfddb78c4b8424d409af80f65461e7b83028fe3a530072afc52752c8"
+    },
+    {
+      "path": "figures/plot.py",
+      "size_bytes": 10711,
+      "sha256": "352629bee7726876f31be4972ba69e8c69eea723919c4d1c60f3f2e2fa7ab2a4"
+    },
+    {
+      "path": "figures/provenance.json",
+      "size_bytes": 1388,
+      "sha256": "112e4279195d4739439603de6e991e8206b9d33fc72856f37700d7faa94c6f6e"
+    },
+    {
+      "path": "figures/summary.png",
+      "size_bytes": 516076,
+      "sha256": "3a1930e5aefa328626580df5e1288990a3d9a0a9654285e98a0395393a57a0a0"
+    },
+    {
+      "path": "figures/summary.svg",
+      "size_bytes": 83608,
+      "sha256": "ce39b652e205c32fd22bcaaca5b460b45a6edcfa5d62c05d303c9a7661ae1ef7"
+    },
+    {
+      "path": "figures/visual-review.json",
+      "size_bytes": 2285,
+      "sha256": "8a30d633fc95f844dd8f9870de04f3766d5e52b9159352fe77036389c65b9623"
+    },
+    {
+      "path": "packaging.json",
+      "size_bytes": 1553,
+      "sha256": "d2e80dcbfcdb5fafb2a53ef672db54e73d6ac43de06474ce5de2952a882227c8"
+    },
+    {
+      "path": "payloads/bothrops/results.json",
+      "size_bytes": 40371,
+      "sha256": "33d7aebf0033b94e9e4ed577907ad87da99b390a9fdac9ee7061da0081c3f7b1"
+    },
+    {
+      "path": "payloads/t06/excluded-features.csv.gz",
+      "size_bytes": 295654,
+      "sha256": "46dcf0eecd44be6cb5c07e66701dc9eb3ff22594a9a0bf37c6f1ac9fffad4235"
+    },
+    {
+      "path": "payloads/t06/feature-response.csv.gz",
+      "size_bytes": 5134805,
+      "sha256": "3a31b65046c13329acf2048d69cc3d69c5ae7ae0ffc32f35a2f74287f532dfdf"
+    },
+    {
+      "path": "payloads/t06/receipt.json",
+      "size_bytes": 6602,
+      "sha256": "6e5188c0f711b57498333e1d034990e0c71e3685c8cc94a9132ec4d3c52ad9f6"
+    },
+    {
+      "path": "payloads/v01/results.json",
+      "size_bytes": 25453,
+      "sha256": "9015d19bc0749ce5db4a02915fe3973ea16d481e4c46ae6b7304f58b49d6b4ec"
+    },
+    {
+      "path": "reviews/execution-source-receiving.json",
+      "size_bytes": 11962,
+      "sha256": "509019bb1e9d945115fbb0736d4e85b6630d5754aca6f52edba7e73de723f237"
+    },
+    {
+      "path": "reviews/n2-bothrops.json",
+      "size_bytes": 28051,
+      "sha256": "f8f69a93f82a44c598a888f077d248ce0e45ea9350af0fceacc3c8594e363586"
+    },
+    {
+      "path": "reviews/n2-t06-searches.json",
+      "size_bytes": 4095,
+      "sha256": "c6fb092f61b910a3721a45bbf248c738e101ba6ce0f3197aba48f7b84f65e76b"
+    },
+    {
+      "path": "reviews/n2-t06.json",
+      "size_bytes": 12238,
+      "sha256": "19c49a8136e979ce424cc49d4bb59b84dd4a17ab2a40c71e01da2da66bdda138"
+    },
+    {
+      "path": "reviews/n2-v01.json",
+      "size_bytes": 14975,
+      "sha256": "115be7cb69f1f35d457a7c3c62de92144efbe595a1393036e9644554df909d75"
+    },
+    {
+      "path": "reviews/t06-independent.json",
+      "size_bytes": 6700,
+      "sha256": "5830bdde08d5f23ad9d26682c77880c8b88b7bedce4697eda8b0ce10e49b9a87"
+    },
+    {
+      "path": "strict-gate.json",
+      "size_bytes": 235,
+      "sha256": "f04e14d86c5f19511f1025d2cb5e0ab773080a6a6aabc07982fc93692480637e"
+    }
+  ]
+}

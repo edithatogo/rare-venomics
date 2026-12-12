@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "analysis_date_brisbane": "2026-12-11",
+  "scope": "Pre-execution method qualification on invented data only",
+  "execution_mode": "actual local standard-library consumer and separately implemented pair-count numerical oracle; independent scientific agent review is separate",
+  "source_sha256": {
+    "scripts/venomics_bothrops_results.py": "5135b02e875100120fe1192863e61f4f87de1bbd31d27024079660be1d793d09",
+    "scripts/tests/test_venomics_bothrops_results.py": "c4f8594588973cbc768f14b0e7c8a214db6284c64e436901021a5ffbb0f6844a"
+  },
+  "python_version": "Python 3.15.2",
+  "commands": [
+    {
+      "command": [
+        "tools/hf-release/.venv/bin/ruff",
+        "check",
+        "scripts/venomics_bothrops_results.py",
+        "scripts/tests/test_venomics_bothrops_results.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.012,
+      "output_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "output": "All checks passed!\n"
+    },
+    {
+      "command": [
+        "tools/hf-release/.venv/bin/ruff",
+        "format",
+        "--check",
+        "scripts/venomics_bothrops_results.py",
+        "scripts/tests/test_venomics_bothrops_results.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.0126,
+      "output_sha256": "3bc53bf3e981a98a34a852e175bf9b77af841edea74fca595d9aedcbaf9a4938",
+      "output": "2 files already formatted\n"
+    },
+    {
+      "command": [
+        "tools/hf-release/.venv/bin/pyright",
+        "scripts/venomics_bothrops_results.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.8391,
+      "output_sha256": "6d88a1b220adb7a3d62092b6e38431f0b3fe8babe9864fab90e5849766260332",
+      "output_summary": "Zero errors, zero warnings and zero informational diagnostics.",
+      "output_representation": "Normalized summary; complete original stdout is retained outside checkout and bound by output_sha256."
+    },
+    {
+      "command": [
+        "tools/hf-release/.venv/bin/coverage",
+        "run",
+        "--data-file=/workspace/scratch/69160ffc2ae8/design-private/bothrops-first-results-searches/coverage-received-repair",
+        "--source=venomics_bothrops_results",
+        "--branch",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_venomics_bothrops_results.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.7923,
+      "output_sha256": "7783e02ce1f4d759dbca7d93ee2f8e6fd36740868abecc68eea131bd731d0d23",
+      "output": "test_complete_family_omissions_and_animal_count (test_venomics_bothrops_results.NumericalQualification.test_complete_family_omissions_and_animal_count) ... ok\ntest_descriptive_composition_known_answers (test_venomics_bothrops_results.NumericalQualification.test_descriptive_composition_known_answers) ... ok\ntest_exact_rational_ties_and_permutation_invariance (test_venomics_bothrops_results.NumericalQualification.test_exact_rational_ties_and_permutation_invariance) ... ok\ntest_exact_statistic_against_independent_pair_count_reference (test_venomics_bothrops_results.NumericalQualification.test_exact_statistic_against_independent_pair_count_reference) ... ok\ntest_fixed_dictionary_import_and_source_mapping_guards (test_venomics_bothrops_results.NumericalQualification.test_fixed_dictionary_import_and_source_mapping_guards) ... ok\ntest_frozen_identity_private_boundary_and_cli_on_invented_source (test_venomics_bothrops_results.NumericalQualification.test_frozen_identity_private_boundary_and_cli_on_invented_source) ... ok\ntest_holm_full_family_and_order (test_venomics_bothrops_results.NumericalQualification.test_holm_full_family_and_order) ... ok\ntest_known_ties_extremeness_complete_null_and_full_design (test_venomics_bothrops_results.NumericalQualification.test_known_ties_extremeness_complete_null_and_full_design) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.576s\n\nOK\n"
+    },
+    {
+      "command": [
+        "tools/hf-release/.venv/bin/coverage",
+        "json",
+        "--data-file=/workspace/scratch/69160ffc2ae8/design-private/bothrops-first-results-searches/coverage-received-repair",
+        "-o",
+        "/workspace/scratch/69160ffc2ae8/design-private/bothrops-first-results-searches/coverage-received-repair.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.1748,
+      "output_sha256": "975c4afe209eb1903ca87949e315699625dfa4a3e0bd1ae7d0cccc8306f256ed",
+      "output": "Wrote JSON report to /workspace/scratch/69160ffc2ae8/design-private/bothrops-first-results-searches/coverage-received-repair.json\n"
+    }
+  ],
+  "coverage": {
+    "covered_lines": 179,
+    "num_statements": 180,
+    "percent_covered": 99.16666666666667,
+    "percent_covered_display": "99",
+    "missing_lines": 1,
+    "excluded_lines": 0,
+    "percent_statements_covered": 99.44444444444444,
+    "percent_statements_covered_display": "99",
+    "num_branches": 60,
+    "num_partial_branches": 1,
+    "covered_branches": 59,
+    "missing_branches": 1,
+    "percent_branches_covered": 98.33333333333333,
+    "percent_branches_covered_display": "98"
+  },
+  "known_answer_contracts": [
+    "80 seeded n=3..8 tied rational examples compare every exact numerator, denominator and doubled U against Cartesian binary-label enumeration using pairwise comparisons rather than ranks.",
+    "Unbalanced tied example returns absolute-extremeness p=1/4, distinguishing twice-smallest-tail p=1/2.",
+    "Fourteen-unit complete separation has exact2/3003; constant signals have p=1 and zero effect.",
+    "Exact rational near-ties remain distinct when ordinary float casting would collapse them.",
+    "Full synthetic fourteen-unit calculation retains13primary and14complete13-group omission families; omission denominators1287or1716.",
+    "Eleven/thirteen group animal resolutions and two metrics each retain14animals and91dependent distances.",
+    "Known composition invariance and Hellinger0/1; type7quartiles; complete Holm family and order invariance.",
+    "Source dictionary import allowlist, original-schema/closure guards, frozen protocol/source pin rejection, outside-checkout output boundary, restrictive working-file permissions and CLI on invented source."
+  ],
+  "prior_failures_and_repairs": [
+    {
+      "outcome": "Ruff B905 missing explicit strict on checked equal-length zip",
+      "repair": "Added strict=True; final actual lint recorded."
+    },
+    {
+      "outcome": "First coverage --source argument incorrectly used a filename; no data collected despite passing8tests.",
+      "repair": "Corrected to module name; final measured coverage is authoritative. The first no-data run is not acceptance."
+    },
+    {
+      "outcome": "Pyright inferred str|Any for mixed result dictionary fields.",
+      "repair": "Declared list[Record] explicitly; no change to numeric calculations; final strict check recorded."
+    },
+    {
+      "outcome": "Independent reviewer found unconditional all_omission_families_retained key overclaimed retention when optional private output was omitted.",
+      "repair": "Renamed to all_omission_families_evaluated and separately report full_labelled_omission_families_retained, true only after a private file is written. Added tests for both dispositions; numerical contract unchanged.",
+      "reviewer": "/root/v01_results",
+      "final_receiving_commands": "Current commands and current source hashes in this receipt."
+    }
+  ],
+  "real_source_analyses_executed": false,
+  "decision": "method_fixture_pass_pending_independent_review",
+  "limitations": [
+    "Synthetic and input-contract qualification does not prove source biological validity or label exchangeability.",
+    "No actual source clinical association or profile summary has been run.",
+    "Hosted execution and receiving-main identity remain the integrator's acceptance boundary."
+  ],
+  "prior_execution_before_retention_repair": {
+    "source_sha256": {
+      "scripts/venomics_bothrops_results.py": "e28e6dafaab6114094dfa36605e04b8367052c169f7ee0273f1baa1923e3315f",
+      "scripts/tests/test_venomics_bothrops_results.py": "54a05177564867b02c6b81a65e1f20258edca9c2d5e5d163462a20e2c018a6a2"
+    },
+    "commands": [
+      {
+        "command": [
+          "tools/hf-release/.venv/bin/ruff",
+          "check",
+          "scripts/venomics_bothrops_results.py",
+          "scripts/tests/test_venomics_bothrops_results.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.0567,
+        "output_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+        "output": "All checks passed!\n"
+      },
+      {
+        "command": [
+          "tools/hf-release/.venv/bin/ruff",
+          "format",
+          "--check",
+          "scripts/venomics_bothrops_results.py",
+          "scripts/tests/test_venomics_bothrops_results.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.0192,
+        "output_sha256": "3bc53bf3e981a98a34a852e175bf9b77af841edea74fca595d9aedcbaf9a4938",
+        "output": "2 files already formatted\n"
+      },
+      {
+        "command": [
+          "tools/hf-release/.venv/bin/pyright",
+          "scripts/venomics_bothrops_results.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 1.8626,
+        "output_sha256": "6d88a1b220adb7a3d62092b6e38431f0b3fe8babe9864fab90e5849766260332",
+        "output_summary": "Zero errors, zero warnings and zero informational diagnostics.",
+        "output_representation": "Normalized summary; complete original stdout is retained outside checkout and bound by output_sha256."
+      },
+      {
+        "command": [
+          "tools/hf-release/.venv/bin/coverage",
+          "run",
+          "--data-file=/workspace/scratch/69160ffc2ae8/design-private/bothrops-first-results-searches/coverage-final",
+          "--source=venomics_bothrops_results",
+          "--branch",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "scripts/tests",
+          "-p",
+          "test_venomics_bothrops_results.py",
+          "-v"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.8545,
+        "output_sha256": "9477f36d46fc75a429665db19a36a15a97127060b8e82377211cc87663a0a367",
+        "output": "test_complete_family_omissions_and_animal_count (test_venomics_bothrops_results.NumericalQualification.test_complete_family_omissions_and_animal_count) ... ok\ntest_descriptive_composition_known_answers (test_venomics_bothrops_results.NumericalQualification.test_descriptive_composition_known_answers) ... ok\ntest_exact_rational_ties_and_permutation_invariance (test_venomics_bothrops_results.NumericalQualification.test_exact_rational_ties_and_permutation_invariance) ... ok\ntest_exact_statistic_against_independent_pair_count_reference (test_venomics_bothrops_results.NumericalQualification.test_exact_statistic_against_independent_pair_count_reference) ... ok\ntest_fixed_dictionary_import_and_source_mapping_guards (test_venomics_bothrops_results.NumericalQualification.test_fixed_dictionary_import_and_source_mapping_guards) ... ok\ntest_frozen_identity_private_boundary_and_cli_on_invented_source (test_venomics_bothrops_results.NumericalQualification.test_frozen_identity_private_boundary_and_cli_on_invented_source) ... ok\ntest_holm_full_family_and_order (test_venomics_bothrops_results.NumericalQualification.test_holm_full_family_and_order) ... ok\ntest_known_ties_extremeness_complete_null_and_full_design (test_venomics_bothrops_results.NumericalQualification.test_known_ties_extremeness_complete_null_and_full_design) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.613s\n\nOK\n"
+      },
+      {
+        "command": [
+          "tools/hf-release/.venv/bin/coverage",
+          "json",
+          "--data-file=/workspace/scratch/69160ffc2ae8/design-private/bothrops-first-results-searches/coverage-final",
+          "-o",
+          "/workspace/scratch/69160ffc2ae8/design-private/bothrops-first-results-searches/coverage-final.json"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.2366,
+        "output_sha256": "537eee341580a3bdbba48f2572d82f474dfd5c0a871cdaf8621fa46977038d56",
+        "output": "Wrote JSON report to /workspace/scratch/69160ffc2ae8/design-private/bothrops-first-results-searches/coverage-final.json\n"
+      }
+    ],
+    "coverage": {
+      "covered_lines": 178,
+      "num_statements": 179,
+      "percent_covered": 99.16317991631799,
+      "percent_covered_display": "99",
+      "missing_lines": 1,
+      "excluded_lines": 0,
+      "percent_statements_covered": 99.44134078212291,
+      "percent_statements_covered_display": "99",
+      "num_branches": 60,
+      "num_partial_branches": 1,
+      "covered_branches": 59,
+      "missing_branches": 1,
+      "percent_branches_covered": 98.33333333333333,
+      "percent_branches_covered_display": "98"
+    }
+  }
+}

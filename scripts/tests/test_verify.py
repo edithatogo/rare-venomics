@@ -17,6 +17,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import bootstrap
 import check_contracts
+import hooks
 import verify
 from bootstrap import extract_binary, verified
 from check_contracts import validate_graph
@@ -27,6 +28,8 @@ class VerificationContracts(unittest.TestCase):
     def test_history_gate_detects_a_merge_only_secret_after_its_removal(self):
         original_git = verify.git
         original_check = verify.run_check
+        tooling = hooks.configured_tooling()
+        hooks.validate_tooling(tooling)
         environment = {
             key: value for key, value in os.environ.items() if not key.startswith("GIT_")
         }
@@ -64,7 +67,6 @@ class VerificationContracts(unittest.TestCase):
             (root / "merge-only.txt").write_text(canary + "\n", encoding="utf-8")
             git("add", ".")
             git("commit", "-m", "Merge with a synthetic canary")
-            merge_commit = git("rev-parse", "HEAD")
             git("rm", "merge-only.txt")
             git("commit", "-m", "Remove the synthetic canary")
             artifacts = {
@@ -82,8 +84,17 @@ class VerificationContracts(unittest.TestCase):
 
             def check(name, command, output, environment, *, expected=None):
                 if name == "history-secrets":
+                    config = output / "history-control.toml"
+                    config.write_text("[extend]\nuseDefault = true\n")
                     without_merge_diffs = [
-                        arg.replace(" --diff-merges=first-parent", "") for arg in command
+                        str(tooling.gitleaks),
+                        "git",
+                        ".",
+                        "--log-opts=--all --full-history --no-ext-diff --no-textconv",
+                        "--config",
+                        str(config),
+                        "--redact=100",
+                        "--no-banner",
                     ]
                     control = original_check(
                         "history-without-merge-diffs",
@@ -93,11 +104,24 @@ class VerificationContracts(unittest.TestCase):
                         root=root,
                     )
                     self.assertEqual(control["exit_code"], 0)
+                    self.assertEqual(command, [sys.executable, "scripts/hooks.py", "scan-history"])
+                    with (
+                        patch.object(hooks, "ROOT", root),
+                        patch.object(hooks, "configured_tooling", return_value=tooling),
+                        (output / "history-secrets.log").open("w") as log,
+                        redirect_stdout(log),
+                    ):
+                        code = hooks.scan_history()
+                    return {
+                        "name": name,
+                        "command": command,
+                        "status": "failed" if code else "passed",
+                        "exit_code": code,
+                    }
                 if name in (
                     "gitleaks-version",
                     "source-secrets",
                     "complete-history",
-                    "history-secrets",
                 ):
                     return original_check(
                         name, command, output, environment, expected=expected, root=root
@@ -121,9 +145,18 @@ class VerificationContracts(unittest.TestCase):
             log = (output / "history-secrets.log").read_text(encoding="utf-8")
             self.assertEqual(code, 1, log)
             self.assertEqual(receipt["failed_checks"], ["history-secrets"])
-            self.assertIn("leaks found: 1", log)
-            self.assertIn(f"rule=github-pat commit={merge_commit} line=1", log)
-            self.assertRegex(log, r"path_sha256=[0-9a-f]{64}")
+            history = json.loads(log)
+            self.assertEqual(history["finding_count"], 1)
+            self.assertEqual(
+                history["findings"],
+                [
+                    {
+                        "rule_id": "github-pat",
+                        "line": 1,
+                        "path_sha256": hashlib.sha256(b"merge-only.txt").hexdigest(),
+                    }
+                ],
+            )
             self.assertNotIn(canary, log)
             self.assertNotIn("merge-only.txt", log)
 
@@ -414,11 +447,13 @@ class VerificationContracts(unittest.TestCase):
                 names = "README.md\0data.json\0conductor/dependencies.json\0"
                 with (
                     patch.object(check_contracts, "ROOT", root),
+                    patch.object(check_contracts, "validate_repository") as packages,
                     patch.object(check_contracts.subprocess, "check_output", return_value=names),
                     redirect_stdout(io.StringIO()),
                 ):
                     if scenario == "valid":
                         check_contracts.main()
+                        packages.assert_called_once_with(root)
                     else:
                         with self.assertRaises(ValueError):
                             check_contracts.main()
@@ -542,10 +577,12 @@ class VerificationContracts(unittest.TestCase):
                     patch.object(sys, "argv", arguments),
                     patch.object(bootstrap.subprocess, "run") as execute,
                     patch.object(bootstrap, "install_native") as native,
+                    patch.object(bootstrap, "install_engine") as context_engine,
                     redirect_stdout(io.StringIO()),
                 ):
                     bootstrap.main()
                 native.assert_called_once_with(Path(folder))
+                context_engine.assert_called_once()
                 if native_only:
                     execute.assert_not_called()
                 else:

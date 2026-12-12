@@ -15,7 +15,8 @@ analysis owner, with V02 responsible for the animal and venom contribution.
 Qualify the animal inputs and selected method within one V01-owned N1 contract,
 then record one results receipt covering both streams. These animal requirements
 apply only to a question that consumes V02 evidence; V01's other questions keep
-their own applicable admission. Do not count the shared comparison as two studies.
+their own applicable admission. Do not count the shared comparison as two
+studies.
 
 The [initial source assessment](spec.md#initial-source-assessment) establishes
 scientific precedents, not a ready combined dataset. No first outcome or cohort
@@ -26,11 +27,41 @@ a second scientific project or permit patient-level processing here.
 
 ## Bounded sequence
 
-| Milestone | Input and action | Acceptance and current state |
-|---|---|---|
-| `V02.source_feasibility` | Reuse the V01 source register and the cited candidate papers. Identify available taxa, specimens, modalities, clinical outcomes, overlap and access conditions. | Complete for the [accepted and archived bounded increment](../../archive/v02_source_feasibility_20261129/index.md): nine-source availability/linkage table, four actual metadata-response receipts, offline replay and a narrow/hold decision. No scientific artifact or clinical dataset admission is implied. |
-| `V02.animal_evidence` | Qualify the selected animal/venom inputs at their existing source owner. Preserve identifiers, source versions, assay context, pooling, repeat measurements and uncertainty. | Pending. The [provenance follow-up](../../../research/qualification/v02-provenance-reconciliation-2026-11-29.md) corrects source interpretation; selected artifacts, reuse terms, independent biological units, method QC and a defensible clinical link remain to be qualified. |
-| `V02.results` | Contribute animal and venom interpretation to the admitted V01-owned comparison; preserve the full analysis family and assess incremental information and uncertainty. | Planned: requires `V02.animal_evidence` and `V01.results` for the same identified question and frozen inputs. Reference its single N1 contract, results receipt, approved aggregates, null findings, deviations and N2. An unrelated V01 result cannot satisfy this milestone. Recheck N3 before any separately authorised submission. |
+1. Milestone: `V02.source_feasibility`
+
+   Input and action: Reuse the V01 source register and the cited candidate
+   papers. Identify available taxa, specimens, modalities, clinical outcomes,
+   overlap and access conditions.
+
+   Acceptance and current state: Complete for the [accepted and archived bounded
+   increment](../../archive/v02_source_feasibility_20261129/index.md):
+   nine-source availability/linkage table, four actual metadata-response
+   receipts, offline replay and a narrow/hold decision. No scientific artifact
+   or clinical dataset admission is implied.
+
+2. Milestone: `V02.animal_evidence`
+
+   Input and action: Qualify the selected animal/venom inputs at their existing
+   source owner. Preserve identifiers, source versions, assay context, pooling,
+   repeat measurements and uncertainty.
+
+   Acceptance and current state: Pending. The [provenance
+   follow-up](../../../research/qualification/v02-provenance-reconciliation-2026-11-29.md)
+   corrects source interpretation; selected artifacts, reuse terms, independent
+   biological units, method QC and a defensible clinical link remain to be
+   qualified.
+
+3. Milestone: `V02.results`
+
+   Input and action: Contribute animal and venom interpretation to the admitted
+   V01-owned comparison; preserve the full analysis family and assess
+   incremental information and uncertainty.
+
+   Acceptance and current state: Planned: requires `V02.animal_evidence` and
+   `V01.results` for the same identified question and frozen inputs. Reference
+   its single N1 contract, results receipt, approved aggregates, null findings,
+   deviations and N2. An unrelated V01 result cannot satisfy this milestone.
+   Recheck N3 before any separately authorised submission.
 
 Statuses and prerequisites are maintained in
 [dependencies.json](../../dependencies.json). Existing milestone objects and
@@ -44,29 +75,42 @@ clinical or methylation gate.
 The 29 November review corrects the Alatina adult/larval relationship and
 separates its additional morphological voucher from the sequenced material.
 It preserves the raw metadata literals, original hashes and documented
-cross-project reuse. A [dated V01 refinement](../../../research/literature/2026-11-29-v01-identification-refinement.json)
+cross-project reuse. A [dated V01
+refinement](../../../research/literature/2026-11-29-v01-identification-refinement.json)
 records genus-level identification in the Thai Morbakka report and the repeated
 pain-description units in the later broad-group comparison. Neither source
 supports a new named-species join or changes the clinical hold.
 
-The [reconciliation receipt](../../../research/qualification/v02-provenance-reconciliation-2026-11-29.md)
+The [reconciliation
+receipt](../../../research/qualification/v02-provenance-reconciliation-2026-11-29.md)
 binds the amended register to its historical version and records the checks.
 This is a bounded source task within animal-evidence qualification. The broader
 milestone remains pending. Next, qualify a selected source's actual biological
 units and the event-linked identification needed for the chosen comparison.
 An assembly parser becomes useful only when an actual official response and a
-selected assembly consumer justify it; a catalogue-page join is not a byte receipt.
+selected assembly consumer justify it; a catalogue-page join is not a byte
+receipt.
 
 ### Taxonomic-context correction — 30 November
 
-The [dated taxonomic receipt](../../../research/qualification/v02-taxonomic-reconciliation-2026-11-30.md) resolves the historical names *Alatina moseri* and *A. mordens* to accepted *A. alata* using published morphological/genetic systematics and WoRMS name records. Preserve original labels and locality; do not use synonym names as separate species groups. A taxonomic mapping does not establish clinical culprit identity, genomic specimen independence or equivalent venom across populations. The V01-owned clinical comparison stays held; no new catalogue service, sequence downloads or scientific method is required for this source correction.
+The [dated taxonomic
+receipt](../../../research/qualification/v02-taxonomic-reconciliation-2026-11-30.md)
+resolves the historical names *Alatina moseri* and *A. mordens* to accepted *A.
+alata* using published morphological/genetic systematics and WoRMS name records.
+Preserve original labels and locality; do not use synonym names as separate
+species groups. A taxonomic mapping does not establish clinical culprit
+identity, genomic specimen independence or equivalent venom across populations.
+The V01-owned clinical comparison stays held; no new catalogue service, sequence
+downloads or scientific method is required for this source correction.
 
 ## Reuse decisions and review
 
-Ponytail full: use the existing catalogue, source receipts, identity conventions,
+Ponytail full: use the existing catalogue, source receipts, identity
+conventions,
 rights decisions, N0/N1 process, method qualification and release tooling. The
 current consumer needs a source table and repeatable checks on the four metadata
-responses actually retrieved. The small [offline replay](../../../scripts/venomics_metadata.py)
+responses actually retrieved. The small [offline
+replay](../../../scripts/venomics_metadata.py)
 checks exact identities and projects selected fields through the existing Python
 runtime and test discovery. The observed thesis/deposit distinction and shared
 specimens justify these checks. It adds no network acquisition, dependencies or
@@ -81,8 +125,10 @@ unchanged admission criteria as well as unnecessary complexity.
 
 Run the targeted metadata replay tests, the replay against the actual responses,
 `python scripts/check_contracts.py` and `git diff --check`; compare existing
-milestone objects with the base revision. The full strict suite and repository-required
-native-hook, hosted privacy/dependency and provider checks still apply before merge.
+milestone objects with the base revision. The full strict suite and
+repository-required
+native-hook, hosted privacy/dependency and provider checks still apply before
+merge.
 Record the observed revision and results in the integration PR. A passing
 documentation check does not close any scientific milestone. Keep V02 open
 until its scientific exit criteria pass; planning alone is not completion.
@@ -98,11 +144,11 @@ assertion as measured animal evidence. No new structural, sequence-function,
 toxin-design or activity-prediction workflow is introduced; the clinical
 comparison remains held on the existing V02/V01 requirements.
 
-
 ### 7 December — bounded Darwin Core source-context preparation
 
 Use the [official Darwin Core terms](https://dwc.tdwg.org/list/) and the
-[MaterialEntityID term definition](http://rs.tdwg.org/dwc/terms/materialEntityID).
+[MaterialEntityID term
+definition](http://rs.tdwg.org/dwc/terms/materialEntityID).
 The current terms list records the 13 October 2026 recommendation to use
 MaterialEntity / materialEntityID instead of MaterialSample / materialSampleID.
 A material entity is a physical object, not the digital record describing it;
@@ -124,7 +170,8 @@ event identities, the selected consumer's versioned schema, appropriate
 measurement semantics, rights and validation.
 
 Actual local receiving replay (Python 3.13.5, coverage 7.13.3):
-the prior source [metadata projection](../../../research/catalogue/v02/2026-11-29/metadata.json)
+the prior source [metadata
+projection](../../../research/catalogue/v02/2026-11-29/metadata.json)
 SHA-256 6b4b99816322f90523ddcf53356cdeff001b1e76828d02882965e1f5c2db1233
 and Git blob 2e9f4cec236f89b42f99469a5fe864daa1c1f0de matched. The
 existing parser blob 3545cf5d4e22d4eaaaddc463014e82461a67e67d matched.
@@ -138,11 +185,22 @@ No output payload was committed. No new dependencies. Full hosted strict,
 native-hook, independent review and receiving-main verification remain
 required. This increment does not change the scientific milestones.
 
-**Formatting-only successor, 7 December.** Hosted run [47797719956](https://github.com/edithatogo/rare-venomics/actions/runs/47797719956) failed solely at python-format. Retrieved artifact 16049727190 (191,813 bytes; SHA-256 50e49e161d2d9e358658089ac0c4835e182524ba3b146c127c15b04dfcbd665d, ZIP CRC pass), and its python-format.log identifies only the new context module. Split the compared identity and URI into named locals; no changed projection meaning. Actual local eight-test replay passed, 30/30 statements and 14/14 branches; exact output remains 4,446 bytes and SHA-256 3c0b2c720b381ed71983b696656657a000d983f2b8fea6d7760f6f358a528293. Local Ruff executable unavailable; hosted format acceptance remains required. Preserve the failed prior run.
+**Formatting-only successor, 7 December.** Hosted run
+[47797719956](https://github.com/edithatogo/rare-venomics/actions/runs/47797719956)
+failed solely at python-format. Retrieved artifact 16049727190 (191,813 bytes;
+SHA-256 50e49e161d2d9e358658089ac0c4835e182524ba3b146c127c15b04dfcbd665d, ZIP
+CRC pass), and its python-format.log identifies only the new context module.
+Split the compared identity and URI into named locals; no changed projection
+meaning. Actual local eight-test replay passed, 30/30 statements and 14/14
+branches; exact output remains 4,446 bytes and SHA-256
+3c0b2c720b381ed71983b696656657a000d983f2b8fea6d7760f6f358a528293. Local Ruff
+executable unavailable; hosted format acceptance remains required. Preserve the
+failed prior run.
 
 ### 7 December — Darwin Core context receiving record
 
-The [bounded engineering archive](../../archive/engineering_receiving_20261207/index.md)
+The [bounded engineering
+archive](../../archive/engineering_receiving_20261207/index.md)
 records the final #142 receiving outcome for the unchanged #139 context
 payload; #139 is superseded for delivery, not independently merged.
 Original source bytes, formatting failure and deterministic replay remain
@@ -152,3 +210,15 @@ admission false. Final-main checks passed for this bounded engineering
 reception. V02.animal_evidence and the V01-owned clinical comparison remain
 held on source-supported units/linkage, rights, method and their scientific
 requirements; no physical specimen or human-exposure identity is inferred.
+
+## 11 December 2026 independent animal stream
+
+[WP-VENOMICS-SOURCES-01](../../../research/qualification/venomics-source-expansion-2026-12-11/README.md)
+receives 33 original animal-source objects across six source groups/five study
+contexts. Independent animal questions use `V02.animal_n1_admission` then
+`V02.animal_results` ; the existing `V02.results` is reserved for a qualified
+shared V01 question. Register exact specimen/pool units, assay evidence and
+source QC before N0/N1; no human linkage is required for an animal-only
+question. Bothrops provides 14 selected linked pairs as a possible joint
+question, with its control unit still unresolved. Source availability and
+storage do not complete animal-evidence qualification.

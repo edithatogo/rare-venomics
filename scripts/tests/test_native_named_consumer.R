@@ -1,6 +1,240 @@
 #!/usr/bin/env Rscript
 # Requires the existing pinned native R/limma environment and #27 exports.
+atlas_test_streaming_m <- function(env) {
+    root <- tempfile("atlas-streaming-invented-")
+    stopifnot(dir.create(root))
+    on.exit(unlink(root,recursive=TRUE),add=TRUE)
+    probes <- sprintf("cg%08d",seq_len(4L))
+    samples <- sprintf("qc-%04d",seq_len(8L))
+    tokens <- c("0","-0","+0",".25","-.25","1.","01.000","1e0","1E+0",
+        "1e-307","5e-324","1.7976931348623157e308","-1.7976931348623157e308",
+        "1e-999","-1e-999","NA")
+    values <- matrix(rep(tokens,length.out=length(probes)*length(samples)),nrow=length(probes))
+    lines <- function(x=values,p=probes,s=samples) c(paste(c("probe",s),collapse="\t"),
+        vapply(seq_along(p),function(i) paste(c(p[i],x[i,]),collapse="\t"),character(1)))
+    bytes <- function(x,ending="\n",terminated=TRUE) charToRaw(paste0(
+        paste(x,collapse=ending),if (terminated) ending else ""))
+    old_reader <- function(path,p,s) {
+        m <- env$atlas_read_tsv(path)
+        stopifnot(names(m)[1L]=="probe")
+        i <- env$atlas_axis(p,m$probe,env$atlas_candidate_probes)
+        j <- env$atlas_axis(s,names(m)[-1L],env$atlas_candidate_samples)
+        matrix(env$atlas_numeric(as.matrix(m[i,j+1L,drop=FALSE]),allow_na=TRUE),
+            nrow=length(p),dimnames=list(p,s))
+    }
+    accepted <- rejected <- 0L
+    agree <- function(name,payload,valid=FALSE,p=probes,s=samples) {
+        path <- file.path(root,paste0(name,".tsv"))
+        writeBin(payload,path)
+        old <- try(old_reader(path,p,s),silent=TRUE)
+        new <- try(env$atlas_read_m(path,p,s,env$atlas_candidate_probes,
+            env$atlas_candidate_samples),silent=TRUE)
+        if (valid) {
+            stopifnot(!inherits(old,"try-error"),!inherits(new,"try-error"),
+                identical(dim(old),dim(new)),identical(dimnames(old),dimnames(new)),
+                identical(writeBin(as.vector(old),raw(),size=8L,endian="little"),
+                    writeBin(as.vector(new),raw(),size=8L,endian="little")))
+            accepted <<- accepted+1L
+        } else {
+            stopifnot(inherits(old,"try-error"),inherits(new,"try-error"))
+            rejected <<- rejected+1L
+        }
+    }
+    original <- lines()
+    agree("numeric-spellings",bytes(original),TRUE)
+    agree("CRLF",bytes(original,"\r\n"),TRUE)
+    agree("permuted-axes",bytes(lines(values[4:1,8:1],rev(probes),rev(samples))),TRUE)
+    missing <- values
+    missing[1L,] <- "NA"
+    agree("all-NA-row",bytes(lines(missing)),TRUE)
+    for (token in c(""," "," 1","1 ","Inf","-Inf","NaN","na",".","1e","1e309",
+        "TRUE","FALSE","1,5","0x1p1","1D2","1#x","1e--3","\"1\"","\u22121")) {
+        bad <- values
+        bad[1L,1L] <- token
+        agree(paste0("numeric-reject-",rejected),bytes(lines(bad)))
+    }
+    agree("empty-file",raw())
+    agree("header-only",bytes(original[1L]))
+    agree("missing-final-newline",bytes(original,terminated=FALSE))
+    agree("blank-line",bytes(c(original,"")))
+    agree("missing-row",bytes(original[-length(original)]))
+    agree("duplicate-row",bytes(c(original,original[2L])))
+    bad <- original
+    bad[2L] <- paste0(bad[2L],"\textra")
+    agree("wide-row",bytes(bad))
+    bad <- original
+    bad[2L] <- sub("\t[^\t]*$","",bad[2L])
+    agree("short-row",bytes(bad))
+    bad <- original
+    bad[2L] <- sub("\t[^\t]*$","\t",bad[2L])
+    agree("empty-last-cell",bytes(bad))
+    bad <- original
+    bad[2L] <- sub(probes[1L],"cg99999999",bad[2L],fixed=TRUE)
+    agree("unknown-probe",bytes(bad))
+    bad <- original
+    bad[2L] <- sub(probes[1L],"synthetic-f1",bad[2L],fixed=TRUE)
+    agree("wrong-probe-kind",bytes(bad))
+    for (header in c(paste(c("wrong",samples),collapse="\t"),
+        paste(c("probe",rep(samples[1L],length(samples))),collapse="\t"),
+        paste(c("probe",samples[-1L],""),collapse="\t"),
+        paste(c("probe",samples[-1L],"qc-9999"),collapse="\t"))) {
+        bad <- original
+        bad[1L] <- header
+        agree(paste0("header-reject-",rejected),bytes(bad))
+    }
+    invalid <- bytes(original)
+    agree("invalid-UTF8",c(invalid[-length(invalid)],as.raw(255L),as.raw(10L)))
+    agree("embedded-NUL",append(invalid,as.raw(0L),after=10L))
+    # Cross the real 8192-row chunk boundary with unique decimal spellings.
+    big_probes <- sprintf("cg%08d",seq_len(8193L))
+    big_samples <- sprintf("qc-%04d",seq_len(22L))
+    big <- matrix(sprintf("%.17g",(seq_len(length(big_probes)*length(big_samples))-90000)/1048576),
+        nrow=length(big_probes))
+    big[1L,1L] <- "NA"
+    big[8192L,2L] <- "-0"
+    big[8193L,3L] <- "5e-324"
+    big_lines <- lines(big,big_probes,big_samples)
+    agree("unique-cross-boundary",bytes(big_lines),TRUE,big_probes,big_samples)
+    agree("unique-permuted-boundary",bytes(lines(big[8193:1,22:1],rev(big_probes),rev(big_samples))),
+        TRUE,big_probes,big_samples)
+    duplicate <- big_lines
+    duplicate[length(duplicate)] <- sub(big_probes[8193L],big_probes[1L],
+        duplicate[length(duplicate)],fixed=TRUE)
+    agree("duplicate-across-chunks",bytes(duplicate),FALSE,big_probes,big_samples)
+    agree("missing-after-full-chunk",bytes(big_lines[-length(big_lines)]),FALSE,big_probes,big_samples)
+    data.frame(key=c("streaming_valid_bitwise_equivalence_cases","streaming_strict_rejection_cases",
+        "streaming_max_fixture_rows","streaming_max_fixture_samples"),
+        value=c(accepted,rejected,length(big_probes),length(big_samples)))
+}
+
+atlas_test_candidate_receiving <- function(module) {
+    env <- new.env(parent=globalenv())
+    sys.source(module,envir=env)
+    streaming_checks <- atlas_test_streaming_m(env)
+    root <- tempfile("atlas-candidate-invented-")
+    stopifnot(dir.create(root))
+    on.exit(unlink(root,recursive=TRUE),add=TRUE)
+    j <- seq_len(12L)
+    samples <- sprintf("qc-%04d",j)
+    probes <- sprintf("cg%08d",seq_len(8L))
+    X <- cbind(intercept=1,case=(j-1L)%%2L,sex=((j-1L)%/%2L)%%2L,chip=as.integer(j>6L))
+    rownames(X) <- samples
+    M <- outer(seq_len(8L),j,function(i,k) ((i*13L+k*k+3L*k*i)%%19L-9L)/8)
+    dimnames(M) <- list(probes,samples)
+    M[2L,1L] <- NA_real_
+    M[3L,1:4] <- NA_real_
+    M[4L,1:6] <- NA_real_
+    M[5L,] <- NA_real_
+    # Prove the unchanged numerical entry is never reached for private axes.
+    fit_called <- FALSE
+    trace("lmFit",where=asNamespace("limma"),print=FALSE,
+        tracer=function() {fit_called <<- TRUE;stop("private fit guard missed")})
+    fit_error <- try(env$atlas_fit_family(M[1:2,,drop=FALSE],X),silent=TRUE)
+    untrace("lmFit",where=asNamespace("limma"))
+    stopifnot(inherits(fit_error,"try-error"),!fit_called)
+    rejection_count <- 0L
+    rejected <- function(expr) {
+        stopifnot(inherits(try(force(expr),silent=TRUE),"try-error"))
+        rejection_count <<- rejection_count+1L
+    }
+    write_tsv <- function(x,path) write.table(x,path,sep="\t",quote=FALSE,
+        row.names=FALSE,na="NA")
+    bundle <- function(path,scope,feature_ids,sample_ids) {
+        stopifnot(dir.create(path))
+        write_tsv(data.frame(probe=feature_ids,build="hg38",chr="chr1",
+            start0=2L*(seq_along(feature_ids)-1L),end0=2L*seq_along(feature_ids)),
+            file.path(path,"features.tsv"))
+        write_tsv(data.frame(sample=sample_ids,case=X[,"case"]),file.path(path,"samples.tsv"))
+        write_tsv(data.frame(sample=rev(sample_ids),X[12:1,,drop=FALSE],check.names=FALSE),
+            file.path(path,"design.tsv"))
+        values <- M[8:1,12:1,drop=FALSE]
+        colnames(values) <- rev(sample_ids)
+        write_tsv(data.frame(probe=rev(feature_ids),values,check.names=FALSE),file.path(path,"M.tsv"))
+        refresh(path,scope)
+    }
+    refresh <- function(path,scope="private_hm450_candidate_no_inference") {
+        files <- c("features.tsv","samples.tsv","design.tsv","M.tsv")
+        write_tsv(data.frame(key=c("scope","scale",files),value=c(scope,"M_log2_ratio",
+            vapply(file.path(path,files),env$atlas_sha256,character(1)))),file.path(path,"manifest.tsv"))
+        env$atlas_sha256(file.path(path,"manifest.tsv"))
+    }
+    candidate_path <- file.path(root,"candidate")
+    pin <- bundle(candidate_path,"private_hm450_candidate_no_inference",probes,samples)
+    synthetic_path <- file.path(root,"synthetic")
+    synthetic_pin <- bundle(synthetic_path,"synthetic_only",paste0("synthetic-f",seq_len(8L)),
+        paste0("synthetic-s",j))
+    original <- env$atlas_read_study(synthetic_path,synthetic_pin)
+    expected <- env$atlas_feature_families(original)
+    candidate <- env$atlas_read_candidate_study(candidate_path,pin)
+    stopifnot(identical(candidate$M,M),identical(candidate$design,X))
+    audit <- env$atlas_candidate_audit(candidate)
+    expected_audit <- expected$audit
+    rownames(expected_audit) <- rownames(audit)
+    stopifnot(identical(audit$probe,probes),identical(audit[,-1L],expected_audit[,-1L]),
+        !audit$primary[2L],audit$sensitivity[2L],audit$rank[4L]<ncol(X),
+        !audit$sensitivity[4L],all(is.na(candidate$M[5L,])))
+    rejected(env$atlas_read_study(candidate_path,pin))
+    rejected(env$atlas_read_candidate_study(synthetic_path,synthetic_pin))
+    rejected(env$atlas_feature_families(candidate))
+    rejected(env$atlas_common_regions(candidate,candidate,"unused","unused"))
+    for (change in c("axis","role","scope")) {
+        bad <- candidate
+        if (change=="axis") bad$samples <- bad$samples[12:1,,drop=FALSE]
+        if (change=="role") bad$samples$case[1L] <- 1L-bad$samples$case[1L]
+        if (change=="scope") bad$scope <- "synthetic_only"
+        rejected(env$atlas_candidate_audit(bad))
+    }
+    mutate <- function(file,change) {
+        path <- file.path(candidate_path,file)
+        original_bytes <- readLines(path)
+        writeLines(change(original_bytes),path)
+        rejected(env$atlas_read_candidate_study(candidate_path,refresh(candidate_path)))
+        writeLines(original_bytes,path)
+        refresh(candidate_path)
+    }
+    mutate("features.tsv",function(x) {x[2L]<-sub("cg00000001","synthetic-f1",x[2L]);x})
+    mutate("features.tsv",function(x) {x[2L]<-sub("chr1","chrX",x[2L]);x})
+    mutate("samples.tsv",function(x) {x[2L]<-sub("qc-0001","qc-9999",x[2L]);x})
+    # Rehash mutually consistent files but leave one control: unsupported reader domain.
+    sample_bytes <- readLines(file.path(candidate_path,"samples.tsv"))
+    design_bytes <- readLines(file.path(candidate_path,"design.tsv"))
+    values <- read.delim(file.path(candidate_path,"samples.tsv"),check.names=FALSE)
+    values$case <- c(0L,rep(1L,11L))
+    write_tsv(values,file.path(candidate_path,"samples.tsv"))
+    value_design <- read.delim(file.path(candidate_path,"design.tsv"),check.names=FALSE)
+    value_design$case <- values$case[match(value_design$sample,values$sample)]
+    write_tsv(value_design,file.path(candidate_path,"design.tsv"))
+    rejected(env$atlas_read_candidate_study(candidate_path,refresh(candidate_path)))
+    writeLines(sample_bytes,file.path(candidate_path,"samples.tsv"))
+    writeLines(design_bytes,file.path(candidate_path,"design.tsv"))
+    pin <- refresh(candidate_path)
+    # Separate process-visible read/audit path must not invoke any fit/E3 function.
+    env$atlas_fit_family <- function(...) stop("fit called by preflight")
+    env$atlas_common_regions <- function(...) stop("E3 called by preflight")
+    output <- file.path(root,"received")
+    env$atlas_candidate_receive(candidate_path,pin,output)
+    receipt <- read.delim(file.path(output,"receipt.tsv"),stringsAsFactors=FALSE)
+    values <- setNames(receipt$value,receipt$key)
+    stopifnot(values[["scope"]]=="private_hm450_candidate_no_inference",
+        values[["status"]]=="candidate_input_validated_no_inference",
+        values[["disease_effects_fitted"]]=="false",
+        values[["family_readiness_report_only"]]=="true",
+        values[["manifest_sha256"]]==pin,
+        values[["audit_sha256"]]==env$atlas_sha256(file.path(output,"audit.tsv")))
+    rejected(env$atlas_candidate_receive(candidate_path,pin,output))
+    rbind(data.frame(key=c("scope","status","features","samples","rejections","fit_calls",
+        "family_arithmetic_matches_synthetic","scientific_admission","disease_effects_fitted"),
+        value=c("invented_candidate_schema_only","passed",8L,12L,rejection_count,0L,"true","false","false")),
+        streaming_checks)
+}
+
 args <- commandArgs(trailingOnly=TRUE)
+if (length(args)==3L && identical(args[3L],"candidate-only")) {
+    answer <- atlas_test_candidate_receiving(args[1L])
+    stopifnot(dir.create(args[2L],mode="0700"))
+    write.table(answer,file.path(args[2L],"candidate-tests.tsv"),sep="\t",quote=FALSE,row.names=FALSE)
+    quit(status=0L)
+}
 stopifnot(length(args)==4L)
 source(args[1L])
 reference <- normalizePath(args[2L],mustWork=TRUE)
@@ -14,6 +248,7 @@ stopifnot(as.character(packageVersion("limma"))=="3.66.0")
 root <- tempfile("atlas-named-")
 dir.create(root)
 run_tests <- function() {
+    candidate_checks <- atlas_test_candidate_receiving(args[1L])
     on.exit(unlink(root,recursive=TRUE),add=TRUE)
     write_tsv <- function(x,path) write.table(x,path,sep="\t",quote=FALSE,
         row.names=FALSE,na="NA")
@@ -297,6 +532,7 @@ run_tests <- function() {
         bytes=unname(file.info(source_files)$size),
         sha256=unname(vapply(source_files,atlas_sha256,character(1)))),
         file.path(output,"source-hashes.tsv"))
+    atlas_write_result(candidate_checks,file.path(output,"candidate-preflight-tests.tsv"))
     emitted <- sort(list.files(output,recursive=TRUE))
     inventory_hash <- atlas_write_result(data.frame(path=emitted,
         bytes=unname(file.info(file.path(output,emitted))$size),

@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "mode": "independent_read_only_review",
+  "repository": "edithatogo/rare-venomics",
+  "candidate_pr": 198,
+  "source_revision": "105d50c7623a97ef653cc5150c6d2fed27959872",
+  "publisher_source_revision": "2774763f569f4fcfb0026cac12739c381834b149",
+  "central_revision": "fa7e62a63b4b703fd98df248b8c226c163ec709c",
+  "source_unchanged_from_reviewed_main": true,
+  "review_url": "https://github.com/edithatogo/rare-venomics/pull/198#issuecomment-7577295221",
+  "review_inspected": true,
+  "declaration_sha256": "1a1e5f5b94320dc62649f3c04d2bd692027208b9ea65c1fdaf74a8182b9afbc4",
+  "wrapper_sha256": "a6f88e8b516d20be72ff67f7e530fe2ab18226fa1dbd46e2396d8dcc29fd36b6",
+  "engine_version": "1.33.1",
+  "engine_sha256": "46e8133cc490f9f50518061590ce2f6be5a08afaeda034471c0ceda4b3899808",
+  "blocking_registry_scan": {
+    "severities": [
+      "WARNING",
+      "ERROR"
+    ],
+    "scanned_files": 2,
+    "raw_findings": 2,
+    "analysis_errors": 0,
+    "scanner_exit": 1,
+    "report_sha256": "c9ef6dfee5866c02fafef1a561208b7321e7b09322e1e1b91cbb673346adb2c8",
+    "reviewed_not_applicable": 2,
+    "undisposed": 0,
+    "gate_exit": 0
+  },
+  "central_native_tests": {
+    "runtime": "Python 3.15.2",
+    "tests": 12,
+    "passed": 12,
+    "skipped": 0,
+    "seconds": 19.689,
+    "log_sha256": "387080ae192dc105e6e8f572fc3e2b5418abe8eaf87ff63674ccf54c32d1cc69"
+  },
+  "actual_report_negative_controls": [
+    {
+      "case": "exact_reviewed_native_report",
+      "exit_code": 0,
+      "expected_success": true,
+      "expectation_met": true
+    },
+    {
+      "case": "no_disposition",
+      "exit_code": 1,
+      "expected_success": false,
+      "expectation_met": true
+    },
+    {
+      "case": "changed_finding_metadata",
+      "exit_code": 1,
+      "expected_success": false,
+      "expectation_met": true
+    },
+    {
+      "case": "additional_finding",
+      "exit_code": 1,
+      "expected_success": false,
+      "expectation_met": true
+    },
+    {
+      "case": "analysis_error",
+      "exit_code": 1,
+      "expected_success": false,
+      "expectation_met": true
+    },
+    {
+      "case": "abnormal_exit",
+      "exit_code": 1,
+      "expected_success": false,
+      "expectation_met": true
+    },
+    {
+      "case": "omitted_scanned_path",
+      "exit_code": 1,
+      "expected_success": false,
+      "expectation_met": true
+    },
+    {
+      "case": "removed_finding",
+      "exit_code": 1,
+      "expected_success": false,
+      "expectation_met": true
+    }
+  ],
+  "negative_control_log_sha256": "a730b8a14d67b41966c0af4c37d8220de9f685365ece0df83c260724f7296c1b",
+  "qodana_supplement": {
+    "accepted_option_notices": 1,
+    "advisory_findings": 6,
+    "analysis_errors": 0,
+    "compatibility_transforms": [
+      {
+        "derived_git_blob_sha1": "2b44d5e6a9d1db67b7613e726966ad8b9a0dbc05",
+        "derived_sha256": "1af468e26295af00a2d736207de6550d972f9c031471832772e67cc713f71b5e",
+        "name": "python-wildcard-call-selector",
+        "original_git_blob_sha1": "aa774d89ce7d7419d8970148fc6b1c47eecbc215",
+        "original_sha256": "c78b58400f82dfb4b16f6d84549d0a587fc7ee00323159fdbee87e7991deb045",
+        "rule_id": "python_exec_rule-linux-command-wildcard-injection"
+      }
+    ],
+    "engine_sha256": "46e8133cc490f9f50518061590ce2f6be5a08afaeda034471c0ceda4b3899808",
+    "engine_version": "1.33.1",
+    "historical_registry_parity": "unavailable",
+    "manifest_sha256": "a004b78f0f7cbe4594fdfeed85e6238e5fb3b405a9d7df4b71e42f2db0ea532b",
+    "mode": "supplemental-advisory",
+    "rules_loaded": 68,
+    "rules_revision": "ef50bd41b9200455901676fa816c9597e5b3b3a0",
+    "scanned_python_files": 7,
+    "tracked_python_files": 7
+  },
+  "hosted": {
+    "job_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48489197628/job/148955615736",
+    "conclusion": "success",
+    "logged_registry_raw_findings": 2,
+    "logged_registry_reviewed_not_applicable": 2,
+    "logged_registry_undisposed": 0,
+    "logged_registry_analysis_errors": 0,
+    "logged_qodana_advisory_findings": 6,
+    "logged_qodana_rules": 68,
+    "logged_qodana_files": 7,
+    "logged_qodana_analysis_errors": 0
+  },
+  "limitations": [
+    "Reported registry source census is two production files, not whole-repository coverage.",
+    "Registry rule contents remain mutable; this is a whole-finding fingerprint, not a frozen complete rulepack attestation.",
+    "Qodana findings remain advisory, six present.",
+    "Independent applicability review and local replay do not establish health, Strict, scientific acceptance or merge authority."
+  ],
+  "working_tree_clean_after_replay": true
+}

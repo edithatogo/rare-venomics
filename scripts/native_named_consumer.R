@@ -1,6 +1,6 @@
-# Candidate native named TSV exchange. Synthetic-only until scientific admission,
-# actual-device evidence and the production-size memory contract are received.
-# No new statistical backend, package dependency or clinical processing path.
+# Native named TSV exchange. The historical fitting entry retains synthetic sample axes.
+# A separate admission/N1 entry may call the shared numeric engine after its own checks.
+# The separate private HM450 candidate entry validates input/families only; no inference.
 atlas_sha256 <- function(path) {
     stopifnot(length(path)==1L,file.exists(path),!dir.exists(path))
     answer <- system2("sha256sum",c("--",shQuote(path)),stdout=TRUE,stderr=TRUE)
@@ -37,20 +37,67 @@ atlas_numeric <- function(x,allow_na=FALSE) {
     result
 }
 
-atlas_ids <- function(x) {
-    stopifnot(length(x)>0L,!anyNA(x),!anyDuplicated(x),
-        all(grepl("^synthetic-[A-Za-z0-9_-]+$",x)))
+atlas_named_ids <- function(x,pattern) {
+    stopifnot(length(x)>0L,!anyNA(x),!anyDuplicated(x),all(grepl(pattern,x)))
     x
 }
 
-atlas_axis <- function(expected,received) {
-    atlas_ids(expected)
-    atlas_ids(received)
+atlas_ids <- function(x) atlas_named_ids(x,"^synthetic-[A-Za-z0-9_-]+$")
+atlas_candidate_probes <- function(x) atlas_named_ids(x,"^cg[0-9]{8}$")
+atlas_candidate_samples <- function(x) {
+    atlas_named_ids(x,"^qc-[0-9]{4}$")
+    stopifnot(all(as.integer(sub("^qc-","",x)) %in% seq_len(40L)))
+    x
+}
+
+atlas_axis <- function(expected,received,check=atlas_ids) {
+    check(expected)
+    check(received)
     stopifnot(length(expected)==length(received),setequal(expected,received))
     match(expected,received)
 }
 
-atlas_read_study <- function(root,manifest_sha256) {
+atlas_read_m <- function(path,probes,samples,feature_ids,sample_ids) {
+    # Retain the strict TSV/numeric contract without all-file character copies.
+    # Only ingestion is chunked: every fit, moderation and BH family stays whole.
+    feature_ids(probes)
+    sample_ids(samples)
+    input <- file(path,open="rt")
+    on.exit(close(input),add=TRUE)
+    read_lines <- function(n) withCallingHandlers(
+        readLines(input,n=n,warn=TRUE,encoding="UTF-8"),
+        warning=function(w) stop(conditionMessage(w),call.=FALSE))
+    header <- read_lines(1L)
+    stopifnot(length(header)==1L,nzchar(header),validUTF8(header))
+    header <- strsplit(paste0(header,"\t."),"\t",fixed=TRUE)[[1L]]
+    header <- header[-length(header)]
+    stopifnot(length(header)>=2L,all(nzchar(header)),!anyDuplicated(header),
+        header[1L]=="probe")
+    columns <- atlas_axis(samples,header[-1L],sample_ids)
+    M <- matrix(NA_real_,nrow=length(probes),ncol=length(samples),
+        dimnames=list(probes,samples))
+    seen <- logical(length(probes))
+    repeat {
+        lines <- read_lines(8192L)
+        if (!length(lines)) break
+        stopifnot(all(nzchar(lines)),all(validUTF8(lines)))
+        parts <- strsplit(paste0(lines,"\t."),"\t",fixed=TRUE)
+        stopifnot(all(lengths(parts)==length(header)+1L))
+        values <- do.call(rbind,lapply(parts,function(x) x[-length(x)]))
+        feature_ids(values[,1L])
+        rows <- match(values[,1L],probes)
+        stopifnot(!anyNA(rows),!any(seen[rows]))
+        M[rows,] <- matrix(atlas_numeric(values[,columns+1L,drop=FALSE],allow_na=TRUE),
+            nrow=length(rows))
+        seen[rows] <- TRUE
+    }
+    stopifnot(all(seen))
+    M
+}
+
+atlas_read_named_study <- function(root,manifest_sha256,scope,feature_ids,sample_ids) {
+    stopifnot(length(scope)==1L,scope %in%
+        c("synthetic_only","private_hm450_candidate_no_inference"))
     files <- c("features.tsv","samples.tsv","design.tsv","M.tsv")
     manifest_path <- file.path(root,"manifest.tsv")
     stopifnot(length(manifest_sha256)==1L,grepl("^[0-9a-f]{64}$",manifest_sha256),
@@ -58,7 +105,7 @@ atlas_read_study <- function(root,manifest_sha256) {
     manifest <- atlas_read_tsv(manifest_path)
     stopifnot(identical(names(manifest),c("key","value")),
         identical(manifest$key,c("scope","scale",files)),
-        identical(manifest$value[1:2],c("synthetic_only","M_log2_ratio")))
+        identical(manifest$value[1:2],c(scope,"M_log2_ratio")))
     pins <- setNames(manifest$value[-(1:2)],files)
     stopifnot(all(grepl("^[0-9a-f]{64}$",pins)))
     check_hashes <- function() {
@@ -70,38 +117,43 @@ atlas_read_study <- function(root,manifest_sha256) {
     f <- atlas_read_tsv(file.path(root,files[1L]))
     s <- atlas_read_tsv(file.path(root,files[2L]))
     x <- atlas_read_tsv(file.path(root,files[3L]))
-    m <- atlas_read_tsv(file.path(root,files[4L]))
-    check_hashes()
     stopifnot(identical(names(f),c("probe","build","chr","start0","end0")),
         identical(names(s),c("sample","case")),
         all(f$build=="hg38"),all(f$chr %in% paste0("chr",c(1:22,"X","Y"))),
-        names(m)[1L]=="probe",identical(names(x)[1:3],c("sample","intercept","case")),
+        identical(names(x)[1:3],c("sample","intercept","case")),
         all(grepl("^[A-Za-z][A-Za-z0-9_]*$",names(x)[-1L])))
-    atlas_ids(f$probe)
-    atlas_ids(s$sample)
+    feature_ids(f$probe)
+    sample_ids(s$sample)
     f$start0 <- atlas_numeric(f$start0)
     f$end0 <- atlas_numeric(f$end0)
     stopifnot(all(f$start0>=0&f$start0==floor(f$start0)),all(f$end0==f$start0+2),
         all(f$end0<2^31),all(s$case %in% c("0","1")))
     s$case <- as.integer(s$case)
     stopifnot(all(tabulate(s$case+1L,nbins=2L)>=2L))
-    i <- atlas_axis(f$probe,m$probe)
-    j <- atlas_axis(s$sample,names(m)[-1L])
-    k <- atlas_axis(s$sample,x$sample)
-    raw_m <- as.matrix(m[i,j+1L,drop=FALSE])
+    M <- atlas_read_m(file.path(root,files[4L]),f$probe,s$sample,feature_ids,sample_ids)
+    check_hashes()
+    k <- atlas_axis(s$sample,x$sample,sample_ids)
     raw_x <- as.matrix(x[k,-1L,drop=FALSE])
-    M <- matrix(atlas_numeric(raw_m,allow_na=TRUE),nrow=nrow(f),
-        dimnames=list(f$probe,s$sample))
     X <- matrix(atlas_numeric(raw_x),nrow=nrow(s),
         dimnames=list(s$sample,names(x)[-1L]))
     stopifnot(all(X[,"intercept"]==1),all(X[,"case"]==s$case),
         qr(X)$rank==ncol(X),nrow(X)-ncol(X)>=5L)
     list(features=f,samples=s,M=M,design=X,manifest_sha256=manifest_sha256,
-        input_sha256=pins,scope="synthetic_only")
+        input_sha256=pins,scope=scope)
 }
 
-atlas_feature_families <- function(study) {
-    stopifnot(identical(study$scope,"synthetic_only"))
+atlas_read_study <- function(root,manifest_sha256) {
+    atlas_read_named_study(root,manifest_sha256,"synthetic_only",atlas_ids,atlas_ids)
+}
+
+atlas_read_candidate_study <- function(root,manifest_sha256) {
+    study <- atlas_read_named_study(root,manifest_sha256,"private_hm450_candidate_no_inference",
+        atlas_candidate_probes,atlas_candidate_samples)
+    stopifnot(all(study$features$chr %in% paste0("chr",1:22)))
+    study
+}
+
+atlas_checked_families <- function(study,feature_ids,sample_ids) {
     M <- study$M
     X <- study$design
     # Recheck identities and declared roles at the consuming boundary: a
@@ -116,8 +168,8 @@ atlas_feature_families <- function(study) {
         all(is.finite(X)),all(X[,"intercept"]==1),
         all(X[,"case"]==study$samples$case),
         all(is.finite(M)|is.na(M)),!any(is.nan(M)))
-    atlas_ids(rownames(M))
-    atlas_ids(colnames(M))
+    feature_ids(rownames(M))
+    sample_ids(colnames(M))
     valid <- is.finite(M)
     case <- study$samples$case==1L
     n0 <- rowSums(valid[,!case,drop=FALSE])
@@ -136,31 +188,50 @@ atlas_feature_families <- function(study) {
             rank=rank,residual_df=df,primary=primary,sensitivity=sensitivity))
 }
 
-atlas_fit_family <- function(Y,X) {
-    # Separate whole-family native fits; no chunk-wise moderation or BH.
-    stopifnot(is.matrix(Y),is.matrix(X),nrow(Y)>0L,is.numeric(Y),is.numeric(X),
-        !is.null(rownames(Y)),!anyDuplicated(rownames(Y)),
-        !is.null(colnames(Y)),identical(colnames(Y),rownames(X)),
-        !anyDuplicated(colnames(Y)),"case" %in% colnames(X),all(is.finite(X)),
-        all(is.finite(Y)|is.na(Y)),!any(is.nan(Y)))
-    for (i in seq_len(nrow(Y))) {
-        keep <- is.finite(Y[i,])
-        stopifnot(sum(keep)-ncol(X)>=5L,qr(X[keep,,drop=FALSE])$rank==ncol(X))
-    }
-    fit <- limma::lmFit(Y,X)
-    mod <- limma::eBayes(fit,trend=FALSE,robust=FALSE)
-    tt <- limma::topTable(mod,coef="case",number=Inf,sort.by="none",confint=TRUE)
-    ordinary <- fit$stdev.unscaled[,"case"]*fit$sigma
-    se <- mod$stdev.unscaled[,"case"]*sqrt(mod$s2.post)
-    stopifnot(identical(rownames(tt),rownames(Y)),all(is.finite(ordinary)&ordinary>=0),
-        all(is.finite(se)&se>0),all(is.finite(tt$logFC)),all(is.finite(tt$P.Value)),
-        all(tt$P.Value>=0&tt$P.Value<=1),all(is.finite(tt$adj.P.Val)),
-        all(is.finite(tt$CI.L)&is.finite(tt$CI.R)),
-        max(abs(tt$adj.P.Val-p.adjust(tt$P.Value,"BH")))<=1e-12)
-    data.frame(id=rownames(Y),effect=tt$logFC,ordinary_se=ordinary,moderated_se=se,
-        residual_df=fit$df.residual,moderated_df=mod$df.total,p=tt$P.Value,bh=tt$adj.P.Val,
-        ci_lower=tt$CI.L,ci_upper=tt$CI.R)
+atlas_feature_families <- function(study) {
+    stopifnot(identical(study$scope,"synthetic_only"))
+    atlas_checked_families(study,atlas_ids,atlas_ids)
 }
+
+atlas_candidate_audit <- function(study) {
+    stopifnot(identical(study$scope,"private_hm450_candidate_no_inference"),
+        all(study$features$chr %in% paste0("chr",1:22)))
+    atlas_checked_families(study,atlas_candidate_probes,atlas_candidate_samples)$audit
+}
+
+atlas_fit_family <- local({
+    .fit_family <- function(Y,X) {
+        # Separate whole-family native fits; no chunk-wise moderation or BH.
+        stopifnot(is.matrix(Y),is.matrix(X),nrow(Y)>0L,is.numeric(Y),is.numeric(X),
+            !is.null(rownames(Y)),!anyDuplicated(rownames(Y)),
+            !is.null(colnames(Y)),identical(colnames(Y),rownames(X)),
+            !anyDuplicated(colnames(Y)),"case" %in% colnames(X),all(is.finite(X)),
+            all(is.finite(Y)|is.na(Y)),!any(is.nan(Y)))
+        for (i in seq_len(nrow(Y))) {
+            keep <- is.finite(Y[i,])
+            stopifnot(sum(keep)-ncol(X)>=5L,qr(X[keep,,drop=FALSE])$rank==ncol(X))
+        }
+        fit <- limma::lmFit(Y,X)
+        mod <- limma::eBayes(fit,trend=FALSE,robust=FALSE)
+        tt <- limma::topTable(mod,coef="case",number=Inf,sort.by="none",confint=TRUE)
+        ordinary <- fit$stdev.unscaled[,"case"]*fit$sigma
+        se <- mod$stdev.unscaled[,"case"]*sqrt(mod$s2.post)
+        stopifnot(identical(rownames(tt),rownames(Y)),all(is.finite(ordinary)&ordinary>=0),
+            all(is.finite(se)&se>0),all(is.finite(tt$logFC)),all(is.finite(tt$P.Value)),
+            all(tt$P.Value>=0&tt$P.Value<=1),all(is.finite(tt$adj.P.Val)),
+            all(is.finite(tt$CI.L)&is.finite(tt$CI.R)),
+            max(abs(tt$adj.P.Val-p.adjust(tt$P.Value,"BH")))<=1e-12)
+        data.frame(id=rownames(Y),effect=tt$logFC,ordinary_se=ordinary,moderated_se=se,
+            residual_df=fit$df.residual,moderated_df=mod$df.total,p=tt$P.Value,bh=tt$adj.P.Val,
+            ci_lower=tt$CI.L,ci_upper=tt$CI.R)
+    }
+    function(Y,X) {
+        # Preserve the historical synthetic entry. Admission is a separate boundary.
+        atlas_ids(colnames(Y))
+        atlas_ids(rownames(X))
+        .fit_family(Y,X)
+    }
+})
 
 atlas_region_id <- function(features) {
     start <- (features$start0%/%1000)*1000
@@ -233,8 +304,8 @@ atlas_common_regions <- function(discovery,replication,frozen_path,frozen_sha256
         replication_manifest_sha256=replication$manifest_sha256)
 }
 
-# Full precision, explicit identity columns and no overwrite.  Used only on
-# the generated synthetic results while the clinical route is held.
+# Full precision, explicit identity columns and no overwrite. The calling
+# boundary determines whether these are invented qualification or admitted outputs.
 atlas_write_result <- function(x,path) {
     stopifnot(is.data.frame(x),length(path)==1L,!is.na(path),nzchar(path),
         dir.exists(dirname(path)),!anyDuplicated(names(x)),
@@ -261,4 +332,38 @@ atlas_write_result <- function(x,path) {
     hash <- atlas_sha256(temporary)
     stopifnot(file.link(temporary,path))
     hash
+}
+
+
+atlas_candidate_receive <- function(root,manifest_sha256,output) {
+    old_umask <- Sys.umask("0077")
+    on.exit(Sys.umask(old_umask))
+    stopifnot(getRversion()>="4.5.0",getRversion()<"4.6.0",!file.exists(output),
+        dir.exists(dirname(output)))
+    study <- atlas_read_candidate_study(root,manifest_sha256)
+    audit <- atlas_candidate_audit(study)
+    stopifnot(dir.create(output,mode="0700"))
+    audit_sha <- atlas_write_result(audit,file.path(output,"audit.tsv"))
+    capture.output(sessionInfo(),file=file.path(output,"session-info.txt"))
+    stopifnot(atlas_sha256(file.path(root,"manifest.tsv"))==manifest_sha256,
+        identical(unname(vapply(file.path(root,names(study$input_sha256)),atlas_sha256,character(1))),
+            unname(study$input_sha256)))
+    receipt <- data.frame(key=c("scope","status","manifest_sha256","audit_sha256",
+        "session_sha256","features","samples","R_version","family_readiness_report_only",
+        "scientific_admission","sample_admission","n1_frozen","disease_effects_fitted"),
+        value=c(study$scope,"candidate_input_validated_no_inference",manifest_sha256,audit_sha,
+            atlas_sha256(file.path(output,"session-info.txt")),nrow(study$M),ncol(study$M),
+            as.character(getRversion()),"true","false","false","false","false"))
+    invisible(atlas_write_result(receipt,file.path(output,"receipt.tsv")))
+}
+
+if (sys.nframe()==0L) {
+    args <- commandArgs(trailingOnly=TRUE)
+    stopifnot(length(args)==4L,identical(args[1L],"candidate-preflight"))
+    if (Sys.getenv("GITHUB_ACTIONS")=="true") {
+        stopifnot(Sys.getenv("GITHUB_REF")=="refs/heads/main",
+            Sys.getenv("RUNNER_ENVIRONMENT")=="self-hosted",
+            Sys.getenv("GITHUB_EVENT_NAME") %in% c("workflow_dispatch","push"))
+    }
+    atlas_candidate_receive(args[2L],args[3L],args[4L])
 }

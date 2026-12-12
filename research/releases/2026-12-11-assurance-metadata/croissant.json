@@ -1,0 +1,466 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "description": {
+      "@container": "@language"
+    },
+    "equivalentProperty": "cr:equivalentProperty",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "name": {
+      "@container": "@language"
+    },
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "samplingRate": "cr:samplingRate",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "name": "Rare Omics Atlas release metadata",
+  "description": "Metadata-only inventory of received source-bound releases. Counts are manifest entries, not distinct files, assays or people. Source data and clinical or scientific admission are outside this metadata projection.",
+  "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/tree/872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+  "identifier": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+  "citeAs": "Rare Omics Atlas release metadata; consume the cited immutable Hub revision.",
+  "license": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/872983372a3a7d3f3d63df5f6c97c3832623ecc5/LICENSES.md",
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "releases",
+      "name": "releases",
+      "description": "Exact registered release metadata; no raw observations.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "releases/release_id",
+          "name": "release_id",
+          "dataType": "sc:Text"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "releases/manifest_sha256",
+          "name": "manifest_sha256",
+          "dataType": "sc:Text"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "releases/manifest_url",
+          "name": "manifest_url",
+          "dataType": "sc:URL"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "releases/hub_revision",
+          "name": "hub_revision",
+          "dataType": "sc:Text"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "releases/object_count",
+          "name": "object_count",
+          "dataType": "sc:Integer"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "releases/declared_bytes",
+          "name": "declared_bytes",
+          "dataType": "sc:Integer"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "releases/rights",
+          "name": "rights",
+          "dataType": "sc:Text"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "releases/scientific_admission",
+          "name": "scientific_admission",
+          "dataType": "sc:Text"
+        }
+      ],
+      "data": [
+        {
+          "releases/release_id": "2026-11-22-metadata-subset",
+          "releases/manifest_sha256": "3b5ab3a3dee81a48f42c10844d6b87f8ef75613e034f0d10b96e7026292f51c4",
+          "releases/manifest_url": "https://github.com/edithatogo/rare-omics-atlas/blob/fe6f237465c66da48860420be4fb95d8df7671f4/research/releases/2026-11-22/hub-staging/staging-publication-manifest.json",
+          "releases/hub_revision": "3f1cb8e64d8e31e7e40773441ba6266714569d05",
+          "releases/object_count": 13,
+          "releases/declared_bytes": 2291274,
+          "releases/rights": "source-specific; consult the manifest and retained notices",
+          "releases/scientific_admission": "not established by transfer or this inventory"
+        },
+        {
+          "releases/release_id": "2026-11-25-v01",
+          "releases/manifest_sha256": "4e0fcc255351e5b557d731916413d55e8dd5bb61789733c1c1cb99ecb97db7b6",
+          "releases/manifest_url": "https://github.com/edithatogo/rare-omics-atlas/blob/fe6f237465c66da48860420be4fb95d8df7671f4/research/releases/2026-11-25-v01/manifest.json",
+          "releases/hub_revision": "f1d26042e9b1c4d087b84ef709ba5bbab3811e94",
+          "releases/object_count": 4,
+          "releases/declared_bytes": 6018,
+          "releases/rights": "source-specific; consult the manifest and retained notices",
+          "releases/scientific_admission": "not established by transfer or this inventory"
+        },
+        {
+          "releases/release_id": "2026-12-08-acquisition-notices",
+          "releases/manifest_sha256": "b8c258305297aabaa1554a1bfddd3d395f3f7c9b224259f5b7576f0a3d1de47b",
+          "releases/manifest_url": "https://github.com/edithatogo/rare-omics-atlas/blob/fe6f237465c66da48860420be4fb95d8df7671f4/research/releases/2026-12-08-acquisition-notices/manifest.json",
+          "releases/hub_revision": "13aff0eae005a01fecae14c74e51c922e16a2ed7",
+          "releases/object_count": 3,
+          "releases/declared_bytes": 13338,
+          "releases/rights": "source-specific; consult the manifest and retained notices",
+          "releases/scientific_admission": "not established by transfer or this inventory"
+        },
+        {
+          "releases/release_id": "2026-12-08-catalogue-refresh",
+          "releases/manifest_sha256": "6c09eee1f8275469832b7340117cca6dbc0448d8841418ade0af7c801e723428",
+          "releases/manifest_url": "https://github.com/edithatogo/rare-omics-atlas/blob/fe6f237465c66da48860420be4fb95d8df7671f4/research/releases/2026-12-08-catalogue-refresh/manifest.json",
+          "releases/hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+          "releases/object_count": 7,
+          "releases/declared_bytes": 2197298,
+          "releases/rights": "source-specific; consult the manifest and retained notices",
+          "releases/scientific_admission": "not established by transfer or this inventory"
+        },
+        {
+          "releases/release_id": "2026-12-08-cellosaurus-reference",
+          "releases/manifest_sha256": "40546d1c69eaf868983b4b1d6da0c835fc4e5398dd0ccbab9dccae6af9f5dcdf",
+          "releases/manifest_url": "https://github.com/edithatogo/rare-omics-atlas/blob/fe6f237465c66da48860420be4fb95d8df7671f4/research/releases/2026-12-08-cellosaurus-reference/manifest.json",
+          "releases/hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+          "releases/object_count": 2,
+          "releases/declared_bytes": 55103,
+          "releases/rights": "source-specific; consult the manifest and retained notices",
+          "releases/scientific_admission": "not established by transfer or this inventory"
+        },
+        {
+          "releases/release_id": "2026-12-08-cpic-change-history",
+          "releases/manifest_sha256": "0df8f9c829dbed21fd103e58706979aacad07178855eb645156a52d2e000bb8a",
+          "releases/manifest_url": "https://github.com/edithatogo/rare-omics-atlas/blob/fe6f237465c66da48860420be4fb95d8df7671f4/research/releases/2026-12-08-cpic-change-history/manifest.json",
+          "releases/hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+          "releases/object_count": 3,
+          "releases/declared_bytes": 101339,
+          "releases/rights": "source-specific; consult the manifest and retained notices",
+          "releases/scientific_admission": "not established by transfer or this inventory"
+        },
+        {
+          "releases/release_id": "2026-12-08-cpic-diplotypes",
+          "releases/manifest_sha256": "5d2c6394c514557f0c3e2a00dd9d48b4fbb73f3a5d99d86f63c022fe96eab956",
+          "releases/manifest_url": "https://github.com/edithatogo/rare-omics-atlas/blob/fe6f237465c66da48860420be4fb95d8df7671f4/research/releases/2026-12-08-cpic-diplotypes/manifest.json",
+          "releases/hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+          "releases/object_count": 16,
+          "releases/declared_bytes": 2211630,
+          "releases/rights": "source-specific; consult the manifest and retained notices",
+          "releases/scientific_admission": "not established by transfer or this inventory"
+        },
+        {
+          "releases/release_id": "2026-12-08-geo-originals",
+          "releases/manifest_sha256": "d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731",
+          "releases/manifest_url": "https://github.com/edithatogo/rare-omics-atlas/blob/fe6f237465c66da48860420be4fb95d8df7671f4/research/releases/2026-12-08-geo-originals/manifest.json",
+          "releases/hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+          "releases/object_count": 4,
+          "releases/declared_bytes": 3828983028,
+          "releases/rights": "source-specific; consult the manifest and retained notices",
+          "releases/scientific_admission": "not established by transfer or this inventory"
+        },
+        {
+          "releases/release_id": "2026-12-08-lysosomal-additional",
+          "releases/manifest_sha256": "8f700d71f436ea1bad6d8421a1d60f06d63c08ab9a5f2df83e063216da06109f",
+          "releases/manifest_url": "https://github.com/edithatogo/rare-omics-atlas/blob/fe6f237465c66da48860420be4fb95d8df7671f4/research/releases/2026-12-08-lysosomal-additional/manifest.json",
+          "releases/hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+          "releases/object_count": 6,
+          "releases/declared_bytes": 24219719,
+          "releases/rights": "source-specific; consult the manifest and retained notices",
+          "releases/scientific_admission": "not established by transfer or this inventory"
+        },
+        {
+          "releases/release_id": "2026-12-08-lysosomal-engineered",
+          "releases/manifest_sha256": "171b5ec0191e1bdd2447b48d5c615126454a00a5a9c5ee4de553104e0cb952b7",
+          "releases/manifest_url": "https://github.com/edithatogo/rare-omics-atlas/blob/fe6f237465c66da48860420be4fb95d8df7671f4/research/releases/2026-12-08-lysosomal-engineered/manifest.json",
+          "releases/hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+          "releases/object_count": 14,
+          "releases/declared_bytes": 77215328,
+          "releases/rights": "source-specific; consult the manifest and retained notices",
+          "releases/scientific_admission": "not established by transfer or this inventory"
+        },
+        {
+          "releases/release_id": "2026-12-08-methylation-matrices-wave2",
+          "releases/manifest_sha256": "c48bcb1e87af8e8aef4767e328002dae5af498fcee344a69e7bf929441375c8e",
+          "releases/manifest_url": "https://github.com/edithatogo/rare-omics-atlas/blob/fe6f237465c66da48860420be4fb95d8df7671f4/research/releases/2026-12-08-methylation-matrices-wave2/manifest.json",
+          "releases/hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+          "releases/object_count": 13,
+          "releases/declared_bytes": 544964002,
+          "releases/rights": "source-specific; consult the manifest and retained notices",
+          "releases/scientific_admission": "not established by transfer or this inventory"
+        },
+        {
+          "releases/release_id": "2026-12-08-methylation-originals-wave1",
+          "releases/manifest_sha256": "ae782b4863ebead696337aa44aff5979b593d18ededb450aed7bc5d95cc791ab",
+          "releases/manifest_url": "https://github.com/edithatogo/rare-omics-atlas/blob/fe6f237465c66da48860420be4fb95d8df7671f4/research/releases/2026-12-08-methylation-originals-wave1/manifest.json",
+          "releases/hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+          "releases/object_count": 4,
+          "releases/declared_bytes": 3880496758,
+          "releases/rights": "source-specific; consult the manifest and retained notices",
+          "releases/scientific_admission": "not established by transfer or this inventory"
+        },
+        {
+          "releases/release_id": "2026-12-08-methylation-reference-leads",
+          "releases/manifest_sha256": "0100147b84b30c7e1568145529ce4037fcfbf54b38f6055213577ace1b54fc89",
+          "releases/manifest_url": "https://github.com/edithatogo/rare-omics-atlas/blob/fe6f237465c66da48860420be4fb95d8df7671f4/research/releases/2026-12-08-methylation-reference-leads/manifest.json",
+          "releases/hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+          "releases/object_count": 6,
+          "releases/declared_bytes": 174633,
+          "releases/rights": "source-specific; consult the manifest and retained notices",
+          "releases/scientific_admission": "not established by transfer or this inventory"
+        },
+        {
+          "releases/release_id": "2026-12-08-pipeline-notices",
+          "releases/manifest_sha256": "a57f78e97965d232a6aa526a3e8e1c60c280928c78131d8e84b25363c0f14fc9",
+          "releases/manifest_url": "https://github.com/edithatogo/rare-omics-atlas/blob/fe6f237465c66da48860420be4fb95d8df7671f4/research/releases/2026-12-08-pipeline-notices/manifest.json",
+          "releases/hub_revision": "d942d13b421aa25b50903229aee1a19f8ecf4926",
+          "releases/object_count": 3,
+          "releases/declared_bytes": 10419,
+          "releases/rights": "source-specific; consult the manifest and retained notices",
+          "releases/scientific_admission": "not established by transfer or this inventory"
+        },
+        {
+          "releases/release_id": "2026-12-08-plos-supplements",
+          "releases/manifest_sha256": "b80a8aad5fbadb055c50194838d4b0e94022236cc9ce7fb2b05a3feb7d4cbbcc",
+          "releases/manifest_url": "https://github.com/edithatogo/rare-omics-atlas/blob/fe6f237465c66da48860420be4fb95d8df7671f4/research/releases/2026-12-08-plos-supplements/manifest.json",
+          "releases/hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+          "releases/object_count": 3,
+          "releases/declared_bytes": 1187211,
+          "releases/rights": "source-specific; consult the manifest and retained notices",
+          "releases/scientific_admission": "not established by transfer or this inventory"
+        },
+        {
+          "releases/release_id": "2026-12-08-reconciliation-notices",
+          "releases/manifest_sha256": "65394ba3aee0ee854b1d033b0da0c0e525fa704c97e7f760715abe2fcd3e6500",
+          "releases/manifest_url": "https://github.com/edithatogo/rare-omics-atlas/blob/fe6f237465c66da48860420be4fb95d8df7671f4/research/releases/2026-12-08-reconciliation-notices/manifest.json",
+          "releases/hub_revision": "c6087dabbe1b82aa214d73f6dab1fb4985c90521",
+          "releases/object_count": 3,
+          "releases/declared_bytes": 16343,
+          "releases/rights": "source-specific; consult the manifest and retained notices",
+          "releases/scientific_admission": "not established by transfer or this inventory"
+        },
+        {
+          "releases/release_id": "2026-12-08-skin-supplement",
+          "releases/manifest_sha256": "a5860a6acd5ad64ee0572cd6c917cc6e787412eb07046af19f9a9c0a4df7a535",
+          "releases/manifest_url": "https://github.com/edithatogo/rare-omics-atlas/blob/fe6f237465c66da48860420be4fb95d8df7671f4/research/releases/2026-12-08-skin-supplement/manifest.json",
+          "releases/hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+          "releases/object_count": 2,
+          "releases/declared_bytes": 1284040,
+          "releases/rights": "source-specific; consult the manifest and retained notices",
+          "releases/scientific_admission": "not established by transfer or this inventory"
+        },
+        {
+          "releases/release_id": "2026-12-08-t07-synthetic",
+          "releases/manifest_sha256": "71c35365b0701a9cd837d648fd7fb73444b1b4eaeb477fd038bd7cfe458808aa",
+          "releases/manifest_url": "https://github.com/edithatogo/rare-omics-atlas/blob/fe6f237465c66da48860420be4fb95d8df7671f4/research/releases/2026-12-08-t07-synthetic/manifest.json",
+          "releases/hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+          "releases/object_count": 30,
+          "releases/declared_bytes": 34134,
+          "releases/rights": "source-specific; consult the manifest and retained notices",
+          "releases/scientific_admission": "not established by transfer or this inventory"
+        },
+        {
+          "releases/release_id": "2026-12-08-venomseq-originals",
+          "releases/manifest_sha256": "fface523674a2acff02b09c3679725990cf674f91bc681f26657ccab07c50eda",
+          "releases/manifest_url": "https://github.com/edithatogo/rare-omics-atlas/blob/fe6f237465c66da48860420be4fb95d8df7671f4/research/releases/2026-12-08-venomseq-originals/manifest.json",
+          "releases/hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+          "releases/object_count": 3,
+          "releases/declared_bytes": 3629636,
+          "releases/rights": "source-specific; consult the manifest and retained notices",
+          "releases/scientific_admission": "not established by transfer or this inventory"
+        },
+        {
+          "releases/release_id": "2026-12-09-methylation-originals-wave3",
+          "releases/manifest_sha256": "1f52f5906145571b67fc2576e12bc89bb27a0ebed00b9dd44d8a9604278c51ea",
+          "releases/manifest_url": "https://github.com/edithatogo/rare-omics-atlas/blob/fe6f237465c66da48860420be4fb95d8df7671f4/research/releases/2026-12-09-methylation-originals-wave3/manifest.json",
+          "releases/hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+          "releases/object_count": 6,
+          "releases/declared_bytes": 3346966093,
+          "releases/rights": "source-specific; consult the manifest and retained notices",
+          "releases/scientific_admission": "not established by transfer or this inventory"
+        },
+        {
+          "releases/release_id": "2026-12-09-methylation-originals-wave4",
+          "releases/manifest_sha256": "107634c1797d06085b57c0394b6e03f85e8d01f9e50141c1ae96a665839e0c39",
+          "releases/manifest_url": "https://github.com/edithatogo/rare-omics-atlas/blob/fe6f237465c66da48860420be4fb95d8df7671f4/research/releases/2026-12-09-methylation-originals-wave4/manifest.json",
+          "releases/hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+          "releases/object_count": 11,
+          "releases/declared_bytes": 3471287999,
+          "releases/rights": "source-specific; consult the manifest and retained notices",
+          "releases/scientific_admission": "not established by transfer or this inventory"
+        },
+        {
+          "releases/release_id": "2026-12-09-native-method-diagnostics",
+          "releases/manifest_sha256": "4d22fddd313fe21fb07f66dfd3d1a378cc0a0f5515197ae07cb2a34a5c87b7f7",
+          "releases/manifest_url": "https://github.com/edithatogo/rare-omics-atlas/blob/fe6f237465c66da48860420be4fb95d8df7671f4/research/releases/2026-12-09-native-method-diagnostics/manifest.json",
+          "releases/hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+          "releases/object_count": 20,
+          "releases/declared_bytes": 225452,
+          "releases/rights": "source-specific; consult the manifest and retained notices",
+          "releases/scientific_admission": "not established by transfer or this inventory"
+        },
+        {
+          "releases/release_id": "2026-12-10-kabuki-neural-chip-original",
+          "releases/manifest_sha256": "1d101c73cbb3e86759d16d41fac5f0b788b059c6f1d873f51180075e6f3874b7",
+          "releases/manifest_url": "https://github.com/edithatogo/rare-omics-atlas/blob/fe6f237465c66da48860420be4fb95d8df7671f4/research/releases/2026-12-10-kabuki-neural-chip-original/manifest.json",
+          "releases/hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+          "releases/object_count": 2,
+          "releases/declared_bytes": 13139378206,
+          "releases/rights": "source-specific; consult the manifest and retained notices",
+          "releases/scientific_admission": "not established by transfer or this inventory"
+        },
+        {
+          "releases/release_id": "2026-12-10-methylation-matrices-wave7",
+          "releases/manifest_sha256": "835e64048be49efdfc369611a64c1895d8b4cd38f7a2bddbac9e619bafb78aa4",
+          "releases/manifest_url": "https://github.com/edithatogo/rare-omics-atlas/blob/fe6f237465c66da48860420be4fb95d8df7671f4/research/releases/2026-12-10-methylation-matrices-wave7/manifest.json",
+          "releases/hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+          "releases/object_count": 4,
+          "releases/declared_bytes": 5812711038,
+          "releases/rights": "source-specific; consult the manifest and retained notices",
+          "releases/scientific_admission": "not established by transfer or this inventory"
+        },
+        {
+          "releases/release_id": "2026-12-10-methylation-originals-wave5",
+          "releases/manifest_sha256": "7c43a2934248eacb255aaebb42432e26c257a5458996380f1d4a50661ed93fb2",
+          "releases/manifest_url": "https://github.com/edithatogo/rare-omics-atlas/blob/fe6f237465c66da48860420be4fb95d8df7671f4/research/releases/2026-12-10-methylation-originals-wave5/manifest.json",
+          "releases/hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+          "releases/object_count": 3,
+          "releases/declared_bytes": 4478500640,
+          "releases/rights": "source-specific; consult the manifest and retained notices",
+          "releases/scientific_admission": "not established by transfer or this inventory"
+        },
+        {
+          "releases/release_id": "2026-12-10-methylation-originals-wave6",
+          "releases/manifest_sha256": "266c1b9cee479f4010768e55cafdbe7a81225ed282afde3ad279b9d67c1398ec",
+          "releases/manifest_url": "https://github.com/edithatogo/rare-omics-atlas/blob/fe6f237465c66da48860420be4fb95d8df7671f4/research/releases/2026-12-10-methylation-originals-wave6/manifest.json",
+          "releases/hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+          "releases/object_count": 3,
+          "releases/declared_bytes": 5923272044,
+          "releases/rights": "source-specific; consult the manifest and retained notices",
+          "releases/scientific_admission": "not established by transfer or this inventory"
+        },
+        {
+          "releases/release_id": "2026-12-10-methylation-processed-originals",
+          "releases/manifest_sha256": "104668b83a2808528dd2a41ca62ddf7a53107644754c33fd461436c768276baf",
+          "releases/manifest_url": "https://github.com/edithatogo/rare-omics-atlas/blob/fe6f237465c66da48860420be4fb95d8df7671f4/research/releases/2026-12-10-methylation-processed-originals/manifest.json",
+          "releases/hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+          "releases/object_count": 16,
+          "releases/declared_bytes": 3405007412,
+          "releases/rights": "source-specific; consult the manifest and retained notices",
+          "releases/scientific_admission": "not established by transfer or this inventory"
+        },
+        {
+          "releases/release_id": "2026-12-10-rare-disease-array-chromatin-originals",
+          "releases/manifest_sha256": "5cef0da56693f71b45e1fef304cb513af847bc55228299a1048492bb529e5b2f",
+          "releases/manifest_url": "https://github.com/edithatogo/rare-omics-atlas/blob/fe6f237465c66da48860420be4fb95d8df7671f4/research/releases/2026-12-10-rare-disease-array-chromatin-originals/manifest.json",
+          "releases/hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+          "releases/object_count": 5,
+          "releases/declared_bytes": 1871195466,
+          "releases/rights": "source-specific; consult the manifest and retained notices",
+          "releases/scientific_admission": "not established by transfer or this inventory"
+        },
+        {
+          "releases/release_id": "2026-12-10-rare-disease-processed-originals",
+          "releases/manifest_sha256": "e73e7f922cdaad478531cbc2f75a6910ea2aa5e83302d45f0a31110b17d72540",
+          "releases/manifest_url": "https://github.com/edithatogo/rare-omics-atlas/blob/fe6f237465c66da48860420be4fb95d8df7671f4/research/releases/2026-12-10-rare-disease-processed-originals/manifest.json",
+          "releases/hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+          "releases/object_count": 8,
+          "releases/declared_bytes": 19498529,
+          "releases/rights": "source-specific; consult the manifest and retained notices",
+          "releases/scientific_admission": "not established by transfer or this inventory"
+        },
+        {
+          "releases/release_id": "2026-12-10-v01-aihw-animals",
+          "releases/manifest_sha256": "8203600f3149cb6f98694e80304c13c2d8776f70e4c6c3f672a312a48a7d7c0d",
+          "releases/manifest_url": "https://github.com/edithatogo/rare-omics-atlas/blob/fe6f237465c66da48860420be4fb95d8df7671f4/research/releases/2026-12-10-v01-aihw-animals/manifest.json",
+          "releases/hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+          "releases/object_count": 3,
+          "releases/declared_bytes": 60790,
+          "releases/rights": "source-specific; consult the manifest and retained notices",
+          "releases/scientific_admission": "not established by transfer or this inventory"
+        },
+        {
+          "releases/release_id": "2026-12-11-t06-response-originals",
+          "releases/manifest_sha256": "b89c15defc292aac3f080c052c1572cae3a70e0ffce393941195a4246ffaefeb",
+          "releases/manifest_url": "https://github.com/edithatogo/rare-omics-atlas/blob/fe6f237465c66da48860420be4fb95d8df7671f4/research/releases/2026-12-11-t06-response-originals/manifest.json",
+          "releases/hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+          "releases/object_count": 15,
+          "releases/declared_bytes": 13891917,
+          "releases/rights": "source-specific; consult the manifest and retained notices",
+          "releases/scientific_admission": "not established by transfer or this inventory"
+        },
+        {
+          "releases/release_id": "2026-12-11-v01-public-sources",
+          "releases/manifest_sha256": "0405a864a5fd282011dbbc5d1f9bd3625bb1fcc20cd180d50d06d75405f8b29e",
+          "releases/manifest_url": "https://github.com/edithatogo/rare-omics-atlas/blob/fe6f237465c66da48860420be4fb95d8df7671f4/research/releases/2026-12-11-v01-public-sources/manifest.json",
+          "releases/hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+          "releases/object_count": 15,
+          "releases/declared_bytes": 3046414,
+          "releases/rights": "source-specific; consult the manifest and retained notices",
+          "releases/scientific_admission": "not established by transfer or this inventory"
+        },
+        {
+          "releases/release_id": "2026-12-11-v02-animal-originals",
+          "releases/manifest_sha256": "23fe41d1bcea192b4caa42b92a45262a4dd2e16420f06fd377ff4fef16bf1864",
+          "releases/manifest_url": "https://github.com/edithatogo/rare-omics-atlas/blob/fe6f237465c66da48860420be4fb95d8df7671f4/research/releases/2026-12-11-v02-animal-originals/manifest.json",
+          "releases/hub_revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+          "releases/object_count": 34,
+          "releases/declared_bytes": 916024697,
+          "releases/rights": "source-specific; consult the manifest and retained notices",
+          "releases/scientific_admission": "not established by transfer or this inventory"
+        },
+        {
+          "releases/release_id": "2026-12-11-venomics-notices",
+          "releases/manifest_sha256": "df436677166ab4106254de99edb7b84639b4a393dcd9d9fafd972a6d93744c01",
+          "releases/manifest_url": "https://github.com/edithatogo/rare-omics-atlas/blob/fe6f237465c66da48860420be4fb95d8df7671f4/research/releases/2026-12-11-venomics-notices/manifest.json",
+          "releases/hub_revision": "6a06925be55689c2f6e4992dfc2975b851f617ad",
+          "releases/object_count": 2,
+          "releases/declared_bytes": 18115,
+          "releases/rights": "source-specific; consult the manifest and retained notices",
+          "releases/scientific_admission": "not established by transfer or this inventory"
+        }
+      ]
+    }
+  ]
+}

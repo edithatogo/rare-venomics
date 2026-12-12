@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "record_type": "v01_aihw_actual_publication_receiving",
+  "observed_at": "2026-12-10T06:00:09.529683+00:00",
+  "receiving_main": "96ae0ae13795ef8fd5e5fc49adb0c4c6b0b112c2",
+  "strict_run": 48482397734,
+  "publisher_run": 48482397692,
+  "artifact": {
+    "id": 16371900206,
+    "bytes": 81616,
+    "sha256": "d9c76b2eed1f8b3ca681031a1c53b2d4e13df5460258c826c7ac11ff4ab6e48e",
+    "members": 26,
+    "all_member_crc_passed": true,
+    "input_receipt_sha256": "cf4805a33aead7c2ad88b9a103e4ecfd6e5f2ef73789588d7b80dbe1876c3140"
+  },
+  "actual_publisher_receipt": {
+    "hub_commit": "c0c1c8816aa0f101a3cc147c472592c884ad8210",
+    "hub_commit_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/commit/c0c1c8816aa0f101a3cc147c472592c884ad8210",
+    "hub_parent_commit": "8d5d6a7803b3ab9be3a60e0b07c6de3bfacde200",
+    "manifest_sha256": "8203600f3149cb6f98694e80304c13c2d8776f70e4c6c3f672a312a48a7d7c0d",
+    "missing_paths": [
+      "bronze/public-aggregates/aihw/contact-with-animals/2026-12-10/table1-10-cells.csv",
+      "releases/2026-12-10-v01-aihw-animals/NOTICE.md",
+      "bronze/public-aggregates/aihw/contact-with-animals/2026-12-10/source-rights-projection-review.json",
+      "releases/2026-12-10-v01-aihw-animals/manifest.json",
+      "releases/2026-12-10-v01-aihw-animals/provenance.json"
+    ],
+    "release_id": "2026-12-10-v01-aihw-animals",
+    "remote_objects": [
+      {
+        "local_sha256": "65e5d6a91dd70324223b734247a98312a46554a348d69df8806a22be19a8b349",
+        "observed_hash": "65e5d6a91dd70324223b734247a98312a46554a348d69df8806a22be19a8b349",
+        "path_in_repo": "bronze/public-aggregates/aihw/contact-with-animals/2026-12-10/table1-10-cells.csv",
+        "size_bytes": 46195,
+        "status": "verified",
+        "verification_method": "download_sha256"
+      },
+      {
+        "local_sha256": "2c5073541a38fcb9d958437b1399fbdb8a8b268a90c8d090c6f0c2652f2e67f5",
+        "observed_hash": "2c5073541a38fcb9d958437b1399fbdb8a8b268a90c8d090c6f0c2652f2e67f5",
+        "path_in_repo": "releases/2026-12-10-v01-aihw-animals/NOTICE.md",
+        "size_bytes": 3612,
+        "status": "verified",
+        "verification_method": "download_sha256"
+      },
+      {
+        "local_sha256": "337b2c81f9a8c8682064ebeb80daaa2313bcd308cf8ce2d9e81c1a2ac145a02a",
+        "observed_hash": "337b2c81f9a8c8682064ebeb80daaa2313bcd308cf8ce2d9e81c1a2ac145a02a",
+        "path_in_repo": "bronze/public-aggregates/aihw/contact-with-animals/2026-12-10/source-rights-projection-review.json",
+        "size_bytes": 10983,
+        "status": "verified",
+        "verification_method": "download_sha256"
+      },
+      {
+        "local_sha256": "8203600f3149cb6f98694e80304c13c2d8776f70e4c6c3f672a312a48a7d7c0d",
+        "observed_hash": "8203600f3149cb6f98694e80304c13c2d8776f70e4c6c3f672a312a48a7d7c0d",
+        "path_in_repo": "releases/2026-12-10-v01-aihw-animals/manifest.json",
+        "size_bytes": 1788,
+        "status": "verified",
+        "verification_method": "download_sha256"
+      },
+      {
+        "local_sha256": "a4c7a801fb36e33c7baae263cf9e5145612a7b727da9d3dc1c11eba049ead9d8",
+        "observed_hash": "a4c7a801fb36e33c7baae263cf9e5145612a7b727da9d3dc1c11eba049ead9d8",
+        "path_in_repo": "releases/2026-12-10-v01-aihw-animals/provenance.json",
+        "size_bytes": 1585,
+        "status": "verified",
+        "verification_method": "download_sha256"
+      }
+    ],
+    "role": "input",
+    "status": "published_verified"
+  },
+  "independent_readback": {
+    "status": "remote_verified",
+    "revision": "c0c1c8816aa0f101a3cc147c472592c884ad8210",
+    "objects": [
+      {
+        "path_in_repo": "bronze/public-aggregates/aihw/contact-with-animals/2026-12-10/table1-10-cells.csv",
+        "size_bytes": 46195,
+        "local_sha256": "65e5d6a91dd70324223b734247a98312a46554a348d69df8806a22be19a8b349",
+        "verification_method": "download_sha256",
+        "observed_hash": "65e5d6a91dd70324223b734247a98312a46554a348d69df8806a22be19a8b349",
+        "status": "verified"
+      },
+      {
+        "path_in_repo": "releases/2026-12-10-v01-aihw-animals/NOTICE.md",
+        "size_bytes": 3612,
+        "local_sha256": "2c5073541a38fcb9d958437b1399fbdb8a8b268a90c8d090c6f0c2652f2e67f5",
+        "verification_method": "download_sha256",
+        "observed_hash": "2c5073541a38fcb9d958437b1399fbdb8a8b268a90c8d090c6f0c2652f2e67f5",
+        "status": "verified"
+      },
+      {
+        "path_in_repo": "bronze/public-aggregates/aihw/contact-with-animals/2026-12-10/source-rights-projection-review.json",
+        "size_bytes": 10983,
+        "local_sha256": "337b2c81f9a8c8682064ebeb80daaa2313bcd308cf8ce2d9e81c1a2ac145a02a",
+        "verification_method": "download_sha256",
+        "observed_hash": "337b2c81f9a8c8682064ebeb80daaa2313bcd308cf8ce2d9e81c1a2ac145a02a",
+        "status": "verified"
+      },
+      {
+        "path_in_repo": "releases/2026-12-10-v01-aihw-animals/manifest.json",
+        "size_bytes": 1788,
+        "local_sha256": "8203600f3149cb6f98694e80304c13c2d8776f70e4c6c3f672a312a48a7d7c0d",
+        "verification_method": "download_sha256",
+        "observed_hash": "8203600f3149cb6f98694e80304c13c2d8776f70e4c6c3f672a312a48a7d7c0d",
+        "status": "verified"
+      },
+      {
+        "path_in_repo": "releases/2026-12-10-v01-aihw-animals/provenance.json",
+        "size_bytes": 1585,
+        "local_sha256": "a4c7a801fb36e33c7baae263cf9e5145612a7b727da9d3dc1c11eba049ead9d8",
+        "verification_method": "download_sha256",
+        "observed_hash": "a4c7a801fb36e33c7baae263cf9e5145612a7b727da9d3dc1c11eba049ead9d8",
+        "status": "verified"
+      }
+    ],
+    "verified_objects": 5,
+    "verified_bytes": 64163
+  },
+  "release_payload_objects": 3,
+  "release_payload_bytes": 60790,
+  "source_table_cells": 1366,
+  "source_suppression_literals": 25,
+  "original_logo_bearing_workbook_published": false,
+  "clinical_event_data_published": false,
+  "scientific_admission": false,
+  "interpretation": "Receives actual protected-main AIHW aggregate publication without repeating its existing source/QC work. The three reviewed retained payloads plus generated manifest/provenance are verified at the immutable revision. Historical pre-publication receipts remain unchanged."
+}

@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "record_type": "independent_pr211_initial_head_integration_review",
+  "reviewer": "/root/supply_chain",
+  "reviewed_at_utc": "2026-12-10 22:02:53 UTC",
+  "pull_request": "https://github.com/edithatogo/rare-venomics/pull/211",
+  "head": "6b67dde82c752ccf569266558fb1b2357c6b4c9f",
+  "tree": "f46f4d36940560dae99708ea0080eaa40b056444",
+  "base": "d09702ba4de6bfa8e853c80622bd8f31a471a50e",
+  "disposition": "changes_required_for_initial_head_then_fresh_hosted_qualification",
+  "findings": [
+    {
+      "id": "PR211-RELEASE-CLI-01",
+      "priority": "P1",
+      "path": ".github/workflows/repository-assurance.yml",
+      "line": 151,
+      "title": "Supply the required standalone publisher data-root argument",
+      "observation": "The actual invocation at lines151–153 supplies manifest, root, source-revision and receipt but omits --data-root. tools/hf-release/publisher.py line773 declares --data-root required=True.",
+      "effect": "The new release qualification job exits at argument parsing, so it cannot establish the metadata local preparation, pipeline dry-run, resolved-runtime SBOM or Grype result.",
+      "execution_evidence": {
+        "job_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48657054609/job/149547615567",
+        "observed_conclusion": "failure",
+        "root_diagnostic": "Hosted preflight reported the missing required argument.",
+        "independent_source_check": "Required parser contract and omitted immutable-head call confirmed."
+      },
+      "recommended_repair": "Pass --data-root \"$RUNNER_TEMP/metadata-unused-cache\" for this metadata-only no-fetch invocation; qualify both real dry-runs and actual pip-audit/Grype, then require the repaired PR head's hosted results.",
+      "state_at_review": "Integrator acknowledged and is preparing repair; not fixed in reviewed immutable head6b67."
+    },
+    {
+      "id": "PR211-A01-STATUS-02",
+      "priority": "P3",
+      "paths": [
+        {
+          "path": "conductor/tracks/t00-assurance/plan.md",
+          "line": 23
+        },
+        {
+          "path": "conductor/dependencies.json",
+          "line": 480
+        }
+      ],
+      "title": "Remove the superseded effective-inheritance hold from A01's current scope",
+      "observation": "A01 still says A07 owns a remaining effective Renovate inheritance gate. The accepted source-bound review and current A07 section establish that the first-run/inheritance/appropriate-current-manager gate is satisfied.",
+      "effect": "Contradictory current-status wording risks reinstating the provider-log blocker that the package correctly withdrew.",
+      "recommended_repair": "State that A07 owns post-removal continuity and central registry reconciliation; preserve the earlier hold as historical.",
+      "state_at_review": "Integrator acknowledged the two-location repair; not fixed in reviewed immutable head6b67."
+    }
+  ],
+  "integration_checks": {
+    "path": "pr211-head-6b67-integration-checks.json",
+    "size_bytes": 18647,
+    "sha256": "8bfa613390d683562dc8d2c4bf54776e43682a65e6c0d0029cdb8e5a7b6284ea",
+    "complete_changed_paths": 97,
+    "all_changed_paths_owned": true,
+    "retained_independent_review_receipts_verified": 14,
+    "refreshed_release_files_still_match_accepted_source": 14,
+    "PR188_reserved_paths_unchanged_or_still_absent": 7,
+    "PR210_nonshared_received_blobs_exact": 4,
+    "milestone_count_preserved": 69,
+    "milestone_changes": "Only A01–A08 scope text and pending-to-in_progress transitions for A04–A07; no edge or scientific-status changes.",
+    "existing_package_statuses_preserved": true,
+    "shared_registry": "Additive PR207/assurance entries and explicit serial handoff; PR210 Colab package remains review with manual qualification open.",
+    "canonical_plan": "Only received venomics-notice lifecycle changes from publish to reuse at immutable6a06925...; current plan digest259dc28... and metadata bytes remain unchanged from accepted34-release review.",
+    "scientific_sources_numerical_tolerances_and_PR188_scope": "No changes in this candidate.",
+    "retained_dissent": "Initial CodeQL/workflow, operational-projection, FAIR transport/launch and prior privacy/30-release evidence remain present with their original identities."
+  },
+  "source_review_observations": [
+    "The final FAIR runner/tests, operational projection/tests, metadata projection/tests and bounded mutation replay bindings match their accepted source identities.",
+    "The publisher workflow differs from the accepted reviewed logic only by the independently accepted fixed manifest/plan digest propagation. Exact current source, OIDC resource, preimage guard, immutable readback, distinct read-only verification permissions and producer-run/attempt binding remain present.",
+    "Pinned central attested_evidence verification authenticates runInvocationURI from the verified certificate; it does not require the overall workflow to have completed, so a dependent same-run verifier is not inherently circular.",
+    "The existing default publisher and the new metadata route can run within the same push workflow, but this candidate's existing registered inputs are already received and the historical notice is immutable reuse. No novel unconditional overwrite or new writer permission was identified in this bounded review; actual main execution/readback remains required.",
+    "Read-only CodeQL qualification retains no Code Scanning upload and targets Actions/Python/Rust. Its actual query coverage and findings require result inspection; a source review or successful job label is insufficient.",
+    "Grype input is the resolved publisher runtime inventory; it does not qualify raw biological originals, provider scan gaps or scientific accuracy."
+  ],
+  "hosted_observation": {
+    "source": "https://api.github.com/repos/edithatogo/rare-venomics/commits/6b67dde82c752ccf569266558fb1b2357c6b4c9f/check-runs?per_page=100",
+    "total_count": 11,
+    "check_runs": [
+      {
+        "name": "CodeQL qualification (python)",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "6b67dde82c752ccf569266558fb1b2357c6b4c9f",
+        "details_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48657054609/job/149547615937",
+        "started_at": "2026-12-10T21:57:13Z",
+        "completed_at": "2026-12-10T21:58:54Z"
+      },
+      {
+        "name": "Python SAST qualification / OpenGrep SAST (Python)",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "6b67dde82c752ccf569266558fb1b2357c6b4c9f",
+        "details_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48657054609/job/149547615716",
+        "started_at": "2026-12-10T21:57:12Z",
+        "completed_at": "2026-12-10T21:57:34Z"
+      },
+      {
+        "name": "CodeQL qualification (actions)",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "6b67dde82c752ccf569266558fb1b2357c6b4c9f",
+        "details_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48657054609/job/149547615705",
+        "started_at": "2026-12-10T21:57:12Z",
+        "completed_at": "2026-12-10T21:58:21Z"
+      },
+      {
+        "name": "CodeQL qualification (rust)",
+        "status": "in_progress",
+        "conclusion": null,
+        "head_sha": "6b67dde82c752ccf569266558fb1b2357c6b4c9f",
+        "details_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48657054609/job/149547615617",
+        "started_at": "2026-12-10T21:57:12Z",
+        "completed_at": null
+      },
+      {
+        "name": "Universal repository health qualification",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "6b67dde82c752ccf569266558fb1b2357c6b4c9f",
+        "details_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48657054609/job/149547615587",
+        "started_at": "2026-12-10T21:57:12Z",
+        "completed_at": "2026-12-10T21:57:57Z"
+      },
+      {
+        "name": "Release inventory and Grype qualification",
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "6b67dde82c752ccf569266558fb1b2357c6b4c9f",
+        "details_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48657054609/job/149547615567",
+        "started_at": "2026-12-10T21:57:12Z",
+        "completed_at": "2026-12-10T21:57:31Z"
+      },
+      {
+        "name": "Workflow security qualification",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "6b67dde82c752ccf569266558fb1b2357c6b4c9f",
+        "details_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48657054609/job/149547615090",
+        "started_at": "2026-12-10T21:57:12Z",
+        "completed_at": "2026-12-10T21:57:27Z"
+      },
+      {
+        "name": "strict-verification",
+        "status": "in_progress",
+        "conclusion": null,
+        "head_sha": "6b67dde82c752ccf569266558fb1b2357c6b4c9f",
+        "details_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48657053833/job/149547612333",
+        "started_at": "2026-12-10T21:57:12Z",
+        "completed_at": null
+      },
+      {
+        "name": "FAIR software metadata (advisory)",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "6b67dde82c752ccf569266558fb1b2357c6b4c9f",
+        "details_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48657053957/job/149547612173",
+        "started_at": "2026-12-10T21:57:12Z",
+        "completed_at": "2026-12-10T21:57:38Z"
+      },
+      {
+        "name": "dependency-review",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "6b67dde82c752ccf569266558fb1b2357c6b4c9f",
+        "details_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48657053833/job/149547612139",
+        "started_at": "2026-12-10T21:57:12Z",
+        "completed_at": "2026-12-10T21:57:32Z"
+      },
+      {
+        "name": "privacy-and-secrets",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "6b67dde82c752ccf569266558fb1b2357c6b4c9f",
+        "details_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48657053833/job/149547611799",
+        "started_at": "2026-12-10T21:57:12Z",
+        "completed_at": "2026-12-10T21:57:47Z"
+      }
+    ],
+    "interpretation": "Point-in-time first-head observation only. Actions and Python CodeQL, FAIR, health, workflow security, scoped SAST, dependency and privacy jobs report success; release/Grype qualification failed; Rust CodeQL and Strict were in progress. No output-score, query coverage, vulnerability clearance or unlisted Codecov result is inferred from these labels.",
+    "receiving_implication": "Retain this first attempt, qualify the batched repair on its exact new head and current base, then verify receiving main. Do not merge this initial head on this review."
+  },
+  "post_receiving_requirements": [
+    "Actual trusted-main metadata publication with immutable byte/preimage readback.",
+    "Actual resolved runtime scan and resource receipts, produced signature, positive independent verification and all four negative controls.",
+    "Renovate continuity and central row reconciliation; account/access/recovery and remaining provider malware coverage retain their explicit independent limits."
+  ],
+  "prohibited_actions_not_performed": [
+    "No edits to product, workflow, test or Conductor paths.",
+    "No extra broad test/scanner reruns.",
+    "No approval review submitted, merge, settings change, publication or communication."
+  ],
+  "review_boundary": "This is independent integration review of immutable PR head6b67, not a refreshed review of the integrator's pending local edits. My prior authored A01–A03 contribution is covered by the separately authored supply-chain review; I do not substitute self-approval for it."
+}

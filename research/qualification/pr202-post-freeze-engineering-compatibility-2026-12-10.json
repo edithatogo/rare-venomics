@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "record_kind": "post_freeze_engineering_compatibility_proposal_only",
+  "prepared_on": "2026-12-10",
+  "timezone": "Australia/Brisbane",
+  "authored_by_context": "/root/design_review",
+  "governing_protocol": {
+    "path": "research/qualification/first-science-2026-12-10/protocol.md",
+    "bytes": 16884,
+    "sha256": "86911df6d17efa330ac4fc02f20f94bde9b8a86fc5756ab03a38c80929df0417",
+    "git_blob": "3445b08676f46fd8121b6dce28a4b11b01bdfe5d"
+  },
+  "retained_search": {
+    "path": "research/qualification/first-science-2026-12-10/n1-search-2026-12-10.json",
+    "bytes": 24759,
+    "sha256": "30ad5c14d249a8c79932f8be05e787776028849789be3974bf2a9e34620744d8",
+    "git_blob": "317088306c9ea7be38e5108702a5d0cabf30ba80"
+  },
+  "received_history": {
+    "path": "research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json",
+    "bytes": 16596,
+    "sha256": "830160bf08f77ef635d086bb4bb7770cff29dac629581ff4db7625810defb33e",
+    "git_blob": "51eb27e449a74121264d8f2bdda43d06f269ad65"
+  },
+  "historical_source_revision": "7007811eab870dcc61aef0c093045e79de93a59d",
+  "historical_records": [
+    {
+      "model": "primary",
+      "admission_sha256": "a4eee2c428670ed56e864f8bfbb00a1dab74ec3d4362afc176ac3ada7203c8ea",
+      "n1_sha256": "312ec5ff409a70e87fcec88d96f71e00e9e0fbdefb91a1f9f166a73096edf877",
+      "frozen_at_utc": "2026-12-10T07:25:28Z"
+    },
+    {
+      "model": "array_row",
+      "admission_sha256": "3c7cb0d15e2c4d832c4cf177a6a628d87ad314b13892315a19486057f974b596",
+      "n1_sha256": "bbcf50ce65d57996af0b78c478f7b603488d37df2df77a125178405c368122d9",
+      "frozen_at_utc": "2026-12-10T07:25:28Z"
+    },
+    {
+      "model": "array_row_column",
+      "admission_sha256": "b768c7c12f9c4de643e59473460ac61207301775e9e755e70abe80f57b0b5b30",
+      "n1_sha256": "24a9f420caa6b01d05c341dbe5d5d6bf10e3808adb735f162eb1df813fb683dc",
+      "frozen_at_utc": "2026-12-10T07:25:28Z"
+    }
+  ],
+  "historical_primary_producer_sha256": "91212dc581ac1343dbbeff688cdc1a1c155f56bdee0580093fe27347224edb6f",
+  "historical_primary_export_receiving_sha256": "bdc570bb3646b43102c949ff9b54fc8150cb8a43839185a8d20201417fd43c60",
+  "proposed_future_source_bindings": [
+    {
+      "path": "scripts/cohort_inference.py",
+      "historical_sha256": "34e788b6d33356ed557522d0be659d9a15b4f7f01676aecbeac9ccbc1a59c677",
+      "proposed_sha256": "36ac9273d595e6a4f24b996504892a2422aba4f3b7eb77f47e10adb8878530dd"
+    },
+    {
+      "path": "scripts/native_cohort_inference.R",
+      "historical_sha256": "cdb873e906dea148e2342c9059cb15f0299b0bcfbfd0696fd3847ddd35c4ecfd",
+      "proposed_sha256": "1f88f00da217582bd19baed708f470553792df59294155b5d71dd628a3db3c4d"
+    },
+    {
+      "path": "scripts/native_named_consumer.R",
+      "historical_sha256": "f59ec6526b1966c6acefa4b6fbe1034d67840bae6864a9c3c5b1a18619b67545",
+      "proposed_sha256": "ca3ad8e39a28d551aad500d25ce9727b0c7aec33885a7e3763ad4988b95613fd"
+    },
+    {
+      "path": "scripts/cohort_transfer.py",
+      "historical_sha256": "7d423a280f910bfe3973712ceafce97e6d006fbcd96b0637b13a16526832a518",
+      "proposed_sha256": "461db9442a634fb72bdfa93e5a74b94624128393bee36243c3fcff881e756892"
+    },
+    {
+      "path": "research/qualification/receivers/kabuki-export-receiver-2026-12-10.py",
+      "historical_sha256": "fa93f5e018459d4a31d2a76c8731707cfbbc43f551b4799041bc2b91bdd002ca",
+      "proposed_sha256": "923151e93f74b65dc10c19269201c7acac2138e6e4ed32f0c7b1e91ff05ca18b"
+    }
+  ],
+  "source_binding_status": "Future repaired-source use only; no new execution authorization is issued by this proposal.",
+  "scientific_protocol_replaced": false,
+  "scientific_endpoints_changed": false,
+  "original_governance_records_modified": false,
+  "historical_result_rebound_to_new_source": false,
+  "new_admission_record_created": false,
+  "new_frozen_N1_record_created": false,
+  "new_discovery_execution_authorized": false,
+  "replication_authorized_by_this_record": false,
+  "historical_scoped_admission_invalidated": false,
+  "withdrawn_prospective_wording": {
+    "candidate_N1_sha256": [
+      "60ae8ee10ab66e449135f056b8f15f0ea5a24764d93791a77fc0cccdf4aafdd6",
+      "9abf39abc4ac66789771be99f928f02ca5386b1e4fb8e310a597b8b30e3142db"
+    ],
+    "nonexclusive_nonadditive_held_reason_rewrite_withdrawn": true,
+    "frozen_disjoint_reporting_requirement_preserved": true,
+    "all_raw_technical_flags_preserved": true,
+    "new_priority_or_statistical_reporting_hierarchy_created": false
+  },
+  "existing_future_execution_process": [
+    "Receive actual qualification for the exact repaired source and applicable launcher.",
+    "Bind future source, launcher and expected governing digests under the accepted execution governance at the actual date, retaining the original scientific protocol and freeze.",
+    "Preserve all historical candidate, admission, N1, fit, failure and receiving records without source substitution.",
+    "Receive all six actual discovery cells before any replication, as the existing frozen protocol requires."
+  ],
+  "scope_limit": "Engineering compatibility and historical status only. No effects or selection data inspected; no rerun, inference, protocol retuning or institutional gate created."
+}

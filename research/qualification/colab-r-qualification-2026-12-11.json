@@ -1,0 +1,1471 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "date_timezone": "Australia/Brisbane",
+  "record_type": "colab_r_consumer_preparation_and_qualification",
+  "status": "producer_and_colab_qualified_consumer_in_review",
+  "scope": "Fixed synthetic R engineering qualification and credential-free consumer adoption; no scientific admission",
+  "package_context": {
+    "registered_in_consumer": true,
+    "received_in_consumer": false,
+    "objective": "Receive the fixed daemon-free R environment and whole-family synthetic workload contracts through the existing six-suite manual preflight, and retain actual host execution evidence separately.",
+    "existing_milestone_references": [
+      "T00.context",
+      "T00.strict_code",
+      "T00.hosted_ci"
+    ],
+    "milestone_readiness_modified": false,
+    "preparation_base": "d09702ba4de6bfa8e853c80622bd8f31a471a50e",
+    "preparation_branch": "qualification/colab-r-consumer-20261211",
+    "integrator": "root",
+    "writers": [
+      {
+        "writer": "root",
+        "boundary": "sole current integrator after contributor handoff",
+        "paths": [
+          ".github/workflows/colab-qualification-preflight.yml",
+          "research/local-development.md",
+          "research/qualification/colab-r-qualification-2026-12-11.json",
+          "conductor/work-packages.json"
+        ]
+      }
+    ],
+    "in_scope_paths": [
+      ".github/workflows/colab-qualification-preflight.yml",
+      "research/local-development.md",
+      "research/qualification/colab-r-qualification-2026-12-11.json",
+      "conductor/work-packages.json"
+    ],
+    "excluded_paths": [
+      "conductor/dependencies.json",
+      ".github/workflows/native-method-qualification.yml",
+      "conductor/tracks/t07-backend-qualification/plan.md",
+      "research/contracts/limma-named-v1.json",
+      "research/qualification/limma-canonical-receiving-2026-12-10.json",
+      "scripts/tests/blas_rounding_diagnostic.py",
+      "scripts/tests/blas_rounding_state.c",
+      "scripts/tests/qualify_blas_rounding.R"
+    ],
+    "excluded_capabilities": [
+      "scientific admission",
+      "source acquisition or publication",
+      "new allocator or credential store",
+      "maximum provider concurrency",
+      "recurring runtime allocation"
+    ],
+    "acceptance_boundary": "Producer receiving and protected actual Colab qualification are separate from consumer source review, native-hook/current-base checks, exact receiving-main verification and actual six-suite main-only manual execution.",
+    "registry_handoff": {
+      "status": "source_bound_serial_registry_transfer",
+      "path": "conductor/work-packages.json",
+      "previous_owner_package": "WP-VENOMICS-DESIGNS-01",
+      "current_owner_package": "WP-COLAB-R-01",
+      "previous_owner_pull_request": 212,
+      "previous_owner_reviewed_head": "7f6c2ff7731bede3a8b6be128e2900365e71a00e",
+      "received_source_commit": "0e2170c1ff0547c3e3ca1aaec64c1c3d4f03711a",
+      "received_source_tree": "7c00e8324cf345958e2389da5885e8fc2391cbc3",
+      "received_registry_blob": "4420b7d569c0ef3a8da1702e08dba9cc69a2105c",
+      "received_registry_sha256": "96e774c1bc869c2ffbb37e90f1635ba419c740d981867541adf9e9d2a5480bf6",
+      "predecessor_receiving_review_sha256": "047be3d07d2e41613b79e8d66009f15340129dd29480a9d1276aa9af0fbd68f1",
+      "predecessor_receiving_review": {
+        "actual_pr_hook": {
+          "archive_file": "pr212-current-strict-48678970317.zip",
+          "archive_sha256": "e391f3636df796a09695524d5130c94ba1d1214db076a2cc127d8ee807618dbf",
+          "artifact_id": 16471476093,
+          "attempt": 1,
+          "base": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+          "candidate": "04bf22d54a79c2e79eccc0b760ce7548ed342f85",
+          "checks_passed": 44,
+          "checks_total": 44,
+          "failed": [],
+          "head": "7f6c2ff7731bede3a8b6be128e2900365e71a00e",
+          "hook_passed": true,
+          "native_hook_receipt_sha256": "69c3e5cb6ba76f086592c379a8d3f1baafa47a31bcf7bed8e9c18094bfb7c8c0",
+          "privacy_advisory_findings": 5,
+          "privacy_blocking_findings": 0,
+          "receipt_sha256": "dd08dcbdbaf38b2f781a354d5aaaf7324091c1ae3ca3989618829d5b6820cbbb",
+          "replay_commit": "2944f65368936f6ac7330191cdb7bbd474d472db",
+          "run_id": 48678970317,
+          "source_content_sha256": "0ad939fbc07b024e5182fed7c0b431c85f66116ff523ee658560e1421c331f33",
+          "tree": "7c00e8324cf345958e2389da5885e8fc2391cbc3"
+        },
+        "assurance": {
+          "attempt": 1,
+          "event": "push",
+          "github_conclusion": "success",
+          "jobs": [
+            {
+              "conclusion": "success",
+              "id": 149629928452,
+              "name": "Release inventory and Grype qualification",
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "id": 149629928460,
+              "name": "CodeQL qualification (rust)",
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "id": 149629928464,
+              "name": "CodeQL qualification (actions)",
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "id": 149629928476,
+              "name": "Workflow security qualification",
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "id": 149629928585,
+              "name": "Universal repository health qualification",
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "id": 149629928603,
+              "name": "CodeQL qualification (python)",
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "id": 149629928926,
+              "name": "Python SAST qualification / OpenGrep SAST (Python)",
+              "status": "completed"
+            }
+          ],
+          "jobs_passed": 7,
+          "jobs_total": 7,
+          "run_id": 48680541927,
+          "source_revision": "0e2170c1ff0547c3e3ca1aaec64c1c3d4f03711a",
+          "status": "passed",
+          "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48680541927"
+        },
+        "interpretation": {
+          "existing_scientific_holds_preserved": true,
+          "n1_freeze_qualified": false,
+          "owner_device_accepted": false,
+          "participant_level_publication_accepted": false,
+          "receiving_code_and_integration_qualified": true,
+          "review_actions": "Read-only GitHub and artifact inspection; no trigger, rerun, comment, merge or repository mutation by this reviewer.",
+          "scientific_admission": false,
+          "scientific_fit_performed_by_this_review": false,
+          "shared_register_handoff_source": "0e2170c1ff0547c3e3ca1aaec64c1c3d4f03711a"
+        },
+        "record_type": "independent_pr212_receiving_review",
+        "recorded_at_utc": "2026-12-11T00:26:44.708421+00:00",
+        "schema_version": 1,
+        "source": {
+          "additional_integration_paths": [
+            "conductor/work-packages.json",
+            "research/qualification/venomics-designs-2026-12-11/integration-handoff-2026-12-11.json"
+          ],
+          "all33_authored_blobs_unchanged": true,
+          "all35blobs_verified": true,
+          "authored_source": "bb127583315d6b022d525f6d2c6a06608bdb0fae",
+          "base": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+          "blob_verification_basis": "The receiving Git tree equals the independently qualified head and tested PR merge tree; all 35 changed path/blob/mode entries are preserved, with no additional paths.",
+          "blobs": [
+            {
+              "blob_sha": "c86275dd2182ea2acd81d4c08088bbe4e7541b2c",
+              "mode": "100644",
+              "path": "_typos.toml"
+            },
+            {
+              "blob_sha": "4420b7d569c0ef3a8da1702e08dba9cc69a2105c",
+              "mode": "100644",
+              "path": "conductor/work-packages.json"
+            },
+            {
+              "blob_sha": "da24a2a51d7705f7a9d2413ed1397dcb7a96336b",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/README.md"
+            },
+            {
+              "blob_sha": "5a16cfa053ce1f63ecc5c37234fe2b6ea9bd88cd",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/evidence-index.json"
+            },
+            {
+              "blob_sha": "c68c3193d08fb7904ac64c55e257cd689dea3e20",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/integration-handoff-2026-12-11.json"
+            },
+            {
+              "blob_sha": "cab124256da01dfe1796efe87807e0f559b355e9",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/integration-verification.json"
+            },
+            {
+              "blob_sha": "005efb042ede7bc54767e19a9936f4faa85b3078",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/joint/README.md"
+            },
+            {
+              "blob_sha": "4a1bf350f2dafec5d651838586c4764b7e0d7bb0",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/joint/qualification.json"
+            },
+            {
+              "blob_sha": "06345a76bce4561f3379800f503f5d85b8af39d1",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/joint/qualify.py"
+            },
+            {
+              "blob_sha": "d7fd413bbfa48a6e6fcb1e0a82788232a137d0c7",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/joint/searches.json"
+            },
+            {
+              "blob_sha": "78b51e007b34acb97c2804d36b83ed19bd85b4b1",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/proposed-work-package.json"
+            },
+            {
+              "blob_sha": "1070e5aa883b6eaf6849367cac8595e4ebb05275",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/review-summary.md"
+            },
+            {
+              "blob_sha": "21166bd4fbaa84e737e4a20898edcd0eb2ff0a2d",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/review-t06.json"
+            },
+            {
+              "blob_sha": "0989e0df70628430644ae6154effe9d4c71b5bce",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/t06/README.md"
+            },
+            {
+              "blob_sha": "be81236f68026a0cea5d563fa71e3afe60ffb66b",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/t06/design-qualification.json"
+            },
+            {
+              "blob_sha": "ebc2608f864be4834b7640806bab46dc01cec15d",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/t06/execution-attempts.json"
+            },
+            {
+              "blob_sha": "4df344b597d7854394f3de85c11c4fa250b2b591",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/t06/n0-searches.json"
+            },
+            {
+              "blob_sha": "1e275d23e37fbfc69684312ee80c7b34d94a9e4b",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/t06/qualify_designs.py"
+            },
+            {
+              "blob_sha": "35c7c42d7cff485193de1b509b479e34e9746c91",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/t06/review-v02-joint.json"
+            },
+            {
+              "blob_sha": "31d17972def1e8118417df9bd533a7d387e5c245",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/t06/source-evidence.json"
+            },
+            {
+              "blob_sha": "aae94100a39c9910bc51bfe9ee39c784f6fab33c",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/v01/README.md"
+            },
+            {
+              "blob_sha": "d4111fc36e209e162faadc8c8727084b02b5cb7d",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/v01/n0-searches.json"
+            },
+            {
+              "blob_sha": "9c3133a5168cc96f435f88e5d2a07019790ed097",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/v01/protocol.json"
+            },
+            {
+              "blob_sha": "0cf82e30c80856802ea5cc0a1b428fc3fd0def8c",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/v01/qualification.json"
+            },
+            {
+              "blob_sha": "1c98379fdbbab12a2fde2787884b5982a9890287",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/v01/qualify.py"
+            },
+            {
+              "blob_sha": "746cb5b90283516076393b3bda9b59668d43b9b0",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/v01/review-joint.json"
+            },
+            {
+              "blob_sha": "256e4f9f1260087df92d1cac43cb3405bf853b28",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/v02/README.md"
+            },
+            {
+              "blob_sha": "34fed447fabcb61ec0aeabc54fa5ba0d4dabdb45",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/v02/n0-search.json"
+            },
+            {
+              "blob_sha": "99937d152a7384c4802f0f0042d0cfb5ba310a21",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/v02/qualification.json"
+            },
+            {
+              "blob_sha": "09baab06dc74d3c4dcca18a708c5872d75fcd36a",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/v02/qualify.py"
+            },
+            {
+              "blob_sha": "9bce3d2ea9fc25f2488c2f6298c600b73e85d511",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/v02/review-v01.json"
+            },
+            {
+              "blob_sha": "7aa3370ab9a5881387de7a9c10b25b9dc67b207f",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/v02/units.json"
+            },
+            {
+              "blob_sha": "a499ddc0f06f39b2ca09784a62eb574a3c5c518b",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/verification-after-attempt1.json"
+            },
+            {
+              "blob_sha": "d5aa5aed30e8db120a9cfc0844daed35944611f1",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/verification-after.json"
+            },
+            {
+              "blob_sha": "9751c9a4c8565daf2f9e0510c14bbc41249a9162",
+              "mode": "100644",
+              "path": "research/qualification/venomics-designs-2026-12-11/verification-baseline.json"
+            }
+          ],
+          "changed_paths": 35,
+          "head": "7f6c2ff7731bede3a8b6be128e2900365e71a00e",
+          "main_at_observation": "0e2170c1ff0547c3e3ca1aaec64c1c3d4f03711a",
+          "merge": "0e2170c1ff0547c3e3ca1aaec64c1c3d4f03711a",
+          "merged_at": "2026-12-11T00:19:28Z",
+          "parents": [
+            "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+            "7f6c2ff7731bede3a8b6be128e2900365e71a00e"
+          ],
+          "pull_request": 212,
+          "repository": "edithatogo/rare-venomics",
+          "tree": "7c00e8324cf345958e2389da5885e8fc2391cbc3"
+        },
+        "status": "passed",
+        "strict": {
+          "archive_file": "pr212-receiving-strict-48680541337.zip",
+          "archive_sha256": "d2738e0625fc2f3b08c9095000b281ef6587599e7e5706aa6d3ddd6275339fa0",
+          "artifact_bytes": 301901,
+          "artifact_id": 16472430275,
+          "attempt": 1,
+          "checks_passed": 44,
+          "checks_total": 44,
+          "dirty_paths": [],
+          "event": "push",
+          "failed": [],
+          "github_conclusion": "success",
+          "receipt_sha256": "863d0ebe7f2af83b693473f60cb7beb96cd387f292ea726134877d0e02c36d2f",
+          "run_id": 48680541337,
+          "source_content_sha256": "0ad939fbc07b024e5182fed7c0b431c85f66116ff523ee658560e1421c331f33",
+          "source_revision": "0e2170c1ff0547c3e3ca1aaec64c1c3d4f03711a",
+          "status": "passed",
+          "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48680541337",
+          "verification_scope": "full"
+        }
+      },
+      "preceding_assurance_handoff": {
+        "path": "research/qualification/venomics-designs-2026-12-11/integration-handoff-2026-12-11.json",
+        "sha256": "72ceea65835b0a8171aa7e3f3fc0acc2a763ad6dafaa135643f2f8252219c288",
+        "preserved_unchanged": true,
+        "interpretation": "The received PR212 record supersedes the earlier in-progress publication observation and preserves the completed bounded PR211 metadata publication, immutable readback and attestation evidence. Wider assurance conditions remain open."
+      },
+      "serial_order": [
+        "WP-ASSURANCE-01",
+        "WP-VENOMICS-DESIGNS-01",
+        "WP-COLAB-R-01"
+      ],
+      "previous_owner_status_preserved": "review",
+      "only_previous_owner_reservation_released": "conductor/work-packages.json",
+      "assurance_record_preserved_exactly": true,
+      "received_nonregister_paths_preserved": 34,
+      "scientific_readiness_modified": false,
+      "retained_overlap_disposition": {
+        "prior_r_head": "9c33a90066885e4a80e928a685ef4b580d03f2f5",
+        "other_head": "7f6c2ff7731bede3a8b6be128e2900365e71a00e",
+        "overlapping_path": "conductor/work-packages.json",
+        "status": "resolved_by_documented_serial_handoff_and_verified_receiving",
+        "sequence": "PR213 was held as an isolated draft and explicitly yielded its candidate registry turn. PR212 then merged through the ordinary protected route; its exact main receiving evidence was verified before this onward transfer. The earlier conflict check remains a failed historical observation, not a zero-conflict claim."
+      },
+      "policy_basis": "Conductor workflow section 5 permits corresponding reservation release after source-bound receiving while keeping unresolved scope reserved. Preserve all preceding records; transfer only this shared administrative path.",
+      "full_designs_or_assurance_package_closure_claimed": false
+    },
+    "integration_base": "0e2170c1ff0547c3e3ca1aaec64c1c3d4f03711a",
+    "status": "review",
+    "contributor_history": [
+      {
+        "writer": "r_environment",
+        "boundary": "isolated consumer worktree",
+        "paths": [
+          ".github/workflows/colab-qualification-preflight.yml",
+          "research/local-development.md",
+          "research/qualification/colab-r-qualification-2026-12-11.json"
+        ]
+      }
+    ],
+    "id": "WP-COLAB-R-01",
+    "pull_request": 213,
+    "registry_handoff_history": [
+      {
+        "status": "superseded_preparation_snapshot",
+        "source_head": "9c33a90066885e4a80e928a685ef4b580d03f2f5",
+        "evidence_sha256": "a57f8d92003ac26c7661bb8003b907b5b83f46f1b6728a74b06779e8731186ec",
+        "record": {
+          "status": "source_bound_serial_registry_transfer",
+          "path": "conductor/work-packages.json",
+          "previous_owner_package": "WP-ASSURANCE-01",
+          "current_owner_package": "WP-COLAB-R-01",
+          "previous_owner_pull_request": 211,
+          "previous_owner_reviewed_head": "9b51ca750c2dbf176dd8970f0e2cf27e8d425286",
+          "received_source_commit": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+          "received_source_tree": "b6485a3c92525b23dfa24cd2892586999c2cabb8",
+          "received_registry_blob": "2f55d3799430023ba59cf5b152b69eb4bd7ddd71",
+          "received_registry_sha256": "4149a7cbde5e8d37b7c7a71fe3996bee193e1d38e8700d6f19f186741cb50274",
+          "receiving_strict": {
+            "run_id": 48676373654,
+            "event": "push",
+            "status": "passed",
+            "source_commit": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523"
+          },
+          "receiving_assurance": {
+            "run_id": 48676374386,
+            "status": "passed",
+            "scope": "Actual current-source repository assurance checks including Rust CodeQL; not Hub publication or external account proof."
+          },
+          "publication_observation": {
+            "run_id": 48676373583,
+            "observed_status": "in_progress",
+            "publish_job_id": 149615376841,
+            "publish_job_conclusion": "skipped",
+            "metadata_publication_accepted": false
+          },
+          "assurance_package_status_preserved": "active",
+          "only_assurance_reservation_released": "conductor/work-packages.json",
+          "assurance_unresolved_scope_preserved": [
+            "actual metadata publication and immutable readback",
+            "release attestation and independent positive/negative verification",
+            "dated provider scan gaps unless superseded by verified evidence",
+            "unobserved account MFA, effective collaborator access and recovery readiness",
+            "source rights, scientific admission and independent numerical qualification"
+          ],
+          "open_pr_snapshot": [
+            {
+              "number": 188,
+              "head": "32f8d927ab91eeae7eec357f9f0e639be29adfa9",
+              "changed_paths_overlap": false
+            },
+            {
+              "number": 212,
+              "head": "bb127583315d6b022d525f6d2c6a06608bdb0fae",
+              "changed_paths_overlap": false,
+              "package_record_noncanonical": true
+            }
+          ],
+          "policy_basis": "Conductor workflow section 5 releases corresponding reservations while keeping unresolved scope reserved; mirrors the preceding resource-to-assurance register-only handoff.",
+          "full_assurance_package_acceptance_claimed": false
+        }
+      }
+    ]
+  },
+  "previous_resource_acceptance": {
+    "historical_snapshot": "research/qualification/colab-resources-2026-12-11.json",
+    "historical_snapshot_sha256": "aacf460bd02a83b89b2803da4520bd5bcad88e872be8ff2bcb7ad241069dfb92",
+    "historical_snapshot_preserved_unchanged": true,
+    "consumer_pull_request": 210,
+    "receiving_commit": "d09702ba4de6bfa8e853c80622bd8f31a471a50e",
+    "receiving_tree": "dc67d08a9a8f52b85b60bae453d1e9fc40ade52d",
+    "pinned_producer": "1ad7c7795cf367d88acd0b0da1cd6d98d1f10126",
+    "receiving_strict": {
+      "run_id": 48656332413,
+      "run_attempt": 1,
+      "status": "passed",
+      "checks_passed": 44,
+      "checks_total": 44,
+      "source_content_sha256": "254698000b966c08970c1b3be3f090fe67309698cb772862f437f7fc0f898473",
+      "artifact_id": 16461691114,
+      "artifact_archive_sha256": "f8fe189ddc79dab991c699f797601cd1e07c498e5327df41ee41a1f02093027d",
+      "receipt_sha256": "a95f5ebcb891ee60d6dec07426b7e5231f948bafa7df04a53a0583945b96ec00"
+    },
+    "manual_preflight": {
+      "run_id": 48657879293,
+      "job_id": 149550516447,
+      "run_attempt": 1,
+      "event": "workflow_dispatch",
+      "ref": "refs/heads/main",
+      "commit": "d09702ba4de6bfa8e853c80622bd8f31a471a50e",
+      "status": "passed",
+      "actually_executed": true,
+      "tests_passed": 97,
+      "tests_total": 97,
+      "python_version": "3.12.16",
+      "pinned_source_asserted": true
+    },
+    "acceptance_interpretation": "PR210 receiving and actual manual execution completed the earlier resource integration boundary; the dated preparation receipt is preserved and the serial Conductor closure is still required. These outcomes do not qualify the new R source or six-suite loop.",
+    "conductor_status_after_reconciliation": "received"
+  },
+  "producer": {
+    "repository": "edithatogo/liquid-finetune",
+    "pull_request": 13,
+    "receiving_branch": "fork/tpu-baseline-qualification",
+    "merged_commit": "0c7653ba757720dff7d7f375595aca2d3798fa60",
+    "merged_tree": "d2141a44106113e58c282bd350325df575fb7df2",
+    "reviewed_head": "a9e8f500bcb4d66f7c782e4c2259baff55f36036",
+    "local_native_hook_commit": "c0161357d95a3a63ce158dde7f59ff5077843c92",
+    "local_native_hook_tree_matches": true,
+    "pr_cpu_run": {
+      "run_id": 48674325079,
+      "status": "passed"
+    },
+    "pr_precommit_run": {
+      "run_id": 48674325159,
+      "status": "passed"
+    },
+    "receiving_push": {
+      "status": "passed",
+      "run_id": 48675037383,
+      "source_commit": "0c7653ba757720dff7d7f375595aca2d3798fa60",
+      "source_tree": "d2141a44106113e58c282bd350325df575fb7df2",
+      "native_control_install": "passed",
+      "cpu_only_control": "passed",
+      "job_ids": [
+        149610719044,
+        149610719493
+      ],
+      "tiny_trl_training_and_resume": "passed",
+      "peft_negative_controls": "passed"
+    },
+    "focused_tests": {
+      "protected_command": 53,
+      "public_lifecycle": 21,
+      "resource_contract": 18,
+      "r_environment": 15,
+      "r_qualification": 30,
+      "source_gate": 8,
+      "total": 145,
+      "status": "passed",
+      "provider_and_installation_boundaries": "simulated in credential-free suites"
+    },
+    "hosted_serial_cpu_preflight": {
+      "status": "passed",
+      "execution_location": "standard GitHub-hosted CPU",
+      "source_tree": "d2141a44106113e58c282bd350325df575fb7df2",
+      "run_id": 48674325079,
+      "artifact_id": 16466969480,
+      "artifact_archive_sha256": "da06398bb6fe7057e69f50b95074c01c37cc06d34f81f3b5ef5d0b3c2d66ad8a",
+      "total_elapsed_seconds": 103.460598,
+      "bootstrap_elapsed_seconds": 29.42473,
+      "small_stage_wall_seconds": 5.216282,
+      "serial_full_stage_wall_seconds": 67.843584,
+      "serial_full_peak_process_rss_bytes": 966500352,
+      "workers_qualified": 1,
+      "colab_execution": false,
+      "two_worker_execution": false,
+      "evidence_source": "Integrator inspected actual fresh serial report from the producer PR run; complete artifact retained in GitHub Actions."
+    },
+    "hosted_receiving_serial_cpu_preflight": {
+      "status": "passed",
+      "execution_location": "standard GitHub-hosted CPU",
+      "source_commit": "0c7653ba757720dff7d7f375595aca2d3798fa60",
+      "source_tree": "d2141a44106113e58c282bd350325df575fb7df2",
+      "run_id": 48675037383,
+      "artifact_id": 16469940217,
+      "artifact_archive_sha256": "a9c18a07838c16adbc9e4a8b2b64e11bf0c9118f79a5feb8bf165deb7e7a7247",
+      "report_sha256": "7f1abbba435ebbb91e3cd5dad55e30e95c482b365e22b6c25afaaffee648e257",
+      "report": {
+        "actual_cohort_effects_fitted": false,
+        "checkpoints": {
+          "completed_stages": 2,
+          "durable_restart_qualified": false,
+          "mid_fit_resume": false,
+          "replay_executed_r_processes": 0,
+          "replayed_stages": 2,
+          "tamper_rejected": true
+        },
+        "elapsed_seconds": 89.88553561699999,
+        "environment": {
+          "R": "4.5.2",
+          "jsonlite": "2.0.0",
+          "limma": "3.66.0",
+          "statmod": "1.5.2"
+        },
+        "environment_download_bytes": 324091280,
+        "environment_elapsed_seconds": 25.646318,
+        "environment_manifest_sha256": "ea675709e484f79d60d7c1242ef764a1aaba154a83d1d809ee51ceb05b9fb694",
+        "exit_code": null,
+        "failure_stage": null,
+        "independent_ebayes_oracle": false,
+        "kind": "native_r_synthetic_qualification",
+        "owner_device_accepted": false,
+        "parallel22": null,
+        "qualified_workers": 1,
+        "resources_before": {
+          "disk_free_bytes": 91954987008,
+          "effective_cpus": 4.0,
+          "effective_memory_limit_bytes": 16463388672,
+          "memory_available_bytes": 15258427392,
+          "reserve_bytes": 3292677734,
+          "usable_memory_bytes": 11965749658
+        },
+        "resources_parallel": null,
+        "rscript_sha256": "878b858641a350dea81ad4cf5b172203cf235bbc477e9b8a4bf6d62c496d7548",
+        "scale22_serial": {
+          "design_columns": 8,
+          "errors": {
+            "primary": {
+              "bh_error": 0.0,
+              "ci_error": 0.0,
+              "df_error": 0.0,
+              "effect_error": 1.33226762955019e-15,
+              "ordinary_se_error": 1.80411241501588e-16,
+              "p_error": 4.44089209850063e-16
+            },
+            "sensitivity": {
+              "bh_error": 0.0,
+              "ci_error": 0.0,
+              "df_error": 0.0,
+              "effect_error": 1.33226762955019e-15,
+              "ordinary_se_error": 1.80411241501588e-16,
+              "p_error": 4.9960036108132e-16
+            }
+          },
+          "features": 408966,
+          "input_manifest_sha256": "a59b0abe3a659c2ec0f76b185d42b3708afdf17c1945c6176276566fb5c68c8a",
+          "output_tree_sha256": "15832fa27e4eaed68891ee480928f13ad845ad3652d4b707c2046682fade114b",
+          "peak_process_rss_bytes": 964923392,
+          "primary_features": 388717,
+          "receipt_sha256": "f593e25d972b08b754639725441fb7594db78c27daa714858b3451dd6037f03a",
+          "samples": 22,
+          "sensitivity_features": 396817,
+          "stage": "scale22_serial",
+          "timings": {
+            "elapsed_seconds": 58.406,
+            "family_seconds": 7.877,
+            "generation_seconds": 6.842,
+            "read_seconds": 9.652
+          },
+          "wall_seconds": 58.72455842299999
+        },
+        "schema_version": 1,
+        "scientific_admission": false,
+        "scope": "serial_cpu_preflight",
+        "small16": {
+          "discovery_samples": 12,
+          "features": 16,
+          "output_tree_sha256": "eaa9b255675995057b7a4a8dd978791bd44c9ea6138b09e2689f8fe31191e5fb",
+          "peak_process_rss_bytes": 99176448,
+          "pre_fit_rejections": 46,
+          "receipt_sha256": "ebdcd09c20e11b19a77d1e06aaa083a7529706ebd664a43393005c6c1e71e7eb",
+          "replication_samples": 12,
+          "total_rejections": 58,
+          "wall_seconds": 4.21347240099999
+        },
+        "source_manifest_sha256": "ee0a31934e0b102dfa85e8330eb4222dfc593d87808d4a4e7bc68aa800675c5e",
+        "source_revision": "d09702ba4de6bfa8e853c80622bd8f31a471a50e",
+        "status": "passed"
+      },
+      "colab_execution": false,
+      "evidence_source": "Exact sanitized native report read locally and SHA256 checked against the integrator-verified receiving artifact; both trusted-push CPU jobs observed passed."
+    },
+    "independent_engineering_review": {
+      "performed": true,
+      "reviewer": "r_integration_review",
+      "scope": "Independent delegated read-only source and receiving review; not independent clinical or scientific peer review.",
+      "reviewed_source_tree": "d2141a44106113e58c282bd350325df575fb7df2",
+      "independently_executed_focused_tests": 145,
+      "findings": [
+        {
+          "id": "RQUAL-01",
+          "observation": "An owned child remained alive when its process-group leader exited before cleanup.",
+          "reproduction": "Reviewer created an owned local parent and child, observed the exited leader and surviving child, then cleaned up the control.",
+          "repair": "Terminate the owned process group regardless of leader status, then reap the leader.",
+          "verification": "Independent actual repeat found the child running before cleanup and not running afterwards; regression control passed.",
+          "status": "repaired"
+        },
+        {
+          "id": "RQUAL-02",
+          "observation": "A complete simulated two-worker receipt was accepted after its resource evidence was changed to 0.5 effective CPU and zero usable memory.",
+          "reproduction": "Reviewer mutated the resource fields of a simulated passing receipt.",
+          "repair": "Reapply CPU, disk, reserve and observed-RSS-dependent memory requirements in the strict receiving parser.",
+          "verification": "Negative resource controls reject inadequate CPU, memory and disk; the final workload suite passed.",
+          "status": "repaired"
+        },
+        {
+          "id": "RQUAL-03",
+          "observation": "Checkpoint prose needed exact command/helper binding and environment-byte validation.",
+          "repair": "Use the same fixed argv specification for execution and checkpoint context; include helper/lock digests and enforce exactly 324091280 environment bytes.",
+          "verification": "Final source inspected and all 30 workload tests passed.",
+          "status": "repaired"
+        }
+      ],
+      "retained_reviewer_harness_failure": {
+        "status": "timed_out_before_conclusion",
+        "seconds": 45,
+        "scope": "Initial review wrapper around the shell suite",
+        "resolution": "Completed the unchanged 53-test shell suite under a sufficient 180-second bound; actual duration 91.984 seconds."
+      },
+      "remaining_source_blockers": [],
+      "receiving_artifacts_independently_verified": true,
+      "actual_colab_acceptance": "passed_with_verified_release"
+    }
+  },
+  "fixed_environment": {
+    "versions": {
+      "R": "4.5.2",
+      "limma": "3.66.0",
+      "jsonlite": "2.0.0",
+      "statmod": "1.5.2"
+    },
+    "manifest": "fork-qualification/colab-r-environment.json",
+    "manifest_sha256": "ea675709e484f79d60d7c1242ef764a1aaba154a83d1d809ee51ceb05b9fb694",
+    "explicit_lock": "fork-qualification/colab-r-linux-64.explicit",
+    "explicit_lock_sha256": "215dfe3f2992ce9a61021b4403fc3c2a05b11b6a0a5823487565da4638d5c8ae",
+    "explicit_lock_reused_unchanged": true,
+    "environment_archives": 111,
+    "total_archives_including_bootstrap_and_r_sources": 115,
+    "total_download_bytes": 324091280,
+    "all_archive_urls_sizes_sha256_pinned": true,
+    "offline_environment_install_after_verification": true,
+    "floating_solver_used": false,
+    "container_daemon_required": false,
+    "environment_deadline_seconds": 420,
+    "fresh_subprocess_environment": true,
+    "threads_per_r_process": 1,
+    "owned_workspace_and_cache": true
+  },
+  "fixed_workload": {
+    "manifest": "fork-qualification/colab-r-sources.json",
+    "manifest_sha256": "ee0a31934e0b102dfa85e8330eb4222dfc593d87808d4a4e7bc68aa800675c5e",
+    "source": {
+      "schema_version": 1,
+      "repository": "edithatogo/rare-venomics",
+      "revision": "d09702ba4de6bfa8e853c80622bd8f31a471a50e",
+      "files": [
+        {
+          "path": "scripts/native_named_consumer.R",
+          "bytes": 17580,
+          "sha256": "e8dc8ce1c2d224480b49ba486d22f86a3ce353b08986b6454f79968881915d77"
+        },
+        {
+          "path": "scripts/native_cohort_inference.R",
+          "bytes": 17460,
+          "sha256": "06ed03783021ab1e528395214f2acdb195c8d8d79c223d00d70834b8a60cd800"
+        },
+        {
+          "path": "scripts/cohort_inference.py",
+          "bytes": 22377,
+          "sha256": "36ac9273d595e6a4f24b996504892a2422aba4f3b7eb77f47e10adb8878530dd"
+        },
+        {
+          "path": "scripts/cohort_m_receive.py",
+          "bytes": 14902,
+          "sha256": "667ed66e09ec9f2abd40a51870fad8f8e76dca2ca397f207a8ecbbd4aeefd25b"
+        },
+        {
+          "path": "scripts/cohort_native_qc.py",
+          "bytes": 20274,
+          "sha256": "7ef70bf2bba3c5bb367e2906a80c37fab080fb9843fd3d850d3cf55556920815"
+        },
+        {
+          "path": "scripts/post_qc_design.py",
+          "bytes": 11081,
+          "sha256": "b9bbad7e63a77db15f498d73ea1cc3ecadfe8b654e2c7c140ec0b40f478d78d9"
+        },
+        {
+          "path": "scripts/cohort_archive_preflight.py",
+          "bytes": 7693,
+          "sha256": "8f66ba27e802aa7ee2d616cf9539b0a0ca09c50eda34936572493b0d3e42a924"
+        },
+        {
+          "path": "scripts/tests/test_native_cohort_inference.R",
+          "bytes": 16863,
+          "sha256": "1537099c6a22dc29eebae552111205d6dd0e09277cdcb9a092713e9fd76fca41"
+        },
+        {
+          "path": "scripts/tests/test_native_named_scale.R",
+          "bytes": 7758,
+          "sha256": "41b7ad5ea140cfb94a937b8562c7453f6278b3e0391117e957918526e926b863"
+        }
+      ]
+    },
+    "stage_sequence": [
+      "small16",
+      "scale22_serial",
+      "two_concurrent_independent_scale22_copies",
+      "completed_stage_checkpoint_replay_and_tamper_rejection"
+    ],
+    "scientific_input_kind": "invented public synthetic inputs only",
+    "whole_primary_family_features": 388717,
+    "whole_sensitivity_family_features": 396817,
+    "family_split_for_parallelism": false,
+    "planned_workers_inside_one_runtime": 2,
+    "two_workers_qualified_on_colab": true,
+    "checkpoint_boundary": "Completed stages bind exact stage, source, environment, thread settings and all retained outputs; no partial moderation/BH resume or durable cross-runtime recovery.",
+    "memory_reserve": "max(2 GiB, 20% effective RAM)",
+    "pair_usable_memory_requirement": "2 * max(2 GiB, 2 * observed serial peak process RSS)"
+  },
+  "local_development_observations": {
+    "environment_bootstrap": {
+      "status": "passed",
+      "elapsed_seconds": 171.033717,
+      "download_bytes": 324091280,
+      "exact_versions_verified": true,
+      "manifest_sha256": "ea675709e484f79d60d7c1242ef764a1aaba154a83d1d809ee51ceb05b9fb694",
+      "rscript_sha256": "65d12d7aaba4c0453d79ad2a0ae5bf253d50f4d099662c26ad6ac90d86b630f8",
+      "shared_library_sha256": {
+        "jsonlite": "58e8d1311044edd90763c923cabc65d75edece4f99ac0f7e018af4fa0b54c70e",
+        "limma": "c5876bb4b24034b7299000d206f4dc71e1255494f0bbcf8bdd2741de5753331f",
+        "statmod": "223c5ca81e30916fe9d139a24dc1c86ab926376035010fc93e27910c1f272786"
+      },
+      "source_boundary": "Actual clean local installation ran the development helper; later library-membership and process-cleanup guards were separately tested against the installed runtime. This is not a fresh final-source bootstrap or Colab receipt.",
+      "retained_initial_failure": {
+        "status": "failed",
+        "stage": "download",
+        "category": "network",
+        "cause": "Initial transport disabled the local configured HTTPS proxy.",
+        "repair": "Use normal configured transport while retaining fixed HTTPS origins, no redirects, verified sizes/hashes and a cleared subprocess environment.",
+        "failed_workspace_preserved": true
+      }
+    },
+    "native_development": {
+      "receipt_sha256": "9d401aebc2d1dd6e970077acb3e27e9a7039eebac094b146c2463cd994daef61",
+      "receipt": {
+        "boundary": "actual native R stage execution using separately qualified existing local install; not fresh full CLI or Colab",
+        "results": [
+          {
+            "features": 16,
+            "discovery_samples": 12,
+            "replication_samples": 12,
+            "pre_fit_rejections": 46,
+            "total_rejections": 58,
+            "wall_seconds": 7.843037962999006,
+            "peak_process_rss_bytes": 96522240,
+            "receipt_sha256": "ebdcd09c20e11b19a77d1e06aaa083a7529706ebd664a43393005c6c1e71e7eb",
+            "output_tree_sha256": "1efbe8bea37e04d3d9927d5e7a8b1aab91a1f45f404762fb0198c8d68520d4fc"
+          },
+          {
+            "stage": "scale22_serial",
+            "features": 408966,
+            "samples": 22,
+            "design_columns": 8,
+            "primary_features": 388717,
+            "sensitivity_features": 396817,
+            "wall_seconds": 100.68631041399931,
+            "timings": {
+              "generation_seconds": 11.254,
+              "read_seconds": 17.615,
+              "family_seconds": 13.402,
+              "elapsed_seconds": 100.224
+            },
+            "peak_process_rss_bytes": 998797312,
+            "errors": {
+              "primary": {
+                "effect_error": 1.33226762955019e-15,
+                "ordinary_se_error": 1.80411241501588e-16,
+                "df_error": 0.0,
+                "p_error": 4.44089209850063e-16,
+                "bh_error": 0.0,
+                "ci_error": 0.0
+              },
+              "sensitivity": {
+                "effect_error": 1.33226762955019e-15,
+                "ordinary_se_error": 1.80411241501588e-16,
+                "df_error": 0.0,
+                "p_error": 4.9960036108132e-16,
+                "bh_error": 0.0,
+                "ci_error": 0.0
+              }
+            },
+            "receipt_sha256": "28c154469a396c1a4cac6c41b99df274e3479c6153278e56b4452c2b362fae2f",
+            "input_manifest_sha256": "a59b0abe3a659c2ec0f76b185d42b3708afdf17c1945c6176276566fb5c68c8a",
+            "output_tree_sha256": "1260360493160398892fbc62919d7142af6be556008caed90125f69181742de3"
+          }
+        ]
+      },
+      "fresh_full_cli_execution": false,
+      "colab_execution": false,
+      "two_worker_acceptance": false,
+      "maximum_observed_effect_error": 1.33226762955019e-15,
+      "df_bh_and_ci_reference_errors": 0.0,
+      "final_native_parsers_reaccepted_receipts": true,
+      "pair_execution": {
+        "status": "not_run",
+        "reason": "fresh_usable_memory_after_reserve_below_required_headroom",
+        "required_usable_memory_bytes": 4294967296,
+        "observed_usable_memory_bytes": null,
+        "qualified_worker_count": null,
+        "evidence_source": "Workload contributor observed the local headroom hold; no exact available-byte value was included in the development receipt."
+      }
+    }
+  },
+  "protected_colab_execution": {
+    "status": "passed",
+    "request": "cpu-highmem-r-qualification",
+    "run_id": 48675665494,
+    "job_id": 149613770755,
+    "run_attempt": 1,
+    "event": "push",
+    "branch": "fork/tpu-baseline-qualification",
+    "request_source_commit": "c6bbf44a109183c2f67a24f9c7b08d1c587f3b5f",
+    "qualified_source_commit": "0c7653ba757720dff7d7f375595aca2d3798fa60",
+    "qualified_source_run_id": 48675037383,
+    "only_request_file_changed": true,
+    "artifact_id": 16468204933,
+    "artifact_archive_sha256": "a62ab6066a9709ed2303530c7522f97b50c62077c4eb2d355d7892f429dd4abf",
+    "report_sha256": "610c738d75f900dc97a3f906918686658a3b00dbdc7720f17315a6d26ee4e858",
+    "report": {
+      "schema_version": 1,
+      "source": {
+        "repository": "edithatogo/liquid-finetune",
+        "source_commit": "c6bbf44a109183c2f67a24f9c7b08d1c587f3b5f",
+        "run_id": 48675665494,
+        "run_attempt": 1,
+        "colab_cli_version": "0.8.1"
+      },
+      "kind": "r_qualification",
+      "profile": "cpu-highmem",
+      "runtime_spec": {
+        "variant": "VARIANT_CPU",
+        "accelerator": "NONE",
+        "shape": "SHAPE_HIGHMEM"
+      },
+      "limits": {
+        "probe_seconds": 900,
+        "cleanup_seconds_per_attempt": 120,
+        "monitored_cu_limit": 5.0,
+        "provider_enforced_cu_cap": false,
+        "parallel_runtimes": 1,
+        "remote_seconds": 780,
+        "job_seconds": 1800,
+        "monitored_rate_window_seconds": 1800
+      },
+      "measurement_passed": true,
+      "public_cleanup_verified": true,
+      "cleanup_verified": true,
+      "release_verified": true,
+      "resources": {
+        "schema_version": 1,
+        "cpu_count": 8,
+        "cpu_affinity_count": 8,
+        "cpu_quota_cores": null,
+        "cpu_effective_cores": 8,
+        "memory_total_bytes": 54750392320,
+        "memory_cgroup_limit_bytes": null,
+        "memory_effective_limit_bytes": 54750392320,
+        "disk_total_bytes": 242486079488,
+        "disk_free_bytes": 242380079104,
+        "gpu_probe": "unavailable",
+        "gpus": []
+      },
+      "maximum_concurrency": null,
+      "scientific_execution_qualified": false,
+      "r_qualification": {
+        "actual_cohort_effects_fitted": false,
+        "checkpoints": {
+          "completed_stages": 4,
+          "durable_restart_qualified": false,
+          "mid_fit_resume": false,
+          "replay_executed_r_processes": 0,
+          "replayed_stages": 4,
+          "tamper_rejected": true
+        },
+        "elapsed_seconds": 211.485665345,
+        "environment": {
+          "R": "4.5.2",
+          "jsonlite": "2.0.0",
+          "limma": "3.66.0",
+          "statmod": "1.5.2"
+        },
+        "environment_download_bytes": 324091280,
+        "environment_elapsed_seconds": 31.257971,
+        "environment_manifest_sha256": "ea675709e484f79d60d7c1242ef764a1aaba154a83d1d809ee51ceb05b9fb694",
+        "exit_code": null,
+        "failure_stage": null,
+        "independent_ebayes_oracle": false,
+        "kind": "native_r_synthetic_qualification",
+        "owner_device_accepted": false,
+        "parallel22": {
+          "memory_measurement_scope": "sum_of_native_process_RSS_sampled_0.1s",
+          "overlap_seconds": 87.37534832700004,
+          "results": [
+            {
+              "design_columns": 8,
+              "errors": {
+                "primary": {
+                  "bh_error": 0.0,
+                  "ci_error": 0.0,
+                  "df_error": 0.0,
+                  "effect_error": 1.77635683940025e-15,
+                  "ordinary_se_error": 2.22044604925031e-16,
+                  "p_error": 4.44089209850063e-16
+                },
+                "sensitivity": {
+                  "bh_error": 0.0,
+                  "ci_error": 0.0,
+                  "df_error": 0.0,
+                  "effect_error": 1.77635683940025e-15,
+                  "ordinary_se_error": 2.22044604925031e-16,
+                  "p_error": 4.44089209850063e-16
+                }
+              },
+              "features": 408966,
+              "input_manifest_sha256": "a59b0abe3a659c2ec0f76b185d42b3708afdf17c1945c6176276566fb5c68c8a",
+              "output_tree_sha256": "bea63b9e97fb99b8514a544ad82bb963b34ade7d8b9a1ae6881c47b54e743be9",
+              "peak_process_rss_bytes": 1000124416,
+              "primary_features": 388717,
+              "receipt_sha256": "02ca459bed33a6ee7aedce29d3d9d461d79e1ee35621a0c588548e15ac60d529",
+              "samples": 22,
+              "sensitivity_features": 396817,
+              "stage": "scale22_parallel_1",
+              "timings": {
+                "elapsed_seconds": 87.146,
+                "family_seconds": 11.9,
+                "generation_seconds": 9.364,
+                "read_seconds": 11.675
+              },
+              "wall_seconds": 87.47631756600003
+            },
+            {
+              "design_columns": 8,
+              "errors": {
+                "primary": {
+                  "bh_error": 0.0,
+                  "ci_error": 0.0,
+                  "df_error": 0.0,
+                  "effect_error": 1.77635683940025e-15,
+                  "ordinary_se_error": 2.22044604925031e-16,
+                  "p_error": 4.44089209850063e-16
+                },
+                "sensitivity": {
+                  "bh_error": 0.0,
+                  "ci_error": 0.0,
+                  "df_error": 0.0,
+                  "effect_error": 1.77635683940025e-15,
+                  "ordinary_se_error": 2.22044604925031e-16,
+                  "p_error": 4.44089209850063e-16
+                }
+              },
+              "features": 408966,
+              "input_manifest_sha256": "a59b0abe3a659c2ec0f76b185d42b3708afdf17c1945c6176276566fb5c68c8a",
+              "output_tree_sha256": "fe20c8ab9a3263367621b2b2ae987a5cec6a74c32c29480b7dfa77c3f0f426c5",
+              "peak_process_rss_bytes": 1000173568,
+              "primary_features": 388717,
+              "receipt_sha256": "4fa1d3236b79ee0afe63005c5e1c9a0fc51f6eabb2430c59ead89a5aff8796cb",
+              "samples": 22,
+              "sensitivity_features": 396817,
+              "stage": "scale22_parallel_2",
+              "timings": {
+                "elapsed_seconds": 88.533,
+                "family_seconds": 12.397,
+                "generation_seconds": 9.348,
+                "read_seconds": 11.719
+              },
+              "wall_seconds": 88.881124419
+            }
+          ],
+          "sampled_worker_rss_peak_bytes": 1851564032,
+          "wall_seconds": 88.88140775900001,
+          "workers": 2
+        },
+        "qualified_workers": 2,
+        "resources_before": {
+          "disk_free_bytes": 240189521920,
+          "effective_cpus": 8.0,
+          "effective_memory_limit_bytes": 54750392320,
+          "memory_available_bytes": 53103017984,
+          "reserve_bytes": 10950078464,
+          "usable_memory_bytes": 42152939520
+        },
+        "resources_parallel": {
+          "disk_free_bytes": 240189493248,
+          "effective_cpus": 8.0,
+          "effective_memory_limit_bytes": 54750392320,
+          "memory_available_bytes": 53082906624,
+          "reserve_bytes": 10950078464,
+          "usable_memory_bytes": 42132828160
+        },
+        "rscript_sha256": "1040f5d25a70ada376dbe75c18e9d8d68507104489bc333d6ac3a4d1c61d034b",
+        "scale22_serial": {
+          "design_columns": 8,
+          "errors": {
+            "primary": {
+              "bh_error": 0.0,
+              "ci_error": 0.0,
+              "df_error": 0.0,
+              "effect_error": 1.77635683940025e-15,
+              "ordinary_se_error": 2.22044604925031e-16,
+              "p_error": 4.44089209850063e-16
+            },
+            "sensitivity": {
+              "bh_error": 0.0,
+              "ci_error": 0.0,
+              "df_error": 0.0,
+              "effect_error": 1.77635683940025e-15,
+              "ordinary_se_error": 2.22044604925031e-16,
+              "p_error": 4.44089209850063e-16
+            }
+          },
+          "features": 408966,
+          "input_manifest_sha256": "a59b0abe3a659c2ec0f76b185d42b3708afdf17c1945c6176276566fb5c68c8a",
+          "output_tree_sha256": "99d528c809eae35d7a39bd0a6bfca9bb3072fc16a21a39e19da4429390000f9d",
+          "peak_process_rss_bytes": 1000300544,
+          "primary_features": 388717,
+          "receipt_sha256": "5bf56b6d8e1bb7bfcdb616ef3909042adf45bc497fb13435f9ec433ae80b12b9",
+          "samples": 22,
+          "sensitivity_features": 396817,
+          "stage": "scale22_serial",
+          "timings": {
+            "elapsed_seconds": 85.927,
+            "family_seconds": 11.58,
+            "generation_seconds": 9.237,
+            "read_seconds": 11.638
+          },
+          "wall_seconds": 86.29062329000001
+        },
+        "schema_version": 1,
+        "scientific_admission": false,
+        "scope": "colab_highmem_two_worker",
+        "small16": {
+          "discovery_samples": 12,
+          "features": 16,
+          "output_tree_sha256": "93e9415adc5c6e913f063efce59160feee81b07b94ef3ae33ce645e2fd62dc8a",
+          "peak_process_rss_bytes": 98283520,
+          "pre_fit_rejections": 46,
+          "receipt_sha256": "ebdcd09c20e11b19a77d1e06aaa083a7529706ebd664a43393005c6c1e71e7eb",
+          "replication_samples": 12,
+          "total_rejections": 58,
+          "wall_seconds": 3.9117248929999846
+        },
+        "source_manifest_sha256": "ee0a31934e0b102dfa85e8330eb4222dfc593d87808d4a4e7bc68aa800675c5e",
+        "source_revision": "d09702ba4de6bfa8e853c80622bd8f31a471a50e",
+        "status": "passed"
+      },
+      "r_qualification_passed": true,
+      "budget_observation": {
+        "observed_account_cu_per_hour": 0.26,
+        "estimated_cu_at_observed_rate": 0.13,
+        "rate_observation": "observed"
+      },
+      "owned_runtime_release_verified": true
+    },
+    "runtime_profile": "cpu-highmem",
+    "required_worker_count": 2,
+    "qualified_worker_count": 2,
+    "owned_runtime_release_verified": true,
+    "public_and_legacy_cleanup_verified": true,
+    "observed_create_requests": 1,
+    "observed_delete_requests": 1,
+    "strict_default_r_parser_passed": true,
+    "strict_hardware_parser_passed": true,
+    "independent_acceptance_reviewer": "r_integration_review",
+    "independent_acceptance": "Actual source, one-create lifecycle, exact artifact digest, strict parsers, numerical families, overlap, checkpoints and both inventory cleanup boundaries verified.",
+    "final_authentication": {
+      "status": "passed",
+      "request": "auth",
+      "commit": "7bf092fc45d1a944f0a489d53cd0fb547e23e049",
+      "tree": "d2141a44106113e58c282bd350325df575fb7df2",
+      "source_tree_matches_received_source": true,
+      "run_id": 48676780378,
+      "run_attempt": 1,
+      "event": "push",
+      "preflight_job_id": 149616810934,
+      "auth_job_id": 149617669730,
+      "actually_executed": true,
+      "active_runtime_count": 0,
+      "public_inventory": "empty",
+      "account_assignments": "empty",
+      "account_rate": "idle",
+      "allocation_performed": false
+    },
+    "account_usage_observation": {
+      "observed_rate_cu_per_hour": 0.26,
+      "full_job_envelope_estimate_cu": 0.13,
+      "rounded_net_debit_cu": 0.01,
+      "billing_finality_established": false,
+      "source": "Completed protected job lifecycle/usage log; aggregate artifact retains the rate estimate."
+    }
+  },
+  "limits": {
+    "parallel_owned_runtimes": 1,
+    "remote_workload_seconds": 780,
+    "outer_probe_seconds": 900,
+    "protected_job_seconds": 1800,
+    "monitored_cu_limit": 5.0,
+    "rate_estimate_covers_entire_job_envelope": true,
+    "provider_enforced_billing_cap": false,
+    "automatic_retry_or_shape_substitution": false,
+    "maximum_provider_concurrency": null
+  },
+  "consumer_acceptance": {
+    "repository": "edithatogo/rare-venomics",
+    "preparation_base": "d09702ba4de6bfa8e853c80622bd8f31a471a50e",
+    "pinned_source": "0c7653ba757720dff7d7f375595aca2d3798fa60",
+    "expected_focused_tests": 145,
+    "suite_files": [
+      "test_colab_ci.py",
+      "test_public_lifecycle.py",
+      "test_colab_resources.py",
+      "test_colab_r_environment.py",
+      "test_colab_r_qualification.py",
+      "test_cpu_qualification.py"
+    ],
+    "independent_review": {
+      "status": "passed_four_path_candidate_review",
+      "reviewer": "r_workload",
+      "integration_base": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+      "reviewed_snapshot_before_pr_self_binding": {
+        ".github/workflows/colab-qualification-preflight.yml": "a4253cc8d509eda36e4932126cea9aef2cacbd0ac37e03a2ea7a62b4dec53bd1",
+        "research/local-development.md": "bb6bc749438cde4b6db40cf3c6d9c8353e786b70855275c21f097f675e9b13c3",
+        "research/qualification/colab-r-qualification-2026-12-11.json": "9e08127c3e3f687d7bf9254d4cd187ab224c40f7f4562a910b0921e2ce2a324f",
+        "conductor/work-packages.json": "96e17672d7f47530d72a95c3b13c9d8156eb3f3243703459c7cf82d4d47c592e"
+      },
+      "verified": [
+        "Exact Colab artifact and embedded report, all three complete families and shared input hashes.",
+        "Timing, overlap, throughput, sampled-process memory and numerical-error claims match the actual receipt.",
+        "Request-only source diff and authentication restoration match the accepted producer tree.",
+        "Only the register reservation transfers; assurance remains active with all 98 other paths.",
+        "Other historical packages and the original resource evidence are unchanged.",
+        "Manual controls and scientific boundaries remain intact."
+      ],
+      "findings": [],
+      "subsequent_change_boundary": "The assigned PR213 number and this review record are bound in the final candidate; execution controls and scientific source are unchanged.",
+      "remaining_acceptance": "Actual installed-hook/current-base checks, receiving-main verification and the new six-suite manual run remain required."
+    },
+    "installed_hook_and_current_base_checks": {
+      "status": "pending",
+      "run_id": null,
+      "source_tree": null
+    },
+    "receiving_main": {
+      "status": "pending",
+      "commit": null,
+      "run_id": null,
+      "changed_blobs_verified": null
+    },
+    "manual_preflight": {
+      "status": "pending",
+      "run_id": null,
+      "commit": null,
+      "run_attempt": null,
+      "actually_executed": false,
+      "observed_tests": null
+    },
+    "local_full_verification": {
+      "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py --deep --output artifacts/verification/colab-r-consumer-before",
+      "initial_invocation": {
+        "status": "rejected_before_checks",
+        "reason": "The requested external output location was outside artifacts/verification; the corrected invocation is recorded below."
+      },
+      "baseline": {
+        "status": "failed",
+        "receipt_sha256": "8f05df7e1f615b968ea06083939ac47c6aab3fb849e397395290f2bdce2be009",
+        "source_revision": "d09702ba4de6bfa8e853c80622bd8f31a471a50e",
+        "source_tree_sha256": "254698000b966c08970c1b3be3f090fe67309698cb772862f437f7fc0f898473",
+        "elapsed_seconds": 68.373,
+        "failed_checks": [
+          "rust-version",
+          "cargo-llvm-cov-version",
+          "cargo-audit-version",
+          "gitleaks-version",
+          "actionlint-version",
+          "contracts",
+          "workflow-lint",
+          "rust-format",
+          "rust-clippy",
+          "rust-test-debug",
+          "rust-test-release",
+          "rust-doctests",
+          "rust-docs",
+          "sesame-rust-format",
+          "sesame-rust-clippy",
+          "sesame-rust-test-debug",
+          "sesame-rust-test-release",
+          "sesame-rust-doctests",
+          "sesame-rust-docs",
+          "harness-tests",
+          "limma-consumer-contract",
+          "rust-coverage",
+          "rust-advisories",
+          "rust-coverage-xml",
+          "sesame-rust-coverage",
+          "sesame-rust-advisories",
+          "sesame-rust-coverage-xml",
+          "sesame-rust-dependency-inventory",
+          "patch-coverage",
+          "rust-dependency-inventory",
+          "source-secrets",
+          "history-secrets",
+          "artifact-rust-lcov.info",
+          "artifact-rust-coverage.xml",
+          "artifact-sesame-rust-lcov.info",
+          "artifact-sesame-rust-coverage.xml"
+        ]
+      },
+      "post_change": {
+        "status": "failed",
+        "receipt_sha256": "794bfb81985d51074e737db0727a12ecd0cc7a23a3f2e4f4018e0cde2c5339fc",
+        "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py --deep --output artifacts/verification/colab-r-consumer-after",
+        "source_revision": "d09702ba4de6bfa8e853c80622bd8f31a471a50e",
+        "source_tree_sha256": "725c9d4be334dd9297501c400c5cd01fd61b2a79ea3c9f77db7346aa345b4ac8",
+        "elapsed_seconds": 62.614,
+        "failed_checks": [
+          "rust-version",
+          "cargo-llvm-cov-version",
+          "cargo-audit-version",
+          "gitleaks-version",
+          "actionlint-version",
+          "contracts",
+          "workflow-lint",
+          "rust-format",
+          "rust-clippy",
+          "rust-test-debug",
+          "rust-test-release",
+          "rust-doctests",
+          "rust-docs",
+          "sesame-rust-format",
+          "sesame-rust-clippy",
+          "sesame-rust-test-debug",
+          "sesame-rust-test-release",
+          "sesame-rust-doctests",
+          "sesame-rust-docs",
+          "harness-tests",
+          "limma-consumer-contract",
+          "rust-coverage",
+          "rust-advisories",
+          "rust-coverage-xml",
+          "sesame-rust-coverage",
+          "sesame-rust-advisories",
+          "sesame-rust-coverage-xml",
+          "sesame-rust-dependency-inventory",
+          "patch-coverage",
+          "rust-dependency-inventory",
+          "source-secrets",
+          "history-secrets",
+          "artifact-rust-lcov.info",
+          "artifact-rust-coverage.xml",
+          "artifact-sesame-rust-lcov.info",
+          "artifact-sesame-rust-coverage.xml"
+        ],
+        "boundary": "Failed candidate-snapshot diagnostic before appending this outcome and the local pair headroom explanation; not final-source acceptance."
+      },
+      "interpretation": "Failed local checks remain failures. The isolated checkout lacks the pinned Rust/Cargo and native scanner toolchain, configured native-hook scanners and the context-engine cache. Full installed-hook/current-base hosted qualification is still required; this contributor does not modify the shared index or hook configuration."
+    },
+    "focused_contribution_validation": {
+      "status": "passed",
+      "checks": [
+        "new evidence JSON syntax",
+        "documentation local links",
+        "exact workflow delta limited to two immutable source references and addition of two suites",
+        "historical resource JSON hash unchanged",
+        "empty index",
+        "only three assigned changed paths",
+        "git diff --check"
+      ],
+      "execution_and_workflow_gates_evaluated": false
+    },
+    "integration_base": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+    "pre_execution_draft_review": {
+      "status": "passed_pre_execution_draft_review",
+      "reviewer": "r_workload",
+      "reviewed_workflow_sha256": "a4253cc8d509eda36e4932126cea9aef2cacbd0ac37e03a2ea7a62b4dec53bd1",
+      "reviewed_document_sha256": "bd74ed266aeb3fd5065e0f84f00d845eae2704ddcdcfac7795e31cace53c8549",
+      "reviewed_evidence_snapshot_sha256": "3ee1d3782ff87e9ddfe9e0db91af074a9c1155a40dbe9fb40621f5177e8c59c3",
+      "verified": [
+        "Only the two producer references and suite list changed in the workflow.",
+        "Dispatch, identity, opt-in, attempt, concurrency, timeout, action pins and environment controls are preserved.",
+        "Source, lock, local receipts and both hosted serial artifact identities match retained evidence.",
+        "Historical resource evidence and competing owner paths are unchanged."
+      ],
+      "findings": [],
+      "remaining_boundary": "Actual Colab evidence and final candidate integration still require review; this snapshot is not consumer receiving or manual acceptance."
+    },
+    "current_base_refresh": {
+      "status": "prepared_for_independent_current_base_review",
+      "integration_base": "0e2170c1ff0547c3e3ca1aaec64c1c3d4f03711a",
+      "prior_consumer_head": "9c33a90066885e4a80e928a685ef4b580d03f2f5",
+      "prior_consumer_tree": "90f24957bd22c0f9a45e61071fd31bb81f7fd75e",
+      "ordinary_merge_parent_preserved": true,
+      "all_received_nonregister_paths_preserved": 34,
+      "producer_and_colab_evidence_unchanged": true,
+      "workflow_bytes_unchanged_from_reviewed_candidate": true,
+      "earlier_independent_review_boundary": "The independent_review record below describes the earlier source snapshot. The refreshed register, evidence and documentation require their own review, recorded in PR213 before integration.",
+      "receiving_boundary": "The prior successful consumer checks do not qualify this refreshed tree. Its actual installed-hook/current-base checks, receiving-main verification and six-suite manual preflight remain required."
+    },
+    "prior_candidate_checks": {
+      "status": "passed_superseded_by_base_refresh",
+      "head": "9c33a90066885e4a80e928a685ef4b580d03f2f5",
+      "base": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+      "tree": "90f24957bd22c0f9a45e61071fd31bb81f7fd75e",
+      "strict_run_id": 48679523672,
+      "assurance_run_id": 48679524199,
+      "fair_run_id": 48679523698,
+      "artifact_id": 16471808179,
+      "artifact_archive_sha256": "ff99fc42380e1bab08c137851e3a471aff1496edcab85a16ba0d23966c449c08",
+      "receipt_sha256": "701fa002f6b025cc2494f73fea6903a334d1cd44f3a5192f25c4095588b117b9",
+      "source_content_sha256": "5aeeb27929bd41e25ed4db1958f1cdb1794a2fde086c625c9d6aa24d4b63999d",
+      "checks_passed": 44,
+      "checks_total": 44,
+      "failed_checks": [],
+      "native_hook_passed": true,
+      "native_hook_receipt_sha256": "6f8b735d38e64d5cddcd4c95b5a75ee0e4855cc2517c3a0f6473e6c378edb4f2",
+      "tested_merge": "66efbde65620e6d8dd2aed62ebfc686f286d017d",
+      "replay_commit": "55d24f19294c83c8866923686046ec48f13628ab",
+      "retained_repair": {
+        "failure_run_id": 48679058198,
+        "failure_job_id": 149624741344,
+        "failure": "Markdown MD013 line lengths in the consumer documentation",
+        "repair_head": "9c33a90066885e4a80e928a685ef4b580d03f2f5",
+        "local_markdownlint_cli2": "0.23.2",
+        "local_markdownlint": "0.41.1",
+        "local_result": "passed",
+        "independent_semantic_delta_review": "passed",
+        "superseded_strict_attempts": "Cancelled attempts retain incomplete receipts and provide no completed-hook acceptance."
+      }
+    }
+  },
+  "remaining_acceptance": [
+    "Complete exact current-base installed native-hook replay and all required hosted checks.",
+    "Observe consumer receiving-main checks and exact changed-blob identity.",
+    "Execute the new six-suite main-only manual preflight once and retain the actual result in the existing PR/CI record."
+  ],
+  "interpretation": [
+    "Credential-free tests simulate provider and installation boundaries; they cannot establish live Colab availability, numerical results or billing.",
+    "Local development and actual hosted serial results establish only their recorded source and execution boundaries. A serial preflight qualifies one worker.",
+    "Only an actual successful independent pair on the selected Colab host can qualify two workers for this fixed synthetic workload.",
+    "Each empirical-Bayes and multiple-testing family stays complete. Independent full-size workers do not split a family.",
+    "Source rights, institutional classification, frozen N1 and workload-specific numerical/input-output contracts continue to govern scientific use.",
+    "No private cohort manifests or patient data are sent by these engineering tests. No scientific or clinical conclusion is admitted.",
+    "The earlier eligible profiles, CPU measurements, G4/A100 refusals and final empty inventories remain in the unchanged resource evidence; none establishes maximum provider concurrency."
+  ],
+  "operational_interpretation": {
+    "qualified_workers_per_owned_runtime": 2,
+    "worker_blas_openmp_threads": 1,
+    "measured_effective_cpus": 8,
+    "measured_effective_ram_bytes": 54750392320,
+    "serial_full_stage_wall_seconds": 86.29062329000001,
+    "two_full_stages_wall_seconds": 88.88140775900001,
+    "observed_two_job_throughput_ratio_against_two_serial_stages": 1.9417024429670409,
+    "performance_scope": "One observed synthetic benchmark comparison; not a repeated performance estimate or provider maximum.",
+    "pair_memory_scope": "sum_of_native_process_RSS_sampled_0.1s",
+    "pair_sampled_rss_peak_bytes": 1851564032,
+    "reserve_policy": "max(2 GiB, 20% effective RAM)",
+    "pair_admission_policy": "Require 2 * max(2 GiB, 2 * freshly observed serial R peak RSS) usable bytes after reserve, plus two effective CPUs and disk headroom.",
+    "maximum_workers_beyond_two_qualified": false,
+    "durable_restart_qualified": false,
+    "scientific_admission": false
+  }
+}

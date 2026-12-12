@@ -11,6 +11,10 @@ on:
       - scripts/tests/test_native_methylaid_qc.R
       - scripts/native_named_consumer.R
       - scripts/tests/test_native_named_consumer.R
+      - scripts/cohort_inference.py
+      - scripts/native_cohort_inference.R
+      - scripts/tests/test_native_cohort_inference.R
+      - scripts/tests/qualify_cohort_inference.py
       - scripts/tests/fixtures/native_named/expected-common-ols.tsv
       - .github/workflows/native-reference.yml
       - research/qualification/t07-native-reference-candidate.md
@@ -26,6 +30,10 @@ on:
       - scripts/tests/test_native_methylaid_qc.R
       - scripts/native_named_consumer.R
       - scripts/tests/test_native_named_consumer.R
+      - scripts/cohort_inference.py
+      - scripts/native_cohort_inference.R
+      - scripts/tests/test_native_cohort_inference.R
+      - scripts/tests/qualify_cohort_inference.py
       - scripts/tests/fixtures/native_named/expected-common-ols.tsv
       - .github/workflows/native-reference.yml
       - research/qualification/t07-native-reference-candidate.md
@@ -44,7 +52,7 @@ jobs:
       REFERENCE_IMAGE: bioconductor/bioconductor_docker@sha256:67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
         with:
           egress-policy: audit
 
@@ -106,6 +114,10 @@ jobs:
             -v "$GITHUB_WORKSPACE/scripts/tests/test_native_methylaid_qc.R:/test_native_methylaid_qc.R:ro" \
             -v "$GITHUB_WORKSPACE/scripts/native_named_consumer.R:/native_named_consumer.R:ro" \
             -v "$GITHUB_WORKSPACE/scripts/tests/test_native_named_consumer.R:/test_native_named_consumer.R:ro" \
+            -v "$GITHUB_WORKSPACE/scripts/cohort_inference.py:/cohort_inference.py:ro" \
+            -v "$GITHUB_WORKSPACE/scripts/native_cohort_inference.R:/native_cohort_inference.R:ro" \
+            -v "$GITHUB_WORKSPACE/scripts/tests/test_native_cohort_inference.R:/test_native_cohort_inference.R:ro" \
+            -v "$GITHUB_WORKSPACE/scripts:/production-scripts:ro" \
             -v "$GITHUB_WORKSPACE/scripts/tests/fixtures/native_named/expected-common-ols.tsv:/expected-common-ols.tsv:ro" \
             -v "$RUNNER_TEMP/atlas-reference-input:/input:ro" \
             -v "$GITHUB_WORKSPACE/artifacts/reference-qualification:/output" \
@@ -131,6 +143,11 @@ jobs:
                   /native_named_consumer.R /output /expected-common-ols.tsv /output/native-named
               fi
               echo "Passed stage: named consumer"
+              echo "Starting stage: admitted-entry qualification on invented full-width matrices"
+              Rscript --vanilla /test_native_cohort_inference.R /production-scripts /output/native-inference full-scale
+              python3 /production-scripts/tests/qualify_cohort_inference.py \
+                /output/native-inference /output/native-command-integration
+              echo "Passed stage: admitted-entry qualification on invented full-width matrices"
               echo "Starting stage: cohort QC adapter on unrelated technical fixture"
               Rscript --vanilla -e "BiocManager::install(\"MethylAid\", version=\"3.22\", ask=FALSE, update=FALSE, Ncpus=2L)"
               if [ -x /usr/bin/time ]; then
@@ -156,7 +173,7 @@ jobs:
             test ! -L "$technical_evidence"
             sudo chown --recursive --no-dereference -P -- "$(id -u):$(id -g)" "$technical_evidence"
           fi
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           version: '0.13.13'
           enable-cache: false

@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "gate": "N1",
+  "analysis_date_brisbane": "2026-12-11",
+  "scope": "Refresh actual original/reanalysis/preprint/dataset/method/journal overlap before any new profile or clinical association output.",
+  "batches": [
+    {
+      "provider": "web search system1",
+      "queries": [
+        {
+          "q": "\"10.1371/journal.pntd.0008299\" correction reanalysis",
+          "recency_days": 3650
+        },
+        {
+          "q": "\"Bothrops atrox\" \"BATX\" proteomics dataset reanalysis",
+          "recency_days": 730
+        },
+        {
+          "q": "site:biorxiv.org \"Bothrops atrox\" venom proteomics clinical",
+          "recency_days": 730
+        },
+        {
+          "q": "site:medrxiv.org \"Bothrops\" \"venom\" coagulopathy",
+          "recency_days": 730
+        }
+      ],
+      "primary_hits": [
+        "https://pubmed.ncbi.nlm.nih.gov/32511239/",
+        "https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0008299",
+        "https://datasetcatalog.nlm.nih.gov/dataset?q=0000975083",
+        "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD043541",
+        "https://www.medrxiv.org/content/10.64898/2026.01.02.26343340v1.full"
+      ],
+      "interpretation": "Original 14-pair source remains closest. No correction resolving the captive reference was established in returned metadata. NLM catalogue item points to the original selected correlations, not a new cohort. PXD043541 describes five reference animals in a 2018 study, not these 14 linked cases. The clinical preprint is a separate Colombian retrospective cohort, not a source endpoint definition for this pilot."
+    },
+    {
+      "provider": "web search system2",
+      "queries": [
+        "site:docs.scipy.org scipy mannwhitneyu ties permutation exact",
+        "site:ebi.ac.uk/pride \"Bothrops atrox\" \"clinical\"",
+        "site:ebi.ac.uk/biostudies \"Bothrops atrox\"",
+        "site:journals.plos.org/plosntds scope reproducibility data analysis"
+      ],
+      "primary_hits": [
+        "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mannwhitneyu.html",
+        "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html",
+        "https://journals.plos.org/plosntds/s/journal-information",
+        "https://journals.plos.org/plosntds/s/submission-guidelines",
+        "https://journals.plos.org/plosone/s/what-we-publish"
+      ],
+      "interpretation": "Official SciPy documentation warns its tie-free exact U method is not tie corrected. Use the frozen direct label enumeration with exact source-rational ties and an explicitly declared absolute-extremeness convention; SciPy is not a runtime dependency or an unrun numerical oracle. Repository-directed searches did not establish a new 14-pair deposit in their returned batch; coverage is bounded. Journal scope supports only provisional fit, with no novelty or submission claim."
+    },
+    {
+      "provider": "web open",
+      "urls": [
+        "https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0008299",
+        "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD043541"
+      ],
+      "interpretation": "Publisher source and official repository metadata inspected. The reference deposit is explicitly five animals and associated with the 2018 publication. No biological link to the 14 clinical snakes is inferred."
+    },
+    {
+      "provider": "Europe PMC REST",
+      "receipt": "n1-europepmc.json",
+      "interpretation": "Both broad fulltext-aware searches return many related studies and incomplete first pages. Original DOI exact query was successful in initial attempt; refresh timedout. Indexed preprint query timedout in both attempts, with the executed targeted preprint web queries retained as bounded fallback."
+    }
+  ],
+  "earlier_api_attempts": [
+    {
+      "query": "DOI:10.1371/journal.pntd.0008299",
+      "retrieved_at_utc": "2026-12-11T01:33:02.216205+00:00",
+      "response_sha256": "512ac3b8437b3e257a7630880c13fa9c21257063c9c4dfda7f039a2c76bf72ea",
+      "bytes": 1293,
+      "hit_count": 1,
+      "pmid": "32511239"
+    },
+    {
+      "query": "\"Bothrops atrox\" AND (proteom* OR \"venom composition\") AND (patient* OR clinic*)",
+      "retrieved_at_utc": "2026-12-11T01:33:32.499460+00:00",
+      "response_sha256": "96e19ac85a3974e8506f44929862e366b6111e9945d6c9318a2f71bfb76cfb0f",
+      "bytes": 46796,
+      "hit_count": 203,
+      "returned": 50,
+      "pagination_complete": false,
+      "raw_response_retained": false,
+      "limitation": "Tool output was truncated; the later retained first-page response supplies the inspectable result list."
+    },
+    {
+      "query": "\"Bothrops atrox\" AND (permutation OR reanalysis OR reproducib*)",
+      "outcome": "read timeout; later bounded retry succeeded"
+    },
+    {
+      "query": "\"Bothrops atrox\" AND SRC:PPR",
+      "outcome": "read timeout; targeted preprint web fallback executed"
+    },
+    {
+      "query": "EXT_ID:32511239 OR DOI:10.1371/journal.pntd.0008299.s001",
+      "retrieved_at_utc": "2026-12-11T01:34:51.563245+00:00",
+      "response_sha256": "115a31cd606228a8329e5e63b727c1332d5398f670ebd3f03a8af9bc835f53b7",
+      "bytes": 1317,
+      "hit_count": 1,
+      "pmid": "32511239"
+    }
+  ],
+  "closest_related_records": [
+    {
+      "pmid": "32511239",
+      "doi": "10.1371/journal.pntd.0008299",
+      "relationship": "Exact same 14 animal-patient pairs and measured source tables; original correlational analyses already observed."
+    },
+    {
+      "accession": "PXD043541",
+      "url": "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD043541",
+      "relationship": "Five-animal reference-transcript/protein dataset associated with 2018 paper; follow-on source lead requiring its own units and rights qualification."
+    },
+    {
+      "pmid": "34822598",
+      "doi": "10.3390/toxins13110814",
+      "relationship": "2021 individual venom/habitat comparison; related biological question, no inspected proof of same 14 clinical cases."
+    },
+    {
+      "pmid": "42526768",
+      "doi": "10.1016/j.toxicon.2026.109245",
+      "relationship": "2026 locality/composition comparison in returned indexed metadata. Fulltext/participant overlap not established; do not claim it validates this pilot."
+    },
+    {
+      "doi": "10.64898/2026.01.02.26343340",
+      "relationship": "Clinical preprint concerns delayed antivenom and coagulopathy in Colombia; no 14 venom-patient linkage demonstrated. Not a substitute endpoint dictionary."
+    }
+  ],
+  "decision": "benchmark-only; combine animal and joint reproducibility reporting; retain all null and held results.",
+  "incremental_contribution": "Different prespecified complete-family exact rank/permutation and multiplicity analysis, composition-aware finite description and full omission diagnostics. Same-deposit analysis is not independent replication.",
+  "important_unresolved_facts": [
+    "Captive Control pool versus single animal remains unresolved; excluded.",
+    "Collection/measurement variability and delivered dose cannot be separated from biological variation.",
+    "Reported unclottable endpoint lacks deposited clotting times, precise Lee-White threshold and independent laboratory confirmation."
+  ],
+  "limitations": [
+    "Bounded queries, not a systematic or exhaustive citation/reuse census.",
+    "API timeouts and incomplete pagination remain explicit.",
+    "No source author contacted.",
+    "Search results cannot establish absence of reuse or resolve source facts.",
+    "Provisional journal fit only; no journal submission or fee approval."
+  ],
+  "new_real_results_examined": false
+}

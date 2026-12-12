@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-12-10T21:00:02.705813+00:00",
+  "observed_on_brisbane": "2026-12-11",
+  "record_type": "bounded_ordinary_browser_download_check",
+  "scope": "Two exact current AIHW Injury in Australia workbook links; one actual UI click per file; no repository edits or publication.",
+  "browser": "Existing cloud Chrome tab 1606456411",
+  "listing_url": "https://www.aihw.gov.au/reports/injury/injury-in-australia/data",
+  "listing_observation": "Public page rendered normally and both exact original download links were visible. Last updated 27 Nov 2026.",
+  "attempts": [
+    {
+      "source_url": "https://www.aihw.gov.au/getmedia/7f410baf-a0d9-4c45-9fd4-ab901a59af16/AIHW_INJCAT213_SuppDataTablesNoState_24112026.xlsx",
+      "action": "Wait for download then click the corresponding ordinary visible link",
+      "download_wait_timeout_ms": 30000,
+      "result": "No completed download event or returned file path; timed out waiting for download.",
+      "post_click_page": "Same public data listing; corresponding clicked link focused. No visible site denial, challenge, sign-in requirement or navigation error."
+    },
+    {
+      "source_url": "https://www.aihw.gov.au/getmedia/f13805c3-8202-402b-b4bd-042fda205331/AIHW_INJCAT213_MachineReadable_NoState_24112026.xlsx",
+      "action": "Wait for download then click the corresponding ordinary visible link",
+      "download_wait_timeout_ms": 30000,
+      "result": "No completed download event or returned file path; timed out waiting for download.",
+      "post_click_page": "Same public data listing; corresponding clicked link focused. No visible site denial, challenge, sign-in requirement or navigation error."
+    }
+  ],
+  "preflight_obstacle": {
+    "type": "selector_case_mismatch",
+    "effect": "Initial uppercase AX-label Playwright locator did not match the DOM and no click occurred. Corrected once from fresh DOM snapshot; this did not retry a file transfer."
+  },
+  "outcome": "browser_could_not_return_downloaded_files",
+  "original_bytes_acquired": false,
+  "shared_download_path_returned": false,
+  "new_hashes_available": false,
+  "website_bot_block_established": false,
+  "interpretation": "The ordinary browser check did not provide usable files. This is a browser download completion limitation; it does not establish a browser HTTP status, site-wide outage or bot denial. Earlier executor HTTP 403 observations remain separate evidence.",
+  "stopped_after_bounded_attempt": true,
+  "cookies_or_credentials_extracted": false,
+  "challenge_bypass_attempted": false,
+  "source_rights_options": "No new bytes to review. Preserve prior source-specific AIHW policy treatment: inspect actual received originals for excluded logo/third-party material, retain originals privately if appropriate, and publish only eligible reviewed table projection with attribution/suppression/footnotes preserved."
+}

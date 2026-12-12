@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "timezone": "Australia/Brisbane",
+  "reviewed_at_utc": "2026-12-12T01:20:32.752748+00:00",
+  "reviewer": "source_opportunities, actual separate agent; not author of V01 or V02 candidates",
+  "author_role_in_other_stream": "Authored T06 source follow-through; this review excludes T06 to retain scoped independence.",
+  "decision": "pass_for_bounded_source_qualification_receiving",
+  "blocking_findings": [],
+  "reviewed_candidate_sha256": {
+    "v02/qualify.py": "9c0d3fa547247051fed52fca596ae346f44e987391f87aea5689b4de1bff678e",
+    "v02/README.md": "9073eab0b61ffdafedaf21898e8eb97bd1cc71cdbb8db478f860a517b0034f4e",
+    "v02/metadata-projection.json": "604a1ae058f5348c1c923723b1434346294066571bb63b47c0c3714375f98784",
+    "v02/acquisition-attempts.json": "85be188cc32c9bcfdb89c1db5460998a27ca4fa5b5c33e31fa243f25a99ab3e4",
+    "v02/test_qualify.py": "15ce6d075f05b87687dc2d2c31cf25c4db0816300f40c5fdfa8c7b989fddd78e",
+    "v02/qualification.json": "dbd77136c23df7413cf44edf02980abbc5ed356d38ac3e32abc3d0589e4a0e5c",
+    "v01/README.md": "b90623fdacb22c669dc4e948dee85550c911b45c821f6525d38411d5c5382732",
+    "v01/qualification.json": "c4828b612cc7d6fa9a26f0faacc3a8281cdf0fc9d46d91c2eef3a969227fdde2"
+  },
+  "actual_commands": [
+    {
+      "command": "python -m unittest -v test_qualify.py",
+      "cwd": "v02 source candidate",
+      "exit_code": 0,
+      "tests": 3,
+      "positive_cases": 1,
+      "rejection_cases": 4,
+      "output_sha256": "9b4daa29c73639c0078000b8c65e53091c422f3026af8e88100379341c79d98c"
+    },
+    {
+      "command": "python qualify.py SOURCE_DIRECTORY",
+      "exit_code": 0,
+      "complete_output_equals_candidate_projection": true,
+      "stdout_sha256": "604a1ae058f5348c1c923723b1434346294066571bb63b47c0c3714375f98784"
+    }
+  ],
+  "v02_checks": {
+    "pinned_source_objects": 5,
+    "pinned_source_bytes": 211267,
+    "independent_alternative_parser": "Line-state parser with explicit ORIGIN and record terminator handling; computed lengths and digests without importing candidate parser.",
+    "initial_reviewer_attempt": "First independent parser used an exact ORIGIN line match and failed on standard trailing spaces. Reviewer parser changed to strip surrounding whitespace and then passed; candidate source was unchanged.",
+    "independent_versions": [
+      {
+        "accession": "PV987723",
+        "historical_length": 1021,
+        "current_length": 1021,
+        "sequence_digest_changed": true,
+        "current_matches_prior": true
+      },
+      {
+        "accession": "PV987728",
+        "historical_length": 1568,
+        "current_length": 1568,
+        "sequence_digest_changed": true,
+        "current_matches_prior": true
+      },
+      {
+        "accession": "PV987729",
+        "historical_length": 2083,
+        "current_length": 2083,
+        "sequence_digest_changed": true,
+        "current_matches_prior": true
+      }
+    ],
+    "article_chr8": 702,
+    "both_source_chr8_versions": 2083,
+    "article_table1_total": 16608,
+    "pride_inventory": {
+      "accession": "PXD043541",
+      "categories": {
+        "FASTA": 1,
+        "RAW": 30,
+        "SEARCH": 30
+      },
+      "files": 61,
+      "identical_to_previous_response_sha256": "efe9dc937fef5705ff985afbf4330628ed197f20194050b1a4b79e60fbcb1b90"
+    },
+    "prior_inventory_response_identity_independently_checked": true,
+    "no_biological_replicates_inferred_from_accession_versions": true,
+    "no_functional_analysis_or_new_abundance_claim": true
+  },
+  "v01_checks": {
+    "original_pdf_bytes": 3844522,
+    "original_pdf_sha256": "6b8c53599f7705cc8343dd1cd8ce022cdb24059ff8344dbdb32504a36795e1ce",
+    "pdf_pages": 56,
+    "independent_pdf_parser": "pypdf directly from original bytes; supplied text extracts not used as verification source",
+    "verified_pdf_pages_1_based": [
+      3,
+      15,
+      52,
+      54
+    ],
+    "page_text_sha256": {
+      "3": "92a41a82f6b7da4638eebb1934cd3a2b93888b69df599797c6a4c096f67e831e",
+      "15": "99d4f9de1ac86a475beeadda079e76f35fae2d075c3a824ac9bbfd588b8ecbf1",
+      "52": "e24578c273b14d293483763b517a3d58e9655168be3da5cea4ed64cc55b1cb50",
+      "54": "06851b151b43aba09b2fa54a00504db904453c6722f63b2097603dd4fc71d542"
+    },
+    "source_reported_public_records": 1268,
+    "record_grain": "One sting case or one/more collected or photographed specimens; unique numeric record identifier is not a unique-person identifier.",
+    "duplicate_procedure": "Author-reported five-field crosscheck and conservative single-public-record disposition; not a new independently executed event identity audit.",
+    "version_reconciliation": "No source crosswalk binds the report count of 1,268 to the prior exact extracts of 265 or 1,081 records; the historical original workbook remains unreceived.",
+    "rights": "Report CC BY 4.0 link and cover-photo credits retained; separate dataset declaration and restricted unpublished source distinction preserved."
+  },
+  "attempted_falsification": [
+    {
+      "alternative": "Archived shorter chromosome 8 reconciles article 702 bp.",
+      "actual_check": "Independent sequence parsing confirms historical/current 2,083 bp and article 702 bp.",
+      "result": "Rejected for these exact accession versions; no claim which source is biologically correct."
+    },
+    {
+      "alternative": "Same length means same sequence or another independent animal.",
+      "actual_check": "All three historical/current digests differ; same study/reference context remains.",
+      "result": "Rejected; exact versions preserved and no additional biological replication claimed."
+    },
+    {
+      "alternative": "Unchanged PRIDE inventory supplies accepted abundance or proves supplements absent.",
+      "actual_check": "Whole response matches historical hash; categories RAW/SEARCH/FASTA only; access failures retain exact attempted endpoints.",
+      "result": "Rejected; source-specific quantitative-export hold is accurate."
+    },
+    {
+      "alternative": "Source-reported deduplication admits event independence and bridges1,268 to 1,081.",
+      "actual_check": "Read actual report record definitions, restricted-source distinction and historical workbook appendix.",
+      "result": "Rejected; candidate correctly retains source-reported status and unresolved release identity."
+    }
+  ],
+  "nonblocking_next_source_locator": {
+    "article": "PMC13112870",
+    "source_xml_member": "TMDN_A_2657115_SM6146.docx",
+    "declared_bytes": 246379,
+    "provider_md5": "11d6865e250efff13aca2e83c388ed58",
+    "status": "Locator discovered during original review; subsequently received and inspected under the separately recorded supplemental follow-through addendum.",
+    "does_not_invalidate_current_bounded_claims": true
+  },
+  "limits": [
+    "Review covers source qualification and exact local replay only.",
+    "No hosted CI, installed native hook, protected merge, receiving-main acceptance or HF publication is claimed.",
+    "No biological effect, source-correctness adjudication, inferred patient linkage or new N1 admission.",
+    "A changed reviewed blob requires proportionate follow-up review."
+  ],
+  "supplemental_followthrough_addendum": {
+    "scope": "Subsequent bounded source follow-through; supplements were not part of the earlier five-source V02 receiver. No functional analysis.",
+    "sources": [
+      {
+        "name": "PMC13112870.1.json",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13112870.1/PMC13112870.1.json",
+        "http_status": 200,
+        "bytes": 1202,
+        "sha256": "92284fa9c5c97baa93c01d679097f7ebdba6296e4fe3d013ced70613cdc1e10a",
+        "purpose": "Official versioned PMC OA manifest and provider checksum"
+      },
+      {
+        "name": "TMDN_A_2657115_SM6146.docx",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13112870.1/TMDN_A_2657115_SM6146.docx",
+        "http_status": 200,
+        "bytes": 246379,
+        "sha256": "a288d507348252dbe910855350bf594e5dd56b0284578f7c67979db8c1b4f5d9",
+        "md5": "11d6865e250efff13aca2e83c388ed58",
+        "provider_md5_match": true,
+        "purpose": "Exact article-declared supplement; static package and source image inspection only"
+      }
+    ],
+    "source_notice": {
+      "manifest_license_code": "CC BY-NC",
+      "article_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "supplement_separate_reuse_notice_observed": false,
+      "disposition": "Source-linked metadata only; no original or extracted figure proposed for GitHub publication."
+    },
+    "structure": {
+      "zip_members": 18,
+      "bad_crc_member": null,
+      "body_paragraphs": 20,
+      "tables": 0,
+      "embedded_images": 1,
+      "macros": false,
+      "external_relationships": 0
+    },
+    "figure_identity": {
+      "member": "word/media/image1.png",
+      "bytes": 231266,
+      "sha256": "3b52ca9eb6a9ca493505de637dfbf2bd7c14120e399647ad29ed4094d7aaf32e",
+      "displayed_panels": 8
+    },
+    "findings": {
+      "source_content": "Front matter and one source-labelled Figure S1 showing mitochondrial coverage depth in eight chromosome panels; no table or raw depth arrays.",
+      "chr8_visual_observation": "The panel labelled Depth Coverage-Chr8 has Position (bp) tick labels 100, 200 and 300; the plotted trace extends slightly beyond 300.",
+      "interpretation_limit": "A displayed window is not an exact full-reference length. No inference of a third full chromosome length, raw read depth, assembly completeness or correctness is made.",
+      "exact_reference_version_mapping_present": false,
+      "voucher_or_collection_date_reconciliation_present": false,
+      "article_702_vs_genbank_2083_reconciled": false,
+      "biological_replication_added": false,
+      "source_correctness_adjudicated": false,
+      "function_analysis_performed": false,
+      "scientific_admission": false
+    },
+    "next_action": "Retain both source representations and the unresolved hold. Any future reconciliation requires an exact reference/plot mapping or another primary correction; do not infer it from plotted span.",
+    "earlier_reviewed_candidate_blobs_changed": false
+  },
+  "formatting_followup_review": {
+    "reviewed_at_utc": "2026-12-12T01:29:42.446350+00:00",
+    "file": "v02/README.md",
+    "previous_reviewed_sha256": "5c035678acb99a25c4f2a8281e72d2baa4e32848a08502eafbd1169738588076",
+    "accepted_formatted_sha256": "9073eab0b61ffdafedaf21898e8eb97bd1cc71cdbb8db478f860a517b0034f4e",
+    "method": "Independently read full unified diff and complete formatted README; no new source search or analysis.",
+    "observed_changes": "Eight requirement-table rows converted to wrapped paragraphs; accession table retains three lengths columns, with previous observations moved into the following paragraph.",
+    "meaning_preserved": true,
+    "findings": "All eight outcomes and consequences retained. Equal-length changed sequence digests, complete-to-partial label change and 702-versus-2083 discrepancy remain explicit. Source holds and review/receiving boundaries unchanged.",
+    "other_reviewed_file_identity_checks": [
+      {
+        "file": "v02/qualify.py",
+        "unchanged": true,
+        "actual_sha256": "9c0d3fa547247051fed52fca596ae346f44e987391f87aea5689b4de1bff678e"
+      },
+      {
+        "file": "v02/metadata-projection.json",
+        "unchanged": true,
+        "actual_sha256": "604a1ae058f5348c1c923723b1434346294066571bb63b47c0c3714375f98784"
+      },
+      {
+        "file": "v02/acquisition-attempts.json",
+        "unchanged": true,
+        "actual_sha256": "85be188cc32c9bcfdb89c1db5460998a27ca4fa5b5c33e31fa243f25a99ab3e4"
+      },
+      {
+        "file": "v02/test_qualify.py",
+        "unchanged": true,
+        "actual_sha256": "15ce6d075f05b87687dc2d2c31cf25c4db0816300f40c5fdfa8c7b989fddd78e"
+      },
+      {
+        "file": "v02/qualification.json",
+        "unchanged": true,
+        "actual_sha256": "dbd77136c23df7413cf44edf02980abbc5ed356d38ac3e32abc3d0589e4a0e5c"
+      },
+      {
+        "file": "v01/README.md",
+        "unchanged": true,
+        "actual_sha256": "b90623fdacb22c669dc4e948dee85550c911b45c821f6525d38411d5c5382732"
+      },
+      {
+        "file": "v01/qualification.json",
+        "unchanged": true,
+        "actual_sha256": "c4828b612cc7d6fa9a26f0faacc3a8281cdf0fc9d46d91c2eef3a969227fdde2"
+      }
+    ],
+    "decision": "pass_for_same_bounded_source_qualification_receiving"
+  }
+}

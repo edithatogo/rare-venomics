@@ -1,0 +1,672 @@
+{
+  "schema_version": 2,
+  "workflow_id": "rare-venomics-agentic-panel-v2",
+  "review_id": "pr194-wave6-canonicalization-2026-12-10",
+  "reviewed_on": "2026-12-10",
+  "timezone": "Australia/Brisbane",
+  "base_revision": "be722d5e4e6ead79a0169af1bccd9f1f9e9de180",
+  "candidate_revision": "Uncommitted 25-file follow-up candidate on accepted main be722d5e4e6ead79a0169af1bccd9f1f9e9de180. Exact contents and snapshot identity below; the review pair itself is excluded to avoid circular hashing. The former PR194 f6c51 head and prior five-file-overlap comparison are historical.",
+  "scope": "Receive accepted PR192 canonical Wave6 as current main, reconcile PR194 AIHW/actual-QC/initial-review/current-track follow-up, and compare the unchanged PR193 four-file prerequisite after its base update. No private cohort rows or signal matrices inspected.",
+  "execution_mode": "capability_audit directly fetched exact-head repository files and public review/check comments, recomputed hashes, compared complete manifests/registries and inspected code/track diffs. Existing acquisition-agent hosted-artifact receiving is attributed to its actual public comment; this agent did not rerun those tests or download their artifacts. No branch edits, remote mutations, bulk source transfer, new assay adjudication or scientific admission. After PR192 actually merged, root explicitly assigned only conductor/dependencies.json and research/experiments/source-dispositions.json to this agent. It reconciled those two files from accepted be722 while preserving the 24-entry prefix, prior receipt references and source-specific records; outside copies and exact identities are retained. All other root paths were read-only.",
+  "reviewers": [
+    {
+      "id": "capability_audit",
+      "agent_context": "/root/capability_audit",
+      "role_ids": [
+        "R05",
+        "R06"
+      ],
+      "scope": "Direct exact-byte comparison and current track/code inspection. Authored the older Wave6 proposal and dependency prose; does not present self-review of those historical edits as independent."
+    },
+    {
+      "id": "acquisition_existing_review",
+      "agent_context": "/root/acquisition (as identified in retained public comments; separate actual context)",
+      "role_ids": [
+        "R05",
+        "R06"
+      ],
+      "scope": "Previously completed independent PR192/193 source and hosted-artifact reviews, preserved by exact public comment URLs; not a new reviewer invocation for PR194."
+    },
+    {
+      "id": "root",
+      "agent_context": "/root",
+      "role_ids": [
+        "R05",
+        "R06"
+      ],
+      "scope": "PR194 integrator, active-track author and single-activation coordination owner; not independent from its implementation."
+    }
+  ],
+  "coordination": {
+    "wave6_activation_pr": 192,
+    "wave6_merged": true,
+    "wave6_merge_commit": "be722d5e4e6ead79a0169af1bccd9f1f9e9de180",
+    "wave6_merge_tree": "3315f6b9090cdb4e8e59c7f3d053dd7ea8a01569",
+    "observed_merged_at": "2026-12-10T04:59:50Z",
+    "followup_pr": 194,
+    "followup_scope": "AIHW table-only registration plus actual QC/initial adjudication/design/component aggregates and active-track reconciliation; no second Wave6 activation.",
+    "historical_duplicate_hold": "https://github.com/edithatogo/rare-venomics/pull/192#issuecomment-7575561029",
+    "historical_resolution_before_actual_merge": "https://github.com/edithatogo/rare-venomics/pull/194#issuecomment-7575578670",
+    "interpretation": "Those earlier holds are historical: direct PR metadata and local commit receiving confirm PR192 merged. Do not close it as an unmerged duplicate. PR194 preserves its accepted canonical bytes and receipt; actual Wave6 publisher completion/immutable receiving must precede PR194 merge.",
+    "original_independent_source_review": "https://github.com/edithatogo/rare-venomics/pull/192#issuecomment-7575451117",
+    "pr193_independent_review": "https://github.com/edithatogo/rare-venomics/pull/193#issuecomment-7575459431"
+  },
+  "canonical_wave6": {
+    "source_pr": 192,
+    "source_head": "1276e83bf928e5f40148655a5655ff402da80723",
+    "source_original_reviewed_head": "5a9ccc695e21ed6cc35fc5e71b007cc9bb6e936f",
+    "release_id": "2026-12-10-methylation-originals-wave6",
+    "old_pr194_manifest_sha256": "6fdd60823dfd1c3e4d822d9fe8315b165f57e5061135676f27fc14314dff7012",
+    "canonical_manifest_sha256": "266c1b9cee479f4010768e55cafdbe7a81225ed282afde3ad279b9d67c1398ec",
+    "exact_files": [
+      {
+        "path": "research/releases/2026-12-10-methylation-originals-wave6/NOTICE.md",
+        "size_bytes": 1982,
+        "sha256": "430861035ef9fa1360ebfd4599510bed1e820f67d5c6f587e82dd0a2016132c9",
+        "git_blob": "4ca2a831278987313f7ada53bb047aca4a96d557"
+      },
+      {
+        "path": "research/releases/2026-12-10-methylation-originals-wave6/manifest.json",
+        "size_bytes": 1830,
+        "sha256": "266c1b9cee479f4010768e55cafdbe7a81225ed282afde3ad279b9d67c1398ec",
+        "git_blob": "ed27c860e126fb40c99fa013d4d81e42dd6422e0"
+      }
+    ],
+    "unchanged_source_archive": {
+      "kind": "source_archive",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132181/suppl/GSE132181_RAW.tar",
+      "cache_path": "GSE132181_RAW.tar",
+      "path_in_repo": "bronze/geo/GSE132181/GSE132181_RAW.tar",
+      "size_bytes": 5923256320,
+      "sha256": "e3a273769ff0addc39c36e188ea1f5a2a3ac81c11cf7f81981baa737ef1059f8",
+      "redistribution_basis": "Exact unchanged public GEO original; source-specific release/disclosure and prior byte integrity reviewed, original attribution and notices preserved; no new linkage or scientific admission. See NOTICE and large-originals review.",
+      "accession": "GSE132181"
+    },
+    "unchanged_source_review": {
+      "kind": "retained_artifact",
+      "source_path": "research/qualification/bronze-large-originals-review-2026-12-10.json",
+      "path_in_repo": "bronze/reference/methylation/2026-12-10/large-originals-review.json",
+      "size_bytes": 13742,
+      "sha256": "1c95ba86ea4e2cf8627cd7a19f34b3dd875b1e71f6cb2c02c461593d3b0c70c4",
+      "redistribution_basis": "Project-authored aggregate source, rights and resource review; no participant rows or signal values."
+    },
+    "only_manifest_delta": "NOTICE retained-artifact size 2342 -> 1982 and SHA-256 7a547cec2f2b4cf1069bff14648ae6e1729202b7ab1cff3d8a7c470f8682383f -> 430861035ef9fa1360ebfd4599510bed1e820f67d5c6f587e82dd0a2016132c9; all other manifest fields/objects are exact.",
+    "notice_review": "Canonical NOTICE adds actual Wave5 immutable receiving, describes the embedded GPL21145 reference and repeated-measure limits, retains public-source attribution and no new linkage/science, and requires serial Wave6 receiving before Wave7. Removing the old hypothetical cleanup alternative narrows the unchanged-cache route. No source object, origin, rights scope or private-data exposure is broadened.",
+    "pending_source_bytes": 5923256320,
+    "reserve_bytes": 2000000000,
+    "minimum_pretransfer_free_bytes": 7923256320,
+    "sdk_peak_bound_measured": false,
+    "accepted_main_revision": "be722d5e4e6ead79a0169af1bccd9f1f9e9de180",
+    "canonical_files_equal_accepted_main": true
+  },
+  "registry_comparison": {
+    "pr192_input_releases": 24,
+    "pr194_input_releases": 25,
+    "prior_23_inputs_identical": true,
+    "stages_identical": true,
+    "original_29_accession_identity_and_order_identical": true,
+    "all_62_ids_statuses_requires_identical": true,
+    "overlapping_paths": [
+      "conductor/dependencies.json",
+      "research/experiments/pipeline.json",
+      "research/experiments/source-dispositions.json",
+      "research/releases/2026-12-10-methylation-originals-wave6/NOTICE.md",
+      "research/releases/2026-12-10-methylation-originals-wave6/manifest.json"
+    ],
+    "pr192_unique_path": [
+      "research/qualification/wave5-publication-wave6-activation-2026-12-10.json"
+    ],
+    "pr194_unique_paths": [
+      "research/qualification/methylation-originals-wave5-receiving-2026-12-10.json",
+      "research/qualification/pr189-main-receiving-2026-12-10.json",
+      "research/qualification/pr190-exact-candidate-binding-2026-12-10.json",
+      "research/qualification/pr190-hosted-qualification-2026-12-10.json",
+      "research/qualification/selected40-initial-assay-adjudication-v2-2026-12-10.json",
+      "research/qualification/selected40-initial-assay-adjudication-v2-2026-12-10.md",
+      "research/qualification/source-registration-integration-agentic-review-v2-2026-12-10.json",
+      "research/qualification/source-registration-integration-agentic-review-v2-2026-12-10.md",
+      "research/qualification/t01-initial-post-qc-design-2026-12-10.json",
+      "research/qualification/t01-selected40-qc-execution-2026-12-10.json",
+      "research/qualification/v01-aihw-source-rights-projection-review-2026-12-10.json",
+      "research/releases/2026-12-10-v01-aihw-animals/NOTICE.md",
+      "research/releases/2026-12-10-v01-aihw-animals/aihw-animals-2021-22-aggregate-cells.csv",
+      "research/releases/2026-12-10-v01-aihw-animals/manifest.json"
+    ],
+    "keep_pr194_additional_release": "2026-12-10-v01-aihw-animals",
+    "aihw_manifest_sha256": "8203600f3149cb6f98694e80304c13c2d8776f70e4c6c3f672a312a48a7d7c0d",
+    "integration_instruction": "Already reconciled on accepted be722: all 24 main registrations are unchanged, including canonical Wave6 266c1b9c; the sole new input is AIHW entry25. PR192 Wave6 source record and all existing receipt history remain intact. Wave5 receives an additional exact receiving pointer and immutable revision without replacing PR192 publication_evidence. Ledger source_revision is be722. Current institutional/research rights and all62 status/requires tuples remain. Prior5fa integration and old6fdd manifest review remain historical; this addendum binds the present25-file follow-up."
+  },
+  "active_track_appendices": {
+    "exact_files": [
+      {
+        "path": "conductor/tracks/t01-sources/index.md",
+        "size_bytes": 4021,
+        "sha256": "df04ee9dad532ca4e55eb8e343950579cdfabafb16d5a108a34c060ca8b1ddda",
+        "git_blob": "25a8fa3bf63155371d0fc345f14bb5609da5647b"
+      },
+      {
+        "path": "conductor/tracks/t01-sources/plan.md",
+        "size_bytes": 44543,
+        "sha256": "49f924c898adb923f9cf34b06022252b103f86d0b897f30fb3e4ccbf47f61d48",
+        "git_blob": "af121b5f93c22c61aca70e8d828f909ffdadc132"
+      },
+      {
+        "path": "conductor/tracks/t07-backend-qualification/index.md",
+        "size_bytes": 904,
+        "sha256": "0e88f0c323757c27b23fa8584dd53fe6a3591d8feebdc29912cc8e6765017ae0",
+        "git_blob": "6dcb994c6158c5823bca2200af8ed33769e212e4"
+      },
+      {
+        "path": "conductor/tracks/t07-backend-qualification/plan.md",
+        "size_bytes": 61550,
+        "sha256": "36a78c8a9ba64c782caeac861a59b6b03c9ad1f243c3638c401fd069cac6fcc8",
+        "git_blob": "50380d93f3304e0605b8f4e1118b83260c5a7e41"
+      },
+      {
+        "path": "conductor/tracks/v01-toxinology/acquisition.md",
+        "size_bytes": 23444,
+        "sha256": "a1e5749e152bd1204eeff81f876aea16fa2a0ac0442480e4b013e4c1ac0ab6f2",
+        "git_blob": "33ad32215af36143008d1a31fd80fbf947afc0c0"
+      },
+      {
+        "path": "conductor/tracks/v01-toxinology/index.md",
+        "size_bytes": 1266,
+        "sha256": "8ec4f2229cdeaeb4cc3244453dcdcc4b68f830f71a0fe9a2da83130ff9b53eba",
+        "git_blob": "6132969893c0875bc7656e630d1707f5823dd7f1"
+      }
+    ],
+    "decision": "No material blocking finding in all six current index/plan/acquisition edits. They replace stale blanket device/current-pending summaries, retain dated history/checklists, distinguish40 actual QC completions from initial23/17/0 and completed-held structural design, describe the separately completed40 component exports/200 exact scores without waiving flags, and preserve final adjudication/design/N1 and AIHW table-only scope. No new blanket institution/token gate is introduced."
+  },
+  "pr193_url_prerequisite": {
+    "exact_files": [
+      {
+        "path": "research/qualification/wave7-url-prerequisite-2026-12-10.json",
+        "size_bytes": 3149,
+        "sha256": "bd7ef6bedb312c62f4a9d6510670fcbe2881ea91d50944105d60921b45fa0be7",
+        "git_blob": "6ceeaefaa6ebf30d2a01e85ac3b45ecbe66d4590"
+      },
+      {
+        "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+        "size_bytes": 12085,
+        "sha256": "0118db6fb4ca857eefee9d646dedc593b362e600666239f0ed629e6a3f88e390",
+        "git_blob": "f865e430a9d2201458f8e9d1e4f978db4d58ed6b"
+      },
+      {
+        "path": "tools/hf-release/publisher.py",
+        "size_bytes": 33770,
+        "sha256": "50c98866d665a1666f78ff9f4c4c97aa5e20b2cd0be6a2f9ca2b8c09b420294c",
+        "git_blob": "87a98ab7d0baa063ad8188f7c80c790b689d13e9"
+      },
+      {
+        "path": "tools/hf-release/tests/test_publisher.py",
+        "size_bytes": 37262,
+        "sha256": "9914f8e43a20de00615d64ffb161f38483cca7577769c041f3ae47a5ab7c0f3f",
+        "git_blob": "d015faa32ddd655a770ed22f1e67d3e3f570706c"
+      }
+    ],
+    "approved_literals": [
+      "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132181/suppl/GSE132181_BetaValues.csv.gz",
+      "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132181/suppl/GSE132181_MethUnmeth.csv.gz"
+    ],
+    "candidate_publisher_sha256": "50c98866d665a1666f78ff9f4c4c97aa5e20b2cd0be6a2f9ca2b8c09b420294c",
+    "remove_two_literal_lines_equals_base_publisher": true,
+    "validate_external_source_ast_unchanged": true,
+    "historical_baseline_pin_unchanged": true,
+    "new_test": "One full-module method accepts both exact literals, rejects query-string variants for both, and rejects the metadata URL. Existing validation is unchanged.",
+    "scope": "Four files only: publisher literal list, operational verification pin, focused test and qualification receipt. No overlap with PR192/194 or the held six-file M receiver. No release registration, workflow change or transfer.",
+    "hosted_evidence_attribution": "Existing acquisition review comment reports downloaded Strict artifact16366283388, ZIP7786801b91fa76487b1ca4ec38924c4c0fe8c5bbcd559eb9f7157285fc03fbf9, 44/44 checks,387 harness/104 publisher tests and exact installed-hook replay. This agent independently compared source, not reran that artifact.",
+    "next_condition": "Keep this separate owned four-file implementation unchanged. It is now based on accepted be722; direct full-file fetch verified all four blobs unchanged. Current-head installed-hook/required-check receiving remains separate. No further main-changing merge while the Wave6 publisher is still to be received; Wave7 registration requires actual immutable Wave6 receiving.",
+    "reviewed_original_head": "15921bce14123818b5c182b38a68be6895643aac",
+    "current_observed_head": "7ae3ecc81c626ff5a2cc4b0538f2448914fa60b6",
+    "current_observed_base": "be722d5e4e6ead79a0169af1bccd9f1f9e9de180",
+    "all_four_current_head_files_exactly_equal_original_reviewed_files": true
+  },
+  "check_snapshot": {
+    "192": [
+      {
+        "name": "codecov/patch",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://app.codecov.io/gh/edithatogo/rare-venomics/pull/192",
+        "id": 148911032611,
+        "completed_at": "2026-12-10T04:57:18Z"
+      },
+      {
+        "name": "Python SAST qualification / OpenGrep SAST (Python)",
+        "status": "completed",
+        "conclusion": "failure",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48475050795/job/148908451216",
+        "id": 148908451216,
+        "completed_at": "2026-12-10T04:51:16Z"
+      },
+      {
+        "name": "Universal repository health qualification",
+        "status": "completed",
+        "conclusion": "failure",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48475050795/job/148908451188",
+        "id": 148908451188,
+        "completed_at": "2026-12-10T04:51:41Z"
+      },
+      {
+        "name": "Workflow security qualification",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48475050795/job/148908450886",
+        "id": 148908450886,
+        "completed_at": "2026-12-10T04:51:22Z"
+      },
+      {
+        "name": "privacy-and-secrets",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48475050308/job/148908449428",
+        "id": 148908449428,
+        "completed_at": "2026-12-10T04:51:28Z"
+      },
+      {
+        "name": "dependency-review",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48475050308/job/148908449321",
+        "id": 148908449321,
+        "completed_at": "2026-12-10T04:51:17Z"
+      },
+      {
+        "name": "strict-verification",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48475050308/job/148908449013",
+        "id": 148908449013,
+        "completed_at": "2026-12-10T04:56:47Z"
+      }
+    ],
+    "193": [
+      {
+        "name": "codecov/patch",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://app.codecov.io/gh/edithatogo/rare-venomics/pull/193",
+        "id": 148906697283,
+        "completed_at": "2026-12-10T04:46:47Z"
+      },
+      {
+        "name": "Python SAST qualification / OpenGrep SAST (Python)",
+        "status": "completed",
+        "conclusion": "failure",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48473725030/job/148904065978",
+        "id": 148904065978,
+        "completed_at": "2026-12-10T04:40:45Z"
+      },
+      {
+        "name": "Universal repository health qualification",
+        "status": "completed",
+        "conclusion": "failure",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48473725030/job/148904065708",
+        "id": 148904065708,
+        "completed_at": "2026-12-10T04:41:11Z"
+      },
+      {
+        "name": "Workflow security qualification",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48473725030/job/148904065436",
+        "id": 148904065436,
+        "completed_at": "2026-12-10T04:40:55Z"
+      },
+      {
+        "name": "strict-verification",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48473724681/job/148904064859",
+        "id": 148904064859,
+        "completed_at": "2026-12-10T04:46:41Z"
+      },
+      {
+        "name": "dependency-review",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48473724681/job/148904064770",
+        "id": 148904064770,
+        "completed_at": "2026-12-10T04:40:46Z"
+      },
+      {
+        "name": "privacy-and-secrets",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48473724681/job/148904064321",
+        "id": 148904064321,
+        "completed_at": "2026-12-10T04:41:07Z"
+      }
+    ],
+    "194": [
+      {
+        "name": "codecov/patch",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://app.codecov.io/gh/edithatogo/rare-venomics/pull/194",
+        "id": 148911440246,
+        "completed_at": "2026-12-10T04:58:19Z"
+      },
+      {
+        "name": "Python SAST qualification / OpenGrep SAST (Python)",
+        "status": "completed",
+        "conclusion": "failure",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48475286686/job/148909228306",
+        "id": 148909228306,
+        "completed_at": "2026-12-10T04:53:14Z"
+      },
+      {
+        "name": "Workflow security qualification",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48475286686/job/148909228265",
+        "id": 148909228265,
+        "completed_at": "2026-12-10T04:53:12Z"
+      },
+      {
+        "name": "Universal repository health qualification",
+        "status": "completed",
+        "conclusion": "failure",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48475286686/job/148909228057",
+        "id": 148909228057,
+        "completed_at": "2026-12-10T04:53:39Z"
+      },
+      {
+        "name": "privacy-and-secrets",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48475286095/job/148909226316",
+        "id": 148909226316,
+        "completed_at": "2026-12-10T04:53:20Z"
+      },
+      {
+        "name": "dependency-review",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48475286095/job/148909226292",
+        "id": 148909226292,
+        "completed_at": "2026-12-10T04:53:09Z"
+      },
+      {
+        "name": "strict-verification",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48475286095/job/148909225989",
+        "id": 148909225989,
+        "completed_at": "2026-12-10T04:57:32Z"
+      }
+    ]
+  },
+  "check_interpretation": "The retained snapshot covers PR1921276, PR19315921 and superseded PR194f6c51 source heads. Their successful Strict/privacy/dependency/Codecov/workflow-security and failed health/OpenGrep are historical observations. No transfer of these checks to the new PR194 follow-up or PR1937ae current head is claimed. PR192 is now merged; protected-main Wave6 publisher completion/immutable receiving and fresh exact-current-base PR194 installed-hook/provider checks remain required. Actual source reviews are public comments, not invented formal approval records.",
+  "findings": [
+    {
+      "id": "CANON194-01",
+      "severity": "resolved_source_identity_collision",
+      "finding": "The former different NOTICE hashes would conflict under one immutable release.",
+      "resolution": "PR192 actually merged canonical266 into accepted mainbe722. Current root manifest/NOTICE equal it exactly and do not differ from base. PR194 now adds only AIHW as a new input; no second Wave6 activation."
+    },
+    {
+      "id": "CANON194-02",
+      "severity": "none",
+      "finding": "Exact archive/shared-review equality and NOTICE-only delta verified. No source broadening or newly missing permission identified for the current scope."
+    },
+    {
+      "id": "CANON194-03",
+      "severity": "none",
+      "finding": "PR193 adds exactly two approved literals, pins the resulting publisher and tests positive/negative cases without generalizing URL validation."
+    },
+    {
+      "id": "CANON194-04",
+      "severity": "none",
+      "finding": "Six current track edits and two component-scope clauses agree with retained public aggregates. Final independent component adjudication and resulting design remain separate. All62 milestone states/edges and accepted24 registry prefix are preserved."
+    }
+  ],
+  "adversarial_findings": [
+    {
+      "challenge": "Treat matching archive hashes as matching immutable release identities.",
+      "actual_check": "Compared complete manifests and recomputed exact NOTICE and manifest bytes.",
+      "outcome": "Rejected; the NOTICE difference changes the immutable manifest and requires a single canonical pin."
+    },
+    {
+      "challenge": "Transfer successful old-head checks or historical source review to a future integrated head.",
+      "actual_check": "Bound original/current source heads and observed check URLs separately from the pending canonicalized PR194.",
+      "outcome": "Rejected; new exact-base installed-hook/provider receiving remains required."
+    },
+    {
+      "challenge": "Broaden PR193 into general GEO or metadata acceptance.",
+      "actual_check": "Removed the two literal lines and reproduced base publisher bytes; compared validator AST and the full test diff.",
+      "outcome": "No broadening found; exact two literals only."
+    }
+  ],
+  "strongest_alternative_explanation": "Canonical source bytes may be sound while registration or historical receipt pins remain stale during integration; exact new candidate validation and actual no-overwrite publication/immutable receiving are still necessary.",
+  "attempted_falsification": [
+    "Recomputed both canonical SHA-256/Git blob IDs and verified all manifest fields outside the NOTICE size/hash are identical.",
+    "Compared all prior 23 input registrations, stages, 29 accession identities/order and 62 milestone status/requires tuples across PR192/194.",
+    "Reconstructed base publisher by removing exactly the two added URL lines; compared unchanged validator AST and operational/historical pins.",
+    "Inspected full three-track append-only diff against the already retained public aggregate evidence; no private source rows or outputs read.",
+    "Directly re-read owner coordination comments and current check runs for all three exact heads.",
+    "After actual PR192 merge, rebuilt two assigned composites from be722 and verified exact24 registry prefix, complete25 registry parity and retained canonical source/receipt references.",
+    "Verified40 component exports,848 rows per assay,200 zero-residual metrics,40 original screen-file matches,one pre-R setup failure and zero failed exports against the public aggregate; no private component rows read.",
+    "Fetched all four files from current PR1937ae and confirmed exact equality to the already reviewed15921 blobs.",
+    "An initial positional slice assertion incorrectly included the intentionally augmented Wave5 evidence; replaced it with explicit source-identity comparison. All assertions passed before either assigned root file was written."
+  ],
+  "decision": "Accept the exact25-file PR194 follow-up snapshot for root receiving under existing protected/current-base gates. It preserves PR192 canonical Wave6 on accepted be722 and adds only the reviewed AIHW release plus aggregate execution/review evidence and track reconciliation. Actual Wave6 completion/immutable receiving precedes PR194 merge. Final scientific admission remains open.",
+  "decision_impact": "Two explicitly owned source/Conductor composites reconciled; no milestone status/requires change, no new source object beyond the already reviewed AIHW projection, no flag waiver, no final assay/design/N1 decision, no duplicate Wave6 activation and no repeated current-use permission request.",
+  "limitations": [
+    "The uncommitted25-file snapshot is bound, but a future PR194 commit/merge-ref and its installed-hook/provider results are not asserted by this source review.",
+    "No new full Strict/native test execution or hosted-artifact download by this reviewer.",
+    "Original source bytes were not downloaded again; comparison relies on exact retained prior source hashes and reviewed manifest metadata.",
+    "Actual measured free space and SDK/cache behavior will be recorded by protected publication; reserve arithmetic is not a measured peak bound.",
+    "The previous5fa source integration review binds the old6fdd manifest and remains historical. This addendum binds the currentbe722-based follow-up; current canonical Wave6 source bytes also have the retained separate PR192 review."
+  ],
+  "evidence": [
+    "https://github.com/edithatogo/rare-venomics/pull/192#issuecomment-7575451117",
+    "https://github.com/edithatogo/rare-venomics/pull/192#issuecomment-7575561029",
+    "https://github.com/edithatogo/rare-venomics/pull/193#issuecomment-7575459431",
+    "https://github.com/edithatogo/rare-venomics/pull/194#issuecomment-7575578670",
+    "research/qualification/source-registration-integration-agentic-review-v2-2026-12-10.json",
+    "research/qualification/methylation-originals-wave5-receiving-2026-12-10.json",
+    "https://github.com/edithatogo/rare-venomics/commit/be722d5e4e6ead79a0169af1bccd9f1f9e9de180",
+    "research/qualification/wave5-publication-wave6-activation-2026-12-10.json",
+    "research/qualification/pr191-main-receiving-2026-12-10.json",
+    "research/qualification/selected-qc-2026-12-10-control-components-aggregate.json"
+  ],
+  "current_candidate": {
+    "base_revision": "be722d5e4e6ead79a0169af1bccd9f1f9e9de180",
+    "base_tree": "3315f6b9090cdb4e8e59c7f3d053dd7ea8a01569",
+    "changed_files_count_excluding_this_pair": 25,
+    "exact_files": [
+      {
+        "path": "conductor/dependencies.json",
+        "size_bytes": 49668,
+        "sha256": "d7d3fcd69fea3693ef6bc706d6ff2fcf7fe5b547a2a68055c0915cec3b8bc1b4",
+        "git_blob": "f185d2f00a70300ca24b3631e3ca92ad94dd6c65"
+      },
+      {
+        "path": "conductor/tracks/t01-sources/index.md",
+        "size_bytes": 4021,
+        "sha256": "df04ee9dad532ca4e55eb8e343950579cdfabafb16d5a108a34c060ca8b1ddda",
+        "git_blob": "25a8fa3bf63155371d0fc345f14bb5609da5647b"
+      },
+      {
+        "path": "conductor/tracks/t01-sources/plan.md",
+        "size_bytes": 44543,
+        "sha256": "49f924c898adb923f9cf34b06022252b103f86d0b897f30fb3e4ccbf47f61d48",
+        "git_blob": "af121b5f93c22c61aca70e8d828f909ffdadc132"
+      },
+      {
+        "path": "conductor/tracks/t07-backend-qualification/index.md",
+        "size_bytes": 904,
+        "sha256": "0e88f0c323757c27b23fa8584dd53fe6a3591d8feebdc29912cc8e6765017ae0",
+        "git_blob": "6dcb994c6158c5823bca2200af8ed33769e212e4"
+      },
+      {
+        "path": "conductor/tracks/t07-backend-qualification/plan.md",
+        "size_bytes": 61550,
+        "sha256": "36a78c8a9ba64c782caeac861a59b6b03c9ad1f243c3638c401fd069cac6fcc8",
+        "git_blob": "50380d93f3304e0605b8f4e1118b83260c5a7e41"
+      },
+      {
+        "path": "conductor/tracks/v01-toxinology/acquisition.md",
+        "size_bytes": 23444,
+        "sha256": "a1e5749e152bd1204eeff81f876aea16fa2a0ac0442480e4b013e4c1ac0ab6f2",
+        "git_blob": "33ad32215af36143008d1a31fd80fbf947afc0c0"
+      },
+      {
+        "path": "conductor/tracks/v01-toxinology/index.md",
+        "size_bytes": 1266,
+        "sha256": "8ec4f2229cdeaeb4cc3244453dcdcc4b68f830f71a0fe9a2da83130ff9b53eba",
+        "git_blob": "6132969893c0875bc7656e630d1707f5823dd7f1"
+      },
+      {
+        "path": "research/experiments/pipeline.json",
+        "size_bytes": 25221,
+        "sha256": "1b8f53c4fed920eb95ccc150be1c8dc296a7d451fe9859472d92254383fe2053",
+        "git_blob": "8319b76d62cce9a060f295d0738c442ecbbed964"
+      },
+      {
+        "path": "research/experiments/source-dispositions.json",
+        "size_bytes": 71128,
+        "sha256": "20a5f12e6c9db2ec7670be128909304d1143bde09ce1ba382225f416d57aacbe",
+        "git_blob": "361aad8ad4f1fba133a4137dbcbeab2f938c0bd5"
+      },
+      {
+        "path": "research/qualification/methylation-originals-wave5-receiving-2026-12-10.json",
+        "size_bytes": 6614,
+        "sha256": "4ba722b1d349e62ae9f6b684794de5adffc6f3802b49886d23710868e637e8e4",
+        "git_blob": "c4adf490fcf3348c9454f1ae51564c5683a773b9"
+      },
+      {
+        "path": "research/qualification/pr189-main-receiving-2026-12-10.json",
+        "size_bytes": 9368,
+        "sha256": "d9b003c0e55ed75226be3a6979c5449b23b17c7ac533b9839cc7373c3d09b608",
+        "git_blob": "531a235055cd57ca120e8722b39b944439d54878"
+      },
+      {
+        "path": "research/qualification/pr190-exact-candidate-binding-2026-12-10.json",
+        "size_bytes": 5262,
+        "sha256": "0e3bdab3fd73c2108eb42e42e3e5e7cda88cef1cfe823372010bef58098ffd96",
+        "git_blob": "31e492129d1eb7b0c785ba90950bfcd7de3af233"
+      },
+      {
+        "path": "research/qualification/pr190-hosted-qualification-2026-12-10.json",
+        "size_bytes": 6990,
+        "sha256": "908d101d526ee3da4fba2e5b46b8b2fa5317e8deac2c5e05f190ec7556d125be",
+        "git_blob": "ff187cc69b439a8a25c362ed16abf041d134bac7"
+      },
+      {
+        "path": "research/qualification/pr191-main-receiving-2026-12-10.json",
+        "size_bytes": 7350,
+        "sha256": "f7e8164bed56cdee94ede8cac6bbbd9eaf9e3b5c5f2a6812a322e4e13c897a4c",
+        "git_blob": "95fa8105094ff90644e8a3ef2874f7b6fa3217a2"
+      },
+      {
+        "path": "research/qualification/selected-qc-2026-12-10-control-components-aggregate.json",
+        "size_bytes": 3375,
+        "sha256": "ff5e996b0f7f825a692726498c9f58c53026dabba769ddf19219161c2a8bca4e",
+        "git_blob": "0dcddb2bf4d0c25a07349605ae1097c2b767688a"
+      },
+      {
+        "path": "research/qualification/selected40-initial-assay-adjudication-v2-2026-12-10.json",
+        "size_bytes": 17041,
+        "sha256": "7806265036aeede497a9ecd5f1433af87f6f5e7ab673afa4f4e0267a58aae2b0",
+        "git_blob": "da23ebe2546aa930f8ff04357f20ca9ef07a7fcd"
+      },
+      {
+        "path": "research/qualification/selected40-initial-assay-adjudication-v2-2026-12-10.md",
+        "size_bytes": 5782,
+        "sha256": "945e9296df83735a9beb7a659ef3484a3a9f480008ba31422df0da771492f216",
+        "git_blob": "39d9b791c1b9fbc28268b1a37d34a3abce55feb2"
+      },
+      {
+        "path": "research/qualification/source-registration-integration-agentic-review-v2-2026-12-10.json",
+        "size_bytes": 22072,
+        "sha256": "e5cb646a243dbd876885dbfb7728d32bdc5663af689482da0b972975db4a5db7",
+        "git_blob": "745f3fbe0301f32da37bb6ca7fd599fc5e97a994"
+      },
+      {
+        "path": "research/qualification/source-registration-integration-agentic-review-v2-2026-12-10.md",
+        "size_bytes": 4745,
+        "sha256": "335d857241d4bbbebcfadfeb9b8f0ac5551d6362238371c4a4af79c8aa9a75e3",
+        "git_blob": "0ecc45b39e83d2ec649e1192d465c69f2070b2db"
+      },
+      {
+        "path": "research/qualification/t01-initial-post-qc-design-2026-12-10.json",
+        "size_bytes": 1938,
+        "sha256": "e415b11cad7d8db357e46aa4dbbc2eb6ebc73ba311464eb1f9df2bab68cea17a",
+        "git_blob": "5fec3e9ca82ef37c22f7631f2b71325da71c94e4"
+      },
+      {
+        "path": "research/qualification/t01-selected40-qc-execution-2026-12-10.json",
+        "size_bytes": 3447,
+        "sha256": "7f3615a696002a25b37e476c5d95f3c2aa4fb6e3a70ed6e94a9655de3ffa06c9",
+        "git_blob": "2ae38c64c086e825e1862522582b45c947c5e188"
+      },
+      {
+        "path": "research/qualification/v01-aihw-source-rights-projection-review-2026-12-10.json",
+        "size_bytes": 10983,
+        "sha256": "337b2c81f9a8c8682064ebeb80daaa2313bcd308cf8ce2d9e81c1a2ac145a02a",
+        "git_blob": "665e39e188208791d75ee360562f966f2df2db88"
+      },
+      {
+        "path": "research/releases/2026-12-10-v01-aihw-animals/NOTICE.md",
+        "size_bytes": 3612,
+        "sha256": "2c5073541a38fcb9d958437b1399fbdb8a8b268a90c8d090c6f0c2652f2e67f5",
+        "git_blob": "8e335af942329f3532cfb28ae56327b957becb0c"
+      },
+      {
+        "path": "research/releases/2026-12-10-v01-aihw-animals/aihw-animals-2021-22-aggregate-cells.csv",
+        "size_bytes": 46195,
+        "sha256": "65e5d6a91dd70324223b734247a98312a46554a348d69df8806a22be19a8b349",
+        "git_blob": "26676fd3e4b422e2d41347decc57df75f654696f"
+      },
+      {
+        "path": "research/releases/2026-12-10-v01-aihw-animals/manifest.json",
+        "size_bytes": 1788,
+        "sha256": "8203600f3149cb6f98694e80304c13c2d8776f70e4c6c3f672a312a48a7d7c0d",
+        "git_blob": "24b8957c93f4042031fccfab8012b7dc30519fdd"
+      }
+    ],
+    "snapshot_sha256": "a10dba71f964613b2b5dbdeb89294629859d2f803bb75d0cdd84acd5925152b3",
+    "snapshot_hash_definition": "SHA256 of UTF-8 JSON serialization of exact_files with sorted keys and compact separators.",
+    "only_new_release": "2026-12-10-v01-aihw-animals",
+    "wave6_manifest_notice_equal_base": true,
+    "prior24_pipeline_inputs_equal_base": true,
+    "stages_unchanged": true,
+    "registered_releases_match_pipeline": 25,
+    "historical_registered_accessions": 29,
+    "milestone_ids_statuses_requires_unchanged": 62,
+    "git_diff_check": "passed",
+    "review_self_hash_exclusion": "This JSON and paired Markdown are not included in exact_files; their final hashes are delivered separately."
+  },
+  "control_component_receiving": {
+    "evidence": {
+      "path": "research/qualification/selected-qc-2026-12-10-control-components-aggregate.json",
+      "size_bytes": 3375,
+      "sha256": "ff5e996b0f7f825a692726498c9f58c53026dabba769ddf19219161c2a8bca4e",
+      "git_blob": "0dcddb2bf4d0c25a07349605ae1097c2b767688a"
+    },
+    "parent_qc_receipt_sha256": "717f2be14d6789434913969d270d8828fdaa3fa59a70650f258b93dfc28457d1",
+    "assays_exported": 40,
+    "canonical_control_rows_per_assay": 848,
+    "exact_screen_file_matches": 40,
+    "scalar_comparisons": 200,
+    "maximum_absolute_residual": 0,
+    "failed_assay_exports": 0,
+    "pre_R_launcher_setup_failures": 1,
+    "changed_thresholds_or_flags": false,
+    "new_adjudication_or_admission": false,
+    "scope_check": "Both appended dependency scope clauses and T01/T07 plan paragraphs match this public aggregate. Independent component-based assay decision remains separate and is not inferred from exact score reproduction."
+  },
+  "pr191_receiving": {
+    "evidence": {
+      "path": "research/qualification/pr191-main-receiving-2026-12-10.json",
+      "size_bytes": 7350,
+      "sha256": "f7e8164bed56cdee94ede8cac6bbbd9eaf9e3b5c5f2a6812a322e4e13c897a4c",
+      "git_blob": "95fa8105094ff90644e8a3ef2874f7b6fa3217a2"
+    },
+    "reviewer_context": "/root/design_review",
+    "exact_historical_main": "5fa02ad26c5cf0a172f87fcc11b60f732f7fcf0a",
+    "interpretation": "The retained actual independent receipt qualifies its stated historical cutoff only:23 registered inputs, reused output2 passed/164held/0failed and no new science. This agent read and bound the public receipt, not redownloaded its artifacts or relabelled it as be722 qualification."
+  }
+}

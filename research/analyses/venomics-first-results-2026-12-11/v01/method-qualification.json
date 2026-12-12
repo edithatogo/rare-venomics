@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "record_type": "V01_actual_consumer_method_qualification",
+  "date_local": "2026-12-11",
+  "timezone": "Australia/Brisbane",
+  "candidate_base": "7a4bf3c4948fe259fce5aae6e06c8542a70acc66",
+  "execution_mode": "Actual authored synthetic and malformed-input tests; independent exact-candidate review is a separate receipt",
+  "author": "/root/v01_results",
+  "files": [
+    {
+      "path": "scripts/venomics_v01_results.py",
+      "sha256": "944860b91f47516a9d41fd7d485fff81ea1b7426c5ffc0943c2a7019c64324e2"
+    },
+    {
+      "path": "scripts/tests/test_venomics_v01_results.py",
+      "sha256": "64d8c653cbd98b7de1edbccb3b44121d7d144397e382d149af3dd5b9ce14ed22"
+    },
+    {
+      "path": "research/analyses/venomics-first-results-2026-12-11/v01/n1.json",
+      "sha256": "f6069678daec2396e5d8259962fb798bf928c55118edd93c0770bb9673361b5e"
+    },
+    {
+      "path": "research/analyses/venomics-first-results-2026-12-11/v01/n1-searches.json",
+      "sha256": "4153f41b35a0dccc2ed5d7360e67f274010042fb9f43e51ce8d193c07fe5fb14"
+    },
+    {
+      "path": "research/qualification/venomics-designs-2026-12-11/v01/qualify.py",
+      "sha256": "0499c2887f090dee98ac91c241188840e8f7918d8eba872d25eaab043b2abaeb"
+    },
+    {
+      "path": "scripts/lysosomal_workbook_design.py",
+      "sha256": "8b293d18b1a255bb9094bdcafc12cea9081d16945188878d602a3a3db53ea283"
+    },
+    {
+      "path": "scripts/lysosomal_workbook_structure.py",
+      "sha256": "60ac73dc82996aa21ed2e9db371d116760d01cd2792170deddfcab4b43df63da"
+    },
+    {
+      "path": "research/releases/2026-12-11-v01-public-sources/manifest.json",
+      "sha256": "0405a864a5fd282011dbbc5d1f9bd3625bb1fcc20cd180d50d06d75405f8b29e"
+    },
+    {
+      "path": "research/releases/2026-12-10-v01-aihw-animals/aihw-animals-2021-22-aggregate-cells.csv",
+      "sha256": "65e5d6a91dd70324223b734247a98312a46554a348d69df8806a22be19a8b349"
+    },
+    {
+      "path": "research/analyses/venomics-first-results-2026-12-11/v01/README.md",
+      "sha256": "2864ccdd9a2595db54ac945716625ccc5ef8e87b73ef1e94f6b8818fe48ded0e"
+    }
+  ],
+  "runtime": {
+    "python": "3.15.2",
+    "ruff": "0.15.13",
+    "pyright": "1.1.414",
+    "coverage": "7.18.0",
+    "dependencies": "tools/hf-release/uv.lock"
+  },
+  "commands": [
+    {
+      "command": "tools/hf-release/.venv/bin/ruff check scripts/venomics_v01_results.py scripts/tests/test_venomics_v01_results.py",
+      "exit_code": 0
+    },
+    {
+      "command": "tools/hf-release/.venv/bin/pyright scripts/venomics_v01_results.py",
+      "exit_code": 0,
+      "result": {
+        "errors": 0,
+        "warnings": 0,
+        "information_messages": 0
+      }
+    },
+    {
+      "command": "PYTHONPATH=scripts tools/hf-release/.venv/bin/python -m coverage run --data-file=<private>/v01-results-coverage --source=venomics_v01_results --branch -m unittest discover -s scripts/tests -p test_venomics_v01_results.py -v",
+      "exit_code": 0,
+      "tests": 13
+    },
+    {
+      "command": "tools/hf-release/.venv/bin/python -m coverage report --data-file=<private>/v01-results-coverage",
+      "exit_code": 0,
+      "statements": 182,
+      "missed_statements": 1,
+      "branches": 80,
+      "partial_branches": 1,
+      "reported_percent": 99,
+      "uncovered": "Only module __main__ invocation; CLI main was invoked directly with invented inputs."
+    }
+  ],
+  "known_answer_fixture": {
+    "patients": "Four invented independent units, one admission each",
+    "first24h_categories": {
+      "0": 1,
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "unassessable": 2
+    },
+    "inpatient_categories": {
+      "0": 0,
+      "1": 3,
+      "2": 0,
+      "3": 1,
+      "unassessable": 0
+    },
+    "paired_evaluable": 2,
+    "paired_changes": {
+      "increased": 1,
+      "same": 1,
+      "decreased": 0
+    },
+    "time_controls": "Exactly24h excluded from first24h; exactly48h discharge included;49h follow-up and negative1h excluded.",
+    "invented_aggregate_partition": "Two parent-category cases plus three bee-allergy cases total five; child count of two excluded from sum; n.p. with trailing space and blank retained."
+  },
+  "attempted_falsification": [
+    "Opposite strict-threshold interpretation challenged at equality for all three markers.",
+    "Conservative closed censoring intervals challenged at, below and above each applicable threshold.",
+    "Missing and ambiguous values cannot become a definite negative through aggregation.",
+    "Reversed row/person order and an extra identical distinct sample leave all patient-level summaries unchanged; a discordant same-time result is retained.",
+    "Duplicate patient or sample/analyte keys and unresolved laboratory patient IDs are rejected.",
+    "Deliberately broken nested-window classification is rejected by positive-to-negative invariant.",
+    "Parent/child animal double-count and duplicated source cell are rejected.",
+    "Protocol, source-reader, original-source, manifest and AIHW byte changes are rejected before output.",
+    "Invented whole-consumer and CLI run demonstrate aggregate-only output and existing-output refusal."
+  ],
+  "strongest_alternative_explanation": "Clinical sampling and discharge govern observed changes in cumulative ascertainment. Source clock and curation uncertainty remain; numerical correctness cannot establish treatment effects, biological progression or independently diagnosed VICC.",
+  "scientific_outputs_executed": false,
+  "original_source_scripts_executed": false,
+  "private_patient_rows_exported": false,
+  "scope_limit": "Method qualification is for finite descriptive counts and published cells only. No extrapolative inference, causal effect or other clinical source admitted.",
+  "format_and_spelling": {
+    "markdown": {
+      "tool": "markdownlint-cli2 0.23.2 (markdownlint 0.41.1)",
+      "scope": "Only copied README.md in isolated Markdown-only directory, no repository JavaScript configuration",
+      "exit_code": 0,
+      "issues": 0
+    },
+    "spelling": {
+      "tool": "typos 1.36.2 with repository _typos.toml",
+      "scope": "V01 new analysis directory, actual consumer and tests",
+      "exit_code": 0
+    },
+    "retained_initial_finding": {
+      "kind": "spelling",
+      "observation": "The initial method receipt quoted the type checker grammatical plural for information; typos rejected that token.",
+      "repair": "The receipt now records zero errors, warnings and information messages as structured fields. No source, protocol, consumer or result changed."
+    }
+  }
+}

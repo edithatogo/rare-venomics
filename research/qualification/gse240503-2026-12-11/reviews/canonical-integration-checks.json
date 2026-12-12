@@ -1,0 +1,862 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/review_vit",
+  "base": "768335fe6474e935ce1ab3e185dafd4bc4c64a6f",
+  "candidate_kind": "working_tree_exact_file_snapshot",
+  "files": [
+    {
+      "path": "conductor/dependencies.json",
+      "bytes": 94011,
+      "sha256": "036885995518f50931f269813a94ab0e9401cd021017c97be0f0ef893d167d4b",
+      "base_sha256": "2f478486fbdd7b4f9cd7aff2091fecca84a8221a04bbf99567798032d9b60e9e"
+    },
+    {
+      "path": "conductor/tracks.md",
+      "bytes": 8060,
+      "sha256": "1a8c231445fc08100dcdb1665f1c9dac87816efa0e48c0d71d4fd51900663c4e",
+      "base_sha256": "cd8acdd8fc10a2954e9336ee0d2bd2abe7a3a00b7f16a1fd0d29b7e32e7c6bc2"
+    },
+    {
+      "path": "conductor/tracks/t06-toxin/index.md",
+      "bytes": 2530,
+      "sha256": "9f21357ec2f73f630ad6caead72b339d51f6ad79e3e62686b67c831b7fe60c81",
+      "base_sha256": "a6d02bdab3e75936b3faff01793a469f7f64868ebbdc40f2068f8ea74dcf05c3"
+    },
+    {
+      "path": "conductor/work-packages.json",
+      "bytes": 73392,
+      "sha256": "0b900e09cb98e2691ff9f2af525d71bab6c7ffc8bba1205ba329b01ca82ddc22",
+      "base_sha256": "e0af73a4bacca62b3f0e2b3a545da2cdd4f12b5b328dc69d363b901f157e2a73"
+    },
+    {
+      "path": "research/experiments/pipeline.json",
+      "bytes": 31196,
+      "sha256": "148be242337221ca6135810b4d416e20243a8ad821f4994c62a4ad15000190d5",
+      "base_sha256": "a72631dd8870214b4a58b7534f7f82e6aedfbc5c2b8311afc4c086fa690f2f1e"
+    }
+  ],
+  "milestone_count": 71,
+  "milestone_ids_unchanged": true,
+  "milestone_changes": [
+    {
+      "id": "T09.hf_publication",
+      "changes": {
+        "scope": {
+          "before": "Registered source preservation and engineering outputs received through main 5c06148becc0e27fd0c9b197b2c9d9045afef865 and publication 47926345010: all 16 declared input releases verified at their immutable revisions, including 26 additional original/reference payloads (32,569,524 bytes) and five fresh catalogue tables (2,191,208 bytes). Output a01119a876ea86f4158726eabb7b85abea93fc13 contains 20 verified objects, 2 passed engineering/reference cells, 164 held scientific cells and 0 failed. The original 23/24 failed source attempt remains retained; later exact skin recovery and final all 16 publication are verified. The unchanged catalogue adapter actually consumes the December snapshot. Bounded preservation archive: conductor/archive/t09_ready_source_preservation_20261208/index.md. Current-use institutional confirmation is received; full 29-accession original-file acquisition, scientific admission and N1 remain open. Original T09 acceptance completed 8 December: actual scheduled run 47999648850, scoped estate publication 48007317108, independently verified registry 2747e50cdb910bd8d4b22e0eaba1426cfd51e0e5 and receiving Strict CI 48006740635. Current receipt research/qualification/t09-estate-schedule-2026-12-08.json supersedes the earlier estate/schedule hold. Original track archived conductor/archive/t09_hf_medallion_20261122/index.md. Scientific production is not admitted. The previously received registered inventory was 22 inputs, independently inspected in actual publisher run 48307129016 / artifact 16285498908 (33939 bytes, SHA-256 97e189d4131fa75b854adafe5aedd25a408e69345aa79ef7d1853ba778340c59). Source dbb85da7dc597812ff1b22da594122394c9297d5 and plan 59479272fabbb521a71b5e76532392135d916e7de71f74e221bec3e735a49257 bind 22 remote_verified releases: 18 already_published_verified and four immutable reused releases, including all four methylation waves and 2026-12-09-native-method-diagnostics. The existing output is reused at HF 7e2d3cd8cd7f6cf069b9709a49572b6bb64f6fe7 with two passed engineering/reference cells, 164 held scientific cells and zero failed. Receipt: research/qualification/acquisition-admission-reconciliation-2026-12-10.json. Full dataset acquisition and scientific admission remain incomplete. The subsequent Wave5 increment is received at research/qualification/methylation-originals-wave5-receiving-2026-12-10.json: protected main fe7873cb8fd719603496b26f3543a576d923030c passed 44/44 Strict checks; publisher run 48470172571 verified all 23 then-registered inputs, including the newly published 4,478,484,480-byte GSE269416 original and all five release objects at HF d7e1909f6b3c274844876ce2325a91e85a62828e. The engineering output retains two passed, 164 held and zero failed cells, without scientific admission. The Wave6 GSE132181 original is now actually published and independently received at research/qualification/pr192-wave6-main-receiving-2026-12-10.json: protected main be722d5e4e6ead79a0169af1bccd9f1f9e9de180, Strict 48476135629, publisher 48476135659, immutable HF 53d72b8aff5ebf4cb7a3e1b278d4120f304e56a8. All 24 then-registered inputs were verified, including the 5,923,256,320-byte original archive; the engineering output remains two passed, 164 held and zero failed cells. The AIHW table-only release completed protected publication and immutable receiving under PR194. The subsequent PR200 publisher 48485588281 completed successfully on exact main 2774763f569f4fcfb0026cac12739c381834b149. Its actual inventory has 29 registered releases, 204 declared objects and 232 inventory remote-object records. Four new releases preserve 14 original files totalling 20,842,755,452 bytes, with 27 publication objects including generated manifests/provenance and complete verified-source cache cleanup. See research/qualification/pr200-main-publication-independent-receiving-2026-12-10.json for exact immutable identities, methods and bounded independent readback. The engineering output remains 2 passed, 164 held and 0 failed with execution_status partial; no scientific admission or effects follow. Release counts are not the 29 core accession denominator, and selected originals are not every source file. The original 29 dataset identities remain the inventory denominator. Owner-confirmed research use does not automatically clear public redistribution or scientific admission.",
+          "after": "Registered source preservation and engineering outputs received through main 5c06148becc0e27fd0c9b197b2c9d9045afef865 and publication 47926345010: all 16 declared input releases verified at their immutable revisions, including 26 additional original/reference payloads (32,569,524 bytes) and five fresh catalogue tables (2,191,208 bytes). Output a01119a876ea86f4158726eabb7b85abea93fc13 contains 20 verified objects, 2 passed engineering/reference cells, 164 held scientific cells and 0 failed. The original 23/24 failed source attempt remains retained; later exact skin recovery and final all 16 publication are verified. The unchanged catalogue adapter actually consumes the December snapshot. Bounded preservation archive: conductor/archive/t09_ready_source_preservation_20261208/index.md. Current-use institutional confirmation is received; full 29-accession original-file acquisition, scientific admission and N1 remain open. Original T09 acceptance completed 8 December: actual scheduled run 47999648850, scoped estate publication 48007317108, independently verified registry 2747e50cdb910bd8d4b22e0eaba1426cfd51e0e5 and receiving Strict CI 48006740635. Current receipt research/qualification/t09-estate-schedule-2026-12-08.json supersedes the earlier estate/schedule hold. Original track archived conductor/archive/t09_hf_medallion_20261122/index.md. Scientific production is not admitted. The previously received registered inventory was 22 inputs, independently inspected in actual publisher run 48307129016 / artifact 16285498908 (33939 bytes, SHA-256 97e189d4131fa75b854adafe5aedd25a408e69345aa79ef7d1853ba778340c59). Source dbb85da7dc597812ff1b22da594122394c9297d5 and plan 59479272fabbb521a71b5e76532392135d916e7de71f74e221bec3e735a49257 bind 22 remote_verified releases: 18 already_published_verified and four immutable reused releases, including all four methylation waves and 2026-12-09-native-method-diagnostics. The existing output is reused at HF 7e2d3cd8cd7f6cf069b9709a49572b6bb64f6fe7 with two passed engineering/reference cells, 164 held scientific cells and zero failed. Receipt: research/qualification/acquisition-admission-reconciliation-2026-12-10.json. Full dataset acquisition and scientific admission remain incomplete. The subsequent Wave5 increment is received at research/qualification/methylation-originals-wave5-receiving-2026-12-10.json: protected main fe7873cb8fd719603496b26f3543a576d923030c passed 44/44 Strict checks; publisher run 48470172571 verified all 23 then-registered inputs, including the newly published 4,478,484,480-byte GSE269416 original and all five release objects at HF d7e1909f6b3c274844876ce2325a91e85a62828e. The engineering output retains two passed, 164 held and zero failed cells, without scientific admission. The Wave6 GSE132181 original is now actually published and independently received at research/qualification/pr192-wave6-main-receiving-2026-12-10.json: protected main be722d5e4e6ead79a0169af1bccd9f1f9e9de180, Strict 48476135629, publisher 48476135659, immutable HF 53d72b8aff5ebf4cb7a3e1b278d4120f304e56a8. All 24 then-registered inputs were verified, including the 5,923,256,320-byte original archive; the engineering output remains two passed, 164 held and zero failed cells. The AIHW table-only release completed protected publication and immutable receiving under PR194. The subsequent PR200 publisher 48485588281 completed successfully on exact main 2774763f569f4fcfb0026cac12739c381834b149. Its actual inventory has 29 registered releases, 204 declared objects and 232 inventory remote-object records. Four new releases preserve 14 original files totalling 20,842,755,452 bytes, with 27 publication objects including generated manifests/provenance and complete verified-source cache cleanup. See research/qualification/pr200-main-publication-independent-receiving-2026-12-10.json for exact immutable identities, methods and bounded independent readback. The engineering output remains 2 passed, 164 held and 0 failed with execution_status partial; no scientific admission or effects follow. Release counts are not the 29 core accession denominator, and selected originals are not every source file. The original 29 dataset identities remain the inventory denominator. Owner-confirmed research use does not automatically clear public redistribution or scientific admission. PR217 source/consumer receiving is complete at 768335fe6474e935ce1ab3e185dafd4bc4c64a6f, but curation publication run 48780946123 failed on two attempts before a new Hub commit; the second acquired nine files and 87,187,439 bytes. Historical failures are retained. The bounded source-download retry and new VIT results/early-VIT source releases require their own protected-main publication and immutable receiving; this does not reopen or mislabel the completed historical T09 scope."
+        }
+      }
+    },
+    {
+      "id": "T06.toxicology_sources",
+      "changes": {
+        "scope": {
+          "before": "Issue #117: assess all sources in conductor/tracks/t06-toxin/reference-resources.md, including wider ClinPGx ecosystem, CTD, T3DB, Tox-Prot, VenomZone, ConoServer, ArachnoServer, VenomsBase, IUPHAR, ClinVar, gnomAD and Open TG-GATEs. T08 source conventions, V01/V02/T01 ownership, source-specific clinical/reference-only dispositions; CPIC history source verified and release plan received (#120); actual CPIC history Hub transfer verified at f0b716ea13225c37622028a948359acaba2f9bfc by hosted run 47860380862; earlier token denial is historical, other per-source dispositions remain open; no toxin molecular data integration or clinical admission. Unavailable or held sources do not block unrelated qualified consumers. Follow-on source curation at research/qualification/venomics-curation-2026-12-11/t06/ qualifies the GSE248215 mouse probe/measurement export, GSE334138 library provenance and GSE92866 raw-array scan metadata. Unknown mouse control loss/RCC-normalizer-cartridge structure, unlinked mouse-to-library units and remaining processing/calendar/composition variables stay source-specific holds. The separate paired allergy benchmark has its own admission/results milestones.",
+          "after": "Issue #117: assess all sources in conductor/tracks/t06-toxin/reference-resources.md, including wider ClinPGx ecosystem, CTD, T3DB, Tox-Prot, VenomZone, ConoServer, ArachnoServer, VenomsBase, IUPHAR, ClinVar, gnomAD and Open TG-GATEs. T08 source conventions, V01/V02/T01 ownership, source-specific clinical/reference-only dispositions; CPIC history source verified and release plan received (#120); actual CPIC history Hub transfer verified at f0b716ea13225c37622028a948359acaba2f9bfc by hosted run 47860380862; earlier token denial is historical, other per-source dispositions remain open; no toxin molecular data integration or clinical admission. Unavailable or held sources do not block unrelated qualified consumers. Follow-on source curation at research/qualification/venomics-curation-2026-12-11/t06/ qualifies the GSE248215 mouse probe/measurement export, GSE334138 library provenance and GSE92866 raw-array scan metadata. Unknown mouse control loss/RCC-normalizer-cartridge structure, unlinked mouse-to-library units and remaining processing/calendar/composition variables stay source-specific holds. The separate paired allergy benchmark has its own admission/results milestones. Separate GSE240503/PRJNA1003930 source intake at research/qualification/gse240503-2026-12-11/ preserves the original processed sorted-Th2 workbook, CC BY article and original Zenodo code archive, with scientific GEO projections. All 18,763 features by 187 assays and 38 source-labelled people are qualified. Group-dependent visit codes, transformed continuous measurements, incomplete export/weight provenance and full batch/missingness limits remain explicit. Archived source code is inspected as text only; no new model, effects or cross-study participant linkage is admitted."
+        }
+      }
+    },
+    {
+      "id": "T06.allergy_response_results",
+      "changes": {
+        "status": {
+          "before": "planned",
+          "after": "complete"
+        },
+        "scope": {
+          "before": "Execute only the frozen eleven-person prior-to12month author-RMA descriptive contrast; retain complete feature/LOO/zero/null families and N2. No real effects executed in source-curation preparation; only synthetic qualification permitted before exact-source admission.",
+          "after": "The frozen GSE92866 eleven-person prior-to-12-month author-RMA descriptive contrast actually executed successfully on received main 768335fe6474e935ce1ab3e185dafd4bc4c64a6f in run 48780946213. All 18,487 features, zero exclusions, complete person-range and leave-one-person-out families are independently reproduced from original arithmetic. N2 accepts a supporting reproducibility/person-sensitivity benchmark only; full output, source/code/Strict/artifact identities and independent reviews are bound in research/releases/2026-12-11-venomics-vit-results/N2.json. No population/causal/clinical/germline inference, retrospective feature selection or refreeze. Result publication and source-curation publication retain separate actual receiving evidence."
+        }
+      }
+    }
+  ],
+  "status_changes": [
+    {
+      "id": "T06.allergy_response_results",
+      "before": "planned",
+      "after": "complete"
+    }
+  ],
+  "all_prerequisites_unchanged": true,
+  "non_milestone_dependency_fields_unchanged": true,
+  "T09_historical_scope_is_preserved_prefix": true,
+  "prior_input_entries_all_unchanged": true,
+  "new_registry_entries": [
+    {
+      "id": "2026-12-11-venomics-vit-results",
+      "manifest": "research/releases/2026-12-11-venomics-vit-results/manifest.json",
+      "manifest_sha256": "2034f2024e2bebc915c9de1cdd439e8637883618cf5203d41b0b9c5969d25f2b",
+      "owner_milestone": "T06.allergy_response_results",
+      "consumer_stages": [],
+      "mode": "publish",
+      "observed_manifest_sha256": "2034f2024e2bebc915c9de1cdd439e8637883618cf5203d41b0b9c5969d25f2b",
+      "manifest_pin_matches": true
+    },
+    {
+      "id": "2026-12-11-t06-early-vit-originals",
+      "manifest": "research/releases/2026-12-11-t06-early-vit-originals/manifest.json",
+      "manifest_sha256": "16646f0ae838308c74d6675135ee8ca2763ded3dc16f88ab2f7ed3311532974a",
+      "owner_milestone": "T06.toxicology_sources",
+      "consumer_stages": [],
+      "mode": "publish",
+      "observed_manifest_sha256": "16646f0ae838308c74d6675135ee8ca2763ded3dc16f88ab2f7ed3311532974a",
+      "manifest_pin_matches": true
+    }
+  ],
+  "pipeline_non_registry_fields_unchanged": true,
+  "work_package_changed_ids": [
+    "WP-VENOMICS-CURATION-02"
+  ],
+  "work_package_non_target_unchanged": true,
+  "work_package_evidence_preserved": true,
+  "new_source_admission_false": true,
+  "new_source_effects_false": true,
+  "protected_science_and_release_files": [
+    {
+      "path": "research/analyses/venomics-first-results-2026-12-11/README.md",
+      "bytes": 4287,
+      "sha256": "e876613cfb642e3e0051be6bb46a49e595cae921eb5fe810ccdc831f82864c0f",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-first-results-2026-12-11/bothrops/README.md",
+      "bytes": 4676,
+      "sha256": "02a7e1b9fc0a54d139dd40e3c3ad8397759d6419f3759233803aea293dec8524",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-first-results-2026-12-11/bothrops/method-qualification.json",
+      "bytes": 12952,
+      "sha256": "6dfe077c7651fc5a80f2a176990f122522dc1f671b13a3d1fb7139253086427a",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-first-results-2026-12-11/bothrops/n1-europepmc.json",
+      "bytes": 25836,
+      "sha256": "516d8650f8a67eda52154ffd23a384b6be7375a70a5618b86a2d2b932ebac1f0",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-first-results-2026-12-11/bothrops/n1-searches.json",
+      "bytes": 7696,
+      "sha256": "ee0a69ed46778a96cf210b02a7d16237b7d890c6358b05a32e456f2bf2c57b0b",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-first-results-2026-12-11/bothrops/n1.json",
+      "bytes": 11526,
+      "sha256": "8bf12cbd7c9688e36265337c13512e5353656d990a3f333ac83330f5e9363cfc",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-first-results-2026-12-11/bothrops/review-v01.json",
+      "bytes": 9809,
+      "sha256": "fa34a3269eacb344f32ca5aff60491ab88ba7ac39f5bb446db8c21bebbf1573e",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-first-results-2026-12-11/freeze.json",
+      "bytes": 6148,
+      "sha256": "0e27a53c9466e114618d4c80fed246c1d04dec0ac771f14a15e20812bcf3f98a",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-first-results-2026-12-11/integration.json",
+      "bytes": 5692,
+      "sha256": "6723235a43bc3add2b6619bb305ba28e20438fd7ffa6b58cff3ccfb5d0ef84ee",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-first-results-2026-12-11/receiving-and-ownership.json",
+      "bytes": 3944,
+      "sha256": "cd9a9bb0aef89046ff78724a8597b9769675d0177a7fac8d1da683cc96ef2ef9",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-first-results-2026-12-11/reviews/integration-pre-execution.json",
+      "bytes": 1864,
+      "sha256": "71f912be108238e2b44679ed32fd99a5f6705ea550fc4bdcd33f326e6e09cf58",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-first-results-2026-12-11/reviews/result-release-independent.json",
+      "bytes": 10662,
+      "sha256": "6eb315b324b7ba1ac806acee6a842ba5289a4e9ca6bc76edad825754f103cacd",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-first-results-2026-12-11/reviews/t06-pre-execution.json",
+      "bytes": 5261,
+      "sha256": "e7d388b05243d9485a1b8884b8da9ed68f0baf6c85e4c1a3ceb3ebd124a85d25",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-first-results-2026-12-11/t06/README.md",
+      "bytes": 5096,
+      "sha256": "0ac29f5c046d31cc2afcef89416b2d2c0c3b49b8ca7557f8c54f23d7619871cc",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-first-results-2026-12-11/t06/method-qualification.json",
+      "bytes": 6206,
+      "sha256": "00db6d1f4c2d4092e9de0c245c6fc91bdf8f420a53d384bbe323525a01327a88",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-first-results-2026-12-11/t06/n1-searches.json",
+      "bytes": 7959,
+      "sha256": "156084c3ab10546ece47fa6175f6e6e1407504366b019e87fcc08bf0f5713db5",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-first-results-2026-12-11/t06/n1.json",
+      "bytes": 10357,
+      "sha256": "3e9a8ddddecb6c5ea1a2394c94afc9d09d2d2e90f3ca7acd3971058dddcb4baf",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-first-results-2026-12-11/t06/review-execution.json",
+      "bytes": 10700,
+      "sha256": "e165be39e394c6c80e0e3a3761dc9252e5f04974c7d5b7847df5e270a5955392",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-first-results-2026-12-11/v01/README.md",
+      "bytes": 4886,
+      "sha256": "2864ccdd9a2595db54ac945716625ccc5ef8e87b73ef1e94f6b8818fe48ded0e",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-first-results-2026-12-11/v01/method-qualification.json",
+      "bytes": 6531,
+      "sha256": "fa8ebc1aebfefe8c67869ac3c28f5904c3d9ac0e81922a32ec68ee3e32bc19f6",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-first-results-2026-12-11/v01/n1-searches.json",
+      "bytes": 7732,
+      "sha256": "4153f41b35a0dccc2ed5d7360e67f274010042fb9f43e51ce8d193c07fe5fb14",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-first-results-2026-12-11/v01/n1.json",
+      "bytes": 11707,
+      "sha256": "f6069678daec2396e5d8259962fb798bf928c55118edd93c0770bb9673361b5e",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-first-results-2026-12-11/v01/review-bothrops-search-amendment.json",
+      "bytes": 5927,
+      "sha256": "cfd2647381814332b7ffd4ef3762f851c06fa9a0dbeb836a82c1b221d29169c5",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-first-results-2026-12-11/v01/review-bothrops.json",
+      "bytes": 10670,
+      "sha256": "07276d2dbcfd685a6e27c9a50c96ad471a13f2d6ad90af9fd23a3e5fa53d0f13",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-first-results-2026-12-11/verification-after.json",
+      "bytes": 19759,
+      "sha256": "44ec681f0e2c885d5ac1b5623cf668c50730c686828f9e36fa6cd1faf471f651",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-first-results-2026-12-11/verification-baseline.json",
+      "bytes": 19199,
+      "sha256": "f6da2260099ad9adbd8d6f6781c0fd2d7a55235b3f8de275ca6697c1d49e3a85",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-vit-pilot-2026-12-11/README.md",
+      "bytes": 4819,
+      "sha256": "f443359d94d3a3ea4d9ad0a07ca1704b443c9ab3d8bb5dde2fa60c65380d5617",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-vit-pilot-2026-12-11/freeze.json",
+      "bytes": 5636,
+      "sha256": "24b6b45d3a0c50900d7d7f538e2466d37ce5129664a3458d262bdedf61f4c016",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-vit-pilot-2026-12-11/reviews/execution-independent-checks.json",
+      "bytes": 2217,
+      "sha256": "2c614ea64594cd8e4354c6fddc0abffca88db9b14f7b044f89a9b2294a959b0a",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-vit-pilot-2026-12-11/reviews/execution-review.json",
+      "bytes": 13132,
+      "sha256": "ae25b694697029a45b9aaa75071e59fbff9fa95ddaa24b4a6a98ae11927bfbd8",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-vit-pilot-2026-12-11/reviews/execution-review.md",
+      "bytes": 4617,
+      "sha256": "03118adfa22814103b06533dac2b0a43603743ef6df2ca202d156c5355bfbfea",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-vit-pilot-2026-12-11/reviews/independent-design.json",
+      "bytes": 1460,
+      "sha256": "3278712a727609ad0440f1dee6a2be5b03532157fc282ce39497627e47a6025b",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-vit-pilot-2026-12-11/reviews/independent-synthetic-oracle.json",
+      "bytes": 1029,
+      "sha256": "78bbc00f6eeb0bccd72e9d830706c6301c3ade28f11457ed63f3cc2c12acfb38",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-vit-pilot-2026-12-11/reviews/scientific-review-v1.json",
+      "bytes": 19094,
+      "sha256": "a96a07a2c0a9f4c22c66a005678b61a3155b6948d81af6f1281a97ba514c6edb",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-vit-pilot-2026-12-11/reviews/scientific-review-v1.md",
+      "bytes": 2494,
+      "sha256": "766f6135eb327dc93f4a2764270276cc23a985c96459e62b4f970b314ce0f8d6",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-vit-pilot-2026-12-11/reviews/scientific-review.json",
+      "bytes": 21056,
+      "sha256": "817138b379d27f703a27bc78fc7b14c7b0c6c6c6a106fad5526066ec0027ad82",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-vit-pilot-2026-12-11/reviews/scientific-review.md",
+      "bytes": 4498,
+      "sha256": "fcded9d75af99fa0401374f7e84e3866c244ba4e6220993cdbcb4aef3693613d",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-vit-pilot-2026-12-11/t06/method-qualification.json",
+      "bytes": 6954,
+      "sha256": "3746aa98efad1d5f2ea8b0b8e5b4dd5961e97fae7e290d253d376d8e0b41ef5d",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-vit-pilot-2026-12-11/t06/n0.json",
+      "bytes": 1857,
+      "sha256": "7e55a34144b5f308c5e7bb428cc06618b765b1e1c689cf0aa347910f7f8e4313",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-vit-pilot-2026-12-11/t06/n1-searches.json",
+      "bytes": 31413,
+      "sha256": "c841be8d285c6bbbf6f367a729bc82bbd937d86c222a596e2a27359baf050559",
+      "equals_base": true
+    },
+    {
+      "path": "research/analyses/venomics-vit-pilot-2026-12-11/t06/n1.json",
+      "bytes": 11576,
+      "sha256": "d4fc5acc031f62c3a8b6831634b70db156bc9ea3e1f1085e741d472f3af95d0a",
+      "equals_base": true
+    },
+    {
+      "path": "research/releases/2026-12-11-venomics-first-results/N2.json",
+      "bytes": 8676,
+      "sha256": "2d51cbcaaafe30c659873eff5fcabff9bc1841b0d34bb0516f366c3ef2306182",
+      "equals_base": true
+    },
+    {
+      "path": "research/releases/2026-12-11-venomics-first-results/N2.md",
+      "bytes": 19570,
+      "sha256": "73a0af9bb54451fbb6e415de488af2d3bc525ac91952f9507a2d1ad8445df2ea",
+      "equals_base": true
+    },
+    {
+      "path": "research/releases/2026-12-11-venomics-first-results/NOTICE.md",
+      "bytes": 5938,
+      "sha256": "1868b8ffd26ed6ee4f9038f52a168b2660fb0b88b4af48667d43bb6f3a1b6557",
+      "equals_base": true
+    },
+    {
+      "path": "research/releases/2026-12-11-venomics-first-results/dataset-card.md",
+      "bytes": 12878,
+      "sha256": "b9ddadbeb99e2714c8c18ab24e40928de554dc943b74afd88ea7780a6b44aad7",
+      "equals_base": true
+    },
+    {
+      "path": "research/releases/2026-12-11-venomics-first-results/execution.json",
+      "bytes": 7866,
+      "sha256": "56e20128bfddb78c4b8424d409af80f65461e7b83028fe3a530072afc52752c8",
+      "equals_base": true
+    },
+    {
+      "path": "research/releases/2026-12-11-venomics-first-results/figures/plot.py",
+      "bytes": 10711,
+      "sha256": "352629bee7726876f31be4972ba69e8c69eea723919c4d1c60f3f2e2fa7ab2a4",
+      "equals_base": true
+    },
+    {
+      "path": "research/releases/2026-12-11-venomics-first-results/figures/provenance.json",
+      "bytes": 1388,
+      "sha256": "112e4279195d4739439603de6e991e8206b9d33fc72856f37700d7faa94c6f6e",
+      "equals_base": true
+    },
+    {
+      "path": "research/releases/2026-12-11-venomics-first-results/figures/summary.png",
+      "bytes": 516076,
+      "sha256": "3a1930e5aefa328626580df5e1288990a3d9a0a9654285e98a0395393a57a0a0",
+      "equals_base": true
+    },
+    {
+      "path": "research/releases/2026-12-11-venomics-first-results/figures/summary.svg",
+      "bytes": 83608,
+      "sha256": "ce39b652e205c32fd22bcaaca5b460b45a6edcfa5d62c05d303c9a7661ae1ef7",
+      "equals_base": true
+    },
+    {
+      "path": "research/releases/2026-12-11-venomics-first-results/figures/visual-review.json",
+      "bytes": 2285,
+      "sha256": "8a30d633fc95f844dd8f9870de04f3766d5e52b9159352fe77036389c65b9623",
+      "equals_base": true
+    },
+    {
+      "path": "research/releases/2026-12-11-venomics-first-results/manifest.json",
+      "bytes": 13419,
+      "sha256": "6fd1a0825985e16a644ab398bc7fbd113925d84df48ea23b9157582fd390679d",
+      "equals_base": true
+    },
+    {
+      "path": "research/releases/2026-12-11-venomics-first-results/packaging.json",
+      "bytes": 1553,
+      "sha256": "d2e80dcbfcdb5fafb2a53ef672db54e73d6ac43de06474ce5de2952a882227c8",
+      "equals_base": true
+    },
+    {
+      "path": "research/releases/2026-12-11-venomics-first-results/payloads/bothrops/results.json",
+      "bytes": 40371,
+      "sha256": "33d7aebf0033b94e9e4ed577907ad87da99b390a9fdac9ee7061da0081c3f7b1",
+      "equals_base": true
+    },
+    {
+      "path": "research/releases/2026-12-11-venomics-first-results/payloads/t06/excluded-features.csv.gz",
+      "bytes": 295654,
+      "sha256": "46dcf0eecd44be6cb5c07e66701dc9eb3ff22594a9a0bf37c6f1ac9fffad4235",
+      "equals_base": true
+    },
+    {
+      "path": "research/releases/2026-12-11-venomics-first-results/payloads/t06/feature-response.csv.gz",
+      "bytes": 5134805,
+      "sha256": "3a31b65046c13329acf2048d69cc3d69c5ae7ae0ffc32f35a2f74287f532dfdf",
+      "equals_base": true
+    },
+    {
+      "path": "research/releases/2026-12-11-venomics-first-results/payloads/t06/receipt.json",
+      "bytes": 6602,
+      "sha256": "6e5188c0f711b57498333e1d034990e0c71e3685c8cc94a9132ec4d3c52ad9f6",
+      "equals_base": true
+    },
+    {
+      "path": "research/releases/2026-12-11-venomics-first-results/payloads/v01/results.json",
+      "bytes": 25453,
+      "sha256": "9015d19bc0749ce5db4a02915fe3973ea16d481e4c46ae6b7304f58b49d6b4ec",
+      "equals_base": true
+    },
+    {
+      "path": "research/releases/2026-12-11-venomics-first-results/reviews/execution-source-receiving.json",
+      "bytes": 11962,
+      "sha256": "509019bb1e9d945115fbb0736d4e85b6630d5754aca6f52edba7e73de723f237",
+      "equals_base": true
+    },
+    {
+      "path": "research/releases/2026-12-11-venomics-first-results/reviews/n2-bothrops.json",
+      "bytes": 28051,
+      "sha256": "f8f69a93f82a44c598a888f077d248ce0e45ea9350af0fceacc3c8594e363586",
+      "equals_base": true
+    },
+    {
+      "path": "research/releases/2026-12-11-venomics-first-results/reviews/n2-t06-searches.json",
+      "bytes": 4095,
+      "sha256": "c6fb092f61b910a3721a45bbf248c738e101ba6ce0f3197aba48f7b84f65e76b",
+      "equals_base": true
+    },
+    {
+      "path": "research/releases/2026-12-11-venomics-first-results/reviews/n2-t06.json",
+      "bytes": 12238,
+      "sha256": "19c49a8136e979ce424cc49d4bb59b84dd4a17ab2a40c71e01da2da66bdda138",
+      "equals_base": true
+    },
+    {
+      "path": "research/releases/2026-12-11-venomics-first-results/reviews/n2-v01.json",
+      "bytes": 14975,
+      "sha256": "115be7cb69f1f35d457a7c3c62de92144efbe595a1393036e9644554df909d75",
+      "equals_base": true
+    },
+    {
+      "path": "research/releases/2026-12-11-venomics-first-results/reviews/t06-independent.json",
+      "bytes": 6700,
+      "sha256": "5830bdde08d5f23ad9d26682c77880c8b88b7bedce4697eda8b0ce10e49b9a87",
+      "equals_base": true
+    },
+    {
+      "path": "research/releases/2026-12-11-venomics-first-results/strict-gate.json",
+      "bytes": 235,
+      "sha256": "f04e14d86c5f19511f1025d2cb5e0ab773080a6a6aabc07982fc93692480637e",
+      "equals_base": true
+    },
+    {
+      "path": "research/releases/2026-12-11-venomics-curation/NOTICE.md",
+      "bytes": 7745,
+      "sha256": "4a0c8f83a6bc609514128891eefbd449879e589bbb05aa0ffe9eac1499d94d78",
+      "equals_base": true
+    },
+    {
+      "path": "research/releases/2026-12-11-venomics-curation/dataset-card.md",
+      "bytes": 15378,
+      "sha256": "18b00bc27a0aecb73c39e2cdcaff2d6d21b29a20eb88c8fbf1e7de7f8e6839ee",
+      "equals_base": true
+    },
+    {
+      "path": "research/releases/2026-12-11-venomics-curation/manifest.json",
+      "bytes": 131888,
+      "sha256": "14b337ebf4e2e3c37154d72543a2135805eccc051a8efe6c0d5c662e7d52fbb9",
+      "equals_base": true
+    },
+    {
+      "path": "research/releases/2026-12-11-venomics-curation/packaging.json",
+      "bytes": 1348,
+      "sha256": "0c13b941ca569c81302acd517b7a878a29f66dc2f2975ee538984ff5719566f1",
+      "equals_base": true
+    }
+  ],
+  "all_protected_files_unchanged": true,
+  "relative_links": [
+    {
+      "origin": "conductor/tracks.md",
+      "link": "dependencies.json",
+      "exists": true,
+      "within_repo": true
+    },
+    {
+      "origin": "conductor/tracks.md",
+      "link": "work-packages.json",
+      "exists": true,
+      "within_repo": true
+    },
+    {
+      "origin": "conductor/tracks.md",
+      "link": "workflow.md",
+      "exists": true,
+      "within_repo": true
+    },
+    {
+      "origin": "conductor/tracks.md",
+      "link": "index.md",
+      "exists": true,
+      "within_repo": true
+    },
+    {
+      "origin": "conductor/tracks.md",
+      "link": "policy/history/tracks-before-work-packages-20261210.txt",
+      "exists": true,
+      "within_repo": true
+    },
+    {
+      "origin": "conductor/tracks/t06-toxin/index.md",
+      "link": "spec.md",
+      "exists": true,
+      "within_repo": true
+    },
+    {
+      "origin": "conductor/tracks/t06-toxin/index.md",
+      "link": "plan.md",
+      "exists": true,
+      "within_repo": true
+    },
+    {
+      "origin": "conductor/tracks/t06-toxin/index.md",
+      "link": "n0.md",
+      "exists": true,
+      "within_repo": true
+    },
+    {
+      "origin": "conductor/tracks/t06-toxin/index.md",
+      "link": "n1.md",
+      "exists": true,
+      "within_repo": true
+    },
+    {
+      "origin": "conductor/tracks/t06-toxin/index.md",
+      "link": "../../tracks.md",
+      "exists": true,
+      "within_repo": true
+    },
+    {
+      "origin": "conductor/tracks/t06-toxin/index.md",
+      "link": "../../../research/releases/2026-12-11-venomics-first-results/N2.md",
+      "exists": true,
+      "within_repo": true
+    },
+    {
+      "origin": "conductor/tracks/t06-toxin/index.md",
+      "link": "../../../research/qualification/venomics-source-expansion-2026-12-11/README.md",
+      "exists": true,
+      "within_repo": true
+    },
+    {
+      "origin": "conductor/tracks/t06-toxin/index.md",
+      "link": "../../../research/analyses/venomics-vit-pilot-2026-12-11/t06/n1.json",
+      "exists": true,
+      "within_repo": true
+    },
+    {
+      "origin": "conductor/tracks/t06-toxin/index.md",
+      "link": "../../../research/releases/2026-12-11-venomics-vit-results/N2.md",
+      "exists": true,
+      "within_repo": true
+    },
+    {
+      "origin": "conductor/tracks/t06-toxin/index.md",
+      "link": "../../../research/releases/2026-12-11-t06-early-vit-originals/dataset-card.md",
+      "exists": true,
+      "within_repo": true
+    },
+    {
+      "origin": "conductor/tracks/t06-toxin/index.md",
+      "link": "../../../research/qualification/venomics-curation-2026-12-11/README.md",
+      "exists": true,
+      "within_repo": true
+    }
+  ],
+  "all_relative_links_valid": true,
+  "objective_has_unproven_transient_wording": false,
+  "snapshot_phase": "final_post_wording_repair_and_additive_evidence",
+  "preserved_parent_statuses": {
+    "T06.results": "conditional",
+    "T06.pgx_reference": "in_progress",
+    "T06.toxicology_sources": "in_progress",
+    "T06.pgx_benchmark": "conditional",
+    "T06.clinical_susceptibility_feasibility": "conditional",
+    "V01.source_metadata": "in_progress",
+    "V01.event_source_bytes": "blocked_external",
+    "V01.extraction_method": "conditional",
+    "T09.hf_publication": "complete",
+    "T09.metadata_publication": "complete",
+    "T09.raw_mirror": "complete"
+  },
+  "work_package_status": {
+    "before": "review",
+    "after": "active",
+    "publication_receiving_complete_claimed": false
+  },
+  "work_package_evidence": [
+    {
+      "kind": "receiving",
+      "path": "research/qualification/venomics-curation-2026-12-11/previous-results-receiving.json",
+      "sha256": "f3739930855acd3bf5216813d223ea9e6b1528902ae3ad0d60c3d1ea9a32df1e",
+      "source_sha": "9a2fdc8c91ea3e9e141748a4011129e5a47a37ea",
+      "observed_bytes": 2892,
+      "observed_sha256": "f3739930855acd3bf5216813d223ea9e6b1528902ae3ad0d60c3d1ea9a32df1e",
+      "matches": true,
+      "new_in_this_candidate": false
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/venomics-curation-2026-12-11/reviews/source-release-review.json",
+      "sha256": "03d328277c00fccc8d8d6e919e6c823cb28b369ce79572f97afbb46b0978d57e",
+      "observed_bytes": 20101,
+      "observed_sha256": "03d328277c00fccc8d8d6e919e6c823cb28b369ce79572f97afbb46b0978d57e",
+      "matches": true,
+      "new_in_this_candidate": false
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/analyses/venomics-vit-pilot-2026-12-11/reviews/scientific-review.json",
+      "sha256": "817138b379d27f703a27bc78fc7b14c7b0c6c6c6a106fad5526066ec0027ad82",
+      "observed_bytes": 21056,
+      "observed_sha256": "817138b379d27f703a27bc78fc7b14c7b0c6c6c6a106fad5526066ec0027ad82",
+      "matches": true,
+      "new_in_this_candidate": false
+    },
+    {
+      "kind": "execution",
+      "path": "research/analyses/venomics-vit-pilot-2026-12-11/freeze.json",
+      "sha256": "24b6b45d3a0c50900d7d7f538e2466d37ce5129664a3458d262bdedf61f4c016",
+      "observed_bytes": 5636,
+      "observed_sha256": "24b6b45d3a0c50900d7d7f538e2466d37ce5129664a3458d262bdedf61f4c016",
+      "matches": true,
+      "new_in_this_candidate": false
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venomics-curation-2026-12-11/verification-after.json",
+      "sha256": "34a72b01b9091f3592900475d2cfe224b1e79a01a6d610e7012941dc186a38f8",
+      "observed_bytes": 19143,
+      "observed_sha256": "34a72b01b9091f3592900475d2cfe224b1e79a01a6d610e7012941dc186a38f8",
+      "matches": true,
+      "new_in_this_candidate": false
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venomics-curation-2026-12-11/evidence-index.json",
+      "sha256": "c71b5f0d9bc36463cb25ba6a52b51cbe6053eff7ef4fbe129a3fd5b0dfb83f93",
+      "observed_bytes": 23021,
+      "observed_sha256": "c71b5f0d9bc36463cb25ba6a52b51cbe6053eff7ef4fbe129a3fd5b0dfb83f93",
+      "matches": true,
+      "new_in_this_candidate": false
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/venomics-curation-2026-12-11/reviews/source-release-repair-review.json",
+      "sha256": "a391aebcb5460a8e006ae16bc2a132ea3f2f4d694fc6df3df58f343a55b48492",
+      "observed_bytes": 9383,
+      "observed_sha256": "a391aebcb5460a8e006ae16bc2a132ea3f2f4d694fc6df3df58f343a55b48492",
+      "matches": true,
+      "new_in_this_candidate": false
+    },
+    {
+      "kind": "execution",
+      "path": "research/releases/2026-12-11-venomics-vit-results/N2.json",
+      "sha256": "9ca5bbc5bea2c92ff75f8f27e108b86c4af23cb6564a1f44203bb42ec9971742",
+      "observed_bytes": 11718,
+      "observed_sha256": "9ca5bbc5bea2c92ff75f8f27e108b86c4af23cb6564a1f44203bb42ec9971742",
+      "matches": true,
+      "new_in_this_candidate": true
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/releases/2026-12-11-venomics-vit-results/reviews/final-release-review.json",
+      "sha256": "8008d96a96089231788ff1569d03a0e9c4eda2c6d3b7084cfa3b7bf97c444f9d",
+      "observed_bytes": 11968,
+      "observed_sha256": "8008d96a96089231788ff1569d03a0e9c4eda2c6d3b7084cfa3b7bf97c444f9d",
+      "matches": true,
+      "new_in_this_candidate": true
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/gse240503-2026-12-11/reviews/source-retry-review.json",
+      "sha256": "8bca567a43c674559beb49b6095be9cf65f6d9c69765f9f33a271f290a2a7697",
+      "observed_bytes": 9498,
+      "observed_sha256": "8bca567a43c674559beb49b6095be9cf65f6d9c69765f9f33a271f290a2a7697",
+      "matches": true,
+      "new_in_this_candidate": true
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/gse240503-2026-12-11/reviews/early-vit-publisher-sast-review.json",
+      "sha256": "b46cb4d02d2f3524bb695ae39482ce842ffc0b05021427c8a3fbdac60bc37ef1",
+      "observed_bytes": 12150,
+      "observed_sha256": "b46cb4d02d2f3524bb695ae39482ce842ffc0b05021427c8a3fbdac60bc37ef1",
+      "matches": true,
+      "new_in_this_candidate": true
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/gse240503-2026-12-11/reviews/source-independent-checks.json",
+      "sha256": "992e2c7773c543b8c7e3c9a38406f6773eb2e87c4038350aabec95e1aacfc0ad",
+      "observed_bytes": 6423,
+      "observed_sha256": "992e2c7773c543b8c7e3c9a38406f6773eb2e87c4038350aabec95e1aacfc0ad",
+      "matches": true,
+      "new_in_this_candidate": true
+    }
+  ],
+  "PR188_path_inventory_evidence": {
+    "source": "review_sources/receiving-217-api-initial.json",
+    "sha256": "41206b97e83f6edefbeb7bd42413e0a0237b4887429dffe972d9ac178e7f7c4c",
+    "scope": "Dated path list reused; current preservation independently checked in this review. No fresh PR188 API retrieval."
+  },
+  "PR188_protected_paths": [
+    {
+      "path": ".github/workflows/native-method-qualification.yml",
+      "base_entry": "100644 blob 788845330a5522bab46978cf4b152f7038eb56e3\t.github/workflows/native-method-qualification.yml",
+      "current_exists": true,
+      "current_sha256": "8ee75b35df4422939b906992c7a843a5286a6a1fe3d07af67bdc6218ad38e714",
+      "unchanged_or_still_absent": true
+    },
+    {
+      "path": "conductor/tracks/t07-backend-qualification/plan.md",
+      "base_entry": "100644 blob 07823b47b16edc3460e9b130c64ed9884d4592be\tconductor/tracks/t07-backend-qualification/plan.md",
+      "current_exists": true,
+      "current_sha256": "561480e88fec9db122f61d7a45cd7c630b8a62bd9147e9da88655d39a18a8a2f",
+      "unchanged_or_still_absent": true
+    },
+    {
+      "path": "research/contracts/limma-named-v1.json",
+      "base_entry": "100644 blob 63c6fc3e860a4687f787c13c11c06bbba1ba882c\tresearch/contracts/limma-named-v1.json",
+      "current_exists": true,
+      "current_sha256": "bd3b5c667459851559f9da3a6248af9b0a52a965e4101d4cdbe5d21014cd4e48",
+      "unchanged_or_still_absent": true
+    },
+    {
+      "path": "research/qualification/limma-canonical-receiving-2026-12-10.json",
+      "base_entry": "",
+      "current_exists": false,
+      "current_sha256": null,
+      "unchanged_or_still_absent": true
+    },
+    {
+      "path": "scripts/tests/blas_rounding_diagnostic.py",
+      "base_entry": "",
+      "current_exists": false,
+      "current_sha256": null,
+      "unchanged_or_still_absent": true
+    },
+    {
+      "path": "scripts/tests/blas_rounding_state.c",
+      "base_entry": "",
+      "current_exists": false,
+      "current_sha256": null,
+      "unchanged_or_still_absent": true
+    },
+    {
+      "path": "scripts/tests/qualify_blas_rounding.R",
+      "base_entry": "",
+      "current_exists": false,
+      "current_sha256": null,
+      "unchanged_or_still_absent": true
+    }
+  ],
+  "PR188_tracked_diff_empty": true,
+  "new_source_independent_review_scope": {
+    "reviewer": "/root/review_sources",
+    "decision": "source_integrity_and_aggregate_unit_claims_reproduced_no_effects",
+    "scientific_admission": false,
+    "new_effects_computed": false,
+    "attribution": "Source reviewer evidence inspected and bound; no fresh workbook replay performed here."
+  },
+  "own_prior_review_exact_copies": [
+    {
+      "shared_path": "research/releases/2026-12-11-venomics-vit-results/reviews/n2-independent-review.json",
+      "private_review_name": "n2-independent-review.json",
+      "sha256": "e747f5e4e3b07451e5fb2d760aad1763e2f698a64a4ea2fb2d24bef7919ba149",
+      "same_bytes": true
+    },
+    {
+      "shared_path": "research/releases/2026-12-11-venomics-vit-results/reviews/independent-oracle-results.json",
+      "private_review_name": "full-oracle-actual-receipt.json",
+      "sha256": "830a6dbba7d39b5f6c97c9073b323c99f929a76bf4e8b2ca9583060ad4246df6",
+      "same_bytes": true
+    },
+    {
+      "shared_path": "research/releases/2026-12-11-venomics-vit-results/reviews/final-release-review.json",
+      "private_review_name": "final-release-review.json",
+      "sha256": "8008d96a96089231788ff1569d03a0e9c4eda2c6d3b7084cfa3b7bf97c444f9d",
+      "same_bytes": true
+    }
+  ],
+  "execution_scope_bound": {
+    "source": "GSE92866",
+    "inventory_arrays": 59,
+    "complete_people": 11,
+    "paired_arrays": 22,
+    "inventory_only_arrays": 37,
+    "features": 18487,
+    "exclusions": 0,
+    "contrast": "after12months_minus_prior",
+    "measurement": "Author-normalised log2-RMA whole-blood expression; BrainArray Entrez custom definition version20; no additional normalisation/filtering/imputation."
+  },
+  "execution_run": 48780946213,
+  "N2_sha256": "9ca5bbc5bea2c92ff75f8f27e108b86c4af23cb6564a1f44203bb42ec9971742",
+  "result_publication_status": "prepared_requires_actual_trusted_publisher_and_immutable_readback",
+  "current_snapshot_stable": true,
+  "new_scientific_effects_or_fits_in_this_review": false,
+  "shared_edits_performed_by_reviewer": false
+}

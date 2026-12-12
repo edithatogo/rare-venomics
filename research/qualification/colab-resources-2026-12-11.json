@@ -1,0 +1,629 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "scope": "Bounded Colab resource integration; no scientific or R-consumer admission",
+  "producer": {
+    "repository": "edithatogo/liquid-finetune",
+    "pull_request": 12,
+    "accepted_branch": "fork/tpu-baseline-qualification",
+    "accepted_commit": "1ad7c7795cf367d88acd0b0da1cd6d98d1f10126",
+    "accepted_tree": "326b3ca8953c04b0b3198b2591e29e258cb2efc8",
+    "reviewed_head": "d4f2c904c51dccec2493013629fad8c8810e9e97",
+    "pr_cpu_run": 48649824530,
+    "pr_precommit_run": 48649824517,
+    "receiving_cpu_run": 48650450596,
+    "receiving_cpu_success": true,
+    "focused_tests": {
+      "protected_command": 53,
+      "public_lifecycle": 18,
+      "resource_contract": 18,
+      "source_gate": 8,
+      "total": 97
+    },
+    "existing_regression_tests": 316,
+    "receiving_native_cpu_controls": [
+      "lora_passed",
+      "full_passed",
+      "unsupported_device_reproduced_cpu_staging_passed",
+      "cpu_gpu_gate_reproduced"
+    ],
+    "independent_review": {
+      "performed": true,
+      "repaired_finding": "Read final ownership after cleanup settles a pending operation; distinguish verified release from deletion and from terminal refusal.",
+      "independently_executed_tests": {
+        "resource_contract": 18,
+        "public_lifecycle": 18,
+        "all_profile_authorization": 1
+      }
+    },
+    "privacy_pr": {
+      "blocking_findings": 0,
+      "advisory_findings": 71,
+      "text_files_scanned": 288,
+      "files_selected": 289,
+      "coverage_complete": false,
+      "retained_gap": "banner.png binary"
+    },
+    "local_precommit": "passed after pinned Ruff path setup and formatting repairs"
+  },
+  "account_discovery": {
+    "id": 16459280568,
+    "run_id": 48650524191,
+    "archive_sha256": "6832f31e5069464d46e21ed330a520f4722bbcfc8caaf46c91516fe8e2180335",
+    "report_sha256": "bbaffb714c01dc5bb73269890776265324c1745fce801dd05f3d245c60b1e42b",
+    "report": {
+      "schema_version": 1,
+      "runtime_specs": [
+        {
+          "variant": "VARIANT_CPU",
+          "accelerator": "NONE",
+          "shape": "SHAPE_HIGHMEM",
+          "eligible": true
+        },
+        {
+          "variant": "VARIANT_CPU",
+          "accelerator": "NONE",
+          "shape": "SHAPE_STANDARD",
+          "eligible": true
+        },
+        {
+          "variant": "VARIANT_GPU",
+          "accelerator": "A100",
+          "shape": "SHAPE_HIGHMEM",
+          "eligible": true
+        },
+        {
+          "variant": "VARIANT_GPU",
+          "accelerator": "A100",
+          "shape": "SHAPE_STANDARD",
+          "eligible": true
+        },
+        {
+          "variant": "VARIANT_GPU",
+          "accelerator": "G4",
+          "shape": "SHAPE_STANDARD",
+          "eligible": true
+        },
+        {
+          "variant": "VARIANT_GPU",
+          "accelerator": "H100",
+          "shape": "SHAPE_STANDARD",
+          "eligible": false
+        },
+        {
+          "variant": "VARIANT_GPU",
+          "accelerator": "L4",
+          "shape": "SHAPE_STANDARD",
+          "eligible": true
+        },
+        {
+          "variant": "VARIANT_GPU",
+          "accelerator": "T4",
+          "shape": "SHAPE_HIGHMEM",
+          "eligible": true
+        },
+        {
+          "variant": "VARIANT_GPU",
+          "accelerator": "T4",
+          "shape": "SHAPE_STANDARD",
+          "eligible": true
+        },
+        {
+          "variant": "VARIANT_TPU",
+          "accelerator": "V5E1",
+          "shape": "SHAPE_STANDARD",
+          "eligible": true
+        },
+        {
+          "variant": "VARIANT_TPU",
+          "accelerator": "V6E1",
+          "shape": "SHAPE_STANDARD",
+          "eligible": true
+        }
+      ],
+      "subscription_tier": "SUBSCRIPTION_TIER_PRO",
+      "unsupported_spec_count": 0,
+      "capacity_verified": false,
+      "maximum_concurrency": null,
+      "kind": "resource_discovery",
+      "source": {
+        "repository": "edithatogo/liquid-finetune",
+        "source_commit": "73909359c9c3053afb0b2923ed05164a20f8c83e",
+        "run_id": 48650524191,
+        "run_attempt": 1,
+        "colab_cli_version": "0.8.1"
+      }
+    }
+  },
+  "measurements": [
+    {
+      "outcome": "measured_and_released",
+      "artifact": {
+        "id": 16459535170,
+        "run_id": 48651177139,
+        "archive_sha256": "866b3652b513cb2e3042bf09afb897d267d5fca094f73bee6506919c770e6bb6",
+        "report_sha256": "55bef3e71188834e2c4e2fa483b78a21d5bb7dbb1041953326492cbcb07bafd7",
+        "report": {
+          "schema_version": 1,
+          "source": {
+            "repository": "edithatogo/liquid-finetune",
+            "source_commit": "048abafebc56a0625b67cef9e2ec692764994627",
+            "run_id": 48651177139,
+            "run_attempt": 1,
+            "colab_cli_version": "0.8.1"
+          },
+          "kind": "resource_measurement",
+          "profile": "cpu-highmem",
+          "runtime_spec": {
+            "variant": "VARIANT_CPU",
+            "accelerator": "NONE",
+            "shape": "SHAPE_HIGHMEM"
+          },
+          "limits": {
+            "probe_seconds": 600,
+            "cleanup_seconds_per_attempt": 120,
+            "monitored_cu_limit": 5.0,
+            "provider_enforced_cu_cap": false,
+            "parallel_runtimes": 1
+          },
+          "measurement_passed": true,
+          "public_cleanup_verified": true,
+          "cleanup_verified": true,
+          "release_verified": true,
+          "resources": {
+            "schema_version": 1,
+            "cpu_count": 8,
+            "cpu_affinity_count": 8,
+            "cpu_quota_cores": null,
+            "cpu_effective_cores": 8,
+            "memory_total_bytes": 54750392320,
+            "memory_cgroup_limit_bytes": null,
+            "memory_effective_limit_bytes": 54750392320,
+            "disk_total_bytes": 242486079488,
+            "disk_free_bytes": 242380079104,
+            "gpu_probe": "unavailable",
+            "gpus": []
+          },
+          "maximum_concurrency": null,
+          "scientific_execution_qualified": false,
+          "budget_observation": {
+            "observed_account_cu_per_hour": 0.26,
+            "estimated_cu_at_observed_rate": 0.06066666666666667,
+            "rate_observation": "observed"
+          },
+          "owned_runtime_release_verified": true
+        }
+      },
+      "observed_seconds": {
+        "provision": 5.45,
+        "execution": 3.78,
+        "release": 0.88
+      },
+      "account_net_debit_cu_observed": 0.0
+    },
+    {
+      "outcome": "provider_refused",
+      "artifact": {
+        "id": 16459501273,
+        "run_id": 48651777135,
+        "archive_sha256": "dc0c019c78c1da8cb873a2324b7c60be3ba32b12e2fb25ffffba7031d95b0e31",
+        "report_sha256": "197420dfa6b491ddd3408f508965469dc974b344fa0d47573c7e5de0b45b7cad",
+        "report": {
+          "schema_version": 1,
+          "source": {
+            "repository": "edithatogo/liquid-finetune",
+            "source_commit": "a3fb7aaa362a6e88cc4f50b63fbd06938911ff71",
+            "run_id": 48651777135,
+            "run_attempt": 1,
+            "colab_cli_version": "0.8.1"
+          },
+          "kind": "resource_measurement",
+          "profile": "g4",
+          "runtime_spec": {
+            "variant": "VARIANT_GPU",
+            "accelerator": "G4",
+            "shape": "SHAPE_STANDARD"
+          },
+          "limits": {
+            "probe_seconds": 600,
+            "cleanup_seconds_per_attempt": 120,
+            "monitored_cu_limit": 5.0,
+            "provider_enforced_cu_cap": false,
+            "parallel_runtimes": 1
+          },
+          "measurement_passed": false,
+          "public_cleanup_verified": true,
+          "cleanup_verified": true,
+          "release_verified": false,
+          "resources": null,
+          "maximum_concurrency": null,
+          "scientific_execution_qualified": false,
+          "owned_runtime_release_verified": false
+        }
+      },
+      "provider_error": {
+        "rpc_code": 9,
+        "domain": "colaboratory.googleapis.com",
+        "reason": "NO_RUNTIMES",
+        "capacity_vs_account_policy": "not_determined"
+      },
+      "refusal_no_runtime_observed": true,
+      "account_net_debit_cu_observed": 0.0
+    },
+    {
+      "outcome": "provider_refused",
+      "artifact": {
+        "id": 16459615429,
+        "run_id": 48652394281,
+        "archive_sha256": "6d3fc66d8c4938485ee85c6563930b51f96663fb8fc5f19ffdb3417bf7043273",
+        "report_sha256": "b40f5b6dac580c4bb2fcae1227f2a59c8eb2640a8a48ac7df35e93033c7755b5",
+        "report": {
+          "schema_version": 1,
+          "source": {
+            "repository": "edithatogo/liquid-finetune",
+            "source_commit": "d33c5aa3c2372eddea02e57b6b030d136ab7dfa6",
+            "run_id": 48652394281,
+            "run_attempt": 1,
+            "colab_cli_version": "0.8.1"
+          },
+          "kind": "resource_measurement",
+          "profile": "a100-highmem",
+          "runtime_spec": {
+            "variant": "VARIANT_GPU",
+            "accelerator": "A100",
+            "shape": "SHAPE_HIGHMEM"
+          },
+          "limits": {
+            "probe_seconds": 600,
+            "cleanup_seconds_per_attempt": 120,
+            "monitored_cu_limit": 5.0,
+            "provider_enforced_cu_cap": false,
+            "parallel_runtimes": 1
+          },
+          "measurement_passed": false,
+          "public_cleanup_verified": true,
+          "cleanup_verified": true,
+          "release_verified": false,
+          "resources": null,
+          "maximum_concurrency": null,
+          "scientific_execution_qualified": false,
+          "owned_runtime_release_verified": false
+        }
+      },
+      "provider_error": {
+        "rpc_code": 9,
+        "domain": "colaboratory.googleapis.com",
+        "reason": "NO_RUNTIMES",
+        "capacity_vs_account_policy": "not_determined"
+      },
+      "refusal_no_runtime_observed": true,
+      "account_net_debit_cu_observed": 0.0
+    }
+  ],
+  "limits": {
+    "parallel_runtimes_configured": 1,
+    "maximum_provider_concurrency": null,
+    "monitored_cu_limit_per_resource_request": 5,
+    "probe_wall_seconds": 600,
+    "cleanup_seconds_per_attempt": 120,
+    "provider_enforced_cu_cap": false,
+    "new_billing_enabled": false,
+    "automatic_retry_or_profile_substitution": false
+  },
+  "interpretation": [
+    "Eligibility is account permission to request a profile, not live capacity or guaranteed hardware.",
+    "Colab subscription class does not identify Google One Ultra 5x versus 20x or monthly grant.",
+    "Observed account rate is not a guaranteed per-runtime tariff; zero account net debit is not proof of zero billed cost.",
+    "Runtime resources do not establish numerical, scientific or actual-user-device acceptance.",
+    "The existing exact R 4.5.2 / limma 3.66.0 / jsonlite 2.0.0 consumer environment still requires qualification on Colab before use."
+  ],
+  "consumer": {
+    "repository": "edithatogo/rare-venomics",
+    "preparation_base": "4fe932bbf3e5baf8d86bbac39d33de197232cd33",
+    "pinned_source": "1ad7c7795cf367d88acd0b0da1cd6d98d1f10126",
+    "manual_preflight_observed": false,
+    "scientific_execution_qualified": false,
+    "receiving_status": "source_preparation_snapshot; later protected integration and receiving evidence belong to the package PR/CI record",
+    "repository_opt_in": {
+      "name": "COLAB_PREFLIGHT_ENABLED",
+      "value": "true",
+      "verified_in": "GitHub repository variables UI",
+      "scope": "credential-free manual preflight only"
+    },
+    "local_full_verification": {
+      "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py --deep --output <isolated artifacts/verification directory>",
+      "attempts": [
+        {
+          "stage": "initial_incomplete_checkout_baseline",
+          "receipt_sha256": "1b78c78ce2163fca25b0ab95dc080b383b94e5cca42ffe09217e61c993198a63",
+          "status": "failed",
+          "source_revision": "6074b9fb3fa28931b7521069782aab98ae49dde1",
+          "source_tree_sha256": "d7dd46f3418a6bc73a7774525ccd708cbb8e8e6db52744fe6eaff7c7a1a98737",
+          "verification_scope": "full",
+          "elapsed_seconds": 70.041,
+          "failed_checks": [
+            "rust-version",
+            "cargo-llvm-cov-version",
+            "cargo-audit-version",
+            "gitleaks-version",
+            "actionlint-version",
+            "diff",
+            "contracts",
+            "workflow-lint",
+            "rust-format",
+            "rust-clippy",
+            "rust-test-debug",
+            "rust-test-release",
+            "rust-doctests",
+            "rust-docs",
+            "sesame-rust-format",
+            "sesame-rust-clippy",
+            "sesame-rust-test-debug",
+            "sesame-rust-test-release",
+            "sesame-rust-doctests",
+            "sesame-rust-docs",
+            "harness-tests",
+            "publisher-tests",
+            "limma-consumer-contract",
+            "rust-coverage",
+            "rust-advisories",
+            "rust-coverage-xml",
+            "sesame-rust-coverage",
+            "sesame-rust-advisories",
+            "sesame-rust-coverage-xml",
+            "sesame-rust-dependency-inventory",
+            "patch-coverage",
+            "rust-dependency-inventory",
+            "source-secrets",
+            "history-secrets",
+            "artifact-rust-lcov.info",
+            "artifact-rust-coverage.xml",
+            "artifact-sesame-rust-lcov.info",
+            "artifact-sesame-rust-coverage.xml"
+          ]
+        },
+        {
+          "stage": "complete_checkout_baseline",
+          "receipt_sha256": "3217eb84fbd3175d53a3243dd7afcbabe5976af9389919cb049301698e0264a7",
+          "status": "failed",
+          "source_revision": "4fe932bbf3e5baf8d86bbac39d33de197232cd33",
+          "source_tree_sha256": "db52c51b9c838d73593404cfde8b5c857caaa9f7409bdf274ec6cf5728aca3e8",
+          "verification_scope": "full",
+          "elapsed_seconds": 57.418,
+          "failed_checks": [
+            "rust-version",
+            "cargo-llvm-cov-version",
+            "cargo-audit-version",
+            "gitleaks-version",
+            "actionlint-version",
+            "workflow-lint",
+            "rust-format",
+            "rust-clippy",
+            "rust-test-debug",
+            "rust-test-release",
+            "rust-doctests",
+            "rust-docs",
+            "sesame-rust-format",
+            "sesame-rust-clippy",
+            "sesame-rust-test-debug",
+            "sesame-rust-test-release",
+            "sesame-rust-doctests",
+            "sesame-rust-docs",
+            "harness-tests",
+            "limma-consumer-contract",
+            "rust-coverage",
+            "rust-advisories",
+            "rust-coverage-xml",
+            "sesame-rust-coverage",
+            "sesame-rust-advisories",
+            "sesame-rust-coverage-xml",
+            "sesame-rust-dependency-inventory",
+            "patch-coverage",
+            "rust-dependency-inventory",
+            "source-secrets",
+            "history-secrets",
+            "artifact-rust-lcov.info",
+            "artifact-rust-coverage.xml",
+            "artifact-sesame-rust-lcov.info",
+            "artifact-sesame-rust-coverage.xml"
+          ]
+        },
+        {
+          "stage": "post_change",
+          "receipt_sha256": "0d0606a3f713605c858afd92a7ade2784abc88e309e824d8e455092bef397c2f",
+          "status": "failed",
+          "source_revision": "4fe932bbf3e5baf8d86bbac39d33de197232cd33",
+          "source_tree_sha256": "d0d4673d86de28e5c72882733ebfa1595f2c3fa9f9057d763763a0837ceb2af7",
+          "verification_scope": "full",
+          "elapsed_seconds": 62.596,
+          "failed_checks": [
+            "rust-version",
+            "cargo-llvm-cov-version",
+            "cargo-audit-version",
+            "gitleaks-version",
+            "actionlint-version",
+            "workflow-lint",
+            "rust-format",
+            "rust-clippy",
+            "rust-test-debug",
+            "rust-test-release",
+            "rust-doctests",
+            "rust-docs",
+            "sesame-rust-format",
+            "sesame-rust-clippy",
+            "sesame-rust-test-debug",
+            "sesame-rust-test-release",
+            "sesame-rust-doctests",
+            "sesame-rust-docs",
+            "harness-tests",
+            "limma-consumer-contract",
+            "rust-coverage",
+            "rust-advisories",
+            "rust-coverage-xml",
+            "sesame-rust-coverage",
+            "sesame-rust-advisories",
+            "sesame-rust-coverage-xml",
+            "sesame-rust-dependency-inventory",
+            "patch-coverage",
+            "rust-dependency-inventory",
+            "source-secrets",
+            "history-secrets",
+            "artifact-rust-lcov.info",
+            "artifact-rust-coverage.xml",
+            "artifact-sesame-rust-lcov.info",
+            "artifact-sesame-rust-coverage.xml"
+          ]
+        }
+      ],
+      "interpretation": "These are failed local attempts, not acceptance. Exact Rust/Cargo tools, actionlint, Gitleaks and isolated native-hook scanner prerequisites were absent. The first baseline also lacked checkout objects; these were subsequently recovered. Hosted installed-hook replay and all protected checks remain required for the final exact candidate."
+    },
+    "independent_review": {
+      "reviewer": "colab_official_contract",
+      "actual_independent_agent": true,
+      "scope": [
+        "five changed paths",
+        "workflow control preservation",
+        "producer and resource artifact hashes and exact embedded reports",
+        "actual provider outcomes and final auth cleanup",
+        "prior PR209 installed-hook, receiving and publisher evidence",
+        "Conductor scope and PR188 ownership"
+      ],
+      "finding": "Clarify that protected source integration precedes the mandatory manual workflow; local replay cannot substitute for actual hosted workflow execution.",
+      "repair": "Documentation separates source-integration acceptance from package completion and retains review until the actual main-only manual preflight succeeds.",
+      "scientific_admission": false,
+      "repair_confirmed_by_reviewer": true
+    },
+    "local_exact_loop": {
+      "receipt_sha256": "fdb82254443c63568c3da3fbf4b8c7ece180b27080456cfb3024e00afa622959",
+      "receipt": {
+        "schema_version": 1,
+        "record_type": "local_exact_consumer_preflight_loop",
+        "status": "passed",
+        "started_at_utc": "2026-12-10T21:39:47.591081+00:00",
+        "completed_at_utc": "2026-12-10T21:41:13.415563+00:00",
+        "elapsed_seconds": 85.824453,
+        "execution_location": "local isolated scratch checkout",
+        "github_workflow_dispatch_executed": false,
+        "github_job_gates_evaluated": false,
+        "provider_calls_performed": false,
+        "allocation_performed": false,
+        "scientific_execution_qualified": false,
+        "source": {
+          "repository": "edithatogo/liquid-finetune",
+          "commit": "1ad7c7795cf367d88acd0b0da1cd6d98d1f10126",
+          "tree": "326b3ca8953c04b0b3198b2591e29e258cb2efc8",
+          "checkout_clean_before": true,
+          "checkout_clean_after": true
+        },
+        "consumer": {
+          "repository": "edithatogo/rare-venomics",
+          "base_commit": "4fe932bbf3e5baf8d86bbac39d33de197232cd33",
+          "workflow_path": ".github/workflows/colab-qualification-preflight.yml",
+          "workflow_sha256": "1fe891f2f65c42342d015c85990e54d52856a2cedbd2982b5c5000276c5bf131",
+          "workflow_is_local_uncommitted_candidate": true,
+          "run_block_sha256": "da859efb937e586913c3c4e985cca190dd369d1ff09a5896bef7aef05298a0aa",
+          "exact_run_block_executed_unchanged": true
+        },
+        "python": {
+          "version": "Python 3.12.16",
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+          "selection": "uv python find 3.12"
+        },
+        "environment": {
+          "outer_environment_keys": [
+            "PATH",
+            "RUNNER_TEMP"
+          ],
+          "suite_environment_keys": [
+            "PATH",
+            "HOME",
+            "TMPDIR",
+            "PYTHONNOUSERSITE"
+          ],
+          "clean_boundary": "env -i",
+          "home_and_tmpdir": "new empty isolated runner-temp directory",
+          "python_no_user_site": true,
+          "bytecode_disabled": true,
+          "umask": "077",
+          "google_credentials_supplied": false
+        },
+        "limits": {
+          "per_suite_timeout_seconds": 180,
+          "per_suite_kill_after_seconds": 10,
+          "outer_timeout_seconds": 480,
+          "outer_timeout_triggered": false
+        },
+        "loop_exit_status": 0,
+        "suite_exit_status_basis": "The unchanged set -euo pipefail loop completed with exit status zero; every timeout invocation therefore returned zero.",
+        "suites": [
+          {
+            "suite": "test_colab_ci.py",
+            "tests_run": 53,
+            "unittest_elapsed_seconds": 84.743,
+            "unittest_result": "OK",
+            "exit_status": 0
+          },
+          {
+            "suite": "test_public_lifecycle.py",
+            "tests_run": 18,
+            "unittest_elapsed_seconds": 0.118,
+            "unittest_result": "OK",
+            "exit_status": 0
+          },
+          {
+            "suite": "test_colab_resources.py",
+            "tests_run": 18,
+            "unittest_elapsed_seconds": 0.012,
+            "unittest_result": "OK",
+            "exit_status": 0
+          },
+          {
+            "suite": "test_cpu_qualification.py",
+            "tests_run": 8,
+            "unittest_elapsed_seconds": 0.493,
+            "unittest_result": "OK",
+            "exit_status": 0
+          }
+        ],
+        "total_tests_run": 97,
+        "log": {
+          "path": "consumer-loop.log",
+          "sha256": "fcaa0970d655e7c56c4fbeb0202f99497eb44027213e2fd5fdfaf5988d324ef2"
+        },
+        "checkout_attempts": [
+          {
+            "log": "checkout.log",
+            "status": "failed",
+            "reason": "Clean-environment direct public source fetch could not resolve github.com; no source was checked out."
+          },
+          {
+            "log": "checkout-configured-transport.log",
+            "status": "passed",
+            "reason": "Read-only fetch through the existing configured repository transport received the exact accepted commit and tree; no repository credentials persisted."
+          }
+        ],
+        "limitations": [
+          "This is actual local execution of the workflow run block, not a GitHub manual workflow run or proof that dispatch/variable/trust gates executed.",
+          "Lifecycle/provider interactions in these credential-free suites use fake or mocked clients. Passing tests do not establish live Colab capacity, billing, concurrency or scientific acceptance."
+        ]
+      }
+    }
+  },
+  "final_authentication": {
+    "source_commit": "cec9abb8d234136b148f3561274f2ba3a73093e6",
+    "request": "auth",
+    "run_id": 48653300963,
+    "run_attempt": 1,
+    "job_id": 149535357266,
+    "conclusion": "success",
+    "allocation_performed": false,
+    "account_balance_positive": true,
+    "account_usage_idle": true,
+    "account_assignments_empty": true,
+    "active_legacy_runtimes": 0,
+    "public_inventory_empty": true,
+    "source": "actual GitHub Actions job log and request-file read-back",
+    "tree": "326b3ca8953c04b0b3198b2591e29e258cb2efc8",
+    "restores_accepted_source_tree": true
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "review_id": "t07-streaming-object-lifetime-independent-source-addendum-20261210",
+  "reviewed_at_utc": "2026-12-10T08:57:10.799467+00:00",
+  "scope": "Independent root source inspection of the four-line object-lifetime delta; no actual cohort execution authorization",
+  "reviewer_context": "root, separate from numerical source author",
+  "roles": [
+    "R05",
+    "R06"
+  ],
+  "base_revision": "7d96a12f2f7621c40c60f18b7cb07663837bf917",
+  "base_tree": "c112351284e5f8675f88da6fd296dafe077169a2",
+  "prior_reader_review": {
+    "path": "research/qualification/t07-streaming-m-reader-2026-12-10/source-review.json",
+    "sha256": "fd69bbd6c3c100d951fbb97f7a10308798906a40ac966feaf0e95c2966c28c9a",
+    "preserved_unchanged": true
+  },
+  "source_sha256": {
+    "scripts/native_cohort_inference.R": "06ed03783021ab1e528395214f2acdb195c8d8d79c223d00d70834b8a60cd800",
+    "scripts/native_named_consumer.R": "e8dc8ce1c2d224480b49ba486d22f86a3ce353b08986b6454f79968881915d77",
+    "scripts/tests/test_native_named_consumer.R": "8abf7f78f503ef78bd1a00957a9926e09b8145e3fbb5d1f977b458620e554161"
+  },
+  "lifetime_patch_sha256": "564955eb311771878602eb3fa87cfdc0e4addfa5f640bb80b5d83fdff0d05007",
+  "intervening_revision_receiving": "All three governed base files in 7d96a12 are byte-identical to 46f250de; the additive changes preserve the later canonical-history and assurance successor.",
+  "findings": [
+    {
+      "id": "LIFETIME-R05-01",
+      "severity": "observation",
+      "observation": "The historical audit character object is removed only after every audit column has passed exact equality against the recomputed audit. No later code uses that object.",
+      "decision": "No source-level numerical or audit change identified."
+    },
+    {
+      "id": "LIFETIME-R05-02",
+      "severity": "observation",
+      "observation": "Each result object is removed only after its complete export and output hash. Garbage collection runs before the first family and after each completed family; no fit, empirical-Bayes moderation, multiple-testing family or numerical export is subdivided.",
+      "decision": "The four lines alter object lifetime only; runtime equivalence must be demonstrated separately."
+    },
+    {
+      "id": "LIFETIME-R06-01",
+      "severity": "blocking_for_actual_execution",
+      "observation": "A source amendment needs completed exact-source invented qualification, protected source integration and receiving-main, followed by separately dated technical source/admission/N1 bindings and independent receiving.",
+      "decision": "Actual cohort replay remains held; original accepted primary and all failures remain immutable."
+    }
+  ],
+  "adversarial_findings": [
+    {
+      "challenge": "Releasing an object could remove data still used by the next family or omit validation.",
+      "attempted_falsification": "Inspected all later uses of before and result. Independently removed only the four added lines and obtained exact base native entry bytes.",
+      "result": "No skipped audit, changed result writer, altered family order or altered numerical body."
+    },
+    {
+      "challenge": "A successful low-cardinality fixture could conceal high-cardinality parser allocation or conversion errors.",
+      "result": "The separate full 408966 by 22 parser oracle completed with bitwise numeric/NA equality; this remains parser-only evidence and cannot substitute for complete pipeline qualification.",
+      "evidence_sha256": "0f2b7c28f3628fa6a6d86ec6d7c24077191fe82ae743685b1914ecc92d5a71aa"
+    }
+  ],
+  "preserved_failed_invented_attempt": {
+    "sha256": "002386dcdb096b010eef9bbfe8234a484b840a8a67666a67bdf1eb6d294cf330",
+    "status": "native_exit_137_after_primary_export_before_complete_native_receipt",
+    "source_snapshot_sha256": "9685c62bcb9dd2bd9d3ae3950fdbc4bfa16fea987c1aa94ee38cabd916d0b42f"
+  },
+  "strongest_alternative_explanation": "The earlier exit 137 could reflect an external resource limit or another runtime condition. No available kernel or cgroup record proves its cause. Reduced live allocations are not a guaranteed memory ceiling.",
+  "decision": "Accept exact four-line delta for invented qualification and additive candidate assembly; do not infer actual-cohort authorization.",
+  "limitations": [
+    "No fit, selection, covariate, cohort or protocol change is authorized by this source review.",
+    "Complete invented discovery, independent receiving, replication, independent receiving and E3 equality are required.",
+    "After protected integration and received technical bindings, original-primary replay equality must precede the remaining discovery grid.",
+    "All six actual discovery cells remain prerequisites for any actual replication fit."
+  ]
+}

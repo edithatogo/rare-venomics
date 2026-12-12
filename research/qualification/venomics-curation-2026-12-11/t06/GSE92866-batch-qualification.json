@@ -1,0 +1,47 @@
+{
+  "arrays": 59,
+  "raw_gzip_bytes": 117520824,
+  "scan_day_group_counts": {
+    "2015-01-22": {
+      "priorVIT": 5,
+      "after12monthsVIT": 6,
+      "control": 6
+    },
+    "2015-01-29": {
+      "priorVIT": 6,
+      "after12monthsVIT": 6,
+      "control": 6
+    },
+    "2016-07-20": {
+      "after1MonthVIT": 5,
+      "beekeeper": 7
+    },
+    "2016-07-27": {
+      "after1MonthVIT": 7,
+      "beekeeper": 5
+    }
+  },
+  "complete_pairs": 11,
+  "all_complete_pairs_same_scan_day": true,
+  "paired_model": {
+    "rows": 22,
+    "columns": 12,
+    "rank": 12,
+    "residual_df": 10
+  },
+  "paired_model_plus_scan_day": {
+    "rows": 22,
+    "columns": 13,
+    "rank": 12,
+    "residual_df": 10,
+    "visit_contrast_estimable": true
+  },
+  "interpretation": "Dates are instrument scan dates, not blood collection, RNA extraction, labelling, hybridisation or randomisation batches. No biological effects calculated.",
+  "within_day_order": {
+    "post_scanned_earlier_pairs": 9,
+    "post_scanned_later_pairs": 2,
+    "post_minus_prior_scan_gap_minutes_minimum": -25.783333333333335,
+    "post_minus_prior_scan_gap_minutes_maximum": 6.483333333333333,
+    "interpretation": "Independent reviewer recovered this imbalance from the original CEL headers. Only same-day nesting is resolved; within-day order and other processing factors remain potential confounding."
+  }
+}

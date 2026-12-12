@@ -9,6 +9,8 @@ import subprocess
 from pathlib import Path
 from typing import TypedDict, cast
 
+from repo_context import validate_repository
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -66,7 +68,10 @@ def main() -> None:
         Dependencies, json.loads((ROOT / "conductor/dependencies.json").read_text())
     )
     validate_graph(dependencies["milestones"])
-    print(f"Local links, JSON and {len(dependencies['milestones'])} milestones passed")
+    validate_repository(ROOT)
+    print(
+        f"Local links, JSON, work packages and {len(dependencies['milestones'])} milestones passed"
+    )
 
 
 if __name__ == "__main__":

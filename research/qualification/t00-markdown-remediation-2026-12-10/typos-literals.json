@@ -1,0 +1,193 @@
+{
+  "tool_version": "typos-cli 1.36.2",
+  "config_sha256": "de51ba5fada5d68a8ac00ecca5a55ae63553b6bab0a5c76dfcbc9f373cbcbb42",
+  "scope": "Native exact-basename types with finite case-sensitive identifier mappings; no words/regex/file exclusions",
+  "type_count": 6,
+  "identifier_mappings": 7,
+  "matched_paths": 7,
+  "literal_matches": 9,
+  "records": [
+    {
+      "native_type": "retained_geo_title",
+      "matching_files": [
+        {
+          "path": "research/catalogue/2026-11-22/datasets.jsonl",
+          "sha256": "0c996f2774db79b68f757aa7c4bf94be393e65d9b292728f4d1b3ae92c1c4ef2",
+          "literal_occurrences": 1
+        },
+        {
+          "path": "research/releases/2026-12-08-catalogue-refresh/tables/datasets.jsonl",
+          "sha256": "0c996f2774db79b68f757aa7c4bf94be393e65d9b292728f4d1b3ae92c1c4ef2",
+          "literal_occurrences": 1
+        }
+      ],
+      "controls": [
+        {
+          "identifier_ordinal": 0,
+          "case": "named_exact",
+          "exit_code": 0
+        },
+        {
+          "identifier_ordinal": 0,
+          "case": "other_filename",
+          "exit_code": 2
+        },
+        {
+          "identifier_ordinal": 0,
+          "case": "named_other_typo",
+          "exit_code": 2
+        }
+      ]
+    },
+    {
+      "native_type": "retained_pubmed_translation",
+      "matching_files": [
+        {
+          "path": "research/literature/2026-11-22-pubmed-searches.json",
+          "sha256": "83ed12403c8c47f5ea99617d2ea6dd8efe3b014727ea97728e5b7a96539d53ff",
+          "literal_occurrences": 1
+        }
+      ],
+      "controls": [
+        {
+          "identifier_ordinal": 0,
+          "case": "named_exact",
+          "exit_code": 0
+        },
+        {
+          "identifier_ordinal": 0,
+          "case": "other_filename",
+          "exit_code": 2
+        },
+        {
+          "identifier_ordinal": 0,
+          "case": "named_other_typo",
+          "exit_code": 2
+        }
+      ]
+    },
+    {
+      "native_type": "retained_hub_attributes",
+      "matching_files": [
+        {
+          "path": "research/qualification/acquisition-admission-2026-12-08/hub-lfs-attributes-readback.json",
+          "sha256": "c2a1740f4c38b08e540bc9c4f833cc305be5f02f07da43288906388fefcebe5b",
+          "literal_occurrences": 2
+        }
+      ],
+      "controls": [
+        {
+          "identifier_ordinal": 0,
+          "case": "named_exact",
+          "exit_code": 0
+        },
+        {
+          "identifier_ordinal": 0,
+          "case": "other_filename",
+          "exit_code": 2
+        },
+        {
+          "identifier_ordinal": 0,
+          "case": "named_other_typo",
+          "exit_code": 2
+        }
+      ]
+    },
+    {
+      "native_type": "retained_pr189_receipt",
+      "matching_files": [
+        {
+          "path": "research/qualification/pr189-independent-review-v2-2026-12-10.json",
+          "sha256": "270362bb209e669647387740f3640b34295e64b703787a3e96f62158253f35f5",
+          "literal_occurrences": 1
+        }
+      ],
+      "controls": [
+        {
+          "identifier_ordinal": 0,
+          "case": "named_exact",
+          "exit_code": 0
+        },
+        {
+          "identifier_ordinal": 0,
+          "case": "other_filename",
+          "exit_code": 2
+        },
+        {
+          "identifier_ordinal": 0,
+          "case": "named_other_typo",
+          "exit_code": 2
+        }
+      ]
+    },
+    {
+      "native_type": "retained_delivery_review",
+      "matching_files": [
+        {
+          "path": "research/qualification/source-delivery-final-review-2026-12-10.json",
+          "sha256": "de38c5e9f50dfbb3e22d63bb9b6480618622e27e9579677dfc5e43e2a8c00249",
+          "literal_occurrences": 2
+        }
+      ],
+      "controls": [
+        {
+          "identifier_ordinal": 0,
+          "case": "named_exact",
+          "exit_code": 0
+        },
+        {
+          "identifier_ordinal": 0,
+          "case": "other_filename",
+          "exit_code": 2
+        },
+        {
+          "identifier_ordinal": 0,
+          "case": "named_other_typo",
+          "exit_code": 2
+        },
+        {
+          "identifier_ordinal": 1,
+          "case": "named_exact",
+          "exit_code": 0
+        },
+        {
+          "identifier_ordinal": 1,
+          "case": "other_filename",
+          "exit_code": 2
+        },
+        {
+          "identifier_ordinal": 1,
+          "case": "named_other_typo",
+          "exit_code": 2
+        }
+      ]
+    },
+    {
+      "native_type": "retained_aihw_table_title",
+      "matching_files": [
+        {
+          "path": "research/releases/2026-12-10-v01-aihw-animals/aihw-animals-2021-22-aggregate-cells.csv",
+          "sha256": "65e5d6a91dd70324223b734247a98312a46554a348d69df8806a22be19a8b349",
+          "literal_occurrences": 1
+        }
+      ],
+      "controls": [
+        {
+          "identifier_ordinal": 0,
+          "case": "named_exact",
+          "exit_code": 0
+        },
+        {
+          "identifier_ordinal": 0,
+          "case": "other_filename",
+          "exit_code": 2
+        },
+        {
+          "identifier_ordinal": 0,
+          "case": "named_other_typo",
+          "exit_code": 2
+        }
+      ]
+    }
+  ]
+}

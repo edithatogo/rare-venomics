@@ -1,0 +1,274 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-ASSURANCE-01",
+  "status": "candidate_local_health_passed_hosted_receiving_pending",
+  "observed_user_date": "2026-12-11",
+  "source_head": "fe6f237465c66da48860420be4fb95d8df7671f4",
+  "tested_staged_tree": "6e4531efe4fc34b235a35effa797cd0c952c5d65",
+  "main_base": "d09702ba4de6bfa8e853c80622bd8f31a471a50e",
+  "received_pr207": "research/qualification/assurance-2026-12-11/pr207-receiving.json",
+  "local_checks": [
+    {
+      "kind": "unittest",
+      "actual_working_directory": "assurance-integration",
+      "source_head": "fe6f237465c66da48860420be4fb95d8df7671f4",
+      "source_tree": "6e4531efe4fc34b235a35effa797cd0c952c5d65",
+      "status": "passed_with_explicit_skips",
+      "test_count": 525,
+      "skipped_count": 5,
+      "elapsed_seconds_reported": 45.083,
+      "raw_log_sha256": "bc584bf3f4e1d6415ee33f70c2e01026de0f1d25dd2273d77490645da1a59f1c",
+      "raw_log_bytes": 86168,
+      "final_output": [
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 525 tests in 45.083s",
+        "",
+        "OK (skipped=5)"
+      ]
+    },
+    {
+      "kind": "unittest",
+      "actual_working_directory": "assurance-integration",
+      "source_head": "fe6f237465c66da48860420be4fb95d8df7671f4",
+      "source_tree": "6e4531efe4fc34b235a35effa797cd0c952c5d65",
+      "status": "passed",
+      "test_count": 115,
+      "skipped_count": 0,
+      "elapsed_seconds_reported": 4.649,
+      "raw_log_sha256": "6e7be5804197641442f9d8f9e04b0d2fea95f1ef3dec948083cfe4860f430a67",
+      "raw_log_bytes": 18805,
+      "final_output": [
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 115 tests in 4.649s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "kind": "staged_privacy",
+      "scope": "delta from fe6f237465c66da48860420be4fb95d8df7671f4 to staged tree6e4531efe4fc34b235a35effa797cd0c952c5d65",
+      "raw_log_sha256": "ac593c5bd321ae1d9e5e9ae7ab7104d38c267e3162fd786b048a7c2ae8380a08",
+      "raw_log_bytes": 6273,
+      "gitleaks": {
+        "status": "clean",
+        "finding_count": 0
+      },
+      "presidio": {
+        "status": "advisory_findings",
+        "files_selected": 25,
+        "files_scanned": 25,
+        "coverage_complete": true,
+        "blocking_findings": 0,
+        "advisory_findings": 31
+      },
+      "semantic_review": {
+        "path": "research/qualification/assurance-2026-12-11/review-staged-privacy-final.json",
+        "sha256": "5734aee5fbebb8dc817b2999091f33deb7c85a1ce37e6f82572e4fbc178ac6bd",
+        "disposition": "31 advisories independently resolved:16 public object byte lengths,2 manifest byte totals,13UTC timestamps. No suppression or allowlist. Prior26-finding review retained."
+      }
+    }
+  ],
+  "prior_health_attempts": [
+    {
+      "source_tree": "3af49f8e8246bce88ad3369a4468e85403999ffd",
+      "source_head": "6074b9fb3fa28931b7521069782aab98ae49dde1",
+      "status": "failed",
+      "source_unchanged": true,
+      "central_revision": "fa7e62a63b4b703fd98df248b8c226c163ec709c",
+      "actual_entrypoint_exit_code": 1,
+      "elapsed_seconds": 9.255867,
+      "tool_outcomes": [
+        {
+          "tool": "actionlint",
+          "status": "passed",
+          "workflow_count": 33,
+          "note": "The unmodified fail-fast entry point reached Markdownlint after successful Actionlint; verified ShellCheck was available for embedded workflow scripts."
+        },
+        {
+          "tool": "markdownlint-cli2",
+          "status": "failed",
+          "scanned_markdown": 276,
+          "reviewed_immutable_not_linted": 57,
+          "finding_count": 11,
+          "affected_file_count": 5
+        },
+        {
+          "tool": "shellcheck_standalone_files",
+          "status": "not_run",
+          "reason": "Earlier Markdownlint category failed in the unmodified entrypoint."
+        },
+        {
+          "tool": "typos",
+          "status": "not_run",
+          "reason": "Earlier Markdownlint category failed in the unmodified entrypoint."
+        },
+        {
+          "tool": "lychee",
+          "status": "not_run",
+          "reason": "Earlier Markdownlint category failed in the unmodified entrypoint."
+        },
+        {
+          "tool": "yamllint",
+          "status": "not_run",
+          "reason": "Earlier Markdownlint category failed in the unmodified entrypoint."
+        }
+      ],
+      "original_receipt_sha256": "8812b5224855790848859e29db3c8f151dd18ccbb89daf52aeafcd79875bb903"
+    },
+    {
+      "source_tree": "d241ade491cbce0eee499cdf608c01500a65aebb",
+      "source_head": "6074b9fb3fa28931b7521069782aab98ae49dde1",
+      "status": "failed",
+      "source_unchanged": true,
+      "central_revision": "fa7e62a63b4b703fd98df248b8c226c163ec709c",
+      "actual_entrypoint_exit_code": 2,
+      "elapsed_seconds": 18.302163,
+      "tool_outcomes": [
+        {
+          "tool": "actionlint",
+          "status": "passed",
+          "workflow_count": 33
+        },
+        {
+          "tool": "markdownlint-cli2",
+          "status": "passed",
+          "scanned_markdown": 276,
+          "reviewed_immutable_not_linted": 57,
+          "finding_count": 0
+        },
+        {
+          "tool": "shellcheck_standalone_files",
+          "status": "passed",
+          "file_count": 9
+        },
+        {
+          "tool": "typos",
+          "status": "failed",
+          "finding_count": 1,
+          "native_file_paths": 1136,
+          "binary_bodies_not_spellchecked": 1,
+          "native_configuration_bodies_not_spellchecked": 7
+        },
+        {
+          "tool": "lychee",
+          "status": "not_run",
+          "reason": "Earlier spelling category failed."
+        },
+        {
+          "tool": "yamllint",
+          "status": "not_run",
+          "reason": "Earlier spelling category failed."
+        }
+      ],
+      "original_receipt_sha256": "303c3654d21d157bb0c1260ab9861a51e98b5c89dee438067cd8a9da9416b16e"
+    },
+    {
+      "source_tree": "6e4531efe4fc34b235a35effa797cd0c952c5d65",
+      "source_head": "fe6f237465c66da48860420be4fb95d8df7671f4",
+      "status": "failed",
+      "source_unchanged": true,
+      "central_revision": "fa7e62a63b4b703fd98df248b8c226c163ec709c",
+      "actual_entrypoint_exit_code": 1,
+      "elapsed_seconds": 9.608581,
+      "tool_outcomes": [
+        {
+          "tool": "actionlint",
+          "status": "passed",
+          "workflow_count": 33
+        },
+        {
+          "tool": "markdownlint-cli2",
+          "status": "failed",
+          "scanned_markdown": 282,
+          "reviewed_immutable_not_linted": 57,
+          "finding_count": 4,
+          "affected_file_count": 3
+        },
+        {
+          "tool": "shellcheck_standalone_files",
+          "status": "not_run",
+          "reason": "Earlier Markdownlint category failed."
+        },
+        {
+          "tool": "typos",
+          "status": "not_run",
+          "reason": "Earlier Markdownlint category failed."
+        },
+        {
+          "tool": "lychee",
+          "status": "not_run",
+          "reason": "Earlier Markdownlint category failed."
+        },
+        {
+          "tool": "yamllint",
+          "status": "not_run",
+          "reason": "Earlier Markdownlint category failed."
+        }
+      ],
+      "original_receipt_sha256": "af5a3381b8c66a73a2a12d9d50c3ae9e29eb63e209628054106c58afb0eed34b"
+    }
+  ],
+  "local_full_strict": {
+    "status": "not_passed",
+    "source_head": "6074b9fb3fa28931b7521069782aab98ae49dde1",
+    "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py --deep --output artifacts/verification/assurance-local",
+    "observed_exit_code": 130,
+    "checks_completed": 43,
+    "failed_checks": 25,
+    "reason": "Rust and cargo unavailable; dependent Rust checks failed. The integrator interrupted the later history scan after these known missing-tool failures. The original interrupted receipt was not rewritten as a pass. Actual installed-hook replay and full hosted checks remain required.",
+    "log_sha256": "a55737cb3159979e5c7b6aad2879dd7111cd1797710e7a3bb7f7f98f481922b7"
+  },
+  "post_test_changes": "Three documentation formatting repairs and source-bound review/evidence records, followed by exact PR210 receiving and the explicit shared-register handoff. Existing production Python, property/mutation fixtures and release payload bytes are unchanged. Final installed-hook and hosted whole-tree checks remain mandatory.",
+  "required_next_execution": [
+    "actual installed native-hook replay on exact current-base merge tree",
+    "full Strict and existing four required app-bound checks",
+    "new CodeQL language jobs, actual resolved runtime Grype and existing health/security lanes",
+    "current-source FAIR execution",
+    "independent final-head review and protected integration",
+    "changed-blob and receiving-main verification",
+    "existing trusted publisher metadata release, actual attestation, read-only verifier with four negative controls and immutable readback"
+  ],
+  "unresolved_external_scope": [
+    "account MFA, effective access and recovery readiness unobserved",
+    "review-thread-resolution setting disabled at last dated readback; Chrome extension unavailable",
+    "Hub security observation has 7 unscanned,19 queued,2 unknown paths",
+    "central Renovate migration row receiving remains after consumer integration"
+  ],
+  "authority": "Existing reviewed publication, hosted execution and ordinary protected merge; no new paid service, credential, scheduler, third-party message or scientific admission.",
+  "local_health": {
+    "path": "research/qualification/assurance-2026-12-11/health-final-local.json",
+    "sha256": "519bc13ab37be803b29b798cfe24cf197b73930c309619ee72795ba2d20a2f15",
+    "tested_staged_tree": "25dc83a0d58f9a95c22e5dbda7fe7eee32c51fb3",
+    "actual_entrypoint_exit_code": 0,
+    "source_unchanged": true,
+    "scope": "Unmodified central six-tool entrypoint; later PR210 receiving and final receipt records are outside this local source boundary and require hosted whole-tree qualification."
+  },
+  "received_pr210": {
+    "merge_commit": "d09702ba4de6bfa8e853c80622bd8f31a471a50e",
+    "base_commit": "4fe932bbf3e5baf8d86bbac39d33de197232cd33",
+    "exact_incoming_nonshared_paths": [
+      {
+        "path": ".github/workflows/colab-qualification-preflight.yml",
+        "sha256": "1fe891f2f65c42342d015c85990e54d52856a2cedbd2982b5c5000276c5bf131"
+      },
+      {
+        "path": "research/local-development.md",
+        "sha256": "2b053e43fb21a2e9ab1d8f963457f82c281a95e08bfd90f973fee9963c5b9b69"
+      },
+      {
+        "path": "research/qualification/colab-resources-2026-12-11.json",
+        "sha256": "aacf460bd02a83b89b2803da4520bd5bcad88e872be8ff2bcb7ad241069dfb92"
+      },
+      {
+        "path": "research/qualification/venomics-source-expansion-2026-12-11/receiving-reconciliation-2026-12-11.json",
+        "sha256": "6c5ee50fa2631b8d0fdaeae2a47ba333411e55ea2f3d3c8121e2b1e86c145cc2"
+      }
+    ],
+    "shared_registry": "Actual clean three-way merge, with only explicit serial handoff of the shared work-package register. Source acquisition received status and both new evidence records retained; Colab review/manual preflight remains open.",
+    "canonical_plan_sha256": "259dc28f0439aedd411cd06225e2a7855abaabfc0816f671ff3a087a17851d24",
+    "metadata_rerun_required": false,
+    "reason": "Incoming PR210 changes no source manifests, canonical release plan, metadata release payloads, publisher implementation or scientific consumers."
+  }
+}

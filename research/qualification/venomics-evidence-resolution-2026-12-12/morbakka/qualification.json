@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "timezone": "Australia/Brisbane",
+  "base_revision": "51d9249943a6aa2b147dfb59b64cbffe029e3177",
+  "scope": "Independent animal mitochondrial source identity, annotation, reference context and specimen/date provenance; no biological model or sequence-function analysis.",
+  "status": "bounded_source_relationships_resolved_comparison_still_held",
+  "author": "verification_setup",
+  "independent_review_performed_by_author": false,
+  "independent_review": "Separate review requested from integrator; not simulated in this author receipt.",
+  "new_evidence": [
+    {
+      "id": "orientation",
+      "result": "All three revised historical/current whole sequences are exact reverse complements; full equal-length nucleotide-content identity established in opposite orientation.",
+      "evidence": "sequence-audit.json/version_pairs"
+    },
+    {
+      "id": "annotation",
+      "result": "Chromosomes 2 and 8 features transform exactly with orientation. Chromosome 7 also changes both coding annotations, including an orf314 protein version.",
+      "evidence": "sequence-audit.json/genbank_feature_inventory"
+    },
+    {
+      "id": "printed_source",
+      "result": "Official original PDF and images match provider checksums; PDF confirms 702 bp and 61.3% AT, excluding XML-only transcription as the explanation.",
+      "evidence": "sources.json; reference-context.json/article"
+    },
+    {
+      "id": "composition",
+      "result": "First seven length/AT pairs agree at paper precision; chromosome 8 is 2083 bp/64.3303% AT. Its 663-bp annotated CDS and all 40 complete-CDS-containing 702-bp windows fail the paper 61.3% AT.",
+      "evidence": "sequence-audit.json/table_comparison and chr8_bounded_tests"
+    },
+    {
+      "id": "terminal_repeats",
+      "result": "Exact nonoverlapping matches anchored at both sequence endpoints yield 0 inverted and 1 direct base. No approximate, internal or biological-completeness conclusion.",
+      "evidence": "sequence-audit.json/chr8_bounded_tests"
+    },
+    {
+      "id": "reference_context",
+      "result": "Original Figure 2 and caption identify PV987722/724/725 for the stated six-gene tree; this excludes chromosome 8. Original Figure 3 and coverage Figure S1 are distinct and do not provide exact reference files.",
+      "evidence": "reference-context.json"
+    },
+    {
+      "id": "sample_chain",
+      "result": "NCBI and ENA identifiers support SRR34067441 to SRX29262482 to SRS25522739/SAMN49478967 to MJU-CUB-1, linked to PRJNA1279356. The source library is paired-end genomic WGS.",
+      "evidence": "sequence-audit.json/sample_chain"
+    },
+    {
+      "id": "project_description",
+      "result": "Actual BioProject description is partial, six chromosomes, 1373\u20133790 bp, a distinct representation without sequence mapping to the final article.",
+      "evidence": "sequence-audit.json/sample_chain"
+    },
+    {
+      "id": "date_conventions",
+      "result": "Valid day-month-name-year and ISO date formats normalize to 2023-03-22 versus 2023-03-23; there is no supplied collection time/timezone that could justify shifting the day.",
+      "evidence": "reference-context.json/date_context"
+    }
+  ],
+  "requirements_still_held": [
+    {
+      "requirement": "Exact published chromosome 8/reference context",
+      "minimum_next_evidence": "A primary correction or exact 702-bp reference and explicit mapping of Table 1/Figure 3/Figure S1 to its assembly/accession version and coordinates.",
+      "prohibited_inference": "Do not select a matching-length or matching-AT window and call it the published reference."
+    },
+    {
+      "requirement": "Exact GenBank voucher relationship",
+      "minimum_next_evidence": "A primary alias crosswalk connecting MJU-CUB-MVDNA to MJU-CUB-1/CUB-DNA-MV1.",
+      "prohibited_inference": "Shared location, taxon, authorship or article-level deposit links alone do not prove a specimen alias."
+    },
+    {
+      "requirement": "Collection-date and contributor discrepancy",
+      "minimum_next_evidence": "A source correction or explicit collection chronology; retain both date literals and the attribution conflict until then.",
+      "prohibited_inference": "Do not apply a timezone conversion to date-only values."
+    },
+    {
+      "requirement": "New animal comparison",
+      "minimum_next_evidence": "Applicable source/measurement and prospective N0/N1 acceptance; unresolved biological sources are not repaired by this provenance audit.",
+      "prohibited_inference": "No new animal independence, clinical linkage, biological result or scientific admission."
+    }
+  ],
+  "validation": {
+    "runtime": "CPython 3.15.2 via existing frozen uv project",
+    "checks": [
+      {
+        "label": "runtime",
+        "command": [
+          "uv",
+          "run",
+          "--project",
+          "tools/hf-release",
+          "--frozen",
+          "--python",
+          "3.15.2",
+          "python",
+          "--version"
+        ],
+        "exit_code": 0,
+        "log_name": "final-runtime.log",
+        "log_sha256": "d6c96032c92b99ca1f3827b96a08151bfb8bddd605ead5e3965c29399f29cc87",
+        "log_disposition": "Original execution log retained outside Git in the Morbakka source workspace."
+      },
+      {
+        "label": "controls",
+        "command": [
+          "uv",
+          "run",
+          "--project",
+          "tools/hf-release",
+          "--frozen",
+          "--python",
+          "3.15.2",
+          "python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka",
+          "-p",
+          "test_audit.py",
+          "-v"
+        ],
+        "exit_code": 0,
+        "log_name": "final-controls.log",
+        "log_sha256": "3315b780ddfafca17cce293717fb6aa2cf6706908ceadccf3590b759ead999f5",
+        "log_disposition": "Original execution log retained outside Git in the Morbakka source workspace."
+      },
+      {
+        "label": "source-replay",
+        "command": [
+          "uv",
+          "run",
+          "--project",
+          "tools/hf-release",
+          "--frozen",
+          "--python",
+          "3.15.2",
+          "python",
+          "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/audit.py",
+          "SOURCE_DIRECTORY"
+        ],
+        "exit_code": 0,
+        "log_name": "final-source-replay.log",
+        "log_sha256": "1b58e334298e1dc49209e8459f6917941cf01a8657b36d7a5f69839f878d5806",
+        "log_disposition": "Original execution log retained outside Git in the Morbakka source workspace."
+      },
+      {
+        "label": "lint",
+        "command": [
+          "uv",
+          "run",
+          "--project",
+          "tools/hf-release",
+          "--frozen",
+          "--python",
+          "3.15.2",
+          "python",
+          "-m",
+          "ruff",
+          "check",
+          "--isolated",
+          "--target-version",
+          "py311",
+          "--select",
+          "E4,E7,E9,F,I,B,UP",
+          "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/audit.py",
+          "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/test_audit.py"
+        ],
+        "exit_code": 0,
+        "log_name": "final-lint.log",
+        "log_sha256": "8facaf1bac7dd43ae7f6f2595c9fdf3cf2a8c9510e140379afb796a77bb32c26",
+        "log_disposition": "Original execution log retained outside Git in the Morbakka source workspace."
+      },
+      {
+        "label": "format",
+        "command": [
+          "uv",
+          "run",
+          "--project",
+          "tools/hf-release",
+          "--frozen",
+          "--python",
+          "3.15.2",
+          "python",
+          "-m",
+          "ruff",
+          "format",
+          "--check",
+          "--isolated",
+          "--line-length",
+          "100",
+          "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/audit.py",
+          "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/test_audit.py"
+        ],
+        "exit_code": 0,
+        "log_name": "final-format.log",
+        "log_sha256": "5eef7ad4c13624fe3f28ad27bcddb3548827a7de39ec7ce7b9f51f32ae86f5c7",
+        "log_disposition": "Original execution log retained outside Git in the Morbakka source workspace."
+      }
+    ],
+    "control_groups_passed": 6,
+    "initial_control_failure": {
+      "command": "python -m unittest -v test_audit.py",
+      "exit_code": 1,
+      "finding": "Synthetic six-base window control expected two matches but initially used a 33.3% target. Hand-counted full-CDS windows contain 1, 0, 1 AT bases out of six, so the intended target is 16.7%. The target was corrected and the expected count of two retained. The other five control groups passed on the initial run."
+    },
+    "lint_scope_correction": "An initial directory-only Ruff invocation found no Python files because the repository include list omits qualification scripts. It was not counted as validation; explicit files and isolated production lint selections were then checked successfully.",
+    "full_repository_native_ci_or_receiving_claimed": false,
+    "markdown": {
+      "tool": "markdownlint-cli2 0.23.2 / markdownlint 0.41.1",
+      "command": "markdownlint-cli2 research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/README.md",
+      "initial_exit_code": 1,
+      "initial_issues": 9,
+      "repair": "Shortened table cells and used a source-path variable in the example; no lint rule changes.",
+      "final_exit_code": 0,
+      "final_issues": 0
+    }
+  },
+  "author_falsification": {
+    "strongest_alternative": "A shorter historical reference, coding-only representation, simple terminal duplication, transcript/amplicon context or date-format convention could reconcile the sources.",
+    "tests": "Exact reverse complements; feature-coordinate transforms; all 40 full-CDS-containing windows; bounded exact terminal comparisons; actual library/source fields; date normalization; PDF/image readback.",
+    "result": "Several concrete explanations rejected; missing exact paper reference and alias/date linkage remain.",
+    "limits": "No raw-read reassembly, complete historical annotation timeline, approximate-repeat analysis, published alignment reproduction or causal attribution of the source discrepancies."
+  },
+  "privacy_and_rights": {
+    "originals_in_git": false,
+    "new_sequence_or_translation_strings_in_git": false,
+    "personal_contacts_names_and_precise_collection_coordinates_in_new_projection": false,
+    "clinical_individual_data_selected": false,
+    "article_rights": "Source-linked only; CC BY-NC 4.0 and publisher notice retained with original bytes.",
+    "molecular_data_rights": "Existing NCBI/ENA public source policy; submitter attribution retained; no invented accession-specific licence."
+  },
+  "scientific_admission": false,
+  "new_biological_comparison_executed": false,
+  "new_animal_or_clinical_pairs_added": 0,
+  "payload_sha256": {
+    "sources.json": "836e542e133e830208bca82d359353151983c7b44d69eff1e17f38a998ef3c17",
+    "audit.py": "a98d4605fbfe65da454355e91c8a53a6b179273ef122d3a44b111f3a03828bf8",
+    "test_audit.py": "c13c850c9ab95f0830329c0e8bcc425adf091d4462673c252af8cf8eefbb14bd",
+    "sequence-audit.json": "7d0845b6f2743e9304646275fea170fff7088ee73f9bc707052f103e3f9cdd31",
+    "reference-context.json": "7677cbf8c86f9f720a33942bb80160227d3e61e0501b4ac8fcc5b95ce68f1213"
+  }
+}

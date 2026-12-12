@@ -1,0 +1,735 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "baseline_revision": "8a157bacaa2b7a7f04728c8a6f11e9524f45c644",
+  "receipt_sha256": "b8b238c2de1c1846e30a31bd6713739ac0fe46e45f665db986f0027570dc91c5",
+  "receipt": {
+    "schema_version": 1,
+    "quality_level": "strict",
+    "status": "passed",
+    "started_at": "2026-12-12T01:17:18.968537+00:00",
+    "source_revision": "8a157bacaa2b7a7f04728c8a6f11e9524f45c644",
+    "coverage_base_revision": "8a157bacaa2b7a7f04728c8a6f11e9524f45c644",
+    "source_tree_sha256": "a990388188526d65630413485c09985844339051fc170f2fecdffdec3eed05c3",
+    "dirty_paths": [],
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "architecture": "x86_64",
+    "python": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]",
+    "official_owner_device_accepted": false,
+    "github_run_id": null,
+    "github_workflow_ref": null,
+    "runner_name": null,
+    "peak_rss_bytes": null,
+    "limitations": [
+      "Code gates do not establish scientific or owner-device acceptance.",
+      "Local secret scan covers the source snapshot; the central privacy guard is a separate gate.",
+      "Apache-2.0 code does not grant dataset rights or Community Standards acceptance."
+    ],
+    "verification_scope": "full",
+    "not_applicable_checks": [],
+    "checks": [
+      {
+        "name": "rust-version",
+        "command": [
+          "rustc",
+          "+1.95.0",
+          "--version",
+          "--verbose"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 0.013,
+        "log": "rust-version.log"
+      },
+      {
+        "name": "python-version",
+        "command": [
+          "/workspace/scratch/18b18f1a523c/rare-venomics/tools/hf-release/.venv/bin/python",
+          "--version"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 0.002,
+        "log": "python-version.log"
+      },
+      {
+        "name": "uv-version",
+        "command": [
+          "uv",
+          "--version"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 0.005,
+        "log": "uv-version.log"
+      },
+      {
+        "name": "cargo-llvm-cov-version",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "llvm-cov",
+          "--version"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 0.012,
+        "log": "cargo-llvm-cov-version.log"
+      },
+      {
+        "name": "cargo-audit-version",
+        "command": [
+          "cargo-audit",
+          "--version"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 0.002,
+        "log": "cargo-audit-version.log"
+      },
+      {
+        "name": "gitleaks-version",
+        "command": [
+          "gitleaks",
+          "version"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 0.2,
+        "log": "gitleaks-version.log"
+      },
+      {
+        "name": "actionlint-version",
+        "command": [
+          "actionlint",
+          "-version"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 0.006,
+        "log": "actionlint-version.log"
+      },
+      {
+        "name": "diff",
+        "command": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 0.003,
+        "log": "diff.log"
+      },
+      {
+        "name": "python-lock",
+        "command": [
+          "uv",
+          "lock",
+          "--check",
+          "--project",
+          "tools/hf-release"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 0.017,
+        "log": "python-lock.log"
+      },
+      {
+        "name": "contracts",
+        "command": [
+          "/workspace/scratch/18b18f1a523c/rare-venomics/tools/hf-release/.venv/bin/python",
+          "scripts/check_contracts.py"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 0.163,
+        "log": "contracts.log"
+      },
+      {
+        "name": "workflow-lint",
+        "command": [
+          "actionlint",
+          "-shellcheck="
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 0.012,
+        "log": "workflow-lint.log"
+      },
+      {
+        "name": "rust-format",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "fmt",
+          "--manifest-path",
+          "tools/catalogue/Cargo.toml",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 0.048,
+        "log": "rust-format.log"
+      },
+      {
+        "name": "rust-clippy",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "clippy",
+          "--manifest-path",
+          "tools/catalogue/Cargo.toml",
+          "--locked",
+          "--all-features",
+          "--all-targets",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 31.573,
+        "log": "rust-clippy.log"
+      },
+      {
+        "name": "rust-test-debug",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "test",
+          "--manifest-path",
+          "tools/catalogue/Cargo.toml",
+          "--locked",
+          "--all-features",
+          "--all-targets"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 26.919,
+        "log": "rust-test-debug.log"
+      },
+      {
+        "name": "rust-test-release",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "test",
+          "--manifest-path",
+          "tools/catalogue/Cargo.toml",
+          "--locked",
+          "--all-features",
+          "--all-targets",
+          "--release"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 63.353,
+        "log": "rust-test-release.log"
+      },
+      {
+        "name": "rust-doctests",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "test",
+          "--manifest-path",
+          "tools/catalogue/Cargo.toml",
+          "--locked",
+          "--all-features",
+          "--doc"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 0.107,
+        "log": "rust-doctests.log"
+      },
+      {
+        "name": "rust-docs",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "doc",
+          "--manifest-path",
+          "tools/catalogue/Cargo.toml",
+          "--locked",
+          "--all-features",
+          "--no-deps"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 1.692,
+        "log": "rust-docs.log"
+      },
+      {
+        "name": "sesame-rust-format",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "fmt",
+          "--manifest-path",
+          "tools/sesame-rs/Cargo.toml",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 0.029,
+        "log": "sesame-rust-format.log"
+      },
+      {
+        "name": "sesame-rust-clippy",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "clippy",
+          "--manifest-path",
+          "tools/sesame-rs/Cargo.toml",
+          "--locked",
+          "--workspace",
+          "--no-default-features",
+          "--all-targets",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 3.595,
+        "log": "sesame-rust-clippy.log"
+      },
+      {
+        "name": "sesame-rust-test-debug",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "test",
+          "--manifest-path",
+          "tools/sesame-rs/Cargo.toml",
+          "--locked",
+          "--workspace",
+          "--no-default-features",
+          "--all-targets"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 1.262,
+        "log": "sesame-rust-test-debug.log"
+      },
+      {
+        "name": "sesame-rust-test-release",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "test",
+          "--manifest-path",
+          "tools/sesame-rs/Cargo.toml",
+          "--locked",
+          "--workspace",
+          "--no-default-features",
+          "--all-targets",
+          "--release"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 2.128,
+        "log": "sesame-rust-test-release.log"
+      },
+      {
+        "name": "sesame-rust-doctests",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "test",
+          "--manifest-path",
+          "tools/sesame-rs/Cargo.toml",
+          "--locked",
+          "--workspace",
+          "--no-default-features",
+          "--doc"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 0.045,
+        "log": "sesame-rust-doctests.log"
+      },
+      {
+        "name": "sesame-rust-docs",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "doc",
+          "--manifest-path",
+          "tools/sesame-rs/Cargo.toml",
+          "--locked",
+          "--workspace",
+          "--no-default-features",
+          "--no-deps"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 0.244,
+        "log": "sesame-rust-docs.log"
+      },
+      {
+        "name": "python-lint",
+        "command": [
+          "/workspace/scratch/18b18f1a523c/rare-venomics/tools/hf-release/.venv/bin/python",
+          "-m",
+          "ruff",
+          "check",
+          "."
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 0.035,
+        "log": "python-lint.log"
+      },
+      {
+        "name": "python-format",
+        "command": [
+          "/workspace/scratch/18b18f1a523c/rare-venomics/tools/hf-release/.venv/bin/python",
+          "-m",
+          "ruff",
+          "format",
+          "--check",
+          "."
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 0.022,
+        "log": "python-format.log"
+      },
+      {
+        "name": "python-types",
+        "command": [
+          "/workspace/scratch/18b18f1a523c/rare-venomics/tools/hf-release/.venv/bin/python",
+          "-m",
+          "pyright"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 3.735,
+        "log": "python-types.log"
+      },
+      {
+        "name": "harness-tests",
+        "command": [
+          "/workspace/scratch/18b18f1a523c/rare-venomics/tools/hf-release/.venv/bin/python",
+          "-m",
+          "coverage",
+          "run",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "scripts/tests",
+          "-v"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 25.159,
+        "log": "harness-tests.log"
+      },
+      {
+        "name": "publisher-tests",
+        "command": [
+          "/workspace/scratch/18b18f1a523c/rare-venomics/tools/hf-release/.venv/bin/python",
+          "-m",
+          "coverage",
+          "run",
+          "--append",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tools/hf-release/tests",
+          "-v"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 2.795,
+        "log": "publisher-tests.log"
+      },
+      {
+        "name": "limma-consumer-contract",
+        "command": [
+          "/workspace/scratch/18b18f1a523c/rare-venomics/tools/hf-release/.venv/bin/python",
+          "-m",
+          "coverage",
+          "run",
+          "--append",
+          "scripts/qualify_limma.py",
+          "--output",
+          "/workspace/scratch/18b18f1a523c/rare-venomics/artifacts/verification/baseline-ready"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 11.745,
+        "log": "limma-consumer-contract.log"
+      },
+      {
+        "name": "python-coverage",
+        "command": [
+          "/workspace/scratch/18b18f1a523c/rare-venomics/tools/hf-release/.venv/bin/python",
+          "-m",
+          "coverage",
+          "xml",
+          "-o",
+          "/workspace/scratch/18b18f1a523c/rare-venomics/artifacts/verification/baseline-ready/python-coverage.xml"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 0.512,
+        "log": "python-coverage.log"
+      },
+      {
+        "name": "python-coverage-summary",
+        "command": [
+          "/workspace/scratch/18b18f1a523c/rare-venomics/tools/hf-release/.venv/bin/python",
+          "-m",
+          "coverage",
+          "report"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 0.428,
+        "log": "python-coverage-summary.log"
+      },
+      {
+        "name": "rust-coverage",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "llvm-cov",
+          "--manifest-path",
+          "tools/catalogue/Cargo.toml",
+          "--locked",
+          "--all-features",
+          "--all-targets",
+          "--lcov",
+          "--output-path",
+          "/workspace/scratch/18b18f1a523c/rare-venomics/artifacts/verification/baseline-ready/rust-lcov.info"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 35.461,
+        "log": "rust-coverage.log"
+      },
+      {
+        "name": "rust-advisories",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "audit",
+          "--file",
+          "tools/catalogue/Cargo.lock",
+          "--deny",
+          "warnings"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 16.27,
+        "log": "rust-advisories.log"
+      },
+      {
+        "name": "rust-coverage-xml",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "llvm-cov",
+          "report",
+          "--manifest-path",
+          "tools/catalogue/Cargo.toml",
+          "--cobertura",
+          "--output-path",
+          "/workspace/scratch/18b18f1a523c/rare-venomics/artifacts/verification/baseline-ready/rust-coverage.xml"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 0.076,
+        "log": "rust-coverage-xml.log"
+      },
+      {
+        "name": "sesame-rust-coverage",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "llvm-cov",
+          "--manifest-path",
+          "tools/sesame-rs/Cargo.toml",
+          "--locked",
+          "--workspace",
+          "--no-default-features",
+          "--all-targets",
+          "--lcov",
+          "--output-path",
+          "/workspace/scratch/18b18f1a523c/rare-venomics/artifacts/verification/baseline-ready/sesame-rust-lcov.info"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 1.495,
+        "log": "sesame-rust-coverage.log"
+      },
+      {
+        "name": "sesame-rust-advisories",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "audit",
+          "--file",
+          "tools/sesame-rs/Cargo.lock",
+          "--deny",
+          "warnings"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 8.463,
+        "log": "sesame-rust-advisories.log"
+      },
+      {
+        "name": "sesame-rust-coverage-xml",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "llvm-cov",
+          "report",
+          "--manifest-path",
+          "tools/sesame-rs/Cargo.toml",
+          "--cobertura",
+          "--output-path",
+          "/workspace/scratch/18b18f1a523c/rare-venomics/artifacts/verification/baseline-ready/sesame-rust-coverage.xml"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 0.075,
+        "log": "sesame-rust-coverage-xml.log"
+      },
+      {
+        "name": "sesame-rust-dependency-inventory",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "metadata",
+          "--manifest-path",
+          "tools/sesame-rs/Cargo.toml",
+          "--locked",
+          "--no-default-features",
+          "--format-version",
+          "1"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 0.013,
+        "log": "sesame-rust-dependency-inventory.log"
+      },
+      {
+        "name": "patch-coverage",
+        "command": [
+          "diff-cover",
+          "/workspace/scratch/18b18f1a523c/rare-venomics/artifacts/verification/baseline-ready/python-coverage.xml",
+          "/workspace/scratch/18b18f1a523c/rare-venomics/artifacts/verification/baseline-ready/rust-coverage.xml",
+          "/workspace/scratch/18b18f1a523c/rare-venomics/artifacts/verification/baseline-ready/sesame-rust-coverage.xml",
+          "--compare-branch",
+          "8a157bacaa2b7a7f04728c8a6f11e9524f45c644",
+          "--include-untracked",
+          "--branch-coverage",
+          "--fail-under",
+          "90"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 0.105,
+        "log": "patch-coverage.log"
+      },
+      {
+        "name": "python-advisories",
+        "command": [
+          "/workspace/scratch/18b18f1a523c/rare-venomics/tools/hf-release/.venv/bin/python",
+          "-m",
+          "pip_audit",
+          "--strict",
+          "--progress-spinner",
+          "off",
+          "--format",
+          "cyclonedx-json",
+          "--output",
+          "/workspace/scratch/18b18f1a523c/rare-venomics/artifacts/verification/baseline-ready/python-sbom.json"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 0.651,
+        "log": "python-advisories.log"
+      },
+      {
+        "name": "rust-dependency-inventory",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "metadata",
+          "--manifest-path",
+          "tools/catalogue/Cargo.toml",
+          "--locked",
+          "--format-version",
+          "1"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 3.598,
+        "log": "rust-dependency-inventory.log"
+      },
+      {
+        "name": "source-secrets",
+        "command": [
+          "gitleaks",
+          "dir",
+          "/tmp/atlas-source-scan-ky1nwakd/source",
+          "--no-banner",
+          "--redact=100",
+          "--config",
+          "/tmp/atlas-source-scan-ky1nwakd/default.toml",
+          "--gitleaks-ignore-path",
+          "/tmp/atlas-source-scan-ky1nwakd/empty-ignore",
+          "--ignore-gitleaks-allow"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 1.216,
+        "log": "source-secrets.log"
+      },
+      {
+        "name": "complete-history",
+        "command": [
+          "/workspace/scratch/18b18f1a523c/rare-venomics/tools/hf-release/.venv/bin/python",
+          "-c",
+          "import subprocess; assert subprocess.check_output(['git','rev-parse','--is-shallow-repository'],text=True).strip() == 'false'"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 0.016,
+        "log": "complete-history.log"
+      },
+      {
+        "name": "history-secrets",
+        "command": [
+          "/workspace/scratch/18b18f1a523c/rare-venomics/tools/hf-release/.venv/bin/python",
+          "scripts/hooks.py",
+          "scan-history"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 4.156,
+        "log": "history-secrets.log"
+      }
+    ],
+    "failed_checks": [],
+    "elapsed_seconds": 247.928,
+    "completed_at": "2026-12-12T01:21:26.896184+00:00"
+  },
+  "initial_attempt": "The initial missing-tool/context/hook failure is retained outside Git in baseline-initial; source files were unchanged before the repaired baseline.",
+  "actual_native_hook_installed": true,
+  "privacy_setup_receipt_sha256": "2b57cdb61285d92f4a0c6cfbbd25906c0d999275bac9bdae0ca8136a7e903513"
+}

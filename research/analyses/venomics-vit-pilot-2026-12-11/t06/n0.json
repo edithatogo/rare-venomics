@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "gate": "N0",
+  "date": "2026-12-11",
+  "decision": "benchmark_only",
+  "question": "How consistent are the observed prior-to-12-month whole-blood expression differences across the eleven complete people in the GSE92866 deposit, and how sensitive are complete-family summaries to omitting one person?",
+  "independent_stream": "T06 venom allergy/immunotherapy, separate from acute natural envenomation and from GSE287744 neural-cell exposures",
+  "prior_use": "Original 2018 paired analysis and 2019 collection plus 2024 explicit GSE92866 reuse already exist. No claim to discover VIT response mechanisms or first reuse.",
+  "increment": "A source-verified 11-person denominator, raw-CEL scan-day structure, fixed complete 18,487-feature family and transparent person heterogeneity/leave-one-out sensitivity.",
+  "strongest_disconfirmation": [
+    "Source paper already reports a longitudinal whole-blood analysis; the project may add reproducibility detail without standalone scientific novelty.",
+    "Leave-one-person-out robustness is not external validation or proof of a causal treatment effect.",
+    "All matched visits share person and instrument scan day but treatment remains inseparable from elapsed time and unmeasured longitudinal changes.",
+    "No paired blood-count observations are deposited, so composition-adjusted and cell-specific claims are unsupported."
+  ],
+  "provisional_journal": "Toxins or Toxicon:X only if N2 supports a combined reproducibility contribution; no standalone submission selected.",
+  "no_standalone_paper_promise": true,
+  "search_receipt": "research/analyses/venomics-vit-pilot-2026-12-11/t06/n1-searches.json",
+  "admission": "Prepare and independently qualify the exact consumer, then immutable freeze before new effects. Preserve the prior neural-cell N1 and results unchanged."
+}

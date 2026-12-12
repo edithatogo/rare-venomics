@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "gate": "N1",
+  "date": "2026-12-11",
+  "timezone": "Australia/Brisbane",
+  "decision": "benchmark_only",
+  "europe_pmc": [
+    {
+      "query": "\"GSE287744\"",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22GSE287744%22&format=json&pageSize=100&resultType=core",
+      "retrieved_at_utc": "2026-12-11T01:32:51.882804+00:00",
+      "response_sha256": "c967111cc6fe1f65fa681c15f411b7742bcd6092f3d8ba347963a54805446b0d",
+      "hit_count": 1,
+      "next_cursor_mark": null,
+      "returned": [
+        {
+          "id": "40149917",
+          "source": "MED",
+          "pmid": "40149917",
+          "pmcid": "PMC11940042",
+          "doi": "10.3390/biom15030381",
+          "title": "Neurocellular Stress Response to Mojave Type A Rattlesnake Venom: Study of Molecular Mechanisms Using Human iPSC-Derived Neural Stem Cell Model.",
+          "firstPublicationDate": "2025-03-06"
+        }
+      ]
+    },
+    {
+      "query": "\"Mojave\" AND \"neural stem\"",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22Mojave%22+AND+%22neural+stem%22&format=json&pageSize=100&resultType=core",
+      "error": "The read operation timed out"
+    },
+    {
+      "query": "\"Mojave\" AND \"neural\" AND SRC:PPR",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22Mojave%22+AND+%22neural%22+AND+SRC%3APPR&format=json&pageSize=100&resultType=core",
+      "retrieved_at_utc": "2026-12-11T01:33:24.679332+00:00",
+      "response_sha256": "97db9b63871c7892888ebb327078cafbd980cd76f42dc3d31e2f8dfac9b6f485",
+      "hit_count": 3,
+      "next_cursor_mark": null,
+      "returned": [
+        {
+          "id": "PPR513607",
+          "source": "PPR",
+          "pmid": null,
+          "pmcid": null,
+          "doi": "10.1101/2022.06.28.497904",
+          "title": "Neural underpinnings of action adaptation in the subthalamic nucleus",
+          "firstPublicationDate": "2022-07-05"
+        },
+        {
+          "id": "PPR95924",
+          "source": "PPR",
+          "pmid": null,
+          "pmcid": null,
+          "doi": "10.7287/peerj.preprints.3439v6",
+          "title": "­ Predicting  <i>Pinus monophylla</i>  forest cover in the Baja California desert by remote sensing",
+          "firstPublicationDate": "2018-03-20"
+        },
+        {
+          "id": "PPR227980",
+          "source": "PPR",
+          "pmid": null,
+          "pmcid": null,
+          "doi": "10.21203/rs.3.rs-29119/v2",
+          "title": "Virtual Screening on Indonesian Herbal Compounds as COVID-19 Supportive Therapy: Machine Learning and Pharmacophore Modelling Approaches",
+          "firstPublicationDate": "2020-10-20"
+        }
+      ]
+    },
+    {
+      "query": "\"GSE287744\" AND (donor OR reproducib* OR robust*)",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22GSE287744%22+AND+%28donor+OR+reproducib%2A+OR+robust%2A%29&format=json&pageSize=100&resultType=core",
+      "error": "The read operation timed out"
+    },
+    {
+      "query": "\"10.3390/biom15030381\"",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%2210.3390%2Fbiom15030381%22&format=json&pageSize=100&resultType=core",
+      "error": "The read operation timed out"
+    }
+  ],
+  "web_searches": [
+    {
+      "engine": "system1",
+      "queries": [
+        "\"GSE287744\"",
+        "\"10.3390/biom15030381\"",
+        "site:biorxiv.org \"venom\" \"neural stem\" transcriptome donor",
+        "site:medrxiv.org \"GSE287744\" OR \"Micrurus\""
+      ],
+      "note": "The last supplementary query used a non-target genus; retained as an unsuccessful ancillary search and corrected in the next batch.",
+      "retrieved_primary": [
+        "https://www.mdpi.com/2218-273X/15/3/381",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11940042/",
+        "https://pubmed.ncbi.nlm.nih.gov/40149917/"
+      ]
+    },
+    {
+      "engine": "system1",
+      "queries": [
+        "site:ncbi.nlm.nih.gov/geo \"Mojave\" \"neural\"",
+        "site:biorxiv.org \"GSE287744\" OR (\"Mojave\" \"neural\")",
+        "site:medrxiv.org \"GSE287744\" OR (\"Mojave\" \"neural\")",
+        "\"GSE287744\" \"donor\" \"robustness\""
+      ],
+      "retrieved_primary": [
+        "https://pubmed.ncbi.nlm.nih.gov/40149917/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11940042/"
+      ],
+      "screening": "No distinct relevant preprint, new donor-response dataset, or independently executed exact-question reanalysis was identified among these returned records. Search coverage is bounded; no nonexistence claim."
+    }
+  ],
+  "primary_checks": [
+    {
+      "url": "https://www.strand-ngs.com/FAQ",
+      "interpretation": "Vendor describes distributing multiply mapping reads proportionally across mapped genes. Consistent with fractional allocation, not proof of the study's exact v4.1 settings."
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11940042/",
+      "pmid": "40149917",
+      "doi": "10.3390/biom15030381",
+      "interpretation": "Original four-individual 24-library experiment; same input data and reported response question. New consumer is a descriptive reproducibility benchmark with different normalization and no inferential test."
+    },
+    {
+      "url": "https://www.mdpi.com/journal/toxins/about",
+      "interpretation": "Current journal scope covers toxinology and reproducible computational detail. Conditional combined benchmark fit only; fees/indexing/submission policies are N3 work."
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE287744",
+      "status": "web renderer returned browser challenge; no bypass attempted. Ordinary official text endpoint separately succeeded."
+    }
+  ],
+  "retry_and_repository_check": [
+    {
+      "query": "\"GSE287744\" AND (donor OR reproducib* OR robust*)",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22GSE287744%22+AND+%28donor+OR+reproducib%2A+OR+robust%2A%29&format=json&pageSize=100",
+      "retrieved_at_utc": "2026-12-11T01:36:50.982782+00:00",
+      "bytes": 1284,
+      "sha256": "995923aa7aa394d985c5950657d5a8652a87e37f5d3f5f9d140395c3c8b1bd18",
+      "hit_count": 1,
+      "returned": [
+        {
+          "pmid": "40149917",
+          "pmcid": "PMC11940042",
+          "doi": "10.3390/biom15030381"
+        }
+      ]
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE287744&targ=self&form=text&view=full",
+      "retrieved_at_utc": "2026-12-11T01:36:50.983849+00:00",
+      "bytes": 5465,
+      "sha256": "026ce11d577041c91baa6662d8dbaa0615ffc52915d6d56571355598af9be5b0",
+      "series_last_update": "2025-04-02",
+      "linked_samples": 24,
+      "interpretation": "Exact identity with received immutable source; no changed series metadata observed."
+    }
+  ],
+  "preprint_screening": "Three Europe PMC preprint hits concern subthalamic action adaptation, desert forest remote sensing and a herbal virtual screen; titles/questions are unrelated to this neural-cell venom reanalysis. They do not supply independent observations.",
+  "original_measurements": "GSE287744 originals already published and preserved; all 24 libraries overlap the original publication.",
+  "original_derived_analysis": "The source paper reports response/pathway analyses; its outcomes were visible before N1. No new consumer effect summary was run before this freeze.",
+  "new_analysis": "Equal-weight donor differences, complete eligible feature family, donor heterogeneity and LOO stability without population inference.",
+  "additional_external_data": "None added to the numerical analysis.",
+  "limitations": "Three initial Europe PMC queries timed out; the exact method query was successfully retried, DOI and broader subject checks are supported by returned primary web sources. Bounded indexed searches and current series readback do not establish absence of other reuse."
+}

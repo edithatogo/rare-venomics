@@ -1,0 +1,287 @@
+{
+  "schema_version": 2,
+  "workflow_id": "rare-venomics-agentic-panel-v2",
+  "review_id": "pr202-publication-projection-independent-review-v2-2026-12-10",
+  "reviewed_on": "2026-12-10",
+  "timezone": "Australia/Brisbane",
+  "candidate_revision": {
+    "kind": "two frozen local publication projections",
+    "original_revision": "46f250de85e37b5834226ada1bef36b2eca0f317",
+    "original_tree": "0ade04ea5818340a1be237f47e8e13cafa449046",
+    "projection_sha256": [
+      "dfcbba825041084d094ad1f7551658b45a0a44b9e5fe601b678d7eb73019996a",
+      "3faf521b832898c3c2b2c3b810a2a2948d65dfa4dbea810d01c5634ba2e4b7eb"
+    ]
+  },
+  "scope": "Independent reversible content, original-identity and historical-scope receiving of two publication projections. No scanner, hook, policy or scientific qualification.",
+  "execution_mode": "Actual independent read-only single reviewer context",
+  "reviewers": [
+    {
+      "context": "/root/design_review",
+      "role_ids": [
+        "R06"
+      ],
+      "independent_of_projection_author": true,
+      "author_context": "/root"
+    }
+  ],
+  "findings": [
+    {
+      "id": "PP01",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Each projection preserves all original payload values and has an exact byte-level inverse.",
+      "evidence": [
+        {
+          "repository_path": "research/qualification/pr198-active-plan-graph-independent-review-v2-2026-12-10.json",
+          "original": {
+            "bytes": 28165,
+            "sha256": "f5616b71834311d634694898b86024734c57415e106c9a97bb93cd35bf24eeb4",
+            "git_blob": "a67e62a19477457639e8d204ecd7597eae1b4847",
+            "revision": "46f250de85e37b5834226ada1bef36b2eca0f317",
+            "immutable_url": "https://github.com/edithatogo/rare-venomics/blob/46f250de85e37b5834226ada1bef36b2eca0f317/research/qualification/pr198-active-plan-graph-independent-review-v2-2026-12-10.json"
+          },
+          "projection": {
+            "bytes": 30081,
+            "sha256": "dfcbba825041084d094ad1f7551658b45a0a44b9e5fe601b678d7eb73019996a",
+            "git_blob": "71b15e3ff4b3ed9d506c4c5bc2f720d37cfa599d"
+          },
+          "enumerated_renames": [
+            "/evidence/0",
+            "/evidence/1",
+            "/evidence/2",
+            "/evidence/3",
+            "/evidence/4",
+            "/evidence/5",
+            "/evidence/6",
+            "/evidence/7",
+            "/evidence/8",
+            "/evidence/9",
+            "/evidence/10",
+            "/evidence/11",
+            "/evidence/12"
+          ],
+          "rename_count": 13,
+          "duplicate_JSON_properties": false,
+          "preexisting_evidence_id_collision": false,
+          "all_original_payload_values_and_conclusions_unchanged": true,
+          "property_and_document_order_preserved_except_leading_provenance": true,
+          "inverse_without_reserialization_sha256": "f5616b71834311d634694898b86024734c57415e106c9a97bb93cd35bf24eeb4",
+          "inverse_byte_equal_to_original": true,
+          "unmodified_payload_serialization_preserved": true,
+          "explicit_historical_cutoff_and_projection_status": true
+        },
+        {
+          "repository_path": "research/qualification/baseb2-independent-structural-checks.json",
+          "original": {
+            "bytes": 29393,
+            "sha256": "8c861b95bd524d87b6c7489ddc89df001f9e4856a3ff3f8d4dcb8e26d2f3a339",
+            "git_blob": "6a7cc2480d992a2d4ed5f5963dbd5c02794777cf",
+            "revision": "46f250de85e37b5834226ada1bef36b2eca0f317",
+            "immutable_url": "https://github.com/edithatogo/rare-venomics/blob/46f250de85e37b5834226ada1bef36b2eca0f317/research/qualification/baseb2-independent-structural-checks.json"
+          },
+          "projection": {
+            "bytes": 31269,
+            "sha256": "3faf521b832898c3c2b2c3b810a2a2948d65dfa4dbea810d01c5634ba2e4b7eb",
+            "git_blob": "602a00a0ce90f3b6df703fd9062d1512ee108536"
+          },
+          "enumerated_renames": [
+            "/evidence/0",
+            "/evidence/1",
+            "/evidence/2",
+            "/evidence/3",
+            "/evidence/4",
+            "/evidence/5",
+            "/evidence/6",
+            "/evidence/7",
+            "/evidence/8",
+            "/evidence/9",
+            "/evidence/10",
+            "/evidence/11",
+            "/evidence/12"
+          ],
+          "rename_count": 13,
+          "duplicate_JSON_properties": false,
+          "preexisting_evidence_id_collision": false,
+          "all_original_payload_values_and_conclusions_unchanged": true,
+          "property_and_document_order_preserved_except_leading_provenance": true,
+          "inverse_without_reserialization_sha256": "8c861b95bd524d87b6c7489ddc89df001f9e4856a3ff3f8d4dcb8e26d2f3a339",
+          "inverse_byte_equal_to_original": true,
+          "unmodified_payload_serialization_preserved": true,
+          "explicit_historical_cutoff_and_projection_status": true
+        }
+      ],
+      "observation": "Exactly13 property-name changes per file, one explicit leading provenance member, no duplicate/colliding property, exact inverse to both SHA256/Git original identities.",
+      "interpretation": "Transparent reversible publication representation; original byte identity is not claimed for the projection.",
+      "recommended_action": "Retain provenance and use the immutable original or verified inverse wherever the original digest is enforced.",
+      "status": "resolved"
+    },
+    {
+      "id": "PP02",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Publication equivalence does not establish gate clearance.",
+      "evidence": [
+        "pr202-evidence-label-nonsecret-independent-review-v2-2026-12-10.json",
+        "projection receiving scope"
+      ],
+      "observation": "No scanner/hook was run; original failed46 history remains and the central wrapper/registry repair is separately authored.",
+      "interpretation": "Do not infer staged or full-history success from the projections.",
+      "recommended_action": "Receive the separate exact producer/consumer repair and actual gate results.",
+      "status": "held"
+    }
+  ],
+  "actual_receiving": {
+    "scope": "Independent read-only source/projection receiving only. No scanner or policy qualification.",
+    "actual_methods": [
+      "Strict duplicate-aware JSON parse and recursive field-path inventory",
+      "All-data semantic equality after only13 enumerated property renames and provenance removal",
+      "Independent raw leading-member removal and byte replacement; no JSON reserialization in inverse",
+      "SHA256, byte and Git-blob recomputation against exact source pins and previously received46f tree"
+    ],
+    "author": "/root",
+    "reviewer": "/root/design_review",
+    "source_receiving_sha256": "1624cb53998fb41be9f513e74eedcf706c76dbd9232cca2946c6374ed2ab5ada",
+    "original_revision": "46f250de85e37b5834226ada1bef36b2eca0f317",
+    "files": [
+      {
+        "repository_path": "research/qualification/pr198-active-plan-graph-independent-review-v2-2026-12-10.json",
+        "original": {
+          "bytes": 28165,
+          "sha256": "f5616b71834311d634694898b86024734c57415e106c9a97bb93cd35bf24eeb4",
+          "git_blob": "a67e62a19477457639e8d204ecd7597eae1b4847",
+          "revision": "46f250de85e37b5834226ada1bef36b2eca0f317",
+          "immutable_url": "https://github.com/edithatogo/rare-venomics/blob/46f250de85e37b5834226ada1bef36b2eca0f317/research/qualification/pr198-active-plan-graph-independent-review-v2-2026-12-10.json"
+        },
+        "projection": {
+          "bytes": 30081,
+          "sha256": "dfcbba825041084d094ad1f7551658b45a0a44b9e5fe601b678d7eb73019996a",
+          "git_blob": "71b15e3ff4b3ed9d506c4c5bc2f720d37cfa599d"
+        },
+        "enumerated_renames": [
+          "/evidence/0",
+          "/evidence/1",
+          "/evidence/2",
+          "/evidence/3",
+          "/evidence/4",
+          "/evidence/5",
+          "/evidence/6",
+          "/evidence/7",
+          "/evidence/8",
+          "/evidence/9",
+          "/evidence/10",
+          "/evidence/11",
+          "/evidence/12"
+        ],
+        "rename_count": 13,
+        "duplicate_JSON_properties": false,
+        "preexisting_evidence_id_collision": false,
+        "all_original_payload_values_and_conclusions_unchanged": true,
+        "property_and_document_order_preserved_except_leading_provenance": true,
+        "inverse_without_reserialization_sha256": "f5616b71834311d634694898b86024734c57415e106c9a97bb93cd35bf24eeb4",
+        "inverse_byte_equal_to_original": true,
+        "unmodified_payload_serialization_preserved": true,
+        "explicit_historical_cutoff_and_projection_status": true
+      },
+      {
+        "repository_path": "research/qualification/baseb2-independent-structural-checks.json",
+        "original": {
+          "bytes": 29393,
+          "sha256": "8c861b95bd524d87b6c7489ddc89df001f9e4856a3ff3f8d4dcb8e26d2f3a339",
+          "git_blob": "6a7cc2480d992a2d4ed5f5963dbd5c02794777cf",
+          "revision": "46f250de85e37b5834226ada1bef36b2eca0f317",
+          "immutable_url": "https://github.com/edithatogo/rare-venomics/blob/46f250de85e37b5834226ada1bef36b2eca0f317/research/qualification/baseb2-independent-structural-checks.json"
+        },
+        "projection": {
+          "bytes": 31269,
+          "sha256": "3faf521b832898c3c2b2c3b810a2a2948d65dfa4dbea810d01c5634ba2e4b7eb",
+          "git_blob": "602a00a0ce90f3b6df703fd9062d1512ee108536"
+        },
+        "enumerated_renames": [
+          "/evidence/0",
+          "/evidence/1",
+          "/evidence/2",
+          "/evidence/3",
+          "/evidence/4",
+          "/evidence/5",
+          "/evidence/6",
+          "/evidence/7",
+          "/evidence/8",
+          "/evidence/9",
+          "/evidence/10",
+          "/evidence/11",
+          "/evidence/12"
+        ],
+        "rename_count": 13,
+        "duplicate_JSON_properties": false,
+        "preexisting_evidence_id_collision": false,
+        "all_original_payload_values_and_conclusions_unchanged": true,
+        "property_and_document_order_preserved_except_leading_provenance": true,
+        "inverse_without_reserialization_sha256": "8c861b95bd524d87b6c7489ddc89df001f9e4856a3ff3f8d4dcb8e26d2f3a339",
+        "inverse_byte_equal_to_original": true,
+        "unmodified_payload_serialization_preserved": true,
+        "explicit_historical_cutoff_and_projection_status": true
+      }
+    ],
+    "scanner_or_hook_run": false,
+    "scanner_clearance_claimed": false,
+    "files_modified": [],
+    "result": "pass"
+  },
+  "attempted_falsification": [
+    {
+      "challenge": "A projection might silently change review values, types, decisions, ordering or unrelated names.",
+      "actual_method": "Strict duplicate-aware parse, full recursive property inventory and direct raw-byte inverse without reserialization.",
+      "outcome": "All original bytes reproduced exactly; only26 enumerated property names and new provenance differ."
+    },
+    {
+      "challenge": "Provenance might point to a convenient but different original.",
+      "actual_method": "Recomputed each original SHA256/size/Git blob, checked immutable URL construction and matched the previously received46f remote-tree blobs.",
+      "outcome": "Both original identities agree exactly."
+    },
+    {
+      "challenge": "Publication could launder old scientific cutoff claims into current acceptance.",
+      "actual_method": "Read leading status/scope provenance and canonical-history binding.",
+      "outcome": "Historical cutoff and non-original status explicit;830160bf superseding history bound."
+    }
+  ],
+  "strongest_alternative_explanation": "A renamed-field derivative at the same repository path could be mistaken for the immutable original, or be used as evidence that a scanner passed. Leading provenance, exact inverse and explicit reader/gate limits prevent those claims; raw-checksum readers still require the original object.",
+  "adversarial_findings": {
+    "material_projection_findings": 0,
+    "exact_inverse_count": 2,
+    "unobserved_reader_compatibility_claimed": false,
+    "scanner_clearance_claimed": false
+  },
+  "decision": "Accept the exactdfcbba82/3faf521b publication projections as reversible representations only. Preserve original46f objects and failed evidence; separate policy/gate qualification remains outstanding.",
+  "decision_impact": "Supports transparent publication without mutating frozen proof values or claiming original raw-file identity. No rule exclusion, policy bypass or scientific promotion.",
+  "limitations": [
+    "No scanner, hook, full-history qualification or policy execution performed.",
+    "No assertion that unexamined consumers expecting the old field name accept the projection.",
+    "Original-digest consumers must use immutable46f objects or verify the inverse.",
+    "No actual clinical, M, effect or selection data inspected."
+  ],
+  "evidence": [
+    {
+      "path": "design-review-evidence/pr202-publication-projections-independent-2026-12-10/receiving.json",
+      "bytes": 4206,
+      "sha256": "d1b8c1dbf73559b029a36fce8641c5ea6af7b30482683ce894dda2fe9816ed9d"
+    },
+    {
+      "path": "integration-handoff-2026-12-10/publication-projections-2026-12-10/projection-receiving.json",
+      "bytes": 3125,
+      "sha256": "1624cb53998fb41be9f513e74eedcf706c76dbd9232cca2946c6374ed2ab5ada"
+    },
+    {
+      "path": "design-review-evidence/pr202-evidence-label-nonsecret-independent-review-v2-2026-12-10.json",
+      "bytes": 14832,
+      "sha256": "b8b3ea59eee1685fc0fb8f461d52e5656b1d458363b9db850d59e5d028b5601d"
+    }
+  ],
+  "paired_markdown": {
+    "path": "design-review-evidence/pr202-publication-projection-independent-review-v2-2026-12-10.md",
+    "bytes": 2606,
+    "sha256": "4babc604707593e27801e9718ba7b885248f4538a2d21688c6f9d08d3e164540"
+  },
+  "tracked_files_modified": false,
+  "remote_mutations": false
+}

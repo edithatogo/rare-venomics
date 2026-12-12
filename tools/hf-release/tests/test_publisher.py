@@ -140,6 +140,163 @@ class Contracts(unittest.TestCase):
                 "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132181/suppl/GSE132181_metadata.txt.gz"
             )
 
+    def test_exact_reviewed_remaining_small_original_urls(self):
+        selections = (
+            ("GSE191nnn", "GSE191274", "GSE191274_Raw_counts.txt.gz"),
+            ("GSE152nnn", "GSE152421", "GSE152421_raw_counts.txt.gz"),
+            ("GSE152nnn", "GSE152421", "GSE152421_processed_data.txt.gz"),
+            ("GSE261nnn", "GSE261305", "GSE261305_RCC_files_Final.xlsx"),
+            ("GSE261nnn", "GSE261305", "GSE261305_normalized.xls.gz"),
+            ("GSE289nnn", "GSE289159", "GSE289159_GeneCounts_allSamples.txt.gz"),
+            ("GSE309nnn", "GSE309381", "GSE309381_normalized_count.txt.gz"),
+            ("GSE152nnn", "GSE152427", "GSE152427_Matrix_Signal_Intensities.txt.gz"),
+            ("GSE299nnn", "GSE299394", "GSE299394_Sample_bVals_detP.txt.gz"),
+        )
+        for group, accession, filename in selections:
+            prefix = f"https://ftp.ncbi.nlm.nih.gov/geo/series/{group}/{accession}/suppl/"
+            url = prefix + filename
+            self.assertIn(url, publisher.REVIEWED_DATA_SOURCES)
+            publisher.validate_external_source(url)
+            for changed in (
+                url + "?download=1",
+                url + "#other",
+                prefix + accession + "_metadata.txt.gz",
+                url.replace(accession, accession + "0"),
+            ):
+                with self.subTest(url=changed), self.assertRaises(publisher.ReleaseError):
+                    publisher.validate_external_source(changed)
+
+    def test_exact_reviewed_wave7_matrix_urls(self):
+        prefix = "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132181/suppl/"
+        for filename in ("GSE132181_BetaValues.csv.gz", "GSE132181_MethUnmeth.csv.gz"):
+            url = prefix + filename
+            with self.subTest(filename=filename):
+                publisher.validate_external_source(url)
+            with self.subTest(query=filename), self.assertRaises(publisher.ReleaseError):
+                publisher.validate_external_source(url + "?unexpected=1")
+        with self.assertRaises(publisher.ReleaseError):
+            publisher.validate_external_source(prefix + "GSE132181_metadata.txt.gz")
+
+    def test_exact_reviewed_processed_methylation_original_urls(self):
+        selections = (
+            ("GSE116nnn", "GSE116300", "GSE116300_18.05.30.for.GEO.processed.M.values.txt.gz"),
+            ("GSE116nnn", "GSE116300", "GSE116300_18.05.30.for.GEO.processed.beta.values.txt.gz"),
+            ("GSE125nnn", "GSE125367", "GSE125367_Matrix_signal_intensities.txt.gz"),
+            ("GSE167nnn", "GSE167230", "GSE167230_Matrix_Beta_normalized.txt.gz"),
+            ("GSE128nnn", "GSE128801", "GSE128801_average_beta_matrix.txt.gz"),
+            ("GSE128nnn", "GSE128801", "GSE128801_signal_intensities_matrix.txt.gz"),
+            ("GSE221nnn", "GSE221644", "GSE221644_matrix_processed.txt.gz"),
+            ("GSE191nnn", "GSE191276", "GSE191276_Matrix_signal_intensities.txt.gz"),
+            ("GSE218nnn", "GSE218186", "GSE218186_Kabuki_GEO_beta_detPv2.txt.gz"),
+            ("GSE86nnn", "GSE86829", "GSE86829_hm450_processed.txt.gz"),
+            ("GSE221nnn", "GSE221644", "GSE221644_matrix_signal_intensities.txt.gz"),
+            ("GSE269nnn", "GSE269416", "GSE269416_290n.DEE.metharray.normalized.beta.geo.txt.gz"),
+            ("GSE86nnn", "GSE86831", "GSE86831_epic_processed.txt.gz"),
+            ("GSE86nnn", "GSE86832", "GSE86832_bigTable.tsv.gz"),
+        )
+        for group, accession, filename in selections:
+            prefix = f"https://ftp.ncbi.nlm.nih.gov/geo/series/{group}/{accession}/suppl/"
+            url = prefix + filename
+            with self.subTest(source=url):
+                publisher.validate_external_source(url)
+            for changed in (
+                url + "?download=1",
+                url + "#other",
+                url.replace("https://", "http://", 1),
+                prefix + accession + "_metadata.txt.gz",
+                prefix + filename + ".unreviewed",
+            ):
+                with self.subTest(unselected=changed), self.assertRaises(publisher.ReleaseError):
+                    publisher.validate_external_source(changed)
+        for unselected in (
+            "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE86nnn/GSE86833/suppl/GSE86833_RAW.tar",
+            "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE154nnn/GSE154566/suppl/GSE154566_RAW.tar",
+        ):
+            with self.subTest(unselected=unselected), self.assertRaises(publisher.ReleaseError):
+                publisher.validate_external_source(unselected)
+
+    def test_venomics_curation_sources_reject_adjacent_unreviewed_urls(self):
+        urls = [
+            url
+            for url in publisher.REVIEWED_DATA_SOURCES
+            if "/PXD043541/" in url
+            or ("/geo/samples/" in url and url.endswith(".CEL.gz"))
+            or "biomolecules-14-00278-s001.zip" in url
+        ]
+        self.assertEqual(len(urls), 91)
+        for url in urls:
+            publisher.validate_external_source(url)
+            for changed in (
+                url + ".unreviewed",
+                url + "?unreviewed=1",
+                url.replace("https://", "http://", 1),
+            ):
+                with self.subTest(source=changed), self.assertRaises(publisher.ReleaseError):
+                    publisher.validate_external_source(changed)
+        for unselected in (
+            "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/07/PXD043541/ATX_F24_5xdil_Rep03_Run_01.raw",
+            "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2438nnn/GSM2438963/suppl/unreviewed.CEL.gz",
+        ):
+            with self.assertRaises(publisher.ReleaseError):
+                publisher.validate_external_source(unselected)
+
+    def test_early_vit_sources_remain_exact_url_and_checksum_bounded(self):
+        urls = (
+            "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE240nnn/GSE240503/suppl/"
+            "GSE240503_SYSTACT_Th2_RNAseq_processed_data_20230801_for_geo_sorted.xlsx",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11599746/fullTextXML",
+            "https://zenodo.org/api/records/13926742/files/systact-code.zip/content",
+        )
+        for url in urls:
+            publisher.validate_external_source(url)
+            for changed in (url + "?unreviewed=1", url.replace("https://", "http://", 1)):
+                with self.subTest(source=changed), self.assertRaises(publisher.ReleaseError):
+                    publisher.validate_external_source(changed)
+        for unselected in (
+            urls[0].replace("GSE240503_", "unreviewed_"),
+            urls[1].replace("fullTextXML", "supplementaryFiles"),
+            urls[2].replace("13926742", "14001917"),
+        ):
+            with self.subTest(source=unselected), self.assertRaises(publisher.ReleaseError):
+                publisher.validate_external_source(unselected)
+        manifest = dict(self.manifest)
+        manifest["objects"] = [
+            {
+                "kind": "external_source",
+                "cache_path": "source/code.zip",
+                "path_in_repo": "bronze/code.zip",
+                "source_url": urls[2],
+                "size_bytes": 55165,
+                "sha256": "90145dbc5cff1cc273e7bd6fcb21e305176d39ed464d2ec64a85f61d10cdfb66",
+                "redistribution_basis": "Source-specific licence notice retained",
+            }
+        ]
+        with self.assertRaises(publisher.ReleaseError):
+            publisher.validate_manifest(manifest)
+        manifest["objects"][0]["md5"] = "35d731cd8baada4bea38ea2498eeeb96"
+        publisher.validate_manifest(manifest)
+
+    def test_early_vit_supplements_reject_unreviewed_neighbors(self):
+        prefix = "https://pmc-oa-opendata.s3.amazonaws.com/PMC11599746.1/"
+        names = (
+            "41467_2024_54684_MOESM1_ESM.pdf",
+            "41467_2024_54684_MOESM2_ESM.pdf",
+            "41467_2024_54684_MOESM4_ESM.xlsx",
+        )
+        for name in names:
+            url = prefix + name
+            publisher.validate_external_source(url)
+            for changed in (
+                url + "?unreviewed=1",
+                url.replace("https://", "http://", 1),
+                url.replace("PMC11599746.1", "PMC11599746.2"),
+                url + ".unreviewed",
+            ):
+                with self.subTest(source=changed), self.assertRaises(publisher.ReleaseError):
+                    publisher.validate_external_source(changed)
+        with self.assertRaises(publisher.ReleaseError):
+            publisher.validate_external_source(prefix + "41467_2024_54684_MOESM3_ESM.pdf")
+
     def test_dry_run_generates_exact_manifest_and_deterministic_provenance(self):
         body = json.dumps(self.manifest).encode()
         payloads = publisher.prepare(self.manifest, body, self.root, self.root, False, None)
@@ -514,6 +671,26 @@ class HubContracts(unittest.TestCase):
         api = SimpleNamespace(get_paths_info=lambda **kwargs: [info])
         with self.assertRaises(publisher.ReleaseError):
             publisher.verify_remote(api, publisher.HUB_REPOSITORY, "2" * 40, [payload])
+
+    def test_downloader_reports_only_exclusively_created_source_files(self):
+        from io import BytesIO
+        from unittest.mock import patch
+
+        destination = self.root / "GSE97362_RAW.tar"
+        obj = {
+            **self.row,
+            "kind": "source_archive",
+            "accession": "GSE97362",
+            "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE97nnn/GSE97362/suppl/GSE97362_RAW.tar",
+        }
+        response = BytesIO(b"metadata\n")
+        response.status = 200
+        with patch.object(publisher, "build_opener") as opener:
+            opener.return_value.open.return_value = response
+            self.assertIs(publisher.fetch_archive(destination, obj), True)
+            self.assertIs(publisher.fetch_archive(destination, obj), False)
+        self.assertEqual(destination.read_bytes(), b"metadata\n")
+        opener.return_value.open.assert_called_once()
 
     def test_failed_download_removes_only_its_partial(self):
         from io import BytesIO

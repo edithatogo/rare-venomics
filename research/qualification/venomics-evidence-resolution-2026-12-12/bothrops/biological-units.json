@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "source_reported_animal_columns": 5,
+  "animals": [
+    {
+      "animal_id": "V02:Amazonas2018:ATXF24",
+      "table2_label": "ATXF24",
+      "table2_row": 4,
+      "table2_columns": [
+        "C",
+        "H",
+        "M",
+        "R"
+      ],
+      "table3_sample_labels": [
+        "F24_Rep_03",
+        "F24_Rep_04"
+      ],
+      "pride_stem": "ATX_F24",
+      "pride_technical_records": 6,
+      "source_reported_sex": "female",
+      "source_reported_stage": "adult",
+      "published_site": "Tapajos National Forest, Belterra; south bank",
+      "unit_disposition": "One source-reported individual column; technical labels do not add biological animals."
+    },
+    {
+      "animal_id": "V02:Amazonas2018:ATXF30",
+      "table2_label": "ATXF30",
+      "table2_row": 4,
+      "table2_columns": [
+        "D",
+        "I",
+        "N",
+        "S"
+      ],
+      "table3_sample_labels": [
+        "F30_Rep_03",
+        "F30_Rep_04"
+      ],
+      "pride_stem": "ATX_F30",
+      "pride_technical_records": 6,
+      "source_reported_sex": "female",
+      "source_reported_stage": "adult",
+      "published_site": "Tapajos National Forest, Belterra; south bank",
+      "unit_disposition": "One source-reported individual column; technical labels do not add biological animals."
+    },
+    {
+      "animal_id": "V02:Amazonas2018:ATXF31",
+      "table2_label": "ATXF31",
+      "table2_row": 4,
+      "table2_columns": [
+        "E",
+        "J",
+        "O",
+        "T"
+      ],
+      "table3_sample_labels": [
+        "F31_Rep_03",
+        "F31_Rep_04"
+      ],
+      "pride_stem": "ATX_F31",
+      "pride_technical_records": 6,
+      "source_reported_sex": "female",
+      "source_reported_stage": "adult",
+      "published_site": "Tapajos National Forest, Belterra; south bank",
+      "unit_disposition": "One source-reported individual column; technical labels do not add biological animals."
+    },
+    {
+      "animal_id": "V02:Amazonas2018:ATXO15",
+      "table2_label": "ATXO15",
+      "table2_row": 4,
+      "table2_columns": [
+        "F",
+        "K",
+        "P",
+        "U"
+      ],
+      "table3_sample_labels": [
+        "O15_Rep_03",
+        "O15_Rep_04"
+      ],
+      "pride_stem": "ATX_O15",
+      "pride_technical_records": 6,
+      "source_reported_sex": "female",
+      "source_reported_stage": "adult",
+      "published_site": "Oriximina; north bank",
+      "unit_disposition": "One source-reported individual column; technical labels do not add biological animals."
+    },
+    {
+      "animal_id": "V02:Amazonas2018:ATXO16",
+      "table2_label": "ATXO16",
+      "table2_row": 4,
+      "table2_columns": [
+        "G",
+        "L",
+        "Q",
+        "V"
+      ],
+      "table3_sample_labels": [
+        "O16_Rep_03",
+        "O16_Rep_04"
+      ],
+      "pride_stem": "ATX_O16",
+      "pride_technical_records": 6,
+      "source_reported_sex": "female",
+      "source_reported_stage": "adult",
+      "published_site": "Oriximina; north bank",
+      "unit_disposition": "One source-reported individual column; technical labels do not add biological animals."
+    }
+  ],
+  "source_anchors": [
+    {
+      "source": "2018 main article",
+      "anchor": "Section 2.1, printed page 61",
+      "supports": "Five adult female snakes, individual venom collections, two north and three south animals."
+    },
+    {
+      "source": "2018 main article",
+      "anchor": "Section 2.3, printed pages 61–62",
+      "supports": "Replicates of each individual venom and triplicate digest measurements; accepted identification workflow and exclusive spectral-count meaning."
+    },
+    {
+      "source": "2018 main article",
+      "anchor": "Section 2.4, printed page 62, and Section 2.1, page 61",
+      "supports": "Two gland RNA libraries per animal combined for the five-column expression profile; glands sampled four days after venom collection."
+    },
+    {
+      "source": "mmc6.xlsx",
+      "anchor": "Plan1!A1; C4:V4",
+      "supports": "Source identifies measurements for each individual snake and repeats the same five identifiers in each block."
+    },
+    {
+      "source": "mmc7.xlsx",
+      "anchor": "Index!A1; first column of all 94 feature sheets",
+      "supports": "Conflicting pooling caption; observed ten Rep03/04 labels."
+    }
+  ],
+  "earlier_crosswalks": [
+    {
+      "path": "research/qualification/venomics-curation-2026-12-11/v02/animals.csv",
+      "sha256": "5f0b6f6b52b2c5a8544d2ff3cd5044f84f43fbb20b9621d429ac607e3e3e14d2"
+    },
+    {
+      "path": "research/qualification/venomics-curation-2026-12-11/v02/assays.csv",
+      "sha256": "2f517089fb2dd468ef7b2280027c5828a514d7879e30e9f7a806b66ab818d687"
+    },
+    {
+      "path": "research/qualification/venomics-curation-2026-12-11/v02/file-index.csv",
+      "sha256": "024d058ae13163300b0b2075e1339a039b745ba755c8fc68054351acc920725c"
+    },
+    {
+      "path": "research/qualification/venomics-curation-2026-12-11/v02/rna-libraries.csv",
+      "sha256": "b1a5817a22d0513e2b76d0a7f12a0035a65391c901ddfbad2a6567821fa7a46b"
+    }
+  ],
+  "retained_uncertainties": [
+    "Table3 describes pooled material from four habitats; the main article and Table2 identify five individual animals from two sites. Caption error is plausible, not proven.",
+    "Rep03 and Rep04 are technical source labels. A separate preparation log was not received.",
+    "The 2018 count aggregation across replicate preparations and triplicate injections is not documented in the table or main methods.",
+    "Fractional exclusive values are retained; multiplying them to invent raw counts is not justified.",
+    "A shared SRA BioSample or matching numeric suffix cannot establish additional animal identity or linkage to the 14 clinical culprit snakes."
+  ],
+  "allowed_relation": "Published five-column specimen identifiers to the existing source-specific animal namespace, retaining provenance and conflicts.",
+  "disallowed_relation": "No new patient link, inferred pool membership, run-as-animal expansion, or causal genotype/function claim."
+}

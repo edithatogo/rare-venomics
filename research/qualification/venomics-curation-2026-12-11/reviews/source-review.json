@@ -1,0 +1,211 @@
+{
+  "schema_version": 2,
+  "review_id": "VENOMICS-CURATION-SOURCES-INDEPENDENT-2026-12-11",
+  "candidate_revision": {
+    "base": "9a2fdc8c91ea3e9e141748a4011129e5a47a37ea",
+    "state": "working candidate; exact V01/V02 file identities in independent-checks.json"
+  },
+  "scope": "Independent source/rights/unit and aggregate review only; final manifest/integrated CI/publication are outside this completed review",
+  "execution_mode": "actual_independent_agent_read_only_review",
+  "reviewers": [
+    {
+      "agent": "/root/review_sources",
+      "roles": [
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ],
+      "author_of_reviewed_files": false,
+      "model_identity": "GPT-6 Astra Pro as exposed in session; build/version not exposed",
+      "tools": "Python stdlib independent reconstruction, complete source hashing, original XML/CSV and primary webpage inspection"
+    }
+  ],
+  "findings": [
+    {
+      "id": "RS-001",
+      "role_id": "R02",
+      "severity": "minor",
+      "claim_or_check": "AIHW index-case exclusion terminology",
+      "observation": "Initial candidate called Z50 a rehabilitation procedure code. The current candidate now correctly calls it an additional diagnosis, matching official technical notes.",
+      "interpretation": "Estimated injury cases are neither raw separations nor unique people.",
+      "recommended_action": "Retain source-specific unit labels and original frozen values.",
+      "status": "resolved",
+      "evidence": [
+        "administrative-source-checks.json",
+        "https://www.aihw.gov.au/reports/injury/contact-with-animals/contents/technical-notes"
+      ]
+    },
+    {
+      "id": "RS-002",
+      "role_id": "R03",
+      "severity": "minor",
+      "claim_or_check": "Comet measurement labels",
+      "observation": "The unsupported unfiltered adjective was initially retained in two fields after the first repair; the final recheck confirms it is now absent throughout V02 curation. Files are20-field Comet search-hit tables without a verified protein-abundance/FDR export.",
+      "interpretation": "Counting hit rows or protein-name occurrences is not the original accepted abundance matrix.",
+      "recommended_action": "Keep abundance comparisons held until appropriate measured quantities and separate method/N0/N1 are received.",
+      "status": "resolved",
+      "evidence": [
+        "repair-recheck-initial.json",
+        "independent-checks.json"
+      ]
+    },
+    {
+      "id": "RS-003",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Public source locators",
+      "observation": "Transient absolute private-acquired paths were removed from current public proposals; official URLs, relative names and source hashes remain.",
+      "interpretation": "Durable acquisition claims do not rely on scratch paths.",
+      "recommended_action": "Keep local acquisition paths private and bind final publisher objects to reviewed identities.",
+      "status": "resolved",
+      "evidence": [
+        "independent-checks.json"
+      ]
+    },
+    {
+      "id": "RS-004",
+      "role_id": "R02",
+      "severity": "observation",
+      "claim_or_check": "eAtlas timing/version aggregates",
+      "observation": "Independent reconstruction exactly reproduces the entire public aggregate from both pinned sources. Source-author script replay in a separate private directory differs only by completion timestamp. All1081expanded calendar tuples are syntactically valid;265shared keys include15day and122time disagreements.",
+      "interpretation": "Overlap is not timing equivalence or an independent-person/event denominator; blank precision remains unknown.",
+      "recommended_action": "Retain source-record units, zero-clock caution, version differences and no linkage/effect claims.",
+      "status": "resolved",
+      "evidence": [
+        "independent-checks.json",
+        "replay/command.json"
+      ]
+    },
+    {
+      "id": "RS-005",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "eAtlas disclosure and reuse terms",
+      "observation": "Public output excludes IDs, individual dates/coordinates, row fingerprints, narratives and demographic cross-tabs. Exact accompanying metadata bytes/hash match the source, including required acknowledgment/disclaimer and privacy conditions.",
+      "interpretation": "The bounded quality aggregate is eligible with its mandatory metadata; no source-row mirror is admitted. The public CSIRO professional contact in mandatory source metadata is not a clinical record/contact field.",
+      "recommended_action": "Include byte-exact accompanying metadata as a declared release object and full acknowledgment/disclaimer in NOTICE.",
+      "status": "resolved",
+      "evidence": [
+        "independent-checks.json",
+        "research/qualification/venomics-curation-2026-12-11/v01/eatlas-aggregate-projection.json"
+      ]
+    },
+    {
+      "id": "RS-006",
+      "role_id": "R02",
+      "severity": "observation",
+      "claim_or_check": "Australian selectors and denominators",
+      "observation": "AllTable8numeric cells/totals match official primary text and arithmetic. Workbook cells retain2887/2173. AVIP source confirms acute-care public-hospital scope, transfer exclusions and1184/4529=26.1%, despite33.5% in discussion.",
+      "interpretation": "The119difference between2173 and2292 cannot be assigned to an error or subgroup: stated external-cause selectors differ.",
+      "recommended_action": "Preserve selectors, source-literal code strings, unresolved discrepancies and separate units; do not infer missing microdata categories or antivenom efficacy.",
+      "status": "resolved",
+      "evidence": [
+        "administrative-source-checks.json"
+      ]
+    },
+    {
+      "id": "RS-007",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Animal and technical units",
+      "observation": "All31static originals match sizes/SHA256. All30search files also match API/checksum.txt sourceSHA1s. OriginalSRA and mappings confirm5animals,30nestedMSruns,10D/Elibraries and one generic BioSample. Morbakka has6libraries sharing one male-testis BioSample and two pools of7juveniles/15polyps.",
+      "interpretation": "Technical runs, libraries or generic BioSamples do not establish additional independent animals; Morbakka contributor conflict remains.",
+      "recommended_action": "Keep dataset-qualified IDs, no extra clinical-pair joins, and no site/habitat causal or pooled-independent-animal claims.",
+      "status": "resolved",
+      "evidence": [
+        "independent-checks.json"
+      ]
+    },
+    {
+      "id": "RS-008",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Source-specific rights and projections",
+      "observation": "PRIDE exact original metadata statesCC0. Both Chironex XMLs stateCC BY4. Four public projections bind exact private response hashes and are labelled derived; personal contacts/counters are omitted. Advertised Aspera service URLs are non-secret technical locators.",
+      "interpretation": "PRIDE rights do not license the privately read Elsevier article or unacquired supplements; NCBI metadata is not relabelledCC0.",
+      "recommended_action": "Retain each source notice, license:other at aggregate dataset level, and original-versus-derived distinctions.",
+      "status": "resolved",
+      "evidence": [
+        "independent-checks.json",
+        "research/qualification/venomics-curation-2026-12-11/v02/NOTICE.md"
+      ]
+    }
+  ],
+  "decision": "accepted_for_bounded_source_curation_and_eligible_publication_subject_to_final_manifest_and_normal_receiving_gates",
+  "limitations": [
+    "Final manifest, integrated source tree, current-base CI/hook and actual HF readback are not yet reviewed or claimed.",
+    "Original2017workbook, captiveControl contributors, validated5-animal abundance export, Morbakka contributor conflict and Australian residuals remain unresolved.",
+    "No patient/event linkage, reidentification, biological effect, toxicity prediction or source-supplied experimental script was run.",
+    "Original mechanistic scientific conclusions were not revalidated; this review addresses units, source identity and rights.",
+    "Complete cached PRIDE sources are verified; the origin of the initial HTTP200 truncation is unproven and hosted full-fetch success remains to be observed."
+  ],
+  "evidence": [
+    {
+      "path": "independent-checks.json",
+      "sha256": "e4ea3c8c57b454c4c2ea300f9c478eee57c4056ae0a7c862a13398362690f384"
+    },
+    {
+      "path": "administrative-source-checks.json",
+      "sha256": "9544f2f7fad0d20a363e6f7144b6a7d34bba22584b6e261e00c2449f25c1f56c"
+    },
+    {
+      "path": "check_sources.py",
+      "sha256": "55e01ae816165714b4f6fe9779c0f64f7c42cb32830fb64183fa4978ce5cb86d"
+    },
+    {
+      "path": "replay/command.json",
+      "sha256": "8b78b6e00a74f582ff3d160487a21ba29eee9b0e5591f1ae981e737b1ef1ed6a"
+    },
+    {
+      "path": "repair-recheck-initial.json",
+      "sha256": "0272d52fec26b1c69ac28b094d8fd7b4a00cfee712eb17a11b742c8d50b70e6a"
+    }
+  ],
+  "adversarial_findings": [
+    {
+      "challenge": "Shared eAtlas IDs imply identical/exact timing",
+      "actual_test": "Independent allowlisted key comparison and precision/zero-clock cross-tab",
+      "outcome": "Falsified:15day/122time changes;40zero clocks haveunknownprecision."
+    },
+    {
+      "challenge": "All1081records are sting events/people",
+      "actual_test": "Closed-domain event-type inventory",
+      "outcome": "Falsified first claim:1013sting,61specimen,7salp; independent people/events remain unestablished."
+    },
+    {
+      "challenge": "30MSruns/10RNA libraries supply30/10independent animals",
+      "actual_test": "Native animal/Rep/Run/D/E and originalSRA crosswalk",
+      "outcome": "Falsified:5animalcontexts with technical nesting and one genericBioSample."
+    },
+    {
+      "challenge": "2173and2292 are the same Australian numerator",
+      "actual_test": "Official selector notes plus wholeTable8andfrozenTable9",
+      "outcome": "Falsified selector-equivalence;119difference unallocated."
+    },
+    {
+      "challenge": "An HTTP200 result establishes a complete source",
+      "actual_test": "Every selected search file checked by full size/SHA256 and two sourceSHA1representations",
+      "outcome": "Complete30filespass; original truncated attempt remains quarantined."
+    }
+  ],
+  "strongest_alternative_explanation": "Apparent temporal or animal differences may reflect source-version imputation, coarse/incomplete reporting, technical preparation or processing, shared generic metadata and confounded sites. Current evidence does not distinguish those from biological effects or independent clinical events.",
+  "attempted_falsification": {
+    "executed": [
+      "Independent eAtlas aggregate reconstruction",
+      "Byte-identical author-script replay outside repo",
+      "Complete31sourcehash/sizechecks",
+      "Thirty API/checksum.txt/localSHA1comparisons",
+      "OriginalSRA animal/library/BioSample map",
+      "Entire publishedTable8arithmetic and primaryunitdefinitions",
+      "Exact licences/metadata/projection review"
+    ],
+    "not_executed": [
+      "No event/person linkage",
+      "No new biological effect",
+      "No finalmanifest or hosted/HF receipt claim"
+    ]
+  },
+  "decision_impact": "Accept only the bounded curation and eligible preservation content after the recorded repairs. Unsupported downstream comparisons and publication completion stay separate; no additional user permission is indicated for this authorised scope.",
+  "reviewed_at_utc": "2026-12-11T10:50:47.558777+00:00"
+}

@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "timezone": "Australia/Brisbane",
+  "started_at_utc": "2026-12-12T01:25:14+00:00",
+  "completed_at_utc": "2026-12-12T01:28:41.985854+00:00",
+  "scope": "At most five minutes locating the report-named historical workbook through official catalogue, metadata and attachment routes. No narratives or person records processed.",
+  "target": "eAtlas_extract_event_20171018.xlsx",
+  "original_workbook_recovered": false,
+  "prior_routes_not_repeated": [
+    "RDA historical catalogue HTTP 403",
+    "Expanded2018 archive already received",
+    "Historical service event projection already received"
+  ],
+  "searches": [
+    {
+      "engine": "system2",
+      "queries": [
+        "\"eAtlas_extract_event_20171018.xlsx\"",
+        "site:eatlas.org.au \"09311b48-e6f1-484f-945b-8a5b5bfba232\" jellyfish"
+      ],
+      "relevant_result": "Previously received official NESP report only."
+    },
+    {
+      "engine": "system1",
+      "queries": [
+        "\"eAtlas_extract_event_20171018\" OR \"eAtlas_extract\" jellyfish; official eAtlas/NESP domains",
+        "\"09311b48-e6f1-484f-945b-8a5b5bfba232\" download xlsx; eAtlas domain"
+      ],
+      "relevant_result": "No new official workbook locator returned; this is a bounded search outcome, not proof of absence."
+    }
+  ],
+  "http_attempts": [
+    {
+      "url": "https://catalogue.eatlas.org.au/geonetwork/srv/api/records/09311b48-e6f1-484f-945b-8a5b5bfba232/attachments",
+      "exception": "HTTP Error 400: Bad Request",
+      "type": "HTTPError"
+    },
+    {
+      "url": "https://catalogue.eatlas.org.au/geonetwork/srv/api/records/16904861-53e6-4123-a7bb-781f2429629f/attachments",
+      "exception": "HTTP Error 400: Bad Request",
+      "type": "HTTPError"
+    },
+    {
+      "file": "project-page.html",
+      "url": "https://eatlas.org.au/nesp-twq-2/jellyfish-early-warning-2-2-3",
+      "final_url": "https://eatlas.org.au/nesp-twq-2/jellyfish-early-warning-2-2-3",
+      "status": 200,
+      "bytes": 16432,
+      "sha256": "d4dd8b67da1f43c613677711a50db97caa355dc5a4c21917f3633c6358a4690d",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://catalogue.eatlas.org.au/geonetwork/srv/api/records/09311b48-e6f1-484f-945b-8a5b5bfba232/attachments/eAtlas_extract_event_20171018.xlsx",
+      "http_status": 404
+    },
+    {
+      "file": "original-page.html",
+      "url": "https://eatlas.org.au/data/uuid/09311b48-e6f1-484f-945b-8a5b5bfba232",
+      "final_url": "https://catalogue.eatlas.org.au/geonetwork/srv/eng/catalog.search#/metadata/09311b48-e6f1-484f-945b-8a5b5bfba232",
+      "status": 200,
+      "bytes": 16283,
+      "sha256": "2096e29356a9c19046a6ae92ab93a23b8b9dda582f13ca0bc01a86cf1c381599",
+      "content_type": "text/html;charset=UTF-8",
+      "magic": "3c21444f435459504520"
+    },
+    {
+      "url": "https://catalogue.eatlas.org.au/geonetwork/srv/v3/api-docs",
+      "http_status": 403
+    },
+    {
+      "file": "project-metadata.xml",
+      "url": "https://catalogue.eatlas.org.au/geonetwork/srv/api/records/da23b1a9-80c5-4618-a5c5-cb1ec2538ab2/formatters/xml",
+      "final_url": "https://catalogue.eatlas.org.au/geonetwork/srv/api/records/da23b1a9-80c5-4618-a5c5-cb1ec2538ab2/formatters/xml",
+      "status": 200,
+      "bytes": 90009,
+      "sha256": "c85cece506c727aadde0800cb209762e3ced9a71f2743f67127f72194986cf86",
+      "content_type": "application/xml"
+    },
+    {
+      "file": "nesp-project-page.html",
+      "url": "https://nesptropical.edu.au/index.php/round-2-projects/project-2-2-3/",
+      "final_url": "https://nesptropical.edu.au/index.php/round-2-projects/project-2-2-3/",
+      "status": 200,
+      "bytes": 132925,
+      "sha256": "1580e7b256f84d1a162aebb29b91f97e6066c02a94ad4aabfc97e0e6fd6039b8",
+      "content_type": "text/html; charset=UTF-8"
+    },
+    {
+      "file": "nesp-linked-metadata.xml",
+      "url": "https://catalogue.eatlas.org.au/geonetwork/srv/api/records/c5ce8cb6-04e5-4153-836d-df91878a3131/formatters/xml",
+      "final_url": "https://catalogue.eatlas.org.au/geonetwork/srv/api/records/c5ce8cb6-04e5-4153-836d-df91878a3131/formatters/xml",
+      "status": 200,
+      "bytes": 49187,
+      "sha256": "22afb6598e3c9a2e5184b04bd083e36fcbc3177ddf44ce2b7247b3c377c89e25",
+      "content_type": "application/xml"
+    },
+    {
+      "file": "r-code-share.html",
+      "url": "https://nextcloud.eatlas.org.au/apps/sharealias/a/au-nesp-twq-2-2-3-jellyfish-early-warning-r-code",
+      "final_url": "https://nextcloud.eatlas.org.au/s/JArrS6RWwo4JJDt",
+      "status": 200,
+      "bytes": 25880,
+      "sha256": "a8c11c721330344e5370a0a749bb420b3c8850bc930d8bc4beeebafb8b642495",
+      "content_type": "text/html; charset=UTF-8"
+    },
+    {
+      "file": "official-github-contents.json",
+      "url": "https://api.github.com/repos/eatlas/NESP_2.2.3_Jellyfish-early-warning/contents",
+      "final_url": "https://api.github.com/repositories/166924054/contents",
+      "status": 200,
+      "bytes": 2257,
+      "sha256": "0f5aab976440748d9de656fa0f83503b76b1bbeda8a1023ca071b695b4da6df7",
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "file": "r-code-package.zip",
+      "url": "https://nextcloud.eatlas.org.au/s/JArrS6RWwo4JJDt/download",
+      "final_url": "https://nextcloud.eatlas.org.au/public.php/dav/files/JArrS6RWwo4JJDt",
+      "status": 200,
+      "bytes": 266079,
+      "sha256": "072213a08adc18c475af477a068dee8a3c5196490c799ed9e3219c3d2d26c4cb",
+      "content_type": "application/zip",
+      "zip_members": [
+        {
+          "name": "AU_NESP-TWQ-2-2-3_Jellyfish-Early-Warning-R-Code/data-download/",
+          "bytes": 0
+        },
+        {
+          "name": "AU_NESP-TWQ-2-2-3_Jellyfish-Early-Warning-R-Code/data-download/AU_NESP_TWQ_2.2.3_Jellyfish-early-warning_IrukandjiAnalysisv12.R",
+          "bytes": 61613
+        },
+        {
+          "name": "AU_NESP-TWQ-2-2-3_Jellyfish-Early-Warning-R-Code/data-download/eAtlas-dataset-report-form_NESP2.2.3-Jellyfish-early-warning.docx",
+          "bytes": 148848
+        },
+        {
+          "name": "AU_NESP-TWQ-2-2-3_Jellyfish-Early-Warning-R-Code/data-download/Frequency-of-Irukandji-stings-in-Queensland_AJRichardson.jpg",
+          "bytes": 44245
+        },
+        {
+          "name": "AU_NESP-TWQ-2-2-3_Jellyfish-Early-Warning-R-Code/data-download/Frequency-of-Irukandji-stings-in-Queensland_AJRichardson.png",
+          "bytes": 84270
+        },
+        {
+          "name": "AU_NESP-TWQ-2-2-3_Jellyfish-Early-Warning-R-Code/data-download/metadata.txt",
+          "bytes": 9356
+        }
+      ],
+      "zip_crc_failure": null
+    },
+    {
+      "file": "r-code-readme.md",
+      "url": "https://raw.githubusercontent.com/eatlas/NESP-TWQ-2.2.3_Jellyfish-early-warning/master/README.md",
+      "final_url": "https://raw.githubusercontent.com/eatlas/NESP-TWQ-2.2.3_Jellyfish-early-warning/master/README.md",
+      "status": 200,
+      "bytes": 1010,
+      "sha256": "1426d4175dea5e99c4b957a1cdb1e43dd912159bf9ae407d8fbaf363f3299217",
+      "content_type": "text/plain; charset=utf-8"
+    }
+  ],
+  "new_source_discovery": {
+    "catalogue_id": "c5ce8cb6-04e5-4153-836d-df91878a3131",
+    "description": "Official NESP project page links the eAtlas R-code catalogue, public archive and official eAtlas GitHub repository.",
+    "archive_name": "AU_NESP-TWQ-2-2-3_Jellyfish-Early-Warning-R-Code.zip",
+    "bytes": 266079,
+    "sha256": "072213a08adc18c475af477a068dee8a3c5196490c799ed9e3219c3d2d26c4cb",
+    "members": 6,
+    "archive_crc_pass": true,
+    "workbook_members": 0,
+    "r_source_bytes": 61613,
+    "r_source_sha256": "f75eff98e2c238935c57ab0a2be5e64e42c566e1594ee76190be6f960f77eb00",
+    "static_input_locator": "VJD_records_EXTRACT_20180802_QLD.csv",
+    "target_20171018_reference_found": false,
+    "source_code_executed": false,
+    "scope_limit": "Only archive listing, checksums, README/metadata and static input-file locator inspected; no model evaluation or clinical data ingestion."
+  },
+  "stop_reason": "The current historical catalogue already points to expanded2018. New attachment-list requests returned 400, and the exact named public attachment returned 404. The official NESP page links expanded2018 and a separate R-code catalogue; the latter archive contains no workbook and names an August2018 CSV input. No further source-discovered official locator for the October2017 original emerged within this bounded recovery. Errors do not establish nonexistence or permission to bypass access controls.",
+  "record_release_reconciliation_changed": false,
+  "n1_changed": false,
+  "tracked_writes": false,
+  "external_contact": false,
+  "data_disposition": "All newly acquired objects and metadata remain outside the repository; no new public-source preservation or publication proposed.",
+  "record_type": "derived_source_access_metadata_projection",
+  "original_receipt_sha256": "a799e154bddbf48af57209520b53bd7587bb1d7518b66c1166d96eceb4fafafd",
+  "projection": "HTTP bodies, raw provider previews and original README prose omitted; recorded source identities and observed statuses retained. No underlying source content changed."
+}

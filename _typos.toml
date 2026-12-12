@@ -1,0 +1,308 @@
+[default.extend-identifiers]
+"unparseable" = "unparseable"
+"ACI" = "ACI"
+"CAF" = "CAF"
+"HSA" = "HSA"
+"flate2" = "flate2"
+"ND" = "ND"
+"AGS" = "AGS"
+"HDACi" = "HDACi"
+"NDDs" = "NDDs"
+"TRE3G" = "TRE3G"
+"CVCL_F0PN" = "CVCL_F0PN"
+"S3_CrossOme_Cluster_Signatures" = "S3_CrossOme_Cluster_Signatures"
+"ba41fb6" = "ba41fb6"
+"arange" = "arange"
+"hda65f42_10" = "hda65f42_10"
+"espace" = "espace"
+"EHR" = "EHR"
+
+# Verbatim GEO source titles in the original catalogue and its retained release.
+[type.retained_geo_title]
+extend-glob = [
+  'datasets.jsonl',
+  'methylation-processed-originals-2026-12-10.json',
+]
+[type.retained_geo_title.extend-identifiers]
+'Differental' = 'Differental'
+
+# Literal PubMed query-translation term from the retained provider response.
+[type.retained_pubmed_translation]
+extend-glob = ['2026-11-22-pubmed-searches.json']
+[type.retained_pubmed_translation.extend-identifiers]
+'reproducability' = 'reproducability'
+
+# Literal .ot extension in the recorded Hub Git LFS attributes.
+[type.retained_hub_attributes]
+extend-glob = [
+  'hub-lfs-attributes-readback.json',
+]
+[type.retained_hub_attributes.extend-identifiers]
+'ot' = 'ot'
+
+# Original prose joins the word tree directly to this recorded Git object ID.
+[type.retained_pr189_receipt]
+extend-glob = [
+  'pr189-independent-review-v2-2026-12-10.json',
+]
+[type.retained_pr189_receipt.extend-identifiers]
+'tree78fd99f79a50254cd7fe7261d4a4afe1d811c38c' = 'tree78fd99f79a50254cd7fe7261d4a4afe1d811c38c'
+
+# Exact concatenated Git-object identifiers in the retained delivery review.
+[type.retained_delivery_review]
+extend-glob = ['source-delivery-final-review-2026-12-10.json']
+[type.retained_delivery_review.extend-identifiers]
+'base3d020177ae3ba74d5ff5b0b47017ca581f3b7176' = 'base3d020177ae3ba74d5ff5b0b47017ca581f3b7176'
+'candidateeecd1cf3bce7ae923cd3df62e78ba87bf84d38e6' = 'candidateeecd1cf3bce7ae923cd3df62e78ba87bf84d38e6'
+
+# Original AIHW table-title spelling in the already published cell projection.
+[type.retained_aihw_table_title]
+extend-glob = ['aihw-animals-2021-22-aggregate-cells.csv']
+[type.retained_aihw_table_title.extend-identifiers]
+'standarised' = 'standarised'
+
+# Exact short Git blob in the frozen invocation qualification receipt.
+# Full scripts/cohort_transfer.py blob: e35c70896ba13f6bcf926528ba86c89660a9df1a.
+[type.retained_invocation_qualification]
+extend-glob = ['pr201-invocation-repair-qualification-v2-2026-12-10.md']
+[type.retained_invocation_qualification.extend-identifiers]
+'e35c70896ba1' = 'e35c70896ba1'
+
+# Literal GSE248215 experiment-group prefix retained in the two source receipts.
+[type.venomics_response_source_groups]
+extend-glob = [
+  'design-qualification.json',
+  'execution-attempts.json',
+]
+[type.venomics_response_source_groups.extend-identifiers]
+'BA' = 'BA'
+
+# Exact native source identifiers retained in received venomics originals.
+# Preserve source bytes; each finite mapping applies only to its named basename.
+
+[type.venomics_retained_supplement_groups]
+extend-glob = ['GSE248215-supplement-qualification.json']
+[type.venomics_retained_supplement_groups.extend-identifiers]
+'BA' = 'BA'
+
+[type.venomics_retained_gpl22841_symbols]
+extend-glob = ['GPL22841.scientific.soft.txt']
+[type.venomics_retained_gpl22841_symbols.extend-identifiers]
+'ABL1' = 'ABL1'
+'ABL2' = 'ABL2'
+'ALS2' = 'ALS2'
+'ALS2CL' = 'ALS2CL'
+'ALS2CR11' = 'ALS2CR11'
+'ALS2CR12' = 'ALS2CR12'
+'AWAT1' = 'AWAT1'
+'AWAT2' = 'AWAT2'
+'BEGAIN' = 'BEGAIN'
+'BRE' = 'BRE'
+'CALD1' = 'CALD1'
+'CHEK1' = 'CHEK1'
+'CHEK2' = 'CHEK2'
+'CRIPT' = 'CRIPT'
+'ECT2' = 'ECT2'
+'ECT2L' = 'ECT2L'
+'EDN1' = 'EDN1'
+'EDN2' = 'EDN2'
+'EDN3' = 'EDN3'
+'ETHE1' = 'ETHE1'
+'FPR1' = 'FPR1'
+'FPR2' = 'FPR2'
+'FPR3' = 'FPR3'
+'GP1BA' = 'GP1BA'
+'HACE1' = 'HACE1'
+'HAX1' = 'HAX1'
+'HIST1H2BA' = 'HIST1H2BA'
+'IST1' = 'IST1'
+'KCNQ1OT1' = 'KCNQ1OT1'
+'LAGE3' = 'LAGE3'
+'LIMK1' = 'LIMK1'
+'LIMK2' = 'LIMK2'
+'MAK' = 'MAK'
+'MAK16' = 'MAK16'
+'MIS12' = 'MIS12'
+'MIS18A' = 'MIS18A'
+'MIS18BP1' = 'MIS18BP1'
+'MUC1' = 'MUC1'
+'MUC12' = 'MUC12'
+'MUC13' = 'MUC13'
+'MUC15' = 'MUC15'
+'MUC16' = 'MUC16'
+'MUC17' = 'MUC17'
+'MUC2' = 'MUC2'
+'MUC20' = 'MUC20'
+'MUC21' = 'MUC21'
+'MUC4' = 'MUC4'
+'MUC5B' = 'MUC5B'
+'MUC6' = 'MUC6'
+'MUC7' = 'MUC7'
+'NEDD1' = 'NEDD1'
+'NEDD4' = 'NEDD4'
+'NEDD4L' = 'NEDD4L'
+'NEDD8' = 'NEDD8'
+'NEDD9' = 'NEDD9'
+'NIN' = 'NIN'
+'NINJ1' = 'NINJ1'
+'NINJ2' = 'NINJ2'
+'ODF1' = 'ODF1'
+'ODF2' = 'ODF2'
+'ODF2L' = 'ODF2L'
+'ODF3' = 'ODF3'
+'ODF3B' = 'ODF3B'
+'ODF3L1' = 'ODF3L1'
+'ODF3L2' = 'ODF3L2'
+'ODF4' = 'ODF4'
+'PARD3' = 'PARD3'
+'PARD3B' = 'PARD3B'
+'PARD6A' = 'PARD6A'
+'PARD6B' = 'PARD6B'
+'PARD6G' = 'PARD6G'
+'PARM1' = 'PARM1'
+'RELA' = 'RELA'
+'SART1' = 'SART1'
+'SART3' = 'SART3'
+'SAV1' = 'SAV1'
+'SEH1L' = 'SEH1L'
+'SELT' = 'SELT'
+'SELV' = 'SELV'
+'SNED1' = 'SNED1'
+'SPRED1' = 'SPRED1'
+'SPRED2' = 'SPRED2'
+'SPRED3' = 'SPRED3'
+'STAP1' = 'STAP1'
+'STAP2' = 'STAP2'
+'STARD10' = 'STARD10'
+'STARD13' = 'STARD13'
+'STARD3' = 'STARD3'
+'STARD3NL' = 'STARD3NL'
+'STARD4' = 'STARD4'
+'STARD5' = 'STARD5'
+'STARD6' = 'STARD6'
+'STARD7' = 'STARD7'
+'STARD8' = 'STARD8'
+'STARD9' = 'STARD9'
+'STIL' = 'STIL'
+'STIP1' = 'STIP1'
+'SYCN' = 'SYCN'
+'TRAK1' = 'TRAK1'
+'TRAK2' = 'TRAK2'
+'TRO' = 'TRO'
+'VILL' = 'VILL'
+'WNT1' = 'WNT1'
+'WNT10A' = 'WNT10A'
+'WNT10B' = 'WNT10B'
+'WNT11' = 'WNT11'
+'WNT16' = 'WNT16'
+'WNT2' = 'WNT2'
+'WNT2B' = 'WNT2B'
+'WNT3' = 'WNT3'
+'WNT3A' = 'WNT3A'
+'WNT4' = 'WNT4'
+'WNT5A' = 'WNT5A'
+'WNT5B' = 'WNT5B'
+'WNT6' = 'WNT6'
+'WNT7A' = 'WNT7A'
+'WNT7B' = 'WNT7B'
+'WNT8A' = 'WNT8A'
+'WNT8B' = 'WNT8B'
+'WNT9A' = 'WNT9A'
+'WNT9B' = 'WNT9B'
+'ZC3HAV1' = 'ZC3HAV1'
+'ZC3HAV1L' = 'ZC3HAV1L'
+
+[type.venomics_retained_gpl31258_symbols]
+extend-glob = ['GPL31258.scientific.soft.txt']
+[type.venomics_retained_gpl31258_symbols.extend-identifiers]
+'FPR1' = 'FPR1'
+'MUC5B' = 'MUC5B'
+'NEDD8' = 'NEDD8'
+'RELA' = 'RELA'
+'SEH1L' = 'SEH1L'
+
+[type.venomics_retained_gpl33158_symbols]
+extend-glob = ['GPL33158.scientific.soft.txt']
+[type.venomics_retained_gpl33158_symbols.extend-identifiers]
+'ATPase' = 'ATPase'
+'Ahd' = 'Ahd'
+'Ahd3' = 'Ahd3'
+'C1INH' = 'C1INH'
+'FPR' = 'FPR'
+'Fpr1' = 'Fpr1'
+'GTPase' = 'GTPase'
+'MUC5' = 'MUC5'
+'MUC9' = 'MUC9'
+'Mch2' = 'Mch2'
+'Mch3' = 'Mch3'
+'Mch5' = 'Mch5'
+'Mek1' = 'Mek1'
+'Mis6' = 'Mis6'
+'Muc5b' = 'Muc5b'
+'Nedd8' = 'Nedd8'
+'PN' = 'PN'
+'Rela' = 'Rela'
+'SEH' = 'SEH'
+'SEH1' = 'SEH1'
+'SEH1A' = 'SEH1A'
+'SEH1B' = 'SEH1B'
+'Seh1' = 'Seh1'
+'Seh1l' = 'Seh1l'
+'Ser' = 'Ser'
+'m26Jus' = 'm26Jus'
+
+[type.venomics_retained_gpl36322_symbols]
+extend-glob = ['GPL36322.scientific.soft.txt']
+[type.venomics_retained_gpl36322_symbols.extend-identifiers]
+'Fpr1' = 'Fpr1'
+'Muc5b' = 'Muc5b'
+'Nedd8' = 'Nedd8'
+'Rela' = 'Rela'
+'Seh1l' = 'Seh1l'
+
+[type.venomics_retained_gse334138_paper]
+extend-glob = ['GSE334138-paper.xml']
+[type.venomics_retained_gse334138_paper.extend-identifiers]
+'Ther' = 'Ther'
+
+[type.venomics_retained_pmc10967929_paper]
+extend-glob = ['PMC10967929.xml']
+[type.venomics_retained_pmc10967929_paper.extend-identifiers]
+'BA' = 'BA'
+'Commun' = 'Commun'
+'Instituto' = 'Instituto'
+'Ther' = 'Ther'
+
+[type.venomics_retained_chironex_proteome]
+extend-glob = ['Chironex2015-proteome.xml']
+[type.venomics_retained_chironex_proteome.extend-identifiers]
+'ACN' = 'ACN'
+'Wille' = 'Wille'
+
+[type.venomics_retained_chironex_transcriptome]
+extend-glob = ['Chironex2015-transcriptome.xml']
+[type.venomics_retained_chironex_transcriptome.extend-identifiers]
+'Commun' = 'Commun'
+'Mayu' = 'Mayu'
+'signficant' = 'signficant'
+
+[type.venomics_retained_morbakka_genes]
+# The two JSON projections preserve these same literal GenBank gene labels.
+extend-glob = [
+  'Morbakka2026-GenBank-2026-12-11.gb',
+  'reference-context.json',
+  'sequence-audit.json',
+]
+[type.venomics_retained_morbakka_genes.extend-identifiers]
+'ND1' = 'ND1'
+'ND2' = 'ND2'
+'ND3' = 'ND3'
+'ND4' = 'ND4'
+'ND4L' = 'ND4L'
+'ND5' = 'ND5'
+'ND6' = 'ND6'
+
+[type.venomics_retained_pubmed_translation]
+extend-glob = ['n2-independent-searches.json']
+[type.venomics_retained_pubmed_translation.extend-identifiers]
+'approachs' = 'approachs'

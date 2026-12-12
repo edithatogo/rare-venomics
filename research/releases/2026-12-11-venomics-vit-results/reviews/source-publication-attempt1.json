@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "source_revision": "768335fe6474e935ce1ab3e185dafd4bc4c64a6f",
+  "workflow_run_id": 48780946123,
+  "run_attempt": 1,
+  "job_id": 149971693867,
+  "artifact_id": 16521322217,
+  "artifact_bytes": 41780,
+  "artifact_sha256": "c409ef6c578be776c25023913179d12a4f67be3afd7e3cc4ec9dc59c44913a59",
+  "raw_receipt_sha256": {
+    "input-publication.json": "c94169c408609fa7732fa9fb6a71c1803bad8a58241e5dbb1f5a0c08a9d21c53",
+    "inventory.json": "3364a19d4d535f38fd9b0ccd6cd715a59d1814ff6cbc3c11a1c0c78afa0a68ae"
+  },
+  "prior_releases_verified": 35,
+  "hub_revision_unchanged": "46721f972503d093d174da967cc95d25ffb62f53",
+  "curation_publication": {
+    "failure_type": "URLError",
+    "hub_parent_commit": "46721f972503d093d174da967cc95d25ffb62f53",
+    "release_id": "2026-12-11-venomics-curation",
+    "role": "input",
+    "source_cache_cleanup": {
+      "newly_fetched_bytes": 0,
+      "newly_fetched_files": 0,
+      "removed_bytes": 0,
+      "removed_files": 0,
+      "retained": [],
+      "status": "retained_until_verified"
+    },
+    "source_disk_budget": {
+      "free_bytes_before": 93906292736,
+      "pending_source_bytes": 408300158,
+      "reserve_bytes": 2000000000
+    },
+    "status": "failed"
+  },
+  "curation_inventory": {
+    "failure_type": "ReleaseError",
+    "release_id": "2026-12-11-venomics-curation",
+    "status": "failed"
+  },
+  "root_observation": "Failure before any newly acquired source bytes; underlying URL error reason not included in safe receipt. Independent direct public HTTPS HEAD subsequently returned 200 and correct length, which does not establish hosted cause.",
+  "response": "One bounded retry of only the failed hosted-pipeline job; no source, transport, TLS, credential, checksum, workflow or gate changes."
+}

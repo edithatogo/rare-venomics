@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "primary_sources": [
+    {
+      "name": "PMC11940042.xml",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11940042/fullTextXML",
+      "bytes": 151634,
+      "sha256": "8c274df10f948c18c0a151648fc728d735a0432381e3b1cbe987a135b0eee3ed",
+      "scope": "Methods2.1,2.3\u20132.5; introduction; data availability; four MAFS individuals, bulk stranded mRNA, hg38 RefSeq/StrandNGS4.1, original analysis.",
+      "storage": "Original metadata/article bytes retained outside Git; citations and file identities only here."
+    },
+    {
+      "name": "PMC10967929.xml",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10967929/fullTextXML",
+      "bytes": 136942,
+      "sha256": "6d90f8726e6a9b71e05443b2b7227bc22a7965efadce48148ef46f7af6a40cf3",
+      "scope": "Methods2.1\u20132.5; terminal mouse sampling, pooled exposure sources,21blocks,mousepanel,cartridge and normalisation description.",
+      "storage": "Original metadata/article bytes retained outside Git; citations and file identities only here."
+    },
+    {
+      "name": "GSE334138-paper.xml",
+      "url": "https://journals.plos.org/plosntds/article/file?id=10.1371/journal.pntd.0014495&type=manuscript",
+      "bytes": 116471,
+      "sha256": "53568e4f395d8bc050914bc1f4a03a9a560e30c241f66d55c79ecd6018545e39",
+      "scope": "Methods2.3,2.6;10animals/group and polyA/HISAT2/featureCounts versus GEOsmallRNA/CLC discrepancy.",
+      "storage": "Original metadata/article bytes retained outside Git; citations and file identities only here."
+    },
+    {
+      "name": "GPL31258.soft.txt",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL31258&targ=self&form=text&view=full",
+      "bytes": 36311,
+      "sha256": "53850e9a7a5f5a17e0653f07836af8c947b319ca6ec221a48a92c92ec4033ee9",
+      "scope": "Human panel label, Homo sapiens,784rows; preserve disagreement with mouse study.",
+      "storage": "Original metadata/article bytes retained outside Git; citations and file identities only here."
+    },
+    {
+      "name": "GSE287744-ena-runs.tsv",
+      "url": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1214373&result=read_run&fields=run_accession,experiment_accession,sample_accession,secondary_sample_accession,study_accession,library_name,library_layout,instrument_model,first_public,last_updated&format=tsv",
+      "bytes": 3142,
+      "sha256": "3696b170be020f36b20fc1c6177f7107e57e1a9e4834e8f6faa90ffd7a8512ac",
+      "scope": "24runs/experiments/BioSamples matched via library_name to24GSMrecords; paired reads, one instrument model; public dates are not biological batches.",
+      "storage": "Original metadata/article bytes retained outside Git; citations and file identities only here."
+    }
+  ],
+  "additional_primary_documentation": [
+    {
+      "url": "https://www.strand-ngs.com/FAQ",
+      "observation": "Official vendor states multimapping reads are distributed proportionally across genes."
+    },
+    {
+      "url": "https://www.strand-ngs.com/sites/default/files/private/manual/AvadisNGS-Reference-manual-v1.5.pdf",
+      "observation": "Section3.2.3 distinguishes raw quantified counts, normalized counts and normalized signal values. Historical manual is consistency evidence, not exact v4.1 configuration."
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/gene/11303",
+      "observation": "One independently checked tableGeneID is Mus musculus Abca1. This spot check does not validate all probe mappings."
+    }
+  ],
+  "retained_failures": [
+    {
+      "source": "https://www.ebi.ac.uk/ena/browser/api/xml/PRJNA1214373?download=true",
+      "status": "timeout",
+      "impact": "No additional experiment/batch evidence obtained; successful run metadata retained separately."
+    },
+    {
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11940042/",
+      "status": "Web renderer returned browser check",
+      "impact": "No evidence from challenged rendering; primary EuropePMCfullTextXML was separately retrieved successfully."
+    }
+  ]
+}

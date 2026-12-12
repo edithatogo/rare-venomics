@@ -1,0 +1,891 @@
+{
+  "schema_version": 1,
+  "record_type": "bounded_original_matrix_source_qualification",
+  "recorded_on": "2026-12-10",
+  "repository": "edithatogo/rare-venomics",
+  "receiving_base": "d81738b53612efffede4566839b55a6835507f39",
+  "release_id": "2026-12-10-methylation-processed-originals",
+  "status": "complete_source_byte_and_gzip_qualification_pending_protected_publication",
+  "selection": {
+    "source_files": 14,
+    "source_bytes": 3404959220,
+    "core_accessions": [
+      "GSE116300",
+      "GSE125367",
+      "GSE128801",
+      "GSE167230",
+      "GSE191276",
+      "GSE218186",
+      "GSE221644",
+      "GSE269416",
+      "GSE86829",
+      "GSE86831"
+    ],
+    "existing_core_matrix_files": 13,
+    "additional_technical_source": "GSE86832",
+    "canonical_core_accessions": 29,
+    "scientific_consumer_stages": []
+  },
+  "files": [
+    {
+      "accession": "GSE116300",
+      "file": "GSE116300_18.05.30.for.GEO.processed.M.values.txt.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE116nnn/GSE116300/suppl/GSE116300_18.05.30.for.GEO.processed.M.values.txt.gz",
+      "size_bytes": 104368897,
+      "sha256": "5c8976481da7a70e226228bf21429abed090bb2421b1dcd56ffd30b635f36201",
+      "hash_origin": "Computed on complete exact HTTP200 source response, not provider supplied",
+      "format_receipt": {
+        "gzip_crc": "complete_pass",
+        "expanded_bytes": 232776446,
+        "expanded_sha256": "1c4735818b4d82cfaf2fd4a98d31ad7ba2d7b55e46a844b079c74df9b97cc0a4",
+        "expanded_magic_idat": false,
+        "expanded_prefix_contains_nul": false,
+        "rights_notice_token_matches": 0,
+        "not_a_complete_pii_assessment": true
+      },
+      "source_bytes_retained": false,
+      "scientific_admission": false
+    },
+    {
+      "accession": "GSE116300",
+      "file": "GSE116300_18.05.30.for.GEO.processed.beta.values.txt.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE116nnn/GSE116300/suppl/GSE116300_18.05.30.for.GEO.processed.beta.values.txt.gz",
+      "size_bytes": 94401162,
+      "sha256": "daf787ecd158c99e39c6b245efcc3a0a94b4b542303c3df023d961892759d7f1",
+      "hash_origin": "Computed on complete exact HTTP200 source response, not provider supplied",
+      "format_receipt": {
+        "gzip_crc": "complete_pass",
+        "expanded_bytes": 223960995,
+        "expanded_sha256": "585a62637a1c3ef991d7bc9964f9b38df7543cd4a6d3a6e91c08cca705df91c4",
+        "expanded_magic_idat": false,
+        "expanded_prefix_contains_nul": false,
+        "rights_notice_token_matches": 0,
+        "not_a_complete_pii_assessment": true
+      },
+      "source_bytes_retained": false,
+      "scientific_admission": false
+    },
+    {
+      "accession": "GSE125367",
+      "file": "GSE125367_Matrix_signal_intensities.txt.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE125nnn/GSE125367/suppl/GSE125367_Matrix_signal_intensities.txt.gz",
+      "size_bytes": 185858732,
+      "sha256": "108cc1f1630fd3762697de5ed0a178cffad2c24dd864945c6da96af28d450a5e",
+      "hash_origin": "Computed on complete exact HTTP200 source response, not provider supplied",
+      "format_receipt": {
+        "gzip_crc": "complete_pass",
+        "expanded_bytes": 456963099,
+        "expanded_sha256": "398daa14f1053529d7f91968107f804200f8e62efb5960afd80ac0bfba3011c2",
+        "expanded_magic_idat": false,
+        "expanded_prefix_contains_nul": false,
+        "rights_notice_token_matches": 0,
+        "not_a_complete_pii_assessment": true
+      },
+      "source_bytes_retained": false,
+      "scientific_admission": false
+    },
+    {
+      "accession": "GSE167230",
+      "file": "GSE167230_Matrix_Beta_normalized.txt.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE167nnn/GSE167230/suppl/GSE167230_Matrix_Beta_normalized.txt.gz",
+      "size_bytes": 14317567,
+      "sha256": "548db98575315783861a6faba829e1e994df847a17608d93ebbd8a29ab25d024",
+      "hash_origin": "Computed on complete exact HTTP200 source response, not provider supplied",
+      "format_receipt": {
+        "gzip_crc": "complete_pass",
+        "expanded_bytes": 34409299,
+        "expanded_sha256": "69947e960cddcdcc9ab5186d6613502d5327fcdb30f4fe4abb1e2f6a9b836881",
+        "expanded_magic_idat": false,
+        "expanded_prefix_contains_nul": false,
+        "rights_notice_token_matches": 0,
+        "not_a_complete_pii_assessment": true
+      },
+      "source_bytes_retained": false,
+      "scientific_admission": false
+    },
+    {
+      "accession": "GSE128801",
+      "file": "GSE128801_average_beta_matrix.txt.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE128nnn/GSE128801/suppl/GSE128801_average_beta_matrix.txt.gz",
+      "size_bytes": 28626658,
+      "sha256": "34c233f8b2c9dc381530a93791bd9b5c33844763cf3e36ff1e366073ca147b75",
+      "hash_origin": "Computed on complete exact HTTP200 source response, not provider supplied",
+      "format_receipt": {
+        "gzip_crc": "complete_pass",
+        "expanded_bytes": 75954960,
+        "expanded_sha256": "9d775562e7d244299eb0e3e6ef98b2677df52bb1eb13044e81a40373035ecedf",
+        "expanded_magic_idat": false,
+        "expanded_prefix_contains_nul": false,
+        "rights_notice_token_matches": 0,
+        "not_a_complete_pii_assessment": true
+      },
+      "source_bytes_retained": false,
+      "scientific_admission": false
+    },
+    {
+      "accession": "GSE128801",
+      "file": "GSE128801_signal_intensities_matrix.txt.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE128nnn/GSE128801/suppl/GSE128801_signal_intensities_matrix.txt.gz",
+      "size_bytes": 31166025,
+      "sha256": "c30014ea91e3045c7605aa9cc72e317c2943c536fd5a1098399b0529147c6a20",
+      "hash_origin": "Computed on complete exact HTTP200 source response, not provider supplied",
+      "format_receipt": {
+        "gzip_crc": "complete_pass",
+        "expanded_bytes": 77601963,
+        "expanded_sha256": "225a36a54029440bca23a7ea2e5d943e719b48a39e6dba78f824aba958b5a798",
+        "expanded_magic_idat": false,
+        "expanded_prefix_contains_nul": false,
+        "rights_notice_token_matches": 0,
+        "not_a_complete_pii_assessment": true
+      },
+      "source_bytes_retained": false,
+      "scientific_admission": false
+    },
+    {
+      "accession": "GSE221644",
+      "file": "GSE221644_matrix_processed.txt.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE221nnn/GSE221644/suppl/GSE221644_matrix_processed.txt.gz",
+      "size_bytes": 121967918,
+      "sha256": "2908ac141336c81ff6c82af00007d0b5958b3a377087ad987abc9e3f7c0c7359",
+      "hash_origin": "Computed on complete exact HTTP200 source response, not provider supplied",
+      "format_receipt": {
+        "gzip_crc": "complete_pass",
+        "expanded_bytes": 288868785,
+        "expanded_sha256": "37ff8df6410900c4b4e8705f8c35e9474cf65968617d316344bbc2f1e0286a03",
+        "expanded_magic_idat": false,
+        "expanded_prefix_contains_nul": false,
+        "rights_notice_token_matches": 0,
+        "not_a_complete_pii_assessment": true
+      },
+      "source_bytes_retained": false,
+      "scientific_admission": false
+    },
+    {
+      "accession": "GSE191276",
+      "file": "GSE191276_Matrix_signal_intensities.txt.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE191nnn/GSE191276/suppl/GSE191276_Matrix_signal_intensities.txt.gz",
+      "size_bytes": 41838553,
+      "sha256": "c68752ec5568050f8fbe3d72aeb28311d0b3a991dfa7ffd7f8815364e2a9bcce",
+      "hash_origin": "Computed on complete exact HTTP200 source response, not provider supplied",
+      "format_receipt": {
+        "gzip_crc": "complete_pass",
+        "expanded_bytes": 94251782,
+        "expanded_sha256": "f90a53b52a92a324fae94c484d3eb5e3a1a2452397643a28b8a6e7f22f3a90b0",
+        "expanded_magic_idat": false,
+        "expanded_prefix_contains_nul": false,
+        "rights_notice_token_matches": 0,
+        "not_a_complete_pii_assessment": true
+      },
+      "source_bytes_retained": false,
+      "scientific_admission": false
+    },
+    {
+      "accession": "GSE218186",
+      "file": "GSE218186_Kabuki_GEO_beta_detPv2.txt.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE218nnn/GSE218186/suppl/GSE218186_Kabuki_GEO_beta_detPv2.txt.gz",
+      "size_bytes": 468137150,
+      "sha256": "9eff70a5677bfde70f6ef442497e2eecc47e69e1256675904d3d92648cde5950",
+      "hash_origin": "Computed on complete exact HTTP200 source response, not provider supplied",
+      "format_receipt": {
+        "gzip_crc": "complete_pass",
+        "expanded_bytes": 1116704864,
+        "expanded_sha256": "8ec6c87e142d3f1389d88da195defbcc17d843fccf66c4a38fe45b47923d796c",
+        "expanded_magic_idat": false,
+        "expanded_prefix_contains_nul": false,
+        "rights_notice_token_matches": 0,
+        "not_a_complete_pii_assessment": true
+      },
+      "source_bytes_retained": false,
+      "scientific_admission": false
+    },
+    {
+      "accession": "GSE86829",
+      "file": "GSE86829_hm450_processed.txt.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE86nnn/GSE86829/suppl/GSE86829_hm450_processed.txt.gz",
+      "size_bytes": 33684573,
+      "sha256": "4c199acc1558c2ee0e8f2df2eb7bd542f433c8c135497455ab4995b08199b717",
+      "hash_origin": "Computed on complete exact HTTP200 source response, not provider supplied",
+      "format_receipt": {
+        "gzip_crc": "complete_pass",
+        "expanded_bytes": 93435942,
+        "expanded_sha256": "f2ef07b799085815a325cf66269107af3a666a299c0fec71fd2b09e1419064d9",
+        "expanded_magic_idat": false,
+        "expanded_prefix_contains_nul": false,
+        "rights_notice_token_matches": 0,
+        "not_a_complete_pii_assessment": true
+      },
+      "source_bytes_retained": false,
+      "scientific_admission": false
+    },
+    {
+      "accession": "GSE221644",
+      "file": "GSE221644_matrix_signal_intensities.txt.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE221nnn/GSE221644/suppl/GSE221644_matrix_signal_intensities.txt.gz",
+      "size_bytes": 78898298,
+      "sha256": "2882c9151b8ff8b910abf47c538ef584450247ef9a6830c4f0b0e47cfad8b22a",
+      "hash_origin": "Computed on complete exact HTTP200 source response, not provider supplied",
+      "format_receipt": {
+        "gzip_crc": "complete_pass",
+        "expanded_bytes": 195695255,
+        "expanded_sha256": "1736fdc3a2560b244bd04a8ac46adbd3a313cdd803d2dfb1f44a90462434dec9",
+        "expanded_magic_idat": false,
+        "expanded_prefix_contains_nul": false,
+        "rights_notice_token_matches": 0,
+        "not_a_complete_pii_assessment": true
+      },
+      "source_bytes_retained": false,
+      "scientific_admission": false
+    },
+    {
+      "accession": "GSE269416",
+      "file": "GSE269416_290n.DEE.metharray.normalized.beta.geo.txt.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE269nnn/GSE269416/suppl/GSE269416_290n.DEE.metharray.normalized.beta.geo.txt.gz",
+      "size_bytes": 1950493825,
+      "sha256": "a1d9a5c044aaad765dbc787649b9ab0efa36b20dd00c49e7d6dc393907294333",
+      "hash_origin": "Computed on complete exact HTTP200 source response, not provider supplied",
+      "format_receipt": {
+        "gzip_crc": "complete_pass",
+        "expanded_bytes": 4384385051,
+        "expanded_sha256": "67161715b44e886243c5c9d0c466f830b1063ed51a9b3c1c4ccd4d855b6cd01a",
+        "expanded_magic_idat": false,
+        "expanded_prefix_contains_nul": false,
+        "rights_notice_token_matches": 0,
+        "not_a_complete_pii_assessment": true
+      },
+      "source_bytes_retained": false,
+      "scientific_admission": false
+    },
+    {
+      "accession": "GSE86831",
+      "file": "GSE86831_epic_processed.txt.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE86nnn/GSE86831/suppl/GSE86831_epic_processed.txt.gz",
+      "size_bytes": 59905647,
+      "sha256": "637f1a0bbe66493b2ac77bbf2682579b06147c497594cc8af0af11dcd014da63",
+      "hash_origin": "Computed on complete exact HTTP200 source response, not provider supplied",
+      "format_receipt": {
+        "gzip_crc": "complete_pass",
+        "expanded_bytes": 166701134,
+        "expanded_sha256": "2cfcdf86fcfd16d1be84b2aec10ed2157a3cb6b608ec795f53686c5ee5fd5231",
+        "expanded_magic_idat": false,
+        "expanded_prefix_contains_nul": false,
+        "rights_notice_token_matches": 0,
+        "not_a_complete_pii_assessment": true
+      },
+      "source_bytes_retained": false,
+      "scientific_admission": false
+    },
+    {
+      "accession": "GSE86832",
+      "file": "GSE86832_bigTable.tsv.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE86nnn/GSE86832/suppl/GSE86832_bigTable.tsv.gz",
+      "size_bytes": 191294215,
+      "sha256": "e8fb089205c32e96035ccad5cc7d2706d9ca0c3b6d8c2ed840e6c741a253142c",
+      "hash_origin": "Computed on complete exact HTTP200 source response, not provider supplied",
+      "format_receipt": {
+        "gzip_crc": "complete_pass",
+        "expanded_bytes": 727462861,
+        "expanded_sha256": "6bba1d3374cb0780e2224f6e07619ec2d6669b9668fbee3147cb6b28bac7cac6",
+        "expanded_magic_idat": false,
+        "expanded_prefix_contains_nul": false,
+        "rights_notice_token_matches": 0,
+        "not_a_complete_pii_assessment": true
+      },
+      "source_bytes_retained": false,
+      "scientific_admission": false
+    }
+  ],
+  "actual_execution": {
+    "helper_sha256": "86acb2e4829f7a6808cb93a41a492cbaeb4c8f914adae698dd797ff256e15864",
+    "python_version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "python_implementation": "CPython",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "command": "python -B -u qualify_streams.py; exact selected helper and command receipt retained privately",
+    "exit_code": 0,
+    "complete_streams": 14,
+    "source_bytes": 3404959220,
+    "expanded_bytes_checked": 8169172436,
+    "all_complete_gzip_crc_passed": true,
+    "payload_http_or_integrity_failures": 0,
+    "automatic_retries": 0,
+    "source_payload_retained": false,
+    "maximum_application_read_bytes": 1048576,
+    "concurrency_limit": 3,
+    "reserve_bytes": 2000000000,
+    "minimum_recorded_start_or_end_free_bytes": 2053328896,
+    "peak_process_rss_measured": false
+  },
+  "source_rights_review": {
+    "existing_rights_registry": {
+      "path": "research/registries/dataset-rights.json",
+      "git_blob": "3833dd5cc0068735a5143fd7eed30f3553134385",
+      "sha256": "d07604c04b5f027c1be78642b13cf15c444166828410815972a0b6e7226d0aff"
+    },
+    "current_official_policy": {
+      "url": "https://www.ncbi.nlm.nih.gov/home/about/policies/",
+      "observed_at": "2026-12-10T07:45:36.613093+00:00",
+      "curl_exit_code": 0,
+      "size_bytes": 38974,
+      "sha256": "c99a36bb9daa8c6d14dc505a11a860a8a9cca7a5c94bf5c3961542decf563dad",
+      "actual_policy_text_received": true,
+      "response_is_interstitial": false
+    },
+    "interpretation": "NCBI molecular data policy places no NCBI restriction on use/distribution, accepts no submitter-requested reuse/redistribution restriction, and preserves possible original-owner rights. No generic CC0, transfer of ownership, or article-to-payload licence inference.",
+    "accession_reviews": [
+      {
+        "accession": "GSE116300",
+        "rights_basis_origin": "Existing exact-accession rights register received on current base, supplemented by current NCBI molecular policy and official file listings",
+        "rights_registry_fields": {
+          "condition": "Kabuki phenotypic cohort 450K",
+          "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE116300",
+          "publication_pmid": "29255178",
+          "publication_doi": "10.1038/s41431-017-0023-0",
+          "source_research_reuse_assessment": "Supported by public GEO release/policy; no contrary notice found in reviewed materials",
+          "source_redistribution_assessment": "Supported by GEO use/distribution policy; no contrary notice found in reviewed material. Preserve actual source-owner/file notices; destination-specific hosting admission remains separate.",
+          "source_specific_prohibition_found": false,
+          "article_license": "No open article licence established by PMC rights; © European Society of Human Genetics 2017; separate GEO data remain publicly reusable under GEO policy",
+          "source_urls": [
+            "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE116300",
+            "https://pubmed.ncbi.nlm.nih.gov/29255178/",
+            "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+            "https://www.ncbi.nlm.nih.gov/geo/info/faq.html"
+          ]
+        },
+        "catalogue_fields": {
+          "title": "Patients with a Kabuki syndrome phenotype demonstrate DNA methylation abnormalities.",
+          "organisms": [
+            "Homo sapiens"
+          ],
+          "assay_types": [
+            "Methylation profiling by genome tiling array"
+          ],
+          "platform_accessions": [
+            "GPL13534"
+          ],
+          "public_date": "2018/06/27",
+          "pubmed_ids": [
+            "29255178"
+          ],
+          "source_assay_count": 44,
+          "series_relations": [
+            "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA478052"
+          ],
+          "last_update_date": [
+            "Jun 28 2023"
+          ]
+        }
+      },
+      {
+        "accession": "GSE125367",
+        "rights_basis_origin": "Existing exact-accession rights register received on current base, supplemented by current NCBI molecular policy and official file listings",
+        "rights_registry_fields": {
+          "condition": "SMARCA2/Nicolaides-Baraitser EPIC",
+          "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE125367",
+          "publication_pmid": "31288860",
+          "publication_doi": "10.1186/s12920-019-0555-y",
+          "source_research_reuse_assessment": "Supported by public GEO release/policy; no contrary notice found in reviewed materials",
+          "source_redistribution_assessment": "Supported by GEO use/distribution policy; no contrary notice found in reviewed material. Preserve actual source-owner/file notices; destination-specific hosting admission remains separate.",
+          "source_specific_prohibition_found": false,
+          "article_license": "Article CC BY 4.0; explicit CC0 waiver for data made available in article unless otherwise stated",
+          "source_urls": [
+            "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE125367",
+            "https://pubmed.ncbi.nlm.nih.gov/31288860/",
+            "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+            "https://www.ncbi.nlm.nih.gov/geo/info/faq.html"
+          ]
+        },
+        "catalogue_fields": {
+          "title": "Differental DNA methylation in Nicolaides-Baraitser syndrome",
+          "organisms": [
+            "Homo sapiens"
+          ],
+          "assay_types": [
+            "Methylation profiling by array"
+          ],
+          "platform_accessions": [
+            "GPL21145"
+          ],
+          "public_date": "2019/06/27",
+          "pubmed_ids": [
+            "31288860"
+          ],
+          "source_assay_count": 44,
+          "series_relations": [
+            "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA515939"
+          ],
+          "last_update_date": [
+            "Jul 26 2019"
+          ]
+        }
+      },
+      {
+        "accession": "GSE128801",
+        "rights_basis_origin": "Existing exact-accession rights register received on current base, supplemented by current NCBI molecular policy and official file listings",
+        "rights_registry_fields": {
+          "condition": "TBRS related-family blood 450K",
+          "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE128801",
+          "publication_pmid": "31160375",
+          "publication_doi": "10.1101/gr.243584.118",
+          "source_research_reuse_assessment": "Supported for the explicitly public GEO material by repository policy; no contrary notice found in reviewed source material",
+          "source_redistribution_assessment": "GEO supports use/distribution of its public material; retain actual source-owner/file notices. Article licence does not establish separate dataset licence or release controlled companion modalities.",
+          "source_specific_prohibition_found": false,
+          "article_license": "Article CC BY 4.0; separate GEO file terms are not inferred from the article licence",
+          "source_urls": [
+            "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE128801",
+            "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE128801&targ=self&form=text&view=quick",
+            "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE128nnn/GSE128801/suppl/",
+            "https://pubmed.ncbi.nlm.nih.gov/31160375/",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC12853687/",
+            "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+            "https://www.ncbi.nlm.nih.gov/geo/info/faq.html"
+          ]
+        },
+        "catalogue_fields": {
+          "title": "Growth disrupting mutations in epigenetic regulatory molecules are associated with abnormalities of epigenetic aging",
+          "organisms": [
+            "Homo sapiens"
+          ],
+          "assay_types": [
+            "Methylation profiling by genome tiling array"
+          ],
+          "platform_accessions": [
+            "GPL13534"
+          ],
+          "public_date": "2019/05/19",
+          "pubmed_ids": [
+            "31160375"
+          ],
+          "source_assay_count": 12,
+          "series_relations": [
+            "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA528922"
+          ],
+          "last_update_date": [
+            "Aug 06 2019"
+          ]
+        }
+      },
+      {
+        "accession": "GSE167230",
+        "rights_basis_origin": "Existing exact-accession rights register received on current base, supplemented by current NCBI molecular policy and official file listings",
+        "rights_registry_fields": {
+          "condition": "ICF/TBRS/SETD2 mixed 450K/EPIC",
+          "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE167230",
+          "publication_pmid": "33916664",
+          "publication_doi": "10.3390/ijms22073735",
+          "source_research_reuse_assessment": "Supported by public GEO release/policy; no contrary notice found in reviewed materials",
+          "source_redistribution_assessment": "Supported by GEO use/distribution policy; no contrary notice found in reviewed material. Preserve actual source-owner/file notices; destination-specific hosting admission remains separate.",
+          "source_specific_prohibition_found": false,
+          "article_license": "Article CC BY 4.0",
+          "source_urls": [
+            "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE167230",
+            "https://pubmed.ncbi.nlm.nih.gov/33916664/",
+            "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+            "https://www.ncbi.nlm.nih.gov/geo/info/faq.html"
+          ]
+        },
+        "catalogue_fields": {
+          "title": "Interplay between Histone and DNA Methylation Seen through Comparative Methylomes in Rare Mendelian Disorders",
+          "organisms": [
+            "Homo sapiens"
+          ],
+          "assay_types": [
+            "Methylation profiling by genome tiling array"
+          ],
+          "platform_accessions": [
+            "GPL13534",
+            "GPL23976"
+          ],
+          "public_date": "2021/05/25",
+          "pubmed_ids": [
+            "33916664"
+          ],
+          "source_assay_count": 7,
+          "series_relations": [
+            "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA703961"
+          ],
+          "last_update_date": [
+            "May 25 2021"
+          ]
+        }
+      },
+      {
+        "accession": "GSE191276",
+        "rights_basis_origin": "Existing exact-accession rights register received on current base, supplemented by current NCBI molecular policy and official file listings",
+        "rights_registry_fields": {
+          "condition": "Sotos EPIC",
+          "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE191276",
+          "publication_pmid": "35094088",
+          "publication_doi": "10.1093/hmg/ddac026",
+          "source_research_reuse_assessment": "Supported by public GEO release/policy; no contrary notice found in reviewed materials",
+          "source_redistribution_assessment": "Supported by GEO use/distribution policy; no contrary notice found in reviewed material. Preserve actual source-owner/file notices; destination-specific hosting admission remains separate.",
+          "source_specific_prohibition_found": false,
+          "article_license": "Article CC BY-NC 4.0; does not automatically constrain separate GEO numerical data/derivatives",
+          "source_urls": [
+            "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE191276",
+            "https://pubmed.ncbi.nlm.nih.gov/35094088/",
+            "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+            "https://www.ncbi.nlm.nih.gov/geo/info/faq.html"
+          ]
+        },
+        "catalogue_fields": {
+          "title": "Whole blood DNA methylation arrays of individuals with Sotos syndrome and healthy control subjects",
+          "organisms": [
+            "Homo sapiens"
+          ],
+          "assay_types": [
+            "Methylation profiling by array"
+          ],
+          "platform_accessions": [
+            "GPL23976"
+          ],
+          "public_date": "2022/03/01",
+          "pubmed_ids": [
+            "35094088"
+          ],
+          "source_assay_count": 7,
+          "series_relations": [
+            "SubSeries of: GSE191277",
+            "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA790839"
+          ],
+          "last_update_date": [
+            "May 31 2022"
+          ]
+        }
+      },
+      {
+        "accession": "GSE218186",
+        "rights_basis_origin": "Existing exact-accession rights register received on current base, supplemented by current NCBI molecular policy and official file listings",
+        "rights_registry_fields": {
+          "condition": "Kabuki IC1 EPIC",
+          "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE218186",
+          "publication_pmid": "36705342",
+          "publication_doi": "10.1111/cge.14304",
+          "source_research_reuse_assessment": "Supported by public GEO release/policy; no contrary notice found in reviewed materials",
+          "source_redistribution_assessment": "Supported by GEO use/distribution policy; no contrary notice found in reviewed material. Preserve actual source-owner/file notices; destination-specific hosting admission remains separate.",
+          "source_specific_prohibition_found": false,
+          "article_license": "Publisher marks article Open Access; specific CC licence not recovered; PubMed lacks PMCID, which is not proof of closed access",
+          "source_urls": [
+            "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE218186",
+            "https://pubmed.ncbi.nlm.nih.gov/36705342/",
+            "https://onlinelibrary.wiley.com/doi/10.1111/cge.14304",
+            "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+            "https://www.ncbi.nlm.nih.gov/geo/info/faq.html"
+          ]
+        },
+        "catalogue_fields": {
+          "title": "Kabuki syndrome DNA methylation data",
+          "organisms": [
+            "Homo sapiens"
+          ],
+          "assay_types": [
+            "Methylation profiling by genome tiling array"
+          ],
+          "platform_accessions": [
+            "GPL21145"
+          ],
+          "public_date": "2023/01/24",
+          "pubmed_ids": [
+            "36705342"
+          ],
+          "source_assay_count": 62,
+          "series_relations": [
+            "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA902711"
+          ],
+          "last_update_date": [
+            "Apr 25 2023"
+          ]
+        }
+      },
+      {
+        "accession": "GSE221644",
+        "rights_basis_origin": "Existing exact-accession rights register received on current base, supplemented by current NCBI molecular policy and official file listings",
+        "rights_registry_fields": {
+          "condition": "Aicardi-Goutières PBMC EPIC",
+          "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE221644",
+          "publication_pmid": "36963449",
+          "publication_doi": "10.1016/j.clim.2023.109299",
+          "source_research_reuse_assessment": "Supported by public GEO release/policy; no contrary notice found in reviewed materials",
+          "source_redistribution_assessment": "Supported by GEO use/distribution policy; no contrary notice found in reviewed material. Preserve actual source-owner/file notices; destination-specific hosting admission remains separate.",
+          "source_specific_prohibition_found": false,
+          "article_license": "Specific open article licence not established; PubMed copyright metadata alone does not settle article or GEO dataset licence",
+          "source_urls": [
+            "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE221644",
+            "https://pubmed.ncbi.nlm.nih.gov/36963449/",
+            "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+            "https://www.ncbi.nlm.nih.gov/geo/info/faq.html"
+          ]
+        },
+        "catalogue_fields": {
+          "title": "Altered DNA Methylation and Gene expression predict Disease Severity in Patients with Aicardi-Goutières Syndrome",
+          "organisms": [
+            "Homo sapiens"
+          ],
+          "assay_types": [
+            "Methylation profiling by array"
+          ],
+          "platform_accessions": [
+            "GPL21145"
+          ],
+          "public_date": "2023/04/18",
+          "pubmed_ids": [
+            "36963449"
+          ],
+          "source_assay_count": 17,
+          "series_relations": [
+            "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA915115"
+          ],
+          "last_update_date": [
+            "Jul 18 2023"
+          ]
+        }
+      },
+      {
+        "accession": "GSE269416",
+        "rights_basis_origin": "Existing exact-accession rights register received on current base, supplemented by current NCBI molecular policy and official file listings",
+        "rights_registry_fields": {
+          "condition": "Mixed DEE/CHD2 EPIC",
+          "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE269416",
+          "publication_pmid": "39107278",
+          "publication_doi": "10.1038/s41467-024-50159-6",
+          "source_research_reuse_assessment": "Supported by public GEO release/policy; no contrary notice found in reviewed materials",
+          "source_redistribution_assessment": "Supported by GEO use/distribution policy; no contrary notice found in reviewed material. Preserve actual source-owner/file notices; destination-specific hosting admission remains separate.",
+          "source_specific_prohibition_found": false,
+          "article_license": "Article CC BY 4.0",
+          "source_urls": [
+            "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE269416",
+            "https://pubmed.ncbi.nlm.nih.gov/39107278/",
+            "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+            "https://www.ncbi.nlm.nih.gov/geo/info/faq.html"
+          ]
+        },
+        "catalogue_fields": {
+          "title": "Diagnostic Utility of DNA Methylation Analysis in Genetically Unsolved Pediatric Epilepsies and CHD2 Episignature Refinement",
+          "organisms": [
+            "Homo sapiens"
+          ],
+          "assay_types": [
+            "Methylation profiling by array"
+          ],
+          "platform_accessions": [
+            "GPL21145"
+          ],
+          "public_date": "2024/06/13",
+          "pubmed_ids": [
+            "39107278"
+          ],
+          "source_assay_count": 290,
+          "series_relations": [
+            "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1121606"
+          ],
+          "last_update_date": [
+            "Aug 07 2024"
+          ]
+        }
+      },
+      {
+        "accession": "GSE86829",
+        "rights_basis_origin": "Existing exact-accession rights register received on current base, supplemented by current NCBI molecular policy and official file listings",
+        "rights_registry_fields": {
+          "condition": "Paired technical 450K",
+          "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE86829",
+          "publication_pmid": "27717381",
+          "publication_doi": "10.1186/s13059-016-1066-1",
+          "source_research_reuse_assessment": "Supported by public GEO release/policy; no contrary notice found in reviewed materials",
+          "source_redistribution_assessment": "Supported by GEO use/distribution policy; no contrary notice found in reviewed material. Preserve actual source-owner/file notices; destination-specific hosting admission remains separate.",
+          "source_specific_prohibition_found": false,
+          "article_license": "Article CC BY 4.0; explicit CC0 waiver for article data unless otherwise stated",
+          "source_urls": [
+            "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE86829",
+            "https://pubmed.ncbi.nlm.nih.gov/27717381/",
+            "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+            "https://www.ncbi.nlm.nih.gov/geo/info/faq.html"
+          ]
+        },
+        "catalogue_fields": {
+          "title": "Critical evaluation of the Illumina MethylationEPIC BeadChip microarray for whole-genome DNA methylation profiling [HumanMethylation450]",
+          "organisms": [
+            "Homo sapiens"
+          ],
+          "assay_types": [
+            "Methylation profiling by genome tiling array"
+          ],
+          "platform_accessions": [
+            "GPL13534"
+          ],
+          "public_date": "2016/09/12",
+          "pubmed_ids": [
+            "27717381"
+          ],
+          "source_assay_count": 15,
+          "series_relations": [
+            "SubSeries of: GSE86833",
+            "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA342659"
+          ],
+          "last_update_date": [
+            "Mar 22 2019"
+          ]
+        }
+      },
+      {
+        "accession": "GSE86831",
+        "rights_basis_origin": "Existing exact-accession rights register received on current base, supplemented by current NCBI molecular policy and official file listings",
+        "rights_registry_fields": {
+          "condition": "Paired technical EPIC",
+          "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE86831",
+          "publication_pmid": "27717381",
+          "publication_doi": "10.1186/s13059-016-1066-1",
+          "source_research_reuse_assessment": "Supported by public GEO release/policy; no contrary notice found in reviewed materials",
+          "source_redistribution_assessment": "Supported by GEO use/distribution policy; no contrary notice found in reviewed material. Preserve actual source-owner/file notices; destination-specific hosting admission remains separate.",
+          "source_specific_prohibition_found": false,
+          "article_license": "Article CC BY 4.0; explicit CC0 waiver for article data unless otherwise stated",
+          "source_urls": [
+            "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE86831",
+            "https://pubmed.ncbi.nlm.nih.gov/27717381/",
+            "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+            "https://www.ncbi.nlm.nih.gov/geo/info/faq.html"
+          ]
+        },
+        "catalogue_fields": {
+          "title": "Critical evaluation of the Illumina MethylationEPIC BeadChip microarray for whole-genome DNA methylation profiling [MethylationEPIC]",
+          "organisms": [
+            "Homo sapiens"
+          ],
+          "assay_types": [
+            "Methylation profiling by genome tiling array"
+          ],
+          "platform_accessions": [
+            "GPL21145"
+          ],
+          "public_date": "2016/09/12",
+          "pubmed_ids": [
+            "27717381",
+            "38448820"
+          ],
+          "source_assay_count": 15,
+          "series_relations": [
+            "SubSeries of: GSE86833",
+            "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA342658"
+          ],
+          "last_update_date": [
+            "Mar 13 2024"
+          ]
+        }
+      },
+      {
+        "accession": "GSE86832",
+        "rights_basis_origin": "Exact public GEO supplementary file, current NCBI molecular data use/distribution policy, retained primary series metadata and explicit original-only owner selection",
+        "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE86832",
+        "source_file": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE86nnn/GSE86832/suppl/GSE86832_bigTable.tsv.gz",
+        "prior_primary_record": "research/qualification/legacy-source-disposition-review-2026-12-10.json",
+        "source_reported_assay_memberships": 9,
+        "source_reported_context": "WGBS of LNCaP and PrEC in existing HM450/EPIC technical comparison; source-linked child of GSE86833",
+        "scientific_use_role": "Existing comparator roadmap orthogonal technical reference, storage only at this step",
+        "article_license_assigned_to_payload": false,
+        "dataset_cc0_asserted": false,
+        "separate_license_or_readme_in_observed_source_directory": false
+      }
+    ],
+    "disclosure_scope": "Only exact unchanged numerical supplementary originals; no newly joined donor, family, variant, phenotype, sequence or clinical-prediction object. Original supplied source labels and any source notices remain attached.",
+    "attribution_notice": "research/releases/2026-12-10-methylation-processed-originals/NOTICE.md",
+    "zero_notice_tokens_alone_establish_clearance": false,
+    "article_licence_applied_to_payload": false,
+    "universal_cc0_asserted": false
+  },
+  "technical_source_boundary": {
+    "accession": "GSE86832",
+    "source_reported_assay_memberships": 9,
+    "source_context": "WGBS of LNCaP and PrEC in the existing HM450/EPIC technical comparison",
+    "parent": "GSE86833",
+    "independent_rare_disease_cohort": false,
+    "parent_raw_tar_selected": false,
+    "sra_reads_selected": false,
+    "actual_consumer": "Original-source preservation for the existing comparator roadmap; no executable scientific adapter activated"
+  },
+  "retained_private_evidence": {
+    "interpretation": "These basenames identify co-located private qualification evidence, not repository-relative links. Exact bytes, helper, execution, source metadata, earlier metadata failures and full notices are retained; no source rows are public outputs of this qualification.",
+    "objects": [
+      {
+        "filename": "source-files.json",
+        "bytes": 12776,
+        "sha256": "50bd339677fee990164acc4de1c39c914e7f3eb8de8063de62eae171d95aea2a"
+      },
+      {
+        "filename": "stream-qualification.json",
+        "bytes": 19372,
+        "sha256": "54d48476cdbb33158343f177c7d09fa0dea24817faae4ce9e223d846485f1b3d"
+      },
+      {
+        "filename": "stream-attempt-01.log",
+        "bytes": 28591,
+        "sha256": "8b80f9b8b9f811e3946ecc453cfa427de487cb729cbed88e8deef553d5d78f65"
+      },
+      {
+        "filename": "source-policy-and-scope-review.json",
+        "bytes": 24292,
+        "sha256": "8ca9b6543119e5ffc405a09bc599f32d4ae7591e051b0ea7a2cba82c40ac18b4"
+      },
+      {
+        "filename": "source-policy-refresh.json",
+        "bytes": 374,
+        "sha256": "b70d5cec2dcbd475fd18a99e14f937d74a0a214f9ab50f2dd68185c924d6a025"
+      },
+      {
+        "filename": "qualification-runtime.json",
+        "bytes": 702,
+        "sha256": "5acbd5c260e9458a1565bad08ad685d20bcafb43c574badaf8a39c2dd82e8954"
+      },
+      {
+        "filename": "qualify_streams.py",
+        "bytes": 11050,
+        "sha256": "86acb2e4829f7a6808cb93a41a492cbaeb4c8f914adae698dd797ff256e15864"
+      },
+      {
+        "filename": "helper-integrity-check.json",
+        "bytes": 920,
+        "sha256": "db334383afd777febf1743e60f158844f9efc31dfebb16013979097895b3df45"
+      },
+      {
+        "filename": "helper-adaptation-audit.json",
+        "bytes": 987,
+        "sha256": "9636196903fd5c16b22dd95cfd965c240b9d586f3b355359066fb788a6847b7b"
+      },
+      {
+        "filename": "command-receipt.json",
+        "bytes": 690,
+        "sha256": "383a658d50d110374d89ed6638f84136f9105303d0794cb6c207a3b76a0ead72"
+      },
+      {
+        "filename": "prior-audit-metadata-attempts.json",
+        "bytes": 1177,
+        "sha256": "7a86161b82294808670a384278c55c11b3a817a378822e5f595af696f9959f30"
+      },
+      {
+        "filename": "GSE86832-primary-series-20261210T052303.soft",
+        "bytes": 3395,
+        "sha256": "e5701c5978451c60040a56b16c0371348ec4e8d0bfc2be9d44f57b1338c9e1aa"
+      }
+    ]
+  },
+  "excluded_objects": [
+    "GSE154566 raw and individual phenotype objects",
+    "GSE132181_metadata.txt.gz",
+    "PXD003403 legacy payloads pending exact rights",
+    "Parent SuperSeries TARs",
+    "Vendor-only platform reference TARs",
+    "SRA read archives",
+    "Controlled companion sequencing"
+  ],
+  "limits": [
+    "Complete byte and gzip validation does not validate matrix row/column semantics, preprocessing equivalence, anonymity or biological independence.",
+    "All SHA-256 source pins were computed from complete exact HTTP 200 source responses, not supplied by the provider.",
+    "Original source assay labels, platform, tissue, culture, family and repeat-observation differences remain applicable to any later consumer.",
+    "A source-key or archive record is not an independently established participant.",
+    "Originals are distinct from project-generated analytical matrices.",
+    "Earlier failed metadata refreshes remain retained; failed challenge responses are not policy evidence.",
+    "Actual publisher execution and immutable remote readback remain pending at this candidate stage."
+  ],
+  "scientific_admission": false,
+  "clinical_effects_fitted": false,
+  "n1_frozen": false,
+  "participant_linkage_added": false,
+  "matrix_rows_or_values_semantically_processed": false
+}

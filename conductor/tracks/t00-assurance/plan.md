@@ -1,48 +1,295 @@
 # A01–A08 execution plan
 
-Status: initial implementation in progress. Each bounded milestone has an exact-source receipt, actual checks and independent review before closure. The baseline is historical evidence at its stated source revision, not the candidate's pass.
+## Current boundary — 11 December 2026
 
-| ID | Work / existing owner | Acceptance and next step | State |
-| --- | --- | --- | --- |
-| A01 | Central registry and ruleset (T00/central) | Reconcile canonical ID, data-pipeline profile, high-risk status, actual Codecov upload, explicit FAIR request; independently read back settings. Establish owner recovery and stable checks; review-thread resolution remains a separate settings operation requiring authorised access. | In progress |
-| A02 | Supply-chain (T00/central) | Adopt central Scorecard, pin Zizmor, qualify existing Python OpenGrep pilot. Receive actual scan coverage/finding receipts. Map current OSPS v2026.08.28 Level 1 to evidence (higher levels only applicable); resolve CodeQL default setup capability, Security Insights schema, Grype and dependency policies. Do not mark unexecuted scanner as pass or require numeric Scorecard score. | Initial workflows staged |
-| A03 | Universal health (T00/central) | Execute pinned shared six-tool action; inspect each failing category (including ShellCheck on workflow scripts), prefer common config. Evaluate alint exact upstream, ruleset scopes (oss-baseline/toolchain-pins/CI), licence, checksum and negative fixture before adopting central shared control. Avoid running duplicated checks twice in strict. | Initial workflow staged |
-| A04 | FAIR research software (T00/central) | Explicit central registry opt-in requested; once received run pinned howfairis advisory; assess ARDC and pyOpenSci packaging/docs/tests against actual components, project-specific CITATION.cff and CodeMeta, verifiable citations and registry; no invented DOI or claim of acceptance. | Pending |
-| A05 | Advanced verification (existing test owners) | Inventory existing tests; select archive/path/manifest/duplicate/transport invariants and numerical metamorphic controls. Qualify Hypothesis or Rust proptest only if needed; mutation tools targeted to high-value logic; seed, example count, survivor/error and full test evidence. | Pending |
-| A06 | Release assurance (T09 publisher + central) | Preserve #167 repair and 429 evidence first. Qualify genuine release artifact subject, central attestation/Grype routes, independent verification of source URI, builder, digest and revision, rollback/recovery without rewriting immutable objects. | Pending |
-| A07 | Operational health (T00/central) | Reconcile Renovate first successful effective inheritance; remove competing Dependabot only after proof. RepoHealth/central conformance read-only longitudinal metrics, workflow freshness, queue/duration/MTTR, rate-limit classification, storage/expiry and sampled resource budgets. No more overlapping schedulers or autonomous merge writer. | Pending |
-| A08 | Hub assurance (T08/T09; model/method owners) | Receive [baseline](../../../research/qualification/repository-hub-assurance-2026-12-09.md). Reconcile card release inventory from actual manifest/readback, retain mixed source-specific rights and disabled Viewer; qualify metadata-only Croissant/BioCroissant projection and optional F-UJI assessment; validate cards, pinned lineages and safe model loading. Compare native provider scan coverage, bounded archive scan for oversized objects, actual release object and provenance checks. Preserve reviewed receipts in existing trusted release pipeline, no new write path. | Baseline observed; implementation pending |
+WP-ASSURANCE-01 continues the received PR #211 increment on
+`maintenance/assurance-continuity-20261211`, based on accepted main
+`7a4bf3c4948fe259fce5aae6e06c8542a70acc66`. Its prior 98 path reservations
+remain; the shared register returns after the completed PR #212 source/design
+and PR #213 Colab R packages are reconciled as received. Four new evidence
+paths and the register bring the reservation union to 103. The two requirement
+files transfer internally to the receiving integrator for the bounded repair.
 
-## First increment
+The [receiving reconciliation][receiving] records exact source, installed-hook,
+receiving-main, immutable publication and actual manual consumer execution.
+The [continuation evidence][continuity] records the newly observed dependency
+discovery gap and its repair boundary. The [prior assurance evidence][evidence],
+[Renovate observation][renovate] and [Hub refresh][refresh] retain their dated
+source boundaries. [Conductor dependencies](../../dependencies.json)
+remains the sole milestone readiness record. No milestone status or dependency
+edge changes here; scientific source/design acceptance remains distinct from
+scientific admission and result acceptance.
 
-- [x] Read live repository tree, exact four-context ruleset, central registry and central assurance/health definitions; inspect Hub public metadata, exact card and root inventory.
-- [x] Prepare shared programme/graph and candidate workflows using central sources and upstream pinned action inputs.
-- [ ] Actual current-base installed hook and full Strict/privacy/dependency/Codecov; independent final-head review.
-- [ ] Review first actual Zizmor, OpenGrep and universal-health findings and evidence coverage; remediate genuine defects in bounded owner paths. New contexts are not yet server-required.
-- [ ] Receive Scorecard on exact public main; evidence-only numeric score. Verify actual central registry PR before claiming FAIR opted in or publishing badges.
-- [ ] Reconcile receiving main and preserve failed attempts. Keep #167, #163/#166, #165 and #161 ownership and publication sequence intact.
+## A01 — registry policy
 
-Current external capability limits: code-scanning default setup/analysis APIs and ruleset updates are unavailable in the current connector; no GitHub setting change is claimed. Do not infer absence of provider-configured CodeQL. Do not interpret unavailable Hub Dataset Viewer as failed data quality or turn it on for heterogeneous raw archives. No paid compute, permission expansion or third-party assessment submission in the initial increment.
+Canonical repository ID 1467227964, central data-pipeline/high_risk
+classification, real Codecov OIDC upload and advisory FAIR opt-in are received
+through central PR #392; they are no longer unresolved. PR #207 is received at
+6074b9fb3fa28931b7521069782aab98ae49dde1 with four successful app-bound
+candidate checks and successful receiving-main Strict. The last retained
+ruleset observation enforces current-base PR checks with no bypass and zero
+required human approvals, but review-thread resolution is false. Owner
+recovery procedure is documented; account MFA, effective collaborator grants
+and recovery readiness are unobserved. A07 owns post-removal continuity and
+central registry reconciliation. This package needs its own exact-current-base
+hook, checks and receiving evidence.
+
+## A02 — security supply chain
+
+PR #211 receives the 24-control OSPS v2026.08.28 Level 1 applicability map and
+official Security Insights v2.2.0 positive/eight-negative CUE qualification,
+alongside existing Scorecard, Zizmor and the scoped Python OpenGrep
+disposition. Actual read-only CodeQL query execution covers the Actions,
+Python and Rust routes; central Grype inspected a genuine 50-package resolved
+publisher-runtime inventory with zero matches or blockers. Exact-source
+receiving assurance run 48676374386 passed. The retained two OpenGrep findings
+and two-file pilot limit remain; no whole-repository SAST or blanket OSPS
+conformity is inferred. Account/access controls and applicable release-asset
+conditions remain open. No provider default-setup or alert-enforcement change
+is claimed.
+
+## A03 — universal health
+
+The accepted central six-tool universal-health route and exact consumer
+applicability passed on observed main; retain its pins, immutable-object
+boundaries and actionlint/ShellCheck coverage. The optional alint assessment
+found overlapping controls and could not resolve the exact requested live
+upstream or a verifiable binary. Preserve the redirect/404/clone failures and
+record alint as deferred, not adopted or passed. A checksum, negative canary
+or alint installation is not an outstanding mandatory prerequisite for the
+already-qualified six-tool route. Fresh health and strict execution are still
+required for the integrated candidate; no duplicate lint gate or broad waiver
+is introduced.
+
+## A04 — fair research software
+
+Central advisory FAIR opt-in and the CFF/CodeMeta route are received. Official
+CFF schema and pinned CodeMeta JSON-LD checks, ARDC question-by-question
+review and pyOpenSci component applicability are independently reviewed.
+PR #211 receives the repaired hosted exact-source howfairis 0.14.2 advisory
+assessment at 3/5; the initial HTTP 403 remains a failed historical attempt.
+ARDC i:q1 release-version increment remains explicitly unassessed; immutable
+Git identity is not release-version evidence. No external registry, DOI,
+software-distribution release, FAIR badge or peer-review acceptance is
+invented. Fresh qualification applies to this continuation.
+
+## A05 — advanced verification
+
+PR #211 receives the seeded bounded path, manifest, transport, archive,
+duplicate, complete-family BH and transfer properties using existing
+production functions and invented inputs. Fourteen property/accounting tests
+pass; all eleven isolated in-memory faults are killed with zero survivors or
+execution errors. Independent replay confirms the BH expectation against
+SciPy; original fixture failures, exact counts and source identities remain
+retained. Actual installed native-hook and receiving-main Strict each passed
+all 44 checks. Existing thresholds, scientific reference contracts and
+production bytes remain unchanged. Offline post-commit readback failure/retry
+qualification is not a live provider outage or rollback. No new property or
+mutation framework is required. The current continuation still needs its own
+integrated qualification and receiving evidence.
+
+## A06 — release assurance
+
+PR #167 and its original HTTP 429 and repair evidence remain received and
+immutable. PR #211 receives the reviewed 2026-12-11-assurance-metadata release
+through existing publisher run 48676373583. Independent readback verifies all
+six metadata objects at immutable Hub revision
+2d950e9df47000e35efdaa61681150156bc25805. Attestation 79565255 binds manifest
+SHA-256 76560d15344decfc637dbaec2bf942b05dc77223e2ba0cd35880d34472a74f48 to
+actual main 555af36ee85daabaa2c5e3d2e6cfd4b5ade30523 and its trusted
+workflow/run; positive and four negative verification controls passed. The
+genuine 50-package publisher-runtime inventory has zero Grype matches or
+blockers. The metadata subject is not an SBOM or an absent scientific output.
+Applicable released-software licence and external account conditions retain
+their subject-specific limits; the current continuation has separate receiving
+gates.
+
+## A07 — operational maturity
+
+The received operational report selects 269 runs in 14 workflow families from
+302 returned main-push records, with independently repaired completion
+ordering and window semantics. Timestamp bounds and recovery proxies remain
+distinct from queue CPU and incident MTTR. PR #211 removes duplicate
+Dependabot after actual merged Renovate updates and shared-policy inheritance
+were verified. Dashboard #18 updated at 2026-12-10T23:54:11Z after removal and
+reflects the changed FAIR, publisher and assurance workflows: 34 applicable
+Actions paths, 39 dependency files and 231 declarations. It omits the two
+newly added FAIR requirements files with 17+1 same-line hash pins. The current
+continuation repairs their formatting with preserved pip requirements and
+bounded pinned-extractor evidence; integrated qualification, actual receiving
+and provider discovery readback remain pending. The separate central registry
+row still records migration held and requires reconciliation. Preserve
+historical holds, source observations, HTTP 429 history, existing schedules
+and incomplete storage samples; no new scheduler or estate-wide claim.
+
+## A08 — Hub assurance
+
+The qualified 34-release refresh retains 286 manifest entries, 273 distinct
+paths, 223 downloaded SHA-256 and 96 LFS SHA-256 observations at its exact
+input revision, with original 30-release receipts preserved. PR #211 publishes
+the reviewed metadata, Croissant, card and notice through the existing trusted
+publisher and independently verifies six objects at Hub revision
+2d950e9df47000e35efdaa61681150156bc25805, including actual attestation
+verification. The 34 offline records and exact PR209 V01/V02/T06/LOINC notices
+remain preserved, as does the guarded 9,428-byte README preimage and prior
+immutable notice. Dated native provider observations of 245 safe, seven
+unscanned, 19 queued and two unknown paths remain real coverage gaps.
+BioCroissant is unimplemented; optional F-UJI, new model loading, Viewer
+activation, new source rights and new scientific admission are not claimed.
+Unobserved provider coverage and the current continuation remain open.
+
+## Continuation acceptance
+
+- [x] Retain exact PR #211 source, installed-hook, receiving-main, actual
+  publisher, immutable six-object readback and attestation verification.
+- [x] Reconcile the completed PR #212 source/design package using its exact
+  independent review, 44/44 installed-hook and receiving checks.
+- [x] Reconcile PR #213 using its 44/44 receiving checks and actual first-attempt
+  main-only manual consumer preflight: six suites and 145 tests.
+- [x] Observe actual post-removal Renovate workflow continuity and retain the
+  newly detected gap for 17 runtime pins and one build pin.
+- [x] Preserve the existing Kabuki CpG completion and all scientific holds;
+  the E0/E2/E3 narrative now distinguishes the received work from inactive
+  generic adapters and unadmitted extensions.
+- [ ] Receive the bounded requirement formatting repair with current-base
+  installed-hook, full Strict, privacy, dependency, coverage and applicable
+  assurance checks, changed-blob readback and actual receiving-main evidence.
+- [ ] Observe the repaired 17+1 pins through the actual provider dashboard.
+- [ ] Reconcile this consumer's central registry row using that source-bound
+  evidence and the central repository's own review and receiving gates.
+
+Root's separate [repair receipt][repair] records actual identical pip
+requirement/hash semantics for all 18 pins and exact pinned-extractor
+qualification from 0+0 to 17+1 discoveries. The bounded harness is distinct
+from full Renovate execution and hosted provider readback.
+
+The exact-base local full Strict baseline failed in this executor, including
+missing native tools; its retained SHA-256 and check dispositions are in the
+receiving reconciliation. This is a failed baseline, not a current-source
+pass. Actual hosted installed-hook execution must qualify the integrated
+candidate. Predecessor checks do not satisfy that fresh boundary.
+
+Account MFA, effective collaborator grants, recovery readiness and applicable
+external release controls remain unobserved. The last ruleset observation has
+review-thread resolution disabled; no setting change is inferred. The dated
+Hub observations of seven unscanned, 19 queued and two unknown paths remain
+coverage gaps. Optional alint, BioCroissant and external certification limits
+are preserved. No new publisher, scheduler, allocator, token, paid service,
+required check or human approval count is introduced.
+
+## Historical qualification record
+
+The dated entries below retain their original pending states and failures.
+The current boundary above supersedes their status descriptions without
+rewriting their evidence.
+
+[evidence]: ../../../research/qualification/assurance-2026-12-11/README.md
+[continuity]: ../../../research/qualification/assurance-continuity-2026-12-11/README.md
+[receiving]: ../../../research/qualification/assurance-continuity-2026-12-11/receiving-reconciliation.json
+[repair]: ../../../research/qualification/assurance-continuity-2026-12-11/requirements-repair.json
 
 ## Observed first qualification failures — 9 December
 
-[Strict CI 48102397007](https://github.com/edithatogo/rare-venomics/actions/runs/48102397007) succeeded on initial candidate 3b6991b8b96b83345a7125ff41fa95736b40883f. [Assurance 48102398024](https://github.com/edithatogo/rare-venomics/actions/runs/48102398024) failed all three new pilot jobs, for distinct reasons. Zizmor job 147604942594: old action pin only contains versions through 1.28.0 and rejects 1.33.1 before a scan. Replace with upstream v0.9.2 immutable action 1b4550e929643b8b26a62303c6bd64814271a4f1 whose inspected wheel lock explicitly pins 1.33.1 (blob 124e267a374b44be77224a590e82d826a6c304e3); retain read-only offline scan and enable strict collection. Health job 147604942436: all six tools installed, check deliberately refuses the tracked .agents/plugins/conductor gitlink at 6e8f9a860bcdd6a2c423473c12e745200688c633. Qualify exact path-and-object exclusion at the central owner; do not remove the submodule, recurse or silently skip arbitrary directories. OpenGrep job 147604942458: two files scanned, two findings, zero analysis errors. Actual finding identities are withheld by the central gate; no claim of false positives or permission to suppress. Require independently grounded review and coordinate publisher paths with #167/#163. Original failed run retained; fresh CI and exact-head review required.
+[Strict CI
+48102397007](https://github.com/edithatogo/rare-venomics/actions/runs/48102397007)
+succeeded on initial candidate 3b6991b8b96b83345a7125ff41fa95736b40883f.
+[Assurance
+48102398024](https://github.com/edithatogo/rare-venomics/actions/runs/48102398024)
+failed all three new pilot jobs, for distinct reasons. Zizmor job 147604942594:
+old action pin only contains versions through 1.28.0 and rejects 1.33.1 before a
+scan. Replace with upstream v0.9.2 immutable action
+1b4550e929643b8b26a62303c6bd64814271a4f1 whose inspected wheel lock explicitly
+pins 1.33.1 (blob 124e267a374b44be77224a590e82d826a6c304e3); retain read-only
+offline scan and enable strict collection. Health job 147604942436: all six
+tools installed, check deliberately refuses the tracked
+.agents/plugins/conductor gitlink at 6e8f9a860bcdd6a2c423473c12e745200688c633.
+Qualify exact path-and-object exclusion at the central owner; do not remove the
+submodule, recurse or silently skip arbitrary directories. OpenGrep job
+147604942458: two files scanned, two findings, zero analysis errors. Actual
+finding identities are withheld by the central gate; no claim of false positives
+or permission to suppress. Require independently grounded review and coordinate
+publisher paths with #167/#163. Original failed run retained; fresh CI and
+exact-head review required.
 
-Owner additionally requested evidence-triggered local agents for document freshness and cross-provider alignment. Reuse central F01/F03/F04/F06/F07 and the existing local-only shadow contract; deterministic claims first, exact Git/Hub identities, isolated proposer and independent adversarial/simulated peer review, existing writer only after qualification. No new scheduler, local runner registration, model activation, authority, live Hub write or scientific admission. The initial live discrepancy is missing card release 2026-12-08-catalogue-35 despite exact matching GitHub and Hub manifest blob e17e9e8bf80e4bca39ac1d7a4b465a089ce27c13. Preserve valid historical 29-accession documentation. A08 remains the consumer owner; central F03/F06 owns the reusable trigger contract.
+Owner additionally requested evidence-triggered local agents for document
+freshness and cross-provider alignment. Reuse central F01/F03/F04/F06/F07 and
+the existing local-only shadow contract; deterministic claims first, exact
+Git/Hub identities, isolated proposer and independent adversarial/simulated peer
+review, existing writer only after qualification. No new scheduler, local runner
+registration, model activation, authority, live Hub write or scientific
+admission. The initial live discrepancy is missing card release
+2026-12-08-catalogue-35 despite exact matching GitHub and Hub manifest blob
+e17e9e8bf80e4bca39ac1d7a4b465a089ce27c13. Preserve valid historical 29-accession
+documentation. A08 remains the consumer owner; central F03/F06 owns the reusable
+trigger contract.
 
 ## 10 December — publication trigger remediation
 
-The bounded work-directory correction in [PR #182](https://github.com/edithatogo/rare-venomics/pull/182) is received at `8c4a6b338c9861b1db55ae00c1523e64ba61d465`. Its actual current-base [Zizmor job](https://github.com/edithatogo/rare-venomics/actions/runs/48314641906/job/148340661865) removed the environment-file finding and retained two `workflow_run` trigger findings. Those failed attempts remain evidence; this increment changes the two trigger designs without scanner suppression or required-context changes.
+The bounded work-directory correction in
+[PR #182](https://github.com/edithatogo/rare-venomics/pull/182) is received at
+`8c4a6b338c9861b1db55ae00c1523e64ba61d465`. Its actual current-base [Zizmor
+job](https://github.com/edithatogo/rare-venomics/actions/runs/48314641906/job/148340661865)
+removed the environment-file finding and retained two `workflow_run` trigger
+findings. Those failed attempts remain evidence; this increment changes the two
+trigger designs without scanner suppression or required-context changes.
 
-Keep [publish-hf.yml](../../../.github/workflows/publish-hf.yml) as the top-level Trusted Publisher. Main pushes start a read-only prerequisite job that waits at most 45 minutes for a completed successful push run of the existing Strict CI workflow, ID `426826710`, on the exact current main. The gate checks repository name and immutable ID, workflow name/path/ID, event, branch, source and run attempt. It rechecks local and remote main before each API read and after a successful response. Failed, cancelled, timed-out, unknown or incomplete results remain failures; a previous successful run cannot conceal a newer failed or unfinished run. Each process read is bounded, and a minimised source-bound receipt is retained. This job has only contents/actions read access; existing hosted jobs with publisher credentials depend on its success.
+Keep [publish-hf.yml](../../../.github/workflows/publish-hf.yml) as the
+top-level Trusted Publisher. Main pushes start a read-only prerequisite job that
+waits at most 45 minutes for a completed successful push run of the existing
+Strict CI workflow, ID `426826710`, on the exact current main. The gate checks
+repository name and immutable ID, workflow name/path/ID, event, branch, source
+and run attempt. It rechecks local and remote main before each API read and
+after a successful response. Failed, cancelled, timed-out, unknown or incomplete
+results remain failures; a previous successful run cannot conceal a newer failed
+or unfinished run. Each process read is bounded, and a minimised source-bound
+receipt is retained. This job has only contents/actions read access; existing
+hosted jobs with publisher credentials depend on its success.
 
-The pipeline's six-hour schedule and all existing manual targets remain unchanged. Hosted V01 and estate marker-introduction selectors now recognise the main-push event after that prerequisite, with the same fixed manifest hashes, clean source checks, permissions and upload commands. The self-hosted manual job is unchanged. If Strict fails, repair it and rerun the publisher or use its existing manual route after verification; the existing six-hour pipeline schedule also retains its normal reconciliation role. No new scheduler or write token is introduced.
+The pipeline's six-hour schedule and all existing manual targets remain
+unchanged. Hosted V01 and estate marker-introduction selectors now recognise the
+main-push event after that prerequisite, with the same fixed manifest hashes,
+clean source checks, permissions and upload commands. The self-hosted manual job
+is unchanged. If Strict fails, repair it and rerun the publisher or use its
+existing manual route after verification; the existing six-hour pipeline
+schedule also retains its normal reconciliation role. No new scheduler or write
+token is introduced.
 
-The duplicate legacy static-token workflow is retired to a manual information-only entry. It no longer triggers automatically, reads a Hub secret or executes publication code. Its historical file URL and prior failed receipts remain available. The existing `publish-hf.yml` `hosted-v01` route already completed the [six-object Trusted Publisher acceptance](../../../research/qualification/hf-trusted-publisher-2026-12-08/README.md) at source `3a5da8abf8f0086d30fee682d31c1d4d8c8d62b3`, Hub revision `f1d26042e9b1c4d087b84ef709ba5bbab3811e94`. It retains manifest SHA-256 `4e0fcc255351e5b557d731916413d55e8dd5bb61789733c1c1cb99ecb97db7b6`, the same four reviewed public objects plus manifest/provenance, no source fetch and no overwrite. Manual use remains target `hosted-v01`, release `2026-11-25-v01`; later ordinary pushes do not reintroduce the existing activation marker. This is consolidation of a completed technical transfer, not a new source, credential, publication or scientific admission.
+The duplicate legacy static-token workflow is retired to a manual
+information-only entry. It no longer triggers automatically, reads a Hub secret
+or executes publication code. Its historical file URL and prior failed receipts
+remain available. The existing `publish-hf.yml` `hosted-v01` route already
+completed the [six-object Trusted Publisher
+acceptance](../../../research/qualification/hf-trusted-publisher-2026-12-08/README.md)
+at source `3a5da8abf8f0086d30fee682d31c1d4d8c8d62b3`, Hub revision
+`f1d26042e9b1c4d087b84ef709ba5bbab3811e94`. It retains manifest SHA-256
+`4e0fcc255351e5b557d731916413d55e8dd5bb61789733c1c1cb99ecb97db7b6`, the same
+four reviewed public objects plus manifest/provenance, no source fetch and no
+overwrite. Manual use remains target `hosted-v01`, release `2026-11-25-v01`;
+later ordinary pushes do not reintroduce the existing activation marker. This is
+consolidation of a completed technical transfer, not a new source, credential,
+publication or scientific admission.
 
-Preparation uses an isolated source snapshot under the existing API-staging/native-hook route. Local Python 3.15.2 checks exercise identity and result rejection, source advancement, bounded waiting, failure receipts and workflow credential ordering. Source comparison preserves every existing hosted step except the automatic event-name substitution and leaves the self-hosted job, manual inputs, schedule, existing job permissions and concurrency unchanged. Require current-base installed-hook/full Strict and the four existing provider contexts, independent review, actual Zizmor execution, and receiving-main prerequisite/publication read-back before claiming the increment complete. New assurance contexts remain additive; the separate health and SAST findings retain their own dispositions. No selected-cohort execution or scientific result follows from this change.
+Preparation uses an isolated source snapshot under the existing
+API-staging/native-hook route. Local Python 3.15.2 checks exercise identity and
+result rejection, source advancement, bounded waiting, failure receipts and
+workflow credential ordering. Source comparison preserves every existing hosted
+step except the automatic event-name substitution and leaves the self-hosted
+job, manual inputs, schedule, existing job permissions and concurrency
+unchanged. Require current-base installed-hook/full Strict and the four existing
+provider contexts, independent review, actual Zizmor execution, and
+receiving-main prerequisite/publication read-back before claiming the increment
+complete. New assurance contexts remain additive; the separate health and SAST
+findings retain their own dispositions. No selected-cohort execution or
+scientific result follows from this change.
 
-Primary trigger/identity references: [GitHub push and workflow events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows), [GitHub OIDC workflow claims](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-with-reusable-workflows), and [Hugging Face Trusted Publisher claim matching](https://huggingface.co/docs/hub/trusted-publishers). Keeping the publisher top-level preserves its configured workflow identity; the publisher is not moved into a reusable caller under another workflow name.
+Primary trigger/identity references: [GitHub push and workflow
+events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows),
+[GitHub OIDC workflow
+claims](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-with-reusable-workflows),
+and [Hugging Face Trusted Publisher claim
+matching](https://huggingface.co/docs/hub/trusted-publishers). Keeping the
+publisher top-level preserves its configured workflow identity; the publisher is
+not moved into a reusable caller under another workflow name.
 
 ## 10 December — publisher readback hardening preparation
 
@@ -67,12 +314,14 @@ and download or local I/O failures. Ruff and Pyright passed; the changed
 verification function covered all 31 statements and 20 branches.
 
 Actual public read-back used the original 20 payloads from the retained
-[PR #182](https://github.com/edithatogo/rare-venomics/pull/182) publication artifact
+[PR #182](https://github.com/edithatogo/rare-venomics/pull/182) publication
+artifact
 at source `8c4a6b338c9861b1db55ae00c1523e64ba61d465`: 19 manifest-listed objects
 plus `output-manifest.json`, totalling 453,946 bytes. Every original payload
 matched its retained size, SHA-256 and Git object ID before network access.
 The unchanged candidate then verified **20/20** objects with `download_sha256`
-at [Hub revision `1cc1cf1a96ab8d69c63703c704a223a6648ff105`](https://huggingface.co/datasets/edithatogo/rare-omics-atlas/commit/1cc1cf1a96ab8d69c63703c704a223a6648ff105),
+at [Hub revision
+`1cc1cf1a96ab8d69c63703c704a223a6648ff105`](https://huggingface.co/datasets/edithatogo/rare-omics-atlas/commit/1cc1cf1a96ab8d69c63703c704a223a6648ff105),
 using the pinned official SDK 2.4.0, `HfApi(token=False)` and an initially empty
 public download cache. The read-only run completed in 12.564 seconds with no
 verification failures, uploads, credentials or historical receipt changes.
@@ -91,3 +340,104 @@ Require the observed hook receipt, full current-base Strict/privacy/dependency/
 Codecov checks, independent final-head review and receiving verification before
 claiming this increment complete. No gate waiver or successful local full-suite
 claim follows from the focused tests or public read-back.
+
+## 10 December — accepted health applicability and retained decisions
+
+The health qualification candidate pins accepted central revision
+`b1f868fb7cefa8021c1fa53a067e66be30df5288`. Central PRs #394 and #404
+qualified the exact external gitlink and data-only immutable Markdown input.
+The final current-base policy ran 2,072 tests with 42 capability skips; the
+actual six-tool canary exercised both accepted scope and rejection controls.
+Receiving main preserved the tested tree and passed the seven-file privacy
+range. The broader full audit retains its 34 advisory findings.
+
+The consumer declaration is
+[the exact path/hash list](../../../.github/health-immutable-markdown.json).
+Its first 22 retained release objects have 24 size/hash bindings across 13
+existing manifests. Independent provenance review also identified
+`research/native-qc-semantics.md` as a fixed pre-execution method decision:
+its original 4,721 bytes are bound by the retained
+[T07 receipt](../../../research/qualification/t07-native-qc-2026-11-23.json).
+Keep that original and its receipt unchanged. Its proposed table-spacing
+formatting was rejected after this binding was found.
+
+Four further reports retain existing exact SHA-256 bindings: the T07 synthetic
+and V01 paired human-interpretation READMEs, the 22 November paired-literature
+addendum, and the 23 November T01 cohort-curation review. Their run, output or
+independent-review receipts bind their original bytes. The existing acceptance
+tests also enforce both human-interpretation READMEs. Markdown style checks
+exclude these 27 exact objects; spelling and offline-link checks include them.
+No directory-wide exclusion, rule override or scientific admission follows.
+
+Current prose and table-spacing changes preserve rendered text, links and code.
+Separately reviewed heading levels, list nesting and literal-code markup fix
+structural style while preserving labels, numbering and executable examples.
+Independent token and two-engine HTML comparisons distinguish those edits
+from factual updates and reject changes that alter visible numbering or
+content. Retained qualification and archive bytes keep their provenance
+review; a directory name alone does not establish immutable applicability.
+The actual consumer health result, including all remaining findings and any
+later tool failures, must be recorded on its exact candidate. Formatting or
+an applicability declaration alone is not a six-tool health pass.
+
+Publication-trigger PR #186 is received on main: all 44 Strict checks,
+374 harness tests and 90 publisher tests passed, and the actual gate bound
+the successful Strict run to the exact main revision. Its publication at
+Hub revision `6c44105715df65be0069a5ac9ec5ee83071e2143` added 20 objects
+without modifying the existing 499. Independent public readback verified
+the 20 new outputs, eight reused catalogue objects and 19 small input objects.
+The result remains two passed, 164 held and zero failed, with scientific
+admission false; ordinary pushes did not activate V01 or estate publication.
+
+Publisher PR #187 is also received on main with all 44 Strict checks,
+374 harness tests and 98 publisher tests passing. Its actual input inventory
+records 149 ordinary-object checks using downloaded SHA-256 and 48 unchanged
+LFS metadata checks. The existing output bundle was verified and reused;
+no duplicate output publication is claimed. Exact full-audit advisories and
+unscanned binary/gitlink scope remain separate from clean changed-file checks.
+Raw SAST remains failed with two findings; no rule suppression, tolerance
+change or new branch-required context is introduced by this reconciliation.
+
+## 10 December — further consumer health corrections
+
+The qualification candidate also corrects YAML comment spacing in 26
+workflows and sequence indentation in the pre-commit configuration. An
+independent review preserved all 2,907 decoded scalar values and ordered
+keys, including commands, triggers, permissions and pins. Actual pinned
+yamllint findings changed from 123 to zero over all 35 YAML files;
+actionlint with ShellCheck integration passed all 32 workflows.
+
+Three PGx scripts now call jq directly in place of the forwarding helper.
+All 15 filters, argument order and temporary-receipt replacement steps are
+unchanged. Actual ShellCheck findings changed from 12 to zero, with all
+nine selected shell files passing. The 21 existing offline cases pass
+before and after the change. Separate actual-jq fault injection covers
+every update: each failed command preserves the original receipt and
+stops before replacement. These are invented offline cases, not new
+source acquisition or scientific admission.
+
+Nine individually reviewed historical narratives received whitespace
+maintenance. Their actual Markdown findings changed from 587 to 123;
+complete content, code, table cells and both rendered interpretations are
+preserved. The 27 fixed objects, companion machine evidence and original
+Git snapshots remain unchanged. The paired-calibration narrative stays
+unchanged while its earlier pathless report hash remains unresolved.
+
+The finite [_typos.toml](../../../_typos.toml) dictionary recognizes 17
+exact, case-sensitive technical identifiers. It contains no ignore
+patterns, file exclusions, rule switches or text replacements. Actual
+positive and nearby-negative controls preserve that boundary. The
+unchanged central spelling invocation now reports 26 findings: five in
+preserved source literals and 21 in JPEG bytes. It still fails. Native
+configuration-file and lock-content coverage gaps remain explicit; a
+file-selection count is not proof that every file body was checked.
+
+An earlier offline link component run passed: 3,348 total links,
+1,464 accepted and 1,884 excluded, with no errors. It does not verify
+external links. The six-tool entrypoint and full hosted native-hook and
+Strict checks must run on the integrated candidate. Keep this PR a
+qualification draft while actual consumer health fails; these component
+repairs do not establish policy adoption or clear the separate SAST hold.
+
+[renovate]: ../../../research/qualification/assurance-2026-12-11/review-renovate-gate.json
+[refresh]: ../../../research/qualification/assurance-2026-12-11/fair-hub-refresh34.json

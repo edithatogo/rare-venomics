@@ -1,0 +1,452 @@
+{
+  "schema_version": 2,
+  "review_id": "GSE92866-independent-source-design-method-final-pre-execution-2026-12-11",
+  "candidate_revision": "9a2fdc8c91ea3e9e141748a4011129e5a47a37ea plus exact candidate file digests",
+  "observed_at_utc": "2026-12-11T11:32:41.858004+00:00",
+  "scope": "GSE92866 finite-deposit paired log2-RMA scientific/source/method admission only. Integrated engineering,receiving and publication acceptance remain separate.",
+  "execution_mode": "actual separate read-only agent context; not human peer review or six separate specialist agents",
+  "reviewers": [
+    {
+      "agent": "/root/review_vit",
+      "roles": [
+        "R02",
+        "R03",
+        "R04",
+        "R05"
+      ],
+      "model": "developer-declared GPT-6 Astra Pro; runtime build not exposed"
+    }
+  ],
+  "reviewed_files": [
+    {
+      "path": "scripts/venomics_vit_results.py",
+      "bytes": 15119,
+      "sha256": "87019c23d0ba0895b30438a94a2a99d63c5321bcd89b5d840080412505f96b60"
+    },
+    {
+      "path": "research/analyses/venomics-vit-pilot-2026-12-11/t06/n0.json",
+      "bytes": 1857,
+      "sha256": "7e55a34144b5f308c5e7bb428cc06618b765b1e1c689cf0aa347910f7f8e4313"
+    },
+    {
+      "path": "research/analyses/venomics-vit-pilot-2026-12-11/t06/n1.json",
+      "bytes": 11576,
+      "sha256": "d4fc5acc031f62c3a8b6831634b70db156bc9ea3e1f1085e741d472f3af95d0a"
+    },
+    {
+      "path": "research/analyses/venomics-vit-pilot-2026-12-11/t06/n1-searches.json",
+      "bytes": 31413,
+      "sha256": "c841be8d285c6bbbf6f367a729bc82bbd937d86c222a596e2a27359baf050559"
+    },
+    {
+      "path": "research/qualification/venomics-curation-2026-12-11/t06/receipt.json",
+      "bytes": 3035,
+      "sha256": "e9ef2629c22be54f803051a47c698831ba4f7cd191686cc7caa78dd2b0f37bf6"
+    },
+    {
+      "path": "research/qualification/venomics-designs-2026-12-11/t06/qualify_designs.py",
+      "bytes": 17971,
+      "sha256": "7955a39f38b23e0fd1ec9d88433699aaa7d8f81cdc69391ab79f3a8a15328ebd"
+    },
+    {
+      "path": "scripts/post_qc_design.py",
+      "bytes": 11081,
+      "sha256": "b9bbad7e63a77db15f498d73ea1cc3ecadfe8b654e2c7c140ec0b40f478d78d9"
+    },
+    {
+      "path": "scripts/tests/test_venomics_vit_results.py",
+      "bytes": 16721,
+      "sha256": "561a5965c1e773dfbcffb6b3e2590c94e8805ed55d3a2adc1ac81d18ef8b745a"
+    },
+    {
+      "path": "research/analyses/venomics-vit-pilot-2026-12-11/t06/method-qualification.json",
+      "bytes": 6954,
+      "sha256": "3746aa98efad1d5f2ea8b0b8e5b4dd5961e97fae7e290d253d376d8e0b41ef5d"
+    }
+  ],
+  "findings": [
+    {
+      "id": "VIT-01",
+      "role_id": "R02",
+      "severity": "observation",
+      "claim_or_check": "Independent units and visit pairing",
+      "evidence": [
+        "GEO metadata",
+        "independent source audit",
+        "consumer-source-qc.json"
+      ],
+      "observation": "59 arrays represent48 source-reported people;11 have exact prior/12-month pairs. One post array has no baseline. The36 other arrays are different people. Paired age,sex,condition and tissue metadata have no conflicts.",
+      "interpretation": "The finite denominator is11 people/22 arrays. Source IDs establish the declared pairing, not population independence or a reason for the absent twelfth baseline.",
+      "recommended_action": "Retain37 inventory-only arrays and never manufacture missing visits.",
+      "status": "resolved"
+    },
+    {
+      "id": "VIT-02",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Measurement and complete source axes",
+      "evidence": [
+        "GPL22841",
+        "GSE92866 matrix/GSM originals",
+        "affy official rma documentation"
+      ],
+      "observation": "All18487 original ID_REF keys match GPL22841 and distinct source Entrez IDs. All1090733 matrix cells are finite. All59 original CELs have PrimeView array-type metadata. GEO declares affy RMA/BrainArray20; official affy documentation specifies log2 output.",
+      "interpretation": "Use author-processed log2 differences without re-logging, count likelihoods, gene collapse or biological-quantity claims. Original joint-normalisation scope is unknown.",
+      "recommended_action": "Preserve original keys and all18487 features; retain conditional processed-matrix interpretation.",
+      "status": "resolved"
+    },
+    {
+      "id": "VIT-03",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Scan-day nesting and contrast estimability",
+      "evidence": [
+        "independent-design-receipt.json",
+        "original Calvin scan-acquisition headers"
+      ],
+      "observation": "All11 pairs share scan day within person:5 pairs on22Jan2015 and6 on29Jan2015. Independent rational rank is12 for22rows/12columns. Adding day yields13columns/rank12 and preserves the visit contrast.",
+      "interpretation": "Day is nested in person; the day coefficient is redundant. The matched contrast remains estimable for this deposit. Residual df10 does not create independent biological units.",
+      "recommended_action": "Describe finite matched differences; do not claim separate scan-day adjustment or population inference.",
+      "status": "resolved"
+    },
+    {
+      "id": "VIT-04",
+      "role_id": "R03",
+      "severity": "major",
+      "claim_or_check": "Same-day scans do not resolve every batch effect",
+      "evidence": [
+        "independent header audit",
+        "N1 units.within_day_scan_order"
+      ],
+      "observation": "Post arrays were scanned earlier in9/11 pairs and later in2/11; signed gaps range−25.783333 to+6.483333minutes. The amended N1 now states this order imbalance. Collection/extraction/labelling/hybridisation structure remains incomplete.",
+      "interpretation": "The attempted falsification rejects a blanket batch-resolved claim. A finite description of the deposited values remains valid.",
+      "recommended_action": "Carry the scan-order and unmeasured-processing limits into N2; no causal attribution.",
+      "status": "resolved"
+    },
+    {
+      "id": "VIT-05",
+      "role_id": "R02",
+      "severity": "major",
+      "claim_or_check": "Clinical interpretation and composition",
+      "evidence": [
+        "GEO characteristics/extraction protocol",
+        "N1 holds"
+      ],
+      "observation": "All22 paired blood-count fields containNA. The24 actual blood-count observations belong to early-VIT/beekeeper groups. Visits are nominally pre-VIT and12months; blood was reportedly drawn before injections.",
+      "interpretation": "Composition-adjusted/cell-specific response, acute venom injury and isolated VIT efficacy are unsupported. Elapsed time and other changes remain competing explanations.",
+      "recommended_action": "Hold those broader claims; admit only temporal differences in the eleven deposited people.",
+      "status": "held"
+    },
+    {
+      "id": "VIT-06",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Independent numerical qualification",
+      "evidence": [
+        "synthetic-oracle-receipt.json",
+        "consumer-source-qc.json"
+      ],
+      "observation": "506 invented cases passed8096 numerical and5060 discrete comparisons against an independent rational oracle. Maximum absolute error1.7763568394002505e-15 is below1e-12. Five metamorphic families passed;10 malformed cases were rejected. The final formatted consumer was re-read and re-executed through these checks.",
+      "interpretation": "The exact arithmetic, pairing and axis handling support the frozen descriptive family. No real response effect was computed.",
+      "recommended_action": "Bind exact code/protocol hashes; recheck changes before execution.",
+      "status": "resolved"
+    },
+    {
+      "id": "VIT-07",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Complete family and omission sensitivity",
+      "evidence": [
+        "N1 family/contrast/outputs",
+        "synthetic oracle"
+      ],
+      "observation": "One after-minus-prior contrast covers all18487 source features. No response filter,p-values,FDR or population intervals are admitted. All11 omissions are computed and summarised under fixed rules.",
+      "interpretation": "Leave-one-person-out is sensitivity rather than independent validation. Feature counts are not counts of biological replicates.",
+      "recommended_action": "Retain complete results, zero/mixed directions and the schema-only exclusion family.",
+      "status": "resolved"
+    },
+    {
+      "id": "VIT-08",
+      "role_id": "R02",
+      "severity": "observation",
+      "claim_or_check": "Prior use and novelty",
+      "evidence": [
+        "N0",
+        "N1 search receipt",
+        "primary source papers"
+      ],
+      "observation": "The original2018 longitudinal analysis, a2019 curated collection and explicit2024 reuse predate this work. The original findings were known before N1. Search coverage limits are disclosed.",
+      "interpretation": "The increment is a benchmark and reproducibility assessment, without first-discovery or independent-cohort-validation claims.",
+      "recommended_action": "Keep benchmark-only framing and refresh N2 after actual results.",
+      "status": "resolved"
+    },
+    {
+      "id": "VIT-09",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Publication and execution boundaries",
+      "evidence": [
+        "N1 outputs",
+        "consumer source review"
+      ],
+      "observation": "Public outputs contain feature-level aggregates. Person-labelled differences and scan maps stay private. Author test/method packaging is now complete, and independent reviewer replay passed all 10 synthetic/receiving tests plus Ruff lint/format checks on the exact accepted bytes.",
+      "interpretation": "Scientific/source/numerical and bounded local receiving/export qualification are accepted. Full integrated coverage, native-hook, current-main, immutable-freeze, hosted execution and publisher acceptance remain separate.",
+      "recommended_action": "Complete the separate controls on the exact receiving tree before effects/publication.",
+      "status": "held"
+    }
+  ],
+  "decision": "accepted_before_execution",
+  "acceptance_scope": "Accept the exact finite descriptive consumer for immutable freeze and eligible actual execution after separate engineering/current-main controls. No population,causal,cell-specific,clinical-efficacy or susceptibility claim is admitted.",
+  "limitations": [
+    "A separate same-model-family context is not external human peer review.",
+    "CEL headers/CRC and matrix structure were checked; original raw-intensity QC/RMA was not reproduced.",
+    "Primary publisher preview/abstract and actual GEO originals were inspected; full publisher article unavailable.",
+    "Any later candidate byte change requires affected recheck and final rebind before execution.",
+    "The final author unit tests were independently replayed successfully; full integrated and receiving-main verification remains root-owned and is not claimed by this receipt."
+  ],
+  "evidence": {
+    "source_summary": {
+      "raw_CEL_files": 59,
+      "raw_CEL_bytes": 117520824,
+      "matrix_assays": 59,
+      "features": 18487,
+      "finite_cells": 1090733,
+      "complete_pairs": 11,
+      "paired_assays": 22,
+      "inventory_only_assays": 37,
+      "paired_blood_count_values": 0
+    },
+    "design": {
+      "schema_version": 1,
+      "source_audit_sha256": "1a02a7ad18b1c5c7ded2e72178274cb167b5b8f14cccdcbc1fbce47baa0450ed",
+      "paired_design": {
+        "rows": 22,
+        "columns": 12,
+        "rank": 12,
+        "residual_df": 10,
+        "visit_estimable": true
+      },
+      "with_observed_scan_day": {
+        "rows": 22,
+        "columns": 13,
+        "rank": 12,
+        "residual_df": 10,
+        "visit_estimable": true,
+        "scan_day_nested_in_person": true
+      },
+      "with_hypothetical_visit_aligned_batch": {
+        "rows": 22,
+        "columns": 13,
+        "rank": 12,
+        "visit_estimable": false,
+        "hypothetical_not_observed": true
+      },
+      "scan_order": {
+        "same_day_pairs": 11,
+        "post_earlier": 9,
+        "post_later": 2,
+        "signed_post_minus_prior_minutes_minimum": -25.783333333333335,
+        "signed_post_minus_prior_minutes_maximum": 6.483333333333333
+      },
+      "paired_original_day_counts": {
+        "2015-01-22": 5,
+        "2015-01-29": 6
+      },
+      "blood_cell_composition": {
+        "paired_assays_with_value": 0,
+        "other_assays_with_value": 24,
+        "missingness_literal": "NA"
+      },
+      "annotation": {
+        "source_sha256": "69a6d757658fccbfbb6e601fac99be85b658cd1af5db7307fad5d87cadc066ef",
+        "source_features": 18487,
+        "exact_ID_matches": 18487,
+        "distinct_source_Entrez_identifiers": 18487,
+        "reannotation_performed": false
+      },
+      "real_expression_effects_run": false,
+      "method": "independent exact Fraction Gauss-Jordan ranks; raw Calvin parent header parser; no author parser/rank code used"
+    },
+    "synthetic": {
+      "schema_version": 1,
+      "execution": "actual independent synthetic-only oracle; no real response effects",
+      "consumer_sha256": "87019c23d0ba0895b30438a94a2a99d63c5321bcd89b5d840080412505f96b60",
+      "oracle_sha256": "7b06c450a2b8a248a1e390efb42645994a539a8cd665d097f78f4f6142c4c752",
+      "cases": 506,
+      "numeric_comparisons": 8096,
+      "discrete_comparisons": 5060,
+      "maximum_absolute_error": 1.7763568394002505e-15,
+      "tolerance": 1e-12,
+      "metamorphic_passes": [
+        "column permutation",
+        "participant relabelling and design reordering",
+        "paired common offset",
+        "all37 inventory-only arrays changed",
+        "visit reversal"
+      ],
+      "rejected_malformed_fixtures": [
+        "missing assay",
+        "duplicated assay",
+        "title-person mismatch",
+        "missing visit",
+        "duplicate paired cell",
+        "duplicate feature",
+        "short array axis",
+        "nonfinite NaN",
+        "nonfinite Infinity",
+        "nonfinite -Infinity"
+      ],
+      "zero_boundary_checks_passed": true,
+      "result": "passed",
+      "real_expression_effects_run": false
+    },
+    "consumer_source_qc": {
+      "schema_version": 1,
+      "consumer_sha256": "87019c23d0ba0895b30438a94a2a99d63c5321bcd89b5d840080412505f96b60",
+      "inventory": {
+        "assays": 59,
+        "reported_participants": 48,
+        "group_counts": {
+          "after12monthsVIT": 12,
+          "after1MonthVIT": 12,
+          "beekeeper": 12,
+          "control": 12,
+          "priorVIT": 11
+        },
+        "complete_pairs": 11,
+        "paired_assays": 22,
+        "unmatched_after_arrays": 1,
+        "other_group_arrays": 36,
+        "inventory_only_arrays": 37
+      },
+      "feature_rows": 18487,
+      "matrix_assays": 59,
+      "design": {
+        "rows": 22,
+        "columns": 12,
+        "rank": 12,
+        "residual_df": 10,
+        "full_column_rank": true,
+        "contrasts_estimable": {
+          "after_minus_prior": true
+        }
+      },
+      "real_expression_effects_run": false,
+      "scope": "source inventory/axes and design only; analyze_matrix and run not called"
+    },
+    "source_pins": [
+      {
+        "relative_path": "GSE92866/GSE92866_series_matrix.txt.gz",
+        "bytes": 8675215,
+        "sha256": "cdc6ec7d12e65503bbf63dea55dfa0a2a674dab3b239c57e548689fd11011727"
+      },
+      {
+        "relative_path": "GSE92866/GSE92866_gsm_2026-12-11.txt",
+        "bytes": 214988,
+        "sha256": "2ec3626d975975a17c5547a4cc6367f18d639384c5cae0e1bb1a7aeace3e310f"
+      },
+      {
+        "relative_path": "GSE92866/GSE92866_series_2026-12-11.txt",
+        "bytes": 4127,
+        "sha256": "69d884e4f0f8b802a1f5c11901a6ff7db81dd8e2ca4aaf56e77eda7abd62ded0"
+      }
+    ],
+    "private_evidence": [
+      {
+        "name": "source-audit.json",
+        "sha256": "1a02a7ad18b1c5c7ded2e72178274cb167b5b8f14cccdcbc1fbce47baa0450ed"
+      },
+      {
+        "name": "independent-design-receipt.json",
+        "sha256": "3278712a727609ad0440f1dee6a2be5b03532157fc282ce39497627e47a6025b"
+      },
+      {
+        "name": "synthetic-oracle-receipt.json",
+        "sha256": "78bbc00f6eeb0bccd72e9d830706c6301c3ade28f11457ed63f3cc2c12acfb38"
+      },
+      {
+        "name": "consumer-source-qc.json",
+        "sha256": "9bca3d84cecb1b193b1de60bd3310255558ca1d03c7fe9832155e49e46e6843e"
+      },
+      {
+        "name": "independent_source_audit.py",
+        "sha256": "7d746771fac2102ebdfb3d220cb6868b6f9bd08de5b6efecba128370afda88e6"
+      },
+      {
+        "name": "synthetic_oracle.py",
+        "sha256": "7b06c450a2b8a248a1e390efb42645994a539a8cd665d097f78f4f6142c4c752"
+      },
+      {
+        "name": "consumer_source_qc.py",
+        "sha256": "8c0a3b72049c67dc05df88e23f161e2b18ee5ccf5fc93f55d1cd5e08dbb694bd"
+      }
+    ],
+    "primary_sources": [
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE92866",
+      "https://pubmed.ncbi.nlm.nih.gov/30312636/",
+      "https://www.sciencedirect.com/science/article/abs/pii/S0165247818303304",
+      "https://bioconductor.org/packages/release/bioc/manuals/affy/man/affy.pdf",
+      "https://aaai-asbai.org.br/doi/10.5935/2526-5393.20230086-en"
+    ],
+    "commands": [
+      "uv run --project tools/hf-release --frozen --python 3.15.2 python synthetic_oracle.py (private reviewer script)",
+      "python independent_source_audit.py (private reviewer script)",
+      "uv run --project tools/hf-release --frozen --python 3.15.2 python consumer_source_qc.py (private reviewer script)",
+      "tools/hf-release/.venv/bin/python -m unittest scripts.tests.test_venomics_vit_results -v",
+      "tools/hf-release/.venv/bin/ruff check scripts/venomics_vit_results.py scripts/tests/test_venomics_vit_results.py",
+      "tools/hf-release/.venv/bin/ruff format --check scripts/venomics_vit_results.py scripts/tests/test_venomics_vit_results.py"
+    ],
+    "runtime": "Consumer synthetic/source-only checks executed under pinned Python3.15.2; independent source header parser used Python3.12.16 and the standard library.",
+    "final_author_test_replay": {
+      "command": "tools/hf-release/.venv/bin/python -m unittest scripts.tests.test_venomics_vit_results -v",
+      "exit_code": 0,
+      "tests_run": 10,
+      "elapsed_seconds": 1.438,
+      "scope": "Invented fixtures only; full 18,487-feature parser fixture uses synthetic constant measurements. No real response effects.",
+      "ruff_lint_exit_code": 0,
+      "ruff_format_check_exit_code": 0,
+      "author_coverage_reported": {
+        "covered_lines": 194,
+        "statements": 197,
+        "covered_branches": 67,
+        "branches": 70,
+        "source": "method-qualification.json; not represented as independent full integrated coverage"
+      }
+    }
+  },
+  "adversarial_findings": [
+    {
+      "claim": "Scan-day equality resolves every processing concern",
+      "attempt": "Independent acquisition-header parsing and within-pair scan order",
+      "outcome": "Falsified;9earlier/2later post scans; final N1 repaired",
+      "impact": "Narrow batch interpretation"
+    },
+    {
+      "claim": "Reduced full rank proves causal identification",
+      "attempt": "Append hypothetical visit-aligned batch and test exact row-space estimability",
+      "outcome": "Isolated visit contrast becomes non-estimable; hypothetical clearly labelled",
+      "impact": "Retain batch/time/composition holds"
+    },
+    {
+      "claim": "Other arrays/ordering may leak into the paired contrast",
+      "attempt": "Alter37 inventory-only arrays,permute columns,relabel people,reverse visits on invented inputs",
+      "outcome": "Expected invariances and sign reversals passed",
+      "impact": "Numerical family accepted"
+    },
+    {
+      "claim": "This is first reuse or a new independent cohort",
+      "attempt": "Inspect primary original and later reuse",
+      "outcome": "Prior use confirmed",
+      "impact": "Benchmark-only framing retained"
+    }
+  ],
+  "strongest_alternative_explanation": "Temporal differences may reflect elapsed time,blood-cell composition,source normalisation choices or processing/order effects rather than isolated immunotherapy effects. The finite benchmark does not adjudicate those mechanisms.",
+  "attempted_falsification": "Actual independent metadata/Calvin parsing,exact rational design ranks and506-case synthetic numerical/metamorphic oracle; no real response fitting.",
+  "decision_impact": "Proceed with the exact finite descriptive benchmark after immutable freeze and separate engineering gates. Retain broader clinical/biological holds.",
+  "real_expression_effects_run": false,
+  "supersedes": {
+    "review": "review-v1.json",
+    "sha256": "a96a07a2c0a9f4c22c66a005678b61a3155b6948d81af6f1281a97ba514c6edb",
+    "change": "Author test/method packaging completed on identical accepted consumer and N1 bytes; independent test replay and Ruff checks now added. No scientific scope,method or source change."
+  }
+}
