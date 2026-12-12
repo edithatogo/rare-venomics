@@ -48,3 +48,15 @@ follow from this source check. Exact source identities, aggregate diagnostics
 and replay instructions are in [the follow-through](../../../research/qualification/venomics-source-followthrough-2026-12-12/t06/README.md).
 The previously completed GSE287744 and GSE92866 benchmarks retain their own
 frozen source/consumer identities and limited interpretations.
+
+## Assay-linked archive and protocol resolution, 12 December 2026
+
+The [new source audit](../../../research/qualification/venomics-evidence-resolution-2026-12-12/t06/README.md)
+joins all 187 GEO assays to ENA through explicit experiment, BioSample and
+library keys. Read counts are now assay-linked; RNA quality and missingness
+decisions remain unlinked. Archive mean read lengths split into 156 runs at
+75 bases and 31 at 85, conflicting with GEO's uniform nominal protocol.
+Public code history supplies no exact saved export. The prospective protocol
+states an estimable 12-pair Day 7 design and separates a finite-file benchmark
+from a biological analysis requiring a measurement/QC/batch contract. No new
+response effects or biological admission are claimed.

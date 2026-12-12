@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "review_id": "pr219-publication-independent-receiving",
+  "observed_at_utc": "2026-12-12T02:21:04.646711+00:00",
+  "status": "accepted_exact_source_publication_and_engineering_transfer",
+  "workflow": {
+    "id": 48916665574,
+    "html_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48916665574",
+    "head_sha": "51d9249943a6aa2b147dfb59b64cbffe029e3177",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "run_attempt": 1,
+    "created_at": "2026-12-12T02:02:21Z",
+    "updated_at": "2026-12-12T02:15:00Z"
+  },
+  "artifact": {
+    "id": 16592315673,
+    "name": "hf-experiment-pipeline-51d9249943a6aa2b147dfb59b64cbffe029e3177-48916665574",
+    "bytes": 129790,
+    "sha256": "c73e95736fa21d24b77ada7237be917baaeeba05e768c85a988eff9278845af6",
+    "provider_digest_matches": true,
+    "members": 26,
+    "crc_paths_duplicates_and_symlinks": "passed",
+    "all_extracted_bytes_equal_original_archive": true
+  },
+  "source_release": {
+    "id": "2026-12-12-venomics-source-followthrough",
+    "status": "published_verified",
+    "source_revision": "51d9249943a6aa2b147dfb59b64cbffe029e3177",
+    "hub_revision": "15d5505fe18e0e6eb47f3c01e975196103b6427f",
+    "manifest_sha256": "7afcf4e51ff4f2591a49dcb07b459298752ddef82379b7586b33149c58818f16",
+    "declared_objects": 25,
+    "verified_objects": 27,
+    "total_verified_bytes": 23422398,
+    "originals": 3,
+    "original_bytes": 23202946,
+    "metadata_objects": 22,
+    "generated_manifest_and_provenance": 2,
+    "source_fetches": "All three original objects fetched and verified on first attempt; only these newly created cache files removed after verification.",
+    "hosted_verification_methods": {
+      "lfs_sha256": 3,
+      "download_sha256": 24
+    },
+    "independent_full_byte_readback": {
+      "receipt_path": "/workspace/scratch/18b18f1a523c/receiving-evidence/pr219-hub-full-readback.json",
+      "receipt_sha256": "b2605faf7a79cbb902cd78a11940b9444349538695f663622174f9ff2afed5c2",
+      "verified_objects": 27,
+      "all_rows_exactly_match_hosted_receipt_and_source_manifest": true,
+      "generated_provenance_sha256": "6b4d80dd697d4eca920d104fb0290531f6840c348c26fa3adff6500233f6db26",
+      "provenance_independently_reconstructed_from_exact_source_and_manifest": true,
+      "review_scope": "Integrator performed all27 complete immutable downloads; this independent reviewer checked every retained readback row against original hosted receipts and exact source expectations, without repeating those downloads."
+    },
+    "final_input_inventory_status": "remote_verified",
+    "inventory_remote_rows": 26,
+    "inventory_row_count_explanation": "inspect_input reports25 declared objects plus manifest; existing_provenance separately verifies the27th object. The publication and full-byte readback receipts both contain all27.",
+    "missing_paths_explanation": "The publication receipt retains its27 pre-upload missing paths; final verified rows and inventory demonstrate completed upload. They are not27 missing objects after publication.",
+    "consumer_stages": []
+  },
+  "historical_reconciliation": {
+    "registered_input_releases": 39,
+    "input_publication_status_counts": {
+      "already_published_verified": 31,
+      "remote_verified": 7,
+      "published_verified": 1
+    },
+    "final_inventory_remote_verified_releases": 39,
+    "previous_output_bundles_received": 28,
+    "previous_output_source_revisions_all_differ_from_current": true,
+    "interpretation": "Existing input releases and historical engineering bundles were verified/reused, not presented as new biological analyses."
+  },
+  "current_output_bundle": {
+    "status": "published_verified",
+    "hub_revision": "07ede99e6b08db6bb85fa90d5dfba24ef1e70f32",
+    "analysis_id": "2b5156557759b20e6770551fe0d66a5435d87fcecce9bc3952e7695a390d341c",
+    "verified_objects": 20,
+    "all_object_hashes_and_sizes_match_archived_output_bytes": true,
+    "central_record_validation": "passed",
+    "execution_status": "partial",
+    "registered_cells": 166,
+    "counts": {
+      "passed": 2,
+      "held": 164,
+      "failed": 0
+    },
+    "passed_cells": [
+      {
+        "stage": "CatalogueAudit",
+        "adapter": "catalogue-metadata-audit",
+        "scope": "reference",
+        "status": "passed"
+      },
+      {
+        "stage": "T07Receiving",
+        "adapter": "t07-synthetic-native-receiving",
+        "scope": "engineering",
+        "status": "passed"
+      }
+    ],
+    "held_by_stage": {
+      "E0": 1,
+      "T06Design": 150,
+      "V01Extraction": 3,
+      "E2": 1,
+      "V02Linkage": 1,
+      "E3": 2,
+      "E4": 1,
+      "E6": 1,
+      "E5": 4
+    },
+    "scientific_admission": false,
+    "scientific_status": "not_assessed",
+    "publisher_outcome": "complete",
+    "publisher_completion_eligible": true,
+    "status_interpretation": "The wider registered pipeline is partial: two reference/engineering receiver cells passed and164 scientific cells remain held. Publisher complete/completion_eligible reflects a fully transferred failure-free evidence bundle, not completion of166 scientific analyses. Held conditions include unimplemented/not-allowlisted generic adapters, prospective protocol/admission conditions, unresolved cohort/design/source conditions and unreceived consumer snapshots across multiple tracks; they are not all venomics or solely missing-source holds.",
+    "publication_order": "The prospective run/interpretation records say not_published because they precede transfer; the separate final output-publication receipt records published_verified."
+  },
+  "limitations": [
+    "The bounded source package is published and all27 objects are verified; wider scientific tracks and164 held cells remain unresolved.",
+    "This independent review reconciles the integrator full-byte readback and hosted observations; it does not claim a second complete remote download of every object.",
+    "Successful transfer, metadata audit and synthetic receiving do not establish new biological effects, scientific admission or clinical validity.",
+    "No repository edits, workflow reruns, new source execution or external mutations were performed."
+  ],
+  "evidence": [
+    {
+      "path": "extracted/receipts/input-publication.json",
+      "bytes": 78298,
+      "sha256": "f62942eff069c0608607ee28b720dd677609f439ba403a09f4c329bd2c022480"
+    },
+    {
+      "path": "extracted/receipts/inventory.json",
+      "bytes": 504369,
+      "sha256": "84065822504f3a5dc5df03e34b47e87fd615989469303a9d624f69cfab7b2a6d"
+    },
+    {
+      "path": "extracted/receipts/output-publication.json",
+      "bytes": 10182,
+      "sha256": "b22c7cbd8df40c44ba5bcce21cb04b28bcbbfa64f5f90b2a20a586b143cd6ad0"
+    },
+    {
+      "path": "extracted/output/receipt.json",
+      "bytes": 322,
+      "sha256": "3c9ae4c9c87fb22a86b5963195dbac5edb12c4f5308996bf1484613513b570d2"
+    },
+    {
+      "path": "extracted/output/result.json",
+      "bytes": 139671,
+      "sha256": "6de0b096208514601cb152bbd3ba326314014a2a5ec83622f6880984a6e16f87"
+    },
+    {
+      "path": "extracted/output/run.json",
+      "bytes": 6685,
+      "sha256": "0aae38acd547382cd12f2793bf13d2c1cca839a93e48ce02b08331d2b9dbeac8"
+    },
+    {
+      "path": "extracted/output/output-manifest.json",
+      "bytes": 4190,
+      "sha256": "b18673cf2d45386ab2241c71a54f80a9c8da78a0239acb13fa35f00efb3f17ad"
+    },
+    {
+      "path": "extracted/output/central-validation.json",
+      "bytes": 416,
+      "sha256": "f8c4fa1982bb6f80ea2d212a2497c6f48218f36b1991eda320b92ff68d1dba9e"
+    }
+  ]
+}

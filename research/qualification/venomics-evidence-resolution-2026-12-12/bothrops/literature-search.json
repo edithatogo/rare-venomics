@@ -1,0 +1,1061 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "purpose": "Actual targeted N0 evidence and proposed N1 scope; not an exhaustive systematic review or novelty certification.",
+  "provider_receipts": [
+    {
+      "name": "epmc-accession.json",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22PXD043541%22&format=json&pageSize=100&resultType=core",
+      "query": "\"PXD043541\"",
+      "observed_utc": "2026-12-12T03:19:14.158281+00:00",
+      "limit_bytes": 15000000,
+      "status": 200,
+      "final_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22PXD043541%22&format=json&pageSize=100&resultType=core",
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 177,
+      "sha256": "a91d038909e4830227149ca1af8d72063b180b59be827b5c5233db5fc246a05a",
+      "received": true,
+      "hit_count": 0,
+      "returned_count": 0,
+      "next_cursor": null
+    },
+    {
+      "name": "epmc-exact-paper.json",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A10.1016%2Fj.jprot.2018.03.032&format=json&pageSize=100&resultType=core",
+      "query": "DOI:10.1016/j.jprot.2018.03.032",
+      "observed_utc": "2026-12-12T03:19:14.159042+00:00",
+      "limit_bytes": 15000000,
+      "status": 200,
+      "final_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A10.1016%2Fj.jprot.2018.03.032&format=json&pageSize=100&resultType=core",
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 10545,
+      "sha256": "5b9cd2f17641547340a4a0e6b20fe0506df2522e10df2a5a29ee253f1bc9a748",
+      "received": true,
+      "hit_count": 1,
+      "returned_count": 1,
+      "next_cursor": null
+    },
+    {
+      "name": "epmc-overlap.json",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22Bothrops+atrox%22+AND+%28proteomic+OR+venomic+OR+%22spectral+count%22%29+AND+%28individual+OR+reanalysis+OR+reuse+OR+replicate%29&format=json&pageSize=100&resultType=core",
+      "query": "\"Bothrops atrox\" AND (proteomic OR venomic OR \"spectral count\") AND (individual OR reanalysis OR reuse OR replicate)",
+      "observed_utc": "2026-12-12T03:19:14.159749+00:00",
+      "limit_bytes": 15000000,
+      "status": 200,
+      "final_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22Bothrops+atrox%22+AND+%28proteomic+OR+venomic+OR+%22spectral+count%22%29+AND+%28individual+OR+reanalysis+OR+reuse+OR+replicate%29&format=json&pageSize=100&resultType=core",
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 862187,
+      "sha256": "0d2e2743f60900de58e90a01e0654abbda0d901f070bfad703a434949908f7da",
+      "received": true,
+      "hit_count": 107,
+      "returned_count": 100,
+      "next_cursor": "AoIIPvipwSgzNDY4MjU1NA=="
+    },
+    {
+      "name": "epmc-preprints.json",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3APPR+AND+%22Bothrops+atrox%22&format=json&pageSize=100&resultType=core",
+      "query": "SRC:PPR AND \"Bothrops atrox\"",
+      "observed_utc": "2026-12-12T03:19:19.609706+00:00",
+      "limit_bytes": 15000000,
+      "status": 200,
+      "final_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3APPR+AND+%22Bothrops+atrox%22&format=json&pageSize=100&resultType=core",
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 33636,
+      "sha256": "a5f9b58c25f6a1b0e6386b01f81da8c7cb602005f9e9e6ea4601ba4b88d2191c",
+      "received": true,
+      "hit_count": 6,
+      "returned_count": 6,
+      "next_cursor": null
+    },
+    {
+      "name": "epmc-overlap-page2.json",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22Bothrops+atrox%22+AND+%28proteomic+OR+venomic+OR+%22spectral+count%22%29+AND+%28individual+OR+reanalysis+OR+reuse+OR+replicate%29&format=json&pageSize=100&resultType=core&cursorMark=AoIIPvipwSgzNDY4MjU1NA%3D%3D",
+      "query": "\"Bothrops atrox\" AND (proteomic OR venomic OR \"spectral count\") AND (individual OR reanalysis OR reuse OR replicate)",
+      "observed_utc": "2026-12-12T03:20:20.754995+00:00",
+      "limit_bytes": 15000000,
+      "status": 200,
+      "final_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22Bothrops+atrox%22+AND+%28proteomic+OR+venomic+OR+%22spectral+count%22%29+AND+%28individual+OR+reanalysis+OR+reuse+OR+replicate%29&format=json&pageSize=100&resultType=core&cursorMark=AoIIPvipwSgzNDY4MjU1NA%3D%3D",
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 47030,
+      "sha256": "be6728f07e0a57136570462c308f069045fc72b37206159bcd496b57c70547ee",
+      "received": true,
+      "hit_count": 107,
+      "returned_count": 7,
+      "next_cursor": "AoIIPYT06igyNDcwODc0OA=="
+    },
+    {
+      "name": "epmc-new-comparator.json",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A42526768+AND+SRC%3AMED&format=json&pageSize=10&resultType=core",
+      "query": "EXT_ID:42526768 AND SRC:MED",
+      "observed_utc": "2026-12-12T03:20:20.755604+00:00",
+      "limit_bytes": 15000000,
+      "status": 200,
+      "final_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A42526768+AND+SRC%3AMED&format=json&pageSize=10&resultType=core",
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 7228,
+      "sha256": "dc2f60a8fe9c8c6a096332bf47b4e4af9da0d628bce9a14a908b3fbe72ae5ce2",
+      "received": true,
+      "hit_count": 1,
+      "returned_count": 1,
+      "next_cursor": null
+    },
+    {
+      "name": "epmc-habitat.json",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22Bothrops+atrox%22+AND+TITLE_ABS%3A%28individual+AND+habitat%29&format=json&pageSize=100&resultType=core",
+      "query": "\"Bothrops atrox\" AND TITLE_ABS:(individual AND habitat)",
+      "observed_utc": "2026-12-12T03:23:22.896765+00:00",
+      "limit_bytes": 5000000,
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 27996,
+      "sha256": "268ea689daa96f5b2816cc430f1a4e30199658d0af8e9389a2eff9fe7c9c4525",
+      "received": true,
+      "hit_count": 2,
+      "returned_count": 2
+    },
+    {
+      "name": "epmc-related-primary.json",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A10.1016%2Fj.jprot.2017.03.003+OR+DOI%3A10.3390%2Ftoxins13110814&format=json&resultType=core&pageSize=100",
+      "observed_utc": "2026-12-12T03:28:23.097223+00:00",
+      "limit_bytes": 5000000,
+      "purpose": "Test older pooled-source caption alternative; candidate locators not initially verified.",
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "received": true,
+      "bytes": 19505,
+      "sha256": "070408a4dc8764fc106f7e62c90d8dbb7ccb34bfc2295dcb71a651c27fa35e63"
+    }
+  ],
+  "returned_identifiers": {
+    "epmc-accession.json": [],
+    "epmc-exact-paper.json": [
+      {
+        "id": "29621647",
+        "source": "MED",
+        "doi": "10.1016/j.jprot.2018.03.032",
+        "pubYear": "2018",
+        "firstPublicationDate": "2018-04-03"
+      }
+    ],
+    "epmc-overlap.json": [
+      {
+        "id": "42931516",
+        "source": "MED",
+        "doi": "10.3390/toxins18100425",
+        "pubYear": "2026",
+        "firstPublicationDate": "2026-10-01"
+      },
+      {
+        "id": "42646766",
+        "source": "MED",
+        "doi": "10.3390/toxins18080338",
+        "pubYear": "2026",
+        "firstPublicationDate": "2026-08-02"
+      },
+      {
+        "id": "40864039",
+        "source": "MED",
+        "doi": "10.3390/toxins17080363",
+        "pubYear": "2025",
+        "firstPublicationDate": "2025-07-24"
+      },
+      {
+        "id": "40362190",
+        "source": "MED",
+        "doi": "10.3390/ijms26093950",
+        "pubYear": "2025",
+        "firstPublicationDate": "2025-04-22"
+      },
+      {
+        "id": "39591216",
+        "source": "MED",
+        "doi": "10.3390/toxins16110461",
+        "pubYear": "2024",
+        "firstPublicationDate": "2024-10-28"
+      },
+      {
+        "id": "42667056",
+        "source": "MED",
+        "doi": "10.1590/1678-9199-jvatitd-2026-0022",
+        "pubYear": "2026",
+        "firstPublicationDate": "2026-08-28"
+      },
+      {
+        "id": "41683856",
+        "source": "MED",
+        "doi": "10.3390/ijms27031431",
+        "pubYear": "2026",
+        "firstPublicationDate": "2026-01-31"
+      },
+      {
+        "id": "42833308",
+        "source": "MED",
+        "doi": "10.1016/j.mcpro.2026.101675",
+        "pubYear": "2026",
+        "firstPublicationDate": "2026-10-05"
+      },
+      {
+        "id": "41988517",
+        "source": "MED",
+        "doi": "10.3389/fphar.2026.1769550",
+        "pubYear": "2026",
+        "firstPublicationDate": "2026-03-31"
+      },
+      {
+        "id": "38536893",
+        "source": "MED",
+        "doi": "10.1371/journal.pntd.0012072",
+        "pubYear": "2024",
+        "firstPublicationDate": "2024-03-27"
+      },
+      {
+        "id": "42535473",
+        "source": "MED",
+        "doi": "10.7554/elife.110419",
+        "pubYear": "2026",
+        "firstPublicationDate": "2026-07-31"
+      },
+      {
+        "id": "33503404",
+        "source": "MED",
+        "doi": "10.1016/j.toxicon.2021.01.007",
+        "pubYear": "2021",
+        "firstPublicationDate": "2021-01-24"
+      },
+      {
+        "id": "42737917",
+        "source": "MED",
+        "doi": "10.3390/biology15171485",
+        "pubYear": "2026",
+        "firstPublicationDate": "2026-09-02"
+      },
+      {
+        "id": "37505677",
+        "source": "MED",
+        "doi": "10.3390/toxins15070408",
+        "pubYear": "2023",
+        "firstPublicationDate": "2023-06-22"
+      },
+      {
+        "id": "38393161",
+        "source": "MED",
+        "doi": "10.3390/toxins16020083",
+        "pubYear": "2024",
+        "firstPublicationDate": "2024-02-04"
+      },
+      {
+        "id": "41440175",
+        "source": "MED",
+        "doi": "10.3390/biotech14040096",
+        "pubYear": "2025",
+        "firstPublicationDate": "2025-12-04"
+      },
+      {
+        "id": "40001458",
+        "source": "MED",
+        "doi": "10.3390/biom15020154",
+        "pubYear": "2025",
+        "firstPublicationDate": "2025-01-21"
+      },
+      {
+        "id": "32971366",
+        "source": "MED",
+        "doi": "10.1016/j.jchromb.2020.122352",
+        "pubYear": "2020",
+        "firstPublicationDate": "2020-09-17"
+      },
+      {
+        "id": "34851989",
+        "source": "MED",
+        "doi": "10.1371/journal.pone.0260496",
+        "pubYear": "2021",
+        "firstPublicationDate": "2021-12-01"
+      },
+      {
+        "id": "40227273",
+        "source": "MED",
+        "doi": "10.3390/antiox14030277",
+        "pubYear": "2025",
+        "firstPublicationDate": "2025-02-26"
+      },
+      {
+        "id": "39330858",
+        "source": "MED",
+        "doi": "10.3390/toxins16090400",
+        "pubYear": "2024",
+        "firstPublicationDate": "2024-09-18"
+      },
+      {
+        "id": "42506706",
+        "source": "MED",
+        "doi": "10.3390/toxins18070286",
+        "pubYear": "2026",
+        "firstPublicationDate": "2026-06-30"
+      },
+      {
+        "id": "41915134",
+        "source": "MED",
+        "doi": "10.1002/cmdc.202501099",
+        "pubYear": "2026",
+        "firstPublicationDate": "2026-04-01"
+      },
+      {
+        "id": "38791221",
+        "source": "MED",
+        "doi": "10.3390/ijms25105181",
+        "pubYear": "2024",
+        "firstPublicationDate": "2024-05-09"
+      },
+      {
+        "id": "41570121",
+        "source": "MED",
+        "doi": "10.1021/acs.jproteome.5c00933",
+        "pubYear": "2026",
+        "firstPublicationDate": "2026-01-22"
+      },
+      {
+        "id": "41893541",
+        "source": "MED",
+        "doi": "10.3390/toxins18030118",
+        "pubYear": "2026",
+        "firstPublicationDate": "2026-02-25"
+      },
+      {
+        "id": "40423307",
+        "source": "MED",
+        "doi": "10.3390/toxins17050224",
+        "pubYear": "2025",
+        "firstPublicationDate": "2025-05-02"
+      },
+      {
+        "id": "41066512",
+        "source": "MED",
+        "doi": "10.1371/journal.pntd.0013579",
+        "pubYear": "2025",
+        "firstPublicationDate": "2025-10-09"
+      },
+      {
+        "id": "40221593",
+        "source": "MED",
+        "doi": "10.1038/s41598-025-97032-0",
+        "pubYear": "2025",
+        "firstPublicationDate": "2025-04-12"
+      },
+      {
+        "id": "37888645",
+        "source": "MED",
+        "doi": "10.3390/toxins15100614",
+        "pubYear": "2023",
+        "firstPublicationDate": "2023-10-16"
+      },
+      {
+        "id": "36136550",
+        "source": "MED",
+        "doi": "10.3390/toxins14090613",
+        "pubYear": "2022",
+        "firstPublicationDate": "2022-09-01"
+      },
+      {
+        "id": "33101399",
+        "source": "MED",
+        "doi": "10.1590/1678-9199-jvatitd-2020-0018",
+        "pubYear": "2020",
+        "firstPublicationDate": "2020-10-12"
+      },
+      {
+        "id": "33088286",
+        "source": "MED",
+        "doi": "10.1590/1678-9199-jvatitd-2020-0055",
+        "pubYear": "2020",
+        "firstPublicationDate": "2020-10-07"
+      },
+      {
+        "id": "41745780",
+        "source": "MED",
+        "doi": "10.3390/toxins18020114",
+        "pubYear": "2026",
+        "firstPublicationDate": "2026-02-23"
+      },
+      {
+        "id": "36548781",
+        "source": "MED",
+        "doi": "10.3390/toxins14120884",
+        "pubYear": "2022",
+        "firstPublicationDate": "2022-12-17"
+      },
+      {
+        "id": "37235384",
+        "source": "MED",
+        "doi": "10.3390/toxins15050350",
+        "pubYear": "2023",
+        "firstPublicationDate": "2023-05-21"
+      },
+      {
+        "id": "32457735",
+        "source": "MED",
+        "doi": "10.3389/fimmu.2020.00655",
+        "pubYear": "2020",
+        "firstPublicationDate": "2020-05-07"
+      },
+      {
+        "id": "33499001",
+        "source": "MED",
+        "doi": "10.3390/toxins13020078",
+        "pubYear": "2021",
+        "firstPublicationDate": "2021-01-22"
+      },
+      {
+        "id": "32511239",
+        "source": "MED",
+        "doi": "10.1371/journal.pntd.0008299",
+        "pubYear": "2020",
+        "firstPublicationDate": "2020-06-08"
+      },
+      {
+        "id": "41647688",
+        "source": "MED",
+        "doi": "10.3389/fvets.2026.1750963",
+        "pubYear": "2026",
+        "firstPublicationDate": "2026-01-21"
+      },
+      {
+        "id": "39330854",
+        "source": "MED",
+        "doi": "10.3390/toxins16090396",
+        "pubYear": "2024",
+        "firstPublicationDate": "2024-09-14"
+      },
+      {
+        "id": "39423239",
+        "source": "MED",
+        "doi": "10.1371/journal.pntd.0012570",
+        "pubYear": "2024",
+        "firstPublicationDate": "2024-10-18"
+      },
+      {
+        "id": "41843617",
+        "source": "MED",
+        "doi": "10.1371/journal.pntd.0014119",
+        "pubYear": "2026",
+        "firstPublicationDate": "2026-03-17"
+      },
+      {
+        "id": "42188613",
+        "source": "MED",
+        "doi": "10.3390/toxins18050211",
+        "pubYear": "2026",
+        "firstPublicationDate": "2026-04-30"
+      },
+      {
+        "id": "35878227",
+        "source": "MED",
+        "doi": "10.3390/toxins14070489",
+        "pubYear": "2022",
+        "firstPublicationDate": "2022-07-15"
+      },
+      {
+        "id": "35432494",
+        "source": "MED",
+        "doi": "10.1590/1678-9199-jvatitd-2021-0111",
+        "pubYear": "2022",
+        "firstPublicationDate": "2022-04-04"
+      },
+      {
+        "id": "32550592",
+        "source": "MED",
+        "doi": "10.1016/j.toxcx.2020.100037",
+        "pubYear": "2020",
+        "firstPublicationDate": "2020-04-23"
+      },
+      {
+        "id": "40723215",
+        "source": "MED",
+        "doi": "10.3390/cancers17142331",
+        "pubYear": "2025",
+        "firstPublicationDate": "2025-07-14"
+      },
+      {
+        "id": "32550596",
+        "source": "MED",
+        "doi": "10.1016/j.toxcx.2020.100044",
+        "pubYear": "2020",
+        "firstPublicationDate": "2020-05-30"
+      },
+      {
+        "id": "39728777",
+        "source": "MED",
+        "doi": "10.3390/toxins16120519",
+        "pubYear": "2024",
+        "firstPublicationDate": "2024-12-02"
+      },
+      {
+        "id": "38282015",
+        "source": "MED",
+        "doi": "10.1186/s41182-024-00581-9",
+        "pubYear": "2024",
+        "firstPublicationDate": "2024-01-29"
+      },
+      {
+        "id": "40749023",
+        "source": "MED",
+        "doi": "10.1371/journal.pntd.0013296",
+        "pubYear": "2025",
+        "firstPublicationDate": "2025-08-01"
+      },
+      {
+        "id": "39591241",
+        "source": "MED",
+        "doi": "10.3390/toxins16110486",
+        "pubYear": "2024",
+        "firstPublicationDate": "2024-11-09"
+      },
+      {
+        "id": "37892221",
+        "source": "MED",
+        "doi": "10.3390/biom13101539",
+        "pubYear": "2023",
+        "firstPublicationDate": "2023-10-18"
+      },
+      {
+        "id": "40711139",
+        "source": "MED",
+        "doi": "10.3390/toxins17070328",
+        "pubYear": "2025",
+        "firstPublicationDate": "2025-06-28"
+      },
+      {
+        "id": "39356725",
+        "source": "MED",
+        "doi": "10.1371/journal.pntd.0012335",
+        "pubYear": "2024",
+        "firstPublicationDate": "2024-10-02"
+      },
+      {
+        "id": "31137619",
+        "source": "MED",
+        "doi": "10.3390/toxins11050294",
+        "pubYear": "2019",
+        "firstPublicationDate": "2019-05-24"
+      },
+      {
+        "id": "24069493",
+        "source": "MED",
+        "doi": "10.1371/journal.pntd.0002442",
+        "pubYear": "2013",
+        "firstPublicationDate": "2013-09-12"
+      },
+      {
+        "id": "35216244",
+        "source": "MED",
+        "doi": "10.3390/ijms23042128",
+        "pubYear": "2022",
+        "firstPublicationDate": "2022-02-15"
+      },
+      {
+        "id": "38276526",
+        "source": "MED",
+        "doi": "10.3390/toxins16010002",
+        "pubYear": "2023",
+        "firstPublicationDate": "2023-12-19"
+      },
+      {
+        "id": "37505684",
+        "source": "MED",
+        "doi": "10.3390/toxins15070415",
+        "pubYear": "2023",
+        "firstPublicationDate": "2023-06-27"
+      },
+      {
+        "id": "PPR821432",
+        "source": "PPR",
+        "doi": "10.1101/2024.03.13.584772",
+        "pubYear": "2024",
+        "firstPublicationDate": "2024-03-14"
+      },
+      {
+        "id": "38505508",
+        "source": "MED",
+        "doi": "10.1590/1678-9199-jvatitd-2023-0063",
+        "pubYear": "2024",
+        "firstPublicationDate": "2024-03-18"
+      },
+      {
+        "id": "38578985",
+        "source": "MED",
+        "doi": "10.1073/pnas.2313440121",
+        "pubYear": "2024",
+        "firstPublicationDate": "2024-04-05"
+      },
+      {
+        "id": "41798065",
+        "source": "MED",
+        "doi": "10.1016/j.jpha.2025.101398",
+        "pubYear": "2026",
+        "firstPublicationDate": "2025-07-09"
+      },
+      {
+        "id": "37368672",
+        "source": "MED",
+        "doi": "10.3390/toxins15060371",
+        "pubYear": "2023",
+        "firstPublicationDate": "2023-06-01"
+      },
+      {
+        "id": "30736335",
+        "source": "MED",
+        "doi": "10.3390/toxins11020095",
+        "pubYear": "2019",
+        "firstPublicationDate": "2019-02-06"
+      },
+      {
+        "id": "35702592",
+        "source": "MED",
+        "doi": "10.1038/s41570-022-00393-7",
+        "pubYear": "2022",
+        "firstPublicationDate": "2022-06-10"
+      },
+      {
+        "id": "38535808",
+        "source": "MED",
+        "doi": "10.3390/toxins16030142",
+        "pubYear": "2024",
+        "firstPublicationDate": "2024-03-08"
+      },
+      {
+        "id": "37298568",
+        "source": "MED",
+        "doi": "10.3390/ijms24119618",
+        "pubYear": "2023",
+        "firstPublicationDate": "2023-06-01"
+      },
+      {
+        "id": "26944950",
+        "source": "MED",
+        "doi": "10.1186/s12867-016-0059-7",
+        "pubYear": "2016",
+        "firstPublicationDate": "2016-03-05"
+      },
+      {
+        "id": "37235350",
+        "source": "MED",
+        "doi": "10.3390/toxins15050315",
+        "pubYear": "2023",
+        "firstPublicationDate": "2023-04-29"
+      },
+      {
+        "id": "35448857",
+        "source": "MED",
+        "doi": "10.3390/toxins14040248",
+        "pubYear": "2022",
+        "firstPublicationDate": "2022-03-31"
+      },
+      {
+        "id": "35604233",
+        "source": "MED",
+        "doi": "10.1128/spectrum.02408-21",
+        "pubYear": "2022",
+        "firstPublicationDate": "2022-05-23"
+      },
+      {
+        "id": "32642644",
+        "source": "MED",
+        "doi": "10.1016/j.toxcx.2020.100050",
+        "pubYear": "2020",
+        "firstPublicationDate": "2020-07-01"
+      },
+      {
+        "id": "33364492",
+        "source": "MED",
+        "doi": "10.1016/j.heliyon.2020.e05717",
+        "pubYear": "2020",
+        "firstPublicationDate": "2020-12-16"
+      },
+      {
+        "id": "34941696",
+        "source": "MED",
+        "doi": "10.3390/toxins13120858",
+        "pubYear": "2021",
+        "firstPublicationDate": "2021-12-02"
+      },
+      {
+        "id": "38980046",
+        "source": "MED",
+        "doi": "10.1128/aem.00121-24",
+        "pubYear": "2024",
+        "firstPublicationDate": "2024-07-09"
+      },
+      {
+        "id": "24977166",
+        "source": "MED",
+        "doi": "10.1155/2014/951561",
+        "pubYear": "2014",
+        "firstPublicationDate": "2014-05-22"
+      },
+      {
+        "id": "33081249",
+        "source": "MED",
+        "doi": "10.3390/toxins12100659",
+        "pubYear": "2020",
+        "firstPublicationDate": "2020-10-16"
+      },
+      {
+        "id": "41155192",
+        "source": "MED",
+        "doi": "10.3390/ijms26209895",
+        "pubYear": "2025",
+        "firstPublicationDate": "2025-10-11"
+      },
+      {
+        "id": "39455963",
+        "source": "MED",
+        "doi": "10.1186/s12951-024-02900-y",
+        "pubYear": "2024",
+        "firstPublicationDate": "2024-10-26"
+      },
+      {
+        "id": "18955360",
+        "source": "MED",
+        "doi": "10.1093/ecam/nen052",
+        "pubYear": "2011",
+        "firstPublicationDate": "2011-06-05"
+      },
+      {
+        "id": "28293253",
+        "source": "MED",
+        "doi": "10.1186/s40409-017-0105-z",
+        "pubYear": "2017",
+        "firstPublicationDate": "2017-03-11"
+      },
+      {
+        "id": "32731454",
+        "source": "MED",
+        "doi": "10.3390/biomedicines8080249",
+        "pubYear": "2020",
+        "firstPublicationDate": "2020-07-28"
+      },
+      {
+        "id": "30341342",
+        "source": "MED",
+        "doi": "10.1038/s41598-018-33943-5",
+        "pubYear": "2018",
+        "firstPublicationDate": "2018-10-19"
+      },
+      {
+        "id": "33918925",
+        "source": "MED",
+        "doi": "10.3390/toxins13040273",
+        "pubYear": "2021",
+        "firstPublicationDate": "2021-04-09"
+      },
+      {
+        "id": "32733589",
+        "source": "MED",
+        "doi": "10.1155/2020/8273986",
+        "pubYear": "2020",
+        "firstPublicationDate": "2020-07-11"
+      },
+      {
+        "id": "33322460",
+        "source": "MED",
+        "doi": "10.3390/toxins12120791",
+        "pubYear": "2020",
+        "firstPublicationDate": "2020-12-11"
+      },
+      {
+        "id": "31936872",
+        "source": "MED",
+        "doi": "10.3390/molecules25020293",
+        "pubYear": "2020",
+        "firstPublicationDate": "2020-01-10"
+      },
+      {
+        "id": "16689994",
+        "source": "MED",
+        "doi": "10.1186/1477-5956-4-11",
+        "pubYear": "2006",
+        "firstPublicationDate": "2006-05-11"
+      },
+      {
+        "id": "27294958",
+        "source": "MED",
+        "doi": "10.3390/toxins8060183",
+        "pubYear": "2016",
+        "firstPublicationDate": "2016-06-09"
+      },
+      {
+        "id": "21731776",
+        "source": "MED",
+        "doi": "10.1371/journal.pone.0021532",
+        "pubYear": "2011",
+        "firstPublicationDate": "2011-06-24"
+      },
+      {
+        "id": "22869554",
+        "source": "MED",
+        "doi": "10.1074/mcp.m112.019331",
+        "pubYear": "2012",
+        "firstPublicationDate": "2012-08-06"
+      },
+      {
+        "id": "27886127",
+        "source": "MED",
+        "doi": "10.3390/toxins8120349",
+        "pubYear": "2016",
+        "firstPublicationDate": "2016-11-24"
+      },
+      {
+        "id": "21640745",
+        "source": "MED",
+        "doi": "10.1016/j.toxicon.2011.05.014",
+        "pubYear": "2011",
+        "firstPublicationDate": "2011-05-27"
+      },
+      {
+        "id": "24056555",
+        "source": "MED",
+        "pubYear": "2013",
+        "firstPublicationDate": "2013-01-01"
+      },
+      {
+        "id": "28708892",
+        "source": "MED",
+        "doi": "10.1371/journal.pntd.0005768",
+        "pubYear": "2017",
+        "firstPublicationDate": "2017-07-14"
+      },
+      {
+        "id": "28927001",
+        "source": "MED",
+        "doi": "10.3390/toxins9090290",
+        "pubYear": "2017",
+        "firstPublicationDate": "2017-09-18"
+      },
+      {
+        "id": "26714190",
+        "source": "MED",
+        "doi": "10.1371/journal.pone.0145516",
+        "pubYear": "2015",
+        "firstPublicationDate": "2015-12-29"
+      }
+    ],
+    "epmc-preprints.json": [
+      {
+        "id": "PPR965633",
+        "source": "PPR",
+        "doi": "10.1101/2025.01.08.631785",
+        "pubYear": "2025",
+        "firstPublicationDate": "2025-01-12"
+      },
+      {
+        "id": "PPR589908",
+        "source": "PPR",
+        "doi": "10.21203/rs.3.rs-2398645/v1",
+        "pubYear": "2022",
+        "firstPublicationDate": "2022-12-29"
+      },
+      {
+        "id": "PPR369672",
+        "source": "PPR",
+        "doi": "10.1101/2021.07.13.452215",
+        "pubYear": "2021",
+        "firstPublicationDate": "2021-07-14"
+      },
+      {
+        "id": "PPR496754",
+        "source": "PPR",
+        "doi": "10.1101/2022.05.22.492967",
+        "pubYear": "2022",
+        "firstPublicationDate": "2022-05-24"
+      },
+      {
+        "id": "PPR749179",
+        "source": "PPR",
+        "doi": "10.1101/2023.10.26.564176",
+        "pubYear": "2023",
+        "firstPublicationDate": "2023-10-27"
+      },
+      {
+        "id": "PPR821432",
+        "source": "PPR",
+        "doi": "10.1101/2024.03.13.584772",
+        "pubYear": "2024",
+        "firstPublicationDate": "2024-03-14"
+      }
+    ],
+    "epmc-overlap-page2.json": [
+      {
+        "id": "24719874",
+        "source": "MED",
+        "doi": "10.1155/2014/595186",
+        "pubYear": "2014",
+        "firstPublicationDate": "2014-02-26"
+      },
+      {
+        "id": "29415440",
+        "source": "MED",
+        "doi": "10.3390/toxins10020069",
+        "pubYear": "2018",
+        "firstPublicationDate": "2018-02-06"
+      },
+      {
+        "id": "24929129",
+        "source": "MED",
+        "doi": "10.1016/j.nbt.2014.06.001",
+        "pubYear": "2015",
+        "firstPublicationDate": "2014-06-11"
+      },
+      {
+        "id": "24224955",
+        "source": "MED",
+        "doi": "10.1186/1471-2164-14-790",
+        "pubYear": "2013",
+        "firstPublicationDate": "2013-11-14"
+      },
+      {
+        "id": "26228472",
+        "source": "MED",
+        "doi": "10.13918/j.issn.2095-8137.2015.4.183",
+        "pubYear": "2015",
+        "firstPublicationDate": "2015-07-01"
+      },
+      {
+        "id": "PMC3550291",
+        "source": "PMC",
+        "doi": "10.1007/s13181-010-0094-6",
+        "pubYear": "2010",
+        "firstPublicationDate": "2010-06-01"
+      },
+      {
+        "id": "PMC2304013",
+        "source": "PMC",
+        "pubYear": "2003",
+        "firstPublicationDate": "2003-02-01"
+      }
+    ],
+    "epmc-new-comparator.json": [
+      {
+        "id": "42526768",
+        "source": "MED",
+        "doi": "10.1016/j.toxicon.2026.109245",
+        "pubYear": "2026",
+        "firstPublicationDate": "2026-07-29"
+      }
+    ],
+    "epmc-habitat.json": [
+      {
+        "id": "42166482",
+        "source": "MED",
+        "doi": "10.1371/journal.pntd.0014030",
+        "pubYear": "2026",
+        "firstPublicationDate": "2026-05-21"
+      },
+      {
+        "id": "37368672",
+        "source": "MED",
+        "doi": "10.3390/toxins15060371",
+        "pubYear": "2023",
+        "firstPublicationDate": "2023-06-01"
+      }
+    ],
+    "epmc-related-primary.json": [
+      {
+        "id": "34822598",
+        "source": "MED",
+        "doi": "10.3390/toxins13110814",
+        "pubYear": "2021",
+        "firstPublicationDate": "2021-11-18"
+      },
+      {
+        "id": "28274896",
+        "source": "MED",
+        "doi": "10.1016/j.jprot.2017.03.003",
+        "pubYear": "2017",
+        "firstPublicationDate": "2017-03-06"
+      }
+    ]
+  },
+  "pagination": {
+    "overlap_query": "107 unique records received across pages of 100 and 7; second response still supplies a cursor, but total hit count is fully covered."
+  },
+  "supplementary_web_queries": [
+    {
+      "query": "\"PXD043541\" reanalysis",
+      "provider": "web search",
+      "finding": "Official deposit and indexed metadata found; no independent reanalysis identified in these displayed results."
+    },
+    {
+      "query": "\"10.1016/j.jprot.2018.03.032\" \"spectral\"",
+      "provider": "web search",
+      "finding": "Source and related work; source publication remains the closest comparison."
+    },
+    {
+      "query": "site.biorxiv.org \"Bothrops atrox\" proteomic",
+      "provider": "web search",
+      "finding": "No new matched five-animal abundance export established; six Europe PMC preprints separately received."
+    },
+    {
+      "query": "\"Bothrops atrox\" \"individual\" \"venom\" \"2026\"",
+      "provider": "web search",
+      "finding": "Located the July 2026 study, verified through Europe PMC PMID 42526768."
+    },
+    {
+      "query": "\"Bothrops atrox\" \"Individual Venom Variability\"",
+      "provider": "web search",
+      "finding": "Located 2021 habitat study PMID 34822598; first broad API query did not retrieve that exact study."
+    },
+    {
+      "query": "\"Functional proteomic analyses of Bothrops atrox venom\" \"2017\" \"doi\"",
+      "provider": "web search",
+      "finding": "Verified older pooled study DOI 10.1016/j.jprot.2017.03.003, PMID 28274896."
+    }
+  ],
+  "closest_and_relevant_work": [
+    {
+      "doi": "10.1016/j.jprot.2018.03.032",
+      "pmid": "29621647",
+      "role": "Same five-animal measured/deposited source. Figures 5–7 and Table2 already report composition and RNA/protein comparisons. The proposed work is a reproducibility benchmark, not independent replication or a new mechanism.",
+      "inspection": "Primary full paper from author site and all seven recovered publisher supplements."
+    },
+    {
+      "doi": "10.1016/j.jprot.2017.03.003",
+      "pmid": "28274896",
+      "role": "Older pooled-habitat study cited as source methods. Four-habitat context is a plausible origin for the inconsistent Table3 caption, but copying or specimen identity is not established.",
+      "inspection": "Primary publisher/PubMed metadata; no new pool membership adopted."
+    },
+    {
+      "doi": "10.1371/journal.pntd.0008299",
+      "pmid": "32511239",
+      "role": "Existing 14 culprit-animal clinical study. Its reported clinical linkage is separate; no new linkage from these five identifiers.",
+      "inspection": "Existing received repository analysis and primary public metadata."
+    },
+    {
+      "doi": "10.3390/toxins11050294",
+      "pmid": "31137619",
+      "role": "Longitudinal captive-animal variation. Related question, different reported design; does not validate independence of the five source columns.",
+      "inspection": "Primary article metadata/abstract and indexed primary full-text context."
+    },
+    {
+      "doi": "10.3390/toxins13110814",
+      "pmid": "34822598",
+      "role": "Individual HPLC profiles across four habitats, using prior pooled proteomic context. Different measurements and possible related collection context; no assumption of new independent animals or valid cross-study join.",
+      "inspection": "Primary article text; sample overlap not resolved."
+    },
+    {
+      "doi": "10.1016/j.toxicon.2026.109245",
+      "pmid": "42526768",
+      "role": "Recent individual composition and activity study; reinforces that descriptive variation is already an established question. No exact reuse of the five-column table is asserted.",
+      "inspection": "Primary publisher and Europe PMC metadata/abstract; first publication 2026-07-29, issue dated November 2026."
+    }
+  ],
+  "limits": [
+    "The accession query returned zero indexed papers even though the source paper is known; this is an indexing limit, not evidence of non-reuse.",
+    "Returned records are indexed search coverage. Targeted source/comparator reading is distinguished from full-text screening of all 107 hits.",
+    "No original raw measurements, new animal assays or independent biological replication are added.",
+    "A current targeted N1 refresh and independent protocol review are required immediately before execution."
+  ],
+  "n0_decision": "Benchmark-only source reproducibility. Hold population, habitat, sex, genotype, function and clinical-mechanism inference.",
+  "caption_origin_test": {
+    "source": "DOI 10.1016/j.jprot.2017.03.003",
+    "observed": "Primary metadata confirms the older pooled study used the same four habitat categories. Three unconfirmed original-workbook candidates returned403. No exact historical caption equality or specimen membership has been established."
+  }
+}

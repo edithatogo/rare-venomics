@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "scope": "Actual pre-native staged source candidate; later integration review/receipt additions require the final native and hosted checks.",
+  "central_revision": "fa7e62a63b4b703fd98df248b8c226c163ec709c",
+  "initial_health": {
+    "receipt_sha256": "25a7ad0c0fefa3aec62155142bf0e28850e7a7ee0535c04001764c6c00b1003a",
+    "receipt": {
+      "central_revision": "fa7e62a63b4b703fd98df248b8c226c163ec709c",
+      "command": [
+        "bash",
+        "/workspace/scratch/18b18f1a523c/verification-tools/health-standards/.github/actions/universal-health/check.sh"
+      ],
+      "repository": "/workspace/scratch/18b18f1a523c/venom-evidence-candidate",
+      "head": "51d9249943a6aa2b147dfb59b64cbffe029e3177",
+      "tool_versions": {
+        "actionlint": "1.7.11\ninstalled by downloading from release page\nbuilt with go1.25.7 compiler for linux/amd64",
+        "markdownlint-cli2": "markdownlint-cli2 v0.23.2 (markdownlint v0.41.1)\nFinding: --version\nLinting: 0 files\nSummary: 0 issues in 0 files",
+        "shellcheck": "ShellCheck - shell script analysis tool\nversion: 0.11.0\nlicense: GNU General Public License, version 3\nwebsite: https://www.shellcheck.net",
+        "typos": "typos-cli 1.36.2",
+        "lychee": "lychee 0.21.0",
+        "yamllint": "yamllint 1.37.1",
+        "python": "Python 3.13.5",
+        "node": "v24.24.0"
+      },
+      "git_index_sha256_before": "a5215daade4e1a6b254b923b65a8f1f47a159f534da5cfdbabb0465007987e52",
+      "git_index_sha256_after": "a5215daade4e1a6b254b923b65a8f1f47a159f534da5cfdbabb0465007987e52",
+      "git_index_stable": true,
+      "exit_code": 2,
+      "log": "/workspace/scratch/18b18f1a523c/verification-tools/health-runner/evidence-source-candidate.log",
+      "log_sha256": "9235a382060d11a5d722eaef086468e1e43f46af591ef675929427a72b9a4af8"
+    },
+    "finding": "Fifteen literal gene-label findings across two Morbakka source projections: the spelling engine splits ND-prefixed gene identifiers.",
+    "affected_source_files": [
+      "morbakka/reference-context.json",
+      "morbakka/sequence-audit.json"
+    ]
+  },
+  "repair": {
+    "configuration": "_typos.toml",
+    "configuration_sha256": "a7e4720b14be64cdb85091c3a31be621502bb7a5078ebf82948d56ccb9feddf7",
+    "change": "Extend the existing exact ND1/ND2/ND3/ND4/ND4L/ND5/ND6 identifier mapping to the two unique new source-projection basenames. Preserve source values and all checker rules.",
+    "new_basenames": [
+      "reference-context.json",
+      "sequence-audit.json"
+    ],
+    "source_subjects_unchanged": true,
+    "global_spelling_disabled": false
+  },
+  "repaired_health": {
+    "receipt_sha256": "2ec45f0bd51e96cb774ce6e2048b7d8e115723d0341c64079d379f5663ef8e67",
+    "receipt": {
+      "central_revision": "fa7e62a63b4b703fd98df248b8c226c163ec709c",
+      "command": [
+        "bash",
+        "/workspace/scratch/18b18f1a523c/verification-tools/health-standards/.github/actions/universal-health/check.sh"
+      ],
+      "repository": "/workspace/scratch/18b18f1a523c/venom-evidence-candidate",
+      "head": "51d9249943a6aa2b147dfb59b64cbffe029e3177",
+      "tool_versions": {
+        "actionlint": "1.7.11\ninstalled by downloading from release page\nbuilt with go1.25.7 compiler for linux/amd64",
+        "markdownlint-cli2": "markdownlint-cli2 v0.23.2 (markdownlint v0.41.1)\nFinding: --version\nLinting: 0 files\nSummary: 0 issues in 0 files",
+        "shellcheck": "ShellCheck - shell script analysis tool\nversion: 0.11.0\nlicense: GNU General Public License, version 3\nwebsite: https://www.shellcheck.net",
+        "typos": "typos-cli 1.36.2",
+        "lychee": "lychee 0.21.0",
+        "yamllint": "yamllint 1.37.1",
+        "python": "Python 3.13.5",
+        "node": "v24.24.0"
+      },
+      "git_index_sha256_before": "27874c12256367bd11e613f5262b96a2d7e73845f0ccd313642e50a9ad8cd1a9",
+      "git_index_sha256_after": "27874c12256367bd11e613f5262b96a2d7e73845f0ccd313642e50a9ad8cd1a9",
+      "git_index_stable": true,
+      "exit_code": 0,
+      "log": "/workspace/scratch/18b18f1a523c/verification-tools/health-runner/evidence-source-literals-repaired.log",
+      "log_sha256": "1f79a332b71fda3d515605640618f970e0185ffef8d62fdc8b22c14f435a6725"
+    }
+  },
+  "existing_publisher_sast": {
+    "receipt_sha256": "71f399af6f89730dbc6fca29b03353c3337ad3d888420eab0f7c72d26b0e7b74",
+    "receipt": {
+      "central_workflow_revision": "fa7e62a63b4b703fd98df248b8c226c163ec709c",
+      "central_primary_step_sha256": "89f9135efea0b4e9447e8304f45f444c0e9d6bbc6da96ef2d498359b3cedf7cb",
+      "engine_sha256": "46e8133cc490f9f50518061590ce2f6be5a08afaeda034471c0ceda4b3899808",
+      "gate_exit_code": 0,
+      "git_index_sha256_before": "a5215daade4e1a6b254b923b65a8f1f47a159f534da5cfdbabb0465007987e52",
+      "git_index_sha256_after": "a5215daade4e1a6b254b923b65a8f1f47a159f534da5cfdbabb0465007987e52",
+      "git_index_stable": true,
+      "report_sha256": "37cf7c4c95f4db368e453f0dd3c6a380e015265a05cb3ae45df7c536f3d97a90",
+      "log_sha256": "acf00907cfd7206478d6f8f0a53f078650f06911e771653725209696ade9ed2f",
+      "scope": "Unchanged actual central primary scan and exact reviewed-findings validator. Central scanner controls and Qodana supplement were executed separately, as recorded in the independent review."
+    },
+    "actual_scope": "Two unchanged publisher Python files; two exact reviewed findings, zero undisposed findings, zero analysis errors. Does not claim SAST coverage of new research qualifiers.",
+    "gate_exit_code": 0
+  },
+  "limits": [
+    "Local health has its recorded binary/configuration and offline-link exclusions.",
+    "This receipt does not claim final native, hosted provider or receiving-main acceptance.",
+    "The repair is an exact source-identifier dictionary mapping, not a source-data correction or scanner waiver."
+  ]
+}

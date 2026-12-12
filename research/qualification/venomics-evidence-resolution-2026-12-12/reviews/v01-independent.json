@@ -1,0 +1,489 @@
+{
+  "schema_version": 2,
+  "review_id": "V01-EVIDENCE-RESOLUTION-INDEPENDENT-2026-12-12",
+  "candidate_revision": {
+    "base": "51d9249943a6aa2b147dfb59b64cbffe029e3177",
+    "scope": "Exact eight-file V01 candidate after the independently verified invented-fixture variable rename. The original review is retained privately; integrated native receiving remains the integrator verification boundary.",
+    "files": {
+      "README.md": {
+        "bytes": 5297,
+        "sha256": "31324ec29eaf2c7791ade7d32ca55767565934dee6979c51f8c59aa29e8cc214"
+      },
+      "execution.json": {
+        "bytes": 3577,
+        "sha256": "1cbad94e197f6f2c39fe2864a50ad43e4deb546c5d3438d4c4e899f997d78ffb"
+      },
+      "linkage-protocol-amendment-1.json": {
+        "bytes": 4429,
+        "sha256": "19a9f0da6463c2313156ff46309a2ae3a8a9323a1e91d4c5d510d90c2c8b7a51"
+      },
+      "linkage-protocol.json": {
+        "bytes": 3410,
+        "sha256": "8bab9dfa1cef99f5100dcb921c3c5c5c0d736f15b5f72ef7cc1338b1c8a601f2"
+      },
+      "qualification.json": {
+        "bytes": 12054,
+        "sha256": "ce73a5d6466592772da21cd014b6320d8befae6746e15824992927949b97363a"
+      },
+      "qualify.py": {
+        "bytes": 13803,
+        "sha256": "fca86b717b195cdca2105c8fd1f62fcd933a7eb71fb0fe477e79da865692681f"
+      },
+      "source-recovery.json": {
+        "bytes": 11966,
+        "sha256": "2081907292d71d10ae943e7f8e837681582eb5a87873fbb5a63a718c473f0c7c"
+      },
+      "unit-mapping.json": {
+        "bytes": 1730,
+        "sha256": "ea1c3e436abddbd7f3e49c04ff9fa14f101032ba0153ad1ead8c853c85d4960f"
+      }
+    }
+  },
+  "scope": "Independent source recovery, allowlist-only record linkage, version semantics, rights/disclosure and malformed-source repair. Narrow native-gate amendment accepts only the verified invented-fixture naming repair and retains the failed gate evidence.",
+  "execution_mode": "Actual separate reviewer agent context; one reviewer covers the relevant roles; not simulated independent reviewers.",
+  "reviewers": [
+    {
+      "id": "/root/verification_setup",
+      "roles": [
+        "R02",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "model": "GPT-6 Astra Pro as described by the session; exact model build not exposed",
+      "independence": "Did not author the V01 candidate or its repair. Reviewer authored the separate Morbakka contribution only."
+    }
+  ],
+  "findings": [
+    {
+      "id": "V01-R1",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Historical export recovery chain",
+      "evidence": [
+        "source-recovery.json",
+        "historical-page-20180224.html",
+        "historical-original-20171018.zip",
+        "independent live-chain.json"
+      ],
+      "observation": "The archived catalogue contains the exact old public download locator. Independent live requests resolve it to the distinct 2017 official share; the archive matches the retained 1305845-byte SHA256. Its six unique safe members pass CRC.",
+      "interpretation": "The source is a recovered official 2017 export, rather than the expanded 2018 archive under a stale label.",
+      "recommended_action": "Accept bounded original-CSV recovery; retain both version identities.",
+      "status": "resolved"
+    },
+    {
+      "id": "V01-R2",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "CSV versus native workbook identity",
+      "evidence": [
+        "historical archive README.txt and report-form document",
+        "README.md",
+        "source-recovery.json"
+      ],
+      "observation": "The conversion README expressly describes Excel-to-CSV conversion. The report form names the original XLSX; no XLSX member exists in the received archive.",
+      "interpretation": "CSV publication provenance is established. Native workbook bytes, formulas, hidden sheets and formatting equivalence are not established.",
+      "recommended_action": "Accept the CSV source while retaining the workbook-specific limit; do not relabel it as native XLSX recovery.",
+      "status": "resolved"
+    },
+    {
+      "id": "V01-R3",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Exact record-key and selected-field crosswalk",
+      "evidence": [
+        "qualification.json",
+        "independent-aggregate.json",
+        "independent_reader.py"
+      ],
+      "observation": "Independent parsing of only the four original allowlist fields reproduces 265 shared historical/service keys, complete containment in the 1081 expanded keys, and zero category/year/month disagreements. Independent month/year normalization has no unparsed nonempty literals. All three occurrence versions preserve the expanded key set and same-row id/occurrenceID/catalogNumber equality.",
+      "interpretation": "The accepted equality concerns exact source-record identifiers and the declared selected fields. It does not prove whole-row or workbook equivalence.",
+      "recommended_action": "Accept source-record linkage with the current bounded wording.",
+      "status": "resolved"
+    },
+    {
+      "id": "V01-R4",
+      "role_id": "R02",
+      "severity": "observation",
+      "claim_or_check": "Record, event, organism and person semantics",
+      "evidence": [
+        "unit-mapping.json",
+        "qualification.json",
+        "independent-aggregate.json",
+        "https://dwc.tdwg.org/list/#dwc_HumanObservation"
+      ],
+      "observation": "All occurrence rows are HumanObservation across sting, specimen and salp categories. eventID, organismID and individualCount are blank; organismQuantity is 1 for every row; occurrence year/month are blank.",
+      "interpretation": "HumanObservation describes an observation process. Neither a source record key nor a quantity literal supplies a patient identifier, independent event or patient count. Temporal agreement is limited to the original/service/expanded tables.",
+      "recommended_action": "Retain the current unknown person/event relationships and explicit temporal limit.",
+      "status": "resolved"
+    },
+    {
+      "id": "V01-R5",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Invented-values-only malformed-control protocol",
+      "evidence": [
+        "linkage-protocol-amendment-1.json",
+        "qualify.py",
+        "execution.json",
+        "independent repaired-replay.json"
+      ],
+      "observation": "The initial qualifier built malformed fixtures from real occurrence rows, contradicting the frozen invented-values-only rule. No clinical rows were emitted. The reviewed repair creates two invented rows under the observed metadata schema, uses invented ZIP bytes for wrong-hash rejection, and keeps actual projection separate. Independent Python3.15.2 replay passes the positive fixture and all six negatives; its output bytes equal the repaired qualification.",
+      "interpretation": "A real protocol deviation was corrected, not waived. The original code/output identities and finding are retained in execution.json.",
+      "recommended_action": "Accept repaired qualifier 9c3141c819e8748d131e02e89e02be59e25e6d96a0ed2a8271f1589df3ded6db; preserve the failure lineage.",
+      "status": "resolved"
+    },
+    {
+      "id": "V01-R6",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Absent optional fields versus present blanks",
+      "evidence": [
+        "qualification.json",
+        "actual meta.xml and occurrence.txt from versions1.0/1.10/1.11",
+        "independent-aggregate.json"
+      ],
+      "observation": "Version1.0 has 57 columns and lacks associatedOccurrences/materialSampleID. Later versions have 66 columns with these fields present and blank. The candidate records absent fields as present=false with null counts and excludes them from comparable-field counts.",
+      "interpretation": "Schema evolution is not counted as equal populated content or silently replaced by empty strings. All genuinely comparable allowlist values match across versions.",
+      "recommended_action": "Retain explicit field presence and current comparison exclusions.",
+      "status": "resolved"
+    },
+    {
+      "id": "V01-R7",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Rights and public disclosure boundary",
+      "evidence": [
+        "source-recovery.json",
+        "historical-catalogue.xml",
+        "csiro-ipt-eml.xml",
+        "eight frozen author payload files"
+      ],
+      "observation": "The eAtlas catalogue links CC BY3.0 Australia and retains attribution/metadata/privacy conditions; CSIRO EML separately states CC BY-NC4.0. New tracked files contain methodology and aggregates, not source records, stable row fingerprints, clinical narratives or individual identity fields.",
+      "interpretation": "Source-specific terms are preserved; public accessibility is not treated as permission for an unrestricted raw mirror or clinical disclosure.",
+      "recommended_action": "Accept this metadata/code disclosure scope. Keep raw originals outside Git and require artifact-specific review before wider publication.",
+      "status": "resolved"
+    },
+    {
+      "id": "V01-R8",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Clinical denominator and analysis admission",
+      "evidence": [
+        "unit-mapping.json",
+        "README.md",
+        "qualification.json"
+      ],
+      "observation": "An adjudicated event/duplicate-report mapping, permitted repeated-person key and release crosswalk for the report-declared1268 records are absent.",
+      "interpretation": "This work does not admit unique-person denominators, incident-event denominators or clinical effect estimation.",
+      "recommended_action": "Keep those downstream claims held; they do not block receiving the bounded source-record audit.",
+      "status": "held"
+    },
+    {
+      "id": "V01-R9",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Cause and bounded repair of the native Gitleaks finding",
+      "evidence": [
+        "Exact pre/post qualifier identities and complete AST comparison",
+        "Original failed native log SHA-256 4a6ee9acd8a35b4ce87fca17cbec38a89361c372168e9845107aac37b4b72c5c",
+        "Independent pinned replay and Gitleaks 8.30.1 targeted scan"
+      ],
+      "observation": "The failed hook identified generic-api-key at the invented fixture assignment. The assigned record-type literal is public vocabulary, not a credential. The repair changes only the bound variable name and formatting. Independent replay preserves the exact source output and six negative controls; unchanged-default targeted Gitleaks exits zero. All four Presidio advisory positions are byte-length metadata.",
+      "interpretation": "This resolves the reviewed source-file naming finding without masking source values or changing scanner policy. The initial native attempt remains a failure, and the full installed-hook retry remains required.",
+      "recommended_action": "Accept this exact naming repair and amended review; rerun the whole installed native gate before claiming integrated acceptance.",
+      "status": "resolved"
+    }
+  ],
+  "decision": {
+    "source_recovery": "accepted for the official published 2017 CSV",
+    "exact_record_linkage": "accepted",
+    "repaired_controls": "accepted after actual independent replay",
+    "native_xlsx_recovery": false,
+    "whole_row_equivalence": false,
+    "event_or_person_linkage": "held",
+    "scientific_admission": false,
+    "integrated_native_ci_or_main_receiving": "not assessed by this review",
+    "native_naming_repair": "accepted on the exact independently verified candidate",
+    "whole_installed_native_retry": "pending; not waived or replaced by this review"
+  },
+  "limitations": [
+    "No unselected clinical value was inspected, linked or emitted; full-file hashing/CRC and CSV lexical decoding precede immediate allowlist projection.",
+    "No person/event adjudication, phenotype extraction, author contact or raw-data publication.",
+    "The archived catalogue was independently inspected from exact retained bytes; the official live locator and ZIP were also independently re-requested.",
+    "No complete XLSX workbook equivalence or unrestricted licence transfer is inferred.",
+    "Clinical admissibility and full repository receiving remain separate.",
+    "The first installed native attempt failed before the full suite. This amendment verifies the affected source file and targeted detector only; it does not claim a complete native pass."
+  ],
+  "adversarial_findings": [
+    "A current archive could have been mistaken for the 2017 original: distinct official archive identity and the original conversion README disconfirm that alternative.",
+    "Equal source keys could conceal field changes: independent selected-field equality was checked, while whole-row equivalence is expressly withheld.",
+    "Blank fields could be confused with absent fields: independently reconstructed schema presence confirms the candidate separation.",
+    "Generic occurrence units could be misread as patients: actual category mappings, blank event/organism IDs and constant quantity reject that inference.",
+    "Real-row malformed controls violated the invented-fixture rule; repaired and independently rerun.",
+    {
+      "alternative": "The rename could hide an actual secret or change fixture semantics.",
+      "test": "Read the exact failed assignment, compare the complete AST under one bounded rename, replay source/control outputs, inspect the failed detector locations and run the unchanged detector.",
+      "observed": "Rejected for this finding: the only value implicated is static public vocabulary in wholly invented rows; assignments and output are unchanged, and the detector passes on the repaired file.",
+      "impact": "Accept the narrow repair without a suppression, policy exception or whole-gate pass claim."
+    }
+  ],
+  "strongest_alternative_explanation": "The source-record chain can be exact while duplicate reports, multiple records for one person, unlinked specimens or release-selection changes remain unresolved. That alternative remains plausible and is why clinical denominators are held.",
+  "attempted_falsification": {
+    "actual": {
+      "live_official_archive_digest_match": true,
+      "independent_aggregate_reconstruction": "All comparable aggregates match author output",
+      "selected_original_nonempty_unparsed_year_month": 0,
+      "same_count_different_archive_challenge": "Distinct2017/2018 ZIP and CSV hashes, shapes and metadata inspected",
+      "six_malformed_classes_replayed": [
+        "duplicate_key",
+        "row_width",
+        "schema",
+        "external_xml",
+        "extra_member",
+        "wrong_hash"
+      ],
+      "repaired_replay_matches_qualification_bytes": true
+    },
+    "not_performed": [
+      "Patient reidentification",
+      "Whole clinical row comparison",
+      "Native XLSX reconstruction",
+      "Clinical effect estimation"
+    ],
+    "native_gate_amendment": {
+      "test": "Native-finding amendment: exact AST substitution, actual pinned source replay and unchanged Gitleaks scan.",
+      "execution": "actual",
+      "outcome": "Only the invented loop-variable binding changes; all six negatives pass, output remains ce73a5d6466592772da21cd014b6320d8befae6746e15824992927949b97363a, and targeted scanner exits zero with no findings."
+    }
+  },
+  "decision_impact": "Accept source recovery and exact source-record linkage on the repaired bytes. Retain all workbook, event/person and clinical admission limits. The control-protocol finding is resolved by an observed repair, not by consensus. The naming amendment changes no source, clinical or scientific decision. It resolves the affected detector finding while preserving the failed native attempt and the requirement for a complete retry.",
+  "evidence": {
+    "source_files": {
+      "historical-original-20171018.zip": {
+        "bytes": 1305845,
+        "sha256": "3e52eb989b7bd9e9bb9536664cfe587dbc49a0bccd2a70b5ff2a44f5a982bc3c"
+      },
+      "expanded-original.zip": {
+        "bytes": 1391675,
+        "sha256": "0e6964eebcf4afe5296ddf1afdff60a7ea314d11065a71a3f51f40a34b469515"
+      },
+      "historical-service.csv": {
+        "bytes": 137849,
+        "sha256": "1434a0b6c68b4295b0787624c30bf3bc7381a31f0a7de916461b1b4d36a26946"
+      },
+      "csiro-ipt-v1.0.zip": {
+        "bytes": 45632,
+        "sha256": "9774a3b9221775a48d6a958145bc1f7bef165493663a5a9759d3c89174b992fe"
+      },
+      "csiro-ipt-v1.10.zip": {
+        "bytes": 46421,
+        "sha256": "cdd9f0b165d042ace442d8cf16a805c14b16c1f604c47765641d2e68e874a37b"
+      },
+      "csiro-ipt-current.zip": {
+        "bytes": 52224,
+        "sha256": "aaea0cb8c1fb297c6209b890266343c894a56833f4b84ed266fb2f3a1e413ee7"
+      },
+      "historical-page-20180224.html": {
+        "bytes": 55509,
+        "sha256": "4fe396d251fcc8c4f1df3dd74bfa75ae2a7cc79a7e40533f80972a5f49c15f06"
+      },
+      "historical-catalogue.xml": {
+        "bytes": 64412,
+        "sha256": "657665c2b10871bdafb9f11b66db85daf782a496595645dd89303967f820d0ff"
+      },
+      "csiro-ipt-eml.xml": {
+        "bytes": 8121,
+        "sha256": "687259485e6845f20c0cb04d50749b050293a052d3830d52b9dffb0ffa2a47e6"
+      }
+    },
+    "independent_work": {
+      "independent_reader.py": {
+        "bytes": 7351,
+        "sha256": "cccacfa0631a7430c9fdfbfa4e603d49154414b65bac089598fc39899dedcec3"
+      },
+      "independent-aggregate.json": {
+        "bytes": 10629,
+        "sha256": "3157eb3e216c183e1f5a8dd10a908d500d8d322483e8c4745abf93579da16017"
+      },
+      "live-chain.json": {
+        "bytes": 842,
+        "sha256": "195ba6b8a8895557279e7a08d9cb2c9b9d993982e338939b18a304af3467c831"
+      },
+      "repaired-replay.json": {
+        "bytes": 12054,
+        "sha256": "ce73a5d6466592772da21cd014b6320d8befae6746e15824992927949b97363a"
+      }
+    },
+    "runtime": "CPython3.15.2 via the existing frozen uv project",
+    "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python research/qualification/venomics-evidence-resolution-2026-12-12/v01/qualify.py --repo-root <candidate> --source-root <originals> --output <independent-output>",
+    "repaired_output_sha256": "ce73a5d6466592772da21cd014b6320d8befae6746e15824992927949b97363a",
+    "term_definition": "https://dwc.tdwg.org/list/#dwc_HumanObservation",
+    "native_gate_amendment": {
+      "date": "2026-12-12",
+      "scope": "Only the invented-fixture loop-variable rename, affected source replay and scanner evidence; no source reacquisition or wider scientific re-review.",
+      "prior_review_directory": "/workspace/scratch/18b18f1a523c/evidence-resolution-sources/v01-independent-review/pre-native-amendment",
+      "prior_review_files": {
+        "v01-independent.json": {
+          "bytes": 15845,
+          "sha256": "eea04414270c98d5cfd80b4604f655c9a568421969deefbefc347a8624177f01"
+        },
+        "v01-independent.md": {
+          "bytes": 5604,
+          "sha256": "b95a6e01ccb1527bf00550b2beece3c78ed791e27c64beb32d051395aba07507"
+        }
+      },
+      "prior_qualifier": {
+        "path": "/workspace/scratch/18b18f1a523c/evidence-resolution-sources/v01/pre-native-repair/qualify.py",
+        "bytes": 13730,
+        "sha256": "9c3141c819e8748d131e02e89e02be59e25e6d96a0ed2a8271f1589df3ded6db"
+      },
+      "current_qualifier": {
+        "path": "/workspace/scratch/18b18f1a523c/venom-evidence-candidate/research/qualification/venomics-evidence-resolution-2026-12-12/v01/qualify.py",
+        "bytes": 13803,
+        "sha256": "fca86b717b195cdca2105c8fd1f62fcd933a7eb71fb0fe477e79da865692681f"
+      },
+      "failed_native_log": {
+        "path": "/workspace/scratch/18b18f1a523c/evidence-native-commit.log",
+        "bytes": 2067,
+        "sha256": "4a6ee9acd8a35b4ce87fca17cbec38a89361c372168e9845107aac37b4b72c5c",
+        "exit_code_recorded_in_execution_receipt": 1,
+        "gitleaks_findings": {
+          "counts_by_rule": {
+            "generic-api-key": 1
+          },
+          "detected_finding_count": 1,
+          "finding_count": 1,
+          "findings": [
+            {
+              "file": "research/qualification/venomics-evidence-resolution-2026-12-12/v01/qualify.py",
+              "line": 277,
+              "rule_id": "generic-api-key"
+            }
+          ],
+          "mode": "staged",
+          "reviewed_nonsecret_count": 0,
+          "scanner": "gitleaks",
+          "status": "findings",
+          "summary_truncated": false
+        },
+        "full_suite_completed": false
+      },
+      "exact_diff": "Rename key to synthetic_id in one entirely invented two-row fixture loop and its three field assignments; retain the same static HumanObservation basisOfRecord literal. Remaining diff is line formatting. Complete AST equality holds after only that bound-variable substitution.",
+      "source_and_control_replay": {
+        "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python research/qualification/venomics-evidence-resolution-2026-12-12/v01/qualify.py --repo-root /workspace/scratch/18b18f1a523c/venom-evidence-candidate --source-root /workspace/scratch/18b18f1a523c/evidence-resolution-sources/v01 --output /workspace/scratch/18b18f1a523c/evidence-resolution-sources/v01-independent-review/native-repair-replay.json",
+        "actual_exit_code": 0,
+        "runtime": "CPython 3.15.2 via the existing frozen uv project",
+        "output_path": "/workspace/scratch/18b18f1a523c/evidence-resolution-sources/v01-independent-review/native-repair-replay.json",
+        "bytes": 12054,
+        "sha256": "ce73a5d6466592772da21cd014b6320d8befae6746e15824992927949b97363a",
+        "source_result_identical": true,
+        "falsification": {
+          "actual_source_projection": "passed",
+          "invented_positive_fixture": "passed",
+          "malformed_control_rows": "entirely_invented",
+          "rejected_mutations": [
+            "duplicate_key",
+            "row_width",
+            "schema",
+            "external_xml",
+            "extra_member",
+            "wrong_hash"
+          ],
+          "clinical_values_or_identifiers_emitted": false
+        }
+      },
+      "independent_targeted_scanner": {
+        "scanner_version": "8.30.1",
+        "scanner_sha256": "88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509",
+        "command": [
+          "/workspace/scratch/18b18f1a523c/verification-tools/privacy-guard/bin/gitleaks",
+          "dir",
+          "--no-banner",
+          "--redact",
+          "--report-format",
+          "json",
+          "--report-path",
+          "/workspace/scratch/18b18f1a523c/evidence-resolution-sources/v01-independent-review/native-repair-independent-gitleaks.json",
+          "/workspace/scratch/18b18f1a523c/venom-evidence-candidate/research/qualification/venomics-evidence-resolution-2026-12-12/v01/qualify.py"
+        ],
+        "exit_code": 0,
+        "report_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "source_sha256": "fca86b717b195cdca2105c8fd1f62fcd933a7eb71fb0fe477e79da865692681f",
+        "findings": 0,
+        "rules_or_ignore_changed": false
+      },
+      "independent_scanner_receipt_identity": {
+        "bytes": 845,
+        "sha256": "68baeaeb1cb1f1d0d8e66be4f127edee96b3a70157160765022397a64a121956"
+      },
+      "independent_scanner_log": {
+        "path": "/workspace/scratch/18b18f1a523c/evidence-resolution-sources/v01-independent-review/native-repair-independent-gitleaks.log",
+        "bytes": 79,
+        "sha256": "13d634f50ee222fdfd6c896a3038259975259343098e921acb0fb3ea50e93d51",
+        "observed_scanned_bytes": 13803,
+        "matches_complete_qualifier_size": true
+      },
+      "root_targeted_scanner_report": {
+        "path": "/workspace/scratch/18b18f1a523c/evidence-resolution-sources/v01/native-repair-gitleaks.json",
+        "bytes": 3,
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "presidio_failed_candidate": {
+        "advisory_findings": 4,
+        "blocking_findings": 0,
+        "locations_independently_inspected": [
+          {
+            "path_in_failed_candidate": "research/qualification/venomics-evidence-resolution-2026-12-12/prior-package-receiving.json",
+            "line_in_failed_candidate": 596,
+            "inspected_identity": {
+              "bytes": 31076,
+              "sha256": "48ac2a4a130970f7712d5d1158af468131e721ea111e68d191bd417c68d41c6a"
+            },
+            "literal_field": "\"bytes\": 139671,",
+            "interpretation": "Source-file byte length, not contact or person information."
+          },
+          {
+            "path_in_failed_candidate": "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/prior-publication-receiving.json",
+            "line_in_failed_candidate": 147,
+            "inspected_identity": {
+              "bytes": 7591,
+              "sha256": "4d943dcb6b5f1ed267449c24274eafdd10f8dbbcddcf40c271e2e957a2b5c65e"
+            },
+            "literal_field": "\"bytes\": 139671,",
+            "interpretation": "Source-file byte length, not contact or person information."
+          },
+          {
+            "path_in_failed_candidate": "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/v01-independent.json",
+            "line_in_failed_candidate": 243,
+            "inspected_identity": {
+              "bytes": 15845,
+              "sha256": "eea04414270c98d5cfd80b4604f655c9a568421969deefbefc347a8624177f01"
+            },
+            "literal_field": "\"bytes\": 137849,",
+            "interpretation": "Source-file byte length, not contact or person information."
+          },
+          {
+            "path_in_failed_candidate": "research/qualification/venomics-evidence-resolution-2026-12-12/v01/source-recovery.json",
+            "line_in_failed_candidate": 189,
+            "inspected_identity": {
+              "bytes": 11966,
+              "sha256": "2081907292d71d10ae943e7f8e837681582eb5a87873fbb5a63a718c473f0c7c"
+            },
+            "literal_field": "\"bytes\": 137849,",
+            "interpretation": "Source-file byte length, not contact or person information."
+          }
+        ]
+      },
+      "assessment": "No secret or personal-data evidence is present in the reviewed finding: the value is a public controlled-vocabulary literal assigned to entirely invented records. The clearer variable name preserves explicit source semantics. This is not a scanner waiver or a general declaration of anonymity.",
+      "scanner_rules_exclusions_thresholds_changed": false,
+      "whole_installed_native_retry": "pending; a successful targeted scan does not replace the full required retry",
+      "scientific_decisions_changed": false
+    }
+  },
+  "reviewer_execution_history": [
+    "Initial independent-reader assumption that the expanded CSV was UTF-8 failed strict decoding. The recorded CP1252 contract was then applied.",
+    "A reviewer-only UTF-8-SIG roundtrip assertion initially added a BOM to a BOM-free service response; it was corrected to preserve the observed BOM presence. No source or author code was changed for either reviewer error.",
+    "Final independent reader and repaired author replay completed successfully with the exact output identities above."
+  ]
+}

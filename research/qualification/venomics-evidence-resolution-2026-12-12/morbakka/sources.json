@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "timezone": "Australia/Brisbane",
+  "base_revision": "51d9249943a6aa2b147dfb59b64cbffe029e3177",
+  "scope": "Morbakka mitochondrial source provenance; no functional interpretation or raw-read acquisition",
+  "sources": [
+    {
+      "name": "morbakka-historical-versions.gb",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=PV987723.1,PV987728.1,PV987729.1&rettype=gb&retmode=text",
+      "bytes": 13531,
+      "sha256": "1074b2c3bd4de4e9b84664ec9eede1608428136b84710696e10fc2d4026336e8",
+      "receipt_kind": "exact_reuse_of_previously_received_original",
+      "prior_receipt": "research/qualification/venomics-source-followthrough-2026-12-12/v02/acquisition-attempts.json",
+      "publication_disposition": "source_linked_original_outside_git; derived_nonidentifying_metadata_only"
+    },
+    {
+      "name": "morbakka-current-versions.gb",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=PV987723.2,PV987728.2,PV987729.2&rettype=gb&retmode=text",
+      "bytes": 13533,
+      "sha256": "ca39176bfff9953a6ce5760ca560b51030c3e0b8e87f2be6876d1bca254e51fe",
+      "receipt_kind": "exact_reuse_of_previously_received_original",
+      "prior_receipt": "research/qualification/venomics-source-followthrough-2026-12-12/v02/acquisition-attempts.json",
+      "publication_disposition": "source_linked_original_outside_git; derived_nonidentifying_metadata_only"
+    },
+    {
+      "name": "morbakka-article.xml",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13112870/fullTextXML",
+      "bytes": 63636,
+      "sha256": "0a271143e128c75d351d862dd0280ddff501f3de5fee5f7a81e580d6a5197dca",
+      "receipt_kind": "exact_reuse_of_previously_received_original",
+      "prior_receipt": "research/qualification/venomics-source-followthrough-2026-12-12/v02/acquisition-attempts.json",
+      "publication_disposition": "source_linked_original_outside_git; derived_nonidentifying_metadata_only"
+    },
+    {
+      "name": "morbakka-prior-current.gb",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=PV987722,PV987723,PV987724,PV987725,PV987726,PV987727,PV987728,PV987729&rettype=gb&retmode=text",
+      "bytes": 48404,
+      "sha256": "9b4a0c25aca59334f65aa9d032dac6aaa5dd539e6332264280ad5ab8e3cd3910",
+      "receipt_kind": "exact_reuse_of_previously_received_original",
+      "prior_receipt": "research/qualification/venomics-curation-2026-12-11/v02/morbakka-2026-mitogenome-qualification.json",
+      "publication_disposition": "source_linked_original_outside_git; derived_nonidentifying_metadata_only"
+    },
+    {
+      "name": "pmc-original-manifest.json",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13112870.1/PMC13112870.1.json",
+      "bytes": 1202,
+      "sha256": "92284fa9c5c97baa93c01d679097f7ebdba6296e4fe3d013ced70613cdc1e10a",
+      "receipt_kind": "exact_reuse_of_previously_received_original",
+      "prior_receipt": "research/qualification/venomics-source-followthrough-2026-12-12/v02/supplement-followthrough.json",
+      "publication_disposition": "source_linked_original_outside_git; derived_nonidentifying_metadata_only"
+    },
+    {
+      "name": "supplement-original.docx",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13112870.1/TMDN_A_2657115_SM6146.docx",
+      "bytes": 246379,
+      "sha256": "a288d507348252dbe910855350bf594e5dd56b0284578f7c67979db8c1b4f5d9",
+      "receipt_kind": "exact_reuse_of_previously_received_original",
+      "prior_receipt": "research/qualification/venomics-source-followthrough-2026-12-12/v02/supplement-followthrough.json",
+      "publication_disposition": "source_linked_original_outside_git; derived_nonidentifying_metadata_only",
+      "provider_md5": "11d6865e250efff13aca2e83c388ed58",
+      "provider_md5_match": true,
+      "provider_manifest": "pmc-original-manifest.json"
+    },
+    {
+      "name": "biosample.xml",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=biosample&id=SAMN49478967&retmode=xml",
+      "attempted_at": "2026-12-12T03:12:13.238792+00:00",
+      "status": 200,
+      "final_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=biosample&id=SAMN49478967&retmode=xml",
+      "content_type": "text/xml; charset=UTF-8",
+      "bytes": 2688,
+      "sha256": "ee4acbf872cfe625af4afdd442a0c7435bee1526d0adccffef4cc2e6cff2139d",
+      "disposition": "source_bytes_received_and_inspected",
+      "receipt_kind": "new_public_read_only_retrieval",
+      "publication_disposition": "source_linked_original_outside_git; derived_nonidentifying_metadata_only"
+    },
+    {
+      "name": "bioproject.xml",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=bioproject&id=PRJNA1279356&retmode=xml",
+      "attempted_at": "2026-12-12T03:12:19.371284+00:00",
+      "status": 200,
+      "final_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=bioproject&id=PRJNA1279356&retmode=xml",
+      "content_type": "text/xml; charset=UTF-8",
+      "bytes": 2977,
+      "sha256": "d6c2d8cf7ccc62d1860daa05c66abc3f84970306f5f97ec515db9dd2561a1384",
+      "disposition": "source_bytes_received_and_inspected",
+      "receipt_kind": "new_public_read_only_retrieval",
+      "publication_disposition": "source_linked_original_outside_git; derived_nonidentifying_metadata_only"
+    },
+    {
+      "name": "sra.xml",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=sra&id=SRR34067441&retmode=xml",
+      "attempted_at": "2026-12-12T03:12:23.654999+00:00",
+      "status": 200,
+      "final_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=sra&id=SRR34067441&retmode=xml",
+      "content_type": "text/xml",
+      "bytes": 8717,
+      "sha256": "90bdac2646a8a876d121a948ecee0af6d06a4803a14b35db0e4adbedc2ae69dc",
+      "disposition": "source_bytes_received_and_inspected",
+      "receipt_kind": "new_public_read_only_retrieval",
+      "publication_disposition": "source_linked_original_outside_git; derived_nonidentifying_metadata_only"
+    },
+    {
+      "name": "genbank-current-all.gb",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=PV987722.1,PV987723.2,PV987724.1,PV987725.1,PV987726.1,PV987727.1,PV987728.2,PV987729.2&rettype=gb&retmode=text",
+      "attempted_at": "2026-12-12T03:12:26.620586+00:00",
+      "status": 200,
+      "final_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=PV987722.1,PV987723.2,PV987724.1,PV987725.1,PV987726.1,PV987727.1,PV987728.2,PV987729.2&rettype=gb&retmode=text",
+      "content_type": "text/plain",
+      "bytes": 48404,
+      "sha256": "9b4a0c25aca59334f65aa9d032dac6aaa5dd539e6332264280ad5ab8e3cd3910",
+      "disposition": "source_bytes_received_and_inspected",
+      "receipt_kind": "new_public_read_only_retrieval",
+      "publication_disposition": "source_linked_original_outside_git; derived_nonidentifying_metadata_only"
+    },
+    {
+      "name": "genbank-elinks.xml",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/elink.fcgi?dbfrom=nuccore&id=PV987722,PV987723,PV987724,PV987725,PV987726,PV987727,PV987728,PV987729&cmd=neighbor&retmode=xml",
+      "attempted_at": "2026-12-12T03:12:30.868965+00:00",
+      "status": 200,
+      "final_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/elink.fcgi?dbfrom=nuccore&id=PV987722,PV987723,PV987724,PV987725,PV987726,PV987727,PV987728,PV987729&cmd=neighbor&retmode=xml",
+      "content_type": "text/xml; charset=UTF-8",
+      "bytes": 496,
+      "sha256": "5bada5c86b32d56ceea887478152998caa485ed55916541460e983fbdc94df70",
+      "disposition": "source_bytes_received_and_inspected",
+      "receipt_kind": "new_public_read_only_retrieval",
+      "publication_disposition": "source_linked_original_outside_git; derived_nonidentifying_metadata_only"
+    },
+    {
+      "name": "crossref.json",
+      "url": "https://api.crossref.org/works/10.1080/23802359.2026.2657115",
+      "attempted_at": "2026-12-12T03:12:33.912061+00:00",
+      "status": 200,
+      "final_url": "https://api.crossref.org/works/10.1080/23802359.2026.2657115",
+      "content_type": "application/json",
+      "bytes": 9991,
+      "sha256": "a932fa0d5b60fa5aac74fcaa93541d875980471b639a4c73bfe0d8ddbde7d0fe",
+      "disposition": "source_bytes_received_and_inspected",
+      "receipt_kind": "new_public_read_only_retrieval",
+      "publication_disposition": "source_linked_original_outside_git; derived_nonidentifying_metadata_only"
+    },
+    {
+      "name": "ena-srr34067441.xml",
+      "url": "https://www.ebi.ac.uk/ena/browser/api/xml/SRR34067441",
+      "attempted_at": "2026-12-12T03:12:37.695181+00:00",
+      "status": 200,
+      "final_url": "https://www.ebi.ac.uk/ena/browser/api/xml/SRR34067441",
+      "content_type": "application/xml",
+      "bytes": 2165,
+      "sha256": "c67050a36b9f36abbf3fab67eb4f2690784500bbe2848f3b60b9667e71ed4385",
+      "disposition": "source_bytes_received_and_inspected",
+      "receipt_kind": "new_public_read_only_retrieval",
+      "publication_disposition": "source_linked_original_outside_git; derived_nonidentifying_metadata_only"
+    },
+    {
+      "name": "article-original.pdf",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13112870.1/PMC13112870.1.pdf",
+      "attempted_at": "2026-12-12T03:14:04.254077+00:00",
+      "status": 200,
+      "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13112870.1/PMC13112870.1.pdf",
+      "content_type": "binary/octet-stream",
+      "bytes": 910983,
+      "sha256": "561fdc2df018ca4ea1447dca19d153c4ff3469aa73543b7e8c443fe801a02564",
+      "disposition": "source_bytes_received_and_inspected",
+      "receipt_kind": "new_public_read_only_retrieval",
+      "publication_disposition": "source_linked_original_outside_git; derived_nonidentifying_metadata_only",
+      "provider_md5": "57225b752c7b1a0d648133cafcee668d",
+      "provider_md5_match": true,
+      "provider_manifest": "pmc-original-manifest.json"
+    },
+    {
+      "name": "figure2-original.jpg",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13112870.1/TMDN_A_2657115_F0002_C.jpg",
+      "attempted_at": "2026-12-12T03:14:09.169630+00:00",
+      "status": 200,
+      "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13112870.1/TMDN_A_2657115_F0002_C.jpg",
+      "content_type": "binary/octet-stream",
+      "bytes": 85127,
+      "sha256": "932789f2c1fad429063a880a4c12860f979070f8d20165b27b1a9708d8622093",
+      "disposition": "source_bytes_received_and_inspected",
+      "receipt_kind": "new_public_read_only_retrieval",
+      "publication_disposition": "source_linked_original_outside_git; derived_nonidentifying_metadata_only",
+      "provider_md5": "312ed6161b47cba239a87ffe5bb02d5c",
+      "provider_md5_match": true,
+      "provider_manifest": "pmc-original-manifest.json"
+    },
+    {
+      "name": "figure3-original.jpg",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13112870.1/TMDN_A_2657115_F0003_C.jpg",
+      "attempted_at": "2026-12-12T03:14:12.051702+00:00",
+      "status": 200,
+      "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13112870.1/TMDN_A_2657115_F0003_C.jpg",
+      "content_type": "binary/octet-stream",
+      "bytes": 81492,
+      "sha256": "b654acc789fd86320bd92224ef26ab39490bd5d79c7eb5d1da9003c33dbe198e",
+      "disposition": "source_bytes_received_and_inspected",
+      "receipt_kind": "new_public_read_only_retrieval",
+      "publication_disposition": "source_linked_original_outside_git; derived_nonidentifying_metadata_only",
+      "provider_md5": "d296fff36389e99f52100e48b11d0350",
+      "provider_md5_match": true,
+      "provider_manifest": "pmc-original-manifest.json"
+    },
+    {
+      "name": "ena-experiment.xml",
+      "url": "https://www.ebi.ac.uk/ena/browser/api/xml/SRX29262482",
+      "attempted_at": "2026-12-12T03:14:15.331753+00:00",
+      "status": 200,
+      "final_url": "https://www.ebi.ac.uk/ena/browser/api/xml/SRX29262482",
+      "content_type": "application/xml",
+      "bytes": 2456,
+      "sha256": "8e93f3e08881446ff828ffb3326e993f8f2d9abc58929aa85aa6abbc157edeef",
+      "disposition": "source_bytes_received_and_inspected",
+      "receipt_kind": "new_public_read_only_retrieval",
+      "publication_disposition": "source_linked_original_outside_git; derived_nonidentifying_metadata_only"
+    },
+    {
+      "name": "ena-sample.xml",
+      "url": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN49478967",
+      "attempted_at": "2026-12-12T03:14:25.901229+00:00",
+      "status": 200,
+      "final_url": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN49478967",
+      "content_type": "application/xml",
+      "bytes": 3826,
+      "sha256": "a5465e74bd33975442765811f503d63ce85d26162854ece4a97cf0b767f7b18e",
+      "disposition": "source_bytes_received_and_inspected",
+      "receipt_kind": "new_public_read_only_retrieval",
+      "publication_disposition": "source_linked_original_outside_git; derived_nonidentifying_metadata_only"
+    },
+    {
+      "name": "genbank-date-conventions.html",
+      "url": "https://submit.ncbi.nlm.nih.gov/help/genbank/source_modifiers",
+      "attempted_at": "2026-12-12T03:14:28.395416+00:00",
+      "status": 200,
+      "final_url": "https://submit.ncbi.nlm.nih.gov/help/genbank/source_modifiers",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 32050,
+      "sha256": "bd9e25d157f1ad1af28cb398e81212aa0ebb8ea032a6b1de7389673b8a27b58f",
+      "disposition": "source_bytes_received_and_inspected",
+      "receipt_kind": "new_public_read_only_retrieval",
+      "publication_disposition": "source_linked_original_outside_git; derived_nonidentifying_metadata_only"
+    },
+    {
+      "name": "biosample-date-conventions.html",
+      "url": "https://www.ncbi.nlm.nih.gov/biosample/docs/attributes/",
+      "attempted_at": "2026-12-12T03:14:31.987848+00:00",
+      "status": 200,
+      "final_url": "https://www.ncbi.nlm.nih.gov/biosample/docs/attributes/",
+      "content_type": "text/html",
+      "bytes": 335180,
+      "sha256": "cc5007e322dbd29e978bafc57eaaf88d3f23600f09235ae07998384969d33b48",
+      "disposition": "source_bytes_received_and_inspected",
+      "receipt_kind": "new_public_read_only_retrieval",
+      "publication_disposition": "source_linked_original_outside_git; derived_nonidentifying_metadata_only"
+    },
+    {
+      "name": "biosample-voucher-query.xml",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=biosample&term=%22MJU-CUB-MVDNA%22%5BAll%20Fields%5D&retmode=xml",
+      "attempted_at": "2026-12-12T03:14:40.731770+00:00",
+      "status": 200,
+      "final_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=biosample&term=%22MJU-CUB-MVDNA%22%5BAll%20Fields%5D&retmode=xml",
+      "content_type": "text/xml; charset=UTF-8",
+      "bytes": 498,
+      "sha256": "7bcf2eebc1bd8232f0566f13fa5700905a901e1175623caec557dd6606ef1a6c",
+      "disposition": "source_bytes_received_and_inspected",
+      "receipt_kind": "new_public_read_only_retrieval",
+      "publication_disposition": "source_linked_original_outside_git; derived_nonidentifying_metadata_only"
+    },
+    {
+      "name": "bioproject-assembly-links.xml",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/elink.fcgi?dbfrom=bioproject&db=assembly&id=1279356&retmode=xml",
+      "attempted_at": "2026-12-12T03:14:43.661214+00:00",
+      "status": 200,
+      "final_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/elink.fcgi?dbfrom=bioproject&db=assembly&id=1279356&retmode=xml",
+      "content_type": "text/xml; charset=UTF-8",
+      "bytes": 314,
+      "sha256": "171052c5ca61056abcced67b274cc005068854bd6b7922cb4542ca80a7c6331f",
+      "disposition": "source_bytes_received_and_inspected",
+      "receipt_kind": "new_public_read_only_retrieval",
+      "publication_disposition": "source_linked_original_outside_git; derived_nonidentifying_metadata_only"
+    }
+  ],
+  "failed_attempts": [
+    {
+      "name": "chr8-revision-history.html",
+      "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?id=PV987729&db=nuccore&report=girevhist&retmode=html",
+      "attempted_at": "2026-12-12T03:14:37.677121+00:00",
+      "error": "IncompleteRead(0 bytes read)",
+      "disposition": "not_received",
+      "receipt_kind": "new_public_read_only_retrieval"
+    }
+  ],
+  "retrieval_limits": [
+    "The NCBI revision-history endpoint returned an incomplete response; no history completeness claim is made.",
+    "Sequence-version1 and2 originals were received separately and are audited directly.",
+    "No raw reads, BAM, assembly software or downloaded source code were executed."
+  ],
+  "rights": [
+    {
+      "sources": "NCBI/ENA records and documentation",
+      "basis": "Existing NCBI public molecular-database source policy, submitter attribution and source-linked use; no accession-specific CC0 claim."
+    },
+    {
+      "sources": "Article, figures and supplement",
+      "basis": "CC BY-NC4.0 and original publisher wording retained; originals and extracted figure content remain outside Git. Only minimal derived provenance is selected."
+    }
+  ]
+}

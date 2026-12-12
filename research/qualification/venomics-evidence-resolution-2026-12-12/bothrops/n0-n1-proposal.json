@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "package": "WP-VENOMICS-EVIDENCE-04",
+  "date": "2026-12-12",
+  "status": "draft_for_independent_review; not frozen and not executed",
+  "n0": {
+    "decision": "benchmark_only",
+    "question": "Can the complete source-reported five-column 2018 protein table be deterministically represented as all-feature and all-family finite compositions while retaining its provenance conflicts and measurement definitions?",
+    "closest_analysis": "The same study, DOI 10.1016/j.jprot.2018.03.032, Figure5 and Supplementary Table2.",
+    "increment": "Recover and validate the original numeric input, preserve all 152 features and 16 source groups, and make exact source-to-profile arithmetic replayable with independent checking.",
+    "novel_biology_claim": false,
+    "independent_replication_claim": false,
+    "new_original_measurements": false,
+    "clinical_endpoint": null,
+    "publication_target": "Open source-reproducibility benchmark within the existing V02 stream; no standalone clinical manuscript proposed.",
+    "literature_receipt": "literature-search.json"
+  },
+  "proposed_n1": {
+    "estimand": "Finite composition of each source-reported animal column in the pinned Table2 workbook. This is conditional on source values and labels, not an estimate of a species or population distribution.",
+    "input": {
+      "file": "1-s2.0-S1874391918301398-mmc6.xlsx",
+      "sha256": "fc463d72e350927337fb5013fb87733e4460cff8404ba72884d41221f686e530",
+      "sheet": "Plan1",
+      "feature_rows": [
+        5,
+        156
+      ],
+      "primary_columns": [
+        "R",
+        "S",
+        "T",
+        "U",
+        "V"
+      ],
+      "alternative_measurement_columns": [
+        "M",
+        "N",
+        "O",
+        "P",
+        "Q"
+      ],
+      "animal_order": [
+        "ATXF24",
+        "ATXF30",
+        "ATXF31",
+        "ATXO15",
+        "ATXO16"
+      ]
+    },
+    "feature_universe": "All 152 source features, including zero-only features. No filtering by detection, group, published importance or later peptide audit.",
+    "family_universe": [
+      "BPP",
+      "CRISP",
+      "CTL",
+      "HYAL",
+      "KUNITZ",
+      "LAAO",
+      "NGF",
+      "NUC",
+      "PDE",
+      "PLA2",
+      "SVMP_I",
+      "SVMP_II",
+      "SVMP_III",
+      "SVSP",
+      "VEGF",
+      "WAP"
+    ],
+    "family_rule": "Each source feature maps once to its original Table2 group. Keep SVMP_I, SVMP_II and SVMP_III separately; do not add a second aggregate SVMP row into the same denominator.",
+    "primary_measurement": "Source-reported exclusive protein spectra. Preserve exact decimal/rational values, including halves. They are not declared raw integer counts, absolute concentration or potency.",
+    "secondary_measurement": "Source-reported normalized total protein spectra, presented as a separately labelled complete measurement block. It is not interchangeable with exclusive spectra, and its normalization algorithm is unresolved.",
+    "arithmetic": "Within each fixed column and measurement block, sum feature values within each source group and divide by the sum of all 152 feature values. Keep exact rational arithmetic until presentation; abort on a nonpositive denominator.",
+    "missing_zero_rule": "The exact source has no missing numeric cells. Retain explicit zeros as source values, without converting them into verified absence. Any future missing cell or changed file requires a new qualification; no imputation.",
+    "units": "Five source-reported individual columns; technical preparations and injections do not increase the biological count. Pool-caption and aggregation conflicts remain explicit.",
+    "technical_aggregation": "Use the published column values directly. Do not reconstruct averages or sums from Table3 or the 2023 Comet files.",
+    "primary_null_comparisons": "None; finite descriptive benchmark only. Numerical closure and exact replay checks are arithmetic validation, not null-hypothesis tests.",
+    "covariates_and_splits": "No model covariates, training/test split or resampling. Published north/south location may appear only as provenance, not as a comparison.",
+    "uncertainty": "No biological confidence intervals, p-values or population standard errors. Unknown technical aggregation and non-random finite sampling are interpretive limitations, not quantities estimated from invented replicates.",
+    "baseline": "Direct source values and rational within-column closure; independent workbook reader and arithmetic reference. Figure5 is the known published context, not a digitized numerical truth target.",
+    "complete_result_family": "All 16 groups for all five columns for both protein measurements, with 152-feature local audit tables and explicit zero/denominator handling. No selected significant subset.",
+    "excluded_in_this_protocol": [
+      "RNA/protein correlation and regulatory inference",
+      "Habitat, population or sex effects",
+      "Clinical outcome or patient joins",
+      "Sequence-function or toxicity predictions",
+      "Raw-spectrum reprocessing or new acceptance thresholds",
+      "Averaging-rule selection by numerical fit"
+    ],
+    "implementation": "Reuse source qualifier and existing exact-fraction closure method. Add only a bounded consumer after independent acceptance; no new dependency, scientific backend or RAW conversion.",
+    "source_qc_sha256": "b673061c25bc48a45d01439fe0b13eccd54ca3141c4c28a5cb2b92d0a319192b",
+    "qualifier_sha256": "243133f0353607e911697406a2f5e62f5903dcccb7e67b82953796a18c16a28e",
+    "rights_and_outputs": "Bounded noncommercial local benchmark. Full original or adapted source tables and profiles remain outside Git/Hub pending artifact-specific redistribution review. Public source metadata and code do not contain the raw matrix."
+  },
+  "before_execution": [
+    "Independent reviewer accepts exact inputs, source-unit limits, all-family rule, arithmetic and rights scope.",
+    "Root records immutable N1 acceptance on the actual candidate after current targeted literature refresh.",
+    "Qualify and verify every exact input again; preserve all existing source conflicts.",
+    "Freeze any planned public result artifact separately from permission to compute locally."
+  ],
+  "after_execution_n2": "Refresh targeted source/comparator searches, independently replay the complete output family, classify as source reproduction only, and retain discrepancies without rewriting this N1.",
+  "strongest_alternative": "Table2 may be internally coherent while source aggregation and Table3 provenance are incompletely documented. Reproducing its compositions validates the arithmetic and representation of the published table, not original experiment integrity or biological independence.",
+  "literature_search_sha256": "780438eb7ec9c045ab66d5aac362a8adb25c24c86a22bdea02671b95d1065ce7",
+  "format_only_revision": {
+    "prior_qualifier_sha256": "a11388c08d37fd121455e2d1c2555869eeed9546c46bcc41f116179b15b455a5",
+    "prior_proposal_sha256": "9415dc4a8346ccdaf82725f828094a7b96d2d951f0367d5886a033fbeb4bdefd",
+    "AST_unchanged": true,
+    "source_QC_unchanged": true,
+    "scientific_scope_unchanged": true
+  }
+}

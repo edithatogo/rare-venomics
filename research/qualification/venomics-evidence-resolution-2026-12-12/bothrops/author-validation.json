@@ -1,0 +1,67 @@
+{
+  "status": "pass",
+  "scope": "author self-check; independent reviewer remains required",
+  "python_version": "3.12.16",
+  "reference_reader": "openpyxl",
+  "reference_reader_version": "3.1.5",
+  "source_rows_compared": 152,
+  "numeric_cells_compared": 3040,
+  "all_3040_numeric_values_match_independent_reader_binary_values": true,
+  "source_axis_exact_rational_sha256": "5b56fc77a4b7d57328d93d69f3aa8d1245698d5b82ca5a85cf8840e03f23deb7",
+  "negative_controls": [
+    {
+      "source_suffix": "mmc5.xlsx",
+      "control": "single_appended_byte",
+      "rejected": true,
+      "message": "source size or SHA-256 differs from the qualified input"
+    },
+    {
+      "source_suffix": "mmc6.xlsx",
+      "control": "single_appended_byte",
+      "rejected": true,
+      "message": "source size or SHA-256 differs from the qualified input"
+    },
+    {
+      "source_suffix": "mmc7.xlsx",
+      "control": "single_appended_byte",
+      "rejected": true,
+      "message": "source size or SHA-256 differs from the qualified input"
+    }
+  ],
+  "raw_values_exported": false,
+  "qualifier_sha256": "243133f0353607e911697406a2f5e62f5903dcccb7e67b82953796a18c16a28e",
+  "format_revalidation": {
+    "kind": "format_only_qualifier_revalidation",
+    "python_version": "3.15.2",
+    "ruff_version": "0.15.13",
+    "pre_format_qualifier_sha256": "a11388c08d37fd121455e2d1c2555869eeed9546c46bcc41f116179b15b455a5",
+    "formatted_qualifier_sha256": "243133f0353607e911697406a2f5e62f5903dcccb7e67b82953796a18c16a28e",
+    "AST_unchanged": true,
+    "source_output_byte_identical": true,
+    "source_output_sha256": "b673061c25bc48a45d01439fe0b13eccd54ca3141c4c28a5cb2b92d0a319192b",
+    "negative_controls": [
+      {
+        "source_suffix": "mmc5.xlsx",
+        "control": "single_appended_byte",
+        "rejected": true,
+        "message": "source size or SHA-256 differs from the qualified input"
+      },
+      {
+        "source_suffix": "mmc6.xlsx",
+        "control": "single_appended_byte",
+        "rejected": true,
+        "message": "source size or SHA-256 differs from the qualified input"
+      },
+      {
+        "source_suffix": "mmc7.xlsx",
+        "control": "single_appended_byte",
+        "rejected": true,
+        "message": "source size or SHA-256 differs from the qualified input"
+      }
+    ],
+    "isolated_ruff_lint_exit_code": 0,
+    "isolated_ruff_format_check_exit_code": 0,
+    "reference_reader_check": "Original all 3040-cell openpyxl verification retained; unchanged AST and exact replay confirmed after formatting.",
+    "wording_repair": "Table3 preparation labels corrected to technical labels in qualification.json; no preparation count inferred."
+  }
+}

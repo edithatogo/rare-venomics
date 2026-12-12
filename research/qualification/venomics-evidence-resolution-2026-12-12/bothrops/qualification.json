@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "package": "WP-VENOMICS-EVIDENCE-04",
+  "status": "quantitative_source_recovered; independent source and N1 review pending",
+  "base_commit": "51d9249943a6aa2b147dfb59b64cbffe029e3177",
+  "date": "2026-12-12",
+  "owning_stream": "V02 independent animal source benchmark",
+  "newly_resolved": [
+    {
+      "item": "Original quantitative export",
+      "evidence": "Official 2018 Supplementary Table2 (mmc6.xlsx), complete 152-feature by five-column blocks; no values inferred from search hits."
+    },
+    {
+      "item": "Measurement separation",
+      "evidence": "Four distinct 760-cell blocks: RNA expected counts, RNA TMM-FPKM, normalized total protein spectra, and exclusive protein spectra."
+    },
+    {
+      "item": "Feature identity",
+      "evidence": "All 152 Table1 entries exactly equal Table2 entries in order. All 16 source groups are retained."
+    },
+    {
+      "item": "Biological-column crosswalk",
+      "evidence": "Five Table2 labels match prior primary-source animal identifiers. Ten Table3 technical labels and 30 later PRIDE run records remain technical."
+    },
+    {
+      "item": "PRIDE inventory discrepancy",
+      "evidence": "Current 61-entry PRIDE inventory matches its received hash; ProteomeXchange62 differs by checksum.txt only. The 2018 publisher tables are separate sources."
+    }
+  ],
+  "held_or_qualified": [
+    {
+      "item": "Technical aggregation",
+      "reason": "No accepted-spectrum aggregation formula is documented. Representative peptide rows cannot reproduce counts."
+    },
+    {
+      "item": "Table3 provenance caption",
+      "reason": "Pooling/four-habitat/86-feature caption disagrees with individual-coded rows and 94 feature sheets; retained as a source conflict."
+    },
+    {
+      "item": "Table3 completeness",
+      "reason": "After a candidate source-code nomenclature reconciliation for 30 names, one of 95 Table2 positive features has no Table3 sheet. No value is filled."
+    },
+    {
+      "item": "Acceptance audit",
+      "reason": "25 peptide probability cells are at or below 0.99 despite the stricter caption. These are source flags, not a new FDR estimate or a basis for selectively dropping Table2 features."
+    },
+    {
+      "item": "2018 versus 2023 processing",
+      "reason": "The 2023 PatternLab/Comet search files are not substituted for the 2018 Mascot/X!Tandem/Scaffold quantitative table."
+    },
+    {
+      "item": "Biological inference",
+      "reason": "No population contrast or mechanism is admitted. Independent review must assess the finite descriptive N1 proposal before execution."
+    },
+    {
+      "item": "Public full-data redistribution",
+      "reason": "Publisher terms support bounded noncommercial use. Originals and complete adapted tables remain source-linked, not admitted for public mirroring."
+    }
+  ],
+  "attempted_falsification": [
+    {
+      "alternative": "Earlier abundance hold was a filename-search coverage gap.",
+      "test": "Extend bounded official candidates after identifying Figures S1–S4.",
+      "observed": "Confirmed: mmc6.xlsx is the original quantitative table."
+    },
+    {
+      "alternative": "The 62-entry exchange inventory hides another quantitative export.",
+      "test": "Compare actual basenames against the 61-entry PRIDE payload.",
+      "observed": "Only additional entry is checksum.txt."
+    },
+    {
+      "alternative": "Table3 peptide rows provide original replicate abundance.",
+      "test": "Read complete source caption and audit all sample labels and axes.",
+      "observed": "Rejected as a reconstruction method: caption specifies representative spectra, and source inconsistencies remain."
+    },
+    {
+      "alternative": "Source values are raw integer counts.",
+      "test": "Inspect all 760 exclusive cells using exact rational arithmetic.",
+      "observed": "Rejected: 127 are fractional halves; an averaging rule is not inferred."
+    },
+    {
+      "alternative": "All peptide sheets match Table2 and its stated acceptance threshold.",
+      "test": "Audit all feature names and probability cells.",
+      "observed": "Rejected: namespace differences, one absent positive feature after candidate mapping, and 25 probability cells contradict a literal strict-threshold reading."
+    }
+  ],
+  "implementation": {
+    "decision": "Reuse received Python standard-library ZIP/XML helpers; small source-bound qualifier.",
+    "helpers": "scripts/lysosomal_workbook_design.py and scripts/lysosomal_workbook_structure.py, exact hashes enforced.",
+    "runtime_dependency_change": false,
+    "rust_julia_disposition": "Deferred: bounded OOXML source replay is already supported by qualified repository helpers. No numerical backend replacement is required.",
+    "reference_check": "All 3040 numeric cells match the existing openpyxl 3.1.5 reader; three altered-input controls reject. Author validation is separate from independent review."
+  },
+  "analysis_executed": false,
+  "historical_records_modified": false,
+  "raw_source_bytes_in_git": false
+}

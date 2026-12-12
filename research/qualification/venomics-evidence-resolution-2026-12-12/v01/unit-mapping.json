@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "unit": "Source records only",
+  "key_rule": "Exact stripped CSIRO_ID; no fuzzy match, prefix removal, temporal linking or person inference.",
+  "source_type_mapping": {
+    "sting": "source-reported sting case record",
+    "specimen": "collection or photograph of one or more specimens",
+    "salp": "separate source category, outside sting-case denominator"
+  },
+  "record_relationships": {
+    "historical_to_service": {
+      "shared_keys": 265,
+      "left_only": 0,
+      "right_only": 0,
+      "EVENT_TYPE_disagreements": 0,
+      "YEAR_disagreements": 0,
+      "MONTH_disagreements": 0
+    },
+    "historical_to_expanded": {
+      "shared_keys": 265,
+      "left_only": 0,
+      "right_only": 816,
+      "EVENT_TYPE_disagreements": 0,
+      "YEAR_disagreements": 0,
+      "MONTH_disagreements": 0
+    }
+  },
+  "occurrence_relationship": "All 1081 id, occurrenceID and catalogNumber values in each selected IPT version equal the expanded source CSIRO_ID on the same row.",
+  "event_person_relationship": "eventID and organismID are blank in all 1081 rows; no human-person key is supplied.",
+  "HumanObservation": "Observation-process category, applied to sting/specimen/salp records; not a human-patient classification.",
+  "term_source": "https://dwc.tdwg.org/list/#dwc_HumanObservation",
+  "remaining_evidence": [
+    "Adjudicated event identifiers and explicit duplicate/report merge ledger.",
+    "Permitted de-identified person key if repeat events per person matter.",
+    "Release inclusion/exclusion crosswalk for report-declared 1268 versus released 265/1081 records."
+  ],
+  "record_linkage_qualified": true,
+  "person_linkage_qualified": false,
+  "clinical_analysis_admitted": false
+}
