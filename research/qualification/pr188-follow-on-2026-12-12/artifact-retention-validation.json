@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "record_type": "author_validation_not_independent_review",
+  "record_date": "2026-12-12",
+  "date_timezone": "Australia/Brisbane",
+  "author": "venom_scope",
+  "candidate_base": "85c2ffd6813320e1e331358db0dfab1ea88cf8bb",
+  "source_committed": false,
+  "subjects": {
+    "scripts/retain_limma_scale_exchange.py": {
+      "bytes": 7935,
+      "sha256": "441b36d8919fd81004283dfa4fd33fc90543eb722f913772344bb035f190e78e"
+    },
+    "scripts/tests/test_retain_limma_scale_exchange.py": {
+      "bytes": 11080,
+      "sha256": "41b0f74e82f96fee4c9d51bf17f2b963b40b743d4832a57ee8f0306511c09fa7"
+    },
+    ".github/workflows/native-method-qualification.yml": {
+      "bytes": 50011,
+      "sha256": "7adc934682bdb05d0b57ac80094675b8d1335dc235223e98b49a2f93f4319eb7"
+    }
+  },
+  "runtime": {
+    "Python": "3.15.2",
+    "Ruff": "0.15.13",
+    "Pyright": "1.1.414",
+    "actionlint": "1.7.12"
+  },
+  "focused_checks": [
+    {
+      "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python -m unittest discover -s scripts/tests -p test_retain_limma_scale_exchange.py -v",
+      "exit_code": 0,
+      "tests": 13
+    },
+    {
+      "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python -m coverage run --branch --source scripts -m unittest discover -s scripts/tests -p test_retain_limma_scale_exchange.py",
+      "exit_code": 0,
+      "tests": 13,
+      "coverage": {
+        "covered_lines": 112,
+        "num_statements": 115,
+        "percent_covered": 96.12903225806451,
+        "percent_covered_display": "96",
+        "missing_lines": 3,
+        "excluded_lines": 0,
+        "percent_statements_covered": 97.3913043478261,
+        "percent_statements_covered_display": "97",
+        "num_branches": 40,
+        "num_partial_branches": 3,
+        "covered_branches": 37,
+        "missing_branches": 3,
+        "percent_branches_covered": 92.5,
+        "percent_branches_covered_display": "92"
+      }
+    },
+    {
+      "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python -m ruff check scripts/retain_limma_scale_exchange.py scripts/tests/test_retain_limma_scale_exchange.py",
+      "exit_code": 0
+    },
+    {
+      "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python -m ruff format --check scripts/retain_limma_scale_exchange.py scripts/tests/test_retain_limma_scale_exchange.py",
+      "exit_code": 0
+    },
+    {
+      "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python -m pyright scripts/retain_limma_scale_exchange.py",
+      "exit_code": 0
+    },
+    {
+      "command": "artifacts/tools/bin/actionlint -shellcheck= .github/workflows/native-method-qualification.yml",
+      "exit_code": 0
+    }
+  ],
+  "controls": [
+    "Byte equality of all six fixed members and exclusion of an unrelated file.",
+    "Missing, empty, nonregular and symlink inputs remain incomplete; symlink roots and unsafe/stale output destinations are rejected.",
+    "Existing failed numerical receipt remains byte-identical even when all six byte-retention inputs exist.",
+    "An actual source append during ZIP writing retains a partial4-byte member and counts it against an8-byte total, allowing only one subsequent4-byte member. Every captured member is SHA/size-bound and the attempt remains incomplete.",
+    "Source mutation within the byte bounds also remains incomplete.",
+    "Per-file and total byte caps, malformed revision/family declarations, I/O failure and CLI complete/incomplete/rejected outcomes are exercised."
+  ],
+  "actual_original_input_retention": [
+    {
+      "samples": 22,
+      "actual_input_source": "independently recovered exact original input/design/contrast CSVs; original oracle/native full exports remain absent",
+      "local_draft_execution": true,
+      "invocation_base": "85c2ffd6813320e1e331358db0dfab1ea88cf8bb",
+      "helper_sha256": "441b36d8919fd81004283dfa4fd33fc90543eb722f913772344bb035f190e78e",
+      "exit_code": 1,
+      "elapsed_seconds": 3.86707384500005,
+      "peak_child_rss_bytes": 23711744,
+      "resource_measurement": "Linux wait4 child maximum RSS in KiB; one child in this measurement process",
+      "status": "incomplete",
+      "complete": false,
+      "files": {
+        "fixture/input_log2.csv": {
+          "bytes": 87342354,
+          "sha256": "7abdf6cdc5e626892ee57f5f510325d27450d2efa6eeb00c31b1d381a699ba02",
+          "source_unchanged": true
+        },
+        "fixture/design.csv": {
+          "bytes": 723,
+          "sha256": "0a03ed7f1918fdb73a8f80d973da3db9b43fea3c93e8e78cd5408efbcdef4789",
+          "source_unchanged": true
+        },
+        "fixture/contrasts.csv": {
+          "bytes": 84,
+          "sha256": "4762e8c89ead5ca5d1820345efbef9ffe929614e41f0c39218e2f2af5de3b371",
+          "source_unchanged": true
+        }
+      },
+      "missing_files": [
+        "fixture/oracle.csv",
+        "received/estimates.csv",
+        "received/metadata.json"
+      ],
+      "invalid_files": {},
+      "uncompressed_bytes": 87343161,
+      "archive": {
+        "path": "full-exchange.zip",
+        "bytes": 17657350,
+        "sha256": "507e3ed2455008c7c451ea67243b876e7e20fd93fcfcb08fbafdea716554e56d"
+      },
+      "manifest_sha256": "d12305a60d88879b11627ee41ff10f2e271ce64f83d2b325f7065cb85899530c",
+      "full_numerical_replay": false
+    },
+    {
+      "samples": 18,
+      "actual_input_source": "independently recovered exact original input/design/contrast CSVs; original oracle/native full exports remain absent",
+      "local_draft_execution": true,
+      "invocation_base": "85c2ffd6813320e1e331358db0dfab1ea88cf8bb",
+      "helper_sha256": "441b36d8919fd81004283dfa4fd33fc90543eb722f913772344bb035f190e78e",
+      "exit_code": 1,
+      "elapsed_seconds": 3.212303113999951,
+      "peak_child_rss_bytes": 23711744,
+      "resource_measurement": "Linux wait4 child maximum RSS in KiB; one child in this measurement process",
+      "status": "incomplete",
+      "complete": false,
+      "files": {
+        "fixture/input_log2.csv": {
+          "bytes": 73067869,
+          "sha256": "66eea7fcf0bcd29d740aedf84ae9e4a08bc7c2020d547ef3fbe7b72f2883de68",
+          "source_unchanged": true
+        },
+        "fixture/design.csv": {
+          "bytes": 559,
+          "sha256": "d12dc73348636d0ce96989db180b22778b336c06b0f1e4bd195704bb7c2c2361",
+          "source_unchanged": true
+        },
+        "fixture/contrasts.csv": {
+          "bytes": 74,
+          "sha256": "e15a02334fcee5a6daaa35f1d63acd4078c6a45e4905cbcf46220f9861b40c82",
+          "source_unchanged": true
+        }
+      },
+      "missing_files": [
+        "fixture/oracle.csv",
+        "received/estimates.csv",
+        "received/metadata.json"
+      ],
+      "invalid_files": {},
+      "uncompressed_bytes": 73068502,
+      "archive": {
+        "path": "full-exchange.zip",
+        "bytes": 14776906,
+        "sha256": "758ce1abf9181f00ac589082a6cdd31b3a0ef0da6a3e6483fbf71bcbbfa114bd"
+      },
+      "manifest_sha256": "04f075d22602f7b93d90c6190df16489982528b10512d748c8c5e79af2f46bf4",
+      "full_numerical_replay": false
+    }
+  ],
+  "retained_initial_failures": [
+    {
+      "stage": "isolated main51d clean baseline",
+      "status": "43of44passed",
+      "failure": "The universal-health actionlint binary was not the native1.7.12 pin; no source failure was claimed. All44passed after selecting the already installed native binary.",
+      "failed_receipt_sha256": "1b53394be42d3fe40383ab22e653c35c942af0d7ca027fd5d25a1dbdeb902993",
+      "corrected_receipt_sha256": "fcb8032969124f2cc53bdf007f36ea740ab5742175fe21213fc123b3464d02ac"
+    },
+    {
+      "stage": "initial helper static type check",
+      "exit_code": 1,
+      "failure": "Pyright represented ZipFile.open as IO[bytes], which did not satisfy hashlib.file_digest readinto protocol. Explicit bounded reads now hash decompressed archive members; final strict typing passes."
+    },
+    {
+      "stage": "initial large-input timing command",
+      "exit_code": 127,
+      "failure": "/usr/bin/time was unavailable; the helper was not executed in these attempts. Original logs remain outside Git. The subsequent existing Python subprocess/resource route measured actual child execution without installing dependencies."
+    },
+    {
+      "stage": "actual full central health on final staged source before comment formatting repair",
+      "exit_code": 2,
+      "central_revision": "fa7e62a63b4b703fd98df248b8c226c163ec709c",
+      "receipt_sha256": "2c6919e1111f2823ffb8c1ae847a4f96a3a64f9ce4f9babe234e130e76474c64",
+      "log_sha256": "cb5696612141aedd70362504a5413201523d45834c93ad9db6264cddf616373a",
+      "git_index_sha256": "646465c9bfcddf6aa8ebbbb45466f9796eaab39d5cd1b647332c296188200767",
+      "failure": "Strict YAML lint reported only three inherited single-space comment gaps at workflow lines 760, 763 and 810. The separate formatting amendment adds one space at each location; no scanner rule or comparison behavior changed."
+    }
+  ],
+  "limits": [
+    "This is author execution evidence; independent review is separate.",
+    "The large-input runs retain actual recovered full input CSVs only. Their absent oracle and native exports correctly produce exit1/incomplete; they are not full-family numerical replays.",
+    "Complete retention identifies six captured files; original comparison and independent receiving still own numerical validation.",
+    "Actual integrated native-hook/full Strict, revised-head hosted runs and receiving-main remain required.",
+    "No new R fit, canonical-runtime job, production pin acceptance, scientific admission or clinical result follows."
+  ],
+  "formatting_only_amendment": {
+    "record_date": "2026-12-12",
+    "original_author_validation_sha256": "dc5f6bde271711871ab3bf689621962a0704f8fa3495c7c55d898e0958fa9e58",
+    "original_author_validation_bytes": 8938,
+    "previous_validation_and_workflow_privately_preserved": true,
+    "original_workflow": {
+      "bytes": 50008,
+      "sha256": "acb64937ebeff87eedaf18dc597535ce8a046814d1a2a16d919085234b097289"
+    },
+    "repaired_workflow": {
+      "bytes": 50011,
+      "sha256": "7adc934682bdb05d0b57ac80094675b8d1335dc235223e98b49a2f93f4319eb7"
+    },
+    "only_changes": [
+      {
+        "line": 760,
+        "before": "      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0",
+        "after": "      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0"
+      },
+      {
+        "line": 763,
+        "before": "      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1",
+        "after": "      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1"
+      },
+      {
+        "line": 810,
+        "before": "        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2",
+        "after": "        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2"
+      }
+    ],
+    "parsed_yaml_equal": true,
+    "comparison_or_execution_semantics_changed": false,
+    "helper_and_tests_reexecuted": false,
+    "targeted_check": {
+      "tool": "yamllint 1.37.1",
+      "command": "yamllint --strict -d \"{extends: default, rules: {truthy: {check-keys: false}, document-start: disable, line-length: disable}}\" .github/workflows/native-method-qualification.yml",
+      "exit_code": 0
+    },
+    "unaffected_author_control_and_large_input_results": "Retained at unchanged helper/test/source identities; not rerun for this comment-only amendment.",
+    "full_health_rerun": "Pending integrator execution on the complete staged candidate."
+  }
+}

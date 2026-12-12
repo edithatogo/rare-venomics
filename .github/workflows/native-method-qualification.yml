@@ -6,6 +6,11 @@ on:
       - .github/workflows/native-method-qualification.yml
       - scripts/tests/qualify_rust_scale_oracle.R
       - scripts/tests/qualify_matched_masks.R
+      - scripts/tests/blas_rounding_diagnostic.py
+      - scripts/tests/qualify_blas_rounding.R
+      - scripts/tests/blas_rounding_state.c
+      - scripts/retain_limma_scale_exchange.py
+      - scripts/tests/test_retain_limma_scale_exchange.py
   workflow_dispatch:
 
 permissions:
@@ -498,7 +503,7 @@ jobs:
           mkdir -p "$work/fixture" "$out"
           rustup toolchain install 1.95.0 --profile minimal
           git clone --quiet --no-checkout https://github.com/edithatogo/limma-rust.git "$work/source"
-          git -C "$work/source" checkout --quiet --detach 1526c2722b4fa43adb7d263f9b56a3b65a01c2b1
+          git -C "$work/source" checkout --quiet --detach 11c603d61bf3ee581f8c0dffd83d0fec4ff3088a
           docker pull "$REFERENCE_IMAGE"
           docker image inspect "$REFERENCE_IMAGE" --format '{{.Id}} {{json .RepoDigests}}' > "$out/container.txt"
           docker run --rm --cpus=2 --memory=10g -e N -e OPENBLAS_NUM_THREADS -e OMP_NUM_THREADS \
@@ -529,7 +534,7 @@ jobs:
               "df_total","t","p_value","adj_p_value","ci_lower","ci_upper"]
           receipt={"schema_version":1,"scope":"invented full-sized named exchange, not production ingestion",
               "samples":int(os.environ["N"]),"source_revision":os.environ["GITHUB_SHA"],
-              "limma_rust_revision":"1526c2722b4fa43adb7d263f9b56a3b65a01c2b1",
+              "limma_rust_revision":"11c603d61bf3ee581f8c0dffd83d0fec4ff3088a",
               "scientific_admission":False,"production_accepted":False,"status":"failed"}
           try:
               metadata=json.loads((work/"received/metadata.json").read_text())
@@ -615,6 +620,14 @@ jobs:
               (out/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
           PY
           cp "$work/fixture/session-info.txt" "$out/"
+      - name: Retain complete synthetic exchange bytes for independent replay
+        if: always()
+        shell: bash
+        run: |
+          python3 scripts/retain_limma_scale_exchange.py \
+            --work "$RUNNER_TEMP/limma-scale" \
+            --output "$GITHUB_WORKSPACE/artifacts/rust-named-scale" \
+            --samples "$N" --source-revision "$GITHUB_SHA"
       - name: Preserve invented-data diagnostics and measured comparison
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
@@ -622,6 +635,7 @@ jobs:
           name: rust-named-scale-${{ matrix.samples }}-${{ github.sha }}
           path: artifacts/rust-named-scale
           if-no-files-found: error
+          compression-level: 0  # The full exchange ZIP is already DEFLATE-compressed.
           retention-days: 14
 
   sequencing-smoke:
@@ -726,5 +740,76 @@ jobs:
         with:
           name: radmeth-invented-${{ github.sha }}
           path: artifacts/radmeth
+          if-no-files-found: error
+          retention-days: 14
+
+  blas-rounding-observation:
+    if: github.repository_id == '1467227964' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964 && github.base_ref == 'main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        samples: [22, 18]
+    env:
+      N: ${{ matrix.samples }}
+      REFERENCE_IMAGE: bioconductor/bioconductor_docker@sha256:67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Prepare observed invented rows and record actual CPU capability
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/tests/blas_rounding_diagnostic.py prepare "$N" artifacts/blas-rounding
+      - name: Observe actual R coefficients under two explicitly selected BLAS cores
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/artifacts/blas-rounding"
+          if [ ! -s "$out/run-cores.txt" ]; then
+            echo 'Neither requested core is supported; retain explicit not_run observations.'
+            exit 0
+          fi
+          docker pull "$REFERENCE_IMAGE"
+          docker image inspect "$REFERENCE_IMAGE" --format '{{.Id}} {{json .RepoDigests}}' > "$out/container.txt"
+          docker run --rm --cpus=2 --memory=3g -e N -e OPENBLAS_NUM_THREADS -e OMP_NUM_THREADS \
+            -v "$out:/out" -v "$GITHUB_WORKSPACE/scripts/tests:/diagnostic:ro" \
+            "$REFERENCE_IMAGE" bash -euc '
+              Rscript --vanilla -e "if (!requireNamespace(\"limma\",quietly=TRUE) || as.character(packageVersion(\"limma\"))!=\"3.66.0\") BiocManager::install(\"limma\",version=\"3.22\",ask=FALSE,update=FALSE,Ncpus=2L)" > /out/setup.log 2>&1
+              mkdir /tmp/blas-query
+              cp /diagnostic/blas_rounding_state.c /tmp/blas-query/
+              cd /tmp/blas-query
+              PKG_LIBS=-ldl R CMD SHLIB blas_rounding_state.c > /out/compile.log 2>&1
+              failed=0
+              while IFS= read -r core; do
+                mkdir -p "/out/$core"
+                if OPENBLAS_CORETYPE="$core" Rscript --vanilla /diagnostic/qualify_blas_rounding.R \
+                    /out "$N" "$core" /tmp/blas-query/blas_rounding_state.so > "/out/$core/run.log" 2>&1; then
+                  echo 0 > "/out/$core/exit.txt"
+                else
+                  code=$?
+                  echo "$code" > "/out/$core/exit.txt"
+                  failed=1
+                fi
+              done < /out/run-cores.txt
+              exit "$failed"
+            '
+      - name: Receive separate observations without changing full-scale acceptance
+        if: always()
+        shell: bash
+        run: python3 scripts/tests/blas_rounding_diagnostic.py receive "$N" artifacts/blas-rounding
+      - name: Preserve exact selected inputs and both actual BLAS observations
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: blas-rounding-observation-${{ matrix.samples }}-${{ github.sha }}
+          path: artifacts/blas-rounding
           if-no-files-found: error
           retention-days: 14

@@ -1,0 +1,327 @@
+{
+  "schema_version": 2,
+  "review_id": "pr220-independent-source-native-hosted-main-receiving-2026-12-12",
+  "date": "2026-12-12",
+  "timezone": "Australia/Brisbane",
+  "status": "accepted_for_exact_source_and_receiving_main",
+  "candidate_revision": {
+    "base": "51d9249943a6aa2b147dfb59b64cbffe029e3177",
+    "native_commit": "4a31a7314e292134e48fa13aaba302766e259a39",
+    "pr_head": "b422d456db6a9179dd069f9d0c0e94129f188c90",
+    "receiving_main": "85c2ffd6813320e1e331358db0dfab1ea88cf8bb",
+    "exact_tree": "aa2de026ef9c899b06b5ee5124c6a6ee010fc1b4",
+    "source_fingerprint": "82368effaad9611f57496503972d7fa8b46c668237e7a046b2d4766e56f9f692"
+  },
+  "scope": "Independent receiving of the exact PR220 bytes, installed native evidence, hosted PR replay and receiving-main source/checks. No new biological analysis, source use or release permission.",
+  "execution_mode": "Actual independent read-only reviewer agent context; direct GitHub byte/metadata retrieval and retained actual-run inspection. The reviewer did not rerun the full suite.",
+  "reviewers": [
+    {
+      "agent": "/root/source_opportunities",
+      "roles": [
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "independence": "Independent of root API staging and protected merge. This agent authored T06 and reviewed root integration earlier; this receiving review verifies delivery identities and actual gates, not a new self-approval of T06 science."
+    }
+  ],
+  "findings": [
+    {
+      "id": "PR220-RECEIVING-1",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Exact remote changed bytes and complete tree match native-tested source.",
+      "evidence": [
+        "source-comparison.json",
+        "native-receiving.json",
+        "native-advisory-location-check.json",
+        "hosted-receiving.json",
+        "main-source-comparison.json",
+        "main-strict-receiving.json",
+        "main-assurance-run.json",
+        "main-assurance-jobs.json",
+        "main-publisher-run.json",
+        "main-publisher-jobs.json"
+      ],
+      "observation": "All58 changed files,966340 bytes, were downloaded from PR head and independently compared byte-for-byte to the native commit, expected SHA256, Git blob identities and modes. The full nontruncated tree has1586 blobs plus one unchanged gitlink. The independently reconstructed canonical source fingerprint matches.",
+      "interpretation": "Actual source equality is established beyond an author-supplied digest. Unchanged base objects were independently hashed against the remote tree rather than all redownloaded.",
+      "recommended_action": "Accept this exact source identity.",
+      "status": "resolved"
+    },
+    {
+      "id": "PR220-RECEIVING-2",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Native evidence binds the exact staged candidate.",
+      "evidence": [
+        "source-comparison.json",
+        "native-receiving.json",
+        "native-advisory-location-check.json",
+        "hosted-receiving.json",
+        "main-source-comparison.json",
+        "main-strict-receiving.json",
+        "main-assurance-run.json",
+        "main-assurance-jobs.json",
+        "main-publisher-run.json",
+        "main-publisher-jobs.json"
+      ],
+      "observation": "The installed committed hook, original success log, full44/44 receipt and native commit/tree bind the same source fingerprint. The original first native failure is retained separately. The successful native scan has zero Gitleaks findings and ten nonblocking Presidio advisories, all inspected as source-file lengths or their quoted/prose explanations.",
+      "interpretation": "A pre-commit receipt names its prior HEAD; the measured source fingerprint and resulting native commit/tree bind the staged changes. No scanner policy was weakened.",
+      "recommended_action": "Accept the actual native source binding while preserving failed-attempt history.",
+      "status": "resolved"
+    },
+    {
+      "id": "PR220-RECEIVING-3",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Actual hosted PR native replay qualifies the same source.",
+      "evidence": [
+        "source-comparison.json",
+        "native-receiving.json",
+        "native-advisory-location-check.json",
+        "hosted-receiving.json",
+        "main-source-comparison.json",
+        "main-strict-receiving.json",
+        "main-assurance-run.json",
+        "main-assurance-jobs.json",
+        "main-publisher-run.json",
+        "main-publisher-jobs.json"
+      ],
+      "observation": "Artifact16597139930 matches its provider digest and contains64 unique safe ZIP members. The native-hook receipt binds candidatebc3ce2e0decbe741fa856f50dee1c9d31131c908, treeaa2de026ef9c899b06b5ee5124c6a6ee010fc1b4 and a passed replay. The full receipt has44/44 passes and the same fingerprint. All12 observed head checks succeeded with the expected GitHub Actions/Codecov applications.",
+      "interpretation": "The provider head, artifact digest, hook tree and independently reconstructed source bind this staged hosted replay.",
+      "recommended_action": "Accept exact hosted receiving.",
+      "status": "resolved"
+    },
+    {
+      "id": "PR220-RECEIVING-4",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Receiving-main source and all observed required workflows completed.",
+      "evidence": [
+        "source-comparison.json",
+        "native-receiving.json",
+        "native-advisory-location-check.json",
+        "hosted-receiving.json",
+        "main-source-comparison.json",
+        "main-strict-receiving.json",
+        "main-assurance-run.json",
+        "main-assurance-jobs.json",
+        "main-publisher-run.json",
+        "main-publisher-jobs.json"
+      ],
+      "observation": "Main85c2ffd6813320e1e331358db0dfab1ea88cf8bb is the observed merged PR result and current main, with the same exact tree. All58 changed files were freshly downloaded again at main and match. Main Strict artifact16597603262 matches its provider digest and has44/44 full passes on clean main with the same fingerprint. Strict/privacy pass; dependency-review is skipped on push. Assurance has seven successful jobs. The normal publisher workflow completed successfully; its publish job and verify-assurance-release job were skipped, while all other jobs including hosted-pipeline succeeded.",
+      "interpretation": "Source, native, hosted, receiving-main and normal publisher outcomes are actually observed. These are repeated contexts of the same44-check family, not132 distinct gates.",
+      "recommended_action": "Accept the bounded package receiving and allow registry closure.",
+      "status": "resolved"
+    },
+    {
+      "id": "PR220-RECEIVING-5",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "No new source release or scientific admission is inferred from workflow success.",
+      "evidence": [
+        "source-comparison.json",
+        "native-receiving.json",
+        "native-advisory-location-check.json",
+        "hosted-receiving.json",
+        "main-source-comparison.json",
+        "main-strict-receiving.json",
+        "main-assurance-run.json",
+        "main-assurance-jobs.json",
+        "main-publisher-run.json",
+        "main-publisher-jobs.json"
+      ],
+      "observation": "PR220 changes no release manifest or publisher implementation and retains all39 pipeline input releases. Its source publish job is skipped. Existing estate, V01, assurance and pipeline jobs ran normally.",
+      "interpretation": "The package selects no new raw-source release. A successful existing pipeline workflow is not a claim that held scientific consumers completed or new biological effects were admitted.",
+      "recommended_action": "Retain source-specific rights and the existing affected scientific holds.",
+      "status": "resolved"
+    },
+    {
+      "id": "PR220-RECEIVING-6",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Bothrops author checkpoint is distinct from final source acceptance and N1 status.",
+      "evidence": [
+        "source-comparison.json",
+        "native-receiving.json",
+        "native-advisory-location-check.json",
+        "hosted-receiving.json",
+        "main-source-comparison.json",
+        "main-strict-receiving.json",
+        "main-assurance-run.json",
+        "main-assurance-jobs.json",
+        "main-publisher-run.json",
+        "main-publisher-jobs.json"
+      ],
+      "observation": "The frozen Bothrops author README says review and proposed N1 admission were pending at its author-stage checkpoint. The final independent review2b441d440ac4f88450ccfa95c3242edcc898435530c78d33c1c8c3883a0cb133 accepts the source recovery/unit/QC increment, while explicitly leaving N1 unfrozen, effects unexecuted and scientific admission false.",
+      "interpretation": "The checkpoint is preserved history; it is not the final package review decision. Prospective scientific admission remains pending.",
+      "recommended_action": "Treat source review as accepted and retain N1/biological limits without rewriting the frozen author file.",
+      "status": "held"
+    }
+  ],
+  "decision": {
+    "source_bytes": "accepted58of58",
+    "local_native": "accepted44of44",
+    "hosted_pr": "accepted44of44",
+    "receiving_main": "accepted44of44",
+    "main_assurance": "accepted7of7",
+    "normal_existing_publisher": "completed_success",
+    "new_source_release_selected": false,
+    "new_scientific_admission": false,
+    "package_receiving": "accepted_for_bounded_scope"
+  },
+  "limitations": [
+    "One actual reviewer context covers several proportional receiving roles; this is not independent specialist panels or external human peer review.",
+    "Changed files were freshly downloaded at both head and main. The1528 unchanged blobs reuse local Git object bytes, independently hashed against the complete remote tree; the unchanged gitlink is checked by mode/commit, not fetched or executed.",
+    "The reviewer inspected actual native/hosted receipts and logs, but did not rerun the full44 suite. Scientific, actual-device and data-rights acceptance remain separate.",
+    "The normal existing publisher workflow was observed successful. This receipt does not claim a new raw release, independently redownload all historical Hub objects, or declare every registered scientific pipeline cell completed.",
+    "Receiver implementation corrections are retained in source-comparison.json and main-source-comparison.json: transport base64 whitespace, explicit gitlink handling, canonical Path ordering, one runtime reset and avoiding a two-parent merge assumption. These were receiving-script assumptions, not hidden candidate or scientific failures."
+  ],
+  "evidence": {
+    "source-comparison.json": {
+      "path": "/workspace/scratch/18b18f1a523c/receiving-evidence/pr220-independent/source-comparison.json",
+      "bytes": 25414,
+      "sha256": "4d8dbe40a647536447ade98337004c341d1e7ff7a50f500595c617496ee692cc"
+    },
+    "native-receiving.json": {
+      "path": "/workspace/scratch/18b18f1a523c/receiving-evidence/pr220-independent/native-receiving.json",
+      "bytes": 21263,
+      "sha256": "89fbbf2d09c15dff4c9744178f0086fc76086ae09ffee81becfbf212ad949bb0"
+    },
+    "native-advisory-location-check.json": {
+      "path": "/workspace/scratch/18b18f1a523c/receiving-evidence/pr220-independent/native-advisory-location-check.json",
+      "bytes": 3551,
+      "sha256": "1fb3c013dbdfa362172fb0cc2847ece35adb20b29be8d061ea6dd33285f51ed4"
+    },
+    "hosted-receiving.json": {
+      "path": "/workspace/scratch/18b18f1a523c/receiving-evidence/pr220-independent/hosted-receiving.json",
+      "bytes": 13738,
+      "sha256": "eee3da8913d6867820f3bc5e70437ea097c8c48007bdae257f212d86ed86ea5f"
+    },
+    "main-source-comparison.json": {
+      "path": "/workspace/scratch/18b18f1a523c/receiving-evidence/pr220-independent/main-source-comparison.json",
+      "bytes": 20298,
+      "sha256": "a5ce3e3746a46b5883798b1125966a74e3a82abee7547ebc30b82b7f59e89836"
+    },
+    "main-strict-receiving.json": {
+      "path": "/workspace/scratch/18b18f1a523c/receiving-evidence/pr220-independent/main-strict-receiving.json",
+      "bytes": 11484,
+      "sha256": "35ac934aeb14eb910729ffd67c9234d0dd9d3fa7be73006530a125bde05596f4"
+    },
+    "main-assurance-run.json": {
+      "path": "/workspace/scratch/18b18f1a523c/receiving-evidence/pr220-independent/main-assurance-run.json",
+      "bytes": 14379,
+      "sha256": "1304d2c02794dbf58327b1f869ce58e2a9b80d5562da8f913e4ba2eeb0bb1aba"
+    },
+    "main-assurance-jobs.json": {
+      "path": "/workspace/scratch/18b18f1a523c/receiving-evidence/pr220-independent/main-assurance-jobs.json",
+      "bytes": 15998,
+      "sha256": "15b83a74da1e6f1680662703f9207502c28db86d9ee34e8ad4bdc4c5b287fc45"
+    },
+    "main-publisher-run.json": {
+      "path": "/workspace/scratch/18b18f1a523c/receiving-evidence/pr220-independent/main-publisher-run.json",
+      "bytes": 14162,
+      "sha256": "19e0e26421bd993de5e8b3303b602160ed46cfd09cfb8077d88e194568b97a39"
+    },
+    "main-publisher-jobs.json": {
+      "path": "/workspace/scratch/18b18f1a523c/receiving-evidence/pr220-independent/main-publisher-jobs.json",
+      "bytes": 14472,
+      "sha256": "14d11b67fb47141793059b0408f7f453c5c687b8abdc21e7016d097c9311407b"
+    }
+  },
+  "adversarial_findings": [
+    {
+      "challenge": "Could altered bytes or modes be hidden behind the same expected author summary?",
+      "result": "Actual remote decoding, Git-blob hashing, SHA256/native-byte comparison, full tree and fresh main downloads all match."
+    },
+    {
+      "challenge": "Could the base revision in staged receipts conceal stale verification?",
+      "result": "Hosted native-hook candidate/tree, provider head and exact independently reconstructed fingerprint bind the staged source; clean main then repeats the full44 checks."
+    },
+    {
+      "challenge": "Could successful transfer or author checkpoint wording misstate scientific readiness?",
+      "result": "No new source release is selected; final Bothrops source acceptance is separated from its author-stage pending note and still-pending N1."
+    }
+  ],
+  "strongest_alternative_explanation": "Passing delivery gates could still accompany incomplete source-processing history or inadmissible biological inference. That alternative remains relevant and is why the package receives only the bounded source/engineering scope, with the earlier source reviews and scientific holds unchanged.",
+  "attempted_falsification": [
+    {
+      "test": "Download and independently hash all changed files at PR head and main.",
+      "actual_result": "58of58 match in each context;966340 bytes per context; no mismatches.",
+      "executed": true
+    },
+    {
+      "test": "Reconstruct full-tree source fingerprint with canonical ordering and type rules.",
+      "actual_result": "82368effaad9611f57496503972d7fa8b46c668237e7a046b2d4766e56f9f692",
+      "executed": true
+    },
+    {
+      "test": "Verify original native log/receipt and provider artifact ZIP digests, paths, CRC, source revisions and check statuses.",
+      "actual_result": "Native44,hosted44 and clean-main44 all pass on the same source; failed first native attempt remains retained.",
+      "executed": true
+    },
+    {
+      "test": "Read actual current main assurance/publisher outcomes and distinguish source publication from existing pipeline activity.",
+      "actual_result": "Assurance7of7;publisher completed with all non-skipped jobs successful and source publish skipped.",
+      "executed": true
+    }
+  ],
+  "decision_impact": "Accept PR220 and WP-VENOMICS-EVIDENCE-04 as received for their bounded source qualification and delivery scope. Preserve all source-specific scientific, N1, rights and biological-unit holds. No tracked source/report files were edited by this receiving work.",
+  "workflow_urls": {
+    "pull_request": "https://github.com/edithatogo/rare-venomics/pull/220",
+    "hosted_strict": "https://github.com/edithatogo/rare-venomics/actions/runs/48929811390",
+    "main_strict": "https://github.com/edithatogo/rare-venomics/actions/runs/48930504253",
+    "main_assurance": "https://github.com/edithatogo/rare-venomics/actions/runs/48930504729",
+    "main_publisher": "https://github.com/edithatogo/rare-venomics/actions/runs/48930504334"
+  },
+  "publication_observation": {
+    "run": 48930504334,
+    "head": "85c2ffd6813320e1e331358db0dfab1ea88cf8bb",
+    "conclusion": "success",
+    "updated_at": "2026-12-12T04:35:12Z",
+    "jobs": [
+      {
+        "id": 150491336710,
+        "name": "strict-gate",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150491337999,
+        "name": "publish",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 150492888376,
+        "name": "hosted-estate",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150492888413,
+        "name": "hosted-pipeline",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150492888418,
+        "name": "hosted-v01",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150492888468,
+        "name": "hosted-assurance",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150493012310,
+        "name": "verify-assurance-release",
+        "status": "completed",
+        "conclusion": "skipped"
+      }
+    ]
+  }
+}

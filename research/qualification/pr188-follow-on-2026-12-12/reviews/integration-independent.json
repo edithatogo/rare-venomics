@@ -1,0 +1,572 @@
+{
+  "schema_version": 2,
+  "review_id": "PR188-FOLLOWON-INTEGRATION-INDEPENDENT-2026-12-12",
+  "recorded_at_utc": "2026-12-12T04:52:06.692385+00:00",
+  "candidate_revision": {
+    "base": "85c2ffd6813320e1e331358db0dfab1ea88cf8bb",
+    "base_tree": "aa2de026ef9c899b06b5ee5124c6a6ee010fc1b4",
+    "original_pr_head": "32f8d927ab91eeae7eec357f9f0e639be29adfa9",
+    "merge_ancestor": "bd60dde635b0332a26b45f8c09d43689d4352f67",
+    "preparation_branch": "repair/t07-limma-follow-on-20261212",
+    "target_existing_branch": "qualification/t07-limma-canonical-receiving-20261210",
+    "state": "Exact uncommitted integrated subjects; native commit, current-head hosted gates and receiving are pending.",
+    "subjects": [
+      {
+        "path": ".github/workflows/native-method-qualification.yml",
+        "bytes": 50011,
+        "sha256": "7adc934682bdb05d0b57ac80094675b8d1335dc235223e98b49a2f93f4319eb7"
+      },
+      {
+        "path": "conductor/tracks/t07-backend-qualification/plan.md",
+        "bytes": 72879,
+        "sha256": "205ab52c65060c8fff6ea4e4c2a34d3f2450b2c9c185084df8a61d88cbbf5d13"
+      },
+      {
+        "path": "research/contracts/limma-named-v1.json",
+        "bytes": 207,
+        "sha256": "f2500e7f95025bfafb600dcfe8f8cdd585ef6b62068aca3571dcc81f310b3879"
+      },
+      {
+        "path": "research/qualification/limma-canonical-receiving-2026-12-10.json",
+        "bytes": 11369,
+        "sha256": "872cebfd7f2e1427fd95f2f2b24f4342a257f92c2991102bb476e1d9d4f3195c"
+      },
+      {
+        "path": "scripts/tests/blas_rounding_diagnostic.py",
+        "bytes": 15596,
+        "sha256": "2842c0560150e93cc7fb220b12ea8cd57b3d6eb879cdbbfcd6c178346740ec7b"
+      },
+      {
+        "path": "scripts/tests/blas_rounding_state.c",
+        "bytes": 2198,
+        "sha256": "eee64f4a0068136fd464668cb835df2b93b71fa316885721a86a385f2cf012cb"
+      },
+      {
+        "path": "scripts/tests/qualify_blas_rounding.R",
+        "bytes": 4846,
+        "sha256": "71e66900c3a692428c6acef92f24cc756ad30a363f297d046dc133f018827050"
+      },
+      {
+        "path": "scripts/retain_limma_scale_exchange.py",
+        "bytes": 7935,
+        "sha256": "441b36d8919fd81004283dfa4fd33fc90543eb722f913772344bb035f190e78e"
+      },
+      {
+        "path": "scripts/tests/test_retain_limma_scale_exchange.py",
+        "bytes": 11080,
+        "sha256": "41b0f74e82f96fee4c9d51bf17f2b963b40b743d4832a57ee8f0306511c09fa7"
+      },
+      {
+        "path": "research/qualification/pr188-follow-on-2026-12-12/README.md",
+        "bytes": 6704,
+        "sha256": "19a02f63731f2a99189ac8dac2ab31aa12dc601dbf107e350f3c685f445ffdfd"
+      },
+      {
+        "path": "research/qualification/pr188-follow-on-2026-12-12/integration-status.json",
+        "bytes": 8921,
+        "sha256": "ed92977991116c3486c5a3c0c65e87b42bc856a90a1f649349db4cfb7148ee89"
+      },
+      {
+        "path": "research/qualification/pr188-follow-on-2026-12-12/artifact-retention-validation.json",
+        "bytes": 11679,
+        "sha256": "347fb9ca8f594ae1cd58119f5184d7ca1f7cdf7d135b0200715fb32c7910923d"
+      },
+      {
+        "path": "research/qualification/pr188-follow-on-2026-12-12/prior-package-receiving.json",
+        "bytes": 17611,
+        "sha256": "bb0c5021e3ce24512c985ee8499bba39980902b306613bb38d6fd08718b17d83"
+      },
+      {
+        "path": "research/qualification/pr188-follow-on-2026-12-12/reviews/numerical-independent.json",
+        "bytes": 28436,
+        "sha256": "ea846c11589160a2e4daeadb475c56d2fc3e06f090c7d3b52cdbd9d5aba0a435"
+      },
+      {
+        "path": "research/qualification/pr188-follow-on-2026-12-12/reviews/numerical-independent.md",
+        "bytes": 8002,
+        "sha256": "d62cfef05f3364e31878ca1b710daadfd329406c7670cda11103e574bad3c071"
+      },
+      {
+        "path": "conductor/work-packages.json",
+        "bytes": 102450,
+        "sha256": "fde3d7f491f92e3012def0abd0d9bff80c1e18cef2e78005b04981216d2cc9eb"
+      }
+    ]
+  },
+  "scope": "Independent review of current-main preservation, original PR188 provenance, plan conflict resolution, bounded workflow integration, ownership, predecessor closure and acceptance claims. Numerical and retention-source execution is covered by the separately authored independent review.",
+  "execution_mode": "One actual separate agent context performs proportional R05/R06 review and R04 claim-scope checks. These role labels do not represent multiple reviewers. No simulated panel or external human review is claimed.",
+  "reviewers": [
+    {
+      "agent": "source_opportunities",
+      "independent_of": "Current follow-on author venom_scope and integrator root",
+      "roles": [
+        "R05",
+        "R06",
+        "R04"
+      ],
+      "conflict_disclosure": "This reviewer authored the prior PR220 receiving receipt. Here its exact copy and correct closure use are checked; this is not a second independent receiving of PR220. The current follow-on numerical and retention review is authored by verification_setup."
+    }
+  ],
+  "findings": [
+    {
+      "id": "PR188-INTEGRATION-01",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Current-main preservation and truthful predecessor closure.",
+      "evidence": [
+        "git diff 51d9249943a6aa2b147dfb59b64cbffe029e3177 85c2ffd6813320e1e331358db0dfab1ea88cf8bb",
+        "research/qualification/pr188-follow-on-2026-12-12/prior-package-receiving.json",
+        "conductor/work-packages.json"
+      ],
+      "observation": "All 57 predecessor changed paths outside the shared register equal receiving-main bytes. The 17611-byte predecessor receipt is an exact copy of the independently received PR220 report. Registry removes no packages, changes only WP-VENOMICS-EVIDENCE-04 to received, preserves its existing evidence prefix and adds WP-LIMMA-FOLLOWON-01.",
+      "interpretation": "The earlier source package is closed from actual source/native/hosted/main evidence. This does not admit held biological analyses or attest the changed PR188 candidate.",
+      "recommended_action": "Retain predecessor evidence and source-specific holds.",
+      "status": "resolved"
+    },
+    {
+      "id": "PR188-INTEGRATION-02",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Resolve the plan conflict without losing current main or the original PR history.",
+      "evidence": [
+        "conductor/tracks/t07-backend-qualification/plan.md",
+        "git merge-base 85c2ffd6813320e1e331358db0dfab1ea88cf8bb 32f8d927ab91eeae7eec357f9f0e639be29adfa9",
+        "git diff --name-only --diff-filter=U"
+      ],
+      "observation": "The entire 68986-byte current-main plan is an exact prefix. The original PR append is preserved word for word after whitespace normalization. HEAD is the received base, MERGE_HEAD is the original PR head, and no unmerged paths remain. Five of the original seven PR paths are exact original bytes; only the plan and workflow have bounded integrated changes.",
+      "interpretation": "Current scientific history and original failure observations survive the source reconciliation. The uncommitted merge state is not a final commit or a remote merge.",
+      "recommended_action": "Preserve both source lineages in the existing draft branch update.",
+      "status": "resolved"
+    },
+    {
+      "id": "PR188-INTEGRATION-03",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "The follow-on changes retention only within the existing qualification route.",
+      "evidence": [
+        ".github/workflows/native-method-qualification.yml",
+        "scripts/retain_limma_scale_exchange.py",
+        "scripts/tests/test_retain_limma_scale_exchange.py",
+        "research/qualification/pr188-follow-on-2026-12-12/reviews/numerical-independent.json"
+      ],
+      "observation": "Parsing both complete workflows produces identical mappings after removing exactly two helper path filters, the one always-run retention step and upload compression-level zero. Existing jobs, containers, permissions, numerical comparator, oracle and diagnostic source are retained. The separate reviewer binds the same three code identities and accepts the bounded six-file retention repair.",
+      "interpretation": "The new increment supplies inspectable synthetic exchange bytes without altering the original numerical criterion or adding a new execution route. Original PR188 producer-pin changes remain part of that held draft; this review does not approve them for main.",
+      "recommended_action": "Run the existing current-base gates and receive actual complete artifacts; retain incomplete/failure status when files are absent.",
+      "status": "resolved"
+    },
+    {
+      "id": "PR188-INTEGRATION-04",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Keep source acceptance separate from numerical and scientific admission.",
+      "evidence": [
+        "research/qualification/pr188-follow-on-2026-12-12/README.md",
+        "research/qualification/pr188-follow-on-2026-12-12/integration-status.json",
+        "research/qualification/pr188-follow-on-2026-12-12/reviews/numerical-independent.json",
+        "research/qualification/limma-canonical-receiving-2026-12-10.json"
+      ],
+      "observation": "Author and independent review retain 761 and 20 current full-family relative-t failures, the earlier distinct observations and all twelve fields. Independent numerical review accepts retention source only, reports no fresh complete full-output exchange, and keeps production and scientific admission false. Draft and unmerged status is consistent with the observed remote PR.",
+      "interpretation": "Last-bit sensitivity and exact-zero contrasts explain a mechanism but do not satisfy the relative-only compatibility rule. A prospective canonical profile cannot clear the original reference-runtime hold.",
+      "recommended_action": "Keep PR188 draft and preserve main producer pins until the stated original receiving criteria actually pass.",
+      "status": "held"
+    },
+    {
+      "id": "PR188-INTEGRATION-05",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Ownership, evidence bindings and gate scope remain explicit.",
+      "evidence": [
+        "conductor/work-packages.json",
+        "research/qualification/pr188-follow-on-2026-12-12/artifact-retention-validation.json",
+        "research/qualification/pr188-follow-on-2026-12-12/reviews/numerical-independent.json"
+      ],
+      "observation": "The final registry declares disjoint exact paths for root, author and both reviewers. Its four follow-on evidence hashes match current bytes; it contains no reference to this integration review digest. No other tracked policy, rights, scanner or publication source changes appear outside the declared increment. New native/full/hosted receiving remains pending.",
+      "interpretation": "The review has no self-referential hash cycle and creates no acceptance by registration. Prior successful gates cannot attest a new candidate.",
+      "recommended_action": "Run native and hosted gates on the final exact candidate and retain actual subsequent receiving separately.",
+      "status": "resolved"
+    },
+    {
+      "id": "PR188-INTEGRATION-06",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Actual health formatting failure is retained and repaired without changing execution.",
+      "evidence": [
+        "research/qualification/pr188-follow-on-2026-12-12/artifact-retention-validation.json",
+        "research/qualification/pr188-follow-on-2026-12-12/reviews/numerical-independent.json",
+        ".github/workflows/native-method-qualification.yml"
+      ],
+      "observation": "The actual integrator health attempt exited 2 on three inherited action-comment gaps. Reversing exactly the three newly added spaces reconstructs the previous pinned workflow, and complete parsed YAML is unchanged. The separate numerical reviewer amended the exact workflow binding with no numerical rerun. All eleven unaffected review subjects remain exact bytes.",
+      "interpretation": "The narrow format repair resolves the recorded source issue; it is not evidence that the complete health/native/hosted retry has passed.",
+      "recommended_action": "Retain the failed attempt and run the unchanged full candidate gates.",
+      "status": "resolved"
+    }
+  ],
+  "decision": {
+    "integration_source_accepted_for_gated_draft_branch_update": true,
+    "required_integration_repairs": [],
+    "full_family_numerical_compatibility_accepted": false,
+    "producer_pins_accepted_on_main": false,
+    "scientific_admission": false,
+    "production_accepted": false,
+    "merge_approved": false,
+    "current_candidate_native_and_hosted_receiving": "pending actual exact-source execution",
+    "pr188_state_required": "draft and unmerged while original numerical acceptance remains unmet"
+  },
+  "limitations": [
+    "This review independently checks integration and source identity; it does not repeat the separate numerical replay, helper adversarial controls or full input reconstruction.",
+    "The native and hosted results in the predecessor receipt attest PR220, not this changed follow-on tree. No new candidate native, hosted, full exchange or receiving-main success is claimed.",
+    "Five original PR paths remain exact bytes. The plan and workflow are deliberate integration exceptions with exact prefix/append and whole parsed-workflow checks; blanket seven-file byte equality is not claimed.",
+    "Remote PR metadata was observed before the planned draft-branch update: open, draft, unmerged, original head. Its stored base_sha is the older PR base, not evidence that the new candidate has already been hosted.",
+    "No human clinical or private assay payload is inspected or added; the exchange scope is the existing synthetic benchmark."
+  ],
+  "evidence": {
+    "current_base_preservation": {
+      "prior_changed_paths": 58,
+      "shared_register_exception": 1,
+      "exact_preserved_paths": [
+        "_typos.toml",
+        "conductor/dependencies.json",
+        "conductor/tracks/t06-toxin/index.md",
+        "conductor/tracks/v01-toxinology/index.md",
+        "conductor/tracks/v02-comparative-venomics/index.md",
+        "research/experiments/pipeline.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/README.md",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/bothrops/README.md",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/bothrops/acquisition-attempts.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/bothrops/author-validation.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/bothrops/biological-units.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/bothrops/literature-search.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/bothrops/n0-n1-proposal.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/bothrops/qualification.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/bothrops/qualify.py",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/bothrops/repository-inventory.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/bothrops/source-qc.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/bothrops/sources.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/health-qualification.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/integration.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/README.md",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/audit.py",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/qualification.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/reference-context.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/sequence-audit.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/sources.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/test_audit.py",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/prior-package-receiving.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/bothrops-independent.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/bothrops-independent.md",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/integration.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/integration.md",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/morbakka-independent.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/morbakka-independent.md",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/prior-publication-receiving.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/t06-independent.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/t06-independent.md",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/v01-independent.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/v01-independent.md",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/source-clarification-drafts.md",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/source-index.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/t06/README.md",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/t06/acquisition.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/t06/prospective-protocol.md",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/t06/qualification.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/t06/qualify.py",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/t06/searches.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/t06/sources.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/v01/README.md",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/v01/execution.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/v01/linkage-protocol-amendment-1.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/v01/linkage-protocol.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/v01/qualification.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/v01/qualify.py",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/v01/source-recovery.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/v01/unit-mapping.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/verification-baseline.json"
+      ],
+      "all_57_equal_current_main": true
+    },
+    "original_seven_path_comparison": [
+      {
+        "path": ".github/workflows/native-method-qualification.yml",
+        "original_bytes": 49434,
+        "original_sha256": "7b69af5a645c4cba43cf25fac8d5d110b8d5b05a1d4fe4974b2199df87e7ac92",
+        "exact_original_bytes_preserved": false
+      },
+      {
+        "path": "conductor/tracks/t07-backend-qualification/plan.md",
+        "original_bytes": 61751,
+        "original_sha256": "3800ecbed5afbfce9110501f09fbbfb5012bc5ad1af2b4a6e6e5220cc1cd6bc7",
+        "exact_original_bytes_preserved": false
+      },
+      {
+        "path": "research/contracts/limma-named-v1.json",
+        "original_bytes": 207,
+        "original_sha256": "f2500e7f95025bfafb600dcfe8f8cdd585ef6b62068aca3571dcc81f310b3879",
+        "exact_original_bytes_preserved": true
+      },
+      {
+        "path": "research/qualification/limma-canonical-receiving-2026-12-10.json",
+        "original_bytes": 11369,
+        "original_sha256": "872cebfd7f2e1427fd95f2f2b24f4342a257f92c2991102bb476e1d9d4f3195c",
+        "exact_original_bytes_preserved": true
+      },
+      {
+        "path": "scripts/tests/blas_rounding_diagnostic.py",
+        "original_bytes": 15596,
+        "original_sha256": "2842c0560150e93cc7fb220b12ea8cd57b3d6eb879cdbbfcd6c178346740ec7b",
+        "exact_original_bytes_preserved": true
+      },
+      {
+        "path": "scripts/tests/blas_rounding_state.c",
+        "original_bytes": 2198,
+        "original_sha256": "eee64f4a0068136fd464668cb835df2b93b71fa316885721a86a385f2cf012cb",
+        "exact_original_bytes_preserved": true
+      },
+      {
+        "path": "scripts/tests/qualify_blas_rounding.R",
+        "original_bytes": 4846,
+        "original_sha256": "71e66900c3a692428c6acef92f24cc756ad30a363f297d046dc133f018827050",
+        "exact_original_bytes_preserved": true
+      }
+    ],
+    "plan_conflict_check": {
+      "current_main_prefix_bytes": 68986,
+      "current_main_prefix_sha256": "561480e88fec9db122f61d7a45cd7c630b8a62bd9147e9da88655d39a18a8a2f",
+      "exact_prefix_preserved": true,
+      "original_append_words_preserved": true,
+      "remaining_unmerged_paths": []
+    },
+    "whole_workflow_semantic_check": {
+      "parser": "PyYAML safe_load applied identically to both complete workflows",
+      "original_revision": "32f8d927ab91eeae7eec357f9f0e639be29adfa9",
+      "added_path_filters": [
+        "scripts/retain_limma_scale_exchange.py",
+        "scripts/tests/test_retain_limma_scale_exchange.py"
+      ],
+      "removed_retention_step": {
+        "job": "rust-named-scale",
+        "step": {
+          "name": "Retain complete synthetic exchange bytes for independent replay",
+          "if": "always()",
+          "shell": "bash",
+          "run": "python3 scripts/retain_limma_scale_exchange.py \\\n  --work \"$RUNNER_TEMP/limma-scale\" \\\n  --output \"$GITHUB_WORKSPACE/artifacts/rust-named-scale\" \\\n  --samples \"$N\" --source-revision \"$GITHUB_SHA\"\n"
+        }
+      },
+      "removed_upload_setting": {
+        "compression-level": 0
+      },
+      "complete_mappings_equal_after_removing_only_declared_delta": true,
+      "unchanged_original_oracle_and_comparator": [
+        "scripts/tests/qualify_rust_scale_oracle.R",
+        "scripts/qualify_limma.py"
+      ]
+    },
+    "registry_check": {
+      "added_packages": [
+        "WP-LIMMA-FOLLOWON-01"
+      ],
+      "removed_packages": [],
+      "changed_existing_packages": [
+        "WP-VENOMICS-EVIDENCE-04"
+      ],
+      "prior_changed_fields": [
+        "status",
+        "evidence",
+        "exclusions",
+        "pull_request"
+      ],
+      "prior_evidence_exact_prefix_preserved": true,
+      "follow_on_evidence_hashes_verified": 4,
+      "exact_writer_paths_disjoint": true,
+      "review_hash_cycle": false
+    },
+    "prior_receiving": {
+      "path": "research/qualification/pr188-follow-on-2026-12-12/prior-package-receiving.json",
+      "sha256": "bb0c5021e3ce24512c985ee8499bba39980902b306613bb38d6fd08718b17d83",
+      "exact_private_receipt_copy": true,
+      "receipt_authored_by_this_reviewer_before_current_review": true,
+      "receiving_main": "85c2ffd6813320e1e331358db0dfab1ea88cf8bb",
+      "source_change_count": 58,
+      "native_and_head_and_main_full_checks": 44,
+      "all_required_head_checks_success": true,
+      "main_assurance_success": true,
+      "existing_main_publisher_completed": true,
+      "new_source_release_selected": false
+    },
+    "separate_numerical_review": {
+      "path": "research/qualification/pr188-follow-on-2026-12-12/reviews/numerical-independent.json",
+      "sha256": "ea846c11589160a2e4daeadb475c56d2fc3e06f090c7d3b52cdbd9d5aba0a435",
+      "same_three_current_code_subjects_verified": true,
+      "retention_source_accepted": true,
+      "full_family_compatibility_accepted": false,
+      "latest_failure_counts": {
+        "n22": 761,
+        "n18": 20
+      },
+      "original_complete_output_tables_received": false
+    },
+    "observed_remote_pr": {
+      "url": "https://github.com/edithatogo/rare-venomics/pull/188",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head_sha": "32f8d927ab91eeae7eec357f9f0e639be29adfa9",
+      "head_branch": "qualification/t07-limma-canonical-receiving-20261210",
+      "base_branch": "main",
+      "stored_base_sha": "bd60dde635b0332a26b45f8c09d43689d4352f67",
+      "limitation": "Observation precedes the planned new candidate update."
+    }
+  },
+  "adversarial_findings": [
+    {
+      "challenge": "Source reconciliation could silently delete newer scientific history or rewrite older failed observations.",
+      "actual_observation": "All 57 prior changed paths match, the complete current plan is an exact prefix, and original append words survive.",
+      "disposition": "Falsified within the declared candidate source scope."
+    },
+    {
+      "challenge": "Retention language could hide changed numerical jobs, runtime selection, permissions or comparator semantics.",
+      "actual_observation": "The entire parsed workflow equals the original after only the finite declared retention delta; original comparator and oracle bytes match.",
+      "disposition": "No hidden semantic workflow difference found."
+    },
+    {
+      "challenge": "Successful source or diagnostic execution could be used to clear numerical acceptance or publish proposed producer pins.",
+      "actual_observation": "Both author claims and the actual separate review keep 761/20 failed and production/scientific admission false. Registry explicitly requires the draft hold.",
+      "disposition": "Acceptance remains held; successful future artifact retention alone cannot change it."
+    },
+    {
+      "challenge": "Registry closure could substitute anticipated execution or duplicate evidence for independent receiving.",
+      "actual_observation": "The predecessor receipt is copied exactly from actual prior receiving. Two predecessor acceptance/receiving entries intentionally refer to the same report; they are not counted as separate reviews.",
+      "disposition": "Closure is supported with an explicit independence limit."
+    }
+  ],
+  "strongest_alternative_explanation": "The proposed change can succeed operationally while every numerical compatibility failure persists. That outcome is consistent with this package: its substantive increment retains the full synthetic exchange for independent diagnosis, without establishing a numerical fix or admitting the draft producer pins.",
+  "attempted_falsification": [
+    {
+      "performed": true,
+      "method": "Compare actual candidate bytes to exact receiving-main Git objects for every predecessor changed path except the declared registry closure.",
+      "result": "57/57 equal."
+    },
+    {
+      "performed": true,
+      "method": "Compare original seven PR paths, merge ancestry, unmerged index state, current plan prefix and normalized original append.",
+      "result": "Five unchanged files; two documented integration exceptions; no unresolved index conflict."
+    },
+    {
+      "performed": true,
+      "method": "Parse entire original and current workflows and remove only the declared finite retention delta.",
+      "result": "Complete mapping equality; permissions, runtime/jobs and numerical semantics retained."
+    },
+    {
+      "performed": true,
+      "method": "Compare final registry package delta, writer path uniqueness, evidence bytes and numerical reviewer code pins.",
+      "result": "Only predecessor closure/new package; four evidence pins and three numerical reviewer code pins match; no review hash cycle."
+    },
+    {
+      "performed": false,
+      "method": "New full numerical execution and final current-candidate native/hosted/main receiving.",
+      "reason": "Outside this integration review; still required at the appropriate gated boundary."
+    }
+  ],
+  "decision_impact": "No required integration repair. Proceed with the existing draft-branch source update only through the unchanged exact-candidate gates. Preserve the original numerical and main-pin hold regardless of source review, artifact upload or diagnostic job success.",
+  "review_amendments": [
+    {
+      "recorded_at_utc": "2026-12-12T04:57:27.717017+00:00",
+      "scope": "Only the actual full-health comment-spacing finding, exact repair and five affected source/review/registry bindings. No original numerical or source tests repeated.",
+      "prior_review_private_directory": "follow-on-188-evidence/integration-review-lineage/pre-comment-spacing-repair/",
+      "prior_review_identities": {
+        "integration-independent.json": {
+          "bytes": 27368,
+          "sha256": "a8d982653d8cad5ee589fb25ac9899d146224886075d7244b70341820b81823a"
+        },
+        "integration-independent.md": {
+          "bytes": 5876,
+          "sha256": "bed85d449de398aec9034ac34d43b9cec9208f6dece87609e0eef960354663f8"
+        }
+      },
+      "actual_integrator_health_failure": {
+        "exit_code": 2,
+        "log_sha256": "cb5696612141aedd70362504a5413201523d45834c93ad9db6264cddf616373a",
+        "receipt_sha256": "2c6919e1111f2823ffb8c1ae847a4f96a3a64f9ce4f9babe234e130e76474c64",
+        "source": "research/qualification/pr188-follow-on-2026-12-12/artifact-retention-validation.json",
+        "observation": "Strict YAML lint reported three inherited single-space action-comment gaps at lines 760, 763 and 810. This is an integrator-executed health attempt, retained in the author report; no additional full-health execution is attributed to this reviewer."
+      },
+      "independent_repair_check": {
+        "changed_lines": [
+          760,
+          763,
+          810
+        ],
+        "change": "Exactly one additional space before each existing action-version comment.",
+        "reversing_only_these_three_spaces_reconstructs_original_workflow_sha256": true,
+        "complete_parsed_yaml_unchanged": true,
+        "helper_test_and_numerical_source_unchanged": true,
+        "unaffected_subject_hashes_rechecked": 11,
+        "affected_subjects": [
+          {
+            "path": ".github/workflows/native-method-qualification.yml",
+            "before": {
+              "bytes": 50008,
+              "sha256": "acb64937ebeff87eedaf18dc597535ce8a046814d1a2a16d919085234b097289"
+            },
+            "after": {
+              "bytes": 50011,
+              "sha256": "7adc934682bdb05d0b57ac80094675b8d1335dc235223e98b49a2f93f4319eb7"
+            }
+          },
+          {
+            "path": "research/qualification/pr188-follow-on-2026-12-12/artifact-retention-validation.json",
+            "before": {
+              "bytes": 8938,
+              "sha256": "dc5f6bde271711871ab3bf689621962a0704f8fa3495c7c55d898e0958fa9e58"
+            },
+            "after": {
+              "bytes": 11679,
+              "sha256": "347fb9ca8f594ae1cd58119f5184d7ca1f7cdf7d135b0200715fb32c7910923d"
+            }
+          },
+          {
+            "path": "research/qualification/pr188-follow-on-2026-12-12/reviews/numerical-independent.json",
+            "before": {
+              "bytes": 26498,
+              "sha256": "87e72d2d9ce929b68cca48d1d8333438c601884429b9d8abc130c0ff91888ee7"
+            },
+            "after": {
+              "bytes": 28436,
+              "sha256": "ea846c11589160a2e4daeadb475c56d2fc3e06f090c7d3b52cdbd9d5aba0a435"
+            }
+          },
+          {
+            "path": "research/qualification/pr188-follow-on-2026-12-12/reviews/numerical-independent.md",
+            "before": {
+              "bytes": 7098,
+              "sha256": "be41bb8281135827cdd6e225386dd1ae66e4f108c642fe60fe09f078f75b0b2c"
+            },
+            "after": {
+              "bytes": 8002,
+              "sha256": "d62cfef05f3364e31878ca1b710daadfd329406c7670cda11103e574bad3c071"
+            }
+          },
+          {
+            "path": "conductor/work-packages.json",
+            "before": {
+              "bytes": 102450,
+              "sha256": "b4fc37b99afa283b09271e03cda7a838a27080da765b44a23243a8fcaadd7506"
+            },
+            "after": {
+              "bytes": 102450,
+              "sha256": "fde3d7f491f92e3012def0abd0d9bff80c1e18cef2e78005b04981216d2cc9eb"
+            }
+          }
+        ],
+        "separate_numerical_review_amendment_received": true,
+        "all_four_final_registry_evidence_pins_verified": true
+      },
+      "targeted_author_check": {
+        "command": "yamllint --strict with existing central rules on the repaired workflow",
+        "exit_code": 0,
+        "attribution": "Observed retained author-validation result, not a newly executed reviewer full-health run."
+      },
+      "full_health_native_and_hosted_retry": "Pending integrator execution on the complete final staged candidate.",
+      "decision_unchanged": "Integration source accepted for gated existing-draft update. Numerical compatibility, main pins, merge and scientific admission remain held."
+    }
+  ]
+}

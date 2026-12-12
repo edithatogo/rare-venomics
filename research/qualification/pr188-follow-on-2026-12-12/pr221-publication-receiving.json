@@ -1,0 +1,702 @@
+{
+  "schema_version": 1,
+  "record_type": "public_source_and_immutable_publication_receiving",
+  "recorded_at_utc": "2026-12-12T07:17:32Z",
+  "reporting_date": "2026-12-12",
+  "reporting_timezone": "Australia/Brisbane",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 221,
+  "work_package": "WP-EVIDENCE-PUBLICATION-05",
+  "reviewer": {
+    "role": "verification_setup receiving reviewer",
+    "disclosed_prior_roles": [
+      "Author of the synthetic publication helper, its focused tests and the synthetic replay release.",
+      "Author of the prior PR188 numerical review and complete-family receiving code.",
+      "Author of the Morbakka source qualification and reviewer of V01 and Bothrops source qualification.",
+      "Author of the separate repository-standards PR393 parser corrections."
+    ],
+    "independence_boundary": "This is a separately executed verification of actual provider artifacts, public immutable bytes and source identities, independent of integrator assertions. It is not an independent code review of this reviewer's own implementation. The other reviewers' source and public-selection reviews remain bound to the accepted source."
+  },
+  "decision": {
+    "source_and_preservation_publication_accepted": true,
+    "publication_work_package_receiving_complete": true,
+    "blocking_receiving_discrepancies": [],
+    "scope": "The two exact preservation releases are received. This receipt permits recording WP-EVIDENCE-PUBLICATION-05 as received; it does not accept the held PR188 numerical criterion or activate a scientific consumer.",
+    "scientific_admission": false,
+    "production_accepted": false,
+    "numerical_compatibility_accepted": false,
+    "pr188_draft_hold_released": false,
+    "consumer_activation": false
+  },
+  "accepted_source": {
+    "source_revision": "cfaf051b482ec33a141e38f62b9d361dea752768",
+    "source_url": "https://github.com/edithatogo/rare-venomics/commit/cfaf051b482ec33a141e38f62b9d361dea752768",
+    "tree": "50b24c1a480287d015f5409a6866777b725f4018",
+    "parents": [
+      "85c2ffd6813320e1e331358db0dfab1ea88cf8bb",
+      "23f9a71b63e51d5ef4098bc7146cfdd19031f4a4"
+    ],
+    "published_branch_revision": "23f9a71b63e51d5ef4098bc7146cfdd19031f4a4",
+    "native_commit": "aa84e5146717de97bc546a6cd291281e9ae968c0",
+    "all_received_trees_equal": true,
+    "source_fingerprint": "146732cd8b98ba5ece4dac47290542b9c2ccff4a16fec9d94fd6c2104538f76b",
+    "source_files_hashed": 1619,
+    "fingerprint_algorithm": "Existing Path-sorted verifier source_files/source_hash contract",
+    "publisher_sha256": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+    "provenance_repository_alias": "https://github.com/edithatogo/rare-omics-atlas",
+    "alias_handling": "The historical repository alias recorded by the accepted publisher is preserved. Actual source revision and tree were verified in edithatogo/rare-venomics."
+  },
+  "native_and_hosted_qualification": {
+    "installed_native_hook": {
+      "commit": "aa84e5146717de97bc546a6cd291281e9ae968c0",
+      "tree": "50b24c1a480287d015f5409a6866777b725f4018",
+      "checks": 44,
+      "hook_log_sha256": "428d6caed394c50487858ef902a5545f555e380575147a2a03ed4ee4426a9990",
+      "receipt_sha256": "22abcf5214fc5b29aebdcd8de14b20f9f39f57e8d7432b9d45632c25ff85dca8",
+      "precommit_receipt_source_revision": "85c2ffd6813320e1e331358db0dfab1ea88cf8bb",
+      "staged_snapshot_fingerprint_matches_received_tree": true
+    },
+    "native_precommit_revision_explanation": "The actual precommit receipt names its base revision because the candidate commit did not yet exist. Its full staged-snapshot fingerprint matches the received tree; it is not represented as a receipt produced after that commit.",
+    "premerge_hosted_native_hook": {
+      "base": "85c2ffd6813320e1e331358db0dfab1ea88cf8bb",
+      "candidate": "6675612877496ba2cc3076c1e481d1790ee23bb8",
+      "tree": "50b24c1a480287d015f5409a6866777b725f4018",
+      "replay_commit": "8fefc4da2df5a089e3f756cb101b35c93d9451be",
+      "hook_passed": true
+    },
+    "main_strict": {
+      "run_id": 48944045094,
+      "job_id": 150535549577,
+      "source_revision": "cfaf051b482ec33a141e38f62b9d361dea752768",
+      "source_fingerprint": "146732cd8b98ba5ece4dac47290542b9c2ccff4a16fec9d94fd6c2104538f76b",
+      "status": "passed",
+      "checks": 44,
+      "passed": 44,
+      "failed": 0,
+      "all_check_exit_codes_zero": true,
+      "actual_check_logs_received_and_verified": 44,
+      "receipt_sha256": "0d4510adac929a3b1b8eecae604973c3ba159b757e283e85b8c86f0458954950",
+      "dirty_paths": [],
+      "official_owner_device_accepted": false,
+      "push_native_replay": "Skipped by workflow design; the actual premerge installed-hook replay for this exact tree is retained above."
+    },
+    "main_assurance": {
+      "run_id": 48944045424,
+      "source_revision": "cfaf051b482ec33a141e38f62b9d361dea752768",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 150535550341,
+          "name": "Release inventory and Grype qualification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150535550490,
+          "name": "CodeQL qualification (actions)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150535550522,
+          "name": "Python SAST qualification / OpenGrep SAST (Python)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150535550524,
+          "name": "CodeQL qualification (python)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150535550569,
+          "name": "CodeQL qualification (rust)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150535550576,
+          "name": "Universal repository health qualification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150535550598,
+          "name": "Workflow security qualification",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "other_observed_main_jobs": [
+      {
+        "run_id": 48944045094,
+        "job_id": 150535549207,
+        "name": "privacy-and-secrets",
+        "conclusion": "success"
+      },
+      {
+        "run_id": 48944045128,
+        "job_id": 150535549272,
+        "name": "FAIR software metadata (advisory)",
+        "conclusion": "success"
+      },
+      {
+        "run_id": 48944045113,
+        "job_id": 150535549274,
+        "name": "Scorecard analysis",
+        "conclusion": "success"
+      }
+    ],
+    "workflow_job_success_is_not_scientific_admission": true,
+    "dependency_review_on_push": "Skipped by workflow event conditions; not counted as a passed execution."
+  },
+  "trusted_publication": {
+    "run_id": 48944045133,
+    "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48944045133",
+    "pipeline_job_id": 150537426799,
+    "strict_gate_job_id": 150535549400,
+    "source_revision": "cfaf051b482ec33a141e38f62b9d361dea752768",
+    "status": "completed",
+    "conclusion": "success",
+    "destination": "hf://datasets/edithatogo/rare-omics-atlas",
+    "received_provider_artifacts": [
+      {
+        "role": "strict",
+        "run_id": 48944045094,
+        "artifact_id": 16604471813,
+        "artifact_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48944045094/artifacts/16604471813",
+        "bytes": 307348,
+        "sha256": "744b2a79e22ef19b2037728b1fe28b043ebd7e567280b6c1261cc67f7599e370",
+        "archive_members": 62,
+        "all_crcs_verified": true,
+        "unsafe_members": false
+      },
+      {
+        "role": "publisher",
+        "run_id": 48944045133,
+        "artifact_id": 16603998120,
+        "artifact_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48944045133/artifacts/16603998120",
+        "bytes": 137773,
+        "sha256": "87a1589ebe54e0a2a024d307e7122278ceb87a9433d6fb4b4702359f67841d78",
+        "archive_members": 27,
+        "all_crcs_verified": true,
+        "unsafe_members": false
+      },
+      {
+        "role": "premerge_strict",
+        "run_id": 48943249548,
+        "artifact_id": 16604305540,
+        "artifact_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48943249548/artifacts/16604305540",
+        "bytes": 310085,
+        "sha256": "34f24280b4f70eb34f2458f4632e8d3c3a6a2dd14a6384e2810704c186dfa3e1",
+        "archive_members": 64,
+        "all_crcs_verified": true,
+        "unsafe_members": false
+      }
+    ],
+    "publication_receipt_members": [
+      {
+        "artifact_member": "receipts/input-publication.json",
+        "bytes": 90372,
+        "sha256": "c0a2be37b3d80cd29f6ceb8e869e7ddb27bcf01743920a2e72a09225cb27c53b"
+      },
+      {
+        "artifact_member": "receipts/inventory.json",
+        "bytes": 546432,
+        "sha256": "3847fa9530ec7057fcfad112e3f02f65e3889bfb0231f706b8d86333083855de"
+      },
+      {
+        "artifact_member": "receipts/limma-replay-publication.json",
+        "bytes": 13876,
+        "sha256": "4dfd461da646f59145fa7566ce6b78623fe6d1093afbdf4fc999f5d711dcbeee"
+      },
+      {
+        "artifact_member": "receipts/output-publication.json",
+        "bytes": 10182,
+        "sha256": "8d211805548b7dea9185fd07af98acd80687e9921308a674b7cf2573df029fcc"
+      },
+      {
+        "artifact_member": "output/receipt.json",
+        "bytes": 322,
+        "sha256": "ebf63b3eee7ef82b23d742a6de03a0efeb5a3c71270762d3be0bc81a517200d5"
+      },
+      {
+        "artifact_member": "output/result.json",
+        "bytes": 139257,
+        "sha256": "784aa60aac1559ef52f18e1ac240dd025e55a67f44728e4ca9f3f4be3e280e7b"
+      }
+    ],
+    "selected_release_count": 2,
+    "releases": [
+      {
+        "release_id": "2026-12-12-venomics-evidence-resolution",
+        "status": "received_verified",
+        "hub_revision": "ba40428d3c4d8c65b9c8326c01758085e4ca04c6",
+        "hub_parent_revision": "47b25ae5f190950aba6da1a5fbddf098101bb1a0",
+        "commit_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/commit/ba40428d3c4d8c65b9c8326c01758085e4ca04c6",
+        "immutable_root_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/tree/ba40428d3c4d8c65b9c8326c01758085e4ca04c6/releases/2026-12-12-venomics-evidence-resolution",
+        "manifest_sha256": "770043d6684543a98a317574279b6bc80af7a123354b68e68319c6bffe6f6796",
+        "provenance_sha256": "53a8a818c5c7264904001906501228e571410df6ac2cf993bb39d4ca8aed476d",
+        "declared_objects": 48,
+        "generated_manifest_and_provenance_objects": 2,
+        "verified_objects": 50,
+        "verified_bytes": 718423,
+        "selected_git_source_objects_verified": 48,
+        "selected_payload_bytes": 670457,
+        "publisher_receipt_status": "published_verified",
+        "source_revision": "cfaf051b482ec33a141e38f62b9d361dea752768",
+        "scientific_admission": false,
+        "production_accepted": false,
+        "consumer_activation": false,
+        "object_path_prefix": "releases/2026-12-12-venomics-evidence-resolution/",
+        "objects": [
+          {
+            "path": "NOTICE.md",
+            "bytes": 5475,
+            "sha256": "5b51f0e5ab5fbd2377a0a7580a0cc9905418bf94b4c1b067b2f21aa895274077"
+          },
+          {
+            "path": "dataset-card.md",
+            "bytes": 4632,
+            "sha256": "1d2d6b4864d512a1a688d0ea8ddb03841d83d4efbf1337298b62fb5f18628b4d"
+          },
+          {
+            "path": "manifest.json",
+            "bytes": 35761,
+            "sha256": "770043d6684543a98a317574279b6bc80af7a123354b68e68319c6bffe6f6796"
+          },
+          {
+            "path": "packaging.json",
+            "bytes": 5561,
+            "sha256": "c01a5a8284cfaf92eec2eabae02832a43481ac96556a0f5eb491b40c0bec2313"
+          },
+          {
+            "path": "provenance.json",
+            "bytes": 12205,
+            "sha256": "53a8a818c5c7264904001906501228e571410df6ac2cf993bb39d4ca8aed476d"
+          },
+          {
+            "path": "qualification/README.md",
+            "bytes": 7549,
+            "sha256": "b23a237d568bd21a5fd58be7f341b7b72041f378eca4ad886d2dfe5c1ae150c0"
+          },
+          {
+            "path": "qualification/bothrops/README.md",
+            "bytes": 8937,
+            "sha256": "7dff849a951f12f0bc8c0a12c7f6c5f494032d4b9253723c1976feec942ee712"
+          },
+          {
+            "path": "qualification/bothrops/acquisition-attempts.json",
+            "bytes": 16272,
+            "sha256": "8e1e5614e92349a1c91846a6a326c3758cd2142c0cb6d6d3dd433cb23adf5499"
+          },
+          {
+            "path": "qualification/bothrops/author-validation.json",
+            "bytes": 2680,
+            "sha256": "a385ac0081cc168ebb1cdaf9ef1fe3dbf1df8b420cdb0a5bd0a5ff97d4705a80"
+          },
+          {
+            "path": "qualification/bothrops/biological-units.json",
+            "bytes": 6049,
+            "sha256": "8d0b79d38b75e414211ab17b2ddf4534b6d98690d9e9f97531ae2518794a56ab"
+          },
+          {
+            "path": "qualification/bothrops/literature-search.json",
+            "bytes": 33759,
+            "sha256": "780438eb7ec9c045ab66d5aac362a8adb25c24c86a22bdea02671b95d1065ce7"
+          },
+          {
+            "path": "qualification/bothrops/n0-n1-proposal.json",
+            "bytes": 7184,
+            "sha256": "f26bb1a6d8e884e1efd1de865dc16049411d8f2d5273278abb24dbde7ea7c3d9"
+          },
+          {
+            "path": "qualification/bothrops/qualification.json",
+            "bytes": 5052,
+            "sha256": "092cc72ab757bc23678f13a596493f0a2e2e0f8b3f5eddb0bc29b1e5fe474b62"
+          },
+          {
+            "path": "qualification/bothrops/repository-inventory.json",
+            "bytes": 1768,
+            "sha256": "94ccd8c6517ee767457a5e43a15245dc4344661dcc6499a16ef8462bea7fcb87"
+          },
+          {
+            "path": "qualification/bothrops/source-qc.json",
+            "bytes": 10492,
+            "sha256": "b673061c25bc48a45d01439fe0b13eccd54ca3141c4c28a5cb2b92d0a319192b"
+          },
+          {
+            "path": "qualification/bothrops/sources.json",
+            "bytes": 8152,
+            "sha256": "e5b1f7fcf87c87500d4e9ff0a18f25c8a2492b478d3f7e45241a42e27c0b6fbe"
+          },
+          {
+            "path": "qualification/health-qualification.json",
+            "bytes": 5867,
+            "sha256": "1600b0f2ac21b6f05a82ea7947d6721877441375066202daaa89c6788badea7a"
+          },
+          {
+            "path": "qualification/integration.json",
+            "bytes": 7230,
+            "sha256": "fd091a5ebb3b3ffafffcfe31f8354154ecec4d81e2a8a304942b2a365bd5bde4"
+          },
+          {
+            "path": "qualification/morbakka/README.md",
+            "bytes": 8937,
+            "sha256": "82298a444a998dc69b3ed27fa6455edbed8cb3d52e6c1f88dd88cde4ca4cf368"
+          },
+          {
+            "path": "qualification/morbakka/qualification.json",
+            "bytes": 11510,
+            "sha256": "f87106a19cc6f5f6d10e48e61442d3027a844d80a728275d8e88c948d2aa6780"
+          },
+          {
+            "path": "qualification/morbakka/reference-context.json",
+            "bytes": 12942,
+            "sha256": "7677cbf8c86f9f720a33942bb80160227d3e61e0501b4ac8fcc5b95ce68f1213"
+          },
+          {
+            "path": "qualification/morbakka/sequence-audit.json",
+            "bytes": 29044,
+            "sha256": "7d0845b6f2743e9304646275fea170fff7088ee73f9bc707052f103e3f9cdd31"
+          },
+          {
+            "path": "qualification/morbakka/sources.json",
+            "bytes": 17165,
+            "sha256": "836e542e133e830208bca82d359353151983c7b44d69eff1e17f38a998ef3c17"
+          },
+          {
+            "path": "qualification/prior-package-receiving.json",
+            "bytes": 31076,
+            "sha256": "48ac2a4a130970f7712d5d1158af468131e721ea111e68d191bd417c68d41c6a"
+          },
+          {
+            "path": "qualification/reviews/bothrops-independent.json",
+            "bytes": 31727,
+            "sha256": "2b441d440ac4f88450ccfa95c3242edcc898435530c78d33c1c8c3883a0cb133"
+          },
+          {
+            "path": "qualification/reviews/bothrops-independent.md",
+            "bytes": 9481,
+            "sha256": "c140a6dde8cf4efc224dca1d7af1d73176e4ad6e7000b919918ab31c2a8e4010"
+          },
+          {
+            "path": "qualification/reviews/integration.json",
+            "bytes": 69487,
+            "sha256": "f8276c704fe383bca5a0c99e3460a7ad2636ca179e44bf73f5d60d2f4c6cd4ec"
+          },
+          {
+            "path": "qualification/reviews/integration.md",
+            "bytes": 8923,
+            "sha256": "29d3de2e44f592d39d2cd72d9076ae71452238c561f1afb79916b3291f297d72"
+          },
+          {
+            "path": "qualification/reviews/morbakka-independent.json",
+            "bytes": 23113,
+            "sha256": "0d40127ad17004573cfb60044d41840257364ab66abef16e79cfdc0be98d2f13"
+          },
+          {
+            "path": "qualification/reviews/morbakka-independent.md",
+            "bytes": 5146,
+            "sha256": "b7dac9783f59f2e7a10906a9bd393dec2df5f804128ea381000432488399c41a"
+          },
+          {
+            "path": "qualification/reviews/prior-publication-receiving.json",
+            "bytes": 7591,
+            "sha256": "4d943dcb6b5f1ed267449c24274eafdd10f8dbbcddcf40c271e2e957a2b5c65e"
+          },
+          {
+            "path": "qualification/reviews/t06-independent.json",
+            "bytes": 43868,
+            "sha256": "7aae2f207e9121ba4afcba4849baa08adf57f0e7be059d5ea11423131e4cc955"
+          },
+          {
+            "path": "qualification/reviews/t06-independent.md",
+            "bytes": 9078,
+            "sha256": "c003efa212d625670c75686809d6f6d59b1474727e863cbac40d9497d6523530"
+          },
+          {
+            "path": "qualification/reviews/v01-independent.json",
+            "bytes": 27400,
+            "sha256": "9202589edd6fb41ee399fc08ff7f8ce67d12b79d0c5a62f7c7ea8723c8219f16"
+          },
+          {
+            "path": "qualification/reviews/v01-independent.md",
+            "bytes": 7687,
+            "sha256": "0dfad9a6fd3b83207c4e538c7c494db55e217173dcdc08fe6eb8ab4b0300993c"
+          },
+          {
+            "path": "qualification/source-index.json",
+            "bytes": 11551,
+            "sha256": "81c5ee3a57513e878454452643769a4c0ce0083f171f93ec4668957d504b4451"
+          },
+          {
+            "path": "qualification/t06/README.md",
+            "bytes": 10281,
+            "sha256": "c19770ad96f09f59db3650d7048b27a0afe5b5a0ea049a61d609723ee2d3029d"
+          },
+          {
+            "path": "qualification/t06/acquisition.json",
+            "bytes": 16101,
+            "sha256": "2d0731e897a995b44db7564af4b6ae0e00486d4ada5f01482f2c60c20a1fb669"
+          },
+          {
+            "path": "qualification/t06/prospective-protocol.md",
+            "bytes": 10169,
+            "sha256": "34e0423b0dd492ac418f40b7ef86ec8562e28c37fd70989530902d29be5b4923"
+          },
+          {
+            "path": "qualification/t06/qualification.json",
+            "bytes": 21165,
+            "sha256": "13cd8032383e31599c50c937560805b6d4b0f8203fae5141e2ae861e83e1487b"
+          },
+          {
+            "path": "qualification/t06/searches.json",
+            "bytes": 38207,
+            "sha256": "dde8e6097c779cbb503098541943d79db9bcef7917de971e8dcb5652cde552ef"
+          },
+          {
+            "path": "qualification/t06/sources.json",
+            "bytes": 9963,
+            "sha256": "c33c2fc8387656a3af5eadb3d59a08808803c8a105d14fe5fd4f3eb873dbd5b6"
+          },
+          {
+            "path": "qualification/v01/README.md",
+            "bytes": 5297,
+            "sha256": "31324ec29eaf2c7791ade7d32ca55767565934dee6979c51f8c59aa29e8cc214"
+          },
+          {
+            "path": "qualification/v01/execution.json",
+            "bytes": 3577,
+            "sha256": "1cbad94e197f6f2c39fe2864a50ad43e4deb546c5d3438d4c4e899f997d78ffb"
+          },
+          {
+            "path": "qualification/v01/linkage-protocol-amendment-1.json",
+            "bytes": 4429,
+            "sha256": "19a9f0da6463c2313156ff46309a2ae3a8a9323a1e91d4c5d510d90c2c8b7a51"
+          },
+          {
+            "path": "qualification/v01/linkage-protocol.json",
+            "bytes": 3410,
+            "sha256": "8bab9dfa1cef99f5100dcb921c3c5c5c0d736f15b5f72ef7cc1338b1c8a601f2"
+          },
+          {
+            "path": "qualification/v01/qualification.json",
+            "bytes": 12054,
+            "sha256": "ce73a5d6466592772da21cd014b6320d8befae6746e15824992927949b97363a"
+          },
+          {
+            "path": "qualification/v01/source-recovery.json",
+            "bytes": 11966,
+            "sha256": "2081907292d71d10ae943e7f8e837681582eb5a87873fbb5a63a718c473f0c7c"
+          },
+          {
+            "path": "qualification/v01/unit-mapping.json",
+            "bytes": 1730,
+            "sha256": "ea1c3e436abddbd7f3e49c04ff9fa14f101032ba0153ad1ead8c853c85d4960f"
+          },
+          {
+            "path": "qualification/verification-baseline.json",
+            "bytes": 19723,
+            "sha256": "399da9b0a7c418efa1bef06d87934b8ff04ba18331eb7998677c0e0d42d5ebb0"
+          }
+        ]
+      },
+      {
+        "release_id": "2026-12-12-limma-replay-evidence",
+        "status": "received_verified",
+        "hub_revision": "10ae5549d9e6c2b279ff159e308908b351aaf5b5",
+        "hub_parent_revision": "3d8432b652c52a1f308719fa3219729ec11e5544",
+        "commit_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/commit/10ae5549d9e6c2b279ff159e308908b351aaf5b5",
+        "immutable_root_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/tree/10ae5549d9e6c2b279ff159e308908b351aaf5b5/releases/2026-12-12-limma-replay-evidence",
+        "manifest_sha256": "94905dd3936e18739e59d9a867cb5bdfd62e3fb7099569ed7a780bbfd9c00614",
+        "provenance_sha256": "74eca208f33bd966c5ef0e814c599180d88d4d980234e01611169226950b10db",
+        "declared_objects": 14,
+        "generated_manifest_and_provenance_objects": 2,
+        "verified_objects": 16,
+        "verified_bytes": 177819287,
+        "selected_git_source_objects_verified": 8,
+        "selected_payload_bytes": 177796060,
+        "publisher_receipt_status": "published_verified",
+        "source_revision": "cfaf051b482ec33a141e38f62b9d361dea752768",
+        "scientific_admission": false,
+        "production_accepted": false,
+        "consumer_activation": false,
+        "object_path_prefix": "releases/2026-12-12-limma-replay-evidence/",
+        "objects": [
+          {
+            "path": "NOTICE.md",
+            "bytes": 4060,
+            "sha256": "41faf31520f6403111a1d49b5459d03e00b137d62de671c6cb9e6096605d3df4"
+          },
+          {
+            "path": "README.md",
+            "bytes": 6395,
+            "sha256": "b7dd1618b667aa72293d9e2c69cd15901513e91c2e72bacdd70069ece5b05614"
+          },
+          {
+            "path": "artifacts/historical-blas18.zip",
+            "bytes": 17599,
+            "sha256": "ebe028699f80171c3e9491f1b6a7e604c27a2d4ea617a6799c2d7cbc9ca2ba10"
+          },
+          {
+            "path": "artifacts/historical-blas22.zip",
+            "bytes": 124474,
+            "sha256": "feacb56ced2fa7b0021b04c721dd2f658dbefe3be2ad8d2c067af9abcfe81d4b"
+          },
+          {
+            "path": "artifacts/historical-scale18.zip",
+            "bytes": 5214,
+            "sha256": "8472622024fa00c38c66a6de0100879309a8e402d1cc6261a166a66bef432371"
+          },
+          {
+            "path": "artifacts/historical-scale22.zip",
+            "bytes": 30038,
+            "sha256": "1142da42285f1a84955e292856efc9b7f32d5cedd3889b7cdb0a521bd1451f8f"
+          },
+          {
+            "path": "artifacts/scale18.zip",
+            "bytes": 86995794,
+            "sha256": "24453878bf495ad10bc3d9aea649f1a0094679742b33ba617f1965503169ea02"
+          },
+          {
+            "path": "artifacts/scale22.zip",
+            "bytes": 90531620,
+            "sha256": "0df9bd51bea95c750e7fafcb5cddc30feabbf731d40d7a4794d881f5cdd51490"
+          },
+          {
+            "path": "manifest.json",
+            "bytes": 19244,
+            "sha256": "94905dd3936e18739e59d9a867cb5bdfd62e3fb7099569ed7a780bbfd9c00614"
+          },
+          {
+            "path": "provenance.json",
+            "bytes": 3983,
+            "sha256": "74eca208f33bd966c5ef0e814c599180d88d4d980234e01611169226950b10db"
+          },
+          {
+            "path": "receiving-summary.json",
+            "bytes": 33720,
+            "sha256": "f3ac1828e06cb01904ecafa37b0f74350b1b1a06f5656bea23b66dea026547d0"
+          },
+          {
+            "path": "results/n18-all-field-dispositions.bin.gz",
+            "bytes": 696,
+            "sha256": "e3e26ef9c4811f16133cd5ce1786a3dc53d6ce184895a9c12ff1d42581ae7213"
+          },
+          {
+            "path": "results/n18-all-field-failures.csv.gz",
+            "bytes": 727,
+            "sha256": "f0aa172fa38555454f40860b024c75982b93afaf82a5b43ffd3af9196c61374c"
+          },
+          {
+            "path": "results/n22-all-field-dispositions.bin.gz",
+            "bytes": 920,
+            "sha256": "390ebc3825325338c891d043604f698cc296cb4651ca714e398d8f4254d87520"
+          },
+          {
+            "path": "results/n22-all-field-failures.csv.gz",
+            "bytes": 30171,
+            "sha256": "c96e1a5b6cfffeae6e2aaf6d48616132769dd8565fe5933d8c0e3cb1cee68bf4"
+          },
+          {
+            "path": "source-acceptance.json",
+            "bytes": 14632,
+            "sha256": "49a727a7b50bd68e2555ed9ec785c9efab620c75a304f0a4a763f6f165224e01"
+          }
+        ]
+      }
+    ]
+  },
+  "full_public_readback": {
+    "verified_objects": 66,
+    "failed_objects": 0,
+    "total_streamed_bytes": 178537710,
+    "elapsed_seconds": 127.841,
+    "source_manifest_and_ci_receipt_hashes_match": true,
+    "complete_provider_trees_have_no_additional_or_missing_release_objects": true,
+    "selected_git_source_objects_verified": 56,
+    "original_provider_zip_objects_verified": 6,
+    "original_zip_crc_and_member_safety_verified": true,
+    "method": "Resolve each observed exact-revision Hub blob URL to its exact-revision HTTPS resolve URL, stream the full object with no authentication, verify size and SHA-256, and verify Git blob identity for non-LFS objects. Match declared payloads to actual accepted Git bytes or the six retained original provider ZIPs. Existing retained ZIPs supply CRC checks; no duplicated full downloads are retained.",
+    "bounds": {
+      "concurrency": 4,
+      "buffer_bytes": 1048576,
+      "per_object_seconds": 180,
+      "socket_timeout_seconds": 25,
+      "maximum_object_bytes": 104857600,
+      "maximum_total_declared_bytes": 200000000,
+      "automatic_retries": 0
+    },
+    "authentication_used": false,
+    "new_full_payload_copies_retained": false,
+    "signed_redirect_urls_retained": false,
+    "raw_report": {
+      "bytes": 47469,
+      "sha256": "5c72940fe439500056ddcb7a44b928efbd4badfa899aaf6f94c79750204a3911"
+    },
+    "source_and_ci_verification_report": {
+      "bytes": 48146,
+      "sha256": "0804a69427d6307c9e213a689392a3239dbeac34de6d3cc8351e1d49755d477f"
+    },
+    "receiver_source": {
+      "bytes": 9596,
+      "sha256": "81c3f421d080a948fb2fb4062913f154227d55d0ba24b8ebf0a2b9474a5f3f75"
+    },
+    "source_and_ci_verifier": {
+      "bytes": 10177,
+      "sha256": "33e4f94e5c1babe10e7974240551f22daf5150188cba89c729314c8efaeec029"
+    },
+    "initial_preflight_observation": {
+      "exit_code": 1,
+      "http_requests_performed": 0,
+      "cause": "The connector-saved parsed JSON views have an extra trailing newline; semantic equality holds but those saved files are not raw object-byte receipts.",
+      "repair": "Use Git and CI raw manifest/provenance identities as byte authorities, compare connector views semantically, and independently download every actual immutable object. Do not strip or rewrite any source or published bytes.",
+      "retained_observation_sha256": "e1c130f09ed5871418fcfedd421157577333e45fb4229fcb9be9e12992e52035",
+      "publication_failure_inferred": false
+    }
+  },
+  "preserved_numerical_hold": {
+    "pull_request": 188,
+    "measured_branch_revision": "7e936062d68ea519d38e05f86b78418335260c60",
+    "measured_checkout_revision": "2c36b661e39cf8685e32af026e79bb1958b8f32e",
+    "measurement_run_id": 48934076361,
+    "original_historical_measurement_run_id": 48366741842,
+    "comparator_sha256": "66f827035684b7ab665ad7f02cb82467820994e7d350867d57a851feaf7de765",
+    "features_per_family": 408966,
+    "fields_per_family": 12,
+    "complete_comparison_observations": 9815184,
+    "n22_t_failures": 761,
+    "n18_t_failures": 20,
+    "other_fields_failed": 0,
+    "all_existing_tolerances_met": false,
+    "historical_and_revised_artifacts_retained": true,
+    "complete_original_failure_pairs_and_disposition_bitmaps_retained": true,
+    "interpretation": "Publication preserves the original unsuccessful comparison and complete synthetic inputs/outputs. It changes no tolerance, zero handling, producer pin or production admission. No new numerical model or biological analysis was executed by this receiving task."
+  },
+  "wider_registered_pipeline": {
+    "registered_cells": 166,
+    "counts": {
+      "failed": 0,
+      "held": 164,
+      "passed": 2
+    },
+    "execution_status": "partial",
+    "scientific_admission": false,
+    "result_publication_status": "published_verified",
+    "result_publication_outcome": "complete",
+    "result_publication_completion_eligible": true,
+    "interpretation": "The registered pipeline remains partial: two existing engineering cells passed, 164 cells remain held and none failed execution. Complete publication describes preservation of its declared output bundle, not completion of 166 scientific analyses. The two newly received releases activate no new biological consumer."
+  },
+  "actions_performed": {
+    "read_only_source_and_provider_verification": true,
+    "tracked_source_edits": false,
+    "remote_mutations": false,
+    "new_numerical_fits": false,
+    "new_runtime_or_provider_activation": false
+  }
+}

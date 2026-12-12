@@ -1120,3 +1120,67 @@ nonempty full-scale transfer, actual effects or final N2. Existing closures,
 original N1 and every earlier completed or failed attempt remain preserved.
 
 [streaming-runtime]: ../../../research/qualification/t07-streaming-m-reader-2026-12-10/README.md
+
+## 10 December — canonical limma correction and both receiving pins
+
+The [bounded receiving
+record](../../../research/qualification/limma-canonical-receiving-2026-12-10.json)
+records accepted producer `11c603d61bf3ee581f8c0dffd83d0fec4ff3088a` on the
+same tree as the independently reviewed native and PR hooks. Its three
+source-based arithmetic corrections preserve the original reference, fixtures
+and tolerances. The fresh isolated canonical R comparison now passes all 4752
+numeric comparisons across both complete 198-row families; the original 41/110
+failed-row evidence remains unchanged. Actual receiving-main Strict passes all
+29 checks and reproduces the same native bytes. The separate full privacy
+receipt retains its advisory findings and unchanged excluded gitlink; the clean
+changed-range scan does not replace it.
+
+Advance both existing Atlas producer routes together: the named-v1 contract pin
+and the full-sized Rust workflow checkout/receipt. The focused actual receiver
+passed its three existing complete/missing/scale exchanges, 6912 field
+comparisons, under Python 3.15.2 and Rust 1.95.0. The initial Python
+isolation/import invocation failure is retained separately; the ordinary
+documented invocation passed without a source change. This candidate reuses the
+T07 exchange and its independent oracle. No new numerical consumer is required
+for V01/V02.
+
+Atlas acceptance still requires the exact current-base ordinary hook, complete
+Strict and provider/privacy checks, independent review, and both existing
+n22/n18 408966-feature comparisons with unchanged limma 3.66.0 reference recipe
+and thresholds. Read the actual complete numerical receipts: a successful
+workflow or `comparison_observed` status alone is insufficient. Preserve the
+historical 762/18 relative-t failures and any fresh failures; do not infer
+their resolution from the smaller limma 3.68.5 canonical result or change the
+previously qualified consumer pin if receiving fails. The changed historical
+n18 reference digest remains explicit.
+
+Canonical agreement does not claim exact-rational sign fidelity: the nonzero
+sign disagreements remain 1/13. Existing f64 mean and unblocked inverse
+behavior does not establish arbitrary extended-precision or blocked-LAPACK
+equivalence. This is a bounded technical receiving candidate, with parent T07
+and T01/T02 scientific milestones open. Actual private selected-cohort
+QC/adjudication, exclusions, post-QC design, production named-M ingestion and
+final N1 retain their existing order and gates.
+
+## 12 December — current-base integration and retained numerical hold
+
+The canonical correction entry above records the original receiving candidate.
+PR188 remains draft and unmerged. Its latest actual complete comparison retains
+761 n22 and 20 n18 relative-t failures; the other eleven fields pass. Both
+families contain 408,966 features and 4,907,592 field comparisons. Exact-zero
+contrasts explain a rounding sensitivity without satisfying the original
+relative-only criterion. Earlier failed attempts and reference identities remain
+unchanged.
+
+The current-base integration preserves all previously received private/native
+scientific history in this plan. The isolated source merge resolves the single
+append conflict; source integration alone supplies no producer-pin, numerical,
+scientific or production acceptance. Both producer dependencies are already
+merged and the existing PR targets main, so no stack retarget is required.
+
+Actual diagnostic execution and numerical acceptance remain separate. A new
+canonical full-family challenge, if independently specified and reviewed, must
+retain all original families and field thresholds and identify its exact
+runtime. It cannot retrospectively clear the distinct R/limma3.66/OpenBLAS
+compatibility failure. Final current-base verification and source receiving
+remain pending for the changed candidate.

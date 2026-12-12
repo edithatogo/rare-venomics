@@ -1,0 +1,351 @@
+{
+  "schema_version": 1,
+  "record_date": "2026-12-12",
+  "date_timezone": "Australia/Brisbane",
+  "record_type": "actual_source_bound_scientific_package_receiving",
+  "decision": "received_bounded_repository_package",
+  "repository": "edithatogo/rare-venomics",
+  "work_package": "WP-SCIENTIFIC-USE-06",
+  "pull_request": 222,
+  "reviewer": "/root/scientific_ci_receiving; actual independent read-only receiving",
+  "accepted_pr_head": "83c2245677ec33d8f5159ef5385c90bca9975658",
+  "receiving_main": "7adef2faec1abc12fbdc69f6b449e1d7d2e97d4b",
+  "receiving_tree": "a040f3ed2ef4e8e80cb23fd675b8d7307105b130",
+  "protected_merge_observed": true,
+  "merged_at": "2026-12-12T08:17:10Z",
+  "observed_at_utc": "2026-12-12T08:32:42.264Z",
+  "gates": {
+    "native_hook": {
+      "actual": true,
+      "passed": true,
+      "subject_tree": "a040f3ed2ef4e8e80cb23fd675b8d7307105b130",
+      "base": "cfaf051b482ec33a141e38f62b9d361dea752768",
+      "candidate": "786cceb48dc07f1972c7f8d63e4a5e7915fc089b",
+      "replay_commit": "7d3cc7731b8f0618215489a46b4fc379ce37373d",
+      "run_id": 48950828024,
+      "artifact_id": 16607385493
+    },
+    "hosted": {
+      "actual": true,
+      "passed": true,
+      "subject_pr_head": "83c2245677ec33d8f5159ef5385c90bca9975658",
+      "current_check_runs": 12,
+      "successful_check_runs": 12,
+      "full_strict_checks": 44,
+      "required_contexts": [
+        {
+          "name": "strict-verification",
+          "check_run_id": 150557360880,
+          "app_id": 15368,
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48950828024/job/150557360880"
+        },
+        {
+          "name": "privacy-and-secrets",
+          "check_run_id": 150557361144,
+          "app_id": 15368,
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48950828024/job/150557361144"
+        },
+        {
+          "name": "dependency-review",
+          "check_run_id": 150557361032,
+          "app_id": 15368,
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48950828024/job/150557361032"
+        },
+        {
+          "name": "codecov/patch",
+          "check_run_id": 150558917358,
+          "app_id": 254,
+          "conclusion": "success",
+          "url": "https://app.codecov.io/gh/edithatogo/rare-venomics/pull/222"
+        }
+      ]
+    },
+    "receiving_main": {
+      "actual": true,
+      "passed": true,
+      "subject_commit": "7adef2faec1abc12fbdc69f6b449e1d7d2e97d4b",
+      "subject_tree": "a040f3ed2ef4e8e80cb23fd675b8d7307105b130",
+      "run_id": 48951407380,
+      "artifact_id": 16607466736,
+      "verification_scope": "full",
+      "strict_checks_passed": 44,
+      "strict_checks_failed": 0,
+      "dirty_paths": 0
+    }
+  },
+  "evidence": [
+    {
+      "kind": "actual_native_hook_receipt",
+      "file_name": "native-hook.json",
+      "bytes": 235,
+      "sha256": "0b5438f6da4a62618aa7f6afb333b3e57e6d6b832864ec357c4973c17e3eccc6",
+      "source_url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16607385493",
+      "artifact_id": 16607385493,
+      "archive_member": "native-hook.json",
+      "subject_tree": "a040f3ed2ef4e8e80cb23fd675b8d7307105b130"
+    },
+    {
+      "kind": "actual_pr_strict_receipt",
+      "file_name": "receipt.json",
+      "bytes": 20279,
+      "sha256": "23ca27f8d9da2e716fd998cab0ae61d376e7fb5d82cfbb42fb7da1978c70c797",
+      "source_url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16607385493",
+      "artifact_id": 16607385493,
+      "archive_member": "receipt.json",
+      "source_revision": "cfaf051b482ec33a141e38f62b9d361dea752768",
+      "subject_tree": "a040f3ed2ef4e8e80cb23fd675b8d7307105b130"
+    },
+    {
+      "kind": "actual_current_pr_hosted_checks",
+      "file_name": "pr222-accepted-head-final-check-runs.json",
+      "bytes": 52560,
+      "sha256": "3e9043125a6acc267f8b62f83e84845c9dc66346bf85d846f15f3659a8a3aadb",
+      "source_url": "https://api.github.com/repos/edithatogo/rare-venomics/commits/83c2245677ec33d8f5159ef5385c90bca9975658/check-runs?per_page=100",
+      "subject_pr_head": "83c2245677ec33d8f5159ef5385c90bca9975658",
+      "retained_representation": "UTF-8 JSON serialization of the observed provider response"
+    },
+    {
+      "kind": "actual_receiving_main_strict_receipt",
+      "file_name": "receipt.json",
+      "bytes": 18085,
+      "sha256": "ac397d6cd76b70ff9bd7aeb5c3ea329fcec17366f8e000847637217452e28932",
+      "source_url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16607466736",
+      "artifact_id": 16607466736,
+      "archive_member": "receipt.json",
+      "subject_commit": "7adef2faec1abc12fbdc69f6b449e1d7d2e97d4b",
+      "subject_tree": "a040f3ed2ef4e8e80cb23fd675b8d7307105b130"
+    },
+    {
+      "kind": "actual_receiving_main_hosted_checks",
+      "file_name": "pr222-main-final-check-runs.json",
+      "bytes": 81750,
+      "sha256": "522f700508902482b3f45b39cbfbb6ee5a8f5acf23d235b10084c78ccd860480",
+      "source_url": "https://api.github.com/repos/edithatogo/rare-venomics/commits/7adef2faec1abc12fbdc69f6b449e1d7d2e97d4b/check-runs?per_page=100",
+      "subject_commit": "7adef2faec1abc12fbdc69f6b449e1d7d2e97d4b",
+      "retained_representation": "UTF-8 JSON serialization of the observed provider response"
+    },
+    {
+      "kind": "protected_merge_and_main_source_observation",
+      "file_name": "pr222-main-initial-observation.json",
+      "bytes": 73192,
+      "sha256": "d192031faaaa2e9b2e6ae39b0abf7d3513259a073214519f4461ac2a588da860",
+      "source_url": "https://api.github.com/repos/edithatogo/rare-venomics/git/commits/7adef2faec1abc12fbdc69f6b449e1d7d2e97d4b",
+      "subject_commit": "7adef2faec1abc12fbdc69f6b449e1d7d2e97d4b",
+      "subject_tree": "a040f3ed2ef4e8e80cb23fd675b8d7307105b130",
+      "retained_representation": "Provider observation snapshot includes merged PR, current main ref, exact commit/tree/parents and initial receiving job state"
+    }
+  ],
+  "source_binding": {
+    "complete_tracked_blobs": 1637,
+    "unchanged_gitlink": 1,
+    "changed_paths": 26,
+    "source_fingerprint_sha256": "b64418aa8e04bc51ce2802118ebc790ba1bdd0fb823dbadab571ab8a99fb520f",
+    "manifest_sha256": "15b99bc018b94d1478eabb7661161636440e178d8204d3e3b2d93fa22867fc6d",
+    "all_changed_blobs_match_reviewed_selection": true,
+    "all_other_objects_and_modes_preserved": true,
+    "accepted_candidate_and_receiving_main_tree_identical": true
+  },
+  "actual_artifacts": {
+    "pr": {
+      "run_id": 48950828024,
+      "artifact_id": 16607385493,
+      "zip_bytes": 309789,
+      "zip_sha256": "83abe164e423427d4b890553b342796648ee871fe6f62edfafaee41bf1fc6292",
+      "strict_receipt_sha256": "23ca27f8d9da2e716fd998cab0ae61d376e7fb5d82cfbb42fb7da1978c70c797",
+      "elapsed_seconds": 236.698
+    },
+    "main": {
+      "run_id": 48951407380,
+      "artifact_id": 16607466736,
+      "zip_bytes": 307286,
+      "zip_sha256": "d43d0db20507665d6193d09034833716620e8438e723be48a10f991c61c9113a",
+      "strict_receipt_sha256": "ac397d6cd76b70ff9bd7aeb5c3ea329fcec17366f8e000847637217452e28932",
+      "elapsed_seconds": 363.475
+    }
+  },
+  "receiving_main_provider_checks": {
+    "success": 16,
+    "conditional_event_skips": [
+      "verify-assurance-release",
+      "publish",
+      "dependency-review"
+    ],
+    "failures": 0,
+    "in_progress": 0,
+    "checks": [
+      {
+        "name": "verify-assurance-release",
+        "check_run_id": 150561446201,
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "name": "hosted-pipeline",
+        "check_run_id": 150561341696,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "hosted-v01",
+        "check_run_id": 150561341654,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "hosted-estate",
+        "check_run_id": 150561341636,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "hosted-assurance",
+        "check_run_id": 150561341635,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Python SAST qualification / OpenGrep SAST (Python)",
+        "check_run_id": 150559284088,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Workflow security qualification",
+        "check_run_id": 150559283971,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "publish",
+        "check_run_id": 150559283941,
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "name": "CodeQL qualification (rust)",
+        "check_run_id": 150559283930,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "dependency-review",
+        "check_run_id": 150559283919,
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "name": "CodeQL qualification (actions)",
+        "check_run_id": 150559283889,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "CodeQL qualification (python)",
+        "check_run_id": 150559283844,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Release inventory and Grype qualification",
+        "check_run_id": 150559283783,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Universal repository health qualification",
+        "check_run_id": 150559283577,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "strict-verification",
+        "check_run_id": 150559282458,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "strict-gate",
+        "check_run_id": 150559282438,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "privacy-and-secrets",
+        "check_run_id": 150559282202,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "FAIR software metadata (advisory)",
+        "check_run_id": 150559282170,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "analysis",
+        "check_run_id": 150559282165,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "receiving_main_runs": [
+    {
+      "id": 48951407852,
+      "name": "Repository assurance qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48951407396,
+      "name": "FAIR software advisory assessment",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48951407369,
+      "name": "Scorecard supply-chain security",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48951407380,
+      "name": "Strict CI",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48951407425,
+      "name": "Publish reviewed medallion release",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "separate_publication_followthrough": {
+    "run_id": 48951407425,
+    "status": "completed",
+    "conclusion": "success",
+    "hosted_pipeline_job": 150561341696,
+    "bounded_metadata_package_dependency": false,
+    "scope": "The unchanged global Hub pipeline is a separate publication lane. Its successful workflow is observed here; this receipt does not independently receive or claim new Hub payloads, source redistribution rights or scientific consumer admission."
+  },
+  "historical_failure_preserved": {
+    "head": "39a9aee72e609c2fe2a528773e09d88b17a07787",
+    "health_rule": "MD013",
+    "findings": 31,
+    "initial_native_strict_checks_passed": 44,
+    "repair": "Independently accepted formatting-only changes, unchanged original review text alias and actual PR binding; complete repaired candidate freshly qualified."
+  },
+  "parent_scientific_milestones_completed": false,
+  "pr188_numerical_or_production_acceptance": false,
+  "limitations": [
+    "Repository package receiving does not grant new scientific inference, clinical validity, source redistribution, journal or owner-device acceptance.",
+    "PR188 remains a separately held numerical/production candidate; no original criterion, producer pin or numerical failure is waived.",
+    "The PR Strict receipt intentionally reports the base revision after soft reset; its native-hook receipt and source fingerprint bind the exact accepted candidate tree.",
+    "Classic branch-protection read remains unavailable to this integration. The active observed main ruleset enforces the four required contexts, no bypass and zero mandatory human approving reviews.",
+    "No remote mutation was performed by this receiving reviewer."
+  ]
+}

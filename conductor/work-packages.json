@@ -1621,7 +1621,7 @@
     {
       "id": "WP-SCIENTIFIC-USE-06",
       "objective": "Receive the complete bounded Kabuki regional, Bothrops finite-table, PGx partial modality and Morbakka source increments as reviewed aggregate evidence; reconcile tracks and prior publication receiving without promoting parent milestones.",
-      "status": "active",
+      "status": "received",
       "milestones": [
         "T02.results",
         "V02.animal_evidence",
@@ -1677,13 +1677,26 @@
           "path": "research/qualification/scientific-use-2026-12-12/prior-publication-receiving.json",
           "sha256": "1e0eb03fa10525b406bfd197c10127df47688554b05f3a6f814fd6b0e5245f34",
           "source_sha": "cfaf051b482ec33a141e38f62b9d361dea752768"
+        },
+        {
+          "kind": "acceptance",
+          "path": "research/qualification/pr188-follow-on-2026-12-12/scientific-package-receiving.json",
+          "sha256": "ebe015f67e1da499a7e59424a2a60e0b74b2a8e22b6aea45ec6cdeb842dbdaba",
+          "source_sha": "7adef2faec1abc12fbdc69f6b449e1d7d2e97d4b"
+        },
+        {
+          "kind": "receiving",
+          "path": "research/qualification/pr188-follow-on-2026-12-12/scientific-package-receiving.json",
+          "sha256": "ebe015f67e1da499a7e59424a2a60e0b74b2a8e22b6aea45ec6cdeb842dbdaba",
+          "source_sha": "7adef2faec1abc12fbdc69f6b449e1d7d2e97d4b"
         }
       ],
       "exclusions": [
         "No milestone promotion, new scientific consumer activation, DMR/pathway/clinical admission, raw-data or corpus publication, manuscript submission, new perturbation or third-party communication.",
         "No changes to PR188 numerical/code paths or criteria, numerical bounds, publisher workflows, pipeline adapters, original source freezes or prior scientific outputs; only the separately documented shared-register metadata handoff is included.",
         "One integrator/shared-path writer; independent reviewers are read-only. No repository delivery inferred from standalone private computation; keep package active until actual receiving.",
-        "The live PR188 metadata reconciliation is a serial handoff of conductor/work-packages.json only. This package preserves both prior WP04/WP05 receipt sets and registers active WP-LIMMA-FOLLOWON-01 with all 18 non-register reservations and unchanged numerical/production holds. Before this candidate can be conflict-free, a normal expected-head commit on PR188 must restore only its register blob to exact current main; no force push or numerical/source edits are part of the handoff. The current-base and PR188-head identities, exact evidence aliases, remaining transition and fresh-snapshot requirement are recorded in research/qualification/scientific-use-2026-12-12/reconciliation/serial-register-handoff.json."
+        "The live PR188 metadata reconciliation is a serial handoff of conductor/work-packages.json only. This package preserves both prior WP04/WP05 receipt sets and registers active WP-LIMMA-FOLLOWON-01 with all 18 non-register reservations and unchanged numerical/production holds. Before this candidate can be conflict-free, a normal expected-head commit on PR188 must restore only its register blob to exact current main; no force push or numerical/source edits are part of the handoff. The current-base and PR188-head identities, exact evidence aliases, remaining transition and fresh-snapshot requirement are recorded in research/qualification/scientific-use-2026-12-12/reconciliation/serial-register-handoff.json.",
+        "Bounded scientific-use repository package received through PR222 at 7adef2faec1abc12fbdc69f6b449e1d7d2e97d4b from accepted head 83c2245677ec33d8f5159ef5385c90bca9975658. Actual source-bound native, hosted, protected-merge and main receiving evidence is in research/qualification/pr188-follow-on-2026-12-12/scientific-package-receiving.json. Release this package's historical reservations; parent scientific, clinical and original PR188 numerical/production holds remain unchanged."
       ]
     },
     {
@@ -1716,14 +1729,18 @@
         "conductor/tracks/t07-backend-qualification/plan.md",
         "research/repository-integration.md",
         "research/contracts/limma-named-v1.json",
-        "research/ci-plan.md"
+        "research/ci-plan.md",
+        "research/qualification/pr188-follow-on-2026-12-12/full-exchange-receiving.json"
       ],
       "writers": [
         {
           "owner": "root",
           "paths": [
+            "conductor/work-packages.json",
             "research/qualification/pr188-follow-on-2026-12-12/prior-package-receiving.json",
-            "research/qualification/pr188-follow-on-2026-12-12/pr221-publication-receiving.json"
+            "research/qualification/pr188-follow-on-2026-12-12/pr221-publication-receiving.json",
+            "research/qualification/pr188-follow-on-2026-12-12/scientific-package-receiving.json",
+            "research/qualification/pr188-follow-on-2026-12-12/full-exchange-receiving.json"
           ]
         },
         {
@@ -1782,6 +1799,12 @@
           "path": "research/qualification/scientific-use-2026-12-12/reconciliation/pr188-source/reviews/numerical-independent.json",
           "sha256": "ea846c11589160a2e4daeadb475c56d2fc3e06f090c7d3b52cdbd9d5aba0a435",
           "source_sha": "85c2ffd6813320e1e331358db0dfab1ea88cf8bb"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/pr188-follow-on-2026-12-12/full-exchange-receiving.json",
+          "sha256": "362dd998b442e5d6192d5d9de4ce6cd1f37ce009177315e339eccbcc3e13d7c6",
+          "source_sha": "30b638b52e81412f5ee5c048803f5d81bef0eba2"
         }
       ],
       "exclusions": [
@@ -1793,7 +1816,9 @@
         "Root is the integrator and sole shared-register writer. Source contributors use this isolated worktree. The numerical/retention and integration reviewers use separate actual read-only contexts and author only their registered review files.",
         "Original full-scale numerical acceptance remains failed. Successful diagnostic execution, source repair, small-fixture qualification or upstream producer/guard merges cannot clear that separate compatibility requirement; keep the PR draft and preserve the main producer pins until it is actually met.",
         "The subsequent PR221 base reconciliation targets received main cfaf051b482ec33a141e38f62b9d361dea752768 while preserving measured PR188 head 7e936062d68ea519d38e05f86b78418335260c60. Earlier 85c2ffd preparation and receipts remain historical; the new combined candidate requires its own installed-hook and hosted source qualification. Publication of the failed 761/20 results does not satisfy numerical compatibility, change the producer pin or release the draft hold.",
-        "Serial register handoff prepared against main cfaf051b482ec33a141e38f62b9d361dea752768 and PR188 head b995c97ccc324e2a8cebbb0fd4bd5afcfdb6cc25. Only conductor/work-packages.json transfers from this active package to WP-SCIENTIFIC-USE-06 while the independent scientific candidate is received. All 18 non-register PR188 reservations, branch, draft hold, acceptance criteria, numerical failures and source-bound evidence remain intact. The four copied receipts and one reused existing current-main receipt are byte-identical to the original PR188 evidence and their original path/head identities are recorded in research/qualification/scientific-use-2026-12-12/reconciliation/serial-register-handoff.json. The register returns to this package only after actual WP-SCIENTIFIC-USE-06 receiving and source-bound closure; exclusions alone do not remove a live PR overlap."
+        "Serial register handoff prepared against main cfaf051b482ec33a141e38f62b9d361dea752768 and PR188 head b995c97ccc324e2a8cebbb0fd4bd5afcfdb6cc25. Only conductor/work-packages.json transfers from this active package to WP-SCIENTIFIC-USE-06 while the independent scientific candidate is received. All 18 non-register PR188 reservations, branch, draft hold, acceptance criteria, numerical failures and source-bound evidence remain intact. The four copied receipts and one reused existing current-main receipt are byte-identical to the original PR188 evidence and their original path/head identities are recorded in research/qualification/scientific-use-2026-12-12/reconciliation/serial-register-handoff.json. The register returns to this package only after actual WP-SCIENTIFIC-USE-06 receiving and source-bound closure; exclusions alone do not remove a live PR overlap.",
+        "The register returns serially from actually received WP-SCIENTIFIC-USE-06 after PR222 receiving main 7adef2faec1abc12fbdc69f6b449e1d7d2e97d4b. Received main is already integrated at PR188 head 35162f45637c8a7272e4e041072d726f6c5b4c80. This single-parent metadata-only closure preserves that complete independently verified union and every original PR188 non-register blob. PR188 stays draft, active and subject to its unchanged numerical, producer-pin, production and current-source qualification requirements.",
+        "The already executed run 48949542351 at PR188 head 30afabf603d61d017db8ec90d3def3c2eeeb65cd and measured checkout 30b638b52e81412f5ee5c048803f5d81bef0eba2 has independently received all six files in each complete family and all 4,907,592 comparisons per family. Current t failures are 722/20 for 22/18 samples; the other eleven fields have zero failures. Prior 761/20 and every earlier failure remain historical evidence. This latest-source execution receipt supplies no tolerance change, portable numerical fix, producer-pin acceptance or production/scientific admission."
       ]
     }
   ]

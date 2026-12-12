@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "record_type": "latest_existing_pr188_full_family_export_receiving",
+  "record_date": "2026-12-12",
+  "date_timezone": "Australia/Brisbane",
+  "reviewer": "/root/venom_science",
+  "scope": "Independent read-only replay of both already-executed complete synthetic export families using the original twelve field rules; no fit or workflow execution.",
+  "run": {
+    "id": 48949542351,
+    "attempt": 1,
+    "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48949542351",
+    "head": "30afabf603d61d017db8ec90d3def3c2eeeb65cd",
+    "checkout": "30b638b52e81412f5ee5c048803f5d81bef0eba2",
+    "tree": "fb09f00a6d19a2b1238a949797b1df3bcec6d85e",
+    "base": "cfaf051b482ec33a141e38f62b9d361dea752768",
+    "provider_pr_number": 188,
+    "provider_run_status": "completed",
+    "provider_run_conclusion": "success"
+  },
+  "selection": "Newest completed existing run at requested exact head, selected before comparing outputs; both families retained.",
+  "receiving_complete": true,
+  "total_feature_rows": 817932,
+  "total_numeric_comparisons": 9815184,
+  "total_uncompressed_exchange_bytes": 589557118,
+  "missing_files_or_fields": [],
+  "all_provider_digest_crc_member_axis_and_typed_metadata_checks_passed": true,
+  "independent_checks": {
+    "invented_original_rule_controls": 140,
+    "complete_dispositions_decoded_and_all_failure_pairs_received": true,
+    "all_hosted_counts_and_maxima_reproduced": true,
+    "original_producer_oracle_or_comparator_executed": false,
+    "receiver_python": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]",
+    "peak_rss_bytes_linux": 82563072
+  },
+  "current_all_existing_tolerances_met": false,
+  "current_failed_pairs": 742,
+  "families": [
+    {
+      "samples": 18,
+      "artifact_id": 16606062835,
+      "archive_bytes": 86995794,
+      "archive_sha256": "6764aab0c0feea3b44dab1956e3e7fe378f8a274c6f583729cdfa518f7e4db97",
+      "full_exchange_archive": {
+        "bytes": 86979114,
+        "sha256": "2c8a45c6196a8fefd0043a18bcde184e26dd588b722ccf30ff4f370b740eb653"
+      },
+      "inner_files": {
+        "fixture/input_log2.csv": {
+          "bytes": 73067869,
+          "sha256": "66eea7fcf0bcd29d740aedf84ae9e4a08bc7c2020d547ef3fbe7b72f2883de68"
+        },
+        "fixture/design.csv": {
+          "bytes": 559,
+          "sha256": "d12dc73348636d0ce96989db180b22778b336c06b0f1e4bd195704bb7c2c2361"
+        },
+        "fixture/contrasts.csv": {
+          "bytes": 74,
+          "sha256": "e15a02334fcee5a6daaa35f1d63acd4078c6a45e4905cbcf46220f9861b40c82"
+        },
+        "fixture/oracle.csv": {
+          "bytes": 91572153,
+          "sha256": "5f043cbea310ec6e8b3a374ef1bc38d3809331d315a8696dd80a60a75081042a"
+        },
+        "received/estimates.csv": {
+          "bytes": 112140579,
+          "sha256": "d65fe344dade99b45fbd170903680f0ee38b372cf80a8270594cc4e488bb4a83"
+        },
+        "received/metadata.json": {
+          "bytes": 10225509,
+          "sha256": "af32e011cb6a9d9ac77a7346e1637c03cb2671389ff605c4b13654565a53806d"
+        }
+      },
+      "uncompressed_exchange_bytes": 287006743,
+      "rows": 408966,
+      "numeric_comparisons": 4907592,
+      "mismatches": {
+        "estimate": 0,
+        "stdev_unscaled": 0,
+        "s2_post": 0,
+        "ordinary_se": 0,
+        "moderated_se": 0,
+        "df_residual": 0,
+        "df_total": 0,
+        "t": 20,
+        "p_value": 0,
+        "adj_p_value": 0,
+        "ci_lower": 0,
+        "ci_upper": 0
+      },
+      "maximum_absolute_deltas": {
+        "estimate": 5.773159728050814e-15,
+        "stdev_unscaled": 4.440892098500626e-16,
+        "s2_post": 3.2057689836051395e-14,
+        "ordinary_se": 7.216449660063518e-16,
+        "moderated_se": 1.149150219426076e-13,
+        "df_residual": 0.0,
+        "df_total": 1.4210854715202004e-14,
+        "t": 6.973266408749623e-11,
+        "p_value": 1.2449485886634193e-12,
+        "adj_p_value": 1.4193091146808001e-12,
+        "ci_lower": 2.4857893521357255e-13,
+        "ci_upper": 2.487038353038429e-13
+      },
+      "input_missing_cells": 4050,
+      "nonfinite_result_pairs": {
+        "estimate": 0,
+        "stdev_unscaled": 0,
+        "s2_post": 0,
+        "ordinary_se": 0,
+        "moderated_se": 0,
+        "df_residual": 0,
+        "df_total": 0,
+        "t": 0,
+        "p_value": 0,
+        "adj_p_value": 0,
+        "ci_lower": 0,
+        "ci_upper": 0
+      },
+      "prior_comparison": {
+        "unchanged_full_member_count": 6,
+        "changed_full_member_names": [],
+        "previous_failed_pairs": 20,
+        "current_failed_pairs": 20,
+        "retained_failed_pairs": 20,
+        "previous_only_failed_pairs": 0,
+        "current_only_failed_pairs": 0
+      }
+    },
+    {
+      "samples": 22,
+      "artifact_id": 16605879779,
+      "archive_bytes": 90520573,
+      "archive_sha256": "f3c702c729e3dc20a5591579167b0bb5ddcf59b0228a760d7e0efe2f0a0733f0",
+      "full_exchange_archive": {
+        "bytes": 90318840,
+        "sha256": "a545fc9efde03128044853dad9784344fc35ada1e2d547a18eca4c7164b350bd"
+      },
+      "inner_files": {
+        "fixture/input_log2.csv": {
+          "bytes": 87342354,
+          "sha256": "7abdf6cdc5e626892ee57f5f510325d27450d2efa6eeb00c31b1d381a699ba02"
+        },
+        "fixture/design.csv": {
+          "bytes": 723,
+          "sha256": "0a03ed7f1918fdb73a8f80d973da3db9b43fea3c93e8e78cd5408efbcdef4789"
+        },
+        "fixture/contrasts.csv": {
+          "bytes": 84,
+          "sha256": "4762e8c89ead5ca5d1820345efbef9ffe929614e41f0c39218e2f2af5de3b371"
+        },
+        "fixture/oracle.csv": {
+          "bytes": 92102126,
+          "sha256": "0e1ded8881c7d755a2b7e5b348d0f0e6ef0f291848ad7eb961556c57f4456649"
+        },
+        "received/estimates.csv": {
+          "bytes": 112879482,
+          "sha256": "3e9a7c6d91decfd357247109b7878093b67550147dfcabd7b5490290aefa7f95"
+        },
+        "received/metadata.json": {
+          "bytes": 10225606,
+          "sha256": "0c56607aba956769a5593e9c8233f927385475fb8c2adade9d568a9ee3793f67"
+        }
+      },
+      "uncompressed_exchange_bytes": 302550375,
+      "rows": 408966,
+      "numeric_comparisons": 4907592,
+      "mismatches": {
+        "estimate": 0,
+        "stdev_unscaled": 0,
+        "s2_post": 0,
+        "ordinary_se": 0,
+        "moderated_se": 0,
+        "df_residual": 0,
+        "df_total": 0,
+        "t": 722,
+        "p_value": 0,
+        "adj_p_value": 0,
+        "ci_lower": 0,
+        "ci_upper": 0
+      },
+      "maximum_absolute_deltas": {
+        "estimate": 5.551115123125783e-15,
+        "stdev_unscaled": 2.7755575615628914e-16,
+        "s2_post": 9.547918011776346e-15,
+        "ordinary_se": 6.38378239159465e-16,
+        "moderated_se": 3.064909437355823e-14,
+        "df_residual": 0.0,
+        "df_total": 1.4210854715202004e-14,
+        "t": 2.83648660115432e-11,
+        "p_value": 4.0756287233989497e-13,
+        "adj_p_value": 4.664602037962595e-13,
+        "ci_lower": 6.550315845288424e-14,
+        "ci_upper": 6.539213615042172e-14
+      },
+      "input_missing_cells": 4050,
+      "nonfinite_result_pairs": {
+        "estimate": 0,
+        "stdev_unscaled": 0,
+        "s2_post": 0,
+        "ordinary_se": 0,
+        "moderated_se": 0,
+        "df_residual": 0,
+        "df_total": 0,
+        "t": 0,
+        "p_value": 0,
+        "adj_p_value": 0,
+        "ci_lower": 0,
+        "ci_upper": 0
+      },
+      "prior_comparison": {
+        "unchanged_full_member_count": 5,
+        "changed_full_member_names": [
+          "fixture/oracle.csv"
+        ],
+        "previous_failed_pairs": 761,
+        "current_failed_pairs": 722,
+        "retained_failed_pairs": 715,
+        "previous_only_failed_pairs": 46,
+        "current_only_failed_pairs": 7
+      }
+    }
+  ],
+  "source_pins": {
+    "scripts/qualify_limma.py": {
+      "file_name": "qualify_limma.py",
+      "bytes": 16058,
+      "sha256": "66f827035684b7ab665ad7f02cb82467820994e7d350867d57a851feaf7de765"
+    },
+    "scripts/retain_limma_scale_exchange.py": {
+      "file_name": "retain_limma_scale_exchange.py",
+      "bytes": 7935,
+      "sha256": "441b36d8919fd81004283dfa4fd33fc90543eb722f913772344bb035f190e78e"
+    },
+    "scripts/tests/qualify_rust_scale_oracle.R": {
+      "file_name": "qualify_rust_scale_oracle.R",
+      "bytes": 2648,
+      "sha256": "fca29f73e45225691bf3a4de2a2c598b6382896915b388bf62e0e07846736506"
+    },
+    "research/contracts/limma-named-v1.json": {
+      "file_name": "limma-named-v1.json",
+      "bytes": 207,
+      "sha256": "f2500e7f95025bfafb600dcfe8f8cdd585ef6b62068aca3571dcc81f310b3879"
+    },
+    ".github/workflows/native-method-qualification.yml": {
+      "file_name": "native-method-qualification.yml",
+      "bytes": 50011,
+      "sha256": "7adc934682bdb05d0b57ac80094675b8d1335dc235223e98b49a2f93f4319eb7"
+    }
+  },
+  "runtime": {
+    "R": "4.5.2",
+    "limma": "3.66.0",
+    "OpenBLAS": "0.3.26",
+    "LAPACK": "3.12.0",
+    "Rust": "1.95.0",
+    "reference_image_digest": "sha256:67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f",
+    "reference_image_id": "sha256:7da6175410ad783fab92656b46c247ce6b72473e485e4aca0c176703fb381c63",
+    "workflow_thread_settings": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1"
+    },
+    "actual_cpu_dispatch_identity_not_inferred": true
+  },
+  "prior_receiving": {
+    "user_supplied_receipt": {
+      "file_name": "user-pr188-independent-replay-2026-12-12.json",
+      "bytes": 3072,
+      "sha256": "30506b3c24b64933f984cbf8026451843d51dc2ac11c09fb96f173691d6cadd3"
+    },
+    "published_complete_receiving": {
+      "file_name": "published-complete-receiving-summary.json",
+      "bytes": 33720,
+      "sha256": "f3ac1828e06cb01904ecafa37b0f74350b1b1a06f5656bea23b66dea026547d0"
+    },
+    "run": 48934076361,
+    "head": "7e936062d68ea519d38e05f86b78418335260c60",
+    "checkout": "2c36b661e39cf8685e32af026e79bb1958b8f32e",
+    "n18_failed_t_pairs": 20,
+    "n22_failed_t_pairs": 761,
+    "full_six_member_receiving_already_recorded": true,
+    "history_interpretation": "The original older artifacts lacked full outputs, but the earlier retained full replay already received both complete families. This latest-head replay is fresh receiving, not first-time recovery. Both records and every failed observation remain retained."
+  },
+  "interpretation": "The n18 nested exchange is byte-identical to the earlier replay. For n22 the three input CSVs and both Rust outputs are unchanged; only oracle.csv differs. The current field-rule results therefore vary with the received reference observation, while the original numeric compatibility requirement still fails. Matching recorded software/image/thread pins does not establish identical hardware/BLAS dispatch or a portable fix. No runtime was selected for favorable outcomes.",
+  "remaining_boundaries": [
+    "No full current-run export member or comparison field is missing.",
+    "The original numerical compatibility requirement remains unmet; current 722/20 and prior 761/20 failure observations coexist.",
+    "Actual full output receiving does not change source pins, tolerances, draft status, scientific admission, production acceptance, or repository current-base gates.",
+    "This receiver verifies the hosted exact-zero diagnostic file and its failure pairs but does not recompute its rational-OLS diagnostic."
+  ],
+  "evidence": {
+    "receiving-plan.json": {
+      "file_name": "receiving-plan.json",
+      "bytes": 3382,
+      "sha256": "77ce5e2713e72f51a74348cc9ce607d79fe924cf82050f08bb5940b2af851e74"
+    },
+    "receive_exports.py": {
+      "file_name": "receive_exports.py",
+      "bytes": 21616,
+      "sha256": "e430e0e6b10ad157f52c6f95c923a861dc2a665b3a5182c2ea47229b43fa0bf1"
+    },
+    "constructed-controls.json": {
+      "file_name": "constructed-controls.json",
+      "bytes": 13161,
+      "sha256": "e688758d37845ad7641e0494b5dcb5427bc9dde5c4361a5f6e2bc0843bc78f66"
+    },
+    "complete-receiving.json": {
+      "file_name": "complete-receiving.json",
+      "bytes": 16204,
+      "sha256": "31c6a670e6c5e97e34859b81e0e149862335aec7ec78e2157d76d3940824a09c"
+    },
+    "output-receiving-checks.json": {
+      "file_name": "output-receiving-checks.json",
+      "bytes": 1057,
+      "sha256": "f3844dfb7e7fce462303c171e249fad3a142a91233a1f4f51dd2834a57d933e4"
+    }
+  },
+  "actions": {
+    "workflow_started_or_rerun": false,
+    "producer_or_oracle_rerun": false,
+    "source_or_tolerance_or_draft_changed": false,
+    "public_publisher_used": false,
+    "scientific_admission": false,
+    "production_accepted": false,
+    "numerical_acceptance": false
+  }
+}
