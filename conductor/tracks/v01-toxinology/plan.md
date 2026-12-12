@@ -533,6 +533,10 @@ scientific result or N1; those remain with V01's existing owners and gates.
 
 ### 13 December — executable clinical reference preparation for issue #30
 
+The following received v1 preparation records the earlier human-reference
+contract. The later agent-only direction below supersedes its reviewer
+requirement without changing those historical instruction bytes or receipts.
+
 The [reference package](../../../research/qualification/v01-reference-intake-2026-12-13/README.md)
 implements the missing private preparation and return path using the existing
 source validator, evidence decoder and evaluator. The proposed first task uses
@@ -558,3 +562,30 @@ effort are distinct from correct-empty agreement. No model or new scorer is
 needed for the first deterministic comparison. Software qualification does not
 establish clinical performance or N1. The broader source-origin/care-pathway
 requirements, scientific interpretation and parent issue remain open.
+
+### 13 December — owner-directed agent-only reviews for issue #30
+
+The owner states: "Only use agents for reviews." The
+[agent review package](../../../research/qualification/v01-agent-review-2026-12-13/README.md)
+changes the current preparation/return route to explicit v2 agent packets.
+The integrator writes the implementation; review agents remain read-only.
+Two first-pass agents use separate recorded sessions with no other answers or
+extractor predictions. Source mapping and adjudication use the same agent
+provenance contract. Adjudication session reuse is disclosed, not disguised as
+independent review. Human reviewer nominations are no longer a prerequisite.
+
+Preserve exact source text, complete inventories, original returns, locked
+dependence groups, evidence spans, disagreements and exclusions. Unknown source
+person/event identities remain unknown. Per-unit agent timing may be unavailable;
+batch duration is not imputed as observed unit time or clinician workload.
+The new reference artifact explicitly identifies agent origin. Its full-file
+hash and origin accompany any numerical benchmark digest and evaluation.
+
+The bounded result is agreement with an agent-adjudicated documentation
+reference. Independent clinical accuracy and human workload savings are outside
+that claim. Complete the actual private source reviews, N0/N1, fixed-rule
+comparison, full results/N2 and explicit broader source/care dispositions.
+Negative feasibility and evidence-backed scientific stop outcomes are valid.
+Keep all original milestone statuses/edges and unrelated cohort acceptances.
+The existing institutional determination remains accepted; every reviewing agent
+still needs the already approved private processing route for actual narratives.

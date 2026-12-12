@@ -1,8 +1,9 @@
 """Prepare and receive private, single-fact V01 annotation packets offline.
 
-Only declared provenance and mechanical consistency are checked. Human identity,
-independence, expertise, clinical correctness, scientific admission and public
-disclosure require their separate evidence. Use an approved private environment.
+Agent review is the default; the explicit human mode preserves legacy packets.
+Only declared provenance and mechanical consistency are checked. Isolated agent
+passes do not prove independent errors or clinical correctness. Use an approved
+private environment for every reviewer and retain the original execution records.
 """
 
 from __future__ import annotations
@@ -33,6 +34,20 @@ FIELDS = {"EVENT_COMMENTS", "PATIENT_COMMENTS"}
 TARGET = "sweating"
 MAX_JSON_BYTES = 32 * 1024 * 1024
 IDENTITY_FIELDS = {"reviewer_id", "person_id", "kind", "expertise", "completed_at"}
+AGENT_IDENTITY_FIELDS = {
+    "reviewer_id",
+    "kind",
+    "provider",
+    "model",
+    "model_revision",
+    "runtime",
+    "session_id",
+    "run_id",
+    "prompt_sha256",
+    "execution_record_sha256",
+    "elapsed_seconds",
+    "completed_at",
+}
 LABEL_FIELDS = {"document_id", "status", "evidence", "reason", "seconds"}
 MAPPING_FIELDS = {
     "document_id",
@@ -115,15 +130,32 @@ def _rows(value: object, keys: set[str]) -> dict[str, Record]:
     return result
 
 
-def _identity(value: object) -> tuple[str, str]:
-    identity = _record(value, IDENTITY_FIELDS)
-    if identity["kind"] != "human":
-        raise ValueError("declared human reviewer required")
-    _text(identity["expertise"])
+def _schema(name: str, review_kind: str) -> str:
+    if review_kind not in ("agent", "human"):
+        raise ValueError("unsupported review kind")
+    return f"v01-{name}-v{2 if review_kind == 'agent' else 1}"
+
+
+def _identity(value: object, review_kind: str) -> tuple[str, str]:
+    identity = _record(value, AGENT_IDENTITY_FIELDS if review_kind == "agent" else IDENTITY_FIELDS)
+    if identity["kind"] != review_kind:
+        raise ValueError(f"declared {review_kind} reviewer required")
+    if review_kind == "agent":
+        for field in ("provider", "model", "runtime", "session_id"):
+            _text(identity[field])
+        for field in ("model_revision", "run_id"):
+            if identity[field] is not None:
+                _text(identity[field])
+        for field in ("prompt_sha256", "execution_record_sha256"):
+            _sha(identity[field])
+        if identity["elapsed_seconds"] is not None:
+            _seconds(identity["elapsed_seconds"])
+    else:
+        _text(identity["expertise"])
     _timestamp(identity["completed_at"])
     return (
         _text(identity["reviewer_id"]).strip().casefold(),
-        _text(identity["person_id"]).strip().casefold(),
+        _text(identity["session_id" if review_kind == "agent" else "person_id"]).strip().casefold(),
     )
 
 
@@ -149,6 +181,12 @@ def _seconds(value: object) -> float:
     return float(number)
 
 
+def _unit_seconds(value: object, review_kind: str) -> None:
+    if review_kind == "agent" and value is None:
+        return
+    _seconds(value)
+
+
 def _write_private(directory: Path, files: dict[str, bytes]) -> None:
     if (
         directory.absolute() != directory.resolve()
@@ -163,9 +201,11 @@ def _write_private(directory: Path, files: dict[str, bytes]) -> None:
             stream.write(data)
 
 
-def _receipt(status: str, counts: dict[str, int], hashes: dict[str, str]) -> Record:
-    return {
-        "schema": "v01-annotation-technical-receipt-v1",
+def _receipt(
+    status: str, counts: dict[str, int], hashes: dict[str, str], review_kind: str
+) -> Record:
+    receipt: Record = {
+        "schema": _schema("annotation-technical-receipt", review_kind),
         "status": status,
         "counts": counts,
         "whole_file_sha256": hashes,
@@ -176,6 +216,17 @@ def _receipt(status: str, counts: dict[str, int], hashes: dict[str, str]) -> Rec
         "clinical_performance_estimated": False,
         "public_release_approved": False,
     }
+    if review_kind == "agent":
+        receipt.update(
+            review_kind="agent",
+            reference_kind="agent_adjudicated_source_documentation",
+            agent_session_isolation_proven=False,
+            agent_execution_records_verified=False,
+            independent_errors_proven=False,
+            human_workload_estimated=False,
+            timing_semantics="declared_agent_elapsed_seconds_or_unavailable",
+        )
+    return receipt
 
 
 def prepare_packet(
@@ -187,6 +238,7 @@ def prepare_packet(
     *,
     expected_protocol_sha256: str,
     expected_instructions_sha256: str,
+    review_kind: str = "agent",
 ) -> Record:
     """Create blank private forms; never run an extractor or infer linkage.
 
@@ -194,6 +246,7 @@ def prepare_packet(
     Each nonblank comment field becomes a separate document, without keyword
     selection, text normalization or an invented structured null observation.
     """
+    packet_schema = _schema("annotation-packet", review_kind)
     source = compare_presence(
         protocol_path,
         original_csv,
@@ -236,7 +289,7 @@ def prepare_packet(
                     by_field[field] += 1
             records_with_comments += int(len(documents) > before)
     packet: Record = {
-        "schema": "v01-annotation-packet-v1",
+        "schema": packet_schema,
         "target": TARGET,
         "snapshot": "expanded_2018_csv",
         "source_sha256": source_hash,
@@ -254,6 +307,8 @@ def prepare_packet(
         },
         "documents": documents,
     }
+    if review_kind == "agent":
+        packet["review_kind"] = "agent"
     packet_bytes = _encode(packet)
     packet_hash = _digest(packet_bytes)
     hashes = {
@@ -264,14 +319,10 @@ def prepare_packet(
     }
     if not documents:
         _write_private(output_dir, {"private-index.json": packet_bytes})
-        return _receipt("no_eligible_documents", {"documents": 0}, hashes)
-    reviewer = {
-        "reviewer_id": None,
-        "person_id": None,
-        "kind": "human",
-        "expertise": None,
-        "completed_at": None,
-    }
+        return _receipt("no_eligible_documents", {"documents": 0}, hashes, review_kind)
+    identity_fields = AGENT_IDENTITY_FIELDS if review_kind == "agent" else IDENTITY_FIELDS
+    reviewer: Record = dict.fromkeys(sorted(identity_fields))
+    reviewer["kind"] = review_kind
     labels = [
         {
             "document_id": d["document_id"],
@@ -283,18 +334,18 @@ def prepare_packet(
         for d in documents
     ]
     first_pass = {
-        "schema": "v01-first-pass-v1",
+        "schema": _schema("first-pass", review_kind),
         "packet_sha256": packet_hash,
         "reviewer": reviewer,
         "instructions": instructions,
-        "independent_first_pass": None,
+        "isolated_first_pass" if review_kind == "agent" else "independent_first_pass": None,
         "documents": [
             {key: d[key] for key in ("document_id", "source_field", "text")} for d in documents
         ],
         "units": labels,
     }
     mapping = {
-        "schema": "v01-source-mapping-v1",
+        "schema": _schema("source-mapping", review_kind),
         "packet_sha256": packet_hash,
         "reviewer": reviewer,
         "locked": False,
@@ -316,7 +367,7 @@ def prepare_packet(
         ],
     }
     adjudication = {
-        "schema": "v01-adjudication-v1",
+        "schema": _schema("adjudication", review_kind),
         "packet_sha256": packet_hash,
         "reviewer": reviewer,
         "first_pass_sha256": [None, None],
@@ -331,10 +382,12 @@ def prepare_packet(
         "adjudication.json": _encode(adjudication),
     }
     _write_private(output_dir, files)
-    return _receipt("blank_private_packet_prepared", {"documents": len(documents)}, hashes)
+    return _receipt(
+        "blank_private_packet_prepared", {"documents": len(documents)}, hashes, review_kind
+    )
 
 
-def _packet(value: Record) -> dict[str, Record]:
+def _packet(value: Record, review_kind: str) -> dict[str, Record]:
     _record(
         value,
         {
@@ -347,14 +400,17 @@ def _packet(value: Record) -> dict[str, Record]:
             "instructions",
             "source_coverage",
             "documents",
-        },
+        }
+        | ({"review_kind"} if review_kind == "agent" else set()),
     )
     if (value["schema"], value["target"], value["snapshot"]) != (
-        "v01-annotation-packet-v1",
+        _schema("annotation-packet", review_kind),
         TARGET,
         "expanded_2018_csv",
     ):
         raise ValueError("unexpected packet scope")
+    if review_kind == "agent" and value["review_kind"] != "agent":
+        raise ValueError("packet review kind changed")
     for key in ("source_sha256", "source_protocol_sha256", "instructions_sha256"):
         _sha(value[key])
     if _digest(_text(value["instructions"]).encode()) != value["instructions_sha256"]:
@@ -405,7 +461,9 @@ def _packet(value: Record) -> dict[str, Record]:
     return documents
 
 
-def _labels(value: object, documents: dict[str, Record], *, final: bool) -> dict[str, Record]:
+def _labels(
+    value: object, documents: dict[str, Record], *, final: bool, review_kind: str
+) -> dict[str, Record]:
     rows = _rows(value, LABEL_FIELDS)
     if rows.keys() != documents.keys():
         raise ValueError("incomplete label inventory")
@@ -420,7 +478,7 @@ def _labels(value: object, documents: dict[str, Record], *, final: bool) -> dict
             raise ValueError("unfinished or invalid label")
         if final and status == "ambiguous":
             raise ValueError("unresolved adjudication")
-        _seconds(row["seconds"])
+        _unit_seconds(row["seconds"], review_kind)
         if not isinstance(row["reason"], str):
             raise ValueError("label reason must be text")
         if final or status in {"ambiguous", "excluded"}:
@@ -436,11 +494,16 @@ def _labels(value: object, documents: dict[str, Record], *, final: bool) -> dict
     return rows
 
 
-def _mapping(value: Record, documents: dict[str, Record], packet_hash: str) -> dict[str, Record]:
+def _mapping(
+    value: Record, documents: dict[str, Record], packet_hash: str, review_kind: str
+) -> dict[str, Record]:
     _record(value, {"schema", "packet_sha256", "reviewer", "locked", "units"})
-    if value["schema"] != "v01-source-mapping-v1" or value["packet_sha256"] != packet_hash:
+    if (
+        value["schema"] != _schema("source-mapping", review_kind)
+        or value["packet_sha256"] != packet_hash
+    ):
         raise ValueError("mapping packet mismatch")
-    _identity(value["reviewer"])
+    _identity(value["reviewer"], review_kind)
     if value["locked"] is not True:
         raise ValueError("mapping and partitions must be locked")
     rows = _rows(value["units"], MAPPING_FIELDS)
@@ -449,7 +512,7 @@ def _mapping(value: Record, documents: dict[str, Record], packet_hash: str) -> d
     groups: dict[tuple[str, str], str] = {}
     partitions: dict[str, str] = {}
     for identity, row in rows.items():
-        _seconds(row["seconds"])
+        _unit_seconds(row["seconds"], review_kind)
         _text(row["reason"])
         if not isinstance(row["uncertainty"], str):
             raise ValueError("mapping uncertainty must be text")
@@ -494,6 +557,7 @@ def receive_reference(
     output_dir: Path,
     *,
     expected_hashes: dict[str, str],
+    review_kind: str = "agent",
 ) -> Record:
     """Preserve submitted originals and export only a mechanically valid private reference."""
     paths = {
@@ -507,7 +571,7 @@ def receive_reference(
         raise ValueError("complete independent input pins required")
     raw = {key: _bytes(path, expected_hashes[key]) for key, path in paths.items()}
     packet = _decode(raw["packet"])
-    documents = _packet(packet)
+    documents = _packet(packet, review_kind)
     packet_hash = expected_hashes["packet"]
     reviewer_ids: list[tuple[str, str]] = []
     completed: list[datetime] = []
@@ -522,28 +586,33 @@ def receive_reference(
                 "instructions",
                 "documents",
                 "units",
-                "independent_first_pass",
+                "isolated_first_pass" if review_kind == "agent" else "independent_first_pass",
             },
         )
-        if value["schema"] != "v01-first-pass-v1" or value["packet_sha256"] != packet_hash:
+        if (
+            value["schema"] != _schema("first-pass", review_kind)
+            or value["packet_sha256"] != packet_hash
+        ):
             raise ValueError("first-pass packet mismatch")
         if value["instructions"] != packet["instructions"]:
             raise ValueError("first-pass instructions changed")
-        if value["independent_first_pass"] is not True:
-            raise ValueError("independent first-pass declaration required")
+        declaration = "isolated_first_pass" if review_kind == "agent" else "independent_first_pass"
+        if value[declaration] is not True:
+            raise ValueError("isolated or independent first-pass declaration required")
         presented = _rows(value["documents"], {"document_id", "source_field", "text"})
         if presented != {
             name: {k: row[k] for k in ("document_id", "source_field", "text")}
             for name, row in documents.items()
         }:
             raise ValueError("first-pass documents changed")
-        reviewer_ids.append(_identity(value["reviewer"]))
+        reviewer_ids.append(_identity(value["reviewer"], review_kind))
         completed.append(_timestamp(_record(value["reviewer"])["completed_at"]))
-        _labels(value["units"], documents, final=False)
+        _labels(value["units"], documents, final=False, review_kind=review_kind)
     if any(reviewer_ids[0][i] == reviewer_ids[1][i] for i in (0, 1)):
-        raise ValueError("first passes require distinct declared reviewers and people")
+        raise ValueError("first passes require distinct declared reviewers and identities")
     mapping_value = _decode(raw["mapping"])
-    mapping = _mapping(mapping_value, documents, packet_hash)
+    mapping = _mapping(mapping_value, documents, packet_hash, review_kind)
+    mapping_reviewer = _identity(mapping_value["reviewer"], review_kind)
     completed.append(_timestamp(_record(mapping_value["reviewer"])["completed_at"]))
     adjudication = _decode(raw["adjudication"])
     _record(
@@ -551,17 +620,20 @@ def receive_reference(
         {"schema", "packet_sha256", "reviewer", "first_pass_sha256", "mapping_sha256", "units"},
     )
     if (
-        adjudication["schema"] != "v01-adjudication-v1"
+        adjudication["schema"] != _schema("adjudication", review_kind)
         or adjudication["packet_sha256"] != packet_hash
         or adjudication["mapping_sha256"] != expected_hashes["mapping"]
         or adjudication["first_pass_sha256"]
         != [expected_hashes["first_pass_a"], expected_hashes["first_pass_b"]]
     ):
         raise ValueError("adjudication input identity mismatch")
-    _identity(adjudication["reviewer"])
+    adjudicator = _identity(adjudication["reviewer"], review_kind)
+    adjudication_session_reused = review_kind == "agent" and any(
+        adjudicator[1] == reviewer[1] for reviewer in (*reviewer_ids, mapping_reviewer)
+    )
     if _timestamp(_record(adjudication["reviewer"])["completed_at"]) < max(completed):
         raise ValueError("adjudication predates its input reviews")
-    labels = _labels(adjudication["units"], documents, final=True)
+    labels = _labels(adjudication["units"], documents, final=True, review_kind=review_kind)
     admitted: dict[str, Document] = {}
     reference: Facts = {}
     development: list[Record] = []
@@ -579,8 +651,12 @@ def receive_reference(
         else:
             development.append(row)
     benchmark = benchmark_digest(admitted, reference)
-    private_reference = {
-        "schema": "v01-mechanical-reference-v1",
+    private_reference: Record = {
+        "schema": (
+            "v01-agent-adjudicated-reference-v1"
+            if review_kind == "agent"
+            else "v01-mechanical-reference-v1"
+        ),
         "target": TARGET,
         "benchmark_sha256": benchmark,
         "documents": {key: asdict(value) for key, value in admitted.items()},
@@ -601,6 +677,21 @@ def receive_reference(
         "input_sha256": expected_hashes,
         "clinical_admission": False,
     }
+    if review_kind == "agent":
+        private_reference.update(
+            reference_kind="agent_adjudicated_source_documentation",
+            comparison_interpretation="agreement_with_agent_reference",
+            reviewer_provenance={
+                key: _decode(raw[key])["reviewer"] for key in paths if key != "packet"
+            },
+            agent_session_isolation_proven=False,
+            agent_execution_records_verified=False,
+            independent_errors_proven=False,
+            adjudication_session_reused=adjudication_session_reused,
+            clinical_accuracy_validated=False,
+            human_workload_estimated=False,
+            timing_semantics="declared_agent_elapsed_seconds_or_unavailable",
+        )
     reference_raw = _encode(private_reference)
     files = {
         "private-index.json": raw["packet"],
@@ -608,12 +699,16 @@ def receive_reference(
         "first-pass-b.json": raw["first_pass_b"],
         "mapping.json": raw["mapping"],
         "adjudication.json": raw["adjudication"],
-        "reference.json": reference_raw,
+        "agent-reference.json" if review_kind == "agent" else "reference.json": reference_raw,
     }
     _write_private(output_dir, files)
     counts = Counter(document.partition for document in admitted.values())
     return _receipt(
-        "private_reference_mechanically_validated",
+        (
+            "private_agent_reference_mechanically_validated"
+            if review_kind == "agent"
+            else "private_reference_mechanically_validated"
+        ),
         {
             "packet_documents": len(documents),
             "admitted_documents": len(admitted),
@@ -623,6 +718,7 @@ def receive_reference(
             "declared_first_pass_reviewers": 2,
         },
         {**expected_hashes, "private_reference": _digest(reference_raw)},
+        review_kind,
     )
 
 
@@ -639,6 +735,8 @@ def main(argv: list[str] | None = None) -> int:
         receive.add_argument("--" + name, type=Path, required=True)
         receive.add_argument("--" + name + "-sha256", required=True)
     receive.add_argument("--output-dir", type=Path, required=True)
+    for command in (prepare, receive):
+        command.add_argument("--review-kind", choices=("agent", "human"), default="agent")
     args = parser.parse_args(argv)
     try:
         if args.command == "prepare":
@@ -650,6 +748,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.output_dir,
                 expected_protocol_sha256=args.protocol_sha256,
                 expected_instructions_sha256=args.instructions_sha256,
+                review_kind=args.review_kind,
             )
         else:
             result = receive_reference(
@@ -663,6 +762,7 @@ def main(argv: list[str] | None = None) -> int:
                     key: getattr(args, key + "_sha256")
                     for key in ("packet", "first_pass_a", "first_pass_b", "mapping", "adjudication")
                 },
+                review_kind=args.review_kind,
             )
         print(json.dumps(result, sort_keys=True))
         return 0
@@ -670,7 +770,7 @@ def main(argv: list[str] | None = None) -> int:
         print(
             json.dumps(
                 {
-                    "schema": "v01-annotation-technical-receipt-v1",
+                    "schema": _schema("annotation-technical-receipt", args.review_kind),
                     "status": "failed",
                     "reason": "private_input_or_output_validation_failed",
                 },

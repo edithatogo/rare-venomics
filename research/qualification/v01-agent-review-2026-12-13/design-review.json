@@ -1,0 +1,109 @@
+{
+  "schema_version": 2,
+  "review_id": "v01-agent-mode-design-20261213",
+  "candidate_revision": "39706133530d2117cb7dd65ae39f2a2fd73de1f3 plus proposed agent-mode amendment",
+  "scope": "Design review only; no actual annotation or candidate execution by these design reviewers",
+  "execution_mode": "actual_separate_read_only_agent_contexts",
+  "reviewers": [
+    {
+      "agent": "/root/v01_remaining_evidence",
+      "role_ids": [
+        "R02",
+        "R04",
+        "R06"
+      ],
+      "model_revision": null,
+      "actual": true
+    },
+    {
+      "agent": "/root/v01_disclosure_audit",
+      "role_ids": [
+        "R05",
+        "R06"
+      ],
+      "model_revision": null,
+      "actual": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "AGENT-D01",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Agent-only review amendment",
+      "evidence": [
+        "https://github.com/edithatogo/rare-venomics/blob/39706133530d2117cb7dd65ae39f2a2fd73de1f3/scripts/clinical_annotation_intake.py",
+        "https://github.com/edithatogo/rare-venomics/blob/39706133530d2117cb7dd65ae39f2a2fd73de1f3/research/agentic-panel-review.md"
+      ],
+      "observation": "All first-pass, mapping and adjudication paths currently require human identity.",
+      "interpretation": "Must be addressed before candidate acceptance.",
+      "recommended_action": "Version every agent form and validate all roles under explicit packet mode; retain explicit legacy compatibility.",
+      "status": "open",
+      "implementation_status": "implemented; independent current-candidate recheck pending"
+    },
+    {
+      "id": "AGENT-D02",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Agent-only review amendment",
+      "evidence": [
+        "https://github.com/edithatogo/rare-venomics/blob/39706133530d2117cb7dd65ae39f2a2fd73de1f3/scripts/clinical_annotation_intake.py",
+        "https://github.com/edithatogo/rare-venomics/blob/39706133530d2117cb7dd65ae39f2a2fd73de1f3/research/agentic-panel-review.md"
+      ],
+      "observation": "Agent timing and consensus cannot establish clinician workload or clinical correctness.",
+      "interpretation": "Must be addressed before candidate acceptance.",
+      "recommended_action": "Preserve null timing, observed runtime and agent-reference-relative claims.",
+      "status": "open",
+      "implementation_status": "implemented; independent current-candidate recheck pending"
+    },
+    {
+      "id": "AGENT-D03",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Agent-only review amendment",
+      "evidence": [
+        "https://github.com/edithatogo/rare-venomics/blob/39706133530d2117cb7dd65ae39f2a2fd73de1f3/scripts/clinical_annotation_intake.py",
+        "https://github.com/edithatogo/rare-venomics/blob/39706133530d2117cb7dd65ae39f2a2fd73de1f3/research/agentic-panel-review.md"
+      ],
+      "observation": "Hashes and distinct IDs declare but do not prove execution/session isolation.",
+      "interpretation": "Must be addressed before candidate acceptance.",
+      "recommended_action": "Retain actual private prompt/execution records, whole-reference provenance and proof flags false.",
+      "status": "open",
+      "implementation_status": "implemented; independent current-candidate recheck pending"
+    },
+    {
+      "id": "AGENT-D04",
+      "role_id": "R02",
+      "severity": "major",
+      "claim_or_check": "Agent-only review amendment",
+      "evidence": [
+        "https://github.com/edithatogo/rare-venomics/blob/39706133530d2117cb7dd65ae39f2a2fd73de1f3/scripts/clinical_annotation_intake.py",
+        "https://github.com/edithatogo/rare-venomics/blob/39706133530d2117cb7dd65ae39f2a2fd73de1f3/research/agentic-panel-review.md"
+      ],
+      "observation": "The sweating subset does not resolve every source/care question.",
+      "interpretation": "Must be addressed before candidate acceptance.",
+      "recommended_action": "Retain the whole issue closure ledger with evidence-backed scope/hold/stop dispositions.",
+      "status": "open",
+      "implementation_status": "implemented; independent current-candidate recheck pending"
+    }
+  ],
+  "decision": "Agent-only source-documentation route supported with versioned provenance, explicit agreement interpretation and unchanged source/privacy controls; final patch review remains separate.",
+  "limitations": [
+    "Design reviewers used immutable GitHub source; their old executor was unavailable.",
+    "No actual clinical records or annotations reviewed.",
+    "No claim of model-diverse or human clinical validation."
+  ],
+  "evidence": [
+    "https://github.com/edithatogo/rare-venomics/blob/39706133530d2117cb7dd65ae39f2a2fd73de1f3/scripts/clinical_annotation_intake.py",
+    "https://github.com/edithatogo/rare-venomics/blob/39706133530d2117cb7dd65ae39f2a2fd73de1f3/research/agentic-panel-review.md"
+  ],
+  "adversarial_findings": [
+    "Changing kind alone could reuse human reference semantics.",
+    "Mandatory per-unit seconds could induce fabricated clinician effort.",
+    "Different reviewer labels alone do not establish isolated sessions.",
+    "Numerical benchmark digest omits provenance and review mode."
+  ],
+  "strongest_alternative_explanation": "Agents can agree because of shared model errors; agreement is not independent clinical correctness.",
+  "attempted_falsification": "Read-only trace of every identity call, source-subject IDs, timing validation, benchmark digest and protocol claims; no executable probes by these design reviewers.",
+  "decision_impact": "Implement packet-bound agent mode, honest provenance/timing and reference-relative claims, then obtain current-candidate reviews."
+}

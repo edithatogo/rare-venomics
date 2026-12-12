@@ -1,0 +1,52 @@
+{
+  "schema": "v01-agent-mode-engineering-recheck-v1",
+  "reviewer": "/root/agent_mode_patch_review",
+  "execution_mode": "actual_separate_read_only_agent",
+  "recorded_by": "root from delivered reviewer report; structured synopsis",
+  "base": "39706133530d2117cb7dd65ae39f2a2fd73de1f3",
+  "candidate_files": {
+    "scripts/clinical_annotation_intake.py": "78bd48243a1989308b2602762505147401302624ce93d2ae625c5798acbf5faf",
+    "scripts/tests/test_clinical_annotation_intake.py": "064b6292fb61c479f90ec6930f4ff2cfbde63a42edca94d5cb9d461b70fef269"
+  },
+  "decision": "accept_bounded_engineering_scope",
+  "finding_id": "AR-01",
+  "finding_status": "resolved",
+  "repair": "Validated mapping reviewer participates alongside A/B in normalized adjudicator-session reuse. Reviewer ID alone does not imply reused session.",
+  "actual_checks": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 uv run --project tools/hf-release --frozen --python 3.15.2 python -B -m unittest discover -s scripts/tests -p test_clinical_annotation_intake.py -v",
+      "exit_code": 0,
+      "tests": 30,
+      "reported_seconds": 0.08
+    },
+    {
+      "check": "Independent repaired session cases",
+      "exit_code": 0,
+      "cases": [
+        {
+          "case": "mapping_only_same_session",
+          "observed_reuse": true,
+          "expected_reuse": true
+        },
+        {
+          "case": "mapping_only_normalized_session_alias",
+          "observed_reuse": true,
+          "expected_reuse": true
+        },
+        {
+          "case": "same_mapping_reviewer_fresh_session",
+          "observed_reuse": false,
+          "expected_reuse": false
+        }
+      ]
+    }
+  ],
+  "hashes_matched_before_and_after": true,
+  "required_findings_remaining": [],
+  "limits": [
+    "Only bounded mechanical intake accepted",
+    "No full Strict/hosted/native-hook or receiving-main acceptance",
+    "No actual source reviews, proven session isolation, clinical validity, N1 or issue closure",
+    "No writes or GitHub mutations by reviewer"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "schema": "v01-agent-mode-scope-review-v1",
+  "reviewer": "/root/agent_scope_review",
+  "execution_mode": "actual_separate_read_only_agent",
+  "recorded_by": "root from delivered reviewer report; structured synopsis",
+  "base": "39706133530d2117cb7dd65ae39f2a2fd73de1f3",
+  "model_revision": null,
+  "decision": "accept_bounded_preparation_scope",
+  "reviewed_files": {
+    "research/qualification/v01-agent-review-2026-12-13/README.md": "901577c387eadfa452fe245dd03bc67c08a78efeb79496b965269fc0c6a2ac36",
+    "research/qualification/v01-agent-review-2026-12-13/protocol-draft.json": "011be2d3496e929a0ccd270c84ed21a3af3819623c44c6222e36da6c3d4e66f8",
+    "research/qualification/v01-agent-review-2026-12-13/reviewer-instructions.md": "cd2c9770761098f7e4d5f86f1dfdbc9fa00f51e616a58118052d71f74f0108f5",
+    "research/qualification/v01-agent-review-2026-12-13/closure-requirements.json": "8f12ec4e5d6e84daa1a8ca3fb3cb88d9a1b2893e603ed25288500d4bbb515adb",
+    "research/qualification/v01-agent-review-2026-12-13/owner-direction.json": "4488b7ccf680963c915de544422cd0ed4c0b0ffd98f592edea6283b562b5d776",
+    "research/qualification/v01-agent-review-2026-12-13/source-origin-care-template.json": "081db45a0b04b1a177462ecf4b1a51d9f9fc2fa919398cdccdd0be40f9092e3d"
+  },
+  "findings": [
+    {
+      "id": "SCOPE-01",
+      "severity": "medium",
+      "observation": "Current registry still had prior human-reference package active and successor unregistered.",
+      "status": "resolved",
+      "recheck": "PR226 package received; new root-only writer package registered; evidence pins matched."
+    },
+    {
+      "id": "SCOPE-02",
+      "severity": "medium_before_evaluation",
+      "observation": "Exact-match false positives could be mislabeled semantic unsupported assertions.",
+      "status": "resolved",
+      "recheck": "README/instructions/protocol/spec distinguish exact mismatch; actual semantic judgment needs a prospective agent audit or remains unmeasured."
+    },
+    {
+      "id": "SCOPE-03",
+      "severity": "low",
+      "observation": "Mapping session was omitted from the generic adjudication reuse flag.",
+      "status": "resolved_by_static_recheck",
+      "recheck": "Mapping identity now participates; engineering reviewer separately executes repair tests."
+    }
+  ],
+  "attempted_falsification": {
+    "source": "invented string: sweating; sweating",
+    "reference": "first sweating span",
+    "prediction": "second sweating span with same assertion/time/subject",
+    "execution": "python -B, existing score(), in memory, no output files",
+    "observed": {
+      "TP": 0,
+      "FP": 1,
+      "FN": 1,
+      "span_errors": 1,
+      "assertion_errors": 0,
+      "time_errors": 0,
+      "subject_errors": 0
+    }
+  },
+  "integrity_checks": {
+    "source_protocol_instruction_and_superseded_hashes": "matched",
+    "received_v1_package_unchanged": true,
+    "dependencies_unchanged": true,
+    "actual_review_or_clinical_completion_claims_found": false
+  },
+  "strongest_alternative_explanation": "High agreement can reflect correlated misconceptions; low exact agreement can reflect different defensible spans.",
+  "remaining_evidence": [
+    "Actual approved private source preparation and source/care review",
+    "Two recorded isolated agent first passes and complete adjudication",
+    "Provenance record review, frozen N0/N1/rules and complete reference-relative results/N2",
+    "Explicit dispositions for each applicable broader issue requirement"
+  ],
+  "limits": [
+    "Preparation interpretation only; no real annotation, clinical validation, N1 or issue closure",
+    "No new human nomination, model diversity or blanket institutional gate",
+    "No writes or GitHub mutations by reviewer"
+  ]
+}

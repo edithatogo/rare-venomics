@@ -1,0 +1,169 @@
+{
+  "schema_version": 2,
+  "review_id": "v01-agent-mode-panel-20261213",
+  "candidate_revision": {
+    "base": "39706133530d2117cb7dd65ae39f2a2fd73de1f3",
+    "files": {
+      "scripts/clinical_annotation_intake.py": "78bd48243a1989308b2602762505147401302624ce93d2ae625c5798acbf5faf",
+      "scripts/tests/test_clinical_annotation_intake.py": "064b6292fb61c479f90ec6930f4ff2cfbde63a42edca94d5cb9d461b70fef269",
+      "research/qualification/v01-agent-review-2026-12-13/reviewer-instructions.md": "cd2c9770761098f7e4d5f86f1dfdbc9fa00f51e616a58118052d71f74f0108f5",
+      "research/qualification/v01-agent-review-2026-12-13/protocol-draft.json": "011be2d3496e929a0ccd270c84ed21a3af3819623c44c6222e36da6c3d4e66f8",
+      "research/qualification/v01-agent-review-2026-12-13/closure-requirements.json": "8f12ec4e5d6e84daa1a8ca3fb3cb88d9a1b2893e603ed25288500d4bbb515adb"
+    }
+  },
+  "scope": "Agent-only intake and prospective documentation scope; invented fixtures only",
+  "execution_mode": "actual_separate_read_only_agent_contexts",
+  "reviewers": [
+    {
+      "agent": "/root/agent_mode_patch_review",
+      "role_ids": [
+        "R05",
+        "R06"
+      ],
+      "mode": "actual read-only candidate review and repair recheck",
+      "result": "accepted",
+      "report": "reviews/engineering-recheck.json"
+    },
+    {
+      "agent": "/root/agent_scope_review",
+      "role_ids": [
+        "R02",
+        "R04",
+        "R06"
+      ],
+      "mode": "actual read-only scientific scope review",
+      "result": "accepted",
+      "report": "reviews/scientific-scope.json"
+    },
+    {
+      "agent": "/root/agent_receiving_review",
+      "role_ids": [
+        "R05",
+        "R06"
+      ],
+      "mode": "actual read-only published-source and failed-hosted evidence review, followed by metadata repair review",
+      "result": "metadata_repair_accepted_fresh_hosted_receiving_pending",
+      "report": "reviews/metadata-repair.json"
+    }
+  ],
+  "findings": [
+    {
+      "id": "AR-01",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Adjudication session provenance",
+      "evidence": [
+        "reviews/engineering-initial.json",
+        "reviews/engineering-recheck.json"
+      ],
+      "observation": "Mapping-only session reuse initially exported false.",
+      "interpretation": "Incorrect provenance summary.",
+      "recommended_action": "Include mapper session in normalized comparison.",
+      "status": "resolved",
+      "repair_evidence": "30 targeted tests and three independently reproduced repaired cases on exact code hash."
+    },
+    {
+      "id": "SCOPE-01",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Current package ownership and requirements",
+      "evidence": [
+        "reviews/scientific-scope.json",
+        "pr226-main-receiving.json"
+      ],
+      "observation": "Prior active human-reference package conflicted with owner direction.",
+      "interpretation": "Current registry needed reconciliation; historical v1 must remain intact.",
+      "recommended_action": "Receive prior package and register current root-only writer package.",
+      "status": "resolved",
+      "repair_evidence": "Agent rechecked registry and evidence hashes; current contracts and conflict checks pass."
+    },
+    {
+      "id": "SCOPE-02",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Unsupported-assertion metric interpretation",
+      "evidence": [
+        "reviews/scientific-scope.json",
+        "protocol-draft.json"
+      ],
+      "observation": "Alternative supported span produces exact-match FP/FN.",
+      "interpretation": "Exact mismatch is not semantic unsupportedness.",
+      "recommended_action": "Separate exact metrics and prespecified semantic audit, otherwise unmeasured.",
+      "status": "resolved",
+      "repair_evidence": "Agent rechecked repaired README/instructions/protocol/spec and instruction/source hashes."
+    },
+    {
+      "id": "HOSTED-01",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Copied historical receiving metadata",
+      "evidence": [
+        "hosted-attempt-1.json",
+        "reviews/metadata-repair.json"
+      ],
+      "observation": "The initial hosted native hook and commit-range privacy scan failed on a public artifact checksum under a credential-oriented field name.",
+      "interpretation": "Independently verified metadata false positive; no full hosted success on the initial head.",
+      "recommended_action": "Use a faithful public evidence projection with precise checksum terminology, preserve the original full record and failed candidate, and qualify the replacement through unchanged hosted gates.",
+      "status": "metadata_repaired_hosted_qualification_pending",
+      "repair_evidence": "Projection faithfulness and all original limitations independently verified; production code/tests unchanged; no suppression or scanner policy change."
+    }
+  ],
+  "decision": "agent_reviews_accept_bounded_candidate_hosted_receiving_pending",
+  "limitations": [
+    "Design reviewers used immutable GitHub source; their old executor was unavailable.",
+    "No actual clinical records or annotations reviewed.",
+    "No claim of model-diverse or human clinical validation."
+  ],
+  "evidence": [
+    {
+      "path": "research/qualification/v01-agent-review-2026-12-13/design-review.json",
+      "sha256": "f25bcfa754d97a90538385e5a020519814f337742b28d6d962d9076b5276ca9f"
+    },
+    {
+      "path": "research/qualification/v01-agent-review-2026-12-13/reviews/engineering-initial.json",
+      "sha256": "c9e3217563ba8fe51684c6abf519703a208dfb4089ffd78cbb3fe9e447f38a1e"
+    },
+    {
+      "path": "research/qualification/v01-agent-review-2026-12-13/reviews/engineering-recheck.json",
+      "sha256": "63a8292642cc72640667bb08a5000ecf9a07234a50e043f03d732879d4595eb4"
+    },
+    {
+      "path": "research/qualification/v01-agent-review-2026-12-13/reviews/scientific-scope.json",
+      "sha256": "162a7b89528f76d7bde060b564fddb02bb41663e6f70bdb0e99a95026b931f5b"
+    },
+    {
+      "path": "research/qualification/v01-agent-review-2026-12-13/local-focused.json",
+      "sha256": "50aff22eb74dada08177dcaa46d88d2d72396021893f7e580d0505d2650fe922"
+    },
+    {
+      "path": "research/qualification/v01-agent-review-2026-12-13/patch-coverage.json",
+      "sha256": "9f1956d310ace65858751ef53914aa698d0c88c4fe40dabe96876555661f99c3"
+    },
+    {
+      "path": "research/qualification/v01-agent-review-2026-12-13/retained-attempts.json",
+      "sha256": "97f9c7513d41e893d84e2292019802e38734b49f9946506caa26d8be0bd48c03"
+    },
+    {
+      "path": "research/qualification/v01-agent-review-2026-12-13/reviews/metadata-repair.json",
+      "sha256": "e1763fa9386b7b7540a90c95913e57b3b36c8af9a81207f17828899ede405391"
+    },
+    {
+      "path": "research/qualification/v01-agent-review-2026-12-13/hosted-attempt-1.json",
+      "sha256": "c973e1c7fa4595375015afac922361367136d1749afd37bc523d2c7c0f960d44"
+    }
+  ],
+  "adversarial_findings": [
+    "Changing kind alone could reuse human reference semantics.",
+    "Mandatory per-unit seconds could induce fabricated clinician effort.",
+    "Different reviewer labels alone do not establish isolated sessions.",
+    "Numerical benchmark digest omits provenance and review mode."
+  ],
+  "strongest_alternative_explanation": "Agents can agree because of shared model errors; agreement is not independent clinical correctness.",
+  "attempted_falsification": [
+    "Initial68 rejected malformed cases, chronology and all-excluded probes on recorded old candidate",
+    "Three session-reuse reproductions and30 tests on repaired code",
+    "Scientific repeated-span evaluator counterexample; immutable v1/graph and exact instruction checks"
+  ],
+  "decision_impact": "Bounded agent-only preparation accepted by agents; actual hosted gates and main receiving remain required. No actual source review or clinical validation inferred.",
+  "integrator_and_only_writer": "root"
+}

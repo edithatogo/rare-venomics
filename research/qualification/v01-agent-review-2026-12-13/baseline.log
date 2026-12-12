@@ -1,0 +1,49 @@
+WARN `pyproject.toml` does not contain a `project` table: /workspace/scratch/18b18f1a523c/rare-venomics-agent-reviews/pyproject.toml
+Downloading cpython-3.15.2-linux-x86_64-gnu (download) (36.5MiB)
+ Downloaded cpython-3.15.2-linux-x86_64-gnu (download)
+Using CPython 3.15.2
+Creating virtual environment at: tools/hf-release/.venv
+Downloading pygments (1.2MiB)
+Downloading pyright (5.9MiB)
+Downloading chardet (1.6MiB)
+Downloading hf-xet (4.1MiB)
+Downloading pip (1.9MiB)
+Downloading ruff (10.9MiB)
+ Downloaded hf-xet
+ Downloaded pip
+ Downloaded chardet
+ Downloaded pygments
+ Downloaded pyright
+ Downloaded ruff
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 50 packages in 836ms
+rust-version: FAILED (127)
+python-version: passed (0)
+uv-version: passed (0)
+cargo-llvm-cov-version: FAILED (127)
+cargo-audit-version: FAILED (127)
+gitleaks-version: FAILED (127)
+actionlint-version: FAILED (127)
+diff: passed (0)
+python-lock: passed (0)
+contracts: FAILED (1)
+workflow-lint: FAILED (127)
+rust-format: FAILED (127)
+rust-clippy: FAILED (127)
+rust-test-debug: FAILED (127)
+rust-test-release: FAILED (127)
+rust-doctests: FAILED (127)
+rust-docs: FAILED (127)
+sesame-rust-format: FAILED (127)
+sesame-rust-clippy: FAILED (127)
+sesame-rust-test-debug: FAILED (127)
+sesame-rust-test-release: FAILED (127)
+sesame-rust-doctests: FAILED (127)
+sesame-rust-docs: FAILED (127)
+python-lint: passed (0)
+python-format: passed (0)
+python-types: passed (0)
+harness-tests: FAILED (1)
+publisher-tests: FAILED (1)

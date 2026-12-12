@@ -1,0 +1,189 @@
+{
+  "schema": "v01-sweating-agent-reference-protocol-draft-v2",
+  "prepared_on": "2026-12-13",
+  "timezone": "Australia/Brisbane",
+  "status": "proposed_reference_preparation_not_N1",
+  "issue": 30,
+  "work_package": "WP-V01-AGENT-REVIEW-01",
+  "question": "Among expanded source-reported sting records with literally blank SWEATING, what documented information do fixed deterministic extractors recover, relative to a frozen agent-adjudicated source reference, with what disagreements and observed agent execution resources?",
+  "source_protocol": {
+    "path": "research/qualification/v01-issue30-2026-12-12/protocol.json",
+    "sha256": "fb9d3087f8cfc87adf2c2dc4e5de60ff722634afada49cd1d73a2958a91bb267"
+  },
+  "sources": [
+    {
+      "snapshot": "original_2017_csv",
+      "bytes": 117462,
+      "sha256": "6bcae337a48217149f217455d656a77fa1c40b671102eeca817ce5ebc3dde42f",
+      "role": "existing source-version identity validation only"
+    },
+    {
+      "snapshot": "expanded_2018_csv",
+      "bytes": 523416,
+      "sha256": "df52a028be50de80035cfceda427716b56c0ffaaeb4caa65606a77b44af7f61d",
+      "role": "only candidate annotation source"
+    }
+  ],
+  "reviewer_instructions": {
+    "path": "research/qualification/v01-agent-review-2026-12-13/reviewer-instructions.md",
+    "sha256": "cd2c9770761098f7e4d5f86f1dfdbc9fa00f51e616a58118052d71f74f0108f5",
+    "instruction_status": "prospective draft; agent review and final nomination examples precede first passes",
+    "human_nomination_required": false
+  },
+  "selection": {
+    "event_type": "exact EVENT_TYPE == sting",
+    "structured_field": "SWEATING",
+    "blank_rule": "strip exterior whitespace then compare to empty string; no nonempty placeholder recoding",
+    "comment_fields": [
+      "EVENT_COMMENTS",
+      "PATIENT_COMMENTS"
+    ],
+    "comment_rule": "retain every nonblank exact field without keyword filtering",
+    "encoding": "cp1252",
+    "text_normalization": "none",
+    "document_unit": "one unchanged comment field",
+    "source_key_semantics": "source record identifier, not a person or event",
+    "eligible_record_count": null,
+    "selected_document_count": null,
+    "no_text_coverage": "retain all otherwise eligible records without nonblank selected comments in coverage counts"
+  },
+  "reference": {
+    "first_passes": 2,
+    "declared_reviewers": "Two distinct agent reviewer/session identifiers; actual provider/model/runtime and exposed version/run metadata retained.",
+    "qualification_and_independence": "Separate session declarations and retained execution records require agent verification. Same-model errors can be correlated; no human or clinical independence claim.",
+    "states": [
+      "pending",
+      "evidence",
+      "no_nominated_fact",
+      "ambiguous",
+      "excluded"
+    ],
+    "ambiguity": "unresolved, incompatible or unrepresentable facts never become reference null",
+    "evidence_attributes": [
+      "start",
+      "end",
+      "literal",
+      "assertion",
+      "time",
+      "subject"
+    ],
+    "offsets": "Python Unicode code points, start inclusive and end exclusive within exact original field",
+    "adjudication": "Preserve original first-pass returns and reasons; bind their whole-file hashes and mapping hash; compute and disclose session reuse.",
+    "third_adjudicator_mandatory": false,
+    "review_kind": "agent",
+    "reference_origin": "agent_adjudicated_source_documentation",
+    "output_file": "agent-reference.json",
+    "output_schema": "v01-agent-adjudicated-reference-v1",
+    "provenance": "Validate declared field types and hash syntax; raw prompts/execution records remain private for separate review. Mechanical intake does not authenticate them.",
+    "timing": "Observed agent run duration; per-unit seconds null when not measured. No imputation or human-workload estimate."
+  },
+  "linkage": {
+    "bases": [
+      "reviewed_event",
+      "reviewed_report",
+      "conservative_possible_overlap"
+    ],
+    "unknowns": "retain unknown report/event/person IDs and unsupported grouping; no invented independent singleton",
+    "same_source_record": "both comment fields remain in the same dependence group",
+    "known_shared_ids": "shared report/event/person identities cannot cross groups",
+    "partition": "each group is entirely development or evaluation; justify and lock before rule development",
+    "interpretation": "dependence group does not establish same-event identity, a unique-person count or independent recruitment"
+  },
+  "analysis_adapter": {
+    "modules": [
+      "scripts/clinical_extraction_eval.py",
+      "scripts/clinical_extraction_baselines.py",
+      "scripts/clinical_extraction_run.py"
+    ],
+    "reference_scope": "Evaluation agent-reference labels only, with development labels separately private.",
+    "structured_observations": [],
+    "comparison": [
+      "structured_only",
+      "literal_baseline",
+      "supplemented_baseline"
+    ],
+    "primary_descriptive_outputs": [
+      "Additional exact-span annotations agreeing with the frozen agent reference",
+      "Exact-reference mismatches and categorical errors; semantic unsupportedness is not inferred from exact-match false positives.",
+      "Observed agent execution/adjudication resources and unavailable timing"
+    ],
+    "retain_separately": [
+      "omitted predictions",
+      "explicit abstentions",
+      "correct-empty agreement",
+      "span/assertion/time/subject errors",
+      "TP/FP/FN and precision/recall/F1",
+      "exclusions and unresolved coverage",
+      "source strata only where independently justified",
+      "First-pass inter-agent disagreement before adjudication",
+      "Adjudication session reuse and retained dissent",
+      "Unknown model/run metadata and unmeasured timing"
+    ],
+    "null_interpretation": "paired agreement from explicit null in place of omission is not recovered clinical information",
+    "group_deletion_range": "descriptive sensitivity only, not a confidence interval",
+    "source_truth": "Source-documentation benchmark only; no independent human validation, symptom truth, incidence, causal effect or clinical deployment.",
+    "reference_identity": "Bind complete private reference SHA-256, schema and reference origin in addition to the numerical benchmark digest.",
+    "metric_interpretation": "All precision/recall/F1/error/agreement values are relative to the agent-adjudicated reference; not independent estimates of clinical correctness.",
+    "semantic_unsupportedness": {
+      "status": "not_computed_by_existing_exact_scorer",
+      "requirement": "A separately prespecified agent source-audit rubric and actual audit; otherwise retain as unmeasured.",
+      "counterexample": "A later source-supported sweating span can differ from the nominated earliest span and incur exact-match FP/FN without being unsupported."
+    }
+  },
+  "decisions_before_evaluation": [
+    {
+      "decision": "Source eligibility, nomination examples and complete agent review instructions",
+      "status": "pending exact-source agent panel acceptance"
+    },
+    {
+      "decision": "Recorded first-pass isolation, provenance and source review acceptance",
+      "status": "pending actual private agent review evidence"
+    },
+    {
+      "decision": "Complete inventory, dependence groups, source strata and locked partitions",
+      "status": "pending actual private preparation and source review"
+    },
+    {
+      "decision": "Dated prior-art delta, source-document estimand and complete N1 analysis family",
+      "status": "pending agent scientific review and recorded prospective disposition"
+    },
+    {
+      "decision": "Clinical acceptability threshold and clinician workload savings",
+      "status": "outside this source-documentation comparison; not measured or claimed",
+      "value": null
+    },
+    {
+      "decision": "Descriptive agreement reporting, uncertainty limits and extraction-error sensitivity",
+      "status": "pending actual group/sample evidence; no inferential interval from group-deletion range",
+      "value": null
+    },
+    {
+      "decision": "Frozen deterministic rules and complete evaluation",
+      "status": "pending agent reference, source acceptance and N1"
+    }
+  ],
+  "authority": {
+    "current_use_institutional_determination": "already satisfied within recorded owner-confirmed scope",
+    "processing": "approved local or specifically approved private environment only",
+    "public_patient_text": false,
+    "automatic_public_aggregate_release": false,
+    "third_party_messages_sent": false
+  },
+  "acceptance": {
+    "actual_private_packet_created": false,
+    "actual_agent_reference_received": false,
+    "agent_execution_records_verified": false,
+    "source_review_accepted": false,
+    "N1_frozen": false,
+    "independent_clinical_validation_performed": false,
+    "human_workload_estimated": false,
+    "issue30_closed": false
+  },
+  "closure_boundary": "Actual source review, agent first passes/adjudication and prospective reference-relative results can satisfy the amended documentation scope. Broader source/care requirements need evidence-backed dispositions. Explicit negative feasibility/stop outcomes are valid. Human nominations and independent clinical validation are not prerequisites for this bounded claim.",
+  "owner_direction": "owner-direction.json",
+  "supersedes": {
+    "path": "research/qualification/v01-reference-intake-2026-12-13/protocol-draft.json",
+    "sha256": "24c363c4888ca188f6201726ef97610f787ce039977d61c62005d0071fd35332",
+    "scope": "Reviewer type, provenance, timing and reference-relative interpretation; no retrospective relabelling of v1 evidence."
+  }
+}

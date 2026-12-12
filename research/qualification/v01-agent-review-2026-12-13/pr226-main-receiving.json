@@ -1,0 +1,149 @@
+{
+  "schema": "v01-pr226-receiving-evidence-projection-v1",
+  "purpose": "Public evidence summary. The complete original receiving record remains unchanged at its source; this projection does not relabel or replace original execution.",
+  "full_receipt": {
+    "url": "https://github.com/edithatogo/rare-venomics/pull/226#issuecomment-7653807178",
+    "canonical_json_sha256": "4bea22337473c3d6b99d615125f1c0c706198401f6fee57e1eb6193bd765620c"
+  },
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 226,
+  "status": "engineering_package_received_on_main",
+  "receiving": {
+    "commit": "39706133530d2117cb7dd65ae39f2a2fd73de1f3",
+    "tree": "ba686c891e582cff7f4d3064ad74f90664130b8f",
+    "parents": [
+      "ca0a2f5932c50c8886309634e608ba3cdac1f57a",
+      "659fde0b6a52b79c6dd982d4e61b640c716bb5d0"
+    ],
+    "tree_matches_reviewed_candidate": true
+  },
+  "reused_exact_blob_readback": {
+    "changed_files": 30,
+    "bytes": 416644,
+    "sha256_and_git_blob_sha1_matches": 30,
+    "unchanged_base_leaves": 1728,
+    "unexpected_changes": 0,
+    "receipt_sha256": "192d957e23e964a12766d148843a5a1cfcf256f7b5e2fe393c73b2a6c2ce7fd5",
+    "durable_comment": "https://github.com/edithatogo/rare-venomics/pull/226#issuecomment-7653448420"
+  },
+  "candidate_hook": {
+    "review_receipt_sha256": "985877cc908965b4f0d8064c1fddf1de65260c1aecb253b96eab0956867b6618",
+    "passed": true,
+    "base": "ca0a2f5932c50c8886309634e608ba3cdac1f57a",
+    "tree": "ba686c891e582cff7f4d3064ad74f90664130b8f",
+    "replay_commit": "1ee4452dae9218cff8d9302b2f32c080d7669a9c"
+  },
+  "actual_main_strict": {
+    "run_id": 48987057126,
+    "attempt": 1,
+    "event": "push",
+    "conclusion": "success",
+    "artifact_id": 16622282870,
+    "artifact_bytes": 314663,
+    "artifact_sha256": "c6b1bed9369b20f60f8102318542a3bd2a63b25218c727cbc403c7cd63d5e1df",
+    "archive_downloaded_hashed_and_opened": true,
+    "digest_matches_api": true,
+    "receipt_sha256": "28f9161cbb373d4f24c822e586b9dc7b943e0e95795a793fd263f956c9e74225",
+    "inspection_receipt_sha256": "305c6735d5fac2bc622550e66a4e3d8ff279a58a54ea637939e4e20a42a06df1",
+    "source_revision": "39706133530d2117cb7dd65ae39f2a2fd73de1f3",
+    "source_tree_sha256": "d80e7f61c3665264fab86490d8d1a2405ef52de574cf8fa7241259006f0407ed",
+    "fingerprint_matches_candidate": true,
+    "coverage_base": "ca0a2f5932c50c8886309634e608ba3cdac1f57a",
+    "dirty_paths": [],
+    "scope": "full",
+    "checks": 44,
+    "passed_checks": 44,
+    "failed_checks": [],
+    "not_applicable_checks": [],
+    "missing_logs": [],
+    "harness": {
+      "tests": 655,
+      "skipped": 5,
+      "passed": true,
+      "log_sha256": "d79cad651d803f3aeeb9c6c693d19a4dd70dbbbb8234132b12f44cdbb9ce6ae4"
+    },
+    "publisher_tests": {
+      "tests": 124,
+      "skipped": 0,
+      "passed": true,
+      "log_sha256": "804f5537f2a3d434a333b82eaec8e74b3c06b04c2b84640abf374d13a6b6b23a"
+    },
+    "annotation_tests": {
+      "tests": 19,
+      "passed": 19
+    },
+    "branch_aware_patch": {
+      "fully_covered_lines": 303,
+      "executable_lines": 327,
+      "percent": 92.66055045871559,
+      "threshold": 90
+    }
+  },
+  "publisher": {
+    "run_id": 48987057115,
+    "source_revision": "39706133530d2117cb7dd65ae39f2a2fd73de1f3",
+    "conclusion": "success",
+    "strict_gate": {
+      "artifact_id": 16622556144,
+      "artifact_sha256": "ef67398a2da8937a9e2e1dc358b9b29218e8c4e0639c102ed071d6d752f0f137",
+      "archive_downloaded_hashed_and_opened": true,
+      "receipt_sha256": "07a9717b218b2663703443639430363f9be65e76445e6cf585c63070bf9f5bf3",
+      "status": "passed",
+      "strict_run_id": 48987057126,
+      "scientific_admission": false
+    },
+    "pipeline": {
+      "job_id": 150674803938,
+      "conclusion": "success",
+      "source_bound_status": "already_published_verified",
+      "artifact_id": 16622154096,
+      "artifact_bytes": 83140,
+      "archive_sha256": "0536ef7ecaf7388fffd4c3dec25125255bc37062ce7f92cb809e9717d2ad1cfc",
+      "digest_verified_from_github_artifact_metadata": true,
+      "archive_locally_opened": false,
+      "inspection_limit": "Executor went offline after main Strict/gate inspection. Final pipeline ZIP was not locally hashed or unpacked; source-bound decoded job log and completed workflow/steps were inspected."
+    },
+    "new_release_manifest_or_pipeline_registration": false
+  },
+  "contexts": {
+    "total": 19,
+    "success": 16,
+    "skipped": 3,
+    "incomplete": 0,
+    "failures": 0,
+    "skip_basis": {
+      "dependency-review": "PR-only job on push",
+      "publish": "Legacy workflow_dispatch-only device route",
+      "verify-assurance-release": "Conditional assurance publication was not activated; hosted-assurance completed success"
+    }
+  },
+  "classic_status": {
+    "context": "codecov/patch",
+    "state": "success",
+    "details": "Public numeric status identifier is retained in the complete original receipt."
+  },
+  "independent_context_review": {
+    "reviewer": "/root/v01_disclosure_audit",
+    "observed_at_utc": "2026-12-12T14:55:14.139Z",
+    "same_commit_tree_parents_and_final_contexts": true,
+    "all_five_workflows_completed_successfully": true
+  },
+  "retained_limits": {
+    "inspection_parser_repair": "Initial read-only wrapper overescaped regexes/newline. Initial output retained; corrected parser verified actual passing logs. No workflow rerun.",
+    "final_local_receipt_save": "unavailable_executor_offline; persist this JSON in PR226",
+    "github_mutations_by_verifier": 0,
+    "reruns": 0,
+    "official_owner_device_accepted": false,
+    "clinical_data_processed": false,
+    "actual_human_reference_received": false,
+    "scientific_admission": false,
+    "issue30_closure_inferred": false
+  },
+  "projection_review": {
+    "reason": "A credential-oriented field name in the full metadata record caused a generic-key detector to match a public archive digest. The original receipt and failed attempt remain retained.",
+    "source_digest_is_access_credential": false,
+    "scanner_configuration_changed": false,
+    "finding_dismissed_or_suppressed": false,
+    "source_metadata_run": 48987057115
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "schema": "v01-agent-review-local-focused-v1",
+  "observed_at_utc": "2026-12-12T22:52:44.750082+00:00",
+  "base": "39706133530d2117cb7dd65ae39f2a2fd73de1f3",
+  "files": {
+    "scripts/clinical_annotation_intake.py": "78bd48243a1989308b2602762505147401302624ce93d2ae625c5798acbf5faf",
+    "scripts/tests/test_clinical_annotation_intake.py": "064b6292fb61c479f90ec6930f4ff2cfbde63a42edca94d5cb9d461b70fef269"
+  },
+  "checks": [
+    {
+      "name": "focused-tests",
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "python",
+        "-m",
+        "coverage",
+        "run",
+        "--branch",
+        "--data-file",
+        "/workspace/scratch/18b18f1a523c/v01-agent-review-validation/coverage-agent",
+        "--source=clinical_annotation_intake",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_clinical_annotation_intake.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.24,
+      "log_sha256": "2a78b3b94ae08b55ad1518ff3261f11afa98d4ff620be7895e0298cf007350ea"
+    },
+    {
+      "name": "coverage-xml",
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "python",
+        "-m",
+        "coverage",
+        "xml",
+        "--data-file",
+        "/workspace/scratch/18b18f1a523c/v01-agent-review-validation/coverage-agent",
+        "-o",
+        "/workspace/scratch/18b18f1a523c/v01-agent-review-validation/coverage-agent.xml"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.105,
+      "log_sha256": "0198387c7c77050e75d35069e2b593d15aa682bf29f4821cbf438e5f5ff5a131"
+    },
+    {
+      "name": "coverage-json",
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "python",
+        "-m",
+        "coverage",
+        "json",
+        "--data-file",
+        "/workspace/scratch/18b18f1a523c/v01-agent-review-validation/coverage-agent",
+        "-o",
+        "/workspace/scratch/18b18f1a523c/v01-agent-review-validation/coverage-agent.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.16,
+      "log_sha256": "bac4b9245fe6eda27b060ffd5b2fc282071d29d6ddcb1a9d4414c96aaa9e584e"
+    },
+    {
+      "name": "ruff-check",
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "ruff",
+        "check",
+        "scripts/clinical_annotation_intake.py",
+        "scripts/tests/test_clinical_annotation_intake.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.031,
+      "log_sha256": "c496ef84206c95bbe17639fa4c496c92e9ec52784932bce71ca17427b36b7d97"
+    },
+    {
+      "name": "ruff-format",
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "ruff",
+        "format",
+        "--check",
+        "scripts/clinical_annotation_intake.py",
+        "scripts/tests/test_clinical_annotation_intake.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.015,
+      "log_sha256": "6006438aa2783feb021b751623d63fd5f9454ddd6ecc2ff584253a85aa1211d6"
+    },
+    {
+      "name": "pyright",
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "pyright",
+        "scripts/clinical_annotation_intake.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.082,
+      "log_sha256": "0c19b353abea75b6a2c455b9a39057025b58326cbafcd085cf5d4a2636505f2d"
+    },
+    {
+      "name": "coverage-json-recheck",
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "python",
+        "-m",
+        "coverage",
+        "json",
+        "--data-file",
+        "/workspace/scratch/18b18f1a523c/v01-agent-review-validation/coverage-agent",
+        "-o",
+        "/workspace/scratch/18b18f1a523c/v01-agent-review-validation/agent-module-coverage.json"
+      ],
+      "exit_code": 0,
+      "log_sha256": "d43e15e694b332d03b6e0a0698204fa324e6ea7b0b71a44d544899c76c276644"
+    },
+    {
+      "name": "coverage-xml-recheck",
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "python",
+        "-m",
+        "coverage",
+        "xml",
+        "--data-file",
+        "/workspace/scratch/18b18f1a523c/v01-agent-review-validation/coverage-agent",
+        "-o",
+        "/workspace/scratch/18b18f1a523c/v01-agent-review-validation/agent-module-cobertura.xml"
+      ],
+      "exit_code": 0,
+      "log_sha256": "0286299b81da364dcad5f06ea03ae0e2522526440b2c69eb15c48d60889fc0be"
+    },
+    {
+      "name": "patch-coverage",
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "diff-cover",
+        "/workspace/scratch/18b18f1a523c/v01-agent-review-validation/agent-module-cobertura.xml",
+        "--compare-branch",
+        "39706133530d2117cb7dd65ae39f2a2fd73de1f3",
+        "--include-untracked",
+        "--branch-coverage",
+        "--fail-under",
+        "90",
+        "--format",
+        "json:/workspace/scratch/18b18f1a523c/v01-agent-review-validation/patch-coverage.json"
+      ],
+      "exit_code": 0,
+      "log_sha256": "a4fb8b92c96110a9f7e49bace62e3252f2dfcfc43e2be25085f7edd7a35e10be"
+    }
+  ],
+  "clinical_rows_processed": false
+}

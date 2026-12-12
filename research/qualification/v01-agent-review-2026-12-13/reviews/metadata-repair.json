@@ -1,0 +1,178 @@
+{
+  "schema": "independent-pr-evidence-projection-repair-review-v1",
+  "reviewer": "/root/agent_receiving_review",
+  "observed_at": "2026-12-12T23:06:34.742386+00:00",
+  "status": "accepted_metadata_repair_only",
+  "projection": {
+    "path": "research/qualification/v01-agent-review-2026-12-13/pr226-main-receiving.json",
+    "bytes": 6136,
+    "sha256": "9737418b9bc4cfef75337656d7f1925833dd4e1f4d16f363c2badfc2c5fda654"
+  },
+  "retained_attempt": {
+    "path": "research/qualification/v01-agent-review-2026-12-13/hosted-attempt-1.json",
+    "bytes": 1762,
+    "sha256": "c973e1c7fa4595375015afac922361367136d1749afd37bc523d2c7c0f960d44"
+  },
+  "source": {
+    "url": "https://github.com/edithatogo/rare-venomics/pull/226#issuecomment-7653807178",
+    "comment_updated_at": "2026-12-12T15:02:20Z",
+    "json_bytes": 8336,
+    "json_sha256": "4bea22337473c3d6b99d615125f1c0c706198401f6fee57e1eb6193bd765620c",
+    "body_sha256": "337b9049e8e1d89e6610b9963e3975983a36729aee4ce576b20995c4343ea9b2"
+  },
+  "checks": [
+    {
+      "name": "expected_projection_sha256",
+      "passed": true
+    },
+    {
+      "name": "full_source_pointer",
+      "passed": true
+    },
+    {
+      "name": "full_source_json_hash",
+      "passed": true
+    },
+    {
+      "name": "unchanged_original_repository",
+      "passed": true
+    },
+    {
+      "name": "unchanged_original_pull_request",
+      "passed": true
+    },
+    {
+      "name": "unchanged_original_status",
+      "passed": true
+    },
+    {
+      "name": "unchanged_original_receiving",
+      "passed": true
+    },
+    {
+      "name": "unchanged_original_reused_exact_blob_readback",
+      "passed": true
+    },
+    {
+      "name": "unchanged_original_candidate_hook",
+      "passed": true
+    },
+    {
+      "name": "unchanged_original_actual_main_strict",
+      "passed": true
+    },
+    {
+      "name": "unchanged_original_independent_context_review",
+      "passed": true
+    },
+    {
+      "name": "all_original_retained_limitations_preserved",
+      "passed": true
+    },
+    {
+      "name": "context_summary_and_skip_basis_faithful",
+      "passed": true
+    },
+    {
+      "name": "classic_status_summary_faithful",
+      "passed": true
+    },
+    {
+      "name": "publisher_run_id",
+      "passed": true
+    },
+    {
+      "name": "publisher_source_revision",
+      "passed": true
+    },
+    {
+      "name": "publisher_conclusion",
+      "passed": true
+    },
+    {
+      "name": "publisher_strict_gate",
+      "passed": true
+    },
+    {
+      "name": "publisher_new_release_manifest_or_pipeline_registration",
+      "passed": true
+    },
+    {
+      "name": "pipeline_job_id",
+      "passed": true
+    },
+    {
+      "name": "pipeline_conclusion",
+      "passed": true
+    },
+    {
+      "name": "pipeline_artifact_id",
+      "passed": true
+    },
+    {
+      "name": "pipeline_artifact_bytes",
+      "passed": true
+    },
+    {
+      "name": "pipeline_source_bound_status",
+      "passed": true
+    },
+    {
+      "name": "pipeline_archive_digest_exactly_retained",
+      "passed": true
+    },
+    {
+      "name": "pipeline_inspection_limit_exactly_retained",
+      "passed": true
+    },
+    {
+      "name": "pipeline_digest_independently_matches_live_github_metadata",
+      "passed": true
+    },
+    {
+      "name": "failed_head_tree_base_preserved",
+      "passed": true
+    },
+    {
+      "name": "failed_hosted_run_and_jobs_preserved",
+      "passed": true
+    },
+    {
+      "name": "both_gitleaks_detection_modes_preserved",
+      "passed": true
+    },
+    {
+      "name": "failure_artifact_matches_downloaded_archive",
+      "passed": true
+    },
+    {
+      "name": "failed_hook_not_promoted_to_success",
+      "passed": true
+    },
+    {
+      "name": "advisory_and_blocking_counts_preserved",
+      "passed": true
+    },
+    {
+      "name": "unchanged_previously_reviewed_scripts/clinical_annotation_intake.py",
+      "passed": true
+    },
+    {
+      "name": "unchanged_previously_reviewed_scripts/tests/test_clinical_annotation_intake.py",
+      "passed": true
+    },
+    {
+      "name": "no_workflow_or_scanner_modifications",
+      "passed": true
+    }
+  ],
+  "required_findings": [],
+  "reasoning": "Projection preserves original receiving identity, strict and candidate-hook evidence, context outcomes and all original execution/scientific limitations; original exact full record is retained by URL and checksum. Renamed public digest agrees with independently retrieved GitHub artifact metadata. The retained failed-attempt record agrees with independently downloaded/hashed/opened native-hook artifact and both actual scan modes.",
+  "limitations": [
+    "This is acceptance of the metadata repair only; the replacement head has not yet been published or reviewed.",
+    "Fresh exact-head readback, full current hosted checks and actual native-hook replay evidence remain required.",
+    "Receiving-main verification remains required after protected merge.",
+    "Prior main execution was not rerun; provenance faithfulness was reviewed against the independently fetched original record and available live metadata.",
+    "No code/scientific retesting, repository edits, GitHub mutations or clinical-data processing was performed."
+  ]
+}

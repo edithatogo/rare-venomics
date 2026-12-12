@@ -1,4 +1,4 @@
-"""Invented source and human declarations only; no clinical qualification."""
+"""Invented sources and reviewer declarations only; no clinical qualification."""
 
 from __future__ import annotations
 
@@ -40,6 +40,8 @@ def identity(suffix):
 
 
 class AnnotationIntakeTests(unittest.TestCase):
+    review_kind = "human"
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
@@ -130,6 +132,7 @@ class AnnotationIntakeTests(unittest.TestCase):
             output,
             expected_protocol_sha256=self.protocol_hash,
             expected_instructions_sha256=self.instructions_hash,
+            review_kind=self.review_kind,
         )
 
     def _complete(self):
@@ -214,6 +217,7 @@ class AnnotationIntakeTests(unittest.TestCase):
             self.paths["adjudication"],
             output,
             expected_hashes=pins,
+            review_kind=self.review_kind,
         )
         return receipt, output
 
@@ -594,6 +598,8 @@ class AnnotationIntakeTests(unittest.TestCase):
     def test_cli_returns_only_technical_receipt_and_generic_failure(self):
         args = [
             "prepare",
+            "--review-kind",
+            "human",
             "--protocol",
             str(self.protocol),
             "--protocol-sha256",
@@ -616,7 +622,7 @@ class AnnotationIntakeTests(unittest.TestCase):
         self.assertNotIn("PRIVATE-source", stdout.getvalue() + stderr.getvalue())
         self._complete()
         pins = self._pins()
-        receive_args = ["receive"]
+        receive_args = ["receive", "--review-kind", "human"]
         for key, path in self.paths.items():
             name = key.replace("_", "-")
             receive_args.extend(["--" + name, str(path), "--" + name + "-sha256", pins[key]])
@@ -638,6 +644,255 @@ class AnnotationIntakeTests(unittest.TestCase):
         self.assertEqual(json.loads(stdout.getvalue())["status"], "failed")
         for private in ("PRIVATE-sensitive-timestamp", "PRIVATE-source", str(self.root)):
             self.assertNotIn(private, stdout.getvalue() + stderr.getvalue())
+
+
+def agent_identity(suffix):
+    return {
+        "reviewer_id": "PRIVATE-agent-" + suffix,
+        "kind": "agent",
+        "provider": "Invented fixture provider",
+        "model": "Invented fixture model",
+        "model_revision": None,
+        "runtime": "Invented fixture runtime",
+        "session_id": "PRIVATE-session-" + suffix,
+        "run_id": None,
+        "prompt_sha256": "a" * 64,
+        "execution_record_sha256": "b" * 64,
+        "elapsed_seconds": None,
+        "completed_at": "2026-01-01T10:00:00Z",
+    }
+
+
+class AgentAnnotationIntakeTests(unittest.TestCase):
+    def setUp(self):
+        self.f = AnnotationIntakeTests()
+        self.f.review_kind = "agent"
+        self.f.setUp()
+        self.addCleanup(self.f.doCleanups)
+
+    def _complete(self):
+        self.f._complete()
+        for value, suffix in (
+            (self.f.a, "A"),
+            (self.f.b, "B"),
+            (self.f.mapping, "M"),
+            (self.f.adjudication, "C"),
+        ):
+            value["reviewer"] = agent_identity(suffix)
+        for value in (self.f.a, self.f.b):
+            del value["independent_first_pass"]
+            value["isolated_first_pass"] = True
+
+    def test_packet_and_all_roles_are_explicitly_agent_review(self):
+        self.assertEqual(self.f.packet["schema"], "v01-annotation-packet-v2")
+        self.assertEqual(self.f.packet["review_kind"], "agent")
+        self.assertEqual(self.f.prepare_receipt["review_kind"], "agent")
+        for value in (self.f.a, self.f.b, self.f.mapping, self.f.adjudication):
+            self.assertTrue(value["schema"].endswith("-v2"))
+            self.assertEqual(value["reviewer"]["kind"], "agent")
+            self.assertNotIn("person_id", value["reviewer"])
+            self.assertNotIn("expertise", value["reviewer"])
+            self.assertIsNone(value["reviewer"]["session_id"])
+        self.assertIsNone(self.f.a["isolated_first_pass"])
+        self.assertIn("person_id", self.f.mapping["units"][0])
+
+    def test_agent_reference_is_distinct_and_preserves_provenance_and_originals(self):
+        self._complete()
+        pins = self.f._pins()
+        originals = {key: path.read_bytes() for key, path in self.f.paths.items()}
+        receipt, output = self.f._receive(pins=pins)
+        self.assertFalse((output / "reference.json").exists())
+        private = json.loads((output / "agent-reference.json").read_text())
+        self.assertEqual(private["schema"], "v01-agent-adjudicated-reference-v1")
+        self.assertEqual(private["reference_kind"], "agent_adjudicated_source_documentation")
+        self.assertEqual(private["comparison_interpretation"], "agreement_with_agent_reference")
+        self.assertEqual(private["reviewer_provenance"]["first_pass_a"], self.f.a["reviewer"])
+        self.assertEqual(private["input_sha256"], pins)
+        self.assertEqual(private["structured_observations"], [])
+        self.assertFalse(private["adjudication_session_reused"])
+        for key in (
+            "clinical_admission",
+            "clinical_accuracy_validated",
+            "independent_errors_proven",
+            "agent_session_isolation_proven",
+            "agent_execution_records_verified",
+            "human_workload_estimated",
+        ):
+            self.assertIs(private[key], False)
+        for key, name in (
+            ("packet", "private-index.json"),
+            ("first_pass_a", "first-pass-a.json"),
+            ("first_pass_b", "first-pass-b.json"),
+            ("mapping", "mapping.json"),
+            ("adjudication", "adjudication.json"),
+        ):
+            self.assertEqual((output / name).read_bytes(), originals[key])
+        self.assertEqual(receipt["status"], "private_agent_reference_mechanically_validated")
+        self.assertEqual(
+            receipt["whole_file_sha256"]["private_reference"],
+            digest(output / "agent-reference.json"),
+        )
+        public = json.dumps(receipt)
+        for sentinel in (
+            "PRIVATE",
+            "Invented fixture",
+            "No sweating",
+            str(self.f.root),
+            *self.f.docs,
+        ):
+            self.assertNotIn(sentinel, public)
+
+    def test_first_passes_require_distinct_sessions_and_isolation_declarations(self):
+        self._complete()
+        original = copy.deepcopy(self.f.b)
+        for field in ("session_id", "reviewer_id"):
+            self.f.b["reviewer"][field] = " " + self.f.a["reviewer"][field].upper() + " "
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "distinct"):
+                self.f._receive()
+            self.f.b = copy.deepcopy(original)
+        for value in (None, False, 1):
+            self.f.a["isolated_first_pass"] = value
+            with (
+                self.subTest(value=value),
+                self.assertRaisesRegex(ValueError, "first-pass declaration"),
+            ):
+                self.f._receive()
+
+    def test_agent_provenance_requires_actual_identifiers_or_explicit_unavailable_fields(self):
+        self._complete()
+        original = copy.deepcopy(self.f.a["reviewer"])
+        mutations = [
+            (key, None) for key in ("provider", "model", "runtime", "session_id", "reviewer_id")
+        ]
+        mutations += [
+            ("model_revision", 1),
+            ("run_id", []),
+            ("prompt_sha256", "PRIVATE-not-a-hash"),
+            ("execution_record_sha256", "F" * 64),
+            ("elapsed_seconds", -1),
+            ("elapsed_seconds", True),
+            ("elapsed_seconds", float("nan")),
+            ("completed_at", "2026-01-01T10:00:00"),
+        ]
+        for field, value in mutations:
+            self.f.a["reviewer"] = {**original, field: value}
+            with self.subTest(field=field, value=value), self.assertRaises(ValueError) as caught:
+                self.f._receive()
+            self.assertNotIn("PRIVATE", str(caught.exception))
+        self.f.a["reviewer"] = {
+            **original,
+            "model_revision": "fixture-1",
+            "run_id": "PRIVATE-run-A",
+            "elapsed_seconds": 8.25,
+        }
+        self.f._receive()
+
+    def test_all_roles_reject_mixed_modes_and_legacy_requires_explicit_selection(self):
+        self._complete()
+        for value in (self.f.a, self.f.b, self.f.mapping, self.f.adjudication):
+            original = copy.deepcopy(value)
+            value["reviewer"] = identity("H")
+            with self.subTest(role=value["schema"]), self.assertRaises(ValueError):
+                self.f._receive()
+            value.clear()
+            value.update(original)
+            value["schema"] = value["schema"].replace("-v2", "-v1")
+            with self.subTest(schema=value["schema"]), self.assertRaises(ValueError):
+                self.f._receive()
+            value.clear()
+            value.update(original)
+        self.f.review_kind = "human"
+        with self.assertRaises(ValueError):
+            self.f._receive()
+        self.f.review_kind = "agent"
+        self.f.packet["review_kind"] = "human"
+        write_json(self.f.paths["packet"], self.f.packet)
+        with self.assertRaisesRegex(ValueError, "review kind"):
+            self.f._receive()
+
+    def test_unobserved_agent_unit_timing_stays_null_and_reuse_is_disclosed(self):
+        self._complete()
+        for value in (self.f.a, self.f.b, self.f.mapping, self.f.adjudication):
+            for row in value["units"]:
+                row["seconds"] = None
+        self.f.adjudication["reviewer"] = copy.deepcopy(self.f.a["reviewer"])
+        self.f.adjudication["reviewer"]["elapsed_seconds"] = 12.5
+        receipt, output = self.f._receive()
+        private = json.loads((output / "agent-reference.json").read_text())
+        self.assertTrue(private["adjudication_session_reused"])
+        self.assertIsNone(private["reviewer_provenance"]["first_pass_a"]["elapsed_seconds"])
+        self.assertEqual(private["reviewer_provenance"]["adjudication"]["elapsed_seconds"], 12.5)
+        self.assertTrue(
+            all(
+                row["seconds"] is None
+                for row in json.loads((output / "first-pass-a.json").read_text())["units"]
+            )
+        )
+        self.assertFalse(receipt["human_workload_estimated"])
+        self.assertEqual(
+            receipt["timing_semantics"], "declared_agent_elapsed_seconds_or_unavailable"
+        )
+        self.f.a["units"][0]["seconds"] = -1
+        with self.assertRaises(ValueError):
+            self.f._receive()
+
+    def test_agent_mode_retains_linkage_and_ambiguity_holds(self):
+        self._complete()
+        original = copy.deepcopy(self.f.mapping)
+        self.f.mapping["units"][2]["partition"] = "development"
+        with self.assertRaisesRegex(ValueError, "crosses partitions"):
+            self.f._receive()
+        self.f.mapping = original
+        self.f.adjudication["units"][0].update(status="ambiguous", evidence=None)
+        with self.assertRaisesRegex(ValueError, "unresolved adjudication"):
+            self.f._receive()
+
+    def test_fresh_adjudication_session_with_same_reviewer_id_is_not_session_reuse(self):
+        self._complete()
+        self.f.adjudication["reviewer"]["reviewer_id"] = self.f.a["reviewer"]["reviewer_id"]
+        _, output = self.f._receive()
+        private = json.loads((output / "agent-reference.json").read_text())
+        self.assertFalse(private["adjudication_session_reused"])
+
+    def test_adjudication_reuse_of_mapping_session_is_disclosed(self):
+        self._complete()
+        self.f.adjudication["reviewer"]["session_id"] = (
+            " " + self.f.mapping["reviewer"]["session_id"].upper() + " "
+        )
+        _, output = self.f._receive()
+        private = json.loads((output / "agent-reference.json").read_text())
+        self.assertTrue(private["adjudication_session_reused"])
+
+    def test_default_agent_cli_never_reports_human_reference_or_private_failures(self):
+        self._complete()
+        pins = self.f._pins()
+        args = ["receive"]
+        for key, path in self.f.paths.items():
+            name = key.replace("_", "-")
+            args.extend(["--" + name, str(path), "--" + name + "-sha256", pins[key]])
+        args.extend(["--output-dir", str(self.f.root / "cli-agent-reference")])
+        stdout = io.StringIO()
+        with contextlib.redirect_stdout(stdout):
+            self.assertEqual(main(args), 0)
+        receipt = json.loads(stdout.getvalue())
+        self.assertEqual(receipt["schema"], "v01-annotation-technical-receipt-v2")
+        self.assertEqual(receipt["review_kind"], "agent")
+        self.assertNotIn("PRIVATE", stdout.getvalue())
+        stdout = io.StringIO()
+        with contextlib.redirect_stdout(stdout):
+            self.assertEqual(main(args), 1)
+        self.assertEqual(json.loads(stdout.getvalue())["status"], "failed")
+        self.assertNotIn(str(self.f.root), stdout.getvalue())
+
+    def test_empty_agent_selection_is_a_negative_result_without_reference(self):
+        for row in self.f.source_rows:
+            row[2] = "observed"
+        self.f._sources()
+        output = self.f.root / "empty-agent-packet"
+        receipt = self.f._prepare(output)
+        self.assertEqual(receipt["status"], "no_eligible_documents")
+        self.assertEqual(receipt["review_kind"], "agent")
+        self.assertEqual([path.name for path in output.iterdir()], ["private-index.json"])
 
 
 if __name__ == "__main__":

@@ -1,0 +1,56 @@
+{
+  "schema": "v01-agent-mode-engineering-review-v1",
+  "reviewer": "/root/agent_mode_patch_review",
+  "execution_mode": "actual_separate_read_only_agent",
+  "recorded_by": "root from delivered reviewer report; structured synopsis",
+  "base": "39706133530d2117cb7dd65ae39f2a2fd73de1f3",
+  "candidate_files": {
+    "scripts/clinical_annotation_intake.py": "5e56b210fc2f6fd40277376c6c9aee7d132f54d754cf1ebcf08bc8c3c8be078c",
+    "scripts/tests/test_clinical_annotation_intake.py": "a5ca42b9c2afb8b5a4e838d0ab2e08f8d10cfcd39e2d25b89cd7949b9c80c8b8"
+  },
+  "decision": "request_changes",
+  "finding": {
+    "id": "AR-01",
+    "severity": "P2",
+    "observation": "Mapping-only adjudication session reuse was accepted but exported as false.",
+    "actual_counterexample": {
+      "mapping_and_adjudication_sessions_equal": true,
+      "adjudication_session_reused": false
+    },
+    "required_repair": "Include normalized mapping session among prior sessions; retain permitted reuse and accurate disclosure."
+  },
+  "actual_checks": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 uv run --project tools/hf-release --frozen --python 3.15.2 python -B -m unittest discover -s scripts/tests -p test_clinical_annotation_intake.py -v",
+      "exit_code": 0,
+      "tests": 29,
+      "reported_seconds": 0.074
+    },
+    {
+      "check": "Independent invented session/chronology harness",
+      "mapping_reuse_flag": "incorrect_false",
+      "same_model_run_record_different_sessions": "accepted_with_proof_flags_false",
+      "adjudication_predates_inputs": "rejected"
+    },
+    {
+      "check": "All-role malformed identity and unit timing",
+      "mutations": 68,
+      "rejected": 68
+    },
+    {
+      "check": "All units excluded via CLI",
+      "exit_code": 1,
+      "output_directory_created": false,
+      "status": "failed",
+      "stderr_empty": true,
+      "private_sentinel_disclosed": false
+    }
+  ],
+  "strongest_alternative_explanation": "Distinct declared sessions may share model errors or fabricated/copied provenance; metadata syntax does not authenticate execution.",
+  "limits": [
+    "Initial candidate only; later repair separately rechecked",
+    "No real source narratives",
+    "No full Strict/native-hook/hosted/receiving claims",
+    "No file writes or GitHub mutations by reviewer"
+  ]
+}

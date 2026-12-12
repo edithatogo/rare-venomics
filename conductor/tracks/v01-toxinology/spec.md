@@ -91,6 +91,30 @@ foregrounds distinct contribution without suppressing relevant negative results.
 
 ## Method and data gates
 
+### Current issue #30 documentation increment
+
+The owner's 13 December 2026 direction requires agent-only reviews. Use the
+[versioned agent-reference protocol](../../../research/qualification/v01-agent-review-2026-12-13/protocol-draft.json)
+for the bounded source-documentation comparison: two separately recorded first
+passes, source-supported adjudication, preserved originals, explicit session
+reuse and complete source/care dispositions. No human reviewer nomination is
+required. All agents must use the applicable approved processing arrangement.
+
+The estimand is agreement with the frozen agent-adjudicated reference. Report
+precision, recall, F1 and inter-agent agreement as relative to that reference;
+valid spans alone do not establish semantics. Exact-match false positives and
+span disagreements must not be relabelled unsupported assertions. Such semantic
+judgments need a separately prespecified agent source audit or remain unmeasured.
+Record actual agent execution resources or unavailable timing. Independent
+clinical validation, clinical acceptability thresholds and clinician workload
+savings are unperformed claims outside this increment, not hidden human-review
+conditions. The reference file's schema, origin and complete hash accompany
+the numerical benchmark digest. Keep the source, dependence, prospective
+analysis and complete-result controls below. Stronger clinical claims retain
+their separate evidential requirements.
+
+### General clinical inference boundary
+
 Follow existing N0–N3, source access/ethics, per-artifact rights,
 biological/event independence, method qualification and official-device policy.
 Compare structured-only and deterministic rules/dictionary extraction before any
