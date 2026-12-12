@@ -431,6 +431,26 @@ class PinnedSource(unittest.TestCase):
                     qualify_limma.main()
                 self.assertEqual(manifest.read_bytes(), original)
 
+    def test_default_contract_retains_qualified_pin_while_scale_receiving_fails(self):
+        root = Path(__file__).resolve().parents[2]
+        contract_revision = qualify_limma.read_manifest(
+            root / "research/contracts/limma-named-v1.json"
+        )
+        candidate = json.loads(
+            (root / "research/qualification/limma-canonical-receiving-2026-12-10.json").read_text(
+                encoding="utf-8"
+            )
+        )["atlas_pin_candidate"]
+        scale_receiving = json.loads(
+            (
+                root
+                / "research/qualification/pr188-follow-on-2026-12-12/full-exchange-receiving.json"
+            ).read_text(encoding="utf-8")
+        )
+        if scale_receiving["current_all_existing_tolerances_met"] is False:
+            self.assertNotEqual(contract_revision, candidate["new_revision"])
+            self.assertEqual(contract_revision, candidate["prior_named_contract_revision"])
+
 
 if __name__ == "__main__":
     unittest.main()

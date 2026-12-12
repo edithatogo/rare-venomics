@@ -1702,7 +1702,7 @@
     {
       "id": "WP-LIMMA-FOLLOWON-01",
       "objective": "Reconcile held PR188 with current main, receive exact numerical failure evidence, and complete independently reviewed source/runtime qualification without treating diagnostic execution as numerical or scientific acceptance.",
-      "status": "active",
+      "status": "received",
       "milestones": [
         "T07.synthetic_consumer",
         "T07.consumer_contract",
@@ -1805,6 +1805,18 @@
           "path": "research/qualification/pr188-follow-on-2026-12-12/full-exchange-receiving.json",
           "sha256": "362dd998b442e5d6192d5d9de4ce6cd1f37ce009177315e339eccbcc3e13d7c6",
           "source_sha": "30b638b52e81412f5ee5c048803f5d81bef0eba2"
+        },
+        {
+          "kind": "acceptance",
+          "path": "research/qualification/pr188-follow-on-2026-12-12/pr188-receiving-and-pin-repair-2026-12-12.json",
+          "sha256": "69d2e9b752425b9a20b8b84aa92025382919ebc6edbece931d14d24de4926ba8",
+          "source_sha": "2d911eb5244b5a973a4a065752ddb5bd63de6590"
+        },
+        {
+          "kind": "receiving",
+          "path": "research/qualification/pr188-follow-on-2026-12-12/pr188-receiving-and-pin-repair-2026-12-12.json",
+          "sha256": "69d2e9b752425b9a20b8b84aa92025382919ebc6edbece931d14d24de4926ba8",
+          "source_sha": "2d911eb5244b5a973a4a065752ddb5bd63de6590"
         }
       ],
       "exclusions": [
@@ -1818,7 +1830,62 @@
         "The subsequent PR221 base reconciliation targets received main cfaf051b482ec33a141e38f62b9d361dea752768 while preserving measured PR188 head 7e936062d68ea519d38e05f86b78418335260c60. Earlier 85c2ffd preparation and receipts remain historical; the new combined candidate requires its own installed-hook and hosted source qualification. Publication of the failed 761/20 results does not satisfy numerical compatibility, change the producer pin or release the draft hold.",
         "Serial register handoff prepared against main cfaf051b482ec33a141e38f62b9d361dea752768 and PR188 head b995c97ccc324e2a8cebbb0fd4bd5afcfdb6cc25. Only conductor/work-packages.json transfers from this active package to WP-SCIENTIFIC-USE-06 while the independent scientific candidate is received. All 18 non-register PR188 reservations, branch, draft hold, acceptance criteria, numerical failures and source-bound evidence remain intact. The four copied receipts and one reused existing current-main receipt are byte-identical to the original PR188 evidence and their original path/head identities are recorded in research/qualification/scientific-use-2026-12-12/reconciliation/serial-register-handoff.json. The register returns to this package only after actual WP-SCIENTIFIC-USE-06 receiving and source-bound closure; exclusions alone do not remove a live PR overlap.",
         "The register returns serially from actually received WP-SCIENTIFIC-USE-06 after PR222 receiving main 7adef2faec1abc12fbdc69f6b449e1d7d2e97d4b. Received main is already integrated at PR188 head 35162f45637c8a7272e4e041072d726f6c5b4c80. This single-parent metadata-only closure preserves that complete independently verified union and every original PR188 non-register blob. PR188 stays draft, active and subject to its unchanged numerical, producer-pin, production and current-source qualification requirements.",
-        "The already executed run 48949542351 at PR188 head 30afabf603d61d017db8ec90d3def3c2eeeb65cd and measured checkout 30b638b52e81412f5ee5c048803f5d81bef0eba2 has independently received all six files in each complete family and all 4,907,592 comparisons per family. Current t failures are 722/20 for 22/18 samples; the other eleven fields have zero failures. Prior 761/20 and every earlier failure remain historical evidence. This latest-source execution receipt supplies no tolerance change, portable numerical fix, producer-pin acceptance or production/scientific admission."
+        "The already executed run 48949542351 at PR188 head 30afabf603d61d017db8ec90d3def3c2eeeb65cd and measured checkout 30b638b52e81412f5ee5c048803f5d81bef0eba2 has independently received all six files in each complete family and all 4,907,592 comparisons per family. Current t failures are 722/20 for 22/18 samples; the other eleven fields have zero failures. Prior 761/20 and every earlier failure remain historical evidence. This latest-source execution receipt supplies no tolerance change, portable numerical fix, producer-pin acceptance or production/scientific admission.",
+        "PR188 merged into main at 2d911eb5244b5a973a4a065752ddb5bd63de6590 (2026-12-12T12:11:50Z) with passing receiving-main workflows (Strict 48972703124, assurance 48972703393, FAIR 48972703180, Scorecard 48972703105 and publisher 48972703111). Full-scale numerical compatibility remains failed (722/20) and post-merge Codex review comment 4898440730 flagged the premature advance of research/contracts/limma-named-v1.json. Close this historical package reservation from observed main receiving evidence and transfer the consumer-pin restoration to WP-LIMMA-PIN-REPAIR-01."
+      ]
+    },
+    {
+      "id": "WP-LIMMA-PIN-REPAIR-01",
+      "objective": "Restore research/contracts/limma-named-v1.json to the previously qualified consumer pin c08c53943a7acb9c6a1152df8d79e27cffe7199b while full-scale compatibility receiving remains failed, add a regression test preventing premature pin activation, and reconcile PR188 receiving evidence.",
+      "status": "active",
+      "milestones": [
+        "T07.synthetic_consumer",
+        "T07.consumer_contract",
+        "T00.strict_code"
+      ],
+      "integrator": "root",
+      "branch": "repair/t07-restore-limma-consumer-pin-20261212",
+      "pull_request": null,
+      "acceptance": [
+        "Restore research/contracts/limma-named-v1.json to c08c53943a7acb9c6a1152df8d79e27cffe7199b (SHA-256 bd3b5c667459851559f9da3a6248af9b0a52a965e4101d4cdbe5d21014cd4e48) so Strict verification exercises the qualified consumer pin until full-scale receiving passes.",
+        "Add a regression test in scripts/tests/test_limma_integration.py verifying that the default consumer manifest does not advance to held candidate 11c603d61bf3ee581f8c0dffd83d0fec4ff3088a while full-exchange-receiving.json reports current_all_existing_tolerances_met=false.",
+        "Preserve all accepted PR188 artifact-retention code, BLAS rounding diagnostics, evidence receipts and scale-workflow testing of candidate 11c603d61bf3ee581f8c0dffd83d0fec4ff3088a unchanged.",
+        "Reconcile WP-LIMMA-FOLLOWON-01 from observed PR188 merge and receiving-main workflow evidence without altering milestone statuses, dependency edges, numerical thresholds or scientific admission.",
+        "Pass current-base installed-hook replay, full Strict, privacy, dependency, coverage and assurance checks."
+      ],
+      "context": [
+        "AGENTS.md",
+        "conductor/workflow.md",
+        "conductor/tracks/t07-backend-qualification/plan.md",
+        "research/contracts/limma-named-v1.json",
+        "research/qualification/limma-canonical-receiving-2026-12-10.json",
+        "research/qualification/pr188-follow-on-2026-12-12/full-exchange-receiving.json",
+        "research/qualification/pr188-follow-on-2026-12-12/pr188-receiving-and-pin-repair-2026-12-12.json"
+      ],
+      "writers": [
+        {
+          "owner": "root",
+          "paths": [
+            "conductor/work-packages.json",
+            "conductor/tracks/t07-backend-qualification/plan.md",
+            "research/contracts/limma-named-v1.json",
+            "research/qualification/pr188-follow-on-2026-12-12/pr188-receiving-and-pin-repair-2026-12-12.json",
+            "scripts/tests/test_limma_integration.py"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "execution",
+          "path": "research/qualification/pr188-follow-on-2026-12-12/pr188-receiving-and-pin-repair-2026-12-12.json",
+          "sha256": "69d2e9b752425b9a20b8b84aa92025382919ebc6edbece931d14d24de4926ba8",
+          "source_sha": "2d911eb5244b5a973a4a065752ddb5bd63de6590"
+        }
+      ],
+      "exclusions": [
+        "Refs https://github.com/edithatogo/rare-venomics/issues/15 and https://github.com/edithatogo/rare-venomics/pull/188.",
+        "No tolerance change, oracle substitution, workflow modification, milestone promotion, data publication or scientific admission.",
+        "Scale workflow .github/workflows/native-method-qualification.yml continues to test candidate 11c603d61bf3ee581f8c0dffd83d0fec4ff3088a independently with six-file retention intact."
       ]
     }
   ]

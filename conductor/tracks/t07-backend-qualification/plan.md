@@ -1184,3 +1184,31 @@ retain all original families and field thresholds and identify its exact
 runtime. It cannot retrospectively clear the distinct R/limma3.66/OpenBLAS
 compatibility failure. Final current-base verification and source receiving
 remain pending for the changed candidate.
+
+## 12 December — PR188 receiving and default consumer-pin restoration
+
+PR188 merged into `main` at `2d911eb5244b5a973a4a065752ddb5bd63de6590` on
+12 December 2026 (`12:11:50Z`), with passing receiving-main workflows (Strict
+CI `48972703124`, assurance `48972703393`, FAIR `48972703180`, Scorecard
+`48972703105` and publisher `48972703111`). Post-merge Codex review comment
+`4898440730` flagged a P1 numerical-gate violation: the merge advanced the
+default consumer pin in [limma-named-v1.json][limma-pin] to
+`11c603d61bf3ee581f8c0dffd83d0fec4ff3088a` while full-scale compatibility
+receiving remained failed (722 n22 and 20 n18 relative-t failures in
+[full-exchange-receiving.json][full-exchange-receiving]).
+
+Under `WP-LIMMA-PIN-REPAIR-01`, the default consumer manifest is restored to
+the previously qualified pin `c08c53943a7acb9c6a1152df8d79e27cffe7199b`
+(SHA-256 `bd3b5c667459851559f9da3a6248af9b0a52a965e4101d4cdbe5d21014cd4e48`)
+with a regression guard in `scripts/tests/test_limma_integration.py` and the
+observed receiving record at
+[pr188-receiving-and-pin-repair-2026-12-12.json][pr188-pin-repair]. The
+accepted six-file exchange retention helper, BLAS rounding diagnostics and
+scale-workflow evaluation of candidate
+`11c603d61bf3ee581f8c0dffd83d0fec4ff3088a` remain intact. Full-scale numerical
+compatibility and producer-pin acceptance remain held until the original
+receiving criteria pass.
+
+[limma-pin]: ../../../research/contracts/limma-named-v1.json
+[full-exchange-receiving]: ../../../research/qualification/pr188-follow-on-2026-12-12/full-exchange-receiving.json
+[pr188-pin-repair]: ../../../research/qualification/pr188-follow-on-2026-12-12/pr188-receiving-and-pin-repair-2026-12-12.json
