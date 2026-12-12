@@ -5,6 +5,13 @@
 
 #![forbid(unsafe_code)]
 
+mod signals;
+
+pub use signals::{
+    ProbeChannel, ProbeManifest, ProbeSpec, RawAssaySignals, RawProbeSignal, SignalError,
+    extract_raw_signals, raw_beta,
+};
+
 use flate2::read::MultiGzDecoder;
 use std::borrow::Cow;
 use std::collections::{BTreeMap, HashSet};
