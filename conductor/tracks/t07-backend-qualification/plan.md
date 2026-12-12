@@ -1212,3 +1212,18 @@ receiving criteria pass.
 [limma-pin]: ../../../research/contracts/limma-named-v1.json
 [full-exchange-receiving]: ../../../research/qualification/pr188-follow-on-2026-12-12/full-exchange-receiving.json
 [pr188-pin-repair]: ../../../research/qualification/pr188-follow-on-2026-12-12/pr188-receiving-and-pin-repair-2026-12-12.json
+
+## 12 December — SRS-02b observed raw-signal and raw-beta boundary
+
+Under `WP-T07-SESAME-SRS02-01`, the optional CPU-only `tools/sesame-rs`
+workspace advances from SRS-01/SRS-02a to the bounded SRS-02 observed
+raw-signal and raw-beta boundary with zero new external dependencies.
+`meth-types` adds versioned `CellFlags` (rejecting unknown bits) and
+`ValueOrigin`; `meth-io` adds validated `ProbeManifest`, paired Green/Red
+`extract_raw_signals` (retaining in-band, out-of-band, bead counts and
+independent flags), exact `max(M, 1) / max(M + U, 2)` `raw_beta`, and
+zero-copy `DenseRef` views. See the [SRS-02b qualification
+note](../../../research/qualification/sesame-rs-srs02-signals-2026-12-12.md).
+This is synthetic and archived invented-fixture qualification only; real-array
+compatibility, QCDPB stages, full-scale limma numerical compatibility and
+scientific admission remain unchanged and held.

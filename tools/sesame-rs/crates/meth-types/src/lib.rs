@@ -16,6 +16,73 @@ pub enum ContractError {
     DuplicateId,
     Shape,
     AxisMismatch,
+    InvalidFlags,
+}
+
+/// Explicit provenance stage for a numeric plane.
+///
+/// Raw measurements, corrected values, normalized views, posteriors and
+/// imputed predictions remain separate; never silently overwrite observations.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ValueOrigin {
+    ObservedRaw,
+    ObservedCorrected,
+    Normalized,
+    LatentPosterior,
+    Imputed,
+}
+
+/// Versioned per-cell status/reason bitflags.
+///
+/// Independent flags may coexist (for example, `MEASURED | QC_HELD`). Unknown
+/// higher bits are rejected rather than silently discarded.
+#[repr(transparent)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct CellFlags(u32);
+
+impl CellFlags {
+    pub const MEASURED: Self = Self(1 << 0);
+    pub const QC_HELD: Self = Self(1 << 1);
+    pub const SIGNAL_MISSING: Self = Self(1 << 2);
+    pub const PROBE_ABSENT: Self = Self(1 << 3);
+    pub const MAPPING_AMBIGUOUS: Self = Self(1 << 4);
+    pub const SUSPECTED_STRUCTURAL_LOSS: Self = Self(1 << 5);
+    pub const FAILED_MEASUREMENT: Self = Self(1 << 6);
+    pub const DERIVED_NORMALIZATION: Self = Self(1 << 7);
+    pub const LATENT_POSTERIOR: Self = Self(1 << 8);
+    pub const IMPUTED_PREDICTION: Self = Self(1 << 9);
+    pub const ALL_DEFINED: u32 = (1 << 10) - 1;
+
+    pub const fn empty() -> Self {
+        Self(0)
+    }
+
+    pub const fn bits(self) -> u32 {
+        self.0
+    }
+
+    pub const fn try_from_bits(bits: u32) -> Result<Self, ContractError> {
+        if bits & !Self::ALL_DEFINED != 0 {
+            return Err(ContractError::InvalidFlags);
+        }
+        Ok(Self(bits))
+    }
+
+    pub const fn is_empty(self) -> bool {
+        self.0 == 0
+    }
+
+    pub const fn contains(self, other: Self) -> bool {
+        (self.0 & other.0) == other.0
+    }
+
+    pub const fn intersects(self, other: Self) -> bool {
+        (self.0 & other.0) != 0
+    }
+
+    pub const fn union(self, other: Self) -> Self {
+        Self(self.0 | other.0)
+    }
 }
 
 /// Validated, ordered feature and assay identifiers.

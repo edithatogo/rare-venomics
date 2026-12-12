@@ -12,3 +12,4 @@ license = "Apache-2.0"
 
 [workspace.dependencies]
 flate2 = { version = "=1.1.9", default-features = false, features = ["rust_backend"] }
+meth-types = { path = "crates/meth-types", default-features = false }

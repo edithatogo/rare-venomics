@@ -1,5 +1,5 @@
 //! Known answers for the first shared numerical boundary; no biological inputs.
-use meth_types::{AxesRef, ContractError, DenseRef};
+use meth_types::{AxesRef, CellFlags, ContractError, DenseRef, ValueOrigin};
 
 #[test]
 fn preserves_original_order_and_borrowed_values() {
@@ -114,4 +114,89 @@ fn integer_count_storage_does_not_round_through_float() {
     assert_eq!(counts.get(0, 0), Some(&0));
     assert_eq!(counts.get(0, 1), Some(&9_007_199_254_740_993));
     assert!(std::ptr::eq(counts.as_slice().as_ptr(), data.as_ptr()));
+}
+
+#[test]
+fn cell_flags_preserve_independent_states_and_reject_unknown_bits() {
+    let all = [
+        CellFlags::MEASURED,
+        CellFlags::QC_HELD,
+        CellFlags::SIGNAL_MISSING,
+        CellFlags::PROBE_ABSENT,
+        CellFlags::MAPPING_AMBIGUOUS,
+        CellFlags::SUSPECTED_STRUCTURAL_LOSS,
+        CellFlags::FAILED_MEASUREMENT,
+        CellFlags::DERIVED_NORMALIZATION,
+        CellFlags::LATENT_POSTERIOR,
+        CellFlags::IMPUTED_PREDICTION,
+    ];
+    let mut combined = CellFlags::empty();
+    assert!(combined.is_empty());
+    assert_eq!(combined, CellFlags::default());
+    assert_eq!(combined.bits(), 0);
+    for flag in all {
+        assert!(!flag.is_empty());
+        assert_eq!(flag.bits().count_ones(), 1);
+        assert!(!combined.intersects(flag));
+        combined = combined.union(flag);
+        assert!(combined.contains(flag));
+        assert!(combined.intersects(flag));
+    }
+    assert_eq!(combined.bits(), CellFlags::ALL_DEFINED);
+    assert_eq!(CellFlags::try_from_bits(0), Ok(CellFlags::empty()));
+    assert_eq!(
+        CellFlags::try_from_bits(CellFlags::ALL_DEFINED),
+        Ok(combined)
+    );
+    assert_eq!(
+        CellFlags::try_from_bits(1 << 10),
+        Err(ContractError::InvalidFlags)
+    );
+    assert_eq!(
+        CellFlags::try_from_bits(u32::MAX),
+        Err(ContractError::InvalidFlags)
+    );
+
+    let features = ["cg-1".to_string(), "cg-2".to_string()];
+    let assays = ["s1".to_string()];
+    let axes = AxesRef::try_new(&features, &assays).unwrap();
+    let betas = [0.5, f64::NAN];
+    let flags = [
+        CellFlags::MEASURED.union(CellFlags::QC_HELD),
+        CellFlags::SIGNAL_MISSING.union(CellFlags::PROBE_ABSENT),
+    ];
+    let beta_view = DenseRef::try_new(&betas, axes).unwrap();
+    let flag_view = DenseRef::try_new(&flags, axes).unwrap();
+    assert_eq!(beta_view.require_same_axes(&flag_view), Ok(()));
+    assert!(flag_view.get(0, 0).unwrap().contains(CellFlags::MEASURED));
+    assert!(flag_view.get(0, 0).unwrap().contains(CellFlags::QC_HELD));
+    assert!(
+        !flag_view
+            .get(0, 0)
+            .unwrap()
+            .contains(CellFlags::SIGNAL_MISSING)
+    );
+    assert!(
+        flag_view
+            .get(1, 0)
+            .unwrap()
+            .contains(CellFlags::PROBE_ABSENT)
+    );
+    assert!(std::ptr::eq(flag_view.as_slice().as_ptr(), flags.as_ptr()));
+}
+
+#[test]
+fn value_origin_keeps_observed_and_derived_planes_distinct() {
+    let variants = [
+        ValueOrigin::ObservedRaw,
+        ValueOrigin::ObservedCorrected,
+        ValueOrigin::Normalized,
+        ValueOrigin::LatentPosterior,
+        ValueOrigin::Imputed,
+    ];
+    for (i, left) in variants.iter().enumerate() {
+        for (j, right) in variants.iter().enumerate() {
+            assert_eq!(left == right, i == j);
+        }
+    }
 }
