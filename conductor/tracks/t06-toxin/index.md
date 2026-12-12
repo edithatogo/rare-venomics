@@ -35,3 +35,16 @@ genetic-susceptibility and clinical claims remain conditional.
 - [Remaining source and batch curation](../../../research/qualification/venomics-curation-2026-12-11/README.md)
   narrows resolved questions while retaining the mouse control, biological-unit,
   normalization, processing and clinical-interpretation limits.
+
+## Early-VIT supplements and design, 12 December 2026
+
+All four original GSE240503 supplements are received and source-checked. The
+complete 111 published gene/group/time families show partial correspondence
+with GEO, including five baseline-count discrepancies. Person plus author-batch
+plus time has rank 25/27 in the venom group: 8-hour and 24-hour coefficients are
+not estimable. Day 7 is algebraically estimable but measurement/export and QC
+conditions remain unresolved. No new response effects or scientific admission
+follow from this source check. Exact source identities, aggregate diagnostics
+and replay instructions are in [the follow-through](../../../research/qualification/venomics-source-followthrough-2026-12-12/t06/README.md).
+The previously completed GSE287744 and GSE92866 benchmarks retain their own
+frozen source/consumer identities and limited interpretations.

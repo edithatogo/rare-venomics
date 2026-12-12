@@ -1,0 +1,348 @@
+{
+  "schema_version": 1,
+  "record_type": "independent_receiving_and_release_plan_review",
+  "date": "2026-12-12",
+  "timezone": "Australia/Brisbane",
+  "reviewer": "independent venom-scope subagent; not author of receiving receipt or release-plan change",
+  "status": "accepted_with_recorded_limits",
+  "scope": "PR 218 receiving evidence and the proposed existing assurance plan immutable-reuse correction; no repository mutation, no scientific rerun, no new publication.",
+  "reviewed_records": [
+    {
+      "path": "prior-package-receiving.json",
+      "bytes": 109539,
+      "sha256": "8acb94001b90cf350ade9df37cbef9a3bdb591fa5bc425615e9aa58814e56df0"
+    },
+    {
+      "path": "release-inventory-diagnosis.json",
+      "bytes": 3984,
+      "sha256": "4e4b4ad3523edd0f1b734975c1715fd633b59a04b70811c5c034bebef33e4f82"
+    }
+  ],
+  "receiving_source": {
+    "repository": "edithatogo/rare-venomics",
+    "pull_request": 218,
+    "head_revision": "0c1e108812f74374b8101d1ceb55c917ce94da7b",
+    "receiving_revision": "8a157bacaa2b7a7f04728c8a6f11e9524f45c644",
+    "tree": "122e880af71f6e1bbc57545737994534d40bc9c0",
+    "source_fingerprint": "a990388188526d65630413485c09985844339051fc170f2fecdffdec3eed05c3",
+    "fingerprint_independently_recomputed": true,
+    "regular_file_and_symlink_count": 1495,
+    "checkout_clean_at_recomputation": true,
+    "fingerprint_method": "Independent SHA-256 reconstruction of scripts/verify.py contract: tracked pathlib.Path component ordering, relative path/NUL, file or symlink kind/NUL, bytes or target, NUL."
+  },
+  "workflow_observations": [
+    {
+      "kind": "pull_request",
+      "url": "https://github.com/edithatogo/rare-venomics/pull/218",
+      "merged": true,
+      "head_revision": "0c1e108812f74374b8101d1ceb55c917ce94da7b",
+      "merge_revision": "8a157bacaa2b7a7f04728c8a6f11e9524f45c644"
+    },
+    {
+      "kind": "workflow",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48795242662",
+      "id": 48795242662,
+      "head_revision": "8a157bacaa2b7a7f04728c8a6f11e9524f45c644",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1
+    },
+    {
+      "kind": "workflow",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/48795242648",
+      "id": 48795242648,
+      "head_revision": "8a157bacaa2b7a7f04728c8a6f11e9524f45c644",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "previous-main-strict.zip",
+      "run_id": 48795242662,
+      "artifact_id": 16527941774,
+      "bytes": 306621,
+      "sha256": "c4ee05b75fd119fbde15577a25471cbd6b72c3bbcb7b1a885655b79168b2a044",
+      "zip_members": 62,
+      "crc_check": "passed",
+      "receipt_sha256": "5e7b5764a6fc747f9ba4e58ec231741813f987383758d40fa747c2971ba15305",
+      "receipt_status": "passed",
+      "checks": 44,
+      "failed_checks": 0,
+      "dirty_paths": []
+    },
+    {
+      "name": "previous-main-publication.zip",
+      "run_id": 48795242648,
+      "artifact_id": 16527793458,
+      "bytes": 143418,
+      "sha256": "ebf422739cc7340ebed37917328d24cd176a811b8897130da0d5198142bb3b30",
+      "zip_members": 26,
+      "crc_check": "passed",
+      "receipt_sha256": "e4a3eed6e3339ce76661baaa35fe477dd0076ac6526c79285fac5d9ae1aad9f6",
+      "receipt_status": "complete",
+      "registry_release_count": 38
+    },
+    {
+      "name": "previous-release-inventory-failure.zip",
+      "run_id": 48795243183,
+      "artifact_id": 16526709034,
+      "bytes": 1370,
+      "sha256": "b93685ac71a8d49a85cdf9363f848080fa686cfeabd521e9e6e1da72b3516b28",
+      "zip_members": 2,
+      "crc_check": "passed",
+      "failure_type": "ReleaseError",
+      "historical_parent": "46721f972503d093d174da967cc95d25ffb62f53",
+      "detailed_reason_present": false
+    }
+  ],
+  "selected_publication_inventory": {
+    "total_rows": 240,
+    "manifest_payload_objects": 234,
+    "generated_manifest_and_provenance_objects": 6,
+    "equality_to_original_artifact": "All selected receipt rows exactly equal original input-publication artifact rows, including paths, sizes, expected and observed hashes, verification method and status.",
+    "verified_status_count": 240,
+    "download_sha256_count": 172,
+    "lfs_metadata_sha256_count": 68,
+    "unique_paths_within_each_release": true,
+    "releases": [
+      {
+        "release_id": "2026-12-11-venomics-curation",
+        "rows": 166,
+        "payload_objects": 164,
+        "download_sha256": 103,
+        "lfs_metadata_sha256": 63,
+        "hub_commit": "cd3e4b8104fb4fd76dde1956e14813e4f1287e1f",
+        "manifest_sha256": "14b337ebf4e2e3c37154d72543a2135805eccc051a8efe6c0d5c662e7d52fbb9"
+      },
+      {
+        "release_id": "2026-12-11-t06-early-vit-originals",
+        "rows": 34,
+        "payload_objects": 32,
+        "download_sha256": 32,
+        "lfs_metadata_sha256": 2,
+        "hub_commit": "bece1fa7688184980811efe7f32df4c1e8431190",
+        "manifest_sha256": "16646f0ae838308c74d6675135ee8ca2763ded3dc16f88ab2f7ed3311532974a"
+      },
+      {
+        "release_id": "2026-12-11-venomics-vit-results",
+        "rows": 40,
+        "payload_objects": 38,
+        "download_sha256": 37,
+        "lfs_metadata_sha256": 3,
+        "hub_commit": "0471b1d2822a939a3de088d9f62f6a77e24e07b5",
+        "manifest_sha256": "44e101f19f9373deb1cefa1ed06739d47cbb236b0a7a1af52dfc9534cb13edf3"
+      }
+    ],
+    "later_inventory_sha256": "2a6362b4a3352d700306b9068828ef1ea6546efee925ddbab0ce00eb50d2af5f",
+    "later_inventory_status": "All three releases remote_verified at final immutable revision 0471b1d2822a939a3de088d9f62f6a77e24e07b5.",
+    "semantics_checked_against_code": [
+      "publish_input missing_paths retains pre-upload additions; it is not the final missing-object inventory.",
+      "inspect_input returns payload plus manifest rows (165, 33, 39); existing_provenance validates provenance separately. This explains the one-row difference per release without dropping an object."
+    ]
+  },
+  "fresh_immutable_readbacks": [
+    {
+      "revision": "cd3e4b8104fb4fd76dde1956e14813e4f1287e1f",
+      "path": "releases/2026-12-11-venomics-curation/manifest.json",
+      "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/resolve/cd3e4b8104fb4fd76dde1956e14813e4f1287e1f/releases/2026-12-11-venomics-curation/manifest.json",
+      "bytes": 131888,
+      "sha256": "14b337ebf4e2e3c37154d72543a2135805eccc051a8efe6c0d5c662e7d52fbb9",
+      "matches_expected": true
+    },
+    {
+      "revision": "cd3e4b8104fb4fd76dde1956e14813e4f1287e1f",
+      "path": "releases/2026-12-11-venomics-curation/provenance.json",
+      "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/resolve/cd3e4b8104fb4fd76dde1956e14813e4f1287e1f/releases/2026-12-11-venomics-curation/provenance.json",
+      "bytes": 37440,
+      "sha256": "ba09516481c1700c382bcd60a85748ba7d6b517bd0691ff4f61a35e28d218fd4",
+      "matches_expected": true,
+      "provenance": {
+        "release_id": "2026-12-11-venomics-curation",
+        "schema_version": 1,
+        "manifest_sha256": "14b337ebf4e2e3c37154d72543a2135805eccc051a8efe6c0d5c662e7d52fbb9",
+        "source_revision": "8a157bacaa2b7a7f04728c8a6f11e9524f45c644",
+        "source_repository": "https://github.com/edithatogo/rare-omics-atlas",
+        "source_commit_url": "https://github.com/edithatogo/rare-omics-atlas/commit/8a157bacaa2b7a7f04728c8a6f11e9524f45c644",
+        "publisher_sha256": "9a45820730808641b0a87438cbd2f86436253e2f3a8c378b0dddcf87ca8ea413",
+        "object_count": 165
+      }
+    },
+    {
+      "revision": "bece1fa7688184980811efe7f32df4c1e8431190",
+      "path": "releases/2026-12-11-t06-early-vit-originals/manifest.json",
+      "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/resolve/bece1fa7688184980811efe7f32df4c1e8431190/releases/2026-12-11-t06-early-vit-originals/manifest.json",
+      "bytes": 23194,
+      "sha256": "16646f0ae838308c74d6675135ee8ca2763ded3dc16f88ab2f7ed3311532974a",
+      "matches_expected": true
+    },
+    {
+      "revision": "bece1fa7688184980811efe7f32df4c1e8431190",
+      "path": "releases/2026-12-11-t06-early-vit-originals/provenance.json",
+      "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/resolve/bece1fa7688184980811efe7f32df4c1e8431190/releases/2026-12-11-t06-early-vit-originals/provenance.json",
+      "bytes": 8375,
+      "sha256": "515512e283af9775c859fda237060f9f5e9aa75085c06744b0849ea3d1a47cc1",
+      "matches_expected": true,
+      "provenance": {
+        "release_id": "2026-12-11-t06-early-vit-originals",
+        "schema_version": 1,
+        "manifest_sha256": "16646f0ae838308c74d6675135ee8ca2763ded3dc16f88ab2f7ed3311532974a",
+        "source_revision": "8a157bacaa2b7a7f04728c8a6f11e9524f45c644",
+        "source_repository": "https://github.com/edithatogo/rare-omics-atlas",
+        "source_commit_url": "https://github.com/edithatogo/rare-omics-atlas/commit/8a157bacaa2b7a7f04728c8a6f11e9524f45c644",
+        "publisher_sha256": "9a45820730808641b0a87438cbd2f86436253e2f3a8c378b0dddcf87ca8ea413",
+        "object_count": 33
+      }
+    },
+    {
+      "revision": "0471b1d2822a939a3de088d9f62f6a77e24e07b5",
+      "path": "releases/2026-12-11-venomics-vit-results/manifest.json",
+      "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/resolve/0471b1d2822a939a3de088d9f62f6a77e24e07b5/releases/2026-12-11-venomics-vit-results/manifest.json",
+      "bytes": 23775,
+      "sha256": "44e101f19f9373deb1cefa1ed06739d47cbb236b0a7a1af52dfc9534cb13edf3",
+      "matches_expected": true
+    },
+    {
+      "revision": "0471b1d2822a939a3de088d9f62f6a77e24e07b5",
+      "path": "releases/2026-12-11-venomics-vit-results/provenance.json",
+      "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/resolve/0471b1d2822a939a3de088d9f62f6a77e24e07b5/releases/2026-12-11-venomics-vit-results/provenance.json",
+      "bytes": 9240,
+      "sha256": "20065db31f12c83258823fb11b99b37a704a2b3e8fbfdd14fde83b54a137283a",
+      "matches_expected": true,
+      "provenance": {
+        "release_id": "2026-12-11-venomics-vit-results",
+        "schema_version": 1,
+        "manifest_sha256": "44e101f19f9373deb1cefa1ed06739d47cbb236b0a7a1af52dfc9534cb13edf3",
+        "source_revision": "8a157bacaa2b7a7f04728c8a6f11e9524f45c644",
+        "source_repository": "https://github.com/edithatogo/rare-omics-atlas",
+        "source_commit_url": "https://github.com/edithatogo/rare-omics-atlas/commit/8a157bacaa2b7a7f04728c8a6f11e9524f45c644",
+        "publisher_sha256": "9a45820730808641b0a87438cbd2f86436253e2f3a8c378b0dddcf87ca8ea413",
+        "object_count": 39
+      }
+    },
+    {
+      "revision": "2d950e9df47000e35efdaa61681150156bc25805",
+      "path": "README.md",
+      "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/resolve/2d950e9df47000e35efdaa61681150156bc25805/README.md",
+      "bytes": 10010,
+      "sha256": "289f3c6272a3527f2cfc044233139aacf214e8da86b4b110ae61278020d467c2",
+      "matches_expected": true
+    },
+    {
+      "revision": "2d950e9df47000e35efdaa61681150156bc25805",
+      "path": "metadata/assurance/2026-12-11/release-inventory.json",
+      "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/resolve/2d950e9df47000e35efdaa61681150156bc25805/metadata/assurance/2026-12-11/release-inventory.json",
+      "bytes": 21941,
+      "sha256": "a341a56fc82fca757355aa2ded33b6ff521014d132d406fd2ed6c9a1e4ced34e",
+      "matches_expected": true
+    },
+    {
+      "revision": "2d950e9df47000e35efdaa61681150156bc25805",
+      "path": "metadata/assurance/2026-12-11/croissant.json",
+      "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/resolve/2d950e9df47000e35efdaa61681150156bc25805/metadata/assurance/2026-12-11/croissant.json",
+      "bytes": 28952,
+      "sha256": "eb28d984e2538ca063d15eda1a5f462ea60758ee17641dd37d8e63365760cd6b",
+      "matches_expected": true
+    },
+    {
+      "revision": "2d950e9df47000e35efdaa61681150156bc25805",
+      "path": "metadata/assurance/2026-12-11/NOTICE.md",
+      "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/resolve/2d950e9df47000e35efdaa61681150156bc25805/metadata/assurance/2026-12-11/NOTICE.md",
+      "bytes": 2000,
+      "sha256": "3f130f7f99a39e8ccd2ad3bbafa2a9c9dba018fb6eb7317222438c324b8cda18",
+      "matches_expected": true
+    },
+    {
+      "revision": "2d950e9df47000e35efdaa61681150156bc25805",
+      "path": "releases/2026-12-11-assurance-metadata/manifest.json",
+      "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/resolve/2d950e9df47000e35efdaa61681150156bc25805/releases/2026-12-11-assurance-metadata/manifest.json",
+      "bytes": 2341,
+      "sha256": "76560d15344decfc637dbaec2bf942b05dc77223e2ba0cd35880d34472a74f48",
+      "matches_expected": true
+    },
+    {
+      "revision": "2d950e9df47000e35efdaa61681150156bc25805",
+      "path": "releases/2026-12-11-assurance-metadata/provenance.json",
+      "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/resolve/2d950e9df47000e35efdaa61681150156bc25805/releases/2026-12-11-assurance-metadata/provenance.json",
+      "bytes": 1657,
+      "sha256": "49fe260c772fc50e2d2053b463ed2722300cc20d103cd261cfc3464f0dda72e8",
+      "provenance": {
+        "release_id": "2026-12-11-assurance-metadata",
+        "schema_version": 1,
+        "manifest_sha256": "76560d15344decfc637dbaec2bf942b05dc77223e2ba0cd35880d34472a74f48",
+        "source_revision": "555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+        "source_repository": "https://github.com/edithatogo/rare-omics-atlas",
+        "source_commit_url": "https://github.com/edithatogo/rare-omics-atlas/commit/555af36ee85daabaa2c5e3d2e6cfd4b5ade30523",
+        "publisher_sha256": "090fea7cf335b68a042c7aeb127ce7576d5a6d4e2cff7f54a5458bd01018a751",
+        "object_count": 5
+      }
+    }
+  ],
+  "historical_failed_parent_readme": {
+    "revision": "46721f972503d093d174da967cc95d25ffb62f53",
+    "path": "README.md",
+    "bytes": 12878,
+    "sha256": "b9ddadbeb99e2714c8c18ab24e40928de554dc943b74afd88ea7780a6b44aad7"
+  },
+  "correction_requested_and_verified": {
+    "issue": "The first diagnosis labeled the current reproduction's parent 069b24a99220bd1872966ddcf7cdfab4ccf4be4f as the original failure.",
+    "resolution": "Corrected record distinguishes current_reproduction_failure from original_failure at parent 46721f972503d093d174da967cc95d25ffb62f53 and explicitly says the historical artifact lacks the detailed reason.",
+    "verification": "Corrected diagnosis bytes/hash are recorded above; independent historical README readback supports the preimage mismatch interpretation without inventing a historical error message.",
+    "status": "resolved_before_acceptance"
+  },
+  "assurance_plan_review": {
+    "status": "immutable_reuse_supported; implementation_and_current_gates_remain_separate",
+    "existing_plan": "research/releases/2026-12-11-assurance-metadata/publication-plan.json",
+    "original_plan_sha256": "880d7e6c3e1919e5e73674dc8c792eacb1cb655c77b7bfc3adef71f9ed2f1986",
+    "unchanged_manifest_sha256": "76560d15344decfc637dbaec2bf942b05dc77223e2ba0cd35880d34472a74f48",
+    "proposed_revision": "2d950e9df47000e35efdaa61681150156bc25805",
+    "change": "Use existing mode reuse with this exact immutable revision instead of replaying mode publish against evolving main.",
+    "code_paths_read": [
+      "read_plan",
+      "publish_input",
+      "inspect_input",
+      "existing_provenance",
+      "publisher.verify_remote"
+    ],
+    "verification": "Existing reuse branch verifies exact remote payload, manifest and original provenance without entering upload/replacement paths. Fresh independent byte reads match all five expected objects; original provenance also matches and retains source revision 555af36ee85daabaa2c5e3d2e6cfd4b5ade30523.",
+    "original_expected_readme_sha256": "289f3c6272a3527f2cfc044233139aacf214e8da86b4b110ae61278020d467c2",
+    "original_guarded_preimage_sha256": "c88f3a977feaf8eb6f05ad35d1081ab6bc13babe7388a1a646af4713e9c50a08",
+    "historical_parent_readme_sha256": "b9ddadbeb99e2714c8c18ab24e40928de554dc943b74afd88ea7780a6b44aad7",
+    "alternative_interpretation": "An incomplete historical publication or stale receipt could make reuse inappropriate. Exact original object and provenance readback falsifies that concern for this manifest; both historical and current main README differ because this old manifest targets a superseded shared root document.",
+    "boundary": "Reuse acknowledges the existing immutable release; it does not rewrite current Hub README, alter expected hashes, retroactively relabel the failed workflow as passed, or assert that the latest main README satisfies the old manifest."
+  },
+  "attempted_falsification": [
+    {
+      "question": "Does the source fingerprint reflect a different checkout?",
+      "result": "Independent complete clean-tree reconstruction matches. An initial reviewer flat-string path sort did not reproduce the contract; documented pathlib ordering did. No repository defect was inferred from the reviewer-method mismatch."
+    },
+    {
+      "question": "Are any of the 240 publication rows omitted, duplicated, mismatched or only announced?",
+      "result": "Complete row equality and manifest coverage passed; original final inventory independently reports all three releases remote_verified. Verification-method distinctions retained."
+    },
+    {
+      "question": "Do nonempty historical missing_paths imply incomplete publication?",
+      "result": "Read source control flow and final verification. They are pre-upload additions, so that alternative is unsupported."
+    },
+    {
+      "question": "Is historical assurance failure evidence being substituted by a later reproduction?",
+      "result": "Requested and verified explicit separation; no original detailed error message is asserted."
+    },
+    {
+      "question": "Could the proposed assurance fix weaken checks or replace current data?",
+      "result": "Read existing reuse branch and independently received exact immutable target. Proposed change preserves the manifest and selects a read-only verified historical snapshot."
+    }
+  ],
+  "limitations": [
+    "The complete 240-row inventory was independently checked against actual original CI artifacts, not freshly downloaded in full. The original publisher used 172 byte-download SHA-256 checks and 68 LFS metadata SHA-256 checks.",
+    "This reviewer freshly downloaded twelve bounded manifest/provenance/assurance objects plus one historical README. No broader full-byte remote re-download is claimed.",
+    "The root record's current-main README observation is author evidence; the reviewer independently received the historical failed-run parent and exact immutable assurance target.",
+    "Review accepts artifact/source consistency and the narrow reuse design. It does not claim current candidate native hooks, new Strict CI, new receiving-main success or implementation success.",
+    "Scientific validity, source rights, privacy, owner-device acceptance and all source-specific holds retain their separate gates. Historical advisory failures remain failures.",
+    "Legacy rare-omics-atlas URLs in original provenance are preserved as historical evidence, not rewritten."
+  ],
+  "repository_files_changed_by_reviewer": false
+}

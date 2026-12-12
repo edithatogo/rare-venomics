@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "record_type": "source_unit_and_version_clarification",
+  "date": "2026-12-12",
+  "scope": "Published source definition only; no clinical-row ingestion, extraction, model or effect",
+  "source": {
+    "url": "https://nesptropical.edu.au/wp-content/uploads/2019/01/NESP-TWQ-Project-2.2.3-Final-Report.pdf",
+    "title": "Condie et al. 2018. Early warning systems to minimize the risk of box jellyfish stings by empowering stakeholders",
+    "size_bytes": 3844522,
+    "sha256": "6b8c53599f7705cc8343dd1cd8ce022cdb24059ff8344dbdb32504a36795e1ce",
+    "pdf_pages": 56,
+    "verified_pdf_parse": true,
+    "locations": [
+      {
+        "pdf_page_1_based": 3,
+        "role": "Rights and source citation"
+      },
+      {
+        "pdf_page_1_based": 15,
+        "printed_page": "4",
+        "role": "Record grain, author duplicate control and reported database size"
+      },
+      {
+        "pdf_page_1_based": 52,
+        "printed_page": "41",
+        "role": "Historical workbook identity and public-subset limitations"
+      },
+      {
+        "pdf_page_1_based": 54,
+        "printed_page": "43",
+        "role": "Public versus restricted source release declaration"
+      }
+    ]
+  },
+  "findings": {
+    "reported_record_unit": "The authors describe a sting-case record or a record for one or more collected/photographed specimens. It is not a unique-person roster.",
+    "reported_duplicate_control": "Authors cross-checked potential duplicates using locality, date, time, age and sex, publishing one record when unresolved. This is source-reported curation, not an independently executed identity audit.",
+    "report_public_database_records": 1268,
+    "report_record_count_not_bound_to_current_extract": true,
+    "record_count_reconciliation": [
+      {
+        "source": "Report main text",
+        "records": 1268,
+        "evidence_kind": "published declaration",
+        "exact_extract_identity_resolved": false
+      },
+      {
+        "source": "Previously received historical service projection",
+        "records": 265,
+        "evidence_kind": "prior actual source count",
+        "exact_original_workbook_resolved": false
+      },
+      {
+        "source": "Previously received expanded2018 extract",
+        "records": 1081,
+        "evidence_kind": "prior actual source count",
+        "exact_extract_identity_resolved": true
+      }
+    ],
+    "historical_workbook": "eAtlas_extract_event_20171018.xlsx",
+    "historical_original_recovered": false
+  },
+  "rights": {
+    "article_notice": "CC BY 4.0 at linked licence; separate cover-photograph credits retained",
+    "public_copy_selected": false,
+    "basis_for_source_linked_preservation": "Report original remains at its official source; hash/attribution preserved here without replicating cover photographs. Dataset licence and privacy constraints remain separate."
+  },
+  "attempted_falsification": {
+    "alternative": "The report-level author deduplication and 1268 count might establish the exact identity or independence of the acquired1081-row extract.",
+    "check": "Compare the report source definition and version claims with the already received file-identity/overlap receipts. No row-to-release crosswalk or original workbook is supplied.",
+    "result": "Author curation provenance is established. Equality of counts/releases, unique people and independently verified events are not."
+  },
+  "admission": {
+    "clinical_source_qc_changed": false,
+    "n1_changed": false,
+    "new_biological_analysis": false,
+    "affected_holds": "Exact historical workbook and event/person reconstruction remain separate; existing public-subset source work need not wait for an unrelated version."
+  }
+}

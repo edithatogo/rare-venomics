@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "timezone": "Australia/Brisbane",
+  "record_type": "source_version_qualification_not_scientific_results",
+  "starting_main": "8a157bacaa2b7a7f04728c8a6f11e9524f45c644",
+  "scope": "V02 accepted-abundance access follow-up and Morbakka mitochondrial reference-version provenance; no biological fitting or sequence-function analysis",
+  "status": "source_checks_completed_candidate_receiving_pending",
+  "original_historical_records_modified": false,
+  "source_projection": "metadata-projection.json",
+  "source_attempts": "acquisition-attempts.json",
+  "sources": [
+    {
+      "id": "PXD043541",
+      "url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD043541/files?pageSize=200&page=0",
+      "original_filename": "pride-files-corrected.json",
+      "prior_receipt": "research/qualification/venomics-curation-2026-12-11/v02/source-projections/PXD043541-files.projection.json",
+      "result": "all 61 inventory objects and exact entire response unchanged; 30 RAW, 30 SEARCH and one FASTA; no new accepted abundance export in this selected inventory"
+    },
+    {
+      "id": "Morbakka-historical",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=PV987723.1,PV987728.1,PV987729.1&rettype=gb&retmode=text",
+      "original_filename": "morbakka-historical-versions.gb",
+      "result": "three exact historical accession versions recovered and fully length/alphabet/identity checked"
+    },
+    {
+      "id": "Morbakka-current",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=PV987723.2,PV987728.2,PV987729.2&rettype=gb&retmode=text",
+      "original_filename": "morbakka-current-versions.gb",
+      "result": "three exact current versions received; projected identities and sequence hashes exactly match prior eight-record snapshot"
+    },
+    {
+      "id": "Morbakka-prior-current",
+      "repository_path": "research/qualification/venomics-curation-2026-12-11/v02/source-snapshots/Morbakka2026-GenBank-2026-12-11.gb",
+      "original_filename": "morbakka-prior-current.gb",
+      "result": "all eight expected versions parsed; existing original preserved unchanged"
+    },
+    {
+      "id": "Morbakka-article",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13112870/fullTextXML",
+      "doi": "10.1080/23802359.2026.2657115",
+      "original_filename": "morbakka-article.xml",
+      "result": "exact prior source XML hash re-observed; all eight Table 1 lengths reconstructed; chromosome 8 remains 702 bp"
+    }
+  ],
+  "resolved": [
+    {
+      "question": "Can exact archived .1 records be recovered?",
+      "answer": "yes, PV987723.1, PV987728.1 and PV987729.1 acquired with exact size/hash receipts"
+    },
+    {
+      "question": "Does the article chromosome 8 value describe a shorter .1 sequence than .2?",
+      "answer": "not for the retrieved published accession versions: both PV987729.1 and .2 contain 2,083 bases, while Table 1 reports 702"
+    },
+    {
+      "question": "Are equal lengths proof of unchanged sequence bytes?",
+      "answer": "no: all three .1/.2 pairs retain length but have different lowercase-sequence SHA256 values"
+    },
+    {
+      "question": "Did the new current-version response drift from the retained prior snapshot?",
+      "answer": "no differences in the projected identities or sequence hashes for the three current versions"
+    },
+    {
+      "question": "Did PRIDE add a quantitative export?",
+      "answer": "the entire retrieved 61-file response is byte-identical to the prior receipt; no new object is present"
+    }
+  ],
+  "held": [
+    {
+      "requirement": "accepted 2018 abundance export, or independently accepted separately versioned 2023 quantitative export",
+      "owner": "publisher/source custodian",
+      "reason": "publisher routes denied access and candidate supplement locations did not provide source bytes; current SEARCH files are not qualified abundance",
+      "downstream": "five-animal descriptive comparison and its new N0/N1"
+    },
+    {
+      "requirement": "resolve Morbakka article/accession chromosome 8 discrepancy",
+      "owner": "source custodian or published correction",
+      "reason": "archived version fallback does not reconcile 702 versus 2,083; this record does not choose the correct biological representation",
+      "downstream": "new reference sequence comparison"
+    },
+    {
+      "requirement": "resolve specimen-voucher and collection-date discrepancies",
+      "owner": "source custodian or additional explicit source evidence",
+      "reason": "both versions preserve GenBank MJU-CUB-MVDNA and 22-Mar-2023; existing article/BioSample MJU-CUB-1 and 2023-03-23 conflicts remain",
+      "downstream": "asserted exact specimen alias and source reconciliation"
+    },
+    {
+      "requirement": "scientific/method admission for any new V02 comparison",
+      "owner": "project scientific protocol",
+      "reason": "no new N0/N1 freeze or analysis acceptance occurred",
+      "downstream": "new biological results"
+    }
+  ],
+  "attempted_falsification": [
+    {
+      "alternative": "A later sequence-length correction explains the article/table mismatch.",
+      "test": "Retrieved both exact .1 and .2 accession versions and compared declared plus observed base lengths with the independently rereceived original article Table 1.",
+      "observation": "Both versions have 2,083 bp; the article has 702 bp.",
+      "disposition": "rejected for the inspected .1/.2 pair; no wider absence claim"
+    },
+    {
+      "alternative": "Same length implies same sequence and interchangeable versions.",
+      "test": "Calculated SHA256 over lowercase sequence bases for every archived/current pair; compared exact current projection to previous full snapshot.",
+      "observation": "Three of three sequence hashes differ between .1/.2; all current records match prior snapshot projections.",
+      "disposition": "reject version substitution; preserve exact versions"
+    },
+    {
+      "alternative": "Previously inaccessible abundance could now be available among new PRIDE files.",
+      "test": "Retrieved current official 61-file response and compared its entire SHA256 with the retained prior response identity.",
+      "observation": "exact hash equality; all categories and object count unchanged",
+      "disposition": "no new export in this inventory; publisher access remains a separate unknown"
+    },
+    {
+      "alternative": "HTTP200 alone proves successful source acquisition.",
+      "test": "Retained and rejected the empty response from an initially incorrect PRIDE endpoint; corrected to the existing exact provenance URL.",
+      "observation": "first endpoint returned zero bytes; correct endpoint returned 72,163 bytes with prior expected hash",
+      "disposition": "empty response excluded from evidence and release"
+    },
+    {
+      "alternative": "A parser could silently accept current versions for an archived request, truncated records or duplicate records.",
+      "test": "three runnable unit tests with four rejection cases and one valid invented source",
+      "observation": "wrong version, truncation, duplicate and length-mismatch controls rejected; valid fixture returns metadata only",
+      "disposition": "source-bound parser check passed"
+    }
+  ],
+  "rights_and_selection": {
+    "genbank": "Existing NCBI public molecular-database use/distribution basis with submitter-rights caveat; attribution and exact accession versions retained. Metadata projection only in this increment; no additional sequences or contact metadata published.",
+    "pride": "Existing PXD043541 source record retains its provider-declared CC0 disposition. This increment publishes factual counts and exact response identity; redundant full provider response is not selected.",
+    "article": "Original XML states CC BY-NC 4.0 and publisher repository wording. Original is retained outside this candidate; no new whole-article redistribution or blanket relicensing.",
+    "publisher": "Crossref identifies an Elsevier TDM licence, which is not an open supplemental-data redistribution grant. No accepted supplement source was acquired or publicly mirrored.",
+    "public_objects": [
+      "README.md",
+      "qualification.json",
+      "metadata-projection.json",
+      "acquisition-attempts.json",
+      "qualify.py",
+      "test_qualify.py"
+    ],
+    "new_hf_release": false,
+    "person_or_event_data": false,
+    "author_contact": false
+  },
+  "local_verification": {
+    "python": "3.12.16",
+    "source_replay_command": "python qualify.py SOURCE_DIRECTORY",
+    "input_count": 5,
+    "input_byte_total": 211267,
+    "source_replay_status": "passed_all_exact_input_hashes_and_structural_checks",
+    "unit_command": "python -m unittest -v test_qualify.py",
+    "unit_tests": 3,
+    "unit_status": "passed",
+    "ruff_isolated_check": "passed",
+    "qualify_py_sha256": "9c0d3fa547247051fed52fca596ae346f44e987391f87aea5689b4de1bff678e",
+    "metadata_projection_sha256": "604a1ae058f5348c1c923723b1434346294066571bb63b47c0c3714375f98784",
+    "review_independence": "source author checks; separate integrator/independent review pending",
+    "full_strict_or_native_hook_claimed": false,
+    "receiving_main_claimed": false
+  },
+  "scientific_admission": false,
+  "new_effects_executed": false,
+  "sequence_function_or_optimisation_executed": false,
+  "frozen_results_changed": false
+}

@@ -434,7 +434,6 @@
           "paths": [
             "scripts/assurance_metadata.py",
             "scripts/tests/test_assurance_metadata.py",
-            "research/releases/2026-12-11-assurance-metadata/",
             "research/qualification/assurance-2026-12-11/fair-hub.md",
             "research/qualification/assurance-2026-12-11/fair-hub.json",
             "research/qualification/assurance-2026-12-11/fair-hub-croissant-validation.json",
@@ -459,7 +458,12 @@
             "research/qualification/assurance-2026-12-11/fair-hub-refresh34-local-checks.json",
             "research/qualification/assurance-2026-12-11/fair-hub-refresh34-provider-scan.json",
             "research/qualification/assurance-2026-12-11/fair-hub-refresh34-publication-dryrun.json",
-            "research/qualification/assurance-2026-12-11/fair-hub-refresh34.json"
+            "research/qualification/assurance-2026-12-11/fair-hub-refresh34.json",
+            "research/releases/2026-12-11-assurance-metadata/NOTICE.md",
+            "research/releases/2026-12-11-assurance-metadata/README.md",
+            "research/releases/2026-12-11-assurance-metadata/croissant.json",
+            "research/releases/2026-12-11-assurance-metadata/manifest.json",
+            "research/releases/2026-12-11-assurance-metadata/release-inventory.json"
           ]
         },
         {
@@ -605,7 +609,8 @@
         "Preserve received PR209 source and policy changes at4fe932bbf3e5baf8d86bbac39d33de197232cd33. The shared Conductor paths are integrated serially here; refreshed Hub card/inventory must receive all registered releases at actual immutable revisions.",
         "PR211's bounded maintenance and immutable assurance-metadata increment is received at 555af36ee85daabaa2c5e3d2e6cfd4b5ade30523, with release revision 2d950e9df47000e35efdaa61681150156bc25805. Only conductor/work-packages.json transfers serially to WP-VENOMICS-DESIGNS-01; source-bound acceptance and receiving are recorded in research/qualification/venomics-designs-2026-12-11/integration-handoff-2026-12-11.json. The assurance package remains active with all other path reservations and unresolved external, scientific and Colab conditions preserved.",
         "At the 11 December continuity start, PR212 source/design and PR213 synthetic Colab acceptance are complete and their packages are received. The shared register returns serially from WP-COLAB-R-01 to this existing continuation. All 98 previous assurance path reservations remain in its union; the two requirements paths transfer internally to root for the bounded repair. Four new evidence paths and the register make 103 reservations. Historical PR211 source and receiving identities remain above; the current branch and eventual PR require fresh qualification. Scientific, external-account, provider readback and central registry conditions remain unresolved.",
-        "After PR214 protected integration at a8f607ce68b3224c5334d812cee1fccf55070a1d, the owner-directed first-results package serially receives only conductor/work-packages.json, conductor/dependencies.json, conductor/tracks.md and research/experiments/pipeline.json. The remaining 99 assurance reservations, all evidence, provider-readback and external obligations remain active. This is a selected scientific increment and does not close assurance."
+        "After PR214 protected integration at a8f607ce68b3224c5334d812cee1fccf55070a1d, the owner-directed first-results package serially receives only conductor/work-packages.json, conductor/dependencies.json, conductor/tracks.md and research/experiments/pipeline.json. The remaining 99 assurance reservations, all evidence, provider-readback and external obligations remain active. This is a selected scientific increment and does not close assurance.",
+        "On 12 December only research/releases/2026-12-11-assurance-metadata/publication-plan.json transfers serially to WP-VENOMICS-SOURCE-FOLLOWTHROUGH-03 for immutable reuse at the already published2d950e9df47000e35efdaa61681150156bc25805. Other assurance ownership and unresolved controls remain active; the original release manifest and objects are unchanged."
       ]
     },
     {
@@ -1027,7 +1032,7 @@
     {
       "id": "WP-VENOMICS-CURATION-02",
       "objective": "Complete independent clinical, animal and host-response source curation, preserve additional public originals, publish the executed eleven-person VIT benchmark and its independent N2, qualify the separate early-VIT source, and repair observed acquisition failures through the existing bounded pipeline.",
-      "status": "active",
+      "status": "received",
       "milestones": [
         "V01.source_metadata",
         "V01.event_source_bytes",
@@ -1109,7 +1114,8 @@
         "Source/consumer PR217 is received at 768335fe6474e935ce1ab3e185dafd4bc4c64a6f. This continuation adds complete hosted results/N2, separately qualified GSE240503 public source intake, and bounded source-level retries in the existing pipeline after two retained publication failures. The original publisher transport/TLS/hash/size safeguards remain unchanged. Exact SAST source/finding identities require a new independent scan/review; no scanner rule, engine, severity or threshold changes.",
         "Transport implementation is handed off from transport_repair to root after its 122-test author receipt. Root may integrate exact source-list count expectations; subsequent independent review and full verification are required.",
         "Preserve the two reviewed GEO scientific metadata CRLF byte streams with exact path-only Git attributes; no global text or privacy scan exclusion. The initial local native failure and subsequent publication selection require separate review.",
-        "The optional generated SVG is withheld from publication after the actual local native privacy failure; existing reviewed PNG, complete aggregate results and plotting source remain unchanged. Preserve the prior manifest review as pre-gate evidence; the repaired public selection requires additive exact review and actual native acceptance without scanner relaxation."
+        "The optional generated SVG is withheld from publication after the actual local native privacy failure; existing reviewed PNG, complete aggregate results and plotting source remain unchanged. Preserve the prior manifest review as pre-gate evidence; the repaired public selection requires additive exact review and actual native acceptance without scanner relaxation.",
+        "The bounded package is received at PR218 main8a157bacaa2b7a7f04728c8a6f11e9524f45c644 with 44/44 actual receiving-main Strict checks and all three immutable publications, 240 verified remote objects. Broader source and scientific holds remain. Selected shared paths transfer serially to WP-VENOMICS-SOURCE-FOLLOWTHROUGH-03; historical source, protocol, result and review bytes are preserved."
       ],
       "context": [
         "AGENTS.md",
@@ -1190,9 +1196,130 @@
           "kind": "acceptance",
           "path": "research/qualification/gse240503-2026-12-11/reviews/source-byte-fidelity-and-svg-boundary-review.json",
           "sha256": "dd4576c91ac3ed33895662a161f7b0e26beb61a7020e65c716131d6dd0e8db18"
+        },
+        {
+          "kind": "receiving",
+          "path": "research/qualification/venomics-source-followthrough-2026-12-12/prior-package-receiving.json",
+          "sha256": "8acb94001b90cf350ade9df37cbef9a3bdb591fa5bc425615e9aa58814e56df0",
+          "source_sha": "8a157bacaa2b7a7f04728c8a6f11e9524f45c644"
+        },
+        {
+          "kind": "acceptance",
+          "path": "research/qualification/venomics-source-followthrough-2026-12-12/reviews/receiving-independent.json",
+          "sha256": "6ecc73b1edfa778099dd98b4e0c86f63b5aec5feba9f79a392fa14342a26cd00",
+          "source_sha": "8a157bacaa2b7a7f04728c8a6f11e9524f45c644"
         }
       ],
-      "pull_request": null
+      "pull_request": 218
+    },
+    {
+      "id": "WP-VENOMICS-SOURCE-FOLLOWTHROUGH-03",
+      "objective": "Receive reproducible source-unit, exact-version and early-VIT supplement/design qualification; preserve eligible recovered originals through the existing trusted publisher and repair exact immutable-release assurance.",
+      "status": "active",
+      "milestones": [
+        "V01.source_metadata",
+        "V01.event_source_bytes",
+        "V02.animal_evidence",
+        "T06.toxicology_sources",
+        "T09.hf_publication"
+      ],
+      "integrator": "root",
+      "branch": "qualification/venomics-source-followthrough-20261212",
+      "pull_request": null,
+      "acceptance": [
+        "Actual previous receiving-main and all three immutable publications are reconciled with independent source-bound review.",
+        "V01 original report fixes the historical unit declaration; V02 exact archived/current versions and source contradictions are retained without inventing abundance or independent animals.",
+        "All original early-VIT supplements are checked; full published-panel source fidelity and exact categorical-design estimability are independently replayed without biological response effects or inferred person correspondence.",
+        "Exact eligible original supplements and aggregate metadata are released through the existing trusted publisher with source-specific attribution, disclosure review and actual immutable readback.",
+        "The historical assurance plan verifies its published immutable revision; exact historical Markdown applicability preserves source-bound bytes without weakening other health/privacy/security checks.",
+        "Current candidate passes actual native hook, full Strict and applicable assurance/provider checks; protected integration and actual receiving-main/publication evidence establish bounded delivery."
+      ],
+      "context": [
+        "AGENTS.md",
+        "conductor/policy/current.md",
+        "conductor/workflow.md",
+        "research/source-access-ethics.md",
+        "research/novelty-priority-protocol.md",
+        "research/qualification/venomics-source-followthrough-2026-12-12/README.md"
+      ],
+      "writers": [
+        {
+          "owner": "root",
+          "paths": [
+            "conductor/work-packages.json",
+            "conductor/dependencies.json",
+            "conductor/tracks.md",
+            "conductor/tracks/v01-toxinology/index.md",
+            "conductor/tracks/v02-comparative-venomics/index.md",
+            "conductor/tracks/t06-toxin/index.md",
+            "research/experiments/pipeline.json",
+            "tools/hf-release/publisher.py",
+            "tools/hf-release/tests/test_publisher.py",
+            "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+            ".github/opengrep-reviewed-findings.json",
+            ".github/health-immutable-markdown.json",
+            "research/releases/2026-12-11-assurance-metadata/publication-plan.json",
+            "research/releases/2026-12-12-venomics-source-followthrough/",
+            "research/qualification/venomics-source-followthrough-2026-12-12/v01/",
+            "research/qualification/venomics-source-followthrough-2026-12-12/v02/",
+            "research/qualification/venomics-source-followthrough-2026-12-12/t06/",
+            "research/qualification/venomics-source-followthrough-2026-12-12/README.md",
+            "research/qualification/venomics-source-followthrough-2026-12-12/prior-package-receiving.json",
+            "research/qualification/venomics-source-followthrough-2026-12-12/release-inventory-diagnosis.json",
+            "research/qualification/venomics-source-followthrough-2026-12-12/health-applicability.json",
+            "research/qualification/venomics-source-followthrough-2026-12-12/verification-baseline.json",
+            "research/qualification/venomics-source-followthrough-2026-12-12/verification-after.json",
+            "research/qualification/venomics-source-followthrough-2026-12-12/integration.json",
+            "tools/hf-release/tests/test_pipeline.py"
+          ]
+        },
+        {
+          "owner": "venom_scope",
+          "paths": [
+            "research/qualification/venomics-source-followthrough-2026-12-12/reviews/receiving-independent.json",
+            "research/qualification/venomics-source-followthrough-2026-12-12/reviews/receiving-independent.md",
+            "research/qualification/venomics-source-followthrough-2026-12-12/reviews/t06-independent.json",
+            "research/qualification/venomics-source-followthrough-2026-12-12/reviews/t06-independent.md",
+            "research/qualification/venomics-source-followthrough-2026-12-12/reviews/health-independent.json",
+            "research/qualification/venomics-source-followthrough-2026-12-12/reviews/health-independent.md",
+            "research/qualification/venomics-source-followthrough-2026-12-12/reviews/spelling-independent.json",
+            "research/qualification/venomics-source-followthrough-2026-12-12/reviews/spelling-independent.md"
+          ]
+        },
+        {
+          "owner": "source_opportunities",
+          "paths": [
+            "research/qualification/venomics-source-followthrough-2026-12-12/reviews/v02-v01-independent.json",
+            "research/qualification/venomics-source-followthrough-2026-12-12/reviews/v02-v01-independent.md",
+            "_typos.toml",
+            "research/qualification/venomics-source-followthrough-2026-12-12/spelling-literals.json"
+          ]
+        },
+        {
+          "owner": "verification_setup",
+          "paths": [
+            "research/qualification/venomics-source-followthrough-2026-12-12/reviews/publisher-independent.json",
+            "research/qualification/venomics-source-followthrough-2026-12-12/reviews/publisher-independent.md"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "execution",
+          "path": "research/qualification/venomics-source-followthrough-2026-12-12/verification-baseline.json",
+          "sha256": "d0b187882dfc8e7ccb6fce81fe6260fc131545920e96c67a12fcdee118b74bf6",
+          "source_sha": "8a157bacaa2b7a7f04728c8a6f11e9524f45c644"
+        }
+      ],
+      "exclusions": [
+        "No new biological response fit, clinical causal interpretation, novelty/analysis freeze, person-level derivative publication or scientific admission.",
+        "Preserve PR188 numerical/backend ownership, prior source/protocol/result/review bytes and all nontransferred active assurance reservations.",
+        "Use the existing publisher, exact source allowlist and unchanged transport/TLS/hash/size safeguards; no uploader, scheduler, paid compute or messages to custodians.",
+        "Authors handed off completed source candidates to root for integration; independent reviewers retain only their named review files. The three source streams remain independently useful.",
+        "Public GSE240503 source workbook is an original person-level published source with source-specific rights, not newly anonymised aggregate data. Peer-review PDF remains source-linked. Human-level derivatives and V01 narratives remain outside public Git.",
+        "Actual regression replay found two negative URL fixtures coupled to the first allowlist positions. The unchanged intended rejected GEO/MDPI neighbor URLs are now explicit literals, independent of list order. New exact supplement tests also reject changed versions, queries, schemes and the unselected peer-review file. Publisher transport, size, hash and authentication semantics are unchanged.",
+        "The actual full health run reached spelling after Markdown was repaired and exposed provider gene symbols, source literals and original search-translation spelling in received frozen files. Only exact-basename finite case-sensitive identifier mappings may extend the existing typos mechanism after source verification; no word/regex/file exclusions or source rewrites. Independent controls and review remain required."
+      ]
     }
   ]
 }

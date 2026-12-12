@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "timezone": "Australia/Brisbane",
+  "reviewer": "source_opportunities",
+  "scope": "Subsequent bounded source follow-through; supplements were not part of the earlier five-source V02 receiver. No functional analysis.",
+  "sources": [
+    {
+      "name": "PMC13112870.1.json",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13112870.1/PMC13112870.1.json",
+      "http_status": 200,
+      "bytes": 1202,
+      "sha256": "92284fa9c5c97baa93c01d679097f7ebdba6296e4fe3d013ced70613cdc1e10a",
+      "purpose": "Official versioned PMC OA manifest and provider checksum"
+    },
+    {
+      "name": "TMDN_A_2657115_SM6146.docx",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13112870.1/TMDN_A_2657115_SM6146.docx",
+      "http_status": 200,
+      "bytes": 246379,
+      "sha256": "a288d507348252dbe910855350bf594e5dd56b0284578f7c67979db8c1b4f5d9",
+      "md5": "11d6865e250efff13aca2e83c388ed58",
+      "provider_md5_match": true,
+      "purpose": "Exact article-declared supplement; static package and source image inspection only"
+    }
+  ],
+  "source_notice": {
+    "manifest_license_code": "CC BY-NC",
+    "article_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "supplement_separate_reuse_notice_observed": false,
+    "disposition": "Source-linked metadata only; no original or extracted figure proposed for GitHub publication."
+  },
+  "structure": {
+    "zip_members": 18,
+    "bad_crc_member": null,
+    "body_paragraphs": 20,
+    "tables": 0,
+    "embedded_images": 1,
+    "macros": false,
+    "external_relationships": 0
+  },
+  "figure_identity": {
+    "member": "word/media/image1.png",
+    "bytes": 231266,
+    "sha256": "3b52ca9eb6a9ca493505de637dfbf2bd7c14120e399647ad29ed4094d7aaf32e",
+    "displayed_panels": 8
+  },
+  "findings": {
+    "source_content": "Front matter and one source-labelled Figure S1 showing mitochondrial coverage depth in eight chromosome panels; no table or raw depth arrays.",
+    "chr8_visual_observation": "The panel labelled Depth Coverage-Chr8 has Position (bp) tick labels 100, 200 and 300; the plotted trace extends slightly beyond 300.",
+    "interpretation_limit": "A displayed window is not an exact full-reference length. No inference of a third full chromosome length, raw read depth, assembly completeness or correctness is made.",
+    "exact_reference_version_mapping_present": false,
+    "voucher_or_collection_date_reconciliation_present": false,
+    "article_702_vs_genbank_2083_reconciled": false,
+    "biological_replication_added": false,
+    "source_correctness_adjudicated": false,
+    "function_analysis_performed": false,
+    "scientific_admission": false
+  },
+  "next_action": "Retain both source representations and the unresolved hold. Any future reconciliation requires an exact reference/plot mapping or another primary correction; do not infer it from plotted span.",
+  "private_staging_only": [
+    "TMDN_A_2657115_SM6146.docx",
+    "supplement-text.txt",
+    "supplement-figure-s1.png"
+  ]
+}

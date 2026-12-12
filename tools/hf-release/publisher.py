@@ -122,6 +122,9 @@ CPIC_WORKBOOK_SOURCES = (
     CPIC_TABLE_PREFIX + "NAT2_Diplotype_Phenotype_Table.xlsx",
 )
 REVIEWED_DATA_SOURCES = (
+    "https://pmc-oa-opendata.s3.amazonaws.com/PMC11599746.1/41467_2024_54684_MOESM1_ESM.pdf",
+    "https://pmc-oa-opendata.s3.amazonaws.com/PMC11599746.1/41467_2024_54684_MOESM2_ESM.pdf",
+    "https://pmc-oa-opendata.s3.amazonaws.com/PMC11599746.1/41467_2024_54684_MOESM4_ESM.xlsx",
     "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE126nnn/GSE126575/suppl/GSE126575_venomseq_25venoms-vs-imr32_counts.csv.gz",
     "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE126575&targ=gsm&form=text&view=brief",
     "https://www.mdpi.com/article/10.3390/toxins16060276/s1",

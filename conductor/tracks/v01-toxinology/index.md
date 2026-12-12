@@ -5,7 +5,8 @@ Australian published-table audit and one linked 14-pair Bothrops pilot have
 executed and reached immutable publication. Their
 [complete first results](../../../research/releases/2026-12-11-venomics-first-results/N2.md)
 retain their original finite-source scope. The broader clinical stream remains
-open. Original October 2017 eAtlas workbook bytes, person/event linkage,+narrative annotation and additional analyses remain separate unresolved work.
+open. Original October 2017 eAtlas workbook bytes, person/event linkage,
+narrative annotation and additional analyses remain separate unresolved work.
 Tracking
 [issue #30](https://github.com/edithatogo/rare-omics-atlas/issues/30).
 
@@ -51,3 +52,13 @@ The [source-curation follow-up](../../../research/qualification/venomics-curatio
 adds independently reproduced private structural timing QC, source-version
 limitations and the administrative-unit/selector addendum for interpreting the
 Australian first results. It publishes no event rows and changes no frozen N1.
+
+## Source-unit follow-through, 12 December 2026
+
+The original NESP report defines mixed sting/specimen record grain and an
+author-reported duplicate procedure, with 1,268 public records. It does not
+establish a unique-person roster or a mapping to the distinct 265-record and
+1,081-record service snapshots. Historical workbook and independent event/unit
+mapping remain required. The source-linked report and bounded qualification are
+recorded in [the follow-through](../../../research/qualification/venomics-source-followthrough-2026-12-12/v01/README.md).
+Existing received clinical and aggregate results retain their separate scope.

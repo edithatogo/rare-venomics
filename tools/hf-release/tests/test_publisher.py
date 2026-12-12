@@ -276,6 +276,27 @@ class Contracts(unittest.TestCase):
         manifest["objects"][0]["md5"] = "35d731cd8baada4bea38ea2498eeeb96"
         publisher.validate_manifest(manifest)
 
+    def test_early_vit_supplements_reject_unreviewed_neighbors(self):
+        prefix = "https://pmc-oa-opendata.s3.amazonaws.com/PMC11599746.1/"
+        names = (
+            "41467_2024_54684_MOESM1_ESM.pdf",
+            "41467_2024_54684_MOESM2_ESM.pdf",
+            "41467_2024_54684_MOESM4_ESM.xlsx",
+        )
+        for name in names:
+            url = prefix + name
+            publisher.validate_external_source(url)
+            for changed in (
+                url + "?unreviewed=1",
+                url.replace("https://", "http://", 1),
+                url.replace("PMC11599746.1", "PMC11599746.2"),
+                url + ".unreviewed",
+            ):
+                with self.subTest(source=changed), self.assertRaises(publisher.ReleaseError):
+                    publisher.validate_external_source(changed)
+        with self.assertRaises(publisher.ReleaseError):
+            publisher.validate_external_source(prefix + "41467_2024_54684_MOESM3_ESM.pdf")
+
     def test_dry_run_generates_exact_manifest_and_deterministic_provenance(self):
         body = json.dumps(self.manifest).encode()
         payloads = publisher.prepare(self.manifest, body, self.root, self.root, False, None)

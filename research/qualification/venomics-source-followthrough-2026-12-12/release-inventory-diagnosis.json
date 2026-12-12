@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "record_type": "read_only_source_release_diagnosis",
+  "date": "2026-12-12",
+  "source_revision": "8a157bacaa2b7a7f04728c8a6f11e9524f45c644",
+  "manifest_sha256": "76560d15344decfc637dbaec2bf942b05dc77223e2ba0cd35880d34472a74f48",
+  "original_plan_sha256": "880d7e6c3e1919e5e73674dc8c792eacb1cb655c77b7bfc3adef71f9ed2f1986",
+  "original_mode": "publish",
+  "writes_attempted": false,
+  "immutable_reuse": {
+    "status": "remote_verified",
+    "hub_revision": "2d950e9df47000e35efdaa61681150156bc25805",
+    "remote_objects": [
+      {
+        "path_in_repo": "README.md",
+        "size_bytes": 10010,
+        "local_sha256": "289f3c6272a3527f2cfc044233139aacf214e8da86b4b110ae61278020d467c2",
+        "verification_method": "download_sha256",
+        "observed_hash": "289f3c6272a3527f2cfc044233139aacf214e8da86b4b110ae61278020d467c2",
+        "status": "verified"
+      },
+      {
+        "path_in_repo": "metadata/assurance/2026-12-11/release-inventory.json",
+        "size_bytes": 21941,
+        "local_sha256": "a341a56fc82fca757355aa2ded33b6ff521014d132d406fd2ed6c9a1e4ced34e",
+        "verification_method": "download_sha256",
+        "observed_hash": "a341a56fc82fca757355aa2ded33b6ff521014d132d406fd2ed6c9a1e4ced34e",
+        "status": "verified"
+      },
+      {
+        "path_in_repo": "metadata/assurance/2026-12-11/croissant.json",
+        "size_bytes": 28952,
+        "local_sha256": "eb28d984e2538ca063d15eda1a5f462ea60758ee17641dd37d8e63365760cd6b",
+        "verification_method": "download_sha256",
+        "observed_hash": "eb28d984e2538ca063d15eda1a5f462ea60758ee17641dd37d8e63365760cd6b",
+        "status": "verified"
+      },
+      {
+        "path_in_repo": "metadata/assurance/2026-12-11/NOTICE.md",
+        "size_bytes": 2000,
+        "local_sha256": "3f130f7f99a39e8ccd2ad3bbafa2a9c9dba018fb6eb7317222438c324b8cda18",
+        "verification_method": "download_sha256",
+        "observed_hash": "3f130f7f99a39e8ccd2ad3bbafa2a9c9dba018fb6eb7317222438c324b8cda18",
+        "status": "verified"
+      },
+      {
+        "path_in_repo": "releases/2026-12-11-assurance-metadata/manifest.json",
+        "size_bytes": 2341,
+        "local_sha256": "76560d15344decfc637dbaec2bf942b05dc77223e2ba0cd35880d34472a74f48",
+        "verification_method": "download_sha256",
+        "observed_hash": "76560d15344decfc637dbaec2bf942b05dc77223e2ba0cd35880d34472a74f48",
+        "status": "verified"
+      }
+    ],
+    "provenance_verified": true
+  },
+  "readme_observations": [
+    {
+      "revision": "069b24a99220bd1872966ddcf7cdfab4ccf4be4f",
+      "bytes": 15378,
+      "sha256": "18b00bc27a0aecb73c39e2cdcaff2d6d21b29a20eb88c8fbf1e7de7f8e6839ee"
+    },
+    {
+      "revision": "2d950e9df47000e35efdaa61681150156bc25805",
+      "bytes": 10010,
+      "sha256": "289f3c6272a3527f2cfc044233139aacf214e8da86b4b110ae61278020d467c2"
+    },
+    {
+      "revision": "46721f972503d093d174da967cc95d25ffb62f53",
+      "bytes": 12878,
+      "sha256": "b9ddadbeb99e2714c8c18ab24e40928de554dc943b74afd88ea7780a6b44aad7",
+      "role": "Independent readback at actual historical failed-run parent"
+    }
+  ],
+  "current_reproduction_failure": {
+    "type": "ReleaseError",
+    "reason": "notice replacement preimage differs from the reviewed bytes",
+    "receipt": {
+      "release_id": "2026-12-11-assurance-metadata",
+      "role": "input",
+      "status": "started",
+      "hub_parent_commit": "069b24a99220bd1872966ddcf7cdfab4ccf4be4f"
+    }
+  },
+  "original_failure": {
+    "workflow_run_id": 48795243183,
+    "job_id": 150018540302,
+    "artifact_id": 16526709034,
+    "hub_parent_commit": "46721f972503d093d174da967cc95d25ffb62f53",
+    "type": "ReleaseError",
+    "detailed_reason_in_original_artifact": false,
+    "interpretation": "The detailed preimage-mismatch reason is from the fresh read-only reproduction, not from the original artifact. Independent immutable historical README readback also differs from both reviewed preimage and target."
+  }
+}
