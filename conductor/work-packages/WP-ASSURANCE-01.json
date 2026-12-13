@@ -13,9 +13,10 @@
     "A08.hub_assurance"
   ],
   "integrator": "root",
-  "branch": "maintenance/assurance-continuity-20261211",
-  "pull_request": 214,
+  "branch": "maintenance/a01-readback-20261213",
+  "pull_request": null,
   "acceptance": [
+    "Reconcile the 13 December main rules and collaborator snapshot against the A01 plan and scope without changing provider settings, milestone status or dependency edges. Preserve account and recovery holds.",
     "PR207 exact protected candidate and receiving-main evidence are verified and retained.",
     "Applicable remaining assurance controls have exact-source implementation, actual execution, independent review and explicit findings, applicability and external-dependency dispositions.",
     "One current-base candidate receives actual installed native-hook replay, full Strict/privacy/dependency/Codecov and applicable assurance checks, followed by changed-blob and main receiving verification.",
@@ -153,11 +154,19 @@
         "research/qualification/assurance-continuity-2026-12-11/README.md",
         "research/qualification/assurance-continuity-2026-12-11/receiving-reconciliation.json",
         "research/qualification/assurance-continuity-2026-12-11/renovate-observation.json",
-        "research/qualification/assurance-continuity-2026-12-11/requirements-repair.json"
+        "research/qualification/assurance-continuity-2026-12-11/requirements-repair.json",
+        "conductor/dependencies.json",
+        "research/qualification/assurance-continuity-2026-12-11/main-policy-2026-12-13.json"
       ]
     }
   ],
   "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/qualification/assurance-continuity-2026-12-11/main-policy-2026-12-13.json",
+      "sha256": "cadbaede6f8a54cd8da4a981c6d9567c29e888fce558970e0cdbd08bb714cd90",
+      "source_sha": "773ef60b935503f61aeda56c67ab11a3d5234c90"
+    },
     {
       "kind": "execution",
       "path": "research/qualification/assurance-2026-12-11/integration.json",
