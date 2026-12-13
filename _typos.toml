@@ -329,3 +329,10 @@ extend-glob = [
 extend-glob = ['independent-review.json']
 [type.venomics_molecular_review_hash.extend-identifiers]
 'SHA256228849cdd2eb906bfe20524821bf14f24396c0c0642ab365b50ba5a373cf07fc' = 'SHA256228849cdd2eb906bfe20524821bf14f24396c0c0642ab365b50ba5a373cf07fc'
+
+[type.t02_retained_reactome_snapshot]
+extend-glob = ['ed672ae4e403c30eeca63d2627b7c4c5aa6cf2e969a5cfc56b8cf87779054088.json']
+[type.t02_retained_reactome_snapshot.extend-words]
+'occuring' = 'occuring'
+'WNT' = 'WNT'
+'Wnt' = 'Wnt'
