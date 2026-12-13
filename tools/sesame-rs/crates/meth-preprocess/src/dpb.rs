@@ -119,34 +119,49 @@ pub fn beta_to_m_value(m_sig: Option<f64>, u_sig: Option<f64>, offset: f64) -> f
     (num / den).log2()
 }
 
-fn erfc_approx(x: f64) -> f64 {
-    // Abramowitz & Stegun 7.1.26 rational approximation (max error ~1.5e-7).
-    let z = x.abs();
-    let t = 1.0 / (1.0 + 0.3275911 * z);
-    let poly = t
-        * (0.254829592
-            + t * (-0.284496736 + t * (1.421413741 + t * (-1.453152027 + t * 1.061405429))));
-    let r = poly * (-z * z).exp();
-    if x >= 0.0 { r } else { 2.0 - r }
-}
-
-fn mills_ratio(z: f64) -> f64 {
-    // phi(z) / Phi(z) stably evaluated for all finite z.
-    if z >= -20.0 {
-        let phi = (-0.5 * z * z).exp() * (0.5 * FRAC_2_SQRT_PI / SQRT_2);
-        let big_phi = 0.5 * erfc_approx(-z / SQRT_2);
-        if big_phi > 0.0 {
-            return phi / big_phi;
+fn erf_series(x: f64) -> f64 {
+    // Convergent same-sign series for |x| <= 3/sqrt(2):
+    // erf(x) = (2 / sqrt(pi)) * exp(-x^2) * sum_{k>=0} (2^k * x^(2k+1)) / (2k+1)!!
+    let mut term = x;
+    let mut total = x;
+    let x2 = 2.0 * x * x;
+    for k in 1..64 {
+        term *= x2 / ((2 * k + 1) as f64);
+        total += term;
+        if term.abs() <= total.abs() * f64::EPSILON {
+            break;
         }
     }
-    let inv_z = 1.0 / z;
-    let inv_z3 = inv_z * inv_z * inv_z;
-    (-z - inv_z + 2.0 * inv_z3).max(0.0)
+    FRAC_2_SQRT_PI * (-x * x).exp() * total
+}
+
+fn laplace_mills_excess(u: f64) -> f64 {
+    // For u = -z > 0, computes phi(z)/Phi(z) + z = 1 / (u + 2 / (u + 3 / ...))
+    // without subtraction or catastrophic cancellation.
+    let mut val = 0.0;
+    for k in (2..=64).rev() {
+        val = (k as f64) / (u + val);
+    }
+    1.0 / (u + val)
+}
+
+fn z_plus_mills(z: f64) -> f64 {
+    if z < -3.0 {
+        laplace_mills_excess(-z)
+    } else if z > 3.0 {
+        let phi = (-0.5 * z * z).exp() * (0.5 * FRAC_2_SQRT_PI / SQRT_2);
+        let big_phi = 1.0 - phi / (z + laplace_mills_excess(z));
+        z + phi / big_phi
+    } else {
+        let phi = (-0.5 * z * z).exp() * (0.5 * FRAC_2_SQRT_PI / SQRT_2);
+        let big_phi = 0.5 * (1.0 + erf_series(z / SQRT_2));
+        z + phi / big_phi
+    }
 }
 
 fn normexp_correct(x: f64, mu: f64, sigma: f64, alpha: f64, offset: f64) -> f64 {
     let sf = x - mu - (sigma * sigma) / alpha;
-    let est = sf + sigma * mills_ratio(sf / sigma);
+    let est = sigma * z_plus_mills(sf / sigma);
     est.max(0.0) + offset
 }
 
@@ -459,7 +474,7 @@ impl PreprocessedAssay {
 
         for idx in 0..self.probes.len() {
             let active = self.probes[idx].active_channel;
-            let pval = match active {
+            let (pval, missing_signal) = match active {
                 Some(ProbeChannel::Green) => {
                     let pm = self.corr_mg[idx]
                         .filter(|v| v.is_finite())
@@ -468,9 +483,9 @@ impl PreprocessedAssay {
                         .filter(|v| v.is_finite())
                         .map(|v| ecdf_upper_pval(&oob_g, v));
                     match (pm, pu) {
-                        (Some(a), Some(b)) => a.min(b),
-                        (Some(a), None) | (None, Some(a)) => a,
-                        (None, None) => f64::NAN,
+                        (Some(a), Some(b)) => (a.min(b), false),
+                        (Some(a), None) | (None, Some(a)) => (a, false),
+                        (None, None) => (1.0, true),
                     }
                 }
                 Some(ProbeChannel::Red) => {
@@ -481,9 +496,9 @@ impl PreprocessedAssay {
                         .filter(|v| v.is_finite())
                         .map(|v| ecdf_upper_pval(&oob_r, v));
                     match (pm, pu) {
-                        (Some(a), Some(b)) => a.min(b),
-                        (Some(a), None) | (None, Some(a)) => a,
-                        (None, None) => f64::NAN,
+                        (Some(a), Some(b)) => (a.min(b), false),
+                        (Some(a), None) | (None, Some(a)) => (a, false),
+                        (None, None) => (1.0, true),
                     }
                 }
                 Some(ProbeChannel::TypeII) => {
@@ -494,15 +509,15 @@ impl PreprocessedAssay {
                         .filter(|v| v.is_finite())
                         .map(|v| ecdf_upper_pval(&oob_r, v));
                     match (pg, pr) {
-                        (Some(a), Some(b)) => a.min(b),
-                        (Some(a), None) | (None, Some(a)) => a,
-                        (None, None) => f64::NAN,
+                        (Some(a), Some(b)) => (a.min(b), false),
+                        (Some(a), None) | (None, Some(a)) => (a, false),
+                        (None, None) => (1.0, true),
                     }
                 }
-                None => f64::NAN,
+                None => (1.0, true),
             };
             self.detection_pvals[idx] = pval;
-            if !pval.is_finite() || pval > pval_threshold {
+            if missing_signal || !pval.is_finite() || pval > pval_threshold {
                 self.poobah_masked[idx] = true;
                 let probe = &mut self.probes[idx];
                 if !probe.masked {
@@ -510,7 +525,7 @@ impl PreprocessedAssay {
                     newly_masked += 1;
                 }
                 probe.flags = probe.flags.union(CellFlags::QC_HELD);
-                if !pval.is_finite() {
+                if missing_signal || !pval.is_finite() {
                     probe.flags = probe.flags.union(CellFlags::FAILED_MEASUREMENT);
                     missing_signal_masked += 1;
                 }
@@ -594,5 +609,40 @@ impl PreprocessedAssay {
             poobah,
             noob,
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn z_plus_mills_is_tail_stable_positive_and_continuous() {
+        assert!((z_plus_mills(-10.0) - 0.098_093_233_962_512).abs() < 1e-10);
+        assert!((z_plus_mills(-20.0) - 0.049_753_068_527_851).abs() < 1e-10);
+        assert!((z_plus_mills(-100.0) - 0.009_998_000_999_261).abs() < 1e-12);
+        assert!((z_plus_mills(0.0) - (2.0 / std::f64::consts::PI).sqrt()).abs() < 1e-14);
+        assert!((z_plus_mills(20.0) - 20.0).abs() < 1e-12);
+
+        // Continuity across +/- 3.0 branch transitions
+        assert!((z_plus_mills(-3.0 - 1e-6) - z_plus_mills(-3.0 + 1e-6)).abs() < 5e-6);
+        assert!((z_plus_mills(3.0 - 1e-6) - z_plus_mills(3.0 + 1e-6)).abs() < 5e-6);
+
+        // Monotonicity and strict positivity in negative tail
+        let mut prev = 0.0;
+        for z in [-100.0, -50.0, -20.0, -10.0, -5.0, -3.0, -1.0, 0.0] {
+            let val = z_plus_mills(z);
+            assert!(val > prev && val.is_finite());
+            prev = val;
+        }
+
+        // normexp_correct at sf/sigma = -10.0 preserves positive conditional mean
+        let mu = 100.0;
+        let sigma = 10.0;
+        let alpha = 100.0;
+        let sf = -10.0 * sigma;
+        let x = sf + mu + (sigma * sigma) / alpha;
+        let corrected = normexp_correct(x, mu, sigma, alpha, 15.0);
+        assert!(corrected > 15.0 + 0.98 && corrected < 15.0 + 0.99);
     }
 }

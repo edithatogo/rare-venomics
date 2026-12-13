@@ -157,6 +157,10 @@ fn poobah_noob_and_full_qcdpb_pipeline_and_views_succeed() {
     assert!(!assay.poobah_masked()[0]);
     assert!(assay.poobah_masked()[3]);
     assert!(assay.poobah_masked()[4]);
+    assert_eq!(assay.detection_pvals()[4], 1.0);
+    assert!(assay.flags()[4].contains(CellFlags::FAILED_MEASUREMENT));
+    assert!(assay.flags()[4].contains(CellFlags::QC_HELD));
+    assert_eq!(report.poobah.missing_signal_masked, 1);
     assert!(assay.betas()[3].is_nan());
     assert!(assay.m_values()[3].is_nan());
     assert!(assay.unmasked_betas()[0].is_finite());
@@ -164,7 +168,9 @@ fn poobah_noob_and_full_qcdpb_pipeline_and_views_succeed() {
     assert!(report.noob.probes_corrected >= 4);
 
     let ids = ["S1".to_string()];
-    assert_eq!(assay.detection_pval_view(&ids).unwrap().as_slice().len(), 5);
+    let pval_view = assay.detection_pval_view(&ids).unwrap();
+    assert_eq!(pval_view.as_slice().len(), 5);
+    assert_eq!(pval_view.as_slice()[4], 1.0);
     assert_eq!(assay.m_value_view(&ids).unwrap().as_slice().len(), 5);
     assert_eq!(
         assay.unmasked_m_value_view(&ids).unwrap().as_slice().len(),
@@ -238,4 +244,66 @@ fn analytical_beta_m_value_and_fail_closed_errors() {
         assay_g.dye_bias_corr_nonlinear(),
         Err(PreprocessError::EmptyNormControls)
     );
+}
+
+#[test]
+fn absent_signal_green_and_type_ii_report_pval_one_and_low_intensity_noob_is_positive() {
+    let g_bytes = encode_idat(&[
+        (101, 4000, 10, 5),
+        (102, 1000, 10, 5),
+        (103, 50, 10, 5),
+        (104, 5, 10, 5),
+    ]);
+    let r_bytes = encode_idat(&[
+        (101, 50, 10, 5),
+        (102, 60, 10, 5),
+        (103, 4000, 10, 5),
+        (104, 5, 10, 5),
+    ]);
+    let g_id = Idat::parse(&g_bytes, Limits::default()).unwrap();
+    let r_id = Idat::parse(&r_bytes, Limits::default()).unwrap();
+    let manifest = ProbeManifest::try_new(vec![
+        ProbeSpec {
+            probe_id: "cgG".into(),
+            channel: ProbeChannel::Green,
+            m_address: Some(101),
+            u_address: Some(102),
+        },
+        ProbeSpec {
+            probe_id: "cgR".into(),
+            channel: ProbeChannel::Red,
+            m_address: Some(103),
+            u_address: Some(103),
+        },
+        ProbeSpec {
+            probe_id: "cgMissG".into(),
+            channel: ProbeChannel::Green,
+            m_address: None,
+            u_address: None,
+        },
+        ProbeSpec {
+            probe_id: "cgMissII".into(),
+            channel: ProbeChannel::TypeII,
+            m_address: None,
+            u_address: None,
+        },
+        ProbeSpec {
+            probe_id: "cgLowII".into(),
+            channel: ProbeChannel::TypeII,
+            m_address: None,
+            u_address: Some(104),
+        },
+    ])
+    .unwrap();
+    let raw = extract_raw_signals(&g_id, &r_id, &manifest, 1).unwrap();
+    let mut assay = PreprocessedAssay::from_raw(&raw);
+    let poobah = assay.detection_poobah(0.05).unwrap();
+    assert_eq!(poobah.missing_signal_masked, 2);
+    assert_eq!(assay.detection_pvals()[2], 1.0);
+    assert_eq!(assay.detection_pvals()[3], 1.0);
+    assert!(assay.flags()[2].contains(CellFlags::FAILED_MEASUREMENT));
+    assert!(assay.flags()[3].contains(CellFlags::FAILED_MEASUREMENT));
+    assay.background_noob(15.0).unwrap();
+    let (_, u_low) = assay.corrected_in_band(4).unwrap();
+    assert!(u_low.unwrap() > 15.0);
 }
