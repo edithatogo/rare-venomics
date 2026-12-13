@@ -27,7 +27,10 @@ def _require_nonempty_str(value: object, label: str) -> str:
 def _require_finite_float(value: object, label: str) -> float:
     if isinstance(value, bool) or not isinstance(value, int | float):
         raise ValueError(f"{label} must be a finite real number")
-    result = float(value)
+    try:
+        result = float(value)
+    except OverflowError as exc:
+        raise ValueError(f"{label} exceeds the finite floating-point range") from exc
     if not math.isfinite(result):
         raise ValueError(f"{label} must be finite")
     return result
@@ -87,19 +90,22 @@ def _weighted_summary(
         if not math.isfinite(weight) or weight <= 0.0:
             raise ValueError(f"Non-finite weight at study {idx}")
         weights.append(weight)
-    sum_w = math.fsum(weights)
-    if not math.isfinite(sum_w) or sum_w <= 0.0:
-        raise ValueError("Sum of inverse-variance weights must be positive and finite")
-    estimate = math.fsum(w * y for w, y in zip(weights, effects, strict=True)) / sum_w
-    se = 1.0 / math.sqrt(sum_w)
-    z = estimate / se
-    p_value = math.erfc(abs(z) / math.sqrt(2.0))
-    q_stat = math.fsum(w * (y - estimate) ** 2 for w, y in zip(weights, effects, strict=True))
+    try:
+        sum_w = _require_positive_float(math.fsum(weights), "Sum of inverse-variance weights")
+        estimate = math.fsum(w * y for w, y in zip(weights, effects, strict=True)) / sum_w
+        se = 1.0 / math.sqrt(sum_w)
+        z = estimate / se
+        p_value = math.erfc(abs(z) / math.sqrt(2.0))
+        q_stat = math.fsum(w * (y - estimate) ** 2 for w, y in zip(weights, effects, strict=True))
+    except (OverflowError, ZeroDivisionError) as exc:
+        raise ValueError("Weighted summary exceeds the finite floating-point range") from exc
+    if not all(math.isfinite(v) for v in (estimate, se, z, p_value, q_stat)):
+        raise ValueError("Weighted summary must contain only finite statistics")
     return estimate, se, z, p_value, q_stat, weights
 
 
 def intersect_common_loci(study_tables: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
-    """Validate study independence/uniqueness and intersect measured loci without imputation."""
+    """Validate declared control IDs and intersect measured loci without imputation."""
     tables_seq = _require_sequence(study_tables, "study_tables")
     if not tables_seq:
         raise ValueError("study_tables must be non-empty")
@@ -225,8 +231,10 @@ def random_effects_dl(effects: Sequence[float], ses: Sequence[float]) -> dict[st
         tau_squared = 0.0
     else:
         sum_w = math.fsum(fe_weights)
-        sum_w2 = math.fsum(w * w for w in fe_weights)
-        scaling_c = sum_w - (sum_w2 / sum_w)
+        # Normalize before squaring: raw squared weights can silently underflow
+        # or overflow even when the inverse-variance problem is representable.
+        normalized = [w / sum_w for w in fe_weights]
+        scaling_c = sum_w * (1.0 - math.fsum(w * w for w in normalized))
         if not math.isfinite(scaling_c) or scaling_c <= 0.0:
             raise ValueError("DerSimonian-Laird scaling constant C must be positive and finite")
         tau_squared = max(0.0, (q_fe - df) / scaling_c)
@@ -272,12 +280,15 @@ def random_effects_pm(
         tau_squared = 0.0
         iterations = 0
     else:
-        mean_y = math.fsum(clean_effects) / k
-        sample_var = math.fsum((y - mean_y) ** 2 for y in clean_effects) / df
+        try:
+            mean_y = math.fsum(clean_effects) / k
+            sample_var = math.fsum((y - mean_y) ** 2 for y in clean_effects) / df
+        except OverflowError as exc:
+            raise ValueError("Paule-Mandel bracket exceeds the finite numeric range") from exc
         low = 0.0
         high = max(sample_var, max(s * s for s in clean_ses))
         if not math.isfinite(high) or high <= 0.0:
-            high = 1.0
+            raise ValueError("Paule-Mandel bracket must be positive and finite")
         for _ in range(200):
             if _weighted_summary(clean_effects, clean_ses, high)[4] <= df:
                 break
@@ -286,11 +297,11 @@ def random_effects_pm(
             raise ValueError("Failed to bracket Paule-Mandel tau^2 root")
 
         iterations = 0
-        tau_squared = 0.5 * (low + high)
-        q_tol = tol_val * max(1.0, float(df))
+        tau_squared = low + 0.5 * (high - low)
+        q_tol = _require_positive_float(tol_val * max(1.0, float(df)), "Q tolerance")
         for step in range(1, max_iter + 1):
             iterations = step
-            mid = 0.5 * (low + high)
+            mid = low + 0.5 * (high - low)
             q_mid = _weighted_summary(clean_effects, clean_ses, mid)[4]
             tau_squared = mid
             if abs(q_mid - df) <= q_tol or (mid > 0.0 and (high - low) <= tol_val * mid):
@@ -299,6 +310,8 @@ def random_effects_pm(
                 low = mid
             else:
                 high = mid
+        else:
+            raise ValueError("Paule-Mandel solver did not converge within max_iter")
 
     estimate, se, z, p_value, q_at_tau2, weights = _weighted_summary(
         clean_effects, clean_ses, tau_squared
@@ -341,12 +354,20 @@ def hksj_variance_adjustment(
     ]
     pooled_val = _require_finite_float(pooled, "pooled")
 
-    sum_w = math.fsum(clean_weights)
-    q_raw = math.fsum(
-        w * (y - pooled_val) ** 2 for w, y in zip(clean_weights, clean_effects, strict=True)
-    ) / (k - 1)
-    q_factor = max(1.0, q_raw)
-    se_hksj = math.sqrt(q_factor / sum_w)
+    try:
+        sum_w = _require_positive_float(math.fsum(clean_weights), "HKSJ sum of weights")
+        q_raw = _require_finite_float(
+            math.fsum(
+                w * (y - pooled_val) ** 2 for w, y in zip(clean_weights, clean_effects, strict=True)
+            )
+            / (k - 1),
+            "HKSJ variance factor",
+        )
+        q_factor = max(1.0, q_raw)
+        se_hksj = _require_positive_float(math.sqrt(q_factor / sum_w), "HKSJ SE")
+        t_stat = _require_finite_float(pooled_val / se_hksj, "HKSJ t statistic")
+    except (OverflowError, ZeroDivisionError) as exc:
+        raise ValueError("HKSJ adjustment exceeds the finite floating-point range") from exc
     return {
         "k": k,
         "df": k - 1,
@@ -355,7 +376,7 @@ def hksj_variance_adjustment(
         "truncated_to_one": q_raw < 1.0,
         "sum_weights": sum_w,
         "se_hksj": se_hksj,
-        "t_stat": pooled_val / se_hksj,
+        "t_stat": t_stat,
     }
 
 
@@ -655,9 +676,13 @@ def _render_readme(calibration: Mapping[str, Any]) -> str:
         "",
         "- Pure stdlib Python synthetic method calibration only.",
         "- Does not use real patient cohorts or promote `T03.results`.",
-        "- Enforces independent `control_group_id` across studies (fails closed).",
+        "- Rejects shared declared `control_group_id` values across studies.",
+        "- Distinct IDs do not establish biological independence.",
         "- Enforces unique `(study_id, probe_id)` pairs without imputation.",
         "- Fails closed on empty inputs, length mismatches, or invalid SEs.",
+        "- Rejects nonfinite arithmetic and exhausted PM iterations.",
+        "- HKSJ is the modified q >= 1 variance adjustment and t statistic only.",
+        "- No t-distribution inference or real-cohort admission is provided.",
         "",
         "## Common-loci intersection audit (synthetic)",
         "",
@@ -768,7 +793,8 @@ def run_synthetic_calibration(out_dir: Path) -> dict[str, Any]:
         "promotes_t03_results": False,
         "real_patient_data_used": False,
         "imputation_applied": False,
-        "independent_controls_enforced": True,
+        "distinct_control_group_ids_enforced": True,
+        "biological_independence_established": False,
         "fail_closed_checks": fail_closed_checks,
         "intersection_audit": intersection,
         "common_loci_meta": common_loci_meta,
@@ -776,7 +802,7 @@ def run_synthetic_calibration(out_dir: Path) -> dict[str, Any]:
     }
 
     (out_dir / "meta-calibration.json").write_text(
-        json.dumps(calibration, indent=2) + "\n", encoding="utf-8"
+        json.dumps(calibration, indent=2, allow_nan=False) + "\n", encoding="utf-8"
     )
     (out_dir / "README.md").write_text(_render_readme(calibration), encoding="utf-8")
 

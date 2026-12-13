@@ -270,6 +270,41 @@ class T03CrossDiseaseMetaHarnessTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 t03.hksj_variance_adjustment(bad_eff, bad_w, bad_p)
 
+    def test_pm_rejects_iteration_exhaustion(self) -> None:
+        with self.assertRaisesRegex(ValueError, "did not converge"):
+            t03.random_effects_pm([1.0, 2.0, 4.0], [0.5, 1.0, 1.0], max_iter=1)
+        result = t03.random_effects_pm([1.0, 2.0, 4.0], [0.5, 1.0, 1.0])
+        self.assertAlmostEqual(result["q_at_tau2"], 2.0, places=10)
+
+    def test_dl_scale_invariance_without_raw_squared_weight_underflow(self) -> None:
+        reference = t03.random_effects_dl([1.0, 3.0], [1.0, 1.0])
+        self.assertAlmostEqual(reference["tau_squared"], 1.0, places=12)
+        for scale in (1e-100, 1e100):
+            result = t03.random_effects_dl([scale, 3.0 * scale], [scale, scale])
+            self.assertAlmostEqual(result["tau_squared"] / (scale * scale), 1.0, places=12)
+            self.assertAlmostEqual(result["estimate"] / scale, 2.0, places=12)
+            self.assertAlmostEqual(result["z"], reference["z"], places=12)
+            self.assertAlmostEqual(result["p_value"], reference["p_value"], places=12)
+
+    def test_nonfinite_arithmetic_is_rejected(self) -> None:
+        for method in (t03.fixed_effect_meta, t03.random_effects_dl, t03.random_effects_pm):
+            with self.subTest(method=method.__name__):
+                with self.assertRaises(ValueError):
+                    method([1e308, 1e308], [0.1, 0.1])
+                with self.assertRaises(ValueError):
+                    method([1.0, 1.0], [1e-154, 1e-154])
+        with self.assertRaises(ValueError):
+            t03.fixed_effect_meta([10**400], [1.0])
+        with self.assertRaises(ValueError):
+            t03.random_effects_pm([1e154, -1e154], [1e153, 1e153])
+        for effects, weights, pooled in (
+            ([1e308, 1e308], [1.0, 1.0], 0.0),
+            ([1.0, 1.0], [1e308, 1e308], 1.0),
+            ([1e154, 1e154], [1e100, 1e100], 0.0),
+        ):
+            with self.assertRaises(ValueError):
+                t03.hksj_variance_adjustment(effects, weights, pooled)
+
     def test_sign_concordance_and_leave_one_study_out(self) -> None:
         pos = t03.sign_concordance([0.1, 0.2, 0.3])
         self.assertTrue(pos["all_same_nonzero_sign"])
@@ -343,7 +378,8 @@ class T03CrossDiseaseMetaHarnessTests(unittest.TestCase):
         self.assertFalse(payload["promotes_t03_results"])
         self.assertFalse(payload["real_patient_data_used"])
         self.assertFalse(payload["imputation_applied"])
-        self.assertTrue(payload["independent_controls_enforced"])
+        self.assertTrue(payload["distinct_control_group_ids_enforced"])
+        self.assertFalse(payload["biological_independence_established"])
         self.assertEqual(
             payload["scenarios"]["homogeneous_zero_tau2"]["random_effects_pm"]["tau_squared"],
             0.0,

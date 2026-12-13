@@ -1,14 +1,14 @@
 {
   "id": "WP-V02-CROTALUS-SOURCE-01",
   "objective": "Qualify the received nine-animal Crotalus source and preserve exact specimen/assay relationships without biological inference or raw redistribution.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "V02.animal_evidence",
     "T09.hf_publication"
   ],
   "integrator": "root",
   "branch": "feat/v02-crotalus-source-20261213",
-  "pull_request": null,
+  "pull_request": 247,
   "acceptance": [
     "Validate pinned bytes, provider metadata, explicit aliases, complete specimen/run/BioSample relationships and unknown assay slots.",
     "Retain the original table-only assessment and the primary-paper evidence for nine individual animals; do not inflate animal or clinical-pair counts.",
@@ -136,6 +136,18 @@
       "kind": "acceptance",
       "path": "research/qualification/v02-crotalus-source-2026-12-13/registry-integration-review.json",
       "sha256": "4631366c675db7272614cfd32b8c6ca73af37196d1b1819600249ec23f003273"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/t03-cross-disease-meta-2026-12-13/prior-package-receiving-recommendations.json",
+      "sha256": "1bcaeb58ab2b0904f5573132c0416de5bbc4d51f902f2df85df16503e0499207",
+      "source_sha": "1875bb046942aeb919656c0b77ec72fcbe41ca2c"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/t03-cross-disease-meta-2026-12-13/prior-package-receiving-recommendations.json",
+      "sha256": "1bcaeb58ab2b0904f5573132c0416de5bbc4d51f902f2df85df16503e0499207",
+      "source_sha": "ee326ed036b54f9f01fbaf832224fbece5f91afc"
     }
   ],
   "exclusions": [

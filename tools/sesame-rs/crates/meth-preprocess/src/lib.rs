@@ -37,6 +37,7 @@ pub enum PreprocessError {
     MaskLengthMismatch { expected: usize, actual: usize },
     EmptyMaskTracks,
     BlankProbeId,
+    ReplicateSumOverflow,
     InvalidPvalThreshold(f64),
     InvalidOffset(f64),
     EmptyOobPool,

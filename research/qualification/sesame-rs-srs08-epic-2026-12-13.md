@@ -22,13 +22,36 @@ identifiers (`ArrayPlatform`), EPICv2 replicate suffix parsing
   (`input_probes`, `canonical_loci`, `duplicate_groups`, `unmeasured_loci`,
   `conflicting_channel_groups`), preserves `f64::NAN` for loci with no finite
   observation without synthetic imputation, and fails closed on length
-  mismatches (`PreprocessError::MaskLengthMismatch`) or blank probe IDs
-  (`PreprocessError::BlankProbeId`).
+  mismatches (`PreprocessError::MaskLengthMismatch`), blank probe IDs
+  (`PreprocessError::BlankProbeId`), repeated full source identifiers
+  (`ContractError::DuplicateId`), or an unrepresentable finite sum
+  (`PreprocessError::ReplicateSumOverflow`). Distinct suffixed probes under
+  the same canonical locus remain valid replicates.
+
+## Integration review and repairs
+
+Independent source review of PR #254 at
+`693b51868742741ab84131921e670c7697ef10b1` identified two defects:
+
+- Summing two maximum finite values overflowed before division. MeanObserved
+  now fails explicitly when the running sum is not representable. This is a
+  numerical-range limit, not an invented biological threshold. It may reject
+  a representable final mean when its intermediate sum is unrepresentable.
+  FirstSource does not compute an unnecessary sum and retains the first finite
+  observation even for those inputs.
+- Repeated full probe IDs were counted as extra replicates. Full-ID uniqueness
+  is now checked before grouping, using the existing duplicate-axis error.
+  Tests distinguish repeated source IDs from valid shared locus prefixes.
+
+The original review and regression counterexamples remain in the PR history.
+The local full baseline failed because native Rust and scanner tools were
+unavailable; it is not an acceptance receipt. The repaired candidate requires
+the installed native-hook replay and complete current hosted checks.
 
 ## Boundaries
 
 - `#![forbid(unsafe_code)]`; zero new dependencies in `Cargo.toml` or
   `Cargo.lock`.
-- Qualified on deterministic known-answer tests (`tests/platform_srs08.rs`) and
-  full workspace checks on Rust 1.95.0; full real-IDAT EPIC/EPICv2 parity
+- Acceptance uses deterministic known-answer tests (`tests/platform_srs08.rs`)
+  and full workspace checks on Rust 1.95.0. Full real-IDAT EPIC/EPICv2 parity
   against C/R remains gated by downstream SRS-08 comparator runs.

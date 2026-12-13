@@ -6,7 +6,8 @@
 
 use crate::PreprocessError;
 use meth_io::ProbeChannel;
-use std::collections::HashMap;
+use meth_types::ContractError;
+use std::collections::{HashMap, HashSet};
 
 /// Supported Illumina Infinium DNA methylation array platforms.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -41,6 +42,7 @@ pub enum ReplicateCollapseRule {
     /// Select the first finite value in input probe order (`f64::NAN` if none).
     FirstSource,
     /// Compute the arithmetic mean of finite values (`f64::NAN` if none).
+    /// Reject an unrepresentable finite sum instead of emitting infinity.
     MeanObserved,
 }
 
@@ -94,7 +96,9 @@ struct LocusGroup<'a> {
 /// records replicate, channel-conflict, and unmeasured audit counts, and
 /// emits `f64::NAN` when no replicate in a locus group has a finite
 /// observation (never imputing synthetic values). Fails closed on slice
-/// length mismatches or blank probe identifiers.
+/// length mismatches, blank or repeated full probe identifiers, or an
+/// unrepresentable sum under `MeanObserved`. Different replicate suffixes
+/// under the same canonical prefix remain distinct source probes.
 pub fn collapse_replicates(
     probe_ids: &[String],
     channels: &[ProbeChannel],
@@ -115,6 +119,10 @@ pub fn collapse_replicates(
     }
     if probe_ids.iter().any(|id| id.trim().is_empty()) {
         return Err(PreprocessError::BlankProbeId);
+    }
+    let mut source_ids = HashSet::with_capacity(probe_ids.len());
+    if probe_ids.iter().any(|id| !source_ids.insert(id)) {
+        return Err(PreprocessError::Contract(ContractError::DuplicateId));
     }
 
     let mut groups: Vec<LocusGroup<'_>> = Vec::with_capacity(probe_ids.len());
@@ -148,7 +156,13 @@ pub fn collapse_replicates(
             if group.first_finite.is_none() {
                 group.first_finite = Some(value);
             }
-            group.finite_sum += value;
+            if rule == ReplicateCollapseRule::MeanObserved {
+                let sum = group.finite_sum + value;
+                if !sum.is_finite() {
+                    return Err(PreprocessError::ReplicateSumOverflow);
+                }
+                group.finite_sum = sum;
+            }
             group.finite_count += 1;
         }
     }
