@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-13",
+  "source_revision": "773ef60b935503f61aeda56c67ab11a3d5234c90",
+  "scope": "Read-only source-contract review; no production edits, remote writes, scientific reruns or new labels",
+  "recommendation": "Repair existing T06 toxicology reference helper and its tests; preserve original outputs and all Day7 admission holds",
+  "owner_paths": [
+    "scripts/t06_toxicology_reference_audit.py",
+    "scripts/tests/test_t06_toxicology_reference_audit.py"
+  ],
+  "executed_counterexamples": "probe-results.json",
+  "executed_counterexample_count": 6,
+  "reference_identity_finding": {
+    "artifact": "research/qualification/t06-vit-and-toxicology-reference-2026-12-13/toxicology-pgx-reference.json",
+    "artifact_sha256": "d4cb7fbe4e37ec13e4ea79d2c9b5679ce5c3e9942382879ebb4f8443d55fd912",
+    "panel_gene": "F10",
+    "returned_accessions": [
+      "P00742",
+      "Q9BQ89"
+    ],
+    "identified_alias_collision": {
+      "accession": "Q9BQ89",
+      "primary_gene": "FAM110A",
+      "alias": "F10"
+    },
+    "primary_sources": [
+      "https://www.uniprot.org/entry/Q9BQ89",
+      "https://www.uniprot.org/uniprotkb/Q9BQ89/entry"
+    ],
+    "retrieval": "Official UniProt-domain search results; direct REST retrieval failed and entry open produced JavaScript fallback. No API response-byte receipt claimed.",
+    "interpretation": "Bounded search membership cannot establish primary-gene anchoring."
+  },
+  "reuse": {
+    "count_grammar": "scripts/v02_molecular_reference.py::_query_count",
+    "fresh_output_policy": "scripts/v02_molecular_reference.py::run_audit",
+    "same_buffer_identity_example": "scripts/v01_source_receive.py::_verified_bytes",
+    "new_abstraction_required": false,
+    "new_reference_source_required": false,
+    "owner": "existing scripts/t06_toxicology_reference_audit.py"
+  },
+  "remaining_day7_dependencies": [
+    "measurement export or newly qualified raw-read pipeline",
+    "assay-linked QC and missingness",
+    "physical batch interpretation or source-supported restricted model",
+    "post-QC design qualification",
+    "reviewed N1 freeze before biological effects"
+  ],
+  "unchanged_holds": [
+    "real-source Day7 benchmark disabled",
+    "8-hour and 24-hour contrasts not estimable in current design",
+    "no clinical actionability or novel biological finding inferred"
+  ],
+  "evidence_files": [
+    "README.md",
+    "probe_reference_contract.py",
+    "probe-results.json",
+    "input-identities.json"
+  ]
+}

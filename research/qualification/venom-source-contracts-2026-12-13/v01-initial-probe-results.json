@@ -1,0 +1,23 @@
+{
+  "schema": "reviewer-invented-v01-multi-report-probe-v1",
+  "fixture_only": true,
+  "source_commit": "773ef60b935503f61aeda56c67ab11a3d5234c90",
+  "legacy_extra_array": {
+    "accepted": false,
+    "error": "unexpected object fields"
+  },
+  "null_projection_different_groups": {
+    "accepted": true
+  },
+  "one_membership_projection_different_groups": {
+    "accepted": true
+  },
+  "represented_shared_id_different_groups_control": {
+    "accepted": false,
+    "error": "known related documents cross groups"
+  },
+  "conservative_one_group_control": {
+    "accepted": true
+  },
+  "interpretation": "The validator correctly constrains represented IDs. Its single-ID format cannot represent multiple supplied citations; a lossy projection therefore cannot validate unrepresented edges. This is not evidence that the accepted one-block clinical analysis leaked groups or that any supplied citation establishes event/person identity."
+}

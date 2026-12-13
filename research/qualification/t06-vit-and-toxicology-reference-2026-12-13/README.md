@@ -1,5 +1,17 @@
 # T06 VIT Day7 benchmark and toxicology reference audit
 
+## Reference interpretation correction
+
+The [source-contract successor](../venom-source-contracts-2026-12-13/README.md)
+corrects the reference helper and the interpretation of the original summary
+below. In particular, Q9BQ89 is a FAM110A primary-gene entry with F10 as a
+synonym; its presence in the F10 query is not a primary-gene anchor. The original
+Reactome and ChEMBL items are bounded search candidates, not independently
+adjudicated biological assignments. Schema 2 preserves those distinctions and
+rejects malformed counts, inconsistent response digests and existing outputs.
+All three original JSON files remain unchanged. The statements below are the
+historical receipt, not superseding source validation or scientific admission.
+
 ## 13 December correction
 
 The three original control results below remain historical observations on
