@@ -210,7 +210,7 @@ fn collapse_replicates_rejects_overflow_without_changing_first_source() {
     let ids: Vec<String> = (1..=4)
         .map(|index| format!("cg00000029_TC2{index}"))
         .collect();
-    let channels = vec![ProbeChannel::TypeII; 4];
+    let channels = [ProbeChannel::TypeII; 4];
     for values in [
         vec![f64::MAX, f64::MAX],
         vec![-f64::MAX, -f64::MAX],

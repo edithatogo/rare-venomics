@@ -9,7 +9,7 @@
   ],
   "integrator": "root",
   "branch": "fix/numerical-contracts-sync-20261213",
-  "pull_request": null,
+  "pull_request": 255,
   "acceptance": [
     "Reject unconverged Paule-Mandel and unsupported nonfinite arithmetic; preserve analytically tested DL scale invariance and the complete synthetic calibration family.",
     "Reject repeated full probe IDs and unrepresentable MeanObserved sums while retaining FirstSource behavior, valid distinct suffixes and unknown observations.",
@@ -87,6 +87,16 @@
       "kind": "execution",
       "path": "research/qualification/sesame-rs-srs08-review-2026-12-13/repair-review.json",
       "sha256": "594a702e6915a45817df63167e87e51bb23998ffa5ac88be63af2e2903f9a66f"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/sesame-rs-srs08-review-2026-12-13/native-failed-attempt.json",
+      "sha256": "df98369233cc2ac07894a9fd783acfc791889ad53fb80803fa313753236f64b4"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/sesame-rs-srs08-review-2026-12-13/native-lint-repair-review.json",
+      "sha256": "dc5c3f0aec86cbd8dc88ef87d43fa16bc23f4ed06d67c96cd3d17c62350065bc"
     }
   ],
   "exclusions": [

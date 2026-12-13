@@ -26,3 +26,14 @@ are retained. One bounded numerical-contract synchronization package now
 receives both sets of independently reviewed repairs on that combined main.
 This common engineering receiving boundary does not combine their scientific
 studies or change either method's admission conditions.
+
+The first PR #255 native-hook attempt at head
+`83d8f01c49cb06d172ddd043e6831d9738d772e7` failed Clippy's `useless_vec`
+check in the overflow regression test. All 43 other strict checks passed,
+including the seven platform tests in both debug and release builds. The
+[failed-attempt receipt](../sesame-rs-srs08-review-2026-12-13/native-failed-attempt.json)
+preserves the exact tree, artifact and failure. The repair replaces that
+test-only fixed-size vector with an array. It changes no algorithm, gate or
+tolerance; the earlier four-file review remains tied to its original bytes.
+The corrected candidate still requires a successful exact-tree native-hook
+replay, provider checks and receiving-main verification.
