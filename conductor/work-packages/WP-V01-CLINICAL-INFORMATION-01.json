@@ -16,7 +16,8 @@
     "All51field definitions and source aliases documented;1013record denominator and61specimen/7salp exclusions retained. Cell-context compression never establishes occurrence-level patient truth.",
     "No new heldout evaluation claim: post-exposure descriptive inventory; previous N1/N2 and results immutable; full source/report/care ledger retained separately.",
     "Pinned source/input/decision hashes, exact Unicode spans, typed assertions and public aggregate privacy validated with meaningful invented tests and independent review.",
-    "Current-base installed native-hook replay, protected hosted gates, changed-blob readback and receiving-main verification; approved aggregates through existing trusted HF publisher only."
+    "Current-base installed native-hook replay, protected hosted gates, changed-blob readback and receiving-main verification; approved aggregates through existing trusted HF publisher only.",
+    "Receive the existing central scanner\u2019s exact reviewed provenance false-positive identities, preserve failed scans, and pin the accepted tooling while leaving current/staged scans strict."
   ],
   "context": [
     "AGENTS.md",
@@ -40,7 +41,10 @@
         "conductor/tracks/v01-toxinology/index.md",
         "conductor/work-packages/WP-V01-CLINICAL-INFORMATION-01.json",
         "conductor/work-packages/WP-NUMERICAL-SYNC-01.json",
-        ".github/health-immutable-markdown.json"
+        ".github/health-immutable-markdown.json",
+        ".github/workflows/ci.yml",
+        "scripts/hooks.py",
+        "research/ci-plan.md"
       ]
     }
   ],
@@ -73,7 +77,12 @@
     {
       "kind": "acceptance",
       "path": "research/analyses/irukandji-clinical-information-2026-12-13/release-review.json",
-      "sha256": "a9a222a7f4351de07f7546b1c4719fe37c42baf226fa8ab0364703baae0c2484"
+      "sha256": "5f9f104acd6abf1b11ee38d192f1e135f1c5b9ec4c5d86a5a9a9053ef912a853"
+    },
+    {
+      "kind": "execution",
+      "path": "research/analyses/irukandji-clinical-information-2026-12-13/provenance-scan-resolution.json",
+      "sha256": "7cb20d5e105077d07fe303c0630112512d9f1daa2547c12b0de8676e4d9aa3a0"
     }
   ],
   "exclusions": [

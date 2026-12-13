@@ -24,10 +24,10 @@
     "private_initial_release_review": "f94331492659a40a532c20f238733d5ec5dd9c8302313eaf35b65f6e556629fe",
     "public_semantic_codebook_csv": "58a46c3021f5679e1b70cd54ce394931c4e8b5e32230ed9281a0d5748e6acb2c",
     "public_wording_resolution": "8c03cad5dd3acdf730eeb891dddd6bc26c641c0756ad4d68ff7bf27d963218ed",
-    "api_staging_repair": "7c1bbcaaf2e017f63ae53ffa0dd589cbc2e4ca08709339d3b987b46ae5c476cd",
     "prior_accepted_manifest": "c900408e2416632170100560c1f4b28086434b7d09fdfce87e7302e660554125",
     "private_normalization_delta_review": "7dce6e079423b01718d48e2fabd3445410b954514ff362bea5bec3c7ae39ddd9",
-    "private_prior_exact_release_checks": "ae8a3e28929657a0b4df12f3a0606ada578d1c946446e84daeb4e9888f818bdf"
+    "private_prior_exact_release_checks": "ae8a3e28929657a0b4df12f3a0606ada578d1c946446e84daeb4e9888f818bdf",
+    "staging_repair_receipt": "95dbbdaf0c36bc5342ac6bca139e1acac88ea8ebc2220e89d50868506c713b4f"
   },
   "release_selection": {
     "objects": 39,
@@ -154,7 +154,6 @@
   "clinical_validation_or_deployment_approval": false,
   "supersedes_public_review_sha256": "8b3e36e229dd18003f9de6675fc0357fb44845983889dd634a73277e9c0c8480",
   "normalization_delta": {
-    "initial_API_head_not_accepted": "83bd9efcae890f7cbc6be20e4c0443ba790da512",
     "initial_publisher_dry_run": "failed_size_mismatch",
     "before_generated_CSV_sha256": "1c3b17971f6f83f9cab78efc26430573e7c9c3b3b9a69d705fb65ad3dc4c60cd",
     "after_generated_CSV_sha256": "58a46c3021f5679e1b70cd54ce394931c4e8b5e32230ed9281a0d5748e6acb2c",
@@ -173,6 +172,15 @@
     "all_new_generated_objects_match_Git_attribute_filtered_blob_ids": true,
     "historical_source_metadata_policy": "Two original metadata files retain their exact preexisting raw Git blobs despite what current text filters would do on restaging. This repair changes only the new generated codebook, not original source bytes.",
     "unselected_public_repair_receipt_reviewed": true,
-    "actual_repaired_API_head_and_native_receiving_still_required": true
+    "actual_repaired_API_head_and_native_receiving_still_required": true,
+    "rejected_source_commit": "83bd9efcae890f7cbc6be20e4c0443ba790da512"
+  },
+  "public_representation": {
+    "producer": "root",
+    "source_review_sha256": "a9a222a7f4351de07f7546b1c4719fe37c42baf226fa8ab0364703baae0c2484",
+    "change": "Two provenance field names clarified to avoid credential-like labels on public content identities; repair receipt binding refreshed after its matching field-name clarification. All reviewed release objects and clinical conclusions remain unchanged.",
+    "prepared_at_utc": "2026-12-13T13:16:27.924704+00:00",
+    "original_review_preserved": true,
+    "this_is_a_representation_change_not_a_new_independent_review": true
   }
 }
