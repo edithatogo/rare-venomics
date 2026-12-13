@@ -7,6 +7,7 @@ import argparse
 import csv
 import hashlib
 import json
+import re
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -24,7 +25,7 @@ MORBAKKA_AUDIT_REL = (
     "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/sequence-audit.json"
 )
 SCIENTIFIC_RECEIVING_REL = "research/qualification/scientific-use-2026-12-12/receiving.json"
-OUT_DIR_DEFAULT = "research/qualification/v02-molecular-reference-2026-12-13"
+OUT_DIR_DEFAULT = "artifacts/verification/v02-molecular-reference"
 
 TOXIN_FAMILY_QUERIES: dict[str, str] = {
     "CRISP": '(taxonomy_id:8689) AND (reviewed:true) AND (protein_name:"cysteine-rich secretory" OR gene:CRISP)',
@@ -99,34 +100,189 @@ def load_bothrops_families(csv_path: Path) -> list[str]:
     return families
 
 
-def load_received_morbakka_pins(root: Path) -> dict[str, int]:
-    """Derive Morbakka accession.version -> length_bp pins from received repo records."""
+def _positive_int(value: Any, label: str) -> int:
+    if type(value) is not int or value <= 0:
+        raise ValueError(f"{label} must be a positive integer")
+    return value
+
+
+def _query_count(value: Any) -> int:
+    """Accept NCBI's integer or canonical decimal string, without coercion."""
+    if type(value) is int and value >= 0:
+        return value
+    if isinstance(value, str) and re.fullmatch(r"0|[1-9][0-9]*", value):
+        return int(value)
+    raise ValueError("Query count must be a canonical nonnegative integer")
+
+
+def input_identity(path: str, raw: bytes) -> dict[str, Any]:
+    """Identify the exact bytes already consumed, without re-reading a path."""
+    return {"path": path, "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+
+
+def _version(value: Any) -> tuple[str, int]:
+    if not isinstance(value, str) or not re.fullmatch(r"[A-Z]+[0-9]+\.[1-9][0-9]*", value):
+        raise ValueError("Expected an accession.version identity")
+    base, number = value.rsplit(".", 1)
+    return base, int(number)
+
+
+def load_received_morbakka_pins(
+    root: Path, *, received_comparison: Path | None = None
+) -> dict[str, int | None]:
+    return load_received_morbakka_inventory(root, received_comparison=received_comparison)[0]
+
+
+def load_received_morbakka_inventory(
+    root: Path, *, received_comparison: Path | None = None
+) -> tuple[dict[str, int | None], list[dict[str, Any]]]:
+    """Retain every received version; optional exact accepted output supplies BK lengths.
+
+    Without that private output, BK expected lengths remain unknown. The latest
+    version within the received PV inventory is selected; this is not a query of
+    the latest version currently available at NCBI.
+    """
     pins_by_base: dict[str, tuple[int, str, int]] = {}
     audit_path = root / MORBAKKA_AUDIT_REL
-    if audit_path.is_file():
-        audit_data = cast(dict[str, Any], json.loads(audit_path.read_text(encoding="utf-8")))
-        for item in cast(list[dict[str, Any]], audit_data.get("genbank_feature_inventory", [])):
-            ver_str = str(item.get("version", ""))
-            slen = item.get("length_bp")
-            if "." in ver_str and isinstance(slen, int):
-                base, ver_num_s = ver_str.rsplit(".", 1)
-                ver_num = int(ver_num_s)
-                prev = pins_by_base.get(base)
-                if prev is None or ver_num > prev[0]:
-                    pins_by_base[base] = (ver_num, ver_str, slen)
-
-    pins: dict[str, int] = {ver_str: slen for _, ver_str, slen in sorted(pins_by_base.values())}
     rec_path = root / SCIENTIFIC_RECEIVING_REL
-    if rec_path.is_file():
-        rec_data = cast(dict[str, Any], json.loads(rec_path.read_text(encoding="utf-8")))
-        morb = cast(dict[str, Any], rec_data.get("morbakka", {}))
-        chr8 = morb.get("chr8_accession")
-        chr8_len = morb.get("chr8_length_bp")
-        if isinstance(chr8, str) and isinstance(chr8_len, int):
-            pins[chr8] = chr8_len
-    if not pins:
-        raise ValueError("No received Morbakka accession pins found in repository")
-    return pins
+    if not audit_path.is_file() or not rec_path.is_file():
+        raise ValueError("Both received Morbakka source inventories are required")
+    audit_raw = audit_path.read_bytes()
+    receiving_raw = rec_path.read_bytes()
+    inputs = [
+        input_identity(MORBAKKA_AUDIT_REL, audit_raw),
+        input_identity(SCIENTIFIC_RECEIVING_REL, receiving_raw),
+    ]
+    audit_data = json.loads(audit_raw)
+    seen: set[str] = set()
+    for item in audit_data["genbank_feature_inventory"]:
+        ver_str = item["version"]
+        base, ver_num = _version(ver_str)
+        slen = _positive_int(item["length_bp"], "Received length")
+        if ver_str in seen:
+            raise ValueError("Duplicate received accession.version")
+        seen.add(ver_str)
+        prev = pins_by_base.get(base)
+        if prev is None or ver_num > prev[0]:
+            pins_by_base[base] = (ver_num, ver_str, slen)
+    pins: dict[str, int | None] = {ver_str: slen for _, ver_str, slen in pins_by_base.values()}
+    morb = json.loads(receiving_raw)["morbakka"]
+    raw_versions: Any = morb["tpa_versions"]
+    if not isinstance(raw_versions, list) or not raw_versions:
+        raise ValueError("A nonempty unique TPA version list is required")
+    versions = cast(list[str], raw_versions)
+    for version in versions:
+        _version(version)
+        if version in pins:
+            raise ValueError("TPA and PV expected sets overlap")
+        pins[version] = None
+    if len(set(versions)) != len(versions):
+        raise ValueError("A nonempty unique TPA version list is required")
+    if len(pins) != _positive_int(morb["records"], "Received record count"):
+        raise ValueError("Received accession count differs from the accepted inventory")
+    if sum(row[2] for row in pins_by_base.values()) != morb["received_pv_total_bp"]:
+        raise ValueError("Received PV total length differs")
+    if received_comparison is not None:
+        raw = received_comparison.read_bytes()
+        expected = morb["result"]
+        if len(raw) != expected["bytes"] or hashlib.sha256(raw).hexdigest() != expected["sha256"]:
+            raise ValueError("Accepted reference-comparison bytes differ")
+        inputs.append(input_identity("private/reference-comparison.json", raw))
+        comparison = json.loads(raw)
+        source_pins = [
+            row
+            for row in comparison["source_input_pins"]
+            if row["sha256"] == morb["tpa_source_sha256"]
+            and row["bytes"] == morb["tpa_source_bytes"]
+            and set(row["versions"]) == set(versions)
+        ]
+        tpa = comparison["tpa_reference"]
+        if len(source_pins) != 1 or set(tpa) != set(versions):
+            raise ValueError("Accepted comparison does not bind the complete TPA source")
+        for version, item in tpa.items():
+            if item["version"] != version:
+                raise ValueError("TPA key and accession.version differ")
+            pins[version] = _positive_int(item["length_bp"], "TPA length")
+        if sum(cast(int, pins[v]) for v in versions) != morb["tpa_total_bp"]:
+            raise ValueError("Received TPA total length differs")
+    return dict(sorted(pins.items())), inputs
+
+
+def reconcile_morbakka_records(
+    records: list[dict[str, Any]],
+    total_count: int,
+    pinned_accessions: dict[str, int | None],
+    *,
+    search_ids: list[str] | None = None,
+) -> dict[str, Any]:
+    """Compare a recorded query snapshot, without a database-wide absence claim."""
+    if type(total_count) is not int or total_count < 0:
+        raise ValueError("Query count must be a nonnegative integer")
+    uids = [row.get("uid") for row in records]
+    versions = [row.get("accession_version") for row in records]
+    valid_rows = all(
+        isinstance(row.get("uid"), str)
+        and bool(row["uid"])
+        and isinstance(row.get("accession_version"), str)
+        and bool(row["accession_version"])
+        and type(row.get("slen")) is int
+        and row["slen"] > 0
+        for row in records
+    )
+    unique_rows = len(set(uids)) == len(uids) and len(set(versions)) == len(versions)
+    if not valid_rows or not unique_rows or len(records) > total_count:
+        raise ValueError("Invalid, duplicated or excess NCBI summary records")
+    id_coverage = None
+    if search_ids is not None:
+        if len(set(search_ids)) != len(search_ids) or not set(uids).issubset(search_ids):
+            raise ValueError("Duplicate search IDs or unexpected summary identity")
+        id_coverage = set(uids) == set(search_ids) and len(search_ids) == total_count
+    count_complete = len(records) == total_count
+    observed = {row["accession_version"]: row["slen"] for row in records}
+    if not pinned_accessions:
+        raise ValueError("An expected accession inventory is required")
+    pinned_matches: dict[str, dict[str, Any]] = {}
+    for accession, expected_bp in pinned_accessions.items():
+        _version(accession)
+        if expected_bp is not None:
+            _positive_int(expected_bp, "Expected length")
+        pinned_matches[accession] = {
+            "expected_bp": expected_bp,
+            "observed_bp": observed.get(accession),
+            "version_observed": accession in observed,
+            "matches_pin": None if expected_bp is None else observed.get(accession) == expected_bp,
+            "length_comparison": "unavailable_expected_length"
+            if expected_bp is None
+            else "match"
+            if observed.get(accession) == expected_bp
+            else "mismatch_or_missing",
+        }
+    length_matches = sum(row["matches_pin"] is True for row in pinned_matches.values())
+    unknown_lengths = sum(row["expected_bp"] is None for row in pinned_matches.values())
+    has_702bp = any(row["slen"] == 702 for row in records)
+    note = (
+        f"Matched {length_matches}/{len(pinned_matches)} received version-and-length pins; "
+        f"{unknown_lengths} expected lengths unavailable. "
+        f"{'A' if has_702bp else 'No'} 702 bp whole-record length was observed among "
+        f"the {len(records)} records returned for this recorded query and snapshot. "
+    )
+    if not count_complete:
+        note += (
+            f"{total_count - len(records)} of {total_count} reported records were not retrieved. "
+        )
+    note += (
+        "The cited 702 bp identity remains unresolved. Feature/subsequence absence "
+        "and database-wide absence are not established."
+    )
+    return {
+        "pinned_accession_reconciliation": pinned_matches,
+        "morbakka_query_record_count_complete": count_complete,
+        "morbakka_query_id_coverage_verified": id_coverage,
+        "morbakka_702bp_whole_record_observed": has_702bp,
+        "cited_702bp_identity_resolved": False,
+        "feature_or_subsequence_absence_established": False,
+        "resolution_note": note,
+    }
 
 
 def _extract_uniprot_entry(entry: dict[str, Any]) -> dict[str, Any]:
@@ -193,7 +349,10 @@ def query_bothrops_references(
         )
     return {
         "schema_version": 1,
-        "scope": "Reference molecular annotations for canonical Bothrops toxin families; not quantitative abundance",
+        "scope": "Up to five reviewed Viperidae reference examples per query; not species-specific or measured-protein identification",
+        "query_page_size": 5,
+        "complete_family_inventory": False,
+        "structures_retrieved_or_validated": False,
         "family_count": len(family_rows),
         "families": family_rows,
     }
@@ -202,7 +361,7 @@ def query_bothrops_references(
 def query_morbakka_cubozoa_audit(
     fetcher: Fetcher,
     provenance: list[ProvenanceRecord],
-    pinned_accessions: dict[str, int],
+    pinned_accessions: dict[str, int | None],
 ) -> dict[str, Any]:
     """Query NCBI nuccore/protein, UniProtKB Cubozoa, and Europe PMC for Morbakka reconciliation."""
     ncbi_taxa: dict[str, Any] = {}
@@ -228,8 +387,19 @@ def query_morbakka_cubozoa_audit(
                 raise RuntimeError(f"NCBI esearch failed for {db}/{taxon}: HTTP {r_search.status}")
             s_json = cast(dict[str, Any], json.loads(r_search.body.decode("utf-8")))
             es_res = cast(dict[str, Any], s_json.get("esearchresult", {}))
-            idlist = [str(x) for x in cast(list[Any], es_res.get("idlist", []))]
-            total_count = int(es_res.get("count", "0"))
+            raw_ids: Any = es_res["idlist"]
+            if not isinstance(raw_ids, list):
+                raise ValueError("Expected a list of NCBI UID strings")
+            unvalidated_ids = cast(list[Any], raw_ids)
+            if any(
+                not isinstance(uid, str) or not re.fullmatch(r"[1-9][0-9]*", uid)
+                for uid in unvalidated_ids
+            ):
+                raise ValueError("Expected a list of NCBI UID strings")
+            idlist = cast(list[str], unvalidated_ids)
+            total_count = _query_count(es_res["count"])
+            if len(set(idlist)) != len(idlist) or len(idlist) > total_count:
+                raise ValueError("Invalid NCBI search identity count")
             summaries: list[dict[str, Any]] = []
             for start in range(0, len(idlist), 50):
                 batch = idlist[start : start + 50]
@@ -257,64 +427,33 @@ def query_morbakka_cubozoa_audit(
                 for uid in batch:
                     item = cast(dict[str, Any], result_map.get(uid, {}))
                     if item:
+                        if item.get("uid", uid) != uid:
+                            raise ValueError("NCBI summary UID differs from its requested key")
                         summaries.append(
                             {
                                 "uid": uid,
                                 "accession_version": str(item.get("accessionversion", "")),
                                 "title": str(item.get("title", "")),
-                                "slen": int(item.get("slen", 0)) if item.get("slen") else None,
+                                "slen": _positive_int(item.get("slen"), "NCBI summary length"),
                             }
                         )
             ncbi_taxa.setdefault(taxon, {})[db] = {
                 "total_count": total_count,
                 "returned": len(summaries),
-                "complete_retrieval": len(summaries) >= total_count,
+                "complete_retrieval": len(summaries) == len(idlist) == total_count,
+                "search_ids": idlist,
+                "query": f'"{taxon}"[Organism]',
+                "retmax": retmax,
                 "records": summaries,
             }
 
     morbakka_nuc = cast(dict[str, Any], ncbi_taxa["Morbakka"]["nuccore"])
-    morbakka_records = cast(list[dict[str, Any]], morbakka_nuc["records"])
-    morbakka_total = int(morbakka_nuc["total_count"])
-    complete_search = bool(morbakka_nuc["complete_retrieval"])
-
-    observed_versions = {
-        rec["accession_version"]: rec["slen"]
-        for rec in morbakka_records
-        if rec["accession_version"]
-    }
-    pinned_matches = {
-        acc: {
-            "expected_bp": exp_bp,
-            "observed_bp": observed_versions.get(acc),
-            "matches_pin": observed_versions.get(acc) == exp_bp,
-        }
-        for acc, exp_bp in pinned_accessions.items()
-    }
-    matched_count = sum(1 for row in pinned_matches.values() if row["matches_pin"])
-    total_pins = len(pinned_matches)
-    has_702bp = any(rec.get("slen") == 702 for rec in morbakka_records)
-
-    if has_702bp:
-        resolution_note = "A 702 bp Morbakka nuccore record was observed in the retrieved set."
-    elif not complete_search:
-        unexamined = max(0, morbakka_total - len(morbakka_records))
-        resolution_note = (
-            f"Matched {matched_count}/{total_pins} received Morbakka pins; "
-            f"{unexamined} of {morbakka_total} NCBI nuccore records were not retrieved, "
-            "so absence of a 702 bp record remains unresolved."
-        )
-    elif matched_count == total_pins:
-        resolution_note = (
-            f"All {matched_count}/{total_pins} received Morbakka pins matched across "
-            f"all {len(morbakka_records)}/{morbakka_total} NCBI nuccore records; "
-            "no 702 bp Morbakka record exists in NCBI nuccore."
-        )
-    else:
-        resolution_note = (
-            f"Matched {matched_count}/{total_pins} received Morbakka pins across "
-            f"all {len(morbakka_records)}/{morbakka_total} NCBI nuccore records; "
-            "no 702 bp Morbakka record exists in NCBI nuccore, but pin mismatches remain."
-        )
+    reconciliation = reconcile_morbakka_records(
+        morbakka_nuc["records"],
+        morbakka_nuc["total_count"],
+        pinned_accessions,
+        search_ids=morbakka_nuc["search_ids"],
+    )
 
     epmc_q = urllib.parse.urlencode(
         {
@@ -377,13 +516,12 @@ def query_morbakka_cubozoa_audit(
     ]
 
     return {
-        "schema_version": 1,
-        "scope": "Live NCBI/UniProt/EuropePMC reconciliation for Morbakka & Cubozoa",
+        "schema_version": 2,
+        "scope": "Recorded NCBI/UniProt/EuropePMC query snapshot for Morbakka and Cubozoa",
         "ncbi_taxa": ncbi_taxa,
-        "pinned_accession_reconciliation": pinned_matches,
-        "complete_nuccore_search": complete_search,
-        "morbakka_702bp_public_record_found": has_702bp,
-        "resolution_note": resolution_note,
+        **reconciliation,
+        "europepmc_scope": "First unscreened page, at most10 hits; not a literature or novelty review",
+        "uniprot_scope": "First reviewed Cubozoa page, at most10 entries; not a complete protein inventory",
         "europepmc_hits": papers,
         "uniprot_cubozoa_reviewed": cub_entries,
     }
@@ -398,11 +536,13 @@ def render_readme(
     lines = [
         "# V02 molecular reference audit (Bothrops and Morbakka)",
         "",
-        "Date: 13 December 2026 (Australia/Brisbane). Scope: source-bound molecular",
+        "Scope: source-bound molecular",
         "reference annotation via public UniProtKB, InterPro/PDB/AlphaFoldDB links,",
         "NCBI E-utilities, and Europe PMC. This bundle provides reference molecular",
         "identities only and does not replace sample-specific abundance tables or",
         "admit new clinical/specimen claims.",
+        "The UniProt queries return up to five reviewed Viperidae examples per family.",
+        "Their links do not identify measured proteins or validate a structure.",
         "",
         "## Bothrops toxin-family reference coverage",
         "",
@@ -420,7 +560,8 @@ def render_readme(
         )
 
     pins = cast(dict[str, dict[str, Any]], morbakka_report["pinned_accession_reconciliation"])
-    matched_pins = sum(1 for row in pins.values() if row["matches_pin"])
+    matched_pins = sum(row["matches_pin"] is True for row in pins.values())
+    unknown_lengths = sum(row["expected_bp"] is None for row in pins.values())
     total_pins = len(pins)
     lines.extend(
         [
@@ -428,14 +569,19 @@ def render_readme(
             "## Morbakka and Cubozoa reconciliation",
             "",
             f"- Pinned Morbakka accessions verified in NCBI nuccore: {matched_pins}/{total_pins}.",
-            f"- Complete Morbakka nuccore search: {morbakka_report['complete_nuccore_search']}.",
-            f"- Public 702 bp Morbakka nuccore record observed: "
-            f"{morbakka_report['morbakka_702bp_public_record_found']}.",
+            f"- Expected lengths unavailable: {unknown_lengths}; these are not successful length checks.",
+            f"- Retrieved record count matches the recorded Morbakka query total: "
+            f"{morbakka_report['morbakka_query_record_count_complete']}.",
+            f"- Search ID coverage verified: {morbakka_report['morbakka_query_id_coverage_verified']}.",
+            f"- A 702 bp whole-record length observed in this snapshot: "
+            f"{morbakka_report['morbakka_702bp_whole_record_observed']}.",
+            "- Cited 702 bp identity, feature/subsequence absence and database-wide absence remain unresolved.",
             f"- Reviewed Cubozoa UniProtKB entries returned: "
             f"{len(cast(list[Any], morbakka_report['uniprot_cubozoa_reviewed']))}.",
             f"- Europe PMC Morbakka literature hits returned: "
             f"{len(cast(list[Any], morbakka_report['europepmc_hits']))}.",
-            f"- Total SHA-256-pinned HTTP requests logged in provenance: {len(provenance)}.",
+            f"- HTTP responses with observed SHA-256 digests in provenance: {len(provenance)}.",
+            "- UniProt and Europe PMC counts are limited returned pages, without completeness or novelty claims.",
             "",
         ]
     )
@@ -448,14 +594,26 @@ def run_audit(
     bothrops_csv: Path,
     out_dir: Path,
     fetcher: Fetcher | None = None,
+    received_comparison: Path | None = None,
 ) -> dict[str, Any]:
     """Execute the full V02 molecular reference audit and write JSON + README artifacts."""
+    output_names = (
+        "bothrops-toxin-reference.json",
+        "morbakka-cubozoa-audit.json",
+        "provenance.json",
+        "README.md",
+    )
+    if any((out_dir / name).exists() for name in output_names):
+        raise ValueError("Use a fresh output directory; historical evidence is not overwritten")
     active_fetcher = fetcher or default_fetcher
     families = load_bothrops_families(bothrops_csv)
-    pinned_accessions = load_received_morbakka_pins(root)
+    pinned_accessions, received_inputs = load_received_morbakka_inventory(
+        root, received_comparison=received_comparison
+    )
     provenance: list[ProvenanceRecord] = []
     bothrops_report = query_bothrops_references(families, active_fetcher, provenance)
     morbakka_report = query_morbakka_cubozoa_audit(active_fetcher, provenance, pinned_accessions)
+    morbakka_report["received_inputs"] = received_inputs
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "bothrops-toxin-reference.json").write_text(
         json.dumps(bothrops_report, indent=2) + "\n", encoding="utf-8"
@@ -484,11 +642,22 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--bothrops-csv", type=Path, default=None)
     parser.add_argument("--out-dir", type=Path, default=None)
+    parser.add_argument(
+        "--received-comparison",
+        type=Path,
+        default=None,
+        help="Optional exact private accepted reference-comparison.json; never copied to output",
+    )
     args = parser.parse_args(argv)
     root = args.root.resolve()
     bothrops_csv = args.bothrops_csv or (root / BOTHROPS_CSV_DEFAULT)
     out_dir = args.out_dir or (root / OUT_DIR_DEFAULT)
-    summary = run_audit(root, bothrops_csv=bothrops_csv, out_dir=out_dir)
+    summary = run_audit(
+        root,
+        bothrops_csv=bothrops_csv,
+        out_dir=out_dir,
+        received_comparison=args.received_comparison,
+    )
     print(json.dumps(summary, indent=2))
     return 0
 

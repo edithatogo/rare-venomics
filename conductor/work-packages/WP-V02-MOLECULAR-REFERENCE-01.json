@@ -1,0 +1,118 @@
+{
+  "id": "WP-V02-MOLECULAR-REFERENCE-01",
+  "objective": "Repair the received PR235 molecular-reference audit, preserving the external merge and adding the reviewed complete16-accession source reconciliation and bounded claims.",
+  "status": "active",
+  "milestones": [
+    "V02.animal_evidence",
+    "T09.hf_publication"
+  ],
+  "integrator": "root",
+  "branch": "fix/v02-reference-source-contracts-20261213",
+  "pull_request": 241,
+  "acceptance": [
+    "Preserve PR235 ancestry and initial outputs, and reconcile all16 received Morbakka references without substituting observed query lengths for expected source evidence.",
+    "The recorded query snapshot has explicit record-count and identity coverage; a whole-record length observation does not resolve the cited paper reference or feature/subsequence absence.",
+    "Record limited UniProt and EuropePMC query scope and observed response digests without completeness, measured-protein identity or novelty claims.",
+    "Retain actual independent review, failed local attempts, installed-hook current-base replay, hosted checks and receiving-main source verification.",
+    "Publish only reviewed accession/length metadata, code, source QA and review evidence through the existing trusted publisher, with no scientific consumer and actual immutable read-back."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/policy/current.md",
+    "conductor/workflow.md",
+    "conductor/capability-crosswalk.md",
+    "conductor/tracks/v02-comparative-venomics/index.md",
+    "research/qualification/scientific-use-2026-12-12/receiving.json",
+    "research/qualification/v02-molecular-reference-repair-2026-12-13/initial-independent-review.json"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "scripts/v02_molecular_reference.py",
+        "scripts/tests/test_v02_molecular_reference.py",
+        "research/qualification/v02-molecular-reference-2026-12-13/",
+        "research/qualification/v02-molecular-reference-repair-2026-12-13/",
+        "_typos.toml",
+        "conductor/work-packages/WP-V02-MOLECULAR-REFERENCE-01.json",
+        "conductor/work-packages/WP-VENOM-HELPER-CONTRACTS-01.json",
+        "research/releases/2026-12-13-v02-molecular-reference/",
+        "research/experiments/pipeline.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/initial-independent-review.json",
+      "sha256": "6712ffa1db60166cb5d6b32470d66b887169d7bf0e6ea4eacbdbef0571bc7771"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/source-pin-recovery.json",
+      "sha256": "f8adb8a52dada15ff4be4567c5f6563115a449f3af9b763b570c1b0343efd4a6"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/morbakka-reconciliation.json",
+      "sha256": "3cdb82747e8a0baab0176adfa8b0da48dbf08922ac4ee83f34377dad1900c0e9"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/focused-validation.json",
+      "sha256": "a99da54ab12f4198fdf28b36eb8674e75a2a12bcd1e890c6fd30cad9d321641b"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/independent-review.json",
+      "sha256": "050feda7f81365c34659705c87078996760c97f7f26bcef0e97972a1042375a0"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/pr240-receiving.json",
+      "sha256": "451a9be760d9ebe25a7a779acded06a8f8f284b168a2ac7a3aa31ea92eecdffe",
+      "source_sha": "59e91ae207cdac478b3d2e77595c98a74f94fee2"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/local-baseline-attempt.json",
+      "sha256": "9fa226e1be6f5db86df6440697681521ac2ee080589c2d43ab633b7f056164ba"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/local-post-change-attempt.json",
+      "sha256": "722fec6cebff9293774b2ac9983b0e5f6e519f73edf80b563d7afea5e246da1e"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/local-verification-notes.json",
+      "sha256": "5c6fffff62e2b16761360243a3d72f38736dc8cda76336e48ad4cf7d87df89dc"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/publisher-dry-run-before-external-merge.json",
+      "sha256": "d7e5d33d8cee0a981ad2f27e35112cff62bb7b4996342ca28377fd75efe20319"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/publication-selection-review.json",
+      "sha256": "842bb5b57b307292a63c505459a311b84418a4b6998455c897f2fad555b4fa82"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/publisher-dry-run.json",
+      "sha256": "a2f6aeabee8f5c26a5908b1410e5677960ea7a28bef85c3f152c8f6014c74b40"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/intervening-main-source-check.json",
+      "sha256": "0a3ef145537666a3617e5884de973955151fb5ab144e6adbf71175517ded8e68"
+    }
+  ],
+  "exclusions": [
+    "No new scientific experiment, accession sequence alignment, functional prediction, clinical linkage, independent animal or biological admission.",
+    "No change to original scientific-use, clinical,14-pair,PGx source/results or dependency states.",
+    "Original private source objects stay in the approved private workspace; public results contain metadata and aggregate source QA only.",
+    "The original PR235 was merged externally at 302b9e88b3d40cff8d6306e3144ba768b27cacc2 during source review; preserve its ancestry and apply a follow-up candidate without rewriting that merge."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "initial_observed_head": "2a9bea495a5b042b39663416052ec7fa78d9837c",
+  "intervening_head": "09cf075ad63329cbcd72b33da46ad9f21eec50d6",
+  "intervening_change": "Adds global Bitis and Ba spelling exceptions only.",
+  "decision": "Preserve intervening commit ancestry; use file-scoped exact source-literal exceptions for the same labels. No source bytes changed.",
+  "receiving_main": "59e91ae207cdac478b3d2e77595c98a74f94fee2",
+  "source_review_repairs": "The omitted BK source pins and unbounded absence wording remain unchanged in the intervening commit.",
+  "intervening_main_merge": "575d162f7ae43502a2915e3b01ead9114ebf7cec",
+  "intervening_main_merge_review": "Only merges already received main59e91ae into the existing branch; no molecular source-code or result correction.",
+  "planned_parent_lease_not_applied": "575d162f7ae43502a2915e3b01ead9114ebf7cec",
+  "observed_external_merge": {
+    "pull_request": 235,
+    "merge_commit": "302b9e88b3d40cff8d6306e3144ba768b27cacc2",
+    "merged_at_utc": "2026-12-13T03:46:28Z",
+    "tree_identical_to_head": "575d162f7ae43502a2915e3b01ead9114ebf7cec"
+  },
+  "actual_followup": {
+    "branch": "fix/v02-reference-source-contracts-20261213",
+    "base": "302b9e88b3d40cff8d6306e3144ba768b27cacc2",
+    "reason": "Original PR merged during source review. Preserve that merge and receive reviewed corrections in a new main-targeted candidate."
+  }
+}

@@ -1,0 +1,509 @@
+{
+  "schema_version": 1,
+  "review_id": "pr235-current-followthrough-20261213",
+  "repository": "edithatogo/rare-venomics",
+  "pr": 235,
+  "head": "2a9bea495a5b042b39663416052ec7fa78d9837c",
+  "scope": "Bounded read-only follow-through of earlier molecular reference findings; source JSON/code comparison and live review/check metadata only. No PR code execution, new molecular research, branch mutation or merge.",
+  "disposition": "not_ready_for_merge",
+  "summary": "PV version/length constants and the first-page coverage defect were substantially repaired, but the revised loader omits all eight received BK records and the global 702 bp absence wording still exceeds whole-record length evidence. Current repository-health check fails.",
+  "observed_pr_state": {
+    "state": "open",
+    "draft": false,
+    "merged": false,
+    "mergeable": true,
+    "mergeable_state": "behind",
+    "updated_at": "2026-12-13T02:18:55Z"
+  },
+  "resolved_or_improved": [
+    {
+      "id": "PR235-01-partial",
+      "observation": "All eight current PV accession versions and lengths now derive from accepted repository inventory and match the committed summaries. False old expectations for PV987724.2 and PV987730.2 are removed.",
+      "verified_pv_pins": {
+        "PV987722.1": 3248,
+        "PV987723.2": 1021,
+        "PV987724.1": 2689,
+        "PV987725.1": 1753,
+        "PV987726.1": 1837,
+        "PV987727.1": 3790,
+        "PV987728.2": 1568,
+        "PV987729.2": 2083
+      },
+      "evidence": [
+        {
+          "path": "scripts/v02_molecular_reference.py",
+          "lines": [
+            102,
+            118
+          ],
+          "url": "https://github.com/edithatogo/rare-venomics/blob/2a9bea495a5b042b39663416052ec7fa78d9837c/scripts/v02_molecular_reference.py#L102-L118"
+        },
+        {
+          "path": "research/qualification/v02-molecular-reference-2026-12-13/morbakka-cubozoa-audit.json",
+          "lines": [
+            1074,
+            1115
+          ],
+          "url": "https://github.com/edithatogo/rare-venomics/blob/2a9bea495a5b042b39663416052ec7fa78d9837c/research/qualification/v02-molecular-reference-2026-12-13/morbakka-cubozoa-audit.json#L1074-L1115"
+        }
+      ]
+    },
+    {
+      "id": "PR235-02-pagination-partial",
+      "observation": "The Morbakka nuccore request now uses retmax=200 and summary batches of 50. The committed response metadata contains 45 unique UIDs and 45 unique accession versions out of reported total 45; the earlier twenty-unexamined-record defect is absent for this saved result. Other taxa/protein searches remain explicitly partial.",
+      "total": 45,
+      "returned_unique_records": 45,
+      "evidence": [
+        {
+          "path": "scripts/v02_molecular_reference.py",
+          "lines": [
+            211,
+            272
+          ],
+          "url": "https://github.com/edithatogo/rare-venomics/blob/2a9bea495a5b042b39663416052ec7fa78d9837c/scripts/v02_molecular_reference.py#L211-L272"
+        }
+      ]
+    },
+    {
+      "id": "PR235-01-derived-conclusions",
+      "observation": "matched_count, total_pins and completeness are now calculated; there is no hardcoded all-16 success string. Incomplete and mismatch branches have tests. The derived denominator is nevertheless incomplete because of the unresolved loader defect.",
+      "evidence": [
+        {
+          "path": "scripts/v02_molecular_reference.py",
+          "lines": [
+            280,
+            317
+          ],
+          "url": "https://github.com/edithatogo/rare-venomics/blob/2a9bea495a5b042b39663416052ec7fa78d9837c/scripts/v02_molecular_reference.py#L280-L317"
+        },
+        {
+          "path": "scripts/tests/test_v02_molecular_reference.py",
+          "lines": [
+            182,
+            204
+          ],
+          "url": "https://github.com/edithatogo/rare-venomics/blob/2a9bea495a5b042b39663416052ec7fa78d9837c/scripts/tests/test_v02_molecular_reference.py#L182-L204"
+        }
+      ]
+    }
+  ],
+  "unresolved_findings": [
+    {
+      "id": "PR235-CURRENT-01",
+      "severity": "major",
+      "title": "The revised loader silently drops all eight received BK records.",
+      "observation": "The accepted same-head receiving.json records 16 Morbakka records and tpa_versions BK067245.1 through BK067252.1. The loader instead reads nonexistent morbakka.chr8_accession and chr8_length_bp fields, so the published reconciliation contains only eight PV records. The BK records are actually present in its observed NCBI summaries.",
+      "omitted_received_versions": [
+        "BK067245.1",
+        "BK067246.1",
+        "BK067247.1",
+        "BK067248.1",
+        "BK067249.1",
+        "BK067250.1",
+        "BK067251.1",
+        "BK067252.1"
+      ],
+      "observed_bk_lengths": {
+        "BK067252.1": 2195,
+        "BK067251.1": 3198,
+        "BK067250.1": 4926,
+        "BK067249.1": 3451,
+        "BK067248.1": 3221,
+        "BK067247.1": 3855,
+        "BK067246.1": 2591,
+        "BK067245.1": 4251
+      },
+      "tests_issue": "seed_received_pins invents the missing chr8_* fields, masking the real receiving-schema mismatch. Even that imagined path would admit only one BK record.",
+      "evidence": [
+        {
+          "path": "scripts/v02_molecular_reference.py",
+          "lines": [
+            118,
+            129
+          ],
+          "url": "https://github.com/edithatogo/rare-venomics/blob/2a9bea495a5b042b39663416052ec7fa78d9837c/scripts/v02_molecular_reference.py#L118-L129"
+        },
+        {
+          "path": "research/qualification/scientific-use-2026-12-12/receiving.json",
+          "lines": [
+            660,
+            676
+          ],
+          "url": "https://github.com/edithatogo/rare-venomics/blob/2a9bea495a5b042b39663416052ec7fa78d9837c/research/qualification/scientific-use-2026-12-12/receiving.json#L660-L676"
+        },
+        {
+          "path": "research/qualification/v02-molecular-reference-2026-12-13/morbakka-cubozoa-audit.json",
+          "lines": [
+            1074,
+            1118
+          ],
+          "url": "https://github.com/edithatogo/rare-venomics/blob/2a9bea495a5b042b39663416052ec7fa78d9837c/research/qualification/v02-molecular-reference-2026-12-13/morbakka-cubozoa-audit.json#L1074-L1118"
+        },
+        {
+          "path": "scripts/tests/test_v02_molecular_reference.py",
+          "lines": [
+            30,
+            49
+          ],
+          "url": "https://github.com/edithatogo/rare-venomics/blob/2a9bea495a5b042b39663416052ec7fa78d9837c/scripts/tests/test_v02_molecular_reference.py#L30-L49"
+        }
+      ],
+      "smallest_repair": "Load exact expected versions and lengths for all sixteen accepted records from the authoritative received comparison/source artifacts. Enforce the complete expected accession set and give every missing/mismatched pin a disposition. Use a test fixture matching the actual receiving schema; regenerate the new audit without erasing previous observations."
+    },
+    {
+      "id": "PR235-CURRENT-02",
+      "severity": "major",
+      "title": "The global 702 bp absence claim remains broader than the evidence.",
+      "observation": "The code tests only summary slen==702, then its complete-search branches state that no 702 bp Morbakka record exists in NCBI nuccore. The saved resolution_note repeats that global wording. A complete result set for this organism query supports the bounded observation of no whole-record length 702 among the 45 returned summaries; it does not resolve a feature/subsequence or the cited paper identity.",
+      "evidence": [
+        {
+          "path": "scripts/v02_molecular_reference.py",
+          "lines": [
+            295,
+            317
+          ],
+          "url": "https://github.com/edithatogo/rare-venomics/blob/2a9bea495a5b042b39663416052ec7fa78d9837c/scripts/v02_molecular_reference.py#L295-L317"
+        },
+        {
+          "path": "research/qualification/v02-molecular-reference-2026-12-13/morbakka-cubozoa-audit.json",
+          "lines": [
+            1116,
+            1118
+          ],
+          "url": "https://github.com/edithatogo/rare-venomics/blob/2a9bea495a5b042b39663416052ec7fa78d9837c/research/qualification/v02-molecular-reference-2026-12-13/morbakka-cubozoa-audit.json#L1116-L1118"
+        },
+        {
+          "path": "research/qualification/scientific-use-2026-12-12/receiving.json",
+          "lines": [
+            697,
+            701
+          ],
+          "url": "https://github.com/edithatogo/rare-venomics/blob/2a9bea495a5b042b39663416052ec7fa78d9837c/research/qualification/scientific-use-2026-12-12/receiving.json#L697-L701"
+        }
+      ],
+      "smallest_repair": "State that no 702 bp whole-record length was observed among the 45 returned records for the recorded query/snapshot. Keep the cited 702 bp identity and feature/subsequence question unresolved. Do not revive the obsolete claim that twenty records are unexamined; that pagination defect has been repaired."
+    },
+    {
+      "id": "PR235-CURRENT-03",
+      "severity": "minor",
+      "title": "Observed response hashes are still described as pinned requests.",
+      "observation": "Generated README and PR description still say SHA-256-pinned HTTP requests/reconciliation although the provenance records contain observed response digests, not prospective expected-response verification or a raw-response archive.",
+      "evidence": [
+        {
+          "path": "scripts/v02_molecular_reference.py",
+          "lines": [
+            430,
+            438
+          ],
+          "url": "https://github.com/edithatogo/rare-venomics/blob/2a9bea495a5b042b39663416052ec7fa78d9837c/scripts/v02_molecular_reference.py#L430-L438"
+        },
+        {
+          "path": "research/qualification/v02-molecular-reference-2026-12-13/README.md",
+          "lines": [
+            28,
+            34
+          ],
+          "url": "https://github.com/edithatogo/rare-venomics/blob/2a9bea495a5b042b39663416052ec7fa78d9837c/research/qualification/v02-molecular-reference-2026-12-13/README.md#L28-L34"
+        }
+      ],
+      "smallest_repair": "Use observed response SHA-256 wording. Keep byte identity and complete source-receiving claims distinct."
+    }
+  ],
+  "checks": [
+    {
+      "name": "codecov/patch",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "2a9bea495a5b042b39663416052ec7fa78d9837c",
+      "url": "https://github.com/edithatogo/rare-venomics/runs/150896514815",
+      "completed_at": "2026-12-13T02:24:00Z"
+    },
+    {
+      "name": "CodeQL qualification (rust)",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "2a9bea495a5b042b39663416052ec7fa78d9837c",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49055523610/job/150894617491",
+      "completed_at": "2026-12-13T02:23:17Z"
+    },
+    {
+      "name": "Python SAST qualification / OpenGrep SAST (Python)",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "2a9bea495a5b042b39663416052ec7fa78d9837c",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49055523610/job/150894617438",
+      "completed_at": "2026-12-13T02:17:49Z"
+    },
+    {
+      "name": "CodeQL qualification (python)",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "2a9bea495a5b042b39663416052ec7fa78d9837c",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49055523610/job/150894617326",
+      "completed_at": "2026-12-13T02:19:21Z"
+    },
+    {
+      "name": "Universal repository health qualification",
+      "status": "completed",
+      "conclusion": "failure",
+      "head_sha": "2a9bea495a5b042b39663416052ec7fa78d9837c",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49055523610/job/150894617297",
+      "completed_at": "2026-12-13T02:18:35Z"
+    },
+    {
+      "name": "CodeQL qualification (actions)",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "2a9bea495a5b042b39663416052ec7fa78d9837c",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49055523610/job/150894617282",
+      "completed_at": "2026-12-13T02:18:35Z"
+    },
+    {
+      "name": "Release inventory and Grype qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "2a9bea495a5b042b39663416052ec7fa78d9837c",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49055523610/job/150894617257",
+      "completed_at": "2026-12-13T02:19:04Z"
+    },
+    {
+      "name": "Workflow security qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "2a9bea495a5b042b39663416052ec7fa78d9837c",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49055523610/job/150894617045",
+      "completed_at": "2026-12-13T02:17:43Z"
+    },
+    {
+      "name": "dependency-review",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "2a9bea495a5b042b39663416052ec7fa78d9837c",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49055523309/job/150894549870",
+      "completed_at": "2026-12-13T02:17:24Z"
+    },
+    {
+      "name": "strict-verification",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "2a9bea495a5b042b39663416052ec7fa78d9837c",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49055523309/job/150894549866",
+      "completed_at": "2026-12-13T02:23:27Z"
+    },
+    {
+      "name": "privacy-and-secrets",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "2a9bea495a5b042b39663416052ec7fa78d9837c",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49055523309/job/150894549578",
+      "completed_at": "2026-12-13T02:17:38Z"
+    },
+    {
+      "name": "FAIR software metadata (advisory)",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "2a9bea495a5b042b39663416052ec7fa78d9837c",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49055523501/job/150894520535",
+      "completed_at": "2026-12-13T02:17:26Z"
+    }
+  ],
+  "check_summary": {
+    "total": 12,
+    "success": 11,
+    "failure": 1,
+    "pending": 0,
+    "failure_name": "Universal repository health qualification",
+    "failure_url": "https://github.com/edithatogo/rare-venomics/actions/runs/49055523610/job/150894617297",
+    "failure_evidence": "Typos flags source names Bitis and Ba at bothrops-toxin-reference.json lines 156,199,243,244,258,259; job exits 2. Strict verification and codecov/patch succeed.",
+    "smallest_health_repair": "Verify these source literals and apply narrowly scoped spelling exceptions rather than changing the organism or protein names; requalify the repaired current-base candidate."
+  },
+  "review_status": {
+    "review_submissions": [
+      {
+        "id": 6316895343,
+        "state": "COMMENTED",
+        "commit_id": "8e0d294bfe357175269d3e0f52f8e9680ef60288",
+        "submitted_at": "2026-12-13T02:01:54Z",
+        "url": "https://github.com/edithatogo/rare-venomics/pull/235#pullrequestreview-6316895343"
+      },
+      {
+        "id": 6316968259,
+        "state": "COMMENTED",
+        "commit_id": "b14528973238c2f9e2657ad6df041cd9be8cff35",
+        "submitted_at": "2026-12-13T02:16:30Z",
+        "url": "https://github.com/edithatogo/rare-venomics/pull/235#pullrequestreview-6316968259"
+      },
+      {
+        "id": 6316968451,
+        "state": "COMMENTED",
+        "commit_id": "210974feab080e219276633868810e7d6d953905",
+        "submitted_at": "2026-12-13T02:16:32Z",
+        "url": "https://github.com/edithatogo/rare-venomics/pull/235#pullrequestreview-6316968451"
+      },
+      {
+        "id": 6316979793,
+        "state": "COMMENTED",
+        "commit_id": "b14528973238c2f9e2657ad6df041cd9be8cff35",
+        "submitted_at": "2026-12-13T02:18:55Z",
+        "url": "https://github.com/edithatogo/rare-venomics/pull/235#pullrequestreview-6316979793"
+      }
+    ],
+    "all_recorded_states": "COMMENTED",
+    "current_head_review_submission_present": false,
+    "owner_fix_replies": [
+      {
+        "id": 4901825755,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/235#discussion_r4901825755",
+        "body": "Fixed: accession pins are now derived dynamically from `sequence-audit.json` (`genbank_feature_inventory`) and `scientific-use-2026-12-12/receiving.json` via `load_received_morbakka_pins()`, and the qualification outputs were regenerated.",
+        "commit_id": "b14528973238c2f9e2657ad6df041cd9be8cff35",
+        "created_at": "2026-12-13T02:16:30Z",
+        "updated_at": "2026-12-13T02:16:30Z"
+      },
+      {
+        "id": 4901825952,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/235#discussion_r4901825952",
+        "body": "Fixed: `query_morbakka_cubozoa_audit` now retrieves up to 200 Morbakka nuccore records (chunked `esummary` batches of 50), records `complete_nuccore_search`, and derives `resolution_note` strictly from verified match counts and retrieval completeness.",
+        "commit_id": "b14528973238c2f9e2657ad6df041cd9be8cff35",
+        "created_at": "2026-12-13T02:16:32Z",
+        "updated_at": "2026-12-13T02:16:32Z"
+      }
+    ],
+    "interpretation": "The owner replied that fixes were made. The current files substantiate partial repairs, not full resolution. The earlier root review is anchored to an older head; this follow-through identifies the surviving exact-current-head issues. No new routine human-approval gate is imposed."
+  },
+  "source_identities": [
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/receiving.json",
+      "bytes": 26048,
+      "sha256": "6591465362eeb97197cb3a5383e59a29ac4f511e81be72d35abf992d53bf0a35",
+      "git_blob_sha": "4ddce87f4e73f61a1a82d646c6882f46d8203592",
+      "source_url": "https://github.com/edithatogo/rare-venomics/blob/2a9bea495a5b042b39663416052ec7fa78d9837c/research/qualification/scientific-use-2026-12-12/receiving.json"
+    },
+    {
+      "path": "research/qualification/v02-molecular-reference-2026-12-13/README.md",
+      "bytes": 1565,
+      "sha256": "ee2cd8785913509e2065b1de65240b61a3ff1916660b0747b80531e8b622ad5d",
+      "git_blob_sha": "522e6e541b608af9a90341f7976a26c59d7ab3e4",
+      "source_url": "https://github.com/edithatogo/rare-venomics/blob/2a9bea495a5b042b39663416052ec7fa78d9837c/research/qualification/v02-molecular-reference-2026-12-13/README.md"
+    },
+    {
+      "path": "research/qualification/v02-molecular-reference-2026-12-13/morbakka-cubozoa-audit.json",
+      "bytes": 45763,
+      "sha256": "350a4a1308af98c1dab6e9cc47da0882a2f55d0eae74f6347571590d0ec61fed",
+      "git_blob_sha": "e164b3932a5718d11bd6789621b986ccd056e286",
+      "source_url": "https://github.com/edithatogo/rare-venomics/blob/2a9bea495a5b042b39663416052ec7fa78d9837c/research/qualification/v02-molecular-reference-2026-12-13/morbakka-cubozoa-audit.json"
+    },
+    {
+      "path": "research/qualification/v02-molecular-reference-2026-12-13/provenance.json",
+      "bytes": 13046,
+      "sha256": "6789eaeff70995b2c829fc39b99033ae0dce97c2f8ad5ca1214b63f9fe722047",
+      "git_blob_sha": "f1ace3f245a892a47bd615363b916bc4b697f99e",
+      "source_url": "https://github.com/edithatogo/rare-venomics/blob/2a9bea495a5b042b39663416052ec7fa78d9837c/research/qualification/v02-molecular-reference-2026-12-13/provenance.json"
+    },
+    {
+      "path": "research/qualification/venomics-curation-2026-12-11/v02/morbakka-2026-mitogenome-qualification.json",
+      "bytes": 5086,
+      "sha256": "40bdb7c4455b9d3b1463769dc6f0f81fc88652912b5e835a7785a9d5291974c5",
+      "git_blob_sha": "a55d825f81af5cf3b6d09a6604df8506e3d1a5cd",
+      "source_url": "https://github.com/edithatogo/rare-venomics/blob/2a9bea495a5b042b39663416052ec7fa78d9837c/research/qualification/venomics-curation-2026-12-11/v02/morbakka-2026-mitogenome-qualification.json"
+    },
+    {
+      "path": "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/sequence-audit.json",
+      "bytes": 29044,
+      "sha256": "7d0845b6f2743e9304646275fea170fff7088ee73f9bc707052f103e3f9cdd31",
+      "git_blob_sha": "f6b5ea9a7037032305aca6f90ddb972c2162f999",
+      "source_url": "https://github.com/edithatogo/rare-venomics/blob/2a9bea495a5b042b39663416052ec7fa78d9837c/research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/sequence-audit.json"
+    },
+    {
+      "path": "scripts/tests/test_v02_molecular_reference.py",
+      "bytes": 9655,
+      "sha256": "b6dd221ff2686243bcd991241e390b9bfdfa7ee77f7644cae315ecd324d55ef7",
+      "git_blob_sha": "5add9d42b0e19ff776bd1f05b3fc1f38addac072",
+      "source_url": "https://github.com/edithatogo/rare-venomics/blob/2a9bea495a5b042b39663416052ec7fa78d9837c/scripts/tests/test_v02_molecular_reference.py"
+    },
+    {
+      "path": "scripts/v02_molecular_reference.py",
+      "bytes": 21343,
+      "sha256": "21ed1fa48914880824841b1f2366970622eaf15a14f3ef39c655d3d0e04dd7c7",
+      "git_blob_sha": "d343b5aee8901194af926e1064ebff9cb090e75c",
+      "source_url": "https://github.com/edithatogo/rare-venomics/blob/2a9bea495a5b042b39663416052ec7fa78d9837c/scripts/v02_molecular_reference.py"
+    }
+  ],
+  "limitations": [
+    "No PR code or tests were executed. The substantive findings follow directly from current exact-head source/output/schema comparisons.",
+    "No new external molecular source research was performed; this review does not revisit unchanged Bothrops annotations or accepted original source analysis.",
+    "This is one bounded provider snapshot, not repeated polling. Any later owner commit requires an affected recheck.",
+    "All writes are reviewer evidence under /mnt/data; production, branches and remote PR state were left unchanged."
+  ],
+  "snapshot_anchor_utc": "2026-12-13T03:23:51Z",
+  "ownership_and_holds": {
+    "head": "2a9bea495a5b042b39663416052ec7fa78d9837c",
+    "branch": "feat/v02-molecular-reference-audit",
+    "head_repo": "edithatogo/rare-venomics",
+    "base_repo": "edithatogo/rare-venomics",
+    "draft": false,
+    "locked": false,
+    "labels": [],
+    "assignees": [],
+    "requested_reviewers": [],
+    "maintainer_can_modify": false,
+    "updated_at": "2026-12-13T02:18:55Z",
+    "latest_commit": {
+      "sha": "2a9bea495a5b042b39663416052ec7fa78d9837c",
+      "message": "Merge branch 'main' into feat/v02-molecular-reference-audit",
+      "author_date": "2026-12-13T02:16:57Z",
+      "committer_date": "2026-12-13T02:16:57Z"
+    },
+    "visible_owner_fix_replies": [
+      "2026-12-13T02:16:30Z",
+      "2026-12-13T02:16:32Z"
+    ],
+    "explicit_owner_or_draft_hold_observed": false,
+    "active_writer_constraint_evidence": "None beyond branch ownership and our own earlier exclusion was found in inspected PR metadata/comments or the received local Conductor registry. This does not prove the external owner has no unpushed work.",
+    "conductor_search": "rg -n molecular-reference|v02_molecular_reference|PR235|pull/235|\\\"235\\\"|molecular reference conductor found only the root helper-repair package exclusion and an unrelated sources.md mention."
+  },
+  "exact_repair_mapping": {
+    "pv": {
+      "source": "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/sequence-audit.json",
+      "records_field": "genbank_feature_inventory",
+      "accession_field": "version",
+      "length_field": "length_bp",
+      "version_policy": "Use the documented current version per accession; current eight PV pins already match received records.",
+      "count": 8,
+      "total_bp": 17989
+    },
+    "bk": {
+      "expected_versions_field": "research/qualification/scientific-use-2026-12-12/receiving.json:morbakka.tpa_versions",
+      "source_sha256_field": "morbakka.tpa_source_sha256",
+      "source_bytes_field": "morbakka.tpa_source_bytes",
+      "expected_source_sha256": "89a73ef6eb3e2a5ee810d502c8226092af6e6a1b65ae188a9232a952f2085683",
+      "expected_source_bytes": 62749,
+      "source_extraction": "Bind the retained GenBank source before reading VERSION and LOCUS/actual sequence length for each expected BK accession. Alternatively read the exact already-accepted reference-comparison result; its nested field names have not been inspected here and must not be guessed.",
+      "accepted_result_binding_field": "morbakka.result",
+      "accepted_result_file_name": "reference-comparison.json",
+      "accepted_result_sha256": "6271a6f70d45061e9e7bc53f1117297f54333a14cfe145ccc6aa53bcb5345449",
+      "accepted_result_bytes": 60677,
+      "count": 8,
+      "total_bp": 27688,
+      "receiving_does_not_contain": "No per-accession BK length mapping and no chr8_accession/chr8_length_bp fields.",
+      "local_availability": "The original TPA GenBank / reference-comparison object was not present in the bounded review-side local filename search. Do not substitute live observed lengths for independent expected pins."
+    },
+    "union": {
+      "expected_records_field": "morbakka.records",
+      "expected_count": 16,
+      "requirements": [
+        "All expected versions represented once",
+        "Missing, duplicate or mismatched records reject or receive explicit unresolved dispositions",
+        "Preserve the accepted original-source and historical output identities"
+      ]
+    }
+  },
+  "minimal_followup_scope": [
+    "Repair scripts/v02_molecular_reference.py pin loading against the actual received schema and independently bound BK records; validate exact sixteen-version coverage.",
+    "Fix the complete-search absence note and schema/prose to describe the recorded query/snapshot and whole-record length only; leave cited identity and features/subsequences unresolved.",
+    "Correct observed-response SHA wording in generator/README/PR body.",
+    "Replace the invented chr8_* test fixture with the actual schema; require all sixteen expected pins and add missing-BK/length/version mismatch regressions. Preserve partial-page and found-702 branches; ensure even a complete response cannot claim global feature/subsequence absence.",
+    "Regenerate only the new PR235 audit outputs after the source inputs are qualified. Keep earlier accepted scientific artifacts unchanged.",
+    "Use narrow spelling exceptions for verified Bitis/Ba source literals; pass exact-current-base hooks/CI/receiving.",
+    "If root assumes the work, record a sequential single-writer lease on the existing branch after PR240 is received, preserve existing commits, compare against expected head 2a9bea495a5b042b39663416052ec7fa78d9837c before writing, and stop/reconcile if another writer advances it. This recommendation is not permission to overwrite concurrent work."
+  ]
+}

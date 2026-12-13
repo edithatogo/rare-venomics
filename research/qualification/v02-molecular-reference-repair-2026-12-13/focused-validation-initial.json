@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "stage": "initial_pre_adversarial",
+  "tests": 11,
+  "commands": [
+    {
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "python",
+        "-m",
+        "coverage",
+        "run",
+        "--data-file",
+        "/mnt/data/rare-venomics-molecular-repair-20261213/focused.coverage",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_v02_molecular_reference.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log_sha256": "de53898c0b3c1bc79760ea469b430c642af80b9d3da45bd0c41c3330bfd0289d"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "python",
+        "-m",
+        "ruff",
+        "check",
+        "scripts/v02_molecular_reference.py",
+        "scripts/tests/test_v02_molecular_reference.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "ad06dec59f54baf04a38a93008b959d452c7fc884fcd20cced31fc157c110a11"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "python",
+        "-m",
+        "pyright",
+        "scripts/v02_molecular_reference.py",
+        "scripts/tests/test_v02_molecular_reference.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "51343f5c824f76a804383876b0254fae487a7b7885715ef0e5ddd1ca85cc86a0"
+    }
+  ],
+  "limitations": [
+    "This initial pass did not detect the subsequently reproduced adapter numeric-coercion and input-receipt race findings; retain the independent repair history."
+  ]
+}

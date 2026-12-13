@@ -1,0 +1,878 @@
+{
+  "schema_version": 1,
+  "quality_level": "strict",
+  "status": "failed",
+  "started_at": "2026-12-13T03:30:27.609112+00:00",
+  "source_revision": "2a9bea495a5b042b39663416052ec7fa78d9837c",
+  "coverage_base_revision": "59e91ae207cdac478b3d2e77595c98a74f94fee2",
+  "source_tree_sha256": "4eb9e2a4f6237ea4c48bf650457e59850b54c401650483da542ea58d140e1d29",
+  "dirty_paths": [
+    "M  conductor/tracks/t06-toxin/index.md",
+    "M  conductor/tracks/t07-backend-qualification/plan.md",
+    "A  conductor/work-packages/WP-T07-SESAME-SRS03-01.json",
+    "M  conductor/work-packages/WP-V01-REFERENCE-EVAL-01.json",
+    "A  conductor/work-packages/WP-VENOM-EVIDENCE-RELEASE-01.json",
+    "A  conductor/work-packages/WP-VENOM-HELPER-CONTRACTS-01.json",
+    "A  research/analyses/pgx-source-adjudication-2026-12-13/LICENSE-PGxCorpus.txt",
+    "A  research/analyses/pgx-source-adjudication-2026-12-13/N0.json",
+    "A  research/analyses/pgx-source-adjudication-2026-12-13/N2.json",
+    "A  research/analyses/pgx-source-adjudication-2026-12-13/README.md",
+    "A  research/analyses/pgx-source-adjudication-2026-12-13/adjudication-summary.json",
+    "A  research/analyses/pgx-source-adjudication-2026-12-13/evaluation-freeze.json",
+    "A  research/analyses/pgx-source-adjudication-2026-12-13/execution.json",
+    "A  research/analyses/pgx-source-adjudication-2026-12-13/initial-review-summary.json",
+    "A  research/analyses/pgx-source-adjudication-2026-12-13/procedure-freeze.json",
+    "A  research/analyses/pgx-source-adjudication-2026-12-13/prospective-review-blank-cell-addendum.json",
+    "A  research/analyses/pgx-source-adjudication-2026-12-13/prospective-review.json",
+    "A  research/analyses/pgx-source-adjudication-2026-12-13/protocol.json",
+    "A  research/analyses/pgx-source-adjudication-2026-12-13/reference-review.json",
+    "A  research/analyses/pgx-source-adjudication-2026-12-13/result-review.json",
+    "A  research/analyses/pgx-source-adjudication-2026-12-13/results.json",
+    "A  research/analyses/pgx-source-adjudication-2026-12-13/score.py",
+    "A  research/analyses/pgx-source-adjudication-2026-12-13/scorer-code-review-final.json",
+    "A  research/analyses/pgx-source-adjudication-2026-12-13/scorer-code-review.json",
+    "A  research/analyses/pgx-source-adjudication-2026-12-13/scorer-guard-checks.json",
+    "M  research/experiments/pipeline.json",
+    "A  research/qualification/sesame-rs-srs03-qc-2026-12-12.md",
+    "A  research/qualification/t05-sotos-adnp-reconciliation-2026-12-13/README.md",
+    "A  research/qualification/t05-sotos-adnp-reconciliation-2026-12-13/ontology-freeze.json",
+    "A  research/qualification/t05-sotos-adnp-reconciliation-2026-12-13/pairing-reconciliation.json",
+    "A  research/qualification/t05-sotos-adnp-reconciliation-2026-12-13/provenance.json",
+    "A  research/qualification/t06-vit-and-toxicology-reference-2026-12-13/README.md",
+    "A  research/qualification/t06-vit-and-toxicology-reference-2026-12-13/provenance.json",
+    "A  research/qualification/t06-vit-and-toxicology-reference-2026-12-13/toxicology-pgx-reference.json",
+    "A  research/qualification/t06-vit-and-toxicology-reference-2026-12-13/vit-synthetic-controls-receipt.json",
+    "A  research/qualification/v01-agent-review-2026-12-13/pr227-main-receiving.json",
+    "A  research/qualification/v01-literature-and-stress-audit-2026-12-13/README.md",
+    "A  research/qualification/v01-literature-and-stress-audit-2026-12-13/literature-inventory.json",
+    "A  research/qualification/v01-literature-and-stress-audit-2026-12-13/provenance.json",
+    "A  research/qualification/v01-literature-and-stress-audit-2026-12-13/synthetic-stress-results.json",
+    "A  research/qualification/venom-helper-contract-repair-2026-12-13/2026-12-13-pgx-source-adjudication-root-hf-readback.json",
+    "A  research/qualification/venom-helper-contract-repair-2026-12-13/2026-12-13-venomics-clinical-completion-root-hf-readback.json",
+    "A  research/qualification/venom-helper-contract-repair-2026-12-13/README.md",
+    "A  research/qualification/venom-helper-contract-repair-2026-12-13/design-review.json",
+    "A  research/qualification/venom-helper-contract-repair-2026-12-13/focused-validation-initial.json",
+    "A  research/qualification/venom-helper-contract-repair-2026-12-13/focused-validation.json",
+    "A  research/qualification/venom-helper-contract-repair-2026-12-13/helper-independent-review.json",
+    "A  research/qualification/venom-helper-contract-repair-2026-12-13/helper-independent-review.md",
+    "A  research/qualification/venom-helper-contract-repair-2026-12-13/local-baseline-attempt.json",
+    "A  research/qualification/venom-helper-contract-repair-2026-12-13/local-post-change-attempt.json",
+    "A  research/qualification/venom-helper-contract-repair-2026-12-13/local-verification-notes.json",
+    "A  research/qualification/venom-helper-contract-repair-2026-12-13/pr239-independent-receiving.json",
+    "A  research/qualification/venom-helper-contract-repair-2026-12-13/pr239-receiving.json",
+    "A  research/qualification/venom-helper-contract-repair-2026-12-13/t06-synthetic-v2-initial.json",
+    "A  research/qualification/venom-helper-contract-repair-2026-12-13/t06-synthetic-v2.json",
+    "A  research/qualification/venom-helper-contract-repair-2026-12-13/v01-synthetic-v2-initial.json",
+    "A  research/qualification/venom-helper-contract-repair-2026-12-13/v01-synthetic-v2.json",
+    "A  research/qualification/venomics-evidence-publication-2026-12-13/README.md",
+    "A  research/qualification/venomics-evidence-publication-2026-12-13/baseline-attempt.json",
+    "A  research/qualification/venomics-evidence-publication-2026-12-13/concurrent-review-index.json",
+    "A  research/qualification/venomics-evidence-publication-2026-12-13/format-recheck.json",
+    "A  research/qualification/venomics-evidence-publication-2026-12-13/independent-review-final.json",
+    "A  research/qualification/venomics-evidence-publication-2026-12-13/independent-review-initial.json",
+    "A  research/qualification/venomics-evidence-publication-2026-12-13/local-verification-notes.json",
+    "A  research/qualification/venomics-evidence-publication-2026-12-13/pgx-publication-post-change-attempt.json",
+    "A  research/qualification/venomics-evidence-publication-2026-12-13/pgx-publisher-dry-run.json",
+    "A  research/qualification/venomics-evidence-publication-2026-12-13/pgx-release-disclosure-review.json",
+    "A  research/qualification/venomics-evidence-publication-2026-12-13/pgx-release-final-review.json",
+    "A  research/qualification/venomics-evidence-publication-2026-12-13/pgx-source-baseline-attempt.json",
+    "A  research/qualification/venomics-evidence-publication-2026-12-13/post-change-attempt.json",
+    "A  research/qualification/venomics-evidence-publication-2026-12-13/pr228-receiving.json",
+    "A  research/qualification/venomics-evidence-publication-2026-12-13/pr230-receiving.json",
+    "A  research/qualification/venomics-evidence-publication-2026-12-13/publisher-dry-run-final.json",
+    "A  research/qualification/venomics-evidence-publication-2026-12-13/publisher-dry-run-initial.json",
+    "A  research/releases/2026-12-13-pgx-source-adjudication/NOTICE.md",
+    "A  research/releases/2026-12-13-pgx-source-adjudication/README.md",
+    "A  research/releases/2026-12-13-pgx-source-adjudication/manifest.json",
+    "A  research/releases/2026-12-13-pgx-source-adjudication/packaging.json",
+    "A  research/releases/2026-12-13-venomics-clinical-completion/NOTICE.md",
+    "A  research/releases/2026-12-13-venomics-clinical-completion/README.md",
+    "A  research/releases/2026-12-13-venomics-clinical-completion/manifest.json",
+    "A  research/releases/2026-12-13-venomics-clinical-completion/packaging.json",
+    "A  scripts/t05_multiomics_reconcile.py",
+    "A  scripts/t06_toxicology_reference_audit.py",
+    "A  scripts/t06_vit_day7_benchmark.py",
+    "A  scripts/tests/test_t05_multiomics_reconcile.py",
+    "A  scripts/tests/test_t06_toxicology_reference_audit.py",
+    "A  scripts/tests/test_t06_vit_day7_benchmark.py",
+    "A  scripts/tests/test_v01_literature_audit.py",
+    "A  scripts/v01_literature_audit.py",
+    "M  tools/sesame-rs/Cargo.lock",
+    "M  tools/sesame-rs/Cargo.toml",
+    "A  tools/sesame-rs/crates/meth-preprocess/Cargo.toml",
+    "A  tools/sesame-rs/crates/meth-preprocess/src/lib.rs",
+    "A  tools/sesame-rs/crates/meth-preprocess/tests/qc_stages.rs"
+  ],
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "architecture": "x86_64",
+  "python": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]",
+  "official_owner_device_accepted": false,
+  "github_run_id": null,
+  "github_workflow_ref": null,
+  "runner_name": null,
+  "peak_rss_bytes": null,
+  "limitations": [
+    "Code gates do not establish scientific or owner-device acceptance.",
+    "Local secret scan covers the source snapshot; the central privacy guard is a separate gate.",
+    "Apache-2.0 code does not grant dataset rights or Community Standards acceptance."
+  ],
+  "verification_scope": "full",
+  "not_applicable_checks": [],
+  "checks": [
+    {
+      "name": "rust-version",
+      "command": [
+        "rustc",
+        "+1.95.0",
+        "--version",
+        "--verbose"
+      ],
+      "exit_code": 127,
+      "status": "failed",
+      "elapsed_seconds": 0.001,
+      "log": "rust-version.log"
+    },
+    {
+      "name": "python-version",
+      "command": [
+        "/workspace/scratch/457cdfe6c256/rare-venomics-molecular-repair/tools/hf-release/.venv/bin/python",
+        "--version"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.002,
+      "log": "python-version.log"
+    },
+    {
+      "name": "uv-version",
+      "command": [
+        "uv",
+        "--version"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.013,
+      "log": "uv-version.log"
+    },
+    {
+      "name": "cargo-llvm-cov-version",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "llvm-cov",
+        "--version"
+      ],
+      "exit_code": 127,
+      "status": "failed",
+      "elapsed_seconds": 0.0,
+      "log": "cargo-llvm-cov-version.log"
+    },
+    {
+      "name": "cargo-audit-version",
+      "command": [
+        "cargo-audit",
+        "--version"
+      ],
+      "exit_code": 127,
+      "status": "failed",
+      "elapsed_seconds": 0.0,
+      "log": "cargo-audit-version.log"
+    },
+    {
+      "name": "gitleaks-version",
+      "command": [
+        "gitleaks",
+        "version"
+      ],
+      "exit_code": 127,
+      "status": "failed",
+      "elapsed_seconds": 0.002,
+      "log": "gitleaks-version.log"
+    },
+    {
+      "name": "actionlint-version",
+      "command": [
+        "actionlint",
+        "-version"
+      ],
+      "exit_code": 127,
+      "status": "failed",
+      "elapsed_seconds": 0.002,
+      "log": "actionlint-version.log"
+    },
+    {
+      "name": "diff",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.003,
+      "log": "diff.log"
+    },
+    {
+      "name": "python-lock",
+      "command": [
+        "uv",
+        "lock",
+        "--check",
+        "--project",
+        "tools/hf-release"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.026,
+      "log": "python-lock.log"
+    },
+    {
+      "name": "contracts",
+      "command": [
+        "/workspace/scratch/457cdfe6c256/rare-venomics-molecular-repair/tools/hf-release/.venv/bin/python",
+        "scripts/check_contracts.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.275,
+      "log": "contracts.log"
+    },
+    {
+      "name": "workflow-lint",
+      "command": [
+        "actionlint",
+        "-shellcheck="
+      ],
+      "exit_code": 127,
+      "status": "failed",
+      "elapsed_seconds": 0.001,
+      "log": "workflow-lint.log"
+    },
+    {
+      "name": "rust-format",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "fmt",
+        "--manifest-path",
+        "tools/catalogue/Cargo.toml",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 127,
+      "status": "failed",
+      "elapsed_seconds": 0.0,
+      "log": "rust-format.log"
+    },
+    {
+      "name": "rust-clippy",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "clippy",
+        "--manifest-path",
+        "tools/catalogue/Cargo.toml",
+        "--locked",
+        "--all-features",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 127,
+      "status": "failed",
+      "elapsed_seconds": 0.0,
+      "log": "rust-clippy.log"
+    },
+    {
+      "name": "rust-test-debug",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--manifest-path",
+        "tools/catalogue/Cargo.toml",
+        "--locked",
+        "--all-features",
+        "--all-targets"
+      ],
+      "exit_code": 127,
+      "status": "failed",
+      "elapsed_seconds": 0.0,
+      "log": "rust-test-debug.log"
+    },
+    {
+      "name": "rust-test-release",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--manifest-path",
+        "tools/catalogue/Cargo.toml",
+        "--locked",
+        "--all-features",
+        "--all-targets",
+        "--release"
+      ],
+      "exit_code": 127,
+      "status": "failed",
+      "elapsed_seconds": 0.0,
+      "log": "rust-test-release.log"
+    },
+    {
+      "name": "rust-doctests",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--manifest-path",
+        "tools/catalogue/Cargo.toml",
+        "--locked",
+        "--all-features",
+        "--doc"
+      ],
+      "exit_code": 127,
+      "status": "failed",
+      "elapsed_seconds": 0.0,
+      "log": "rust-doctests.log"
+    },
+    {
+      "name": "rust-docs",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "doc",
+        "--manifest-path",
+        "tools/catalogue/Cargo.toml",
+        "--locked",
+        "--all-features",
+        "--no-deps"
+      ],
+      "exit_code": 127,
+      "status": "failed",
+      "elapsed_seconds": 0.0,
+      "log": "rust-docs.log"
+    },
+    {
+      "name": "sesame-rust-format",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "fmt",
+        "--manifest-path",
+        "tools/sesame-rs/Cargo.toml",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 127,
+      "status": "failed",
+      "elapsed_seconds": 0.0,
+      "log": "sesame-rust-format.log"
+    },
+    {
+      "name": "sesame-rust-clippy",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "clippy",
+        "--manifest-path",
+        "tools/sesame-rs/Cargo.toml",
+        "--locked",
+        "--workspace",
+        "--no-default-features",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 127,
+      "status": "failed",
+      "elapsed_seconds": 0.0,
+      "log": "sesame-rust-clippy.log"
+    },
+    {
+      "name": "sesame-rust-test-debug",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--manifest-path",
+        "tools/sesame-rs/Cargo.toml",
+        "--locked",
+        "--workspace",
+        "--no-default-features",
+        "--all-targets"
+      ],
+      "exit_code": 127,
+      "status": "failed",
+      "elapsed_seconds": 0.0,
+      "log": "sesame-rust-test-debug.log"
+    },
+    {
+      "name": "sesame-rust-test-release",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--manifest-path",
+        "tools/sesame-rs/Cargo.toml",
+        "--locked",
+        "--workspace",
+        "--no-default-features",
+        "--all-targets",
+        "--release"
+      ],
+      "exit_code": 127,
+      "status": "failed",
+      "elapsed_seconds": 0.0,
+      "log": "sesame-rust-test-release.log"
+    },
+    {
+      "name": "sesame-rust-doctests",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--manifest-path",
+        "tools/sesame-rs/Cargo.toml",
+        "--locked",
+        "--workspace",
+        "--no-default-features",
+        "--doc"
+      ],
+      "exit_code": 127,
+      "status": "failed",
+      "elapsed_seconds": 0.0,
+      "log": "sesame-rust-doctests.log"
+    },
+    {
+      "name": "sesame-rust-docs",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "doc",
+        "--manifest-path",
+        "tools/sesame-rs/Cargo.toml",
+        "--locked",
+        "--workspace",
+        "--no-default-features",
+        "--no-deps"
+      ],
+      "exit_code": 127,
+      "status": "failed",
+      "elapsed_seconds": 0.0,
+      "log": "sesame-rust-docs.log"
+    },
+    {
+      "name": "python-lint",
+      "command": [
+        "/workspace/scratch/457cdfe6c256/rare-venomics-molecular-repair/tools/hf-release/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.053,
+      "log": "python-lint.log"
+    },
+    {
+      "name": "python-format",
+      "command": [
+        "/workspace/scratch/457cdfe6c256/rare-venomics-molecular-repair/tools/hf-release/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.052,
+      "log": "python-format.log"
+    },
+    {
+      "name": "python-types",
+      "command": [
+        "/workspace/scratch/457cdfe6c256/rare-venomics-molecular-repair/tools/hf-release/.venv/bin/python",
+        "-m",
+        "pyright"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 5.326,
+      "log": "python-types.log"
+    },
+    {
+      "name": "harness-tests",
+      "command": [
+        "/workspace/scratch/457cdfe6c256/rare-venomics-molecular-repair/tools/hf-release/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-v"
+      ],
+      "exit_code": 1,
+      "status": "failed",
+      "elapsed_seconds": 28.054,
+      "log": "harness-tests.log"
+    },
+    {
+      "name": "publisher-tests",
+      "command": [
+        "/workspace/scratch/457cdfe6c256/rare-venomics-molecular-repair/tools/hf-release/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--append",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/hf-release/tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 3.471,
+      "log": "publisher-tests.log"
+    },
+    {
+      "name": "limma-consumer-contract",
+      "command": [
+        "/workspace/scratch/457cdfe6c256/rare-venomics-molecular-repair/tools/hf-release/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--append",
+        "scripts/qualify_limma.py",
+        "--output",
+        "/workspace/scratch/457cdfe6c256/rare-venomics-molecular-repair/artifacts/verification/molecular-before"
+      ],
+      "exit_code": 1,
+      "status": "failed",
+      "elapsed_seconds": 10.056,
+      "log": "limma-consumer-contract.log"
+    },
+    {
+      "name": "python-coverage",
+      "command": [
+        "/workspace/scratch/457cdfe6c256/rare-venomics-molecular-repair/tools/hf-release/.venv/bin/python",
+        "-m",
+        "coverage",
+        "xml",
+        "-o",
+        "/workspace/scratch/457cdfe6c256/rare-venomics-molecular-repair/artifacts/verification/molecular-before/python-coverage.xml"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.782,
+      "log": "python-coverage.log"
+    },
+    {
+      "name": "python-coverage-summary",
+      "command": [
+        "/workspace/scratch/457cdfe6c256/rare-venomics-molecular-repair/tools/hf-release/.venv/bin/python",
+        "-m",
+        "coverage",
+        "report"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.637,
+      "log": "python-coverage-summary.log"
+    },
+    {
+      "name": "rust-coverage",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "llvm-cov",
+        "--manifest-path",
+        "tools/catalogue/Cargo.toml",
+        "--locked",
+        "--all-features",
+        "--all-targets",
+        "--lcov",
+        "--output-path",
+        "/workspace/scratch/457cdfe6c256/rare-venomics-molecular-repair/artifacts/verification/molecular-before/rust-lcov.info"
+      ],
+      "exit_code": 127,
+      "status": "failed",
+      "elapsed_seconds": 0.001,
+      "log": "rust-coverage.log"
+    },
+    {
+      "name": "rust-advisories",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "audit",
+        "--file",
+        "tools/catalogue/Cargo.lock",
+        "--deny",
+        "warnings"
+      ],
+      "exit_code": 127,
+      "status": "failed",
+      "elapsed_seconds": 0.0,
+      "log": "rust-advisories.log"
+    },
+    {
+      "name": "rust-coverage-xml",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "llvm-cov",
+        "report",
+        "--manifest-path",
+        "tools/catalogue/Cargo.toml",
+        "--cobertura",
+        "--output-path",
+        "/workspace/scratch/457cdfe6c256/rare-venomics-molecular-repair/artifacts/verification/molecular-before/rust-coverage.xml"
+      ],
+      "exit_code": 127,
+      "status": "failed",
+      "elapsed_seconds": 0.0,
+      "log": "rust-coverage-xml.log"
+    },
+    {
+      "name": "sesame-rust-coverage",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "llvm-cov",
+        "--manifest-path",
+        "tools/sesame-rs/Cargo.toml",
+        "--locked",
+        "--workspace",
+        "--no-default-features",
+        "--all-targets",
+        "--lcov",
+        "--output-path",
+        "/workspace/scratch/457cdfe6c256/rare-venomics-molecular-repair/artifacts/verification/molecular-before/sesame-rust-lcov.info"
+      ],
+      "exit_code": 127,
+      "status": "failed",
+      "elapsed_seconds": 0.0,
+      "log": "sesame-rust-coverage.log"
+    },
+    {
+      "name": "sesame-rust-advisories",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "audit",
+        "--file",
+        "tools/sesame-rs/Cargo.lock",
+        "--deny",
+        "warnings"
+      ],
+      "exit_code": 127,
+      "status": "failed",
+      "elapsed_seconds": 0.0,
+      "log": "sesame-rust-advisories.log"
+    },
+    {
+      "name": "sesame-rust-coverage-xml",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "llvm-cov",
+        "report",
+        "--manifest-path",
+        "tools/sesame-rs/Cargo.toml",
+        "--cobertura",
+        "--output-path",
+        "/workspace/scratch/457cdfe6c256/rare-venomics-molecular-repair/artifacts/verification/molecular-before/sesame-rust-coverage.xml"
+      ],
+      "exit_code": 127,
+      "status": "failed",
+      "elapsed_seconds": 0.0,
+      "log": "sesame-rust-coverage-xml.log"
+    },
+    {
+      "name": "sesame-rust-dependency-inventory",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "metadata",
+        "--manifest-path",
+        "tools/sesame-rs/Cargo.toml",
+        "--locked",
+        "--no-default-features",
+        "--format-version",
+        "1"
+      ],
+      "exit_code": 127,
+      "status": "failed",
+      "elapsed_seconds": 0.0,
+      "log": "sesame-rust-dependency-inventory.log"
+    },
+    {
+      "name": "patch-coverage",
+      "command": [
+        "diff-cover",
+        "/workspace/scratch/457cdfe6c256/rare-venomics-molecular-repair/artifacts/verification/molecular-before/python-coverage.xml",
+        "/workspace/scratch/457cdfe6c256/rare-venomics-molecular-repair/artifacts/verification/molecular-before/rust-coverage.xml",
+        "/workspace/scratch/457cdfe6c256/rare-venomics-molecular-repair/artifacts/verification/molecular-before/sesame-rust-coverage.xml",
+        "--compare-branch",
+        "59e91ae207cdac478b3d2e77595c98a74f94fee2",
+        "--include-untracked",
+        "--branch-coverage",
+        "--fail-under",
+        "90"
+      ],
+      "exit_code": 1,
+      "status": "failed",
+      "elapsed_seconds": 0.117,
+      "log": "patch-coverage.log"
+    },
+    {
+      "name": "python-advisories",
+      "command": [
+        "/workspace/scratch/457cdfe6c256/rare-venomics-molecular-repair/tools/hf-release/.venv/bin/python",
+        "-m",
+        "pip_audit",
+        "--strict",
+        "--progress-spinner",
+        "off",
+        "--format",
+        "cyclonedx-json",
+        "--output",
+        "/workspace/scratch/457cdfe6c256/rare-venomics-molecular-repair/artifacts/verification/molecular-before/python-sbom.json"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 5.093,
+      "log": "python-advisories.log"
+    },
+    {
+      "name": "rust-dependency-inventory",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "metadata",
+        "--manifest-path",
+        "tools/catalogue/Cargo.toml",
+        "--locked",
+        "--format-version",
+        "1"
+      ],
+      "exit_code": 127,
+      "status": "failed",
+      "elapsed_seconds": 0.001,
+      "log": "rust-dependency-inventory.log"
+    },
+    {
+      "name": "source-secrets",
+      "command": [
+        "gitleaks",
+        "dir",
+        "/tmp/atlas-source-scan-r29p_nip/source",
+        "--no-banner",
+        "--redact=100",
+        "--config",
+        "/tmp/atlas-source-scan-r29p_nip/default.toml",
+        "--gitleaks-ignore-path",
+        "/tmp/atlas-source-scan-r29p_nip/empty-ignore",
+        "--ignore-gitleaks-allow"
+      ],
+      "exit_code": 127,
+      "status": "failed",
+      "elapsed_seconds": 0.001,
+      "log": "source-secrets.log"
+    },
+    {
+      "name": "complete-history",
+      "command": [
+        "/workspace/scratch/457cdfe6c256/rare-venomics-molecular-repair/tools/hf-release/.venv/bin/python",
+        "-c",
+        "import subprocess; assert subprocess.check_output(['git','rev-parse','--is-shallow-repository'],text=True).strip() == 'false'"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.02,
+      "log": "complete-history.log"
+    },
+    {
+      "name": "history-secrets",
+      "command": [
+        "/workspace/scratch/457cdfe6c256/rare-venomics-molecular-repair/tools/hf-release/.venv/bin/python",
+        "scripts/hooks.py",
+        "scan-history"
+      ],
+      "exit_code": 2,
+      "status": "failed",
+      "elapsed_seconds": 0.032,
+      "log": "history-secrets.log"
+    },
+    {
+      "name": "artifact-rust-lcov.info",
+      "status": "failed",
+      "exit_code": 1
+    },
+    {
+      "name": "artifact-rust-coverage.xml",
+      "status": "failed",
+      "exit_code": 1
+    },
+    {
+      "name": "artifact-sesame-rust-lcov.info",
+      "status": "failed",
+      "exit_code": 1
+    },
+    {
+      "name": "artifact-sesame-rust-coverage.xml",
+      "status": "failed",
+      "exit_code": 1
+    }
+  ],
+  "failed_checks": [
+    "rust-version",
+    "cargo-llvm-cov-version",
+    "cargo-audit-version",
+    "gitleaks-version",
+    "actionlint-version",
+    "workflow-lint",
+    "rust-format",
+    "rust-clippy",
+    "rust-test-debug",
+    "rust-test-release",
+    "rust-doctests",
+    "rust-docs",
+    "sesame-rust-format",
+    "sesame-rust-clippy",
+    "sesame-rust-test-debug",
+    "sesame-rust-test-release",
+    "sesame-rust-doctests",
+    "sesame-rust-docs",
+    "harness-tests",
+    "limma-consumer-contract",
+    "rust-coverage",
+    "rust-advisories",
+    "rust-coverage-xml",
+    "sesame-rust-coverage",
+    "sesame-rust-advisories",
+    "sesame-rust-coverage-xml",
+    "sesame-rust-dependency-inventory",
+    "patch-coverage",
+    "rust-dependency-inventory",
+    "source-secrets",
+    "history-secrets",
+    "artifact-rust-lcov.info",
+    "artifact-rust-coverage.xml",
+    "artifact-sesame-rust-lcov.info",
+    "artifact-sesame-rust-coverage.xml"
+  ],
+  "elapsed_seconds": 54.375,
+  "completed_at": "2026-12-13T03:31:21.984225+00:00"
+}
