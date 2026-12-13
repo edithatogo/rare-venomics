@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "scope": "Closed-form AR(1) Kost-McDermott Brown calibration; no clinical hypothesis test",
+  "scenarios": [
+    {
+      "probe_count": 3,
+      "ar1_rho": 0.0,
+      "expected_stat": 6.0,
+      "var_independent": 12.0,
+      "var_brown": 12.0,
+      "variance_inflation_ratio": 1.0,
+      "brown_scale_c": 1.0,
+      "brown_effective_df": 6.0
+    },
+    {
+      "probe_count": 3,
+      "ar1_rho": 0.3,
+      "expected_stat": 6.0,
+      "var_independent": 12.0,
+      "var_brown": 16.772997,
+      "variance_inflation_ratio": 1.39775,
+      "brown_scale_c": 1.39775,
+      "brown_effective_df": 4.292614
+    },
+    {
+      "probe_count": 3,
+      "ar1_rho": 0.6,
+      "expected_stat": 6.0,
+      "var_independent": 12.0,
+      "var_brown": 23.412839,
+      "variance_inflation_ratio": 1.95107,
+      "brown_scale_c": 1.95107,
+      "brown_effective_df": 3.075236
+    },
+    {
+      "probe_count": 3,
+      "ar1_rho": 0.85,
+      "expected_stat": 6.0,
+      "var_independent": 12.0,
+      "var_brown": 30.689075,
+      "variance_inflation_ratio": 2.557423,
+      "brown_scale_c": 2.557423,
+      "brown_effective_df": 2.346112
+    },
+    {
+      "probe_count": 5,
+      "ar1_rho": 0.0,
+      "expected_stat": 10.0,
+      "var_independent": 20.0,
+      "var_brown": 20.0,
+      "variance_inflation_ratio": 1.0,
+      "brown_scale_c": 1.0,
+      "brown_effective_df": 10.0
+    },
+    {
+      "probe_count": 5,
+      "ar1_rho": 0.3,
+      "expected_stat": 10.0,
+      "var_independent": 20.0,
+      "var_brown": 30.552306,
+      "variance_inflation_ratio": 1.527615,
+      "brown_scale_c": 1.527615,
+      "brown_effective_df": 6.546151
+    },
+    {
+      "probe_count": 5,
+      "ar1_rho": 0.6,
+      "expected_stat": 10.0,
+      "var_independent": 20.0,
+      "var_brown": 49.184151,
+      "variance_inflation_ratio": 2.459208,
+      "brown_scale_c": 2.459208,
+      "brown_effective_df": 4.066351
+    },
+    {
+      "probe_count": 5,
+      "ar1_rho": 0.85,
+      "expected_stat": 10.0,
+      "var_independent": 20.0,
+      "var_brown": 75.76771,
+      "variance_inflation_ratio": 3.788385,
+      "brown_scale_c": 3.788385,
+      "brown_effective_df": 2.639647
+    },
+    {
+      "probe_count": 10,
+      "ar1_rho": 0.0,
+      "expected_stat": 20.0,
+      "var_independent": 40.0,
+      "var_brown": 40.0,
+      "variance_inflation_ratio": 1.0,
+      "brown_scale_c": 1.0,
+      "brown_effective_df": 20.0
+    },
+    {
+      "probe_count": 10,
+      "ar1_rho": 0.3,
+      "expected_stat": 20.0,
+      "var_independent": 40.0,
+      "var_brown": 65.236596,
+      "variance_inflation_ratio": 1.630915,
+      "brown_scale_c": 1.630915,
+      "brown_effective_df": 12.263056
+    },
+    {
+      "probe_count": 10,
+      "ar1_rho": 0.6,
+      "expected_stat": 20.0,
+      "var_independent": 40.0,
+      "var_brown": 120.434774,
+      "variance_inflation_ratio": 3.010869,
+      "brown_scale_c": 3.010869,
+      "brown_effective_df": 6.6426
+    },
+    {
+      "probe_count": 10,
+      "ar1_rho": 0.85,
+      "expected_stat": 20.0,
+      "var_independent": 40.0,
+      "var_brown": 236.608882,
+      "variance_inflation_ratio": 5.915222,
+      "brown_scale_c": 5.915222,
+      "brown_effective_df": 3.381107
+    }
+  ]
+}
