@@ -1,0 +1,26 @@
+{
+  "schema": "v01-clinical-source-profile-integration-v1",
+  "at_utc": "2026-12-13T12:53:34.552022+00:00",
+  "bindings": {
+    "source_sha256": "df52a028be50de80035cfceda427716b56c0ffaaeb4caa65606a77b44af7f61d",
+    "prior_source_care_ledger_sha256": "1e7e6ab74524dd171cbed891f4931abe65378518934b8d8251b76335ca342aef",
+    "prior_sweating_index_sha256": "2ea49def85a4f06c78dd583e484442eb77eaa0551dbce37db8d10b31b5e3ea25",
+    "prior_sweating_mapping_v3_sha256": "7ea6816a46f69826ee44d5631f8e5859896f279d35c929f9eebbd4ee3e780d16",
+    "final_literal_reference_sha256": "eafecc20c889c0e09c25c9328689ada981b109ae4635732c7c701f507e151a4f",
+    "assembler_sha256": "61c44ae69073858cd356d7cd268adab073afef1d19d5eb837c77f11bf9fba332"
+  },
+  "profiles": 1013,
+  "source_fields_per_profile": 51,
+  "selected_fields_with_literal_annotations": 17,
+  "all_source_key_sets_equal": true,
+  "all_prior_care_source_values_exactly_equal": true,
+  "prior_care_ledger_preserved": true,
+  "old_sweating_documents_preserved": 861,
+  "source_records_with_prior_sweating_documents": 744,
+  "source_records_without_prior_sweating_documents": 269,
+  "old_report_associations_preserved": 840,
+  "profile_sha256": "857a37489931122a02e01cf6ddade2c66314b0c50be4a60a242ad8cc6320dc7a",
+  "occurrence_context_reviewed": false,
+  "new_patient_or_event_identifiers_assigned": 0,
+  "native_workbook_or_unreleased_row_crosswalk_required_for_this_received_source_audit": false
+}

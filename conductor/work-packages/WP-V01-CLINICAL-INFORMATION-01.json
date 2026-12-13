@@ -1,0 +1,86 @@
+{
+  "id": "WP-V01-CLINICAL-INFORMATION-01",
+  "objective": "Complete the source-grounded Irukandji clinical guide, all 51-field semantic codebook and reviewed 17-field literal inventory across 1,013 received sting source rows, preserving prior care/report and frozen sweating work.",
+  "status": "review",
+  "milestones": [
+    "V01.clinical_source_qc",
+    "V01.extraction_method",
+    "V01.results"
+  ],
+  "integrator": "root",
+  "branch": "science/irukandji-clinical-information-20261213",
+  "pull_request": null,
+  "acceptance": [
+    "Primary clinical evidence matrix with diagnostic, species, measured-subset and overlapping-report limits; no novel clinical phenomenon or causal treatment claim.",
+    "All17selected fields and757exact nonblank field/value units reviewed by two actual separate agent sessions, preserving initial decisions, disagreements and source-bound final adjudication.",
+    "All51field definitions and source aliases documented;1013record denominator and61specimen/7salp exclusions retained. Cell-context compression never establishes occurrence-level patient truth.",
+    "No new heldout evaluation claim: post-exposure descriptive inventory; previous N1/N2 and results immutable; full source/report/care ledger retained separately.",
+    "Pinned source/input/decision hashes, exact Unicode spans, typed assertions and public aggregate privacy validated with meaningful invented tests and independent review.",
+    "Current-base installed native-hook replay, protected hosted gates, changed-blob readback and receiving-main verification; approved aggregates through existing trusted HF publisher only."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/policy/current.md",
+    "conductor/workflow.md",
+    "conductor/capability-crosswalk.md",
+    "conductor/tracks/v01-toxinology/index.md",
+    "research/analyses/irukandji-clinical-information-2026-12-13/protocol.json",
+    "research/analyses/irukandji-clinical-information-2026-12-13/clinical-evidence-matrix.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "scripts/v01_clinical_inventory.py",
+        "scripts/tests/test_v01_clinical_inventory.py",
+        "research/analyses/irukandji-clinical-information-2026-12-13/",
+        "research/releases/2026-12-13-irukandji-clinical-information/",
+        "research/experiments/pipeline.json",
+        "conductor/index.md",
+        "conductor/tracks/v01-toxinology/index.md",
+        "conductor/work-packages/WP-V01-CLINICAL-INFORMATION-01.json",
+        "conductor/work-packages/WP-NUMERICAL-SYNC-01.json",
+        ".github/health-immutable-markdown.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "acceptance",
+      "path": "research/analyses/irukandji-clinical-information-2026-12-13/protocol-review.json",
+      "sha256": "21f4323bece81e9ae05f51bd9af5d6a63534e526937cf0d8da1c6d78b336b0e7"
+    },
+    {
+      "kind": "execution",
+      "path": "research/analyses/irukandji-clinical-information-2026-12-13/audit-freeze.json",
+      "sha256": "918ed1a31992b0f63fe7510a2b9c533e21732f014d6dbff753fa10220867df0f"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/analyses/irukandji-clinical-information-2026-12-13/adjudication-review-accepted.json",
+      "sha256": "4b59d2e3a30a3492398f402c7bcea598adcbc818fa376b96db13bfafb5c614a0"
+    },
+    {
+      "kind": "execution",
+      "path": "research/analyses/irukandji-clinical-information-2026-12-13/integration-receipt.json",
+      "sha256": "8e2f57c55052fb870283859ead1858dbdbe9889c52c20f8a3e51f9b1bb462d38"
+    },
+    {
+      "kind": "execution",
+      "path": "research/analyses/irukandji-clinical-information-2026-12-13/local-validation.json",
+      "sha256": "4d75c6d2f5868d03e11ef775f024eee35760adc9cda9662d5c29ac9ade95b57e"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/analyses/irukandji-clinical-information-2026-12-13/release-review.json",
+      "sha256": "8b3e36e229dd18003f9de6675fc0357fb44845983889dd634a73277e9c0c8480"
+    }
+  ],
+  "exclusions": [
+    "No public narratives, source row keys, individual labels, detailed mappings or full clinical source files.",
+    "No first actual reporter/firstcare/person identity inferred; no reopening completed issue30 or source-specific missing-original requirement as universal blocker.",
+    "No independent clinician validation, provider-authenticated model independence, prevalence/incidence/transportability estimate, clinical deployment or clinician workload claim.",
+    "No existing scientific milestone status, model runtime, new publisher/consumer, paidcompute or third-party contact.",
+    "Earlier accepted original source reviews, mappings, protocols, prediction outputs and results remain unchanged."
+  ]
+}

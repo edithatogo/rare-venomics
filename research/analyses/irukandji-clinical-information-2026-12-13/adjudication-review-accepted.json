@@ -1,0 +1,84 @@
+{
+  "schema": "independent-clinical-final-reference-acceptance-v2",
+  "at_utc": "2026-12-13T12:55:43.914224+00:00",
+  "reviewer_session": "/root/irukandji_method_review",
+  "decision": "accepted_with_explicit_scope_and_limitations",
+  "public_safe": true,
+  "bindings_sha256": {
+    "protocol": "a8871d85bd6d116cc1ae2aaac439a3c1b718c698a17200f6db9cc0d1524f1c04",
+    "packet": "0ae2c9c2d266867b34c0e6984e295588585f26eea14ed0919ba8d3a491a68a6c",
+    "occurrences": "83523352ecb0b04dd702a968a806ff9c1b1e71c876eda70e21f315f84fc76504",
+    "firstpass_a": "138e06b5da0875fb94304a41c3260e8ded9706d905c435d2e51153125f462aae",
+    "firstpass_b": "9191b20bd1504107876e7d614a92b8890924fb5c99480fd164c6d0d085f4b46f",
+    "original_root_reference_v1": "423c778c31df1fa4d8d94c0a994cab1868b6a2030b4330c11dd0c1a678cc3d39",
+    "accepted_final_reference_v2": "eafecc20c889c0e09c25c9328689ada981b109ae4635732c7c701f507e151a4f",
+    "preserved_amendments": "19210011135c1d93a3dc4334d1e07222e5af0ba3a8d37af82164587cc6f60b39",
+    "accepted_inventory_helper": "9f62f0feee975e3d38f5916266ab74c8ca849009e670e0b65aa6f058d31dcfaa",
+    "final_assembler": "61c44ae69073858cd356d7cd268adab073afef1d19d5eb837c77f11bf9fba332",
+    "final_private_profiles": "857a37489931122a02e01cf6ddade2c66314b0c50be4a60a242ad8cc6320dc7a",
+    "public_reviewed_summary": "d85410dd69292f32bd70d9d499be462780de4ca9eaf147ea4418bdef6ddbbf52",
+    "public_annotation_summary": "a0ec887c05c01b42d627f780c1b7e8f19fcc8de5f9a348c57a0274b530535866",
+    "public_integration_receipt": "8e2f57c55052fb870283859ead1858dbdbe9889c52c20f8a3e51f9b1bb462d38",
+    "independent_private_semantic_review_v1": "32ada5747a73191ecc28ee9d98d1e3073a9a8059e6df7091a003a89d3b8a624f",
+    "independent_v2_integration_report": "0219654ddfa40e18d33425f83928a6eacfa672cba10985160b746f555ec72708",
+    "public_results_disclosure_review": "4d2470ed814babc0f331487a8aa5ebef0290596d7dd841efb70d17ca6694d201"
+  },
+  "semantic_review": {
+    "inventory_units": 757,
+    "distinct_source_units_independently_inspected": 250,
+    "all_treatment_units": 75,
+    "all_syndrome_taxon_specimen_units": 78,
+    "all_protective_equipment_units": 51,
+    "all_negated_facts_inspected": true,
+    "all_explicit_subject_acute_future_hypothetical_units_inspected": true,
+    "dedicated_field_nonclinical_and_all_unknown_unresolvable_units_inspected": true,
+    "full_independent_reannotation_claimed": false
+  },
+  "corrections_received": {
+    "distinct_units_amended": 4,
+    "semantic_facts_amended": 5,
+    "all_other_reference_decisions_unchanged": true,
+    "prior_reference_and_explicit_before_after_amendments_preserved": true,
+    "categories": [
+      "Unsupported event-time anchor removed while preserving prior equipment use and removal.",
+      "Nonspecific clothing retained without an asserted protective classification.",
+      "Ambiguous organism shorthand separated from clinical syndrome wording.",
+      "Unqualified anatomical mention retained without confirmed sting-site inference."
+    ],
+    "assembler_verified_buffers_consumed": true
+  },
+  "independent_mechanical_receiving": {
+    "passed": 19,
+    "total": 19,
+    "selected_records": 1013,
+    "original_fields_per_record": 51,
+    "newly_annotated_fields": 17,
+    "selected_source_cells": 17221,
+    "all_final_fact_evidence_spans_checked": 983,
+    "all_domain_union_and_comment_difference_sets_recomputed": 22,
+    "prior_documents_preserved": 861,
+    "prior_report_associations_preserved": 840,
+    "no_new_person_event_ids": true,
+    "occurrence_context_reviewed": false,
+    "source_values_and_prior_care_objects_exactly_preserved": true,
+    "final_adjudicated_or_confirmed_unique_units": 566
+  },
+  "public_review": {
+    "current_package_files_inspected": 23,
+    "long_source_literals_compared": 475,
+    "verbatim_long_source_value_matches": 0,
+    "per_unit_identifier_matches": 0,
+    "relative_inline_markdown_links_resolve": true,
+    "published_candidate_aggregate_files_equal_received_v2": true,
+    "readme_interpretation_accepted": true,
+    "earlier_primary_source_matrix_codebook_review": "public-package-review-accepted.json",
+    "no_private_reference_or_source_profiles_authorized_for_publication": true
+  },
+  "bounded_residual_limits": [
+    "Targeted independent semantic review of 250 units supplements two complete first passes and root source adjudication; it is not a third complete annotation pass.",
+    "All labels describe literal source documentation. Occurrence context, confirmed patients or species, unique event/person denominators, first actual reporter and first actual care are not established by these labels.",
+    "The audit is descriptive after prior source exposure, with one conservative dependence block. No fresh heldout evaluation, confidence interval, prevalence or treatment effect is inferred.",
+    "Review sessions share a model family. Human clinical validation, provider-authenticated independence, per-unit time and clinician effort savings are not claimed.",
+    "This acceptance covers the listed source/reference/aggregate bytes. Protected integration, exact public manifest qualification and immutable HF publication read-back remain repository receiving requirements."
+  ]
+}

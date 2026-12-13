@@ -1,0 +1,25 @@
+{
+  "schema": "v01-clinical-information-audit-freeze-v1",
+  "status": "frozen_before_new_annotation",
+  "at_utc": "2026-12-13T12:14:17.034874+00:00",
+  "protocol_sha256": "a8871d85bd6d116cc1ae2aaac439a3c1b718c698a17200f6db9cc0d1524f1c04",
+  "method_review_sha256": "21f4323bece81e9ae05f51bd9af5d6a63534e526937cf0d8da1c6d78b336b0e7",
+  "inputs": {
+    "packet.json": "0ae2c9c2d266867b34c0e6984e295588585f26eea14ed0919ba8d3a491a68a6c",
+    "occurrences.json": "83523352ecb0b04dd702a968a806ff9c1b1e71c876eda70e21f315f84fc76504",
+    "coverage.json": "2b649a32d292ff7d124c961caf5b6f8a9dd07d2181b1776e7d8f54073dc809ec"
+  },
+  "preparation_code_sha256": "7771b6f04153f9922c14bf2684cf239f6f6e5039eb95899718daff2591b3fe9f",
+  "design": "post-exposure finite-source cell-literal audit, not prospective heldout clinical evaluation",
+  "prior_freezes_unchanged": true,
+  "preparation_attempts": [
+    {
+      "status": "failed_no_files_written",
+      "reason": "Existing private output guard rejected workspace parent Git boundary; used separate approved private /mnt/data directory with unchanged guard."
+    },
+    {
+      "status": "prepared",
+      "units": 757
+    }
+  ]
+}

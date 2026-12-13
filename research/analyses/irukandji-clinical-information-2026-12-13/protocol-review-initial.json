@@ -1,0 +1,34 @@
+{
+  "schema": "v01-clinical-inventory-protocol-method-review-v1",
+  "created_at_utc": "2026-12-13T12:13:03.016923+00:00",
+  "reviewer": "/root/irukandji_method_review",
+  "review_kind": "agent_static_protocol_review",
+  "protocol_path": "/workspace/scratch/457cdfe6c256/clinical-evidence-20261213/clinical-inventory-protocol-v1.json",
+  "protocol_sha256": "5906617af10cebe79d7ca452390f8ef7aad15ba63534233ba771ee6ad7b3ea1b",
+  "decision": "revise_two_contract_points_before_acceptance",
+  "supports_design": [
+    "Post-exposure finite-source descriptive audit, not a new heldout performance evaluation.",
+    "All757declared exact field/value units and all1013selected source rows remain in denominators.",
+    "Multiple domain/polarity/scope facts allowed per literal.",
+    "No numeric normalization or invented units; no direct confirmation from field names/species labels.",
+    "All earlier frozen sweating artifacts remain unchanged.",
+    "Source documentation, same-model-family reference and observed effort limitations explicit."
+  ],
+  "required_changes": [
+    {
+      "id": "P1",
+      "requirement": "Literal compression must not silently duplicate contextual semantic judgments across occurrence rows.",
+      "change": "Declare scope labels based on the cell text only; occurrence-level context remains unreviewed/unknown unless separately inspected. Project labels as source-literal annotations, preserving the previous source_grain and report/care scopes. Alternatively provide explicit occurrence-specific overrides tied to reviewed full context.",
+      "reason": "Two records may share the same cell literal but have different group-report/subject/temporal context elsewhere. Equality of field/value is not equality of clinical assertions."
+    },
+    {
+      "id": "P2",
+      "requirement": "Decision schema must represent evidence positions promised by the rules.",
+      "change": "Add explicit start/end offsets or a list of evidence_occurrences; repeated substrings must be selected by the reviewer or a full-cell evidence span used. A validator may enumerate quote occurrences for review but must not select the first occurrence as the adjudicated support.",
+      "reason": "Same literal can occur in opposing, hypothetical, historical or other-subject sentences; substring containment alone cannot resolve the intended supporting occurrence."
+    }
+  ],
+  "additional_required_semantic_clarification": "Explicitly preserve historical, future, hypothetical and other-subject descriptions. A source-literal affirmed label is not a current patient finding. This can be captured by literal context/note if the inventory intentionally avoids a new temporal grammar.",
+  "no_runtime_validation_performed": true,
+  "private_narrative_not_reproduced": true
+}

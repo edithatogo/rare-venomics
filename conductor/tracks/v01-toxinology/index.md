@@ -121,3 +121,24 @@ workbook properties, optional model weights or a public release are not
 universal prerequisites for a defensible source-documentation comparison.
 Applicable N0/N1, clinical/source QC and evaluation remain required. This
 technical package does not close the parent issue or admit clinical findings.
+
+## Clinical information completion, 13 December 2026
+
+The [clinical information package][clinical-information] adds a primary-source
+evidence matrix, the full 51-field semantic codebook and two actual agent
+reviews of all 757 distinct values in 17 clinical/narrative fields. Private
+source-row profiles preserve all 1,013 original sting records and their prior
+source-care/report relationships; occurrence-specific clinical context is not
+newly adjudicated by identical-text reuse.
+
+The package retains first-pass disagreement, source-bound adjudication,
+unknowns and documented exclusions. It is a descriptive audit after prior
+source exposure. The earlier frozen sweating comparison and completed issue
+#30 source-care audit remain unchanged. Original workbook properties, complete
+notification/encounter histories and an event/person crosswalk remain separate
+source gaps; they do not prevent completion of this received-source resource.
+Protected integration and public-only publication are recorded in the work
+package and receiving PR. No parent scientific milestone is promoted by a
+documentation inventory.
+
+[clinical-information]: ../../../research/analyses/irukandji-clinical-information-2026-12-13/README.md
