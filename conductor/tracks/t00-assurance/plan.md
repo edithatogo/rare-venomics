@@ -26,11 +26,13 @@ Canonical repository ID 1467227964, central data-pipeline/high_risk
 classification, real Codecov OIDC upload and advisory FAIR opt-in are received
 through central PR #392; they are no longer unresolved. PR #207 is received at
 6074b9fb3fa28931b7521069782aab98ae49dde1 with four successful app-bound
-candidate checks and successful receiving-main Strict. The last retained
-ruleset observation enforces current-base PR checks with no bypass and zero
-required human approvals, but review-thread resolution is false. Owner
-recovery procedure is documented; account MFA, effective collaborator grants
-and recovery readiness are unobserved. A07 owns post-removal continuity and
+candidate checks and successful receiving-main Strict. The 13 December
+[GitHub readback](../../../research/qualification/assurance-continuity-2026-12-11/main-policy-2026-12-13.json)
+confirms required review-thread resolution, four app-bound current-base
+checks, no bypass actors and zero required approvals. The owner is the only
+listed collaborator (admin); no invitations are pending. The recovery
+procedure is documented, but account MFA and recovery readiness have not
+been verified. A07 owns post-removal continuity and
 central registry reconciliation. This package needs its own exact-current-base
 hook, checks and receiving evidence.
 
@@ -170,9 +172,10 @@ receiving reconciliation. This is a failed baseline, not a current-source
 pass. Actual hosted installed-hook execution must qualify the integrated
 candidate. Predecessor checks do not satisfy that fresh boundary.
 
-Account MFA, effective collaborator grants, recovery readiness and applicable
-external release controls remain unobserved. The last ruleset observation has
-review-thread resolution disabled; no setting change is inferred. The dated
+The 11 December snapshot lacked collaborator evidence and recorded disabled
+thread resolution. The A01 readback above supersedes those observations.
+Account MFA, recovery readiness and applicable external release controls
+remain unverified. The dated
 Hub observations of seven unscanned, 19 queued and two unknown paths remain
 coverage gaps. Optional alint, BioCroissant and external certification limits
 are preserved. No new publisher, scheduler, allocator, token, paid service,
