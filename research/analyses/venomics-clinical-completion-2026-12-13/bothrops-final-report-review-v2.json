@@ -1,0 +1,94 @@
+{
+  "schema": "bothrops-final-report-review-v2",
+  "status": "accepted",
+  "reviewed_at_utc": "2026-12-13T00:07:03.708482+00:00",
+  "reviewer": "independent scientific/numerical subagent",
+  "scope": [
+    "Bothrops numerical reporting against accepted 52/65/52/728 reconstruction",
+    "Bothrops source selection, complication coding and original-study novelty limits",
+    "Larger morphology-study access, denominator discrepancy and possible overlap",
+    "Other venom/host-response candidate boundaries",
+    "Bothrops source attribution and unsent request wording"
+  ],
+  "scope_exclusions": [
+    "V01/eAtlas-only scientific and literature claims",
+    "Independent revalidation of eAtlas source-notice rights wording",
+    "External contact authorization or sending"
+  ],
+  "prior_review": {
+    "path": "/mnt/data/rare-venomics-bothrops-review-20261213/final-report-review.json",
+    "sha256": "fb11dd3022f69b310bed5bb683adbcbdf5befc22bb5523785825094e0341864a",
+    "preserved": true
+  },
+  "bound_files": [
+    {
+      "path": "research/analyses/venomics-clinical-completion-2026-12-13/bothrops-extension.md",
+      "sha256": "15874044a7c93b3942cd777c857c45268f13b7c34e717033674d13683833be15"
+    },
+    {
+      "path": "research/analyses/venomics-clinical-completion-2026-12-13/novelty-and-expansion.md",
+      "sha256": "a8177d9d31f6b36b1a63984b5ac75fee2e3595f9412936d8dbc24b3b6a94f451"
+    },
+    {
+      "path": "research/analyses/venomics-clinical-completion-2026-12-13/data-request-draft.md",
+      "sha256": "b9050de4e6f1c30ccb748e5d39cd9723d1ad8f6ec1be70b5b2b909fedd48f18c"
+    },
+    {
+      "path": "research/analyses/venomics-clinical-completion-2026-12-13/source-notice.md",
+      "sha256": "54d4d9bf4ee9d79630c59850620b3bc53589944c5b57f387afa352e494c635c2"
+    }
+  ],
+  "supporting_artifacts": [
+    {
+      "path": "research/analyses/venomics-clinical-completion-2026-12-13/bothrops-results.json",
+      "sha256": "c7cf35a61443ace90af25d174cca759fb3ba10663eb805636c70caeb9a48e6af"
+    },
+    {
+      "path": "research/analyses/venomics-clinical-completion-2026-12-13/bothrops-result-review.json",
+      "sha256": "f41e637e9b54fee61c90232e1eaeb02ce27a249ba59dc582f342a7f2b21eca0d"
+    },
+    {
+      "path": "research/analyses/venomics-clinical-completion-2026-12-13/bothrops-n1.json",
+      "sha256": "2f267b659f27adaf27f8dbb9a8415cf4fd50f84efcd233e77a2e602882155f44"
+    },
+    {
+      "path": "research/analyses/venomics-clinical-completion-2026-12-13/bothrops-complete-family.csv",
+      "sha256": "973d76fb49d2b38120cc52f842a7a2338cf6d44c544a21533a25384813f15bd6"
+    }
+  ],
+  "checks": {
+    "52_test_results_and_effects": "matched",
+    "65_test_sensitivity": "matched",
+    "52_alternate_effects": "matched",
+    "728_omission_effects_and_47_events_in19comparisons": "matched",
+    "10_representation_reversals": "matched",
+    "csv_projection_numeric_fields": 520,
+    "csv_projection": "all matched accepted results",
+    "biological_pairs": 14,
+    "additional_biological_pairs_admitted": 0,
+    "original_complication_coding_claim": "appropriately qualified",
+    "biological_novelty": "not claimed",
+    "possible_overlap": "inference explicitly qualified",
+    "indexed_primary_text_vs_failed_pdf_acquisition": "appropriately distinguished",
+    "source_direct_identifiers_in_reports": "none observed",
+    "author_contacts": "draft explicitly unsent"
+  },
+  "resolved_findings": [
+    {
+      "id": "R1",
+      "status": "resolved",
+      "readback": "The unsent request explicitly describes an explicitly specified secondary reanalysis of the fourteen publicly reported linked pairs, not reproduction of the authors original analysis."
+    },
+    {
+      "id": "R2",
+      "status": "resolved",
+      "readback": "The report now identifies the source-selected fourteen pairs from thirty-two patients who brought the culprit snake to hospital, retaining the sixteen late-presentation and two dry-bite exclusions."
+    }
+  ],
+  "open_findings": [],
+  "n1_specification_implementation_and_tests_unchanged": true,
+  "numerical_rerun": false,
+  "new_searches": 0,
+  "production_edits": false,
+  "acceptance_boundary": "Exact-file scientific reporting review for the Bothrops scope; unrelated V01 claims and receiving/publication gates retain their separate reviews."
+}

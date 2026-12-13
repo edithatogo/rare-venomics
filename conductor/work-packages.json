@@ -2411,14 +2411,14 @@
         },
         {
           "kind": "acceptance",
-          "path": "research/qualification/v01-agent-review-2026-12-13/pr227-main-receiving.json",
-          "sha256": "263d761c8630c3f442cb71940d2963cba81911b689be0705aa657b2c0a535e00",
+          "path": "research/analyses/venomics-clinical-completion-2026-12-13/pr227-main-receiving.json",
+          "sha256": "286999182eabd63cc4dc63eaf5ba36e49130a646a26040139ba7820f2ede700e",
           "source_sha": "93968810f7ba54158b5261b5a3d385f1ebc7da0c"
         },
         {
           "kind": "receiving",
-          "path": "research/qualification/v01-agent-review-2026-12-13/pr227-main-receiving.json",
-          "sha256": "263d761c8630c3f442cb71940d2963cba81911b689be0705aa657b2c0a535e00",
+          "path": "research/analyses/venomics-clinical-completion-2026-12-13/pr227-main-receiving.json",
+          "sha256": "286999182eabd63cc4dc63eaf5ba36e49130a646a26040139ba7820f2ede700e",
           "source_sha": "93968810f7ba54158b5261b5a3d385f1ebc7da0c"
         }
       ],
@@ -2428,7 +2428,111 @@
         "No independent clinical accuracy, human-workload savings, reviewer expertise or actual provenance proof inferred from model agreement or hash syntax.",
         "No dependency milestone/status/edge changes, numerical changes, publisher changes, new runtime dependencies or relabelling of received v1 histories.",
         "Issue30 remains open until actual source/review/evaluation evidence and broader source/care dispositions, including legitimate negative or stop outcomes.",
-        "Received PR227 on main at 93968810f7ba54158b5261b5a3d385f1ebc7da0c (tree c77bc660e6dc0f9aa1853a60c5ab6b7a6f4a14ae, 2026-12-12T23:15:02Z) with passing main workflows (Strict CI 49039017213, assurance 49039017576, publisher 49039017132, Scorecard 49039017204 and FAIR 49039017152; 16 success, 3 expected skips); see research/qualification/v01-agent-review-2026-12-13/pr227-main-receiving.json. Release engineering path reservations while retaining issue #30 clinical holds."
+        "Received PR227 on9396881 with all44 strict checks and19 completed contexts (16success,3expectedskip). Release reservations; actual approved private execution is the successor WP-VENOM-CLINICAL-COMPLETION-01."
+      ]
+    },
+    {
+      "id": "WP-VENOM-CLINICAL-COMPLETION-01",
+      "objective": "Complete owner-requested eAtlas source/report/care review, actual agent annotation and frozen deterministic documentation comparison; execute separately frozen full14-pair Bothrops extension and resolve larger-cohort feasibility. One integration boundary with separate immutable scientific protocols.",
+      "status": "active",
+      "milestones": [
+        "V01.clinical_source_qc",
+        "V01.extraction_method",
+        "V01.n1_admission",
+        "V01.results",
+        "V02.results"
+      ],
+      "integrator": "root",
+      "branch": "science/irukandji-completion-bothrops-20261213",
+      "pull_request": 228,
+      "acceptance": [
+        "All1013 source-classified sting records reviewed for cited reporting origin, first-care uncertainty, explicit care edges, outcomes and report/possible-overlap relationships; no invented patient identities.",
+        "Two isolated actual agent firstpasses and adjudication preserved for every861 selected documentation unit; exact source/label/provenance hashes and omissions retained privately.",
+        "Prospective source/group/rule/metric/reference/code freeze before real extraction; structured and fixed lexical comparisons plus complete semantic assertion audit and no-text denominators.",
+        "Separate frozen52-comparison Bothrops extension with complete Holm52,combinedHolm65,52alternate and728omission effects independently reconstructed; no extra biological pairs invented.",
+        "Dated prior-art and explicit broader issue30 dispositions, including source-limited unknowns and optional model work remaining separate.",
+        "Reviewed public aggregates only; actual current-base installed-hook replay, all hosted checks, remote blob readback and receiving-main verification before completion."
+      ],
+      "context": [
+        "AGENTS.md",
+        "conductor/policy/current.md",
+        "conductor/workflow.md",
+        "conductor/tracks/v01-toxinology/spec.md",
+        "conductor/tracks/v02-comparative-venomics/spec.md",
+        "research/analyses/venomics-clinical-completion-2026-12-13/clinical-specification.json",
+        "research/analyses/venomics-clinical-completion-2026-12-13/bothrops-specification.json"
+      ],
+      "writers": [
+        {
+          "owner": "root",
+          "paths": [
+            "conductor/work-packages.json",
+            "conductor/dependencies.json",
+            "conductor/tracks.md",
+            "conductor/tracks/v01-toxinology/",
+            "conductor/tracks/v02-comparative-venomics/",
+            "scripts/clinical_annotation_intake.py",
+            "scripts/v01_documentation_comparison.py",
+            "scripts/venomics_bothrops_extension.py",
+            "scripts/tests/test_v01_documentation_comparison.py",
+            "scripts/tests/test_venomics_bothrops_extension.py",
+            "research/analyses/venomics-clinical-completion-2026-12-13/",
+            ".github/health-immutable-markdown.json"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "execution",
+          "path": "research/analyses/venomics-clinical-completion-2026-12-13/pr227-main-receiving.json",
+          "sha256": "286999182eabd63cc4dc63eaf5ba36e49130a646a26040139ba7820f2ede700e"
+        },
+        {
+          "kind": "acceptance",
+          "path": "research/analyses/venomics-clinical-completion-2026-12-13/clinical-n1.json",
+          "sha256": "d361e0de86232e586b7c782588dbfec1be10d1d9472427db20cecd9a9eb50719"
+        },
+        {
+          "kind": "execution",
+          "path": "research/analyses/venomics-clinical-completion-2026-12-13/clinical-results.json",
+          "sha256": "bba8bd2436ed767acd6060f62e14aa524ab62f443897505518f42e5c2aa84745"
+        },
+        {
+          "kind": "acceptance",
+          "path": "research/analyses/venomics-clinical-completion-2026-12-13/clinical-result-review.json",
+          "sha256": "38de8f90ec9185923a27b3b477f85daddfb00e11abfb44260e64648b4e068fb9"
+        },
+        {
+          "kind": "acceptance",
+          "path": "research/analyses/venomics-clinical-completion-2026-12-13/source-care-review.json",
+          "sha256": "ca7e906087b3374df078de6f7627c0198783e09c4dbfa32e60693f3c12319e94"
+        },
+        {
+          "kind": "acceptance",
+          "path": "research/analyses/venomics-clinical-completion-2026-12-13/bothrops-n1.json",
+          "sha256": "2f267b659f27adaf27f8dbb9a8415cf4fd50f84efcd233e77a2e602882155f44"
+        },
+        {
+          "kind": "execution",
+          "path": "research/analyses/venomics-clinical-completion-2026-12-13/bothrops-results.json",
+          "sha256": "c7cf35a61443ace90af25d174cca759fb3ba10663eb805636c70caeb9a48e6af"
+        },
+        {
+          "kind": "acceptance",
+          "path": "research/analyses/venomics-clinical-completion-2026-12-13/bothrops-result-review.json",
+          "sha256": "f41e637e9b54fee61c90232e1eaeb02ce27a249ba59dc582f342a7f2b21eca0d"
+        },
+        {
+          "kind": "acceptance",
+          "path": "research/analyses/venomics-clinical-completion-2026-12-13/N2.json",
+          "sha256": "b37b6fa45fbc8034b6e1362410a1fa890775f96b7885544966e7e974e9639d78"
+        }
+      ],
+      "exclusions": [
+        "All raw eAtlas narratives, source keys, detailed relationships, labels, prompts and private working files remain outside GitHub and public CI; user explicitly approved this private workspace for analysis.",
+        "No fabricated human review, independent clinical accuracy, clinician effort, unique person/event denominator, causal treatment effect, additional venom-patient cohort or first-ever finding.",
+        "No author messages, new clinical deployment, paidcompute or journal submission.",
+        "Existing source originals and frozen original analyses remain immutable; optional MedGemma/model generations and unreleased/native source gaps retain their own boundaries."
       ]
     },
     {
@@ -2465,7 +2569,7 @@
             "conductor/work-packages.json",
             "conductor/tracks/t07-backend-qualification/plan.md",
             "research/qualification/sesame-rs-srs03-qc-2026-12-12.md",
-            "research/qualification/v01-agent-review-2026-12-13/pr227-main-receiving.json",
+            "research/analyses/venomics-clinical-completion-2026-12-13/pr227-main-receiving.json",
             "tools/sesame-rs/Cargo.toml",
             "tools/sesame-rs/Cargo.lock",
             "tools/sesame-rs/crates/meth-preprocess/"
@@ -2480,8 +2584,8 @@
         },
         {
           "kind": "receiving",
-          "path": "research/qualification/v01-agent-review-2026-12-13/pr227-main-receiving.json",
-          "sha256": "263d761c8630c3f442cb71940d2963cba81911b689be0705aa657b2c0a535e00",
+          "path": "research/analyses/venomics-clinical-completion-2026-12-13/pr227-main-receiving.json",
+          "sha256": "286999182eabd63cc4dc63eaf5ba36e49130a646a26040139ba7820f2ede700e",
           "source_sha": "93968810f7ba54158b5261b5a3d385f1ebc7da0c"
         }
       ],

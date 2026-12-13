@@ -1,0 +1,283 @@
+{
+  "schema": "independent-source-care-final-review-v1",
+  "reviewer_id": "/root/review_clinical_source_results",
+  "provider": "OpenAI",
+  "runtime": "ChatGPT",
+  "exposed_model": "GPT-6 Astra Pro",
+  "model_revision": null,
+  "run_id": null,
+  "observed_at_utc": "2026-12-13T00:16:02.525944+00:00",
+  "decision": "Accepted adjudicated v2 source-care results and aggregate disclosure within the documented source-only scope.",
+  "review_only": true,
+  "production_or_source_reviewer_outputs_modified": false,
+  "actual_coverage": {
+    "source_records": 1013,
+    "original_csv_columns": 51,
+    "source_cells_compared_to_original_csv": 51663,
+    "domain_decisions": 8104,
+    "distinct_complete_nonkey_contexts_read": 639,
+    "distinct_supplied_nonempty_citation_strings_inspected": 325,
+    "specific_supplied_report_identities_reviewed": 284,
+    "revised_records_semantically_verified": 71,
+    "all_original_records_retained": true,
+    "exact_duplicate_context_consolidation_retains_every_member": true
+  },
+  "verification": {
+    "independent_integrity_checks": 109,
+    "checks_passed": 109,
+    "aggregate_count_groups_independently_retallied": 35,
+    "all_nested_ledger_evidence_objects_exactly_validated": 4204,
+    "domain_assertion_evidence_objects": 3292,
+    "relationship_evidence_objects_exactly_validated": 115,
+    "semantic_context_review_performed": true,
+    "mechanical_validation_alone_is_not_semantic_acceptance": true,
+    "v1_files_preserved_byte_for_byte": 21,
+    "original_csv_field_and_cell_comparison_passed": true,
+    "full_field_completeness_repair_verified": true,
+    "initial_25field_repair_changed_records": 171
+  },
+  "accepted_adjudications": {
+    "finding_classes_resolved": 6,
+    "record_revisions": 71,
+    "first_documented_care_supported_to_unresolvable": 8,
+    "relevant_title_not_documented_to_unresolvable": {
+      "transport": 10,
+      "treatment": 9,
+      "disposition_outcome": 19,
+      "total_domain_decisions": 38,
+      "unique_source_records": 38
+    },
+    "negative_cited_title_patient_link_uncertainty_retained_records": 3,
+    "additional_unresolved_partial_source_relationships": 1,
+    "unsupported_duplicate_origin_evidence_removed": true,
+    "analogous_route_setting_and_source_role_wording_narrowed": true,
+    "positive_individual_facts_added_by_cited_titles": 0,
+    "known_report_identity_changes": 0,
+    "person_or_event_identity_changes": 0
+  },
+  "domain_status_counts": {
+    "available_reporting_origin": {
+      "supported": 959,
+      "unresolvable": 52,
+      "not_documented": 2,
+      "conflicting": 0
+    },
+    "first_reporter": {
+      "supported": 0,
+      "unresolvable": 17,
+      "not_documented": 996,
+      "conflicting": 0
+    },
+    "first_care_contact": {
+      "supported": 19,
+      "unresolvable": 155,
+      "not_documented": 839,
+      "conflicting": 0
+    },
+    "transport": {
+      "supported": 149,
+      "unresolvable": 15,
+      "not_documented": 849,
+      "conflicting": 0
+    },
+    "subsequent_care_sequence": {
+      "supported": 31,
+      "unresolvable": 91,
+      "not_documented": 891,
+      "conflicting": 0
+    },
+    "treatment": {
+      "supported": 49,
+      "unresolvable": 49,
+      "not_documented": 915,
+      "conflicting": 0
+    },
+    "disposition_outcome": {
+      "supported": 160,
+      "unresolvable": 28,
+      "not_documented": 825,
+      "conflicting": 0
+    },
+    "species_attribution": {
+      "supported": 975,
+      "unresolvable": 2,
+      "not_documented": 35,
+      "conflicting": 1
+    }
+  },
+  "domains_with_unresolved_subassertions": {
+    "available_reporting_origin": 61,
+    "first_reporter": 17,
+    "first_care_contact": 163,
+    "transport": 17,
+    "subsequent_care_sequence": 91,
+    "treatment": 51,
+    "disposition_outcome": 34,
+    "species_attribution": 82
+  },
+  "key_retallies": {
+    "source_records": 1013,
+    "first_documented_care_supported_records": 19,
+    "actual_first_care_known_records": 0,
+    "first_actual_reporter_known_records": 0,
+    "explicit_ordered_sequence_supported_records": 31,
+    "full_context_repeat_groups": 49,
+    "records_in_full_context_repeat_groups": 423,
+    "exact_repeated_wording_groups": 71,
+    "aggregate_or_multicase_wording_records": 416,
+    "explicit_experimental_exposure_records": 5,
+    "partial_source_cross_reference_unresolved_edges": 2,
+    "sweating_documents_mapped": 861,
+    "sweating_document_source_records_mapped": 744,
+    "sweating_evaluation_blocks": 1,
+    "sweating_document_mapping_counts_by_field": {
+      "PATIENT_COMMENTS": 305,
+      "EVENT_COMMENTS": 556
+    }
+  },
+  "interpretation": {
+    "supported_domain_can_have_unresolved_subassertions": true,
+    "not_documented_distinct_from_present_but_unresolvable": true,
+    "first_documented_distinct_from_actual_first_care": true,
+    "ordered_relations_are_locations_transport_or_care_not_all_care_encounters": true,
+    "report_identities_do_not_establish_patient_or_event_identity": true,
+    "complete_unique_person_or_event_count": null,
+    "complete_care_pathway_count": null,
+    "one_conservative_possible_overlap_block": true,
+    "inferential_confidence_intervals_or_pvalues_permitted": false,
+    "independent_human_clinical_validation": false,
+    "human_workload_estimated": false
+  },
+  "prior_integrity_check_clarification": "The initial private checker proposed an unprescribed generic domain-status precedence. Two conservative contextual domain overrides were independently accepted; the final checker preserves them and does not force a supported overall domain from a supported subsidiary assertion. No source evidence mismatch was implicated.",
+  "mapping_gate": {
+    "original_review_receipt": {
+      "sha256": "d8f8b4e43de4c5b8a47418228571b0769e019bd14eb100eeff63af87d0294c58",
+      "bytes": 3302
+    },
+    "projection_addendum": {
+      "sha256": "09945fcf078a828f7b946f0227e6f6e0958be18cd92d8cfcdad55a3625905c9e",
+      "bytes": 1599
+    },
+    "rich_mapping_unchanged": {
+      "sha256": "99b968fe804a2392d1ae32504c350d578665f903fb773551686e841d9bb08817",
+      "bytes": 448750
+    },
+    "intake_mapping_unchanged": {
+      "sha256": "b32caf6cc53f28aeda690da741a6ad2f3986ce6125081c47f57ee810647f850d",
+      "bytes": 832231
+    },
+    "selection_labels_report_membership_and_dependence_unchanged_by_care_v2": true
+  },
+  "clinical_separate_audit": {
+    "semantic_numerical_receipt": {
+      "sha256": "38de8f90ec9185923a27b3b477f85daddfb00e11abfb44260e64648b4e068fb9",
+      "bytes": 20715
+    },
+    "provenance_disclosure_addendum": {
+      "sha256": "5f62e58e87168d6183c33299f2c54d78363fdde6c43a3e0778feaa683fe66bdf",
+      "bytes": 11805
+    },
+    "all_predictions_audited": 861,
+    "supported_issued_assertions": 2,
+    "explicit_abstentions": 859,
+    "excluded_documents": 0,
+    "exact_mismatch_distinct_from_semantic_unsupportedness": true,
+    "same_model_agent_reference_limits_retained": true
+  },
+  "public_wording_and_disclosure": {
+    "accepted": true,
+    "files": {
+      "clinical-results.md": {
+        "sha256": "093aa30cd5c9e9cbc56c4c0d559553a82f959bd4435033de47f3a94559e0248f",
+        "bytes": 8822
+      },
+      "source-care-results.md": {
+        "sha256": "3012263787f3a95d9e4837d982fc9d88b28af2a95d9f8afcbbb3714d24e34b43",
+        "bytes": 7716
+      },
+      "annotation-summary.json": {
+        "sha256": "87840fe210d86f3fde3638cfc7f9b00b0de9a1e42ccc3bc3dcf3de6dd8075882",
+        "bytes": 4896
+      },
+      "clinical-results.json": {
+        "sha256": "bba8bd2436ed767acd6060f62e14aa524ab62f443897505518f42e5c2aa84745",
+        "bytes": 4444
+      },
+      "clinical-result-review.json": {
+        "sha256": "38de8f90ec9185923a27b3b477f85daddfb00e11abfb44260e64648b4e068fb9",
+        "bytes": 20715
+      },
+      "source-care-summary.json": {
+        "sha256": "f9af7d4854d6081266aec204d4544c32f7d986a711c629ef0598cd017fd175b8",
+        "bytes": 7562
+      },
+      "source-care-domain-summary.csv": {
+        "sha256": "fd7be208ab3f6b4cde1f62a30d44f145b2b0a17291783a99d7fe4ac46cf46847",
+        "bytes": 362
+      }
+    },
+    "no_source_record_ids_document_ids_patient_snippets_or_cited_report_details_in_receipt": true,
+    "historical_pending_flags_preserved_with_later_receipts": true,
+    "care_summary_copy_matches_v2_exact_bytes": true,
+    "clinical_result_copy_matches_executed_bytes": true,
+    "source_care_semantic_finalization_after_clinical_N1_disclosed": true
+  },
+  "private_evidence_receipts": {
+    "source_semantic_inventory": {
+      "sha256": "76800fcb827405f17569ec0e71aca812218c05bccb2e78174f05885604abff28",
+      "bytes": 978182
+    },
+    "independent_integrity_v2": {
+      "sha256": "7ad57b2ba35d18bf943fc017a79c024c9a1d9e3f28b492795940f42380c674e2",
+      "bytes": 1563860
+    },
+    "full_context_differential_display": {
+      "sha256": "da6605d30c037bceaea02784065eb46555a0993a94f3357d889a90a51dc50b0a",
+      "bytes": 65991
+    },
+    "adjudication_change_receipt": {
+      "sha256": "a392bc593939e2954895afd2e332242ddc98da2080447844124a9b9ff733def5",
+      "bytes": 532436
+    }
+  },
+  "reviewed_source_receipts": {
+    "original_expanded_csv": {
+      "sha256": "df52a028be50de80035cfceda427716b56c0ffaaeb4caa65606a77b44af7f61d",
+      "bytes": 523416
+    },
+    "full_source_context": {
+      "sha256": "cc68a6e5f5a9560c0b489a868facf3e87414f759838803f7386a42b698642316",
+      "bytes": 1415590
+    },
+    "v2_source_care_ledger": {
+      "sha256": "1e7e6ab74524dd171cbed891f4931abe65378518934b8d8251b76335ca342aef",
+      "bytes": 6886756
+    },
+    "v2_report_relationship_ledger": {
+      "sha256": "de05332616fd2402d0c4b4c813354370b01166037459e2f41741605009b37629",
+      "bytes": 550737
+    },
+    "v2_aggregate_summary": {
+      "sha256": "f9af7d4854d6081266aec204d4544c32f7d986a711c629ef0598cd017fd175b8",
+      "bytes": 7562
+    },
+    "v2_review_provenance": {
+      "sha256": "4ea13f1e6c74eb7f67cd3aa478e664916e8b7ea253f03e4c76b0dee4a98463ab",
+      "bytes": 3132
+    },
+    "v2_domain_summary": {
+      "sha256": "fd7be208ab3f6b4cde1f62a30d44f145b2b0a17291783a99d7fe4ac46cf46847",
+      "bytes": 362
+    }
+  },
+  "per_record_observed_seconds": null,
+  "independent_total_active_review_seconds": null,
+  "timing_note": "Completion is observed; per-record and total active review times were not separately measured. Agent elapsed intervals must not be represented as clinician workload.",
+  "limitations": [
+    "Source-provided report identities and evidence only; original clinical records and cited full text were not independently retrieved.",
+    "Agent review with the same exposed model family does not establish independent clinical truth or independent errors.",
+    "All source rows are retained; aggregate/multicase and experimental contexts do not establish a unique-person denominator.",
+    "No external identity search, transfer, new experiment, or production extractor tuning was performed."
+  ],
+  "remaining_material_defects": []
+}

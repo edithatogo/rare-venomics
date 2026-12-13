@@ -1,0 +1,59 @@
+{
+  "schema": "venomics-report-spelling-repair-independent-review-v1",
+  "reviewer_session": "/root/review_comparison_code",
+  "completed_at_utc": "2026-12-13T00:48:18.924292+00:00",
+  "decision": "accepted_for_successor_staging_pending_exact_source_health_checks",
+  "remaining_concrete_findings": [],
+  "original_commit": "f78bc9e422302601d33e5cecd257172df3206a6c",
+  "report_path": "research/analyses/venomics-clinical-completion-2026-12-13/source-care-results.md",
+  "original_report_sha256": "3012263787f3a95d9e4837d982fc9d88b28af2a95d9f8afcbbb3714d24e34b43",
+  "successor_report_sha256": "4d0b8e55399995dcff478a633db0a1d6853f1954485ec57c08d38257e93e1709",
+  "change": "One word becomes the equivalent phrase tuned again; an adjacent link is wrapped. The statement that frozen selection and results were not changed remains intact.",
+  "semantic_check": "Replacing the single original word with the two-word phrase makes the original and successor texts identical after whitespace normalization. No number, denominator, uncertainty, scientific claim or link target changes.",
+  "published_inventory_check": {
+    "previously_read_back_paths": 57,
+    "unchanged_paths": 56,
+    "changed_paths": [
+      "research/analyses/venomics-clinical-completion-2026-12-13/source-care-results.md"
+    ]
+  },
+  "frozen_receipts": {
+    "N2_public_artifact_pins_verified_unchanged": 19,
+    "clinical_N1_unchanged": true,
+    "original_source_care_review_unchanged": true,
+    "original_integrated_review_unchanged": true,
+    "earlier_format_repair_review_unchanged": true
+  },
+  "failure_history": {
+    "run": 49047202486,
+    "job": 150867382703,
+    "full_log_sha256": "c593df37c9e4f240d8010dd721580cc741e08493cffa531e71788642ac11d55f",
+    "markdown_reported_issues": 0,
+    "native_spelling_findings": 1,
+    "hosted_exit_code": 2,
+    "original_failure_preserved": true
+  },
+  "scope": "One mutable report wording change only. No configuration or scientific change; no tests or scientific execution performed by this reviewer.",
+  "historical_interpretation": "Earlier receipts keep their exact original bytes and identify the original report representation. This separate receipt binds only the successor wording; it does not rewrite an old review or extend N2 acceptance.",
+  "acceptance_boundary": "The report change is accepted. Actual successor health checks and the other required publication, native-hook, merge and receiving-main evidence remain required.",
+  "bound_sha256": {
+    "research/analyses/venomics-clinical-completion-2026-12-13/source-care-results.md": "4d0b8e55399995dcff478a633db0a1d6853f1954485ec57c08d38257e93e1709",
+    "research/analyses/venomics-clinical-completion-2026-12-13/N2.json": "b37b6fa45fbc8034b6e1362410a1fa890775f96b7885544966e7e974e9639d78",
+    "research/analyses/venomics-clinical-completion-2026-12-13/clinical-n1.json": "d361e0de86232e586b7c782588dbfec1be10d1d9472427db20cecd9a9eb50719",
+    "research/analyses/venomics-clinical-completion-2026-12-13/completion-review.json": "010296c3412880261611be33dd96c93d57cdc884fb2fdbae73f4fc498f282a8e",
+    "research/analyses/venomics-clinical-completion-2026-12-13/source-care-review.json": "ca7e906087b3374df078de6f7627c0198783e09c4dbfa32e60693f3c12319e94",
+    "research/analyses/venomics-clinical-completion-2026-12-13/health-repair-review.json": "479cfa2bab2a7ab67c6a832af909912ec7b2fcdaafad0154f1d6fde24b1edad9"
+  },
+  "local_validation_evidence": {
+    "receipt_sha256": "af1559bcc54abab7f327ae4bb83eb5df04d095db910630fe7beae51be872fb3d",
+    "tracked_candidate_files": 1826,
+    "link_files": 457,
+    "exit_codes": {
+      "spelling": 0,
+      "offline_links": 0,
+      "changed_markdown": 0
+    },
+    "changed_report_hash_matches_review": true,
+    "interpretation": "Read the saved actual local results and matched the report hash; checks were not rerun by this reviewer. Hosted successor validation remains required."
+  }
+}

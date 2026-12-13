@@ -1,0 +1,181 @@
+{
+  "schema": "independent-integrated-documentation-review-v2",
+  "reviewer_session": "/root/review_comparison_code",
+  "provider": "OpenAI",
+  "runtime": "ChatGPT collaboration agent",
+  "exposed_model": "GPT-6 Astra Pro",
+  "model_revision": null,
+  "run_id": null,
+  "completed_at_utc": "2026-12-13T00:22:32.450668+00:00",
+  "actual_separate_agent_review": true,
+  "decision": "accepted_integrated_reporting_provenance_and_aggregate_disclosure_for_candidate_staging",
+  "scope": "Integrated public reports, final scientific receipts, denominator and claim interpretation, annotation provenance, Conductor scope/status and evidence bindings, local validation reporting, and aggregate disclosure.",
+  "acceptance_boundary": "This accepts the bound reporting package for staging. Exact-candidate hosted checks, installed-hook replay, provider/privacy checks, merge and receiving-main verification remain required and are not claimed complete.",
+  "remaining_concrete_findings": [],
+  "prior_review": {
+    "path": "research/analyses/venomics-clinical-completion-2026-12-13/completion-review-initial.json",
+    "sha256": "937699af70593b860e7ef6087ceaaaa8228ccac9967aa7abbf6d25b9bfa7f3ea",
+    "preserved_unchanged": true
+  },
+  "resolved_comments": [
+    {
+      "path": "conductor/tracks/v02-comparative-venomics/plan.md",
+      "finding": "Historical pending/unqualified statements were ambiguous beneath completed 14-pair scope.",
+      "resolution": "Current text explicitly marks the historical cutoff and separates other-source qualification.",
+      "verified": true
+    }
+  ],
+  "review_actions": {
+    "production_files_modified": false,
+    "private_source_files_read": false,
+    "real_extractor_or_numerical_analysis_rerun": false,
+    "unchanged_test_suite_rerun": false,
+    "source_semantics_or_clinical_independence_newly_established_by_this_review": false,
+    "git_diff_check": "passed"
+  },
+  "verification_batches": {
+    "initial_aggregate_conservation_csv_and_receipt_checks": {
+      "passed": 53,
+      "failed": 0
+    },
+    "separately_delegated_receipt_hash_chronology_and_conductor_checks": {
+      "reviewer_session": "/root/review_comparison_code/audit_integrated_receipts",
+      "passed": 24,
+      "failed": 0,
+      "actual_separate_agent": true,
+      "private_sources_read": false
+    },
+    "final_N2_public_pins_receipt_public_byte_bindings_validation_package_and_frozen_code_checks": {
+      "passed": 81,
+      "failed": 0
+    },
+    "final_public_bundle_structural_disclosure_scan": {
+      "files": 40,
+      "opaque_document_identifier_matches": 0,
+      "source_row_identifier_assignment_matches": 0,
+      "raw_evidence_literal_assignment_matches": 0,
+      "manual_report_and_receipt_inspection": "No source-row identifiers or patient/source narratives observed. Agent session identifiers and a generated corpus-level group label are not patient identifiers."
+    }
+  },
+  "final_scientific_receipts": {
+    "N2.json": {
+      "sha256": "b37b6fa45fbc8034b6e1362410a1fa890775f96b7885544966e7e974e9639d78",
+      "decision": "narrow_and_combine_source_quality_and_reproducibility",
+      "all_19_public_artifact_pins_match": true
+    },
+    "source-care-review.json": {
+      "sha256": "ca7e906087b3374df078de6f7627c0198783e09c4dbfa32e60693f3c12319e94",
+      "accepted_source_only_scope": true,
+      "review_receipt_records_checks_passed": 109,
+      "remaining_material_defects": [],
+      "public_file_hashes_and_sizes_match": true
+    },
+    "clinical-provenance-disclosure-addendum.json": {
+      "sha256": "5f62e58e87168d6183c33299f2c54d78363fdde6c43a3e0778feaa683fe66bdf",
+      "checks_present_and_passed": 31,
+      "public_file_hashes_and_sizes_match": true,
+      "provider_authenticated_isolation_not_claimed": true
+    }
+  },
+  "scientific_reporting_checks": {
+    "clinical_exact_reference_and_full_semantic_inventory_distinct": true,
+    "two_supported_assertions_859_abstentions_861_documents_retained": true,
+    "744_records_with_text_251_without_text_995_eligible_retained": true,
+    "correct_empty_agreement_not_recovered_information": true,
+    "one_dependence_block_no_independent_clinical_validation_or_human_workload_claim": true,
+    "all_1013_records_51_fields_and_8104_domain_decisions_consistent": true,
+    "source_record_report_person_event_and_care_sequence_limits_preserved": true,
+    "care_v2_repairs_after_clinical_freeze_disclosed_without_selection_label_or_group_changes": true,
+    "same_14_Bothrops_pairs_and_complete_52_65_52_728_analysis_families_preserved": true,
+    "no_extra_biological_pairs_or_new_mechanism_claim": true,
+    "all_original_scientific_code_and_result_identities_unchanged": true
+  },
+  "conductor_checks": {
+    "all_existing_milestone_statuses_and_requires_arrays_unchanged_from_HEAD": true,
+    "optional_nlp_model_route_remains_conditional": true,
+    "prior_PR227_package_received_with_matching_receipt": true,
+    "current_completion_package_active_root_sole_writer": true,
+    "current_package_evidence_entries": 9,
+    "all_current_evidence_paths_hashes_and_existing_kind_values_match": true,
+    "no_receiving_success_prefilled_for_current_candidate": true
+  },
+  "local_validation_checks": {
+    "original_baseline_and_after_change_failed_receipts_preserved_and_hash_bound": true,
+    "failed_check_list_and_recorded_python_gate_states_match_original_after_change_receipt": true,
+    "full_harness_676_tests_5_skips_1_error_retained_as_failure": true,
+    "missing_link_and_existing_enum_repairs_disclosed": true,
+    "targeted_71_milestone_contract_context_and_diff_recheck_recorded_passed": true,
+    "validator_and_frozen_scientific_code_not_changed_to_accommodate_failures": true,
+    "local_full_pass_or_engineering_device_acceptance_not_claimed": true,
+    "hosted_native_hook_full_checks_and_receiving_still_required": true
+  },
+  "binding_scope": "Public bundle files present at final review, touched Conductor files, frozen implementation files and focused tests. Hash binding identifies exact reviewed inputs; it does not claim that this reviewer repeated the separately documented private-source analyses.",
+  "self_referential_destination_excluded": "research/analyses/venomics-clinical-completion-2026-12-13/completion-review.json",
+  "bound_file_count": 64,
+  "bound_sha256": {
+    "conductor/dependencies.json": "5aaa64ed944eb5c5b51e7a4072f293c7a9053074f54a6f7d02a327483bf0caa8",
+    "conductor/tracks/v01-toxinology/index.md": "62c56af7d2842a65b8a43baeeda3abf02668640668078f4199daaabe975dd28e",
+    "conductor/tracks/v01-toxinology/plan.md": "3887d6adaf8d9862de718dfe8c210fb37fc48eba84ca028af5e5397ec5dd5a77",
+    "conductor/tracks/v01-toxinology/spec.md": "4aa263c711c5dc83c9a53d0df2738d0f050cc42f93ccbcb470fb3e274ff35d97",
+    "conductor/tracks/v02-comparative-venomics/index.md": "1a41f51db568cc42ade75c7ed838a32357a214db8e9641c54997def28faeb0a5",
+    "conductor/tracks/v02-comparative-venomics/plan.md": "66e39475e4f1cc3bdb92d8a0521aa4a540dd0aea3f4341a1e4ae5d4543653df6",
+    "conductor/tracks/v02-comparative-venomics/spec.md": "1b62135d050aef32f90c670e31430b71c8d995b24449d2247a94dd0d43cae66d",
+    "conductor/work-packages.json": "27479133b8d189a61267ff111f020756991fce9a46c63bcbedd1aef69ee89bbb",
+    "research/analyses/venomics-clinical-completion-2026-12-13/N2.json": "b37b6fa45fbc8034b6e1362410a1fa890775f96b7885544966e7e974e9639d78",
+    "research/analyses/venomics-clinical-completion-2026-12-13/README.md": "c06332777e95e9781616e859fb80579cee5e6f56ac562650435c62eb74f1edab",
+    "research/analyses/venomics-clinical-completion-2026-12-13/annotation-summary.json": "87840fe210d86f3fde3638cfc7f9b00b0de9a1e42ccc3bc3dcf3de6dd8075882",
+    "research/analyses/venomics-clinical-completion-2026-12-13/bothrops-complete-family.csv": "973d76fb49d2b38120cc52f842a7a2338cf6d44c544a21533a25384813f15bd6",
+    "research/analyses/venomics-clinical-completion-2026-12-13/bothrops-extension.md": "15874044a7c93b3942cd777c857c45268f13b7c34e717033674d13683833be15",
+    "research/analyses/venomics-clinical-completion-2026-12-13/bothrops-final-report-review-v2.json": "a665bef5de011fcdf81c5cbc8034beaf2ac395882c7c7a01741cf8d5969d15fb",
+    "research/analyses/venomics-clinical-completion-2026-12-13/bothrops-final-report-review.json": "fb11dd3022f69b310bed5bb683adbcbdf5befc22bb5523785825094e0341864a",
+    "research/analyses/venomics-clinical-completion-2026-12-13/bothrops-n1.json": "2f267b659f27adaf27f8dbb9a8415cf4fd50f84efcd233e77a2e602882155f44",
+    "research/analyses/venomics-clinical-completion-2026-12-13/bothrops-prospective-review.json": "706b48d52f090dce84a0897ff205cc6c6f2bd1f285baf03966f48356fa0f539a",
+    "research/analyses/venomics-clinical-completion-2026-12-13/bothrops-result-review.json": "f41e637e9b54fee61c90232e1eaeb02ce27a249ba59dc582f342a7f2b21eca0d",
+    "research/analyses/venomics-clinical-completion-2026-12-13/bothrops-results.json": "c7cf35a61443ace90af25d174cca759fb3ba10663eb805636c70caeb9a48e6af",
+    "research/analyses/venomics-clinical-completion-2026-12-13/bothrops-specification.json": "ce5a7caa169d3386c1988c60f4aabcf8fe2772fe90de57092013376f8cb44086",
+    "research/analyses/venomics-clinical-completion-2026-12-13/clinical-n1.json": "d361e0de86232e586b7c782588dbfec1be10d1d9472427db20cecd9a9eb50719",
+    "research/analyses/venomics-clinical-completion-2026-12-13/clinical-prospective-review.json": "1c8f410eeaa0f74f69f0e1dc4a2825307dbd421ae56954ad218079ff276cb6a8",
+    "research/analyses/venomics-clinical-completion-2026-12-13/clinical-provenance-disclosure-addendum.json": "5f62e58e87168d6183c33299f2c54d78363fdde6c43a3e0778feaa683fe66bdf",
+    "research/analyses/venomics-clinical-completion-2026-12-13/clinical-reference-intake.json": "da730f48974a385b5a6bada0fa579ac4ab63ade4bfe55154eac038dcac2eaf68",
+    "research/analyses/venomics-clinical-completion-2026-12-13/clinical-result-review.json": "38de8f90ec9185923a27b3b477f85daddfb00e11abfb44260e64648b4e068fb9",
+    "research/analyses/venomics-clinical-completion-2026-12-13/clinical-results.json": "bba8bd2436ed767acd6060f62e14aa524ab62f443897505518f42e5c2aa84745",
+    "research/analyses/venomics-clinical-completion-2026-12-13/clinical-results.md": "093aa30cd5c9e9cbc56c4c0d559553a82f959bd4435033de47f3a94559e0248f",
+    "research/analyses/venomics-clinical-completion-2026-12-13/clinical-specification.json": "84bc50566010e74ce7d84bb892cf0b449e5a7ea57df2a9e0f20bbe9bf1e89160",
+    "research/analyses/venomics-clinical-completion-2026-12-13/comparison-method-review.json": "0cee36e61466abd0d9ce801fb402ac7ea12ad704f80736ca3f13f05a00b0e8e7",
+    "research/analyses/venomics-clinical-completion-2026-12-13/completion-review-initial.json": "937699af70593b860e7ef6087ceaaaa8228ccac9967aa7abbf6d25b9bfa7f3ea",
+    "research/analyses/venomics-clinical-completion-2026-12-13/data-request-draft.md": "b9050de4e6f1c30ccb748e5d39cd9723d1ad8f6ec1be70b5b2b909fedd48f18c",
+    "research/analyses/venomics-clinical-completion-2026-12-13/larger-cohort-source-receipts.json": "b3f420db35eda4c93f71d83e8faa95a824ec063a02d0fe0ea2a3a7958c0664cb",
+    "research/analyses/venomics-clinical-completion-2026-12-13/local-after-initial.json": "275b9607df2dbc02c4be1289df91e3ac13417f6c64a88a854361fdc7e51a867d",
+    "research/analyses/venomics-clinical-completion-2026-12-13/local-baseline.json": "2a13c13f4341655a06b7b8fe4c09065bcf63f97d0991324e92a9e32782fb3398",
+    "research/analyses/venomics-clinical-completion-2026-12-13/local-validation.json": "fca83c6a463e3bc767a04b81f553098d2b66fc95db39174239b80af07670abd1",
+    "research/analyses/venomics-clinical-completion-2026-12-13/mapping-freeze-review.json": "d8f8b4e43de4c5b8a47418228571b0769e019bd14eb100eeff63af87d0294c58",
+    "research/analyses/venomics-clinical-completion-2026-12-13/mapping-projection-review-addendum.json": "09945fcf078a828f7b946f0227e6f6e0958be18cd92d8cfcdad55a3625905c9e",
+    "research/analyses/venomics-clinical-completion-2026-12-13/nomination-examples.md": "770758525b524e2d963d3ffaf67859c6848aaeaac097d27d27154aa37abb4c1c",
+    "research/analyses/venomics-clinical-completion-2026-12-13/novelty-and-expansion.md": "a8177d9d31f6b36b1a63984b5ac75fee2e3595f9412936d8dbc24b3b6a94f451",
+    "research/analyses/venomics-clinical-completion-2026-12-13/owner-scope.json": "c3d477779e1d14d5e9b021857f33616782b3b343c2bd38f004a76655a000f674",
+    "research/analyses/venomics-clinical-completion-2026-12-13/pr227-main-receiving.json": "286999182eabd63cc4dc63eaf5ba36e49130a646a26040139ba7820f2ede700e",
+    "research/analyses/venomics-clinical-completion-2026-12-13/source-care-domain-summary.csv": "fd7be208ab3f6b4cde1f62a30d44f145b2b0a17291783a99d7fe4ac46cf46847",
+    "research/analyses/venomics-clinical-completion-2026-12-13/source-care-instructions.md": "747418b9b118924da8a784955f38356e0083302938c385d86661be92f9d43242",
+    "research/analyses/venomics-clinical-completion-2026-12-13/source-care-results.md": "3012263787f3a95d9e4837d982fc9d88b28af2a95d9f8afcbbb3714d24e34b43",
+    "research/analyses/venomics-clinical-completion-2026-12-13/source-care-review.json": "ca7e906087b3374df078de6f7627c0198783e09c4dbfa32e60693f3c12319e94",
+    "research/analyses/venomics-clinical-completion-2026-12-13/source-care-summary.json": "f9af7d4854d6081266aec204d4544c32f7d986a711c629ef0598cd017fd175b8",
+    "research/analyses/venomics-clinical-completion-2026-12-13/source-notice.md": "54d4d9bf4ee9d79630c59850620b3bc53589944c5b57f387afa352e494c635c2",
+    "research/analyses/venomics-clinical-completion-2026-12-13/validation.md": "738b014d57a8e3d72973c84ca4dcf8713da68fb433cf3d202cde5300c30b7edf",
+    "research/qualification/venomics-designs-2026-12-11/joint/qualify.py": "0a5ec63fbab6c4f46bb599b67149305d549e4d6da2fe6a129ffb4d833fdce811",
+    "research/qualification/venomics-designs-2026-12-11/v02/qualify.py": "f1bf3902b1a97d3e32461e6bb637124881081e874c1516f4c8ce4e986813ef18",
+    "research/releases/2026-12-11-v02-animal-originals/manifest.json": "23fe41d1bcea192b4caa42b92a45262a4dd2e16420f06fd377ff4fef16bf1864",
+    "scripts/clinical_annotation_intake.py": "7801365d154506147033b35695decf79160147f2a2e7d20555f887d47e0da3df",
+    "scripts/clinical_extraction_baselines.py": "ea6e245637067406737e848f6ff63388effb9c1832458062c91ee3ca0ad69b30",
+    "scripts/clinical_extraction_eval.py": "2218e80b783b9453f16e727be7514464b39490c4bb0dac7b37f81221d2a470bb",
+    "scripts/clinical_extraction_run.py": "4d25de3b3f63489b868aa665020e8e2d6ce6ce1d3a8fedc257836f4745677545",
+    "scripts/lysosomal_workbook_design.py": "8b293d18b1a255bb9094bdcafc12cea9081d16945188878d602a3a3db53ea283",
+    "scripts/lysosomal_workbook_structure.py": "60ac73dc82996aa21ed2e9db371d116760d01cd2792170deddfcab4b43df63da",
+    "scripts/model_eval.py": "5ade926156da3480bce98d0817802f65d63327912eb3916b683c036c662bb607",
+    "scripts/tests/test_v01_documentation_comparison.py": "5c82162bf2b5a9982341823171752d86e6175cf18d70adde7750f741b8517379",
+    "scripts/tests/test_venomics_bothrops_extension.py": "04f38a02e15361acf4593fbc67e020c20848cf09fb08667d714ddbb36f092e7c",
+    "scripts/v01_documentation_comparison.py": "7ba4faea74182d7d9d2cdc7c58e8d5c0957547b2d591f28ecd260f7dd9f3dc30",
+    "scripts/v01_source_presence.py": "d3c88718c487454fe04a7c49a0de02f782212e0a5d773856e46ce7be8cdf19b7",
+    "scripts/venomics_bothrops_extension.py": "0e059392b4a618e1727fe73d9d996469114a07a1054af9ec3922c1036e26da08",
+    "scripts/venomics_bothrops_results.py": "5135b02e875100120fe1192863e61f4f87de1bbd31d27024079660be1d793d09"
+  }
+}

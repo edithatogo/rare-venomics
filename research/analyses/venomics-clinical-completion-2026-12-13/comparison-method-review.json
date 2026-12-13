@@ -1,0 +1,30 @@
+{
+  "schema": "actual-comparison-method-review-v1",
+  "reviewer_session": "/root/review_comparison_code",
+  "initial_decision": "request_changes",
+  "initial_code_sha256": "4b77bcbb0567d6841943eb31811088b87cb7fa44da1bab7d0a4b2a521f3d40d7",
+  "findings": [
+    {
+      "finding": "Frozen inputs hashed then read again",
+      "reproduction": "Changing excluded synthetic text after packet check changed semantic non-null count2to1 while originalrun succeeded",
+      "repair": "Reuse existing verified-byte-buffer reader; decode and report hashes from those exactbuffers"
+    },
+    {
+      "finding": "CLI aggregate output could overwrite reference or private predictions",
+      "reproduction": "Passing reference as--out replaced it with aggregate output",
+      "repair": "Pre-extraction alias/existing-path rejection and exclusive aggregate creation"
+    }
+  ],
+  "final_decision": "accepted_before_real_comparison",
+  "accepted_code_sha256": "7ba4faea74182d7d9d2cdc7c58e8d5c0957547b2d591f28ecd260f7dd9f3dc30",
+  "accepted_intake_sha256": "7801365d154506147033b35695decf79160147f2a2e7d20555f887d47e0da3df",
+  "accepted_tests_sha256": "5c82162bf2b5a9982341823171752d86e6175cf18d70adde7750f741b8517379",
+  "independent_verification": [
+    "4comparison and30intake tests passed",
+    "Mutations after verified-buffer capture do not alter evaluated content or reported reference identity",
+    "7collision destinations rejected before extraction:4frozeninputs,predictions,reference symlink,dangling symlink"
+  ],
+  "real_source_read": false,
+  "real_comparison_run": false,
+  "scope": "Method and private-output behavior only; actual source review/semantic audit/clinicalvalidity remain separate."
+}

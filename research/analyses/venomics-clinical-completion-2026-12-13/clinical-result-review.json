@@ -1,0 +1,722 @@
+{
+  "schema": "independent_clinical_semantic_and_numerical_review_v1",
+  "reviewer_id": "/root/review_clinical_source_results",
+  "provider": "OpenAI",
+  "runtime": "ChatGPT collaboration agent",
+  "exposed_model": "GPT-6 Astra Pro",
+  "model_revision": null,
+  "run_id": null,
+  "completed_at_utc": "2026-12-13T00:05:28.643930+00:00",
+  "actual_full_inventory_audited": 861,
+  "actual_non_null_assertions_semantically_reviewed": 2,
+  "explicit_abstentions_not_assertions": 859,
+  "excluded_documents_retained_in_audit": 0,
+  "assertions_on_excluded_documents": 0,
+  "semantic_categories": {
+    "supported": 2,
+    "unsupported_assertion": 0,
+    "unsupported_temporality": 0,
+    "unsupported_subject": 0,
+    "unresolvable": 0
+  },
+  "simultaneous_flags_allowed": true,
+  "semantic_vs_exact_match_distinction": "Semantic judgments were made from complete comments and all original source fields. Exact-reference mismatch is computed separately; there were no mismatches here.",
+  "source_coverage": {
+    "source_records": 1081,
+    "source_sting_records": 1013,
+    "eligible_sting_records": 995,
+    "records_with_comments": 744,
+    "records_without_comments": 251,
+    "selected_documents": 861,
+    "documents_by_source_field": {
+      "PATIENT_COMMENTS": 305,
+      "EVENT_COMMENTS": 556
+    }
+  },
+  "metrics_independently_reconstructed": {
+    "structured_only": {
+      "sweating": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "correct_empty": 0,
+        "missing": 861,
+        "abstained": 0,
+        "span_errors": 0,
+        "assertion_errors": 0,
+        "time_errors": 0,
+        "subject_errors": 0,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "literal_baseline": {
+      "sweating": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "correct_empty": 859,
+        "missing": 0,
+        "abstained": 859,
+        "span_errors": 0,
+        "assertion_errors": 0,
+        "time_errors": 0,
+        "subject_errors": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "supplemented_baseline": {
+      "sweating": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "correct_empty": 859,
+        "missing": 0,
+        "abstained": 859,
+        "span_errors": 0,
+        "assertion_errors": 0,
+        "time_errors": 0,
+        "subject_errors": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "source_field_strata_independently_reconstructed": {
+    "EVENT_COMMENTS": {
+      "documents": 556,
+      "metrics": {
+        "sweating": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "correct_empty": 556,
+          "missing": 0,
+          "abstained": 556,
+          "span_errors": 0,
+          "assertion_errors": 0,
+          "time_errors": 0,
+          "subject_errors": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      }
+    },
+    "PATIENT_COMMENTS": {
+      "documents": 305,
+      "metrics": {
+        "sweating": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "correct_empty": 303,
+          "missing": 0,
+          "abstained": 303,
+          "span_errors": 0,
+          "assertion_errors": 0,
+          "time_errors": 0,
+          "subject_errors": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      }
+    }
+  },
+  "paired_independently_reconstructed": {
+    "units": 861,
+    "declared_groups": 1,
+    "both_correct": 0,
+    "baseline_only_correct": 0,
+    "candidate_only_correct": 861,
+    "neither_correct": 0,
+    "exact_agreement_delta": 1.0,
+    "leave_one_group_out_delta_range": null
+  },
+  "additional_document_assertions": 2,
+  "distinct_source_records_with_additions": 2,
+  "unique_people_or_events_estimated": false,
+  "first_passes_independent_clinical_validation": false,
+  "reference_origin": "agent_adjudicated_source_documentation",
+  "same_model_family_and_shared_source_limits_retained": true,
+  "confidence_interval_or_pvalue_permitted": false,
+  "one_corpus_block": true,
+  "correct_empty_is_recovered_information": false,
+  "clinical_accuracy_or_deployment_validated": false,
+  "human_workload_estimated": false,
+  "per_unit_observed_seconds": null,
+  "implementation_modules_imported_or_changed": false,
+  "frozen_implementation_hashes_checked": true,
+  "freeze_to_extraction_start_seconds": 27.535815,
+  "extraction_elapsed_seconds": 0.06578797400015901,
+  "decision": "accepted_bounded_source_documentation_metrics_and_semantic_support",
+  "checks": [
+    {
+      "check": "reference document inventory",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "prediction inventory",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "prediction unique count",
+      "pass": true,
+      "actual": 861,
+      "expected": 861
+    },
+    {
+      "check": "reference unique count",
+      "pass": true,
+      "actual": 861,
+      "expected": 861
+    },
+    {
+      "check": "metadata selected source-field pairs",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "exact source text in all reference documents",
+      "pass": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "check": "source coverage",
+      "pass": true,
+      "actual": {
+        "source_records": 1081,
+        "source_sting_records": 1013,
+        "eligible_sting_records": 995,
+        "records_with_comments": 744,
+        "records_without_comments": 251,
+        "selected_documents": 861,
+        "documents_by_source_field": {
+          "PATIENT_COMMENTS": 305,
+          "EVENT_COMMENTS": 556
+        }
+      },
+      "expected": {
+        "source_records": 1081,
+        "source_sting_records": 1013,
+        "eligible_sting_records": 995,
+        "records_with_comments": 744,
+        "records_without_comments": 251,
+        "selected_documents": 861,
+        "documents_by_source_field": {
+          "EVENT_COMMENTS": 556,
+          "PATIENT_COMMENTS": 305
+        }
+      }
+    },
+    {
+      "check": "source coverage reference",
+      "pass": true,
+      "actual": {
+        "source_records": 1081,
+        "source_sting_records": 1013,
+        "eligible_sting_records": 995,
+        "records_with_comments": 744,
+        "records_without_comments": 251,
+        "selected_documents": 861,
+        "documents_by_source_field": {
+          "PATIENT_COMMENTS": 305,
+          "EVENT_COMMENTS": 556
+        }
+      },
+      "expected": {
+        "source_records": 1081,
+        "source_sting_records": 1013,
+        "eligible_sting_records": 995,
+        "records_with_comments": 744,
+        "records_without_comments": 251,
+        "selected_documents": 861,
+        "documents_by_source_field": {
+          "EVENT_COMMENTS": 556,
+          "PATIENT_COMMENTS": 305
+        }
+      }
+    },
+    {
+      "check": "all structured cells literally blank after exterior stripping",
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "check": "no structured observations",
+      "pass": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "check": "no development labels",
+      "pass": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "check": "all evaluation",
+      "pass": true,
+      "actual": {
+        "evaluation": 861
+      },
+      "expected": {
+        "evaluation": 861
+      }
+    },
+    {
+      "check": "single group",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "check": "group agrees with reviewed mapping",
+      "pass": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "check": "excluded count",
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "check": "prediction exclusion flags",
+      "pass": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "check": "prediction target fields",
+      "pass": true,
+      "actual": [
+        "sweating"
+      ],
+      "expected": [
+        "sweating"
+      ]
+    },
+    {
+      "check": "reference target fields",
+      "pass": true,
+      "actual": [
+        "sweating"
+      ],
+      "expected": [
+        "sweating"
+      ]
+    },
+    {
+      "check": "result reference SHA",
+      "pass": true,
+      "actual": "f71cf090a534b29ff49fb11035a0e3b6cc2c372c0bc9ed45bd29b3311d53a9ed",
+      "expected": "f71cf090a534b29ff49fb11035a0e3b6cc2c372c0bc9ed45bd29b3311d53a9ed"
+    },
+    {
+      "check": "N1 reference SHA",
+      "pass": true,
+      "actual": "f71cf090a534b29ff49fb11035a0e3b6cc2c372c0bc9ed45bd29b3311d53a9ed",
+      "expected": "f71cf090a534b29ff49fb11035a0e3b6cc2c372c0bc9ed45bd29b3311d53a9ed"
+    },
+    {
+      "check": "result predictions SHA",
+      "pass": true,
+      "actual": "56e6accda79ca699eb7f6367ecac86c2670e57a465068f25d4e81cc11e9842d7",
+      "expected": "56e6accda79ca699eb7f6367ecac86c2670e57a465068f25d4e81cc11e9842d7"
+    },
+    {
+      "check": "result N1 SHA",
+      "pass": true,
+      "actual": "d361e0de86232e586b7c782588dbfec1be10d1d9472427db20cecd9a9eb50719",
+      "expected": "d361e0de86232e586b7c782588dbfec1be10d1d9472427db20cecd9a9eb50719"
+    },
+    {
+      "check": "N1 specification SHA",
+      "pass": true,
+      "actual": "84bc50566010e74ce7d84bb892cf0b449e5a7ea57df2a9e0f20bbe9bf1e89160",
+      "expected": "84bc50566010e74ce7d84bb892cf0b449e5a7ea57df2a9e0f20bbe9bf1e89160"
+    },
+    {
+      "check": "N1 packet SHA",
+      "pass": true,
+      "actual": "2ea49def85a4f06c78dd583e484442eb77eaa0551dbce37db8d10b31b5e3ea25",
+      "expected": "2ea49def85a4f06c78dd583e484442eb77eaa0551dbce37db8d10b31b5e3ea25"
+    },
+    {
+      "check": "frozen implementation hashes unchanged",
+      "pass": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "check": "frozen reference input hashes unchanged",
+      "pass": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "check": "reference receipt inputs match N1",
+      "pass": true,
+      "actual": {
+        "packet": "2ea49def85a4f06c78dd583e484442eb77eaa0551dbce37db8d10b31b5e3ea25",
+        "first_pass_a": "9d60d4d4403e069bc855081c49ef1831e003ed2f99e4ca1da608fad632651ae5",
+        "first_pass_b": "f2d5d70cafa61974708894ed8180386fc59a6999b83ec6e6a2f87ae3d2bff403",
+        "mapping": "b32caf6cc53f28aeda690da741a6ad2f3986ce6125081c47f57ee810647f850d",
+        "adjudication": "8ba4e198290fcb0180e331dcb755bccd3b84db9a353e43b9b2dd80f7f50b1e5a"
+      },
+      "expected": {
+        "packet": "2ea49def85a4f06c78dd583e484442eb77eaa0551dbce37db8d10b31b5e3ea25",
+        "first_pass_a": "9d60d4d4403e069bc855081c49ef1831e003ed2f99e4ca1da608fad632651ae5",
+        "first_pass_b": "f2d5d70cafa61974708894ed8180386fc59a6999b83ec6e6a2f87ae3d2bff403",
+        "mapping": "b32caf6cc53f28aeda690da741a6ad2f3986ce6125081c47f57ee810647f850d",
+        "adjudication": "8ba4e198290fcb0180e331dcb755bccd3b84db9a353e43b9b2dd80f7f50b1e5a"
+      }
+    },
+    {
+      "check": "mapping gate receipt unchanged",
+      "pass": true,
+      "actual": "d8f8b4e43de4c5b8a47418228571b0769e019bd14eb100eeff63af87d0294c58",
+      "expected": "d8f8b4e43de4c5b8a47418228571b0769e019bd14eb100eeff63af87d0294c58"
+    },
+    {
+      "check": "projection gate receipt unchanged",
+      "pass": true,
+      "actual": "09945fcf078a828f7b946f0227e6f6e0958be18cd92d8cfcdad55a3625905c9e",
+      "expected": "09945fcf078a828f7b946f0227e6f6e0958be18cd92d8cfcdad55a3625905c9e"
+    },
+    {
+      "check": "freeze precedes actual extraction",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "all declared reviewer completions precede freeze",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "wall timestamps and high-resolution elapsed agree within 2 ms",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "prespecified source-care scope corrections acknowledged at N1",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "predicted evidence exact Unicode substrings",
+      "pass": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "check": "independent frozen literal output reconstruction",
+      "pass": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "check": "all and only non-null assertions manually adjudicated",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "independent exact metrics all arms",
+      "pass": true,
+      "actual": {
+        "structured_only": {
+          "sweating": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "correct_empty": 0,
+            "missing": 861,
+            "abstained": 0,
+            "span_errors": 0,
+            "assertion_errors": 0,
+            "time_errors": 0,
+            "subject_errors": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "literal_baseline": {
+          "sweating": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "correct_empty": 859,
+            "missing": 0,
+            "abstained": 859,
+            "span_errors": 0,
+            "assertion_errors": 0,
+            "time_errors": 0,
+            "subject_errors": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "supplemented_baseline": {
+          "sweating": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "correct_empty": 859,
+            "missing": 0,
+            "abstained": 859,
+            "span_errors": 0,
+            "assertion_errors": 0,
+            "time_errors": 0,
+            "subject_errors": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      },
+      "expected": {
+        "structured_only": {
+          "sweating": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "correct_empty": 0,
+            "missing": 861,
+            "abstained": 0,
+            "span_errors": 0,
+            "assertion_errors": 0,
+            "time_errors": 0,
+            "subject_errors": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "literal_baseline": {
+          "sweating": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "correct_empty": 859,
+            "missing": 0,
+            "abstained": 859,
+            "span_errors": 0,
+            "assertion_errors": 0,
+            "time_errors": 0,
+            "subject_errors": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "supplemented_baseline": {
+          "sweating": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "correct_empty": 859,
+            "missing": 0,
+            "abstained": 859,
+            "span_errors": 0,
+            "assertion_errors": 0,
+            "time_errors": 0,
+            "subject_errors": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      }
+    },
+    {
+      "check": "independent source-field strata",
+      "pass": true,
+      "actual": {
+        "EVENT_COMMENTS": {
+          "documents": 556,
+          "metrics": {
+            "sweating": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "correct_empty": 556,
+              "missing": 0,
+              "abstained": 556,
+              "span_errors": 0,
+              "assertion_errors": 0,
+              "time_errors": 0,
+              "subject_errors": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          }
+        },
+        "PATIENT_COMMENTS": {
+          "documents": 305,
+          "metrics": {
+            "sweating": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "correct_empty": 303,
+              "missing": 0,
+              "abstained": 303,
+              "span_errors": 0,
+              "assertion_errors": 0,
+              "time_errors": 0,
+              "subject_errors": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          }
+        }
+      },
+      "expected": {
+        "EVENT_COMMENTS": {
+          "documents": 556,
+          "metrics": {
+            "sweating": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "correct_empty": 556,
+              "missing": 0,
+              "abstained": 556,
+              "span_errors": 0,
+              "assertion_errors": 0,
+              "time_errors": 0,
+              "subject_errors": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          }
+        },
+        "PATIENT_COMMENTS": {
+          "documents": 305,
+          "metrics": {
+            "sweating": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "correct_empty": 303,
+              "missing": 0,
+              "abstained": 303,
+              "span_errors": 0,
+              "assertion_errors": 0,
+              "time_errors": 0,
+              "subject_errors": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "check": "distinct source-record exact additions",
+      "pass": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "check": "independent paired comparison summary",
+      "pass": true,
+      "actual": {
+        "units": 861,
+        "declared_groups": 1,
+        "both_correct": 0,
+        "baseline_only_correct": 0,
+        "candidate_only_correct": 861,
+        "neither_correct": 0,
+        "exact_agreement_delta": 1.0,
+        "leave_one_group_out_delta_range": null
+      },
+      "expected": {
+        "units": 861,
+        "declared_groups": 1,
+        "both_correct": 0,
+        "baseline_only_correct": 0,
+        "candidate_only_correct": 861,
+        "neither_correct": 0,
+        "exact_agreement_delta": 1.0,
+        "leave_one_group_out_delta_range": null
+      }
+    }
+  ],
+  "disclosure_acceptance": {
+    "decision": "aggregate_only_with_required_limits",
+    "permitted_summary": "861 evaluated source documents from 744 source records; 2 source-supported additional exact annotations, both in patient comments, across 2 source records; 859 explicit abstentions; all within one conservative dependence block.",
+    "required_limits": [
+      "Agreement is relative to the same-model-family agent-adjudicated source reference.",
+      "Two supported assertions do not estimate clinical accuracy, causal value, benefit, incidence or generalisability.",
+      "The 859 correct-empty matches and the 861 candidate-only paired matches must not be described as recovered clinical facts.",
+      "No exact snippets, source identifiers, rare patient details, report identifiers or row-level data in public outputs.",
+      "No unique-person/event denominator, p-value, confidence interval, independent clinical validation or human workload estimate.",
+      "Literal and supplemented arms are identical because the selected structured field is blank."
+    ]
+  },
+  "input_receipts": {
+    "specification": {
+      "sha256": "84bc50566010e74ce7d84bb892cf0b449e5a7ea57df2a9e0f20bbe9bf1e89160",
+      "bytes": 15193
+    },
+    "n1": {
+      "sha256": "d361e0de86232e586b7c782588dbfec1be10d1d9472427db20cecd9a9eb50719",
+      "bytes": 4429
+    },
+    "private_index": {
+      "sha256": "2ea49def85a4f06c78dd583e484442eb77eaa0551dbce37db8d10b31b5e3ea25",
+      "bytes": 208126
+    },
+    "source_full_context": {
+      "sha256": "cc68a6e5f5a9560c0b489a868facf3e87414f759838803f7386a42b698642316",
+      "bytes": 1415590
+    },
+    "reference": {
+      "sha256": "f71cf090a534b29ff49fb11035a0e3b6cc2c372c0bc9ed45bd29b3311d53a9ed",
+      "bytes": 306423
+    },
+    "predictions": {
+      "sha256": "56e6accda79ca699eb7f6367ecac86c2670e57a465068f25d4e81cc11e9842d7",
+      "bytes": 135584
+    },
+    "comparison_result": {
+      "sha256": "bba8bd2436ed767acd6060f62e14aa524ab62f443897505518f42e5c2aa84745",
+      "bytes": 4444
+    },
+    "rich_mapping": {
+      "sha256": "99b968fe804a2392d1ae32504c350d578665f903fb773551686e841d9bb08817",
+      "bytes": 448750
+    }
+  },
+  "audit_inventory_receipt": {
+    "sha256": "f3ac4769f4dcabaaf17021ea4e9c52b185f042bae0b56e1d6dfb15969640a211",
+    "bytes": 738777
+  }
+}

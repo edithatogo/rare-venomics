@@ -99,7 +99,8 @@ def _unique(pairs: list[tuple[str, object]]) -> Record:
     return result
 
 
-def _bytes(path: Path, expected: str) -> bytes:
+def read_pinned_bytes(path: Path, expected: str) -> bytes:
+    """Return the exact verified byte buffer, rejecting mutations and linked inputs."""
     _sha(expected)
     if path.resolve() != path.absolute() or not path.is_file():
         raise ValueError("regular private input required")
@@ -187,7 +188,8 @@ def _unit_seconds(value: object, review_kind: str) -> None:
     _seconds(value)
 
 
-def _write_private(directory: Path, files: dict[str, bytes]) -> None:
+def write_private_outputs(directory: Path, files: dict[str, bytes]) -> None:
+    """Create exclusive private outputs outside any Git checkout or linked parent."""
     if (
         directory.absolute() != directory.resolve()
         or directory.resolve().is_relative_to(ROOT)
@@ -255,10 +257,12 @@ def prepare_packet(
     )
     snapshot = _record(_record(source["snapshots"])["expanded_2018_csv"])
     source_hash = _sha(snapshot["sha256"])
-    raw = _bytes(expanded_csv, source_hash)
+    raw = read_pinned_bytes(expanded_csv, source_hash)
     if len(raw) != snapshot["bytes"]:
         raise ValueError("source size changed")
-    instructions = _bytes(instructions_path, expected_instructions_sha256).decode("utf-8")
+    instructions = read_pinned_bytes(instructions_path, expected_instructions_sha256).decode(
+        "utf-8"
+    )
     _text(instructions)
     documents: list[Record] = []
     eligible_records = 0
@@ -318,7 +322,7 @@ def prepare_packet(
         "packet": packet_hash,
     }
     if not documents:
-        _write_private(output_dir, {"private-index.json": packet_bytes})
+        write_private_outputs(output_dir, {"private-index.json": packet_bytes})
         return _receipt("no_eligible_documents", {"documents": 0}, hashes, review_kind)
     identity_fields = AGENT_IDENTITY_FIELDS if review_kind == "agent" else IDENTITY_FIELDS
     reviewer: Record = dict.fromkeys(sorted(identity_fields))
@@ -381,7 +385,7 @@ def prepare_packet(
         "mapping.json": _encode(mapping),
         "adjudication.json": _encode(adjudication),
     }
-    _write_private(output_dir, files)
+    write_private_outputs(output_dir, files)
     return _receipt(
         "blank_private_packet_prepared", {"documents": len(documents)}, hashes, review_kind
     )
@@ -569,7 +573,7 @@ def receive_reference(
     }
     if expected_hashes.keys() != paths.keys():
         raise ValueError("complete independent input pins required")
-    raw = {key: _bytes(path, expected_hashes[key]) for key, path in paths.items()}
+    raw = {key: read_pinned_bytes(path, expected_hashes[key]) for key, path in paths.items()}
     packet = _decode(raw["packet"])
     documents = _packet(packet, review_kind)
     packet_hash = expected_hashes["packet"]
@@ -701,7 +705,7 @@ def receive_reference(
         "adjudication.json": raw["adjudication"],
         "agent-reference.json" if review_kind == "agent" else "reference.json": reference_raw,
     }
-    _write_private(output_dir, files)
+    write_private_outputs(output_dir, files)
     counts = Counter(document.partition for document in admitted.values())
     return _receipt(
         (
