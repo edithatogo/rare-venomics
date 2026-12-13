@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "scope": "synthetic_method_calibration_only; does not promote T02.results",
+  "real_clinical_data": false,
+  "promotes_t02_results": false,
+  "all_passed": true,
+  "passed_count": 10,
+  "total_count": 10,
+  "checks": [
+    {
+      "check": "chi2_rejects_nonpositive_df",
+      "passed": true,
+      "detail": "df <= 0 raises ValueError"
+    },
+    {
+      "check": "chi2_rejects_negative_or_nan_x",
+      "passed": true,
+      "detail": "x < 0 or NaN raises ValueError"
+    },
+    {
+      "check": "brown_rejects_invalid_pvals",
+      "passed": true,
+      "detail": "p <= 0, p > 1, and NaN raise ValueError"
+    },
+    {
+      "check": "brown_rejects_malformed_corr_matrix",
+      "passed": true,
+      "detail": "non-square, mismatched, or |rho| > 1 matrices raise ValueError"
+    },
+    {
+      "check": "brown_rejects_non_psd_negative_variance",
+      "passed": true,
+      "detail": "impossible non-PSD correlation producing var_brown <= 0 raises ValueError"
+    },
+    {
+      "check": "camera_rejects_invalid_inputs",
+      "passed": true,
+      "detail": "empty set, empty complement, VIF <= 0, and out-of-range index raise ValueError"
+    },
+    {
+      "check": "binning_permutation_invariant_no_imputation",
+      "passed": true,
+      "detail": "shuffling input probes yields identical bins and preserves all-missing bins"
+    },
+    {
+      "check": "bh_preserves_none_nan_full_family",
+      "passed": true,
+      "detail": "BH retains failed entries with explicit dispositions and full-family denominator m=4"
+    },
+    {
+      "check": "brown_controls_correlated_null_vs_naive_fisher",
+      "passed": true,
+      "detail": "k=10,rho=0.85: brown=0.052 vs naive=0.196"
+    },
+    {
+      "check": "camera_controls_correlated_null_vs_naive_t",
+      "passed": true,
+      "detail": "rho=0.25,m=20: camera=0.048 vs naive=0.414"
+    }
+  ]
+}
