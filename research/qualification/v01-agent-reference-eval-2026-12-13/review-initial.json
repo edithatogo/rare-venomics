@@ -1,0 +1,85 @@
+{
+  "schema": "independent-pr-review-v1",
+  "reviewer": "/root/review_open_v01",
+  "reviewed_at_utc": "2026-12-13T01:26:01.661028+00:00",
+  "pull_request": "https://github.com/edithatogo/rare-venomics/pull/230",
+  "candidate_sha": "55ffccc6e743b9fe376debac0dbeaec3bf603503",
+  "reviewed_base_sha": "38d9423f73900180dcb14ed3bcd315c7447a8221",
+  "scope": "Read-only code/scientific-contract review; synthetic execution only. No production files, remote comments, merges or real patient narratives changed or processed.",
+  "disposition": "hold_for_targeted_repair_and_current_base_verification",
+  "files": {
+    "scripts/v01_agent_reference_eval.py": {
+      "sha256": "f3140deec1f58e4d5ed22d4f9f1f68cda155ca2e47027195c1162dbff62cabee",
+      "lines": 766
+    },
+    "scripts/tests/test_v01_agent_reference_eval.py": {
+      "sha256": "41cff13a8eb76131ebc01d04d9a745064fece2091506dad88e3f8316ee5145ed",
+      "lines": 1345
+    }
+  },
+  "compatibility": {
+    "additive_paths_only": true,
+    "changes_pr228_frozen_comparator_or_results": false,
+    "useful_scope": "Reusable intake-bound evaluator supports development/evaluation partitions, multiple dependence groups, inter-agent disagreements and declared-resource summaries. The existing PR228 comparator remains the frozen one-block finite-source evaluator with full-inventory semantic audit.",
+    "duplication": "Reuses existing baseline/scoring modules but reimplements much of canonical intake validation. That duplication introduced the reproduced grouping-validation gap.",
+    "conductor_registration": "No PR230 package, plan, receipt, ownership or evidence registration is included in its two-file change.",
+    "scope_reconciliation": "PR description refers to issue30 without explaining that PR228 already closed its bounded scientific/documentation scope; this helper must not replace or rerun those frozen results."
+  },
+  "findings": [
+    {
+      "id": "PR230-GROUP-01",
+      "priority": "P2",
+      "path": "scripts/v01_agent_reference_eval.py",
+      "location": "evaluate_agent_reference mapping validation, especially lines588-621",
+      "summary": "Known related documents can be split across dependence groups and evaluation/development partitions when a new self-consistently pinned reference is supplied.",
+      "evidence": {
+        "schema": "independent-synthetic-grouping-reproduction-v1",
+        "candidate": "55ffccc6e743b9fe376debac0dbeaec3bf603503",
+        "base": "38d9423f73900180dcb14ed3bcd315c7447a8221",
+        "synthetic_only": true,
+        "real_source_processed": false,
+        "mutation": "Same source record and report split across development and evaluation by changing one document group, partition, reference/development inventory and all affected pins.",
+        "evaluator_status": "private_agent_reference_evaluated",
+        "evaluator_partition_summary": {
+          "packet_documents": 6,
+          "admitted_documents": 5,
+          "excluded_documents": 1,
+          "development_documents": 2,
+          "evaluation_documents": 3,
+          "development_groups": 2,
+          "evaluation_groups": 2,
+          "evaluation_reference_evidence": 3,
+          "evaluation_reference_no_nominated_fact": 0,
+          "grouping_basis_counts": {
+            "conservative_possible_overlap": 2,
+            "reviewed_event": 1,
+            "reviewed_report": 2
+          }
+        },
+        "canonical_intake_mapping_validation": {
+          "accepted": false,
+          "exception": "ValueError",
+          "message": "known related documents cross groups"
+        },
+        "qualification": "An externally trusted pre-existing reference digest still rejects changed bytes; the defect is inconsistent semantic validation when accepting a newly supplied hash-pinned reference."
+      },
+      "impact": "Reports metrics and group-deletion sensitivities for a leaking partition that canonical clinical_annotation_intake._mapping rejects. Existing externally trusted frozen hashes still protect unchanged admitted references; this is semantic admission inconsistency, not a hash bypass.",
+      "repair": "Reuse the canonical packet/mapping validators before scoring. At minimum enforce one group per non-null source_key/report_id/event_id/person_id, basis-specific supporting identities, nonblank uncertainty for conservative overlap, and one document per source_key/source_field. Add the attached synthetic cross-partition regression."
+    }
+  ],
+  "validation": {
+    "command": "python -m unittest scripts.tests.test_v01_agent_reference_eval -v",
+    "runtime": "Python3.12.16",
+    "tests": 10,
+    "passed": 10,
+    "elapsed_seconds": 0.095,
+    "synthetic_reproduction_passed": true,
+    "remote_observation": "11 completed check-runs all success, plus Codex review comment with no findings observed. Native hook artifact bytes and current-base receiving were not independently reviewed in this bounded task.",
+    "initial_reproduction_attempt": "The evaluator acceptance reproduced immediately; the first direct canonical-validator call used the wrong argument order and yielded mapping packet mismatch. Corrected signature then reproduced canonical rejection: known related documents cross groups. No production code changed."
+  },
+  "recommended_integration": "Keep the existing PR owner and branch, repair there, register package scope and requalify on current main before receipt. Root metadata-only HF evidence release can continue independently without this helper.",
+  "artifact_sha256": {
+    "pr230-grouping-reproduction.py": "a11fbd7968e38d75964feede588d07d05863804b651baba4a6d1be1337edd2e2",
+    "pr230-grouping-reproduction.json": "4d22518ca2c98345b5948abd2712e1ca890213792bdec1030a46f7f23bd2b3aa"
+  }
+}
