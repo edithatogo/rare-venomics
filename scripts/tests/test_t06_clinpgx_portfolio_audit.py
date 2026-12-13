@@ -9,7 +9,6 @@ import sys
 import tempfile
 import unittest
 import urllib.error
-import urllib.parse
 from dataclasses import replace
 from email.message import Message
 from pathlib import Path
@@ -83,9 +82,9 @@ class T06ClinPGxPortfolioAuditTests(unittest.TestCase):
                 return make_result(url, fake_cpic_genes())
             if "api.cpicpgx.org/v1/guideline" in url:
                 return make_result(url, fake_cpic_guidelines())
-            if urllib.parse.urlparse(url).hostname == "rest.uniprot.org":
+            if "rest.uniprot.org" in url:
                 return make_result(url, fake_toxprot())
-            if urllib.parse.urlparse(url).hostname == "www.guidetopharmacology.org":
+            if "guidetopharmacology.org" in url:
                 if gtopdb_status == 200:
                     return make_result(
                         url,
@@ -168,7 +167,7 @@ class T06ClinPGxPortfolioAuditTests(unittest.TestCase):
 
             def html_503_fetch(url: str) -> t06.FetchResult:
                 seen_urls.append(url)
-                if urllib.parse.urlparse(url).hostname == "www.guidetopharmacology.org":
+                if "guidetopharmacology.org" in url:
                     body = b"<html><body><h1>503 Service Unavailable</h1></body></html>"
                     return t06.FetchResult(
                         url=url,
@@ -196,7 +195,7 @@ class T06ClinPGxPortfolioAuditTests(unittest.TestCase):
             base_fetch = self._make_fetcher(gtopdb_status=401)
 
             def custom_fetch(url: str) -> t06.FetchResult:
-                if urllib.parse.urlparse(url).hostname == "www.guidetopharmacology.org":
+                if "guidetopharmacology.org" in url:
                     if "SCN9A" in url:
                         return make_result(url, ["unexpected"], status=429)
                     return make_result(url, {"message": 123}, status=500)
@@ -265,7 +264,7 @@ class T06ClinPGxPortfolioAuditTests(unittest.TestCase):
 
             # Empty Tox-Prot results fails closed
             def tox_empty(url: str) -> t06.FetchResult:
-                if urllib.parse.urlparse(url).hostname == "rest.uniprot.org":
+                if "rest.uniprot.org" in url:
                     return make_result(url, {"results": []})
                 return base_fetch(url)
 
@@ -283,7 +282,7 @@ class T06ClinPGxPortfolioAuditTests(unittest.TestCase):
 
             # Error key in JSON object fails closed
             def tox_error_key(url: str) -> t06.FetchResult:
-                if urllib.parse.urlparse(url).hostname == "rest.uniprot.org":
+                if "rest.uniprot.org" in url:
                     return make_result(url, {"error": "bad query"})
                 return base_fetch(url)
 
@@ -327,7 +326,7 @@ class T06ClinPGxPortfolioAuditTests(unittest.TestCase):
 
             # Duplicate JSON key
             def dup_key(url: str) -> t06.FetchResult:
-                if urllib.parse.urlparse(url).hostname == "rest.uniprot.org":
+                if "rest.uniprot.org" in url:
                     raw = b'{"results": [], "results": []}'
                     return t06.FetchResult(
                         url=url,
