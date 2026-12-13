@@ -19,6 +19,12 @@ from collections import Counter
 from pathlib import Path
 from typing import Any, NoReturn, cast
 
+# Reuse the canonical validators without changing the N1-pinned intake module.
+# These two intentional internal imports retain their normal signature checks.
+from clinical_annotation_intake import (
+    _mapping,  # pyright: ignore[reportPrivateUsage]
+    _packet,  # pyright: ignore[reportPrivateUsage]
+)
 from clinical_extraction_baselines import (
     LiteralRule,
     literal_baseline,
@@ -55,21 +61,7 @@ PRESERVED_FILES = {
     "adjudication": ("adjudication.json", "v01-adjudication-v2"),
 }
 ROLE_KEYS = ("first_pass_a", "first_pass_b", "mapping", "adjudication")
-PACKET_DOC_FIELDS = {"document_id", "source_key", "source_field", "text"}
 LABEL_FIELDS = {"document_id", "status", "evidence", "reason", "seconds"}
-MAPPING_FIELDS = {
-    "document_id",
-    "status",
-    "report_id",
-    "event_id",
-    "person_id",
-    "group_id",
-    "group_basis",
-    "partition",
-    "reason",
-    "uncertainty",
-    "seconds",
-}
 SOURCE_COVERAGE_FIELDS = {
     "source_records",
     "source_sting_records",
@@ -534,17 +526,16 @@ def evaluate_agent_reference(
         received_dir, expected_reference_sha256
     )
 
-    packet_docs = _index_units(preserved["packet"].get("documents"), PACKET_DOC_FIELDS)
-    for row in packet_docs.values():
-        if row["source_field"] not in SOURCE_FIELDS:
-            raise ValueError("invalid packet source field")
-        _text(row["source_key"])
-        _text(row["text"])
+    # Reuse intake semantics as well as byte pins. A self-consistent reference
+    # must not split known related source records/reports/events/people.
+    packet_docs = _packet(preserved["packet"], "agent")
     validated_coverage = _validate_source_coverage(ref["source_coverage"], packet_docs)
 
     pass_a_units = _index_units(preserved["first_pass_a"].get("units"), LABEL_FIELDS)
     pass_b_units = _index_units(preserved["first_pass_b"].get("units"), LABEL_FIELDS)
-    mapping_units = _index_units(preserved["mapping"].get("units"), MAPPING_FIELDS)
+    mapping_units = _mapping(
+        preserved["mapping"], packet_docs, ref["input_sha256"]["packet"], "agent"
+    )
     adj_units = _index_units(preserved["adjudication"].get("units"), LABEL_FIELDS)
     all_ids = set(packet_docs)
     if any(

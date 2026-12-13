@@ -961,8 +961,8 @@ class AgentReferenceEvalTests(unittest.TestCase):
 
         # P1b: Valid keys in source_coverage but broken count type / conservation
         for tag, patch_cov, regex in (
-            ("cov-bool", {"source_records": True}, "invalid source coverage count"),
-            ("cov-conserve", {"selected_documents": 99}, "source coverage conservation"),
+            ("cov-bool", {"source_records": True}, "invalid source denominator"),
+            ("cov-conserve", {"selected_documents": 99}, "source denominator conservation failed"),
         ):
             dst, ref = self._clone_received(tag)
             pkt = json.loads((dst / "private-index.json").read_text(encoding="utf-8"))
@@ -1092,7 +1092,7 @@ class AgentReferenceEvalTests(unittest.TestCase):
             (
                 "pkt-field",
                 lambda p: p["documents"][0].update(source_field="SWEATING"),
-                "invalid packet source field",
+                "invalid opaque document or source field",
             ),
         ):
             dst, ref = self._clone_received(tag)
@@ -1316,10 +1316,15 @@ class AgentReferenceEvalTests(unittest.TestCase):
         excl_id = self.by_key_field[("PRIVATE-src-excl", "EVENT_COMMENTS")]
         ev1_e = self.by_key_field[("PRIVATE-src-ev1", "EVENT_COMMENTS")]
         for tag, target_id, mapping_patch, regex in (
-            ("excl-map-disagree", excl_id, {"status": "admitted"}, "excluded mapping"),
+            ("excl-map-disagree", excl_id, {"status": "admitted"}, "nonblank text required"),
             ("adm-map-disagree", ev1_e, {"status": "excluded"}, "mapping admission"),
             ("bad-basis", ev1_e, {"group_basis": "unknown"}, "unsupported grouping basis"),
-            ("bad-group", ev1_e, {"group_id": "PRIVATE-wrong"}, "mapping group or partition"),
+            (
+                "bad-group",
+                ev1_e,
+                {"group_id": "PRIVATE-wrong"},
+                "known related documents cross groups",
+            ),
         ):
             dst, ref = self._clone_received(tag)
             mapping = json.loads((dst / "mapping.json").read_text(encoding="utf-8"))
@@ -1339,6 +1344,37 @@ class AgentReferenceEvalTests(unittest.TestCase):
                 row["evidence"] = None
         with self.assertRaisesRegex(ValueError, "adjudication evidence disagrees"):
             self._repin_and_run(dst, ref, {"adjudication.json": adj})
+
+    def test_re_pinned_related_documents_cannot_cross_development_evaluation(self) -> None:
+        dst, ref = self._clone_received("related-cross-partition")
+        mapping = json.loads((dst / "mapping.json").read_text())
+        adjudication = json.loads((dst / "adjudication.json").read_text())
+        target = self.by_key_field[("PRIVATE-src-ev1", "PATIENT_COMMENTS")]
+        for row in mapping["units"]:
+            if row["document_id"] == target:
+                row["group_id"] = "PRIVATE-split-group"
+                row["partition"] = "development"
+        ref["documents"][target]["group"] = "PRIVATE-split-group"
+        ref["documents"][target]["partition"] = "development"
+        ref["reference"] = [row for row in ref["reference"] if row["document_id"] != target]
+        ref["development_labels"].append(
+            next(
+                copy.deepcopy(row) for row in adjudication["units"] if row["document_id"] == target
+            )
+        )
+        ref["benchmark_sha256"] = benchmark_digest(
+            {key: Document(**value) for key, value in ref["documents"].items()},
+            {
+                (row["document_id"], row["field"]): decode_response(json.dumps(row["evidence"]))
+                for row in ref["reference"]
+            },
+        )
+        adjudication["mapping_sha256"] = write_json(dst / "mapping.json", mapping)
+        with self.assertRaisesRegex(ValueError, "known related documents cross groups"):
+            self._repin_and_run(
+                dst, ref, {"mapping.json": mapping, "adjudication.json": adjudication}
+            )
+        self.assertFalse((self.root / f"eval-out-{self.eval_counter}").exists())
 
 
 if __name__ == "__main__":

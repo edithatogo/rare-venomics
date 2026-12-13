@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-13",
+  "initial_type_result": "Two Pyright reportPrivateUsage errors for intentional canonical helper imports. Original full after-attempt retained.",
+  "implementation_choice": "Two import-line annotations limited to reportPrivateUsage preserve the exact N1-pinned intake module. All function argument and return-type checks remain enabled. No global rule/configuration change.",
+  "recheck": {
+    "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python -m pyright",
+    "return_code": 0,
+    "errors": 0,
+    "warnings": 0,
+    "information": 0
+  },
+  "ruff_lint": "passed",
+  "ruff_format": "passed",
+  "optional_unavailable_attempt": "uv run ty check returned unavailable executable; ty is not this repository type gate. Actual required Pyright passed.",
+  "scientific_inputs_results": "unchanged"
+}
