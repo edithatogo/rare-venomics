@@ -1,0 +1,108 @@
+{
+  "schema_version": 2,
+  "executed_at_utc": "2026-12-13T03:13:39.438162+00:00",
+  "completed_at_utc": "2026-12-13T03:13:39.438409+00:00",
+  "python": "3.15.2",
+  "source": [
+    {
+      "path": "scripts/v01_literature_audit.py",
+      "bytes": 12054,
+      "sha256": "8aa5a9b831b40fc707e307d0a54992b88d22bf8eafdd8d73814e8173061d1508"
+    },
+    {
+      "path": "scripts/tests/test_v01_literature_audit.py",
+      "bytes": 6325,
+      "sha256": "9deee54985695cea066dbd6f5927cf67858b34fb28668f0e1e779b8d609c9d77"
+    }
+  ],
+  "supersedes": {
+    "path": "research/qualification/v01-literature-and-stress-audit-2026-12-13/synthetic-stress-results.json",
+    "bytes": 1175,
+    "sha256": "d351e257e654ce80e97871633b421ff1a82411ee1ca247cec579d5f9b61801cd",
+    "source_revision": "20ab45ed4897de4ec5c82f04b2906e294972c236",
+    "original_bytes_preserved": true
+  },
+  "initial_repair_receipt": "v01-synthetic-v2-initial.json",
+  "real_source_run": false,
+  "result": {
+    "schema_version": 2,
+    "scope": "Closed-grammar synthetic demonstration; not clinical extraction validation",
+    "production_extractor_validation": false,
+    "clinical_diagnosis": false,
+    "total_cases": 10,
+    "passed_cases": 10,
+    "unsupported_issued_assertions": 0,
+    "cases": [
+      {
+        "case_id": "SYN-NEG-01",
+        "expected_decision": "abstain",
+        "predicted_decision": "abstain",
+        "reason": "explicit_negation",
+        "passed": true
+      },
+      {
+        "case_id": "SYN-HEDGE-02",
+        "expected_decision": "abstain",
+        "predicted_decision": "abstain",
+        "reason": "hedged_attribution",
+        "passed": true
+      },
+      {
+        "case_id": "SYN-MULTI-03",
+        "expected_decision": "abstain",
+        "predicted_decision": "abstain",
+        "reason": "multi_taxon_ambiguity",
+        "passed": true
+      },
+      {
+        "case_id": "SYN-TIME-04",
+        "expected_decision": "abstain",
+        "predicted_decision": "abstain",
+        "reason": "missing_timing",
+        "passed": true
+      },
+      {
+        "case_id": "SYN-POS-05",
+        "expected_decision": "synthetic_feature_pattern_match",
+        "predicted_decision": "synthetic_feature_pattern_match",
+        "reason": "declared_synthetic_grammar",
+        "passed": true
+      },
+      {
+        "case_id": "SYN-NONE-06",
+        "expected_decision": "abstain",
+        "predicted_decision": "abstain",
+        "reason": "no_feature_evidence",
+        "passed": true
+      },
+      {
+        "case_id": "SYN-NEG-FEATURE-07",
+        "expected_decision": "abstain",
+        "predicted_decision": "abstain",
+        "reason": "negated_features",
+        "passed": true
+      },
+      {
+        "case_id": "SYN-HISTORY-08",
+        "expected_decision": "abstain",
+        "predicted_decision": "abstain",
+        "reason": "historical_features",
+        "passed": true
+      },
+      {
+        "case_id": "SYN-SUBJECT-09",
+        "expected_decision": "abstain",
+        "predicted_decision": "abstain",
+        "reason": "other_subject",
+        "passed": true
+      },
+      {
+        "case_id": "SYN-CONTRADICTION-10",
+        "expected_decision": "abstain",
+        "predicted_decision": "abstain",
+        "reason": "additional_clause_outside_grammar",
+        "passed": true
+      }
+    ]
+  }
+}

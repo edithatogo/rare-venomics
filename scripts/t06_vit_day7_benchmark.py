@@ -1,27 +1,46 @@
 #!/usr/bin/env python3
-"""Fail-closed Alternative A Day7-minus-baseline benchmark for GSE240503."""
+"""Synthetic-only Day7 arithmetic and CSV-contract controls; no real-source admission."""
 
 from __future__ import annotations
 
 import argparse
 import csv
 import hashlib
+import io
 import json
+import re
 from collections.abc import Sequence
-from decimal import Decimal, InvalidOperation
+from decimal import (
+    ROUND_HALF_EVEN,
+    Context,
+    Decimal,
+    DecimalException,
+    DivisionByZero,
+    InvalidOperation,
+    Overflow,
+    Underflow,
+    localcontext,
+)
 from pathlib import Path
-from typing import Any
-
-EXPECTED_WORKBOOK_SHA256 = "26ed4e564a8530e7dd6de3c7fdd6725f20d8913468693b77eaa5fb3a00605c92"
-EXPECTED_GENE_COUNT = 18763
+from typing import Any, Never
 
 
-def verify_source_digest(path: Path, expected_sha256: str | None) -> str:
-    """Verify exact input file SHA-256 when a pin is supplied."""
-    digest = hashlib.sha256(path.read_bytes()).hexdigest()
-    if expected_sha256 is not None and digest != expected_sha256:
-        raise ValueError(f"Source digest mismatch: got {digest}, expected {expected_sha256}")
-    return digest
+def _verified_rows(path: Path, expected_sha256: object) -> tuple[list[str], list[list[str]]]:
+    """Parse exactly the bytes verified against a required synthetic fixture pin."""
+    if not isinstance(expected_sha256, str) or not re.fullmatch(r"[0-9a-f]{64}", expected_sha256):
+        raise ValueError("A lowercase SHA-256 fixture pin is required")
+    content = path.read_bytes()
+    if hashlib.sha256(content).hexdigest() != expected_sha256:
+        raise ValueError("Synthetic fixture digest mismatch")
+    rows = list(csv.reader(io.StringIO(content.decode("utf-8")), strict=True))
+    if not rows:
+        raise ValueError("CSV header is missing")
+    header, body = rows[0], rows[1:]
+    if any(not name or name != name.strip() for name in header) or len(set(header)) != len(header):
+        raise ValueError("CSV headers must be nonblank and unique, without surrounding whitespace")
+    if any(len(row) != len(header) for row in body):
+        raise ValueError("CSV row width does not match header")
+    return header, body
 
 
 def _parse_decimal(raw: str, context: str) -> Decimal:
@@ -39,185 +58,211 @@ def _parse_decimal(raw: str, context: str) -> Decimal:
 
 def _decimal_median(values: Sequence[Decimal]) -> Decimal:
     ordered = sorted(values)
-    n = len(ordered)
-    mid = n // 2
-    if n % 2 == 1:
+    mid = len(ordered) // 2
+    if len(ordered) % 2:
         return ordered[mid]
     return (ordered[mid - 1] + ordered[mid]) / Decimal(2)
 
 
-def run_day7_benchmark(
+def run_day7_benchmark(*_args: object, **_kwargs: object) -> Never:
+    """Retain an explicit rejection for the former apparent real-input entry."""
+    raise ValueError(
+        "Real-source Day7 analysis is not admitted: source-to-export qualification, "
+        "an additional validation target and an accepted analysis freeze are required. "
+        "Use --verify-controls only for synthetic engineering controls."
+    )
+
+
+def summarize_synthetic_csv(
     sample_table_csv: Path,
     matrix_csv: Path,
     *,
-    expected_pairs: int = 12,
-    expected_gene_count: int | None = EXPECTED_GENE_COUNT,
-    expected_genes: Sequence[str] | None = None,
-    expected_matrix_csv_sha256: str | None = None,
-    source_workbook: Path | None = None,
-    expected_workbook_sha256: str | None = EXPECTED_WORKBOOK_SHA256,
+    expected_sample_sha256: str,
+    expected_matrix_sha256: str,
+    expected_pairs: int,
+    expected_genes: Sequence[object],
 ) -> dict[str, Any]:
-    """Compute exact Decimal Day7-minus-baseline aggregate summaries per gene."""
-    workbook_sha: str | None = None
-    if source_workbook is not None:
-        workbook_sha = verify_source_digest(source_workbook, expected_workbook_sha256)
-    elif expected_workbook_sha256 is not None:
-        raise ValueError("source_workbook is required when expected_workbook_sha256 pin is active")
-    matrix_sha = verify_source_digest(matrix_csv, expected_matrix_csv_sha256)
-    samples_sha = verify_source_digest(sample_table_csv, None)
+    """Summarize declared synthetic fixtures under complete, pinned CSV contracts.
 
-    pair_map: dict[str, dict[str, str]] = {}
-    assay_seen: set[str] = set()
-    with sample_table_csv.open("r", encoding="utf-8", newline="") as handle:
-        for row in csv.DictReader(handle):
-            assay_id = (row.get("assay_id") or "").strip()
-            person_id = (row.get("person_id") or "").strip()
-            visit = (row.get("visit") or "").strip()
-            if not assay_id or not person_id or visit not in {"baseline", "Day7"}:
-                raise ValueError(f"Invalid sample metadata row: {row}")
-            if assay_id in assay_seen:
-                raise ValueError(f"Duplicate assay_id in sample metadata: {assay_id}")
-            assay_seen.add(assay_id)
-            visits = pair_map.setdefault(person_id, {})
-            if visit in visits:
-                raise ValueError(f"Duplicate {visit} assay for person {person_id}")
-            visits[visit] = assay_id
-
-    complete_pairs = [
-        (person_id, visits["baseline"], visits["Day7"])
-        for person_id, visits in sorted(pair_map.items())
-        if "baseline" in visits and "Day7" in visits
-    ]
-    if len(complete_pairs) != expected_pairs:
-        raise ValueError(
-            f"Expected {expected_pairs} complete baseline/Day7 pairs, found {len(complete_pairs)}"
-        )
-
-    gene_summaries: list[dict[str, Any]] = []
-    seen_genes: set[str] = set()
-    with matrix_csv.open("r", encoding="utf-8", newline="") as handle:
-        reader = csv.DictReader(handle)
-        if reader.fieldnames is None or "gene_symbol" not in reader.fieldnames:
-            raise ValueError("Matrix CSV must contain gene_symbol column")
-        for _, base_id, d7_id in complete_pairs:
-            if base_id not in reader.fieldnames or d7_id not in reader.fieldnames:
-                raise ValueError(f"Missing paired assay column: {base_id} / {d7_id}")
-        for row in reader:
-            gene = (row.get("gene_symbol") or "").strip()
-            if not gene or gene in seen_genes:
-                raise ValueError(f"Invalid or duplicate gene_symbol: {gene!r}")
-            seen_genes.add(gene)
-            diffs: list[Decimal] = []
-            for _, base_id, d7_id in complete_pairs:
-                base_val = _parse_decimal(row.get(base_id) or "", f"{gene}:{base_id}")
-                d7_val = _parse_decimal(row.get(d7_id) or "", f"{gene}:{d7_id}")
-                diffs.append(d7_val - base_val)
-            mean_val = sum(diffs, Decimal(0)) / Decimal(len(diffs))
-            median_val = _decimal_median(diffs)
-            gene_summaries.append(
-                {
-                    "gene_symbol": gene,
-                    "n_pairs": len(diffs),
-                    "median_diff": str(median_val.normalize()),
-                    "mean_diff": str(mean_val.normalize()),
-                    "n_positive": sum(1 for d in diffs if d > 0),
-                    "n_negative": sum(1 for d in diffs if d < 0),
-                    "n_zero": sum(1 for d in diffs if d == 0),
-                }
-            )
-
-    if not gene_summaries:
-        raise ValueError("Matrix contains zero gene rows")
-    if expected_gene_count is not None and len(gene_summaries) != expected_gene_count:
-        raise ValueError(f"Expected {expected_gene_count} gene rows, found {len(gene_summaries)}")
-    if expected_genes is not None and [g["gene_symbol"] for g in gene_summaries] != list(
-        expected_genes
+    This callable contract does not authenticate data origin or qualify a real
+    workbook export. All supported callers generate invented local fixtures.
+    Decimal calculations use a fresh precision-28 ROUND_HALF_EVEN context with
+    Emin=-999999 and Emax=999999. Overflow and underflow reject the fixture;
+    this is not an assertion of unlimited exact precision for arbitrary inputs.
+    """
+    if type(expected_pairs) is not int or expected_pairs < 1:
+        raise ValueError("Expected pair count must be a positive integer")
+    genes = list(expected_genes)
+    if (
+        isinstance(expected_genes, str)
+        or not genes
+        or any(not isinstance(g, str) or not g or g != g.strip() for g in genes)
+        or len(set(genes)) != len(genes)
     ):
-        raise ValueError("Observed gene axis does not match expected ordered gene axis")
+        raise ValueError("Expected gene axis must be nonempty, unique and ordered")
+    sample_header, sample_rows = _verified_rows(sample_table_csv, expected_sample_sha256)
+    if set(sample_header) != {"assay_id", "person_id", "visit"}:
+        raise ValueError("Sample CSV must contain exactly assay_id, person_id and visit")
+    pair_map: dict[str, dict[str, str]] = {}
+    assays: set[str] = set()
+    for cells in sample_rows:
+        row = dict(zip(sample_header, cells, strict=True))
+        assay_id, person_id, visit = (row[k] for k in ("assay_id", "person_id", "visit"))
+        if (
+            not assay_id
+            or not person_id
+            or assay_id != assay_id.strip()
+            or person_id != person_id.strip()
+            or visit not in {"baseline", "Day7"}
+        ):
+            raise ValueError("Invalid sample metadata row")
+        if assay_id in assays:
+            raise ValueError("Duplicate assay_id in sample metadata")
+        assays.add(assay_id)
+        visits = pair_map.setdefault(person_id, {})
+        if visit in visits:
+            raise ValueError(f"Duplicate {visit} assay for person")
+        visits[visit] = assay_id
+    if any(set(visits) != {"baseline", "Day7"} for visits in pair_map.values()):
+        raise ValueError("Every declared person must have exactly baseline and Day7")
+    if len(pair_map) != expected_pairs:
+        raise ValueError(f"Expected {expected_pairs} complete pairs, found {len(pair_map)}")
+    pairs = [(v["baseline"], v["Day7"]) for _, v in sorted(pair_map.items())]
 
+    matrix_header, matrix_rows = _verified_rows(matrix_csv, expected_matrix_sha256)
+    if set(matrix_header) != {"gene_symbol", *assays} or len(matrix_header) != len(assays) + 1:
+        raise ValueError("Matrix columns must equal gene_symbol and the exact sample assay set")
+    gene_column = matrix_header.index("gene_symbol")
+    if [row[gene_column] for row in matrix_rows] != genes:
+        raise ValueError("Observed gene axis does not match expected ordered gene axis")
+    summaries: list[dict[str, Any]] = []
+    arithmetic = Context(
+        prec=28,
+        rounding=ROUND_HALF_EVEN,
+        Emin=-999999,
+        Emax=999999,
+        capitals=1,
+        clamp=0,
+        traps=[InvalidOperation, DivisionByZero, Overflow, Underflow],
+    )
+    try:
+        with localcontext(arithmetic):
+            for cells in matrix_rows:
+                row = dict(zip(matrix_header, cells, strict=True))
+                gene = row["gene_symbol"]
+                diffs = [
+                    _parse_decimal(row[day7], f"{gene}:{day7}")
+                    - _parse_decimal(row[baseline], f"{gene}:{baseline}")
+                    for baseline, day7 in pairs
+                ]
+                median = _decimal_median(diffs)
+                mean = sum(diffs, Decimal(0)) / Decimal(len(diffs))
+                if not all(value.is_finite() for value in [*diffs, median, mean]):
+                    raise ValueError("Non-finite synthetic arithmetic result")
+                summaries.append(
+                    {
+                        "gene_symbol": gene,
+                        "n_pairs": len(diffs),
+                        "median_diff": str(median.normalize()),
+                        "mean_diff": str(mean.normalize()),
+                        "n_positive": sum(d > 0 for d in diffs),
+                        "n_negative": sum(d < 0 for d in diffs),
+                        "n_zero": sum(d == 0 for d in diffs),
+                    }
+                )
+    except DecimalException as exc:
+        raise ValueError("Synthetic decimal arithmetic exceeded declared bounds") from exc
     return {
-        "schema_version": 1,
-        "unit_label": "difference in uninterpreted deposited source units",
-        "complete_pairs": len(complete_pairs),
-        "gene_count": len(gene_summaries),
-        "source_workbook_sha256": workbook_sha,
-        "matrix_csv_sha256": matrix_sha,
-        "sample_table_sha256": samples_sha,
-        "genes": gene_summaries,
+        "schema_version": 2,
+        "scope": "caller_declared_synthetic_fixture",
+        "real_source_run": False,
+        "source_export_qualified": False,
+        "unit_label": "difference in invented fixture units",
+        "decimal_precision": 28,
+        "decimal_rounding": "ROUND_HALF_EVEN",
+        "decimal_Emin": -999999,
+        "decimal_Emax": 999999,
+        "overflow_and_underflow_rejected": True,
+        "complete_pairs": len(pairs),
+        "gene_count": len(summaries),
+        "matrix_csv_sha256": expected_matrix_sha256,
+        "sample_table_sha256": expected_sample_sha256,
+        "genes": summaries,
     }
 
 
 def verify_synthetic_controls(work_dir: Path) -> dict[str, Any]:
-    """Execute the prospective-protocol synthetic and fail-closed controls."""
+    """Execute invented fixtures; preserve the three existing caller receipt keys."""
     work_dir.mkdir(parents=True, exist_ok=True)
-    samples_p = work_dir / "samples.csv"
-    samples_p.write_text(
-        "assay_id,person_id,visit\nA1,P1,baseline\nA2,P1,Day7\nB1,P2,baseline\nB2,P2,Day7\n",
-        encoding="utf-8",
-    )
+    samples = "assay_id,person_id,visit\nA1,P1,baseline\nA2,P1,Day7\nB1,P2,baseline\nB2,P2,Day7\n"
+    swapped = "assay_id,person_id,visit\nA1,P1,Day7\nA2,P1,baseline\nB1,P2,Day7\nB2,P2,baseline\n"
+    asymmetric = "gene_symbol,A1,A2,B1,B2\nG1,10.0,12.5,5.0,4.0\nG2,1.0,1.0,2.0,3.0\n"
 
-    eq_p = work_dir / "equal.csv"
-    eq_p.write_text("gene_symbol,A1,A2,B1,B2\nG1,10.5,10.5,3.0,3.0\n", encoding="utf-8")
-    eq_res = run_day7_benchmark(
-        samples_p,
-        eq_p,
-        expected_pairs=2,
-        expected_gene_count=1,
-        expected_genes=["G1"],
-        expected_workbook_sha256=None,
-    )
-    assert eq_res["genes"][0]["n_zero"] == 2
-    assert eq_res["genes"][0]["median_diff"] == "0"
+    def run(name: str, sample_text: str, matrix_text: str, genes: list[str]) -> dict[str, Any]:
+        sample_bytes, matrix_bytes = sample_text.encode(), matrix_text.encode()
+        sample_path, matrix_path = work_dir / f"{name}-samples.csv", work_dir / f"{name}-matrix.csv"
+        sample_path.write_bytes(sample_bytes)
+        matrix_path.write_bytes(matrix_bytes)
+        return summarize_synthetic_csv(
+            sample_path,
+            matrix_path,
+            expected_sample_sha256=hashlib.sha256(sample_bytes).hexdigest(),
+            expected_matrix_sha256=hashlib.sha256(matrix_bytes).hexdigest(),
+            expected_pairs=2,
+            expected_genes=genes,
+        )
 
-    asym_p = work_dir / "asym.csv"
-    asym_p.write_text(
-        "gene_symbol,A1,A2,B1,B2\nG1,10.0,12.5,5.0,4.0\nG2,1.0,1.0,2.0,3.0\n", encoding="utf-8"
+    equal = run("equal", samples, "gene_symbol,A1,A2,B1,B2\nG1,10.5,10.5,3.0,3.0\n", ["G1"])
+    forward = run("forward", samples, asymmetric, ["G1", "G2"])
+    reverse = run("reverse", swapped, asymmetric, ["G1", "G2"])
+    permuted = run(
+        "permuted",
+        samples,
+        "gene_symbol,B2,A1,B1,A2\nG1,4.0,10.0,5.0,12.5\nG2,3.0,1.0,2.0,1.0\n",
+        ["G1", "G2"],
     )
-    fwd = run_day7_benchmark(
-        samples_p,
-        asym_p,
-        expected_pairs=2,
-        expected_gene_count=2,
-        expected_genes=["G1", "G2"],
-        expected_workbook_sha256=None,
-    )
-
-    swapped_samples = work_dir / "samples_swap.csv"
-    swapped_samples.write_text(
-        "assay_id,person_id,visit\nA1,P1,Day7\nA2,P1,baseline\nB1,P2,Day7\nB2,P2,baseline\n",
-        encoding="utf-8",
-    )
-    rev = run_day7_benchmark(
-        swapped_samples,
-        asym_p,
-        expected_pairs=2,
-        expected_gene_count=2,
-        expected_genes=["G1", "G2"],
-        expected_workbook_sha256=None,
-    )
-    for g_fwd, g_rev in zip(fwd["genes"], rev["genes"], strict=True):
-        assert Decimal(g_fwd["mean_diff"]) == -Decimal(g_rev["mean_diff"])
-        assert Decimal(g_fwd["median_diff"]) == -Decimal(g_rev["median_diff"])
-
-    perm_p = work_dir / "perm.csv"
-    perm_p.write_text(
-        "gene_symbol,B2,A1,B1,A2\nG1,4.0,10.0,5.0,12.5\nG2,3.0,1.0,2.0,1.0\n", encoding="utf-8"
-    )
-    perm = run_day7_benchmark(
-        samples_p,
-        perm_p,
-        expected_pairs=2,
-        expected_gene_count=2,
-        expected_genes=["G1", "G2"],
-        expected_workbook_sha256=None,
-    )
-    assert perm["genes"] == fwd["genes"]
-
+    expected = [
+        {
+            "gene_symbol": "G1",
+            "n_pairs": 2,
+            "median_diff": "0.75",
+            "mean_diff": "0.75",
+            "n_positive": 1,
+            "n_negative": 1,
+            "n_zero": 0,
+        },
+        {
+            "gene_symbol": "G2",
+            "n_pairs": 2,
+            "median_diff": "0.5",
+            "mean_diff": "0.5",
+            "n_positive": 1,
+            "n_negative": 0,
+            "n_zero": 1,
+        },
+    ]
+    controls = {
+        "known_nonzero_arithmetic_passed": forward["genes"] == expected,
+        "equal_visits_zero_passed": equal["genes"][0]["n_zero"] == 2
+        and equal["genes"][0]["median_diff"] == "0"
+        and equal["genes"][0]["mean_diff"] == "0",
+        "visit_swap_sign_reversal_passed": all(
+            Decimal(fwd[k]) == Decimal(rev[k]).copy_negate()
+            for fwd, rev in zip(forward["genes"], reverse["genes"], strict=True)
+            for k in ("mean_diff", "median_diff")
+        ),
+        "column_permutation_invariance_passed": permuted["genes"] == forward["genes"],
+    }
+    if not all(controls.values()):
+        raise ValueError("Synthetic arithmetic control failed")
     return {
-        "schema_version": 1,
-        "equal_visits_zero_passed": True,
-        "visit_swap_sign_reversal_passed": True,
-        "column_permutation_invariance_passed": True,
+        "schema_version": 2,
+        "scope": "synthetic_arithmetic_and_csv_contract_controls",
+        "real_source_run": False,
+        "source_export_qualified": False,
+        **controls,
+        "expected_forward_genes": expected,
+        "fixtures": {"equal": equal, "forward": forward, "reverse": reverse, "permuted": permuted},
     }
 
 
@@ -236,8 +281,7 @@ def main(argv: list[str] | None = None) -> int:
                 receipt = verify_synthetic_controls(Path(folder))
         print(json.dumps(receipt, indent=2))
         return 0
-    parser.error("Specify --verify-controls")
-    return 2
+    parser.error("Use --verify-controls; real-source Day7 execution is not admitted")
 
 
 if __name__ == "__main__":

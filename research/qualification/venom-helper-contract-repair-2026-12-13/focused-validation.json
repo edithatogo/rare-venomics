@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "source_base": "e4dfae44617af87d648b42e8c19420913ae6b69c",
+  "python": "3.15.2",
+  "source": [
+    {
+      "path": "scripts/v01_literature_audit.py",
+      "bytes": 12054,
+      "sha256": "8aa5a9b831b40fc707e307d0a54992b88d22bf8eafdd8d73814e8173061d1508"
+    },
+    {
+      "path": "scripts/t06_vit_day7_benchmark.py",
+      "bytes": 11859,
+      "sha256": "d0709526c8e75138e59d0db217c212edb08e7dfd78ac8185aea197bb4ce846f0"
+    },
+    {
+      "path": "scripts/tests/test_v01_literature_audit.py",
+      "bytes": 6325,
+      "sha256": "9deee54985695cea066dbd6f5927cf67858b34fb28668f0e1e779b8d609c9d77"
+    },
+    {
+      "path": "scripts/tests/test_t06_vit_day7_benchmark.py",
+      "bytes": 10678,
+      "sha256": "89c5915bc72322e19761af1d0d059d70737333701dd9ec6a8aeae4c34262be10"
+    },
+    {
+      "path": "scripts/t06_toxicology_reference_audit.py",
+      "bytes": 9360,
+      "sha256": "4599426a04e346566e64458e3ad877b4e83eba77f0c642f1d1466de22dce6ff4"
+    }
+  ],
+  "commands": [
+    {
+      "command": [
+        "python",
+        "-m",
+        "coverage",
+        "run",
+        "--data-file",
+        "/mnt/data/rare-venomics-evidence-release-local-20261213/helper-repairs/focused-final.coverage",
+        "-m",
+        "unittest",
+        "scripts.tests.test_t06_vit_day7_benchmark",
+        "scripts.tests.test_v01_literature_audit",
+        "scripts.tests.test_t06_toxicology_reference_audit",
+        "-v"
+      ],
+      "started_at_utc": "2026-12-13T03:13:39.440105+00:00",
+      "completed_at_utc": "2026-12-13T03:13:39.682634+00:00",
+      "exit_code": 0,
+      "log": {
+        "path": "/mnt/data/rare-venomics-evidence-release-local-20261213/helper-repairs/focused-final-0.log",
+        "bytes": 3785,
+        "sha256": "c48feb81c826454eefb9b739e9e65c189bcf3b34122f1aabb23aa58f17518be7"
+      }
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "ruff",
+        "check",
+        "scripts/v01_literature_audit.py",
+        "scripts/t06_vit_day7_benchmark.py",
+        "scripts/tests/test_v01_literature_audit.py",
+        "scripts/tests/test_t06_vit_day7_benchmark.py",
+        "scripts/t06_toxicology_reference_audit.py"
+      ],
+      "started_at_utc": "2026-12-13T03:13:39.682705+00:00",
+      "completed_at_utc": "2026-12-13T03:13:39.732111+00:00",
+      "exit_code": 0,
+      "log": {
+        "path": "/mnt/data/rare-venomics-evidence-release-local-20261213/helper-repairs/focused-final-1.log",
+        "bytes": 19,
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      }
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "pyright"
+      ],
+      "started_at_utc": "2026-12-13T03:13:39.732177+00:00",
+      "completed_at_utc": "2026-12-13T03:13:45.481509+00:00",
+      "exit_code": 0,
+      "log": {
+        "path": "/mnt/data/rare-venomics-evidence-release-local-20261213/helper-repairs/focused-final-2.log",
+        "bytes": 37,
+        "sha256": "6d88a1b220adb7a3d62092b6e38431f0b3fe8babe9864fab90e5849766260332"
+      }
+    }
+  ],
+  "all_passed": true,
+  "real_source_run": false
+}

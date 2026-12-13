@@ -1,0 +1,181 @@
+{
+  "schema_version": 2,
+  "executed_at_utc": "2026-12-13T03:04:30.154111+00:00",
+  "completed_at_utc": "2026-12-13T03:04:30.155303+00:00",
+  "python": "3.15.2",
+  "source": [
+    {
+      "path": "scripts/t06_vit_day7_benchmark.py",
+      "bytes": 10926,
+      "sha256": "bc65fbdd85157e174f533c51867536e7f629dc1cfd4c85c69d6c1e20c36eb49b"
+    },
+    {
+      "path": "scripts/tests/test_t06_vit_day7_benchmark.py",
+      "bytes": 9290,
+      "sha256": "fb6c6d56122b35e7dcf5b66bd70effa89c39404e427acf586ff63b4535c1cdf5"
+    }
+  ],
+  "supersedes": {
+    "path": "research/qualification/t06-vit-and-toxicology-reference-2026-12-13/vit-synthetic-controls-receipt.json",
+    "bytes": 153,
+    "sha256": "ac10a826a7aef3f3cab307ef07ab0c12fb60d378d3d35399eab9e9a0edcda371",
+    "source_revision": "20ab45ed4897de4ec5c82f04b2906e294972c236",
+    "original_bytes_preserved": true
+  },
+  "real_source_run": false,
+  "result": {
+    "schema_version": 2,
+    "scope": "synthetic_arithmetic_and_csv_contract_controls",
+    "real_source_run": false,
+    "source_export_qualified": false,
+    "known_nonzero_arithmetic_passed": true,
+    "equal_visits_zero_passed": true,
+    "visit_swap_sign_reversal_passed": true,
+    "column_permutation_invariance_passed": true,
+    "expected_forward_genes": [
+      {
+        "gene_symbol": "G1",
+        "n_pairs": 2,
+        "median_diff": "0.75",
+        "mean_diff": "0.75",
+        "n_positive": 1,
+        "n_negative": 1,
+        "n_zero": 0
+      },
+      {
+        "gene_symbol": "G2",
+        "n_pairs": 2,
+        "median_diff": "0.5",
+        "mean_diff": "0.5",
+        "n_positive": 1,
+        "n_negative": 0,
+        "n_zero": 1
+      }
+    ],
+    "fixtures": {
+      "equal": {
+        "schema_version": 2,
+        "scope": "caller_declared_synthetic_fixture",
+        "real_source_run": false,
+        "source_export_qualified": false,
+        "unit_label": "difference in invented fixture units",
+        "decimal_precision": 28,
+        "decimal_rounding": "ROUND_HALF_EVEN",
+        "complete_pairs": 2,
+        "gene_count": 1,
+        "matrix_csv_sha256": "1101a446419ab15a41386c28ef8a88a7d0d85c6b53b207d95d7bdbfe7d6b54e4",
+        "sample_table_sha256": "3a5afd333b3f92d1f9d53664724a4d58af8f6a7dccc1d91a3ee81f307ea7b821",
+        "genes": [
+          {
+            "gene_symbol": "G1",
+            "n_pairs": 2,
+            "median_diff": "0",
+            "mean_diff": "0",
+            "n_positive": 0,
+            "n_negative": 0,
+            "n_zero": 2
+          }
+        ]
+      },
+      "forward": {
+        "schema_version": 2,
+        "scope": "caller_declared_synthetic_fixture",
+        "real_source_run": false,
+        "source_export_qualified": false,
+        "unit_label": "difference in invented fixture units",
+        "decimal_precision": 28,
+        "decimal_rounding": "ROUND_HALF_EVEN",
+        "complete_pairs": 2,
+        "gene_count": 2,
+        "matrix_csv_sha256": "0b64d408efd97f84e2cbec3037ecb1a36287eae4805741ee5129db22cc19a11c",
+        "sample_table_sha256": "3a5afd333b3f92d1f9d53664724a4d58af8f6a7dccc1d91a3ee81f307ea7b821",
+        "genes": [
+          {
+            "gene_symbol": "G1",
+            "n_pairs": 2,
+            "median_diff": "0.75",
+            "mean_diff": "0.75",
+            "n_positive": 1,
+            "n_negative": 1,
+            "n_zero": 0
+          },
+          {
+            "gene_symbol": "G2",
+            "n_pairs": 2,
+            "median_diff": "0.5",
+            "mean_diff": "0.5",
+            "n_positive": 1,
+            "n_negative": 0,
+            "n_zero": 1
+          }
+        ]
+      },
+      "reverse": {
+        "schema_version": 2,
+        "scope": "caller_declared_synthetic_fixture",
+        "real_source_run": false,
+        "source_export_qualified": false,
+        "unit_label": "difference in invented fixture units",
+        "decimal_precision": 28,
+        "decimal_rounding": "ROUND_HALF_EVEN",
+        "complete_pairs": 2,
+        "gene_count": 2,
+        "matrix_csv_sha256": "0b64d408efd97f84e2cbec3037ecb1a36287eae4805741ee5129db22cc19a11c",
+        "sample_table_sha256": "4ab7d44e4f81c33cf50e18bdd1100b7cb1cbf3dc7de8bf95c34c2e5efc59859a",
+        "genes": [
+          {
+            "gene_symbol": "G1",
+            "n_pairs": 2,
+            "median_diff": "-0.75",
+            "mean_diff": "-0.75",
+            "n_positive": 1,
+            "n_negative": 1,
+            "n_zero": 0
+          },
+          {
+            "gene_symbol": "G2",
+            "n_pairs": 2,
+            "median_diff": "-0.5",
+            "mean_diff": "-0.5",
+            "n_positive": 0,
+            "n_negative": 1,
+            "n_zero": 1
+          }
+        ]
+      },
+      "permuted": {
+        "schema_version": 2,
+        "scope": "caller_declared_synthetic_fixture",
+        "real_source_run": false,
+        "source_export_qualified": false,
+        "unit_label": "difference in invented fixture units",
+        "decimal_precision": 28,
+        "decimal_rounding": "ROUND_HALF_EVEN",
+        "complete_pairs": 2,
+        "gene_count": 2,
+        "matrix_csv_sha256": "fc464eeb3336f907940b7b8d686cefc2db345d7c09bac702311cecf23ac05ecd",
+        "sample_table_sha256": "3a5afd333b3f92d1f9d53664724a4d58af8f6a7dccc1d91a3ee81f307ea7b821",
+        "genes": [
+          {
+            "gene_symbol": "G1",
+            "n_pairs": 2,
+            "median_diff": "0.75",
+            "mean_diff": "0.75",
+            "n_positive": 1,
+            "n_negative": 1,
+            "n_zero": 0
+          },
+          {
+            "gene_symbol": "G2",
+            "n_pairs": 2,
+            "median_diff": "0.5",
+            "mean_diff": "0.5",
+            "n_positive": 1,
+            "n_negative": 0,
+            "n_zero": 1
+          }
+        ]
+      }
+    }
+  }
+}

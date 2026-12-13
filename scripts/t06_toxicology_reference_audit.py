@@ -220,8 +220,8 @@ def run_toxicology_audit(
     readme_lines = [
         "# T06 VIT Day7 benchmark and toxicology reference audit",
         "",
-        "Date: 13 December 2026 (Australia/Brisbane). Scope: fail-closed",
-        "Alternative A Day7 benchmark synthetic controls plus live public",
+        "Date: 13 December 2026 (Australia/Brisbane). Scope: synthetic-only",
+        "Day7 arithmetic and CSV-contract controls plus live public",
         "reference snapshots for Reactome, UniProtKB, ClinVar counts, ChEMBL,",
         "and openFDA label counts. No biological efficacy or clinical",
         "actionability is claimed.",
@@ -236,7 +236,7 @@ def run_toxicology_audit(
         f"- Toxicology/PGx genes anchored: {len(gene_rows)}.",
         f"- Reactome pathway groups queried: {len(pathways)}.",
         f"- openFDA epinephrine label records indexed: {fda_total}.",
-        f"- SHA-256-pinned HTTP requests logged: {len(provenance)}.",
+        f"- HTTP responses logged with observed SHA-256 digests: {len(provenance)}.",
         "",
     ]
     (out_dir / "README.md").write_text("\n".join(readme_lines), encoding="utf-8")

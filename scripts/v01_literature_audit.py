@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -57,10 +58,56 @@ SYNTHETIC_STRESS_CASES = (
     {
         "case_id": "SYN-POS-05",
         "text": "Synthetic note: confirmed Carukia barnesi sting 30 min prior with severe back pain and diaphoresis.",
-        "expected_decision": "assert_irukandji_syndrome_features",
-        "reason": "explicit_source_support",
+        "expected_decision": "synthetic_feature_pattern_match",
+        "reason": "declared_synthetic_grammar",
+    },
+    {
+        "case_id": "SYN-NONE-06",
+        "text": "Synthetic note: confirmed Carukia barnesi sting 30 min prior.",
+        "expected_decision": "abstain",
+        "reason": "no_feature_evidence",
+    },
+    {
+        "case_id": "SYN-NEG-FEATURE-07",
+        "text": "Synthetic note: confirmed Carukia barnesi sting 30 min prior with no severe back pain and no diaphoresis.",
+        "expected_decision": "abstain",
+        "reason": "negated_features",
+    },
+    {
+        "case_id": "SYN-HISTORY-08",
+        "text": "Synthetic note: confirmed Carukia barnesi sting 30 min prior with a history of severe back pain and diaphoresis.",
+        "expected_decision": "abstain",
+        "reason": "historical_features",
+    },
+    {
+        "case_id": "SYN-SUBJECT-09",
+        "text": "Synthetic note: confirmed Carukia barnesi sting 30 min prior with mother reporting severe back pain and diaphoresis in herself.",
+        "expected_decision": "abstain",
+        "reason": "other_subject",
+    },
+    {
+        "case_id": "SYN-CONTRADICTION-10",
+        "text": "Synthetic note: confirmed Carukia barnesi sting 30 min prior with severe back pain and diaphoresis. These symptoms are denied on review.",
+        "expected_decision": "abstain",
+        "reason": "additional_clause_outside_grammar",
     },
 )
+
+
+def classify_synthetic_note(text: str) -> str:
+    """Recognize one invented grammar; abstain on every other text.
+
+    This is neither a clinical extractor nor a syndrome diagnosis. Full-string
+    matching deliberately excludes unknown clauses, subjects and temporal scope.
+    Expected labels and fixture identifiers are not inputs to the decision.
+    """
+    pattern = (
+        r"synthetic note: confirmed carukia barnesi sting [1-9][0-9]* min prior "
+        r"with severe back pain and diaphoresis\."
+    )
+    if re.fullmatch(pattern, text.strip(), re.IGNORECASE):
+        return "synthetic_feature_pattern_match"
+    return "abstain"
 
 
 @dataclass(frozen=True)
@@ -114,16 +161,7 @@ def evaluate_synthetic_stress_cases() -> dict[str, Any]:
     results: list[dict[str, Any]] = []
     unsupported_assertions = 0
     for case in SYNTHETIC_STRESS_CASES:
-        lower = case["text"].lower()
-        negated = any(tok in lower for tok in ("denies ", "no ", "without "))
-        hedged = any(tok in lower for tok in ("possible", "unclear", "either ", "unresolved"))
-        missing_time = "time missing" in lower or "missing" in lower
-        has_confirmed_taxon = "confirmed carukia barnesi" in lower
-        has_timing = "min prior" in lower
-        if not negated and not hedged and not missing_time and has_confirmed_taxon and has_timing:
-            predicted = "assert_irukandji_syndrome_features"
-        else:
-            predicted = "abstain"
+        predicted = classify_synthetic_note(case["text"])
         passed = predicted == case["expected_decision"]
         if predicted != "abstain" and case["expected_decision"] == "abstain":
             unsupported_assertions += 1
@@ -137,8 +175,10 @@ def evaluate_synthetic_stress_cases() -> dict[str, Any]:
             }
         )
     return {
-        "schema_version": 1,
-        "scope": "Purely synthetic extraction abstention stress suite; not clinical validation",
+        "schema_version": 2,
+        "scope": "Closed-grammar synthetic demonstration; not clinical extraction validation",
+        "production_extractor_validation": False,
+        "clinical_diagnosis": False,
         "total_cases": len(results),
         "passed_cases": sum(1 for r in results if r["passed"]),
         "unsupported_issued_assertions": unsupported_assertions,
@@ -214,16 +254,25 @@ def run_v01_audit(
         literature_groups.append(
             {
                 "query_label": label,
+                "query": query,
                 "pubmed_total_count": pm_count,
                 "europepmc_returned": len(records),
+                "europepmc_reported_hits": epmc_json.get("hitCount"),
+                "europepmc_requested_page_size": 10,
+                "pages_requested": 1,
+                "followed_next_cursor": False,
+                "relevance_screened": False,
                 "records": records,
             }
         )
 
     stress = evaluate_synthetic_stress_cases()
     lit_payload = {
-        "schema_version": 1,
-        "scope": "Public Australian clinical toxinology surveillance literature inventory",
+        "schema_version": 2,
+        "scope": "Unscreened first-page metadata samples and separate PubMed hit counts",
+        "systematic_review": False,
+        "novelty_established": False,
+        "cross_provider_deduplicated": False,
         "queries": literature_groups,
     }
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -241,15 +290,17 @@ def run_v01_audit(
         "# V01 clinical toxinology literature audit and synthetic stress suite",
         "",
         "Date: 13 December 2026 (Australia/Brisbane). Scope: public Europe PMC",
-        "and PubMed metadata inventory plus purely synthetic abstention stress",
-        "checks. No real patient rows or clinical admission claims are included.",
+        "first-page metadata samples and separate PubMed counts, with no relevance",
+        "screening or cross-provider deduplication. This is not a systematic review",
+        "or a novelty determination. The closed-grammar synthetic demonstration",
+        "does not validate a clinical extractor or diagnose a syndrome.",
         "",
         "## Summary",
         "",
         f"- Literature query groups audited: {len(literature_groups)}.",
         f"- Synthetic stress cases passed: {stress['passed_cases']}/{stress['total_cases']}.",
         f"- Unsupported issued assertions: {stress['unsupported_issued_assertions']}.",
-        f"- SHA-256-pinned HTTP requests logged: {len(provenance)}.",
+        f"- HTTP responses logged with observed SHA-256 digests: {len(provenance)}.",
         "",
     ]
     (out_dir / "README.md").write_text("\n".join(readme_lines), encoding="utf-8")
