@@ -6,6 +6,7 @@ import hashlib
 import io
 import json
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -451,7 +452,335 @@ class MaskAndReceipt(unittest.TestCase):
                 patch.object(sys, "argv", ["epic_reference", "--output", str(output)]),
             ):
                 self.assertEqual(q.main(), 1)
-                qualify.assert_called_once_with(q.CONTRACT, output)
+                qualify.assert_called_once_with(q.CONTRACT, output, None)
+
+
+class NativeReferenceReceiving(unittest.TestCase):
+    def fixture(self, root):
+        rows = [
+            ("cg00000001_TC21", ("chr1", "0", "+"), "2", "."),
+            ("cg00000001_TC22", ("chr1", "0", "+"), "G", "C"),
+            ("cg00000002_BC11", None, "R", "."),
+            ("ch.1.1_BC11", ("chrX", "10", "-"), "G", "T"),
+        ]
+        pins = reference(root, "EPICv2", rows)
+        tracks = ["M_general", *q.Q_TRACKS, "M_other"]
+        bits = [
+            ["1", "1", "0", "0", "0", "0", "0"],
+            ["0", "0", "1", "0", "0", "0", "0"],
+            ["1", "0", "0", "0", "0", "0", "1"],
+            ["0"] * 7,
+        ]
+        ordering = list(q.table_rows(root / "EPICv2.ordering.tsv.gz", q.ORDER_HEADER, 4))
+        coords = list(q.table_rows(root / "EPICv2.hg38.coord.tsv.gz", q.COORD_HEADER, 4))
+        tables = {
+            "yame": (tracks, bits),
+            "named_mask": (
+                [*q.ORDER_HEADER, *tracks],
+                [a + b for a, b in zip(ordering, bits, strict=True)],
+            ),
+            "named_coordinates": (
+                [*q.ORDER_HEADER, *q.COORD_HEADER],
+                [a + b for a, b in zip(ordering, coords, strict=True)],
+            ),
+            "api": (
+                ["Probe_ID", "Q", "ext_code"],
+                [
+                    [row[0], "1" if i < 2 else "0", ["0", "1", "0", "2"][i]]
+                    for i, row in enumerate(ordering)
+                ],
+            ),
+        }
+        paths = {key: root / f"{key}.tsv" for key in tables}
+        for key, (header, values) in tables.items():
+            paths[key].write_text("".join("\t".join(row) + "\n" for row in [header, *values]))
+        return pins, tracks, paths
+
+    def test_all_tracks_literal_identity_native_q_and_extension_denominators(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            _, tracks, paths = self.fixture(root)
+            result = q.receive_native_rows(root, "EPICv2", 4, tracks, paths)
+        self.assertEqual(result["full_probe_rows"], 4)
+        self.assertEqual(result["native_Q"]["set_rows"], 2)
+        self.assertEqual(
+            result["Q_vs_M_general"], {"both": 1, "Q_only": 1, "M_general_only": 1, "neither": 1}
+        )
+        self.assertFalse(result["Q_equals_M_general"])
+        self.assertEqual(
+            result["tracks"]["M_general"]["ordered_bits_sha256"],
+            hashlib.sha256(b"1\n0\n1\n0\n").hexdigest(),
+        )
+        self.assertEqual(result["extension_codes"], {"0": 2, "1": 1, "2": 1})
+        self.assertTrue(result["extension_mask_exclusion_recomputed"])
+        self.assertFalse(result["real_array_parity_accepted"])
+
+    def test_native_missing_extra_reordered_nonbinary_q_and_coordinate_rows_fail(self):
+        for scenario in [
+            "missing",
+            "extra",
+            "header",
+            "nonbinary",
+            "identity",
+            "coordinate",
+            "q",
+            "ext_code",
+            "extension_exclusion",
+            "short_all",
+        ]:
+            with self.subTest(scenario=scenario), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                _, tracks, paths = self.fixture(root)
+                key = {
+                    "identity": "named_mask",
+                    "coordinate": "named_coordinates",
+                    "q": "api",
+                    "ext_code": "api",
+                }.get(scenario, "yame")
+                lines = paths[key].read_text().splitlines()
+                if scenario == "missing":
+                    lines.pop()
+                elif scenario == "extra":
+                    lines.append(lines[-1])
+                elif scenario == "header":
+                    lines[0] = "wrong"
+                elif scenario == "nonbinary":
+                    lines[1] = "2" + lines[1][1:]
+                elif scenario == "identity":
+                    lines[1] = lines[1].replace("cg00000001_TC21", "cg00000001")
+                elif scenario == "coordinate":
+                    lines[1] = lines[1].replace("chr1\t0", "chr1\t1")
+                elif scenario == "q":
+                    lines[1] = "cg00000001_TC21\t0\t0"
+                elif scenario == "ext_code":
+                    lines[2] = "cg00000001_TC22\t1\t2"
+                elif scenario == "extension_exclusion":
+                    write_table(
+                        root / "EPICv2.typeI_ext.tsv.gz", ["ext"], [["C"], ["C"], ["."], ["T"]]
+                    )
+                    api = (
+                        paths["api"]
+                        .read_text()
+                        .replace("cg00000001_TC21\t1\t0", "cg00000001_TC21\t1\t1")
+                    )
+                    paths["api"].write_text(api)
+                elif scenario == "short_all":
+                    for path in paths.values():
+                        path.write_text("\n".join(path.read_text().splitlines()[:-1]) + "\n")
+                    write_table(
+                        root / "EPICv2.ordering.tsv.gz",
+                        q.ORDER_HEADER,
+                        list(q.table_rows(root / "EPICv2.ordering.tsv.gz", q.ORDER_HEADER, 4))[:3],
+                    )
+                    write_table(
+                        root / "EPICv2.hg38.coord.tsv.gz",
+                        q.COORD_HEADER,
+                        list(q.table_rows(root / "EPICv2.hg38.coord.tsv.gz", q.COORD_HEADER, 4))[
+                            :3
+                        ],
+                    )
+                    write_table(root / "EPICv2.typeI_ext.tsv.gz", ["ext"], [["."], ["C"], ["."]])
+                    lines.pop()
+                paths[key].write_text("\n".join(lines) + "\n")
+                with self.assertRaises(ValueError):
+                    q.receive_native_rows(root, "EPICv2", 4, tracks, paths)
+
+    def test_native_process_limits_failure_timeout_and_bounded_outputs(self):
+        with patch.object(q.resource, "setrlimit") as limit:
+            q.native_limits()
+            self.assertEqual(limit.call_count, 4)
+            limit.assert_any_call(q.resource.RLIMIT_FSIZE, (q.MAX_TSV_BYTES, q.MAX_TSV_BYTES))
+        for scenario in ["valid", "exit", "timeout", "stderr", "stdout"]:
+            with self.subTest(scenario=scenario), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                commands = []
+
+                def run(command, scenario=scenario, **kwargs):
+                    self.assertEqual(kwargs["preexec_fn"], q.native_limits)
+                    self.assertEqual(kwargs["timeout"], q.NATIVE_TIMEOUT_SECONDS)
+                    self.assertEqual(kwargs["stdin"], subprocess.DEVNULL)
+                    kwargs["stdout"].write(b"output")
+                    kwargs["stderr"].write(b"error")
+                    if scenario == "timeout":
+                        raise subprocess.TimeoutExpired(command, 180)
+                    return subprocess.CompletedProcess(command, 1 if scenario == "exit" else 0)
+
+                with (
+                    patch.object(q.subprocess, "run", side_effect=run),
+                    patch.object(q, "CHUNK", 1 if scenario == "stderr" else q.CHUNK),
+                    patch.object(
+                        q, "MAX_TSV_BYTES", 1 if scenario == "stdout" else q.MAX_TSV_BYTES
+                    ),
+                ):
+                    if scenario == "valid":
+                        q.native_command(["reader"], root, root / "out", commands)
+                    else:
+                        with self.assertRaises((ValueError, subprocess.TimeoutExpired)):
+                            q.native_command(["reader"], root, root / "out", commands)
+                self.assertEqual(
+                    commands[0]["status"], "passed" if scenario == "valid" else "failed"
+                )
+                self.assertEqual(
+                    commands[0]["stdout_sha256"], hashlib.sha256(b"output").hexdigest()
+                )
+
+    def test_native_export_commands_use_explicit_pins_and_receive_all_rows(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            pins, tracks, paths = self.fixture(root)
+            calls = []
+
+            def run(command, work, output, commands):
+                calls.append(command)
+                key = next(key for key in paths if output.name == f"EPICv2.native-{key}.tsv")
+                shutil.copyfile(paths[key], output)
+
+            with (
+                patch.object(q, "mask_lineage", return_value={"tracks": tracks}),
+                patch.object(q, "native_command", side_effect=run),
+            ):
+                result = q.native_census(root, "EPICv2", pins, root / "source", root / "driver", [])
+            self.assertEqual(len(calls), 4)
+            self.assertEqual(
+                calls[0][1:7],
+                ["unpack", "-C", "-c", "-s", "65536", str(root / "EPICv2.hg38.mask.cm")],
+            )
+            self.assertEqual(result["full_probe_rows"], 4)
+            with (
+                patch.object(q, "mask_lineage", return_value={"tracks": list(q.Q_TRACKS)}),
+                self.assertRaisesRegex(ValueError, "M_general"),
+            ):
+                q.native_census(root, "EPICv2", pins, root, root / "driver", [])
+
+    def test_native_preparation_checks_source_licenses_objects_and_compiler(self):
+        for scenario in ["valid", "revision", "license", "objects", "binary", "compiler", "config"]:
+            with self.subTest(scenario=scenario), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                checkout = root / "source"
+                files = [
+                    "LICENSE",
+                    "YAME/LICENSE",
+                    "Makefile",
+                    "include/sesame.h",
+                    "src/mask.c",
+                    "src/index.c",
+                    "src/describe.c",
+                    "src/qc.c",
+                    "YAME/Makefile",
+                    "YAME/src/unpack.c",
+                    "YAME/src/cdata.h",
+                    "sesame",
+                    "YAME/yame",
+                ]
+                for name in files:
+                    path = checkout / name
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(b"synthetic pinned source")
+                for path in checkout.glob("src/*.c"):
+                    path.with_suffix(".o").write_bytes(b"synthetic object")
+                entry = {
+                    "source_repository": "https://github.com/zhou-lab/sesame.git",
+                    "source_revision": q.NATIVE_REVISION,
+                    "yame_revision": q.YAME_REVISION,
+                    "license": "synthetic license for test only",
+                    **{name: pin(checkout / name) for name in ["LICENSE", "YAME/LICENSE"]},
+                }
+                if scenario == "revision":
+                    entry["source_revision"] = "a" * 40
+                elif scenario == "license":
+                    (checkout / "LICENSE").write_bytes(b"changed")
+                elif scenario == "objects":
+                    (checkout / "src/mask.o").unlink()
+                elif scenario == "binary":
+                    (checkout / "sesame").unlink()
+                evidence = {}
+                calls = []
+
+                def run(command, work, output, commands, scenario=scenario, calls=calls):
+                    calls.append(command)
+                    if command[-1] == "--libs":
+                        output.write_text("x" * 8193 if scenario == "config" else "-lz -lm\n")
+                    else:
+                        Path(command[-1]).write_bytes(b"synthetic adapter")
+
+                with (
+                    patch.object(q, "check_source") as source,
+                    patch.object(q, "native_command", side_effect=run),
+                    patch.object(
+                        q.shutil,
+                        "which",
+                        return_value=None if scenario == "compiler" else "/usr/bin/cc",
+                    ),
+                ):
+                    if scenario == "valid":
+                        driver = q.prepare_native(
+                            checkout, {"native_reference": entry}, root, evidence
+                        )
+                        self.assertEqual(evidence["adapter_binary_sha256"], q.digest(driver))
+                        source.assert_called_once_with(checkout, entry)
+                        self.assertEqual(calls[-1][-4:-2], ["-lz", "-lm"])
+                        self.assertEqual(len(evidence["linked_object_sha256"]), 4)
+                    else:
+                        with self.assertRaises(ValueError):
+                            q.prepare_native(checkout, {"native_reference": entry}, root, evidence)
+
+    def test_optional_native_receipt_cannot_pass_after_binary_drift(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            entries = {}
+            for name, identity in [("EPIC", "cg00000001"), ("EPICv2", "cg00000001_TC21")]:
+                entries[name] = reference(root, name, [(identity, ("chr1", "0", "+"), "2", ".")])
+            checkout = root / "source"
+            (checkout / "YAME").mkdir(parents=True)
+            for path in (checkout / "sesame", checkout / "YAME/yame"):
+                path.write_bytes(b"native binary")
+            output = root / "receipt.json"
+            for drift in [False, True]:
+
+                def prepare(checkout, contract, work, evidence, drift=drift):
+                    evidence["commands"] = []
+                    evidence["binary_sha256"] = {
+                        "sesame": "0" * 64 if drift else q.digest(checkout / "sesame"),
+                        "yame": q.digest(checkout / "YAME/yame"),
+                    }
+                    return work / "adapter"
+
+                def fetch(entry, target):
+                    shutil.copyfile(root / target.name, target)
+                    return entry["sha256"]
+
+                with (
+                    patch.object(
+                        q,
+                        "load_contract",
+                        return_value={"platforms": entries, "native_reference": {}},
+                    ),
+                    patch.object(q, "fetch_asset", side_effect=fetch),
+                    patch.object(q, "prepare_native", side_effect=prepare),
+                    patch.object(
+                        q, "native_census", return_value={"status": "synthetic-test-only"}
+                    ) as census,
+                    patch.object(q, "check_source"),
+                    patch.object(q, "git", return_value="a" * 40),
+                ):
+                    self.assertEqual(q.qualify(q.CONTRACT, output, checkout), 1 if drift else 0)
+                    self.assertEqual(census.call_count, 2)
+                receipt = json.loads(output.read_text())
+                self.assertEqual(receipt["native_mask_receiving_qualified"], not drift)
+                self.assertEqual(
+                    receipt["status"],
+                    "failed" if drift else "passed_native_reference_receiving_only",
+                )
+            with (
+                patch.object(q, "qualify", return_value=0) as qualify,
+                patch.object(
+                    sys,
+                    "argv",
+                    ["epic_reference", "--output", str(output), "--native-checkout", str(checkout)],
+                ),
+            ):
+                self.assertEqual(q.main(), 0)
+                qualify.assert_called_once_with(q.CONTRACT, output, checkout)
 
 
 if __name__ == "__main__":

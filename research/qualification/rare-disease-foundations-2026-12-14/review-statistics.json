@@ -49,6 +49,132 @@
       "id": "STAT-ADV-04",
       "observed": "All relevant flags remain false, biological independence is explicitly not established, and the scope describes synthetic foundations only. Real-world identity/selection/covariance remain untested.",
       "status": "held"
+    },
+    {
+      "challenge": "A formatting repair could drop a qualifier, change method ownership or weaken a scientific/dependence hold.",
+      "decision_impact": "Accept only the note layout repair; no numerical, scientific or current-head CI acceptance is inferred.",
+      "evidence": [
+        "E08"
+      ],
+      "execution": "actual documentation diff and exact boundary/cell-content comparison",
+      "id": "STAT-ADV-05",
+      "observed": "All five original boundary/implementation/rule tuples are retained. Outside-block bytes are identical; statistical code, fixture and receipt hashes are unchanged.",
+      "status": "resolved"
+    },
+    {
+      "challenge": "The externally merged formatting variant could differ from the earlier reviewed local variant and leave the current report bound to stale bytes or altered method rules.",
+      "decision_impact": "Advance only the current merged bindings; preserve prior review history and scoped acceptance.",
+      "evidence": [
+        "E08",
+        "E09"
+      ],
+      "execution": "actual merged-blob/worktree comparison and exact reconstruction of all five original table tuples",
+      "id": "STAT-ADV-06",
+      "observed": "All six candidate files equal merged aedbc036. Only the note/test bindings changed; the merged note retains all five original tuples and unchanged surrounding bytes. Historical 86f0405/8a7db23 note identities remain recorded.",
+      "status": "resolved"
+    },
+    {
+      "challenge": "A dynamically derived expected fixture pin or an unchecked returned receipt hash could allow fixture drift to pass the end-to-end test.",
+      "decision_impact": "Accept the stronger byte-identity checks; no additional numerical/scientific qualification is inferred.",
+      "evidence": [
+        "E09",
+        "E10"
+      ],
+      "execution": "actual affected CLI test plus two controlled temporary-file/mock negative executions",
+      "id": "STAT-ADV-07",
+      "observed": "The expected pin is a literal independently frozen value. Changed fixture bytes fail before subprocess execution; a successful subprocess with a wrong returned contract hash fails. The actual committed fixture CLI run passes.",
+      "status": "resolved"
+    }
+  ],
+  "amendments": [
+    {
+      "actual_review": {
+        "all_current_note_lines_at_most_80_characters": true,
+        "all_other_bound_candidate_hashes_unchanged": true,
+        "lint_policy_change": false,
+        "method_owner_and_receiving_rule_wording_preserved": true,
+        "method_rows_compared": 5,
+        "new_maximum_line_characters": 79,
+        "numerical_or_test_suite_reexecution": false,
+        "old_maximum_line_characters": 203,
+        "prefix_and_suffix_outside_table_byte_identical": true,
+        "source": "git show at prior_delivery_head compared with current working-tree bytes"
+      },
+      "current_identity": {
+        "bytes": 6307,
+        "sha256": "8a7db23f1d497d8f9ce9696d1228a87013c3f84f1c816035977bfcc0563a9fa6"
+      },
+      "decision": "Accept the formatting-only note amendment. Method ownership, units, ordinary/moderated uncertainty, complete-family denominators, dependence rejection, synthetic-only claims and scientific holds are unchanged.",
+      "history_preservation": "Existing findings, executed test results, original E04 file snapshot and E07 shell-command formatting amendment are retained unchanged. Only the top-level current note candidate binding and byte count are advanced; this amendment preserves both old and new note identities.",
+      "id": "STAT-DOC-AMENDMENT-02",
+      "observed_date": "2026-12-14",
+      "path": "research/qualification/rare-disease-foundations-2026-12-14/statistical-receiving.md",
+      "previous_identity": {
+        "bytes": 6193,
+        "sha256": "86f0405fe5bab7a7cec8e7b96f6500332ee640ab913196e74fe6ef43a3786595"
+      },
+      "previous_report_sha256": "70ce263d6cc21dfaa06c863845251b2979c6b728c1f25b3002ba86b4b7acffc5",
+      "prior_delivery_head": "a188047bcb47d2dd3cc453ca87961c7e0878d668",
+      "remaining_gate": "The integrator must obtain the relevant current-head lint/provider check; this read-only semantic comparison does not claim that CI has rerun or passed.",
+      "reviewer": "/root/rust_exchange",
+      "scope": "Statistical receiving note only: convert the five three-column method-boundary table rows into wrapped lists. README.md and all other edits are outside this amendment review.",
+      "timezone": "Australia/Brisbane",
+      "trigger": {
+        "CI_log_independently_opened_by_this_reviewer": false,
+        "github_job_id": 151252807559,
+        "github_run_id": 49168260008,
+        "job": "universal-health",
+        "source": "integrator-reported public CI MD013 finding"
+      }
+    },
+    {
+      "actual_review": {
+        "additional_pin_counterexamples_rejected": 2,
+        "affected_cli_tests_passed": 1,
+        "all_original_boundary_implementation_and_receiving_rule_wording_preserved": true,
+        "comparison_to_prior_local_8a7_note": "Earlier amendment2 already binds its semantics to the same original five table tuples. This amendment directly compares the merged 876545 note to the original a188047 table, not to an unavailable reconstructed copy of the local 8a7 note.",
+        "full_52_test_suite_rerun": false,
+        "merged_note_maximum_line_characters": 79,
+        "method_tuples_compared": 5,
+        "new_numerical_method_or_tolerance_change": false,
+        "note_prefix_and_suffix_outside_method_block_byte_identical_to_a188047": true,
+        "provider_ci_or_merge_receiving_reexecuted": false,
+        "receiver_fixture_retained_receipt_and_verification_hashes_unchanged": true,
+        "test_change": "Exactly three added lines: literal frozen fixture hash, assert actual fixture digest equals it, assert returned contract_sha256 equals it.",
+        "worktree_matches_merged_revision_for_all_six_bound_statistical_files": true
+      },
+      "current_bindings": {
+        "research/qualification/rare-disease-foundations-2026-12-14/statistical-receiving.md": {
+          "bytes": 6169,
+          "sha256": "876545b885281992dd899acb27c64a26377fac8f2ef9e42c851144ee5e20749c"
+        },
+        "scripts/tests/test_rare_disease_receiving.py": {
+          "bytes": 24755,
+          "sha256": "52a530d1bf534bc670066f7b58efe0015c0a16a09794d510f436fd202bd246f0"
+        }
+      },
+      "decision": "Accept the actual merged note formatting and strengthened fixture-pin tests. No change to statistical method ownership, uncertainty units, complete-family denominators, dependence rejection, synthetic-only scope or broader held scientific claims.",
+      "history_preservation": "Original findings, 52-test/10-counterexample observations, E04 source snapshots, E07 formatting history, E08 local formatting review and amendment2 remain unchanged. Current top-level candidate revision and note/test bindings advance to the actual merged files; this entry retains every superseded binding and the prior report checksum.",
+      "id": "STAT-MERGED-PR267-AMENDMENT-03",
+      "merged_revision": "aedbc0362141223de8bdc2fa500c41b71a154d5f",
+      "observed_date": "2026-12-14",
+      "original_review_candidate_revision": "cac228deb8557f4e65753d14de4d4e887ace5fbe",
+      "previous_bindings": {
+        "research/qualification/rare-disease-foundations-2026-12-14/statistical-receiving.md": {
+          "bytes": 6307,
+          "scope": "local formatting candidate previously reviewed in amendment2; superseded by merged note bytes",
+          "sha256": "8a7db23f1d497d8f9ce9696d1228a87013c3f84f1c816035977bfcc0563a9fa6"
+        },
+        "scripts/tests/test_rare_disease_receiving.py": {
+          "bytes": 24560,
+          "sha256": "85b7918a39de4de49bd41746c7a154874ec1c92239f3d8edbb611064815fb2e7"
+        }
+      },
+      "previous_report_sha256": "867f928acee4fda3c0b6f06556208912dbfd90e02d636cd8f0363452c624724d",
+      "prior_delivery_head": "a188047bcb47d2dd3cc453ca87961c7e0878d668",
+      "reviewer": "/root/rust_exchange",
+      "scope": "Reconcile current statistical bindings with the actual merged PR267 note formatting and three added fixture/receipt hash assertions. No implementation, fixture, receipt, numerical tolerance, other review or integration gate is modified.",
+      "timezone": "Australia/Brisbane"
     }
   ],
   "attempted_falsification": {
@@ -105,7 +231,30 @@
         "name": "unknown_input_field"
       }
     ],
+    "documentation_amendment": {
+      "actual_scope": "five method table rows versus wrapped list items",
+      "id": "STAT-DOC-AMENDMENT-02",
+      "method": "Reconstruct expected list text from original three-column cells; normalize whitespace within the transformed block; compare exact unchanged prefix/suffix and all other candidate hashes.",
+      "outcome": "No dropped or altered method/rule wording; all current note lines at most 80 characters.",
+      "tests_reexecuted": false
+    },
     "execution": "actual",
+    "merged_PR267_reconciliation": {
+      "affected_cli_tests_passed": 1,
+      "execution": "actual",
+      "id": "STAT-MERGED-PR267-AMENDMENT-03",
+      "negative_checks": [
+        {
+          "case": "valid_JSON_fixture_bytes_changed",
+          "outcome": "rejected_by_frozen_fixture_assertion_before_subprocess"
+        },
+        {
+          "case": "success_exit_with_wrong_returned_contract_pin",
+          "outcome": "rejected_by_frozen_receipt_assertion"
+        }
+      ],
+      "original_52_test_suite_reexecuted": false
+    },
     "positive_challenges": [
       "Byte-exact retained receipt replay",
       "Independent native FE estimate/SE/Q and normal-reference p calculations",
@@ -124,20 +273,21 @@
   "candidate_file_bytes": {
     "research/qualification/rare-disease-foundations-2026-12-14/statistical-fixture.json": 10848,
     "research/qualification/rare-disease-foundations-2026-12-14/statistical-receipt.json": 38881,
-    "research/qualification/rare-disease-foundations-2026-12-14/statistical-receiving.md": 6193,
+    "research/qualification/rare-disease-foundations-2026-12-14/statistical-receiving.md": 6169,
     "research/qualification/rare-disease-foundations-2026-12-14/statistical-verification.json": 4658,
     "scripts/rare_disease_receiving.py": 16796,
-    "scripts/tests/test_rare_disease_receiving.py": 24560
+    "scripts/tests/test_rare_disease_receiving.py": 24755
   },
   "candidate_file_sha256": {
     "research/qualification/rare-disease-foundations-2026-12-14/statistical-fixture.json": "7bd44ba942a83f0a6af676cbf5f7b92684bb43134b5384e1baee64bfed101ec9",
     "research/qualification/rare-disease-foundations-2026-12-14/statistical-receipt.json": "619e36f19c828964016a580c158a6e238e5b3f65bd1df4a276233b7c5a894762",
-    "research/qualification/rare-disease-foundations-2026-12-14/statistical-receiving.md": "86f0405fe5bab7a7cec8e7b96f6500332ee640ab913196e74fe6ef43a3786595",
+    "research/qualification/rare-disease-foundations-2026-12-14/statistical-receiving.md": "876545b885281992dd899acb27c64a26377fac8f2ef9e42c851144ee5e20749c",
     "research/qualification/rare-disease-foundations-2026-12-14/statistical-verification.json": "caea72c113e8d0274156e8c9a929a95ce3791984cf11287c40bcbd0608437495",
     "scripts/rare_disease_receiving.py": "c9263ecc2ef044cb366d0d1d06ab767582fdd5309baeab38b6a29ab6e1decf7f",
-    "scripts/tests/test_rare_disease_receiving.py": "85b7918a39de4de49bd41746c7a154874ec1c92239f3d8edbb611064815fb2e7"
+    "scripts/tests/test_rare_disease_receiving.py": "52a530d1bf534bc670066f7b58efe0015c0a16a09794d510f436fd202bd246f0"
   },
-  "candidate_revision": "cac228deb8557f4e65753d14de4d4e887ace5fbe",
+  "candidate_identity_note": "The current binding is the actually merged aedbc0362141223de8bdc2fa500c41b71a154d5f statistical files. Original review evidence was gathered on the cac228de base and is preserved; amendment3 reviews only the externally merged note formatting and three fixed-fixture assertions. Candidate file hashes below, rather than a later unrelated working-tree edit, define this statistical snapshot.",
+  "candidate_revision": "aedbc0362141223de8bdc2fa500c41b71a154d5f",
   "candidate_tree_state": "Uncommitted candidate over the stated base; the exact reviewed statistical scope is bound by candidate_file_sha256, not by the base alone.",
   "decision": {
     "biological_independence": "not_established",
@@ -145,13 +295,14 @@
     "bounded_synthetic_statistical_receiving": "accepted on the exact examined files after actual independent verification",
     "clinical_inference": false,
     "integrated_native_hook_or_hosted_receiving": "not assessed by this review",
+    "merged_PR267_statistical_binding": "reconciled and accepted at aedbc0362141223de8bdc2fa500c41b71a154d5f; receiver, fixture and retained receipt unchanged",
     "n1_frozen": false,
     "required_repairs": [],
     "reviewer_authored_Rust_contribution": "not assessed in this report",
     "scientific_admission": false,
     "shared_control_E4": "held; requires qualified joint contrast"
   },
-  "decision_impact": "No blocking defect was found in this bounded statistical adapter. Accept only the exact reviewed local synthetic receiving behavior. The executed falsification checks support named identity, complete family handling and explicit uncertainty/dependence boundaries; they do not authorize broader scientific claims or replace mandatory integrated gates.",
+  "decision_impact": "No blocking defect was found in this bounded statistical adapter. Accept only the exact reviewed local synthetic receiving behavior. The executed falsification checks support named identity, complete family handling and explicit uncertainty/dependence boundaries; they do not authorize broader scientific claims or replace mandatory integrated gates. Amendment3 additionally accepts the actual merged note and strengthened fixture/receipt hash assertions after one affected CLI pass and two rejected pin counterexamples; no broader inference or full-suite rerun is claimed.",
   "evidence": {
     "E01": {
       "identity": {
@@ -288,6 +439,122 @@
       "kind": "documentation_readback_amendment",
       "original_reviewed_sha256": "baecafddcc19c881d3f1a8802a6bdd682cb4eab2d2c1206ca06bdda2f923c3bc",
       "path": "research/qualification/rare-disease-foundations-2026-12-14/statistical-receiving.md"
+    },
+    "E08": {
+      "actual_review": {
+        "all_current_note_lines_at_most_80_characters": true,
+        "all_other_bound_candidate_hashes_unchanged": true,
+        "lint_policy_change": false,
+        "method_owner_and_receiving_rule_wording_preserved": true,
+        "method_rows_compared": 5,
+        "new_maximum_line_characters": 79,
+        "numerical_or_test_suite_reexecution": false,
+        "old_maximum_line_characters": 203,
+        "prefix_and_suffix_outside_table_byte_identical": true,
+        "source": "git show at prior_delivery_head compared with current working-tree bytes"
+      },
+      "current_identity": {
+        "bytes": 6307,
+        "sha256": "8a7db23f1d497d8f9ce9696d1228a87013c3f84f1c816035977bfcc0563a9fa6"
+      },
+      "decision": "Accept the formatting-only note amendment. Method ownership, units, ordinary/moderated uncertainty, complete-family denominators, dependence rejection, synthetic-only claims and scientific holds are unchanged.",
+      "history_preservation": "Existing findings, executed test results, original E04 file snapshot and E07 shell-command formatting amendment are retained unchanged. Only the top-level current note candidate binding and byte count are advanced; this amendment preserves both old and new note identities.",
+      "id": "STAT-DOC-AMENDMENT-02",
+      "observed_date": "2026-12-14",
+      "path": "research/qualification/rare-disease-foundations-2026-12-14/statistical-receiving.md",
+      "previous_identity": {
+        "bytes": 6193,
+        "sha256": "86f0405fe5bab7a7cec8e7b96f6500332ee640ab913196e74fe6ef43a3786595"
+      },
+      "previous_report_sha256": "70ce263d6cc21dfaa06c863845251b2979c6b728c1f25b3002ba86b4b7acffc5",
+      "prior_delivery_head": "a188047bcb47d2dd3cc453ca87961c7e0878d668",
+      "remaining_gate": "The integrator must obtain the relevant current-head lint/provider check; this read-only semantic comparison does not claim that CI has rerun or passed.",
+      "reviewer": "/root/rust_exchange",
+      "scope": "Statistical receiving note only: convert the five three-column method-boundary table rows into wrapped lists. README.md and all other edits are outside this amendment review.",
+      "timezone": "Australia/Brisbane",
+      "trigger": {
+        "CI_log_independently_opened_by_this_reviewer": false,
+        "github_job_id": 151252807559,
+        "github_run_id": 49168260008,
+        "job": "universal-health",
+        "source": "integrator-reported public CI MD013 finding"
+      }
+    },
+    "E09": {
+      "description": "Actual merged PR267 note/test reconciliation with preserved original method tuples and current file bindings.",
+      "execution": "actual reviewer inspection and executable comparison",
+      "replay_instruction": "From repository root, execute replay_python with pinned Python. It reads exact git blobs/current files and creates only temporary synthetic fixture files; the receipt-hash mutation uses a subprocess mock. No source or retained fixture is edited.",
+      "replay_python": "from pathlib import Path\nimport hashlib\nimport json\nimport re\nimport subprocess\nimport tempfile\nfrom unittest.mock import patch\nfrom scripts.tests import test_rare_disease_receiving as tests\n\nbase=\"a188047bcb47d2dd3cc453ca87961c7e0878d668\"\nmerged=\"aedbc0362141223de8bdc2fa500c41b71a154d5f\"\nnote=\"research/qualification/rare-disease-foundations-2026-12-14/statistical-receiving.md\"\ntest_path=\"scripts/tests/test_rare_disease_receiving.py\"\nold=subprocess.check_output([\"git\",\"show\",base+\":\"+note]).decode()\nnew=subprocess.check_output([\"git\",\"show\",merged+\":\"+note]).decode()\nassert Path(note).read_text()==new\nprefix=\"The method owners remain:\\n\\n\"\nsuffix=\"\\n\\nThe retained native input\"\nold_prefix,old_rest=old.split(prefix,1)\nold_block,old_suffix=old_rest.split(suffix,1)\nnew_prefix,new_rest=new.split(prefix,1)\nnew_block,new_suffix=new_rest.split(suffix,1)\nassert old_prefix==new_prefix and old_suffix==new_suffix\ntuples=[]\nfor row in old_block.splitlines()[2:]:\n    assert row.startswith(\"|\") and row.endswith(\"|\")\n    cells=[cell.strip() for cell in row[1:-1].split(\"|\")]\n    assert len(cells)==3\n    tuples.append(cells)\nexpected=\"\\n\".join(f\"- **{boundary}.** {implementation}. Rule: {rule}\" for boundary,implementation,rule in tuples)\nnormalize=lambda text:re.sub(r\"\\s+\",\" \",text).strip()\nassert normalize(new_block)==normalize(expected)\nassert len(tuples)==5\nassert hashlib.sha256(new.encode()).hexdigest()==\"876545b885281992dd899acb27c64a26377fac8f2ef9e42c851144ee5e20749c\"\nold_test=subprocess.check_output([\"git\",\"show\",base+\":\"+test_path]).decode()\nnew_test=subprocess.check_output([\"git\",\"show\",merged+\":\"+test_path]).decode()\nassert Path(test_path).read_text()==new_test\ninsert1='        frozen = \"7bd44ba942a83f0a6af676cbf5f7b92684bb43134b5384e1baee64bfed101ec9\"\\n        self.assertEqual(digest(contract), frozen)\\n'\ninsert2='        self.assertEqual(result[\"contract_sha256\"], frozen)\\n'\nassert new_test.count(insert1)==1 and new_test.count(insert2)==1\nassert new_test.replace(insert1,\"\").replace(insert2,\"\")==old_test\n\noutcomes=[]\ncase=tests.SyntheticFamilyReceiving(\"test_committed_native_fixture_cli_end_to_end\")\ncase.setUp()\ntry:\n    with tempfile.TemporaryDirectory(prefix=\"stat-fixture-pin-review-\") as folder:\n        altered=Path(folder)/\"statistical-fixture.json\"\n        original=(tests.EVIDENCE/\"statistical-fixture.json\").read_bytes()\n        altered.write_bytes(original+b\" \")\n        json.loads(altered.read_bytes())\n        with patch.object(tests,\"EVIDENCE\",Path(folder)), patch.object(tests.subprocess,\"run\") as runner:\n            try:\n                case.test_committed_native_fixture_cli_end_to_end()\n            except AssertionError:\n                assert runner.call_count==0\n                outcomes.append({\"case\":\"valid_JSON_fixture_bytes_changed\",\"outcome\":\"rejected_by_frozen_fixture_assertion_before_subprocess\"})\n            else:\n                raise AssertionError(\"mutated fixture not rejected\")\nfinally:\n    case.doCleanups()\n\ncase=tests.SyntheticFamilyReceiving(\"test_committed_native_fixture_cli_end_to_end\")\ncase.setUp()\ntry:\n    def changed_result(command,**kwargs):\n        Path(command[-1]).write_text(json.dumps({\"contract_sha256\":\"0\"*64}))\n        return subprocess.CompletedProcess(command,0,\"\",\"\")\n    with patch.object(tests.subprocess,\"run\",side_effect=changed_result) as runner:\n        try:\n            case.test_committed_native_fixture_cli_end_to_end()\n        except AssertionError:\n            assert runner.call_count==1\n            outcomes.append({\"case\":\"success_exit_with_wrong_returned_contract_pin\",\"outcome\":\"rejected_by_frozen_receipt_assertion\"})\n        else:\n            raise AssertionError(\"wrong returned contract pin not rejected\")\nfinally:\n    case.doCleanups()\n\nprint(json.dumps({\"prior_delivery_head\":base,\"merged_revision\":merged,\"method_tuples_compared\":tuples,\"surrounding_note_bytes_unchanged_from_original_table_version\":True,\"merged_note_sha256\":hashlib.sha256(new.encode()).hexdigest(),\"merged_note_bytes\":len(new.encode()),\"merged_note_maximum_line_characters\":max(map(len,new.splitlines())),\"only_test_changes\":\"three added lines binding frozen fixture and returned contract_sha256\",\"merged_test_sha256\":hashlib.sha256(new_test.encode()).hexdigest(),\"merged_test_bytes\":len(new_test.encode()),\"negative_checks\":outcomes},sort_keys=True))\n",
+      "result": {
+        "merged_note_bytes": 6169,
+        "merged_note_maximum_line_characters": 79,
+        "merged_note_sha256": "876545b885281992dd899acb27c64a26377fac8f2ef9e42c851144ee5e20749c",
+        "merged_revision": "aedbc0362141223de8bdc2fa500c41b71a154d5f",
+        "merged_test_bytes": 24755,
+        "merged_test_sha256": "52a530d1bf534bc670066f7b58efe0015c0a16a09794d510f436fd202bd246f0",
+        "method_tuples_compared": [
+          [
+            "Native identity and Gold projection",
+            "`scripts/named_artifact_receiving.py`",
+            "Independently pinned summary; exact inventory and cross-manifests; complete native region family."
+          ],
+          [
+            "Brown regional combination",
+            "`scripts/t02_dmr_pathway_harness.py`",
+            "Ordered p-value and correlation axes match frozen membership; held rows remain null."
+          ],
+          [
+            "CAMERA competitive test",
+            "`scripts/t02_dmr_pathway_harness.py`",
+            "Exact measured synthetic universe; named set membership; missing statistics hold the entire competitive calculation."
+          ],
+          [
+            "Multiplicity",
+            "Existing T02 Benjamini\u2013Hochberg function",
+            "Each whole frozen family, including held records, determines its denominator."
+          ],
+          [
+            "FE, DL, PM and leave-one-study-out",
+            "`scripts/t03_cross_disease_meta_harness.py`",
+            "Ordinary SE only; explicit synthetic separation declarations; no shared-control or covariance-dependent calculation."
+          ]
+        ],
+        "negative_checks": [
+          {
+            "case": "valid_JSON_fixture_bytes_changed",
+            "outcome": "rejected_by_frozen_fixture_assertion_before_subprocess"
+          },
+          {
+            "case": "success_exit_with_wrong_returned_contract_pin",
+            "outcome": "rejected_by_frozen_receipt_assertion"
+          }
+        ],
+        "only_test_changes": "three added lines binding frozen fixture and returned contract_sha256",
+        "prior_delivery_head": "a188047bcb47d2dd3cc453ca87961c7e0878d668",
+        "surrounding_note_bytes_unchanged_from_original_table_version": true
+      },
+      "tool_result_chunks": [
+        "577d6e",
+        "564d9a",
+        "e813bc"
+      ]
+    },
+    "E10": {
+      "command": [
+        "tools/hf-release/.venv/bin/python",
+        "-m",
+        "unittest",
+        "scripts.tests.test_rare_disease_receiving.SyntheticFamilyReceiving.test_committed_native_fixture_cli_end_to_end",
+        "-v"
+      ],
+      "description": "The one test changed by the external merge, run against the actual merged fixture and receiver.",
+      "execution": "actual reviewer run",
+      "exit_code": 0,
+      "original_full_suite_rerun": false,
+      "tests_failed": 0,
+      "tests_passed": 1,
+      "tool_result_chunk": "021268",
+      "unittest_elapsed_seconds": 0.101
     }
   },
   "execution_mode": "Actual separate reviewer agent context. One reviewer performs both R04 and R05; these are not two independent people or simulated reviewers.",
@@ -420,6 +687,54 @@
       "role_id": "R04",
       "severity": "observation",
       "status": "not_applicable"
+    },
+    {
+      "claim_or_check": "Repair MD013 line-length failures without changing the statistical receiving contract or weakening lint policy.",
+      "evidence": [
+        "E08",
+        "research/qualification/rare-disease-foundations-2026-12-14/statistical-receiving.md"
+      ],
+      "id": "STAT-R05-04",
+      "interpretation": "This is a documentation layout repair only. It preserves complete-family handling, ordinary-SE-only meta-analysis, dependence/covariance holds, synthetic input labels and all scientific/clinical/N1 limits. Earlier numerical and adversarial evidence remains applicable at its original scope.",
+      "observation": "The five long method-boundary table rows at the prior delivered head were replaced by five wrapped list items. Independent comparison reconstructed each list from the original three cells and found identical method-owner/receiving-rule wording after whitespace normalization. All bytes before and after that table block are unchanged; all current note lines are at most 80 characters. All other bound statistical code, fixture and receipt hashes remain unchanged.",
+      "recommended_action": "Accept this exact note formatting repair and preserve prior evidence identities; obtain the affected current-head hosted lint/provider result separately. No statistical test rerun or policy exception is needed for the compared note change.",
+      "repair_recheck": {
+        "actual_reviewer_comparison": "Five original table tuples match wrapped list wording; unchanged prefix/suffix and candidate hash checks; maximum line width 80 or less.",
+        "amendment_id": "STAT-DOC-AMENDMENT-02",
+        "current_note_sha256": "8a7db23f1d497d8f9ce9696d1228a87013c3f84f1c816035977bfcc0563a9fa6",
+        "previous_note_sha256": "86f0405fe5bab7a7cec8e7b96f6500332ee640ab913196e74fe6ef43a3786595"
+      },
+      "role_id": "R05",
+      "severity": "minor",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Current statistical review bindings identify the actually merged note and preserve its method/receiving rules.",
+      "evidence": [
+        "E08",
+        "E09"
+      ],
+      "id": "STAT-R05-05",
+      "interpretation": "The external formatting variant changes presentation only. Updating the current binding while retaining both prior snapshots prevents a stale local-doc hash from masquerading as merged evidence.",
+      "observation": "The merged note has SHA256 876545b885281992dd899acb27c64a26377fac8f2ef9e42c851144ee5e20749c rather than the earlier local formatting candidate 8a7db23f. All five boundary/implementation/rule tuples exactly match the original a188047 table after whitespace normalization; surrounding note bytes are unchanged. The worktree equals merged aedbc036 for all six bound statistical files.",
+      "recommended_action": "Use the merged note/test hashes for current receiving and retain the earlier report and amendment history, as this amendment does.",
+      "role_id": "R05",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "The merged end-to-end test independently pins both fixture bytes and the receipt's reported contract identity.",
+      "evidence": [
+        "E09",
+        "E10"
+      ],
+      "id": "STAT-R05-06",
+      "interpretation": "The assertions strengthen snapshot identity without changing production statistics or silently recomputing the expected pin from mutable input. They do not establish biological independence or outcome-blind scientific freezing.",
+      "observation": "The only test changes are three added lines using literal hash 7bd44ba942a83f0a6af676cbf5f7b92684bb43134b5384e1baee64bfed101ec9. The affected actual CLI test passed. A valid-JSON whitespace mutation is rejected before any subprocess, and a mocked successful subprocess returning a different contract_sha256 is rejected by the new receipt assertion.",
+      "recommended_action": "Accept the strengthened fixed-fixture checks; preserve synthetic-only/scientific/dependence holds and the original numerical evidence.",
+      "role_id": "R05",
+      "severity": "observation",
+      "status": "resolved"
     }
   ],
   "limitations": [
@@ -430,9 +745,12 @@
     "This reviewer did not rerun historical R 4.5.2/limma 3.66.0 fits, new coverage, Ruff or Pyright. Contributor records for those checks remain separate from the actual reviewer tests reported here.",
     "No HKSJ p-value/confidence interval, shared-control covariance estimate, direct disease contrast or equivalence calculation is newly qualified.",
     "Full strict verification, installed native-hook execution, hosted receiving, publication and merge remain integrator responsibilities; no result for them is inferred here.",
-    "One actual independent agent covered two roles. This is an internal engineering review, not independent human clinical, institutional or journal review."
+    "One actual independent agent covered two roles. This is an internal engineering review, not independent human clinical, institutional or journal review.",
+    "STAT-DOC-AMENDMENT-02 reviews only statistical-receiving.md formatting and preserved meaning. It does not review the parallel README layout edit or claim a current-head hosted lint/provider rerun.",
+    "STAT-MERGED-PR267-AMENDMENT-03 reconciles the actually merged note and three added fixed-fixture assertions. It runs only the affected CLI test and two pin counterexamples; the original 52-test and 10-counterexample results remain historical observations, not a new full-suite execution."
   ],
   "observed_date": "2026-12-14",
+  "original_candidate_revision": "cac228deb8557f4e65753d14de4d4e887ace5fbe",
   "required_trace": {
     "admitted_cohort_and_exclusions": "No admitted participant cohort. Only existing synthetic native evidence and invented auxiliary constants; all scientific and clinical admission flags false.",
     "claim_or_actual_result": "Bounded complete-family synthetic T02/T03 receiving with existing method owners; no new numerical engine or scientific admission.",
@@ -457,7 +775,11 @@
         "b214fc",
         "f642ee",
         "3dee6c",
-        "b4f366"
+        "b4f366",
+        "577d6e",
+        "564d9a",
+        "021268",
+        "e813bc"
       ],
       "tool_sessions": [
         14257

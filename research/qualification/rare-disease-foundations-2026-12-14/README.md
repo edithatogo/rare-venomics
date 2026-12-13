@@ -1,26 +1,33 @@
 # Rare Disease engineering foundations — 14 December 2026
 
-`WP-RD-FOUNDATIONS-01` implements the remaining bounded engineering package
-against main `cac228deb8557f4e65753d14de4d4e887ace5fbe`. Its scope is public
-reference metadata, explicit observed-value contracts and invented synthetic
-execution. The package adds no participant data or scientific result and
-does not change a dependency milestone, N1/N2 decision or default limma pin.
+The initial package `WP-RD-FOUNDATIONS-01` is received through
+[PR #267](https://github.com/edithatogo/rare-venomics/pull/267) at
+`aedbc0362141223de8bdc2fa500c41b71a154d5f`. The
+[receiving record](pr267-receiving.json) verifies exact tree identity,
+the actual installed-hook replay, all 14 successful PR checks and all
+44 receiving-main Strict checks. A concurrent integrator merged the
+compatible source-binding and formatting repair; those changes are preserved.
 
-Receiving was reconciled to
-`1e4f22b0f345c881f647d3d41ab703749da4258f` after assurance PR #265 landed.
-Its six changed paths do not overlap this package's implementation. The
-assurance metadata and dependency update are preserved from current main.
-Subsequent T06 reference reconciliation PR #266 was received at
-`47d4c0125a817125714b87be985022516a77442c`. Its four documentation paths
-also do not overlap this package. The recorded local hook receipt binds the
-prior current-base candidate; the authorised API staging route requires a
-fresh hosted installed-hook replay on the final PR merge tree.
+The substantive follow-up `WP-RD-NATIVE-PARITY-01` receives native platform
+masks, explicit reference mapping and complete technical-array comparisons.
+Its public inputs are two established GM12878 cell-line arrays. It adds no
+participant cohort or scientific effect estimate, and preserves the
+existing dependency graph, frozen protocols, numerical pins and tolerances.
+The follow-up requires its own current-base hook and hosted receiving gates.
+The compatible guard repair in
+[PR #268](https://github.com/edithatogo/rare-venomics/pull/268) is also
+received at `e777a1ceee6973081394f72423eabaff21bd8f6b`; its
+[receiving record](pr268-receiving.json) preserves the actual native-hook,
+exact tree and successful receiving checks. This candidate includes that
+source and fresh mapping and technical Rust replays. Their outputs remain
+identical to the separately retained original attempts.
 
 ## Implemented boundaries
 
 - **EPIC/EPICv2 references.** Ten pinned objects; complete positional census,
-  raw-ID lineage and conflict accounting. Remaining: Opaque mask bits/rows and
-  real-array C/R/Rust parity.
+  raw-ID lineage, all 49 decoded native mask tracks and native coordinate,
+  quality-mask and extension checks. Technical-array parity is measured
+  separately for every implementation and stage.
 - **SRS-09 observed M.** Checked borrowed views, direct QCDPB bridge, named
   CSV and full status companion. Remaining: Declared provenance is not proof
   of measurement; weighted and production interfaces are unqualified.
@@ -28,8 +35,9 @@ fresh hosted installed-hook replay on the final PR merge tree.
   pin; closed-form ordinary-statistic oracle. Remaining: Consumer requires
   positive residual df for every selected row.
 - **SRS-10 mapping.** Exact source/target axes, explicit dispositions,
-  replicate policy and source lineage. Remaining: Real source/build mapping
-  and C/R comparator acceptance.
+  replicate policy and source lineage. The actual C/R/Rust synthetic
+  comparator now passes for the explicitly matched rules. Real source/build
+  mapping and scientific platform admission remain separate.
 - **T02 foundations.** Frozen five-region and three-pathway synthetic
   receivers using existing Brown/CAMERA/BH code. Remaining: Real
   estimand/calibration, covariance and cohort admission.
@@ -67,14 +75,22 @@ hg38 contig and mapQ category, unlike the separate historical autosomal
 HM450/EPIC census. It does not define a measured-array analysis universe.
 
 Full probe identifiers remain literal in parsing and ordered lineage
-hashes. Replicate groups do not acquire a chosen representative. Both mask
-files and their virtual-offset indices are pinned and checked structurally;
-the 24 EPIC and 25 EPICv2 tracks remain opaque. Mask bits, mask row counts and
-provider `M_general` exclusions are not recomputed. The receipt therefore
-states `passed_reference_structure_only`, with mask semantics, real-array
-parity and scientific admission false. Raw reference files were temporary
-and were removed. The [initial receipt](platform-initial-receipt.json)
-preserves the earlier driver observation before Git-blob enforcement.
+hashes. Replicate groups do not acquire a chosen representative. The exact
+unchanged C source `f6713747181764e0b7a97b64c3c0d52ab9d82703` and YAME
+`e1e7b38e9f3b67981a78b1116e7312864677d69d` now decode every mask track.
+All 1,804,243 positional rows and 49 tracks match the complete native
+ordering, coordinate and extension interfaces. Native Q marks 44,339 EPIC
+and 31,983 EPICv2 rows. Q and provider `M_general` are independently named
+and checked; their observed equality on these pins is not assumed in code.
+
+The receipt states `passed_native_reference_receiving_only`: this is a
+native-reference receiving result, not independent codec truth or complete
+array qualification. The [structural receipt](platform-structural-receipt.json),
+[failed native attempt](platform-native-first-receipt.json) and
+[initial receipt](platform-initial-receipt.json) preserve earlier observations.
+Raw references are not redistributed. The separate
+[source audit](platform-fixture-source-audit.json) records private temporary
+reference reuse for the declared cell-line comparison.
 
 ## Observed M and measured-locus contracts
 
@@ -98,6 +114,15 @@ membership, ambiguity, protected holds and source-status unions.
 an observed aggregate, with source lineage and contributing counts; it is
 not an individual raw cell. Wholly unobserved common targets stay in the
 declared family. Overflow rejects rather than becoming a missing result.
+
+The new explicit `apply_first_source_row_including_missing` API preserves
+first-row missingness without changing the existing first-finite policy.
+The [mapping comparison](mapping-comparison/README.md) executes unchanged
+pinned C and R functions and the actual Rust engine. Twelve first-row cells
+and ten native mean cells agree exactly; two additional absent-target mean
+cells remain NA in the full receiving family. One deliberately missing first
+source distinguishes the old first-finite rule. The input audit checks all
+16 source cells, and full lineage/status unions survive the projection.
 
 ## Actual pinned-source interoperability
 
@@ -147,6 +172,27 @@ SE is the explicit meta-analysis input; moderated quantities remain separate.
 Synthetic identity declarations do not establish real biological
 independence, a genuine outcome-blind freeze or a real genome build.
 
+## Complete technical-array stage comparison
+
+The [technical comparison](technical-array-comparison/README.md) now
+executes two explicitly sourced public GM12878 cell-line arrays through
+unchanged C/R and the existing Rust engine. It receives all 36 full stage
+files, with complete ordered identities, masks, five numeric fields and
+missingness. No raw or per-probe output is redistributed.
+
+C/R agrees through raw, Q, QC, QCD, QCDP and QCDPB on EPICv2 at the unchanged
+criteria. The original EPIC C route fails because its reader assumes sorted
+addresses: 23,646 present probe rows are incorrectly treated as missing.
+The original failed parity result is preserved as an open reference finding.
+
+A separately frozen R/Rust diagnostic passes raw, Q and QC exactly on both
+platforms, then measures differences in D/P/B. At QCD the maximum beta
+errors are about 0.10647 and 0.30059; P/B mask differences are 6,628 and
+1,361 rows. Rust's later-stage replacement qualification remains held.
+Successful diagnostic completion does not convert these failed numerical
+criteria into a full backend pass. The existing specialist route and
+scientific admission conditions retain their accepted scopes.
+
 ## Optional factor-core artifact
 
 The [static inspection receipt](integration-core.json) closes the earlier
@@ -189,9 +235,12 @@ For a new reference census:
 
 ```bash
 tools/hf-release/.venv/bin/python scripts/epic_reference.py \
+  --native-checkout "$NATIVE_REFERENCE" \
   --output artifacts/verification/rare-disease-platform/new-receipt.json
 ```
 
+Set `NATIVE_REFERENCE` to a clean, built checkout of the exact C/YAME pins
+above. Omitting this option executes only the structural reference census.
 Use the prescribed Python 3.15.2 and Rust 1.95.0 toolchain. The interchange
 driver refuses an existing output directory. Paths in the actual integration
 receipt's artifact map resolve relative to `integration-artifacts/` here.

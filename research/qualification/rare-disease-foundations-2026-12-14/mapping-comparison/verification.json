@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "scope": "invented_mapping_fixture_only",
+  "candidate_revision": "aedbc0362141223de8bdc2fa500c41b71a154d5f",
+  "source_sha256": {
+    "rust-toolchain.toml": "f6d2a8e736e4a30b034416cc5c00fcac466d708e385e61b07285949f7074d823",
+    "scripts/acquisition_batch.py": "a84b1f875408b2ba1c252590172c2fdc29a74ce1692d73af9958e0b110ebacdb",
+    "scripts/bootstrap.py": "7c14c28edbf712ee3bf2d0280257eb1b868f57c10e95ad6c54b034cd15fd7a9c",
+    "scripts/qualify_limma.py": "66f827035684b7ab665ad7f02cb82467820994e7d350867d57a851feaf7de765",
+    "scripts/qualify_mapping_comparators.py": "65c33e030c330f754af4227c7506232f311b5a9dbe44f7f3c40a3dd28c6c5845",
+    "scripts/qualify_preprocessing.py": "ee46f6ad3753c7fdcd0d17fef51901e6da26d302f1be6b9be8edcd7381490cd5",
+    "scripts/tests/mapping_reference.c": "1ce488441cdc7acbeebb5836d04d501e6d363856dbd734ac9889f5ae7f115fac",
+    "scripts/tests/mapping_reference.R": "95767537847bed716c2bfc6757eabe379e502e7c7a8304f2682ee1f7b6191e8c",
+    "scripts/tests/test_qualify_mapping_comparators.py": "19342c6a31fddc692a7ece2c59b17d84dd1904c9252c6875d29cd48100517e78",
+    "tools/sesame-rs/Cargo.toml": "80f4424a13dd9a8f7aed7739de2429a87d306275e7b3db09bd9a8c8c305e5905",
+    "tools/sesame-rs/Cargo.lock": "21078e856dd8eb69cf8d1513e52f99a79ee12fc234f0592d607ee2f53805a2dd",
+    "tools/sesame-rs/crates/meth-preprocess/Cargo.toml": "8f1a1c6fe55b5b799b3238935a6799d0c34e1a229e479a0358e53fe00fbcb6f7",
+    "tools/sesame-rs/crates/meth-preprocess/src/lib.rs": "8cb1a7249935e1caa1d83a9829560d501dca2591178465937e9986023b2e7a29",
+    "tools/sesame-rs/crates/meth-preprocess/src/mapping.rs": "3caf76d53a6048db8019fab35f2d823746c2b6d7c7bd69e606ef3b2c88cb8a73",
+    "tools/sesame-rs/crates/meth-preprocess/src/platform.rs": "9ab22a620f7bceb506f04cf1b6f4def0dc8c712d93c4feb0df156a56abc037e1",
+    "tools/sesame-rs/crates/meth-preprocess/examples/qualify_mapping.rs": "ac9d6d15ab08998f0da409dfc9de5f41ff9ba47a42486e6b950ed36c35559251",
+    "tools/sesame-rs/crates/meth-types/Cargo.toml": "c837273dfa46924ec5d6ccf2495d806cb39442bbc45cb5ece19ed05fb6db6f6e",
+    "tools/sesame-rs/crates/meth-types/src/lib.rs": "99e67107942167ba8f0c356cd6cc9c95c4ffb68fc1841792d3bc5f679f81e3fa",
+    "tools/sesame-rs/crates/meth-types/src/observed.rs": "863e02ff4edf4d439d1b01dd4bc2e87591083772a8590db7533440b56be3dd0b"
+  },
+  "checks": [
+    {
+      "command": "tools/hf-release/.venv/bin/python -m unittest scripts.tests.test_qualify_mapping_comparators -v",
+      "instrumentation": "coverage run --data-file /tmp/mapping-comparator.coverage --branch",
+      "exit_code": 0,
+      "tests": 10
+    },
+    {
+      "command": "tools/hf-release/.venv/bin/python -m ruff check scripts/qualify_mapping_comparators.py scripts/tests/test_qualify_mapping_comparators.py",
+      "exit_code": 0
+    },
+    {
+      "command": "tools/hf-release/.venv/bin/python -m ruff format --check scripts/qualify_mapping_comparators.py scripts/tests/test_qualify_mapping_comparators.py",
+      "exit_code": 0
+    },
+    {
+      "command": "tools/hf-release/.venv/bin/python -m pyright scripts/qualify_mapping_comparators.py",
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "command": "tools/hf-release/.venv/bin/python scripts/qualify_mapping_comparators.py --native-source artifacts/integration/sesame-foundations-native --rscript artifacts/runtime/mapping/r-environment/bin/Rscript --output artifacts/verification/mapping-comparison-final-03",
+      "instrumentation": "coverage run --append --data-file /tmp/mapping-comparator.coverage",
+      "exit_code": 0,
+      "actual_processes": [
+        "unchanged pinned native C API via compiled adapter",
+        "unchanged pinned R function definitions in real R 4.5.2",
+        "Rust 1.95.0 locked mapping example"
+      ]
+    }
+  ],
+  "coverage": {
+    "scope": "scripts/qualify_mapping_comparators.py",
+    "method": "10 adversarial unit tests plus actual C/R/Rust replay",
+    "covered_lines": 172,
+    "num_statements": 172,
+    "percent_covered": 100.0,
+    "percent_covered_display": "100",
+    "missing_lines": 0,
+    "excluded_lines": 0,
+    "percent_statements_covered": 100.0,
+    "percent_statements_covered_display": "100",
+    "num_branches": 16,
+    "num_partial_branches": 0,
+    "covered_branches": 16,
+    "missing_branches": 0,
+    "percent_branches_covered": 100.0,
+    "percent_branches_covered_display": "100"
+  },
+  "preserved_failures": [
+    {
+      "receipt": "attempts/01-missing-cargo/receipt.json",
+      "observation": "C and R executed; Cargo executable missing from default PATH.",
+      "resolution": "Supplied existing installed exact Rust toolchain environment; no source/numerical change."
+    },
+    {
+      "receipt": "attempts/02-status-oracle/receipt.json",
+      "observation": "All reference and Rust values matched; receiver expected status 4 for selected first-row NA while the full source status union correctly was 5.",
+      "resolution": "Corrected receiving status expectation and added explicit status-union counterexample; existing first-finite policy and all numerical values unchanged."
+    },
+    {
+      "receipt": "attempts/03-source-manifest-path/receipt.json",
+      "observation": "Source identity manifest mistakenly named a nested rust-toolchain.toml that does not exist.",
+      "resolution": "Bound the actual root toolchain file and added a path-existence regression check."
+    },
+    {
+      "receipt": "attempts/04-source-http-503/receipt.json",
+      "observation": "Pinned R source endpoint returned HTTP 503.",
+      "resolution": "Fresh complete retry used the same URL, size and SHA256 pins; no fallback source or relaxed pin."
+    }
+  ],
+  "receipt_sha256": "62d492b1f69ef3ca6f36fd50d7ab03c3a247663151cce0e4ff5a829d754c0671",
+  "runtime_lock_sha256": "329103ed0893915a4e2e7df78cc44e54d2554b117be9a6aa9746e2f14f5223fb",
+  "scientific_admission": false,
+  "production_mapping_qualified": false,
+  "raw_array_parity": false,
+  "independent_review": "pending separate reviewer; this file is author verification"
+}

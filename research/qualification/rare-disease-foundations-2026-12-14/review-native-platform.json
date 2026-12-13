@@ -1,0 +1,876 @@
+{
+  "schema_version": 2,
+  "review_id": "RD-FOUNDATIONS-NATIVE-PLATFORM-R03-R05-R06-INDEPENDENT-2026-12-14",
+  "candidate_revision": "aedbc0362141223de8bdc2fa500c41b71a154d5f",
+  "candidate_file_sha256": {
+    "research/contracts/epic-platform-reference-v1.json": "830edd2cb15b962c4946ace2a069483f2ccffdb5468668e7872dab64fea604d8",
+    "research/qualification/rare-disease-foundations-2026-12-14/platform-native-first-receipt.json": "018f6b134080c96146bbbafba952d14a9a11b8a86c5404f8f895f2433244e6f3",
+    "research/qualification/rare-disease-foundations-2026-12-14/platform-receipt.json": "321ede0369287c408aa2212518f23d646e69bf700252d2c823ef1c04d579e1c1",
+    "research/qualification/rare-disease-foundations-2026-12-14/platform-structural-receipt.json": "0ebefe3b5c49f66c6d0b3216cf1c98d69626511f9016673938dee9473fb48684",
+    "scripts/epic_reference.py": "f9edeadd3091190eb39f6801c63183643827849f05eda4409ada3435ac9fedff",
+    "scripts/tests/epic_native_reference.c": "2c92eb9db8b40d9e8aff6a3dbeb227b1e4cc7967ab6309e9484e9dd2dad00067",
+    "scripts/tests/test_epic_reference.py": "59a3c33a3b23823ba6251096b7b46e2239fd9243e1a2a73083097ff57c355a20"
+  },
+  "candidate_file_bytes": {
+    "research/contracts/epic-platform-reference-v1.json": 4291,
+    "research/qualification/rare-disease-foundations-2026-12-14/platform-native-first-receipt.json": 2563,
+    "research/qualification/rare-disease-foundations-2026-12-14/platform-receipt.json": 46818,
+    "research/qualification/rare-disease-foundations-2026-12-14/platform-structural-receipt.json": 14929,
+    "scripts/epic_reference.py": 36570,
+    "scripts/tests/epic_native_reference.c": 1845,
+    "scripts/tests/test_epic_reference.py": 35524
+  },
+  "candidate_identity_note": "Current reviewed base is aedbc0362141223de8bdc2fa500c41b71a154d5f plus the exact uncommitted file hashes in this report. The retained native execution records source_revision d37b1833ccb3193bdebddc4f06d0362b88eb5787; its driver, adapter, contract and helper bytes match the current candidate. This report does not convert that earlier local execution into exact-current-base hosted receiving.",
+  "review_date": "2026-12-14",
+  "review_timezone": "Australia/Brisbane",
+  "scope": "Independent read-only R03/R05/R06 review of the optional native EPIC/EPICv2 platform-reference receiving extension: scripts/epic_reference.py, its targeted tests, the small C API adapter, exact reference contract and retained native/structural/failed receipts. Excludes reviewer-authored Rust mapping/exchange, the mapping comparison driver, production array processing, scientific admission, full integration and release decisions.",
+  "execution_mode": "Actual separate reviewer agent context. One reviewer performs three relevant roles; these are not three independent people or simulated reviewers. Only this new report was written by the reviewer.",
+  "reviewers": [
+    {
+      "id": "/root/rust_exchange",
+      "roles": [
+        "R03",
+        "R05",
+        "R06"
+      ],
+      "model": "GPT-6 Astra Pro as exposed by the session; exact model build not exposed",
+      "independence": "Reviewer did not author or modify the platform driver, C adapter, tests, contract or retained native receipts. Reviewer-authored Rust mapping/exchange is excluded. Findings were sent to the integrator before synthesis.",
+      "tool_result_chunks": [
+        "fc6e20",
+        "2b3dcf",
+        "1983d2",
+        "211bce",
+        "8de5c4",
+        "c4ee2f",
+        "b25f5a",
+        "552ff9",
+        "541473",
+        "e998c8"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "NATIVE-R05-01",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "The retained native result is bound to exact reviewed source, contract, inputs and installed native objects.",
+      "evidence": [
+        "E01",
+        "E02",
+        "E03",
+        "E06"
+      ],
+      "observation": "The final receipt matches the current Python driver, C adapter, contract and three helper hashes. The clean pinned C/YAME checkout passes check_source; nine native source files, 21 linked objects, two executable digests and two license digests match retained evidence. All ten reference-input SHA-256 values match the contract.",
+      "interpretation": "The exact local source and artifact snapshot is auditable. This is a byte-binding result, not independent reproduction of the upstream build or proof of biological validity.",
+      "recommended_action": "Accept the inspected local reference-receiving binding; preserve the separate source-revision and hosted-receiving boundaries.",
+      "status": "resolved"
+    },
+    {
+      "id": "NATIVE-R05-02",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "The complete positional reference universe and full Probe_ID identities survive native receiving.",
+      "evidence": [
+        "E03",
+        "E04",
+        "E05",
+        "E08"
+      ],
+      "observation": "The retained result conserves 866553 EPIC and 937690 EPICv2 rows across 24 and 25 tracks. The receiver compares original ordered identity/address/channel fields against named native mask and coordinate rows, and compares native Q/extension IDs against the same full identity. Independent coordinated-native-row swaps, suffix loss and common truncation reject.",
+      "interpretation": "No representative selection, suffix collapse, sorting realignment or omission of unmatched reference rows is performed by this receiving extension.",
+      "recommended_action": "Accept complete positional receiving on the pinned references; keep later mapping/collapse and scientific selection under their separate contracts.",
+      "status": "resolved"
+    },
+    {
+      "id": "NATIVE-R03-01",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Native Q is the union of exactly the five selected tracks, and is not silently equated with M_general.",
+      "evidence": [
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E08"
+      ],
+      "observation": "Pinned src/mask.c selects the same five named Q tracks as the driver. Retained Q and M_general bit hashes coincide on both pinned platforms, with 44339 EPIC and 31983 EPICv2 selected rows. An independent seven-row fixture sets each Q track separately under reversed track ordering, includes a non-Q track, and produces both=1, Q_only=4, M_general_only=1, neither=1. Substituting M_general, including a non-Q track, or omitting the fifth Q track rejects.",
+      "interpretation": "Equality is an observed property of these files. The code and tests preserve the semantic distinction and detect different vectors.",
+      "recommended_action": "Report both quantities separately, including the pinned-file equality; do not generalize equality to another mask release or platform.",
+      "status": "resolved"
+    },
+    {
+      "id": "NATIVE-R03-02",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Native coordinate and extension receiving respects literal positional values and provider M_general exclusion.",
+      "evidence": [
+        "E03",
+        "E04",
+        "E05",
+        "E08"
+      ],
+      "observation": "Named native coordinates match the full original ordering and all four coordinate fields; the C adapter's extension codes match dot/C/T as 0/1/2. Extension counts sum to the complete platform denominators. Independent strand alteration and an extension supplied on an M_general row reject.",
+      "interpretation": "This establishes the implemented native positional receiving and exclusion check on pinned annotations. It does not establish a genomic build independently or validate an array's measured signal.",
+      "recommended_action": "Accept the bounded coordinate/extension receiving claim while retaining the declared hg38 provenance and broader array/assay holds.",
+      "status": "resolved"
+    },
+    {
+      "id": "NATIVE-R05-03",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Native subprocess execution and table input remain bounded and fail closed.",
+      "evidence": [
+        "E04",
+        "E05",
+        "E08"
+      ],
+      "observation": "Commands use argument lists, no shell, closed stdin, C locale and an explicit temporary asset home. A real child observed 1 GiB address-space, 120 s CPU, 128 MiB file-size and zero-core limits. Actual nonzero exit, a lowered file-size ceiling, a lowered wall timeout and excess stderr were rejected with failed evidence retained. Existing tests exercise download/redirect/deadline, decompression, schema, width, row and byte bounds. Native output is streamed to exclusive files; stderr is size-checked before reading its excerpt.",
+      "interpretation": "The bounded subprocess and parser contract was exercised beyond mocks. The 1 GiB limit applies to native children, not the Python census process; CPU, memory and wall limits are not claims of adversarial process-tree isolation.",
+      "recommended_action": "Accept these bounds for the fixed pinned tools and inputs; retain the existing per-object, per-table and per-command limits.",
+      "status": "resolved"
+    },
+    {
+      "id": "NATIVE-R06-01",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Earlier structural and failed native evidence is preserved and distinguished from the final pass.",
+      "evidence": [
+        "E01",
+        "E03",
+        "E07"
+      ],
+      "observation": "The previous structural receipt remains unchanged as platform-structural-receipt.json. The first native receipt retains its FileNotFoundError for the mistaken YAME/src/cdata.c evidence path. Current source records the actual YAME/src/cdata.h header and its digest; the final receipt records ten successful commands and the exact corrected driver hash.",
+      "interpretation": "The initial failure is an actual preserved failure; the later pass is separately bound. The source-evidence path correction does not change the native codec or reference data.",
+      "recommended_action": "Keep both historical receipts and their hashes alongside the final receipt, as the candidate currently does.",
+      "status": "resolved"
+    },
+    {
+      "id": "NATIVE-R06-02",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "The local binary snapshot should not be described as an independently reproduced source build by this reviewer.",
+      "evidence": [
+        "E02",
+        "E03"
+      ],
+      "observation": "prepare_native explicitly requires caller-built binaries from the unchanged upstream Makefile, validates source cleanliness and records installed binary/object digests. The contributor reports an actual clean pinned make -j2 sesame build. This reviewer verified the source and installed digests but did not rebuild upstream or independently retain the original make transcript. The recorded native receipt source_revision is d37b1833, while the current review base is aedbc036.",
+      "interpretation": "Local artifact provenance is sufficiently explicit for this bounded receiving review. Stronger reproducible-build or exact-current-base hosted claims require the separate integration evidence.",
+      "recommended_action": "Keep the caller-build and exact-base limitations explicit. Receive the fresh pinned hosted build and current candidate gates through the integrator's separate route.",
+      "status": "held"
+    },
+    {
+      "id": "NATIVE-R03-03",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Agreement between these native routes does not establish an independent decoder, R mask concordance or real-array parity.",
+      "evidence": [
+        "E02",
+        "E03",
+        "E08"
+      ],
+      "observation": "SeSAMe and YAME share the pinned codec. The extension uses published reference annotations only; there is no IDAT/array sample in this run. mask_semantics_qualified, real_array_parity_accepted and scientific_admitted remain false, while native_mask_receiving_qualified is narrowly true.",
+      "interpretation": "A common codec defect could survive cross-route agreement. No clinical, scientific, production-array or independent R-mask claim is supported.",
+      "recommended_action": "Retain those broader claims as held; require independent method-specific evidence before extending the acceptance scope.",
+      "status": "held"
+    }
+  ],
+  "decision": {
+    "bounded_native_reference_receiving": "accepted on the exact reviewed files and retained local receipt",
+    "blocking_engineering_findings": 0,
+    "open_major_or_blocking_findings": 0,
+    "required_repairs": [],
+    "complete_reference_rows": 1804243,
+    "platform_track_count": 49,
+    "native_mask_receiving_qualified": true,
+    "independent_decoder_qualified": false,
+    "r_mask_concordance": false,
+    "real_array_parity_accepted": false,
+    "production_array_processing": false,
+    "scientific_admission": false,
+    "clinical_inference": false,
+    "upstream_build_independently_reproduced_by_reviewer": false,
+    "current_base_hosted_or_full_strict_receiving": "not assessed by this review; integrator-owned",
+    "reviewer_authored_Rust_mapping": "excluded"
+  },
+  "limitations": [
+    "One actual independent agent covered R03/R05/R06. This is an internal engineering review, not independent human clinical, institutional or journal review.",
+    "The reviewer ran the targeted test module and independent synthetic/process counterexamples, and verified retained exact-file bindings. The reviewer did not rerun the full 1.8-million-row native census or the repository's full verification suite.",
+    "Reference source downloads and decoded annotation tables are temporary and deleted by the driver. The reviewer checked their retained contract/receipt bindings and receiving code; the original source-byte download and full native execution are contributor-observed evidence.",
+    "SeSAMe and YAME share a codec. Native agreement does not independently validate bit decoding, genomic build correctness, the biological choice of Q tracks, R masks or real-array processing.",
+    "Q equals M_general only on the two exact pinned reference sets. Their semantics remain distinct, as actual independent differing-vector counterexamples demonstrate.",
+    "The upstream executables and objects are caller-built artifacts. Their digests and clean source identities were verified, but this reviewer did not reproduce the upstream build or infer source-to-binary reproducibility from hashes alone.",
+    "The receipt records an earlier local checkout revision d37b1833 with current candidate source hashes. Exact-current-base full strict/native-hook/hosted receiving remains separate integrator work.",
+    "Native resource limits are per child process. The Python census has finite row/byte input bounds but is not capped by the native 1 GiB address-space limit. No generic hostile process-tree containment claim is made.",
+    "No real participant data, patient-level identifiers, production masks, genomic inference or scientific admission is introduced by this review.",
+    "Contributor-reported coverage, Ruff and Pyright results were not independently reexecuted; only the actual reviewer checks listed in this report are claimed."
+  ],
+  "evidence": [
+    {
+      "id": "E01",
+      "kind": "exact_candidate_and_history_bindings",
+      "execution": "actual reviewer inspection",
+      "candidate_revision": "aedbc0362141223de8bdc2fa500c41b71a154d5f",
+      "native_execution_source_revision": "d37b1833ccb3193bdebddc4f06d0362b88eb5787",
+      "file_bindings": {
+        "research/contracts/epic-platform-reference-v1.json": {
+          "bytes": 4291,
+          "sha256": "830edd2cb15b962c4946ace2a069483f2ccffdb5468668e7872dab64fea604d8"
+        },
+        "research/qualification/rare-disease-foundations-2026-12-14/platform-native-first-receipt.json": {
+          "bytes": 2563,
+          "sha256": "018f6b134080c96146bbbafba952d14a9a11b8a86c5404f8f895f2433244e6f3"
+        },
+        "research/qualification/rare-disease-foundations-2026-12-14/platform-receipt.json": {
+          "bytes": 46818,
+          "sha256": "321ede0369287c408aa2212518f23d646e69bf700252d2c823ef1c04d579e1c1"
+        },
+        "research/qualification/rare-disease-foundations-2026-12-14/platform-structural-receipt.json": {
+          "bytes": 14929,
+          "sha256": "0ebefe3b5c49f66c6d0b3216cf1c98d69626511f9016673938dee9473fb48684"
+        },
+        "scripts/epic_reference.py": {
+          "bytes": 36570,
+          "sha256": "f9edeadd3091190eb39f6801c63183643827849f05eda4409ada3435ac9fedff"
+        },
+        "scripts/tests/epic_native_reference.c": {
+          "bytes": 1845,
+          "sha256": "2c92eb9db8b40d9e8aff6a3dbeb227b1e4cc7967ab6309e9484e9dd2dad00067"
+        },
+        "scripts/tests/test_epic_reference.py": {
+          "bytes": 35524,
+          "sha256": "59a3c33a3b23823ba6251096b7b46e2239fd9243e1a2a73083097ff57c355a20"
+        }
+      }
+    },
+    {
+      "id": "E02",
+      "kind": "native_source_and_artifact_provenance",
+      "execution": "actual clean-source and installed-artifact checks; caller build reported by contributor",
+      "source_repository": "https://github.com/zhou-lab/sesame.git",
+      "source_revision": "f6713747181764e0b7a97b64c3c0d52ab9d82703",
+      "yame_revision": "e1e7b38e9f3b67981a78b1116e7312864677d69d",
+      "checkout": "artifacts/integration/sesame-foundations-native",
+      "checked_source_files": 9,
+      "checked_linked_objects": 21,
+      "checked_binaries": 2,
+      "checked_licenses": 2,
+      "checked_helpers": 3,
+      "source_cleanliness": "check_source passed with exact origins/revisions, no tracked/untracked changes and no hidden index entries",
+      "build_observation": "Contributor reports fresh pinned checkout/submodule initialization and make -j2 sesame exit 0. An initial mistaken additional libsesame.a target failed before correction. Reviewer did not reproduce that build.",
+      "license_boundary": "Original academic/nonprofit research terms retained; no upstream source or binary redistribution added."
+    },
+    {
+      "id": "E03",
+      "kind": "retained_native_execution_and_full_denominators",
+      "execution": "contributor actual execution; reviewer independently checked bindings and receipt consistency",
+      "receipt_path": "research/qualification/rare-disease-foundations-2026-12-14/platform-receipt.json",
+      "receipt_sha256": "321ede0369287c408aa2212518f23d646e69bf700252d2c823ef1c04d579e1c1",
+      "status": "passed_native_reference_receiving_only",
+      "command_count": 10,
+      "all_recorded_returncodes": 0,
+      "elapsed_seconds": 117.235,
+      "asset_hashes_checked": 10,
+      "platforms": {
+        "EPIC": {
+          "Q_equals_M_general": true,
+          "Q_vs_M_general": {
+            "M_general_only": 0,
+            "Q_only": 0,
+            "both": 44339,
+            "neither": 822214
+          },
+          "extension_codes": {
+            "0": 800881,
+            "1": 49196,
+            "2": 16476
+          },
+          "full_probe_rows": 866553,
+          "native_Q": {
+            "matches_yame_selected_track_union": true,
+            "ordered_bits_sha256": "c50d17b1c007956461971fb37e1823a29160b8154ae98b5fa9b5306e155dcbb3",
+            "rows": 866553,
+            "set_rows": 44339,
+            "tracks": [
+              "M_1baseSwitchSNPcommon_5pt",
+              "M_2extBase_SNPcommon_5pt",
+              "M_mapping",
+              "M_nonuniq",
+              "M_SNPcommon_5pt"
+            ]
+          },
+          "ordered_full_reference_and_mask_sha256": "73b1a5cc5d40766c38de1e861b3c8314ef60f11bec16ae8b2cf0dcbbf8c74384",
+          "track_count": 24
+        },
+        "EPICv2": {
+          "Q_equals_M_general": true,
+          "Q_vs_M_general": {
+            "M_general_only": 0,
+            "Q_only": 0,
+            "both": 31983,
+            "neither": 905707
+          },
+          "extension_codes": {
+            "0": 875618,
+            "1": 46344,
+            "2": 15728
+          },
+          "full_probe_rows": 937690,
+          "native_Q": {
+            "matches_yame_selected_track_union": true,
+            "ordered_bits_sha256": "6945201b1c310da0a16d427cfcc5a9365a19fb8b359806395dae2e5937acfcac",
+            "rows": 937690,
+            "set_rows": 31983,
+            "tracks": [
+              "M_1baseSwitchSNPcommon_5pt",
+              "M_2extBase_SNPcommon_5pt",
+              "M_mapping",
+              "M_nonuniq",
+              "M_SNPcommon_5pt"
+            ]
+          },
+          "ordered_full_reference_and_mask_sha256": "0f6dfd16824ca3020d4832398216ad3ccf4b7d13b0efe92db4b67582d25c4a3a",
+          "track_count": 25
+        }
+      },
+      "scope_flags": {
+        "native_mask_receiving_qualified": true,
+        "mask_semantics_qualified": false,
+        "real_array_parity_accepted": false,
+        "scientific_admitted": false
+      }
+    },
+    {
+      "id": "E04",
+      "kind": "targeted_existing_tests",
+      "execution": "actual reviewer run",
+      "command": [
+        "tools/hf-release/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_epic_reference.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "tests_passed": 15,
+      "tests_failed": 0,
+      "unittest_elapsed_seconds": 0.166,
+      "tool_result_chunk": "fc6e20",
+      "covered_checks": [
+        "bounded downloads and immutable pins",
+        "contract rejection",
+        "decompression/header/width/row/byte bounds",
+        "literal identities and coordinates",
+        "complete structural universe and group dispositions",
+        "opaque mask index",
+        "receipt/temp cleanup",
+        "all native tracks/Q/extensions",
+        "malformed native rows",
+        "subprocess behavior and limits",
+        "explicit native command inputs",
+        "source/license/object/compiler validation",
+        "binary drift rejection"
+      ]
+    },
+    {
+      "id": "E05",
+      "kind": "independent_known_answers_and_counterexamples",
+      "execution": "actual reviewer run",
+      "exit_code": 0,
+      "tool_result_chunk": "211bce",
+      "result": {
+        "negative_cases": 13,
+        "positive_cases": 2,
+        "results": [
+          {
+            "case": "all_five_Q_basis_with_permuted_track_order_and_distinct_general",
+            "outcome": "accepted_exact_known_answer"
+          },
+          {
+            "case": "coordinated_native_row_swap",
+            "controlled_error": "native mask row or literal identity differs",
+            "error_type": "ValueError",
+            "outcome": "rejected"
+          },
+          {
+            "case": "M_general_substituted_for_Q",
+            "controlled_error": "native Q, extension code or identity differs",
+            "error_type": "ValueError",
+            "outcome": "rejected"
+          },
+          {
+            "case": "non_Q_track_included_in_Q",
+            "controlled_error": "native Q, extension code or identity differs",
+            "error_type": "ValueError",
+            "outcome": "rejected"
+          },
+          {
+            "case": "fifth_Q_track_omitted",
+            "controlled_error": "native Q, extension code or identity differs",
+            "error_type": "ValueError",
+            "outcome": "rejected"
+          },
+          {
+            "case": "full_ID_suffix_lost",
+            "controlled_error": "native mask row or literal identity differs",
+            "error_type": "ValueError",
+            "outcome": "rejected"
+          },
+          {
+            "case": "coordinate_strand_changed",
+            "controlled_error": "native coordinate row or literal identity differs",
+            "error_type": "ValueError",
+            "outcome": "rejected"
+          },
+          {
+            "case": "all_native_outputs_truncated",
+            "controlled_error": "native companion length differs",
+            "error_type": "ValueError",
+            "outcome": "rejected"
+          },
+          {
+            "case": "coordinated_nonbinary_mask",
+            "controlled_error": "native mask is not binary",
+            "error_type": "ValueError",
+            "outcome": "rejected"
+          },
+          {
+            "case": "extension_present_on_M_general_row",
+            "controlled_error": "M_general extension exclusion differs",
+            "error_type": "ValueError",
+            "outcome": "rejected"
+          },
+          {
+            "case": "actual_child_receives_resource_and_environment_bounds",
+            "limits": {
+              "0": [
+                120,
+                120
+              ],
+              "1": [
+                134217728,
+                134217728
+              ],
+              "4": [
+                0,
+                0
+              ],
+              "9": [
+                1073741824,
+                1073741824
+              ]
+            },
+            "outcome": "accepted_exact_known_answer"
+          },
+          {
+            "case": "nonzero_exit",
+            "elapsed_seconds": 0.028,
+            "error_type": "ValueError",
+            "outcome": "rejected_actual_process",
+            "stdout_bytes": 18
+          },
+          {
+            "case": "actual_file_size_limit",
+            "elapsed_seconds": 0.085,
+            "error_type": "ValueError",
+            "outcome": "rejected_actual_process",
+            "stdout_bytes": 4096
+          },
+          {
+            "case": "actual_wall_timeout",
+            "elapsed_seconds": 0.054,
+            "error_type": "TimeoutExpired",
+            "outcome": "rejected_actual_process",
+            "stdout_bytes": 0
+          },
+          {
+            "case": "stderr_bound",
+            "elapsed_seconds": 0.022,
+            "error_type": "ValueError",
+            "outcome": "rejected_actual_process",
+            "stdout_bytes": 0
+          }
+        ]
+      },
+      "replay_python": "import copy\nimport gzip\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport resource\nimport subprocess\nimport sys\nimport tempfile\nfrom unittest.mock import patch\n\nsys.path.insert(0, \"scripts\")\nimport epic_reference as q\n\nQ_NAMES = [\n    \"M_1baseSwitchSNPcommon_5pt\",\n    \"M_2extBase_SNPcommon_5pt\",\n    \"M_mapping\",\n    \"M_nonuniq\",\n    \"M_SNPcommon_5pt\",\n]\nassert q.Q_TRACKS == Q_NAMES\nresults = []\n\ndef write_table(path, header, rows, compressed=False):\n    data = (\"\\n\".join(\"\\t\".join(row) for row in [header, *rows]) + \"\\n\").encode(\"ascii\")\n    if compressed:\n        path.write_bytes(gzip.compress(data, mtime=0))\n    else:\n        path.write_bytes(data)\n\ndef fixture(root):\n    tracks = [\"M_extra\", \"M_general\", *reversed(Q_NAMES)]\n    identities = [\n        \"cg00000010_TC21\", \"cg00000010_TC22\", \"cg00000020_TC21\",\n        \"cg00000030_TC21\", \"cg00000040_TC21\", \"cg00000050_TC21\",\n        \"cg00000060_TC21\",\n    ]\n    order = [[identity, str(101+i), str(201+i), \"G\"] for i, identity in enumerate(identities)]\n    coords = [[\"chr1\", str(10*i), \"+\", \"60\"] for i in range(7)]\n    ext = [[\"C\"], [\".\"], [\"T\"], [\"C\"], [\"T\"], [\".\"], [\"C\"]]\n    bits = []\n    for i in range(7):\n        row = [\"0\"] * len(tracks)\n        if i < 5:\n            row[tracks.index(Q_NAMES[i])] = \"1\"\n        if i in {1, 5}:\n            row[1] = \"1\"\n        if i == 5:\n            row[0] = \"1\"\n        bits.append(row)\n    write_table(root / \"EPICv2.ordering.tsv.gz\", q.ORDER_HEADER, order, True)\n    write_table(root / \"EPICv2.hg38.coord.tsv.gz\", q.COORD_HEADER, coords, True)\n    write_table(root / \"EPICv2.typeI_ext.tsv.gz\", [\"ext\"], ext, True)\n    tables = {\n        \"yame\": (tracks, bits),\n        \"named_mask\": ([*q.ORDER_HEADER, *tracks], [a+b for a,b in zip(order,bits,strict=True)]),\n        \"named_coordinates\": ([*q.ORDER_HEADER,*q.COORD_HEADER], [a+b for a,b in zip(order,coords,strict=True)]),\n        \"api\": ([\"Probe_ID\",\"Q\",\"ext_code\"], [[identity, \"1\" if i < 5 else \"0\", str({\".\":0,\"C\":1,\"T\":2}[ext[i][0]])] for i,identity in enumerate(identities)]),\n    }\n    paths = {key:root/f\"{key}.tsv\" for key in tables}\n    for key,(header,rows) in tables.items():\n        write_table(paths[key],header,rows)\n    return tracks, paths, tables\n\nwith tempfile.TemporaryDirectory(prefix=\"native-platform-review-\") as temporary:\n    base = Path(temporary)\n    positive = base / \"positive\"\n    positive.mkdir()\n    tracks, paths, _ = fixture(positive)\n    received = q.receive_native_rows(positive, \"EPICv2\", 7, tracks, paths)\n    assert received[\"full_probe_rows\"] == 7\n    assert received[\"native_Q\"][\"set_rows\"] == 5\n    assert received[\"Q_vs_M_general\"] == {\"both\":1,\"Q_only\":4,\"M_general_only\":1,\"neither\":1}\n    assert received[\"extension_codes\"] == {\"0\":2,\"1\":3,\"2\":2}\n    assert received[\"Q_equals_M_general\"] is False\n    assert received[\"tracks\"][\"M_extra\"][\"set_rows\"] == 1\n    for track in Q_NAMES:\n        assert received[\"tracks\"][track][\"set_rows\"] == 1\n    results.append({\"case\":\"all_five_Q_basis_with_permuted_track_order_and_distinct_general\", \"outcome\":\"accepted_exact_known_answer\"})\n\n    cases = [\n        \"coordinated_native_row_swap\", \"M_general_substituted_for_Q\",\n        \"non_Q_track_included_in_Q\", \"fifth_Q_track_omitted\",\n        \"full_ID_suffix_lost\", \"coordinate_strand_changed\",\n        \"all_native_outputs_truncated\", \"coordinated_nonbinary_mask\",\n        \"extension_present_on_M_general_row\",\n    ]\n    for case in cases:\n        root = base / case\n        root.mkdir()\n        tracks, paths, tables = fixture(root)\n        if case == \"coordinated_native_row_swap\":\n            for _,rows in tables.values():\n                rows[0],rows[1] = rows[1],rows[0]\n        elif case == \"M_general_substituted_for_Q\":\n            for i,row in enumerate(tables[\"api\"][1]):\n                row[1] = \"1\" if i in {1,5} else \"0\"\n        elif case == \"non_Q_track_included_in_Q\":\n            tables[\"api\"][1][5][1] = \"1\"\n        elif case == \"fifth_Q_track_omitted\":\n            tables[\"api\"][1][4][1] = \"0\"\n        elif case == \"full_ID_suffix_lost\":\n            tables[\"named_mask\"][1][0][0] = \"cg00000010\"\n        elif case == \"coordinate_strand_changed\":\n            tables[\"named_coordinates\"][1][0][6] = \"-\"\n        elif case == \"all_native_outputs_truncated\":\n            for _,rows in tables.values():\n                rows.pop()\n        elif case == \"coordinated_nonbinary_mask\":\n            tables[\"yame\"][1][0][0] = \"2\"\n            tables[\"named_mask\"][1][0][4] = \"2\"\n        else:\n            write_table(root / \"EPICv2.typeI_ext.tsv.gz\",[\"ext\"],[[\"C\"],[\".\"],[\"T\"],[\"C\"],[\"T\"],[\"C\"],[\"C\"]],True)\n            tables[\"api\"][1][5][2] = \"1\"\n        for key,(header,rows) in tables.items():\n            write_table(paths[key],header,rows)\n        try:\n            q.receive_native_rows(root,\"EPICv2\",7,tracks,paths)\n        except ValueError as error:\n            results.append({\"case\":case,\"outcome\":\"rejected\",\"error_type\":type(error).__name__,\"controlled_error\":str(error)})\n        else:\n            raise AssertionError(case + \" incorrectly accepted\")\n\n    normal = base / \"actual_process_limits\"\n    normal.mkdir()\n    commands = []\n    child = 'import json,os,resource; print(json.dumps({\"limits\":{str(k):list(resource.getrlimit(k)) for k in [resource.RLIMIT_AS,resource.RLIMIT_CPU,resource.RLIMIT_FSIZE,resource.RLIMIT_CORE]},\"locale\":os.environ.get(\"LC_ALL\"),\"data_home\":os.environ.get(\"YAME_DATA_HOME\")}))'\n    q.native_command([sys.executable,\"-c\",child],normal,normal/\"stdout\",commands)\n    response = json.loads((normal/\"stdout\").read_text())\n    expected_limits = {\n        str(resource.RLIMIT_AS):[q.NATIVE_MEMORY_BYTES]*2,\n        str(resource.RLIMIT_CPU):[q.TIMEOUT_SECONDS]*2,\n        str(resource.RLIMIT_FSIZE):[q.MAX_TSV_BYTES]*2,\n        str(resource.RLIMIT_CORE):[0,0],\n    }\n    assert response[\"limits\"] == expected_limits\n    assert response[\"locale\"] == \"C\"\n    assert response[\"data_home\"] == str(normal/\"empty-assets\")\n    assert commands[0][\"returncode\"] == 0 and commands[0][\"status\"] == \"passed\"\n    results.append({\"case\":\"actual_child_receives_resource_and_environment_bounds\",\"outcome\":\"accepted_exact_known_answer\",\"limits\":expected_limits})\n\n    for case in [\"nonzero_exit\", \"actual_file_size_limit\", \"actual_wall_timeout\", \"stderr_bound\"]:\n        root = base / case\n        root.mkdir()\n        output = root / \"stdout\"\n        commands = []\n        code = {\n            \"nonzero_exit\":'import sys; print(\"controlled output\"); sys.exit(7)',\n            \"actual_file_size_limit\":'import os; os.write(1,b\"x\"*4096); os.write(1,b\"y\")',\n            \"actual_wall_timeout\":'import time; time.sleep(2)',\n            \"stderr_bound\":'import os; os.write(2,b\"x\"*17)',\n        }[case]\n        with patch.object(q,\"MAX_TSV_BYTES\",4096 if case == \"actual_file_size_limit\" else q.MAX_TSV_BYTES), patch.object(q,\"NATIVE_TIMEOUT_SECONDS\",0.05 if case == \"actual_wall_timeout\" else q.NATIVE_TIMEOUT_SECONDS), patch.object(q,\"CHUNK\",16 if case == \"stderr_bound\" else q.CHUNK):\n            try:\n                q.native_command([sys.executable,\"-c\",code],root,output,commands)\n            except (ValueError,subprocess.TimeoutExpired) as error:\n                assert commands[0][\"status\"] == \"failed\"\n                assert commands[0][\"stdout_sha256\"] == hashlib.sha256(output.read_bytes()).hexdigest()\n                if case == \"nonzero_exit\":\n                    assert commands[0][\"returncode\"] == 7\n                if case == \"actual_file_size_limit\":\n                    assert output.stat().st_size == 4096\n                results.append({\"case\":case,\"outcome\":\"rejected_actual_process\",\"error_type\":type(error).__name__,\"stdout_bytes\":output.stat().st_size,\"elapsed_seconds\":commands[0][\"elapsed_seconds\"]})\n            else:\n                raise AssertionError(case+\" incorrectly accepted\")\nprint(json.dumps({\"positive_cases\":2,\"negative_cases\":13,\"results\":results},sort_keys=True))\n",
+      "replay_instruction": "From the repository root with the pinned Python, execute this evidence entry's replay_python. It creates synthetic tables only in a temporary directory and does not edit repository source."
+    },
+    {
+      "id": "E06",
+      "kind": "exact_binding_and_aggregate_audit",
+      "execution": "actual reviewer run",
+      "exit_code": 0,
+      "tool_result_chunk": "552ff9",
+      "result": {
+        "asset_pins": 10,
+        "candidate_checks": {
+          "adapter": "2c92eb9db8b40d9e8aff6a3dbeb227b1e4cc7967ab6309e9484e9dd2dad00067",
+          "contract": "830edd2cb15b962c4946ace2a069483f2ccffdb5468668e7872dab64fea604d8",
+          "driver": "f9edeadd3091190eb39f6801c63183643827849f05eda4409ada3435ac9fedff"
+        },
+        "complete_rows": 1804243,
+        "elapsed_seconds": 117.235,
+        "file_bindings": {
+          "research/contracts/epic-platform-reference-v1.json": {
+            "bytes": 4291,
+            "sha256": "830edd2cb15b962c4946ace2a069483f2ccffdb5468668e7872dab64fea604d8"
+          },
+          "research/qualification/rare-disease-foundations-2026-12-14/platform-native-first-receipt.json": {
+            "bytes": 2563,
+            "sha256": "018f6b134080c96146bbbafba952d14a9a11b8a86c5404f8f895f2433244e6f3"
+          },
+          "research/qualification/rare-disease-foundations-2026-12-14/platform-receipt.json": {
+            "bytes": 46818,
+            "sha256": "321ede0369287c408aa2212518f23d646e69bf700252d2c823ef1c04d579e1c1"
+          },
+          "research/qualification/rare-disease-foundations-2026-12-14/platform-structural-receipt.json": {
+            "bytes": 14929,
+            "sha256": "0ebefe3b5c49f66c6d0b3216cf1c98d69626511f9016673938dee9473fb48684"
+          },
+          "scripts/epic_reference.py": {
+            "bytes": 36570,
+            "sha256": "f9edeadd3091190eb39f6801c63183643827849f05eda4409ada3435ac9fedff"
+          },
+          "scripts/tests/epic_native_reference.c": {
+            "bytes": 1845,
+            "sha256": "2c92eb9db8b40d9e8aff6a3dbeb227b1e4cc7967ab6309e9484e9dd2dad00067"
+          },
+          "scripts/tests/test_epic_reference.py": {
+            "bytes": 35524,
+            "sha256": "59a3c33a3b23823ba6251096b7b46e2239fd9243e1a2a73083097ff57c355a20"
+          }
+        },
+        "helper_files": 3,
+        "licenses": 2,
+        "linked_objects": 21,
+        "native_binaries": 2,
+        "native_source_files": 9,
+        "platform_summaries": {
+          "EPIC": {
+            "Q_equals_M_general": true,
+            "Q_vs_M_general": {
+              "M_general_only": 0,
+              "Q_only": 0,
+              "both": 44339,
+              "neither": 822214
+            },
+            "extension_codes": {
+              "0": 800881,
+              "1": 49196,
+              "2": 16476
+            },
+            "full_probe_rows": 866553,
+            "native_Q": {
+              "matches_yame_selected_track_union": true,
+              "ordered_bits_sha256": "c50d17b1c007956461971fb37e1823a29160b8154ae98b5fa9b5306e155dcbb3",
+              "rows": 866553,
+              "set_rows": 44339,
+              "tracks": [
+                "M_1baseSwitchSNPcommon_5pt",
+                "M_2extBase_SNPcommon_5pt",
+                "M_mapping",
+                "M_nonuniq",
+                "M_SNPcommon_5pt"
+              ]
+            },
+            "ordered_full_reference_and_mask_sha256": "73b1a5cc5d40766c38de1e861b3c8314ef60f11bec16ae8b2cf0dcbbf8c74384",
+            "track_count": 24
+          },
+          "EPICv2": {
+            "Q_equals_M_general": true,
+            "Q_vs_M_general": {
+              "M_general_only": 0,
+              "Q_only": 0,
+              "both": 31983,
+              "neither": 905707
+            },
+            "extension_codes": {
+              "0": 875618,
+              "1": 46344,
+              "2": 15728
+            },
+            "full_probe_rows": 937690,
+            "native_Q": {
+              "matches_yame_selected_track_union": true,
+              "ordered_bits_sha256": "6945201b1c310da0a16d427cfcc5a9365a19fb8b359806395dae2e5937acfcac",
+              "rows": 937690,
+              "set_rows": 31983,
+              "tracks": [
+                "M_1baseSwitchSNPcommon_5pt",
+                "M_2extBase_SNPcommon_5pt",
+                "M_mapping",
+                "M_nonuniq",
+                "M_SNPcommon_5pt"
+              ]
+            },
+            "ordered_full_reference_and_mask_sha256": "0f6dfd16824ca3020d4832398216ad3ccf4b7d13b0efe92db4b67582d25c4a3a",
+            "track_count": 25
+          }
+        },
+        "platform_tracks": 49,
+        "receipt_sha256": "321ede0369287c408aa2212518f23d646e69bf700252d2c823ef1c04d579e1c1",
+        "source_revision": "d37b1833ccb3193bdebddc4f06d0362b88eb5787",
+        "status": "exact_current_bindings_verified",
+        "successful_commands": 10
+      },
+      "replay_python": "from pathlib import Path\nimport hashlib,json,sys\nsys.path.insert(0,'scripts')\nimport epic_reference as q\nroot=Path.cwd()\nbundle=root/'research/qualification/rare-disease-foundations-2026-12-14'\ncontract=q.load_contract(q.CONTRACT)\nreceipt_path=bundle/'platform-receipt.json'\nreceipt=json.loads(receipt_path.read_text())\ncheckout=root/'artifacts/integration/sesame-foundations-native'\nq.check_source(checkout,contract['native_reference'])\nchecks={}\nfor label,path in [('driver',root/'scripts/epic_reference.py'),('contract',q.CONTRACT),('adapter',q.NATIVE_DRIVER)]:\n    actual=q.digest(path)\n    expected=receipt['driver_sha256'] if label=='driver' else receipt['contract_sha256'] if label=='contract' else receipt['native_execution']['driver_source_sha256']\n    assert actual==expected,(label,actual,expected)\n    checks[label]=actual\nfor name,expected in receipt['helper_sha256'].items():\n    assert q.digest(root/'scripts'/name)==expected,name\nfor key,expected in receipt['native_execution']['source_file_sha256'].items():\n    assert q.digest(checkout/key)==expected,key\nfor key,expected in receipt['native_execution']['linked_object_sha256'].items():\n    assert q.digest(checkout/'src'/key)==expected,key\nfor key,expected in receipt['native_execution']['license_sha256'].items():\n    assert q.digest(checkout/key)==expected,key\nfor key,path in [('sesame',checkout/'sesame'),('yame',checkout/'YAME/yame')]:\n    assert q.digest(path)==receipt['native_execution']['binary_sha256'][key],key\nassert len(receipt['native_execution']['commands'])==10\nassert all(c['returncode']==0 and c['status']=='passed' for c in receipt['native_execution']['commands'])\nassert receipt['native_mask_receiving_qualified'] is True\nassert receipt['mask_semantics_qualified'] is receipt['real_array_parity_accepted'] is receipt['scientific_admitted'] is False\nrows=0\ntracks=0\nsummaries={}\nfor name,p in receipt['platforms'].items():\n    native=p['native_reference']\n    declared=contract['platforms'][name]\n    assert native['full_probe_rows']==p['full_probe_rows']==declared['rows']\n    assert native['track_count']==len(native['tracks'])==len(p['mask_lineage']['tracks'])\n    assert list(native['tracks'])==sorted(p['mask_lineage']['tracks'])\n    assert p['mask_lineage']['mask_bits_decoded'] is True\n    assert p['mask_lineage']['mask_row_count_checked'] is True\n    for kind in q.ASSETS:\n        assert p['input_sha256'][kind]==declared[kind]['sha256']\n    for track,t in native['tracks'].items():\n        assert t['rows']==declared['rows'] and 0<=t['set_rows']<=t['rows'] and len(t['ordered_bits_sha256'])==64\n    assert sum(native['extension_codes'].values())==declared['rows']\n    assert sum(native['Q_vs_M_general'].values())==declared['rows']\n    assert native['native_Q']['set_rows']==native['Q_vs_M_general']['both']+native['Q_vs_M_general']['Q_only']\n    assert native['native_Q']['tracks']==q.Q_TRACKS\n    assert native['native_Q']['ordered_bits_sha256']==native['tracks']['M_general']['ordered_bits_sha256']\n    assert native['Q_equals_M_general'] is True\n    rows+=declared['rows'];tracks+=native['track_count']\n    summaries[name]={key:native[key] for key in ['full_probe_rows','track_count','native_Q','Q_vs_M_general','Q_equals_M_general','extension_codes','ordered_full_reference_and_mask_sha256']}\npaths=[\n'scripts/epic_reference.py','scripts/tests/test_epic_reference.py','scripts/tests/epic_native_reference.c',\n'research/contracts/epic-platform-reference-v1.json',\n'research/qualification/rare-disease-foundations-2026-12-14/platform-receipt.json',\n'research/qualification/rare-disease-foundations-2026-12-14/platform-structural-receipt.json',\n'research/qualification/rare-disease-foundations-2026-12-14/platform-native-first-receipt.json',\n]\nfile_bindings={}\nfor path in paths:\n    p=root/path\n    data=p.read_bytes()\n    file_bindings[path]={'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()}\nresult={\n'status':'exact_current_bindings_verified',\n'receipt_sha256':q.digest(receipt_path),'candidate_checks':checks,\n'helper_files':len(receipt['helper_sha256']),\n'native_source_files':len(receipt['native_execution']['source_file_sha256']),\n'linked_objects':len(receipt['native_execution']['linked_object_sha256']),\n'native_binaries':2,'licenses':2,'successful_commands':10,'asset_pins':10,\n'complete_rows':rows,'platform_tracks':tracks,\n'elapsed_seconds':receipt['elapsed_seconds'],'source_revision':receipt['source_revision'],\n'file_bindings':file_bindings,'platform_summaries':summaries,\n}\nprint(json.dumps(result,sort_keys=True))\n",
+      "earlier_reviewer_probe": {
+        "tool_result_chunk": "8de5c4",
+        "exit_code": 1,
+        "error_type": "KeyError",
+        "reason": "Reviewer initially addressed the structural receipt row field as rows; the declared field is full_probe_rows. Correcting the review script, with no product or receipt edit, produced the successful exact-binding audit recorded here."
+      }
+    },
+    {
+      "id": "E07",
+      "kind": "preserved_run_history",
+      "execution": "actual receipt inspection",
+      "structural": {
+        "path": "research/qualification/rare-disease-foundations-2026-12-14/platform-structural-receipt.json",
+        "sha256": "0ebefe3b5c49f66c6d0b3216cf1c98d69626511f9016673938dee9473fb48684",
+        "status": "passed_reference_structure_only"
+      },
+      "failed_native": {
+        "path": "research/qualification/rare-disease-foundations-2026-12-14/platform-native-first-receipt.json",
+        "sha256": "018f6b134080c96146bbbafba952d14a9a11b8a86c5404f8f895f2433244e6f3",
+        "status": "failed",
+        "error_type": "FileNotFoundError",
+        "reason": "Evidence source list named YAME/src/cdata.c, while the relevant tracked declaration is YAME/src/cdata.h."
+      },
+      "current": {
+        "path": "research/qualification/rare-disease-foundations-2026-12-14/platform-receipt.json",
+        "sha256": "321ede0369287c408aa2212518f23d646e69bf700252d2c823ef1c04d579e1c1",
+        "status": "passed_native_reference_receiving_only"
+      }
+    },
+    {
+      "id": "E08",
+      "kind": "source_contract_reasoning",
+      "execution": "actual source inspection",
+      "driver_functions": [
+        "load_contract",
+        "checked_asset",
+        "fetch_asset",
+        "table_rows",
+        "mask_lineage",
+        "native_limits",
+        "native_command",
+        "prepare_native",
+        "receive_native_rows",
+        "native_census",
+        "qualify"
+      ],
+      "native_sources": [
+        "src/mask.c recommended_names/mask_union/sesame_quality_mask",
+        "src/index.c sesame_index_nprobes/sesame_index_probe_id",
+        "src/qc.c sesame_load_ext_codes",
+        "src/describe.c positional named exports",
+        "YAME/src/unpack.c",
+        "YAME/src/cdata.h"
+      ],
+      "observations": [
+        "No reimplementation of mask decoding in the small C adapter; calls unchanged pinned public APIs.",
+        "Exact source ordering and row counts bind all seven received tables; the Python receiver independently recomputes the selected named-track union.",
+        "Original gzip rows retain 512-byte lines; native unpacked rows have a separate 4096-byte line bound, with row and total-byte caps retained.",
+        "Explicit source paths prevent accidental platform-store discovery; private temporary outputs are opened exclusively and cleaned.",
+        "The extension exclusion check concerns provider M_general and is not substituted for Q."
+      ]
+    }
+  ],
+  "adversarial_findings": [
+    {
+      "id": "NATIVE-ADV-01",
+      "challenge": "Native routes could share a shifted or suffix-collapsed identity axis and still agree with each other.",
+      "execution": "actual",
+      "evidence": [
+        "E04",
+        "E05"
+      ],
+      "observed": "Coordinated permutation of every native output still fails against the original source ordering. Full-ID suffix removal and shared native truncation reject.",
+      "decision_impact": "Accept literal positional receiving; no independent genomic-equivalence conclusion.",
+      "status": "resolved"
+    },
+    {
+      "id": "NATIVE-ADV-02",
+      "challenge": "Q/M_general equality on the actual files could conceal wrong track selection or an untested fifth Q track.",
+      "execution": "actual",
+      "evidence": [
+        "E02",
+        "E03",
+        "E05"
+      ],
+      "observed": "Independent all-five basis fixture uses reversed Q track order and deliberately distinct M_general/non-Q tracks. Named union matches hand answers; substituted M_general, non-Q inclusion and fifth-track omission reject.",
+      "decision_impact": "Accept implemented Q track selection; retain pin-specific equality only.",
+      "status": "resolved"
+    },
+    {
+      "id": "NATIVE-ADV-03",
+      "challenge": "Mock subprocess tests could pass while the real child receives no resource limits or truncation is accepted.",
+      "execution": "actual",
+      "evidence": [
+        "E04",
+        "E05"
+      ],
+      "observed": "A real Python child reports all four exact RLIMIT settings and explicit locale/asset-home values. Actual nonzero exit, file-size overflow, wall timeout and excess stderr produce failed evidence.",
+      "decision_impact": "Accept bounded fixed-tool execution; no arbitrary hostile process-tree isolation claim.",
+      "status": "resolved"
+    },
+    {
+      "id": "NATIVE-ADV-04",
+      "challenge": "Common native codec provenance could make matching full-row outputs an overstatement of independent mask or array qualification.",
+      "execution": "actual code/receipt inspection; independent codec and real-array falsification not performed",
+      "evidence": [
+        "E02",
+        "E03",
+        "E08"
+      ],
+      "observed": "The shared-codec limitation is explicit and all broader semantic, array and scientific flags remain false.",
+      "decision_impact": "Hold independent decoder, R mask, real-array, production and scientific claims.",
+      "status": "held"
+    },
+    {
+      "id": "NATIVE-ADV-05",
+      "challenge": "A retained local pass from an earlier checkout could be presented as current-base integrated receiving or an independently rebuilt binary.",
+      "execution": "actual",
+      "evidence": [
+        "E01",
+        "E02",
+        "E03",
+        "E06"
+      ],
+      "observed": "Current source bytes match receipt hashes, but receipt source_revision d37b1833 is preserved separately from current review base aedbc036. Caller-build provenance is explicit and reviewer did not rebuild.",
+      "decision_impact": "Accept exact local artifact receiving only; keep current-base/full integrated gates separate.",
+      "status": "held"
+    }
+  ],
+  "strongest_alternative_explanation": "Both native routes may reproduce the same codec or annotation defect because they share pinned source and reference lineage. Literal row/track agreement, even across every row, would not establish independent decoding correctness, R equivalence, genomic truth or real-array performance. The verified bounded claim is that exact source bytes, selected track union, positional identities and extension/coordinate contracts were consistently received; broader claims remain held.",
+  "attempted_falsification": {
+    "execution": "actual",
+    "targeted_existing_tests": 15,
+    "additional_positive_known_answers": 2,
+    "additional_rejected_counterexamples": 13,
+    "counterexamples": [
+      {
+        "case": "all_five_Q_basis_with_permuted_track_order_and_distinct_general",
+        "outcome": "accepted_exact_known_answer"
+      },
+      {
+        "case": "coordinated_native_row_swap",
+        "controlled_error": "native mask row or literal identity differs",
+        "error_type": "ValueError",
+        "outcome": "rejected"
+      },
+      {
+        "case": "M_general_substituted_for_Q",
+        "controlled_error": "native Q, extension code or identity differs",
+        "error_type": "ValueError",
+        "outcome": "rejected"
+      },
+      {
+        "case": "non_Q_track_included_in_Q",
+        "controlled_error": "native Q, extension code or identity differs",
+        "error_type": "ValueError",
+        "outcome": "rejected"
+      },
+      {
+        "case": "fifth_Q_track_omitted",
+        "controlled_error": "native Q, extension code or identity differs",
+        "error_type": "ValueError",
+        "outcome": "rejected"
+      },
+      {
+        "case": "full_ID_suffix_lost",
+        "controlled_error": "native mask row or literal identity differs",
+        "error_type": "ValueError",
+        "outcome": "rejected"
+      },
+      {
+        "case": "coordinate_strand_changed",
+        "controlled_error": "native coordinate row or literal identity differs",
+        "error_type": "ValueError",
+        "outcome": "rejected"
+      },
+      {
+        "case": "all_native_outputs_truncated",
+        "controlled_error": "native companion length differs",
+        "error_type": "ValueError",
+        "outcome": "rejected"
+      },
+      {
+        "case": "coordinated_nonbinary_mask",
+        "controlled_error": "native mask is not binary",
+        "error_type": "ValueError",
+        "outcome": "rejected"
+      },
+      {
+        "case": "extension_present_on_M_general_row",
+        "controlled_error": "M_general extension exclusion differs",
+        "error_type": "ValueError",
+        "outcome": "rejected"
+      },
+      {
+        "case": "actual_child_receives_resource_and_environment_bounds",
+        "limits": {
+          "0": [
+            120,
+            120
+          ],
+          "1": [
+            134217728,
+            134217728
+          ],
+          "4": [
+            0,
+            0
+          ],
+          "9": [
+            1073741824,
+            1073741824
+          ]
+        },
+        "outcome": "accepted_exact_known_answer"
+      },
+      {
+        "case": "nonzero_exit",
+        "elapsed_seconds": 0.028,
+        "error_type": "ValueError",
+        "outcome": "rejected_actual_process",
+        "stdout_bytes": 18
+      },
+      {
+        "case": "actual_file_size_limit",
+        "elapsed_seconds": 0.085,
+        "error_type": "ValueError",
+        "outcome": "rejected_actual_process",
+        "stdout_bytes": 4096
+      },
+      {
+        "case": "actual_wall_timeout",
+        "elapsed_seconds": 0.054,
+        "error_type": "TimeoutExpired",
+        "outcome": "rejected_actual_process",
+        "stdout_bytes": 0
+      },
+      {
+        "case": "stderr_bound",
+        "elapsed_seconds": 0.022,
+        "error_type": "ValueError",
+        "outcome": "rejected_actual_process",
+        "stdout_bytes": 0
+      }
+    ],
+    "unexecuted": [
+      "Independent upstream rebuild",
+      "Fresh full 1.8-million-row reference census by reviewer",
+      "Independent decoder or R-mask comparator",
+      "IDAT/real-array processing",
+      "Clinical or scientific admission",
+      "Full strict/native-hook/current-head hosted receiving"
+    ]
+  },
+  "decision_impact": "No blocking or major engineering defect was found. Accept the exact bounded native-reference receiving extension, its row/track/identity contract and tested resource/input bounds. This does not override or satisfy the separate full integration gates, source-build reproduction, independent mask/array validation or scientific admission requirements."
+}

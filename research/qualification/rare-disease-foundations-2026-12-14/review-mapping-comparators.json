@@ -1,0 +1,617 @@
+{
+  "schema_version": 2,
+  "workflow_id": "rare-venomics-agentic-panel-v2",
+  "review_id": "rare-disease-mapping-comparators-r03-r05-2026-12-14",
+  "reviewed_on": "2026-12-14",
+  "timezone": "Australia/Brisbane",
+  "candidate_revision": "aedbc0362141223de8bdc2fa500c41b71a154d5f",
+  "candidate_revision_scope": "Current base commit. The reviewed uncommitted contribution is bound by candidate_file_sha256; no claim that the base commit itself contains these additions.",
+  "scope": "Independent read-only review of the actual fixed invented-input C/R/Rust mapping comparator, its adapters, contract, fixture, runtime lock, retained local outputs and failure receipts. No reviewed code or comparator evidence was changed.",
+  "execution_mode": "actual_separate_independent_agent_context",
+  "reviewers": [
+    {
+      "context": "/root/platform_reference",
+      "role_ids": [
+        "R03",
+        "R05"
+      ],
+      "independent_of_author_context": "/root/statistical_receivers",
+      "model": "GPT-6 Astra Pro",
+      "limitation": "One independent reviewer applying two engineering lenses. Reviewer authored the separate platform-reference driver and performed the shared pinned native build; neither is represented as independently re-authored or rebuilt by this review."
+    }
+  ],
+  "candidate_file_sha256": {
+    "rust-toolchain.toml": "f6d2a8e736e4a30b034416cc5c00fcac466d708e385e61b07285949f7074d823",
+    "scripts/acquisition_batch.py": "a84b1f875408b2ba1c252590172c2fdc29a74ce1692d73af9958e0b110ebacdb",
+    "scripts/bootstrap.py": "7c14c28edbf712ee3bf2d0280257eb1b868f57c10e95ad6c54b034cd15fd7a9c",
+    "scripts/qualify_limma.py": "66f827035684b7ab665ad7f02cb82467820994e7d350867d57a851feaf7de765",
+    "scripts/qualify_mapping_comparators.py": "65c33e030c330f754af4227c7506232f311b5a9dbe44f7f3c40a3dd28c6c5845",
+    "scripts/qualify_preprocessing.py": "ee46f6ad3753c7fdcd0d17fef51901e6da26d302f1be6b9be8edcd7381490cd5",
+    "scripts/tests/mapping_reference.c": "1ce488441cdc7acbeebb5836d04d501e6d363856dbd734ac9889f5ae7f115fac",
+    "scripts/tests/mapping_reference.R": "95767537847bed716c2bfc6757eabe379e502e7c7a8304f2682ee1f7b6191e8c",
+    "scripts/tests/test_qualify_mapping_comparators.py": "19342c6a31fddc692a7ece2c59b17d84dd1904c9252c6875d29cd48100517e78",
+    "tools/sesame-rs/Cargo.toml": "80f4424a13dd9a8f7aed7739de2429a87d306275e7b3db09bd9a8c8c305e5905",
+    "tools/sesame-rs/Cargo.lock": "21078e856dd8eb69cf8d1513e52f99a79ee12fc234f0592d607ee2f53805a2dd",
+    "tools/sesame-rs/crates/meth-preprocess/Cargo.toml": "8f1a1c6fe55b5b799b3238935a6799d0c34e1a229e479a0358e53fe00fbcb6f7",
+    "tools/sesame-rs/crates/meth-preprocess/src/lib.rs": "8cb1a7249935e1caa1d83a9829560d501dca2591178465937e9986023b2e7a29",
+    "tools/sesame-rs/crates/meth-preprocess/src/mapping.rs": "3caf76d53a6048db8019fab35f2d823746c2b6d7c7bd69e606ef3b2c88cb8a73",
+    "tools/sesame-rs/crates/meth-preprocess/src/platform.rs": "9ab22a620f7bceb506f04cf1b6f4def0dc8c712d93c4feb0df156a56abc037e1",
+    "tools/sesame-rs/crates/meth-preprocess/examples/qualify_mapping.rs": "ac9d6d15ab08998f0da409dfc9de5f41ff9ba47a42486e6b950ed36c35559251",
+    "tools/sesame-rs/crates/meth-types/Cargo.toml": "c837273dfa46924ec5d6ccf2495d806cb39442bbc45cb5ece19ed05fb6db6f6e",
+    "tools/sesame-rs/crates/meth-types/src/lib.rs": "99e67107942167ba8f0c356cd6cc9c95c4ffb68fc1841792d3bc5f679f81e3fa",
+    "tools/sesame-rs/crates/meth-types/src/observed.rs": "863e02ff4edf4d439d1b01dd4bc2e87591083772a8590db7533440b56be3dd0b",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/README.md": "03b81eceb9a8b7d7b28a5a8142b2e241e32de0595a30169cb5d171299e151467",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/01-missing-cargo/c-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/01-missing-cargo/c-build.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/01-missing-cargo/c.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/01-missing-cargo/c.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/01-missing-cargo/c.tsv": "a65fca5d3875a02e602787a3ca257dbe1f09af327727bbfbc4d119a5663ce4ab",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/01-missing-cargo/input/mapping.tsv": "2e4445072ccf82362419737ae252ee6197214486d1bd1e4338538873f75903a3",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/01-missing-cargo/input/source.ordering.tsv": "1e1c07348c20d28b20faeda56bcf308df39d60d7d8463fd621d1598859a76216",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/01-missing-cargo/input/target.ordering.tsv": "bc342ff2b490dd311536e67caa21699e1e9dc344e184e169a915a3ccbaf7ce60",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/01-missing-cargo/input/values.tsv": "1cf0ad45683fa3564e9ecc6926b5e3bbc97b896f3ae00e56b86bc39eecd472ec",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/01-missing-cargo/r-session.log": "46292cb12f3c84be25b19334726ed17c55d2e9ffa127acd0cc7329e3d3630e9f",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/01-missing-cargo/r-session.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/01-missing-cargo/r.tsv": "5be7af7acba4c3cc14fa79b9b3aa3d107086d776777caab99ce66688a97bb228",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/01-missing-cargo/receipt.json": "aa7942f4328edbf06739b2c5baca3ed9bc2f7acb8c6caa72ee3b86709c84712f",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/01-missing-cargo/rust.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/01-missing-cargo/rust.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/02-status-oracle/c-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/02-status-oracle/c-build.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/02-status-oracle/c.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/02-status-oracle/c.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/02-status-oracle/c.tsv": "a65fca5d3875a02e602787a3ca257dbe1f09af327727bbfbc4d119a5663ce4ab",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/02-status-oracle/input/mapping.tsv": "2e4445072ccf82362419737ae252ee6197214486d1bd1e4338538873f75903a3",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/02-status-oracle/input/source.ordering.tsv": "1e1c07348c20d28b20faeda56bcf308df39d60d7d8463fd621d1598859a76216",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/02-status-oracle/input/target.ordering.tsv": "bc342ff2b490dd311536e67caa21699e1e9dc344e184e169a915a3ccbaf7ce60",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/02-status-oracle/input/values.tsv": "1cf0ad45683fa3564e9ecc6926b5e3bbc97b896f3ae00e56b86bc39eecd472ec",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/02-status-oracle/r-session.log": "46292cb12f3c84be25b19334726ed17c55d2e9ffa127acd0cc7329e3d3630e9f",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/02-status-oracle/r-session.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/02-status-oracle/r.tsv": "5be7af7acba4c3cc14fa79b9b3aa3d107086d776777caab99ce66688a97bb228",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/02-status-oracle/receipt.json": "84145976e75f679f268afd02bca9a8f6b96bf6463e16b7860310e0ec4d127025",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/02-status-oracle/rust-input.tsv": "ab47ac913c5bf718e755a5c09508fb31e6e9f038738d5ab0ebfec4cb5bda3024",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/02-status-oracle/rust.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/02-status-oracle/rust.tsv": "968e83ede1256470d0ace318fcfaeeec48df5c403415f3d8418d9450de2b4ffb",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/03-source-manifest-path/receipt.json": "f1551cce5a96fed6d7ce5d461eda8f1ab806a7fc726a93a5aeb01c7e6eb40ef4",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/04-source-http-503/input/mapping.tsv": "2e4445072ccf82362419737ae252ee6197214486d1bd1e4338538873f75903a3",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/04-source-http-503/input/source.ordering.tsv": "1e1c07348c20d28b20faeda56bcf308df39d60d7d8463fd621d1598859a76216",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/04-source-http-503/input/target.ordering.tsv": "bc342ff2b490dd311536e67caa21699e1e9dc344e184e169a915a3ccbaf7ce60",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/04-source-http-503/input/values.tsv": "1cf0ad45683fa3564e9ecc6926b5e3bbc97b896f3ae00e56b86bc39eecd472ec",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/attempts/04-source-http-503/receipt.json": "e808c95205e042f76b01a9f5b84c07794fa41ddd3ba2b611b4a9cf3e5cfb5d57",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/c-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/c-build.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/c.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/c.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/c.tsv": "a65fca5d3875a02e602787a3ca257dbe1f09af327727bbfbc4d119a5663ce4ab",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/contract.json": "8adca2e76794f9f3d70aaf956e2617ca9e8d8e581e1e52ab1710b6b5ef8d1a44",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/coverage.json": "df3c3a8dc457e50fcb1e8917242e9e797a3de234c0489f9b08623dab51003ee6",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/fixture.json": "e815041b2daedff6ebb7ded4da3d77ae0ac45eea7ba23c8a7b6101551ecabcfe",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/input/mapping.tsv": "2e4445072ccf82362419737ae252ee6197214486d1bd1e4338538873f75903a3",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/input/source.ordering.tsv": "1e1c07348c20d28b20faeda56bcf308df39d60d7d8463fd621d1598859a76216",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/input/target.ordering.tsv": "bc342ff2b490dd311536e67caa21699e1e9dc344e184e169a915a3ccbaf7ce60",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/input/values.tsv": "1cf0ad45683fa3564e9ecc6926b5e3bbc97b896f3ae00e56b86bc39eecd472ec",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/r-session.log": "46292cb12f3c84be25b19334726ed17c55d2e9ffa127acd0cc7329e3d3630e9f",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/r-session.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/r.tsv": "5be7af7acba4c3cc14fa79b9b3aa3d107086d776777caab99ce66688a97bb228",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/receipt.json": "62d492b1f69ef3ca6f36fd50d7ab03c3a247663151cce0e4ff5a829d754c0671",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/runtime-explicit.txt": "329103ed0893915a4e2e7df78cc44e54d2554b117be9a6aa9746e2f14f5223fb",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/runtime.json": "2769dbd66fe1d925538738c8dbf6f049c532517ce8ca8d69ce28407440280664",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/rust-input.tsv": "ab47ac913c5bf718e755a5c09508fb31e6e9f038738d5ab0ebfec4cb5bda3024",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/rust.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/rust.tsv": "968e83ede1256470d0ace318fcfaeeec48df5c403415f3d8418d9450de2b4ffb",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/verification.json": "846efdbf729c597cb0f169363f984c4d9dec4d4a2730fe34f857debf2e7ac2a4"
+  },
+  "findings": [
+    {
+      "id": "RD-MAPPING-R03-01",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Actual pinned C and R source implementations are exercised through narrow adapters, with no replacement mapping arithmetic.",
+      "evidence": [
+        "scripts/tests/mapping_reference.c: sesame_liftover_betas and sesame_betas_collapse_prefix calls",
+        "scripts/tests/mapping_reference.R: selected original function-definition expressions and numeric-vector calls",
+        "mapping-comparison/contract.json",
+        "mapping-comparison/r-session.log",
+        "independent_checks.pinned_reference_source_inspection"
+      ],
+      "observation": "The C adapter links the unchanged native objects and directly invokes both public APIs. The R adapter parses two exact upstream source files, evaluates the original definitions of remove_suffix, betasCollapseToPfx, convertProbeID and mLiftOver without changing their bodies, and calls vector paths using explicit mapping, impute=FALSE and BPPARAM=NULL. The exact R 4.5.2 and dplyr 1.1.4 versions are asserted inside the executed R script and recorded in its session output.",
+      "interpretation": "This receives the declared C API and R source-function behavior. It does not attest installation, namespace loading or data-cache behavior of the complete sesame package. The author actually executed C/R/Rust; this reviewer inspected that retained execution and independently received its outputs without repeating all three numerical processes.",
+      "recommended_action": "Retain the source-function and fixed-vector scope in integration claims.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-MAPPING-R05-02",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Complete named result families conserve absent targets and distinguish native prefix collapse from receiving target alignment.",
+      "evidence": [
+        "scripts/qualify_mapping_comparators.py: compare",
+        "mapping-comparison/fixture.json",
+        "mapping-comparison/c.tsv",
+        "mapping-comparison/r.tsv",
+        "mapping-comparison/rust.tsv",
+        "independent_checks.additional_cases"
+      ],
+      "observation": "Both references contain exactly 22 cells: 12 first-source-row values over six targets and two assays, plus ten native means over five represented prefix groups. Rust contains 36 cells across three methods over the complete six-target/two-assay universe. Its two additional absent-target mean cells are NA, with PROBE_ABSENT flag 8, zero contributors and empty source membership. The receiver uses exact dictionary equality against these complete declared families; missing, extra, duplicate or relabeled cells fail.",
+      "interpretation": "The different 22/36 denominators are explicit and appropriate. No source row or absent target is silently discarded to manufacture numeric agreement. No native mean for an absent group is claimed.",
+      "recommended_action": "Retain separate native-group and receiving-target denominators.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-MAPPING-R05-03",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "First-source-row, legacy first-finite and mean-observed policies remain distinct, including missingness reasons and source lineage.",
+      "evidence": [
+        "mapping-comparison/fixture.json: expected_first_finite_divergences",
+        "scripts/qualify_mapping_comparators.py: per-method value and lineage checks",
+        "mapping-comparison/rust-input.tsv",
+        "mapping-comparison/rust.tsv",
+        "independent_checks.additional_cases"
+      ],
+      "observation": "For cg00000002 assay A the two references and new strict first-source-row method return NA while the preserved legacy first-finite method returns 0.5. Exactly this predeclared divergence is required. The selected first-row NA carries flags 5, preserving MEASURED | SIGNAL_MISSING from the source-status union; a later measured value cannot rescue it. The receiver independently checks all 16 input cells and every output contributor count, source-index sequence and flag. All-missing groups remain NA, and means ignore only numeric missing observations in this fixture.",
+      "interpretation": "Numerical C/R NA parity is distinct from Rust protected-status semantics. C/R do not expose the typed status reasons, so this fixture cannot establish cross-language protected-status parity.",
+      "recommended_action": "Keep existing typed status tests and the explicit reference-status limitation.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-MAPPING-R05-04",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "The result comparison is keyed by complete method/target/assay identity, while ordered input buffers are checked positionally.",
+      "evidence": [
+        "scripts/qualify_mapping_comparators.py: read_results, compare and check_input_audit",
+        "scripts/tests/test_qualify_mapping_comparators.py: deliberately reversed R result order",
+        "mapping-comparison/README.md",
+        "independent_checks.additional_cases"
+      ],
+      "observation": "Independently reversing every actual emitted result table remains accepted, as expected from named-key equality. Reversing the actual Rust input audit is rejected. Complete target IDs and assay IDs remain checked; the output parser also rejects duplicate keys. The contract and README describe exact values, missingness and complete named families, without claiming identical emitted C/R/Rust row order.",
+      "interpretation": "This comparison appropriately accommodates R output ordering differences. It does not prove emitted output-order parity and should not be cited as doing so. The fixture retains deliberately unsorted target input order, and the separate typed Rust tests cover preservation of that target order.",
+      "recommended_action": "Describe this gate as complete named-identity comparison; use a separate ordered assertion if emitted row order becomes a receiving requirement.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-MAPPING-R03-05",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Source, fixture, retained outputs and local reference runtime evidence are bound to concrete bytes.",
+      "evidence": [
+        "scripts/qualify_mapping_comparators.py: load_inputs, execute and main",
+        "mapping-comparison/receipt.json",
+        "mapping-comparison/runtime.json",
+        "mapping-comparison/runtime-explicit.txt",
+        "independent_checks.hash_binding",
+        "independent_checks.runtime"
+      ],
+      "observation": "The hard-coded contract SHA256 binds the exact fixture SHA256 and both R source byte counts/SHA256 at immutable revision 3fa12279a56279c9edf3a82fa9b646fb0e3abaef. All 19 candidate source hashes, 15 retained output/input/log hashes and 23 linked native object/archive hashes in the successful receipt match current bytes. The clean C/YAME revisions are unchanged. Independently checked all 110 installed conda metadata records against the lock and runtime JSON: names, versions, builds, URLs, sizes and archive SHA256 all match.",
+      "interpretation": "This corroborates the reported local execution and its reproducible setup. The driver records a runtime-lock hash and asserts R/dplyr versions; it does not cryptographically attest every caller-supplied R runtime file to that lock. Native object provenance similarly depends on the observed clean pinned upstream build, with exact linked bytes retained in the receipt. This reviewer previously performed that shared native build and does not present it as a second independent rebuild.",
+      "recommended_action": "Keep local provenance and caller-built/runtime limitations explicit. Use the exact retained lock for hosted reproduction and retain its fresh process receipt.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-MAPPING-R03-06",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Malformed evidence and failed executions do not become successful mapping receipts.",
+      "evidence": [
+        "scripts/tests/test_qualify_mapping_comparators.py",
+        "scripts/qualify_mapping_comparators.py: read_table, value, download_r, run and main",
+        "mapping-comparison/attempts/01-missing-cargo/receipt.json",
+        "mapping-comparison/attempts/02-status-oracle/receipt.json",
+        "mapping-comparison/attempts/03-source-manifest-path/receipt.json",
+        "mapping-comparison/attempts/04-source-http-503/receipt.json",
+        "independent_checks.targeted_tests",
+        "independent_checks.additional_cases"
+      ],
+      "observation": "All ten targeted tests passed independently. They cover malformed widths/headers, invalid beta/nonfinite numbers, table bounds, identity/family/lineage changes, input-audit loss, contract/fixture drift, exact R URL/size/hash with no redirects, subprocess errors/timeouts, output overwrite and unsafe paths. Six additional mutations of retained actual outputs/input were rejected. The four historical failed receipts remain failed and preserve their distinct repair histories.",
+      "interpretation": "The fixed-fixture receiving gate fails closed for its declared inputs and artifacts. The 300-second subprocess timeout and 64-KiB receiving limit are scoped to this small trusted source fixture; this is not a general hostile-native-process sandbox.",
+      "recommended_action": "Retain the original failed receipts and current fail-closed behavior.",
+      "status": "resolved"
+    }
+  ],
+  "independent_checks": {
+    "targeted_tests": {
+      "command": "tools/hf-release/.venv/bin/python -m unittest discover -s scripts/tests -p test_qualify_mapping_comparators.py -v",
+      "execution": "actual",
+      "exit_code": 0,
+      "tests": 10,
+      "reported_test_elapsed_seconds": 0.079
+    },
+    "retained_actual_replay": {
+      "execution": "actual independent receiver call on unchanged retained outputs; C/R/Rust processes themselves were author-executed, not repeated by reviewer",
+      "status": "passed",
+      "source_cells": 16,
+      "reference_result_cells_each": 22,
+      "rust_result_cells": 36,
+      "matched_first_source_row_cells": 12,
+      "matched_native_mean_cells": 10,
+      "additional_receiving_absent_mean_cells": 2,
+      "expected_legacy_divergences": 1,
+      "receipt_sha256": "62d492b1f69ef3ca6f36fd50d7ab03c3a247663151cce0e4ff5a829d754c0671"
+    },
+    "additional_cases": [
+      {
+        "case": "unaltered_retained_actual_outputs",
+        "outcome": "passed"
+      },
+      {
+        "case": "independently_reverse_each_output_family",
+        "outcome": "accepted_as_named_identity_comparison_not_ordered_emission_parity"
+      },
+      {
+        "case": "permuted_actual_input_rows",
+        "outcome": "rejected",
+        "controlled_error": "Rust input audit differs from identical declared inputs"
+      },
+      {
+        "case": "dropped_all_absent_target_rust_cells",
+        "outcome": "rejected",
+        "controlled_error": "Rust full family, identity, missingness or value differs"
+      },
+      {
+        "case": "invented_native_absent_mean_rows",
+        "outcome": "rejected",
+        "controlled_error": "C full family, identity, missingness or value differs"
+      },
+      {
+        "case": "rescued_missing_first_source_reference_value",
+        "outcome": "rejected",
+        "controlled_error": "R full family, identity, missingness or value differs"
+      },
+      {
+        "case": "substituted_first_finite_policy",
+        "outcome": "rejected",
+        "controlled_error": "Rust full family, identity, missingness or value differs"
+      },
+      {
+        "case": "lost_missing_first_status_union",
+        "outcome": "rejected",
+        "controlled_error": "Rust source lineage, contributor count or missingness flag differs"
+      }
+    ],
+    "hash_binding": {
+      "candidate_sources_checked": 19,
+      "retained_artifacts_checked": 15,
+      "native_objects_and_archives_checked": 23,
+      "mismatches": [],
+      "source_hashes_unchanged_during_review": true
+    },
+    "pinned_reference_source_inspection": {
+      "execution": "actual fresh bounded no-redirect acquisition of the two immutable R source files for read-only inspection; temporary copies deleted",
+      "source_revision": "f6713747181764e0b7a97b64c3c0d52ab9d82703",
+      "yame_revision": "e1e7b38e9f3b67981a78b1116e7312864677d69d",
+      "r_source_revision": "3fa12279a56279c9edf3a82fa9b646fb0e3abaef",
+      "r_source_sha256": {
+        "mLiftOver.R": "bba9a81fffcf1951cf4a8c596cf9dba7c4dfd68d3a10d1e62a611cdd8011afab",
+        "sesame.R": "13d5a032e66aed56a9565c9453b82538945db94b3a42d95d6d2084b54c7aa1f1"
+      },
+      "native_source_exact_and_clean": true,
+      "selected_R_paths": "Numeric vector mLiftOver with explicit mapping and impute=FALSE; numeric vector betasCollapseToPfx; no modified function bodies."
+    },
+    "runtime": {
+      "lock_sha256": "329103ed0893915a4e2e7df78cc44e54d2554b117be9a6aa9746e2f14f5223fb",
+      "record_count": 110,
+      "installed_metadata_count": 110,
+      "lock_urls_and_archive_sha256_match_runtime_json": true,
+      "installed_metadata_matches_name_version_build_url_size_sha256": true,
+      "mismatches": [],
+      "observed_Rscript_sha256": "d926153cf50b2780bd19764688ce28ef9d1148addaebd05a81c3b1556b06e810",
+      "observed_Rscript": "artifacts/runtime/mapping/r-environment/bin/Rscript",
+      "R_version": "4.5.2",
+      "dplyr_version": "1.1.4",
+      "limitation": "Installed metadata and archive pins corroborated, not every installed package file rehashed; driver does not attest all supplied runtime bytes against the lock."
+    }
+  },
+  "adversarial_findings": [
+    {
+      "finding_id": "RD-MAPPING-R05-02",
+      "challenge": "The native mean family could omit an absent target while the receiver silently shrinks its target universe.",
+      "execution": "actual",
+      "outcome": "All six Rust targets are mandatory; removing its absent-target cells or adding invented native absent-group cells rejects.",
+      "status": "resolved"
+    },
+    {
+      "finding_id": "RD-MAPPING-R05-03",
+      "challenge": "A first-finite rescue or lost status union could be presented as first-source-row parity.",
+      "execution": "actual",
+      "outcome": "Rescued reference NA, substituted Rust policies and changed flags 5 to 4 each reject.",
+      "status": "resolved"
+    },
+    {
+      "finding_id": "RD-MAPPING-R05-04",
+      "challenge": "Named-key equality could be overstated as identical emitted row order.",
+      "execution": "actual",
+      "outcome": "Output permutations pass; input audit permutation rejects. The accepted claim is explicitly limited to full named-family parity.",
+      "status": "resolved"
+    },
+    {
+      "finding_id": "RD-MAPPING-R03-05",
+      "challenge": "A lock digest could be mistaken for automatic attestation of an arbitrary caller-supplied R installation.",
+      "execution": "actual source and local metadata inspection",
+      "outcome": "Local 110-package runtime metadata matches the lock; automatic full-runtime byte attestation is not implemented or claimed by this review.",
+      "status": "held"
+    }
+  ],
+  "strongest_alternative_explanation": "A fixed golden fixture can conceal wider algorithmic differences, and source-function evaluation can be mistaken for full package execution. Direct inspection confirms both adapters actually call the pinned upstream functions and the retained actual outputs satisfy all declared named cells, but one dyadic synthetic fixture cannot establish arbitrary arrays, genome mappings, package-cache behavior, real-array parity or scientific validity.",
+  "attempted_falsification": {
+    "execution": "actual",
+    "existing_targeted_tests": 10,
+    "additional_accepted_cases": 2,
+    "additional_rejected_counterexamples": 6,
+    "cases": [
+      {
+        "case": "unaltered_retained_actual_outputs",
+        "outcome": "passed"
+      },
+      {
+        "case": "independently_reverse_each_output_family",
+        "outcome": "accepted_as_named_identity_comparison_not_ordered_emission_parity"
+      },
+      {
+        "case": "permuted_actual_input_rows",
+        "outcome": "rejected",
+        "controlled_error": "Rust input audit differs from identical declared inputs"
+      },
+      {
+        "case": "dropped_all_absent_target_rust_cells",
+        "outcome": "rejected",
+        "controlled_error": "Rust full family, identity, missingness or value differs"
+      },
+      {
+        "case": "invented_native_absent_mean_rows",
+        "outcome": "rejected",
+        "controlled_error": "C full family, identity, missingness or value differs"
+      },
+      {
+        "case": "rescued_missing_first_source_reference_value",
+        "outcome": "rejected",
+        "controlled_error": "R full family, identity, missingness or value differs"
+      },
+      {
+        "case": "substituted_first_finite_policy",
+        "outcome": "rejected",
+        "controlled_error": "Rust full family, identity, missingness or value differs"
+      },
+      {
+        "case": "lost_missing_first_status_union",
+        "outcome": "rejected",
+        "controlled_error": "Rust source lineage, contributor count or missingness flag differs"
+      }
+    ],
+    "full_numerical_replay_repeated": false,
+    "reason_not_repeated": "Exact retained actual outputs, all artifact/source/object bindings, source implementation inspection and targeted corruption tests resolved the concrete remaining risks without repeating the already successful author C/R/Rust replay."
+  },
+  "decision": {
+    "outcome": "accepted_for_bounded_fixed_fixture_mapping_comparator_integration",
+    "open_major_or_blocking_findings": 0,
+    "open_source_findings": 0,
+    "required_repairs": [],
+    "native_first_source_row_parity": true,
+    "native_mean_parity_on_represented_prefix_groups": true,
+    "legacy_first_finite_policy_preserved": true,
+    "full_absent_target_receiving_preserved": true,
+    "emitted_output_order_parity_accepted": false,
+    "full_installed_sesame_package_qualified": false,
+    "reference_protected_status_parity": false,
+    "runtime_byte_attestation_qualified": false,
+    "real_array_parity_accepted": false,
+    "production_mapping_qualified": false,
+    "scientific_admission": false,
+    "full_strict_or_hosted_gates_received_by_this_reviewer": false
+  },
+  "decision_impact": "No source repair is required for the stated fixed invented-input comparator. Integrator should retain the exact source-function, named-order, runtime and scientific scope limits; full stream admission and actual technical-array stage comparison remain separate gates.",
+  "limitations": [
+    "Fixed eight-source, six-target, two-assay dyadic beta fixture only; no statistical inference, empirical map, non-dyadic numerical error envelope or real-array projection was qualified.",
+    "C/R numeric APIs expose NA only. Rust flags and contributor lineage are checked against the fixture separately, not received as reference protected-status parity.",
+    "Result dictionaries preserve full named identities but do not assert emitted row-order equality. Only the Rust input audit is positionally asserted by this comparator.",
+    "Author performed the actual successful C/R/Rust replay. Reviewer independently received its retained outputs, checked its byte bindings, inspected exact sources and ran targeted adversarial tests; reviewer did not rerun all three numerical processes.",
+    "R source-function vector execution does not establish an installed sesame namespace, cache or parallel/matrix-path behavior. The local runtime lock is corroborated by installed metadata, not enforced as a full runtime byte attestation at each CLI call.",
+    "Fresh source downloads and independent counterexample files were temporary and deleted. No subject or clinical data were read for this mapping review.",
+    "No repository-wide strict gate, hosted check or final commit identity was certified by this review."
+  ],
+  "not_applicable_checks": [
+    "No new native mapping implementation, numerical tolerance, participant input, clinical inference or scientific admission was introduced.",
+    "No write to reviewed source, runtime, contract, fixture or retained comparator receipts was made."
+  ],
+  "evidence": {
+    "successful_receipt": "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/receipt.json",
+    "successful_receipt_sha256": "62d492b1f69ef3ca6f36fd50d7ab03c3a247663151cce0e4ff5a829d754c0671",
+    "author_verification": "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/verification.json",
+    "author_verification_sha256": "846efdbf729c597cb0f169363f984c4d9dec4d4a2730fe34f857debf2e7ac2a4",
+    "source_driver_sha256": "65c33e030c330f754af4227c7506232f311b5a9dbe44f7f3c40a3dd28c6c5845",
+    "shared_native_checkout": "artifacts/integration/sesame-foundations-native",
+    "source_and_object_bindings_match_successful_receipt": true,
+    "current_main_amendment": {
+      "json_pointer": "/amendments/0",
+      "receipt": "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/current-main-e777/receipt.json",
+      "receipt_sha256": "e46163d1db36c2a49155b5273e87347f273171839719c7522e9007d5350a3394"
+    }
+  },
+  "amendments": [
+    {
+      "amendment_id": "independent-current-main-mapping-receiving-2026-12-14",
+      "reviewed_on": "2026-12-14",
+      "timezone": "Australia/Brisbane",
+      "previous_report_sha256": "4433aa1c25fe10e1c8ec9e3bfec1118111e013a28eb804f17c863a822003c28c",
+      "candidate_revision": "e777a1ceee6973081394f72423eabaff21bd8f6b",
+      "scope": "Narrow independent source/artifact and pure receiver validation of the actual current-main fixed mapping replay; no duplicate C/R/Rust numerical execution.",
+      "execution_mode": "actual_separate_independent_agent_context",
+      "reviewer": {
+        "context": "/root/platform_reference",
+        "role_ids": [
+          "R03",
+          "R05"
+        ],
+        "independent_of_comparator_author": "/root/statistical_receivers",
+        "independent_of_current_replay_operator": "/root"
+      },
+      "candidate_file_sha256": {
+        "rust-toolchain.toml": "f6d2a8e736e4a30b034416cc5c00fcac466d708e385e61b07285949f7074d823",
+        "scripts/acquisition_batch.py": "a84b1f875408b2ba1c252590172c2fdc29a74ce1692d73af9958e0b110ebacdb",
+        "scripts/bootstrap.py": "7c14c28edbf712ee3bf2d0280257eb1b868f57c10e95ad6c54b034cd15fd7a9c",
+        "scripts/qualify_limma.py": "66f827035684b7ab665ad7f02cb82467820994e7d350867d57a851feaf7de765",
+        "scripts/qualify_mapping_comparators.py": "65c33e030c330f754af4227c7506232f311b5a9dbe44f7f3c40a3dd28c6c5845",
+        "scripts/qualify_preprocessing.py": "ee46f6ad3753c7fdcd0d17fef51901e6da26d302f1be6b9be8edcd7381490cd5",
+        "scripts/tests/mapping_reference.c": "1ce488441cdc7acbeebb5836d04d501e6d363856dbd734ac9889f5ae7f115fac",
+        "scripts/tests/mapping_reference.R": "95767537847bed716c2bfc6757eabe379e502e7c7a8304f2682ee1f7b6191e8c",
+        "scripts/tests/test_qualify_mapping_comparators.py": "19342c6a31fddc692a7ece2c59b17d84dd1904c9252c6875d29cd48100517e78",
+        "tools/sesame-rs/Cargo.toml": "80f4424a13dd9a8f7aed7739de2429a87d306275e7b3db09bd9a8c8c305e5905",
+        "tools/sesame-rs/Cargo.lock": "21078e856dd8eb69cf8d1513e52f99a79ee12fc234f0592d607ee2f53805a2dd",
+        "tools/sesame-rs/crates/meth-preprocess/Cargo.toml": "8f1a1c6fe55b5b799b3238935a6799d0c34e1a229e479a0358e53fe00fbcb6f7",
+        "tools/sesame-rs/crates/meth-preprocess/src/lib.rs": "887f84d92a8769874f78f748fecd4f671c67a98b97338b75e7a4ff3725175318",
+        "tools/sesame-rs/crates/meth-preprocess/src/mapping.rs": "3caf76d53a6048db8019fab35f2d823746c2b6d7c7bd69e606ef3b2c88cb8a73",
+        "tools/sesame-rs/crates/meth-preprocess/src/platform.rs": "eb38d07bafff111a3b4df348dc29e9914452de8b6afcc1a1edae8934f6698a4c",
+        "tools/sesame-rs/crates/meth-preprocess/examples/qualify_mapping.rs": "ac9d6d15ab08998f0da409dfc9de5f41ff9ba47a42486e6b950ed36c35559251",
+        "tools/sesame-rs/crates/meth-types/Cargo.toml": "c837273dfa46924ec5d6ccf2495d806cb39442bbc45cb5ece19ed05fb6db6f6e",
+        "tools/sesame-rs/crates/meth-types/src/lib.rs": "99e67107942167ba8f0c356cd6cc9c95c4ffb68fc1841792d3bc5f679f81e3fa",
+        "tools/sesame-rs/crates/meth-types/src/observed.rs": "863e02ff4edf4d439d1b01dd4bc2e87591083772a8590db7533440b56be3dd0b"
+      },
+      "changed_source_bindings": {
+        "tools/sesame-rs/crates/meth-preprocess/src/lib.rs": {
+          "original_sha256": "8cb1a7249935e1caa1d83a9829560d501dca2591178465937e9986023b2e7a29",
+          "current_sha256": "887f84d92a8769874f78f748fecd4f671c67a98b97338b75e7a4ff3725175318"
+        },
+        "tools/sesame-rs/crates/meth-preprocess/src/platform.rs": {
+          "original_sha256": "9ab22a620f7bceb506f04cf1b6f4def0dc8c712d93c4feb0df156a56abc037e1",
+          "current_sha256": "eb38d07bafff111a3b4df348dc29e9914452de8b6afcc1a1edae8934f6698a4c"
+        }
+      },
+      "actual_execution_evidence": {
+        "receipt": "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/current-main-e777/receipt.json",
+        "receipt_sha256": "e46163d1db36c2a49155b5273e87347f273171839719c7522e9007d5350a3394",
+        "status": "passed_matched_rules_with_declared_legacy_divergence",
+        "candidate_revision": "e777a1ceee6973081394f72423eabaff21bd8f6b",
+        "original_receipt": "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/receipt.json",
+        "original_receipt_sha256": "62d492b1f69ef3ca6f36fd50d7ab03c3a247663151cce0e4ff5a829d754c0671",
+        "contract_sha256": "8adca2e76794f9f3d70aaf956e2617ca9e8d8e581e1e52ab1710b6b5ef8d1a44",
+        "fixture_sha256": "e815041b2daedff6ebb7ded4da3d77ae0ac45eea7ba23c8a7b6101551ecabcfe",
+        "runtime_lock_sha256": "329103ed0893915a4e2e7df78cc44e54d2554b117be9a6aa9746e2f14f5223fb",
+        "artifacts": {
+          "c-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "c-build.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "c.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "c.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "c.tsv": "a65fca5d3875a02e602787a3ca257dbe1f09af327727bbfbc4d119a5663ce4ab",
+          "input/mapping.tsv": "2e4445072ccf82362419737ae252ee6197214486d1bd1e4338538873f75903a3",
+          "input/source.ordering.tsv": "1e1c07348c20d28b20faeda56bcf308df39d60d7d8463fd621d1598859a76216",
+          "input/target.ordering.tsv": "bc342ff2b490dd311536e67caa21699e1e9dc344e184e169a915a3ccbaf7ce60",
+          "input/values.tsv": "1cf0ad45683fa3564e9ecc6926b5e3bbc97b896f3ae00e56b86bc39eecd472ec",
+          "r-session.log": "46292cb12f3c84be25b19334726ed17c55d2e9ffa127acd0cc7329e3d3630e9f",
+          "r-session.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "r.tsv": "5be7af7acba4c3cc14fa79b9b3aa3d107086d776777caab99ce66688a97bb228",
+          "rust-input.tsv": "ab47ac913c5bf718e755a5c09508fb31e6e9f038738d5ab0ebfec4cb5bda3024",
+          "rust.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "rust.tsv": "968e83ede1256470d0ace318fcfaeeec48df5c403415f3d8418d9450de2b4ffb"
+        },
+        "native_object_sha256": {
+          "src/cache.o": "e821e8ab9b26bd58285a62fd7e260bebe9ff3f6daccde33c85f4cfbcca63d254",
+          "src/calibrate.o": "f848beadda292f3153cb7feaa0412011511e8bc27bd2b63e65f526eaac517707",
+          "src/cbs.o": "cd3a75fd5a63bd1cdb62b24b65b42ce22a7900117a6a2649396e006c28655956",
+          "src/cgwrite.o": "71d933fb522b00697bf45b3b6f4e449d41cd8f41cf3fab534631f5c5962b0453",
+          "src/cnv.o": "7630bb3f607afbc395291cec4d0b9a545f84243e3f66ef058cdc46c89fff63e0",
+          "src/collapse.o": "aba6c692e10496b7fda45279976680f4c3c5b57f5ad03f680376b641a8aa192a",
+          "src/deidentify.o": "41ffa319c3e2a0e1d2f99764f8e97ca2a89e6153ae2da18fb65008b7273ff006",
+          "src/describe.o": "04a5f09032f0760a8d0bb5bf11a81e7c48403d09132ac7aba3794750d23070be",
+          "src/dml.o": "07e3a9e9dbc2731cbbc87db9b1a46c217ac986ddfd456af02a10a325de7be4b9",
+          "src/idat.o": "b3c429e22ebca05ecd85552918005e67ff465781884067405b398f03637b359b",
+          "src/impute.o": "003610421db7dc33fba8dda5feda234f158e3b59951b52b43246f3d2f05c357d",
+          "src/index.o": "4352b7dc582ecb03ab25635f169b4a9e718e6c72d5242374b88ccfc29a2ebe71",
+          "src/liftover.o": "562f02a2b4f84045eb0d1e4c13db34a376919b4aea12e8c52959d55f13be4f01",
+          "src/mask.o": "acc4db806df1f23d17833f83f0887f220da80d90f71e62d7cf6ea9f38a15558e",
+          "src/numerics.o": "2c97811147349a64c4ff2eedf46dca51de10f094b0114c8b9ac3c9efab7637da",
+          "src/prep.o": "f7dc2f80b33507b305ad20fd833c0f598d13fbbbf927584db735857a8fe3dd1d",
+          "src/qc.o": "f49996c124f60bc355860b165d722bba459034ab058847991f367f5d6471bc2d",
+          "src/region.o": "8be77d28245d77e5503adf73a15f5e356ee8e909aed2f0cc34a949f1ace42dcd",
+          "src/sigdf.o": "4b86569a75af352482bf14ad67224f13fbde96c996c270b76070e87f820dad8c",
+          "src/util.o": "a7ef9fb0ce8a097b3538e80a0958523ff8168833bb18e61ffc89f83103d2d093",
+          "src/vcf.o": "f1c2da2a7c4226511d60bc6ad980703e1bd9d0a3c77d3e2adfd3da64cb88a818",
+          "YAME/libyame.a": "e9765d5e9f7928ac4a43ce14c2dd4c30d750dcab7efc3a0c18c282f6063505a0",
+          "YAME/htslib/libhts.a": "53c2f5763f0806e5ade3a925283e14beddcf3de938046082b60789ea1167a17d"
+        },
+        "reference_binaries_retained": false
+      },
+      "findings": [
+        {
+          "id": "RD-MAPPING-R05-07",
+          "role_id": "R05",
+          "severity": "observation",
+          "claim_or_check": "The current-main replay must retain original mapping policies, complete result families and exact binding after unrelated core integration.",
+          "evidence": {
+            "source_bindings": "/amendments/0/candidate_file_sha256",
+            "current_execution": "/amendments/0/actual_execution_evidence",
+            "result_family": "/amendments/0/independent_checks/result_family"
+          },
+          "observation": "Verified 19 current source files, all 15 retained artifact hashes and 23 native object hashes. All 15 artifacts are byte-identical to the original run. Independently ran the pure q.compare receiver on retained current outputs; the complete 16 source, 22 reference-per-engine and 36 Rust result-cell families and the one declared legacy first-finite divergence are unchanged. The only changed bound files are the atomic run_qcdpb wrapper and blank-prefix legacy collapse validation; the typed MappingPlan fixture route uses neither.",
+          "interpretation": "The earlier bounded fixed-fixture mapping acceptance applies on e777a1ce with updated source binding. Keyed identity equality still does not establish emitted output-row-order parity.",
+          "recommended_action": "Retain original first-row/first-finite/mean distinctions, absent-target cells, source-function/runtime limitations and production/scientific holds.",
+          "status": "resolved"
+        }
+      ],
+      "independent_checks": {
+        "current_source_files_verified": 19,
+        "retained_artifacts_verified": 15,
+        "native_objects_verified": 23,
+        "all_artifact_hashes_identical_to_original": true,
+        "contract_fixture_runtime_lock_unchanged": true,
+        "pure_receiver_invocation": "scripts.qualify_mapping_comparators.load_inputs(); compare(fixture, current-main-e777/c.tsv, current-main-e777/r.tsv, current-main-e777/rust.tsv, current-main-e777/rust-input.tsv)",
+        "pure_receiver_result_matches_original": true,
+        "result_family": {
+          "source_cells": 16,
+          "rust_result_cells": 36,
+          "reference_result_cells_each": 22,
+          "matched_first_row_cells": 12,
+          "matched_native_mean_cells": 10,
+          "receiving_mean_unmeasured_target_cells": 2,
+          "reference_collapse_prefix_groups": 5,
+          "full_receiving_target_groups": 6,
+          "comparison": "exact_binary64_and_NA_on_fixed_dyadic_inputs",
+          "legacy_first_finite_divergences": [
+            {
+              "target_id": "cg00000002",
+              "assay_id": "A",
+              "reference": null,
+              "first_finite": 0.5
+            }
+          ],
+          "reference_status_scope": "numeric_NA_only; no_C_R_mask_or_protected_status_parity"
+        },
+        "source_diff_inspected": "aedbc0362141223de8bdc2fa500c41b71a154d5f..e777a1ceee6973081394f72423eabaff21bd8f6b for lib.rs and platform.rs",
+        "mismatches": [],
+        "duplicate_numerical_process_execution": false
+      },
+      "adversarial_findings": [
+        {
+          "challenge": "A new current-main receipt could preserve only a matching intersection or claim output ordering that keyed comparison did not test.",
+          "result": "All 15 complete artifact hashes are unchanged, the pure receiver independently retains the full explicit family, and output row-order acceptance remains false."
+        },
+        {
+          "challenge": "A changed upstream method could alter mapping behavior without a changed comparator source.",
+          "result": "Only two bound core files changed; the diff is outside the typed fixture mapping call path, and actual complete outputs are byte-identical."
+        }
+      ],
+      "strongest_alternative_explanation": "A single fixed dyadic fixture cannot demonstrate production mapping or arbitrary numerical stability; the unchanged exact fixture and full-family receiver support only the original bounded policy comparison.",
+      "attempted_falsification": {
+        "actual": "Checked source/artifact/object bindings, compared complete artifact dictionaries and result families to original, and independently rereceived current outputs through q.compare.",
+        "not_executed": "No repeated numerical C/R/Rust invocation, no invented empirical input, no new row-order or runtime-byte-attestation claim."
+      },
+      "decision": {
+        "outcome": "accepted_for_current_base_bounded_fixed_fixture_mapping_receiving",
+        "open_major_or_blocking_findings": 0,
+        "emitted_output_order_parity_accepted": false,
+        "full_installed_sesame_package_qualified": false,
+        "reference_protected_status_parity": false,
+        "runtime_byte_attestation_qualified": false,
+        "production_mapping_qualified": false,
+        "scientific_admission": false,
+        "full_strict_or_hosted_gates_received_by_this_reviewer": false
+      },
+      "decision_impact": "Updates current-base provenance while preserving the original complete result families, declared legacy divergence and all limits.",
+      "limitations": [
+        "Actual numerical processes were executed by the parent; reviewer performed independent retained-artifact receiving only.",
+        "The same synthetic-only, keyed-identity, source-function, runtime attestation and no-scientific-admission limits remain in force.",
+        "The temporary C mapping adapter binary is not retained; this amendment does not claim independent binary reproduction."
+      ]
+    }
+  ],
+  "amendment_scope_note": "The initial candidate and findings remain the historical review. The appended independent amendment binds the unchanged complete outputs and typed mapping behavior to current main e777a1ceee6973081394f72423eabaff21bd8f6b."
+}

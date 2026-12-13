@@ -1,507 +1,972 @@
 {
   "schema_version": 2,
-  "review_id": "rare-disease-foundations-20261214-integrator-index",
-  "candidate_revision": "cac228deb8557f4e65753d14de4d4e887ace5fbe",
-  "candidate_identity_note": "Revision is the reviewed integration base. Each discipline report binds the actual candidate file bytes by SHA-256; no current-main or merge acceptance is inferred.",
-  "scope": "Public-reference and synthetic Rare Disease foundational engineering only",
-  "execution_mode": "three_separate_read_only_agent_review_contexts",
+  "workflow_id": "rare-venomics-agentic-panel-v2",
+  "review_id": "rare-disease-native-parity-20261214-integrator-index",
+  "candidate_revision": "e777a1ceee6973081394f72423eabaff21bd8f6b",
+  "candidate_identity_note": "Revision is the current receiving base, not a claim that the candidate is already committed or merged. Each actual reviewer binds its examined bytes and retains earlier source identities. This integrator index does not create another independent review.",
+  "observed_date": "2026-12-14",
+  "timezone": "Australia/Brisbane",
+  "scope": "Native platform receiving, explicit fixed-fixture mapping and complete public technical-array diagnostic comparisons; unchanged numerical engines and declared qualification holds",
+  "execution_mode": "Three actual separately scoped agent contexts; seven report documents and multiple role lenses are not seven independent reviewers or human peer review.",
   "reviewers": [
     {
       "agent": "platform_reference",
-      "roles": [
-        "R03",
-        "R05"
+      "reports": [
+        "review-mapping-comparators.json",
+        "review-technical-references.json",
+        "review-rust.json"
       ],
-      "report": "review-rust.json",
-      "reviewed_own_implementation": false
+      "independence": "Each document states its authorship exclusions, shared-build/source-intake limitations and actual executed checks. Authors did not independently accept their own implementation."
     },
     {
       "agent": "rust_exchange",
-      "roles": [
-        "R04",
-        "R05"
+      "reports": [
+        "review-native-platform.json",
+        "review-technical-comparison.json",
+        "review-statistics.json"
       ],
-      "report": "review-statistics.json",
-      "reviewed_own_implementation": false
+      "independence": "Each document states its authorship exclusions, shared-build/source-intake limitations and actual executed checks. Authors did not independently accept their own implementation."
     },
     {
       "agent": "statistical_receivers",
-      "roles": [
-        "R03",
-        "R04",
-        "R06"
+      "reports": [
+        "review-platform-and-integration.json"
       ],
-      "report": "review-platform-and-integration.json",
-      "reviewed_own_implementation": false
+      "independence": "Each document states its authorship exclusions, shared-build/source-intake limitations and actual executed checks. Authors did not independently accept their own implementation."
     }
   ],
   "findings": [
     {
-      "id": "RD-RUST-R03-01",
+      "id": "NATIVE-R05-01",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "The retained native result is bound to exact reviewed source, contract, inputs and installed native objects.",
+      "evidence": [
+        "E01",
+        "E02",
+        "E03",
+        "E06"
+      ],
+      "observation": "The final receipt matches the current Python driver, C adapter, contract and three helper hashes. The clean pinned C/YAME checkout passes check_source; nine native source files, 21 linked objects, two executable digests and two license digests match retained evidence. All ten reference-input SHA-256 values match the contract.",
+      "interpretation": "The exact local source and artifact snapshot is auditable. This is a byte-binding result, not independent reproduction of the upstream build or proof of biological validity.",
+      "recommended_action": "Accept the inspected local reference-receiving binding; preserve the separate source-revision and hosted-receiving boundaries.",
+      "status": "resolved",
+      "source_review_report": "review-native-platform.json",
+      "source_review_section": "RD-FOUNDATIONS-NATIVE-PLATFORM-R03-R05-R06-INDEPENDENT-2026-12-14"
+    },
+    {
+      "id": "NATIVE-R05-02",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "The complete positional reference universe and full Probe_ID identities survive native receiving.",
+      "evidence": [
+        "E03",
+        "E04",
+        "E05",
+        "E08"
+      ],
+      "observation": "The retained result conserves 866553 EPIC and 937690 EPICv2 rows across 24 and 25 tracks. The receiver compares original ordered identity/address/channel fields against named native mask and coordinate rows, and compares native Q/extension IDs against the same full identity. Independent coordinated-native-row swaps, suffix loss and common truncation reject.",
+      "interpretation": "No representative selection, suffix collapse, sorting realignment or omission of unmatched reference rows is performed by this receiving extension.",
+      "recommended_action": "Accept complete positional receiving on the pinned references; keep later mapping/collapse and scientific selection under their separate contracts.",
+      "status": "resolved",
+      "source_review_report": "review-native-platform.json",
+      "source_review_section": "RD-FOUNDATIONS-NATIVE-PLATFORM-R03-R05-R06-INDEPENDENT-2026-12-14"
+    },
+    {
+      "id": "NATIVE-R03-01",
       "role_id": "R03",
       "severity": "observation",
-      "claim_or_check": "The observed-value boundary excludes inferred values and contradictory measurement states.",
+      "claim_or_check": "Native Q is the union of exactly the five selected tracks, and is not silently equated with M_general.",
       "evidence": [
-        "tools/sesame-rs/crates/meth-types/src/observed.rs: ObservedValuesRef::try_new",
-        "tools/sesame-rs/crates/meth-types/tests/observed_values.rs",
-        "focused_tests.observed_values"
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E08"
       ],
-      "observation": "The constructor checks exact axes, rejects latent/imputed origins and cell flags, rejects infinities, requires MEASURED for finite values, requires a reason for NaN, rejects finite SIGNAL_MISSING or PROBE_ABSENT cells, and constrains beta to [0,1]. Finite FAILED_MEASUREMENT cells remain inspectable but are held for analysis.",
-      "interpretation": "This is a checked declaration boundary, not proof that a measurement occurred. The source documentation states that limitation explicitly.",
-      "recommended_action": "Retain the declaration-versus-provenance distinction in downstream claims.",
-      "status": "resolved"
+      "observation": "Pinned src/mask.c selects the same five named Q tracks as the driver. Retained Q and M_general bit hashes coincide on both pinned platforms, with 44339 EPIC and 31983 EPICv2 selected rows. An independent seven-row fixture sets each Q track separately under reversed track ordering, includes a non-Q track, and produces both=1, Q_only=4, M_general_only=1, neither=1. Substituting M_general, including a non-Q track, or omitting the fifth Q track rejects.",
+      "interpretation": "Equality is an observed property of these files. The code and tests preserve the semantic distinction and detect different vectors.",
+      "recommended_action": "Report both quantities separately, including the pinned-file equality; do not generalize equality to another mask release or platform.",
+      "status": "resolved",
+      "source_review_report": "review-native-platform.json",
+      "source_review_section": "RD-FOUNDATIONS-NATIVE-PLATFORM-R03-R05-R06-INDEPENDENT-2026-12-14"
     },
     {
-      "id": "RD-RUST-R03-02",
+      "id": "NATIVE-R03-02",
       "role_id": "R03",
       "severity": "observation",
-      "claim_or_check": "The preprocessing bridge preserves held observations and their original reasons.",
+      "claim_or_check": "Native coordinate and extension receiving respects literal positional values and provider M_general exclusion.",
       "evidence": [
-        "tools/sesame-rs/crates/meth-preprocess/src/exchange.rs: PreprocessedAssay::observed_m_value_view",
-        "tools/sesame-rs/crates/meth-preprocess/tests/observed_preprocess_bridge_srs09.rs",
-        "focused_tests.observed_preprocess_bridge_srs09"
+        "E03",
+        "E04",
+        "E05",
+        "E08"
       ],
-      "observation": "The bridge borrows unmasked_m_values and the exact status buffer. A finite Q-held value remains 2 with flags 3 in the status companion; a finite channel-failed value remains 0 with flags 65. Both become NA in the analysis plane. Original buffer bits remain unchanged. Dye-bias processing changes the declared origin to Normalized consistently with the existing exporter.",
-      "interpretation": "The source-value versus analysis-value distinction survives the direct bridge. Permitting a finite FAILED_MEASUREMENT cell is supported by the existing channel-inference behavior and does not release it for analysis. The test uses synthetic encoded IDAT bytes through the real parser and Q/C/D code, not actual subject-array evidence.",
-      "recommended_action": "Retain the synthetic IDAT bridge regression and do not describe it as real-array scientific qualification.",
-      "status": "resolved"
+      "observation": "Named native coordinates match the full original ordering and all four coordinate fields; the C adapter's extension codes match dot/C/T as 0/1/2. Extension counts sum to the complete platform denominators. Independent strand alteration and an extension supplied on an M_general row reject.",
+      "interpretation": "This establishes the implemented native positional receiving and exclusion check on pinned annotations. It does not establish a genomic build independently or validate an array's measured signal.",
+      "recommended_action": "Accept the bounded coordinate/extension receiving claim while retaining the declared hg38 provenance and broader array/assay holds.",
+      "status": "resolved",
+      "source_review_report": "review-native-platform.json",
+      "source_review_section": "RD-FOUNDATIONS-NATIVE-PLATFORM-R03-R05-R06-INDEPENDENT-2026-12-14"
     },
     {
-      "id": "RD-RUST-R05-01",
+      "id": "NATIVE-R05-03",
       "role_id": "R05",
       "severity": "observation",
-      "claim_or_check": "Named exchange preserves identity, units, missingness and write failures.",
+      "claim_or_check": "Native subprocess execution and table input remain bounded and fail closed.",
       "evidence": [
-        "tools/sesame-rs/crates/meth-preprocess/src/exchange.rs: NamedLimmaInput",
-        "tools/sesame-rs/crates/meth-preprocess/tests/named_exchange_srs09.rs",
-        "limma-rust c08c53943a7acb9c6a1152df8d79e27cffe7199b: tests/common/matrix.rs and examples/export_named.rs",
-        "focused_tests.named_exchange_srs09"
+        "E04",
+        "E05",
+        "E08"
       ],
-      "observation": "Exchange requires log2 methylation odds, exact sample and coefficient ordering, finite design/contrast values, and absent weights. It preserves complete feature order and quoted literal identities, uses roundtrip f64 text, retains source values and flags in a separate companion, and propagates partial-write failures. The pinned reader uses csv::Reader and supports the emitted quoted names including embedded quotes and newlines.",
-      "interpretation": "The format is compatible with the actual pinned synthetic CSV interface. Rank, estimability and numerical qualification remain the producer's responsibility.",
-      "recommended_action": "Keep the status companion with received artifacts; the unchanged producer does not consume it.",
-      "status": "resolved"
+      "observation": "Commands use argument lists, no shell, closed stdin, C locale and an explicit temporary asset home. A real child observed 1 GiB address-space, 120 s CPU, 128 MiB file-size and zero-core limits. Actual nonzero exit, a lowered file-size ceiling, a lowered wall timeout and excess stderr were rejected with failed evidence retained. Existing tests exercise download/redirect/deadline, decompression, schema, width, row and byte bounds. Native output is streamed to exclusive files; stderr is size-checked before reading its excerpt.",
+      "interpretation": "The bounded subprocess and parser contract was exercised beyond mocks. The 1 GiB limit applies to native children, not the Python census process; CPU, memory and wall limits are not claims of adversarial process-tree isolation.",
+      "recommended_action": "Accept these bounds for the fixed pinned tools and inputs; retain the existing per-object, per-table and per-command limits.",
+      "status": "resolved",
+      "source_review_report": "review-native-platform.json",
+      "source_review_section": "RD-FOUNDATIONS-NATIVE-PLATFORM-R03-R05-R06-INDEPENDENT-2026-12-14"
     },
     {
-      "id": "RD-RUST-R05-02",
-      "role_id": "R05",
-      "severity": "observation",
-      "claim_or_check": "Mapping retains ordered identity, explicit ambiguity and complete target membership.",
-      "evidence": [
-        "tools/sesame-rs/crates/meth-preprocess/src/mapping.rs",
-        "tools/sesame-rs/crates/meth-preprocess/tests/measured_mapping_srs10.rs",
-        "focused_tests.measured_mapping_srs10"
-      ],
-      "observation": "Mapping rejects duplicate/blank axes, reordered or missing source records, unknown or duplicate targets, and invalid disposition cardinalities. It retains caller-declared target order, source indices and dispositions. Ambiguous/conflicting sources hold candidate targets. QC, mapping ambiguity and suspected structural-loss flags prevent rescue by another replicate. Missing replicates may be omitted while their reasons remain in source_status_union. Entirely absent or held common loci retain membership and zero observed counts.",
-      "interpretation": "No arbitrary suffix stripping, implicit positional alignment, or synthetic value filling is introduced. Mapping dispositions remain caller declarations and do not independently prove genomic equivalence.",
-      "recommended_action": "Require separately qualified mapping/build provenance for scientific inputs.",
-      "status": "resolved"
-    },
-    {
-      "id": "RD-RUST-R05-03",
-      "role_id": "R05",
-      "severity": "observation",
-      "claim_or_check": "Projection does not silently overflow or change methylation scale.",
-      "evidence": [
-        "tools/sesame-rs/crates/meth-preprocess/src/mapping.rs: MappingPlan::apply",
-        "tools/sesame-rs/crates/meth-preprocess/tests/measured_mapping_srs10.rs: exact_source_axis_and_finite_arithmetic_are_required",
-        "tools/sesame-rs/crates/meth-preprocess/tests/named_exchange_srs09.rs: finite_f64_values_survive_decimal_roundtrip_without_a_precision_tolerance"
-      ],
-      "observation": "Mean projection rejects a nonfinite intermediate sum with NumericalRange. FirstSource avoids unnecessary summation. Beta projection remains on beta scale and common-locus comparison rejects scale mismatch. Export roundtrip checks include f64 extremes, subnormal values and signed zero.",
-      "interpretation": "Finite-domain checks prevent silent overflow and scale conversion. Rejecting an overflowing intermediate sum is conservative even when a mathematically representable mean could exist.",
-      "recommended_action": "Keep the explicit NumericalRange failure; do not reinterpret it as a missing observation.",
-      "status": "resolved"
-    },
-    {
-      "id": "RD-RUST-R05-04",
-      "role_id": "R05",
+      "id": "NATIVE-R06-01",
+      "role_id": "R06",
       "severity": "minor",
-      "claim_or_check": "Aggregated observations remain distinguishable from individual raw measurements.",
+      "claim_or_check": "Earlier structural and failed native evidence is preserved and distinguished from the final pass.",
       "evidence": [
-        "tools/sesame-rs/crates/meth-preprocess/src/mapping.rs: MappedValues documentation and fields",
-        "Reviewer question to /root/rust_exchange and writer clarification, retained in this task conversation",
-        "Final mapping.rs SHA-256 b1f95b4dea0a73cc55cc08a7650f3c2c723bbd689e842232b2ec8c0d09db22ca"
-      ],
-      "observation": "MappedValues records source preprocessing origin, collapse rule, contributing counts, full source identities, source membership and status unions. Following reviewer challenge, final documentation explicitly states that a mean is an observed aggregate rather than an individual raw cell. The reviewer read the clarification and rechecked the final file hash.",
-      "interpretation": "Origin alone is insufficient to describe the projection; origin and rule must be interpreted together. The documentation repair resolves the possible raw-origin overstatement without inventing a new numerical or provenance engine.",
-      "recommended_action": "Preserve collapse rule and lineage whenever mapped values are exported or summarized.",
-      "status": "resolved"
-    },
-    {
-      "id": "RD-RUST-R05-05",
-      "role_id": "R05",
-      "severity": "observation",
-      "claim_or_check": "Actual pinned producer acceptance of the complete eight-feature synthetic universe remains unsupported.",
-      "evidence": [
-        "artifacts/verification/rare-disease-foundations/exchange-attempt-01/receipt.json",
-        "artifacts/verification/rare-disease-foundations/exchange-attempt-01/limma-consumer.log",
-        "tools/sesame-rs/crates/meth-preprocess/examples/export_named_input.rs",
-        "Pinned producer HEAD independently checked as c08c53943a7acb9c6a1152df8d79e27cffe7199b with a clean working tree"
-      ],
-      "observation": "The real producer rejected the eight-feature fixture because named v1 requires positive residual degrees of freedom for every feature. The complete fixture deliberately retains two entirely held/absent features. Final exporter documentation records this rejection and distinguishes a separately selected six-feature demonstration. The integrator later reported a passed expected-rejection plus six-feature selection run at exchange-final; that orchestration is assigned to a separate reviewer.",
-      "interpretation": "CSV transport compatibility does not imply acceptance of every missingness pattern. The eight-feature inference claim stays held as an intentional limitation, not an unresolved Rust implementation defect. This reviewer does not claim to have reverified the later orchestration repair.",
-      "recommended_action": "Retain the original failed attempt, the expected full-universe rejection, and a separate fixed six-feature fit/BH family. Do not advance the producer pin or claim eight-feature inference from the six-feature demonstration.",
-      "status": "held"
-    },
-    {
-      "claim_or_check": "Complete frozen families, held/null results and multiplicity denominators",
-      "evidence": [
-        "E02",
+        "E01",
         "E03",
-        "E04",
-        "E05",
-        "E06"
-      ],
-      "id": "STAT-R04-01",
-      "interpretation": "The receiver does not use the tested-count denominator or manufacture zero effects/p-values for held rows. This is a synthetic family receiving check, not proof of outcome-blind freezing.",
-      "observation": "Independent execution retains five Brown regions (two tested, three held), three competitive pathways (two tested, one held), and five meta regions for each FE/DL/PM method (two tested, three held). Three null meta estimates and their audit dispositions remain present. Removing a held region from contract family and inputs is rejected against the verified native family. Independent five-family BH calculations match all three methods.",
-      "recommended_action": "Accept the bounded complete-family receiving behavior. Retain every held member and keep real N1 freezing separate; no code repair was required after the independent rechecks in E05/E06.",
-      "role_id": "R04",
-      "severity": "observation",
-      "status": "resolved"
-    },
-    {
-      "claim_or_check": "Ordinary versus moderated uncertainty and reuse of statistical implementations",
-      "evidence": [
-        "E01",
-        "E02",
-        "E03",
-        "E05",
-        "E06"
-      ],
-      "id": "STAT-R04-02",
-      "interpretation": "The checked boundary preserves the declared estimand and does not silently substitute moderated uncertainty or introduce a new numerical engine. Meta p-values use the existing normal reference; HKSJ remains variance/t-statistic output only.",
-      "observation": "The adapter calls the unchanged Brown, CAMERA, BH and FE/DL/PM/leave-one-study-out implementations. Meta-analysis reads ordinary_se explicitly and retains source moderated SE, residual/moderated df, p, BH and CI separately. Independent FE estimates are -0.24273664276455365 and 0.6195297999010864, with SEs 0.08752282479789512 and 0.25030148345930325. The 52-test run includes deliberately unequal ordinary/moderated SEs, a zero ordinary-SE rejection and analytical DL/PM checks.",
-      "recommended_action": "Accept the explicit ordinary-SE synthetic route. Preserve the uncertainty-field and p-reference labels; no new HKSJ p-value, interval, equivalence or E4 claim is authorized.",
-      "role_id": "R04",
-      "severity": "observation",
-      "status": "resolved"
-    },
-    {
-      "claim_or_check": "Declared shared units and unsupported covariance fail closed",
-      "evidence": [
-        "E01",
-        "E02",
-        "E05",
-        "E06"
-      ],
-      "id": "STAT-R04-03",
-      "interpretation": "These checks can reject explicitly declared dependence but cannot authenticate identities or establish independent biological units from disjoint strings.",
-      "observation": "Study roles and complete sample/case declarations are checked against native ordered sample tables. Reused study/control/sample/person/family identifiers are rejected. Additional reviewer challenges confirm shared controls, repeated family within a study and unknown covariance all reject. The result states biological_independence=not_established.",
-      "recommended_action": "Accept this fail-closed synthetic receiving behavior and retain dependence/covariance qualification as a separate real-data gate.",
-      "role_id": "R04",
-      "severity": "observation",
-      "status": "resolved"
-    },
-    {
-      "claim_or_check": "Real disease comparison, shared-control E4 and scientific admission",
-      "evidence": [
-        "E01",
-        "E04",
         "E07"
       ],
-      "id": "STAT-R04-04",
-      "interpretation": "Passing engineering checks cannot support a scientific comparison or shared-control E4 result. The strongest competing explanation is internally consistent synthetic data with unproven real-world units, selection and covariance.",
-      "observation": "All exercised inputs are invented synthetic declarations or a previously retained synthetic native fixture. No actual independence, outcome-blind N1 freeze, disease-to-disease joint contrast or clinical input admission is established. Scientific, clinical and N1 flags remain false.",
-      "recommended_action": "Keep scientific/clinical admission, real independence and E4 claims held. This hold does not block the explicitly bounded synthetic adapter.",
-      "role_id": "R04",
+      "observation": "The previous structural receipt remains unchanged as platform-structural-receipt.json. The first native receipt retains its FileNotFoundError for the mistaken YAME/src/cdata.c evidence path. Current source records the actual YAME/src/cdata.h header and its digest; the final receipt records ten successful commands and the exact corrected driver hash.",
+      "interpretation": "The initial failure is an actual preserved failure; the later pass is separately bound. The source-evidence path correction does not change the native codec or reference data.",
+      "recommended_action": "Keep both historical receipts and their hashes alongside the final receipt, as the candidate currently does.",
+      "status": "resolved",
+      "source_review_report": "review-native-platform.json",
+      "source_review_section": "RD-FOUNDATIONS-NATIVE-PLATFORM-R03-R05-R06-INDEPENDENT-2026-12-14"
+    },
+    {
+      "id": "NATIVE-R06-02",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "The local binary snapshot should not be described as an independently reproduced source build by this reviewer.",
+      "evidence": [
+        "E02",
+        "E03"
+      ],
+      "observation": "prepare_native explicitly requires caller-built binaries from the unchanged upstream Makefile, validates source cleanliness and records installed binary/object digests. The contributor reports an actual clean pinned make -j2 sesame build. This reviewer verified the source and installed digests but did not rebuild upstream or independently retain the original make transcript. The recorded native receipt source_revision is d37b1833, while the current review base is aedbc036.",
+      "interpretation": "Local artifact provenance is sufficiently explicit for this bounded receiving review. Stronger reproducible-build or exact-current-base hosted claims require the separate integration evidence.",
+      "recommended_action": "Keep the caller-build and exact-base limitations explicit. Receive the fresh pinned hosted build and current candidate gates through the integrator's separate route.",
+      "status": "held",
+      "source_review_report": "review-native-platform.json",
+      "source_review_section": "RD-FOUNDATIONS-NATIVE-PLATFORM-R03-R05-R06-INDEPENDENT-2026-12-14"
+    },
+    {
+      "id": "NATIVE-R03-03",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Agreement between these native routes does not establish an independent decoder, R mask concordance or real-array parity.",
+      "evidence": [
+        "E02",
+        "E03",
+        "E08"
+      ],
+      "observation": "SeSAMe and YAME share the pinned codec. The extension uses published reference annotations only; there is no IDAT/array sample in this run. mask_semantics_qualified, real_array_parity_accepted and scientific_admitted remain false, while native_mask_receiving_qualified is narrowly true.",
+      "interpretation": "A common codec defect could survive cross-route agreement. No clinical, scientific, production-array or independent R-mask claim is supported.",
+      "recommended_action": "Retain those broader claims as held; require independent method-specific evidence before extending the acceptance scope.",
+      "status": "held",
+      "source_review_report": "review-native-platform.json",
+      "source_review_section": "RD-FOUNDATIONS-NATIVE-PLATFORM-R03-R05-R06-INDEPENDENT-2026-12-14"
+    },
+    {
+      "id": "RD-MAPPING-R03-01",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Actual pinned C and R source implementations are exercised through narrow adapters, with no replacement mapping arithmetic.",
+      "evidence": [
+        "scripts/tests/mapping_reference.c: sesame_liftover_betas and sesame_betas_collapse_prefix calls",
+        "scripts/tests/mapping_reference.R: selected original function-definition expressions and numeric-vector calls",
+        "mapping-comparison/contract.json",
+        "mapping-comparison/r-session.log",
+        "independent_checks.pinned_reference_source_inspection"
+      ],
+      "observation": "The C adapter links the unchanged native objects and directly invokes both public APIs. The R adapter parses two exact upstream source files, evaluates the original definitions of remove_suffix, betasCollapseToPfx, convertProbeID and mLiftOver without changing their bodies, and calls vector paths using explicit mapping, impute=FALSE and BPPARAM=NULL. The exact R 4.5.2 and dplyr 1.1.4 versions are asserted inside the executed R script and recorded in its session output.",
+      "interpretation": "This receives the declared C API and R source-function behavior. It does not attest installation, namespace loading or data-cache behavior of the complete sesame package. The author actually executed C/R/Rust; this reviewer inspected that retained execution and independently received its outputs without repeating all three numerical processes.",
+      "recommended_action": "Retain the source-function and fixed-vector scope in integration claims.",
+      "status": "resolved",
+      "source_review_report": "review-mapping-comparators.json",
+      "source_review_section": "rare-disease-mapping-comparators-r03-r05-2026-12-14"
+    },
+    {
+      "id": "RD-MAPPING-R05-02",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Complete named result families conserve absent targets and distinguish native prefix collapse from receiving target alignment.",
+      "evidence": [
+        "scripts/qualify_mapping_comparators.py: compare",
+        "mapping-comparison/fixture.json",
+        "mapping-comparison/c.tsv",
+        "mapping-comparison/r.tsv",
+        "mapping-comparison/rust.tsv",
+        "independent_checks.additional_cases"
+      ],
+      "observation": "Both references contain exactly 22 cells: 12 first-source-row values over six targets and two assays, plus ten native means over five represented prefix groups. Rust contains 36 cells across three methods over the complete six-target/two-assay universe. Its two additional absent-target mean cells are NA, with PROBE_ABSENT flag 8, zero contributors and empty source membership. The receiver uses exact dictionary equality against these complete declared families; missing, extra, duplicate or relabeled cells fail.",
+      "interpretation": "The different 22/36 denominators are explicit and appropriate. No source row or absent target is silently discarded to manufacture numeric agreement. No native mean for an absent group is claimed.",
+      "recommended_action": "Retain separate native-group and receiving-target denominators.",
+      "status": "resolved",
+      "source_review_report": "review-mapping-comparators.json",
+      "source_review_section": "rare-disease-mapping-comparators-r03-r05-2026-12-14"
+    },
+    {
+      "id": "RD-MAPPING-R05-03",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "First-source-row, legacy first-finite and mean-observed policies remain distinct, including missingness reasons and source lineage.",
+      "evidence": [
+        "mapping-comparison/fixture.json: expected_first_finite_divergences",
+        "scripts/qualify_mapping_comparators.py: per-method value and lineage checks",
+        "mapping-comparison/rust-input.tsv",
+        "mapping-comparison/rust.tsv",
+        "independent_checks.additional_cases"
+      ],
+      "observation": "For cg00000002 assay A the two references and new strict first-source-row method return NA while the preserved legacy first-finite method returns 0.5. Exactly this predeclared divergence is required. The selected first-row NA carries flags 5, preserving MEASURED | SIGNAL_MISSING from the source-status union; a later measured value cannot rescue it. The receiver independently checks all 16 input cells and every output contributor count, source-index sequence and flag. All-missing groups remain NA, and means ignore only numeric missing observations in this fixture.",
+      "interpretation": "Numerical C/R NA parity is distinct from Rust protected-status semantics. C/R do not expose the typed status reasons, so this fixture cannot establish cross-language protected-status parity.",
+      "recommended_action": "Keep existing typed status tests and the explicit reference-status limitation.",
+      "status": "resolved",
+      "source_review_report": "review-mapping-comparators.json",
+      "source_review_section": "rare-disease-mapping-comparators-r03-r05-2026-12-14"
+    },
+    {
+      "id": "RD-MAPPING-R05-04",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "The result comparison is keyed by complete method/target/assay identity, while ordered input buffers are checked positionally.",
+      "evidence": [
+        "scripts/qualify_mapping_comparators.py: read_results, compare and check_input_audit",
+        "scripts/tests/test_qualify_mapping_comparators.py: deliberately reversed R result order",
+        "mapping-comparison/README.md",
+        "independent_checks.additional_cases"
+      ],
+      "observation": "Independently reversing every actual emitted result table remains accepted, as expected from named-key equality. Reversing the actual Rust input audit is rejected. Complete target IDs and assay IDs remain checked; the output parser also rejects duplicate keys. The contract and README describe exact values, missingness and complete named families, without claiming identical emitted C/R/Rust row order.",
+      "interpretation": "This comparison appropriately accommodates R output ordering differences. It does not prove emitted output-order parity and should not be cited as doing so. The fixture retains deliberately unsorted target input order, and the separate typed Rust tests cover preservation of that target order.",
+      "recommended_action": "Describe this gate as complete named-identity comparison; use a separate ordered assertion if emitted row order becomes a receiving requirement.",
+      "status": "resolved",
+      "source_review_report": "review-mapping-comparators.json",
+      "source_review_section": "rare-disease-mapping-comparators-r03-r05-2026-12-14"
+    },
+    {
+      "id": "RD-MAPPING-R03-05",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Source, fixture, retained outputs and local reference runtime evidence are bound to concrete bytes.",
+      "evidence": [
+        "scripts/qualify_mapping_comparators.py: load_inputs, execute and main",
+        "mapping-comparison/receipt.json",
+        "mapping-comparison/runtime.json",
+        "mapping-comparison/runtime-explicit.txt",
+        "independent_checks.hash_binding",
+        "independent_checks.runtime"
+      ],
+      "observation": "The hard-coded contract SHA256 binds the exact fixture SHA256 and both R source byte counts/SHA256 at immutable revision 3fa12279a56279c9edf3a82fa9b646fb0e3abaef. All 19 candidate source hashes, 15 retained output/input/log hashes and 23 linked native object/archive hashes in the successful receipt match current bytes. The clean C/YAME revisions are unchanged. Independently checked all 110 installed conda metadata records against the lock and runtime JSON: names, versions, builds, URLs, sizes and archive SHA256 all match.",
+      "interpretation": "This corroborates the reported local execution and its reproducible setup. The driver records a runtime-lock hash and asserts R/dplyr versions; it does not cryptographically attest every caller-supplied R runtime file to that lock. Native object provenance similarly depends on the observed clean pinned upstream build, with exact linked bytes retained in the receipt. This reviewer previously performed that shared native build and does not present it as a second independent rebuild.",
+      "recommended_action": "Keep local provenance and caller-built/runtime limitations explicit. Use the exact retained lock for hosted reproduction and retain its fresh process receipt.",
+      "status": "resolved",
+      "source_review_report": "review-mapping-comparators.json",
+      "source_review_section": "rare-disease-mapping-comparators-r03-r05-2026-12-14"
+    },
+    {
+      "id": "RD-MAPPING-R03-06",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Malformed evidence and failed executions do not become successful mapping receipts.",
+      "evidence": [
+        "scripts/tests/test_qualify_mapping_comparators.py",
+        "scripts/qualify_mapping_comparators.py: read_table, value, download_r, run and main",
+        "mapping-comparison/attempts/01-missing-cargo/receipt.json",
+        "mapping-comparison/attempts/02-status-oracle/receipt.json",
+        "mapping-comparison/attempts/03-source-manifest-path/receipt.json",
+        "mapping-comparison/attempts/04-source-http-503/receipt.json",
+        "independent_checks.targeted_tests",
+        "independent_checks.additional_cases"
+      ],
+      "observation": "All ten targeted tests passed independently. They cover malformed widths/headers, invalid beta/nonfinite numbers, table bounds, identity/family/lineage changes, input-audit loss, contract/fixture drift, exact R URL/size/hash with no redirects, subprocess errors/timeouts, output overwrite and unsafe paths. Six additional mutations of retained actual outputs/input were rejected. The four historical failed receipts remain failed and preserve their distinct repair histories.",
+      "interpretation": "The fixed-fixture receiving gate fails closed for its declared inputs and artifacts. The 300-second subprocess timeout and 64-KiB receiving limit are scoped to this small trusted source fixture; this is not a general hostile-native-process sandbox.",
+      "recommended_action": "Retain the original failed receipts and current fail-closed behavior.",
+      "status": "resolved",
+      "source_review_report": "review-mapping-comparators.json",
+      "source_review_section": "rare-disease-mapping-comparators-r03-r05-2026-12-14"
+    },
+    {
+      "id": "RD-MAPPING-R05-07",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "The current-main replay must retain original mapping policies, complete result families and exact binding after unrelated core integration.",
+      "evidence": {
+        "source_bindings": "/amendments/0/candidate_file_sha256",
+        "current_execution": "/amendments/0/actual_execution_evidence",
+        "result_family": "/amendments/0/independent_checks/result_family"
+      },
+      "observation": "Verified 19 current source files, all 15 retained artifact hashes and 23 native object hashes. All 15 artifacts are byte-identical to the original run. Independently ran the pure q.compare receiver on retained current outputs; the complete 16 source, 22 reference-per-engine and 36 Rust result-cell families and the one declared legacy first-finite divergence are unchanged. The only changed bound files are the atomic run_qcdpb wrapper and blank-prefix legacy collapse validation; the typed MappingPlan fixture route uses neither.",
+      "interpretation": "The earlier bounded fixed-fixture mapping acceptance applies on e777a1ce with updated source binding. Keyed identity equality still does not establish emitted output-row-order parity.",
+      "recommended_action": "Retain original first-row/first-finite/mean distinctions, absent-target cells, source-function/runtime limitations and production/scientific holds.",
+      "status": "resolved",
+      "source_review_report": "review-mapping-comparators.json",
+      "source_review_section": "independent-current-main-mapping-receiving-2026-12-14"
+    },
+    {
+      "id": "RD-TECHREF-R03-01",
+      "role_id": "R03",
       "severity": "major",
-      "status": "held"
+      "claim_or_check": "The pinned native C reader must not treat present EPIC manifest addresses as absent.",
+      "evidence": [
+        "artifacts/integration/sesame-foundations-native/src/sigdf.c: static addr_find and sesame_sigdf_from_idats",
+        "artifacts/integration/sesame-foundations-native/src/idat.c: sesame_idat_read preserves numeric field102 order",
+        "artifacts/integration/sesame-foundations-native/include/sesame.h: public IDAT and SigDF API",
+        "artifacts/verification/rare-disease-foundations/technical-array-execution/C/EPIC/native-status.tsv",
+        "independent_checks.address_lookup_diagnostic"
+      ],
+      "observation": "The original EPIC address axis has 1,052,641 unique addresses and 10,150 descending adjacent pairs, beginning at zero-based position 1,032,278. Every required manifest address is present by exact membership. The pinned C static addr_find assumes ascending input and uses binary search; the public reader preserves file order and neither validates nor canonicalizes it. Reproducing the exact C midpoint/control flow on the preserved R-exported original address axis produces exactly 23,646 falsely missing probe rows, matching the native C execution status. EPICv2 has a strictly ascending unique axis and exactly two genuinely missing manifest rows, matching its C status.",
+      "interpretation": "This is an unresolved upstream C reference defect exposed by the new technical fixture. It is not an adapter numeric tolerance issue, a missing source object, a true absence of 23,646 EPIC probes, or a reason to alter the original array. The complete original C EPIC pipeline is unqualified from raw assembly onward.",
+      "recommended_action": "Keep original EPIC C parity and default promotion blocked; preserve the original C execution and failed comparison. A correction requires a separately reviewed reference revision or an explicitly separate transformation contract preserving original lineage and failure evidence. Do not quietly sort or replace the original inputs. The diagnostic adapters may integrate because they expose this failure; this package does not modify native C or promote the route.",
+      "status": "open",
+      "source_review_report": "review-technical-references.json",
+      "source_review_section": "rare-disease-technical-references-r03-r05-2026-12-14"
     },
     {
-      "claim_or_check": "Exact input identity, native family membership and named axes",
+      "id": "RD-TECHREF-R03-02",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "The C and R adapters invoke the intended unchanged Q/C/D/P/B stage semantics and explicit default parameters.",
+      "evidence": [
+        "scripts/tests/technical_array_reference.c: stage loop and public API calls",
+        "scripts/tests/technical_array_reference.R: prepSesame stage loop",
+        "artifacts/runtime/technical-array/r-source/open.R",
+        "artifacts/runtime/technical-array/r-source/channel_inference.R",
+        "artifacts/runtime/technical-array/r-source/dye_bias.R",
+        "artifacts/runtime/technical-array/r-source/detection.R",
+        "artifacts/runtime/technical-array/r-source/background.R"
+      ],
+      "observation": "C directly calls sesame_prep_quality_mask, sesame_prep_infer_channel(sdf,0,0), sesame_prep_dye_bias_nl, sesame_poobah_pvals and sesame_prep_poobah with threshold 0.05/combine_neg 1, then sesame_prep_noob with combine_neg 1/offset 15. R runs unchanged prepSesame one code at a time with native defaults: qualityMask, inferInfiniumIChannel(FALSE,FALSE), dyeBiasNL(mask=TRUE), pOOBAH(combine.neg=TRUE, threshold 0.05), and noob(combine.neg=TRUE, offset 15). Bead filtering is disabled equivalently by C 0 / R NULL. Detection values are computed on QCD before P and retained through P/B.",
+      "interpretation": "The wrappers align intended API parameters and stage lineage. This observation does not assert numeric equivalence of those implementations, especially after the original EPIC C address failure.",
+      "recommended_action": "Use the unchanged frozen per-stage comparison criteria and retain any original C or Rust mismatch.",
+      "status": "resolved",
+      "source_review_report": "review-technical-references.json",
+      "source_review_section": "rare-disease-technical-references-r03-r05-2026-12-14"
+    },
+    {
+      "id": "RD-TECHREF-R05-03",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "R quality and background mask adapters preserve complete literal identity and the distinct native track selections.",
+      "evidence": [
+        "scripts/tests/technical_array_reference.R: complete Probe_ID validation, mask_db and retrieval adapter",
+        "artifacts/runtime/technical-array/r-source/mask.R: recommendedMaskNames, getMask and backgroundMask",
+        "artifacts/integration/sesame-foundations-native/src/mask.c: REC_HUMAN and BG_NAMES",
+        "independent_checks.mask_and_control_sets"
+      ],
+      "observation": "Only sesameDataList/Get/Has retrieval is adapted to an explicitly labeled local cache containing every pinned decoded track. Original native mask selection functions are unchanged. The supplied leading Probe_ID vector must exactly equal the complete manifest order; bits, names and duplicate identity are checked. Independently recomputed Q and background membership from the private all-track tables and matched every R-emitted ID set: EPIC Q 44,339 / background 29,165, EPICv2 Q 31,983 / background 22,727. The five Q names and applicable three background names match pinned C/R definitions.",
+      "interpretation": "This receives use of the declared pinned native annotation table in R. It is not independent sesameData cache acquisition or evidence that an installed sesameData release has identical annotation. The background set is not replaced with Q or M_general.",
+      "recommended_action": "Retain the declared annotation-adapter scope and full-row checks.",
+      "status": "resolved",
+      "source_review_report": "review-technical-references.json",
+      "source_review_section": "rare-disease-technical-references-r03-r05-2026-12-14"
+    },
+    {
+      "id": "RD-TECHREF-R05-04",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Raw channels, controls and negative-control lineage remain explicit and are not fabricated by the R adapter.",
+      "evidence": [
+        "scripts/tests/technical_array_reference.R: readIDAT, paired Quants validation, original binary exports and chipAddressToSignal",
+        "artifacts/runtime/technical-array/r-source/sesame.R: chipAddressToSignal",
+        "artifacts/runtime/technical-array/r-source/SigDFMethods.R: signalMU, oobG, oobR and controls",
+        "artifacts/runtime/technical-array/r-source/detection.R: negControls",
+        "R execution receipts and pool-lineage.tsv for both platforms"
+      ],
+      "observation": "Unchanged readIDAT supplies both channels, and exact ordered unique address identity is required before combining G/R/GN/RN. Full original values are retained privately as little-endian binary64 arrays. The only manifest conversion is declared Type-II channel representation2 to NA for unchanged chipAddressToSignal; probe order is then checked. No controls attribute is injected. Each platform carries 635 literal control-row IDs and 411 negative-row IDs; independent full-table checks matched these ordered identity lists. Native negControls selects the existing negative rows, so neither tested fixture requires the controls fallback. Pool summaries retain background exclusion and positive/finite pool counts.",
+      "interpretation": "The reference uses the declared source rows rather than inventing a controls annotation. C and R both require ordered paired address equality; expected internal barcode validation belongs to the separate Rust adapter and exact source-object bindings, not these C/R wrappers.",
+      "recommended_action": "Preserve full raw/control/negative provenance and avoid claiming separately installed controls annotation or independent donors.",
+      "status": "resolved",
+      "source_review_report": "review-technical-references.json",
+      "source_review_section": "rare-disease-technical-references-r03-r05-2026-12-14"
+    },
+    {
+      "id": "RD-TECHREF-R05-05",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "The common TSV preserves native missingness, masks, beta and detection lineage without converting held or absent observations to zero.",
+      "evidence": [
+        "scripts/tests/technical_array_reference.R: numeric_text and emit",
+        "scripts/tests/technical_array_reference.c: number and snapshot",
+        "artifacts/integration/sesame-foundations-native/src/sigdf.c: sesame_signal_mu and sesame_get_betas",
+        "independent_checks.retained_R_table_validation",
+        "R stage-summary.tsv for both platforms"
+      ],
+      "observation": "Both adapters emit literal full IDs/channel, unmasked M/U, native masked and unmasked beta, detection p and binary mask; numeric fields use 17-digit binary64 text with NA as missing. C rejects infinities and I/O failure; R rejects nonfinite numeric values and invalid beta/p ranges. Independent complete-row scans of R raw and QCDPB tables on both platforms verified ordered IDs, finite-or-NA encoding, beta missing iff masked or unmasked-beta missing, and exact beta equality on unmasked rows. EPICv2 has two raw M/U/unmasked-beta missing rows throughout, with Q beta NA 31,985 versus mask 31,983; P then masks both, leaving final beta NA/mask 50,458. EPIC final beta NA/mask 108,062. Detection is allNA before P and fully finite after P.",
+      "interpretation": "Missing-address observations are retained in the row universe and remain distinguishable from quality-mask effects. The original C EPIC artifact separately contains the unresolved false-missing behavior in RD-TECHREF-R03-01; no export fix masks it.",
+      "recommended_action": "Maintain all original denominators and NA positions in comparison; do not intersect rows or treat successful export as parity.",
+      "status": "resolved",
+      "source_review_report": "review-technical-references.json",
+      "source_review_section": "rare-disease-technical-references-r03-r05-2026-12-14"
+    },
+    {
+      "id": "RD-TECHREF-R03-06",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Actual C/R source, runtime, input and output evidence is bound to exact bytes and genuine completed executions.",
+      "evidence": [
+        "artifacts/verification/rare-disease-foundations/technical-array-execution/C/execution.json",
+        "artifacts/verification/rare-disease-foundations/r-reference-EPIC-attempt-01/execution-receipt.json",
+        "artifacts/verification/rare-disease-foundations/r-reference-EPICv2-attempt-01/execution-receipt.json",
+        "artifacts/runtime/technical-array/runtime-receipt.json",
+        "artifacts/runtime/technical-array/source-intake.json",
+        "independent_checks.byte_bindings"
+      ],
+      "observation": "C compiled with -std=c11 -O2 -Wall -Wextra -Werror and completed both original arrays with exit 0; every current source, 23 linked object/archive, 18 input and 14 output binding matches its receipt. Both actual R runs completed all six stages with exit 0. For each R run, all 10 original R source hashes, 3 runtime binaries, 9 declared input objects, 23 output files, script, log, contract and runtime receipt hashes match. All 111 installed conda package metadata records match the historical exact lock inventory. Serial preprocessCore source/shared-library hashes match and the loaded library path and versions are asserted inside the adapter.",
+      "interpretation": "These are actual completed reference executions, not source inspection passed off as execution. Completion remains separate from parity. R execution is unchanged sourced functions with a declared annotation cache adapter, not full installed sesame package qualification. Local package metadata and explicit binary hashes corroborate the runtime; this review does not attest every installed runtime file or reproduce the upstream build independently.",
+      "recommended_action": "Retain exact execution receipts and scope; let the separate full comparator decide per-stage parity.",
+      "status": "resolved",
+      "source_review_report": "review-technical-references.json",
+      "source_review_section": "rare-disease-technical-references-r03-r05-2026-12-14"
+    },
+    {
+      "id": "RD-TECHREF-R03-07",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Malformed R annotation inputs fail at the intended receiving boundaries, and partial executions cannot imply completed stage qualification.",
+      "evidence": [
+        "artifacts/runtime/technical-array/adapter-adversarial/receipt.json",
+        "artifacts/runtime/technical-array/adapter-adversarial/misordered_id.log",
+        "artifacts/runtime/technical-array/adapter-adversarial/duplicate_id.log",
+        "artifacts/runtime/technical-array/adapter-adversarial/invalid_bit.log",
+        "artifacts/runtime/technical-array/adapter-adversarial/missing_track.log",
+        "scripts/tests/technical_array_reference.R: completed marker only after all stage writes",
+        "scripts/tests/technical_array_reference.c: return-code and fclose failure propagation"
+      ],
+      "observation": "Inspected four actual author-executed adversarial cases: misordered/duplicate mask IDs fail exact identity assertions, invalid bits fail binary validation, and missing Q tracks fail required track membership before raw IDAT decoding. Their logs reach the intended distinct assertions, not a shared unrelated runtime failure. Actual successful runs have all six stage records and final completion markers. C propagates failed native calls, unsupported platform/count, output creation/write/close errors and nonfinite exports.",
+      "interpretation": "The wrappers expose failures without fabricating completed results. Resource/file bounds and exact input pins are provided by the task-specific acquisition/execution/receiving route, not a generic untrusted-input sandbox inside these standalone wrappers.",
+      "recommended_action": "Keep validation and completion evidence separate from numerical acceptance.",
+      "status": "resolved",
+      "source_review_report": "review-technical-references.json",
+      "source_review_section": "rare-disease-technical-references-r03-r05-2026-12-14"
+    },
+    {
+      "id": "RD-TECHREF-R03-08",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "The Rust diagnostic adapter preserves the exact full manifest/Q identities and independently validates paired addresses and declared internal barcodes.",
+      "evidence": [
+        "tools/sesame-rs/crates/meth-preprocess/examples/qualify_technical_array.rs: read_bounded, table_lines, parse_manifest, parse_quality_mask and validate_pair",
+        "tools/sesame-rs/crates/meth-io/src/lib.rs: decode_input, Idat::parse and require_same_addresses",
+        "tools/sesame-rs/crates/meth-io/src/signals.rs: ProbeManifest::try_new and extract_raw_signals",
+        "independent_checks.targeted_tests"
+      ],
+      "observation": "The adapter rejects non-regular/symlink leaf inputs, bounds source/decoded input to 128 MiB, caps IDAT entries at 1.5 million and manifest probes at 1 million, and requires exact platform row counts. TSVs require ASCII, final newline, literal headers, bounded lines/widths, valid channels and positive literal addresses through the existing manifest validator. The Q table must contain every exact full ID in manifest order with a literal 0/1 bit; no suffix canonicalization, intersection or missing-row fill occurs. Each parsed IDAT rejects duplicate addresses. Both internal barcode fields must match the declared barcode, independently of exact ordered Green/Red address equality. Existing raw extraction uses an address-keyed map and does not require an ascending axis.",
+      "interpretation": "These constraints preserve the declared public technical fixture and avoid the native C sorted-address assumption. Barcode/address agreement does not by itself establish specimen or biological identity; exact input object hashes and source metadata supply that separate boundary. This review does not convert successful Rust input receiving into full numerical parity.",
+      "recommended_action": "Keep all pair/identity/resource checks and the independent source-metadata qualification.",
+      "status": "resolved",
+      "source_review_report": "review-technical-references.json",
+      "source_review_section": "independent-rust-technical-adapter-2026-12-14"
+    },
+    {
+      "id": "RD-TECHREF-R05-09",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "The Rust stage writer transports the existing public views, original mask/flags and full row family without replacing numerical or missing-value behavior.",
+      "evidence": [
+        "tools/sesame-rs/crates/meth-preprocess/examples/qualify_technical_array.rs: number, write_stage and export_stage",
+        "tools/sesame-rs/crates/meth-preprocess/src/lib.rs: from_raw, betas, unmasked_betas and flags",
+        "tools/sesame-rs/crates/meth-preprocess/src/dpb.rs: corrected_in_band and detection_pvals",
+        "independent_checks.targeted_tests"
+      ],
+      "observation": "Each probe is written in its existing assay order with active channel, corrected in-band M/U, betas, unmasked_betas, detection_pvals, native masked boolean and exact CellFlags bits. Optional missing values and NaNs become literal NA; infinities fail. Finite values use Rust shortest round-trip f64 decimal formatting. The independent test confirms a Q-held row retains M=6/U=2, masked beta NA, unmasked beta 0.75 and flags 3; an unheld row remains represented. Tests also verify exact f64 round trips including signed zero/extremes, reject infinities, and preserve existing stage files.",
+      "interpretation": "The writer adds no normalization, status reinterpretation, fallback, beta recalculation or participant inference. Rust-only flags remain a separate field, not an asserted C/R protected-status equivalent. An unresolved active channel would be exported asNA for downstream rejection rather than silently assigned a channel; the supplied default path retains manifest channels on inference failure.",
+      "recommended_action": "Receive numerical/NA/mask values and flags under the unchanged complete-row comparator; do not treat successful serialization as parity.",
+      "status": "resolved",
+      "source_review_report": "review-technical-references.json",
+      "source_review_section": "independent-rust-technical-adapter-2026-12-14"
+    },
+    {
+      "id": "RD-TECHREF-R03-10",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Existing Rust D/P/B and post-D beta semantics are exposed faithfully and remain outside any wrapper-level equivalence claim.",
+      "evidence": [
+        "tools/sesame-rs/crates/meth-preprocess/examples/qualify_technical_array.rs: module limitations and public stage calls",
+        "tools/sesame-rs/crates/meth-preprocess/src/dpb.rs: channel_in_band_pools, oob_pools, dye_bias_corr_nonlinear, detection_poobah, background_noob and refresh_derived_views",
+        "tools/sesame-rs/crates/meth-preprocess/src/lib.rs: apply_quality_mask and infer_infinium_i_channel"
+      ],
+      "observation": "The adapter invokes from_raw, apply_quality_mask, infer_infinium_i_channel(default), dye_bias_corr_nonlinear, detection_poobah(default 0.05), and background_noob(default 15) directly. It does not reimplement a stage. Existing Rust D includes Type-I/II in-band pools and maps Red to Green, unlike the reference midpoint transform. Existing P/B lack the separate external background exclusion and combined negative-control input route. Derived beta after D/P/B remains the existing corrected_beta calculation rather than rewriting it to the C/R clamped raw ratio. Source documentation explicitly names these differences, and metadata retains parity_accepted=false.",
+      "interpretation": "Diagnostic integration can expose current behavior without claiming these core methods are numerically equivalent. The independently reviewed adapter is not a repair of the existing algorithms; later-stage qualification/default promotion must follow the actual separate comparison and remain held on mismatches.",
+      "recommended_action": "Preserve the original methods, outputs and per-stage holds; do not loosen thresholds or alter the export to manufacture reference agreement.",
+      "status": "held",
+      "source_review_report": "review-technical-references.json",
+      "source_review_section": "independent-rust-technical-adapter-2026-12-14"
+    },
+    {
+      "id": "RD-TECHREF-R03-11",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Rust adapter verification and the original two actual executions are bound to the reviewed exact source and binary.",
+      "evidence": [
+        "artifacts/verification/rare-disease-foundations/technical-array-execution/Rust/execution.json",
+        "artifacts/verification/rare-disease-foundations/technical-array-execution/Rust/EPIC/metadata.tsv",
+        "artifacts/verification/rare-disease-foundations/technical-array-execution/Rust/EPICv2/metadata.tsv",
+        "independent_checks.byte_bindings",
+        "independent_checks.targeted_tests"
+      ],
+      "observation": "All six in-file tests passed independently using pinned Rust 1.95.0 with --locked. All 18 source hashes, 18 input hashes/lengths, 14 output hashes/lengths and the release binary match the existing successful two-platform execution receipt. That receipt records both real commands and exit 0; per-platform metadata records parsed paired address counts, expected internal barcode, exact manifest/Q counts and unchanged parameters. The four inspected raw-reader/preprocessing core files match current base HEAD exactly; no core implementation was changed by this adapter or review.",
+      "interpretation": "This is independently reviewed source plus verified existing actual execution evidence. Tests use invented tiny inputs; actual full arrays were not rerun by this reviewer. Original C failures and supplementary numeric comparisons remain separate and unchanged.",
+      "recommended_action": "Integrate the diagnostic adapter with its current scope and exact receipt; retain the open C reference finding and all later-stage numerical holds.",
+      "status": "resolved",
+      "source_review_report": "review-technical-references.json",
+      "source_review_section": "independent-rust-technical-adapter-2026-12-14"
+    },
+    {
+      "id": "RD-TECHREF-R05-12",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "An actual enforced outer 900-second deadline is required; command completion alone cannot establish this bound.",
+      "evidence": {
+        "original_attempt01_receipts": "/actual_execution_evidence",
+        "bounded_attempt02_runs": "/amendments/1/runs",
+        "orchestrator": "/amendments/1/orchestrator"
+      },
+      "observation": "The original R commands had no retained outer deadline or monotonic elapsed evidence. Both new independent runs used subprocess.run(timeout=900), completed with exit 0 in 88.568768 and 115.508969 seconds, and preserved all original files.",
+      "interpretation": "The new executions satisfy the prescribed command deadline. This does not retroactively verify attempt01 timing or erase its evidence gap.",
+      "recommended_action": "Use attempt02 for deadline-bound receiving; retain attempt01 as the original historical execution.",
+      "status": "resolved",
+      "source_review_report": "review-technical-references.json",
+      "source_review_section": "independent-bounded-r-replay-2026-12-14"
+    },
+    {
+      "id": "RD-TECHREF-R05-13",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "A bounded replay must preserve the original R methods, runtime, complete inputs and output family.",
+      "evidence": {
+        "bindings": "/amendments/1/runs",
+        "original_r_source_pin": "/reference_source_pins"
+      },
+      "observation": "Before and after each run the wrapper checked the unchanged adapter, ten complete pinned R source files, three runtime binaries and runtime receipt, nine declared inputs, frozen contract, original receipt and all original outputs. The command and declared environment matched attempt01 with only its output directory changed. All 46 output files, including all 12 stage TSVs, have identical hashes and identical file sets.",
+      "interpretation": "The deadline correction introduces no new values, selection, source changes or numerical criteria. The same declared source-function and annotation-cache limitations apply.",
+      "recommended_action": "Keep existing original and supplemental comparator results scoped to their own contracts; bind these new execution receipts by hash.",
+      "status": "resolved",
+      "source_review_report": "review-technical-references.json",
+      "source_review_section": "independent-bounded-r-replay-2026-12-14"
+    },
+    {
+      "id": "RD-TECHREF-R05-14",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Current-base library changes must not silently invalidate earlier technical-array receiving.",
+      "evidence": {
+        "source_bindings": "/amendments/2/candidate_file_sha256",
+        "changed_source_bindings": "/amendments/2/changed_source_bindings",
+        "current_execution": "/amendments/2/actual_execution_evidence"
+      },
+      "observation": "Inspected the exact aedbc036 to e777a1ce diff: lib.rs adds an atomic clone/apply wrapper around run_qcdpb; platform.rs rejects blank suffixed canonical prefixes in collapse_replicates. The unchanged technical adapter calls individual public stage methods and neither altered route. Verified all 18 current source bindings, 18 input objects, current release binary, and all 14 current output hash/size entries. Every output byte matches the original execution.",
+      "interpretation": "The original diagnostic-source review and unchanged numerical observations remain applicable on this current base. This is output identity receiving, not a new declaration of C/R/Rust parity.",
+      "recommended_action": "Retain all original holds, including RD-TECHREF-R03-01 and the separately controlled D/P/B comparisons; use this amendment as current-base binding.",
+      "status": "resolved",
+      "source_review_report": "review-technical-references.json",
+      "source_review_section": "independent-current-main-rust-receiving-2026-12-14"
+    },
+    {
+      "id": "RD-TECHCMP-R05-01",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Every producer must retain the complete literal, ordered manifest universe, including missing and masked rows.",
       "evidence": [
         "E01",
         "E02",
         "E03",
         "E04",
-        "E05",
-        "E06"
+        "E08"
       ],
-      "id": "STAT-R05-01",
-      "interpretation": "The reviewed receiver preserves exact named boundaries and provenance for a stable local snapshot. These checks are not archive extraction, source authentication or genome-build validation.",
-      "observation": "The existing native verifier checks the independently supplied summary pin, exact inventory, manifest links and receipt table bytes. The new receiver requires the same pin in its contract and matches complete native regional membership. Reviewer mutations of the external pin, correlation-axis order, gene-universe width and unknown schema fields all reject. Every verification-receipt byte count and hash agrees with the examined code/data files.",
-      "recommended_action": "Accept exact-byte and axis validation for the declared stable-snapshot route. Preserve the independent trusted pin and all source/build limitations.",
-      "role_id": "R05",
-      "severity": "observation",
-      "status": "resolved"
+      "observation": "The receiver reads the exact frozen ordering, requires each full literal ID at every row for every engine/stage, rejects missing, surplus, duplicate and reordered identities, and compares channels, masks and all five numeric fields. Independent shared-omission/shared-permutation and design-suffix-loss challenges reject even where all producers otherwise agree. Every actual field denominator equals 866,553 for EPIC or 937,690 for EPICv2.",
+      "interpretation": "No successful subset, finite-only intersection or prefix collapse can masquerade as complete-family parity. NA/NA remains in the denominator, while unequal missingness fails parity.",
+      "recommended_action": "Receive the bounded full-family mechanism and retain all original stage rows and dispositions.",
+      "status": "resolved",
+      "source_review_report": "review-technical-comparison.json",
+      "source_review_section": "RD-TECHNICAL-COMPARISON-2026-12-14"
     },
     {
-      "claim_or_check": "Actual executable evidence and deterministic retained output",
+      "id": "RD-TECHCMP-R05-02",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Exact stages and the frozen absolute-OR-relative later-stage criterion must be implemented without tolerance tuning.",
       "evidence": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E08"
+      ],
+      "observation": "raw/Q/QC use exact parsed binary64 equality. QCD/QCDP/QCDPB pass a finite pair only when absolute error <= 1e-12 OR abs(a-b)/max(abs(a),abs(b))<=1e-12; both zero gives 0. Independent one-ULP, absolute-only, relative-only and just-over-boundary cases behaved as specified. Finite subtraction overflow fails and is counted without invalid JSON Infinity.",
+      "interpretation": "The receiver applies the original numerical contract. A later absolute error above 1e-12 may still pass through its separately frozen relative limb; this is not an altered tolerance.",
+      "recommended_action": "Keep both thresholds and the OR rule unchanged; record full errors and failed cells.",
+      "status": "resolved",
+      "source_review_report": "review-technical-comparison.json",
+      "source_review_section": "RD-TECHNICAL-COMPARISON-2026-12-14"
+    },
+    {
+      "id": "RD-TECHCMP-R06-03",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "The compared artifacts must bind to actual, correctly labelled source/input/runtime executions.",
+      "evidence": [
+        "E05",
+        "E06",
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14"
+      ],
+      "observation": "All 18 input pins match. C source, 23 linked object/archive hashes, binary and actual completed commands match its receipt; Rust 18 source-file bindings and binary match its receipt without self-review of their correctness. Each R execution matches 10 original source files, 3 runtime binaries, 9 inputs, 23 outputs, script/log/runtime receipt and explicit command environment. All 36 compared stage-file sizes/hashes match these producer receipts, totalling 2,669,456,043 bytes. The Python receiver explicitly requires separate producer-execution binding instead of implying it executed producers. A fresh e777 current-main Rust replay binds all 18 current source files and a new binary while retaining all 14 original output hashes/sizes; bounded R replays retain all 46 original output hashes, including all 12 stages.",
+      "interpretation": "The numerical aggregate is tied to the retained actual outputs and declared source-function/cache scope. Hash agreement establishes identity, not scientific correctness or a full independent upstream rebuild.",
+      "recommended_action": "Keep the exact producer receipts and source/runtime qualifications beside the aggregate.",
+      "status": "resolved",
+      "source_review_report": "review-technical-comparison.json",
+      "source_review_section": "RD-TECHNICAL-COMPARISON-2026-12-14"
+    },
+    {
+      "id": "RD-TECHCMP-R05-04",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Diagnostic completion must remain distinct from parity and the supplementary R/Rust comparison must not erase original C failures.",
+      "evidence": [
+        "E01",
         "E02",
         "E04",
-        "E05",
-        "E06"
+        "E08",
+        "E09"
       ],
-      "id": "STAT-R05-02",
-      "interpretation": "These are actual local checks from a separate reviewer context, not simulated runs or consensus. The reviewer did not rerun the historical R/limma native fit, coverage, Ruff or Pyright; those contributor observations remain separately labelled.",
-      "observation": "The reviewer independently executed the combined 52-test command under Python 3.15.2, exit 0. Re-executing receive on the retained fixture and canonical serialization reproduces statistical-receipt.json byte-for-byte. Independent Brown chi-square(8) survival at statistic 6 is 0.6472318887822314 versus the closed form 13*exp(-3)=0.6472318887822313. The committed tests also exercise finite-number rejection, full held families, CLI duplicate-key/nonfinite rejection and exclusive output creation.",
-      "recommended_action": "Accept this local synthetic evidence. Keep whole-repository/native-hook/hosted execution outside this review decision.",
-      "role_id": "R05",
-      "severity": "observation",
-      "status": "resolved"
-    },
-    {
-      "claim_or_check": "Synthetic auxiliary constants and documentation amendment remain accurately labelled",
-      "evidence": [
-        "E01",
-        "E04",
-        "E07"
-      ],
-      "id": "STAT-R05-03",
-      "interpretation": "The retained methods/evidence distinction is accurate. The documentation adjustment does not change numerical receiving or acceptance scope.",
-      "observation": "Brown p-values/correlations and pathway/gene statistics are explicitly invented adapter constants, not re-estimated native outputs. The integrator later wrapped only the documented shell command; the reviewer reread the updated note and confirmed the same native path, summary pin, contract and new output path. Code, fixture and receipt hashes remain unchanged; both note identities are recorded.",
-      "recommended_action": "Accept the current note hash and preserve its prior reviewed hash as amendment lineage; no numerical requalification is needed for this formatting-only change.",
-      "role_id": "R05",
-      "severity": "observation",
-      "status": "resolved"
-    },
-    {
-      "claim_or_check": "Clinical eligibility, age support and longitudinal inference checks",
-      "evidence": [
-        "E01",
-        "E04",
-        "E07"
-      ],
-      "id": "STAT-R04-05",
-      "interpretation": "Clinical and longitudinal scientific checks are outside this engineering-only review and must not be counted as passed.",
-      "observation": "This review contains no participant-level observations, clinical cohort, age measurements, repeated collections, case eligibility adjudication or longitudinal model.",
-      "recommended_action": "Require those checks at any future real-data admission; no present scientific decision is made.",
-      "role_id": "R04",
-      "severity": "observation",
-      "status": "not_applicable"
-    },
-    {
-      "id": "PLAT-R06-001",
-      "role_id": "R06",
-      "severity": "minor",
-      "claim_or_check": "Every recorded asset provenance pin should be checked against the bytes received.",
-      "evidence": [
-        "scripts/epic_reference.py:load_contract/fetch_asset/platform_census",
-        "scripts/qualify_preprocessing.py:checked_file",
-        "Independent counterexample replaced EPIC ordering git_blob with forty zeroes; load_contract accepted it."
-      ],
-      "observation": "Per-asset git_blob was checked only for hexadecimal syntax. Download and census verified byte length and SHA-256 but did not compute Git blob identity. Correct SHA-256 paired with incorrect Git metadata was accepted.",
-      "interpretation": "This was a provenance metadata consistency gap, not evidence of incorrect current bytes. Independently checked upstream tree and SHA256SUMS matched all ten current asset blob IDs, byte sizes and SHA-256 values.",
-      "recommended_action": "Compute the Git blob SHA-1 over its standard header and exact bytes in the platform receiving path, preserve SHA-256 verification, and reject correct-SHA256/wrong-git_blob input in a test.",
+      "observation": "The complete aggregate records status diagnostic_complete with primary parity held: 9 of 24 primary stage/pairs pass and 15 are held; 6 of 12 supplementary stage/pairs pass and 6 are held. R/Rust is separately labelled and supplementary_overrides_primary is false. Independent majority-agreement challenge gives diagnostic completion while retaining both failing primary C comparisons.",
+      "interpretation": "Exit 0 means receiving completed; it does not grant whole-backend parity. The supplementary contract was frozen after the observed C missing-address discrepancy but before formal aggregate comparison, so it is a post-observation diagnostic, not the original outcome-blind acceptance plan.",
+      "recommended_action": "Preserve both contracts and all original comparisons. Do not describe the supplement as primary acceptance or use it to promote the C route.",
       "status": "resolved",
-      "initial_status": "open",
-      "repair_observation": {
-        "finding_id": "PLAT-R06-001",
-        "source_sha256": "d8e31ad7b8d58722730211351dd417ca4b42657d314202f7a50261697a7d41d2",
-        "test_sha256": "296978a6e57604eb5369b8a1cc70dddf17cf2e8a7cc3b3c727cba996e4295d0d",
-        "observation": "checked_asset now computes Git blob identity after size/SHA-256 verification; fetch, census and mask paths all call it. Independent correct-SHA256/wrong-blob literal-byte attack rejected with reference Git blob identity differs; correct blob accepted. Updated nine tests passed.",
-        "actual_reexecution_receipt_sha256": "0ebefe3b5c49f66c6d0b3216cf1c98d69626511f9016673938dee9473fb48684",
-        "actual_reexecution_status": "passed_reference_structure_only",
-        "census_unchanged_from_original": true
-      }
+      "source_review_report": "review-technical-comparison.json",
+      "source_review_section": "RD-TECHNICAL-COMPARISON-2026-12-14"
     },
     {
-      "id": "PLAT-R06-002",
-      "role_id": "R06",
-      "severity": "minor",
-      "claim_or_check": "Hosted platform qualification should rerun when its acquisition-safety dependency changes.",
-      "evidence": [
-        ".github/workflows/rare-disease-foundations.yml:pull_request.paths/push.paths",
-        "scripts/epic_reference.py imports and hashes acquisition_batch.NoRedirect."
-      ],
-      "observation": "Both workflow path filters omitted scripts/acquisition_batch.py; changes to its actual redirect handler alone would not trigger this workflow.",
-      "interpretation": "The reviewed handler rejected redirects correctly. The gap concerned future automatic requalification.",
-      "recommended_action": "Add scripts/acquisition_batch.py to both pull_request and push path filters.",
-      "status": "resolved",
-      "initial_status": "open",
-      "repair_observation": {
-        "finding_id": "PLAT-R06-002",
-        "workflow_sha256": "dee264af8839bb59a218b6f54e7382946da52be21a625c3827aae6e165a46135",
-        "observation": "Both PR and push path filters now include scripts/acquisition_batch.py."
-      }
-    },
-    {
-      "id": "PLAT-R03-001",
+      "id": "RD-TECHCMP-R03-05",
       "role_id": "R03",
-      "severity": "observation",
-      "claim_or_check": "Full array denominators and literal probe lineage must survive canonical grouping and cross-platform comparison.",
-      "evidence": [
-        "scripts/epic_reference.py:platform_census/Group/compare_groups",
-        "scripts/tests/test_epic_reference.py",
-        "research/qualification/rare-disease-foundations-2026-12-14/platform-receipt.json"
-      ],
-      "observation": "All 1,804,243 input rows remained represented. Independent sums of probe-kind, channel, mapping, chromosome, mapQ and extension counts matched each platform total; group dispositions matched each CpG-group denominator; comparison dispositions conserved all 718,960 common groups. Full IDs enter ordered identity/full-row hashes. Duplicate IDs reject; conflicting groups reserve every known occupied anchor; no representative wins a conflict.",
-      "interpretation": "The aggregate evidence conserves declared universes and does not silently promote repeated or conflicted probes to accepted unique anchors. Literal IDs remain bound by ordered hashes while raw annotations are intentionally not redistributed.",
-      "recommended_action": "Preserve complete denominators, conflict precedence and literal-identity hashes; do not treat same_unique_anchor as assay parity.",
-      "status": "resolved"
-    },
-    {
-      "id": "PLAT-R03-002",
-      "role_id": "R03",
-      "severity": "observation",
-      "claim_or_check": "Opaque mask lineage and coordinate consistency must not be presented as mask semantic qualification or real-array parity.",
-      "evidence": [
-        "scripts/epic_reference.py:mask_lineage/compare_groups",
-        "research/contracts/epic-platform-reference-v1.json",
-        "Immutable upstream README Git blob b859a7ff3266fc490ad71a3a0d14db3639c9ba1b"
-      ],
-      "observation": "The parser checks expected mask signature, required unique tracks, widths and monotonic bounded virtual offsets. It does not decode bits, verify mask row count or recompute extension exclusions. Receipt flags explicitly state those limits. The upstream README confirms positional zero-based strand-specific coordinates and provider M_general exclusions in extension annotations.",
-      "interpretation": "The structural claim is supportable. Mask semantics, real IDAT QC, preprocessing parity and scientific eligibility remain unqualified by this increment.",
-      "recommended_action": "Keep all relevant false flags and require separate mask/array execution before any broader claim.",
-      "status": "held"
-    },
-    {
-      "id": "PLAT-R06-003",
-      "role_id": "R06",
-      "severity": "observation",
-      "claim_or_check": "Current reference contract and retained receipt must reverse-trace to immutable upstream source.",
-      "evidence": [
-        "GitHub Git commit and recursive tree APIs for revision 678acbeddfb746c1ddfa24c5c1ca9f5197a61ee2",
-        "Immutable upstream README.md",
-        "Immutable upstream EPIC/SHA256SUMS and EPICv2/SHA256SUMS",
-        "research/contracts/epic-platform-reference-v1.json"
-      ],
-      "observation": "Independent network reads confirmed commit-to-tree identity 9824016454a318835fca39ca612bace645e2f655, nontruncated tree, README blob b859a7ff3266fc490ad71a3a0d14db3639c9ba1b, all ten Git blob IDs/sizes and all ten SHA-256 values. README Git blob was recomputed from exact fetched bytes. Retained driver and contract hashes matched reviewed files.",
-      "interpretation": "No current provenance or pin mismatch was found; source semantics matched the immutable README.",
-      "recommended_action": "Preserve source identities and bind a new observation to each repaired driver.",
-      "status": "resolved"
-    },
-    {
-      "id": "PLAT-R06-004",
-      "role_id": "R06",
-      "severity": "observation",
-      "claim_or_check": "Acquisition, decompression and retained evidence should remain bounded.",
-      "evidence": [
-        "scripts/epic_reference.py:fetch_asset/table_rows/qualify",
-        "scripts/acquisition_batch.py:NoRedirect",
-        "Independent platform test execution: nine tests passed."
-      ],
-      "observation": "Actual redirect handler refuses redirects. Download requires original URL/status200, declared length when present, exact maximum size and hash; it has deadline checks and bounded socket waits. Gzip parsing caps line length, uncompressed bytes, row count and schema/companion lengths. Temporary downloads are cleaned up; workflow platform artifact is aggregate-only.",
-      "interpretation": "Concrete integrity/resource bounds support the pinned reference workload. These tests do not establish mask decoding or real-array scientific validity.",
-      "recommended_action": "Retain bounds and aggregate-only output; resolve dependency-trigger finding PLAT-R06-002.",
-      "status": "resolved"
-    },
-    {
-      "id": "INT-R04-001",
-      "role_id": "R04",
       "severity": "major",
-      "claim_or_check": "Producer BH6 values must remain distinguishable from receiving BH8 values.",
+      "claim_or_check": "The original native C EPIC route cannot be qualified while present addresses are falsely reported missing.",
       "evidence": [
-        "scripts/qualify_rare_disease_foundations.py:validate_output",
-        "scripts/tests/test_qualify_rare_disease_foundations.py:parser_fixture",
-        "Temporary-copy counterexample using actual exchange-attempt-02 results."
+        "E07",
+        "E08",
+        "E10"
       ],
-      "observation": "Replacing only producer adj_p_value with independently calculated BH8 values was accepted and labelled producer_adjusted_p_family_size=6. Validator checked only p<=adjusted_p<=1. Parser fixture also had six equal p=.5 with q=.75, which is not BH6.",
-      "interpretation": "Actual retained attempt02 values were correct, but the gate could certify the exact producer/receiving-family confusion it was intended to prevent.",
-      "recommended_action": "Recompute BH6 with the existing BH function, compare producer q values using unchanged matches tolerance, retain separate BH8, correct fixture and add BH8-substitution rejection. Preserve attempt02 and rerun repaired driver to a new destination.",
+      "observation": "Unchanged C addr_find assumes sorted ascending addresses while idat.c preserves field 102 order. The peer's exact full-axis reproduction finds 23,646 false-missing EPIC rows, matching the C native status; actual C/R raw beta/unmasked-beta NA mismatches are 23,646, M 21,984 and U 22,014. This reviewer independently linked a two-case synthetic test against the unchanged public C API: the same present address/value pairs produce one false-missing row on the unsorted axis and none on the ascending axis. All six original C EPIC comparisons fail.",
+      "interpretation": "The original C EPIC route is unqualified from raw assembly onward. Successful execution, EPICv2 agreement, masking or the supplementary R/Rust comparison cannot repair this failure.",
+      "recommended_action": "Keep original C EPIC qualification/default promotion blocked and retain all failed evidence. Any correction needs a separately reviewed reference change or explicitly declared transformation with original lineage; do not silently sort original inputs.",
+      "status": "open",
+      "related_finding_ids": [
+        "RD-TECHREF-R03-01"
+      ],
+      "source_review_report": "review-technical-comparison.json",
+      "source_review_section": "RD-TECHNICAL-COMPARISON-2026-12-14"
+    },
+    {
+      "id": "RD-TECHCMP-R03-06",
+      "role_id": "R03",
+      "severity": "major",
+      "claim_or_check": "Rust stages after Q/C must remain held where complete technical measurements differ from the reference.",
+      "evidence": [
+        "E08",
+        "E10"
+      ],
+      "observation": "Supplementary R/Rust agrees exactly on raw/Q/QC for both arrays and fails QCD/QCDP/QCDPB for both. EPICv2 C/Rust has the same three early passes and later holds while C/R passes all six stages. R/Rust P/B mask disagreements are 6,628 EPIC and 1,361 EPICv2; D beta missingness differs on 42 EPIC and 26 EPICv2 rows. These measured differences were retained without source, value or tolerance changes.",
+      "interpretation": "The original C EPIC defect cannot explain away the Rust later-stage failures: they persist against R on both arrays and against mutually agreeing C/R on EPICv2. This review does not assign every numerical difference to a specific Rust core cause or independently review its own adapter.",
+      "recommended_action": "Keep optional Rust D/P/B replacement unqualified. Receive the diagnostic evidence and tested early-stage boundary without a full Rust backend promotion.",
+      "status": "held",
+      "source_review_report": "review-technical-comparison.json",
+      "source_review_section": "RD-TECHNICAL-COMPARISON-2026-12-14"
+    },
+    {
+      "id": "RD-TECHCMP-R03-07",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "The passed C/R EPICv2 boundary must be described at the exact tested scope.",
+      "evidence": [
+        "E01",
+        "E06",
+        "E08"
+      ],
+      "observation": "C/R EPICv2 passes all six complete stages. raw/Q/QC are exactly equal on all prescribed numeric, channel, mask and NA positions. Later M/U maximum absolute error is 4.547473508864641e-12; maximum relative error through B is 5.108714517774804e-15, satisfying the unchanged OR rule. The two genuine missing M/U rows remain in all stages, and P/B beta both-NA count is 50,458.",
+      "interpretation": "This is bounded agreement for one full source-pinned EPICv2 technical array with the declared annotation adapter. It does not qualify the failed EPIC C route, other arrays/platforms, an installed sesameData release or scientific transportability.",
+      "recommended_action": "Retain this positive technical result and its limits without replacing whole-package holds with a blanket pass.",
       "status": "resolved",
-      "initial_status": "open",
-      "repair_observation": {
-        "finding_id": "INT-R04-001",
-        "source_sha256": "1fb524b74ab4ac589d1fe882cb5705b7c0b8fcfbb4a1af581a4f8ee4671c9297",
-        "test_sha256": "44e5a6a2b71f67f63b065ed40f04936a031df8e75b8ba3f896189d44a29b6612",
-        "observation": "Existing benjamini_hochberg computes producer BH6 and existing matches checks adj_p_value. BH8 remains separate. Parser fixture is p=.5/q=.5; dedicated substitution test and exact-negative-consumer-error test added. Independently replayed original attack using temporary copies of final actual output: rejected with producer BH differs from its declared six-feature family. Original final output accepted.",
-        "actual_reexecution_receipt_sha256": "8efd35cdb1ebe6d4b9c8d118a89cfabf9ca6e72ff542f226c2066e9bc9514a7d",
-        "actual_reexecution_status": "passed_synthetic_interchange_only",
-        "observed_checks": {
-          "actual_estimates_and_metadata_unchanged_from_attempt02": true,
-          "all14_artifact_hashes_match": true,
-          "all_recorded_source_hashes_match": true,
-          "artifact_count": 14,
-          "final_receipt_passed": true,
-          "full_family_size": 8,
-          "original_BH8_attack_rejected": true,
-          "original_final_output_accepted": true,
-          "producer_family_size": 6,
-          "rejection_message": "producer BH differs from its declared six-feature family"
-        }
-      }
+      "source_review_report": "review-technical-comparison.json",
+      "source_review_section": "RD-TECHNICAL-COMPARISON-2026-12-14"
     },
     {
-      "id": "INT-R04-002",
-      "role_id": "R04",
-      "severity": "observation",
-      "claim_or_check": "Ordinary coefficient, standard-error and residual-df oracle must be independently correct.",
-      "evidence": [
-        "exchange-attempt-02/input/input_log2.csv",
-        "exchange-attempt-02/received/estimates.csv",
-        "Independent Fraction-based calculations from actual CSV values."
-      ],
-      "observation": "Exact rational arithmetic gave effects 0,1/2,-1,7/4,7/20,4/5; SSE 1/5,1/10,2/5,5/8,1/4,7/25; ordinary SE squared 1/60,1/120,1/30,5/96,1/48,49/1500; residual df6,6,6,6,6,5. Actual values matched. Independent BH6 and BH8 calculations matched original actual outputs.",
-      "interpretation": "Closed-form transport oracle is correct for the fixed fixture including the partially observed feature. It does not independently qualify empirical-Bayes calculations.",
-      "recommended_action": "Retain separate ordinary/moderated fields and the separate existing qualify_limma gate.",
-      "status": "resolved"
-    },
-    {
-      "id": "INT-R06-001",
+      "id": "RD-TECHCMP-R06-08",
       "role_id": "R06",
       "severity": "observation",
-      "claim_or_check": "Unsupported full-family consumer call must remain an explicit rejection; bounded selection must retain full original statuses and denominator.",
+      "claim_or_check": "Receiving should remain bounded, fail on malformed data and emit aggregate-only evidence.",
       "evidence": [
-        "scripts/qualify_rare_disease_foundations.py:execute/fixed_subset",
-        "exchange-attempt-02/full-fixture-rejection.log",
-        "exchange-attempt-02/eligible/selection.json",
-        "exchange-attempt-02/input/cell_status.csv",
-        "exchange-attempt-02/receipt.json"
+        "E02",
+        "E03",
+        "E04",
+        "E08",
+        "E09"
       ],
-      "observation": "Full eight-feature call is attempted before selection and must fail with exact pinned positive-residual-df error without a result directory. Log has that error. Selection is exactly first six validated fixed-fixture features, not chosen from results. All64 original status cells remain:47 analysed,8 measured-held,9 missing. Held source values remain recorded while analysis values are NA; platform absence has distinct flag. All14 artifact hashes matched independently.",
-      "interpretation": "This is an explicit traceable fixed-subset transport plus full-family receiving, not production selection or a successful unfiltered eight-row consumer call.",
-      "recommended_action": "Keep rejection log, original statuses, fixed selection, full denominator and production_selection_authorized=false. Preserve prior failed attempts.",
-      "status": "resolved"
+      "observation": "Stage size, line, row and total-output bounds are enforced; headers, canonical flags, channels/masks, finite numeric encodings and exact source-input hashes are checked. In-stream output hashes and before/after file state detect changes; actual temporary input/stage mutations and cross-producer symlink aliasing reject. Output creation is exclusive and restricted to artifacts/verification with symlink-path rejection. The actual aggregate contains counts, errors and hashes without per-probe rows.",
+      "interpretation": "The bounded receiver preserves privacy and integrity within the fixed-input task. It is not a general adversarial-process sandbox, and command runtime compliance belongs to separately recorded execution evidence.",
+      "recommended_action": "Keep raw arrays and per-probe outputs private and publish only eligible reviewed aggregate/manifests.",
+      "status": "resolved",
+      "source_review_report": "review-technical-comparison.json",
+      "source_review_section": "RD-TECHNICAL-COMPARISON-2026-12-14"
     },
     {
-      "id": "INT-R06-002",
+      "id": "RD-TECHCMP-R06-09",
       "role_id": "R06",
-      "severity": "minor",
-      "claim_or_check": "Persisted synthetic artifacts must retain their exact recorded byte hashes.",
+      "severity": "observation",
+      "claim_or_check": "Full package strict, hosted and receiving-main gates are separate from this source review.",
       "evidence": [
-        "integration-receipt.json",
-        "integration-artifacts/eligible/input_log2.csv",
-        ".gitattributes",
-        "integration-verification.json"
+        "E01",
+        "E03",
+        "E04",
+        "E08"
       ],
-      "observation": "The integrator compared all14 artifact hashes against Git index blobs and detected oneCRLF-to-LF normalization (375to368bytes). Worktree bytes matched the recorded actual execution; the initial staged blob did not. All14 staged artifact hashes now match the original execution receipt after the persistence repair.",
-      "interpretation": "Numerical values were unchanged, but exact artifact receiving was held until persisted byte identity was restored.",
-      "recommended_action": "Preserve exact producer bytes with evidence-local Git attributes and verify all14 staged hashes before remote staging.",
-      "status": "resolved"
+      "observation": "This reviewer executed the targeted receiver suite and independent counterexamples and checked actual retained outputs. It did not execute the full strict suite or observe the follow-on package's exact-current-base hosted and receiving-main gates.",
+      "interpretation": "The diagnostic receiver may be integrated subject to parent-owned existing gates; this report is not a delivery or scientific-admission receipt.",
+      "recommended_action": "Parent integrator must retain and complete the existing current-base verification and receiving workflow without overriding the open C EPIC or held Rust numerical findings.",
+      "status": "held",
+      "source_review_report": "review-technical-comparison.json",
+      "source_review_section": "RD-TECHNICAL-COMPARISON-2026-12-14"
+    },
+    {
+      "id": "RD-TECHCMP-R06-10",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "The initial absent deadline evidence must be repaired by a distinct bounded execution, not inferred from successful completion or tool yield intervals.",
+      "evidence": [
+        "E09",
+        "E11",
+        "E12",
+        "E13",
+        "E14"
+      ],
+      "observation": "Original receiver and R runs did not capture an enforced outer deadline. Those receipts remain unchanged. The separate receiver attempt02 directly enforces timeout=900 and completes in 276.2953425200003 seconds with a byte-identical aggregate. Separate R attempts02 enforce the same deadline and complete in 88.568768 seconds (EPIC) and 115.508969 seconds (EPICv2); all 46 output hashes match the originals. The actual bounded-wrapper source and receipt/source/runtime/log bindings were inspected and verified. The separately retained current-main Rust wrapper also enforces timeout 900, and its two actual producer commands complete in 14.616 and 7.648 seconds.",
+      "interpretation": "The current bounded execution boundary is evidenced without retroactively rewriting the original attempts, changing numerical rules or selecting a successful subset. These are execution observations, not a general performance benchmark.",
+      "recommended_action": "Receive the separate bounded receipts and preserve the original deadline gap as history. Keep all original numerical holds unchanged.",
+      "status": "resolved",
+      "source_review_report": "review-technical-comparison.json",
+      "source_review_section": "RD-TECHNICAL-COMPARISON-2026-12-14"
+    },
+    {
+      "id": "RD-RUST-R03-08",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "FirstSourceRowIncludingMissing is a separate declared policy and does not change legacy FirstSource first-finite selection.",
+      "evidence": [
+        "tools/sesame-rs/crates/meth-preprocess/src/mapping.rs: apply/apply_first_source_row_including_missing/apply_with_policy",
+        "tools/sesame-rs/crates/meth-preprocess/tests/measured_mapping_srs10.rs: first_source_row_preserves_missing_first_cells_and_complete_lineage",
+        "amendment focused_tests"
+      ],
+      "observation": "The added marker type and selection enum distinguish the new first-row policy. Selection is position==0 in each ordered source membership vector. Existing FirstSource still finds the first finite analysis value and MeanObserved keeps its existing finite-value aggregation. Independent execution yielded NA for the missing-first cell under first_source_row and 0.5 under first_finite.",
+      "interpretation": "The native C/R first-row behavior can be compared explicitly without silently changing the existing Rust rule or disguising missingness.",
+      "recommended_action": "Retain explicit policy names in interchange and comparator receipts.",
+      "status": "resolved",
+      "source_review_report": "review-rust.json",
+      "source_review_section": "rare-disease-foundations-rust-mapping-amendment-2026-12-14"
+    },
+    {
+      "id": "RD-RUST-R03-09",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "First-row selection does not rescue mapping conflicts or protected statuses on unselected rows.",
+      "evidence": [
+        "tools/sesame-rs/crates/meth-preprocess/src/mapping.rs: source_flags/mapping_held/protected",
+        "tools/sesame-rs/crates/meth-preprocess/tests/measured_mapping_srs10.rs: first_source_row_does_not_hide_a_later_mapping_conflict/protected_replicate_statuses_cannot_be_rescued_by_another_measurement"
+      ],
+      "observation": "Application scans all members and unions their original statuses before accepting the selected value. Any ambiguous/coordinate/strand/channel mapping conflict or QC_HELD, MAPPING_AMBIGUOUS or SUSPECTED_STRUCTURAL_LOSS flag holds the target, including a later member. Target membership, source indices, dispositions, status union and zero contributing counts remain available.",
+      "interpretation": "Choosing the first row changes the selection rule while preserving the previously reviewed conservative hold boundary.",
+      "recommended_action": "Keep held targets in the complete target universe and preserve source_status_union in downstream transport.",
+      "status": "resolved",
+      "source_review_report": "review-rust.json",
+      "source_review_section": "rare-disease-foundations-rust-mapping-amendment-2026-12-14"
+    },
+    {
+      "id": "RD-RUST-R05-10",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Ordering, NA reason preservation and extreme numeric behavior remain explicit.",
+      "evidence": [
+        "tools/sesame-rs/crates/meth-preprocess/tests/measured_mapping_srs10.rs: first_source_row_uses_declared_source_order_not_sorted_identity/exact_source_axis_and_finite_arithmetic_are_required",
+        "amendment attempted_falsification"
+      ],
+      "observation": "Independent tests passed for swapped lexical order, missing-first/later/both cells, finite failed first measurements, mismatched source axes, mapping conflicts, beta-scale preservation and extreme finite arithmetic. The new policy performs selection only; it never sums finite values. MeanObserved overflow rejection is retained. Missing/absent targets remain NaN with reason flags, and the full source status union is preserved.",
+      "interpretation": "No evidence of accidental sorting, first-finite fallback in the new policy, scale conversion, lost denominator or nonfinite numeric fabrication was found.",
+      "recommended_action": "Do not infer source eligibility from output flags alone; the declared mapping and source union remain required lineage.",
+      "status": "resolved",
+      "source_review_report": "review-rust.json",
+      "source_review_section": "rare-disease-foundations-rust-mapping-amendment-2026-12-14"
+    },
+    {
+      "id": "RD-RUST-R05-11",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "The executable comparator fixture is fixed and wholly synthetic, with an exact source audit and complete target outputs.",
+      "evidence": [
+        "tools/sesame-rs/crates/meth-preprocess/examples/qualify_mapping.rs",
+        "artifacts/verification/rare-disease-foundations/mapping-review/input-audit.tsv",
+        "artifacts/verification/rare-disease-foundations/mapping-review/command-1.stdout"
+      ],
+      "observation": "The example constructs eight literal full source IDs by two assays, six explicit targets and an explicit mapping array. It accepts no external observations. Its optional audit uses create_new, preserving an existing file rather than overwriting it. Reviewer execution produced 16 audited input cells and 36 output cells (six targets by two assays by three policies), with exact target/assay order, flags, contributor counts and full source-index membership. Audit values and flags were programmatically checked against the literal fixture.",
+      "interpretation": "This is a reproducible engineering comparator input; the ObservedCorrected origin is a synthetic declared stage, not proof of an actual corrected array. External C/R equality still requires its separate executed receiving evidence.",
+      "recommended_action": "Keep synthetic-only and separate external-comparator claims explicit in the final qualification.",
+      "status": "resolved",
+      "source_review_report": "review-rust.json",
+      "source_review_section": "rare-disease-foundations-rust-mapping-amendment-2026-12-14"
+    },
+    {
+      "id": "AMD-INT-R06-001",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "The external PR267 source-manifest change captures the exact meth-preprocess crate-root bytes in new interchange receipts.",
+      "evidence": [
+        "git diff a188047bcb47d2dd3cc453ca87961c7e0878d668 -- scripts/qualify_rare_disease_foundations.py scripts/tests/test_qualify_rare_disease_foundations.py",
+        "scripts/qualify_rare_disease_foundations.py:SOURCE_PATHS/main",
+        "scripts/tests/test_qualify_rare_disease_foundations.py:test_main_success_failure_and_nonoverwriting_output",
+        "artifacts/runtime/technical-array/integration-source-binding-check.json",
+        "artifacts/runtime/technical-array/integration-review-current-base-checks.json"
+      ],
+      "observation": "The exact integration diff adds lib.rs to SOURCE_PATHS and adds its presence assertion to the existing success/failure receipt test. The main path hashes that file with the same digest function as the other declared source files. An independent temporary-file check changed only lib.rs bytes and obtained the corresponding different SHA-256 while every other source hash remained equal. All eight affected tests pass again on the final e777a1ce base.",
+      "interpretation": "This closes the specified crate-root provenance omission for newly executed receipts. It is startup source identity, not complete transitive build or runtime attestation. It makes no retroactive claim about earlier executions.",
+      "recommended_action": "Retain the strengthened manifest and use a separately source-bound fresh execution for any current-candidate numerical execution claim.",
+      "status": "resolved",
+      "source_review_report": "review-platform-and-integration.json",
+      "source_review_section": "rare-disease-foundations-source-binding-workflow-amendment-2026-12-14"
+    },
+    {
+      "id": "AMD-WF-R06-001",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "The added native-reference and synthetic-mapping workflow paths invoke the declared pinned comparators and retain bounded-scope evidence.",
+      "evidence": [
+        ".github/workflows/rare-disease-foundations.yml:platform-references/synthetic-integration",
+        "artifacts/integration/sesame-foundations-native/Makefile:yame-lib",
+        "artifacts/integration/sesame-foundations-native/YAME/Makefile:CURL",
+        "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/runtime-explicit.txt",
+        "artifacts/runtime/technical-array/integration-workflow-review/receipt.json"
+      ],
+      "observation": "Both event filters include the new reference/mapping/technical driver paths. Native setup checks out the exact C revision and verifies the exact YAME revision; the upstream target builds lib and yame. CURL=0 is an upstream-supported build option. The mapping setup verifies the fixed micromamba archive and exact runtime-lock SHA-256 before creating the declared environment. The unchanged fixed statistical fixture is explicitly SHA-256 checked. Jobs retain read-only repository permissions, disable checkout credential persistence, have finite job timeouts and always-upload evidence steps. Actionlint 1.7.12 accepted the exact workflow.",
+      "interpretation": "The examined wiring is consistent with the pinned native/reference and synthetic-mapping scope. Static workflow validation and local checks do not establish that a hosted job executed successfully.",
+      "recommended_action": "Keep hosted execution receiving separate from these local source and lint checks.",
+      "status": "resolved",
+      "source_review_report": "review-platform-and-integration.json",
+      "source_review_section": "rare-disease-foundations-source-binding-workflow-amendment-2026-12-14"
+    },
+    {
+      "id": "AMD-WF-R06-002",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "The new technical C compilation and R syntax steps are smoke checks with limited claims.",
+      "evidence": [
+        ".github/workflows/rare-disease-foundations.yml:Compile the technical-array native API adapter",
+        ".github/workflows/rare-disease-foundations.yml:Check the isolated technical R adapter syntax",
+        "artifacts/runtime/technical-array/integration-workflow-review/receipt.json"
+      ],
+      "observation": "The exact cc -std=c11 -O2 -Wall -Wextra -Werror adapter compilation completed with the existing clean pinned native objects. The declared R4.5.2 mapping runtime successfully parsed technical_array_reference.R without executing its functions. The workflow has no technical-array IDAT execution or full-array receiver invocation in these steps.",
+      "interpretation": "These gates detect compile and syntax faults. They do not qualify real-array numerical parity or execute the 111-package technical R runtime. The separately retained full-array comparison and its holds remain independent evidence.",
+      "recommended_action": "Describe these workflow steps as compile/parse smoke checks and preserve the separate full-array qualification dispositions.",
+      "status": "resolved",
+      "source_review_report": "review-platform-and-integration.json",
+      "source_review_section": "rare-disease-foundations-source-binding-workflow-amendment-2026-12-14"
+    },
+    {
+      "id": "AMD-INT-R06-002",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Historical interchange execution must not be relabelled as execution with the strengthened current source manifest.",
+      "evidence": [
+        "artifacts/verification/rare-disease-foundations/exchange-final/receipt.json",
+        "research/qualification/rare-disease-foundations-2026-12-14/review-platform-and-integration.json",
+        "artifacts/runtime/technical-array/integration-review-current-base-checks.json"
+      ],
+      "observation": "The historical actual interchange receipt is retained at SHA-256 8efd35cdb1ebe6d4b9c8d118a89cfabf9ca6e72ff542f226c2066e9bc9514a7d. This amendment executed the affected tests and source-sensitivity challenge, but did not rerun either Rust numerical process and did not observe current hosted execution. The final base also includes separately merged PR268 lib.rs and T02 changes; this amendment does not review those algorithms.",
+      "interpretation": "Current source-manifest capture and wiring are accepted at their tested scope. Exact-current-source numerical execution remains outside this amendment until separate execution evidence is received.",
+      "recommended_action": "Use new exact-source execution receipts for current-candidate claims; preserve the historical receipt and original review unchanged as dated evidence.",
+      "status": "held",
+      "source_review_report": "review-platform-and-integration.json",
+      "source_review_section": "rare-disease-foundations-source-binding-workflow-amendment-2026-12-14"
     }
   ],
   "decision": {
-    "bounded_implementation_review": "accepted_with_explicit_scope_holds",
-    "unresolved_implementation_findings": 0,
-    "repository_native_hook_and_provider_receiving": "separate_required_gates",
-    "scientific_admitted": false,
+    "bounded_engineering_integration": "accepted_with_explicit_qualification_holds",
+    "open_major_or_blocking_findings": [
+      "RD-TECHREF-R03-01",
+      "RD-TECHCMP-R03-05",
+      "RD-TECHCMP-R03-06"
+    ],
+    "default_backend_replacement": false,
+    "scientific_admission": false,
+    "mandatory_current_candidate_native_hook_and_hosted_receiving": "separate required gates; no review vote or retained earlier pass overrides them",
     "merged": false
   },
+  "historical_reviews": {
+    "initial_received_package": "PR267, verified separately in pr267-receiving.json",
+    "historical_panel": {
+      "path": "review-panel-pr267.json",
+      "sha256": "bb51724df9c97793f1d982368979e0d693f0dd97bf1ad9343be162437a57274c"
+    },
+    "original_rust_statistics_platform_findings": "Preserved in their complete role reports and historical panel. Current source amendments are indexed above; no unexecuted updated statistical or interchange workload is implied.",
+    "remaining_scientific_major": "STAT-R04-04 remains held for actual biological independence, scientific admission and shared-control E4; this package does not change that boundary."
+  },
   "limitations": [
-    "These are independently scoped AI agent contexts, not independent human peer review.",
-    "Real-array parity, opaque mask semantics, production ingestion, C/R mapping comparators and scientific E4 are not qualified.",
-    "Synthetic identity declarations do not establish real biological independence.",
-    "Review of retained execution evidence does not imply a reviewer independently reran every network or binary workload."
+    "The two arrays are technical samples of the same established GM12878 cell line, not independent biological cohorts.",
+    "Unchanged C EPIC address lookup falsely misses 23646 rows; original failures remain counted and its parity/default promotion is blocked.",
+    "Rust raw/Q/QC agree exactly with R on both full arrays; later D/P/B comparisons fail unchanged criteria and remain unqualified as replacements.",
+    "Native platform decoding shares the pinned upstream codec and build; it is not independent codec validation.",
+    "Mapping qualification covers explicit matched rules and complete fixed fixture; source genome-build equivalence and production admission remain separate.",
+    "Review receipt inspection does not imply each reviewer independently rebuilt every binary or executed all numerical workloads.",
+    "Current-base installed-hook, provider and receiving-main gates remain independent of this pre-commit review index."
   ],
   "evidence": [
     {
+      "path": "review-native-platform.json",
+      "sha256": "9b080e97e78c8ccb29db6267def6379e91717b9e8cab61a815ac9fff3374d8e7",
+      "bytes": 54768
+    },
+    {
+      "path": "review-mapping-comparators.json",
+      "sha256": "45bb0bb2a9312f8fc71b855f42e4a56e5d71a216f1292b9b10456cf4c683d61a",
+      "bytes": 50302
+    },
+    {
+      "path": "review-technical-references.json",
+      "sha256": "1108f36288bac1efb9a7b6bc4c9b2fb6b2e7c8885ffa4363711df223367a8c28",
+      "bytes": 106061
+    },
+    {
+      "path": "review-technical-comparison.json",
+      "sha256": "e73241f3b4773230441c51c6ce718e17ee2e48fea0cc1b2443378daaeeb9a01e",
+      "bytes": 122135
+    },
+    {
       "path": "review-rust.json",
-      "sha256": "6733b74ca9eacd120af8161a00d0004d7a66ed0896c649a958f30491c46f2822"
+      "sha256": "c0509ea932f827f2706b72e6de9d6f4d4a614c77880daac773140a40b3b15d1f",
+      "bytes": 31737
     },
     {
       "path": "review-statistics.json",
-      "sha256": "70ce263d6cc21dfaa06c863845251b2979c6b728c1f25b3002ba86b4b7acffc5"
+      "sha256": "e1d986590f50791d51ebfd539b2c1ce190b7fe7da06b53d232db0acb93030d76",
+      "bytes": 56041
     },
     {
       "path": "review-platform-and-integration.json",
-      "sha256": "a71ddd16a5b02056f6d620ce852153d74379376e1c89575f46c2dd9f0488e4bb"
+      "sha256": "2ae5a615ec12222f1761c5bf7de640de0cbe28adeaab7c0282cbca6553eadf4c",
+      "bytes": 72449
     }
   ],
-  "adversarial_findings": [
-    "PLAT-R06-001: wrong Git-blob metadata was accepted; repaired and independently rejected.",
-    "PLAT-R06-002: redirect-helper changes did not trigger requalification; both workflow filters repaired.",
-    "INT-R04-001: BH8 values passed as producer BH6; existing-BH6 arithmetic enforcement and substitution test repaired and independently rechecked."
-  ],
-  "strongest_alternative_explanation": "A successful transport, synthetic fit or reference census could be mistaken for complete assay, model or scientific qualification; explicit scope/status fields and preserved failures prevent that conclusion.",
-  "attempted_falsification": [
-    "Inferred values disguised as observed; axis, scale and status corruption; hidden source modifications.",
-    "Duplicate/conflicting reference anchors, wrong size/hash/Git blob, redirects, gzip bounds.",
-    "Incomplete families, shared declared controls/families and unknown covariance.",
-    "Substituting eight-feature BH as six-feature producer BH; wrong expected-negative error; stale output reuse."
-  ],
-  "decision_impact": "All discovered implementation defects were repaired and independently rechecked. Domain and receiving limits remain holds, without overriding existing numerical or scientific gates.",
-  "current_receiving_base": "1e4f22b0f345c881f647d3d41ab703749da4258f"
+  "adversarial_findings": "Retained granular findings and each report's actual adversarial checks, including complete-denominator omission, order, exact missingness, one-ULP, output reuse, source identity and C address-order challenges.",
+  "strongest_alternative_explanation": "Passing isolated interfaces and internally consistent export receipts would not prove method equivalence. Actual complete-array comparisons distinguish those claims and retain both C and Rust failures.",
+  "attempted_falsification": "See exact independent commands, tests, malformed cases, original native C search replay and retained numerical failures in the hashed role reports. Integrator synthesis adds no simulated review.",
+  "decision_impact": "Receive the bounded interfaces, reproducible diagnostic execution and truthful aggregate evidence. Preserve the open reference finding, optional backend qualification holds and all scientific admission gates."
 }

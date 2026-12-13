@@ -101,7 +101,7 @@
   },
   "workload_receipts": [
     {
-      "path": "platform-receipt.json",
+      "path": "platform-structural-receipt.json",
       "sha256": "0ebefe3b5c49f66c6d0b3216cf1c98d69626511f9016673938dee9473fb48684"
     },
     {
@@ -185,5 +185,65 @@
     "implementation_overlap": false,
     "receiving_route": "authorised API staging; exact current-base installed-hook replay and hosted checks required",
     "hosted_receiving_status": "pending"
+  },
+  "hosted_documentation_repair": {
+    "status": "external_fix_received_hosted_recheck_pending",
+    "failed_run": 49168260008,
+    "failed_job": 151252807559,
+    "observed_head": "a188047bcb47d2dd3cc453ca87961c7e0878d668",
+    "failure": "Central universal-health Markdown MD013 rejected long table rows in two new notes, while local contracts allow tables.",
+    "repair": "Reformatted those tables as wrapped lists, preserving statements, implementation references and limits. No linter configuration changed.",
+    "files": [
+      {
+        "path": "research/qualification/rare-disease-foundations-2026-12-14/README.md",
+        "before_sha256": "b253957d876e8d71c9bb01c875bdf7585f780e38e16fdce6da3dd3755a2fdf0f",
+        "after_sha256": "841111b7a40603dd3e6a46d165de007a77e9a9091695187534e6d6e08d6b59b0",
+        "received_sha256": "02b127d4e12f4f9dcb99c1a7e97d339f75f972cd032e46fac956643781129a16"
+      },
+      {
+        "path": "research/qualification/rare-disease-foundations-2026-12-14/statistical-receiving.md",
+        "before_sha256": "86f0405fe5bab7a7cec8e7b96f6500332ee640ab913196e74fe6ef43a3786595",
+        "after_sha256": "8a7db23f1d497d8f9ce9696d1228a87013c3f84f1c816035977bfcc0563a9fa6",
+        "received_sha256": "876545b885281992dd899acb27c64a26377fac8f2ef9e42c851144ee5e20749c"
+      }
+    ],
+    "received_remote_commit": "670ff7784d25cf9d98f66d264e91dbaec46d1bea"
+  },
+  "concurrent_remote_receiving": {
+    "remote_commit": "670ff7784d25cf9d98f66d264e91dbaec46d1bea",
+    "parent": "a188047bcb47d2dd3cc453ca87961c7e0878d668",
+    "paths": [
+      ".github/workflows/rare-disease-foundations.yml",
+      "research/qualification/rare-disease-foundations-2026-12-14/README.md",
+      "research/qualification/rare-disease-foundations-2026-12-14/statistical-receiving.md",
+      "scripts/qualify_rare_disease_foundations.py",
+      "scripts/tests/test_qualify_rare_disease_foundations.py",
+      "scripts/tests/test_rare_disease_receiving.py"
+    ],
+    "received_exact_bytes": true,
+    "semantics": "Preserved external fixture pin, crate-root source identity and equivalent Markdown wrapping; subsequent mask/mapping work remains local and unpushed."
+  },
+  "initial_package_receiving": {
+    "status": "received",
+    "head": "670ff7784d25cf9d98f66d264e91dbaec46d1bea",
+    "main": "aedbc0362141223de8bdc2fa500c41b71a154d5f",
+    "receipt": "pr267-receiving.json",
+    "sha256": "5db24b34fe00608d0a3a0466ae7296d0d92265551cf4c154f596255143c8d460",
+    "current_head_checks_success": 14,
+    "main_strict_passed": 44,
+    "main_strict_total": 44,
+    "earlier_failure_and_local_receipts": "retained unchanged; prior pending statuses are historical observations superseded only for initial PR267"
+  },
+  "native_followup": {
+    "package": "WP-RD-NATIVE-PARITY-01",
+    "base": "aedbc0362141223de8bdc2fa500c41b71a154d5f",
+    "acceptance": "separate current-source checks required; initial PR267 CI does not qualify later code"
+  },
+  "native_followup_precommit_snapshot": {
+    "path": "native-verification.json",
+    "sha256": "6fc5da965bd3dbeba66999d35a808738d95eefb937fffbfd6aa283a458f66b67",
+    "candidate_base_revision": "e777a1ceee6973081394f72423eabaff21bd8f6b",
+    "qualification_scope": "Pre-commit verification observations for the complete bounded native-reference and technical-array diagnostic package",
+    "historical_records_preserved": true
   }
 }

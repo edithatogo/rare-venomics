@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "observed_date": "2026-12-14",
+  "timezone": "Australia/Brisbane",
+  "scope": "Pre-commit verification observations for the complete bounded native-reference and technical-array diagnostic package",
+  "candidate_base_revision": "e777a1ceee6973081394f72423eabaff21bd8f6b",
+  "status": "ready_for_exact_staged_native_hook_and_hosted_receiving",
+  "status_scope": "This immutable snapshot precedes its own commit. Current commit-hook and protected provider receipts must be observed separately; this file cannot attest to its own future merge.",
+  "preintegration_attempt": {
+    "path": "technical-array-comparison/preintegration-attempt-01.json",
+    "sha256": "b74a76f5ab2a4131c6f19e62879d58faf30003efaccf40dd5e3f450a90e3ff30",
+    "status": "failed",
+    "ordinary_checks_passed": 44,
+    "failed_checks": [
+      "source-unchanged"
+    ],
+    "explanation": "The 44 ordinary checks passed, then the source-unchanged guard failed because review/evidence metadata changed during execution. This is retained as a failed whole-candidate run and cannot satisfy the gate."
+  },
+  "known_toolchain": {
+    "python": "3.15.2",
+    "uv": "0.13.15",
+    "rust": "1.95.0",
+    "native_hook": ".githooks/pre-commit",
+    "privacy_revision": "d1a6c81e3ceff099f4a0916576312db376ae9bc3"
+  },
+  "required_receiving": [
+    "Commit the complete unchanged staged tree through the installed native privacy and strict hook.",
+    "For authorized API staging, prove exact Git tree identity and run the hosted installed-hook replay on the current-base candidate.",
+    "Receive all required provider and applicable specialised workflow results on the exact PR head.",
+    "Verify the changed blobs and receiving-main workflows after ordinary protected merge."
+  ],
+  "measured_workloads": [
+    {
+      "path": "platform-receipt.json",
+      "sha256": "321ede0369287c408aa2212518f23d646e69bf700252d2c823ef1c04d579e1c1",
+      "bytes": 46818
+    },
+    {
+      "path": "mapping-comparison/current-main-e777/receipt.json",
+      "sha256": "e46163d1db36c2a49155b5273e87347f273171839719c7522e9007d5350a3394",
+      "bytes": 11272
+    },
+    {
+      "path": "technical-array-comparison/receipt.json",
+      "sha256": "70ca1df2706873663ab463a8de4759db49ffb101e8b0554403cad1d8eb9fbf77",
+      "bytes": 112587
+    },
+    {
+      "path": "technical-array-comparison/receiver-bounded-execution.json",
+      "sha256": "bda1fd24c5a173892afcc78ec31c5c5a1edc922c59d25e1c5584ba09068f09df",
+      "bytes": 4111
+    },
+    {
+      "path": "technical-array-comparison/rust-current-main-execution.json",
+      "sha256": "f77708e73c30e10387bdeda60bdc38e031e975b2bf9290d25780ba3d286b9be6",
+      "bytes": 9968
+    },
+    {
+      "path": "technical-array-comparison/r-epic-bounded-execution.json",
+      "sha256": "408ae50633a79687e64f0a523bfdfe21dc44cba5647da3bf36abf098e26aa8ac",
+      "bytes": 8352
+    },
+    {
+      "path": "technical-array-comparison/r-epicv2-bounded-execution.json",
+      "sha256": "40f5b72c56597c56ee957c683c9d37fd59087d120f846a15154e2e5fc101c27f",
+      "bytes": 8454
+    },
+    {
+      "path": "pr267-receiving.json",
+      "sha256": "5db24b34fe00608d0a3a0466ae7296d0d92265551cf4c154f596255143c8d460",
+      "bytes": 12055
+    },
+    {
+      "path": "pr268-receiving.json",
+      "sha256": "1c5f16cba4c6f3eef3c3ff64990db3834db9820cb4dae56ed0e4fb7bcc478c2c",
+      "bytes": 13527
+    }
+  ],
+  "qualification_boundaries": {
+    "native_platform_reference_receiving": "passed for all 1804243 rows and 49 tracks",
+    "mapping": "passed for declared explicit rules on the complete fixed fixture",
+    "EPICv2_C_R": "all six complete stages pass",
+    "EPIC_R_Rust": "raw/Q/QC exact; QCD/QCDP/QCDPB held",
+    "EPICv2_R_Rust": "raw/Q/QC exact; QCD/QCDP/QCDPB held",
+    "EPIC_C": "open major original address lookup defect; all six primary stages held",
+    "scientific_admission": false,
+    "default_backend_replacement": false
+  },
+  "historical_receiving": "PR267 and PR268 receipts above bind their own accepted source trees; neither is reused as verification of this new candidate."
+}
