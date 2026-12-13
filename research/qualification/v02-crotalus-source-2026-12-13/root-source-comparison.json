@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "status": "all_selected_identity_fields_agree",
+  "scope": "Source relationship transcription comparison, not model performance or biological validation",
+  "source_contract_sha256": "dc7d4e9e12f8d0e9fd1cfeee598bfa43118ede967513fb7847eb3e35cebed18a",
+  "oracle": {
+    "file": "root-identity-oracle.private.json",
+    "size_bytes": 3473,
+    "sha256": "65803a10df305feb8806c8ccdaf26607b1f11fb05d014256613b1986a6b69741"
+  },
+  "projection": {
+    "file": "crosswalk.private.json",
+    "size_bytes": 30156,
+    "sha256": "6a72d0b5526007a7567f863754cbeca0ce7a8f5b1f31bb4b8dd4f8aedcc40ce6"
+  },
+  "specimen_rows_compared": 9,
+  "assay_slots_compared": 36,
+  "run_biosample_pairs_compared": 27,
+  "missing_slots_retained": 9,
+  "review_limit": "Root derived the oracle separately from source CSV/TSV before production execution but also owns the implementation; independent agent review remains separate."
+}

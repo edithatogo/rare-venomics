@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -145,12 +146,24 @@ def run_t02_audit(
     fetcher: Fetcher | None = None,
 ) -> dict[str, Any]:
     """Run analytical Brown calibration plus live KMT2D/COMPASS & OLS4/Reactome freeze."""
-    active_fetcher = fetcher or default_fetcher
+    if out_dir.exists() or out_dir.is_symlink():
+        raise FileExistsError(f"Use a fresh --out-dir; refusing to replace {out_dir}")
+    out_dir.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=out_dir.parent) as staging:
+        candidate = Path(staging) / "candidate"
+        summary = _build_audit(candidate, fetcher or default_fetcher)
+        candidate.rename(out_dir)
+        return summary
+
+
+def _build_audit(out_dir: Path, fetch: Fetcher) -> dict[str, Any]:
     provenance: list[ProvenanceRecord] = []
-    snap_dir = out_dir / "snapshots"
-    if snap_dir.exists():
-        for old_snap in snap_dir.glob("*.json"):
-            old_snap.unlink()
+
+    def active_fetcher(url: str) -> FetchResult:
+        response = fetch(url)
+        if response.url != url or hashlib.sha256(response.body).hexdigest() != response.sha256:
+            raise ValueError("Response URL or digest mismatch")
+        return response
 
     gene_rows: list[dict[str, Any]] = []
     for gene in COMPASS_GENES:
@@ -171,6 +184,11 @@ def run_t02_audit(
             str(item.get("primaryAccession", ""))
             for item in cast(list[dict[str, Any]], payload.get("results", []))
             if item.get("primaryAccession")
+            and item.get("entryType") == "UniProtKB reviewed (Swiss-Prot)"
+            and item.get("organism", {}).get("taxonId") == 9606
+            and any(
+                entry.get("geneName", {}).get("value") == gene for entry in item.get("genes", [])
+            )
         ]
         if not accs:
             raise RuntimeError(f"UniProtKB returned zero reviewed human hits for {gene}")
@@ -236,7 +254,7 @@ def run_t02_audit(
     readme_lines = [
         "# T02 regional covariance calibration and KMT2D reference",
         "",
-        "Date: 13 December 2026 (Australia/Brisbane). Scope: Brown AR(1)",
+        f"First response: {provenance[0]['fetched_at_utc']}. Scope: Brown AR(1)",
         "covariance calibration across 3-, 5-, and 10-probe 1 kb bins plus live",
         "UniProtKB, OLS4, and Reactome reference identities for KMT2D/COMPASS.",
         "Does not promote `T02.results` or fit clinical data.",
@@ -272,10 +290,10 @@ def run_t02_audit(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
-    parser.add_argument("--out-dir", type=Path, default=None)
+    parser.add_argument("--out-dir", type=Path, required=True, help="New directory for this freeze")
     args = parser.parse_args(argv)
     root = args.root.resolve()
-    out_dir = args.out_dir or (root / OUT_DIR_DEFAULT)
+    out_dir = root / args.out_dir
     summary = run_t02_audit(root, out_dir=out_dir)
     print(json.dumps(summary, indent=2))
     return 0

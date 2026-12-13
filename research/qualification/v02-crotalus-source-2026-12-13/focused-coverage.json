@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "kind": "Actual focused branch-aware Python coverage; hosted patch gate remains separate",
+  "script_sha256": "9302bcf93bfa743921c45d22ba4694de1ff6fe45b7eb2a889f2e23b94f2737f2",
+  "coverage_report_sha256": "bea8d35c7f13a7cf79f35479c5af5bcb34f491b66701beca02a0ab8e2eb22879",
+  "summary": {
+    "covered_lines": 261,
+    "num_statements": 266,
+    "percent_covered": 97.28260869565217,
+    "percent_covered_display": "97",
+    "missing_lines": 5,
+    "excluded_lines": 0,
+    "percent_statements_covered": 98.1203007518797,
+    "percent_statements_covered_display": "98",
+    "num_branches": 102,
+    "num_partial_branches": 5,
+    "covered_branches": 97,
+    "missing_branches": 5,
+    "percent_branches_covered": 95.09803921568627,
+    "percent_branches_covered_display": "95"
+  },
+  "missing_lines": [
+    117,
+    126,
+    156,
+    236,
+    504
+  ],
+  "missing_branches": [
+    [
+      116,
+      117
+    ],
+    [
+      125,
+      126
+    ],
+    [
+      155,
+      156
+    ],
+    [
+      235,
+      236
+    ],
+    [
+      503,
+      504
+    ]
+  ],
+  "initial_attempt": "Initial coverage --source used a path rather than a module and collected no data. Corrected invocation uses --source v02_crotalus_source; the initial log/data remain private."
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "independent-v02-crotalus-registry-integration-review-v1",
+  "reviewer_id": "/root/next_v01_review",
+  "observed_at_utc": "2026-12-13T06:07:34.334140+00:00",
+  "decision": "accepted_narrow_registry_and_prior_package_receiving_delta",
+  "base_commit": "8f0fbe9ae27120325a006c78bed83d1f714f1ec6",
+  "base_tree": "d68aa5b2c3fc564b0ae5d427513308058590726e",
+  "new_release_entry": {
+    "id": "2026-12-13-v02-crotalus-source",
+    "manifest": "research/releases/2026-12-13-v02-crotalus-source/manifest.json",
+    "manifest_sha256": "6f0352344af1530659d65fc25c7f3fbf0c40a20dfddfcd644544c27e6e51f4b6",
+    "owner_milestone": "T09.hf_publication",
+    "consumer_stages": [],
+    "mode": "publish"
+  },
+  "pipeline_delta": {
+    "exactly_one_entry_appended": true,
+    "all_prior_entries_unchanged": true,
+    "all_stage_and_other_fields_unchanged": true,
+    "scientific_consumers_added": 0
+  },
+  "prior_package_closure": {
+    "id": "WP-VENOM-SOURCE-CONTRACTS-02",
+    "status": "received",
+    "pull_request": 246,
+    "only_status_pr_and_two_evidence_entries_changed": true,
+    "acceptance_and_receiving_bound_to_actual_base_commit": true,
+    "existing_evidence_preserved": true
+  },
+  "new_package_ownership": {
+    "root_sole_writer": true,
+    "prior_package_and_pipeline_paths_reserved": true,
+    "all_evidence_file_pins_verified": 17
+  },
+  "public_copies": {
+    "pr246_receiving_exact_copy": true,
+    "public_selection_exact_copy": true,
+    "content_review": "Both contain aggregate source/code/CI/publication identities and explicit limits; no individual animal/human source rows, aliases, peptide sequences or narratives are exposed.",
+    "prior_selection_pending_registration_note": "Preserved historical statement; this new receipt records completion of that previously pending registry step."
+  },
+  "source_identity_anchors": {
+    "research/qualification/v02-crotalus-source-2026-12-13/source-contract.json": "dc7d4e9e12f8d0e9fd1cfeee598bfa43118ede967513fb7847eb3e35cebed18a",
+    "research/qualification/v02-crotalus-source-2026-12-13/paper-assessment.json": "23f786f2c2e5406cb782846450dd8064cad682a9387d71c5849174d8a5aa2e3f",
+    "scripts/v02_crotalus_source.py": "9302bcf93bfa743921c45d22ba4694de1ff6fe45b7eb2a889f2e23b94f2737f2"
+  },
+  "reviewed_file_sha256": {
+    "research/experiments/pipeline.json": "0c8ac3edac347171648f0cd4f50ee1c6bce5e27cc0704f6b3dab26b78770ca1b",
+    "conductor/work-packages/WP-VENOM-SOURCE-CONTRACTS-02.json": "d8d60b22a34c66c03a5d4f31e6b6283ef880509cb13322af62ff25f52419dc5a",
+    "conductor/work-packages/WP-V02-CROTALUS-SOURCE-01.json": "2c361f0f7432ba84d0f07e85ad6b1e1065cbed5529e194587755708936169b61",
+    "research/qualification/v02-crotalus-source-2026-12-13/pr246-receiving.json": "0cd2eb16c80945278fb578604488c9ddf38204510ebdeb9d7db3c9c898ef4e47",
+    "research/qualification/v02-crotalus-source-2026-12-13/public-selection-review.json": "ceb48d71f8e78d723b4e0f2edda63248fd4ed80865af52301331281ce5abcb0a",
+    "research/releases/2026-12-13-v02-crotalus-source/manifest.json": "6f0352344af1530659d65fc25c7f3fbf0c40a20dfddfcd644544c27e6e51f4b6"
+  },
+  "publisher_workflow_and_scientific_dependency_graph_unchanged": true,
+  "accepted_21_object_tests_repeated": false,
+  "limits": [
+    "PR246 receiving/publication claims are checked for exact copied evidence and agreement with the local receiving Git commit/tree; this registry review does not repeat its CI or immutable HF read-back.",
+    "Current Crotalus candidate integration/native/hosted gates, receiving-main checks and immutable verification of its future 23 HF objects remain separate."
+  ],
+  "production_edits_or_remote_writes": false
+}

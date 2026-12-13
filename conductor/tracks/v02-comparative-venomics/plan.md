@@ -247,3 +247,20 @@ and [source/result/review identities](../../../research/qualification/scientific
 record this increment. Full source-derived outputs remain private.
 WP-SCIENTIFIC-USE-06 owns repository receiving of this candidate; scientific
 execution does not replace native-hook, hosted and receiving-main checks.
+
+## Nine-animal source qualification, 13 December 2026
+
+`WP-V02-CROTALUS-SOURCE-01` receives the
+[Crotalus source crosswalk](../../../research/qualification/v02-crotalus-source-2026-12-13/README.md)
+and primary-paper evidence for nine individual animals. The exact source
+contract, initial narrower table-only interpretation, private relationship
+projection, aggregate counts and independent reviews are retained together.
+Multiple sequencing assays do not add biological units or human clinical pairs.
+
+The next scientific consumer must freeze its actual count field, row grain,
+aggregation and non-detection semantics before analysis. Technical-repeat and
+raw-MS information is required when that selected question depends on it;
+genetic unrelatedness certification is not a blanket source-intake condition.
+Raw redistribution remains separately held on the received null-license
+evidence. The existing trusted publisher receives reviewed metadata/code only,
+with zero scientific consumers and no automatic analysis admission.
