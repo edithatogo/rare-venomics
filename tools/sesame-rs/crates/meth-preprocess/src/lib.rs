@@ -12,9 +12,19 @@ use meth_types::{AxesRef, CellFlags, ContractError, DenseRef, ValueOrigin};
 use std::collections::HashMap;
 
 pub mod dpb;
+pub mod export;
+pub mod qc;
 pub use dpb::{
     DpbReport, DyeBiasMethod, DyeBiasSummary, NoobSummary, PoobahSummary, QcdpbOptions,
     beta_to_m_value, corrected_beta,
+};
+pub use export::{
+    LimmaMValueExchange, deserialize_cg_f32_le, deserialize_cg_f64_le, deserialize_flags_le,
+    serialize_cg_f32_le, serialize_cg_f64_le, serialize_flags_le,
+};
+pub use qc::{
+    SampleQcStats, bis_conversion_control, compute_sample_qc, compute_sample_qc_with_pre_mask,
+    format_pval_f32, format_qc_sig10,
 };
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -26,7 +36,19 @@ pub enum PreprocessError {
     InvalidOffset(f64),
     EmptyOobPool,
     EmptyNormControls,
+    InvalidExportBytes { expected: usize, actual: usize },
     Contract(ContractError),
+}
+
+/// Combined audit report emitted by [`PreprocessedAssay::run_qcdpb`].
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct QcdpbPipelineReport {
+    pub quality_mask: Option<QualityMaskSummary>,
+    pub channel_inference: ChannelInferenceSummary,
+    pub dye_bias: DyeBiasSummary,
+    pub poobah: PoobahSummary,
+    pub sample_qc: SampleQcStats,
+    pub noob: NoobSummary,
 }
 
 /// Ordered preprocessing stage recorded in assay lineage.
@@ -505,5 +527,55 @@ impl PreprocessedAssay {
             oob_pool_len: oob_pool.len(),
             bg_max,
         }
+    }
+
+    pub(crate) fn clone_for_dbp(&self, pre_detection_masked: &[bool]) -> Self {
+        let mut copy = self.clone();
+        for (idx, probe) in copy.probes.iter_mut().enumerate() {
+            probe.masked = pre_detection_masked[idx];
+            copy.corr_mg[idx] = probe.mg.map(f64::from);
+            copy.corr_mr[idx] = probe.mr.map(f64::from);
+            copy.corr_ug[idx] = probe.ug.map(f64::from);
+            copy.corr_ur[idx] = probe.ur.map(f64::from);
+            copy.poobah_masked[idx] = false;
+            copy.detection_pvals[idx] = f64::NAN;
+        }
+        copy.refresh_derived_views();
+        copy
+    }
+
+    /// Execute the complete bounded `Q (optional) -> C -> D -> P -> QC -> B`
+    /// preprocessing pipeline.
+    pub fn run_qcdpb(
+        &mut self,
+        mask_tracks: &[&[&str]],
+        channel_opts: ChannelInferenceOptions,
+        dpb_opts: QcdpbOptions,
+    ) -> Result<QcdpbPipelineReport, PreprocessError> {
+        let quality_mask = if mask_tracks.is_empty() {
+            None
+        } else {
+            let combined_ids: Vec<&str> =
+                mask_tracks.iter().flat_map(|t| t.iter().copied()).collect();
+            Some(self.apply_quality_mask_by_ids(&combined_ids)?)
+        };
+        let channel_inference = self.infer_infinium_i_channel(channel_opts);
+        let dye_bias = match dpb_opts.dye_bias {
+            DyeBiasMethod::Linear => self.dye_bias_corr_linear()?,
+            DyeBiasMethod::Nonlinear => self.dye_bias_corr_nonlinear()?,
+        };
+        let pre_p_masked: Vec<bool> = self.probes.iter().map(|p| p.masked).collect();
+        let poobah = self.detection_poobah(dpb_opts.pval_threshold)?;
+        let sample_qc =
+            compute_sample_qc_with_pre_mask(self, dpb_opts.pval_threshold, Some(&pre_p_masked))?;
+        let noob = self.background_noob(dpb_opts.noob_offset)?;
+        Ok(QcdpbPipelineReport {
+            quality_mask,
+            channel_inference,
+            dye_bias,
+            poobah,
+            sample_qc,
+            noob,
+        })
     }
 }
